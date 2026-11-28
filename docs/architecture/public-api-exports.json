@@ -4141,5 +4141,25 @@
     "ViewSettings5FilterValues",
     "ViewSettings5Labels",
     "ViewSettings5Props"
+  ],
+  "block:layout-1": [
+    "Layout1",
+    "Layout1Props"
+  ],
+  "block:layout-2": [
+    "Layout2",
+    "Layout2Props"
+  ],
+  "block:layout-3": [
+    "Layout3",
+    "Layout3Props"
+  ],
+  "block:layout-4": [
+    "Layout4",
+    "Layout4Props"
+  ],
+  "block:layout-5": [
+    "Layout5",
+    "Layout5Props"
   ]
 }
