@@ -253,6 +253,8 @@ export const blockNames = [
   'layout-1',
   'layout-2',
   'layout-3',
+  'layout-4',
+  'layout-5',
 ] as const
 export type BlockName = (typeof blockNames)[number]
 /** Folder under packages/ui/src/blocks; the consumer receives it without the category. */
@@ -473,6 +475,8 @@ export const blockSources: Record<BlockName, string> = {
   'layout-1': 'application/layout/layout-1',
   'layout-2': 'application/layout/layout-2',
   'layout-3': 'application/layout/layout-3',
+  'layout-4': 'application/layout/layout-4',
+  'layout-5': 'application/layout/layout-5',
 }
 export type ItemName = PatternName | BlockName
 /** Areas under packages/ui/src/patterns that ship with an item no file of it imports. */

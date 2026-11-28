@@ -4153,5 +4153,13 @@
   "block:layout-3": [
     "Layout3",
     "Layout3Props"
+  ],
+  "block:layout-4": [
+    "Layout4",
+    "Layout4Props"
+  ],
+  "block:layout-5": [
+    "Layout5",
+    "Layout5Props"
   ]
 }
