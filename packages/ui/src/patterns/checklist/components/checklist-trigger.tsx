@@ -23,7 +23,7 @@ export function ChecklistTrigger({
       ref={triggerRef}
       size="sm"
       type="button"
-      variant="ghost"
+      variant="secondary"
     >
       <PlusIcon aria-hidden="true" />
       {addLabel}
