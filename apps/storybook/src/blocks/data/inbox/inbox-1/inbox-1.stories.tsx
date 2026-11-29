@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import {
-  Inbox1,
+  Inbox1 as Inbox1Block,
   type Inbox1Category,
   type Inbox1Kind,
   type Inbox1ReadFilter,
@@ -83,7 +83,7 @@ const InboxScreen = () => {
   const total = inbox.data?.total ?? 0
 
   return (
-    <Inbox1
+    <Inbox1Block
       category={query.category}
       entries={withReadState(inbox.data?.items ?? [], marks)}
       error={inbox.isError}
@@ -121,39 +121,15 @@ const meta = {
   component: InboxScreen,
   parameters: { layout: 'padded' },
   tags: ['!autodocs', 'msw'],
-  title: 'Blocks/Data/Inbox/Inbox1/Usages',
+  title: 'Blocks/Data/Inbox/Inbox1',
 } satisfies Meta<typeof InboxScreen>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Loaded: Story = {
+export const Inbox1: Story = {
   beforeEach: ({ msw }) => {
     msw.use(...inbox1Handlers.loaded)
-  },
-}
-
-export const MarkingReadFailed: Story = {
-  beforeEach: ({ msw }) => {
-    msw.use(...inbox1Handlers.markFailed)
-  },
-}
-
-export const Empty: Story = {
-  beforeEach: ({ msw }) => {
-    msw.use(...inbox1Handlers.empty)
-  },
-}
-
-export const Pending: Story = {
-  beforeEach: ({ msw }) => {
-    msw.use(...inbox1Handlers.pending)
-  },
-}
-
-export const Failed: Story = {
-  beforeEach: ({ msw }) => {
-    msw.use(...inbox1Handlers.error)
   },
 }

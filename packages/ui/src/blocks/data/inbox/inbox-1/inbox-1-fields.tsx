@@ -76,7 +76,7 @@ export function Inbox1EntryField({ context, entry }: Readonly<FieldProps>) {
         color={context.originColors?.[entry.origin]}
         data-origin={entry.origin}
         shape="rounded"
-        size="xs"
+        size="sm"
       >
         <KindIcon />
       </IconFrame>
