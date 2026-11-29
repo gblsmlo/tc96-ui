@@ -3,21 +3,12 @@ import {
   inbox1Kinds,
   inbox1Sorts,
 } from '@tc96/ui/blocks/data/inbox/inbox-1'
-import { delay, HttpResponse, http } from 'msw'
-import {
-  entries,
-  type Inbox1Page,
-  readInbox,
-} from '../blocks/data/inbox/fixtures/inbox-1.ts'
+import { HttpResponse, http } from 'msw'
+import { entries, readInbox } from '../blocks/data/inbox/fixtures/inbox-1.ts'
 import { apiUrl } from './api.ts'
 
 const entriesPath = '/data/inbox/entries'
 const marksPath = '/data/inbox/marks'
-
-const emptyPage: Inbox1Page = { items: [], nextCursor: null, total: 0 }
-
-const failure = () =>
-  HttpResponse.json({ message: 'Falha ao carregar' }, { status: 500 })
 
 const pick = <TValue extends string>(
   values: readonly TValue[],
@@ -48,23 +39,5 @@ const loaded = http.get(apiUrl(entriesPath), ({ request }) =>
 )
 
 export const inbox1Handlers = {
-  empty: [
-    http.get(apiUrl(entriesPath), () => HttpResponse.json(emptyPage)),
-    marked,
-  ],
-  error: [http.get(apiUrl(entriesPath), failure), marked],
   loaded: [loaded, marked],
-  markFailed: [
-    loaded,
-    http.post(apiUrl(marksPath), () =>
-      HttpResponse.json({ message: 'Falha ao marcar' }, { status: 503 }),
-    ),
-  ],
-  pending: [
-    http.get(apiUrl(entriesPath), async () => {
-      await delay('infinite')
-      return HttpResponse.json(emptyPage)
-    }),
-    marked,
-  ],
 }

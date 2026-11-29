@@ -6,7 +6,6 @@ import {
   type Inbox1ReadFilter,
   type Inbox1ReceivedFilter,
   type Inbox1Sort,
-  inbox1Categories,
   inbox1KindsByCategory,
 } from '@tc96/ui/blocks/data/inbox/inbox-1'
 
@@ -30,9 +29,6 @@ export interface Inbox1Page {
 }
 
 export const pageSize = 6
-
-export const memberCategories: readonly Inbox1Category[] =
-  inbox1Categories.filter((category) => category !== 'monitoring')
 
 export const originColors: Inbox1OriginColors = {
   deadline: 'var(--color-orange-700)',
@@ -213,23 +209,6 @@ export const entries: Inbox1FixtureEntry[] = [
   },
 ]
 
-export const failureForMember =
-  'Peça a um administrador para conferir o cadastro da OAB'
-
-export function asMember(
-  source: readonly Inbox1FixtureEntry[],
-): Inbox1FixtureEntry[] {
-  return source.map((entry) =>
-    entry.kind === 'failure-opened'
-      ? {
-          ...entry,
-          openable: false,
-          reason: `${entry.reason} · ${failureForMember}`,
-        }
-      : entry,
-  )
-}
-
 export function withReadState(
   source: readonly Inbox1FixtureEntry[],
   marks: ReadonlyMap<string, boolean>,
@@ -239,23 +218,6 @@ export function withReadState(
     const read = marks.get(entry.id)
     return read === undefined ? entry : { ...entry, read }
   })
-}
-
-export function unreadCounts(
-  source: readonly Inbox1FixtureEntry[],
-): Partial<Record<'all' | Inbox1Category, number>> {
-  const unread = source.filter((entry) => !entry.read)
-  return Object.fromEntries([
-    ['all', unread.length],
-    ...inbox1Categories.map((category) => [
-      category,
-      unread.filter((entry) =>
-        (inbox1KindsByCategory[category] as readonly Inbox1Kind[]).includes(
-          entry.kind,
-        ),
-      ).length,
-    ]),
-  ])
 }
 
 const receivedLimit = {
