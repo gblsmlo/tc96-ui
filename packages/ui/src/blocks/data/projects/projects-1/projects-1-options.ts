@@ -1,10 +1,4 @@
-import {
-  CheckCircleIcon,
-  CircleDashedIcon,
-  CircleHalfIcon,
-  CircleIcon,
-  EyeIcon,
-} from '@phosphor-icons/react'
+import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type { Projects1Status } from './types'
 
@@ -17,9 +11,9 @@ export const projects1Statuses: readonly Projects1Status[] = [
 ]
 
 export const projects1StatusAppearance = {
-  backlog: { icon: CircleDashedIcon, tone: 'neutral' },
-  done: { icon: CheckCircleIcon, tone: 'success' },
-  inProgress: { icon: CircleHalfIcon, tone: 'warning' },
-  review: { icon: EyeIcon, tone: 'info' },
-  todo: { icon: CircleIcon, tone: 'info' },
+  backlog: { icon: propertyDisplayIcons.status, tone: 'neutral' },
+  done: { icon: propertyDisplayIcons.status, tone: 'success' },
+  inProgress: { icon: propertyDisplayIcons.status, tone: 'warning' },
+  review: { icon: propertyDisplayIcons.status, tone: 'info' },
+  todo: { icon: propertyDisplayIcons.status, tone: 'info' },
 } as const satisfies Record<Projects1Status, DataOptionAppearance>

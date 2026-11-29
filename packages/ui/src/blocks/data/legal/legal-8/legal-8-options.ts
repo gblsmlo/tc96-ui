@@ -1,11 +1,4 @@
-import {
-  ArrowsClockwiseIcon,
-  CheckCircleIcon,
-  ClockIcon,
-  WarningCircleIcon,
-  WarningIcon,
-  XCircleIcon,
-} from '@phosphor-icons/react'
+import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type {
   Legal8FailureOrigin,
@@ -39,14 +32,14 @@ export const legal8FailureStates: readonly Legal8FailureState[] = [
 ]
 
 export const legal8RunStateAppearance = {
-  dead: { icon: XCircleIcon, tone: 'danger' },
-  done: { icon: CheckCircleIcon, tone: 'success' },
-  failed: { icon: WarningIcon, tone: 'warning' },
-  queued: { icon: ClockIcon, tone: 'neutral' },
-  running: { icon: ArrowsClockwiseIcon, tone: 'info' },
+  dead: { icon: propertyDisplayIcons.status, tone: 'danger' },
+  done: { icon: propertyDisplayIcons.status, tone: 'success' },
+  failed: { icon: propertyDisplayIcons.status, tone: 'warning' },
+  queued: { icon: propertyDisplayIcons.status, tone: 'neutral' },
+  running: { icon: propertyDisplayIcons.status, tone: 'info' },
 } as const satisfies Record<Legal8RunState, DataOptionAppearance>
 
 export const legal8FailureStateAppearance = {
-  open: { icon: WarningCircleIcon, tone: 'danger' },
-  resolved: { icon: CheckCircleIcon, tone: 'success' },
+  open: { icon: propertyDisplayIcons.status, tone: 'danger' },
+  resolved: { icon: propertyDisplayIcons.status, tone: 'success' },
 } as const satisfies Record<Legal8FailureState, DataOptionAppearance>

@@ -1,12 +1,10 @@
 import {
-  CheckCircleIcon,
-  ClockIcon,
   CreditCardIcon,
   DatabaseIcon,
-  EnvelopeOpenIcon,
   PuzzlePieceIcon,
   ShieldCheckIcon,
 } from '@phosphor-icons/react'
+import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type { Support1Queue, Support1Status } from './types'
 
@@ -31,7 +29,7 @@ export const support1QueueAppearance = {
 } as const satisfies Record<Support1Queue, DataOptionAppearance>
 
 export const support1StatusAppearance = {
-  open: { icon: EnvelopeOpenIcon, tone: 'info' },
-  pending: { icon: ClockIcon, tone: 'warning' },
-  resolved: { icon: CheckCircleIcon, tone: 'success' },
+  open: { icon: propertyDisplayIcons.status, tone: 'info' },
+  pending: { icon: propertyDisplayIcons.status, tone: 'warning' },
+  resolved: { icon: propertyDisplayIcons.status, tone: 'success' },
 } as const satisfies Record<Support1Status, DataOptionAppearance>

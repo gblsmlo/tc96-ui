@@ -1,9 +1,4 @@
-import {
-  CheckCircleIcon,
-  CircleHalfIcon,
-  CircleIcon,
-  XCircleIcon,
-} from '@phosphor-icons/react'
+import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type {
   Projects3Archived,
@@ -24,10 +19,10 @@ export const projects3Statuses: readonly Projects3Status[] = [
 ]
 
 export const projects3StatusAppearance = {
-  canceled: { icon: XCircleIcon, tone: 'neutral' },
-  completed: { icon: CheckCircleIcon, tone: 'success' },
-  'in-progress': { icon: CircleHalfIcon, tone: 'info' },
-  pending: { icon: CircleIcon, tone: 'neutral' },
+  canceled: { icon: propertyDisplayIcons.status, tone: 'neutral' },
+  completed: { icon: propertyDisplayIcons.status, tone: 'success' },
+  'in-progress': { icon: propertyDisplayIcons.status, tone: 'info' },
+  pending: { icon: propertyDisplayIcons.status, tone: 'neutral' },
 } as const satisfies Record<Projects3Status, DataOptionAppearance>
 
 export const projects3Sorts: readonly Projects3Sort[] = [

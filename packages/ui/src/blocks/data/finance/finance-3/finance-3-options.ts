@@ -1,15 +1,9 @@
 import {
   ArrowDownLeftIcon,
-  ArrowsClockwiseIcon,
   ArrowsLeftRightIcon,
   ArrowUpRightIcon,
-  CheckCircleIcon,
-  CircleDashedIcon,
-  ClockIcon,
-  ProhibitIcon,
-  WarningCircleIcon,
-  WarningIcon,
 } from '@phosphor-icons/react'
+import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type {
   Finance3CategoryDirection,
@@ -49,11 +43,11 @@ export const finance3Situations: readonly Finance3Situation[] = [
 ]
 
 export const finance3SituationAppearance = {
-  canceled: { icon: ProhibitIcon, tone: 'neutral' },
-  open: { icon: CircleDashedIcon, tone: 'neutral' },
-  overdue: { icon: WarningCircleIcon, tone: 'danger' },
-  renegotiated: { icon: ArrowsClockwiseIcon, tone: 'neutral' },
-  settled: { icon: CheckCircleIcon, tone: 'success' },
+  canceled: { icon: propertyDisplayIcons.status, tone: 'neutral' },
+  open: { icon: propertyDisplayIcons.status, tone: 'neutral' },
+  overdue: { icon: propertyDisplayIcons.status, tone: 'danger' },
+  renegotiated: { icon: propertyDisplayIcons.status, tone: 'neutral' },
+  settled: { icon: propertyDisplayIcons.status, tone: 'success' },
 } as const satisfies Record<Finance3Situation, DataOptionAppearance>
 
 export const finance3EntryKinds: readonly Finance3EntryKind[] = [
@@ -122,11 +116,11 @@ export const finance3ChargeStatuses: readonly Finance3ChargeStatus[] = [
 ]
 
 export const finance3ChargeAppearance = {
-  active: { icon: ClockIcon, tone: 'info' },
-  amount_mismatch: { icon: WarningIcon, tone: 'danger' },
-  canceled: { icon: ProhibitIcon, tone: 'neutral' },
-  paid: { icon: CheckCircleIcon, tone: 'success' },
-  paid_after_cancel: { icon: WarningIcon, tone: 'danger' },
+  active: { icon: propertyDisplayIcons.status, tone: 'info' },
+  amount_mismatch: { icon: propertyDisplayIcons.status, tone: 'danger' },
+  canceled: { icon: propertyDisplayIcons.status, tone: 'neutral' },
+  paid: { icon: propertyDisplayIcons.status, tone: 'success' },
+  paid_after_cancel: { icon: propertyDisplayIcons.status, tone: 'danger' },
 } as const satisfies Record<Finance3ChargeStatus, DataOptionAppearance>
 
 export const finance3DefaultHiddenColumns: readonly Finance3EntryColumnId[] = [

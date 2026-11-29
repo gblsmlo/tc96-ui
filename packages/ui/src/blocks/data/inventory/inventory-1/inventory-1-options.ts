@@ -1,8 +1,4 @@
-import {
-  ArchiveIcon,
-  CheckCircleIcon,
-  PencilSimpleIcon,
-} from '@phosphor-icons/react'
+import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type { Inventory1Status } from './types'
 
@@ -13,7 +9,7 @@ export const inventory1Statuses: readonly Inventory1Status[] = [
 ]
 
 export const inventory1StatusAppearance = {
-  active: { icon: CheckCircleIcon, tone: 'success' },
-  archived: { icon: ArchiveIcon, tone: 'danger' },
-  draft: { icon: PencilSimpleIcon, tone: 'warning' },
+  active: { icon: propertyDisplayIcons.status, tone: 'success' },
+  archived: { icon: propertyDisplayIcons.status, tone: 'danger' },
+  draft: { icon: propertyDisplayIcons.status, tone: 'warning' },
 } as const satisfies Record<Inventory1Status, DataOptionAppearance>

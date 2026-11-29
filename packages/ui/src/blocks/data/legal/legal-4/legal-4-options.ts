@@ -1,13 +1,10 @@
 import {
-  CheckCircleIcon,
   CurrencyCircleDollarIcon,
   HandshakeIcon,
   HeadsetIcon,
-  MinusCircleIcon,
-  SparkleIcon,
   UserPlusIcon,
-  WarningIcon,
 } from '@phosphor-icons/react'
+import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type { Legal4Queue, Legal4Status } from './types'
 
@@ -33,8 +30,8 @@ export const legal4QueueAppearance = {
 } as const satisfies Record<Legal4Queue, DataOptionAppearance>
 
 export const legal4StatusAppearance = {
-  active: { icon: CheckCircleIcon, tone: 'success' },
-  defaulting: { icon: WarningIcon, tone: 'danger' },
-  inactive: { icon: MinusCircleIcon, tone: 'neutral' },
-  prospect: { icon: SparkleIcon, tone: 'info' },
+  active: { icon: propertyDisplayIcons.status, tone: 'success' },
+  defaulting: { icon: propertyDisplayIcons.status, tone: 'danger' },
+  inactive: { icon: propertyDisplayIcons.status, tone: 'neutral' },
+  prospect: { icon: propertyDisplayIcons.status, tone: 'info' },
 } as const satisfies Record<Legal4Status, DataOptionAppearance>

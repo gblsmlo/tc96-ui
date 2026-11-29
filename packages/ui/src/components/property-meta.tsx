@@ -1,18 +1,9 @@
 import {
   CellSignalHighIcon,
-  CellSignalLowIcon,
-  CellSignalMediumIcon,
-  ChartPieSliceIcon,
-  CheckCircleIcon,
-  CircleDashedIcon,
   CircleHalfIcon,
-  CircleIcon,
   type IconWeight,
   MinusIcon,
   type Icon as PhosphorIcon,
-  ProhibitIcon,
-  WarningCircleIcon,
-  XCircleIcon,
 } from '@phosphor-icons/react'
 import {
   type PropertyTone,
@@ -39,23 +30,23 @@ export type WorkflowStatus =
   | 'todo'
 
 export const workflowStatusMeta = {
-  backlog: { icon: CircleDashedIcon, tone: 'neutral' },
-  blocked: { icon: ProhibitIcon, tone: 'danger' },
-  canceled: { icon: XCircleIcon, tone: 'neutral' },
-  done: { icon: CheckCircleIcon, tone: 'teal' },
+  backlog: { icon: CircleHalfIcon, tone: 'neutral' },
+  blocked: { icon: CircleHalfIcon, tone: 'danger' },
+  canceled: { icon: CircleHalfIcon, tone: 'neutral' },
+  done: { icon: CircleHalfIcon, tone: 'teal' },
   'in-progress': { icon: CircleHalfIcon, tone: 'purple' },
-  'in-review': { icon: ChartPieSliceIcon, tone: 'warning' },
-  todo: { icon: CircleIcon, tone: 'neutral' },
+  'in-review': { icon: CircleHalfIcon, tone: 'warning' },
+  todo: { icon: CircleHalfIcon, tone: 'neutral' },
 } as const satisfies Record<WorkflowStatus, PropertyMeta>
 
 export type PriorityLevel = 'high' | 'low' | 'medium' | 'none' | 'urgent'
 
 export const priorityMeta = {
   high: { icon: CellSignalHighIcon, tone: 'warning', weight: 'fill' },
-  low: { icon: CellSignalLowIcon, tone: 'neutral', weight: 'fill' },
-  medium: { icon: CellSignalMediumIcon, tone: 'info', weight: 'fill' },
+  low: { icon: CellSignalHighIcon, tone: 'neutral', weight: 'fill' },
+  medium: { icon: CellSignalHighIcon, tone: 'info', weight: 'fill' },
   none: { icon: MinusIcon, tone: 'neutral' },
-  urgent: { icon: WarningCircleIcon, tone: 'danger', weight: 'fill' },
+  urgent: { icon: CellSignalHighIcon, tone: 'danger', weight: 'fill' },
 } as const satisfies Record<PriorityLevel, PropertyMeta>
 
 export interface PropertyMetaIconProps {

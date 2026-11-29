@@ -1,4 +1,4 @@
-import { CheckCircleIcon, LockSimpleIcon } from '@phosphor-icons/react'
+import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type {
   Legal9BillingModel,
@@ -29,8 +29,8 @@ export const legal9Groupings: readonly Legal9GroupBy[] = [
 ]
 
 export const legal9StatusAppearance = {
-  active: { icon: CheckCircleIcon, tone: 'success' },
-  closed: { icon: LockSimpleIcon, tone: 'neutral' },
+  active: { icon: propertyDisplayIcons.status, tone: 'success' },
+  closed: { icon: propertyDisplayIcons.status, tone: 'neutral' },
 } as const satisfies Record<Legal9Status, DataOptionAppearance>
 
 export const pickLegal9 = <TValue extends string>(

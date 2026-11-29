@@ -1,9 +1,4 @@
-import {
-  ArrowCounterClockwiseIcon,
-  CheckCircleIcon,
-  ClockIcon,
-  XCircleIcon,
-} from '@phosphor-icons/react'
+import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type { Finance1Status } from './types'
 
@@ -15,8 +10,8 @@ export const finance1Statuses: readonly Finance1Status[] = [
 ]
 
 export const finance1StatusAppearance = {
-  failed: { icon: XCircleIcon, tone: 'danger' },
-  pending: { icon: ClockIcon, tone: 'warning' },
-  refunded: { icon: ArrowCounterClockwiseIcon, tone: 'neutral' },
-  settled: { icon: CheckCircleIcon, tone: 'success' },
+  failed: { icon: propertyDisplayIcons.status, tone: 'danger' },
+  pending: { icon: propertyDisplayIcons.status, tone: 'warning' },
+  refunded: { icon: propertyDisplayIcons.status, tone: 'neutral' },
+  settled: { icon: propertyDisplayIcons.status, tone: 'success' },
 } as const satisfies Record<Finance1Status, DataOptionAppearance>
