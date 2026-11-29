@@ -32,6 +32,7 @@ export interface RecordGroupRowProps {
   className?: string
   label: ReactNode
   leading?: ReactNode
+  loading?: boolean
 }
 
 export interface RecordGroupActionProps {
