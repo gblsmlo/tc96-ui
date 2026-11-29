@@ -54,7 +54,6 @@ import type {
   Finance4Props,
   Finance4Situation,
   Finance4Sort,
-  Finance4SortColumn,
   Finance4SortDirection,
   Finance4View,
 } from './types'
@@ -238,15 +237,9 @@ export function Finance4({
       ? (next) => onSortChange(next.sort, next.direction)
       : undefined,
   )
-  const { direction: sortDirection, sort } = sortState
+  const { sort } = sortState
   const setSort = (next: Finance4Sort) =>
     setSortState({ direction: finance4DefaultSortDirection[next], sort: next })
-  const sortByColumn = (column: Finance4SortColumn) =>
-    setSortState(
-      column === sort
-        ? { direction: sortDirection === 'asc' ? 'desc' : 'asc', sort }
-        : { direction: finance4DefaultSortDirection[column], sort: column },
-    )
   const [selectedIds, setSelectedIds] = useControllable<string[]>(
     selectedIdsProp,
     noIds,
@@ -483,7 +476,6 @@ export function Finance4({
           listHeader={
             <Finance4ListHeader
               labels={labels}
-              onSort={onSortChange ? sortByColumn : undefined}
               selection={
                 selectable && entries.length > 0
                   ? {
@@ -500,8 +492,6 @@ export function Finance4({
                     }
                   : undefined
               }
-              sort={sort}
-              sortDirection={sortDirection}
             />
           }
           mode={mode}

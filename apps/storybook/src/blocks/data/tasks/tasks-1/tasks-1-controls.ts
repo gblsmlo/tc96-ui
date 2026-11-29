@@ -1,5 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
-import { tasksModes } from '@tc96/ui/blocks/data/tasks/tasks-1'
+import { tasksListModes } from '@tc96/ui/blocks/data/tasks/tasks-1'
 import {
   type TasksStoryControls,
   tasksControlArgs,
@@ -15,7 +15,7 @@ export interface Tasks1Controls extends TasksStoryControls {
 }
 
 export const tasks1ControlArgs: Tasks1Controls = {
-  ...tasksControlArgs('datatable', tasksModes),
+  ...tasksControlArgs('list', tasksListModes),
   bulkActions: true,
   create: 'Nova tarefa',
   groupBy: 'none',
@@ -25,11 +25,11 @@ export const tasks1ControlArgs: Tasks1Controls = {
 }
 
 export const tasks1ControlArgTypes: Partial<ArgTypes<Tasks1Controls>> = {
-  ...tasksControlArgTypes(tasksModes),
+  ...tasksControlArgTypes(tasksListModes),
   bulkActions: {
     control: 'boolean',
     description:
-      'Passes `selectedIds`, `onSelectedIdsChange` and the bulk callbacks; off, the table has no select column and no action bar.',
+      'Passes `selectedIds`, `onSelectedIdsChange` and the bulk callbacks; off, the list has no checkboxes and no action bar.',
   },
   create: {
     control: 'text',
@@ -37,8 +37,7 @@ export const tasks1ControlArgTypes: Partial<ArgTypes<Tasks1Controls>> = {
   },
   headerActions: {
     control: 'boolean',
-    description:
-      'Passes `onSearchChange` and `onCreate`; on, the search field sits before Visualização and Nova tarefa after it.',
+    description: 'Passes `onCreate`; on, Nova tarefa sits after Visualização.',
   },
   paginated: {
     control: 'boolean',
@@ -48,6 +47,6 @@ export const tasks1ControlArgTypes: Partial<ArgTypes<Tasks1Controls>> = {
   title: {
     control: 'text',
     description:
-      'Text of `labels.title`: the heading, the name of the section and of the table.',
+      'Text of `labels.title`: the heading, the name of the section and of the list.',
   },
 }

@@ -16,11 +16,6 @@ import {
 import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
 import { CollectionToolbar } from '@tc96/ui/patterns/toolbar/components/collection-toolbar'
 import {
-  CollectionToolbarDescription,
-  CollectionToolbarHeading,
-  CollectionToolbarTitle,
-} from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
-import {
   ViewSettings,
   ViewSettingsFieldSection,
   type ViewSettingsMode,
@@ -33,13 +28,14 @@ import {
   priorityMeta,
   workflowStatusMeta,
 } from '@tc96/ui/property-meta'
+import type { ReactNode } from 'react'
 import { dataCollectionModeIcons } from '../../shared/collection/data-collection-toolbar'
 import {
   type TasksColumnId,
   type TasksFilterId,
   type TasksGroupBy,
   type TasksKanbanGroupBy,
-  type TasksMode,
+  type TasksListMode,
   type TasksOption,
   type TasksPerson,
   type TasksPriorityFilter,
@@ -51,7 +47,6 @@ import {
   tasksPriorityFilters,
   tasksStatuses,
 } from '../shared'
-import { tasksTableToggleableColumns } from '../shared/tasks-columns'
 import { tasks3ToggleableColumns } from './tasks-3-options'
 import type { Tasks3Labels } from './types'
 
@@ -65,14 +60,15 @@ export interface Tasks3ToolbarProps {
   kinds: readonly TasksOption[]
   labels: Tasks3Labels
   loading: boolean
-  mode: TasksMode
-  modes: readonly TasksMode[]
+  mode: TasksListMode
+  modes: readonly TasksListMode[]
   onAssigneeFilterChange?: (assigneeId: string | null) => void
   onCreate?: () => void
   onGroupByChange: (groupBy: TasksGroupBy | null) => void
   onKindFilterChange?: (kindId: string | null) => void
-  onModeChange: (mode: TasksMode) => void
+  onModeChange: (mode: TasksListMode) => void
   onPriorityFilterChange?: (priority: TasksPriorityFilter | null) => void
+  onSavePreference?: () => void
   onSortChange?: (sort: TasksSort) => void
   onStatusFilterChange?: (status: TasksStatus | null) => void
   onVisibleColumnsChange?: (columns: TasksColumnId[]) => void
@@ -81,6 +77,7 @@ export interface Tasks3ToolbarProps {
   sort: TasksSort
   sorts: readonly TasksSort[]
   statusFilter: TasksStatus | null
+  viewSwitcher: ReactNode
   visibleColumns: ReadonlySet<TasksColumnId>
 }
 
@@ -89,10 +86,9 @@ type Tasks3GroupOption = TasksGroupBy | typeof tasksNoGroup
 const optionIcon = 'size-4'
 
 const modeIcons = {
-  datatable: dataCollectionModeIcons.table,
   kanban: dataCollectionModeIcons.kanban,
   list: dataCollectionModeIcons.list,
-} as const satisfies Record<TasksMode, ViewSettingsMode['icon']>
+} as const satisfies Record<TasksListMode, ViewSettingsMode['icon']>
 
 const sortIcons = {
   due: CalendarDotsIcon,
@@ -154,6 +150,7 @@ export function Tasks3Toolbar({
   onKindFilterChange,
   onModeChange,
   onPriorityFilterChange,
+  onSavePreference,
   onSortChange,
   onStatusFilterChange,
   onVisibleColumnsChange,
@@ -162,6 +159,7 @@ export function Tasks3Toolbar({
   sort,
   sorts,
   statusFilter,
+  viewSwitcher,
   visibleColumns,
 }: Readonly<Tasks3ToolbarProps>) {
   const showStatus = filters.includes('status') && Boolean(onStatusFilterChange)
@@ -186,15 +184,13 @@ export function Tasks3Toolbar({
   const showGroup = groupBys.length > 0
   const showSort = Boolean(onSortChange) && sorts.length > 0
   const viewModes = modes.map(
-    (value): ViewSettingsMode<TasksMode> => ({
+    (value): ViewSettingsMode<TasksListMode> => ({
       icon: modeIcons[value],
       label: labels.modes[value],
       value,
     }),
   )
-  const fields = (
-    mode === 'datatable' ? tasksTableToggleableColumns : tasks3ToggleableColumns
-  ).map((id) => ({
+  const fields = tasks3ToggleableColumns.map((id) => ({
     icon: columnIcons[id],
     id,
     label: labels.columns[id],
@@ -205,16 +201,7 @@ export function Tasks3Toolbar({
     <CollectionToolbar
       aria-label={labels.toolbar}
       className="min-h-14 flex-wrap gap-y-3"
-      left={
-        <CollectionToolbarHeading>
-          <CollectionToolbarTitle>{labels.title}</CollectionToolbarTitle>
-          {labels.description ? (
-            <CollectionToolbarDescription>
-              {labels.description}
-            </CollectionToolbarDescription>
-          ) : null}
-        </CollectionToolbarHeading>
-      }
+      left={viewSwitcher}
       right={
         loading ? undefined : (
           <>
@@ -235,6 +222,8 @@ export function Tasks3Toolbar({
                   : undefined
               }
               onModeChange={onModeChange}
+              onSavePreference={onSavePreference}
+              savePreferenceLabel={labels.savePreference}
             >
               {showGroup || showSort ? (
                 <ViewSettingsSection label={labels.layoutBy}>

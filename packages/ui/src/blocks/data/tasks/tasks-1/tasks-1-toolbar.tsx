@@ -13,9 +13,9 @@ import {
   UserCircleIcon,
   UserIcon,
 } from '@phosphor-icons/react'
-import { CollectionSearchField } from '@tc96/ui/patterns/collection/shared/components/collection-search-field'
 import { CollectionToolbar } from '@tc96/ui/patterns/toolbar/components/collection-toolbar'
 import {
+  CollectionToolbarDescription,
   CollectionToolbarHeading,
   CollectionToolbarTitle,
 } from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
@@ -41,7 +41,7 @@ import {
   type TasksFilterId,
   type TasksGroupBy,
   type TasksKanbanGroupBy,
-  type TasksMode,
+  type TasksListMode,
   type TasksOption,
   type TasksPerson,
   type TasksPriorityFilter,
@@ -53,7 +53,6 @@ import {
   tasksPriorityFilters,
   tasksStatuses,
 } from '../shared'
-import { tasksTableToggleableColumns } from '../shared/tasks-columns'
 import { tasksListToggleableColumns } from '../shared/tasks-records'
 import type { Tasks1Labels } from './types'
 
@@ -67,22 +66,20 @@ export interface Tasks1ToolbarProps {
   kinds: readonly TasksOption[]
   labels: Tasks1Labels
   loading: boolean
-  mode: TasksMode
-  modes: readonly TasksMode[]
+  mode: TasksListMode
+  modes: readonly TasksListMode[]
   onAssigneeFilterChange?: (assigneeId: string | null) => void
   onCreate?: () => void
   onSavePreference?: () => void
   onGroupByChange: (groupBy: TasksGroupBy | null) => void
   onKindFilterChange?: (kindId: string | null) => void
-  onModeChange: (mode: TasksMode) => void
+  onModeChange: (mode: TasksListMode) => void
   onPriorityFilterChange?: (priority: TasksPriorityFilter | null) => void
-  onSearchChange?: (search: string) => void
   onSortChange?: (sort: TasksSort) => void
   onStatusFilterChange?: (status: TasksStatus | null) => void
   onVisibleColumnsChange?: (columns: TasksColumnId[]) => void
   people: readonly TasksPerson[]
   priorityFilter: TasksPriorityFilter | null
-  search: string
   sort: TasksSort
   sorts: readonly TasksSort[]
   statusFilter: TasksStatus | null
@@ -94,10 +91,9 @@ type Tasks1GroupOption = TasksGroupBy | typeof tasksNoGroup
 const optionIcon = 'size-4'
 
 const modeIcons = {
-  datatable: dataCollectionModeIcons.table,
   kanban: dataCollectionModeIcons.kanban,
   list: dataCollectionModeIcons.list,
-} as const satisfies Record<TasksMode, ViewSettingsMode['icon']>
+} as const satisfies Record<TasksListMode, ViewSettingsMode['icon']>
 
 const sortIcons = {
   due: CalendarDotsIcon,
@@ -160,13 +156,11 @@ export function Tasks1Toolbar({
   onModeChange,
   onPriorityFilterChange,
   onSavePreference,
-  onSearchChange,
   onSortChange,
   onStatusFilterChange,
   onVisibleColumnsChange,
   people,
   priorityFilter,
-  search,
   sort,
   sorts,
   statusFilter,
@@ -194,17 +188,13 @@ export function Tasks1Toolbar({
   const showGroup = groupBys.length > 0
   const showSort = Boolean(onSortChange) && sorts.length > 0
   const viewModes = modes.map(
-    (value): ViewSettingsMode<TasksMode> => ({
+    (value): ViewSettingsMode<TasksListMode> => ({
       icon: modeIcons[value],
       label: labels.modes[value],
       value,
     }),
   )
-  const fields = (
-    mode === 'datatable'
-      ? tasksTableToggleableColumns
-      : tasksListToggleableColumns
-  ).map((id) => ({
+  const fields = tasksListToggleableColumns.map((id) => ({
     icon: columnIcons[id],
     id,
     label: labels.columns[id],
@@ -218,19 +208,16 @@ export function Tasks1Toolbar({
       left={
         <CollectionToolbarHeading>
           <CollectionToolbarTitle>{labels.title}</CollectionToolbarTitle>
+          {labels.description ? (
+            <CollectionToolbarDescription>
+              {labels.description}
+            </CollectionToolbarDescription>
+          ) : null}
         </CollectionToolbarHeading>
       }
       right={
         loading ? undefined : (
           <>
-            {onSearchChange ? (
-              <CollectionSearchField
-                label={labels.search}
-                onCommit={onSearchChange}
-                placeholder={labels.search}
-                value={search}
-              />
-            ) : null}
             <ViewSettings
               activeFilterCount={activeFilterCount}
               clearLabel={labels.clearFilters}

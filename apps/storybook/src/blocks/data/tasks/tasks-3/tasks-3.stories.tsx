@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { tasksListModes } from '@tc96/ui/blocks/data/tasks/tasks-3'
 import { expect, fn, screen, userEvent, within } from 'storybook/test'
 import {
   expectCardMove,
@@ -80,7 +81,7 @@ export const OnlyChosenSorts: Story = {
 export const EveryLayout: Story = {
   tags: ['!dev'],
   play: async ({ canvasElement }) => {
-    await expectEveryTasksLayout(canvasElement)
+    await expectEveryTasksLayout(canvasElement, tasksListModes)
   },
 }
 

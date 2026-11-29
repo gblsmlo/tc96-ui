@@ -52,7 +52,7 @@ export interface DataCollectionProps<TRecord extends RowData> {
   renderKanbanRecord?: (record: TRecord) => ReactNode
   renderListRecord?: (record: TRecord) => ReactNode
   selectionActions?: DataTableSelectionActionsProp<TRecord>
-  table: DataTableTable<TRecord>
+  table?: DataTableTable<TRecord>
 }
 
 export function DataCollection<TRecord extends RowData>({
@@ -153,32 +153,36 @@ export function DataCollection<TRecord extends RowData>({
         <CollectionLayoutOutlet
           calendar={calendar}
           collection={collection}
-          datatable={{
-            'aria-label': label,
-            collapsedGroupIds:
-              tableGrouping && collapsedGroupIds
-                ? tableGrouping.toGroups(collapsedGroupIds)
-                : undefined,
-            emptyMessage,
-            getGroupToggleLabel,
-            getRowCanOpen: getRowCanOpen
-              ? (row) => getRowCanOpen(row.original)
-              : undefined,
-            getRowGroup: tableGrouping?.getRowGroup,
-            getRowOpenLabel: getRowOpenLabel
-              ? (row) => getRowOpenLabel(row.original)
-              : undefined,
-            loadingMore,
-            onCollapsedGroupIdsChange:
-              tableGrouping && onCollapsedGroupIdsChange
-                ? (groups) =>
-                    onCollapsedGroupIdsChange(tableGrouping.toIds(groups))
-                : undefined,
-            onEndReached,
-            onRowOpen: onOpen ? (row) => onOpen(row.original) : undefined,
-            selectionActions,
-            table,
-          }}
+          datatable={
+            table
+              ? {
+                  'aria-label': label,
+                  collapsedGroupIds:
+                    tableGrouping && collapsedGroupIds
+                      ? tableGrouping.toGroups(collapsedGroupIds)
+                      : undefined,
+                  emptyMessage,
+                  getGroupToggleLabel,
+                  getRowCanOpen: getRowCanOpen
+                    ? (row) => getRowCanOpen(row.original)
+                    : undefined,
+                  getRowGroup: tableGrouping?.getRowGroup,
+                  getRowOpenLabel: getRowOpenLabel
+                    ? (row) => getRowOpenLabel(row.original)
+                    : undefined,
+                  loadingMore,
+                  onCollapsedGroupIdsChange:
+                    tableGrouping && onCollapsedGroupIdsChange
+                      ? (groups) =>
+                          onCollapsedGroupIdsChange(tableGrouping.toIds(groups))
+                      : undefined,
+                  onEndReached,
+                  onRowOpen: onOpen ? (row) => onOpen(row.original) : undefined,
+                  selectionActions,
+                  table,
+                }
+              : undefined
+          }
           gallery={{ emptyMessage, ...gallery }}
           kanban={kanban}
           list={{

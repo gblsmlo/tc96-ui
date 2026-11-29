@@ -36,14 +36,16 @@ export type {
   ListRowSkeletonProps,
 } from './components/list-row-skeleton'
 export { ListRowSkeleton } from './components/list-row-skeleton'
-export type { ListViewProps } from './components/list-view'
+export type { ListViewColumn, ListViewProps } from './components/list-view'
 export { ListView } from './components/list-view'
 export type {
   ListViewHeaderCellProps,
   ListViewHeaderProps,
+  ListViewHeaderSelectProps,
   ListViewSortDirection,
 } from './components/list-view-header'
 export {
   ListViewHeader,
   ListViewHeaderCell,
+  ListViewHeaderSelect,
 } from './components/list-view-header'

@@ -13,7 +13,7 @@ export const defaultTasks1Labels: Tasks1Labels = {
     previous: 'Previous page',
   },
   savePreference: 'Save preference',
-  search: 'Search tasks',
+  description: 'Track the due dates, priorities and assignees of each task.',
   tagPicker: {
     ...defaultTasksLabels.tagPicker,
     count: (count) => (count === 1 ? '1 tag' : `${count} tags`),

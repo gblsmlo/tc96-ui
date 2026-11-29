@@ -3,8 +3,7 @@ import type { Tasks2Labels, Tasks2LabelsOverride } from './types'
 
 export const defaultTasks2Labels: Tasks2Labels = {
   ...defaultTasksLabels,
-  create: 'New',
-  search: 'Search tasks',
+  description: 'Track the due dates, priorities and assignees of each task.',
 }
 
 export const resolveTasks2Labels = (

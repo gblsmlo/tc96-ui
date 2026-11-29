@@ -6,7 +6,7 @@ A flat or grouped list of one collection, usable alone or mounted by `Collection
 
 | Folder | Holds |
 | --- | --- |
-| `components/` | `ListView`, `ListGroup`, the `ListRow` parts with `ListRowSelect`, the `ListViewHeader` parts, the row skeleton and the memoized item |
+| `components/` | `ListView`, `ListGroup`, the `ListRow` parts with `ListRowSelect`, the `ListViewHeader` parts with `ListViewHeaderSelect`, the row skeleton and the memoized item |
 | `index.ts` | the barrel |
 
 Import direction: `components/` → `collection/shared/lib/project-collection.ts`, `interactive-descendants.ts`, `skeleton-keys.ts` and `collection/types/`. It never imports another layout. The folder is `list-view/` because `list/` is the List pattern.
@@ -24,6 +24,8 @@ Import direction: `components/` → `collection/shared/lib/project-collection.ts
 - `ListRowSelect` with children hides the media and shows the checkbox on `group-hover/list-row`, `group-focus-within/list-row`, when it holds a `[data-checked]` and on `pointer-coarse`, so the checkbox stays reachable by keyboard and touch; without children it is a plain checkbox before the other leading parts. Selection is the consumer's: `ListRow selected` only paints the row and sets `data-state="selected"`.
 - `ListRowSkeleton` wraps the row in an `output` with `aria-busy`, because an `article` cannot be `status`.
 - Rows sit 2px apart (`gap-0.5` on `list-view-items` and `list-group-items`); a plain `ListRowSelect` sits 16px before the icon (`me-3` over the leading `gap-1`).
+- `columns` builds that header row: `ListViewColumn` is the props of `ListViewHeaderCell` plus `id` and `label`, and the first column without `className` takes `min-w-80 flex-1`, the width of `ListRowBody`. `header` wins over `columns`. `selection` renders `ListViewHeaderSelect` before the first column; the selection state is the consumer's.
+- The header row copies the Data Table head (`TableHead`): 40px with the wrapper's bottom border (`h-[calc(--spacing(10)-1px)]`), `text-sm font-medium leading-none whitespace-nowrap text-muted-foreground`, and the same `color-mix` background as its `thead`, so the two layouts read the same when switched. A change to either side changes the other.
 - `header` renders a column header row above the list, sticky at the top at `z-30`; with it the wrapper has no padding and only the body (`list-view-body`) keeps `p-2`, the header spans the full width with `px-4` so its cells line up with the rows (`px-2` of the body plus `px-2` of the row), and the group headers stick at `top-9`, below it. Its `ListViewHeaderCell` hides below `lg` like `ListRowField` unless `always`, so a cell given the field's width stays aligned with it. With `onSort` the cell label is a button and `sortDirection` shows the arrow; the sort itself is the consumer's.
 - `ListView` is `min-h-0 flex-1` and scrolls itself through the `ScrollArea` of `@tc96/ui/scroll-area`, fading only its bottom edge through `viewportProps`, because its group headers stick to the top opaque, at `z-20` above the row fields' `z-10`, and a top fade would wash them out. Its vertical scrollbar starts below the sticky `list-view-header` through the shared `useScrollbarInsets`, as in the Data Table, so only the rows region shows a scrollbar.
 - The consumer's renderer runs in a memoized leaf below the stateful component: it re-runs only when its identity or inputs change, so a renderer that reads other state with a stable identity goes stale.
@@ -38,7 +40,7 @@ Import direction: `components/` → `collection/shared/lib/project-collection.ts
 | `data-collection-grouping`, `data-interactive` | `ListView`, `ListRow` | consumers |
 | `data-state="selected"`, `data-density` | `ListRow` | consumers |
 | `data-media="avatar\|icon\|none"`, `data-lines`, `data-pills` | the `output` of `ListRowSkeleton`, from `loadingAnatomy` | tests, to check the loading row follows the row anatomy; not styled |
-| `data-slot="list-view-header\|list-view-header-row\|list-view-header-cell"` | the sticky header wrapper, `ListViewHeader` and `ListViewHeaderCell` | consumers and tests |
+| `data-slot="list-view-header\|list-view-header-row\|list-view-header-cell\|list-view-header-select"` | the sticky header wrapper, `ListViewHeader`, `ListViewHeaderCell` and the cell of `ListViewHeaderSelect` | consumers and tests |
 | `data-slot="list-row"`, `list-row-leading\|body\|title\|title-trigger\|description\|header\|content\|footer\|trailing\|field\|action` | the `ListRow` root and slots | consumers and tests; the slot order is checked in the `RowAnatomy` story of `Patterns/ListView/API Reference`, the click contract in `Patterns/ListView/Behavior` |
 
 - Hover-only affordances pair `group-hover` with `group-focus-within` and `pointer-coarse:opacity-100`, because `hover:` does not fire on touch in v4.
@@ -55,7 +57,7 @@ bun scripts/bench/list.bench.ts --compare scripts/bench/results/list.base.json -
 
 Run the bench when rendering changed: `--gate` exits 1 when a render counter rose or a scenario disappeared; timing only warns. Regenerate the baseline with `--json` on an idle machine and update `README.md` in the same change.
 
-`Patterns/ListView` (`apps/storybook/src/patterns/list-view/`) is documented in the six component pages; its `Usages` and `Behavior` read `collection/fixtures/tasks.ts`.
+`Patterns/ListView` (`apps/storybook/src/patterns/list-view/`) is documented in the six component pages; its `Behavior` reads `collection/fixtures/tasks.ts`.
 
 ## Pointers
 

@@ -7,7 +7,7 @@ import * as ApiReferenceStories from './api-reference.stories.tsx'
 
 A list of rows for a collection, flat or in collapsible groups: tasks by status, contacts by owner, documents by date. The consumer passes the collection and the dimension to group by, and returns each row from `renderRecord`, usually built from the `ListRow` parts; the list projects the groups, shows the loading and empty states, and keeps which groups are collapsed.
 
-The other pages of `Patterns/ListView`: [Playground](?path=/story/patterns-listview-playground--playground) to try the grouping, the states and the row parts, [Variants](?path=/story/patterns-listview-variants--default) for each prop value, [Behavior](?path=/story/patterns-listview-behavior--loading-keeps-groups-open) for the tests, [Usages](?path=/story/patterns-listview-usages--tasks-by-status) for tasks and a document row, and [Layouts](?path=/story/patterns-listview-layouts--title-only-rows) for the row parts and the group action.
+The other pages of `Patterns/ListView`: [Playground](?path=/story/patterns-listview-playground--playground) to try the grouping, the states and the row parts, [Variants](?path=/story/patterns-listview-variants--default) for each prop value, [Behavior](?path=/story/patterns-listview-behavior--loading-keeps-groups-open) for the tests, and [Layouts](?path=/story/patterns-listview-layouts--title-only-rows) for the row parts and the group action.
 
 Used in: [Patterns/Collection/Usages, Tasks](?path=/story/patterns-collection-usages--tasks), [Contacts](?path=/story/patterns-collection-usages--contacts), [Documents](?path=/story/patterns-collection-usages--documents) and [Campaigns](?path=/story/patterns-collection-usages--campaigns), where `CollectionLayoutOutlet` mounts the list from its `list` prop and `renderListRecord`.
 
@@ -100,6 +100,9 @@ The list. Renders a `ScrollArea` of [UI/ScrollArea](?path=/docs/ui-scroll-area-a
 | `grouping` | `string \| null` | required | Names the dimension of `collection.groupings` to group by; `null` shows a flat list in the order of the records. |
 | `renderRecord` | `(record: TRecord) => React.ReactNode` | required | Returns the whole row. |
 | `groups` | `readonly CollectionGroup<TRecord>[]` | - | Sets prepared groups, used instead of projecting the collection; `[]` shows no group. |
+| `columns` | `readonly ListViewColumn[]` | - | Renders the sticky header row from these columns; the first one without `className` takes `min-w-80 flex-1`. |
+| `header` | `React.ReactNode` | - | Replaces the header row with your own `ListViewHeader`; it wins over `columns`. |
+| `selection` | `ListViewHeaderSelectProps` | - | Renders a `ListViewHeaderSelect` before the first column of `columns`; the selection itself is yours. |
 | `separated` | `boolean` | `false` | When true, draws a line between rows. |
 | `collapseEmptyGroups` | `boolean` | `false` | When true, a group with no records starts collapsed. |
 | `collapsedGroupIds` | `readonly string[]` | - | Controls the collapsed groups by id; `collapseEmptyGroups` and `defaultCollapsedGroupIds` then do nothing. |
@@ -123,6 +126,30 @@ The list. Renders a `ScrollArea` of [UI/ScrollArea](?path=/docs/ui-scroll-area-a
 | `data-slot` | `"list-view-items"` | Selects the rows of a flat list, 2px apart |
 
 With a `grouping`, the groups are the options of that dimension, in their declared order, each with its records in the order of the collection and the id `"<grouping>:<option id>"`. A group id no option declares gets a group of its own after them, labeled with the id; records whose group id is `null` go to a last group labeled by the dimension's `unassignedLabel` (`"Sem valor"` by default). A dimension that `collection.groupings` does not declare throws. A flat list with no records, not loading, holds one `Empty` block with `emptyMessage`.
+
+### Columns
+
+`columns` builds the header row without composing `ListViewHeader` by hand. Each column is the props of `ListViewHeaderCell` plus an `id`, used as the key, and a `label`, its content: `always` shows the cell below `lg`, `className` sets its width, `onSort`, `sortDirection` and `sortLabel` make the label a sort button. A column with `className` keeps it as is; the first column without one gets `min-w-80 flex-1`, the width of the row body. The header sticks to the top at `z-30` and the group headers stick below it. Its height (40px with the bottom border), type and background are the ones of the Data Table head.
+
+`selection` puts a select-all checkbox before the first column: it takes every prop of the COSS `Checkbox`, so `checked`, `indeterminate`, `onCheckedChange` and `aria-label` come from you. In a header of your own, `ListViewHeaderSelect` is the same checkbox in an always visible cell (`data-slot="list-view-header-select"`), and its `className` sets the cell width, usually the one of the row's leading area.
+
+```tsx
+<ListView
+  columns={[
+    { always: true, id: 'title', label: 'Registro' },
+    { className: 'w-32', id: 'owner', label: 'Responsável' },
+  ]}
+  collection={collection}
+  grouping={null}
+  renderRecord={renderRecord}
+  selection={{
+    'aria-label': 'Selecionar todos os registros',
+    checked: allSelected,
+    indeterminate: someSelected && !allSelected,
+    onCheckedChange: selectAll,
+  }}
+/>
+```
 
 ### Collapsing groups
 
@@ -211,7 +238,7 @@ The layouts [Checkbox Before Icon](?path=/story/patterns-listview-layouts--check
 
 ### ListRowBody, ListRowDescription, ListRowTrailing, ListRowAction
 
-`ListRowBody` is a `div` column for the title and the description that takes the remaining width. `ListRowDescription` is a muted `span`, truncated. `ListRowTrailing` is a `div` pushed to the end of the row, for fields and actions. `ListRowAction` is a `div` above the title trigger, for a menu or a button, which keeps its own click. Each takes every prop of its element.
+`ListRowBody` is a `div` column for the title and the description that takes the remaining width, at least 320px (`min-w-80`). `ListRowDescription` is a muted `span`, truncated. `ListRowTrailing` is a `div` pushed to the end of the row, for fields and actions. `ListRowAction` is a `div` above the title trigger, for a menu or a button, which keeps its own click. Each takes every prop of its element.
 
 | Attribute | Values | Description |
 | --- | --- | --- |

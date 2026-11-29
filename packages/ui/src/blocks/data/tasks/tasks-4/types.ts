@@ -3,6 +3,7 @@ import type {
   TasksLabels,
   TasksLabelsOverride,
   TasksSavedViewProps,
+  TasksTableMode,
 } from '../shared'
 
 export interface Tasks4Labels extends TasksLabels {
@@ -11,4 +12,5 @@ export interface Tasks4Labels extends TasksLabels {
 
 export type Tasks4LabelsOverride = TasksLabelsOverride<Tasks4Labels>
 
-export type Tasks4Props = TasksBaseProps<Tasks4Labels> & TasksSavedViewProps
+export type Tasks4Props = TasksBaseProps<Tasks4Labels, TasksTableMode> &
+  TasksSavedViewProps

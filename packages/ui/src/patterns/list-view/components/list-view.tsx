@@ -22,7 +22,20 @@ import {
   ListRowSkeleton,
   type ListRowSkeletonAnatomy,
 } from './list-row-skeleton'
+import {
+  ListViewHeader,
+  ListViewHeaderCell,
+  type ListViewHeaderCellProps,
+  ListViewHeaderSelect,
+  type ListViewHeaderSelectProps,
+} from './list-view-header'
 import { ListViewItem } from './list-view-item'
+
+export interface ListViewColumn
+  extends Omit<ListViewHeaderCellProps, 'children'> {
+  id: string
+  label: ReactNode
+}
 
 export interface ListViewProps<TRecord> {
   collection: CollectionDefinition<TRecord>
@@ -43,7 +56,11 @@ export interface ListViewProps<TRecord> {
     group: CollectionGroup<TRecord>,
   ) => ListGroupActions | undefined
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
+  /** Cabeçalho pronto; vence `columns`. */
   header?: ReactNode
+  /** Colunas do cabeçalho. A primeira, sem `className`, nasce `min-w-80 flex-1`. */
+  columns?: readonly ListViewColumn[]
+  selection?: ListViewHeaderSelectProps
   /** `null` lê a coleção como uma lista plana, sem cabeçalho nem colapso. */
   grouping: CollectionGroupingId | null
   loading?: boolean
@@ -67,8 +84,9 @@ export function ListView<TRecord>({
   emptyMessage = 'No items to show.',
   getGroupActions,
   getGroupToggleLabel,
+  columns,
   grouping,
-  header,
+  header: headerProp,
   loading = false,
   loadingAnatomy,
   loadingCount = 1,
@@ -76,6 +94,7 @@ export function ListView<TRecord>({
   onCollapsedGroupIdsChange,
   renderGroupTitle,
   renderRecord,
+  selection,
 }: ListViewProps<TRecord>) {
   const [choices, setChoices] = useState<Readonly<Record<string, boolean>>>(
     () =>
@@ -121,6 +140,25 @@ export function ListView<TRecord>({
         .map((group) => group.id),
     )
   }
+
+  const header =
+    headerProp ??
+    (columns?.length ? (
+      <ListViewHeader>
+        {selection ? <ListViewHeaderSelect {...selection} /> : null}
+        {columns.map(({ id, label, className, ...cell }, index) => (
+          <ListViewHeaderCell
+            className={
+              className ?? (index === 0 ? 'min-w-80 flex-1' : undefined)
+            }
+            key={id}
+            {...cell}
+          >
+            {label}
+          </ListViewHeaderCell>
+        ))}
+      </ListViewHeader>
+    ) : null)
 
   const scrollAreaRef = useRef<HTMLDivElement>(null)
   useScrollbarInsets(scrollAreaRef, '[data-slot="list-view-header"]', '', false)

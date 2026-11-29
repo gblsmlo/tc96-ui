@@ -1,4 +1,3 @@
-import { Checkbox } from '@tc96/ui/checkbox'
 import {
   KanbanCard,
   KanbanCardBody,
@@ -27,6 +26,7 @@ import {
 import {
   ListViewHeader,
   ListViewHeaderCell,
+  ListViewHeaderSelect,
 } from '@tc96/ui/patterns/list-view/components/list-view-header'
 import { Fragment, type ReactNode } from 'react'
 
@@ -75,17 +75,16 @@ export function DataCollectionListHeader({
 }>) {
   return (
     <ListViewHeader data-slot="data-collection-list-header">
-      <ListViewHeaderCell always className={listSelectWidth}>
-        <Checkbox
-          aria-label={selection.label}
-          checked={selection.checked}
-          indeterminate={selection.indeterminate}
-          onCheckedChange={(checked) =>
-            selection.onCheckedChange(checked === true)
-          }
-        />
-      </ListViewHeaderCell>
-      <ListViewHeaderCell always className="flex-1">
+      <ListViewHeaderSelect
+        aria-label={selection.label}
+        checked={selection.checked}
+        className={listSelectWidth}
+        indeterminate={selection.indeterminate}
+        onCheckedChange={(checked) =>
+          selection.onCheckedChange(checked === true)
+        }
+      />
+      <ListViewHeaderCell always className="min-w-80 flex-1">
         {title}
       </ListViewHeaderCell>
     </ListViewHeader>

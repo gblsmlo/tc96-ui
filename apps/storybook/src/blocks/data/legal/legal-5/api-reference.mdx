@@ -15,7 +15,7 @@ Agrupar (rendered with `onGroupByChange`; Nenhum, Responsável and Fase) groups 
 
 Exibição holds, in this order, the Exibição section (Ordenar, Agrupar), Filtros and Colunas exibidas; every filter with no value reads Todos. Colunas exibidas shows only in the Tabela, since the Lista has a fixed row. The title column is always visible and has no switch; the Tabela renders only the columns in `visibleColumns`, in the table order, and without the value the block keeps every column visible. `onVisibleColumnsChange` reports the whole next list in the table order, title included.
 
-In the Tabela the title cell marks a Caso with an outline badge and an archived record with a muted text, and shows Desarquivar for an archived Processo when `onUnarchive` is passed. In the Tabela, Número is a plain `TextProperty` with a copy button, Fase a plain `SelectProperty` that offers only the phases of the row's kind, Responsável a plain `PersonProperty`, and Próximo prazo the ready text in its tone. In the Lista, Tags is a `TagsProperty`: read-only badges, or, with `onTagsChange`, chips with a remove button and Adicionar tag. A tag change reports the record id and the whole next list of tag ids; the block keeps no edited value. Selecting rows opens the `ActionBar`: Fase (only while every selected record has the same kind), Responsável, Tags and Arquivar, each rendered with its callback, and each clears the selection after it reports the ids. The Lista has no selection; its row shows Caso and Arquivado beside the title and Desarquivar at the end of the row. The footer is the `CollectionPagination`, rendered with `pageCount` while there are records.
+In the Tabela the title cell marks a Caso with an outline badge and an archived record with a muted text, and shows Desarquivar for an archived Processo when `onUnarchive` is passed. In the Tabela, Número is a plain `TextProperty` with a copy button, Fase a plain `SelectProperty` that offers only the phases of the row's kind, Responsável a plain `PersonProperty`, and Próximo prazo the ready text in its tone. In the Lista, Tags is a `TagsProperty` with `display="count"`: a read-only count, or, with `onTagsChange`, a count button that opens the tag picker. A tag change reports the record id and the whole next list of tag ids; the block keeps no edited value. Selecting rows opens the `ActionBar`: Fase (only while every selected record has the same kind), Responsável, Tags and Arquivar, each rendered with its callback, and each clears the selection after it reports the ids. The Lista has no selection; its row shows Caso and Arquivado beside the title and Desarquivar at the end of the row. The footer is the `CollectionPagination`, rendered with `pageCount` while there are records.
 
 The other pages of `Blocks/Data/Legal/Legal5`: [Playground](?path=/story/blocks-data-legal-legal5-playground--playground), [Layouts](?path=/story/blocks-data-legal-legal5-layouts--default) and [Usages](?path=/story/blocks-data-legal-legal5-usages--loaded).
 
@@ -59,7 +59,7 @@ import { Legal5 } from '@tc96/ui/blocks/data/legal/legal-5'
 | `records` | `Legal5Record[]` | required | The page of records, already filtered, sorted and paged. Keep the array stable between renders. |
 | `phases` | `Legal5Phase[]` | `[]` | The phase catalog: the options of Fase in a row, in the filter and in the action bar. With `kind`, a phase is offered only to records of that kind; with `group`, the Fase filter lists it under that label. |
 | `owners` | `Legal5Person[]` | `[]` | The options of Responsável in a row, in the filter and in the action bar. |
-| `tags` | `Legal5Option[]` | `[]` | The tag catalog: the badges of a row, the Tags filter and the Tags bulk action. |
+| `tags` | `Legal5Option[]` | `[]` | The tag catalog: the tag count of a row, the Tags filter and the Tags bulk action. |
 | `clients` | `Legal5Option[]` | `[]` | The options of the Cliente filter. |
 | `phasesLoading`, `ownersLoading`, `clientsLoading`, `tagsLoading` | `boolean` | `false` | Show skeleton rows in the submenu of that catalog's filter while it loads; `tagsLoading` also marks the tag picker of a row as loading. |
 | `view`, `onViewChange` | `'all' \| 'matter' \| 'lawsuit'`, `(view) => void` | `'all'` | The controllable view of the switcher. |
@@ -112,7 +112,7 @@ import { Legal5 } from '@tc96/ui/blocks/data/legal/legal-5'
 | `nextDeadline` | `{ label: string; tone: 'danger' \| 'warning' \| 'neutral' } \| null` | The ready text of the next deadline and its tone; the block computes no dates. |
 | `clients` | `string[]` | The client names. |
 | `ownerId` | `string \| null` | One of `owners`. |
-| `tagIds` | `string[]` | Ids of `tags`, shown as badges, editable with `onTagsChange`. |
+| `tagIds` | `string[]` | Ids of `tags`, shown as a count, editable with `onTagsChange`. |
 | `archived` | `boolean` | Shows the muted Arquivado and, on a Processo, Desarquivar. |
 | `readOnly` | `boolean` | Optional. The member cannot edit the record: phase, owner and tags render read-only and Desarquivar is not offered. |
 

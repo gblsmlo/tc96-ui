@@ -13,7 +13,7 @@ The block is controlled and renders what it gets. Mode, search, sort, every filt
 
 With `onVariantChange`, the toolbar `left` slot holds the view switcher (Pessoas, Empresas, then the saved views), so the page has no `h2`; the section and the table keep their name from the variant's `title`. With `counts`, each variant in the popup shows its count and `labels.viewCountName` names the item. Choosing the active variant while a saved view is selected also calls `onVariantChange`, which is how the consumer goes back to the base view; choosing the other variant clears the selection first. Without `onVariantChange` the heading shows the variant's title and there are no saved views. On the right: the search field, then Exibição (the mode tabs, Ordenar por, Filtros and Salvar preferência) and Nova pessoa or Nova empresa. Arquivados, Tags and Leads render only with their callback or catalog; `null` and `'exclude'` are Ocultar arquivados.
 
-In the Tabela the name cell marks an archived contact with a muted Arquivado. E-mail is a `TextProperty` with a copy button; Telefone and the document are `TextProperty` displays without one, because a masked document leaves nothing useful to copy. Setor is a read-only `SelectProperty` and Tags read-only badges. Selecting rows opens the `ActionBar`: Definir setor (Empresas, with `sectors`), Arquivar and Desarquivar; Arquivar reports only the selected contacts that are not archived and Desarquivar only the archived ones, each is disabled when none applies, and each clears the selection after it reports. The Lista has no selection; its row shows a person with e-mail and document, a company with document and sector, then Telefone and Tags. The footer is the `CollectionPagination`, rendered with `pageCount` while there are records.
+In the Tabela the name cell marks an archived contact with a muted Arquivado. E-mail is a `TextProperty` with a copy button; Telefone and the document are `TextProperty` displays without one, because a masked document leaves nothing useful to copy. Setor is a read-only `SelectProperty` and Tags a read-only tag count. Selecting rows opens the `ActionBar`: Definir setor (Empresas, with `sectors`), Arquivar and Desarquivar; Arquivar reports only the selected contacts that are not archived and Desarquivar only the archived ones, each is disabled when none applies, and each clears the selection after it reports. The Lista has no selection; its row shows a person with e-mail and document, a company with document and sector, then Telefone and Tags. The footer is the `CollectionPagination`, rendered with `pageCount` while there are records.
 
 The other pages of `Blocks/Data/CRM/Crm1`: [Playground](?path=/story/blocks-data-crm-crm1-playground--playground), [Layouts](?path=/story/blocks-data-crm-crm1-layouts--people), [Behavior](?path=/story/blocks-data-crm-crm1-behavior--the-view-switcher-replaces-the-heading) and [Usages](?path=/story/blocks-data-crm-crm1-usages--people).
 
@@ -60,7 +60,7 @@ import { Crm1 } from '@tc96/ui/blocks/data/crm/crm-1'
 | `records` | `Crm1Person[]` or `Crm1Company[]` | required | The page of contacts of the variant, already filtered, sorted and paged. Keep the array stable between renders. |
 | `onVariantChange` | `(variant) => void` | - | Renders the view switcher with both variants and the saved views; without it, the heading. |
 | `counts` | `Partial<Record<Crm1Variant, number>>` | - | The count shown beside each variant in the switcher popup. |
-| `tags` | `Crm1Option[]` | `[]` | The tag catalog: the badges of a row and the Tags filter. |
+| `tags` | `Crm1Option[]` | `[]` | The tag catalog: the tag count of a row and the Tags filter. |
 | `tagsLoading` | `boolean` | `false` | Shows the Tags filter with loading rows while the catalog loads. |
 | `sectors` | `Crm1Option[]` | `[]` | Only for `companies`: the Setor of a row and the options of Definir setor. |
 | `mode`, `onModeChange` | `'list' \| 'table'`, `(mode) => void` | `'list'` | The controllable layout. |
@@ -93,7 +93,7 @@ import { Crm1 } from '@tc96/ui/blocks/data/crm/crm-1'
 | `id`, `name` | `string` | The identity and the name cell. |
 | `phone` | `string \| null` | The phone, formatted by the consumer. |
 | `document` | `string \| null` | The CPF or CNPJ, masked by the consumer. |
-| `tagIds` | `string[]` | Ids of `tags`, shown as read-only badges. |
+| `tagIds` | `string[]` | Ids of `tags`, shown as a read-only count. |
 | `archived` | `boolean` | Shows the muted Arquivado and decides what Arquivar and Desarquivar report. |
 | `email` | `string \| null` | `Crm1Person` only: the e-mail, copyable. |
 | `sectorId` | `string \| null` | `Crm1Company` only: one of `sectors`. |

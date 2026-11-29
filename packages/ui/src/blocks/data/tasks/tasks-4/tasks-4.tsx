@@ -30,22 +30,22 @@ import {
   type TasksColumnId,
   type TasksGroupBy,
   type TasksKanbanGroupBy,
-  type TasksMode,
   type TasksOption,
   type TasksPriorityFilter,
   type TasksSort,
   type TasksSortColumn,
   type TasksSortDirection,
   type TasksStatus,
+  type TasksTableMode,
   type TasksTask,
   tasksColumnIds,
   tasksDefaultSortDirection,
   tasksFilterIds,
   tasksGroupBys,
-  tasksModes,
   tasksNoGroup,
   tasksSorts,
   tasksStatuses,
+  tasksTableModes,
 } from '../shared'
 import {
   orderTasksByGrouping,
@@ -56,13 +56,9 @@ import {
   findTasksPriority,
   type TasksFieldContext,
 } from '../shared/tasks-fields'
+import { renderTasksKanbanCard } from '../shared/tasks-records'
 import { createTasksSelectionActions } from '../shared/tasks-selection-actions'
 import { resolveTasks4Labels } from './labels'
-import {
-  renderTasks4KanbanCard,
-  renderTasks4ListRow,
-  Tasks4ListHeader,
-} from './tasks-4-records'
 import { Tasks4Skeleton } from './tasks-4-skeleton'
 import { Tasks4Toolbar } from './tasks-4-toolbar'
 import type { Tasks4Labels, Tasks4Props } from './types'
@@ -155,7 +151,7 @@ export function Tasks4({
   kindFilter: kindFilterProp,
   kinds = noOptions,
   mode: modeProp,
-  modes = tasksModes,
+  modes = tasksTableModes,
   now: nowProp,
   onAssigneeFilterChange,
   onAssigneesChange,
@@ -212,12 +208,12 @@ export function Tasks4({
     () => (nowProp ? new Date(nowProp) : mountedAt),
     [mountedAt, nowProp],
   )
-  const [modeState, setMode] = useControllable<TasksMode>(
+  const [modeState, setMode] = useControllable<TasksTableMode>(
     modeProp,
-    'list',
+    'datatable',
     onModeChange,
   )
-  const offeredModes = tasksModes.filter((item) => modes.includes(item))
+  const offeredModes = tasksTableModes.filter((item) => modes.includes(item))
   const mode =
     offeredModes.find((item) => item === modeState) ??
     offeredModes[0] ??
@@ -451,11 +447,6 @@ export function Tasks4({
     [changePriority, changeStatus, kanbanGroupBy, labels.emptyColumn],
   )
 
-  const selectedRows = useMemo(
-    () => tasks.filter((task) => selectedSet.has(task.id)),
-    [selectedSet, tasks],
-  )
-
   const loadState = dataCollectionLoadState({
     error,
     labels,
@@ -541,29 +532,6 @@ export function Tasks4({
           groupBy={activeGroupBy}
           kanban={kanban}
           label={labels.title}
-          listHeader={
-            <Tasks4ListHeader
-              labels={labels}
-              visibleColumns={visibleColumns}
-              selection={
-                selectable && tasks.length > 0
-                  ? {
-                      checked: tasks.every((task) => selectedSet.has(task.id)),
-                      indeterminate:
-                        selectedSet.size > 0 &&
-                        !tasks.every((task) => selectedSet.has(task.id)),
-                      onCheckedChange: (checked) =>
-                        setSelectedIds(
-                          checked ? tasks.map((task) => task.id) : noIds,
-                        ),
-                    }
-                  : undefined
-              }
-              onSort={onSortChange ? sortByColumn : undefined}
-              sort={sort}
-              sortDirection={sortDirection}
-            />
-          }
           mode={tasksCollectionMode[mode]}
           onCollapsedGroupIdsChange={
             onCollapsedGroupIdsChange
@@ -572,8 +540,7 @@ export function Tasks4({
           }
           onGroupByChange={(next) => setGroupBy(pickGroupBy(next))}
           onOpen={openTask ? (task) => openTask(task.id) : undefined}
-          renderKanbanRecord={renderTasks4KanbanCard(context)}
-          renderListRecord={renderTasks4ListRow(context)}
+          renderKanbanRecord={renderTasksKanbanCard(context)}
           selectionActions={
             selectable
               ? ({ clearSelection, selectedCount, selectedRows }) => (
@@ -603,31 +570,6 @@ export function Tasks4({
           table={table}
         />
       )}
-      {!loadState && mode === 'list' && selectable ? (
-        <div className="pointer-events-none sticky bottom-3 flex justify-center">
-          <ActionBar
-            actions={createTasksSelectionActions({
-              labels,
-              onBulkAssigneesChange,
-              onBulkDelete,
-              onBulkPriorityChange,
-              onBulkKindChange,
-              onBulkStatusChange,
-              onDone: () => setSelectedIds(noIds),
-              kinds,
-              people,
-              selectedRows,
-            })}
-            className="pointer-events-auto"
-            clearSelectionLabel={labels.clearSelection}
-            formatSelection={labels.selectedCount}
-            label={labels.selectionActions}
-            onClearSelection={() => setSelectedIds(noIds)}
-            selectedCount={selectedRows.length}
-            selectedRows={selectedRows}
-          />
-        </div>
-      ) : null}
     </DataCollectionFrame>
   )
 }
