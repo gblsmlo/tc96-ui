@@ -6,7 +6,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@tc96/ui/card'
-import { Checkbox } from '@tc96/ui/checkbox'
 import {
   ListRow,
   ListRowAction,
@@ -23,6 +22,7 @@ import {
 import {
   ListViewHeader,
   ListViewHeaderCell,
+  ListViewHeaderSelect,
 } from '@tc96/ui/patterns/list-view/components/list-view-header'
 import { cn } from '@tc96/utils'
 import { DataCollectionCaption } from '../../shared/collection/data-collection-record-parts'
@@ -67,35 +67,25 @@ export function Documents2ListHeader({
   const { labels } = context
   return (
     <ListViewHeader data-slot="documents-2-list-header">
-      <ListViewHeaderCell
-        always
-        className={cn(documents2LeadingWidth, '-me-0.5 ps-1')}
-      >
-        {selection ? (
-          <Checkbox
-            aria-label={labels.selectAll}
-            checked={selection.checked}
-            indeterminate={selection.indeterminate}
-            onCheckedChange={(checked) =>
-              selection.onCheckedChange(checked === true)
-            }
-          />
-        ) : null}
-      </ListViewHeaderCell>
-      <ListViewHeaderCell always className="flex-1">
+      {selection ? (
+        <ListViewHeaderSelect
+          aria-label={labels.selectAll}
+          checked={selection.checked}
+          className={cn(documents2LeadingWidth, '-me-0.5 ps-1')}
+          indeterminate={selection.indeterminate}
+          onCheckedChange={(checked) =>
+            selection.onCheckedChange(checked === true)
+          }
+        />
+      ) : (
+        <ListViewHeaderCell
+          always
+          className={cn(documents2LeadingWidth, '-me-0.5 ps-1')}
+        />
+      )}
+      <ListViewHeaderCell always className="min-w-80 flex-1">
         {labels.columns.name}
       </ListViewHeaderCell>
-      <ListViewHeaderCell className={documents2FieldWidth.owner}>
-        {labels.columns.owner}
-      </ListViewHeaderCell>
-      <ListViewHeaderCell always className={documents2FieldWidth.updated}>
-        {labels.columns.updated}
-      </ListViewHeaderCell>
-      {hasDocuments2RowActions(context) ? (
-        <ListViewHeaderCell always className="w-8">
-          <span className="sr-only">{labels.columns.actions}</span>
-        </ListViewHeaderCell>
-      ) : null}
     </ListViewHeader>
   )
 }

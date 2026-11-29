@@ -1,8 +1,5 @@
-import {
-  EnvelopeSimpleIcon,
-  IdentificationCardIcon,
-  PhoneIcon,
-} from '@phosphor-icons/react'
+import { IdentificationCardIcon } from '@phosphor-icons/react'
+import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
 import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
@@ -49,7 +46,7 @@ export function Crm1EmailField({ context, item }: FieldProps) {
   return (
     <TextProperty
       ariaLabel={labels.people.columns.email}
-      icon={EnvelopeSimpleIcon}
+      icon={propertyDisplayIcons.email}
       value={item.email ?? null}
       variant="plain"
       copyable
@@ -63,7 +60,7 @@ export function Crm1PhoneField({ context, item }: FieldProps) {
   return (
     <TextProperty
       ariaLabel={labels[variant].columns.phone}
-      icon={PhoneIcon}
+      icon={propertyDisplayIcons.phone}
       value={item.phone}
       variant="plain"
       labels={{ fallback: labels.noPhone }}
@@ -110,6 +107,7 @@ export function Crm1TagsField({ context, item }: FieldProps) {
   return (
     <TagsProperty
       ariaLabel={labels[variant].columns.tags}
+      display="count"
       options={options}
       readOnly
       value={options.map((option) => option.value)}

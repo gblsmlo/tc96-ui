@@ -37,7 +37,7 @@ import { Finance4 } from '@tc96/ui/blocks/data/finance/finance-4'
 | `mode`, `onModeChange` | `'list' \| 'table' \| 'kanban'` | `'list'` | The controllable layout, changed from the layout menu. |
 | `groupBy`, `onGroupByChange` | `'situation' \| 'kind' \| 'client' \| 'case' \| null` | `'situation'` | The controllable grouping; the Kanban always groups by situation. |
 | `collapsedGroupIds`, `onCollapsedGroupIdsChange` | `string[]` | - | Collapsed groups as `<grouping>:<option id>`. |
-| `sort`, `sortDirection`, `onSortChange` | `Finance4Sort`, `'asc' \| 'desc'` | `'due'`, the sort's default | The sort menu and the sortable list header (Cliente, Vencimento, Valor), rendered with `onSortChange`. |
+| `sort`, `sortDirection`, `onSortChange` | `Finance4Sort`, `'asc' \| 'desc'` | `'due'`, the sort's default | The sort menu, rendered with `onSortChange`; the list header shows only the select-all checkbox and the Descrição label. |
 | `situationFilter`, `kindFilter`, `lawyerFilter` and their callbacks | `Finance4Situation \| null`, `Finance4EntryKind \| null`, `string \| null` | `null` | The filter submenus. |
 | `filtered` | `boolean` | `false` | Picks `labels.noResult` instead of `labels.empty`. |
 | `selectedIds`, `onSelectedIdsChange` | `string[]` | `[]` | The selected entries. |

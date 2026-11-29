@@ -59,7 +59,7 @@ import { Crm2 } from '@tc96/ui/blocks/data/crm/crm-2'
 | `leads` | `Crm2Lead[]` | required | The leads to show: the board's open leads in the Quadro, the page in the Tabela. Keep the array stable between renders. |
 | `stages` | `Crm2Stage[]` | `[]` | The pipeline stages, in funnel order: the columns of the Quadro, the Etapa options and filter, and Mover para etapa. |
 | `owners` | `Crm2Person[]` | `[]` | The options of Responsável in a row, in the filter, in the action bar and the Responsável grouping. |
-| `tags` | `Crm2Option[]` | `[]` | The tag catalog: the badges of a lead and the Tags filter. |
+| `tags` | `Crm2Option[]` | `[]` | The tag catalog: the tag count of a lead and the Tags filter. |
 | `stagesLoading`, `ownersLoading`, `tagsLoading` | `boolean` | `false` | Show loading rows in the filter submenu of a catalog still being read. |
 | `mode`, `onModeChange` | `'kanban' \| 'table'`, `(mode) => void` | `'kanban'` | The controllable layout: Quadro or Tabela. |
 | `groupBy`, `onGroupByChange` | `'stage' \| 'owner' \| 'origin'`, `(groupBy) => void` | `'stage'` | How the Quadro groups its cards; the Tabela is never grouped. |
@@ -106,7 +106,7 @@ import { Crm2 } from '@tc96/ui/blocks/data/crm/crm-2'
 | `nextAction` | `string \| null` | The next action; `null` shows Sem próxima ação. |
 | `nextActionAt` | `string \| null` | The day of the next action (`YYYY-MM-DD`). |
 | `nextActionOverdue` | `boolean` | Marks the deadline as overdue. |
-| `tagIds` | `string[]` | Ids of `tags`, shown as read-only badges. |
+| `tagIds` | `string[]` | Ids of `tags`, shown as a read-only count. |
 | `status` | `'open' \| 'won' \| 'lost'` | Only an open lead changes stage. |
 | `archived` | `boolean` | An archived lead never changes stage and is left out of Arquivar. |
 | `editable` | `boolean` | `false` makes every cell of the lead read-only and leaves it out of the bulk actions; defaults to `true`. |

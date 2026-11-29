@@ -1,4 +1,4 @@
-import { Tasks4 } from '@tc96/ui/blocks/data/tasks/tasks-4'
+import { Tasks4, tasksTableModes } from '@tc96/ui/blocks/data/tasks/tasks-4'
 import { useMemo, useState } from 'react'
 import {
   tasksLabelsPtBR,
@@ -12,7 +12,11 @@ import {
   tags,
   tasks,
 } from '../fixtures/tasks-shared.ts'
-import { type TasksStoryCallbacks, useTasksStory } from '../tasks-story.ts'
+import {
+  type TasksStoryCallbacks,
+  useTasksStory,
+  withTasksModes,
+} from '../tasks-story.ts'
 import type { Tasks4Controls } from './tasks-4-controls.ts'
 
 export interface ComposedTasks4Props
@@ -50,7 +54,7 @@ export const ComposedTasks4 = ({
 
   return (
     <Tasks4
-      {...props}
+      {...withTasksModes(tasksTableModes, props)}
       error={error}
       kinds={kinds}
       labels={labels}

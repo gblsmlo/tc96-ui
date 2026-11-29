@@ -1,4 +1,4 @@
-import { CircleIcon } from '@phosphor-icons/react'
+import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
 import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
 import {
@@ -39,7 +39,7 @@ interface FieldProps {
 
 const stageOptionsOf = (stages: readonly Crm3Stage[]) =>
   stages.map((stage) => ({
-    icon: CircleIcon,
+    icon: propertyDisplayIcons.status,
     label: stage.label,
     tone: stage.tone ?? 'neutral',
     value: stage.id,
@@ -178,6 +178,7 @@ export function Crm3TagsField({ context, item }: FieldProps) {
   return (
     <TagsProperty
       ariaLabel={labels.columns.tags}
+      display="count"
       options={options}
       readOnly
       value={options.map((option) => option.value)}

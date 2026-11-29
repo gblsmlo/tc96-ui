@@ -3,7 +3,7 @@ import type { Tasks5Labels, Tasks5LabelsOverride } from './types'
 
 export const defaultTasks5Labels: Tasks5Labels = {
   ...defaultTasksLabels,
-  savePreference: 'Save preference',
+  description: 'Track the due dates, priorities and assignees of each task.',
 }
 
 export const resolveTasks5Labels = (

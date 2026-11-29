@@ -7,7 +7,6 @@ import {
   type TasksMode,
   type TasksPriority,
   type TasksPriorityFilter,
-  type TasksSearchProps,
   type TasksSort,
   type TasksSortDirection,
   type TasksStatus,
@@ -36,7 +35,7 @@ export interface TasksStoryControls {
 }
 
 export type TasksStoryCallbacks = Pick<
-  TasksBaseProps & TasksSearchProps,
+  TasksBaseProps,
   | 'onAssigneeFilterChange'
   | 'onAssigneesChange'
   | 'onBulkAssigneesChange'
@@ -53,7 +52,6 @@ export type TasksStoryCallbacks = Pick<
   | 'onOpen'
   | 'onPriorityChange'
   | 'onPriorityFilterChange'
-  | 'onSearchChange'
   | 'onSelectedIdsChange'
   | 'onSortChange'
   | 'onStatusChange'
@@ -68,8 +66,21 @@ export interface UseTasksStoryOptions
   bulk?: boolean
   initialSort?: TasksSort
   onQueryChange?: () => void
-  searchable?: boolean
   tasks: readonly TasksTask[]
+}
+
+export function withTasksModes<
+  TMode extends TasksMode,
+  TProps extends { mode: TasksMode; modes: readonly TasksMode[] },
+>(allowed: readonly TMode[], props: TProps) {
+  const isAllowed = (value: TasksMode): value is TMode =>
+    allowed.some((item) => item === value)
+  const { mode, modes, ...rest } = props
+  return {
+    ...rest,
+    ...(isAllowed(mode) ? { mode } : {}),
+    modes: modes.filter(isAllowed),
+  }
 }
 
 export const tasksControlArgs = (
@@ -131,7 +142,7 @@ export const tasksControlArgTypes = (
   modes: {
     control: 'check',
     description:
-      'Passes `modes`: the layout tabs, in the order Lista, Quadro, Tabela; with fewer than two the tabs do not render.',
+      'Passes `modes`: the layout tabs, in the order Lista, Kanban, Tabela; with fewer than two the tabs do not render.',
     options: [...tasksModes],
   },
   openable: {
@@ -195,7 +206,6 @@ export function useTasksStory({
   onPriorityChange,
   onPriorityFilterChange,
   onQueryChange,
-  onSearchChange,
   onSelectedIdsChange,
   onSortChange,
   onStatusChange,
@@ -203,7 +213,6 @@ export function useTasksStory({
   onTagsChange,
   onVisibleColumnsChange,
   openable,
-  searchable,
   sorts,
   tasks,
   visibleColumns: visibleColumnsControl,
@@ -219,7 +228,6 @@ export function useTasksStory({
     initialSort === 'updated' ? 'desc' : 'asc',
   )
   const [selectedIds, setSelectedIds] = useState<string[]>([])
-  const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<TasksStatus | null>(null)
   const [priorityFilter, setPriorityFilter] =
     useState<TasksPriorityFilter | null>(null)
@@ -270,7 +278,6 @@ export function useTasksStory({
     : items
         .filter(
           (task) =>
-            task.title.toLowerCase().includes(search.toLowerCase()) &&
             (!statusFilter || task.status === statusFilter) &&
             (!priorityFilter || (task.priority ?? 'none') === priorityFilter) &&
             (!assigneeFilter || task.assigneeIds.includes(assigneeFilter)) &&
@@ -283,7 +290,7 @@ export function useTasksStory({
   const props = {
     assigneeFilter,
     filtered: Boolean(
-      search || statusFilter || priorityFilter || assigneeFilter || kindFilter,
+      statusFilter || priorityFilter || assigneeFilter || kindFilter,
     ),
     filters: filterIds,
     groupBy,
@@ -348,13 +355,6 @@ export function useTasksStory({
     ),
     onPriorityFilterChange: filter(setPriorityFilter, onPriorityFilterChange),
     onRetry: () => undefined,
-    onSearchChange: searchable
-      ? (next: string) => {
-          setSearch(next)
-          onQueryChange?.()
-          onSearchChange?.(next)
-        }
-      : undefined,
     onSelectedIdsChange: (next: string[]) => {
       setSelectedIds(next)
       onSelectedIdsChange?.(next)
@@ -379,46 +379,75 @@ export function useTasksStory({
       onVisibleColumnsChange?.(next)
     },
     priorityFilter,
-    search,
     selectedIds,
     sort,
     sortDirection,
     sorts,
     statusFilter,
     visibleColumns,
-  } satisfies Partial<TasksBaseProps & TasksSearchProps>
+  } satisfies Partial<TasksBaseProps>
 
   return { collapsedGroupIds, matching, props }
 }
 
-export async function expectEveryTasksLayout(canvasElement: HTMLElement) {
+const tasksModeNames = {
+  datatable: 'Tabela',
+  kanban: 'Kanban',
+  list: 'Lista',
+} as const satisfies Record<TasksMode, string>
+
+const expectTasksLayout = async (
+  canvasElement: HTMLElement,
+  mode: TasksMode,
+) => {
   const canvas = within(canvasElement)
-  const showLayout = async (name: string) => {
-    await userEvent.click(
-      await canvas.findByRole('button', { name: 'Visualização' }),
-    )
-    await userEvent.click(await screen.findByRole('menuitemradio', { name }))
+  if (mode === 'datatable') {
+    await expect(
+      await canvas.findByRole('columnheader', { name: 'Responsáveis' }),
+    ).toBeInTheDocument()
+    return
   }
-  await showLayout('Tabela')
-  await expect(
-    await canvas.findByRole('columnheader', { name: 'Responsáveis' }),
-  ).toBeInTheDocument()
-  await showLayout('Quadro')
   await waitFor(() =>
     expect(
-      canvasElement.querySelector('[data-slot="kanban-column"]'),
+      canvasElement.querySelector(
+        mode === 'kanban'
+          ? '[data-slot="kanban-column"]'
+          : '[data-slot="list-row-header"]',
+      ),
     ).not.toBeNull(),
   )
   await expect(canvas.queryByRole('table')).toBeNull()
-  await showLayout('Lista')
-  await waitFor(() =>
-    expect(
-      canvasElement.querySelector('[data-slot="list-row-header"]'),
-    ).not.toBeNull(),
+}
+
+export async function expectEveryTasksLayout(
+  canvasElement: HTMLElement,
+  modes: readonly TasksMode[],
+) {
+  const canvas = within(canvasElement)
+  await userEvent.click(
+    await canvas.findByRole('button', { name: 'Visualização' }),
   )
-  await expect(
-    canvasElement.querySelector('[data-slot="kanban-column"]'),
-  ).toBeNull()
+  for (const mode of tasksModes)
+    if (modes.includes(mode))
+      await expect(
+        await screen.findByRole('menuitemradio', {
+          name: tasksModeNames[mode],
+        }),
+      ).toBeInTheDocument()
+    else
+      await expect(
+        screen.queryByRole('menuitemradio', { name: tasksModeNames[mode] }),
+      ).toBeNull()
+  await userEvent.keyboard('{Escape}')
+  for (const mode of [...modes].reverse()) {
+    await userEvent.click(
+      await canvas.findByRole('button', { name: 'Visualização' }),
+    )
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: tasksModeNames[mode] }),
+    )
+    await expectTasksLayout(canvasElement, mode)
+  }
 }
 
 type TasksCallbackSpy = ((...args: never[]) => void) | undefined
@@ -436,7 +465,11 @@ async function choosePriority(trigger: HTMLElement, next: { label: string }) {
 }
 
 const rowTitle = (row: Element | null) =>
-  row?.querySelector('[data-slot="list-row-open-trigger"]')?.textContent ?? ''
+  row?.querySelector('[data-slot="list-row-open-trigger"]')?.textContent ||
+  row
+    ?.querySelector('[data-slot="data-table-row-trigger"]')
+    ?.getAttribute('aria-label') ||
+  ''
 
 export async function expectRowPriorityChange(
   canvasElement: HTMLElement,
@@ -446,12 +479,12 @@ export async function expectRowPriorityChange(
   const [trigger] = await canvas.findAllByRole('combobox', {
     name: priorityTrigger,
   })
-  const title = rowTitle(trigger.closest('[data-slot="list-row"], article'))
+  const title = rowTitle(trigger.closest('[data-slot="list-row"], article, tr'))
   await expect(title).not.toBe('')
   const next = otherPriority(trigger)
   await choosePriority(trigger, next)
   await waitFor(() => {
-    const row = [...canvasElement.querySelectorAll('article')].find(
+    const row = [...canvasElement.querySelectorAll('article, tbody tr')].find(
       (item) => rowTitle(item) === title,
     )
     expect(row).toBeDefined()

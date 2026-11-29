@@ -1,5 +1,6 @@
 import {
   CalendarDotsIcon,
+  CaretDownIcon,
   CellSignalHighIcon,
   ClockCounterClockwiseIcon,
   CubeIcon,
@@ -13,8 +14,15 @@ import {
   UserCircleIcon,
   UserIcon,
 } from '@phosphor-icons/react'
+import { Button } from '@tc96/ui/button'
+import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
 import { CollectionToolbar } from '@tc96/ui/patterns/toolbar/components/collection-toolbar'
+import {
+  CollectionToolbarDescription,
+  CollectionToolbarHeading,
+  CollectionToolbarTitle,
+} from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
 import {
   ViewSettings,
   ViewSettingsFieldSection,
@@ -28,19 +36,19 @@ import {
   priorityMeta,
   workflowStatusMeta,
 } from '@tc96/ui/property-meta'
-import type { ReactNode } from 'react'
+import { ToolbarButton } from '@tc96/ui/toolbar'
 import { dataCollectionModeIcons } from '../../shared/collection/data-collection-toolbar'
 import {
   type TasksColumnId,
   type TasksFilterId,
   type TasksGroupBy,
   type TasksKanbanGroupBy,
-  type TasksMode,
   type TasksOption,
   type TasksPerson,
   type TasksPriorityFilter,
   type TasksSort,
   type TasksStatus,
+  type TasksTableMode,
   tasksColumnIds,
   tasksKanbanGroupBys,
   tasksNoGroup,
@@ -48,8 +56,8 @@ import {
   tasksStatuses,
 } from '../shared'
 import { tasksTableToggleableColumns } from '../shared/tasks-columns'
-import { tasksListToggleableColumns } from '../shared/tasks-records'
-import type { Tasks5Labels } from './types'
+import { tasks5ToggleableColumns } from './tasks-5-options'
+import type { Tasks5CreateOption, Tasks5Labels } from './types'
 
 export interface Tasks5ToolbarProps {
   assigneeFilter: string | null
@@ -61,15 +69,15 @@ export interface Tasks5ToolbarProps {
   kinds: readonly TasksOption[]
   labels: Tasks5Labels
   loading: boolean
-  mode: TasksMode
-  modes: readonly TasksMode[]
+  mode: TasksTableMode
+  modes: readonly TasksTableMode[]
   onAssigneeFilterChange?: (assigneeId: string | null) => void
-  onCreate?: () => void
+  createOptions: readonly Tasks5CreateOption[]
+  onCreate?: (optionId?: string) => void
   onGroupByChange: (groupBy: TasksGroupBy | null) => void
   onKindFilterChange?: (kindId: string | null) => void
-  onModeChange: (mode: TasksMode) => void
+  onModeChange: (mode: TasksTableMode) => void
   onPriorityFilterChange?: (priority: TasksPriorityFilter | null) => void
-  onSavePreference?: () => void
   onSortChange?: (sort: TasksSort) => void
   onStatusFilterChange?: (status: TasksStatus | null) => void
   onVisibleColumnsChange?: (columns: TasksColumnId[]) => void
@@ -78,7 +86,6 @@ export interface Tasks5ToolbarProps {
   sort: TasksSort
   sorts: readonly TasksSort[]
   statusFilter: TasksStatus | null
-  viewSwitcher: ReactNode
   visibleColumns: ReadonlySet<TasksColumnId>
 }
 
@@ -89,8 +96,7 @@ const optionIcon = 'size-4'
 const modeIcons = {
   datatable: dataCollectionModeIcons.table,
   kanban: dataCollectionModeIcons.kanban,
-  list: dataCollectionModeIcons.list,
-} as const satisfies Record<TasksMode, ViewSettingsMode['icon']>
+} as const satisfies Record<TasksTableMode, ViewSettingsMode['icon']>
 
 const sortIcons = {
   due: CalendarDotsIcon,
@@ -134,6 +140,36 @@ const iconOption = <TValue extends string>(
   value,
 })
 
+function Tasks5CreateAction({
+  label,
+  onCreate,
+  options,
+}: Readonly<{
+  label: string
+  onCreate: (optionId?: string) => void
+  options: readonly Tasks5CreateOption[]
+}>) {
+  if (options.length === 0)
+    return <Action label={label} onClick={() => onCreate()} />
+
+  return (
+    <Menu>
+      <MenuTrigger render={<ToolbarButton render={<Button type="button" />} />}>
+        {label}
+        <CaretDownIcon aria-hidden="true" />
+      </MenuTrigger>
+      <MenuPopup align="end">
+        {options.map((option) => (
+          <MenuItem key={option.id} onClick={() => onCreate(option.id)}>
+            {option.icon}
+            {option.label}
+          </MenuItem>
+        ))}
+      </MenuPopup>
+    </Menu>
+  )
+}
+
 export function Tasks5Toolbar({
   assigneeFilter,
   filters,
@@ -147,12 +183,12 @@ export function Tasks5Toolbar({
   mode,
   modes,
   onAssigneeFilterChange,
+  createOptions,
   onCreate,
   onGroupByChange,
   onKindFilterChange,
   onModeChange,
   onPriorityFilterChange,
-  onSavePreference,
   onSortChange,
   onStatusFilterChange,
   onVisibleColumnsChange,
@@ -161,7 +197,6 @@ export function Tasks5Toolbar({
   sort,
   sorts,
   statusFilter,
-  viewSwitcher,
   visibleColumns,
 }: Readonly<Tasks5ToolbarProps>) {
   const showStatus = filters.includes('status') && Boolean(onStatusFilterChange)
@@ -186,16 +221,14 @@ export function Tasks5Toolbar({
   const showGroup = groupBys.length > 0
   const showSort = Boolean(onSortChange) && sorts.length > 0
   const viewModes = modes.map(
-    (value): ViewSettingsMode<TasksMode> => ({
+    (value): ViewSettingsMode<TasksTableMode> => ({
       icon: modeIcons[value],
       label: labels.modes[value],
       value,
     }),
   )
   const fields = (
-    mode === 'datatable'
-      ? tasksTableToggleableColumns
-      : tasksListToggleableColumns
+    mode === 'datatable' ? tasksTableToggleableColumns : tasks5ToggleableColumns
   ).map((id) => ({
     icon: columnIcons[id],
     id,
@@ -207,7 +240,16 @@ export function Tasks5Toolbar({
     <CollectionToolbar
       aria-label={labels.toolbar}
       className="min-h-14 flex-wrap gap-y-3"
-      left={viewSwitcher}
+      left={
+        <CollectionToolbarHeading>
+          <CollectionToolbarTitle>{labels.title}</CollectionToolbarTitle>
+          {labels.description ? (
+            <CollectionToolbarDescription>
+              {labels.description}
+            </CollectionToolbarDescription>
+          ) : null}
+        </CollectionToolbarHeading>
+      }
       right={
         loading ? undefined : (
           <>
@@ -228,8 +270,6 @@ export function Tasks5Toolbar({
                   : undefined
               }
               onModeChange={onModeChange}
-              onSavePreference={onSavePreference}
-              savePreferenceLabel={labels.savePreference}
             >
               {showGroup || showSort ? (
                 <ViewSettingsSection label={labels.layoutBy}>
@@ -347,7 +387,11 @@ export function Tasks5Toolbar({
               ) : null}
             </ViewSettings>
             {onCreate ? (
-              <Action label={labels.create} onClick={onCreate} />
+              <Tasks5CreateAction
+                label={labels.create}
+                onCreate={onCreate}
+                options={createOptions}
+              />
             ) : null}
           </>
         )

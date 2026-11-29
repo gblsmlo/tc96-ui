@@ -1,5 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
-import { tasksModes } from '@tc96/ui/blocks/data/tasks/tasks-3'
+import { tasksListModes } from '@tc96/ui/blocks/data/tasks/tasks-3'
 import {
   type TasksStoryControls,
   tasksControlArgs,
@@ -13,7 +13,7 @@ export interface Tasks3Controls extends TasksStoryControls {
 }
 
 export const tasks3ControlArgs: Tasks3Controls = {
-  ...tasksControlArgs('list', tasksModes),
+  ...tasksControlArgs('list', tasksListModes),
   create: 'Nova tarefa',
   groupBy: 'priority',
   headerActions: true,
@@ -21,7 +21,7 @@ export const tasks3ControlArgs: Tasks3Controls = {
 }
 
 export const tasks3ControlArgTypes: Partial<ArgTypes<Tasks3Controls>> = {
-  ...tasksControlArgTypes(tasksModes),
+  ...tasksControlArgTypes(tasksListModes),
   create: {
     control: 'text',
     description:

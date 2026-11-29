@@ -1,19 +1,9 @@
-import {
-  CellSignalHighIcon,
-  CellSignalLowIcon,
-  CellSignalMediumIcon,
-  CheckCircleIcon,
-  CircleDashedIcon,
-  CircleIcon,
-  EyeIcon,
-  RadioButtonIcon,
-  WarningIcon,
-} from '@phosphor-icons/react'
 import type {
   CalendarEventChipTone,
   CollectionDefinition,
   PropertyOption,
 } from '@tc96/ui/patterns'
+import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 
 export type TaskStatus = 'backlog' | 'todo' | 'in-progress' | 'review' | 'done'
 export type TaskPriority = 'urgent' | 'high' | 'medium' | 'low'
@@ -52,32 +42,62 @@ export const peopleById = new Map(people.map((person) => [person.id, person]))
 
 export const statusOptions = [
   {
-    icon: CircleDashedIcon,
+    icon: propertyDisplayIcons.status,
     label: 'Backlog',
     tone: 'neutral',
     value: 'backlog',
   },
-  { icon: CircleIcon, label: 'A fazer', tone: 'neutral', value: 'todo' },
   {
-    icon: RadioButtonIcon,
+    icon: propertyDisplayIcons.status,
+    label: 'A fazer',
+    tone: 'neutral',
+    value: 'todo',
+  },
+  {
+    icon: propertyDisplayIcons.status,
     label: 'Em andamento',
     tone: 'info',
     value: 'in-progress',
   },
-  { icon: EyeIcon, label: 'Em revisão', tone: 'warning', value: 'review' },
-  { icon: CheckCircleIcon, label: 'Concluída', tone: 'success', value: 'done' },
+  {
+    icon: propertyDisplayIcons.status,
+    label: 'Em revisão',
+    tone: 'warning',
+    value: 'review',
+  },
+  {
+    icon: propertyDisplayIcons.status,
+    label: 'Concluída',
+    tone: 'success',
+    value: 'done',
+  },
 ] as const satisfies readonly (PropertyOption & { value: TaskStatus })[]
 
 export const priorityOptions = [
   {
-    icon: WarningIcon,
+    icon: propertyDisplayIcons.priority,
     label: 'Urgente',
     tone: 'danger',
     value: 'urgent',
   },
-  { icon: CellSignalHighIcon, label: 'Alta', tone: 'warning', value: 'high' },
-  { icon: CellSignalMediumIcon, label: 'Média', tone: 'info', value: 'medium' },
-  { icon: CellSignalLowIcon, label: 'Baixa', tone: 'neutral', value: 'low' },
+  {
+    icon: propertyDisplayIcons.priority,
+    label: 'Alta',
+    tone: 'warning',
+    value: 'high',
+  },
+  {
+    icon: propertyDisplayIcons.priority,
+    label: 'Média',
+    tone: 'info',
+    value: 'medium',
+  },
+  {
+    icon: propertyDisplayIcons.priority,
+    label: 'Baixa',
+    tone: 'neutral',
+    value: 'low',
+  },
 ] as const satisfies readonly (PropertyOption & {
   value: TaskPriority
 })[]

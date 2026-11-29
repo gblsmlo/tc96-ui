@@ -1,6 +1,12 @@
 import { ArrowDownIcon, ArrowUpIcon } from '@phosphor-icons/react'
+import { Checkbox } from '@tc96/ui/checkbox'
 import { cn } from '@tc96/utils'
-import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from 'react'
+import type {
+  ComponentProps,
+  ComponentPropsWithoutRef,
+  ReactElement,
+  ReactNode,
+} from 'react'
 
 export type ListViewHeaderProps = ComponentPropsWithoutRef<'div'>
 export type ListViewSortDirection = 'asc' | 'desc'
@@ -14,6 +20,11 @@ export interface ListViewHeaderCellProps
   sortLabel?: string
 }
 
+export interface ListViewHeaderSelectProps
+  extends Omit<ComponentProps<typeof Checkbox>, 'className'> {
+  className?: string
+}
+
 export function ListViewHeader({
   className,
   ...props
@@ -21,7 +32,7 @@ export function ListViewHeader({
   return (
     <div
       className={cn(
-        'flex h-[calc(--spacing(10)-1px)] min-w-0 items-center gap-3 px-4 font-medium text-muted-foreground text-sm',
+        'flex h-[calc(--spacing(10)-1px)] min-w-0 items-center gap-3 whitespace-nowrap px-4 font-medium text-muted-foreground text-sm leading-none',
         className,
       )}
       data-slot="list-view-header-row"
@@ -72,5 +83,20 @@ export function ListViewHeaderCell({
         <span className="truncate">{children}</span>
       )}
     </div>
+  )
+}
+
+export function ListViewHeaderSelect({
+  className,
+  ...props
+}: ListViewHeaderSelectProps): ReactElement {
+  return (
+    <ListViewHeaderCell
+      always
+      className={className}
+      data-slot="list-view-header-select"
+    >
+      <Checkbox {...props} />
+    </ListViewHeaderCell>
   )
 }

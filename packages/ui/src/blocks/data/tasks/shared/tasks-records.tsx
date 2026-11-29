@@ -1,4 +1,3 @@
-import { Checkbox } from '@tc96/ui/checkbox'
 import {
   ListRow,
   ListRowBody,
@@ -13,6 +12,7 @@ import {
 import {
   ListViewHeader,
   ListViewHeaderCell,
+  ListViewHeaderSelect,
 } from '@tc96/ui/patterns/list-view/components/list-view-header'
 import { IconLabelProperty } from '@tc96/ui/patterns/properties/display/icon-label/icon-label-property'
 import { cn } from '@tc96/utils'
@@ -27,7 +27,6 @@ import {
   TasksStatusMark,
   TasksTags,
   TasksTagsField,
-  TasksUpdatedField,
 } from './tasks-fields'
 import type {
   TasksColumnId,
@@ -40,23 +39,41 @@ import type {
 
 const tasksLeadingWidth = 'w-5'
 
-const tasksFieldWidth = {
-  assignees: 'w-40',
-  due: 'w-32',
-  kind: 'w-40',
-  priority: 'w-32',
-  tags: 'w-48',
-  updated: 'w-20',
-} as const satisfies Partial<Record<TasksColumnId, string>>
-
 export const tasksListToggleableColumns: readonly TasksColumnId[] = [
-  'tags',
-  'due',
-  'priority',
   'kind',
+  'priority',
+  'due',
+  'tags',
   'assignees',
-  'updated',
 ]
+
+export function TasksListRowFields({
+  context,
+  item,
+}: Readonly<{ context: TasksFieldContext; item: TasksTask }>) {
+  const { visibleColumns } = context
+  return (
+    <ListRowTrailing>
+      <ListRowField always className="gap-2">
+        {visibleColumns.has('kind') ? (
+          <TasksKindField context={context} item={item} />
+        ) : null}
+        {visibleColumns.has('priority') ? (
+          <TasksPriorityField context={context} item={item} />
+        ) : null}
+        {visibleColumns.has('due') ? (
+          <TasksDueField context={context} item={item} />
+        ) : null}
+        {visibleColumns.has('tags') ? (
+          <TasksTagsField context={context} item={item} />
+        ) : null}
+        {visibleColumns.has('assignees') ? (
+          <TasksAssigneesField context={context} item={item} />
+        ) : null}
+      </ListRowField>
+    </ListRowTrailing>
+  )
+}
 
 export interface TasksListHeaderSelection {
   checked: boolean
@@ -66,7 +83,6 @@ export interface TasksListHeaderSelection {
 
 export interface TasksListHeaderProps {
   labels: TasksLabels
-  visibleColumns: ReadonlySet<TasksColumnId>
   selection?: TasksListHeaderSelection
   onSort?: (column: TasksSortColumn) => void
   sort: TasksSort
@@ -75,7 +91,6 @@ export interface TasksListHeaderProps {
 
 export function TasksListHeader({
   labels,
-  visibleColumns,
   onSort,
   selection,
   sort,
@@ -92,75 +107,36 @@ export function TasksListHeader({
 
   return (
     <ListViewHeader data-slot="tasks-list-header">
-      <ListViewHeaderCell
-        always
-        className={cn(tasksLeadingWidth, '-me-0.5 ps-1')}
-      >
-        {selection ? (
-          <Checkbox
-            aria-label={labels.selectAll}
-            checked={selection.checked}
-            indeterminate={selection.indeterminate}
-            onCheckedChange={(checked) =>
-              selection.onCheckedChange(checked === true)
-            }
-          />
-        ) : null}
-      </ListViewHeaderCell>
-      <ListViewHeaderCell always className="flex-1" {...sortable('title')}>
-        {labels.columns.title}
-      </ListViewHeaderCell>
-      {visibleColumns.has('tags') ? (
-        <ListViewHeaderCell className={tasksFieldWidth.tags}>
-          {labels.columns.tags}
-        </ListViewHeaderCell>
-      ) : null}
-      {visibleColumns.has('due') ? (
+      {selection ? (
+        <ListViewHeaderSelect
+          aria-label={labels.selectAll}
+          checked={selection.checked}
+          className={cn(tasksLeadingWidth, '-me-0.5 ps-1')}
+          indeterminate={selection.indeterminate}
+          onCheckedChange={(checked) =>
+            selection.onCheckedChange(checked === true)
+          }
+        />
+      ) : (
         <ListViewHeaderCell
           always
-          className={tasksFieldWidth.due}
-          {...sortable('due')}
-        >
-          {labels.columns.due}
-        </ListViewHeaderCell>
-      ) : null}
-      {visibleColumns.has('priority') ? (
-        <ListViewHeaderCell
-          className={tasksFieldWidth.priority}
-          {...sortable('priority')}
-        >
-          {labels.columns.priority}
-        </ListViewHeaderCell>
-      ) : null}
-      {visibleColumns.has('kind') ? (
-        <ListViewHeaderCell
-          className={tasksFieldWidth.kind}
-          {...sortable('kind')}
-        >
-          {labels.columns.kind}
-        </ListViewHeaderCell>
-      ) : null}
-      {visibleColumns.has('assignees') ? (
-        <ListViewHeaderCell className={tasksFieldWidth.assignees}>
-          {labels.columns.assignees}
-        </ListViewHeaderCell>
-      ) : null}
-      {visibleColumns.has('updated') ? (
-        <ListViewHeaderCell
-          className={tasksFieldWidth.updated}
-          {...sortable('updated')}
-        >
-          {labels.columns.updated}
-        </ListViewHeaderCell>
-      ) : null}
+          className={cn(tasksLeadingWidth, '-me-0.5 ps-1')}
+        />
+      )}
+      <ListViewHeaderCell
+        always
+        className="min-w-80 flex-1"
+        {...sortable('title')}
+      >
+        {labels.columns.title}
+      </ListViewHeaderCell>
     </ListViewHeader>
   )
 }
 
 export const renderTasksListRow =
   (context: TasksFieldContext) => (task: TasksTask) => {
-    const { labels, onOpen, onSelectedChange, selectedIds, visibleColumns } =
-      context
+    const { labels, onOpen, onSelectedChange, selectedIds } = context
     const selected = selectedIds.has(task.id)
     return (
       <ListRow
@@ -205,38 +181,7 @@ export const renderTasksListRow =
             </ListRowTitle>
           </ListRowHeader>
         </ListRowBody>
-        <ListRowTrailing className="gap-3">
-          {visibleColumns.has('tags') ? (
-            <ListRowField className={tasksFieldWidth.tags}>
-              <TasksTagsField context={context} item={task} />
-            </ListRowField>
-          ) : null}
-          {visibleColumns.has('due') ? (
-            <ListRowField always className={tasksFieldWidth.due}>
-              <TasksDueField context={context} item={task} />
-            </ListRowField>
-          ) : null}
-          {visibleColumns.has('priority') ? (
-            <ListRowField className={tasksFieldWidth.priority}>
-              <TasksPriorityField context={context} item={task} />
-            </ListRowField>
-          ) : null}
-          {visibleColumns.has('kind') ? (
-            <ListRowField className={tasksFieldWidth.kind}>
-              <TasksKindField context={context} item={task} />
-            </ListRowField>
-          ) : null}
-          {visibleColumns.has('assignees') ? (
-            <ListRowField className={tasksFieldWidth.assignees}>
-              <TasksAssigneesField context={context} item={task} />
-            </ListRowField>
-          ) : null}
-          {visibleColumns.has('updated') ? (
-            <ListRowField className={tasksFieldWidth.updated}>
-              <TasksUpdatedField context={context} item={task} />
-            </ListRowField>
-          ) : null}
-        </ListRowTrailing>
+        <TasksListRowFields context={context} item={task} />
       </ListRow>
     )
   }

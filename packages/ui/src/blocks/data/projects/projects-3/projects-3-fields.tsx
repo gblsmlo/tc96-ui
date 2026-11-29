@@ -214,6 +214,7 @@ export function Projects3TagsField({ context, item, variant }: FieldProps) {
     return (
       <TagsProperty
         ariaLabel={labels.columns.tags}
+        display="count"
         options={selected}
         readOnly
         value={selected.map((option) => option.value)}
@@ -224,6 +225,7 @@ export function Projects3TagsField({ context, item, variant }: FieldProps) {
   return (
     <TagsProperty
       ariaLabel={labels.columns.tags}
+      display="count"
       isLoading={tagsLoading}
       labels={labels.tagPicker}
       onValueChange={(tagIds) => onTagsChange(item.id, [...tagIds])}
