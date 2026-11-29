@@ -12,6 +12,7 @@ import {
 import {
   RecordGroup,
   RecordGroupFilter,
+  type RecordGroupFilterValues,
   RecordGroupLink,
   type RecordGroupVariant,
 } from '@tc96/ui/patterns'
@@ -119,12 +120,23 @@ const feed: readonly FeedEntry[] = [
   },
 ]
 
-const kindFilterOptions = [
-  { label: 'Publicações', value: 'publication' },
-  { label: 'Andamentos', value: 'movement' },
-] as const
-
-const readFilterOptions = [{ label: 'Só não lidos', value: 'unread' }] as const
+const filters = [
+  {
+    allLabel: 'Todos os tipos',
+    id: 'kind',
+    label: 'Tipo',
+    options: [
+      { label: 'Publicações', value: 'publication' },
+      { label: 'Andamentos', value: 'movement' },
+    ],
+  },
+  {
+    allLabel: 'Lidos e não lidos',
+    id: 'reading',
+    label: 'Leitura',
+    options: [{ label: 'Só não lidos', value: 'unread' }],
+  },
+]
 
 const sortOptions: readonly { label: string; value: FeedSort }[] = [
   { label: 'Mais recentes', value: 'newest' },
@@ -291,13 +303,14 @@ export function FilteredFeedGroup({
   variant,
 }: Readonly<{ title: string; variant: RecordGroupVariant }>) {
   const { isUnread, openReader, reader } = useFeed()
-  const [kinds, setKinds] = useState<string[]>(['publication', 'movement'])
-  const [reading, setReading] = useState<string[]>([])
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const kinds = filterValues.kind ?? []
+  const reading = filterValues.reading ?? []
   const [sort, setSort] = useState<FeedSort>('newest')
   const visible = feed
     .filter(
       (entry) =>
-        kinds.includes(entry.kind) &&
+        (kinds.length === 0 || kinds.includes(entry.kind)) &&
         (!reading.includes('unread') || isUnread(entry)),
     )
     .sort((a, b) =>
@@ -309,23 +322,14 @@ export function FilteredFeedGroup({
       <RecordGroup
         actions={
           <RecordGroupFilter
+            clearLabel="Limpar filtros"
+            filterLabel="Filtros"
+            filters={filters}
+            filterValues={filterValues}
             label="Filtrar e ordenar publicações e andamentos"
-            sections={[
-              {
-                label: 'Tipo',
-                onChange: setKinds,
-                options: kindFilterOptions,
-                value: kinds,
-              },
-              {
-                label: 'Leitura',
-                onChange: setReading,
-                options: readFilterOptions,
-                value: reading,
-              },
-            ]}
+            onFilterValuesChange={setFilterValues}
             onSortChange={(next) => setSort(next as FeedSort)}
-            sortLabel="Ordenar por"
+            sortLabel="Ordenar"
             sortOptions={sortOptions}
             sortValue={sort}
           />

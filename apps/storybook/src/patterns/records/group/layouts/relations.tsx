@@ -23,6 +23,7 @@ import {
 import {
   RecordGroup,
   RecordGroupFilter,
+  type RecordGroupFilterValues,
   RecordGroupItem,
   RecordGroupLink,
   RecordGroupSubgroup,
@@ -128,7 +129,14 @@ const recordTypes: readonly {
   { icon: CheckSquareIcon, label: 'Tarefas', value: 'task' },
 ]
 
-const typeOptions = recordTypes.map(({ label, value }) => ({ label, value }))
+const filters = [
+  {
+    allLabel: 'Todos os tipos',
+    id: 'type',
+    label: 'Tipo',
+    options: recordTypes.map(({ label, value }) => ({ label, value })),
+  },
+]
 
 const sortOptions: readonly { label: string; value: RelationsSort }[] = [
   { label: 'Nome', value: 'name' },
@@ -441,12 +449,13 @@ export function RelationsMenuGroup({
   variant,
 }: Readonly<{ title: string; variant: RecordGroupVariant }>) {
   const [linked, setLinked] = useState(records)
-  const [types, setTypes] = useState<RecordType[]>(
-    recordTypes.map((type) => type.value),
-  )
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const types = filterValues.type ?? []
   const [sort, setSort] = useState<RelationsSort>('name')
   const groups = groupsOf(
-    linked.filter((record) => types.includes(record.type)),
+    linked.filter(
+      (record) => types.length === 0 || types.includes(record.type),
+    ),
     sort,
   )
 
@@ -455,13 +464,14 @@ export function RelationsMenuGroup({
       actions={
         <>
           <RecordGroupFilter
-            filterLabel="Tipo"
-            filterOptions={typeOptions}
-            filterValue={types}
+            clearLabel="Limpar filtros"
+            filterLabel="Filtros"
+            filters={filters}
+            filterValues={filterValues}
             label="Filtrar e ordenar vínculos"
-            onFilterChange={(next) => setTypes(next as RecordType[])}
+            onFilterValuesChange={setFilterValues}
             onSortChange={(next) => setSort(next as RelationsSort)}
-            sortLabel="Ordenar por"
+            sortLabel="Ordenar"
             sortOptions={sortOptions}
             sortValue={sort}
           />

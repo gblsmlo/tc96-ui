@@ -7,9 +7,9 @@ import * as ApiReferenceStories from './api-reference.stories.tsx'
 
 A titled, collapsible group of rows on a record page: the details of a contact, the installments of a contract, the documents of a case, the indicators of a campaign. Reach for it when a record shows several blocks of fields, links or items that the user can fold away. The consumer passes the rows, the copy, the link targets and, when it wants to, the collapse state; the group never fetches, navigates, edits a value, filters or sorts.
 
-The other pages of `Patterns/Records/Group`: [Playground](?path=/story/patterns-records-group-playground--playground) to try the title, the variant, the header and the optional parts, [Stories](?path=/story/patterns-records-group-stories--variants) for the three variants side by side, the empty group and the loading group, [Behavior](?path=/story/patterns-records-group-behavior--title-wraps-beside-the-actions) for the tests, and [Layouts](?path=/story/patterns-records-group-layouts--property-rows) for how rows, items, links, metrics and subgroups combine, from property rows to the finance, tasks and court groups of a legal record. One group per job on a record page, with real content, is a block under `Blocks/Application/Record Group`: [RecordGroup1](?path=/story/blocks-application-record-group-recordgroup1--record-group-1) tasks, [RecordGroup2](?path=/story/blocks-application-record-group-recordgroup2--record-group-2) commands, [RecordGroup3](?path=/story/blocks-application-record-group-recordgroup3--record-group-3) details edited in place, [RecordGroup4](?path=/story/blocks-application-record-group-recordgroup4--record-group-4) a document list with a create action, [RecordGroup5](?path=/story/blocks-application-record-group-recordgroup5--record-group-5) versions, [RecordGroup6](?path=/story/blocks-application-record-group-recordgroup6--record-group-6) linked records, [RecordGroup7](?path=/story/blocks-application-record-group-recordgroup7--record-group-7) billing, [RecordGroup8](?path=/story/blocks-application-record-group-recordgroup8--record-group-8) a lead stage, [RecordGroup9](?path=/story/blocks-application-record-group-recordgroup9--record-group-9) indicators, [RecordGroup10](?path=/story/blocks-application-record-group-recordgroup10--record-group-10) activity and [RecordGroup11](?path=/story/blocks-application-record-group-recordgroup11--record-group-11) notes.
+The other pages of `Patterns/Records/Group`: [Playground](?path=/story/patterns-records-group-playground--playground) to try the title, the variant, the header and the optional parts, [Stories](?path=/story/patterns-records-group-stories--variants) for the three variants side by side, the empty group and the loading group, [Behavior](?path=/story/patterns-records-group-behavior--title-wraps-beside-the-actions) for the tests, and [Layouts](?path=/story/patterns-records-group-layouts--property-rows) for how rows, items, links, metrics and subgroups combine, from property rows to the finance, tasks and court groups of a legal record. One group per job on a record page, with real content, is a block under `Blocks/Application/Record Group`, by category: Activity ([RecordGroupActivity1](?path=/story/blocks-application-record-group-activity-recordgroupactivity1--record-group-activity-1) the activity feed), Details, Finance, Lead, Metrics, Indicators, Documents and Automation; every block passes its rows and callbacks to this shell.
 
-Used in: [Templates/Contact Detail](?path=/story/templates-contact-detail--default) composes its detail blocks from `RecordGroup` and `RecordGroupRow`, and [Blocks/Application/Record Dialog/Agenda/RecordDialog1](?path=/story/blocks-application-record-dialog-agenda-recorddialog1-playground--playground) lays out its fields as `RecordGroupRow`s. [Patterns/Checklist](?path=/docs/patterns-checklist-api-reference--api-reference) links to [RecordGroup1](?path=/story/blocks-application-record-group-recordgroup1--record-group-1), a `plain` `Checklist` inside a group.
+Used in: [Templates/Contact Detail](?path=/story/templates-contact-detail--default) composes its detail blocks from `RecordGroup` and `RecordGroupRow`, and [Blocks/Application/Record Dialog/Agenda/RecordDialog1](?path=/story/blocks-application-record-dialog-agenda-recorddialog1-playground--playground) lays out its fields as `RecordGroupRow`s.
 
 ## Import
 
@@ -65,7 +65,7 @@ In `card` a `Card` (`data-slot="card"`) wraps the header and the panel; in `inse
 
 ## RecordGroup
 
-A titled group that folds its body. Renders a `section` named by an `h2` that wraps the collapse trigger, with an optional `actions` slot beside the title, the body and an optional `footer` below it. Controlled when `open` is passed, uncontrolled from `defaultOpen` otherwise; its only state is that uncontrolled collapse.
+The shell of a record group: a titled group that folds its body. Renders a `section` named by an `h2` that wraps the collapse trigger and an optional `count`, the header actions beside the title (an extra `actions` slot, then `viewAll`, `filter` and `add`), the body with its error and empty texts and an optional `footer` below it. Controlled when `open` is passed, uncontrolled from `defaultOpen` otherwise; its only state is that uncontrolled collapse.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -74,8 +74,14 @@ A titled group that folds its body. Renders a `section` named by an `h2` that wr
 | `open` | `boolean` | - | Controls whether the group is open; the group then changes only when `open` does. |
 | `defaultOpen` | `boolean` | `true` | Sets whether an uncontrolled group starts open. |
 | `onOpenChange` | `(open: boolean) => void` | - | Called when the trigger toggles the group, controlled or not. |
+| `count` | `ReactNode` | - | Renders after the title, muted and `tabular-nums`, inside the trigger, so it is part of the name; hidden while `loading`. |
 | `empty` | `boolean` | `false` | When true, starts the group closed, drops the vertical padding of the body and sets `data-empty`. |
-| `actions` | `ReactNode` | - | Renders controls beside the title, outside the trigger; they stay visible when the group is closed. |
+| `emptyLabel` | `ReactNode` | - | Renders as muted text at the top of the body while `empty`, not `loading` and without `error`. |
+| `error` | `ReactNode` | - | Renders an alert at the top of the body; it wins over `empty`. |
+| `viewAll` | `{ label: string, onClick: () => void }` | - | Renders a ghost View all button after `actions`. |
+| `filter` | `RecordGroupFilterProps` | - | Renders `RecordGroupFilter` after View all. |
+| `add` | `RecordGroupAdd` | - | Renders the `+` last: a `RecordGroupAction` that calls `onClick`, or with `items` a menu of types that reports the chosen id through `onSelect`; `icon` replaces `PlusIcon`, and an empty `items` renders nothing. |
+| `actions` | `ReactNode` | - | Renders a group's own command beside the title, before the standard actions, outside the trigger; the actions stay visible when the group is closed. |
 | `actionsAlign` | `"between"` or `"start"` | `"between"` | Places `actions` at the end of the header, or 8px after the title. |
 | `chevron` | `"start"` or `"end"` | `"start"` | Places the chevron before the title or right after it, inside the trigger. |
 | `collapsible` | `boolean` | `true` | When false, renders the title in the `h2` with no button and no chevron and the body and `footer` always shown; `open`, `defaultOpen`, `onOpenChange` and `chevron` are ignored. |
@@ -94,7 +100,9 @@ A titled group that folds its body. Renders a `section` named by an `h2` that wr
 | `data-slot` | `"record-group-header"` | Selects the header |
 | `data-actions-align` | `"between"` or `"start"` | Always present on the header |
 | `data-panel-open` | present on the trigger while open | Rotates the chevron |
-| `data-slot` | `"record-group-actions"` | Selects the wrapper of `actions`; it renders only with `actions` |
+| `data-slot` | `"record-group-actions"` | Selects the wrapper of the header actions; it renders only with `actions`, `viewAll`, `filter` or `add` |
+| `data-slot` | `"record-group-count"`, `"record-group-view-all"`, `"record-group-add"` | Select the count, the View all button and the popup of the add menu |
+| `data-slot` | `"record-group-error"`, `"record-group-empty"` | Select the error alert and the empty text |
 | `data-slot` | `"collapsible-panel"` | Selects the panel; it is unmounted while closed |
 | `data-starting-style`, `data-ending-style` | present during the 200ms height transition | Set on the `section`, the trigger and the panel while it opens or closes |
 | `data-slot` | `"record-group-content"` | Selects the body, a `div` |
@@ -266,28 +274,28 @@ The button keeps the `Button` attributes (`data-slot="button"`).
 
 ## RecordGroupFilter
 
-The filter of a group, for the `actions` slot. Renders a ghost icon button named by `label` that opens a menu, also named by `label`, with a group of checkbox items per section and a group of radio items for the sort. It is controlled and applies nothing: the consumer filters and sorts the rows it passes, and passes `empty` to the group when none is left.
+The filter of a group, the same popover as `ViewSettings` in a collection toolbar, rendered by the `filter` prop of `RecordGroup`. A ghost icon button named by `label` opens a menu, also named by `label`, with a section (`filterLabel`) holding one submenu per field, a sort submenu that shows the current option after `sortLabel`, and Clear filters. It is controlled and applies nothing: the consumer filters and sorts the rows it passes.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` | required | Names the button and the menu. |
-| `filterOptions` | `RecordGroupFilterOption[]` | - | Sets the checkboxes of the first section; without it the section does not render. |
-| `filterValue` | `string[]` | `[]` | Sets the checked values of the first section. |
-| `onFilterChange` | `(value: string[]) => void` | - | Called with the checked values of the first section, in option order. |
-| `filterLabel` | `ReactNode` | - | Sets the group label of the first section. |
-| `sections` | `RecordGroupFilterSection[]` | `[]` | Adds checkbox sections after the first, each with its own `label`, `options`, `value` and `onChange`. |
-| `sortOptions` | `RecordGroupFilterOption[]` | - | Sets the radio items of the sort; without it the sort does not render. |
-| `sortValue` | `string` | - | Sets the chosen sort. |
+| `filters` | `RecordGroupFilterField[]` | `[]` | Sets one submenu per field; without it the section and Clear filters do not render. |
+| `filterValues` | `RecordGroupFilterValues` | `{}` | Sets the selected values per field id; an empty or missing list leaves the field unfiltered, with its all item checked. |
+| `onFilterValuesChange` | `(values: RecordGroupFilterValues) => void` | - | Called with every field's values when one changes, and with `{}` from Clear filters. |
+| `filterLabel` | `string` | `label` | Sets the label of the filter section. |
+| `clearLabel` | `string` | - | Renders Clear filters at the end; it keeps the menu open and is disabled while nothing is selected. |
+| `sortOptions` | `RecordGroupFilterOption[]` | - | Sets the radio items of the sort submenu; without it the sort does not render. |
+| `sortValue` | `string` | - | Sets the chosen sort, shown on the submenu trigger. |
 | `onSortChange` | `(value: string) => void` | - | Called with the chosen sort value. |
-| `sortLabel` | `ReactNode` | - | Sets the label of the sort, which names the sort group. |
+| `sortLabel` | `string` | `label` | Sets the label of the sort submenu trigger. |
 
-An option is `{ label: ReactNode, value: string }`. A section is `{ label: ReactNode, options: RecordGroupFilterOption[], value: string[], onChange: (value: string[]) => void }`; each one renders a `MenuGroup` with its `label` as the `MenuGroupLabel` and one `MenuCheckboxItem` per option. The menu is the COSS `Menu`, as in `UI/Menu/Usages/View Settings`: 224px wide, aligned to the end of the button, with a separator between consecutive groups; checking an item or choosing a sort does not close it, and `Escape` does.
+A field is `{ id, label, allLabel, icon?, options }` and an option is `{ label: string, value: string, icon? }`, the `ViewSettingsFilter` and `ViewSettingsOption` of `Patterns/ViewSettings`. While values are selected the trigger shows their count after the icon, is named `label (count)` and carries `data-active="true"`.
 
 | Attribute | Values | Description |
 | --- | --- | --- |
 | `data-slot` | `"record-group-filter"` | Selects the menu popup, which carries it in place of `"menu-popup"` |
-| `data-slot` | `"record-group-filter-options"` | Selects each checkbox group, in place of `"menu-group"` |
-| `data-slot` | `"record-group-filter-sort"` | Selects the sort group, in place of `"menu-group"` |
+| `data-slot` | `"record-group-filter-trigger"` | Selects the trigger |
+| `data-active` | `"true"` while a value is selected | Set on the trigger |
 
 ## RecordGroupDivider
 
@@ -328,8 +336,10 @@ With `color` the background is the color at 8% and the text is the color mixed 9
 | `RecordGroupActionsAlign` | `type` | `"between"` or `"start"`. |
 | `RecordGroupRowAlign` | `type` | `"between"` or `"start"`. |
 | `RecordGroupMetricsColumns` | `type` | `1` or `2`. |
-| `RecordGroupFilterOption` | `type` | One option of a filter or sort list: `label` and `value`. |
-| `RecordGroupFilterSection` | `type` | One checkbox section of `RecordGroupFilter`: `label`, `options`, `value` and `onChange`. |
+| `RecordGroupFilterField` | `type` | One field of `RecordGroupFilter`: `id`, `label`, `allLabel`, `options` and an optional `icon`. |
+| `RecordGroupFilterOption` | `type` | One option of a field or of the sort: `label`, `value` and an optional `icon`. |
+| `RecordGroupFilterValues` | `type` | The selected values per field id. |
+| `RecordGroupAdd`, `RecordGroupAddItem`, `RecordGroupViewAll` | `type` | The `add` prop, one type of its menu, and the `viewAll` prop. |
 
 ## Accessibility and theme
 

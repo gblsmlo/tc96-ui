@@ -23,6 +23,7 @@ import {
   RecordGroup,
   RecordGroupAction,
   RecordGroupFilter,
+  type RecordGroupFilterValues,
   RecordGroupItem,
   RecordGroupLink,
   type RecordGroupVariant,
@@ -33,8 +34,6 @@ import { type ReactNode, useState } from 'react'
 type Modality = 'in_person' | 'video' | 'phone'
 
 type EventStatus = 'scheduled' | 'today' | 'cancelled' | 'done'
-
-type EventsPeriod = 'upcoming' | 'past'
 
 type EventsSort = 'date-asc' | 'date-desc'
 
@@ -77,15 +76,26 @@ const eventStatus = {
   today: { color: 'var(--warning-foreground)', label: 'Hoje' },
 } as const
 
-const modalityOptions: readonly { label: string; value: Modality }[] = [
-  { label: 'Presencial', value: 'in_person' },
-  { label: 'Vídeo', value: 'video' },
-  { label: 'Telefone', value: 'phone' },
-]
-
-const periodOptions: readonly { label: string; value: EventsPeriod }[] = [
-  { label: 'Próximos', value: 'upcoming' },
-  { label: 'Passados', value: 'past' },
+const filters = [
+  {
+    allLabel: 'Todas as modalidades',
+    id: 'modality',
+    label: 'Modalidade',
+    options: [
+      { label: 'Presencial', value: 'in_person' },
+      { label: 'Vídeo', value: 'video' },
+      { label: 'Telefone', value: 'phone' },
+    ],
+  },
+  {
+    allLabel: 'Todos os períodos',
+    id: 'period',
+    label: 'Período',
+    options: [
+      { label: 'Próximos', value: 'upcoming' },
+      { label: 'Passados', value: 'past' },
+    ],
+  },
 ]
 
 const sortOptions: readonly { label: string; value: EventsSort }[] = [
@@ -280,18 +290,16 @@ export function EventsMenuGroup({
   variant,
 }: Readonly<{ title: string; variant: RecordGroupVariant }>) {
   const [list, setList] = useState(events)
-  const [modalities, setModalities] = useState<Modality[]>(
-    modalityOptions.map((option) => option.value),
-  )
-  const [periods, setPeriods] = useState<EventsPeriod[]>(
-    periodOptions.map((option) => option.value),
-  )
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const modalities = filterValues.modality ?? []
+  const periods = filterValues.period ?? []
   const [sort, setSort] = useState<EventsSort>('date-asc')
   const visible = list
     .filter(
       (event) =>
-        modalities.includes(event.modality) &&
-        periods.includes(isPast(event) ? 'past' : 'upcoming'),
+        (modalities.length === 0 || modalities.includes(event.modality)) &&
+        (periods.length === 0 ||
+          periods.includes(isPast(event) ? 'past' : 'upcoming')),
     )
     .sort((a, b) =>
       sort === 'date-desc'
@@ -310,23 +318,14 @@ export function EventsMenuGroup({
       actions={
         <>
           <RecordGroupFilter
+            clearLabel="Limpar filtros"
+            filterLabel="Filtros"
+            filters={filters}
+            filterValues={filterValues}
             label="Filtrar e ordenar eventos"
-            sections={[
-              {
-                label: 'Modalidade',
-                onChange: (next) => setModalities(next as Modality[]),
-                options: modalityOptions,
-                value: modalities,
-              },
-              {
-                label: 'Período',
-                onChange: (next) => setPeriods(next as EventsPeriod[]),
-                options: periodOptions,
-                value: periods,
-              },
-            ]}
+            onFilterValuesChange={setFilterValues}
             onSortChange={(next) => setSort(next as EventsSort)}
-            sortLabel="Ordenar por"
+            sortLabel="Ordenar"
             sortOptions={sortOptions}
             sortValue={sort}
           />

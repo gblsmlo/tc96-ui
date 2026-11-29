@@ -1,20 +1,25 @@
 import {
-  createRecordGroup6Catalog,
-  type RecordGroup6LabelsOverride,
-  type RecordGroup6Link,
-} from '@tc96/ui/blocks/application/record-group/record-group-6'
+  createRecordGroupDocuments3Catalog,
+  type RecordGroupDocuments3Labels,
+  type RecordGroupDocuments3Link,
+} from '@tc96/ui/blocks/application/record-group/documents/record-group-documents-3'
+import type {
+  RecordGroupFilterField,
+  RecordGroupFilterOption,
+} from '@tc96/ui/patterns/records/group/core'
+import { shellLabels } from './shell.tsx'
 
-export const installmentCatalog = createRecordGroup6Catalog({
-  status: { overdue: 'Atrasada', paid: 'Paga', scheduled: 'Prevista' },
+export const installmentCatalog = createRecordGroupDocuments3Catalog({
+  status: { overdue: 'Vencida', paid: 'Paga', pending: 'A vencer' },
 })
 
-export const installmentLinks: readonly RecordGroup6Link[] = [
+export const installmentLinks: readonly RecordGroupDocuments3Link[] = [
   {
     href: '#/lancamentos/parcela-1',
     id: 'parcela-1',
     kind: 'record',
     label: 'Parcela 1',
-    meta: '10/09/2026',
+    meta: '10 set',
     status: 'paid',
   },
   {
@@ -22,7 +27,7 @@ export const installmentLinks: readonly RecordGroup6Link[] = [
     id: 'parcela-2',
     kind: 'record',
     label: 'Parcela 2',
-    meta: '10/10/2026',
+    meta: '10 out',
     status: 'overdue',
   },
   {
@@ -30,27 +35,59 @@ export const installmentLinks: readonly RecordGroup6Link[] = [
     id: 'parcela-3',
     kind: 'record',
     label: 'Parcela 3',
-    meta: '10/11/2026',
-    status: 'scheduled',
+    meta: '10 nov',
+    status: 'pending',
   },
 ]
 
-export const documentLinks: readonly RecordGroup6Link[] = [
+export const documentLinks: readonly RecordGroupDocuments3Link[] = [
   {
     href: '#/documentos/contrato-assinado.pdf',
     id: 'contrato-assinado',
     kind: 'file',
     label: 'contrato-assinado.pdf',
-    meta: 'PDF · 12/08/2026',
+    meta: 'PDF · 12 ago',
   },
 ]
 
-export const installmentLabels: RecordGroup6LabelsOverride = {
-  empty: 'Sem parcelas',
+export const installmentLabels: Partial<RecordGroupDocuments3Labels> = {
+  ...shellLabels,
+  add: 'Adicionar parcela',
+  empty: 'Nenhuma parcela ainda',
+  loading: 'Carregando parcelas',
   title: 'Parcelas',
 }
 
-export const documentLabels: RecordGroup6LabelsOverride = {
-  empty: 'Sem documento assinado',
+export const documentLabels: Partial<RecordGroupDocuments3Labels> = {
+  ...shellLabels,
+  empty: 'Nenhum documento assinado ainda',
+  loading: 'Carregando documento',
   title: 'Documento',
 }
+
+export const installmentStatusOf = (link: RecordGroupDocuments3Link) =>
+  link.status ?? ''
+
+export const installmentFilters: readonly RecordGroupFilterField[] = [
+  {
+    allLabel: 'Todos os status',
+    id: 'status',
+    label: 'Status',
+    options: [
+      { label: 'Paga', value: 'paid' },
+      { label: 'Vencida', value: 'overdue' },
+      { label: 'A vencer', value: 'pending' },
+    ],
+  },
+]
+
+export const installmentSortOptions: readonly RecordGroupFilterOption[] = [
+  { label: 'Vencimento', value: 'due' },
+  { label: 'Nome (Z-A)', value: 'name-desc' },
+]
+
+export const compareInstallments = (
+  a: RecordGroupDocuments3Link,
+  b: RecordGroupDocuments3Link,
+  sort: string,
+) => (sort === 'name-desc' ? b.label.localeCompare(a.label) : 0)

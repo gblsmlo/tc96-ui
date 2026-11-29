@@ -1,114 +1,96 @@
 'use client'
 
-import { FunnelSimpleIcon } from '@phosphor-icons/react'
+import {
+  ArrowCounterClockwiseIcon,
+  FunnelSimpleIcon,
+  SortAscendingIcon,
+} from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import {
   Menu,
-  MenuCheckboxItem,
-  MenuGroup,
-  MenuGroupLabel,
+  MenuItem,
   MenuPopup,
-  MenuRadioGroup,
-  MenuRadioItem,
   MenuSeparator,
   MenuTrigger,
 } from '@tc96/ui/menu'
-import { Fragment, type ReactElement } from 'react'
-import type {
-  RecordGroupFilterProps,
-  RecordGroupFilterSection,
+import type { ReactElement } from 'react'
+import { ViewSettingsFilterSection } from '../../../../view-settings/components/view-settings-filter-section'
+import { ViewSettingsSubmenu } from '../../../../view-settings/components/view-settings-submenu'
+import {
+  countActiveRecordGroupFilters,
+  type RecordGroupFilterProps,
 } from '../../core'
 
-function FilterSection({
-  label,
-  onChange,
-  options,
-  value,
-}: Readonly<RecordGroupFilterSection>): ReactElement {
-  return (
-    <MenuGroup data-slot="record-group-filter-options">
-      <MenuGroupLabel>{label}</MenuGroupLabel>
-      {options.map((option) => (
-        <MenuCheckboxItem
-          checked={value.includes(option.value)}
-          key={option.value}
-          onCheckedChange={(checked) =>
-            onChange(
-              options
-                .map((item) => item.value)
-                .filter((item) =>
-                  item === option.value ? checked : value.includes(item),
-                ),
-            )
-          }
-        >
-          {option.label}
-        </MenuCheckboxItem>
-      ))}
-    </MenuGroup>
-  )
-}
-
 export function RecordGroupFilter({
+  clearLabel,
   filterLabel,
-  filterOptions,
-  filterValue = [],
+  filters = [],
+  filterValues = {},
   label,
-  onFilterChange,
+  onFilterValuesChange,
   onSortChange,
-  sections = [],
   sortLabel,
   sortOptions,
   sortValue,
 }: Readonly<RecordGroupFilterProps>): ReactElement {
-  const filterSections: readonly RecordGroupFilterSection[] = filterOptions
-    ? [
-        {
-          label: filterLabel,
-          onChange: (value) => onFilterChange?.(value),
-          options: filterOptions,
-          value: filterValue,
-        },
-        ...sections,
-      ]
-    : sections
+  const activeCount = countActiveRecordGroupFilters(filterValues)
+  const hasFilters = filters.length > 0
+  const hasSort = Boolean(sortOptions?.length)
 
   return (
     <Menu>
       <MenuTrigger
-        aria-label={label}
-        render={<Button size="icon-sm" variant="ghost" />}
+        aria-label={activeCount ? `${label} (${activeCount})` : label}
+        data-active={activeCount ? 'true' : undefined}
+        data-slot="record-group-filter-trigger"
+        render={
+          <Button size={activeCount ? 'sm' : 'icon-sm'} variant="ghost" />
+        }
       >
         <FunnelSimpleIcon aria-hidden="true" />
+        {activeCount ? (
+          <span aria-hidden="true" className="tabular-nums">
+            {activeCount}
+          </span>
+        ) : null}
       </MenuTrigger>
       <MenuPopup
         align="end"
         aria-label={label}
-        className="w-56"
+        className="w-64"
         data-slot="record-group-filter"
       >
-        {filterSections.map((section, index) => (
-          <Fragment key={section.options.map((option) => option.value).join()}>
-            {index > 0 ? <MenuSeparator /> : null}
-            <FilterSection {...section} />
-          </Fragment>
-        ))}
-        {sortOptions ? (
+        {hasFilters ? (
+          <ViewSettingsFilterSection
+            filters={filters}
+            filterValues={filterValues}
+            label={filterLabel ?? label}
+            onFilterValuesChange={(values) => onFilterValuesChange?.(values)}
+          />
+        ) : null}
+        {hasSort ? (
           <>
-            {filterSections.length > 0 ? <MenuSeparator /> : null}
-            <MenuGroup data-slot="record-group-filter-sort">
-              <MenuGroupLabel>{sortLabel}</MenuGroupLabel>
-              <MenuRadioGroup
-                onValueChange={(value) => onSortChange?.(String(value))}
-                value={sortValue}
-              >
-                {sortOptions.map((option) => (
-                  <MenuRadioItem key={option.value} value={option.value}>
-                    {option.label}
-                  </MenuRadioItem>
-                ))}
-              </MenuRadioGroup>
-            </MenuGroup>
+            {hasFilters ? <MenuSeparator /> : null}
+            <ViewSettingsSubmenu
+              icon={SortAscendingIcon}
+              label={sortLabel ?? label}
+              onValueChange={(value) => onSortChange?.(value)}
+              options={sortOptions ?? []}
+              value={sortValue}
+            />
+          </>
+        ) : null}
+        {hasFilters && clearLabel ? (
+          <>
+            <MenuSeparator />
+            <MenuItem
+              closeOnClick={false}
+              disabled={!activeCount}
+              onClick={() => onFilterValuesChange?.({})}
+            >
+              <ArrowCounterClockwiseIcon aria-hidden="true" />
+              {clearLabel}
+            </MenuItem>
           </>
         ) : null}
       </MenuPopup>

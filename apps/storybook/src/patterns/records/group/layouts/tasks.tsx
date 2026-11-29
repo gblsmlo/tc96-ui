@@ -28,6 +28,7 @@ import {
   RecordGroupAction,
   RecordGroupDivider,
   RecordGroupFilter,
+  type RecordGroupFilterValues,
   RecordGroupItem,
   RecordGroupLink,
   RecordGroupSubgroup,
@@ -62,6 +63,15 @@ const agendaKinds: readonly { label: string; value: AgendaKind }[] = [
   { label: 'Tarefas', value: 'task' },
   { label: 'Prazos', value: 'deadline' },
   { label: 'Eventos', value: 'event' },
+]
+
+const agendaFilters = [
+  {
+    allLabel: 'Todos os tipos',
+    id: 'kind',
+    label: 'Tipo',
+    options: agendaKinds,
+  },
 ]
 
 const agendaSorts: readonly { label: string; value: AgendaSort }[] = [
@@ -211,15 +221,26 @@ const onShowCount = ignore
 const onDeleteDeadline = ignore
 const onAddTodo = ignore
 
-const todoStatusOptions: readonly { label: string; value: TodoStatus }[] = [
-  { label: 'Em aberto', value: 'open' },
-  { label: 'Vencido', value: 'overdue' },
-  { label: 'Concluído', value: 'done' },
-]
-
-const responsibleOptions: readonly { label: string; value: string }[] = [
-  { label: 'Ana Ribeiro', value: 'ana' },
-  { label: 'Bruno Tavares', value: 'bruno' },
+const todoFilters = [
+  {
+    allLabel: 'Todos os status',
+    id: 'status',
+    label: 'Status',
+    options: [
+      { label: 'Em aberto', value: 'open' },
+      { label: 'Vencido', value: 'overdue' },
+      { label: 'Concluído', value: 'done' },
+    ],
+  },
+  {
+    allLabel: 'Todos os responsáveis',
+    id: 'responsible',
+    label: 'Responsável',
+    options: [
+      { label: 'Ana Ribeiro', value: 'ana' },
+      { label: 'Bruno Tavares', value: 'bruno' },
+    ],
+  },
 ]
 
 const todoSorts: readonly { label: string; value: TodoSort }[] = [
@@ -490,12 +511,11 @@ export function AgendaGroup({
   variant,
 }: Readonly<{ title: string; variant: RecordGroupVariant }>) {
   const { completed, toggle } = useCompleted(agenda)
-  const [kinds, setKinds] = useState<AgendaKind[]>(
-    agendaKinds.map((kind) => kind.value),
-  )
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const kinds = filterValues.kind ?? []
   const [sort, setSort] = useState<AgendaSort>('date-asc')
   const visible = sortAgenda(
-    agenda.filter((entry) => kinds.includes(entry.kind)),
+    agenda.filter((entry) => kinds.length === 0 || kinds.includes(entry.kind)),
     sort,
   )
 
@@ -504,13 +524,14 @@ export function AgendaGroup({
       actions={
         <>
           <RecordGroupFilter
-            filterLabel="Tipo"
-            filterOptions={agendaKinds}
-            filterValue={kinds}
+            clearLabel="Limpar filtros"
+            filterLabel="Filtros"
+            filters={agendaFilters}
+            filterValues={filterValues}
             label="Filtrar e ordenar a agenda"
-            onFilterChange={(next) => setKinds(next as AgendaKind[])}
+            onFilterValuesChange={setFilterValues}
             onSortChange={(next) => setSort(next as AgendaSort)}
-            sortLabel="Ordenar por"
+            sortLabel="Ordenar"
             sortOptions={agendaSorts}
             sortValue={sort}
           />
@@ -672,15 +693,13 @@ export function ProcessTodoGroup({
   variant,
 }: Readonly<{ title: string; variant: RecordGroupVariant }>) {
   const { completed, toggle } = useCompleted(processTasks)
-  const [statuses, setStatuses] = useState<TodoStatus[]>(
-    todoStatusOptions.map((option) => option.value),
-  )
-  const [people, setPeople] = useState<string[]>(
-    responsibleOptions.map((option) => option.value),
-  )
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const statuses = filterValues.status ?? []
+  const people = filterValues.responsible ?? []
   const [sort, setSort] = useState<TodoSort>('date-asc')
   const keep = (status: TodoStatus, responsible: string) =>
-    statuses.includes(status) && people.includes(responsible)
+    (statuses.length === 0 || statuses.includes(status)) &&
+    (people.length === 0 || people.includes(responsible))
   const order = <T extends { date: string }>(list: readonly T[]) =>
     [...list].sort((a, b) =>
       sort === 'date-desc'
@@ -755,23 +774,14 @@ export function ProcessTodoGroup({
       actions={
         <>
           <RecordGroupFilter
+            clearLabel="Limpar filtros"
+            filterLabel="Filtros"
+            filters={todoFilters}
+            filterValues={filterValues}
             label="Filtrar e ordenar prazos e tarefas"
+            onFilterValuesChange={setFilterValues}
             onSortChange={(next) => setSort(next as TodoSort)}
-            sections={[
-              {
-                label: 'Status',
-                onChange: (next) => setStatuses(next as TodoStatus[]),
-                options: todoStatusOptions,
-                value: statuses,
-              },
-              {
-                label: 'Responsável',
-                onChange: setPeople,
-                options: responsibleOptions,
-                value: people,
-              },
-            ]}
-            sortLabel="Ordenar por"
+            sortLabel="Ordenar"
             sortOptions={todoSorts}
             sortValue={sort}
           />

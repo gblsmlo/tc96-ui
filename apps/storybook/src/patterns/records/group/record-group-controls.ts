@@ -22,13 +22,17 @@ export interface RecordGroupControls {
   actionsAlign: RecordGroupActionsAlign
   chevron: (typeof recordGroupChevrons)[number]
   collapsible: boolean
+  count: boolean
   defaultOpen: boolean
   empty: boolean
+  error: boolean
+  filter: boolean
   footer: boolean
   leading: boolean
   loading: boolean
   title: string
   variant: RecordGroupVariant
+  viewAll: boolean
 }
 
 export const recordGroupControlArgs: RecordGroupControls = {
@@ -36,13 +40,17 @@ export const recordGroupControlArgs: RecordGroupControls = {
   actionsAlign: 'between',
   chevron: 'start',
   collapsible: true,
+  count: false,
   defaultOpen: true,
   empty: false,
+  error: false,
+  filter: false,
   footer: true,
   leading: true,
   loading: false,
   title: 'Details',
   variant: 'plain',
+  viewAll: false,
 }
 
 export const recordGroupControlArgTypes: Partial<
@@ -51,7 +59,7 @@ export const recordGroupControlArgTypes: Partial<
   actions: {
     control: 'boolean',
     description:
-      'Passes a `RecordGroupAction` ("Add property") in `actions`, outside the trigger.',
+      'Passes `add` ("Add property"), the `+` at the end of the header, outside the trigger.',
   },
   actionsAlign: {
     control: 'inline-radio',
@@ -67,6 +75,10 @@ export const recordGroupControlArgTypes: Partial<
     control: 'boolean',
     description: 'The `collapsible` of `RecordGroup`.',
   },
+  count: {
+    control: 'boolean',
+    description: 'Passes `count` (4), shown after the title.',
+  },
   defaultOpen: {
     control: 'boolean',
     description:
@@ -75,7 +87,17 @@ export const recordGroupControlArgTypes: Partial<
   empty: {
     control: 'boolean',
     description:
-      'Sets `empty` and replaces the rows with a short text; the group starts closed.',
+      'Sets `empty` with `emptyLabel` ("No properties yet") and drops the rows; the group starts closed.',
+  },
+  error: {
+    control: 'boolean',
+    description:
+      'Passes `error`: an alert at the top of the body that wins over `empty`.',
+  },
+  filter: {
+    control: 'boolean',
+    description:
+      'Passes `filter`: the `ViewSettings` popover with a Type field and a sort.',
   },
   footer: {
     control: 'boolean',
@@ -98,5 +120,9 @@ export const recordGroupControlArgTypes: Partial<
     control: 'inline-radio',
     description: 'The `variant` of `RecordGroup`.',
     options: recordGroupVariants,
+  },
+  viewAll: {
+    control: 'boolean',
+    description: 'Passes `viewAll` ("View all"), before the filter.',
   },
 }

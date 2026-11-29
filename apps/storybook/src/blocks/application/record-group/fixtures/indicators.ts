@@ -5,11 +5,12 @@ import {
   UsersIcon,
 } from '@phosphor-icons/react'
 import type {
-  RecordGroup9LabelsOverride,
-  RecordGroup9Metric,
-} from '@tc96/ui/blocks/application/record-group/record-group-9'
+  RecordGroupMetrics1Labels,
+  RecordGroupMetrics1Metric,
+} from '@tc96/ui/blocks/application/record-group/metrics/record-group-metrics-1'
+import { shellLabels } from './shell.tsx'
 
-export const pipelineMetrics: readonly RecordGroup9Metric[] = [
+export const pipelineMetrics: readonly RecordGroupMetrics1Metric[] = [
   {
     icon: UsersIcon,
     id: 'leads',
@@ -34,6 +35,9 @@ export const pipelineMetrics: readonly RecordGroup9Metric[] = [
   },
 ]
 
-export const indicatorLabels: RecordGroup9LabelsOverride = {
+export const indicatorLabels: Partial<RecordGroupMetrics1Labels> = {
+  ...shellLabels,
+  empty: 'Nenhum indicador ainda',
+  loading: 'Carregando indicadores',
   title: 'Indicadores',
 }

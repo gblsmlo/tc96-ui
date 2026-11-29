@@ -1,7 +1,6 @@
 import {
   CalendarDotsIcon,
   HashIcon,
-  PlusIcon,
   ShapesIcon,
   UserIcon,
 } from '@phosphor-icons/react'
@@ -9,10 +8,11 @@ import { Button } from '@tc96/ui/button'
 import {
   DateProperty,
   RecordGroup,
-  RecordGroupAction,
+  type RecordGroupFilterValues,
   RecordGroupRow,
   TextProperty,
 } from '@tc96/ui/patterns'
+import { useState } from 'react'
 import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
 import type { RecordGroupControls } from './record-group-controls.ts'
 
@@ -20,39 +20,73 @@ interface ComposedRecordGroupProps extends RecordGroupControls {
   onAction?: () => void
 }
 
+const typeFilter = [
+  {
+    allLabel: 'All types',
+    id: 'type',
+    label: 'Type',
+    options: [
+      { label: 'Request', value: 'request' },
+      { label: 'Contract', value: 'contract' },
+    ],
+  },
+]
+
+const sortOptions = [
+  { label: 'Label', value: 'label' },
+  { label: 'Recently changed', value: 'recent' },
+]
+
 export function ComposedRecordGroup({
   actions,
   actionsAlign,
   chevron,
   collapsible,
+  count,
   defaultOpen,
   empty,
+  error,
+  filter,
   footer,
   leading,
   loading,
   onAction,
   title,
   variant,
+  viewAll,
 }: Readonly<ComposedRecordGroupProps>) {
   const icon = (Icon: typeof UserIcon) =>
     leading ? <Icon aria-hidden /> : undefined
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const [sortValue, setSortValue] = useState('label')
 
   return (
     <RecordGroup
-      actions={
-        actions ? (
-          <RecordGroupAction
-            icon={PlusIcon}
-            label="Add property"
-            onClick={onAction}
-          />
-        ) : undefined
-      }
       actionsAlign={actionsAlign}
+      add={actions ? { label: 'Add property', onClick: onAction } : undefined}
       chevron={chevron}
       collapsible={collapsible}
+      count={count ? 4 : undefined}
       defaultOpen={defaultOpen}
       empty={empty}
+      emptyLabel="No properties yet"
+      error={error ? 'The details could not be loaded.' : undefined}
+      filter={
+        filter
+          ? {
+              clearLabel: 'Clear filters',
+              filterLabel: 'Filters',
+              filters: typeFilter,
+              filterValues,
+              label: 'Filter',
+              onFilterValuesChange: setFilterValues,
+              onSortChange: setSortValue,
+              sortLabel: 'Sort',
+              sortOptions,
+              sortValue,
+            }
+          : undefined
+      }
       footer={
         footer ? <Button variant="ghost">View history</Button> : undefined
       }
@@ -61,10 +95,11 @@ export function ComposedRecordGroup({
       loadingLabel="Loading the details"
       title={title}
       variant={variant}
+      viewAll={
+        viewAll ? { label: 'View all', onClick: () => onAction?.() } : undefined
+      }
     >
-      {empty ? (
-        <p className="text-muted-foreground text-sm">No properties yet</p>
-      ) : (
+      {empty ? null : (
         <>
           <RecordGroupRow label="Type" leading={icon(ShapesIcon)}>
             <TextProperty

@@ -29,6 +29,7 @@ import {
   RecordGroup,
   RecordGroupDivider,
   RecordGroupFilter,
+  type RecordGroupFilterValues,
   RecordGroupItem,
   RecordGroupSubgroup,
   type RecordGroupVariant,
@@ -86,13 +87,24 @@ const channelFrame: Record<
 
 const noteColor = '#d97706'
 
-const channelOptions: readonly { label: string; value: Channel }[] = (
-  ['in_person', 'phone', 'whatsapp', 'email', 'video'] as const
-).map((value) => ({ label: channelFrame[value].label, value }))
-
-const authorOptions: readonly { label: string; value: string }[] = [
-  { label: 'Júlia Andrade', value: 'Júlia Andrade' },
-  { label: 'Marcos Lima', value: 'Marcos Lima' },
+const filters = [
+  {
+    allLabel: 'Todos os canais',
+    id: 'channel',
+    label: 'Canal',
+    options: (
+      ['in_person', 'phone', 'whatsapp', 'email', 'video'] as const
+    ).map((value) => ({ label: channelFrame[value].label, value })),
+  },
+  {
+    allLabel: 'Todos os autores',
+    id: 'author',
+    label: 'Autor',
+    options: [
+      { label: 'Júlia Andrade', value: 'Júlia Andrade' },
+      { label: 'Marcos Lima', value: 'Marcos Lima' },
+    ],
+  },
 ]
 
 const sortOptions: readonly { label: string; value: ServiceSort }[] = [
@@ -354,24 +366,24 @@ export function ServiceGroup({
   title,
   variant,
 }: Readonly<{ title: string; variant: RecordGroupVariant }>) {
-  const [channels, setChannels] = useState<Channel[]>(
-    channelOptions.map((option) => option.value),
-  )
-  const [authors, setAuthors] = useState<string[]>(
-    authorOptions.map((option) => option.value),
-  )
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const channels = filterValues.channel ?? []
+  const authors = filterValues.author ?? []
+  const byAuthor = (author: string) =>
+    authors.length === 0 || authors.includes(author)
   const [sort, setSort] = useState<ServiceSort>('recent')
   const [notes, setNotes] = useState<readonly ServiceNote[]>(initialNotes)
 
   const visibleEntries = sortByDate(
     entries.filter(
       (entry) =>
-        channels.includes(entry.channel) && authors.includes(entry.author),
+        (channels.length === 0 || channels.includes(entry.channel)) &&
+        byAuthor(entry.author),
     ),
     sort,
   )
   const sortedNotes = sortByDate(
-    notes.filter((note) => authors.includes(note.author)),
+    notes.filter((note) => byAuthor(note.author)),
     sort,
   )
   const visibleNotes = [
@@ -422,23 +434,14 @@ export function ServiceGroup({
       actions={
         <>
           <RecordGroupFilter
+            clearLabel="Limpar filtros"
+            filterLabel="Filtros"
+            filters={filters}
+            filterValues={filterValues}
             label="Filtrar e ordenar o atendimento"
+            onFilterValuesChange={setFilterValues}
             onSortChange={(next) => setSort(next as ServiceSort)}
-            sections={[
-              {
-                label: 'Canal',
-                onChange: (next) => setChannels(next as Channel[]),
-                options: channelOptions,
-                value: channels,
-              },
-              {
-                label: 'Autor',
-                onChange: setAuthors,
-                options: authorOptions,
-                value: authors,
-              },
-            ]}
-            sortLabel="Ordenar por"
+            sortLabel="Ordenar"
             sortOptions={sortOptions}
             sortValue={sort}
           />

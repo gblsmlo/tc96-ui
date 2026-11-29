@@ -1,0 +1,63 @@
+'use client'
+
+import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
+import { RecordGroupRow } from '@tc96/ui/patterns/records/group/composition/record-group-row/record-group-row'
+import { defaultRecordGroupBlockLabels } from '../../shared/labels'
+import { recordGroupShell } from '../../shared/record-group-shell'
+import { type RecordGroupTone, recordGroupToneColor } from '../../shared/tone'
+import type {
+  RecordGroupBlockLabels,
+  RecordGroupBlockProps,
+} from '../../shared/types'
+
+export interface RecordGroupFinance3Row {
+  hint?: string
+  id: string
+  label: string
+  tone?: RecordGroupTone
+  value: string
+}
+
+export type RecordGroupFinance3Labels = RecordGroupBlockLabels
+
+export interface RecordGroupFinance3Props extends RecordGroupBlockProps {
+  labels?: Partial<RecordGroupFinance3Labels>
+  rows: readonly RecordGroupFinance3Row[]
+}
+
+export const defaultRecordGroupFinance3Labels: RecordGroupFinance3Labels = {
+  ...defaultRecordGroupBlockLabels,
+  empty: 'No amounts yet',
+  loading: 'Loading amounts',
+  title: 'Fees',
+}
+
+export function RecordGroupFinance3({
+  labels: labelsProp,
+  rows,
+  ...props
+}: Readonly<RecordGroupFinance3Props>) {
+  const labels = { ...defaultRecordGroupFinance3Labels, ...labelsProp }
+
+  return (
+    <RecordGroup
+      {...recordGroupShell(props, labels, rows.length, { count: false })}
+    >
+      {rows.map(({ hint, id, label, tone, value }) => (
+        <RecordGroupRow align="between" key={id} label={label}>
+          <span className="flex min-w-0 items-baseline justify-end gap-2">
+            {hint ? (
+              <span className="truncate text-muted-foreground">{hint}</span>
+            ) : null}
+            <span
+              className="truncate tabular-nums"
+              style={{ color: recordGroupToneColor(tone) }}
+            >
+              {value}
+            </span>
+          </span>
+        </RecordGroupRow>
+      ))}
+    </RecordGroup>
+  )
+}

@@ -33,6 +33,7 @@ import {
   RecordGroupAction,
   RecordGroupDivider,
   RecordGroupFilter,
+  type RecordGroupFilterValues,
   RecordGroupItem,
   RecordGroupLink,
   RecordGroupRow,
@@ -167,10 +168,17 @@ const entries: readonly FinanceEntry[] = [
 
 type EntriesSort = 'due-asc' | 'due-desc' | 'amount-desc'
 
-const directionOptions: readonly { label: string; value: Direction }[] = [
-  { label: 'Entradas', value: 'in' },
-  { label: 'Saídas', value: 'out' },
-  { label: 'Transferências', value: 'transfer' },
+const entriesFilters = [
+  {
+    allLabel: 'Todos os tipos',
+    id: 'direction',
+    label: 'Tipo',
+    options: [
+      { label: 'Entradas', value: 'in' },
+      { label: 'Saídas', value: 'out' },
+      { label: 'Transferências', value: 'transfer' },
+    ],
+  },
 ]
 
 const entriesSortOptions: readonly { label: string; value: EntriesSort }[] = [
@@ -180,12 +188,14 @@ const entriesSortOptions: readonly { label: string; value: EntriesSort }[] = [
 ]
 
 export function useEntriesView() {
-  const [directions, setDirections] = useState<Direction[]>(
-    directionOptions.map((option) => option.value),
-  )
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const directions = filterValues.direction ?? []
   const [sort, setSort] = useState<EntriesSort>('due-asc')
   const visible = entries
-    .filter((entry) => directions.includes(entry.direction))
+    .filter(
+      (entry) =>
+        directions.length === 0 || directions.includes(entry.direction),
+    )
     .sort((a, b) => {
       if (sort === 'amount-desc') return b.amountCents - a.amountCents
       const byDue = a.dueOn.localeCompare(b.dueOn)
@@ -193,13 +203,14 @@ export function useEntriesView() {
     })
   const filter = (
     <RecordGroupFilter
-      filterLabel="Tipo"
-      filterOptions={directionOptions}
-      filterValue={directions}
+      clearLabel="Limpar filtros"
+      filterLabel="Filtros"
+      filters={entriesFilters}
+      filterValues={filterValues}
       label="Filtrar e ordenar lançamentos"
-      onFilterChange={(next) => setDirections(next as Direction[])}
+      onFilterValuesChange={setFilterValues}
       onSortChange={(next) => setSort(next as EntriesSort)}
-      sortLabel="Ordenar por"
+      sortLabel="Ordenar"
       sortOptions={entriesSortOptions}
       sortValue={sort}
     />
@@ -437,13 +448,20 @@ const reimbursementStatus = (reimbursed: boolean) =>
     ? { color: 'var(--success-foreground)', label: 'Reembolsado' }
     : { color: 'var(--warning-foreground)', label: 'A reembolsar' }
 
-const sectionOptions: readonly { label: string; value: FinanceSection }[] = [
-  { label: 'Honorários', value: 'fees' },
-  { label: 'Lançamentos', value: 'entries' },
-  { label: 'Despesas', value: 'expenses' },
-  { label: 'Horas', value: 'hours' },
-  { label: 'Valores e provisão', value: 'valuation' },
-  { label: 'Reembolsos', value: 'reimbursements' },
+const sectionFilters = [
+  {
+    allLabel: 'Todas as seções',
+    id: 'section',
+    label: 'Exibir',
+    options: [
+      { label: 'Honorários', value: 'fees' },
+      { label: 'Lançamentos', value: 'entries' },
+      { label: 'Despesas', value: 'expenses' },
+      { label: 'Horas', value: 'hours' },
+      { label: 'Valores e provisão', value: 'valuation' },
+      { label: 'Reembolsos', value: 'reimbursements' },
+    ],
+  },
 ]
 
 const sumCents = (list: readonly Expense[]) =>
@@ -830,9 +848,8 @@ export function GroupedFinance({
   title,
   variant,
 }: Readonly<{ title: string; variant: RecordGroupVariant }>) {
-  const [sections, setSections] = useState<FinanceSection[]>(
-    sectionOptions.map((option) => option.value),
-  )
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const sections = filterValues.section ?? []
   const children: { content: ReactNode; key: FinanceSection }[] = [
     {
       content: (
@@ -976,22 +993,19 @@ export function GroupedFinance({
       ),
       key: 'reimbursements' as const,
     },
-  ].filter((child) => sections.includes(child.key))
+  ].filter((child) => sections.length === 0 || sections.includes(child.key))
 
   return (
     <RecordGroup
       actions={
         <>
           <RecordGroupFilter
+            clearLabel="Limpar filtros"
+            filterLabel="Filtros"
+            filters={sectionFilters}
+            filterValues={filterValues}
             label="Filtrar o financeiro"
-            sections={[
-              {
-                label: 'Exibir',
-                onChange: (next) => setSections(next as FinanceSection[]),
-                options: sectionOptions,
-                value: sections,
-              },
-            ]}
+            onFilterValuesChange={setFilterValues}
           />
           <AddFinanceMenu />
         </>

@@ -16,6 +16,10 @@ import {
   useId,
   useState,
 } from 'react'
+import {
+  hasRecordGroupActions,
+  RecordGroupActions,
+} from '../../components/record-group-actions'
 import type { RecordGroupProps } from '../../core'
 import {
   recordGroupClassName,
@@ -47,12 +51,17 @@ const chevronIcon = (
 export function RecordGroup({
   actions,
   actionsAlign = 'between',
+  add,
   chevron = 'start',
   children,
   className,
   collapsible = true,
+  count,
   defaultOpen = true,
-  empty = false,
+  empty: emptyProp = false,
+  emptyLabel,
+  error,
+  filter,
   footer,
   loading = false,
   loadingLabel,
@@ -60,7 +69,10 @@ export function RecordGroup({
   open,
   title,
   variant = 'plain',
+  viewAll,
 }: Readonly<RecordGroupProps>): ReactElement {
+  const hasError = error !== undefined && error !== null && error !== ''
+  const empty = emptyProp && !hasError
   const controlled = open !== undefined
   const titleId = `record-group-title-${useId()}`
   const [internalOpen, setInternalOpen] = useState(defaultOpen && !empty)
@@ -89,6 +101,23 @@ export function RecordGroup({
           data-slot="record-group-loading"
         />
       ) : null}
+      {hasError ? (
+        <p
+          className="text-destructive-foreground text-sm"
+          data-slot="record-group-error"
+          role="alert"
+        >
+          {error}
+        </p>
+      ) : null}
+      {empty && !loading && emptyLabel ? (
+        <p
+          className="text-muted-foreground text-sm"
+          data-slot="record-group-empty"
+        >
+          {emptyLabel}
+        </p>
+      ) : null}
       {loading && !hasChildren ? (
         loadingRows.map((row) => (
           <div
@@ -113,14 +142,25 @@ export function RecordGroup({
   )
 
   const titleText = (
-    <span className="min-w-0 break-words text-start">{title}</span>
+    <>
+      <span className="min-w-0 break-words text-start">{title}</span>
+      {count !== undefined && count !== null && !loading ? (
+        <span
+          className="shrink-0 font-normal text-muted-foreground tabular-nums"
+          data-slot="record-group-count"
+        >
+          {count}
+        </span>
+      ) : null}
+    </>
   )
 
   const hasTitle = title !== undefined && title !== null && title !== ''
   const labelledBy = hasTitle ? titleId : undefined
+  const hasActions = hasRecordGroupActions({ actions, add, filter, viewAll })
 
   const header =
-    hasTitle || actions ? (
+    hasTitle || hasActions ? (
       <div
         className={recordGroupHeaderClassName(variant, actionsAlign)}
         data-actions-align={actionsAlign}
@@ -151,13 +191,13 @@ export function RecordGroup({
             )}
           </h2>
         ) : null}
-        {actions ? (
-          <div
-            className="flex shrink-0 items-center gap-1"
-            data-slot="record-group-actions"
-          >
-            {actions}
-          </div>
+        {hasActions ? (
+          <RecordGroupActions
+            actions={actions}
+            add={add}
+            filter={filter}
+            viewAll={viewAll}
+          />
         ) : null}
       </div>
     ) : null

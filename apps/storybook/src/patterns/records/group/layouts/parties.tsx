@@ -21,6 +21,7 @@ import {
   RecordGroup,
   RecordGroupAction,
   RecordGroupFilter,
+  type RecordGroupFilterValues,
   RecordGroupItem,
   RecordGroupLink,
   type RecordGroupVariant,
@@ -132,15 +133,24 @@ const parties: readonly Party[] = [
 
 type PartiesSort = 'role' | 'name'
 
-const poleOptions: readonly { label: string; value: Pole }[] = [
-  { label: 'Polo ativo', value: 'plaintiff' },
-  { label: 'Polo passivo', value: 'defendant' },
-  { label: 'Terceiros', value: 'third_party' },
+const filters = [
+  {
+    allLabel: 'Todos os polos',
+    id: 'pole',
+    label: 'Polo',
+    options: [
+      { label: 'Polo ativo', value: 'plaintiff' },
+      { label: 'Polo passivo', value: 'defendant' },
+      { label: 'Terceiros', value: 'third_party' },
+    ],
+  },
+  {
+    allLabel: 'Todos os papéis',
+    id: 'role',
+    label: 'Papel',
+    options: roleOrder.map((role) => ({ label: roleLabel[role], value: role })),
+  },
 ]
-
-const roleOptions: readonly { label: string; value: Role }[] = roleOrder.map(
-  (role) => ({ label: roleLabel[role], value: role }),
-)
 
 const sortOptions: readonly { label: string; value: PartiesSort }[] = [
   { label: 'Papel', value: 'role' },
@@ -286,13 +296,16 @@ export function PartiesGroup({
 }
 
 export function usePartiesView(list: readonly Party[]) {
-  const [poles, setPoles] = useState<Pole[]>(
-    poleOptions.map((option) => option.value),
-  )
-  const [roles, setRoles] = useState<Role[]>([...roleOrder])
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const poles = filterValues.pole ?? []
+  const roles = filterValues.role ?? []
   const [sort, setSort] = useState<PartiesSort>('role')
   const visible = list
-    .filter((party) => poles.includes(party.pole) && roles.includes(party.role))
+    .filter(
+      (party) =>
+        (poles.length === 0 || poles.includes(party.pole)) &&
+        (roles.length === 0 || roles.includes(party.role)),
+    )
     .sort((a, b) =>
       sort === 'name'
         ? a.name.localeCompare(b.name, 'pt-BR')
@@ -300,23 +313,14 @@ export function usePartiesView(list: readonly Party[]) {
     )
   const filter = (
     <RecordGroupFilter
+      clearLabel="Limpar filtros"
+      filterLabel="Filtros"
+      filters={filters}
+      filterValues={filterValues}
       label="Filtrar e ordenar partes"
-      sections={[
-        {
-          label: 'Polo',
-          onChange: (next) => setPoles(next as Pole[]),
-          options: poleOptions,
-          value: poles,
-        },
-        {
-          label: 'Papel',
-          onChange: (next) => setRoles(next as Role[]),
-          options: roleOptions,
-          value: roles,
-        },
-      ]}
+      onFilterValuesChange={setFilterValues}
       onSortChange={(next) => setSort(next as PartiesSort)}
-      sortLabel="Ordenar por"
+      sortLabel="Ordenar"
       sortOptions={sortOptions}
       sortValue={sort}
     />
