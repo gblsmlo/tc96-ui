@@ -81,7 +81,7 @@ export function createLegal5SelectionActions({
     items.push({
       icon: <TagIcon aria-hidden="true" />,
       id: 'tags',
-      label: labels.columns.tags,
+      label: labels.tags,
       submenu: [{ id: 'tags', items: choices(tags, onBulkTagAdd) }],
     })
 

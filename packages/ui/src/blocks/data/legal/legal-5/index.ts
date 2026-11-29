@@ -1,4 +1,9 @@
-export { Legal5, legal5Modes, legal5Views } from './legal-5'
+export {
+  Legal5,
+  legal5ColumnIds,
+  legal5Modes,
+  legal5Views,
+} from './legal-5'
 export type {
   Legal5Archived,
   Legal5ColumnId,

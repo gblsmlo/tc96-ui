@@ -8,7 +8,6 @@ import {
   Legal5NumberField,
   Legal5OwnerField,
   Legal5PhaseField,
-  Legal5TagsField,
   Legal5UnarchiveButton,
 } from './legal-5-fields'
 import type { Legal5Record } from './types'
@@ -48,10 +47,22 @@ export function createLegal5Columns(
       size: 320,
     },
     {
+      ...column('clients'),
+      accessorFn: (item) => item.clients,
+      cell: ({ row }) => (
+        <Legal5ClientsField context={context} item={row.original} />
+      ),
+      size: 220,
+    },
+    {
       ...column('number'),
       accessorFn: (item) => item.number,
       cell: ({ row }) => (
-        <Legal5NumberField context={context} item={row.original} />
+        <Legal5NumberField
+          context={context}
+          item={row.original}
+          variant="plain"
+        />
       ),
       size: 260,
     },
@@ -59,7 +70,11 @@ export function createLegal5Columns(
       ...column('phase'),
       accessorFn: (item) => item.phaseId,
       cell: ({ row }) => (
-        <Legal5PhaseField context={context} item={row.original} />
+        <Legal5PhaseField
+          context={context}
+          item={row.original}
+          variant="plain"
+        />
       ),
       size: 180,
     },
@@ -70,28 +85,16 @@ export function createLegal5Columns(
       size: 170,
     },
     {
-      ...column('clients'),
-      accessorFn: (item) => item.clients,
-      cell: ({ row }) => (
-        <Legal5ClientsField context={context} item={row.original} />
-      ),
-      size: 220,
-    },
-    {
       ...column('owner'),
       accessorFn: (item) => item.ownerId,
       cell: ({ row }) => (
-        <Legal5OwnerField context={context} item={row.original} />
+        <Legal5OwnerField
+          context={context}
+          item={row.original}
+          variant="plain"
+        />
       ),
       size: 190,
-    },
-    {
-      ...column('tags'),
-      accessorFn: (item) => item.tagIds,
-      cell: ({ row }) => (
-        <Legal5TagsField context={context} item={row.original} />
-      ),
-      size: 200,
     },
   ]
 }

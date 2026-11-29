@@ -7,6 +7,7 @@ import {
   Legal6DecisionField,
   type Legal6FieldContext,
   Legal6OwnerField,
+  Legal6StatusField,
 } from './legal-6-fields'
 import type { Legal6Deadline } from './types'
 
@@ -37,16 +38,6 @@ export function createLegal6Columns(
       accessorFn: (item) => item.label,
       cell: ({ row }) => <Legal6DeadlineField item={row.original} />,
       size: 260,
-    },
-    {
-      ...column('lawsuit'),
-      accessorFn: (item) => item.lawsuitTitle,
-      cell: ({ row }) => (
-        <span className="block max-w-80 truncate">
-          {row.original.lawsuitTitle}
-        </span>
-      ),
-      size: 280,
     },
     {
       ...column('client'),
@@ -87,6 +78,14 @@ export function createLegal6Columns(
       accessorFn: (item) => item.daysLeft.label,
       cell: ({ row }) => <Legal6DaysLeftField item={row.original} />,
       size: 160,
+    },
+    {
+      ...column('status'),
+      accessorFn: (item) => labels.statuses[item.status],
+      cell: ({ row }) => (
+        <Legal6StatusField context={context} item={row.original} />
+      ),
+      size: 150,
     },
     {
       ...column('owner'),

@@ -19,13 +19,14 @@ import {
 import { resolveLegal5Labels } from './labels'
 import { createLegal5Columns } from './legal-5-columns'
 import type { Legal5FieldContext } from './legal-5-fields'
-import { legal5Modes, legal5Views } from './legal-5-options'
+import { legal5ColumnIds, legal5Modes, legal5Views } from './legal-5-options'
 import { renderLegal5ListRow } from './legal-5-records'
 import { createLegal5SelectionActions } from './legal-5-selection-actions'
 import { Legal5Skeleton } from './legal-5-skeleton'
 import { Legal5Toolbar } from './legal-5-toolbar'
 import type {
   Legal5Archived,
+  Legal5ColumnId,
   Legal5GroupBy,
   Legal5Mode,
   Legal5Pole,
@@ -36,7 +37,7 @@ import type {
   Legal5View,
 } from './types'
 
-export { legal5Modes, legal5Views } from './legal-5-options'
+export { legal5ColumnIds, legal5Modes, legal5Views } from './legal-5-options'
 
 const noOwners: NonNullable<Legal5Props['owners']> = []
 const noPhases: NonNullable<Legal5Props['phases']> = []
@@ -90,6 +91,7 @@ export function Legal5({
   onTagsChange,
   onUnarchive,
   onViewChange,
+  onVisibleColumnsChange,
   ownerFilter: ownerFilterProp,
   owners = noOwners,
   ownersLoading = false,
@@ -116,6 +118,7 @@ export function Legal5({
   tagsLoading = false,
   total,
   view: viewProp,
+  visibleColumns: visibleColumnsProp,
 }: Readonly<Legal5Props>) {
   const labels = useMemo(() => resolveLegal5Labels(labelsProp), [labelsProp])
   const [mode, setMode] = useControllable<Legal5Mode>(
@@ -132,6 +135,26 @@ export function Legal5({
     groupByProp,
     null,
     onGroupByChange,
+  )
+  const [visibleColumnList, setVisibleColumnList] = useControllable<
+    readonly Legal5ColumnId[]
+  >(
+    visibleColumnsProp,
+    legal5ColumnIds,
+    onVisibleColumnsChange
+      ? (next) => onVisibleColumnsChange([...next])
+      : undefined,
+  )
+  const visibleColumns = useMemo<ReadonlySet<Legal5ColumnId>>(
+    () => new Set<Legal5ColumnId>([...visibleColumnList, 'title']),
+    [visibleColumnList],
+  )
+  const columnVisibility = useMemo(
+    () =>
+      Object.fromEntries(
+        legal5ColumnIds.map((id) => [id, visibleColumns.has(id)]),
+      ),
+    [visibleColumns],
   )
   const [search, setSearch] = useControllable(searchProp, '', onSearchChange)
   const [sort, setSort] = useControllable<Legal5Sort | null>(
@@ -329,6 +352,7 @@ export function Legal5({
     />
   )
   const { table } = useDataTable<Legal5Record>({
+    columnVisibility,
     columns,
     data: tableRecords,
     enableRowSelection: selectable,
@@ -404,6 +428,7 @@ export function Legal5({
           }
           onSortChange={onSortChange ? setSort : undefined}
           onTagFilterChange={setTagFilter}
+          onVisibleColumnsChange={setVisibleColumnList}
           ownerFilter={ownerFilter}
           owners={owners}
           ownersLoading={ownersLoading}
@@ -418,6 +443,7 @@ export function Legal5({
           tagFilter={tagFilter}
           tags={tags}
           tagsLoading={tagsLoading}
+          visibleColumns={visibleColumns}
         />
       }
     >

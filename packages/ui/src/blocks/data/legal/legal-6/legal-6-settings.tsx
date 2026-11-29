@@ -1,7 +1,10 @@
 import { ArrowsDownUpIcon, ShapesIcon, UserIcon } from '@phosphor-icons/react'
-import { FilterRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-filter-submenu'
-import { SortRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-sort-submenu'
-import { ViewSettingsSection } from '@tc96/ui/patterns/view-settings/components'
+import { MenuSeparator } from '@tc96/ui/menu'
+import {
+  ViewSettingsSection,
+  ViewSettingsSubmenu,
+} from '@tc96/ui/patterns/view-settings/components'
+import { LegalSingleFilterSubmenu } from '../shared'
 import { legal6Sorts } from './legal-6-options'
 import type {
   Legal6Kind,
@@ -39,35 +42,37 @@ export function Legal6Settings({
 }: Readonly<Legal6SettingsProps>) {
   return (
     <>
-      <ViewSettingsSection label={labels.sort}>
-        <SortRadioSubmenu
+      <ViewSettingsSection label={labels.display}>
+        <ViewSettingsSubmenu
           icon={ArrowsDownUpIcon}
           label={labels.sortBy}
           onValueChange={onSortChange}
-          options={legal6Sorts.map(
-            (item) => [item, labels.sorts[item]] as const,
-          )}
+          options={legal6Sorts.map((item) => ({
+            label: labels.sorts[item],
+            value: item,
+          }))}
           value={sort}
         />
       </ViewSettingsSection>
+      <MenuSeparator />
       <ViewSettingsSection label={labels.filters}>
-        <FilterRadioSubmenu
-          clearLabel={labels.allOwners}
+        <LegalSingleFilterSubmenu
+          allLabel={labels.allOwners}
           icon={UserIcon}
           label={labels.owner}
           loading={ownersLoading}
-          onValueChange={(value) => onOwnerFilterChange(value || null)}
-          options={owners.map((owner) => [owner.id, owner.label] as const)}
-          value={ownerFilter ?? ''}
+          onValueChange={onOwnerFilterChange}
+          options={owners}
+          value={ownerFilter}
         />
-        <FilterRadioSubmenu
-          clearLabel={labels.allKinds}
+        <LegalSingleFilterSubmenu
+          allLabel={labels.allKinds}
           icon={ShapesIcon}
           label={labels.kind}
           loading={kindsLoading}
-          onValueChange={(value) => onKindFilterChange(value || null)}
-          options={kinds.map((kind) => [kind.id, kind.label] as const)}
-          value={kindFilter ?? ''}
+          onValueChange={onKindFilterChange}
+          options={kinds}
+          value={kindFilter}
         />
       </ViewSettingsSection>
     </>

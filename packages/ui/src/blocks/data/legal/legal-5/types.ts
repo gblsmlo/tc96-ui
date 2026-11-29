@@ -67,7 +67,6 @@ export type Legal5ColumnId =
   | 'number'
   | 'owner'
   | 'phase'
-  | 'tags'
   | 'title'
 
 export interface Legal5Labels
@@ -77,6 +76,7 @@ export interface Legal5Labels
   allOwners: string
   allPhases: string
   allPoles: string
+  allTags: string
   archive: string
   archived: string
   archivedFilter: string
@@ -124,6 +124,8 @@ export interface Legal5Labels
   viewCountName: (label: string, count: number) => string
   viewList: string
   views: Record<Legal5View, string>
+  tags: string
+  visibleColumns: string
   tagPicker: TagsPropertyLabels
 }
 
@@ -193,6 +195,7 @@ export interface Legal5Props extends DataCollectionLoadProps {
   onTagsChange?: (recordId: string, tagIds: string[]) => void
   onUnarchive?: (recordId: string) => void
   onViewChange?: (view: Legal5View) => void
+  onVisibleColumnsChange?: (columns: Legal5ColumnId[]) => void
   ownerFilter?: string | null
   owners?: Legal5Person[]
   ownersLoading?: boolean
@@ -218,4 +221,5 @@ export interface Legal5Props extends DataCollectionLoadProps {
   tagsLoading?: boolean
   total?: number
   view?: Legal5View
+  visibleColumns?: readonly Legal5ColumnId[]
 }

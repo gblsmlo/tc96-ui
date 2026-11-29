@@ -7,7 +7,7 @@ import type { Legal8Labels, Legal8LabelsOverride } from './types'
 
 export const defaultLegal8Labels: Legal8Labels = {
   ...defaultDataCollectionLoadLabels,
-  allOrigins: 'Todas as origens',
+  allOrigins: 'Todos',
   clearSelection: 'Limpar seleção',
   clearFilters: defaultDataCollectionToolbarLabels.clearFilters,
   display: defaultDataCollectionToolbarLabels.display,

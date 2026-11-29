@@ -33,6 +33,16 @@ export interface Legal6Kind {
   label: string
 }
 
+export type Legal6Status =
+  | 'cancelled'
+  | 'done'
+  | 'drafting'
+  | 'filed'
+  | 'missed'
+  | 'no_action'
+  | 'open'
+  | 'proposed'
+
 export interface Legal6DaysLeft {
   label: string
   tone: Legal6Tone
@@ -44,10 +54,10 @@ export interface Legal6Deadline {
   fatalDate: string
   id: string
   internalDate: string
-  kind: string | null
   label: string
   lawsuitTitle: string
   ownerId: string | null
+  status: Legal6Status
 }
 
 export type Legal6ColumnId =
@@ -57,8 +67,8 @@ export type Legal6ColumnId =
   | 'decision'
   | 'fatalDate'
   | 'internalDate'
-  | 'lawsuit'
   | 'owner'
+  | 'status'
 
 export type Legal6Counts = Partial<Record<Legal6View, number>>
 
@@ -100,6 +110,7 @@ export interface Legal6Labels
   sort: string
   sortBy: string
   sorts: Record<Legal6Sort, string>
+  statuses: Record<Legal6Status, string>
   tableLabel: (title: string, view: string) => string
   unassigned: string
   viewCountName: (label: string, count: number) => string
@@ -110,13 +121,14 @@ export interface Legal6Labels
 export type Legal6LabelsOverride = Partial<
   Omit<
     Legal6Labels,
-    'columns' | 'emptyViews' | 'savedViews' | 'sorts' | 'views'
+    'columns' | 'emptyViews' | 'savedViews' | 'sorts' | 'statuses' | 'views'
   >
 > & {
   columns?: Partial<Legal6Labels['columns']>
   emptyViews?: Partial<Legal6Labels['emptyViews']>
   savedViews?: Partial<Legal6Labels['savedViews']>
   sorts?: Partial<Legal6Labels['sorts']>
+  statuses?: Partial<Legal6Labels['statuses']>
   views?: Partial<Legal6Labels['views']>
 }
 

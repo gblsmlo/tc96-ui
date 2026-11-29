@@ -1,5 +1,6 @@
 import type {
   Legal5Archived,
+  Legal5ColumnId,
   Legal5GroupBy,
   Legal5Mode,
   Legal5Pole,
@@ -31,3 +32,25 @@ export const legal5ArchivedChoices: readonly Legal5Archived[] = [
   'include',
   'only',
 ]
+
+export const legal5SituationOptions: readonly Legal5Situation[] = [
+  'active',
+  ...legal5SituationChoices,
+]
+
+export const legal5ArchivedOptions: readonly Legal5Archived[] = [
+  'exclude',
+  ...legal5ArchivedChoices,
+]
+
+export const legal5ColumnIds: readonly Legal5ColumnId[] = [
+  'title',
+  'clients',
+  'number',
+  'phase',
+  'deadline',
+  'owner',
+]
+
+export const legal5ToggleableColumns: readonly Legal5ColumnId[] =
+  legal5ColumnIds.filter((id) => id !== 'title')
