@@ -5,6 +5,7 @@ import { IconFrame } from '@tc96/ui/icon-frame'
 import {
   RecordGroup,
   RecordGroupFilter,
+  type RecordGroupFilterValues,
   RecordGroupItem,
   type RecordGroupVariant,
 } from '@tc96/ui/patterns'
@@ -154,11 +155,18 @@ const phaseChanges: readonly PhaseChange[] = [
   },
 ]
 
-const kindOptions: readonly { label: string; value: ActivityKind }[] = [
-  { label: 'Alterações', value: 'change' },
-  { label: 'Fases', value: 'phase' },
-  { label: 'Documentos', value: 'document' },
-  { label: 'Sistema', value: 'system' },
+const filters = [
+  {
+    allLabel: 'Todos os tipos',
+    id: 'kind',
+    label: 'Tipo',
+    options: [
+      { label: 'Alterações', value: 'change' },
+      { label: 'Fases', value: 'phase' },
+      { label: 'Documentos', value: 'document' },
+      { label: 'Sistema', value: 'system' },
+    ],
+  },
 ]
 
 const sortOptions: readonly { label: string; value: ActivitySort }[] = [
@@ -287,12 +295,11 @@ export function FilteredActivityGroup({
   title,
   variant,
 }: Readonly<{ title: string; variant: RecordGroupVariant }>) {
-  const [kinds, setKinds] = useState<ActivityKind[]>(
-    kindOptions.map((option) => option.value),
-  )
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const kinds = filterValues.kind ?? []
   const [sort, setSort] = useState<ActivitySort>('newest')
   const visible = events
-    .filter((event) => kinds.includes(event.kind))
+    .filter((event) => kinds.length === 0 || kinds.includes(event.kind))
     .sort((a, b) =>
       sort === 'oldest' ? a.at.localeCompare(b.at) : b.at.localeCompare(a.at),
     )
@@ -301,13 +308,14 @@ export function FilteredActivityGroup({
     <RecordGroup
       actions={
         <RecordGroupFilter
-          filterLabel="Tipo"
-          filterOptions={kindOptions}
-          filterValue={kinds}
+          clearLabel="Limpar filtros"
+          filterLabel="Filtros"
+          filters={filters}
+          filterValues={filterValues}
           label="Filtrar e ordenar atividades"
-          onFilterChange={(next) => setKinds(next as ActivityKind[])}
+          onFilterValuesChange={setFilterValues}
           onSortChange={(next) => setSort(next as ActivitySort)}
-          sortLabel="Ordenar por"
+          sortLabel="Ordenar"
           sortOptions={sortOptions}
           sortValue={sort}
         />

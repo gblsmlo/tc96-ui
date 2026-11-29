@@ -82,24 +82,37 @@ export const StatefulChecklist = ({
 
 const openItem = () => undefined
 
-const statusOptions = [
-  { label: 'Abertas', value: 'open' },
-  { label: 'Concluídas', value: 'done' },
+const statusFilters = [
+  {
+    allLabel: 'Todas',
+    id: 'status',
+    label: 'Status',
+    options: [
+      { label: 'Abertas', value: 'open' },
+      { label: 'Concluídas', value: 'done' },
+    ],
+  },
 ]
 
 export const useStatusFilter = (label: string) => {
-  const [status, setStatus] = useState(
-    statusOptions.map((option) => option.value),
-  )
+  const [filterValues, setFilterValues] = useState<
+    NonNullable<ChecklistProps['filter']>['filterValues']
+  >({})
+  const status = filterValues?.status ?? []
   const filter: ChecklistProps['filter'] = {
-    filterLabel: 'Status',
-    filterOptions: statusOptions,
-    filterValue: status,
+    clearLabel: 'Limpar filtros',
+    filterLabel: 'Filtros',
+    filters: statusFilters,
+    filterValues,
     label,
-    onFilterChange: setStatus,
+    onFilterValuesChange: setFilterValues,
   }
   const visibleItems = (items: readonly ChecklistItem[]) =>
-    items.filter((item) => status.includes(item.completed ? 'done' : 'open'))
+    items.filter(
+      (item) =>
+        status.length === 0 ||
+        status.includes(item.completed ? 'done' : 'open'),
+    )
   return { filter, visibleItems }
 }
 

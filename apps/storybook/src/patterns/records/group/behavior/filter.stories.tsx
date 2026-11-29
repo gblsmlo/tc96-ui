@@ -1,12 +1,31 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordGroupFilter } from '@tc96/ui/patterns'
+import {
+  RecordGroupFilter,
+  type RecordGroupFilterValues,
+} from '@tc96/ui/patterns'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 
-const filterOptions = [
-  { label: 'Tarefas', value: 'task' },
-  { label: 'Prazos', value: 'deadline' },
-  { label: 'Eventos', value: 'event' },
+const filters = [
+  {
+    allLabel: 'Todos os tipos',
+    id: 'kind',
+    label: 'Tipo',
+    options: [
+      { label: 'Tarefas', value: 'task' },
+      { label: 'Prazos', value: 'deadline' },
+      { label: 'Eventos', value: 'event' },
+    ],
+  },
+  {
+    allLabel: 'Todos os períodos',
+    id: 'period',
+    label: 'Período',
+    options: [
+      { label: 'Futuros', value: 'upcoming' },
+      { label: 'Passados', value: 'past' },
+    ],
+  },
 ]
 
 const sortOptions = [
@@ -14,41 +33,55 @@ const sortOptions = [
   { label: 'Mais distante', value: 'desc' },
 ]
 
-const onFilterChange = fn()
+const onFilterValuesChange = fn()
 const onSortChange = fn()
 
 function ControlledFilter() {
-  const [filterValue, setFilterValue] = useState(['task', 'event'])
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
   const [sortValue, setSortValue] = useState('asc')
 
   return (
     <RecordGroupFilter
-      filterLabel="Tipo"
-      filterOptions={filterOptions}
-      filterValue={filterValue}
+      clearLabel="Limpar filtros"
+      filterLabel="Filtros"
+      filters={filters}
+      filterValues={filterValues}
       label="Filtrar"
-      onFilterChange={(next) => {
-        onFilterChange(next)
-        setFilterValue(next)
+      onFilterValuesChange={(next) => {
+        onFilterValuesChange(next)
+        setFilterValues(next)
       }}
       onSortChange={(next) => {
         onSortChange(next)
         setSortValue(next)
       }}
-      sortLabel="Ordenar por"
+      sortLabel="Ordenar"
       sortOptions={sortOptions}
       sortValue={sortValue}
     />
   )
 }
 
-const openPopup = async (canvasElement: HTMLElement) => {
-  await userEvent.click(
-    within(canvasElement).getByRole('button', { name: 'Filtrar' }),
-  )
-  const menu = await screen.findByRole('menu')
+const openPopup = async (canvasElement: HTMLElement, name = 'Filtrar') => {
+  await userEvent.click(within(canvasElement).getByRole('button', { name }))
+  const menu = await screen.findByRole('menu', { name: 'Filtrar' })
   await waitFor(() => expect(menu).toBeVisible())
   return within(menu)
+}
+
+const openSubmenu = async (
+  popup: ReturnType<typeof within>,
+  trigger: string | RegExp,
+  firstItem: { name: string; role: 'menuitemcheckbox' | 'menuitemradio' },
+) => {
+  await userEvent.click(popup.getByRole('menuitem', { name: trigger }))
+  const item = await screen.findByRole(firstItem.role, {
+    name: firstItem.name,
+  })
+  const submenu = item.closest<HTMLElement>('[role="menu"]')
+  if (!submenu) throw new Error('No submenu opened')
+  await waitFor(() => expect(submenu).toBeVisible())
+  return within(submenu)
 }
 
 const meta = {
@@ -59,7 +92,15 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const FilterTriggerNamedByLabelOnly: Story = {
+export const FilterTrigger: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'With no active filter the trigger is an icon button named by `label` alone, closed and with its icon hidden from assistive technology.',
+      },
+    },
+  },
   render: () => <RecordGroupFilter label="Filtrar" />,
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('button', {
@@ -71,14 +112,24 @@ export const FilterTriggerNamedByLabelOnly: Story = {
       'true',
     )
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await expect(trigger).not.toHaveAttribute('data-active')
   },
 }
 
-export const FilterSectionsOnlyWhenOptionsArePassed: Story = {
+export const FilterParts: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Each part renders only with its props: a sort alone shows the sort submenu and no filter section or Clear filters, since there is nothing to clear.',
+      },
+    },
+  },
   render: () => (
     <RecordGroupFilter
+      clearLabel="Limpar filtros"
       label="Filtrar"
-      sortLabel="Ordenar por"
+      sortLabel="Ordenar"
       sortOptions={sortOptions}
       sortValue="asc"
     />
@@ -86,123 +137,98 @@ export const FilterSectionsOnlyWhenOptionsArePassed: Story = {
   play: async ({ canvasElement }) => {
     const popup = await openPopup(canvasElement)
 
-    await expect(screen.getByRole('menu', { name: 'Filtrar' })).toBeVisible()
-    await expect(popup.queryAllByRole('menuitemcheckbox')).toHaveLength(0)
     await expect(
-      popup.getByRole('group', { name: 'Ordenar por' }),
-    ).toBeVisible()
-    await expect(popup.getAllByRole('menuitemradio')).toHaveLength(2)
+      popup.getByRole('menuitem', { name: /^Ordenar/ }),
+    ).toHaveTextContent('OrdenarMais próximo')
+    await expect(popup.queryByRole('group', { name: 'Filtros' })).toBeNull()
+    await expect(
+      popup.queryByRole('menuitem', { name: 'Limpar filtros' }),
+    ).toBeNull()
     await userEvent.keyboard('{Escape}')
   },
 }
 
-export const FilterReportsValuesInOptionOrder: Story = {
+export const FilterSubmenus: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The `ViewSettings` popover: the Filtros section holds one submenu per field, whose all item stays checked while the field selects nothing. Checking an option reports the values by field id, counts it on the trigger (`Filtrar (1)`) and enables Clear filters, which empties every field and keeps the menu open.',
+      },
+    },
+  },
   render: () => <ControlledFilter />,
   play: async ({ canvasElement }) => {
+    onFilterValuesChange.mockClear()
     const popup = await openPopup(canvasElement)
 
-    await expect(popup.getByRole('group', { name: 'Tipo' })).toBeVisible()
+    await expect(popup.getByRole('group', { name: 'Filtros' })).toBeVisible()
     await expect(
-      popup.getByRole('menuitemcheckbox', { name: 'Tarefas' }),
-    ).toHaveAttribute('aria-checked', 'true')
-    await expect(
-      popup.getByRole('menuitemcheckbox', { name: 'Prazos' }),
-    ).toHaveAttribute('aria-checked', 'false')
+      popup.getByRole('menuitem', { name: 'Limpar filtros' }),
+    ).toHaveAttribute('aria-disabled', 'true')
 
-    onFilterChange.mockClear()
-    await userEvent.click(
-      popup.getByRole('menuitemcheckbox', { name: 'Prazos' }),
-    )
-    await expect(onFilterChange).toHaveBeenLastCalledWith([
-      'task',
-      'deadline',
-      'event',
-    ])
-    await expect(screen.getByRole('menu')).toBeVisible()
-    await userEvent.click(
-      popup.getByRole('menuitemcheckbox', { name: 'Tarefas' }),
-    )
-    await expect(onFilterChange).toHaveBeenLastCalledWith(['deadline', 'event'])
-
-    onSortChange.mockClear()
-    await userEvent.click(
-      popup.getByRole('menuitemradio', { name: 'Mais distante' }),
-    )
-    await expect(onSortChange).toHaveBeenCalledWith('desc')
+    const kind = await openSubmenu(popup, 'Tipo', {
+      name: 'Todos os tipos',
+      role: 'menuitemcheckbox',
+    })
     await expect(
-      popup.getByRole('menuitemradio', { name: 'Mais distante' }),
-    ).toHaveAttribute('aria-checked', 'true')
-    await expect(screen.getByRole('menu')).toBeVisible()
+      kind.getByRole('menuitemcheckbox', { name: 'Todos os tipos' }),
+    ).toBeChecked()
+    await userEvent.click(
+      kind.getByRole('menuitemcheckbox', { name: 'Prazos' }),
+    )
+    await expect(onFilterValuesChange).toHaveBeenLastCalledWith({
+      kind: ['deadline'],
+    })
+    await expect(
+      kind.getByRole('menuitemcheckbox', { name: 'Todos os tipos' }),
+    ).not.toBeChecked()
+    await expect(
+      within(canvasElement).getByRole('button', { name: 'Filtrar (1)' }),
+    ).toHaveAttribute('data-active', 'true')
 
     await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+    const clear = popup.getByRole('menuitem', { name: 'Limpar filtros' })
+    await expect(clear).not.toHaveAttribute('aria-disabled', 'true')
+    await userEvent.click(clear)
+    await expect(onFilterValuesChange).toHaveBeenLastCalledWith({})
     await expect(
       within(canvasElement).getByRole('button', { name: 'Filtrar' }),
-    ).toHaveFocus()
+    ).toBeVisible()
+    await userEvent.keyboard('{Escape}')
   },
 }
 
-function TwoSectionsFilter() {
-  const [modalities, setModalities] = useState(['video', 'phone'])
-  const [periods, setPeriods] = useState(['upcoming'])
-
-  return (
-    <RecordGroupFilter
-      label="Filtrar"
-      sections={[
-        {
-          label: 'Modalidade',
-          onChange: (next) => {
-            onFilterChange(next)
-            setModalities(next)
-          },
-          options: [
-            { label: 'Vídeo', value: 'video' },
-            { label: 'Telefone', value: 'phone' },
-          ],
-          value: modalities,
-        },
-        {
-          label: 'Período',
-          onChange: setPeriods,
-          options: [
-            { label: 'Próximos', value: 'upcoming' },
-            { label: 'Passados', value: 'past' },
-          ],
-          value: periods,
-        },
-      ]}
-    />
-  )
-}
-
-export const FilterOneGroupPerSection: Story = {
-  render: () => <TwoSectionsFilter />,
+export const FilterSort: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The sort submenu shows the current option after its label, as `ViewSettingsSubmenu` does, and reports the chosen value; `Escape` closes the popover and returns focus to the trigger.',
+      },
+    },
+  },
+  render: () => <ControlledFilter />,
   play: async ({ canvasElement }) => {
+    onSortChange.mockClear()
     const popup = await openPopup(canvasElement)
-    const modality = within(popup.getByRole('group', { name: 'Modalidade' }))
-    const period = within(popup.getByRole('group', { name: 'Período' }))
 
-    await expect(popup.getAllByRole('group')).toHaveLength(2)
-    await expect(modality.getAllByRole('menuitemcheckbox')).toHaveLength(2)
     await expect(
-      period.getByRole('menuitemcheckbox', { name: 'Passados' }),
-    ).toHaveAttribute('aria-checked', 'false')
+      popup.getByRole('menuitem', { name: /^Ordenar/ }),
+    ).toHaveTextContent('OrdenarMais próximo')
+    const sort = await openSubmenu(popup, /^Ordenar/, {
+      name: 'Mais próximo',
+      role: 'menuitemradio',
+    })
+    await userEvent.click(
+      sort.getByRole('menuitemradio', { name: 'Mais distante' }),
+    )
+    await expect(onSortChange).toHaveBeenCalledWith('desc')
 
-    onFilterChange.mockClear()
-    await userEvent.click(
-      modality.getByRole('menuitemcheckbox', { name: 'Vídeo' }),
-    )
-    await expect(onFilterChange).toHaveBeenLastCalledWith(['phone'])
-    await userEvent.click(
-      period.getByRole('menuitemcheckbox', { name: 'Passados' }),
-    )
-    await expect(
-      period.getByRole('menuitemcheckbox', { name: 'Passados' }),
-    ).toHaveAttribute('aria-checked', 'true')
-    await expect(
-      modality.getByRole('menuitemcheckbox', { name: 'Telefone' }),
-    ).toHaveAttribute('aria-checked', 'true')
-    await userEvent.keyboard('{Escape}')
+    await userEvent.keyboard('{Escape}{Escape}')
+    const trigger = within(canvasElement).getByRole('button', {
+      name: 'Filtrar',
+    })
+    await waitFor(() => expect(trigger).toHaveFocus())
   },
 }

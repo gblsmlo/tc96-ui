@@ -6,11 +6,12 @@ import {
   UserPlusIcon,
 } from '@phosphor-icons/react'
 import type {
-  RecordGroup2LabelsOverride,
-  RecordGroup2Trigger,
-} from '@tc96/ui/blocks/application/record-group/record-group-2'
+  RecordGroupAutomation1Labels,
+  RecordGroupAutomation1Trigger,
+} from '@tc96/ui/blocks/application/record-group/automation/record-group-automation-1'
+import { shellLabels } from './shell.tsx'
 
-export const recordTriggers: readonly RecordGroup2Trigger[] = [
+export const recordTriggers: readonly RecordGroupAutomation1Trigger[] = [
   { icon: SignatureIcon, id: 'contract', label: 'Gerar contrato' },
   { icon: EnvelopeSimpleIcon, id: 'documents', label: 'Solicitar documentos' },
   { icon: CalendarPlusIcon, id: 'appointment', label: 'Agendar consulta' },
@@ -18,4 +19,9 @@ export const recordTriggers: readonly RecordGroup2Trigger[] = [
   { icon: TargetIcon, id: 'lead', label: 'Criar Lead' },
 ]
 
-export const triggerLabels: RecordGroup2LabelsOverride = { title: 'Ações' }
+export const triggerLabels: Partial<RecordGroupAutomation1Labels> = {
+  ...shellLabels,
+  empty: 'Nenhuma ação ainda',
+  loading: 'Carregando ações',
+  title: 'Ações',
+}

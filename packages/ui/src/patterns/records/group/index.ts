@@ -2,10 +2,13 @@ export * from './composition/index'
 export type {
   RecordGroupActionProps,
   RecordGroupActionsAlign,
+  RecordGroupAdd,
+  RecordGroupAddItem,
   RecordGroupDividerProps,
+  RecordGroupFilterField,
   RecordGroupFilterOption,
   RecordGroupFilterProps,
-  RecordGroupFilterSection,
+  RecordGroupFilterValues,
   RecordGroupItemProps,
   RecordGroupLinkProps,
   RecordGroupMetricProps,
@@ -16,5 +19,6 @@ export type {
   RecordGroupRowProps,
   RecordGroupSubgroupProps,
   RecordGroupVariant,
+  RecordGroupViewAll,
   RecordStatusBadgeProps,
 } from './core'

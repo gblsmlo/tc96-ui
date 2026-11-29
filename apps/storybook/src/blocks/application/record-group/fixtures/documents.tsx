@@ -8,22 +8,26 @@ import {
   TrashIcon,
 } from '@phosphor-icons/react'
 import type {
-  RecordGroup4Document,
-  RecordGroup4DocumentAction,
-  RecordGroup4LabelsOverride,
-} from '@tc96/ui/blocks/application/record-group/record-group-4'
+  RecordGroupDocuments1Document,
+  RecordGroupDocuments1Labels,
+} from '@tc96/ui/blocks/application/record-group/documents/record-group-documents-1'
 import type { PersonPropertyOption } from '@tc96/ui/patterns/properties/display/person/person-option-content'
+import type {
+  RecordGroupFilterField,
+  RecordGroupFilterOption,
+} from '@tc96/ui/patterns/records/group/core'
+import { shellLabels } from './shell.tsx'
 
-export const documentsLabels: RecordGroup4LabelsOverride = {
+export const documentsLabels: Partial<RecordGroupDocuments1Labels> = {
+  ...shellLabels,
   access: 'Acesso',
-  create: 'Novo documento',
-  documentActions: (name) => `Ações de ${name}`,
+  add: 'Novo documento',
+  rowActions: (name) => `Ações de ${name}`,
   empty: 'Nenhum documento ainda',
   loading: 'Carregando documentos',
   open: 'Abrir',
   sharedWith: (names) => `Compartilhado com ${names.join(', ')}`,
   title: 'Documentos',
-  viewAll: 'Ver tudo',
 }
 
 export const documentsMembers = [
@@ -37,9 +41,7 @@ export const documentsMembers = [
 
 const [ana, bruno, carla, diego, elisa] = documentsMembers
 
-export const documentsErrorMessage = 'Não foi possível carregar os documentos.'
-
-const documentActions: readonly RecordGroup4DocumentAction[] = [
+const documentActions: NonNullable<RecordGroupDocuments1Document['actions']> = [
   { icon: <DownloadSimpleIcon aria-hidden />, id: 'download', label: 'Baixar' },
   { icon: <PencilSimpleIcon aria-hidden />, id: 'rename', label: 'Renomear' },
   {
@@ -50,13 +52,13 @@ const documentActions: readonly RecordGroup4DocumentAction[] = [
   },
 ]
 
-export const initialDocuments: readonly RecordGroup4Document[] = [
+export const initialDocuments: readonly RecordGroupDocuments1Document[] = [
   {
     actions: documentActions,
     color: 'var(--color-red-500)',
     icon: <FilePdfIcon aria-hidden />,
     id: 'contrato',
-    meta: '12/08/2026',
+    meta: '12 ago',
     name: 'Contrato assinado',
     sharedWith: [ana, bruno, carla, diego, elisa],
   },
@@ -65,7 +67,7 @@ export const initialDocuments: readonly RecordGroup4Document[] = [
     color: 'var(--color-sky-500)',
     icon: <FileDocIcon aria-hidden />,
     id: 'procuracao',
-    meta: '03/09/2026',
+    meta: '03 set',
     name: 'Procuração',
   },
   {
@@ -73,17 +75,43 @@ export const initialDocuments: readonly RecordGroup4Document[] = [
     color: 'var(--color-violet-500)',
     icon: <FileImageIcon aria-hidden />,
     id: 'comprovante',
-    meta: '21/09/2026',
+    meta: '21 set',
     name: 'Comprovante de residência',
     sharedWith: [ana, bruno],
   },
 ]
 
-export const createdDocument: RecordGroup4Document = {
+export const createdDocument: RecordGroupDocuments1Document = {
   actions: documentActions,
   color: 'var(--color-emerald-500)',
   icon: <FileXlsIcon aria-hidden />,
   id: 'planilha',
-  meta: '09/10/2026',
+  meta: '09 out',
   name: 'Planilha de honorários',
 }
+
+export const documentSharingOf = (document: RecordGroupDocuments1Document) =>
+  document.sharedWith?.length ? 'shared' : 'private'
+
+export const documentFilters: readonly RecordGroupFilterField[] = [
+  {
+    allLabel: 'Todos',
+    id: 'sharing',
+    label: 'Compartilhamento',
+    options: [
+      { label: 'Compartilhados', value: 'shared' },
+      { label: 'Privados', value: 'private' },
+    ],
+  },
+]
+
+export const documentSortOptions: readonly RecordGroupFilterOption[] = [
+  { label: 'Mais recentes', value: 'recent' },
+  { label: 'Nome', value: 'name' },
+]
+
+export const compareDocuments = (
+  a: RecordGroupDocuments1Document,
+  b: RecordGroupDocuments1Document,
+  sort: string,
+) => (sort === 'name' ? a.name.localeCompare(b.name) : 0)

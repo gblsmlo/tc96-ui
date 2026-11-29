@@ -17,6 +17,7 @@ import {
 import {
   RecordGroup,
   RecordGroupFilter,
+  type RecordGroupFilterValues,
   RecordGroupItem,
   RecordGroupLink,
   type RecordGroupVariant,
@@ -45,10 +46,17 @@ type Pole = 'plaintiff' | 'defendant' | 'third_party'
 
 type MatterSort = 'process' | 'name'
 
-const poleOptions: readonly { label: string; value: Pole }[] = [
-  { label: 'Polo ativo', value: 'plaintiff' },
-  { label: 'Polo passivo', value: 'defendant' },
-  { label: 'Terceiros', value: 'third_party' },
+const filters = [
+  {
+    allLabel: 'Todos os polos',
+    id: 'pole',
+    label: 'Polo',
+    options: [
+      { label: 'Polo ativo', value: 'plaintiff' },
+      { label: 'Polo passivo', value: 'defendant' },
+      { label: 'Terceiros', value: 'third_party' },
+    ],
+  },
 ]
 
 const sortOptions: readonly { label: string; value: MatterSort }[] = [
@@ -194,11 +202,12 @@ export function MatterGroup({
   title,
   variant,
 }: Readonly<{ title: string; variant: RecordGroupVariant }>) {
-  const [poles, setPoles] = useState<Pole[]>(
-    poleOptions.map((option) => option.value),
-  )
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const poles = filterValues.pole ?? []
   const [sort, setSort] = useState<MatterSort>('process')
-  const visibleParties = parties.filter((party) => poles.includes(party.pole))
+  const visibleParties = parties.filter(
+    (party) => poles.length === 0 || poles.includes(party.pole),
+  )
   const sortedParties =
     sort === 'name'
       ? byName(visibleParties, (party) => party.name)
@@ -209,17 +218,14 @@ export function MatterGroup({
       actions={
         <>
           <RecordGroupFilter
+            clearLabel="Limpar filtros"
+            filterLabel="Filtros"
+            filters={filters}
+            filterValues={filterValues}
             label="Filtrar e ordenar o processo"
+            onFilterValuesChange={setFilterValues}
             onSortChange={(next) => setSort(next as MatterSort)}
-            sections={[
-              {
-                label: 'Polo',
-                onChange: (next) => setPoles(next as Pole[]),
-                options: poleOptions,
-                value: poles,
-              },
-            ]}
-            sortLabel="Ordenar por"
+            sortLabel="Ordenar"
             sortOptions={sortOptions}
             sortValue={sort}
           />

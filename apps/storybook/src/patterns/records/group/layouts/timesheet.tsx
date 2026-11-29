@@ -19,6 +19,7 @@ import {
   RecordGroup,
   RecordGroupAction,
   RecordGroupFilter,
+  type RecordGroupFilterValues,
   RecordGroupItem,
   RecordGroupRow,
   type RecordGroupVariant,
@@ -118,10 +119,17 @@ const entries: readonly TimeEntry[] = [
   },
 ]
 
-const billingOptions: readonly { label: string; value: Billing }[] = [
-  { label: 'Faturado', value: 'billed' },
-  { label: 'A faturar', value: 'to-bill' },
-  { label: 'Não faturável', value: 'non-billable' },
+const filters = [
+  {
+    allLabel: 'Todo o faturamento',
+    id: 'billing',
+    label: 'Faturamento',
+    options: [
+      { label: 'Faturado', value: 'billed' },
+      { label: 'A faturar', value: 'to-bill' },
+      { label: 'Não faturável', value: 'non-billable' },
+    ],
+  },
 ]
 
 const sortOptions: readonly { label: string; value: EntriesSort }[] = [
@@ -259,12 +267,13 @@ export function EntriesMenuGroup({
   title,
   variant,
 }: Readonly<{ title: string; variant: RecordGroupVariant }>) {
-  const [billings, setBillings] = useState<Billing[]>(
-    billingOptions.map((option) => option.value),
-  )
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const billings = filterValues.billing ?? []
   const [sort, setSort] = useState<EntriesSort>('date-desc')
   const visible = sortEntries(
-    entries.filter((entry) => billings.includes(entry.billing)),
+    entries.filter(
+      (entry) => billings.length === 0 || billings.includes(entry.billing),
+    ),
     sort,
   )
 
@@ -273,13 +282,14 @@ export function EntriesMenuGroup({
       actions={
         <>
           <RecordGroupFilter
-            filterLabel="Faturamento"
-            filterOptions={billingOptions}
-            filterValue={billings}
+            clearLabel="Limpar filtros"
+            filterLabel="Filtros"
+            filters={filters}
+            filterValues={filterValues}
             label="Filtrar e ordenar horas"
-            onFilterChange={(next) => setBillings(next as Billing[])}
+            onFilterValuesChange={setFilterValues}
             onSortChange={(next) => setSort(next as EntriesSort)}
-            sortLabel="Ordenar por"
+            sortLabel="Ordenar"
             sortOptions={sortOptions}
             sortValue={sort}
           />

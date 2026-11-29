@@ -1,23 +1,14 @@
 import type {
-  RecordGroup5CatalogLabels,
-  RecordGroup5LabelsOverride,
-} from '@tc96/ui/blocks/application/record-group/record-group-5'
+  RecordGroupDocuments2CatalogLabels,
+  RecordGroupDocuments2LabelsOverride,
+  RecordGroupDocuments2Version,
+} from '@tc96/ui/blocks/application/record-group/documents/record-group-documents-2'
+import type {
+  RecordGroupFilterField,
+  RecordGroupFilterOption,
+} from '@tc96/ui/patterns/records/group/core'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
-
-export interface BriefValues {
-  expectedTarget: string | null
-  primaryObjective: string | null
-  secondaryObjective: string | null
-}
-
-export interface BriefVersion {
-  number: number
-  savedAt: string
-  status: 'draft' | 'published'
-  values: BriefValues
-}
-
-export const today = '09/10/2026'
+import { shellLabels } from './shell.tsx'
 
 export const briefCatalogLabels = {
   objective: {
@@ -30,36 +21,35 @@ export const briefCatalogLabels = {
     'booked-appointment': 'Consulta agendada',
     'whatsapp-conversation': 'Conversa no WhatsApp',
   },
-} satisfies RecordGroup5CatalogLabels
+} satisfies RecordGroupDocuments2CatalogLabels
 
-const briefFieldLabels = {
-  empty: {
+export const versionsLabels: RecordGroupDocuments2LabelsOverride = {
+  ...shellLabels,
+  close: 'Fechar',
+  draftSaved: (savedAt) => `Rascunho salvo em ${savedAt}`,
+  empty: 'Nenhuma versão ainda',
+  emptyFields: {
     expectedTarget: 'Sem alvo esperado',
     primaryObjective: 'Sem objetivo 1',
     secondaryObjective: 'Sem objetivo 2',
   },
+  fieldOfVersion: (field, number) => `${field} da versão ${number}`,
   fields: {
     expectedTarget: 'Alvo esperado',
     primaryObjective: 'Objetivo 1',
     secondaryObjective: 'Objetivo 2',
   },
-}
-
-export const versionsLabels: RecordGroup5LabelsOverride = {
-  ...briefFieldLabels,
-  close: 'Fechar',
-  draftSaved: (savedAt) => `Rascunho salvo em ${savedAt}`,
-  fieldOfVersion: (field, number) => `${field} da versão ${number}`,
+  loading: 'Carregando versões',
   publishedOn: (savedAt) => `Publicada em ${savedAt}`,
   select: ptBRPropertyLabels.select,
   title: 'Versões',
   version: (number) => `Versão ${number}`,
 }
 
-export const initialVersions: readonly BriefVersion[] = [
+export const initialVersions: readonly RecordGroupDocuments2Version[] = [
   {
     number: 2,
-    savedAt: '08/10/2026',
+    savedAt: '08 out',
     status: 'draft',
     values: {
       expectedTarget: 'whatsapp-conversation',
@@ -69,7 +59,7 @@ export const initialVersions: readonly BriefVersion[] = [
   },
   {
     number: 1,
-    savedAt: '26/09/2026',
+    savedAt: '26 set',
     status: 'published',
     values: {
       expectedTarget: 'booked-appointment',
@@ -78,3 +68,29 @@ export const initialVersions: readonly BriefVersion[] = [
     },
   },
 ]
+
+export const versionStatusOf = (version: RecordGroupDocuments2Version) =>
+  version.status
+
+export const versionFilters: readonly RecordGroupFilterField[] = [
+  {
+    allLabel: 'Todos os status',
+    id: 'status',
+    label: 'Status',
+    options: [
+      { label: 'Rascunho', value: 'draft' },
+      { label: 'Publicada', value: 'published' },
+    ],
+  },
+]
+
+export const versionSortOptions: readonly RecordGroupFilterOption[] = [
+  { label: 'Mais recentes', value: 'newest' },
+  { label: 'Mais antigas', value: 'oldest' },
+]
+
+export const compareVersions = (
+  a: RecordGroupDocuments2Version,
+  b: RecordGroupDocuments2Version,
+  sort: string,
+) => (sort === 'oldest' ? a.number - b.number : b.number - a.number)

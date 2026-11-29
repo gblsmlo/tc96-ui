@@ -20,6 +20,7 @@ import {
   RecordGroup,
   RecordGroupAction,
   RecordGroupFilter,
+  type RecordGroupFilterValues,
   RecordGroupItem,
   RecordGroupLink,
   type RecordGroupVariant,
@@ -124,13 +125,18 @@ const activeFirst = (list: readonly Affiliation[]) =>
       b.startedOn.localeCompare(a.startedOn),
   )
 
-type AffiliationState = 'active' | 'ended'
-
 type AffiliationsSort = 'start' | 'name'
 
-const stateOptions: readonly { label: string; value: AffiliationState }[] = [
-  { label: 'Ativos', value: 'active' },
-  { label: 'Encerrados', value: 'ended' },
+const filters = [
+  {
+    allLabel: 'Todas as situações',
+    id: 'state',
+    label: 'Situação',
+    options: [
+      { label: 'Ativos', value: 'active' },
+      { label: 'Encerrados', value: 'ended' },
+    ],
+  },
 ]
 
 const sortOptions: readonly { label: string; value: AffiliationsSort }[] = [
@@ -272,14 +278,17 @@ export function AffiliationsMenuGroup({
   withFilter?: boolean
 }>) {
   const [links, setLinks] = useState<readonly Affiliation[]>(people)
-  const [states, setStates] = useState<AffiliationState[]>(
-    stateOptions.map((option) => option.value),
-  )
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const states = filterValues.state ?? []
   const [sort, setSort] = useState<AffiliationsSort>('start')
   const ordered = activeFirst(links)
   const rows = withFilter
     ? ordered
-        .filter((link) => states.includes(ended(link) ? 'ended' : 'active'))
+        .filter(
+          (link) =>
+            states.length === 0 ||
+            states.includes(ended(link) ? 'ended' : 'active'),
+        )
         .sort((a, b) =>
           sort === 'name'
             ? a.name.localeCompare(b.name, 'pt-BR')
@@ -298,13 +307,14 @@ export function AffiliationsMenuGroup({
         <>
           {withFilter ? (
             <RecordGroupFilter
-              filterLabel="Situação"
-              filterOptions={stateOptions}
-              filterValue={states}
+              clearLabel="Limpar filtros"
+              filterLabel="Filtros"
+              filters={filters}
+              filterValues={filterValues}
               label="Filtrar e ordenar vínculos"
-              onFilterChange={(next) => setStates(next as AffiliationState[])}
+              onFilterValuesChange={setFilterValues}
               onSortChange={(next) => setSort(next as AffiliationsSort)}
-              sortLabel="Ordenar por"
+              sortLabel="Ordenar"
               sortOptions={sortOptions}
               sortValue={sort}
             />

@@ -590,19 +590,26 @@ export const CompleteAddActionOpensAndFocusesDraft: Story = {
   },
 }
 
-const statusOptions = [
-  { label: 'Abertas', value: 'open' },
-  { label: 'Concluídas', value: 'done' },
+const statusFilters = [
+  {
+    allLabel: 'Todas',
+    id: 'status',
+    label: 'Status',
+    options: [
+      { label: 'Abertas', value: 'open' },
+      { label: 'Concluídas', value: 'done' },
+    ],
+  },
 ]
 
 export const CompleteFilterSitsBesideAdd: Story = {
   args: {
     filter: {
-      filterLabel: 'Status',
-      filterOptions: statusOptions,
-      filterValue: ['open', 'done'],
+      filterLabel: 'Filtros',
+      filters: statusFilters,
+      filterValues: {},
       label: 'Filtrar etapas',
-      onFilterChange: fn(),
+      onFilterValuesChange: fn(),
     },
     variant: 'complete',
   },
@@ -620,10 +627,15 @@ export const CompleteFilterSitsBesideAdd: Story = {
     const menu = await screen.findByRole('menu')
     await waitFor(() => expect(menu).toBeVisible())
     await userEvent.click(
-      within(menu).getByRole('menuitemcheckbox', { name: 'Concluídas' }),
+      within(menu).getByRole('menuitem', { name: 'Status' }),
     )
-    await expect(args.filter?.onFilterChange).toHaveBeenLastCalledWith(['open'])
-    await userEvent.keyboard('{Escape}')
+    await userEvent.click(
+      await screen.findByRole('menuitemcheckbox', { name: 'Concluídas' }),
+    )
+    await expect(args.filter?.onFilterValuesChange).toHaveBeenLastCalledWith({
+      status: ['done'],
+    })
+    await userEvent.keyboard('{Escape}{Escape}')
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
   },
 }
@@ -631,11 +643,11 @@ export const CompleteFilterSitsBesideAdd: Story = {
 export const TriggerStaysGroupedWhileFilterNarrows: Story = {
   args: {
     filter: {
-      filterLabel: 'Status',
-      filterOptions: statusOptions,
-      filterValue: ['open'],
+      filterLabel: 'Filtros',
+      filters: statusFilters,
+      filterValues: { status: ['open'] },
       label: 'Filtrar etapas',
-      onFilterChange: ignore,
+      onFilterValuesChange: ignore,
     },
     items: [],
     variant: 'trigger',
@@ -645,7 +657,7 @@ export const TriggerStaysGroupedWhileFilterNarrows: Story = {
 
     await expect(canvas.getByRole('region', { name: 'Etapas' })).toBeVisible()
     await expect(
-      canvas.getByRole('button', { name: 'Filtrar etapas' }),
+      canvas.getByRole('button', { name: 'Filtrar etapas (1)' }),
     ).toBeVisible()
     await expect(
       canvasElement.querySelector('[data-slot="checklist-trigger"]'),

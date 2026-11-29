@@ -1,23 +1,24 @@
 import type {
-  RecordGroup8CatalogLabels,
-  RecordGroup8LabelsOverride,
-  RecordGroup8Link,
-  RecordGroup8Record,
-} from '@tc96/ui/blocks/application/record-group/record-group-8'
+  RecordGroupLead1CatalogLabels,
+  RecordGroupLead1LabelsOverride,
+  RecordGroupLead1Link,
+  RecordGroupLead1Record,
+} from '@tc96/ui/blocks/application/record-group/lead/record-group-lead-1'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
+import { shellLabels } from './shell.tsx'
 
-export const initialStage: RecordGroup8Record = {
+export const initialStage: RecordGroupLead1Record = {
   interest: 'banking',
   urgency: null,
 }
 
-export const stageLink: RecordGroup8Link = {
+export const stageLink: RecordGroupLead1Link = {
   href: '#/agenda/consulta-inicial',
   label: 'Consulta inicial',
-  meta: 'Agendada · 14/10 às 10:00',
+  meta: 'Agendada · 14 out às 10:00',
 }
 
-export const stageCatalogLabels: RecordGroup8CatalogLabels = {
+export const stageCatalogLabels: RecordGroupLead1CatalogLabels = {
   interest: {
     banking: 'Revisional bancária',
     family: 'Família',
@@ -26,8 +27,11 @@ export const stageCatalogLabels: RecordGroup8CatalogLabels = {
   urgency: { high: 'Alta', low: 'Baixa', medium: 'Média' },
 }
 
-export const stageLabels: RecordGroup8LabelsOverride = {
+export const stageLabels: RecordGroupLead1LabelsOverride = {
+  ...shellLabels,
+  empty: 'Nenhum dado da etapa ainda',
   fields: { interest: 'Interesse', urgency: 'Urgência' },
+  loading: 'Carregando etapa',
   noInterest: 'Sem interesse',
   noUrgency: 'Sem urgência',
   select: ptBRPropertyLabels.select,

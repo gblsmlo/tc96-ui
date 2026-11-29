@@ -1,10 +1,15 @@
 import type {
-  RecordGroup11LabelsOverride,
-  RecordGroup11Note,
-} from '@tc96/ui/blocks/application/record-group/record-group-11'
+  RecordGroupActivity2Labels,
+  RecordGroupActivity2Note,
+} from '@tc96/ui/blocks/application/record-group/activity/record-group-activity-2'
 import { richTextToPlainText } from '@tc96/ui/helpers/rich-text'
+import type {
+  RecordGroupFilterField,
+  RecordGroupFilterOption,
+} from '@tc96/ui/patterns/records/group/core'
 import type { RichTextValue } from '@tc96/ui/patterns/rich-text-editor/rich-text-editor'
 import { recordDialog5People } from '../../record-dialog/fixtures/record-dialog-5.ts'
+import { shellLabels } from './shell.tsx'
 
 export interface NoteValues {
   body: RichTextValue
@@ -26,13 +31,15 @@ export const noteAuthor = 'gabriel'
 
 export const notesNow = '2026-10-18T14:00:00.000Z'
 
-export const notesLabels: RecordGroup11LabelsOverride = {
-  create: 'Nova nota',
+export const notesLabels: Partial<RecordGroupActivity2Labels> = {
+  ...shellLabels,
+  add: 'Nova nota',
+  empty: 'Nenhuma nota ainda',
   emptyPreview: 'Esta nota não tem conteúdo',
   justNow: 'agora',
+  loading: 'Carregando notas',
   title: 'Notas',
   untitled: 'Nota sem título',
-  viewAll: 'Ver tudo',
 }
 
 export const initialNotes: readonly Note[] = [
@@ -63,17 +70,39 @@ export const initialNotes: readonly Note[] = [
   },
 ]
 
-export const toGroupNote = (note: Note): RecordGroup11Note => {
-  const person = recordDialog5People.find(({ value }) => value === note.author)
+export const toGroupNote = (note: Note): RecordGroupActivity2Note => ({
+  author: recordDialog5People.find(({ value }) => value === note.author) ?? {
+    label: '',
+    value: note.author,
+  },
+  id: note.id,
+  preview: richTextToPlainText(note.body).replaceAll('\n', ' ').trim(),
+  title: note.title,
+  updatedAt: note.updatedAt,
+})
 
-  return {
-    author: {
-      initials: person?.label.charAt(0) ?? '',
-      name: person?.label ?? '',
-    },
-    id: note.id,
-    preview: richTextToPlainText(note.body).replaceAll('\n', ' ').trim(),
-    title: note.title,
-    updatedAt: note.updatedAt,
-  }
-}
+export const noteAuthorOf = (note: RecordGroupActivity2Note) =>
+  note.author.value
+
+export const noteFilters: readonly RecordGroupFilterField[] = [
+  {
+    allLabel: 'Todos os autores',
+    id: 'author',
+    label: 'Autor',
+    options: recordDialog5People.map(({ label, value }) => ({ label, value })),
+  },
+]
+
+export const noteSortOptions: readonly RecordGroupFilterOption[] = [
+  { label: 'Mais recentes', value: 'newest' },
+  { label: 'Mais antigas', value: 'oldest' },
+]
+
+export const compareNotes = (
+  a: RecordGroupActivity2Note,
+  b: RecordGroupActivity2Note,
+  sort: string,
+) =>
+  sort === 'oldest'
+    ? a.updatedAt.localeCompare(b.updatedAt)
+    : b.updatedAt.localeCompare(a.updatedAt)
