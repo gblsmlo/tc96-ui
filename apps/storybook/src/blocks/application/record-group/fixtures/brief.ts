@@ -1,8 +1,4 @@
 import type {
-  RecordGroup4CatalogLabels,
-  RecordGroup4LabelsOverride,
-} from '@tc96/ui/blocks/application/record-group/record-group-4'
-import type {
   RecordGroup5CatalogLabels,
   RecordGroup5LabelsOverride,
 } from '@tc96/ui/blocks/application/record-group/record-group-5'
@@ -34,7 +30,7 @@ export const briefCatalogLabels = {
     'booked-appointment': 'Consulta agendada',
     'whatsapp-conversation': 'Conversa no WhatsApp',
   },
-} satisfies RecordGroup4CatalogLabels & RecordGroup5CatalogLabels
+} satisfies RecordGroup5CatalogLabels
 
 const briefFieldLabels = {
   empty: {
@@ -47,18 +43,6 @@ const briefFieldLabels = {
     primaryObjective: 'Objetivo 1',
     secondaryObjective: 'Objetivo 2',
   },
-}
-
-export const briefingLabels: RecordGroup4LabelsOverride = {
-  ...briefFieldLabels,
-  close: 'Fechar',
-  draftSaved: (savedAt) => `Rascunho salvo em ${savedAt}`,
-  publish: 'Publicar versão',
-  published: (number, savedAt) => `Versão ${number} publicada em ${savedAt}`,
-  saveDraft: 'Salvar rascunho',
-  select: ptBRPropertyLabels.select,
-  title: 'Briefing',
-  unsaved: 'Alterações não salvas',
 }
 
 export const versionsLabels: RecordGroup5LabelsOverride = {
