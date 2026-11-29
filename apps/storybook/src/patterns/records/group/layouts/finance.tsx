@@ -20,6 +20,11 @@ import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
 import { Button } from '@tc96/ui/button'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import {
+  propertyLabels,
+  statusLabels,
+  statusTextColor,
+} from '@tc96/ui/lib/vocabulary'
+import {
   Menu,
   MenuGroup,
   MenuGroupLabel,
@@ -102,23 +107,23 @@ const directionIcon = {
 
 const situationStatus = {
   canceled: {
-    color: 'var(--muted-foreground)',
-    label: 'Cancelado',
+    color: statusTextColor('canceled'),
+    label: statusLabels.canceled,
   },
   open: {
-    color: 'var(--muted-foreground)',
+    color: statusTextColor('todo'),
     label: 'Em aberto',
   },
   overdue: {
-    color: 'var(--destructive-foreground)',
+    color: statusTextColor('blocked'),
     label: 'Vencido',
   },
   renegotiated: {
-    color: 'var(--muted-foreground)',
+    color: statusTextColor('in-review'),
     label: 'Renegociado',
   },
   settled: {
-    color: 'var(--success-foreground)',
+    color: statusTextColor('done'),
     label: 'Quitado',
   },
 } as const
@@ -172,7 +177,7 @@ const entriesFilters = [
   {
     allLabel: 'Todos os tipos',
     id: 'direction',
-    label: 'Tipo',
+    label: propertyLabels.type,
     options: [
       { label: 'Entradas', value: 'in' },
       { label: 'Saídas', value: 'out' },
@@ -339,12 +344,12 @@ const gabriel = { initials: 'GM', name: 'Gabriel Melo' }
 const hourlyRateCents = 40_000
 
 const billingStatus = {
-  billed: { color: 'var(--success-foreground)', label: 'Faturado' },
+  billed: { color: statusTextColor('done'), label: 'Faturado' },
   'non-billable': {
-    color: 'var(--muted-foreground)',
+    color: statusTextColor('canceled'),
     label: 'Não faturável',
   },
-  'to-bill': { color: 'var(--warning-foreground)', label: 'A faturar' },
+  'to-bill': { color: statusTextColor('todo'), label: 'A faturar' },
 } as const
 
 const timeEntries: readonly TimeEntry[] = [

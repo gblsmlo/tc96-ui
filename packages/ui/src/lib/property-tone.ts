@@ -16,3 +16,13 @@ export const propertyToneClassName: Record<PropertyTone, string> = {
   teal: 'text-teal-foreground',
   warning: 'text-warning-foreground',
 }
+
+export const propertyToneColor: Record<PropertyTone, string> = {
+  danger: 'var(--destructive-foreground)',
+  info: 'var(--info-foreground)',
+  neutral: 'var(--muted-foreground)',
+  purple: 'var(--purple-foreground)',
+  success: 'var(--success-foreground)',
+  teal: 'var(--teal-foreground)',
+  warning: 'var(--warning-foreground)',
+}

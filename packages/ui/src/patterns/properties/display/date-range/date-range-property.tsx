@@ -2,13 +2,13 @@
 
 import type { DateRange, DayPickerLocale } from '@daypicker/react'
 import { Calendar } from '@tc96/ui/calendar'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { useState } from 'react'
 import {
   PropertyCalendarPopover,
   type PropertyCalendarProps,
 } from '../../shared/property-calendar-popover'
 import type { PropertyPopoverDropdownPlacement } from '../../shared/property-catalog'
-import { propertyDisplayIcons } from '../../shared/property-display-meta'
 import {
   type DateRangePropertyLabels,
   defaultPropertyAriaLabels,
@@ -74,7 +74,7 @@ export function DateRangeProperty({
     return (
       <IconLabelProperty
         className={className}
-        icon={propertyDisplayIcons.dateRange}
+        icon={propertyIcons.dateRange}
         label={label}
         muted={isEmpty}
         variant={variant}
@@ -100,7 +100,7 @@ export function DateRangeProperty({
       }
       disabled={disabled}
       dropdownPlacement={dropdownPlacement}
-      icon={propertyDisplayIcons.dateRange}
+      icon={propertyIcons.dateRange}
       label={label}
       muted={isEmpty}
       onOpenChange={setOpen}

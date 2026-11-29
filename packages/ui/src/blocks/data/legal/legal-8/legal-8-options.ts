@@ -1,12 +1,4 @@
-import {
-  ArrowsClockwiseIcon,
-  CheckCircleIcon,
-  ClockIcon,
-  WarningCircleIcon,
-  WarningIcon,
-  XCircleIcon,
-} from '@phosphor-icons/react'
-import type { DataOptionAppearance } from '../../shared/properties/types'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type {
   Legal8FailureOrigin,
   Legal8FailureState,
@@ -38,15 +30,16 @@ export const legal8FailureStates: readonly Legal8FailureState[] = [
   'resolved',
 ]
 
-export const legal8RunStateAppearance = {
-  dead: { icon: XCircleIcon, tone: 'danger' },
-  done: { icon: CheckCircleIcon, tone: 'success' },
-  failed: { icon: WarningIcon, tone: 'warning' },
-  queued: { icon: ClockIcon, tone: 'neutral' },
-  running: { icon: ArrowsClockwiseIcon, tone: 'info' },
-} as const satisfies Record<Legal8RunState, DataOptionAppearance>
+export const legal8RunStateAppearance = defineStatusAppearance<Legal8RunState>({
+  dead: 'canceled',
+  done: 'done',
+  failed: 'blocked',
+  queued: 'todo',
+  running: 'in-progress',
+})
 
-export const legal8FailureStateAppearance = {
-  open: { icon: WarningCircleIcon, tone: 'danger' },
-  resolved: { icon: CheckCircleIcon, tone: 'success' },
-} as const satisfies Record<Legal8FailureState, DataOptionAppearance>
+export const legal8FailureStateAppearance =
+  defineStatusAppearance<Legal8FailureState>({
+    open: 'blocked',
+    resolved: 'done',
+  })

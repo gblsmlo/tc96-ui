@@ -1,8 +1,16 @@
+import {
+  createPriorityOptions,
+  enVocabularyLabels,
+  type PriorityLevel,
+} from '@tc96/ui/lib/vocabulary'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 
 export type RecordGroupLead1Interest = 'banking' | 'family' | 'labor'
 
-export type RecordGroupLead1Urgency = 'high' | 'low' | 'medium'
+export type RecordGroupLead1Urgency = Extract<
+  PriorityLevel,
+  'high' | 'low' | 'medium'
+>
 
 export interface RecordGroupLead1Catalog {
   interest: readonly PropertyOption[]
@@ -21,11 +29,7 @@ export const defaultRecordGroupLead1CatalogLabels: RecordGroupLead1CatalogLabels
       family: 'Family',
       labor: 'Labor',
     },
-    urgency: {
-      high: 'High',
-      low: 'Low',
-      medium: 'Medium',
-    },
+    urgency: enVocabularyLabels.priority,
   }
 
 const interestOrder: readonly RecordGroupLead1Interest[] = [
@@ -56,7 +60,7 @@ export function createRecordGroupLead1Catalog(
       label: interest[value],
       value,
     })),
-    urgency: urgencyOrder.map((value) => ({ label: urgency[value], value })),
+    urgency: createPriorityOptions(urgencyOrder, urgency),
   }
 }
 

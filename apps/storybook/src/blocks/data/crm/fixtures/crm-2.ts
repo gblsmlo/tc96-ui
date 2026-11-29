@@ -8,13 +8,13 @@ import type {
 } from '@tc96/ui/blocks/data/crm/crm-2'
 
 export const stages: Crm2Stage[] = [
-  { id: 'novo', label: 'Novo contato', tone: 'neutral' },
-  { id: 'qualificacao', label: 'Qualificação', tone: 'info' },
-  { id: 'reuniao', label: 'Reunião agendada', tone: 'info' },
-  { id: 'proposta', label: 'Proposta enviada', tone: 'warning' },
-  { id: 'negociacao', label: 'Negociação', tone: 'warning' },
-  { id: 'contrato', label: 'Contrato', tone: 'success' },
-  { id: 'triagem', inactive: true, label: 'Triagem', tone: 'neutral' },
+  { id: 'novo', label: 'Novo contato', category: 'backlog' },
+  { id: 'qualificacao', label: 'Qualificação', category: 'todo' },
+  { id: 'reuniao', label: 'Reunião agendada', category: 'in-progress' },
+  { id: 'proposta', label: 'Proposta enviada', category: 'in-review' },
+  { id: 'negociacao', label: 'Negociação', category: 'in-review' },
+  { id: 'contrato', label: 'Contrato', category: 'done' },
+  { id: 'triagem', inactive: true, label: 'Triagem', category: 'backlog' },
 ]
 
 export const owners: Crm2Person[] = [

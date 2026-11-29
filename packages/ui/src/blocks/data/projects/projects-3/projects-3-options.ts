@@ -1,9 +1,4 @@
-import {
-  CheckCircleIcon,
-  CircleHalfIcon,
-  CircleIcon,
-  XCircleIcon,
-} from '@phosphor-icons/react'
+import { statusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type {
   Projects3Archived,
@@ -17,18 +12,16 @@ import type {
 export const projects3Modes: readonly Projects3Mode[] = ['table', 'kanban']
 
 export const projects3Statuses: readonly Projects3Status[] = [
-  'pending',
+  'todo',
   'in-progress',
-  'completed',
+  'done',
   'canceled',
 ]
 
-export const projects3StatusAppearance = {
-  canceled: { icon: XCircleIcon, tone: 'neutral' },
-  completed: { icon: CheckCircleIcon, tone: 'success' },
-  'in-progress': { icon: CircleHalfIcon, tone: 'info' },
-  pending: { icon: CircleIcon, tone: 'neutral' },
-} as const satisfies Record<Projects3Status, DataOptionAppearance>
+export const projects3StatusAppearance: Record<
+  Projects3Status,
+  DataOptionAppearance
+> = statusAppearance
 
 export const projects3Sorts: readonly Projects3Sort[] = [
   'newest',

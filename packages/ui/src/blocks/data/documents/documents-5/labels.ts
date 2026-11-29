@@ -1,13 +1,14 @@
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import type { Documents5Labels, Documents5LabelsOverride } from './types'
 
 export const defaultDocuments5Labels: Documents5Labels = {
   actionsFor: (name) => `Actions for ${name}`,
-  clearFilters: 'Clear filters',
+  clearFilters: enVocabularyLabels.viewSettings.clearFilters,
   clearSelection: 'Clear selection',
   columns: {
     actions: 'Actions',
     name: 'Name',
-    owner: 'Owner',
+    owner: enVocabularyLabels.property.owner,
     size: 'Size',
     type: 'Type',
     updated: 'Updated',
@@ -20,17 +21,17 @@ export const defaultDocuments5Labels: Documents5Labels = {
   empty: 'No documents yet.',
   errorDescription: 'Check your connection and try again.',
   errorTitle: 'Could not load the documents',
-  display: 'Display',
+  display: enVocabularyLabels.viewSettings.display,
   filterBy: {
-    owner: 'Owner',
+    owner: enVocabularyLabels.property.owner,
     type: 'Type',
   },
   filterCount: (label, count) => `${label} (${count})`,
   filters: 'Filters',
-  groupBy: 'Group by',
+  groupBy: enVocabularyLabels.viewSettings.groupBy,
   groupings: {
     none: 'None',
-    owner: 'Owner',
+    owner: enVocabularyLabels.property.owner,
     type: 'Type',
   },
   groupToggle: (group, collapsed) =>
@@ -67,10 +68,10 @@ export const defaultDocuments5Labels: Documents5Labels = {
     count === 1 ? '1 document selected' : `${count} documents selected`,
   selectionActions: 'Selected documents actions',
   selectRecord: (name) => `Select ${name}`,
-  sortBy: 'Sort by',
+  sortBy: enVocabularyLabels.viewSettings.sortBy,
   sorts: {
     name: 'Name',
-    owner: 'Owner',
+    owner: enVocabularyLabels.property.owner,
     type: 'Type',
     updated: 'Last updated',
   },

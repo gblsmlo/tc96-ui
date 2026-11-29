@@ -1,4 +1,6 @@
-'use client'
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
+
+;('use client')
 
 import { CalendarDotIcon } from '@phosphor-icons/react'
 import { IconFrame } from '@tc96/ui/icon-frame'
@@ -63,7 +65,7 @@ export const defaultRecordGroupLead1Labels: RecordGroupLead1Labels = {
   noInterest: 'No interest',
   noUrgency: 'No urgency',
   select: {},
-  title: 'Stage',
+  title: enVocabularyLabels.property.stage,
 }
 
 export function RecordGroupLead1({

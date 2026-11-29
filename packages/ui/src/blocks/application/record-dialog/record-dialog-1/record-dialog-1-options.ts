@@ -1,8 +1,6 @@
 import { BriefcaseIcon, CircleIcon, CoffeeIcon } from '@phosphor-icons/react'
-import {
-  type PropertyOption,
-  propertyDisplayIcons,
-} from '@tc96/ui/patterns/properties/core'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
+import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 import type { RecordDialog1Labels } from './types'
 
 export function createRecordDialog1TypeOptions(
@@ -10,19 +8,19 @@ export function createRecordDialog1TypeOptions(
 ): readonly PropertyOption[] {
   return [
     {
-      icon: propertyDisplayIcons.meeting,
+      icon: propertyIcons.meeting,
       label: labels.typeMeeting,
       tone: 'neutral',
       value: 'meeting',
     },
     {
-      icon: propertyDisplayIcons.video,
+      icon: propertyIcons.video,
       label: labels.typeVideo,
       tone: 'neutral',
       value: 'video',
     },
     {
-      icon: propertyDisplayIcons.phone,
+      icon: propertyIcons.phone,
       label: labels.typeCall,
       tone: 'neutral',
       value: 'call',

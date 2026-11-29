@@ -4,6 +4,7 @@ import type {
   Navbar6Person,
   Navbar6SortOption,
 } from '@tc96/ui/blocks/application/navbar/navbar-6'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 
 export const breadcrumb: Navbar6Crumb[] = [
   { href: '/projetos', id: 'projects', label: 'Projetos' },
@@ -28,5 +29,5 @@ export const filterOptions: Navbar6FilterOption[] = [
 export const sortOptions: Navbar6SortOption[] = [
   { id: 'recent', label: 'Mais recentes' },
   { id: 'name', label: 'Nome' },
-  { id: 'deadline', label: 'Prazo' },
+  { id: 'deadline', label: propertyLabels.dueDate },
 ]

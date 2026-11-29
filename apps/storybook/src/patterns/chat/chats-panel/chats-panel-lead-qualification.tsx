@@ -374,7 +374,7 @@ export function LeadQualificationScreen({
                 activeFilterCount={platform ? 1 : 0}
                 onClearFilters={() => setPlatform('')}
               >
-                <ViewSettingsSection label="Filtros">
+                <ViewSettingsSection label="Filtrado por">
                   <FilterRadioSubmenu
                     icon={MegaphoneIcon}
                     label="Origem"

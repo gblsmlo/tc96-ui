@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { RecordDialog3Labels } from './types'
 
 export const defaultRecordDialog3Labels: RecordDialog3Labels = {
@@ -14,7 +15,7 @@ export const defaultRecordDialog3Labels: RecordDialog3Labels = {
   nextActionMeeting: 'Agendar reunião',
   nextActionProposal: 'Enviar proposta',
   noOwner: 'Sem responsável',
-  owner: 'Responsável',
+  owner: propertyLabels.owner,
   saveFailed: 'Não foi possível salvar.',
   source: 'Origem',
   sourceAds: 'Anúncio',
@@ -22,7 +23,7 @@ export const defaultRecordDialog3Labels: RecordDialog3Labels = {
   sourceOutbound: 'Prospecção ativa',
   sourceReferral: 'Indicação',
   sourceWebsite: 'Site',
-  stage: 'Etapa',
+  stage: propertyLabels.stage,
   stageContacted: 'Contatado',
   stageNew: 'Novo',
   stageQualified: 'Qualificado',

@@ -1,4 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { PropertyVariant } from '@tc96/ui/patterns'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import { tagOptionLabels, tagOptions } from './tags-data.ts'
@@ -25,7 +26,7 @@ export interface TagsControls {
 }
 
 export const tagsControlArgs: TagsControls = {
-  ariaLabel: 'Tags',
+  ariaLabel: propertyLabels.tags,
   disabled: false,
   display: 'chips',
   isLoading: false,

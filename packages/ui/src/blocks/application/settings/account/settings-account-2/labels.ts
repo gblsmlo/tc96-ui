@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import { defaultSettingsLoadLabels } from '../../shared/labels'
 import type { SettingsAccount2Labels } from './types'
 
@@ -9,7 +10,7 @@ export const defaultSettingsAccount2Labels: SettingsAccount2Labels = {
   columnActions: 'Ações',
   columnAmount: 'Valor',
   columnDate: 'Data',
-  columnStatus: 'Status',
+  columnStatus: propertyLabels.status,
   download: (date) => `Baixar fatura de ${date}`,
   emptyDescription: 'As faturas aparecem aqui depois da primeira cobrança.',
   emptyTitle: 'Nenhuma fatura ainda',

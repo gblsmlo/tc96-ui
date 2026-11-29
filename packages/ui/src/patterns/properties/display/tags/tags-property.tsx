@@ -1,5 +1,6 @@
 'use client'
 
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { cn } from '@tc96/utils'
 import { useMemo } from 'react'
 import { emitChange, isEditable } from '../../shared/lib/property-change'
@@ -9,7 +10,6 @@ import type {
   PropertyMultiSelectDropdownPlacement,
   PropertyOption,
 } from '../../shared/property-catalog'
-import { propertyDisplayIcons } from '../../shared/property-display-meta'
 import {
   defaultPropertyAriaLabels,
   defaultPropertyLabels,
@@ -24,7 +24,7 @@ import {
   type PropertyVariant,
 } from '../../shared/property-surface'
 
-const TagIcon = propertyDisplayIcons.tags
+const TagIcon = propertyIcons.tags
 
 export interface TagsPropertyProps<TValue extends string = string> {
   value: readonly TValue[]

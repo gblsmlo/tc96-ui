@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type {
   FlowInspectorDetail,
   FlowLogEntry,
@@ -5,7 +6,7 @@ import type {
 } from '@tc96/ui/patterns'
 
 export const stepDetails: FlowInspectorDetail[] = [
-  { id: 'type', label: 'Tipo', value: 'Enviar e-mail' },
+  { id: 'type', label: propertyLabels.type, value: 'Enviar e-mail' },
   { id: 'name', label: 'Nome', value: 'Enviar cobrança' },
   {
     id: 'description',
@@ -13,7 +14,7 @@ export const stepDetails: FlowInspectorDetail[] = [
     value:
       'Envia ao cliente um e-mail com o link de pagamento e o resumo das faturas em aberto, e tenta de novo depois de uma hora se o provedor recusar a entrega.',
   },
-  { id: 'owner', label: 'Responsável', owner: { name: 'Ana Souza' } },
+  { id: 'owner', label: propertyLabels.owner, owner: { name: 'Ana Souza' } },
   { id: 'inputs', label: 'Entradas', value: '1 passo' },
   { id: 'outputs', label: 'Saídas', value: '2 passos' },
 ]

@@ -1,41 +1,30 @@
 import {
-  CircleIcon,
-  HandshakeIcon,
-  ProhibitInsetIcon,
-  RadioButtonIcon,
-} from '@phosphor-icons/react'
+  createVocabularyOptions,
+  defineStatusAppearance,
+} from '@tc96/ui/lib/vocabulary'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 import type { RecordDialog4Labels, RecordDialog4Tag } from './types'
+
+const recordDialog4StageAppearance = defineStatusAppearance({
+  customer: 'done',
+  inactive: 'canceled',
+  none: 'backlog',
+  qualified: 'in-progress',
+})
 
 export function createRecordDialog4StageOptions(
   labels: RecordDialog4Labels,
 ): readonly PropertyOption[] {
-  return [
+  return createVocabularyOptions(
+    ['none', 'qualified', 'customer', 'inactive'],
+    recordDialog4StageAppearance,
     {
-      icon: CircleIcon,
-      label: labels.stageNone,
-      tone: 'neutral',
-      value: 'none',
+      customer: labels.stageCustomer,
+      inactive: labels.stageInactive,
+      none: labels.stageNone,
+      qualified: labels.stageQualified,
     },
-    {
-      icon: RadioButtonIcon,
-      label: labels.stageQualified,
-      tone: 'info',
-      value: 'qualified',
-    },
-    {
-      icon: HandshakeIcon,
-      label: labels.stageCustomer,
-      tone: 'success',
-      value: 'customer',
-    },
-    {
-      icon: ProhibitInsetIcon,
-      label: labels.stageInactive,
-      tone: 'warning',
-      value: 'inactive',
-    },
-  ]
+  )
 }
 
 export function createRecordDialog4DocumentTypeOptions(

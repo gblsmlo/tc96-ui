@@ -1,21 +1,20 @@
 import {
-  CheckCircleIcon,
-  CircleDashedIcon,
   CircleNotchIcon,
   SkipForwardIcon,
   XCircleIcon,
 } from '@phosphor-icons/react'
+import { statusAppearance } from '@tc96/ui/lib/vocabulary'
 import { cn } from '@tc96/utils'
 import type { FlowRunStatus } from '../../canvas/core'
 import { flowStatusIconClassName } from '../lib/variants'
 
 const icons = {
   failed: XCircleIcon,
-  idle: CircleDashedIcon,
-  'not-run': CircleDashedIcon,
+  idle: statusAppearance.backlog.icon,
+  'not-run': statusAppearance.backlog.icon,
   running: CircleNotchIcon,
   skipped: SkipForwardIcon,
-  success: CheckCircleIcon,
+  success: statusAppearance.done.icon,
 } as const
 
 export function StatusIcon({ status }: Readonly<{ status: FlowRunStatus }>) {

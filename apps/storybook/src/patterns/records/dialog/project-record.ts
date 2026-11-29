@@ -1,53 +1,20 @@
 import {
-  CellSignalHighIcon,
-  CellSignalLowIcon,
-  CellSignalMediumIcon,
-  CheckCircleIcon,
-  CircleDashedIcon,
-  CircleIcon,
-  MinusIcon,
-  RadioButtonIcon,
-  WarningIcon,
-  XCircleIcon,
-} from '@phosphor-icons/react'
+  createPriorityOptions,
+  createStatusOptions,
+  enVocabularyLabels,
+} from '@tc96/ui/lib/vocabulary'
 import type { PropertyOption } from '@tc96/ui/patterns'
 import { z } from 'zod'
 
-export const statusOptions: PropertyOption[] = [
-  { icon: CircleIcon, label: 'Backlog', tone: 'neutral', value: 'backlog' },
-  {
-    icon: CircleDashedIcon,
-    label: 'Planned',
-    tone: 'neutral',
-    value: 'planned',
-  },
-  {
-    icon: RadioButtonIcon,
-    label: 'In progress',
-    tone: 'warning',
-    value: 'in-progress',
-  },
-  {
-    icon: CheckCircleIcon,
-    label: 'Completed',
-    tone: 'success',
-    value: 'completed',
-  },
-  { icon: XCircleIcon, label: 'Canceled', tone: 'danger', value: 'canceled' },
-]
+export const statusOptions: PropertyOption[] = createStatusOptions(
+  ['backlog', 'todo', 'in-progress', 'done', 'canceled'],
+  enVocabularyLabels.status,
+)
 
-export const priorityOptions: PropertyOption[] = [
-  { icon: MinusIcon, label: 'No priority', tone: 'neutral', value: 'none' },
-  { icon: WarningIcon, label: 'Urgent', tone: 'danger', value: 'urgent' },
-  { icon: CellSignalHighIcon, label: 'High', tone: 'warning', value: 'high' },
-  {
-    icon: CellSignalMediumIcon,
-    label: 'Medium',
-    tone: 'info',
-    value: 'medium',
-  },
-  { icon: CellSignalLowIcon, label: 'Low', tone: 'neutral', value: 'low' },
-]
+export const priorityOptions: PropertyOption[] = createPriorityOptions(
+  ['none', 'urgent', 'high', 'medium', 'low'],
+  enVocabularyLabels.priority,
+)
 
 export const people = [
   { fallback: 'AS', label: 'Ana Souza', value: 'ana' },
@@ -73,13 +40,7 @@ export const projectSchema = z.object({
   priority: z.enum(['none', 'urgent', 'high', 'medium', 'low']),
   repos: z.array(z.string()),
   startDate: z.string().nullable(),
-  status: z.enum([
-    'backlog',
-    'planned',
-    'in-progress',
-    'completed',
-    'canceled',
-  ]),
+  status: z.enum(['backlog', 'todo', 'in-progress', 'done', 'canceled']),
   targetDate: z.string().nullable(),
   title: z.string().trim().min(1),
 })

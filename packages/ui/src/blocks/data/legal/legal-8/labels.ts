@@ -1,3 +1,4 @@
+import { statusLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionSavedViewLabels,
@@ -64,7 +65,7 @@ export const defaultLegal8Labels: Legal8Labels = {
   runNow: 'Rodar agora',
   runStates: {
     dead: 'Falhou',
-    done: 'Concluída',
+    done: statusLabels.done,
     failed: 'Falhou, vai tentar de novo',
     queued: 'Na fila',
     running: 'Rodando',
@@ -75,7 +76,7 @@ export const defaultLegal8Labels: Legal8Labels = {
     create: 'Salvar visão atual…',
     savedViews: 'Minhas visões',
   },
-  savePreference: 'Salvar preferência',
+  savePreference: viewSettingsLabels.savePreference,
   selectAllFailures: 'Selecionar todas as falhas',
   selectedCount: (count) =>
     `${count} ${count === 1 ? 'selecionada' : 'selecionadas'}`,
@@ -83,7 +84,7 @@ export const defaultLegal8Labels: Legal8Labels = {
   selectionActions: 'Ações das falhas selecionadas',
   simulated: 'Simulado',
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: viewSettingsLabels.sortBy,
   sorts: {
     newest: 'Mais recentes',
     oldest: 'Mais antigas',

@@ -10,6 +10,7 @@ import {
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
+import { statusLabels } from '@tc96/ui/lib/vocabulary'
 import { MenuItem } from '@tc96/ui/menu'
 import {
   type CollectionDataTableViewProps,
@@ -67,8 +68,8 @@ const statusGrouping = {
   id: 'status',
   label: 'Status',
   options: [
-    { id: 'todo', label: 'A fazer' },
-    { id: 'done', label: 'Concluído' },
+    { id: 'todo', label: statusLabels.todo },
+    { id: 'done', label: statusLabels.done },
   ],
   setGroupId: (record: Item, groupId: string | null): Item =>
     groupId === 'todo' || groupId === 'done'
@@ -988,7 +989,7 @@ function FilterSubmenu({
     <CollectionToolbar
       right={
         <ViewSettings onClearFilters={() => undefined}>
-          <ViewSettingsSection label="Filtros">
+          <ViewSettingsSection label="Filtrado por">
             <FilterRadioSubmenu
               icon={RadioButtonIcon}
               label="Tipo"
@@ -1119,7 +1120,7 @@ function PhaseFilterSubmenu({
     <CollectionToolbar
       right={
         <ViewSettings onClearFilters={() => undefined}>
-          <ViewSettingsSection label="Filtros">
+          <ViewSettingsSection label="Filtrado por">
             <FilterCheckboxSubmenu
               clearLabel={clearLabel}
               icon={SignpostIcon}
@@ -1305,7 +1306,7 @@ function DeadlineSortSubmenu({
           <ViewSettingsSection label="Ordenar">
             <SortRadioSubmenu
               icon={ArrowsDownUpIcon}
-              label="Ordenar por"
+              label="Ordenação"
               onValueChange={(next) => {
                 onValueChange(next)
                 setSort(next)
@@ -1335,7 +1336,7 @@ export const SortSubmenuAlwaysHasAChoice: Story = {
       within(canvasElement).getByRole('button', { name: 'Exibição' }),
     )
     await userEvent.click(
-      await screen.findByRole('menuitem', { name: 'Ordenar por' }),
+      await screen.findByRole('menuitem', { name: 'Ordenação' }),
     )
 
     const internal = await screen.findByRole('menuitemradio', {

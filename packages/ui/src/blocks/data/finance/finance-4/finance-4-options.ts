@@ -1,12 +1,5 @@
-import {
-  ArrowDownLeftIcon,
-  ArrowsClockwiseIcon,
-  ArrowUpRightIcon,
-  CheckCircleIcon,
-  CircleDashedIcon,
-  ProhibitIcon,
-  WarningCircleIcon,
-} from '@phosphor-icons/react'
+import { ArrowDownLeftIcon, ArrowUpRightIcon } from '@phosphor-icons/react'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type {
   Finance4ColumnId,
@@ -42,13 +35,14 @@ export const finance4Situations: readonly Finance4Situation[] = [
   'canceled',
 ]
 
-export const finance4SituationAppearance = {
-  canceled: { icon: ProhibitIcon, tone: 'neutral' },
-  open: { icon: CircleDashedIcon, tone: 'neutral' },
-  overdue: { icon: WarningCircleIcon, tone: 'danger' },
-  renegotiated: { icon: ArrowsClockwiseIcon, tone: 'neutral' },
-  settled: { icon: CheckCircleIcon, tone: 'success' },
-} as const satisfies Record<Finance4Situation, DataOptionAppearance>
+export const finance4SituationAppearance =
+  defineStatusAppearance<Finance4Situation>({
+    canceled: 'canceled',
+    open: 'todo',
+    overdue: 'blocked',
+    renegotiated: 'in-review',
+    settled: 'done',
+  })
 
 export const finance4EntryKinds: readonly Finance4EntryKind[] = [
   'fee',

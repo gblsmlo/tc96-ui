@@ -1,11 +1,9 @@
 import {
   CalendarDotsIcon,
   CaretDownIcon,
-  CellSignalHighIcon,
   ClockCounterClockwiseIcon,
   CubeIcon,
   type Icon as PhosphorIcon,
-  RadioButtonIcon,
   RowsIcon,
   SortAscendingIcon,
   StackIcon,
@@ -15,6 +13,11 @@ import {
   UserIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
+import {
+  priorityAppearance,
+  propertyIcons,
+  statusAppearance,
+} from '@tc96/ui/lib/vocabulary'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
 import { CollectionToolbar } from '@tc96/ui/patterns/toolbar/components/collection-toolbar'
@@ -31,11 +34,7 @@ import {
   ViewSettingsSection,
   ViewSettingsSubmenu,
 } from '@tc96/ui/patterns/view-settings/components'
-import {
-  PropertyMetaIcon,
-  priorityMeta,
-  workflowStatusMeta,
-} from '@tc96/ui/property-meta'
+import { PropertyMetaIcon } from '@tc96/ui/property-meta'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import { dataCollectionModeIcons } from '../../shared/collection/data-collection-toolbar'
 import {
@@ -101,7 +100,7 @@ const modeIcons = {
 const sortIcons = {
   due: CalendarDotsIcon,
   kind: CubeIcon,
-  priority: CellSignalHighIcon,
+  priority: propertyIcons.priority,
   title: TextTIcon,
   updated: ClockCounterClockwiseIcon,
 } as const satisfies Record<TasksSort, PhosphorIcon>
@@ -111,8 +110,8 @@ const columnIcons = {
   creator: UserIcon,
   due: CalendarDotsIcon,
   kind: CubeIcon,
-  priority: CellSignalHighIcon,
-  status: RadioButtonIcon,
+  priority: propertyIcons.priority,
+  status: propertyIcons.status,
   tags: TagIcon,
   title: TextTIcon,
   updated: ClockCounterClockwiseIcon,
@@ -121,8 +120,8 @@ const columnIcons = {
 const groupIcons = {
   kind: CubeIcon,
   none: RowsIcon,
-  priority: CellSignalHighIcon,
-  status: RadioButtonIcon,
+  priority: propertyIcons.priority,
+  status: propertyIcons.status,
 } as const satisfies Record<Tasks5GroupOption, PhosphorIcon>
 
 const pick = <TValue extends string>(
@@ -311,14 +310,14 @@ export function Tasks5Toolbar({
                 <ViewSettingsSection label={labels.filter}>
                   {showStatus ? (
                     <ViewSettingsSubmenu<TasksStatus>
-                      icon={RadioButtonIcon}
+                      icon={propertyIcons.status}
                       label={labels.filterBy.status}
                       onValueChange={(value) => onStatusFilterChange?.(value)}
                       options={tasksStatuses.map((status) => ({
                         icon: (
                           <PropertyMetaIcon
                             className={optionIcon}
-                            meta={workflowStatusMeta[status]}
+                            meta={statusAppearance[status]}
                           />
                         ),
                         label: labels.statuses[status],
@@ -329,14 +328,14 @@ export function Tasks5Toolbar({
                   ) : null}
                   {showPriority ? (
                     <ViewSettingsSubmenu<TasksPriorityFilter>
-                      icon={CellSignalHighIcon}
+                      icon={propertyIcons.priority}
                       label={labels.filterBy.priority}
                       onValueChange={(value) => onPriorityFilterChange?.(value)}
                       options={tasksPriorityFilters.map((priority) => ({
                         icon: (
                           <PropertyMetaIcon
                             className={optionIcon}
-                            meta={priorityMeta[priority]}
+                            meta={priorityAppearance[priority]}
                           />
                         ),
                         label:

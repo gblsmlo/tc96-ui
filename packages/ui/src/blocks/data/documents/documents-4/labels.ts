@@ -1,15 +1,16 @@
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import type { Documents4Labels, Documents4LabelsOverride } from './types'
 
 export const defaultDocuments4Labels: Documents4Labels = {
   actionsFor: (name) => `Actions for ${name}`,
   activeFilters: (count) =>
     count === 1 ? 'Filter, 1 active' : `Filter, ${count} active`,
-  clearFilters: 'Clear filters',
+  clearFilters: enVocabularyLabels.viewSettings.clearFilters,
   clearSelection: 'Clear selection',
   columns: {
     actions: 'Actions',
     name: 'Name',
-    owner: 'Owner',
+    owner: enVocabularyLabels.property.owner,
     size: 'Size',
     type: 'Type',
     updated: 'Updated',
@@ -24,15 +25,15 @@ export const defaultDocuments4Labels: Documents4Labels = {
   errorTitle: 'Could not load the documents',
   filter: 'Filter',
   filterBy: {
-    owner: 'Owner',
+    owner: enVocabularyLabels.property.owner,
     type: 'Type',
   },
-  filterProperties: 'Properties',
+  filterProperties: enVocabularyLabels.viewSettings.properties,
   group: 'Group',
-  groupBy: 'Group by',
+  groupBy: enVocabularyLabels.viewSettings.groupBy,
   groupings: {
     none: 'None',
-    owner: 'Owner',
+    owner: enVocabularyLabels.property.owner,
     type: 'Type',
   },
   groupToggle: (group, collapsed) =>
@@ -72,10 +73,10 @@ export const defaultDocuments4Labels: Documents4Labels = {
   selectionActions: 'Selected documents actions',
   selectRecord: (name) => `Select ${name}`,
   sort: 'Sort',
-  sortBy: 'Sort by',
+  sortBy: enVocabularyLabels.viewSettings.sortBy,
   sorts: {
     name: 'Name',
-    owner: 'Owner',
+    owner: enVocabularyLabels.property.owner,
     type: 'Type',
     updated: 'Last updated',
   },

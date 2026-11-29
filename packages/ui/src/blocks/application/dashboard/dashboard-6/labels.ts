@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { Dashboard6Labels } from './types'
 
 const joinCounts = (items: { count: string; label: string }[]) =>
@@ -6,7 +7,7 @@ const joinCounts = (items: { count: string; label: string }[]) =>
 export const defaultDashboard6Labels: Dashboard6Labels = {
   breadcrumb: 'Navegação estrutural',
   columnLeads: 'Leads',
-  columnStage: 'Etapa',
+  columnStage: propertyLabels.stage,
   columnValue: 'Valor',
   conversionDetail: 'ganhos entre os encerrados',
   conversionLabel: 'Conversão',

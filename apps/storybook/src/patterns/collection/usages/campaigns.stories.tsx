@@ -2,13 +2,13 @@ import {
   ListBulletsIcon,
   PauseCircleIcon,
   PlayCircleIcon,
-  RadioButtonIcon,
   RowsIcon,
   TableIcon,
   TargetIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import {
   MenuCheckboxItem,
   MenuGroup,
@@ -366,12 +366,12 @@ function CampaignsWorkspace({
                   )
                 }
               >
-                <ViewSettingsSection label="Exibição">
+                <ViewSettingsSection label="Organizado por">
                   {layout === 'datatable' ? null : (
                     <MenuSub>
                       <MenuSubTrigger>
                         <ListBulletsIcon aria-hidden="true" />
-                        Agrupar por
+                        Agrupamento
                       </MenuSubTrigger>
                       <MenuSubPopup>
                         <MenuRadioGroup
@@ -413,10 +413,10 @@ function CampaignsWorkspace({
                   ) : null}
                 </ViewSettingsSection>
                 <MenuSeparator />
-                <ViewSettingsSection label="Filtros">
+                <ViewSettingsSection label="Filtrado por">
                   <MenuSub>
                     <MenuSubTrigger>
-                      <RadioButtonIcon aria-hidden="true" />
+                      <propertyIcons.status aria-hidden="true" />
                       Status
                     </MenuSubTrigger>
                     <MenuSubPopup>

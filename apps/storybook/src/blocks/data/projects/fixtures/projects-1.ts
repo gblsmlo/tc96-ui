@@ -25,7 +25,7 @@ export const tasks: Projects1Task[] = [
     id: 'task-1',
     priority: 'urgent',
     project: 'API de registro',
-    status: 'inProgress',
+    status: 'in-progress',
     subtasks: [
       {
         assignee: people.marina,
@@ -48,7 +48,7 @@ export const tasks: Projects1Task[] = [
         id: 'task-1-3',
         priority: 'urgent',
         project: 'API de registro',
-        status: 'inProgress',
+        status: 'in-progress',
         title: 'Bloquear reenvio de links de instalação expirados',
       },
       {
@@ -56,7 +56,7 @@ export const tasks: Projects1Task[] = [
         id: 'task-1-4',
         priority: 'medium',
         project: 'API de registro',
-        status: 'inProgress',
+        status: 'in-progress',
         title: 'Documentar o fluxo alternativo para licenças inválidas',
       },
     ],
@@ -75,7 +75,7 @@ export const tasks: Projects1Task[] = [
     id: 'task-3',
     priority: 'urgent',
     project: 'Métricas de lançamento',
-    status: 'inProgress',
+    status: 'in-progress',
     subtasks: [
       {
         assignee: people.paulo,
@@ -90,7 +90,7 @@ export const tasks: Projects1Task[] = [
         id: 'task-3-2',
         priority: 'medium',
         project: 'Métricas de lançamento',
-        status: 'review',
+        status: 'in-review',
         title: 'Desenhar o selo de saúde na central de lançamento',
       },
     ],
@@ -119,7 +119,7 @@ export const tasks: Projects1Task[] = [
     id: 'task-5',
     priority: 'high',
     project: 'Entrega de tarefas',
-    status: 'review',
+    status: 'in-review',
     subtasks: [
       {
         assignee: people.emilio,
@@ -134,7 +134,7 @@ export const tasks: Projects1Task[] = [
         id: 'task-5-2',
         priority: 'low',
         project: 'Entrega de tarefas',
-        status: 'review',
+        status: 'in-review',
         title: 'Expor a trilha de auditoria na API pública',
       },
     ],
@@ -145,7 +145,7 @@ export const tasks: Projects1Task[] = [
     id: 'task-6',
     priority: 'medium',
     project: 'Faturamento',
-    status: 'inProgress',
+    status: 'in-progress',
     title: 'Migrar as faturas antigas para o novo layout',
   },
   {
@@ -161,7 +161,7 @@ export const tasks: Projects1Task[] = [
     id: 'task-8',
     priority: 'high',
     project: 'API de registro',
-    status: 'review',
+    status: 'in-review',
     title: 'Limitar a taxa de chamadas do endpoint de ativação',
   },
   {
@@ -177,7 +177,7 @@ export const tasks: Projects1Task[] = [
     id: 'task-10',
     priority: 'medium',
     project: 'Acesso ao workspace',
-    status: 'inProgress',
+    status: 'in-progress',
     title: 'Aceitar login único por domínio verificado',
   },
   {
@@ -232,8 +232,8 @@ export const tasks: Projects1Task[] = [
 
 const activeStatuses: readonly Projects1Status[] = [
   'todo',
-  'inProgress',
-  'review',
+  'in-progress',
+  'in-review',
 ]
 
 export const tasksForView = (

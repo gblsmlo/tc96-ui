@@ -1,4 +1,5 @@
 import { Checkbox } from '@tc96/ui/checkbox'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   createSelectColumn,
   type DataGridColumnDef,
@@ -197,8 +198,8 @@ export const createDataGridColumns = (
   {
     accessorKey: 'status',
     cell: ({ row }) => <StatusField onChange={onChange} task={row.original} />,
-    header: 'Status',
-    meta: { label: 'Status', type: 'status' },
+    header: propertyLabels.status,
+    meta: { label: propertyLabels.status, type: 'status' },
     minSize: 170,
   },
   {
@@ -206,8 +207,8 @@ export const createDataGridColumns = (
     cell: ({ row }) => (
       <PriorityField onChange={onChange} task={row.original} />
     ),
-    header: 'Prioridade',
-    meta: { label: 'Prioridade', type: 'select' },
+    header: propertyLabels.priority,
+    meta: { label: propertyLabels.priority, type: 'select' },
     minSize: 150,
   },
   {
@@ -215,16 +216,16 @@ export const createDataGridColumns = (
     cell: ({ row }) => (
       <AssigneeField onChange={onChange} task={row.original} />
     ),
-    header: 'Responsável',
-    meta: { label: 'Responsável', type: 'person' },
+    header: propertyLabels.owner,
+    meta: { label: propertyLabels.owner, type: 'person' },
     minSize: 190,
   },
   {
     accessorFn: dueOf,
     cell: ({ row }) => <DueField onChange={onChange} task={row.original} />,
-    header: 'Prazo',
+    header: propertyLabels.dueDate,
     id: 'due',
-    meta: { label: 'Prazo', type: 'date' },
+    meta: { label: propertyLabels.dueDate, type: 'date' },
     minSize: 150,
   },
   {
@@ -291,7 +292,7 @@ export const createDataTableColumns = (
   {
     accessorKey: 'status',
     cell: ({ row }) => <StatusField onChange={onChange} task={row.original} />,
-    header: 'Status',
+    header: propertyLabels.status,
     meta: countedColumn,
     size: 170,
   },
@@ -300,7 +301,7 @@ export const createDataTableColumns = (
     cell: ({ row }) => (
       <PriorityField onChange={onChange} task={row.original} />
     ),
-    header: 'Prioridade',
+    header: propertyLabels.priority,
     meta: countedColumn,
   },
   {
@@ -308,13 +309,13 @@ export const createDataTableColumns = (
     cell: ({ row }) => (
       <AssigneeField onChange={onChange} task={row.original} />
     ),
-    header: 'Responsável',
+    header: propertyLabels.owner,
     meta: countedColumn,
     size: 170,
   },
   {
     cell: ({ row }) => <DueField onChange={onChange} task={row.original} />,
-    header: 'Prazo',
+    header: propertyLabels.dueDate,
     id: 'due',
     meta: countedColumn,
   },

@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { FlowPageLabels } from './types'
 
 export const defaultFlowPageLabels: FlowPageLabels = {
@@ -26,17 +27,17 @@ export const defaultFlowPageLabels: FlowPageLabels = {
   detailName: 'Nome',
   detailNext: 'Próximos passos',
   detailOutputs: 'Saídas',
-  detailOwner: 'Responsável',
+  detailOwner: propertyLabels.owner,
   detailPath: 'Caminho',
-  detailType: 'Tipo',
+  detailType: propertyLabels.type,
   edit: 'Editar passo',
   formDescription: 'Descrição',
   formName: 'Nome',
   formNameRequired: 'Informe o nome do passo.',
-  formOwner: 'Responsável',
+  formOwner: propertyLabels.owner,
   formOwnerNone: 'Sem responsável',
   formPath: 'Caminho',
-  formType: 'Tipo',
+  formType: propertyLabels.type,
   lock: 'Travar canvas',
   newStep: 'Novo passo',
   next: 'Próximo passo →',

@@ -3,6 +3,7 @@ import type {
   Support3Rule,
   Support3RuleMove,
 } from '@tc96/ui/blocks/data/support/support-3'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 
 export const rules: Support3Rule[] = [
   {
@@ -14,7 +15,7 @@ export const rules: Support3Rule[] = [
     id: 'rule-urgent',
     matches: 148,
     name: 'Escalonamento urgente',
-    scope: { label: 'Prioridade', tone: 'danger' },
+    scope: { label: propertyLabels.priority, tone: 'danger' },
   },
   {
     condition: 'Plano é Enterprise',

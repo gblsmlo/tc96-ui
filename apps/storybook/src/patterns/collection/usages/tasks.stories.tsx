@@ -402,12 +402,12 @@ function TasksWorkspace({
                     )
                   }
                 >
-                  <ViewSettingsSection label="Exibição">
+                  <ViewSettingsSection label="Organizado por">
                     {usesGrouping ? (
                       <MenuSub>
                         <MenuSubTrigger>
                           <ListBulletsIcon aria-hidden="true" />
-                          Agrupar por
+                          Agrupamento
                         </MenuSubTrigger>
                         <MenuSubPopup>
                           <MenuRadioGroup
@@ -500,7 +500,7 @@ function TasksWorkspace({
                     ) : null}
                   </ViewSettingsSection>
                   <MenuSeparator />
-                  <ViewSettingsSection label="Filtros">
+                  <ViewSettingsSection label="Filtrado por">
                     <MenuSub>
                       <MenuSubTrigger>
                         <UsersIcon aria-hidden="true" />

@@ -4,20 +4,20 @@ import type {
   RecordPreview1Person,
   RecordPreview1Record,
 } from '@tc96/ui/blocks/application/record-preview/record-preview-1'
+import {
+  priorityLabels,
+  propertyLabels,
+  statusLabels,
+  viewSettingsLabels,
+} from '@tc96/ui/lib/vocabulary'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
 
 export const taskCatalogLabels: RecordPreview1CatalogLabels = {
-  priority: { high: 'Alta', low: 'Baixa', medium: 'Média', urgent: 'Urgente' },
-  status: {
-    backlog: 'Backlog',
-    done: 'Concluída',
-    'in-progress': 'Em andamento',
-    'in-review': 'Em revisão',
-    todo: 'A fazer',
-  },
+  priority: priorityLabels,
+  status: statusLabels,
   tags: {
     civil: 'Cível',
-    deadline: 'Prazo',
+    deadline: propertyLabels.dueDate,
     labor: 'Trabalhista',
     urgent: 'Urgente',
   },
@@ -35,11 +35,11 @@ export const taskPreviewLabels: RecordPreview1LabelsOverride = {
   date: ptBRPropertyLabels.date,
   expand: 'Ampliar',
   fields: {
-    assignee: 'Responsável',
-    createdAt: 'Criado em',
+    assignee: propertyLabels.owner,
+    createdAt: propertyLabels.createdAt,
     createdBy: 'Criado por',
-    due: 'Prazo',
-    priority: 'Prioridade',
+    due: propertyLabels.dueDate,
+    priority: propertyLabels.priority,
     reminders: 'Lembretes',
     repeat: 'Repetição',
     schedule: 'Data',
@@ -47,7 +47,7 @@ export const taskPreviewLabels: RecordPreview1LabelsOverride = {
     updatedAt: 'Atualizado em',
   },
   groups: {
-    properties: 'Propriedades',
+    properties: viewSettingsLabels.properties,
     record: 'Registro',
     schedule: 'Agenda',
   },

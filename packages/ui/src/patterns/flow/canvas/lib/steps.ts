@@ -1,6 +1,4 @@
 import {
-  CheckCircleIcon,
-  CircleDashedIcon,
   CopyIcon,
   CubeIcon,
   EyeIcon,
@@ -15,6 +13,7 @@ import {
   TrashIcon,
   XCircleIcon,
 } from '@phosphor-icons/react'
+import { statusAppearance } from '@tc96/ui/lib/vocabulary'
 import type {
   FlowRunStatus,
   FlowStep,
@@ -33,11 +32,11 @@ export const flowFallbackIcon: PhosphorIcon = CubeIcon
 
 export const flowStatusIcons: Record<FlowRunStatus, PhosphorIcon> = {
   failed: XCircleIcon,
-  idle: CircleDashedIcon,
-  'not-run': CircleDashedIcon,
+  idle: statusAppearance.backlog.icon,
+  'not-run': statusAppearance.backlog.icon,
   running: PlayIcon,
   skipped: MinusCircleIcon,
-  success: CheckCircleIcon,
+  success: statusAppearance.done.icon,
 }
 
 export const flowActionIcons: Record<FlowStepAction, PhosphorIcon> = {

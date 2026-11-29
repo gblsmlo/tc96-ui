@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionModeLabels,
@@ -21,10 +22,10 @@ export const defaultLegal1Labels: Legal1Labels = {
     court: 'Instância',
     deadline: 'Próximo prazo',
     number: 'Número do processo',
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     phase: 'Fase',
     queue: 'Fila',
-    status: 'Status',
+    status: propertyLabels.status,
     title: 'Título',
   },
   copyNumber: 'Copiar número do processo',

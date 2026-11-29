@@ -105,7 +105,7 @@ export function createProjects3SelectionActions({
       icon: <CheckCircleIcon aria-hidden="true" />,
       id: 'complete',
       label: labels.complete,
-      onSelect: apply(() => onBulkStatusChange(ids, 'completed')),
+      onSelect: apply(() => onBulkStatusChange(ids, 'done')),
     })
   if (more.length)
     items.push({

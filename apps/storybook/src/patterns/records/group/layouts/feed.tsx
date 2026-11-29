@@ -9,6 +9,7 @@ import {
   DialogPopup,
   DialogTitle,
 } from '@tc96/ui/dialog'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   RecordGroup,
   RecordGroupFilter,
@@ -124,7 +125,7 @@ const filters = [
   {
     allLabel: 'Todos os tipos',
     id: 'kind',
-    label: 'Tipo',
+    label: propertyLabels.type,
     options: [
       { label: 'Publicações', value: 'publication' },
       { label: 'Andamentos', value: 'movement' },

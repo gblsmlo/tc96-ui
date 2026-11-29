@@ -1,3 +1,4 @@
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import {
   defaultGridLoadLabels,
   defaultGridViewLabels,
@@ -11,18 +12,18 @@ export const defaultSupport1Labels: Support1Labels = {
   allQueues: 'Todas as filas',
   allStatuses: 'Todos os status',
   assignOwner: 'Atribuir responsável',
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   clearSelection: 'Limpar seleção',
   columns: {
     actions: 'Ações',
-    priority: 'Prioridade',
+    priority: propertyLabels.priority,
     queue: 'Fila',
     requester: 'Solicitante',
     sla: 'SLA',
-    status: 'Status',
+    status: propertyLabels.status,
     ticket: 'Chamado',
   },
-  columnsMenu: 'Colunas',
+  columnsMenu: viewSettingsLabels.columns,
   create: 'Novo chamado',
   clearSort: 'Limpar ordenação',
   densities: {
@@ -36,14 +37,14 @@ export const defaultSupport1Labels: Support1Labels = {
   filterCount: (label, count) => `${label} (${count})`,
   sortOption: (column, direction) =>
     `${column}: ${direction === 'asc' ? 'crescente' : 'decrescente'}`,
-  display: 'Exibição',
+  display: viewSettingsLabels.display,
   empty: 'Nenhum chamado para exibir.',
   errorTitle: 'Não foi possível carregar os chamados',
   export: 'Exportar CSV',
-  filters: 'Filtros',
+  filters: viewSettingsLabels.filters,
   loading: 'Carregando chamados',
   newStatus: 'Novo status',
-  owner: 'Responsável',
+  owner: propertyLabels.owner,
   priorities: defaultDataPriorityLabels,
   queue: 'Fila',
   queues: {
@@ -60,8 +61,8 @@ export const defaultSupport1Labels: Support1Labels = {
     count === 1 ? '1 chamado selecionado' : `${count} chamados selecionados`,
   selectionActions: 'Ações dos chamados selecionados',
   selectTicket: (ticket) => `Selecionar ${ticket}`,
-  sortBy: 'Ordenar por',
-  status: 'Status',
+  sortBy: viewSettingsLabels.sortBy,
+  status: propertyLabels.status,
   statuses: {
     open: 'Aberto',
     pending: 'Pendente',

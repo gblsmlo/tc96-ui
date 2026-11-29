@@ -1,6 +1,7 @@
-'use client'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 
-import { CircleDashedIcon } from '@phosphor-icons/react'
+;('use client')
+
 import { SelectGroup, SelectGroupLabel, SelectItem } from '@tc96/ui/select'
 import { cn } from '@tc96/utils'
 import { useState } from 'react'
@@ -77,7 +78,7 @@ export function SelectProperty({
   const emptyOption: PropertyOption | null = allowEmpty
     ? {
         icon: catalog.some((option) => option.icon)
-          ? CircleDashedIcon
+          ? propertyIcons.empty
           : undefined,
         label: labels.emptyOption,
         tone: 'neutral',

@@ -1,11 +1,12 @@
 import type { RecordGroupDetails3Labels } from '@tc96/ui/blocks/application/record-group/details/record-group-details-3'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import { shellLabels } from './shell.tsx'
 
 export const registerLabels: Partial<RecordGroupDetails3Labels> = {
   ...shellLabels,
   author: 'Autor',
   copy: 'Copiar',
-  createdAt: 'Criado em',
+  createdAt: propertyLabels.createdAt,
   empty: 'Nenhum registro ainda',
   id: 'ID',
   loading: 'Carregando registro',

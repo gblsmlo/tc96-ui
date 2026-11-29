@@ -27,7 +27,7 @@ export const Default: Story = {
     await expect(dialog.getByText(args.recordName)).toBeVisible()
     await expect(
       dialog.getByRole('combobox', { name: /^Status/ }),
-    ).toHaveTextContent('Planejada')
+    ).toHaveTextContent('A fazer')
     await expect(
       dialog.getByRole('button', { name: /Criar nota/ }),
     ).toBeDisabled()

@@ -1,3 +1,9 @@
+import { propertyToneColor } from '@tc96/ui/lib/property-tone'
+import {
+  propertyLabels,
+  type StatusCategory,
+  statusAppearance,
+} from '@tc96/ui/lib/vocabulary'
 import type { CollectionDefinition } from '@tc96/ui/patterns'
 
 export type DealStage =
@@ -18,18 +24,31 @@ export interface Deal {
   value: number
 }
 
-export const stageOptions = [
-  { color: 'var(--color-slate-400)', label: 'Lead', value: 'lead' },
-  { color: 'var(--color-blue-500)', label: 'Qualificado', value: 'qualified' },
-  { color: 'var(--color-violet-500)', label: 'Proposta', value: 'proposal' },
-  {
-    color: 'var(--color-amber-500)',
-    label: 'Negociação',
-    value: 'negotiation',
-  },
-  { color: 'var(--color-green-500)', label: 'Ganho', value: 'won' },
-  { color: 'var(--color-red-500)', label: 'Perdido', value: 'lost' },
-] as const satisfies readonly {
+const stageCategory = {
+  lead: 'backlog',
+  lost: 'canceled',
+  negotiation: 'in-review',
+  proposal: 'in-progress',
+  qualified: 'todo',
+  won: 'done',
+} as const satisfies Record<DealStage, StatusCategory>
+
+const stageLabels: Record<DealStage, string> = {
+  lead: 'Lead',
+  lost: 'Perdido',
+  negotiation: 'Negociação',
+  proposal: 'Proposta',
+  qualified: 'Qualificado',
+  won: 'Ganho',
+}
+
+export const stageOptions = (
+  ['lead', 'qualified', 'proposal', 'negotiation', 'won', 'lost'] as const
+).map((value) => ({
+  color: propertyToneColor[statusAppearance[stageCategory[value]].tone],
+  label: stageLabels[value],
+  value,
+})) satisfies readonly {
   color: string
   label: string
   value: DealStage
@@ -151,7 +170,7 @@ export const dealGroupings: CollectionDefinition<Deal>['groupings'] = [
   {
     getGroupId: (deal) => deal.stage,
     id: 'stage',
-    label: 'Etapa',
+    label: propertyLabels.stage,
     options: stageOptions.map((option) => ({
       id: option.value,
       label: option.label,

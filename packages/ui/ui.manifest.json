@@ -293,6 +293,10 @@
       "origin": "own",
       "paths": ["lib/property-tone.ts"]
     },
+    "vocabulary": {
+      "origin": "own",
+      "paths": ["lib/vocabulary.ts"]
+    },
     "render-anchor": {
       "origin": "own"
     },

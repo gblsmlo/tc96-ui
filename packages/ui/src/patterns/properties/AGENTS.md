@@ -12,11 +12,10 @@ Controlled property displays (date, date range, editable text, email, flag, icon
 | `shared/` | the surface, select and multi-select shells, calendar popover, tooltip, entry form, add trigger, row `fieldset` |
 | `shared/property-catalog.ts` | the one public vocabulary: `PropertyIcon` (accepts a Phosphor `weight`), `PropertyOption`, `PropertyChangeContext`, `PropertyListChangeContext`, the three placement types (select, multi-select, popover) and the `propertyToneClassName` re-export |
 | `shared/property-labels.ts` | React-free English defaults: `defaultPropertyLabels` keyed by display, each `<Display>Labels` type, the default `ariaLabel`s and `placeholder`s, and `resolvePropertyLabels` |
-| `shared/property-display-meta.ts` | the default icon of each display, the reference kind icons and the attachment type icon and tone (`AttachmentType`, `ReferencePropertyKind` live here) |
 | `shared/lib/` | `isEditable`/`emitChange` (handler rule), option lookup and diff, zod entry parser |
-| `core.ts` | catalog types, `defaultPropertyLabels`, `propertyToneClassName`, date formatters and `propertyDisplayIcons` (the display icons, including `meeting`, `video`, `phone`, `location` and `link`); reached by `@tc96/ui/patterns/properties/core`, not from the barrel |
+| `core.ts` | catalog types, `defaultPropertyLabels`, `propertyToneClassName` and date formatters; reached by `@tc96/ui/patterns/properties/core`, not from the barrel. The display icons, the reference kind icons and the attachment type appearance (`AttachmentType`, `ReferencePropertyKind`) live in `@tc96/ui/lib/vocabulary` (`propertyIcons`, `referenceKindIcons`, `attachmentTypeAppearance`) |
 
-Import direction: `composition/` → `display/`, `shared/`; `display/<property>/` → `hooks/`, `shared/`, other display folders; `display/editable-text/` → `editable/index.ts` (`Editable`, `EditableField`), the only import into another pattern; `hooks/` → `shared/lib/`; `shared/` → only COSS, Base UI, Phosphor, `@tc96/utils`, `@tc96/ui/lib/property-tone` (the tone it re-exports) and zod types, never a display, hook or composition.
+Import direction: `composition/` → `display/`, `shared/`; `display/<property>/` → `hooks/`, `shared/`, other display folders; `display/editable-text/` → `editable/index.ts` (`Editable`, `EditableField`), the only import into another pattern; `hooks/` → `shared/lib/`; `shared/` → only COSS, Base UI, Phosphor, `@tc96/utils`, `@tc96/ui/lib/property-tone` (the tone it re-exports), `@tc96/ui/lib/vocabulary` (the display icons) and zod types, never a display, hook or composition.
 
 ## Dependents
 

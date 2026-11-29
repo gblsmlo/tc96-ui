@@ -1,13 +1,15 @@
 import {
   CalendarDotsIcon,
-  CheckCircleIcon,
   HashIcon,
-  PauseCircleIcon,
-  RadioButtonIcon,
   ShapesIcon,
   TagIcon,
   UserIcon,
 } from '@phosphor-icons/react'
+import {
+  createVocabularyOptions,
+  defineStatusAppearance,
+  enVocabularyLabels,
+} from '@tc96/ui/lib/vocabulary'
 import {
   DateProperty,
   PersonProperty,
@@ -22,16 +24,19 @@ import {
 import { useState } from 'react'
 import { ptBRPropertyLabels } from '../../../properties/properties-labels.ts'
 
-export const statusOptions: PropertyOption[] = [
+export const statusOptions: PropertyOption[] = createVocabularyOptions(
+  ['progress', 'hold', 'done'],
+  defineStatusAppearance({
+    done: 'done',
+    hold: 'todo',
+    progress: 'in-progress',
+  }),
   {
-    icon: RadioButtonIcon,
-    label: 'In progress',
-    tone: 'info',
-    value: 'progress',
+    done: enVocabularyLabels.status.done,
+    hold: 'On hold',
+    progress: 'In progress',
   },
-  { icon: PauseCircleIcon, label: 'On hold', tone: 'warning', value: 'hold' },
-  { icon: CheckCircleIcon, label: 'Done', tone: 'success', value: 'done' },
-]
+)
 
 const assigneeOptions: PersonPropertyOption[] = [
   { label: 'Mariana Souza', value: 'mariana' },

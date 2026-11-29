@@ -23,7 +23,7 @@ export const Tasks: Story = {
     const firstTask = initialTasks.find((task) => task.status === 'backlog')
     await expect(backlog.getByText(firstTask?.title ?? '')).toBeVisible()
     await expect(
-      within(canvasElement).getByRole('region', { name: 'Concluída' }),
+      within(canvasElement).getByRole('region', { name: 'Concluído' }),
     ).toBeVisible()
   },
 }

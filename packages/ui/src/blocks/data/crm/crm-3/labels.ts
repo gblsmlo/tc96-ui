@@ -1,3 +1,4 @@
+import { enVocabularyLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { Crm3Labels, Crm3LabelsOverride } from './types'
 
 export const defaultCrm3Labels: Crm3Labels = {
@@ -12,16 +13,16 @@ export const defaultCrm3Labels: Crm3Labels = {
   },
   boardHasMore:
     'Some stages show only their first leads. Filter or use the table to see the rest.',
-  clearFilters: 'Clear filters',
+  clearFilters: enVocabularyLabels.viewSettings.clearFilters,
   clearSelection: 'Clear selection',
   columns: {
     contact: 'Contact',
     nextAction: 'Next action',
     nextActionAt: 'Due',
     origin: 'Origin',
-    owner: 'Owner',
-    stage: 'Stage',
-    tags: 'Tags',
+    owner: enVocabularyLabels.property.owner,
+    stage: enVocabularyLabels.property.stage,
+    tags: propertyLabels.tags,
     title: 'Lead',
     value: 'Value',
   },
@@ -35,17 +36,17 @@ export const defaultCrm3Labels: Crm3Labels = {
   filterBy: {
     archived: 'Archived',
     origin: 'Origin',
-    owner: 'Owner',
-    stage: 'Stage',
-    tags: 'Tags',
+    owner: enVocabularyLabels.property.owner,
+    stage: enVocabularyLabels.property.stage,
+    tags: propertyLabels.tags,
   },
-  filterProperties: 'Properties',
+  filterProperties: enVocabularyLabels.viewSettings.properties,
   group: 'Group',
-  groupBy: 'Group by',
+  groupBy: enVocabularyLabels.viewSettings.groupBy,
   groupings: {
     origin: 'Origin',
-    owner: 'Owner',
-    stage: 'Stage',
+    owner: enVocabularyLabels.property.owner,
+    stage: enVocabularyLabels.property.stage,
   },
   layout: 'Layout',
   layoutBy: 'Show as',
@@ -95,7 +96,7 @@ export const defaultCrm3Labels: Crm3Labels = {
     count === 1 ? '1 lead selected' : `${count} leads selected`,
   selectionActions: 'Selected leads actions',
   sort: 'Sort',
-  sortBy: 'Sort by',
+  sortBy: enVocabularyLabels.viewSettings.sortBy,
   sorts: {
     created: 'Newest',
     'next-action': 'Next action soonest',

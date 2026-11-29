@@ -1,4 +1,5 @@
 import { Checkbox } from '@tc96/ui/checkbox'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   CollectionToolbar,
   DataGridPagination,
@@ -93,8 +94,8 @@ const taskColumns = ({
       cell: ({ row }) => (
         <StatusField onChange={onChange} task={row.original} variant="plain" />
       ),
-      header: 'Status',
-      meta: { label: 'Status' },
+      header: propertyLabels.status,
+      meta: { label: propertyLabels.status },
       size: 160,
     },
     {
@@ -106,8 +107,8 @@ const taskColumns = ({
           variant="plain"
         />
       ),
-      header: 'Prioridade',
-      meta: { label: 'Prioridade' },
+      header: propertyLabels.priority,
+      meta: { label: propertyLabels.priority },
       size: 140,
     },
     {
@@ -119,17 +120,17 @@ const taskColumns = ({
           variant="plain"
         />
       ),
-      header: 'Responsável',
-      meta: { label: 'Responsável' },
+      header: propertyLabels.owner,
+      meta: { label: propertyLabels.owner },
       size: 180,
     },
     {
       cell: ({ row }) => (
         <DueField onChange={onChange} task={row.original} variant="plain" />
       ),
-      header: 'Prazo',
+      header: propertyLabels.dueDate,
       id: 'due',
-      meta: { label: 'Prazo' },
+      meta: { label: propertyLabels.dueDate },
       size: 140,
     },
     {
@@ -160,7 +161,7 @@ const ColumnsToolbar = ({
   <CollectionToolbar
     right={
       <ViewSettings onClearFilters={() => undefined}>
-        <ViewSettingsSection label="Exibição">
+        <ViewSettingsSection label="Organizado por">
           <DataTableColumnsSubmenu table={table} />
         </ViewSettingsSection>
       </ViewSettings>

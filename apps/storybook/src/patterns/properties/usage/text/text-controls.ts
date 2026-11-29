@@ -1,4 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { PropertyVariant } from '@tc96/ui/patterns'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 
@@ -28,7 +29,7 @@ export interface TextControls {
 }
 
 export const textControlArgs: TextControls = {
-  ariaLabel: 'Tipo',
+  ariaLabel: propertyLabels.type,
   copyable: false,
   disabled: false,
   editing: 'none',

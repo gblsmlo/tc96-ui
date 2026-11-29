@@ -191,6 +191,10 @@ const preview: Preview = {
           if (pageA && sectionB === -1) return -1
           if (pageB && sectionA === -1) return 1
           if (sectionA !== -1 && sectionB !== -1) return sectionA - sectionB
+          if (rootA === 'Blocks' && sectionA === -1 && sectionB === -1)
+            return segmentA.localeCompare(segmentB, undefined, {
+              numeric: true,
+            })
         }
         return 0
       },

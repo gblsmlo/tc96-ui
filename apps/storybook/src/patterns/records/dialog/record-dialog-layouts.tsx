@@ -37,13 +37,13 @@ export interface ComposedRecordDialogProps extends RecordDialogControls {
 const ProjectPropertyBar = () => {
   const [lead, setLead] = useState<string | null>(null)
   const [priority, setPriority] = useState('none')
-  const [status, setStatus] = useState('planned')
+  const [status, setStatus] = useState('todo')
 
   return (
     <>
       <SelectProperty
         ariaLabel="Status"
-        onValueChange={(value) => setStatus(value ?? 'planned')}
+        onValueChange={(value) => setStatus(value ?? 'todo')}
         options={statusOptions}
         value={status}
         variant="plain"
@@ -208,7 +208,7 @@ const useProjectProperties = (onChange?: FormationProps['onChange']) => {
     lead: null,
     priority: 'none',
     repository: null,
-    status: 'planned',
+    status: 'todo',
     title: '',
   })
 
@@ -220,7 +220,7 @@ const useProjectProperties = (onChange?: FormationProps['onChange']) => {
   const status = (
     <SelectProperty
       ariaLabel="Status"
-      onValueChange={(value) => update({ status: value ?? 'planned' })}
+      onValueChange={(value) => update({ status: value ?? 'todo' })}
       options={statusOptions}
       value={draft.status}
     />

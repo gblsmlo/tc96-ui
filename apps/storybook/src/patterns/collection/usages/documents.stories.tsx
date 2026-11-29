@@ -236,7 +236,7 @@ function DocumentsWorkspace({
                     )
                   }
                 >
-                  <ViewSettingsSection label="Filtros">
+                  <ViewSettingsSection label="Filtrado por">
                     <MenuSub>
                       <MenuSubTrigger>
                         <FileTextIcon aria-hidden="true" />

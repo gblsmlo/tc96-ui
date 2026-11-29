@@ -1,11 +1,11 @@
 import {
   ArrowClockwiseIcon,
-  CircleHalfIcon,
   CreditCardIcon,
   DownloadSimpleIcon,
   ShareNetworkIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { MenuSeparator } from '@tc96/ui/menu'
 import { FilterRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-filter-submenu'
 import { CollectionSearchField } from '@tc96/ui/patterns/collection/shared/components/collection-search-field'
@@ -134,7 +134,7 @@ export function Finance1Toolbar({
                 <ViewSettingsSection label={labels.filters}>
                   <FilterRadioSubmenu
                     clearLabel={labels.allOptions}
-                    icon={CircleHalfIcon}
+                    icon={propertyIcons.status}
                     label={labels.columns.status}
                     onValueChange={(value) => setFilter('status', value)}
                     options={finance1Statuses.map((status) => [

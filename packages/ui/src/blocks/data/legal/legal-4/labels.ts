@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionModeLabels,
@@ -15,10 +16,10 @@ export const defaultLegal4Labels: Legal4Labels = {
     client: 'Cliente',
     contact: 'Contato principal',
     contracts: 'Contratos',
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     queue: 'Fila',
     since: 'Cliente desde',
-    status: 'Status',
+    status: propertyLabels.status,
   },
   contractCount: (count) => (count === 1 ? '1 contrato' : `${count} contratos`),
   create: 'Novo cliente',

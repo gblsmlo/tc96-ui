@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { FlowInspectorLabels } from '../types'
 
 export const defaultFlowInspectorLabels: FlowInspectorLabels = {
@@ -26,7 +27,7 @@ export const defaultFlowInspectorLabels: FlowInspectorLabels = {
     skipped: 'Ignorado',
     success: 'Sucesso',
   },
-  tabs: { build: 'Build', logs: 'Logs', status: 'Status' },
+  tabs: { build: 'Build', logs: 'Logs', status: propertyLabels.status },
   tabsLabel: 'Seções do passo',
   testRuns: 'Execuções de teste',
   title: 'Detalhes do passo',

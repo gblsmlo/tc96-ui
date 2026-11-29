@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionModeLabels,
@@ -10,10 +11,10 @@ export const defaultLegal2Labels: Legal2Labels = {
   ...defaultDataCollectionToolbarLabels,
   columns: {
     contract: 'Contrato',
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     parties: 'Partes',
     queue: 'Fila',
-    status: 'Status',
+    status: propertyLabels.status,
     term: 'Vigência até',
     type: 'Tipo',
     value: 'Valor',

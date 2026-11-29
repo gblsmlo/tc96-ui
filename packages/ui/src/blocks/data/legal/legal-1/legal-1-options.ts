@@ -1,13 +1,10 @@
 import {
-  CheckCircleIcon,
-  HandshakeIcon,
   MagnifyingGlassIcon,
   MicrophoneIcon,
-  PauseCircleIcon,
   PencilSimpleIcon,
-  ScalesIcon,
   TrayIcon,
 } from '@phosphor-icons/react'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type {
   Legal1Phase,
@@ -45,11 +42,11 @@ export const legal1QueueAppearance = {
   review: { icon: MagnifyingGlassIcon, tone: 'info' },
 } as const satisfies Record<Legal1Queue, DataOptionAppearance>
 
-export const legal1StatusAppearance = {
-  active: { icon: ScalesIcon, tone: 'info' },
-  closed: { icon: CheckCircleIcon, tone: 'neutral' },
-  settled: { icon: HandshakeIcon, tone: 'success' },
-  suspended: { icon: PauseCircleIcon, tone: 'warning' },
-} as const satisfies Record<Legal1Status, DataOptionAppearance>
+export const legal1StatusAppearance = defineStatusAppearance<Legal1Status>({
+  active: 'in-progress',
+  closed: 'done',
+  settled: 'done',
+  suspended: 'backlog',
+})
 
 export const legal1Views: readonly Legal1View[] = ['all', 'lawsuits', 'matters']

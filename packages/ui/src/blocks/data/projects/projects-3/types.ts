@@ -1,3 +1,4 @@
+import type { StatusCategory } from '@tc96/ui/lib/vocabulary'
 import type { CollectionPaginationButtonLabels } from '@tc96/ui/patterns/collection-pagination/components/collection-pagination'
 import type { TagsPropertyLabels } from '@tc96/ui/patterns/properties/core'
 import type {
@@ -14,11 +15,10 @@ import type { DataPriority } from '../../shared/properties/data-priority'
 
 export type Projects3Mode = 'kanban' | 'table'
 
-export type Projects3Status =
-  | 'canceled'
-  | 'completed'
-  | 'in-progress'
-  | 'pending'
+export type Projects3Status = Extract<
+  StatusCategory,
+  'canceled' | 'done' | 'in-progress' | 'todo'
+>
 
 export type Projects3Priority = DataPriority
 

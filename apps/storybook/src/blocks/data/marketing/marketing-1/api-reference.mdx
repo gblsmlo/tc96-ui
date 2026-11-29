@@ -41,7 +41,7 @@ The toolbar with the heading, the subtitle, the search, the Configurações menu
 | `summary` | `Marketing1Summary` | required | The six indicators, already aggregated by the app. |
 | `period` | `{ from: string; to: string }` | required | ISO dates shown in the subtitle. |
 | `sort` | `Marketing1Sort \| null` | - | Controls the sort. Without it the grid sorts locally. |
-| `onSortChange` | `(sort: Marketing1Sort \| null) => void` | - | Called once per sort change, from the Ordenar por submenu or a column menu. |
+| `onSortChange` | `(sort: Marketing1Sort \| null) => void` | - | Called once per sort change, from the Ordenação submenu or a column menu. |
 | `columnVisibility` | `Marketing1ColumnVisibility` | all visible | Controls the visible columns; a column is hidden only when its value is `false`. |
 | `onColumnVisibilityChange` | `(visibility: Marketing1ColumnVisibility) => void` | - | Called once per change, from the Colunas submenu or a column menu. |
 | `density` | `'short' \| 'medium' \| 'tall' \| 'extra-tall'` | `"tall"` | The row height. Controlled only with `onDensityChange`. |
@@ -99,7 +99,7 @@ The toolbar with the heading, the subtitle, the search, the Configurações menu
 | `ofBudget`, `ctr`, `roasTarget`, `ofCampaigns` | `(value) => string` | `"80% do orçamento"`, `"CTR 3,12%"`, `"meta 4,5x"`, `"de 12 campanhas"` |
 | `toolbar`, `search` | `string` | `"Controles das campanhas"`, `"Buscar campanhas"`; the name of the toolbar and of the search field |
 | `settings`, `display`, `filters` | `string` | `"Configurações"`, `"Exibição"`, `"Filtros"`; the settings trigger and its two sections |
-| `sortBy`, `columnsMenu`, `density` | `string` | `"Ordenar por"`, `"Colunas"`, `"Altura das linhas"`; the three display submenus |
+| `sortBy`, `columnsMenu`, `density` | `string` | `"Ordenação"`, `"Colunas"`, `"Altura das linhas"`; the three display submenus |
 | `sortOption`, `clearSort` | `(column, direction) => string`, `string` | `"Avaliação: crescente"`, `"Limpar ordenação"`; the items of the sort submenu |
 | `densities` | `Record<'short' \| 'medium' \| 'tall' \| 'extra-tall', string>` | `"Compacta"`, `"Média"`, `"Alta"`, `"Extra alta"`; merges key by key |
 | `settingsWithFilters` | `(settings, activeFilters) => string` | `"Configurações (1)"`; the settings trigger while filters are active |

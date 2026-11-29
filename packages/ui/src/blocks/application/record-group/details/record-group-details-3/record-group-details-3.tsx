@@ -1,4 +1,6 @@
-'use client'
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
+
+;('use client')
 
 import { formatDateTime, parseIsoDate } from '@tc96/ui/helpers/date'
 import { DateProperty } from '@tc96/ui/patterns/properties/display/date/date-property'
@@ -39,7 +41,7 @@ export const defaultRecordGroupDetails3Labels: RecordGroupDetails3Labels = {
   ...defaultRecordGroupBlockLabels,
   author: 'Author',
   copy: 'Copy',
-  createdAt: 'Created',
+  createdAt: enVocabularyLabels.property.createdAt,
   empty: 'No register yet',
   id: 'ID',
   loading: 'Loading register',

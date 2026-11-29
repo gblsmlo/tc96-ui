@@ -1,3 +1,4 @@
+import { viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import type { ViewSettings5Labels } from './types'
 
 export const defaultViewSettings5Labels: ViewSettings5Labels = {
@@ -5,13 +6,13 @@ export const defaultViewSettings5Labels: ViewSettings5Labels = {
     count === 1
       ? 'Filtrar, 1 filtro ativo'
       : `Filtrar, ${count} filtros ativos`,
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   filter: 'Filtrar',
   filterSection: 'Filtrar por',
   group: 'Agrupar',
-  groupSection: 'Agrupar por',
+  groupSection: viewSettingsLabels.groupBy,
   layout: 'Layout',
   layoutSection: 'Exibir como',
   sort: 'Ordenar',
-  sortSection: 'Ordenar por',
+  sortSection: viewSettingsLabels.sortBy,
 }

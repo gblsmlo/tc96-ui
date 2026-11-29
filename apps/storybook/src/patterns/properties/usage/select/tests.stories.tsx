@@ -1,6 +1,7 @@
-import { CircleDashedIcon, CircleIcon } from '@phosphor-icons/react'
+import { CircleIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { type PropertyOption, SelectProperty } from '@tc96/ui/patterns'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
@@ -339,7 +340,7 @@ export const EmptyOptionShowsDashedIconWhenCatalogHasIcons: Story = {
     await expect(
       isIcon(
         trigger.querySelector('[data-slot="property-icon"]'),
-        CircleDashedIcon,
+        propertyIcons.empty,
       ),
     ).toBe(true)
   },

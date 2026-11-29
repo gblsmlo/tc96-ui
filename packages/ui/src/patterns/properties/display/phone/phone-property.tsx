@@ -1,6 +1,7 @@
 'use client'
 
 import { XIcon } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { Popover, PopoverTrigger } from '@tc96/ui/popover'
 import { cn } from '@tc96/utils'
 import { useEntryListEditor } from '../../hooks/use-entry-list-editor'
@@ -8,7 +9,6 @@ import { createEntryParser } from '../../shared/lib/entry-parser'
 import { emitChange, isEditable } from '../../shared/lib/property-change'
 import { PropertyAddTrigger } from '../../shared/property-add-trigger'
 import type { PropertyListChangeContext } from '../../shared/property-catalog'
-import { propertyDisplayIcons } from '../../shared/property-display-meta'
 import { PropertyEntryForm } from '../../shared/property-entry-form'
 import {
   defaultPropertyAriaLabels,
@@ -30,7 +30,7 @@ import {
 } from '../phone-input/index'
 import { internationalPhoneLabel } from '../phone-input/phone-number'
 
-const PhoneIcon = propertyDisplayIcons.phone
+const PhoneIcon = propertyIcons.phone
 
 type PhoneChangeContext = PropertyListChangeContext<string, string>
 

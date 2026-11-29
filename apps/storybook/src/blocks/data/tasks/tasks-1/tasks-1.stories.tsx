@@ -46,11 +46,11 @@ export const Tasks1: Story = {
     })
     await userEvent.click(trigger)
     await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'Concluída' }),
+      await screen.findByRole('menuitemradio', { name: 'Concluído' }),
     )
     await expect(
       (await canvas.findAllByRole('button', { name: /Alterar status/ }))[0],
-    ).toHaveAccessibleName('Status: Concluída. Alterar status')
+    ).toHaveAccessibleName('Status: Concluído. Alterar status')
   },
 }
 
@@ -63,7 +63,7 @@ export const OnlyChosenSorts: Story = {
       await canvas.findByRole('button', { name: 'Visualização' }),
     )
     await userEvent.click(
-      await screen.findByRole('menuitem', { name: /Ordenar por/ }),
+      await screen.findByRole('menuitem', { name: /Ordenação/ }),
     )
     await expect(
       await screen.findByRole('menuitemradio', { name: 'Prazo' }),

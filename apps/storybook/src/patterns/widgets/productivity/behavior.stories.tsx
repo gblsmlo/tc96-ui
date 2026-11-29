@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { enVocabularyLabels, statusLabels } from '@tc96/ui/lib/vocabulary'
 import {
   AgendaWidget,
   ProjectCardWidget,
@@ -47,8 +48,8 @@ const taskProgressData = [
 
 const taskProgressStats = [
   { id: 'progress', label: 'In progress', value: 152 },
-  { id: 'todo', label: 'To do', value: 294 },
-  { id: 'backlog', label: 'Backlog', value: 187 },
+  { id: 'todo', label: enVocabularyLabels.status.todo, value: 294 },
+  { id: 'backlog', label: statusLabels.backlog, value: 187 },
 ]
 
 const monthOrQuarter = [

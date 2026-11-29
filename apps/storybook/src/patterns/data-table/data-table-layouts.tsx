@@ -1,4 +1,5 @@
 import { Checkbox } from '@tc96/ui/checkbox'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   CollectionToolbar,
   DataGridPagination,
@@ -72,14 +73,14 @@ const projectColumns = ({
     },
     {
       accessorKey: 'owner',
-      header: 'Responsável',
-      meta: { label: 'Responsável' },
+      header: propertyLabels.owner,
+      meta: { label: propertyLabels.owner },
       size: 200,
     },
     {
       accessorKey: 'status',
-      header: 'Status',
-      meta: { label: 'Status' },
+      header: propertyLabels.status,
+      meta: { label: propertyLabels.status },
       size: 180,
     },
     {
@@ -106,7 +107,7 @@ const ColumnsToolbar = <TData extends object>({
   <CollectionToolbar
     right={
       <ViewSettings onClearFilters={() => undefined}>
-        <ViewSettingsSection label="Exibição">
+        <ViewSettingsSection label="Organizado por">
           <DataTableColumnsSubmenu table={table} />
         </ViewSettingsSection>
       </ViewSettings>

@@ -1,12 +1,10 @@
 import {
-  CheckCircleIcon,
-  ClockIcon,
   CreditCardIcon,
   DatabaseIcon,
-  EnvelopeOpenIcon,
   PuzzlePieceIcon,
   ShieldCheckIcon,
 } from '@phosphor-icons/react'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type { Support2Queue, Support2Status } from './types'
 
@@ -30,8 +28,8 @@ export const support2QueueAppearance = {
   platform: { icon: DatabaseIcon, tone: 'neutral' },
 } as const satisfies Record<Support2Queue, DataOptionAppearance>
 
-export const support2StatusAppearance = {
-  open: { icon: EnvelopeOpenIcon, tone: 'info' },
-  pending: { icon: ClockIcon, tone: 'warning' },
-  resolved: { icon: CheckCircleIcon, tone: 'success' },
-} as const satisfies Record<Support2Status, DataOptionAppearance>
+export const support2StatusAppearance = defineStatusAppearance<Support2Status>({
+  open: 'todo',
+  pending: 'in-review',
+  resolved: 'done',
+})

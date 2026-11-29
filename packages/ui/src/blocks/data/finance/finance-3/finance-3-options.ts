@@ -1,15 +1,9 @@
 import {
   ArrowDownLeftIcon,
-  ArrowsClockwiseIcon,
   ArrowsLeftRightIcon,
   ArrowUpRightIcon,
-  CheckCircleIcon,
-  CircleDashedIcon,
-  ClockIcon,
-  ProhibitIcon,
-  WarningCircleIcon,
-  WarningIcon,
 } from '@phosphor-icons/react'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type {
   Finance3CategoryDirection,
@@ -48,13 +42,14 @@ export const finance3Situations: readonly Finance3Situation[] = [
   'canceled',
 ]
 
-export const finance3SituationAppearance = {
-  canceled: { icon: ProhibitIcon, tone: 'neutral' },
-  open: { icon: CircleDashedIcon, tone: 'neutral' },
-  overdue: { icon: WarningCircleIcon, tone: 'danger' },
-  renegotiated: { icon: ArrowsClockwiseIcon, tone: 'neutral' },
-  settled: { icon: CheckCircleIcon, tone: 'success' },
-} as const satisfies Record<Finance3Situation, DataOptionAppearance>
+export const finance3SituationAppearance =
+  defineStatusAppearance<Finance3Situation>({
+    canceled: 'canceled',
+    open: 'todo',
+    overdue: 'blocked',
+    renegotiated: 'in-review',
+    settled: 'done',
+  })
 
 export const finance3EntryKinds: readonly Finance3EntryKind[] = [
   'fee',
@@ -121,13 +116,14 @@ export const finance3ChargeStatuses: readonly Finance3ChargeStatus[] = [
   'paid_after_cancel',
 ]
 
-export const finance3ChargeAppearance = {
-  active: { icon: ClockIcon, tone: 'info' },
-  amount_mismatch: { icon: WarningIcon, tone: 'danger' },
-  canceled: { icon: ProhibitIcon, tone: 'neutral' },
-  paid: { icon: CheckCircleIcon, tone: 'success' },
-  paid_after_cancel: { icon: WarningIcon, tone: 'danger' },
-} as const satisfies Record<Finance3ChargeStatus, DataOptionAppearance>
+export const finance3ChargeAppearance =
+  defineStatusAppearance<Finance3ChargeStatus>({
+    active: 'in-progress',
+    amount_mismatch: 'blocked',
+    canceled: 'canceled',
+    paid: 'done',
+    paid_after_cancel: 'blocked',
+  })
 
 export const finance3DefaultHiddenColumns: readonly Finance3EntryColumnId[] = [
   'account',

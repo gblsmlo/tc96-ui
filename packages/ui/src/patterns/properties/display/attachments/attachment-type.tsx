@@ -1,9 +1,9 @@
-import { cn } from '@tc96/utils'
-import { propertyToneClassName } from '../../shared/property-catalog'
 import {
   type AttachmentType,
-  attachmentTypeMeta,
-} from '../../shared/property-display-meta'
+  attachmentTypeAppearance,
+} from '@tc96/ui/lib/vocabulary'
+import { cn } from '@tc96/utils'
+import { propertyToneClassName } from '../../shared/property-catalog'
 
 export type { AttachmentType }
 
@@ -16,7 +16,7 @@ export function AttachmentTypeIcon({
   className,
   type,
 }: Readonly<AttachmentTypeIconProps>) {
-  const { icon: Icon, tone } = attachmentTypeMeta[type]
+  const { icon: Icon, tone } = attachmentTypeAppearance[type]
 
   return (
     <Icon

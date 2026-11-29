@@ -1,4 +1,8 @@
-import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
+import {
+  enVocabularyLabels,
+  propertyIcons,
+  propertyLabels,
+} from '@tc96/ui/lib/vocabulary'
 import type {
   RecordProperties3Catalog,
   RecordProperties3CatalogLabels,
@@ -7,12 +11,12 @@ import type {
 
 export const defaultRecordProperties3CatalogLabels: RecordProperties3CatalogLabels =
   {
-    createdAt: 'Created',
-    dueDate: 'Due date',
-    owner: 'Owner',
-    priority: 'Priority',
-    status: 'Status',
-    tags: 'Tags',
+    createdAt: enVocabularyLabels.property.createdAt,
+    dueDate: enVocabularyLabels.property.dueDate,
+    owner: enVocabularyLabels.property.owner,
+    priority: enVocabularyLabels.property.priority,
+    status: propertyLabels.status,
+    tags: propertyLabels.tags,
     type: 'Type',
   }
 
@@ -26,8 +30,8 @@ export function createRecordProperties3Catalog(
     owner: { label: resolved.owner },
     priority: { label: resolved.priority },
     status: { label: resolved.status },
-    tags: { icon: propertyDisplayIcons.tags, label: resolved.tags },
-    type: { icon: propertyDisplayIcons.type, label: resolved.type },
+    tags: { icon: propertyIcons.tags, label: resolved.tags },
+    type: { icon: propertyIcons.type, label: resolved.type },
   }
 }
 

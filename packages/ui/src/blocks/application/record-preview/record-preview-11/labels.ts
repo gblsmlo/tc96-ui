@@ -1,3 +1,4 @@
+import { enVocabularyLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import { mergeRecordPreviewLabels } from '../shared/merge-labels'
 import type {
   RecordPreview11Labels,
@@ -17,10 +18,10 @@ export const defaultRecordPreview11Labels: RecordPreview11Labels = {
     movements: 'Movements',
     publications: 'Publications',
     startedAt: 'Started',
-    state: 'Status',
+    state: propertyLabels.status,
   },
   groups: {
-    properties: 'Properties',
+    properties: enVocabularyLabels.viewSettings.properties,
     result: 'Result',
   },
   kinds: {
@@ -35,7 +36,7 @@ export const defaultRecordPreview11Labels: RecordPreview11Labels = {
   simulated: 'Simulated',
   states: {
     dead: 'Failed',
-    done: 'Done',
+    done: enVocabularyLabels.status.done,
     failed: 'Failed, will retry',
     queued: 'Queued',
     running: 'Running',

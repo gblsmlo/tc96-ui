@@ -46,7 +46,7 @@ export function RecordDialog5({
   const [shownNote, setShownNote] = useState(note)
   const [title, setTitle] = useState(note?.title ?? '')
   const [body, setBody] = useState(note?.body ?? [])
-  const [status, setStatus] = useState(note?.status ?? 'planned')
+  const [status, setStatus] = useState(note?.status ?? 'todo')
   const [priority, setPriority] = useState(note?.priority ?? 'none')
   const [responsible, setResponsible] = useState(note?.responsible ?? null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -61,7 +61,7 @@ export function RecordDialog5({
   const reset = () => {
     setTitle(note?.title ?? '')
     setBody(note?.body ?? [])
-    setStatus(note?.status ?? 'planned')
+    setStatus(note?.status ?? 'todo')
     setPriority(note?.priority ?? 'none')
     setResponsible(note?.responsible ?? null)
     setErrorMessage(null)
@@ -120,7 +120,7 @@ export function RecordDialog5({
           <>
             <SelectProperty
               ariaLabel={labels.status}
-              onValueChange={(value) => setStatus(value ?? 'planned')}
+              onValueChange={(value) => setStatus(value ?? 'todo')}
               options={statusOptions}
               value={status}
               variant="plain"

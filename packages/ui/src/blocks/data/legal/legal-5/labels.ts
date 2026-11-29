@@ -1,3 +1,4 @@
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionModeLabels,
@@ -21,21 +22,21 @@ export const defaultLegal5Labels: Legal5Labels = {
     only: 'Somente arquivados',
   },
   caseTag: 'Caso',
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   clearSelection: 'Limpar seleção',
   client: 'Cliente',
   columns: {
     clients: 'Cliente',
     deadline: 'Próximo prazo',
     number: 'Número',
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     phase: 'Fase',
     title: 'Processo',
   },
   copyNumber: 'Copiar número do processo',
   create: 'Novo processo',
   defaultSort: 'Mais recentes',
-  display: 'Exibição',
+  display: viewSettingsLabels.display,
   empty: {
     all: 'Nenhum processo ainda.',
     lawsuit: 'Nenhum processo ainda.',
@@ -44,11 +45,11 @@ export const defaultLegal5Labels: Legal5Labels = {
   emptyGroup: 'Nenhum processo neste grupo.',
   errorTitle: 'Não foi possível carregar os processos',
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
+  filters: viewSettingsLabels.filters,
   group: 'Agrupar',
-  groupBy: 'Agrupar por',
+  groupBy: viewSettingsLabels.groupBy,
   groupings: {
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     phase: 'Fase',
   },
   groupToggle: (group, collapsed) =>
@@ -91,7 +92,7 @@ export const defaultLegal5Labels: Legal5Labels = {
     create: 'Salvar visão atual…',
     savedViews: 'Minhas visões',
   },
-  savePreference: 'Salvar preferência',
+  savePreference: viewSettingsLabels.savePreference,
   search: 'Buscar processos',
   selectAll: 'Selecionar todos os processos',
   selectRecord: (title) => `Selecionar ${title}`,
@@ -105,9 +106,9 @@ export const defaultLegal5Labels: Legal5Labels = {
     closed: 'Encerrados',
   },
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: viewSettingsLabels.sortBy,
   sorts: {
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     phase: 'Fase',
     title: 'Título',
   },
@@ -124,7 +125,7 @@ export const defaultLegal5Labels: Legal5Labels = {
     lawsuit: 'Processos',
     matter: 'Casos',
   },
-  tags: 'Tags',
+  tags: propertyLabels.tags,
   visibleColumns: 'Colunas exibidas',
 }
 

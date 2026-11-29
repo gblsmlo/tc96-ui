@@ -1,3 +1,4 @@
+import type { StatusCategory } from '@tc96/ui/lib/vocabulary'
 import type { CollectionLayout } from '@tc96/ui/patterns/collection/core'
 import type {
   PeoplePropertyLabels,

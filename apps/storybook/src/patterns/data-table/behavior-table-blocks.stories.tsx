@@ -78,7 +78,7 @@ function MembersToolbar({
     <CollectionToolbar
       right={
         <ViewSettings onClearFilters={() => undefined}>
-          <ViewSettingsSection label="Exibição">
+          <ViewSettingsSection label="Organizado por">
             <DataGridSortSubmenu table={table} />
             <DataGridDensitySubmenu table={table} />
             <DataTableColumnsSubmenu table={table} />
@@ -186,7 +186,7 @@ export const SortSubmenuDrivesAControlledTable: Story = {
   render: () => <MembersTable />,
   play: async ({ canvasElement }) => {
     onSortingChange.mockClear()
-    await openViewSettings(canvasElement, 'Ordenar por')
+    await openViewSettings(canvasElement, 'Ordenação')
     await userEvent.click(
       await screen.findByRole('menuitem', { name: 'Nome: decrescente' }),
     )

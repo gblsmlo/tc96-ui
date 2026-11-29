@@ -1,3 +1,4 @@
+import { propertyLabels, statusLabels } from '@tc96/ui/lib/vocabulary'
 import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionModeLabels,
@@ -14,11 +15,11 @@ export const defaultAgenda1Labels: Agenda1Labels = {
     kind: 'Tipo',
     location: 'Local',
     modality: 'Modalidade',
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     title: 'Título',
     when: 'Quando',
   },
-  completed: 'Concluído',
+  completed: statusLabels.done,
   create: 'Novo compromisso',
   empty: 'Nada na agenda neste período.',
   emptyGroup: 'Nada neste grupo.',
@@ -32,7 +33,7 @@ export const defaultAgenda1Labels: Agenda1Labels = {
     collapsed ? `Expandir ${group}` : `Recolher ${group}`,
   kinds: {
     appointment: 'Compromisso',
-    deadline: 'Prazo',
+    deadline: propertyLabels.dueDate,
     due: 'Vencimento',
     task: 'Tarefa',
   },

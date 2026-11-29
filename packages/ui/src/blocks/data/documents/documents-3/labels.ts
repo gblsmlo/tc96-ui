@@ -1,3 +1,4 @@
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionModeLabels,
@@ -14,11 +15,11 @@ export const defaultDocuments3Labels: Documents3Labels = {
   },
   actionsFor: (name) => `Ações de ${name}`,
   allTypes: 'Todos os tipos',
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   columns: {
     access: 'Visibilidade',
     actions: 'Ações',
-    createdAt: 'Criado em',
+    createdAt: propertyLabels.createdAt,
     createdBy: 'Criado por',
     linkedTo: 'Vinculado a',
     name: 'Nome',
@@ -31,7 +32,7 @@ export const defaultDocuments3Labels: Documents3Labels = {
   createPage: 'Documento',
   defaultSort: 'Mais recentes',
   delete: 'Excluir',
-  display: 'Exibição',
+  display: viewSettingsLabels.display,
   download: 'Baixar',
   empty: {
     all: 'Nenhuma nota, documento ou mídia por aqui.',
@@ -43,9 +44,9 @@ export const defaultDocuments3Labels: Documents3Labels = {
   emptyGroup: 'Nenhum item neste grupo.',
   errorTitle: 'Não foi possível listar os documentos',
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
+  filters: viewSettingsLabels.filters,
   group: 'Agrupar',
-  groupBy: 'Agrupar por',
+  groupBy: viewSettingsLabels.groupBy,
   groupings: {
     pinned: 'Fixados',
     type: 'Tipo',
@@ -87,11 +88,11 @@ export const defaultDocuments3Labels: Documents3Labels = {
     create: 'Salvar visão atual…',
     savedViews: 'Minhas visões',
   },
-  savePreference: 'Salvar preferência',
+  savePreference: viewSettingsLabels.savePreference,
   search: 'Buscar documentos',
   share: 'Visibilidade',
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: viewSettingsLabels.sortBy,
   sorts: {
     name: 'Nome',
     oldest: 'Mais antigos',

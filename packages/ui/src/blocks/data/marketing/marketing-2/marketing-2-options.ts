@@ -1,10 +1,4 @@
-import {
-  CheckCircleIcon,
-  GraduationCapIcon,
-  PauseCircleIcon,
-  PlayCircleIcon,
-} from '@phosphor-icons/react'
-import type { DataOptionAppearance } from '../../shared/properties/types'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { Marketing2Status } from './types'
 
 export const marketing2Statuses: readonly Marketing2Status[] = [
@@ -14,9 +8,10 @@ export const marketing2Statuses: readonly Marketing2Status[] = [
   'ended',
 ]
 
-export const marketing2StatusAppearance = {
-  active: { icon: PlayCircleIcon, tone: 'success' },
-  ended: { icon: CheckCircleIcon, tone: 'neutral' },
-  learning: { icon: GraduationCapIcon, tone: 'info' },
-  paused: { icon: PauseCircleIcon, tone: 'warning' },
-} as const satisfies Record<Marketing2Status, DataOptionAppearance>
+export const marketing2StatusAppearance =
+  defineStatusAppearance<Marketing2Status>({
+    active: 'in-progress',
+    ended: 'done',
+    learning: 'in-review',
+    paused: 'todo',
+  })

@@ -1,3 +1,4 @@
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import { mergeRecordPreviewLabels } from '../shared/merge-labels'
 import type {
   RecordPreview5Labels,
@@ -12,18 +13,18 @@ export const defaultRecordPreview5Labels: RecordPreview5Labels = {
   expand: 'Open full screen',
   fields: {
     address: 'Address',
-    createdAt: 'Created',
+    createdAt: enVocabularyLabels.property.createdAt,
     id: 'ID',
     location: 'Attached to',
     name: 'Name',
-    owner: 'Owner',
+    owner: enVocabularyLabels.property.owner,
     pinned: 'Pinned',
     size: 'Size',
     type: 'Type',
     updatedAt: 'Updated',
   },
   groups: {
-    properties: 'Properties',
+    properties: enVocabularyLabels.viewSettings.properties,
     record: 'Record',
   },
   noAddress: 'No address',

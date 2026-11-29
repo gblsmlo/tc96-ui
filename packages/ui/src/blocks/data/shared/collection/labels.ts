@@ -1,3 +1,4 @@
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import type {
   DataCollectionLoadLabels,
   DataCollectionModeLabels,
@@ -31,12 +32,12 @@ export const defaultDataCollectionToolbarLabels: Pick<
   | 'status'
 > = {
   allStatuses: 'Todos os status',
-  clearFilters: 'Limpar filtros',
-  display: 'Exibição',
+  clearFilters: viewSettingsLabels.clearFilters,
+  display: viewSettingsLabels.display,
   export: 'Exportar CSV',
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
-  status: 'Status',
+  filters: viewSettingsLabels.filters,
+  status: propertyLabels.status,
 }
 
 export const defaultDataCollectionLocale = 'pt-BR'

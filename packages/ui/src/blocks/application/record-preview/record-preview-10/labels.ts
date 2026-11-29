@@ -1,3 +1,4 @@
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import { mergeRecordPreviewLabels } from '../shared/merge-labels'
 import type {
   RecordPreview10Labels,
@@ -52,7 +53,7 @@ export const defaultRecordPreview10Labels: RecordPreview10Labels = {
   },
   runStates: {
     dead: 'Failed',
-    done: 'Done',
+    done: enVocabularyLabels.status.done,
     failed: 'Failed, will retry',
     queued: 'Queued',
     running: 'Running',

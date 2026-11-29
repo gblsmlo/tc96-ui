@@ -4,8 +4,8 @@ import {
   ScanIcon,
   StarIcon,
 } from '@phosphor-icons/react'
+import { statusAppearance } from '@tc96/ui/lib/vocabulary'
 import { FlagProperty } from '@tc96/ui/patterns'
-import { workflowStatusMeta } from '@tc96/ui/property-meta'
 
 const accounts = [
   { isDefault: true, name: 'Conta corrente Itaú' },
@@ -65,7 +65,7 @@ export function TaskStates() {
       <FlagProperty active activeIcon={ClockCountdownIcon} label="Atrasada" />
       <FlagProperty
         active
-        activeIcon={workflowStatusMeta.blocked.icon}
+        activeIcon={statusAppearance.blocked.icon}
         label="Bloqueada"
       />
       <FlagProperty active={false} label="Arquivada" />

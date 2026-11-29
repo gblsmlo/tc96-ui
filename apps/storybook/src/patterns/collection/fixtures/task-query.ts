@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import { dueOf } from './task-fields'
 import {
   NOW,
@@ -45,19 +46,19 @@ export const taskSortFields: readonly {
   {
     compare: (a, b) =>
       indexOf(statusOptions, a.status) - indexOf(statusOptions, b.status),
-    label: 'Status',
+    label: propertyLabels.status,
     value: 'status',
   },
   {
     compare: (a, b) =>
       indexOf(priorityOptions, a.priority) -
       indexOf(priorityOptions, b.priority),
-    label: 'Prioridade',
+    label: propertyLabels.priority,
     value: 'priority',
   },
   {
     compare: (a, b) => Date.parse(dueOf(a)) - Date.parse(dueOf(b)),
-    label: 'Prazo',
+    label: propertyLabels.dueDate,
     value: 'due',
   },
   {
@@ -67,7 +68,7 @@ export const taskSortFields: readonly {
   },
   {
     compare: (a, b) => assigneeName(a).localeCompare(assigneeName(b), 'pt-BR'),
-    label: 'Responsável',
+    label: propertyLabels.owner,
     value: 'assignee',
   },
 ]

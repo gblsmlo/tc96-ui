@@ -5,7 +5,6 @@ import {
   ClockIcon,
   FileTextIcon,
   ListChecksIcon,
-  RadioButtonIcon,
 } from '@phosphor-icons/react'
 import {
   Card,
@@ -15,6 +14,7 @@ import {
   CardTitle,
 } from '@tc96/ui/card'
 import { IconFrame } from '@tc96/ui/icon-frame'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import {
   CalendarEventChip,
   CalendarEventChipOpenTrigger,
@@ -136,7 +136,7 @@ export const renderTaskKanbanCard =
         </KanbanCardHeader>
         <KanbanCardBody>
           <CardField
-            icon={<RadioButtonIcon aria-hidden />}
+            icon={<propertyIcons.status aria-hidden />}
             interactive
             label="Status"
           >

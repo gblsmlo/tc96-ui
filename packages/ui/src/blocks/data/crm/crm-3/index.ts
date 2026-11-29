@@ -21,7 +21,6 @@ export type {
   Crm3SavedView,
   Crm3Sort,
   Crm3Stage,
-  Crm3StageTone,
   Crm3Status,
   Crm3View,
 } from './types'

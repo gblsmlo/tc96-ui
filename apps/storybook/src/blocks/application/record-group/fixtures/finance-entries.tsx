@@ -8,6 +8,7 @@ import type {
   RecordGroupFinance2Labels,
   RecordGroupFinance2Total,
 } from '@tc96/ui/blocks/application/record-group/finance/record-group-finance-2'
+import { propertyLabels, statusLabels } from '@tc96/ui/lib/vocabulary'
 import type {
   RecordGroupFilterField,
   RecordGroupFilterOption,
@@ -21,7 +22,7 @@ export const financeEntryLabels: Partial<RecordGroupFinance2Labels> = {
   loading: 'Carregando lançamentos',
   rowActions: (description) => `Ações de ${description}`,
   status: {
-    canceled: 'Cancelado',
+    canceled: statusLabels.canceled,
     overdue: 'Vencido',
     paid: 'Pago',
     pending: 'A vencer',
@@ -125,12 +126,12 @@ export const financeEntryFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos os status',
     id: 'status',
-    label: 'Status',
+    label: propertyLabels.status,
     options: [
       { label: 'Pago', value: 'paid' },
       { label: 'A vencer', value: 'pending' },
       { label: 'Vencido', value: 'overdue' },
-      { label: 'Cancelado', value: 'canceled' },
+      { label: statusLabels.canceled, value: 'canceled' },
     ],
   },
 ]

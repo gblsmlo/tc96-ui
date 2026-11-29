@@ -1,4 +1,5 @@
 import type { Decorator } from '@storybook/react-vite'
+import { viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import type {
   RecordGroupFilterField,
   RecordGroupFilterOption,
@@ -58,9 +59,9 @@ export const shellDecorators: Decorator[] = [
 
 export const shellLabels = {
   add: 'Adicionar',
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   filter: 'Filtrar',
-  filters: 'Filtros',
+  filters: viewSettingsLabels.filters,
   loading: 'Carregando',
   noMatches: 'Nada corresponde aos filtros',
   sort: 'Ordenar',

@@ -62,7 +62,7 @@ export const ViewSettings1: Story = {
     docs: {
       description: {
         story:
-          'A task list with a single layout: Exibição holds the density and the sort, Filtros the status, assignee, priority, tags and due date, then Limpar filtros, Redefinir and Salvar preferência.',
+          'A task list with a single layout: Organizado por holds the density and the sort, Filtrado por the status, assignee, priority, tags and due date, then Limpar filtros, Redefinir and Salvar preferência.',
       },
     },
   },
@@ -71,7 +71,7 @@ export const ViewSettings1: Story = {
       within(canvasElement).getByRole('button', { name: 'Exibição' }),
     )
     const menu = within(await screen.findByRole('menu'))
-    await expect(menu.getByText('Filtros')).toBeVisible()
+    await expect(menu.getByText('Filtrado por')).toBeVisible()
     await expect(menu.queryByRole('menuitemradio')).toBeNull()
   },
 }

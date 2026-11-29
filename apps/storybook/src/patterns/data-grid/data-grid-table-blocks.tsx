@@ -1,4 +1,5 @@
 import { UserIcon } from '@phosphor-icons/react'
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import {
   createDataGridConditionFilterFn,
   DataGrid,
@@ -136,13 +137,18 @@ const renewalFields: DataGridConditionFilterField[] = [
     label: 'Segmento',
     options: segmentOptions,
   },
-  { columnId: 'stage', kind: 'option', label: 'Etapa', options: stageOptions },
+  {
+    columnId: 'stage',
+    kind: 'option',
+    label: propertyLabels.stage,
+    options: stageOptions,
+  },
   { columnId: 'risk', kind: 'option', label: 'Risco', options: riskOptions },
   { columnId: 'renewal', kind: 'date', label: 'Janela de renovação' },
   {
     columnId: 'owner',
     kind: 'option',
-    label: 'Responsável',
+    label: propertyLabels.owner,
     options: ownerOptions,
   },
 ]
@@ -162,8 +168,12 @@ const renewalColumns: DataGridColumnDef<RenewalRecord>[] = [
   },
   {
     accessorKey: 'stage',
-    header: 'Etapa',
-    meta: { label: 'Etapa', options: stageOptions, variant: 'badge' },
+    header: propertyLabels.stage,
+    meta: {
+      label: propertyLabels.stage,
+      options: stageOptions,
+      variant: 'badge',
+    },
     size: 140,
   },
   {
@@ -180,15 +190,15 @@ const renewalColumns: DataGridColumnDef<RenewalRecord>[] = [
   },
   {
     accessorKey: 'owner',
-    header: 'Responsável',
-    meta: { label: 'Responsável', type: 'person' },
+    header: propertyLabels.owner,
+    meta: { label: propertyLabels.owner, type: 'person' },
     size: 150,
   },
 ]
 
 export const conditionLabels: DataGridConditionFilterLabels = {
   addFilter: 'Filtros',
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   condition: (field) => `Filtro: ${field}`,
   conditionActions: (field) => `Ações do filtro ${field}`,
   editValue: (field) => `Valor de ${field}`,
@@ -386,8 +396,8 @@ const projectColumns: DataGridColumnDef<ProjectRow>[] = [
   },
   {
     accessorKey: 'owner',
-    header: 'Responsável',
-    meta: { label: 'Responsável', type: 'person' },
+    header: propertyLabels.owner,
+    meta: { label: propertyLabels.owner, type: 'person' },
     size: 180,
   },
 ]

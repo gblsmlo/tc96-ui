@@ -1,4 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { PropertyVariant } from '@tc96/ui/patterns'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 
@@ -31,13 +32,13 @@ export interface SelectControls {
 
 export const selectControlArgs: SelectControls = {
   allowEmpty: false,
-  ariaLabel: 'Tipo',
+  ariaLabel: propertyLabels.type,
   disabled: false,
   grouped: false,
   icons: true,
   labelsEmptyOption: ptBRPropertyLabels.select.emptyOption,
   labelsFallback: ptBRPropertyLabels.select.fallback,
-  placeholder: 'Tipo',
+  placeholder: propertyLabels.type,
   readOnly: false,
   value: 'meeting',
   variant: 'badge',

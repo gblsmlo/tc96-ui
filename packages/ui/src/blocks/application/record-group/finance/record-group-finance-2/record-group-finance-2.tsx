@@ -1,4 +1,6 @@
-'use client'
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
+
+;('use client')
 
 import { ArrowDownLeftIcon, ArrowUpRightIcon } from '@phosphor-icons/react'
 import { IconFrame } from '@tc96/ui/icon-frame'
@@ -69,7 +71,7 @@ export const defaultRecordGroupFinance2Labels: RecordGroupFinance2Labels = {
   loading: 'Loading financial entries',
   rowActions: (description) => `Actions for ${description}`,
   status: {
-    canceled: 'Canceled',
+    canceled: enVocabularyLabels.status.canceled,
     overdue: 'Overdue',
     paid: 'Paid',
     pending: 'Upcoming',

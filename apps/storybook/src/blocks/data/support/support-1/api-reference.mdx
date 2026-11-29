@@ -49,7 +49,7 @@ The toolbar with the heading and the summary line (the view switcher takes their
 | `status` | `Support1Status \| null` | - | Controls the status filter of Exibição > Status; `null` is Todos os status. |
 | `onStatusChange` | `(status: Support1Status \| null) => void` | - | Called by the status filter and by Limpar filtros. |
 | `sort` | `Support1Sort \| null` | - | Controls the sort. |
-| `onSortChange` | `(sort: Support1Sort \| null) => void` | - | Called once per sort change, from Exibição > Ordenar por or from a column menu. |
+| `onSortChange` | `(sort: Support1Sort \| null) => void` | - | Called once per sort change, from Exibição > Ordenação or from a column menu. |
 | `columnVisibility` | `Support1ColumnVisibility` | all visible | Controls the visible columns; a column is hidden only when its value is `false`. |
 | `onColumnVisibilityChange` | `(visibility: Support1ColumnVisibility) => void` | - | Called once per change, from Exibição > Colunas or from a column menu. |
 | `density` | `Support1Density` | `"tall"` | Row height. |
@@ -101,7 +101,7 @@ The toolbar with the heading and the summary line (the view switcher takes their
 | `summary` | `(visible, unassigned, nearSla) => string` | `"11 visíveis · 2 sem responsável · 6 perto do SLA"`; counted over the rows left by the filters |
 | `create`, `export` | `string` | `"Novo chamado"`, `"Exportar CSV"` |
 | `viewSelect`, `viewSearch`, `viewSearchPlaceholder`, `views`, `viewsEmpty`, `viewCreate` | `string` | `"Selecionar view"`, `"Buscar views"`, `"Buscar views..."`, `"Views"`, `"Nenhuma view encontrada"`, `"Criar nova view"`; the shared view switcher of the table blocks |
-| `display`, `sortBy`, `density`, `columnsMenu`, `filters` | `string` | `"Exibição"`, `"Ordenar por"`, `"Altura das linhas"`, `"Colunas"`, `"Filtros"` |
+| `display`, `sortBy`, `density`, `columnsMenu`, `filters` | `string` | `"Exibição"`, `"Ordenação"`, `"Altura das linhas"`, `"Colunas"`, `"Filtros"` |
 | `sortOption`, `clearSort` | `(column, direction) => string`, `string` | `"Fila: crescente"`, `"Limpar ordenação"` |
 | `densities` | `Record<Support1Density, string>` | `"Compacta"`, `"Média"`, `"Alta"`, `"Extra alta"` |
 | `filterCount` | `(label, count) => string` | `"Exibição (1)"`; the trigger while a filter is active |

@@ -3,6 +3,11 @@ import type {
   RecordPreview7Person,
   RecordPreview7Record,
 } from '@tc96/ui/blocks/application/record-preview/record-preview-7'
+import {
+  propertyLabels,
+  statusLabels,
+  viewSettingsLabels,
+} from '@tc96/ui/lib/vocabulary'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
 
@@ -13,15 +18,15 @@ export const matterPreviewLabels: RecordPreview7LabelsOverride = {
   fallbackTitle: 'Caso',
   fields: {
     contract: 'Contrato',
-    createdAt: 'Criado em',
+    createdAt: propertyLabels.createdAt,
     id: 'ID',
     number: 'Número',
     phase: 'Fase',
-    responsible: 'Responsável',
-    tags: 'Tags',
+    responsible: propertyLabels.owner,
+    tags: propertyLabels.tags,
     updatedAt: 'Atualizado em',
   },
-  groups: { properties: 'Propriedades', record: 'Registros' },
+  groups: { properties: viewSettingsLabels.properties, record: 'Registros' },
   noContract: 'Sem contrato',
   noNumber: 'sem número',
   noPhase: 'Sem fase',
@@ -45,7 +50,7 @@ export const matterPhases: readonly PropertyOption[] = [
   { label: 'Análise inicial', value: 'analysis' },
   { label: 'Negociação', value: 'negotiation' },
   { label: 'Aguardando cliente', value: 'waiting-client' },
-  { label: 'Concluído', value: 'done' },
+  { label: statusLabels.done, value: 'done' },
 ]
 
 export const matterContracts: readonly PropertyOption[] = [
@@ -56,7 +61,7 @@ export const matterContracts: readonly PropertyOption[] = [
 export const matterTags: readonly PropertyOption[] = [
   { label: 'Urgente', tone: 'danger', value: 'urgent' },
   { label: 'Cliente', tone: 'info', value: 'client' },
-  { label: 'Prazo', tone: 'warning', value: 'deadline' },
+  { label: propertyLabels.dueDate, tone: 'warning', value: 'deadline' },
 ]
 
 export const matterPeople: readonly RecordPreview7Person[] = [

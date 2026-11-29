@@ -1,3 +1,8 @@
+import {
+  propertyLabels,
+  statusLabels,
+  viewSettingsLabels,
+} from '@tc96/ui/lib/vocabulary'
 import { defaultGridLoadLabels } from '../../shared/grid/labels'
 import { defaultDataPriorityLabels } from '../../shared/properties/data-priority'
 import type { Projects1Labels, Projects1LabelsOverride } from './types'
@@ -5,24 +10,24 @@ import type { Projects1Labels, Projects1LabelsOverride } from './types'
 export const defaultProjects1Labels: Projects1Labels = {
   ...defaultGridLoadLabels,
   allOptions: 'Todas',
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   clearSort: 'Limpar ordenação',
   collapse: (task) => `Recolher subtarefas de ${task}`,
   columns: {
     actions: 'Ações',
-    assignee: 'Responsável',
-    priority: 'Prioridade',
+    assignee: propertyLabels.owner,
+    priority: propertyLabels.priority,
     project: 'Projeto',
-    status: 'Status',
+    status: propertyLabels.status,
     task: 'Tarefa',
   },
-  columnsMenu: 'Colunas',
+  columnsMenu: viewSettingsLabels.columns,
   create: 'Nova tarefa',
-  display: 'Exibição',
+  display: viewSettingsLabels.display,
   empty: 'Nenhuma tarefa para exibir.',
   errorTitle: 'Não foi possível carregar as tarefas',
   expand: (task) => `Expandir subtarefas de ${task}`,
-  filters: 'Filtros',
+  filters: viewSettingsLabels.filters,
   filtersTrigger: (label, activeFilters) => `${label} (${activeFilters})`,
   loading: 'Carregando tarefas',
   priorities: defaultDataPriorityLabels,
@@ -31,16 +36,10 @@ export const defaultProjects1Labels: Projects1Labels = {
   search: 'Buscar tarefas',
   settings: 'Configurações',
   showSubtasks: 'Mostrar subtarefas',
-  sortBy: 'Ordenar por',
+  sortBy: viewSettingsLabels.sortBy,
   sortOption: (column, direction) =>
     `${column}: ${direction === 'asc' ? 'crescente' : 'decrescente'}`,
-  statuses: {
-    backlog: 'Backlog',
-    done: 'Concluída',
-    inProgress: 'Em andamento',
-    review: 'Em revisão',
-    todo: 'A fazer',
-  },
+  statuses: statusLabels,
   summary: (total, showSubtasks) =>
     `${total} ${total === 1 ? 'tarefa' : 'tarefas'} / Subtarefas ${showSubtasks ? 'ativas' : 'ocultas'}`,
   title: 'Entrega de tarefas',
@@ -48,7 +47,7 @@ export const defaultProjects1Labels: Projects1Labels = {
   views: {
     active: 'Ativas',
     all: 'Todas',
-    backlog: 'Backlog',
+    backlog: statusLabels.backlog,
   },
   viewsLabel: 'Visões das tarefas',
 }

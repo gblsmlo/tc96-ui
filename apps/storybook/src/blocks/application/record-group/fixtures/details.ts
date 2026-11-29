@@ -9,6 +9,7 @@ import type {
   RecordGroupDetails1Field,
   RecordGroupDetails1Labels,
 } from '@tc96/ui/blocks/application/record-group/details/record-group-details-1'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 import type { PersonPropertyOption } from '@tc96/ui/patterns/properties/display/person/person-option-content'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
@@ -72,7 +73,7 @@ export const detailsFields = (
   {
     icon: UserCircleIcon,
     id: 'owner',
-    label: 'Responsável',
+    label: propertyLabels.owner,
     options: ownerOptions,
     placeholder: 'Sem responsável',
     type: 'person',

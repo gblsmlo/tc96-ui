@@ -48,7 +48,7 @@ export const documents1ControlArgTypes: Partial<ArgTypes<Documents1Controls>> =
     groupBy: {
       control: 'inline-radio',
       description:
-        'The grouping of the Tabela and the Lista; Agrupar por in Exibição changes it too and calls `onGroupByChange`.',
+        'The grouping of the Tabela and the Lista; Agrupamento in Exibição changes it too and calls `onGroupByChange`.',
       options: ['none', 'pinned', 'type'],
     },
     mode: {

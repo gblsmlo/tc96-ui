@@ -1,12 +1,10 @@
 import {
-  CheckCircleIcon,
-  HourglassIcon,
   MagnifyingGlassIcon,
   PaperPlaneTiltIcon,
   PencilSimpleIcon,
   TrayIcon,
-  XCircleIcon,
 } from '@phosphor-icons/react'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type { Legal3Queue, Legal3Status } from './types'
 
@@ -30,11 +28,11 @@ export const legal3QueueAppearance = {
   review: { icon: MagnifyingGlassIcon, tone: 'warning' },
 } as const satisfies Record<Legal3Queue, DataOptionAppearance>
 
-export const legal3StatusAppearance = {
-  done: { icon: CheckCircleIcon, tone: 'success' },
-  missed: { icon: XCircleIcon, tone: 'danger' },
-  pending: { icon: HourglassIcon, tone: 'warning' },
-} as const satisfies Record<Legal3Status, DataOptionAppearance>
+export const legal3StatusAppearance = defineStatusAppearance<Legal3Status>({
+  done: 'done',
+  missed: 'blocked',
+  pending: 'todo',
+})
 
 export const legal3ChipTones = {
   done: 'success',

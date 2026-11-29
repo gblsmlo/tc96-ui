@@ -2,6 +2,7 @@ import { ProhibitIcon, ScanIcon } from '@phosphor-icons/react'
 import { Checkbox } from '@tc96/ui/checkbox'
 import { parseDateValue } from '@tc96/ui/helpers/date'
 import { formatAmount } from '@tc96/ui/helpers/format'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   createSelectColumn,
   type DataGridColumnDef,
@@ -199,7 +200,7 @@ const campaignTableColumnLabels: Record<string, string> = {
   results: 'Resultados',
   spend: 'Valor usado',
   startDate: 'Veiculação',
-  status: 'Status',
+  status: propertyLabels.status,
 }
 
 const numericHeader = (id: string) => () =>
@@ -280,8 +281,8 @@ export const createCampaignGridColumns = (
     cell: ({ row }) => (
       <StatusField campaign={row.original} onChange={onChange} />
     ),
-    header: 'Status',
-    meta: { label: 'Status', type: 'status' },
+    header: propertyLabels.status,
+    meta: { label: propertyLabels.status, type: 'status' },
     minSize: 150,
   },
   {
@@ -443,7 +444,7 @@ export const createCampaignTableColumns = (
     cell: ({ row }) => (
       <StatusField campaign={row.original} onChange={onChange} />
     ),
-    header: 'Status',
+    header: propertyLabels.status,
     meta: labeled('status', countedColumn),
   },
   {

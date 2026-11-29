@@ -1,3 +1,4 @@
+import { enVocabularyLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type {
   RecordProperties2Catalog,
   RecordProperties2CatalogLabels,
@@ -6,12 +7,12 @@ import type {
 
 export const defaultRecordProperties2CatalogLabels: RecordProperties2CatalogLabels =
   {
-    createdAt: 'Created',
-    dueDate: 'Due date',
-    owner: 'Owner',
-    priority: 'Priority',
-    status: 'Status',
-    tags: 'Tags',
+    createdAt: enVocabularyLabels.property.createdAt,
+    dueDate: enVocabularyLabels.property.dueDate,
+    owner: enVocabularyLabels.property.owner,
+    priority: enVocabularyLabels.property.priority,
+    status: propertyLabels.status,
+    tags: propertyLabels.tags,
     type: 'Type',
   }
 

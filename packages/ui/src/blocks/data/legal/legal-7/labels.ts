@@ -1,3 +1,4 @@
+import { viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionModeLabels,
@@ -53,7 +54,7 @@ export const defaultLegal7Labels: Legal7Labels = {
     `Abrir publicação de ${date} · ${tribunal}`,
   pagination: 'Paginação das publicações',
   savedViews: defaultDataCollectionSavedViewLabels,
-  savePreference: 'Salvar preferência',
+  savePreference: viewSettingsLabels.savePreference,
   selectAll: 'Selecionar todas as publicações',
   selectedCount: (count) =>
     `${count} ${count === 1 ? 'selecionada' : 'selecionadas'}`,
@@ -61,7 +62,7 @@ export const defaultLegal7Labels: Legal7Labels = {
   selectPublication: (date, tribunal) =>
     `Selecionar publicação de ${date} · ${tribunal}`,
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: viewSettingsLabels.sortBy,
   sorts: {
     newest: 'Mais novas',
     oldest: 'Mais antigas',

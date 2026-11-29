@@ -1,16 +1,17 @@
+import { viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import type { ViewSettingsBlockLabels, ViewSettingsFilterValues } from './types'
 
 export const defaultViewSettingsLabels: ViewSettingsBlockLabels = {
-  clear: 'Limpar filtros',
+  clear: viewSettingsLabels.clearFilters,
   comfortable: 'Confortável',
   compact: 'Compacta',
   density: 'Densidade',
-  display: 'Exibição',
-  filters: 'Filtros',
+  display: viewSettingsLabels.display,
+  filters: viewSettingsLabels.filters,
   reset: 'Redefinir',
-  save: 'Salvar preferência',
-  sort: 'Ordenar por',
-  trigger: 'Exibição',
+  save: viewSettingsLabels.savePreference,
+  sort: viewSettingsLabels.sortBy,
+  trigger: viewSettingsLabels.display,
 }
 
 export const resolveViewSettingsLabels = (

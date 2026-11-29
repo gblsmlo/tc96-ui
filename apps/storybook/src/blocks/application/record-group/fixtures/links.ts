@@ -3,6 +3,7 @@ import {
   type RecordGroupDocuments3Labels,
   type RecordGroupDocuments3Link,
 } from '@tc96/ui/blocks/application/record-group/documents/record-group-documents-3'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type {
   RecordGroupFilterField,
   RecordGroupFilterOption,
@@ -72,7 +73,7 @@ export const installmentFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos os status',
     id: 'status',
-    label: 'Status',
+    label: propertyLabels.status,
     options: [
       { label: 'Paga', value: 'paid' },
       { label: 'Vencida', value: 'overdue' },

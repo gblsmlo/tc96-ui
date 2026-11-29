@@ -1,9 +1,4 @@
-import {
-  ArchiveIcon,
-  CheckCircleIcon,
-  PencilSimpleIcon,
-} from '@phosphor-icons/react'
-import type { DataOptionAppearance } from '../../shared/properties/types'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { Inventory2Status } from './types'
 
 export const inventory2Statuses: readonly Inventory2Status[] = [
@@ -12,8 +7,9 @@ export const inventory2Statuses: readonly Inventory2Status[] = [
   'archived',
 ]
 
-export const inventory2StatusAppearance = {
-  active: { icon: CheckCircleIcon, tone: 'success' },
-  archived: { icon: ArchiveIcon, tone: 'danger' },
-  draft: { icon: PencilSimpleIcon, tone: 'warning' },
-} as const satisfies Record<Inventory2Status, DataOptionAppearance>
+export const inventory2StatusAppearance =
+  defineStatusAppearance<Inventory2Status>({
+    active: 'in-progress',
+    archived: 'canceled',
+    draft: 'backlog',
+  })

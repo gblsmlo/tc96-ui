@@ -1,3 +1,4 @@
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import { defaultTableLoadLabels } from '../../shared/table/labels'
 import type { Revenue4Labels, Revenue4LabelsOverride } from './types'
 
@@ -5,7 +6,7 @@ export const defaultRevenue4Labels: Revenue4Labels = {
   ...defaultTableLoadLabels,
   allOptions: 'Todas',
   atRiskArr: 'ARR em risco',
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   collapseAll: 'Recolher tudo',
   columns: {
     account: 'Conta',
@@ -13,10 +14,10 @@ export const defaultRevenue4Labels: Revenue4Labels = {
     arr: 'ARR',
     health: 'Saúde',
     nrr: 'NRR',
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     renewal: 'Renovação',
   },
-  columnsMenu: 'Colunas',
+  columnsMenu: viewSettingsLabels.columns,
   densities: {
     compact: 'Compacta',
     'extra-tall': 'Extra alta',
@@ -26,12 +27,12 @@ export const defaultRevenue4Labels: Revenue4Labels = {
   },
   density: 'Altura das linhas',
   description: 'Retenção líquida e renovações de toda a carteira.',
-  display: 'Exibição',
+  display: viewSettingsLabels.display,
   empty: 'Nenhuma conta para exibir.',
   errorTitle: 'Não foi possível carregar as contas',
   expandAll: 'Expandir tudo',
   export: 'Exportar',
-  filters: 'Filtros',
+  filters: viewSettingsLabels.filters,
   filtersTrigger: (label, activeFilters) => `${label} (${activeFilters})`,
   groupToggle: (region, collapsed) =>
     `${collapsed ? 'Expandir' : 'Recolher'} ${region}`,

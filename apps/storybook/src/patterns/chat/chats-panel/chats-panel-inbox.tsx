@@ -105,7 +105,7 @@ export function ChatInbox({
               activeFilterCount={activeFilterCount}
               onClearFilters={clearFilters}
             >
-              <ViewSettingsSection label="Ordenar por">
+              <ViewSettingsSection label="Ordenação">
                 <MenuRadioGroup
                   onValueChange={(next: string) => {
                     if (isChatSort(next)) setSort(next)
@@ -120,7 +120,7 @@ export function ChatInbox({
                 </MenuRadioGroup>
               </ViewSettingsSection>
               <MenuSeparator />
-              <ViewSettingsSection label="Filtros">
+              <ViewSettingsSection label="Filtrado por">
                 <FilterRadioSubmenu
                   icon={ChatsIcon}
                   label="Canal"

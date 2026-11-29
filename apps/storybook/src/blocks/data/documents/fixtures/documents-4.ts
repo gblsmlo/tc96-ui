@@ -5,6 +5,7 @@ import type {
   Documents4SavedView,
   Documents4TypeColors,
 } from '@tc96/ui/blocks/data/documents/documents-4'
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 
 export const people: Documents4Person[] = [
   { id: 'beatriz', label: 'Beatriz Nogueira' },
@@ -139,12 +140,12 @@ export const documents4Labels: Documents4LabelsOverride = {
   actionsFor: (name) => `Ações de ${name}`,
   activeFilters: (count) =>
     count === 1 ? 'Filtrar, 1 ativo' : `Filtrar, ${count} ativos`,
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   clearSelection: 'Limpar seleção',
   columns: {
     actions: 'Ações',
     name: 'Nome',
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     size: 'Tamanho',
     type: 'Tipo',
     updated: 'Atualizado',
@@ -158,11 +159,11 @@ export const documents4Labels: Documents4LabelsOverride = {
   errorDescription: 'Verifique sua conexão e tente novamente.',
   errorTitle: 'Não foi possível carregar os documentos',
   filter: 'Filtrar',
-  filterBy: { owner: 'Responsável', type: 'Tipo' },
-  filterProperties: 'Propriedades',
+  filterBy: { owner: propertyLabels.owner, type: 'Tipo' },
+  filterProperties: viewSettingsLabels.filters,
   group: 'Agrupar',
-  groupBy: 'Agrupar por',
-  groupings: { none: 'Nenhum', owner: 'Responsável', type: 'Tipo' },
+  groupBy: viewSettingsLabels.groupBy,
+  groupings: { none: 'Nenhum', owner: propertyLabels.owner, type: 'Tipo' },
   groupToggle: (group, collapsed) =>
     collapsed ? `Expandir ${group}` : `Recolher ${group}`,
   layout: 'Visualização',
@@ -197,10 +198,10 @@ export const documents4Labels: Documents4LabelsOverride = {
   selectionActions: 'Ações dos documentos selecionados',
   selectRecord: (name) => `Selecionar ${name}`,
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: viewSettingsLabels.sortBy,
   sorts: {
     name: 'Nome',
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     type: 'Tipo',
     updated: 'Última atualização',
   },

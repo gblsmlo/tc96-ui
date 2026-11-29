@@ -31,13 +31,13 @@ import {
 <Canvas of={ApiReferenceStories.Anatomy} />
 
 ```tsx
-import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 
 <PropertyCollection
   ariaLabel="Task properties"
   items={[
-    { defaultVisible: true, icon: propertyDisplayIcons.status, id: 'status', label: 'Status', render: () => <SelectProperty {...status} /> },
-    { icon: propertyDisplayIcons.tags, id: 'tags', label: 'Tags', render: () => <TagsProperty {...tags} /> },
+    { defaultVisible: true, icon: propertyIcons.status, id: 'status', label: 'Status', render: () => <SelectProperty {...status} /> },
+    { icon: propertyIcons.tags, id: 'tags', label: 'Tags', render: () => <TagsProperty {...tags} /> },
   ]}
   labels={{ trigger: 'Ajustar propriedades' }}
 />

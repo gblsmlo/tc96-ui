@@ -18,6 +18,7 @@ import {
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { IconFrame } from '@tc96/ui/icon-frame'
+import { statusLabels, statusTextColor } from '@tc96/ui/lib/vocabulary'
 import {
   Menu,
   MenuItem,
@@ -188,8 +189,8 @@ const initialNotes: readonly ServiceNote[] = [
 ]
 
 const nextStepStatus = {
-  done: { color: 'var(--success-foreground)', label: 'Concluído' },
-  pending: { color: 'var(--warning-foreground)', label: 'Pendente' },
+  done: { color: statusTextColor('done'), label: statusLabels.done },
+  pending: { color: statusTextColor('in-review'), label: 'Pendente' },
 } as const
 
 const formatDate = (iso: string) => iso.split('-').reverse().join('/')

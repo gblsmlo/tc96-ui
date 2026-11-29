@@ -6,6 +6,11 @@ import type {
   Finance4Person,
   Finance4SavedView,
 } from '@tc96/ui/blocks/data/finance/finance-4'
+import {
+  propertyLabels,
+  statusLabels,
+  viewSettingsLabels,
+} from '@tc96/ui/lib/vocabulary'
 
 export const lawyers: Finance4Person[] = [
   { id: 'beatriz', label: 'Beatriz Nogueira' },
@@ -184,7 +189,7 @@ export const ptBRLabels: Finance4LabelsOverride = {
   amountDirections: { in: 'Entrada', out: 'Saída' },
   assignTo: 'Atribuir a',
   changeResponsible: 'Trocar responsável',
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   clearSelection: 'Limpar seleção',
   columns: {
     amount: 'Valor',
@@ -193,7 +198,7 @@ export const ptBRLabels: Finance4LabelsOverride = {
     description: 'Lançamento',
     due: 'Vencimento',
     kind: 'Tipo',
-    responsible: 'Responsável',
+    responsible: propertyLabels.owner,
     situation: 'Situação',
   },
   create: 'Novo lançamento',
@@ -208,10 +213,14 @@ export const ptBRLabels: Finance4LabelsOverride = {
     sucumbencia: 'Honorário de sucumbência',
   },
   filter: 'Filtrar',
-  filterBy: { kind: 'Tipo', lawyer: 'Responsável', situation: 'Situação' },
-  filterProperties: 'Propriedades',
+  filterBy: {
+    kind: 'Tipo',
+    lawyer: propertyLabels.owner,
+    situation: 'Situação',
+  },
+  filterProperties: viewSettingsLabels.filters,
   group: 'Agrupar',
-  groupBy: 'Agrupar por',
+  groupBy: viewSettingsLabels.groupBy,
   groupings: {
     case: 'Processo',
     client: 'Cliente',
@@ -258,14 +267,14 @@ export const ptBRLabels: Finance4LabelsOverride = {
   selectionActions: 'Ações dos lançamentos selecionados',
   settle: 'Marcar como quitado',
   situations: {
-    canceled: 'Cancelado',
+    canceled: statusLabels.canceled,
     open: 'Em aberto',
     overdue: 'Vencido',
     renegotiated: 'Renegociado',
     settled: 'Quitado',
   },
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: viewSettingsLabels.sortBy,
   sortColumn: (column, direction) => {
     const name = { amount: 'valor', client: 'cliente', due: 'vencimento' }[
       column

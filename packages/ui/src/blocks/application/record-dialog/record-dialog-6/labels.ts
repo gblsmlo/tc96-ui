@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { RecordDialog6Labels } from './types'
 
 export const defaultRecordDialog6Labels: RecordDialog6Labels = {
@@ -10,7 +11,7 @@ export const defaultRecordDialog6Labels: RecordDialog6Labels = {
     instance: { fallback: 'Escolher instância', label: 'Instância' },
     monitor: { fallback: '', label: 'Monitorar' },
     number: { fallback: 'Adicionar número', label: 'Número' },
-    owner: { fallback: 'Escolher responsável', label: 'Responsável' },
+    owner: { fallback: 'Escolher responsável', label: propertyLabels.owner },
     partyContact: { fallback: 'Escolher contato', label: 'Contato' },
     partyName: { fallback: 'Adicionar nome', label: 'Nome' },
     partyRole: { fallback: 'Escolher papel', label: 'Papel' },

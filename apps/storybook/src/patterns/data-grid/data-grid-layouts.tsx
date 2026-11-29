@@ -3,6 +3,7 @@ import {
   PaperPlaneRightIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   ActionBar,
   type CollectionDensity,
@@ -110,10 +111,10 @@ const projectColumns = (
     },
     {
       accessorKey: 'status',
-      header: 'Status',
+      header: propertyLabels.status,
       meta: {
         editable: true,
-        label: 'Status',
+        label: propertyLabels.status,
         options: projectStatusOptions,
         type: 'status',
         variant: 'select',
@@ -122,16 +123,16 @@ const projectColumns = (
     },
     {
       accessorKey: 'owner',
-      header: 'Responsável',
-      meta: { label: 'Responsável', type: 'person' },
+      header: propertyLabels.owner,
+      meta: { label: propertyLabels.owner, type: 'person' },
       size: 160,
     },
     {
       accessorKey: 'priority',
-      header: 'Prioridade',
+      header: propertyLabels.priority,
       meta: {
         badgeVariant: 'outline',
-        label: 'Prioridade',
+        label: propertyLabels.priority,
         options: projectPriorityOptions,
         type: 'select',
         variant: 'badge',
@@ -140,8 +141,8 @@ const projectColumns = (
     },
     {
       accessorKey: 'due',
-      header: 'Prazo',
-      meta: { label: 'Prazo', type: 'date', variant: 'date' },
+      header: propertyLabels.dueDate,
+      meta: { label: propertyLabels.dueDate, type: 'date', variant: 'date' },
       size: 130,
     },
     {
@@ -174,7 +175,7 @@ const GridToolbar = <TData extends object>({
         <DataGridSelectionSummary table={table} />
         <DataGridFilterMenu table={table} />
         <ViewSettings onClearFilters={() => table.resetColumnFilters()}>
-          <ViewSettingsSection label="Exibição">
+          <ViewSettingsSection label="Organizado por">
             <DataGridSortSubmenu table={table} />
             <DataGridDensitySubmenu table={table} />
             <DataGridColumnsSubmenu table={table} />

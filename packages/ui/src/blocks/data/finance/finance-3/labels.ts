@@ -1,4 +1,9 @@
 import {
+  propertyLabels,
+  statusLabels,
+  viewSettingsLabels,
+} from '@tc96/ui/lib/vocabulary'
+import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionSavedViewLabels,
 } from '../../shared/collection/labels'
@@ -8,7 +13,7 @@ const openRecord = (title: string) => `Abrir ${title}`
 
 export const defaultFinance3Labels: Finance3Labels = {
   ...defaultDataCollectionLoadLabels,
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   amountName: (amount, direction) => {
     if (direction === 'in') return `Entrada de ${amount}`
     if (direction === 'out') return `Saída de ${amount}`
@@ -26,7 +31,7 @@ export const defaultFinance3Labels: Finance3Labels = {
     toolbar: 'Controles de dinheiro de clientes',
   },
   create: 'Novo lançamento',
-  display: 'Exibição',
+  display: viewSettingsLabels.display,
   entries: {
     allAccounts: 'Todas as contas',
     allFeeTypes: 'Todos os tipos de honorário',
@@ -42,11 +47,11 @@ export const defaultFinance3Labels: Finance3Labels = {
       feeType: 'Tipo de honorário',
       kind: 'Tipo',
       payer: 'Pagador',
-      responsible: 'Responsável',
+      responsible: propertyLabels.owner,
       situation: 'Situação',
       target: 'Caso ou processo',
     },
-    columnsMenu: 'Colunas',
+    columnsMenu: viewSettingsLabels.columns,
     defaultSort: 'Ordem padrão',
     empty: 'Nenhum lançamento ainda.',
     errorTitle: 'Não foi possível listar os lançamentos',
@@ -77,14 +82,14 @@ export const defaultFinance3Labels: Finance3Labels = {
     settle: 'Quitar',
     settleIn: 'Quitar na conta',
     situations: {
-      canceled: 'Cancelado',
+      canceled: statusLabels.canceled,
       open: 'Em aberto',
       overdue: 'Vencido',
       renegotiated: 'Renegociado',
       settled: 'Quitado',
     },
     sort: 'Ordenar',
-    sortBy: 'Ordenar por',
+    sortBy: viewSettingsLabels.sortBy,
     sortOption: (column, direction) =>
       `${column}: ${direction === 'asc' ? 'crescente' : 'decrescente'}`,
     title: 'Lançamentos',
@@ -99,7 +104,7 @@ export const defaultFinance3Labels: Finance3Labels = {
     unassigned: 'Sem responsável',
   },
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
+  filters: viewSettingsLabels.filters,
   noValue: '—',
   pageRange: (first, last, total) =>
     total === 0 ? '0 de 0' : `${first}–${last} de ${total}`,
@@ -114,7 +119,7 @@ export const defaultFinance3Labels: Finance3Labels = {
     chargeStatuses: {
       active: 'Ativa',
       amount_mismatch: 'Valor divergente',
-      canceled: 'Cancelada',
+      canceled: statusLabels.canceled,
       paid: 'Paga',
       paid_after_cancel: 'Paga após cancelamento',
     },
@@ -147,7 +152,7 @@ export const defaultFinance3Labels: Finance3Labels = {
     truncated: 'Mostrando as 500 parcelas mais atrasadas.',
   },
   savedViews: defaultDataCollectionSavedViewLabels,
-  savePreference: 'Salvar preferência',
+  savePreference: viewSettingsLabels.savePreference,
   selectedCount: (count) =>
     `${count} ${count === 1 ? 'selecionado' : 'selecionados'}`,
   statement: {

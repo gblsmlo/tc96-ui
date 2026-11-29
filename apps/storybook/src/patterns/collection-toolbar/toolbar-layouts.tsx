@@ -131,11 +131,11 @@ export function SearchFieldToolbar() {
               setType('')
             }}
           >
-            <ViewSettingsSection label="Exibição">
+            <ViewSettingsSection label="Organizado por">
               <FilterRadioSubmenu
                 clearLabel="Nome (A–Z)"
                 icon={ArrowsDownUpIcon}
-                label="Ordenar por"
+                label="Ordenação"
                 onValueChange={(value) => setSort(value || 'name_asc')}
                 options={[
                   ['name_desc', 'Nome (Z–A)'],
@@ -145,7 +145,7 @@ export function SearchFieldToolbar() {
               />
             </ViewSettingsSection>
             <MenuSeparator />
-            <ViewSettingsSection label="Filtros">
+            <ViewSettingsSection label="Filtrado por">
               <FilterRadioSubmenu
                 icon={ShapesIcon}
                 label="Tipo"

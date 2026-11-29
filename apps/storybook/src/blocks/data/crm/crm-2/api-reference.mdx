@@ -9,7 +9,7 @@ The leads of a sales team in one block: a Quadro with one column per pipeline st
 
 The block is controlled and renders what it gets. Mode, grouping, search, sort, every filter, the selection and the page are a value and a callback; without the value the block keeps it locally. It does **not** filter, sort or page `leads`: the consumer sends each change to its server and passes the result back, with `filtered` saying whether a filter or the search is active. Stages, owners and tags are workspace catalogs; Origem, Arquivados, the order and the status are fixed unions. A lead's text that depends on a rule arrives ready: `contact` is the name to show, `nextActionOverdue` marks the deadline, `editable` says whether the member may change the lead.
 
-`leads` is one list for both modes. In the Quadro it is the open, unarchived leads the board loaded; the block projects them into columns by the active grouping (Etapa, Responsável or Origem), the only ordering it does. Grouped by Etapa there is one column per active stage, in catalog order, even when empty; an inactive stage gets a column only while a lead sits in it. The column title shows the sum of `stageValues` for its stage, or the sum of the loaded cards for the other groupings. The Tabela renders the page as given. Arquivados and Ordenar exist only in the Tabela, Agrupar por only in the Quadro, and the pagination footer only in the Tabela.
+`leads` is one list for both modes. In the Quadro it is the open, unarchived leads the board loaded; the block projects them into columns by the active grouping (Etapa, Responsável or Origem), the only ordering it does. Grouped by Etapa there is one column per active stage, in catalog order, even when empty; an inactive stage gets a column only while a lead sits in it. The column title shows the sum of `stageValues` for its stage, or the sum of the loaded cards for the other groupings. The Tabela renders the page as given. Arquivados and Ordenar exist only in the Tabela, Agrupamento only in the Quadro, and the pagination footer only in the Tabela.
 
 Grouped by Etapa, each active column has Novo lead em (`onCreateInStage`) and a card drop calls `onStageChange(leadId, stageId)` and returns `false`: the card goes back and moves when `leads` changes. A drop is refused, with no call, when the lead is not `editable`, not `open` or `archived`, and on an inactive stage. The Etapa cell follows the same rule and offers only the active stages plus the lead's current one; Origem and Responsável need only `editable`. In the action bar, Mover para etapa reports only the selected leads that can move and is disabled when none can, Responsável reports the editable ones and Arquivar the editable leads not yet archived; a selection with no editable lead shows no action.
 
@@ -66,7 +66,7 @@ import { Crm2 } from '@tc96/ui/blocks/data/crm/crm-2'
 | `stageValues` | `Partial<Record<string, number>>` | - | The value in cents of each stage, by stage id, shown in the column title when grouped by Etapa. |
 | `boardHasMore` | `boolean` | `false` | Shows the notice that some stages hold only their first leads. |
 | `search`, `onSearchChange` | `string`, `(search) => void` | - | The search field, rendered with `onSearchChange`; called on submit and when emptied. |
-| `sort`, `onSortChange` | `Crm2Sort`, `(sort) => void` | `'created'` | Ordenar por in the Tabela, rendered with `onSortChange`. |
+| `sort`, `onSortChange` | `Crm2Sort`, `(sort) => void` | `'created'` | Ordenação in the Tabela, rendered with `onSortChange`. |
 | `stageFilter`, `onStageFilterChange` | `string \| null`, `(stageId) => void` | `null` | The Etapa filter, rendered when `stages` has items or is loading. |
 | `ownerFilter`, `onOwnerFilterChange` | `string \| null`, `(ownerId) => void` | `null` | The Responsável filter, rendered when `owners` has items or is loading. |
 | `originFilter`, `onOriginFilterChange` | `Crm2Origin \| null`, `(origin) => void` | `null` | The Origem filter, rendered with its callback. |
@@ -116,7 +116,7 @@ import { Crm2 } from '@tc96/ui/blocks/data/crm/crm-2'
 | Field | Type | Description |
 | --- | --- | --- |
 | `id`, `label` | `string` | The identity and the name, ready (`Proposta › Revisão` for a sub-stage). |
-| `tone` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | The tone of the stage icon in the Etapa cell; defaults to `neutral`. |
+| `category` | `StatusCategory` | The status category of the stage, from `@tc96/ui/lib/vocabulary`; it gives the icon and the tone of the Etapa cell. Defaults to `todo`. |
 | `inactive` | `boolean` | An archived stage, or one whose sub-stages hold its leads: it names the leads in it but gets no board column and is never offered. |
 
 ## Exports
@@ -128,4 +128,4 @@ import { Crm2 } from '@tc96/ui/blocks/data/crm/crm-2'
 | `crm2Groupings` | `const` | `['stage', 'owner', 'origin']`. |
 | `crm2Sorts` | `const` | `['created', 'updated', 'next-action', 'value']`. |
 | `crm2Origins` | `const` | The seven origins, in menu order. |
-| `Crm2Props`, `Crm2Lead`, `Crm2Stage`, `Crm2StageTone`, `Crm2Option`, `Crm2Person`, `Crm2SavedView`, `Crm2Mode`, `Crm2View`, `Crm2GroupBy`, `Crm2Sort`, `Crm2Origin`, `Crm2Archived`, `Crm2Status`, `Crm2ColumnId`, `Crm2Labels`, `Crm2LabelsOverride` | `type` | The props, the data and the labels. |
+| `Crm2Props`, `Crm2Lead`, `Crm2Stage`, `Crm2Option`, `Crm2Person`, `Crm2SavedView`, `Crm2Mode`, `Crm2View`, `Crm2GroupBy`, `Crm2Sort`, `Crm2Origin`, `Crm2Archived`, `Crm2Status`, `Crm2ColumnId`, `Crm2Labels`, `Crm2LabelsOverride` | `type` | The props, the data and the labels. |

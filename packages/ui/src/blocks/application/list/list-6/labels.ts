@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import { defaultListLoadLabels } from '../shared/labels'
 import type { List6Labels } from './types'
 
@@ -8,7 +9,7 @@ export const defaultList6Labels: List6Labels = {
   columnChange: 'Variação',
   columnName: 'Ativo',
   columnPrice: 'Preço',
-  columnStatus: 'Status',
+  columnStatus: propertyLabels.status,
   emptyDescription: 'Nenhum ativo para mostrar agora.',
   emptyTitle: 'Sem ativos',
   noResultDescription: 'Tente buscar por outro nome.',

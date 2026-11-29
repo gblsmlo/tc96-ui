@@ -1,16 +1,14 @@
 import {
-  CellSignalHighIcon,
-  CellSignalMediumIcon,
   DotsThreeIcon,
   FireIcon,
   TimerIcon,
-  WarningOctagonIcon,
   XCircleIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Badge } from '@tc96/ui/badge'
 import { Button } from '@tc96/ui/button'
 import { Group, GroupSeparator } from '@tc96/ui/group'
+import { enVocabularyLabels, priorityAppearance } from '@tc96/ui/lib/vocabulary'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import {
   SettingsSection,
@@ -37,21 +35,30 @@ const rules: Rule[] = [
     field: 'Priority',
     id: 'urgent',
     operator: 'is',
-    value: { icon: WarningOctagonIcon, label: 'Urgent' },
+    value: {
+      icon: priorityAppearance.urgent.icon,
+      label: enVocabularyLabels.priority.urgent,
+    },
   },
   {
     action: { icon: TimerIcon, text: 'Add SLA of 1 week from escalation' },
     field: 'Priority',
     id: 'high',
     operator: 'is',
-    value: { icon: CellSignalHighIcon, label: 'High' },
+    value: {
+      icon: priorityAppearance.high.icon,
+      label: enVocabularyLabels.priority.high,
+    },
   },
   {
     action: { icon: XCircleIcon, text: 'Remove SLA' },
     field: 'Priority',
     id: 'medium',
     operator: 'is',
-    value: { icon: CellSignalMediumIcon, label: 'Medium' },
+    value: {
+      icon: priorityAppearance.medium.icon,
+      label: enVocabularyLabels.priority.medium,
+    },
   },
 ]
 

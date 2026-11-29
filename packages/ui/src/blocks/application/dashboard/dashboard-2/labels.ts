@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { Dashboard2Labels } from './types'
 
 export const defaultDashboard2Labels: Dashboard2Labels = {
@@ -6,7 +7,7 @@ export const defaultDashboard2Labels: Dashboard2Labels = {
   columnCustomer: 'Cliente',
   columnOrder: 'Pedido',
   columnPlacedAt: 'Data',
-  columnStatus: 'Status',
+  columnStatus: propertyLabels.status,
   columnTotal: 'Total',
   description: 'Receita por canal contra o plano do período.',
   emptyDescription: 'As vendas aparecem aqui assim que forem registradas.',

@@ -1,14 +1,12 @@
-import {
-  CheckCircleIcon,
-  CircleDashedIcon,
-  CircleIcon,
-  DotsThreeIcon,
-  RadioButtonIcon,
-  XCircleIcon,
-} from '@phosphor-icons/react'
+import { DotsThreeIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
 import { IconFrame } from '@tc96/ui/icon-frame'
+import {
+  enVocabularyLabels,
+  type StatusCategory,
+  statusAppearance,
+} from '@tc96/ui/lib/vocabulary'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import {
   SettingsCollapsed,
@@ -18,65 +16,27 @@ import {
   SettingsSectionHeader,
   SettingsSectionTitle,
 } from '@tc96/ui/patterns'
+import { PropertyMetaIcon } from '@tc96/ui/property-meta'
 import { expect, within } from 'storybook/test'
 
-const groups = [
-  {
-    statuses: [
-      {
-        icon: CircleDashedIcon,
-        label: 'Backlog',
-        projects: '1 project',
-        tone: 'bg-amber-500/10 text-amber-700 dark:text-amber-500',
-      },
-    ],
-    title: 'Backlog',
-  },
-  {
-    statuses: [
-      {
-        icon: CircleIcon,
-        label: 'Planned',
-        projects: '3 projects',
-        tone: 'text-muted-foreground',
-      },
-    ],
-    title: 'Planned',
-  },
-  {
-    statuses: [
-      {
-        icon: RadioButtonIcon,
-        label: 'In Progress',
-        projects: '6 projects',
-        tone: 'bg-yellow-500/10 text-yellow-700 dark:text-yellow-500',
-      },
-    ],
-    title: 'In Progress',
-  },
-  {
-    statuses: [
-      {
-        icon: CheckCircleIcon,
-        label: 'Completed',
-        projects: undefined,
-        tone: 'bg-violet-500/10 text-violet-500',
-      },
-    ],
-    title: 'Completed',
-  },
-  {
-    statuses: [
-      {
-        icon: XCircleIcon,
-        label: 'Canceled',
-        projects: undefined,
-        tone: 'bg-destructive/8 text-destructive-foreground dark:bg-destructive/16',
-      },
-    ],
-    title: 'Canceled',
-  },
-]
+const projectCounts: Partial<Record<StatusCategory, string>> = {
+  backlog: '1 project',
+  'in-progress': '6 projects',
+  todo: '3 projects',
+}
+
+const groups = (
+  ['backlog', 'todo', 'in-progress', 'done', 'canceled'] as const
+).map((value) => ({
+  statuses: [
+    {
+      label: enVocabularyLabels.status[value],
+      meta: statusAppearance[value],
+      projects: projectCounts[value],
+    },
+  ],
+  title: enVocabularyLabels.status[value],
+}))
 
 function StatusesDemo() {
   return (
@@ -97,7 +57,7 @@ function StatusesDemo() {
         <div>
           {groups.map(({ statuses, title }) => (
             <SettingsCollapsed key={title} title={title}>
-              {statuses.map(({ icon: Icon, label, projects, tone }) => (
+              {statuses.map(({ label, meta, projects }) => (
                 <SettingsRow
                   description={projects}
                   endSlot={
@@ -116,8 +76,8 @@ function StatusesDemo() {
                   }
                   key={label}
                   startSlot={
-                    <IconFrame className={tone} shape="rounded">
-                      <Icon aria-hidden="true" className="size-4" />
+                    <IconFrame shape="rounded">
+                      <PropertyMetaIcon className="size-4" meta={meta} />
                     </IconFrame>
                   }
                   title={label}

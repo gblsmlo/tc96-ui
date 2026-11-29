@@ -1,14 +1,4 @@
-import {
-  CheckCircleIcon,
-  CircleDashedIcon,
-  CircleIcon,
-  MinusCircleIcon,
-  PaperPlaneTiltIcon,
-  PencilSimpleIcon,
-  ProhibitIcon,
-  XCircleIcon,
-} from '@phosphor-icons/react'
-import type { DataOptionAppearance } from '../../shared/properties/types'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { Legal6Sort, Legal6Status, Legal6Tone, Legal6View } from './types'
 
 export const legal6Views: readonly Legal6View[] = [
@@ -41,16 +31,16 @@ export const legal6Statuses: readonly Legal6Status[] = [
   'cancelled',
 ]
 
-export const legal6StatusAppearance = {
-  cancelled: { icon: ProhibitIcon, tone: 'neutral' },
-  done: { icon: CheckCircleIcon, tone: 'success' },
-  drafting: { icon: PencilSimpleIcon, tone: 'info' },
-  filed: { icon: PaperPlaneTiltIcon, tone: 'success' },
-  missed: { icon: XCircleIcon, tone: 'danger' },
-  no_action: { icon: MinusCircleIcon, tone: 'neutral' },
-  open: { icon: CircleIcon, tone: 'info' },
-  proposed: { icon: CircleDashedIcon, tone: 'warning' },
-} as const satisfies Record<Legal6Status, DataOptionAppearance>
+export const legal6StatusAppearance = defineStatusAppearance<Legal6Status>({
+  cancelled: 'canceled',
+  done: 'done',
+  drafting: 'in-progress',
+  filed: 'done',
+  missed: 'blocked',
+  no_action: 'canceled',
+  open: 'todo',
+  proposed: 'backlog',
+})
 
 export function nextLegal6ViewWithItems(
   views: readonly Legal6View[],

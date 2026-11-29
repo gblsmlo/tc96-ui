@@ -1,11 +1,8 @@
-'use client'
+import { statusAppearance } from '@tc96/ui/lib/vocabulary'
 
-import {
-  CheckCircleIcon,
-  CircleDashedIcon,
-  MinusCircleIcon,
-  WarningCircleIcon,
-} from '@phosphor-icons/react'
+;('use client')
+
+import { MinusCircleIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { Spinner } from '@tc96/ui/spinner'
 import { Text } from '@tc96/ui/text'
 import { cn } from '@tc96/utils'
@@ -20,9 +17,9 @@ import {
 import { useRecordStatusAnnounce } from '../../store/status-list-context'
 
 const STATUS_ICON = {
-  done: CheckCircleIcon,
+  done: statusAppearance.done.icon,
   failed: WarningCircleIcon,
-  pending: CircleDashedIcon,
+  pending: statusAppearance.backlog.icon,
   skipped: MinusCircleIcon,
 } as const
 

@@ -54,7 +54,7 @@ export const legal9ControlArgTypes: Partial<ArgTypes<Legal9Controls>> = {
   groupBy: {
     control: 'inline-radio',
     description:
-      'The starting grouping; Agrupar por in Exibição changes it too and calls `onGroupByChange`.',
+      'The starting grouping; Agrupamento in Exibição changes it too and calls `onGroupByChange`.',
     options: ['none', 'status', 'billingModel', 'owner'],
   },
   mode: {
