@@ -69,6 +69,8 @@ export type RecordPreview1Field =
   | 'due'
   | 'id'
   | 'priority'
+  | 'reminders'
+  | 'repeat'
   | 'schedule'
   | 'status'
   | 'tags'
@@ -88,6 +90,7 @@ export interface RecordPreview1Labels {
   groups: Record<RecordPreview1Group, string>
   noAssignee: string
   noCreator: string
+  reminderCount: (count: number) => string
   schedule: Partial<SchedulePropertyLabels>
   select: Partial<SelectPropertyLabels>
   status: RecordPreviewStatusLabels

@@ -117,6 +117,7 @@ export interface RecordPreviewRegisterAuthor {
 
 export interface RecordPreviewRegisterProps {
   author?: RecordPreviewRegisterAuthor
+  collapsible?: boolean
   copyLabel: string
   createdAt?: RecordPreviewRegisterField
   defaultOpen?: boolean

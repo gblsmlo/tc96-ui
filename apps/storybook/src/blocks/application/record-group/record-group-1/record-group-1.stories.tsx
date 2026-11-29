@@ -1,60 +1,51 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordGroup1 as RecordGroup1Block } from '@tc96/ui/blocks/application/record-group/record-group-1'
+import {
+  RecordGroup1 as RecordGroup1Block,
+  type RecordGroup1Value,
+  type RecordGroup1Variant,
+} from '@tc96/ui/blocks/application/record-group/record-group-1'
 import { useState } from 'react'
 import { expect, within } from 'storybook/test'
-import { taskItems, taskLabels } from '../fixtures/checklist.ts'
+import { agendaLabels, taskSchedule } from '../fixtures/agenda.ts'
 
-function TaskGroup() {
-  const [items, setItems] = useState(taskItems)
-  const [newItemTitle, setNewItemTitle] = useState('')
+function AgendaGroup({
+  collapsible,
+  leading,
+  variant,
+}: Readonly<{
+  collapsible: boolean
+  leading: boolean
+  variant: RecordGroup1Variant
+}>) {
+  const [value, setValue] = useState<RecordGroup1Value>(taskSchedule)
 
   return (
     <RecordGroup1Block
-      items={items}
-      labels={taskLabels}
+      collapsible={collapsible}
+      labels={agendaLabels}
+      leading={leading}
       locale="pt-BR"
-      newItemTitle={newItemTitle}
-      onCreate={(title, completed) => {
-        setItems((current) => [
-          ...current,
-          { completed, id: `item-${current.length + 1}`, title },
-        ])
-        setNewItemTitle('')
-      }}
-      onItemCompletionChange={(id, completed) =>
-        setItems((current) =>
-          current.map((item) =>
-            item.id === id ? { ...item, completed } : item,
-          ),
-        )
+      onValueChange={(changes) =>
+        setValue((current) => ({ ...current, ...changes }))
       }
-      onItemDelete={(id) =>
-        setItems((current) => current.filter((item) => item.id !== id))
-      }
-      onItemMove={(id, targetIndex) =>
-        setItems((current) => {
-          const moving = current.find((item) => item.id === id)
-          if (!moving) return current
-          const rest = current.filter((item) => item.id !== id)
-          return [
-            ...rest.slice(0, targetIndex),
-            moving,
-            ...rest.slice(targetIndex),
-          ]
-        })
-      }
-      onItemRename={(id, title) =>
-        setItems((current) =>
-          current.map((item) => (item.id === id ? { ...item, title } : item)),
-        )
-      }
-      onNewItemTitleChange={setNewItemTitle}
+      today={new Date(2026, 10, 20)}
+      value={value}
+      variant={variant}
     />
   )
 }
 
 const meta = {
-  component: TaskGroup,
+  args: { collapsible: false, leading: false, variant: 'plain' },
+  argTypes: {
+    collapsible: { control: 'boolean' },
+    leading: { control: 'boolean' },
+    variant: {
+      control: 'inline-radio',
+      options: ['plain', 'card', 'inset'],
+    },
+  },
+  component: AgendaGroup,
   decorators: [
     (Story) => (
       <div className="w-105 max-w-full">
@@ -65,7 +56,7 @@ const meta = {
   parameters: { layout: 'centered' },
   tags: ['!autodocs'],
   title: 'Blocks/Application/Record Group/RecordGroup1',
-} satisfies Meta<typeof TaskGroup>
+} satisfies Meta<typeof AgendaGroup>
 
 export default meta
 
@@ -76,20 +67,30 @@ export const RecordGroup1: Story = {
     docs: {
       description: {
         story:
-          'A task checklist inside an inset group: the items, the draft title of a new item and the six checklist callbacks (create, complete, delete, move, rename and draft change) come in as props, and every change leaves through them. The checklist is editable and renders in plain, so its rows take the row height of the group.',
+          'The schedule of a record in a group that never collapses: Início (day and time range), Vencimento, Repetição and Lembretes, each with its icon as the row leading. The schedule and the due date come in as `value` and every change leaves through `onValueChange` as a partial; Repetição and Lembretes edit `value.schedule.frequency` (a select) and `value.schedule.reminders` (a multiple choice that shows its count), and stay disabled until the schedule has a start. The group is `plain`, non-collapsible and without leading icons by default; the `variant`, `collapsible` and `leading` controls change each.',
       },
     },
   },
   play: async ({ canvasElement }) => {
-    const tasks = within(
-      within(canvasElement).getByRole('region', { name: 'Tarefas' }),
+    const agenda = within(
+      within(canvasElement).getByRole('region', { name: 'Agenda' }),
     )
 
     await expect(
-      tasks.getByRole('checkbox', { name: 'Baixar extratos de 2024' }),
-    ).toBeChecked()
+      within(canvasElement).queryByRole('button', { name: 'Agenda' }),
+    ).toBeNull()
+    for (const name of ['Início', 'Vencimento', 'Repetição', 'Lembretes']) {
+      await expect(agenda.getByText(name)).toBeVisible()
+    }
+    await expect(agenda.getByText('Não repete')).toBeVisible()
+    await expect(agenda.getByText('2 lembretes')).toBeVisible()
     await expect(
-      tasks.getByRole('checkbox', { name: 'Redigir contestação' }),
-    ).not.toBeChecked()
+      canvasElement.querySelector('[data-slot="record-group"]'),
+    ).toHaveAttribute('data-variant', 'plain')
+    await expect(
+      canvasElement.querySelectorAll(
+        '[data-slot="record-group-row-label"] svg',
+      ),
+    ).toHaveLength(0)
   },
 }

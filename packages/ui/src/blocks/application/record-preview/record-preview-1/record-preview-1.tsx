@@ -1,5 +1,6 @@
 'use client'
 
+import { defaultPropertyLabels } from '@tc96/ui/patterns/properties/core'
 import { DateProperty } from '@tc96/ui/patterns/properties/display/date/date-property'
 import { PersonProperty } from '@tc96/ui/patterns/properties/display/person/person-property'
 import { ScheduleProperty } from '@tc96/ui/patterns/properties/display/schedule/schedule-property'
@@ -11,6 +12,11 @@ import { RecordPreviewBody } from '@tc96/ui/patterns/records/preview/composition
 import { RecordPreviewFrame } from '@tc96/ui/patterns/records/preview/composition/record-preview-frame/record-preview-frame'
 import { RecordPreviewRegister } from '@tc96/ui/patterns/records/preview/composition/record-preview-register/record-preview-register'
 import { useMemo } from 'react'
+import {
+  noRepeat,
+  recurrenceOptions,
+  reminderOptions,
+} from '../shared/schedule-options'
 import { withoutValueIcon } from '../shared/without-value-icon'
 import { defaultRecordPreview1Catalog } from './catalog'
 import { resolveRecordPreview1Labels } from './labels'
@@ -38,6 +44,18 @@ export function RecordPreview1({
     () => resolveRecordPreview1Labels(labelsProp),
     [labelsProp],
   )
+  const scheduleLabels = useMemo(
+    () => ({ ...defaultPropertyLabels.schedule, ...labels.schedule }),
+    [labels.schedule],
+  )
+  const recurrences = useMemo(
+    () => recurrenceOptions(scheduleLabels),
+    [scheduleLabels],
+  )
+  const reminders = useMemo(
+    () => reminderOptions(scheduleLabels),
+    [scheduleLabels],
+  )
 
   return (
     <RecordPreviewFrame
@@ -57,7 +75,7 @@ export function RecordPreview1({
     >
       {record ? (
         <RecordPreviewBody>
-          <RecordGroup title={labels.groups.properties}>
+          <RecordGroup collapsible={false} title={labels.groups.properties}>
             <RecordGroupRow label={labels.fields.status}>
               <SelectProperty
                 ariaLabel={labels.fields.status}
@@ -117,7 +135,7 @@ export function RecordPreview1({
               </RecordGroupRow>
             ) : null}
           </RecordGroup>
-          <RecordGroup title={labels.groups.schedule}>
+          <RecordGroup collapsible={false} title={labels.groups.schedule}>
             <RecordGroupRow label={labels.fields.schedule}>
               <ScheduleProperty
                 ariaLabel={labels.fields.schedule}
@@ -125,6 +143,8 @@ export function RecordPreview1({
                 labels={labels.schedule}
                 locale={locale}
                 onValueChange={(schedule) => onRecordChange({ schedule })}
+                recurrenceEnabled={false}
+                remindersEnabled={false}
                 today={today}
                 value={record.schedule}
               />
@@ -141,6 +161,40 @@ export function RecordPreview1({
                 value={record.due}
               />
             </RecordGroupRow>
+            <RecordGroupRow label={labels.fields.repeat}>
+              <SelectProperty
+                ariaLabel={labels.fields.repeat}
+                disabled={!record.schedule.from}
+                labels={labels.select}
+                onValueChange={(next) =>
+                  onRecordChange({
+                    schedule: {
+                      ...record.schedule,
+                      frequency: next === noRepeat ? null : next,
+                    },
+                  })
+                }
+                options={recurrences}
+                value={record.schedule.frequency ?? noRepeat}
+                variant="plain"
+              />
+            </RecordGroupRow>
+            <RecordGroupRow label={labels.fields.reminders}>
+              <TagsProperty
+                ariaLabel={labels.fields.reminders}
+                disabled={!record.schedule.from}
+                display="count"
+                labels={{ ...labels.tagPicker, count: labels.reminderCount }}
+                onValueChange={(selected) =>
+                  onRecordChange({
+                    schedule: { ...record.schedule, reminders: selected },
+                  })
+                }
+                options={reminders}
+                value={record.schedule.reminders}
+                variant="plain"
+              />
+            </RecordGroupRow>
           </RecordGroup>
           <RecordPreviewRegister
             author={{
@@ -149,6 +203,7 @@ export function RecordPreview1({
               placeholder: labels.noCreator,
               value: record.createdBy,
             }}
+            collapsible={false}
             copyLabel={labels.copyId}
             createdAt={{
               label: labels.fields.createdAt,

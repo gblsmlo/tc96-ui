@@ -1,25 +1,49 @@
-import type { ChecklistItem } from '@tc96/ui/patterns/checklist/core'
+import type {
+  DatePropertyLabels,
+  SchedulePropertyLabels,
+  ScheduleValue,
+  SelectPropertyLabels,
+  TagsPropertyLabels,
+} from '@tc96/ui/patterns/properties/core'
+import type { RecordGroupVariant } from '@tc96/ui/patterns/records/group/core'
 
-export type RecordGroup1Item = ChecklistItem
+export interface RecordGroup1Value {
+  due: string | null
+  overdue?: boolean
+  schedule: ScheduleValue
+}
+
+export type RecordGroup1Changes = Partial<
+  Pick<RecordGroup1Value, 'due' | 'schedule'>
+>
+
+export type RecordGroup1Field = 'due' | 'reminders' | 'repeat' | 'start'
 
 export interface RecordGroup1Labels {
-  addLabel: string
-  checklist: string
+  date: Partial<DatePropertyLabels>
+  fields: Record<RecordGroup1Field, string>
+  reminderCount: (count: number) => string
+  schedule: Partial<SchedulePropertyLabels>
+  select: Partial<SelectPropertyLabels>
+  tagPicker: Partial<TagsPropertyLabels>
   title: string
 }
 
-export type RecordGroup1LabelsOverride = Partial<RecordGroup1Labels>
+export type RecordGroup1LabelsOverride = Partial<
+  Omit<RecordGroup1Labels, 'fields'>
+> & { fields?: Partial<RecordGroup1Labels['fields']> }
+
+export type RecordGroup1Variant = RecordGroupVariant
 
 export interface RecordGroup1Props {
   className?: string
-  items: readonly RecordGroup1Item[]
+  collapsible?: boolean
   labels?: RecordGroup1LabelsOverride
+  leading?: boolean
   locale?: string
-  newItemTitle: string
-  onCreate: (title: string, completed: boolean) => void
-  onItemCompletionChange: (id: string, completed: boolean) => void
-  onItemDelete: (id: string) => void
-  onItemMove: (id: string, targetIndex: number) => void
-  onItemRename: (id: string, title: string) => void
-  onNewItemTitleChange: (title: string) => void
+  onValueChange: (changes: RecordGroup1Changes) => void
+  timeZone?: string
+  today?: Date
+  value: RecordGroup1Value
+  variant?: RecordGroup1Variant
 }

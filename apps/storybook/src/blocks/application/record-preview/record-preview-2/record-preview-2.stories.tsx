@@ -5,7 +5,7 @@ import {
 } from '@tc96/ui/blocks/application/record-preview/record-preview-2'
 import { Button } from '@tc96/ui/button'
 import { useState } from 'react'
-import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
+import { expect, screen, waitFor, within } from 'storybook/test'
 import {
   TASK_TIME_ZONE,
   taskCatalogLabels,
@@ -61,7 +61,7 @@ export const RecordPreview2: Story = {
     docs: {
       description: {
         story:
-          'The quick view of a task in a right-side sheet, with `record.description` under the title: Propriedades (Status, Prioridade, Tipo, Tags and Responsável) and Agenda (Data and Prazo) are edited in place with every property in its `plain` variant (no badge surface), and Registro stays read-only (the ID with a copy action, the dates and the author). Each section collapses, and the label sits on the first line of a value that wraps, as the four tags do. Status, Prioridade, Tipo and Tags take their options from the catalog the block exports (`createRecordPreview2Catalog`); the date rows hide the icon of their value.',
+          'The quick view of a task in a right-side sheet, with `record.description` under the title: Propriedades (Status, Prioridade, Tipo, Tags and Responsável) and Agenda (Data and Prazo) are edited in place with every property in its `plain` variant (no badge surface), and Registro stays read-only (the ID with a copy action, the dates and the author). No section collapses, and the label sits on the first line of a value that wraps, as the four tags do. Status, Prioridade, Tipo and Tags take their options from the catalog the block exports (`createRecordPreview2Catalog`); the date rows hide the icon of their value.',
       },
     },
   },
@@ -91,10 +91,8 @@ export const RecordPreview2: Story = {
     await expect(dialog.getByText('27/09/2026, 06:00')).toBeVisible()
     await expect(dialog.getByText('13/10/2026, 23:34')).toBeVisible()
 
-    const registro = dialog.getByRole('button', { name: 'Registro' })
-    await userEvent.click(registro)
-    await expect(registro).toHaveAttribute('aria-expanded', 'false')
-    await userEvent.click(registro)
-    await expect(registro).toHaveAttribute('aria-expanded', 'true')
+    for (const name of ['Propriedades', 'Agenda', 'Registro']) {
+      await expect(dialog.queryByRole('button', { name })).toBeNull()
+    }
   },
 }

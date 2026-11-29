@@ -1,6 +1,7 @@
 'use client'
 
 import { IconFrame } from '@tc96/ui/icon-frame'
+import { DateProperty } from '@tc96/ui/patterns/properties/display/date/date-property'
 import { PersonProperty } from '@tc96/ui/patterns/properties/display/person/person-property'
 import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
 import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
@@ -9,9 +10,10 @@ import { RecordGroupRow } from '@tc96/ui/patterns/records/group/composition/reco
 import { RecordPreviewBody } from '@tc96/ui/patterns/records/preview/composition/record-preview-body/record-preview-body'
 import { RecordPreviewCover } from '@tc96/ui/patterns/records/preview/composition/record-preview-cover/record-preview-cover'
 import { RecordPreviewFrame } from '@tc96/ui/patterns/records/preview/composition/record-preview-frame/record-preview-frame'
-import { RecordPreviewRegister } from '@tc96/ui/patterns/records/preview/composition/record-preview-register/record-preview-register'
 import { useMemo } from 'react'
 import { ReadOnlyTextRow } from '../shared/read-only-text-row'
+import { useRecordPreviewTimestamp } from '../shared/use-record-preview-timestamp'
+import { withoutValueIcon } from '../shared/without-value-icon'
 import {
   createRecordPreview5PinnedOptions,
   createRecordPreview5TypeOptions,
@@ -55,6 +57,8 @@ export function RecordPreview5({
     ...(onOpenRecord ? [{ id: 'open-record', label: labels.openRecord }] : []),
     ...(showDownload ? [{ id: 'download', label: labels.download }] : []),
   ]
+
+  const formatTimestamp = useRecordPreviewTimestamp(locale, timeZone)
 
   return (
     <RecordPreviewFrame
@@ -161,22 +165,39 @@ export function RecordPreview5({
             />
           </RecordGroupRow>
         </RecordGroup>
-        <RecordPreviewRegister
-          copyLabel={labels.copyId}
-          createdAt={{
-            label: labels.fields.createdAt,
-            value: record.createdAt,
-          }}
-          defaultOpen={false}
-          id={{ label: labels.fields.id, value: record.id }}
-          locale={locale}
-          timeZone={timeZone}
-          title={labels.groups.record}
-          updatedAt={{
-            label: labels.fields.updatedAt,
-            value: record.updatedAt,
-          }}
-        />
+        <RecordGroup defaultOpen={false} title={labels.groups.record}>
+          <RecordGroupRow label={labels.fields.id}>
+            <TextProperty
+              ariaLabel={labels.fields.id}
+              copyable
+              labels={{ copy: labels.copyId }}
+              value={record.id}
+              variant="plain"
+            />
+          </RecordGroupRow>
+          <RecordGroupRow label={labels.fields.createdAt}>
+            <DateProperty
+              ariaLabel={labels.fields.createdAt}
+              className={withoutValueIcon}
+              displayLabel={formatTimestamp(record.createdAt)}
+              locale={locale}
+              readOnly
+              value={record.createdAt}
+              variant="plain"
+            />
+          </RecordGroupRow>
+          <RecordGroupRow label={labels.fields.updatedAt}>
+            <DateProperty
+              ariaLabel={labels.fields.updatedAt}
+              className={withoutValueIcon}
+              displayLabel={formatTimestamp(record.updatedAt)}
+              locale={locale}
+              readOnly
+              value={record.updatedAt}
+              variant="plain"
+            />
+          </RecordGroupRow>
+        </RecordGroup>
       </RecordPreviewBody>
     </RecordPreviewFrame>
   )
