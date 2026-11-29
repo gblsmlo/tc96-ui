@@ -56,11 +56,10 @@ export const defaultTasksLabels: TasksLabels = {
   loading: 'Loading tasks',
   modes: {
     datatable: 'Table',
-    kanban: 'Board',
+    kanban: 'Kanban',
     list: 'List',
   },
   moreOptions: 'More options',
-  moreTags: (count) => `+${count}`,
   noCreator: 'No author',
   noDue: 'No due date',
   noKind: 'No project',
@@ -112,7 +111,7 @@ export const defaultTasksLabels: TasksLabels = {
   statuses: enVocabularyLabels.status,
   tagPicker: {
     add: 'Add tag',
-    count: (count) => (count > 1 ? `+${count - 1}` : '+'),
+    count: (count) => `${count} ${count === 1 ? 'Tag' : 'Tags'}`,
     empty: 'No tags found.',
     loading: 'Loading tags…',
     remove: 'Remove tag',

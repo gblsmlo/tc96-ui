@@ -8,7 +8,6 @@ import {
 import type {
   CalendarEventChipTone,
   CollectionDefinition,
-  PropertyOption,
 } from '@tc96/ui/patterns'
 
 export type TaskStatus = Extract<

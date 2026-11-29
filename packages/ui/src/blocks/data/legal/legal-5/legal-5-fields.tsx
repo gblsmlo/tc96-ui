@@ -141,6 +141,7 @@ export function Legal5TagsField({ context, item }: FieldProps) {
     return (
       <TagsProperty
         ariaLabel={labels.tags}
+        display="count"
         className="w-auto"
         isLoading={tagsLoading}
         labels={labels.tagPicker}
@@ -158,6 +159,7 @@ export function Legal5TagsField({ context, item }: FieldProps) {
   return (
     <TagsProperty
       ariaLabel={labels.tags}
+      display="count"
       options={options}
       readOnly
       value={options.map((option) => option.value)}

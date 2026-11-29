@@ -523,14 +523,7 @@ test('builds the app-shell-1 item with the shell shared files and the sidebar fr
 test('builds every tasks item with the tasks shared contract', () => {
   const root = resolve(import.meta.dir, '../../..')
   expect(build.status).toBe(0)
-  for (const name of [
-    'tasks-1',
-    'tasks-2',
-    'tasks-3',
-    'tasks-4',
-    'tasks-5',
-    'tasks-6',
-  ]) {
+  for (const name of ['tasks-1', 'tasks-2', 'tasks-3', 'tasks-4', 'tasks-5']) {
     const item: RegistryItem = JSON.parse(
       readFileSync(join(root, `dist/registry/${name}.json`), 'utf8'),
     )

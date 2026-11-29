@@ -20,10 +20,11 @@ export type TasksMode = Extract<
   'datatable' | 'kanban' | 'list'
 >
 
-export type TasksStatus = Extract<
-  StatusCategory,
-  'canceled' | 'done' | 'in-progress' | 'todo'
->
+export type TasksListMode = Exclude<TasksMode, 'datatable'>
+
+export type TasksTableMode = Exclude<TasksMode, 'list'>
+
+export type TasksStatus = 'canceled' | 'done' | 'in-progress' | 'todo'
 
 export type TasksPriority = DataPriority
 
@@ -112,7 +113,6 @@ export interface TasksLabels
   layout: string
   layoutBy: string
   moreOptions: string
-  moreTags: (count: number) => string
   noCreator: string
   noDue: string
   noPriority: string
@@ -149,22 +149,22 @@ export interface TasksDataProps {
   tasks: TasksTask[]
 }
 
-export interface TasksViewBuilderProps {
+export interface TasksViewBuilderProps<TMode extends TasksMode = TasksMode> {
   filters?: readonly TasksFilterId[]
   groupBys?: readonly TasksGroupBy[]
-  modes?: readonly TasksMode[]
+  modes?: readonly TMode[]
   onVisibleColumnsChange?: (columns: TasksColumnId[]) => void
   sorts?: readonly TasksSort[]
   visibleColumns?: readonly TasksColumnId[]
 }
 
-export interface TasksViewStateProps {
+export interface TasksViewStateProps<TMode extends TasksMode = TasksMode> {
   collapsedGroupIds?: string[]
   groupBy?: TasksGroupBy | null
-  mode?: TasksMode
+  mode?: TMode
   onCollapsedGroupIdsChange?: (groupIds: string[]) => void
   onGroupByChange?: (groupBy: TasksGroupBy | null) => void
-  onModeChange?: (mode: TasksMode) => void
+  onModeChange?: (mode: TMode) => void
   onSortChange?: (sort: TasksSort, direction: TasksSortDirection) => void
   sort?: TasksSort
   sortDirection?: TasksSortDirection
@@ -206,11 +206,6 @@ export interface TasksSelectionProps {
   selectedIds?: string[]
 }
 
-export interface TasksSearchProps {
-  onSearchChange?: (search: string) => void
-  search?: string
-}
-
 export interface TasksPaginationProps {
   onPageChange?: (page: number) => void
   page?: number
@@ -234,12 +229,14 @@ export interface TasksSavedViewProps {
   savedViewsPending?: boolean
 }
 
-export interface TasksBaseProps<TLabels extends TasksLabels = TasksLabels>
-  extends DataCollectionLoadProps,
+export interface TasksBaseProps<
+  TLabels extends TasksLabels = TasksLabels,
+  TMode extends TasksMode = TasksMode,
+> extends DataCollectionLoadProps,
     DataCollectionFormatProps,
     TasksDataProps,
-    TasksViewBuilderProps,
-    TasksViewStateProps,
+    TasksViewBuilderProps<TMode>,
+    TasksViewStateProps<TMode>,
     TasksFilterProps,
     TasksActionProps,
     TasksSelectionProps {

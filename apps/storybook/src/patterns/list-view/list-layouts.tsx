@@ -232,7 +232,7 @@ export const HeaderList = () => (
     grouping="status"
     header={
       <ListViewHeader>
-        <ListViewHeaderCell always className="flex-1">
+        <ListViewHeaderCell always className="min-w-80 flex-1">
           Registro
         </ListViewHeaderCell>
         <ListViewHeaderCell always className="w-24">
@@ -421,7 +421,7 @@ export const SortableHeaderList = ({
         <ListViewHeader>
           <ListViewHeaderCell
             always
-            className="flex-1"
+            className="min-w-80 flex-1"
             {...cell('title', 'Registro')}
           >
             Registro

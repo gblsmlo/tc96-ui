@@ -177,6 +177,7 @@ export function Crm2TagsField({ context, item }: FieldProps) {
   return (
     <TagsProperty
       ariaLabel={labels.columns.tags}
+      display="count"
       options={options}
       readOnly
       value={options.map((option) => option.value)}

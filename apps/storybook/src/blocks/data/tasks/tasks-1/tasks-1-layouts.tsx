@@ -1,12 +1,15 @@
-import { Tasks1 } from '@tc96/ui/blocks/data/tasks/tasks-1'
+import { Tasks1, tasksListModes } from '@tc96/ui/blocks/data/tasks/tasks-1'
 import { useMemo, useState } from 'react'
-import { kinds, pageSize, people, tags, tasks } from '../fixtures/tasks-1.ts'
 import {
   tasksLabelsPtBR,
   tasksSavePreferencePtBR,
-  tasksSearchPtBR,
 } from '../fixtures/tasks-labels.ts'
-import { type TasksStoryCallbacks, useTasksStory } from '../tasks-story.ts'
+import { kinds, now, people, tags, tasks } from '../fixtures/tasks-shared.ts'
+import {
+  type TasksStoryCallbacks,
+  useTasksStory,
+  withTasksModes,
+} from '../tasks-story.ts'
 import type { Tasks1Controls } from './tasks-1-controls.ts'
 
 export interface ComposedTasks1Props
@@ -17,6 +20,8 @@ export interface ComposedTasks1Props
 }
 
 const noop = () => undefined
+
+const pageSize = 6
 
 export const ComposedTasks1 = ({
   bulkActions,
@@ -34,9 +39,7 @@ export const ComposedTasks1 = ({
   const { matching, props } = useTasksStory({
     ...controls,
     bulk: bulkActions,
-    initialSort: 'updated',
     onQueryChange: () => setPage(1),
-    searchable: headerActions,
     tasks,
   })
   const labels = useMemo(
@@ -53,24 +56,24 @@ export const ComposedTasks1 = ({
         previous: 'Página anterior',
       },
       savePreference: tasksSavePreferencePtBR,
-      search: tasksSearchPtBR,
-      tagPicker: {
-        count: (count: number) => (count === 1 ? '1 tag' : `${count} tags`),
-      },
+      description:
+        'Acompanhe prazos, prioridades e responsáveis de cada tarefa.',
       title,
     }),
     [create, title],
   )
-  const visible = paginated
-    ? matching.slice((page - 1) * pageSize, page * pageSize)
-    : matching
+  const visible =
+    paginated && props.mode === 'list'
+      ? matching.slice((page - 1) * pageSize, page * pageSize)
+      : matching
 
   return (
     <Tasks1
-      {...props}
+      {...withTasksModes(tasksListModes, props)}
       collapsedGroupIds={collapsedGroupIds}
       kinds={kinds}
       labels={labels}
+      now={now}
       onCollapsedGroupIdsChange={(next) => {
         setCollapsedGroupIds(next)
         onCollapsedGroupIdsChange?.(next)

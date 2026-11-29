@@ -64,11 +64,10 @@ export const tasksLabelsPtBR: TasksLabels = {
   loading: 'Carregando tarefas',
   modes: {
     datatable: 'Tabela',
-    kanban: 'Quadro',
+    kanban: 'Kanban',
     list: 'Lista',
   },
   moreOptions: 'Mais opções',
-  moreTags: (count) => `+${count}`,
   noCreator: 'Sem autor',
   noDue: 'Sem prazo',
   noKind: 'Sem projeto',
@@ -120,7 +119,7 @@ export const tasksLabelsPtBR: TasksLabels = {
   statuses: statusLabels,
   tagPicker: {
     add: 'Adicionar tag',
-    count: (count) => (count > 1 ? `+${count - 1}` : '+'),
+    count: (count) => `${count} ${count === 1 ? 'Tag' : 'Tags'}`,
     empty: 'Nenhuma tag encontrada.',
     loading: 'Carregando tags…',
     remove: 'Remover tag',
@@ -133,5 +132,3 @@ export const tasksLabelsPtBR: TasksLabels = {
 }
 
 export const tasksSavePreferencePtBR = 'Salvar preferência'
-
-export const tasksSearchPtBR = 'Buscar tarefas'

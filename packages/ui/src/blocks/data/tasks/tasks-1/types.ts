@@ -3,9 +3,9 @@ import type {
   TasksBaseProps,
   TasksLabels,
   TasksLabelsOverride,
+  TasksListMode,
   TasksPaginationProps,
   TasksSavedViewProps,
-  TasksSearchProps,
 } from '../shared'
 
 export interface Tasks1Labels extends TasksLabels {
@@ -13,12 +13,11 @@ export interface Tasks1Labels extends TasksLabels {
   pagination: string
   paginationButtons: CollectionPaginationButtonLabels
   savePreference: string
-  search: string
+  description: string
 }
 
 export type Tasks1LabelsOverride = TasksLabelsOverride<Tasks1Labels>
 
-export type Tasks1Props = TasksBaseProps<Tasks1Labels> &
-  TasksSearchProps &
+export type Tasks1Props = TasksBaseProps<Tasks1Labels, TasksListMode> &
   TasksPaginationProps &
   Pick<TasksSavedViewProps, 'onSavePreference'>

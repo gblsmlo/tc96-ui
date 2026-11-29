@@ -14,6 +14,7 @@ export interface ListControls {
   emptyMessage: string
   field: boolean
   grouped: boolean
+  header: boolean
   interactive: boolean
   leading: boolean
   loading: boolean
@@ -33,6 +34,7 @@ export const listControlArgs: ListControls = {
   emptyMessage: 'Nenhum registro para exibir.',
   field: true,
   grouped: true,
+  header: false,
   interactive: true,
   leading: true,
   loading: false,
@@ -90,6 +92,11 @@ export const listControlArgTypes: Partial<ArgTypes<ListControls>> = {
     control: 'boolean',
     description:
       'Passes `grouping="status"`; off passes `null`, a flat list with no group headers.',
+  },
+  header: {
+    control: 'boolean',
+    description:
+      'Passes `columns` with a title column: `ListView` renders the sticky header row, and its first cell takes `min-w-80 flex-1`. With a `selection` other than `none`, also passes `selection`, the select-all checkbox before the title.',
   },
   interactive: {
     control: 'boolean',

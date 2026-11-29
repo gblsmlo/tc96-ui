@@ -1,12 +1,15 @@
 import { ptBR } from '@daypicker/react/locale'
-import { CircleIcon, CubeIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import {
   calendarDateFromDate,
   calendarDateKey,
 } from '@tc96/ui/helpers/calendar-date'
 import { dayOffsetInTimeZone, formatShortDate } from '@tc96/ui/helpers/date'
-import { priorityAppearance, statusAppearance } from '@tc96/ui/lib/vocabulary'
+import {
+  priorityAppearance,
+  propertyIcons,
+  statusAppearance,
+} from '@tc96/ui/lib/vocabulary'
 import {
   Menu,
   MenuPopup,
@@ -19,8 +22,7 @@ import { IconLabelProperty } from '@tc96/ui/patterns/properties/display/icon-lab
 import { PeopleProperty } from '@tc96/ui/patterns/properties/display/people/people-property'
 import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
-import { PropertyMetaIcon, propertyToneClassName } from '@tc96/ui/property-meta'
-import { cn } from '@tc96/utils'
+import { PropertyMetaIcon } from '@tc96/ui/property-meta'
 import {
   dataPriorities,
   dataPriorityAppearance,
@@ -40,8 +42,6 @@ import type {
   TasksTag,
   TasksTask,
 } from './types'
-
-const tasksVisibleTags = 1
 
 export interface TasksFieldContext {
   labels: TasksLabels
@@ -146,33 +146,21 @@ export function TasksStatusMark({ context, item }: TasksFieldProps) {
 
 export function TasksTags({ context, item }: TasksFieldProps) {
   const { labels, tagById } = context
-  const resolved = item.tagIds.flatMap((id) => {
+  const selected = item.tagIds.flatMap((id) => {
     const tag = tagById.get(id)
-    return tag ? [tag] : []
+    return tag ? [{ label: tag.label, value: tag.id }] : []
   })
-  if (resolved.length === 0) return null
-  const hidden = resolved.length - tasksVisibleTags
+  if (selected.length === 0) return null
   return (
-    <span
-      className="flex min-w-0 items-center gap-1 overflow-hidden"
-      data-slot="tasks-tags"
-    >
-      {resolved.slice(0, tasksVisibleTags).map((tag) => (
-        <IconLabelProperty
-          key={tag.id}
-          label={tag.label}
-          leading={
-            <CircleIcon
-              aria-hidden="true"
-              className={cn('size-2 shrink-0', propertyToneClassName[tag.tone])}
-              weight="fill"
-            />
-          }
-        />
-      ))}
-      {hidden > 0 ? (
-        <IconLabelProperty label={labels.moreTags(hidden)} />
-      ) : null}
+    <span className="flex min-w-0 items-center" data-slot="tasks-tags">
+      <TagsProperty
+        ariaLabel={labels.columns.tags}
+        display="count"
+        options={selected}
+        readOnly
+        value={selected.map((option) => option.value)}
+        variant="plain"
+      />
     </span>
   )
 }
@@ -180,27 +168,8 @@ export function TasksTags({ context, item }: TasksFieldProps) {
 export function TasksTagsField({ context, item }: TasksFieldProps) {
   const { labels, onTagsChange, tagById } = context
   if (!onTagsChange) return <TasksTags context={context} item={item} />
-  const first = item.tagIds
-    .slice(0, tasksVisibleTags)
-    .flatMap((id) => tagById.get(id) ?? [])
   return (
-    <span
-      className="flex min-w-0 items-center gap-1 overflow-hidden"
-      data-slot="tasks-tags"
-    >
-      {first.map((tag) => (
-        <IconLabelProperty
-          key={tag.id}
-          label={tag.label}
-          leading={
-            <CircleIcon
-              aria-hidden="true"
-              className={cn('size-2 shrink-0', propertyToneClassName[tag.tone])}
-              weight="fill"
-            />
-          }
-        />
-      ))}
+    <span className="flex min-w-0 items-center" data-slot="tasks-tags">
       <TagsProperty
         ariaLabel={labels.columns.tags}
         display="count"
@@ -211,7 +180,7 @@ export function TasksTagsField({ context, item }: TasksFieldProps) {
           value: tag.id,
         }))}
         value={item.tagIds}
-        variant="badge"
+        variant="plain"
       />
     </span>
   )
@@ -253,7 +222,7 @@ export function TasksKindField({ context, item }: TasksFieldProps) {
           : undefined
       }
       options={kinds.map((kind) => ({
-        icon: CubeIcon,
+        icon: propertyIcons.type,
         label: kind.label,
         tone: 'neutral',
         value: kind.id,
@@ -357,6 +326,7 @@ export function TasksPriorityField({ context, item }: TasksFieldProps) {
       )}
       placeholder={labels.noPriority}
       value={item.priority}
+      variant="plain"
     />
   )
 }

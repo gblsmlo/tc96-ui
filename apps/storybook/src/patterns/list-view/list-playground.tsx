@@ -13,6 +13,7 @@ import {
   ListRowTitle,
   ListRowTrailing,
   ListView,
+  type ListViewColumn,
 } from '@tc96/ui/patterns'
 import { useState } from 'react'
 import { DescriptionSegments } from '../collection/fixtures/description-segments'
@@ -33,6 +34,10 @@ import {
 import type { ListControls } from './list-controls.ts'
 
 const ignore = () => undefined
+
+const headerColumns: readonly ListViewColumn[] = [
+  { always: true, id: 'title', label: 'Tarefa' },
+]
 
 type RowControls = Pick<
   ListControls,
@@ -157,6 +162,7 @@ export const PlaygroundList = ({
   emptyMessage,
   field,
   grouped,
+  header,
   interactive,
   leading,
   loading,
@@ -177,10 +183,28 @@ export const PlaygroundList = ({
       return updated
     })
 
+  const records = empty ? [] : tasks
+  const allSelected =
+    records.length > 0 && records.every((task) => selectedIds.has(task.id))
+
   return (
     <ListView<Task>
       collapseEmptyGroups={collapseEmptyGroups}
-      collection={createCollection(empty ? [] : tasks)}
+      columns={header ? headerColumns : undefined}
+      selection={
+        header && selection !== 'none'
+          ? {
+              'aria-label': 'Selecionar todas as tarefas',
+              checked: allSelected,
+              indeterminate: selectedIds.size > 0 && !allSelected,
+              onCheckedChange: (checked) =>
+                setSelectedIds(
+                  new Set(checked ? records.map((task) => task.id) : []),
+                ),
+            }
+          : undefined
+      }
+      collection={createCollection(records)}
       emptyGroupLabel={emptyGroupLabel}
       emptyMessage={emptyMessage}
       getGroupActions={() => (addAction ? { onRecordAdd } : undefined)}

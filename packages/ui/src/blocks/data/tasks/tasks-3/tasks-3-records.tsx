@@ -1,24 +1,21 @@
-import { Checkbox } from '@tc96/ui/checkbox'
 import {
   ListRow,
   ListRowBody,
-  ListRowField,
   ListRowHeader,
   ListRowLeading,
   ListRowOpenTrigger,
   ListRowSelect,
   ListRowTitle,
-  ListRowTrailing,
 } from '@tc96/ui/patterns/list-view/components/list-row'
 import {
   ListViewHeader,
   ListViewHeaderCell,
+  ListViewHeaderSelect,
 } from '@tc96/ui/patterns/list-view/components/list-view-header'
 import { IconLabelProperty } from '@tc96/ui/patterns/properties/display/icon-label/icon-label-property'
 import { cn } from '@tc96/utils'
 import { DataCollectionKanbanCard } from '../../shared/collection/data-collection-record-parts'
 import type {
-  TasksColumnId,
   TasksSort,
   TasksSortColumn,
   TasksSortDirection,
@@ -28,15 +25,13 @@ import {
   TasksAssigneesField,
   TasksDueField,
   type TasksFieldContext,
-  TasksKindField,
   TasksPriorityField,
   TasksPriorityMark,
   TasksStatusMark,
   TasksTags,
-  TasksTagsField,
-  TasksUpdatedField,
 } from '../shared/tasks-fields'
-import { tasks3FieldWidth, tasks3LeadingWidth } from './tasks-3-options'
+import { TasksListRowFields } from '../shared/tasks-records'
+import { tasks3LeadingWidth } from './tasks-3-options'
 import type { Tasks3Labels } from './types'
 
 export interface Tasks3ListHeaderSelection {
@@ -47,7 +42,6 @@ export interface Tasks3ListHeaderSelection {
 
 export interface Tasks3ListHeaderProps {
   labels: Tasks3Labels
-  visibleColumns: ReadonlySet<TasksColumnId>
   selection?: Tasks3ListHeaderSelection
   onSort?: (column: TasksSortColumn) => void
   sort: TasksSort
@@ -56,7 +50,6 @@ export interface Tasks3ListHeaderProps {
 
 export function Tasks3ListHeader({
   labels,
-  visibleColumns,
   onSort,
   selection,
   sort,
@@ -73,70 +66,36 @@ export function Tasks3ListHeader({
 
   return (
     <ListViewHeader data-slot="tasks-3-list-header">
-      <ListViewHeaderCell
-        always
-        className={cn(tasks3LeadingWidth, '-me-0.5 ps-1')}
-      >
-        {selection ? (
-          <Checkbox
-            aria-label={labels.selectAll}
-            checked={selection.checked}
-            indeterminate={selection.indeterminate}
-            onCheckedChange={(checked) =>
-              selection.onCheckedChange(checked === true)
-            }
-          />
-        ) : null}
-      </ListViewHeaderCell>
-      <ListViewHeaderCell always className="flex-1" {...sortable('title')}>
-        {labels.columns.title}
-      </ListViewHeaderCell>
-      {visibleColumns.has('due') ? (
+      {selection ? (
+        <ListViewHeaderSelect
+          aria-label={labels.selectAll}
+          checked={selection.checked}
+          className={cn(tasks3LeadingWidth, '-me-0.5 ps-1')}
+          indeterminate={selection.indeterminate}
+          onCheckedChange={(checked) =>
+            selection.onCheckedChange(checked === true)
+          }
+        />
+      ) : (
         <ListViewHeaderCell
           always
-          className={tasks3FieldWidth.due}
-          {...sortable('due')}
-        >
-          {labels.columns.due}
-        </ListViewHeaderCell>
-      ) : null}
-      {visibleColumns.has('priority') ? (
-        <ListViewHeaderCell
-          className={tasks3FieldWidth.priority}
-          {...sortable('priority')}
-        >
-          {labels.columns.priority}
-        </ListViewHeaderCell>
-      ) : null}
-      {visibleColumns.has('kind') ? (
-        <ListViewHeaderCell
-          className={tasks3FieldWidth.kind}
-          {...sortable('kind')}
-        >
-          {labels.columns.kind}
-        </ListViewHeaderCell>
-      ) : null}
-      {visibleColumns.has('assignees') ? (
-        <ListViewHeaderCell className={tasks3FieldWidth.assignees}>
-          {labels.columns.assignees}
-        </ListViewHeaderCell>
-      ) : null}
-      {visibleColumns.has('updated') ? (
-        <ListViewHeaderCell
-          className={tasks3FieldWidth.updated}
-          {...sortable('updated')}
-        >
-          {labels.columns.updated}
-        </ListViewHeaderCell>
-      ) : null}
+          className={cn(tasks3LeadingWidth, '-me-0.5 ps-1')}
+        />
+      )}
+      <ListViewHeaderCell
+        always
+        className="min-w-80 flex-1"
+        {...sortable('title')}
+      >
+        {labels.columns.title}
+      </ListViewHeaderCell>
     </ListViewHeader>
   )
 }
 
 export const renderTasks3ListRow =
   (context: TasksFieldContext) => (task: TasksTask) => {
-    const { labels, onOpen, onSelectedChange, selectedIds, visibleColumns } =
-      context
+    const { labels, onOpen, onSelectedChange, selectedIds } = context
     const selected = selectedIds.has(task.id)
     return (
       <ListRow
@@ -179,40 +138,9 @@ export const renderTasks3ListRow =
                 variant="plain"
               />
             </ListRowTitle>
-            {visibleColumns.has('tags') ? (
-              <span className="hidden shrink-0 md:flex">
-                <TasksTagsField context={context} item={task} />
-              </span>
-            ) : null}
           </ListRowHeader>
         </ListRowBody>
-        <ListRowTrailing className="gap-3">
-          {visibleColumns.has('due') ? (
-            <ListRowField always className={tasks3FieldWidth.due}>
-              <TasksDueField context={context} item={task} />
-            </ListRowField>
-          ) : null}
-          {visibleColumns.has('priority') ? (
-            <ListRowField className={tasks3FieldWidth.priority}>
-              <TasksPriorityField context={context} item={task} />
-            </ListRowField>
-          ) : null}
-          {visibleColumns.has('kind') ? (
-            <ListRowField className={tasks3FieldWidth.kind}>
-              <TasksKindField context={context} item={task} />
-            </ListRowField>
-          ) : null}
-          {visibleColumns.has('assignees') ? (
-            <ListRowField className={tasks3FieldWidth.assignees}>
-              <TasksAssigneesField context={context} item={task} />
-            </ListRowField>
-          ) : null}
-          {visibleColumns.has('updated') ? (
-            <ListRowField className={tasks3FieldWidth.updated}>
-              <TasksUpdatedField context={context} item={task} />
-            </ListRowField>
-          ) : null}
-        </ListRowTrailing>
+        <TasksListRowFields context={context} item={task} />
       </ListRow>
     )
   }

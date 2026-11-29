@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { tasksTableModes } from '@tc96/ui/blocks/data/tasks/tasks-5'
 import { expect, fn, screen, userEvent, within } from 'storybook/test'
 import {
   expectCardMove,
@@ -80,7 +81,7 @@ export const OnlyChosenSorts: Story = {
 export const EveryLayout: Story = {
   tags: ['!dev'],
   play: async ({ canvasElement }) => {
-    await expectEveryTasksLayout(canvasElement)
+    await expectEveryTasksLayout(canvasElement, tasksTableModes)
   },
 }
 
@@ -92,7 +93,7 @@ export const ColumnsSectionLabel: Story = {
 }
 
 export const PriorityInRow: CallbackStory = {
-  args: { mode: 'list', onPriorityChange: fn() },
+  args: { mode: 'datatable', onPriorityChange: fn() },
   tags: ['!dev'],
   play: async ({ args, canvasElement }) => {
     await expectRowPriorityChange(canvasElement, args.onPriorityChange)
@@ -130,5 +131,22 @@ export const MoveCardByPriority: CallbackStory = {
       to: 'Alta',
       value: 'high',
     })
+  },
+}
+
+export const CreateOptions: StoryObj<
+  Tasks5Controls & { onCreate: (optionId?: string) => void }
+> = {
+  args: { onCreate: fn() },
+  tags: ['!dev'],
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(
+      await canvas.findByRole('button', { name: 'Nova tarefa' }),
+    )
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Checklist' }),
+    )
+    await expect(args.onCreate).toHaveBeenCalledWith('checklist')
   },
 }

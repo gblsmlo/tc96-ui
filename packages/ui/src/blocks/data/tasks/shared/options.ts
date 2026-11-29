@@ -4,14 +4,23 @@ import type {
   TasksFilterId,
   TasksGroupBy,
   TasksKanbanGroupBy,
+  TasksListMode,
   TasksMode,
   TasksPriorityFilter,
   TasksSort,
   TasksSortDirection,
   TasksStatus,
+  TasksTableMode,
 } from './types'
 
 export const tasksModes: readonly TasksMode[] = ['list', 'kanban', 'datatable']
+
+export const tasksListModes: readonly TasksListMode[] = ['list', 'kanban']
+
+export const tasksTableModes: readonly TasksTableMode[] = [
+  'datatable',
+  'kanban',
+]
 
 export const tasksStatuses: readonly TasksStatus[] = [
   'todo',

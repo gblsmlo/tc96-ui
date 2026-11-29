@@ -1,8 +1,22 @@
-import { Tasks3 } from '@tc96/ui/blocks/data/tasks/tasks-3'
-import { useMemo } from 'react'
-import { tasksLabelsPtBR } from '../fixtures/tasks-labels.ts'
-import { kinds, now, people, tags, tasks } from '../fixtures/tasks-shared.ts'
-import { type TasksStoryCallbacks, useTasksStory } from '../tasks-story.ts'
+import { Tasks3, tasksListModes } from '@tc96/ui/blocks/data/tasks/tasks-3'
+import { useMemo, useState } from 'react'
+import {
+  tasksLabelsPtBR,
+  tasksSavePreferencePtBR,
+} from '../fixtures/tasks-labels.ts'
+import {
+  kinds,
+  now,
+  people,
+  savedViews,
+  tags,
+  tasks,
+} from '../fixtures/tasks-shared.ts'
+import {
+  type TasksStoryCallbacks,
+  useTasksStory,
+  withTasksModes,
+} from '../tasks-story.ts'
 import type { Tasks3Controls } from './tasks-3-controls.ts'
 
 export interface ComposedTasks3Props
@@ -10,6 +24,7 @@ export interface ComposedTasks3Props
     TasksStoryCallbacks {
   error?: boolean
   onCreate?: () => void
+  onSavedViewSelect?: (savedViewId: string | null) => void
   pending?: boolean
 }
 
@@ -20,17 +35,18 @@ export const ComposedTasks3 = ({
   error = false,
   headerActions,
   onCreate,
+  onSavedViewSelect,
   pending = false,
   title,
   ...controls
 }: Readonly<ComposedTasks3Props>) => {
   const { matching, props } = useTasksStory({ ...controls, tasks })
+  const [savedViewId, setSavedViewId] = useState<string | null>(null)
   const labels = useMemo(
     () => ({
       ...tasksLabelsPtBR,
       create,
-      description:
-        'Acompanhe prazos, prioridades e responsáveis de cada tarefa.',
+      savePreference: tasksSavePreferencePtBR,
       title,
     }),
     [create, title],
@@ -38,14 +54,20 @@ export const ComposedTasks3 = ({
 
   return (
     <Tasks3
-      {...props}
+      {...withTasksModes(tasksListModes, props)}
       error={error}
       kinds={kinds}
       labels={labels}
       now={now}
       onCreate={headerActions ? (onCreate ?? noop) : undefined}
+      onSavedViewSelect={(next) => {
+        setSavedViewId(next)
+        onSavedViewSelect?.(next)
+      }}
       pending={pending}
       people={people}
+      savedViewId={savedViewId}
+      savedViews={savedViews}
       tags={tags}
       tasks={matching}
     />

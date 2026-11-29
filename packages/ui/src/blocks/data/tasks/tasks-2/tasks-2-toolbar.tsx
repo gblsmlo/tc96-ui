@@ -1,10 +1,8 @@
 import {
   CalendarDotsIcon,
-  CaretDownIcon,
   ClockCounterClockwiseIcon,
   CubeIcon,
   type Icon as PhosphorIcon,
-  PlusIcon,
   RowsIcon,
   SortAscendingIcon,
   StackIcon,
@@ -13,16 +11,15 @@ import {
   UserCircleIcon,
   UserIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
 import {
   priorityAppearance,
   propertyIcons,
   statusAppearance,
 } from '@tc96/ui/lib/vocabulary'
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
-import { CollectionSearchField } from '@tc96/ui/patterns/collection/shared/components/collection-search-field'
+import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
 import { CollectionToolbar } from '@tc96/ui/patterns/toolbar/components/collection-toolbar'
 import {
+  CollectionToolbarDescription,
   CollectionToolbarHeading,
   CollectionToolbarTitle,
 } from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
@@ -35,19 +32,18 @@ import {
   ViewSettingsSubmenu,
 } from '@tc96/ui/patterns/view-settings/components'
 import { PropertyMetaIcon } from '@tc96/ui/property-meta'
-import { ToolbarButton } from '@tc96/ui/toolbar'
 import { dataCollectionModeIcons } from '../../shared/collection/data-collection-toolbar'
 import {
   type TasksColumnId,
   type TasksFilterId,
   type TasksGroupBy,
   type TasksKanbanGroupBy,
-  type TasksMode,
   type TasksOption,
   type TasksPerson,
   type TasksPriorityFilter,
   type TasksSort,
   type TasksStatus,
+  type TasksTableMode,
   tasksColumnIds,
   tasksKanbanGroupBys,
   tasksNoGroup,
@@ -56,11 +52,10 @@ import {
 } from '../shared'
 import { tasksTableToggleableColumns } from '../shared/tasks-columns'
 import { tasks2ToggleableColumns } from './tasks-2-options'
-import type { Tasks2CreateOption, Tasks2Labels } from './types'
+import type { Tasks2Labels } from './types'
 
 export interface Tasks2ToolbarProps {
   assigneeFilter: string | null
-  createOptions: readonly Tasks2CreateOption[]
   filters: readonly TasksFilterId[]
   groupBy: TasksGroupBy | null
   groupBys: readonly TasksGroupBy[]
@@ -69,21 +64,19 @@ export interface Tasks2ToolbarProps {
   kinds: readonly TasksOption[]
   labels: Tasks2Labels
   loading: boolean
-  mode: TasksMode
-  modes: readonly TasksMode[]
+  mode: TasksTableMode
+  modes: readonly TasksTableMode[]
   onAssigneeFilterChange?: (assigneeId: string | null) => void
-  onCreate?: (optionId?: string) => void
+  onCreate?: () => void
   onGroupByChange: (groupBy: TasksGroupBy | null) => void
   onKindFilterChange?: (kindId: string | null) => void
-  onModeChange: (mode: TasksMode) => void
+  onModeChange: (mode: TasksTableMode) => void
   onPriorityFilterChange?: (priority: TasksPriorityFilter | null) => void
-  onSearchChange?: (search: string) => void
   onSortChange?: (sort: TasksSort) => void
   onStatusFilterChange?: (status: TasksStatus | null) => void
   onVisibleColumnsChange?: (columns: TasksColumnId[]) => void
   people: readonly TasksPerson[]
   priorityFilter: TasksPriorityFilter | null
-  search: string
   sort: TasksSort
   sorts: readonly TasksSort[]
   statusFilter: TasksStatus | null
@@ -97,8 +90,7 @@ const optionIcon = 'size-4'
 const modeIcons = {
   datatable: dataCollectionModeIcons.table,
   kanban: dataCollectionModeIcons.kanban,
-  list: dataCollectionModeIcons.list,
-} as const satisfies Record<TasksMode, ViewSettingsMode['icon']>
+} as const satisfies Record<TasksTableMode, ViewSettingsMode['icon']>
 
 const sortIcons = {
   due: CalendarDotsIcon,
@@ -142,48 +134,8 @@ const iconOption = <TValue extends string>(
   value,
 })
 
-function Tasks2CreateAction({
-  label,
-  onCreate,
-  options,
-}: Readonly<{
-  label: string
-  onCreate: (optionId?: string) => void
-  options: readonly Tasks2CreateOption[]
-}>) {
-  if (options.length === 0)
-    return (
-      <ToolbarButton
-        onClick={() => onCreate()}
-        render={<Button type="button" />}
-      >
-        <PlusIcon aria-hidden="true" />
-        {label}
-      </ToolbarButton>
-    )
-
-  return (
-    <Menu>
-      <MenuTrigger render={<ToolbarButton render={<Button type="button" />} />}>
-        <PlusIcon aria-hidden="true" />
-        {label}
-        <CaretDownIcon aria-hidden="true" />
-      </MenuTrigger>
-      <MenuPopup align="end">
-        {options.map((option) => (
-          <MenuItem key={option.id} onClick={() => onCreate(option.id)}>
-            {option.icon}
-            {option.label}
-          </MenuItem>
-        ))}
-      </MenuPopup>
-    </Menu>
-  )
-}
-
 export function Tasks2Toolbar({
   assigneeFilter,
-  createOptions,
   filters,
   groupBy,
   groupBys,
@@ -200,13 +152,11 @@ export function Tasks2Toolbar({
   onKindFilterChange,
   onModeChange,
   onPriorityFilterChange,
-  onSearchChange,
   onSortChange,
   onStatusFilterChange,
   onVisibleColumnsChange,
   people,
   priorityFilter,
-  search,
   sort,
   sorts,
   statusFilter,
@@ -234,7 +184,7 @@ export function Tasks2Toolbar({
   const showGroup = groupBys.length > 0
   const showSort = Boolean(onSortChange) && sorts.length > 0
   const viewModes = modes.map(
-    (value): ViewSettingsMode<TasksMode> => ({
+    (value): ViewSettingsMode<TasksTableMode> => ({
       icon: modeIcons[value],
       label: labels.modes[value],
       value,
@@ -256,19 +206,16 @@ export function Tasks2Toolbar({
       left={
         <CollectionToolbarHeading>
           <CollectionToolbarTitle>{labels.title}</CollectionToolbarTitle>
+          {labels.description ? (
+            <CollectionToolbarDescription>
+              {labels.description}
+            </CollectionToolbarDescription>
+          ) : null}
         </CollectionToolbarHeading>
       }
       right={
         loading ? undefined : (
           <>
-            {onSearchChange ? (
-              <CollectionSearchField
-                label={labels.search}
-                onCommit={onSearchChange}
-                placeholder={labels.search}
-                value={search}
-              />
-            ) : null}
             <ViewSettings
               activeFilterCount={activeFilterCount}
               clearLabel={labels.clearFilters}
@@ -403,11 +350,7 @@ export function Tasks2Toolbar({
               ) : null}
             </ViewSettings>
             {onCreate ? (
-              <Tasks2CreateAction
-                label={labels.create}
-                onCreate={onCreate}
-                options={createOptions}
-              />
+              <Action label={labels.create} onClick={onCreate} />
             ) : null}
           </>
         )

@@ -34,12 +34,12 @@ import {
   type TasksFilterId,
   type TasksGroupBy,
   type TasksKanbanGroupBy,
-  type TasksMode,
   type TasksOption,
   type TasksPerson,
   type TasksPriorityFilter,
   type TasksSort,
   type TasksStatus,
+  type TasksTableMode,
   tasksColumnIds,
   tasksKanbanGroupBys,
   tasksNoGroup,
@@ -47,7 +47,7 @@ import {
   tasksStatuses,
 } from '../shared'
 import { tasksTableToggleableColumns } from '../shared/tasks-columns'
-import { tasks4ToggleableColumns } from './tasks-4-options'
+import { tasksListToggleableColumns } from '../shared/tasks-records'
 import type { Tasks4Labels } from './types'
 
 export interface Tasks4ToolbarProps {
@@ -60,13 +60,13 @@ export interface Tasks4ToolbarProps {
   kinds: readonly TasksOption[]
   labels: Tasks4Labels
   loading: boolean
-  mode: TasksMode
-  modes: readonly TasksMode[]
+  mode: TasksTableMode
+  modes: readonly TasksTableMode[]
   onAssigneeFilterChange?: (assigneeId: string | null) => void
   onCreate?: () => void
   onGroupByChange: (groupBy: TasksGroupBy | null) => void
   onKindFilterChange?: (kindId: string | null) => void
-  onModeChange: (mode: TasksMode) => void
+  onModeChange: (mode: TasksTableMode) => void
   onPriorityFilterChange?: (priority: TasksPriorityFilter | null) => void
   onSavePreference?: () => void
   onSortChange?: (sort: TasksSort) => void
@@ -88,8 +88,7 @@ const optionIcon = 'size-4'
 const modeIcons = {
   datatable: dataCollectionModeIcons.table,
   kanban: dataCollectionModeIcons.kanban,
-  list: dataCollectionModeIcons.list,
-} as const satisfies Record<TasksMode, ViewSettingsMode['icon']>
+} as const satisfies Record<TasksTableMode, ViewSettingsMode['icon']>
 
 const sortIcons = {
   due: CalendarDotsIcon,
@@ -185,14 +184,16 @@ export function Tasks4Toolbar({
   const showGroup = groupBys.length > 0
   const showSort = Boolean(onSortChange) && sorts.length > 0
   const viewModes = modes.map(
-    (value): ViewSettingsMode<TasksMode> => ({
+    (value): ViewSettingsMode<TasksTableMode> => ({
       icon: modeIcons[value],
       label: labels.modes[value],
       value,
     }),
   )
   const fields = (
-    mode === 'datatable' ? tasksTableToggleableColumns : tasks4ToggleableColumns
+    mode === 'datatable'
+      ? tasksTableToggleableColumns
+      : tasksListToggleableColumns
   ).map((id) => ({
     icon: columnIcons[id],
     id,
