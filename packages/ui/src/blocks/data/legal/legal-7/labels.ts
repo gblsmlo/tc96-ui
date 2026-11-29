@@ -19,7 +19,7 @@ export const defaultLegal7Labels: Legal7Labels = {
   },
   allLawsuits: 'Com e sem processo',
   allPublications: 'Todas',
-  allTribunals: 'Todos os tribunais',
+  allTribunals: 'Todos',
   bulkHint: 'Só publicações sem processo são vinculadas ou descartadas juntas.',
   clearFilters: defaultDataCollectionToolbarLabels.clearFilters,
   clearSelection: 'Limpar seleção',

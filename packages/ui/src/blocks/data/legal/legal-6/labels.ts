@@ -7,8 +7,8 @@ import type { Legal6Labels, Legal6LabelsOverride } from './types'
 
 export const defaultLegal6Labels: Legal6Labels = {
   ...defaultDataCollectionLoadLabels,
-  allKinds: 'Todos os tipos',
-  allOwners: 'Todos os responsáveis',
+  allKinds: 'Todos',
+  allOwners: 'Todos',
   clearSelection: 'Limpar seleção',
   clearFilters: defaultDataCollectionToolbarLabels.clearFilters,
   clientList: (clients) => clients.join(', '),
@@ -19,8 +19,8 @@ export const defaultLegal6Labels: Legal6Labels = {
     decision: 'Decisão',
     fatalDate: 'Data fatal',
     internalDate: 'Data interna',
-    lawsuit: 'Processo',
     owner: 'Responsável',
+    status: 'Status',
   },
   confirm: 'Confirmar',
   create: 'Novo prazo',
@@ -68,6 +68,16 @@ export const defaultLegal6Labels: Legal6Labels = {
     fatal: 'Data fatal',
     internal: 'Data interna',
   },
+  statuses: {
+    cancelled: 'Cancelado',
+    done: 'Concluído',
+    drafting: 'Em elaboração',
+    filed: 'Protocolado',
+    missed: 'Perdido',
+    no_action: 'Sem providência',
+    open: 'Aberto',
+    proposed: 'Proposto',
+  },
   tableLabel: (title, view) => `${title}: ${view}`,
   title: 'Prazos',
   toolbar: 'Controles de prazos',
@@ -97,6 +107,7 @@ export function resolveLegal6Labels(
     emptyViews: { ...defaultLegal6Labels.emptyViews, ...labels?.emptyViews },
     savedViews: { ...defaultLegal6Labels.savedViews, ...labels?.savedViews },
     sorts: { ...defaultLegal6Labels.sorts, ...labels?.sorts },
+    statuses: { ...defaultLegal6Labels.statuses, ...labels?.statuses },
     views: { ...defaultLegal6Labels.views, ...labels?.views },
   }
 }

@@ -140,7 +140,7 @@ export function Legal5TagsField({ context, item }: FieldProps) {
   if (onTagsChange && !item.readOnly)
     return (
       <TagsProperty
-        ariaLabel={labels.columns.tags}
+        ariaLabel={labels.tags}
         className="w-auto"
         isLoading={tagsLoading}
         labels={labels.tagPicker}
@@ -157,7 +157,7 @@ export function Legal5TagsField({ context, item }: FieldProps) {
   if (options.length === 0) return null
   return (
     <TagsProperty
-      ariaLabel={labels.columns.tags}
+      ariaLabel={labels.tags}
       options={options}
       readOnly
       value={options.map((option) => option.value)}

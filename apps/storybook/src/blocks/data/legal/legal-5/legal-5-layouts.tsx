@@ -1,6 +1,7 @@
 import {
   Legal5,
   type Legal5Archived,
+  type Legal5ColumnId,
   type Legal5Mode,
   type Legal5Pole,
   type Legal5Props,
@@ -51,6 +52,7 @@ type Callbacks = Pick<
   | 'onTagsChange'
   | 'onUnarchive'
   | 'onViewChange'
+  | 'onVisibleColumnsChange'
 >
 
 export interface ComposedLegal5Props
@@ -104,11 +106,13 @@ export const ComposedLegal5 = ({
   onTagsChange,
   onUnarchive,
   onViewChange,
+  onVisibleColumnsChange,
   openable,
   paginated,
   savedViews: withSavedViews,
   title,
   viewCounts,
+  visibleColumns: visibleColumnsControl,
 }: Readonly<ComposedLegal5Props>) => {
   const [items, setItems] = useState<Legal5Record[]>(records)
   const [mode, setMode] = useState<Legal5Mode>(modeControl)
@@ -129,6 +133,9 @@ export const ComposedLegal5 = ({
   const [page, setPage] = useState(1)
   const [groupBy, setGroupBy] = useState<Legal5GroupBy | null>(
     groupByControl === 'none' ? null : groupByControl,
+  )
+  const [visibleColumns, setVisibleColumns] = useState<Legal5ColumnId[]>(
+    visibleColumnsControl,
   )
   const [collapsedGroupIds, setCollapsedGroupIds] = useState<string[]>([])
   const labels = useMemo(() => ({ create, title }), [create, title])
@@ -157,6 +164,10 @@ export const ComposedLegal5 = ({
   useEffect(() => {
     setMode(modeControl)
   }, [modeControl])
+
+  useEffect(() => {
+    setVisibleColumns(visibleColumnsControl)
+  }, [visibleColumnsControl])
 
   useEffect(() => {
     setGroupBy(groupByControl === 'none' ? null : groupByControl)
@@ -377,6 +388,10 @@ export const ComposedLegal5 = ({
         views.clear()
         onViewChange?.(next)
       }}
+      onVisibleColumnsChange={(next) => {
+        setVisibleColumns(next)
+        onVisibleColumnsChange?.(next)
+      }}
       ownerFilter={ownerFilter}
       owners={owners}
       ownersLoading={catalogsLoading}
@@ -401,6 +416,7 @@ export const ComposedLegal5 = ({
       tagsLoading={catalogsLoading}
       total={paginated ? matching.length : undefined}
       view={view}
+      visibleColumns={visibleColumns}
     />
   )
 }

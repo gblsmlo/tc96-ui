@@ -10,6 +10,7 @@ export type {
   Legal6Person,
   Legal6Props,
   Legal6Sort,
+  Legal6Status,
   Legal6Tone,
   Legal6View,
 } from './types'

@@ -1,5 +1,9 @@
 import type { ArgTypes } from '@storybook/react-vite'
-import type { Legal5Mode } from '@tc96/ui/blocks/data/legal/legal-5'
+import {
+  type Legal5ColumnId,
+  type Legal5Mode,
+  legal5ColumnIds,
+} from '@tc96/ui/blocks/data/legal/legal-5'
 
 export interface Legal5Controls {
   bulkActions: boolean
@@ -15,6 +19,7 @@ export interface Legal5Controls {
   savedViews: boolean
   title: string
   viewCounts: boolean
+  visibleColumns: Legal5ColumnId[]
 }
 
 export const legal5ControlArgs: Legal5Controls = {
@@ -31,6 +36,7 @@ export const legal5ControlArgs: Legal5Controls = {
   savedViews: true,
   title: 'Processos',
   viewCounts: true,
+  visibleColumns: legal5ColumnIds.filter((id) => id !== 'title'),
 }
 
 export const legal5ControlArgTypes: Partial<ArgTypes<Legal5Controls>> = {
@@ -42,7 +48,7 @@ export const legal5ControlArgTypes: Partial<ArgTypes<Legal5Controls>> = {
   catalogsLoading: {
     control: 'boolean',
     description:
-      'Passes `phasesLoading`, `ownersLoading`, `clientsLoading` and `tagsLoading`; on, the Fase, Responsável, Cliente and Tags submenus show skeleton rows and the tag picker of a row says it is loading.',
+      'Passes `phasesLoading`, `ownersLoading`, `clientsLoading` and `tagsLoading`; on, the Fase, Responsável, Cliente and Tags filters of Exibição show skeleton rows and the tag picker of a row says it is loading.',
   },
   create: {
     control: 'text',
@@ -61,7 +67,7 @@ export const legal5ControlArgTypes: Partial<ArgTypes<Legal5Controls>> = {
   groupBy: {
     control: 'inline-radio',
     description:
-      'The grouping of the Tabela and the Lista; Agrupar por in Exibição changes it too and calls `onGroupByChange`.',
+      'The grouping of the Tabela and the Lista; Agrupar in Exibição changes it too, shows the choice beside its name and calls `onGroupByChange`.',
     options: ['none', 'phase', 'owner'],
   },
   headerActions: {
@@ -72,7 +78,7 @@ export const legal5ControlArgTypes: Partial<ArgTypes<Legal5Controls>> = {
   mode: {
     control: 'inline-radio',
     description:
-      'The active layout; the mode tabs of Exibição change it too and call `onModeChange`.',
+      'The active layout; the mode tabs at the top of Exibição change it too and call `onModeChange`. Colunas exibidas shows only in the Tabela.',
     options: ['table', 'list'],
   },
   openable: {
@@ -98,5 +104,11 @@ export const legal5ControlArgTypes: Partial<ArgTypes<Legal5Controls>> = {
     control: 'boolean',
     description:
       'Passes `counts`; on, each view in the switcher popup shows its count and is named by `labels.viewCountName`.',
+  },
+  visibleColumns: {
+    control: 'check',
+    description:
+      'Passes `visibleColumns`; the Tabela renders only these columns beside the title, and the switches of Colunas exibidas in Exibição change them and call `onVisibleColumnsChange`.',
+    options: legal5ColumnIds.filter((id) => id !== 'title'),
   },
 }

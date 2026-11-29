@@ -1,9 +1,12 @@
 import { ArrowsDownUpIcon, BankIcon, ScalesIcon } from '@phosphor-icons/react'
-import { FilterRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-filter-submenu'
-import { SortRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-sort-submenu'
-import { ViewSettingsSection } from '@tc96/ui/patterns/view-settings/components'
+import { MenuSeparator } from '@tc96/ui/menu'
+import {
+  ViewSettingsSection,
+  ViewSettingsSubmenu,
+} from '@tc96/ui/patterns/view-settings/components'
 import type { ReactNode } from 'react'
 import { DataCollectionSettingsToolbar } from '../../shared/collection/data-collection-settings-toolbar'
+import { LegalSingleFilterSubmenu, legalAllValue } from '../shared'
 import {
   legal7LawsuitFilters,
   legal7Modes,
@@ -51,7 +54,7 @@ export function Legal7Toolbar({
 }: Readonly<Legal7ToolbarProps>) {
   const tribunalOptions = [
     ...new Set([...tribunals, ...(tribunalFilter ? [tribunalFilter] : [])]),
-  ].map((name) => [name, name] as const)
+  ].map((name) => ({ id: name, label: name }))
 
   return (
     <DataCollectionSettingsToolbar<Legal7Mode>
@@ -70,20 +73,21 @@ export function Legal7Toolbar({
       onSavePreference={onSavePreference}
       savePreferenceLabel={labels.savePreference}
     >
-      <ViewSettingsSection label={labels.sort}>
-        <SortRadioSubmenu
+      <ViewSettingsSection label={labels.display}>
+        <ViewSettingsSubmenu
           icon={ArrowsDownUpIcon}
           label={labels.sortBy}
           onValueChange={onSortChange}
-          options={legal7Sorts.map(
-            (item) => [item, labels.sorts[item]] as const,
-          )}
+          options={legal7Sorts.map((item) => ({
+            label: labels.sorts[item],
+            value: item,
+          }))}
           value={sort}
         />
       </ViewSettingsSection>
+      <MenuSeparator />
       <ViewSettingsSection label={labels.filters}>
-        <FilterRadioSubmenu
-          clearLabel={labels.allLawsuits}
+        <ViewSettingsSubmenu
           icon={ScalesIcon}
           label={labels.lawsuit}
           onValueChange={(value) =>
@@ -91,19 +95,23 @@ export function Legal7Toolbar({
               legal7LawsuitFilters.find((item) => item === value) ?? null,
             )
           }
-          options={legal7LawsuitFilters.map(
-            (item) => [item, labels.lawsuitFilters[item]] as const,
-          )}
-          value={lawsuitFilter ?? ''}
+          options={[
+            { label: labels.allLawsuits, value: legalAllValue },
+            ...legal7LawsuitFilters.map((item) => ({
+              label: labels.lawsuitFilters[item],
+              value: item as string,
+            })),
+          ]}
+          value={lawsuitFilter ?? legalAllValue}
         />
-        <FilterRadioSubmenu
-          clearLabel={labels.allTribunals}
+        <LegalSingleFilterSubmenu
+          allLabel={labels.allTribunals}
           icon={BankIcon}
           label={labels.tribunal}
           loading={tribunalsLoading}
-          onValueChange={(value) => onTribunalFilterChange(value || null)}
+          onValueChange={onTribunalFilterChange}
           options={tribunalOptions}
-          value={tribunalFilter ?? ''}
+          value={tribunalFilter}
         />
       </ViewSettingsSection>
     </DataCollectionSettingsToolbar>

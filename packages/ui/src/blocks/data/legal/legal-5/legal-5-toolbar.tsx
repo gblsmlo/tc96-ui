@@ -2,34 +2,42 @@ import {
   ArchiveIcon,
   ArrowsDownUpIcon,
   BoxArrowUpIcon,
+  CalendarDotsIcon,
+  HashIcon,
   ListBulletsIcon,
+  type Icon as PhosphorIcon,
   ScalesIcon,
   SignpostIcon,
   TagIcon,
+  TextTIcon,
   UserIcon,
   UsersIcon,
 } from '@phosphor-icons/react'
 import { MenuSeparator } from '@tc96/ui/menu'
-import {
-  type FilterCheckboxGroup,
-  type FilterCheckboxOption,
-  FilterCheckboxSubmenu,
-  FilterRadioSubmenu,
-} from '@tc96/ui/patterns/collection/shared/components/collection-filter-submenu'
 import { CollectionSearchField } from '@tc96/ui/patterns/collection/shared/components/collection-search-field'
-import { ViewSettingsSection } from '@tc96/ui/patterns/view-settings/components'
+import {
+  ViewSettingsFieldSection,
+  ViewSettingsSection,
+  ViewSettingsSubmenu,
+} from '@tc96/ui/patterns/view-settings/components'
 import type { ReactNode } from 'react'
 import { DataCollectionSettingsToolbar } from '../../shared/collection/data-collection-settings-toolbar'
 import { DataCollectionToolbarButton } from '../../shared/collection/data-collection-toolbar'
+import { LegalMultiFilterSubmenu, LegalSingleFilterSubmenu } from '../shared'
 import {
   legal5ArchivedChoices,
+  legal5ArchivedOptions,
+  legal5ColumnIds,
   legal5Groupings,
   legal5Poles,
   legal5SituationChoices,
+  legal5SituationOptions,
   legal5Sorts,
+  legal5ToggleableColumns,
 } from './legal-5-options'
 import type {
   Legal5Archived,
+  Legal5ColumnId,
   Legal5GroupBy,
   Legal5Labels,
   Legal5Mode,
@@ -65,6 +73,7 @@ export interface Legal5ToolbarProps {
   onSituationFilterChange?: (situation: Legal5Situation | null) => void
   onSortChange?: (sort: Legal5Sort | null) => void
   onTagFilterChange: (tagIds: string[]) => void
+  onVisibleColumnsChange: (columns: Legal5ColumnId[]) => void
   ownerFilter: string | null
   owners: readonly Legal5Person[]
   ownersLoading: boolean
@@ -79,31 +88,19 @@ export interface Legal5ToolbarProps {
   tagFilter: readonly string[]
   tags: readonly Legal5Option[]
   tagsLoading: boolean
+  visibleColumns: ReadonlySet<Legal5ColumnId>
 }
 
-const optionsOf = (items: readonly Legal5Option[]) =>
-  items.map((item) => [item.id, item.label] as const)
+const unset = '__unset__'
 
-const phaseOptionsOf = (phases: readonly Legal5Phase[]) => {
-  const groups = new Map<string, FilterCheckboxOption[]>()
-  const options: (FilterCheckboxOption | FilterCheckboxGroup)[] = []
-  for (const phase of phases) {
-    const option = [phase.id, phase.label] as const
-    if (!phase.group) {
-      options.push(option)
-      continue
-    }
-    const group = groups.get(phase.group)
-    if (group) {
-      group.push(option)
-      continue
-    }
-    const groupOptions: FilterCheckboxOption[] = [option]
-    groups.set(phase.group, groupOptions)
-    options.push({ label: phase.group, options: groupOptions })
-  }
-  return options
-}
+const columnIcons = {
+  clients: UsersIcon,
+  deadline: CalendarDotsIcon,
+  number: HashIcon,
+  owner: UserIcon,
+  phase: SignpostIcon,
+  title: TextTIcon,
+} as const satisfies Record<Legal5ColumnId, PhosphorIcon>
 
 const pick = <TValue extends string>(
   values: readonly TValue[],
@@ -134,6 +131,7 @@ export function Legal5Toolbar({
   onSituationFilterChange,
   onSortChange,
   onTagFilterChange,
+  onVisibleColumnsChange,
   ownerFilter,
   owners,
   ownersLoading,
@@ -148,8 +146,11 @@ export function Legal5Toolbar({
   tagFilter,
   tags,
   tagsLoading,
+  visibleColumns,
 }: Readonly<Legal5ToolbarProps>) {
   const showSearch = Boolean(onSearchChange)
+  const showDisplay = Boolean(onSortChange || onGroupByChange)
+  const showColumns = mode === 'table'
   const showPhase = phases.length > 0 || phasesLoading
   const showOwner = owners.length > 0 || ownersLoading
   const showClient = clients.length > 0 || clientsLoading
@@ -220,128 +221,156 @@ export function Legal5Toolbar({
         ) : null
       }
     >
-      {onSortChange ? (
-        <ViewSettingsSection label={labels.sort}>
-          <FilterRadioSubmenu
-            clearLabel={labels.defaultSort}
-            icon={ArrowsDownUpIcon}
-            label={labels.sortBy}
-            onValueChange={(value) => onSortChange(pick(legal5Sorts, value))}
-            options={legal5Sorts.map(
-              (item) => [item, labels.sorts[item]] as const,
-            )}
-            value={sort ?? ''}
-          />
+      {showDisplay ? (
+        <ViewSettingsSection label={labels.display}>
+          {onSortChange ? (
+            <ViewSettingsSubmenu<Legal5Sort | typeof unset>
+              icon={ArrowsDownUpIcon}
+              label={labels.sort}
+              onValueChange={(value) => onSortChange(pick(legal5Sorts, value))}
+              options={[
+                { label: labels.defaultSort, value: unset },
+                ...legal5Sorts.map((item) => ({
+                  label: labels.sorts[item],
+                  value: item,
+                })),
+              ]}
+              value={sort ?? unset}
+            />
+          ) : null}
+          {onGroupByChange ? (
+            <ViewSettingsSubmenu<Legal5GroupBy | typeof unset>
+              icon={ListBulletsIcon}
+              label={labels.group}
+              onValueChange={(value) =>
+                onGroupByChange(pick(legal5Groupings, value))
+              }
+              options={[
+                { label: labels.noGrouping, value: unset },
+                ...legal5Groupings.map((item) => ({
+                  label: labels.groupings[item],
+                  value: item,
+                })),
+              ]}
+              value={groupBy ?? unset}
+            />
+          ) : null}
         </ViewSettingsSection>
       ) : null}
-      {onSortChange && onGroupByChange ? <MenuSeparator /> : null}
-      {onGroupByChange ? (
-        <ViewSettingsSection label={labels.group}>
-          <FilterRadioSubmenu
-            clearLabel={labels.noGrouping}
-            icon={ListBulletsIcon}
-            label={labels.groupBy}
-            onValueChange={(value) =>
-              onGroupByChange(pick(legal5Groupings, value))
-            }
-            options={legal5Groupings.map(
-              (item) => [item, labels.groupings[item]] as const,
-            )}
-            value={groupBy ?? ''}
-          />
-        </ViewSettingsSection>
-      ) : null}
-      {(onSortChange || onGroupByChange) && hasFilters ? (
-        <MenuSeparator />
-      ) : null}
+      {showDisplay && (hasFilters || showColumns) ? <MenuSeparator /> : null}
       {hasFilters ? (
         <ViewSettingsSection label={labels.filters}>
           {showPhase ? (
-            <FilterCheckboxSubmenu
-              clearLabel={labels.allPhases}
+            <LegalMultiFilterSubmenu
+              allLabel={labels.allPhases}
               icon={SignpostIcon}
               label={labels.columns.phase}
               loading={phasesLoading}
               onValueChange={onPhaseFilterChange}
-              options={phaseOptionsOf(phases)}
+              options={phases}
+              summary={labels.selectedCount}
               value={phaseFilter}
             />
           ) : null}
           {showOwner ? (
-            <FilterRadioSubmenu
-              clearLabel={labels.allOwners}
+            <LegalSingleFilterSubmenu
+              allLabel={labels.allOwners}
               icon={UserIcon}
               label={labels.columns.owner}
               loading={ownersLoading}
-              onValueChange={(value) => onOwnerFilterChange(value || null)}
-              options={optionsOf(owners)}
-              value={ownerFilter ?? ''}
+              onValueChange={onOwnerFilterChange}
+              options={owners}
+              value={ownerFilter}
             />
           ) : null}
           {showPole ? (
-            <FilterRadioSubmenu
-              clearLabel={labels.allPoles}
+            <ViewSettingsSubmenu<Legal5Pole | typeof unset>
               icon={ScalesIcon}
               label={labels.pole}
               onValueChange={(value) =>
                 onPoleFilterChange?.(pick(legal5Poles, value))
               }
-              options={legal5Poles.map(
-                (item) => [item, labels.poles[item]] as const,
-              )}
-              value={poleFilter ?? ''}
+              options={[
+                { label: labels.allPoles, value: unset },
+                ...legal5Poles.map((item) => ({
+                  label: labels.poles[item],
+                  value: item,
+                })),
+              ]}
+              value={poleFilter ?? unset}
             />
           ) : null}
           {showClient ? (
-            <FilterRadioSubmenu
-              clearLabel={labels.allClients}
+            <LegalSingleFilterSubmenu
+              allLabel={labels.allClients}
               icon={UsersIcon}
               label={labels.client}
               loading={clientsLoading}
-              onValueChange={(value) => onClientFilterChange(value || null)}
-              options={optionsOf(clients)}
-              value={clientFilter ?? ''}
+              onValueChange={onClientFilterChange}
+              options={clients}
+              value={clientFilter}
             />
           ) : null}
           {showSituation ? (
-            <FilterRadioSubmenu
-              clearLabel={labels.situations.active}
+            <ViewSettingsSubmenu<Legal5Situation>
               icon={ArchiveIcon}
               label={labels.situation}
               onValueChange={(value) =>
                 onSituationFilterChange?.(pick(legal5SituationChoices, value))
               }
-              options={legal5SituationChoices.map(
-                (item) => [item, labels.situations[item]] as const,
-              )}
-              value={situationValue}
+              options={legal5SituationOptions.map((item) => ({
+                label: labels.situations[item],
+                value: item,
+              }))}
+              value={situationFilter ?? 'active'}
             />
           ) : null}
           {showArchived ? (
-            <FilterRadioSubmenu
-              clearLabel={labels.archivedOptions.exclude}
+            <ViewSettingsSubmenu<Legal5Archived>
               icon={BoxArrowUpIcon}
               label={labels.archivedFilter}
               onValueChange={(value) =>
                 onArchivedFilterChange?.(pick(legal5ArchivedChoices, value))
               }
-              options={legal5ArchivedChoices.map(
-                (item) => [item, labels.archivedOptions[item]] as const,
-              )}
-              value={archivedValue}
+              options={legal5ArchivedOptions.map((item) => ({
+                label: labels.archivedOptions[item],
+                value: item,
+              }))}
+              value={archivedFilter ?? 'exclude'}
             />
           ) : null}
           {showTags ? (
-            <FilterCheckboxSubmenu
+            <LegalMultiFilterSubmenu
+              allLabel={labels.allTags}
               icon={TagIcon}
-              label={labels.columns.tags}
+              label={labels.tags}
               loading={tagsLoading}
               onValueChange={onTagFilterChange}
-              options={optionsOf(tags)}
+              options={tags}
+              summary={labels.selectedCount}
               value={tagFilter}
             />
           ) : null}
         </ViewSettingsSection>
+      ) : null}
+      {hasFilters && showColumns ? <MenuSeparator /> : null}
+      {showColumns ? (
+        <ViewSettingsFieldSection
+          fields={legal5ToggleableColumns.map((id) => ({
+            icon: columnIcons[id],
+            id,
+            label: labels.columns[id],
+            visible: visibleColumns.has(id),
+          }))}
+          label={labels.visibleColumns}
+          onVisibleChange={(id, visible) =>
+            onVisibleColumnsChange(
+              legal5ColumnIds.filter((column) =>
+                column === id ? visible : visibleColumns.has(column),
+              ),
+            )
+          }
+        />
       ) : null}
     </DataCollectionSettingsToolbar>
   )

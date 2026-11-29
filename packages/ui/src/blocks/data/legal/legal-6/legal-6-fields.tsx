@@ -1,8 +1,17 @@
 import { Button } from '@tc96/ui/button'
 import { cn } from '@tc96/utils'
 import { DataCollectionTitleCell } from '../../shared/collection/data-collection-record-parts'
-import { DataDate, DataOwner } from '../../shared/properties/data-properties'
-import { legal6ToneClasses } from './legal-6-options'
+import {
+  DataDate,
+  DataOwner,
+  DataSelect,
+  dataSelectOptions,
+} from '../../shared/properties/data-properties'
+import {
+  legal6StatusAppearance,
+  legal6Statuses,
+  legal6ToneClasses,
+} from './legal-6-options'
 import type {
   Legal6DateFormat,
   Legal6Deadline,
@@ -48,12 +57,8 @@ const numericDateOf = (
 export function Legal6DeadlineField({
   item,
 }: Readonly<Pick<FieldProps, 'item'>>) {
-  if (item.kind && item.kind !== item.label)
-    return <DataCollectionTitleCell caption={[item.kind]} title={item.label} />
   return (
-    <span className="block min-w-56 max-w-80 truncate font-medium">
-      {item.label}
-    </span>
+    <DataCollectionTitleCell caption={[item.lawsuitTitle]} title={item.label} />
   )
 }
 
@@ -89,6 +94,22 @@ export function Legal6DaysLeftField({
     >
       {item.daysLeft.label}
     </span>
+  )
+}
+
+export function Legal6StatusField({ context, item }: Readonly<FieldProps>) {
+  const { labels } = context
+  return (
+    <DataSelect
+      ariaLabel={labels.columns.status}
+      options={dataSelectOptions(
+        legal6Statuses,
+        labels.statuses,
+        legal6StatusAppearance,
+      )}
+      value={item.status}
+      variant="plain"
+    />
   )
 }
 

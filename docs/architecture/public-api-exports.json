@@ -3258,6 +3258,7 @@
     "Legal5Situation",
     "Legal5Sort",
     "Legal5View",
+    "legal5ColumnIds",
     "legal5Modes",
     "legal5Views"
   ],
@@ -3273,6 +3274,7 @@
     "Legal6Person",
     "Legal6Props",
     "Legal6Sort",
+    "Legal6Status",
     "Legal6Tone",
     "Legal6View",
     "legal6Sorts",

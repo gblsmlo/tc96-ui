@@ -6,10 +6,13 @@ import {
 } from '@tanstack/react-query'
 import {
   Legal5,
+  type Legal5ColumnId,
+  type Legal5GroupBy,
   type Legal5Mode,
   type Legal5Props,
   type Legal5Record,
   type Legal5View,
+  legal5ColumnIds,
 } from '@tc96/ui/blocks/data/legal/legal-5'
 import { useState } from 'react'
 import { expect, fn, userEvent, within } from 'storybook/test'
@@ -37,6 +40,10 @@ const LawFirmRecords = ({
   const queryClient = useQueryClient()
   const [mode, setMode] = useState<Legal5Mode>(initialMode)
   const [view, setView] = useState<Legal5View>('all')
+  const [groupBy, setGroupBy] = useState<Legal5GroupBy | null>(null)
+  const [visibleColumns, setVisibleColumns] = useState<Legal5ColumnId[]>(() => [
+    ...legal5ColumnIds,
+  ])
   const [search, setSearch] = useState('')
   const [ownerFilter, setOwnerFilter] = useState<string | null>(null)
   const [phaseFilter, setPhaseFilter] = useState<string[]>([])
@@ -88,6 +95,7 @@ const LawFirmRecords = ({
       counts={data?.counts}
       error={isError}
       filtered={Boolean(search || ownerFilter || phaseFilter.length)}
+      groupBy={groupBy}
       mode={mode}
       onBulkArchive={(ids) => {
         onBulkArchive?.(ids)
@@ -95,6 +103,7 @@ const LawFirmRecords = ({
       }}
       onBulkOwnerChange={(ids, ownerId) => update(ids, { ownerId })}
       onBulkPhaseChange={(ids, phaseId) => update(ids, { phaseId })}
+      onGroupByChange={setGroupBy}
       onModeChange={setMode}
       onOwnerChange={(id, ownerId) => update([id], { ownerId })}
       onOwnerFilterChange={(next) => {
@@ -115,6 +124,7 @@ const LawFirmRecords = ({
       onSelectedIdsChange={setSelectedIds}
       onTagsChange={(id, tagIds) => update([id], { tagIds })}
       onUnarchive={(id) => update([id], { archived: false })}
+      onVisibleColumnsChange={setVisibleColumns}
       onViewChange={(next) => {
         setView(next)
         firstPage()
@@ -134,6 +144,7 @@ const LawFirmRecords = ({
       tags={tags}
       total={data?.total}
       view={view}
+      visibleColumns={visibleColumns}
     />
   )
 }

@@ -7,10 +7,11 @@ import type { Legal5Labels, Legal5LabelsOverride } from './types'
 
 export const defaultLegal5Labels: Legal5Labels = {
   ...defaultDataCollectionLoadLabels,
-  allClients: 'Todos os clientes',
-  allOwners: 'Todos os responsáveis',
-  allPhases: 'Todas as fases',
-  allPoles: 'Todos os polos',
+  allClients: 'Todos',
+  allOwners: 'Todos',
+  allPhases: 'Todos',
+  allPoles: 'Todos',
+  allTags: 'Todos',
   archive: 'Arquivar',
   archived: 'Arquivado',
   archivedFilter: 'Arquivados',
@@ -29,7 +30,6 @@ export const defaultLegal5Labels: Legal5Labels = {
     number: 'Número',
     owner: 'Responsável',
     phase: 'Fase',
-    tags: 'Tags',
     title: 'Processo',
   },
   copyNumber: 'Copiar número do processo',
@@ -55,7 +55,7 @@ export const defaultLegal5Labels: Legal5Labels = {
     collapsed ? `Expandir ${group}` : `Recolher ${group}`,
   loading: 'Carregando processos',
   modes: defaultDataCollectionModeLabels,
-  noGrouping: 'Sem agrupamento',
+  noGrouping: 'Nenhum',
   noNumber: '—',
   noResult: {
     all: 'Nenhum processo com esses filtros.',
@@ -124,6 +124,8 @@ export const defaultLegal5Labels: Legal5Labels = {
     lawsuit: 'Processos',
     matter: 'Casos',
   },
+  tags: 'Tags',
+  visibleColumns: 'Colunas exibidas',
 }
 
 export function resolveLegal5Labels(
