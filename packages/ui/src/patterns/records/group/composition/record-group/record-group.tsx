@@ -9,7 +9,13 @@ import {
 } from '@tc96/ui/collapsible'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
-import { type ReactElement, type ReactNode, useId, useState } from 'react'
+import {
+  Children,
+  type ReactElement,
+  type ReactNode,
+  useId,
+  useState,
+} from 'react'
 import type { RecordGroupProps } from '../../core'
 import {
   recordGroupClassName,
@@ -23,6 +29,7 @@ import {
   recordGroupTitleVariants,
   recordGroupTriggerVariants,
 } from '../../lib/variants'
+import { RecordGroupLoadingContext } from '../../store/record-group-loading'
 
 const loadingRows = [
   { id: 'first', value: 'w-full' },
@@ -64,6 +71,7 @@ export function RecordGroup({
   }
 
   const isOpen = controlled ? open : internalOpen
+  const hasChildren = Children.toArray(children).length > 0
 
   const content = (
     <div
@@ -77,22 +85,29 @@ export function RecordGroup({
         <output
           aria-busy="true"
           aria-label={loadingLabel}
-          className="flex flex-col"
+          className="sr-only"
           data-slot="record-group-loading"
-        >
-          {loadingRows.map((row) => (
-            <span className={recordGroupRowVariants()} key={row.id}>
-              <span className={recordGroupRowLabelVariants()}>
-                <Skeleton aria-hidden className="h-4 w-20" />
-              </span>
-              <span className={recordGroupRowValueVariants()}>
-                <Skeleton aria-hidden className={cn('h-4', row.value)} />
-              </span>
+        />
+      ) : null}
+      {loading && !hasChildren ? (
+        loadingRows.map((row) => (
+          <div
+            className={recordGroupRowVariants()}
+            data-slot="record-group-loading-row"
+            key={row.id}
+          >
+            <span className={recordGroupRowLabelVariants()}>
+              <Skeleton aria-hidden className="h-4 w-20" />
             </span>
-          ))}
-        </output>
+            <span className={recordGroupRowValueVariants()}>
+              <Skeleton aria-hidden className={cn('h-4', row.value)} />
+            </span>
+          </div>
+        ))
       ) : (
-        children
+        <RecordGroupLoadingContext.Provider value={loading}>
+          {children}
+        </RecordGroupLoadingContext.Provider>
       )}
     </div>
   )

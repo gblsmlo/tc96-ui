@@ -1,3 +1,6 @@
+'use client'
+
+import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import type * as React from 'react'
 import type { RecordGroupRowProps } from '../../core'
@@ -6,6 +9,7 @@ import {
   recordGroupRowValueVariants,
   recordGroupRowVariants,
 } from '../../lib/variants'
+import { useRecordGroupLoading } from '../../store/record-group-loading'
 
 export function RecordGroupRow({
   align = 'start',
@@ -13,11 +17,16 @@ export function RecordGroupRow({
   className,
   label,
   leading,
+  loading,
 }: Readonly<RecordGroupRowProps>): React.ReactElement {
+  const groupLoading = useRecordGroupLoading()
+  const isLoading = loading ?? groupLoading
+
   return (
     <dl
       className={cn(recordGroupRowVariants({ align }), className)}
       data-align={align}
+      data-loading={isLoading ? 'true' : undefined}
       data-slot="record-group-row"
     >
       <dt
@@ -32,13 +41,18 @@ export function RecordGroupRow({
         <span className="truncate">{label}</span>
       </dt>
       <dd
+        aria-busy={isLoading ? 'true' : undefined}
         className={recordGroupRowValueVariants({
           align,
           leading: Boolean(leading),
         })}
         data-slot="record-group-row-value"
       >
-        {children}
+        {isLoading ? (
+          <Skeleton aria-hidden className="h-4 w-24 max-w-full" />
+        ) : (
+          children
+        )}
       </dd>
     </dl>
   )

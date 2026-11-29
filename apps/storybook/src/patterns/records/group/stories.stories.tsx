@@ -1,27 +1,36 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { RecordGroupVariant } from '@tc96/ui/patterns'
 import { RecordGroupCanvas } from './record-group-canvas.tsx'
 import {
   type RecordGroupControls,
   recordGroupControlArgs,
   recordGroupControlArgTypes,
+  recordGroupVariants,
 } from './record-group-controls.ts'
 import { ComposedRecordGroup } from './record-group-layouts.tsx'
 
+const excludedControls = [
+  'actionsAlign',
+  'chevron',
+  'collapsible',
+  'defaultOpen',
+  'empty',
+  'footer',
+  'variant',
+]
+
+const variantTitles: Record<RecordGroupVariant, string> = {
+  card: 'Card',
+  inset: 'Inset',
+  plain: 'Plain',
+}
+
 const meta = {
-  args: recordGroupControlArgs,
+  args: { ...recordGroupControlArgs, footer: false },
   argTypes: recordGroupControlArgTypes,
   decorators: [RecordGroupCanvas],
   parameters: {
-    controls: {
-      exclude: [
-        'actionsAlign',
-        'chevron',
-        'collapsible',
-        'defaultOpen',
-        'empty',
-        'variant',
-      ],
-    },
+    controls: { exclude: excludedControls },
   },
   render: (args) => <ComposedRecordGroup {...args} />,
   tags: ['!autodocs'],
@@ -32,24 +41,22 @@ export default meta
 
 type Story = StoryObj<RecordGroupControls>
 
-export const Default: Story = {}
-
-export const Card: Story = {
-  args: { variant: 'card' },
-}
-
-export const Inset: Story = {
-  args: { variant: 'inset' },
-}
-
-export const ActionsAlignStart: Story = {
-  args: { actionsAlign: 'start' },
-  name: 'actionsAlign start',
-}
-
-export const ChevronEnd: Story = {
-  args: { chevron: 'end' },
-  name: 'chevron end',
+export const Variants: Story = {
+  parameters: {
+    controls: { exclude: [...excludedControls, 'title'] },
+  },
+  render: (args) => (
+    <div className="flex flex-col gap-6">
+      {recordGroupVariants.map((variant) => (
+        <ComposedRecordGroup
+          {...args}
+          key={variant}
+          title={variantTitles[variant]}
+          variant={variant}
+        />
+      ))}
+    </div>
+  ),
 }
 
 export const Empty: Story = {
@@ -58,14 +65,4 @@ export const Empty: Story = {
 
 export const Loading: Story = {
   args: { loading: true },
-}
-
-export const NotCollapsible: Story = {
-  args: { collapsible: false },
-  name: 'collapsible false',
-}
-
-export const Closed: Story = {
-  args: { defaultOpen: false },
-  name: 'defaultOpen false',
 }

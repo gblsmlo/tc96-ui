@@ -88,7 +88,7 @@ export const recordGroupControlArgTypes: Partial<
   loading: {
     control: 'boolean',
     description:
-      'Sets `loading`, which replaces the rows with three skeleton rows named "Loading the details" and hides `footer`.',
+      'Sets `loading`: every row keeps its label and shows a skeleton in place of its value, the hidden status is named "Loading the details" and `footer` hides.',
   },
   title: {
     control: 'text',
