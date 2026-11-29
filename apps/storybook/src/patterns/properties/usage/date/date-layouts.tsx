@@ -3,8 +3,8 @@ import { Badge } from '@tc96/ui/badge'
 import { Button } from '@tc96/ui/button'
 import { Calendar } from '@tc96/ui/calendar'
 import { Input } from '@tc96/ui/input'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { DateProperty, type DatePropertyProps } from '@tc96/ui/patterns'
-import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 import { Popover, PopoverPopup, PopoverTrigger } from '@tc96/ui/popover'
 import { useState } from 'react'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
@@ -103,7 +103,7 @@ export function DateAndTimeBadge({
           />
         }
       >
-        <propertyDisplayIcons.date aria-hidden className="size-3" />
+        <propertyIcons.date aria-hidden className="size-3" />
         <span className="truncate">{label}</span>
       </PopoverTrigger>
       <PopoverPopup

@@ -1,3 +1,4 @@
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import {
   Checklist,
   type ChecklistItem,
@@ -86,7 +87,7 @@ const statusFilters = [
   {
     allLabel: 'Todas',
     id: 'status',
-    label: 'Status',
+    label: propertyLabels.status,
     options: [
       { label: 'Abertas', value: 'open' },
       { label: 'Concluídas', value: 'done' },
@@ -100,7 +101,7 @@ export const useStatusFilter = (label: string) => {
   >({})
   const status = filterValues?.status ?? []
   const filter: ChecklistProps['filter'] = {
-    clearLabel: 'Limpar filtros',
+    clearLabel: viewSettingsLabels.clearFilters,
     filterLabel: 'Filtros',
     filters: statusFilters,
     filterValues,

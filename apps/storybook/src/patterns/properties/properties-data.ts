@@ -1,27 +1,28 @@
-import type { PersonPropertyOption, PropertyOption } from '@tc96/ui/patterns'
 import {
+  enVocabularyLabels,
   type PriorityLevel,
-  priorityMeta,
-  type WorkflowStatus,
-  workflowStatusMeta,
-} from '@tc96/ui/property-meta'
+  priorityAppearance,
+  type StatusCategory,
+  statusAppearance,
+} from '@tc96/ui/lib/vocabulary'
+import type { PersonPropertyOption, PropertyOption } from '@tc96/ui/patterns'
 
-export const statusOptions: readonly PropertyOption<WorkflowStatus>[] = (
+export const statusOptions: readonly PropertyOption<StatusCategory>[] = (
   [
-    ['todo', 'To do'],
-    ['in-progress', 'In progress'],
-    ['done', 'Done'],
-    ['canceled', 'Canceled'],
+    ['todo', enVocabularyLabels.status.todo],
+    ['in-progress', enVocabularyLabels.status['in-progress']],
+    ['done', enVocabularyLabels.status.done],
+    ['canceled', enVocabularyLabels.status.canceled],
   ] as const
-).map(([value, label]) => ({ ...workflowStatusMeta[value], label, value }))
+).map(([value, label]) => ({ ...statusAppearance[value], label, value }))
 
 export const priorityOptions: readonly PropertyOption<PriorityLevel>[] = (
   [
-    ['high', 'High'],
-    ['medium', 'Medium'],
-    ['low', 'Low'],
+    ['high', enVocabularyLabels.priority.high],
+    ['medium', enVocabularyLabels.priority.medium],
+    ['low', enVocabularyLabels.priority.low],
   ] as const
-).map(([value, label]) => ({ ...priorityMeta[value], label, value }))
+).map(([value, label]) => ({ ...priorityAppearance[value], label, value }))
 
 export const people: readonly PersonPropertyOption[] = [
   { label: 'Bruno Lima', value: 'person-1' },

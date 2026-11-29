@@ -67,7 +67,7 @@ The toolbar with the heading, the search, Configurações and Nova tarefa, the t
 | --- | --- | --- |
 | `id` | `string` | Identifies the row and the key of `expanded`; unique across parents and sub-tasks. |
 | `title` | `string` | The task cell, struck through when the status is `done`. |
-| `status` | `'backlog' \| 'todo' \| 'inProgress' \| 'review' \| 'done'` | The read-only status property with its icon, and the check icon of the task cell. |
+| `status` | `'backlog' \| 'todo' \| 'in-progress' \| 'in-review' \| 'done'` | The read-only status property with its icon, and the check icon of the task cell. |
 | `assignee` | `{ id; label; imageUrl? }` | The avatar and the name. |
 | `priority` | `'urgent' \| 'high' \| 'medium' \| 'low'` | The read-only priority property, shared by every data block (`shared/properties/data-priority.ts`), and the Prioridade filter. |
 | `project` | `string` | The read-only project text property and the Projeto filter, whose options come from every task and sub-task. |
@@ -89,7 +89,7 @@ The toolbar with the heading, the search, Configurações and Nova tarefa, the t
 | `allOptions`, `clearFilters` | `string` | `"Todas"`, `"Limpar filtros"` |
 | `expand`, `collapse` | `(task: string) => string` | `"Expandir subtarefas de …"`, `"Recolher subtarefas de …"`; the name of the expand button |
 | `columns` | `Record<Projects2ColumnId, string>` | `"Tarefa"`, `"Status"`, `"Responsável"`, `"Prioridade"`, `"Projeto"`, `"Ações"` |
-| `statuses` | `Record<Projects2Status, string>` | `"Backlog"`, `"A fazer"`, `"Em andamento"`, `"Em revisão"`, `"Concluída"` |
+| `statuses` | `Record<Projects2Status, string>` | `statusLabels` from `@tc96/ui/lib/vocabulary` (`"Backlog"`, `"A fazer"`, `"Em andamento"`, `"Em revisão"`, `"Concluído"`) |
 | `priorities` | `Record<Projects2Priority, string>` | `"Urgente"`, `"Alta"`, `"Média"`, `"Baixa"` |
 | `rowActionsFor` | `(task: string) => string` | `"Ações de …"`; the name of the row menu button |
 | `rowsPerPage` | `string` | `"Linhas por página"` |

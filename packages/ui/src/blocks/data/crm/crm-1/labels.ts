@@ -1,3 +1,4 @@
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import {
   defaultDataCollectionModeLabels,
   defaultDataCollectionSavedViewLabels,
@@ -14,7 +15,7 @@ export const defaultCrm1Labels: Crm1Labels = {
     include: 'Incluir arquivados',
     only: 'Somente arquivados',
   },
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   clearSelection: 'Limpar seleção',
   companies: {
     columns: {
@@ -22,7 +23,7 @@ export const defaultCrm1Labels: Crm1Labels = {
       name: 'Empresa',
       phone: 'Telefone',
       sector: 'Setor',
-      tags: 'Tags',
+      tags: propertyLabels.tags,
     },
     create: 'Nova empresa',
     empty: 'Nenhuma empresa cadastrada.',
@@ -38,10 +39,10 @@ export const defaultCrm1Labels: Crm1Labels = {
     toolbar: 'Controles de empresas',
   },
   copyEmail: 'Copiar e-mail',
-  display: 'Exibição',
+  display: viewSettingsLabels.display,
   errorDescription: 'Confira a busca e os filtros.',
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtrado por',
+  filters: viewSettingsLabels.filters,
   leadFilter: 'Leads',
   leadStatuses: {
     lost: 'Perdidos',
@@ -67,7 +68,7 @@ export const defaultCrm1Labels: Crm1Labels = {
       email: 'E-mail',
       name: 'Pessoa',
       phone: 'Telefone',
-      tags: 'Tags',
+      tags: propertyLabels.tags,
     },
     create: 'Nova pessoa',
     empty: 'Nenhuma pessoa cadastrada.',
@@ -87,19 +88,19 @@ export const defaultCrm1Labels: Crm1Labels = {
     ...defaultDataCollectionSavedViewLabels,
     savedViews: 'Minhas visões',
   },
-  savePreference: 'Salvar preferência',
+  savePreference: viewSettingsLabels.savePreference,
   selectRecord: (name) => `Selecionar ${name}`,
   selectedCount: (count) =>
     `${count} ${count === 1 ? 'selecionada' : 'selecionadas'}`,
   setSector: 'Definir setor',
   sort: 'Ordenar',
-  sortBy: 'Ordenação',
+  sortBy: viewSettingsLabels.sortBy,
   sorts: {
     created_desc: 'Mais recentes',
     name_asc: 'Nome (A–Z)',
     name_desc: 'Nome (Z–A)',
   },
-  tags: 'Tags',
+  tags: propertyLabels.tags,
   unarchive: 'Desarquivar',
   viewCountName: (label, count) =>
     `${label}, ${count} ${count === 1 ? 'item' : 'itens'}`,

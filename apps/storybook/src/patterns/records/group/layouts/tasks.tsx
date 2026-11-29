@@ -17,6 +17,11 @@ import { Button } from '@tc96/ui/button'
 import { Checkbox } from '@tc96/ui/checkbox'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import {
+  propertyLabels,
+  statusLabels,
+  statusTextColor,
+} from '@tc96/ui/lib/vocabulary'
+import {
   Menu,
   MenuItem,
   MenuPopup,
@@ -69,7 +74,7 @@ const agendaFilters = [
   {
     allLabel: 'Todos os tipos',
     id: 'kind',
-    label: 'Tipo',
+    label: propertyLabels.type,
     options: agendaKinds,
   },
 ]
@@ -77,7 +82,7 @@ const agendaFilters = [
 const agendaSorts: readonly { label: string; value: AgendaSort }[] = [
   { label: 'Data mais próxima', value: 'date-asc' },
   { label: 'Data mais distante', value: 'date-desc' },
-  { label: 'Tipo', value: 'kind' },
+  { label: propertyLabels.type, value: 'kind' },
 ]
 
 const sortAgenda = (entries: readonly AgendaEntry[], sort: AgendaSort) =>
@@ -225,17 +230,17 @@ const todoFilters = [
   {
     allLabel: 'Todos os status',
     id: 'status',
-    label: 'Status',
+    label: propertyLabels.status,
     options: [
       { label: 'Em aberto', value: 'open' },
       { label: 'Vencido', value: 'overdue' },
-      { label: 'Concluído', value: 'done' },
+      { label: statusLabels.done, value: 'done' },
     ],
   },
   {
     allLabel: 'Todos os responsáveis',
     id: 'responsible',
-    label: 'Responsável',
+    label: propertyLabels.owner,
     options: [
       { label: 'Ana Ribeiro', value: 'ana' },
       { label: 'Bruno Tavares', value: 'bruno' },
@@ -250,13 +255,13 @@ const todoSorts: readonly { label: string; value: TodoSort }[] = [
 
 const deadlineStatus = {
   filed: {
-    color: 'var(--success-foreground)',
+    color: statusTextColor('done'),
     label: 'Protocolado',
     todo: 'done',
   },
-  open: { color: 'var(--muted-foreground)', label: 'Em aberto', todo: 'open' },
+  open: { color: statusTextColor('todo'), label: 'Em aberto', todo: 'open' },
   overdue: {
-    color: 'var(--destructive-foreground)',
+    color: statusTextColor('blocked'),
     label: 'Vencido',
     todo: 'overdue',
   },
@@ -267,16 +272,16 @@ const deadlineStatus = {
 
 const processEventStatus = {
   done: {
-    color: 'var(--success-foreground)',
+    color: statusTextColor('done'),
     label: 'Realizado',
     todo: 'done',
   },
   scheduled: {
-    color: 'var(--info-foreground)',
+    color: statusTextColor('todo'),
     label: 'Agendado',
     todo: 'open',
   },
-  today: { color: 'var(--warning-foreground)', label: 'Hoje', todo: 'open' },
+  today: { color: statusTextColor('in-progress'), label: 'Hoje', todo: 'open' },
 } as const satisfies Record<
   EventStatus,
   { color: string; label: string; todo: TodoStatus }

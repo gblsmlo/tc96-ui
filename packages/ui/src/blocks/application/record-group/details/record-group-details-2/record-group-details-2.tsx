@@ -1,4 +1,6 @@
-'use client'
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
+
+;('use client')
 
 import {
   BellIcon,
@@ -71,7 +73,7 @@ export const defaultRecordGroupDetails2Labels: RecordGroupDetails2Labels = {
   date: {},
   empty: 'No schedule yet',
   fields: {
-    due: 'Due date',
+    due: enVocabularyLabels.property.dueDate,
     reminders: 'Reminders',
     repeat: 'Repeat',
     start: 'Start',

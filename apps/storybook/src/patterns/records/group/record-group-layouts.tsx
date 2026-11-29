@@ -5,6 +5,7 @@ import {
   UserIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   DateProperty,
   RecordGroup,
@@ -24,7 +25,7 @@ const typeFilter = [
   {
     allLabel: 'All types',
     id: 'type',
-    label: 'Type',
+    label: enVocabularyLabels.property.type,
     options: [
       { label: 'Request', value: 'request' },
       { label: 'Contract', value: 'contract' },
@@ -74,7 +75,7 @@ export function ComposedRecordGroup({
       filter={
         filter
           ? {
-              clearLabel: 'Clear filters',
+              clearLabel: enVocabularyLabels.viewSettings.clearFilters,
               filterLabel: 'Filters',
               filters: typeFilter,
               filterValues,

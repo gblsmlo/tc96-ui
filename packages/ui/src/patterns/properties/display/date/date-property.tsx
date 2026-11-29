@@ -3,6 +3,7 @@
 import type { DayPickerLocale } from '@daypicker/react'
 import { Calendar } from '@tc96/ui/calendar'
 import { formatDateTime } from '@tc96/ui/helpers/date'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { cn } from '@tc96/utils'
 import { useState } from 'react'
 import { emitChange, isEditable } from '../../shared/lib/property-change'
@@ -14,7 +15,6 @@ import type {
   PropertyChangeContext,
   PropertyPopoverDropdownPlacement,
 } from '../../shared/property-catalog'
-import { propertyDisplayIcons } from '../../shared/property-display-meta'
 import {
   type DatePropertyLabels,
   defaultPropertyAriaLabels,
@@ -138,7 +138,7 @@ export function DateProperty({
       }
       disabled={disabled}
       dropdownPlacement={dropdownPlacement}
-      icon={propertyDisplayIcons.date}
+      icon={propertyIcons.date}
       label={label}
       onOpenChange={setOpen}
       open={open}
@@ -190,7 +190,7 @@ export function DatePropertyBadge({
     displayLabel ?? formatDateProperty(value, fallback, locale, timeZone)
   const fullDate = tooltip ? formatFullDate(value, locale, timeZone) : null
 
-  const DateIcon = propertyDisplayIcons.date
+  const DateIcon = propertyIcons.date
   const surface = (
     <PropertySurface
       className={cn('max-w-full', isOverdue && 'font-medium', className)}

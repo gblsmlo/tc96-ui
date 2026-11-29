@@ -2,6 +2,7 @@ import type {
   RecordPreview10LabelsOverride,
   RecordPreview10Record,
 } from '@tc96/ui/blocks/application/record-preview/record-preview-10'
+import { statusLabels } from '@tc96/ui/lib/vocabulary'
 
 export const FAILURE_TIME_ZONE = 'America/Sao_Paulo'
 
@@ -53,7 +54,7 @@ export const failurePreviewLabels: RecordPreview10LabelsOverride = {
   },
   runStates: {
     dead: 'Falhou',
-    done: 'Concluída',
+    done: statusLabels.done,
     failed: 'Falhou, vai tentar de novo',
     queued: 'Na fila',
     running: 'Rodando',

@@ -1,5 +1,4 @@
-import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
-import type { DataOptionAppearance } from '../../shared/properties/types'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { Inventory2Status } from './types'
 
 export const inventory2Statuses: readonly Inventory2Status[] = [
@@ -8,8 +7,9 @@ export const inventory2Statuses: readonly Inventory2Status[] = [
   'archived',
 ]
 
-export const inventory2StatusAppearance = {
-  active: { icon: propertyDisplayIcons.status, tone: 'success' },
-  archived: { icon: propertyDisplayIcons.status, tone: 'danger' },
-  draft: { icon: propertyDisplayIcons.status, tone: 'warning' },
-} as const satisfies Record<Inventory2Status, DataOptionAppearance>
+export const inventory2StatusAppearance =
+  defineStatusAppearance<Inventory2Status>({
+    active: 'in-progress',
+    archived: 'canceled',
+    draft: 'backlog',
+  })

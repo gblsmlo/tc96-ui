@@ -1,9 +1,10 @@
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import { defaultTasksLabels, resolveTasksLabels } from '../shared/labels'
 import type { Tasks5Labels, Tasks5LabelsOverride } from './types'
 
 export const defaultTasks5Labels: Tasks5Labels = {
   ...defaultTasksLabels,
-  savePreference: 'Save preference',
+  savePreference: enVocabularyLabels.viewSettings.savePreference,
 }
 
 export const resolveTasks5Labels = (

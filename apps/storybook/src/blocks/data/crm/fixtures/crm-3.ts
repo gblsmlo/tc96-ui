@@ -7,17 +7,18 @@ import type {
   Crm3Stage,
   Crm3View,
 } from '@tc96/ui/blocks/data/crm/crm-3'
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 
 export type Crm3StoryLabels = Omit<Crm3Labels, 'create' | 'title'>
 
 export const stages: Crm3Stage[] = [
-  { id: 'novo', label: 'Novo contato', tone: 'neutral' },
-  { id: 'qualificacao', label: 'Qualificação', tone: 'info' },
-  { id: 'reuniao', label: 'Reunião agendada', tone: 'info' },
-  { id: 'proposta', label: 'Proposta enviada', tone: 'warning' },
-  { id: 'negociacao', label: 'Negociação', tone: 'warning' },
-  { id: 'contrato', label: 'Contrato', tone: 'success' },
-  { id: 'triagem', inactive: true, label: 'Triagem', tone: 'neutral' },
+  { id: 'novo', label: 'Novo contato', category: 'backlog' },
+  { id: 'qualificacao', label: 'Qualificação', category: 'todo' },
+  { id: 'reuniao', label: 'Reunião agendada', category: 'in-progress' },
+  { id: 'proposta', label: 'Proposta enviada', category: 'in-review' },
+  { id: 'negociacao', label: 'Negociação', category: 'in-review' },
+  { id: 'contrato', label: 'Contrato', category: 'done' },
+  { id: 'triagem', inactive: true, label: 'Triagem', category: 'backlog' },
 ]
 
 export const owners: Crm3Person[] = [
@@ -242,16 +243,16 @@ export const crm3Labels: Crm3StoryLabels = {
   },
   boardHasMore:
     'Algumas etapas mostram só os primeiros leads. Filtre ou use a tabela para ver o resto.',
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   clearSelection: 'Limpar seleção',
   columns: {
     contact: 'Contato',
     nextAction: 'Próxima ação',
-    nextActionAt: 'Prazo',
+    nextActionAt: propertyLabels.dueDate,
     origin: 'Origem',
-    owner: 'Responsável',
-    stage: 'Etapa',
-    tags: 'Tags',
+    owner: propertyLabels.owner,
+    stage: propertyLabels.stage,
+    tags: propertyLabels.tags,
     title: 'Lead',
     value: 'Valor',
   },
@@ -264,17 +265,17 @@ export const crm3Labels: Crm3StoryLabels = {
   filterBy: {
     archived: 'Arquivados',
     origin: 'Origem',
-    owner: 'Responsável',
-    stage: 'Etapa',
-    tags: 'Tags',
+    owner: propertyLabels.owner,
+    stage: propertyLabels.stage,
+    tags: propertyLabels.tags,
   },
-  filterProperties: 'Filtrado por',
+  filterProperties: viewSettingsLabels.filters,
   group: 'Agrupar',
-  groupBy: 'Agrupamento',
+  groupBy: viewSettingsLabels.groupBy,
   groupings: {
     origin: 'Origem',
-    owner: 'Responsável',
-    stage: 'Etapa',
+    owner: propertyLabels.owner,
+    stage: propertyLabels.stage,
   },
   layout: 'Visualização',
   layoutBy: 'Exibir como',
@@ -324,7 +325,7 @@ export const crm3Labels: Crm3StoryLabels = {
     count === 1 ? '1 lead selecionado' : `${count} leads selecionados`,
   selectionActions: 'Ações dos leads selecionados',
   sort: 'Ordenar',
-  sortBy: 'Ordenação',
+  sortBy: viewSettingsLabels.sortBy,
   sorts: {
     created: 'Mais recentes',
     'next-action': 'Próxima ação mais próxima',

@@ -1,4 +1,6 @@
-'use client'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
+
+;('use client')
 
 import {
   ArrowSquareOutIcon,
@@ -17,7 +19,6 @@ import {
   PaperclipIcon,
   PhoneIcon,
   type Icon as PhosphorIcon,
-  RadioButtonIcon,
   SigmaIcon,
   TagSimpleIcon,
   TextHOneIcon,
@@ -34,7 +35,7 @@ export const DATA_GRID_COLUMN_TYPE_ICONS = {
   number: HashIcon,
   select: ListBulletsIcon,
   'multi-select': TagSimpleIcon,
-  status: RadioButtonIcon,
+  status: propertyIcons.status,
   date: CalendarBlankIcon,
   formula: SigmaIcon,
   relation: LinkSimpleIcon,

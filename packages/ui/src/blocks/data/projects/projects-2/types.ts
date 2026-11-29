@@ -1,3 +1,4 @@
+import type { StatusCategory } from '@tc96/ui/lib/vocabulary'
 import type { DataPriority } from '../../shared/properties/data-priority'
 import type {
   TableLoadLabels,
@@ -8,12 +9,10 @@ import type {
 
 export type Projects2View = 'active' | 'all' | 'backlog'
 
-export type Projects2Status =
-  | 'backlog'
-  | 'done'
-  | 'inProgress'
-  | 'review'
-  | 'todo'
+export type Projects2Status = Extract<
+  StatusCategory,
+  'backlog' | 'done' | 'in-progress' | 'in-review' | 'todo'
+>
 
 export type Projects2Priority = DataPriority
 

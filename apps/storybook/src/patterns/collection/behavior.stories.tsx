@@ -10,6 +10,7 @@ import {
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
+import { statusLabels } from '@tc96/ui/lib/vocabulary'
 import { MenuItem } from '@tc96/ui/menu'
 import {
   type CollectionDataTableViewProps,
@@ -67,8 +68,8 @@ const statusGrouping = {
   id: 'status',
   label: 'Status',
   options: [
-    { id: 'todo', label: 'A fazer' },
-    { id: 'done', label: 'Concluído' },
+    { id: 'todo', label: statusLabels.todo },
+    { id: 'done', label: statusLabels.done },
   ],
   setGroupId: (record: Item, groupId: string | null): Item =>
     groupId === 'todo' || groupId === 'done'

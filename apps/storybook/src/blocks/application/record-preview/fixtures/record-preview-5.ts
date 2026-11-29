@@ -4,6 +4,7 @@ import type {
   RecordPreview5Record,
   RecordPreview5TypeColors,
 } from '@tc96/ui/blocks/application/record-preview/record-preview-5'
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
 
 export const documentsPreviewLabels: RecordPreview5LabelsOverride = {
@@ -14,16 +15,16 @@ export const documentsPreviewLabels: RecordPreview5LabelsOverride = {
   expand: 'Abrir em tela completa',
   fields: {
     address: 'Endereço',
-    createdAt: 'Criado em',
+    createdAt: propertyLabels.createdAt,
     location: 'Vinculado a',
     name: 'Nome',
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     pinned: 'Fixado',
     size: 'Tamanho',
     type: 'Tipo',
     updatedAt: 'Atualizado em',
   },
-  groups: { properties: 'Propriedades', record: 'Registro' },
+  groups: { properties: viewSettingsLabels.properties, record: 'Registro' },
   noAddress: 'Sem endereço',
   more: 'Mais ações',
   noLocation: 'Sem vínculo',

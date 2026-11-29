@@ -14,6 +14,11 @@ import {
 import { Button } from '@tc96/ui/button'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import {
+  propertyLabels,
+  statusLabels,
+  statusTextColor,
+} from '@tc96/ui/lib/vocabulary'
+import {
   Menu,
   MenuItem,
   MenuPopup,
@@ -133,7 +138,7 @@ const filters = [
   {
     allLabel: 'Todos os tipos',
     id: 'type',
-    label: 'Tipo',
+    label: propertyLabels.type,
     options: recordTypes.map(({ label, value }) => ({ label, value })),
   },
 ]
@@ -248,11 +253,11 @@ const groupsOf = (list: readonly RelatedRecord[], sort: RelationsSort) =>
   })
 
 const recordStatus: Record<RecordStatus, { color: string; label: string }> = {
-  active: { color: 'var(--info-foreground)', label: 'Em andamento' },
-  new: { color: 'var(--muted-foreground)', label: 'Novo' },
-  paused: { color: 'var(--warning-foreground)', label: 'Suspenso' },
-  qualified: { color: 'var(--success-foreground)', label: 'Qualificado' },
-  todo: { color: 'var(--muted-foreground)', label: 'A fazer' },
+  active: { color: statusTextColor('in-progress'), label: 'Em andamento' },
+  new: { color: statusTextColor('backlog'), label: 'Novo' },
+  paused: { color: statusTextColor('todo'), label: 'Suspenso' },
+  qualified: { color: statusTextColor('done'), label: 'Qualificado' },
+  todo: { color: statusTextColor('todo'), label: statusLabels.todo },
 }
 
 export function TypeFrame({

@@ -9,6 +9,7 @@ import type {
   RecordGroupActivity3Entry,
   RecordGroupActivity3Labels,
 } from '@tc96/ui/blocks/application/record-group/activity/record-group-activity-3'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type {
   RecordGroupAddItem,
   RecordGroupFilterField,
@@ -104,10 +105,10 @@ export const agendaFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos os tipos',
     id: 'kind',
-    label: 'Tipo',
+    label: propertyLabels.type,
     options: [
       { label: 'Tarefa', value: 'task' },
-      { label: 'Prazo', value: 'deadline' },
+      { label: propertyLabels.dueDate, value: 'deadline' },
       { label: 'Compromisso', value: 'appointment' },
     ],
   },

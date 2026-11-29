@@ -1,3 +1,4 @@
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import { mergeRecordPreviewLabels } from '../shared/merge-labels'
 import type {
   RecordPreview6Labels,
@@ -15,10 +16,10 @@ export const defaultRecordPreview6Labels: RecordPreview6Labels = {
     category: 'Category',
     contract: 'Contract',
     costCenter: 'Cost center',
-    due: 'Due date',
+    due: enVocabularyLabels.property.dueDate,
     installment: 'Installment',
     payer: 'Payer',
-    responsible: 'Owner',
+    responsible: enVocabularyLabels.property.owner,
     situation: 'Situation',
     target: 'Case or lawsuit',
     type: 'Type',
@@ -48,7 +49,7 @@ export const defaultRecordPreview6Labels: RecordPreview6Labels = {
   select: {},
   settle: 'Settle',
   situations: {
-    canceled: 'Canceled',
+    canceled: enVocabularyLabels.status.canceled,
     open: 'Open',
     overdue: 'Overdue',
     renegotiated: 'Renegotiated',

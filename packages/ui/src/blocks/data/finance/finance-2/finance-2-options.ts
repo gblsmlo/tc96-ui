@@ -1,5 +1,4 @@
-import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
-import type { DataOptionAppearance } from '../../shared/properties/types'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { Finance2Status } from './types'
 
 export const finance2Statuses: readonly Finance2Status[] = [
@@ -9,9 +8,9 @@ export const finance2Statuses: readonly Finance2Status[] = [
   'failed',
 ]
 
-export const finance2StatusAppearance = {
-  failed: { icon: propertyDisplayIcons.status, tone: 'danger' },
-  pending: { icon: propertyDisplayIcons.status, tone: 'warning' },
-  refunded: { icon: propertyDisplayIcons.status, tone: 'neutral' },
-  settled: { icon: propertyDisplayIcons.status, tone: 'success' },
-} as const satisfies Record<Finance2Status, DataOptionAppearance>
+export const finance2StatusAppearance = defineStatusAppearance<Finance2Status>({
+  failed: 'blocked',
+  pending: 'todo',
+  refunded: 'canceled',
+  settled: 'done',
+})

@@ -1,34 +1,16 @@
-import {
-  CheckCircleIcon,
-  CircleDashedIcon,
-  CircleHalfIcon,
-  type Icon,
-  XCircleIcon,
-} from '@phosphor-icons/react'
 import type {
   SettingsCatalog5Group,
   SettingsCatalog5Status,
 } from '@tc96/ui/blocks/application/settings/catalog/settings-catalog-5'
-
-export type SettingsCatalog5IconName =
-  | 'check-circle'
-  | 'circle-dashed'
-  | 'circle-half'
-  | 'x-circle'
+import { propertyToneClassName } from '@tc96/ui/lib/property-tone'
+import { type StatusCategory, statusAppearance } from '@tc96/ui/lib/vocabulary'
 
 export interface SettingsCatalog5Wire {
   id: string
-  statuses: (Omit<SettingsCatalog5Status, 'icon'> & {
-    iconName: SettingsCatalog5IconName
+  statuses: (Omit<SettingsCatalog5Status, 'icon' | 'toneClassName'> & {
+    category: StatusCategory
   })[]
   title: string
-}
-
-const icons: Record<SettingsCatalog5IconName, Icon> = {
-  'check-circle': CheckCircleIcon,
-  'circle-dashed': CircleDashedIcon,
-  'circle-half': CircleHalfIcon,
-  'x-circle': XCircleIcon,
 }
 
 export const settingsCatalog5Wire: SettingsCatalog5Wire[] = [
@@ -36,19 +18,16 @@ export const settingsCatalog5Wire: SettingsCatalog5Wire[] = [
     id: 'group-ativos',
     statuses: [
       {
-        iconName: 'circle-dashed',
+        category: 'backlog',
         id: 'status-rascunho',
         label: 'Rascunho',
         projects: 3,
-        toneClassName: 'bg-muted text-muted-foreground',
       },
       {
-        iconName: 'circle-half',
+        category: 'in-progress',
         id: 'status-em-andamento',
         label: 'Em andamento',
         projects: 12,
-        toneClassName:
-          'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300',
       },
     ],
     title: 'Ativos',
@@ -57,19 +36,15 @@ export const settingsCatalog5Wire: SettingsCatalog5Wire[] = [
     id: 'group-encerrados',
     statuses: [
       {
-        iconName: 'check-circle',
+        category: 'done',
         id: 'status-concluido',
         label: 'Concluído',
         projects: 1,
-        toneClassName:
-          'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300',
       },
       {
-        iconName: 'x-circle',
+        category: 'canceled',
         id: 'status-cancelado',
         label: 'Cancelado',
-        toneClassName:
-          'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300',
       },
     ],
     title: 'Encerrados',
@@ -81,9 +56,10 @@ export const toSettingsCatalog5Groups = (
 ): SettingsCatalog5Group[] =>
   wire.map(({ statuses, ...group }) => ({
     ...group,
-    statuses: statuses.map(({ iconName, ...status }) => ({
+    statuses: statuses.map(({ category, ...status }) => ({
       ...status,
-      icon: icons[iconName],
+      icon: statusAppearance[category].icon,
+      toneClassName: propertyToneClassName[statusAppearance[category].tone],
     })),
   }))
 

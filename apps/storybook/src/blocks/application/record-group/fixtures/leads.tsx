@@ -2,6 +2,7 @@ import type {
   RecordGroupLead2Entry,
   RecordGroupLead2Labels,
 } from '@tc96/ui/blocks/application/record-group/lead/record-group-lead-2'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type {
   RecordGroupFilterField,
   RecordGroupFilterOption,
@@ -56,7 +57,7 @@ export const leadFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos os status',
     id: 'status',
-    label: 'Status',
+    label: propertyLabels.status,
     options: [
       { label: 'Aberto', value: 'open' },
       { label: 'Ganho', value: 'won' },

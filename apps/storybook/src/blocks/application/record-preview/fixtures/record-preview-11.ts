@@ -2,6 +2,7 @@ import type {
   RecordPreview11LabelsOverride,
   RecordPreview11Record,
 } from '@tc96/ui/blocks/application/record-preview/record-preview-11'
+import { statusLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 
 export const RUN_TIME_ZONE = 'America/Sao_Paulo'
 
@@ -20,7 +21,7 @@ export const runPreviewLabels: RecordPreview11LabelsOverride = {
     startedAt: 'Início',
     state: 'Situação',
   },
-  groups: { properties: 'Propriedades', result: 'Resultado' },
+  groups: { properties: viewSettingsLabels.properties, result: 'Resultado' },
   kinds: {
     'court-sweep': 'Varredura do DJEN',
     'lawsuit-import': 'Importação',
@@ -33,7 +34,7 @@ export const runPreviewLabels: RecordPreview11LabelsOverride = {
   simulated: 'Simulado',
   states: {
     dead: 'Falhou',
-    done: 'Concluída',
+    done: statusLabels.done,
     failed: 'Falhou, vai tentar de novo',
     queued: 'Na fila',
     running: 'Rodando',

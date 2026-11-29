@@ -1,13 +1,11 @@
 import {
   CalendarDotsIcon,
   CalendarIcon,
-  CellSignalHighIcon,
   ClockCounterClockwiseIcon,
   FunnelSimpleIcon,
   KanbanIcon,
   ListBulletsIcon,
   type Icon as PhosphorIcon,
-  RadioButtonIcon,
   RowsIcon,
   SortAscendingIcon,
   StackIcon,
@@ -15,6 +13,7 @@ import {
 } from '@phosphor-icons/react'
 import { Badge } from '@tc96/ui/badge'
 import { Button } from '@tc96/ui/button'
+import { propertyIcons, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   Menu,
   MenuItem,
@@ -63,12 +62,12 @@ const views: readonly { icon: PhosphorIcon; label: string; value: TaskView }[] =
 const sortOptions: readonly ViewSettingsOption<TaskSort>[] = [
   {
     icon: <CalendarDotsIcon aria-hidden="true" />,
-    label: 'Prazo',
+    label: propertyLabels.dueDate,
     value: 'due',
   },
   {
-    icon: <CellSignalHighIcon aria-hidden="true" />,
-    label: 'Prioridade',
+    icon: <propertyIcons.priority aria-hidden="true" />,
+    label: propertyLabels.priority,
     value: 'priority',
   },
   {
@@ -81,18 +80,18 @@ const sortOptions: readonly ViewSettingsOption<TaskSort>[] = [
 const groupingOptions: readonly ViewSettingsOption<TaskGrouping>[] = [
   { icon: <RowsIcon aria-hidden="true" />, label: 'Nenhum', value: 'none' },
   {
-    icon: <RadioButtonIcon aria-hidden="true" />,
-    label: 'Status',
+    icon: <propertyIcons.status aria-hidden="true" />,
+    label: propertyLabels.status,
     value: 'status',
   },
   {
-    icon: <CellSignalHighIcon aria-hidden="true" />,
-    label: 'Prioridade',
+    icon: <propertyIcons.priority aria-hidden="true" />,
+    label: propertyLabels.priority,
     value: 'priority',
   },
   {
     icon: <UserIcon aria-hidden="true" />,
-    label: 'Responsável',
+    label: propertyLabels.owner,
     value: 'assignee',
   },
 ]
@@ -210,14 +209,14 @@ export function ViewMenusToolbar() {
           >
             <ViewSettingsSection label="Filtrado por">
               <ViewSettingsSubmenu
-                icon={RadioButtonIcon}
+                icon={propertyIcons.status}
                 label="Status"
                 onValueChange={setStatus}
                 options={statusOptions}
                 value={status}
               />
               <ViewSettingsSubmenu
-                icon={CellSignalHighIcon}
+                icon={propertyIcons.priority}
                 label="Prioridade"
                 onValueChange={setPriority}
                 options={priorityOptions}

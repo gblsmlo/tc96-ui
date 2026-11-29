@@ -2,6 +2,12 @@ import type {
   TasksLabels,
   TasksSortColumn,
 } from '@tc96/ui/blocks/data/tasks/shared'
+import {
+  priorityLabels,
+  propertyLabels,
+  statusLabels,
+  viewSettingsLabels,
+} from '@tc96/ui/lib/vocabulary'
 
 const sortColumnNames = {
   due: 'prazo',
@@ -16,16 +22,16 @@ export const tasksLabelsPtBR: TasksLabels = {
     count === 1 ? 'Filtrar, 1 ativo' : `Filtrar, ${count} ativos`,
   changeStatus: (status) => `Status: ${status}. Alterar status`,
   clearDate: 'Limpar data',
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   clearSelection: 'Limpar seleção',
   columns: {
     assignees: 'Responsáveis',
     creator: 'Criada por',
-    due: 'Prazo',
+    due: propertyLabels.dueDate,
     kind: 'Projeto',
-    priority: 'Prioridade',
-    status: 'Status',
-    tags: 'Tags',
+    priority: propertyLabels.priority,
+    status: propertyLabels.status,
+    tags: propertyLabels.tags,
     title: 'Tarefa',
     updated: 'Atualizada',
   },
@@ -38,18 +44,18 @@ export const tasksLabelsPtBR: TasksLabels = {
   errorTitle: 'Não foi possível carregar as tarefas',
   filter: 'Filtrar',
   filterBy: {
-    assignee: 'Responsável',
+    assignee: propertyLabels.owner,
     kind: 'Projeto',
-    priority: 'Prioridade',
-    status: 'Status',
+    priority: propertyLabels.priority,
+    status: propertyLabels.status,
   },
   group: 'Agrupar',
-  groupBy: 'Agrupamento',
+  groupBy: viewSettingsLabels.groupBy,
   groupings: {
     kind: 'Projeto',
     none: 'Nenhum',
-    priority: 'Prioridade',
-    status: 'Status',
+    priority: propertyLabels.priority,
+    status: propertyLabels.status,
   },
   groupToggle: (group, collapsed) =>
     collapsed ? `Expandir ${group}` : `Recolher ${group}`,
@@ -66,7 +72,7 @@ export const tasksLabelsPtBR: TasksLabels = {
   noCreator: 'Sem autor',
   noDue: 'Sem prazo',
   noKind: 'Sem projeto',
-  noPriority: 'Sem prioridade',
+  noPriority: priorityLabels.none,
   noResult: 'Nenhuma tarefa com esses filtros.',
   openTask: (title) => `Abrir tarefa: ${title}`,
   peoplePicker: {
@@ -76,12 +82,7 @@ export const tasksLabelsPtBR: TasksLabels = {
     loading: 'Carregando pessoas…',
     remove: 'Remover',
   },
-  priorities: {
-    high: 'Alta',
-    low: 'Baixa',
-    medium: 'Média',
-    urgent: 'Urgente',
-  },
+  priorities: priorityLabels,
   retry: 'Tentar novamente',
   savedViews: {
     create: 'Salvar visualização',
@@ -101,7 +102,7 @@ export const tasksLabelsPtBR: TasksLabels = {
   selectionActions: 'Ações das tarefas selecionadas',
   selectTask: (title) => `Selecionar ${title}`,
   sort: 'Ordenar',
-  sortBy: 'Ordenação',
+  sortBy: viewSettingsLabels.sortBy,
   sortColumn: (column, direction) =>
     direction === 'asc'
       ? `Ordenar por ${sortColumnNames[column]}, crescente`
@@ -109,19 +110,14 @@ export const tasksLabelsPtBR: TasksLabels = {
         ? `Ordenar por ${sortColumnNames[column]}, decrescente`
         : `Ordenar por ${sortColumnNames[column]}`,
   sorts: {
-    due: 'Prazo',
+    due: propertyLabels.dueDate,
     kind: 'Projeto',
-    priority: 'Prioridade',
+    priority: propertyLabels.priority,
     title: 'Título',
     updated: 'Atualização',
   },
-  status: 'Status',
-  statuses: {
-    canceled: 'Cancelada',
-    done: 'Concluída',
-    'in-progress': 'Em andamento',
-    todo: 'A fazer',
-  },
+  status: propertyLabels.status,
+  statuses: statusLabels,
   tagPicker: {
     add: 'Adicionar tag',
     count: (count) => (count > 1 ? `+${count - 1}` : '+'),

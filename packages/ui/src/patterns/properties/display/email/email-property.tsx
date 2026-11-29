@@ -2,6 +2,7 @@
 
 import { XIcon } from '@phosphor-icons/react'
 import { Input } from '@tc96/ui/input'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { Popover, PopoverTrigger } from '@tc96/ui/popover'
 import { cn } from '@tc96/utils'
 import { useState } from 'react'
@@ -10,7 +11,6 @@ import { createEntryParser } from '../../shared/lib/entry-parser'
 import { emitChange, isEditable } from '../../shared/lib/property-change'
 import { PropertyAddTrigger } from '../../shared/property-add-trigger'
 import type { PropertyListChangeContext } from '../../shared/property-catalog'
-import { propertyDisplayIcons } from '../../shared/property-display-meta'
 import { PropertyEntryForm } from '../../shared/property-entry-form'
 import {
   defaultPropertyAriaLabels,
@@ -28,7 +28,7 @@ import { EditableText } from '../editable-text/index'
 import { IconLabelProperty } from '../icon-label/icon-label-property'
 import { emailAddressSchema } from './email-address'
 
-const EmailIcon = propertyDisplayIcons.email
+const EmailIcon = propertyIcons.email
 
 type EmailChangeContext = PropertyListChangeContext<string, string>
 

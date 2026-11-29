@@ -1,3 +1,4 @@
+import type { StatusCategory } from '@tc96/ui/lib/vocabulary'
 import type { CollectionLayout } from '@tc96/ui/patterns/collection/core'
 import type {
   PeoplePropertyLabels,
@@ -19,7 +20,10 @@ export type TasksMode = Extract<
   'datatable' | 'kanban' | 'list'
 >
 
-export type TasksStatus = 'canceled' | 'done' | 'in-progress' | 'todo'
+export type TasksStatus = Extract<
+  StatusCategory,
+  'canceled' | 'done' | 'in-progress' | 'todo'
+>
 
 export type TasksPriority = DataPriority
 

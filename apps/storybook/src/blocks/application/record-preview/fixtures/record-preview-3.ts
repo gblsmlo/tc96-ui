@@ -4,17 +4,18 @@ import type {
   RecordPreview3Person,
   RecordPreview3Record,
 } from '@tc96/ui/blocks/application/record-preview/record-preview-3'
+import {
+  priorityLabels,
+  propertyLabels,
+  statusLabels,
+  viewSettingsLabels,
+} from '@tc96/ui/lib/vocabulary'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
 
 export const tasksCatalogLabels: RecordPreview3CatalogLabels = {
-  priority: { high: 'Alta', low: 'Baixa', medium: 'Média', urgent: 'Urgente' },
-  status: {
-    canceled: 'Cancelada',
-    done: 'Concluída',
-    'in-progress': 'Em andamento',
-    todo: 'A fazer',
-  },
+  priority: priorityLabels,
+  status: statusLabels,
 }
 
 export const tasksPreviewLabels: RecordPreview3LabelsOverride = {
@@ -25,15 +26,15 @@ export const tasksPreviewLabels: RecordPreview3LabelsOverride = {
   fields: {
     assignees: 'Responsáveis',
     creator: 'Criado por',
-    due: 'Prazo',
+    due: propertyLabels.dueDate,
     kind: 'Projeto',
-    priority: 'Prioridade',
+    priority: propertyLabels.priority,
     updated: 'Atualizado em',
   },
-  groups: { properties: 'Propriedades', record: 'Registro' },
+  groups: { properties: viewSettingsLabels.properties, record: 'Registro' },
   noCreator: 'Sem autor',
   noKind: 'Sem projeto',
-  noPriority: 'Sem prioridade',
+  noPriority: priorityLabels.none,
   peoplePicker: {
     ...ptBRPropertyLabels.people,
     add: 'Adicionar responsável',

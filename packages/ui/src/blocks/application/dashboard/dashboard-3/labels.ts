@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { Dashboard3Labels } from './types'
 
 export const defaultDashboard3Labels: Dashboard3Labels = {
@@ -8,7 +9,7 @@ export const defaultDashboard3Labels: Dashboard3Labels = {
   columnMember: 'Equipe',
   columnRole: 'Função',
   columnShift: 'Turno',
-  columnStatus: 'Status',
+  columnStatus: propertyLabels.status,
   coverageOf: (name) => `Cobertura de ${name}`,
   crewTitle: 'Equipe do turno',
   description: 'Quem está escalado, o que falta cobrir e o que fazer agora.',

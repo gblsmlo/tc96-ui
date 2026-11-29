@@ -1,3 +1,4 @@
+import { enVocabularyLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import { mergeRecordPreviewLabels } from '../shared/merge-labels'
 import type {
   RecordPreview7Labels,
@@ -11,16 +12,16 @@ export const defaultRecordPreview7Labels: RecordPreview7Labels = {
   fallbackTitle: 'Matter',
   fields: {
     contract: 'Contract',
-    createdAt: 'Created',
+    createdAt: enVocabularyLabels.property.createdAt,
     id: 'ID',
     number: 'Number',
     phase: 'Phase',
-    responsible: 'Owner',
-    tags: 'Tags',
+    responsible: enVocabularyLabels.property.owner,
+    tags: propertyLabels.tags,
     updatedAt: 'Updated',
   },
   groups: {
-    properties: 'Properties',
+    properties: enVocabularyLabels.viewSettings.properties,
     record: 'Record',
   },
   noContract: 'No contract',

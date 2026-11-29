@@ -73,6 +73,7 @@ Files are kebab-case and named after what they export (`checklist-row.tsx` expor
 - **Layering:** imports only go down: `blocks` → `patterns` → `ui` (`components/`, `hooks/`, `lib/`) → `utils` (`helpers` is React-free). A pattern never imports a block, and a block imports only its own folder, its group's `shared/` and its category's `shared/` (`blocks/data/shared/`), never another block. Checked by `bun run boundaries:check`. Whether new code is a `ui` component, a pattern or a block, and which block category it takes, is decided with `docs/architecture/layer-decision-map.md` ([ADR 0009](.specs/adr/0009-blocks-layer.md)).
 - **`packages/ui/src/components` is repo-owned source** (ADR 0008, 2026-11-01). Its files start as COSS copies and may be edited, for example to drop unused variants and sizes. `bun run check:ui-registry` only checks that every file is listed in `packages/ui/ui.manifest.json` and every listed item exists. `bun run sync:coss <item>` adds new COSS items, records them in the manifest and refuses to overwrite a file. Themes and tokens belong to the consumer, not to `packages/ui`. A COSS component, menu items included, is changed in `packages/ui`; a pattern never recreates or wraps one to change how it looks (decided 2026-11-19).
 - **Overriding COSS styles needs a registered exception.** Any `className` that overrides a COSS component's border, radius, etc. must be listed with a reason in `scripts/override-exceptions.json`, or `bun run overrides:check` fails. Update the entry whenever the class changes.
+- **Vocabulary:** the icon, tone and default label of every status category, priority level, property and View Settings section come from `@tc96/ui/lib/vocabulary` (`packages/ui/src/lib/vocabulary.ts`, decided 2026-11-29, `.specs/ui-vocabulary/design.md`). A domain status points to a category with `defineStatusAppearance` and keeps its own label; options are built with `createStatusOptions`, `createPriorityOptions` or `createVocabularyOptions`. `bun run vocabulary:check` fails on a status or priority tone, color or label declared elsewhere; an exception goes to `scripts/vocabulary-exceptions.json` with its reason.
 - **Public API baseline:** adding or removing exports changes `docs/architecture/public-api-exports.json`. Regenerate with `bun scripts/verify-public-api.ts --record` and mention it in the summary, since the diff may include unrelated pending exports.
 - Pattern `shared/` code is internal; export through the pattern's `index.ts` only when it is meant to be public.
 - Every pattern carries its own `AGENTS.md` at `packages/ui/src/patterns/[<family>/]<pattern>/AGENTS.md`; a view with its own invariants may add one (`data-grid/AGENTS.md`). Read it before changing that pattern. `action-bar/AGENTS.md` and `toolbar/AGENTS.md` cover the components the root barrel exports outside a pattern, and a new pattern ships with its own file. The sections, in order: an opening paragraph, `Map`, `Dependents`, `Invariants`, `Styling`, `Verify`, `Pointers`; `properties/AGENTS.md` is the reference.
@@ -87,7 +88,7 @@ bun run typecheck            # tsc --noEmit
 bun run storybook:typecheck
 bun run lint:ci              # biome on scripts and registry
 bun run storybook:lint
-bun run check:ui-registry && bun run boundaries:check && bun run overrides:check
+bun run check:ui-registry && bun run boundaries:check && bun run overrides:check && bun run vocabulary:check
 bun run verify:public-api
 bun run test                 # helpers, boundaries, patterns, blocks, registry
 bun run test:scope <pattern>  # one pattern folder (records/dialog): biome, bun test, checks, plays in light theme; scripts/scopes.json adds --deps; --scenario=watch for the edit loop
@@ -99,7 +100,7 @@ bun run themes:build         # regenerate the example presets CSS from packages/
 
 Run a single pattern's bun tests from the repo root, for example `bun test packages/ui/src/patterns/properties`, and its plays with `cd apps/storybook && bunx vitest run --project=storybook src/patterns/properties`. `bun run test:patterns` (`scripts/test-patterns.ts`) is the full bun run.
 
-Before reporting a change as done, run Biome on the files you touched, `typecheck`, the relevant tests and the three check scripts above.
+Before reporting a change as done, run Biome on the files you touched, `typecheck`, the relevant tests and the four check scripts above.
 
 ## Code conventions
 

@@ -1,4 +1,5 @@
-import { PlusIcon, RadioButtonIcon } from '@phosphor-icons/react'
+import { PlusIcon } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { FilterRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-filter-submenu'
 import { DataGridSearch } from '@tc96/ui/patterns/data-grid/components/data-grid-search'
 import type { UseDataGridReturn } from '@tc96/ui/patterns/data-grid/hooks/use-data-grid'
@@ -63,7 +64,7 @@ export function Inventory1Toolbar({
             <ViewSettingsSection label={labels.filters}>
               <FilterRadioSubmenu
                 clearLabel={labels.allStatuses}
-                icon={RadioButtonIcon}
+                icon={propertyIcons.status}
                 label={labels.statusFilter}
                 onValueChange={setStatusFilter}
                 options={inventory1Statuses.map((status) => [

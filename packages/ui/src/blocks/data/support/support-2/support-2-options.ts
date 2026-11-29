@@ -4,7 +4,7 @@ import {
   PuzzlePieceIcon,
   ShieldCheckIcon,
 } from '@phosphor-icons/react'
-import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type { Support2Queue, Support2Status } from './types'
 
@@ -28,8 +28,8 @@ export const support2QueueAppearance = {
   platform: { icon: DatabaseIcon, tone: 'neutral' },
 } as const satisfies Record<Support2Queue, DataOptionAppearance>
 
-export const support2StatusAppearance = {
-  open: { icon: propertyDisplayIcons.status, tone: 'info' },
-  pending: { icon: propertyDisplayIcons.status, tone: 'warning' },
-  resolved: { icon: propertyDisplayIcons.status, tone: 'success' },
-} as const satisfies Record<Support2Status, DataOptionAppearance>
+export const support2StatusAppearance = defineStatusAppearance<Support2Status>({
+  open: 'todo',
+  pending: 'in-review',
+  resolved: 'done',
+})

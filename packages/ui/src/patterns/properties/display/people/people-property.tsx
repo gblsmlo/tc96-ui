@@ -1,5 +1,6 @@
 'use client'
 
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { cn } from '@tc96/utils'
 import { useMemo } from 'react'
 import { emitChange, isEditable } from '../../shared/lib/property-change'
@@ -8,7 +9,6 @@ import type {
   PropertyListChangeContext,
   PropertyMultiSelectDropdownPlacement,
 } from '../../shared/property-catalog'
-import { propertyDisplayIcons } from '../../shared/property-display-meta'
 import {
   defaultPropertyAriaLabels,
   defaultPropertyLabels,
@@ -88,7 +88,7 @@ export function PeopleProperty<TValue extends string = string>({
     ) : display === 'stack' && selectedOptions[0] ? (
       <PersonOptionContent option={selectedOptions[0]} size="xs" />
     ) : null
-  const AddIcon = propertyDisplayIcons.personAdd
+  const AddIcon = propertyIcons.personAdd
   const stackText =
     selectedOptions.length > 1
       ? labels.count(selectedOptions.length)
@@ -143,7 +143,7 @@ export function PeopleProperty<TValue extends string = string>({
       variant={variant}
     >
       <PropertyMultiSelectShell
-        addIcon={propertyDisplayIcons.personAdd}
+        addIcon={propertyIcons.personAdd}
         addLabel={labels.add}
         ariaLabel={ariaLabel}
         disabled={disabled}

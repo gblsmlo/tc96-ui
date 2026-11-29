@@ -1,4 +1,4 @@
-import { CircleIcon } from '@phosphor-icons/react'
+import { statusAppearance } from '@tc96/ui/lib/vocabulary'
 import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
 import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
 import {
@@ -39,9 +39,8 @@ interface FieldProps {
 
 const stageOptionsOf = (stages: readonly Crm2Stage[]) =>
   stages.map((stage) => ({
-    icon: CircleIcon,
+    ...statusAppearance[stage.category ?? 'todo'],
     label: stage.label,
-    tone: stage.tone ?? 'neutral',
     value: stage.id,
   }))
 

@@ -1,4 +1,5 @@
 import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { PersonPropertyOption, PropertyOption } from '@tc96/ui/patterns'
 import type { IconModule } from '@thesvg/icons'
 import googleAds from '@thesvg/icons/google-ads'
@@ -110,7 +111,7 @@ export const qualificationQuestions: readonly {
   },
   {
     key: 'timeline',
-    label: 'Prazo',
+    label: propertyLabels.dueDate,
     options: [
       { label: 'Este mês', value: 'this-month' },
       { label: 'Até 3 meses', value: 'three-months' },

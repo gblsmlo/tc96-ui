@@ -1,3 +1,4 @@
+import { enVocabularyLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import { mergeRecordPreviewLabels } from '../shared/merge-labels'
 import type {
   RecordPreview4Labels,
@@ -17,7 +18,7 @@ export const defaultRecordPreview4Labels: RecordPreview4Labels = {
     claimAmount: 'Claim amount',
     contract: 'Contract',
     court: 'Court',
-    createdAt: 'Created',
+    createdAt: enVocabularyLabels.property.createdAt,
     defendant: 'Defendant',
     division: 'Division',
     id: 'ID',
@@ -25,16 +26,16 @@ export const defaultRecordPreview4Labels: RecordPreview4Labels = {
     justice: 'Justice',
     phase: 'Phase',
     plaintiff: 'Plaintiff',
-    responsible: 'Owner',
+    responsible: enVocabularyLabels.property.owner,
     smallClaims: 'Small claims',
     subject: 'Subject',
-    tags: 'Tags',
+    tags: propertyLabels.tags,
     updatedAt: 'Updated',
     venue: 'Venue',
   },
   groups: {
     lawsuit: 'Lawsuit details',
-    properties: 'Properties',
+    properties: enVocabularyLabels.viewSettings.properties,
     record: 'Record',
   },
   noAction: 'No action',

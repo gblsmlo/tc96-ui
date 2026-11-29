@@ -3,6 +3,11 @@ import type {
   RecordPreview8Person,
   RecordPreview8Record,
 } from '@tc96/ui/blocks/application/record-preview/record-preview-8'
+import {
+  propertyLabels,
+  statusLabels,
+  viewSettingsLabels,
+} from '@tc96/ui/lib/vocabulary'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 
 export const deadlinePreviewLabels: RecordPreview8LabelsOverride = {
@@ -10,19 +15,19 @@ export const deadlinePreviewLabels: RecordPreview8LabelsOverride = {
   confirm: 'Confirmar',
   decisions: 'Decidir sobre a proposta',
   expand: 'Abrir em tela completa',
-  fallbackTitle: 'Prazo',
+  fallbackTitle: propertyLabels.dueDate,
   fields: {
     client: 'Cliente',
     daysLeft: 'Faltam',
     fatalDate: 'Data fatal',
     internalDate: 'Data interna',
     kind: 'Tipo',
-    label: 'Prazo',
+    label: propertyLabels.dueDate,
     lawsuit: 'Processo',
-    responsible: 'Responsável',
-    status: 'Status',
+    responsible: propertyLabels.owner,
+    status: propertyLabels.status,
   },
-  groups: { properties: 'Propriedades' },
+  groups: { properties: viewSettingsLabels.properties },
   noClient: 'Sem cliente',
   noDate: 'Sem data',
   noDaysLeft: 'Não contado',
@@ -40,8 +45,8 @@ export const deadlinePreviewLabels: RecordPreview8LabelsOverride = {
     retry: 'Tentar de novo',
   },
   statuses: {
-    cancelled: 'Cancelado',
-    done: 'Concluído',
+    cancelled: statusLabels.canceled,
+    done: statusLabels.done,
     drafting: 'Em elaboração',
     filed: 'Protocolado',
     missed: 'Perdido',

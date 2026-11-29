@@ -1,3 +1,4 @@
+import { priorityLabels, statusLabels } from '@tc96/ui/lib/vocabulary'
 import type { DataGridSelectOption } from '@tc96/ui/patterns'
 
 export interface GridProject {
@@ -15,13 +16,13 @@ export const projectStatusOptions: DataGridSelectOption[] = [
   { label: 'Planejado', value: 'planned' },
   { label: 'Em andamento', value: 'active' },
   { label: 'Em risco', value: 'risk' },
-  { label: 'Concluído', value: 'done' },
+  { label: statusLabels.done, value: 'done' },
 ]
 
 export const projectPriorityOptions: DataGridSelectOption[] = [
-  { label: 'Alta', value: 'high' },
-  { label: 'Média', value: 'medium' },
-  { label: 'Baixa', value: 'low' },
+  { label: priorityLabels.high, value: 'high' },
+  { label: priorityLabels.medium, value: 'medium' },
+  { label: priorityLabels.low, value: 'low' },
 ]
 
 export const gridProjects: readonly GridProject[] = [

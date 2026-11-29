@@ -6,7 +6,6 @@ import {
   CoinsIcon,
   FunnelSimpleIcon,
   type Icon as PhosphorIcon,
-  RadioButtonIcon,
   RowsIcon,
   ScalesIcon,
   SortAscendingIcon,
@@ -16,6 +15,7 @@ import {
 } from '@phosphor-icons/react'
 import { Badge } from '@tc96/ui/badge'
 import { Button } from '@tc96/ui/button'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import {
   Menu,
   MenuItem,
@@ -95,7 +95,7 @@ const groupIcons = {
   client: BuildingsIcon,
   kind: ArrowsDownUpIcon,
   none: RowsIcon,
-  situation: RadioButtonIcon,
+  situation: propertyIcons.status,
 } as const satisfies Record<Finance4GroupOption, PhosphorIcon>
 
 const pick = <TValue extends string>(
@@ -244,7 +244,7 @@ export function Finance4Toolbar({
                 <ViewSettingsSection label={labels.filterProperties}>
                   {showSituation ? (
                     <ViewSettingsSubmenu<Finance4Situation>
-                      icon={RadioButtonIcon}
+                      icon={propertyIcons.status}
                       label={labels.filterBy.situation}
                       onValueChange={(value) =>
                         onSituationFilterChange?.(value)

@@ -8,11 +8,11 @@ import {
   FlagIcon,
   GridFourIcon,
   ListBulletsIcon,
-  RadioButtonIcon,
   RowsIcon,
   TableIcon,
   UsersIcon,
 } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import {
   MenuGroup,
   MenuGroupLabel,
@@ -538,7 +538,7 @@ export function CollectionScreen({
                           clearLabel={
                             filterClear ? 'Todos os status' : undefined
                           }
-                          icon={RadioButtonIcon}
+                          icon={propertyIcons.status}
                           label="Status"
                           onValueChange={(statuses) =>
                             updateQuery({ statuses })

@@ -1,5 +1,4 @@
-import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
-import type { DataOptionAppearance } from '../../shared/properties/types'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { Legal6Sort, Legal6Status, Legal6Tone, Legal6View } from './types'
 
 export const legal6Views: readonly Legal6View[] = [
@@ -32,16 +31,16 @@ export const legal6Statuses: readonly Legal6Status[] = [
   'cancelled',
 ]
 
-export const legal6StatusAppearance = {
-  cancelled: { icon: propertyDisplayIcons.status, tone: 'neutral' },
-  done: { icon: propertyDisplayIcons.status, tone: 'success' },
-  drafting: { icon: propertyDisplayIcons.status, tone: 'info' },
-  filed: { icon: propertyDisplayIcons.status, tone: 'success' },
-  missed: { icon: propertyDisplayIcons.status, tone: 'danger' },
-  no_action: { icon: propertyDisplayIcons.status, tone: 'neutral' },
-  open: { icon: propertyDisplayIcons.status, tone: 'info' },
-  proposed: { icon: propertyDisplayIcons.status, tone: 'warning' },
-} as const satisfies Record<Legal6Status, DataOptionAppearance>
+export const legal6StatusAppearance = defineStatusAppearance<Legal6Status>({
+  cancelled: 'canceled',
+  done: 'done',
+  drafting: 'in-progress',
+  filed: 'done',
+  missed: 'blocked',
+  no_action: 'canceled',
+  open: 'todo',
+  proposed: 'backlog',
+})
 
 export function nextLegal6ViewWithItems(
   views: readonly Legal6View[],

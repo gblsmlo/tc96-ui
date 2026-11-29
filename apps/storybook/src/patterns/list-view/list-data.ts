@@ -1,3 +1,4 @@
+import { propertyLabels, statusLabels } from '@tc96/ui/lib/vocabulary'
 import type { CollectionDefinition } from '@tc96/ui/patterns'
 import { initialTasks } from '../collection/fixtures/tasks'
 
@@ -22,11 +23,11 @@ export const sampleCollection = (
     {
       getGroupId: (record) => record.group,
       id: 'status',
-      label: 'Status',
+      label: propertyLabels.status,
       options: [
-        { id: 'todo', label: 'A fazer' },
+        { id: 'todo', label: statusLabels.todo },
         { id: 'doing', label: 'Em andamento' },
-        { id: 'done', label: 'Concluído' },
+        { id: 'done', label: statusLabels.done },
       ],
     },
   ],

@@ -1,4 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { PropertyVariant } from '@tc96/ui/patterns'
 
 export const personValues = ['gabriel', 'ana', 'marina', 'none'] as const
@@ -27,7 +28,7 @@ export interface PersonControls {
 }
 
 export const personControlArgs: PersonControls = {
-  ariaLabel: 'Responsável',
+  ariaLabel: propertyLabels.owner,
   avatarSize: 'xs',
   disabled: false,
   display: 'full',

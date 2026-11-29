@@ -3,7 +3,7 @@
 import {
   type ReferencePropertyKind,
   referenceKindIcons,
-} from '../../shared/property-display-meta'
+} from '@tc96/ui/lib/vocabulary'
 import type { PropertyVariant } from '../../shared/property-surface'
 import { IconLabelProperty } from '../icon-label/icon-label-property'
 

@@ -1,3 +1,4 @@
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import type {
   Finance4Labels,
   Finance4LabelsOverride,
@@ -19,7 +20,7 @@ export const defaultFinance4Labels: Finance4Labels = {
   },
   assignTo: 'Assign to',
   changeResponsible: 'Change responsible',
-  clearFilters: 'Clear filters',
+  clearFilters: enVocabularyLabels.viewSettings.clearFilters,
   clearSelection: 'Clear selection',
   columns: {
     amount: 'Amount',
@@ -48,9 +49,9 @@ export const defaultFinance4Labels: Finance4Labels = {
     lawyer: 'Responsible',
     situation: 'Situation',
   },
-  filterProperties: 'Properties',
+  filterProperties: enVocabularyLabels.viewSettings.properties,
   group: 'Group',
-  groupBy: 'Group by',
+  groupBy: enVocabularyLabels.viewSettings.groupBy,
   groupings: {
     case: 'Case',
     client: 'Client',
@@ -100,14 +101,14 @@ export const defaultFinance4Labels: Finance4Labels = {
   selectionActions: 'Selected entries actions',
   settle: 'Mark as settled',
   situations: {
-    canceled: 'Canceled',
+    canceled: enVocabularyLabels.status.canceled,
     open: 'Open',
     overdue: 'Overdue',
     renegotiated: 'Renegotiated',
     settled: 'Settled',
   },
   sort: 'Sort',
-  sortBy: 'Sort by',
+  sortBy: enVocabularyLabels.viewSettings.sortBy,
   sortColumn: (column, direction) =>
     direction === 'asc'
       ? `Sort by ${sortColumnNames[column]}, ascending`
@@ -117,7 +118,7 @@ export const defaultFinance4Labels: Finance4Labels = {
   sorts: {
     amount: 'Amount',
     client: 'Client',
-    due: 'Due date',
+    due: enVocabularyLabels.property.dueDate,
     updated: 'Last update',
   },
   title: 'Entries',

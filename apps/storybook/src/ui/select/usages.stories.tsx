@@ -1,12 +1,4 @@
-import {
-  CellSignalHighIcon,
-  CellSignalLowIcon,
-  CellSignalMediumIcon,
-  MagnifyingGlassIcon,
-  type Icon as PhosphorIcon,
-  SortDescendingIcon,
-  WarningOctagonIcon,
-} from '@phosphor-icons/react'
+import { MagnifyingGlassIcon, SortDescendingIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Combobox,
@@ -19,6 +11,12 @@ import {
   ComboboxValue,
 } from '@tc96/ui/combobox'
 import { Field, FieldDescription, FieldLabel } from '@tc96/ui/field'
+import {
+  createPriorityOptions,
+  enVocabularyLabels,
+  type VocabularyOption,
+} from '@tc96/ui/lib/vocabulary'
+import { PropertyMetaIcon } from '@tc96/ui/property-meta'
 import {
   Select,
   SelectButton,
@@ -36,11 +34,7 @@ import { expect, within } from 'storybook/test'
 import { SelectCanvas } from './select-frame.tsx'
 import { ProjectForm } from './select-layouts.tsx'
 
-interface Priority {
-  icon: PhosphorIcon
-  label: string
-  value: string
-}
+type Priority = VocabularyOption
 
 interface Template {
   command: string
@@ -63,12 +57,10 @@ interface Member {
   value: string
 }
 
-const priorities: Priority[] = [
-  { icon: WarningOctagonIcon, label: 'Urgent', value: 'urgent' },
-  { icon: CellSignalHighIcon, label: 'High', value: 'high' },
-  { icon: CellSignalMediumIcon, label: 'Medium', value: 'medium' },
-  { icon: CellSignalLowIcon, label: 'Low', value: 'low' },
-]
+const priorities: Priority[] = createPriorityOptions(
+  ['urgent', 'high', 'medium', 'low'],
+  enVocabularyLabels.priority,
+)
 
 const templates: Template[] = [
   { command: 'npx create-next-app', label: 'Next.js', value: 'next' },
@@ -145,7 +137,7 @@ const describeLanguages = (value: Language[]) => {
 
 const PriorityLabel = ({ item }: Readonly<{ item: Priority }>) => (
   <span className="flex items-center gap-2">
-    <item.icon aria-hidden="true" />
+    <PropertyMetaIcon meta={item} />
     <span className="truncate">{item.label}</span>
   </span>
 )

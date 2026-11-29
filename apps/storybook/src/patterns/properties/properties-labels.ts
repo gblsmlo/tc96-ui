@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { PropertyLabels } from '@tc96/ui/patterns'
 
 const ptBRPhoneInputLabels = {
@@ -98,7 +99,7 @@ export const ptBRPropertyLabels = {
 } satisfies PropertyLabels
 
 export const ptBRPropertyAriaLabels = {
-  assigned: 'Responsável',
+  assigned: propertyLabels.owner,
   email: 'E-mails',
   people: 'Pessoas',
   phone: 'Telefones',

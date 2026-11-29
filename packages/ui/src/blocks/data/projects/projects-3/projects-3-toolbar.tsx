@@ -1,11 +1,11 @@
 import {
   ArchiveIcon,
   ArrowsDownUpIcon,
-  CircleHalfIcon,
   ShapesIcon,
   TagIcon,
   UserIcon,
 } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { MenuSeparator } from '@tc96/ui/menu'
 import {
   FilterCheckboxSubmenu,
@@ -199,7 +199,7 @@ export function Projects3Toolbar({
             {showStatus ? (
               <FilterRadioSubmenu
                 clearLabel={labels.allStatuses}
-                icon={CircleHalfIcon}
+                icon={propertyIcons.status}
                 label={labels.columns.status}
                 onValueChange={(value) =>
                   onStatusFilterChange?.(pick(projects3Statuses, value))

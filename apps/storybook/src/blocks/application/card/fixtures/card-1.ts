@@ -1,11 +1,12 @@
 import type { Card1Fact } from '@tc96/ui/blocks/application/card/card-1'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 
 export const facts: Card1Fact[] = [
-  { id: 'owner', label: 'Responsável', value: 'Marina Costa' },
+  { id: 'owner', label: propertyLabels.owner, value: 'Marina Costa' },
   {
     accent: { badge: { label: 'Em andamento', tone: 'info' }, kind: 'badge' },
     id: 'status',
-    label: 'Status',
+    label: propertyLabels.status,
     value: 'Implantação',
   },
   {
@@ -22,5 +23,9 @@ export const facts: Card1Fact[] = [
     label: 'Equipe',
     value: '4 pessoas',
   },
-  { id: 'deadline', label: 'Prazo', value: '30 de janeiro de 2027' },
+  {
+    id: 'deadline',
+    label: propertyLabels.dueDate,
+    value: '30 de janeiro de 2027',
+  },
 ]

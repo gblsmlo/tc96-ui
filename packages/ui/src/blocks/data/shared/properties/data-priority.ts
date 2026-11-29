@@ -1,32 +1,24 @@
-import { priorityMeta } from '@tc96/ui/property-meta'
+import {
+  type PriorityLevel,
+  priorityAppearance,
+  priorityLabels,
+  priorityLevels,
+  priorityRank,
+} from '@tc96/ui/lib/vocabulary'
 import type { DataOptionAppearance } from './types'
 
-export type DataPriority = 'high' | 'low' | 'medium' | 'urgent'
+export type DataPriority = Exclude<PriorityLevel, 'none'>
 
-export const dataPriorities: readonly DataPriority[] = [
-  'urgent',
-  'high',
-  'medium',
-  'low',
-]
+export const dataPriorities: readonly DataPriority[] = priorityLevels.filter(
+  (level): level is DataPriority => level !== 'none',
+)
 
-export const dataPriorityAppearance = {
-  high: priorityMeta.high,
-  low: priorityMeta.low,
-  medium: priorityMeta.medium,
-  urgent: priorityMeta.urgent,
-} as const satisfies Record<DataPriority, DataOptionAppearance>
+export const dataPriorityAppearance: Record<
+  DataPriority,
+  DataOptionAppearance
+> = priorityAppearance
 
-export const dataPriorityRank = {
-  high: 2,
-  low: 0,
-  medium: 1,
-  urgent: 3,
-} as const satisfies Record<DataPriority, number>
+export const dataPriorityRank: Record<DataPriority, number> = priorityRank
 
-export const defaultDataPriorityLabels = {
-  high: 'Alta',
-  low: 'Baixa',
-  medium: 'Média',
-  urgent: 'Urgente',
-} as const satisfies Record<DataPriority, string>
+export const defaultDataPriorityLabels: Record<DataPriority, string> =
+  priorityLabels

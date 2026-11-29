@@ -1,4 +1,9 @@
 import {
+  enVocabularyLabels,
+  propertyLabels,
+  viewSettingsLabels,
+} from '@tc96/ui/lib/vocabulary'
+import {
   defaultGridLoadLabels,
   defaultGridSettingsLabels,
 } from '../../shared/grid/labels'
@@ -8,13 +13,13 @@ export const defaultMarketing1Labels: Marketing1Labels = {
   ...defaultGridLoadLabels,
   ...defaultGridSettingsLabels,
   channels: {
-    display: 'Display',
+    display: enVocabularyLabels.viewSettings.display,
     email: 'E-mail',
     search: 'Busca',
     social: 'Social',
     video: 'Vídeo',
   },
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   columns: {
     actions: 'Ações',
     campaign: 'Campanha',
@@ -23,10 +28,10 @@ export const defaultMarketing1Labels: Marketing1Labels = {
     newBuyers: 'Novos compradores',
     roas: 'ROAS',
     spend: 'Investimento',
-    status: 'Status',
+    status: propertyLabels.status,
     trend: 'Tendência',
   },
-  columnsMenu: 'Colunas',
+  columnsMenu: viewSettingsLabels.columns,
   create: 'Nova campanha',
   ctr: (percent) => `CTR ${percent}`,
   delta: (direction, favorable) =>
@@ -34,12 +39,12 @@ export const defaultMarketing1Labels: Marketing1Labels = {
       ? 'Sem variação'
       : `${direction === 'up' ? 'Alta' : 'Queda'} ${favorable ? 'favorável' : 'desfavorável'} de`,
   density: 'Altura das linhas',
-  display: 'Exibição',
+  display: viewSettingsLabels.display,
   empty: 'Nenhuma campanha para exibir.',
   errorTitle: 'Não foi possível carregar as campanhas',
   export: 'Exportar',
   filterAll: 'Todos',
-  filters: 'Filtrado por',
+  filters: viewSettingsLabels.filters,
   kpiBelowTarget: 'Abaixo da meta',
   kpiConversions: 'Conversões',
   kpiCpa: 'CPA médio',
@@ -58,7 +63,7 @@ export const defaultMarketing1Labels: Marketing1Labels = {
   rowActionsFor: (campaign) => `Ações de ${campaign}`,
   search: 'Buscar campanhas',
   settings: 'Configurações',
-  sortBy: 'Ordenação',
+  sortBy: viewSettingsLabels.sortBy,
   statuses: {
     active: 'Ativa',
     ended: 'Encerrada',

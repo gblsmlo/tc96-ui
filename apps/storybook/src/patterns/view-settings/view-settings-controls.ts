@@ -1,4 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
+import { viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 
 export interface ViewSettingsControls {
   clear: boolean
@@ -12,12 +13,12 @@ export interface ViewSettingsControls {
 
 export const viewSettingsControlArgs: ViewSettingsControls = {
   clear: true,
-  clearLabel: 'Limpar filtros',
-  label: 'Exibição',
+  clearLabel: viewSettingsLabels.clearFilters,
+  label: viewSettingsLabels.display,
   reset: true,
   resetLabel: 'Redefinir',
   savePreference: true,
-  savePreferenceLabel: 'Salvar preferência',
+  savePreferenceLabel: viewSettingsLabels.savePreference,
 }
 
 export const viewSettingsControlArgTypes: Partial<

@@ -20,7 +20,6 @@ export type {
   Crm2SavedView,
   Crm2Sort,
   Crm2Stage,
-  Crm2StageTone,
   Crm2Status,
   Crm2View,
 } from './types'

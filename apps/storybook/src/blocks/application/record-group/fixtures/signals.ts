@@ -9,6 +9,7 @@ import type {
   RecordGroupIndicators1Indicator,
   RecordGroupIndicators1Labels,
 } from '@tc96/ui/blocks/application/record-group/indicators/record-group-indicators-1'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import { shellLabels } from './shell.tsx'
 
 export const signalsLabels: Partial<RecordGroupIndicators1Labels> = {
@@ -51,7 +52,7 @@ export const signals: readonly RecordGroupIndicators1Indicator[] = [
   {
     icon: FlagIcon,
     id: 'priority',
-    label: 'Prioridade',
+    label: propertyLabels.priority,
     tone: 'neutral',
     value: 'Normal',
   },

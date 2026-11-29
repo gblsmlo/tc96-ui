@@ -1,16 +1,17 @@
 import {
   ChatCircleIcon,
-  CheckCircleIcon,
-  CircleDashedIcon,
   CursorClickIcon,
   DeviceMobileIcon,
-  HourglassIcon,
   MegaphoneIcon,
-  PauseCircleIcon,
-  PlayCircleIcon,
   ShoppingBagIcon,
   UserPlusIcon,
 } from '@phosphor-icons/react'
+import {
+  createVocabularyOptions,
+  defineStatusAppearance,
+  propertyLabels,
+  statusLabels,
+} from '@tc96/ui/lib/vocabulary'
 import type { CollectionDefinition, PropertyOption } from '@tc96/ui/patterns'
 
 export type CampaignObjective =
@@ -89,35 +90,23 @@ export const objectiveOptions = [
   value: CampaignObjective
 })[]
 
-export const statusOptions = [
-  { icon: PlayCircleIcon, label: 'Ativa', tone: 'success', value: 'active' },
+export const statusOptions = createVocabularyOptions<CampaignStatus>(
+  ['active', 'in-review', 'paused', 'draft', 'completed'],
+  defineStatusAppearance<CampaignStatus>({
+    active: 'in-progress',
+    completed: 'done',
+    draft: 'backlog',
+    'in-review': 'in-review',
+    paused: 'todo',
+  }),
   {
-    icon: HourglassIcon,
-    label: 'Em análise',
-    tone: 'warning',
-    value: 'in-review',
+    active: 'Ativa',
+    completed: statusLabels.done,
+    draft: 'Rascunho',
+    'in-review': 'Em análise',
+    paused: 'Pausada',
   },
-  {
-    icon: PauseCircleIcon,
-    label: 'Pausada',
-    tone: 'neutral',
-    value: 'paused',
-  },
-  {
-    icon: CircleDashedIcon,
-    label: 'Rascunho',
-    tone: 'neutral',
-    value: 'draft',
-  },
-  {
-    icon: CheckCircleIcon,
-    label: 'Concluída',
-    tone: 'info',
-    value: 'completed',
-  },
-] as const satisfies readonly (PropertyOption & {
-  value: CampaignStatus
-})[]
+)
 
 export const placementOptions: readonly PropertyOption<CampaignPlacement>[] = [
   { label: 'Facebook', value: 'facebook' },
@@ -354,7 +343,7 @@ export const campaignGroupings: CollectionDefinition<Campaign>['groupings'] = [
   {
     getGroupId: (campaign) => campaign.status,
     id: 'status',
-    label: 'Status',
+    label: propertyLabels.status,
     options: statusOptions.map((option) => ({
       id: option.value,
       label: option.label,

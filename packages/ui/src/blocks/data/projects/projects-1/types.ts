@@ -1,3 +1,4 @@
+import type { StatusCategory } from '@tc96/ui/lib/vocabulary'
 import type {
   GridLoadLabels,
   GridLoadProps,
@@ -8,12 +9,10 @@ import type { DataPriority } from '../../shared/properties/data-priority'
 
 export type Projects1View = 'active' | 'all' | 'backlog'
 
-export type Projects1Status =
-  | 'backlog'
-  | 'done'
-  | 'inProgress'
-  | 'review'
-  | 'todo'
+export type Projects1Status = Extract<
+  StatusCategory,
+  'backlog' | 'done' | 'in-progress' | 'in-review' | 'todo'
+>
 
 export type Projects1Priority = DataPriority
 

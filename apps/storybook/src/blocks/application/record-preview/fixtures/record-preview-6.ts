@@ -4,6 +4,7 @@ import type {
   RecordPreview6Person,
   RecordPreview6Record,
 } from '@tc96/ui/blocks/application/record-preview/record-preview-6'
+import { propertyLabels, statusLabels } from '@tc96/ui/lib/vocabulary'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
 
@@ -21,7 +22,7 @@ export const entryPreviewLabels: RecordPreview6LabelsOverride = {
     due: 'Vencimento',
     installment: 'Parcela',
     payer: 'Pagador',
-    responsible: 'Responsável',
+    responsible: propertyLabels.owner,
     situation: 'Situação',
     target: 'Caso ou processo',
     type: 'Tipo',
@@ -51,7 +52,7 @@ export const entryPreviewLabels: RecordPreview6LabelsOverride = {
   select: { emptyOption: 'Sem categoria', fallback: '—' },
   settle: 'Quitar',
   situations: {
-    canceled: 'Cancelado',
+    canceled: statusLabels.canceled,
     open: 'Em aberto',
     overdue: 'Vencido',
     renegotiated: 'Renegociado',

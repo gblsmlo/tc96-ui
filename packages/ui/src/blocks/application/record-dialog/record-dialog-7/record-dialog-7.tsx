@@ -73,7 +73,7 @@ export function RecordDialog7({
     repos: [] as readonly string[],
     shownDates: [] as readonly RecordDialog7DateField[],
     startDate: null as string | null,
-    status: 'planned',
+    status: 'todo',
     targetDate: null as string | null,
     title: '',
   }))
@@ -164,7 +164,7 @@ export function RecordDialog7({
       >
         <SelectProperty
           ariaLabel={labels.status}
-          onValueChange={(value) => update({ status: value ?? 'planned' })}
+          onValueChange={(value) => update({ status: value ?? 'todo' })}
           options={statusOptions}
           value={draft.status}
         />

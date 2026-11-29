@@ -4,7 +4,7 @@ import {
   HeadsetIcon,
   UserPlusIcon,
 } from '@phosphor-icons/react'
-import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type { Legal4Queue, Legal4Status } from './types'
 
@@ -29,9 +29,9 @@ export const legal4QueueAppearance = {
   service: { icon: HeadsetIcon, tone: 'neutral' },
 } as const satisfies Record<Legal4Queue, DataOptionAppearance>
 
-export const legal4StatusAppearance = {
-  active: { icon: propertyDisplayIcons.status, tone: 'success' },
-  defaulting: { icon: propertyDisplayIcons.status, tone: 'danger' },
-  inactive: { icon: propertyDisplayIcons.status, tone: 'neutral' },
-  prospect: { icon: propertyDisplayIcons.status, tone: 'info' },
-} as const satisfies Record<Legal4Status, DataOptionAppearance>
+export const legal4StatusAppearance = defineStatusAppearance<Legal4Status>({
+  active: 'in-progress',
+  defaulting: 'blocked',
+  inactive: 'canceled',
+  prospect: 'backlog',
+})

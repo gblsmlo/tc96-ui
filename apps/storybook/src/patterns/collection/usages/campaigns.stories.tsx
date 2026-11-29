@@ -2,13 +2,13 @@ import {
   ListBulletsIcon,
   PauseCircleIcon,
   PlayCircleIcon,
-  RadioButtonIcon,
   RowsIcon,
   TableIcon,
   TargetIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import {
   MenuCheckboxItem,
   MenuGroup,
@@ -416,7 +416,7 @@ function CampaignsWorkspace({
                 <ViewSettingsSection label="Filtrado por">
                   <MenuSub>
                     <MenuSubTrigger>
-                      <RadioButtonIcon aria-hidden="true" />
+                      <propertyIcons.status aria-hidden="true" />
                       Status
                     </MenuSubTrigger>
                     <MenuSubPopup>

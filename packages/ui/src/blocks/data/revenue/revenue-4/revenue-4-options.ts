@@ -1,5 +1,4 @@
-import { EyeIcon, HeartbeatIcon, WarningIcon } from '@phosphor-icons/react'
-import type { DataOptionAppearance } from '../../shared/properties/types'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { Revenue4Health } from './types'
 
 export const revenue4HealthOrder: readonly Revenue4Health[] = [
@@ -8,8 +7,8 @@ export const revenue4HealthOrder: readonly Revenue4Health[] = [
   'atRisk',
 ]
 
-export const revenue4HealthAppearance = {
-  atRisk: { icon: WarningIcon, tone: 'danger' },
-  healthy: { icon: HeartbeatIcon, tone: 'success' },
-  watch: { icon: EyeIcon, tone: 'warning' },
-} as const satisfies Record<Revenue4Health, DataOptionAppearance>
+export const revenue4HealthAppearance = defineStatusAppearance<Revenue4Health>({
+  atRisk: 'blocked',
+  healthy: 'done',
+  watch: 'in-review',
+})

@@ -4,6 +4,7 @@ import {
   SortAscendingIcon,
   SquaresFourIcon,
 } from '@phosphor-icons/react'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   MenuCheckboxItem,
   MenuGroup,
@@ -58,7 +59,7 @@ const densityOptions: readonly ViewSettingsOption<Density>[] = [
 ]
 
 const sortOptions: readonly ViewSettingsOption<ViewSort>[] = [
-  { label: 'Prazo', value: 'due' },
+  { label: propertyLabels.dueDate, value: 'due' },
   { label: 'Atualização', value: 'updated' },
 ]
 
@@ -220,7 +221,7 @@ interface FieldGroup {
 
 const groupingOptions: readonly ViewSettingsOption<FieldGrouping>[] = [
   { label: 'Nenhum', value: 'none' },
-  { label: 'Tipo', value: 'type' },
+  { label: propertyLabels.type, value: 'type' },
   { label: 'Visibilidade', value: 'visibility' },
 ]
 

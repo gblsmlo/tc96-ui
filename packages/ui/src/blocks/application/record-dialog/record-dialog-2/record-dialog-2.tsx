@@ -1,7 +1,5 @@
-import {
-  defaultPropertyLabels,
-  propertyDisplayIcons,
-} from '@tc96/ui/patterns/properties/core'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
+import { defaultPropertyLabels } from '@tc96/ui/patterns/properties/core'
 import { PeopleProperty } from '@tc96/ui/patterns/properties/display/people/people-property'
 import { PhoneProperty } from '@tc96/ui/patterns/properties/display/phone/phone-property'
 import { ScheduleProperty } from '@tc96/ui/patterns/properties/display/schedule/schedule-property'
@@ -214,7 +212,7 @@ export function RecordDialog2({
           {draft.type === 'meeting' ? (
             <TextProperty
               ariaLabel={labels.location}
-              icon={propertyDisplayIcons.location}
+              icon={propertyIcons.location}
               labels={{
                 ...defaultPropertyLabels.text,
                 ...labels.text,
@@ -228,7 +226,7 @@ export function RecordDialog2({
           {draft.type === 'video' ? (
             <TextProperty
               ariaLabel={labels.link}
-              icon={propertyDisplayIcons.link}
+              icon={propertyIcons.link}
               labels={{
                 ...defaultPropertyLabels.text,
                 fallback: labels.linkFallback,

@@ -1,3 +1,4 @@
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import { defaultDataCollectionLoadLabels } from '../../shared/collection/labels'
 import type { Inbox1Labels, Inbox1LabelsOverride } from './types'
 
@@ -18,7 +19,7 @@ export const defaultInbox1Labels: Inbox1Labels = {
     tasks: 'Tarefas',
   },
   categoryList: 'Categorias',
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   clearSelection: 'Limpar seleção',
   columns: {
     due: 'Vencimento',
@@ -28,12 +29,12 @@ export const defaultInbox1Labels: Inbox1Labels = {
     reason: 'Motivo',
     received: 'Recebida',
   },
-  display: 'Exibição',
+  display: viewSettingsLabels.display,
   empty: 'Nenhuma entrada na sua Inbox.',
   emptyFiltered: 'Nenhuma entrada no filtro escolhido.',
   errorTitle: 'Não foi possível carregar a Inbox',
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtrado por',
+  filters: viewSettingsLabels.filters,
   kind: 'Motivo',
   kinds: {
     'deadline-at-risk': 'Prazo em risco',
@@ -63,7 +64,7 @@ export const defaultInbox1Labels: Inbox1Labels = {
     previous: 'Página anterior',
   },
   origins: {
-    deadline: 'Prazo',
+    deadline: propertyLabels.dueDate,
     monitoring: 'Monitoramento',
     movement: 'Movimentação',
     publication: 'Publicação',
@@ -90,7 +91,7 @@ export const defaultInbox1Labels: Inbox1Labels = {
   selectEntry: (title) => `Selecionar ${title}`,
   selectionActions: 'Ações das entradas selecionadas',
   sort: 'Ordenar',
-  sortBy: 'Ordenação',
+  sortBy: viewSettingsLabels.sortBy,
   sorts: {
     newest: 'Mais recentes',
     oldest: 'Mais antigas',

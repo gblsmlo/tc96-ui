@@ -1,3 +1,12 @@
+import {
+  type PriorityLevel,
+  priorityAppearance,
+  priorityLabels,
+  propertyLabels,
+  type StatusCategory,
+  statusAppearance,
+  statusLabels,
+} from '@tc96/ui/lib/vocabulary'
 import type {
   PropertyOption,
   PropertyVariant,
@@ -8,21 +17,15 @@ import {
 } from '@tc96/ui/patterns/properties/display/person/person-property'
 import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
-import {
-  type PriorityLevel,
-  priorityMeta,
-  type WorkflowStatus,
-  workflowStatusMeta,
-} from '@tc96/ui/property-meta'
 import { type ReactNode, useEffect, useState } from 'react'
 
 export const taskCatalogLabels = {
-  createdAt: 'Criado em',
-  dueDate: 'Prazo',
-  owner: 'Responsável',
-  priority: 'Prioridade',
-  status: 'Status',
-  tags: 'Tags',
+  createdAt: propertyLabels.createdAt,
+  dueDate: propertyLabels.dueDate,
+  owner: propertyLabels.owner,
+  priority: propertyLabels.priority,
+  status: propertyLabels.status,
+  tags: propertyLabels.tags,
   type: 'Tipo',
 }
 
@@ -30,22 +33,22 @@ export const taskPropertiesLabels = {
   loadingValue: (label: string) => `Carregando ${label}`,
 }
 
-const statusOptions: readonly PropertyOption<WorkflowStatus>[] = (
+const statusOptions: readonly PropertyOption<StatusCategory>[] = (
   [
-    ['todo', 'A fazer'],
-    ['in-progress', 'Em andamento'],
-    ['done', 'Concluído'],
+    ['todo', statusLabels.todo],
+    ['in-progress', statusLabels['in-progress']],
+    ['done', statusLabels.done],
   ] as const
-).map(([value, label]) => ({ ...workflowStatusMeta[value], label, value }))
+).map(([value, label]) => ({ ...statusAppearance[value], label, value }))
 
 const priorityOptions: readonly PropertyOption<PriorityLevel>[] = (
   [
-    ['urgent', 'Urgente'],
-    ['high', 'Alta'],
-    ['medium', 'Média'],
-    ['low', 'Baixa'],
+    ['urgent', priorityLabels.urgent],
+    ['high', priorityLabels.high],
+    ['medium', priorityLabels.medium],
+    ['low', priorityLabels.low],
   ] as const
-).map(([value, label]) => ({ ...priorityMeta[value], label, value }))
+).map(([value, label]) => ({ ...priorityAppearance[value], label, value }))
 
 const typeOptions: readonly PropertyOption[] = [
   { label: 'Análise', value: 'analysis' },

@@ -1,3 +1,4 @@
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import { defaultTableLoadLabels } from '../../shared/table/labels'
 import type { Inventory2Labels, Inventory2LabelsOverride } from './types'
 
@@ -8,13 +9,13 @@ export const defaultInventory2Labels: Inventory2Labels = {
   allStatuses: 'Todos',
   cellLabel: (column, value) => `${column}: ${value}`,
   changed: 'Alterado',
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   columns: {
     actions: 'Ações',
     category: 'Categoria',
     price: 'Preço',
     product: 'Produto',
-    status: 'Status',
+    status: propertyLabels.status,
     stock: 'Estoque',
     visible: 'Visível',
   },
@@ -23,7 +24,7 @@ export const defaultInventory2Labels: Inventory2Labels = {
   empty: 'Nenhum produto para exibir.',
   emptyValue: 'Sem valor',
   errorTitle: 'Não foi possível carregar os produtos',
-  filters: 'Filtrado por',
+  filters: viewSettingsLabels.filters,
   loading: 'Carregando produtos',
   lowStock: 'Estoque baixo',
   priceInvalid: 'Informe um preço válido.',
@@ -31,7 +32,7 @@ export const defaultInventory2Labels: Inventory2Labels = {
   rowActionsFor: (product) => `Ações de ${product}`,
   save: 'Salvar alterações',
   search: 'Buscar produtos',
-  statusFilter: 'Status',
+  statusFilter: propertyLabels.status,
   statuses: {
     active: 'Ativo',
     archived: 'Arquivado',
@@ -43,7 +44,7 @@ export const defaultInventory2Labels: Inventory2Labels = {
   toolbar: 'Controles do inventário',
   unsavedChanges: (count) =>
     count === 1 ? '1 alteração não salva' : `${count} alterações não salvas`,
-  view: 'Exibição',
+  view: viewSettingsLabels.display,
   viewWithFilters: (view, count) => `${view} (${count})`,
   visibleFor: (product) => `Mostrar ${product} na loja`,
 }

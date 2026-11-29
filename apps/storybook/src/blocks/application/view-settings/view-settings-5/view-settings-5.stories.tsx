@@ -1,7 +1,5 @@
 import {
-  CellSignalHighIcon,
   CubeIcon,
-  RadioButtonIcon,
   RowsIcon,
   UserCircleIcon,
   UserIcon,
@@ -14,11 +12,14 @@ import {
 } from '@tc96/ui/blocks/application/view-settings/view-settings-5'
 import {
   type PriorityLevel,
-  PropertyMetaIcon,
-  priorityMeta,
-  type WorkflowStatus,
-  workflowStatusMeta,
-} from '@tc96/ui/property-meta'
+  priorityAppearance,
+  priorityLabels,
+  propertyIcons,
+  type StatusCategory,
+  statusAppearance,
+  statusLabels,
+} from '@tc96/ui/lib/vocabulary'
+import { PropertyMetaIcon } from '@tc96/ui/property-meta'
 import { useState } from 'react'
 import { expect, screen, userEvent, within } from 'storybook/test'
 import {
@@ -29,38 +30,40 @@ import {
   ViewSettingsToolbar,
 } from '../fixtures/view-settings.tsx'
 
-const statuses: readonly [WorkflowStatus, string][] = [
-  ['todo', 'A fazer'],
-  ['in-progress', 'Em andamento'],
-  ['done', 'Concluído'],
+const statuses: readonly [StatusCategory, string][] = [
+  ['todo', statusLabels.todo],
+  ['in-progress', statusLabels['in-progress']],
+  ['done', statusLabels.done],
 ]
 
 const priorities: readonly [PriorityLevel, string][] = [
-  ['urgent', 'Urgente'],
-  ['high', 'Alta'],
-  ['medium', 'Média'],
-  ['low', 'Baixa'],
+  ['urgent', priorityLabels.urgent],
+  ['high', priorityLabels.high],
+  ['medium', priorityLabels.medium],
+  ['low', priorityLabels.low],
 ]
 
 const filters: readonly ViewSettings5Filter[] = [
   {
-    icon: RadioButtonIcon,
+    icon: propertyIcons.status,
     id: 'status',
     label: 'Status',
     options: statuses.map(([value, label]) => ({
       icon: (
-        <PropertyMetaIcon className="size-4" meta={workflowStatusMeta[value]} />
+        <PropertyMetaIcon className="size-4" meta={statusAppearance[value]} />
       ),
       label,
       value,
     })),
   },
   {
-    icon: CellSignalHighIcon,
+    icon: propertyIcons.priority,
     id: 'priority',
     label: 'Prioridade',
     options: priorities.map(([value, label]) => ({
-      icon: <PropertyMetaIcon className="size-4" meta={priorityMeta[value]} />,
+      icon: (
+        <PropertyMetaIcon className="size-4" meta={priorityAppearance[value]} />
+      ),
       label,
       value,
     })),
@@ -82,12 +85,12 @@ type TaskGroup = 'none' | 'priority' | 'project' | 'status'
 const groupOptions = [
   { icon: <RowsIcon aria-hidden="true" />, label: 'Nenhum', value: 'none' },
   {
-    icon: <RadioButtonIcon aria-hidden="true" />,
+    icon: <propertyIcons.status aria-hidden="true" />,
     label: 'Status',
     value: 'status',
   },
   {
-    icon: <CellSignalHighIcon aria-hidden="true" />,
+    icon: <propertyIcons.priority aria-hidden="true" />,
     label: 'Prioridade',
     value: 'priority',
   },

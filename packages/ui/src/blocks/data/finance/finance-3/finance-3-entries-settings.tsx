@@ -1,10 +1,10 @@
 import {
   ArrowsDownUpIcon,
   BankIcon,
-  CircleHalfIcon,
   ScalesIcon,
   TagIcon,
 } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { MenuSeparator } from '@tc96/ui/menu'
 import { FilterRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-filter-submenu'
 import { DataTableColumnsSubmenu } from '@tc96/ui/patterns/data-table/data-table-columns-submenu'
@@ -141,7 +141,7 @@ export function Finance3EntriesSettings({
             {onSituationFilterChange ? (
               <FilterRadioSubmenu
                 clearLabel={entryLabels.allSituations}
-                icon={CircleHalfIcon}
+                icon={propertyIcons.status}
                 label={entryLabels.columns.situation}
                 onValueChange={(value) =>
                   onSituationFilterChange(pick(finance3Situations, value))

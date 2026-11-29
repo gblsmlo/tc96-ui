@@ -1,22 +1,21 @@
 import {
-  CellSignalHighIcon,
-  CellSignalLowIcon,
-  CellSignalMediumIcon,
-  CheckCircleIcon,
-  CircleDashedIcon,
-  CircleIcon,
-  EyeIcon,
-  RadioButtonIcon,
-  WarningIcon,
-} from '@phosphor-icons/react'
+  createPriorityOptions,
+  createStatusOptions,
+  type PriorityLevel,
+  propertyLabels,
+  type StatusCategory,
+} from '@tc96/ui/lib/vocabulary'
 import type {
   CalendarEventChipTone,
   CollectionDefinition,
   PropertyOption,
 } from '@tc96/ui/patterns'
 
-export type TaskStatus = 'backlog' | 'todo' | 'in-progress' | 'review' | 'done'
-export type TaskPriority = 'urgent' | 'high' | 'medium' | 'low'
+export type TaskStatus = Extract<
+  StatusCategory,
+  'backlog' | 'done' | 'in-progress' | 'in-review' | 'todo'
+>
+export type TaskPriority = Exclude<PriorityLevel, 'none'>
 
 export interface Task {
   assigneeId: string
@@ -50,37 +49,20 @@ export const people: readonly Person[] = [
 
 export const peopleById = new Map(people.map((person) => [person.id, person]))
 
-export const statusOptions = [
-  {
-    icon: CircleDashedIcon,
-    label: 'Backlog',
-    tone: 'neutral',
-    value: 'backlog',
-  },
-  { icon: CircleIcon, label: 'A fazer', tone: 'neutral', value: 'todo' },
-  {
-    icon: RadioButtonIcon,
-    label: 'Em andamento',
-    tone: 'info',
-    value: 'in-progress',
-  },
-  { icon: EyeIcon, label: 'Em revisão', tone: 'warning', value: 'review' },
-  { icon: CheckCircleIcon, label: 'Concluída', tone: 'success', value: 'done' },
-] as const satisfies readonly (PropertyOption & { value: TaskStatus })[]
+export const statusOptions = createStatusOptions<TaskStatus>([
+  'backlog',
+  'todo',
+  'in-progress',
+  'in-review',
+  'done',
+])
 
-export const priorityOptions = [
-  {
-    icon: WarningIcon,
-    label: 'Urgente',
-    tone: 'danger',
-    value: 'urgent',
-  },
-  { icon: CellSignalHighIcon, label: 'Alta', tone: 'warning', value: 'high' },
-  { icon: CellSignalMediumIcon, label: 'Média', tone: 'info', value: 'medium' },
-  { icon: CellSignalLowIcon, label: 'Baixa', tone: 'neutral', value: 'low' },
-] as const satisfies readonly (PropertyOption & {
-  value: TaskPriority
-})[]
+export const priorityOptions = createPriorityOptions<TaskPriority>([
+  'urgent',
+  'high',
+  'medium',
+  'low',
+])
 
 export const isStatus = (value: string): value is TaskStatus =>
   statusOptions.some((option) => option.value === value)
@@ -109,7 +91,7 @@ export const initialTasks: Task[] = [
     id: 'TSK-102',
     priority: 'high',
     start: '2026-10-13T14:00:00.000Z',
-    status: 'review',
+    status: 'in-review',
     title: 'Revisar API de pagamentos',
   },
   {
@@ -242,7 +224,7 @@ export const initialTasks: Task[] = [
     id: 'TSK-114',
     priority: 'low',
     start: '2026-10-09T19:00:00.000Z',
-    status: 'review',
+    status: 'in-review',
     title: 'ADR do modo offline',
   },
 ]
@@ -251,7 +233,7 @@ export const STATUS_TONE: Record<TaskStatus, CalendarEventChipTone> = {
   backlog: 'neutral',
   done: 'success',
   'in-progress': 'primary',
-  review: 'warning',
+  'in-review': 'warning',
   todo: 'neutral',
 }
 
@@ -259,7 +241,7 @@ export const groupings: CollectionDefinition<Task>['groupings'] = [
   {
     getGroupId: (task) => task.status,
     id: 'status',
-    label: 'Status',
+    label: propertyLabels.status,
     options: statusOptions.map((option) => ({
       id: option.value,
       label: option.label,
@@ -270,7 +252,7 @@ export const groupings: CollectionDefinition<Task>['groupings'] = [
   {
     getGroupId: (task) => task.assigneeId,
     id: 'assignee',
-    label: 'Responsável',
+    label: propertyLabels.owner,
     options: people.map((person) => ({ id: person.id, label: person.name })),
     setGroupId: (task, groupId) =>
       groupId && peopleById.has(groupId)
@@ -280,7 +262,7 @@ export const groupings: CollectionDefinition<Task>['groupings'] = [
   {
     getGroupId: (task) => task.priority,
     id: 'priority',
-    label: 'Prioridade',
+    label: propertyLabels.priority,
     options: priorityOptions.map((option) => ({
       id: option.value,
       label: option.label,

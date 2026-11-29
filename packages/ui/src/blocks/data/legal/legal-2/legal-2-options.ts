@@ -4,7 +4,7 @@ import {
   PencilSimpleIcon,
   SignatureIcon,
 } from '@phosphor-icons/react'
-import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type { Legal2Queue, Legal2Status } from './types'
 
@@ -29,9 +29,9 @@ export const legal2QueueAppearance = {
   signature: { icon: SignatureIcon, tone: 'info' },
 } as const satisfies Record<Legal2Queue, DataOptionAppearance>
 
-export const legal2StatusAppearance = {
-  draft: { icon: propertyDisplayIcons.status, tone: 'neutral' },
-  expired: { icon: propertyDisplayIcons.status, tone: 'danger' },
-  review: { icon: propertyDisplayIcons.status, tone: 'warning' },
-  signed: { icon: propertyDisplayIcons.status, tone: 'success' },
-} as const satisfies Record<Legal2Status, DataOptionAppearance>
+export const legal2StatusAppearance = defineStatusAppearance<Legal2Status>({
+  draft: 'backlog',
+  expired: 'blocked',
+  review: 'in-review',
+  signed: 'done',
+})

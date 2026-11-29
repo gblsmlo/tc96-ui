@@ -2,6 +2,7 @@ import { ArrowRightIcon, RobotIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
 import { Button } from '@tc96/ui/button'
 import { IconFrame } from '@tc96/ui/icon-frame'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   RecordGroup,
   RecordGroupFilter,
@@ -99,7 +100,7 @@ const events: readonly ActivityEvent[] = [
     at: '2026-11-12T10:00',
     id: 'owner',
     kind: 'change',
-    object: 'Responsável',
+    object: propertyLabels.owner,
     value: 'Gabriel Melo',
     verb: 'alterou',
   },
@@ -159,7 +160,7 @@ const filters = [
   {
     allLabel: 'Todos os tipos',
     id: 'kind',
-    label: 'Tipo',
+    label: propertyLabels.type,
     options: [
       { label: 'Alterações', value: 'change' },
       { label: 'Fases', value: 'phase' },

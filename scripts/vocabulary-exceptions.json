@@ -1,0 +1,52 @@
+[
+  {
+    "file": "packages/ui/src/blocks/application/settings/preference/settings-preference-3/settings-preference-3.tsx",
+    "match": "CircleHalfIcon",
+    "reason": "Icon of the theme mode row (light, dark, system), not a status."
+  },
+  {
+    "file": "apps/storybook/src/patterns/surfaces/settings/usages/profile/theme-picker.stories.tsx",
+    "match": "CircleHalfIcon",
+    "reason": "Icon of the theme mode row (light, dark, system), not a status."
+  },
+  {
+    "file": "apps/storybook/src/blocks/application/card/fixtures/card-1.ts",
+    "match": "Em andamento",
+    "reason": "Free badge content of CardBadgeData: the tone is a Badge variant, not a status property."
+  },
+  {
+    "file": "apps/storybook/src/blocks/application/dashboard/fixtures/dashboard-3.ts",
+    "match": "the tone of",
+    "reason": "Free badge content of DashboardBadgeData: the tone is a Badge variant, not a priority property."
+  },
+  {
+    "file": "apps/storybook/src/blocks/application/dashboard/fixtures/dashboard-4.ts",
+    "match": "the tone of",
+    "reason": "Free badge content of DashboardBadgeData: the tone is a Badge variant, not a status property."
+  },
+  {
+    "file": "apps/storybook/src/blocks/application/timeline/fixtures/timeline-1.ts",
+    "match": "Em revisão",
+    "reason": "Free badge content of TimelineBadgeData: the tone is a Badge variant, not a status property."
+  },
+  {
+    "file": "apps/storybook/src/blocks/application/record-preview/fixtures/record-preview-3.ts",
+    "match": "'Urgente'",
+    "reason": "A tag named Urgente in the tags catalog, not a priority level."
+  },
+  {
+    "file": "apps/storybook/src/blocks/application/record-preview/fixtures/record-preview-4.ts",
+    "match": "'Urgente'",
+    "reason": "A tag named Urgente in the tags catalog, not a priority level."
+  },
+  {
+    "file": "apps/storybook/src/blocks/application/record-preview/fixtures/record-preview-7.ts",
+    "match": "'Urgente'",
+    "reason": "A tag named Urgente in the tags catalog, not a priority level."
+  },
+  {
+    "file": "apps/storybook/src/patterns/kanban/kanban-data.ts",
+    "match": "the tone of",
+    "reason": "The column color is the user's pick from the swatch palette of the column settings (Cinza, Vermelho), which the swatch plays assert, not the status tone."
+  }
+]

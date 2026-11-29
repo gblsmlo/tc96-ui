@@ -11,6 +11,7 @@ import {
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { IconFrame } from '@tc96/ui/icon-frame'
+import { statusLabels, statusTextColor } from '@tc96/ui/lib/vocabulary'
 import {
   Menu,
   MenuItem,
@@ -70,10 +71,13 @@ const modalityColor = {
 } as const
 
 const eventStatus = {
-  cancelled: { color: 'var(--muted-foreground)', label: 'Cancelado' },
-  done: { color: 'var(--success-foreground)', label: 'Realizado' },
-  scheduled: { color: 'var(--info-foreground)', label: 'Agendado' },
-  today: { color: 'var(--warning-foreground)', label: 'Hoje' },
+  cancelled: {
+    color: statusTextColor('canceled'),
+    label: statusLabels.canceled,
+  },
+  done: { color: statusTextColor('done'), label: 'Realizado' },
+  scheduled: { color: statusTextColor('todo'), label: 'Agendado' },
+  today: { color: statusTextColor('in-progress'), label: 'Hoje' },
 } as const
 
 const filters = [

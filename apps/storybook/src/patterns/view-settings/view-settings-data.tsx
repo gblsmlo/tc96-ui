@@ -2,10 +2,8 @@ import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 import {
   CalendarBlankIcon,
   CalendarDotsIcon,
-  CellSignalHighIcon,
   GridFourIcon,
   HashIcon,
-  RadioButtonIcon,
   RowsIcon,
   TableIcon,
   TagSimpleIcon,
@@ -13,14 +11,19 @@ import {
   UserCircleIcon,
   UserIcon,
 } from '@phosphor-icons/react'
-import type { ViewSettingsMode, ViewSettingsOption } from '@tc96/ui/patterns'
 import {
   type PriorityLevel,
-  PropertyMetaIcon,
-  priorityMeta,
-  type WorkflowStatus,
-  workflowStatusMeta,
-} from '@tc96/ui/property-meta'
+  priorityAppearance,
+  priorityLabels,
+  propertyIcons,
+  propertyLabels,
+  type StatusCategory,
+  statusAppearance,
+  statusCategories,
+  statusLabels,
+} from '@tc96/ui/lib/vocabulary'
+import type { ViewSettingsMode, ViewSettingsOption } from '@tc96/ui/patterns'
+import { PropertyMetaIcon } from '@tc96/ui/property-meta'
 
 export type FilterKey = 'assignee' | 'date' | 'priority' | 'status' | 'tags'
 
@@ -36,7 +39,7 @@ export const noFilters: Filters = {
 
 export const filterDefinitions = [
   {
-    icon: RadioButtonIcon,
+    icon: propertyIcons.status,
     allLabel: 'Todos',
     id: 'status',
     label: 'Status',
@@ -50,7 +53,7 @@ export const filterDefinitions = [
     options: ['Sem responsável', 'Ana Souza', 'Bruno Lima'],
   },
   {
-    icon: CellSignalHighIcon,
+    icon: propertyIcons.priority,
     allLabel: 'Todas',
     id: 'priority',
     label: 'Prioridade',
@@ -106,7 +109,7 @@ export const fieldTypes: readonly {
   value: FieldType
 }[] = [
   { icon: TextTIcon, label: 'Texto', value: 'text' },
-  { icon: RadioButtonIcon, label: 'Seleção', value: 'select' },
+  { icon: propertyIcons.status, label: 'Seleção', value: 'select' },
   { icon: UserIcon, label: 'Pessoa', value: 'person' },
   { icon: CalendarDotsIcon, label: 'Data', value: 'date' },
   { icon: HashIcon, label: 'Número', value: 'number' },
@@ -121,48 +124,53 @@ export interface CollectionField {
 
 export const taskFields: readonly CollectionField[] = [
   { id: 'title', label: 'Título', type: 'text', visible: true },
-  { id: 'status', label: 'Status', type: 'select', visible: true },
-  { id: 'assignee', label: 'Responsável', type: 'person', visible: true },
-  { id: 'due', label: 'Prazo', type: 'date', visible: true },
-  { id: 'priority', label: 'Prioridade', type: 'select', visible: false },
+  { id: 'status', label: propertyLabels.status, type: 'select', visible: true },
+  {
+    id: 'assignee',
+    label: propertyLabels.owner,
+    type: 'person',
+    visible: true,
+  },
+  { id: 'due', label: propertyLabels.dueDate, type: 'date', visible: true },
+  {
+    id: 'priority',
+    label: propertyLabels.priority,
+    type: 'select',
+    visible: false,
+  },
   { id: 'estimate', label: 'Estimativa', type: 'number', visible: false },
-  { id: 'created', label: 'Criado em', type: 'date', visible: false },
+  {
+    id: 'created',
+    label: propertyLabels.createdAt,
+    type: 'date',
+    visible: false,
+  },
   { id: 'description', label: 'Descrição', type: 'text', visible: false },
 ]
 
-export type TaskStatus = Exclude<WorkflowStatus, 'canceled'>
+export type TaskStatus = Exclude<StatusCategory, 'canceled'>
 
-const statusLabels: Record<TaskStatus, string> = {
-  backlog: 'Backlog',
-  todo: 'A fazer',
-  'in-progress': 'Em andamento',
-  'in-review': 'Em revisão',
-  done: 'Concluído',
-  blocked: 'Bloqueado',
-}
-
-export const statusOptions: readonly ViewSettingsOption<TaskStatus>[] = (
-  Object.keys(statusLabels) as TaskStatus[]
-).map((value) => ({
-  icon: <PropertyMetaIcon meta={workflowStatusMeta[value]} />,
-  label: statusLabels[value],
-  value,
-}))
+export const statusOptions: readonly ViewSettingsOption<TaskStatus>[] =
+  statusCategories
+    .filter((value): value is TaskStatus => value !== 'canceled')
+    .map((value) => ({
+      icon: <PropertyMetaIcon meta={statusAppearance[value]} />,
+      label: statusLabels[value],
+      value,
+    }))
 
 export type TaskPriority = PriorityLevel
 
-const priorityLabels: Record<TaskPriority, string> = {
-  none: 'Sem prioridade',
-  urgent: 'Urgente',
-  high: 'Alta',
-  medium: 'Média',
-  low: 'Baixa',
-}
-
 export const priorityOptions: readonly ViewSettingsOption<TaskPriority>[] = (
-  Object.keys(priorityLabels) as TaskPriority[]
+  [
+    'none',
+    'urgent',
+    'high',
+    'medium',
+    'low',
+  ] as const satisfies readonly TaskPriority[]
 ).map((value) => ({
-  icon: <PropertyMetaIcon meta={priorityMeta[value]} />,
+  icon: <PropertyMetaIcon meta={priorityAppearance[value]} />,
   label: priorityLabels[value],
   value,
 }))

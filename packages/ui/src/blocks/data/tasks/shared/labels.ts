@@ -1,3 +1,4 @@
+import { enVocabularyLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { TasksLabels, TasksLabelsOverride, TasksSortColumn } from './types'
 
 const sortColumnNames = {
@@ -13,16 +14,16 @@ export const defaultTasksLabels: TasksLabels = {
     count === 1 ? 'Filter, 1 active' : `Filter, ${count} active`,
   changeStatus: (status) => `Status: ${status}. Change status`,
   clearDate: 'Clear date',
-  clearFilters: 'Clear filters',
+  clearFilters: enVocabularyLabels.viewSettings.clearFilters,
   clearSelection: 'Clear selection',
   columns: {
     assignees: 'Assignees',
     creator: 'Created by',
     due: 'Due',
     kind: 'Project',
-    priority: 'Priority',
-    status: 'Status',
-    tags: 'Tags',
+    priority: enVocabularyLabels.property.priority,
+    status: propertyLabels.status,
+    tags: propertyLabels.tags,
     title: 'Task',
     updated: 'Updated',
   },
@@ -37,16 +38,16 @@ export const defaultTasksLabels: TasksLabels = {
   filterBy: {
     assignee: 'Assignee',
     kind: 'Project',
-    priority: 'Priority',
-    status: 'Status',
+    priority: enVocabularyLabels.property.priority,
+    status: propertyLabels.status,
   },
   group: 'Group',
-  groupBy: 'Group by',
+  groupBy: enVocabularyLabels.viewSettings.groupBy,
   groupings: {
     kind: 'Project',
     none: 'None',
-    priority: 'Priority',
-    status: 'Status',
+    priority: enVocabularyLabels.property.priority,
+    status: propertyLabels.status,
   },
   groupToggle: (group, collapsed) =>
     collapsed ? `Expand ${group}` : `Collapse ${group}`,
@@ -63,7 +64,7 @@ export const defaultTasksLabels: TasksLabels = {
   noCreator: 'No author',
   noDue: 'No due date',
   noKind: 'No project',
-  noPriority: 'No priority',
+  noPriority: enVocabularyLabels.priority.none,
   noResult: 'No tasks match these filters.',
   openTask: (title) => `Open task: ${title}`,
   peoplePicker: {
@@ -73,12 +74,7 @@ export const defaultTasksLabels: TasksLabels = {
     loading: 'Loading people…',
     remove: 'Remove',
   },
-  priorities: {
-    high: 'High',
-    low: 'Low',
-    medium: 'Medium',
-    urgent: 'Urgent',
-  },
+  priorities: enVocabularyLabels.priority,
   retry: 'Try again',
   savedViews: {
     create: 'Save view',
@@ -98,7 +94,7 @@ export const defaultTasksLabels: TasksLabels = {
   selectionActions: 'Selected task actions',
   selectTask: (title) => `Select ${title}`,
   sort: 'Sort',
-  sortBy: 'Sort by',
+  sortBy: enVocabularyLabels.viewSettings.sortBy,
   sortColumn: (column, direction) =>
     direction === 'asc'
       ? `Sort by ${sortColumnNames[column]}, ascending`
@@ -106,19 +102,14 @@ export const defaultTasksLabels: TasksLabels = {
         ? `Sort by ${sortColumnNames[column]}, descending`
         : `Sort by ${sortColumnNames[column]}`,
   sorts: {
-    due: 'Due date',
+    due: enVocabularyLabels.property.dueDate,
     kind: 'Project',
-    priority: 'Priority',
+    priority: enVocabularyLabels.property.priority,
     title: 'Title',
     updated: 'Updated',
   },
-  status: 'Status',
-  statuses: {
-    canceled: 'Canceled',
-    done: 'Done',
-    'in-progress': 'In progress',
-    todo: 'To do',
-  },
+  status: propertyLabels.status,
+  statuses: enVocabularyLabels.status,
   tagPicker: {
     add: 'Add tag',
     count: (count) => (count > 1 ? `+${count - 1}` : '+'),

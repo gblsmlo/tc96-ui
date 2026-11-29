@@ -1,3 +1,4 @@
+import { enVocabularyLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import { mergeRecordPreviewLabels } from '../shared/merge-labels'
 import type {
   RecordPreview3Labels,
@@ -16,18 +17,18 @@ export const defaultRecordPreview3Labels: RecordPreview3Labels = {
     due: 'Due',
     id: 'ID',
     kind: 'Project',
-    priority: 'Priority',
-    status: 'Status',
-    tags: 'Tags',
+    priority: enVocabularyLabels.property.priority,
+    status: propertyLabels.status,
+    tags: propertyLabels.tags,
     updated: 'Updated',
   },
   groups: {
-    properties: 'Properties',
+    properties: enVocabularyLabels.viewSettings.properties,
     record: 'Record',
   },
   noCreator: 'No author',
   noKind: 'No project',
-  noPriority: 'No priority',
+  noPriority: enVocabularyLabels.priority.none,
   peoplePicker: {},
   select: {},
   status: {

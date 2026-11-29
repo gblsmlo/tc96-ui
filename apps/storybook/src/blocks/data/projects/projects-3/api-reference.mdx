@@ -7,7 +7,7 @@ import * as ApiReferenceStories from './api-reference.stories.tsx'
 
 A team's task collection: title with its description, type, priority, status, start, due date, assignee and tags, shown as a Tabela or a Kanban, with sub-tasks that expand under their task and groups that collapse. Reach for it on a Tasks screen that is filtered, sorted and paged by the server. Install it with `npx @tc96/cli add projects-3`.
 
-The block is controlled and renders what it gets. Mode, search, sort, grouping, collapsed groups, expanded rows, every filter, the selection, the saved view and the page are a value and a callback; without the value the block keeps it locally. The block does **not** filter, sort or page `tasks`: the consumer sends each change to its server and passes the resulting page back, with `filtered` saying whether any filter or search is active. The one exception is the grouping of the Tabela: the table draws a group header at each run of rows of the same group, so while `groupBy` is set the block orders the tasks it received by the option order of that grouping (Status: Pendente, Em andamento, Concluída, Cancelada; Prioridade: Urgente to Baixa, then Sem prioridade; Responsável: the order of `assignees`, then Sem responsável). That order is stable, so the server order holds inside each group, and it is applied only to draw the groups. Types, assignees and tags are workspace catalogs passed as `{ id, label }[]`.
+The block is controlled and renders what it gets. Mode, search, sort, grouping, collapsed groups, expanded rows, every filter, the selection, the saved view and the page are a value and a callback; without the value the block keeps it locally. The block does **not** filter, sort or page `tasks`: the consumer sends each change to its server and passes the resulting page back, with `filtered` saying whether any filter or search is active. The one exception is the grouping of the Tabela: the table draws a group header at each run of rows of the same group, so while `groupBy` is set the block orders the tasks it received by the option order of that grouping (Status: A fazer, Em andamento, Concluído, Cancelado; Prioridade: Urgente to Baixa, then Sem prioridade; Responsável: the order of `assignees`, then Sem responsável). That order is stable, so the server order holds inside each group, and it is applied only to draw the groups. Types, assignees and tags are workspace catalogs passed as `{ id, label }[]`.
 
 The toolbar `left` slot holds the heading (`labels.title`, the only `h2`). With `savedViews` (or `savedViewsLoading`) it holds the view switcher instead: Todas as tarefas plus the saved views, and the page has no `h2`; the section and the table keep their name from `labels.title`. On the right: the search field, which reports the text on submit and when it is emptied, then Exibição and Nova tarefa. Exibição holds the mode tabs, Ordenação (Mais recentes, Vencimento, Prioridade; rendered with `onSortChange`), Agrupamento and Filtros: Status, Responsável, Arquivadas (Ocultar, Incluir or Somente arquivadas) and Tags, the last one multiple-choice. Each filter renders only with its callback; Responsável and Tags also need their catalog, or `assigneesLoading` and `tagsLoading`, which show the submenu skeleton. Salvar preferência renders with `onSavePreference`.
 
@@ -79,7 +79,7 @@ import { Projects3 } from '@tc96/ui/blocks/data/projects/projects-3'
 | `onTagsChange` | `(taskId, tagIds) => void` | - | Makes Tags editable in a row and on a card, with the whole new list. |
 | `onOpen` | `(taskId: string) => void` | - | Makes a row, a sub-task row and a card open the task. |
 | `selectedIds`, `onSelectedIdsChange` | `string[]`, `(taskIds) => void` | `[]` | The controllable selection of the Tabela. Either one, or a bulk callback, adds the select column. |
-| `onBulkStatusChange` | `(taskIds, status) => void` | - | Renders Concluídas, which reports `'completed'`. |
+| `onBulkStatusChange` | `(taskIds, status) => void` | - | Renders Concluídas, which reports `'done'`. |
 | `onBulkPriorityChange`, `onBulkTypeChange`, `onBulkAssigneeChange` | `(taskIds, value) => void` | - | Render Prioridade, Tipo and Responsável under Mais opções; Sem prioridade and Sem responsável report `null`. |
 | `onBulkArchive` | `(taskIds: string[]) => void` | - | Renders Arquivar. |
 | `savedViews`, `savedViewsLoading` | `Projects3SavedView[]`, `boolean` | - | Replace the heading with the view switcher. |
@@ -104,7 +104,7 @@ import { Projects3 } from '@tc96/ui/blocks/data/projects/projects-3'
 | `description` | `string` | Muted under the title, and the caption of a card. |
 | `type` | `string` | One of `types`. |
 | `priority` | `'urgent' \| 'high' \| 'medium' \| 'low' \| null` | `null` is Sem prioridade. |
-| `status` | `'pending' \| 'in-progress' \| 'completed' \| 'canceled'` | |
+| `status` | `'todo' \| 'in-progress' \| 'done' \| 'canceled'` | |
 | `startAt`, `dueAt` | `string \| null` | ISO dates; a day-only `YYYY-MM-DD` is shown as that day. |
 | `overdue` | `boolean` | The overdue look of Vencimento; the block computes no dates. |
 | `assigneeId` | `string \| null` | One of `assignees`. |
@@ -118,7 +118,7 @@ import { Projects3 } from '@tc96/ui/blocks/data/projects/projects-3'
 | --- | --- | --- |
 | `Projects3` | `component` | The task collection. |
 | `projects3Modes` | `const` | `['table', 'kanban']`. |
-| `projects3Statuses` | `const` | `['pending', 'in-progress', 'completed', 'canceled']`. |
+| `projects3Statuses` | `const` | `['todo', 'in-progress', 'done', 'canceled']`. |
 | `projects3Sorts` | `const` | `['newest', 'due', 'priority']`. |
 | `projects3GroupBys` | `const` | `['status', 'priority', 'assignee']`. |
 | `Projects3Props`, `Projects3Task`, `Projects3Option`, `Projects3Person`, `Projects3SavedView`, `Projects3Status`, `Projects3Priority`, `Projects3Mode`, `Projects3Sort`, `Projects3GroupBy`, `Projects3KanbanGroupBy`, `Projects3Archived`, `Projects3Expanded`, `Projects3ColumnId`, `Projects3Labels`, `Projects3LabelsOverride` | `type` | The props, the data and the labels. |

@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionModeLabels,
@@ -10,12 +11,12 @@ export const defaultLegal3Labels: Legal3Labels = {
   ...defaultDataCollectionToolbarLabels,
   columns: {
     case: 'Processo vinculado',
-    deadline: 'Prazo',
+    deadline: propertyLabels.dueDate,
     due: 'Data fatal',
     kind: 'Tipo',
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     queue: 'Fila',
-    status: 'Status',
+    status: propertyLabels.status,
   },
   create: 'Novo prazo',
   empty: 'Nenhum prazo para exibir.',

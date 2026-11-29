@@ -1,22 +1,16 @@
-import { priorityMeta, workflowStatusMeta } from '@tc96/ui/property-meta'
+import {
+  enVocabularyLabels,
+  priorityAppearance,
+  statusAppearance,
+} from '@tc96/ui/lib/vocabulary'
 import type {
   RecordPreview3Catalog,
   RecordPreview3CatalogLabels,
 } from './types'
 
 export const defaultRecordPreview3CatalogLabels: RecordPreview3CatalogLabels = {
-  priority: {
-    high: 'High',
-    low: 'Low',
-    medium: 'Medium',
-    urgent: 'Urgent',
-  },
-  status: {
-    canceled: 'Canceled',
-    done: 'Done',
-    'in-progress': 'In progress',
-    todo: 'To do',
-  },
+  priority: enVocabularyLabels.priority,
+  status: enVocabularyLabels.status,
 }
 
 const statusOrder = ['todo', 'in-progress', 'done', 'canceled'] as const
@@ -36,12 +30,12 @@ export function createRecordPreview3Catalog(
 
   return {
     priority: priorityOrder.map((value) => ({
-      ...priorityMeta[value],
+      ...priorityAppearance[value],
       label: priority[value],
       value,
     })),
     status: statusOrder.map((value) => ({
-      ...workflowStatusMeta[value],
+      ...statusAppearance[value],
       label: status[value],
       value,
     })),

@@ -1,4 +1,9 @@
 import {
+  propertyLabels,
+  statusLabels,
+  viewSettingsLabels,
+} from '@tc96/ui/lib/vocabulary'
+import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionSavedViewLabels,
   defaultDataCollectionToolbarLabels,
@@ -15,12 +20,12 @@ export const defaultLegal6Labels: Legal6Labels = {
   columns: {
     client: 'Cliente',
     daysLeft: 'Faltam',
-    deadline: 'Prazo',
+    deadline: propertyLabels.dueDate,
     decision: 'Decisão',
     fatalDate: 'Data fatal',
     internalDate: 'Data interna',
-    owner: 'Responsável',
-    status: 'Status',
+    owner: propertyLabels.owner,
+    status: propertyLabels.status,
   },
   confirm: 'Confirmar',
   create: 'Novo prazo',
@@ -47,14 +52,14 @@ export const defaultLegal6Labels: Legal6Labels = {
   noDate: 'Sem data',
   openDeadline: (label, lawsuitTitle) =>
     `Abrir prazo ${label} de ${lawsuitTitle}`,
-  owner: 'Responsável',
+  owner: propertyLabels.owner,
   reject: 'Rejeitar',
   savedViews: {
     ...defaultDataCollectionSavedViewLabels,
     create: 'Salvar visão atual…',
     savedViews: 'Minhas visões',
   },
-  savePreference: 'Salvar preferência',
+  savePreference: viewSettingsLabels.savePreference,
   seeView: (view) => `Ver ${view}`,
   selectAll: 'Selecionar todos os prazos',
   selectDeadline: (label, lawsuitTitle) =>
@@ -63,14 +68,14 @@ export const defaultLegal6Labels: Legal6Labels = {
     `${count} ${count === 1 ? 'selecionado' : 'selecionados'}`,
   selectionActions: 'Ações dos prazos selecionados',
   sort: 'Ordenar',
-  sortBy: 'Ordenação',
+  sortBy: viewSettingsLabels.sortBy,
   sorts: {
     fatal: 'Data fatal',
     internal: 'Data interna',
   },
   statuses: {
-    cancelled: 'Cancelado',
-    done: 'Concluído',
+    cancelled: statusLabels.canceled,
+    done: statusLabels.done,
     drafting: 'Em elaboração',
     filed: 'Protocolado',
     missed: 'Perdido',

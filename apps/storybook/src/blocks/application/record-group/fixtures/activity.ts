@@ -2,6 +2,7 @@ import type {
   RecordGroupActivity1Entry,
   RecordGroupActivity1Labels,
 } from '@tc96/ui/blocks/application/record-group/activity/record-group-activity-1'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type {
   RecordGroupFilterField,
   RecordGroupFilterOption,
@@ -39,7 +40,7 @@ export const activityEntries: readonly RecordGroupActivity1Entry[] = [
     id: 'stage',
     object: 'Qualificado',
     preposition: 'para',
-    subject: 'Etapa',
+    subject: propertyLabels.stage,
     system: true,
     verb: 'moveu',
   },
@@ -67,7 +68,7 @@ export const activityFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos os tipos',
     id: 'kind',
-    label: 'Tipo',
+    label: propertyLabels.type,
     options: [
       { label: 'Criação', value: 'create' },
       { label: 'Alteração', value: 'update' },

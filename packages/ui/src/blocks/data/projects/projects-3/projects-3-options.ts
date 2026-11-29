@@ -1,4 +1,4 @@
-import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
+import { statusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type {
   Projects3Archived,
@@ -12,18 +12,16 @@ import type {
 export const projects3Modes: readonly Projects3Mode[] = ['table', 'kanban']
 
 export const projects3Statuses: readonly Projects3Status[] = [
-  'pending',
+  'todo',
   'in-progress',
-  'completed',
+  'done',
   'canceled',
 ]
 
-export const projects3StatusAppearance = {
-  canceled: { icon: propertyDisplayIcons.status, tone: 'neutral' },
-  completed: { icon: propertyDisplayIcons.status, tone: 'success' },
-  'in-progress': { icon: propertyDisplayIcons.status, tone: 'info' },
-  pending: { icon: propertyDisplayIcons.status, tone: 'neutral' },
-} as const satisfies Record<Projects3Status, DataOptionAppearance>
+export const projects3StatusAppearance: Record<
+  Projects3Status,
+  DataOptionAppearance
+> = statusAppearance
 
 export const projects3Sorts: readonly Projects3Sort[] = [
   'newest',

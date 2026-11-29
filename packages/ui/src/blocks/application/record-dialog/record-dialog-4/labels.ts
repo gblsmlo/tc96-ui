@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { RecordDialog4Labels } from './types'
 
 export const defaultRecordDialog4Labels: RecordDialog4Labels = {
@@ -17,7 +18,7 @@ export const defaultRecordDialog4Labels: RecordDialog4Labels = {
   document: 'Documento',
   documentTypeCnpj: 'CNPJ',
   documentTypeCpf: 'CPF',
-  documentTypeLabel: 'Tipo',
+  documentTypeLabel: propertyLabels.type,
   email: 'E-mail',
   emailLabels: {
     add: 'Adicionar e-mail',
@@ -61,7 +62,7 @@ export const defaultRecordDialog4Labels: RecordDialog4Labels = {
     searchPlaceholder: 'Buscar ou criar cargo',
   },
   saveFailed: 'Não foi possível salvar.',
-  stage: 'Etapa',
+  stage: propertyLabels.stage,
   stageCustomer: 'Cliente',
   stageInactive: 'Inativo',
   stageNone: 'Sem etapa',
@@ -69,7 +70,7 @@ export const defaultRecordDialog4Labels: RecordDialog4Labels = {
   submit: 'Criar contato',
   submitting: 'Criando',
   tagPlaceholder: 'Adicionar uma tag',
-  tags: 'Tags',
+  tags: propertyLabels.tags,
   tagsLabels: {
     add: 'Adicionar tag',
     count: (count) => `${count} ${count === 1 ? 'Tag' : 'Tags'}`,

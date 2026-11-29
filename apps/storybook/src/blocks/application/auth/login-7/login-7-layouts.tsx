@@ -3,6 +3,7 @@ import {
   type Login7FooterLink,
   type Login7Props,
 } from '@tc96/ui/blocks/application/auth/login-7'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import { authLogo, authProviders } from '../fixtures/auth-data'
 import type { Login7Controls } from './login-7-controls.ts'
 
@@ -16,7 +17,7 @@ const ignore = () => undefined
 export const footerLinks: Login7FooterLink[] = [
   { href: '/privacy', label: 'Privacidade' },
   { href: '/terms', label: 'Termos' },
-  { href: '/status', label: 'Status' },
+  { href: '/status', label: propertyLabels.status },
 ]
 
 export const ComposedLogin7 = ({

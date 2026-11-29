@@ -4,6 +4,7 @@ import type {
   RecordGroupLead1Link,
   RecordGroupLead1Record,
 } from '@tc96/ui/blocks/application/record-group/lead/record-group-lead-1'
+import { priorityLabels } from '@tc96/ui/lib/vocabulary'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
 import { shellLabels } from './shell.tsx'
 
@@ -24,7 +25,7 @@ export const stageCatalogLabels: RecordGroupLead1CatalogLabels = {
     family: 'Família',
     labor: 'Trabalhista',
   },
-  urgency: { high: 'Alta', low: 'Baixa', medium: 'Média' },
+  urgency: priorityLabels,
 }
 
 export const stageLabels: RecordGroupLead1LabelsOverride = {

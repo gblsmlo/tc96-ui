@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { Dashboard4Labels } from './types'
 
 export const defaultDashboard4Labels: Dashboard4Labels = {
@@ -6,7 +7,7 @@ export const defaultDashboard4Labels: Dashboard4Labels = {
   columnActions: 'Ações',
   columnModule: 'Módulo',
   columnProgress: 'Progresso',
-  columnStatus: 'Status',
+  columnStatus: propertyLabels.status,
   columnWindow: 'Janela',
   emptyDescription: 'Os módulos aparecem aqui assim que forem criados.',
   emptyTitle: 'Nenhum módulo ainda',

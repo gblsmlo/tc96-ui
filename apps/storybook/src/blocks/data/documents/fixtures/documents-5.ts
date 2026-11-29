@@ -5,6 +5,7 @@ import type {
   Documents5SavedView,
   Documents5TypeColors,
 } from '@tc96/ui/blocks/data/documents/documents-5'
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 
 export const people: Documents5Person[] = [
   { id: 'beatriz', label: 'Beatriz Nogueira' },
@@ -137,12 +138,12 @@ export const records: Documents5Record[] = [
 
 export const documents5Labels: Documents5LabelsOverride = {
   actionsFor: (name) => `Ações de ${name}`,
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   clearSelection: 'Limpar seleção',
   columns: {
     actions: 'Ações',
     name: 'Nome',
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     size: 'Tamanho',
     type: 'Tipo',
     updated: 'Atualizado',
@@ -155,12 +156,12 @@ export const documents5Labels: Documents5LabelsOverride = {
   empty: 'Nenhum documento ainda.',
   errorDescription: 'Verifique sua conexão e tente novamente.',
   errorTitle: 'Não foi possível carregar os documentos',
-  display: 'Exibição',
-  filterBy: { owner: 'Responsável', type: 'Tipo' },
+  display: viewSettingsLabels.display,
+  filterBy: { owner: propertyLabels.owner, type: 'Tipo' },
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtrado por',
-  groupBy: 'Agrupamento',
-  groupings: { none: 'Nenhum', owner: 'Responsável', type: 'Tipo' },
+  filters: viewSettingsLabels.filters,
+  groupBy: viewSettingsLabels.groupBy,
+  groupings: { none: 'Nenhum', owner: propertyLabels.owner, type: 'Tipo' },
   groupToggle: (group, collapsed) =>
     collapsed ? `Expandir ${group}` : `Recolher ${group}`,
   loading: 'Carregando documentos',
@@ -192,10 +193,10 @@ export const documents5Labels: Documents5LabelsOverride = {
       : `${count} documentos selecionados`,
   selectionActions: 'Ações dos documentos selecionados',
   selectRecord: (name) => `Selecionar ${name}`,
-  sortBy: 'Ordenação',
+  sortBy: viewSettingsLabels.sortBy,
   sorts: {
     name: 'Nome',
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     type: 'Tipo',
     updated: 'Última atualização',
   },

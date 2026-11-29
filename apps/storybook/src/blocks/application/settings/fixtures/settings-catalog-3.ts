@@ -1,16 +1,17 @@
 import type { SettingsCatalog3Rule } from '@tc96/ui/blocks/application/settings/catalog/settings-catalog-3'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 
 export const rules: SettingsCatalog3Rule[] = [
   {
     action: { text: 'Adicionar SLA de 2 dias úteis' },
-    field: 'Etapa',
+    field: propertyLabels.stage,
     id: 'rule-proposta',
     operator: 'é igual a',
     value: { label: 'Proposta' },
   },
   {
     action: { text: 'Adicionar SLA de 1 dia útil' },
-    field: 'Prioridade',
+    field: propertyLabels.priority,
     id: 'rule-prioridade-alta',
     operator: 'é',
     value: { label: 'Alta' },

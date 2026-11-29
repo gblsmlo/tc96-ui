@@ -2,72 +2,84 @@ import {
   ArrowBendUpLeftIcon,
   CalendarBlankIcon,
   CalendarDotsIcon,
-  CellSignalHighIcon,
-  CellSignalLowIcon,
-  CellSignalMediumIcon,
-  CheckCircleIcon,
-  CircleDashedIcon,
-  CircleHalfIcon,
   ClockCounterClockwiseIcon,
-  EyeIcon,
   FileTextIcon,
   GridFourIcon,
   HourglassIcon,
   MinusCircleIcon,
   type Icon as PhosphorIcon,
-  RadioButtonIcon,
   RowsIcon,
   TableIcon,
   TagSimpleIcon,
   UserCircleIcon,
   UserIcon,
   WarningCircleIcon,
-  WarningIcon,
 } from '@phosphor-icons/react'
 import type { Decorator } from '@storybook/react-vite'
 import type {
   ViewSettingsFilter,
   ViewSettingsFilterValues,
 } from '@tc96/ui/blocks/application/view-settings/view-settings-1'
+import {
+  priorityAppearance,
+  priorityLabels,
+  propertyIcons,
+  propertyLabels,
+  statusAppearance,
+  statusLabels,
+} from '@tc96/ui/lib/vocabulary'
 import { CollectionToolbar } from '@tc96/ui/patterns'
+import { type PropertyMeta, PropertyMetaIcon } from '@tc96/ui/property-meta'
 
 const options = (...labels: string[]) =>
   labels.map((label) => ({ label, value: label }))
 
+const statusFilterValues = ['todo', 'in-progress', 'in-review', 'done'] as const
+
+const priorityFilterValues = [
+  'none',
+  'urgent',
+  'high',
+  'medium',
+  'low',
+] as const
+
 export const taskFilters: readonly ViewSettingsFilter[] = [
   {
     allLabel: 'Todos',
-    icon: RadioButtonIcon,
+    icon: propertyIcons.status,
     id: 'status',
-    label: 'Status',
-    options: options('A fazer', 'Em andamento', 'Em revisão', 'Concluído'),
+    label: propertyLabels.status,
+    options: options(...statusFilterValues.map((value) => statusLabels[value])),
   },
   {
     allLabel: 'Todos',
     icon: UserIcon,
     id: 'assignee',
-    label: 'Responsável',
+    label: propertyLabels.owner,
     options: options('Sem responsável', 'Ana Souza', 'Bruno Lima'),
   },
   {
     allLabel: 'Todas',
-    icon: CellSignalHighIcon,
+    icon: propertyIcons.priority,
     id: 'priority',
-    label: 'Prioridade',
-    options: options('Sem prioridade', 'Urgente', 'Alta', 'Média', 'Baixa'),
+    label: propertyLabels.priority,
+    options: options(
+      ...priorityFilterValues.map((value) => priorityLabels[value]),
+    ),
   },
   {
     allLabel: 'Todas',
     icon: TagSimpleIcon,
     id: 'tags',
-    label: 'Tags',
+    label: propertyLabels.tags,
     options: options('Documento', 'Retorno', 'Prazo'),
   },
   {
     allLabel: 'Todos',
     icon: CalendarDotsIcon,
     id: 'date',
-    label: 'Prazo',
+    label: propertyLabels.dueDate,
     options: options('Hoje', 'Esta semana', 'Atrasado', 'Sem prazo'),
   },
 ]
@@ -111,28 +123,36 @@ export const ViewSettingsToolbar: Decorator = (Story) => (
 )
 
 const optionIcons: Readonly<Record<string, PhosphorIcon>> = {
-  'A fazer': CircleDashedIcon,
   'Ana Souza': UserCircleIcon,
-  Alta: CellSignalHighIcon,
   Atrasado: WarningCircleIcon,
-  Baixa: CellSignalLowIcon,
   'Bruno Lima': UserCircleIcon,
-  Concluído: CheckCircleIcon,
   Documento: FileTextIcon,
-  'Em andamento': CircleHalfIcon,
-  'Em revisão': EyeIcon,
   'Esta semana': CalendarDotsIcon,
   Hoje: CalendarBlankIcon,
-  Média: CellSignalMediumIcon,
   Prazo: HourglassIcon,
   Retorno: ArrowBendUpLeftIcon,
   'Sem prazo': MinusCircleIcon,
-  'Sem prioridade': MinusCircleIcon,
   'Sem responsável': UserIcon,
-  Urgente: WarningIcon,
+}
+
+const vocabularyIcons: Readonly<Record<string, PropertyMeta>> = {
+  ...Object.fromEntries(
+    statusFilterValues.map((value) => [
+      statusLabels[value],
+      statusAppearance[value],
+    ]),
+  ),
+  ...Object.fromEntries(
+    priorityFilterValues.map((value) => [
+      priorityLabels[value],
+      priorityAppearance[value],
+    ]),
+  ),
 }
 
 const withIcon = (label: string) => {
+  const meta = vocabularyIcons[label]
+  if (meta) return <PropertyMetaIcon meta={meta} />
   const Icon = optionIcons[label]
   return Icon ? <Icon aria-hidden="true" /> : undefined
 }

@@ -1,5 +1,5 @@
+import type { StatusCategory } from '@tc96/ui/lib/vocabulary'
 import type { CollectionPaginationButtonLabels } from '@tc96/ui/patterns/collection-pagination/components/collection-pagination'
-import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 import type {
   DataCollectionFormatProps,
   DataCollectionLoadLabels,
@@ -32,8 +32,6 @@ export type Crm3Status = 'lost' | 'open' | 'won'
 
 export type Crm3FilterId = 'archived' | 'origin' | 'owner' | 'stage' | 'tags'
 
-export type Crm3StageTone = NonNullable<PropertyOption['tone']>
-
 export type Crm3SavedView = DataCollectionSavedView
 
 export type Crm3Person = DataCollectionPerson
@@ -45,7 +43,7 @@ export interface Crm3Option {
 
 export interface Crm3Stage extends Crm3Option {
   inactive?: boolean
-  tone?: Crm3StageTone
+  category?: StatusCategory
 }
 
 export interface Crm3Lead {

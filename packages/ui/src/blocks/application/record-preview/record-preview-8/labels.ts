@@ -1,3 +1,4 @@
+import { enVocabularyLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import { mergeRecordPreviewLabels } from '../shared/merge-labels'
 import type {
   RecordPreview8Labels,
@@ -18,11 +19,11 @@ export const defaultRecordPreview8Labels: RecordPreview8Labels = {
     kind: 'Type',
     label: 'Deadline',
     lawsuit: 'Lawsuit',
-    responsible: 'Owner',
-    status: 'Status',
+    responsible: enVocabularyLabels.property.owner,
+    status: propertyLabels.status,
   },
   groups: {
-    properties: 'Properties',
+    properties: enVocabularyLabels.viewSettings.properties,
   },
   noClient: 'No client',
   noDate: 'No date',
@@ -41,8 +42,8 @@ export const defaultRecordPreview8Labels: RecordPreview8Labels = {
     retry: 'Try again',
   },
   statuses: {
-    cancelled: 'Cancelled',
-    done: 'Done',
+    cancelled: enVocabularyLabels.status.canceled,
+    done: enVocabularyLabels.status.done,
     drafting: 'Drafting',
     filed: 'Filed',
     missed: 'Missed',

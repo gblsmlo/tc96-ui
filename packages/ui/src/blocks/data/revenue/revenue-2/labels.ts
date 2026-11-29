@@ -1,3 +1,4 @@
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import {
   defaultTableLoadLabels,
   defaultTableViewLabels,
@@ -16,12 +17,12 @@ export const defaultRevenue2Labels: Revenue2Labels = {
     health: 'Saúde',
     renewal: 'Renovação',
     risk: 'Risco',
-    stage: 'Etapa',
+    stage: propertyLabels.stage,
   },
-  columnsMenu: 'Colunas',
+  columnsMenu: viewSettingsLabels.columns,
   conditions: {
     addFilter: 'Filtros',
-    clearFilters: 'Limpar filtros',
+    clearFilters: viewSettingsLabels.clearFilters,
     condition: (field) => `Filtro de ${field}`,
     conditionActions: (field) => `Ações do filtro de ${field}`,
     editValue: (field) => `Valor de ${field}`,
@@ -58,11 +59,11 @@ export const defaultRevenue2Labels: Revenue2Labels = {
     account: 'Conta',
     arr: 'ARR',
     health: 'Saúde (%)',
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     renewal: 'Data de renovação',
     risk: 'Risco',
     segment: 'Segmento',
-    stage: 'Etapa',
+    stage: propertyLabels.stage,
   },
   health: {
     'at-risk': 'Em risco',
@@ -85,7 +86,7 @@ export const defaultRevenue2Labels: Revenue2Labels = {
     'is-not': 'não é',
     lt: 'menor que',
   },
-  owner: 'Responsável',
+  owner: propertyLabels.owner,
   risks: {
     critical: 'Crítico',
     high: 'Alto',
@@ -107,7 +108,7 @@ export const defaultRevenue2Labels: Revenue2Labels = {
       : `${count} renovações selecionadas`,
   selectionActions: 'Ações das renovações selecionadas',
   settings: 'Configurações',
-  sortBy: 'Ordenação',
+  sortBy: viewSettingsLabels.sortBy,
   stages: {
     'commercial-review': 'Revisão comercial',
     'legal-review': 'Revisão jurídica',

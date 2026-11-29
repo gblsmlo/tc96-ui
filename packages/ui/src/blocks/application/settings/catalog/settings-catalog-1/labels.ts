@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import { defaultSettingsLoadLabels } from '../../shared/labels'
 import type { SettingsCatalog1Labels } from './types'
 
@@ -17,7 +18,7 @@ export const defaultSettingsCatalog1Labels: SettingsCatalog1Labels = {
   emptyTitle: 'Nenhuma tag ainda',
   newTag: 'Nova tag',
   subtagOf: (parent) => `Subtag de ${parent}`,
-  title: 'Tags',
+  title: propertyLabels.tags,
   usage: (leads, tasks) =>
     `${plural(leads, 'lead', 'leads')} · ${plural(tasks, 'tarefa', 'tarefas')}`,
 }

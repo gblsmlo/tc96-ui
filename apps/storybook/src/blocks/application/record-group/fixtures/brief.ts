@@ -3,6 +3,7 @@ import type {
   RecordGroupDocuments2LabelsOverride,
   RecordGroupDocuments2Version,
 } from '@tc96/ui/blocks/application/record-group/documents/record-group-documents-2'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type {
   RecordGroupFilterField,
   RecordGroupFilterOption,
@@ -76,7 +77,7 @@ export const versionFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos os status',
     id: 'status',
-    label: 'Status',
+    label: propertyLabels.status,
     options: [
       { label: 'Rascunho', value: 'draft' },
       { label: 'Publicada', value: 'published' },

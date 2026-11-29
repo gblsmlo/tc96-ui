@@ -1,10 +1,8 @@
 import {
-  CircleDashedIcon,
-  CircleIcon,
-  HandshakeIcon,
-  ProhibitInsetIcon,
-  RadioButtonIcon,
-} from '@phosphor-icons/react'
+  createVocabularyOptions,
+  defineStatusAppearance,
+  propertyLabels,
+} from '@tc96/ui/lib/vocabulary'
 import type { CollectionDefinition, PropertyOption } from '@tc96/ui/patterns'
 
 export type ContactStage =
@@ -38,25 +36,23 @@ export interface Contact {
   tags: ContactTag[]
 }
 
-export const stageOptions = [
-  { icon: CircleIcon, label: 'Sem etapa', tone: 'neutral', value: 'none' },
-  { icon: CircleDashedIcon, label: 'Lead', tone: 'neutral', value: 'lead' },
+export const stageOptions = createVocabularyOptions<ContactStage>(
+  ['none', 'lead', 'qualified', 'customer', 'inactive'],
+  defineStatusAppearance<ContactStage>({
+    customer: 'done',
+    inactive: 'canceled',
+    lead: 'todo',
+    none: 'backlog',
+    qualified: 'in-progress',
+  }),
   {
-    icon: RadioButtonIcon,
-    label: 'Qualificado',
-    tone: 'info',
-    value: 'qualified',
+    customer: 'Cliente',
+    inactive: 'Inativo',
+    lead: 'Lead',
+    none: 'Sem etapa',
+    qualified: 'Qualificado',
   },
-  { icon: HandshakeIcon, label: 'Cliente', tone: 'success', value: 'customer' },
-  {
-    icon: ProhibitInsetIcon,
-    label: 'Inativo',
-    tone: 'warning',
-    value: 'inactive',
-  },
-] as const satisfies readonly (PropertyOption & {
-  value: ContactStage
-})[]
+)
 
 export const documentTypeOptions = [
   { label: 'CPF', value: 'cpf' },
@@ -242,7 +238,7 @@ export const contactGroupings: CollectionDefinition<Contact>['groupings'] = [
   {
     getGroupId: (contact) => contact.stage,
     id: 'stage',
-    label: 'Etapa',
+    label: propertyLabels.stage,
     options: stageOptions.map((option) => ({
       id: option.value,
       label: option.label,

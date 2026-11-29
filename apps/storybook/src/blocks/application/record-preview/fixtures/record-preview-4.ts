@@ -4,6 +4,7 @@ import type {
   RecordPreview4Person,
   RecordPreview4Record,
 } from '@tc96/ui/blocks/application/record-preview/record-preview-4'
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
 
@@ -44,14 +45,14 @@ export const lawsuitPreviewLabels: RecordPreview4LabelsOverride = {
     claimAmount: 'Valor',
     contract: 'Contrato',
     court: 'Tribunal',
-    createdAt: 'Criado em',
+    createdAt: propertyLabels.createdAt,
     defendant: 'Réu',
     division: 'Vara',
     instance: 'Instância',
     justice: 'Justiça',
     phase: 'Fase',
     plaintiff: 'Autor',
-    responsible: 'Responsável',
+    responsible: propertyLabels.owner,
     smallClaims: 'Juizado',
     subject: 'Objeto',
     updatedAt: 'Atualizado em',
@@ -59,7 +60,7 @@ export const lawsuitPreviewLabels: RecordPreview4LabelsOverride = {
   },
   groups: {
     lawsuit: 'Informações do processo',
-    properties: 'Propriedades',
+    properties: viewSettingsLabels.properties,
     record: 'Registros',
   },
   noAction: 'Sem ação',
@@ -95,7 +96,7 @@ export const lawsuitCourts: readonly PropertyOption[] = [
 export const lawsuitTags: readonly PropertyOption[] = [
   { label: 'Urgente', tone: 'danger', value: 'urgent' },
   { label: 'Cliente', tone: 'info', value: 'client' },
-  { label: 'Prazo', tone: 'warning', value: 'deadline' },
+  { label: propertyLabels.dueDate, tone: 'warning', value: 'deadline' },
 ]
 
 export const lawsuitPeople: readonly RecordPreview4Person[] = [

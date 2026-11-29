@@ -45,11 +45,11 @@ export const Tasks6: Story = {
     })
     await userEvent.click(trigger)
     await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'Concluída' }),
+      await screen.findByRole('menuitemradio', { name: 'Concluído' }),
     )
     await expect(
       (await canvas.findAllByRole('button', { name: /Alterar status/ }))[0],
-    ).toHaveAccessibleName('Status: Concluída. Alterar status')
+    ).toHaveAccessibleName('Status: Concluído. Alterar status')
   },
 }
 
@@ -62,11 +62,11 @@ export const CanceledStatus: Story = {
     })
     await userEvent.click(trigger)
     await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'Cancelada' }),
+      await screen.findByRole('menuitemradio', { name: 'Cancelado' }),
     )
     await expect(
       (await canvas.findAllByRole('button', { name: /Alterar status/ }))[0],
-    ).toHaveAccessibleName('Status: Cancelada. Alterar status')
+    ).toHaveAccessibleName('Status: Cancelado. Alterar status')
   },
 }
 

@@ -1,6 +1,7 @@
 import { ImageIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { IconFrame } from '@tc96/ui/icon-frame'
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   RecordPreviewBody,
   RecordPreviewCover,
@@ -104,7 +105,7 @@ export const ComposedRecordPreviewParts = ({
               }}
               copyLabel="Copy ID"
               createdAt={{
-                label: 'Created',
+                label: enVocabularyLabels.property.createdAt,
                 value: '2026-10-14T12:00:00.000Z',
               }}
               id={{ label: 'ID', value: 'rec_01HZX9' }}

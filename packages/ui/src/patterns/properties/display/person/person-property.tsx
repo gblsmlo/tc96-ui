@@ -1,5 +1,6 @@
 'use client'
 
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { SelectItem } from '@tc96/ui/select'
 import { cn } from '@tc96/utils'
 import { emitChange, isEditable } from '../../shared/lib/property-change'
@@ -8,7 +9,6 @@ import type {
   PropertyChangeContext,
   PropertySelectDropdownPlacement,
 } from '../../shared/property-catalog'
-import { propertyDisplayIcons } from '../../shared/property-display-meta'
 import {
   defaultPropertyAriaLabels,
   defaultPropertyPlaceholders,
@@ -161,7 +161,7 @@ function PersonPropertyContent<TValue extends string = string>({
   }
 
   if (!option) {
-    const AddIcon = propertyDisplayIcons.personAdd
+    const AddIcon = propertyIcons.personAdd
 
     return (
       <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground">

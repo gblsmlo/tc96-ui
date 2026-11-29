@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { Dashboard1Labels } from './types'
 
 export const defaultDashboard1Labels: Dashboard1Labels = {
@@ -15,7 +16,7 @@ export const defaultDashboard1Labels: Dashboard1Labels = {
   columnHub: 'Centro',
   columnOrder: 'Pedido',
   columnReason: 'Motivo',
-  columnStatus: 'Status',
+  columnStatus: propertyLabels.status,
   delay: (hours) => `${hours} h`,
   description: 'Pedidos parados, onde estão e há quanto tempo.',
   emptyDescription: 'As exceções aparecem aqui assim que forem registradas.',

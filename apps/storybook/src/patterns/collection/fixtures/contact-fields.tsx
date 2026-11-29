@@ -1,4 +1,5 @@
 import { Checkbox } from '@tc96/ui/checkbox'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   createSelectColumn,
   type DataGridColumnDef,
@@ -152,8 +153,8 @@ export const createContactGridColumns = (
     cell: ({ row }) => (
       <StageField contact={row.original} onChange={onChange} />
     ),
-    header: 'Etapa',
-    meta: { label: 'Etapa', type: 'status' },
+    header: propertyLabels.stage,
+    meta: { label: propertyLabels.stage, type: 'status' },
     minSize: 150,
   },
   {
@@ -179,9 +180,9 @@ export const createContactGridColumns = (
   {
     accessorFn: (contact) => contact.tags.join(),
     cell: ({ row }) => <TagsField contact={row.original} onChange={onChange} />,
-    header: 'Tags',
+    header: propertyLabels.tags,
     id: 'tags',
-    meta: { label: 'Tags', type: 'multi-select' },
+    meta: { label: propertyLabels.tags, type: 'multi-select' },
     minSize: 110,
   },
   {
@@ -237,7 +238,7 @@ export const createContactTableColumns = (
     cell: ({ row }) => (
       <StageField contact={row.original} onChange={onChange} />
     ),
-    header: 'Etapa',
+    header: propertyLabels.stage,
   },
   {
     cell: ({ row }) => (
@@ -255,7 +256,7 @@ export const createContactTableColumns = (
   },
   {
     cell: ({ row }) => <TagsField contact={row.original} onChange={onChange} />,
-    header: 'Tags',
+    header: propertyLabels.tags,
     id: 'tags',
   },
   {

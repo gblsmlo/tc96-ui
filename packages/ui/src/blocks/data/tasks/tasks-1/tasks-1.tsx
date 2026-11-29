@@ -1,15 +1,12 @@
 'use client'
 
 import { CubeIcon } from '@phosphor-icons/react'
+import { priorityAppearance, statusAppearance } from '@tc96/ui/lib/vocabulary'
 import { ActionBar } from '@tc96/ui/patterns/action-bar/components/action-bar'
 import type { CollectionKanbanViewProps } from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
 import { CollectionPagination } from '@tc96/ui/patterns/collection-pagination/components/collection-pagination'
 import { useDataTable } from '@tc96/ui/patterns/data-table/use-data-table'
-import {
-  PropertyMetaIcon,
-  priorityMeta,
-  workflowStatusMeta,
-} from '@tc96/ui/property-meta'
+import { PropertyMetaIcon } from '@tc96/ui/property-meta'
 import { useMemo, useState } from 'react'
 import {
   DataCollection,
@@ -88,7 +85,7 @@ function createTasks1Groupings(
         icon: (
           <PropertyMetaIcon
             className={groupIcon}
-            meta={workflowStatusMeta[status]}
+            meta={statusAppearance[status]}
           />
         ),
         id: status,
@@ -104,7 +101,7 @@ function createTasks1Groupings(
           icon: (
             <PropertyMetaIcon
               className={groupIcon}
-              meta={priorityMeta[priority]}
+              meta={priorityAppearance[priority]}
             />
           ),
           id: priority,
@@ -112,7 +109,10 @@ function createTasks1Groupings(
         })),
         {
           icon: (
-            <PropertyMetaIcon className={groupIcon} meta={priorityMeta.none} />
+            <PropertyMetaIcon
+              className={groupIcon}
+              meta={priorityAppearance.none}
+            />
           ),
           id: tasksNoGroup,
           label: labels.noPriority,

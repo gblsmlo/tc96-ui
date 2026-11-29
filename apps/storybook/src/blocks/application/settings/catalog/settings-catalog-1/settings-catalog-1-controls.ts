@@ -1,4 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 
 export interface SettingsCatalog1Controls {
   description: string
@@ -12,7 +13,7 @@ export const settingsCatalog1ControlArgs: SettingsCatalog1Controls = {
   description: 'Organize leads e tarefas com tags e subtags.',
   empty: false,
   newTag: 'Nova tag',
-  title: 'Tags',
+  title: propertyLabels.tags,
   withActions: true,
 }
 

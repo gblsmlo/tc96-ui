@@ -1,4 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { PersonPropertyOption, PropertyVariant } from '@tc96/ui/patterns'
 
 export type Assignee = 'ana' | 'gabriel' | 'marina'
@@ -34,7 +35,7 @@ export interface AssignedControls {
 }
 
 export const assignedControlArgs: AssignedControls = {
-  ariaLabel: 'Responsável',
+  ariaLabel: propertyLabels.owner,
   disabled: false,
   placeholder: 'Sem responsável',
   readOnly: false,

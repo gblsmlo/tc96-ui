@@ -2,12 +2,12 @@
 
 import type { DayPickerLocale } from '@daypicker/react'
 import { RepeatIcon } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { Popover, PopoverTrigger } from '@tc96/ui/popover'
 import { cn } from '@tc96/utils'
 import { useState } from 'react'
 import type { PropertyCalendarProps } from '../../shared/property-calendar-popover'
 import type { PropertyOption } from '../../shared/property-catalog'
-import { propertyDisplayIcons } from '../../shared/property-display-meta'
 import {
   defaultPropertyLabels,
   resolvePropertyLabels,
@@ -60,7 +60,7 @@ function ScheduleSurfaceContent({
   label,
   repeats,
 }: Readonly<{ label: string; repeats: boolean }>) {
-  const ScheduleIcon = propertyDisplayIcons.schedule
+  const ScheduleIcon = propertyIcons.schedule
 
   return (
     <>

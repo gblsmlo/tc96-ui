@@ -1,3 +1,4 @@
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import type { RecordGroupBlockLabels } from './types'
 
 export const defaultRecordGroupBlockLabels: Omit<
@@ -5,7 +6,7 @@ export const defaultRecordGroupBlockLabels: Omit<
   'empty' | 'title'
 > = {
   add: 'Add',
-  clearFilters: 'Clear filters',
+  clearFilters: enVocabularyLabels.viewSettings.clearFilters,
   filter: 'Filter',
   filters: 'Filters',
   loading: 'Loading',

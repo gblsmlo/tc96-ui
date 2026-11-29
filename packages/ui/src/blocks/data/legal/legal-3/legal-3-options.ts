@@ -4,7 +4,7 @@ import {
   PencilSimpleIcon,
   TrayIcon,
 } from '@phosphor-icons/react'
-import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type { Legal3Queue, Legal3Status } from './types'
 
@@ -28,11 +28,11 @@ export const legal3QueueAppearance = {
   review: { icon: MagnifyingGlassIcon, tone: 'warning' },
 } as const satisfies Record<Legal3Queue, DataOptionAppearance>
 
-export const legal3StatusAppearance = {
-  done: { icon: propertyDisplayIcons.status, tone: 'success' },
-  missed: { icon: propertyDisplayIcons.status, tone: 'danger' },
-  pending: { icon: propertyDisplayIcons.status, tone: 'warning' },
-} as const satisfies Record<Legal3Status, DataOptionAppearance>
+export const legal3StatusAppearance = defineStatusAppearance<Legal3Status>({
+  done: 'done',
+  missed: 'blocked',
+  pending: 'todo',
+})
 
 export const legal3ChipTones = {
   done: 'success',

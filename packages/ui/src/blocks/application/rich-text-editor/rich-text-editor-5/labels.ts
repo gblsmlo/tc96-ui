@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { RichTextEditor5Labels } from './types'
 
 const plural = (count: number, one: string, many: string) =>
@@ -28,7 +29,7 @@ export const defaultRichTextEditor5Labels: RichTextEditor5Labels = {
   fallback: (request) =>
     `Não entendi “${request}”. Experimente uma destas tarefas:`,
   findingKinds: {
-    owner: 'Responsável',
+    owner: propertyLabels.owner,
     question: 'Pergunta',
     tbd: 'A definir',
   },

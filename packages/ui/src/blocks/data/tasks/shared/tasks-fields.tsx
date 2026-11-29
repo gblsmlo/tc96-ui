@@ -6,6 +6,7 @@ import {
   calendarDateKey,
 } from '@tc96/ui/helpers/calendar-date'
 import { dayOffsetInTimeZone, formatShortDate } from '@tc96/ui/helpers/date'
+import { priorityAppearance, statusAppearance } from '@tc96/ui/lib/vocabulary'
 import {
   Menu,
   MenuPopup,
@@ -18,12 +19,7 @@ import { IconLabelProperty } from '@tc96/ui/patterns/properties/display/icon-lab
 import { PeopleProperty } from '@tc96/ui/patterns/properties/display/people/people-property'
 import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
-import {
-  PropertyMetaIcon,
-  priorityMeta,
-  propertyToneClassName,
-  workflowStatusMeta,
-} from '@tc96/ui/property-meta'
+import { PropertyMetaIcon, propertyToneClassName } from '@tc96/ui/property-meta'
 import { cn } from '@tc96/utils'
 import {
   dataPriorities,
@@ -90,7 +86,7 @@ export function TasksPriorityMark({ context, item }: TasksFieldProps) {
     <span className="flex size-4 items-center" data-slot="tasks-priority">
       <PropertyMetaIcon
         className="size-4"
-        meta={priorityMeta[item.priority ?? 'none']}
+        meta={priorityAppearance[item.priority ?? 'none']}
       />
       <span className="sr-only">
         {item.priority ? labels.priorities[item.priority] : labels.noPriority}
@@ -103,9 +99,7 @@ const findTasksStatus = (value: unknown): TasksStatus | null =>
   tasksStatuses.find((status) => status === value) ?? null
 
 function TasksStatusIcon({ status }: Readonly<{ status: TasksStatus }>) {
-  return (
-    <PropertyMetaIcon className="size-4" meta={workflowStatusMeta[status]} />
-  )
+  return <PropertyMetaIcon className="size-4" meta={statusAppearance[status]} />
 }
 
 export function TasksStatusMark({ context, item }: TasksFieldProps) {

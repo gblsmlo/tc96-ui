@@ -1,11 +1,15 @@
 import {
+  enVocabularyLabels,
+  propertyIcons,
+  propertyLabels,
+} from '@tc96/ui/lib/vocabulary'
+import {
   DateProperty,
   PersonProperty,
   PropertyCollection,
   SelectProperty,
   TagsProperty,
 } from '@tc96/ui/patterns'
-import { propertyDisplayIcons } from '@tc96/ui/patterns/properties/core'
 import { useState } from 'react'
 import type { PropertiesControls } from './properties-controls'
 import {
@@ -49,9 +53,9 @@ function TaskProperties({
       items={[
         {
           defaultVisible: defaultVisible.includes('status'),
-          icon: icons ? propertyDisplayIcons.status : undefined,
+          icon: icons ? propertyIcons.status : undefined,
           id: 'status',
-          label: 'Status',
+          label: propertyLabels.status,
           render: () => (
             <SelectProperty
               ariaLabel="Status"
@@ -65,9 +69,9 @@ function TaskProperties({
         },
         {
           defaultVisible: defaultVisible.includes('priority'),
-          icon: icons ? propertyDisplayIcons.priority : undefined,
+          icon: icons ? propertyIcons.priority : undefined,
           id: 'priority',
-          label: 'Priority',
+          label: enVocabularyLabels.property.priority,
           render: () => (
             <SelectProperty
               ariaLabel="Priority"
@@ -81,7 +85,7 @@ function TaskProperties({
         },
         {
           defaultVisible: defaultVisible.includes('assignee'),
-          icon: icons ? propertyDisplayIcons.person : undefined,
+          icon: icons ? propertyIcons.person : undefined,
           id: 'assignee',
           label: 'Assignee',
           render: () => (
@@ -97,9 +101,9 @@ function TaskProperties({
         },
         {
           defaultVisible: defaultVisible.includes('dueDate'),
-          icon: icons ? propertyDisplayIcons.date : undefined,
+          icon: icons ? propertyIcons.date : undefined,
           id: 'dueDate',
-          label: 'Due date',
+          label: enVocabularyLabels.property.dueDate,
           render: () => (
             <DateProperty
               ariaLabel="Due date"
@@ -114,9 +118,9 @@ function TaskProperties({
         },
         {
           defaultVisible: defaultVisible.includes('tags'),
-          icon: icons ? propertyDisplayIcons.tags : undefined,
+          icon: icons ? propertyIcons.tags : undefined,
           id: 'tags',
-          label: 'Tags',
+          label: propertyLabels.tags,
           render: () => (
             <TagsProperty
               ariaLabel="Tags"

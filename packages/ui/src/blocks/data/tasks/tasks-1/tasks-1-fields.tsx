@@ -4,6 +4,7 @@ import {
   calendarDateFromDate,
   calendarDateKey,
 } from '@tc96/ui/helpers/calendar-date'
+import { statusAppearance } from '@tc96/ui/lib/vocabulary'
 import {
   Menu,
   MenuPopup,
@@ -15,7 +16,7 @@ import { DateProperty } from '@tc96/ui/patterns/properties/display/date/date-pro
 import { IconLabelProperty } from '@tc96/ui/patterns/properties/display/icon-label/icon-label-property'
 import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
-import { PropertyMetaIcon, workflowStatusMeta } from '@tc96/ui/property-meta'
+import { PropertyMetaIcon } from '@tc96/ui/property-meta'
 import type { ReactNode } from 'react'
 import { DataDate } from '../../shared/properties/data-properties'
 import { type TasksStatus, type TasksTask, tasksStatuses } from '../shared'
@@ -35,9 +36,7 @@ const findStatus = (value: unknown): TasksStatus | null =>
   tasksStatuses.find((status) => status === value) ?? null
 
 function Tasks1StatusIcon({ status }: Readonly<{ status: TasksStatus }>) {
-  return (
-    <PropertyMetaIcon className="size-4" meta={workflowStatusMeta[status]} />
-  )
+  return <PropertyMetaIcon className="size-4" meta={statusAppearance[status]} />
 }
 
 export function Tasks1StatusMark({ context, item }: TasksFieldProps) {

@@ -116,7 +116,7 @@ import { Crm2 } from '@tc96/ui/blocks/data/crm/crm-2'
 | Field | Type | Description |
 | --- | --- | --- |
 | `id`, `label` | `string` | The identity and the name, ready (`Proposta › Revisão` for a sub-stage). |
-| `tone` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | The tone of the stage icon in the Etapa cell; defaults to `neutral`. |
+| `category` | `StatusCategory` | The status category of the stage, from `@tc96/ui/lib/vocabulary`; it gives the icon and the tone of the Etapa cell. Defaults to `todo`. |
 | `inactive` | `boolean` | An archived stage, or one whose sub-stages hold its leads: it names the leads in it but gets no board column and is never offered. |
 
 ## Exports
@@ -128,4 +128,4 @@ import { Crm2 } from '@tc96/ui/blocks/data/crm/crm-2'
 | `crm2Groupings` | `const` | `['stage', 'owner', 'origin']`. |
 | `crm2Sorts` | `const` | `['created', 'updated', 'next-action', 'value']`. |
 | `crm2Origins` | `const` | The seven origins, in menu order. |
-| `Crm2Props`, `Crm2Lead`, `Crm2Stage`, `Crm2StageTone`, `Crm2Option`, `Crm2Person`, `Crm2SavedView`, `Crm2Mode`, `Crm2View`, `Crm2GroupBy`, `Crm2Sort`, `Crm2Origin`, `Crm2Archived`, `Crm2Status`, `Crm2ColumnId`, `Crm2Labels`, `Crm2LabelsOverride` | `type` | The props, the data and the labels. |
+| `Crm2Props`, `Crm2Lead`, `Crm2Stage`, `Crm2Option`, `Crm2Person`, `Crm2SavedView`, `Crm2Mode`, `Crm2View`, `Crm2GroupBy`, `Crm2Sort`, `Crm2Origin`, `Crm2Archived`, `Crm2Status`, `Crm2ColumnId`, `Crm2Labels`, `Crm2LabelsOverride` | `type` | The props, the data and the labels. |

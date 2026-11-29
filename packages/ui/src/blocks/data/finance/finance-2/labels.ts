@@ -1,3 +1,4 @@
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import { defaultTableLoadLabels } from '../../shared/table/labels'
 import type { Finance2Labels, Finance2LabelsOverride } from './types'
 
@@ -10,7 +11,7 @@ export const defaultFinance2Labels: Finance2Labels = {
     pos: 'Maquininha',
     web: 'Web',
   },
-  clearFilters: 'Limpar filtros',
+  clearFilters: viewSettingsLabels.clearFilters,
   clearSelection: 'Limpar seleção',
   columns: {
     amount: 'Valor',
@@ -20,18 +21,18 @@ export const defaultFinance2Labels: Finance2Labels = {
     method: 'Método',
     risk: 'Risco',
     select: 'Seleção',
-    status: 'Status',
+    status: propertyLabels.status,
     transaction: 'Transação',
   },
-  columnsMenu: 'Colunas',
+  columnsMenu: viewSettingsLabels.columns,
   createView: 'Criar visualização',
   density: 'Altura das linhas',
-  display: 'Exibição',
+  display: viewSettingsLabels.display,
   empty: 'Nenhuma transação para exibir.',
   errorTitle: 'Não foi possível carregar as transações',
   export: 'Exportar',
   exportSelected: 'Exportar',
-  filters: 'Filtrado por',
+  filters: viewSettingsLabels.filters,
   flag: 'Sinalizar',
   loaded: (loaded, total) => `${loaded} de ${total} carregadas`,
   loading: 'Carregando transações',
@@ -59,7 +60,7 @@ export const defaultFinance2Labels: Finance2Labels = {
       : `${count} selecionadas · Total de ${amount}`,
   selectionActions: 'Ações das transações selecionadas',
   selectRow: (transactionId) => `Selecionar ${transactionId}`,
-  sortBy: 'Ordenação',
+  sortBy: viewSettingsLabels.sortBy,
   statuses: {
     failed: 'Falhou',
     pending: 'Pendente',
