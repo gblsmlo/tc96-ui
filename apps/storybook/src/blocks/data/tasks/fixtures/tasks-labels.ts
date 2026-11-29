@@ -44,7 +44,7 @@ export const tasksLabelsPtBR: TasksLabels = {
     status: 'Status',
   },
   group: 'Agrupar',
-  groupBy: 'Agrupar por',
+  groupBy: 'Agrupamento',
   groupings: {
     kind: 'Projeto',
     none: 'Nenhum',
@@ -101,7 +101,7 @@ export const tasksLabelsPtBR: TasksLabels = {
   selectionActions: 'Ações das tarefas selecionadas',
   selectTask: (title) => `Selecionar ${title}`,
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sortColumn: (column, direction) =>
     direction === 'asc'
       ? `Ordenar por ${sortColumnNames[column]}, crescente`

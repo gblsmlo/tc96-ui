@@ -33,7 +33,7 @@ export const defaultInbox1Labels: Inbox1Labels = {
   emptyFiltered: 'Nenhuma entrada no filtro escolhido.',
   errorTitle: 'Não foi possível carregar a Inbox',
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   kind: 'Motivo',
   kinds: {
     'deadline-at-risk': 'Prazo em risco',
@@ -90,7 +90,7 @@ export const defaultInbox1Labels: Inbox1Labels = {
   selectEntry: (title) => `Selecionar ${title}`,
   selectionActions: 'Ações das entradas selecionadas',
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sorts: {
     newest: 'Mais recentes',
     oldest: 'Mais antigas',

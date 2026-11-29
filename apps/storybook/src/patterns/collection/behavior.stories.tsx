@@ -988,7 +988,7 @@ function FilterSubmenu({
     <CollectionToolbar
       right={
         <ViewSettings onClearFilters={() => undefined}>
-          <ViewSettingsSection label="Filtros">
+          <ViewSettingsSection label="Filtrado por">
             <FilterRadioSubmenu
               icon={RadioButtonIcon}
               label="Tipo"
@@ -1119,7 +1119,7 @@ function PhaseFilterSubmenu({
     <CollectionToolbar
       right={
         <ViewSettings onClearFilters={() => undefined}>
-          <ViewSettingsSection label="Filtros">
+          <ViewSettingsSection label="Filtrado por">
             <FilterCheckboxSubmenu
               clearLabel={clearLabel}
               icon={SignpostIcon}
@@ -1305,7 +1305,7 @@ function DeadlineSortSubmenu({
           <ViewSettingsSection label="Ordenar">
             <SortRadioSubmenu
               icon={ArrowsDownUpIcon}
-              label="Ordenar por"
+              label="Ordenação"
               onValueChange={(next) => {
                 onValueChange(next)
                 setSort(next)
@@ -1335,7 +1335,7 @@ export const SortSubmenuAlwaysHasAChoice: Story = {
       within(canvasElement).getByRole('button', { name: 'Exibição' }),
     )
     await userEvent.click(
-      await screen.findByRole('menuitem', { name: 'Ordenar por' }),
+      await screen.findByRole('menuitem', { name: 'Ordenação' }),
     )
 
     const internal = await screen.findByRole('menuitemradio', {

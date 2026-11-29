@@ -84,7 +84,7 @@ export const defaultFinance3Labels: Finance3Labels = {
       settled: 'Quitado',
     },
     sort: 'Ordenar',
-    sortBy: 'Ordenar por',
+    sortBy: 'Ordenação',
     sortOption: (column, direction) =>
       `${column}: ${direction === 'asc' ? 'crescente' : 'decrescente'}`,
     title: 'Lançamentos',
@@ -99,7 +99,7 @@ export const defaultFinance3Labels: Finance3Labels = {
     unassigned: 'Sem responsável',
   },
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   noValue: '—',
   pageRange: (first, last, total) =>
     total === 0 ? '0 de 0' : `${first}–${last} de ${total}`,

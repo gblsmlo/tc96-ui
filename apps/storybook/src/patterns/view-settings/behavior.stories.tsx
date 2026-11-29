@@ -84,7 +84,7 @@ export const PickingATabCallsOnModeChangeAndCloses: Story = {
           modes={viewModes}
           onModeChange={onModeChange}
         >
-          <ViewSettingsSection label="Exibição">
+          <ViewSettingsSection label="Organizado por">
             <MenuItem>Densidade</MenuItem>
           </ViewSettingsSection>
         </ViewSettings>
@@ -109,12 +109,12 @@ export const SavePreferenceRendersOnlyWithItsHandler: Story = {
       right={
         <>
           <ViewSettings label="Sem salvar">
-            <ViewSettingsSection label="Exibição">
+            <ViewSettingsSection label="Organizado por">
               <MenuItem>Densidade</MenuItem>
             </ViewSettingsSection>
           </ViewSettings>
           <ViewSettings label="Com salvar" onSavePreference={onSavePreference}>
-            <ViewSettingsSection label="Exibição">
+            <ViewSettingsSection label="Organizado por">
               <MenuItem>Densidade</MenuItem>
             </ViewSettingsSection>
           </ViewSettings>
@@ -147,10 +147,10 @@ export const ModeTabsComeBeforeTheSections: Story = {
           modes={viewModes}
           onClearFilters={() => undefined}
         >
-          <ViewSettingsSection label="Exibição">
+          <ViewSettingsSection label="Organizado por">
             <MenuItem>Densidade</MenuItem>
           </ViewSettingsSection>
-          <ViewSettingsSection label="Filtros">
+          <ViewSettingsSection label="Filtrado por">
             <MenuItem>Status</MenuItem>
           </ViewSettingsSection>
         </ViewSettings>
@@ -166,7 +166,7 @@ export const ModeTabsComeBeforeTheSections: Story = {
     await expect(
       firstTab?.closest('[data-slot="menu-radio-group"]')?.nextElementSibling,
     ).toHaveAttribute('data-slot', 'menu-group')
-    for (const section of ['Exibição', 'Filtros']) {
+    for (const section of ['Organizado por', 'Filtrado por']) {
       await expect(menu.getByText(section)).toBeVisible()
     }
     await closeMenu()
@@ -230,7 +230,7 @@ export const ClearFiltersKeepsTheMenuOpen: Story = {
     <CollectionToolbar
       right={
         <ViewSettings activeFilterCount={2} onClearFilters={onClearFilters}>
-          <ViewSettingsSection label="Filtros">
+          <ViewSettingsSection label="Filtrado por">
             <MenuItem>Status</MenuItem>
           </ViewSettingsSection>
         </ViewSettings>
@@ -264,16 +264,16 @@ export const SubmenuTriggerShowsTheCurrentValue: Story = {
   render: fieldSettings,
   play: async ({ canvasElement }) => {
     const menu = await openSettings(canvasElement)
-    const trigger = menu.getByRole('menuitem', { name: /Agrupar por/ })
-    await expect(trigger).toHaveTextContent('Agrupar porVisibilidade')
+    const trigger = menu.getByRole('menuitem', { name: /Agrupamento/ })
+    await expect(trigger).toHaveTextContent('AgrupamentoVisibilidade')
     await userEvent.click(trigger)
     await userEvent.click(
       await screen.findByRole('menuitemradio', { name: 'Tipo' }),
     )
     await waitFor(() =>
       expect(
-        screen.getByRole('menuitem', { name: /Agrupar por/ }),
-      ).toHaveTextContent('Agrupar porTipo'),
+        screen.getByRole('menuitem', { name: /Agrupamento/ }),
+      ).toHaveTextContent('AgrupamentoTipo'),
     )
     await userEvent.keyboard('{Escape}')
     await closeMenu()
@@ -419,12 +419,12 @@ export const ResetRendersOnlyWithItsHandler: Story = {
       right={
         <>
           <ViewSettings label="Sem redefinir">
-            <ViewSettingsSection label="Exibição">
+            <ViewSettingsSection label="Organizado por">
               <MenuItem>Densidade</MenuItem>
             </ViewSettingsSection>
           </ViewSettings>
           <ViewSettings label="Com redefinir" onReset={onReset}>
-            <ViewSettingsSection label="Exibição">
+            <ViewSettingsSection label="Organizado por">
               <MenuItem>Densidade</MenuItem>
             </ViewSettingsSection>
           </ViewSettings>

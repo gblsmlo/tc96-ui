@@ -158,8 +158,8 @@ export const documents5Labels: Documents5LabelsOverride = {
   display: 'Exibição',
   filterBy: { owner: 'Responsável', type: 'Tipo' },
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
-  groupBy: 'Agrupar por',
+  filters: 'Filtrado por',
+  groupBy: 'Agrupamento',
   groupings: { none: 'Nenhum', owner: 'Responsável', type: 'Tipo' },
   groupToggle: (group, collapsed) =>
     collapsed ? `Expandir ${group}` : `Recolher ${group}`,
@@ -192,7 +192,7 @@ export const documents5Labels: Documents5LabelsOverride = {
       : `${count} documentos selecionados`,
   selectionActions: 'Ações dos documentos selecionados',
   selectRecord: (name) => `Selecionar ${name}`,
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sorts: {
     name: 'Nome',
     owner: 'Responsável',

@@ -130,7 +130,7 @@ export function ComposedViewSettings({
       savePreferenceDisabled={!modified}
       savePreferenceLabel={savePreferenceLabel}
     >
-      <ViewSettingsSection label="Exibição">
+      <ViewSettingsSection label="Organizado por">
         <MenuSub>
           <MenuSubTrigger>
             <RowsIcon aria-hidden="true" />
@@ -146,7 +146,7 @@ export function ComposedViewSettings({
         <MenuSub>
           <MenuSubTrigger>
             <CalendarDotsIcon aria-hidden="true" />
-            Ordenar por
+            Ordenação
           </MenuSubTrigger>
           <MenuSubPopup>
             <MenuRadioGroup onValueChange={setSort} value={sort}>
@@ -159,7 +159,7 @@ export function ComposedViewSettings({
       {showFilters ? (
         <>
           <MenuSeparator />
-          <ViewSettingsSection label="Filtros">
+          <ViewSettingsSection label="Filtrado por">
             {filterDefinitions.map(
               ({ allLabel, icon: Icon, id, label, options }) => (
                 <MenuSub key={id}>
@@ -320,17 +320,17 @@ export function FieldSettingsLayout(controls: Readonly<ViewSettingsControls>) {
       savePreferenceDisabled={!modified}
       savePreferenceLabel={controls.savePreferenceLabel}
     >
-      <ViewSettingsSection label="Organizar campos">
+      <ViewSettingsSection label="Organizado por">
         <ViewSettingsSubmenu
           icon={SquaresFourIcon}
-          label="Agrupar por"
+          label="Agrupamento"
           onValueChange={setGrouping}
           options={groupingOptions}
           value={grouping}
         />
         <ViewSettingsSubmenu
           icon={SortAscendingIcon}
-          label="Ordenar por"
+          label="Ordenação"
           onValueChange={setOrder}
           options={orderOptions}
           value={order}
@@ -438,7 +438,7 @@ export function PropertySubmenusLayout(
       savePreferenceDisabled={!modified}
       savePreferenceLabel={controls.savePreferenceLabel}
     >
-      <ViewSettingsSection label="Exibição">
+      <ViewSettingsSection label="Organizado por">
         <ViewSettingsSubmenu
           icon={RowsIcon}
           label="Densidade"
@@ -448,14 +448,14 @@ export function PropertySubmenusLayout(
         />
         <ViewSettingsSubmenu
           icon={SortAscendingIcon}
-          label="Ordenar por"
+          label="Ordenação"
           onValueChange={setSort}
           options={sortOptions}
           value={sort}
         />
       </ViewSettingsSection>
       <MenuSeparator />
-      <ViewSettingsSection label="Propriedades">
+      <ViewSettingsSection label="Filtrado por">
         <ViewSettingsSubmenu
           label="Status"
           onValueChange={setStatus}

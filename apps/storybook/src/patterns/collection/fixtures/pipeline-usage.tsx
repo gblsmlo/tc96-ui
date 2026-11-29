@@ -279,7 +279,7 @@ export function PipelineUsage({
                   activeFilterCount={activeFilterCount}
                   onClearFilters={clearFilters}
                 >
-                  <ViewSettingsSection label="Filtros">
+                  <ViewSettingsSection label="Filtrado por">
                     <MenuSub>
                       <MenuSubTrigger>
                         <UsersIcon aria-hidden="true" />

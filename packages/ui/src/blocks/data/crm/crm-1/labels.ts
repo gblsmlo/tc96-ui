@@ -41,7 +41,7 @@ export const defaultCrm1Labels: Crm1Labels = {
   display: 'Exibição',
   errorDescription: 'Confira a busca e os filtros.',
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   leadFilter: 'Leads',
   leadStatuses: {
     lost: 'Perdidos',
@@ -93,7 +93,7 @@ export const defaultCrm1Labels: Crm1Labels = {
     `${count} ${count === 1 ? 'selecionada' : 'selecionadas'}`,
   setSector: 'Definir setor',
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sorts: {
     created_desc: 'Mais recentes',
     name_asc: 'Nome (A–Z)',

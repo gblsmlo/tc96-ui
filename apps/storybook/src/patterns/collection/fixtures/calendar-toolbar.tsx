@@ -192,7 +192,9 @@ export function CalendarToolbar({
             activeFilterCount={activeFilterCount}
             onClearFilters={onClearFilters}
           >
-            <ViewSettingsSection label="Filtros">{filters}</ViewSettingsSection>
+            <ViewSettingsSection label="Filtrado por">
+              {filters}
+            </ViewSettingsSection>
           </ViewSettings>
           <Action label={createLabel} onClick={onCreate} />
         </>

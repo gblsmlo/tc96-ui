@@ -23,7 +23,7 @@ export const defaultInventory1Labels: Inventory1Labels = {
   empty: 'Nenhum produto para exibir.',
   emptyValue: 'Sem valor',
   errorTitle: 'Não foi possível carregar os produtos',
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   loading: 'Carregando produtos',
   lowStock: 'Estoque baixo',
   priceInvalid: 'Informe um preço válido.',

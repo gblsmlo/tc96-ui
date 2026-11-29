@@ -40,7 +40,7 @@ export const defaultSupport1Labels: Support1Labels = {
   empty: 'Nenhum chamado para exibir.',
   errorTitle: 'Não foi possível carregar os chamados',
   export: 'Exportar CSV',
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   loading: 'Carregando chamados',
   newStatus: 'Novo status',
   owner: 'Responsável',
@@ -60,7 +60,7 @@ export const defaultSupport1Labels: Support1Labels = {
     count === 1 ? '1 chamado selecionado' : `${count} chamados selecionados`,
   selectionActions: 'Ações dos chamados selecionados',
   selectTicket: (ticket) => `Selecionar ${ticket}`,
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   status: 'Status',
   statuses: {
     open: 'Aberto',

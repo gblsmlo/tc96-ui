@@ -9,9 +9,9 @@ export const defaultViewSettings5Labels: ViewSettings5Labels = {
   filter: 'Filtrar',
   filterSection: 'Filtrar por',
   group: 'Agrupar',
-  groupSection: 'Agrupar por',
+  groupSection: 'Agrupamento',
   layout: 'Layout',
   layoutSection: 'Exibir como',
   sort: 'Ordenar',
-  sortSection: 'Ordenar por',
+  sortSection: 'Ordenação',
 }

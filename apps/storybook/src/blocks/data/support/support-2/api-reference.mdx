@@ -51,7 +51,7 @@ The toolbar with the heading and the summary line (the view switcher takes their
 | `status` | `Support2Status \| null` | - | Controls the status filter of Exibição > Status; `null` is Todos os status. |
 | `onStatusChange` | `(status: Support2Status \| null) => void` | - | Called by the status filter and by Limpar filtros. |
 | `sort` | `Support2Sort \| null` | - | Controls the sort. |
-| `onSortChange` | `(sort: Support2Sort \| null) => void` | - | Called once per sort change, from Exibição > Ordenar por; the table has no column menu. |
+| `onSortChange` | `(sort: Support2Sort \| null) => void` | - | Called once per sort change, from Exibição > Ordenação; the table has no column menu. |
 | `columnVisibility` | `Support2ColumnVisibility` | all visible | Controls the visible columns; a column is hidden only when its value is `false`. |
 | `onColumnVisibilityChange` | `(visibility: Support2ColumnVisibility) => void` | - | Called once per change, from Exibição > Colunas. |
 | `density` | `Support2Density` | `"tall"` | Row height. |
@@ -104,7 +104,7 @@ The toolbar with the heading and the summary line (the view switcher takes their
 | `create`, `export` | `string` | `"Novo chamado"`, `"Exportar CSV"` |
 | `search` | `string` | `"Buscar chamados"`; placeholder and name of the search |
 | `viewSelect`, `viewSearch`, `viewSearchPlaceholder`, `views`, `viewsEmpty`, `viewCreate` | `string` | `"Selecionar view"`, `"Buscar views"`, `"Buscar views..."`, `"Views"`, `"Nenhuma view encontrada"`, `"Criar nova view"`; the shared view switcher of the table blocks |
-| `display`, `sortBy`, `density`, `columnsMenu`, `filters` | `string` | `"Exibição"`, `"Ordenar por"`, `"Altura das linhas"`, `"Colunas"`, `"Filtros"` |
+| `display`, `sortBy`, `density`, `columnsMenu`, `filters` | `string` | `"Exibição"`, `"Ordenação"`, `"Altura das linhas"`, `"Colunas"`, `"Filtros"` |
 | `sortOption`, `clearSort` | `(column, direction) => string`, `string` | `"Fila: crescente"`, `"Limpar ordenação"` |
 | `densities` | `Record<Support2Density, string>` | `"Compacta"`, `"Média"`, `"Alta"`, `"Extra alta"` |
 | `filterCount` | `(label, count) => string` | `"Exibição (1)"`; the trigger while a filter is active |

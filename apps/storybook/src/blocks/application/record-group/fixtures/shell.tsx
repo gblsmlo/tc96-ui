@@ -60,7 +60,7 @@ export const shellLabels = {
   add: 'Adicionar',
   clearFilters: 'Limpar filtros',
   filter: 'Filtrar',
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   loading: 'Carregando',
   noMatches: 'Nada corresponde aos filtros',
   sort: 'Ordenar',

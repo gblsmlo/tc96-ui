@@ -159,9 +159,9 @@ export const documents2Labels: Documents2LabelsOverride = {
   errorTitle: 'Não foi possível carregar os documentos',
   filter: 'Filtrar',
   filterBy: { owner: 'Responsável', type: 'Tipo' },
-  filterProperties: 'Propriedades',
+  filterProperties: 'Filtrado por',
   group: 'Agrupar',
-  groupBy: 'Agrupar por',
+  groupBy: 'Agrupamento',
   groupings: { none: 'Nenhum', owner: 'Responsável', type: 'Tipo' },
   groupToggle: (group, collapsed) =>
     collapsed ? `Expandir ${group}` : `Recolher ${group}`,
@@ -197,7 +197,7 @@ export const documents2Labels: Documents2LabelsOverride = {
   selectionActions: 'Ações dos documentos selecionados',
   selectRecord: (name) => `Selecionar ${name}`,
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sorts: {
     name: 'Nome',
     owner: 'Responsável',

@@ -209,9 +209,9 @@ export const ptBRLabels: Finance4LabelsOverride = {
   },
   filter: 'Filtrar',
   filterBy: { kind: 'Tipo', lawyer: 'Responsável', situation: 'Situação' },
-  filterProperties: 'Propriedades',
+  filterProperties: 'Filtrado por',
   group: 'Agrupar',
-  groupBy: 'Agrupar por',
+  groupBy: 'Agrupamento',
   groupings: {
     case: 'Processo',
     client: 'Cliente',
@@ -265,7 +265,7 @@ export const ptBRLabels: Finance4LabelsOverride = {
     settled: 'Quitado',
   },
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sortColumn: (column, direction) => {
     const name = { amount: 'valor', client: 'cliente', due: 'vencimento' }[
       column

@@ -106,7 +106,7 @@ const ColumnsToolbar = <TData extends object>({
   <CollectionToolbar
     right={
       <ViewSettings onClearFilters={() => undefined}>
-        <ViewSettingsSection label="Exibição">
+        <ViewSettingsSection label="Organizado por">
           <DataTableColumnsSubmenu table={table} />
         </ViewSettingsSection>
       </ViewSettings>

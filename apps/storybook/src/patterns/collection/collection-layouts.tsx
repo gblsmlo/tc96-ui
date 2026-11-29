@@ -399,12 +399,12 @@ export function CollectionScreen({
                       onSavePreference={saveView}
                       savePreferenceDisabled={!viewModified}
                     >
-                      <ViewSettingsSection label="Exibição">
+                      <ViewSettingsSection label="Organizado por">
                         {usesGrouping ? (
                           <MenuSub>
                             <MenuSubTrigger>
                               <ListBulletsIcon aria-hidden="true" />
-                              Agrupar por
+                              Agrupamento
                             </MenuSubTrigger>
                             <MenuSubPopup>
                               <MenuRadioGroup
@@ -462,7 +462,7 @@ export function CollectionScreen({
                           <MenuSub>
                             <MenuSubTrigger>
                               <ArrowsDownUpIcon aria-hidden="true" />
-                              Ordenar por
+                              Ordenação
                             </MenuSubTrigger>
                             <MenuSubPopup>
                               <MenuGroup>
@@ -533,7 +533,7 @@ export function CollectionScreen({
                         ) : null}
                       </ViewSettingsSection>
                       <MenuSeparator />
-                      <ViewSettingsSection label="Filtros">
+                      <ViewSettingsSection label="Filtrado por">
                         <FilterCheckboxSubmenu
                           clearLabel={
                             filterClear ? 'Todos os status' : undefined

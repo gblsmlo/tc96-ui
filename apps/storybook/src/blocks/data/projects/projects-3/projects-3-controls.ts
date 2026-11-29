@@ -54,7 +54,7 @@ export const projects3ControlArgTypes: Partial<ArgTypes<Projects3Controls>> = {
   groupBy: {
     control: 'inline-radio',
     description:
-      'The initial `groupBy`; Agrupar por in Exibição changes it too and calls `onGroupByChange`. The Kanban reads Status unless it is Prioridade.',
+      'The initial `groupBy`; Agrupamento in Exibição changes it too and calls `onGroupByChange`. The Kanban reads Status unless it is Prioridade.',
     options: ['none', 'status', 'priority', 'assignee'],
   },
   headerActions: {

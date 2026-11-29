@@ -44,9 +44,9 @@ export const defaultLegal5Labels: Legal5Labels = {
   emptyGroup: 'Nenhum processo neste grupo.',
   errorTitle: 'Não foi possível carregar os processos',
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   group: 'Agrupar',
-  groupBy: 'Agrupar por',
+  groupBy: 'Agrupamento',
   groupings: {
     owner: 'Responsável',
     phase: 'Fase',
@@ -105,7 +105,7 @@ export const defaultLegal5Labels: Legal5Labels = {
     closed: 'Encerrados',
   },
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sorts: {
     owner: 'Responsável',
     phase: 'Fase',

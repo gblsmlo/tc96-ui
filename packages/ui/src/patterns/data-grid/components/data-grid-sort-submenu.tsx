@@ -36,7 +36,7 @@ const defaultOptionLabel = (columnLabel: string, direction: 'asc' | 'desc') =>
   `${columnLabel}: ${direction === 'asc' ? 'crescente' : 'decrescente'}`
 
 export function DataGridSortSubmenu<TData extends RowData>({
-  label = 'Ordenar por',
+  label = 'Ordenação',
   clearLabel = 'Limpar ordenação',
   getOptionLabel = defaultOptionLabel,
   table,

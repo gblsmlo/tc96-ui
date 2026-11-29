@@ -22,7 +22,7 @@ export const defaultProjects1Labels: Projects1Labels = {
   empty: 'Nenhuma tarefa para exibir.',
   errorTitle: 'Não foi possível carregar as tarefas',
   expand: (task) => `Expandir subtarefas de ${task}`,
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   filtersTrigger: (label, activeFilters) => `${label} (${activeFilters})`,
   loading: 'Carregando tarefas',
   priorities: defaultDataPriorityLabels,
@@ -31,7 +31,7 @@ export const defaultProjects1Labels: Projects1Labels = {
   search: 'Buscar tarefas',
   settings: 'Configurações',
   showSubtasks: 'Mostrar subtarefas',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sortOption: (column, direction) =>
     `${column}: ${direction === 'asc' ? 'crescente' : 'decrescente'}`,
   statuses: {

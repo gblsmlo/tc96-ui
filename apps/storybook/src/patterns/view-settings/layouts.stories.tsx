@@ -44,7 +44,7 @@ export const StackedModeTabs: Story = {
 
 export const FieldSettings: Story = {
   parameters: describe(
-    'The fields of a collection grouped and sorted by two separate submenus, Agrupar por (none, type, visibility) and Ordenar por (manual, name A-Z, name Z-A), each showing its current value. The name order applies inside each group; every row has a switch that shows or hides the field.',
+    'The fields of a collection grouped and sorted by two separate submenus, Agrupamento (none, type, visibility) and Ordenação (manual, name A-Z, name Z-A), each showing its current value. The name order applies inside each group; every row has a switch that shows or hides the field.',
   ),
   render: () => <FieldSettingsLayout {...viewSettingsControlArgs} />,
 }

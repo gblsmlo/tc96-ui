@@ -61,7 +61,7 @@ export const defaultLegal7Labels: Legal7Labels = {
   selectPublication: (date, tribunal) =>
     `Selecionar publicação de ${date} · ${tribunal}`,
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sorts: {
     newest: 'Mais novas',
     oldest: 'Mais antigas',

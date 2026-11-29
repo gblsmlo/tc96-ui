@@ -83,7 +83,7 @@ export const defaultLegal8Labels: Legal8Labels = {
   selectionActions: 'Ações das falhas selecionadas',
   simulated: 'Simulado',
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sorts: {
     newest: 'Mais recentes',
     oldest: 'Mais antigas',

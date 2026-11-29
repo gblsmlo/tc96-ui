@@ -39,8 +39,8 @@ export const defaultCrm2Labels: Crm2Labels = {
   emptyColumn: 'Nenhum lead nesta etapa.',
   errorTitle: 'Não foi possível listar os leads',
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
-  groupBy: 'Agrupar por',
+  filters: 'Filtrado por',
+  groupBy: 'Agrupamento',
   grouping: 'Agrupar',
   groupings: {
     origin: 'Origem',
@@ -83,7 +83,7 @@ export const defaultCrm2Labels: Crm2Labels = {
     `${count} ${count === 1 ? 'selecionado' : 'selecionados'}`,
   selectionActions: 'Ações dos leads selecionados',
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sorts: {
     created: 'Mais recentes',
     'next-action': 'Próxima ação mais próxima',

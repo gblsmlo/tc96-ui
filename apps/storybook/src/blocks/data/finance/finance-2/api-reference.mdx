@@ -48,7 +48,7 @@ The toolbar with the heading and the loaded count (the view switcher takes their
 | `onLoadMore` | `() => void` | - | Called once per `transactions.length` when the scroll nears the end. |
 | `loadingMore` | `boolean` | `false` | Appends skeleton rows, sets `aria-busy` on the table and holds `onLoadMore`. |
 | `maxHeight` | `number` | `560` | Maximum height of the scrolling viewport in pixels. Every loaded row renders, so keep the loaded pages to a few hundred rows or move to `Finance1`, which virtualizes. |
-| `sort` | `Finance2Sort \| null` | - | The sort the rows arrive in; the column headers and the Ordenar por menu show it. |
+| `sort` | `Finance2Sort \| null` | - | The sort the rows arrive in; the column headers and the Ordenação menu show it. |
 | `onSortChange` | `(sort: Finance2Sort \| null) => void` | - | Called once per sort change. The block does not reorder the rows. |
 | `filters` | `Finance2Filters` | `emptyFinance2Filters` | The Status, Método and Canal filters; `''` means all. |
 | `onFiltersChange` | `(filters: Finance2Filters) => void` | - | Called with every filter; the Filtros section renders only with it. Limpar filtros sends `emptyFinance2Filters`. |
@@ -98,7 +98,7 @@ The toolbar with the heading and the loaded count (the view switcher takes their
 | `toolbar` | `string` | `"Controles das transações"`; the name of the toolbar |
 | `search` | `string` | `"Buscar id, cliente ou cartão"`; the name and placeholder of the search |
 | `views`, `searchViews`, `createView` | `string` | `"Visualizações"`, `"Buscar visualizações"`, `"Criar visualização"` |
-| `display`, `sortBy`, `density`, `columnsMenu` | `string` | `"Exibição"`, `"Ordenar por"`, `"Altura das linhas"`, `"Colunas"` |
+| `display`, `sortBy`, `density`, `columnsMenu` | `string` | `"Exibição"`, `"Ordenação"`, `"Altura das linhas"`, `"Colunas"` |
 | `filters`, `allOptions`, `clearFilters` | `string` | `"Filtros"`, `"Todos"`, `"Limpar filtros"` |
 | `columns` | `Record<Finance2ColumnId, string>` | `"Seleção"`, `"Transação"`, `"Cliente"`, `"Valor"`, `"Status"`, `"Método"`, `"Canal"`, `"Risco"`, `"Data"` |
 | `statuses`, `methods`, `channels` | records | `"Liquidada"`…, `"Cartão"`, `"Apple Pay"`…, `"API"`, `"Web"`, `"Mobile"`, `"Maquininha"` |
@@ -112,7 +112,7 @@ The toolbar with the heading and the loaded count (the view switcher takes their
 | `loading` | `string` | `"Carregando transações"`; the accessible name of the skeleton |
 | `errorTitle`, `errorDescription`, `retry` | `string` | `"Não foi possível carregar as transações"`, `"Verifique sua conexão e tente novamente."`, `"Tentar novamente"` |
 
-The Data Table parts have their own texts, which `labels` does not reach: the items of Ordenar por (`"Valor: crescente"`) and Altura das linhas, and the filter count added to the Configurações de visualização trigger.
+The Data Table parts have their own texts, which `labels` does not reach: the items of Ordenação (`"Valor: crescente"`) and Altura das linhas, and the filter count added to the Configurações de visualização trigger.
 
 ## Exports
 

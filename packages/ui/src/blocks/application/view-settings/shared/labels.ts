@@ -6,10 +6,10 @@ export const defaultViewSettingsLabels: ViewSettingsBlockLabels = {
   compact: 'Compacta',
   density: 'Densidade',
   display: 'Exibição',
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   reset: 'Redefinir',
   save: 'Salvar preferência',
-  sort: 'Ordenar por',
+  sort: 'Ordenação',
   trigger: 'Exibição',
 }
 

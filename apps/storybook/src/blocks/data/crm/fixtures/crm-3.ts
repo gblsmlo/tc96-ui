@@ -268,9 +268,9 @@ export const crm3Labels: Crm3StoryLabels = {
     stage: 'Etapa',
     tags: 'Tags',
   },
-  filterProperties: 'Propriedades',
+  filterProperties: 'Filtrado por',
   group: 'Agrupar',
-  groupBy: 'Agrupar por',
+  groupBy: 'Agrupamento',
   groupings: {
     origin: 'Origem',
     owner: 'Responsável',
@@ -324,7 +324,7 @@ export const crm3Labels: Crm3StoryLabels = {
     count === 1 ? '1 lead selecionado' : `${count} leads selecionados`,
   selectionActions: 'Ações dos leads selecionados',
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sorts: {
     created: 'Mais recentes',
     'next-action': 'Próxima ação mais próxima',

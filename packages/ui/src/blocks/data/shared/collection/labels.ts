@@ -35,7 +35,7 @@ export const defaultDataCollectionToolbarLabels: Pick<
   display: 'Exibição',
   export: 'Exportar CSV',
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   status: 'Status',
 }
 

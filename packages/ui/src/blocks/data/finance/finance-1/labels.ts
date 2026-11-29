@@ -31,7 +31,7 @@ export const defaultFinance1Labels: Finance1Labels = {
   errorTitle: 'Não foi possível carregar as transações',
   export: 'Exportar',
   exportSelected: 'Exportar',
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   flag: 'Sinalizar',
   loaded: (loaded, total) => `${loaded} de ${total} carregadas`,
   loading: 'Carregando transações',
@@ -59,7 +59,7 @@ export const defaultFinance1Labels: Finance1Labels = {
       : `${count} selecionadas · Total de ${amount}`,
   selectionActions: 'Ações das transações selecionadas',
   selectRow: (transactionId) => `Selecionar ${transactionId}`,
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   statuses: {
     failed: 'Falhou',
     pending: 'Pendente',

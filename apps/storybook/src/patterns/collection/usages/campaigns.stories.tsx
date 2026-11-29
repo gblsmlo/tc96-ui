@@ -366,12 +366,12 @@ function CampaignsWorkspace({
                   )
                 }
               >
-                <ViewSettingsSection label="Exibição">
+                <ViewSettingsSection label="Organizado por">
                   {layout === 'datatable' ? null : (
                     <MenuSub>
                       <MenuSubTrigger>
                         <ListBulletsIcon aria-hidden="true" />
-                        Agrupar por
+                        Agrupamento
                       </MenuSubTrigger>
                       <MenuSubPopup>
                         <MenuRadioGroup
@@ -413,7 +413,7 @@ function CampaignsWorkspace({
                   ) : null}
                 </ViewSettingsSection>
                 <MenuSeparator />
-                <ViewSettingsSection label="Filtros">
+                <ViewSettingsSection label="Filtrado por">
                   <MenuSub>
                     <MenuSubTrigger>
                       <RadioButtonIcon aria-hidden="true" />

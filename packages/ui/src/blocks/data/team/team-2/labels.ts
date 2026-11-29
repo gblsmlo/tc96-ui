@@ -27,7 +27,7 @@ export const defaultTeam2Labels: Team2Labels = {
   empty: 'Nenhum membro para exibir.',
   errorTitle: 'Não foi possível carregar os membros',
   filterAll: 'Todos',
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   loading: 'Carregando membros',
   pageSize: 'Linhas por página',
   pausedMembers: 'Mostrar membros pausados',

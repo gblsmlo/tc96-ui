@@ -31,7 +31,7 @@ export const defaultRevenue4Labels: Revenue4Labels = {
   errorTitle: 'Não foi possível carregar as contas',
   expandAll: 'Expandir tudo',
   export: 'Exportar',
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   filtersTrigger: (label, activeFilters) => `${label} (${activeFilters})`,
   groupToggle: (region, collapsed) =>
     `${collapsed ? 'Expandir' : 'Recolher'} ${region}`,

@@ -98,7 +98,7 @@ A named section of the menu. Renders a menu group whose label comes first.
 
 ## ViewSettingsSubmenu
 
-A submenu of single choice whose trigger shows the current option after the label, such as `Agrupar por`, `Ordenar por` or the status of a task. Renders a submenu trigger and a radio group in the submenu; the chosen option carries a check at the end.
+A submenu of single choice whose trigger shows the current option after the label, such as `Agrupamento`, `Ordenação` or the status of a task. Renders a submenu trigger and a radio group in the submenu; the chosen option carries a check at the end.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -152,7 +152,7 @@ A screen that sets one value per property, as in [Property Submenus](?path=/stor
 
 A collection that lets the user choose its fields composes the parts above, as in [Field Settings](?path=/story/patterns-viewsettings-layouts--field-settings) ([open](?path=/story/patterns-viewsettings-layouts--field-settings-open)). The parts render what they receive: the consumer groups, sorts and filters the fields and passes each group ready. The rules:
 
-- Grouping and sorting are two submenus, never one list of combinations. `Agrupar por` offers `Nenhum`, `Tipo` and `Visibilidade`; `Ordenar por` offers `Manual`, `Nome A-Z` and `Nome Z-A`.
+- Grouping and sorting are two submenus, never one list of combinations. `Agrupamento` offers `Nenhum`, `Tipo` and `Visibilidade`; `Ordenação` offers `Manual`, `Nome A-Z` and `Nome Z-A`.
 - The name order applies inside each group. "By type, in alphabetical order" is `Tipo` plus `Nome A-Z`, not a fourth option.
 - Both are `ViewSettingsSubmenu`, inside one `ViewSettingsSection` named `Organizar campos`, so each trigger shows its current value.
 - The default is `Visibilidade` with `Manual`: `Visíveis` comes before `Ocultos`, and `Manual` keeps the order the consumer passes.

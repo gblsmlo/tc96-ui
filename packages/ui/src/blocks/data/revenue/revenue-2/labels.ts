@@ -107,7 +107,7 @@ export const defaultRevenue2Labels: Revenue2Labels = {
       : `${count} renovações selecionadas`,
   selectionActions: 'Ações das renovações selecionadas',
   settings: 'Configurações',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   stages: {
     'commercial-review': 'Revisão comercial',
     'legal-review': 'Revisão jurídica',

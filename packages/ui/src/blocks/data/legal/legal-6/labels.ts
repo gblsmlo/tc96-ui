@@ -63,7 +63,7 @@ export const defaultLegal6Labels: Legal6Labels = {
     `${count} ${count === 1 ? 'selecionado' : 'selecionados'}`,
   selectionActions: 'Ações dos prazos selecionados',
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sorts: {
     fatal: 'Data fatal',
     internal: 'Data interna',

@@ -208,7 +208,7 @@ export function ViewMenusToolbar() {
               ) : undefined
             }
           >
-            <ViewSettingsSection label="Propriedades">
+            <ViewSettingsSection label="Filtrado por">
               <ViewSettingsSubmenu
                 icon={RadioButtonIcon}
                 label="Status"
@@ -260,7 +260,7 @@ export function ViewMenusToolbar() {
             label="Ordenar"
             onValueChange={setSort}
             options={sortOptions}
-            section="Ordenar por"
+            section="Ordenação"
             value={sort}
           />
           <OptionsMenu
@@ -268,7 +268,7 @@ export function ViewMenusToolbar() {
             label="Agrupar"
             onValueChange={setGrouping}
             options={groupingOptions}
-            section="Agrupar por"
+            section="Agrupamento"
             value={grouping}
           />
           <Action label="Nova tarefa" onClick={() => undefined} />

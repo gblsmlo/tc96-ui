@@ -41,8 +41,8 @@ export const defaultProjects3Labels: Projects3Labels = {
   errorTitle: 'Não foi possível carregar as tarefas',
   expand: (title) => `Expandir subtarefas de ${title}`,
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
-  groupBy: 'Agrupar por',
+  filters: 'Filtrado por',
+  groupBy: 'Agrupamento',
   grouping: 'Agrupamento',
   groupings: {
     assignee: 'Responsável',
@@ -87,7 +87,7 @@ export const defaultProjects3Labels: Projects3Labels = {
   selectionActions: 'Ações das tarefas selecionadas',
   selectTask: (title) => `Selecionar ${title}`,
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sorts: {
     due: 'Vencimento',
     newest: 'Mais recentes',

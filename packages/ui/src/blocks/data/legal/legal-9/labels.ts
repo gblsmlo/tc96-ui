@@ -35,9 +35,9 @@ export const defaultLegal9Labels: Legal9Labels = {
   errorDescription: 'Confira os filtros.',
   errorTitle: 'Não foi possível listar os contratos',
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   group: 'Agrupar',
-  groupBy: 'Agrupar por',
+  groupBy: 'Agrupamento',
   groupings: {
     billingModel: 'Modelo',
     owner: 'Responsável',
@@ -71,7 +71,7 @@ export const defaultLegal9Labels: Legal9Labels = {
     `${count} ${count === 1 ? 'selecionado' : 'selecionados'}`,
   selectionActions: 'Ações dos contratos selecionados',
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sorts: {
     amount: 'Valor',
     title: 'Nome',

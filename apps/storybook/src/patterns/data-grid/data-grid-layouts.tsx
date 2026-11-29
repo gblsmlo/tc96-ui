@@ -174,7 +174,7 @@ const GridToolbar = <TData extends object>({
         <DataGridSelectionSummary table={table} />
         <DataGridFilterMenu table={table} />
         <ViewSettings onClearFilters={() => table.resetColumnFilters()}>
-          <ViewSettingsSection label="Exibição">
+          <ViewSettingsSection label="Organizado por">
             <DataGridSortSubmenu table={table} />
             <DataGridDensitySubmenu table={table} />
             <DataGridColumnsSubmenu table={table} />

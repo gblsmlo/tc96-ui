@@ -43,9 +43,9 @@ export const defaultDocuments3Labels: Documents3Labels = {
   emptyGroup: 'Nenhum item neste grupo.',
   errorTitle: 'Não foi possível listar os documentos',
   filterCount: (label, count) => `${label} (${count})`,
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   group: 'Agrupar',
-  groupBy: 'Agrupar por',
+  groupBy: 'Agrupamento',
   groupings: {
     pinned: 'Fixados',
     type: 'Tipo',
@@ -91,7 +91,7 @@ export const defaultDocuments3Labels: Documents3Labels = {
   search: 'Buscar documentos',
   share: 'Visibilidade',
   sort: 'Ordenar',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   sorts: {
     name: 'Nome',
     oldest: 'Mais antigos',

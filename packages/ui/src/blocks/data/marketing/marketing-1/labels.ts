@@ -39,7 +39,7 @@ export const defaultMarketing1Labels: Marketing1Labels = {
   errorTitle: 'Não foi possível carregar as campanhas',
   export: 'Exportar',
   filterAll: 'Todos',
-  filters: 'Filtros',
+  filters: 'Filtrado por',
   kpiBelowTarget: 'Abaixo da meta',
   kpiConversions: 'Conversões',
   kpiCpa: 'CPA médio',
@@ -58,7 +58,7 @@ export const defaultMarketing1Labels: Marketing1Labels = {
   rowActionsFor: (campaign) => `Ações de ${campaign}`,
   search: 'Buscar campanhas',
   settings: 'Configurações',
-  sortBy: 'Ordenar por',
+  sortBy: 'Ordenação',
   statuses: {
     active: 'Ativa',
     ended: 'Encerrada',

@@ -18,7 +18,7 @@ export const SortActions = () => (
     aria-label="Ajustes das conversas"
     right={
       <ViewSettings onClearFilters={() => {}}>
-        <ViewSettingsSection label="Ordenar por">
+        <ViewSettingsSection label="Ordenação">
           <MenuRadioGroup defaultValue="recent">
             <MenuRadioItem value="recent">Mais recentes</MenuRadioItem>
             <MenuRadioItem value="name">Nome</MenuRadioItem>
