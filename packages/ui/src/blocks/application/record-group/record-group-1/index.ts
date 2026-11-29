@@ -4,8 +4,11 @@ export {
 } from './labels'
 export { RecordGroup1 } from './record-group-1'
 export type {
-  RecordGroup1Item,
+  RecordGroup1Changes,
+  RecordGroup1Field,
   RecordGroup1Labels,
   RecordGroup1LabelsOverride,
   RecordGroup1Props,
+  RecordGroup1Value,
+  RecordGroup1Variant,
 } from './types'

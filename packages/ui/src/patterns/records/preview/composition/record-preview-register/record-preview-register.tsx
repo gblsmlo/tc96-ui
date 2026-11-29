@@ -40,6 +40,7 @@ function RegisterTimestampRow({
 
 export function RecordPreviewRegister({
   author,
+  collapsible,
   copyLabel,
   createdAt,
   defaultOpen,
@@ -52,7 +53,11 @@ export function RecordPreviewRegister({
   const formatTimestamp = useRecordPreviewTimestamp(locale, timeZone)
 
   return (
-    <RecordGroup defaultOpen={defaultOpen} title={title}>
+    <RecordGroup
+      collapsible={collapsible}
+      defaultOpen={defaultOpen}
+      title={title}
+    >
       <RecordGroupRow label={id.label}>
         <TextProperty
           ariaLabel={id.label}

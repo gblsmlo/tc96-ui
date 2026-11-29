@@ -3704,10 +3704,13 @@
   ],
   "block:record-group-1": [
     "RecordGroup1",
-    "RecordGroup1Item",
+    "RecordGroup1Changes",
+    "RecordGroup1Field",
     "RecordGroup1Labels",
     "RecordGroup1LabelsOverride",
     "RecordGroup1Props",
+    "RecordGroup1Value",
+    "RecordGroup1Variant",
     "defaultRecordGroup1Labels",
     "resolveRecordGroup1Labels"
   ],

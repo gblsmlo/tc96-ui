@@ -40,6 +40,8 @@ export const taskPreviewLabels: RecordPreview1LabelsOverride = {
     createdBy: 'Criado por',
     due: 'Prazo',
     priority: 'Prioridade',
+    reminders: 'Lembretes',
+    repeat: 'Repetição',
     schedule: 'Data',
     type: 'Tipo',
     updatedAt: 'Atualizado em',
@@ -51,6 +53,10 @@ export const taskPreviewLabels: RecordPreview1LabelsOverride = {
   },
   noAssignee: 'Sem responsável',
   noCreator: 'Sem autor',
+  reminderCount: (count) => {
+    if (count === 0) return 'Sem lembretes'
+    return count === 1 ? '1 lembrete' : `${count} lembretes`
+  },
   schedule: ptBRPropertyLabels.schedule,
   select: ptBRPropertyLabels.select,
   tagPicker: ptBRPropertyLabels.tags,

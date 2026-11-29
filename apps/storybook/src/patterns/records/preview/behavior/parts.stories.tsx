@@ -131,6 +131,24 @@ export const RegisterRows: Story = {
   },
 }
 
+export const RegisterNotCollapsible: Story = {
+  render: () => (
+    <RecordPreviewRegister
+      collapsible={false}
+      copyLabel="Copy ID"
+      id={{ label: 'ID', value: 'rec_01HZX9' }}
+      locale="en-US"
+      title="Record"
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    await expect(canvas.getByText('rec_01HZX9')).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: 'Record' })).toBeNull()
+  },
+}
+
 export const DecisionsName: Story = {
   render: () => (
     <RecordPreviewDecisions label="Decide on the record">

@@ -17,6 +17,8 @@ export const defaultRecordPreview2Labels: RecordPreview2Labels = {
     due: 'Due date',
     id: 'ID',
     priority: 'Priority',
+    reminders: 'Reminders',
+    repeat: 'Repeat',
     schedule: 'Date',
     status: 'Status',
     tags: 'Tags',
@@ -31,6 +33,10 @@ export const defaultRecordPreview2Labels: RecordPreview2Labels = {
   },
   noAssignee: 'No assignee',
   noCreator: 'No author',
+  reminderCount: (count) => {
+    if (count === 0) return 'No reminders'
+    return count === 1 ? '1 reminder' : `${count} reminders`
+  },
   schedule: {},
   select: {},
   status: {
