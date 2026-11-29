@@ -19,7 +19,6 @@ const meta = {
     onRemove: fn((_id: string) => {}),
     onSelect: fn(),
   },
-  component: AttachmentsProperty,
   decorators: [AttachmentsCanvas],
   render: () => (
     <AttachmentsProperty ariaLabel="Arquivos">

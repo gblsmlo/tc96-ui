@@ -16,7 +16,6 @@ interface BehaviorArgs {
 
 const meta = {
   args: { action: fn(), onValueChange: fn() },
-  component: AssignedProperty,
   decorators: [
     (Story) => (
       <div className="flex min-h-80 items-start p-4">
