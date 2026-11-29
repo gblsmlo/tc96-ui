@@ -72,6 +72,9 @@ describe('derived scopes', () => {
     expect(resolveScope(scopes, 'properties/display/date').bun).toEqual([
       'packages/ui/src/patterns/properties/display/date',
     ])
+    expect(resolveScope(scopes, 'properties/display/date').stories).toEqual([
+      'src/patterns/properties/usage/date/',
+    ])
   })
 
   it('rejects a folder that is not a pattern', () => {
