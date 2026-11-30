@@ -9,9 +9,9 @@ import type {
   DataCollectionSavedView,
   DataCollectionSavedViewLabels,
   DataCollectionSettingsToolbarLabels,
-} from '../../shared/collection/types'
+} from '../shared/collection/types'
 
-export type Legal1Context =
+export type LegalContext =
   | 'clients'
   | 'contracts'
   | 'deadlines'
@@ -20,63 +20,63 @@ export type Legal1Context =
   | 'monitoring'
   | 'publications'
 
-export type Legal1Mode = 'kanban' | 'table'
+export type LegalMode = 'kanban' | 'table'
 
-export type Legal1GroupBy = 'kind' | 'owner' | 'stage'
+export type LegalGroupBy = 'kind' | 'owner' | 'stage'
 
-export type Legal1Tone = 'danger' | 'neutral' | 'warning'
+export type LegalTone = 'danger' | 'neutral' | 'warning'
 
-export type Legal1Person = DataCollectionPerson
+export type LegalPerson = DataCollectionPerson
 
-export type Legal1SavedView = DataCollectionSavedView
+export type LegalSavedView = DataCollectionSavedView
 
-export interface Legal1Option {
+export interface LegalOption {
   id: string
   label: string
 }
 
-export interface Legal1ToneText {
+export interface LegalToneText {
   label: string
-  tone: Legal1Tone
+  tone: LegalTone
 }
 
-export interface Legal1RecordBase {
+export interface LegalRecordBase {
   id: string
   readOnly?: boolean
   title: string
 }
 
-export type Legal1MatterKind = 'lawsuit' | 'matter'
+export type LegalMatterKind = 'lawsuit' | 'matter'
 
-export type Legal1Area = 'civil' | 'consumer' | 'corporate' | 'labor' | 'tax'
+export type LegalArea = 'civil' | 'consumer' | 'corporate' | 'labor' | 'tax'
 
-export type Legal1Pole = 'defendant' | 'plaintiff' | 'third_party'
+export type LegalPole = 'defendant' | 'plaintiff' | 'third_party'
 
-export type Legal1Situation = 'active' | 'all' | 'closed'
+export type LegalSituation = 'active' | 'all' | 'closed'
 
-export type Legal1Archived = 'exclude' | 'include' | 'only'
+export type LegalArchived = 'exclude' | 'include' | 'only'
 
-export interface Legal1Phase extends Legal1Option {
+export interface LegalPhase extends LegalOption {
   group?: string
-  kind?: Legal1MatterKind
+  kind?: LegalMatterKind
 }
 
-export interface Legal1Matter extends Legal1RecordBase {
+export interface LegalMatter extends LegalRecordBase {
   archived: boolean
-  area: Legal1Area | null
+  area: LegalArea | null
   clients: string[]
   court: string | null
   instance: string | null
-  kind: Legal1MatterKind
-  nextDeadline: Legal1ToneText | null
+  kind: LegalMatterKind
+  nextDeadline: LegalToneText | null
   number: string | null
   ownerId: string | null
   phaseId: string
-  pole: Legal1Pole | null
+  pole: LegalPole | null
   tagIds: string[]
 }
 
-export type Legal1MatterColumnId =
+export type LegalMatterColumnId =
   | 'area'
   | 'clients'
   | 'court'
@@ -90,11 +90,11 @@ export type Legal1MatterColumnId =
   | 'tags'
   | 'title'
 
-export type Legal1MatterView = 'all' | 'lawsuit' | 'matter'
+export type LegalMatterView = 'all' | 'lawsuit' | 'matter'
 
-export type Legal1MatterSort = 'owner' | 'phase' | 'title'
+export type LegalMatterSort = 'owner' | 'phase' | 'title'
 
-export type Legal1DeadlineStatus =
+export type LegalDeadlineStatus =
   | 'cancelled'
   | 'done'
   | 'drafting'
@@ -104,19 +104,19 @@ export type Legal1DeadlineStatus =
   | 'open'
   | 'proposed'
 
-export interface Legal1Deadline extends Legal1RecordBase {
+export interface LegalDeadline extends LegalRecordBase {
   clients: string[]
-  daysLeft: Legal1ToneText | null
+  daysLeft: LegalToneText | null
   fatalDate: string | null
   internalDate: string | null
   kind: string | null
   lawsuitTitle: string | null
   number: string | null
   ownerId: string | null
-  status: Legal1DeadlineStatus
+  status: LegalDeadlineStatus
 }
 
-export type Legal1DeadlineColumnId =
+export type LegalDeadlineColumnId =
   | 'clients'
   | 'daysLeft'
   | 'fatalDate'
@@ -128,7 +128,7 @@ export type Legal1DeadlineColumnId =
   | 'status'
   | 'title'
 
-export type Legal1DeadlineView =
+export type LegalDeadlineView =
   | 'all'
   | 'awaiting-closure'
   | 'mine'
@@ -138,29 +138,29 @@ export type Legal1DeadlineView =
   | 'unassigned'
   | 'week'
 
-export type Legal1DeadlineSort = 'fatalDate' | 'internalDate'
+export type LegalDeadlineSort = 'fatalDate' | 'internalDate'
 
-export type Legal1ContractType =
+export type LegalContractType =
   | 'fees'
   | 'lease'
   | 'nda'
   | 'partnership'
   | 'services'
 
-export type Legal1ContractStatus = 'draft' | 'expired' | 'review' | 'signed'
+export type LegalContractStatus = 'draft' | 'expired' | 'review' | 'signed'
 
-export interface Legal1Contract extends Legal1RecordBase {
+export interface LegalContract extends LegalRecordBase {
   amountCents: number | null
   clients: string[]
   code: string | null
   counterparty: string | null
   endsOn: string | null
   ownerId: string | null
-  status: Legal1ContractStatus
-  type: Legal1ContractType | null
+  status: LegalContractStatus
+  type: LegalContractType | null
 }
 
-export type Legal1ContractColumnId =
+export type LegalContractColumnId =
   | 'amount'
   | 'clients'
   | 'code'
@@ -171,34 +171,34 @@ export type Legal1ContractColumnId =
   | 'title'
   | 'type'
 
-export type Legal1ContractView = 'all'
+export type LegalContractView = 'all'
 
-export type Legal1ContractSort = 'amount' | 'endsOn' | 'title'
+export type LegalContractSort = 'amount' | 'endsOn' | 'title'
 
-export type Legal1ClientKind = 'company' | 'person'
+export type LegalClientKind = 'company' | 'person'
 
-export type Legal1ClientStatus =
+export type LegalClientStatus =
   | 'active'
   | 'defaulting'
   | 'inactive'
   | 'prospect'
 
-export interface Legal1Contact {
+export interface LegalContact {
   email: string
   name: string
 }
 
-export interface Legal1Client extends Legal1RecordBase {
+export interface LegalClient extends LegalRecordBase {
   activeCases: number
   clientSince: string | null
-  contact: Legal1Contact | null
+  contact: LegalContact | null
   contracts: number
-  kind: Legal1ClientKind
+  kind: LegalClientKind
   ownerId: string | null
-  status: Legal1ClientStatus
+  status: LegalClientStatus
 }
 
-export type Legal1ClientColumnId =
+export type LegalClientColumnId =
   | 'cases'
   | 'contact'
   | 'contracts'
@@ -208,11 +208,11 @@ export type Legal1ClientColumnId =
   | 'status'
   | 'title'
 
-export type Legal1ClientView = 'all' | 'company' | 'person'
+export type LegalClientView = 'all' | 'company' | 'person'
 
-export type Legal1ClientSort = 'since' | 'title'
+export type LegalClientSort = 'since' | 'title'
 
-export interface Legal1Publication extends Legal1RecordBase {
+export interface LegalPublication extends LegalRecordBase {
   availableOn: string | null
   excerpt: string
   lawsuitTitle: string | null
@@ -222,7 +222,7 @@ export interface Legal1Publication extends Legal1RecordBase {
   wait: string | null
 }
 
-export type Legal1PublicationColumnId =
+export type LegalPublicationColumnId =
   | 'availableOn'
   | 'excerpt'
   | 'lawsuit'
@@ -232,28 +232,28 @@ export type Legal1PublicationColumnId =
   | 'tribunal'
   | 'wait'
 
-export type Legal1PublicationView = 'all' | 'linked' | 'unlinked'
+export type LegalPublicationView = 'all' | 'linked' | 'unlinked'
 
-export type Legal1PublicationSort = 'newest' | 'oldest'
+export type LegalPublicationSort = 'newest' | 'oldest'
 
-export type Legal1FeeStatus = 'active' | 'closed'
+export type LegalFeeStatus = 'active' | 'closed'
 
-export type Legal1BillingModel =
+export type LegalBillingModel =
   | 'contingency'
   | 'fixed'
   | 'hourly'
   | 'other'
   | 'subscription'
 
-export interface Legal1Fee extends Legal1RecordBase {
+export interface LegalFee extends LegalRecordBase {
   amountCents: number | null
-  billingModel: Legal1BillingModel | null
+  billingModel: LegalBillingModel | null
   clients: string[]
   ownerId: string | null
-  status: Legal1FeeStatus
+  status: LegalFeeStatus
 }
 
-export type Legal1FeeColumnId =
+export type LegalFeeColumnId =
   | 'amount'
   | 'billingModel'
   | 'clients'
@@ -261,13 +261,13 @@ export type Legal1FeeColumnId =
   | 'status'
   | 'title'
 
-export type Legal1FeeView = 'all'
+export type LegalFeeView = 'all'
 
-export type Legal1FeeSort = 'amount' | 'title' | 'updated'
+export type LegalFeeSort = 'amount' | 'title' | 'updated'
 
-export type Legal1MonitoringState = 'active' | 'failed' | 'off'
+export type LegalMonitoringState = 'active' | 'failed' | 'off'
 
-export interface Legal1Monitoring extends Legal1RecordBase {
+export interface LegalMonitoring extends LegalRecordBase {
   clients: string[]
   court: string | null
   lastCheckedAt: string | null
@@ -276,11 +276,11 @@ export interface Legal1Monitoring extends Legal1RecordBase {
   number: string | null
   ownerId: string | null
   retryAt: string | null
-  state: Legal1MonitoringState
+  state: LegalMonitoringState
   unreadMovements: number
 }
 
-export type Legal1MonitoringColumnId =
+export type LegalMonitoringColumnId =
   | 'clients'
   | 'court'
   | 'lastChecked'
@@ -293,11 +293,11 @@ export type Legal1MonitoringColumnId =
   | 'title'
   | 'unread'
 
-export type Legal1MonitoringView = 'all' | 'failed' | 'unread'
+export type LegalMonitoringView = 'all' | 'failed' | 'unread'
 
-export type Legal1MonitoringSort = 'lastChecked' | 'title'
+export type LegalMonitoringSort = 'lastChecked' | 'title'
 
-export interface Legal1ContextLabels<
+export interface LegalContextLabels<
   TColumn extends string,
   TView extends string,
   TSort extends string,
@@ -320,41 +320,41 @@ export interface Legal1ContextLabels<
   views: Record<TView, string>
 }
 
-export interface Legal1ContextLabelMap {
-  clients: Legal1ContextLabels<
-    Legal1ClientColumnId,
-    Legal1ClientView,
-    Legal1ClientSort
+export interface LegalContextLabelMap {
+  clients: LegalContextLabels<
+    LegalClientColumnId,
+    LegalClientView,
+    LegalClientSort
   >
-  contracts: Legal1ContextLabels<
-    Legal1ContractColumnId,
-    Legal1ContractView,
-    Legal1ContractSort
+  contracts: LegalContextLabels<
+    LegalContractColumnId,
+    LegalContractView,
+    LegalContractSort
   >
-  deadlines: Legal1ContextLabels<
-    Legal1DeadlineColumnId,
-    Legal1DeadlineView,
-    Legal1DeadlineSort
+  deadlines: LegalContextLabels<
+    LegalDeadlineColumnId,
+    LegalDeadlineView,
+    LegalDeadlineSort
   >
-  fees: Legal1ContextLabels<Legal1FeeColumnId, Legal1FeeView, Legal1FeeSort>
-  matters: Legal1ContextLabels<
-    Legal1MatterColumnId,
-    Legal1MatterView,
-    Legal1MatterSort
+  fees: LegalContextLabels<LegalFeeColumnId, LegalFeeView, LegalFeeSort>
+  matters: LegalContextLabels<
+    LegalMatterColumnId,
+    LegalMatterView,
+    LegalMatterSort
   >
-  monitoring: Legal1ContextLabels<
-    Legal1MonitoringColumnId,
-    Legal1MonitoringView,
-    Legal1MonitoringSort
+  monitoring: LegalContextLabels<
+    LegalMonitoringColumnId,
+    LegalMonitoringView,
+    LegalMonitoringSort
   >
-  publications: Legal1ContextLabels<
-    Legal1PublicationColumnId,
-    Legal1PublicationView,
-    Legal1PublicationSort
+  publications: LegalContextLabels<
+    LegalPublicationColumnId,
+    LegalPublicationView,
+    LegalPublicationSort
   >
 }
 
-export interface Legal1Labels
+export interface LegalLabels
   extends Omit<DataCollectionLoadLabels, 'errorTitle' | 'loading'>,
     Omit<DataCollectionSettingsToolbarLabels, 'title' | 'toolbar'> {
   allClients: string
@@ -365,42 +365,42 @@ export interface Legal1Labels
   archive: string
   archived: string
   archivedFilter: string
-  archivedOptions: Record<Legal1Archived, string>
-  areas: Record<Legal1Area, string>
-  billingModels: Record<Legal1BillingModel, string>
+  archivedOptions: Record<LegalArchived, string>
+  areas: Record<LegalArea, string>
+  billingModels: Record<LegalBillingModel, string>
   clearSelection: string
   client: string
-  clientKinds: Record<Legal1ClientKind, string>
-  clientStatuses: Record<Legal1ClientStatus, string>
-  contexts: Legal1ContextLabelMap
-  contractStatuses: Record<Legal1ContractStatus, string>
-  contractTypes: Record<Legal1ContractType, string>
+  clientKinds: Record<LegalClientKind, string>
+  clientStatuses: Record<LegalClientStatus, string>
+  contexts: LegalContextLabelMap
+  contractStatuses: Record<LegalContractStatus, string>
+  contractTypes: Record<LegalContractType, string>
   copyNumber: string
-  createMatterKinds: Record<Legal1MatterKind, string>
+  createMatterKinds: Record<LegalMatterKind, string>
   createMatterName: string
-  deadlineStatuses: Record<Legal1DeadlineStatus, string>
+  deadlineStatuses: Record<LegalDeadlineStatus, string>
   defaultSort: string
-  feeStatuses: Record<Legal1FeeStatus, string>
+  feeStatuses: Record<LegalFeeStatus, string>
   filters: string
   group: string
   groupToggle: (group: string, collapsed: boolean) => string
-  matterKindHints: Record<Legal1MatterKind, string>
-  matterKinds: Record<Legal1MatterKind, string>
+  matterKindHints: Record<LegalMatterKind, string>
+  matterKinds: Record<LegalMatterKind, string>
   modes: DataCollectionModeLabels
-  monitoringStates: Record<Legal1MonitoringState, string>
+  monitoringStates: Record<LegalMonitoringState, string>
   noGrouping: string
   noValue: string
   owner: string
   pageRange: (first: number, last: number, total: number) => string
   paginationButtons: CollectionPaginationButtonLabels
   pole: string
-  poles: Record<Legal1Pole, string>
+  poles: Record<LegalPole, string>
   savedViews: DataCollectionSavedViewLabels
   savePreference: string
   selectRecord: (title: string) => string
   selectedCount: (count: number) => string
   situation: string
-  situations: Record<Legal1Situation, string>
+  situations: Record<LegalSituation, string>
   sort: string
   tagPicker: TagsPropertyLabels
   tags: string
@@ -411,7 +411,7 @@ export interface Legal1Labels
   visibleProperties: string
 }
 
-type Legal1LabelGroup =
+type LegalLabelGroup =
   | 'archivedOptions'
   | 'areas'
   | 'billingModels'
@@ -433,48 +433,48 @@ type Legal1LabelGroup =
   | 'situations'
   | 'tagPicker'
 
-type Legal1ContextLabelGroup =
+type LegalContextLabelGroup =
   | 'columns'
   | 'empty'
   | 'noResult'
   | 'sorts'
   | 'views'
 
-export type Legal1ContextLabelsOverride<TLabels> = Partial<
-  Omit<TLabels, Legal1ContextLabelGroup>
+export type LegalContextLabelsOverride<TLabels> = Partial<
+  Omit<TLabels, LegalContextLabelGroup>
 > & {
-  [TGroup in Legal1ContextLabelGroup & keyof TLabels]?: Partial<TLabels[TGroup]>
+  [TGroup in LegalContextLabelGroup & keyof TLabels]?: Partial<TLabels[TGroup]>
 }
 
-export type Legal1LabelsOverride = Partial<
-  Omit<Legal1Labels, Legal1LabelGroup>
+export type LegalLabelsOverride = Partial<
+  Omit<LegalLabels, LegalLabelGroup>
 > & {
-  [TGroup in Exclude<Legal1LabelGroup, 'contexts'>]?: Partial<
-    Legal1Labels[TGroup]
+  [TGroup in Exclude<LegalLabelGroup, 'contexts'>]?: Partial<
+    LegalLabels[TGroup]
   >
 } & {
   contexts?: {
-    [TContext in Legal1Context]?: Legal1ContextLabelsOverride<
-      Legal1ContextLabelMap[TContext]
+    [TContext in LegalContext]?: LegalContextLabelsOverride<
+      LegalContextLabelMap[TContext]
     >
   }
 }
 
-export interface Legal1Preference<
-  TContext extends Legal1Context = Legal1Context,
+export interface LegalPreference<
+  TContext extends LegalContext = LegalContext,
   TColumn extends string = string,
   TSort extends string = string,
 > {
   context: TContext
-  groupBy: Legal1GroupBy | null
-  mode: Legal1Mode
+  groupBy: LegalGroupBy | null
+  mode: LegalMode
   sort: TSort | null
   visibleColumns: TColumn[]
 }
 
-export interface Legal1BaseProps<
-  TContext extends Legal1Context,
-  TRecord extends Legal1RecordBase,
+export interface LegalBaseProps<
+  TContext extends LegalContext,
+  TRecord extends LegalRecordBase,
   TColumn extends string,
   TView extends string,
   TSort extends string,
@@ -483,17 +483,17 @@ export interface Legal1BaseProps<
     DataCollectionLoadProps {
   className?: string
   clientFilter?: string | null
-  clients?: Legal1Option[]
+  clients?: LegalOption[]
   clientsLoading?: boolean
   collapsedGroupIds?: string[]
   context: TContext
   counts?: Partial<Record<TView, number>>
   currency?: string
   filtered?: boolean
-  groupBy?: Legal1GroupBy | null
-  labels?: Legal1LabelsOverride
-  mode?: Legal1Mode
-  modes?: readonly Legal1Mode[]
+  groupBy?: LegalGroupBy | null
+  labels?: LegalLabelsOverride
+  mode?: LegalMode
+  modes?: readonly LegalMode[]
   onBulkArchive?: (recordIds: string[]) => void
   onBulkOwnerChange?: (recordIds: string[], ownerId: string) => void
   onBulkStageChange?: (recordIds: string[], stage: TStage) => void
@@ -501,8 +501,8 @@ export interface Legal1BaseProps<
   onClientFilterChange?: (clientId: string | null) => void
   onCollapsedGroupIdsChange?: (groupIds: string[]) => void
   onCreate?: () => void
-  onGroupByChange?: (groupBy: Legal1GroupBy | null) => void
-  onModeChange?: (mode: Legal1Mode) => void
+  onGroupByChange?: (groupBy: LegalGroupBy | null) => void
+  onModeChange?: (mode: LegalMode) => void
   onOpen?: (recordId: string) => void
   onOwnerChange?: (recordId: string, ownerId: string) => void
   onOwnerFilterChange?: (ownerId: string | null) => void
@@ -514,7 +514,7 @@ export interface Legal1BaseProps<
   onSavedViewSelect?: (savedViewId: string) => void
   onSavedViewUpdate?: () => void
   onSavePreference?: (
-    preference: Legal1Preference<TContext, TColumn, TSort>,
+    preference: LegalPreference<TContext, TColumn, TSort>,
   ) => void
   onSelectedIdsChange?: (recordIds: string[]) => void
   onSortChange?: (sort: TSort | null) => void
@@ -525,7 +525,7 @@ export interface Legal1BaseProps<
   onViewChange?: (view: TView) => void
   onVisibleColumnsChange?: (columns: TColumn[]) => void
   ownerFilter?: string | null
-  owners?: Legal1Person[]
+  owners?: LegalPerson[]
   ownersLoading?: boolean
   page?: number
   pageCount?: number
@@ -533,107 +533,107 @@ export interface Legal1BaseProps<
   records: TRecord[]
   savedViewId?: string | null
   savedViewModified?: boolean
-  savedViews?: Legal1SavedView[]
+  savedViews?: LegalSavedView[]
   savedViewsLoading?: boolean
   savedViewsPending?: boolean
   selectedIds?: string[]
   sort?: TSort | null
   stageFilter?: TStage[]
   tagFilter?: string[]
-  tags?: Legal1Option[]
+  tags?: LegalOption[]
   tagsLoading?: boolean
   total?: number
   view?: TView
   visibleColumns?: readonly TColumn[]
 }
 
-export interface Legal1MatterExtraProps {
-  archivedFilter?: Legal1Archived | null
-  onArchivedFilterChange?: (archived: Legal1Archived | null) => void
-  onPoleFilterChange?: (pole: Legal1Pole | null) => void
-  onSituationFilterChange?: (situation: Legal1Situation | null) => void
+export interface LegalMatterExtraProps {
+  archivedFilter?: LegalArchived | null
+  onArchivedFilterChange?: (archived: LegalArchived | null) => void
+  onPoleFilterChange?: (pole: LegalPole | null) => void
+  onSituationFilterChange?: (situation: LegalSituation | null) => void
   onBulkUnarchive?: (recordIds: string[]) => void
-  phases?: Legal1Phase[]
+  phases?: LegalPhase[]
   phasesLoading?: boolean
-  poleFilter?: Legal1Pole | null
-  situationFilter?: Legal1Situation | null
+  poleFilter?: LegalPole | null
+  situationFilter?: LegalSituation | null
 }
 
-export interface Legal1MattersProps
+export interface LegalMattersProps
   extends Omit<
-      Legal1BaseProps<
+      LegalBaseProps<
         'matters',
-        Legal1Matter,
-        Legal1MatterColumnId,
-        Legal1MatterView,
-        Legal1MatterSort,
+        LegalMatter,
+        LegalMatterColumnId,
+        LegalMatterView,
+        LegalMatterSort,
         string
       >,
       'onCreate'
     >,
-    Legal1MatterExtraProps {
-  onCreate?: (kind: Legal1MatterKind) => void
+    LegalMatterExtraProps {
+  onCreate?: (kind: LegalMatterKind) => void
 }
 
-export type Legal1DeadlinesProps = Legal1BaseProps<
+export type LegalDeadlinesProps = LegalBaseProps<
   'deadlines',
-  Legal1Deadline,
-  Legal1DeadlineColumnId,
-  Legal1DeadlineView,
-  Legal1DeadlineSort,
-  Legal1DeadlineStatus
+  LegalDeadline,
+  LegalDeadlineColumnId,
+  LegalDeadlineView,
+  LegalDeadlineSort,
+  LegalDeadlineStatus
 >
 
-export type Legal1ContractsProps = Legal1BaseProps<
+export type LegalContractsProps = LegalBaseProps<
   'contracts',
-  Legal1Contract,
-  Legal1ContractColumnId,
-  Legal1ContractView,
-  Legal1ContractSort,
-  Legal1ContractStatus
+  LegalContract,
+  LegalContractColumnId,
+  LegalContractView,
+  LegalContractSort,
+  LegalContractStatus
 >
 
-export type Legal1ClientsProps = Legal1BaseProps<
+export type LegalClientsProps = LegalBaseProps<
   'clients',
-  Legal1Client,
-  Legal1ClientColumnId,
-  Legal1ClientView,
-  Legal1ClientSort,
-  Legal1ClientStatus
+  LegalClient,
+  LegalClientColumnId,
+  LegalClientView,
+  LegalClientSort,
+  LegalClientStatus
 >
 
-export type Legal1PublicationsProps = Legal1BaseProps<
+export type LegalPublicationsProps = LegalBaseProps<
   'publications',
-  Legal1Publication,
-  Legal1PublicationColumnId,
-  Legal1PublicationView,
-  Legal1PublicationSort,
+  LegalPublication,
+  LegalPublicationColumnId,
+  LegalPublicationView,
+  LegalPublicationSort,
   never
 >
 
-export type Legal1FeesProps = Legal1BaseProps<
+export type LegalFeesProps = LegalBaseProps<
   'fees',
-  Legal1Fee,
-  Legal1FeeColumnId,
-  Legal1FeeView,
-  Legal1FeeSort,
-  Legal1FeeStatus
+  LegalFee,
+  LegalFeeColumnId,
+  LegalFeeView,
+  LegalFeeSort,
+  LegalFeeStatus
 >
 
-export type Legal1MonitoringProps = Legal1BaseProps<
+export type LegalMonitoringProps = LegalBaseProps<
   'monitoring',
-  Legal1Monitoring,
-  Legal1MonitoringColumnId,
-  Legal1MonitoringView,
-  Legal1MonitoringSort,
-  Legal1MonitoringState
+  LegalMonitoring,
+  LegalMonitoringColumnId,
+  LegalMonitoringView,
+  LegalMonitoringSort,
+  LegalMonitoringState
 >
 
-export type Legal1Props =
-  | Legal1ClientsProps
-  | Legal1ContractsProps
-  | Legal1DeadlinesProps
-  | Legal1FeesProps
-  | Legal1MattersProps
-  | Legal1MonitoringProps
-  | Legal1PublicationsProps
+export type LegalProps =
+  | LegalClientsProps
+  | LegalContractsProps
+  | LegalDeadlinesProps
+  | LegalFeesProps
+  | LegalMattersProps
+  | LegalMonitoringProps
+  | LegalPublicationsProps

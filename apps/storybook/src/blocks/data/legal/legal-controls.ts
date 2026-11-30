@@ -1,18 +1,18 @@
 import type { ArgTypes } from '@storybook/react-vite'
 import {
-  type Legal1Context,
-  type Legal1Mode,
-  legal1Contexts,
-} from '@tc96/ui/blocks/data/legal/legal-1'
+  type LegalContext,
+  type LegalMode,
+  legalContexts,
+} from '@tc96/ui/blocks/data/legal'
 
-export interface Legal1Controls {
+export interface LegalControls {
   bulkActions: boolean
   catalogsLoading: boolean
-  context: Legal1Context
+  context: LegalContext
   editable: boolean
   groupBy: 'none' | 'owner' | 'stage'
   headerActions: boolean
-  mode: Legal1Mode
+  mode: LegalMode
   openable: boolean
   paginated: boolean
   savedViews: boolean
@@ -20,7 +20,7 @@ export interface Legal1Controls {
   viewCounts: boolean
 }
 
-export const legal1ControlArgs: Legal1Controls = {
+export const legalControlArgs: LegalControls = {
   bulkActions: true,
   catalogsLoading: false,
   context: 'matters',
@@ -35,7 +35,7 @@ export const legal1ControlArgs: Legal1Controls = {
   viewCounts: true,
 }
 
-export const legal1ControlArgTypes: Partial<ArgTypes<Legal1Controls>> = {
+export const legalControlArgTypes: Partial<ArgTypes<LegalControls>> = {
   bulkActions: {
     control: 'boolean',
     description:
@@ -50,7 +50,7 @@ export const legal1ControlArgTypes: Partial<ArgTypes<Legal1Controls>> = {
     control: 'select',
     description:
       'The legal record the block lists: Processos e casos, Prazos, Publicações, Monitoramento, Contratos, Honorários or Clientes. Each context brings its columns, views, sorts and stage.',
-    options: legal1Contexts,
+    options: legalContexts,
   },
   editable: {
     control: 'boolean',

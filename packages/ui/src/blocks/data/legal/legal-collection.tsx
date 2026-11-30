@@ -11,50 +11,50 @@ import { useMemo } from 'react'
 import {
   DataCollection,
   type DataCollectionDefinition,
-} from '../../shared/collection/data-collection'
-import { DataCollectionFrame } from '../../shared/collection/data-collection-frame'
-import { dataCollectionLoadState } from '../../shared/collection/data-collection-load-state'
-import { DataCollectionKanbanCard } from '../../shared/collection/data-collection-record-parts'
-import { DataCollectionViewSwitcher } from '../../shared/collection/data-collection-view-switcher'
+} from '../shared/collection/data-collection'
+import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
+import { dataCollectionLoadState } from '../shared/collection/data-collection-load-state'
+import { DataCollectionKanbanCard } from '../shared/collection/data-collection-record-parts'
+import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
   useControllable,
   useStableHandler,
-} from '../../shared/collection/use-controllable'
+} from '../shared/collection/use-controllable'
 import type {
-  Legal1Definition,
-  Legal1Field,
-  Legal1FieldContext,
+  LegalDefinition,
+  LegalField,
+  LegalFieldContext,
 } from './contexts/definition'
-import { resolveLegal1Labels } from './labels'
-import { legal1Modes } from './legal-1-options'
-import { createLegal1SelectionActions } from './legal-1-selection-actions'
-import { Legal1Skeleton } from './legal-1-skeleton'
-import { Legal1Toolbar } from './legal-1-toolbar'
+import { resolveLegalLabels } from './labels'
+import { legalModes } from './legal-options'
+import { createLegalSelectionActions } from './legal-selection-actions'
+import { LegalSkeleton } from './legal-skeleton'
+import { LegalToolbar } from './legal-toolbar'
 import type {
-  Legal1Archived,
-  Legal1BaseProps,
-  Legal1Context,
-  Legal1GroupBy,
-  Legal1MatterExtraProps,
-  Legal1Mode,
-  Legal1Pole,
-  Legal1RecordBase,
-  Legal1Situation,
+  LegalArchived,
+  LegalBaseProps,
+  LegalContext,
+  LegalGroupBy,
+  LegalMatterExtraProps,
+  LegalMode,
+  LegalPole,
+  LegalRecordBase,
+  LegalSituation,
 } from './types'
 
-export type Legal1CollectionProps<
-  TContext extends Legal1Context,
-  TRecord extends Legal1RecordBase,
+export type LegalCollectionProps<
+  TContext extends LegalContext,
+  TRecord extends LegalRecordBase,
   TColumn extends string,
   TView extends string,
   TSort extends string,
   TStage extends string,
 > = Omit<
-  Legal1BaseProps<TContext, TRecord, TColumn, TView, TSort, TStage>,
+  LegalBaseProps<TContext, TRecord, TColumn, TView, TSort, TStage>,
   'onCreate'
 > &
-  Legal1MatterExtraProps & {
-    definition: Legal1Definition<TRecord, TColumn, TView, TSort>
+  LegalMatterExtraProps & {
+    definition: LegalDefinition<TRecord, TColumn, TView, TSort>
     onCreate?: (kind: string | null) => void
   }
 
@@ -62,20 +62,17 @@ const noOptions: never[] = []
 const noIds: string[] = []
 const titleColumn = 'title'
 
-function fieldOf<TRecord extends Legal1RecordBase, TColumn extends string>(
-  definition: Pick<
-    Legal1Definition<TRecord, TColumn, string, string>,
-    'fields'
-  >,
+function fieldOf<TRecord extends LegalRecordBase, TColumn extends string>(
+  definition: Pick<LegalDefinition<TRecord, TColumn, string, string>, 'fields'>,
   id: TColumn,
-): Legal1Field<TRecord> | undefined {
+): LegalField<TRecord> | undefined {
   if (id === titleColumn) return undefined
   return definition.fields[id as Exclude<TColumn, 'title'>]
 }
 
-export function Legal1Collection<
-  TContext extends Legal1Context,
-  TRecord extends Legal1RecordBase,
+export function LegalCollection<
+  TContext extends LegalContext,
+  TRecord extends LegalRecordBase,
   TColumn extends string,
   TView extends string,
   TSort extends string,
@@ -97,7 +94,7 @@ export function Legal1Collection<
   labels: labelsProp,
   locale = 'pt-BR',
   mode: modeProp,
-  modes = legal1Modes,
+  modes = legalModes,
   onArchivedFilterChange,
   onBulkArchive,
   onBulkOwnerChange,
@@ -159,22 +156,22 @@ export function Legal1Collection<
   view: viewProp,
   visibleColumns: visibleColumnsProp,
 }: Readonly<
-  Legal1CollectionProps<TContext, TRecord, TColumn, TView, TSort, TStage>
+  LegalCollectionProps<TContext, TRecord, TColumn, TView, TSort, TStage>
 >) {
-  const labels = useMemo(() => resolveLegal1Labels(labelsProp), [labelsProp])
+  const labels = useMemo(() => resolveLegalLabels(labelsProp), [labelsProp])
   const contextLabels = definition.labels(labels)
   const title = 'title' as TColumn
   const { stageColumn } = definition
   const stageLabel = stageColumn ? contextLabels.columns[stageColumn] : null
 
-  const offeredModes = useMemo<readonly Legal1Mode[]>(
+  const offeredModes = useMemo<readonly LegalMode[]>(
     () =>
       stageColumn
-        ? legal1Modes.filter((item) => modes.includes(item))
-        : legal1Modes.filter((item) => item === 'table'),
+        ? legalModes.filter((item) => modes.includes(item))
+        : legalModes.filter((item) => item === 'table'),
     [modes, stageColumn],
   )
-  const [modeValue, setMode] = useControllable<Legal1Mode>(
+  const [modeValue, setMode] = useControllable<LegalMode>(
     modeProp,
     offeredModes[0] ?? 'table',
     onModeChange,
@@ -187,7 +184,7 @@ export function Legal1Collection<
     definition.views.find((item) => item === 'all') ?? definition.views[0],
     onViewChange,
   )
-  const [groupBy, setGroupBy] = useControllable<Legal1GroupBy | null>(
+  const [groupBy, setGroupBy] = useControllable<LegalGroupBy | null>(
     groupByProp,
     null,
     onGroupByChange,
@@ -230,19 +227,19 @@ export function Legal1Collection<
     noIds,
     onTagFilterChange,
   )
-  const [poleFilter, setPoleFilter] = useControllable<Legal1Pole | null>(
+  const [poleFilter, setPoleFilter] = useControllable<LegalPole | null>(
     poleFilterProp,
     null,
     onPoleFilterChange,
   )
   const [situationFilter, setSituationFilter] =
-    useControllable<Legal1Situation | null>(
+    useControllable<LegalSituation | null>(
       situationFilterProp,
       null,
       onSituationFilterChange,
     )
   const [archivedFilter, setArchivedFilter] =
-    useControllable<Legal1Archived | null>(
+    useControllable<LegalArchived | null>(
       archivedFilterProp,
       null,
       onArchivedFilterChange,
@@ -276,7 +273,7 @@ export function Legal1Collection<
     return (cents: number) => formatter.format(cents / 100)
   }, [currency, locale])
 
-  const fieldContext = useMemo<Legal1FieldContext>(
+  const fieldContext = useMemo<LegalFieldContext>(
     () => ({
       formatAmount,
       labels,
@@ -354,7 +351,7 @@ export function Legal1Collection<
     [groupings, records],
   )
 
-  const activeGroupBy: Legal1GroupBy | null =
+  const activeGroupBy: LegalGroupBy | null =
     mode === 'kanban'
       ? (groupings.find(({ id }) => id === groupBy)?.id ??
         groupings[0]?.id ??
@@ -528,7 +525,7 @@ export function Legal1Collection<
     onRetry,
     pending,
     skeleton: (
-      <Legal1Skeleton
+      <LegalSkeleton
         cells={definition.columns
           .filter((id) => visibleColumns.has(id))
           .map(
@@ -546,12 +543,12 @@ export function Legal1Collection<
   return (
     <DataCollectionFrame
       className={className}
-      data-block="legal-1"
+      data-block="legal"
       data-context={contextName}
       height={mode === 'kanban' ? 'fill' : 'content'}
       title={contextLabels.title}
       toolbar={
-        <Legal1Toolbar
+        <LegalToolbar
           archivedFilter={archivedFilter}
           clientFilter={clientFilter}
           clients={clients}
@@ -705,7 +702,7 @@ export function Legal1Collection<
             selectable
               ? ({ clearSelection, selectedRows }) => (
                   <ActionBar
-                    actions={createLegal1SelectionActions<TRecord>({
+                    actions={createLegalSelectionActions<TRecord>({
                       isArchived: definition.isArchived,
                       labels,
                       onBulkArchive,

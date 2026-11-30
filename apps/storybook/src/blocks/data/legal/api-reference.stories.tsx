@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Legal1 } from '@tc96/ui/blocks/data/legal/legal-1'
+import { Legal } from '@tc96/ui/blocks/data/legal'
 import { fn } from 'storybook/test'
 import {
   clients,
@@ -8,7 +8,7 @@ import {
   owners,
   phases,
   tags,
-} from './fixtures/legal-1.ts'
+} from './fixtures/legal.ts'
 
 const meta = {
   args: {
@@ -33,11 +33,11 @@ const meta = {
     tags,
     total: matters.length,
   },
-  component: Legal1,
+  component: Legal,
   parameters: { layout: 'padded' },
   tags: ['!autodocs', '!dev'],
   title: 'Blocks/Data/Legal/API Reference',
-} satisfies Meta<typeof Legal1>
+} satisfies Meta<typeof Legal>
 
 export default meta
 

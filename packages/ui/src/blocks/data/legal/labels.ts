@@ -7,19 +7,19 @@ import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionModeLabels,
   defaultDataCollectionSavedViewLabels,
-} from '../../shared/collection/labels'
+} from '../shared/collection/labels'
 import type {
-  Legal1ContextLabelMap,
-  Legal1ContextLabels,
-  Legal1ContextLabelsOverride,
-  Legal1Labels,
-  Legal1LabelsOverride,
+  LegalContextLabelMap,
+  LegalContextLabels,
+  LegalContextLabelsOverride,
+  LegalLabels,
+  LegalLabelsOverride,
 } from './types'
 
 const plural = (count: number, one: string, many: string) =>
   `${count} ${count === 1 ? one : many}`
 
-const defaultContextLabels: Legal1ContextLabelMap = {
+const defaultContextLabels: LegalContextLabelMap = {
   clients: {
     columns: {
       cases: 'Processos ativos',
@@ -297,7 +297,7 @@ const defaultContextLabels: Legal1ContextLabelMap = {
   },
 }
 
-export const defaultLegal1Labels: Legal1Labels = {
+export const defaultLegalLabels: LegalLabels = {
   ...defaultDataCollectionLoadLabels,
   allClients: 'Todos',
   allOwners: 'Todos',
@@ -446,11 +446,11 @@ function mergeContext<
   TView extends string,
   TSort extends string,
 >(
-  base: Legal1ContextLabels<TColumn, TView, TSort>,
+  base: LegalContextLabels<TColumn, TView, TSort>,
   override:
-    | Legal1ContextLabelsOverride<Legal1ContextLabels<TColumn, TView, TSort>>
+    | LegalContextLabelsOverride<LegalContextLabels<TColumn, TView, TSort>>
     | undefined,
-): Legal1ContextLabels<TColumn, TView, TSort> {
+): LegalContextLabels<TColumn, TView, TSort> {
   return {
     ...base,
     ...override,
@@ -462,12 +462,12 @@ function mergeContext<
   }
 }
 
-export function resolveLegal1Labels(
-  labels: Legal1LabelsOverride | undefined,
-): Legal1Labels {
-  const base = defaultLegal1Labels
+export function resolveLegalLabels(
+  labels: LegalLabelsOverride | undefined,
+): LegalLabels {
+  const base = defaultLegalLabels
   const contexts = labels?.contexts
-  const merged: Legal1ContextLabelMap = {
+  const merged: LegalContextLabelMap = {
     clients: mergeContext(base.contexts.clients, contexts?.clients),
     contracts: mergeContext(base.contexts.contracts, contexts?.contracts),
     deadlines: mergeContext(base.contexts.deadlines, contexts?.deadlines),

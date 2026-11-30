@@ -6,33 +6,30 @@ import {
   DataDate,
   DataOwner,
   DataSelect,
-} from '../../shared/properties/data-properties'
-import type {
-  Legal1FieldContext,
-  Legal1StageOption,
-} from './contexts/definition'
-import type { Legal1RecordBase, Legal1Tone, Legal1ToneText } from './types'
+} from '../shared/properties/data-properties'
+import type { LegalFieldContext, LegalStageOption } from './contexts/definition'
+import type { LegalRecordBase, LegalTone, LegalToneText } from './types'
 
-const toneClass: Record<Legal1Tone, string> = {
+const toneClass: Record<LegalTone, string> = {
   danger: 'text-destructive-foreground',
   neutral: 'text-muted-foreground',
   warning: 'text-warning-foreground',
 }
 
 interface RecordFieldProps {
-  context: Legal1FieldContext
+  context: LegalFieldContext
   label: string
-  record: Legal1RecordBase
+  record: LegalRecordBase
 }
 
-export function Legal1StageField({
+export function LegalStageField({
   context,
   label,
   options = context.stages,
   record,
   value,
 }: RecordFieldProps & {
-  options?: readonly Legal1StageOption[]
+  options?: readonly LegalStageOption[]
   value: string | null
 }) {
   const { onStageChange } = context
@@ -59,7 +56,7 @@ export function Legal1StageField({
   )
 }
 
-export function Legal1OwnerField({
+export function LegalOwnerField({
   context,
   label,
   record,
@@ -84,12 +81,12 @@ export function Legal1OwnerField({
   )
 }
 
-export function Legal1NumberField({
+export function LegalNumberField({
   context,
   label,
   value,
 }: Readonly<{
-  context: Legal1FieldContext
+  context: LegalFieldContext
   label: string
   value: string | null
 }>) {
@@ -106,7 +103,7 @@ export function Legal1NumberField({
   )
 }
 
-export function Legal1TextField({
+export function LegalTextField({
   value,
 }: Readonly<{ value: number | string | null }>) {
   if (value === null || value === '') return null
@@ -117,14 +114,14 @@ export function Legal1TextField({
   )
 }
 
-export function Legal1ToneTextField({
+export function LegalToneTextField({
   value,
-}: Readonly<{ value: Legal1ToneText | null }>) {
+}: Readonly<{ value: LegalToneText | null }>) {
   if (!value) return null
   return (
     <span
       className={toneClass[value.tone]}
-      data-slot="legal-1-tone-text"
+      data-slot="legal-tone-text"
       data-tone={value.tone}
     >
       {value.label}
@@ -132,13 +129,13 @@ export function Legal1ToneTextField({
   )
 }
 
-export function Legal1DateField({
+export function LegalDateField({
   context,
   label,
   value,
   withTime = false,
 }: Readonly<{
-  context: Legal1FieldContext
+  context: LegalFieldContext
   label: string
   value: string | null
   withTime?: boolean
@@ -156,19 +153,19 @@ export function Legal1DateField({
   )
 }
 
-export function Legal1AmountField({
+export function LegalAmountField({
   context,
   value,
-}: Readonly<{ context: Legal1FieldContext; value: number | null }>) {
+}: Readonly<{ context: LegalFieldContext; value: number | null }>) {
   if (value === null) return null
   return (
-    <span className="tabular-nums" data-slot="legal-1-amount">
+    <span className="tabular-nums" data-slot="legal-amount">
       {context.formatAmount(value)}
     </span>
   )
 }
 
-export function Legal1PeopleField({
+export function LegalPeopleField({
   label,
   names,
 }: Readonly<{ label: string; names: readonly string[] }>) {
@@ -185,13 +182,13 @@ export function Legal1PeopleField({
   )
 }
 
-export function Legal1TagsField({
+export function LegalTagsField({
   context,
   record,
   tagIds,
 }: Readonly<{
-  context: Legal1FieldContext
-  record: Legal1RecordBase
+  context: LegalFieldContext
+  record: LegalRecordBase
   tagIds: readonly string[]
 }>) {
   const { labels, onTagsChange, tags, tagsLoading } = context
@@ -226,7 +223,7 @@ export function Legal1TagsField({
   )
 }
 
-export function Legal1ArchivedMark({ label }: Readonly<{ label: string }>) {
+export function LegalArchivedMark({ label }: Readonly<{ label: string }>) {
   return (
     <Badge className="shrink-0" variant="warning">
       {label}

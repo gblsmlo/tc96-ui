@@ -10,33 +10,33 @@ import {
   UsersIcon,
 } from '@phosphor-icons/react'
 import {
-  Legal1DateField,
-  Legal1NumberField,
-  Legal1OwnerField,
-  Legal1PeopleField,
-  Legal1StageField,
-  Legal1TextField,
-  Legal1ToneTextField,
-} from '../legal-1-fields'
+  LegalDateField,
+  LegalNumberField,
+  LegalOwnerField,
+  LegalPeopleField,
+  LegalStageField,
+  LegalTextField,
+  LegalToneTextField,
+} from '../legal-fields'
 import {
-  legal1DeadlineStatusAppearance,
-  legal1DeadlineStatuses,
-} from '../legal-1-options'
+  legalDeadlineStatusAppearance,
+  legalDeadlineStatuses,
+} from '../legal-options'
 import type {
-  Legal1Deadline,
-  Legal1DeadlineColumnId,
-  Legal1DeadlineSort,
-  Legal1DeadlineView,
+  LegalDeadline,
+  LegalDeadlineColumnId,
+  LegalDeadlineSort,
+  LegalDeadlineView,
 } from '../types'
 import {
-  type Legal1Definition,
-  legal1Field,
-  legal1FixedStages,
+  type LegalDefinition,
+  legalField,
+  legalFixedStages,
 } from './definition'
 
-const field = legal1Field<Legal1Deadline>
+const field = legalField<LegalDeadline>
 
-export const legal1DeadlineColumns: readonly Legal1DeadlineColumnId[] = [
+export const legalDeadlineColumns: readonly LegalDeadlineColumnId[] = [
   'title',
   'lawsuit',
   'number',
@@ -49,7 +49,7 @@ export const legal1DeadlineColumns: readonly Legal1DeadlineColumnId[] = [
   'kind',
 ]
 
-export const legal1DeadlineViews: readonly Legal1DeadlineView[] = [
+export const legalDeadlineViews: readonly LegalDeadlineView[] = [
   'mine',
   'overdue',
   'today',
@@ -60,13 +60,13 @@ export const legal1DeadlineViews: readonly Legal1DeadlineView[] = [
   'awaiting-closure',
 ]
 
-export const legal1DeadlineDefinition: Legal1Definition<
-  Legal1Deadline,
-  Legal1DeadlineColumnId,
-  Legal1DeadlineView,
-  Legal1DeadlineSort
+export const legalDeadlineDefinition: LegalDefinition<
+  LegalDeadline,
+  LegalDeadlineColumnId,
+  LegalDeadlineView,
+  LegalDeadlineSort
 > = {
-  columns: legal1DeadlineColumns,
+  columns: legalDeadlineColumns,
   context: 'deadlines',
   defaultVisibleColumns: [
     'title',
@@ -82,7 +82,7 @@ export const legal1DeadlineDefinition: Legal1Definition<
       200,
       (item) => item.clients,
       (item, _, label) => (
-        <Legal1PeopleField label={label} names={item.clients} />
+        <LegalPeopleField label={label} names={item.clients} />
       ),
       { skeleton: 'avatar' },
     ),
@@ -90,14 +90,14 @@ export const legal1DeadlineDefinition: Legal1Definition<
       HourglassIcon,
       130,
       (item) => item.daysLeft?.label ?? null,
-      (item) => <Legal1ToneTextField value={item.daysLeft} />,
+      (item) => <LegalToneTextField value={item.daysLeft} />,
     ),
     fatalDate: field(
       CalendarXIcon,
       150,
       (item) => item.fatalDate,
       (item, context, label) => (
-        <Legal1DateField
+        <LegalDateField
           context={context}
           label={label}
           value={item.fatalDate}
@@ -109,7 +109,7 @@ export const legal1DeadlineDefinition: Legal1Definition<
       150,
       (item) => item.internalDate,
       (item, context, label) => (
-        <Legal1DateField
+        <LegalDateField
           context={context}
           label={label}
           value={item.internalDate}
@@ -120,24 +120,20 @@ export const legal1DeadlineDefinition: Legal1Definition<
       ListBulletsIcon,
       160,
       (item) => item.kind,
-      (item) => <Legal1TextField value={item.kind} />,
+      (item) => <LegalTextField value={item.kind} />,
     ),
     lawsuit: field(
       GavelIcon,
       260,
       (item) => item.lawsuitTitle,
-      (item) => <Legal1TextField value={item.lawsuitTitle} />,
+      (item) => <LegalTextField value={item.lawsuitTitle} />,
     ),
     number: field(
       HashIcon,
       260,
       (item) => item.number,
       (item, context, label) => (
-        <Legal1NumberField
-          context={context}
-          label={label}
-          value={item.number}
-        />
+        <LegalNumberField context={context} label={label} value={item.number} />
       ),
       { interactive: true },
     ),
@@ -146,7 +142,7 @@ export const legal1DeadlineDefinition: Legal1Definition<
       190,
       (item) => item.ownerId,
       (item, context, label) => (
-        <Legal1OwnerField
+        <LegalOwnerField
           context={context}
           label={label}
           record={item}
@@ -160,7 +156,7 @@ export const legal1DeadlineDefinition: Legal1Definition<
       170,
       (item) => item.status,
       (item, context, label) => (
-        <Legal1StageField
+        <LegalStageField
           context={context}
           label={label}
           record={item}
@@ -187,10 +183,10 @@ export const legal1DeadlineDefinition: Legal1Definition<
   sorts: ['fatalDate', 'internalDate'],
   stageColumn: 'status',
   stages: ({ labels }) =>
-    legal1FixedStages(
-      legal1DeadlineStatuses,
+    legalFixedStages(
+      legalDeadlineStatuses,
       labels.deadlineStatuses,
-      legal1DeadlineStatusAppearance,
+      legalDeadlineStatusAppearance,
     ),
-  views: legal1DeadlineViews,
+  views: legalDeadlineViews,
 }

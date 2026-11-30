@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import type { Legal1Context } from '@tc96/ui/blocks/data/legal/legal-1'
-import { legal1ControlArgs } from './legal-1-controls.ts'
-import { ComposedLegal1 } from './legal-1-layouts.tsx'
+import type { LegalContext } from '@tc96/ui/blocks/data/legal'
+import { legalControlArgs } from './legal-controls.ts'
+import { ComposedLegal } from './legal-layouts.tsx'
 
 const meta = {
   parameters: { layout: 'fullscreen' },
@@ -13,10 +13,10 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-const layout = (context: Legal1Context): Story => ({
+const layout = (context: LegalContext): Story => ({
   render: () => (
     <div className="h-svh p-6">
-      <ComposedLegal1 {...legal1ControlArgs} context={context} />
+      <ComposedLegal {...legalControlArgs} context={context} />
     </div>
   ),
 })

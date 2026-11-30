@@ -11,38 +11,38 @@ import {
   WarningCircleIcon,
 } from '@phosphor-icons/react'
 import {
-  Legal1DateField,
-  Legal1NumberField,
-  Legal1OwnerField,
-  Legal1PeopleField,
-  Legal1StageField,
-  Legal1TextField,
-} from '../legal-1-fields'
+  LegalDateField,
+  LegalNumberField,
+  LegalOwnerField,
+  LegalPeopleField,
+  LegalStageField,
+  LegalTextField,
+} from '../legal-fields'
 import {
-  legal1MonitoringStateAppearance,
-  legal1MonitoringStates,
-} from '../legal-1-options'
+  legalMonitoringStateAppearance,
+  legalMonitoringStates,
+} from '../legal-options'
 import type {
-  Legal1Monitoring,
-  Legal1MonitoringColumnId,
-  Legal1MonitoringSort,
-  Legal1MonitoringView,
+  LegalMonitoring,
+  LegalMonitoringColumnId,
+  LegalMonitoringSort,
+  LegalMonitoringView,
 } from '../types'
 import {
-  type Legal1Definition,
-  type Legal1StageOption,
-  legal1Field,
-  legal1FixedStages,
+  type LegalDefinition,
+  type LegalStageOption,
+  legalField,
+  legalFixedStages,
 } from './definition'
 
-const field = legal1Field<Legal1Monitoring>
+const field = legalField<LegalMonitoring>
 
 const stagesForMonitoring = (
-  item: Legal1Monitoring,
-  stages: readonly Legal1StageOption[],
+  item: LegalMonitoring,
+  stages: readonly LegalStageOption[],
 ) => stages.filter((stage) => stage.id !== 'failed' || item.state === 'failed')
 
-export const legal1MonitoringColumns: readonly Legal1MonitoringColumnId[] = [
+export const legalMonitoringColumns: readonly LegalMonitoringColumnId[] = [
   'title',
   'number',
   'state',
@@ -56,19 +56,19 @@ export const legal1MonitoringColumns: readonly Legal1MonitoringColumnId[] = [
   'unread',
 ]
 
-export const legal1MonitoringViews: readonly Legal1MonitoringView[] = [
+export const legalMonitoringViews: readonly LegalMonitoringView[] = [
   'all',
   'failed',
   'unread',
 ]
 
-export const legal1MonitoringDefinition: Legal1Definition<
-  Legal1Monitoring,
-  Legal1MonitoringColumnId,
-  Legal1MonitoringView,
-  Legal1MonitoringSort
+export const legalMonitoringDefinition: LegalDefinition<
+  LegalMonitoring,
+  LegalMonitoringColumnId,
+  LegalMonitoringView,
+  LegalMonitoringSort
 > = {
-  columns: legal1MonitoringColumns,
+  columns: legalMonitoringColumns,
   context: 'monitoring',
   defaultVisibleColumns: [
     'title',
@@ -84,7 +84,7 @@ export const legal1MonitoringDefinition: Legal1Definition<
       200,
       (item) => item.clients,
       (item, _, label) => (
-        <Legal1PeopleField label={label} names={item.clients} />
+        <LegalPeopleField label={label} names={item.clients} />
       ),
       { skeleton: 'avatar' },
     ),
@@ -92,14 +92,14 @@ export const legal1MonitoringDefinition: Legal1Definition<
       BuildingsIcon,
       140,
       (item) => item.court,
-      (item) => <Legal1TextField value={item.court} />,
+      (item) => <LegalTextField value={item.court} />,
     ),
     lastChecked: field(
       ClockCounterClockwiseIcon,
       190,
       (item) => item.lastCheckedAt,
       (item, context, label) => (
-        <Legal1DateField
+        <LegalDateField
           context={context}
           label={label}
           value={item.lastCheckedAt}
@@ -111,24 +111,20 @@ export const legal1MonitoringDefinition: Legal1Definition<
       WarningCircleIcon,
       300,
       (item) => item.lastError,
-      (item) => <Legal1TextField value={item.lastError} />,
+      (item) => <LegalTextField value={item.lastError} />,
     ),
     lastMovement: field(
       ListBulletsIcon,
       260,
       (item) => item.lastMovement,
-      (item) => <Legal1TextField value={item.lastMovement} />,
+      (item) => <LegalTextField value={item.lastMovement} />,
     ),
     number: field(
       HashIcon,
       260,
       (item) => item.number,
       (item, context, label) => (
-        <Legal1NumberField
-          context={context}
-          label={label}
-          value={item.number}
-        />
+        <LegalNumberField context={context} label={label} value={item.number} />
       ),
       { interactive: true },
     ),
@@ -137,7 +133,7 @@ export const legal1MonitoringDefinition: Legal1Definition<
       190,
       (item) => item.ownerId,
       (item, context, label) => (
-        <Legal1OwnerField
+        <LegalOwnerField
           context={context}
           label={label}
           record={item}
@@ -151,7 +147,7 @@ export const legal1MonitoringDefinition: Legal1Definition<
       190,
       (item) => item.retryAt,
       (item, context, label) => (
-        <Legal1DateField
+        <LegalDateField
           context={context}
           label={label}
           value={item.retryAt}
@@ -164,7 +160,7 @@ export const legal1MonitoringDefinition: Legal1Definition<
       170,
       (item) => item.state,
       (item, context, label) => (
-        <Legal1StageField
+        <LegalStageField
           context={context}
           label={label}
           options={stagesForMonitoring(item, context.stages)}
@@ -178,7 +174,7 @@ export const legal1MonitoringDefinition: Legal1Definition<
       BellIcon,
       120,
       (item) => item.unreadMovements,
-      (item) => <Legal1TextField value={item.unreadMovements || null} />,
+      (item) => <LegalTextField value={item.unreadMovements || null} />,
     ),
   },
   getOwnerId: (item) => item.ownerId,
@@ -199,11 +195,11 @@ export const legal1MonitoringDefinition: Legal1Definition<
   sorts: ['lastChecked', 'title'],
   stageColumn: 'state',
   stages: ({ labels }) =>
-    legal1FixedStages(
-      legal1MonitoringStates,
+    legalFixedStages(
+      legalMonitoringStates,
       labels.monitoringStates,
-      legal1MonitoringStateAppearance,
+      legalMonitoringStateAppearance,
     ),
   stagesForRecord: stagesForMonitoring,
-  views: legal1MonitoringViews,
+  views: legalMonitoringViews,
 }

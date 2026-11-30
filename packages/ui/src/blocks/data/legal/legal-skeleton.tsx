@@ -1,7 +1,7 @@
 import {
   DataCollectionRowsSkeleton,
   type DataCollectionSkeletonColumns,
-} from '../../shared/collection/data-collection-load-state'
+} from '../shared/collection/data-collection-load-state'
 
 const grids = [
   'grid-cols-[3fr]',
@@ -12,7 +12,7 @@ const grids = [
   'grid-cols-[3fr_2fr_2fr_1.5fr_1.5fr_1.5fr]',
 ] as const
 
-export function Legal1Skeleton({
+export function LegalSkeleton({
   cells,
   label,
 }: Readonly<{ cells: DataCollectionSkeletonColumns; label: string }>) {

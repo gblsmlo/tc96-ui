@@ -1,23 +1,23 @@
 import type {
-  Legal1Client,
-  Legal1Contract,
-  Legal1Deadline,
-  Legal1DeadlineView,
-  Legal1Fee,
-  Legal1Matter,
-  Legal1MatterView,
-  Legal1Monitoring,
-  Legal1MonitoringView,
-  Legal1Option,
-  Legal1Phase,
-  Legal1Publication,
-} from '@tc96/ui/blocks/data/legal/legal-1'
+  LegalClient,
+  LegalContract,
+  LegalDeadline,
+  LegalDeadlineView,
+  LegalFee,
+  LegalMatter,
+  LegalMatterView,
+  LegalMonitoring,
+  LegalMonitoringView,
+  LegalOption,
+  LegalPhase,
+  LegalPublication,
+} from '@tc96/ui/blocks/data/legal'
 
 import type { LegalSavedViewRecord } from './saved-views.ts'
 
 export { legalOwners as owners } from './owners.ts'
 
-export const phases: Legal1Phase[] = [
+export const phases: LegalPhase[] = [
   { group: 'Casos', id: 'consulta', kind: 'matter', label: 'Consulta' },
   { group: 'Casos', id: 'negociacao', kind: 'matter', label: 'Negociação' },
   {
@@ -31,14 +31,14 @@ export const phases: Legal1Phase[] = [
   { group: 'Processos', id: 'recurso', kind: 'lawsuit', label: 'Recurso' },
 ]
 
-export const tags: Legal1Option[] = [
+export const tags: LegalOption[] = [
   { id: 'urgente', label: 'Urgente' },
   { id: 'estrategico', label: 'Estratégico' },
   { id: 'trabalhista', label: 'Trabalhista' },
   { id: 'tributario', label: 'Tributário' },
 ]
 
-export const clients: Legal1Option[] = [
+export const clients: LegalOption[] = [
   { id: 'person:11', label: 'Helena Prado' },
   { id: 'company:21', label: 'Moinho Santa Clara Ltda.' },
   { id: 'company:22', label: 'TransVale Logística S.A.' },
@@ -46,7 +46,7 @@ export const clients: Legal1Option[] = [
   { id: 'person:12', label: 'Otávio Meireles' },
 ]
 
-export const matters: Legal1Matter[] = [
+export const matters: LegalMatter[] = [
   {
     archived: false,
     area: 'civil',
@@ -241,13 +241,13 @@ export const matters: Legal1Matter[] = [
   },
 ]
 
-export const matterCounts: Record<Legal1MatterView, number> = {
+export const matterCounts: Record<LegalMatterView, number> = {
   all: matters.length,
   lawsuit: matters.filter((item) => item.kind === 'lawsuit').length,
   matter: matters.filter((item) => item.kind === 'matter').length,
 }
 
-export const deadlines: Legal1Deadline[] = [
+export const deadlines: LegalDeadline[] = [
   {
     clients: ['Moinho Santa Clara Ltda.'],
     daysLeft: { label: 'Faltam 2 dias úteis', tone: 'danger' },
@@ -328,14 +328,14 @@ export const deadlines: Legal1Deadline[] = [
   },
 ]
 
-export const deadlineCounts: Partial<Record<Legal1DeadlineView, number>> = {
+export const deadlineCounts: Partial<Record<LegalDeadlineView, number>> = {
   all: deadlines.length,
   overdue: 1,
   proposed: 1,
   unassigned: 1,
 }
 
-export const publications: Legal1Publication[] = [
+export const publications: LegalPublication[] = [
   {
     availableOn: '2026-11-27',
     excerpt:
@@ -384,7 +384,7 @@ export const publications: Legal1Publication[] = [
   },
 ]
 
-export const contracts: Legal1Contract[] = [
+export const contracts: LegalContract[] = [
   {
     amountCents: 4_800_000,
     clients: ['Moinho Santa Clara Ltda.'],
@@ -435,7 +435,7 @@ export const contracts: Legal1Contract[] = [
   },
 ]
 
-export const fees: Legal1Fee[] = [
+export const fees: LegalFee[] = [
   {
     amountCents: 1_500_000,
     billingModel: 'subscription',
@@ -474,7 +474,7 @@ export const fees: Legal1Fee[] = [
   },
 ]
 
-export const firmClients: Legal1Client[] = [
+export const firmClients: LegalClient[] = [
   {
     activeCases: 3,
     clientSince: '2021-03-10',
@@ -521,7 +521,7 @@ export const firmClients: Legal1Client[] = [
   },
 ]
 
-export const monitorings: Legal1Monitoring[] = [
+export const monitorings: LegalMonitoring[] = [
   {
     clients: ['Moinho Santa Clara Ltda.'],
     court: 'TJSP',
@@ -637,19 +637,19 @@ export const monitorings: Legal1Monitoring[] = [
   },
 ]
 
-export const monitoringCounts: Record<Legal1MonitoringView, number> = {
+export const monitoringCounts: Record<LegalMonitoringView, number> = {
   all: monitorings.length,
   failed: monitorings.filter((item) => item.state === 'failed').length,
   unread: monitorings.filter((item) => item.unreadMovements > 0).length,
 }
 
-export interface Legal1MatterSavedViewConfig {
+export interface LegalMatterSavedViewConfig {
   ownerFilter: string | null
   stageFilter: string[]
-  view: Legal1MatterView
+  view: LegalMatterView
 }
 
-export const matterSavedViews: LegalSavedViewRecord<Legal1MatterSavedViewConfig>[] =
+export const matterSavedViews: LegalSavedViewRecord<LegalMatterSavedViewConfig>[] =
   [
     {
       config: { ownerFilter: 'beatriz', stageFilter: [], view: 'lawsuit' },

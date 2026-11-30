@@ -118,6 +118,36 @@ test("lets a block depend on its own folder and its group's shared", async () =>
   expect(result.status).toBe(0)
 })
 
+test('treats a group folder with its own index as one block', async () => {
+  const result = await workspace({
+    'packages/ui/src/blocks/data/legal/index.ts':
+      "export { page } from './legal'\n",
+    'packages/ui/src/blocks/data/legal/legal.tsx':
+      "import { rows } from './contexts/rows'\nimport { frame } from '../shared/grid/grid-frame'\nexport const page = [rows, frame]\n",
+    'packages/ui/src/blocks/data/legal/contexts/rows.ts':
+      "import { labels } from '../labels'\nexport const rows = labels\n",
+    'packages/ui/src/blocks/data/legal/labels.ts': 'export const labels = {}\n',
+    'packages/ui/src/blocks/data/shared/grid/grid-frame.ts':
+      'export const frame = {}\n',
+  })
+  expect(result.status).toBe(0)
+})
+
+test('rejects a single-block group depending on another block', async () => {
+  const result = await workspace({
+    'packages/ui/src/blocks/data/legal/index.ts':
+      "export { page } from './legal'\n",
+    'packages/ui/src/blocks/data/legal/legal.tsx':
+      "import { other } from '../support/support-1/support-1'\nexport const page = other\n",
+    'packages/ui/src/blocks/data/support/support-1/support-1.tsx':
+      'export const other = {}\n',
+  })
+  expect(result.status).not.toBe(0)
+  expect(result.stderr).toContain(
+    'a block cannot depend on packages/ui/src/blocks/data/support/support-1/support-1.tsx',
+  )
+})
+
 test("lets a grouped block depend on its category's shared", async () => {
   const result = await workspace({
     'packages/ui/src/blocks/data/support/support-1/support-1.tsx':

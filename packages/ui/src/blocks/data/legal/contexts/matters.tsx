@@ -12,36 +12,36 @@ import {
   UsersIcon,
 } from '@phosphor-icons/react'
 import {
-  Legal1ArchivedMark,
-  Legal1NumberField,
-  Legal1OwnerField,
-  Legal1PeopleField,
-  Legal1StageField,
-  Legal1TagsField,
-  Legal1TextField,
-  Legal1ToneTextField,
-} from '../legal-1-fields'
-import { legal1MatterKinds } from '../legal-1-options'
+  LegalArchivedMark,
+  LegalNumberField,
+  LegalOwnerField,
+  LegalPeopleField,
+  LegalStageField,
+  LegalTagsField,
+  LegalTextField,
+  LegalToneTextField,
+} from '../legal-fields'
+import { legalMatterKinds } from '../legal-options'
 import type {
-  Legal1Matter,
-  Legal1MatterColumnId,
-  Legal1MatterSort,
-  Legal1MatterView,
+  LegalMatter,
+  LegalMatterColumnId,
+  LegalMatterSort,
+  LegalMatterView,
 } from '../types'
 import {
-  type Legal1Definition,
-  type Legal1StageOption,
-  legal1Field,
+  type LegalDefinition,
+  type LegalStageOption,
+  legalField,
 } from './definition'
 
-const field = legal1Field<Legal1Matter>
+const field = legalField<LegalMatter>
 
 const stagesForMatter = (
-  item: Legal1Matter,
-  stages: readonly Legal1StageOption[],
+  item: LegalMatter,
+  stages: readonly LegalStageOption[],
 ) => stages.filter((phase) => !phase.kind || phase.kind === item.kind)
 
-export const legal1MatterColumns: readonly Legal1MatterColumnId[] = [
+export const legalMatterColumns: readonly LegalMatterColumnId[] = [
   'title',
   'kind',
   'number',
@@ -56,26 +56,26 @@ export const legal1MatterColumns: readonly Legal1MatterColumnId[] = [
   'tags',
 ]
 
-export const legal1MatterViews: readonly Legal1MatterView[] = [
+export const legalMatterViews: readonly LegalMatterView[] = [
   'all',
   'matter',
   'lawsuit',
 ]
 
-export const legal1MatterDefinition: Legal1Definition<
-  Legal1Matter,
-  Legal1MatterColumnId,
-  Legal1MatterView,
-  Legal1MatterSort
+export const legalMatterDefinition: LegalDefinition<
+  LegalMatter,
+  LegalMatterColumnId,
+  LegalMatterView,
+  LegalMatterSort
 > = {
-  columns: legal1MatterColumns,
+  columns: legalMatterColumns,
   context: 'matters',
   create: (labels, view) =>
     view === 'all'
       ? {
           accessibleName: labels.createMatterName,
           label: labels.contexts.matters.create,
-          options: legal1MatterKinds.map((id) => ({
+          options: legalMatterKinds.map((id) => ({
             description: labels.matterKindHints[id],
             id,
             label: labels.matterKinds[id],
@@ -96,7 +96,7 @@ export const legal1MatterDefinition: Legal1Definition<
       150,
       (item) => item.area,
       (item, { labels }) => (
-        <Legal1TextField value={item.area ? labels.areas[item.area] : null} />
+        <LegalTextField value={item.area ? labels.areas[item.area] : null} />
       ),
     ),
     clients: field(
@@ -104,7 +104,7 @@ export const legal1MatterDefinition: Legal1Definition<
       220,
       (item) => item.clients,
       (item, _, label) => (
-        <Legal1PeopleField label={label} names={item.clients} />
+        <LegalPeopleField label={label} names={item.clients} />
       ),
       { skeleton: 'avatar' },
     ),
@@ -112,26 +112,26 @@ export const legal1MatterDefinition: Legal1Definition<
       BuildingsIcon,
       200,
       (item) => item.court,
-      (item) => <Legal1TextField value={item.court} />,
+      (item) => <LegalTextField value={item.court} />,
     ),
     deadline: field(
       CalendarDotsIcon,
       170,
       (item) => item.nextDeadline?.label ?? null,
-      (item) => <Legal1ToneTextField value={item.nextDeadline} />,
+      (item) => <LegalToneTextField value={item.nextDeadline} />,
     ),
     instance: field(
       BriefcaseIcon,
       140,
       (item) => item.instance,
-      (item) => <Legal1TextField value={item.instance} />,
+      (item) => <LegalTextField value={item.instance} />,
     ),
     kind: field(
       BookmarkSimpleIcon,
       130,
       (item) => item.kind,
       (item, { labels }) => (
-        <Legal1TextField value={labels.matterKinds[item.kind]} />
+        <LegalTextField value={labels.matterKinds[item.kind]} />
       ),
     ),
     number: field(
@@ -139,11 +139,7 @@ export const legal1MatterDefinition: Legal1Definition<
       260,
       (item) => item.number,
       (item, context, label) => (
-        <Legal1NumberField
-          context={context}
-          label={label}
-          value={item.number}
-        />
+        <LegalNumberField context={context} label={label} value={item.number} />
       ),
       { interactive: true },
     ),
@@ -152,7 +148,7 @@ export const legal1MatterDefinition: Legal1Definition<
       190,
       (item) => item.ownerId,
       (item, context, label) => (
-        <Legal1OwnerField
+        <LegalOwnerField
           context={context}
           label={label}
           record={item}
@@ -166,7 +162,7 @@ export const legal1MatterDefinition: Legal1Definition<
       180,
       (item) => item.phaseId,
       (item, context, label) => (
-        <Legal1StageField
+        <LegalStageField
           context={context}
           label={label}
           options={stagesForMatter(item, context.stages)}
@@ -181,7 +177,7 @@ export const legal1MatterDefinition: Legal1Definition<
       150,
       (item) => item.pole,
       (item, { labels }) => (
-        <Legal1TextField value={item.pole ? labels.poles[item.pole] : null} />
+        <LegalTextField value={item.pole ? labels.poles[item.pole] : null} />
       ),
     ),
     tags: field(
@@ -189,7 +185,7 @@ export const legal1MatterDefinition: Legal1Definition<
       140,
       (item) => item.tagIds,
       (item, context) => (
-        <Legal1TagsField context={context} record={item} tagIds={item.tagIds} />
+        <LegalTagsField context={context} record={item} tagIds={item.tagIds} />
       ),
       { interactive: true },
     ),
@@ -200,13 +196,13 @@ export const legal1MatterDefinition: Legal1Definition<
     column: 'kind',
     getKind: (item) => item.kind,
     options: (labels) =>
-      legal1MatterKinds.map((id) => ({ id, label: labels.matterKinds[id] })),
+      legalMatterKinds.map((id) => ({ id, label: labels.matterKinds[id] })),
   },
   labels: (labels) => labels.contexts.matters,
   isArchived: (item) => item.archived,
   mark: (item, context) =>
     item.archived ? (
-      <Legal1ArchivedMark label={context.labels.archived} />
+      <LegalArchivedMark label={context.labels.archived} />
     ) : null,
   settingsColumns: [
     'kind',
@@ -230,5 +226,5 @@ export const legal1MatterDefinition: Legal1Definition<
     view === 'all'
       ? [...stages]
       : stages.filter((phase) => !phase.kind || phase.kind === view),
-  views: legal1MatterViews,
+  views: legalMatterViews,
 }

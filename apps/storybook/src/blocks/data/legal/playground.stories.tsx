@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  type Legal1Controls,
-  legal1ControlArgs,
-  legal1ControlArgTypes,
-} from './legal-1-controls.ts'
-import { ComposedLegal1 } from './legal-1-layouts.tsx'
+  type LegalControls,
+  legalControlArgs,
+  legalControlArgTypes,
+} from './legal-controls.ts'
+import { ComposedLegal } from './legal-layouts.tsx'
 
 const meta = {
-  args: legal1ControlArgs,
-  argTypes: legal1ControlArgTypes,
+  args: legalControlArgs,
+  argTypes: legalControlArgTypes,
   decorators: [
     (Story) => (
       <div className="h-[calc(100dvh-2rem)]">
@@ -17,13 +17,13 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  render: (args) => <ComposedLegal1 {...args} />,
+  render: (args) => <ComposedLegal {...args} />,
   tags: ['!autodocs'],
   title: 'Blocks/Data/Legal/Playground',
-} satisfies Meta<Legal1Controls>
+} satisfies Meta<LegalControls>
 
 export default meta
 
-type Story = StoryObj<Legal1Controls>
+type Story = StoryObj<LegalControls>
 
 export const Playground: Story = {}

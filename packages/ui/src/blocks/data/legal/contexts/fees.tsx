@@ -6,31 +6,28 @@ import {
   UsersIcon,
 } from '@phosphor-icons/react'
 import {
-  Legal1AmountField,
-  Legal1OwnerField,
-  Legal1PeopleField,
-  Legal1StageField,
-  Legal1TextField,
-} from '../legal-1-fields'
-import {
-  legal1FeeStatusAppearance,
-  legal1FeeStatuses,
-} from '../legal-1-options'
+  LegalAmountField,
+  LegalOwnerField,
+  LegalPeopleField,
+  LegalStageField,
+  LegalTextField,
+} from '../legal-fields'
+import { legalFeeStatusAppearance, legalFeeStatuses } from '../legal-options'
 import type {
-  Legal1Fee,
-  Legal1FeeColumnId,
-  Legal1FeeSort,
-  Legal1FeeView,
+  LegalFee,
+  LegalFeeColumnId,
+  LegalFeeSort,
+  LegalFeeView,
 } from '../types'
 import {
-  type Legal1Definition,
-  legal1Field,
-  legal1FixedStages,
+  type LegalDefinition,
+  legalField,
+  legalFixedStages,
 } from './definition'
 
-const field = legal1Field<Legal1Fee>
+const field = legalField<LegalFee>
 
-export const legal1FeeColumns: readonly Legal1FeeColumnId[] = [
+export const legalFeeColumns: readonly LegalFeeColumnId[] = [
   'title',
   'status',
   'clients',
@@ -39,13 +36,13 @@ export const legal1FeeColumns: readonly Legal1FeeColumnId[] = [
   'amount',
 ]
 
-export const legal1FeeDefinition: Legal1Definition<
-  Legal1Fee,
-  Legal1FeeColumnId,
-  Legal1FeeView,
-  Legal1FeeSort
+export const legalFeeDefinition: LegalDefinition<
+  LegalFee,
+  LegalFeeColumnId,
+  LegalFeeView,
+  LegalFeeSort
 > = {
-  columns: legal1FeeColumns,
+  columns: legalFeeColumns,
   context: 'fees',
   defaultVisibleColumns: ['title', 'status', 'clients', 'owner'],
   fields: {
@@ -54,7 +51,7 @@ export const legal1FeeDefinition: Legal1Definition<
       140,
       (item) => item.amountCents,
       (item, context) => (
-        <Legal1AmountField context={context} value={item.amountCents} />
+        <LegalAmountField context={context} value={item.amountCents} />
       ),
     ),
     billingModel: field(
@@ -62,7 +59,7 @@ export const legal1FeeDefinition: Legal1Definition<
       160,
       (item) => item.billingModel,
       (item, { labels }) => (
-        <Legal1TextField
+        <LegalTextField
           value={
             item.billingModel ? labels.billingModels[item.billingModel] : null
           }
@@ -74,7 +71,7 @@ export const legal1FeeDefinition: Legal1Definition<
       200,
       (item) => item.clients,
       (item, _, label) => (
-        <Legal1PeopleField label={label} names={item.clients} />
+        <LegalPeopleField label={label} names={item.clients} />
       ),
       { skeleton: 'avatar' },
     ),
@@ -83,7 +80,7 @@ export const legal1FeeDefinition: Legal1Definition<
       190,
       (item) => item.ownerId,
       (item, context, label) => (
-        <Legal1OwnerField
+        <LegalOwnerField
           context={context}
           label={label}
           record={item}
@@ -97,7 +94,7 @@ export const legal1FeeDefinition: Legal1Definition<
       150,
       (item) => item.status,
       (item, context, label) => (
-        <Legal1StageField
+        <LegalStageField
           context={context}
           label={label}
           record={item}
@@ -114,10 +111,10 @@ export const legal1FeeDefinition: Legal1Definition<
   sorts: ['updated', 'title', 'amount'],
   stageColumn: 'status',
   stages: ({ labels }) =>
-    legal1FixedStages(
-      legal1FeeStatuses,
+    legalFixedStages(
+      legalFeeStatuses,
       labels.feeStatuses,
-      legal1FeeStatusAppearance,
+      legalFeeStatusAppearance,
     ),
   views: ['all'],
 }

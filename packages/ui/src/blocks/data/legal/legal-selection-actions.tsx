@@ -9,18 +9,16 @@ import type {
   ActionBarGroup,
   ActionBarItem,
 } from '@tc96/ui/patterns/action-bar/components/action-bar'
-import type { Legal1StageOption } from './contexts/definition'
+import type { LegalStageOption } from './contexts/definition'
 import type {
-  Legal1Labels,
-  Legal1Option,
-  Legal1Person,
-  Legal1RecordBase,
+  LegalLabels,
+  LegalOption,
+  LegalPerson,
+  LegalRecordBase,
 } from './types'
 
-export interface Legal1SelectionActionsOptions<
-  TRecord extends Legal1RecordBase,
-> {
-  labels: Legal1Labels
+export interface LegalSelectionActionsOptions<TRecord extends LegalRecordBase> {
+  labels: LegalLabels
   isArchived?: (record: TRecord) => boolean
   onBulkArchive?: (recordIds: string[]) => void
   onBulkOwnerChange?: (recordIds: string[], ownerId: string) => void
@@ -29,14 +27,14 @@ export interface Legal1SelectionActionsOptions<
   onBulkUnarchive?: (recordIds: string[]) => void
   onDone: () => void
   ownerLabel: string
-  owners: readonly Legal1Person[]
+  owners: readonly LegalPerson[]
   selectedRows: readonly TRecord[]
   stageLabel: string | null
-  stages: readonly Legal1StageOption[]
-  tags: readonly Legal1Option[]
+  stages: readonly LegalStageOption[]
+  tags: readonly LegalOption[]
 }
 
-export function createLegal1SelectionActions<TRecord extends Legal1RecordBase>({
+export function createLegalSelectionActions<TRecord extends LegalRecordBase>({
   isArchived,
   labels,
   onBulkArchive,
@@ -51,7 +49,7 @@ export function createLegal1SelectionActions<TRecord extends Legal1RecordBase>({
   stageLabel,
   stages,
   tags,
-}: Legal1SelectionActionsOptions<TRecord>): ActionBarGroup<TRecord>[] {
+}: LegalSelectionActionsOptions<TRecord>): ActionBarGroup<TRecord>[] {
   const ids = selectedRows.map((item) => item.id)
   const archivedIds = selectedRows
     .filter((item) => isArchived?.(item) && !item.readOnly)

@@ -1,43 +1,43 @@
 import {
-  Legal1,
-  type Legal1Client,
-  type Legal1ClientColumnId,
-  type Legal1ClientSort,
-  type Legal1ClientStatus,
-  type Legal1ClientView,
-  type Legal1Contract,
-  type Legal1ContractColumnId,
-  type Legal1ContractSort,
-  type Legal1ContractStatus,
-  type Legal1ContractView,
-  type Legal1Deadline,
-  type Legal1DeadlineColumnId,
-  type Legal1DeadlineSort,
-  type Legal1DeadlineStatus,
-  type Legal1DeadlineView,
-  type Legal1Fee,
-  type Legal1FeeColumnId,
-  type Legal1FeeSort,
-  type Legal1FeeStatus,
-  type Legal1FeeView,
-  type Legal1GroupBy,
-  type Legal1Matter,
-  type Legal1MatterColumnId,
-  type Legal1MatterSort,
-  type Legal1MatterView,
-  type Legal1Mode,
-  type Legal1Monitoring,
-  type Legal1MonitoringColumnId,
-  type Legal1MonitoringSort,
-  type Legal1MonitoringState,
-  type Legal1MonitoringView,
-  type Legal1Preference,
-  type Legal1Publication,
-  type Legal1PublicationColumnId,
-  type Legal1PublicationSort,
-  type Legal1PublicationView,
-  legal1DefaultVisibleColumns,
-} from '@tc96/ui/blocks/data/legal/legal-1'
+  Legal,
+  type LegalClient,
+  type LegalClientColumnId,
+  type LegalClientSort,
+  type LegalClientStatus,
+  type LegalClientView,
+  type LegalContract,
+  type LegalContractColumnId,
+  type LegalContractSort,
+  type LegalContractStatus,
+  type LegalContractView,
+  type LegalDeadline,
+  type LegalDeadlineColumnId,
+  type LegalDeadlineSort,
+  type LegalDeadlineStatus,
+  type LegalDeadlineView,
+  type LegalFee,
+  type LegalFeeColumnId,
+  type LegalFeeSort,
+  type LegalFeeStatus,
+  type LegalFeeView,
+  type LegalGroupBy,
+  type LegalMatter,
+  type LegalMatterColumnId,
+  type LegalMatterSort,
+  type LegalMatterView,
+  type LegalMode,
+  type LegalMonitoring,
+  type LegalMonitoringColumnId,
+  type LegalMonitoringSort,
+  type LegalMonitoringState,
+  type LegalMonitoringView,
+  type LegalPreference,
+  type LegalPublication,
+  type LegalPublicationColumnId,
+  type LegalPublicationSort,
+  type LegalPublicationView,
+  legalDefaultVisibleColumns,
+} from '@tc96/ui/blocks/data/legal'
 import { useEffect, useState } from 'react'
 import {
   clients,
@@ -55,31 +55,31 @@ import {
   phases,
   publications,
   tags,
-} from './fixtures/legal-1.ts'
-import type { Legal1Controls } from './legal-1-controls.ts'
+} from './fixtures/legal.ts'
+import type { LegalControls } from './legal-controls.ts'
 import {
   type LegalSavedViewCallbacks,
   useLocalSavedViews,
 } from './legal-saved-views.ts'
 
-export interface ComposedLegal1Callbacks
+export interface ComposedLegalCallbacks
   extends Omit<LegalSavedViewCallbacks, 'onSavePreference'> {
   onBulkArchive?: (recordIds: string[]) => void
   onBulkOwnerChange?: (recordIds: string[], ownerId: string) => void
   onBulkStageChange?: (recordIds: string[], stage: string) => void
   onCreate?: () => void
-  onGroupByChange?: (groupBy: Legal1GroupBy | null) => void
-  onModeChange?: (mode: Legal1Mode) => void
+  onGroupByChange?: (groupBy: LegalGroupBy | null) => void
+  onModeChange?: (mode: LegalMode) => void
   onOpen?: (recordId: string) => void
   onOwnerChange?: (recordId: string, ownerId: string) => void
-  onSavePreference?: (preference: Legal1Preference) => void
+  onSavePreference?: (preference: LegalPreference) => void
   onStageChange?: (recordId: string, stage: string) => void
   onVisibleColumnsChange?: (columns: string[]) => void
 }
 
-export interface ComposedLegal1Props
-  extends Legal1Controls,
-    ComposedLegal1Callbacks {}
+export interface ComposedLegalProps
+  extends LegalControls,
+    ComposedLegalCallbacks {}
 
 interface LocalRecord {
   archived?: boolean
@@ -127,7 +127,7 @@ function useLocalCollection<
   initial: readonly TRecord[],
   defaultColumns: readonly TColumn[],
   stageKey: StageKey | null,
-  props: ComposedLegal1Props,
+  props: ComposedLegalProps,
   counts?: Partial<Record<TView, number>>,
   savedViews: typeof matterSavedViews = [],
 ) {
@@ -145,7 +145,7 @@ function useLocalCollection<
     viewCounts,
   } = props
   const [items, setItems] = useState<TRecord[]>([...initial])
-  const [mode, setMode] = useState<Legal1Mode>(modeControl)
+  const [mode, setMode] = useState<LegalMode>(modeControl)
   const [view, setView] = useState<TView>('all' as TView)
   const [sort, setSort] = useState<TSort | null>(null)
   const [stageFilter, setStageFilter] = useState<TStage[]>([])
@@ -153,7 +153,7 @@ function useLocalCollection<
   const [clientFilter, setClientFilter] = useState<string | null>(null)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [page, setPage] = useState(1)
-  const [groupBy, setGroupBy] = useState<Legal1GroupBy | null>(
+  const [groupBy, setGroupBy] = useState<LegalGroupBy | null>(
     groupByControl === 'none' ? null : groupByControl,
   )
   const [visibleColumns, setVisibleColumns] =
@@ -242,11 +242,11 @@ function useLocalCollection<
       firstPage()
     },
     onCreate: headerActions ? (props.onCreate ?? noop) : undefined,
-    onGroupByChange: (next: Legal1GroupBy | null) => {
+    onGroupByChange: (next: LegalGroupBy | null) => {
       setGroupBy(next)
       props.onGroupByChange?.(next)
     },
-    onModeChange: (next: Legal1Mode) => {
+    onModeChange: (next: LegalMode) => {
       setMode(next)
       props.onModeChange?.(next)
     },
@@ -263,7 +263,7 @@ function useLocalCollection<
     },
     onPageChange: setPage,
     onSavePreference: withSavedViews
-      ? (preference: Legal1Preference) => props.onSavePreference?.(preference)
+      ? (preference: LegalPreference) => props.onSavePreference?.(preference)
       : undefined,
     onSelectedIdsChange: bulkActions ? setSelectedIds : undefined,
     onSortChange: setSort,
@@ -313,23 +313,23 @@ function useLocalCollection<
   }
 }
 
-function ComposedMatters(props: Readonly<ComposedLegal1Props>) {
+function ComposedMatters(props: Readonly<ComposedLegalProps>) {
   const collection = useLocalCollection<
-    Legal1Matter,
-    Legal1MatterColumnId,
-    Legal1MatterView,
-    Legal1MatterSort,
+    LegalMatter,
+    LegalMatterColumnId,
+    LegalMatterView,
+    LegalMatterSort,
     string
   >(
     matters,
-    legal1DefaultVisibleColumns.matters,
+    legalDefaultVisibleColumns.matters,
     'phaseId',
     props,
     matterCounts,
     matterSavedViews,
   )
   return (
-    <Legal1
+    <Legal
       {...collection}
       context="matters"
       phases={phases}
@@ -340,82 +340,82 @@ function ComposedMatters(props: Readonly<ComposedLegal1Props>) {
   )
 }
 
-function ComposedDeadlines(props: Readonly<ComposedLegal1Props>) {
+function ComposedDeadlines(props: Readonly<ComposedLegalProps>) {
   const collection = useLocalCollection<
-    Legal1Deadline,
-    Legal1DeadlineColumnId,
-    Legal1DeadlineView,
-    Legal1DeadlineSort,
-    Legal1DeadlineStatus
+    LegalDeadline,
+    LegalDeadlineColumnId,
+    LegalDeadlineView,
+    LegalDeadlineSort,
+    LegalDeadlineStatus
   >(
     deadlines,
-    legal1DefaultVisibleColumns.deadlines,
+    legalDefaultVisibleColumns.deadlines,
     'status',
     props,
     deadlineCounts,
   )
-  return <Legal1 {...collection} context="deadlines" />
+  return <Legal {...collection} context="deadlines" />
 }
 
-function ComposedPublications(props: Readonly<ComposedLegal1Props>) {
+function ComposedPublications(props: Readonly<ComposedLegalProps>) {
   const collection = useLocalCollection<
-    Legal1Publication,
-    Legal1PublicationColumnId,
-    Legal1PublicationView,
-    Legal1PublicationSort,
+    LegalPublication,
+    LegalPublicationColumnId,
+    LegalPublicationView,
+    LegalPublicationSort,
     never
-  >(publications, legal1DefaultVisibleColumns.publications, null, props)
-  return <Legal1 {...collection} context="publications" owners={[]} />
+  >(publications, legalDefaultVisibleColumns.publications, null, props)
+  return <Legal {...collection} context="publications" owners={[]} />
 }
 
-function ComposedMonitoring(props: Readonly<ComposedLegal1Props>) {
+function ComposedMonitoring(props: Readonly<ComposedLegalProps>) {
   const collection = useLocalCollection<
-    Legal1Monitoring,
-    Legal1MonitoringColumnId,
-    Legal1MonitoringView,
-    Legal1MonitoringSort,
-    Legal1MonitoringState
+    LegalMonitoring,
+    LegalMonitoringColumnId,
+    LegalMonitoringView,
+    LegalMonitoringSort,
+    LegalMonitoringState
   >(
     monitorings,
-    legal1DefaultVisibleColumns.monitoring,
+    legalDefaultVisibleColumns.monitoring,
     'state',
     props,
     monitoringCounts,
   )
-  return <Legal1 {...collection} context="monitoring" />
+  return <Legal {...collection} context="monitoring" />
 }
 
-function ComposedContracts(props: Readonly<ComposedLegal1Props>) {
+function ComposedContracts(props: Readonly<ComposedLegalProps>) {
   const collection = useLocalCollection<
-    Legal1Contract,
-    Legal1ContractColumnId,
-    Legal1ContractView,
-    Legal1ContractSort,
-    Legal1ContractStatus
-  >(contracts, legal1DefaultVisibleColumns.contracts, 'status', props)
-  return <Legal1 {...collection} context="contracts" />
+    LegalContract,
+    LegalContractColumnId,
+    LegalContractView,
+    LegalContractSort,
+    LegalContractStatus
+  >(contracts, legalDefaultVisibleColumns.contracts, 'status', props)
+  return <Legal {...collection} context="contracts" />
 }
 
-function ComposedFees(props: Readonly<ComposedLegal1Props>) {
+function ComposedFees(props: Readonly<ComposedLegalProps>) {
   const collection = useLocalCollection<
-    Legal1Fee,
-    Legal1FeeColumnId,
-    Legal1FeeView,
-    Legal1FeeSort,
-    Legal1FeeStatus
-  >(fees, legal1DefaultVisibleColumns.fees, 'status', props)
-  return <Legal1 {...collection} context="fees" />
+    LegalFee,
+    LegalFeeColumnId,
+    LegalFeeView,
+    LegalFeeSort,
+    LegalFeeStatus
+  >(fees, legalDefaultVisibleColumns.fees, 'status', props)
+  return <Legal {...collection} context="fees" />
 }
 
-function ComposedClients(props: Readonly<ComposedLegal1Props>) {
+function ComposedClients(props: Readonly<ComposedLegalProps>) {
   const collection = useLocalCollection<
-    Legal1Client,
-    Legal1ClientColumnId,
-    Legal1ClientView,
-    Legal1ClientSort,
-    Legal1ClientStatus
-  >(firmClients, legal1DefaultVisibleColumns.clients, 'status', props)
-  return <Legal1 {...collection} clients={[]} context="clients" />
+    LegalClient,
+    LegalClientColumnId,
+    LegalClientView,
+    LegalClientSort,
+    LegalClientStatus
+  >(firmClients, legalDefaultVisibleColumns.clients, 'status', props)
+  return <Legal {...collection} clients={[]} context="clients" />
 }
 
 const composed = {
@@ -428,7 +428,7 @@ const composed = {
   publications: ComposedPublications,
 } as const
 
-export function ComposedLegal1(props: Readonly<ComposedLegal1Props>) {
+export function ComposedLegal(props: Readonly<ComposedLegalProps>) {
   const Composed = composed[props.context]
   return <Composed key={props.context} {...props} />
 }

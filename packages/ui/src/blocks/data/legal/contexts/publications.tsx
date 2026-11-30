@@ -8,22 +8,22 @@ import {
   UsersIcon,
 } from '@phosphor-icons/react'
 import {
-  Legal1DateField,
-  Legal1NumberField,
-  Legal1PeopleField,
-  Legal1TextField,
-} from '../legal-1-fields'
+  LegalDateField,
+  LegalNumberField,
+  LegalPeopleField,
+  LegalTextField,
+} from '../legal-fields'
 import type {
-  Legal1Publication,
-  Legal1PublicationColumnId,
-  Legal1PublicationSort,
-  Legal1PublicationView,
+  LegalPublication,
+  LegalPublicationColumnId,
+  LegalPublicationSort,
+  LegalPublicationView,
 } from '../types'
-import { type Legal1Definition, legal1Field } from './definition'
+import { type LegalDefinition, legalField } from './definition'
 
-const field = legal1Field<Legal1Publication>
+const field = legalField<LegalPublication>
 
-export const legal1PublicationColumns: readonly Legal1PublicationColumnId[] = [
+export const legalPublicationColumns: readonly LegalPublicationColumnId[] = [
   'title',
   'lawsuit',
   'number',
@@ -34,19 +34,19 @@ export const legal1PublicationColumns: readonly Legal1PublicationColumnId[] = [
   'wait',
 ]
 
-export const legal1PublicationViews: readonly Legal1PublicationView[] = [
+export const legalPublicationViews: readonly LegalPublicationView[] = [
   'all',
   'unlinked',
   'linked',
 ]
 
-export const legal1PublicationDefinition: Legal1Definition<
-  Legal1Publication,
-  Legal1PublicationColumnId,
-  Legal1PublicationView,
-  Legal1PublicationSort
+export const legalPublicationDefinition: LegalDefinition<
+  LegalPublication,
+  LegalPublicationColumnId,
+  LegalPublicationView,
+  LegalPublicationSort
 > = {
-  columns: legal1PublicationColumns,
+  columns: legalPublicationColumns,
   context: 'publications',
   defaultVisibleColumns: ['title', 'lawsuit', 'number'],
   fields: {
@@ -55,7 +55,7 @@ export const legal1PublicationDefinition: Legal1Definition<
       150,
       (item) => item.availableOn,
       (item, context, label) => (
-        <Legal1DateField
+        <LegalDateField
           context={context}
           label={label}
           value={item.availableOn}
@@ -66,20 +66,20 @@ export const legal1PublicationDefinition: Legal1Definition<
       QuotesIcon,
       320,
       (item) => item.excerpt,
-      (item) => <Legal1TextField value={item.excerpt} />,
+      (item) => <LegalTextField value={item.excerpt} />,
     ),
     lawsuit: field(
       GavelIcon,
       260,
       (item) => item.lawsuitTitle,
-      (item) => <Legal1TextField value={item.lawsuitTitle} />,
+      (item) => <LegalTextField value={item.lawsuitTitle} />,
     ),
     lawyers: field(
       UsersIcon,
       200,
       (item) => item.lawyers,
       (item, _, label) => (
-        <Legal1PeopleField label={label} names={item.lawyers} />
+        <LegalPeopleField label={label} names={item.lawyers} />
       ),
       { skeleton: 'avatar' },
     ),
@@ -88,11 +88,7 @@ export const legal1PublicationDefinition: Legal1Definition<
       260,
       (item) => item.number,
       (item, context, label) => (
-        <Legal1NumberField
-          context={context}
-          label={label}
-          value={item.number}
-        />
+        <LegalNumberField context={context} label={label} value={item.number} />
       ),
       { interactive: true },
     ),
@@ -100,13 +96,13 @@ export const legal1PublicationDefinition: Legal1Definition<
       BuildingsIcon,
       140,
       (item) => item.tribunal,
-      (item) => <Legal1TextField value={item.tribunal} />,
+      (item) => <LegalTextField value={item.tribunal} />,
     ),
     wait: field(
       HourglassIcon,
       130,
       (item) => item.wait,
-      (item) => <Legal1TextField value={item.wait} />,
+      (item) => <LegalTextField value={item.wait} />,
     ),
   },
   labels: (labels) => labels.contexts.publications,
@@ -120,5 +116,5 @@ export const legal1PublicationDefinition: Legal1Definition<
     'lawyers',
   ],
   sorts: ['oldest', 'newest'],
-  views: legal1PublicationViews,
+  views: legalPublicationViews,
 }

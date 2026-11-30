@@ -1,128 +1,128 @@
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 import type { ReactNode } from 'react'
-import type { DataCollectionSkeletonCell } from '../../../shared/collection/data-collection-load-state'
+import type { DataCollectionSkeletonCell } from '../../shared/collection/data-collection-load-state'
 import type {
-  Legal1Context,
-  Legal1ContextLabels,
-  Legal1Labels,
-  Legal1MatterKind,
-  Legal1Option,
-  Legal1Person,
-  Legal1Phase,
-  Legal1RecordBase,
+  LegalContext,
+  LegalContextLabels,
+  LegalLabels,
+  LegalMatterKind,
+  LegalOption,
+  LegalPerson,
+  LegalPhase,
+  LegalRecordBase,
 } from '../types'
 
-export interface Legal1StageOption {
+export interface LegalStageOption {
   group?: string
   icon?: PropertyOption['icon']
   id: string
-  kind?: Legal1MatterKind
+  kind?: LegalMatterKind
   label: string
   tone?: PropertyOption['tone']
 }
 
-export interface Legal1CreateOption {
+export interface LegalCreateOption {
   description?: string
   id: string
   label: string
 }
 
-export interface Legal1CreateAction {
+export interface LegalCreateAction {
   accessibleName?: string
   kind?: string
   label: string
-  options?: readonly Legal1CreateOption[]
+  options?: readonly LegalCreateOption[]
 }
 
-export interface Legal1FieldContext {
+export interface LegalFieldContext {
   formatAmount: (cents: number) => string
-  labels: Legal1Labels
+  labels: LegalLabels
   locale?: string
   onOwnerChange?: (recordId: string, ownerId: string) => void
   onStageChange?: (recordId: string, stageId: string) => void
   onTagsChange?: (recordId: string, tagIds: string[]) => void
-  owners: readonly Legal1Person[]
-  stages: readonly Legal1StageOption[]
-  tags: readonly Legal1Option[]
+  owners: readonly LegalPerson[]
+  stages: readonly LegalStageOption[]
+  tags: readonly LegalOption[]
   tagsLoading?: boolean
   timeZone?: string
 }
 
-export interface Legal1Field<TRecord> {
+export interface LegalField<TRecord> {
   accessor: (record: TRecord) => unknown
   icon: PhosphorIcon
   interactive?: boolean
   render: (
     record: TRecord,
-    context: Legal1FieldContext,
+    context: LegalFieldContext,
     label: string,
   ) => ReactNode
   size: number
   skeleton: DataCollectionSkeletonCell
 }
 
-export interface Legal1KindSource<TRecord, TColumn extends string> {
+export interface LegalKindSource<TRecord, TColumn extends string> {
   column: Exclude<TColumn, 'title'>
   getKind: (record: TRecord) => string
-  options: (labels: Legal1Labels) => { id: string; label: string }[]
+  options: (labels: LegalLabels) => { id: string; label: string }[]
 }
 
-export interface Legal1StageSource {
-  labels: Legal1Labels
-  phases: readonly Legal1Phase[]
+export interface LegalStageSource {
+  labels: LegalLabels
+  phases: readonly LegalPhase[]
 }
 
-export interface Legal1Definition<
-  TRecord extends Legal1RecordBase,
+export interface LegalDefinition<
+  TRecord extends LegalRecordBase,
   TColumn extends string,
   TView extends string,
   TSort extends string,
 > {
   columns: readonly TColumn[]
-  context: Legal1Context
-  create?: (labels: Legal1Labels, view: TView) => Legal1CreateAction
+  context: LegalContext
+  create?: (labels: LegalLabels, view: TView) => LegalCreateAction
   defaultVisibleColumns: readonly TColumn[]
-  fields: Record<Exclude<TColumn, 'title'>, Legal1Field<TRecord>>
+  fields: Record<Exclude<TColumn, 'title'>, LegalField<TRecord>>
   getOwnerId?: (record: TRecord) => string | null
   getStageId?: (record: TRecord) => string | null
   isArchived?: (record: TRecord) => boolean
-  kind?: Legal1KindSource<TRecord, TColumn>
-  labels: (labels: Legal1Labels) => Legal1ContextLabels<TColumn, TView, TSort>
-  mark?: (record: TRecord, context: Legal1FieldContext) => ReactNode
+  kind?: LegalKindSource<TRecord, TColumn>
+  labels: (labels: LegalLabels) => LegalContextLabels<TColumn, TView, TSort>
+  mark?: (record: TRecord, context: LegalFieldContext) => ReactNode
   settingsColumns: readonly Exclude<TColumn, 'title'>[]
   sorts: readonly TSort[]
   stageColumn?: Exclude<TColumn, 'title'>
-  stages?: (source: Legal1StageSource) => Legal1StageOption[]
+  stages?: (source: LegalStageSource) => LegalStageOption[]
   stagesForRecord?: (
     record: TRecord,
-    stages: readonly Legal1StageOption[],
-  ) => Legal1StageOption[]
+    stages: readonly LegalStageOption[],
+  ) => LegalStageOption[]
   stagesForView?: (
     view: TView,
-    stages: readonly Legal1StageOption[],
-  ) => Legal1StageOption[]
+    stages: readonly LegalStageOption[],
+  ) => LegalStageOption[]
   views: readonly TView[]
 }
 
-export function legal1Field<TRecord>(
+export function legalField<TRecord>(
   icon: PhosphorIcon,
   size: number,
-  accessor: Legal1Field<TRecord>['accessor'],
-  render: Legal1Field<TRecord>['render'],
-  extra: Partial<Legal1Field<TRecord>> = {},
-): Legal1Field<TRecord> {
+  accessor: LegalField<TRecord>['accessor'],
+  render: LegalField<TRecord>['render'],
+  extra: Partial<LegalField<TRecord>> = {},
+): LegalField<TRecord> {
   return { accessor, icon, render, size, skeleton: 'text', ...extra }
 }
 
-export function legal1FixedStages<TStage extends string>(
+export function legalFixedStages<TStage extends string>(
   values: readonly TStage[],
   labels: Record<TStage, string>,
   appearance: Record<
     TStage,
     { icon: NonNullable<PropertyOption['icon']>; tone: PropertyOption['tone'] }
   >,
-): Legal1StageOption[] {
+): LegalStageOption[] {
   return values.map((value) => ({
     icon: appearance[value].icon,
     id: value,

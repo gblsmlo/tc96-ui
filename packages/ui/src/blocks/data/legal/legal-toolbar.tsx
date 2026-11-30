@@ -26,78 +26,78 @@ import {
 } from '@tc96/ui/patterns/view-settings/components'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import type { ReactNode } from 'react'
-import { DataCollectionSettingsToolbar } from '../../shared/collection/data-collection-settings-toolbar'
-import { DataCollectionToolbarButton } from '../../shared/collection/data-collection-toolbar'
-import { LegalMultiFilterSubmenu, LegalSingleFilterSubmenu } from '../shared'
-import type {
-  Legal1CreateAction,
-  Legal1StageOption,
-} from './contexts/definition'
+import { DataCollectionSettingsToolbar } from '../shared/collection/data-collection-settings-toolbar'
+import { DataCollectionToolbarButton } from '../shared/collection/data-collection-toolbar'
+import type { LegalCreateAction, LegalStageOption } from './contexts/definition'
 import {
-  legal1ArchivedChoices,
-  legal1ArchivedOptions,
-  legal1Poles,
-  legal1SituationChoices,
-  legal1SituationOptions,
-  pickLegal1,
-} from './legal-1-options'
+  LegalMultiFilterSubmenu,
+  LegalSingleFilterSubmenu,
+} from './legal-filter-submenu'
+import {
+  legalArchivedChoices,
+  legalArchivedOptions,
+  legalPoles,
+  legalSituationChoices,
+  legalSituationOptions,
+  pickLegal,
+} from './legal-options'
 import type {
-  Legal1Archived,
-  Legal1GroupBy,
-  Legal1Labels,
-  Legal1Mode,
-  Legal1Option,
-  Legal1Person,
-  Legal1Pole,
-  Legal1Situation,
+  LegalArchived,
+  LegalGroupBy,
+  LegalLabels,
+  LegalMode,
+  LegalOption,
+  LegalPerson,
+  LegalPole,
+  LegalSituation,
 } from './types'
 
-export interface Legal1ToolbarColumn {
+export interface LegalToolbarColumn {
   icon: PhosphorIcon
   id: string
   label: string
 }
 
-export interface Legal1ToolbarProps {
-  archivedFilter: Legal1Archived | null
+export interface LegalToolbarProps {
+  archivedFilter: LegalArchived | null
   clientFilter: string | null
-  clients: readonly Legal1Option[]
+  clients: readonly LegalOption[]
   clientsLoading: boolean
-  columns: readonly Legal1ToolbarColumn[]
-  create: Legal1CreateAction
-  groupBy: Legal1GroupBy | null
-  groupings: readonly { id: Legal1GroupBy; label: string }[]
-  labels: Legal1Labels
+  columns: readonly LegalToolbarColumn[]
+  create: LegalCreateAction
+  groupBy: LegalGroupBy | null
+  groupings: readonly { id: LegalGroupBy; label: string }[]
+  labels: LegalLabels
   left: ReactNode
   loading: boolean
-  mode: Legal1Mode
-  modes: readonly Legal1Mode[]
-  onArchivedFilterChange?: (archived: Legal1Archived | null) => void
+  mode: LegalMode
+  modes: readonly LegalMode[]
+  onArchivedFilterChange?: (archived: LegalArchived | null) => void
   onClientFilterChange: (clientId: string | null) => void
   onCreate?: (kind: string | null) => void
-  onGroupByChange?: (groupBy: Legal1GroupBy | null) => void
-  onModeChange: (mode: Legal1Mode) => void
+  onGroupByChange?: (groupBy: LegalGroupBy | null) => void
+  onModeChange: (mode: LegalMode) => void
   onOwnerFilterChange: (ownerId: string | null) => void
-  onPoleFilterChange?: (pole: Legal1Pole | null) => void
+  onPoleFilterChange?: (pole: LegalPole | null) => void
   onSavePreference?: () => void
-  onSituationFilterChange?: (situation: Legal1Situation | null) => void
+  onSituationFilterChange?: (situation: LegalSituation | null) => void
   onSortChange?: (sort: string | null) => void
   onStageFilterChange: (stageIds: string[]) => void
   onTagFilterChange: (tagIds: string[]) => void
   onVisibleColumnsChange: (columnIds: string[]) => void
   ownerFilter: string | null
-  owners: readonly Legal1Person[]
+  owners: readonly LegalPerson[]
   ownersLoading: boolean
-  poleFilter: Legal1Pole | null
-  situationFilter: Legal1Situation | null
+  poleFilter: LegalPole | null
+  situationFilter: LegalSituation | null
   sort: string | null
   sorts: readonly { id: string; label: string }[]
   stageFilter: readonly string[]
   stageLabel: string | null
-  stages: readonly Legal1StageOption[]
+  stages: readonly LegalStageOption[]
   stagesLoading: boolean
   tagFilter: readonly string[]
-  tags: readonly Legal1Option[]
+  tags: readonly LegalOption[]
   tagsLoading: boolean
   title: string
   toolbarLabel: string
@@ -106,11 +106,11 @@ export interface Legal1ToolbarProps {
 
 const unset = '__unset__'
 
-function Legal1CreateButton({
+function LegalCreateButton({
   create,
   onCreate,
 }: Readonly<{
-  create: Legal1CreateAction
+  create: LegalCreateAction
   onCreate: (kind: string | null) => void
 }>) {
   if (!create.options?.length)
@@ -149,7 +149,7 @@ function Legal1CreateButton({
   )
 }
 
-export function Legal1Toolbar({
+export function LegalToolbar({
   archivedFilter,
   clientFilter,
   clients,
@@ -193,7 +193,7 @@ export function Legal1Toolbar({
   title,
   toolbarLabel,
   visibleColumns,
-}: Readonly<Legal1ToolbarProps>) {
+}: Readonly<LegalToolbarProps>) {
   const kanban = mode === 'kanban'
   const showSort = Boolean(onSortChange) && sorts.length > 0
   const showGroup = Boolean(onGroupByChange) && groupings.length > 0
@@ -231,10 +231,10 @@ export function Legal1Toolbar({
   const groupValue = kanban ? (groupBy ?? groupings[0]?.id) : groupBy
 
   return (
-    <DataCollectionSettingsToolbar<Legal1Mode>
+    <DataCollectionSettingsToolbar<LegalMode>
       actions={
         onCreate ? (
-          <Legal1CreateButton create={create} onCreate={onCreate} />
+          <LegalCreateButton create={create} onCreate={onCreate} />
         ) : null
       }
       activeFilterCount={activeFilterCount}
@@ -279,7 +279,7 @@ export function Legal1Toolbar({
               label={labels.group}
               onValueChange={(value) =>
                 onGroupByChange(
-                  pickLegal1(
+                  pickLegal(
                     groupings.map((item) => item.id),
                     value,
                   ),
@@ -329,9 +329,9 @@ export function Legal1Toolbar({
               icon={ScalesIcon}
               label={labels.pole}
               onValueChange={(value) =>
-                onPoleFilterChange?.(pickLegal1(legal1Poles, value))
+                onPoleFilterChange?.(pickLegal(legalPoles, value))
               }
-              options={legal1Poles.map((id) => ({
+              options={legalPoles.map((id) => ({
                 id,
                 label: labels.poles[id],
               }))}
@@ -350,15 +350,15 @@ export function Legal1Toolbar({
             />
           ) : null}
           {showSituation ? (
-            <ViewSettingsSubmenu<Legal1Situation>
+            <ViewSettingsSubmenu<LegalSituation>
               icon={ArchiveIcon}
               label={labels.situation}
               onValueChange={(value) =>
                 onSituationFilterChange?.(
-                  pickLegal1(legal1SituationChoices, value),
+                  pickLegal(legalSituationChoices, value),
                 )
               }
-              options={legal1SituationOptions.map((item) => ({
+              options={legalSituationOptions.map((item) => ({
                 label: labels.situations[item],
                 value: item,
               }))}
@@ -366,15 +366,13 @@ export function Legal1Toolbar({
             />
           ) : null}
           {showArchived ? (
-            <ViewSettingsSubmenu<Legal1Archived>
+            <ViewSettingsSubmenu<LegalArchived>
               icon={BoxArrowUpIcon}
               label={labels.archivedFilter}
               onValueChange={(value) =>
-                onArchivedFilterChange?.(
-                  pickLegal1(legal1ArchivedChoices, value),
-                )
+                onArchivedFilterChange?.(pickLegal(legalArchivedChoices, value))
               }
-              options={legal1ArchivedOptions.map((item) => ({
+              options={legalArchivedOptions.map((item) => ({
                 label: labels.archivedOptions[item],
                 value: item,
               }))}

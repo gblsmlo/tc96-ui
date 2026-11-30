@@ -9,33 +9,33 @@ import {
   UsersIcon,
 } from '@phosphor-icons/react'
 import {
-  Legal1AmountField,
-  Legal1DateField,
-  Legal1NumberField,
-  Legal1OwnerField,
-  Legal1PeopleField,
-  Legal1StageField,
-  Legal1TextField,
-} from '../legal-1-fields'
+  LegalAmountField,
+  LegalDateField,
+  LegalNumberField,
+  LegalOwnerField,
+  LegalPeopleField,
+  LegalStageField,
+  LegalTextField,
+} from '../legal-fields'
 import {
-  legal1ContractStatusAppearance,
-  legal1ContractStatuses,
-} from '../legal-1-options'
+  legalContractStatusAppearance,
+  legalContractStatuses,
+} from '../legal-options'
 import type {
-  Legal1Contract,
-  Legal1ContractColumnId,
-  Legal1ContractSort,
-  Legal1ContractView,
+  LegalContract,
+  LegalContractColumnId,
+  LegalContractSort,
+  LegalContractView,
 } from '../types'
 import {
-  type Legal1Definition,
-  legal1Field,
-  legal1FixedStages,
+  type LegalDefinition,
+  legalField,
+  legalFixedStages,
 } from './definition'
 
-const field = legal1Field<Legal1Contract>
+const field = legalField<LegalContract>
 
-export const legal1ContractColumns: readonly Legal1ContractColumnId[] = [
+export const legalContractColumns: readonly LegalContractColumnId[] = [
   'title',
   'code',
   'status',
@@ -47,13 +47,13 @@ export const legal1ContractColumns: readonly Legal1ContractColumnId[] = [
   'amount',
 ]
 
-export const legal1ContractDefinition: Legal1Definition<
-  Legal1Contract,
-  Legal1ContractColumnId,
-  Legal1ContractView,
-  Legal1ContractSort
+export const legalContractDefinition: LegalDefinition<
+  LegalContract,
+  LegalContractColumnId,
+  LegalContractView,
+  LegalContractSort
 > = {
-  columns: legal1ContractColumns,
+  columns: legalContractColumns,
   context: 'contracts',
   defaultVisibleColumns: ['title', 'code', 'status', 'clients', 'owner'],
   fields: {
@@ -62,7 +62,7 @@ export const legal1ContractDefinition: Legal1Definition<
       140,
       (item) => item.amountCents,
       (item, context) => (
-        <Legal1AmountField context={context} value={item.amountCents} />
+        <LegalAmountField context={context} value={item.amountCents} />
       ),
     ),
     clients: field(
@@ -70,7 +70,7 @@ export const legal1ContractDefinition: Legal1Definition<
       200,
       (item) => item.clients,
       (item, _, label) => (
-        <Legal1PeopleField label={label} names={item.clients} />
+        <LegalPeopleField label={label} names={item.clients} />
       ),
       { skeleton: 'avatar' },
     ),
@@ -79,7 +79,7 @@ export const legal1ContractDefinition: Legal1Definition<
       180,
       (item) => item.code,
       (item, context, label) => (
-        <Legal1NumberField context={context} label={label} value={item.code} />
+        <LegalNumberField context={context} label={label} value={item.code} />
       ),
       { interactive: true },
     ),
@@ -87,14 +87,14 @@ export const legal1ContractDefinition: Legal1Definition<
       HandshakeIcon,
       200,
       (item) => item.counterparty,
-      (item) => <Legal1TextField value={item.counterparty} />,
+      (item) => <LegalTextField value={item.counterparty} />,
     ),
     endsOn: field(
       CalendarXIcon,
       150,
       (item) => item.endsOn,
       (item, context, label) => (
-        <Legal1DateField context={context} label={label} value={item.endsOn} />
+        <LegalDateField context={context} label={label} value={item.endsOn} />
       ),
     ),
     owner: field(
@@ -102,7 +102,7 @@ export const legal1ContractDefinition: Legal1Definition<
       190,
       (item) => item.ownerId,
       (item, context, label) => (
-        <Legal1OwnerField
+        <LegalOwnerField
           context={context}
           label={label}
           record={item}
@@ -116,7 +116,7 @@ export const legal1ContractDefinition: Legal1Definition<
       160,
       (item) => item.status,
       (item, context, label) => (
-        <Legal1StageField
+        <LegalStageField
           context={context}
           label={label}
           record={item}
@@ -130,7 +130,7 @@ export const legal1ContractDefinition: Legal1Definition<
       180,
       (item) => item.type,
       (item, { labels }) => (
-        <Legal1TextField
+        <LegalTextField
           value={item.type ? labels.contractTypes[item.type] : null}
         />
       ),
@@ -152,10 +152,10 @@ export const legal1ContractDefinition: Legal1Definition<
   sorts: ['title', 'endsOn', 'amount'],
   stageColumn: 'status',
   stages: ({ labels }) =>
-    legal1FixedStages(
-      legal1ContractStatuses,
+    legalFixedStages(
+      legalContractStatuses,
       labels.contractStatuses,
-      legal1ContractStatusAppearance,
+      legalContractStatusAppearance,
     ),
   views: ['all'],
 }

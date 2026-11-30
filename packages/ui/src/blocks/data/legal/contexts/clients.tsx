@@ -8,30 +8,30 @@ import {
   UserIcon,
 } from '@phosphor-icons/react'
 import {
-  Legal1DateField,
-  Legal1OwnerField,
-  Legal1StageField,
-  Legal1TextField,
-} from '../legal-1-fields'
+  LegalDateField,
+  LegalOwnerField,
+  LegalStageField,
+  LegalTextField,
+} from '../legal-fields'
 import {
-  legal1ClientStatusAppearance,
-  legal1ClientStatuses,
-} from '../legal-1-options'
+  legalClientStatusAppearance,
+  legalClientStatuses,
+} from '../legal-options'
 import type {
-  Legal1Client,
-  Legal1ClientColumnId,
-  Legal1ClientSort,
-  Legal1ClientView,
+  LegalClient,
+  LegalClientColumnId,
+  LegalClientSort,
+  LegalClientView,
 } from '../types'
 import {
-  type Legal1Definition,
-  legal1Field,
-  legal1FixedStages,
+  type LegalDefinition,
+  legalField,
+  legalFixedStages,
 } from './definition'
 
-const field = legal1Field<Legal1Client>
+const field = legalField<LegalClient>
 
-export const legal1ClientColumns: readonly Legal1ClientColumnId[] = [
+export const legalClientColumns: readonly LegalClientColumnId[] = [
   'title',
   'status',
   'owner',
@@ -42,19 +42,19 @@ export const legal1ClientColumns: readonly Legal1ClientColumnId[] = [
   'since',
 ]
 
-export const legal1ClientViews: readonly Legal1ClientView[] = [
+export const legalClientViews: readonly LegalClientView[] = [
   'all',
   'company',
   'person',
 ]
 
-export const legal1ClientDefinition: Legal1Definition<
-  Legal1Client,
-  Legal1ClientColumnId,
-  Legal1ClientView,
-  Legal1ClientSort
+export const legalClientDefinition: LegalDefinition<
+  LegalClient,
+  LegalClientColumnId,
+  LegalClientView,
+  LegalClientSort
 > = {
-  columns: legal1ClientColumns,
+  columns: legalClientColumns,
   context: 'clients',
   defaultVisibleColumns: ['title', 'status', 'owner'],
   fields: {
@@ -89,7 +89,7 @@ export const legal1ClientDefinition: Legal1Definition<
       160,
       (item) => item.kind,
       (item, { labels }) => (
-        <Legal1TextField value={labels.clientKinds[item.kind]} />
+        <LegalTextField value={labels.clientKinds[item.kind]} />
       ),
     ),
     owner: field(
@@ -97,7 +97,7 @@ export const legal1ClientDefinition: Legal1Definition<
       190,
       (item) => item.ownerId,
       (item, context, label) => (
-        <Legal1OwnerField
+        <LegalOwnerField
           context={context}
           label={label}
           record={item}
@@ -111,7 +111,7 @@ export const legal1ClientDefinition: Legal1Definition<
       150,
       (item) => item.clientSince,
       (item, context, label) => (
-        <Legal1DateField
+        <LegalDateField
           context={context}
           label={label}
           value={item.clientSince}
@@ -123,7 +123,7 @@ export const legal1ClientDefinition: Legal1Definition<
       160,
       (item) => item.status,
       (item, context, label) => (
-        <Legal1StageField
+        <LegalStageField
           context={context}
           label={label}
           record={item}
@@ -148,10 +148,10 @@ export const legal1ClientDefinition: Legal1Definition<
   sorts: ['title', 'since'],
   stageColumn: 'status',
   stages: ({ labels }) =>
-    legal1FixedStages(
-      legal1ClientStatuses,
+    legalFixedStages(
+      legalClientStatuses,
       labels.clientStatuses,
-      legal1ClientStatusAppearance,
+      legalClientStatusAppearance,
     ),
-  views: legal1ClientViews,
+  views: legalClientViews,
 }

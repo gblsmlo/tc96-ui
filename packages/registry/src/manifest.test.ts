@@ -439,6 +439,7 @@ test('lists every block folder in blockSources', () => {
     '*/*/*/index.ts',
     'application/record-group/*/*/index.ts',
     'application/settings/*/*/index.ts',
+    '*/*/index.ts',
   ]
     .flatMap((pattern) => [
       ...new Bun.Glob(pattern).scanSync(join(root, 'packages/ui/src/blocks')),
