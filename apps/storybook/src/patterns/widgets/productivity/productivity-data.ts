@@ -88,6 +88,6 @@ export const projectPeople = [
 
 export const projectTags = [
   { id: 'design', label: 'Design' },
-  { id: 'ui', label: 'UI/UX' },
+  { id: 'ui', label: 'Primitives/UX' },
   { id: 'web', label: 'Website' },
 ]

@@ -80,7 +80,7 @@ Medir e registrar contraste:
 - **Global: guardas de foco do Base UI.** `a11y.context.exclude` em `apps/storybook/.storybook/preview.ts` tira `[data-base-ui-focus-guard]` do axe em todas as stories. O `FloatingFocusManager` do Base UI cerca todo popup aberto ou fechando com dois `span` visualmente ocultos, `tabindex=0` sob `aria-hidden`, que seguram o Tab e devolvem o foco ao lugar certo; o axe os reprova em `aria-hidden-focus` sem saber que eles nunca ficam com o foco. Nenhuma story contorna isso por conta própria.
 - **Na story, contraste vindo do COSS sem alterações:**
   - O variant `warning` do `Badge` em `text-xs` (4,36:1), nas stories `SalesDashboard` e `TopOpenDeals` de `Patterns/Widgets/CRM/Usages`.
-  - O texto do `Kbd` dentro de um `InputGroupAddon` no escuro (4,47:1, `#938d89` sobre `#2b2826`; o axe mediu em 2026-11-20), na story `CommandShortcut` de `UI/InputGroup/Usages`. A regra `color-contrast` só ignora o `kbd` dentro de `[data-slot="input-group-addon"]` com `data-theme="dark"`; no claro ele passa e continua verificado, como o resto da story nos dois temas.
+  - O texto do `Kbd` dentro de um `InputGroupAddon` no escuro (4,47:1, `#938d89` sobre `#2b2826`; o axe mediu em 2026-11-20), na story `CommandShortcut` de `Primitives/InputGroup/Usages`. A regra `color-contrast` só ignora o `kbd` dentro de `[data-slot="input-group-addon"]` com `data-theme="dark"`; no claro ele passa e continua verificado, como o resto da story nos dois temas.
 - **Na story, widgets com tom invertido:** a regra de contraste de `MarketOverview` de `Patterns/Widgets/Finance/Usages`, `AssetStatInverted` de `Patterns/Widgets/Finance/Stories`, `Overview` de `Patterns/Widgets/Productivity/Usages`, `TaskProgressInverted` de `Patterns/Widgets/Productivity/Stories` e `SalesDashboard` de `Patterns/Widgets/CRM/Usages` ignora só o widget invertido: o `muted-foreground` escuro fica em 4,2:1 sobre o card invertido.
 - Uma exceção nova entra aqui, com o motivo, antes de entrar na story.
 
@@ -281,7 +281,7 @@ O tom `purple` (`--purple-foreground`) foi criado em 2026-11-25 (com o nome `com
 
 ### `ContextMenu`
 
-`packages/ui/src/context-menu.tsx` repete as decisões do `Menu` (check à direita, atalho `aria-hidden`, itens de 44px com ponteiro grosso, popup de 160px no mínimo com 8px de respiro), e as duas regras do tema (`apps/example/packages/ui/src/styles.css`) também alcançam os slots `context-menu-*`. Os pares são os mesmos do menu, sobre o mesmo `--popover`: contorno de foco 4,73:1 (claro) e 3,52:1 (escuro), atalho 5,73:1 e 5,10:1. Em `UI/ContextMenu/Behavior`, `CheckAfterLabel` confere o check depois do rótulo, `ShortcutOutOfName` o nome do item sem o atalho e `FocusOutlineOnKeyboard` o contorno no foco por teclado; o axe passa nos dois temas. A nota para o consumidor copiar as regras está em `apps/docs/content/docs/installation.mdx` (`Regras de tema do menu`).
+`packages/ui/src/context-menu.tsx` repete as decisões do `Menu` (check à direita, atalho `aria-hidden`, itens de 44px com ponteiro grosso, popup de 160px no mínimo com 8px de respiro), e as duas regras do tema (`apps/example/packages/ui/src/styles.css`) também alcançam os slots `context-menu-*`. Os pares são os mesmos do menu, sobre o mesmo `--popover`: contorno de foco 4,73:1 (claro) e 3,52:1 (escuro), atalho 5,73:1 e 5,10:1. Em `Primitives/ContextMenu/Behavior`, `CheckAfterLabel` confere o check depois do rótulo, `ShortcutOutOfName` o nome do item sem o atalho e `FocusOutlineOnKeyboard` o contorno no foco por teclado; o axe passa nos dois temas. A nota para o consumidor copiar as regras está em `apps/docs/content/docs/installation.mdx` (`Regras de tema do menu`).
 
 ### `Toast`
 
@@ -299,7 +299,7 @@ Contraste no plano de trás: título 13,30:1 (claro) e 18,11:1 (escuro), descri�
 
 Iniciais: As iniciais medem 12,19:1 no claro e 13,69:1 no escuro sobre o fallback.
 
-`AvatarGroupCount`: o `+N` em `text-muted-foreground` sobre o `bg-border` do fallback, com 12px, mede 4,58:1 no claro e 4,54:1 no escuro (medido em 2026-11-20 em `UI/Avatar/Layouts/Group With Count`, tema `Twincan`, sobre a página). Passa de 4,5:1 por pouco: sobre outra superfície, medir de novo. O axe das stories de `UI/Avatar` passa nos dois temas.
+`AvatarGroupCount`: o `+N` em `text-muted-foreground` sobre o `bg-border` do fallback, com 12px, mede 4,58:1 no claro e 4,54:1 no escuro (medido em 2026-11-20 em `Primitives/Avatar/Layouts/Group With Count`, tema `Twincan`, sobre a página). Passa de 4,5:1 por pouco: sobre outra superfície, medir de novo. O axe das stories de `Primitives/Avatar` passa nos dois temas.
 
 ### Gallery
 
@@ -334,9 +334,9 @@ Contraste (medido em 2026-10-23, tema `Default`, cores do Tailwind 4.3.3 em sRGB
 
 O ícone do `Alert` `warning` do COSS usa `--warning`, que no claro não chega a 3:1; o inspector aplica `[&>svg]:text-warning-foreground` no `Alert`. `overrides:check` só acompanha borda, raio e sombra, e rejeitou uma exceção de cor como sem uso, então a classe não entra em `scripts/override-exceptions.json`. Nenhum valor de token mudou, e o axe das oito stories passa no claro e no escuro.
 
-As decisões e as medidas do `Alert` em `UI/Alert`, com a regra do `styles.css` do exemplo que redefine `--success` como `--success-foreground` e `--warning` como `--warning-foreground` em `[data-slot="alert"]`, ficam em `packages/ui/src/alert/ACCESSIBILITY.md`. Nota para o consumidor: sem essa regra no tema dele, os ícones de `success` e `warning` voltam a reprovar no claro, e por isso o inspector mantém a própria classe.
+As decisões e as medidas do `Alert` em `Primitives/Alert`, com a regra do `styles.css` do exemplo que redefine `--success` como `--success-foreground` e `--warning` como `--warning-foreground` em `[data-slot="alert"]`, ficam em `packages/ui/src/alert/ACCESSIBILITY.md`. Nota para o consumidor: sem essa regra no tema dele, os ícones de `success` e `warning` voltam a reprovar no claro, e por isso o inspector mantém a própria classe.
 
-Contraste do `Toast` em `UI/Toast`, medido em 2026-11-02 nas cores computadas dos toasts abertos sobre `popover` (texto 4,5:1, ícone 3:1). O ícone de estado usa os mesmos `--success` e `--warning`, e falha no claro do mesmo jeito; a mesma regra do `styles.css` passou a valer também em `[data-slot="toast-icon"]`, o que cobre os toasts empilhados e os ancorados. O ícone de `loading` é o `popover-foreground` com 80% de opacidade, e o texto não muda. A mesma nota para o consumidor vale aqui.
+Contraste do `Toast` em `Primitives/Toast`, medido em 2026-11-02 nas cores computadas dos toasts abertos sobre `popover` (texto 4,5:1, ícone 3:1). O ícone de estado usa os mesmos `--success` e `--warning`, e falha no claro do mesmo jeito; a mesma regra do `styles.css` passou a valer também em `[data-slot="toast-icon"]`, o que cobre os toasts empilhados e os ancorados. O ícone de `loading` é o `popover-foreground` com 80% de opacidade, e o texto não muda. A mesma nota para o consumidor vale aqui.
 
 | Par (claro / escuro) | Antes | Depois |
 | --- | --- | --- |

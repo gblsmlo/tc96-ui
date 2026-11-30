@@ -45,7 +45,7 @@ div[data-slot=collection-pagination]
 
 ## CollectionPagination
 
-The page bar of a paginated collection, for `CollectionFrameFooter`: the range on screen, `1–25 de 57`, then the buttons `Primeira página`, `Página anterior`, the current page over the page count, `2 / 3`, `Próxima página` and `Última página`. Renders a `div`, a wrapping flex row with the range at its start and a `nav` at its end; the `nav`, its list and its items are `Pagination`, `PaginationContent` and `PaginationItem` of [UI/Pagination](?path=/docs/ui-pagination-api-reference--api-reference), and the buttons are ghost icon buttons of size `icon-sm`. It keeps no page of its own: the consumer keeps the page, whether the server or a table paginates, and decides when to show the bar. `DataGridPagination` of the [Data Grid](?path=/docs/patterns-datagrid-api-reference--api-reference) node renders it from a table.
+The page bar of a paginated collection, for `CollectionFrameFooter`: the range on screen, `1–25 de 57`, then the buttons `Primeira página`, `Página anterior`, the current page over the page count, `2 / 3`, `Próxima página` and `Última página`. Renders a `div`, a wrapping flex row with the range at its start and a `nav` at its end; the `nav`, its list and its items are `Pagination`, `PaginationContent` and `PaginationItem` of [Primitives/Pagination](?path=/docs/primitives-pagination-api-reference--api-reference), and the buttons are ghost icon buttons of size `icon-sm`. It keeps no page of its own: the consumer keeps the page, whether the server or a table paginates, and decides when to show the bar. `DataGridPagination` of the [Data Grid](?path=/docs/patterns-datagrid-api-reference--api-reference) node renders it from a table.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ The range renders only when both `pageSize` and `total` are set, as `<first>–<
 | `data-slot` | `"collection-pagination"` | Selects the bar, the outer `div`; a `data-slot` passed in the props replaces it, as `DataGridPagination` does with `"data-grid-pagination"` |
 | `data-slot` | `"collection-pagination-page"` | Selects the current page over the page count |
 
-The `nav`, the list and the items keep the `data-slot` of UI/Pagination: `"pagination"`, `"pagination-content"` and `"pagination-item"`.
+The `nav`, the list and the items keep the `data-slot` of Primitives/Pagination: `"pagination"`, `"pagination-content"` and `"pagination-item"`.
 
 ## Exports
 

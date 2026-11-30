@@ -135,11 +135,8 @@ const preview: Preview = {
       storySort: (a, b) => {
         const roots = [
           'Introduction',
-          'Get Started',
           'Foundations',
-          'Theme',
           'Primitives',
-          'UI',
           'Patterns',
           'Blocks',
           'Templates',
@@ -157,7 +154,7 @@ const preview: Preview = {
         if (byFolder !== 0) return byFolder
         const aDoc = /^[^/]+\/Doc$/.test(a.title)
         if (aDoc !== /^[^/]+\/Doc$/.test(b.title)) return aDoc ? -1 : 1
-        if (rootA !== 'Get Started') {
+        if (rootA !== 'Introduction') {
           const folderA = a.title.split('/')[1] ?? ''
           const folderB = b.title.split('/')[1] ?? ''
           if (folderA !== folderB && folderA === 'Overview') return -1
