@@ -50,10 +50,22 @@ const cossModules = new Set(
   ),
 )
 const flatBlockCategories = new Set(['auth'])
+function isSingleBlockGroup(category: string, group: string) {
+  return (
+    group !== 'shared' &&
+    existsSync(`packages/ui/src/blocks/${category}/${group}/index.ts`)
+  )
+}
 function blockFolder(file: string) {
   const prefix = 'packages/ui/src/blocks/'
   if (!file.startsWith(prefix)) return undefined
   const segments = file.slice(prefix.length).split('/')
+  if (
+    segments.length >= 3 &&
+    !flatBlockCategories.has(segments[0]) &&
+    isSingleBlockGroup(segments[0], segments[1])
+  )
+    return { group: segments.slice(0, 2).join('/'), folder: '' }
   const depth = flatBlockCategories.has(segments[0]) ? 1 : 2
   if (segments.length <= depth + 1) return undefined
   return { group: segments.slice(0, depth).join('/'), folder: segments[depth] }

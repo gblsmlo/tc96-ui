@@ -1,0 +1,113 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as ApiReferenceStories from './api-reference.stories.tsx'
+
+<Meta of={ApiReferenceStories} name="API Reference" />
+
+# Legal
+
+The one collection block of the legal domain. `context` picks what it lists: `matters` (Processos e casos), `deadlines` (Prazos), `publications` (Publicações), `monitoring` (Monitoramento, the court monitoring of each Processo), `contracts` (Contratos), `fees` (Honorários) or `clients` (Clientes). Every context renders as a Tabela or a Kanban with the same toolbar, so a law firm app keeps one layout for every legal screen. Install it with `npx @tc96/cli add legal`.
+
+The block is controlled and renders what it gets. It does **not** filter, sort or page `records`: view, sort, every filter, the selection and the page are a value and a callback, and the consumer sends each change to its server and passes the resulting page back, with `filtered` saying whether a filter is active. Without the value the block keeps it locally. Owners, clients, tags and the phases of `matters` are workspace catalogs passed as `{ id, label }[]`; the statuses of the other contexts are fixed unions whose icon and tone come from `@tc96/ui/lib/vocabulary`.
+
+Each context brings its columns, views, sorts and stage, the field that the Kanban groups by: Fase for `matters`, Situação (Ativo, Falhou, Desligado) for `monitoring`, Status for the others. `publications` has no stage, so it offers only the Tabela and has no Agrupar. The title column is always visible. By default only the columns of `legalDefaultVisibleColumns` show and every other property is hidden until the member turns it on in Exibição:
+
+| Context | Visible by default | Hidden by default |
+| --- | --- | --- |
+| `matters` | Título, Tipo, Número, Fase, Cliente, Responsável | Próximo prazo, Área, Tribunal, Instância, Polo, Tags |
+| `deadlines` | Prazo, Processo, Número, Status, Cliente, Responsável | Data fatal, Data interna, Faltam, Tipo |
+| `publications` | Publicação, Processo, Número | Tribunal, Disponibilizada, Trecho, Advogados, Aguardando |
+| `monitoring` | Processo, Número, Situação, Última verificação, Cliente, Responsável | Tribunal, Nova tentativa, Último erro, Último andamento, Não lidos |
+| `contracts` | Contrato, Número, Status, Cliente, Responsável | Parte contrária, Tipo, Vigência até, Valor |
+| `fees` | Honorário, Status, Cliente, Responsável | Modelo, Valor |
+| `clients` | Cliente, Status, Responsável | Tipo, Contato principal, Processos ativos, Contratos, Cliente desde |
+
+The same switches decide the rows of the Tabela and the fields of a Kanban card, where the section is named Propriedades exibidas; a card leaves out the field its column already says. Salvar preferência (rendered with `onSavePreference`) reports a `LegalPreference`, `{ context, mode, groupBy, sort, visibleColumns }`, so the consumer stores one preset per context and passes its values back. The block never stores it. Saved views (Minhas visões) work as in the other data blocks: the switcher lists them after the fixed views, `onSavedViewSelect` reports the id and the consumer applies what it stored.
+
+The toolbar `left` slot holds the view switcher; on the right sit Exibição and the create button. The block has no search field. In `matters` the create button follows the view: Processos shows Novo processo and Casos shows Novo caso, each calling `onCreate` with its kind; Todos shows Novo, named Novo processo ou caso, which opens a menu with Processo and Caso, each with a one-line hint. Exibição holds the Tabela and Kanban tabs (only when both are offered), Ordenar and Agrupar, Filtros (the stage, Responsável, Cliente and Tags, each rendered with its catalog; Polo, Situação and Arquivados of `matters`, rendered with their callback outside the Casos view) and the column switches, listed by subject (identification, progress, court, amounts, people, organization) rather than in the table order. Agrupar groups the rows of the Tabela by the stage, by Tipo (Caso or Processo, `matters` only) or by Responsável; the Kanban always has a grouping, the stage unless another is chosen. Every filter submenu shows Todos first, with a divider before the options. Dropping a card on another column calls `onStageChange` or `onOwnerChange` and returns the card until `records` changes; a `readOnly` record does not move, and a card dropped on a stage its record cannot take (a phase of the other kind, or Falhou in `monitoring`) does not call `onStageChange`. In `monitoring` the member turns a Processo Ativo or Desligado; Falhou is set by the capture, so it is offered only to a record already in it. The consumer passes the last error and the next attempt as prepared text and instants (`lastError`, `retryAt`). Selecting rows of the Tabela opens the `ActionBar` with the stage, Responsável, Tags, Desarquivar and Arquivar, each rendered with its callback; Desarquivar shows only while an archived record is selected and reports only the archived ids, and Arquivar reports only the ones not archived. The pagination footer renders in the Tabela with `pageCount`.
+
+The other pages of `Blocks/Data/Legal`: [Playground](?path=/story/blocks-data-legal-playground--playground) and [Layouts](?path=/story/blocks-data-legal-layouts--matters), with one story per context.
+
+## Import
+
+```tsx
+import { Legal } from '@tc96/ui/blocks/data/legal'
+```
+
+## Anatomy
+
+<Canvas of={ApiReferenceStories.Anatomy} />
+
+```tsx
+<Legal
+  context="matters"
+  counts={page.counts}
+  filtered={hasFilters}
+  mode={preference.mode}
+  onModeChange={setMode}
+  onPageChange={setPage}
+  onSavePreference={savePreference}
+  onStageChange={changePhase}
+  onViewChange={setView}
+  onVisibleColumnsChange={setVisibleColumns}
+  owners={owners}
+  page={pageNumber}
+  pageCount={pageCount}
+  phases={phases}
+  records={page.items}
+  view={view}
+  visibleColumns={preference.visibleColumns}
+/>
+```
+
+## Legal
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `context` | `LegalContext` | required | What the block lists; it types `records`, the column ids, the views, the sorts and the stage. |
+| `records` | `LegalMatter[]`, `LegalDeadline[]`, `LegalPublication[]`, `LegalContract[]`, `LegalFee[]` or `LegalClient[]` | required | The page of records of the context, already filtered, sorted and paged. |
+| `mode`, `onModeChange` | `'table' \| 'kanban'`, `(mode) => void` | `'table'` | The controllable layout. |
+| `modes` | `readonly LegalMode[]` | `['table', 'kanban']` | The layouts Exibição offers; `publications` offers only the Tabela. |
+| `visibleColumns`, `onVisibleColumnsChange` | column ids of the context | `legalDefaultVisibleColumns[context]` | The visible columns of the Tabela and fields of a card, in the table order, title included. |
+| `groupBy`, `onGroupByChange` | `'stage' \| 'kind' \| 'owner' \| null` | `null` | The grouping; Agrupar renders with `onGroupByChange`, and `kind` (Tipo) exists only for `matters`. `collapsedGroupIds` holds `stage:<id>`, `kind:<id>`, `owner:<id>` and `owner:unassigned`. |
+| `sort`, `onSortChange` | sort of the context `\| null` | `null` | Ordenar, rendered with `onSortChange`; `null` is Mais recentes. |
+| `onSavePreference` | `(preference: LegalPreference) => void` | - | Renders Salvar preferência and reports the context, layout, grouping, sort and visible columns. |
+| `view`, `onViewChange`, `counts` | view of the context | `'all'` | The fixed views of the switcher and their counts. |
+| `savedViews`, `savedViewId`, `savedViewModified`, `savedViewsLoading`, `savedViewsPending`, `onSavedView*` | as in the other data blocks | - | Minhas visões in the view switcher. |
+| `stageFilter`, `onStageFilterChange` | stage ids of the context | `[]` | The Fase or Status filter. |
+| `ownerFilter`, `clientFilter`, `tagFilter` and their callbacks | `string \| null`, `string \| null`, `string[]` | - | The Responsável, Cliente and Tags filters, rendered with `owners`, `clients` and `tags`. |
+| `owners`, `clients`, `tags` and `*Loading` | `{ id, label }[]`, `boolean` | `[]`, `false` | The workspace catalogs; while loading, the filter shows skeleton rows. |
+| `onStageChange`, `onOwnerChange`, `onTagsChange` | `(recordId, value) => void` | - | Make the stage, the owner and the tags editable, and let a Kanban card move. |
+| `onOpen` | `(recordId: string) => void` | - | Makes a row and a card open the record. |
+| `selectedIds`, `onSelectedIdsChange`, `onBulkStageChange`, `onBulkOwnerChange`, `onBulkTagAdd`, `onBulkArchive`, `onBulkUnarchive` (`matters`) | - | - | The row selection of the Tabela and the actions of its `ActionBar`. |
+| `page`, `pageCount`, `pageSize`, `total`, `onPageChange` | `number` | - | The pagination footer of the Tabela. |
+| `onCreate` | `() => void`; in `matters` `(kind: 'lawsuit' \| 'matter') => void` | - | Renders the create button of the context (Novo prazo, Novo contrato…); in `matters` it reports the kind picked in the menu or set by the view. |
+| `locale`, `timeZone`, `currency` | `string` | `'pt-BR'`, viewer zone, `'BRL'` | Dates and amounts. |
+| `pending`, `error`, `onRetry` | `boolean`, `boolean`, `() => void` | - | The loading contract of the data blocks. |
+| `labels` | `LegalLabelsOverride` | pt-BR texts | The domain vocabulary (areas, poles, matter kinds, statuses, contract types, billing models) and, under `contexts.<context>`, the texts of each context (`columns`, `views`, `sorts`, `empty`, `noResult`, `title`, `create`). |
+| `className` | `string` | - | Merged into the root classes. |
+
+In `matters` the title column is Título and Tipo shows Caso or Processo from `kind`; an archived record shows Arquivado as an warning `Badge` beside the title, with no button in the row. `matters` also takes `phases` and `phasesLoading` (the Fase catalog; with `kind` a phase is offered only to records of that kind, with `group` the filter lists it under that label), `poleFilter`, `situationFilter`, `archivedFilter` with their callbacks, and `onBulkUnarchive` (Desarquivar in the action bar).
+
+## Records
+
+| Record | Fields |
+| --- | --- |
+| `LegalMatter` | `id`, `title`, `kind` (`'lawsuit' \| 'matter'`), `number`, `phaseId`, `clients`, `ownerId`, `nextDeadline` (`{ label, tone } \| null`), `area`, `court`, `instance`, `pole`, `tagIds`, `archived`, `readOnly?` |
+| `LegalDeadline` | `id`, `title`, `lawsuitTitle`, `number`, `status`, `clients`, `ownerId`, `fatalDate`, `internalDate`, `daysLeft` (`{ label, tone } \| null`), `kind`, `readOnly?` |
+| `LegalPublication` | `id`, `title`, `lawsuitTitle`, `number`, `tribunal`, `availableOn`, `excerpt`, `lawyers`, `wait` |
+| `LegalContract` | `id`, `title`, `code`, `status`, `clients`, `ownerId`, `counterparty`, `type`, `endsOn`, `amountCents` |
+| `LegalFee` | `id`, `title`, `status`, `clients`, `ownerId`, `billingModel`, `amountCents` |
+| `LegalClient` | `id`, `title`, `status`, `ownerId`, `kind`, `contact`, `activeCases`, `contracts`, `clientSince` |
+
+A text that depends on a business rule arrives ready (`nextDeadline`, `daysLeft`, `wait`); the block computes no dates. A day-only date (`YYYY-MM-DD`) shows as that day in any `timeZone`.
+
+## Exports
+
+| Export | Kind | Description |
+| --- | --- | --- |
+| `Legal` | `component` | The legal collection. |
+| `legalContexts`, `legalModes` | `const` | The six contexts and the two layouts. |
+| `legalDefaultVisibleColumns`, `legalViews` | `const` | The default columns and the fixed views of each context. |
+| `legalMatterColumns`, `legalDeadlineColumns`, `legalPublicationColumns`, `legalContractColumns`, `legalFeeColumns`, `legalClientColumns` | `const` | Every column of a context in the table order. |
+| `legalDeadlineStatuses`, `legalContractStatuses`, `legalFeeStatuses`, `legalClientStatuses` | `const` | The fixed statuses in their order. |
+| `LegalProps` and one `Legal<Context>Props` per context, the records, column, view and sort unions, `LegalPreference`, `LegalLabels`, `LegalLabelsOverride` | `type` | The props, the data and the labels. |
