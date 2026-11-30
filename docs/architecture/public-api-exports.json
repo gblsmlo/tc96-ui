@@ -594,6 +594,12 @@
     "ScatterChart",
     "ScatterChartProps"
   ],
+  "page": [
+    "PageWithSidebar",
+    "PageWithSidebarProps",
+    "PageWithoutSidebar",
+    "PageWithoutSidebarProps"
+  ],
   "patterns": [
     "Achievement",
     "AchievementsWidget",
@@ -1070,6 +1076,10 @@
     "MetricPillTone",
     "MetricWidget",
     "MetricWidgetProps",
+    "PageWithSidebar",
+    "PageWithSidebarProps",
+    "PageWithoutSidebar",
+    "PageWithoutSidebarProps",
     "PaginatedTable",
     "PeopleProperty",
     "PeoplePropertyLabels",
