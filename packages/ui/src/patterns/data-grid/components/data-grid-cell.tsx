@@ -121,7 +121,10 @@ export function DataGridCell<TData extends RowData>({
     case 'date': {
       return (
         <span className={cn('block truncate px-1', align)}>
-          {formatDate(value)}
+          {formatDate(value, {
+            locale: meta.locale,
+            timeZone: meta.timeZone,
+          })}
         </span>
       )
     }

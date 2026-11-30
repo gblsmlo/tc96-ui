@@ -2,6 +2,7 @@
 
 import { DragDropProvider, DragOverlay } from '@dnd-kit/react'
 import { calendarDateKey, calendarRange } from '@tc96/ui/helpers/calendar-date'
+import { formatDate } from '@tc96/ui/helpers/date'
 import { toZonedDateTime } from '@tc96/ui/helpers/zoned-date-time'
 import type { ReactNode } from 'react'
 import { useLayoutEffect, useMemo, useRef } from 'react'
@@ -345,43 +346,22 @@ export function CalendarView<TRecord>({
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour)
 
 function createLabelFormatters(locale: string, timeZone: string) {
-  // A CalendarDate já está no fuso da view; formatar em UTC evita que o
-  // Intl desloque o dia uma segunda vez.
-  const asUtcDate = (date: CalendarDate) =>
-    new Date(Date.UTC(date.year, date.month - 1, date.day))
-  const weekday = new Intl.DateTimeFormat(locale, {
-    timeZone: 'UTC',
-    weekday: 'short',
-  })
-  const full = new Intl.DateTimeFormat(locale, {
-    dateStyle: 'full',
-    timeZone: 'UTC',
-  })
-  const month = new Intl.DateTimeFormat(locale, {
-    month: 'long',
-    timeZone: 'UTC',
-    year: 'numeric',
-  })
-  const offset = new Intl.DateTimeFormat(locale, {
-    timeZone,
-    timeZoneName: 'shortOffset',
-  })
+  const full = (date: CalendarDate) => formatDate(date, 'dateFull', { locale })
 
   return {
-    fullDate: (date: CalendarDate) => full.format(asUtcDate(date)),
-    monthTitle: (date: CalendarDate) => month.format(asUtcDate(date)),
+    fullDate: full,
+    monthTitle: (date: CalendarDate) =>
+      formatDate(date, 'monthLong', { locale }),
     rangeTitle: (range: readonly CalendarDate[]) => {
       const first = range[0]
       const last = range[range.length - 1]
       if (!first || !last) return ''
 
-      return range.length === 1
-        ? full.format(asUtcDate(first))
-        : `${full.format(asUtcDate(first))} – ${full.format(asUtcDate(last))}`
+      return range.length === 1 ? full(first) : `${full(first)} – ${full(last)}`
     },
     timeZoneLabel: (instant: Date) =>
-      offset.formatToParts(instant).find((part) => part.type === 'timeZoneName')
-        ?.value ?? '',
-    weekdayShort: (date: CalendarDate) => weekday.format(asUtcDate(date)),
+      formatDate(instant, 'timeZoneOffset', { locale, timeZone }),
+    weekdayShort: (date: CalendarDate) =>
+      formatDate(date, 'weekday', { locale }),
   }
 }

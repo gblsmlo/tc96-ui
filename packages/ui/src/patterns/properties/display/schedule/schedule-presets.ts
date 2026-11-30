@@ -5,6 +5,8 @@ import {
   SunHorizonIcon,
   SunIcon,
 } from '@phosphor-icons/react'
+import { calendarDateFromDate } from '@tc96/ui/helpers/calendar-date'
+import { type DateFormat, formatDate } from '@tc96/ui/helpers/date'
 import type { PropertyIcon } from '../../shared/property-catalog'
 import type { SchedulePropertyLabels } from '../../shared/property-labels'
 import { addLocalDays } from './schedule-value'
@@ -32,14 +34,14 @@ export function buildSchedulePresets(
   labels: SchedulePropertyLabels,
   locale: string,
 ): readonly SchedulePreset[] {
-  const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short' })
-  const weekdayAndDay = new Intl.DateTimeFormat(locale, {
-    day: 'numeric',
-    month: 'short',
-    weekday: 'short',
-  })
-  const hint = (format: Intl.DateTimeFormat, date: Date) =>
-    capitalize(format.format(date).replaceAll('.', ''), locale)
+  const hint = (format: DateFormat, date: Date) =>
+    capitalize(
+      formatDate(calendarDateFromDate(date), format, { locale }).replaceAll(
+        '.',
+        '',
+      ),
+      locale,
+    )
 
   const tomorrow = addLocalDays(today, 1)
   const weekend = nextWeekday(today, SATURDAY)
@@ -48,25 +50,25 @@ export function buildSchedulePresets(
   return [
     {
       day: today,
-      hint: hint(weekday, today),
+      hint: hint('weekday', today),
       icon: CalendarBlankIcon,
       label: labels.today,
     },
     {
       day: tomorrow,
-      hint: hint(weekday, tomorrow),
+      hint: hint('weekday', tomorrow),
       icon: SunIcon,
       label: labels.tomorrow,
     },
     {
       day: weekend,
-      hint: hint(weekday, weekend),
+      hint: hint('weekday', weekend),
       icon: SunHorizonIcon,
       label: labels.thisWeekend,
     },
     {
       day: nextWeek,
-      hint: hint(weekdayAndDay, nextWeek),
+      hint: hint('weekdayDay', nextWeek),
       icon: CalendarIcon,
       label: labels.nextWeek,
     },

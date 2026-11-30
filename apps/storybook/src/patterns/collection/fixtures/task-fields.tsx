@@ -1,4 +1,6 @@
 import { Checkbox } from '@tc96/ui/checkbox'
+import { calendarDateKey } from '@tc96/ui/helpers/calendar-date'
+import { toZonedDateTime } from '@tc96/ui/helpers/zoned-date-time'
 import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   createSelectColumn,
@@ -84,14 +86,8 @@ export function AssigneeField({
   )
 }
 
-export const dayKeyFormatter = new Intl.DateTimeFormat('en-CA', {
-  day: '2-digit',
-  month: '2-digit',
-  timeZone: TIME_ZONE,
-  year: 'numeric',
-})
-
-export const dayKey = (iso: string) => dayKeyFormatter.format(new Date(iso))
+export const dayKey = (iso: string) =>
+  calendarDateKey(toZonedDateTime(new Date(iso), TIME_ZONE).date)
 
 export const dueOf = (task: Task) => task.end ?? task.start
 

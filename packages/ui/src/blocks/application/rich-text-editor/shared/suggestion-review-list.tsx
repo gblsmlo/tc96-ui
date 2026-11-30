@@ -2,6 +2,7 @@ import { CheckIcon, XIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
 import { Badge } from '@tc96/ui/badge'
 import { Button } from '@tc96/ui/button'
+import { formatDate } from '@tc96/ui/helpers/date'
 import { getInitials } from '@tc96/ui/helpers/initials'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
@@ -30,11 +31,7 @@ export interface SuggestionReviewListProps {
   onSelect?: (id: string) => void
 }
 
-const defaultFormatTime = (date: Date) =>
-  new Intl.DateTimeFormat('pt-BR', {
-    dateStyle: 'short',
-    timeStyle: 'short',
-  }).format(date)
+const defaultFormatTime = (date: Date) => formatDate(date, 'dateTimeNumeric')
 
 const kindVariant = {
   delete: 'error',

@@ -36,7 +36,6 @@ export const notesLabels: Partial<RecordGroupActivity2Labels> = {
   add: 'Nova nota',
   empty: 'Nenhuma nota ainda',
   emptyPreview: 'Esta nota não tem conteúdo',
-  justNow: 'agora',
   loading: 'Carregando notas',
   title: 'Notas',
   untitled: 'Nota sem título',

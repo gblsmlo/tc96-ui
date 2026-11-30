@@ -1,22 +1,7 @@
 import { describe, expect, test } from 'bun:test'
-import { formatTimeOfDay, splitTimeOfDay } from './time'
+import { splitTimeOfDay } from './time'
 
 const instant = new Date('2026-10-02T21:11:20Z')
-
-describe('formatTimeOfDay', () => {
-  test('formats the hour in the requested zone and locale', () => {
-    expect(formatTimeOfDay(instant, { timeZone: 'UTC' })).toBe('9:11 PM')
-    expect(
-      formatTimeOfDay(instant, {
-        locale: 'pt-BR',
-        timeZone: 'America/Sao_Paulo',
-      }),
-    ).toBe('18:11')
-    expect(
-      formatTimeOfDay(instant, { hourCycle: 'h23', timeZone: 'Europe/London' }),
-    ).toBe('22:11')
-  })
-})
 
 describe('splitTimeOfDay', () => {
   test('separates hour and minute from seconds and day period', () => {

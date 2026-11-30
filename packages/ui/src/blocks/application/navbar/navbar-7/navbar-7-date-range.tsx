@@ -5,6 +5,8 @@ import { ptBR } from '@daypicker/react/locale'
 import { CalendarBlankIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { Calendar } from '@tc96/ui/calendar'
+import { calendarDateFromDate } from '@tc96/ui/helpers/calendar-date'
+import { formatDate, formatDateRange } from '@tc96/ui/helpers/date'
 import { Popover, PopoverPopup, PopoverTrigger } from '@tc96/ui/popover'
 import { type ReactElement, useState } from 'react'
 import type { Navbar7Range } from './types'
@@ -19,9 +21,15 @@ interface Navbar7DateRangeProps {
 }
 
 const formatRange = (range: Navbar7Range, locale: string): string | null => {
-  const formatter = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' })
-  if (range.from && range.to) return formatter.formatRange(range.from, range.to)
-  if (range.from) return formatter.format(range.from)
+  if (range.from && range.to)
+    return formatDateRange(
+      calendarDateFromDate(range.from),
+      calendarDateFromDate(range.to),
+      'date',
+      { locale },
+    )
+  if (range.from)
+    return formatDate(calendarDateFromDate(range.from), 'date', { locale })
   return null
 }
 

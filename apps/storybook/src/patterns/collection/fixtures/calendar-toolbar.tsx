@@ -4,6 +4,7 @@ import {
   type Icon as PhosphorIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
+import { formatDate, formatDateRange } from '@tc96/ui/helpers/date'
 import {
   MenuCheckboxItem,
   MenuGroup,
@@ -53,32 +54,14 @@ const shiftDate = (
   return addCalendarDays({ ...date, day: 1, month: date.month + step }, 0)
 }
 
-const asUtcDate = (date: CalendarDate) =>
-  new Date(Date.UTC(date.year, date.month - 1, date.day))
-
-const dayFormatter = new Intl.DateTimeFormat(CALENDAR_LOCALE, {
-  dateStyle: 'full',
-  timeZone: 'UTC',
-})
-const weekFormatter = new Intl.DateTimeFormat(CALENDAR_LOCALE, {
-  day: 'numeric',
-  month: 'short',
-  timeZone: 'UTC',
-  year: 'numeric',
-})
-const monthFormatter = new Intl.DateTimeFormat(CALENDAR_LOCALE, {
-  month: 'long',
-  timeZone: 'UTC',
-  year: 'numeric',
-})
-
 const formatPeriod = (date: CalendarDate, mode: CalendarViewMode) => {
-  if (mode === 'day') return dayFormatter.format(asUtcDate(date))
-  if (mode === 'month') return monthFormatter.format(asUtcDate(date))
+  const locale = { locale: CALENDAR_LOCALE }
+  if (mode === 'day') return formatDate(date, 'dateFull', locale)
+  if (mode === 'month') return formatDate(date, 'monthLong', locale)
   const range = calendarRange(date, 'week', CALENDAR_WEEK_STARTS_ON)
   const first = range[0] ?? date
   const last = range[range.length - 1] ?? date
-  return weekFormatter.formatRange(asUtcDate(first), asUtcDate(last))
+  return formatDateRange(first, last, 'date', locale)
 }
 
 export const toggleValue = <TValue,>(

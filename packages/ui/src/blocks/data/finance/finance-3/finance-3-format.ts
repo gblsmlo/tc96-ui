@@ -1,4 +1,4 @@
-import { formatNumericDate } from '@tc96/ui/helpers/date'
+import { formatDate } from '@tc96/ui/helpers/date'
 import { formatAmount } from '@tc96/ui/helpers/format'
 import type { Finance3Direction, Finance3FormatProps } from './types'
 
@@ -50,7 +50,11 @@ export function createFinance3Formatter({
         signDisplay: 'auto',
         style: 'currency',
       }),
-    day: (day) => formatNumericDate(new Date(dayValue(day)), locale, 'UTC'),
+    day: (day) =>
+      formatDate(new Date(dayValue(day)), 'dateNumeric', {
+        locale,
+        timeZone: 'UTC',
+      }),
     dayValue,
     parseAmount: (text) => parseFinance3Amount(text, locale),
   }

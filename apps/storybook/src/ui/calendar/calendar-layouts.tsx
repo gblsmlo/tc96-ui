@@ -11,14 +11,7 @@ import {
   ComboboxPopup,
 } from '@tc96/ui/combobox'
 import { Field, FieldLabel } from '@tc96/ui/field'
-import {
-  addDays,
-  addMonths,
-  addYears,
-  formatLongDate,
-  formatMediumDate,
-  formatWeekdayAndDay,
-} from '@tc96/ui/helpers/date'
+import { addDays, addMonths, addYears, formatDate } from '@tc96/ui/helpers/date'
 import { Popover, PopoverPopup, PopoverTrigger } from '@tc96/ui/popover'
 import { ScrollArea } from '@tc96/ui/scroll-area'
 import { Toggle } from '@tc96/ui/toggle'
@@ -155,11 +148,11 @@ export const PopoverRangeCalendar = () => {
         {date?.from ? (
           date.to ? (
             <>
-              {formatMediumDate(date.from, locale)} -{' '}
-              {formatMediumDate(date.to, locale)}
+              {formatDate(date.from, 'date', { locale })} -{' '}
+              {formatDate(date.to, 'date', { locale })}
             </>
           ) : (
-            formatMediumDate(date.from, locale)
+            formatDate(date.from, 'date', { locale })
           )
         ) : (
           <span>Pick a date range</span>
@@ -229,7 +222,7 @@ export const AppointmentPicker = () => {
           >
             <div className="flex flex-col gap-3 py-3 sm:pt-0 sm:pb-2">
               <div className="flex shrink-0 items-center font-medium text-sm sm:h-8 sm:px-5">
-                {formatWeekdayAndDay(date, locale)}
+                {formatDate(date, 'dayFull', { locale })}
               </div>
               <ToggleGroup
                 className="grid w-full gap-1.5 max-sm:grid-cols-2 sm:px-5"
@@ -327,7 +320,7 @@ export const FieldDatePicker = () => {
           render={<Button className="w-full justify-start" variant="outline" />}
         >
           <CalendarBlankIcon aria-hidden="true" />
-          {date ? formatLongDate(date, locale) : 'Pick a date'}
+          {date ? formatDate(date, 'dateLong', { locale }) : 'Pick a date'}
         </PopoverTrigger>
         <PopoverPopup>
           <Calendar

@@ -1,4 +1,5 @@
 import { Button } from '@tc96/ui/button'
+import { formatDate, parseDayOrInstant } from '@tc96/ui/helpers/date'
 import { cn } from '@tc96/utils'
 import { DataCollectionTitleCell } from '../../shared/collection/data-collection-record-parts'
 import {
@@ -44,14 +45,10 @@ const numericDateOf = (
   locale: string | undefined,
   timeZone: string | undefined,
 ) => {
-  const date = new Date(dateValueOf(value))
-  if (Number.isNaN(date.getTime())) return undefined
-  return new Intl.DateTimeFormat(locale, {
-    day: '2-digit',
-    month: '2-digit',
-    timeZone: calendarDay.test(value) ? 'UTC' : timeZone,
-    year: 'numeric',
-  }).format(date)
+  const date = parseDayOrInstant(value)
+  return date
+    ? formatDate(date, 'dateNumeric', { locale, timeZone })
+    : undefined
 }
 
 export function Legal6DeadlineField({

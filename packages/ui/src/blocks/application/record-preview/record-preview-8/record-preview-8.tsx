@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@tc96/ui/button'
-import { formatNumericDate, parseIsoDate } from '@tc96/ui/helpers/date'
+import { formatDate, parseIsoDate } from '@tc96/ui/helpers/date'
 import { PersonProperty } from '@tc96/ui/patterns/properties/display/person/person-property'
 import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
 import { RecordGroupRow } from '@tc96/ui/patterns/records/group/composition/record-group-row/record-group-row'
@@ -24,10 +24,14 @@ function formatDay(
   if (!value) return undefined
   if (dayOnlyPattern.test(value)) {
     const date = parseIsoDate(`${value}T12:00:00.000Z`)
-    return date ? formatNumericDate(date, locale, 'UTC') : undefined
+    return date
+      ? formatDate(date, 'dateNumeric', { locale, timeZone: 'UTC' })
+      : undefined
   }
   const date = parseIsoDate(value)
-  return date ? formatNumericDate(date, locale, timeZone) : undefined
+  return date
+    ? formatDate(date, 'dateNumeric', { locale, timeZone })
+    : undefined
 }
 
 export function RecordPreview8({

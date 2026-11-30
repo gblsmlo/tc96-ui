@@ -2,7 +2,7 @@
 
 import { DotsThreeIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
-import { formatNumericDate, parseIsoDate } from '@tc96/ui/helpers/date'
+import { formatDate, parseIsoDate } from '@tc96/ui/helpers/date'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
 import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
@@ -18,7 +18,9 @@ import type { RecordPreview9Props } from './types'
 
 function formatDay(value: string, locale: string) {
   const date = parseIsoDate(`${value}T12:00:00.000Z`)
-  return date ? formatNumericDate(date, locale, 'UTC') : undefined
+  return date
+    ? formatDate(date, 'dateNumeric', { locale, timeZone: 'UTC' })
+    : undefined
 }
 
 export function RecordPreview9({

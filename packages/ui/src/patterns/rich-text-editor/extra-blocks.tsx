@@ -11,6 +11,7 @@ import {
   TableRowPlugin,
 } from '@platejs/table/react'
 import { Checkbox } from '@tc96/ui/checkbox'
+import { formatDate, parseDayOrInstant } from '@tc96/ui/helpers/date'
 import { cn } from '@tc96/utils'
 import type { Path, SlateEditor } from 'platejs'
 import {
@@ -166,10 +167,8 @@ function HrElement(props: PlateElementProps): ReactElement {
 
 function DateElement(props: PlateElementProps): ReactElement {
   const iso = String(props.element.date ?? '')
-  const parsed = new Date(`${iso}T00:00:00`)
-  const label = Number.isNaN(parsed.getTime())
-    ? iso
-    : new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(parsed)
+  const parsed = parseDayOrInstant(iso)
+  const label = parsed ? formatDate(parsed, 'date') : iso
   return (
     <PlateElement
       {...props}

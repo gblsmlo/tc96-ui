@@ -2,6 +2,7 @@ import type {
   RichTextEditor5PlanEvent,
   RichTextEditor5Planner,
 } from '@tc96/ui/blocks/application/rich-text-editor/rich-text-editor-5'
+import { formatDate } from '@tc96/ui/helpers/date'
 import type { RichTextValue } from '@tc96/ui/patterns/rich-text-editor'
 
 export const rolloutAuthor = { id: 'ana', name: 'Ana Souza' }
@@ -14,11 +15,7 @@ export const rolloutAuthors = [
 export const rolloutDocumentName = 'Plano de lançamento'
 
 export const rolloutTime = (date: Date) =>
-  new Intl.DateTimeFormat('pt-BR', {
-    dateStyle: 'short',
-    timeStyle: 'short',
-    timeZone: 'UTC',
-  }).format(date)
+  formatDate(date, 'dateTimeNumeric', { locale: 'pt-BR', timeZone: 'UTC' })
 
 const paragraph = (text: string) => ({ children: [{ text }], type: 'p' })
 

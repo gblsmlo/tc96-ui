@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@tc96/ui/button'
-import { formatNumericDate, parseIsoDate } from '@tc96/ui/helpers/date'
+import { formatDate, parseIsoDate } from '@tc96/ui/helpers/date'
 import type {
   DatePropertyLabels,
   SelectPropertyLabels,
@@ -138,7 +138,9 @@ export function RecordGroupFinance1({
           labels={{ fallback: labels.notIssued }}
           value={
             issuedDate
-              ? labels.issuedOn(formatNumericDate(issuedDate, locale, timeZone))
+              ? labels.issuedOn(
+                  formatDate(issuedDate, 'dateNumeric', { locale, timeZone }),
+                )
               : null
           }
           variant="plain"
