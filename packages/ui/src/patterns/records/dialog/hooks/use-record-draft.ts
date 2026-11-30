@@ -3,7 +3,7 @@ import { type RefObject, useCallback, useRef, useState } from 'react'
 export interface RecordDraft<T extends object> {
   draft: T
   latest: RefObject<T>
-  reset: () => void
+  reset: (next?: T) => void
   update: (patch: Partial<T>) => void
 }
 
@@ -19,10 +19,13 @@ export function useRecordDraft<T extends object>(
     setDraft(latest.current)
   }, [])
 
-  const reset = useCallback(() => {
-    latest.current = initialDraft
-    setDraft(initialDraft)
-  }, [initialDraft])
+  const reset = useCallback(
+    (next?: T) => {
+      latest.current = next ?? initialDraft
+      setDraft(latest.current)
+    },
+    [initialDraft],
+  )
 
   return { draft, latest, reset, update }
 }
