@@ -209,7 +209,7 @@ export const blockNames = [
   'record-dialog-3',
   'record-dialog-4',
   'record-dialog-5',
-  'record-dialog-6',
+  'record-dialog-legal',
   'record-dialog-7',
   'record-group-activity-1',
   'record-group-activity-2',
@@ -428,7 +428,7 @@ export const blockSources: Record<BlockName, string> = {
   'record-dialog-3': 'application/record-dialog/record-dialog-3',
   'record-dialog-4': 'application/record-dialog/record-dialog-4',
   'record-dialog-5': 'application/record-dialog/record-dialog-5',
-  'record-dialog-6': 'application/record-dialog/record-dialog-6',
+  'record-dialog-legal': 'application/record-dialog/legal',
   'record-dialog-7': 'application/record-dialog/record-dialog-7',
   'record-group-activity-1':
     'application/record-group/activity/record-group-activity-1',
