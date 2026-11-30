@@ -1,10 +1,17 @@
-import { Tasks1, tasksListModes } from '@tc96/ui/blocks/data/tasks/tasks-1'
+import { Tasks1, tasksModes } from '@tc96/ui/blocks/data/tasks/tasks-1'
 import { useMemo, useState } from 'react'
 import {
   tasksLabelsPtBR,
   tasksSavePreferencePtBR,
 } from '../fixtures/tasks-labels.ts'
-import { kinds, now, people, tags, tasks } from '../fixtures/tasks-shared.ts'
+import {
+  kinds,
+  now,
+  people,
+  savedViews,
+  tags,
+  tasks,
+} from '../fixtures/tasks-shared.ts'
 import {
   type TasksStoryCallbacks,
   useTasksStory,
@@ -12,94 +19,57 @@ import {
 } from '../tasks-story.ts'
 import type { Tasks1Controls } from './tasks-1-controls.ts'
 
-export interface ComposedTasks1Props
+export interface ComposedTasks3Props
   extends Tasks1Controls,
     TasksStoryCallbacks {
+  error?: boolean
   onCreate?: () => void
-  onPageChange?: (page: number) => void
+  onSavedViewSelect?: (savedViewId: string | null) => void
+  pending?: boolean
 }
 
 const noop = () => undefined
 
-const pageSize = 6
-
-export const ComposedTasks1 = ({
-  bulkActions,
+export const ComposedTasks3 = ({
   create,
+  error = false,
   headerActions,
-  onCollapsedGroupIdsChange,
   onCreate,
-  onPageChange,
-  paginated,
+  onSavedViewSelect,
+  pending = false,
   title,
   ...controls
-}: Readonly<ComposedTasks1Props>) => {
-  const [page, setPage] = useState(1)
-  const [collapsedGroupIds, setCollapsedGroupIds] = useState<string[]>([])
-  const { matching, props } = useTasksStory({
-    ...controls,
-    bulk: bulkActions,
-    onQueryChange: () => setPage(1),
-    tasks,
-  })
+}: Readonly<ComposedTasks3Props>) => {
+  const { matching, props } = useTasksStory({ ...controls, tasks })
+  const [savedViewId, setSavedViewId] = useState<string | null>(null)
   const labels = useMemo(
     () => ({
       ...tasksLabelsPtBR,
       create,
-      pagination: 'Paginação de tarefas',
-      pageRange: (first: number, last: number, total: number) =>
-        total === 0 ? '0 de 0' : `${first}–${last} de ${total}`,
-      paginationButtons: {
-        first: 'Primeira página',
-        last: 'Última página',
-        next: 'Próxima página',
-        previous: 'Página anterior',
-      },
       savePreference: tasksSavePreferencePtBR,
-      description:
-        'Acompanhe prazos, prioridades e responsáveis de cada tarefa.',
       title,
     }),
     [create, title],
   )
-  const visible =
-    paginated && props.mode === 'list'
-      ? matching.slice((page - 1) * pageSize, page * pageSize)
-      : matching
 
   return (
     <Tasks1
-      {...withTasksModes(tasksListModes, props)}
-      collapsedGroupIds={collapsedGroupIds}
+      {...withTasksModes(tasksModes, props)}
+      error={error}
       kinds={kinds}
       labels={labels}
       now={now}
-      onCollapsedGroupIdsChange={(next) => {
-        setCollapsedGroupIds(next)
-        onCollapsedGroupIdsChange?.(next)
-      }}
       onCreate={headerActions ? (onCreate ?? noop) : undefined}
-      onGroupByChange={(next) => {
-        setCollapsedGroupIds([])
-        props.onGroupByChange(next)
+      onSavedViewSelect={(next) => {
+        setSavedViewId(next)
+        onSavedViewSelect?.(next)
       }}
-      onPageChange={(next) => {
-        setPage(next)
-        onPageChange?.(next)
-      }}
-      onSelectedIdsChange={bulkActions ? props.onSelectedIdsChange : undefined}
-      page={paginated ? page : undefined}
-      pageCount={
-        paginated
-          ? Math.max(1, Math.ceil(matching.length / pageSize))
-          : undefined
-      }
-      pageSize={paginated ? pageSize : undefined}
+      pending={pending}
       people={people}
-      selectedIds={bulkActions ? props.selectedIds : undefined}
+      savedViewId={savedViewId}
+      savedViews={savedViews}
       tags={tags}
-      tasks={visible}
-      total={paginated ? matching.length : undefined}
+      tasks={matching}
     />
   )
 }

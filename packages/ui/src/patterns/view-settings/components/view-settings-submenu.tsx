@@ -2,8 +2,11 @@
 
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 import {
+  MenuGroup,
+  MenuGroupLabel,
   MenuRadioGroup,
   MenuRadioItem,
+  MenuSeparator,
   MenuSub,
   MenuSubPopup,
   MenuSubTrigger,
@@ -16,7 +19,13 @@ export interface ViewSettingsOption<TValue extends string = string> {
   value: TValue
 }
 
+export interface ViewSettingsSubmenuAll {
+  label: string
+  onSelect: () => void
+}
+
 export interface ViewSettingsSubmenuProps<TValue extends string = string> {
+  all?: ViewSettingsSubmenuAll
   icon?: PhosphorIcon
   label: string
   onValueChange: (value: TValue) => void
@@ -24,7 +33,10 @@ export interface ViewSettingsSubmenuProps<TValue extends string = string> {
   value?: TValue
 }
 
+const allValue = 'all'
+
 export function ViewSettingsSubmenu<TValue extends string = string>({
+  all,
   icon: Icon,
   label,
   onValueChange,
@@ -32,6 +44,7 @@ export function ViewSettingsSubmenu<TValue extends string = string>({
   value,
 }: Readonly<ViewSettingsSubmenuProps<TValue>>): ReactElement {
   const current = options.find((option) => option.value === value)
+  const allChecked = Boolean(all) && value === undefined
 
   return (
     <MenuSub>
@@ -42,10 +55,24 @@ export function ViewSettingsSubmenu<TValue extends string = string>({
           className="flex-1 truncate text-end text-muted-foreground"
           data-slot="view-settings-current-value"
         >
-          {current?.label}
+          {current?.label ?? (allChecked ? all?.label : undefined)}
         </span>
       </MenuSubTrigger>
       <MenuSubPopup>
+        {all ? (
+          <>
+            <MenuGroup>
+              <MenuGroupLabel>{label}</MenuGroupLabel>
+              <MenuRadioGroup
+                onValueChange={() => all.onSelect()}
+                value={allChecked ? allValue : null}
+              >
+                <MenuRadioItem value={allValue}>{all.label}</MenuRadioItem>
+              </MenuRadioGroup>
+            </MenuGroup>
+            <MenuSeparator />
+          </>
+        ) : null}
         <MenuRadioGroup
           onValueChange={(next: TValue) => onValueChange(next)}
           value={value ?? null}

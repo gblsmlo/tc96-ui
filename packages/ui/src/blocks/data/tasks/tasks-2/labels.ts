@@ -1,11 +1,12 @@
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import { defaultTasksLabels, resolveTasksLabels } from '../shared/labels'
 import type { Tasks2Labels, Tasks2LabelsOverride } from './types'
 
-export const defaultTasks2Labels: Tasks2Labels = {
+export const defaultTasks4Labels: Tasks2Labels = {
   ...defaultTasksLabels,
-  description: 'Track the due dates, priorities and assignees of each task.',
+  savePreference: enVocabularyLabels.viewSettings.savePreference,
 }
 
-export const resolveTasks2Labels = (
+export const resolveTasks4Labels = (
   labels: Tasks2LabelsOverride | undefined,
-): Tasks2Labels => resolveTasksLabels(defaultTasks2Labels, labels)
+): Tasks2Labels => resolveTasksLabels(defaultTasks4Labels, labels)

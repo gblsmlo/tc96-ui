@@ -4,9 +4,10 @@ import {
   EnvelopeOpenIcon,
   TagIcon,
 } from '@phosphor-icons/react'
-import { FilterRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-filter-submenu'
-import { SortRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-sort-submenu'
-import { ViewSettingsSection } from '@tc96/ui/patterns/view-settings/components'
+import {
+  ViewSettingsSection,
+  ViewSettingsSubmenu,
+} from '@tc96/ui/patterns/view-settings/components'
 import {
   inbox1KindsOf,
   inbox1ReadFilters,
@@ -35,10 +36,10 @@ export interface Inbox1SettingsProps {
   sort: Inbox1Sort
 }
 
-const pick = <TValue extends string>(
+const textOptions = <TValue extends string>(
   values: readonly TValue[],
-  value: string,
-): TValue | null => values.find((item) => item === value) ?? null
+  labelOf: Readonly<Record<TValue, string>>,
+) => values.map((value) => ({ label: labelOf[value], value }))
 
 export function Inbox1Settings({
   category,
@@ -57,48 +58,47 @@ export function Inbox1Settings({
   return (
     <>
       <ViewSettingsSection label={labels.sort}>
-        <SortRadioSubmenu<Inbox1Sort>
+        <ViewSettingsSubmenu<Inbox1Sort>
           icon={ArrowsDownUpIcon}
           label={labels.sortBy}
           onValueChange={onSortChange}
-          options={inbox1Sorts.map(
-            (item) => [item, labels.sorts[item]] as const,
-          )}
+          options={textOptions(inbox1Sorts, labels.sorts)}
           value={sort}
         />
       </ViewSettingsSection>
       <ViewSettingsSection label={labels.filters}>
-        <FilterRadioSubmenu
-          clearLabel={labels.allReadStates}
+        <ViewSettingsSubmenu<Inbox1ReadFilter>
+          all={{
+            label: labels.allReadStates,
+            onSelect: () => onReadFilterChange(null),
+          }}
           icon={EnvelopeOpenIcon}
           label={labels.readFilter}
-          onValueChange={(value) =>
-            onReadFilterChange(pick(inbox1ReadFilters, value))
-          }
-          options={inbox1ReadFilters.map(
-            (item) => [item, labels.readFilters[item]] as const,
-          )}
-          value={readFilter ?? ''}
+          onValueChange={onReadFilterChange}
+          options={textOptions(inbox1ReadFilters, labels.readFilters)}
+          value={readFilter ?? undefined}
         />
-        <FilterRadioSubmenu
-          clearLabel={labels.allKinds}
+        <ViewSettingsSubmenu<Inbox1Kind>
+          all={{
+            label: labels.allKinds,
+            onSelect: () => onKindFilterChange(null),
+          }}
           icon={TagIcon}
           label={labels.kind}
-          onValueChange={(value) => onKindFilterChange(pick(kinds, value))}
-          options={kinds.map((item) => [item, labels.kinds[item]] as const)}
-          value={kindFilter ?? ''}
+          onValueChange={onKindFilterChange}
+          options={textOptions(kinds, labels.kinds)}
+          value={kindFilter ?? undefined}
         />
-        <FilterRadioSubmenu
-          clearLabel={labels.anyDate}
+        <ViewSettingsSubmenu<Inbox1ReceivedFilter>
+          all={{
+            label: labels.anyDate,
+            onSelect: () => onReceivedFilterChange(null),
+          }}
           icon={ClockIcon}
           label={labels.receivedFilter}
-          onValueChange={(value) =>
-            onReceivedFilterChange(pick(inbox1ReceivedFilters, value))
-          }
-          options={inbox1ReceivedFilters.map(
-            (item) => [item, labels.receivedFilters[item]] as const,
-          )}
-          value={receivedFilter ?? ''}
+          onValueChange={onReceivedFilterChange}
+          options={textOptions(inbox1ReceivedFilters, labels.receivedFilters)}
+          value={receivedFilter ?? undefined}
         />
       </ViewSettingsSection>
     </>

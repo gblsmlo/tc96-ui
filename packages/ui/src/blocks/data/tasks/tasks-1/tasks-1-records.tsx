@@ -31,30 +31,30 @@ import {
   TasksTags,
 } from '../shared/tasks-fields'
 import { TasksListRowFields } from '../shared/tasks-records'
-import { tasks3LeadingWidth } from './tasks-3-options'
-import type { Tasks3Labels } from './types'
+import { tasks1LeadingWidth } from './tasks-1-options'
+import type { Tasks1Labels } from './types'
 
-export interface Tasks3ListHeaderSelection {
+export interface Tasks1ListHeaderSelection {
   checked: boolean
   indeterminate: boolean
   onCheckedChange: (checked: boolean) => void
 }
 
-export interface Tasks3ListHeaderProps {
-  labels: Tasks3Labels
-  selection?: Tasks3ListHeaderSelection
+export interface Tasks1ListHeaderProps {
+  labels: Tasks1Labels
+  selection?: Tasks1ListHeaderSelection
   onSort?: (column: TasksSortColumn) => void
   sort: TasksSort
   sortDirection: TasksSortDirection
 }
 
-export function Tasks3ListHeader({
+export function Tasks1ListHeader({
   labels,
   onSort,
   selection,
   sort,
   sortDirection,
-}: Readonly<Tasks3ListHeaderProps>) {
+}: Readonly<Tasks1ListHeaderProps>) {
   const sortable = (column: TasksSortColumn) => {
     const direction = sort === column ? sortDirection : null
     return {
@@ -65,12 +65,12 @@ export function Tasks3ListHeader({
   }
 
   return (
-    <ListViewHeader data-slot="tasks-3-list-header">
+    <ListViewHeader data-slot="tasks-1-list-header">
       {selection ? (
         <ListViewHeaderSelect
           aria-label={labels.selectAll}
           checked={selection.checked}
-          className={cn(tasks3LeadingWidth, '-me-0.5 ps-1')}
+          className={cn(tasks1LeadingWidth, '-me-0.5 ps-1')}
           indeterminate={selection.indeterminate}
           onCheckedChange={(checked) =>
             selection.onCheckedChange(checked === true)
@@ -79,7 +79,7 @@ export function Tasks3ListHeader({
       ) : (
         <ListViewHeaderCell
           always
-          className={cn(tasks3LeadingWidth, '-me-0.5 ps-1')}
+          className={cn(tasks1LeadingWidth, '-me-0.5 ps-1')}
         />
       )}
       <ListViewHeaderCell
@@ -99,11 +99,11 @@ export const renderTasks3ListRow =
     const selected = selectedIds.has(task.id)
     return (
       <ListRow
-        data-slot="tasks-3-row"
+        data-slot="tasks-1-row"
         interactive={Boolean(onOpen)}
         selected={selected}
       >
-        <ListRowLeading className={cn(tasks3LeadingWidth, '-me-0.5 ps-1')}>
+        <ListRowLeading className={cn(tasks1LeadingWidth, '-me-0.5 ps-1')}>
           {onSelectedChange ? (
             <ListRowSelect
               aria-label={labels.selectTask(task.title)}

@@ -13,6 +13,7 @@ import {
 } from '../../shared/collection/data-collection'
 import { DataCollectionFrame } from '../../shared/collection/data-collection-frame'
 import { dataCollectionLoadState } from '../../shared/collection/data-collection-load-state'
+import { DataCollectionViewSwitcher } from '../../shared/collection/data-collection-view-switcher'
 import {
   defaultDataCollectionLocale,
   defaultDataCollectionTimeZone,
@@ -52,14 +53,17 @@ import {
   findTasksPriority,
   type TasksFieldContext,
 } from '../shared/tasks-fields'
+import { renderTasksKanbanCard } from '../shared/tasks-records'
 import { createTasksSelectionActions } from '../shared/tasks-selection-actions'
-import { resolveTasks2Labels } from './labels'
-import { renderTasks2KanbanCard } from './tasks-2-records'
+import { resolveTasks4Labels } from './labels'
 import { Tasks2Skeleton } from './tasks-2-skeleton'
 import { Tasks2Toolbar } from './tasks-2-toolbar'
 import type { Tasks2Labels, Tasks2Props } from './types'
 
 type Tasks2Grouping = DataCollectionDefinition<TasksTask>['groupings'][number]
+
+const tasks2AllView = 'all'
+const tasks2Views = [tasks2AllView] as const
 
 const noPeople: NonNullable<Tasks2Props['people']> = []
 const noOptions: NonNullable<Tasks2Props['kinds']> = []
@@ -67,7 +71,7 @@ const noTags: NonNullable<Tasks2Props['tags']> = []
 const noIds: string[] = []
 const groupIcon = 'size-4'
 
-function createTasks2Groupings(
+function createTasks4Groupings(
   labels: Tasks2Labels,
   kinds: readonly TasksOption[],
 ): Tasks2Grouping[] {
@@ -168,6 +172,13 @@ export function Tasks2({
   onKindFilterChange,
   onTagsChange,
   onRetry,
+  onSavedViewCreate,
+  onSavedViewDelete,
+  onSavedViewDuplicate,
+  onSavedViewRename,
+  onSavedViewSelect,
+  onSavedViewUpdate,
+  onSavePreference,
   onSelectedIdsChange,
   onSortChange,
   onStatusChange,
@@ -176,6 +187,11 @@ export function Tasks2({
   pending,
   people = noPeople,
   priorityFilter: priorityFilterProp,
+  savedViewId,
+  savedViewModified,
+  savedViews,
+  savedViewsLoading,
+  savedViewsPending,
   selectedIds: selectedIdsProp,
   sort: sortProp,
   sortDirection: sortDirectionProp,
@@ -186,7 +202,7 @@ export function Tasks2({
   timeZone = defaultDataCollectionTimeZone,
   visibleColumns: visibleColumnsProp,
 }: Readonly<Tasks2Props>) {
-  const labels = useMemo(() => resolveTasks2Labels(labelsProp), [labelsProp])
+  const labels = useMemo(() => resolveTasks4Labels(labelsProp), [labelsProp])
   const [mountedAt] = useState(() => new Date())
   const now = useMemo(
     () => (nowProp ? new Date(nowProp) : mountedAt),
@@ -348,7 +364,7 @@ export function Tasks2({
   const activeGroupBy = mode === 'kanban' ? kanbanGroupBy : groupBy
 
   const groupings = useMemo(
-    () => createTasks2Groupings(labels, kinds),
+    () => createTasks4Groupings(labels, kinds),
     [kinds, labels],
   )
   const records = useMemo(
@@ -467,6 +483,7 @@ export function Tasks2({
           onPriorityFilterChange={
             onPriorityFilterChange ? setPriorityFilter : undefined
           }
+          onSavePreference={onSavePreference}
           onSortChange={onSortChange ? setSort : undefined}
           onStatusFilterChange={
             onStatusFilterChange ? setStatusFilter : undefined
@@ -480,6 +497,27 @@ export function Tasks2({
           sorts={sorts}
           statusFilter={statusFilter}
           visibleColumns={visibleColumns}
+          viewSwitcher={
+            <DataCollectionViewSwitcher<typeof tasks2AllView>
+              label={labels.viewList}
+              modified={savedViewModified}
+              onSavedViewCreate={onSavedViewCreate}
+              onSavedViewDelete={onSavedViewDelete}
+              onSavedViewDuplicate={onSavedViewDuplicate}
+              onSavedViewRename={onSavedViewRename}
+              onSavedViewSelect={onSavedViewSelect}
+              onSavedViewUpdate={onSavedViewUpdate}
+              onViewChange={() => onSavedViewSelect?.(null)}
+              savedViewId={savedViewId}
+              savedViewLabels={labels.savedViews}
+              savedViews={savedViews}
+              savedViewsLoading={savedViewsLoading}
+              savedViewsPending={savedViewsPending}
+              view={tasks2AllView}
+              viewLabels={{ [tasks2AllView]: labels.title }}
+              views={tasks2Views}
+            />
+          }
         />
       }
     >
@@ -502,7 +540,7 @@ export function Tasks2({
           }
           onGroupByChange={(next) => setGroupBy(pickGroupBy(next))}
           onOpen={openTask ? (task) => openTask(task.id) : undefined}
-          renderKanbanRecord={renderTasks2KanbanCard(context)}
+          renderKanbanRecord={renderTasksKanbanCard(context)}
           selectionActions={
             selectable
               ? ({ clearSelection, selectedCount, selectedRows }) => (
