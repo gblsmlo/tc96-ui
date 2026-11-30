@@ -62,8 +62,8 @@ export function TasksListRowFields({
     visibleColumns.has(column) && column !== groupBy
   return (
     <ListRowTrailing>
-      <ListRowField always className="gap-2">
-        {shows('kind') ? (
+      <ListRowField always>
+        {visibleColumns.has('kind') ? (
           <TasksKindField context={context} item={item} />
         ) : null}
         {shows('priority') ? (

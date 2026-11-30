@@ -164,11 +164,7 @@ export function DataCollectionListRow({
       </ListRowBody>
       {fields || actions ? (
         <ListRowTrailing>
-          {fields ? (
-            <ListRowField always className="gap-2">
-              {fields}
-            </ListRowField>
-          ) : null}
+          {fields ? <ListRowField always>{fields}</ListRowField> : null}
           {actions ? (
             <ListRowAction className="gap-1">{actions}</ListRowAction>
           ) : null}

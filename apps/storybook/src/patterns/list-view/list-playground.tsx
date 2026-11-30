@@ -118,7 +118,7 @@ function TaskListRow({
       {field || action ? (
         <ListRowTrailing>
           {field ? (
-            <ListRowField always className="gap-2">
+            <ListRowField always>
               <StatusField onChange={onChange} task={task} variant="plain" />
               <PriorityField onChange={onChange} task={task} variant="plain" />
               <DueField onChange={onChange} task={task} variant="plain" />

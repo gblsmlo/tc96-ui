@@ -116,7 +116,7 @@ export const renderContactListRow =
         </ListRowDescription>
       </ListRowBody>
       <ListRowTrailing>
-        <ListRowField always className="gap-2">
+        <ListRowField always>
           <StageField contact={contact} onChange={updateContact} />
           <EmailsField contact={contact} onChange={updateContact} />
           <TagsField contact={contact} onChange={updateContact} />

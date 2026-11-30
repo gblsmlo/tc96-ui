@@ -79,7 +79,7 @@ export function ListGroup<TRecord>({
       >
         <div
           className={cn(
-            'sticky z-20 flex min-h-9 items-center justify-between rounded-lg bg-card px-1',
+            'sticky z-20 flex min-h-9 items-center justify-between rounded-lg bg-card px-1.5',
             stickyBelowHeader ? 'top-9' : 'top-0',
           )}
           data-slot="list-group-header"
