@@ -4,12 +4,10 @@ export const violetBloom = {
   name: 'violet-bloom',
   title: 'Violet Bloom',
   source: 'tweakcn',
-  fonts: ['Plus Jakarta Sans', 'Lora', 'IBM Plex Mono'],
+  fonts: ['Plus Jakarta Sans', 'IBM Plex Mono'],
   typography: {
     'font-sans':
       '"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      'Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
     'letter-spacing': '-0.025em',

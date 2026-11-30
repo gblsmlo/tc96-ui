@@ -7,7 +7,6 @@ export const twincan = {
   typography: {
     'font-sans':
       'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif': 'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
     'font-heading': 'var(--font-sans)',
@@ -96,8 +95,6 @@ export const twincan = {
       'teal-foreground': 'var(--color-teal-600)',
       'switch-track': '--alpha(var(--color-black) / 45%)',
       code: 'var(--color-white)',
-      'code-foreground': 'var(--foreground)',
-      'code-highlight': '--alpha(var(--color-black) / 4%)',
     },
   },
   dark: {
@@ -180,8 +177,6 @@ export const twincan = {
       'teal-foreground': 'var(--color-teal-500)',
       'switch-track': '--alpha(var(--color-white) / 38%)',
       code: 'color-mix(in srgb, var(--background) 98%, var(--color-white))',
-      'code-foreground': 'var(--foreground)',
-      'code-highlight': '--alpha(var(--color-white) / 4%)',
     },
   },
 } satisfies ThemePreset

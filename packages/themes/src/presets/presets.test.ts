@@ -31,11 +31,7 @@ test('the default preset defines every token the others may leave out', () => {
 test('a preset loads only web fonts its stacks name first', () => {
   for (const preset of presets) {
     const { typography = {} } = preset
-    const named = webFonts([
-      typography['font-sans'],
-      typography['font-serif'],
-      typography['font-mono'],
-    ])
+    const named = webFonts([typography['font-sans'], typography['font-mono']])
     for (const font of preset.fonts ?? []) expect(named).toContain(font)
   }
 })

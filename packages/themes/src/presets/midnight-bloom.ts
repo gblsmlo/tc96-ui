@@ -4,12 +4,10 @@ export const midnightBloom = {
   name: 'midnight-bloom',
   title: 'Midnight Bloom',
   source: 'tweakcn',
-  fonts: ['Montserrat', 'Playfair Display', 'Source Code Pro'],
+  fonts: ['Montserrat', 'Source Code Pro'],
   typography: {
     'font-sans':
       'Montserrat, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      '"Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

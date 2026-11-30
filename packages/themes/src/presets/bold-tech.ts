@@ -4,12 +4,10 @@ export const boldTech = {
   name: 'bold-tech',
   title: 'Bold Tech',
   source: 'tweakcn',
-  fonts: ['Roboto', 'Playfair Display', 'Fira Code'],
+  fonts: ['Roboto', 'Fira Code'],
   typography: {
     'font-sans':
       'Roboto, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      '"Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

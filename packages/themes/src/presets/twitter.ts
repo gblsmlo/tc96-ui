@@ -8,7 +8,6 @@ export const twitter = {
   typography: {
     'font-sans':
       '"Open Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif': 'Georgia, ui-serif, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       'Menlo, ui-monospace, SFMono-Regular, Monaco, Consolas, "Liberation Mono", monospace',
   },

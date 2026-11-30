@@ -23,12 +23,7 @@ const rule = (selector: string, entries: [string, string][]) =>
 const sharedEntries = ({ typography, other }: ResolvedThemePreset) => {
   const entries: [string, string][] = []
   if (other.radius) entries.push(['--radius', other.radius])
-  for (const token of [
-    'font-sans',
-    'font-serif',
-    'font-mono',
-    'font-heading',
-  ] as const) {
+  for (const token of ['font-sans', 'font-mono', 'font-heading'] as const) {
     const value = typography[token]
     if (value) entries.push([`--${token}`, value])
   }

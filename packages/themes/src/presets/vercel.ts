@@ -8,7 +8,6 @@ export const vercel = {
   typography: {
     'font-sans':
       'Geist, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif': 'Georgia, ui-serif, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

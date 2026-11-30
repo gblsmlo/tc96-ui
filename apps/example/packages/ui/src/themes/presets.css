@@ -6,7 +6,6 @@
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     monospace;
@@ -80,8 +79,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--color-white);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark,
@@ -150,8 +147,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: color-mix(in srgb, var(--background) 98%, var(--color-white));
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="stone"],
@@ -160,7 +155,6 @@
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     monospace;
@@ -234,8 +228,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--color-white);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="stone"],
@@ -312,8 +304,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: color-mix(in srgb, var(--background) 98%, var(--color-white));
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="neutral"],
@@ -322,7 +312,6 @@
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     monospace;
@@ -396,8 +385,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--color-white);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="neutral"],
@@ -478,8 +465,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: color-mix(in srgb, var(--background) 98%, var(--color-white));
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="slate"],
@@ -488,7 +473,6 @@
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     monospace;
@@ -562,8 +546,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--color-white);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="slate"],
@@ -640,8 +622,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: color-mix(in srgb, var(--background) 98%, var(--color-white));
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="zinc"],
@@ -650,7 +630,6 @@
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     monospace;
@@ -724,8 +703,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--color-white);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="zinc"],
@@ -802,8 +779,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: color-mix(in srgb, var(--background) 98%, var(--color-white));
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="amber-minimal"],
@@ -812,9 +787,6 @@
   --font-sans:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
   --font-mono:
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -880,8 +852,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="amber-minimal"],
@@ -946,8 +916,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="amethyst-haze"],
@@ -956,8 +924,6 @@
   --font-sans:
     Geist, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    Lora, Georgia, ui-serif, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Fira Code", "Courier New", ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, "Liberation Mono", monospace;
@@ -1023,8 +989,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="amethyst-haze"],
@@ -1089,8 +1053,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="bold-tech"],
@@ -1099,9 +1061,6 @@
   --font-sans:
     Roboto, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
   --font-mono:
     "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -1167,8 +1126,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="bold-tech"],
@@ -1233,8 +1190,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="bubblegum"],
@@ -1243,8 +1198,6 @@
   --font-sans:
     Poppins, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -1310,8 +1263,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="bubblegum"],
@@ -1376,8 +1327,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="caffeine"],
@@ -1385,7 +1334,6 @@
   --radius: 0.5rem;
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
@@ -1451,8 +1399,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="caffeine"],
@@ -1517,8 +1463,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="candyland"],
@@ -1527,7 +1471,6 @@
   --font-sans:
     Poppins, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -1593,8 +1536,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="candyland"],
@@ -1659,8 +1600,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="catppuccin"],
@@ -1669,7 +1608,6 @@
   --font-sans:
     Montserrat, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif: Georgia, ui-serif, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -1735,8 +1673,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="catppuccin"],
@@ -1801,8 +1737,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="claude"],
@@ -1810,7 +1744,6 @@
   --radius: 0.5rem;
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
@@ -1876,8 +1809,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="claude"],
@@ -1942,8 +1873,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="claymorphism"],
@@ -1952,8 +1881,6 @@
   --font-sans:
     "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif:
-    Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -2019,8 +1946,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="claymorphism"],
@@ -2085,8 +2010,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="clean-slate"],
@@ -2095,8 +2018,6 @@
   --font-sans:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    Merriweather, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -2162,8 +2083,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="clean-slate"],
@@ -2228,8 +2147,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="cosmic-night"],
@@ -2238,7 +2155,6 @@
   --font-sans:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif: Georgia, ui-serif, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -2304,8 +2220,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="cosmic-night"],
@@ -2370,8 +2284,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="cyberpunk"],
@@ -2380,7 +2292,6 @@
   --font-sans:
     Outfit, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -2446,8 +2357,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="cyberpunk"],
@@ -2512,8 +2421,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="darkmatter"],
@@ -2522,7 +2429,6 @@
   --font-sans:
     "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -2588,8 +2494,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="darkmatter"],
@@ -2654,8 +2558,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="doom-64"],
@@ -2664,7 +2566,6 @@
   --font-sans:
     Oxanium, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -2730,8 +2631,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="doom-64"],
@@ -2796,8 +2695,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="elegant-luxury"],
@@ -2806,9 +2703,6 @@
   --font-sans:
     Poppins, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    "Libre Baskerville", ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
   --font-mono:
     "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -2874,8 +2768,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="elegant-luxury"],
@@ -2940,8 +2832,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="graphite"],
@@ -2950,7 +2840,6 @@
   --font-sans:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif: Georgia, ui-serif, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -3016,8 +2905,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="graphite"],
@@ -3082,8 +2969,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="kodama-grove"],
@@ -3091,9 +2976,6 @@
   --radius: 0.425rem;
   --font-sans:
     Merriweather, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-serif:
-    "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
   --font-mono:
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -3159,8 +3041,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="kodama-grove"],
@@ -3225,8 +3105,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="midnight-bloom"],
@@ -3235,9 +3113,6 @@
   --font-sans:
     Montserrat, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
   --font-mono:
     "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -3303,8 +3178,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="midnight-bloom"],
@@ -3369,8 +3242,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="mocha-mousse"],
@@ -3379,7 +3250,6 @@
   --font-sans:
     "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif: Georgia, ui-serif, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     Menlo, ui-monospace, SFMono-Regular, Monaco, Consolas, "Liberation Mono",
     monospace;
@@ -3445,8 +3315,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="mocha-mousse"],
@@ -3511,8 +3379,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="modern-minimal"],
@@ -3521,9 +3387,6 @@
   --font-sans:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
   --font-mono:
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -3589,8 +3452,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="modern-minimal"],
@@ -3655,17 +3516,12 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="mono"],
 [data-theme-preset="mono"] {
   --radius: 0rem;
   --font-sans:
-    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", monospace;
-  --font-serif:
     "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
   --font-mono:
@@ -3733,8 +3589,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="mono"],
@@ -3799,8 +3653,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="nature"],
@@ -3809,8 +3661,6 @@
   --font-sans:
     Montserrat, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    Merriweather, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -3876,8 +3726,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="nature"],
@@ -3942,8 +3790,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="neo-brutalism"],
@@ -3952,7 +3798,6 @@
   --font-sans:
     "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -4018,8 +3863,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="neo-brutalism"],
@@ -4084,8 +3927,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="northern-lights"],
@@ -4094,9 +3935,6 @@
   --font-sans:
     "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif:
-    "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
   --font-mono:
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -4162,8 +4000,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="northern-lights"],
@@ -4228,8 +4064,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="notebook"],
@@ -4238,7 +4072,6 @@
   --font-sans:
     "Architects Daughter", ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: Georgia, ui-serif, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Fira Code", "Courier New", ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, "Liberation Mono", monospace;
@@ -4305,8 +4138,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="notebook"],
@@ -4371,8 +4202,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="ocean-breeze"],
@@ -4381,8 +4210,6 @@
   --font-sans:
     "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -4448,8 +4275,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="ocean-breeze"],
@@ -4514,8 +4339,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="pastel-dreams"],
@@ -4524,9 +4347,6 @@
   --font-sans:
     "Open Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
   --font-mono:
     "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -4592,8 +4412,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="pastel-dreams"],
@@ -4658,17 +4476,12 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="perpetuity"],
 [data-theme-preset="perpetuity"] {
   --radius: 0.125rem;
   --font-sans:
-    "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", monospace;
-  --font-serif:
     "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
   --font-mono:
@@ -4736,8 +4549,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="perpetuity"],
@@ -4802,8 +4613,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="quantum-rose"],
@@ -4812,9 +4621,6 @@
   --font-sans:
     Quicksand, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
   --font-mono:
     "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -4880,8 +4686,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="quantum-rose"],
@@ -4946,8 +4750,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="retro-arcade"],
@@ -4956,7 +4758,6 @@
   --font-sans:
     Outfit, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -5022,8 +4823,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="retro-arcade"],
@@ -5088,8 +4887,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="sage-garden"],
@@ -5098,8 +4895,6 @@
   --font-sans:
     Antic, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    Signifier, Georgia, ui-serif, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "JetBrains Mono", "Courier New", ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, "Liberation Mono", monospace;
@@ -5165,8 +4960,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="sage-garden"],
@@ -5231,17 +5024,12 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="soft-pop"],
 [data-theme-preset="soft-pop"] {
   --radius: 1rem;
   --font-sans:
-    "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  --font-serif:
     "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
   --font-mono:
@@ -5309,8 +5097,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="soft-pop"],
@@ -5375,8 +5161,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="solar-dusk"],
@@ -5385,8 +5169,6 @@
   --font-sans:
     Oxanium, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    Merriweather, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -5452,8 +5234,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="solar-dusk"],
@@ -5518,8 +5298,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="starry-night"],
@@ -5528,7 +5306,6 @@
   --font-sans:
     "Libre Baskerville", ui-serif, Georgia, Cambria, "Times New Roman", Times,
     serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
@@ -5594,8 +5371,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="starry-night"],
@@ -5660,8 +5435,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="sunset-horizon"],
@@ -5670,8 +5443,6 @@
   --font-sans:
     Montserrat, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    Merriweather, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -5737,8 +5508,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="sunset-horizon"],
@@ -5803,8 +5572,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="supabase"],
@@ -5813,7 +5580,6 @@
   --font-sans:
     Outfit, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     monospace;
@@ -5880,8 +5646,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="supabase"],
@@ -5946,8 +5710,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="t3-chat"],
@@ -5955,7 +5717,6 @@
   --radius: 0.5rem;
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
@@ -6021,8 +5782,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="t3-chat"],
@@ -6087,8 +5846,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="tangerine"],
@@ -6097,9 +5854,6 @@
   --font-sans:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif:
-    "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
   --font-mono:
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -6165,8 +5919,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="tangerine"],
@@ -6231,8 +5983,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="twitter"],
@@ -6241,7 +5991,6 @@
   --font-sans:
     "Open Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif: Georgia, ui-serif, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     Menlo, ui-monospace, SFMono-Regular, Monaco, Consolas, "Liberation Mono",
     monospace;
@@ -6307,8 +6056,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="twitter"],
@@ -6373,8 +6120,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="vercel"],
@@ -6383,7 +6128,6 @@
   --font-sans:
     Geist, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-serif: Georgia, ui-serif, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -6449,8 +6193,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="vercel"],
@@ -6515,8 +6257,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="vintage-paper"],
@@ -6525,8 +6265,6 @@
   --font-sans:
     "Libre Baskerville", ui-serif, Georgia, Cambria, "Times New Roman", Times,
     serif;
-  --font-serif:
-    Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -6592,8 +6330,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="vintage-paper"],
@@ -6658,8 +6394,6 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }
 
 :root[data-theme-preset="violet-bloom"],
@@ -6668,8 +6402,6 @@
   --font-sans:
     "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif:
-    Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
@@ -6736,8 +6468,6 @@
   --teal-foreground: var(--color-teal-600);
   --switch-track: --alpha(var(--color-black) / 45%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
 }
 
 .dark[data-theme-preset="violet-bloom"],
@@ -6802,6 +6532,4 @@
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
   --code: var(--card);
-  --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
 }

@@ -4,12 +4,10 @@ export const northernLights = {
   name: 'northern-lights',
   title: 'Northern Lights',
   source: 'tweakcn',
-  fonts: ['Plus Jakarta Sans', 'Source Serif 4', 'JetBrains Mono'],
+  fonts: ['Plus Jakarta Sans', 'JetBrains Mono'],
   typography: {
     'font-sans':
       '"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      '"Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

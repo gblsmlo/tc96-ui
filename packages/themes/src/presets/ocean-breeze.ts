@@ -4,12 +4,10 @@ export const oceanBreeze = {
   name: 'ocean-breeze',
   title: 'Ocean Breeze',
   source: 'tweakcn',
-  fonts: ['DM Sans', 'Lora', 'IBM Plex Mono'],
+  fonts: ['DM Sans', 'IBM Plex Mono'],
   typography: {
     'font-sans':
       '"DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      'Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },
