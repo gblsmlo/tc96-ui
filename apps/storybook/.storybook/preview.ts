@@ -136,6 +136,7 @@ const preview: Preview = {
         const roots = [
           'Get Started',
           'Theme',
+          'Primitives',
           'UI',
           'Patterns',
           'Blocks',
