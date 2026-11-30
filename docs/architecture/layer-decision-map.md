@@ -20,6 +20,21 @@ blocks  →  patterns  →  ui  →  utils          helpers: sem React; patterns
 | `blocks` | `@tc96/blocks` | `blocks` | `registry:block` | `Blocks` |
 | templates | nenhum (só Storybook, ADR 0004) | nenhum | nenhum | `Templates` |
 
+## Barra lateral do Storybook
+
+Decidido pelo dono em 2026-11-30. As raízes seguem a ordem do abstrato para o concreto, e cada uma só usa as anteriores.
+
+| Ordem | Raiz | Critério de entrada | Pode usar |
+| --- | --- | --- | --- |
+| 1 | `Introduction` | Texto: instalação, como usar, convenções | nada |
+| 2 | `Foundations` | Tokens: cor, tipografia, espaçamento, raio, sombra, movimento | nada |
+| 3 | `Primitives` | Uma peça única, construída sobre a Base UI ou de layout, sem nenhum domínio do produto: `Button`, `Input`, `Box`, `Stack`, `Slot` | Foundations |
+| 4 | `Patterns` | Junta dois ou mais primitivos, é importado como componente (tem API e props) e serve a mais de um caso | Primitives |
+| 5 | `Blocks` | Uma parte de página com conteúdo realista, copiada e adaptada, não importada | Primitives, Patterns |
+| 6 | `Templates` | Uma página inteira pronta para copiar | todas as anteriores |
+
+As raízes `Get Started`, `Theme` e `UI` são os nomes anteriores de `Introduction`, `Foundations` e `Primitives`. As stories que ainda estão nelas ficam até serem movidas; `Primitives/Button` e `Primitives/Input` são as primeiras na raiz nova. A ordem fica em `storySort`, em `apps/storybook/.storybook/preview.ts`.
+
 ## Mapa mental
 
 ```mermaid
