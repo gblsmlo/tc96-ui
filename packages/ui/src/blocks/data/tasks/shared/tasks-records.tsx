@@ -63,7 +63,7 @@ export function TasksListRowFields({
   return (
     <ListRowTrailing>
       <ListRowField always>
-        {visibleColumns.has('kind') ? (
+        {shows('kind') ? (
           <TasksKindField context={context} item={item} />
         ) : null}
         {shows('priority') ? (

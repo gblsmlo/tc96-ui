@@ -49,7 +49,7 @@ export function DataCollectionTitleCell({
     <span className="grid min-w-56 max-w-80 gap-0.5">
       <span className="truncate font-medium">{title}</span>
       {caption?.length ? (
-        <span className="truncate text-muted-foreground text-xs tabular-nums">
+        <span className="truncate text-muted-foreground tabular-nums">
           <DataCollectionCaption parts={caption} />
         </span>
       ) : null}

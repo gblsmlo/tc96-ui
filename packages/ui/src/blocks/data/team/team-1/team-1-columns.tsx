@@ -87,9 +87,7 @@ function MemberCell({
             </span>
           ) : null}
         </span>
-        <span className="truncate text-muted-foreground text-xs">
-          {member.email}
-        </span>
+        <span className="truncate text-muted-foreground">{member.email}</span>
       </span>
     </div>
   )

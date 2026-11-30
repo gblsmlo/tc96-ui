@@ -61,7 +61,7 @@ export function AccountCell({
       </IconFrame>
       <span className="grid min-w-0 gap-0.5">
         <span className="truncate font-medium">{account.name}</span>
-        <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs">
+        <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
           <span aria-hidden="true" className="text-foreground">
             <Avatar className="size-4">
               {owner.imageUrl ? (
@@ -104,7 +104,7 @@ export function RenewalCell({
       >
         {labels.due(urgency, renewal.dueInDays)}
       </span>
-      <span className="truncate text-muted-foreground text-xs tabular-nums">
+      <span className="truncate text-muted-foreground tabular-nums">
         {formatter.date(renewal.renewalDate)}
       </span>
     </span>
@@ -129,7 +129,7 @@ export function ArrCell({
       </span>
       <span
         className={cn(
-          'truncate text-xs tabular-nums',
+          'truncate tabular-nums',
           hasUpside
             ? cn('text-success-foreground', selectedText)
             : 'text-muted-foreground',
@@ -163,11 +163,9 @@ export function HealthCell({
             style={{ width: `${Math.min(Math.max(health, 0), 1) * 100}%` }}
           />
         </span>
-        <span className="text-muted-foreground text-xs tabular-nums">
-          {percent}
-        </span>
+        <span className="text-muted-foreground tabular-nums">{percent}</span>
       </div>
-      <span aria-hidden="true" className="text-muted-foreground text-xs">
+      <span aria-hidden="true" className="text-muted-foreground">
         {labels.health[level]}
       </span>
       <span className="sr-only">

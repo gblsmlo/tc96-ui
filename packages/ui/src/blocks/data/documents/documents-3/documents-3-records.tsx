@@ -116,7 +116,7 @@ export const renderDocuments3GalleryCard =
               <span className="min-w-0 truncate">{item.name}</span>
             )}
           </CardTitle>
-          <CardDescription className="truncate text-xs tabular-nums">
+          <CardDescription className="truncate tabular-nums">
             <DataCollectionCaption
               parts={[
                 ...(detail ? [detail] : []),

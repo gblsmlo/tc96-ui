@@ -71,7 +71,7 @@ export function CampaignCell({
       </IconFrame>
       <span className="grid min-w-0 gap-0.5">
         <span className="truncate font-medium">{campaign.name}</span>
-        <span className="flex items-center gap-1.5 text-muted-foreground text-xs">
+        <span className="flex items-center gap-1.5 text-muted-foreground">
           <span aria-hidden="true">{countryFlag(campaign.country)}</span>
           <span>{campaign.country.toUpperCase()}</span>
           <span aria-hidden="true">·</span>
@@ -101,7 +101,7 @@ export function DeltaText({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-0.5 text-xs tabular-nums',
+        'inline-flex items-center gap-0.5 tabular-nums',
         deltaTones[tone],
       )}
       data-delta={direction}
@@ -152,7 +152,7 @@ export function SpendCell({
   return (
     <span className="grid justify-items-end">
       <span className="tabular-nums">{formatter.money(campaign.spend)}</span>
-      <span className="text-muted-foreground text-xs tabular-nums">
+      <span className="text-muted-foreground tabular-nums">
         {labels.ofBudget(
           formatter.percent(
             campaign.budget > 0 ? campaign.spend / campaign.budget : 0,

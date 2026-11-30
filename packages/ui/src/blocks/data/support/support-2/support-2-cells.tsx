@@ -15,7 +15,7 @@ export function TicketCell({ ticket }: Readonly<{ ticket: Support2Ticket }>) {
   return (
     <span className="grid min-w-0 gap-0.5">
       <span className="truncate font-medium">{ticket.title}</span>
-      <span className="flex items-center gap-1.5 text-muted-foreground text-xs">
+      <span className="flex items-center gap-1.5 text-muted-foreground">
         <span className="tabular-nums">{ticket.code}</span>
         <span aria-hidden="true">·</span>
         <span className="truncate">{ticket.opened}</span>
@@ -41,7 +41,7 @@ export function RequesterCell({
       </Avatar>
       <span className="grid min-w-0 gap-0.5">
         <span className="truncate font-medium">{requester.name}</span>
-        <span className="truncate text-muted-foreground text-xs">
+        <span className="truncate text-muted-foreground">
           {requester.company}
         </span>
       </span>
@@ -58,9 +58,7 @@ export function SlaCell({ sla }: Readonly<{ sla: Support2Sla }>) {
       >
         {sla.label}
       </span>
-      <span className="truncate text-muted-foreground text-xs">
-        {sla.caption}
-      </span>
+      <span className="truncate text-muted-foreground">{sla.caption}</span>
     </span>
   )
 }

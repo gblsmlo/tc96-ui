@@ -91,7 +91,7 @@ function RowActions({ context, item }: CellProps) {
             <span className="grid">
               <span>{receivableLabels.contact}</span>
               {item.canContact ? null : (
-                <span className="text-muted-foreground text-xs">
+                <span className="text-muted-foreground">
                   {receivableLabels.noPhone}
                 </span>
               )}

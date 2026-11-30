@@ -40,7 +40,7 @@ function Projects3TitleCell({
           <Projects3ArchivedMark context={context} item={task} />
         </span>
         {task.description ? (
-          <span className="truncate text-muted-foreground text-xs">
+          <span className="truncate text-muted-foreground">
             {task.description}
           </span>
         ) : null}
