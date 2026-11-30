@@ -288,6 +288,7 @@ export const DueDatesMarkStatusAndNearDays: Story = {
         { ...behaviorItems[0], dueDate: dueDateFromToday(3), id: 'soon' },
         { ...behaviorItems[0], dueDate: null, id: 'none' },
       ]}
+      timeZone="UTC"
     />
   ),
   play: async ({ canvasElement }) => {

@@ -24,26 +24,13 @@ function timeFormatter(
 }
 
 /**
- * Formats the wall-clock time of an instant, such as `9:11 PM` or `21:11`.
- *
- * @param date - The instant to format.
- * @param options - Locale (defaults to `en-US`), IANA time zone (defaults to
- * the runtime's zone) and hour cycle (defaults to the locale's).
- */
-export function formatTimeOfDay(
-  date: Date,
-  options: TimeOfDayOptions = {},
-): string {
-  return timeFormatter(options, false).format(date)
-}
-
-/**
  * Splits a wall-clock time into the pieces a clock renders at different
  * weights: hour and minute, the seconds with their separator, and the day
  * period with its leading space.
  *
  * @param date - The instant to split.
- * @param options - See {@link formatTimeOfDay}.
+ * @param options - Locale (defaults to `en-US`), IANA time zone (defaults to
+ * the runtime's zone) and hour cycle (defaults to the locale's).
  * @returns For `en-US` at 21:11:20, `{ hourMinute: '9:11', second: ':20',
  * dayPeriod: ' PM' }`; `second` and `dayPeriod` are empty when the locale
  * omits them.

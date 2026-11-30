@@ -3,16 +3,17 @@ import {
   addDays,
   addMonths,
   addYears,
+  type dateFormats,
   dayOffsetInTimeZone,
-  formatDateTime,
-  formatLongDate,
-  formatMediumDate,
-  formatNumericDate,
+  defaultDateLocale,
+  defaultDateTimeZone,
+  formatDate,
+  formatDateRange,
   formatRelativeDay,
-  formatShortDate,
-  formatWeekdayAndDay,
+  formatRelativeTime,
   isValidDate,
   parseDateValue,
+  parseDayOrInstant,
   parseIsoDate,
   serializeIsoDay,
 } from './date'
@@ -71,98 +72,164 @@ describe('serializeIsoDay', () => {
   })
 })
 
-describe('formatShortDate', () => {
-  const date = new Date('2026-06-19T12:00:00.000Z')
+describe('defaults', () => {
+  test('writes in Portuguese and shows instants in the viewer zone', () => {
+    expect(defaultDateLocale).toBe('pt-BR')
+    expect(defaultDateTimeZone).toBeUndefined()
+  })
+})
 
-  test('shows day and short month in the locale', () => {
-    expect(formatShortDate(date, 'en-US', 'UTC')).toBe('Jun 19')
-    expect(formatShortDate(date, 'pt-BR', 'UTC')).toBe('19 de jun.')
+describe('formatDate', () => {
+  const instant = new Date('2026-06-19T17:30:00.000Z')
+  const zone = { timeZone: 'America/Sao_Paulo' }
+  const expected: Record<keyof typeof dateFormats, [string | RegExp, string]> =
+    {
+      date: ['Jun 19, 2026', '19 de jun. de 2026'],
+      dateFull: ['Friday, June 19, 2026', 'sexta-feira, 19 de junho de 2026'],
+      dateLong: ['June 19, 2026', '19 de junho de 2026'],
+      dateNumeric: ['06/19/2026', '19/06/2026'],
+      dateTimeLong: [
+        'June 19, 2026 at 2:30 PM',
+        '19 de junho de 2026 às 14:30',
+      ],
+      dateTimeNumeric: ['06/19/2026, 2:30 PM', '19/06/2026, 14:30'],
+      day: ['Jun 19', '19 de jun.'],
+      dayFull: ['Friday, June 19', 'sexta-feira, 19 de junho'],
+      dayNumeric: ['06/19', '19/06'],
+      dayTime: [/^Jun 19(?: at|,) 2:30 PM$/, '19 de jun., 14:30'],
+      month: ['Jun 2026', 'jun. de 2026'],
+      monthLong: ['June 2026', 'junho de 2026'],
+      monthName: ['Jun', 'jun.'],
+      time: ['2:30 PM', '14:30'],
+      timeZoneOffset: ['GMT-3', 'GMT-3'],
+      weekday: ['Fri', 'sex.'],
+      weekdayDay: ['Fri, Jun 19', 'sex., 19 de jun.'],
+    }
+
+  for (const [format, [english, portuguese]] of Object.entries(expected))
+    test(`writes ${format} in each locale`, () => {
+      const name = format as keyof typeof dateFormats
+      const written = formatDate(instant, name, { ...zone, locale: 'en-US' })
+      if (typeof english === 'string') expect(written).toBe(english)
+      else expect(written).toMatch(english)
+      expect(formatDate(instant, name, { ...zone, locale: 'pt-BR' })).toBe(
+        portuguese,
+      )
+    })
+
+  test('writes in Portuguese when no locale is given', () => {
+    expect(formatDate(instant, 'day', zone)).toBe('19 de jun.')
   })
 
-  test('projects into the time zone when one is given', () => {
+  test('shows an instant in the given time zone', () => {
     const lateNight = new Date('2026-06-19T02:00:00.000Z')
-    expect(formatShortDate(lateNight, 'en-US', 'UTC')).toBe('Jun 19')
-    expect(formatShortDate(lateNight, 'en-US', 'America/Sao_Paulo')).toBe(
+    expect(
+      formatDate(lateNight, 'day', { locale: 'en-US', timeZone: 'UTC' }),
+    ).toBe('Jun 19')
+    expect(formatDate(lateNight, 'day', { ...zone, locale: 'en-US' })).toBe(
       'Jun 18',
     )
   })
-})
 
-describe('formatNumericDate', () => {
-  const date = new Date('2026-11-09T12:00:00.000Z')
-
-  test('shows two-digit day and month with the full year in the locale', () => {
-    expect(formatNumericDate(date, 'pt-BR', 'UTC')).toBe('09/11/2026')
-    expect(formatNumericDate(date, 'en-US', 'UTC')).toBe('11/09/2026')
+  test('never moves a calendar day, whatever the time zone', () => {
+    const day = { day: 19, month: 6, year: 2026 }
+    expect(
+      formatDate(day, 'date', {
+        locale: 'en-US',
+        timeZone: 'Pacific/Honolulu',
+      }),
+    ).toBe('Jun 19, 2026')
+    expect(
+      formatDate(day, 'date', {
+        locale: 'en-US',
+        timeZone: 'Pacific/Kiritimati',
+      }),
+    ).toBe('Jun 19, 2026')
   })
 
-  test('projects into the time zone when one is given', () => {
-    const lateNight = new Date('2026-11-09T02:00:00.000Z')
-    expect(formatNumericDate(lateNight, 'pt-BR', 'UTC')).toBe('09/11/2026')
-    expect(formatNumericDate(lateNight, 'pt-BR', 'America/Sao_Paulo')).toBe(
-      '08/11/2026',
+  test('pads the hour only on a 24-hour clock', () => {
+    const morning = new Date('2026-06-19T09:05:00.000Z')
+    expect(
+      formatDate(morning, 'time', { locale: 'pt-BR', timeZone: 'UTC' }),
+    ).toBe('09:05')
+    expect(
+      formatDate(morning, 'time', { locale: 'en-US', timeZone: 'UTC' }),
+    ).toBe('9:05 AM')
+  })
+
+  test('follows the hour cycle when one is given', () => {
+    expect(formatDate(instant, 'time', { ...zone, hourCycle: 'h23' })).toBe(
+      '14:30',
     )
   })
 })
 
-describe('formatMediumDate', () => {
-  const date = new Date('2026-10-20T12:00:00.000Z')
-
-  test('shows day, short month and year in the locale', () => {
-    expect(formatMediumDate(date, 'en-US', 'UTC')).toBe('Oct 20, 2026')
-    expect(formatMediumDate(date, 'pt-BR', 'UTC')).toBe('20 de out. de 2026')
+describe('formatDateRange', () => {
+  test('joins the parts both ends share', () => {
+    const from = { day: 19, month: 6, year: 2026 }
+    const to = { day: 24, month: 6, year: 2026 }
+    expect(formatDateRange(from, to, 'day', { locale: 'en-US' })).toBe(
+      'Jun 19 – 24',
+    )
+    expect(formatDateRange(from, to, 'day', { locale: 'pt-BR' })).toBe(
+      '19 – 24 de jun.',
+    )
   })
 
-  test('projects into the time zone when one is given', () => {
-    const lateNight = new Date('2026-10-20T02:00:00.000Z')
-    expect(formatMediumDate(lateNight, 'en-US', 'America/Sao_Paulo')).toBe(
-      'Oct 19, 2026',
-    )
+  test('shows two instants in the given time zone', () => {
+    expect(
+      formatDateRange(
+        new Date('2026-06-19T02:00:00.000Z'),
+        new Date('2026-07-02T02:00:00.000Z'),
+        'day',
+        { locale: 'en-US', timeZone: 'America/Sao_Paulo' },
+      ),
+    ).toBe('Jun 18 – Jul 1')
   })
 })
 
-describe('formatLongDate', () => {
-  const date = new Date('2026-10-20T12:00:00.000Z')
+describe('formatRelativeTime', () => {
+  const now = new Date('2026-06-19T12:00:00.000Z')
+  const at = (minutes: number) => new Date(now.getTime() + minutes * 60_000)
 
-  test('shows day, full month and year in the locale', () => {
-    expect(formatLongDate(date, 'en-US', 'UTC')).toBe('October 20, 2026')
-    expect(formatLongDate(date, 'pt-BR', 'UTC')).toBe('20 de outubro de 2026')
+  test('uses the largest whole unit up to days', () => {
+    expect(formatRelativeTime(at(0), now, 'en-US')).toBe('now')
+    expect(formatRelativeTime(at(-5), now, 'en-US')).toBe('5 minutes ago')
+    expect(formatRelativeTime(at(-120), now, 'en-US')).toBe('2 hours ago')
+    expect(formatRelativeTime(at(-3 * 24 * 60), now, 'en-US')).toBe(
+      '3 days ago',
+    )
+    expect(formatRelativeTime(at(90), now, 'en-US')).toBe('in 2 hours')
+  })
+
+  test('writes in Portuguese when no locale is given', () => {
+    expect(formatRelativeTime(new Date(now.getTime() - 300_000), now)).toBe(
+      'há 5 minutos',
+    )
+  })
+
+  test('writes in the given locale', () => {
+    expect(formatRelativeTime(at(0), now, 'pt-BR')).toBe('agora')
+    expect(formatRelativeTime(at(-5), now, 'pt-BR')).toBe('há 5 minutos')
   })
 })
 
-describe('formatDateTime', () => {
-  const date = new Date('2026-10-20T14:30:00.000Z')
-
-  test('shows the long date and the time of day in the locale', () => {
-    expect(formatDateTime(date, 'en-US', 'UTC')).toBe(
-      'October 20, 2026 at 2:30 PM',
-    )
-    expect(formatDateTime(date, 'pt-BR', 'UTC')).toBe(
-      '20 de outubro de 2026 às 14:30',
-    )
+describe('parseDayOrInstant', () => {
+  test('reads a date-only string as a calendar day', () => {
+    expect(parseDayOrInstant('2026-08-04')).toEqual({
+      day: 4,
+      month: 8,
+      year: 2026,
+    })
   })
 
-  test('projects into the time zone when one is given', () => {
-    expect(formatDateTime(date, 'pt-BR', 'America/Sao_Paulo')).toBe(
-      '20 de outubro de 2026 às 11:30',
-    )
-  })
-})
-
-describe('formatWeekdayAndDay', () => {
-  const date = new Date('2026-10-20T12:00:00.000Z')
-
-  test('shows the weekday name and the day in the locale', () => {
-    // ICU orders them per runtime: `Tuesday 20` on macOS, `20 Tuesday` on Linux.
-    const english = formatWeekdayAndDay(date, 'en-US', 'UTC')
-    const portuguese = formatWeekdayAndDay(date, 'pt-BR', 'UTC')
-
-    expect(english).toContain('Tuesday')
-    expect(english).toMatch(/\b20\b/)
-    expect(english).not.toMatch(/Oct|2026/)
-    expect(portuguese).toContain('terça-feira')
-    expect(portuguese).toMatch(/\b20\b/)
-    expect(portuguese).not.toMatch(/out|2026/)
+  test('reads other values as instants and rejects invalid ones', () => {
+    expect(
+      (parseDayOrInstant('2026-08-04T03:00:00.000Z') as Date).toISOString(),
+    ).toBe('2026-08-04T03:00:00.000Z')
+    expect(parseDayOrInstant(null)).toBeNull()
+    expect(parseDayOrInstant('')).toBeNull()
+    expect(parseDayOrInstant('banana')).toBeNull()
   })
 })
 
@@ -233,28 +300,35 @@ describe('formatter reuse', () => {
     return count
   }
 
-  test('builds one date formatter per helper, locale and time zone', () => {
+  test('builds one date formatter per format, locale, zone and cycle, plus one probe for a 24-hour clock', () => {
     const built = countConstructions('DateTimeFormat', () => {
-      formatShortDate(date, 'en-GB', 'Asia/Tokyo')
-      formatShortDate(date, 'en-GB', 'Asia/Tokyo')
-      formatShortDate(date, 'en-GB', 'Europe/Lisbon')
-      formatShortDate(date, 'en-GB')
-      formatShortDate(date, 'fr-FR', 'Asia/Tokyo')
-      formatMediumDate(date, 'en-GB', 'Asia/Tokyo')
-      formatNumericDate(date, 'en-GB', 'Asia/Tokyo')
-      formatNumericDate(date, 'en-GB', 'Asia/Tokyo')
-      formatLongDate(date, 'en-GB', 'Asia/Tokyo')
-      formatWeekdayAndDay(date, 'en-GB', 'Asia/Tokyo')
-      formatWeekdayAndDay(date, 'en-GB', 'Asia/Tokyo')
+      formatDate(date, 'day', { locale: 'en-GB', timeZone: 'Asia/Tokyo' })
+      formatDate(date, 'day', { locale: 'en-GB', timeZone: 'Asia/Tokyo' })
+      formatDate(date, 'day', { locale: 'en-GB', timeZone: 'Europe/Lisbon' })
+      formatDate(date, 'day', { locale: 'en-GB' })
+      formatDate(date, 'day', { locale: 'fr-FR', timeZone: 'Asia/Tokyo' })
+      formatDate(date, 'date', { locale: 'en-GB', timeZone: 'Asia/Tokyo' })
+      formatDate(date, 'time', { locale: 'en-GB', timeZone: 'Asia/Tokyo' })
+      formatDate(date, 'time', {
+        hourCycle: 'h12',
+        locale: 'en-GB',
+        timeZone: 'Asia/Tokyo',
+      })
+      formatDate(date, 'time', {
+        hourCycle: 'h12',
+        locale: 'en-GB',
+        timeZone: 'Asia/Tokyo',
+      })
     })
     expect(built).toBe(8)
   })
 
-  test('builds one relative day formatter per locale', () => {
+  test('builds one relative formatter per locale', () => {
     const built = countConstructions('RelativeTimeFormat', () => {
       formatRelativeDay(0, 'en-GB')
       formatRelativeDay(1, 'en-GB')
       formatRelativeDay(-1, 'fr-FR')
+      formatRelativeTime(date, date, 'en-GB')
     })
     expect(built).toBe(2)
   })

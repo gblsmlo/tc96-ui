@@ -5,6 +5,7 @@ import {
   calendarRange,
   parseCalendarDateKey,
 } from '@tc96/ui/helpers/calendar-date'
+import { formatDate, formatDateRange } from '@tc96/ui/helpers/date'
 import {
   fromZonedDateTime,
   toZonedDateTime,
@@ -61,9 +62,6 @@ export function shiftAgenda1Anchor(
   }
 }
 
-const asUtcDate = (date: CalendarDate) =>
-  new Date(Date.UTC(date.year, date.month - 1, date.day, 12))
-
 export interface Agenda1Formatters {
   dayKeyOf: (instant: string) => string
   dayLabel: (date: CalendarDate) => string
@@ -77,66 +75,25 @@ export function createAgenda1Formatters(
   timeZone: string,
   weekStartsOn: 0 | 1,
 ): Agenda1Formatters {
-  const dayTitle = new Intl.DateTimeFormat(locale, {
-    day: 'numeric',
-    month: 'short',
-    timeZone: 'UTC',
-  })
-  const monthShort = new Intl.DateTimeFormat(locale, {
-    month: 'short',
-    timeZone: 'UTC',
-  })
-  const monthTitle = new Intl.DateTimeFormat(locale, {
-    month: 'long',
-    timeZone: 'UTC',
-    year: 'numeric',
-  })
-  const groupDay = new Intl.DateTimeFormat(locale, {
-    day: 'numeric',
-    month: 'long',
-    timeZone: 'UTC',
-    weekday: 'long',
-  })
-  const entryDay = new Intl.DateTimeFormat(locale, {
-    day: 'numeric',
-    month: 'short',
-    timeZone,
-    weekday: 'short',
-  })
-  const entryTime = new Intl.DateTimeFormat(locale, {
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    month: 'short',
-    timeZone,
-    weekday: 'short',
-  })
-  const clock = new Intl.DateTimeFormat(locale, {
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone,
-  })
+  const zoned = { locale, timeZone }
 
   return {
     dayKeyOf: (instant) => agenda1TodayKey(new Date(instant), timeZone),
-    dayLabel: (date) => groupDay.format(asUtcDate(date)),
+    dayLabel: (date) => formatDate(date, 'dayFull', { locale }),
     periodTitle: (anchor, period) => {
-      if (period === 'day') return dayTitle.format(asUtcDate(anchor))
-      if (period === 'month') return monthTitle.format(asUtcDate(anchor))
+      if (period === 'day') return formatDate(anchor, 'day', { locale })
+      if (period === 'month') return formatDate(anchor, 'monthLong', { locale })
       const days = agenda1Range(anchor, 'week', weekStartsOn)
       const first = days[0] ?? anchor
       const last = days[days.length - 1] ?? anchor
-      const lastMonth = monthShort.format(asUtcDate(last))
-      if (first.month === last.month && first.year === last.year) {
-        return `${first.day} – ${last.day} de ${lastMonth}`
-      }
-      const firstMonth = monthShort.format(asUtcDate(first))
-      if (first.year === last.year) {
-        return `${first.day} de ${firstMonth} – ${last.day} de ${lastMonth}`
-      }
-      return `${first.day} de ${firstMonth} de ${first.year} – ${last.day} de ${lastMonth} de ${last.year}`
+      return formatDateRange(
+        first,
+        last,
+        first.year === last.year ? 'day' : 'date',
+        { locale },
+      )
     },
-    time: (instant) => clock.format(new Date(instant)),
+    time: (instant) => formatDate(new Date(instant), 'time', zoned),
     when: (entry, allDayLabel) => {
       const start = new Date(entry.start)
       const end = entry.end ? new Date(entry.end) : null
@@ -145,9 +102,16 @@ export function createAgenda1Formatters(
           end && end.getTime() > start.getTime()
             ? new Date(end.getTime() - 1)
             : start
-        return [entryDay.formatRange(start, lastDay), allDayLabel]
+        return [
+          formatDateRange(start, lastDay, 'weekdayDay', zoned),
+          allDayLabel,
+        ]
       }
-      return [end ? entryTime.formatRange(start, end) : entryTime.format(start)]
+      return [
+        end
+          ? formatDateRange(start, end, 'dayTime', zoned)
+          : formatDate(start, 'dayTime', zoned),
+      ]
     },
   }
 }

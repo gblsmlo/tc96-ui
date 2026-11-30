@@ -36,7 +36,7 @@ const [date, setDate] = useState<Date | undefined>()
     render={<Button className="w-full justify-start" variant="outline" />}
   >
     <CalendarIcon aria-hidden="true" />
-    {date ? formatLongDate(date, locale) : 'Pick a date'}
+    {date ? formatDate(date, 'dateLong', { locale }) : 'Pick a date'}
   </PopoverTrigger>
   <PopoverPopup aria-label="Choose a date">
     <Calendar mode="single" onSelect={setDate} selected={date} />

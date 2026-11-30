@@ -6,6 +6,12 @@ import {
   AlertTitle,
 } from '@tc96/ui/alert'
 import { Button } from '@tc96/ui/button'
+import {
+  type DateFormat,
+  type DateFormatOptions,
+  formatDate,
+  parseIsoDate,
+} from '@tc96/ui/helpers/date'
 import type { Legal8Labels } from './types'
 
 export interface Legal8StatusNoticeProps {
@@ -22,11 +28,11 @@ export interface Legal8StatusNoticeProps {
 
 const formatInstant = (
   value: string | null | undefined,
-  format: Intl.DateTimeFormat,
+  format: DateFormat,
+  options: DateFormatOptions,
 ) => {
-  if (!value) return null
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? null : format.format(date)
+  const date = parseIsoDate(value)
+  return date ? formatDate(date, format, options) : null
 }
 
 const noticeState = (pending: boolean, stopped: boolean) => {
@@ -45,18 +51,14 @@ export function Legal8StatusNotice({
   stoppedSince,
   timeZone,
 }: Readonly<Legal8StatusNoticeProps>) {
-  const stoppedDay = formatInstant(
-    stoppedSince,
-    new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeZone }),
-  )
-  const nextSweep = formatInstant(
-    nextSweepAt,
-    new Intl.DateTimeFormat(locale, {
-      dateStyle: 'short',
-      timeStyle: 'short',
-      timeZone,
-    }),
-  )
+  const stoppedDay = formatInstant(stoppedSince, 'dateNumeric', {
+    locale,
+    timeZone,
+  })
+  const nextSweep = formatInstant(nextSweepAt, 'dateTimeNumeric', {
+    locale,
+    timeZone,
+  })
   const stopped = stoppedDay !== null
 
   return (

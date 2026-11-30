@@ -5,6 +5,7 @@ import {
   ShapesIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
+import { formatDate, formatDateRange } from '@tc96/ui/helpers/date'
 import { MenuSeparator } from '@tc96/ui/menu'
 import {
   Action,
@@ -219,19 +220,6 @@ const appointmentRangeModes: readonly {
 const isAppointmentRangeMode = (value: string): value is CalendarViewMode =>
   appointmentRangeModes.some((mode) => mode.value === value)
 
-const appointmentMonthShort = new Intl.DateTimeFormat(APPOINTMENT_LOCALE, {
-  month: 'short',
-  timeZone: 'UTC',
-})
-const appointmentMonthYear = new Intl.DateTimeFormat(APPOINTMENT_LOCALE, {
-  month: 'long',
-  timeZone: 'UTC',
-  year: 'numeric',
-})
-
-const asUtcDate = (date: CalendarDate) =>
-  new Date(Date.UTC(date.year, date.month - 1, date.day))
-
 const shiftAppointmentDate = (
   date: CalendarDate,
   mode: CalendarViewMode,
@@ -249,24 +237,18 @@ export const formatAppointmentPeriod = (
   date: CalendarDate,
   mode: CalendarViewMode,
 ) => {
-  if (mode === 'day') {
-    return `${date.day} de ${appointmentMonthShort.format(asUtcDate(date))}`
-  }
-  if (mode === 'month') {
-    return appointmentMonthYear.format(asUtcDate(date))
-  }
+  const locale = { locale: APPOINTMENT_LOCALE }
+  if (mode === 'day') return formatDate(date, 'day', locale)
+  if (mode === 'month') return formatDate(date, 'monthLong', locale)
   const range = calendarRange(date, 'week', APPOINTMENT_WEEK_STARTS_ON)
   const first = range[0] ?? date
   const last = range[range.length - 1] ?? date
-  const lastMonth = appointmentMonthShort.format(asUtcDate(last))
-  if (first.month === last.month && first.year === last.year) {
-    return `${first.day} – ${last.day} de ${lastMonth}`
-  }
-  const firstMonth = appointmentMonthShort.format(asUtcDate(first))
-  if (first.year === last.year) {
-    return `${first.day} de ${firstMonth} – ${last.day} de ${lastMonth}`
-  }
-  return `${first.day} de ${firstMonth} de ${first.year} – ${last.day} de ${lastMonth} de ${last.year}`
+  return formatDateRange(
+    first,
+    last,
+    first.year === last.year ? 'day' : 'date',
+    locale,
+  )
 }
 
 export function AppointmentsToolbar() {

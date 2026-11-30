@@ -541,7 +541,7 @@ export const DateAndTime: UsageStory = {
   play: async ({ canvasElement }) => {
     await expect(
       within(canvasElement).getByRole('button', {
-        name: 'Agendamento: 19 de jun. de 2026, 14:30',
+        name: 'Agendamento: 19 de junho de 2026 às 14:30',
       }),
     ).toBeVisible()
   },

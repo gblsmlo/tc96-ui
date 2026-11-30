@@ -1,5 +1,6 @@
 import type { DateRange } from '@daypicker/react'
-import { formatShortDate, isValidDate } from '@tc96/ui/helpers/date'
+import { calendarDateFromDate } from '@tc96/ui/helpers/calendar-date'
+import { formatDate, formatDateRange, isValidDate } from '@tc96/ui/helpers/date'
 import {
   type DateRangePropertyLabels,
   defaultPropertyLabels,
@@ -17,12 +18,20 @@ export function formatDateRangeProperty(
   const from = formatEnd(value?.from, locale)
   const to = formatEnd(value?.to, locale)
 
-  if (from && to) return `${from} – ${to}`
+  if (value?.from && value.to && from && to)
+    return formatDateRange(
+      calendarDateFromDate(value.from),
+      calendarDateFromDate(value.to),
+      'day',
+      { locale },
+    )
   if (from) return `${fromLabel} ${from}`
   if (to) return `${untilLabel} ${to}`
   return fallback
 }
 
 function formatEnd(date: Date | undefined, locale: string): string | null {
-  return isValidDate(date) ? formatShortDate(date, locale) : null
+  return isValidDate(date)
+    ? formatDate(calendarDateFromDate(date), 'day', { locale })
+    : null
 }

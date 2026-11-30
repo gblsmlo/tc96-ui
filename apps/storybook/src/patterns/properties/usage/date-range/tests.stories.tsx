@@ -377,7 +377,7 @@ export const CampaignValidity: UsageStory = {
   play: async ({ canvasElement }) => {
     await expect(
       within(canvasElement).getByRole('button', {
-        name: 'Vigência da campanha: 19 de jun. – 26 de jun.',
+        name: 'Vigência da campanha: 19 – 26 de jun.',
       }),
     ).toBeVisible()
   },

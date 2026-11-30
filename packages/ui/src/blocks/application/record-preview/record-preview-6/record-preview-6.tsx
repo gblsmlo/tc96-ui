@@ -1,6 +1,6 @@
 'use client'
 
-import { formatMediumDate, parseIsoDate } from '@tc96/ui/helpers/date'
+import { formatDate, parseIsoDate } from '@tc96/ui/helpers/date'
 import { createAmountFormatter } from '@tc96/ui/helpers/format'
 import { DateProperty } from '@tc96/ui/patterns/properties/display/date/date-property'
 import { PersonProperty } from '@tc96/ui/patterns/properties/display/person/person-property'
@@ -145,7 +145,9 @@ export function RecordPreview6({
                 ariaLabel={labels.fields.due}
                 className={withoutValueIcon}
                 displayLabel={
-                  dueDate ? formatMediumDate(dueDate, locale, 'UTC') : undefined
+                  dueDate
+                    ? formatDate(dueDate, 'date', { locale, timeZone: 'UTC' })
+                    : undefined
                 }
                 labels={labels.date}
                 locale={locale}

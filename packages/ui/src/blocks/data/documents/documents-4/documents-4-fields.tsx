@@ -1,5 +1,5 @@
 import { PushPinIcon } from '@phosphor-icons/react'
-import { formatMediumDate, parseIsoDate } from '@tc96/ui/helpers/date'
+import { formatDate, parseIsoDate } from '@tc96/ui/helpers/date'
 import { IconFrame, type IconFrameSize } from '@tc96/ui/icon-frame'
 import { DataOwner } from '../../shared/properties/data-properties'
 import { documents4TypeIcons } from './documents-4-options'
@@ -37,7 +37,7 @@ export function formatDocuments4Updated(
 ): string {
   const date = parseIsoDate(value)
   if (!date) return value
-  return formatMediumDate(date, locale, timeZone)
+  return formatDate(date, 'date', { locale, timeZone })
 }
 
 export function Documents4TypeIcon({

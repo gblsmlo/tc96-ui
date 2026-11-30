@@ -1,3 +1,5 @@
+import { calendarDateFromDate } from '@tc96/ui/helpers/calendar-date'
+import { formatDate } from '@tc96/ui/helpers/date'
 import type { PropertyOption } from '../../shared/property-catalog'
 import {
   defaultPropertyLabels,
@@ -85,9 +87,10 @@ export function addLocalDays(date: Date, days: number): Date {
 }
 
 export function formatScheduleDay(date: Date, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' })
-    .format(date)
-    .replaceAll('.', '')
+  return formatDate(calendarDateFromDate(date), 'day', { locale }).replaceAll(
+    '.',
+    '',
+  )
 }
 
 export function formatScheduleProperty(

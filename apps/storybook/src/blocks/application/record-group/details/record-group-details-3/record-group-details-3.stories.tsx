@@ -43,7 +43,7 @@ export const RecordGroupDetails3: Story = {
     docs: {
       description: {
         story:
-          'The register of a record, read only: the ID with a copy button, the creation and update timestamps and the author. The block takes ISO timestamps with `locale` and `timeZone` and formats them with `Intl.DateTimeFormat`, so the consumer passes raw values instead of prepared strings. The rows are `RecordGroupRow` with the `properties` displays in `readOnly` and `plain`, because `RecordPreviewRegister` renders its own `RecordGroup`. The group shows no count, and while it loads the labels stay and the values become skeletons.',
+          'The register of a record, read only: the ID with a copy button, the creation and update timestamps and the author. The block takes ISO timestamps with `locale` and `timeZone` and formats them with the date formats of `@tc96/ui/helpers/date`, so the consumer passes raw values instead of prepared strings. The rows are `RecordGroupRow` with the `properties` displays in `readOnly` and `plain`, because `RecordPreviewRegister` renders its own `RecordGroup`. The group shows no count, and while it loads the labels stay and the values become skeletons.',
       },
     },
   },

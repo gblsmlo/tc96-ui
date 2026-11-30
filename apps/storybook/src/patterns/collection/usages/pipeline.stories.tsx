@@ -8,7 +8,7 @@ import {
   UsersIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { formatShortDate } from '@tc96/ui/helpers/date'
+import { formatDate } from '@tc96/ui/helpers/date'
 import { formatAmount } from '@tc96/ui/helpers/format'
 import {
   MenuCheckboxItem,
@@ -129,11 +129,10 @@ function DealCard({
         </CardField>
         <CardField icon={<CalendarBlankIcon aria-hidden />} label="Prazo">
           <time dateTime={deal.closeDate}>
-            {formatShortDate(
-              new Date(`${deal.closeDate}T12:00:00Z`),
-              LOCALE,
-              TIME_ZONE,
-            )}
+            {formatDate(new Date(`${deal.closeDate}T12:00:00Z`), 'day', {
+              locale: LOCALE,
+              timeZone: TIME_ZONE,
+            })}
           </time>
         </CardField>
         <CardField icon={<MoneyIcon aria-hidden />} label="Valor">

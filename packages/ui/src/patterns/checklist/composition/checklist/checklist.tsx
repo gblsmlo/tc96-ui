@@ -1,5 +1,6 @@
 'use client'
 
+import { resolveTimeZone } from '@tc96/ui/helpers/date'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useEffect, useRef, useState } from 'react'
 import { ChecklistBody } from '../../components/checklist-body'
@@ -34,7 +35,7 @@ export function Checklist({
   onNewItemTitleChange,
   readOnly = false,
   title,
-  timeZone = 'UTC',
+  timeZone = resolveTimeZone(),
   variant = 'card',
   ...props
 }: Readonly<ChecklistProps>): ReactElement {

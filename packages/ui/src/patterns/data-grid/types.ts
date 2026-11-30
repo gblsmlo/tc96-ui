@@ -70,6 +70,7 @@ export interface DataGridColumnMeta {
   type?: DataGridColumnType
   align?: DataGridAlign
   label?: string
+  locale?: string
   placeholder?: string
   options?: DataGridSelectOption[]
   editable?: boolean
@@ -77,6 +78,7 @@ export interface DataGridColumnMeta {
   validate?: (value: string, row: DataGridCellRow) => string | undefined
   formatValue?: (value: string) => string
   emptyLabel?: string
+  timeZone?: string
   getCellLabel?: (columnLabel: string, displayValue: string) => string
   badgeVariant?:
     | 'primary'

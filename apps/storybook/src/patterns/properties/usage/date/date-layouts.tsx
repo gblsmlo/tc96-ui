@@ -2,6 +2,7 @@ import { ptBR } from '@daypicker/react/locale'
 import { Badge } from '@tc96/ui/badge'
 import { Button } from '@tc96/ui/button'
 import { Calendar } from '@tc96/ui/calendar'
+import { formatDate } from '@tc96/ui/helpers/date'
 import { Input } from '@tc96/ui/input'
 import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { DateProperty, type DatePropertyProps } from '@tc96/ui/patterns'
@@ -56,11 +57,7 @@ const parseDateTime = (value: string | null) => {
 const formatDateTimeLabel = (value: string | null, fallback: string) => {
   const date = parseDateTime(value)
   if (!date) return fallback
-  return new Intl.DateTimeFormat('pt-BR', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-    timeZone: 'UTC',
-  }).format(date)
+  return formatDate(date, 'dateTimeLong', { locale: 'pt-BR', timeZone: 'UTC' })
 }
 
 const formatTimeInput = (date: Date) =>
