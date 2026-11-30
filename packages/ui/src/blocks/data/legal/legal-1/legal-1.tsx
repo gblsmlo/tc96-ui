@@ -5,6 +5,7 @@ import { legal1ContractDefinition } from './contexts/contracts'
 import { legal1DeadlineDefinition } from './contexts/deadlines'
 import { legal1FeeDefinition } from './contexts/fees'
 import { legal1MatterDefinition } from './contexts/matters'
+import { legal1MonitoringDefinition } from './contexts/monitoring'
 import { legal1PublicationDefinition } from './contexts/publications'
 import { Legal1Collection } from './legal-1-collection'
 import { legal1MatterKinds, pickLegal1 } from './legal-1-options'
@@ -62,6 +63,14 @@ export function Legal1(props: Readonly<Legal1Props>) {
         />
       )
     }
+    case 'monitoring':
+      return (
+        <Legal1Collection
+          key="monitoring"
+          {...props}
+          definition={legal1MonitoringDefinition}
+        />
+      )
     case 'publications':
       return (
         <Legal1Collection
@@ -79,6 +88,7 @@ export const legal1DefaultVisibleColumns = {
   deadlines: legal1DeadlineDefinition.defaultVisibleColumns,
   fees: legal1FeeDefinition.defaultVisibleColumns,
   matters: legal1MatterDefinition.defaultVisibleColumns,
+  monitoring: legal1MonitoringDefinition.defaultVisibleColumns,
   publications: legal1PublicationDefinition.defaultVisibleColumns,
 } as const
 
@@ -88,5 +98,6 @@ export const legal1Views = {
   deadlines: legal1DeadlineDefinition.views,
   fees: legal1FeeDefinition.views,
   matters: legal1MatterDefinition.views,
+  monitoring: legal1MonitoringDefinition.views,
   publications: legal1PublicationDefinition.views,
 } as const

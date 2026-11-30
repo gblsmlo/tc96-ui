@@ -49,7 +49,7 @@ export const legal1ControlArgTypes: Partial<ArgTypes<Legal1Controls>> = {
   context: {
     control: 'select',
     description:
-      'The legal record the block lists: Processos e casos, Prazos, Publicações, Contratos, Honorários or Clientes. Each context brings its columns, views, sorts and stage.',
+      'The legal record the block lists: Processos e casos, Prazos, Publicações, Monitoramento, Contratos, Honorários or Clientes. Each context brings its columns, views, sorts and stage.',
     options: legal1Contexts,
   },
   editable: {

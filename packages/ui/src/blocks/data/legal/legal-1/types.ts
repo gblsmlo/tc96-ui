@@ -17,6 +17,7 @@ export type Legal1Context =
   | 'deadlines'
   | 'fees'
   | 'matters'
+  | 'monitoring'
   | 'publications'
 
 export type Legal1Mode = 'kanban' | 'table'
@@ -264,6 +265,38 @@ export type Legal1FeeView = 'all'
 
 export type Legal1FeeSort = 'amount' | 'title' | 'updated'
 
+export type Legal1MonitoringState = 'active' | 'failed' | 'off'
+
+export interface Legal1Monitoring extends Legal1RecordBase {
+  clients: string[]
+  court: string | null
+  lastCheckedAt: string | null
+  lastError: string | null
+  lastMovement: string | null
+  number: string | null
+  ownerId: string | null
+  retryAt: string | null
+  state: Legal1MonitoringState
+  unreadMovements: number
+}
+
+export type Legal1MonitoringColumnId =
+  | 'clients'
+  | 'court'
+  | 'lastChecked'
+  | 'lastError'
+  | 'lastMovement'
+  | 'number'
+  | 'owner'
+  | 'retryAt'
+  | 'state'
+  | 'title'
+  | 'unread'
+
+export type Legal1MonitoringView = 'all' | 'failed' | 'unread'
+
+export type Legal1MonitoringSort = 'lastChecked' | 'title'
+
 export interface Legal1ContextLabels<
   TColumn extends string,
   TView extends string,
@@ -309,6 +342,11 @@ export interface Legal1ContextLabelMap {
     Legal1MatterView,
     Legal1MatterSort
   >
+  monitoring: Legal1ContextLabels<
+    Legal1MonitoringColumnId,
+    Legal1MonitoringView,
+    Legal1MonitoringSort
+  >
   publications: Legal1ContextLabels<
     Legal1PublicationColumnId,
     Legal1PublicationView,
@@ -349,6 +387,7 @@ export interface Legal1Labels
   matterKindHints: Record<Legal1MatterKind, string>
   matterKinds: Record<Legal1MatterKind, string>
   modes: DataCollectionModeLabels
+  monitoringStates: Record<Legal1MonitoringState, string>
   noGrouping: string
   noValue: string
   owner: string
@@ -387,6 +426,7 @@ type Legal1LabelGroup =
   | 'matterKindHints'
   | 'matterKinds'
   | 'modes'
+  | 'monitoringStates'
   | 'paginationButtons'
   | 'poles'
   | 'savedViews'
@@ -580,10 +620,20 @@ export type Legal1FeesProps = Legal1BaseProps<
   Legal1FeeStatus
 >
 
+export type Legal1MonitoringProps = Legal1BaseProps<
+  'monitoring',
+  Legal1Monitoring,
+  Legal1MonitoringColumnId,
+  Legal1MonitoringView,
+  Legal1MonitoringSort,
+  Legal1MonitoringState
+>
+
 export type Legal1Props =
   | Legal1ClientsProps
   | Legal1ContractsProps
   | Legal1DeadlinesProps
   | Legal1FeesProps
   | Legal1MattersProps
+  | Legal1MonitoringProps
   | Legal1PublicationsProps

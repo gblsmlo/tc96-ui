@@ -212,6 +212,49 @@ const defaultContextLabels: Legal1ContextLabelMap = {
       `${label}, ${plural(count, 'item', 'itens')}`,
     views: { all: 'Todos', lawsuit: 'Processos', matter: 'Casos' },
   },
+  monitoring: {
+    columns: {
+      clients: 'Cliente',
+      court: 'Tribunal',
+      lastChecked: 'Última verificação',
+      lastError: 'Último erro',
+      lastMovement: 'Último andamento',
+      number: 'Número',
+      owner: propertyLabels.owner,
+      retryAt: 'Nova tentativa',
+      state: 'Situação',
+      title: 'Processo',
+      unread: 'Não lidos',
+    },
+    create: 'Monitorar processo',
+    empty: {
+      all: 'Nenhum processo monitorado no tribunal.',
+      failed: 'Nenhum monitoramento com falha.',
+      unread: 'Nenhum andamento novo para ler.',
+    },
+    emptyGroup: 'Nenhum processo neste grupo.',
+    errorTitle: 'Não foi possível carregar o monitoramento',
+    loading: 'Carregando monitoramento',
+    noResult: {
+      all: 'Nenhum processo com esses filtros.',
+      failed: 'Nenhum processo com esses filtros.',
+      unread: 'Nenhum processo com esses filtros.',
+    },
+    openRecord: (title) => `Abrir processo ${title}`,
+    pagination: 'Paginação do monitoramento',
+    selectAll: 'Selecionar todos os processos',
+    selectionActions: 'Ações dos processos selecionados',
+    sorts: { lastChecked: 'Última verificação', title: 'Processo' },
+    title: 'Monitoramento',
+    toolbar: 'Controles do monitoramento',
+    viewCountName: (label, count) =>
+      `${label}, ${plural(count, 'processo', 'processos')}`,
+    views: {
+      all: 'Todos',
+      failed: 'Com falha',
+      unread: 'Não lidos',
+    },
+  },
   publications: {
     columns: {
       availableOn: 'Disponibilizada',
@@ -346,6 +389,11 @@ export const defaultLegal1Labels: Legal1Labels = {
     matter: 'Caso',
   },
   modes: defaultDataCollectionModeLabels,
+  monitoringStates: {
+    active: 'Ativo',
+    failed: 'Falhou',
+    off: 'Desligado',
+  },
   noGrouping: 'Nenhum',
   noValue: '—',
   owner: propertyLabels.owner,
@@ -425,6 +473,7 @@ export function resolveLegal1Labels(
     deadlines: mergeContext(base.contexts.deadlines, contexts?.deadlines),
     fees: mergeContext(base.contexts.fees, contexts?.fees),
     matters: mergeContext(base.contexts.matters, contexts?.matters),
+    monitoring: mergeContext(base.contexts.monitoring, contexts?.monitoring),
     publications: mergeContext(
       base.contexts.publications,
       contexts?.publications,
@@ -456,6 +505,10 @@ export function resolveLegal1Labels(
     matterKindHints: { ...base.matterKindHints, ...labels?.matterKindHints },
     matterKinds: { ...base.matterKinds, ...labels?.matterKinds },
     modes: { ...base.modes, ...labels?.modes },
+    monitoringStates: {
+      ...base.monitoringStates,
+      ...labels?.monitoringStates,
+    },
     paginationButtons: {
       ...base.paginationButtons,
       ...labels?.paginationButtons,

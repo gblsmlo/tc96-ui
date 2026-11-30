@@ -26,6 +26,11 @@ import {
   type Legal1MatterSort,
   type Legal1MatterView,
   type Legal1Mode,
+  type Legal1Monitoring,
+  type Legal1MonitoringColumnId,
+  type Legal1MonitoringSort,
+  type Legal1MonitoringState,
+  type Legal1MonitoringView,
   type Legal1Preference,
   type Legal1Publication,
   type Legal1PublicationColumnId,
@@ -44,6 +49,8 @@ import {
   matterCounts,
   matterSavedViews,
   matters,
+  monitoringCounts,
+  monitorings,
   owners,
   phases,
   publications,
@@ -82,12 +89,14 @@ interface LocalRecord {
   lawsuitTitle?: string | null
   ownerId?: string | null
   phaseId?: string
+  state?: string
   status?: string
+  unreadMovements?: number
   tagIds?: string[]
   title: string
 }
 
-type StageKey = 'phaseId' | 'status'
+type StageKey = 'phaseId' | 'state' | 'status'
 
 const noop = () => undefined
 const composedPageSize = 5
@@ -100,6 +109,8 @@ const inView = (item: LocalRecord, view: string) => {
   if (view === 'unlinked') return !item.lawsuitTitle
   if (view === 'unassigned') return !item.ownerId
   if (view === 'overdue') return item.status === 'missed'
+  if (view === 'failed') return item.state === 'failed'
+  if (view === 'unread') return Boolean(item.unreadMovements)
   if (view === 'proposed') return item.status === 'proposed'
   if (view === 'awaiting-closure') return item.status === 'filed'
   if (kindViews.includes(view)) return item.kind === view
@@ -357,6 +368,23 @@ function ComposedPublications(props: Readonly<ComposedLegal1Props>) {
   return <Legal1 {...collection} context="publications" owners={[]} />
 }
 
+function ComposedMonitoring(props: Readonly<ComposedLegal1Props>) {
+  const collection = useLocalCollection<
+    Legal1Monitoring,
+    Legal1MonitoringColumnId,
+    Legal1MonitoringView,
+    Legal1MonitoringSort,
+    Legal1MonitoringState
+  >(
+    monitorings,
+    legal1DefaultVisibleColumns.monitoring,
+    'state',
+    props,
+    monitoringCounts,
+  )
+  return <Legal1 {...collection} context="monitoring" />
+}
+
 function ComposedContracts(props: Readonly<ComposedLegal1Props>) {
   const collection = useLocalCollection<
     Legal1Contract,
@@ -396,6 +424,7 @@ const composed = {
   deadlines: ComposedDeadlines,
   fees: ComposedFees,
   matters: ComposedMatters,
+  monitoring: ComposedMonitoring,
   publications: ComposedPublications,
 } as const
 

@@ -502,7 +502,11 @@ export function Legal1Collection<
               if (
                 targetGroup.grouping === 'stage' &&
                 changeStage &&
-                value !== definition.getStageId?.(card)
+                value !== definition.getStageId?.(card) &&
+                (!definition.stagesForRecord ||
+                  definition
+                    .stagesForRecord(card, stages)
+                    .some((stage) => stage.id === value))
               )
                 changeStage(card.id, value as TStage)
               if (
@@ -515,7 +519,7 @@ export function Legal1Collection<
             }
           : undefined,
     }),
-    [changeOwner, changeStage, contextLabels.emptyGroup, definition],
+    [changeOwner, changeStage, contextLabels.emptyGroup, definition, stages],
   )
 
   const loadState = dataCollectionLoadState({

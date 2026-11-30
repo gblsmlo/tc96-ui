@@ -3,6 +3,7 @@ export { legal1ContractColumns } from './contexts/contracts'
 export { legal1DeadlineColumns } from './contexts/deadlines'
 export { legal1FeeColumns } from './contexts/fees'
 export { legal1MatterColumns } from './contexts/matters'
+export { legal1MonitoringColumns } from './contexts/monitoring'
 export { legal1PublicationColumns } from './contexts/publications'
 export {
   Legal1,
@@ -16,6 +17,7 @@ export {
   legal1DeadlineStatuses,
   legal1FeeStatuses,
   legal1Modes,
+  legal1MonitoringStates,
 } from './legal-1-options'
 export type {
   Legal1Archived,
@@ -59,6 +61,12 @@ export type {
   Legal1MattersProps,
   Legal1MatterView,
   Legal1Mode,
+  Legal1Monitoring,
+  Legal1MonitoringColumnId,
+  Legal1MonitoringProps,
+  Legal1MonitoringSort,
+  Legal1MonitoringState,
+  Legal1MonitoringView,
   Legal1Option,
   Legal1Person,
   Legal1Phase,

@@ -9,6 +9,7 @@ import type {
   Legal1GroupBy,
   Legal1MatterKind,
   Legal1Mode,
+  Legal1MonitoringState,
   Legal1Pole,
   Legal1Situation,
 } from './types'
@@ -17,6 +18,7 @@ export const legal1Contexts: readonly Legal1Context[] = [
   'matters',
   'deadlines',
   'publications',
+  'monitoring',
   'contracts',
   'fees',
   'clients',
@@ -123,6 +125,19 @@ export const legal1FeeStatusAppearance =
   defineStatusAppearance<Legal1FeeStatus>({
     active: 'in-progress',
     closed: 'done',
+  })
+
+export const legal1MonitoringStates: readonly Legal1MonitoringState[] = [
+  'active',
+  'failed',
+  'off',
+]
+
+export const legal1MonitoringStateAppearance =
+  defineStatusAppearance<Legal1MonitoringState>({
+    active: 'in-progress',
+    failed: 'blocked',
+    off: 'canceled',
   })
 
 export const pickLegal1 = <TValue extends string>(

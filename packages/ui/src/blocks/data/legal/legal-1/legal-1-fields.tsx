@@ -136,10 +136,12 @@ export function Legal1DateField({
   context,
   label,
   value,
+  withTime = false,
 }: Readonly<{
   context: Legal1FieldContext
   label: string
   value: string | null
+  withTime?: boolean
 }>) {
   return (
     <DataDate
@@ -149,6 +151,7 @@ export function Legal1DateField({
       timeZone={context.timeZone}
       value={value}
       variant="plain"
+      withTime={withTime}
     />
   )
 }

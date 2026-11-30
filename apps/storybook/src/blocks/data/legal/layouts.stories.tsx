@@ -27,6 +27,8 @@ export const Deadlines = layout('deadlines')
 
 export const Publications = layout('publications')
 
+export const Monitoring = layout('monitoring')
+
 export const Contracts = layout('contracts')
 
 export const Fees = layout('fees')
