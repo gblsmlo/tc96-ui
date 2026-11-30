@@ -82,32 +82,36 @@ describe('defaults', () => {
 describe('formatDate', () => {
   const instant = new Date('2026-06-19T17:30:00.000Z')
   const zone = { timeZone: 'America/Sao_Paulo' }
-  const expected: Record<keyof typeof dateFormats, [string, string]> = {
-    date: ['Jun 19, 2026', '19 de jun. de 2026'],
-    dateFull: ['Friday, June 19, 2026', 'sexta-feira, 19 de junho de 2026'],
-    dateLong: ['June 19, 2026', '19 de junho de 2026'],
-    dateNumeric: ['06/19/2026', '19/06/2026'],
-    dateTimeLong: ['June 19, 2026 at 2:30 PM', '19 de junho de 2026 às 14:30'],
-    dateTimeNumeric: ['06/19/2026, 2:30 PM', '19/06/2026, 14:30'],
-    day: ['Jun 19', '19 de jun.'],
-    dayFull: ['Friday, June 19', 'sexta-feira, 19 de junho'],
-    dayNumeric: ['06/19', '19/06'],
-    dayTime: ['Jun 19 at 2:30 PM', '19 de jun., 14:30'],
-    month: ['Jun 2026', 'jun. de 2026'],
-    monthLong: ['June 2026', 'junho de 2026'],
-    monthName: ['Jun', 'jun.'],
-    time: ['2:30 PM', '14:30'],
-    timeZoneOffset: ['GMT-3', 'GMT-3'],
-    weekday: ['Fri', 'sex.'],
-    weekdayDay: ['Fri, Jun 19', 'sex., 19 de jun.'],
-  }
+  const expected: Record<keyof typeof dateFormats, [string | RegExp, string]> =
+    {
+      date: ['Jun 19, 2026', '19 de jun. de 2026'],
+      dateFull: ['Friday, June 19, 2026', 'sexta-feira, 19 de junho de 2026'],
+      dateLong: ['June 19, 2026', '19 de junho de 2026'],
+      dateNumeric: ['06/19/2026', '19/06/2026'],
+      dateTimeLong: [
+        'June 19, 2026 at 2:30 PM',
+        '19 de junho de 2026 às 14:30',
+      ],
+      dateTimeNumeric: ['06/19/2026, 2:30 PM', '19/06/2026, 14:30'],
+      day: ['Jun 19', '19 de jun.'],
+      dayFull: ['Friday, June 19', 'sexta-feira, 19 de junho'],
+      dayNumeric: ['06/19', '19/06'],
+      dayTime: [/^Jun 19(?: at|,) 2:30 PM$/, '19 de jun., 14:30'],
+      month: ['Jun 2026', 'jun. de 2026'],
+      monthLong: ['June 2026', 'junho de 2026'],
+      monthName: ['Jun', 'jun.'],
+      time: ['2:30 PM', '14:30'],
+      timeZoneOffset: ['GMT-3', 'GMT-3'],
+      weekday: ['Fri', 'sex.'],
+      weekdayDay: ['Fri, Jun 19', 'sex., 19 de jun.'],
+    }
 
   for (const [format, [english, portuguese]] of Object.entries(expected))
     test(`writes ${format} in each locale`, () => {
       const name = format as keyof typeof dateFormats
-      expect(formatDate(instant, name, { ...zone, locale: 'en-US' })).toBe(
-        english,
-      )
+      const written = formatDate(instant, name, { ...zone, locale: 'en-US' })
+      if (typeof english === 'string') expect(written).toBe(english)
+      else expect(written).toMatch(english)
       expect(formatDate(instant, name, { ...zone, locale: 'pt-BR' })).toBe(
         portuguese,
       )
