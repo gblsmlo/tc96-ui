@@ -1,5 +1,5 @@
 import { Badge } from '@tc96/ui/badge'
-import { formatShortDate, parseIsoDate } from '@tc96/ui/helpers/date'
+import { formatDate, parseIsoDate } from '@tc96/ui/helpers/date'
 import { StateSurface } from '@tc96/ui/patterns/surfaces/state/composition/state-surface/state-surface'
 import { cn } from '@tc96/utils'
 import { TimelineError } from '../shared/timeline-error'
@@ -17,7 +17,7 @@ const tones = {
 
 function formatDay(value: string, locale: string) {
   const date = parseIsoDate(value)
-  return date ? formatShortDate(date, locale, 'UTC') : value
+  return date ? formatDate(date, 'day', { locale, timeZone: 'UTC' }) : value
 }
 
 export function Timeline2({

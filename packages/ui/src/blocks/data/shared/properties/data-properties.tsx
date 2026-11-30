@@ -1,5 +1,6 @@
 'use client'
 
+import { formatDate, resolveTimeZone } from '@tc96/ui/helpers/date'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 import { DateProperty } from '@tc96/ui/patterns/properties/display/date/date-property'
 import { PersonProperty } from '@tc96/ui/patterns/properties/display/person/person-property'
@@ -11,7 +12,7 @@ import type {
 } from './types'
 
 const defaultDataLocale = 'pt-BR'
-const defaultDataTimeZone = 'America/Sao_Paulo'
+const defaultDataTimeZone = resolveTimeZone()
 
 export function dataSelectOptions<TValue extends string>(
   values: readonly TValue[],
@@ -116,13 +117,7 @@ function formatDateWithTime(
   if (!value) return undefined
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return undefined
-  return new Intl.DateTimeFormat(locale, {
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    month: 'short',
-    timeZone,
-  }).format(date)
+  return formatDate(date, 'dayTime', { locale, timeZone })
 }
 
 export function DataDate({

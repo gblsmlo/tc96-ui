@@ -30,6 +30,7 @@ export type { ViewSettingsShowAllFieldsProps } from './view-settings-show-all-fi
 export { ViewSettingsShowAllFields } from './view-settings-show-all-fields'
 export type {
   ViewSettingsOption,
+  ViewSettingsSubmenuAll,
   ViewSettingsSubmenuProps,
 } from './view-settings-submenu'
 export { ViewSettingsSubmenu } from './view-settings-submenu'

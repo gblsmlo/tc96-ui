@@ -2,7 +2,11 @@
 
 import type { DayPickerLocale } from '@daypicker/react'
 import { Calendar } from '@tc96/ui/calendar'
-import { formatDateTime } from '@tc96/ui/helpers/date'
+import {
+  defaultDateTimeZone,
+  formatDate,
+  parseDayOrInstant,
+} from '@tc96/ui/helpers/date'
 import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { cn } from '@tc96/utils'
 import { useState } from 'react'
@@ -62,10 +66,12 @@ export interface DatePropertyProps {
 function formatFullDate(
   value: string | null,
   locale: string,
-  timeZone: string,
+  timeZone: string | undefined,
 ): string | null {
-  const date = parseDatePropertyValue(value)
-  return date ? formatDateTime(date, locale, timeZone) : null
+  const date = parseDayOrInstant(value)
+  if (!date) return null
+  const format = date instanceof Date ? 'dateTimeLong' : 'dateLong'
+  return formatDate(date, format, { locale, timeZone })
 }
 
 export function DateProperty({
@@ -84,7 +90,7 @@ export function DateProperty({
   onValueChange,
   readOnly = false,
   serializeDate = serializeDatePropertyValue,
-  timeZone = 'UTC',
+  timeZone = defaultDateTimeZone,
   tooltip = false,
   value,
   variant = 'badge',
@@ -167,7 +173,7 @@ export function DatePropertyBadge({
   isOverdue = false,
   labels,
   locale = 'en-US',
-  timeZone = 'UTC',
+  timeZone = defaultDateTimeZone,
   tooltip = false,
   value,
   variant = 'badge',

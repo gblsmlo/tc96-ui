@@ -35,6 +35,12 @@ export const defaultTasksLabels: TasksLabels = {
   errorDescription: 'Check your connection and try again.',
   errorTitle: 'Could not load the tasks',
   filter: 'Filter',
+  filterAll: {
+    assignee: 'All',
+    kind: 'All',
+    priority: 'All',
+    status: 'All',
+  },
   filterBy: {
     assignee: 'Assignee',
     kind: 'Project',
@@ -131,6 +137,7 @@ export function resolveTasksLabels<TLabels extends TasksLabels>(
     ...base,
     ...labels,
     columns: { ...base.columns, ...labels?.columns },
+    filterAll: { ...base.filterAll, ...labels?.filterAll },
     filterBy: { ...base.filterBy, ...labels?.filterBy },
     groupings: { ...base.groupings, ...labels?.groupings },
     modes: { ...base.modes, ...labels?.modes },

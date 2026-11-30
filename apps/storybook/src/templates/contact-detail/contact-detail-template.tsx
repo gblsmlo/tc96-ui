@@ -15,6 +15,7 @@ import {
 } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
 import { Button } from '@tc96/ui/button'
+import { formatDate, parseDayOrInstant } from '@tc96/ui/helpers/date'
 import { getInitials } from '@tc96/ui/helpers/initials'
 import {
   type Activity,
@@ -70,19 +71,10 @@ const dealStageTone: Partial<Record<Deal['stage'], WidgetTone>> = {
   won: 'success',
 }
 
-const activityDate = new Intl.DateTimeFormat(LOCALE, {
-  day: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
-  month: 'short',
-  timeZone: TIME_ZONE,
-})
-
-const closeDate = new Intl.DateTimeFormat(LOCALE, {
-  day: 'numeric',
-  month: 'short',
-  timeZone: 'UTC',
-})
+const formatCloseDate = (value: string) => {
+  const day = parseDayOrInstant(value)
+  return day ? formatDate(day, 'day', { locale: LOCALE }) : value
+}
 
 const ownerOf = (ownerId: string) => {
   const person = peopleById.get(ownerId)
@@ -96,7 +88,7 @@ const ownerOf = (ownerId: string) => {
 const toWidgetDeal = (deal: Deal): DealsWidgetDeal => {
   const stage = dealStageOptions.find((option) => option.value === deal.stage)
   return {
-    closeLabel: `Fecha em ${closeDate.format(new Date(deal.closeDate))}`,
+    closeLabel: `Fecha em ${formatCloseDate(deal.closeDate)}`,
     company: deal.id,
     id: deal.id,
     name: deal.company,
@@ -118,7 +110,10 @@ const toActivity = (activity: DealActivity): Activity => {
     icon: activityIcon[activity.kind],
     id: activity.id,
     person: ownerOf(activity.ownerId),
-    timeLabel: activityDate.format(new Date(activity.start)),
+    timeLabel: formatDate(new Date(activity.start), 'dayTime', {
+      locale: LOCALE,
+      timeZone: TIME_ZONE,
+    }),
     title: activity.title,
   }
 }

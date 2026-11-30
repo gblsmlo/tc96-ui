@@ -7,6 +7,7 @@ import {
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
+import { formatDate, parseDayOrInstant } from '@tc96/ui/helpers/date'
 import { formatAmount } from '@tc96/ui/helpers/format'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
@@ -69,13 +70,9 @@ const archivedAccounts: Account[] = [
 
 const onMakeDefault = fn()
 
-const dateFormat = new Intl.DateTimeFormat('en-US', {
-  dateStyle: 'medium',
-  timeZone: 'UTC',
-})
-
 function describeAccount({ openingBalance, openingOn, type }: Account) {
-  const date = dateFormat.format(new Date(`${openingOn}T00:00:00Z`))
+  const day = parseDayOrInstant(openingOn)
+  const date = day ? formatDate(day, 'date', { locale: 'en-US' }) : openingOn
   return `${type} · Opens at ${formatAmount(openingBalance)} on ${date}`
 }
 

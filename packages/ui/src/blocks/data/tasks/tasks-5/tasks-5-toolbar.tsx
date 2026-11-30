@@ -312,6 +312,10 @@ export function Tasks5Toolbar({
                     <ViewSettingsSubmenu<TasksStatus>
                       icon={propertyIcons.status}
                       label={labels.filterBy.status}
+                      all={{
+                        label: labels.filterAll.status,
+                        onSelect: () => onStatusFilterChange?.(null),
+                      }}
                       onValueChange={(value) => onStatusFilterChange?.(value)}
                       options={tasksStatuses.map((status) => ({
                         icon: (
@@ -330,6 +334,10 @@ export function Tasks5Toolbar({
                     <ViewSettingsSubmenu<TasksPriorityFilter>
                       icon={propertyIcons.priority}
                       label={labels.filterBy.priority}
+                      all={{
+                        label: labels.filterAll.priority,
+                        onSelect: () => onPriorityFilterChange?.(null),
+                      }}
                       onValueChange={(value) => onPriorityFilterChange?.(value)}
                       options={tasksPriorityFilters.map((priority) => ({
                         icon: (
@@ -351,6 +359,10 @@ export function Tasks5Toolbar({
                     <ViewSettingsSubmenu
                       icon={UserIcon}
                       label={labels.filterBy.assignee}
+                      all={{
+                        label: labels.filterAll.assignee,
+                        onSelect: () => onAssigneeFilterChange?.(null),
+                      }}
                       onValueChange={(value) => onAssigneeFilterChange?.(value)}
                       options={people.map((person) =>
                         iconOption(person.id, person.label, UserCircleIcon),
@@ -362,6 +374,10 @@ export function Tasks5Toolbar({
                     <ViewSettingsSubmenu
                       icon={CubeIcon}
                       label={labels.filterBy.kind}
+                      all={{
+                        label: labels.filterAll.kind,
+                        onSelect: () => onKindFilterChange?.(null),
+                      }}
                       onValueChange={(value) => onKindFilterChange?.(value)}
                       options={kinds.map((kind) =>
                         iconOption(kind.id, kind.label, CubeIcon),

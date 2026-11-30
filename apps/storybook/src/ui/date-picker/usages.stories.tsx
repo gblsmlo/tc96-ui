@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
 import { Calendar } from '@tc96/ui/calendar'
 import { Field, FieldDescription, FieldLabel } from '@tc96/ui/field'
-import { addDays, formatLongDate } from '@tc96/ui/helpers/date'
+import { addDays, formatDate } from '@tc96/ui/helpers/date'
 import { Popover, PopoverPopup, PopoverTrigger } from '@tc96/ui/popover'
 import { useId, useState } from 'react'
 import { expect, within } from 'storybook/test'
@@ -31,7 +31,7 @@ function DueDatePicker() {
       <Popover onOpenChange={setOpen} open={open}>
         <PopoverTrigger id={id} render={triggerButton}>
           <CalendarBlankIcon aria-hidden="true" />
-          {date ? formatLongDate(date, locale) : 'No due date'}
+          {date ? formatDate(date, 'dateLong', { locale }) : 'No due date'}
         </PopoverTrigger>
         <PopoverPopup aria-label="Choose a due date">
           <Calendar
@@ -92,7 +92,9 @@ function BirthDatePicker() {
       <Popover>
         <PopoverTrigger id={id} render={triggerButton}>
           <CalendarBlankIcon aria-hidden="true" />
-          {date ? formatLongDate(date, locale) : 'Select your date of birth'}
+          {date
+            ? formatDate(date, 'dateLong', { locale })
+            : 'Select your date of birth'}
         </PopoverTrigger>
         <PopoverPopup aria-label="Choose your date of birth">
           <Calendar

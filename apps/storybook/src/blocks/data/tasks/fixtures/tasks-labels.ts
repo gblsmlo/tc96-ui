@@ -43,6 +43,12 @@ export const tasksLabelsPtBR: TasksLabels = {
   errorDescription: 'Verifique sua conexão e tente novamente.',
   errorTitle: 'Não foi possível carregar as tarefas',
   filter: 'Filtrar',
+  filterAll: {
+    assignee: 'Todos',
+    kind: 'Todos',
+    priority: 'Todas',
+    status: 'Todos',
+  },
   filterBy: {
     assignee: propertyLabels.owner,
     kind: 'Projeto',

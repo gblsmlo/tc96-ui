@@ -1,20 +1,88 @@
 import type { CalendarDate } from './calendar-date'
 import { toZonedDateTime } from './zoned-date-time'
 
-const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/
-const MILLISECONDS_IN_DAY = 86_400_000
+/**
+ * The language dates are written in when a component receives no `locale`.
+ */
+export const defaultDateLocale = 'pt-BR'
 
-const DATE_FORMAT_OPTIONS = {
-  dateTime: { dateStyle: 'long', timeStyle: 'short' },
-  long: { dateStyle: 'long' },
-  medium: { dateStyle: 'medium' },
-  numeric: { day: '2-digit', month: '2-digit', year: 'numeric' },
-  short: { day: 'numeric', month: 'short' },
-  weekdayAndDay: { day: 'numeric', weekday: 'long' },
+/**
+ * The IANA time zone an instant is shown in when a component receives no
+ * `timeZone`. `undefined` is the zone of the person viewing; edit it in your
+ * copy to pin every instant of the app to one zone.
+ */
+export const defaultDateTimeZone: string | undefined = undefined
+
+/**
+ * Names the zone an instant is shown in: the one given, else
+ * {@link defaultDateTimeZone}, else the zone of the person viewing.
+ *
+ * @param timeZone - An IANA time zone, when the consumer passes one.
+ * @returns An IANA time zone such as `America/Sao_Paulo`.
+ */
+export function resolveTimeZone(
+  timeZone: string | undefined = defaultDateTimeZone,
+): string {
+  return timeZone ?? new Intl.DateTimeFormat().resolvedOptions().timeZone
+}
+
+/**
+ * The named formats of the UI. A name says what is shown (`day` is day and
+ * month, `date` adds the year, `month` is month and year, `weekday`, `time`)
+ * and its suffix the length: none abbreviates the month, `Numeric` uses digits
+ * only, `Long` spells the month and `Full` also spells the weekday.
+ */
+export const dateFormats = {
+  date: { day: 'numeric', month: 'short', year: 'numeric' },
+  dateFull: { day: 'numeric', month: 'long', weekday: 'long', year: 'numeric' },
+  dateLong: { day: 'numeric', month: 'long', year: 'numeric' },
+  dateNumeric: { day: '2-digit', month: '2-digit', year: 'numeric' },
+  dateTimeLong: {
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    month: 'long',
+    year: 'numeric',
+  },
+  dateTimeNumeric: {
+    day: '2-digit',
+    hour: 'numeric',
+    minute: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  },
+  day: { day: 'numeric', month: 'short' },
+  dayFull: { day: 'numeric', month: 'long', weekday: 'long' },
+  dayNumeric: { day: '2-digit', month: '2-digit' },
+  dayTime: {
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    month: 'short',
+  },
+  month: { month: 'short', year: 'numeric' },
+  monthLong: { month: 'long', year: 'numeric' },
+  monthName: { month: 'short' },
+  time: { hour: 'numeric', minute: '2-digit' },
+  timeZoneOffset: { timeZoneName: 'shortOffset' },
+  weekday: { weekday: 'short' },
+  weekdayDay: { day: 'numeric', month: 'short', weekday: 'short' },
 } satisfies Record<string, Intl.DateTimeFormatOptions>
 
+export type DateFormat = keyof typeof dateFormats
+
+export interface DateFormatOptions {
+  hourCycle?: 'h11' | 'h12' | 'h23' | 'h24'
+  locale?: string
+  timeZone?: string
+}
+
+const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/
+const MILLISECONDS_IN_DAY = 86_400_000
+const MILLISECONDS_IN_MINUTE = 60_000
+
 const dateFormatters = new Map<string, Intl.DateTimeFormat>()
-const relativeDayFormatters = new Map<string, Intl.RelativeTimeFormat>()
+const relativeFormatters = new Map<string, Intl.RelativeTimeFormat>()
 
 /**
  * Type guard for a `Date` whose time is not `NaN`.
@@ -67,111 +135,84 @@ export function serializeIsoDay(date: Date): string {
 }
 
 /**
- * Formats a date as day and abbreviated month, without the year.
+ * Reads a stored value as a day or an instant. A date-only string
+ * (`2026-08-04`) is a day, so no time zone can move it to another date; any
+ * other string or `Date` is an instant.
  *
- * @param date - A valid date.
- * @param locale - A BCP 47 locale tag such as `pt-BR`.
- * @param timeZone - An IANA time zone; when omitted the date is read in the
- * runtime's local zone, which suits local day markers.
- * @returns The formatted date, such as `Jun 19` or `19 de jun.`.
+ * @param value - A `Date`, a date string or anything `String()` can serialize.
+ * @returns The day or instant, or `null` when the value is absent or invalid.
  */
-export function formatShortDate(
-  date: Date,
-  locale: string,
-  timeZone?: string,
-): string {
-  return getDateFormatter('short', locale, timeZone).format(date)
+export function parseDayOrInstant(value: unknown): CalendarDate | Date | null {
+  if (value === null || value === undefined || value === '') return null
+  if (value instanceof Date) return isValidDate(value) ? value : null
+  const raw = String(value)
+  if (DATE_ONLY_PATTERN.test(raw)) {
+    const [year, month, day] = raw.split('-').map(Number)
+    return { day, month, year }
+  }
+  const date = new Date(raw)
+  return isValidDate(date) ? date : null
 }
 
 /**
- * Formats a date as two-digit day and month with the full year, so a column
- * of dates aligns.
+ * Formats a day or an instant in one of the {@link dateFormats}. A
+ * `CalendarDate` is a day and is written as is; a `Date` is an instant and is
+ * shown in `timeZone`, or in {@link defaultDateTimeZone} when it is omitted.
  *
- * @param date - A valid date.
- * @param locale - A BCP 47 locale tag such as `pt-BR`.
- * @param timeZone - An IANA time zone; when omitted the date is read in the
- * runtime's local zone.
- * @returns The formatted date, such as `11/09/2026` or `09/11/2026`.
+ * @param value - A calendar day or a valid instant.
+ * @param format - The name of the format, such as `day` or `dateTimeLong`.
+ * @param options - Locale (defaults to {@link defaultDateLocale}), IANA time
+ * zone and hour cycle (defaults to the locale's).
+ * @returns The formatted text, such as `Jun 19` or `19 de jun.`; for
+ * `timeZoneOffset`, only the zone, such as `GMT-3`.
  */
-export function formatNumericDate(
-  date: Date,
-  locale: string,
-  timeZone?: string,
+export function formatDate(
+  value: CalendarDate | Date,
+  format: DateFormat,
+  options: DateFormatOptions = {},
 ): string {
-  return getDateFormatter('numeric', locale, timeZone).format(date)
+  const { date, timeZone } = toFormattable(value, options.timeZone)
+  const formatter = getDateFormatter(format, { ...options, timeZone })
+  if (format !== 'timeZoneOffset') return formatter.format(date)
+  return (
+    formatter.formatToParts(date).find((part) => part.type === 'timeZoneName')
+      ?.value ?? ''
+  )
 }
 
 /**
- * Formats a date with day, abbreviated month and year, as a date picker
- * trigger shows it.
+ * Formats the span between two days or two instants, joining the parts they
+ * share: `Jun 19 – 24`, `19 – 24 de jun.`.
  *
- * @param date - A valid date.
- * @param locale - A BCP 47 locale tag such as `pt-BR`.
- * @param timeZone - An IANA time zone; when omitted the date is read in the
- * runtime's local zone.
- * @returns The formatted date, such as `Oct 20, 2026` or `20 de out. de 2026`.
+ * @param from - The first day or instant.
+ * @param to - The last day or instant, of the same kind as `from`.
+ * @param format - The name of the format of each end.
+ * @param options - See {@link formatDate}.
  */
-export function formatMediumDate(
-  date: Date,
-  locale: string,
-  timeZone?: string,
+export function formatDateRange(
+  from: CalendarDate,
+  to: CalendarDate,
+  format: DateFormat,
+  options?: DateFormatOptions,
+): string
+export function formatDateRange(
+  from: Date,
+  to: Date,
+  format: DateFormat,
+  options?: DateFormatOptions,
+): string
+export function formatDateRange(
+  from: CalendarDate | Date,
+  to: CalendarDate | Date,
+  format: DateFormat,
+  options: DateFormatOptions = {},
 ): string {
-  return getDateFormatter('medium', locale, timeZone).format(date)
-}
-
-/**
- * Formats a date with day, full month name and year.
- *
- * @param date - A valid date.
- * @param locale - A BCP 47 locale tag such as `pt-BR`.
- * @param timeZone - An IANA time zone; when omitted the date is read in the
- * runtime's local zone.
- * @returns The formatted date, such as `October 20, 2026` or
- * `20 de outubro de 2026`.
- */
-export function formatLongDate(
-  date: Date,
-  locale: string,
-  timeZone?: string,
-): string {
-  return getDateFormatter('long', locale, timeZone).format(date)
-}
-
-/**
- * Formats a date with day, full month name, year and time of day, as a
- * tooltip over a short or relative date shows it.
- *
- * @param date - A valid date.
- * @param locale - A BCP 47 locale tag such as `pt-BR`.
- * @param timeZone - An IANA time zone; when omitted the date is read in the
- * runtime's local zone.
- * @returns The formatted date and time, such as `October 20, 2026 at 2:30 PM`
- * or `20 de outubro de 2026 às 14:30`.
- */
-export function formatDateTime(
-  date: Date,
-  locale: string,
-  timeZone?: string,
-): string {
-  return getDateFormatter('dateTime', locale, timeZone).format(date)
-}
-
-/**
- * Formats the weekday name with the day of the month, as a day heading over a
- * list of time slots.
- *
- * @param date - A valid date.
- * @param locale - A BCP 47 locale tag such as `pt-BR`.
- * @param timeZone - An IANA time zone; when omitted the date is read in the
- * runtime's local zone.
- * @returns The formatted day, such as `Tuesday 20` or `terça-feira, 20`.
- */
-export function formatWeekdayAndDay(
-  date: Date,
-  locale: string,
-  timeZone?: string,
-): string {
-  return getDateFormatter('weekdayAndDay', locale, timeZone).format(date)
+  const start = toFormattable(from, options.timeZone)
+  const end = toFormattable(to, options.timeZone)
+  return getDateFormatter(format, {
+    ...options,
+    timeZone: start.timeZone,
+  }).formatRange(start.date, end.date)
 }
 
 /**
@@ -200,11 +241,38 @@ export function dayOffsetInTimeZone(
  * days`) with the first letter upper-cased for the locale.
  *
  * @param dayOffset - Civil days from today; see {@link dayOffsetInTimeZone}.
- * @param locale - A BCP 47 locale tag such as `pt-BR`.
+ * @param locale - A BCP 47 locale tag; defaults to {@link defaultDateLocale}.
  */
-export function formatRelativeDay(dayOffset: number, locale: string): string {
-  const label = getRelativeDayFormatter(locale).format(dayOffset, 'day')
+export function formatRelativeDay(
+  dayOffset: number,
+  locale: string = defaultDateLocale,
+): string {
+  const label = getRelativeFormatter(locale).format(dayOffset, 'day')
   return label.charAt(0).toLocaleUpperCase(locale) + label.slice(1)
+}
+
+/**
+ * Names how long ago or how far ahead an instant is, in the largest whole
+ * unit up to days: `now`, `5 minutes ago`, `in 2 hours`, `3 days ago`.
+ *
+ * @param value - The instant being described.
+ * @param now - The reference instant, usually the current time.
+ * @param locale - A BCP 47 locale tag; defaults to {@link defaultDateLocale}.
+ */
+export function formatRelativeTime(
+  value: Date,
+  now: Date,
+  locale: string = defaultDateLocale,
+): string {
+  const formatter = getRelativeFormatter(locale)
+  const minutes = Math.round(
+    (value.getTime() - now.getTime()) / MILLISECONDS_IN_MINUTE,
+  )
+  if (minutes === 0) return formatter.format(0, 'second')
+  if (Math.abs(minutes) < 60) return formatter.format(minutes, 'minute')
+  const hours = Math.round(minutes / 60)
+  if (Math.abs(hours) < 24) return formatter.format(hours, 'hour')
+  return formatter.format(Math.round(hours / 24), 'day')
 }
 
 /**
@@ -247,31 +315,52 @@ export function addYears(date: Date, years: number): Date {
   return addMonths(date, years * 12)
 }
 
+function toFormattable(
+  value: CalendarDate | Date,
+  timeZone: string | undefined = defaultDateTimeZone,
+): { date: Date; timeZone: string | undefined } {
+  if (value instanceof Date) return { date: value, timeZone }
+  return {
+    date: new Date(Date.UTC(value.year, value.month - 1, value.day)),
+    timeZone: 'UTC',
+  }
+}
+
 /** Building an `Intl` formatter costs ~50 formats, so one is kept per key. */
 function getDateFormatter(
-  style: keyof typeof DATE_FORMAT_OPTIONS,
-  locale: string,
-  timeZone?: string,
+  format: DateFormat,
+  { hourCycle, locale = defaultDateLocale, timeZone }: DateFormatOptions,
 ): Intl.DateTimeFormat {
-  const key = `${style}|${locale}|${timeZone ?? ''}`
+  const key = `${format}|${locale}|${timeZone ?? ''}|${hourCycle ?? ''}`
   const cached = dateFormatters.get(key)
   if (cached) return cached
 
-  const formatter = new Intl.DateTimeFormat(locale, {
-    ...DATE_FORMAT_OPTIONS[style],
+  const options: Intl.DateTimeFormatOptions = {
+    ...dateFormats[format],
+    ...(hourCycle ? { hourCycle } : {}),
     ...(timeZone ? { timeZone } : {}),
-  })
+  }
+  const numericHour = new Intl.DateTimeFormat(locale, options)
+  const formatter = usesTwentyFourHourClock(numericHour)
+    ? new Intl.DateTimeFormat(locale, { ...options, hour: '2-digit' })
+    : numericHour
   dateFormatters.set(key, formatter)
 
   return formatter
 }
 
-function getRelativeDayFormatter(locale: string): Intl.RelativeTimeFormat {
-  const cached = relativeDayFormatters.get(locale)
+/** A 24-hour clock pads the hour (`06:00`); a 12-hour one does not (`6:00 AM`). */
+function usesTwentyFourHourClock(formatter: Intl.DateTimeFormat): boolean {
+  const { hour, hourCycle } = formatter.resolvedOptions()
+  return hour !== undefined && (hourCycle === 'h23' || hourCycle === 'h24')
+}
+
+function getRelativeFormatter(locale: string): Intl.RelativeTimeFormat {
+  const cached = relativeFormatters.get(locale)
   if (cached) return cached
 
   const formatter = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
-  relativeDayFormatters.set(locale, formatter)
+  relativeFormatters.set(locale, formatter)
 
   return formatter
 }

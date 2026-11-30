@@ -1,4 +1,5 @@
 import { CheckIcon } from '@phosphor-icons/react'
+import { formatDate } from '@tc96/ui/helpers/date'
 import {
   CalendarEventChip,
   CalendarEventChipOpenTrigger,
@@ -51,12 +52,6 @@ const scheduleOf = (record: CalendarSample) => ({
   start: new Date(record.start),
 })
 
-const startFormatter = new Intl.DateTimeFormat('pt-BR', {
-  hour: '2-digit',
-  minute: '2-digit',
-  timeZone: TIME_ZONE,
-})
-
 const minutesLabel = (minutes: number) =>
   `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`
 
@@ -65,7 +60,10 @@ const timeLabelOf = (
   context: CalendarRecordRenderContext,
 ) =>
   context.startMinutes === null
-    ? startFormatter.format(new Date(record.start))
+    ? formatDate(new Date(record.start), 'time', {
+        locale: 'pt-BR',
+        timeZone: TIME_ZONE,
+      })
     : minutesLabel(context.startMinutes)
 
 export const StatefulCalendar = ({

@@ -1314,6 +1314,7 @@
     "ViewSettingsShowAllFields",
     "ViewSettingsShowAllFieldsProps",
     "ViewSettingsSubmenu",
+    "ViewSettingsSubmenuAll",
     "ViewSettingsSubmenuProps",
     "ViewSwitcherCreate",
     "ViewSwitcherCreateProps",

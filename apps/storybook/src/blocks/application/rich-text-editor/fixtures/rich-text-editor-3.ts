@@ -1,3 +1,4 @@
+import { formatDate } from '@tc96/ui/helpers/date'
 import type { RichTextValue } from '@tc96/ui/patterns/rich-text-editor'
 
 export const redlineAuthor = { id: 'ana', name: 'Ana Souza' }
@@ -9,11 +10,7 @@ export const redlineAuthors = [
 ]
 
 export const redlineTime = (date: Date) =>
-  new Intl.DateTimeFormat('pt-BR', {
-    dateStyle: 'short',
-    timeStyle: 'short',
-    timeZone: 'UTC',
-  }).format(date)
+  formatDate(date, 'dateTimeNumeric', { locale: 'pt-BR', timeZone: 'UTC' })
 
 interface Mark {
   at: string
@@ -84,7 +81,7 @@ export function contractValue(changes = redlineChangeCount): RichTextValue {
       children: [
         { text: 'O pagamento será feito em até ' },
         ...(shown(1)
-          ? [removed(deadline, '30 dias'), inserted(deadline, '45 dias')]
+          ? [removed(deadline, '30 dias'), inserted(deadline, '45 days')]
           : [{ text: '30 dias' }]),
         { text: ' após a emissão da nota fiscal, pelo valor mensal acordado.' },
       ],

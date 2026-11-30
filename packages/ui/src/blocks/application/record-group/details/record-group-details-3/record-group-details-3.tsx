@@ -2,7 +2,7 @@ import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 
 ;('use client')
 
-import { formatDateTime, parseIsoDate } from '@tc96/ui/helpers/date'
+import { formatDate, parseIsoDate } from '@tc96/ui/helpers/date'
 import { DateProperty } from '@tc96/ui/patterns/properties/display/date/date-property'
 import {
   PersonProperty,
@@ -67,7 +67,11 @@ function TimestampRow({
       <DateProperty
         ariaLabel={label}
         className={recordGroupWithoutValueIcon}
-        displayLabel={date ? formatDateTime(date, locale, timeZone) : undefined}
+        displayLabel={
+          date
+            ? formatDate(date, 'dateTimeLong', { locale, timeZone })
+            : undefined
+        }
         locale={locale}
         readOnly
         timeZone={timeZone}

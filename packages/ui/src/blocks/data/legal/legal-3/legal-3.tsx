@@ -1,5 +1,6 @@
 'use client'
 
+import { formatDate } from '@tc96/ui/helpers/date'
 import type { CollectionCalendarViewProps } from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
 import { useDataTable } from '@tc96/ui/patterns/data-table/use-data-table'
 import { useMemo, useState } from 'react'
@@ -79,14 +80,10 @@ export function Legal3({
   const changeStatus = useStableHandler(onStatusChange)
 
   const context = useMemo<Legal3FieldContext>(() => {
-    const time = new Intl.DateTimeFormat(locale, {
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZone,
-    })
     return {
       ...createLegal3Options(labels),
-      formatTime: (value) => time.format(new Date(value)),
+      formatTime: (value) =>
+        formatDate(new Date(value), 'time', { locale, timeZone }),
       labels,
       locale,
       onOpen: openDeadline,

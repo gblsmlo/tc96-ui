@@ -4,7 +4,7 @@ import { CopyIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { CardPanel } from '@tc96/ui/card'
 import { copyToClipboard } from '@tc96/ui/helpers/clipboard'
-import { formatTimeOfDay, type TimeOfDayOptions } from '@tc96/ui/helpers/time'
+import { type DateFormatOptions, formatDate } from '@tc96/ui/helpers/date'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
@@ -14,7 +14,7 @@ const halfHourMs = 30 * 60 * 1000
 
 export interface UpcomingEventWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'onCopy' | 'title'>,
-    TimeOfDayOptions {
+    DateFormatOptions {
   copyLabel?: string
   end: Date
   eyebrow?: ReactNode
@@ -63,12 +63,12 @@ export function UpcomingEventWidget({
   ...props
 }: Readonly<UpcomingEventWidgetProps>): ReactElement {
   const titleId = useId()
-  const timeOptions: TimeOfDayOptions = {
+  const timeOptions: DateFormatOptions = {
     ...(hourCycle ? { hourCycle } : {}),
-    ...(locale ? { locale } : {}),
+    locale: locale ?? 'en-US',
     ...(timeZone ? { timeZone } : {}),
   }
-  const format = (instant: Date) => formatTimeOfDay(instant, timeOptions)
+  const format = (instant: Date) => formatDate(instant, 'time', timeOptions)
   const startRatio = ratio(start, windowStart, windowEnd)
   const endRatio = ratio(end, windowStart, windowEnd)
   const tickCount = Math.floor(

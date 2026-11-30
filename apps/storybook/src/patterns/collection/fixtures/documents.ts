@@ -3,6 +3,7 @@ import {
   FileTextIcon,
   NotebookIcon,
 } from '@phosphor-icons/react'
+import { formatRelativeTime } from '@tc96/ui/helpers/date'
 import type { CollectionDefinition } from '@tc96/ui/patterns'
 import { NOW, peopleById } from './tasks'
 
@@ -186,17 +187,8 @@ export const initialDocuments: readonly DocumentRecord[] = [
   },
 ]
 
-const relativeTime = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto' })
-
 export const formatCreatedAt = (createdAt: string) => {
-  const hours = Math.round(
-    (new Date(createdAt).getTime() - NOW.getTime()) / (60 * 60 * 1000),
-  )
-  const elapsed =
-    Math.abs(hours) < 24
-      ? relativeTime.format(hours, 'hour')
-      : relativeTime.format(Math.round(hours / 24), 'day')
-  return `Criado ${elapsed}`
+  return `Criado ${formatRelativeTime(new Date(createdAt), NOW, 'pt-BR')}`
 }
 
 export const ownerName = (document: DocumentRecord) =>

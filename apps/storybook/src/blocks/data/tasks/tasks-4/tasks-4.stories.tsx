@@ -14,7 +14,7 @@ import {
   tasks4ControlArgs,
   tasks4ControlArgTypes,
 } from './tasks-4-controls.ts'
-import { ComposedTasks4 } from './tasks-4-layouts.tsx'
+import { ComposedTasks2 } from './tasks-4-layouts.tsx'
 
 const meta = {
   args: tasks4ControlArgs,
@@ -27,7 +27,7 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  render: (args) => <ComposedTasks4 {...args} />,
+  render: (args) => <ComposedTasks2 {...args} />,
   tags: ['!autodocs'],
   title: 'Blocks/Data/Tasks/Tasks4',
 } satisfies Meta<Tasks4Controls>

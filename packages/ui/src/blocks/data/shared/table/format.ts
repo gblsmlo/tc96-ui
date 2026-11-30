@@ -1,4 +1,8 @@
-import { parseDateValue } from '@tc96/ui/helpers/date'
+import {
+  type DateFormat,
+  formatDate,
+  parseDayOrInstant,
+} from '@tc96/ui/helpers/date'
 import { formatAmount } from '@tc96/ui/helpers/format'
 import type { TableFormatProps } from './types'
 
@@ -60,18 +64,12 @@ export function createTableFormatter({
       style: 'percent',
     })
 
-  const date = (value: string, options?: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(
-      locale,
-      options ?? { day: 'numeric', month: 'short', year: 'numeric' },
-    ).format(parseDateValue(value))
+  const date = (value: string, format: DateFormat = 'date') => {
+    const parsed = parseDayOrInstant(value)
+    return parsed ? formatDate(parsed, format, { locale }) : value
+  }
 
-  const shortDate = (value: string) =>
-    new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' })
-      .formatToParts(parseDateValue(value))
-      .filter((part) => part.type !== 'literal')
-      .map((part) => part.value.replace(/\.$/, ''))
-      .join(' ')
+  const shortDate = (value: string) => date(value, 'day')
 
   return {
     compact,

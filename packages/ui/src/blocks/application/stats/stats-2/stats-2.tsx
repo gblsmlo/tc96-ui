@@ -6,7 +6,7 @@ import {
   CardPanel,
   CardTitle,
 } from '@tc96/ui/card'
-import { formatMediumDate } from '@tc96/ui/helpers/date'
+import { formatDate } from '@tc96/ui/helpers/date'
 import { formatAmount } from '@tc96/ui/helpers/format'
 import { Meter, MeterLabel, MeterValue } from '@tc96/ui/meter'
 import { Amount } from '@tc96/ui/patterns/widgets/shared/amount'
@@ -51,7 +51,9 @@ export function Stats2({
         <CardTitle id={titleId}>{labels.title}</CardTitle>
         {loadState ? null : (
           <CardDescription>
-            {labels.renewsOn(formatMediumDate(renewsAt, locale, timeZone))}
+            {labels.renewsOn(
+              formatDate(renewsAt, 'date', { locale, timeZone }),
+            )}
           </CardDescription>
         )}
         {onUpgrade ? (
