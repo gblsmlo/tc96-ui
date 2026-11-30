@@ -4,12 +4,10 @@ export const claymorphism = {
   name: 'claymorphism',
   title: 'Claymorphism',
   source: 'tweakcn',
-  fonts: ['Plus Jakarta Sans', 'Lora', 'Roboto Mono'],
+  fonts: ['Plus Jakarta Sans', 'Roboto Mono'],
   typography: {
     'font-sans':
       '"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      'Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

@@ -4,12 +4,10 @@ export const sunsetHorizon = {
   name: 'sunset-horizon',
   title: 'Sunset Horizon',
   source: 'tweakcn',
-  fonts: ['Montserrat', 'Merriweather', 'Ubuntu Mono'],
+  fonts: ['Montserrat', 'Ubuntu Mono'],
   typography: {
     'font-sans':
       'Montserrat, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      'Merriweather, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

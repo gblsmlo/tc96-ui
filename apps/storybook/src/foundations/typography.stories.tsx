@@ -14,7 +14,6 @@ type Story = StoryObj<typeof meta>
 
 const families = [
   { className: 'font-sans', token: 'font-sans' },
-  { className: 'font-serif', token: 'font-serif' },
   { className: 'font-mono', token: 'font-mono' },
   { className: 'font-heading', token: 'font-heading' },
 ] as const

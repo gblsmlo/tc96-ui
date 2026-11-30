@@ -8,7 +8,6 @@ export const notebook = {
   typography: {
     'font-sans':
       '"Architects Daughter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif': 'Georgia, ui-serif, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"Fira Code", "Courier New", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
     'letter-spacing': '0.5px',

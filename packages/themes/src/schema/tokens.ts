@@ -32,8 +32,6 @@ export const colorGroups = {
     'teal-foreground',
     'switch-track',
     'code',
-    'code-foreground',
-    'code-highlight',
   ],
 } as const
 
@@ -51,7 +49,6 @@ export const shadowTokens = Object.values(surfaceShadows) as ShadowToken[]
 
 export const typographyTokens = [
   'font-sans',
-  'font-serif',
   'font-mono',
   'font-heading',
   'letter-spacing',

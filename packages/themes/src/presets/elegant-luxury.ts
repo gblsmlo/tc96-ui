@@ -4,12 +4,10 @@ export const elegantLuxury = {
   name: 'elegant-luxury',
   title: 'Elegant Luxury',
   source: 'tweakcn',
-  fonts: ['Poppins', 'Libre Baskerville', 'IBM Plex Mono'],
+  fonts: ['Poppins', 'IBM Plex Mono'],
   typography: {
     'font-sans':
       'Poppins, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      '"Libre Baskerville", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

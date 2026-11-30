@@ -4,12 +4,10 @@ export const pastelDreams = {
   name: 'pastel-dreams',
   title: 'Pastel Dreams',
   source: 'tweakcn',
-  fonts: ['Open Sans', 'Source Serif 4', 'IBM Plex Mono'],
+  fonts: ['Open Sans', 'IBM Plex Mono'],
   typography: {
     'font-sans':
       '"Open Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      '"Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

@@ -4,12 +4,10 @@ export const vintagePaper = {
   name: 'vintage-paper',
   title: 'Vintage Paper',
   source: 'tweakcn',
-  fonts: ['Libre Baskerville', 'Lora', 'IBM Plex Mono'],
+  fonts: ['Libre Baskerville', 'IBM Plex Mono'],
   typography: {
     'font-sans':
       '"Libre Baskerville", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
-    'font-serif':
-      'Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

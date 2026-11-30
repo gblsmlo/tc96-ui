@@ -4,12 +4,10 @@ export const amethystHaze = {
   name: 'amethyst-haze',
   title: 'Amethyst Haze',
   source: 'tweakcn',
-  fonts: ['Geist', 'Lora', 'Fira Code'],
+  fonts: ['Geist', 'Fira Code'],
   typography: {
     'font-sans':
       'Geist, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      'Lora, Georgia, ui-serif, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"Fira Code", "Courier New", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

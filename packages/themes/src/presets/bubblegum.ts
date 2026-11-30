@@ -4,12 +4,10 @@ export const bubblegum = {
   name: 'bubblegum',
   title: 'Bubblegum',
   source: 'tweakcn',
-  fonts: ['Poppins', 'Lora', 'Fira Code'],
+  fonts: ['Poppins', 'Fira Code'],
   typography: {
     'font-sans':
       'Poppins, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      'Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

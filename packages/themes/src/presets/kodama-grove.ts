@@ -4,12 +4,10 @@ export const kodamaGrove = {
   name: 'kodama-grove',
   title: 'Kodama Grove',
   source: 'tweakcn',
-  fonts: ['Merriweather', 'Source Serif 4', 'JetBrains Mono'],
+  fonts: ['Merriweather', 'JetBrains Mono'],
   typography: {
     'font-sans':
       'Merriweather, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
-    'font-serif':
-      '"Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

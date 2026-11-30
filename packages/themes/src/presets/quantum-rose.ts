@@ -4,12 +4,10 @@ export const quantumRose = {
   name: 'quantum-rose',
   title: 'Quantum Rose',
   source: 'tweakcn',
-  fonts: ['Quicksand', 'Playfair Display', 'Space Mono'],
+  fonts: ['Quicksand', 'Space Mono'],
   typography: {
     'font-sans':
       'Quicksand, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      '"Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

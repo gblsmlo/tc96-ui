@@ -4,12 +4,10 @@ export const tangerine = {
   name: 'tangerine',
   title: 'Tangerine',
   source: 'tweakcn',
-  fonts: ['Inter', 'Source Serif 4', 'JetBrains Mono'],
+  fonts: ['Inter', 'JetBrains Mono'],
   typography: {
     'font-sans':
       'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      '"Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },

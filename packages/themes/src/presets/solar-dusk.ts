@@ -4,12 +4,10 @@ export const solarDusk = {
   name: 'solar-dusk',
   title: 'Solar Dusk',
   source: 'tweakcn',
-  fonts: ['Oxanium', 'Merriweather', 'Fira Code'],
+  fonts: ['Oxanium', 'Fira Code'],
   typography: {
     'font-sans':
       'Oxanium, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    'font-serif':
-      'Merriweather, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
     'font-mono':
       '"Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
   },
