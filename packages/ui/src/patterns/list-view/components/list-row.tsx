@@ -292,7 +292,7 @@ export function ListRowField({
   return (
     <PlainArea
       className={cn(
-        'shrink-0 items-center',
+        'shrink-0 items-center gap-4',
         always ? 'flex' : 'hidden lg:flex',
         className,
       )}

@@ -244,7 +244,7 @@ export function Projects3ArchivedMark({
   if (!item.archived) return null
   return (
     <span
-      className="shrink-0 text-muted-foreground text-xs"
+      className="shrink-0 text-muted-foreground"
       data-slot="projects-3-archived"
     >
       {context.labels.archived}

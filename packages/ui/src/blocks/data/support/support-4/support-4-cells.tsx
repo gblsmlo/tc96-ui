@@ -68,7 +68,7 @@ export function RuleCell({ rule }: Readonly<{ rule: Support4Rule }>) {
         <span className={cn('truncate font-medium', tone(rule))}>
           {rule.name}
         </span>
-        <span className="truncate text-muted-foreground text-xs">
+        <span className="truncate text-muted-foreground">
           {rule.description}
         </span>
       </span>
@@ -122,7 +122,7 @@ export function MatchesCell({
       <span aria-hidden="true" className="font-medium tabular-nums">
         {matches}
       </span>
-      <span aria-hidden="true" className="text-muted-foreground text-xs">
+      <span aria-hidden="true" className="text-muted-foreground">
         {labels.period}
       </span>
       <span className="sr-only">{labels.matchesIn(matches)}</span>

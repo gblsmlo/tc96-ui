@@ -86,7 +86,7 @@ export function Documents1UploadState({ context, item }: FieldProps) {
   if (upload.status === 'failed')
     return (
       <span
-        className="flex min-w-0 items-center gap-1.5 text-destructive-foreground text-xs"
+        className="flex min-w-0 items-center gap-1.5 text-destructive-foreground"
         data-slot="documents-1-upload"
         data-status="failed"
       >
@@ -103,7 +103,7 @@ export function Documents1UploadState({ context, item }: FieldProps) {
   const progress = Math.min(100, Math.max(0, Math.round(upload.progress)))
   return (
     <span
-      className="flex min-w-0 items-center gap-2 text-muted-foreground text-xs tabular-nums"
+      className="flex min-w-0 items-center gap-2 text-muted-foreground tabular-nums"
       data-slot="documents-1-upload"
       data-status="uploading"
     >

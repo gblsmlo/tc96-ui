@@ -31,9 +31,7 @@ export function Legal7AvailableField({
         variant="plain"
         {...legal7DateOf(item.availableOn, timeZone)}
       />
-      <span className="shrink-0 text-muted-foreground text-xs">
-        {item.wait}
-      </span>
+      <span className="shrink-0 text-muted-foreground">{item.wait}</span>
     </span>
   )
 }

@@ -105,7 +105,7 @@ export const renderTaskListRow =
           </ListRowDescription>
         </ListRowBody>
         <ListRowTrailing>
-          <ListRowField always className="gap-2">
+          <ListRowField always>
             <StatusField onChange={updateTask} task={task} />
             <PriorityField onChange={updateTask} task={task} />
             <DueField onChange={updateTask} task={task} />

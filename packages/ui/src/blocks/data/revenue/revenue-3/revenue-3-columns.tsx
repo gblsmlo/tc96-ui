@@ -109,7 +109,7 @@ export function createRevenue3Columns({
       cell: ({ row }) => (
         <span className="flex min-w-0 items-center gap-3 ps-6">
           <IconFrame
-            className="font-semibold text-xs"
+            className="font-semibold"
             color={tileColor(row.original.id)}
             shape="rounded"
             size="xs"

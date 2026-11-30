@@ -115,8 +115,7 @@ export function Inbox1DueField({ context, entry }: Readonly<FieldProps>) {
 }
 
 export function Inbox1ReceivedField({ context, entry }: Readonly<FieldProps>) {
-  const className =
-    'whitespace-nowrap text-muted-foreground text-xs tabular-nums'
+  const className = 'whitespace-nowrap text-muted-foreground tabular-nums'
   if (!entry.receivedHint)
     return <span className={className}>{entry.received}</span>
 

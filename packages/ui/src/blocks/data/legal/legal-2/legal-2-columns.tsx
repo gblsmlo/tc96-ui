@@ -43,7 +43,7 @@ export function createLegal2Columns(
       cell: ({ row }) => (
         <span className="grid min-w-0 gap-0.5">
           <span className="truncate">{row.original.client}</span>
-          <span className="truncate text-muted-foreground text-xs">
+          <span className="truncate text-muted-foreground">
             {row.original.counterparty}
           </span>
         </span>

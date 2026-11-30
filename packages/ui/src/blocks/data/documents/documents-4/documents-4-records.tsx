@@ -148,7 +148,7 @@ export const renderDocuments4ListRow =
             </ListRowTitle>
             <Documents4PinnedMark context={context} item={item} />
           </ListRowHeader>
-          <ListRowDescription className="text-xs tabular-nums">
+          <ListRowDescription className="tabular-nums">
             <DataCollectionCaption parts={documents4CaptionOf(item, labels)} />
           </ListRowDescription>
         </ListRowBody>
@@ -211,7 +211,7 @@ export const renderDocuments4GalleryCard =
               item.name
             )}
           </CardTitle>
-          <CardDescription className="truncate text-xs tabular-nums">
+          <CardDescription className="truncate tabular-nums">
             <DataCollectionCaption parts={documents4CaptionOf(item, labels)} />
           </CardDescription>
           {hasDocuments4RowActions(context) ? (
