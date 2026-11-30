@@ -82,6 +82,7 @@ export interface TasksTask {
 
 export interface TasksVocabularyLabels {
   columns: Record<TasksColumnId, string>
+  filterAll: Record<TasksFilterId, string>
   filterBy: Record<TasksFilterId, string>
   groupings: Record<TasksGroupBy | 'none', string>
   modes: Record<TasksMode, string>

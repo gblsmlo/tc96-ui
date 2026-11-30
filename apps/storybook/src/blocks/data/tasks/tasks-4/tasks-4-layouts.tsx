@@ -1,17 +1,7 @@
 import { Tasks4, tasksTableModes } from '@tc96/ui/blocks/data/tasks/tasks-4'
-import { useMemo, useState } from 'react'
-import {
-  tasksLabelsPtBR,
-  tasksSavePreferencePtBR,
-} from '../fixtures/tasks-labels.ts'
-import {
-  kinds,
-  now,
-  people,
-  savedViews,
-  tags,
-  tasks,
-} from '../fixtures/tasks-shared.ts'
+import { useMemo } from 'react'
+import { tasksLabelsPtBR } from '../fixtures/tasks-labels.ts'
+import { kinds, now, people, tags, tasks } from '../fixtures/tasks-shared.ts'
 import {
   type TasksStoryCallbacks,
   useTasksStory,
@@ -19,34 +9,32 @@ import {
 } from '../tasks-story.ts'
 import type { Tasks4Controls } from './tasks-4-controls.ts'
 
-export interface ComposedTasks4Props
+export interface ComposedTasks2Props
   extends Tasks4Controls,
     TasksStoryCallbacks {
   error?: boolean
   onCreate?: () => void
-  onSavedViewSelect?: (savedViewId: string | null) => void
   pending?: boolean
 }
 
 const noop = () => undefined
 
-export const ComposedTasks4 = ({
+export const ComposedTasks2 = ({
   create,
   error = false,
   headerActions,
   onCreate,
-  onSavedViewSelect,
   pending = false,
   title,
   ...controls
-}: Readonly<ComposedTasks4Props>) => {
+}: Readonly<ComposedTasks2Props>) => {
   const { matching, props } = useTasksStory({ ...controls, tasks })
-  const [savedViewId, setSavedViewId] = useState<string | null>(null)
   const labels = useMemo(
     () => ({
       ...tasksLabelsPtBR,
       create,
-      savePreference: tasksSavePreferencePtBR,
+      description:
+        'Acompanhe prazos, prioridades e responsáveis de cada tarefa.',
       title,
     }),
     [create, title],
@@ -60,14 +48,8 @@ export const ComposedTasks4 = ({
       labels={labels}
       now={now}
       onCreate={headerActions ? (onCreate ?? noop) : undefined}
-      onSavedViewSelect={(next) => {
-        setSavedViewId(next)
-        onSavedViewSelect?.(next)
-      }}
       pending={pending}
       people={people}
-      savedViewId={savedViewId}
-      savedViews={savedViews}
       tags={tags}
       tasks={matching}
     />

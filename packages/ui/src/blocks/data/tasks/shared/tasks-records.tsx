@@ -30,6 +30,7 @@ import {
 } from './tasks-fields'
 import type {
   TasksColumnId,
+  TasksGroupBy,
   TasksLabels,
   TasksSort,
   TasksSortColumn,
@@ -49,25 +50,30 @@ export const tasksListToggleableColumns: readonly TasksColumnId[] = [
 
 export function TasksListRowFields({
   context,
+  groupBy = null,
   item,
-}: Readonly<{ context: TasksFieldContext; item: TasksTask }>) {
+}: Readonly<{
+  context: TasksFieldContext
+  groupBy?: TasksGroupBy | null
+  item: TasksTask
+}>) {
   const { visibleColumns } = context
+  const shows = (column: TasksColumnId) =>
+    visibleColumns.has(column) && column !== groupBy
   return (
     <ListRowTrailing>
       <ListRowField always className="gap-2">
-        {visibleColumns.has('kind') ? (
+        {shows('kind') ? (
           <TasksKindField context={context} item={item} />
         ) : null}
-        {visibleColumns.has('priority') ? (
+        {shows('priority') ? (
           <TasksPriorityField context={context} item={item} />
         ) : null}
-        {visibleColumns.has('due') ? (
-          <TasksDueField context={context} item={item} />
-        ) : null}
-        {visibleColumns.has('tags') ? (
+        {shows('due') ? <TasksDueField context={context} item={item} /> : null}
+        {shows('tags') ? (
           <TasksTagsField context={context} item={item} />
         ) : null}
-        {visibleColumns.has('assignees') ? (
+        {shows('assignees') ? (
           <TasksAssigneesField context={context} item={item} />
         ) : null}
       </ListRowField>
@@ -135,7 +141,8 @@ export function TasksListHeader({
 }
 
 export const renderTasksListRow =
-  (context: TasksFieldContext) => (task: TasksTask) => {
+  (context: TasksFieldContext, groupBy: TasksGroupBy | null = null) =>
+  (task: TasksTask) => {
     const { labels, onOpen, onSelectedChange, selectedIds } = context
     const selected = selectedIds.has(task.id)
     return (
@@ -154,7 +161,7 @@ export const renderTasksListRow =
                 onSelectedChange(task.id, checked === true)
               }
             />
-          ) : (
+          ) : groupBy === 'priority' ? null : (
             <TasksPriorityMark context={context} item={task} />
           )}
         </ListRowLeading>
@@ -175,13 +182,17 @@ export const renderTasksListRow =
                     task.title
                   )
                 }
-                leading={<TasksStatusMark context={context} item={task} />}
+                leading={
+                  groupBy === 'status' ? undefined : (
+                    <TasksStatusMark context={context} item={task} />
+                  )
+                }
                 variant="plain"
               />
             </ListRowTitle>
           </ListRowHeader>
         </ListRowBody>
-        <TasksListRowFields context={context} item={task} />
+        <TasksListRowFields context={context} groupBy={groupBy} item={task} />
       </ListRow>
     )
   }

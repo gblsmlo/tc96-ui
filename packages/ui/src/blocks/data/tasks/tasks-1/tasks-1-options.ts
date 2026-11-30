@@ -1,6 +1,8 @@
 import type { TasksColumnId } from '../shared'
 
-export const tasks2ToggleableColumns: readonly TasksColumnId[] = [
+export const tasks1LeadingWidth = 'w-5'
+
+export const tasks1ToggleableColumns: readonly TasksColumnId[] = [
   'kind',
   'priority',
   'due',

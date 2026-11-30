@@ -16,12 +16,8 @@ import {
   propertyIcons,
   statusAppearance,
 } from '@tc96/ui/lib/vocabulary'
+import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
 import { CollectionToolbar } from '@tc96/ui/patterns/toolbar/components/collection-toolbar'
-import {
-  CollectionToolbarDescription,
-  CollectionToolbarHeading,
-  CollectionToolbarTitle,
-} from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
 import {
   ViewSettings,
   ViewSettingsFieldSection,
@@ -31,16 +27,14 @@ import {
   ViewSettingsSubmenu,
 } from '@tc96/ui/patterns/view-settings/components'
 import { PropertyMetaIcon } from '@tc96/ui/property-meta'
-import {
-  DataCollectionToolbarButton,
-  dataCollectionModeIcons,
-} from '../../shared/collection/data-collection-toolbar'
+import type { ReactNode } from 'react'
+import { dataCollectionModeIcons } from '../../shared/collection/data-collection-toolbar'
 import {
   type TasksColumnId,
   type TasksFilterId,
   type TasksGroupBy,
   type TasksKanbanGroupBy,
-  type TasksListMode,
+  type TasksMode,
   type TasksOption,
   type TasksPerson,
   type TasksPriorityFilter,
@@ -52,7 +46,8 @@ import {
   tasksPriorityFilters,
   tasksStatuses,
 } from '../shared'
-import { tasksListToggleableColumns } from '../shared/tasks-records'
+import { tasksTableToggleableColumns } from '../shared/tasks-columns'
+import { tasks1ToggleableColumns } from './tasks-1-options'
 import type { Tasks1Labels } from './types'
 
 export interface Tasks1ToolbarProps {
@@ -65,15 +60,15 @@ export interface Tasks1ToolbarProps {
   kinds: readonly TasksOption[]
   labels: Tasks1Labels
   loading: boolean
-  mode: TasksListMode
-  modes: readonly TasksListMode[]
+  mode: TasksMode
+  modes: readonly TasksMode[]
   onAssigneeFilterChange?: (assigneeId: string | null) => void
   onCreate?: () => void
-  onSavePreference?: () => void
   onGroupByChange: (groupBy: TasksGroupBy | null) => void
   onKindFilterChange?: (kindId: string | null) => void
-  onModeChange: (mode: TasksListMode) => void
+  onModeChange: (mode: TasksMode) => void
   onPriorityFilterChange?: (priority: TasksPriorityFilter | null) => void
+  onSavePreference?: () => void
   onSortChange?: (sort: TasksSort) => void
   onStatusFilterChange?: (status: TasksStatus | null) => void
   onVisibleColumnsChange?: (columns: TasksColumnId[]) => void
@@ -82,6 +77,7 @@ export interface Tasks1ToolbarProps {
   sort: TasksSort
   sorts: readonly TasksSort[]
   statusFilter: TasksStatus | null
+  viewSwitcher: ReactNode
   visibleColumns: ReadonlySet<TasksColumnId>
 }
 
@@ -90,9 +86,10 @@ type Tasks1GroupOption = TasksGroupBy | typeof tasksNoGroup
 const optionIcon = 'size-4'
 
 const modeIcons = {
+  datatable: dataCollectionModeIcons.table,
   kanban: dataCollectionModeIcons.kanban,
   list: dataCollectionModeIcons.list,
-} as const satisfies Record<TasksListMode, ViewSettingsMode['icon']>
+} as const satisfies Record<TasksMode, ViewSettingsMode['icon']>
 
 const sortIcons = {
   due: CalendarDotsIcon,
@@ -163,6 +160,7 @@ export function Tasks1Toolbar({
   sort,
   sorts,
   statusFilter,
+  viewSwitcher,
   visibleColumns,
 }: Readonly<Tasks1ToolbarProps>) {
   const showStatus = filters.includes('status') && Boolean(onStatusFilterChange)
@@ -187,13 +185,15 @@ export function Tasks1Toolbar({
   const showGroup = groupBys.length > 0
   const showSort = Boolean(onSortChange) && sorts.length > 0
   const viewModes = modes.map(
-    (value): ViewSettingsMode<TasksListMode> => ({
+    (value): ViewSettingsMode<TasksMode> => ({
       icon: modeIcons[value],
       label: labels.modes[value],
       value,
     }),
   )
-  const fields = tasksListToggleableColumns.map((id) => ({
+  const fields = (
+    mode === 'datatable' ? tasksTableToggleableColumns : tasks1ToggleableColumns
+  ).map((id) => ({
     icon: columnIcons[id],
     id,
     label: labels.columns[id],
@@ -204,16 +204,7 @@ export function Tasks1Toolbar({
     <CollectionToolbar
       aria-label={labels.toolbar}
       className="min-h-14 flex-wrap gap-y-3"
-      left={
-        <CollectionToolbarHeading>
-          <CollectionToolbarTitle>{labels.title}</CollectionToolbarTitle>
-          {labels.description ? (
-            <CollectionToolbarDescription>
-              {labels.description}
-            </CollectionToolbarDescription>
-          ) : null}
-        </CollectionToolbarHeading>
-      }
+      left={viewSwitcher}
       right={
         loading ? undefined : (
           <>
@@ -279,6 +270,10 @@ export function Tasks1Toolbar({
                     <ViewSettingsSubmenu<TasksStatus>
                       icon={propertyIcons.status}
                       label={labels.filterBy.status}
+                      all={{
+                        label: labels.filterAll.status,
+                        onSelect: () => onStatusFilterChange?.(null),
+                      }}
                       onValueChange={(value) => onStatusFilterChange?.(value)}
                       options={tasksStatuses.map((status) => ({
                         icon: (
@@ -297,6 +292,10 @@ export function Tasks1Toolbar({
                     <ViewSettingsSubmenu<TasksPriorityFilter>
                       icon={propertyIcons.priority}
                       label={labels.filterBy.priority}
+                      all={{
+                        label: labels.filterAll.priority,
+                        onSelect: () => onPriorityFilterChange?.(null),
+                      }}
                       onValueChange={(value) => onPriorityFilterChange?.(value)}
                       options={tasksPriorityFilters.map((priority) => ({
                         icon: (
@@ -318,6 +317,10 @@ export function Tasks1Toolbar({
                     <ViewSettingsSubmenu
                       icon={UserIcon}
                       label={labels.filterBy.assignee}
+                      all={{
+                        label: labels.filterAll.assignee,
+                        onSelect: () => onAssigneeFilterChange?.(null),
+                      }}
                       onValueChange={(value) => onAssigneeFilterChange?.(value)}
                       options={people.map((person) =>
                         iconOption(person.id, person.label, UserCircleIcon),
@@ -329,6 +332,10 @@ export function Tasks1Toolbar({
                     <ViewSettingsSubmenu
                       icon={CubeIcon}
                       label={labels.filterBy.kind}
+                      all={{
+                        label: labels.filterAll.kind,
+                        onSelect: () => onKindFilterChange?.(null),
+                      }}
                       onValueChange={(value) => onKindFilterChange?.(value)}
                       options={kinds.map((kind) =>
                         iconOption(kind.id, kind.label, CubeIcon),
@@ -353,9 +360,7 @@ export function Tasks1Toolbar({
               ) : null}
             </ViewSettings>
             {onCreate ? (
-              <DataCollectionToolbarButton onClick={onCreate} variant="default">
-                {labels.create}
-              </DataCollectionToolbarButton>
+              <Action label={labels.create} onClick={onCreate} />
             ) : null}
           </>
         )

@@ -5,12 +5,14 @@ export function Tasks3Skeleton({ label }: Readonly<{ label: string }>) {
     <DataCollectionRowsSkeleton
       cells={[
         ['title', 'title'],
+        ['tags', 'badge'],
         ['due', 'text'],
         ['kind', 'text'],
         ['assignees', 'avatar'],
+        ['priority', 'badge'],
         ['updated', 'text'],
       ]}
-      grid="grid-cols-[3fr_1fr_1.5fr_1.5fr_1fr]"
+      grid="grid-cols-[3.5fr_1.5fr_1.5fr_1.5fr_1.5fr_1.5fr_1.5fr]"
       label={label}
     />
   )
