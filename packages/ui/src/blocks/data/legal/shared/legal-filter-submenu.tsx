@@ -5,6 +5,7 @@ import {
   MenuGroupLabel,
   MenuRadioGroup,
   MenuRadioItem,
+  MenuSeparator,
   MenuSub,
   MenuSubPopup,
   MenuSubTrigger,
@@ -98,6 +99,7 @@ export function LegalMultiFilterSubmenu({
         >
           {allLabel}
         </MenuCheckboxItem>
+        <MenuSeparator />
         {loading
           ? loadingRows.map((key) => (
               <div
@@ -164,12 +166,16 @@ export function LegalSingleFilterSubmenu({
       </MenuSubTrigger>
       <MenuSubPopup aria-busy={loading || undefined}>
         <MenuRadioGroup
-          onValueChange={(next: string) =>
-            onValueChange(next === legalAllValue ? null : next)
-          }
-          value={value ?? legalAllValue}
+          onValueChange={() => onValueChange(null)}
+          value={value === null ? legalAllValue : null}
         >
           <MenuRadioItem value={legalAllValue}>{allLabel}</MenuRadioItem>
+        </MenuRadioGroup>
+        <MenuSeparator />
+        <MenuRadioGroup
+          onValueChange={(next: string) => onValueChange(next)}
+          value={value}
+        >
           {loading
             ? loadingRows.map((key) => (
                 <div

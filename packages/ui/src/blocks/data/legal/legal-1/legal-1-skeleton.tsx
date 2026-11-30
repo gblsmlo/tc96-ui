@@ -1,19 +1,26 @@
-import { DataCollectionRowsSkeleton } from '../../shared/collection/data-collection-load-state'
+import {
+  DataCollectionRowsSkeleton,
+  type DataCollectionSkeletonColumns,
+} from '../../shared/collection/data-collection-load-state'
 
-export function Legal1Skeleton({ label }: Readonly<{ label: string }>) {
+const grids = [
+  'grid-cols-[3fr]',
+  'grid-cols-[3fr_2fr]',
+  'grid-cols-[3fr_2fr_2fr]',
+  'grid-cols-[3fr_2fr_2fr_1.5fr]',
+  'grid-cols-[3fr_2fr_2fr_1.5fr_1.5fr]',
+  'grid-cols-[3fr_2fr_2fr_1.5fr_1.5fr_1.5fr]',
+] as const
+
+export function Legal1Skeleton({
+  cells,
+  label,
+}: Readonly<{ cells: DataCollectionSkeletonColumns; label: string }>) {
+  const shown = cells.slice(0, grids.length)
   return (
     <DataCollectionRowsSkeleton
-      cells={[
-        ['title', 'text'],
-        ['number', 'badge'],
-        ['client', 'text'],
-        ['phase', 'text'],
-        ['owner', 'avatar'],
-        ['deadline', 'text'],
-        ['queue', 'badge'],
-        ['status', 'badge'],
-      ]}
-      grid="grid-cols-[3fr_2fr_2fr_1fr_1.5fr_1fr_1.5fr_1.5fr]"
+      cells={shown}
+      grid={grids[Math.max(shown.length, 1) - 1]}
       label={label}
     />
   )

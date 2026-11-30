@@ -2,12 +2,14 @@ import {
   CollectionFrame,
   CollectionFrameBody,
   CollectionFrameHeader,
+  type CollectionFrameHeight,
 } from '@tc96/ui/patterns/collection/composition/collection-frame'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactNode } from 'react'
 
 export interface DataCollectionFrameProps
   extends Omit<ComponentProps<'div'>, 'title'> {
+  height?: CollectionFrameHeight
   notice?: ReactNode
   subheader?: ReactNode
   title: string

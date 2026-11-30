@@ -1,135 +1,232 @@
+import { Badge } from '@tc96/ui/badge'
+import { PeopleProperty } from '@tc96/ui/patterns/properties/display/people/people-property'
+import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
 import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
 import {
   DataDate,
   DataOwner,
   DataSelect,
-  dataSelectOptions,
 } from '../../shared/properties/data-properties'
-import type { DataPropertyVariant } from '../../shared/properties/types'
-import {
-  legal1QueueAppearance,
-  legal1Queues,
-  legal1StatusAppearance,
-  legal1Statuses,
-} from './legal-1-options'
 import type {
-  Legal1Case,
-  Legal1Labels,
-  Legal1Person,
-  Legal1Queue,
-  Legal1Status,
-} from './types'
+  Legal1FieldContext,
+  Legal1StageOption,
+} from './contexts/definition'
+import type { Legal1RecordBase, Legal1Tone, Legal1ToneText } from './types'
 
-export interface Legal1FieldContext {
-  labels: Legal1Labels
-  locale?: string
-  onOpen?: (caseId: string) => void
-  onOwnerChange?: (caseId: string, ownerId: string) => void
-  onQueueChange?: (caseId: string, queue: Legal1Queue) => void
-  onStatusChange?: (caseId: string, status: Legal1Status) => void
-  owners: readonly Legal1Person[]
-  queueOptions: ReturnType<typeof dataSelectOptions>
-  statusOptions: ReturnType<typeof dataSelectOptions>
-  timeZone?: string
+const toneClass: Record<Legal1Tone, string> = {
+  danger: 'text-destructive-foreground',
+  neutral: 'text-muted-foreground',
+  warning: 'text-warning-foreground',
 }
 
-export function createLegal1Options(labels: Legal1Labels) {
-  return {
-    queueOptions: dataSelectOptions(
-      legal1Queues,
-      labels.queues,
-      legal1QueueAppearance,
-    ),
-    statusOptions: dataSelectOptions(
-      legal1Statuses,
-      labels.statuses,
-      legal1StatusAppearance,
-    ),
-  }
-}
-
-interface FieldProps {
+interface RecordFieldProps {
   context: Legal1FieldContext
-  item: Legal1Case
-  variant?: DataPropertyVariant
+  label: string
+  record: Legal1RecordBase
 }
 
-export function Legal1StatusField({ context, item, variant }: FieldProps) {
-  const { labels, onStatusChange, statusOptions } = context
+export function Legal1StageField({
+  context,
+  label,
+  options = context.stages,
+  record,
+  value,
+}: RecordFieldProps & {
+  options?: readonly Legal1StageOption[]
+  value: string | null
+}) {
+  const { onStageChange } = context
+  if (value === null) return null
   return (
-    <DataSelect<Legal1Status>
-      ariaLabel={labels.columns.status}
+    <DataSelect<string>
+      ariaLabel={label}
       onChange={
-        onStatusChange ? (status) => onStatusChange(item.id, status) : undefined
+        onStageChange && !record.readOnly
+          ? (next) => {
+              if (next !== value) onStageChange(record.id, next)
+            }
+          : undefined
       }
-      options={statusOptions}
-      value={item.status}
-      variant={variant}
-    />
-  )
-}
-
-export function Legal1QueueField({ context, item, variant }: FieldProps) {
-  const { labels, onQueueChange, queueOptions } = context
-  return (
-    <DataSelect<Legal1Queue>
-      ariaLabel={labels.columns.queue}
-      onChange={
-        onQueueChange ? (queue) => onQueueChange(item.id, queue) : undefined
-      }
-      options={queueOptions}
-      value={item.queue}
-      variant={variant}
+      options={options.map((option) => ({
+        icon: option.icon,
+        label: option.label,
+        tone: option.tone,
+        value: option.id,
+      }))}
+      value={value}
+      variant="plain"
     />
   )
 }
 
 export function Legal1OwnerField({
-  avatarOnly,
   context,
-  item,
-  variant,
-}: FieldProps & { avatarOnly?: boolean }) {
+  label,
+  record,
+  value,
+}: RecordFieldProps & { value: string | null }) {
   const { labels, onOwnerChange, owners } = context
   return (
     <DataOwner
-      ariaLabel={labels.columns.owner}
-      avatarOnly={avatarOnly}
+      ariaLabel={label}
       onChange={
-        onOwnerChange ? (ownerId) => onOwnerChange(item.id, ownerId) : undefined
+        onOwnerChange && !record.readOnly
+          ? (ownerId) => {
+              if (ownerId !== value) onOwnerChange(record.id, ownerId)
+            }
+          : undefined
       }
       owners={owners}
       placeholder={labels.unassigned}
-      value={item.ownerId}
-      variant={variant}
+      value={value}
+      variant="plain"
     />
   )
 }
 
-export function Legal1DeadlineField({ context, item, variant }: FieldProps) {
-  const { labels, locale, timeZone } = context
-  return (
-    <DataDate
-      ariaLabel={labels.columns.deadline}
-      fallback={labels.noDeadline}
-      locale={locale}
-      timeZone={timeZone}
-      value={item.nextDeadline}
-      variant={variant}
-    />
-  )
-}
-
-export function Legal1NumberField({ context, item, variant }: FieldProps) {
+export function Legal1NumberField({
+  context,
+  label,
+  value,
+}: Readonly<{
+  context: Legal1FieldContext
+  label: string
+  value: string | null
+}>) {
   const { labels } = context
   return (
     <TextProperty
-      ariaLabel={labels.columns.number}
-      trailingVisibility="always"
-      value={item.number}
-      variant={variant}
+      ariaLabel={label}
       copyable
-      labels={{ copy: labels.copyNumber, fallback: labels.noNumber }}
+      labels={{ copy: labels.copyNumber, fallback: labels.noValue }}
+      trailingVisibility="always"
+      value={value}
+      variant="plain"
     />
+  )
+}
+
+export function Legal1TextField({
+  value,
+}: Readonly<{ value: number | string | null }>) {
+  if (value === null || value === '') return null
+  return (
+    <span className="block min-w-0 truncate" title={String(value)}>
+      {value}
+    </span>
+  )
+}
+
+export function Legal1ToneTextField({
+  value,
+}: Readonly<{ value: Legal1ToneText | null }>) {
+  if (!value) return null
+  return (
+    <span
+      className={toneClass[value.tone]}
+      data-slot="legal-1-tone-text"
+      data-tone={value.tone}
+    >
+      {value.label}
+    </span>
+  )
+}
+
+export function Legal1DateField({
+  context,
+  label,
+  value,
+}: Readonly<{
+  context: Legal1FieldContext
+  label: string
+  value: string | null
+}>) {
+  return (
+    <DataDate
+      ariaLabel={label}
+      fallback={context.labels.noValue}
+      locale={context.locale}
+      timeZone={context.timeZone}
+      value={value}
+      variant="plain"
+    />
+  )
+}
+
+export function Legal1AmountField({
+  context,
+  value,
+}: Readonly<{ context: Legal1FieldContext; value: number | null }>) {
+  if (value === null) return null
+  return (
+    <span className="tabular-nums" data-slot="legal-1-amount">
+      {context.formatAmount(value)}
+    </span>
+  )
+}
+
+export function Legal1PeopleField({
+  label,
+  names,
+}: Readonly<{ label: string; names: readonly string[] }>) {
+  const unique = [...new Set(names)]
+  if (unique.length === 0) return null
+  return (
+    <PeopleProperty
+      ariaLabel={label}
+      options={unique.map((name) => ({ label: name, value: name }))}
+      readOnly
+      value={unique}
+      variant="plain"
+    />
+  )
+}
+
+export function Legal1TagsField({
+  context,
+  record,
+  tagIds,
+}: Readonly<{
+  context: Legal1FieldContext
+  record: Legal1RecordBase
+  tagIds: readonly string[]
+}>) {
+  const { labels, onTagsChange, tags, tagsLoading } = context
+  if (onTagsChange && !record.readOnly)
+    return (
+      <TagsProperty
+        ariaLabel={labels.tags}
+        className="w-auto"
+        display="count"
+        isLoading={tagsLoading}
+        labels={labels.tagPicker}
+        onValueChange={(next) => onTagsChange(record.id, [...next])}
+        options={tags.map((tag) => ({ label: tag.label, value: tag.id }))}
+        placeholder={labels.tagPicker.add}
+        value={[...tagIds]}
+        variant="badge"
+      />
+    )
+  const options = tags
+    .filter((tag) => tagIds.includes(tag.id))
+    .map((tag) => ({ label: tag.label, value: tag.id }))
+  if (options.length === 0) return null
+  return (
+    <TagsProperty
+      ariaLabel={labels.tags}
+      display="count"
+      options={options}
+      readOnly
+      value={options.map((option) => option.value)}
+      variant="badge"
+    />
+  )
+}
+
+export function Legal1ArchivedMark({ label }: Readonly<{ label: string }>) {
+  return (
+    <Badge className="shrink-0" variant="warning">
+      {label}
+    </Badge>
   )
 }
