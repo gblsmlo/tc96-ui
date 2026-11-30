@@ -10,6 +10,7 @@ import {
   listActionsClassName,
   listContentClassName,
   listDescriptionClassName,
+  listLeadingClassName,
   listRootVariants,
 } from '../../lib/variants'
 
@@ -19,6 +20,8 @@ export function List({
   description,
   icon,
   iconColor,
+  leading,
+  media,
   render,
   title,
   variant = 'outline',
@@ -28,9 +31,17 @@ export function List({
     props: {
       children: (
         <>
-          <IconFrame color={iconColor} shape="rounded" size="sm">
-            {icon}
-          </IconFrame>
+          {leading ? (
+            <span className={listLeadingClassName} data-slot="list-leading">
+              {leading}
+            </span>
+          ) : null}
+          {media ??
+            (icon ? (
+              <IconFrame color={iconColor} shape="rounded" size="sm">
+                {icon}
+              </IconFrame>
+            ) : null)}
           <span className={listContentClassName} data-slot="list-content">
             <Text data-slot="list-title" size="sm" truncate weight="medium">
               {title}

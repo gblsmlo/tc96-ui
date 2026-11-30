@@ -4,6 +4,7 @@ import { listControlArgs } from './list-controls.ts'
 import {
   ComposedList,
   DividedRowsFormation,
+  LeadingChoiceRowsFormation,
   LinkRowsFormation,
   MultipleChoiceRowsFormation,
   SingleChoiceRowsFormation,
@@ -70,6 +71,18 @@ export const SingleChoiceRows: Story = {
     },
   },
   render: () => <SingleChoiceRowsFormation />,
+}
+
+export const LeadingChoiceRows: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Plain rows joined in one bordered list inside a `RadioGroup`, each row a `label` with the `Radio` in `leading`, before the icon; the checked row takes a muted background. For a single choice in a dense list.',
+      },
+    },
+  },
+  render: () => <LeadingChoiceRowsFormation />,
 }
 
 export const MultipleChoiceRows: Story = {
