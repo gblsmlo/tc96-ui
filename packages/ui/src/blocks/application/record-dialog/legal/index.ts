@@ -1,0 +1,30 @@
+export { defaultLegalRecordDialogLabels } from './labels'
+export { LegalRecordDialog } from './legal-record-dialog'
+export { formatLegalRecordNumber, isValidLegalRecordNumber } from './number'
+export type {
+  LegalRecordDialogContext,
+  LegalRecordDialogFieldId,
+  LegalRecordDialogFormId,
+  LegalRecordDialogInstance,
+  LegalRecordDialogKind,
+  LegalRecordDialogLabels,
+  LegalRecordDialogLawyer,
+  LegalRecordDialogLookup,
+  LegalRecordDialogLookupSource,
+  LegalRecordDialogMode,
+  LegalRecordDialogOabItem,
+  LegalRecordDialogOabLawyer,
+  LegalRecordDialogOabResult,
+  LegalRecordDialogOabState,
+  LegalRecordDialogOption,
+  LegalRecordDialogParty,
+  LegalRecordDialogPartyPole,
+  LegalRecordDialogPartyRole,
+  LegalRecordDialogPerson,
+  LegalRecordDialogPole,
+  LegalRecordDialogProps,
+  LegalRecordDialogSearch,
+  LegalRecordDialogSource,
+  LegalRecordDialogValue,
+  LegalRecordDialogValues,
+} from './types'

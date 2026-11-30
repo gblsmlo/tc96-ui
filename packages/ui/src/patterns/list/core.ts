@@ -9,8 +9,10 @@ export interface ListProps {
   actions?: ReactNode
   className?: string
   description?: ReactNode
-  icon: ReactNode
+  icon?: ReactNode
   iconColor?: string
+  leading?: ReactNode
+  media?: ReactNode
   render?: useRender.ComponentProps<'div'>['render']
   title: ReactNode
   variant?: ListVariant

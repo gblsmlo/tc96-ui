@@ -271,6 +271,29 @@ export const SingleChoiceRowsFormation = ({
   </RadioGroup>
 )
 
+export const LeadingChoiceRowsFormation = () => (
+  <div className="overflow-hidden rounded-lg border">
+    <RadioGroup aria-label="Channel" className="gap-0" defaultValue="email">
+      {sampleChannels.map((channel) => (
+        <List
+          className="not-last:border-b has-data-checked:bg-muted/50"
+          description={channel.description}
+          icon={<channel.icon aria-hidden="true" />}
+          key={channel.id}
+          leading={<Radio id={channel.id} value={channel.id} />}
+          render={({ children, ...props }) => (
+            <label {...props} htmlFor={channel.id}>
+              {children}
+            </label>
+          )}
+          title={channel.title}
+          variant="plain"
+        />
+      ))}
+    </RadioGroup>
+  </div>
+)
+
 export interface MultipleChoiceRowsProps {
   defaultValue?: string[]
   onValueChange?: (value: string[]) => void

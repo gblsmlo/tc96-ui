@@ -7,7 +7,7 @@ import * as ApiReferenceStories from './api-reference.stories.tsx'
 
 A row with an icon in a frame, a title, an optional description and optional actions at the end. It holds a file with its download and menu, a destination or call to action where the whole row is a link or a button, and an option in a list of single or multiple choices, where the row is the `label` of a `Radio` or a `Checkbox`.
 
-The other pages of `Patterns/List`: [Playground](?path=/story/patterns-list-playground--playground) to try the texts, the variant, the icon color, the element and the actions, [Layouts](?path=/story/patterns-list-layouts--default) for the formations it takes (Default, Stacked Rows, Divided Rows, Link Rows, Single Choice Rows and Multiple Choice Rows), [Behavior](?path=/story/patterns-list-behavior--icon-is-hidden-from-assistive-technology) for what each formation guarantees, and [Usages](?path=/story/patterns-list-usages--attachments) for real content on each formation.
+The other pages of `Patterns/List`: [Playground](?path=/story/patterns-list-playground--playground) to try the texts, the variant, the icon color, the element and the actions, [Layouts](?path=/story/patterns-list-layouts--default) for the formations it takes (Default, Stacked Rows, Divided Rows, Link Rows, Single Choice Rows, Multiple Choice Rows and Leading Choice Rows), [Behavior](?path=/story/patterns-list-behavior--icon-is-hidden-from-assistive-technology) for what each formation guarantees, and [Usages](?path=/story/patterns-list-usages--attachments) for real content on each formation.
 
 ## Import
 
@@ -47,7 +47,9 @@ A row of an icon, a title, a description and actions. Renders a `div`, or the el
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `icon` | `ReactNode` | required | Sets the icon inside the frame, sized by the frame to 16px. |
+| `icon` | `ReactNode` | - | Sets the icon inside the frame, sized by the frame to 16px. |
+| `leading` | `ReactNode` | - | Renders content before the icon or media, at the start of the row, such as a `Radio` or a `Checkbox`. |
+| `media` | `ReactNode` | - | Replaces the icon frame with a node of the same 32px, such as an `Avatar`; the consumer hides it from assistive technology when it only decorates. |
 | `title` | `ReactNode` | required | Sets the title, in medium weight, truncated to one line. |
 | `description` | `ReactNode` | - | Sets the muted text under the title, clamped at two lines; without it only the title shows. |
 | `actions` | `ReactNode` | - | Renders content at the end of the row, which never shrinks: buttons and a menu, a chevron, or the row's `Radio` or `Checkbox`. |
@@ -62,6 +64,7 @@ A row of an icon, a title, a description and actions. Renders a `div`, or the el
 | --- | --- | --- |
 | `data-slot` | `"list"` | Selects the row |
 | `data-variant` | `"outline"` or `"plain"` | Styles the row by variant |
+| `data-slot` | `"list-leading"` | Selects the wrapper of `leading`; it renders only with `leading` |
 | `data-slot` | `"icon-frame"` | Selects the frame of the icon, with its own `data-shape="rounded"` and `data-size="sm"` |
 | `data-slot` | `"list-content"` | Selects the column of the title and the description |
 | `data-slot` | `"list-title"` | Selects the title |

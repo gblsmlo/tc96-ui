@@ -10,7 +10,11 @@ import {
   combineItems,
   defaultConfig,
   type InstallConfig,
+  isBlock,
+  itemCompanions,
   omitInstalled,
+  type PatternName,
+  patternNames,
   prepareItem,
   type RegistryItem,
   selectItems,
@@ -85,6 +89,24 @@ test('accepts blocks next to patterns', () => {
     'app-shell-1',
     'widgets',
   ])
+})
+test('installs the legal record dialog with the legal block', () => {
+  expect(selectItems(['legal'])).toEqual(['legal', 'record-dialog-legal'])
+})
+test('lists a companion once when it is also named', () => {
+  expect(selectItems(['record-dialog-legal', 'legal'])).toEqual([
+    'record-dialog-legal',
+    'legal',
+  ])
+})
+test('names only known items as companions', () => {
+  const known = (name: string) =>
+    isBlock(name) || patternNames.includes(name as PatternName)
+  for (const [item, companions] of Object.entries(itemCompanions)) {
+    expect(known(item)).toBe(true)
+    for (const companion of companions ?? [])
+      expect(known(companion)).toBe(true)
+  }
 })
 test('maps block files and imports to the blocks destination', () => {
   const result = prepareItem(

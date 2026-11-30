@@ -1,6 +1,6 @@
 # Icon row pattern
 
-`List`: one row of an `IconFrame` with the icon, a title, an optional description and an optional `actions` slot at the end. It serves three uses through `render`: a static `div` with buttons or a menu in `actions`, a whole-row link or button (a call to action, with a chevron in `actions`), and a choice, where the row is the `label` of the COSS `Radio` or `Checkbox` placed in `actions` inside a `RadioGroup` or `CheckboxGroup`. The consumer passes every text, the element, the handlers and the group state; the pattern never fetches, navigates, checks or ships CSS, and keeps no state.
+`List`: one row of an `IconFrame` with the icon (or a `media` node of the same 32px in its place, such as an `Avatar`), a title, an optional description and an optional `leading` slot before it and an optional `actions` slot at the end. It serves three uses through `render`: a static `div` with buttons or a menu in `actions`, a whole-row link or button (a call to action, with a chevron in `actions`), and a choice, where the row is the `label` of the COSS `Radio` or `Checkbox` placed in `actions` inside a `RadioGroup` or `CheckboxGroup`. The consumer passes every text, the element, the handlers and the group state; the pattern never fetches, navigates, checks or ships CSS, and keeps no state.
 
 ## Map
 
@@ -22,6 +22,8 @@ Import direction: `composition/` → `lib/`, `core.ts`. No import into another p
 - The name is `List`, not `ListRow`: `collection` already exports `ListRow` (its List layout row, an `article` with a heading) and uses `data-slot="list-row"`, and the two barrels share `@tc96/ui/patterns`.
 - The children are `span`s (the content, the title and description `Text`, the actions wrapper), so the row stays valid when `render` gives it an `a`, a `button` or a `label`.
 - The interactive look keys on the element, not on a prop: `[:is(a,button,label)&]` gives the cursor and the `bg-muted/50` hover, and `[label&]:has-data-checked:border-primary` marks a checked choice in `outline`. A `div` row with a `Switch` in `actions` therefore never takes the checked border.
+- `leading` renders first, before the icon frame or `media`, in a `shrink-0` span; it holds a selection control such as a `Radio` or `Checkbox`, and a choice row may use it instead of `actions`. Without it the row is unchanged.
+- `media` replaces the icon frame and is rendered as given: the consumer sizes it to 32px (the COSS `Avatar` default) and hides it from assistive technology when it only decorates. Without `media` and `icon` the row has no leading element.
 - The row is `w-full` and `text-start`, because a `button` shrinks to its content and centers its text.
 - `actions` never shrinks; the title truncates first and the description clamps at two lines (`line-clamp-2`).
 - A link or button row cannot hold another control; `actions` there holds a decorative chevron. A choice row takes its name from the `label` text (title and description), which Base UI links to the hidden input of the `Radio` or `Checkbox`.
@@ -31,7 +33,7 @@ Import direction: `composition/` → `lib/`, `core.ts`. No import into another p
 - `outline`: `rounded-lg border`; `plain`: no border or radius, for a `ul` that draws `border` and `divide-y` (the `Divided Rows` and `Link Rows` layouts).
 - The icon frame is `IconFrame` with `shape="rounded"` and `size="sm"` (32px); `iconColor` goes to its `color`.
 - Title and description are `Text` (`size="sm"`; the title `weight="medium"` and `truncate`, the description `foreground="muted"`), never loose type classes.
-- `data-slot`: `list` (with `data-variant`), `list-content`, `list-title`, `list-description`, `list-actions`; the frame keeps the `icon-frame` slot of `IconFrame`.
+- `data-slot`: `list` (with `data-variant`), `list-leading`, `list-content`, `list-title`, `list-description`, `list-actions`; the frame keeps the `icon-frame` slot of `IconFrame`.
 - No override exceptions.
 
 ## Verify

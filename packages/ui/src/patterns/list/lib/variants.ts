@@ -17,4 +17,6 @@ export const listContentClassName = 'flex min-w-0 flex-1 flex-col'
 
 export const listDescriptionClassName = 'line-clamp-2'
 
+export const listLeadingClassName = 'flex shrink-0 items-center'
+
 export const listActionsClassName = 'flex shrink-0 items-center gap-1'
