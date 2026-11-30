@@ -24,16 +24,43 @@ blocks  →  patterns  →  ui  →  utils          helpers: sem React; patterns
 
 Decidido pelo dono em 2026-11-30. As raízes seguem a ordem do abstrato para o concreto, e cada uma só usa as anteriores.
 
+```text
+Introduction/            instalação, como usar, convenções
+Foundations/             tokens: cor, tipografia, espaçamento, raio, sombra, movimento, grid
+Primitives/              Button, Input, Box, Stack, Slot, Grid, Container
+Patterns/
+  Page/                  WithSidebar, WithoutSidebar
+  <outros patterns>/
+Blocks/                  partes de página com conteúdo realista, para copiar
+Templates/               páginas inteiras, montadas sobre Patterns/Page
+```
+
 | Ordem | Raiz | Critério de entrada | Pode usar |
 | --- | --- | --- | --- |
 | 1 | `Introduction` | Texto: instalação, como usar, convenções | nada |
-| 2 | `Foundations` | Tokens: cor, tipografia, espaçamento, raio, sombra, movimento | nada |
-| 3 | `Primitives` | Uma peça única, construída sobre a Base UI ou de layout, sem nenhum domínio do produto: `Button`, `Input`, `Box`, `Stack`, `Slot` | Foundations |
-| 4 | `Patterns` | Junta dois ou mais primitivos, é importado como componente (tem API e props) e serve a mais de um caso | Primitives |
+| 2 | `Foundations` | Tokens: cor, tipografia, espaçamento, raio, sombra, movimento, grid | nada |
+| 3 | `Primitives` | Uma peça única, construída sobre a Base UI ou de layout, sem nenhum domínio do produto: `Button`, `Input`, `Box`, `Stack`, `Slot`, `Grid`, `Container` | Foundations |
+| 4 | `Patterns` | Junta dois ou mais primitivos, é importado como componente (tem API e props) e serve a mais de um caso. As cascas de página ficam no grupo `Patterns/Page` | Primitives |
 | 5 | `Blocks` | Uma parte de página com conteúdo realista, copiada e adaptada, não importada | Primitives, Patterns |
-| 6 | `Templates` | Uma página inteira pronta para copiar | todas as anteriores |
+| 6 | `Templates` | Uma página inteira pronta para copiar, montada sobre `Patterns/Page` | todas as anteriores |
 
-As raízes `Get Started`, `Theme` e `UI` são os nomes anteriores de `Introduction`, `Foundations` e `Primitives`. As stories que ainda estão nelas ficam até serem movidas; `Primitives/Button` e `Primitives/Input` são as primeiras na raiz nova. A ordem fica em `storySort`, em `apps/storybook/.storybook/preview.ts`.
+### Como cada raiz é documentada
+
+| Raiz | Exemplo de `title` | O que tem |
+| --- | --- | --- |
+| Foundations | `Foundations/Grid` | Um MDX com os valores dos tokens |
+| Primitives | `Primitives/Grid` | Um arquivo de stories por componente, com a página de docs gerada |
+| Patterns | `Patterns/Page/WithSidebar` | Um arquivo de stories por componente, com a página de docs gerada. As cascas de página são as stories `WithSidebar` e `WithoutSidebar` |
+| Blocks | `Blocks/<Bloco>` | Uma story por variação, com o código à mostra |
+| Templates | `Templates/<Página>` | Uma story por página, montada sobre `Patterns/Page` |
+
+### Regras que fecham a estrutura
+
+- Cada raiz usa só as que vêm antes dela.
+- Um componente importado e configurado por props vai para `Patterns`; uma peça copiada e editada vai para `Blocks`.
+- A ordem tem uma única fonte, o `storySort` em `apps/storybook/.storybook/preview.ts`: `Introduction`, `Foundations`, `Primitives`, `Patterns`, `Blocks`, `Templates`.
+
+As raízes `Get Started`, `Theme` e `UI` são os nomes anteriores de `Introduction`, `Foundations` e `Primitives`. As stories que ainda estão nelas ficam até serem movidas, e por isso o `storySort` ainda lista os dois nomes; `Primitives/Button` e `Primitives/Input` são as primeiras na raiz nova.
 
 ## Mapa mental
 
