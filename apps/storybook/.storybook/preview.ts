@@ -134,8 +134,11 @@ const preview: Preview = {
     options: {
       storySort: (a, b) => {
         const roots = [
+          'Introduction',
           'Get Started',
+          'Foundations',
           'Theme',
+          'Primitives',
           'UI',
           'Patterns',
           'Blocks',
