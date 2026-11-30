@@ -9,7 +9,7 @@ import {
   calendarDateToDate,
   parseCalendarDateKey,
 } from '@tc96/ui/helpers/calendar-date'
-import { formatLongDate, formatMediumDate } from '@tc96/ui/helpers/date'
+import { formatDate } from '@tc96/ui/helpers/date'
 import {
   InputGroup,
   InputGroupAddon,
@@ -146,7 +146,7 @@ export function DateField({
         >
           <CalendarBlankIcon aria-hidden="true" />
           {selected ? (
-            formatLongDate(selected, 'pt-BR')
+            formatDate(selected, 'dateLong', { locale: 'pt-BR' })
           ) : (
             <span className="text-muted-foreground">{placeholder}</span>
           )}
@@ -209,9 +209,9 @@ export function DateRangeField({
           <CalendarBlankIcon aria-hidden="true" />
           {from ? (
             to ? (
-              `${formatMediumDate(from, 'pt-BR')} – ${formatMediumDate(to, 'pt-BR')}`
+              `${formatDate(from, 'date', { locale: 'pt-BR' })} – ${formatDate(to, 'date', { locale: 'pt-BR' })}`
             ) : (
-              formatMediumDate(from, 'pt-BR')
+              formatDate(from, 'date', { locale: 'pt-BR' })
             )
           ) : (
             <span className="text-muted-foreground">{placeholder}</span>

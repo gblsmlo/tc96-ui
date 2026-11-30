@@ -29,6 +29,7 @@ const DealTasksChecklist = ({ readOnly = false }: { readOnly?: boolean }) => {
       initialItems={dealTasks()}
       onItemClick={openTask}
       readOnly={readOnly}
+      timeZone="UTC"
       title="Tasks"
       variant="complete"
       visibleItems={status.visibleItems}

@@ -4,7 +4,7 @@ import {
   calendarDateFromDate,
   calendarDateKey,
 } from '@tc96/ui/helpers/calendar-date'
-import { dayOffsetInTimeZone, formatShortDate } from '@tc96/ui/helpers/date'
+import { dayOffsetInTimeZone, formatDate } from '@tc96/ui/helpers/date'
 import {
   priorityAppearance,
   propertyIcons,
@@ -259,22 +259,6 @@ export function TasksAssigneesField({ context, item }: TasksFieldProps) {
   )
 }
 
-const timeFormatters = new Map<string, Intl.DateTimeFormat>()
-
-function formatTime(date: Date, locale: string, timeZone: string) {
-  const key = `${locale}|${timeZone}`
-  let formatter = timeFormatters.get(key)
-  if (!formatter) {
-    formatter = new Intl.DateTimeFormat(locale, {
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZone,
-    })
-    timeFormatters.set(key, formatter)
-  }
-  return formatter.format(date)
-}
-
 export function formatTasksUpdated(
   value: string,
   now: Date,
@@ -284,8 +268,8 @@ export function formatTasksUpdated(
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return ''
   return dayOffsetInTimeZone(now, date, timeZone) === 0
-    ? formatTime(date, locale, timeZone)
-    : formatShortDate(date, locale, timeZone)
+    ? formatDate(date, 'time', { locale, timeZone })
+    : formatDate(date, 'day', { locale, timeZone })
 }
 
 export function TasksUpdatedField({ context, item }: TasksFieldProps) {

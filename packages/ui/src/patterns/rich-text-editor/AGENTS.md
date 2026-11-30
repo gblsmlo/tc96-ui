@@ -71,7 +71,7 @@ Block drag:
 - Only top-level blocks (`path.length === 1`) get a handle and can be selected. Escape in the editor selects the current block only when `draggableBlocks` is on.
 - The selection plugin's hidden input gets its `aria-label` and a native `keydown` listener, because React's `onKeyDown` never fired in that portal.
 
-Copy: default labels are pt-BR props; the date block formats with `Intl.DateTimeFormat('pt-BR')`; links render with `target="_blank"` and `rel="noopener noreferrer"`.
+Copy: default labels are pt-BR props; the date block writes the `date` format of `@tc96/ui/helpers/date` in `defaultDateLocale` (`pt-BR`), since the editor takes no `locale`; links render with `target="_blank"` and `rel="noopener noreferrer"`.
 
 ## Styling
 

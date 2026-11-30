@@ -1,5 +1,5 @@
 import { ArrowDownLeftIcon, ArrowUpRightIcon } from '@phosphor-icons/react'
-import { formatShortDate, parseIsoDate } from '@tc96/ui/helpers/date'
+import { formatDate, parseIsoDate } from '@tc96/ui/helpers/date'
 import { List } from '@tc96/ui/patterns/list/composition/list/list'
 import { StateSurface } from '@tc96/ui/patterns/surfaces/state/composition/state-surface/state-surface'
 import { Amount } from '@tc96/ui/patterns/widgets/shared/amount'
@@ -14,7 +14,7 @@ const defaultPeriods: List3Period[] = ['week', 'month', 'year']
 
 function formatDay(value: string, locale: string) {
   const date = parseIsoDate(value)
-  return date ? formatShortDate(date, locale, 'UTC') : value
+  return date ? formatDate(date, 'day', { locale, timeZone: 'UTC' }) : value
 }
 
 export function List3({

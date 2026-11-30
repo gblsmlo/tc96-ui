@@ -228,10 +228,7 @@ export function createFinance2Columns({
             {formatter.shortDate(row.original.createdAt)}
           </span>
           <span className={`${secondaryLine} tabular-nums`}>
-            {formatter.date(row.original.createdAt, {
-              hour: '2-digit',
-              minute: '2-digit',
-            })}
+            {formatter.date(row.original.createdAt, 'time')}
           </span>
         </span>
       ),

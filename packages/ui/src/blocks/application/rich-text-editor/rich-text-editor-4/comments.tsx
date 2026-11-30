@@ -6,6 +6,7 @@ import { CommentPlugin } from '@platejs/comment/react'
 import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
 import { Badge } from '@tc96/ui/badge'
 import { Button } from '@tc96/ui/button'
+import { formatDate } from '@tc96/ui/helpers/date'
 import { getInitials } from '@tc96/ui/helpers/initials'
 import { Label } from '@tc96/ui/label'
 import {
@@ -110,11 +111,6 @@ export function commentPlugins() {
 }
 
 const initialsOf = (name: string) => getInitials(name)
-
-const timeFormat = new Intl.DateTimeFormat('pt-BR', {
-  hour: '2-digit',
-  minute: '2-digit',
-})
 
 export interface CommentsController {
   context: CommentsContextValue
@@ -340,7 +336,7 @@ function Message({
             className="text-muted-foreground text-xs"
             dateTime={new Date(createdAt).toISOString()}
           >
-            {timeFormat.format(createdAt)}
+            {formatDate(new Date(createdAt), 'time')}
           </time>
         </p>
         <p className="whitespace-pre-wrap break-words text-sm">{body}</p>

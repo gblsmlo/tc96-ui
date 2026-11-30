@@ -1,3 +1,4 @@
+import { resolveTimeZone } from '@tc96/ui/helpers/date'
 import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import type {
   DataCollectionLoadLabels,
@@ -41,7 +42,7 @@ export const defaultDataCollectionToolbarLabels: Pick<
 }
 
 export const defaultDataCollectionLocale = 'pt-BR'
-export const defaultDataCollectionTimeZone = 'America/Sao_Paulo'
+export const defaultDataCollectionTimeZone = resolveTimeZone()
 
 export const defaultDataCollectionSavedViewLabels: DataCollectionSavedViewLabels =
   {

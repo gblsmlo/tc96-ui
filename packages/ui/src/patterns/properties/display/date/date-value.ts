@@ -1,5 +1,6 @@
 import {
-  formatShortDate,
+  formatDate,
+  parseDayOrInstant,
   parseIsoDate,
   serializeIsoDay,
 } from '@tc96/ui/helpers/date'
@@ -8,10 +9,10 @@ export function formatDateProperty(
   value: string | null,
   fallback: string,
   locale: string,
-  timeZone: string,
+  timeZone: string | undefined,
 ): string {
-  const date = parseIsoDate(value)
-  return date ? formatShortDate(date, locale, timeZone) : fallback
+  const date = parseDayOrInstant(value)
+  return date ? formatDate(date, 'day', { locale, timeZone }) : fallback
 }
 
 export function parseDatePropertyValue(value: string | null): Date | null {

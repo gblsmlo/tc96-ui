@@ -1,6 +1,7 @@
 'use client'
 
 import type { Icon } from '@phosphor-icons/react'
+import { defaultDateTimeZone } from '@tc96/ui/helpers/date'
 import type {
   DatePropertyLabels,
   PropertyOption,
@@ -170,7 +171,7 @@ export function RecordGroupDetails1({
   labels: labelsProp,
   locale = 'en-US',
   onFieldChange,
-  timeZone = 'UTC',
+  timeZone = defaultDateTimeZone,
   ...props
 }: Readonly<RecordGroupDetails1Props>) {
   const labels = { ...defaultRecordGroupDetails1Labels, ...labelsProp }

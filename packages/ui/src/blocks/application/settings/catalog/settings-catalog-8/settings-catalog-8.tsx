@@ -1,6 +1,6 @@
 import { BankIcon, StarIcon, WalletIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
-import { formatMediumDate } from '@tc96/ui/helpers/date'
+import { formatDate } from '@tc96/ui/helpers/date'
 import { formatAmount } from '@tc96/ui/helpers/format'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import { FlagProperty } from '@tc96/ui/patterns/properties/display/flag/flag-property'
@@ -68,11 +68,10 @@ function AccountRow({
       description={labels.opening(
         labels.accountType(account.type),
         formatAmount(account.openingBalance, { currency, locale }),
-        formatMediumDate(
-          new Date(`${account.openingOn}T00:00:00Z`),
+        formatDate(new Date(`${account.openingOn}T00:00:00Z`), 'date', {
           locale,
-          'UTC',
-        ),
+          timeZone: 'UTC',
+        }),
       )}
       endSlot={
         <div className="flex items-center gap-3">

@@ -1,9 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  addDays,
-  formatLongDate,
-  formatMediumDate,
-} from '@tc96/ui/helpers/date'
+import { addDays, formatDate } from '@tc96/ui/helpers/date'
 import {
   expect,
   fireEvent,
@@ -32,10 +28,7 @@ interface BehaviorArgs {
 
 const { placeholder } = datePickerControlArgs
 
-const monthLabel = (date: Date) =>
-  new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(
-    date,
-  )
+const monthLabel = (date: Date) => formatDate(date, 'monthLong', { locale })
 
 const march = (day: number) => new Date(2026, 2, day)
 
@@ -110,7 +103,7 @@ export const PickedDateInTrigger: Story = {
     await waitFor(() =>
       expect(
         within(canvasElement).getByRole('button', {
-          name: formatLongDate(march(1), locale),
+          name: formatDate(march(1), 'dateLong', { locale }),
         }),
       ).toBeVisible(),
     )
@@ -128,7 +121,7 @@ export const StaysOpenAfterPick: Story = {
     await waitFor(() =>
       expect(
         within(canvasElement).getByRole('button', {
-          name: formatLongDate(march(2), locale),
+          name: formatDate(march(2), 'dateLong', { locale }),
         }),
       ).toHaveAttribute('aria-expanded', 'true'),
     )
@@ -158,7 +151,7 @@ export const ClosesOnSelect: Story = {
     )
     await expect(
       within(canvasElement).getByRole('button', {
-        name: formatLongDate(march(3), locale),
+        name: formatDate(march(3), 'dateLong', { locale }),
       }),
     ).toHaveAttribute('aria-expanded', 'false')
   },
@@ -175,9 +168,9 @@ export const RangeInTrigger: Story = {
   play: async ({ args, canvasElement }) => {
     const grid = within(await findPopup(popupLabels.range)).getByRole('grid')
     const trigger = within(canvasElement).getByRole('button')
-    const start = formatMediumDate(march(12), locale)
+    const start = formatDate(march(12), 'date', { locale })
     await expect(trigger).toHaveTextContent(
-      `${start} - ${formatMediumDate(march(18), locale)}`,
+      `${start} - ${formatDate(march(18), 'date', { locale })}`,
     )
     await userEvent.click(dayButton(grid, 12))
     await waitFor(() =>
@@ -191,7 +184,7 @@ export const RangeInTrigger: Story = {
     await userEvent.click(dayButton(grid, 15))
     await waitFor(() =>
       expect(trigger).toHaveTextContent(
-        `${start} - ${formatMediumDate(march(15), locale)}`,
+        `${start} - ${formatDate(march(15), 'date', { locale })}`,
       ),
     )
     await expect(args.onSelect).toHaveBeenLastCalledWith({
@@ -263,7 +256,7 @@ export const PresetMovesMonth: Story = {
     ).toHaveAttribute('data-selected')
     await expect(
       within(canvasElement).getByRole('button', {
-        name: formatLongDate(target, locale),
+        name: formatDate(target, 'dateLong', { locale }),
       }),
     ).toBeVisible()
     await expect(args.onSelect).toHaveBeenCalledOnce()

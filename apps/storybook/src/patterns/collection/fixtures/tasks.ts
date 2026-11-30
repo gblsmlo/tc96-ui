@@ -1,3 +1,4 @@
+import { formatDate } from '@tc96/ui/helpers/date'
 import {
   createPriorityOptions,
   createStatusOptions,
@@ -280,11 +281,10 @@ export const createCollection = (
   records,
 })
 
-export const timeFormatter = new Intl.DateTimeFormat('pt-BR', {
-  hour: '2-digit',
-  minute: '2-digit',
-  timeZone: TIME_ZONE,
-})
+export const timeFormatter = {
+  format: (date: Date) =>
+    formatDate(date, 'time', { locale: 'pt-BR', timeZone: TIME_ZONE }),
+}
 
 export const formatMinutes = (minutes: number | null) => {
   if (minutes === null) return null

@@ -3,7 +3,7 @@
 import { Badge } from '@tc96/ui/badge'
 import { Button } from '@tc96/ui/button'
 import { copyToClipboard } from '@tc96/ui/helpers/clipboard'
-import { formatNumericDate, parseIsoDate } from '@tc96/ui/helpers/date'
+import { formatDate, parseIsoDate } from '@tc96/ui/helpers/date'
 import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
 import { RecordPreviewBody } from '@tc96/ui/patterns/records/preview/composition/record-preview-body/record-preview-body'
 import { RecordPreviewFrame } from '@tc96/ui/patterns/records/preview/composition/record-preview-frame/record-preview-frame'
@@ -54,7 +54,9 @@ export function RecordPreview10({
 
   const formatDay = (value: string) => {
     const date = parseIsoDate(`${value}T12:00:00.000Z`)
-    return date ? formatNumericDate(date, locale, 'UTC') : value
+    return date
+      ? formatDate(date, 'dateNumeric', { locale, timeZone: 'UTC' })
+      : value
   }
   const when = (value: string) => formatTimestamp(value) ?? value
 

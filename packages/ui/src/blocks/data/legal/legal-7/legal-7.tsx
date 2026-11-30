@@ -1,5 +1,6 @@
 'use client'
 
+import { formatDate, parseDayOrInstant } from '@tc96/ui/helpers/date'
 import { ActionBar } from '@tc96/ui/patterns/action-bar/components/action-bar'
 import { CollectionPagination } from '@tc96/ui/patterns/collection-pagination/components/collection-pagination'
 import { useDataTable } from '@tc96/ui/patterns/data-table/use-data-table'
@@ -22,7 +23,7 @@ import {
 } from '../../shared/collection/use-controllable'
 import { resolveLegal7Labels } from './labels'
 import { createLegal7Columns } from './legal-7-columns'
-import { type Legal7FieldContext, legal7DateOf } from './legal-7-fields'
+import type { Legal7FieldContext } from './legal-7-fields'
 import { renderLegal7ListRow } from './legal-7-records'
 import {
   createLegal7SelectionActions,
@@ -122,13 +123,10 @@ export function Legal7({
 
   const context = useMemo<Legal7FieldContext>(() => {
     const format = (value: string) => {
-      const date = legal7DateOf(value, timeZone)
-      return new Intl.DateTimeFormat(locale, {
-        day: '2-digit',
-        month: '2-digit',
-        timeZone: date.timeZone,
-        year: 'numeric',
-      }).format(new Date(date.value))
+      const date = parseDayOrInstant(value)
+      return date
+        ? formatDate(date, 'dateNumeric', { locale, timeZone })
+        : value
     }
     return {
       formatDate: format,

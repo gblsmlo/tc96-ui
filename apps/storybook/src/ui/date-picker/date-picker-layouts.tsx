@@ -4,8 +4,7 @@ import { Button } from '@tc96/ui/button'
 import { Calendar } from '@tc96/ui/calendar'
 import {
   addDays,
-  formatLongDate,
-  formatMediumDate,
+  formatDate,
   isValidDate,
   parseDateValue,
 } from '@tc96/ui/helpers/date'
@@ -92,9 +91,9 @@ const isSameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString()
 
 export const formatRange = (range: DateRange | undefined) => {
   if (!range?.from) return undefined
-  const start = formatMediumDate(range.from, locale)
+  const start = formatDate(range.from, 'date', { locale })
   if (!range.to || isSameDay(range.from, range.to)) return start
-  return `${start} - ${formatMediumDate(range.to, locale)}`
+  return `${start} - ${formatDate(range.to, 'date', { locale })}`
 }
 
 export const toInputValue = (date: Date) =>
@@ -185,7 +184,7 @@ const DatePickerState = ({
     mode === 'range'
       ? formatRange(range)
       : date
-        ? formatLongDate(date, locale)
+        ? formatDate(date, 'dateLong', { locale })
         : undefined
 
   return (
