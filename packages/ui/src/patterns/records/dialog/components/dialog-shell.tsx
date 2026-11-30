@@ -37,7 +37,6 @@ interface DialogShellProps {
   dismissible?: boolean
   errorMessage?: ReactNode
   footer?: ReactNode
-  footerHint?: ReactNode
   footerStart?: ReactNode
   formHost?: ReactNode
   onOpenChange: (open: boolean) => void
@@ -79,7 +78,6 @@ export function DialogShell({
   dismissible = true,
   errorMessage,
   footer,
-  footerHint,
   footerStart,
   formHost,
   onOpenChange,
@@ -116,12 +114,8 @@ export function DialogShell({
         </div>
       ) : null}
       {footer}
-      {footerHint}
     </>
   ) : null
-
-  const footerClassName =
-    footerStart || footerHint ? 'sm:items-center' : undefined
 
   return (
     <Dialog onOpenChange={handleOpenChange} open={open}>
@@ -170,7 +164,7 @@ export function DialogShell({
         ) : null}
         {errorMessage ? <DialogError>{errorMessage}</DialogError> : null}
         {footerContent ? (
-          <DialogFooter className={footerClassName}>
+          <DialogFooter className="sm:items-center">
             {footerContent}
           </DialogFooter>
         ) : null}

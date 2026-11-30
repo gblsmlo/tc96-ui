@@ -1,124 +1,67 @@
 # Record dialog pattern
 
-Guide for agents working in `packages/ui/src/patterns/records/dialog`. The repo-wide rules in the root `AGENTS.md` still apply: no comments in code, Biome formatting, COSS through `@tc96/ui/<component>`, no business rules inside the pattern. The folder follows the pattern structure described there (`composition/`, `hooks/`, `core.ts`).
+A dialog for creating or editing one record. `RecordDialog` puts the consumer's fields in a COSS `Form` inside an internal shell on the COSS `Dialog` (header with a breadcrumb-style trail `ancestor › title`, optional actions row and property bar, panel, error line, footer with an optional cancel and the submit) and settles itself from what `onSubmit` returns. Fields, validation, the save and the error text stay with the consumer; there is no form library in the pattern. `RecordDialogHeadline` (borderless title and description), `RecordDialogCreateMore` (the switch for `footerStart` with `keepOpenOnSuccess`), the body shells `RecordDialogInlineShell`, `RecordDialogRowShell` and `RecordDialogBarShell`, and `useRecordDraft` ship with it. A confirmation before an action that is hard to undo is the COSS `AlertDialog` (`UI/AlertDialog`): `RecordConfirmDialog` duplicated it and was removed on 2026-11-23.
 
-## What it is
+## Map
 
-A dialog for creating a record. `RecordDialog` is the create step: an internal shell on the COSS `Dialog` (header with an optional icon and a breadcrumb-style trail `ancestor › title`, optional actions row, optional panel, error slot, footer), a COSS `Form` that holds the consumer's fields, and a footer with an optional cancel and the submit. Fields, validation, mutation and error text belong to the consumer; there is no form library in the pattern. Two optional parts ship with it for the bodies below: `RecordDialogHeadline`, the borderless title and description, and `RecordDialogCreateMore`, the switch meant for `footerStart` with `keepOpenOnSuccess`.
+| Folder | Holds |
+| --- | --- |
+| `composition/record-dialog/` | the public compounds: the dialog, the headline, the create-more switch and the three body shells |
+| `components/` | the internal dialog shell on the COSS `Dialog` and the `role="alert"` error line; never public |
+| `hooks/` | the settled-action hook (pending, re-entry guard, settle rule, focus return), internal; `useRecordDraft`, public |
+| `lib/variants.ts` | the class variants of the headline description and the three shells, so a block never writes those classes |
+| `core.ts` | every prop type of the pattern, React-free |
 
-A confirmation before an action that is hard to undo is the COSS `AlertDialog` (`UI/AlertDialog`), not a compound of this pattern: `RecordConfirmDialog` duplicated it and was removed on 2026-11-23.
+Import direction: `composition/` → `components/`, `hooks/`, `lib/` → `core.ts`.
 
-## Files
+## Dependents
 
-| File | Owns | Public |
-| --- | --- | --- |
-| `index.ts` | the barrel: re-exports `composition/index.ts` and the types from `core.ts` | yes |
-| `core.ts` | the React-free surface: `RecordDialogProps`, `RecordDialogSettlement`, `RecordDialogHeadlineProps`, `RecordDialogCreateMoreProps`, `RecordDialogSize` | types through the barrel |
-| `composition/index.ts` | re-exports the compounds | through the barrel |
-| `components/dialog-shell.tsx` | `DialogShell`: popup with the size scale, actions, header trail, panel, error and footer, on the COSS `Dialog` | no |
-| `components/dialog-error.tsx` | `DialogError`: the `role="alert"` line above the footer | no |
-| `composition/record-dialog/record-dialog.tsx` | `RecordDialog` | yes |
-| `composition/record-dialog/record-dialog-headline.tsx` | `RecordDialogHeadline`: borderless title and optional description on COSS `Field`, `Input` and `Textarea` | yes |
-| `composition/record-dialog/record-dialog-create-more.tsx` | `RecordDialogCreateMore`: COSS `Switch` with its label | yes |
-| `hooks/use-settled-action.ts` | `useSettledAction`: pending state, re-entry guard, the settle rule and the focus return after a failure | no |
-| `hooks/use-record-draft.ts` | `useRecordDraft`: the consumer's draft as state plus a `latest` ref written in `update`, so a Mod+Enter submit in the same event as a blur commit reads the committed value | yes |
+- Every block under `packages/ui/src/blocks/application/record-dialog/` (`record-dialog-1` to `-5`, `-7` and `legal/`) and `blocks/application/settings/catalog/settings-catalog-4` import `composition/record-dialog/*.tsx` by file path, not through the barrel. The Legal block also imports `hooks/use-record-draft.ts` by file path. Renaming or moving these files breaks the blocks and their registry items.
+- `packages/ui/src/patterns/index.ts` re-exports `records/dialog/index`.
+- Stories that mount the blocks outside this pattern: `collection/usages/contacts.stories.tsx` and `collection/fixtures/contacts-usage.tsx` (`RecordDialog4`), `collection/usages/calendar.stories.tsx` (`RecordDialog1`), `blocks/application/record-group/activity/record-group-activity-2/record-group-activity-2.stories.tsx` (`RecordDialog5`, composed next to the block because a block never imports another block) and `patterns/surfaces/settings/usages/workspace/pipeline-stages.stories.tsx`.
 
-Import direction: `composition/` → `components/` and `hooks/` → `core.ts`.
+## Invariants
 
-## Use cases
+Settling:
 
-The bodies are documented on `Patterns/Records/RecordDialog`, on the four component pages of the `storybook-write` skill (API Reference, Playground, Layouts, Behavior), and a body appears on one page only:
+- The handler returning `true` calls `onOpenChange(false)`. `false`, a rejection or a synchronous throw keep the dialog open with the values untouched; errors are swallowed and the consumer reports them through `errorMessage`, which it clears at the start of its handler, since the pattern never does.
+- Pending belongs to one open session: when `open` turns false the hook resets pending and ignores any settlement still in flight, so a late `true` never closes a reopened dialog, and nothing runs after unmount.
+- While pending, Escape, an outside press and the close button do not close, cancel and submit are disabled, a second submit is ignored, and the submit shows `Spinner` with `submittingLabel`.
+- When the submit had focus and the handler settles `false` or rejects, the hook refocuses it once it is enabled again, because the disabled button drops focus while pending. A synchronous throw never renders pending, so the button keeps focus on its own; a Mod+Enter submit from a field leaves focus where it was.
+- `event.currentTarget` is null after the first `await`: `onSubmit` reads `FormData` or the form elements before awaiting.
+- Base UI `Form` renders `noValidate`, so `required` or `type="email"` do not block the submit; validation is the consumer's, returning `false`. The pattern calls `preventDefault` before `onSubmit` and never calls `checkValidity`; Base UI blocks the submit first when one of its `Field`s is invalid.
+- `keepOpenOnSuccess` calls `form.reset()` and focuses the first enabled `input`, `textarea` or `select`. `reset()` does not touch React-controlled inputs, so controlled fields reset their own state inside `onSubmit`.
 
-- `Layouts` holds the formations that serve more than one case, with the generic project content of `ComposedRecordDialog`, in `record-dialog-layouts.tsx`: `Default` (the headline, title and description, and nothing else in the body; it is also the Playground's render), `InlineProperties` (the properties as chips pinned to the bottom, with `stretchBody`), `RowProperties` (one `RecordGroupRow` per property), `PropertyBarOverBody` (without the headline description, a bar of `plain` chips 8px under the title, and a free body 24px below, here a `RichTextEditor`, that fills a `large` popup with `stretchBody` in the `readable` column, as `Note`) and `DescriptionOverBody` (no headline: the trail with the dialog `description` under it, and a body free for content, here one `RecordGroupRow` per project property). `ComposedRecordDialog` always renders the headline of `Default`, and each `<Name>Formation`, passed as its `children`, only adds what comes after it: a layout never replaces or restyles the title and the description, and drops the headline or its description only through the `headline` and `headlineDescription` controls. Turning a part on or off is a Playground control and a Behavior guarantee, not a layout; a body that only arranges fields for one case is a Usage on `Default`.
-- There is no `Usages` page. Every create case is a block under `Blocks/Application/Record Dialog/<Category>/RecordDialog<n>` (`record-dialog-1` to `record-dialog-5` and `record-dialog-7`): calendar events (Agenda, 1 and 2), lead (Leads, 3), contact (Contacts, 4), note (Notes, 5) and project (Projects, 7); the legal domain is the unnumbered `LegalRecordDialog` (`record-dialog-legal`, `Blocks/Application/Record Dialog/Legal`). The event left on 2026-11-25; the others on 2026-11-26. Editing and confirmations are not cases of this pattern.
+Layout:
 
-`Inline`, `Row` and `Bar` bodies are the shells `RecordDialogInlineShell`, `RecordDialogRowShell` and `RecordDialogBarShell` (`composition/record-dialog/record-dialog-shells.tsx`, classes in `lib/variants.ts`): the optional `headline` goes first, the properties, rows or bar are pinned to the bottom, and a usage or a block never writes those classes itself. Without `headline` (the `Layouts` formations, where `ComposedRecordDialog` renders it) the inline and row shells add `pt-3`. `RecordDialog5` also edits an existing note (`note` prop) in the story of `Blocks/Application/Record Group/Activity/RecordGroupActivity2`, whose fixtures are in `apps/storybook/src/blocks/application/record-group/fixtures/notes.ts`. Focus does not return to the opener on close: the title autofocuses before Base UI records the element focused before open, as in every body here that autofocuses a field (issue #210).
+- The submit sits outside the panel and points at the form with `form={id}`. Without `children` there is no panel, and an empty form still hosts the submit.
+- `stretchBody` replaces the COSS `DialogPanel`, which has no stretch support, with a shell-owned `div[data-slot=dialog-panel][data-stretch]`; the COSS scroll fade does not apply there. The default size then gets `sm:min-h-96` so there is height to stretch; `large` already has `sm:min-h-136`.
+- `bodyWidth="readable"` centers the form in a 672px column, not the panel, so the panel keeps scrolling at the popup's width. It is a prop, not a wrapper of one body, so every body in a `large` popup reuses it.
+- The `properties` bar is in the header, not in `children`, so it stays in view while the panel scrolls; it is outside the form, so its values live in consumer state (or `useRecordDraft`) and are read in `onSubmit`. Use it when the title is the dialog title. With an editable `RecordDialogHeadline` the bar goes in `RecordDialogBarShell` instead; `Inline` pins chips and `Row` pins one row per property to the bottom of a stretched body.
+- The shells put `headline` first and pin the properties, rows or bar after it; without `headline` (the `Layouts` formations, where `ComposedRecordDialog` renders it) the inline and row shells add `pt-3`.
+- The footer is `sm:items-center` so `footerStart` content lines up with the buttons.
+- Below `sm` the popup is full width whatever the size.
 
-## Public API
+Header and labels:
 
-```ts
-type RecordDialogSettlement = boolean | Promise<boolean>
+- The ancestor of the trail is outside `DialogTitle`, so the accessible name is the title only, and the trail is not a `nav`.
+- `actions` are consumer-owned shortcuts left of the close button, such as opening the full record; navigation stays with the consumer.
+- Labels have no defaults; a missing `cancelLabel` means no cancel button.
+- `submitOnModEnter` is ignored while pending or with `submitDisabled`. The key hint shows `⌘` on Apple platforms and `Ctrl` elsewhere, decided after mount so the server render matches; it is `aria-hidden` and the button carries `aria-keyshortcuts="Meta+Enter Control+Enter"`.
 
-interface RecordDialogProps {
-  actions?: ReactNode                // consumer-owned header shortcuts, left of the close button
-  bodyWidth?: 'fill' | 'readable'    // default 'fill'; 'readable' centers the form in a 672px column
-  cancelLabel?: string               // no cancel button when absent
-  children?: ReactNode               // the consumer's fields; no panel renders without it
-  className?: string                 // forwarded to the popup
-  description?: ReactNode
-  errorMessage?: ReactNode           // rendered with role="alert" above the footer
-  footerStart?: ReactNode            // slot before the footer buttons, e.g. a "Create more" switch
-  keepOpenOnSuccess?: boolean        // on true: form.reset() and focus the first field instead of closing
-  onOpenChange: (open: boolean) => void
-  onSubmit: (event: FormEvent<HTMLFormElement>) => RecordDialogSettlement
-  open: boolean
-  properties?: ReactNode             // property chips at the end of the header, outside the form
-  size?: 'small' | 'default' | 'large'   // default 'default'; see Sizes below
-  step?: string                      // a change while open focuses the first field of the new body; never resets or closes
-  stretchBody?: boolean              // the shell's own body wrapper (data-stretch) is a flex column filling the popup; mt-auto works inside
-  submitDisabled?: boolean
-  submitHint?: ReactNode             // polite region at the footer start, the submit's aria-describedby
-  submitLabel: string
-  submitOnModEnter?: boolean         // Cmd/Ctrl+Enter requests the submit and the button shows a Kbd hint
-  submittingLabel?: string           // shown with the spinner while pending
-  title: ReactNode
-  titleAncestor?: string             // muted ancestor before a chevron; no trail when absent
-}
+Parts:
 
-interface RecordDialogHeadlineProps {
-  description?: string               // controlled when given; uncontrolled otherwise, read through FormData
-  descriptionLabel?: string          // sr-only label; no description field when absent
-  descriptionName?: string           // default 'description'
-  descriptionPlaceholder?: string
-  onDescriptionChange?: (description: string) => void
-  onTitleChange: (title: string) => void
-  title: string
-  titleLabel: string                 // sr-only label
-  titleName?: string                 // default 'title'
-  titlePlaceholder?: string
-}
-
-interface RecordDialogCreateMoreProps {
-  checked: boolean
-  disabled?: boolean
-  label: string
-  onCheckedChange: (checked: boolean) => void
-}
-```
-
-Behavior the tests fix:
-
-- Settle rule: the handler returning `true` calls `onOpenChange(false)`. `false`, a rejection or a synchronous throw keeps the dialog open and the field values untouched. Errors are swallowed; the consumer reports them through `errorMessage`.
-- Pending belongs to one open session. When `open` becomes false the pattern resets pending and ignores any settlement still in flight, so a late `true` never closes a reopened dialog, and nothing runs after unmount.
-- Pending is tracked by the pattern. While pending, Escape, outside press and the close button do not close, the cancel and submit buttons are disabled, a second submit is ignored, and the submit button shows `Spinner` and `submittingLabel` when given.
-- Focus: when the submit button had focus at submit and the handler settles `false` or rejects, the pattern refocuses it once it is enabled again, because the disabled button drops focus while pending. The hook owns it: `run(action, focusTarget)` focuses `focusTarget` when pending ends without an accept, and `RecordDialog` passes the submit button only when it had focus. A synchronous throw never renders the pending state, so the button keeps focus on its own. A submit from a field (Mod+Enter) leaves focus where it was.
-- Steps: `record-dialog.tsx` compares `step` with the last rendered one in an effect with no dependency list, so it runs after the new body renders; on a change while open it calls `cancelFocusReturn()` of the hook and focuses the first field. The effect order does not matter: whether the pending effect of a `false` settle runs before or after it, the step focus lands last or the return target is already cleared. A step change never calls `form.reset()`, unlike `keepOpenOnSuccess`.
-- Submit hint: the `record-dialog-hint` paragraph is always rendered in the footer, after the buttons in the DOM so `flex-col-reverse` puts it on top below `sm`, and `sm:order-first sm:me-auto` puts it at the start from `sm` up. It is a polite live region that exists before the first hint, so the first one is read; empty it is `sr-only`. The submit points at it with `aria-describedby` only while `submitHint` is set.
-- The consumer clears `errorMessage` at the start of the handler; the pattern never clears it.
-- `event.currentTarget` is null after the first `await`, so `onSubmit` reads `FormData` (or the form elements) synchronously, before awaiting anything.
-- Base UI `Form` renders `noValidate`: native constraints such as `required` or `type="email"` do not block the submit. Validation is the consumer's job inside `onSubmit`, returning `false` to keep the dialog open. The pattern does not call `checkValidity`.
-- `RecordDialog` calls `preventDefault` on the submit event before it calls `onSubmit`. Base UI `Form` blocks the submit first when a Base UI `Field` is invalid.
-- Sizes, set on the popup as `data-size`:
-  - `small`: `max-w-md` (448px), for short bodies.
-  - `default`: `max-w-2xl` (672px), for create and edit forms. It is the default of `RecordDialog`.
-  - `large`: `max-w-4xl sm:min-h-136` (896px, Lemind's 920x540), for long or dense bodies.
-  Below the `sm` breakpoint the popup is full width whatever the size. With `stretchBody` the default size gets `sm:min-h-96` so there is height to stretch; `large` already has `min-h-136`.
-- `stretchBody` replaces the COSS `DialogPanel` (which has no stretch support) with a shell-owned `div[data-slot=dialog-panel][data-stretch]`, `flex min-h-0 flex-1 flex-col overflow-y-auto`, and the form is a flex column inside it. The COSS panel scroll fade does not apply in this mode.
-- `bodyWidth="readable"` puts `mx-auto w-full max-w-2xl` on the form, not on the panel, so the panel keeps scrolling at the popup's width while the fields keep a reading measure. It is a prop and not a formation's own wrapper so every formation in a `large` popup reuses it.
-- `DialogHeader` holds two groups: `div[data-slot=dialog-heading]` (`flex flex-col gap-2`) with the title trail and the description, and, with `properties`, the bar after it as `div[data-slot=dialog-properties]` with `mt-2 flex flex-wrap items-center gap-2`. It is in the header and not in `children` so the bar stays in view while the panel scrolls, which leaves the body free. It is outside the form, so the consumer keeps its values in state and reads them in `onSubmit`.
-- `actions` are consumer-owned header shortcuts, for example a button that opens the single (full record) view; navigation stays with the consumer and the pattern has no prop for it.
-- Labels have no defaults; the consumer passes them. `cancelLabel` is optional and means no cancel button.
-- The header is `ancestor › title`. The ancestor is outside `DialogTitle`, so the accessible name is the title only, and the trail is not a `nav`.
-- Without `children` there is no panel; an empty native form still hosts the footer submit through the `form` attribute.
-- The submit button sits outside the panel and points at the form with `form={id}`.
-- `submitOnModEnter` blocks while pending or `submitDisabled`. The hint shows `⌘` on Apple platforms and `Ctrl` elsewhere, decided after mount; it is `aria-hidden` and the button carries `aria-keyshortcuts="Meta+Enter Control+Enter"`.
-- `keepOpenOnSuccess` calls `form.reset()`, which does not touch React-controlled inputs: controlled fields reset their own state inside `onSubmit`. The generation and unmount guards still apply.
-- `RecordDialogHeadline` always autofocuses the title, with no prop to turn it off: the Base UI `Dialog` focuses the first tabbable field on open anyway. The title is controlled so the consumer can drive `submitDisabled`; an uncontrolled description is cleared by the `form.reset()` above.
+- `RecordDialogHeadline` always autofocuses the title, with no prop to turn it off, because the Base UI `Dialog` focuses the first tabbable field on open anyway. Focus therefore does not return to the opener on close: the title takes focus before Base UI records the opener (issue #210). The title is controlled so the consumer can drive `submitDisabled`; an uncontrolled description is cleared by `form.reset()`.
 - `RecordDialogCreateMore` only renders the switch; the consumer passes its state to `keepOpenOnSuccess` and resets its fields after a save.
+- `useRecordDraft` writes `latest` inside `update`, so a Mod+Enter submit in the same event as a blur commit reads the committed value. `reset()` puts back the first draft; `reset(next)` puts back `next`, which the Legal block uses to return to the values of the record being edited, recomputed from its props.
 
-## Styling contract
+Scope:
 
-`data-slot` names on the popup are left to COSS (`dialog-popup`), because COSS selectors depend on them.
+- Every create case is a block under `Blocks/Application/Record Dialog/<Category>`, so the pattern has no `Usages` page. `RecordDialog5` also edits an existing note (its `note` prop) and the Legal block edits an existing case: editing is a use of the same dialog, with values passed in by the consumer.
+
+## Styling
+
+`data-slot="dialog-popup"` stays the COSS one, because COSS selectors depend on it.
 
 | Attribute | Where | Meaning |
 | --- | --- | --- |
@@ -126,34 +69,36 @@ Behavior the tests fix:
 | `data-size` | the popup | `small`, `default` or `large` |
 | `data-stretch` | the body wrapper | `stretchBody` is set |
 | `data-body-width` | the form | `fill` or `readable` |
-| `data-slot=dialog-actions` | the actions row | `absolute end-11 top-2` |
-| `data-slot=dialog-title-trail` | the ancestor and title wrapper | only with `titleAncestor` |
-| `data-slot=dialog-heading` | the title and description group in the header | always |
-| `data-slot=dialog-properties` | the property bar in the header | only with `properties` |
-| | `data-slot=dialog-footer-start` | the `footerStart` wrapper | only with `footerStart` |
 | `aria-busy` | the form | the handler has not settled |
+| `data-slot=dialog-actions` | the actions row | only with `actions` |
+| `data-slot=dialog-heading` | the title and description group | always |
+| `data-slot=dialog-title-trail` | the ancestor and title | only with `titleAncestor` |
+| `data-slot=dialog-properties` | the header property bar | only with `properties` |
+| `data-slot=dialog-footer-start` | the `footerStart` wrapper | only with `footerStart` |
+| `data-slot=dialog-error` | the error line | only with `errorMessage` |
 
-`data-slot` names: `record-dialog-form`, `dialog-error`, `record-dialog-submit-hint`, `record-dialog-cancel`, `record-dialog-submit`, `record-dialog-headline`, `record-dialog-create-more`.
+Part slots: `record-dialog-form`, `record-dialog-cancel`, `record-dialog-submit`, `record-dialog-submit-hint` (the key hint inside the submit), `record-dialog-headline`, `record-dialog-create-more`, `record-dialog-inline-shell`, `record-dialog-row-shell`, `record-dialog-bar-shell`.
 
 Override exceptions, registered in `scripts/override-exceptions.json`:
 
 - `DialogTitle` in `components/dialog-shell.tsx`: `text-foreground`, so the title matches the muted ancestor in size and keeps the theme's text token.
-- The title `Input` and description `Textarea` in `record-dialog-headline.tsx`: `placeholder:text-muted-foreground/60`, back to `muted-foreground` on focus. The fields are `unstyled`, so the placeholder is the only sign of an empty field and recedes behind the content until focus.
-- The submit hint `Kbd` (`record-dialog-submit-hint`) in `record-dialog.tsx`: `bg-primary-foreground/16 text-primary-foreground`. The hint sits on the `bg-primary` submit button, and the COSS `Kbd` pair `bg-muted text-muted-foreground` is meant for `background` and `muted`: on `primary` it measured 2.69:1 in light and 3.00:1 in dark, and axe failed the dialog stories that end with the submit enabled. `primary-foreground` is the pair the theme promises for `primary`, the same as the button label. The ratios are in `docs/accessibility.md`, under Registros de contraste (`RecordDialog`).
+- The title `Input` and description `Textarea` of `RecordDialogHeadline` (the textarea classes live in `lib/variants.ts`, which the check follows): `placeholder:text-muted-foreground/60`, back to `muted-foreground` on focus. The fields are `unstyled`, so the placeholder is the only sign of an empty field and recedes until focus.
+- The key hint `Kbd` in `record-dialog.tsx`: `bg-primary-foreground/16 text-primary-foreground`, because the COSS `Kbd` pair is meant for `background` and `muted` and measured 2.69:1 (light) and 3.00:1 (dark) on the `primary` submit. Ratios in `docs/accessibility.md`, Registros de contraste (`RecordDialog`).
 
 ## Verify
 
 ```bash
+bun run test:scope records/dialog
 bunx biome check packages/ui/src/patterns/records/dialog
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/records/dialog
+cd apps/storybook && bunx vitest run --project=storybook-dark src/patterns/records/dialog
 ```
 
-Run both Storybook projects (`storybook` and `storybook-dark`): color contrast differs per theme, and the submit hint failed only in `storybook-dark`.
+Run both theme projects, one at a time: contrast differs per theme, and the key hint failed only in `storybook-dark`. The pattern has no bun tests; its interface tests are the `play` functions of `Patterns/Records/RecordDialog/Behavior`, which render only the formations of `record-dialog-layouts.tsx`, and every story runs axe with `test: 'error'`. A change to a file a block imports by path also needs the block stories under `Blocks/Application/Record Dialog`.
 
-The stories are in `apps/storybook/src/patterns/records/dialog/`, on the five component pages of `Patterns/Records/RecordDialog`, and all run axe with `test: 'error'`. The pattern has no bun tests.
+## Pointers
 
-- `Behavior`: the interface tests, one `play` per guarantee, in `behavior.stories.tsx`: the settle rule, the pending lock, focus return, reopen and unmount, Mod+Enter, `keepOpenOnSuccess`, the form, the alert, the header trail, the slots, the sizes, which widen the viewport with `page.viewport()` and restore it, and `stretchBody`, the headline and create-more parts, `useRecordDraft`, `submitHint`, and `step` through a two-step harness (focus on the new body, the draft kept on the way back).
-- `Behavior` renders only the formations of `record-dialog-layouts.tsx`: `Default` for the shell guarantees, `InlinePropertiesFormation` for `stretchBody`, `PropertyBarOverBodyFormation` for `bodyWidth`, `DescriptionOverBodyFormation` with `headline` off for the body under the dialog description, `Default` with `properties` for the header bar, and `RowPropertiesFormation` with `useRecordDraft` for the same-event commit. The reopen and unmount guarantees wrap `Default` in a harness whose `Open as page` action closes or unmounts the dialog, as a navigation would. Every value of `size`, `bodyWidth`, `stretchBody`, `submitDisabled` and `submitOnModEnter` has its own story, since there is no `Stories` page.
-- `Layouts`: `layouts.stories.tsx`, `Default` first, then one story per formation.
-- Blocks that mount the pattern from other stories: `collection/usages/contacts.stories.tsx` and `collection/fixtures/contacts-usage.tsx` mount `RecordDialog4`, `collection/usages/calendar.stories.tsx` mounts `RecordDialog1`, and `blocks/application/record-group/activity/record-group-activity-2/record-group-activity-2.stories.tsx` mounts `RecordDialog5` next to the `RecordGroupActivity2` block (a block never imports another block, so the story composes them).
+- Public API: `index.ts` and the `record-dialog` entry of `docs/architecture/public-api-exports.json`; props and defaults are in `core.ts` and on the `API Reference` page.
+- Docs: `Patterns/Records/RecordDialog` (`API Reference`, `Playground`, `Variants`, `Layouts`, `Behavior`), stories in `apps/storybook/src/patterns/records/dialog/`.
+- Accessibility: `docs/accessibility.md`, Registros de contraste (`RecordDialog`).

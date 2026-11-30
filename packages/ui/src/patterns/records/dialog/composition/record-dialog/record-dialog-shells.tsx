@@ -1,4 +1,8 @@
-import type { ReactNode } from 'react'
+import type {
+  RecordDialogBarShellProps,
+  RecordDialogInlineShellProps,
+  RecordDialogRowShellProps,
+} from '../../core'
 import {
   recordDialogBarShellVariants,
   recordDialogInlineShellVariants,
@@ -8,7 +12,7 @@ import {
 export function RecordDialogInlineShell({
   children,
   headline,
-}: Readonly<{ children?: ReactNode; headline?: ReactNode }>) {
+}: Readonly<RecordDialogInlineShellProps>) {
   const hasHeadline = headline !== undefined
 
   return (
@@ -27,7 +31,7 @@ export function RecordDialogInlineShell({
 export function RecordDialogRowShell({
   children,
   headline,
-}: Readonly<{ children?: ReactNode; headline?: ReactNode }>) {
+}: Readonly<RecordDialogRowShellProps>) {
   const hasHeadline = headline !== undefined
 
   return (
@@ -47,11 +51,7 @@ export function RecordDialogBarShell({
   bar,
   children,
   headline,
-}: Readonly<{
-  bar?: ReactNode
-  children?: ReactNode
-  headline?: ReactNode
-}>) {
+}: Readonly<RecordDialogBarShellProps>) {
   return (
     <div
       className={recordDialogBarShellVariants()}

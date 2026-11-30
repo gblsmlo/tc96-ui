@@ -1,9 +1,12 @@
 export * from './composition/index'
 export type {
+  RecordDialogBarShellProps,
   RecordDialogBodyWidth,
   RecordDialogCreateMoreProps,
   RecordDialogHeadlineProps,
+  RecordDialogInlineShellProps,
   RecordDialogProps,
+  RecordDialogRowShellProps,
   RecordDialogSettlement,
   RecordDialogSize,
 } from './core'

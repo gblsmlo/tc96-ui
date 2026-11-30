@@ -7,7 +7,7 @@ import * as ApiReferenceStories from './api-reference.stories.tsx'
 
 A dialog for creating a record: a new project, a calendar event, a contact, a note. `RecordDialog` holds the consumer's fields in a form and settles itself from what the save handler returns. Fields, validation, the save and the error text stay with the consumer. A confirmation before an action that is hard to undo, such as deleting, is an [AlertDialog](?path=/docs/ui-alertdialog-api-reference--api-reference).
 
-The other pages of `Patterns/Records/RecordDialog`: [Playground](?path=/story/patterns-records-recorddialog-playground--playground) to try the texts, the size and the optional parts of `RecordDialog`, [Layouts](?path=/story/patterns-records-recorddialog-layouts--default) for the formations it takes (Default, Inline Properties, Row Properties, Property Bar Over Body and Description Over Body), [Behavior](?path=/story/patterns-records-recorddialog-behavior--prevents-native-submit-and-closes-on-true) for what each formation guarantees. Real records on each formation live as blocks under `Blocks/Application/Record Dialog`.
+The other pages of `Patterns/Records/RecordDialog`: [Playground](?path=/story/patterns-records-recorddialog-playground--playground) to try the texts, the size and the optional parts of `RecordDialog`, [Variants](?path=/story/patterns-records-recorddialog-variants--default) for each value of `size`, `bodyWidth`, `stretchBody`, `submitDisabled` and `submitOnModEnter`, [Layouts](?path=/story/patterns-records-recorddialog-layouts--default) for the formations it takes (Default, Inline Properties, Row Properties, Property Bar Over Body and Description Over Body), [Behavior](?path=/story/patterns-records-recorddialog-behavior--prevents-native-submit-and-closes-on-true) for what each formation guarantees. Real records on each formation live as blocks under `Blocks/Application/Record Dialog`.
 
 Used in: the Contacts screen of `Patterns/Collection` opens the same create dialog as [Blocks/Application/Record Dialog/Contacts/RecordDialog4](?path=/story/blocks-application-record-dialog-contacts-recorddialog4-playground--playground), from Novo contato, in [Patterns/Collection/Usages, Contacts](?path=/story/patterns-collection-usages--contacts) and [Templates/Contacts](?path=/story/templates-contacts--default). The Calendar usage mounts [Blocks/Application/Record Dialog/Agenda/RecordDialog1](?path=/story/blocks-application-record-dialog-agenda-recorddialog1-playground--playground) from Nova atividade, in [Patterns/Collection/Usages, Calendar](?path=/story/patterns-collection-usages--calendar). The story of [Blocks/Application/Record Group/Activity/RecordGroupActivity2](?path=/story/blocks-application-record-group-activity-recordgroupactivity2--record-group-activity-2) opens the note editor of [Blocks/Application/Record Dialog/Notes/RecordDialog5](?path=/story/blocks-application-record-dialog-notes-recorddialog5-playground--playground) from +, and [Pipeline Stages](?path=/story/patterns-surfaces-settings-usages--pipeline-stages) of `Patterns/Surfaces/Settings` creates a stage in a `RecordDialog`.
 
@@ -66,7 +66,6 @@ The tree `RecordDialog` renders, in a portal on `body`:
     <button data-slot="record-dialog-submit" type="submit" form>
       <kbd data-slot="record-dialog-submit-hint" />
     </button>
-    <p data-slot="record-dialog-hint" aria-live="polite">{submitHint}</p>
   </div>
   <button aria-label="Close" />
 </div>
@@ -94,8 +93,6 @@ A modal dialog that holds the fields of one record in a form. Renders a `div` wi
 | `properties` | `ReactNode` | - | Renders a bar of property chips in the header, under the description, or under the title without one. |
 | `footerStart` | `ReactNode` | - | Renders content before the footer buttons, such as `RecordDialogCreateMore`. |
 | `submitDisabled` | `boolean` | `false` | When true, disables the submit button and Mod+Enter. |
-| `submitHint` | `ReactNode` | - | Says why the submit is disabled, or what happens on submit, at the start of the footer. It describes the submit button and is read when it changes. |
-| `step` | `string` | - | Names the body on screen in a dialog with steps. A change while open moves focus to the first field of the new body, without closing the dialog or resetting the form. |
 | `submitOnModEnter` | `boolean` | `false` | When true, Cmd+Enter or Ctrl+Enter inside the form submits it, and the submit button shows the key hint. |
 | `keepOpenOnSuccess` | `boolean` | `false` | When true, an accepted save resets the form and focuses its first field instead of closing. |
 | `stretchBody` | `boolean` | `false` | When true, the panel and the form become a flex column that fills the popup. |
@@ -123,7 +120,6 @@ A modal dialog that holds the fields of one record in a form. Renders a `div` wi
 | `data-slot` | `"record-dialog-cancel"` | Selects the cancel button |
 | `data-slot` | `"record-dialog-submit"` | Selects the submit button |
 | `data-slot` | `"record-dialog-submit-hint"` | Selects the key hint inside the submit button; it renders only with `submitOnModEnter` |
-| `data-slot` | `"record-dialog-hint"` | Selects the `submitHint` region; it is always in the footer, and empty it is `sr-only` |
 
 ### Header
 
@@ -148,14 +144,6 @@ When the submit button had focus and the save settles `false` or rejects, focus 
 Pending belongs to one open session: when `open` turns `false` the pending state ends and a save still in flight is ignored, so a late `true` never closes a dialog that was reopened, and nothing runs after unmount.
 
 `reset()` clears the fields that keep their own value, such as an uncontrolled `RecordDialogHeadline` description; controlled fields keep theirs, so reset them inside `onSubmit` before returning `true`.
-
-### Steps
-
-A dialog with steps keeps one `RecordDialog` and changes its `children`, `title`, `size` and `submitLabel` with `step`. To move forward, `onSubmit` sets the next `step` and returns `false`: the dialog stays open, the focus return of a failed save is dropped, and focus goes to the first enabled `input`, `textarea` or `select` of the new body once it renders. Going back is a button in `footerStart` that sets the previous `step`; the draft lives in the consumer, so it survives the round trip. [Behavior, Step Moves Focus To The New Body](?path=/story/patterns-records-recorddialog-behavior--step-moves-focus-to-the-new-body) and [Step Back Keeps The Draft](?path=/story/patterns-records-recorddialog-behavior--step-back-keeps-the-draft) prove both moves.
-
-### Submit hint
-
-`submitHint` is a polite live region at the start of the footer, linked to the submit button through `aria-describedby`. Use it for the reason of a disabled submit ("Digite os 20 dígitos.") or for what a submit does now ("Pode criar agora."). The region is always rendered, so the first hint is read too; without a hint it is empty and `sr-only`, and the button has no description. Below `sm` it sits above the buttons.
 
 ### Mod+Enter
 
@@ -203,6 +191,8 @@ The switch that keeps the dialog open for the next record. Renders a `div` with 
 
 The body structures of the Inline Properties, Row Properties and Property Bar Over Body layouts. Pass them as the `children` of `RecordDialog` with `stretchBody` so the properties sit at the bottom of the popup, instead of writing the classes in the consumer.
 
+Which placement to use: the `properties` prop of `RecordDialog` puts the chips in the dialog header, outside the form, and keeps them in view while the body scrolls; use it when the title is the dialog title, with no `RecordDialogHeadline`. `RecordDialogBarShell` puts the bar inside the form, right under an editable `RecordDialogHeadline`, with a free body below. `RecordDialogInlineShell` pins the chips to the bottom of a stretched body. `RecordDialogRowShell` gives one row per property at the bottom.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `headline` | `ReactNode` | - | Rendered first, usually a `RecordDialogHeadline`. Without it the inline and row shells add top padding. |
@@ -218,9 +208,10 @@ The body structures of the Inline Properties, Row Properties and Property Bar Ov
 | Export | Kind | Description |
 | --- | --- | --- |
 | `useRecordDraft` | `hook` | Keeps a draft as state plus a `latest` ref that `update` writes at once, so a Mod+Enter submit in the same event as a blur commit reads the committed value. `useRecordDraft<T>(initial: T \| (() => T)) => RecordDraft<T>` |
-| `RecordDraft` | `type` | What `useRecordDraft` returns: `draft`, `latest`, `update(patch)` and `reset()`, which puts back the first draft. |
+| `RecordDraft` | `type` | What `useRecordDraft` returns: `draft`, `latest`, `update(patch)` and `reset(next?)`, which puts back `next`, or the first draft without it. |
 | `RecordDialogInlineShell`, `RecordDialogRowShell`, `RecordDialogBarShell` | `component` | The body structures of the three property layouts. |
 | `RecordDialogProps` | `type` | The props of `RecordDialog`. |
+| `RecordDialogInlineShellProps`, `RecordDialogRowShellProps`, `RecordDialogBarShellProps` | `type` | The props of the three shells. |
 | `RecordDialogSettlement` | `type` | `boolean` or `Promise<boolean>`, what `onSubmit` returns. |
 | `RecordDialogSize` | `type` | `"small"`, `"default"` or `"large"`. |
 | `RecordDialogHeadlineProps` | `type` | The props of `RecordDialogHeadline`. |

@@ -21,10 +21,8 @@ export interface RecordDialogProps {
   open: boolean
   properties?: ReactNode
   size?: RecordDialogSize
-  step?: string
   stretchBody?: boolean
   submitDisabled?: boolean
-  submitHint?: ReactNode
   submitOnModEnter?: boolean
   submitLabel: string
   submittingLabel?: string
@@ -44,6 +42,22 @@ export interface RecordDialogHeadlineProps {
   titleLabel: string
   titleName?: string
   titlePlaceholder?: string
+}
+
+export interface RecordDialogInlineShellProps {
+  children?: ReactNode
+  headline?: ReactNode
+}
+
+export interface RecordDialogRowShellProps {
+  children?: ReactNode
+  headline?: ReactNode
+}
+
+export interface RecordDialogBarShellProps {
+  bar?: ReactNode
+  children?: ReactNode
+  headline?: ReactNode
 }
 
 export interface RecordDialogCreateMoreProps {

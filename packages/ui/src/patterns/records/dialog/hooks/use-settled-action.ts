@@ -57,9 +57,5 @@ export function useSettledAction(open: boolean, onAccepted: () => void) {
     }
   }
 
-  const cancelFocusReturn = () => {
-    focusOnFailure.current = null
-  }
-
-  return { cancelFocusReturn, pending, run }
+  return { pending, run }
 }

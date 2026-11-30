@@ -1,6 +1,7 @@
 import { Button } from '@tc96/ui/button'
 import { RecordDialog } from '@tc96/ui/patterns/records/dialog/composition/record-dialog/record-dialog'
 import { RecordDialogHeadline } from '@tc96/ui/patterns/records/dialog/composition/record-dialog/record-dialog-headline'
+import { useRecordDraft } from '@tc96/ui/patterns/records/dialog/hooks/use-record-draft'
 import { useEffect, useMemo, useState } from 'react'
 import type { LegalRecordDialogFormDefinition } from './contexts/definition'
 import { LegalRecordSources } from './legal-record-lookup'
@@ -18,7 +19,6 @@ import type {
   LegalRecordDialogValue,
   LegalRecordDialogValues,
 } from './types'
-import { useLegalRecordDraft } from './use-legal-record-draft'
 import { legalRecordDialogVariants } from './variants'
 
 interface LegalRecordFormProps
@@ -65,7 +65,7 @@ export function LegalRecordForm({
     }),
     [catalogs, currentUserId, formId, seed, valuesProp],
   )
-  const { draft, latest, reset, update } = useLegalRecordDraft(initial)
+  const { draft, latest, reset, update } = useRecordDraft(initial)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const text = labels.forms[formId]
   const numberValid = validateNumber(String(draft.number ?? ''))
@@ -85,7 +85,7 @@ export function LegalRecordForm({
   const handleOpenChange = (next: boolean) => {
     onOpenChange(next)
     if (next) return
-    reset()
+    reset(initial)
     setErrorMessage(null)
   }
 
