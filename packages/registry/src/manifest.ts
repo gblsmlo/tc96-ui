@@ -23,6 +23,7 @@ export const patternNames = [
   'chat-assistant',
   'list',
   'charts',
+  'page',
 ] as const
 export type PatternName = (typeof patternNames)[number]
 /** Folder under packages/ui/src/patterns, kept as the path in the consumer. */
@@ -48,6 +49,7 @@ export const patternSources: Record<PatternName, string> = {
   'flow-inspector': 'flow/inspector',
   'chat-assistant': 'chat/assistant',
   list: 'list',
+  page: 'page',
 }
 export const blockNames = [
   'app-shell-1',
