@@ -15,7 +15,7 @@ blocks  →  patterns  →  ui  →  utils          helpers: sem React; patterns
 
 | Camada | Pacote | Alias no consumidor | Item do registry | Raiz do Storybook |
 | --- | --- | --- | --- | --- |
-| `ui` | `@tc96/ui` | `ui` | `registry:ui` | `UI` |
+| `ui` | `@tc96/ui` | `ui` | `registry:ui` | `Primitives` |
 | `patterns` | `@tc96/ui/patterns` | `patterns` | `registry:block` (só transporte) | `Patterns` |
 | `blocks` | `@tc96/blocks` | `blocks` | `registry:block` | `Blocks` |
 | templates | nenhum (só Storybook, ADR 0004) | nenhum | nenhum | `Templates` |
@@ -60,7 +60,7 @@ Templates/               páginas inteiras, montadas sobre Patterns/Page
 - Um componente importado e configurado por props vai para `Patterns`; uma peça copiada e editada vai para `Blocks`.
 - A ordem tem uma única fonte, o `storySort` em `apps/storybook/.storybook/preview.ts`: `Introduction`, `Foundations`, `Primitives`, `Patterns`, `Blocks`, `Templates`.
 
-As raízes `Get Started`, `Theme` e `UI` são os nomes anteriores de `Introduction`, `Foundations` e `Primitives`. As stories que ainda estão nelas ficam até serem movidas, e por isso o `storySort` ainda lista os dois nomes; `Primitives/Button` e `Primitives/Input` são as primeiras na raiz nova.
+As raízes `Get Started`, `Theme` e `UI` foram renomeadas para `Introduction`, `Foundations` e `Primitives` em 2026-11-30, junto com as pastas em `apps/storybook/src/` e os ids das stories (`ui-button--…` passou a `primitives-button--…`). `Primitives/Button` e `Primitives/Input` já usam um arquivo de stories por componente; os outros componentes de `Primitives` mantêm as páginas antigas até serem movidos.
 
 ## Mapa mental
 
