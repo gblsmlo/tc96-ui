@@ -54,7 +54,7 @@ export function TasksListRowFields({
   const { visibleColumns } = context
   return (
     <ListRowTrailing>
-      <ListRowField always className="gap-2">
+      <ListRowField always>
         {visibleColumns.has('kind') ? (
           <TasksKindField context={context} item={item} />
         ) : null}
