@@ -497,6 +497,10 @@ export const itemAreas: Partial<Record<ItemName, string[]>> = {
     'view-switcher',
   ],
 }
+/** Items installed together with an item, because a block may not import another block. */
+export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
+  legal: ['record-dialog-legal'],
+}
 export function isBlock(name: string): name is BlockName {
   return blockNames.includes(name as BlockName)
 }
@@ -587,14 +591,15 @@ export function selectItems(names: string[]): ItemName[] {
   if (!names.length) throw new Error('Choose at least one pattern or block.')
   return [
     ...new Set(
-      names.map((name) => {
+      names.flatMap((name) => {
         const resolved = name === 'view' ? 'collection' : name
         if (
           !patternNames.includes(resolved as PatternName) &&
           !isBlock(resolved)
         )
           throw new Error(`Unknown pattern or block: ${name}`)
-        return resolved as ItemName
+        const item = resolved as ItemName
+        return [item, ...(itemCompanions[item] ?? [])]
       }),
     ),
   ]
