@@ -5,9 +5,11 @@ import template from './api-reference.template.txt?raw'
 
 # Component Docs
 
-**Since 2026-12-01 a component is documented in one `<component>.stories.tsx` with the generated `Doc` page**: the stories by `args`, the default state first, the parts in `subcomponents`, and the prop descriptions in the JSDoc of the component. `Primitives/Accordion`, `Alert`, `AlertDialog`, `Autocomplete`, `Avatar`, `Badge`, `Button`, `Input` and `Patterns/Records/RecordDialog` follow it. The five pages below stay only for the components not yet moved.
+**Since 2026-12-01 a component or a block is documented in one `<component>.stories.tsx` with the generated `Doc` page**: the stories by `args`, the default state first, the parts in `subcomponents`, and the prop descriptions in the JSDoc of the component. The JSDoc is required on the component and on every public prop it declares, and it is the only source of a description: never repeat one in `argTypes`, an MDX table or `parameters.docs.api`; a prop passed through from Base UI keeps Base UI's description. `Primitives/Accordion`, `Alert`, `AlertDialog`, `Autocomplete`, `Avatar`, `Badge`, `Button`, `Input` and `Patterns/Records/RecordDialog` follow it.
 
-Every component is documented as five pages under its own node in the sidebar, in this order (decided 2026-11-30, replacing the six pages with `Variants`). Each page answers one question, so a reader goes straight to the one they need and a test never hides inside a demo. [Primitives/Alert](?path=/docs/primitives-alert-api-reference--api-reference) is the reference.
+The pages below are not a format to write, for a component or a block: the reader is an AI agent, which reads the generated page, not hand-written MDX. They stay only for the components and blocks not yet moved, until each one moves (blocks move in phase 4 of `.specs/docs-assembly`); a move turns the props table into JSDoc, keeps every `play` as a test-only story and removes the page files.
+
+A component or block not yet moved keeps five pages under its own node in the sidebar, in this order (decided 2026-11-30, replacing the six pages with `Variants`). Each page answers one question, so a reader goes straight to the one they need and a test never hides inside a demo.
 
 | Page | Question it answers | File | Changes between its stories |
 | --- | --- | --- | --- |
@@ -64,12 +66,10 @@ The `Usages` of `Blocks/Application/Settings/Catalog/Settings1` are a reference.
 
 - **MDX against autodocs.** Autodocs writes the page from the CSF and never drifts, but it shows only the root's props as TypeScript sees them; it knows nothing of the other parts, the `data-*` attributes or how the parts are meant to be used. The MDX page says all of it, at the cost of being written and kept by hand: neither `tsc` nor the Vitest project checks it, so a renamed prop or a story id in a link goes stale silently. Storybook advises against keeping both for one component, hence `!autodocs` on every story file.
 - **Attached against unattached MDX.** An unattached page (`<Meta title>`) sits anywhere, but Storybook documents its blocks with an attached `Meta`. Attaching to a hidden `api-reference.stories.tsx` keeps the documented path and still places the page at `API Reference`.
-- **Hand-written tables against `<ArgTypes>`.** `<ArgTypes>` reads descriptions from JSDoc, and components in this repo carry no comments, so its table would show types without meaning. The props table stays hand-written, and the `Playground` is where a reader tries the values.
 - **Separate Behavior against tests in every story.** A `play` in a presentation story makes the page re-run assertions whenever it is opened and mixes what the component looks like with what it guarantees. Keeping the plays in `Behavior` costs a second render of the same composition, which the shared `<component>-layouts.tsx` keeps to one source.
 - **Playground args against component props.** The `Playground` controls texts and parts, which the component's props cannot, so it shows what a reader wants to try rather than the API. The cost is a hand-written `argTypes` and a `render` with conditions; the props table of the API Reference stays the contract, and the API Reference links to the `Playground` instead of embedding it.
 - **Proved values against shown values.** Without `Variants`, a look value is not a page a reviewer scrolls through: the `Playground` switches it, and a `Behavior` story measures it, so a value that stops working fails a test instead of looking slightly off. The cost is no side-by-side view of every value.
 - **Arrangements against part toggles.** `Layouts` names only arrangements that serve more than one case, so the page stays short and every `Usages` story links one. Turning a part on or off is a control, not a layout, so the page never lists every combination.
-- **Migration.** The other components still use the generated `Doc` with `parameters.docs.api`, or the six pages with `Variants` (or the older `Stories`); the shapes live side by side until each component moves, and `storySort` orders them all. On 2026-11-30 `Primitives/Accordion`, `Alert`, `AlertDialog`, `Autocomplete`, `Avatar` and `Badge` moved to the five pages.
 
 ## API Reference template
 
@@ -87,6 +87,7 @@ Copy it into `api-reference.mdx`, replace every `<placeholder>` and delete the b
 
 **The props table**
 
+- Only on a page not yet moved: a component or block on the single story file describes its props in JSDoc and has no props table.
 - List the props this workspace adds or changes, and the ones a consumer has to set. Inherited props go in one line after the table (``Also takes every prop of a `div`.``), with no table of their own.
 - Four columns, always in this order: `Prop`, `Type`, `Default`, `Description`. A prop with no default shows `-`; a required prop shows `required`.
 - Order: required props first, then by importance (variant and size before flags, flags before callbacks).

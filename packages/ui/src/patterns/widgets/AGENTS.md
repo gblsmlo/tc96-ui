@@ -14,7 +14,7 @@ Import direction: `<domain>/` → `shared/`, `types/`, and files of the same dom
 
 The pattern has no bun tests and no `test/dom.ts`; its interface tests are Storybook plays (see Verify). The folder is not split into `composition/` and `components/`; grouping by domain is the layout.
 
-Six files still carry Portuguese JSDoc from before the no-comments rule (`shared/amount.tsx`, `shared/trend-indicator.tsx`, `finance/asset-list.tsx`, `finance/market-share-widget.tsx`, `finance/risk-score-widget.tsx`, `types/index.ts`); remove it when you next touch them.
+Six files still carry JSDoc in Portuguese (`shared/amount.tsx`, `shared/trend-indicator.tsx`, `finance/asset-list.tsx`, `finance/market-share-widget.tsx`, `finance/risk-score-widget.tsx`, `types/index.ts`); rewrite it in English when you next touch them, keeping it only on exported components and their props.
 
 ## Dependents
 
