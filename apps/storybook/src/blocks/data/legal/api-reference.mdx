@@ -72,14 +72,20 @@ import { Legal } from '@tc96/ui/blocks/data/legal'
 | `sort`, `onSortChange` | sort of the context `\| null` | `null` | Ordenar, rendered with `onSortChange`; `null` is Mais recentes. |
 | `onSavePreference` | `(preference: LegalPreference) => void` | - | Renders Salvar preferência and reports the context, layout, grouping, sort and visible columns. |
 | `view`, `onViewChange`, `counts` | view of the context | `'all'` | The fixed views of the switcher and their counts. |
+| `views` | `readonly` views of the context | every view | The views the switcher offers, in the context order; a consumer passes the ones the member may read. |
 | `savedViews`, `savedViewId`, `savedViewModified`, `savedViewsLoading`, `savedViewsPending`, `onSavedView*` | as in the other data blocks | - | Minhas visões in the view switcher. |
 | `stageFilter`, `onStageFilterChange` | stage ids of the context | `[]` | The Fase or Status filter. |
 | `ownerFilter`, `clientFilter`, `tagFilter` and their callbacks | `string \| null`, `string \| null`, `string[]` | - | The Responsável, Cliente and Tags filters, rendered with `owners`, `clients` and `tags`. |
+| `filters` | `readonly LegalFilter[]` | `[]` | Extra single-choice filters of Filtros, after Tags: `{ id, label, options, value, onValueChange, icon?, allLabel?, loading? }`; each one with a value counts as an active filter and Limpar filtros sets it to `null`. |
 | `owners`, `clients`, `tags` and `*Loading` | `{ id, label }[]`, `boolean` | `[]`, `false` | The workspace catalogs; while loading, the filter shows skeleton rows. |
 | `onStageChange`, `onOwnerChange`, `onTagsChange` | `(recordId, value) => void` | - | Make the stage, the owner and the tags editable, and let a Kanban card move. |
 | `onOpen` | `(recordId: string) => void` | - | Makes a row and a card open the record. |
 | `selectedIds`, `onSelectedIdsChange`, `onBulkStageChange`, `onBulkOwnerChange`, `onBulkTagAdd`, `onBulkArchive`, `onBulkUnarchive` (`matters`) | - | - | The row selection of the Tabela and the actions of its `ActionBar`. |
+| `selectionActions` | `(records) => readonly LegalRecordAction[]` | - | More `ActionBar` items for the selected records (`{ id, label, onSelect, variant?, disabled? }`); a pick clears the selection. |
+| `selectionNotice` | `(records) => string \| undefined` | - | A line above the `ActionBar` for the selected records, such as why an action is disabled. |
+| `recordActions` | `(record) => readonly LegalRecordAction[]` | - | An Ações column at the end of the Tabela with one button per action of the row; an empty list leaves the cell blank. |
 | `page`, `pageCount`, `pageSize`, `total`, `onPageChange` | `number` | - | The pagination footer of the Tabela. |
+| `onLoadMore`, `hasMore`, `loadingMore`, `loadMoreError` | `() => void`, `boolean` | -, `false` | Carregar mais below the Tabela, for a consumer that reads by cursor; used only without `pageCount`. |
 | `onCreate` | `() => void`; in `matters` `(kind: 'lawsuit' \| 'matter') => void` | - | Renders the create button of the context (Novo prazo, Novo contrato…); in `matters` it reports the kind picked in the menu or set by the view. |
 | `locale`, `timeZone`, `currency` | `string` | `'pt-BR'`, viewer zone, `'BRL'` | Dates and amounts. |
 | `pending`, `error`, `onRetry` | `boolean`, `boolean`, `() => void` | - | The loading contract of the data blocks. |

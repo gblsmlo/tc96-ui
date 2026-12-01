@@ -1,3 +1,4 @@
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 import type { CollectionPaginationButtonLabels } from '@tc96/ui/patterns/collection-pagination/components/collection-pagination'
 import type { TagsPropertyLabels } from '@tc96/ui/patterns/properties/core'
 import type {
@@ -33,6 +34,25 @@ export type LegalSavedView = DataCollectionSavedView
 export interface LegalOption {
   id: string
   label: string
+}
+
+export interface LegalFilter {
+  allLabel?: string
+  icon?: PhosphorIcon
+  id: string
+  label: string
+  loading?: boolean
+  onValueChange: (value: string | null) => void
+  options: readonly LegalOption[]
+  value: string | null
+}
+
+export interface LegalRecordAction {
+  disabled?: boolean
+  id: string
+  label: string
+  onSelect: () => void
+  variant?: 'default' | 'destructive'
 }
 
 export interface LegalToneText {
@@ -357,7 +377,9 @@ export interface LegalContextLabelMap {
 export interface LegalLabels
   extends Omit<DataCollectionLoadLabels, 'errorTitle' | 'loading'>,
     Omit<DataCollectionSettingsToolbarLabels, 'title' | 'toolbar'> {
+  actions: string
   allClients: string
+  allValues: string
   allOwners: string
   allPoles: string
   allStages: string
@@ -382,6 +404,8 @@ export interface LegalLabels
   defaultSort: string
   feeStatuses: Record<LegalFeeStatus, string>
   filters: string
+  loadMore: string
+  loadMoreError: string
   group: string
   groupToggle: (group: string, collapsed: boolean) => string
   matterKindHints: Record<LegalMatterKind, string>
@@ -392,6 +416,7 @@ export interface LegalLabels
   noValue: string
   owner: string
   pageRange: (first: number, last: number, total: number) => string
+  recordActions: (title: string) => string
   paginationButtons: CollectionPaginationButtonLabels
   pole: string
   poles: Record<LegalPole, string>
@@ -490,8 +515,12 @@ export interface LegalBaseProps<
   counts?: Partial<Record<TView, number>>
   currency?: string
   filtered?: boolean
+  filters?: readonly LegalFilter[]
   groupBy?: LegalGroupBy | null
+  hasMore?: boolean
   labels?: LegalLabelsOverride
+  loadingMore?: boolean
+  loadMoreError?: boolean
   mode?: LegalMode
   modes?: readonly LegalMode[]
   onBulkArchive?: (recordIds: string[]) => void
@@ -502,6 +531,7 @@ export interface LegalBaseProps<
   onCollapsedGroupIdsChange?: (groupIds: string[]) => void
   onCreate?: () => void
   onGroupByChange?: (groupBy: LegalGroupBy | null) => void
+  onLoadMore?: () => void
   onModeChange?: (mode: LegalMode) => void
   onOpen?: (recordId: string) => void
   onOwnerChange?: (recordId: string, ownerId: string) => void
@@ -530,6 +560,7 @@ export interface LegalBaseProps<
   page?: number
   pageCount?: number
   pageSize?: number
+  recordActions?: (record: TRecord) => readonly LegalRecordAction[]
   records: TRecord[]
   savedViewId?: string | null
   savedViewModified?: boolean
@@ -537,6 +568,10 @@ export interface LegalBaseProps<
   savedViewsLoading?: boolean
   savedViewsPending?: boolean
   selectedIds?: string[]
+  selectionActions?: (
+    records: readonly TRecord[],
+  ) => readonly LegalRecordAction[]
+  selectionNotice?: (records: readonly TRecord[]) => string | undefined
   sort?: TSort | null
   stageFilter?: TStage[]
   tagFilter?: string[]
@@ -544,6 +579,7 @@ export interface LegalBaseProps<
   tagsLoading?: boolean
   total?: number
   view?: TView
+  views?: readonly TView[]
   visibleColumns?: readonly TColumn[]
 }
 

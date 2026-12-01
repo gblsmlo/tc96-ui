@@ -3,6 +3,7 @@ import {
   ArrowsDownUpIcon,
   BoxArrowUpIcon,
   CaretDownIcon,
+  FunnelIcon,
   ListBulletsIcon,
   type Icon as PhosphorIcon,
   ScalesIcon,
@@ -40,6 +41,7 @@ import {
 } from './legal-options'
 import type {
   LegalArchived,
+  LegalFilter,
   LegalGroupBy,
   LegalLabels,
   LegalMode,
@@ -62,6 +64,7 @@ export interface LegalToolbarProps {
   clientsLoading: boolean
   columns: readonly LegalToolbarColumn[]
   create: LegalCreateAction
+  filters: readonly LegalFilter[]
   groupBy: LegalGroupBy | null
   groupings: readonly { id: LegalGroupBy; label: string }[]
   labels: LegalLabels
@@ -154,6 +157,7 @@ export function LegalToolbar({
   clientsLoading,
   columns,
   create,
+  filters,
   groupBy,
   groupings,
   labels,
@@ -204,6 +208,9 @@ export function LegalToolbar({
   const showPole = Boolean(onPoleFilterChange)
   const showSituation = Boolean(onSituationFilterChange)
   const showArchived = Boolean(onArchivedFilterChange)
+  const shownFilters = filters.filter(
+    (filter) => filter.options.length > 0 || filter.loading,
+  )
   const situationValue =
     situationFilter && situationFilter !== 'active' ? situationFilter : ''
   const archivedValue =
@@ -215,7 +222,8 @@ export function LegalToolbar({
     showTags ||
     showPole ||
     showSituation ||
-    showArchived
+    showArchived ||
+    shownFilters.length > 0
   const showColumns = columns.length > 0
 
   const activeFilterCount =
@@ -225,7 +233,8 @@ export function LegalToolbar({
     (showTags && tagFilter.length > 0 ? 1 : 0) +
     (showPole && poleFilter ? 1 : 0) +
     (showSituation && situationValue ? 1 : 0) +
-    (showArchived && archivedValue ? 1 : 0)
+    (showArchived && archivedValue ? 1 : 0) +
+    shownFilters.filter((filter) => filter.value !== null).length
 
   const groupValue = kanban ? (groupBy ?? groupings[0]?.id) : groupBy
 
@@ -251,6 +260,7 @@ export function LegalToolbar({
         if (showPole) onPoleFilterChange?.(null)
         if (showSituation) onSituationFilterChange?.(null)
         if (showArchived) onArchivedFilterChange?.(null)
+        for (const filter of shownFilters) filter.onValueChange(null)
       }}
       onModeChange={onModeChange}
       onSavePreference={onSavePreference}
@@ -390,6 +400,18 @@ export function LegalToolbar({
               value={tagFilter}
             />
           ) : null}
+          {shownFilters.map((filter) => (
+            <LegalSingleFilterSubmenu
+              allLabel={filter.allLabel ?? labels.allValues}
+              icon={filter.icon ?? FunnelIcon}
+              key={filter.id}
+              label={filter.label}
+              loading={filter.loading}
+              onValueChange={filter.onValueChange}
+              options={filter.options}
+              value={filter.value}
+            />
+          ))}
         </ViewSettingsSection>
       ) : null}
       {hasFilters && showColumns ? <MenuSeparator /> : null}

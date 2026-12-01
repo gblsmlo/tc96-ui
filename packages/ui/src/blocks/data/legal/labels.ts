@@ -313,11 +313,13 @@ const defaultContextLabels: LegalContextLabelMap = {
 
 export const defaultLegalLabels: LegalLabels = {
   ...defaultDataCollectionLoadLabels,
+  actions: 'Ações',
   allClients: 'Todos',
   allOwners: 'Todos',
   allPoles: 'Todos',
   allStages: 'Todos',
   allTags: 'Todos',
+  allValues: 'Todos',
   archive: 'Arquivar',
   archived: 'Arquivado',
   archivedFilter: 'Arquivados',
@@ -391,6 +393,8 @@ export const defaultLegalLabels: LegalLabels = {
   },
   filterCount: (label, count) => `${label} (${count})`,
   filters: viewSettingsLabels.filters,
+  loadMore: 'Carregar mais',
+  loadMoreError: 'Não foi possível carregar mais itens.',
   group: 'Agrupar',
   groupToggle: (group, collapsed) =>
     collapsed ? `Expandir ${group}` : `Recolher ${group}`,
@@ -413,6 +417,7 @@ export const defaultLegalLabels: LegalLabels = {
   owner: propertyLabels.owner,
   pageRange: (first, last, total) =>
     total === 0 ? '0 de 0' : `${first}–${last} de ${total}`,
+  recordActions: (title) => `Ações de ${title}`,
   paginationButtons: {
     first: 'Primeira página',
     last: 'Última página',

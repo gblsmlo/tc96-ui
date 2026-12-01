@@ -27,7 +27,9 @@ import type {
   LegalFieldContext,
 } from './contexts/definition'
 import { resolveLegalLabels } from './labels'
+import { LegalLoadMore } from './legal-load-more'
 import { legalModes } from './legal-options'
+import { LegalRecordActions } from './legal-record-actions'
 import { createLegalSelectionActions } from './legal-selection-actions'
 import { LegalSkeleton } from './legal-skeleton'
 import { LegalToolbar } from './legal-toolbar'
@@ -35,6 +37,7 @@ import type {
   LegalArchived,
   LegalBaseProps,
   LegalContext,
+  LegalFilter,
   LegalGroupBy,
   LegalMatterExtraProps,
   LegalMode,
@@ -61,6 +64,8 @@ export type LegalCollectionProps<
 
 const noOptions: never[] = []
 const noIds: string[] = []
+const noFilters: readonly LegalFilter[] = []
+const actionsColumn = 'actions'
 const titleColumn = 'title'
 
 function fieldOf<TRecord extends LegalRecordBase, TColumn extends string>(
@@ -91,8 +96,12 @@ export function LegalCollection<
   definition,
   error,
   filtered = false,
+  filters = noFilters,
   groupBy: groupByProp,
+  hasMore = false,
   labels: labelsProp,
+  loadingMore = false,
+  loadMoreError = false,
   locale = 'pt-BR',
   mode: modeProp,
   modes = legalModes,
@@ -105,6 +114,7 @@ export function LegalCollection<
   onCollapsedGroupIdsChange,
   onCreate,
   onGroupByChange,
+  onLoadMore,
   onModeChange,
   onOpen,
   onOwnerChange,
@@ -139,6 +149,7 @@ export function LegalCollection<
   phases = noOptions,
   phasesLoading = false,
   poleFilter: poleFilterProp,
+  recordActions,
   records,
   savedViewId,
   savedViewModified,
@@ -146,6 +157,8 @@ export function LegalCollection<
   savedViewsLoading,
   savedViewsPending,
   selectedIds: selectedIdsProp,
+  selectionActions,
+  selectionNotice,
   situationFilter: situationFilterProp,
   sort: sortProp,
   stageFilter: stageFilterProp,
@@ -155,6 +168,7 @@ export function LegalCollection<
   timeZone,
   total,
   view: viewProp,
+  views: viewsProp,
   visibleColumns: visibleColumnsProp,
 }: Readonly<
   LegalCollectionProps<TContext, TRecord, TColumn, TView, TSort, TStage>
@@ -180,10 +194,16 @@ export function LegalCollection<
   const mode = offeredModes.includes(modeValue)
     ? modeValue
     : (offeredModes[0] ?? 'table')
+  const offeredViews = useMemo<readonly TView[]>(
+    () =>
+      viewsProp
+        ? definition.views.filter((item) => viewsProp.includes(item))
+        : definition.views,
+    [definition, viewsProp],
+  )
   const [view, setView] = useControllable<TView>(
     viewProp,
-    definition.views.find((item) => item === 'all') ??
-      (definition.views[0] as TView),
+    offeredViews.find((item) => item === 'all') ?? (offeredViews[0] as TView),
     onViewChange,
   )
   const [groupBy, setGroupBy] = useControllable<LegalGroupBy | null>(
@@ -384,7 +404,8 @@ export function LegalCollection<
       onBulkOwnerChange ||
       onBulkStageChange ||
       onBulkTagAdd ||
-      onBulkUnarchive,
+      onBulkUnarchive ||
+      selectionActions,
   )
 
   const columns = useMemo<DataTableColumnDef<TRecord>[]>(() => {
@@ -428,8 +449,33 @@ export function LegalCollection<
           } satisfies DataTableColumnDef<TRecord>,
         ]
       }),
+      ...(recordActions
+        ? [
+            {
+              cell: ({ row }) => (
+                <LegalRecordActions
+                  actions={recordActions(row.original)}
+                  label={labels.recordActions(row.original.title)}
+                />
+              ),
+              enableSorting: false,
+              header: labels.actions,
+              id: actionsColumn,
+              meta: { label: labels.actions },
+              size: 220,
+            } satisfies DataTableColumnDef<TRecord>,
+          ]
+        : []),
     ]
-  }, [contextLabels, definition, fieldContext, labels, selectable, title])
+  }, [
+    contextLabels,
+    definition,
+    fieldContext,
+    labels,
+    recordActions,
+    selectable,
+    title,
+  ])
 
   const columnVisibility = useMemo(
     () =>
@@ -538,6 +584,29 @@ export function LegalCollection<
     ),
   })
 
+  const extraSelectionActions = (
+    selectedRows: readonly TRecord[],
+    clearSelection: () => void,
+  ) => {
+    const items = selectionActions?.(selectedRows) ?? []
+    if (items.length === 0) return []
+    return [
+      {
+        id: 'record-actions',
+        items: items.map((item) => ({
+          disabled: item.disabled,
+          id: item.id,
+          label: item.label,
+          onSelect: () => {
+            item.onSelect()
+            clearSelection()
+          },
+          variant: item.variant,
+        })),
+      },
+    ]
+  }
+
   const hasRecords = total === undefined ? records.length > 0 : total > 0
   const isMatters = contextName === 'matters'
   const lawsuitFilters = isMatters && view !== 'matter'
@@ -564,6 +633,7 @@ export function LegalCollection<
           create={
             definition.create?.(labels, view) ?? { label: contextLabels.create }
           }
+          filters={filters}
           groupBy={activeGroupBy}
           groupings={groupings}
           labels={labels}
@@ -587,7 +657,7 @@ export function LegalCollection<
               view={view}
               viewCountName={contextLabels.viewCountName}
               viewLabels={contextLabels.views}
-              views={definition.views}
+              views={offeredViews}
             />
           }
           loading={Boolean(loadState)}
@@ -688,6 +758,15 @@ export function LegalCollection<
                 pageSize={pageSize}
                 total={total}
               />
+            ) : onLoadMore ? (
+              <LegalLoadMore
+                error={loadMoreError}
+                errorLabel={labels.loadMoreError}
+                hasMore={hasMore}
+                label={labels.loadMore}
+                loading={loadingMore}
+                onLoadMore={onLoadMore}
+              />
             ) : undefined
           }
           getGroupToggleLabel={labels.groupToggle}
@@ -707,38 +786,42 @@ export function LegalCollection<
             selectable
               ? ({ clearSelection, selectedRows }) => (
                   <ActionBar
-                    actions={createLegalSelectionActions<TRecord>({
-                      isArchived: definition.isArchived,
-                      labels,
-                      onBulkArchive,
-                      onBulkOwnerChange: definition.getOwnerId
-                        ? onBulkOwnerChange
-                        : undefined,
-                      onBulkStageChange: onBulkStageChange
-                        ? (ids, stageId) =>
-                            onBulkStageChange(ids, stageId as TStage)
-                        : undefined,
-                      onBulkTagAdd,
-                      onBulkUnarchive,
-                      onDone: clearSelection,
-                      ownerLabel: labels.owner,
-                      owners,
-                      selectedRows,
-                      stageLabel,
-                      stages: definition.stagesForRecord
-                        ? viewStages.filter((stage) =>
-                            selectedRows.every((row) =>
-                              definition
-                                .stagesForRecord?.(row, viewStages)
-                                .some((option) => option.id === stage.id),
-                            ),
-                          )
-                        : viewStages,
-                      tags,
-                    })}
+                    actions={[
+                      ...createLegalSelectionActions<TRecord>({
+                        isArchived: definition.isArchived,
+                        labels,
+                        onBulkArchive,
+                        onBulkOwnerChange: definition.getOwnerId
+                          ? onBulkOwnerChange
+                          : undefined,
+                        onBulkStageChange: onBulkStageChange
+                          ? (ids, stageId) =>
+                              onBulkStageChange(ids, stageId as TStage)
+                          : undefined,
+                        onBulkTagAdd,
+                        onBulkUnarchive,
+                        onDone: clearSelection,
+                        ownerLabel: labels.owner,
+                        owners,
+                        selectedRows,
+                        stageLabel,
+                        stages: definition.stagesForRecord
+                          ? viewStages.filter((stage) =>
+                              selectedRows.every((row) =>
+                                definition
+                                  .stagesForRecord?.(row, viewStages)
+                                  .some((option) => option.id === stage.id),
+                              ),
+                            )
+                          : viewStages,
+                        tags,
+                      }),
+                      ...extraSelectionActions(selectedRows, clearSelection),
+                    ]}
                     clearSelectionLabel={labels.clearSelection}
                     formatSelection={labels.selectedCount}
                     label={contextLabels.selectionActions}
+                    notice={selectionNotice?.(selectedRows)}
                     onClearSelection={clearSelection}
                     selectedCount={selectedRows.length}
                     selectedRows={selectedRows}
