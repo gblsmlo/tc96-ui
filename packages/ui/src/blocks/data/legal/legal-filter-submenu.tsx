@@ -53,11 +53,12 @@ export function LegalMultiFilterSubmenu({
   value,
 }: Readonly<LegalMultiFilterSubmenuProps>) {
   const selected = options.filter((option) => value.includes(option.id))
+  const [onlySelected] = selected
   const current =
     value.length === 0
       ? allLabel
-      : selected.length === 1 && value.length === 1
-        ? selected[0].label
+      : onlySelected && selected.length === 1 && value.length === 1
+        ? onlySelected.label
         : summary(value.length)
 
   const renderOption = (option: LegalMultiFilterOption) => (

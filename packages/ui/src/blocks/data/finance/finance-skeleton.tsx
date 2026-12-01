@@ -20,7 +20,7 @@ export function FinanceSkeleton({
   return (
     <DataCollectionRowsSkeleton
       cells={shown}
-      grid={grids[Math.max(shown.length, 1) - 1]}
+      grid={grids[Math.max(shown.length, 1) - 1] ?? grids[0]}
       label={label}
     />
   )
