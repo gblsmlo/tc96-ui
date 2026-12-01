@@ -1,6 +1,7 @@
 'use client'
 
 import { createAmountFormatter } from '@tc96/ui/helpers/format'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { ActionBar } from '@tc96/ui/patterns/action-bar/components/action-bar'
 import type { CollectionKanbanViewProps } from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
 import { CollectionPagination } from '@tc96/ui/patterns/collection-pagination/components/collection-pagination'
@@ -651,6 +652,9 @@ export function LegalCollection<
             label: contextLabels.sorts[id],
           }))}
           stageFilter={stageFilter}
+          stageIcon={
+            stageColumn === 'phase' ? propertyIcons.phase : propertyIcons.status
+          }
           stageLabel={stageLabel}
           stages={viewStages}
           stagesLoading={isMatters && phasesLoading}

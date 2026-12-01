@@ -1,8 +1,10 @@
-import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
+import {
+  directionAppearance,
+  enVocabularyLabels,
+} from '@tc96/ui/lib/vocabulary'
 
 ;('use client')
 
-import { ArrowDownLeftIcon, ArrowUpRightIcon } from '@phosphor-icons/react'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
 import { RecordGroupItem } from '@tc96/ui/patterns/records/group/composition/record-group-item/record-group-item'
@@ -72,8 +74,8 @@ export const defaultRecordGroupFinance2Labels: RecordGroupFinance2Labels = {
   rowActions: (description) => `Actions for ${description}`,
   status: {
     canceled: enVocabularyLabels.status.canceled,
-    overdue: 'Overdue',
-    paid: 'Paid',
+    overdue: enVocabularyLabels.state.overdue,
+    paid: enVocabularyLabels.state.paid,
     pending: 'Upcoming',
   },
   title: 'Financial entries',
@@ -110,7 +112,7 @@ export function RecordGroupFinance2({
       {entries.map((entry) => {
         const color = recordGroupToneColor(recordGroupStatusTones[entry.status])
         const Icon =
-          entry.direction === 'income' ? ArrowDownLeftIcon : ArrowUpRightIcon
+          directionAppearance[entry.direction === 'income' ? 'in' : 'out'].icon
 
         return (
           <RecordGroupItem

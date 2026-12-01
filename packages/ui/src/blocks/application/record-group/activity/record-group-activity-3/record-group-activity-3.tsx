@@ -1,8 +1,9 @@
 'use client'
 
-import { CalendarBlankIcon, FlagIcon } from '@phosphor-icons/react'
+import { FlagIcon } from '@phosphor-icons/react'
 import { Checkbox } from '@tc96/ui/checkbox'
 import { IconFrame } from '@tc96/ui/icon-frame'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
 import { RecordGroupItem } from '@tc96/ui/patterns/records/group/composition/record-group-item/record-group-item'
 import { cn } from '@tc96/utils'
@@ -72,7 +73,7 @@ function EntryMarker({
   }
 
   const deadline = entry.kind === 'deadline'
-  const Icon = deadline ? FlagIcon : CalendarBlankIcon
+  const Icon = deadline ? FlagIcon : propertyIcons.schedule
 
   return (
     <IconFrame

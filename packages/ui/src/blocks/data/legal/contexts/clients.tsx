@@ -1,12 +1,5 @@
-import {
-  AddressBookIcon,
-  CalendarBlankIcon,
-  CircleHalfTiltIcon,
-  FileTextIcon,
-  GavelIcon,
-  IdentificationCardIcon,
-  UserIcon,
-} from '@phosphor-icons/react'
+import { AddressBookIcon } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import {
   LegalDateField,
   LegalOwnerField,
@@ -59,7 +52,7 @@ export const legalClientDefinition: LegalDefinition<
   defaultVisibleColumns: ['title', 'status', 'owner'],
   fields: {
     cases: field(
-      GavelIcon,
+      propertyIcons.case,
       140,
       (item) => item.activeCases,
       (item) => <span className="tabular-nums">{item.activeCases}</span>,
@@ -79,13 +72,13 @@ export const legalClientDefinition: LegalDefinition<
         ) : null,
     ),
     contracts: field(
-      FileTextIcon,
+      propertyIcons.contract,
       120,
       (item) => item.contracts,
       (item) => <span className="tabular-nums">{item.contracts}</span>,
     ),
     kind: field(
-      IdentificationCardIcon,
+      propertyIcons.type,
       160,
       (item) => item.kind,
       (item, { labels }) => (
@@ -93,7 +86,7 @@ export const legalClientDefinition: LegalDefinition<
       ),
     ),
     owner: field(
-      UserIcon,
+      propertyIcons.person,
       190,
       (item) => item.ownerId,
       (item, context, label) => (
@@ -107,7 +100,7 @@ export const legalClientDefinition: LegalDefinition<
       { interactive: true, skeleton: 'avatar' },
     ),
     since: field(
-      CalendarBlankIcon,
+      propertyIcons.date,
       150,
       (item) => item.clientSince,
       (item, context, label) => (
@@ -119,7 +112,7 @@ export const legalClientDefinition: LegalDefinition<
       ),
     ),
     status: field(
-      CircleHalfTiltIcon,
+      propertyIcons.status,
       160,
       (item) => item.status,
       (item, context, label) => (

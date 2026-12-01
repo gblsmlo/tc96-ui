@@ -151,6 +151,16 @@ export const ForwardsClassNameToTheFrame: Story = {
   },
 }
 
+export const SmallSizeShrinksTheValue: Story = {
+  render: () => <MetricWidget label="Inflow" size="sm" value={28278} />,
+  play: async ({ canvasElement }) => {
+    const region = card(canvasElement, 'Inflow')
+    await expect(region).toHaveAttribute('data-size', 'sm')
+    await expect(region.querySelector('.text-2xl')).toHaveTextContent('28,278')
+    await expect(region.querySelector('.text-4xl')).toBeNull()
+  },
+}
+
 export const InvertedWrapsTheCardInTheDarkTheme: Story = {
   render: () => (
     <MetricWidget label="Conversion" tone="inverted" value={0.24} />

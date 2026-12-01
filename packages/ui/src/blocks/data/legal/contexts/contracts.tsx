@@ -1,13 +1,5 @@
-import {
-  CalendarXIcon,
-  CircleHalfTiltIcon,
-  CurrencyCircleDollarIcon,
-  HandshakeIcon,
-  HashIcon,
-  ListBulletsIcon,
-  UserIcon,
-  UsersIcon,
-} from '@phosphor-icons/react'
+import { CalendarXIcon, HandshakeIcon, HashIcon } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import {
   LegalAmountField,
   LegalDateField,
@@ -58,7 +50,7 @@ export const legalContractDefinition: LegalDefinition<
   defaultVisibleColumns: ['title', 'code', 'status', 'clients', 'owner'],
   fields: {
     amount: field(
-      CurrencyCircleDollarIcon,
+      propertyIcons.amount,
       140,
       (item) => item.amountCents,
       (item, context) => (
@@ -66,7 +58,7 @@ export const legalContractDefinition: LegalDefinition<
       ),
     ),
     clients: field(
-      UsersIcon,
+      propertyIcons.client,
       200,
       (item) => item.clients,
       (item, _, label) => (
@@ -98,7 +90,7 @@ export const legalContractDefinition: LegalDefinition<
       ),
     ),
     owner: field(
-      UserIcon,
+      propertyIcons.person,
       190,
       (item) => item.ownerId,
       (item, context, label) => (
@@ -112,7 +104,7 @@ export const legalContractDefinition: LegalDefinition<
       { interactive: true, skeleton: 'avatar' },
     ),
     status: field(
-      CircleHalfTiltIcon,
+      propertyIcons.status,
       160,
       (item) => item.status,
       (item, context, label) => (
@@ -126,7 +118,7 @@ export const legalContractDefinition: LegalDefinition<
       { interactive: true },
     ),
     type: field(
-      ListBulletsIcon,
+      propertyIcons.type,
       180,
       (item) => item.type,
       (item, { labels }) => (

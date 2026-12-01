@@ -1,3 +1,4 @@
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import { type RecordGroupTone, recordGroupStatusTones } from '../../shared/tone'
 
 export type RecordGroupDocuments3Status = 'overdue' | 'paid' | 'pending'
@@ -20,8 +21,8 @@ export interface RecordGroupDocuments3CatalogLabels {
 export const defaultRecordGroupDocuments3CatalogLabels: RecordGroupDocuments3CatalogLabels =
   {
     status: {
-      overdue: 'Overdue',
-      paid: 'Paid',
+      overdue: enVocabularyLabels.state.overdue,
+      paid: enVocabularyLabels.state.paid,
       pending: 'Upcoming',
     },
   }

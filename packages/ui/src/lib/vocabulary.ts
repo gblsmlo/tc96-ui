@@ -1,4 +1,9 @@
 import {
+  ArrowDownLeftIcon,
+  ArrowsLeftRightIcon,
+  ArrowUpRightIcon,
+  BankIcon,
+  BarcodeIcon,
   BuildingsIcon,
   CalendarBlankIcon,
   CalendarDotsIcon,
@@ -11,23 +16,38 @@ import {
   CircleDashedIcon,
   CircleHalfIcon,
   CircleIcon,
+  ClockCountdownIcon,
+  CreditCardIcon,
   CubeIcon,
+  CurrencyCircleDollarIcon,
   EnvelopeSimpleIcon,
   FileIcon,
   FileTextIcon,
+  FolderSimpleIcon,
+  GavelIcon,
+  HandCoinsIcon,
+  InvoiceIcon,
   LinkIcon,
   MapPinIcon,
   MinusIcon,
+  MoneyIcon,
   PackageIcon,
   PhoneIcon,
+  PixLogoIcon,
   ProhibitIcon,
   RadioButtonIcon,
+  ReceiptIcon,
   ShapesIcon,
+  SignpostIcon,
   TagIcon,
+  TreeStructureIcon,
   UserIcon,
   UserPlusIcon,
+  UsersIcon,
   UsersThreeIcon,
+  VaultIcon,
   VideoCameraIcon,
+  WalletIcon,
   WarningCircleIcon,
   WaveformIcon,
   XCircleIcon,
@@ -104,18 +124,127 @@ export function statusTextColor(category: StatusCategory): string {
   return propertyToneColor[textTone[tone] ?? tone]
 }
 
+export type DefaultDomainState =
+  | 'active'
+  | 'closed'
+  | 'defaulting'
+  | 'divergent'
+  | 'draft'
+  | 'drafting'
+  | 'expired'
+  | 'failed'
+  | 'filed'
+  | 'inactive'
+  | 'lost'
+  | 'noAction'
+  | 'off'
+  | 'open'
+  | 'overdue'
+  | 'paid'
+  | 'pending'
+  | 'proposed'
+  | 'prospect'
+  | 'published'
+  | 'reconciled'
+  | 'refunded'
+  | 'renegotiated'
+  | 'signed'
+  | 'won'
+
+export type DomainState = Registered<'domainState', DefaultDomainState>
+
+export const domainStateCategory = {
+  active: 'in-progress',
+  closed: 'done',
+  defaulting: 'blocked',
+  divergent: 'blocked',
+  draft: 'backlog',
+  drafting: 'in-progress',
+  expired: 'blocked',
+  failed: 'blocked',
+  filed: 'done',
+  inactive: 'canceled',
+  lost: 'blocked',
+  noAction: 'canceled',
+  off: 'canceled',
+  open: 'todo',
+  overdue: 'blocked',
+  paid: 'done',
+  pending: 'todo',
+  proposed: 'backlog',
+  prospect: 'backlog',
+  published: 'done',
+  reconciled: 'done',
+  refunded: 'canceled',
+  renegotiated: 'in-review',
+  signed: 'done',
+  won: 'done',
+} as const satisfies Record<DomainState, StatusCategory>
+
+export const domainStates = Object.keys(domainStateCategory) as DomainState[]
+
+
+function isDomainState(
+  value: StatusCategory | DomainState,
+): value is DomainState {
+  return value in domainStateCategory
+}
+
+function categoryOf(value: StatusCategory | DomainState): StatusCategory {
+  return isDomainState(value) ? domainStateCategory[value] : value
+}
+
+export const domainStateAppearance = Object.fromEntries(
+  domainStates.map((state): [string, VocabularyAppearance] => [
+    state,
+    statusAppearance[domainStateCategory[state]],
+  ]),
+) as Record<DomainState, VocabularyAppearance>
+
 export function defineStatusAppearance<const TValue extends string>(
-  categories: Readonly<Record<TValue, StatusCategory>>,
+  categories: Readonly<Record<TValue, StatusCategory | DomainState>>,
 ): Record<TValue, VocabularyAppearance> {
   return Object.fromEntries(
-    Object.entries<StatusCategory>(categories).map(
+    Object.entries<StatusCategory | DomainState>(categories).map(
       ([value, category]): [string, VocabularyAppearance] => [
         value,
-        statusAppearance[category],
+        statusAppearance[categoryOf(category)],
       ],
     ),
   ) as Record<TValue, VocabularyAppearance>
 }
+
+export type Direction = 'in' | 'none' | 'out'
+
+export const directionAppearance = {
+  in: { icon: ArrowDownLeftIcon, tone: 'success' },
+  none: { icon: ArrowsLeftRightIcon, tone: 'neutral' },
+  out: { icon: ArrowUpRightIcon, tone: 'danger' },
+} as const satisfies Record<Direction, VocabularyAppearance>
+
+export type PaymentMethod = 'boleto' | 'card' | 'pix'
+
+export const paymentMethodIcons = {
+  boleto: BarcodeIcon,
+  card: CreditCardIcon,
+  pix: PixLogoIcon,
+} as const satisfies Record<PaymentMethod, VocabularyIcon>
+
+export type AccountType = 'bank' | 'cash' | 'credit_card' | 'other'
+
+export const accountTypes: readonly AccountType[] = [
+  'bank',
+  'cash',
+  'credit_card',
+  'other',
+]
+
+export const accountTypeIcons = {
+  bank: BankIcon,
+  cash: MoneyIcon,
+  credit_card: CreditCardIcon,
+  other: VaultIcon,
+} as const satisfies Record<AccountType, VocabularyIcon>
 
 export type DefaultPriorityLevel = 'high' | 'low' | 'medium' | 'none' | 'urgent'
 
@@ -163,15 +292,28 @@ export type AttachmentType = 'audio' | 'doc' | 'link' | 'pdf'
 export type ReferencePropertyKind = 'account' | 'product' | 'record'
 
 export const propertyIcons = {
+  account: BankIcon,
+  amount: CurrencyCircleDollarIcon,
+  balance: WalletIcon,
+  case: GavelIcon,
+  category: FolderSimpleIcon,
+  client: UsersIcon,
+  contract: FileTextIcon,
+  costCenter: TreeStructureIcon,
   date: CalendarDotsIcon,
+  charge: InvoiceIcon,
+  due: ClockCountdownIcon,
   dateRange: CalendarIcon,
   email: EnvelopeSimpleIcon,
   empty: CircleDashedIcon,
+  feeType: ReceiptIcon,
   link: LinkIcon,
   location: MapPinIcon,
   meeting: UsersThreeIcon,
+  method: HandCoinsIcon,
   person: UserIcon,
   personAdd: UserPlusIcon,
+  phase: SignpostIcon,
   phone: PhoneIcon,
   priority: CellSignalHighIcon,
   schedule: CalendarBlankIcon,
@@ -197,14 +339,32 @@ export const attachmentTypeAppearance = {
 } as const satisfies Record<AttachmentType, VocabularyAppearance>
 
 export type PropertyLabelKey =
+  | 'account'
+  | 'amount'
+  | 'balance'
+  | 'case'
+  | 'category'
+  | 'charge'
+  | 'client'
+  | 'contract'
+  | 'costCenter'
   | 'createdAt'
+  | 'due'
   | 'dueDate'
+  | 'entryKind'
+  | 'feeType'
+  | 'lawsuit'
+  | 'matter'
+  | 'method'
   | 'owner'
+  | 'phase'
   | 'priority'
   | 'stage'
   | 'status'
   | 'tags'
   | 'type'
+
+export type AccountRole = 'counterpart' | 'destination' | 'origin'
 
 export type ViewSettingsLabelKey =
   | 'clearFilters'
@@ -217,13 +377,37 @@ export type ViewSettingsLabelKey =
   | 'sortBy'
 
 export interface VocabularyLabels {
+  accountRole: Record<AccountRole, (account: string) => string>
+  accountType: Record<AccountType, string>
+  emptyValue: {
+    display: (property: string) => string
+    placeholder: (property: string) => string
+  }
+  paymentMethod: Record<PaymentMethod, string>
   priority: Record<PriorityLevel, string>
   property: Record<PropertyLabelKey, string>
+  state: Record<DomainState, string>
   status: Record<StatusCategory, string>
   viewSettings: Record<ViewSettingsLabelKey, string>
 }
 
 export const ptBRVocabularyLabels: VocabularyLabels = {
+  accountRole: {
+    counterpart: (account) => `${account} de contrapartida`,
+    destination: (account) => `${account} de destino`,
+    origin: (account) => `${account} de origem`,
+  },
+  accountType: {
+    bank: 'Banco',
+    cash: 'Caixa',
+    credit_card: 'Cartão de crédito',
+    other: 'Outra',
+  },
+  emptyValue: {
+    display: (property) => `Sem ${property.toLocaleLowerCase('pt-BR')}`,
+    placeholder: (property) => `Escolher ${property.toLocaleLowerCase('pt-BR')}`,
+  },
+  paymentMethod: { boleto: 'Boleto', card: 'Cartão', pix: 'Pix' },
   priority: {
     high: 'Alta',
     low: 'Baixa',
@@ -232,14 +416,57 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     urgent: 'Urgente',
   },
   property: {
+    account: 'Conta',
+    amount: 'Valor',
+    balance: 'Saldo',
+    case: 'Caso ou processo',
+    category: 'Categoria',
+    charge: 'Cobrança',
+    client: 'Cliente',
+    contract: 'Contrato',
+    costCenter: 'Centro de custo',
     createdAt: 'Criado em',
+    due: 'Vencimento',
     dueDate: 'Prazo',
+    entryKind: 'Tipo de lançamento',
+    feeType: 'Tipo de honorário',
+    lawsuit: 'Processo',
+    matter: 'Caso',
+    method: 'Forma de pagamento',
     owner: 'Responsável',
+    phase: 'Fase',
     priority: 'Prioridade',
     stage: 'Etapa',
     status: 'Status',
     tags: 'Tags',
     type: 'Tipo',
+  },
+  state: {
+    active: 'Ativo',
+    closed: 'Encerrado',
+    defaulting: 'Inadimplente',
+    divergent: 'Divergente',
+    draft: 'Rascunho',
+    drafting: 'Em elaboração',
+    expired: 'Expirado',
+    failed: 'Falhou',
+    filed: 'Protocolado',
+    inactive: 'Inativo',
+    lost: 'Perdido',
+    noAction: 'Sem providência',
+    off: 'Desligado',
+    open: 'Em aberto',
+    overdue: 'Vencido',
+    paid: 'Pago',
+    pending: 'Pendente',
+    proposed: 'Proposto',
+    prospect: 'Prospecto',
+    published: 'Publicado',
+    reconciled: 'Conciliada',
+    refunded: 'Estornado',
+    renegotiated: 'Renegociado',
+    signed: 'Assinado',
+    won: 'Ganho',
   },
   status: {
     backlog: 'Backlog',
@@ -263,6 +490,22 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
 }
 
 export const enVocabularyLabels: VocabularyLabels = {
+  accountRole: {
+    counterpart: (account) => `Counterpart ${account.toLocaleLowerCase('en')}`,
+    destination: (account) => `Destination ${account.toLocaleLowerCase('en')}`,
+    origin: (account) => `Source ${account.toLocaleLowerCase('en')}`,
+  },
+  accountType: {
+    bank: 'Bank',
+    cash: 'Cash',
+    credit_card: 'Credit card',
+    other: 'Other',
+  },
+  emptyValue: {
+    display: (property) => `No ${property.toLocaleLowerCase('en')}`,
+    placeholder: (property) => `Choose ${property.toLocaleLowerCase('en')}`,
+  },
+  paymentMethod: { boleto: 'Boleto', card: 'Card', pix: 'Pix' },
   priority: {
     high: 'High',
     low: 'Low',
@@ -271,14 +514,57 @@ export const enVocabularyLabels: VocabularyLabels = {
     urgent: 'Urgent',
   },
   property: {
+    account: 'Account',
+    amount: 'Amount',
+    balance: 'Balance',
+    case: 'Case or lawsuit',
+    category: 'Category',
+    charge: 'Charge',
+    client: 'Client',
+    contract: 'Contract',
+    costCenter: 'Cost center',
     createdAt: 'Created',
+    due: 'Payment due',
     dueDate: 'Due date',
+    entryKind: 'Entry type',
+    feeType: 'Fee type',
+    lawsuit: 'Lawsuit',
+    matter: 'Matter',
+    method: 'Payment method',
     owner: 'Owner',
+    phase: 'Phase',
     priority: 'Priority',
     stage: 'Stage',
     status: 'Status',
     tags: 'Tags',
     type: 'Type',
+  },
+  state: {
+    active: 'Active',
+    closed: 'Closed',
+    defaulting: 'Defaulting',
+    divergent: 'Divergent',
+    draft: 'Draft',
+    drafting: 'Drafting',
+    expired: 'Expired',
+    failed: 'Failed',
+    filed: 'Filed',
+    inactive: 'Inactive',
+    lost: 'Lost',
+    noAction: 'No action',
+    off: 'Off',
+    open: 'Open',
+    overdue: 'Overdue',
+    paid: 'Paid',
+    pending: 'Pending',
+    proposed: 'Proposed',
+    prospect: 'Prospect',
+    published: 'Published',
+    reconciled: 'Reconciled',
+    refunded: 'Refunded',
+    renegotiated: 'Renegotiated',
+    signed: 'Signed',
+    won: 'Won',
   },
   status: {
     backlog: 'Backlog',
@@ -306,6 +592,16 @@ export const statusLabels = ptBRVocabularyLabels.status
 export const priorityLabels = ptBRVocabularyLabels.priority
 
 export const propertyLabels = ptBRVocabularyLabels.property
+
+export const stateLabels = ptBRVocabularyLabels.state
+
+export const paymentMethodLabels = ptBRVocabularyLabels.paymentMethod
+
+export const accountRoleLabels = ptBRVocabularyLabels.accountRole
+
+export const accountTypeLabels = ptBRVocabularyLabels.accountType
+
+export const emptyValueLabels = ptBRVocabularyLabels.emptyValue
 
 export const viewSettingsLabels = ptBRVocabularyLabels.viewSettings
 

@@ -2,14 +2,12 @@ import {
   ArrowClockwiseIcon,
   BellIcon,
   BuildingsIcon,
-  CircleHalfTiltIcon,
   ClockCounterClockwiseIcon,
   HashIcon,
   ListBulletsIcon,
-  UserIcon,
-  UsersIcon,
   WarningCircleIcon,
 } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import {
   LegalDateField,
   LegalNumberField,
@@ -80,7 +78,7 @@ export const legalMonitoringDefinition: LegalDefinition<
   ],
   fields: {
     clients: field(
-      UsersIcon,
+      propertyIcons.client,
       200,
       (item) => item.clients,
       (item, _, label) => (
@@ -129,7 +127,7 @@ export const legalMonitoringDefinition: LegalDefinition<
       { interactive: true },
     ),
     owner: field(
-      UserIcon,
+      propertyIcons.person,
       190,
       (item) => item.ownerId,
       (item, context, label) => (
@@ -156,7 +154,7 @@ export const legalMonitoringDefinition: LegalDefinition<
       ),
     ),
     state: field(
-      CircleHalfTiltIcon,
+      propertyIcons.status,
       170,
       (item) => item.state,
       (item, context, label) => (

@@ -1,10 +1,5 @@
-import {
-  CircleHalfTiltIcon,
-  CurrencyCircleDollarIcon,
-  ReceiptIcon,
-  UserIcon,
-  UsersIcon,
-} from '@phosphor-icons/react'
+import { CoinsIcon } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import {
   LegalAmountField,
   LegalOwnerField,
@@ -47,7 +42,7 @@ export const legalFeeDefinition: LegalDefinition<
   defaultVisibleColumns: ['title', 'status', 'clients', 'owner'],
   fields: {
     amount: field(
-      CurrencyCircleDollarIcon,
+      propertyIcons.amount,
       140,
       (item) => item.amountCents,
       (item, context) => (
@@ -55,7 +50,7 @@ export const legalFeeDefinition: LegalDefinition<
       ),
     ),
     billingModel: field(
-      ReceiptIcon,
+      CoinsIcon,
       160,
       (item) => item.billingModel,
       (item, { labels }) => (
@@ -67,7 +62,7 @@ export const legalFeeDefinition: LegalDefinition<
       ),
     ),
     clients: field(
-      UsersIcon,
+      propertyIcons.client,
       200,
       (item) => item.clients,
       (item, _, label) => (
@@ -76,7 +71,7 @@ export const legalFeeDefinition: LegalDefinition<
       { skeleton: 'avatar' },
     ),
     owner: field(
-      UserIcon,
+      propertyIcons.person,
       190,
       (item) => item.ownerId,
       (item, context, label) => (
@@ -90,7 +85,7 @@ export const legalFeeDefinition: LegalDefinition<
       { interactive: true, skeleton: 'avatar' },
     ),
     status: field(
-      CircleHalfTiltIcon,
+      propertyIcons.status,
       150,
       (item) => item.status,
       (item, context, label) => (

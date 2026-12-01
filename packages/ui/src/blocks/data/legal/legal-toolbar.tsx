@@ -6,12 +6,9 @@ import {
   ListBulletsIcon,
   type Icon as PhosphorIcon,
   ScalesIcon,
-  SignpostIcon,
-  TagIcon,
-  UserIcon,
-  UsersIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import {
   Menu,
   MenuItem,
@@ -93,6 +90,7 @@ export interface LegalToolbarProps {
   sort: string | null
   sorts: readonly { id: string; label: string }[]
   stageFilter: readonly string[]
+  stageIcon: PhosphorIcon
   stageLabel: string | null
   stages: readonly LegalStageOption[]
   stagesLoading: boolean
@@ -184,6 +182,7 @@ export function LegalToolbar({
   sort,
   sorts,
   stageFilter,
+  stageIcon,
   stageLabel,
   stages,
   stagesLoading,
@@ -303,7 +302,7 @@ export function LegalToolbar({
           {showStage && stageLabel ? (
             <LegalMultiFilterSubmenu
               allLabel={labels.allStages}
-              icon={SignpostIcon}
+              icon={stageIcon}
               label={stageLabel}
               loading={stagesLoading}
               onValueChange={onStageFilterChange}
@@ -315,7 +314,7 @@ export function LegalToolbar({
           {showOwner ? (
             <LegalSingleFilterSubmenu
               allLabel={labels.allOwners}
-              icon={UserIcon}
+              icon={propertyIcons.person}
               label={labels.owner}
               loading={ownersLoading}
               onValueChange={onOwnerFilterChange}
@@ -341,7 +340,7 @@ export function LegalToolbar({
           {showClient ? (
             <LegalSingleFilterSubmenu
               allLabel={labels.allClients}
-              icon={UsersIcon}
+              icon={propertyIcons.client}
               label={labels.client}
               loading={clientsLoading}
               onValueChange={onClientFilterChange}
@@ -382,7 +381,7 @@ export function LegalToolbar({
           {showTags ? (
             <LegalMultiFilterSubmenu
               allLabel={labels.allTags}
-              icon={TagIcon}
+              icon={propertyIcons.tags}
               label={labels.tags}
               loading={tagsLoading}
               onValueChange={onTagFilterChange}

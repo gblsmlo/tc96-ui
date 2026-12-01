@@ -114,6 +114,7 @@ export function ComposedMetric({
   icon,
   label,
   sparkline,
+  size,
   tone,
   trend,
   value,
@@ -131,6 +132,7 @@ export function ComposedMetric({
         ) : undefined
       }
       label={label}
+      size={size}
       tone={tone}
       value={value}
     >
