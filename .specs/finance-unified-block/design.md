@@ -4,7 +4,8 @@
 - **Date:** 2026-11-30
 - **Origin:** pedido do dono em 2026-11-30: `packages/ui/src/blocks/data/finance` vira um bloco único, sem número, espelhando `packages/ui/src/blocks/data/legal` arquivo por arquivo e nome por nome; o domínio jurídico ganha os registros financeiros.
 - **Convenção:** o que o dono decidiu está escrito sem marca. O que o texto propõe, ou deriva sem ter lido, leva `(proposed)`. O que ninguém decidiu é uma lacuna `[GAP: ... — decides: ...]`. Os nomes de código ficam em inglês. Cada afirmação sobre o código atual cita `arquivo:linha` lido nesta sessão; os caminhos são relativos à raiz do worktree.
-- **Entregas:** PR 1 (partes 1 a 4 e 6, `data/finance`), PR 2 (parte 5, registros financeiros no `LegalRecordDialog` e dois blocos de `record-group`). O PR 2 sai depois do PR 1.
+- **Entregas:** PR 1 (partes 1 a 4 e 6, `data/finance`), PR 2 (parte 5, registros financeiros e dois blocos de `record-group`). O PR 2 sai depois do PR 1.
+- **Alterado em 2026-12-01 (marcado `[alterado 2026-12-01]`):** os diálogos financeiros saem do `LegalRecordDialog` e viram o bloco `record-dialog/finance` (`FinanceRecordDialog`); ver 8.
 
 ## 1. Contexto
 
@@ -22,8 +23,9 @@ O guardião de fronteiras trata `data/<grupo>` como um bloco só quando existe `
 6. Contrato dos blocos de dados como o Legal: `pending`, `error`, `onRetry`, esqueleto próprio; pares valor/callback mantidos localmente sem valor; nunca filtra, ordena nem pagina; catálogos chegam por props; regras do consumidor chegam como booleanos no registro.
 7. Removidos: `packages/ui/src/blocks/data/finance/finance-{1,2,3,4}/`, suas stories e fixtures em `apps/storybook/src/blocks/data/finance/`, e `apps/storybook/src/mocks/finance-{1,2,3}.ts`.
 8. Registry: itens `finance-1..4` viram um item `finance` em `data/finance`; `itemCompanions.finance = ['record-dialog-legal']`; baseline da API pública regenerada; `packages/ui/src/blocks/AGENTS.md` e `packages/ui/src/patterns/view-switcher/AGENTS.md` atualizados.
-9. Stories no formato do Legal: `Blocks/Data/Finance/{API Reference, Playground, Layouts}`, Layouts com um caso real completo por story, fixtures em pt-BR, sem `play` (decisão do dono em 2026-11-30: o bloco compõe patterns que já têm testes).
-10. Parte 2: `LegalRecordDialog` ganha os contextos `entries`, `caseExpenses` e `alvaras`; `application/record-group/finance/` ganha `RecordGroupFinance4` (Despesas do caso) e `RecordGroupFinance5` (Alvarás); os blocos 1 a 3 mantêm o código; o Adicionar do grupo abre o `LegalRecordDialog` numa story de Layouts, porque um bloco não importa outro.
+9. Stories no formato do Legal: `Blocks/Data/Finance/{API Reference, Playground, Layouts}`, Layouts com uma story por contexto, fixtures em pt-BR, `play` para comportamento.
+10. Parte 2: `application/record-group/finance/` ganha `RecordGroupFinance4` (Despesas do caso) e `RecordGroupFinance5` (Alvarás); os blocos 1 a 3 mantêm o código; o Adicionar do grupo abre o diálogo financeiro numa story de Layouts, porque um bloco não importa outro. **[alterado 2026-12-01]** O diálogo é o `FinanceRecordDialog` (decisão 11), não mais o `LegalRecordDialog`.
+11. **[alterado 2026-12-01]** Os diálogos de criar e editar registros financeiros são registros da entidade Finance, não do Legal. Um bloco único, sem número, `application/record-dialog/finance` (item de registry `record-dialog-finance`); o `record-dialog/legal` volta a ter só `matters`. Três categorias de produto: LawTech, FinTech e SaaS (o dono chamou a terceira de SaaS; o `data/finance` ainda diz ERP no outro branch).
 
 ## 3. Mapa antigo → novo
 
@@ -189,14 +191,14 @@ Em todos: coluna `title` sempre visível e primeira (`legal-collection.tsx:399-4
 - **Visões:** `all` (Todos), `receivable` (A receber), `payable` (A pagar); o prop `views` pode estreitar e ordenar (`finance4Views`, `finance-4-options.ts:24-28`); `FinanceEntryView`. `collection` e `settled` de `finance-3` saem (a primeira é o contexto `receivables`; a segunda é o filtro de situação).
 - **Ordenações:** `due`, `amount`, `updated`, `client` (`finance4Sorts`, `finance-4-options.ts:82-87`); `null` = ordem padrão. A direção é do consumidor.
 - **Agrupamentos:** `FinanceGroupBy = 'case' | 'client' | 'kind' | 'owner' | 'stage'` (stage = situação). `client` e `case` de `finance-4-options.ts:96-101` ficam (G4); agrupam por `clientId` e `caseId` com os catálogos `clients` e `cases`.
-- **Filtros** (em ordem na seção Filtros): Status (era Situação; `stageFilter`, multi), Tipo (`typeFilter: FinanceEntryType | null`), Tipo de lançamento (`kindFilter: FinanceEntryKind | null`, só com `onKindFilterChange`), Tipo de honorário (`feeTypeFilter`), Conta (`accountFilter`, catálogo `accounts`), Responsável (`ownerFilter`).
-- **Fonte de situação (`defineStatusAppearance<FinanceSituation>`)**, copiada de `finance-3-options.ts:45-52`: `open` → estado `open`, `overdue` → `overdue`, `settled` → `paid` (rótulo "Pago", não "Quitado"), `renegotiated` → `renegotiated`, `canceled` → `canceled`; os estados e suas categorias vivem em `@tc96/ui/lib/vocabulary` (decidido 2026-12-01). `stageColumn: 'situation'`; `getStageId: situation`; sem `onStageChange` (leitura).
+- **Filtros** (em ordem na seção Filtros): Situação (`stageFilter`, multi), Tipo (`typeFilter: FinanceEntryType | null`), Tipo de lançamento (`kindFilter: FinanceEntryKind | null`, só com `onKindFilterChange`), Tipo de honorário (`feeTypeFilter`), Conta (`accountFilter`, catálogo `accounts`), Responsável (`ownerFilter`).
+- **Fonte de situação (`defineStatusAppearance<FinanceSituation>`)**, copiada de `finance-3-options.ts:45-52`: `open` → `todo`, `overdue` → `blocked`, `settled` → `done`, `renegotiated` → `in-review`, `canceled` → `canceled`. `stageColumn: 'situation'`; `getStageId: situation`; sem `onStageChange` (leitura).
 - **Aparência de `kind`:** `financeKindAppearance` (`finance-3-options.ts:74-91`): entradas `ArrowDownLeft` tom `success`; saídas `ArrowUpRight` tom `neutral`; `transfer` `ArrowsLeftRight` tom `neutral`. É aparência de domínio, não de status (fica fora do `vocabulary:check`, como `docs/…ui-vocabulary` §2 prevê: "direção do lançamento" fica no block).
 - **Ações de linha:** edição na linha de Vencimento (`onDueChange(entryId, dueOn)`, se `canEditDue ?? canEdit`) e Valor (`onAmountChange(entryId, amountCents)`, se `canEditAmount ?? canEdit`; confirma só com valor > 0, `finance-3-fields.tsx:75-79`); Responsável (`onOwnerChange`, se `canEdit`); Conta (`onAccountChange(entryId, accountId | null)`, se `canEdit`; transferência é só leitura); Categoria (`onCategoryChange(entryId, categoryId | null)`, se `canEdit` e o tipo tem direção); abrir (`onOpen`).
-- **Ações em massa** (`ActionBar`): Pagar → submenu "Pagar na conta" com `accounts` (`onBulkSettle(ids, accountId)`, só `canSettle`); Responsável → "Atribuir a" com `owners` (`onBulkOwnerChange(ids, ownerId)`, só `canEdit`); Exportar (`onExportSelected(ids)`); depois, em grupo separado, Excluir (`onBulkDelete(ids)`, destrutivo, de `finance-4`).
+- **Ações em massa** (`ActionBar`): Quitar → submenu "Quitar na conta" com `accounts` (`onBulkSettle(ids, accountId)`, só `canSettle`); Responsável → "Atribuir a" com `owners` (`onBulkOwnerChange(ids, ownerId)`, só `canEdit`); Exportar (`onExportSelected(ids)`); depois, em grupo separado, Excluir (`onBulkDelete(ids)`, destrutivo, de `finance-4`).
 - **Callbacks próprios:** `onDueChange`, `onAmountChange`, `onOwnerChange`, `onBulkSettle`, `onBulkOwnerChange`, `onExportSelected`, `onTypeFilterChange`, `onKindFilterChange`, `onBulkDelete`, `onFeeTypeFilterChange`, `onAccountFilterChange`; `onCreate()`.
 - **Catálogos:** `accounts`, `accountsLoading`, `categories` (`{id,label,direction?}`), `clients`, `cases` (`{id,label}`), `owners`, `ownersLoading`.
-- **Rótulos** `labels.contexts.entries`: `columns`, `views` (Todos / A receber / A pagar), `sorts` (Vencimento, Valor, Atualização, Cliente), `empty`, `noResult`, `title: "Lançamentos"`, `create: "Novo lançamento"`, `loading`, `errorTitle`, `pagination`, `selectAll`, `selectionActions`, `toolbar`, `viewCountName`, `openRecord`, `emptyGroup`, `export`.
+- **Rótulos** `labels.contexts.entries`: `columns`, `views` (Todos / A receber / A pagar), `sorts` (Vencimento, Valor, Atualização, Pagador), `empty`, `noResult`, `title: "Lançamentos"`, `create: "Novo lançamento"`, `loading`, `errorTitle`, `pagination`, `selectAll`, `selectionActions`, `toolbar`, `viewCountName`, `openRecord`, `emptyGroup`, `export`.
 
 ### 5.2 `receivables` (Cobrança) ← `finance-3` receivables
 
@@ -209,7 +211,7 @@ Em todos: coluna `title` sempre visível e primeira (`legal-collection.tsx:399-4
 - **Ações em massa:** Marcar cobrado (`onMarkCollected(ids)`), Exportar.
 - **Aviso:** `truncated?: boolean` → `notice` com `Alert info` "Mostrando as 500 parcelas mais atrasadas." (`finance-3-receivables.tsx`, bloco `notice`).
 - **Callbacks:** `onContact`, `onIssueCharge`, `onReissueCharge`, `onMarkCollected`, `onOpen(entryId)`, `onCreate`.
-- **Rótulos:** título "Cobrança", colunas Cliente (era Pagador), Parcela, Valor, Vencimento, Último contato, Cobrança.
+- **Rótulos:** título "Cobrança", colunas Pagador, Parcela, Valor, Vencimento, Último contato, Cobrança.
 
 ### 5.3 `statement` (Extrato) ← `finance-3` statement
 
@@ -217,9 +219,9 @@ Em todos: coluna `title` sempre visível e primeira (`legal-collection.tsx:399-4
 - **Colunas:** `title`, `day`, `kind`, `counterpartAccount`, `category`, `reason`, `amount`, `balance`.
 - **Visíveis por padrão:** `title`, `day`, `kind`, `category`, `amount`, `balance`. **`settingsColumns`:** todas menos `title`.
 - **Visões:** `all`. **Ordenações:** nenhuma (razão cronológico; `sorts: []`, o Ordenar não aparece, `legal-toolbar.tsx:198`). **Agrupamentos:** nenhum.
-- **Filtros:** Conta (`accountFilter`/`onAccountFilterChange`, `accounts`), Período (`period`/`onPeriodChange`, `periods`) (`finance-3-statement.tsx:157-184`). Conta não tem opção Todos: o consumidor passa a conta exibida em `accountFilter` (Itaú PJ nas stories), e Limpar filtros e a contagem de filtros não a tocam; o rótulo "Conta padrão" saiu. Toda outra opção "todos" dos filtros diz só "Todos" (pedido do dono em 2026-11-30).
+- **Filtros:** Conta (`accountFilter`/`onAccountFilterChange`, `accounts`), Período (`period`/`onPeriodChange`, `periods`) — ambos com "limpar" (`finance-3-statement.tsx:157-184`).
 - **Estágio:** sem. **Ações de linha:** abrir só quando `entryId !== null` (`getRowCanOpen`; `onOpen(entryId)`). **Ações em massa:** nenhuma (sem seleção).
-- **Resumo:** saiu do bloco `data/finance` em 2026-12-01 (pedido do dono): os quatro cards (Saldo inicial, Entradas, Saídas, Saldo final) são o bloco `application/stats/finance` (`StatsFinance`, registry `stats-finance`, `Blocks/Application/Stats/Finance`), com tipos, rótulos e formatador próprios, porque um bloco não importa outro. A story Extrato bancário de Layouts mostra só o `Finance`, como as outras páginas; os testes dos cards foram com o componente para `Blocks/Application/Stats/Finance/Behavior`.
+- **Resumo:** `summary?: FinanceStatementSummary { account, from, to, openingBalanceCents, inflowCents, outflowCents, closingBalanceCents }`, desenhado no `subheader` de `DataCollectionFrame` (`data-collection-frame.tsx:35-39`) como `dl` de quatro valores: Saldo inicial, Entradas, Saídas, Saldo final, mais conta e período. Os dois totais novos (Entradas, Saídas) não existem no `Finance3StatementSummary` atual (`types.ts:132-138`) (proposed). O `subheader` e o `notice` só aparecem fora de `pending` e `error`, como no `finance-3`: o resumo era a `description` da toolbar (oculta durante a carga) e o aviso de exportação ia ao frame com `loadState ? undefined : notice`.
 - **Exportar:** `onExport`, `exporting`, `exportError`; botão "Exportar mês" desabilitado com `exporting`; `exportError` → `notice` `Alert error` com "Tentar de novo" (`finance-3-statement.tsx:106-125`).
 - **Rótulos:** título "Extrato"; `statementKinds` de `finance-3/labels.ts:179-185`; `inflow: Entrada`, `outflow: Saída` para `settlement` pelo sinal (`finance-3-statement-columns.tsx:28-38`).
 
@@ -243,7 +245,7 @@ Em todos: coluna `title` sempre visível e primeira (`legal-collection.tsx:399-4
 
 | Contexto | Registro | Colunas (id) | Visíveis por padrão | Visões | Ordenações | Agrupar | Filtros |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `entries` | `FinanceEntry` | title, kind, feeType, client, case, owner, account, category, due, amount, situation | title, kind, client, case, due, amount, situation | all, receivable, payable | due, amount, updated, client | stage, kind, client, case, owner | Status, Tipo, Tipo de honorário, Conta, Responsável |
+| `entries` | `FinanceEntry` | title, kind, feeType, client, case, owner, account, category, due, amount, situation | title, kind, client, case, due, amount, situation | all, receivable, payable | due, amount, updated, client | stage, kind, client, case, owner | Situação, Tipo, Tipo de honorário, Conta, Responsável |
 | `receivables` | `FinanceReceivable` | title, installment, amount, due, lastContact, charge (+ actions) | todas | all | due, amount | stage | Cobrança |
 | `statement` | `FinanceStatementLine` | title, day, kind, counterpartAccount, category, reason, amount, balance | title, day, kind, category, amount, balance | all | nenhuma | nenhum | Conta, Período |
 | `clientMoney` | `FinanceClientBalance` | title, balance | ambas | all | title, balance | nenhum | nenhum |
@@ -294,13 +296,13 @@ type FinancePaymentsProps = FinanceBaseProps<'payments', FinancePayment, …, Fi
 
 - `blockNames`: remover `'finance-1'` a `'finance-4'` (linhas 408-411 do mapa de fontes; a lista de nomes está no mesmo arquivo, entre `tasks-5` e `marketing-1`) e acrescentar `'finance'`.
 - `blockSources`: `finance: 'data/finance'` (como `legal: 'data/legal'`, `manifest.ts:417`).
-- `itemCompanions`: `{ legal: ['record-dialog-legal'], finance: ['record-dialog-legal'] }` (`manifest.ts:503-505`). `selectItems` já deduplica por `Set` (`manifest.ts:592-606`).
+- `itemCompanions`: `{ legal: ['record-dialog-legal'], finance: ['record-dialog-legal'] }` (`manifest.ts:503-505`). **[alterado 2026-12-01]** `finance` deve passar a `['record-dialog-finance']`; o ajuste fica no branch do `data/finance` (L13). `selectItems` já deduplica por `Set` (`manifest.ts:592-606`).
 - PR 2: `blockNames` e `blockSources` ganham `record-group-finance-4` e `record-group-finance-5` (`application/record-group/finance/record-group-finance-{4,5}`), ao lado das linhas 222-224 e 447-452.
 - `packages/registry/src/manifest.test.ts:93-95` ganha o teste "installs the legal record dialog with the finance block" e a verificação de companheiros já cobre nomes conhecidos (`manifest.test.ts:101-`).
 
 ### 7.2 API pública
 
-`bun scripts/verify-public-api.ts --record` regenera `docs/architecture/public-api-exports.json`: saem `block:finance-1..4` (`Finance1` na linha 3019, `Finance2` 3040, `Finance3` 3061, `Finance4` 3105), entra `block:finance`; no PR 2 entram `block:record-group-finance-4` e `-5` e as exportações novas de `block:record-dialog-legal`. O diff pode trazer exports pendentes de outros PRs: dizer no resumo.
+`bun scripts/verify-public-api.ts --record` regenera `docs/architecture/public-api-exports.json`: saem `block:finance-1..4` (`Finance1` na linha 3019, `Finance2` 3040, `Finance3` 3061, `Finance4` 3105), entra `block:finance`; no PR 2 entram `block:record-group-finance-4` e `-5` e `block:record-dialog-finance` (o `block:record-dialog-legal` não muda). O diff pode trazer exports pendentes de outros PRs: dizer no resumo.
 
 ### 7.3 `AGENTS.md`
 
@@ -312,31 +314,60 @@ type FinancePaymentsProps = FinanceBaseProps<'payments', FinancePayment, …, Fi
 - `:121`: remover `Finance1`/`Finance2` da lista de quem usa o alternador de visões e "`Finance1` calls `onLoadMore` only with `hasMore`".
 - `:124` e `:125`: `Finance3` sai das listas ("follow the `Legal` contract" e "A block with a `variant`"); o `Finance` entra como bloco que segue o contrato do Legal. Linhas lidas só pelo trecho do `grep`; conferir o texto inteiro antes de editar (proposed).
 - Parágrafo novo ao lado do de `:122` (Legal) com o contrato do `Finance` (Tabela, sem busca, Exportar antes do criar, `onExportSelected` no `ActionBar`, `statement` com resumo no `subheader`).
-- PR 2: `:51` (`LegalRecordDialog` ganha `entries`, `caseExpenses`, `alvaras`) e `:53` (`finance` 4 despesas do caso, 5 alvarás).
+- PR 2 **[alterado 2026-12-01]**: `:51` volta ao estado do HEAD (só `matters`) e ganha uma linha nova para `application/record-dialog/finance/`; `:53` (`finance` 4 despesas do caso, 5 alvarás).
 
 `packages/ui/src/patterns/view-switcher/AGENTS.md:16`: remover `finance/finance-1/finance-1-view-switcher.tsx` e `finance/finance-2/finance-2-view-switcher.tsx` da lista de dependentes.
 
 Sem mudança: `docs/architecture/layer-decision-map.md:150` (já lista `finance` e `legal` como domínios de `data/`). `.specs/date-format/design.md:25` cita `finance-3` como histórico de 2026-11-29 e fica (documento datado).
 
-## 8. Parte 2: registros financeiros no domínio jurídico (PR 2)
+## 8. Parte 2: registros financeiros (PR 2) **[alterado 2026-12-01]**
 
-### 8.1 Por que o diálogo precisa mudar de forma
+### 8.0 Decisão do dono de 2026-12-01
+
+Os diálogos financeiros são registros da entidade Finance, não do domínio jurídico. Por isso saem do `record-dialog/legal` (que volta ao estado do HEAD, só `matters`) e viram um bloco único por domínio: `packages/ui/src/blocks/application/record-dialog/finance/`, item de registry `record-dialog-finance`, `FinanceRecordDialog`. O texto de 8.1 a 8.4 abaixo descreve os campos e regras que continuam valendo; onde diz `LegalRecordDialog*` ou `legal-record-*`, leia `FinanceRecordDialog*` e `finance-record-*`.
+
+- **Despacho:** `FinanceRecordDialog` despacha por `context` e `category`; as props são uma união discriminada pelos dois (`FinanceRecordDialogProps`). Cada contexto tem seu componente (`finance-record-<contexto>.tsx`) e sua definição em `contexts/`, ligados por um motor de formulário único.
+- **Categorias:** `lawtech`, `fintech`, `saas`.
+- **Registros por categoria e o contexto de `data/finance` que cada um alimenta:**
+
+| Categoria | Contexto do diálogo | Registro criado | Alimenta (`data/finance`) |
+| --- | --- | --- | --- |
+| LawTech | `entries` (receita, despesa, transferência) | `FinanceEntry` | `entries` |
+| LawTech | `caseExpenses` | `FinanceEntry` (`kind: 'expense'`, com comprovantes e `reimbursable`) | `entries` |
+| LawTech | `alvaras` | alvará com divisão (honorário de êxito, reembolsos, sucumbência, repasse), recebida pelo consumidor | `entries` e `clientMoney` |
+| LawTech | `clientMoney` (`received`, `transfer`) | `FinanceEntry` (`client_money_in`, `client_money_out`) | `clientMoney` |
+| SaaS | `entries` (receita, despesa, transferência sem caso nem contrato) | `FinanceEntry` | `entries` |
+| SaaS | `payments` (com `clients`) | `FinancePayment` | `payments` |
+| SaaS | `statementAdjustments` | `FinanceStatementLine` (`kind: 'reversal'`) | `statement` |
+| FinTech | `payments` | `FinancePayment` | `payments` |
+| FinTech | `statementAdjustments` | `FinanceStatementLine` (`kind: 'reversal'`) | `statement` |
+
+- **Tipo da conta:** cada opção de conta traz `type` (`bank`, `cash`, `credit_card`, `other`). O cartão de crédito aparece só onde o dinheiro sai (despesa, destino de transferência) e some onde o dinheiro entra (receita, origem de transferência); a conta padrão nunca é um cartão (`accounts.ts`, `accountsForRole`). O rótulo da opção mostra o tipo.
+- **Vocabulário:** `labels.ts` guarda os rótulos padrão e `vocabulary.ts` o vocabulário pt-BR (`financeRecordDialogLabelsPtBr`) e os ícones por campo.
+- **Mapa para o tipo de dados:** os valores de `onSave` espelham os nomes de `data/finance`: `FinanceRecordDialogEntryValues` leva `kind`, `amountCents`, `dueOn`, `categoryId`, `accountId`, `counterpartAccountId`, `ownerId`, `installments` como `FinanceEntry`; `FinanceRecordDialogPaymentValues` como `FinancePayment`; `FinanceRecordDialogStatementAdjustmentValues` como `FinanceStatementLine`. O bloco não importa `data/finance`.
+- **Alvará:** a divisão chega como a prop `division`; ela pode devolver `forInput` (a entrada que respondeu) e o bloco trava o salvar enquanto a divisão mostrada não for da entrada atual.
+- **O consumidor acrescenta:** catálogos (contas, categorias, centros de custo, responsáveis, pagadores, clientes, casos, contratos), `today`, o cálculo da divisão do alvará, o envio dos comprovantes, a persistência em `onSave` e o `canReimburse`. O bloco não busca, não grava e não numera nada.
+- **Sem import entre blocos:** `record-group-finance-4` e `record-group-finance-5` não importam o diálogo; o consumidor abre o `FinanceRecordDialog` a partir da ação Adicionar do grupo.
+
+### 8.1 Por que o diálogo precisa mudar de forma (histórico do `LegalRecordDialog`; superado por 8.0)
+
+O texto abaixo foi escrito para estender o `LegalRecordDialog`. Ficou como registro da forma do motor genérico, que o `FinanceRecordDialog` reaproveita (união por `context`, rascunho genérico convertido só na borda, definição de contexto com controles `money`, `date`, `integer`, `files`). A parte do `LegalRecordDialogContextProps` e do alias `LegalRecordDialogProps` não vale mais: o `LegalRecordDialog` não mudou.
 
 `LegalRecordDialog` ignora `context` ao escolher a definição: `legal-record-dialog.tsx:144` usa `legalMatterRecordDialog[formId]` sempre. O tipo é `LegalRecordDialogContext = 'matters'` (`types.ts:5`); os valores são fechados (`LegalRecordDialogValues`, `types.ts:87-90`, com `parties`); `emptyLegalRecordDialogValues` e o `onSave` de `legal-record-form.tsx:93-106` são do Caso e do Processo. Para acrescentar contextos sem quebrar o consumidor atual:
 
-1. `LegalRecordDialogProps` vira união discriminada por `context` (proposed): `LegalRecordDialogMattersProps` (o tipo de hoje, `context: 'matters'`), `LegalRecordDialogEntriesProps`, `LegalRecordDialogCaseExpensesProps`, `LegalRecordDialogAlvarasProps`. Quem já passa `context="matters"` (`legal-record-dialog-layouts.tsx`) compila igual.
-2. O motor (`LegalRecordForm`, `LegalRecordSections`, `LegalRecordControl`) deixa de ser tipado pelo Caso: ids de campo e valores viram genéricos (`TFieldId extends string`), com o valor de campo ampliado para `string | number | boolean | null` e arquivos (proposed).
-3. `contexts/definition.ts` ganha controles `money`, `date`, `integer`, `files` e os campos `headline?: boolean` (padrão `true`; `false` em `transfer` e `alvara`), `anchor?: readonly FieldId[]` (pelo menos um preenchido) por formulário.
+1. A união discriminada por `context` chama-se `LegalRecordDialogContextProps`: `LegalRecordDialogMattersProps` (o tipo de hoje, `context: 'matters'`), `LegalRecordDialogEntriesProps`, `LegalRecordDialogCaseExpensesProps`, `LegalRecordDialogAlvarasProps`. `LegalRecordDialogProps` continua sendo o tipo do Caso (alias de `LegalRecordDialogMattersProps`): o `Pick<LegalRecordDialogProps, 'onImport' | 'onOpenHeld' | 'onSave' | 'onSearch'>` de `legal-record-dialog-layouts.tsx` não compila sobre uma união, e as stories não podem mudar. `LegalRecordDialog` aceita a união e escolhe o contexto num `switch` (`legal-record-dialog.tsx`); o corpo do Caso foi para `legal-record-matters.tsx`.
+2. O motor (`LegalRecordForm`, `LegalRecordSections`, `LegalRecordControl`) deixa de ser tipado pelo Caso: o rascunho é `LegalRecordDraft = Record<string, LegalRecordDraftValue>` (`string | number | boolean | null | File[] | partes`) e os ids de campo são `string`, em vez de genéricos; cada contexto converte o rascunho no seu tipo de valores só na borda (`onSave`). O `LegalRecordForm` recebe `initial`, `onSubmit`, `locks` (toggle travado com dica), `submitLocked`, `error` e `children` (função do rascunho, usada pelo alvará); as regras de envio ficam em `rules.ts`.
+3. `contexts/definition.ts` ganha controles `money`, `date`, `integer`, `files`; por formulário `headline?: boolean` (padrão `true`; `false` em `transfer` e `alvara`), `description?: boolean` (padrão `true`; `false` nos três contextos novos, sem textarea de descrição), `anchor?: readonly string[]` (pelo menos um preenchido) e `differ?: readonly [string, string]` (os dois valores diferem); por linha `min`, `maxToday`, `visible(draft)` e `alternateLabel`. `contexts/registry.ts` é o mapa `context → formulários` (sem barrel `contexts/index.ts`); ids de campo e chaves de catálogo das definições são uniões por contexto (`LegalRecordDialogEntryFieldId` etc.), e `values.ts` converte o rascunho em cada tipo de valores campo a campo. Os rótulos novos ficam em `labels.finance` (`fields`, `feeTypes`, `files`, `division`, `reimbursableHint`) e `forms[id].headline` troca o rótulo do título.
 
 ### 8.2 `entries`
 
-`LegalRecordDialogEntryKind = 'expense' | 'income' | 'transfer'`; `kind` escolhe a forma, como `kind` escolhe Processo ou Caso. O lemind troca o Tipo dentro do diálogo (`entry-create-dialog.tsx`, linha Tipo); aqui o `kind` vem do chamador (proposed, G6). Seção única, sem accordion (`legal-record-sections.tsx:122-123`).
+`FinanceRecordDialogEntryKind = 'expense' | 'income' | 'transfer'`; `kind` escolhe a forma, como `kind` escolhe Processo ou Caso. O lemind troca o Tipo dentro do diálogo (`entry-create-dialog.tsx`, linha Tipo); aqui o `kind` vem do chamador (proposed, G6). Seção única, sem accordion (`finance-record-sections.tsx:122-123`).
 
 | Campo (id) | Controle | `income` | `expense` | `transfer` | Origem lemind |
 | --- | --- | --- | --- | --- | --- |
 | `title` (Descrição) | headline | obrigatório | obrigatório | sem headline | `description` |
 | `amountCents` (Valor) | `money` | obrigatório (>0) | obrigatório | obrigatório | `amountCents` |
-| `dueOn` (Vencimento) / `occurredOn` (Data, transfer, ≤ hoje) | `date` | obrigatório | obrigatório | obrigatório | `dueOn`, `occurredOn` |
+| `dueOn` (Vencimento; com `installments` > 1 o rótulo vira "Primeiro vencimento", mesmo valor) / `occurredOn` (Data, transfer, ≤ hoje) | `date` | obrigatório | obrigatório | obrigatório | `dueOn`, `occurredOn` |
 | `payer` (Pagador) | `select` (`payers`) | obrigatório | — | — | `payer` |
 | `contract` (Contrato) | `select` (`contracts`) | uma âncora entre `contract` e `target` | — | — | `contract` |
 | `feeType` (Tipo de honorário) | `select` | visível com `contract`; `contractual` e `sucumbencia` (`success` não se cria à mão, `finance-vocabulary.ts` `CREATABLE_FEE_TYPE_OPTIONS`) | — | — | `feeType` |
@@ -344,19 +375,19 @@ Sem mudança: `docs/architecture/layer-decision-map.md:150` (já lista `finance`
 | `category` (Categoria) | `select` (`categories`, filtradas pela direção) | obrigatório | obrigatório | — | `categoryId` |
 | `costCenter` (Centro de custo) | `select` | opcional | opcional | — | `costCenterId` |
 | `account` (Conta) | `select` (`accounts`) | opcional | opcional | — | `accountId` |
-| `owner` (Responsável) | `person` | padrão `currentUserId` | idem | — | `responsibleUserId` |
+| `owner` (Responsável) | `person` | padrão `currentUserId` (sem ele, vazio) | idem | — | `responsibleUserId` |
 | `installments` (Parcelas) | `integer` ≥ 1 | padrão 1 | padrão 1 | — | `installments` |
 | `fromAccount` (De) / `toAccount` (Para) | `select` (`accounts`) | — | — | obrigatórios, diferentes | `fromAccountId`, `toAccountId` |
 
-Regras de envio de `canSubmitEntry` (`entry-draft.ts`, `canSubmitEntry`) viram `required`, `anchor` e `numberAtLeast` na definição. O modo de parcelas por contrato (`feeRows`) não é portado (G7).
+Padrões mantidos do lemind: a única categoria da direção e a conta padrão (`isDefault`) vêm pré-selecionadas. Valores: `money` lê só pt-BR (vírgula decimal com até 2 dígitos, ponto só como milhar em grupos de três; qualquer outra coisa, sinal negativo ou acima de `MAX_SAFE_INTEGER` é inválida e trava o envio), `integer` só dígitos até 120 (`MAX_INSTALLMENTS` do lemind). Datas acima de `today`, valor não positivo, parcelas fora do limite e a mesma conta em `De` e `Para` mostram mensagem curta ligada ao campo (`labels.finance.issues`). Regras de envio de `canSubmitEntry` (`entry-draft.ts`, `canSubmitEntry`) viram `required`, `anchor` e `numberAtLeast` na definição. O modo de parcelas por contrato (`feeRows`) não é portado (G7).
 
-Props acrescentados (`LegalRecordDialogEntriesProps`): `kind`, `accounts`, `categories` (`{ id, label, direction? }`), `costCenters`, `payers`, `targets`, `contracts`, `owners`, `currentUserId`, `currency`, `today` (limite das datas; o bloco não lê relógio, proposed), `values` (edição), `onSave(values: LegalRecordDialogEntryValues, meta: { mode, kind })`. Rótulos: `forms.income|expense|transfer`: `createTitle` "Novo lançamento", `titleAncestor` "Lançamentos", `submit` "Criar receita" / "Criar despesa" / "Transferir", `saving` "Criando…" / "Transferindo…".
+Props acrescentados (`FinanceRecordDialogEntriesProps`): `kind`, `accounts`, `categories` (`{ id, label, direction? }`), `costCenters`, `payers`, `targets`, `contracts`, `owners`, `currentUserId`, `currency`, `today` (obrigatório, `YYYY-MM-DD`: limite das datas e valor inicial; o bloco não lê relógio), `values` (edição), `onSave(values: FinanceRecordDialogEntryValues, meta: { mode, kind })` (um só tipo de valores; campos que a forma não usa chegam `null`; o pagador não é preenchido pelo contrato escolhido, como faz o lemind). Rótulos: `forms.income|expense|transfer`: `createTitle` "Novo lançamento", `titleAncestor` "Lançamentos", `submit` "Criar receita" / "Criar despesa" / "Transferir", `saving` "Criando…" / "Transferindo…".
 
 ### 8.3 `caseExpenses`
 
 Forma única `caseExpense`: `title` (headline obrigatório), `account` (obrigatório), `category` (despesa), `costCenter`, `reimbursable` (`toggle`, "Reembolsável pelo cliente"), `amountCents` (obrigatório > 0), `paidOn` (`date`, ≤ hoje), `receipts` (`files`, múltiplos). Origem: `case-expense-dialog.tsx` (campos e `submitDisabled`).
 
-Props: `target: { id: string; label: string }` (vira `titleAncestor`), `accounts`, `categories`, `costCenters`, `canReimburse?: boolean` (regra do consumidor: sem contrato vinculado o `toggle` fica desabilitado com a dica de `FINANCE_FIELD_REFUSAL_MESSAGE['Link a contract…']`; proposed), `today`, `onSave(values: LegalRecordDialogCaseExpenseValues)`. `receipts` chega como `readonly File[]` em `onSave`; o bloco não envia arquivo: o consumidor sobe e, se falhar, lança erro que o diálogo mostra (`errorMessage`, como `legal-record-form.tsx:101-103`). Título "Nova despesa", `submit` "Adicionar despesa", `saving` "Adicionando…".
+Props: `target: { id: string; label: string }` (vira `titleAncestor`), `accounts`, `categories`, `costCenters`, `canReimburse?: boolean` (regra do consumidor: sem contrato vinculado o `toggle` fica desabilitado com a dica de `FINANCE_FIELD_REFUSAL_MESSAGE['Link a contract…']`; proposed), `today`, `onSave(values: FinanceRecordDialogCaseExpenseValues)`. `receipts` chega como `readonly File[]` em `onSave`; o bloco não envia arquivo: o consumidor sobe e, se falhar, lança erro que o diálogo mostra (`errorMessage`, como `finance-record-form.tsx:101-103`). Título "Nova despesa", `submit` "Adicionar despesa", `saving` "Adicionando…".
 
 ### 8.4 `alvaras`
 
@@ -365,7 +396,7 @@ Forma única `alvara`, sem headline: `amountCents` (Valor recebido, obrigatório
 A divisão chega pronta e nunca é calculada no bloco:
 
 ```ts
-interface LegalRecordDialogAlvaraDivision {
+interface FinanceRecordDialogAlvaraDivision {
   successFee: { amountCents: number; percent: number | null }
   reimbursements: readonly { amountCents: number; entryId: string; label: string }[]
   sucumbencia: { amountCents: number; payer: string | null } | null
@@ -373,13 +404,13 @@ interface LegalRecordDialogAlvaraDivision {
 }
 ```
 
-Props: `lawsuit: { id: string; title: string }` (vira `titleAncestor`), `accounts`, `sucumbenciaPayers`, `division?`, `divisionLoading?`, `divisionError?: string`, `previewDelayMs` (padrão 250, como `ALVARA_PREVIEW_DEBOUNCE_MS`), `onPreview(input: { amountCents; receivedOn; accountId; sucumbenciaCents; sucumbenciaPayer })` (chamado quando valor > 0 e data preenchida, com debounce), `onSave(values, division)`. Quem calcula é o consumidor (`previewAlvaraFn`); a divisão sai por `onPreview` e volta por `division`. O membro revisa e edita as linhas (êxito, sucumbência, repasse e vencimento, e remove reembolsos), como em `alvara-dialog.tsx`; o `onSave` leva a divisão revisada (proposed, G5). `submit` ("Confirmar divisão") fica desabilitado sem `division`, com `divisionLoading` ou sem `remainder.dueOn`. Título "Registrar alvará".
+Props: `lawsuit: { id: string; title: string }` (vira `titleAncestor`), `accounts`, `sucumbenciaPayers`, `division?`, `divisionLoading?`, `divisionError?: string`, `previewDelayMs` (padrão 250, como `ALVARA_PREVIEW_DEBOUNCE_MS`), `onPreview(input: { accountId: string | null; amountCents: number; receivedOn: string; sucumbenciaCents: number | null; sucumbenciaPayer: string | null })` (chamado quando valor > 0 e data preenchida, com debounce), `onSave(values, division)`. Quem calcula é o consumidor (`previewAlvaraFn`); a divisão sai por `onPreview` e volta por `division`. O membro revisa e edita as linhas (êxito, sucumbência, repasse e vencimento, e remove reembolsos), como em `alvara-dialog.tsx`; o `onSave` leva a divisão revisada (proposed, G5). `submit` ("Confirmar divisão") fica desabilitado sem `division`, com `divisionLoading` ou sem `remainder.dueOn`. Título "Registrar alvará". Valor em branco numa linha editada vira `0`; editar o valor do êxito apaga o `percent` exibido; o `onSave` e a trava do envio exigem que a divisão mostrada tenha sido pedida para a entrada atual (comparação por chave, sem cálculo), e `edited`/chave pedida voltam a zero ao reabrir; o erro do servidor chega como `divisionError` e aparece na linha de erro do diálogo (o `onSave` que lança também).
 
 Rótulos novos em pt-BR (de `case-expense-dialog.tsx`, `alvara-dialog.tsx`, `messages.ts`): "Honorário de êxito", "Reembolso de despesa", "Sucumbência", "Repasse ao cliente", "Vencimento do repasse", "Divisão do alvará", "Remover".
 
 ### 8.5 `application/record-group/finance/`
 
-Convenção atual: cada bloco é um `record-group-finance-{n}.tsx` + `index.ts`; props estendem `RecordGroupBlockProps`; raiz `<RecordGroup {...recordGroupShell(...)}>`; padrões em inglês, as stories passam pt-BR (`packages/ui/src/blocks/AGENTS.md:53`; `record-group-finance-2.tsx:73-87,92-96`). Linha: 24px à esquerda (`IconFrame size="xs"`), data depois do título, à direita no máximo o que cabe no teto de 420px (`finance 2 puts the due date after the title for that reason`, AGENTS.md:53).
+Convenção atual: cada bloco é um `record-group-finance-{n}.tsx` + `index.ts`; props estendem `RecordGroupBlockProps`; raiz `<RecordGroup {...recordGroupShell(...)}>`; padrões em inglês, as stories passam pt-BR (`packages/ui/src/blocks/AGENTS.md:53`; `record-group-finance-2.tsx:73-87,92-96`). Linha: 24px à esquerda (`IconFrame size="xs"`), data depois do título, à direita no máximo o que cabe no teto de 420px (`finance 2 puts the due date after the title for that reason`, AGENTS.md:53). **[alterado 2026-12-01]** O Adicionar do grupo abre o `FinanceRecordDialog` no consumidor.
 
 **`RecordGroupFinance4` (Despesas do caso)**, registry `record-group-finance-4`:
 
@@ -391,7 +422,7 @@ interface RecordGroupFinance4Expense {
   description: string
   id: string
   receipts: number
-  reimbursable?: boolean
+  reimbursement?: 'reimbursable' | 'reimbursed'
 }
 interface RecordGroupFinance4Total { id: string; label: string; tone?: RecordGroupTone; value: string }
 interface RecordGroupFinance4Props extends RecordGroupBlockProps {
@@ -403,23 +434,23 @@ interface RecordGroupFinance4Props extends RecordGroupBlockProps {
 }
 ```
 
-Anatomia (proposed, a partir de `case-expenses-group.tsx` do lemind e de `record-group-finance-2.tsx`): `leading` `IconFrame xs` com `ReceiptIcon`; `title` = `RecordGroupOpenTitle` + `time` da data + contagem de comprovantes ("2 comprovantes") depois do título; à direita só `amount` e `RecordGroupRowMenu` (sem badge, para caber em 420px). `canRecord`: o consumidor omite `onAdd` e `actions`. Rodapé: `RecordGroupRow align="between"` por total. Rótulos padrão em inglês (`add: 'Add expense'`, `title: 'Case expenses'`, `empty: 'No expenses yet'`, `loading: 'Loading expenses'`, `rowActions`, `receipts(count)`); as stories passam pt-BR.
+Anatomia (proposed, a partir de `case-expenses-group.tsx` do lemind e de `record-group-finance-2.tsx`): `leading` `IconFrame xs` com `ReceiptIcon`; `title` = `RecordGroupOpenTitle` + `time` da data + contagem de comprovantes ("2 comprovantes") depois do título; à direita `amount`, um `RecordStatusBadge` só quando há `reimbursement` ("Reembolsável" em aviso, "Reembolsado" em sucesso) e `RecordGroupRowMenu`, o máximo que cabe em 420px. `canRecord`: o consumidor omite `onAdd` e `actions`. Rodapé: `RecordGroupRow align="between"` por total. Rótulos padrão em inglês (`add: 'Add expense'`, `title: 'Case expenses'`, `empty: 'No expenses yet'`, `loading: 'Loading expenses'`, `rowActions`, `receipts(count)`); as stories passam pt-BR.
 
 **`RecordGroupFinance5` (Alvarás)**, registry `record-group-finance-5`: um item por alvará.
 
 ```ts
-interface RecordGroupFinance5Line { amount: string; dateLabel: string; id: string; kind: 'client_payment' | 'reimbursement' | 'success_fee' | 'sucumbencia'; receipts: readonly string[] }
+interface RecordGroupFinance5Line { amount: string; dateLabel: string; id: string; kind: 'client_payment' | 'reimbursement' | 'success_fee' | 'sucumbencia' }
 interface RecordGroupFinance5Alvara {
   actions?: readonly RecordGroupRowAction[]   // reverse (destrutiva, só sem estorno)
-  amount: string; held: string; id: string
+  amount: string; id: string
   lines: readonly RecordGroupFinance5Line[]
   number: string | null
-  receivedAt: string; receivedLabel: string
-  reversal?: { label: string; reason: string }
+  receivedAt: string; receivedLabel: string; receivedTitle?: string
+  reversal?: { reason: string }
 }
 ```
 
-Anatomia (proposed): `leading` `IconFrame xs`; título "Alvará 123" (ou "Alvará nº <id>") + data de recebimento; à direita o valor recebido e `RecordStatusBadge` (neutro "Reversed" quando houver `reversal`) e `RecordGroupRowMenu`; as linhas (êxito, reembolsos, sucumbência, repasse, "Em custódia") ficam fora da linha de 420px, como `RecordGroupRow align="between"` filhas do item. O sub-bloco exato de `records/group` não foi lido: o construtor confere `packages/ui/src/patterns/records/group/AGENTS.md` antes (G8). Rótulos em inglês: `title: 'Accounting'`, `empty: 'No alvarás registered'`.
+Anatomia (proposed): `leading` `IconFrame xs`; título "Alvará 123" (ou "Alvará nº <id>") + data de recebimento; à direita o valor recebido e `RecordStatusBadge` (neutro "Reversed" quando houver `reversal`) e `RecordGroupRowMenu`; as linhas (êxito, reembolsos, sucumbência, repasse, "Em custódia") ficam fora da linha de 420px, como `RecordGroupRow align="between"` filhas do item. O sub-bloco exato de `records/group` não foi lido: o construtor confere `packages/ui/src/patterns/records/group/AGENTS.md` antes (G8). Rótulos em inglês: `title: 'Alvarás'`, `empty: 'No alvarás registered'`, `add: 'Register alvará'` (o termo jurídico fica em português com acento, como o Legal mantém os seus; os blocos 1 a 3 não têm termo sem equivalente em inglês).
 
 Blocos 1 a 3 mantêm o código (`record-group-finance-{1,2,3}.tsx`). Suas stories já estão em pt-BR e em vocabulário de escritório (`record-group-finance-2.stories.tsx` e `fixtures/finance-entries.tsx:15-27,60-100`; `fixtures/billing.ts:22-34`; `fixtures/finance-totals.ts:7-27`); ver G9.
 
@@ -431,12 +462,25 @@ Arquivos (espelho de `apps/storybook/src/blocks/data/legal/`): `api-reference.md
 
 - **API Reference:** import, anatomia, tabela de props por contexto (como `legal/api-reference.mdx`), tabela de registros, exports, tabela de colunas visíveis e ocultas por contexto.
 - **Playground:** controles `context`, `state` (`ready|empty|pending|error`), `bulkActions`, `editable`, `openable`, `paginated`, `savedViews`, `viewCounts`, `headerActions`, `exportable`, `groupBy`, `catalogsLoading` (de `legal-controls.ts:8-21`, sem `mode`).
-- **Layouts** (decisões do dono em 2026-11-30, substituem as 22 stories com `play`): três grupos, um por tipo de produto, cada um com seus próprios dados (`fixtures/erp.ts`, `fixtures/fintech.ts`, `fixtures/lawtech.ts`, mesma forma em `fixtures/dataset.ts`), casos reais completos e interativos, sem `play`: `Blocks/Data/Finance/Layouts/ERP` (Lançamentos, Pagamentos com `entries` aberto em A pagar, Extrato bancário), `Layouts/FinTech` (Histórico de pagamentos, Extrato bancário) e `Layouts/LawTech` (Lançamentos, Cobrança, Valores de clientes). ERP e FinTech não passam `cases` nem o filtro Tipo de honorário, e a coluna Caso sai das colunas visíveis. Os casos não mostram o número CNJ e a coluna "Caso ou processo" virou "Caso". Os estados de carga ficam no controle Estado do Playground.
+- **Layouts:** `Entries`, `Receivables`, `Statement`, `ClientMoney`, `Payments`, mais `EntriesPending` e `EntriesError` (G10), cada uma `render` com `<div className="h-svh p-6">` (como `legal/layouts.stories.tsx:16-22`).
+
+`play` por story (proposed; `data-slot` do valor: `finance-amount`):
+
+| Story | Plays |
+| --- | --- |
+| `Entries` | (1) valores de entrada começam com `+`, os de saída com `-`/`−`, em `data-direction`; (2) selecionar uma linha abre o `ActionBar` "Ações dos lançamentos selecionados" e "Quitar" chama `onBulkSettle(ids, contaId)`; linha sem `canSettle` mantém Quitar desabilitado; (3) trocar a visão para "A receber" chama `onViewChange('receivable')`; (4) Vencimento editável só com `canEditDue` e confirmar chama `onDueChange(id, 'AAAA-MM-DD')`; (5) Valor editável confirma `onAmountChange(id, centavos)` e rejeita 0; (6) Exportar vem antes de "Novo lançamento" no DOM e chama `onExport`; (7) Salvar preferência reporta `{ context: 'entries', groupBy, sort, visibleColumns }` sem `mode`; (8) o campo de busca não existe |
+| `Receivables` | menu da linha mostra Emitir cobrança só com `chargeAction='issue'` e Reemitir só com `'reissue'`; Cobrar desabilitado sem `canContact`; Marcar cobrado na barra chama `onMarkCollected(ids)`; `truncated` mostra o aviso |
+| `Statement` | o resumo mostra Saldo inicial, Entradas, Saídas e Saldo final; "Exportar mês" chama `onExport`; com `exportError` aparece o alerta e "Tentar de novo"; linha com `entryId: null` não abre |
+| `ClientMoney` | uma linha por cliente com Saldo; clicar chama `onOpen(clientId)` |
+| `Payments` | os cabeçalhos não incluem Canal nem Risco; método Pix, Boleto e Cartão (com "•••• 1234"); Estornar e Sinalizar chamam `onBulkRefund`/`onBulkFlag`; item Exportar chama `onExportSelected` |
+| `EntriesPending` | `role="status"` "Carregando lançamentos" visível; Exibição ausente |
+| `EntriesError` | "Não foi possível listar os lançamentos" e Tentar novamente chama `onRetry` |
 
 ### 9.2 PR 2
 
-- `apps/storybook/src/blocks/application/record-dialog/legal/`: `layouts.stories.tsx` ganha `Entry` (receita), `EntryExpense`, `EntryTransfer`, `CaseExpense`, `Alvara` (com `division` de fixture e `onPreview: fn()`); `legal-record-dialog-controls.ts` ganha `context` e `entryKind`; `fixtures/legal-record-dialog.ts` ganha `accounts`, `categories`, `costCenters`, `payers`, `targets`, `division`. `api-reference.mdx` documenta os três contextos.
-- `apps/storybook/src/blocks/application/record-group/finance/record-group-finance-{4,5}/*.stories.tsx` (um por bloco, como os três atuais) e um arquivo `layouts.stories.tsx` do grupo (`Blocks/Application/Record Group/Finance/Layouts`) com `CaseExpensesWithDialog`, `AlvarasWithDialog` e `EntriesWithDialog`: o grupo e o `LegalRecordDialog` compostos na story.
+- **[alterado 2026-12-01]** As stories dos diálogos financeiros ficam em `apps/storybook/src/blocks/application/record-dialog/finance/` (`Blocks/Application/Record Dialog/Finance`), não em `legal/`, que volta ao HEAD. Os nomes abaixo continuam, trocando `LegalRecordDialog` por `FinanceRecordDialog`.
+- (histórico) `apps/storybook/src/blocks/application/record-dialog/legal/`: `layouts.stories.tsx` ganha `Entry` (receita), `EntryExpense`, `EntryTransfer`, `CaseExpense`, `Alvara` (com `division` de fixture e `onPreview: fn()`); `legal-record-dialog-controls.ts` ganha `context` e `entryKind`; `fixtures/legal-record-dialog.ts` ganha `accounts`, `categories`, `costCenters`, `payers`, `targets`, `division`. `api-reference.mdx` documenta os três contextos.
+- `apps/storybook/src/blocks/application/record-group/finance/record-group-finance-{4,5}/*.stories.tsx` (um por bloco, como os três atuais) e um arquivo `layouts.stories.tsx` do grupo (`Blocks/Application/Record Group/Finance/Layouts`) com `CaseExpensesWithDialog`, `AlvarasWithDialog` e `EntriesWithDialog`: o grupo e o `FinanceRecordDialog` compostos na story.
 - Plays: Adicionar abre o diálogo "Nova despesa" / "Registrar alvará" / "Novo lançamento"; o submit de despesa fica desabilitado sem descrição, conta e valor; marcar Reembolsável com `canReimburse=false` fica desabilitado; no alvará `onPreview` é chamado depois do valor e da data, "Confirmar divisão" só habilita com `division`, e `onSave` recebe a divisão; transferência não aceita origem igual ao destino; receita sem pagador não habilita o submit; a linha de despesa mostra data e comprovantes depois do título e só valor + menu à direita (`getBoundingClientRect` do trailing ≤ 210px, metade de 420px) (proposed); Estornar alvará chama `onAlvaraAction(id, 'reverse')`.
 
 ## 10. Lacunas
@@ -450,41 +494,8 @@ Arquivos (espelho de `apps/storybook/src/blocks/data/legal/`): `api-reference.md
 - **[GAP G7: parcelas por contrato (`feeRows`)]** Não portado (decisão 3 do `finance-phase-2.md` do lemind, fora do pedido). Decide: dono.
 - **[GAP G8: sub-bloco do alvará]** Anatomia das linhas do `RecordGroupFinance5` depende de uma peça de `records/group` não lida. Decide: construtor, depois de ler o AGENTS.md do pattern.
 - **[GAP G9: stories 1 a 3 do record-group]** Já estão em pt-BR e em vocabulário de escritório. A mudança pedida ("mover para vocabulário jurídico") não tem alvo claro. Recomendo limitar o PR 2 a reaproveitar os fixtures novos onde fizer sentido e não alterar as stories 1 a 3. Decide: dono.
-- **[GAP G10: stories de estado]** (substituída em 2026-11-30: os estados ficam no Playground) O dono pediu "uma story por contexto" nas Layouts e `play` para comportamento; estados `pending` e `error` precisam de story própria. Recomendo `EntriesPending` e `EntriesError` nas Layouts. Decide: dono. Resolvida: aceita a recomendação.
+- **[GAP G10: stories de estado]** O dono pediu "uma story por contexto" nas Layouts e `play` para comportamento; estados `pending` e `error` precisam de story própria. Recomendo `EntriesPending` e `EntriesError` nas Layouts. Decide: dono. Resolvida: aceita a recomendação.
 - **[GAP G11: coluna `title` primeiro no extrato]** O espelho do Legal põe `title` primeiro; o extrato lia melhor com Data primeiro. Recomendo aceitar `title` primeiro. Decide: dono. Resolvida: aceita a recomendação.
-
-
-## Vocabulário único (2026-12-01)
-
-Rótulos de propriedade, ícones de coluna, rótulos de estado ("Pago", "Em aberto", "Vencido"), direção e formas de pagamento vêm de `@tc96/ui/lib/vocabulary`. Mudanças visíveis: "Situação" vira "Status"; "Quitado" e "Liquidado" viram "Pago" ("Paga" na cobrança); "Pagador" vira "Cliente"; "Caso" vira "Caso ou processo"; "Método" vira "Forma de pagamento"; "Outra conta" vira "Conta de contrapartida"; "Sem caso" vira "Sem caso ou processo". Os nomes das chaves (`situation`, `situations`) não mudam.
-
-## Conta com tipo, saldos com escopo e status na linha (2026-12-01)
-
-Três mudanças de comportamento sobre as seções 4 a 6, pedidas pelo dono; os nomes de código seguem em inglês.
-
-### Conta com tipo (cartão é uma conta)
-
-- `accounts` deixa de ser `{ id, label }[]` e passa a `FinanceAccount[]`: `{ id, label, type }`, com `type` em `bank`, `cash`, `credit_card` ou `other` (`FinanceAccountType`, lista `financeAccountTypes`). O tipo, o rótulo (Banco, Caixa, Cartão de crédito, Outra; `en`: Bank, Cash, Credit card, Other) e o ícone (`BankIcon`, `MoneyIcon`, `CreditCardIcon`, `VaultIcon`) moram no vocabulário (`accountTypes`, `accountTypeIcons`, `accountTypeLabels`), não no bloco.
-- O ícone do tipo aparece ao lado do rótulo da conta na coluna Conta de `entries` e no seu select, no texto "A → B" da transferência, no filtro Conta, na coluna Conta de contrapartida de `statement` (`FinanceStatementLine.counterpartAccountType?`) e no menu Pagar na conta. O ícone se nomeia (`role="img"` com o rótulo do tipo); o gatilho do select leva o tipo no nome ("Conta (Cartão de crédito): Cartão corporativo", `labels.accountWithType`).
-- Regra do bloco, sem calcular dinheiro: no select de Conta de um lançamento de entrada (`financeKindDirection[kind] === 'in'`) as contas `credit_card` não são oferecidas (a conta já escolhida continua na lista); saída e transferência oferecem todos os tipos. Pagar a fatura é uma transferência de uma conta bancária para o cartão: o bloco não faz nada especial. A forma de pagamento `card` de `payments` não muda.
-
-### Saldos do extrato com escopo e data
-
-- `FinanceStatementSummary` ganha `scope: 'all' | 'account'` (novo, obrigatório); `account` passa a opcional (o rótulo, lido só com `scope: 'account'`); `status` só aparece com `scope: 'account'`. `from`, `to` e os valores seguem como estavam; `to` passa a ser lido.
-- Legendas (`labels.summary`, a chave `on` foi removida): Saldo inicial "Saldo agregado · em {from}" ou "{Conta} · em {from}"; Saldo final "Saldo agregado das contas bancárias · em {to}" ou "{Conta} · em {to}". O dia de `to` é o dia de referência do saldo final: o consumidor passa o dia de hoje quando o extrato vai até hoje; o bloco não lê o relógio.
-- Cartão de crédito é passivo e fica fora do agregado "contas bancárias": a soma é do consumidor e está documentada na API Reference; as fixtures excluem o cartão.
-- A conciliação (`accountStatusDescriptions`) saiu da legenda do Saldo final e virou uma segunda linha do cartão, só com `scope: 'account'`: ícone de `financeAccountStatusAppearance`, o rótulo `labels.accountStatuses` (Conciliada, Pendente, Divergente, do vocabulário) e a frase `accountStatusDescriptions` lida por leitor de tela. Os quatro cartões têm a mesma altura porque a `Grid` os estica (`h-full`).
-
-### Status na linha
-
-- `onStageChange(recordId, stage)` em `FinanceBaseProps`, o nome e a forma de `LegalBaseProps.onStageChange`: Status de `entries`, Status de `payments` e Cobrança de `receivables` viram o gatilho `variant="plain"` que abre as opções. Só renderiza com o callback e o booleano do registro (`canEditStatus`; em `entries` cai para `canEdit`); sem eles lê como antes. As ações em massa e o menu da linha ficam.
-- Estados derivados não são oferecidos, só mostrados quando o registro já está neles: `overdue` (derivado do vencimento), `failed`, `amount_mismatch` e `paid_after_cancel` (definidos pelo provedor). Parcela sem cobrança continua "Sem cobrança" e não oferece nada.
-- Os demais atributos de ciclo de vida no bloco usam o mesmo gatilho `plain`: Tipo (`kind`) e Tipo de honorário passaram de badge ou texto para o gatilho `plain` somente leitura; Categoria, Conta e Responsável já eram `plain`.
-
-### Revisão (2026-12-01)
-
-- A regra de cartão em entrada é uma função só (`financeAccountsFor`), usada pela célula de Conta e pelo menu Pagar na conta: o cartão só é oferecido quando nenhum lançamento a pagar selecionado é de entrada.
-- Um `type` ausente ou desconhecido em tempo de execução vale `other` (Outra) onde a conta é mostrada ou nomeada (`financeAccountTypeOf`).
-- `FinanceStatementSummary` é uma união em `scope`: `all` sem `account` e sem `status`, `account` com o rótulo obrigatório. Em tempo de execução, `scope: 'account'` sem rótulo mostra só "em {data}" (`labels.summary.on`), nunca "agregado".
-- Um lançamento `overdue` não recebe `open` como escolha (só Pago, Renegociado e Cancelado; o estado atual continua na lista para o gatilho nomeá-lo). O portão (callback mais `canEditStatus`, com `canEdit` só em `entries`) mora em `FinanceStageField`.
-- `onStageChange` e o campo sem estado local foram confirmados pelo dono.
+- **[GAP L12: nome da terceira categoria]** O dono chamou a categoria de SaaS no `FinanceRecordDialog`; o `data/finance` do outro branch ainda diz ERP. Pendente lá. Decide: dono, ao juntar os branches.
+- **[GAP L13: companheiro do `finance`]** `itemCompanions.finance` no outro branch deve passar de `['record-dialog-legal']` para `['record-dialog-finance']`. Este branch não edita `itemCompanions.finance`. Decide: quem juntar os branches.
+- **[GAP L14: Usages com o registro salvo]** A story `Usages` que mostra o registro salvo dentro da coleção `data/finance` espera a junção dos branches (um bloco não importa outro). Decide: quem juntar os branches.
