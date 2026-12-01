@@ -8,6 +8,10 @@ import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon } from "@phosphor-icons/rea
 import type * as React from "react";
 import { cn } from "@tc96/utils";
 
+/**
+ * The root of a select: holds the value and the open state, and renders no element of its own.
+ * Compose it with `SelectLabel`, `SelectTrigger` and `SelectPopup`; the `Field` parts name and describe the trigger.
+ */
 export const Select: typeof SelectPrimitive.Root = SelectPrimitive.Root;
 
 export const selectTriggerVariants = cva(
@@ -26,12 +30,18 @@ export const selectTriggerVariants = cva(
   },
 );
 
+/** Classes of the trailing caret icon, for a custom trigger that must match `SelectTrigger`. */
 export const selectTriggerIconClassName = "-me-1 size-4.5 opacity-80 sm:size-4";
 
 export interface SelectButtonProps extends useRender.ComponentProps<"button"> {
+  /** Height and horizontal padding, the same steps as `SelectTrigger`. */
   size?: VariantProps<typeof selectTriggerVariants>["size"];
 }
 
+/**
+ * A button that looks like `SelectTrigger`, for a popup that is not a select, such as a `Combobox` with a search field inside.
+ * Pass it to `render` of the opener, for example `<ComboboxTrigger render={<SelectButton />} />`; its children fill the label area and a caret follows.
+ */
 export function SelectButton({
   className,
   size,
@@ -63,13 +73,20 @@ export function SelectButton({
   });
 }
 
+/**
+ * The button that opens the popup, with the caret icon at the end.
+ * Put `SelectValue` inside it; an icon before the value is decorative and sized by the trigger.
+ * Without a `SelectLabel` or `Field`, give it an `aria-label`.
+ */
 export function SelectTrigger({
   className,
   size = "default",
   children,
   ...props
-}: SelectPrimitive.Trigger.Props &
-  VariantProps<typeof selectTriggerVariants>): React.ReactElement {
+}: SelectPrimitive.Trigger.Props & {
+  /** Height and horizontal padding: `sm`, `default` or `lg`. */
+  size?: VariantProps<typeof selectTriggerVariants>["size"];
+}): React.ReactElement {
   return (
     <SelectPrimitive.Trigger
       className={cn(selectTriggerVariants({ size }), className)}
@@ -84,6 +101,7 @@ export function SelectTrigger({
   );
 }
 
+/** The selected label inside the trigger, muted while it shows the `placeholder`. */
 export function SelectValue({
   className,
   ...props
@@ -100,6 +118,10 @@ export function SelectValue({
   );
 }
 
+/**
+ * The floating list: a portal, a positioner, the scroll arrows and the list itself, in that order.
+ * It is at least as wide as the trigger. `className` lands on the list; `side`, `align` and the offsets go to the positioner.
+ */
 export function SelectPopup({
   className,
   children,
@@ -113,13 +135,21 @@ export function SelectPopup({
   portalProps,
   ...props
 }: SelectPrimitive.Popup.Props & {
+  /** Props of the inner list, except `children` and `className`. */
   listProps?: Omit<SelectPrimitive.List.Props, "children" | "className">;
+  /** Props of the portal the popup renders into. */
   portalProps?: SelectPrimitive.Portal.Props;
+  /** Side of the trigger the popup opens on. Defaults to `"bottom"`. */
   side?: SelectPrimitive.Positioner.Props["side"];
+  /** Gap between trigger and popup, in pixels. Defaults to `4`. */
   sideOffset?: SelectPrimitive.Positioner.Props["sideOffset"];
+  /** Alignment against the trigger. Defaults to `"start"`. */
   align?: SelectPrimitive.Positioner.Props["align"];
+  /** Offset along the alignment axis, in pixels. */
   alignOffset?: SelectPrimitive.Positioner.Props["alignOffset"];
+  /** Places the popup over the trigger with the selected item on it; `side` and `align` then stop acting. Defaults to `false`. */
   alignItemWithTrigger?: SelectPrimitive.Positioner.Props["alignItemWithTrigger"];
+  /** Element the popup is positioned against, when it is not the trigger. */
   anchor?: SelectPrimitive.Positioner.Props["anchor"];
 }): React.ReactElement {
   return (
@@ -169,6 +199,7 @@ export function SelectPopup({
   );
 }
 
+/** One option. A check mark shows at the end while it is selected; the text takes the first column. */
 export function SelectItem({
   className,
   children,
@@ -206,6 +237,7 @@ export function SelectItem({
   );
 }
 
+/** A thin rule between options or groups. */
 export function SelectSeparator({
   className,
   ...props
@@ -219,12 +251,14 @@ export function SelectSeparator({
   );
 }
 
+/** Groups options under a `SelectGroupLabel`. */
 export function SelectGroup(
   props: SelectPrimitive.Group.Props,
 ): React.ReactElement {
   return <SelectPrimitive.Group data-slot="select-group" {...props} />;
 }
 
+/** The visible label of the select. Clicking it focuses the trigger. */
 export function SelectLabel({
   className,
   ...props
@@ -241,6 +275,7 @@ export function SelectLabel({
   );
 }
 
+/** The heading of a `SelectGroup`, which names the group for assistive technology. */
 export function SelectGroupLabel(
   props: SelectPrimitive.GroupLabel.Props,
 ): React.ReactElement {

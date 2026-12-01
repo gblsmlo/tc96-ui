@@ -8,6 +8,11 @@ import { cn } from "@tc96/utils";
 const buttonClassNames =
   "relative flex size-(--cell-size) text-base sm:text-sm items-center justify-center rounded-lg text-foreground not-in-data-selected:hover:bg-accent disabled:pointer-events-none disabled:opacity-64 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
+/**
+ * A month grid for picking a day, several days or a range, built on DayPicker, which supplies every prop.
+ * `classNames` entries are merged with the defaults per slot, not replaced; the cell size comes from `--cell-size`.
+ * A `mode` decides the selection: `"single"` by default, or `"multiple"` or `"range"`. Outside days show by default.
+ */
 export function Calendar({
   className,
   classNames,

@@ -37,10 +37,13 @@ type GridVariantProps = VariantProps<typeof gridVariants>;
 export type GridColumns = 1 | 2 | 3 | 4 | 6 | 12;
 
 export interface GridProps extends useRender.ComponentProps<"div"> {
+  /** Number of equal columns, 1 by default. The count is fixed at every breakpoint. */
   columns?: GridColumns;
+  /** Gap between rows and columns on the Tailwind spacing scale, `2` by default. */
   gap?: GridVariantProps["gap"];
 }
 
+/** A CSS grid of equal columns. Renders a `div`; `render` swaps the element. */
 export function Grid({
   className,
   columns,

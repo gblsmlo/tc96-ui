@@ -21,11 +21,9 @@ import { Field, FieldDescription, FieldLabel } from '@tc96/ui/field'
 import { Fragment } from 'react'
 import {
   type ComboboxControls,
-  comboboxControlArgs,
-} from './combobox-controls.ts'
-import {
   type ComboboxOption,
   type ComboboxOptionGroup,
+  comboboxControlArgs,
   comboboxOptionGroups,
   comboboxOptions,
 } from './combobox-variants.ts'

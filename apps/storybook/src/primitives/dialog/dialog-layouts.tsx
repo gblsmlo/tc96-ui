@@ -11,13 +11,38 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@tc96/ui/dialog'
-import { useState } from 'react'
-import { type DialogControls, dialogControlArgs } from './dialog-controls.ts'
+import { type ComponentProps, useState } from 'react'
+
+export interface DialogControls {
+  actionLabel: string
+  body: string
+  bottomStickOnMobile: boolean
+  cancelLabel: string
+  description: string
+  footer: boolean
+  footerVariant: 'default' | 'bare'
+  showCloseButton: boolean
+  title: string
+  trigger: string
+}
+
+export const dialogControlArgs: DialogControls = {
+  actionLabel: 'Save',
+  body: 'Place the form or the content of the task here.',
+  bottomStickOnMobile: true,
+  cancelLabel: 'Cancel',
+  description: 'Describe what the dialog is for and what saving does.',
+  footer: true,
+  footerVariant: 'default',
+  showCloseButton: true,
+  title: 'Edit details',
+  trigger: 'Open dialog',
+}
 
 interface ComposedDialogProps extends DialogControls {
   defaultOpen?: boolean
   onAction?: () => void
-  onOpenChange?: (open: boolean) => void
+  onOpenChange?: ComponentProps<typeof Dialog>['onOpenChange']
 }
 
 export const ComposedDialog = ({
@@ -69,13 +94,15 @@ export const ComposedDialog = ({
 const sections = Array.from({ length: 30 }, (_, index) => index + 1)
 
 interface ScrollingPanelDialogProps {
+  defaultOpen?: boolean
   scrollFade?: boolean
 }
 
 export const ScrollingPanelDialog = ({
+  defaultOpen = true,
   scrollFade = true,
 }: Readonly<ScrollingPanelDialogProps>) => (
-  <Dialog defaultOpen>
+  <Dialog defaultOpen={defaultOpen}>
     <DialogTrigger render={<Button variant="outline" />}>
       {dialogControlArgs.trigger}
     </DialogTrigger>
@@ -104,7 +131,9 @@ export const ScrollingPanelDialog = ({
   </Dialog>
 )
 
-export const DetachedTriggerDialog = () => {
+export const DetachedTriggerDialog = ({
+  defaultOpen = true,
+}: Readonly<{ defaultOpen?: boolean }>) => {
   const [handle] = useState(() => DialogCreateHandle())
 
   return (
@@ -112,7 +141,7 @@ export const DetachedTriggerDialog = () => {
       <DialogTrigger handle={handle} render={<Button variant="outline" />}>
         {dialogControlArgs.trigger}
       </DialogTrigger>
-      <Dialog defaultOpen handle={handle}>
+      <Dialog defaultOpen={defaultOpen} handle={handle}>
         <DialogPopup>
           <DialogHeader>
             <DialogTitle>{dialogControlArgs.title}</DialogTitle>
@@ -135,8 +164,10 @@ export const DetachedTriggerDialog = () => {
   )
 }
 
-export const NestedDialog = () => (
-  <Dialog defaultOpen>
+export const NestedDialog = ({
+  defaultOpen = true,
+}: Readonly<{ defaultOpen?: boolean }>) => (
+  <Dialog defaultOpen={defaultOpen}>
     <DialogTrigger render={<Button variant="outline" />}>
       Open parent dialog
     </DialogTrigger>

@@ -9,15 +9,22 @@ import {
   EmptyTitle,
 } from '@tc96/ui/empty'
 import { Input } from '@tc96/ui/input'
-import type { EmptyControls } from './empty-controls.ts'
+
+interface ComposedEmptyProps {
+  actions?: boolean
+  description?: string
+  media?: boolean
+  mediaVariant?: 'default' | 'icon'
+  title?: string
+}
 
 export const ComposedEmpty = ({
-  actions,
-  description,
-  media,
-  mediaVariant,
-  title,
-}: Readonly<EmptyControls>) => (
+  actions = true,
+  description = 'Items you add show up here.',
+  media = true,
+  mediaVariant = 'default',
+  title = 'No items yet',
+}: Readonly<ComposedEmptyProps>) => (
   <Empty>
     <EmptyHeader>
       {media ? (

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "apps/storybook/src/primitives/date-picker",
+    "rule": "legacy-format",
+    "reason": "Composition-only node (Popover + Calendar + InputGroup); no DatePicker component exists for the single-file format; the owner decided on 2026-12-01 that it becomes a pattern; see .specs/docs-assembly/tasks/0002-agents-md-internal-scope.md."
+  }
+]

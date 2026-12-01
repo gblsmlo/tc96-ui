@@ -46,3 +46,31 @@ export const comboboxOptionGroups: ComboboxOptionGroup[] = [
     value: 'Tropical fruits',
   },
 ]
+
+export interface ComboboxControls {
+  disabled: boolean
+  empty: string
+  invalid: boolean
+  label: string
+  multiple: boolean
+  open: boolean
+  placeholder: string
+  showClear: boolean
+  showTrigger: boolean
+  size: ComboboxSizeName
+  startAddon: boolean
+}
+
+export const comboboxControlArgs: ComboboxControls = {
+  disabled: false,
+  empty: 'No results found.',
+  invalid: false,
+  label: 'Fruit',
+  multiple: false,
+  open: false,
+  placeholder: 'Select a fruit…',
+  showClear: false,
+  showTrigger: true,
+  size: 'default',
+  startAddon: false,
+}

@@ -18,7 +18,6 @@ import {
   ToolbarSeparator,
 } from '@tc96/ui/toolbar'
 import type { ReactNode } from 'react'
-import type { ToolbarControls } from './toolbar-controls.ts'
 
 interface ToolbarItem {
   icon: PhosphorIcon
@@ -36,9 +35,17 @@ const formattingItems: ToolbarItem[] = [
   { icon: TextUnderlineIcon, label: 'Underline' },
 ]
 
-interface ComposedToolbarProps extends ToolbarControls {
+interface ComposedToolbarProps {
+  action?: string
+  disabled?: boolean
+  disabledGroup?: boolean
+  groups?: boolean
+  input?: boolean
+  link?: string
   loopFocus?: boolean
   onAction?: () => void
+  orientation?: 'horizontal' | 'vertical'
+  separators?: boolean
 }
 
 interface ItemsProps {
@@ -69,16 +76,16 @@ const Items = ({
   )
 
 export const ComposedToolbar = ({
-  action,
+  action = 'Save',
   disabled,
   disabledGroup,
-  groups,
+  groups = true,
   input,
   link,
   loopFocus,
   onAction,
-  orientation,
-  separators,
+  orientation = 'horizontal',
+  separators = true,
 }: Readonly<ComposedToolbarProps>) => {
   const vertical = orientation === 'vertical'
   return (

@@ -33,6 +33,7 @@ export function AutocompleteInput({
   startAddon?: React.ReactNode;
   /** Height and padding; a number sets the native `size` attribute instead. */
   size?: "sm" | "default" | "lg" | number;
+  /** Ref to the native `input` element. */
   ref?: React.Ref<HTMLInputElement>;
   /** Props of the trigger it renders, such as its `aria-label`. */
   triggerProps?: AutocompletePrimitive.Trigger.Props;
@@ -151,6 +152,7 @@ export function AutocompletePopup({
   );
 }
 
+/** One suggestion. Highlighted while the keyboard or pointer is on it; picking it fills the input with its value. */
 export function AutocompleteItem({
   className,
   children,
@@ -170,6 +172,7 @@ export function AutocompleteItem({
   );
 }
 
+/** A thin line between groups of suggestions; hidden when it is the last child. */
 export function AutocompleteSeparator({
   className,
   ...props
@@ -183,6 +186,7 @@ export function AutocompleteSeparator({
   );
 }
 
+/** Wraps related suggestions; pair it with an `AutocompleteGroupLabel`. */
 export function AutocompleteGroup({
   className,
   ...props
@@ -196,6 +200,7 @@ export function AutocompleteGroup({
   );
 }
 
+/** The small muted heading of an `AutocompleteGroup`. */
 export function AutocompleteGroupLabel({
   className,
   ...props
@@ -212,6 +217,7 @@ export function AutocompleteGroupLabel({
   );
 }
 
+/** The message shown when no suggestion matches; it renders nothing while it has no content. */
 export function AutocompleteEmpty({
   className,
   ...props
@@ -228,6 +234,7 @@ export function AutocompleteEmpty({
   );
 }
 
+/** Groups the items of one row when the list is a grid, so arrow keys move across it. */
 export function AutocompleteRow({
   className,
   ...props
@@ -244,6 +251,7 @@ export function AutocompleteRow({
 export const AutocompleteValue: typeof AutocompletePrimitive.Value =
   AutocompletePrimitive.Value;
 
+/** The scrollable container of the suggestions, with a fade at the edges that overflow. */
 export function AutocompleteList({
   className,
   ...props
@@ -262,6 +270,7 @@ export function AutocompleteList({
   );
 }
 
+/** A button that empties the input; `AutocompleteInput` renders it with `showClear`. */
 export function AutocompleteClear({
   className,
   ...props
@@ -280,6 +289,7 @@ export function AutocompleteClear({
   );
 }
 
+/** A live-region line for the popup, such as a result count; it renders nothing while it has no content. */
 export function AutocompleteStatus({
   className,
   ...props
@@ -299,6 +309,7 @@ export function AutocompleteStatus({
 export const AutocompleteCollection: typeof AutocompletePrimitive.Collection =
   AutocompletePrimitive.Collection;
 
+/** A button that opens the popup; `AutocompleteInput` renders it with `showTrigger`. */
 export function AutocompleteTrigger({
   className,
   children,

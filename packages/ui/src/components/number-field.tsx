@@ -12,14 +12,21 @@ export const NumberFieldContext: React.Context<{
   fieldId: string;
 } | null>(null);
 
+export interface NumberFieldProps extends NumberFieldPrimitive.Root.Props {
+  /** Height of the input and the buttons: `sm` 30px, `default` 34px, `lg` 38px (smaller from the `sm` breakpoint). */
+  size?: "sm" | "default" | "lg";
+}
+
+/**
+ * A numeric input with increment and decrement buttons, built from `NumberFieldGroup`, `NumberFieldDecrement`, `NumberFieldInput` and `NumberFieldIncrement`.
+ * It provides its id to `NumberFieldScrubArea`, so the scrub label names the input.
+ */
 export function NumberField({
   id,
   className,
   size = "default",
   ...props
-}: NumberFieldPrimitive.Root.Props & {
-  size?: "sm" | "default" | "lg";
-}): React.ReactElement {
+}: NumberFieldProps): React.ReactElement {
   const generatedId = React.useId();
   const fieldId = id ?? generatedId;
 
@@ -36,6 +43,7 @@ export function NumberField({
   );
 }
 
+/** The bordered frame that holds the buttons and the input and shows the focus and invalid rings. */
 export function NumberFieldGroup({
   className,
   ...props
@@ -52,6 +60,7 @@ export function NumberFieldGroup({
   );
 }
 
+/** The button that lowers the value by one step. Its icon is decorative; give it `aria-label` when the context does not name it. */
 export function NumberFieldDecrement({
   className,
   ...props
@@ -70,6 +79,7 @@ export function NumberFieldDecrement({
   );
 }
 
+/** The button that raises the value by one step. Its icon is decorative; give it `aria-label` when the context does not name it. */
 export function NumberFieldIncrement({
   className,
   ...props
@@ -88,6 +98,7 @@ export function NumberFieldIncrement({
   );
 }
 
+/** The centered text input that holds the formatted value. */
 export function NumberFieldInput({
   className,
   ...props
@@ -104,13 +115,21 @@ export function NumberFieldInput({
   );
 }
 
+export interface NumberFieldScrubAreaProps
+  extends NumberFieldPrimitive.ScrubArea.Props {
+  /** Text of the label that scrubs the value when dragged; it is linked to the input. */
+  label: string;
+}
+
+/**
+ * A label that changes the value when dragged sideways, showing a resize cursor while scrubbing.
+ * It must be rendered inside `NumberField`; otherwise it throws.
+ */
 export function NumberFieldScrubArea({
   className,
   label,
   ...props
-}: NumberFieldPrimitive.ScrubArea.Props & {
-  label: string;
-}): React.ReactElement {
+}: NumberFieldScrubAreaProps): React.ReactElement {
   const context = React.useContext(NumberFieldContext);
 
   if (!context) {
@@ -135,6 +154,7 @@ export function NumberFieldScrubArea({
   );
 }
 
+/** The cursor shown over the page while a `NumberFieldScrubArea` is dragged. */
 export function CursorGrowIcon(
   props: React.ComponentProps<"svg">,
 ): React.ReactElement {

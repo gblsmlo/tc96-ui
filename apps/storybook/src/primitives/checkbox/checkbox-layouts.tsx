@@ -2,7 +2,24 @@ import { Checkbox } from '@tc96/ui/checkbox'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/ui/field'
 import { Label } from '@tc96/ui/label'
 import { useId } from 'react'
-import type { CheckboxControls } from './checkbox-controls.ts'
+
+export interface CheckboxControls {
+  checked: boolean
+  description: string
+  disabled: boolean
+  indeterminate: boolean
+  invalid: boolean
+  label: string
+}
+
+export const checkboxControlArgs: CheckboxControls = {
+  checked: false,
+  description: '',
+  disabled: false,
+  indeterminate: false,
+  invalid: false,
+  label: 'Label text',
+}
 
 interface ComposedCheckboxProps extends CheckboxControls {
   onCheckedChange?: (checked: boolean) => void

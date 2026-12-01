@@ -99,16 +99,29 @@ export type TextSize = (typeof textSizes)[number];
 type TextVariantProps = VariantProps<typeof textVariants>;
 
 export interface TextProps extends useRender.ComponentProps<"span"> {
+  /** Horizontal alignment. It acts on a block element, so pair it with `p` or a heading. No class is set until passed. */
   align?: TextVariantProps["align"];
+  /** Font family: body `"sans"` (default), `"heading"` or `"mono"`. */
   family?: TextVariantProps["family"];
+  /** Text color token: `"base"` (default), `"muted"`, `"destructive"` (the text-on-surface pair) or `"inherit"`. */
   foreground?: TextVariantProps["foreground"];
+  /** Line height. With none passed the line height is the theme's for the `size`. */
   leading?: TextVariantProps["leading"];
+  /** Step of the type scale, `"xs"` to `"8xl"`; `"base"` by default. */
   size?: TextSize;
+  /** Letter spacing. No class is set until passed. */
   tracking?: TextVariantProps["tracking"];
+  /** When true, cuts the text to one line with an ellipsis. It acts on a block element, in a column narrower than the text. */
   truncate?: TextVariantProps["truncate"];
+  /** Font weight, `"thin"` to `"black"`; `"normal"` by default. */
   weight?: TextVariantProps["weight"];
 }
 
+/**
+ * The typographic element: a label, a description, a heading or a truncated cell, set by props on the theme's type scale.
+ * A `span` by default; pass `render={<h2 />}` or `render={<p />}` to change the element. The element carries the semantics (a heading level comes from the element, never the size) and the props carry the look.
+ * A bare `Text` is body text in the theme foreground. `className` is merged last.
+ */
 export function Text({
   align,
   className,

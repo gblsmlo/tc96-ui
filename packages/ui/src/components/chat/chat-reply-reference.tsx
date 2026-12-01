@@ -8,10 +8,13 @@ export type ChatReplyReferenceProps = Omit<
   ComponentProps<"button">,
   "children"
 > & {
+/** Name of the author of the quoted message. */
   author: string;
+/** Excerpt of the quoted message, clamped to two lines. */
   preview: string;
 };
 
+/** A button that shows who a message replies to and a short excerpt of it, for jumping to the original. Other `button` props, such as `onClick`, are passed through. */
 export function ChatReplyReference({
   author,
   preview,

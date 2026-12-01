@@ -4,6 +4,10 @@ import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset";
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/**
+ * Groups related fields under one `FieldsetLegend`.
+ * Renders a native `fieldset`, so `disabled` turns off every control inside it, nested fieldsets included. The parts inside read the state through `data-disabled`.
+ */
 export function Fieldset({
   className,
   ...props
@@ -16,6 +20,9 @@ export function Fieldset({
     />
   );
 }
+/**
+ * The title of the group, in `font-semibold`. It names the `fieldset` (or a `RadioGroup` inside it) through `aria-labelledby`.
+ */
 export function FieldsetLegend({
   className,
   ...props

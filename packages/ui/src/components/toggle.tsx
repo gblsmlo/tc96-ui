@@ -27,13 +27,24 @@ export const toggleVariants = cva(
   },
 );
 
+export interface ToggleProps
+  extends TogglePrimitive.Props,
+    VariantProps<typeof toggleVariants> {
+  /** Visual style: `default` has no border, `outline` draws an input-like border. */
+  variant?: "default" | "outline";
+  /** Height and padding of the toggle. */
+  size?: "default" | "lg" | "sm";
+}
+
+/**
+ * A two-state button (`aria-pressed`, `data-pressed`) built on the Base UI `Toggle`. It never submits a form and leaves the tab order when disabled. An icon-only toggle needs an `aria-label`.
+ */
 export function Toggle({
   className,
   variant,
   size,
   ...props
-}: TogglePrimitive.Props &
-  VariantProps<typeof toggleVariants>): React.ReactElement {
+}: ToggleProps): React.ReactElement {
   return (
     <TogglePrimitive
       className={cn(toggleVariants({ className, size, variant }))}

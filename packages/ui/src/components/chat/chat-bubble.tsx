@@ -6,11 +6,15 @@ import type { ComponentProps, ReactElement } from "react";
 import { cn } from "@tc96/utils";
 
 export type ChatBubbleProps = useRender.ComponentProps<"div"> & {
+/** Side the bubble belongs to. The corner that touches the avatar is squared, `start` on the top start corner and `end` on the top end corner, unless `grouped`. */
   align?: "start" | "end";
+/** Background strength: `default` is the stronger tint, `muted` the lighter one. */
   variant?: "default" | "muted";
+/** Marks a bubble that continues a run from the same author, which rounds every corner. */
   grouped?: boolean;
 };
 
+/** The rounded surface that holds one message. Renders a `div`; `render` swaps the element. */
 export function ChatBubble({
   align = "start",
   variant = "default",
@@ -39,6 +43,7 @@ export function ChatBubble({
   });
 }
 
+/** The wrapping row of reaction chips at the bottom of a `ChatBubble`. */
 export function ChatBubbleReactions({
   className,
   ...props

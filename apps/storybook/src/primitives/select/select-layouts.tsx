@@ -25,9 +25,10 @@ import {
   SelectValue,
 } from '@tc96/ui/select'
 import { type FormEvent, Fragment } from 'react'
-import { type SelectControls, selectControlArgs } from './select-controls.ts'
 import {
+  type SelectControls,
   type SelectOption,
+  selectControlArgs,
   selectOptionGroups,
   selectOptions,
 } from './select-variants.ts'

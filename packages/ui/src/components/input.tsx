@@ -8,11 +8,18 @@ export type InputProps = Omit<
   InputPrimitive.Props & React.RefAttributes<HTMLInputElement>,
   "size"
 > & {
+  /** Height step: `sm`, `default` or `lg`; a number is the native `size` attribute and keeps the default height. */
   size?: "sm" | "default" | "lg" | number;
+  /** Drops the border, background and focus ring of the wrapper, for an input that sits inside another bordered control. */
   unstyled?: boolean;
+  /** Renders a plain `input` instead of the Base UI `Input`. Needed when this component is the `render` target of a Base UI part, which supplies its own input behavior. */
   nativeInput?: boolean;
 };
 
+/**
+ * A text input in a bordered wrapper. `className` styles the wrapper; every other prop goes to the `input`.
+ * The wrapper shows the focus ring and the invalid and disabled states through `:has()`.
+ */
 export function Input({
   className,
   size = "default",

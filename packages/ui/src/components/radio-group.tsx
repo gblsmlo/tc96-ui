@@ -5,6 +5,10 @@ import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/**
+ * A vertical stack of `Radio` items where one value is selected, exposed as a `radiogroup`.
+ * Name it with `aria-labelledby` or a `FieldLabel`. Arrow keys move the selection inside the group.
+ */
 export function RadioGroup({
   className,
   ...props
@@ -18,6 +22,10 @@ export function RadioGroup({
   );
 }
 
+/**
+ * A round option inside a `RadioGroup`, identified by its `value`.
+ * Name it with a wrapping or `htmlFor` `Label`.
+ */
 export function Radio({
   className,
   ...props

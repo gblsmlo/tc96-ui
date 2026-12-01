@@ -152,15 +152,26 @@ function GaugeRingGraphic({
 
 export interface GaugeRingProps
   extends Omit<React.ComponentProps<"div">, "children" | "color"> {
+  /** Content centered inside the ring, such as the formatted value. */
   children?: React.ReactNode;
+  /** CSS color of the arc. Wins over `tone`; `data-tone` still reports `tone`. */
   color?: string;
+  /** Draws a dashed empty track with no arc and sets `data-empty="true"`. Not the same as a ratio of zero. */
   empty?: boolean;
+  /** Share of the ring that is filled, from `0` to `1`; values outside are clamped. */
   ratio: number;
+  /** Diameter of the ring. */
   size?: GaugeSize;
+  /** Stroke width in viewBox units (the ring is drawn in a 100 by 100 box). */
   strokeWidth?: number;
+  /** Color token of the arc. */
   tone?: GaugeTone;
 }
 
+/**
+ * A decorative ring (`div` with `aria-hidden="true"`) that draws a ratio as an arc, with no meter semantics.
+ * Pair it with visible text that carries the value; use `Gauge` with `variant="ring"` when the value must be announced.
+ */
 export function GaugeRing({
   children,
   className,
@@ -201,17 +212,30 @@ export function GaugeRing({
 
 export interface GaugeProps
   extends Omit<MeterPrimitive.Root.Props, "children" | "className"> {
+  /** Content centered inside the ring; used only when `variant` is `"ring"`. */
   children?: React.ReactNode;
+  /** Classes added to the meter root, after the variant and size classes. */
   className?: string;
+  /** CSS color of the fill (indicator, filled segments or ring arc). Wins over `tone`; `data-tone` still reports `tone`. */
   color?: string;
+  /** Drops the fill and sets `data-empty="true"`, for a value that does not exist yet. Not the same as `value` zero. */
   empty?: boolean;
+  /** Number of segments when `variant` is `"segmented"`; `Math.round(ratio * segments)` of them are filled. */
   segments?: number;
+  /** Bar and segment thickness, or ring diameter. */
   size?: GaugeSize;
+  /** Ring stroke width in viewBox units; used only when `variant` is `"ring"`. */
   strokeWidth?: number;
+  /** Color token of the fill. */
   tone?: GaugeTone;
+  /** Shape of the gauge: a continuous bar, a row of segments or a ring. */
   variant?: GaugeVariant;
 }
 
+/**
+ * Shows how much of a range one value fills, as a bar, a row of segments or a ring, on the Base UI `Meter` (`role="meter"`).
+ * `value` is clamped to `[min, max]` before it reaches the meter. Name it with `aria-label` or `aria-labelledby` on a visible label; the segments and the ring drawing are `aria-hidden`.
+ */
 export function Gauge({
   children,
   className,
@@ -301,18 +325,28 @@ export function Gauge({
 }
 
 export interface GaugeStackPart {
+  /** CSS color of the part; defaults to the `--chart-1` to `--chart-5` tokens in order. */
   color?: string;
+  /** Stable key of the part. */
   id: string;
+  /** Accessible text of the part, already formatted by the consumer, read by screen readers only. */
   label: React.ReactNode;
+  /** Weight of the part; each part grows in proportion to it, and a negative value counts as zero. */
   value: number;
 }
 
 export interface GaugeStackProps
   extends Omit<React.ComponentProps<"ul">, "children"> {
+  /** The parts of the total, in order. */
   parts: readonly GaugeStackPart[];
+  /** Bar thickness. */
   size?: GaugeSize;
 }
 
+/**
+ * A bar split into parts that shows how a total divides, as a `ul` with one `li` per part.
+ * The label of each part is its whole accessible text; the component composes nothing.
+ */
 export function GaugeStack({
   className,
   parts,

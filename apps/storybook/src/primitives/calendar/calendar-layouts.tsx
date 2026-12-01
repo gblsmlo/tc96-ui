@@ -17,7 +17,33 @@ import { ScrollArea } from '@tc96/ui/scroll-area'
 import { Toggle } from '@tc96/ui/toggle'
 import { ToggleGroup } from '@tc96/ui/toggle-group'
 import { type ChangeEvent, useId, useState } from 'react'
-import type { CalendarControls } from './calendar-controls.ts'
+
+export const calendarModes = ['single', 'multiple', 'range'] as const
+
+export type CalendarMode = (typeof calendarModes)[number]
+
+export const calendarCaptionLayouts = [
+  'label',
+  'dropdown',
+  'dropdown-months',
+  'dropdown-years',
+] as const
+
+export type CalendarCaptionLayout = (typeof calendarCaptionLayouts)[number]
+
+export interface CalendarControls {
+  captionLayout: CalendarCaptionLayout
+  mode: CalendarMode
+  roundedDays: boolean
+  showOutsideDays: boolean
+}
+
+export const calendarControlArgs: CalendarControls = {
+  captionLayout: 'label',
+  mode: 'single',
+  roundedDays: true,
+  showOutsideDays: true,
+}
 
 const roundedDayButtons = { day_button: 'rounded-full' }
 

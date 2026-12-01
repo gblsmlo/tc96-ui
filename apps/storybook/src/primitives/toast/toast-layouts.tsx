@@ -9,7 +9,33 @@ import {
 } from '@tc96/ui/toast'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/ui/tooltip'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
-import type { ToastControls } from './toast-controls.ts'
+
+export const toastTypeNames = [
+  'default',
+  'success',
+  'error',
+  'info',
+  'warning',
+  'loading',
+] as const
+
+export type ToastTypeName = (typeof toastTypeNames)[number]
+
+export interface ToastControls {
+  action: boolean
+  description: string
+  position: ToastPosition
+  title: string
+  type: ToastTypeName
+}
+
+export const toastControlArgs: ToastControls = {
+  action: false,
+  description: 'Describe what happened here.',
+  position: 'bottom-right',
+  title: 'Heads up!',
+  type: 'default',
+}
 
 interface ToastSceneProps {
   children: ReactNode

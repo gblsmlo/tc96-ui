@@ -3,12 +3,27 @@ import { CheckboxGroup } from '@tc96/ui/checkbox-group'
 import { Field, FieldDescription, FieldItem, FieldLabel } from '@tc96/ui/field'
 import { Label } from '@tc96/ui/label'
 import { useId, useState } from 'react'
-import type { CheckboxGroupControls } from './checkbox-group-controls.ts'
 import {
   disabledFramework,
   frameworks,
   frameworkValues,
 } from './checkbox-group-variants.ts'
+
+export interface CheckboxGroupControls {
+  defaultValue: string[]
+  disabled: boolean
+  disabledItem: boolean
+  label: string
+  parent: boolean
+}
+
+export const checkboxGroupControlArgs: CheckboxGroupControls = {
+  defaultValue: ['next'],
+  disabled: false,
+  disabledItem: false,
+  label: 'Frameworks',
+  parent: false,
+}
 
 interface ValueChangeProps {
   onValueChange?: (value: string[]) => void

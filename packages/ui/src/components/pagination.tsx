@@ -7,6 +7,7 @@ import type * as React from "react";
 import { cn } from "@tc96/utils";
 import { type Button, buttonVariants } from "@tc96/ui/button";
 
+/** The `nav` landmark of a page selector, labelled "pagination" by default, centered in its container. */
 export function Pagination({
   className,
   ...props
@@ -21,6 +22,7 @@ export function Pagination({
   );
 }
 
+/** The list that holds the page items in a row. */
 export function PaginationContent({
   className,
   ...props
@@ -34,6 +36,7 @@ export function PaginationContent({
   );
 }
 
+/** One entry of the list: a `PaginationLink`, `PaginationPrevious`, `PaginationNext` or `PaginationEllipsis`. */
 export function PaginationItem({
   ...props
 }: React.ComponentProps<"li">): React.ReactElement {
@@ -41,10 +44,13 @@ export function PaginationItem({
 }
 
 export type PaginationLinkProps = {
+  /** Marks the link as the current page: outline style, `aria-current="page"` and `data-active`. */
   isActive?: boolean;
+  /** Button size of the link. Icon-sized by default, so a page number is a square. */
   size?: React.ComponentProps<typeof Button>["size"];
 } & useRender.ComponentProps<"a">;
 
+/** A page link styled as a button: `outline` when active, `ghost` otherwise. An `a` by default; use `render` to swap the element. Sets `aria-current="page"` and `data-active` when `isActive`. */
 export function PaginationLink({
   className,
   isActive,
@@ -74,6 +80,7 @@ export function PaginationLink({
   });
 }
 
+/** The link to the previous page. Below the `sm` breakpoint it shows only the icon; its accessible name stays "Go to previous page". */
 export function PaginationPrevious({
   className,
   ...props
@@ -91,6 +98,7 @@ export function PaginationPrevious({
   );
 }
 
+/** The link to the next page. Below the `sm` breakpoint it shows only the icon; its accessible name stays "Go to next page". */
 export function PaginationNext({
   className,
   ...props
@@ -108,6 +116,7 @@ export function PaginationNext({
   );
 }
 
+/** A placeholder for skipped pages, hidden from assistive technology. */
 export function PaginationEllipsis({
   className,
   ...props

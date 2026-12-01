@@ -28,20 +28,28 @@ import {
 import { cn } from "@tc96/utils";
 import { ScrollArea } from "@tc96/ui/scroll-area";
 
-type ComposerPopupProps = ComponentProps<typeof PopoverPrimitive.Popup> & {
+interface ComposerPopupProps
+  extends ComponentProps<typeof PopoverPrimitive.Popup> {
+  /** The element the popup is placed against. Defaults to the composer. */
   anchor?: ComponentProps<typeof PopoverPrimitive.Positioner>["anchor"];
+  /** The side of the anchor the popup opens on, `"top"` by default. */
   side?: ComponentProps<typeof PopoverPrimitive.Positioner>["side"];
+  /** How the popup aligns to the anchor along that side, `"start"` by default. */
   align?: ComponentProps<typeof PopoverPrimitive.Positioner>["align"];
+  /** Distance in pixels between the anchor and the popup, `4` by default. */
   sideOffset?: ComponentProps<typeof PopoverPrimitive.Positioner>["sideOffset"];
+  /** Offset in pixels along the alignment axis. */
   alignOffset?: ComponentProps<
     typeof PopoverPrimitive.Positioner
   >["alignOffset"];
+  /** Class name for the positioner element that wraps the popup. */
   positionerClassName?: string;
+  /** Props for the portal the popup renders into. */
   portalProps?: ComponentProps<typeof PopoverPrimitive.Portal>;
-};
+}
 
 type ComposerFormProps = useRender.ComponentProps<"form">;
-type ComposerLayout = "stacked" | "adaptive";
+export type ComposerLayout = "stacked" | "adaptive";
 type ComposerTokenVariant = "default" | "chip";
 const composerTokenClassName =
   "wrap-break-word inline cursor-default align-baseline font-normal text-primary data-[variant=default]:font-medium data-[variant=chip]:box-decoration-clone data-[variant=chip]:rounded-md data-[variant=chip]:bg-accent data-[variant=chip]:px-1.5 data-[variant=chip]:py-px data-[variant=chip]:text-accent-foreground [&_[data-slot=composer-token-icon]:empty]:hidden [&_[data-slot=composer-token-icon]>svg]:size-3.5";
@@ -96,12 +104,48 @@ function ComposerFrame({
   });
 }
 
-export type ComposerProps = Omit<
-  ComposerFormProps,
-  "defaultValue" | "onSubmit" | "name"
-> &
-  ComposerEditorOptions & { layout?: ComposerLayout };
+export interface ComposerProps
+  extends Omit<ComposerFormProps, "defaultValue" | "onSubmit" | "name">,
+    ComposerEditorOptions {
+  /** `"stacked"` puts the actions on a row under the input. `"adaptive"` keeps one line with the actions beside the input until the text wraps, then stacks them. */
+  layout?: ComposerLayout;
+  /** The draft, for a controlled composer. A list of text and token parts. */
+  value?: ComposerEditorOptions["value"];
+  /** The initial draft of an uncontrolled composer. `reset` returns to it. */
+  defaultValue?: ComposerEditorOptions["defaultValue"];
+  /** Called when the draft changes, with the new value and the reason: `"input"`, `"selection"`, `"history"` or `"reset"`. */
+  onValueChange?: ComposerEditorOptions["onValueChange"];
+  /** Called with the draft when the user submits it, by Enter or by `ComposerSubmit`. The composer keeps the draft; clear it in the handler. */
+  onSubmit?: ComposerEditorOptions["onSubmit"];
+  /** Called when the active trigger query changes, with `null` when none is open. Use it to load items. */
+  onQueryChange?: ComposerEditorOptions["onQueryChange"];
+  /** Called when the user picks an item of an `action` kind, with the item and the query that found it. The typed trigger text is removed. */
+  onAction?: ComposerEditorOptions["onAction"];
+  /** Lets Enter submit the draft while the suggestions popup is open but has no items. */
+  submitOnEmptySuggestions?: ComposerEditorOptions["submitOnEmptySuggestions"];
+  /** The trigger characters, such as `@` and `/`, each with its items. Needs the `contenteditable` input. */
+  triggers?: ComposerEditorOptions["triggers"];
+  /** Disables the input and the submit button and dims the composer. */
+  disabled?: ComposerEditorOptions["disabled"];
+  /** Keeps the draft selectable but not editable. */
+  readOnly?: ComposerEditorOptions["readOnly"];
+  /** Disables submitting, by Enter and by `ComposerSubmit`, while the user can still type. */
+  submitDisabled?: ComposerEditorOptions["submitDisabled"];
+  /** Allows submitting an empty draft. */
+  allowEmpty?: ComposerEditorOptions["allowEmpty"];
+  /** When Enter submits: `"always"`, `"never"` (Enter adds a line) or `"desktop"` (Enter submits on desktop only). `"always"` by default. */
+  submitOnEnter?: ComposerEditorOptions["submitOnEnter"];
+  /** Adds a hidden input with this name that carries the plain text of the draft, so a native form submit sends it. */
+  name?: ComposerEditorOptions["name"];
+  /** Builds the text a screen reader announces when the number of suggestions changes. */
+  getSuggestionsAnnouncement?: ComposerEditorOptions["getSuggestionsAnnouncement"];
+}
 
+/**
+ * A message box: a rich input that holds text and tokens, with an actions row and optional suggestions.
+ * Renders a `form` that owns the draft and the focus; click anywhere in it to focus the input. It is a compound: `ComposerInput`, `ComposerActions` with `ComposerActionGroup`s and a `ComposerSubmit`, and for suggestions a `ComposerPopup` with a `ComposerList`.
+ * Enter submits unless `submitOnEnter` says otherwise; Shift+Enter adds a line. Use `useComposerContext` in a child to read the draft or to call `submit`, `reset` and `insertTrigger`.
+ */
 export function Composer({
   layout,
   value,
@@ -143,6 +187,17 @@ export function Composer({
   );
 }
 
+export interface ComposerInputProps extends useRender.ComponentProps<"div"> {
+  /** Text shown while the input is empty. */
+  placeholder?: string;
+  /** Draws each token of the draft. Returns a `ComposerToken` or any node; the default is a plain `ComposerToken`. */
+  renderToken?: (token: ComposerTokenPart) => ReactNode;
+}
+
+/**
+ * The editable area, a scrolling `contenteditable` `div` that grows to `--composer-max-rows` lines and then scrolls.
+ * Pass `render={<textarea />}` for a plain-text input; tokens and suggestions need the default element. Give it an `aria-label`: it has the `textbox` role and no visible label.
+ */
 export function ComposerInput({
   className,
   placeholder,
@@ -150,10 +205,7 @@ export function ComposerInput({
   render,
   ref,
   ...props
-}: useRender.ComponentProps<"div"> & {
-  placeholder?: string;
-  renderToken?: (token: ComposerTokenPart) => ReactNode;
-}): ReactElement {
+}: ComposerInputProps): ReactElement {
   const editor = useComposerEditorContext();
   const suggestions = useComposerSuggestionsContext();
   const tokenHosts = editor?.tokenHosts;
@@ -200,7 +252,6 @@ export function ComposerInput({
   });
   return (
     <>
-      {/* The drawer reserves keyboard space; its nested input scroller needs no extra bottom padding. */}
       <ScrollArea
         ref={scrollRef}
         className="in-[[data-layout=adaptive][data-multiline]]:col-span-full in-[[data-layout=adaptive][data-multiline]]:col-start-1 in-data-[layout=adaptive]:col-start-2 in-data-[layout=adaptive]:row-start-1 flex h-auto! min-h-0 min-w-0 flex-col in-[[data-layout=adaptive][data-multiline]]:self-stretch in-[[data-layout=adaptive]:not([data-multiline])]:rounded-none rounded-t-[inherit] text-base [--composer-scroll-padding:var(--composer-padding)] in-[[data-layout=adaptive]:not([data-multiline])]:[--composer-scroll-padding:0px] **:data-[slot=scroll-area-viewport]:h-auto! **:data-[slot=scroll-area-viewport]:max-h-[min(var(--composer-max-height,calc(var(--composer-max-rows,8)*var(--composer-line-height,1lh)+var(--composer-input-padding,--spacing(2))+var(--composer-scroll-padding))),50dvh)] **:data-[slot=scroll-area-viewport]:min-h-0 **:data-[slot=scroll-area-content]:pt-[max(0px,calc(var(--composer-scroll-padding)-1px))] **:data-[slot=scroll-area-viewport]:pb-0! md:text-sm"
@@ -236,6 +287,17 @@ export function ComposerInput({
   );
 }
 
+export interface ComposerTokenProps
+  extends Omit<ComponentProps<"span">, "contentEditable"> {
+  /** `"default"` shows the trigger character before the label in the primary color. `"chip"` shows the label on a tinted chip, with the `icon`. */
+  variant?: ComposerTokenVariant;
+  /** The part of the draft this token draws. */
+  token: ComposerTokenPart;
+  /** An icon at the start of a `"chip"` token. Hidden from assistive technology. */
+  icon?: ReactNode;
+}
+
+/** An inline, non-editable mention or action in the draft. Its label is `token.label` unless `children` replace it. */
 export function ComposerToken({
   variant = "default",
   token,
@@ -243,11 +305,7 @@ export function ComposerToken({
   children,
   className,
   ...props
-}: Omit<ComponentProps<"span">, "contentEditable"> & {
-  variant?: ComposerTokenVariant;
-  token: ComposerTokenPart;
-  icon?: ReactNode;
-}): ReactElement {
+}: ComposerTokenProps): ReactElement {
   return (
     <span
       className={cn(composerTokenClassName, className)}
@@ -275,6 +333,7 @@ export function ComposerToken({
   );
 }
 
+/** The floating list of suggestions, anchored to the composer and opened while a trigger query is active. Takes no focus: the input keeps it and the keyboard moves the highlight. Holds a `ComposerStatus` and a `ComposerList`. */
 export function ComposerPopup({
   className,
   anchor,
@@ -315,17 +374,22 @@ export function ComposerPopup({
   );
 }
 
+export interface ComposerListProps
+  extends Omit<useRender.ComponentProps<"div">, "children"> {
+  /** The rows, or a function called for each filtered suggestion with the item and its index. */
+  children?:
+    | ReactNode
+    | ((item: ComposerItemValue, index: number) => ReactNode);
+}
+
+/** The `listbox` of suggestions, scrolling up to 16rem. Pass a function as `children` to render one `ComposerItem` per suggestion. */
 export function ComposerList({
   className,
   children,
   render,
   ref,
   ...props
-}: Omit<useRender.ComponentProps<"div">, "children"> & {
-  children?:
-    | ReactNode
-    | ((item: ComposerItemValue, index: number) => ReactNode);
-}): ReactElement {
+}: ComposerListProps): ReactElement {
   const suggestions = useComposerSuggestionsContext();
   const defaultProps = {
     "data-slot": "composer-list",
@@ -361,6 +425,19 @@ export function ComposerList({
   );
 }
 
+export interface ComposerItemProps
+  extends Omit<
+    useRender.ComponentProps<
+      "button",
+      { highlighted: boolean; disabled: boolean }
+    >,
+    "value"
+  > {
+  /** The suggestion this row stands for. Choosing it inserts a token, or calls `onAction` for an action item. A `disabled` item cannot be chosen. */
+  value?: ComposerItemValue;
+}
+
+/** One suggestion, an `option` of the list. The highlighted row carries `data-highlighted`. */
 export function ComposerItem({
   className,
   value,
@@ -368,15 +445,7 @@ export function ComposerItem({
   render,
   ref,
   ...props
-}: Omit<
-  useRender.ComponentProps<
-    "button",
-    { highlighted: boolean; disabled: boolean }
-  >,
-  "value"
-> & {
-  value?: ComposerItemValue;
-}): ReactElement {
+}: ComposerItemProps): ReactElement {
   const disabled = Boolean(disabledProp || value?.disabled);
   const item = useComposerItem(value, disabled);
   const { highlighted } = item;
@@ -399,6 +468,7 @@ export function ComposerItem({
   });
 }
 
+/** A live message inside the popup, such as "Searching people…" while the items load. Collapses when empty. */
 export function ComposerStatus({
   className,
   render,
@@ -421,6 +491,7 @@ export function ComposerStatus({
   });
 }
 
+/** The row under the input that holds the action groups. In the `adaptive` layout it sits beside a one-line input. */
 export function ComposerActions({
   className,
   ...props
@@ -437,11 +508,17 @@ export function ComposerActions({
   );
 }
 
+export interface ComposerActionGroupProps extends ComponentProps<"div"> {
+  /** `"start"` keeps the group at the start of the row; `"end"` pushes it to the end. */
+  align?: "start" | "end";
+}
+
+/** A cluster of buttons inside `ComposerActions`. Use one `"start"` group for attach or mention buttons and one `"end"` group for the submit button. */
 export function ComposerActionGroup({
   className,
   align = "start",
   ...props
-}: ComponentProps<"div"> & { align?: "start" | "end" }): ReactElement {
+}: ComposerActionGroupProps): ReactElement {
   return (
     <div
       className={cn(
@@ -458,6 +535,7 @@ export function ComposerActionGroup({
   );
 }
 
+/** The button that submits the draft. Disabled while the draft is empty or `submitDisabled`; style it with `render={<Button />}`. Keeps the focus in the input when pressed. */
 export function ComposerSubmit({
   disabled,
   className,

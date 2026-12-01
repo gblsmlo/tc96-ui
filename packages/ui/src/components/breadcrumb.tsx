@@ -6,12 +6,14 @@ import { CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react";
 import type * as React from "react";
 import { cn } from "@tc96/utils";
 
+/** The `nav` landmark of a breadcrumb trail, labelled "breadcrumb" by default. Override `aria-label` when the page has more than one trail. */
 export function Breadcrumb({
   ...props
 }: React.ComponentProps<"nav">): React.ReactElement {
   return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />;
 }
 
+/** The ordered list of levels. Wraps onto several lines when the space is narrow. */
 export function BreadcrumbList({
   className,
   ...props
@@ -28,6 +30,7 @@ export function BreadcrumbList({
   );
 }
 
+/** One level of the trail: holds a `BreadcrumbLink`, a `BreadcrumbPage` or a `BreadcrumbEllipsis`. */
 export function BreadcrumbItem({
   className,
   ...props
@@ -41,6 +44,7 @@ export function BreadcrumbItem({
   );
 }
 
+/** A link to an ancestor level, an `a` by default. Use `render` to swap the element, for example a router link or a `button`. */
 export function BreadcrumbLink({
   className,
   render,
@@ -58,6 +62,7 @@ export function BreadcrumbLink({
   });
 }
 
+/** The current page: plain text marked `aria-current="page"`, in the foreground color. */
 export function BreadcrumbPage({
   className,
   ...props
@@ -72,6 +77,7 @@ export function BreadcrumbPage({
   );
 }
 
+/** The divider between two items, an `li` hidden from assistive technology. Renders a chevron when it has no children. */
 export function BreadcrumbSeparator({
   children,
   className,
@@ -90,6 +96,7 @@ export function BreadcrumbSeparator({
   );
 }
 
+/** A placeholder for collapsed levels, hidden from assistive technology. Place it inside a menu trigger to make the hidden levels reachable. */
 export function BreadcrumbEllipsis({
   className,
   ...props

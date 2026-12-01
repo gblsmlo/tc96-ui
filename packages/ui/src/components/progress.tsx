@@ -4,6 +4,7 @@ import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/** A progress bar built on Base UI Progress. With no children it renders a track and an indicator; pass `ProgressLabel`, `ProgressValue` and your own track to compose it. Leave `value` as `null` for an indeterminate bar. */
 export function Progress({
   className,
   children,
@@ -26,6 +27,7 @@ export function Progress({
   );
 }
 
+/** The visible label of the bar; it names the progressbar for assistive technology. */
 export function ProgressLabel({
   className,
   ...props
@@ -39,6 +41,7 @@ export function ProgressLabel({
   );
 }
 
+/** The rail the indicator fills. */
 export function ProgressTrack({
   className,
   ...props
@@ -55,6 +58,7 @@ export function ProgressTrack({
   );
 }
 
+/** The filled part of the track; its width follows `value`. */
 export function ProgressIndicator({
   className,
   ...props
@@ -68,6 +72,7 @@ export function ProgressIndicator({
   );
 }
 
+/** The formatted value as text, such as "40%". */
 export function ProgressValue({
   className,
   ...props

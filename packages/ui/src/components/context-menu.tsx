@@ -5,12 +5,15 @@ import { CaretRightIcon } from "@phosphor-icons/react";
 import type * as React from "react";
 import { cn } from "@tc96/utils";
 
+/** Root of the context menu. Holds the open state; the menu opens on right click, or on a long press with touch, over `ContextMenuTrigger`. `disabled` leaves the browser menu in place. */
 export const ContextMenu: typeof ContextMenuPrimitive.Root =
   ContextMenuPrimitive.Root;
 
+/** Portal that mounts the popup at the end of the document body. `ContextMenuPopup` already wraps its content in one. */
 export const ContextMenuPortal: typeof ContextMenuPrimitive.Portal =
   ContextMenuPrimitive.Portal;
 
+/** The area that opens the menu: it takes the right click and keeps the browser menu from showing. Marks itself with `data-popup-open` while the menu is open. */
 export function ContextMenuTrigger({
   className,
   children,
@@ -27,6 +30,23 @@ export function ContextMenuTrigger({
   );
 }
 
+export interface ContextMenuPopupProps
+  extends ContextMenuPrimitive.Popup.Props {
+  /** Alignment of the menu against the pointer position. */
+  align?: ContextMenuPrimitive.Positioner.Props["align"];
+  /** Gap in pixels between the pointer and the menu. */
+  sideOffset?: ContextMenuPrimitive.Positioner.Props["sideOffset"];
+  /** Shift in pixels along the alignment axis. */
+  alignOffset?: ContextMenuPrimitive.Positioner.Props["alignOffset"];
+  /** Side of the pointer the menu opens on. */
+  side?: ContextMenuPrimitive.Positioner.Props["side"];
+  /** Element or ref to position against instead of the pointer position. */
+  anchor?: ContextMenuPrimitive.Positioner.Props["anchor"];
+  /** Props for the portal that holds the popup, such as `container`. */
+  portalProps?: ContextMenuPrimitive.Portal.Props;
+}
+
+/** The floating menu with its portal and positioner: at least 160px wide, with `p-2` around a list that scrolls inside the available height. Arrow keys move through the items and `Escape` closes it. */
 export function ContextMenuPopup({
   children,
   className,
@@ -37,14 +57,7 @@ export function ContextMenuPopup({
   anchor,
   portalProps,
   ...props
-}: ContextMenuPrimitive.Popup.Props & {
-  align?: ContextMenuPrimitive.Positioner.Props["align"];
-  sideOffset?: ContextMenuPrimitive.Positioner.Props["sideOffset"];
-  alignOffset?: ContextMenuPrimitive.Positioner.Props["alignOffset"];
-  side?: ContextMenuPrimitive.Positioner.Props["side"];
-  anchor?: ContextMenuPrimitive.Positioner.Props["anchor"];
-  portalProps?: ContextMenuPrimitive.Portal.Props;
-}): React.ReactElement {
+}: ContextMenuPopupProps): React.ReactElement {
   return (
     <ContextMenuPortal {...portalProps}>
       <ContextMenuPrimitive.Positioner
@@ -73,6 +86,7 @@ export function ContextMenuPopup({
   );
 }
 
+/** Groups related items; name it with a `ContextMenuGroupLabel`. */
 export function ContextMenuGroup(
   props: ContextMenuPrimitive.Group.Props,
 ): React.ReactElement {
@@ -81,15 +95,20 @@ export function ContextMenuGroup(
   );
 }
 
+export interface ContextMenuItemProps extends ContextMenuPrimitive.Item.Props {
+  /** Indents the label to line up with items that start with an icon. */
+  inset?: boolean;
+  /** `destructive` colors the item for an action that removes or cannot be undone. */
+  variant?: "default" | "destructive";
+}
+
+/** An action. Closes the menu on click unless `closeOnClick` is `false`. */
 export function ContextMenuItem({
   className,
   inset,
   variant = "default",
   ...props
-}: ContextMenuPrimitive.Item.Props & {
-  inset?: boolean;
-  variant?: "default" | "destructive";
-}): React.ReactElement {
+}: ContextMenuItemProps): React.ReactElement {
   return (
     <ContextMenuPrimitive.Item
       className={cn(
@@ -104,16 +123,22 @@ export function ContextMenuItem({
   );
 }
 
+export interface ContextMenuLinkItemProps
+  extends ContextMenuPrimitive.LinkItem.Props {
+  /** Indents the label to line up with items that start with an icon. */
+  inset?: boolean;
+  /** `destructive` colors the item for an action that removes or cannot be undone. */
+  variant?: "default" | "destructive";
+}
+
+/** An item rendered as an anchor, for navigation. Closes the menu on click by default. */
 export function ContextMenuLinkItem({
   className,
   inset,
   variant = "default",
   closeOnClick = true,
   ...props
-}: ContextMenuPrimitive.LinkItem.Props & {
-  inset?: boolean;
-  variant?: "default" | "destructive";
-}): React.ReactElement {
+}: ContextMenuLinkItemProps): React.ReactElement {
   return (
     <ContextMenuPrimitive.LinkItem
       className={cn(
@@ -129,15 +154,20 @@ export function ContextMenuLinkItem({
   );
 }
 
+export interface ContextMenuCheckboxItemProps
+  extends ContextMenuPrimitive.CheckboxItem.Props {
+  /** `default` shows a check mark after the label; `switch` shows a switch. */
+  variant?: "default" | "switch";
+}
+
+/** A toggle item. The indicator sits in a trailing column after the label, and the menu stays open on click. */
 export function ContextMenuCheckboxItem({
   className,
   children,
   checked,
   variant = "default",
   ...props
-}: ContextMenuPrimitive.CheckboxItem.Props & {
-  variant?: "default" | "switch";
-}): React.ReactElement {
+}: ContextMenuCheckboxItemProps): React.ReactElement {
   return (
     <ContextMenuPrimitive.CheckboxItem
       checked={checked}
@@ -188,6 +218,7 @@ export function ContextMenuCheckboxItem({
   );
 }
 
+/** Holds the value of a set of `ContextMenuRadioItem`s. */
 export function ContextMenuRadioGroup(
   props: ContextMenuPrimitive.RadioGroup.Props,
 ): React.ReactElement {
@@ -199,6 +230,7 @@ export function ContextMenuRadioGroup(
   );
 }
 
+/** A choice inside a `ContextMenuRadioGroup`, with its check mark after the label. */
 export function ContextMenuRadioItem({
   className,
   children,
@@ -236,13 +268,18 @@ export function ContextMenuRadioItem({
   );
 }
 
+export interface ContextMenuGroupLabelProps
+  extends ContextMenuPrimitive.GroupLabel.Props {
+  /** Indents the label to line up with items that start with an icon. */
+  inset?: boolean;
+}
+
+/** The muted label that names a `ContextMenuGroup`. */
 export function ContextMenuGroupLabel({
   className,
   inset,
   ...props
-}: ContextMenuPrimitive.GroupLabel.Props & {
-  inset?: boolean;
-}): React.ReactElement {
+}: ContextMenuGroupLabelProps): React.ReactElement {
   return (
     <ContextMenuPrimitive.GroupLabel
       className={cn(
@@ -256,6 +293,7 @@ export function ContextMenuGroupLabel({
   );
 }
 
+/** A 1px line between groups of items. */
 export function ContextMenuSeparator({
   className,
   ...props
@@ -269,6 +307,7 @@ export function ContextMenuSeparator({
   );
 }
 
+/** The key combination of an item, pushed to the end. Hidden from assistive technology, so set `aria-keyshortcuts` on the item. */
 export function ContextMenuShortcut({
   className,
   ...props
@@ -286,6 +325,7 @@ export function ContextMenuShortcut({
   );
 }
 
+/** Root of a nested submenu; place a `ContextMenuSubTrigger` and a `ContextMenuSubPopup` inside it. */
 export function ContextMenuSub(
   props: ContextMenuPrimitive.SubmenuRoot.Props,
 ): React.ReactElement {
@@ -294,14 +334,19 @@ export function ContextMenuSub(
   );
 }
 
+export interface ContextMenuSubTriggerProps
+  extends ContextMenuPrimitive.SubmenuTrigger.Props {
+  /** Indents the label to line up with items that start with an icon. */
+  inset?: boolean;
+}
+
+/** The item that opens a submenu, with a caret at the end. It opens on hover and with `ArrowRight`. */
 export function ContextMenuSubTrigger({
   className,
   inset,
   children,
   ...props
-}: ContextMenuPrimitive.SubmenuTrigger.Props & {
-  inset?: boolean;
-}): React.ReactElement {
+}: ContextMenuSubTriggerProps): React.ReactElement {
   return (
     <ContextMenuPrimitive.SubmenuTrigger
       className={cn(
@@ -318,17 +363,24 @@ export function ContextMenuSubTrigger({
   );
 }
 
+export interface ContextMenuSubPopupProps
+  extends ContextMenuPrimitive.Popup.Props {
+  /** Alignment of the submenu against its trigger. */
+  align?: ContextMenuPrimitive.Positioner.Props["align"];
+  /** Gap in pixels between the trigger and the submenu. */
+  sideOffset?: ContextMenuPrimitive.Positioner.Props["sideOffset"];
+  /** Shift in pixels along the alignment axis; `-5` by default when `align` is not `center`, so the first items line up. */
+  alignOffset?: ContextMenuPrimitive.Positioner.Props["alignOffset"];
+}
+
+/** The popup of a submenu: a `ContextMenuPopup` that opens on the inline end side of its trigger. */
 export function ContextMenuSubPopup({
   className,
   sideOffset = 0,
   alignOffset,
   align = "start",
   ...props
-}: ContextMenuPrimitive.Popup.Props & {
-  align?: ContextMenuPrimitive.Positioner.Props["align"];
-  sideOffset?: ContextMenuPrimitive.Positioner.Props["sideOffset"];
-  alignOffset?: ContextMenuPrimitive.Positioner.Props["alignOffset"];
-}): React.ReactElement {
+}: ContextMenuSubPopupProps): React.ReactElement {
   const defaultAlignOffset = align !== "center" ? -5 : undefined;
 
   return (

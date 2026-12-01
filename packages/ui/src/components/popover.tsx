@@ -4,11 +4,14 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/** Creates a handle that links `PopoverTrigger`s placed outside `Popover` to it, optionally carrying a typed payload per trigger. */
 export const PopoverCreateHandle: typeof PopoverPrimitive.createHandle =
   PopoverPrimitive.createHandle;
 
+/** Root of the popover. Holds the open state and renders nothing itself; non-modal by default, so the page stays interactive. */
 export const Popover: typeof PopoverPrimitive.Root = PopoverPrimitive.Root;
 
+/** Element that opens and closes the popover. Gets `aria-haspopup="dialog"` and `aria-expanded`; `openOnHover` also opens it on hover. */
 export function PopoverTrigger({
   className,
   children,
@@ -25,6 +28,27 @@ export function PopoverTrigger({
   );
 }
 
+export interface PopoverPopupProps extends PopoverPrimitive.Popup.Props {
+  /** Props for the portal that holds the popup, such as `container`. */
+  portalProps?: PopoverPrimitive.Portal.Props;
+  /** Side of the trigger the popup opens on. */
+  side?: PopoverPrimitive.Positioner.Props["side"];
+  /** Alignment of the popup against the trigger along the side's edge. */
+  align?: PopoverPrimitive.Positioner.Props["align"];
+  /** Gap in pixels between the trigger and the popup. */
+  sideOffset?: PopoverPrimitive.Positioner.Props["sideOffset"];
+  /** Shift in pixels along the alignment axis. */
+  alignOffset?: PopoverPrimitive.Positioner.Props["alignOffset"];
+  /** Renders the compact tooltip look: fit-content width, small text and a smaller radius. */
+  tooltipStyle?: boolean;
+  /** Element or ref to position against instead of the trigger. */
+  anchor?: PopoverPrimitive.Positioner.Props["anchor"];
+}
+
+/**
+ * The floating panel with its portal, positioner and scrolling viewport; it scrolls inside the available height.
+ * Name it with a `PopoverTitle`, or pass `aria-label` when there is no title.
+ */
 export function PopoverPopup({
   children,
   className,
@@ -36,15 +60,7 @@ export function PopoverPopup({
   anchor,
   portalProps,
   ...props
-}: PopoverPrimitive.Popup.Props & {
-  portalProps?: PopoverPrimitive.Portal.Props;
-  side?: PopoverPrimitive.Positioner.Props["side"];
-  align?: PopoverPrimitive.Positioner.Props["align"];
-  sideOffset?: PopoverPrimitive.Positioner.Props["sideOffset"];
-  alignOffset?: PopoverPrimitive.Positioner.Props["alignOffset"];
-  tooltipStyle?: boolean;
-  anchor?: PopoverPrimitive.Positioner.Props["anchor"];
-}): React.ReactElement {
+}: PopoverPopupProps): React.ReactElement {
   return (
     <PopoverPrimitive.Portal {...portalProps}>
       <PopoverPrimitive.Positioner
@@ -83,12 +99,14 @@ export function PopoverPopup({
   );
 }
 
+/** Element that closes the popover; give an icon-only one an `aria-label`. */
 export function PopoverClose({
   ...props
 }: PopoverPrimitive.Close.Props): React.ReactElement {
   return <PopoverPrimitive.Close data-slot="popover-close" {...props} />;
 }
 
+/** Heading that names the popup for assistive technology. */
 export function PopoverTitle({
   className,
   ...props
@@ -102,6 +120,7 @@ export function PopoverTitle({
   );
 }
 
+/** Muted text that describes the popup; announced as its accessible description. */
 export function PopoverDescription({
   className,
   ...props

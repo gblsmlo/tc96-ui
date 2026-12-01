@@ -18,17 +18,27 @@ import {
 import { useChatPopupDismissal } from "./hooks/use-chat-popup-dismissal";
 
 export type ChatReactionPickerProps = {
+/** Set when the picker renders inside a `Toolbar`, so its trigger joins the toolbar's keyboard navigation. Defaults to `false`. */
   inToolbar?: boolean;
+/** The emojis offered, each with the label that names its button for assistive technology. */
   options: readonly { emoji: string; label: string }[];
+/** Emojis the current user already picked; their buttons get `aria-pressed`. */
   selectedEmojis: readonly string[];
+/** Accessible name of the button that opens the picker. */
   triggerLabel: string;
+/** Tooltip text of that button. */
   triggerTooltip: string;
+/** Accessible name of the picker popup. */
   popupLabel: string;
+/** How the popup aligns with its anchor. */
   popupAlign?: ComponentProps<typeof PopoverPopup>["align"];
+/** Element the popup is positioned against, instead of the trigger. */
   popupAnchor?: ComponentProps<typeof PopoverPopup>["anchor"];
+/** Called with the emoji of the button pressed; the popup closes afterwards. */
   onSelect: (emoji: string) => void;
 };
 
+/** A heart button that opens a popup of emoji buttons above it, for reacting to a message. */
 export function ChatReactionPicker({
   inToolbar = false,
   options,

@@ -9,12 +9,30 @@ import { Fieldset, FieldsetLegend } from '@tc96/ui/fieldset'
 import { Label } from '@tc96/ui/label'
 import { Radio, RadioGroup } from '@tc96/ui/radio-group'
 import { useId } from 'react'
-import type { RadioGroupControls } from './radio-group-controls.ts'
 import {
   disabledFramework,
   frameworks,
   type RadioOption,
+  type SelectionValue,
 } from './radio-group-variants.ts'
+
+export interface RadioGroupControls {
+  defaultValue: SelectionValue
+  description: boolean
+  disabled: boolean
+  disabledItem: boolean
+  invalid: boolean
+  label: string
+}
+
+export const radioGroupControlArgs: RadioGroupControls = {
+  defaultValue: 'next',
+  description: false,
+  disabled: false,
+  disabledItem: false,
+  invalid: false,
+  label: 'Framework',
+}
 
 interface ComposedRadioGroupProps
   extends Omit<RadioGroupControls, 'defaultValue'> {

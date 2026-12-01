@@ -4,6 +4,18 @@ import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import * as React from "react";
 import { cn } from "@tc96/utils";
 
+export interface SliderProps extends SliderPrimitive.Root.Props {
+  /**
+   * Returns the accessible name of each thumb from its index.
+   * Needed when no visible label names the slider.
+   */
+  getAriaLabel?: SliderPrimitive.Thumb.Props["getAriaLabel"];
+}
+
+/**
+ * A draggable control for a number or a range. One thumb is rendered per entry of `value` or `defaultValue`, so a two-value array gives a range slider.
+ * It takes the full width of its container; `SliderValue` can be placed as a child to show the current value.
+ */
 export function Slider({
   className,
   getAriaLabel,
@@ -13,8 +25,7 @@ export function Slider({
   min = 0,
   max = 100,
   ...props
-}: SliderPrimitive.Root.Props &
-  Pick<SliderPrimitive.Thumb.Props, "getAriaLabel">): React.ReactElement {
+}: SliderProps): React.ReactElement {
   const _values = React.useMemo(() => {
     if (value !== undefined) {
       return Array.isArray(value) ? value : [value];
@@ -63,6 +74,7 @@ export function Slider({
   );
 }
 
+/** The current value as text, aligned to the end of its row. Render it as a child of `Slider`. */
 export function SliderValue({
   className,
   ...props

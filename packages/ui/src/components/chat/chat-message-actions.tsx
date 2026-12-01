@@ -14,10 +14,15 @@ import {
 import { useChatPopupDismissal } from "./hooks/use-chat-popup-dismissal";
 
 export type ChatMessageActionToolbarProps = {
+/** Side of the message the toolbar belongs to; the overflow menu opens aligned to the start for `outgoing` and to the end for `incoming`. */
   side: "incoming" | "outgoing";
+/** Accessible name of the toolbar. */
   toolbarLabel: string;
+/** Renders the reaction picker as the first toolbar item. It receives the toolbar ref so the picker can anchor to it. */
   reactionPicker?: (toolbarRef: RefObject<HTMLDivElement | null>) => ReactNode;
+/** Ref to the overflow menu trigger, for a caller that needs to return focus or measure it. The toolbar uses its own ref when none is passed. */
   menuTriggerRef?: RefObject<HTMLButtonElement | null>;
+/** Where focus goes when the overflow menu closes. Ignored (focus is not moved) when the menu was dismissed by a press or focus outside it. */
   menuFinalFocus?: ComponentProps<typeof MenuPopup>["finalFocus"];
 } & (
   | { onReply: () => void; replyLabel: string; replyTooltip: string }
@@ -28,6 +33,11 @@ export type ChatMessageActionToolbarProps = {
     | { menuChildren?: never; moreLabel?: never; moreTooltip?: never }
   );
 
+/**
+ * The row of hover actions for one message: an optional reaction picker, a reply button and an overflow menu.
+ * Each of reply and the menu needs its labels together with its handler or content. It renders nothing when none of the three is given.
+ * It is hidden until the message group is hovered or focused, and always visible on coarse pointers or while a popup is open.
+ */
 export function ChatMessageActionToolbar({
   side,
   toolbarLabel,

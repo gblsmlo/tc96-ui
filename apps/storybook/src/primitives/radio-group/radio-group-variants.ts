@@ -26,18 +26,4 @@ export type FrameworkValue = (typeof frameworks)[number]['value']
 
 export type SelectionValue = FrameworkValue | 'none'
 
-export const selectionValues: SelectionValue[] = [
-  'next',
-  'vite',
-  'astro',
-  'none',
-]
-
-export const selectionLabels: Record<SelectionValue, string> = {
-  astro: 'Astro',
-  next: 'Next.js',
-  none: 'None',
-  vite: 'Vite',
-}
-
 export const disabledFramework: FrameworkValue = 'vite'

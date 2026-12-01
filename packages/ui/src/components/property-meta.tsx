@@ -11,10 +11,13 @@ export { type PropertyTone, propertyToneClassName }
 export type PropertyMeta = VocabularyAppearance
 
 export interface PropertyMetaIconProps {
+  /** Classes added after the tone color. */
   className?: string
+  /** Icon, tone and weight of the property, taken from the vocabulary. */
   meta: PropertyMeta
 }
 
+/** The icon of a property or status, colored by its tone and hidden from assistive technology; pair it with a text label. */
 export function PropertyMetaIcon({
   className,
   meta,

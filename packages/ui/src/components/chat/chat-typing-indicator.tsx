@@ -14,10 +14,13 @@ export type ChatTypingIndicatorProps = Omit<
   ComponentProps<"div">,
   "children"
 > & {
+/** Text shown beside the dots, such as who is typing. It is the part read by assistive technology; the dots are hidden from it. */
   label: string;
+/** Whether the indicator shows. Changing it animates the height open or closed. Defaults to `true`. */
   visible?: boolean;
 };
 
+/** Three bouncing dots and a label, shown while someone is typing, announced as a status. With reduced motion the dots stay still. */
 export function ChatTypingIndicator({
   label,
   visible = true,

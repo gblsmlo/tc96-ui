@@ -21,17 +21,30 @@ export type ChatReplyTarget = {
 };
 
 export type ChatReplyPreviewProps = {
+/** The message being replied to: its source element, the bubble width to reproduce and whether it starts a run. The preview animates from the source's position. */
   target: ChatReplyTarget;
+/** Side of the replied message; `outgoing` hides the avatar and aligns the preview to the end. */
   side: "incoming" | "outgoing";
+/** Avatar of an incoming message. Faded out on exit unless the message starts a run. */
   avatar?: ReactNode;
+/** Author name. It replaces `replyLabel` in the same line while the preview leaves. */
   author: ReactNode;
+/** Status line shown above the bubble while the preview is open, announced with `role="status"`. */
   replyLabel: ReactNode;
+/** Accessible name and tooltip of the buttons that cancel the reply: the backdrop and the close button. */
   cancelLabel: string;
+/** The content of the replied message, rendered in a bubble. */
   children: ReactNode;
+/** Holds why the preview is being removed. `"cancel"` slides the bubble back to its source; `"send"` fades it out. Set it before unmounting. */
   dismissalRef: RefObject<"cancel" | "send">;
+/** Called when the backdrop or the close button is pressed. */
   onCancel: () => void;
 };
 
+/**
+ * A focus overlay over the conversation that lifts a copy of the replied message above a blurred backdrop.
+ * It fills its positioned parent, and must be a direct child of `AnimatePresence` so its exit animation can finish.
+ */
 export function ChatReplyPreview({
   target,
   side,

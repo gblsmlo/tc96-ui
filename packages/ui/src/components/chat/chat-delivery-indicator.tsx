@@ -5,10 +5,13 @@ import type { ReactElement } from "react";
 import { cn } from "@tc96/utils";
 
 export type ChatDeliveryIndicatorProps = {
+/** Delivery step, shown as an icon: a clock, one check, two checks (`delivered`), two tinted checks (`read`) or a warning (`failed`). */
   status: "sending" | "sent" | "delivered" | "read" | "failed";
+/** Text for the icon, used as its accessible name and tooltip. */
   label: string;
 };
 
+/** An icon that tells a screen reader and a hover tooltip where a sent message is in delivery. */
 export function ChatDeliveryIndicator({
   status,
   label,

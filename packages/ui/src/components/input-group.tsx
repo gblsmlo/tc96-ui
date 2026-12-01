@@ -27,6 +27,10 @@ const inputGroupAddonVariants = cva(
   },
 );
 
+/**
+ * One bordered box around an input or textarea with addons on its sides.
+ * It draws the border, the focus ring and the invalid and disabled states from the control inside, which is rendered without its own chrome. Has `role="group"`; give it an `aria-label` when the group has no visible name.
+ */
 export function InputGroup({
   className,
   ...props
@@ -44,12 +48,18 @@ export function InputGroup({
   );
 }
 
+/**
+ * A slot beside the control for an icon, text, kbd, badge or button.
+ * Clicking its empty area focuses the control, while a button or link inside keeps its own click.
+ */
 export function InputGroupAddon({
   className,
   align = "inline-start",
   ...props
-}: React.ComponentProps<"div"> &
-  VariantProps<typeof inputGroupAddonVariants>): React.ReactElement {
+}: React.ComponentProps<"div"> & {
+  /** Where the addon sits: beside the control (`inline-start`, `inline-end`) or on its own row above or below it (`block-start`, `block-end`). */
+  align?: VariantProps<typeof inputGroupAddonVariants>["align"];
+}): React.ReactElement {
   return (
     <div
       className={cn(inputGroupAddonVariants({ align }), className)}
@@ -77,6 +87,7 @@ export function InputGroupAddon({
   );
 }
 
+/** Muted text inside an addon, such as a prefix, a suffix or a character count. Truncates when it overflows. */
 export function InputGroupText({
   className,
   ...props
@@ -92,6 +103,7 @@ export function InputGroupText({
   );
 }
 
+/** The `Input` of the group, rendered `unstyled` so the group draws the border. Takes the props of `Input`. */
 export function InputGroupInput({
   className,
   ...props
@@ -99,6 +111,7 @@ export function InputGroupInput({
   return <Input className={className} unstyled {...props} />;
 }
 
+/** The `Textarea` of the group, rendered `unstyled` so the group draws the border. Takes the props of `Textarea`. */
 export function InputGroupTextarea({
   className,
   ...props

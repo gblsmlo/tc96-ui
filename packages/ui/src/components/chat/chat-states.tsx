@@ -20,12 +20,17 @@ import {
 } from "./chat-message-layout";
 
 export type ChatEmptyStateProps = {
+/** Heading of the empty state. */
   title: ReactNode;
+/** Supporting text under the title. */
   description: ReactNode;
+/** Icon shown in a framed media slot above the title. */
   icon: ReactNode;
+/** Actions or extra content under the description. The slot is not rendered when empty. */
   children?: ReactNode;
 };
 
+/** What a conversation shows when it has no messages, announced as a status. */
 export function ChatEmptyState({
   title,
   description,
@@ -55,11 +60,14 @@ const LOADING_ROWS = [
   { id: "fourth", side: "outgoing" },
 ] as const;
 
+/** Four skeleton messages, alternating incoming and outgoing, shown while a conversation loads. Announced as a status with `label`. */
 export function ChatLoadingState({
   label,
   children,
 }: {
+/** Text read by assistive technology while loading; the skeleton rows are hidden from it. */
   label: string;
+/** Extra content rendered after the skeleton rows. */
   children?: ReactNode;
 }): ReactElement {
   return (
@@ -97,13 +105,17 @@ export function ChatLoadingState({
   );
 }
 
+/** A full-width bar with a title, a description and an optional action, for a state of the conversation such as being offline. Announced as a status. */
 export function ChatStatusBar({
   title,
   description,
   action,
 }: {
+/** Bold first line of the bar. */
   title: ReactNode;
+/** Muted second line of the bar. */
   description: ReactNode;
+/** Content at the end of the bar, such as a button. */
   action?: ReactNode;
 }): ReactElement {
   return (

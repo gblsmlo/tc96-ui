@@ -1,10 +1,6 @@
-export const sliderOrientations = ['horizontal', 'vertical'] as const
+export type SliderOrientation = 'horizontal' | 'vertical'
 
-export type SliderOrientation = (typeof sliderOrientations)[number]
-
-export const sliderThumbAlignments = ['edge', 'center'] as const
-
-export type SliderThumbAlignment = (typeof sliderThumbAlignments)[number]
+export type SliderThumbAlignment = 'edge' | 'center' | 'edge-client-only'
 
 export const singleDefaultValue = 50
 

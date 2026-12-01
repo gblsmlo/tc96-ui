@@ -18,6 +18,7 @@ export const AlertDialog: typeof AlertDialogPrimitive.Root =
 export const AlertDialogPortal: typeof AlertDialogPrimitive.Portal =
   AlertDialogPrimitive.Portal;
 
+/** The element that opens the dialog; pass `render` to use your own button. */
 export function AlertDialogTrigger(
   props: AlertDialogPrimitive.Trigger.Props,
 ): React.ReactElement {
@@ -26,6 +27,7 @@ export function AlertDialogTrigger(
   );
 }
 
+/** The dimmed, blurred layer behind the dialog. `AlertDialogPopup` already renders it. */
 export function AlertDialogBackdrop({
   className,
   ...props
@@ -42,6 +44,7 @@ export function AlertDialogBackdrop({
   );
 }
 
+/** The fixed full-screen grid that centers the popup. `AlertDialogPopup` already renders it. */
 export function AlertDialogViewport({
   className,
   ...props
@@ -97,6 +100,7 @@ export function AlertDialogPopup({
   );
 }
 
+/** The block that holds the title and the description: centered below `sm`, start-aligned from `sm` up. */
 export function AlertDialogHeader({
   className,
   ...props
@@ -136,6 +140,7 @@ export function AlertDialogFooter({
   );
 }
 
+/** The dialog's accessible name, in the heading font. */
 export function AlertDialogTitle({
   className,
   ...props
@@ -149,6 +154,7 @@ export function AlertDialogTitle({
   );
 }
 
+/** The supporting text in muted color; it is the dialog's accessible description. */
 export function AlertDialogDescription({
   className,
   ...props

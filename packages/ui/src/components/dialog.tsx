@@ -9,26 +9,32 @@ import { cn } from "@tc96/utils";
 import { Button } from "@tc96/ui/button";
 import { ScrollArea } from "@tc96/ui/scroll-area";
 
+/** Creates a handle that links a `DialogTrigger` placed outside `Dialog` to its dialog. */
 export const DialogCreateHandle: typeof DialogPrimitive.createHandle =
   DialogPrimitive.createHandle;
 
+/** Root of the dialog. Holds the open state and renders nothing itself; modal by default, so focus stays inside and the page behind is inert. */
 export const Dialog: typeof DialogPrimitive.Root = DialogPrimitive.Root;
 
+/** Portal that mounts the popup at the end of the document body. `DialogPopup` already wraps its content in one. */
 export const DialogPortal: typeof DialogPrimitive.Portal =
   DialogPrimitive.Portal;
 
+/** Element that opens the dialog. Takes `handle` to open a `Dialog` placed elsewhere. Marks itself with `data-popup-open` while the dialog is open. */
 export function DialogTrigger(
   props: DialogPrimitive.Trigger.Props,
 ): React.ReactElement {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
 }
 
+/** Element that closes the dialog; `render` swaps it for a `Button`. */
 export function DialogClose(
   props: DialogPrimitive.Close.Props,
 ): React.ReactElement {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
 }
 
+/** Dimmed, blurred layer behind the popup. `DialogPopup` renders it already. */
 export function DialogBackdrop({
   className,
   ...props
@@ -45,6 +51,7 @@ export function DialogBackdrop({
   );
 }
 
+/** Fixed layer that centers the popup in a three-row grid, so it sits at the top third of the screen. `DialogPopup` renders it already. */
 export function DialogViewport({
   className,
   ...props
@@ -61,6 +68,21 @@ export function DialogViewport({
   );
 }
 
+export interface DialogPopupProps extends DialogPrimitive.Popup.Props {
+  /** Shows the ghost icon button that closes the dialog at the top end, labelled "Close". */
+  showCloseButton?: boolean;
+  /** Below 640px, docks the popup to the bottom edge at full width with a top border; off keeps it floating with a margin. */
+  bottomStickOnMobile?: boolean;
+  /** Props for the close button, such as a different `aria-label`. */
+  closeProps?: DialogPrimitive.Close.Props;
+  /** Props for the portal that holds the popup, such as `container`. */
+  portalProps?: DialogPrimitive.Portal.Props;
+}
+
+/**
+ * The dialog window with its backdrop and viewport. A flex column, so `DialogHeader`, `DialogPanel` and `DialogFooter` stack and only the panel scrolls.
+ * Name it with a `DialogTitle` and describe it with a `DialogDescription`; focus lands on the first focusable part and returns to the trigger on close.
+ */
 export function DialogPopup({
   className,
   children,
@@ -69,12 +91,7 @@ export function DialogPopup({
   closeProps,
   portalProps,
   ...props
-}: DialogPrimitive.Popup.Props & {
-  showCloseButton?: boolean;
-  bottomStickOnMobile?: boolean;
-  closeProps?: DialogPrimitive.Close.Props;
-  portalProps?: DialogPrimitive.Portal.Props;
-}): React.ReactElement {
+}: DialogPopupProps): React.ReactElement {
   return (
     <DialogPortal {...portalProps}>
       <DialogBackdrop />
@@ -111,6 +128,7 @@ export function DialogPopup({
   );
 }
 
+/** Title and description block at the top of the popup, in a column with `gap-2`. */
 export function DialogHeader({
   className,
   render,
@@ -131,14 +149,18 @@ export function DialogHeader({
   });
 }
 
+export interface DialogFooterProps extends useRender.ComponentProps<"div"> {
+  /** `default` adds a top border, a muted background and its own vertical padding; `bare` leaves the footer on the popup background. */
+  variant?: "default" | "bare";
+}
+
+/** Action row at the bottom of the popup: reversed column on mobile, end-aligned row from 640px. */
 export function DialogFooter({
   className,
   variant = "default",
   render,
   ...props
-}: useRender.ComponentProps<"div"> & {
-  variant?: "default" | "bare";
-}): React.ReactElement {
+}: DialogFooterProps): React.ReactElement {
   const defaultProps = {
     className: cn(
       "flex flex-col-reverse gap-2 px-6 sm:flex-row sm:justify-end sm:rounded-b-[calc(var(--radius-2xl)-1px)]",
@@ -157,6 +179,7 @@ export function DialogFooter({
   });
 }
 
+/** The heading that names the dialog for assistive technology. */
 export function DialogTitle({
   className,
   ...props
@@ -170,6 +193,7 @@ export function DialogTitle({
   );
 }
 
+/** Muted text that describes the dialog; announced as its accessible description. */
 export function DialogDescription({
   className,
   ...props
@@ -183,14 +207,18 @@ export function DialogDescription({
   );
 }
 
+export interface DialogPanelProps extends useRender.ComponentProps<"div"> {
+  /** Fades the edges where content overflows the scroll area. */
+  scrollFade?: boolean;
+}
+
+/** Scrollable body between the header and the footer; the popup never grows past the viewport, so long content scrolls here. */
 export function DialogPanel({
   className,
   scrollFade = true,
   render,
   ...props
-}: useRender.ComponentProps<"div"> & {
-  scrollFade?: boolean;
-}): React.ReactElement {
+}: DialogPanelProps): React.ReactElement {
   const defaultProps = {
     className: cn(
       "p-6 in-[[data-slot=dialog-popup]:has([data-slot=dialog-header])]:pt-1 in-[[data-slot=dialog-popup]:has([data-slot=dialog-footer]:not(.border-t))]:pb-1",

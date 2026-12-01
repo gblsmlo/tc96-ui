@@ -4,6 +4,10 @@ import { Switch as SwitchPrimitive } from "@base-ui/react/switch";
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/**
+ * An on/off toggle with a sliding thumb, exposed as a `switch`.
+ * Name it with a wrapping or `htmlFor` `Label`, or with `aria-label` when no text is visible.
+ */
 export function Switch({
   className,
   ...props

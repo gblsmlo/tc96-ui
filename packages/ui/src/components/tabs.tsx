@@ -16,6 +16,10 @@ type TabsSize = SegmentedControlSize;
 const TabsListContext: React.Context<TabsSize> =
   React.createContext<TabsSize>("default");
 
+/**
+ * The root of a set of tabs. Lays the list and the panel out in a column, or in a row when `orientation="vertical"`.
+ * Uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`. Arrow keys move between tabs.
+ */
 export function Tabs({
   className,
   ...props
@@ -32,16 +36,24 @@ export function Tabs({
   );
 }
 
+export interface TabsListProps extends TabsPrimitive.List.Props {
+  /** The size of every tab in the list, unless a tab sets its own. */
+  size?: TabsSize;
+  /** `"default"` draws a muted pill with a raised indicator; `"underline"` draws plain tabs with a line under the active one. */
+  variant?: TabsVariant;
+}
+
+/**
+ * The row (or column) of tabs, with an indicator that slides to the active tab.
+ * It sets `data-size` and passes its size down to every `TabsTab`.
+ */
 export function TabsList({
   variant = "default",
   size = "default",
   className,
   children,
   ...props
-}: TabsPrimitive.List.Props & {
-  size?: TabsSize;
-  variant?: TabsVariant;
-}): React.ReactElement {
+}: TabsListProps): React.ReactElement {
   return (
     <TabsPrimitive.List
       className={cn(
@@ -72,13 +84,17 @@ export function TabsList({
   );
 }
 
+export interface TabsTabProps extends TabsPrimitive.Tab.Props {
+  /** Overrides the size set by the `TabsList`. */
+  size?: TabsSize;
+}
+
+/** One tab button. Its `value` selects the `TabsPanel` with the same `value`. Also exported as `TabsTrigger`. */
 export function TabsTab({
   className,
   size,
   ...props
-}: TabsPrimitive.Tab.Props & {
-  size?: TabsSize;
-}): React.ReactElement {
+}: TabsTabProps): React.ReactElement {
   const contextSize: TabsSize = React.useContext(TabsListContext);
   const resolvedSize: TabsSize = size ?? contextSize;
 
@@ -97,6 +113,7 @@ export function TabsTab({
   );
 }
 
+/** The content of one tab, shown while its `value` is active. Also exported as `TabsContent`. */
 export function TabsPanel({
   className,
   ...props

@@ -2,8 +2,25 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/ui/field'
 import { Label } from '@tc96/ui/label'
 import { Switch } from '@tc96/ui/switch'
 import { useId } from 'react'
-import type { SwitchControls } from './switch-controls.ts'
-import { switchSizeClasses } from './switch-variants.ts'
+import { type SwitchSizeName, switchSizeClasses } from './switch-variants.ts'
+
+export interface SwitchControls {
+  checked: boolean
+  description: string
+  disabled: boolean
+  label: string
+  readOnly: boolean
+  size: SwitchSizeName
+}
+
+export const switchControlArgs: SwitchControls = {
+  checked: false,
+  description: '',
+  disabled: false,
+  label: 'Label text',
+  readOnly: false,
+  size: 'default',
+}
 
 interface ComposedSwitchProps extends SwitchControls {
   onCheckedChange?: (checked: boolean) => void

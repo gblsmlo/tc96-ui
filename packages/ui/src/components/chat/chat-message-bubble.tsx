@@ -9,13 +9,19 @@ export type ChatMessageBubbleProps = Omit<
   ChatBubbleProps,
   "align" | "variant" | "grouped" | "render"
 > & {
+/** `outgoing` is the stronger tint with the top end corner squared; `incoming` is the muted tint with the top start corner squared. */
   side: "incoming" | "outgoing";
+/** Whether this is the first bubble of a run from one author. When `false` every corner is rounded. Defaults to `true`. */
   firstInGroup?: boolean;
+/** Plays a short scale-in when the bubble mounts. Skipped when the user prefers reduced motion. */
   animateEntrance?: boolean;
+/** Plays a brief pulse and ring to draw attention, such as after jumping to a replied message. Under reduced motion only the ring shows, without the pulse. */
   highlighted?: boolean;
+/** Called when the bubble's scale animation ends. */
   onAnimationComplete?: () => void;
 };
 
+/** A `ChatBubble` for a message, with the side, run position and attention animations already mapped to its look. */
 export function ChatMessageBubble({
   side,
   firstInGroup = true,

@@ -13,7 +13,31 @@ import {
   PopoverTrigger,
 } from '@tc96/ui/popover'
 import { useRef, useState } from 'react'
-import { type PopoverControls, popoverControlArgs } from './popover-controls.ts'
+
+interface PopoverControls {
+  align: 'start' | 'center' | 'end'
+  alignOffset: number
+  closeButton: boolean
+  description: string
+  side: 'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'
+  sideOffset: number
+  title: string
+  tooltipStyle: boolean
+  trigger: string
+}
+
+export const popoverControlArgs: PopoverControls = {
+  align: 'center',
+  alignOffset: 0,
+  closeButton: false,
+  description:
+    'Short content that belongs to the trigger and closes when the user moves on.',
+  side: 'bottom',
+  sideOffset: 4,
+  title: 'Details',
+  tooltipStyle: false,
+  trigger: 'Open popover',
+}
 
 export type PopoverOpenChange = (
   open: boolean,

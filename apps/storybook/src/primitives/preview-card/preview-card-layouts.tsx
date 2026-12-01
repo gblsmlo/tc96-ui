@@ -6,11 +6,29 @@ import {
   PreviewCardPrimitive,
   PreviewCardTrigger,
 } from '@tc96/ui/preview-card'
-import { useState } from 'react'
-import {
-  type PreviewCardControls,
-  previewCardControlArgs,
-} from './preview-card-controls.ts'
+import { type ComponentProps, useState } from 'react'
+
+interface PreviewCardControls {
+  align: 'start' | 'center' | 'end'
+  avatar: boolean
+  description: string
+  element: 'link' | 'button'
+  open: boolean
+  sideOffset: number
+  title: string
+  trigger: string
+}
+
+export const previewCardControlArgs: PreviewCardControls = {
+  align: 'center',
+  avatar: false,
+  description: 'Summarize what the link leads to, so a hover answers it.',
+  element: 'link',
+  open: true,
+  sideOffset: 4,
+  title: 'Preview title',
+  trigger: 'Hover this link',
+}
 
 export const previewCardLinkClassName =
   'font-medium underline underline-offset-4'
@@ -18,7 +36,7 @@ export const previewCardLinkClassName =
 interface ComposedPreviewCardProps extends PreviewCardControls {
   closeDelay?: number
   delay?: number
-  onOpenChange?: (open: boolean) => void
+  onOpenChange?: ComponentProps<typeof PreviewCard>['onOpenChange']
 }
 
 export const ComposedPreviewCard = ({

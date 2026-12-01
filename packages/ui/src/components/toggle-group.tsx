@@ -18,6 +18,18 @@ export const ToggleGroupContext: React.Context<
   variant: "default",
 });
 
+export interface ToggleGroupProps
+  extends ToggleGroupPrimitive.Props,
+    VariantProps<typeof toggleVariants> {
+  /** Visual style given to every item: `default` leaves a 2px gap, `outline` joins the items into one bordered strip. */
+  variant?: "default" | "outline";
+  /** Size given to every item. */
+  size?: "default" | "lg" | "sm";
+}
+
+/**
+ * A group of `ToggleGroupItem` toggle buttons with one roving tab stop and arrow-key focus. The group gives its `variant` and `size` to every item through context. Name it with `aria-label`; `multiple` allows several pressed items.
+ */
 export function ToggleGroup({
   className,
   variant = "default",
@@ -25,8 +37,7 @@ export function ToggleGroup({
   orientation = "horizontal",
   children,
   ...props
-}: ToggleGroupPrimitive.Props &
-  VariantProps<typeof toggleVariants>): React.ReactElement {
+}: ToggleGroupProps): React.ReactElement {
   return (
     <ToggleGroupPrimitive
       className={cn(
@@ -54,14 +65,25 @@ export function ToggleGroup({
   );
 }
 
+export interface ToggleGroupItemProps
+  extends TogglePrimitive.Props,
+    VariantProps<typeof toggleVariants> {
+  /** Visual style; the value set on the group wins. */
+  variant?: "default" | "outline";
+  /** Size; the value set on the group wins. */
+  size?: "default" | "lg" | "sm";
+}
+
+/**
+ * One toggle of a `ToggleGroup`, identified by `value`. It takes the group's `variant` and `size`.
+ */
 export function ToggleGroupItem({
   className,
   children,
   variant,
   size,
   ...props
-}: TogglePrimitive.Props &
-  VariantProps<typeof toggleVariants>): React.ReactElement {
+}: ToggleGroupItemProps): React.ReactElement {
   const context = React.useContext(ToggleGroupContext);
 
   const resolvedVariant = context.variant || variant;
@@ -81,13 +103,14 @@ export function ToggleGroupItem({
   );
 }
 
+/**
+ * A divider between two items of a `ToggleGroup`. Use `orientation="horizontal"` in a vertical group. Arrow keys skip it.
+ */
 export function ToggleGroupSeparator({
   className,
   orientation = "vertical",
   ...props
-}: {
-  className?: string;
-} & React.ComponentProps<typeof Separator>): React.ReactElement {
+}: React.ComponentProps<typeof Separator>): React.ReactElement {
   return (
     <Separator
       className={cn(

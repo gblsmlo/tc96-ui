@@ -10,16 +10,23 @@ import { ChatJumpToLatestButton } from "./chat-jump-to-latest-button";
 import type { ChatScrollController } from "./hooks/use-chat-scroll";
 
 export type ChatConversationProps = ComponentProps<"div"> & {
+/** The controller from `useChatScroll`; it owns the viewport ref and the jump button state. */
   scroll: ChatScrollController;
+/** Accessible name of the message log. */
   label: string;
+/** Content of the jump-to-latest button, shown while the user is scrolled away from the end. */
   jumpLabel: ReactNode;
+/** Classes for the element that wraps the messages, which has horizontal and bottom padding. */
   contentClassName?: string;
+/** Content rendered over the conversation, outside the scroll area. */
   overlay?: ReactNode;
+/** Makes the scroll area `inert` and hides the jump button, for a conversation that must not be used right now. */
   inactive?: boolean;
   /** "off" when the caller announces arrivals itself, e.g. so paged-in history isn't read out. */
   live?: "polite" | "off";
 };
 
+/** The scrollable message log (`role="log"`) with edge fades and a button to jump back to the latest message. The parent must give it a height. */
 export function ChatConversation({
   scroll,
   label,

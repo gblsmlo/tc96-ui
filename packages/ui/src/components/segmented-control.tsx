@@ -25,15 +25,22 @@ export const segmentedControlIndicatorSurfaceClassName =
 const SegmentedControlContext: React.Context<SegmentedControlSize> =
   React.createContext<SegmentedControlSize>("default");
 
+export interface SegmentedControlProps
+  extends useRender.ComponentProps<"div"> {
+  /** Height and padding of the root and of every item that sets no size. */
+  size?: SegmentedControlSize;
+}
+
+/**
+ * A pill with a sliding indicator behind the active item. It renders a `div`; pass `render` to make it a Base UI radio group, a toggle group or a `nav` of links. The indicator follows the item with `data-checked`, `aria-current="page"` or `data-pressed`, and hides when none is active. Name it with `aria-label`.
+ */
 export function SegmentedControl({
   className,
   children,
   render,
   size = "default",
   ...props
-}: useRender.ComponentProps<"div"> & {
-  size?: SegmentedControlSize;
-}): React.ReactElement {
+}: SegmentedControlProps): React.ReactElement {
   const defaultProps = {
     children: (
       <>
@@ -62,14 +69,21 @@ export function SegmentedControl({
   );
 }
 
+export interface SegmentedControlItemProps
+  extends useRender.ComponentProps<"button"> {
+  /** Size of this item; defaults to the `size` of the enclosing `SegmentedControl`. */
+  size?: SegmentedControlSize;
+}
+
+/**
+ * One option of a `SegmentedControl`. It renders a `button` of `type="button"`; pass `render` to make it a radio, a toggle or a link, which then carries the state the indicator follows.
+ */
 export function SegmentedControlItem({
   className,
   render,
   size,
   ...props
-}: useRender.ComponentProps<"button"> & {
-  size?: SegmentedControlSize;
-}): React.ReactElement {
+}: SegmentedControlItemProps): React.ReactElement {
   const contextSize = React.useContext(SegmentedControlContext);
   const resolvedSize = size ?? contextSize;
 

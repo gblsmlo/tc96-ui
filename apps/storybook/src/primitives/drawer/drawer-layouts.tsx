@@ -25,16 +25,47 @@ import {
   DrawerMenuTrigger,
   DrawerPanel,
   DrawerPopup,
+  type DrawerPosition,
   DrawerTitle,
   DrawerTrigger,
+  type DrawerVariant,
 } from '@tc96/ui/drawer'
-import { useState } from 'react'
-import { type DrawerControls, drawerControlArgs } from './drawer-controls.ts'
+import { type ComponentProps, useState } from 'react'
+
+export interface DrawerControls {
+  actionLabel: string
+  body: string
+  cancelLabel: string
+  description: string
+  footer: boolean
+  footerVariant: 'default' | 'bare'
+  position: DrawerPosition
+  showBar: boolean
+  showCloseButton: boolean
+  title: string
+  trigger: string
+  variant: DrawerVariant
+}
+
+export const drawerControlArgs: DrawerControls = {
+  actionLabel: 'Save',
+  body: 'Place the form or the details of the record here.',
+  cancelLabel: 'Cancel',
+  description: 'Describe what the drawer holds and what saving does.',
+  footer: true,
+  footerVariant: 'default',
+  position: 'bottom',
+  showBar: true,
+  showCloseButton: false,
+  title: 'Edit details',
+  trigger: 'Open drawer',
+  variant: 'default',
+}
 
 interface ComposedDrawerProps extends DrawerControls {
   defaultOpen?: boolean
   onAction?: () => void
-  onOpenChange?: (open: boolean) => void
+  onOpenChange?: ComponentProps<typeof Drawer>['onOpenChange']
 }
 
 export const ComposedDrawer = ({
@@ -104,13 +135,15 @@ const LongContent = () => (
 )
 
 interface ScrollingPanelDrawerProps {
+  defaultOpen?: boolean
   scrollable?: boolean
 }
 
 export const ScrollingPanelDrawer = ({
+  defaultOpen = true,
   scrollable = true,
 }: Readonly<ScrollingPanelDrawerProps>) => (
-  <Drawer defaultOpen>
+  <Drawer defaultOpen={defaultOpen}>
     <DrawerTrigger render={<Button variant="outline" />}>
       {drawerControlArgs.trigger}
     </DrawerTrigger>
@@ -134,8 +167,10 @@ export const ScrollingPanelDrawer = ({
 
 export const snapPoints = ['300px', 1]
 
-export const SnapPointsDrawer = () => (
-  <Drawer defaultOpen snapPoints={snapPoints}>
+export const SnapPointsDrawer = ({
+  defaultOpen = true,
+}: Readonly<{ defaultOpen?: boolean }>) => (
+  <Drawer defaultOpen={defaultOpen} snapPoints={snapPoints}>
     <DrawerTrigger render={<Button variant="outline" />}>
       {drawerControlArgs.trigger}
     </DrawerTrigger>
@@ -151,7 +186,9 @@ export const SnapPointsDrawer = () => (
   </Drawer>
 )
 
-export const DetachedTriggerDrawer = () => {
+export const DetachedTriggerDrawer = ({
+  defaultOpen = true,
+}: Readonly<{ defaultOpen?: boolean }>) => {
   const [handle] = useState(() => DrawerCreateHandle())
 
   return (
@@ -159,7 +196,7 @@ export const DetachedTriggerDrawer = () => {
       <DrawerTrigger handle={handle} render={<Button variant="outline" />}>
         {drawerControlArgs.trigger}
       </DrawerTrigger>
-      <Drawer defaultOpen handle={handle}>
+      <Drawer defaultOpen={defaultOpen} handle={handle}>
         <DrawerPopup showBar>
           <DrawerHeader>
             <DrawerTitle>{drawerControlArgs.title}</DrawerTitle>
@@ -186,8 +223,10 @@ export const nestedTitle = 'Confirm details'
 
 export const nestedTrigger = 'Continue'
 
-export const NestedDrawer = () => (
-  <Drawer defaultOpen>
+export const NestedDrawer = ({
+  defaultOpen = true,
+}: Readonly<{ defaultOpen?: boolean }>) => (
+  <Drawer defaultOpen={defaultOpen}>
     <DrawerTrigger render={<Button variant="outline" />}>
       {drawerControlArgs.trigger}
     </DrawerTrigger>
@@ -232,15 +271,17 @@ export const menuMoveTitle = 'Move to'
 const folders = ['Inbox', 'Archive', 'Shared']
 
 interface MenuDrawerProps {
+  defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   onSelect?: (item: string) => void
 }
 
 export const MenuDrawer = ({
+  defaultOpen = true,
   onOpenChange,
   onSelect,
 }: Readonly<MenuDrawerProps>) => (
-  <Drawer defaultOpen onOpenChange={onOpenChange}>
+  <Drawer defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
     <DrawerTrigger render={<Button variant="outline" />}>
       {drawerControlArgs.trigger}
     </DrawerTrigger>
@@ -297,16 +338,18 @@ export const MenuDrawer = ({
 const playlists = ['Morning run', 'Focus', 'Road trip']
 
 interface SongActionsDrawerProps {
+  defaultOpen?: boolean
   onDownload?: () => void
 }
 
 export const SongActionsDrawer = ({
+  defaultOpen = true,
   onDownload,
 }: Readonly<SongActionsDrawerProps>) => {
   const [quality, setQuality] = useState('high')
 
   return (
-    <Drawer defaultOpen>
+    <Drawer defaultOpen={defaultOpen}>
       <DrawerTrigger render={<Button variant="outline" />}>
         Song options
       </DrawerTrigger>

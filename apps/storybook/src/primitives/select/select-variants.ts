@@ -47,3 +47,35 @@ export const selectValueNames: string[] = [
   'none',
   ...selectOptions.map((option) => option.value),
 ]
+
+export interface SelectControls {
+  align: SelectAlignName
+  alignItemWithTrigger: boolean
+  disabled: boolean
+  groups: boolean
+  icon: boolean
+  invalid: boolean
+  label: string
+  multiple: boolean
+  open: boolean
+  placeholder: string
+  side: SelectSideName
+  size: SelectSizeName
+  value: string
+}
+
+export const selectControlArgs: SelectControls = {
+  align: 'start',
+  alignItemWithTrigger: false,
+  disabled: false,
+  groups: false,
+  icon: false,
+  invalid: false,
+  label: 'Framework',
+  multiple: false,
+  open: false,
+  placeholder: 'Select a framework',
+  side: 'bottom',
+  size: 'default',
+  value: 'none',
+}
