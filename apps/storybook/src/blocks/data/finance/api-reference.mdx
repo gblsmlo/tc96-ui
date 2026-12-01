@@ -1,0 +1,129 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as ApiReferenceStories from './api-reference.stories.tsx'
+
+<Meta of={ApiReferenceStories} name="API Reference" />
+
+# Finance
+
+The one collection block of the finance domain. `context` picks what it lists: `entries` (Lançamentos), `receivables` (Cobrança), `statement` (Extrato), `clientMoney` (Valores de clientes) or `payments` (Pagamentos). Every context renders as a table with the same toolbar, so a law firm app keeps one layout for every finance screen. Install it with `npx @tc96/cli add finance`.
+
+The block is controlled and renders what it gets. It does **not** filter, sort or page `records`: view, sort, every filter, the selection and the page are a value and a callback, and the consumer sends each change to its server and passes the resulting page back, with `filtered` saying whether a filter is active. Without the value the block keeps it locally. Owners, clients, cases, accounts, categories and periods are workspace catalogs passed as `{ id, label }[]`; the situations, charge statuses, payment statuses and methods are fixed unions whose label, icon and tone come from `@tc96/ui/lib/vocabulary`: a settled entry or payment reads Pago, an open one Em aberto, an overdue one Vencido.
+
+Amounts are integer cents, always positive in `entries`, `receivables`, `clientMoney` and `payments`; in `entries` the sign comes from `kind`. In `statement` the amount carries its sign in the data, because the statement is a ledger. A direction never depends on color alone: the amount shows a `+` or `-`, sets `data-direction` and names itself ("Entrada de R$ 4.500,00", "Saída de R$ 1.250,00").
+
+Each context brings its columns, views, sorts and stage, the field that Agrupar and the stage filter use: Status for `entries`, Cobrança for `receivables`, Status for `payments`. `statement` and `clientMoney` have no stage. The title column is always visible. By default only the columns of `financeDefaultVisibleColumns` show, and every other property stays hidden until the member turns it on in Exibição:
+
+| Context | Visible by default | Hidden by default |
+| --- | --- | --- |
+| `entries` | Descrição, Tipo, Cliente, Caso ou processo, Vencimento, Valor, Status | Tipo de honorário, Responsável, Conta, Categoria |
+| `receivables` | Cliente, Parcela, Valor, Vencimento, Último contato, Cobrança | - |
+| `statement` | Descrição, Data, Tipo, Categoria, Valor, Saldo | Conta de contrapartida, Motivo |
+| `clientMoney` | Cliente, Saldo | - |
+| `payments` | Pagamento, Cliente, Valor, Status, Forma de pagamento, Data | - |
+
+Salvar preferência (rendered with `onSavePreference`) reports a `FinancePreference`, `{ context, groupBy, sort, visibleColumns }`, so the consumer stores one preset per context and passes its values back. The toolbar `left` slot holds the view switcher; on the right sit Exibição, the Exportar button and the create button. The block has no search field.
+
+Exportar renders only with `onExport`, before the create button; in `statement` it reads Exportar mês and `exporting` disables it. `onExportSelected` adds an Exportar item to the `ActionBar` of the selection (`entries`, `receivables`, `payments`). `exportError` shows an alert with Tentar de novo in the `statement`, which calls `onExport` again.
+
+The other pages of `Blocks/Data/Finance`: [Playground](?path=/story/blocks-data-finance-playground--playground) and Layouts, one group per kind of product with complete cases on its own data: [ERP](?path=/story/blocks-data-finance-layouts-erp--entries) (Lançamentos, Pagamentos on A pagar, Extrato bancário), [FinTech](?path=/story/blocks-data-finance-layouts-fintech--payment-history) (Histórico de pagamentos, Extrato bancário) and [LawTech](?path=/story/blocks-data-finance-layouts-lawtech--entries) (Lançamentos, Cobrança, Valores de clientes). ERP and FinTech pass no `cases` and no Tipo de honorário filter.
+
+## Import
+
+```tsx
+import { Finance } from '@tc96/ui/blocks/data/finance'
+```
+
+## Anatomy
+
+<Canvas of={ApiReferenceStories.Anatomy} />
+
+```tsx
+<Finance
+  accounts={accounts}
+  cases={cases}
+  clients={clients}
+  context="entries"
+  counts={page.counts}
+  filtered={hasFilters}
+  onCreate={openNewEntry}
+  onExport={exportEntries}
+  onPageChange={setPage}
+  onSortChange={setSort}
+  onViewChange={setView}
+  owners={owners}
+  page={pageNumber}
+  pageCount={pageCount}
+  records={page.items}
+  view={view}
+/>
+```
+
+## Finance
+
+Shared by every context.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `context` | `FinanceContext` | required | What the block lists; it types `records`, the column ids, the views, the sorts and the stage. |
+| `records` | `FinanceEntry[]`, `FinanceReceivable[]`, `FinanceStatementLine[]`, `FinanceClientBalance[]` or `FinancePayment[]` | required | The page of records of the context, already filtered, sorted and paged. |
+| `visibleColumns`, `onVisibleColumnsChange` | column ids of the context | `financeDefaultVisibleColumns[context]` | The visible columns, in the table order, title included. |
+| `groupBy`, `onGroupByChange` | `'stage' \| 'kind' \| 'client' \| 'case' \| 'owner' \| null` | `null` | The grouping; Agrupar renders with `onGroupByChange`. A grouping the context does not offer is ignored. `collapsedGroupIds` and `onCollapsedGroupIdsChange` hold `stage:<id>`, `kind:<id>`, `client:<id>`, `case:<id>` and `owner:<id>`. |
+| `sort`, `onSortChange` | sort of the context `\| null` | `null` | Ordenar, rendered with `onSortChange`; `null` is Ordem padrão. `statement` has no sorts. |
+| `onSavePreference` | `(preference: FinancePreference) => void` | - | Renders Salvar preferência and reports the context, grouping, sort and visible columns. |
+| `view`, `onViewChange`, `views`, `counts` | view of the context | `'all'` | The fixed views of the switcher and their counts; `views` narrows and orders the ones offered. |
+| `savedViews`, `savedViewId`, `savedViewModified`, `savedViewsLoading`, `savedViewsPending`, `onSavedView*` | as in the other data blocks | - | Minhas visões in the view switcher. |
+| `stageFilter`, `onStageFilterChange` | stage ids of the context | `[]` | The Status or Cobrança filter. |
+| `onStageChange` | `(recordId: string, stage) => void` | - | Makes the Status of `entries` and `payments` and the Cobrança of `receivables` change in the row, as Legal's `onStageChange` does: a plain trigger that reports `(id, stage)` and shows the record's value again when `records` change. It renders only with the callback and the record's boolean (`canEditStatus`; `entries` falls back to `canEdit`); without them the value reads as before. A state derived elsewhere is shown when the record is in it and never offered: `overdue` (from the due date) in `entries`, `failed` in `payments`, `amount_mismatch` and `paid_after_cancel` (set by the provider) in `receivables`. A receivable without a charge reads Sem cobrança and offers nothing. The gate sits in the shared stage field, not in each context. What a derived state can move to: an `overdue` entry (an open entry past its due date, derived by the consumer) is offered Pago, Renegociado and Cancelado, never Em aberto, which would contradict the due date; a `failed` payment is offered Pago, Pendente and Estornado; a charge in `amount_mismatch` or `paid_after_cancel` is offered Ativa, Paga and Cancelado. The record's own state always stays in the list so the trigger can name it. Pagar, Cobrar and the row menu stay. |
+| `ownerFilter`, `onOwnerFilterChange`, `owners`, `ownersLoading` | `string \| null`, `{ id, label }[]`, `boolean` | `null`, `[]`, `false` | The Responsável filter and catalog; only `entries` lists it. |
+| `onOpen` | `(recordId: string) => void` | - | Makes a row open the record. In `statement` it receives the `entryId` of the line, and a line without one does not open. |
+| `onExport` | `() => void` | - | Renders the Exportar button before the create button. |
+| `page`, `pageCount`, `pageSize`, `total`, `onPageChange` | `number` | - | The pagination footer. |
+| `locale`, `timeZone`, `currency` | `string` | `'pt-BR'`, viewer zone, `'BRL'` | Dates and amounts. |
+| `pending`, `error`, `onRetry` | `boolean`, `boolean`, `() => void` | - | The loading contract of the data blocks. |
+| `labels` | `FinanceLabelsOverride` | pt-BR texts | The domain vocabulary (kinds, fee types, situations, charge and payment statuses) and, under `contexts.<context>`, the texts of each context (`columns`, `views`, `sorts`, `empty`, `noResult`, `title`, `create`, `export`). |
+| `className` | `string` | - | Merged into the root classes. |
+
+### Per context
+
+| Context | Prop | Type | Description |
+| --- | --- | --- | --- |
+| `entries` | `onCreate` | `() => void` | Renders Novo lançamento. |
+| `entries` | `clients`, `cases`, `accounts`, `accountsLoading`, `categories` | `{ id, label }[]`; `accounts` are `FinanceAccount[]` (`{ id, label, type }`); `boolean`; categories take `direction?: 'income' \| 'expense'` | The catalogs that `clientId`, `caseId`, `accountId` and `categoryId` point at, and the groupings by client and case. The type icon (Banco, Caixa, Cartão de crédito, Outra) shows beside the account in the Conta column, its select, the A → B text of a transfer, the Conta filter and the Pagar na conta menu, and names itself. The Conta select of an inflow entry does not offer `credit_card` accounts (the one already chosen stays), and neither does Pagar na conta when any settleable entry of the selection is an inflow: one rule serves both, a card is offered only when no selected entry is an inflow. An outflow entry and a transfer are offered every type. A `type` that is missing or unknown at runtime reads as `other` (Outra) everywhere an account is shown or named. Paying the card bill is a transfer from a bank account to the card: the block does nothing special. |
+| `entries` | `typeFilter`, `kindFilter`, `feeTypeFilter`, `accountFilter` and their `on*FilterChange` | `FinanceEntryType`, `FinanceEntryKind`, `FinanceFeeType`, `string`, each `\| null` | Each filter renders with its callback. |
+| `entries` | `onDueChange`, `onAmountChange`, `onOwnerChange`, `onAccountChange`, `onCategoryChange` | `(entryId, value) => void` | In-row edit; each cell edits only on a record whose permission boolean allows it. `onAmountChange` ignores an amount of zero. |
+| `entries` | `selectedIds`, `onSelectedIdsChange`, `onBulkSettle`, `onBulkOwnerChange`, `onBulkDelete`, `onExportSelected` | - | The selection and the actions of its `ActionBar`; Pagar acts only on records with `canSettle`. |
+| `receivables` | `onCreate`, `onContact`, `onIssueCharge`, `onReissueCharge`, `onMarkCollected` | `(receivableId) => void`; `onMarkCollected` takes ids | The row menu and the bulk action; Emitir cobrança shows with `chargeAction: 'issue'`, Reemitir cobrança with `'reissue'`, and Cobrar is disabled without `canContact`. |
+| `receivables` | `selectedIds`, `onSelectedIdsChange`, `onExportSelected` | - | The selection of the table. |
+| `receivables` | `truncated` | `boolean` | Shows the notice that the queue was cut. |
+| `statement` | `accounts`, `accountFilter`, `onAccountFilterChange`, `periods`, `period`, `onPeriodChange` | `FinanceAccount[]`, `{ id, label }[]` | The Conta and Período filters. Conta has no Todos option: pass the account the statement shows in `accountFilter`, and Limpar filtros and the filter count leave it alone. Every other filter starts with Todos. |
+| `statement` | `exporting`, `exportError` | `boolean` | Disables Exportar mês, and shows the alert with Tentar de novo. |
+| `payments` | `methodFilter`, `onMethodFilterChange` | `FinancePaymentMethod \| null` | The Forma de pagamento filter. |
+| `payments` | `selectedIds`, `onSelectedIdsChange`, `onBulkRefund`, `onBulkFlag`, `onExportSelected` | - | The selection and the actions of its `ActionBar`. |
+| `clientMoney` | - | - | No props of its own. |
+
+## Records
+
+| Record | Fields |
+| --- | --- |
+| `FinanceEntry` | `id`, `title`, `kind`, `feeType`, `clientId`, `caseId`, `ownerId`, `accountId`, `counterpartAccountId?`, `categoryId`, `dueOn` (`YYYY-MM-DD`), `amountCents`, `situation`, `updatedAt?`, `canEdit?`, `canEditDue?`, `canEditAmount?`, `canEditStatus?`, `canSettle?` |
+| `FinanceReceivable` | `id`, `title` (the payer), `installment`, `amountCents`, `due` (`{ label, tone }`), `lastContact`, `charge`, `chargeAction`, `chargeFailedOn`, `canContact`, `canEditStatus?` |
+| `FinanceStatementLine` | `id`, `title`, `day`, `kind`, `counterpartAccount`, `counterpartAccountType?` (the type of the counterpart account, for its icon), `category`, `reason`, `amountCents` (signed), `balanceCents`, `entryId` |
+| `FinanceClientBalance` | `id`, `title`, `balanceCents` |
+| `FinancePayment` | `id`, `title`, `client`, `amountCents`, `status`, `method`, `lastFour`, `occurredAt`, `canEditStatus?` |
+
+`canEditDue`, `canEditAmount` and `canEditStatus` fall back to `canEdit` in `entries`; with none of them, the cell is read-only. `canEditStatus` has no fallback in `payments` and `receivables`. A text that depends on a business rule arrives ready (`due`, `lastContact`); the block computes no dates. A day-only date (`YYYY-MM-DD`) shows as that day in any `timeZone`.
+
+## Exports
+
+| Export | Kind | Description |
+| --- | --- | --- |
+| `Finance` | `component` | The finance collection. |
+| `financeContexts` | `const` | The five contexts. |
+| `financeDefaultVisibleColumns`, `financeViews` | `const` | The default columns and the fixed views of each context. |
+| `financeEntryColumns`, `financeReceivableColumns`, `financeStatementColumns`, `financeClientMoneyColumns`, `financePaymentColumns` | `const` | Every column of a context in the table order. |
+| `financeEntryKinds`, `financeEntryTypes`, `financeFeeTypes`, `financeSituations`, `financeChargeStatuses`, `financePaymentStatuses`, `financePaymentMethods` | `const` | The fixed unions in their order. |
+| `financeAccountTypes` | `const` | The account types in their order: `bank`, `cash`, `credit_card`, `other`. |
+| `financeKindDirection` | `const` | The direction (`in`, `out`, `none`) of each entry kind. |
+| `FinanceProps` and one `Finance<Context>Props` per context, the records, column, view and sort unions, `FinancePreference`, `FinanceLabels`, `FinanceLabelsOverride` | `type` | The props, the data and the labels. |
+
+The four balance cards of a statement (Saldo inicial, Entradas, Saídas, Saldo final) are a separate block, [Stats Finance](?path=/docs/blocks-application-stats-finance-api-reference--api-reference), which a page places above the `statement`.

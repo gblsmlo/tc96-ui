@@ -102,6 +102,7 @@ export const blockNames = [
   'stats-5',
   'stats-6',
   'stats-7',
+  'stats-finance',
   'card-1',
   'card-2',
   'card-3',
@@ -186,12 +187,9 @@ export const blockNames = [
   'tasks-3',
   'tasks-4',
   'tasks-5',
-  'finance-1',
-  'finance-2',
-  'finance-3',
-  'finance-4',
   'marketing-1',
   'marketing-2',
+  'finance',
   'legal',
   'inbox-1',
   'crm-1',
@@ -321,6 +319,7 @@ export const blockSources: Record<BlockName, string> = {
   'stats-5': 'application/stats/stats-5',
   'stats-6': 'application/stats/stats-6',
   'stats-7': 'application/stats/stats-7',
+  'stats-finance': 'application/stats/finance',
   'card-1': 'application/card/card-1',
   'card-2': 'application/card/card-2',
   'card-3': 'application/card/card-3',
@@ -405,12 +404,9 @@ export const blockSources: Record<BlockName, string> = {
   'tasks-3': 'data/tasks/tasks-3',
   'tasks-4': 'data/tasks/tasks-4',
   'tasks-5': 'data/tasks/tasks-5',
-  'finance-1': 'data/finance/finance-1',
-  'finance-2': 'data/finance/finance-2',
-  'finance-3': 'data/finance/finance-3',
-  'finance-4': 'data/finance/finance-4',
   'marketing-1': 'data/marketing/marketing-1',
   'marketing-2': 'data/marketing/marketing-2',
+  finance: 'data/finance',
   legal: 'data/legal',
   'inbox-1': 'data/inbox/inbox-1',
   'crm-1': 'data/crm/crm-1',
@@ -501,6 +497,7 @@ export const itemAreas: Partial<Record<ItemName, string[]>> = {
 }
 /** Items installed together with an item, because a block may not import another block. */
 export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
+  finance: ['record-dialog-legal'],
   legal: ['record-dialog-legal'],
 }
 export function isBlock(name: string): name is BlockName {
