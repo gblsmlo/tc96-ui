@@ -11,7 +11,10 @@ const meta = {
     onSave: fn(),
     onSearch: fn(),
   },
-  parameters: { layout: 'padded' },
+  parameters: {
+    docs: { story: { iframeHeight: '640px', inline: false } },
+    layout: 'padded',
+  },
   render: (args) => <ComposedLegalRecordDialog {...args} />,
   tags: ['!autodocs', '!dev'],
   title: 'Blocks/Application/Record Dialog/Legal/API Reference',

@@ -2,6 +2,7 @@ import { Button } from '@tc96/ui/button'
 import { RecordDialog } from '@tc96/ui/patterns/records/dialog/composition/record-dialog/record-dialog'
 import { RecordDialogHeadline } from '@tc96/ui/patterns/records/dialog/composition/record-dialog/record-dialog-headline'
 import { useRecordDraft } from '@tc96/ui/patterns/records/dialog/hooks/use-record-draft'
+import { cn } from '@tc96/utils'
 import { useEffect, useMemo, useState } from 'react'
 import type { LegalRecordDialogFormDefinition } from './contexts/definition'
 import { LegalRecordSources } from './legal-record-lookup'
@@ -112,7 +113,10 @@ export function LegalRecordForm({
   return (
     <RecordDialog
       cancelLabel={labels.cancel}
-      className={className}
+      className={cn(
+        className,
+        legalRecordDialogVariants({ part: 'backAtStart' }),
+      )}
       errorMessage={errorMessage}
       footerStart={
         onBack ? (

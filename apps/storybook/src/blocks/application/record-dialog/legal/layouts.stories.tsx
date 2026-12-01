@@ -1,11 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { legalRecordDialogLookup } from '../fixtures/legal-record-dialog.ts'
 import {
-  legalRecordDialogLookup,
-  legalRecordDialogOabEmpty,
-  legalRecordDialogOabError,
-  legalRecordDialogOabLoading,
-  legalRecordDialogOabReady,
-} from '../fixtures/legal-record-dialog.ts'
+  type LegalRecordDialogControls,
+  legalRecordDialogOabStates,
+} from './legal-record-dialog-controls.ts'
 import { ComposedLegalRecordDialog } from './legal-record-dialog-layouts.tsx'
 
 const meta = {
@@ -18,18 +16,31 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Origin: Story = {
-  name: 'Origem',
+export const Default: Story = {
   render: () => <ComposedLegalRecordDialog kind="lawsuit" source="origin" />,
 }
 
 export const ManualLawsuit: Story = {
-  name: 'Processo manual',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The title and description first, then the process, party and office fields in sections, all filled in by hand. Choose it when nothing has to be looked up.',
+      },
+    },
+  },
   render: () => <ComposedLegalRecordDialog kind="lawsuit" source="manual" />,
 }
 
 export const LawsuitByNumber: Story = {
-  name: 'Processo por número',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The same sections as the manual form, with the fields filled from the lookup and its sources and parties listed in the body. Choose it when the fields should arrive on their own.',
+      },
+    },
+  },
   render: () => (
     <ComposedLegalRecordDialog
       kind="lawsuit"
@@ -39,70 +50,37 @@ export const LawsuitByNumber: Story = {
   ),
 }
 
-export const LawsuitByOabLawyers: Story = {
-  name: 'Processo por OAB — advogados',
-  render: () => <ComposedLegalRecordDialog kind="lawsuit" source="oab" />,
-}
-
-export const LawsuitByOabSearching: Story = {
-  name: 'Processo por OAB — carregando',
-  render: () => (
-    <ComposedLegalRecordDialog
-      kind="lawsuit"
-      oab={legalRecordDialogOabLoading}
-      source="oab"
-    />
-  ),
-}
-
-export const LawsuitByOabSearchFailed: Story = {
-  name: 'Processo por OAB — erro na busca',
-  render: () => (
-    <ComposedLegalRecordDialog
-      kind="lawsuit"
-      oab={legalRecordDialogOabError}
-      source="oab"
-    />
-  ),
-}
-
-export const LawsuitByOabResults: Story = {
-  name: 'Processo por OAB — resultados',
-  render: () => (
-    <ComposedLegalRecordDialog
-      kind="lawsuit"
-      oab={legalRecordDialogOabReady}
-      source="oab"
-    />
-  ),
-}
-
-export const LawsuitByOabEmpty: Story = {
-  name: 'Processo por OAB — vazio',
-  render: () => (
-    <ComposedLegalRecordDialog
-      kind="lawsuit"
-      oab={legalRecordDialogOabEmpty}
-      source="oab"
-    />
-  ),
-}
-
-export const LawsuitByOabNoLawyers: Story = {
-  name: 'Processo por OAB — sem advogados',
-  render: () => (
-    <ComposedLegalRecordDialog kind="lawsuit" lawyers={[]} source="oab" />
-  ),
-}
+export const LawsuitByOab: StoryObj<Pick<LegalRecordDialogControls, 'state'>> =
+  {
+    args: { state: 'ready' },
+    argTypes: {
+      state: {
+        control: 'select',
+        description: 'The structural state of the formation.',
+        options: legalRecordDialogOabStates,
+      },
+    },
+    parameters: {
+      docs: {
+        description: {
+          story:
+            'A single-choice list of lawyers on the first step, then a table with a checkbox per row on the second. Choose it to bring in several records at once.',
+        },
+      },
+    },
+    render: ({ state }) => (
+      <ComposedLegalRecordDialog kind="lawsuit" source="oab" state={state} />
+    ),
+  }
 
 export const Matter: Story = {
-  name: 'Caso',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A short form with the title, description and office fields, and no number or parties. Choose it when the record has no number yet.',
+      },
+    },
+  },
   render: () => <ComposedLegalRecordDialog kind="matter" />,
-}
-
-export const EditManualLawsuit: Story = {
-  name: 'Editar processo manual',
-  render: () => (
-    <ComposedLegalRecordDialog editing kind="lawsuit" source="manual" />
-  ),
 }

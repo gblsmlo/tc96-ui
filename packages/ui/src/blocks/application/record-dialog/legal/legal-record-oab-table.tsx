@@ -1,0 +1,93 @@
+import { DataTable } from '@tc96/ui/patterns/data-table/data-table'
+import type { DataTableColumnDef } from '@tc96/ui/patterns/data-table/data-table-features'
+import { createDataTableSelectColumn } from '@tc96/ui/patterns/data-table/data-table-select-column'
+import { useDataTable } from '@tc96/ui/patterns/data-table/use-data-table'
+import { useMemo } from 'react'
+import type { LegalRecordDialogLabels, LegalRecordDialogOabItem } from './types'
+
+interface LegalRecordOabTableProps {
+  items: readonly LegalRecordDialogOabItem[]
+  labels: LegalRecordDialogLabels['oab']
+  limit: number
+  onSelectedChange: (numbers: readonly string[]) => void
+  selected: readonly string[]
+  when: (value: string, format: 'dateLong' | 'dateNumeric') => string
+}
+
+const isSelectable = (item: LegalRecordDialogOabItem) =>
+  item.state === null || item.state === 'failed'
+
+const WrappedCell = ({ children }: Readonly<{ children: string }>) => (
+  <span className="block min-w-16 whitespace-normal leading-snug">
+    {children}
+  </span>
+)
+
+export function LegalRecordOabTable({
+  items,
+  labels,
+  limit,
+  onSelectedChange,
+  selected,
+  when,
+}: Readonly<LegalRecordOabTableProps>) {
+  const columns = useMemo<
+    DataTableColumnDef<LegalRecordDialogOabItem>[]
+  >(() => {
+    const selectColumn = createDataTableSelectColumn<LegalRecordDialogOabItem>({
+      getRowLabel: (item) => labels.select(item.number),
+      selectAllLabel: labels.selectColumn,
+    })
+    return [
+      selectColumn,
+      {
+        accessorKey: 'number',
+        header: labels.columns.number,
+        id: 'number',
+      },
+      {
+        accessorKey: 'publications',
+        header: labels.columns.publications,
+        id: 'publications',
+        meta: { align: 'end' },
+      },
+      {
+        accessorFn: (item) => when(item.lastPublication, 'dateNumeric'),
+        header: labels.columns.lastPublication,
+        id: 'lastPublication',
+      },
+      {
+        accessorFn: (item) => labels.states[item.state ?? 'none'],
+        cell: ({ getValue }) => <WrappedCell>{String(getValue())}</WrappedCell>,
+        header: labels.columns.state,
+        id: 'state',
+      },
+    ]
+  }, [labels, when])
+
+  const rowSelection = useMemo(
+    () => Object.fromEntries(selected.map((number) => [number, true as const])),
+    [selected],
+  )
+
+  const { table } = useDataTable<LegalRecordDialogOabItem>({
+    columns,
+    data: [...items],
+    enableRowSelection: true,
+    getRowId: (item) => item.number,
+    onRowSelectionChange: (next) =>
+      onSelectedChange(
+        Object.keys(next)
+          .filter((number) => next[number])
+          .slice(0, limit),
+      ),
+    rowSelection,
+    tableOptions: {
+      enableRowSelection: (row) =>
+        isSelectable(row.original) &&
+        (selected.includes(row.original.number) || selected.length < limit),
+    },
+  })
+
+  return <DataTable table={table} />
+}
