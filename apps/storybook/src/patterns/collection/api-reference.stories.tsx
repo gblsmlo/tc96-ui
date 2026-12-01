@@ -116,6 +116,7 @@ const frameSlots = [
 export const Anatomy: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
+    await canvas.findAllByText('renderListRecord')
 
     for (const slot of frameSlots) {
       await expect(

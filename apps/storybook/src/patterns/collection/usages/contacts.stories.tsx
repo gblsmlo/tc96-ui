@@ -616,7 +616,7 @@ type Story = StoryObj<typeof meta>
 export const Contacts: Story = {
   play: async ({ canvasElement }) => {
     await expect(
-      within(canvasElement).getByText('Marcos Tavares'),
+      await within(canvasElement).findByText('Marcos Tavares'),
     ).toBeVisible()
   },
 }

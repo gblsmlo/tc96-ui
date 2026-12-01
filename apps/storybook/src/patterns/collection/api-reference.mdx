@@ -261,11 +261,12 @@ Also takes every prop of a `section`.
 
 ## CollectionLayoutOutlet
 
-Mounts the layout of the active preferences: `DataTable`, `ListView`, `DataGrid`, `GalleryView`, `KanbanView` or `CalendarView`. Renders that layout and no element of its own, and must sit inside `CollectionProvider`. Each layout needs its own prop, and a missing one throws when that layout is active, so pass the props of the layouts the screen offers and nothing else.
+Mounts the layout of the active preferences: `DataTable`, `ListView`, `DataGrid`, `GalleryView`, `KanbanView` or `CalendarView`. Renders that layout and no element of its own, and must sit inside `CollectionProvider`. Each layout needs its own prop, and a missing one throws when that layout is active, so pass the props of the layouts the screen offers and nothing else. Each layout's code loads the first time it is shown: `fallback` fills the space meanwhile, and a switch keeps the current layout on screen until the next one is ready.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `collection` | `CollectionDefinition<TRecord>` | required | Sets the records each layout renders. |
+| `fallback` | `React.ReactNode` | `null` | Shows while the code of the active layout loads. |
 | `renderListRecord` | `(record: TRecord) => React.ReactNode` | - | Renders a row of List; required for `"list"`. |
 | `renderKanbanRecord` | `(record: TRecord) => React.ReactNode` | - | Renders a card of Kanban; required for `"kanban"`. |
 | `renderGalleryRecord` | `(record: TRecord) => React.ReactNode` | - | Renders a card of Gallery; required for `"gallery"`. |

@@ -388,13 +388,13 @@ export const Documents: Story = {
     const canvas = within(canvasElement)
 
     await expect(
-      within(canvas.getByRole('region', { name: 'Fixados' })).getByRole(
+      await within(canvas.getByRole('region', { name: 'Fixados' })).findByRole(
         'article',
         { name: 'Plano técnico de publicações' },
       ),
     ).toBeVisible()
     await expect(
-      within(canvas.getByRole('region', { name: 'Recentes' })).getByText(
+      await within(canvas.getByRole('region', { name: 'Recentes' })).findByText(
         'Ideias para o editor',
       ),
     ).toBeVisible()

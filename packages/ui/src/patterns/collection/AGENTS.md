@@ -137,6 +137,7 @@ The toolbar with the view switcher lives in the root node's task screen and in t
 Outlet:
 
 - `CollectionLayoutOutlet` throws when the active layout is `list` (`renderListRecord`), `datagrid`, `datatable`, `calendar`, `gallery` (`renderGalleryRecord`) or `kanban` (`renderKanbanRecord`) and the matching prop is missing. `projectCollection` throws for `groupBy === null` and for an undeclared dimension. Tests assert the messages.
+- Each layout is a `lazy` import inside one `Suspense` (`fallback`), so a screen downloads only the layouts it shows. The active layout is read through `useDeferredValue`: a switch keeps the current layout until the next one loads, instead of flashing the fallback.
 - Prepared `groups` win over `projectCollection` in list and kanban, and an explicit `[]` never falls back to the source records.
 - `kanban.onRecordMove` receives the group of each side, so a handler never parses column ids. A column with no matching group rejects the move. Without it, drag is enabled by `onRecordChange` plus `setGroupId` on the active dimension, and a reorder inside one group returns false, because the collection order is the consumer's. `kanban.onRecordMove` wins when both are passed.
 - `kanban.getColumnState(group)` is the only way a Kanban column mounted by the outlet gets a `color`. Collapse goes through `kanban.collapsedGroupIds` and `onCollapsedGroupIdsChange`, which the outlet passes through. The column `id` is the group `id`, so the settings callbacks report the group.

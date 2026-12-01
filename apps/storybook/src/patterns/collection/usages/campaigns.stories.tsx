@@ -615,7 +615,9 @@ type Story = StoryObj<typeof meta>
 export const Campaigns: Story = {
   play: async ({ canvasElement }) => {
     await expect(
-      within(canvasElement).getByText('Black Friday · Catálogo completo'),
+      await within(canvasElement).findByText(
+        'Black Friday · Catálogo completo',
+      ),
     ).toBeVisible()
   },
 }
