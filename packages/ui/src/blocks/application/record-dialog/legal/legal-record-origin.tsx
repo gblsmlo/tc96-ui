@@ -1,13 +1,15 @@
 import {
   CaretRightIcon,
   FolderOpenIcon,
+  InfoIcon,
   MagnifyingGlassIcon,
   PencilSimpleLineIcon,
 } from '@phosphor-icons/react'
-import { Field, FieldDescription } from '@tc96/ui/field'
+import { Field } from '@tc96/ui/field'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import { Input } from '@tc96/ui/input'
 import { RecordDialog } from '@tc96/ui/patterns/records/dialog/composition/record-dialog/record-dialog'
+import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/ui/tooltip'
 import { useState } from 'react'
 import { formatLegalRecordNumber } from './number'
 import type { LegalRecordDialogLabels, LegalRecordDialogProps } from './types'
@@ -95,9 +97,21 @@ export function LegalRecordOrigin({
     >
       <div className={legalRecordDialogVariants({ part: 'stack' })}>
         <Field>
-          <span className="font-medium text-sm">
-            {labels.origin.numberLabel}
-          </span>
+          <div className="flex items-center gap-1">
+            <span className="font-medium text-sm">
+              {labels.origin.numberLabel}
+            </span>
+            <Tooltip>
+              <TooltipTrigger
+                aria-label={labels.origin.help}
+                className="text-muted-foreground"
+                render={<button type="button" />}
+              >
+                <InfoIcon aria-hidden />
+              </TooltipTrigger>
+              <TooltipPopup>{labels.origin.help}</TooltipPopup>
+            </Tooltip>
+          </div>
           <Input
             aria-label={labels.origin.numberLabel}
             autoFocus
@@ -108,7 +122,6 @@ export function LegalRecordOrigin({
             placeholder={labels.origin.numberPlaceholder}
             value={number}
           />
-          <FieldDescription>{labels.origin.help}</FieldDescription>
         </Field>
         <div className={legalRecordDialogVariants({ part: 'options' })}>
           {choices.map((choice) => {

@@ -4,6 +4,7 @@ export const legalRecordDialogVariants = cva('', {
   defaultVariants: { part: 'heading' },
   variants: {
     part: {
+      backAtStart: 'sm:[&_[data-slot=dialog-footer-start]]:me-auto',
       description: 'font-normal text-muted-foreground',
       group: 'ms-11',
       heading: 'flex flex-1 items-start gap-3',

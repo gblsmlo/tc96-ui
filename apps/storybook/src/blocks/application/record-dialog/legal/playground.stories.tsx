@@ -1,9 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
-import {
-  legalRecordDialogLookup,
-  legalRecordDialogOabReady,
-} from '../fixtures/legal-record-dialog.ts'
+import { legalRecordDialogLookup } from '../fixtures/legal-record-dialog.ts'
 import {
   type LegalRecordDialogControls,
   legalRecordDialogControlArgs,
@@ -22,11 +19,7 @@ const meta = {
   argTypes: legalRecordDialogControlArgTypes,
   parameters: { layout: 'padded' },
   render: (args) => (
-    <ComposedLegalRecordDialog
-      {...args}
-      lookup={legalRecordDialogLookup}
-      oab={legalRecordDialogOabReady}
-    />
+    <ComposedLegalRecordDialog {...args} lookup={legalRecordDialogLookup} />
   ),
   tags: ['!autodocs'],
   title: 'Blocks/Application/Record Dialog/Legal/Playground',

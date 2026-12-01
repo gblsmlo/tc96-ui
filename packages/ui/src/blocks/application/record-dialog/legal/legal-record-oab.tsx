@@ -2,7 +2,6 @@ import { MagnifyingGlassIcon, UsersIcon } from '@phosphor-icons/react'
 import { Alert, AlertDescription } from '@tc96/ui/alert'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/ui/avatar'
 import { Button } from '@tc96/ui/button'
-import { Checkbox } from '@tc96/ui/checkbox'
 import {
   Empty,
   EmptyDescription,
@@ -15,22 +14,11 @@ import { List } from '@tc96/ui/patterns/list/composition/list/list'
 import { RecordDialog } from '@tc96/ui/patterns/records/dialog/composition/record-dialog/record-dialog'
 import { Radio, RadioGroup } from '@tc96/ui/radio-group'
 import { Spinner } from '@tc96/ui/spinner'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@tc96/ui/table'
 import { Text } from '@tc96/ui/text'
 import { cn } from '@tc96/utils'
 import { useId, useState } from 'react'
-import type {
-  LegalRecordDialogLabels,
-  LegalRecordDialogOabItem,
-  LegalRecordDialogProps,
-} from './types'
+import { LegalRecordOabTable } from './legal-record-oab-table'
+import type { LegalRecordDialogLabels, LegalRecordDialogProps } from './types'
 import { legalRecordDialogVariants } from './variants'
 
 interface LegalRecordOabProps
@@ -51,25 +39,12 @@ interface LegalRecordOabProps
   onBack?: () => void
 }
 
-const columns = [
-  'number',
-  'court',
-  'class',
-  'organ',
-  'lastPublication',
-  'publications',
-  'state',
-] as const
-
 const initials = (name: string) => {
   const words = name.trim().split(/\s+/)
   const first = words[0]?.[0] ?? ''
   const last = words.length > 1 ? (words.at(-1)?.[0] ?? '') : ''
   return `${first}${last}`.toUpperCase()
 }
-
-const isSelectable = (item: LegalRecordDialogOabItem) =>
-  item.state === null || item.state === 'failed'
 
 export function LegalRecordOab({
   className,
@@ -132,13 +107,6 @@ export function LegalRecordOab({
     return false
   }
 
-  const toggle = (item: LegalRecordDialogOabItem, checked: boolean) =>
-    setSelected((current) =>
-      checked
-        ? [...current, item.number]
-        : current.filter((value) => value !== item.number),
-    )
-
   const handleImport = async () => {
     setErrorMessage(null)
     try {
@@ -166,7 +134,10 @@ export function LegalRecordOab({
     return (
       <RecordDialog
         cancelLabel={text.close}
-        className={className}
+        className={cn(
+          className,
+          legalRecordDialogVariants({ part: 'backAtStart' }),
+        )}
         errorMessage={errorMessage}
         footerStart={backButton(() => {
           setSelected([])
@@ -210,63 +181,14 @@ export function LegalRecordOab({
               </EmptyHeader>
             </Empty>
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-8 pe-0">
-                    <span className="sr-only">{text.selectColumn}</span>
-                  </TableHead>
-                  {columns.map((column) => (
-                    <TableHead
-                      className={cn(
-                        'whitespace-normal leading-snug',
-                        column === 'publications' && 'text-end',
-                      )}
-                      key={column}
-                    >
-                      {text.columns[column]}
-                    </TableHead>
-                  ))}
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {oab.items.map((item) => {
-                  const checked = selected.includes(item.number)
-                  const blocked =
-                    !isSelectable(item) ||
-                    (!checked && selected.length >= oabLimit)
-                  return (
-                    <TableRow key={item.number}>
-                      <TableCell className="w-8 pe-0">
-                        <Checkbox
-                          aria-label={text.select(item.number)}
-                          checked={checked}
-                          disabled={blocked}
-                          onCheckedChange={(next) => toggle(item, next)}
-                        />
-                      </TableCell>
-                      <TableCell>{item.number}</TableCell>
-                      <TableCell>{item.court}</TableCell>
-                      <TableCell className="min-w-24 whitespace-normal leading-snug">
-                        {item.class}
-                      </TableCell>
-                      <TableCell className="min-w-24 whitespace-normal leading-snug">
-                        {item.organ}
-                      </TableCell>
-                      <TableCell>
-                        {when(item.lastPublication, 'dateNumeric')}
-                      </TableCell>
-                      <TableCell className="text-end tabular-nums">
-                        {item.publications}
-                      </TableCell>
-                      <TableCell className="min-w-24 whitespace-normal leading-snug">
-                        {text.states[item.state ?? 'none']}
-                      </TableCell>
-                    </TableRow>
-                  )
-                })}
-              </TableBody>
-            </Table>
+            <LegalRecordOabTable
+              items={oab.items}
+              labels={text}
+              limit={oabLimit}
+              onSelectedChange={setSelected}
+              selected={selected}
+              when={when}
+            />
           )}
         </div>
       </RecordDialog>
@@ -276,7 +198,10 @@ export function LegalRecordOab({
   return (
     <RecordDialog
       cancelLabel={text.close}
-      className={className}
+      className={cn(
+        className,
+        legalRecordDialogVariants({ part: 'backAtStart' }),
+      )}
       errorMessage={errorMessage}
       footerStart={onBack ? backButton(onBack) : undefined}
       onOpenChange={handleOpenChange}
