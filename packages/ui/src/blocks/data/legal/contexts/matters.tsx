@@ -1,16 +1,11 @@
 import {
-  BookmarkSimpleIcon,
   BriefcaseIcon,
   BuildingsIcon,
-  CalendarDotsIcon,
   HashIcon,
   ScalesIcon,
-  SignpostIcon,
   StackIcon,
-  TagIcon,
-  UserIcon,
-  UsersIcon,
 } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import {
   LegalArchivedMark,
   LegalNumberField,
@@ -100,7 +95,7 @@ export const legalMatterDefinition: LegalDefinition<
       ),
     ),
     clients: field(
-      UsersIcon,
+      propertyIcons.client,
       220,
       (item) => item.clients,
       (item, _, label) => (
@@ -115,7 +110,7 @@ export const legalMatterDefinition: LegalDefinition<
       (item) => <LegalTextField value={item.court} />,
     ),
     deadline: field(
-      CalendarDotsIcon,
+      propertyIcons.date,
       170,
       (item) => item.nextDeadline?.label ?? null,
       (item) => <LegalToneTextField value={item.nextDeadline} />,
@@ -127,7 +122,7 @@ export const legalMatterDefinition: LegalDefinition<
       (item) => <LegalTextField value={item.instance} />,
     ),
     kind: field(
-      BookmarkSimpleIcon,
+      propertyIcons.type,
       130,
       (item) => item.kind,
       (item, { labels }) => (
@@ -144,7 +139,7 @@ export const legalMatterDefinition: LegalDefinition<
       { interactive: true },
     ),
     owner: field(
-      UserIcon,
+      propertyIcons.person,
       190,
       (item) => item.ownerId,
       (item, context, label) => (
@@ -158,7 +153,7 @@ export const legalMatterDefinition: LegalDefinition<
       { interactive: true, skeleton: 'avatar' },
     ),
     phase: field(
-      SignpostIcon,
+      propertyIcons.phase,
       180,
       (item) => item.phaseId,
       (item, context, label) => (
@@ -181,7 +176,7 @@ export const legalMatterDefinition: LegalDefinition<
       ),
     ),
     tags: field(
-      TagIcon,
+      propertyIcons.tags,
       140,
       (item) => item.tagIds,
       (item, context) => (

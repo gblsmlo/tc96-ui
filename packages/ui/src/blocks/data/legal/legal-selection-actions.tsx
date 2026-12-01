@@ -1,10 +1,5 @@
-import {
-  ArchiveIcon,
-  BoxArrowUpIcon,
-  SignpostIcon,
-  TagIcon,
-  UserIcon,
-} from '@phosphor-icons/react'
+import { ArchiveIcon, BoxArrowUpIcon } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import type {
   ActionBarGroup,
   ActionBarItem,
@@ -73,21 +68,21 @@ export function createLegalSelectionActions<TRecord extends LegalRecordBase>({
   const items: ActionBarItem<TRecord>[] = []
   if (onBulkStageChange && stageLabel && stages.length)
     items.push({
-      icon: <SignpostIcon aria-hidden="true" />,
+      icon: <propertyIcons.phase aria-hidden="true" />,
       id: 'stage',
       label: stageLabel,
       submenu: [{ id: 'stage', items: choices(stages, onBulkStageChange) }],
     })
   if (onBulkOwnerChange && owners.length)
     items.push({
-      icon: <UserIcon aria-hidden="true" />,
+      icon: <propertyIcons.person aria-hidden="true" />,
       id: 'owner',
       label: ownerLabel,
       submenu: [{ id: 'owner', items: choices(owners, onBulkOwnerChange) }],
     })
   if (onBulkTagAdd && tags.length)
     items.push({
-      icon: <TagIcon aria-hidden="true" />,
+      icon: <propertyIcons.tags aria-hidden="true" />,
       id: 'tags',
       label: labels.tags,
       submenu: [{ id: 'tags', items: choices(tags, onBulkTagAdd) }],

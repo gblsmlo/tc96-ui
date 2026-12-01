@@ -15,6 +15,7 @@ export interface StatsControls {
   format: StatsFormatName
   icon: boolean
   label: string
+  size: 'default' | 'sm'
   sparkline: boolean
   tone: 'default' | 'inverted'
   trend: boolean
@@ -27,6 +28,7 @@ export const statsControlArgs: StatsControls = {
   format: 'currency',
   icon: false,
   label: 'Total revenue',
+  size: 'default',
   sparkline: false,
   tone: 'default',
   trend: true,
@@ -58,6 +60,12 @@ export const statsControlArgTypes: Partial<ArgTypes<StatsControls>> = {
     control: 'text',
     description:
       'The `label` of `MetricWidget`, which names the card as a region.',
+  },
+  size: {
+    control: 'inline-radio',
+    description:
+      'The `size` of `MetricWidget`: `sm` reads the value at `text-2xl`.',
+    options: ['default', 'sm'],
   },
   sparkline: {
     control: 'boolean',

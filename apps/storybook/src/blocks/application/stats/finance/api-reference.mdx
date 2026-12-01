@@ -1,0 +1,64 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as ApiReferenceStories from './api-reference.stories.tsx'
+
+<Meta of={ApiReferenceStories} name="API Reference" />
+
+# Stats Finance
+
+The four balance cards of a bank statement: Saldo inicial, Entradas, Saídas and Saldo final. Reach for it above the statement of a finance screen, for one account or for every account at once. Install it with `npx @tc96/cli add stats-finance`.
+
+It is a section, not a page: it renders no `main` landmark. The four cards share one row of four columns and shrink with it. The block keeps no state, fetches nothing and sums nothing: every amount, trend and date arrives ready in `summary`. Loading and error are the block's: `pending` renders its skeleton and `error` an error surface with a retry button; `pending` wins.
+
+The other pages of `Blocks/Application/Stats/Finance`: [Playground](?path=/story/blocks-application-stats-finance-playground--playground) to try the scope, the reconciliation and the states, [Behavior](?path=/story/blocks-application-stats-finance-behavior--statement-of-one-account-names-the-account-and-the-dates) for the tests, [States](?path=/story/blocks-application-stats-finance-states--default) for the three states and [Usages](?path=/story/blocks-application-stats-finance-usages--erp-bank-statement) for the statements of an ERP, a fintech and a law firm.
+
+## Import
+
+```tsx
+import { StatsFinance } from '@tc96/ui/blocks/application/stats/finance'
+```
+
+The same path exports `statsFinanceAccountStatuses` and the types `StatsFinanceProps`, `StatsFinanceSummary`, `StatsFinanceAllAccountsSummary`, `StatsFinanceOneAccountSummary`, `StatsFinanceScope`, `StatsFinanceAccountStatus`, `StatsFinanceLabels` and `StatsFinanceLabelsOverride`.
+
+## Anatomy
+
+The statement of Itaú PJ in November, with the reconciliation pending:
+
+<Canvas of={ApiReferenceStories.Anatomy} />
+
+```tsx
+<StatsFinance
+  error={isError}
+  onRetry={() => refetch()}
+  pending={isPending}
+  summary={summary}
+/>
+```
+
+## StatsFinance
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `summary` | `StatsFinanceSummary` | required | The amounts, dates and trend of the period, all ready. |
+| `locale` | `string` | `'pt-BR'` | Locale of the amounts, the trend and the dates. |
+| `currency` | `string` | `'BRL'` | Currency of every amount. |
+| `pending` | `boolean` | - | Renders the skeleton; wins over `error`. |
+| `error` | `boolean` | - | Renders the error surface. |
+| `onRetry` | `() => void` | - | Called by Tentar novamente; without it the button is not rendered. |
+| `labels` | `StatsFinanceLabelsOverride` | pt-BR texts | The card titles, the captions, the reconciliation texts and the load texts. |
+| `className` | `string` | - | Merged into the root classes. |
+
+`StatsFinanceSummary` is a union on `scope`:
+
+| Scope | Fields | Captions |
+| --- | --- | --- |
+| `'account'` | `account` (the account label, required), `status?` (`'reconciled' \| 'pending' \| 'divergent'`) | "Itaú PJ · em 01/11/2026"; with `status`, Saldo final adds Conciliada, Pendente or Divergente and reads the full sentence to screen readers |
+| `'all'` | no `account`, no `status` | "Saldo agregado · em 01/11/2026" and "Saldo agregado das contas bancárias · em 30/11/2026" |
+
+Both carry `from` and `to` (`YYYY-MM-DD`), `openingBalanceCents`, `inflowCents`, `outflowCents`, `closingBalanceCents`, and optional `inflowChange`, `outflowChange` (ratios, `0.124` reads 12,4%) and `previousPeriod` (`outubro`), which add the trend to Entradas and Saídas.
+
+## Accessibility and theme
+
+- The row is a list named by `labels.title` (Resumo do extrato); each card is a `region` named by its title.
+- Entradas and Saídas carry their direction in the sign of the amount (`+R$`, `-R$`) and in `data-direction`, never in color alone; the green and red arrows come from the vocabulary.
+- The skeleton is an `output` with `aria-busy="true"` named by `labels.loading`.
+- The cards are the stats pattern's `MetricWidget`; the block carries no raw color, radius or shadow.

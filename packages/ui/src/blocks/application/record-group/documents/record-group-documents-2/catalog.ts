@@ -1,3 +1,4 @@
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 import { type RecordGroupTone, recordGroupStatusTones } from '../../shared/tone'
 
@@ -39,8 +40,8 @@ export const defaultRecordGroupDocuments2CatalogLabels: RecordGroupDocuments2Cat
       referrals: 'Strengthen referrals',
     },
     status: {
-      draft: 'Draft',
-      published: 'Published',
+      draft: enVocabularyLabels.state.draft,
+      published: enVocabularyLabels.state.published,
     },
     target: {
       'booked-appointment': 'Booked appointment',

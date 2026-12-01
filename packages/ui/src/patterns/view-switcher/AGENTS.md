@@ -13,7 +13,7 @@ Import direction: `components/` → `@tc96/ui/<component>`, `@tc96/utils`, `@pho
 
 ## Dependents
 
-- The table and data grid blocks import `components/view-switcher` by path (`blocks/data/shared/table/table-view-switcher.tsx`, `blocks/data/shared/grid/grid-view-switcher.tsx`, `finance/finance-1/finance-1-view-switcher.tsx`, `finance/finance-2/finance-2-view-switcher.tsx`); stories import through `@tc96/ui/patterns`.
+- The table and data grid blocks import `components/view-switcher` by path (`blocks/data/shared/table/table-view-switcher.tsx`, `blocks/data/shared/grid/grid-view-switcher.tsx`); stories import through `@tc96/ui/patterns`.
 - The `collection` registry item ships this folder through `itemAreas` in `packages/registry/src/manifest.ts`.
 
 ## Invariants

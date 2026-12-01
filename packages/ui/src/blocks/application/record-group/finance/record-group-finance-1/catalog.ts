@@ -1,3 +1,4 @@
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 
 export type RecordGroupFinance1Method = 'boleto' | 'card' | 'pix'
@@ -12,11 +13,7 @@ export interface RecordGroupFinance1CatalogLabels {
 
 export const defaultRecordGroupFinance1CatalogLabels: RecordGroupFinance1CatalogLabels =
   {
-    method: {
-      boleto: 'Bank slip',
-      card: 'Card',
-      pix: 'Pix',
-    },
+    method: enVocabularyLabels.paymentMethod,
   }
 
 const methodOrder: readonly RecordGroupFinance1Method[] = [

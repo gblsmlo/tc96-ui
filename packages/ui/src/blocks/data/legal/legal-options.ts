@@ -78,12 +78,12 @@ export const legalDeadlineStatusAppearance =
   defineStatusAppearance<LegalDeadlineStatus>({
     cancelled: 'canceled',
     done: 'done',
-    drafting: 'in-progress',
-    filed: 'done',
-    missed: 'blocked',
-    no_action: 'canceled',
-    open: 'todo',
-    proposed: 'backlog',
+    drafting: 'drafting',
+    filed: 'filed',
+    missed: 'lost',
+    no_action: 'noAction',
+    open: 'open',
+    proposed: 'proposed',
   })
 
 export const legalContractStatuses: readonly LegalContractStatus[] = [
@@ -95,10 +95,10 @@ export const legalContractStatuses: readonly LegalContractStatus[] = [
 
 export const legalContractStatusAppearance =
   defineStatusAppearance<LegalContractStatus>({
-    draft: 'backlog',
-    expired: 'blocked',
+    draft: 'draft',
+    expired: 'expired',
     review: 'in-review',
-    signed: 'done',
+    signed: 'signed',
   })
 
 export const legalClientStatuses: readonly LegalClientStatus[] = [
@@ -110,17 +110,17 @@ export const legalClientStatuses: readonly LegalClientStatus[] = [
 
 export const legalClientStatusAppearance =
   defineStatusAppearance<LegalClientStatus>({
-    active: 'in-progress',
-    defaulting: 'blocked',
-    inactive: 'canceled',
-    prospect: 'backlog',
+    active: 'active',
+    defaulting: 'defaulting',
+    inactive: 'inactive',
+    prospect: 'prospect',
   })
 
 export const legalFeeStatuses: readonly LegalFeeStatus[] = ['active', 'closed']
 
 export const legalFeeStatusAppearance = defineStatusAppearance<LegalFeeStatus>({
-  active: 'in-progress',
-  closed: 'done',
+  active: 'active',
+  closed: 'closed',
 })
 
 export const legalMonitoringStates: readonly LegalMonitoringState[] = [
@@ -131,9 +131,9 @@ export const legalMonitoringStates: readonly LegalMonitoringState[] = [
 
 export const legalMonitoringStateAppearance =
   defineStatusAppearance<LegalMonitoringState>({
-    active: 'in-progress',
-    failed: 'blocked',
-    off: 'canceled',
+    active: 'active',
+    failed: 'failed',
+    off: 'off',
   })
 
 export const pickLegal = <TValue extends string>(
