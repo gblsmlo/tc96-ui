@@ -1,27 +1,20 @@
 import type { RowData } from '@tanstack/react-table'
-import { type ReactNode, useCallback, useMemo } from 'react'
 import {
-  CalendarView,
-  type CalendarViewProps,
-} from '../../calendar/composition/calendar-view/calendar-view'
-import {
-  DataGrid,
-  type DataGridProps,
-} from '../../data-grid/components/data-grid'
-import { DataTable, type DataTableProps } from '../../data-table/data-table'
-import {
-  GalleryView,
-  type GalleryViewProps,
-} from '../../gallery/components/gallery-view'
-import {
-  KanbanView,
-  type KanbanViewProps,
-} from '../../kanban/composition/kanban-view/kanban-view'
+  type ComponentType,
+  lazy,
+  type ReactNode,
+  Suspense,
+  useCallback,
+  useDeferredValue,
+  useMemo,
+} from 'react'
+import type { CalendarViewProps } from '../../calendar/composition/calendar-view/calendar-view'
+import type { DataGridProps } from '../../data-grid/components/data-grid'
+import type { DataTableProps } from '../../data-table/data-table'
+import type { GalleryViewProps } from '../../gallery/components/gallery-view'
+import type { KanbanViewProps } from '../../kanban/composition/kanban-view/kanban-view'
 import type { KanbanCardMove, KanbanColumnData } from '../../kanban/types'
-import {
-  ListView,
-  type ListViewProps,
-} from '../../list-view/components/list-view'
+import type { ListViewProps } from '../../list-view/components/list-view'
 import { projectCollection } from '../shared/lib/project-collection'
 import { useCollectionPreferences } from '../store/collection-provider'
 import type {
@@ -29,6 +22,42 @@ import type {
   CollectionGroup,
   CollectionRecordChange,
 } from '../types/collection'
+
+// `lazy` drops the generic signature of a layout, so the cast restores it for JSX.
+function lazyLayout<TComponent>(load: () => Promise<TComponent>): TComponent {
+  return lazy(async () => ({
+    default: (await load()) as unknown as ComponentType,
+  })) as unknown as TComponent
+}
+
+const CalendarView = lazyLayout(() =>
+  import('../../calendar/composition/calendar-view/calendar-view').then(
+    (module) => module.CalendarView,
+  ),
+)
+const DataGrid = lazyLayout(() =>
+  import('../../data-grid/components/data-grid').then(
+    (module) => module.DataGrid,
+  ),
+)
+const DataTable = lazyLayout(() =>
+  import('../../data-table/data-table').then((module) => module.DataTable),
+)
+const GalleryView = lazyLayout(() =>
+  import('../../gallery/components/gallery-view').then(
+    (module) => module.GalleryView,
+  ),
+)
+const KanbanView = lazyLayout(() =>
+  import('../../kanban/composition/kanban-view/kanban-view').then(
+    (module) => module.KanbanView,
+  ),
+)
+const ListView = lazyLayout(() =>
+  import('../../list-view/components/list-view').then(
+    (module) => module.ListView,
+  ),
+)
 
 export type CollectionCalendarViewProps<TRecord> = Omit<
   CalendarViewProps<TRecord>,
@@ -79,6 +108,8 @@ export interface CollectionLayoutOutletProps<TRecord extends RowData> {
   calendar?: CollectionCalendarViewProps<TRecord>
   datagrid?: CollectionDataGridViewProps<TRecord>
   datatable?: CollectionDataTableViewProps<TRecord>
+  /** Shown while the code of the active layout loads. */
+  fallback?: ReactNode
   gallery?: CollectionGalleryViewProps<TRecord>
   kanban?: CollectionKanbanViewProps<TRecord>
   list?: CollectionListViewProps<TRecord>
@@ -92,6 +123,17 @@ export interface CollectionLayoutOutletProps<TRecord extends RowData> {
 }
 
 export function CollectionLayoutOutlet<TRecord extends RowData>({
+  fallback = null,
+  ...props
+}: CollectionLayoutOutletProps<TRecord>) {
+  return (
+    <Suspense fallback={fallback}>
+      <CollectionLayout {...props} />
+    </Suspense>
+  )
+}
+
+function CollectionLayout<TRecord extends RowData>({
   collection,
   groups,
   calendar,
@@ -105,8 +147,10 @@ export function CollectionLayoutOutlet<TRecord extends RowData>({
   renderGalleryRecord,
   renderKanbanRecord,
   renderListRecord,
-}: CollectionLayoutOutletProps<TRecord>) {
-  const { preferences } = useCollectionPreferences()
+}: Omit<CollectionLayoutOutletProps<TRecord>, 'fallback'>) {
+  const { preferences: currentPreferences } = useCollectionPreferences()
+  // Deferred so a layout switch keeps the current layout on screen while the next one loads.
+  const preferences = useDeferredValue(currentPreferences)
   const canRenderKanban = Boolean(renderKanbanRecord)
   const kanbanGroups = useMemo(
     () =>
