@@ -7,6 +7,11 @@ import { cn } from "@tc96/utils";
 const AVATAR_GROUP_CUT =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3C/svg%3E\")";
 
+/**
+ * The circle that holds the image and the fallback. Renders a `span`, or the element passed in `render`.
+ * The size comes only from `--avatar-size` (32px by default), set on the avatar or on any ancestor; the text is 37.5% of it.
+ * Rendered as a `button`, it needs an `aria-label`: the image's `alt` is gone whenever the fallback shows.
+ */
 export function Avatar({
   className,
   ...props
@@ -23,6 +28,10 @@ export function Avatar({
   );
 }
 
+/**
+ * The photo. Renders the `img` only after it loads; while it loads, after it fails and without `src`, the fallback shows.
+ * Pass `alt` with the person's name, or `""` when the name is written next to the avatar.
+ */
 export function AvatarImage({
   className,
   ...props
@@ -39,6 +48,7 @@ export function AvatarImage({
   );
 }
 
+/** What the avatar shows without a loaded image, usually the initials, on the `border` color. */
 export function AvatarFallback({
   className,
   ...props
@@ -56,9 +66,15 @@ export function AvatarFallback({
 }
 
 export interface AvatarGroupProps extends React.ComponentProps<"div"> {
+  /** Which end of the row stays a whole circle; every other avatar is cut where its neighbor covers it. */
   topmost?: "first" | "last";
 }
 
+/**
+ * A row of overlapping avatars. Each avatar after the first moves 30% of `--avatar-size` into the previous one,
+ * and the one underneath is cut by a mask with a transparent gap. Set `--avatar-size` on the group, not on each avatar.
+ * Give it `role="group"` and an `aria-label` that names the people, and hide the avatars with `aria-hidden="true"`.
+ */
 export function AvatarGroup({
   className,
   style,
@@ -99,6 +115,7 @@ export function AvatarGroup({
   );
 }
 
+/** The `+N` at the end of a group, for the people not shown. */
 export function AvatarGroupCount({
   children,
   className,

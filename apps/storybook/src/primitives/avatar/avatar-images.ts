@@ -28,15 +28,3 @@ export const carla: Person = {
   name: 'Carla Mendes',
   photo: portrait('#bbf7d0', '#f1c27d', '#14532d'),
 }
-
-export const diego: Person = {
-  initials: 'DR',
-  name: 'Diego Rocha',
-  photo: portrait('#fecaca', '#c68642', '#4c1d95'),
-}
-
-export const elisa: Person = {
-  initials: 'EP',
-  name: 'Elisa Prado',
-  photo: portrait('#e9d5ff', '#e0ac69', '#0f172a'),
-}

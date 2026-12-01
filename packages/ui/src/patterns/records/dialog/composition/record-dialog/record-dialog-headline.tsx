@@ -6,6 +6,7 @@ import { Textarea } from '@tc96/ui/textarea'
 import type { RecordDialogHeadlineProps } from '../../core'
 import { recordDialogDescriptionVariants } from '../../lib/variants'
 
+/** The title and description fields at the top of a record dialog, with hidden labels. */
 export function RecordDialogHeadline({
   description,
   descriptionLabel,

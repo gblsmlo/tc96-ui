@@ -7,9 +7,14 @@ import { cn } from "@tc96/utils";
 import { Input } from "@tc96/ui/input";
 import { ScrollArea } from "@tc96/ui/scroll-area";
 
+/**
+ * A text input that suggests options while the user types and keeps whatever the user wrote.
+ * For when free text is a valid answer; when the value must be one of the options, use a `Combobox`.
+ */
 export const Autocomplete: typeof AutocompletePrimitive.Root =
   AutocompletePrimitive.Root;
 
+/** The text input, in the bordered `Input` box; `className` goes to the box and every other prop to the native `input`. */
 export function AutocompleteInput({
   className,
   showTrigger = false,
@@ -20,12 +25,18 @@ export function AutocompleteInput({
   clearProps,
   ...props
 }: Omit<AutocompletePrimitive.Input.Props, "size"> & {
+  /** Renders an `AutocompleteTrigger` with a chevron that opens the popup. */
   showTrigger?: boolean;
+  /** Renders an `AutocompleteClear` while the input has text, hiding the trigger meanwhile. */
   showClear?: boolean;
+  /** A decorative icon at the start of the input, hidden from assistive technology. */
   startAddon?: React.ReactNode;
+  /** Height and padding; a number sets the native `size` attribute instead. */
   size?: "sm" | "default" | "lg" | number;
   ref?: React.Ref<HTMLInputElement>;
+  /** Props of the trigger it renders, such as its `aria-label`. */
   triggerProps?: AutocompletePrimitive.Trigger.Props;
+  /** Props of the clear button it renders, such as its `aria-label`. */
   clearProps?: AutocompletePrimitive.Clear.Props;
 }): React.ReactElement {
   const sizeValue = (size ?? "default") as "sm" | "default" | "lg" | number;
@@ -85,6 +96,7 @@ export function AutocompleteInput({
   );
 }
 
+/** The list of suggestions, in a portal positioned against the input. */
 export function AutocompletePopup({
   className,
   children,
@@ -96,11 +108,17 @@ export function AutocompletePopup({
   portalProps,
   ...props
 }: AutocompletePrimitive.Popup.Props & {
+  /** How the popup aligns with the input, `start` by default. */
   align?: AutocompletePrimitive.Positioner.Props["align"];
+  /** Gap in pixels between the input and the popup, 4 by default. */
   sideOffset?: AutocompletePrimitive.Positioner.Props["sideOffset"];
+  /** Moves the popup along the input, in pixels. */
   alignOffset?: AutocompletePrimitive.Positioner.Props["alignOffset"];
+  /** Side of the input the popup opens on, `bottom` by default. */
   side?: AutocompletePrimitive.Positioner.Props["side"];
+  /** Element the popup is positioned against. */
   anchor?: AutocompletePrimitive.Positioner.Props["anchor"];
+  /** Props of the portal it renders, such as `container` or `keepMounted`. */
   portalProps?: AutocompletePrimitive.Portal.Props;
 }): React.ReactElement {
   return (

@@ -30,6 +30,11 @@ function useModifierHint(enabled: boolean) {
   return apple ? '⌘' : 'Ctrl'
 }
 
+/**
+ * A dialog for creating a record. Holds the consumer's fields in a form and settles itself from what `onSubmit` returns;
+ * fields, validation, the save and the error text stay with the consumer. A confirmation before an action that is hard
+ * to undo is an `AlertDialog`.
+ */
 export function RecordDialog({
   actions,
   bodyWidth = 'fill',

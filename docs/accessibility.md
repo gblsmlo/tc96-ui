@@ -156,7 +156,7 @@ O texto de erro, de alerta e do `Badge` usa `destructive-foreground`, acima de 4
 
 ### `RecordDialog`
 
-Com `submitOnModEnter`, o botão de enviar mostra um `Kbd` (`⌘ ↵` ou `Ctrl ↵`) sobre `bg-primary`. O `Kbd` do COSS pinta `bg-muted text-muted-foreground`, par feito para `background` e `muted`; sobre `primary` a dica usa `bg-primary-foreground/16 text-primary-foreground` (`record-dialog-submit-hint`, com exceção em `scripts/override-exceptions.json`). Medido com o botão em foco na antiga story `Failed Submit`; hoje o axe confere a dica em `Patterns/Records/RecordDialog/Variants`, `ModEnter`, nos dois temas; o hover é `bg-primary/90` sobre `popover`:
+Com `submitOnModEnter`, o botão de enviar mostra um `Kbd` (`⌘ ↵` ou `Ctrl ↵`) sobre `bg-primary`. O `Kbd` do COSS pinta `bg-muted text-muted-foreground`, par feito para `background` e `muted`; sobre `primary` a dica usa `bg-primary-foreground/16 text-primary-foreground` (`record-dialog-submit-hint`, com exceção em `scripts/override-exceptions.json`). Medido com o botão em foco na antiga story `Failed Submit`; hoje o axe confere a dica em `Patterns/Records/RecordDialog`, `ModEnter`, nos dois temas; o hover é `bg-primary/90` sobre `popover`:
 
 | Par | Com o par do COSS | Atual |
 | --- | --- | --- |
@@ -299,7 +299,7 @@ Contraste no plano de trás: título 13,30:1 (claro) e 18,11:1 (escuro), descri�
 
 Iniciais: As iniciais medem 12,19:1 no claro e 13,69:1 no escuro sobre o fallback.
 
-`AvatarGroupCount`: o `+N` em `text-muted-foreground` sobre o `bg-border` do fallback, com 12px, mede 4,58:1 no claro e 4,54:1 no escuro (medido em 2026-11-20 em `Primitives/Avatar/Layouts/Group With Count`, tema `Twincan`, sobre a página). Passa de 4,5:1 por pouco: sobre outra superfície, medir de novo. O axe das stories de `Primitives/Avatar` passa nos dois temas.
+`AvatarGroupCount`: o `+N` em `text-muted-foreground` sobre o `bg-border` do fallback, com 12px, mede 4,58:1 no claro e 4,54:1 no escuro (medido em 2026-11-20 no grupo com contador, hoje a story `Primitives/Avatar/Group Count`, tema `Twincan`, sobre a página). Passa de 4,5:1 por pouco: sobre outra superfície, medir de novo. O axe das stories de `Primitives/Avatar` passa nos dois temas.
 
 ### Gallery
 

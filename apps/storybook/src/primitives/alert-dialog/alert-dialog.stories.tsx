@@ -1,39 +1,88 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogPopup,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@tc96/ui/alert-dialog'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { alertDialogControlArgs } from './alert-dialog-controls.ts'
 import {
+  BodyBetweenHeaderAndFooterAlertDialog,
   ComposedAlertDialog,
+  DetachedTriggerAlertDialog,
   NestedAlertDialog,
 } from './alert-dialog-layouts.tsx'
-
-interface BehaviorArgs {
-  onConfirm: () => void
-  onOpenChange: (open: boolean) => void
-}
 
 const { cancelLabel, confirmLabel, description, title, trigger } =
   alertDialogControlArgs
 
 const mobile = { viewport: { isRotated: false, value: 'mobile2' } }
 
+const onConfirm = fn()
+
+const resetConfirm = () => {
+  onConfirm.mockClear()
+}
+
+const closeDialogs = async () => {
+  while (screen.queryAllByRole('alertdialog').length > 0) {
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+  }
+}
+
 const popupOf = (dialog: HTMLElement) =>
   dialog.closest('[data-slot="alert-dialog-popup"]') as HTMLElement
 
+// The popup is portalled to `body`: inline on the docs page it would cover the page.
 const meta = {
-  args: { onConfirm: fn(), onOpenChange: fn() },
-  argTypes: {
-    onConfirm: { control: false },
-    onOpenChange: { control: false },
+  args: { defaultOpen: true, onOpenChange: fn() },
+  component: AlertDialog,
+  parameters: { docs: { story: { height: '420px', inline: false } } },
+  render: ({ defaultOpen, onOpenChange }) => (
+    <ComposedAlertDialog
+      {...alertDialogControlArgs}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange}
+    />
+  ),
+  subcomponents: {
+    AlertDialogClose,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogPopup,
+    AlertDialogTitle,
+    AlertDialogTrigger,
   },
-  tags: ['!autodocs'],
-  title: 'Primitives/AlertDialog/Behavior',
-} satisfies Meta<BehaviorArgs>
+  title: 'Primitives/AlertDialog',
+} satisfies Meta<typeof AlertDialog>
 
 export default meta
 
-type Story = StoryObj<BehaviorArgs>
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
+
+export const BodyBetweenHeaderAndFooter: Story = {
+  render: () => <BodyBetweenHeaderAndFooterAlertDialog />,
+}
+
+export const DetachedTrigger: Story = {
+  render: () => <DetachedTriggerAlertDialog />,
+}
+
+export const InsideDialog: Story = {
+  render: () => <NestedAlertDialog />,
+}
 
 export const OpensFromTrigger: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onOpenChange }) => (
     <ComposedAlertDialog
       {...alertDialogControlArgs}
@@ -56,15 +105,18 @@ export const OpensFromTrigger: Story = {
 }
 
 export const NamedByTitle: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAlertDialog {...alertDialogControlArgs} />,
   play: async () => {
     const dialog = await screen.findByRole('alertdialog', { name: title })
     await expect(dialog).toHaveAccessibleDescription(description)
     await expect(dialog).toHaveAttribute('data-slot', 'alert-dialog-popup')
+    await closeDialogs()
   },
 }
 
 export const FocusStaysInside: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => (
     <ComposedAlertDialog {...alertDialogControlArgs} defaultOpen={false} />
   ),
@@ -82,10 +134,12 @@ export const FocusStaysInside: Story = {
     await waitFor(() => expect(cancel).toHaveFocus())
     await userEvent.tab({ shift: true })
     await waitFor(() => expect(confirm).toHaveFocus())
+    await closeDialogs()
   },
 }
 
 export const IgnoresOutsidePress: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onOpenChange }) => (
     <ComposedAlertDialog
       {...alertDialogControlArgs}
@@ -101,10 +155,12 @@ export const IgnoresOutsidePress: Story = {
     await userEvent.click(document.body)
     await expect(dialog).toBeVisible()
     await expect(args.onOpenChange).not.toHaveBeenCalled()
+    await closeDialogs()
   },
 }
 
 export const EscapeRestoresFocus: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onOpenChange }) => (
     <ComposedAlertDialog
       {...alertDialogControlArgs}
@@ -127,7 +183,9 @@ export const EscapeRestoresFocus: Story = {
 }
 
 export const Actions: Story = {
-  render: ({ onConfirm, onOpenChange }) => (
+  tags: ['!dev', '!autodocs'],
+  beforeEach: resetConfirm,
+  render: ({ onOpenChange }) => (
     <ComposedAlertDialog
       {...alertDialogControlArgs}
       onConfirm={onConfirm}
@@ -140,7 +198,7 @@ export const Actions: Story = {
       within(dialog).getByRole('button', { name: cancelLabel }),
     )
     await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
-    await expect(args.onConfirm).not.toHaveBeenCalled()
+    await expect(onConfirm).not.toHaveBeenCalled()
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(
       false,
       expect.objectContaining({ reason: 'close-press' }),
@@ -152,12 +210,31 @@ export const Actions: Story = {
     await userEvent.click(
       within(reopened).getByRole('button', { name: confirmLabel }),
     )
-    await expect(args.onConfirm).toHaveBeenCalledOnce()
+    await expect(onConfirm).toHaveBeenCalledOnce()
     await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
   },
 }
 
+export const BareFooterDropsSurface: Story = {
+  render: () => (
+    <ComposedAlertDialog {...alertDialogControlArgs} footerVariant="bare" />
+  ),
+  play: async () => {
+    const dialog = await screen.findByRole('alertdialog')
+    const footer = dialog.querySelector(
+      '[data-slot="alert-dialog-footer"]',
+    ) as HTMLElement
+    const style = getComputedStyle(footer)
+    await expect(style.borderTopWidth).toBe('0px')
+    await expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)')
+    await expect(style.paddingTop).toBe('0px')
+    await expect(style.paddingBottom).toBe('24px')
+    await closeDialogs()
+  },
+}
+
 export const BottomStickOnMobile: Story = {
+  tags: ['!dev', '!autodocs'],
   globals: mobile,
   render: () => <ComposedAlertDialog {...alertDialogControlArgs} />,
   play: async () => {
@@ -171,10 +248,12 @@ export const BottomStickOnMobile: Story = {
     const box = popup.getBoundingClientRect()
     await expect(box.left).toBe(0)
     await expect(box.width).toBeCloseTo(document.documentElement.clientWidth, 0)
+    await closeDialogs()
   },
 }
 
 export const FloatsWithoutBottomStick: Story = {
+  tags: ['!dev', '!autodocs'],
   globals: mobile,
   render: () => (
     <ComposedAlertDialog
@@ -190,10 +269,12 @@ export const FloatsWithoutBottomStick: Story = {
     const box = popup.getBoundingClientRect()
     await expect(box.bottom).toBeLessThan(window.innerHeight)
     await expect(box.right).toBeLessThan(document.documentElement.clientWidth)
+    await closeDialogs()
   },
 }
 
 export const NestedClosesAlone: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <NestedAlertDialog />,
   play: async () => {
     const parent = await screen.findByRole('dialog', { name: 'Parent dialog' })
@@ -207,5 +288,51 @@ export const NestedClosesAlone: Story = {
     await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
     await expect(parent).toBeVisible()
     await expect(parent).not.toHaveAttribute('data-nested-dialog-open')
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  },
+}
+
+export const NoDescriptionLeavesItUndescribed: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ComposedAlertDialog {...alertDialogControlArgs} description="" />
+  ),
+  play: async () => {
+    const dialog = await screen.findByRole('alertdialog', { name: title })
+    await expect(dialog).not.toHaveAttribute('aria-describedby')
+    await closeDialogs()
+  },
+}
+
+export const FocusLandsOnConfirmWithoutCancel: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ComposedAlertDialog {...alertDialogControlArgs} cancel={false} />
+  ),
+  play: async () => {
+    const dialog = await screen.findByRole('alertdialog', { name: title })
+    await expect(within(dialog).getAllByRole('button')).toHaveLength(1)
+    await waitFor(() =>
+      expect(
+        within(dialog).getByRole('button', { name: confirmLabel }),
+      ).toHaveFocus(),
+    )
+    await closeDialogs()
+  },
+}
+
+export const DetachedTriggerReopens: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <DetachedTriggerAlertDialog />,
+  play: async ({ canvasElement }) => {
+    await screen.findByRole('alertdialog', { name: title })
+    await closeDialogs()
+    const button = within(canvasElement).getByRole('button', { name: trigger })
+    await userEvent.click(button)
+    await screen.findByRole('alertdialog', { name: title })
+    await expect(button).toHaveAttribute('data-popup-open')
+    await closeDialogs()
+    await waitFor(() => expect(button).toHaveFocus())
   },
 }
