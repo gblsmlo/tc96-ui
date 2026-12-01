@@ -212,6 +212,7 @@ export const blockNames = [
   'record-dialog-4',
   'record-dialog-5',
   'record-dialog-legal',
+  'record-dialog-finance',
   'record-dialog-7',
   'record-group-activity-1',
   'record-group-activity-2',
@@ -222,6 +223,8 @@ export const blockNames = [
   'record-group-finance-1',
   'record-group-finance-2',
   'record-group-finance-3',
+  'record-group-finance-4',
+  'record-group-finance-5',
   'record-group-lead-1',
   'record-group-lead-2',
   'record-group-metrics-1',
@@ -431,6 +434,7 @@ export const blockSources: Record<BlockName, string> = {
   'record-dialog-4': 'application/record-dialog/record-dialog-4',
   'record-dialog-5': 'application/record-dialog/record-dialog-5',
   'record-dialog-legal': 'application/record-dialog/legal',
+  'record-dialog-finance': 'application/record-dialog/finance',
   'record-dialog-7': 'application/record-dialog/record-dialog-7',
   'record-group-activity-1':
     'application/record-group/activity/record-group-activity-1',
@@ -450,6 +454,10 @@ export const blockSources: Record<BlockName, string> = {
     'application/record-group/finance/record-group-finance-2',
   'record-group-finance-3':
     'application/record-group/finance/record-group-finance-3',
+  'record-group-finance-4':
+    'application/record-group/finance/record-group-finance-4',
+  'record-group-finance-5':
+    'application/record-group/finance/record-group-finance-5',
   'record-group-lead-1': 'application/record-group/lead/record-group-lead-1',
   'record-group-lead-2': 'application/record-group/lead/record-group-lead-2',
   'record-group-metrics-1':
