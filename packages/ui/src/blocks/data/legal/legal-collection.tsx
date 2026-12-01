@@ -182,7 +182,8 @@ export function LegalCollection<
     : (offeredModes[0] ?? 'table')
   const [view, setView] = useControllable<TView>(
     viewProp,
-    definition.views.find((item) => item === 'all') ?? definition.views[0],
+    definition.views.find((item) => item === 'all') ??
+      (definition.views[0] as TView),
     onViewChange,
   )
   const [groupBy, setGroupBy] = useControllable<LegalGroupBy | null>(
