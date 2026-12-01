@@ -50,6 +50,7 @@ A stat card. Renders a `WidgetShell` named by its `label`, so it is a `region` l
 | `changeFormat` | `AmountFormatOptions` | `{ style: "percent" }` | Sets how the trend reads. |
 | `changeLabel` | `ReactNode` | - | Renders after the trend, on the same row (`from last month`, a status `Badge`). |
 | `icon` | `ReactNode` | - | Renders at the end of the header: an `IconFrame`, a `WidgetPeriodToggle`, a `TrendIndicator`. |
+| `size` | `"default"` or `"sm"` | `"default"` | Sets the size of the value: `"sm"` reads it at `text-2xl` instead of `text-4xl`, for a row of several cards. |
 | `tone` | `"default"` or `"inverted"` | `"default"` | Controls the palette. `"inverted"` renders the card in the dark palette of the theme. |
 | `children` | `ReactNode` | - | Renders below the value, in the card panel. |
 | `className` | `string` | - | Adds classes to the frame. |
@@ -62,6 +63,7 @@ A numeric `value` goes through `Amount` with `dimFraction`, so the cents are dim
 | --- | --- | --- |
 | `data-slot` | `"card"` | Selects the frame, where the theme sets the radius |
 | `data-widget` | `"metric"` | Selects a stat card |
+| `data-size` | `"default"` or `"sm"` | Names the value size, on the frame |
 | `data-tone` | `"default"` or `"inverted"` | Names the tone, on the frame |
 | `data-slot` | `"metric-widget-scope"` | Selects the `div` that wraps an inverted card, with the classes `dark contents` |
 

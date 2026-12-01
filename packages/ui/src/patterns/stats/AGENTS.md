@@ -29,6 +29,7 @@ Import direction: both files import `Amount`, `WidgetShell` and (`MetricWidget` 
 | Attribute | Where |
 | --- | --- |
 | `data-widget="metric"` | the `MetricWidget` shell |
+| `data-size="default\|sm"` | the `MetricWidget` shell; `sm` reads the value at `text-2xl` |
 | `data-tone="default\|inverted"` | the `MetricWidget` shell |
 | `data-slot="area-metric-chart"` | the `AreaMetricWidget` chart wrapper |
 
