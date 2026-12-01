@@ -25,6 +25,12 @@ export type FinanceDirection = 'in' | 'none' | 'out'
 
 export type FinancePerson = DataCollectionPerson
 
+export interface FinanceLinkedView {
+  count?: number
+  id: string
+  label: string
+}
+
 export type FinanceSavedView = DataCollectionSavedView
 
 export interface FinanceOption {
@@ -105,7 +111,7 @@ export type FinanceEntryColumnId =
   | 'situation'
   | 'title'
 
-export type FinanceEntryView = 'all' | 'payable' | 'receivable'
+export type FinanceEntryView = 'all' | 'payable' | 'receivable' | 'settled'
 
 export type FinanceEntrySort = 'amount' | 'client' | 'due' | 'updated'
 
@@ -411,9 +417,12 @@ export interface FinanceBaseProps<
   filtered?: boolean
   groupBy?: FinanceGroupBy | null
   labels?: FinanceLabelsOverride
+  linkedViewId?: string | null
+  linkedViews?: readonly FinanceLinkedView[]
   onCollapsedGroupIdsChange?: (groupIds: string[]) => void
   onExport?: () => void
   onGroupByChange?: (groupBy: FinanceGroupBy | null) => void
+  onLinkedViewSelect?: (linkedViewId: string) => void
   onOpen?: (recordId: string) => void
   onOwnerFilterChange?: (ownerId: string | null) => void
   onPageChange?: (page: number) => void
@@ -447,6 +456,7 @@ export interface FinanceBaseProps<
   stageFilter?: TStage[]
   total?: number
   view?: TView
+  viewOrder?: readonly string[]
   views?: readonly TView[]
   visibleColumns?: readonly TColumn[]
 }

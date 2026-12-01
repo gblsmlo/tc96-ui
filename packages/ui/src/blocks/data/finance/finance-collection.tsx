@@ -40,6 +40,7 @@ import type {
   FinanceContext,
   FinanceExtraProps,
   FinanceGroupBy,
+  FinanceLinkedView,
   FinanceRecordBase,
 } from './types'
 
@@ -57,6 +58,7 @@ export type FinanceCollectionProps<
 
 const noOptions: never[] = []
 const noIds: string[] = []
+const noLinkedViews: readonly FinanceLinkedView[] = []
 const titleColumn = 'title'
 
 function fieldOf<TRecord extends FinanceRecordBase, TColumn extends string>(
@@ -159,7 +161,11 @@ export function FinanceCollection<
     timeZone,
     total,
     typeFilter: typeFilterProp,
+    linkedViewId = null,
+    linkedViews = noLinkedViews,
+    onLinkedViewSelect,
     view: viewProp,
+    viewOrder,
     views: viewsProp,
     visibleColumns: visibleColumnsProp,
   } = props
@@ -181,6 +187,29 @@ export function FinanceCollection<
     offeredViews.find((item) => item === 'all') ?? (offeredViews[0] as TView),
     onViewChange,
   )
+  const switcher = useMemo(() => {
+    const ids: string[] = [...offeredViews, ...linkedViews.map(({ id }) => id)]
+    const rank = (id: string) => {
+      const index = viewOrder?.indexOf(id) ?? -1
+      return index === -1 ? ids.length + ids.indexOf(id) : index
+    }
+    return {
+      counts: {
+        ...counts,
+        ...Object.fromEntries(
+          linkedViews.flatMap(({ count, id }) =>
+            count === undefined ? [] : [[id, count]],
+          ),
+        ),
+      } as Partial<Record<string, number>>,
+      labels: {
+        ...contextLabels.views,
+        ...Object.fromEntries(linkedViews.map(({ id, label }) => [id, label])),
+      } as Record<string, string>,
+      linked: new Set(linkedViews.map(({ id }) => id)),
+      views: [...ids].sort((a, b) => rank(a) - rank(b)),
+    }
+  }, [contextLabels.views, counts, linkedViews, offeredViews, viewOrder])
   const [groupBy, setGroupBy] = useControllable<FinanceGroupBy | null>(
     groupByProp,
     null,
@@ -589,8 +618,8 @@ export function FinanceCollection<
           groupings={groupings}
           labels={labels}
           left={
-            <DataCollectionViewSwitcher<TView>
-              counts={counts}
+            <DataCollectionViewSwitcher<string>
+              counts={switcher.counts}
               label={labels.viewList}
               modified={savedViewModified}
               onSavedViewCreate={onSavedViewCreate}
@@ -599,16 +628,19 @@ export function FinanceCollection<
               onSavedViewRename={onSavedViewRename}
               onSavedViewSelect={onSavedViewSelect}
               onSavedViewUpdate={onSavedViewUpdate}
-              onViewChange={setView}
+              onViewChange={(next) => {
+                if (switcher.linked.has(next)) onLinkedViewSelect?.(next)
+                else setView(next as TView)
+              }}
               savedViewId={savedViewId}
               savedViewLabels={labels.savedViews}
               savedViews={savedViews}
               savedViewsLoading={savedViewsLoading}
               savedViewsPending={savedViewsPending}
-              view={view}
+              view={linkedViewId ?? view}
               viewCountName={contextLabels.viewCountName}
-              viewLabels={contextLabels.views}
-              views={offeredViews}
+              viewLabels={switcher.labels}
+              views={switcher.views}
             />
           }
           loading={Boolean(loadState)}

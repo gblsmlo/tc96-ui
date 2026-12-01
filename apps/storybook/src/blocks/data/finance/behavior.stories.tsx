@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import type { FinanceAccount } from '@tc96/ui/blocks/data/finance'
+import { Finance, type FinanceAccount } from '@tc96/ui/blocks/data/finance'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { financeLayoutMeta } from './finance-layout-meta.tsx'
 import type { ComposedFinance } from './finance-layouts.tsx'
@@ -492,4 +492,85 @@ export const BulkSettleOffersTheCardForAnOutflowSelection: Story = {
       'cartao',
     )
   },
+}
+
+const linkedViewSelect = fn()
+
+const entriesLinkedViews = [
+  { id: 'entries:all', label: 'Todos' },
+  { id: 'entries:receivable', label: 'A receber' },
+  { id: 'entries:payable', label: 'A pagar' },
+  { id: 'entries:settled', label: 'Pago' },
+]
+
+export const EntriesOfferThePaidView: Story = {
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      await within(canvasElement).findByRole('button', { name: 'Todos' }),
+    )
+    await userEvent.click(await screen.findByRole('button', { name: 'Pago' }))
+    await expect(args.onViewChange).toHaveBeenCalledWith('settled')
+  },
+  render: (args) => (
+    <div className="p-6">
+      <Finance
+        context="entries"
+        onViewChange={args.onViewChange}
+        records={lawtechDataset.entries}
+      />
+    </div>
+  ),
+}
+
+export const LinkedViewsJoinTheSwitcherInTheGivenOrder: Story = {
+  play: async ({ canvasElement }) => {
+    linkedViewSelect.mockClear()
+    await userEvent.click(
+      await within(canvasElement).findByRole('button', { name: 'A cobrar' }),
+    )
+    const list = await screen.findByRole('group', { name: 'Visões' })
+    await expect(
+      within(list)
+        .getAllByRole('button')
+        .map((item) => item.textContent),
+    ).toEqual(['Todos', 'A cobrar', 'A receber', 'A pagar', 'Pago'])
+    await userEvent.click(within(list).getByRole('button', { name: 'A pagar' }))
+    await expect(linkedViewSelect).toHaveBeenCalledWith('entries:payable')
+  },
+  render: () => (
+    <div className="p-6">
+      <Finance
+        context="receivables"
+        labels={{ contexts: { receivables: { views: { all: 'A cobrar' } } } }}
+        linkedViews={entriesLinkedViews}
+        onLinkedViewSelect={linkedViewSelect}
+        records={lawtechDataset.receivables}
+        viewOrder={[
+          'entries:all',
+          'all',
+          'entries:receivable',
+          'entries:payable',
+          'entries:settled',
+        ]}
+      />
+    </div>
+  ),
+}
+
+export const LinkedViewIdMarksTheCurrentView: Story = {
+  play: async ({ canvasElement }) => {
+    await expect(
+      await within(canvasElement).findByRole('button', { name: 'A cobrar' }),
+    ).toBeVisible()
+  },
+  render: () => (
+    <div className="p-6">
+      <Finance
+        context="entries"
+        linkedViewId="collection"
+        linkedViews={[{ id: 'collection', label: 'A cobrar' }]}
+        records={lawtechDataset.entries}
+      />
+    </div>
+  ),
 }

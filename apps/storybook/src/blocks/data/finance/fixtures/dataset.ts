@@ -56,6 +56,7 @@ export const entryInView = (item: FinanceEntry, view: FinanceEntryView) => {
       (item.kind === 'fee' || item.kind === 'other_income') && isUnsettled(item)
     )
   if (view === 'payable') return item.kind === 'expense' && isUnsettled(item)
+  if (view === 'settled') return item.situation === 'settled'
   return true
 }
 
@@ -65,6 +66,7 @@ export const entryCountsOf = (
   all: entries.length,
   payable: entries.filter((item) => entryInView(item, 'payable')).length,
   receivable: entries.filter((item) => entryInView(item, 'receivable')).length,
+  settled: entries.filter((item) => entryInView(item, 'settled')).length,
 })
 
 export interface BankAccountTotals {

@@ -416,5 +416,5 @@ export const financeEntryDefinition: FinanceDefinition<
       labels.situations,
       financeSituationAppearance,
     ),
-  views: ['all', 'receivable', 'payable'],
+  views: ['all', 'receivable', 'payable', 'settled'],
 }

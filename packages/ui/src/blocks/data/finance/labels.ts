@@ -68,6 +68,7 @@ const defaultContextLabels: FinanceContextLabelMap = {
       all: 'Nenhum lançamento ainda.',
       payable: 'Nenhum lançamento a pagar.',
       receivable: 'Nenhum lançamento a receber.',
+      settled: 'Nenhum lançamento pago.',
     },
     emptyGroup: 'Nenhum lançamento neste grupo.',
     errorTitle: 'Não foi possível listar os lançamentos',
@@ -77,6 +78,7 @@ const defaultContextLabels: FinanceContextLabelMap = {
       all: 'Nenhum lançamento com esses filtros.',
       payable: 'Nenhum lançamento a pagar com esses filtros.',
       receivable: 'Nenhum lançamento a receber com esses filtros.',
+      settled: 'Nenhum lançamento pago com esses filtros.',
     },
     openRecord,
     pagination: 'Paginação de lançamentos',
@@ -92,7 +94,12 @@ const defaultContextLabels: FinanceContextLabelMap = {
     toolbar: 'Controles de lançamentos',
     viewCountName: (label, count) =>
       `${label}, ${plural(count, 'lançamento', 'lançamentos')}`,
-    views: { all: 'Todos', payable: 'A pagar', receivable: 'A receber' },
+    views: {
+      all: 'Todos',
+      payable: 'A pagar',
+      receivable: 'A receber',
+      settled: stateLabels.paid,
+    },
   },
   payments: {
     columns: {

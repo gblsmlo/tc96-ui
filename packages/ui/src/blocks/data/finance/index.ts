@@ -44,6 +44,7 @@ export type {
   FinanceGroupBy,
   FinanceLabels,
   FinanceLabelsOverride,
+  FinanceLinkedView,
   FinanceOption,
   FinancePayment,
   FinancePaymentColumnId,
