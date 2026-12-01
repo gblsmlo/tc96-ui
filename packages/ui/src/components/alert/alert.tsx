@@ -21,12 +21,26 @@ const alertVariants = cva(
   },
 );
 
+export interface AlertProps extends React.ComponentProps<"div"> {
+  /** Background tint and icon color. Every variant keeps the same 1px border. */
+  variant?: VariantProps<typeof alertVariants>["variant"];
+  /**
+   * Live role, `"alert"` by default, so a screen reader announces the alert when it is inserted.
+   * Pass `"status"` for a message that is on screen from the first render.
+   */
+  role?: React.AriaRole;
+}
+
+/**
+ * A callout in the flow of the page for something the user should know or act on now.
+ * A grid: an `svg` as a direct child takes a 16px first column, and an `AlertAction` adds a column at the end.
+ * Label a status icon with `role="img"` and `aria-label`, or hide it with `aria-hidden="true"` when the title already says it.
+ */
 export function Alert({
   className,
   variant,
   ...props
-}: React.ComponentProps<"div"> &
-  VariantProps<typeof alertVariants>): React.ReactElement {
+}: AlertProps): React.ReactElement {
   return (
     <div
       className={cn(alertVariants({ variant }), className)}
@@ -37,6 +51,7 @@ export function Alert({
   );
 }
 
+/** The title, in `font-medium`. After an icon it moves to the text column. */
 export function AlertTitle({
   className,
   ...props
@@ -50,6 +65,7 @@ export function AlertTitle({
   );
 }
 
+/** The body text, in `text-muted-foreground`; stacks its children 10px apart. After an icon it moves to the text column. */
 export function AlertDescription({
   className,
   ...props
@@ -66,6 +82,7 @@ export function AlertDescription({
   );
 }
 
+/** The buttons. From `sm` up it sits in the last column, centered across the text; below `sm` it drops under the text. */
 export function AlertAction({
   className,
   ...props

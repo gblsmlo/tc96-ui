@@ -5,12 +5,17 @@ import { CaretDownIcon } from "@phosphor-icons/react";
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/**
+ * A stack of sections whose headings open and close their content in place.
+ * One section on its own is a `Collapsible`; sections where exactly one is always shown are `Tabs`.
+ */
 export function Accordion(
   props: AccordionPrimitive.Root.Props,
 ): React.ReactElement {
   return <AccordionPrimitive.Root data-slot="accordion" {...props} />;
 }
 
+/** One section, with a bottom border except on the last item. Set `value` whenever the parent reads or sets the open items. */
 export function AccordionItem({
   className,
   ...props
@@ -24,6 +29,7 @@ export function AccordionItem({
   );
 }
 
+/** The heading of a section: a `button` inside an `h3`, with a chevron that turns when open. `className` goes to the `button`. */
 export function AccordionTrigger({
   className,
   children,
@@ -49,6 +55,7 @@ export function AccordionTrigger({
   );
 }
 
+/** The content of a section. `className` goes to the inner `div` that holds the children, which has `pb-4`. */
 export function AccordionPanel({
   className,
   children,

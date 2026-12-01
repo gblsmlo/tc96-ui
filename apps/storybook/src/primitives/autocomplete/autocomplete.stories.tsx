@@ -1,27 +1,49 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import {
+  Autocomplete,
+  AutocompleteClear,
+  AutocompleteEmpty,
+  AutocompleteGroup,
+  AutocompleteGroupLabel,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+  AutocompletePopup,
+  AutocompleteStatus,
+  AutocompleteTrigger,
+} from '@tc96/ui/autocomplete'
 import { Button } from '@tc96/ui/button'
 import type { FormEvent } from 'react'
-import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
+import {
+  expect,
+  fn,
+  isInaccessible,
+  screen,
+  userEvent,
+  waitFor,
+  within,
+} from 'storybook/test'
 import { autocompleteControlArgs } from './autocomplete-controls.ts'
 import { AutocompleteCanvas } from './autocomplete-frame.tsx'
 import {
   ComposedAutocomplete,
   FieldAutocomplete,
   GroupedAutocomplete,
+  LimitedAutocomplete,
 } from './autocomplete-layouts.tsx'
 import {
-  autocompleteSizeNames,
+  type AutocompleteSizeName,
   clearLabel,
   triggerLabel,
 } from './autocomplete-variants.ts'
 
-interface BehaviorArgs {
-  onOpenChange: (open: boolean) => void
-  onSubmit: (value: FormDataEntryValue | null) => void
-  onValueChange: (value: string) => void
-}
-
 const { empty, label } = autocompleteControlArgs
+
+const onSubmit = fn()
+
+const resetSubmit = () => {
+  onSubmit.mockClear()
+}
 
 const optionNames = () =>
   screen.getAllByRole('option').map((option) => option.textContent)
@@ -31,24 +53,100 @@ const closeList = async () => {
   await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
 }
 
-const meta = {
-  args: { onOpenChange: fn(), onSubmit: fn(), onValueChange: fn() },
-  argTypes: {
-    onOpenChange: { control: false },
-    onSubmit: { control: false },
-    onValueChange: { control: false },
+interface Suggestion {
+  label: string
+  value: string
+}
+
+interface SuggestionGroup {
+  items: Suggestion[]
+  value: string
+}
+
+const _cities: Suggestion[] = [
+  { label: 'Berlin', value: 'berlin' },
+  { label: 'Lisbon', value: 'lisbon' },
+  { label: 'London', value: 'london' },
+  { label: 'Madrid', value: 'madrid' },
+  { label: 'Porto', value: 'porto' },
+  { label: 'São Paulo', value: 'sao-paulo' },
+  { label: 'Toronto', value: 'toronto' },
+]
+
+const _helpSuggestions: SuggestionGroup[] = [
+  {
+    items: [
+      { label: 'Reset two-factor authentication', value: 'reset-2fa' },
+      { label: 'Export invoices as CSV', value: 'export-invoices' },
+    ],
+    value: 'Recent searches',
   },
+  {
+    items: [
+      { label: 'Change the billing email', value: 'billing-email' },
+      { label: 'Invite people to a workspace', value: 'invite-people' },
+      { label: 'Move a project to another team', value: 'move-project' },
+      { label: 'Set up single sign-on', value: 'sso' },
+    ],
+    value: 'Articles',
+  },
+]
+
+const _teammates: Suggestion[] = [
+  { label: 'ana.lima@northwind.io', value: 'u-ana' },
+  { label: 'bruno.costa@northwind.io', value: 'u-bruno' },
+  { label: 'carla.mendes@northwind.io', value: 'u-carla' },
+  { label: 'diego.rocha@northwind.io', value: 'u-diego' },
+  { label: 'mariana.souza@northwind.io', value: 'u-mariana' },
+]
+
+const meta = {
+  args: { onOpenChange: fn(), onValueChange: fn() },
+  component: Autocomplete,
   decorators: [AutocompleteCanvas],
   parameters: { layout: 'centered' },
-  tags: ['!autodocs'],
-  title: 'Primitives/Autocomplete/Behavior',
-} satisfies Meta<BehaviorArgs>
+  render: ({ onOpenChange, onValueChange }) => (
+    <ComposedAutocomplete
+      {...autocompleteControlArgs}
+      onOpenChange={onOpenChange}
+      onValueChange={onValueChange}
+    />
+  ),
+  subcomponents: {
+    AutocompleteClear,
+    AutocompleteEmpty,
+    AutocompleteGroup,
+    AutocompleteGroupLabel,
+    AutocompleteInput,
+    AutocompleteItem,
+    AutocompleteList,
+    AutocompletePopup,
+    AutocompleteStatus,
+    AutocompleteTrigger,
+  },
+  title: 'Primitives/Autocomplete',
+} satisfies Meta<typeof Autocomplete>
 
 export default meta
 
-type Story = StoryObj<BehaviorArgs>
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
+
+export const GroupedOptions: Story = {
+  render: () => <GroupedAutocomplete />,
+}
+
+export const StatusUnderTheList: Story = {
+  render: () => <LimitedAutocomplete defaultOpen />,
+}
+
+export const InField: Story = {
+  render: () => <FieldAutocomplete />,
+}
 
 export const FiltersAsYouType: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAutocomplete {...autocompleteControlArgs} />,
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('combobox', { name: label })
@@ -63,6 +161,7 @@ export const FiltersAsYouType: Story = {
 }
 
 export const EmptyWhenNothingMatches: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAutocomplete {...autocompleteControlArgs} />,
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('combobox', { name: label })
@@ -75,6 +174,7 @@ export const EmptyWhenNothingMatches: Story = {
 }
 
 export const MarksTheEmptyList: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAutocomplete {...autocompleteControlArgs} />,
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('combobox', { name: label })
@@ -88,6 +188,7 @@ export const MarksTheEmptyList: Story = {
 }
 
 export const KeepsFreeText: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <ComposedAutocomplete
       {...autocompleteControlArgs}
@@ -109,6 +210,7 @@ export const KeepsFreeText: Story = {
 }
 
 export const FillsInputOnSelect: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <ComposedAutocomplete
       {...autocompleteControlArgs}
@@ -136,6 +238,7 @@ export const FillsInputOnSelect: Story = {
 }
 
 export const ListModeKeepsTypedText: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAutocomplete {...autocompleteControlArgs} />,
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('combobox', { name: label })
@@ -153,6 +256,7 @@ export const ListModeKeepsTypedText: Story = {
 }
 
 export const ClickDoesNotOpen: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onOpenChange }) => (
     <ComposedAutocomplete
       {...autocompleteControlArgs}
@@ -170,6 +274,7 @@ export const ClickDoesNotOpen: Story = {
 }
 
 export const ArrowDownOpens: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onOpenChange }) => (
     <ComposedAutocomplete
       {...autocompleteControlArgs}
@@ -193,6 +298,7 @@ export const ArrowDownOpens: Story = {
 }
 
 export const OpensFromTrigger: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onOpenChange }) => (
     <ComposedAutocomplete
       {...autocompleteControlArgs}
@@ -216,6 +322,7 @@ export const OpensFromTrigger: Story = {
 }
 
 export const ClosesOnEscape: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onOpenChange }) => (
     <ComposedAutocomplete
       {...autocompleteControlArgs}
@@ -237,6 +344,7 @@ export const ClosesOnEscape: Story = {
 }
 
 export const ClearsText: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <ComposedAutocomplete
       {...autocompleteControlArgs}
@@ -262,6 +370,7 @@ export const ClearsText: Story = {
 }
 
 export const TriggerHidesWhileClearShows: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => (
     <ComposedAutocomplete
       {...autocompleteControlArgs}
@@ -287,6 +396,7 @@ export const TriggerHidesWhileClearShows: Story = {
 }
 
 export const CompletesInline: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => (
     <ComposedAutocomplete {...autocompleteControlArgs} mode="both" />
   ),
@@ -305,6 +415,7 @@ export const CompletesInline: Story = {
 }
 
 export const AutoHighlightsFirstMatch: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <ComposedAutocomplete
       {...autocompleteControlArgs}
@@ -331,6 +442,7 @@ export const AutoHighlightsFirstMatch: Story = {
 }
 
 export const GroupsFollowTheFilter: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <GroupedAutocomplete />,
   play: async ({ canvasElement }) => {
     for (const name of ['Pome fruits', 'Stone fruits', 'Tropical fruits']) {
@@ -352,6 +464,7 @@ export const GroupsFollowTheFilter: Story = {
 }
 
 export const LimitsTheList: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAutocomplete {...autocompleteControlArgs} limit={3} />,
   play: async ({ canvasElement }) => {
     await userEvent.type(
@@ -366,6 +479,7 @@ export const LimitsTheList: Story = {
 }
 
 export const DisabledStaysClosed: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onOpenChange }) => (
     <ComposedAutocomplete
       {...autocompleteControlArgs}
@@ -387,6 +501,7 @@ export const DisabledStaysClosed: Story = {
 }
 
 export const NamedByFieldLabel: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <FieldAutocomplete />,
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('combobox', { name: label })
@@ -397,7 +512,9 @@ export const NamedByFieldLabel: Story = {
 }
 
 export const SubmitsTheText: Story = {
-  render: ({ onSubmit }) => (
+  tags: ['!dev', '!autodocs'],
+  beforeEach: resetSubmit,
+  render: () => (
     <form
       className="flex flex-col items-start gap-4"
       onSubmit={(event: FormEvent<HTMLFormElement>) => {
@@ -409,43 +526,97 @@ export const SubmitsTheText: Story = {
       <Button type="submit">Save</Button>
     </form>
   ),
-  play: async ({ args, canvasElement }) => {
+  play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.type(canvas.getByRole('combobox', { name: label }), 'man')
     await userEvent.click(await screen.findByRole('option', { name: 'Mango' }))
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
     await userEvent.click(canvas.getByRole('button', { name: 'Save' }))
-    await expect(args.onSubmit).toHaveBeenLastCalledWith('Mango')
+    await expect(onSubmit).toHaveBeenLastCalledWith('Mango')
     await userEvent.clear(canvas.getByRole('combobox', { name: label }))
     await userEvent.type(canvas.getByRole('combobox', { name: label }), 'Kiwi')
     await closeList()
     await userEvent.click(canvas.getByRole('button', { name: 'Save' }))
-    await expect(args.onSubmit).toHaveBeenLastCalledWith('Kiwi')
+    await expect(onSubmit).toHaveBeenLastCalledWith('Kiwi')
   },
 }
 
-export const SizesStepUp: Story = {
+const sizeSetsHeight = (
+  size: Exclude<AutocompleteSizeName, 'default'>,
+  pixels: number,
+): Story => ({
   render: () => (
-    <div className="flex flex-col gap-3">
-      {autocompleteSizeNames.map((size) => (
-        <ComposedAutocomplete
-          {...autocompleteControlArgs}
-          key={size}
-          label={`Fruit ${size}`}
-          size={size}
-        />
-      ))}
-    </div>
+    <ComposedAutocomplete {...autocompleteControlArgs} size={size} />
   ),
   play: async ({ canvasElement }) => {
-    const heights = autocompleteSizeNames.map((size) => {
-      const input = within(canvasElement).getByRole('combobox', {
-        name: `Fruit ${size}`,
-      })
-      return input.getBoundingClientRect().height
-    })
-    const [sm = 0, base = 0, lg = 0] = heights
-    await expect(sm).toBeLessThan(base)
-    await expect(base).toBeLessThan(lg)
+    const input = within(canvasElement).getByRole('combobox', { name: label })
+    await expect(input.closest('[data-slot="input-control"]')).toHaveAttribute(
+      'data-size',
+      size,
+    )
+    await expect(input.getBoundingClientRect().height).toBe(pixels)
+  },
+})
+
+export const DefaultSizeIsThirtyPixels: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <ComposedAutocomplete {...autocompleteControlArgs} />,
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('combobox', { name: label })
+    await expect(input.getBoundingClientRect().height).toBe(30)
+  },
+}
+
+export const Small = sizeSetsHeight('sm', 26)
+
+export const Large = sizeSetsHeight('lg', 34)
+
+export const Invalid: Story = {
+  render: () => <ComposedAutocomplete {...autocompleteControlArgs} invalid />,
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('combobox', { name: label })
+    await expect(input).toHaveAttribute('aria-invalid', 'true')
+    const control = input.closest('[data-slot="input-control"]') as HTMLElement
+    const probe = document.createElement('span')
+    probe.style.borderTopColor =
+      'color-mix(in oklab, var(--destructive) 36%, transparent)'
+    control.append(probe)
+    const expected = getComputedStyle(probe).borderTopColor
+    probe.remove()
+    await expect(getComputedStyle(control).borderTopColor).toBe(expected)
+  },
+}
+
+export const WithStartAddon: Story = {
+  render: () => (
+    <ComposedAutocomplete {...autocompleteControlArgs} startAddon />
+  ),
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('combobox', { name: label })
+    const icon = canvasElement.querySelector('svg') as SVGElement
+    await expect(isInaccessible(icon)).toBe(true)
+    await expect(getComputedStyle(input).paddingInlineStart).toBe('31px')
+    const inputBox = input.getBoundingClientRect()
+    const iconBox = icon.getBoundingClientRect()
+    await expect(iconBox.left).toBeGreaterThan(inputBox.left)
+    await expect(iconBox.right).toBeLessThan(inputBox.left + 31)
+  },
+}
+
+export const StatusIsAnnounced: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <LimitedAutocomplete />,
+  play: async ({ canvasElement }) => {
+    await userEvent.type(
+      within(canvasElement).getByRole('combobox', { name: label }),
+      'a',
+    )
+    await screen.findByRole('listbox')
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="autocomplete-status"]'),
+      ).toHaveAttribute('role', 'status'),
+    )
+    await closeList()
   },
 }

@@ -6,6 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/** The class string of a variant and a size, for an element that cannot be passed to `render`. */
 export const badgeVariants = cva(
   "relative inline-flex shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-sm border border-transparent font-medium outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-64 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-3 [&_svg]:pointer-events-none [&_svg]:shrink-0 [button&,a&]:cursor-pointer [button&,a&]:pointer-coarse:after:absolute [button&,a&]:pointer-coarse:after:size-full [button&,a&]:pointer-coarse:after:min-h-11 [button&,a&]:pointer-coarse:after:min-w-11",
   {
@@ -39,9 +40,21 @@ export const badgeVariants = cva(
 );
 
 export interface BadgeProps extends useRender.ComponentProps<"span"> {
+  /**
+   * Background, text and border color. `primary`, `secondary` and `destructive` are filled, `outline` has an `--input` border,
+   * and `error`, `info`, `success` and `warning` tint the background and color the text with the status.
+   */
   variant?: VariantProps<typeof badgeVariants>["variant"];
+  /** Height, text and icon: 20px with 12px text and icon, or 24px with 14px text and icon at `large`. */
   size?: VariantProps<typeof badgeVariants>["size"];
 }
+
+/**
+ * A short label next to the thing it describes: a status, a stage, a count, a plan.
+ * Renders a `span` with no role, or the element passed in `render`; as an `a` or a `button` it gets a pointer cursor,
+ * a focus ring and a 44px hit area on coarse pointers. An icon before the text is decorative: pass `aria-hidden="true"`.
+ * A count is round with `className="rounded-full"`.
+ */
 
 export function Badge({
   className,

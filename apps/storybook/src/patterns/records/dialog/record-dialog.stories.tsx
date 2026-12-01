@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
+  RecordDialog,
+  RecordDialogCreateMore,
+  RecordDialogHeadline,
   type RecordDialogSettlement,
   type RecordDialogSize,
   useRecordDraft,
@@ -32,6 +35,7 @@ type BehaviorArgs = ComposedRecordDialogProps & {
   onSave: (values: Partial<ProjectDraft>) => void
   onSubmit: NonNullable<ComposedRecordDialogProps['onSubmit']>
   onTitleChange: (title: string) => void
+  open: boolean
 }
 
 const page = (canvasElement: HTMLElement) =>
@@ -195,15 +199,104 @@ const meta = {
     open: true,
   },
   render: ({ onSave, ...props }) => <ComposedRecordDialog {...props} />,
-  tags: ['!autodocs'],
-  title: 'Patterns/Records/RecordDialog/Behavior',
+  component: RecordDialog,
+  parameters: { docs: { story: { height: '640px', inline: false } } },
+  subcomponents: { RecordDialogCreateMore, RecordDialogHeadline },
+  title: 'Patterns/Records/RecordDialog',
 } satisfies Meta<BehaviorArgs>
 
 export default meta
 
 type Story = StoryObj<BehaviorArgs>
 
+export const Default: Story = {}
+
+export const Small: Story = {
+  args: { size: 'small' },
+}
+
+export const Large: Story = {
+  args: { size: 'large' },
+}
+
+export const Readable: Story = {
+  args: { bodyWidth: 'readable', size: 'large', stretchBody: true },
+  render: (args) => (
+    <ComposedRecordDialog {...args}>
+      <PropertyBarOverBodyFormation />
+    </ComposedRecordDialog>
+  ),
+}
+
+export const Stretch: Story = {
+  args: { stretchBody: true },
+  render: (args) => (
+    <ComposedRecordDialog {...args}>
+      <InlinePropertiesFormation />
+    </ComposedRecordDialog>
+  ),
+}
+
+export const Disabled: Story = {
+  args: { submitDisabled: true },
+}
+
+export const ModEnter: Story = {
+  args: { submitOnModEnter: true },
+}
+
+export const InlineProperties: Story = {
+  render: () => (
+    <ComposedRecordDialog
+      {...recordDialogControlArgs}
+      descriptionMinHeight
+      stretchBody
+    >
+      <InlinePropertiesFormation />
+    </ComposedRecordDialog>
+  ),
+}
+
+export const RowProperties: Story = {
+  render: () => (
+    <ComposedRecordDialog
+      {...recordDialogControlArgs}
+      descriptionMinHeight
+      stretchBody
+    >
+      <RowPropertiesFormation />
+    </ComposedRecordDialog>
+  ),
+}
+
+export const PropertyBarOverBody: Story = {
+  render: () => (
+    <ComposedRecordDialog
+      {...recordDialogControlArgs}
+      bodyWidth="readable"
+      headlineDescription={false}
+      size="large"
+      stretchBody
+    >
+      <PropertyBarOverBodyFormation />
+    </ComposedRecordDialog>
+  ),
+}
+
+export const DescriptionOverBody: Story = {
+  render: () => (
+    <ComposedRecordDialog
+      {...recordDialogControlArgs}
+      description="Fill in the project before it goes live."
+      headline={false}
+    >
+      <DescriptionOverBodyFormation />
+    </ComposedRecordDialog>
+  ),
+}
+
 export const PreventsNativeSubmitAndClosesOnTrue: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => true)
     const input = await typeDraft(canvasElement)
@@ -216,6 +309,7 @@ export const PreventsNativeSubmitAndClosesOnTrue: Story = {
 }
 
 export const StaysOpenOnFalse: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => false)
     const input = await typeDraft(canvasElement)
@@ -230,6 +324,7 @@ export const StaysOpenOnFalse: Story = {
 }
 
 export const StaysOpenOnThrow: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => {
       throw new Error('boom')
@@ -246,6 +341,7 @@ export const StaysOpenOnThrow: Story = {
 }
 
 export const StaysOpenOnReject: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => Promise.reject(new Error('boom')))
     const input = await typeDraft(canvasElement)
@@ -260,6 +356,7 @@ export const StaysOpenOnReject: Story = {
 }
 
 export const KeepsFocusOnSubmitWhenThrowing: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => {
       throw new Error('boom')
@@ -277,6 +374,7 @@ export const KeepsFocusOnSubmitWhenThrowing: Story = {
 }
 
 export const ReturnsFocusToSubmitWhenRejecting: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ args, canvasElement }) => {
     const pending = deferred()
     settleWith(args, () => {
@@ -298,6 +396,7 @@ export const ReturnsFocusToSubmitWhenRejecting: Story = {
 }
 
 export const LocksDismissalWhilePending: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ args, canvasElement }) => {
     const pending = deferred()
     settleWith(args, () => pending.promise)
@@ -322,6 +421,7 @@ export const LocksDismissalWhilePending: Story = {
 }
 
 export const IgnoresSecondSubmitWhilePending: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ args, canvasElement }) => {
     const pending = deferred()
     settleWith(args, () => pending.promise)
@@ -338,6 +438,7 @@ export const IgnoresSecondSubmitWhilePending: Story = {
 }
 
 export const ClosesThroughEscapeAndCancelWhenIdle: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => true)
     await typeDraft(canvasElement)
@@ -353,6 +454,7 @@ export const ClosesThroughEscapeAndCancelWhenIdle: Story = {
 }
 
 export const NoCloseAfterUnmount: Story = {
+  tags: ['!dev', '!autodocs'],
   render: (args) => <SessionHarness {...args} ending="unmount" />,
   play: async ({ args, canvasElement }) => {
     const pending = deferred()
@@ -371,6 +473,7 @@ export const NoCloseAfterUnmount: Story = {
 }
 
 export const ReopenIsNotLockedAndIgnoresLateSettlement: Story = {
+  tags: ['!dev', '!autodocs'],
   render: (args) => <SessionHarness {...args} ending="close" />,
   play: async ({ args, canvasElement }) => {
     const pending = deferred()
@@ -397,6 +500,7 @@ export const ReopenIsNotLockedAndIgnoresLateSettlement: Story = {
 }
 
 export const ReopenAfterFailedSubmitIsNotPending: Story = {
+  tags: ['!dev', '!autodocs'],
   render: (args) => <SessionHarness {...args} ending="close" />,
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => false)
@@ -415,6 +519,7 @@ export const ReopenAfterFailedSubmitIsNotPending: Story = {
 }
 
 export const SubmitDisabledBlocksTheSubmit: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { submitDisabled: true },
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => true)
@@ -428,6 +533,7 @@ export const SubmitDisabledBlocksTheSubmit: Story = {
 }
 
 export const ModEnterSubmitsWithMetaAndCtrl: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { submitOnModEnter: true },
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => false)
@@ -442,6 +548,7 @@ export const ModEnterSubmitsWithMetaAndCtrl: Story = {
 }
 
 export const ModEnterIgnoredWithoutTheOption: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ args, canvasElement }) => {
     const pending = deferred()
     settleWith(args, () => pending.promise)
@@ -455,6 +562,7 @@ export const ModEnterIgnoredWithoutTheOption: Story = {
 }
 
 export const ModEnterIgnoredWhilePending: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { submitOnModEnter: true },
   play: async ({ args, canvasElement }) => {
     const pending = deferred()
@@ -471,6 +579,7 @@ export const ModEnterIgnoredWhilePending: Story = {
 }
 
 export const ModEnterIgnoredWhileDisabled: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { submitDisabled: true, submitOnModEnter: true },
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => true)
@@ -484,6 +593,7 @@ export const ModEnterIgnoredWhileDisabled: Story = {
 }
 
 export const ModEnterShowsTheHintAndShortcut: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { submitOnModEnter: true },
   play: async ({ canvasElement }) => {
     await findDialog(canvasElement)
@@ -501,6 +611,7 @@ export const ModEnterShowsTheHintAndShortcut: Story = {
 }
 
 export const NoModEnterHintByDefault: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     await findDialog(canvasElement)
     const save = page(canvasElement).getByRole('button', {
@@ -513,6 +624,7 @@ export const NoModEnterHintByDefault: Story = {
 }
 
 export const KeepOpenOnSuccessResetsAndFocusesFirstField: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { keepOpenOnSuccess: true },
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => true)
@@ -532,6 +644,7 @@ export const KeepOpenOnSuccessResetsAndFocusesFirstField: Story = {
 }
 
 export const KeepOpenOnSuccessKeepsValuesOnFailure: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { keepOpenOnSuccess: true },
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => false)
@@ -548,6 +661,7 @@ export const KeepOpenOnSuccessKeepsValuesOnFailure: Story = {
 }
 
 export const FieldsSitInsideAForm: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     const dialog = await findDialog(canvasElement)
     const form = dialog.querySelector('form')
@@ -561,6 +675,7 @@ export const FieldsSitInsideAForm: Story = {
 }
 
 export const SubmitTiedToTheFormFromOutside: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     const input = await page(canvasElement).findByLabelText('Project title')
     const form = formOf(input)
@@ -572,6 +687,7 @@ export const SubmitTiedToTheFormFromOutside: Story = {
 }
 
 export const ErrorIsAnAlertAboveTheFooter: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { errorMessage: 'Could not save' },
   play: async ({ canvasElement }) => {
     await findDialog(canvasElement)
@@ -586,6 +702,7 @@ export const ErrorIsAnAlertAboveTheFooter: Story = {
 }
 
 export const HeaderTrailAncestorBeforeTitle: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     await findDialog(canvasElement)
     const trail = slotIn(canvasElement, '[data-slot="dialog-title-trail"]')
@@ -601,6 +718,7 @@ export const HeaderTrailAncestorBeforeTitle: Story = {
 }
 
 export const NamedByTheTitleOnly: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     await expect(await findDialog(canvasElement)).toBeTruthy()
     await expect(
@@ -611,6 +729,7 @@ export const NamedByTheTitleOnly: Story = {
 }
 
 export const OnlyTheTitleWithoutAncestor: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { titleAncestor: '' },
   play: async ({ canvasElement }) => {
     await expect(await findDialog(canvasElement)).toBeTruthy()
@@ -624,6 +743,7 @@ export const OnlyTheTitleWithoutAncestor: Story = {
 }
 
 export const NoTopActionsByDefault: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     await findDialog(canvasElement)
 
@@ -634,6 +754,7 @@ export const NoTopActionsByDefault: Story = {
 }
 
 export const TopActionsWhenGiven: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { actions: true },
   play: async ({ args, canvasElement }) => {
     const dialog = await findDialog(canvasElement)
@@ -649,6 +770,7 @@ export const TopActionsWhenGiven: Story = {
 }
 
 export const NoCancelWithoutCancelLabel: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { cancelLabel: '' },
   play: async ({ canvasElement }) => {
     await findDialog(canvasElement)
@@ -661,6 +783,7 @@ export const NoCancelWithoutCancelLabel: Story = {
 }
 
 export const FooterStartBeforeTheButtons: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { createMore: true },
   play: async ({ canvasElement }) => {
     await findDialog(canvasElement)
@@ -678,6 +801,7 @@ export const FooterStartBeforeTheButtons: Story = {
 }
 
 export const NoPanelWithoutChildren: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { headline: false },
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => true)
@@ -699,20 +823,24 @@ export const NoPanelWithoutChildren: Story = {
 }
 
 export const DefaultSizeCapsTheWidthAt672: Story = {
+  tags: ['!dev', '!autodocs'],
   play: ({ canvasElement }) => expectSize(canvasElement, 'default'),
 }
 
 export const SmallSizeNarrowsThePopup: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { size: 'small' },
   play: ({ canvasElement }) => expectSize(canvasElement, 'small'),
 }
 
 export const LargeSizeWidensThePopup: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { size: 'large' },
   play: ({ canvasElement }) => expectSize(canvasElement, 'large'),
 }
 
 export const StretchBodyFillsThePopup: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { stretchBody: true },
   render: ({ onSave, ...props }) => (
     <ComposedRecordDialog {...props}>
@@ -747,6 +875,7 @@ const propertyBarOf = async (canvasElement: HTMLElement) => {
 }
 
 export const PropertiesSitUnderTheTitle: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { properties: true },
   play: async ({ canvasElement }) => {
     const bar = await propertyBarOf(canvasElement)
@@ -768,6 +897,7 @@ export const PropertiesSitUnderTheTitle: Story = {
 }
 
 export const PropertiesSitUnderTheDescription: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { description: 'Fill in the project.', properties: true },
   play: async ({ canvasElement }) => {
     const bar = await propertyBarOf(canvasElement)
@@ -781,6 +911,7 @@ export const PropertiesSitUnderTheDescription: Story = {
 }
 
 export const NoPropertiesByDefault: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     await findDialog(canvasElement)
 
@@ -791,6 +922,7 @@ export const NoPropertiesByDefault: Story = {
 }
 
 export const DescriptionOverBodyHasNoHeadline: Story = {
+  tags: ['!dev', '!autodocs'],
   args: {
     description: 'Fill in the project before it goes live.',
     headline: false,
@@ -833,6 +965,7 @@ export const DescriptionOverBodyHasNoHeadline: Story = {
 }
 
 export const ReadableBodyWidthCentersTheForm: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { bodyWidth: 'readable', size: 'large', stretchBody: true },
   render: ({ onSave, ...props }) => (
     <ComposedRecordDialog {...props}>
@@ -868,6 +1001,7 @@ export const ReadableBodyWidthCentersTheForm: Story = {
 }
 
 export const BodyFillsThePanelWidthByDefault: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { size: 'large' },
   play: async ({ canvasElement }) => {
     await findDialog(canvasElement)
@@ -884,6 +1018,7 @@ export const BodyFillsThePanelWidthByDefault: Story = {
 }
 
 export const NoStretchByDefault: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     const dialog = await findDialog(canvasElement)
 
@@ -897,6 +1032,7 @@ export const NoStretchByDefault: Story = {
 }
 
 export const HeadlineLabelsBothFields: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     const dialog = within(await findDialog(canvasElement))
     const title = dialog.getByRole('textbox', { name: 'Project title' })
@@ -912,6 +1048,7 @@ export const HeadlineLabelsBothFields: Story = {
 }
 
 export const HeadlineAutofocusesTheTitle: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     const dialog = within(await findDialog(canvasElement))
 
@@ -924,6 +1061,7 @@ export const HeadlineAutofocusesTheTitle: Story = {
 }
 
 export const HeadlineTitleIsControlled: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ args, canvasElement }) => {
     const dialog = within(await findDialog(canvasElement))
     const title = dialog.getByRole('textbox', { name: 'Project title' })
@@ -936,6 +1074,7 @@ export const HeadlineTitleIsControlled: Story = {
 }
 
 export const HeadlineTitleSpansTheRow: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     const dialog = within(await findDialog(canvasElement))
     const title = dialog.getByRole('textbox', { name: 'Project title' })
@@ -962,6 +1101,7 @@ export const HeadlineTitleSpansTheRow: Story = {
 }
 
 export const HeadlineWithoutDescription: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { headlineDescription: false },
   play: async ({ canvasElement }) => {
     const dialog = within(await findDialog(canvasElement))
@@ -971,6 +1111,7 @@ export const HeadlineWithoutDescription: Story = {
 }
 
 export const HeadlineDescriptionStartsAtOneLine: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     await findDialog(canvasElement)
     const description = descriptionField(canvasElement)
@@ -989,6 +1130,7 @@ export const HeadlineDescriptionStartsAtOneLine: Story = {
 }
 
 export const HeadlineDescriptionReachesTheForm: Story = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ args, canvasElement }) => {
     const descriptions: string[] = []
     settleWith(args, (event) => {
@@ -1011,6 +1153,7 @@ export const HeadlineDescriptionReachesTheForm: Story = {
 }
 
 export const CreateMoreToggles: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { createMore: true },
   play: async ({ args, canvasElement }) => {
     const dialog = within(await findDialog(canvasElement))
@@ -1027,6 +1170,7 @@ export const CreateMoreToggles: Story = {
 }
 
 export const CreateMoreKeepsTheDialogOpen: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { createMore: true },
   play: async ({ args, canvasElement }) => {
     settleWith(args, () => true)
@@ -1048,6 +1192,7 @@ export const CreateMoreKeepsTheDialogOpen: Story = {
 }
 
 export const RecordDraftReadsACommitInTheSameEvent: Story = {
+  tags: ['!dev', '!autodocs'],
   render: (args) => <DraftHarness {...args} />,
   play: async ({ args, canvasElement }) => {
     const dialog = within(await findDialog(canvasElement))

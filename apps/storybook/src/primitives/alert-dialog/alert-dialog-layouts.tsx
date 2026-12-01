@@ -6,6 +6,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogPopup,
+  type AlertDialogPrimitive,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@tc96/ui/alert-dialog'
@@ -26,7 +27,7 @@ import {
 interface ComposedAlertDialogProps extends AlertDialogControls {
   defaultOpen?: boolean
   onConfirm?: () => void
-  onOpenChange?: (open: boolean) => void
+  onOpenChange?: AlertDialogPrimitive.Root.Props['onOpenChange']
 }
 
 export const ComposedAlertDialog = ({
@@ -70,7 +71,7 @@ export const ComposedAlertDialog = ({
   </AlertDialog>
 )
 
-export const BodyAlertDialog = () => (
+export const BodyBetweenHeaderAndFooterAlertDialog = () => (
   <AlertDialog defaultOpen>
     <AlertDialogTrigger render={<Button variant="outline" />}>
       {alertDialogControlArgs.trigger}

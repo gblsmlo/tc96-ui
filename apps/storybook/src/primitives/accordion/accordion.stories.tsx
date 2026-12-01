@@ -1,5 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import type { AccordionPrimitive } from '@tc96/ui/accordion'
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from '@tc96/ui/accordion'
 import {
   expect,
   fn,
@@ -13,13 +18,14 @@ import { AccordionCanvas } from './accordion-frame.tsx'
 import { ComposedAccordion } from './accordion-layouts.tsx'
 import { accordionItems } from './accordion-variants.ts'
 
-interface BehaviorArgs {
-  onItemOpenChange: AccordionPrimitive.Item.Props['onOpenChange']
-  onValueChange: AccordionPrimitive.Root.Props['onValueChange']
-}
-
 const { firstTrigger, secondTrigger, thirdTrigger } = accordionControlArgs
 const [first, second, third] = accordionItems
+
+const onItemOpenChange = fn()
+
+const resetItemOpenChange = () => {
+  onItemOpenChange.mockClear()
+}
 
 const slotOf = (canvasElement: HTMLElement, slot: string) =>
   canvasElement.querySelector(`[data-slot="${slot}"]`) as HTMLElement | null
@@ -30,23 +36,97 @@ const slotsOf = (canvasElement: HTMLElement, slot: string) => [
 
 const triggerPress = expect.objectContaining({ reason: 'trigger-press' })
 
-const meta = {
-  args: { onItemOpenChange: fn(), onValueChange: fn() },
-  argTypes: {
-    onItemOpenChange: { control: false },
-    onValueChange: { control: false },
+const _billingQuestions = [
+  {
+    answer:
+      'Yes. Switch plans from Settings → Billing at any time. An upgrade starts today and is prorated; a downgrade starts on your next billing date.',
+    question: 'Can I change my plan later?',
+    value: 'change-plan',
   },
+  {
+    answer:
+      'Your workspace moves to the Free plan. Nothing is deleted, but projects beyond the first three become read-only until you upgrade.',
+    question: 'What happens when my trial ends?',
+    value: 'trial-end',
+  },
+  {
+    answer:
+      'Annual plans are refunded in full within 30 days of purchase. Monthly plans are not refunded, but you can cancel before the next charge.',
+    question: 'Do you offer refunds?',
+    value: 'refunds',
+  },
+]
+
+const _productSections = [
+  {
+    content:
+      'A relaxed shirt cut from washed linen, with a camp collar, a chest pocket and a straight hem you can wear untucked.',
+    title: 'Description',
+    value: 'description',
+  },
+  {
+    content:
+      '100% European linen. Machine wash cold on a gentle cycle and hang to dry; iron while slightly damp.',
+    title: 'Materials and care',
+    value: 'materials',
+  },
+  {
+    content:
+      'Free standard shipping on orders over $75, delivered in 3 to 5 business days. Returns are free within 30 days.',
+    title: 'Shipping and returns',
+    value: 'shipping',
+  },
+]
+
+const _filterGroups = [
+  {
+    options: ['Shirts', 'Trousers', 'Jackets', 'Knitwear'],
+    title: 'Category',
+    value: 'category',
+  },
+  { options: ['XS', 'S', 'M', 'L', 'XL'], title: 'Size', value: 'size' },
+  {
+    options: ['Black', 'Navy', 'Olive', 'Sand'],
+    title: 'Color',
+    value: 'color',
+  },
+]
+
+const meta = {
+  args: { disabled: false, multiple: false, onValueChange: fn() },
+  component: Accordion,
   decorators: [AccordionCanvas],
   parameters: { layout: 'centered' },
-  tags: ['!autodocs'],
-  title: 'Primitives/Accordion/Behavior',
-} satisfies Meta<BehaviorArgs>
+  render: ({ disabled, multiple, onValueChange }) => (
+    <ComposedAccordion
+      {...accordionControlArgs}
+      disabled={disabled ?? false}
+      multiple={multiple}
+      onValueChange={onValueChange}
+    />
+  ),
+  subcomponents: { AccordionItem, AccordionPanel, AccordionTrigger },
+  title: 'Primitives/Accordion',
+} satisfies Meta<typeof Accordion>
 
 export default meta
 
-type Story = StoryObj<BehaviorArgs>
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
+
+export const StackedPanelContent: Story = {
+  render: () => (
+    <ComposedAccordion
+      {...accordionControlArgs}
+      defaultValue="first"
+      richPanels
+    />
+  ),
+}
 
 export const TogglesOnPress: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <ComposedAccordion
       {...accordionControlArgs}
@@ -74,6 +154,7 @@ export const TogglesOnPress: Story = {
 }
 
 export const OneOpenAtATime: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <ComposedAccordion
       {...accordionControlArgs}
@@ -99,6 +180,7 @@ export const OneOpenAtATime: Story = {
 }
 
 export const MultipleKeepsOthersOpen: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <ComposedAccordion
       {...accordionControlArgs}
@@ -130,6 +212,7 @@ export const MultipleKeepsOthersOpen: Story = {
 }
 
 export const KeyboardToggle: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAccordion {...accordionControlArgs} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -146,6 +229,7 @@ export const KeyboardToggle: Story = {
 }
 
 export const ArrowKeysKeepFocus: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAccordion {...accordionControlArgs} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -160,6 +244,7 @@ export const ArrowKeysKeepFocus: Story = {
 }
 
 export const FocusRingOnKeyboard: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAccordion {...accordionControlArgs} />,
   play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole('button', {
@@ -176,6 +261,7 @@ export const FocusRingOnKeyboard: Story = {
 }
 
 export const TriggerInHeading: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAccordion {...accordionControlArgs} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -190,6 +276,7 @@ export const TriggerInHeading: Story = {
 }
 
 export const PanelNamedByTrigger: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAccordion {...accordionControlArgs} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -203,6 +290,7 @@ export const PanelNamedByTrigger: Story = {
 }
 
 export const DecorativeChevron: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAccordion {...accordionControlArgs} />,
   play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole('button', {
@@ -216,6 +304,7 @@ export const DecorativeChevron: Story = {
 }
 
 export const ChevronTurnsWhenOpen: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAccordion {...accordionControlArgs} />,
   play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole('button', {
@@ -235,6 +324,7 @@ export const ChevronTurnsWhenOpen: Story = {
 }
 
 export const StateAttributes: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAccordion {...accordionControlArgs} />,
   play: async ({ canvasElement }) => {
     const [item, nextItem] = slotsOf(canvasElement, 'accordion-item')
@@ -267,6 +357,7 @@ export const StateAttributes: Story = {
 }
 
 export const OrientationOnlyMarks: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => (
     <ComposedAccordion
       {...accordionControlArgs}
@@ -296,6 +387,7 @@ export const OrientationOnlyMarks: Story = {
 }
 
 export const ClosedPanelAttributes: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAccordion {...accordionControlArgs} keepMounted />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -313,7 +405,7 @@ export const ClosedPanelAttributes: Story = {
   },
 }
 
-export const OpenOnFirstRender: Story = {
+export const DefaultOpen: Story = {
   render: () => (
     <ComposedAccordion {...accordionControlArgs} defaultValue="second" />
   ),
@@ -328,6 +420,7 @@ export const OpenOnFirstRender: Story = {
 }
 
 export const ControlledValue: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <ComposedAccordion
       {...accordionControlArgs}
@@ -350,31 +443,28 @@ export const ControlledValue: Story = {
 }
 
 export const ItemOpenChange: Story = {
-  render: ({ onItemOpenChange }) => (
+  tags: ['!dev', '!autodocs'],
+  beforeEach: resetItemOpenChange,
+  render: () => (
     <ComposedAccordion
       {...accordionControlArgs}
       onItemOpenChange={onItemOpenChange}
     />
   ),
-  play: async ({ args, canvasElement }) => {
+  play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole('button', {
       name: firstTrigger,
     })
     await userEvent.click(button)
-    await expect(args.onItemOpenChange).toHaveBeenCalledOnce()
-    await expect(args.onItemOpenChange).toHaveBeenLastCalledWith(
-      true,
-      triggerPress,
-    )
+    await expect(onItemOpenChange).toHaveBeenCalledOnce()
+    await expect(onItemOpenChange).toHaveBeenLastCalledWith(true, triggerPress)
     await userEvent.click(button)
-    await expect(args.onItemOpenChange).toHaveBeenLastCalledWith(
-      false,
-      triggerPress,
-    )
+    await expect(onItemOpenChange).toHaveBeenLastCalledWith(false, triggerPress)
   },
 }
 
 export const DisabledIgnoresPress: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <ComposedAccordion
       {...accordionControlArgs}
@@ -397,7 +487,7 @@ export const DisabledIgnoresPress: Story = {
   },
 }
 
-export const DisabledMarksEveryPart: Story = {
+export const Disabled: Story = {
   render: () => (
     <ComposedAccordion
       {...accordionControlArgs}
@@ -421,6 +511,7 @@ export const DisabledMarksEveryPart: Story = {
 }
 
 export const DisabledItemIgnoresPress: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <ComposedAccordion
       {...accordionControlArgs}
@@ -449,6 +540,7 @@ export const DisabledItemIgnoresPress: Story = {
 }
 
 export const HeightFollowsContent: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAccordion {...accordionControlArgs} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -469,6 +561,7 @@ export const HeightFollowsContent: Story = {
 }
 
 export const ClassNameOnContentWrapper: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => (
     <ComposedAccordion
       {...accordionControlArgs}
@@ -487,6 +580,7 @@ export const ClassNameOnContentWrapper: Story = {
 }
 
 export const KeepMounted: Story = {
+  tags: ['!dev', '!autodocs'],
   render: () => <ComposedAccordion {...accordionControlArgs} keepMounted />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -502,6 +596,7 @@ export const KeepMounted: Story = {
 }
 
 export const FoundByPageSearch: Story = {
+  tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <ComposedAccordion
       {...accordionControlArgs}
@@ -527,5 +622,40 @@ export const FoundByPageSearch: Story = {
     await expect(
       canvas.getByRole('button', { name: secondTrigger }),
     ).toHaveAttribute('aria-expanded', 'true')
+  },
+}
+
+export const WithLeadingIcon: Story = {
+  render: () => <ComposedAccordion {...accordionControlArgs} icons />,
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', {
+      name: firstTrigger,
+    })
+    const [icon, indicator] = [
+      ...button.querySelectorAll('svg'),
+    ] as SVGElement[]
+    const buttonBox = button.getBoundingClientRect()
+    const iconBox = (icon as SVGElement).getBoundingClientRect()
+    await expect(isInaccessible(icon as SVGElement)).toBe(true)
+    await expect(iconBox.left).toBe(buttonBox.left)
+    await expect(iconBox.right).toBeLessThan(
+      within(button).getByText(firstTrigger).getBoundingClientRect().right,
+    )
+    await expect(indicator).toHaveAttribute('data-slot', 'accordion-indicator')
+    await expect((indicator as SVGElement).getBoundingClientRect().right).toBe(
+      buttonBox.right,
+    )
+  },
+}
+
+export const LastItemHasNoBorder: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <ComposedAccordion {...accordionControlArgs} />,
+  play: async ({ canvasElement }) => {
+    const items = slotsOf(canvasElement, 'accordion-item')
+    const borders = items.map(
+      (item) => getComputedStyle(item).borderBottomWidth,
+    )
+    await expect(borders).toEqual(['1px', '1px', '0px'])
   },
 }

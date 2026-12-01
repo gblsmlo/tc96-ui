@@ -4,6 +4,7 @@ import { Switch } from '@tc96/ui/switch'
 import { useId } from 'react'
 import type { RecordDialogCreateMoreProps } from '../../core'
 
+/** A switch in the footer that keeps the dialog open after a save, to create the next record. */
 export function RecordDialogCreateMore({
   checked,
   disabled,

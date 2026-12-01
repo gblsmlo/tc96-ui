@@ -95,10 +95,10 @@ cd apps/storybook && bunx vitest run --project=storybook src/patterns/records/di
 cd apps/storybook && bunx vitest run --project=storybook-dark src/patterns/records/dialog
 ```
 
-Run both theme projects, one at a time: contrast differs per theme, and the key hint failed only in `storybook-dark`. The pattern has no bun tests; its interface tests are the `play` functions of `Patterns/Records/RecordDialog/Behavior`, which render only the formations of `record-dialog-layouts.tsx`, and every story runs axe with `test: 'error'`. A change to a file a block imports by path also needs the block stories under `Blocks/Application/Record Dialog`.
+Run both theme projects, one at a time: contrast differs per theme, and the key hint failed only in `storybook-dark`. The pattern has no bun tests; its interface tests are the `play` functions of `Patterns/Records/RecordDialog`, which render only the formations of `record-dialog-layouts.tsx`, and every story runs axe with `test: 'error'`. A change to a file a block imports by path also needs the block stories under `Blocks/Application/Record Dialog`.
 
 ## Pointers
 
-- Public API: `index.ts` and the `record-dialog` entry of `docs/architecture/public-api-exports.json`; props and defaults are in `core.ts` and on the `API Reference` page.
-- Docs: `Patterns/Records/RecordDialog` (`API Reference`, `Playground`, `Variants`, `Layouts`, `Behavior`), stories in `apps/storybook/src/patterns/records/dialog/`.
+- Public API: `index.ts` and the `record-dialog` entry of `docs/architecture/public-api-exports.json`; props, defaults and their JSDoc are in `core.ts`, shown on the generated `Doc` page.
+- Docs: `Patterns/Records/RecordDialog`, one story file (`apps/storybook/src/patterns/records/dialog/record-dialog.stories.tsx`) with the generated `Doc` page; stories that only test carry `'!dev'`.
 - Accessibility: `docs/accessibility.md`, Registros de contraste (`RecordDialog`).

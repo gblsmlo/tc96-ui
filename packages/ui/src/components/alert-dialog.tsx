@@ -7,6 +7,11 @@ import { cn } from "@tc96/utils";
 export const AlertDialogCreateHandle: typeof AlertDialogPrimitive.createHandle =
   AlertDialogPrimitive.createHandle;
 
+/**
+ * A modal dialog that waits for an answer before anything else on the page can be used. For an action that is destructive
+ * or cannot be undone; a message that needs no answer is an `Alert`, and a form or a task belongs in a `Dialog`.
+ * Always render an `AlertDialogTitle`, and put the safe answer first in the footer: focus lands on it when the dialog opens.
+ */
 export const AlertDialog: typeof AlertDialogPrimitive.Root =
   AlertDialogPrimitive.Root;
 
@@ -53,13 +58,19 @@ export function AlertDialogViewport({
   );
 }
 
+/**
+ * The dialog itself, with `role="alertdialog"`, in a portal above a backdrop and inside a viewport, so one part brings the whole layer.
+ * Labelled by `AlertDialogTitle`, described by `AlertDialogDescription`. At most 512px wide; a dialog opened over it hides it.
+ */
 export function AlertDialogPopup({
   className,
   bottomStickOnMobile = true,
   portalProps,
   ...props
 }: AlertDialogPrimitive.Popup.Props & {
+  /** Below `sm`, spans the full width and sits on the bottom edge. */
   bottomStickOnMobile?: boolean;
+  /** Props of the portal it renders, such as `container` or `keepMounted`. */
   portalProps?: AlertDialogPrimitive.Portal.Props;
 }): React.ReactElement {
   return (
@@ -102,11 +113,13 @@ export function AlertDialogHeader({
   );
 }
 
+/** The row of answers. Below `sm` its children stack full width in reverse order; from `sm` up they line up at the end. */
 export function AlertDialogFooter({
   className,
   variant = "default",
   ...props
 }: React.ComponentProps<"div"> & {
+  /** `default` adds a top border and a muted background; `bare` drops both. */
   variant?: "default" | "bare";
 }): React.ReactElement {
   return (
@@ -149,6 +162,10 @@ export function AlertDialogDescription({
   );
 }
 
+/**
+ * A button that closes the dialog; pass `render={<Button />}` to use the `Button`, and `onClick` to run the action before it closes.
+ * A button that has to keep the dialog open while it works is a plain `Button` with a controlled `open`.
+ */
 export function AlertDialogClose(
   props: AlertDialogPrimitive.Close.Props,
 ): React.ReactElement {

@@ -9,11 +9,3 @@ export const avatarSizeClasses: Record<AvatarSizeName, string | undefined> = {
   '40px': '[--avatar-size:--spacing(10)]',
   '48px': '[--avatar-size:--spacing(12)]',
 }
-
-export const avatarElementNames = ['span', 'button'] as const
-
-export type AvatarElementName = (typeof avatarElementNames)[number]
-
-export const avatarTopmostNames = ['first', 'last'] as const
-
-export type AvatarTopmostName = (typeof avatarTopmostNames)[number]

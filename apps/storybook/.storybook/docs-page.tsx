@@ -1,5 +1,5 @@
 import {
-  Controls,
+  ArgTypes,
   Description,
   Heading,
   Markdown,
@@ -67,6 +67,26 @@ export function ApiReference({
   )
 }
 
+// `Controls` puts every part of `subcomponents` behind a tab; here each part
+// gets its own heading and table, so the page reads top to bottom.
+export function Props(): ReactElement {
+  const { preparedMeta } = useOf('meta', ['meta'])
+  const parts = Object.entries(preparedMeta.subcomponents ?? {})
+
+  return (
+    <>
+      <Subheading>{preparedMeta.title.split('/').at(-1)}</Subheading>
+      <ArgTypes of={preparedMeta.component} />
+      {parts.map(([name, part]) => (
+        <Fragment key={name}>
+          <Subheading>{name}</Subheading>
+          <ArgTypes of={part} />
+        </Fragment>
+      ))}
+    </>
+  )
+}
+
 export function DocsPage(): ReactElement {
   return (
     <>
@@ -74,7 +94,7 @@ export function DocsPage(): ReactElement {
       <Subtitle />
       <Description />
       <Primary />
-      <Controls />
+      <Props />
       <Usage />
       <Stories />
       <ApiReference />
