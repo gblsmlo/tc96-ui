@@ -505,7 +505,7 @@ export const itemAreas: Partial<Record<ItemName, string[]>> = {
 }
 /** Items installed together with an item, because a block may not import another block. */
 export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
-  finance: ['record-dialog-legal'],
+  finance: ['record-dialog-finance'],
   legal: ['record-dialog-legal'],
 }
 export function isBlock(name: string): name is BlockName {
