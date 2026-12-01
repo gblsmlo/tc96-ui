@@ -11,10 +11,15 @@ import {
 import type { ReactElement } from 'react'
 
 export interface SortRadioSubmenuProps<TValue extends string = string> {
+  /** Icon of the submenu trigger. */
   icon: PhosphorIcon
+  /** Label of the submenu trigger. */
   label: string
+  /** Called with the chosen option. */
   onValueChange: (value: TValue) => void
+  /** Sort options as `[value, label]` pairs. */
   options: readonly (readonly [TValue, string])[]
+  /** Chosen option. */
   value: TValue
 }
 

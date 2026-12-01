@@ -24,9 +24,13 @@ import type React from 'react'
 import { useId } from 'react'
 
 export interface CollectionPaginationButtonLabels {
+  /** Accessible name of the first page button. */
   first: string
+  /** Accessible name of the previous page button. */
   previous: string
+  /** Accessible name of the next page button. */
   next: string
+  /** Accessible name of the last page button. */
   last: string
 }
 
@@ -41,17 +45,25 @@ export interface CollectionPaginationProps
   extends Omit<React.ComponentProps<'div'>, 'children' | 'onChange'> {
   /** Nome acessível da navegação, no vocabulário da coleção — `Paginação de contatos`. */
   label: string
+  /** Overrides the accessible names of the page buttons. */
   buttonLabels?: Partial<CollectionPaginationButtonLabels>
+  /** Writes the visible range from the first and last record shown and the total. */
   formatRange?: (first: number, last: number, total: number) => string
+  /** Called with the target page. */
   onPageChange: (page: number) => void
+  /** Called with the chosen page size; the size selector shows only with `pageSizeOptions` and `pageSizeLabel` too. */
   onPageSizeChange?: (size: number) => void
   /** Página corrente, a partir de 1 — a mesma numeração dos contratos de listagem. */
   page: number
+  /** Total number of pages. */
   pageCount: number
+  /** Label of the page size selector; the selector does not show without it. */
   pageSizeLabel?: string
+  /** Page sizes offered by the selector. */
   pageSizeOptions?: readonly number[]
   /** Com `total`, resume o recorte visível (`1–25 de 57`) à esquerda dos controles. */
   pageSize?: number
+  /** Total number of records. */
   total?: number
 }
 

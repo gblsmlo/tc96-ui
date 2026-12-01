@@ -1,0 +1,10 @@
+{
+  "pattern": "chat/assistant",
+  "nodes": [
+    { "id": "AssistantPanel", "from": "@tc96/ui/patterns" },
+    { "id": "AssistantSuggestions", "from": "@tc96/ui/patterns" },
+    { "id": "AssistantComposer", "from": "@tc96/ui/patterns" }
+  ],
+  "edges": [],
+  "reference": "patterns-chat-assistant--default"
+}

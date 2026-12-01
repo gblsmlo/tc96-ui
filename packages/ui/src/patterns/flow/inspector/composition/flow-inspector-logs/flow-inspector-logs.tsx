@@ -15,16 +15,25 @@ import type { FlowLogEntry, FlowLogFilter } from '../../core'
 import { useFlowInspectorLabels } from '../../store/flow-inspector-context'
 import type { FlowInspectorLabels } from '../../types'
 
+/** Props of `FlowInspectorLogs`. */
 export interface FlowInspectorLogsProps {
+  /** Class names for the root. */
   className?: string
+  /** Label of the empty state action; the action needs `onEmptyAction` too. */
   emptyActionLabel?: string
+  /** Entries already filtered by the consumer. */
   entries: readonly FlowLogEntry[]
+  /** Active filter. */
   filter: FlowLogFilter
+  /** Overrides of the default texts. */
   labels?: Partial<FlowInspectorLabels>
+  /** Called by the empty state action. */
   onEmptyAction?: () => void
+  /** Called when the user picks another filter. */
   onFilterChange: (filter: FlowLogFilter) => void
 }
 
+/** Read-only list of run log entries with a step or all filter. */
 export function FlowInspectorLogs({
   className,
   emptyActionLabel,

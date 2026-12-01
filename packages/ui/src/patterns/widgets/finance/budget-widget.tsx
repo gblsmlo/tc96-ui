@@ -15,28 +15,51 @@ import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
 import type { WidgetPeriodOption } from '../types'
 
+/** A spending category with its limit. */
 export interface BudgetCategory {
+  /** Bar color. Defaults to a chart color picked by position. */
   color?: string
+  /** Icon shown in a frame before the label. */
   icon?: ReactNode
+  /** Stable key of the category. */
   id: string
+  /** Category name; also the accessible name of its bar. */
   label: string
+  /** Spending limit of the category. */
   limit: number
+  /** Amount spent so far; the bar is marked as overspent above the limit. */
   spent: number
 }
 
+/** Props of `BudgetWidget`. */
 export interface BudgetWidgetProps<TPeriod extends string = string>
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /**
+   * Control shown at the end of the header; replaced by the period toggle when
+   * `periods` has items.
+   */
   action?: ReactNode
+  /** Categories in display order. */
   categories: readonly BudgetCategory[]
+  /** Collapse settings of the category list. */
   expand?: WidgetExpandProps
+  /** Intl formatting options for the amounts. */
   format?: AmountFormatOptions
+  /** Caption before the total limit. Defaults to `Limite`. */
   limitLabel?: ReactNode
+  /** Locale used for the share announced to screen readers. */
   locale?: string
+  /** Called with the chosen period. */
   onPeriodChange?: (period: TPeriod) => void
+  /** Active period. */
   period?: TPeriod
+  /** Accessible name of the period toggle. */
   periodLabel?: string
+  /** Periods offered in the header toggle; no toggle when omitted. */
   periods?: readonly WidgetPeriodOption<TPeriod>[]
+  /** Caption above the total spent. Defaults to `Gasto`. */
   spentLabel?: ReactNode
+  /** Card heading; also names the card region. */
   title: ReactNode
 }
 
@@ -44,6 +67,7 @@ function categoryColor(category: BudgetCategory, index: number) {
   return category.color ?? `var(--chart-${(index % 5) + 1})`
 }
 
+/** Card with the total spent against the limit and one meter per category. */
 export function BudgetWidget<TPeriod extends string = string>({
   action,
   categories,

@@ -34,6 +34,7 @@ import type {
   CalendarViewMode,
 } from '../../types'
 
+/** Props of `CalendarView`. */
 export interface CalendarViewProps<TRecord = unknown> {
   /** Instante de referência; a view projeta o período visível no `timeZone`. */
   anchor: Date
@@ -43,14 +44,17 @@ export interface CalendarViewProps<TRecord = unknown> {
   getRecordLabel?: (record: TRecord) => string
   /** `null` = item sem lugar no calendário; a view não o renderiza. */
   getRecordSchedule: (record: TRecord) => CalendarRecordSchedule | null
+  /** Shows skeletons instead of the items and turns off drops and slot selection. Defaults to false. */
   loading?: boolean
   /** Esqueletos distribuídos pela grade durante o carregamento. */
   loadingCount?: number
+  /** Accessible name of the skeletons. Defaults to `Carregando compromisso`. */
   loadingLabel?: string
   /** Localidade dos rótulos de data e hora. */
   locale?: string
   /** Chips visíveis por célula do mês antes do "+N". */
   maxVisibleMonthRecords?: number
+  /** Period to show: `day`, `week` or `month`. */
   mode: CalendarViewMode
   /** Instante corrente (linha "agora", destaque de hoje). Sem controle, avança por minuto. */
   now?: Date
@@ -58,11 +62,13 @@ export interface CalendarViewProps<TRecord = unknown> {
   onRecordReschedule?: (
     change: CalendarRecordReschedule<TRecord>,
   ) => boolean | Promise<boolean>
+  /** Called with the slot when a bare time-grid column is clicked. Without it, or while `loading`, slots are not selectable. */
   onSlotSelect?: (slot: CalendarSlot) => void
   /** Título do dia no popover do "+N" de uma célula cheia do mês. */
   onDaySelect?: (date: CalendarDate) => void
   /** Incremento do arraste no time grid, em minutos. */
   snapMinutes?: number
+  /** Renders one segment of a record, usually a `CalendarEventChip`. Receives the placement and the segment's time range. */
   renderRecord: (
     record: TRecord,
     context: CalendarRecordRenderContext,
@@ -73,6 +79,7 @@ export interface CalendarViewProps<TRecord = unknown> {
   weekStartsOn?: 0 | 1
 }
 
+/** Controlled calendar of day, week or month over a collection of records, with drag to reschedule, resize, slot selection and a "now" line. Never fetches or persists: it reports changes. */
 export function CalendarView<TRecord>({
   anchor,
   collection,

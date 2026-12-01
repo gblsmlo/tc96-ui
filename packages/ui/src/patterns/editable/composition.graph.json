@@ -1,0 +1,72 @@
+{
+  "pattern": "editable",
+  "nodes": [
+    { "id": "Editable", "from": "@tc96/ui/patterns" },
+    { "id": "EditableLabel", "from": "@tc96/ui/patterns" },
+    { "id": "EditableArea", "from": "@tc96/ui/patterns" },
+    { "id": "EditablePreview", "from": "@tc96/ui/patterns" },
+    { "id": "EditableInput", "from": "@tc96/ui/patterns" },
+    { "id": "EditableTrigger", "from": "@tc96/ui/patterns" },
+    { "id": "EditableToolbar", "from": "@tc96/ui/patterns" },
+    { "id": "EditableSubmit", "from": "@tc96/ui/patterns" },
+    { "id": "EditableCancel", "from": "@tc96/ui/patterns" },
+    { "id": "EditableField", "from": "@tc96/ui/patterns" }
+  ],
+  "edges": [
+    {
+      "parent": "Editable",
+      "child": "EditableLabel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Editable",
+      "child": "EditableArea",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Editable",
+      "child": "EditableField",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Editable",
+      "child": "EditableTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Editable",
+      "child": "EditableToolbar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EditableArea",
+      "child": "EditablePreview",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EditableArea",
+      "child": "EditableInput",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EditableToolbar",
+      "child": "EditableSubmit",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EditableToolbar",
+      "child": "EditableCancel",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-editable--default"
+}

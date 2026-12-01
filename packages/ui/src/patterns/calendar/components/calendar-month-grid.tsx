@@ -9,23 +9,39 @@ import type { CalendarItemSegment } from '../lib/calendar-layout'
 import type { CalendarDate } from '../types'
 import { CalendarMonthDayCell } from './calendar-month-day-cell'
 
+/** Props of `CalendarMonthGrid`. */
 export interface CalendarMonthGridProps<TRecord> {
+  /** Month number of the anchor; days of other months render dimmed. */
   anchorMonth: number
+  /** Accessible label of a day cell. */
   dayLabelOf: (date: CalendarDate) => string
+  /** Whether items can be dropped on the day cells. */
   dropEnabled: boolean
+  /** Screen-reader heading of the grid. */
   gridLabel: string
+  /** Shows skeletons in the first `loadingCount` cells instead of segments. */
   loading: boolean
+  /** Number of cells that show a skeleton while `loading`. */
   loadingCount: number
+  /** Accessible name of the skeletons. */
   loadingLabel?: string
+  /** Chips shown per cell before the rest collapses into a "+N" popover. */
   maxVisibleRecords: number
+  /** Makes the day title in the "+N" popover a button that calls this with the day. */
   onDaySelect?: (date: CalendarDate) => void
+  /** Days to render, whole weeks of seven. */
   range: readonly CalendarDate[]
+  /** Renders one segment, usually a `CalendarEventChip`. */
   renderSegment: (segment: CalendarItemSegment<TRecord>) => ReactNode
+  /** Segments grouped by day key (`calendarDateKey`). */
   segmentsByDay: ReadonlyMap<string, CalendarItemSegment<TRecord>[]>
+  /** Day highlighted as today. */
   today: CalendarDate
+  /** Column headers, one per weekday, in display order. */
   weekdayLabels: readonly string[]
 }
 
+/** Month grid of weekly rows with day cells, overflow popovers and drop targets. */
 export function CalendarMonthGrid<TRecord>({
   anchorMonth,
   dayLabelOf,

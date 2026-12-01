@@ -18,6 +18,7 @@ import { assistantPlaceholderClassName } from '../../lib/variants'
 import { useAssistantLabels } from '../../store/assistant-context'
 import type { AssistantComposerProps } from '../../types'
 
+/** A controlled composer: `Enter` sends the trimmed draft, `Shift + Enter` breaks the line. */
 export function AssistantComposer({
   className,
   onAttach,

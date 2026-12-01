@@ -2,6 +2,7 @@ import { cn } from '@tc96/utils'
 import type * as React from 'react'
 import type { RecordPreviewBodyProps } from '../../core'
 
+/** Stacks the groups of a record preview in a column. It carries `data-slot="record-preview-body"`. */
 export function RecordPreviewBody({
   children,
   className,

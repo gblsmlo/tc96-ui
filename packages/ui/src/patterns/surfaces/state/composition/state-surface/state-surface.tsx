@@ -31,6 +31,9 @@ const KIND_ICONS = {
   permission: LockIcon,
 } as const satisfies Record<StateSurfaceKind, typeof TrayIcon>
 
+/**
+ * The surface shown in place of data. The role is fixed by the kind: `alert` for `error` and `permission`, `status` for the others, with no `aria-live` and no override. It never fetches and never decides which kind applies.
+ */
 export function StateSurface({
   actions,
   className,

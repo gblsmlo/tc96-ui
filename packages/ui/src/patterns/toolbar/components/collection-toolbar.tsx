@@ -4,18 +4,24 @@ import { ToolbarGroup, Toolbar as ToolbarPrimitive } from '@tc96/ui/toolbar'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 
+/** `plain` drops the frame; `default` keeps the border and background of the toolbar. */
 export type CollectionToolbarMode = 'default' | 'plain'
 
 export interface CollectionToolbarProps
   extends Omit<ComponentProps<typeof ToolbarPrimitive>, 'children'> {
+  /** Content at the midpoint of the bar. */
   center?: ReactNode
+  /** Content at the start of the bar. */
   left?: ReactNode
+  /** Frame of the bar. Defaults to `plain`. */
   mode?: CollectionToolbarMode
+  /** Content at the end of the bar. */
   right?: ReactNode
 }
 
 export type CollectionToolbarGroupProps = ComponentProps<typeof ToolbarGroup>
 
+/** The bar above a collection, with `left`, `center` and `right` slots and arrow-key focus between its controls. */
 export function CollectionToolbar({
   'aria-label': ariaLabel = 'Controles da coleção',
   center,
@@ -66,6 +72,7 @@ export function CollectionToolbar({
   )
 }
 
+/** Groups related controls of the toolbar so arrow keys move through them together. */
 export function CollectionToolbarGroup(
   props: CollectionToolbarGroupProps,
 ): ReactElement {

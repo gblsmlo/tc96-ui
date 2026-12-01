@@ -4,6 +4,9 @@ import type { ReactNode } from 'react'
 import type { StateGuardProps } from '../../core'
 import { StateSurface } from '../state-surface/index'
 
+/**
+ * Mounts its children only when the state is `data`, shows a loading block in `loading` and a `StateSurface` of the matching kind otherwise. The consumer owns the state; children unmount when the state leaves `data`, so state that must survive lives above the guard.
+ */
 export function StateGuard(props: StateGuardProps): ReactNode {
   if (props.state === 'data') {
     return props.children

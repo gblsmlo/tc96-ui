@@ -7,17 +7,36 @@ import { clampRatio, ProgressRing } from '../shared/progress-ring'
 import type { XpProgress } from './types'
 import { XpMeter } from './xp-meter'
 
+/** Props of `ProgressHud`. */
 export interface ProgressHudProps
   extends Omit<ComponentProps<'section'>, 'children'> {
+  /** Achievement count; the pill is hidden when omitted. */
   achievements?: { total: number; unlocked: number }
+  /**
+   * Screen reader text after the achievement count. Defaults to `conquistas`.
+   */
   achievementsLabel?: string
+  /** Accessible name of the HUD. */
   'aria-label': string
+  /** Intl formatting options for the XP numbers. Defaults to a whole number. */
   format?: AmountFormatOptions
+  /** Current level. */
   level: number
+  /** Text for the current level; receives the level. Defaults to `Nível N`. */
   levelLabel?: (level: number) => ReactNode
+  /**
+   * Accessible name of the XP meter; receives the next level. Defaults to
+   * `Progresso para o nível N`.
+   */
   meterLabel?: (nextLevel: number) => string
+  /** Days in a row; the pill is hidden when omitted. */
   streakDays?: number
+  /**
+   * Screen reader text after the streak; receives the days. Defaults to `dia
+   * seguido` or `dias seguidos`.
+   */
   streakLabel?: (days: number) => string
+  /** XP of the current level and in total. */
   xp: XpProgress
 }
 
@@ -26,6 +45,7 @@ const defaultFormat: AmountFormatOptions = {
   style: 'decimal',
 }
 
+/** Compact bar with level, XP meter, streak and achievements. */
 export function ProgressHud({
   achievements,
   achievementsLabel = 'conquistas',

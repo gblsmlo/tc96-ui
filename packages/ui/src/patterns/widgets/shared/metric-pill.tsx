@@ -1,10 +1,14 @@
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement } from 'react'
 
+/** Color of a `MetricPill`. */
 export type MetricPillTone = 'muted' | 'primary' | 'success' | 'warning'
 
+/** Props of `MetricPill`. */
 export interface MetricPillProps extends Omit<ComponentProps<'span'>, 'ref'> {
+  /** Element to render; use `li` inside a list. Defaults to `span`. */
   as?: 'li' | 'span'
+  /** Background and icon color. Defaults to `muted`. */
   tone?: MetricPillTone
 }
 
@@ -15,6 +19,7 @@ const tones: Record<MetricPillTone, string> = {
   warning: 'bg-warning/15 [&>svg]:text-warning-foreground',
 }
 
+/** Small rounded pill that holds an icon and a figure. */
 export function MetricPill({
   as: Tag = 'span',
   className,

@@ -23,6 +23,11 @@ import { DataGridInputCell } from './data-grid-input-cell'
 const optionToLabel = (option: DataGridSelectOption) => option.label
 const optionToValue = (option: DataGridSelectOption) => option.value
 
+/**
+ * Default cell renderer, chosen by `meta.variant` (`text`, `number`, `select`,
+ * `checkbox`, `date`, `badge`). `text`, `number` and `select` cells become
+ * editable with `meta.editable` and `onCellValueChange`.
+ */
 export function DataGridCell<TData extends RowData>({
   context,
 }: {

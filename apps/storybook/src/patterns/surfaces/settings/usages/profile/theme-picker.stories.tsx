@@ -216,7 +216,7 @@ const meta = {
   component: ThemeSettings,
   decorators: [withStorybookTheme],
   parameters: { layout: 'padded' },
-  tags: ['!autodocs'],
+  tags: ['!dev', '!autodocs'],
   title: 'Patterns/Surfaces/Settings/Usages',
 } satisfies Meta<typeof ThemeSettings>
 

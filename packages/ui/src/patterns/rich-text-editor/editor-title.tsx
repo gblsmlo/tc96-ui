@@ -5,24 +5,39 @@ import { cn } from '@tc96/utils'
 import type { ChangeEvent, KeyboardEvent, ReactElement, Ref } from 'react'
 import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react'
 
+/** Imperative handle exposed through the `ref` of `EditorTitle`. */
 export interface EditorTitleHandle {
+  /** Moves focus to the title with the caret after the last character. */
   focusEnd: () => void
 }
 
+/** Props of `EditorTitle`. */
 export interface EditorTitleProps {
+  /** Focuses the title with the caret at the end on mount. Defaults to `false`. */
   autoFocus?: boolean
+  /** Class names for the root element. */
   className?: string
+  /** Shows the character counter once the title has at least this many characters; needs `max`. */
   counterFrom?: number
+  /** Initial title, with line breaks flattened; read once. Defaults to an empty string. */
   defaultValue?: string
+  /** Placeholder and screen reader text shown while the title is empty. */
   emptyLabel: string
+  /** Accessible name of the title field. Defaults to "Título". */
   label?: string
+  /** Maximum number of characters the title accepts. */
   max?: number
+  /** Called, with no arguments, on ArrowDown while the caret is at the end of the title. */
   onArrowDownAtEnd?: () => void
+  /** Called with the new title, without line breaks, after each change. */
   onChange?: (value: string) => void
+  /** Called, with no arguments, when Enter is pressed; no line break is inserted. */
   onEnter?: () => void
+  /** Ref to the handle with `focusEnd`. */
   ref?: Ref<EditorTitleHandle>
 }
 
+/** Page title as an `h1` around a borderless textarea that never keeps a line break. */
 export function EditorTitle({
   autoFocus = false,
   className,

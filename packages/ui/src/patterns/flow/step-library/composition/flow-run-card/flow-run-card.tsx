@@ -25,6 +25,7 @@ const statusBadges: Record<FlowRunStatus, BadgeProps['variant']> = {
   success: 'outline',
 }
 
+/** Card with the status and progress of the last run. */
 export function FlowRunCard({
   className,
   icon,

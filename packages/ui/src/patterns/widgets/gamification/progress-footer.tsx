@@ -3,26 +3,40 @@ import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { MetricPill, type MetricPillTone } from '../shared/metric-pill'
 import { clampRatio, ProgressRing } from '../shared/progress-ring'
 
+/** A figure shown as a pill in `ProgressFooter`. */
 export interface ProgressFooterMetric {
+  /** Icon shown before the value. */
   icon: ReactNode
+  /** Stable key of the metric. */
   id: string
+  /** Color of the pill. */
   tone?: MetricPillTone
+  /** Figure shown in the pill. */
   value: ReactNode
 }
 
+/** Score shown in the ring of `ProgressFooter`. */
 export interface ProgressFooterScore {
+  /** Text drawn in the center of the ring. */
   display: ReactNode
+  /** Value that fills the ring. */
   max: number
+  /** Text read by screen readers after the score. */
   srLabel: string
+  /** Current score; `null` draws an empty ring with no screen reader label. */
   value: number | null
 }
 
+/** Props of `ProgressFooter`. */
 export interface ProgressFooterProps
   extends Omit<ComponentProps<'div'>, 'children'> {
+  /** Pills shown beside the ring. */
   metrics: readonly ProgressFooterMetric[]
+  /** Score drawn in the ring. */
   score: ProgressFooterScore
 }
 
+/** Footer strip with a score ring and metric pills. */
 export function ProgressFooter({
   className,
   metrics,

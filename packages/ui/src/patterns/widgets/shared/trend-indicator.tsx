@@ -5,20 +5,39 @@ import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import type { TrendDirection } from '../types'
 
+/** Screen reader prefix for each trend direction. */
 export interface TrendIndicatorLabels {
+  /** Prefix for a negative value. */
   down: string
+  /** Prefix for a zero value. */
   flat: string
+  /** Prefix for a positive value. */
   up: string
 }
 
+/** Props of `TrendIndicator`. */
 export interface TrendIndicatorProps {
+  /** Extra classes for the indicator. */
   className?: string
-  /** Padrão: percentual com duas casas; o valor é uma razão (`0.0044`). */
+  /**
+   * Intl formatting options. Defaults to a percentage, where the value is a
+   * ratio (`0.0044` shows as 0.44%).
+   */
   format?: AmountFormatOptions
-  /** Prefixo lido por leitores de tela, já que a direção é só visual. */
+  /**
+   * Prefix read by screen readers, since the direction is only visual.
+   * Defaults to `Alta de`, `Sem variação` and `Queda de`.
+   */
   labels?: TrendIndicatorLabels
-  /** `badge` usa o Badge do COSS; `plain` é texto colorido, para gráficos. */
+  /**
+   * `badge` uses the COSS Badge; `plain` is colored text, for charts. Defaults
+   * to `badge`.
+   */
   variant?: 'badge' | 'plain'
+  /**
+   * Signed change; its sign sets the direction and its absolute value is
+   * shown.
+   */
   value: number
 }
 
@@ -28,6 +47,10 @@ const defaultLabels: TrendIndicatorLabels = {
   up: 'Alta de',
 }
 
+/**
+ * Returns `up` for a positive value, `down` for a negative one and `flat` for
+ * zero.
+ */
 export function trendDirection(value: number): TrendDirection {
   if (value > 0) return 'up'
   if (value < 0) return 'down'
@@ -52,6 +75,7 @@ const plainTones = {
   up: 'text-success-foreground',
 } as const
 
+/** Arrow and figure showing whether a value went up, down or stayed flat. */
 export function TrendIndicator({
   className,
   format = { style: 'percent' },

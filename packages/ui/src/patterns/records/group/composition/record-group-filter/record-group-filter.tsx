@@ -21,6 +21,7 @@ import {
   type RecordGroupFilterProps,
 } from '../../core'
 
+/** The filter and sort popover of a group, built from the `ViewSettings` parts. Its trigger shows the number of selected filter values. */
 export function RecordGroupFilter({
   clearLabel,
   filterLabel,

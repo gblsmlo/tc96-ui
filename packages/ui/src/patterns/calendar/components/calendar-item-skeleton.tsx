@@ -2,12 +2,17 @@ import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 
+/** Props of `CalendarItemSkeleton`. */
 export interface CalendarItemSkeletonProps {
+  /** Extra classes for the skeleton. */
   className?: string
+  /** `chip` is a single row; `block` fills its container in a column. Defaults to `chip`. */
   display?: 'block' | 'chip'
+  /** Accessible name. Defaults to `Carregando compromisso`. */
   label?: string
 }
 
+/** Placeholder for a calendar item while data loads, announced as busy. */
 export function CalendarItemSkeleton({
   className,
   display = 'chip',

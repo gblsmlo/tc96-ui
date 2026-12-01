@@ -11,6 +11,7 @@ import { checklistFilterNarrows } from '../../lib/filter'
 import { checklistVariants } from '../../lib/variants'
 import type { ChecklistProps } from '../../types/index'
 
+/** A controlled checklist of items with a checkbox, an editable or openable title, author and due-date metadata, drag-and-drop ordering and a draft row that creates items. The consumer owns the items, the draft title and every change: the pattern never fetches, persists or reorders. */
 export function Checklist({
   actions,
   addLabel = 'Adicionar etapas',

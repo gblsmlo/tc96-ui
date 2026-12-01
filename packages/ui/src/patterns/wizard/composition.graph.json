@@ -1,0 +1,37 @@
+{
+  "pattern": "wizard",
+  "nodes": [
+    { "id": "Wizard", "from": "@tc96/ui/patterns" },
+    { "id": "WizardFooter", "from": "@tc96/ui/patterns" },
+    { "id": "WizardPrevious", "from": "@tc96/ui/patterns" },
+    { "id": "WizardNext", "from": "@tc96/ui/patterns" },
+    { "id": "Button", "from": "@tc96/ui/button" }
+  ],
+  "edges": [
+    {
+      "parent": "Wizard",
+      "child": "WizardFooter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WizardFooter",
+      "child": "WizardPrevious",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WizardFooter",
+      "child": "WizardNext",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WizardFooter",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-wizard--default"
+}

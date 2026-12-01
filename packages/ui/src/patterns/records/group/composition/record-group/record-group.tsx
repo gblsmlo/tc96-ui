@@ -48,6 +48,7 @@ const chevronIcon = (
   />
 )
 
+/** A titled, collapsible `section` of rows for a record surface. It holds the count, the `viewAll`, `filter` and `add` header actions, the `loading`, `empty` and `error` states and the footer. Collapse is controlled with `open` or uncontrolled from `defaultOpen`. It sits inside a `RecordPreviewBody` or any column of groups. */
 export function RecordGroup({
   actions,
   actionsAlign = 'between',

@@ -11,6 +11,7 @@ import {
 import { useAssistantLabels } from '../../store/assistant-context'
 import type { AssistantSuggestionsProps } from '../../types'
 
+/** The "try asking" list of suggested questions, one button each. */
 export function AssistantSuggestions({
   className,
   onSuggestion,

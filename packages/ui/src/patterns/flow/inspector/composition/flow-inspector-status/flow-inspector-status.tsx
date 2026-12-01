@@ -14,15 +14,23 @@ import { flowStatusBadgeVariant } from '../../lib/variants'
 import { useFlowInspectorLabels } from '../../store/flow-inspector-context'
 import type { FlowInspectorLabels } from '../../types'
 
+/** Props of `FlowInspectorStatus`. */
 export interface FlowInspectorStatusProps {
+  /** Class names for the root. */
   className?: string
+  /** Duration of the last run, in milliseconds. */
   durationMs?: number
+  /** Overrides of the default texts. */
   labels?: Partial<FlowInspectorLabels>
+  /** Id of the last run. */
   runId?: string
+  /** Test run counts used for the abandonment rate. */
   stats?: FlowStepStats
+  /** State of the last run. */
   status?: FlowRunStatus
 }
 
+/** Read-only summary of the last run and the test runs of a step. */
 export function FlowInspectorStatus({
   className,
   durationMs,

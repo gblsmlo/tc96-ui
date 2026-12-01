@@ -2,6 +2,7 @@ import { cn } from '@tc96/utils'
 import type * as React from 'react'
 import type { RecordPreviewCoverProps } from '../../core'
 
+/** A 16:9 image of the record, or a fixed box with `fallback` when there is no `src`. Extra attributes go to the root, which carries `data-slot="record-preview-cover"`. */
 export function RecordPreviewCover({
   alt,
   className,

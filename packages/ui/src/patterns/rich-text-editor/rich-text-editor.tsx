@@ -58,66 +58,117 @@ import {
   useSlashMenu,
 } from './slash-menu'
 
+/** The editor document: an array of block nodes, without node ids or menu trigger inputs. */
 export type RichTextValue = Value
 
+/** A person offered in the `@` menu and inserted as an inline mention. */
 export interface RichTextMention {
+  /** Avatar shown in the menu option and before the mention text; without it the option shows the `@` icon. */
   avatar?: RichTextAvatar
+  /** Stable identifier of the person, used as the menu option key. */
   id: string
+  /** Name shown in the menu and written as the mention text. */
   label: string
 }
 
+/** The Plate editor instance behind `RichTextEditor`. */
 export type RichTextEditorInstance = PlateEditor
 
+/** Imperative handle exposed through the `ref` of `RichTextEditor`. */
 export interface RichTextEditorHandle {
+  /** The Plate editor instance, for reading or transforming the document. */
   editor: RichTextEditorInstance
+  /** Moves focus to the start of the document. */
   focusStart: () => void
 }
 
+/** Options of `useRichTextEditor`; they decide which plugins the editor has. */
 export interface RichTextEditorOptions {
+  /** Labels of the drag handle and its menu; defaults to the pt-BR labels. */
   blockDragLabels?: BlockDragLabels
+  /** Initial document, read once when the editor is created. */
   defaultValue?: RichTextValue
+  /** Adds a drag handle and block selection to every top-level block. Defaults to `false`. */
   draggableBlocks?: boolean
+  /** Opt-in features: `h1`, `align`, extra `plugins` and `skipInitialization`. */
   features?: RichTextEditorFeatures
+  /** Deepest list nesting allowed; must be an integer of at least 1. Defaults to 4. */
   maxListDepth?: number
+  /** People for the `@` menu; passing the list enables the mention plugin. */
   mentions?: readonly RichTextMention[]
 }
 
+/** Props of `RichTextEditor`. */
 export interface RichTextEditorProps {
+  /** Accessible name of the editable area. */
   'aria-label': string
+  /** Moves the caret to the end of the document on mount. Defaults to `false`. */
   autoFocus?: boolean
+  /** Labels of the block types in the block select and the `/` menu; defaults to pt-BR. */
   blockLabels?: Readonly<Record<RichTextBlock, string>>
+  /** Labels of the drag handle and its menu; only read when the editor is not passed. */
   blockDragLabels?: BlockDragLabels
+  /** Accessible name of the block type select in the toolbar. Defaults to "Tipo de bloco". */
   blockTypeLabel?: string
+  /** Content rendered inside the editor context, below the content and the floating toolbar. */
   children?: ReactNode
+  /** Labels of the extra blocks (callout, code, date, divider, image, table, to-do) in the `/` menu; defaults to pt-BR. */
   extraBlockLabels?: Readonly<Record<RichTextExtraBlock, string>>
+  /** Class names for the editor root. */
   className?: string
+  /** Class names for the editable area. */
   contentClassName?: string
+  /** Initial document, read once; ignored when `editor` is passed. */
   defaultValue?: RichTextValue
+  /** Adds a drag handle to top-level blocks and lets Escape select the current block. Defaults to `false`. */
   draggableBlocks?: boolean
+  /** Editor created with `useRichTextEditor`; when omitted the component creates and owns one. */
   editor?: RichTextEditorInstance
+  /** Opt-in features; ignored when `editor` is passed. */
   features?: RichTextEditorFeatures
+  /** Shows the toolbar over the selected text. Defaults to `true`; it never shows when `readOnly`. */
   floatingToolbar?: boolean
+  /** Extra buttons appended to the floating toolbar after a separator. */
   floatingToolbarActions?: ReactNode
+  /** Mark buttons the floating toolbar shows; defaults to all marks. */
   floatingToolbarMarks?: readonly RichTextMark[]
+  /** Labels of the link button and its popover; defaults to pt-BR. */
   linkLabels?: LinkButtonLabels
+  /** Labels of the mark buttons (bold, italic and so on); defaults to pt-BR. */
   markLabels?: Readonly<Record<RichTextMark, string>>
+  /** Deepest list nesting allowed; ignored when `editor` is passed. Defaults to 4. */
   maxListDepth?: number
+  /** Text shown in the `@` menu when no person matches. Defaults to "Ninguém com esse nome". */
   mentionEmptyLabel?: string
+  /** Accessible name of the `@` menu. Defaults to "Pessoas". */
   mentionLabel?: string
+  /** People for the `@` menu; the menu exists only when this is passed. */
   mentions?: readonly RichTextMention[]
+  /** Called when the caret leaves through the start: ArrowUp on the first line or Backspace at the start of a first paragraph. */
   onExitStart?: () => void
+  /** Opens the consumer's image picker and resolves to the chosen image, or `null` to cancel; the image option in the `/` menu exists only when this is passed. */
   onPickImage?: () => Promise<RichTextImage | null>
+  /** Called with the new document after each change, without node ids; skipped while a `/` or `@` menu is open. */
   onValueChange?: (value: RichTextValue) => void
+  /** Label of the paragraph option in the block select and the `/` menu. Defaults to "Texto". */
   paragraphLabel?: string
+  /** Text shown while the document is empty; hidden when `readOnly`. */
   placeholder?: string
+  /** Makes the document non-editable and hides the floating toolbar. Defaults to `false`. */
   readOnly?: boolean
+  /** Ref to the handle with the editor instance and `focusStart`. */
   ref?: Ref<RichTextEditorHandle>
+  /** Text shown in the `/` menu when no block matches. Defaults to "Nenhum bloco com esse nome". */
   slashMenuEmptyLabel?: string
+  /** Accessible name of the `/` menu. Defaults to "Blocos". */
   slashMenuLabel?: string
+  /** Fixed toolbar rendered inside the editor context, above the content. */
   toolbar?: ReactNode
+  /** Accessible name of the floating toolbar. Defaults to "Formatação". */
   toolbarLabel?: string
 }
 
+/** Default deepest list nesting, used when `maxListDepth` is not set. */
 export const defaultMaxListDepth = 4
 
 const defaultLinkLabels = {
@@ -395,6 +446,10 @@ function EditorContent({
   )
 }
 
+/**
+ * Creates the Plate editor that `RichTextEditor` renders, for callers that need the instance outside it.
+ * Pass the result as `editor`; `mentions` and `draggableBlocks` must also be passed to the component.
+ */
 export function useRichTextEditor({
   blockDragLabels = defaultBlockDragLabels,
   defaultValue,
@@ -528,6 +583,10 @@ function OwnedRichTextEditor({
   )
 }
 
+/**
+ * Notion-style rich text editor with a floating toolbar, a `/` block menu and optional `@` mentions and drag handles.
+ * It owns its editor unless `editor` is passed.
+ */
 export function RichTextEditor({
   editor,
   ...props

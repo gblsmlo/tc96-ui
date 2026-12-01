@@ -40,6 +40,7 @@ function StatusIcon({ status }: Readonly<{ status: RecordStatus }>) {
   )
 }
 
+/** One row of a `RecordStatusList`: a status icon, a title, a detail and an optional action. */
 export function RecordStatusItem({
   action,
   announcement,

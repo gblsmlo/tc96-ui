@@ -8,14 +8,23 @@ import { WidgetShell } from '../widgets/shared/widget-shell'
 
 export interface AreaMetricWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** Muted line above the value, such as the source and the period. */
   caption?: ReactNode
+  /** Stroke and gradient color of the chart. Defaults to `var(--chart-1)`. */
   color?: string
+  /** How a numeric `value` reads; ignored when `value` is a node. */
   format?: AmountFormatOptions
+  /** Title of the card; it names the region. */
   label: ReactNode
+  /** Series drawn as the area chart; the chart is dropped below two points. */
   points: readonly number[]
+  /** The main value. A number is formatted with `format`; any other node renders as it is. */
   value: number | ReactNode
 }
 
+/**
+ * A stat card with an area chart beside the value. The chart is decorative and `aria-hidden`, because the card already shows the value.
+ */
 export function AreaMetricWidget({
   caption,
   className,

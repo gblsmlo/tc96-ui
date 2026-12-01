@@ -5,6 +5,7 @@ import type { ReactElement } from 'react'
 import type { WizardPreviousProps } from '../../core'
 import { useWizardContext } from '../../store/wizard-context'
 
+/** Button that moves to the step before the current one; disabled on the first step. The consumer `onClick` runs first and `event.preventDefault()` cancels the move. */
 export function WizardPrevious({
   disabled,
   onClick,

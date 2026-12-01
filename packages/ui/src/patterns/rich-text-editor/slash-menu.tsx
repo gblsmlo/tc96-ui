@@ -41,13 +41,20 @@ import {
 } from './plugins'
 import { blockIcon } from './toolbar-parts'
 
+/** A block the `/` menu can insert: a core block, an extra block or a paragraph. */
 export type SlashMenuBlock = RichTextBlock | RichTextExtraBlock | 'p'
 
+/** One option of the `/` or `@` menu. */
 export interface SlashMenuOption {
+  /** Avatar shown in place of the icon. */
   avatar?: RichTextAvatar
+  /** Block the option inserts, or the mention id in the `@` menu. */
   block: SlashMenuBlock | (string & {})
+  /** Icon shown before the label. */
   icon?: PhosphorIcon
+  /** Extra words, besides the label, that the query matches. */
   keywords: readonly string[]
+  /** Text shown for the option. */
   label: string
 }
 
@@ -79,6 +86,7 @@ const optionIcon = {
   todo: ListChecksIcon,
 } as const satisfies Record<SlashMenuBlock, PhosphorIcon>
 
+/** Builds the `/` menu options, paragraph first, with the given label for each block. */
 export function slashMenuOptions(
   labels: Readonly<Record<SlashMenuBlock, string>>,
 ): SlashMenuOption[] {
@@ -91,6 +99,7 @@ export function slashMenuOptions(
   )
 }
 
+/** Returns the options whose label or keywords match the query, or all of them when it is empty. */
 export function filterSlashMenuOptions(
   options: readonly SlashMenuOption[],
   query: string,

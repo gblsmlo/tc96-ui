@@ -281,6 +281,7 @@ function FlowCanvasContent({
   )
 }
 
+/** Controlled graph editor: the consumer owns steps, connections and selection and handles every change callback. */
 export function FlowCanvas(props: Readonly<FlowCanvasProps>): ReactElement {
   return (
     <ReactFlowProvider>

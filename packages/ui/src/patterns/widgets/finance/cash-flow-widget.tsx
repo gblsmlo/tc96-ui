@@ -19,27 +19,49 @@ import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
 import type { WidgetPeriodOption } from '../types'
 
+/** One period of the cash flow chart. */
 export interface CashFlowPoint {
+  /** Total spent in the period. */
   expenses: number
+  /** Total received in the period. */
   income: number
+  /** Axis and tooltip label of the period. */
   label: string
 }
 
+/** Props of `CashFlowWidget`. */
 export interface CashFlowWidgetProps<TPeriod extends string = string>
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /**
+   * Accessible name of the chart. Defaults to the title when it is a string,
+   * else `Gráfico`.
+   */
   chartLabel?: string
+  /** Periods in chart order. */
   data: readonly CashFlowPoint[]
+  /** Bar color of the expenses. Defaults to `var(--chart-2)`. */
   expensesColor?: string
+  /** Name of the expenses series. Defaults to `Saídas`. */
   expensesLabel?: ReactNode
+  /** Intl formatting options for the amounts. */
   format?: AmountFormatOptions
+  /** Chart height in pixels. Defaults to 160. */
   height?: number
+  /** Bar color of the income. Defaults to `var(--chart-1)`. */
   incomeColor?: string
+  /** Name of the income series. Defaults to `Entradas`. */
   incomeLabel?: ReactNode
+  /** Name of the net result. Defaults to `Saldo`. */
   netLabel?: ReactNode
+  /** Called with the chosen period. */
   onPeriodChange?: (period: TPeriod) => void
+  /** Active period. */
   period?: TPeriod
+  /** Accessible name of the period toggle. */
   periodLabel?: string
+  /** Periods offered in the header toggle; no toggle when omitted. */
   periods?: readonly WidgetPeriodOption<TPeriod>[]
+  /** Card heading; also names the card region. */
   title: ReactNode
 }
 
@@ -92,6 +114,7 @@ function CashFlowTooltip({
   )
 }
 
+/** Card with income, expenses and net totals and a bar chart by period. */
 export function CashFlowWidget<TPeriod extends string = string>({
   chartLabel,
   className,

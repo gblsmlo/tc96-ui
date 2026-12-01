@@ -22,6 +22,7 @@ import {
   type WizardContextValue,
 } from '../../store/wizard-context'
 
+/** A controlled multi-step flow: the steps in a nav on a recessed card and the current step in a panel on a raised card. The consumer owns the current `value`, renders the content of the current step and decides which steps the nav can reach. The panel takes focus after a move. */
 export function Wizard({
   children,
   className,

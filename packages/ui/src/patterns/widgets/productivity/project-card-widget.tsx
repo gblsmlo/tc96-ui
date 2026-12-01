@@ -16,38 +16,69 @@ import {
 import { WidgetHeader } from '../shared/widget-header'
 import { WidgetShell } from '../shared/widget-shell'
 
+/** A subtask listed in `ProjectCardWidget`. */
 export interface ProjectSubtask {
+  /** Whether the subtask is checked. */
   done: boolean
+  /** Stable key of the subtask. */
   id: string
+  /** Subtask name. */
   label: string
 }
 
+/** A tag shown on a project card. */
 export interface ProjectTag {
+  /** Stable key of the tag. */
   id: string
+  /** Tag text. */
   label: ReactNode
 }
 
+/** Props of `ProjectCardWidget`. */
 export interface ProjectCardWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
+  /** Text under the title. */
   description?: ReactNode
+  /** Caption under the end of the progress meter, such as the due date. */
   endLabel?: ReactNode
+  /** Collapse settings of the subtask list. */
   expand?: WidgetExpandProps
+  /** Content at the bottom of the card. */
   footer?: ReactNode
+  /** Locale used for the progress percentage. */
   locale?: string
+  /** Information shown beside the people, such as a comment count. */
   meta?: ReactNode
+  /**
+   * Called with the subtask id and its new state when the user toggles it; the
+   * subtasks are read-only when omitted.
+   */
   onSubtaskToggle?: (id: string, done: boolean) => void
+  /** People working on the project. */
   people?: readonly AvatarStackPerson[]
+  /** Accessible name of the people list. */
   peopleLabel?: string
+  /**
+   * Progress as a ratio from 0 to 1. Defaults to the share of done subtasks.
+   */
   progress?: number
+  /** Caption of the progress meter. Defaults to `Progresso`. */
   progressLabel?: ReactNode
+  /** Caption under the start of the progress meter, such as the start date. */
   startLabel?: ReactNode
+  /** Subtasks in display order. */
   subtasks?: readonly ProjectSubtask[]
+  /** Accessible name of the subtask list. Defaults to `Subtarefas`. */
   subtasksLabel?: string
+  /** Tags shown on the card. */
   tags?: readonly ProjectTag[]
+  /** Card heading; also names the card region. */
   title: ReactNode
 }
 
+/** Card with a project summary, subtasks, progress and people. */
 export function ProjectCardWidget({
   action,
   className,

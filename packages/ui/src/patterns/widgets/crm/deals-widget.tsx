@@ -13,19 +13,31 @@ import { WidgetHeader } from '../shared/widget-header'
 import { WidgetShell } from '../shared/widget-shell'
 import type { WidgetTone } from '../types'
 
+/** Stage badge of a deal. */
 export interface DealStage {
+  /** Badge text. */
   label: ReactNode
+  /** Badge color. Defaults to `info`. */
   tone?: WidgetTone
 }
 
+/** A sales deal listed in `DealsWidget`. */
 export interface Deal {
+  /** Expected close date or similar note, already formatted. */
   closeLabel?: ReactNode
+  /** Company the deal is with. */
   company?: ReactNode
+  /** Leading icon or logo. */
   icon?: ReactNode
+  /** Stable key of the deal. */
   id: string
+  /** Deal name. */
   name: ReactNode
+  /** Person in charge of the deal. */
   owner?: AvatarStackPerson
+  /** Current stage, shown as a badge. */
   stage?: DealStage
+  /** Deal amount. */
   value: number
 }
 
@@ -39,8 +51,10 @@ const stageVariants: Record<
   warning: 'warning',
 }
 
+/** Props of `DealList`. */
 export interface DealListProps extends ComponentProps<'ul'> {}
 
+/** Divided list that holds `DealListItem` rows. */
 export function DealList({
   className,
   ...props
@@ -54,19 +68,30 @@ export function DealList({
   )
 }
 
+/** Props of `DealListItem`. */
 export interface DealListItemProps
   extends Omit<ComponentProps<'li'>, 'children' | 'title'> {
+  /** Expected close date or similar note, already formatted. */
   closeLabel?: ReactNode
+  /** Company the deal is with. */
   company?: ReactNode
+  /** Intl formatting options for the value. */
   format?: AmountFormatOptions
+  /** Leading icon or logo. */
   icon?: ReactNode
+  /** Deal name. */
   name: ReactNode
+  /** Person in charge of the deal. */
   owner?: AvatarStackPerson
+  /** Accessible name of the owner avatar. Defaults to `Responsável`. */
   ownerLabel?: string
+  /** Current stage, shown as a badge. */
   stage?: DealStage
+  /** Deal amount. */
   value: number
 }
 
+/** Row with the name, stage, company, value and owner of one deal. */
 export function DealListItem({
   className,
   closeLabel,
@@ -125,18 +150,31 @@ export function DealListItem({
   )
 }
 
+/** Props of `DealsWidget`. */
 export interface DealsWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
+  /** Deals in display order. */
   deals: readonly Deal[]
+  /** Text shown when there are no deals. Defaults to `Sem negócios`. */
   emptyLabel?: ReactNode
+  /** Collapse settings of the list. */
   expand?: WidgetExpandProps
+  /** Intl formatting options for the deal values. */
   format?: AmountFormatOptions
+  /**
+   * Accessible name of the list. Defaults to the title when it is a string,
+   * else `Negócios`.
+   */
   listLabel?: string
+  /** Accessible name of each owner avatar. */
   ownerLabel?: string
+  /** Card heading; also names the card region. */
   title: ReactNode
 }
 
+/** Card with a list of sales deals. */
 export function DealsWidget({
   action,
   className,

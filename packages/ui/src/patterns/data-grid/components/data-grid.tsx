@@ -48,42 +48,146 @@ import {
 } from './data-grid-selection-actions'
 import type { DataGridRowSkeletonAnatomy } from './data-grid-skeleton-rows'
 
+/**
+ * Props of `DataGrid`, a WAI-ARIA grid over the table returned by
+ * `useDataGrid`. It is controlled: the consumer passes prepared data and
+ * handles events.
+ */
 export interface DataGridProps<TData extends RowData> {
+  /** Table instance from `useDataGrid` that the grid renders. */
   table: DataGridTable<TData>
+  /**
+   * Renders `DataGridPagination` in the footer. Defaults to true when the
+   * table paginates (`enablePagination`); `footer` replaces it.
+   */
   showPagination?: boolean
+  /**
+   * Id of the column that absorbs spare width. Defaults to the last unpinned
+   * common column; `false` keeps the declared widths.
+   */
   fillColumn?: string | false
+  /** Content that replaces the default pagination footer. */
   footer?: ReactNode
+  /**
+   * Row height. Defaults to the table density (`useDataGrid`), then `short`.
+   */
   density?: CollectionDensity
+  /**
+   * Renders skeleton rows instead of the data. Disables virtualization and row
+   * reorder.
+   */
   loading?: boolean
+  /**
+   * Cell shape of the skeleton rows, so they keep the height of loaded rows.
+   * Defaults to `text`.
+   */
   loadingAnatomy?: DataGridRowSkeletonAnatomy
+  /**
+   * Number of skeleton rows while `loading`. Pass the page size when the grid
+   * paginates. Defaults to 5.
+   */
   loadingCount?: number
+  /** Accessible name of each skeleton row. Defaults to `Carregando linha`. */
   loadingLabel?: string
+  /**
+   * Appends skeleton rows after the last row, marks the grid busy and
+   * suppresses `onEndReached`. Needs rows and no `loading`.
+   */
   loadingMore?: boolean
+  /** Number of skeleton rows `loadingMore` appends. Defaults to 3. */
   loadingMoreRowCount?: number
+  /**
+   * Called once per `data.length` when the viewport comes within
+   * `endReachedThreshold` rows of the end. Use it without pagination.
+   */
   onEndReached?: () => void
+  /**
+   * Distance to the end, in rows, that triggers `onEndReached`. Defaults to 5.
+   */
   endReachedThreshold?: number
+  /**
+   * Text of the row shown when there are no rows. Defaults to `Nenhum registro
+   * para exibir.`.
+   */
   emptyMessage?: string
+  /** Maximum height of the scrolling viewport. A number is read as pixels. */
   maxHeight?: number | string
+  /**
+   * Returns the group of a row. A group row opens at each run of equal
+   * consecutive values; `null` does not close a run. Disables virtualization
+   * and row reorder.
+   */
   getRowGroup?: (row: TData) => string | null
+  /**
+   * Controlled list of collapsed group ids. Pair with
+   * `onCollapsedGroupIdsChange`.
+   */
   collapsedGroupIds?: readonly string[]
+  /**
+   * Initial list of collapsed group ids when `collapsedGroupIds` is not
+   * passed.
+   */
   defaultCollapsedGroupIds?: readonly string[]
+  /** Called with the new list of collapsed group ids after a group toggles. */
   onCollapsedGroupIdsChange?: (groupIds: readonly string[]) => void
+  /**
+   * Renders one cell per visible column inside the group row, for subtotals
+   * under their columns. The label and count go in the first navigable column.
+   */
   renderGroupCell?: (context: DataGridGroupCellContext<TData>) => ReactNode
+  /**
+   * Accessible name of the group chevron. Defaults to `Expandir {group}` or
+   * `Recolher {group}`.
+   */
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
+  /**
+   * Called once per drop with the move when a row is dragged by a
+   * `createRowDragColumn` handle. The consumer reorders `data`; the grid never
+   * does.
+   */
   onRowMove?: (move: DataGridRowMove) => void
+  /**
+   * Spoken texts of the row drag. Pass a stable or memoized object. Without it
+   * the drag library speaks its English defaults.
+   */
   rowDragAnnouncements?: DataGridRowDragAnnouncements
+  /**
+   * Marks extra rows as selected, and makes rows emit `aria-selected` even
+   * without `enableRowSelection`.
+   */
   getRowSelected?: (row: TData) => boolean
+  /** Renders a trailing add row; called when it is activated. */
   onRecordAdd?: () => void | Promise<void>
+  /** Label of the add row. Defaults to `Adicionar linha`. */
   addLabel?: string
+  /**
+   * Mounts only the visible rows. Ignored with `getRowGroup`, while `loading`
+   * or with no rows.
+   */
   virtualize?: boolean
+  /**
+   * Extra rows mounted beyond the viewport when `virtualize` is on. Defaults
+   * to 8.
+   */
   overscan?: number
+  /** Class on the grid wrapper. */
   className?: string
+  /**
+   * Node, or render function receiving the selected rows and `clearSelection`,
+   * shown in an action bar while rows are selected.
+   */
   selectionActions?: DataGridSelectionActionsProp<TData>
+  /** Accessible name of the grid. */
   'aria-label'?: string
 }
 
 const NO_GROUPS: readonly string[] = []
 
+/**
+ * A WAI-ARIA grid (`treegrid` with `enableExpanding`) over the table from
+ * `useDataGrid`, with roving focus, cell and row selection, resize, pinning,
+ * group rows, drag-scroll and optional virtualization.
+ */
 export function DataGrid<TData extends RowData>({
   table,
   showPagination,

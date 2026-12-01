@@ -6,19 +6,28 @@ import type { ReactElement, ReactNode } from 'react'
 import { ViewSettingsSection } from './view-settings'
 
 export interface ViewSettingsField {
+  /** Icon of the field. */
   icon?: PhosphorIcon
+  /** Identifier reported when visibility changes. */
   id: string
+  /** Name of the field. */
   label: string
+  /** Type of the field, shown beside its name. */
   typeLabel?: string
+  /** Whether the field is shown in the collection. */
   visible: boolean
 }
 
 export interface ViewSettingsFieldSectionProps {
+  /** Fields listed with a visibility switch each. */
   fields: readonly ViewSettingsField[]
+  /** Title of the section. */
   label: ReactNode
+  /** Called with the field id and its next visibility. */
   onVisibleChange: (id: string, visible: boolean) => void
 }
 
+/** Section that lists the fields of a collection with a switch to show or hide each. Renders nothing without fields. */
 export function ViewSettingsFieldSection({
   fields,
   label,

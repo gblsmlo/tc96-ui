@@ -5,6 +5,7 @@ import type { ReactElement } from 'react'
 import type { ChatsPanelListProps } from '../../core'
 import { useChatsPanelTitleId } from '../../store/chats-panel-context'
 
+/** The `ul` of conversations, named by the title of the surrounding `ChatsPanel`. */
 export function ChatsPanelList({
   className,
   ...props

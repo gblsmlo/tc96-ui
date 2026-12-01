@@ -1,0 +1,9 @@
+{
+  "pattern": "stats",
+  "nodes": [
+    { "id": "MetricWidget", "from": "@tc96/ui/patterns" },
+    { "id": "AreaMetricWidget", "from": "@tc96/ui/patterns" }
+  ],
+  "edges": [],
+  "reference": "patterns-stats--default"
+}

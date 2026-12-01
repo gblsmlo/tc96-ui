@@ -10,20 +10,31 @@ import { useId, useState } from 'react'
 import { WidgetHeader } from '../shared/widget-header'
 import { WidgetShell } from '../shared/widget-shell'
 
+/** Whether a transaction adds to or takes from the balance. */
 export type TransactionKind = 'credit' | 'debit'
 
+/** A transaction listed in `TransactionsWidget`. */
 export interface Transaction {
+  /** Signed amount; positive is a credit and negative a debit. */
   amount: number
+  /** Leading icon or logo. */
   icon?: ReactNode
+  /** Stable key of the transaction. */
   id: string
+  /** Credit or debit. Defaults to the sign of `amount`. */
   kind?: TransactionKind
+  /** Secondary line, such as the date or the account. */
   meta?: ReactNode
+  /** Transaction name. */
   name: ReactNode
+  /** Status shown under the amount, such as a badge. */
   status?: ReactNode
 }
 
+/** Props of `TransactionList`. */
 export interface TransactionListProps extends ComponentProps<'ul'> {}
 
+/** Divided list that holds `TransactionListItem` rows. */
 export function TransactionList({
   className,
   ...props
@@ -37,21 +48,34 @@ export function TransactionList({
   )
 }
 
+/** Props of `TransactionListItem`. */
 export interface TransactionListItemProps
   extends Omit<ComponentProps<'li'>, 'title'> {
+  /** Signed amount; credits are shown with a plus sign. */
   amount: number
+  /** Intl formatting options for the amount. */
   format?: AmountFormatOptions
+  /** Leading icon or logo. */
   icon?: ReactNode
+  /** Credit or debit. Defaults to the sign of `amount`. */
   kind?: TransactionKind
+  /** Secondary line, such as the date or the account. */
   meta?: ReactNode
+  /** Transaction name. */
   name: ReactNode
+  /** Status shown under the amount, such as a badge. */
   status?: ReactNode
 }
 
+/**
+ * Returns `credit` for a zero or positive amount and `debit` for a negative
+ * one.
+ */
 export function transactionKind(amount: number): TransactionKind {
   return amount >= 0 ? 'credit' : 'debit'
 }
 
+/** Row with the name, amount and status of one transaction. */
 export function TransactionListItem({
   amount,
   className,
@@ -101,20 +125,42 @@ export function TransactionListItem({
   )
 }
 
+/** Props of `TransactionsWidget`. */
 export interface TransactionsWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
+  /**
+   * Label of the button that collapses the list; no button when empty.
+   * Defaults to `Ver menos`.
+   */
   collapseLabel?: ReactNode
+  /** Initial state when the list is uncontrolled. Defaults to `false`. */
   defaultExpanded?: boolean
+  /**
+   * Text shown when there are no transactions. Defaults to `Sem transações`.
+   */
   emptyLabel?: ReactNode
+  /**
+   * Label of the expand button; receives the number of hidden rows. Defaults
+   * to `Ver todas (+N)`.
+   */
   expandLabel?: (hidden: number) => ReactNode
+  /** Controls the expanded state. */
   expanded?: boolean
+  /** Intl formatting options for the amounts. */
   format?: AmountFormatOptions
+  /** Accessible name of the list. Defaults to the title when it is a string. */
   listLabel?: string
+  /** Height in pixels of the scrollable area when expanded. Defaults to 420. */
   maxHeight?: number
+  /** Called with the next state when the user expands or collapses. */
   onExpandedChange?: (expanded: boolean) => void
+  /** Card heading; also names the card region. */
   title: ReactNode
+  /** Transactions in display order. */
   transactions: readonly Transaction[]
+  /** Rows shown while collapsed. Defaults to 5. */
   visibleCount?: number
 }
 
@@ -122,6 +168,7 @@ function defaultExpandLabel(hidden: number): ReactNode {
   return `Ver todas (+${hidden})`
 }
 
+/** Card with a list of transactions that collapses past a number of rows. */
 export function TransactionsWidget({
   action,
   className,

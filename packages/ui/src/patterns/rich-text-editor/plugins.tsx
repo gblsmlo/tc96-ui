@@ -56,6 +56,7 @@ import type { ReactElement } from 'react'
 import { type BlockDragLabels, blockDragPlugins } from './block-draggable'
 import { extraBlockPlugins, RICH_TEXT_EXTRA_ELEMENTS } from './extra-blocks'
 
+/** Text marks the editor emits on leaves. */
 export const RICH_TEXT_MARKS = [
   'bold',
   'italic',
@@ -65,14 +66,19 @@ export const RICH_TEXT_MARKS = [
   'highlight',
 ] as const
 
+/** One of the text marks in `RICH_TEXT_MARKS`. */
 export type RichTextMark = (typeof RICH_TEXT_MARKS)[number]
 
+/** Block types switchable from the toolbar and the `/` menu, besides the paragraph; `h1` is left to `EditorTitle`. */
 export const RICH_TEXT_BLOCKS = ['h2', 'h3', 'blockquote', 'ul', 'ol'] as const
 
+/** One of the block types in `RICH_TEXT_BLOCKS`. */
 export type RichTextBlock = (typeof RICH_TEXT_BLOCKS)[number]
 
+/** A block type, including `h1` for editors that enable the `h1` feature. */
 export type RichTextBlockWithTitle = RichTextBlock | 'h1'
 
+/** Alignments available when the `align` feature is on. */
 export const RICH_TEXT_ALIGNMENTS = [
   'left',
   'center',
@@ -80,15 +86,22 @@ export const RICH_TEXT_ALIGNMENTS = [
   'justify',
 ] as const
 
+/** One of the alignments in `RICH_TEXT_ALIGNMENTS`. */
 export type RichTextAlignment = (typeof RICH_TEXT_ALIGNMENTS)[number]
 
+/** Opt-in editor features, all off by default. */
 export interface RichTextEditorFeatures {
+  /** Allows `align` on paragraphs, headings and quotes, set with `setAlignment`. */
   align?: boolean
+  /** Enables the `h1` element: `#` makes `h1` and pasted `H1` stays `h1`. Off because `h1` belongs to `EditorTitle`. */
   h1?: boolean
+  /** Plate plugins appended after the built-in ones, for suggestion, comment or Yjs. */
   plugins?: readonly AnyPluginConfig[]
+  /** Skips seeding the document on creation; required with Yjs, whose plugin seeds it. */
   skipInitialization?: boolean
 }
 
+/** Every element type the editor can emit; the closed vocabulary of a document. */
 export const RICH_TEXT_ELEMENTS = [
   'p',
   'h2',
@@ -103,8 +116,11 @@ export const RICH_TEXT_ELEMENTS = [
   ...RICH_TEXT_EXTRA_ELEMENTS,
 ] as const
 
+/** Avatar of a mention. */
 export interface RichTextAvatar {
+  /** Text shown when there is no image or it fails to load; defaults to the initials of the label. */
   fallback?: string
+  /** Image address. */
   url?: string
 }
 
@@ -136,6 +152,7 @@ const isList = (node: unknown): node is TElement =>
 const inListItem = (editor: SlateEditor) =>
   editor.api.some({ match: { type: 'li' } })
 
+/** Aligns the selected blocks. */
 export function setAlignment(
   editor: SlateEditor,
   alignment: RichTextAlignment,
@@ -143,6 +160,7 @@ export function setAlignment(
   editor.getTransforms(TextAlignPlugin).textAlign.setNodes(alignment)
 }
 
+/** Turns the selected block into the given type, or toggles a list; the single path used by the toolbar, the `/` menu and markdown shortcuts. */
 export function applyBlock(
   editor: SlateEditor,
   block: RichTextBlockWithTitle | 'p',

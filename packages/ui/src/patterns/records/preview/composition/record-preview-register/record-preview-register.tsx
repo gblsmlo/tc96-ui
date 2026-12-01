@@ -38,6 +38,7 @@ function RegisterTimestampRow({
   )
 }
 
+/** A `RecordGroup` of read-only rows for the record register: ID, created, updated and author, in that order, each only when passed. Every label comes from the consumer. */
 export function RecordPreviewRegister({
   author,
   collapsible,

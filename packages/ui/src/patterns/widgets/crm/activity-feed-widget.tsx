@@ -6,16 +6,27 @@ import { WidgetHeader } from '../shared/widget-header'
 import { WidgetShell } from '../shared/widget-shell'
 import { type Activity, ActivityTimeline } from './activity-timeline'
 
+/** Props of `ActivityFeedWidget`. */
 export interface ActivityFeedWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
+  /** Activities in display order, newest first. */
   activities: readonly Activity[]
+  /** Collapse settings of the list. */
   expand?: WidgetExpandProps
+  /** Text shown when there are no activities. Defaults to `Sem atividades`. */
   emptyLabel?: ReactNode
+  /**
+   * Accessible name of the list. Defaults to the title when it is a string,
+   * else `Atividades`.
+   */
   listLabel?: string
+  /** Card heading; also names the card region. */
   title: ReactNode
 }
 
+/** Card with a timeline of recent activities. */
 export function ActivityFeedWidget({
   action,
   activities,

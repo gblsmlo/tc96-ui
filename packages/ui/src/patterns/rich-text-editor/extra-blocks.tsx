@@ -25,6 +25,7 @@ import type { ReactElement, RefObject } from 'react'
 import { useRef } from 'react'
 import { MIN_TABLE_COLUMN_WIDTH, setTableColumnWidth } from './table-actions'
 
+/** Blocks reachable from the `/` menu and `RichTextExtraBlockButton`, besides the core blocks. */
 export const RICH_TEXT_EXTRA_BLOCKS = [
   'todo',
   'callout',
@@ -35,6 +36,7 @@ export const RICH_TEXT_EXTRA_BLOCKS = [
   'image',
 ] as const
 
+/** One of the blocks in `RICH_TEXT_EXTRA_BLOCKS`. */
 export type RichTextExtraBlock = (typeof RICH_TEXT_EXTRA_BLOCKS)[number]
 
 export const RICH_TEXT_EXTRA_ELEMENTS = [
@@ -63,6 +65,7 @@ const extraType = {
   (typeof RICH_TEXT_EXTRA_ELEMENTS)[number]
 >
 
+/** Inserts the extra block at the selection, or removes it when the selection is already inside one. */
 export function applyExtraBlock(
   editor: SlateEditor,
   block: RichTextExtraBlock,
@@ -349,11 +352,15 @@ export const extraBlockPlugins = [
   TableCellHeaderPlugin.withComponent(TableHeaderCellElement),
 ]
 
+/** An image chosen by the consumer's picker. */
 export interface RichTextImage {
+  /** Alternative text; defaults to an empty string. */
   alt?: string
+  /** Image address stored in the document. */
   url: string
 }
 
+/** Inserts an image block at the selection and selects it. */
 export function insertImage(editor: SlateEditor, image: RichTextImage): void {
   editor.tf.insertNodes(
     {

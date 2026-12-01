@@ -12,6 +12,7 @@ import {
 } from '../../lib/variants'
 import { ChatsPanelTitleContext } from '../../store/chats-panel-context'
 
+/** A titled section for a list of conversations, with an actions slot and a scrolling body. */
 export function ChatsPanel({
   actions,
   children,

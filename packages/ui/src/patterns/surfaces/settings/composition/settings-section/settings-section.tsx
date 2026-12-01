@@ -4,6 +4,9 @@ import { type ReactElement, useId } from 'react'
 import type { SettingsSectionProps } from '../../core'
 import { SettingsSectionTitleIdContext } from './settings-section-context'
 
+/**
+ * A divided card of rows. With a `header` it is a `section` named by its `SettingsSectionTitle`; without one it is a plain `div` with no heading and no landmark.
+ */
 export function SettingsSection({
   children,
   className,

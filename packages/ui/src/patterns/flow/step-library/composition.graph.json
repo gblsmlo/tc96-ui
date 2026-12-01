@@ -1,0 +1,30 @@
+{
+  "pattern": "flow/step-library",
+  "nodes": [
+    {
+      "id": "FlowStepLibrary",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlowStepLibraryGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlowStepLibraryItem",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlowRunCard",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "FlowStepLibrary",
+      "child": "FlowRunCard",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-flow-step-library--default"
+}

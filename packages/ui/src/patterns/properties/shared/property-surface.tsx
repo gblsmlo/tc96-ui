@@ -6,16 +6,22 @@ import { Badge } from '@tc96/ui/badge'
 import { cn } from '@tc96/utils'
 import type React from 'react'
 
+/** Look of a property surface: `badge` fills it, `plain` draws inline text. */
 export type PropertyVariant = 'badge' | 'plain'
 
+/** Classes the badge surface adds to the COSS `Badge`. */
 export const propertyBadgeClassName =
   'h-6 min-w-6 px-[calc(--spacing(2.5)-1px)] text-sm sm:h-6 sm:min-w-6 sm:text-sm'
 
+/** Props of `PropertySurface`; it also takes every prop of a `span`. */
 export interface PropertySurfaceProps extends useRender.ComponentProps<'span'> {
+  /** `badge` renders a 24px `secondary` badge; `plain` renders inline text with no fill. */
   variant?: PropertyVariant
+  /** Marks the value as absent: the badge turns `outline` and the text `muted-foreground`. */
   muted?: boolean
 }
 
+/** The surface every display draws its value on: a badge or plain text. It renders a `span` by default and `render` swaps the element, such as a `button` for a trigger. */
 export function PropertySurface({
   className,
   muted = false,

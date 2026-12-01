@@ -10,13 +10,22 @@ import { useId } from 'react'
 import { defaultColumnColor } from '../lib/column-color'
 import type { KanbanBoardColumn, KanbanColumnActions } from '../types'
 
+/** Props of `KanbanColumnSettings`. */
 export interface KanbanColumnSettingsProps {
+  /** Column actions; `colorOptions` and `onColorChange` drive the swatches. */
   actions: KanbanColumnActions
+  /** The column being configured. */
   column: Pick<KanbanBoardColumn, 'collapsed' | 'color' | 'id' | 'title'>
+  /** Accessible name of the settings button. */
   label: string
+  /** Called when the collapse switch changes; omitted hides the switch. */
   onCollapsedChange?: (collapsed: boolean) => void
 }
 
+/**
+ * Popover opened from a column header with the color swatches and the
+ * collapse switch.
+ */
 export function KanbanColumnSettings({
   actions,
   column,

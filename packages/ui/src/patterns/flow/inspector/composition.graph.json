@@ -1,0 +1,30 @@
+{
+  "pattern": "flow/inspector",
+  "nodes": [
+    { "id": "FlowInspector", "from": "@tc96/ui/patterns" },
+    { "id": "FlowInspectorDetails", "from": "@tc96/ui/patterns" },
+    { "id": "FlowInspectorStatus", "from": "@tc96/ui/patterns" },
+    { "id": "FlowInspectorLogs", "from": "@tc96/ui/patterns" }
+  ],
+  "edges": [
+    {
+      "parent": "FlowInspector",
+      "child": "FlowInspectorDetails",
+      "slot": "build",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FlowInspector",
+      "child": "FlowInspectorStatus",
+      "slot": "status",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FlowInspector",
+      "child": "FlowInspectorLogs",
+      "slot": "logs",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-flow-inspector--default"
+}

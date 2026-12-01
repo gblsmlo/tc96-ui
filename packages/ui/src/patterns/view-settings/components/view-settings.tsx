@@ -22,38 +22,58 @@ import type { ReactElement, ReactNode } from 'react'
 import { CollectionToolbarMenuTrigger } from '../../toolbar/components/collection-toolbar-menu-trigger'
 
 export interface ViewSettingsMode<TMode extends string = string> {
+  /** Icon of the layout tab. */
   icon: PhosphorIcon
+  /** Label of the layout tab. */
   label: string
+  /** Value reported when the tab is chosen. */
   value: TMode
 }
 
+/** `inline` puts the icon beside the label (up to three modes); `stacked` puts it above (four or more). */
 export type ViewSettingsModeLayout = 'inline' | 'stacked'
 
 export interface ViewSettingsProps<TMode extends string = string> {
   /** Some no rótulo do gatilho quando zero, na mesma gramática do `FilterMenu`. */
   activeFilterCount?: number
+  /** The sections of the menu. */
   children: ReactNode
+  /** Extra classes for the trigger. */
   className?: string
+  /** Text of the item that clears the filters. */
   clearLabel?: string
+  /** Writes the trigger label from the label and the active filter count. */
   formatTriggerLabel?: (label: string, activeFilterCount: number) => string
+  /** Text of the trigger. */
   label?: string
+  /** Active layout, matched against the `value` of `modes`. */
   mode?: TMode
+  /** Arrangement of the layout tabs. Defaults to `inline` under four modes and `stacked` from four. */
   modeLayout?: ViewSettingsModeLayout
   /** Na ordem da coleção; com menos de dois modos, as tabs não aparecem. */
   modes?: readonly ViewSettingsMode<TMode>[]
+  /** Called by the clear item, which only shows with a handler and is disabled without active filters. */
   onClearFilters?: () => void
+  /** Called with the layout chosen in the tabs. */
   onModeChange?: (mode: TMode) => void
+  /** Called by the reset item, which only shows with a handler. */
   onReset?: () => void
   /** Sem handler o rodapé não compõe o item: guardar preferência é opcional. */
   onSavePreference?: () => void
+  /** Disables the reset item. */
   resetDisabled?: boolean
+  /** Text of the reset item. */
   resetLabel?: string
+  /** Disables the save item. */
   savePreferenceDisabled?: boolean
+  /** Text of the save item. */
   savePreferenceLabel?: string
 }
 
 export interface ViewSettingsSectionProps {
+  /** Rows of the section. */
   children: ReactNode
+  /** Title of the section. */
   label: ReactNode
 }
 

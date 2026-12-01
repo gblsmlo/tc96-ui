@@ -47,29 +47,51 @@ export interface EditableProps
     React.ComponentProps<'div'> & useRender.ComponentProps<'div'>,
     'defaultValue' | 'onSubmit'
   > {
+  /** Initial value when the value is uncontrolled. */
   defaultValue?: string
+  /** Controlled value. */
   value?: string
+  /** Called on every keystroke and again with the restored value when an edit is cancelled. */
   onValueChange?: (value: string) => void
+  /** Starts in the editing state when the editing flag is uncontrolled. */
   defaultEditing?: boolean
+  /** Controlled editing flag. */
   editing?: boolean
+  /** Called when editing starts or ends. */
   onEditingChange?: (editing: boolean) => void
+  /** Called after an edit is cancelled and the value from before the edit is restored. */
   onCancel?: () => void
+  /** Called when editing starts. */
   onEdit?: () => void
+  /** Called with the committed value on Enter, on `EditableSubmit` and on blur. */
   onSubmit?: (value: string) => void
+  /** Called on Escape while editing; `preventDefault()` blocks the cancel. */
   onEscapeKeyDown?: (event: KeyboardEvent) => void
+  /** Called on Enter while editing; `preventDefault()` blocks the submit. */
   onEnterKeyDown?: (event: KeyboardEvent) => void
+  /** Text direction of the area. */
   dir?: Direction
+  /** Maximum length of the value, passed to the input. */
   maxLength?: number
+  /** Renders a hidden input with the value so a native form reads it. */
   name?: string
+  /** Text shown while the value is empty. */
   placeholder?: string
+  /** Event on the preview that starts editing: click, double click or focus. */
   triggerMode?: TriggerMode
+  /** Grows the input with its text while editing. */
   autosize?: boolean
+  /** Prevents editing and dims the parts. */
   disabled?: boolean
+  /** Shows the value without letting it be edited. */
   readOnly?: boolean
+  /** Marks the input as required and adds a `*` after the label. */
   required?: boolean
+  /** Marks the input as invalid. */
   invalid?: boolean
 }
 
+/** Root of the inline editing compound. Holds the value and the editing flag, each controlled when its prop is defined, and shares them with the parts. Mounts either the standard composition (`EditableArea`, `EditableTrigger`, `EditableToolbar`) or `EditableField` alone. */
 export function Editable(props: EditableProps) {
   const {
     value: controlledValue,
@@ -285,6 +307,7 @@ export interface EditableLabelProps
   extends React.ComponentProps<'label'>,
     useRender.ComponentProps<'label'> {}
 
+/** Label of the input; stays linked to it while editing. */
 export function EditableLabel(props: EditableLabelProps) {
   const { className, render, ref, ...labelProps } = props
   const context = useEditableContext('EditableLabel')
@@ -323,6 +346,7 @@ export interface EditableAreaProps
   extends React.ComponentProps<'div'>,
     useRender.ComponentProps<'div'> {}
 
+/** Group that holds the preview and the input. */
 export function EditableArea(props: EditableAreaProps) {
   const { className, render, ref, ...areaProps } = props
   const context = useEditableContext('EditableArea')
@@ -359,6 +383,7 @@ export interface EditablePreviewProps
   extends React.ComponentProps<'div'>,
     useRender.ComponentProps<'div'> {}
 
+/** Text shown while not editing; starts editing on the `triggerMode` event or Enter. */
 export function EditablePreview(props: EditablePreviewProps) {
   const {
     onClick,
@@ -444,6 +469,7 @@ export interface EditableInputProps
   extends React.ComponentProps<'input'>,
     useRender.ComponentProps<'input'> {}
 
+/** Input shown while editing. Focuses and selects its content when editing starts. */
 export function EditableInput(props: EditableInputProps) {
   const {
     onBlur,
@@ -575,7 +601,9 @@ export interface EditableFieldProps
     | 'ref'
     | 'value'
   > {
+  /** Value that stands for empty: when the field value equals it, an edit starts from an empty draft and a clean blur restores it. */
   emptyValue?: string
+  /** Renders a `textarea` that grows with its text; Enter is left to the browser. */
   multiline?: boolean
   ref?: React.Ref<EditableFieldElement>
   render?: useRender.ComponentProps<'input'>['render']
@@ -585,6 +613,7 @@ export interface EditableFieldProps
   onKeyDown?: React.KeyboardEventHandler<EditableFieldElement>
 }
 
+/** Display composition: one field that is always mounted, reads as text and edits while focused. Commits on blur when the text changed and on Enter in a single-line field. */
 export function EditableField(props: EditableFieldProps) {
   const {
     'aria-label': ariaLabel,
@@ -717,9 +746,11 @@ export function EditableField(props: EditableFieldProps) {
 export interface EditableTriggerProps
   extends React.ComponentProps<'button'>,
     useRender.ComponentProps<'button'> {
+  /** Keeps the trigger mounted while editing or read-only. */
   forceMount?: boolean
 }
 
+/** Button that starts editing; hidden while editing or read-only. */
 export function EditableTrigger(props: EditableTriggerProps) {
   const { forceMount = false, className, render, ref, ...triggerProps } = props
   const context = useEditableContext('EditableTrigger')
@@ -768,9 +799,11 @@ export function EditableTrigger(props: EditableTriggerProps) {
 export interface EditableToolbarProps
   extends React.ComponentProps<'div'>,
     useRender.ComponentProps<'div'> {
+  /** Orientation of the toolbar. */
   orientation?: 'horizontal' | 'vertical'
 }
 
+/** Toolbar for the submit and cancel buttons; renders only while editing. */
 export function EditableToolbar(props: EditableToolbarProps) {
   const {
     className,
@@ -818,6 +851,7 @@ export interface EditableCancelProps
   extends React.ComponentProps<'button'>,
     useRender.ComponentProps<'button'> {}
 
+/** Button that discards the edit and restores the value from before it; renders only while editing. */
 export function EditableCancel(props: EditableCancelProps) {
   const { className, render, ref, ...cancelProps } = props
   const context = useEditableContext('EditableCancel')
@@ -853,6 +887,7 @@ export interface EditableSubmitProps
   extends React.ComponentProps<'button'>,
     useRender.ComponentProps<'button'> {}
 
+/** Button that commits the edit; renders only while editing. */
 export function EditableSubmit(props: EditableSubmitProps) {
   const { className, render, ref, ...submitProps } = props
   const context = useEditableContext('EditableSubmit')

@@ -2,6 +2,7 @@ import { Badge } from '@tc96/ui/badge'
 import type { ReactElement } from 'react'
 import type { RecordStatusBadgeProps } from '../../core'
 
+/** The status badge every row of a record group uses. */
 export function RecordStatusBadge({
   children,
   className,

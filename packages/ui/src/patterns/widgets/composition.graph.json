@@ -1,0 +1,72 @@
+{
+  "pattern": "widgets",
+  "nodes": [
+    { "id": "WidgetShell", "from": "@tc96/ui/patterns" },
+    { "id": "Amount", "from": "@tc96/ui/patterns" },
+    { "id": "TrendIndicator", "from": "@tc96/ui/patterns" },
+    { "id": "WidgetPeriodToggle", "from": "@tc96/ui/patterns" },
+    { "id": "ExpandableList", "from": "@tc96/ui/patterns" },
+    { "id": "StatList", "from": "@tc96/ui/patterns" },
+    { "id": "CardHeader", "from": "@tc96/ui/card" },
+    { "id": "CardTitle", "from": "@tc96/ui/card" },
+    { "id": "CardAction", "from": "@tc96/ui/card" },
+    { "id": "CardPanel", "from": "@tc96/ui/card" }
+  ],
+  "edges": [
+    {
+      "parent": "WidgetShell",
+      "child": "CardHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetShell",
+      "child": "CardPanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardHeader",
+      "child": "CardTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardHeader",
+      "child": "CardAction",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardAction",
+      "child": "WidgetPeriodToggle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardPanel",
+      "child": "Amount",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardPanel",
+      "child": "TrendIndicator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardPanel",
+      "child": "ExpandableList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardPanel",
+      "child": "StatList",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-widgets--default"
+}

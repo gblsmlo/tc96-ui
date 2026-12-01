@@ -14,27 +14,39 @@ import {
 import type { ReactElement, ReactNode } from 'react'
 
 export interface ViewSettingsOption<TValue extends string = string> {
+  /** Icon of the option. */
   icon?: ReactNode
+  /** Text of the option. */
   label: string
+  /** Value reported when the option is chosen. */
   value: TValue
 }
 
 export interface ViewSettingsSubmenuAll {
+  /** Text of the item. */
   label: string
+  /** Called when the item is chosen. */
   onSelect: () => void
 }
 
 export interface ViewSettingsSubmenuProps<TValue extends string = string> {
+  /** Extra item that means every option. */
   all?: ViewSettingsSubmenuAll
+  /** Icon of the trigger. */
   icon?: PhosphorIcon
+  /** Text of the trigger. */
   label: string
+  /** Called with the chosen option. */
   onValueChange: (value: TValue) => void
+  /** Single-choice options. */
   options: readonly ViewSettingsOption<TValue>[]
+  /** Chosen option. */
   value?: TValue
 }
 
 const allValue = 'all'
 
+/** Submenu of single-choice options for one property of the view. */
 export function ViewSettingsSubmenu<TValue extends string = string>({
   all,
   icon: Icon,

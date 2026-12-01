@@ -8,6 +8,9 @@ import type {
 } from '../../core'
 import { useSettingsSectionTitleId } from './settings-section-context'
 
+/**
+ * The header above the card: title and description on the left, an optional `actions` cell on the right.
+ */
 export function SettingsSectionHeader({
   actions,
   children,
@@ -28,6 +31,9 @@ export function SettingsSectionHeader({
   )
 }
 
+/**
+ * The `h2` that names the section; it must sit inside the `header` of a `SettingsSection`.
+ */
 export function SettingsSectionTitle({
   children,
   className,
@@ -48,6 +54,9 @@ export function SettingsSectionTitle({
   )
 }
 
+/**
+ * The muted paragraph under the section title.
+ */
 export function SettingsSectionDescription({
   children,
   className,

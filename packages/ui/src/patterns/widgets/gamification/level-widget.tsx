@@ -8,17 +8,37 @@ import { WidgetShell } from '../shared/widget-shell'
 import type { XpProgress } from './types'
 import { XpMeter } from './xp-meter'
 
+/** Props of `LevelWidget`. */
 export interface LevelWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
+  /** Intl formatting options for the XP numbers. Defaults to a whole number. */
   format?: AmountFormatOptions
+  /** Current level. */
   level: number
+  /** Text for the current level; receives the level. Defaults to `Nível N`. */
   levelLabel?: (level: number) => ReactNode
+  /**
+   * Accessible name of the XP meter; receives the next level. Defaults to
+   * `Progresso para o nível N`.
+   */
   meterLabel?: (nextLevel: number) => string
+  /**
+   * Text for the XP left; receives the formatted XP and the next level.
+   * Defaults to `Faltam N XP para o nível M.`
+   */
   remainingLabel?: (remaining: string, nextLevel: number) => ReactNode
+  /** Caption inside the ring. Defaults to `Nível`. */
   ringLabel?: ReactNode
+  /** Card heading; also names the card region. */
   title: ReactNode
+  /**
+   * Text for the total XP; receives the formatted total. Defaults to `N XP no
+   * total`.
+   */
   totalLabel?: (total: string) => ReactNode
+  /** XP of the current level and in total. */
   xp: XpProgress
 }
 
@@ -27,6 +47,10 @@ const defaultFormat: AmountFormatOptions = {
   style: 'decimal',
 }
 
+/**
+ * Card with the current level, a progress ring and the XP left for the next
+ * level.
+ */
 export function LevelWidget({
   action,
   className,

@@ -11,20 +11,31 @@ import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
 import type { WidgetPeriodOption } from '../types'
 
+/** One segment of a `ShareBar`. */
 export interface MarketShareSegment {
-  /** Variação do período, como razão (`0.0044`). */
+  /** Change in the period, as a ratio (`0.0044`). */
   change?: number
-  /** Qualquer cor CSS. Padrão: a paleta `--chart-1` a `--chart-5` do tema. */
+  /**
+   * Any CSS color. Defaults to the theme palette `--chart-1` to `--chart-5`.
+   */
   color?: string
+  /** Stable key of the segment. */
   id: string
+  /** Segment name, announced to screen readers with its share. */
   label: string
-  /** Peso do segmento; a participação é calculada sobre a soma. */
+  /** Weight of the segment; the share is computed over the sum. */
   value: number
 }
 
+/** Props of `ShareBar`. */
 export interface ShareBarProps extends Omit<ComponentProps<'ul'>, 'children'> {
+  /**
+   * Intl formatting options for the segment changes. Defaults to a percentage.
+   */
   changeFormat?: AmountFormatOptions
+  /** Locale used for the share announced to screen readers. */
   locale?: string
+  /** Segments in display order. */
   segments: readonly MarketShareSegment[]
 }
 
@@ -32,6 +43,7 @@ function segmentColor(segment: MarketShareSegment, index: number) {
   return segment.color ?? `var(--chart-${(index % 5) + 1})`
 }
 
+/** Horizontal bar split into segments sized by their share of the total. */
 export function ShareBar({
   changeFormat,
   className,
@@ -89,22 +101,36 @@ export function ShareBar({
   )
 }
 
+/** Props of `MarketShareWidget`. */
 export interface MarketShareWidgetProps<TPeriod extends string = string>
   extends Omit<ComponentProps<'div'>, 'title' | 'children'> {
-  /** Conteúdo abaixo da barra, em geral um `AssetList`. */
+  /** Content below the bar, usually an `AssetList`. */
   children?: ReactNode
+  /**
+   * Intl formatting options for the segment changes. Defaults to a percentage.
+   */
   changeFormat?: AmountFormatOptions
+  /** Caption under the end of the bar. */
   endLabel?: ReactNode
+  /** Locale used for the share announced to screen readers. */
   locale?: string
+  /** Called with the chosen period. */
   onPeriodChange?: (period: TPeriod) => void
+  /** Active period. */
   period?: TPeriod
+  /** Accessible name of the period toggle. */
   periodLabel?: string
+  /** Periods offered in the header toggle; no toggle when omitted. */
   periods?: readonly WidgetPeriodOption<TPeriod>[]
+  /** Segments in display order. */
   segments: readonly MarketShareSegment[]
+  /** Caption under the start of the bar. */
   startLabel?: ReactNode
+  /** Card heading; also names the card region. */
   title: ReactNode
 }
 
+/** Card with a share bar by segment and room for a list below it. */
 export function MarketShareWidget<TPeriod extends string = string>({
   changeFormat,
   children,

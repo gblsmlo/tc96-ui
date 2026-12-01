@@ -1,13 +1,17 @@
 import { CardAction, CardHeader, CardTitle } from '@tc96/ui/card'
 import type { ReactElement, ReactNode } from 'react'
 
+/** Title row of a widget card, with an optional action on the end. */
 export function WidgetHeader({
   action,
   title,
   titleId,
 }: Readonly<{
+  /** Control shown at the end of the header. */
   action?: ReactNode
+  /** Heading text. */
   title: ReactNode
+  /** `id` of the heading, for the card `aria-labelledby`. */
   titleId: string
 }>): ReactElement {
   return (

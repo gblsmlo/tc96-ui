@@ -37,14 +37,21 @@ function LoadingOptionRows({
 }
 
 export interface FilterRadioSubmenuProps {
+  /** Label of the item that clears the filter. Defaults to `Todos`. */
   clearLabel?: string
+  /** Icon of the submenu trigger. */
   icon: PhosphorIcon
+  /** Label of the submenu trigger. */
   label: string
+  /** Replaces the options with skeleton rows while they load. */
   loading?: boolean
+  /** Number of skeleton rows while loading. */
   loadingOptionCount?: number
   /** Recebe `''` quando a opção "todos" é escolhida. */
   onValueChange: (value: string) => void
+  /** Choices as `[value, label]` pairs. */
   options: readonly (readonly [string, string])[]
+  /** Chosen value. Empty or missing marks the clear item. */
   value?: string
 }
 
@@ -98,22 +105,31 @@ export type FilterCheckboxOption<TValue extends string = string> = readonly [
 ]
 
 export interface FilterCheckboxGroup<TValue extends string = string> {
+  /** Label of the group. */
   label: string
+  /** Choices of the group. */
   options: readonly FilterCheckboxOption<TValue>[]
 }
 
 export interface FilterCheckboxSubmenuProps<TValue extends string = string> {
   /** Sem ele, o submenu não tem item que limpa a escolha. */
   clearLabel?: string
+  /** Icon of the submenu trigger. */
   icon: PhosphorIcon
+  /** Label of the submenu trigger. */
   label: string
+  /** Replaces the options with skeleton rows while they load. */
   loading?: boolean
+  /** Number of skeleton rows while loading. */
   loadingOptionCount?: number
+  /** Receives the full list of checked values after each toggle. */
   onValueChange: (value: TValue[]) => void
+  /** Choices as `[value, label]` pairs, or labeled groups of them. */
   options: readonly (
     | FilterCheckboxOption<TValue>
     | FilterCheckboxGroup<TValue>
   )[]
+  /** Checked values. */
   value?: readonly TValue[]
 }
 

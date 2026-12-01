@@ -9,19 +9,23 @@ import type {
   FlowStepType,
 } from '../core'
 
+/** Cursor mode: `select` drags nodes, `pan` moves the view. */
 export type FlowCanvasMode = 'select' | 'pan'
 
+/** A position in flow coordinates. */
 export interface FlowPosition {
   x: number
   y: number
 }
 
+/** Endpoints of a connection the user drew. */
 export interface FlowConnectInput {
   source: string
   target: string
   sourceHandle?: string
 }
 
+/** Texts of `FlowCanvas`, in pt-BR by default. */
 export interface FlowCanvasLabels {
   canvas: string
   stepRoleDescription: string
@@ -48,27 +52,49 @@ export interface FlowCanvasLabels {
   emptyDescription: string
 }
 
+/** Props of `FlowCanvas`. */
 export interface FlowCanvasProps {
+  /** Steps to draw, each with its position. */
   steps: readonly FlowStep[]
+  /** Connections between steps. */
   connections: readonly FlowConnection[]
+  /** Step types, used to name steps and to resolve dropped ones. */
   stepTypes?: readonly FlowStepType[]
+  /** Flow direction; `vertical` also turns on `edgeControls` and `stepMenu` by default. */
   direction?: FlowDirection
+  /** Id of the selected step, or `null` for none. */
   selectedStepId?: string | null
+  /** Blocks dragging, connecting, dropping and every mutating control. */
   locked?: boolean
+  /** Snaps dragged and dropped positions to the grid. */
   snapToGrid?: boolean
+  /** Renders no step and marks the canvas as busy. */
   loading?: boolean
+  /** Shows the add and remove buttons on each connection. */
   edgeControls?: boolean
+  /** Shows the actions menu button on each step. */
   stepMenu?: boolean
+  /** Icons by step type id. */
   icons?: Record<string, ReactNode>
+  /** Overrides of the default texts. */
   labels?: Partial<FlowCanvasLabels>
+  /** Class names for the canvas wrapper. */
   className?: string
+  /** `FlowCanvasControls` and `FlowCanvasMinimap`, rendered inside the canvas. */
   children?: ReactNode
+  /** Called with the whole list on every drag tick. */
   onStepsChange?: (steps: FlowStep[]) => void
+  /** Called with the whole list once, at the end of a drag. */
   onStepsChangeEnd?: (steps: FlowStep[]) => void
+  /** Called with the connection list after a connection is removed. */
   onConnectionsChange?: (connections: FlowConnection[]) => void
+  /** Called when the user draws a connection; the consumer creates it. */
   onConnect?: (connection: FlowConnectInput) => void
+  /** Called once per selection change with the step id, or `null`. */
   onSelect?: (stepId: string | null) => void
+  /** Called when a step type is dropped on the pane, with the flow position. */
   onStepDrop?: (type: FlowStepType, position: FlowPosition) => void
+  /** Called for toolbar, menu, edge and keyboard actions. */
   onStepAction?: (
     action: FlowStepAction,
     stepId: string,
@@ -88,6 +114,7 @@ export interface FlowEdgeData extends Record<string, unknown> {
 export type FlowNodeType = Node<FlowNodeData, 'step'>
 export type FlowEdgeType = Edge<FlowEdgeData, 'step'>
 
+/** Texts of `FlowShortcutsPopover`, in pt-BR by default. */
 export interface FlowShortcutsLabels {
   trigger: string
   title: string

@@ -1,0 +1,183 @@
+{
+  "pattern": "collection",
+  "nodes": [
+    {
+      "id": "CollectionProvider",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionFrame",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionFrameHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionFrameBody",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionFrameFooter",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionFrameOverlay",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionSearchField",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettings",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FilterRadioSubmenu",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Action",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionLayoutOutlet",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionPagination",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridPagination",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ActionBar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "KanbanView",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CalendarView",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "CollectionProvider",
+      "child": "CollectionFrame",
+      "slot": "children",
+      "cardinality": "one",
+      "provider": true
+    },
+    {
+      "parent": "CollectionFrame",
+      "child": "CollectionFrameHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionFrame",
+      "child": "CollectionFrameBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionFrame",
+      "child": "CollectionFrameFooter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionFrameHeader",
+      "child": "CollectionToolbar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbar",
+      "child": "CollectionSearchField",
+      "slot": "left",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbar",
+      "child": "ViewSettings",
+      "slot": "right",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbar",
+      "child": "Action",
+      "slot": "right",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ViewSettings",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ViewSettingsSection",
+      "child": "FilterRadioSubmenu",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CollectionFrameBody",
+      "child": "CollectionLayoutOutlet",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionFrameBody",
+      "child": "KanbanView",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionFrameBody",
+      "child": "CalendarView",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionFrameFooter",
+      "child": "CollectionPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionFrameFooter",
+      "child": "DataGridPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionFrameFooter",
+      "child": "CollectionFrameOverlay",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionFrameOverlay",
+      "child": "ActionBar",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-collection--default"
+}

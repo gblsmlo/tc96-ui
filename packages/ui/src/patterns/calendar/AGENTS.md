@@ -60,7 +60,7 @@ bun scripts/bench/calendar.bench.ts --compare scripts/bench/results/calendar.bas
 
 Run the bench when rendering changed: `--gate` exits 1 when a render counter rose or a scenario disappeared; timing only warns. Regenerate the baseline with `--json` on an idle machine and update `README.md` in the same change.
 
-`Patterns/Calendar` (`apps/storybook/src/patterns/calendar/`) is documented in the six component pages; its `Usages` and `Behavior` read `events.ts` through `collection/fixtures/calendar-workspace.tsx` and `collection/fixtures/calendar-view-harness.tsx`, with the toolbar of `collection/fixtures/calendar-toolbar.tsx`.
+`Patterns/Calendar` (`apps/storybook/src/patterns/calendar/calendar.stories.tsx`) is documented in one stories file; its test-only stories read `events.ts` through `collection/fixtures/calendar-workspace.tsx` and `collection/fixtures/calendar-view-harness.tsx`, with the toolbar of `collection/fixtures/calendar-toolbar.tsx`.
 
 ## Pointers
 

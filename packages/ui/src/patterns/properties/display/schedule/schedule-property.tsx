@@ -33,26 +33,47 @@ import {
   startOfLocalDay,
 } from './schedule-value'
 
+/** Props of `ScheduleProperty`. */
 export interface SchedulePropertyProps {
+  /** Accessible name; the trigger reads `<ariaLabel>: <summary>`. */
   ariaLabel: string
+  /** The schedule: a local day, `HH:mm` times, a recurrence and reminders. */
   value: ScheduleValue
+  /** DayPicker locale object for the calendar grid, which does not accept a tag. */
   calendarLocale?: DayPickerLocale
+  /** Props passed to the calendar, spread after the display's own; use `calendarProps.disabled` to block days. */
   calendarProps?: PropertyCalendarProps
+  /** Classes added to the trigger. */
   className?: string
+  /** Hides the time section so only a day can be picked. */
   dateOnly?: boolean
+  /** Moves the popup against its trigger; `{ side: 'none' }` keeps it below the trigger instead of flipping to the side. */
   dropdownPlacement?: SchedulePropertyDropdownPlacement
+  /** `rows` lists the sections under the calendar and opens one at a time; `drill-in` replaces the popup with the section editor and a back button. */
   footerLayout?: ScheduleFooterLayout
+  /** Overrides the texts, merged over `defaultPropertyLabels.schedule`; the default recurrence and reminder options are built from them. */
   labels?: Partial<SchedulePropertyLabels>
+  /** BCP 47 tag used to format text; defaults to `en-US`. */
   locale?: string
+  /** Shows the summary without opening the popup. */
   readOnly?: boolean
+  /** Enables the repeat section without a day, for an anchor the pattern does not see. */
   recurrenceEnabled?: boolean
+  /** Frequencies the user can repeat on; defaults to the built-in options. */
   recurrenceOptions?: readonly PropertyOption[]
+  /** Reminders the user can add, ordered from the closest to the farthest; defaults to the built-in options. */
   reminderOptions?: readonly PropertyOption[]
+  /** Enables the reminders section without a day, for an anchor the pattern does not see. */
   remindersEnabled?: boolean
+  /** `select` picks times from a list of quarter hours; `input` uses a time field. */
   timeControl?: ScheduleTimeControl
+  /** The current day, which feeds the presets, the initial month and the today marker. */
   today?: Date
+  /** `badge` fills the surface; `plain` draws inline text with no fill. */
   variant?: PropertyVariant
+  /** Called when the popup opens or closes. */
   onOpenChange?: (open: boolean) => void
+  /** Called with the next schedule. */
   onValueChange?: (value: ScheduleValue) => void
 }
 
@@ -71,6 +92,7 @@ function ScheduleSurfaceContent({
   )
 }
 
+/** A day with optional times, a recurrence and reminders, edited in one popup that opens a section at a time. Presets and calendar days close the popup unless a section is open. */
 export function ScheduleProperty({
   ariaLabel,
   calendarLocale,

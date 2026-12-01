@@ -29,6 +29,7 @@ import {
 } from '@phosphor-icons/react'
 import type { DataGridColumnType } from '../types'
 
+/** Icon of each `DataGridColumnType`, shown in the column header. */
 export const DATA_GRID_COLUMN_TYPE_ICONS = {
   title: TextHOneIcon,
   text: TextTIcon,
@@ -55,6 +56,7 @@ export const DATA_GRID_COLUMN_TYPE_ICONS = {
   place: MapPinIcon,
 } satisfies Record<DataGridColumnType, PhosphorIcon>
 
+/** Decorative icon for a column type, hidden from assistive technology. */
 export function DataGridColumnTypeIcon({ type }: { type: DataGridColumnType }) {
   const Icon = DATA_GRID_COLUMN_TYPE_ICONS[type]
 

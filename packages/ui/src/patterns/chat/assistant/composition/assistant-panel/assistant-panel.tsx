@@ -33,6 +33,7 @@ import { AssistantLabelsContext } from '../../store/assistant-context'
 import type { AssistantPanelProps } from '../../types'
 import { AssistantComposer } from '../assistant-composer/assistant-composer'
 
+/** An AI assistant card with a header, an empty state or the conversation, a composer and a disclaimer. */
 export function AssistantPanel({
   badge = true,
   className,

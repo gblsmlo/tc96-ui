@@ -14,22 +14,35 @@ import { slotFromOffset } from '../lib/slot'
 import type { CalendarDate, CalendarSlot } from '../types'
 import { CalendarItemSkeleton } from './calendar-item-skeleton'
 
+/** Props of `CalendarDayColumn`. */
 export interface CalendarDayColumnProps<TRecord> {
+  /** Day the column stands for. */
   date: CalendarDate
+  /** Whether timed items can be dropped on the column. */
   dropEnabled: boolean
+  /** Screen-reader heading of the column. */
   headingLabel: string
+  /** Marks the column as today and shows the "now" line in it. */
   isToday: boolean
+  /** Lane of each overlapping segment by record key, to split the column width. */
   lanes: ReadonlyMap<string, TimeGridLane>
+  /** Shows one skeleton instead of the segments. */
   loading: boolean
+  /** Accessible name of the skeleton. */
   loadingLabel?: string
   /** Minutos do instante corrente no fuso — posiciona a linha "agora". */
   nowMinutes: number | null
+  /** Called when the bare column is clicked; without it the column has no click handler. */
   onSlotSelect?: (slot: CalendarSlot) => void
+  /** Renders one segment, usually a `CalendarEventChip` with `display="block"`. */
   renderSegment: (segment: CalendarItemSegment<TRecord>) => ReactNode
+  /** Timed segments of the day. */
   segments: readonly CalendarItemSegment<TRecord>[]
+  /** Minutes the selected slot snaps to. Defaults to 15. */
   snapMinutes?: number
 }
 
+/** One day column of the time grid: hour lines, positioned segments, the "now" line and slot selection. */
 export function CalendarDayColumn<TRecord>({
   date,
   dropEnabled,

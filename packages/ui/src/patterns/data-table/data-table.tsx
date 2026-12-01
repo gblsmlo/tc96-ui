@@ -60,39 +60,68 @@ import { useHorizontalOverflow } from './use-horizontal-overflow'
 
 export type { DataTableRowSkeletonAnatomy } from './data-table-skeleton-rows'
 
+/** Action bar shown while rows are selected: a node, or a function of the selection (`selectedRows`, `selectedCount`, `clearSelection`). */
 export type DataTableSelectionActionsProp<TData extends RowData> =
   SelectionActionsProp<TData>
 
+/** Props of `DataTable`. Also accepts the props of the root `table` element, except `children`. */
 export interface DataTableProps<TData extends RowData>
   extends Omit<ComponentProps<'table'>, 'children'> {
+  /** Table instance returned by `useDataTable`. */
   table: DataTableTable<TData>
+  /** Renders skeleton rows instead of the data and sets `aria-busy`. Disables row reorder and aggregations. */
   loading?: boolean
+  /** Shape of each skeleton row: `lines` in the first accessor column and `cell` kind in the others. */
   loadingAnatomy?: DataTableRowSkeletonAnatomy
+  /** Number of skeleton rows while `loading`. Defaults to 5; pass the page size when the table paginates. */
   loadingCount?: number
+  /** Accessible name of each skeleton row. Defaults to `Carregando linha`. */
   loadingLabel?: string
+  /** Text shown when there are no rows. Defaults to `Nenhum registro para exibir.` */
   emptyMessage?: string
   /** Moldura do DataGrid, para as duas views lerem como a mesma superfície. */
   bordered?: boolean
+  /** Controlled footer aggregation per column id. Columns declare their options in `meta.aggregations`. */
   aggregations?: DataTableAggregations
+  /** Initial aggregation per column id when `aggregations` is not controlled. */
   defaultAggregations?: DataTableAggregations
+  /** Called with the full aggregation map when a footer menu choice changes. */
   onAggregationsChange?: (aggregations: DataTableAggregations) => void
+  /** Overrides the footer menu texts (`count`, `none`, `sum`, `trigger`). */
   aggregationLabels?: Partial<DataTableAggregationLabels>
+  /** Makes each row open: adds a button in the first cell that covers the row and calls this with the row. */
   onRowOpen?: (row: Row<DataTableFeatures, TData>) => void
+  /** Accessible name of a row's open button. */
   getRowOpenLabel?: (row: Row<DataTableFeatures, TData>) => string
+  /** Returns `false` for rows that lead nowhere; they render without the open button. */
   getRowCanOpen?: (row: Row<DataTableFeatures, TData>) => boolean
+  /** Row padding step. Falls back to the density kept in the table meta by `useDataTable`; without either, rows keep the COSS padding. */
   density?: CollectionDensity
+  /** Action bar floating at the bottom while rows are selected. */
   selectionActions?: DataTableSelectionActionsProp<TData>
+  /** Group key of a row. Consecutive rows with the same key render under one group row; `null` joins the open group. */
   getRowGroup?: (row: TData) => string | null
+  /** Controlled ids of the collapsed groups. */
   collapsedGroupIds?: readonly string[]
+  /** Initially collapsed group ids when `collapsedGroupIds` is not controlled. */
   defaultCollapsedGroupIds?: readonly string[]
+  /** Called with the collapsed group ids after a group toggles or collapse all runs. */
   onCollapsedGroupIdsChange?: (groupIds: readonly string[]) => void
+  /** Renders the content of a group row's cell per visible column; without it the label spans every column. */
   renderGroupCell?: (context: DataTableGroupCellContext<TData>) => ReactNode
+  /** Accessible name of a group's toggle button. Defaults to `Expandir`/`Recolher` plus the group. */
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
+  /** Enables row reorder and reports each move. Handles render disabled while grouped, sorted or `loading`. */
   onRowMove?: (move: DataTableRowMove) => void
+  /** Spoken texts of the row drag. */
   rowDragAnnouncements?: DataTableRowDragAnnouncements
+  /** Called once per data length when the scroll nears the end, or when the rows do not fill the viewport. Not called while `loading` or `loadingMore`. */
   onEndReached?: () => void
+  /** How many rows from the end `onEndReached` fires. Defaults to 5. */
   endReachedThreshold?: number
+  /** Appends skeleton rows to the last group and sets `aria-busy`. Needs rows and not `loading`. */
   loadingMore?: boolean
+  /** Number of skeleton rows `loadingMore` appends. Defaults to 3. */
   loadingMoreRowCount?: number
 }
 
@@ -112,6 +141,7 @@ const columnMetaOf = <TData,>(column: {
 }): DataTableColumnMeta<TData> =>
   (column.columnDef.meta ?? {}) as DataTableColumnMeta<TData>
 
+/** Read-mostly table over a `useDataTable` instance, with sticky header and footer, loading and empty states, aggregations, groups, row open and reorder. Scrolls itself inside a bounded flex column. */
 export function DataTable<TData extends RowData>({
   table,
   loading = false,

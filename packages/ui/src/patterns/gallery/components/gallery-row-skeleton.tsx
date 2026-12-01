@@ -9,22 +9,32 @@ import type { CollectionDensity } from '../../collection/types/collection'
 
 export type { CollectionDensity }
 
+/** Shape of a skeleton card, so it keeps the height of a loaded card. */
 export interface GalleryRowSkeletonAnatomy {
+  /** Shows an action button placeholder in the header. Defaults to false. */
   action?: boolean
+  /** Card padding step; `compact` uses tighter padding. Defaults to `compact`. */
   density?: CollectionDensity
+  /** Placeholder lines of the description; 0 omits it. Defaults to 1. */
   descriptionLines?: number
+  /** Shows the eyebrow placeholder above the title. Defaults to true. */
   eyebrow?: boolean
+  /** Shows the footer placeholder. Defaults to true. */
   footer?: boolean
+  /** Placeholder lines of the title. Defaults to 1. */
   titleLines?: 1 | 2
 }
 
+/** Props of `GalleryRowSkeleton`: the anatomy plus its accessible name. */
 export interface GalleryRowSkeletonProps extends GalleryRowSkeletonAnatomy {
+  /** Accessible name of the skeleton. Defaults to `Loading item`. */
   label?: string
 }
 
 const titleWidths = ['w-1/2', 'w-1/3'] as const
 const descriptionWidths = ['w-full', 'w-11/12', 'w-4/5', 'w-2/3'] as const
 
+/** Card-shaped placeholder for a gallery item while data loads, announced as busy. */
 export function GalleryRowSkeleton({
   action = false,
   density = 'compact',

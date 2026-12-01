@@ -8,12 +8,14 @@ import {
   useContext,
 } from 'react'
 
+/** How the frame takes height: `fill` uses the free height of the parent and scrolls the body, `content` grows with the records. */
 export type CollectionFrameHeight = 'fill' | 'content'
 
 const CollectionFrameHeightContext =
   createContext<CollectionFrameHeight>('fill')
 
 export interface CollectionFrameProps extends ComponentProps<'div'> {
+  /** Height mode of the frame. Defaults to `content`. */
   height?: CollectionFrameHeight
 }
 
@@ -25,6 +27,7 @@ export type CollectionFrameFooterProps = ComponentProps<'div'>
 
 export type CollectionFrameOverlayProps = ComponentProps<'div'>
 
+/** Stacks the header, the body and the footer of one collection screen and tells them how to take height. */
 export function CollectionFrame({
   className,
   height = 'content',
@@ -42,6 +45,7 @@ export function CollectionFrame({
   )
 }
 
+/** Top area of the frame, usually the toolbar. */
 export function CollectionFrameHeader({
   className,
   ...props
@@ -55,6 +59,7 @@ export function CollectionFrameHeader({
   )
 }
 
+/** Area that holds the active layout. Name it with `aria-label`. */
 export function CollectionFrameBody({
   className,
   ...props
@@ -74,6 +79,7 @@ export function CollectionFrameBody({
   )
 }
 
+/** Bottom area of the frame, usually the pagination. */
 export function CollectionFrameFooter({
   className,
   ...props
@@ -93,6 +99,7 @@ export function CollectionFrameFooter({
   )
 }
 
+/** Floats above the footer without taking space, for the selection action bar. */
 export function CollectionFrameOverlay({
   children,
   className,

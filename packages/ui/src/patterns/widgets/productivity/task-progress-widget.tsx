@@ -12,27 +12,55 @@ import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
 import type { WidgetPeriodOption } from '../types'
 
+/** One bar of the task progress chart. */
 export interface TaskProgressPoint {
+  /** Axis and tooltip label of the bar. */
   label: string
+  /** Value of the bar. */
   value: number
 }
 
+/** Props of `TaskProgressWidget`. */
 export interface TaskProgressWidgetProps<TPeriod extends string = string>
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /**
+   * Change as a ratio (`0.0044`); the trend badge is hidden when omitted.
+   * Shown in the header, or in the card body when `periods` has items.
+   */
   change?: number
+  /** Intl formatting options for the change. Defaults to a percentage. */
   changeFormat?: AmountFormatOptions
+  /** Caption next to the trend badge. */
   changeLabel?: ReactNode
+  /**
+   * Accessible name of the chart. Defaults to the title when it is a string,
+   * else `Gráfico`.
+   */
   chartLabel?: string
+  /** Bar color. Defaults to `var(--chart-1)`. */
   color?: string
+  /** Bars in chart order. */
   data: readonly TaskProgressPoint[]
+  /** Intl formatting options for the tooltip values. */
   format?: AmountFormatOptions
+  /** Chart height in pixels. Defaults to 140. */
   height?: number
+  /** Called with the chosen period. */
   onPeriodChange?: (period: TPeriod) => void
+  /** Active period. */
   period?: TPeriod
+  /** Accessible name of the period toggle. */
   periodLabel?: string
+  /** Periods offered in the header toggle; no toggle when omitted. */
   periods?: readonly WidgetPeriodOption<TPeriod>[]
+  /** Figures shown under the chart. */
   stats?: readonly WidgetStat[]
+  /** Card heading; also names the card region. */
   title: ReactNode
+  /**
+   * `inverted` renders the card with the dark palette of the theme. Defaults
+   * to `default`.
+   */
   tone?: 'default' | 'inverted'
 }
 
@@ -58,6 +86,7 @@ function TaskProgressTooltip({
   )
 }
 
+/** Card with a bar chart of task progress and an optional change badge. */
 export function TaskProgressWidget<TPeriod extends string = string>({
   change,
   changeFormat,

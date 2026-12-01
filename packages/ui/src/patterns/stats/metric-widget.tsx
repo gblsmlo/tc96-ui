@@ -16,18 +16,31 @@ const valueSizeClassName = {
 
 export interface MetricWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** The trend as a ratio (`0.201` reads 20.10%); adds a `TrendIndicator`. */
   change?: number
+  /** How the trend reads. Defaults to a percent. */
   changeFormat?: AmountFormatOptions
+  /** Rendered after the trend on the same row, such as a period or a status `Badge`. */
   changeLabel?: ReactNode
+  /** Content below the value, such as a sparkline, a meter or a breakdown. */
   children?: ReactNode
+  /** How a numeric `value` reads. Defaults to US dollars; ignored when `value` is a node. */
   format?: AmountFormatOptions
+  /** Rendered at the end of the header, such as an `IconFrame` or a period toggle. */
   icon?: ReactNode
+  /** Title of the card; it names the region. */
   label: ReactNode
+  /** Size of the value: `sm` reads it at `text-2xl` instead of `text-4xl`. */
   size?: 'default' | 'sm'
+  /** `inverted` renders the card in the dark palette of the theme. */
   tone?: 'default' | 'inverted'
+  /** The main value. A number is formatted with `format`; any other node renders as it is. */
   value: number | ReactNode
 }
 
+/**
+ * A stat card: a label, a value, an optional trend and room below for whatever sharpens the number. It is a `region` named by its label. The consumer passes the value already aggregated; the card never fetches or stores anything.
+ */
 export function MetricWidget({
   change,
   changeFormat,

@@ -43,6 +43,7 @@ export const dataTableFeatures = tableFeatures({
   sortFns,
 })
 
+/** Feature set type of the table instance. */
 export type DataTableFeatures = typeof dataTableFeatures
 
 /** Table instance consumed by `<DataTable />`. */
@@ -51,6 +52,7 @@ export type DataTableTable<TData extends RowData> = Table<
   TData
 >
 
+/** Column definition accepted by `useDataTable`. */
 export type DataTableColumnDef<TData extends RowData> = ColumnDef<
   DataTableFeatures,
   TData,

@@ -6,6 +6,7 @@ import type { RecordPreviewFrameProps } from '../../core'
 import { RecordPreview } from '../record-preview/record-preview'
 import { RecordPreviewBody } from '../record-preview-body/record-preview-body'
 
+/** A `RecordPreview` that owns the lookup rules: the title falls back to `fallbackTitle`, a missing record shows as not found, and `status="loading"` renders a loading `RecordGroup` in place of `children`. Without `statusLabels` it is a `RecordPreview` that is always ready. */
 export function RecordPreviewFrame({
   children,
   className,

@@ -18,23 +18,37 @@ export const ListRowHeadingLevelContext = createContext<2 | 3>(3)
 
 export type { CollectionDensity }
 
+/** Props of `ListRow`. */
 export interface ListRowProps extends ComponentPropsWithoutRef<'article'> {
+  /** Row height, shared with the tables. */
   density?: CollectionDensity
+  /** Adds the hover fill; set it when the row holds a `ListRowOpenTrigger`. */
   interactive?: boolean
+  /**
+   * Paints the row as selected and sets `data-state="selected"`; the
+   * selection state is the consumer's.
+   */
   selected?: boolean
 }
 export type ListRowActionProps = ComponentPropsWithoutRef<'div'>
 export type ListRowBodyProps = ComponentPropsWithoutRef<'div'>
 export type ListRowContentProps = ComponentPropsWithoutRef<'div'>
 export type ListRowDescriptionProps = ComponentPropsWithoutRef<'span'>
+/** Props of `ListRowField`. */
 export interface ListRowFieldProps extends ComponentPropsWithoutRef<'div'> {
+  /** Shows the field below `lg`. */
   always?: boolean
 }
 export type ListRowFooterProps = ComponentPropsWithoutRef<'footer'>
 export type ListRowHeaderProps = ComponentPropsWithoutRef<'header'>
 export type ListRowLeadingProps = ComponentPropsWithoutRef<'div'>
+/** Props of `ListRowSelect`. */
 export interface ListRowSelectProps
   extends Omit<ComponentPropsWithoutRef<typeof Checkbox>, 'children'> {
+  /**
+   * Media that the checkbox replaces on hover, focus, checked and touch;
+   * without it the checkbox is plain.
+   */
   children?: ReactNode
 }
 export type ListRowTitleProps = ComponentPropsWithoutRef<'h3'>
@@ -90,6 +104,10 @@ const listRowDensity: Record<CollectionDensity, string> = {
   tall: 'min-h-14 py-3',
 }
 
+/**
+ * The structural row of the list: an `article` with slots and no content
+ * props. The consumer fills the slots.
+ */
 export function ListRow({
   className,
   density = 'short',
@@ -115,6 +133,9 @@ export function ListRow({
   )
 }
 
+/**
+ * Selection checkbox of the row, optionally swapped with its leading media.
+ */
 export function ListRowSelect({
   children,
   className,
@@ -152,6 +173,7 @@ export function ListRowSelect({
   )
 }
 
+/** Header of a single-line row: title and content side by side. */
 export function ListRowHeader({
   className,
   ...props
@@ -165,6 +187,7 @@ export function ListRowHeader({
   )
 }
 
+/** Leading area for an icon or avatar. */
 export function ListRowLeading({
   className,
   ...props
@@ -178,6 +201,7 @@ export function ListRowLeading({
   )
 }
 
+/** Main column holding the title and description. */
 export function ListRowBody({
   className,
   ...props
@@ -191,6 +215,7 @@ export function ListRowBody({
   )
 }
 
+/** Title of the row, a heading. */
 export function ListRowTitle({
   className,
   ...props
@@ -206,6 +231,7 @@ export function ListRowTitle({
   )
 }
 
+/** Button stretched over the row that opens it. */
 export function ListRowOpenTrigger({
   className,
   ...props
@@ -223,6 +249,7 @@ export function ListRowOpenTrigger({
   )
 }
 
+/** Secondary text under the title. */
 export function ListRowDescription({
   className,
   ...props
@@ -239,6 +266,7 @@ export function ListRowDescription({
   )
 }
 
+/** Inline content of a single-line row. */
 export function ListRowContent({
   className,
   ...props
@@ -255,6 +283,7 @@ export function ListRowContent({
   )
 }
 
+/** Footer of a single-line row. */
 export function ListRowFooter({
   className,
   ...props
@@ -271,6 +300,7 @@ export function ListRowFooter({
   )
 }
 
+/** Trailing area holding fields and the action. */
 export function ListRowTrailing({
   className,
   ...props
@@ -284,6 +314,7 @@ export function ListRowTrailing({
   )
 }
 
+/** A property area of the row; hidden below `lg` unless `always`. */
 export function ListRowField({
   always = false,
   className,
@@ -302,6 +333,7 @@ export function ListRowField({
   )
 }
 
+/** Action slot above the open trigger. */
 export function ListRowAction({
   className,
   ...props

@@ -102,26 +102,39 @@ export type CollectionListViewProps<TRecord> = Omit<
 >
 
 export interface CollectionLayoutOutletProps<TRecord extends RowData> {
+  /** The prepared records and groupings the active layout renders. */
   collection: CollectionDefinition<TRecord>
+  /** Groups already projected by the consumer; when omitted they come from the active grouping. */
   groups?: readonly CollectionGroup<TRecord>[]
   /** Obrigatória quando o layout é `calendar`: agenda, modo e fuso são do consumer. */
   calendar?: CollectionCalendarViewProps<TRecord>
+  /** Props of the data grid layout, including its table instance. */
   datagrid?: CollectionDataGridViewProps<TRecord>
+  /** Props of the data table layout, including its table instance. */
   datatable?: CollectionDataTableViewProps<TRecord>
   /** Shown while the code of the active layout loads. */
   fallback?: ReactNode
+  /** Props of the gallery layout. */
   gallery?: CollectionGalleryViewProps<TRecord>
+  /** Props of the kanban layout, such as column state and the card move handler. */
   kanban?: CollectionKanbanViewProps<TRecord>
+  /** Props of the list layout. */
   list?: CollectionListViewProps<TRecord>
+  /** Shows the loading state in whichever layout is active. */
   loading?: boolean
+  /** Called when a layout edits or moves a record. Return `false` to refuse the change. */
   onRecordChange?: (
     change: CollectionRecordChange<TRecord>,
   ) => boolean | Promise<boolean>
+  /** Renders one record in the gallery layout. */
   renderGalleryRecord?: (record: TRecord) => ReactNode
+  /** Renders one card in the kanban layout. */
   renderKanbanRecord?: (record: TRecord) => ReactNode
+  /** Renders one row in the list layout. */
   renderListRecord?: (record: TRecord) => ReactNode
 }
 
+/** Mounts the layout the user picked in the collection preferences. Each layout loads on demand and receives only its own props. */
 export function CollectionLayoutOutlet<TRecord extends RowData>({
   fallback = null,
   ...props

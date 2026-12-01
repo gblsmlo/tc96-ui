@@ -10,6 +10,7 @@ import {
   recordGroupRowHeightClassName,
 } from '../../lib/variants'
 
+/** A row that is a link to another record or a document. It renders an `a`, or the element passed in `render`, so the pattern never knows the router. */
 export function RecordGroupLink({
   children,
   className,

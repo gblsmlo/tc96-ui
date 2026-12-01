@@ -12,22 +12,37 @@ import { WidgetShell } from '../shared/widget-shell'
 
 const halfHourMs = 30 * 60 * 1000
 
+/** Props of `UpcomingEventWidget`. */
 export interface UpcomingEventWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'onCopy' | 'title'>,
     DateFormatOptions {
+  /** Accessible name of the copy button. Defaults to `Copiar link`. */
   copyLabel?: string
+  /** End of the event. */
   end: Date
+  /** Short text above the title, such as a countdown. */
   eyebrow?: ReactNode
+  /** Meeting link; the join row is hidden when omitted. */
   joinHref?: string
+  /** Text of the join button. Defaults to `Entrar na reunião`. */
   joinLabel?: ReactNode
+  /** Meeting link as shown to the reader, next to the copy button. */
   joinText?: ReactNode
+  /** Shows a live indicator before the eyebrow. Defaults to `false`. */
   live?: boolean
+  /** Called with the meeting link after it is copied to the clipboard. */
   onCopy?: (href: string) => void
+  /** Name or logo of the meeting provider. */
   provider?: ReactNode
+  /** Start of the event. */
   start: Date
+  /** Accessible name of the timeline. Defaults to the start and end times. */
   timelineLabel?: string
+  /** Event name. */
   title: ReactNode
+  /** End of the timeline. Defaults to 30 minutes after `end`. */
   windowEnd?: Date
+  /** Start of the timeline. Defaults to 30 minutes before `start`. */
   windowStart?: Date
 }
 
@@ -41,6 +56,7 @@ function percent(value: number): string {
   return `${(value * 100).toFixed(3)}%`
 }
 
+/** Card with an event timeline and a button to join its meeting. */
 export function UpcomingEventWidget({
   className,
   copyLabel = 'Copiar link',

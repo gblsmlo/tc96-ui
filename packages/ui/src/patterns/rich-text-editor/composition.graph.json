@@ -1,0 +1,87 @@
+{
+  "pattern": "rich-text-editor",
+  "nodes": [
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "EditorTitle",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RichTextToolbar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RichTextHistoryButton",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RichTextBlockButton",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RichTextMarkButton",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RichTextAlignButton",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ToolbarGroup",
+      "from": "@tc96/ui/toolbar"
+    },
+    {
+      "id": "ToolbarSeparator",
+      "from": "@tc96/ui/toolbar"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RichTextEditor",
+      "child": "RichTextToolbar",
+      "slot": "toolbar",
+      "cardinality": "one",
+      "provider": true
+    },
+    {
+      "parent": "RichTextToolbar",
+      "child": "ToolbarGroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RichTextToolbar",
+      "child": "ToolbarSeparator",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ToolbarGroup",
+      "child": "RichTextHistoryButton",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ToolbarGroup",
+      "child": "RichTextBlockButton",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ToolbarGroup",
+      "child": "RichTextMarkButton",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ToolbarGroup",
+      "child": "RichTextAlignButton",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "patterns-rich-text-editor--default"
+}
