@@ -1,6 +1,16 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import ts from 'typescript'
+import {
+  accountTypeIcons,
+  directionAppearance,
+  domainStates,
+  enVocabularyLabels,
+  type PropertyLabelKey,
+  paymentMethodIcons,
+  propertyIcons,
+  ptBRVocabularyLabels,
+} from '../packages/ui/src/lib/vocabulary'
 import { files } from './files'
 
 export interface VocabularyViolation {
@@ -26,6 +36,7 @@ export const reservedIcons = [
   'ChartPieSliceIcon',
   'CircleDashedIcon',
   'CircleHalfIcon',
+  'CircleHalfTiltIcon',
 ]
 
 export const removedNames = [
@@ -35,7 +46,73 @@ export const removedNames = [
   'workflowStatusMeta',
 ]
 
-const statusKeys = new Set([
+const iconNameOf = (icon: unknown) =>
+  (icon as { displayName?: string }).displayName
+
+export const vocabularyIconConcepts = new Map<string, string>(
+  [
+    ...Object.entries(propertyIcons).map(
+      ([key, icon]) => [`propertyIcons.${key}`, icon] as const,
+    ),
+    ...Object.entries(accountTypeIcons).map(
+      ([key, icon]) => [`accountTypeIcons.${key}`, icon] as const,
+    ),
+    ...Object.entries(paymentMethodIcons).map(
+      ([key, icon]) => [`paymentMethodIcons.${key}`, icon] as const,
+    ),
+    ...Object.entries(directionAppearance).map(
+      ([key, { icon }]) => [`directionAppearance.${key}`, icon] as const,
+    ),
+  ].flatMap(([concept, icon]) => {
+    const name = iconNameOf(icon)
+    return name ? [[name, concept] as const] : []
+  }),
+)
+
+const vocabularyIconRoots = [
+  'packages/ui/src/blocks/application/record-group/',
+  'packages/ui/src/blocks/application/stats/finance/',
+  'packages/ui/src/blocks/data/finance/',
+  'packages/ui/src/blocks/data/legal/',
+  'packages/ui/src/blocks/data/shared/',
+]
+
+const stateAliases = ['no_action', 'settled', 'paid_after_cancel']
+
+const stateKeys: readonly string[] = [...domainStates, ...stateAliases]
+
+const stateTexts = [
+  ...Object.values(ptBRVocabularyLabels.state),
+  ...Object.values(enVocabularyLabels.state),
+]
+
+const propertyTextsByKey = new Map<string, Set<string>>(
+  (Object.keys(ptBRVocabularyLabels.property) as PropertyLabelKey[]).map(
+    (key) => [
+      key,
+      new Set([
+        ptBRVocabularyLabels.property[key],
+        enVocabularyLabels.property[key],
+      ]),
+    ],
+  ),
+)
+
+const propertyTexts = new Set(
+  [...propertyTextsByKey.values()].flatMap((texts) => [...texts]),
+)
+
+export const bannedTexts = [
+  'Liquidado',
+  'Outra conta',
+  'Pagador',
+  'Quitado',
+  'Situação',
+]
+
+const columnLabelScope = /packages\/ui\/src\/blocks\/data\/(?:finance|legal)\//
+
+const baseStatusKeys = [
   'backlog',
   'blocked',
   'canceled',
@@ -47,11 +124,15 @@ const statusKeys = new Set([
   'inProgress',
   'in_progress',
   'todo',
-])
+]
+
+const statusKeys = new Set(baseStatusKeys)
+
+const strictStatusKeys = new Set([...baseStatusKeys, ...stateKeys])
 
 const priorityKeys = new Set(['high', 'low', 'medium', 'none', 'urgent'])
 
-const statusTexts = new Set([
+const baseStatusTexts = [
   'A fazer',
   'Backlog',
   'Blocked',
@@ -72,7 +153,47 @@ const statusTexts = new Set([
   'In review',
   'To do',
   'Todo',
-])
+]
+
+const statusTexts = new Set(baseStatusTexts)
+
+const strictStatusTexts = new Set([...baseStatusTexts, ...stateTexts])
+
+interface Scope {
+  keys: ReadonlySet<string>
+  strict: boolean
+  texts: ReadonlySet<string>
+}
+
+const looseScope: Scope = {
+  keys: statusKeys,
+  strict: false,
+  texts: statusTexts,
+}
+
+const strictScope: Scope = {
+  keys: strictStatusKeys,
+  strict: true,
+  texts: strictStatusTexts,
+}
+
+const strictRoots = [
+  'packages/ui/src/blocks/application/record-group/',
+  'packages/ui/src/blocks/application/stats/finance/',
+  'packages/ui/src/blocks/data/finance/',
+  'packages/ui/src/blocks/data/legal/',
+  'packages/ui/src/blocks/data/shared/',
+  'apps/storybook/src/blocks/application/stats/finance/',
+  'apps/storybook/src/blocks/data/finance/',
+  'apps/storybook/src/blocks/data/legal/',
+]
+
+const scopeOf = (file: string) => {
+  const path = file.replaceAll('\\', '/')
+  return strictRoots.some((root) => path.includes(root))
+    ? strictScope
+    : looseScope
+}
 
 const priorityTexts = new Set([
   'Alta',
@@ -103,7 +224,7 @@ function literalProperty(node: ts.ObjectLiteralExpression, name: string) {
   return null
 }
 
-function isLabelsObject(node: ts.ObjectLiteralExpression) {
+function isLabelsObject(node: ts.ObjectLiteralExpression, scope: Scope) {
   if (node.properties.length < 2) return false
   const entries: [string, string][] = []
   for (const property of node.properties) {
@@ -113,8 +234,8 @@ function isLabelsObject(node: ts.ObjectLiteralExpression) {
     entries.push([key, property.initializer.text])
   }
   return (
-    (entries.every(([key]) => statusKeys.has(key)) &&
-      entries.every(([, text]) => statusTexts.has(text))) ||
+    (entries.every(([key]) => scope.keys.has(key)) &&
+      entries.every(([, text]) => scope.texts.has(text))) ||
     (entries.every(([key]) => priorityKeys.has(key)) &&
       entries.every(([, text]) => priorityTexts.has(text)))
   )
@@ -142,9 +263,13 @@ function hasPrioritySiblings(node: ts.ObjectLiteralExpression, key: string) {
   )
 }
 
-function isVocabularyKey(key: string, node: ts.ObjectLiteralExpression) {
+function isVocabularyKey(
+  key: string,
+  node: ts.ObjectLiteralExpression,
+  scope: Scope,
+) {
   return (
-    statusKeys.has(key) ||
+    scope.keys.has(key) ||
     (priorityKeys.has(key) && hasPrioritySiblings(node, key))
   )
 }
@@ -153,13 +278,21 @@ function isVocabularyLabel(
   key: string,
   label: string,
   node: ts.ObjectLiteralExpression,
+  scope: Scope,
 ) {
-  if (statusKeys.has(key)) return statusTexts.has(label)
+  if (scope.keys.has(key)) return scope.texts.has(label)
   return (
     priorityKeys.has(key) &&
     priorityTexts.has(label) &&
     hasPrioritySiblings(node, key)
   )
+}
+
+function isPropertyLabel(file: string, name: string, text: string) {
+  if (!propertyTexts.has(text)) return false
+  if (propertyTextsByKey.get(name)?.has(text)) return true
+  if (name === 'label') return true
+  return columnLabelScope.test(file.replaceAll('\\', '/'))
 }
 
 function optionKey(node: ts.ObjectLiteralExpression) {
@@ -177,6 +310,7 @@ export function findInSource(file: string, source: string) {
     true,
     file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
   )
+  const scope = scopeOf(file)
   const found: VocabularyViolation[] = []
   const report = (node: ts.Node, rule: string) =>
     found.push({
@@ -192,6 +326,20 @@ export function findInSource(file: string, source: string) {
       reservedIcons.includes((node.propertyName ?? node.name).text)
     )
       report(node, `${node.name.text} is reserved to the vocabulary`)
+    if (
+      ts.isImportSpecifier(node) &&
+      vocabularyIconRoots.some((root) =>
+        file.replaceAll('\\', '/').includes(root),
+      ) &&
+      node.parent.parent.parent.moduleSpecifier
+        .getText(sourceFile)
+        .slice(1, -1) === '@phosphor-icons/react'
+    ) {
+      const imported = (node.propertyName ?? node.name).text
+      const concept = vocabularyIconConcepts.get(imported)
+      if (concept)
+        report(node, `${imported} is the vocabulary icon of ${concept}`)
+    }
     if (ts.isIdentifier(node) && removedNames.includes(node.text))
       report(node, `${node.text} moved to @tc96/ui/lib/vocabulary`)
     if (ts.isObjectLiteralExpression(node)) {
@@ -199,17 +347,17 @@ export function findInSource(file: string, source: string) {
         literalProperty(node, 'tone') ?? literalProperty(node, 'color')
       const key = optionKey(node)
       const label = literalProperty(node, 'label')
-      if (tone && key && isVocabularyKey(key, node))
+      if (tone && key && isVocabularyKey(key, node, scope))
         report(node, `the tone of '${key}' comes from the vocabulary`)
       else if (
         tone &&
         label &&
-        (statusTexts.has(label) || priorityTexts.has(label))
+        (scope.texts.has(label) || priorityTexts.has(label))
       )
         report(node, `the tone of '${label}' comes from the vocabulary`)
-      else if (isLabelsObject(node))
+      else if (isLabelsObject(node, scope))
         report(node, 'status and priority labels come from the vocabulary')
-      else if (key && label && isVocabularyLabel(key, label, node))
+      else if (key && label && isVocabularyLabel(key, label, node, scope))
         report(node, `the option '${key}' comes from the vocabulary`)
       else
         for (const property of node.properties) {
@@ -220,10 +368,26 @@ export function findInSource(file: string, source: string) {
             name &&
             ts.isPropertyAssignment(property) &&
             ts.isStringLiteral(property.initializer) &&
-            isVocabularyLabel(name, property.initializer.text, node)
+            isVocabularyLabel(name, property.initializer.text, node, scope)
           )
             report(property, `the label of '${name}' comes from the vocabulary`)
         }
+      for (const property of scope.strict ? node.properties : []) {
+        if (
+          !ts.isPropertyAssignment(property) ||
+          !ts.isStringLiteral(property.initializer)
+        )
+          continue
+        const name = keyOf(property.name)
+        const text = property.initializer.text
+        if (bannedTexts.includes(text))
+          report(property, `'${text}' is not a vocabulary term`)
+        else if (name && isPropertyLabel(file, name, text))
+          report(
+            property,
+            `the property label '${text}' comes from the vocabulary`,
+          )
+      }
     }
     if (
       ts.isArrayLiteralExpression(node) &&
@@ -234,7 +398,7 @@ export function findInSource(file: string, source: string) {
         (element) => (element as ts.StringLiteral).text,
       )
       if (
-        (statusKeys.has(value) && statusTexts.has(label)) ||
+        (scope.keys.has(value) && scope.texts.has(label)) ||
         (priorityKeys.has(value) && priorityTexts.has(label))
       )
         report(node, `the option '${value}' comes from the vocabulary`)

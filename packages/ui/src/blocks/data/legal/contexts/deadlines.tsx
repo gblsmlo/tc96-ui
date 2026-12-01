@@ -1,14 +1,10 @@
 import {
   CalendarCheckIcon,
   CalendarXIcon,
-  CircleHalfTiltIcon,
-  GavelIcon,
   HashIcon,
   HourglassIcon,
-  ListBulletsIcon,
-  UserIcon,
-  UsersIcon,
 } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import {
   LegalDateField,
   LegalNumberField,
@@ -78,7 +74,7 @@ export const legalDeadlineDefinition: LegalDefinition<
   ],
   fields: {
     clients: field(
-      UsersIcon,
+      propertyIcons.client,
       200,
       (item) => item.clients,
       (item, _, label) => (
@@ -117,13 +113,13 @@ export const legalDeadlineDefinition: LegalDefinition<
       ),
     ),
     kind: field(
-      ListBulletsIcon,
+      propertyIcons.type,
       160,
       (item) => item.kind,
       (item) => <LegalTextField value={item.kind} />,
     ),
     lawsuit: field(
-      GavelIcon,
+      propertyIcons.case,
       260,
       (item) => item.lawsuitTitle,
       (item) => <LegalTextField value={item.lawsuitTitle} />,
@@ -138,7 +134,7 @@ export const legalDeadlineDefinition: LegalDefinition<
       { interactive: true },
     ),
     owner: field(
-      UserIcon,
+      propertyIcons.person,
       190,
       (item) => item.ownerId,
       (item, context, label) => (
@@ -152,7 +148,7 @@ export const legalDeadlineDefinition: LegalDefinition<
       { interactive: true, skeleton: 'avatar' },
     ),
     status: field(
-      CircleHalfTiltIcon,
+      propertyIcons.status,
       170,
       (item) => item.status,
       (item, context, label) => (

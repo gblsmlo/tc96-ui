@@ -9,14 +9,14 @@ The one collection block of the legal domain. `context` picks what it lists: `ma
 
 The block is controlled and renders what it gets. It does **not** filter, sort or page `records`: view, sort, every filter, the selection and the page are a value and a callback, and the consumer sends each change to its server and passes the resulting page back, with `filtered` saying whether a filter is active. Without the value the block keeps it locally. Owners, clients, tags and the phases of `matters` are workspace catalogs passed as `{ id, label }[]`; the statuses of the other contexts are fixed unions whose icon and tone come from `@tc96/ui/lib/vocabulary`.
 
-Each context brings its columns, views, sorts and stage, the field that the Kanban groups by: Fase for `matters`, Situação (Ativo, Falhou, Desligado) for `monitoring`, Status for the others. `publications` has no stage, so it offers only the Tabela and has no Agrupar. The title column is always visible. By default only the columns of `legalDefaultVisibleColumns` show and every other property is hidden until the member turns it on in Exibição:
+Each context brings its columns, views, sorts and stage, the field that the Kanban groups by: Fase for `matters`, Status (Ativo, Falhou, Desligado) for `monitoring`, Status for the others. `publications` has no stage, so it offers only the Tabela and has no Agrupar. The title column is always visible. By default only the columns of `legalDefaultVisibleColumns` show and every other property is hidden until the member turns it on in Exibição:
 
 | Context | Visible by default | Hidden by default |
 | --- | --- | --- |
 | `matters` | Título, Tipo, Número, Fase, Cliente, Responsável | Próximo prazo, Área, Tribunal, Instância, Polo, Tags |
 | `deadlines` | Prazo, Processo, Número, Status, Cliente, Responsável | Data fatal, Data interna, Faltam, Tipo |
 | `publications` | Publicação, Processo, Número | Tribunal, Disponibilizada, Trecho, Advogados, Aguardando |
-| `monitoring` | Processo, Número, Situação, Última verificação, Cliente, Responsável | Tribunal, Nova tentativa, Último erro, Último andamento, Não lidos |
+| `monitoring` | Processo, Número, Status, Última verificação, Cliente, Responsável | Tribunal, Nova tentativa, Último erro, Último andamento, Não lidos |
 | `contracts` | Contrato, Número, Status, Cliente, Responsável | Parte contrária, Tipo, Vigência até, Valor |
 | `fees` | Honorário, Status, Cliente, Responsável | Modelo, Valor |
 | `clients` | Cliente, Status, Responsável | Tipo, Contato principal, Processos ativos, Contratos, Cliente desde |

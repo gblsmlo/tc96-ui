@@ -1,13 +1,8 @@
-import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
+import { enVocabularyLabels, propertyIcons } from '@tc96/ui/lib/vocabulary'
 
 ;('use client')
 
-import {
-  BellIcon,
-  CalendarBlankIcon,
-  CalendarCheckIcon,
-  RepeatIcon,
-} from '@phosphor-icons/react'
+import { BellIcon, CalendarCheckIcon, RepeatIcon } from '@phosphor-icons/react'
 import {
   type DatePropertyLabels,
   defaultPropertyLabels,
@@ -152,7 +147,9 @@ export function RecordGroupDetails2({
     >
       <RecordGroupRow
         label={labels.fields.start}
-        leading={leading ? <CalendarBlankIcon aria-hidden="true" /> : undefined}
+        leading={
+          leading ? <propertyIcons.schedule aria-hidden="true" /> : undefined
+        }
       >
         <ScheduleProperty
           ariaLabel={labels.fields.start}

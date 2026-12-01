@@ -94,3 +94,135 @@ test('an exception drops only the matching file and rule', () => {
     ]),
   ).toEqual([found[1]])
 })
+
+const adopted = 'packages/ui/src/blocks/data/finance/labels.ts'
+
+const adoptedRules = (source: string) =>
+  findInSource(adopted, source).map(({ rule }) => rule)
+
+test('a property label written as a literal in an adopted block fails', () => {
+  expect(adoptedRules("const columns = { account: 'Conta' }")).toEqual([
+    "the property label 'Conta' comes from the vocabulary",
+  ])
+})
+
+test('a column label under another key fails in finance and legal', () => {
+  expect(adoptedRules("const columns = { title: 'Cliente' }")).toEqual([
+    "the property label 'Cliente' comes from the vocabulary",
+  ])
+})
+
+test('a label option fails in an adopted block', () => {
+  expect(
+    adoptedRules("const filter = { id: 'account', label: 'Conta' }"),
+  ).toEqual(["the property label 'Conta' comes from the vocabulary"])
+})
+
+test('the same property label outside the adopted blocks passes', () => {
+  expect(
+    findInSource(
+      'packages/ui/src/blocks/data/revenue/labels.ts',
+      "const columns = { account: 'Conta' }",
+    ),
+  ).toEqual([])
+  expect(
+    findInSource(
+      'apps/storybook/src/patterns/data-grid/data.ts',
+      "const column = { label: 'Conta' }",
+    ),
+  ).toEqual([])
+})
+
+test('free text next to a property name in another key outside finance and legal passes', () => {
+  expect(
+    findInSource(
+      'packages/ui/src/blocks/data/shared/labels.ts',
+      "const client = { name: 'Cliente' }",
+    ),
+  ).toEqual([])
+})
+
+test('a domain state label in an adopted block fails', () => {
+  expect(
+    adoptedRules("const labels = { settled: 'Pago', open: 'Em aberto' }"),
+  ).toEqual(['status and priority labels come from the vocabulary'])
+})
+
+test('a domain state tone fails in an adopted block and passes elsewhere', () => {
+  const source =
+    "const option = { label: 'Pago', tone: 'success', value: 'paid' }"
+  expect(adoptedRules(source)).toEqual([
+    "the tone of 'paid' comes from the vocabulary",
+  ])
+  expect(rules(source)).toEqual([])
+})
+
+test('the banned synonyms fail', () => {
+  expect(
+    adoptedRules(
+      "const labels = { counterpartAccount: 'Outra conta', settled: 'Quitado', done: 'Liquidado' }",
+    ),
+  ).toEqual([
+    "'Outra conta' is not a vocabulary term",
+    "'Quitado' is not a vocabulary term",
+    "'Liquidado' is not a vocabulary term",
+  ])
+})
+
+test('the old status icon of the columns is reserved', () => {
+  expect(
+    rules("import { CircleHalfTiltIcon } from '@phosphor-icons/react'"),
+  ).toEqual(['CircleHalfTiltIcon is reserved to the vocabulary'])
+})
+
+test('a vocabulary reference passes in an adopted block', () => {
+  expect(
+    adoptedRules(
+      'const labels = { account: propertyLabels.account, settled: stateLabels.paid }',
+    ),
+  ).toEqual([])
+})
+
+const inFinance = 'packages/ui/src/blocks/data/finance/finance-x.tsx'
+const inSibling = 'packages/ui/src/blocks/data/finance-extra/finance-x.tsx'
+const rulesIn = (file: string, source: string) =>
+  findInSource(file, source).map(({ rule }) => rule)
+
+test('Pagador and Situação are not vocabulary terms in the scoped folders', () => {
+  expect(rulesIn(inFinance, "const a = { label: 'Pagador' }")).toEqual([
+    "'Pagador' is not a vocabulary term",
+  ])
+  expect(rulesIn(inFinance, "const a = { column: 'Situação' }")).toEqual([
+    "'Situação' is not a vocabulary term",
+  ])
+})
+
+test('a different string that contains the word passes', () => {
+  expect(
+    rulesIn(inFinance, "const a = { label: 'Pagador da sucumbência' }"),
+  ).toEqual([])
+})
+
+test('an icon that is a vocabulary icon must come from the vocabulary', () => {
+  expect(
+    rulesIn(inFinance, "import { BankIcon } from '@phosphor-icons/react'"),
+  ).toEqual(['BankIcon is the vocabulary icon of accountTypeIcons.bank'])
+  expect(
+    rulesIn(
+      inFinance,
+      "import { ArrowUpRightIcon } from '@phosphor-icons/react'",
+    ),
+  ).toEqual([
+    'ArrowUpRightIcon is the vocabulary icon of directionAppearance.out',
+  ])
+  expect(
+    rulesIn(inFinance, "import { DotsThreeIcon } from '@phosphor-icons/react'"),
+  ).toEqual([])
+})
+
+test('the same icon import is free outside the scoped folders', () => {
+  expect(
+    rulesIn(inSibling, "import { BankIcon } from '@phosphor-icons/react'"),
+  ).toEqual([])
+  expect(rulesIn(inSibling, "const a = { label: 'Pagador' }")).toEqual([])
+})

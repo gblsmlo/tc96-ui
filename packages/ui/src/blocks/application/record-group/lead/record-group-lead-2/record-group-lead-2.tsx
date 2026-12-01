@@ -1,4 +1,6 @@
-'use client'
+import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
+
+;('use client')
 
 import { FunnelIcon } from '@phosphor-icons/react'
 import { IconFrame } from '@tc96/ui/icon-frame'
@@ -40,7 +42,11 @@ export const defaultRecordGroupLead2Labels: RecordGroupLead2Labels = {
   add: 'New lead',
   empty: 'No leads yet',
   loading: 'Loading leads',
-  status: { lost: 'Lost', open: 'Open', won: 'Won' },
+  status: {
+    lost: enVocabularyLabels.state.lost,
+    open: enVocabularyLabels.state.open,
+    won: enVocabularyLabels.state.won,
+  },
   title: 'Leads',
 }
 

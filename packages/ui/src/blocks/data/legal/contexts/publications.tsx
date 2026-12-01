@@ -1,12 +1,10 @@
 import {
   BuildingsIcon,
-  CalendarBlankIcon,
-  GavelIcon,
   HashIcon,
   HourglassIcon,
   QuotesIcon,
-  UsersIcon,
 } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import {
   LegalDateField,
   LegalNumberField,
@@ -51,7 +49,7 @@ export const legalPublicationDefinition: LegalDefinition<
   defaultVisibleColumns: ['title', 'lawsuit', 'number'],
   fields: {
     availableOn: field(
-      CalendarBlankIcon,
+      propertyIcons.date,
       150,
       (item) => item.availableOn,
       (item, context, label) => (
@@ -69,13 +67,13 @@ export const legalPublicationDefinition: LegalDefinition<
       (item) => <LegalTextField value={item.excerpt} />,
     ),
     lawsuit: field(
-      GavelIcon,
+      propertyIcons.case,
       260,
       (item) => item.lawsuitTitle,
       (item) => <LegalTextField value={item.lawsuitTitle} />,
     ),
     lawyers: field(
-      UsersIcon,
+      propertyIcons.person,
       200,
       (item) => item.lawyers,
       (item, _, label) => (

@@ -148,3 +148,28 @@ As exceções ficam em `scripts/vocabulary-exceptions.json`, com arquivo, trecho
 
 - [GAP: confirmar o mapa de status de domínio para categoria proposto em 4.1, em especial `active` como `in-progress` e `paused` como `todo` — decides: dono].
 - [GAP: unificar também os badges de conteúdo livre dos blocks de aplicação (dashboard, timeline, card) — decides: dono].
+
+## 10. Vocabulário único de domínio (2026-12-01)
+
+Decisão do coordenador do dono em 2026-12-01, aplicada a `data/finance`, `data/legal` e `record-group/shared/tone.ts`. O vocabulário passa a ser o único lugar de:
+
+- **Propriedades** (`PropertyLabelKey`, `propertyIcons`, rótulos `pt-BR` e `en`): `account` Conta (`BankIcon`), `amount` Valor, `balance` Saldo, `client` Cliente (`UsersIcon`), `case` Caso ou processo (`GavelIcon`), `category` Categoria, `costCenter` Centro de custo, `contract` Contrato, `due` Vencimento (`CalendarBlankIcon`; `dueDate` continua Prazo), `type` Tipo (`propertyIcons.type`; `TagIcon` é só de tags), `feeType`, `entryKind` Tipo de lançamento, `method` Forma de pagamento, `phase` Fase (`SignpostIcon`), `status` Status (`propertyIcons.status`, no lugar de Situação e de `CircleHalfTiltIcon`). Rótulos derivados saem do substantivo: `accountRoleLabels.origin|destination|counterpart(propertyLabels.account)`.
+- **Estados de domínio** (`DomainState`, `domainStateCategory`, `domainStateAppearance`, `stateLabels`): um rótulo por estado do mundo real, com a categoria. `defineStatusAppearance` aceita uma categoria ou um estado. `paid` Pago (nunca Quitado nem Liquidado), `open` Em aberto, `overdue` Vencido, `expired` Expirado, `pending`, `failed`, `refunded`, `renegotiated`, `active`, `inactive`, `draft`, `reconciled`, `divergent`, e os estados só do jurídico (`proposed`, `drafting`, `filed`, `missed`, `noAction`, `signed`, `prospect`, `defaulting`, `closed`, `off`) mais `published`, `won` e `lost`. O feminino ("Paga", "Ativa") é entrada própria do block.
+- **Direção** (`directionAppearance`: `in`, `out`, `none`) e **formas de pagamento** (`paymentMethodIcons`, `paymentMethodLabels`).
+- **Valores vazios** (`emptyValueLabels.display`: "Sem {propriedade}"; `.placeholder`: "Escolher {propriedade}").
+
+`vocabulary:check` ganhou, dentro de `blocks/data/finance`, `blocks/data/legal`, `blocks/data/shared`, `blocks/application/record-group` e das stories de finance e legal: rótulo de propriedade ou de estado escrito como literal, os sinônimos `Outra conta`, `Quitado` e `Liquidado`, e as chaves de estado como chaves conhecidas; `CircleHalfTiltIcon` é reservado em todo lugar. Os demais blocks (documents, revenue, inventory, projects, record-preview…) ainda declaram rótulos próprios e ficam fora da regra até migrarem.
+
+## 11. Tipo de conta (2026-12-01)
+
+`AccountType` (`bank`, `cash`, `credit_card`, `other`) entra no vocabulário com `accountTypes`, `accountTypeIcons` (`BankIcon`, `MoneyIcon`, `CreditCardIcon`, `VaultIcon`; nenhum colide com `propertyIcons.balance`, que é `WalletIcon`) e os rótulos `accountType` em `pt-BR` (Banco, Caixa, Cartão de crédito, Outra) e `en` (Bank, Cash, Credit card, Other), exportados como `accountTypeLabels`. `data/finance` lê o tipo de cada conta (`FinanceAccount.type`) daqui; a forma de pagamento `card` (como o cliente pagou o escritório) é outra coisa e não muda.
+
+## 12. Revisão do vocabulário (2026-12-01)
+
+Correções da revisão independente sobre as seções 10 e 11.
+
+- **Um ícone por conceito.** `propertyIcons.due` passa a `ClockCountdownIcon` (antes dividia `CalendarBlankIcon` com `schedule`); `propertyIcons.method` passa a `HandCoinsIcon` (o `CreditCardIcon` fica para o cartão em si: `paymentMethodIcons.card` e `accountTypeIcons.credit_card`, o mesmo objeto); `accountTypeIcons.bank` é `BankIcon`, o mesmo objeto da propriedade `account`. Novo `propertyIcons.charge`: `InvoiceIcon`. `scripts/vocabulary.test.ts` falha se dois `propertyIcons` dividem um ícone, ou se `accountTypeIcons` ou `paymentMethodIcons` dividem um com `propertyIcons` (a exceção é o par do cartão).
+- **Um estado por palavra.** `missed` saiu de `DomainState`; o `missed` do prazo do Legal usa `lost` ("Perdido").
+- **Rótulos.** `en.property.dueDate` volta a "Due date" e `en.property.due` é "Payment due". Novas chaves `charge` (Cobrança, Charge), `lawsuit` (Processo, Lawsuit) e `matter` (Caso, Matter); "Cobrança" e "Sem processo" dos blocks saem delas e de `emptyValueLabels.display`.
+- **Sem cast.** `categoryOf` usa o guarda de tipo `isDomainState`; um teste falha se uma `StatusCategory` e um `DomainState` têm a mesma chave.
+- **`vocabulary:check`.** "Pagador" e "Situação" entram nos textos proibidos das pastas do escopo (o filtro Situação dos processos do Legal é uma exceção justificada); importar de `@phosphor-icons/react` um ícone que é valor de `propertyIcons`, `accountTypeIcons`, `paymentMethodIcons` ou `directionAppearance` falha nas pastas do escopo de `packages/ui`; uma pasta irmã (`data/finance-extra/`) fica fora, com teste. Exceções novas, todas de outro conceito: `UsersIcon` do submenu de compartilhar de `record-group-documents-1`, `FileTextIcon` e `ReceiptIcon` dos tipos de vínculo de `record-group-documents-3` e `CalendarDotsIcon` do modo Calendário de `data-collection-toolbar`.
