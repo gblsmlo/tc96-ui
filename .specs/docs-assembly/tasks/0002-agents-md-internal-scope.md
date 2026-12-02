@@ -73,4 +73,6 @@ Número da linha de cada citação, por categoria. As linhas citam o estado da b
 | --- | --- | --- |
 | `date-picker` | Vira pattern (dono, 2026-12-01): sai de `Primitives`, ganha pasta em `packages/ui/src/patterns/`, componente com JSDoc, item no registry, `composition.graph.json` e um arquivo de stories único | pendente; enquanto isso fica na exceção de `scripts/docs-format-exceptions.json` |
 | Nome do grafo | `composition.graph.json` mantido (dono, 2026-12-01) | feito |
-| 8 arestas fracas do `composition:check` | Mantidas como aviso (dono, 2026-12-01) | feito; endurecer as stories ou o checker é opcional |
+| 8 arestas fracas do `composition:check` | Viraram fortes; a aresta fraca passou a ser violação (dono, 2026-12-01) | feito |
+| `packages/ui/src/blocks/AGENTS.md` (61 KB) | Descreve as páginas antigas dos blocks (controles, Usages, States, timers de story) e cita escopo externo | pendente; mesma regra dos `AGENTS.md` de pattern |
+| JSDoc dos patterns | `docs:check` não cobre `packages/ui/src/patterns`; a regra útil cobre só o que o `index.ts` de cada pattern exporta (898 lacunas contando também os internos) | pendente (proposed) |

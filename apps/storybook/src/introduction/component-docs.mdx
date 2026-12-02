@@ -7,9 +7,9 @@ import template from './api-reference.template.txt?raw'
 
 **Since 2026-12-01 a component or a block is documented in one `<component>.stories.tsx` with the generated `Doc` page**: the stories by `args`, the default state first, the parts in `subcomponents`, and the prop descriptions in the JSDoc of the component. The JSDoc is required on the component and on every public prop it declares, and it is the only source of a description: never repeat one in `argTypes`, an MDX table or `parameters.docs.api`; a prop passed through from Base UI keeps Base UI's description. `Primitives/Accordion`, `Alert`, `AlertDialog`, `Autocomplete`, `Avatar`, `Badge`, `Button`, `Input` and `Patterns/Records/RecordDialog` follow it.
 
-The pages below are not a format to write, for a component or a block: the reader is an AI agent, which reads the generated page, not hand-written MDX. Every component under `Primitives` and every pattern under `Patterns` moved to the single story file on 2026-12-01 (`date-picker` stayed behind: it has no component of its own, pending the owner's decision). The pages stay only for the blocks, until each one moves in phase 4 of `.specs/docs-assembly`; a move turns the props table into JSDoc, keeps every `play` as a test-only story and removes the page files.
+The pages below are not a format to write, for a component or a block: the reader is an AI agent, which reads the generated page, not hand-written MDX. Every component under `Primitives`, every pattern under `Patterns` and every block under `Blocks` moved to the single story file on 2026-12-01 and 2026-12-02. Only `date-picker` keeps the pages: it has no component of its own, and the owner decided it becomes a pattern. The pages below stay documented until it moves.
 
-A block not yet moved keeps five pages under its own node in the sidebar, in this order (decided 2026-11-30, replacing the six pages with `Variants`). Each page answers one question, so a reader goes straight to the one they need and a test never hides inside a demo.
+A node not yet moved keeps five pages under it in the sidebar, in this order (decided 2026-11-30, replacing the six pages with `Variants`). Each page answers one question, so a reader goes straight to the one they need and a test never hides inside a demo.
 
 | Page | Question it answers | File | Changes between its stories |
 | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ There is no `Variants` page: a value of a look prop (`variant`, `size`, `disable
 
 Every story file of the component sets `tags: ['!autodocs']`: the MDX page replaces the generated `Doc`.
 
-**Blocks.** A block has no `Behavior` page and no `play` in any story. It renders patterns and `ui` components whose guarantees are already tested on their own nodes, so its pages are documentation only; axe still checks every story. The `bun test` files of pure block helpers stay.
+**Blocks.** A block is documented in one `<block>.stories.tsx` titled `Blocks/<Category>/<Group>/<Name>`, with one story, `Default`, named after the block, plus a story per genuine variation. The meta `args` carry the block's props with realistic data and the handlers as `fn()`, and the story renders the block directly: a block never fetches, so its story has no MSW and no query, and a state (loading, empty, error) never gets a story of its own, because it belongs to the pattern. No story has a `play`: the block renders patterns and `ui` components whose guarantees are tested on their own nodes, and axe still checks every story. The `bun test` files of pure block helpers stay. Every block has a `composition.graph.json` next to its `index.ts`, with the domains it serves (`lawtech`, `fintech`, `saas`, or `shared` alone) and the parts it assembles; `bun run composition:check` proves its edges against the block's own source, which is the code the consumer copies.
 
 ## Where a new story goes
 
