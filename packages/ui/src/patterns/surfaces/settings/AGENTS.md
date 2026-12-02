@@ -61,7 +61,7 @@ bun test packages/registry
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/surfaces/settings
 ```
 
-The docs are the six pages of `Patterns/Surfaces/Settings` in `apps/storybook/src/patterns/surfaces/settings/`; the settings screens are in `usages/`, all under the title `Patterns/Surfaces/Settings/Usages`. They run axe with `test: 'error'`. Interface tests are the `play` functions of `behavior.stories.tsx` there; the pattern has no bun test.
+The docs are the six pages of `Patterns/Surfaces/Settings` in `apps/storybook/src/patterns/surfaces/settings/`; the settings screens are in `usages/`, one file per screen, each with its own title `Patterns/Surfaces/Settings/Usages/<Group>/<Screen>` (a shared title makes Storybook 11 keep the docs of one file only). They run axe with `test: 'error'`. Interface tests are the `play` functions of `behavior.stories.tsx` there; the pattern has no bun test.
 
 ## Pointers
 

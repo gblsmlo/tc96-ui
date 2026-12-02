@@ -194,7 +194,7 @@ const meta = {
   ],
   parameters: { layout: 'padded' },
   tags: ['!dev', '!autodocs'],
-  title: 'Patterns/Surfaces/Settings/Usages',
+  title: 'Patterns/Surfaces/Settings/Usages/Workspace/General',
 } satisfies Meta<typeof GeneralSettings>
 
 export default meta

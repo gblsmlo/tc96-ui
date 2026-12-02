@@ -206,7 +206,7 @@ const meta = {
   ],
   parameters: { layout: 'padded' },
   tags: ['!dev', '!autodocs'],
-  title: 'Patterns/Surfaces/Settings/Usages',
+  title: 'Patterns/Surfaces/Settings/Usages/Workspace/Next actions',
 } satisfies Meta<typeof SettingsSection>
 
 export default meta
