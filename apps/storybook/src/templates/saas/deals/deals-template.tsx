@@ -88,14 +88,17 @@ export function DealsTemplate({
                 <SidebarMenuItem key={item.href}>
                   <SidebarMenuButton
                     isActive={item.href === '#deals'}
-                    render={<span />}
+                    render={(props) => (
+                      <a
+                        {...props}
+                        aria-current={
+                          item.href === '#deals' ? 'page' : undefined
+                        }
+                        href={item.href}
+                      />
+                    )}
                   >
-                    <a
-                      aria-current={item.href === '#deals' ? 'page' : undefined}
-                      href={item.href}
-                    >
-                      {item.label}
-                    </a>
+                    {item.label}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}

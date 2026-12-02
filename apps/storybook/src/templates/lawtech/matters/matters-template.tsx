@@ -6,7 +6,6 @@ import {
 import {
   RecordPreview7,
   type RecordPreview7Props,
-  type RecordPreview7Record,
 } from '@tc96/ui/blocks/application/record-preview/record-preview-7'
 import { Legal, type LegalMattersProps } from '@tc96/ui/blocks/data/legal'
 import { Button } from '@tc96/ui/button'
@@ -32,15 +31,13 @@ const navigation = [
 ] as const
 
 export interface MattersTemplateProps {
-  /** Props of the matters list, without `context`, `onOpen` and `onCreate`, which the page owns. */
+  /** Props of the matters list, without `context`, `onOpen` and `onCreate`, which the page owns. Its `records` also feed the quick view: the previewed row is passed to `RecordPreview7` as is, and an id with no row opens the not-found state. */
   legal: Omit<LegalMattersProps, 'context' | 'onCreate' | 'onOpen'>
   /** Props of the quick view, without the open state, the record and the expand action, which the page owns. */
   preview: Omit<
     RecordPreview7Props,
     'onExpand' | 'onOpenChange' | 'open' | 'record'
   >
-  /** The quick-view records, matched to the list rows by id; a row with no entry opens the not-found state. */
-  previewRecords: readonly RecordPreview7Record[]
   /** Props of the "Novo processo" dialog, without `context`, `kind` and the open state, which the page owns. */
   dialog: Omit<
     LegalRecordDialogProps,
@@ -61,12 +58,11 @@ export function MattersTemplate({
   legal,
   onExpand,
   preview,
-  previewRecords,
 }: Readonly<MattersTemplateProps>) {
   const [previewedId, setPreviewedId] = useState<string | null>(null)
   const [dialogOpen, setDialogOpen] = useState(false)
   const previewRecord =
-    previewRecords.find((record) => record.id === previewedId) ?? null
+    legal.records.find((record) => record.id === previewedId) ?? null
 
   return (
     <PageWithSidebar
@@ -92,16 +88,17 @@ export function MattersTemplate({
                 <SidebarMenuItem key={item.href}>
                   <SidebarMenuButton
                     isActive={item.href === '#matters'}
-                    render={<span />}
+                    render={(props) => (
+                      <a
+                        {...props}
+                        aria-current={
+                          item.href === '#matters' ? 'page' : undefined
+                        }
+                        href={item.href}
+                      />
+                    )}
                   >
-                    <a
-                      aria-current={
-                        item.href === '#matters' ? 'page' : undefined
-                      }
-                      href={item.href}
-                    >
-                      {item.label}
-                    </a>
+                    {item.label}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
