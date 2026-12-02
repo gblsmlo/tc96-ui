@@ -334,7 +334,7 @@ const meta = {
   ],
   parameters: { layout: 'padded' },
   tags: ['!dev', '!autodocs'],
-  title: 'Patterns/Surfaces/Settings/Usages',
+  title: 'Patterns/Surfaces/Settings/Usages/Workspace/Pipeline stages',
 } satisfies Meta<typeof SettingsSection>
 
 export default meta

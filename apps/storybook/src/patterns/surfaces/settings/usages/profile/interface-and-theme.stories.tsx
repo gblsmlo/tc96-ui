@@ -70,7 +70,7 @@ const meta = {
   ],
   parameters: { layout: 'padded' },
   tags: ['!dev', '!autodocs'],
-  title: 'Patterns/Surfaces/Settings/Usages',
+  title: 'Patterns/Surfaces/Settings/Usages/Profile/Interface and theme',
 } satisfies Meta<typeof SettingsRow>
 
 export default meta

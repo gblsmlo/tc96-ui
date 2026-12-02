@@ -203,7 +203,7 @@ const meta = {
   ],
   parameters: { layout: 'padded' },
   tags: ['!dev', '!autodocs'],
-  title: 'Patterns/Surfaces/Settings/Usages',
+  title: 'Patterns/Surfaces/Settings/Usages/Profile/Profile',
 } satisfies Meta<typeof ProfileSettings>
 
 export default meta
