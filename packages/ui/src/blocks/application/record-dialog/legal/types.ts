@@ -247,6 +247,7 @@ export interface LegalRecordDialogProps {
   currentUserId?: string
   divisions?: readonly string[]
   heldNumbers?: readonly string[]
+  initialValues?: Partial<LegalRecordDialogValues>
   kind: LegalRecordDialogKind
   labels?: Partial<LegalRecordDialogLabels>
   lawyers: readonly LegalRecordDialogOabLawyer[]
@@ -255,6 +256,7 @@ export interface LegalRecordDialogProps {
   matterPhases?: readonly LegalRecordDialogOption[]
   oab?: LegalRecordDialogOabResult
   oabLimit?: number
+  onBack?: (values: LegalRecordDialogValues) => void
   onImport?: (numbers: readonly string[]) => void | Promise<void>
   onOpenChange: (open: boolean) => void
   onOpenHeld?: (number: string) => void

@@ -28,6 +28,7 @@ export function LegalRecordDialog({
   currentUserId,
   divisions,
   heldNumbers,
+  initialValues,
   kind,
   labels: labelsProp,
   matterPhases,
@@ -94,10 +95,15 @@ export function LegalRecordDialog({
     props.values ? 'manual' : source,
   )
   const formId = chosen ?? initialForm
-  const onBack =
+  const formSeed = useMemo(
+    () => (initialValues || seed ? { ...initialValues, ...seed } : undefined),
+    [initialValues, seed],
+  )
+  const toOrigin =
     initialForm === 'origin' && formId !== 'origin'
       ? () => setChosen('origin')
       : undefined
+  const onBack = toOrigin ?? props.onBack
 
   if (formId === 'origin')
     return (
@@ -127,7 +133,7 @@ export function LegalRecordDialog({
         locale={props.locale}
         oab={props.oab}
         oabLimit={props.oabLimit}
-        onBack={onBack}
+        onBack={toOrigin}
         onImport={props.onImport}
         onOpenChange={props.onOpenChange}
         onSearch={props.onSearch}
@@ -150,7 +156,7 @@ export function LegalRecordDialog({
       onOpenChange={props.onOpenChange}
       onSave={props.onSave}
       open={props.open}
-      seed={seed}
+      seed={formSeed}
       validateNumber={validateNumber}
       values={props.values}
     />

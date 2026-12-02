@@ -32,7 +32,7 @@ interface LegalRecordFormProps
   definition: LegalRecordDialogFormDefinition
   formId: LegalRecordDialogDataFormId
   labels: LegalRecordDialogLabels
-  onBack?: () => void
+  onBack?: (values: LegalRecordDialogValues) => void
   seed?: Partial<LegalRecordDialogValues>
   validateNumber: (number: string) => boolean
 }
@@ -68,6 +68,7 @@ export function LegalRecordForm({
   )
   const { draft, latest, reset, update } = useRecordDraft(initial)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
   const text = labels.forms[formId]
   const numberValid = validateNumber(String(draft.number ?? ''))
   const missingTitle = !isFilled(draft, 'title')
@@ -93,6 +94,7 @@ export function LegalRecordForm({
   const handleSubmit = async () => {
     setErrorMessage(null)
     const values = latest.current
+    setSaving(true)
     try {
       await onSave(
         { ...values, monitor: values.monitor === true && numberValid },
@@ -101,6 +103,8 @@ export function LegalRecordForm({
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : labels.failed)
       return false
+    } finally {
+      setSaving(false)
     }
     return true
   }
@@ -120,7 +124,12 @@ export function LegalRecordForm({
       errorMessage={errorMessage}
       footerStart={
         onBack ? (
-          <Button onClick={onBack} type="button" variant="ghost">
+          <Button
+            disabled={saving}
+            onClick={() => onBack(latest.current)}
+            type="button"
+            variant="ghost"
+          >
             {labels.back}
           </Button>
         ) : undefined
@@ -135,7 +144,13 @@ export function LegalRecordForm({
       title={mode === 'edit' ? text.editTitle : text.createTitle}
       titleAncestor={text.titleAncestor}
     >
-      <div className={legalRecordDialogVariants({ part: 'stack' })}>
+      <fieldset
+        className={cn(
+          legalRecordDialogVariants({ part: 'stack' }),
+          'm-0 min-w-0 border-0 p-0',
+        )}
+        disabled={saving}
+      >
         <RecordDialogHeadline
           description={String(draft.description ?? '')}
           descriptionLabel={labels.fields.description.label}
@@ -158,7 +173,7 @@ export function LegalRecordForm({
           sections={definition.sections}
           values={draft}
         />
-      </div>
+      </fieldset>
     </RecordDialog>
   )
 }

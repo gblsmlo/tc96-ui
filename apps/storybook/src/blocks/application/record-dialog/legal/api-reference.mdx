@@ -51,6 +51,8 @@ import { LegalRecordDialog } from '@tc96/ui/blocks/application/record-dialog/leg
 | `lookup` | `LegalRecordDialogLookup` | - | Sources, values and parties found for a number; the form applies them as they arrive. |
 | `oab` | `LegalRecordDialogOabResult` | - | The OAB search result: `status`, `items`, `partial`, `searchedAt`. |
 | `oabLimit` | `number` | `50` | Caps the selected lawsuits. |
+| `onBack` | `(values: LegalRecordDialogValues) => void` | - | Adds a Voltar button to a form the dialog did not open through its own origin step (a `matter`, or a `manual` lawsuit); it receives the typed values so the host can keep them. |
+| `initialValues` | `Partial<LegalRecordDialogValues>` | - | Starts a create form with these values, such as the ones `onBack` handed over. Keep the object stable; the form reads it when it mounts. |
 | `onImport` | `(numbers: string[]) => void or Promise<void>` | - | Called by Importar selecionados. |
 | `labels` | `Partial<LegalRecordDialogLabels>` | pt-BR | Replaces any text. |
 | `locale`, `timeZone` | `string` | - | Format the dates of the OAB result. |

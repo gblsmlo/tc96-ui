@@ -38,7 +38,12 @@ interface ComposedLegalRecordDialogProps
     Partial<
       Pick<
         LegalRecordDialogProps,
-        'onImport' | 'onOpenHeld' | 'onSave' | 'onSearch'
+        | 'initialValues'
+        | 'onBack'
+        | 'onImport'
+        | 'onOpenHeld'
+        | 'onSave'
+        | 'onSearch'
       >
     > {
   lookup?: LegalRecordDialogLookup
@@ -117,8 +122,10 @@ const labelsOf = ({
 export const ComposedLegalRecordDialog = ({
   continueLabel,
   editing = false,
+  initialValues,
   kind = 'lawsuit',
   lookup,
+  onBack,
   onImport,
   onOpenHeld,
   onSave,
@@ -153,12 +160,14 @@ export const ComposedLegalRecordDialog = ({
         currentUserId="admin"
         divisions={legalRecordDialogDivisions}
         heldNumbers={[legalRecordDialogHeldNumber]}
+        initialValues={initialValues}
         kind={kind}
         labels={labels}
         lawyers={step.lawyers}
         lookup={lookup}
         matterPhases={legalRecordDialogMatterPhases}
         oab={oab}
+        onBack={onBack}
         onImport={onImport}
         onOpenChange={setOpen}
         onOpenHeld={onOpenHeld}
