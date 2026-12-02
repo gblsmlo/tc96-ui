@@ -68,7 +68,7 @@ export function RecordPreview7({
             <ReadOnlyTextRow
               fallback={labels.noNumber}
               label={labels.fields.number}
-              value={null}
+              value={record.number}
             />
             <RecordGroupRow label={labels.fields.phase}>
               <SelectProperty
@@ -91,7 +91,7 @@ export function RecordPreview7({
                 onValueChange={(contractId) => onRecordChange({ contractId })}
                 options={contracts}
                 placeholder={labels.noContract}
-                value={record.contractId}
+                value={record.contractId ?? null}
                 variant="plain"
               />
             </RecordGroupRow>
@@ -99,12 +99,12 @@ export function RecordPreview7({
               <PersonProperty
                 ariaLabel={labels.fields.responsible}
                 readOnly={locked('responsible')}
-                onValueChange={(responsibleId) => {
-                  if (responsibleId) onRecordChange({ responsibleId })
+                onValueChange={(ownerId) => {
+                  if (ownerId) onRecordChange({ ownerId })
                 }}
                 options={people}
                 placeholder={labels.noResponsible}
-                value={record.responsibleId}
+                value={record.ownerId}
                 variant="plain"
               />
             </RecordGroupRow>
@@ -131,28 +131,32 @@ export function RecordPreview7({
                 variant="plain"
               />
             </RecordGroupRow>
-            <RecordGroupRow label={labels.fields.createdAt}>
-              <DateProperty
-                ariaLabel={labels.fields.createdAt}
-                className={withoutValueIcon}
-                displayLabel={formatTimestamp(record.createdAt)}
-                locale={locale}
-                readOnly
-                value={record.createdAt}
-                variant="plain"
-              />
-            </RecordGroupRow>
-            <RecordGroupRow label={labels.fields.updatedAt}>
-              <DateProperty
-                ariaLabel={labels.fields.updatedAt}
-                className={withoutValueIcon}
-                displayLabel={formatTimestamp(record.updatedAt)}
-                locale={locale}
-                readOnly
-                value={record.updatedAt}
-                variant="plain"
-              />
-            </RecordGroupRow>
+            {record.createdAt ? (
+              <RecordGroupRow label={labels.fields.createdAt}>
+                <DateProperty
+                  ariaLabel={labels.fields.createdAt}
+                  className={withoutValueIcon}
+                  displayLabel={formatTimestamp(record.createdAt)}
+                  locale={locale}
+                  readOnly
+                  value={record.createdAt}
+                  variant="plain"
+                />
+              </RecordGroupRow>
+            ) : null}
+            {record.updatedAt ? (
+              <RecordGroupRow label={labels.fields.updatedAt}>
+                <DateProperty
+                  ariaLabel={labels.fields.updatedAt}
+                  className={withoutValueIcon}
+                  displayLabel={formatTimestamp(record.updatedAt)}
+                  locale={locale}
+                  readOnly
+                  value={record.updatedAt}
+                  variant="plain"
+                />
+              </RecordGroupRow>
+            ) : null}
           </RecordGroup>
         </RecordPreviewBody>
       ) : null}
