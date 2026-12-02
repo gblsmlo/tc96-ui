@@ -47,9 +47,9 @@ export function AreaMetricWidget({
       {...props}
     >
       <CardPanel className="grid gap-4 p-5">
-        <h3 className="truncate font-medium text-sm" id={titleId}>
+        <p className="truncate font-medium text-sm" id={titleId}>
           {label}
-        </h3>
+        </p>
         <div className="flex items-end justify-between gap-4">
           <div className="grid min-w-0 gap-1">
             {caption ? (

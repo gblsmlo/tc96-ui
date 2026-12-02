@@ -274,7 +274,7 @@ export const PlacesTheIconBesideTheLabelAndChildrenBelow: Story = {
   ),
   play: async ({ canvasElement }) => {
     const region = card(canvasElement, 'Total sales')
-    const header = region.querySelector('h3')?.parentElement
+    const header = within(region).getByText('Total sales').parentElement
     await expect(
       header?.querySelector('[data-slot="trend-indicator"]'),
     ).toHaveAttribute('data-direction', 'up')
