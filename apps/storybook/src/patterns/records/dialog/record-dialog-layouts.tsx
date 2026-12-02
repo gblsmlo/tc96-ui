@@ -33,7 +33,7 @@ export interface ComposedRecordDialogProps extends RecordDialogControls {
   open?: boolean
 }
 
-const ProjectPropertyBar = () => {
+export const ProjectPropertyBar = () => {
   const [lead, setLead] = useState<string | null>(null)
   const [priority, setPriority] = useState('none')
   const [status, setStatus] = useState('todo')
@@ -64,6 +64,34 @@ const ProjectPropertyBar = () => {
       />
     </>
   )
+}
+
+export const useRecordDialogDraft = () => {
+  const [open, setOpen] = useState(true)
+  const [title, setTitle] = useState('')
+  const [keepOpen, setKeepOpen] = useState(false)
+
+  const save = async () => {
+    await sleep(1000)
+    if (keepOpen) setTitle('')
+    return true
+  }
+
+  const onOpenChange = (next: boolean) => {
+    setOpen(next)
+    if (!next) setTitle('')
+  }
+
+  return {
+    keepOpen,
+    onOpenChange,
+    open,
+    save,
+    setKeepOpen,
+    setOpen,
+    setTitle,
+    title,
+  }
 }
 
 export const ComposedRecordDialog = ({
@@ -198,7 +226,7 @@ interface FormationProps {
   onChange?: (patch: Partial<ProjectDraft>) => void
 }
 
-const useProjectProperties = (onChange?: FormationProps['onChange']) => {
+export const useProjectProperties = (onChange?: FormationProps['onChange']) => {
   const [draft, setDraft] = useState<ProjectDraft>({
     lead: null,
     priority: 'none',

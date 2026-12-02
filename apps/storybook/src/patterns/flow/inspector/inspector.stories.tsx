@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from '@tc96/ui/select'
 import { Textarea } from '@tc96/ui/textarea'
+import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { inspectorControlArgs } from './inspector-controls.ts'
 import {
@@ -83,7 +84,60 @@ export default meta
 type Story = StoryObj<InspectorStoryArgs>
 
 export const Default: Story = {
-  render: () => <ComposedInspector {...inspectorControlArgs} />,
+  render: () => {
+    const [open, setOpen] = useState(inspectorControlArgs.open)
+    const [tab, setTab] = useState<FlowInspectorTab>(inspectorControlArgs.tab)
+    const [filter, setFilter] = useState<FlowLogFilter>('all')
+
+    return (
+      <>
+        {open ? null : (
+          <div className="flex flex-1 items-center justify-center">
+            <Button onClick={() => setOpen(true)} variant="outline">
+              Ver passo
+            </Button>
+          </div>
+        )}
+        <FlowInspector
+          badge={inspectorControlArgs.badge}
+          build={<FlowInspectorDetails items={stepDetails} />}
+          headerActions={<DeleteStepButton />}
+          icon={<EnvelopeSimpleIcon aria-hidden="true" />}
+          logs={
+            <FlowInspectorLogs
+              emptyActionLabel="Executar uma vez"
+              entries={
+                filter === 'all'
+                  ? sampleLogEntries
+                  : sampleLogEntries.filter(
+                      (entry) => entry.stepId === 'send-email',
+                    )
+              }
+              filter={filter}
+              onEmptyAction={() => {}}
+              onFilterChange={setFilter}
+            />
+          }
+          onClose={() => setOpen(false)}
+          onTabChange={setTab}
+          open={open}
+          status={
+            <FlowInspectorStatus
+              {...lastRun}
+              stats={testRunStats}
+              status={inspectorControlArgs.runStatus}
+            />
+          }
+          tab={tab}
+          title={inspectorControlArgs.title}
+          width={inspectorControlArgs.width}
+        >
+          <Button variant="outline">Editar passo</Button>
+          <Button>Próximo passo</Button>
+        </FlowInspector>
+      </>
+    )
+  },
 }
 
 export const StatusTab: Story = {

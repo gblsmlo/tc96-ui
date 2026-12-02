@@ -402,7 +402,6 @@ export function resolveModule(directory: string, subpath: string) {
 
 export async function checkComposition() {
   const violations: CompositionViolation[] = []
-  const weak: CompositionViolation[] = []
   const rootBarrel = join(patternsDirectory, 'index.ts')
 
   const storyFiles = await walk(storiesRoot, (name) =>
@@ -552,9 +551,9 @@ export async function checkComposition() {
           message: `${label}: ${[edge.parent, edge.child].filter((name) => !facts.appears.has(name)).join(' and ')} never appears as JSX under ${storyFolder}`,
         })
       else if (proof === 'weak')
-        weak.push({
+        violations.push({
           ...entry,
-          message: `${label}: both appear under ${storyFolder} but never nested as declared`,
+          message: `${label}: both appear under ${storyFolder} but no story nests them literally; write the assembly in a story instead of a helper`,
         })
     }
 
@@ -565,25 +564,19 @@ export async function checkComposition() {
         message: `reference ${composition.reference} is not a story id`,
       })
   }
-  return { violations, weak }
+  return violations
 }
 
 if (import.meta.main) {
   const exceptions = JSON.parse(
     await readFile(exceptionsPath, 'utf8'),
   ) as CompositionException[]
-  const result = await checkComposition()
-  const found = withoutExceptions(result.violations, exceptions)
-  const weak = withoutExceptions(result.weak, exceptions)
-  for (const { pattern, message } of weak)
-    console.warn(`warning ${pattern} weak: ${message}`)
+  const found = withoutExceptions(await checkComposition(), exceptions)
   for (const { pattern, rule, message } of found)
     console.error(`${pattern} [${rule}] ${message}`)
   if (found.length) {
-    console.error(
-      `\n${found.length} composition violation(s), ${weak.length} weak edge(s)`,
-    )
+    console.error(`\n${found.length} composition violation(s)`)
     process.exit(1)
   }
-  console.log(`composition: ok (${weak.length} weak edge(s))`)
+  console.log('composition: ok')
 }
