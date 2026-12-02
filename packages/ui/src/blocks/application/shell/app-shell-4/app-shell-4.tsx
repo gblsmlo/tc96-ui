@@ -26,12 +26,21 @@ import { WorkspaceSwitcher } from '../shared/workspace-switcher'
 import { SectionRail, type ShellSection } from './section-rail'
 
 export interface AppShell4Props extends Omit<AppShellBaseProps, 'navigation'> {
+  /**
+   * Notifications listed by the bell in the header; without them the bell is not rendered.
+   */
   notifications?: ShellNotification[]
+  /** Called by the mark-all-read action of the notifications. */
   onMarkAllRead?: () => void
+  /** Called with the href of the page picked in the search dialog. */
   onNavigate?: (href: string) => void
+  /** Called with the id of the notification that was picked. */
   onNotificationSelect?: (notificationId: string) => void
+  /** Called with the id of the section picked in the rail. */
   onSectionChange?: (sectionId: string) => void
+  /** Id of the current section; its navigation fills the second sidebar. */
   sectionId: string
+  /** The sections of the icon rail, each with its own navigation. */
   sections: ShellSection[]
 }
 
@@ -39,6 +48,9 @@ const sidebarWidth = {
   '--sidebar-width': 'calc(var(--sidebar-width-icon) + 16rem)',
 } as CSSProperties
 
+/**
+ * An application shell with two sidebars: an icon rail of sections and a second sidebar with the navigation of the current section, plus search and notifications in the header. Composes COSS sidebar parts, `Separator` and the shared shell pieces. It never routes, fetches or applies a theme: the current section is controlled.
+ */
 export function AppShell4({
   actions,
   breadcrumbs,

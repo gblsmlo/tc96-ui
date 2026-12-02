@@ -46,6 +46,7 @@ const initials = (name: string) => {
   return `${first}${last}`.toUpperCase()
 }
 
+/** The import by OAB step: a single choice of lawyer, then a table of the lawsuits found to select and import. Internal to `LegalRecordDialog`. */
 export function LegalRecordOab({
   className,
   labels,

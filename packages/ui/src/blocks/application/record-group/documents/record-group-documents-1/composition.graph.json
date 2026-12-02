@@ -1,0 +1,73 @@
+{
+  "block": "application/record-group/documents/record-group-documents-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordGroupDocuments1",
+      "from": "@tc96/ui/blocks/application/record-group/documents/record-group-documents-1"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupItem",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "AvatarGroup",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Tooltip",
+      "from": "@tc96/ui/tooltip"
+    },
+    {
+      "id": "MenuSub",
+      "from": "@tc96/ui/menu"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordGroupDocuments1",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroupDocuments1",
+      "child": "RecordGroupItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupItem",
+      "child": "IconFrame",
+      "slot": "leading",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroupDocuments1",
+      "child": "AvatarGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroupDocuments1",
+      "child": "Tooltip",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroupDocuments1",
+      "child": "MenuSub",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-group-documents-recordgroupdocuments1--default"
+}

@@ -1,0 +1,33 @@
+{
+  "block": "application/navbar/navbar-4",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Navbar4",
+      "from": "@tc96/ui/blocks/application/navbar/navbar-4"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/ui/switch"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Navbar4",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar4",
+      "child": "Switch",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-navbar-navbar4--default"
+}

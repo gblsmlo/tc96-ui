@@ -45,6 +45,7 @@ function layout(nodes: Flow4Node[], links: Flow4Props['links']) {
   return { height, positions, width }
 }
 
+/** Impact map of metrics and initiatives: a vertical tree where each node shows its kind, title, owner, progress and value, and links draw the edges. Composes `StateSurface`, `Avatar`, `Badge`, `Button` and `Progress`, and lays the tree out with `tidyTree`. Renders a section, not a page. It never fetches: the app passes the nodes, owns the selection and refreshes the data. Loading, error and empty are its own; the precedence is `pending`, then `error`, then empty. */
 export function Flow4({
   className,
   error = false,

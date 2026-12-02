@@ -1,0 +1,63 @@
+{
+  "block": "application/onboarding/onboarding-3",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Onboarding3",
+      "from": "@tc96/ui/blocks/application/onboarding/onboarding-3"
+    },
+    {
+      "id": "Dialog",
+      "from": "@tc96/ui/dialog"
+    },
+    {
+      "id": "DialogPopup",
+      "from": "@tc96/ui/dialog"
+    },
+    {
+      "id": "DialogHeader",
+      "from": "@tc96/ui/dialog"
+    },
+    {
+      "id": "DialogPanel",
+      "from": "@tc96/ui/dialog"
+    },
+    {
+      "id": "DialogFooter",
+      "from": "@tc96/ui/dialog"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Onboarding3",
+      "child": "Dialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Dialog",
+      "child": "DialogPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "DialogPopup",
+      "child": "DialogHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "DialogPopup",
+      "child": "DialogPanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "DialogPopup",
+      "child": "DialogFooter",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-onboarding-onboarding3--default"
+}

@@ -53,6 +53,10 @@ const toCommandGroups = (items: Navbar7SearchItem[]): CommandEntryGroup[] => {
   return [...groups].map(([value, entries]) => ({ items: entries, value }))
 }
 
+/**
+ * Command dialog of Navbar7 that searches grouped items and reports the chosen
+ * id.
+ */
 export function Navbar7Search({
   items,
   labels,

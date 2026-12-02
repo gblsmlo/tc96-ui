@@ -65,15 +65,32 @@ export interface RichTextEditor2NavbarContext {
 }
 
 export interface RichTextEditor2Props {
+  /** Merged into the root classes. */
   className?: string
+  /** Initial page settings: full width, locked and small text. */
   defaultSettings?: Partial<RichTextEditor2Settings>
+  /**
+   * The initial document; the editor owns it afterwards and reports changes through `onChange`.
+   */
   defaultValue?: RichTextValue
+  /**
+   * A node, or a function receiving the context, rendered above the page; the block never renders its own navbar.
+   */
   navbar?: ReactNode | ((context: RichTextEditor2NavbarContext) => ReactNode)
+  /** Overrides the texts of the block; `blockKinds` merges key by key. */
   labels?: Partial<Omit<RichTextEditor2Labels, 'blockKinds'>> & {
     blockKinds?: Partial<RichTextEditor2Labels['blockKinds']>
   }
+  /**
+   * Called with the document `saveDelay` milliseconds after the last change.
+   */
   onSave?: (value: RichTextValue) => void
+  /** Called with the settings whenever one changes. */
   onSettingsChange?: (settings: RichTextEditor2Settings) => void
+  /**
+   * People offered by the `@` mention menu; without them `@` opens nothing.
+   */
   people?: RichTextEditor2Person[]
+  /** Milliseconds of quiet before `onSave` runs. */
   saveDelay?: number
 }

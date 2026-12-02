@@ -1,0 +1,109 @@
+{
+  "block": "application/settings/account/settings-account-2",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "SettingsAccount2",
+      "from": "@tc96/ui/blocks/application/settings/account/settings-account-2"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "Gauge",
+      "from": "@tc96/ui/gauge"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableRow",
+      "from": "@tc96/ui/table"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "TableRow",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsAccount2",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "Gauge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsAccount2",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-settings-account-settings2--default"
+}

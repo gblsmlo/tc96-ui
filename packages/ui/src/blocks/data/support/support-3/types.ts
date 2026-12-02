@@ -74,13 +74,30 @@ export type Support3LabelsOverride = Partial<
 }
 
 export interface Support3Props extends GridFormatProps, GridLoadProps {
+  /** Merged into the root classes. */
   className?: string
+  /** Overrides the texts of the block; `columns` merges key by key. */
   labels?: Support3LabelsOverride
+  /** Called by the switch; without it the switch is disabled. */
   onEnabledChange?: (ruleId: string, enabled: boolean) => void
+  /**
+   * Restaurar ordem renders in the toolbar only with it, and not while
+   * `pending` or `error`.
+   */
   onResetOrder?: () => void
+  /** Called when `rowActions` changes. */
   onRowAction?: (actionId: string, ruleId: string) => void
+  /**
+   * Called once per drop with `{ ruleId, fromIndex, toIndex, overRuleId }`; a
+   * cancelled drag reports nothing. Without it the handles render disabled.
+   */
   onRuleMove?: (move: Support3RuleMove) => void
+  /** Enables Restaurar ordem. */
   orderChanged?: boolean
+  /** The row menu renders only with both. */
   rowActions?: Support3RowAction[]
+  /**
+   * The rules in evaluation order. The position column is the index plus one.
+   */
   rules: Support3Rule[]
 }

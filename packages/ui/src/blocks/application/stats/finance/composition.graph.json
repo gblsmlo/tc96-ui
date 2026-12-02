@@ -1,0 +1,43 @@
+{
+  "block": "application/stats/finance",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "StatsFinance",
+      "from": "@tc96/ui/blocks/application/stats/finance"
+    },
+    {
+      "id": "Grid",
+      "from": "@tc96/ui/grid"
+    },
+    {
+      "id": "MetricWidget",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "StatsFinance",
+      "child": "Grid",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Grid",
+      "child": "MetricWidget",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "StatsFinance",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-stats-finance--default"
+}

@@ -138,30 +138,74 @@ export interface Support1Props
   extends GridFormatProps,
     GridLoadProps,
     GridViewProps {
+  /** Merged into the root classes. */
   className?: string
+  /**
+   * Controls the visible columns; a column is hidden only when its value is
+   * `false`.
+   */
   columnVisibility?: Support1ColumnVisibility
+  /** Row height. */
   density?: Support1Density
+  /**
+   * Overrides the texts of the block; `columns`, `priorities`, `queues` and
+   * `statuses` merge key by key. Keep the object stable, because the columns
+   * are rebuilt when it changes.
+   */
   labels?: Support1LabelsOverride
+  /**
+   * Called by an owner of Atribuir responsável; the item renders only with it
+   * and at least one owner.
+   */
   onAssignOwner?: (ticketIds: string[], ownerId: string) => void
+  /** Called once per change, from Exibição > Colunas or from a column menu. */
   onColumnVisibilityChange?: (visibility: Support1ColumnVisibility) => void
+  /** Renders the Novo chamado button. */
   onCreate?: () => void
+  /**
+   * With it, `density` is controlled and Exibição > Altura das linhas reports
+   * here.
+   */
   onDensityChange?: (density: Support1Density) => void
+  /** Renders the Exportar CSV button. */
   onExport?: () => void
+  /** Called by the footer selector; the page goes back to the first. */
   onPageSizeChange?: (pageSize: number) => void
+  /** Called by the queue filter and by Limpar filtros. */
   onQueueChange?: (queue: Support1Queue | null) => void
+  /** The row menu column renders only with it and a non-empty `rowActions`. */
   onRowAction?: (actionId: string, ticketId: string) => void
+  /** Renders Salvar visão at the end of Exibição. */
   onSaveView?: () => void
+  /** Called on every selection change, Limpar seleção included. */
   onSelectedIdsChange?: (ticketIds: string[]) => void
+  /**
+   * Called once per sort change, from Exibição > Ordenação or from a column
+   * menu.
+   */
   onSortChange?: (sort: Support1Sort | null) => void
+  /** Called by the status filter and by Limpar filtros. */
   onStatusChange?: (status: Support1Status | null) => void
+  /** Called by a status of Atualizar status; the item renders only with it. */
   onStatusUpdate?: (ticketIds: string[], status: Support1Status) => void
+  /** The items of the Atribuir responsável submenu of the `ActionBar`. */
   owners?: Support1Person[]
+  /** Controls the rows per page. */
   pageSize?: number
+  /** The options of Linhas por página. */
   pageSizeOptions?: readonly number[]
+  /** Controls the queue filter of Exibição > Fila; `null` is Todas as filas. */
   queue?: Support1Queue | null
+  /** The items of the row menu. */
   rowActions?: Support1RowAction[]
+  /** Controls the selected ticket ids. */
   selectedIds?: string[]
+  /** Controls the sort. */
   sort?: Support1Sort | null
+  /**
+   * Controls the status filter of Exibição > Status; `null` is Todos os status.
+   */
   status?: Support1Status | null
+  /** The rows. Keep the array stable between renders. */
   tickets: Support1Ticket[]
 }

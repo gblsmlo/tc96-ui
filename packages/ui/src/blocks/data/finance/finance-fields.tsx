@@ -47,6 +47,7 @@ const amountNameOf = (
     direction,
   )
 
+/** Renders the amount value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceAmountField({
   cents,
   context,
@@ -56,9 +57,13 @@ export function FinanceAmountField({
   onCommit,
 }: Readonly<
   RecordFieldProps & {
+    /** Amount in integer cents. */
     cents: number
+    /** Whether the amount is money in or money out. */
     direction?: FinanceDirection
+    /** Whether the saved view has a name. */
     named?: boolean
+    /** Called with the edited value when the user commits it. */
     onCommit?: (cents: number) => void
   }
 >) {
@@ -127,6 +132,7 @@ export function FinanceAmountField({
   )
 }
 
+/** Renders the due value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceDueField({
   context,
   label,
@@ -135,8 +141,11 @@ export function FinanceDueField({
   value,
 }: Readonly<
   RecordFieldProps & {
+    /** Called with the new value when the user changes it. */
     onChange?: (dueOn: string) => void
+    /** Marks the value as overdue. */
     overdue?: boolean
+    /** The current value. */
     value: string
   }
 >) {
@@ -169,11 +178,17 @@ export function FinanceDueField({
   )
 }
 
+/** Renders the date value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceDateField({
   context,
   label,
   value,
-}: Readonly<RecordFieldProps & { value: string | null }>) {
+}: Readonly<
+  RecordFieldProps & {
+    /** The current value. */
+    value: string | null
+  }
+>) {
   return (
     <DataDate
       ariaLabel={label}
@@ -186,9 +201,13 @@ export function FinanceDateField({
   )
 }
 
+/** Renders the tone text value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceToneTextField({
   value,
-}: Readonly<{ value: FinanceToneText | null }>) {
+}: Readonly<{
+  /** The current value. */
+  value: FinanceToneText | null
+}>) {
   if (!value) return null
   return (
     <span
@@ -201,9 +220,13 @@ export function FinanceToneTextField({
   )
 }
 
+/** Renders the text value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceTextField({
   value,
-}: Readonly<{ value: number | string | null }>) {
+}: Readonly<{
+  /** The current value. */
+  value: number | string | null
+}>) {
   if (value === null || value === '') return null
   return (
     <span className="block min-w-0 truncate" title={String(value)}>
@@ -212,6 +235,7 @@ export function FinanceTextField({
   )
 }
 
+/** Renders the stage value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceStageField({
   context,
   fallbackToCanEdit = false,
@@ -220,11 +244,17 @@ export function FinanceStageField({
   record,
   value,
 }: Readonly<{
+  /** What the block or part is showing: the context of the record. */
   context: FinanceFieldContext
+  /** Lets the member edit when the record does not say whether it is editable. */
   fallbackToCanEdit?: boolean
+  /** Accessible name of the element. */
   label: string
+  /** Options of the control as `{ id, label }` items. */
   options: readonly FinanceStageOption[]
+  /** The record of the row. */
   record: { canEdit?: boolean; canEditStatus?: boolean; id: string }
+  /** The current value. */
   value: string | null
 }>) {
   const { onStageChange } = context
@@ -253,6 +283,7 @@ export function FinanceStageField({
   )
 }
 
+/** Renders the owner value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceOwnerField({
   context,
   label,
@@ -260,7 +291,9 @@ export function FinanceOwnerField({
   value,
 }: Readonly<
   RecordFieldProps & {
+    /** Called with the new value when the user changes it. */
     onChange?: (ownerId: string) => void
+    /** The current value. */
     value: string | null
   }
 >) {
@@ -282,6 +315,7 @@ export function FinanceOwnerField({
   )
 }
 
+/** Renders the catalog value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceCatalogField({
   context,
   label,
@@ -289,7 +323,9 @@ export function FinanceCatalogField({
   value,
 }: Readonly<
   RecordFieldProps & {
+    /** Options of the control as `{ id, label }` items. */
     options: readonly FinanceOption[]
+    /** The current value. */
     value: string | null
   }
 >) {
@@ -304,6 +340,7 @@ export function FinanceCatalogField({
   )
 }
 
+/** Renders the select value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceSelectField({
   emptyLabel,
   context,
@@ -313,9 +350,13 @@ export function FinanceSelectField({
   value,
 }: Readonly<
   RecordFieldProps & {
+    /** Text shown when there is no value. */
     emptyLabel: string
+    /** Called with the new value when the user changes it. */
     onChange?: (id: string | null) => void
+    /** Options of the control as `{ id, label }` items. */
     options: readonly FinanceAccountOption[]
+    /** The current value. */
     value: string | null
   }
 >) {

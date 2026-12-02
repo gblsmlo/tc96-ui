@@ -34,6 +34,21 @@ export const defaultTeam2ColumnVisibility: Team2ColumnVisibility = {
 
 const defaultPageSizeOptions = [10, 20, 50]
 
+/**
+ * A member table on the collection Data Table (a semantic `<table>`), the same
+ * screen as `Team1`: avatar with presence, role, team, rating, last seen,
+ * activity and join date, with a toolbar that holds the heading and one
+ * settings menu (sort, displayed columns, row height, filters and save) and a
+ * footer with the page size. Reach for it on a team or people screen where each
+ * person has a few measurable properties.
+ *
+ * It is a section, not a page: it renders no `main` landmark. The heading is
+ * the toolbar's: the `left` slot of one `CollectionToolbar` carries
+ * `labels.title` as the only `h2` and `labels.summary` (the member count after
+ * the filters) as its description, and the `right` slot the `ViewSettings`,
+ * whose sections are `DataGridSortSubmenu`, `DataTableColumnsSubmenu` and
+ * `DataGridDensitySubmenu` and two `FilterRadioSubmenu`s.
+ */
 export function Team2({
   className,
   columnVisibility,

@@ -37,6 +37,13 @@ const actionTypeIcons: Record<SettingsCatalog6ActionType, Icon> = {
   proposal: FileTextIcon,
 }
 
+/**
+ * Next actions section: the required actions of each open stage, each with a
+ * required switch and a row menu, plus a switch that blocks stage changes while
+ * required actions are open. Composes `SettingsSection`, `SettingsCollapsed`,
+ * `SettingsRow` and `Switch`. It takes prepared data, calls the handlers and
+ * never fetches, filters or stores anything.
+ */
 export function SettingsCatalog6({
   error,
   onRetry,

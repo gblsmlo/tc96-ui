@@ -33,6 +33,11 @@ const methods: Navbar10Method[] = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
 
 const methodItems = methods.map((method) => ({ label: method, value: method }))
 
+/**
+ * API console header with a logo, a service switcher, a request bar (method
+ * select, path input and send button) and an account menu. Composes Select,
+ * Input, Menu and Avatar; it never sends the request itself.
+ */
 export function Navbar10({
   className,
   labels: labelsProp,

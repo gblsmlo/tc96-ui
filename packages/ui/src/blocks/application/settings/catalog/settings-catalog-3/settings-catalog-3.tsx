@@ -82,6 +82,12 @@ function RuleItem({ labels, onRuleAction, rule }: Readonly<RuleItemProps>) {
   )
 }
 
+/**
+ * Automation rules section: each rule reads as a "when ... then ..." pair with
+ * a row menu. Composes `SettingsSection`, `Group`, `Badge` and `StateSurface`.
+ * It takes prepared data, calls the handlers and never fetches, filters or
+ * stores anything.
+ */
 export function SettingsCatalog3({
   error,
   onRetry,

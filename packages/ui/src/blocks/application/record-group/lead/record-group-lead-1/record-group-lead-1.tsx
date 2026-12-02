@@ -23,15 +23,20 @@ import {
 export type RecordGroupLead1Field = 'interest' | 'urgency'
 
 export interface RecordGroupLead1Record {
+  /** Value of the chosen interest, or null. */
   interest: string | null
+  /** Value of the chosen urgency, or null. */
   urgency: string | null
 }
 
 export type RecordGroupLead1Changes = Partial<RecordGroupLead1Record>
 
 export interface RecordGroupLead1Link {
+  /** Destination of the link row. */
   href: string
+  /** Text of the link row. */
   label: string
+  /** Muted text shown at the end of the row. */
   meta?: string
 }
 
@@ -47,10 +52,15 @@ export type RecordGroupLead1LabelsOverride = Partial<
 > & { fields?: Partial<RecordGroupLead1Labels['fields']> }
 
 export interface RecordGroupLead1Props extends RecordGroupBlockProps {
+  /** Interest and urgency options; built with `createRecordGroupLead1Catalog`. */
   catalog?: RecordGroupLead1Catalog
+  /** Overrides for the default English labels; `fields` merges per key. */
   labels?: RecordGroupLead1LabelsOverride
+  /** Record the stage produced; the row is hidden when omitted. */
   link?: RecordGroupLead1Link
+  /** Called with the part of the record that changed. */
   onRecordChange: (changes: RecordGroupLead1Changes) => void
+  /** Current interest and urgency. */
   record: RecordGroupLead1Record
 }
 
@@ -68,6 +78,7 @@ export const defaultRecordGroupLead1Labels: RecordGroupLead1Labels = {
   title: enVocabularyLabels.property.stage,
 }
 
+/** The work of the current lead stage in a `RecordGroup` with no count: interest and urgency as editable select properties in `RecordGroupRow` rows, then a `RecordGroupLink` to the record the stage produced. It holds no state; edits leave through `onRecordChange`. */
 export function RecordGroupLead1({
   catalog = defaultRecordGroupLead1Catalog,
   labels: labelsProp,

@@ -1,0 +1,63 @@
+{
+  "block": "application/settings/preference/settings-preference-3",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsPreference3",
+      "from": "@tc96/ui/blocks/application/settings/preference/settings-preference-3"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Select",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "SelectGroupLabel",
+      "from": "@tc96/ui/select"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsPreference3",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Select",
+      "slot": "endSlot",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Select",
+      "child": "SelectGroupLabel",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-settings-preference-settings3--default"
+}

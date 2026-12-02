@@ -1,0 +1,143 @@
+{
+  "block": "data/support/support-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Support1",
+      "from": "@tc96/ui/blocks/data/support/support-1"
+    },
+    {
+      "id": "ActionBar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarDescription",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarHeading",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarTitle",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGrid",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridColumnsSubmenu",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridDensitySubmenu",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridPagination",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridSortSubmenu",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettings",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Support1",
+      "child": "ActionBar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support1",
+      "child": "CollectionToolbarHeading",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support1",
+      "child": "DataGrid",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support1",
+      "child": "DataGridColumnsSubmenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support1",
+      "child": "DataGridDensitySubmenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support1",
+      "child": "DataGridSortSubmenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support1",
+      "child": "ViewSettings",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support1",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support1",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbarHeading",
+      "child": "CollectionToolbarDescription",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbarHeading",
+      "child": "CollectionToolbarTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "DataGrid",
+      "child": "DataGridPagination",
+      "slot": "footer",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ViewSettings",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-support-support1--default"
+}

@@ -14,6 +14,12 @@ import { defaultSettingsRolePermission1Labels } from './labels'
 import { SettingsRolePermission1Skeleton } from './settings-role-permission-1-skeleton'
 import type { SettingsRolePermission1Props } from './types'
 
+/**
+ * Permissions section: a role select in the header and one card per capability
+ * with a switch. Composes `SettingsSection`, `Switch` and `StateSurface`. It
+ * takes prepared data, calls the handlers and never fetches, filters or stores
+ * anything.
+ */
 export function SettingsRolePermission1({
   error,
   onRetry,

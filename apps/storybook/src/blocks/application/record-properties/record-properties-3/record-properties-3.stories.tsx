@@ -1,31 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   createRecordProperties3Catalog,
-  RecordProperties3 as RecordProperties3Block,
+  RecordProperties3,
 } from '@tc96/ui/blocks/application/record-properties/record-properties-3'
 import {
   taskCatalogLabels,
+  taskProperties,
   taskPropertiesLabels,
-  useTaskProperties,
 } from '../fixtures/task-properties.tsx'
 
-const catalog = createRecordProperties3Catalog(taskCatalogLabels)
-
-function TaskProperties() {
-  const items = useTaskProperties('badge')
-
-  return (
-    <RecordProperties3Block
-      ariaLabel="Propriedades da tarefa"
-      catalog={catalog}
-      items={items}
-      labels={taskPropertiesLabels}
-    />
-  )
-}
-
 const meta = {
-  component: TaskProperties,
+  args: {
+    ariaLabel: 'Propriedades da tarefa',
+    catalog: createRecordProperties3Catalog(taskCatalogLabels),
+    items: taskProperties('badge'),
+    labels: taskPropertiesLabels,
+  },
+  component: RecordProperties3,
   decorators: [
     (Story) => (
       <div className="w-150 max-w-full">
@@ -34,21 +25,13 @@ const meta = {
     ),
   ],
   parameters: { layout: 'centered' },
-  tags: ['!autodocs'],
   title: 'Blocks/Application/Record Properties/RecordProperties3',
-} satisfies Meta<typeof TaskProperties>
+} satisfies Meta<typeof RecordProperties3>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const RecordProperties3: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Label and value rows whose values are badges. A row never shows a label icon and a value icon together: the catalog (`createRecordProperties3Catalog`) gives no icon to Status, Prioridade, Responsável and the dates, whose badge starts with the option icon or the avatar, and keeps it on Tipo and Tags, whose badge has none. The rows start `pending`, with a skeleton named by `labels.loadingValue`, until the mocked request returns the task.',
-      },
-    },
-  },
+export const Default: Story = {
+  name: 'RecordProperties3',
 }

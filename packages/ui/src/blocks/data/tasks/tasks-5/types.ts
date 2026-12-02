@@ -19,6 +19,11 @@ export interface Tasks5CreateOption extends TasksOption {
 
 export interface Tasks5Props
   extends Omit<TasksBaseProps<Tasks5Labels, TasksTableMode>, 'onCreate'> {
+  /** The kinds of task the Nova tarefa menu offers. */
   createOptions?: Tasks5CreateOption[]
+  /**
+   * Renders the Nova tarefa button; called with the chosen kind id, or with no
+   * argument when the button has no menu.
+   */
   onCreate?: (optionId?: string) => void
 }

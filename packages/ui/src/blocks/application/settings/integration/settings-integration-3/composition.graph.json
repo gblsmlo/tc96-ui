@@ -1,0 +1,89 @@
+{
+  "block": "application/settings/integration/settings-integration-3",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsIntegration3",
+      "from": "@tc96/ui/blocks/application/settings/integration/settings-integration-3"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/ui/switch"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableRow",
+      "from": "@tc96/ui/table"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsSectionHeader",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsIntegration3",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableRow",
+      "child": "Switch",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-settings-integration-settings3--default"
+}

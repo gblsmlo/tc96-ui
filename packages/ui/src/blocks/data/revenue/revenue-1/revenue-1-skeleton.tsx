@@ -13,7 +13,20 @@ const columns = [
 ]
 const grid = 'grid grid-cols-[1.5rem_3fr_1.5fr_1.5fr_1.5fr_1.5fr_1fr] gap-4'
 
-export function Revenue1Skeleton({ label }: Readonly<{ label: string }>) {
+/**
+ * Loading placeholder of `Revenue1`: skeleton shapes laid out like its content,
+ * announced to screen readers with `label`. `Revenue1` renders it while
+ * `pending` is set.
+ */
+export function Revenue1Skeleton({
+  label,
+}: Readonly<{
+  /**
+   * Accessible name announced while the skeleton is shown; the block passes
+   * `labels.loading`.
+   */
+  label: string
+}>) {
   return (
     <GridLoadSkeleton className="grid gap-4" label={label}>
       <div className="flex items-center justify-between gap-2">

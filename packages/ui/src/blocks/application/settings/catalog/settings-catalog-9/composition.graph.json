@@ -1,0 +1,83 @@
+{
+  "block": "application/settings/catalog/settings-catalog-9",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "SettingsCatalog9",
+      "from": "@tc96/ui/blocks/application/settings/catalog/settings-catalog-9"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "IconLabelProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsCollapsed",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsSectionHeader",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "IconLabelProperty",
+      "slot": "endSlot",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsCollapsed",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsCatalog9",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsCatalog9",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-settings-catalog-settings9--default"
+}

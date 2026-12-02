@@ -50,6 +50,7 @@ export const documents1UploadOf = (
 export const documents1Opens = (item: Documents1Record) =>
   documents1UploadOf(item) === null
 
+/** Renders the type icon of a `Documents1` record. Takes prepared values and never fetches. */
 export function Documents1TypeIcon({ context, item }: FieldProps) {
   const type = documents1TypeOf(item)
   const TypeIcon = documents1TypeIcons[type]
@@ -65,6 +66,7 @@ export function Documents1TypeIcon({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the pinned mark of a `Documents1` record. Takes prepared values and never fetches. */
 export function Documents1PinnedMark({ context, item }: FieldProps) {
   if (!item.pinned) return null
   return (
@@ -79,6 +81,7 @@ export function Documents1PinnedMark({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the upload state part of `Documents1`. Takes prepared data through props; it never fetches or persists. */
 export function Documents1UploadState({ context, item }: FieldProps) {
   const upload = documents1UploadOf(item)
   const { labels } = context
@@ -117,6 +120,7 @@ export function Documents1UploadState({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the name value of a `Documents1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents1NameField({ context, item }: FieldProps) {
   return (
     <span className="flex min-w-56 max-w-96 items-center gap-2">
@@ -132,6 +136,7 @@ export function Documents1NameField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the type value of a `Documents1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents1TypeField({ context, item, variant }: FieldProps) {
   const { labels } = context
   return (
@@ -149,6 +154,7 @@ export function Documents1TypeField({ context, item, variant }: FieldProps) {
   )
 }
 
+/** Renders the access value of a `Documents1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents1AccessField({ context, item, variant }: FieldProps) {
   const { labels } = context
   return (
@@ -166,12 +172,16 @@ export function Documents1AccessField({ context, item, variant }: FieldProps) {
   )
 }
 
+/** Renders the created by value of a `Documents1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents1CreatedByField({
   avatarOnly,
   context,
   item,
   variant,
-}: FieldProps & { avatarOnly?: boolean }) {
+}: FieldProps & {
+  /** Shows only the avatar, without the name. */
+  avatarOnly?: boolean
+}) {
   const { labels, people } = context
   return (
     <DataOwner
@@ -185,6 +195,7 @@ export function Documents1CreatedByField({
   )
 }
 
+/** Renders the created at value of a `Documents1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents1CreatedAtField({
   context,
   item,
@@ -206,6 +217,7 @@ export function Documents1CreatedAtField({
 export const documents1SizeOf = (item: Documents1Record) =>
   item.kind === 'file' ? item.size : null
 
+/** Renders the size value of a `Documents1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents1SizeField({ context, item }: FieldProps) {
   const size = documents1SizeOf(item)
   return (
@@ -221,6 +233,7 @@ export function Documents1SizeField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the linked to value of a `Documents1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents1LinkedToField({ context, item }: FieldProps) {
   return (
     <span

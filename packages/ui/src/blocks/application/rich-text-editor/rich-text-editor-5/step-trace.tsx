@@ -7,10 +7,18 @@ import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import type { RunState } from './use-assistant-run'
 
+/**
+ * The trace of the steps an assistant run goes through, each with its state.
+ */
 export function StepTrace({
   label,
   run,
-}: Readonly<{ label: string; run: RunState }>): ReactElement | null {
+}: Readonly<{
+  /** Accessible name of the element. */
+  label: string
+  /** State of the current assistant run, if any. */
+  run: RunState
+}>): ReactElement | null {
   if (run.steps.length === 0) return null
   const lastIndex = run.steps.length - 1
   return (

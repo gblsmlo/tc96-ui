@@ -1,9 +1,13 @@
 import type { ReactElement } from 'react'
 
 export interface ChartTooltipProps {
+  /** Whether the tooltip is visible. */
   active?: boolean
+  /** Formats each value shown in the tooltip. */
   formatValue: (value: number) => string
+  /** Accessible name of the element. */
   label?: unknown
+  /** Data of the hovered point, as provided by the chart. */
   payload?: readonly {
     color?: string
     name?: unknown
@@ -11,6 +15,7 @@ export interface ChartTooltipProps {
   }[]
 }
 
+/** Tooltip content for Recharts charts that formats each value. */
 export function ChartTooltip({
   active,
   formatValue,
@@ -40,9 +45,13 @@ export function ChartTooltip({
   )
 }
 
+/** Inline legend of colored swatches and labels. */
 export function ChartLegend({
   items,
-}: Readonly<{ items: readonly { color: string; label: string }[] }>) {
+}: Readonly<{
+  /** Entries to render. */
+  items: readonly { color: string; label: string }[]
+}>) {
   return (
     <ul className="m-0 flex list-none flex-wrap justify-center gap-x-4 gap-y-1 p-0 text-muted-foreground text-xs">
       {items.map((item) => (

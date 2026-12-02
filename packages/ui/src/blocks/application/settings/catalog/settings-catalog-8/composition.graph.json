@@ -1,0 +1,93 @@
+{
+  "block": "application/settings/catalog/settings-catalog-8",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "SettingsCatalog8",
+      "from": "@tc96/ui/blocks/application/settings/catalog/settings-catalog-8"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "FlagProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsCollapsed",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsSectionHeader",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "IconFrame",
+      "slot": "startSlot",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "FlagProperty",
+      "slot": "endSlot",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsCollapsed",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsCatalog8",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsCatalog8",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-settings-catalog-settings8--default"
+}

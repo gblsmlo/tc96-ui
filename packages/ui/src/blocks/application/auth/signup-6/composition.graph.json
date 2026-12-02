@@ -1,0 +1,93 @@
+{
+  "block": "application/auth/signup-6",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Signup6",
+      "from": "@tc96/ui/blocks/application/auth/signup-6"
+    },
+    {
+      "id": "AuthPasswordFeedback",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-password-feedback"
+    },
+    {
+      "id": "AuthPasswordField",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-password-field"
+    },
+    {
+      "id": "AuthSplitLayout",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-split-layout"
+    },
+    {
+      "id": "AuthSplitProviders",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-split-providers"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Field",
+      "from": "@tc96/ui/field"
+    },
+    {
+      "id": "Form",
+      "from": "@tc96/ui/form"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/ui/input"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Form",
+      "child": "AuthPasswordFeedback",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "AuthPasswordField",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Signup6",
+      "child": "AuthSplitLayout",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AuthSplitLayout",
+      "child": "AuthSplitProviders",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Form",
+      "child": "Field",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AuthSplitLayout",
+      "child": "Form",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Field",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-auth-register-register6--default"
+}

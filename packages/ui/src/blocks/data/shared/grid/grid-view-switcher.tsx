@@ -11,14 +11,21 @@ import { defaultGridLocale } from './format'
 import type { GridView, GridViewLabels } from './types'
 
 export interface GridViewSwitcherProps {
+  /** Id of the selected view. */
   activeViewId?: string
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: GridViewLabels
+  /** BCP 47 locale used to format dates and numbers. */
   locale?: string
+  /** Called with the new view when the user changes it. */
   onViewChange?: (viewId: string) => void
+  /** Called when the user creates a view. */
   onViewCreate?: () => void
+  /** Views the view switcher offers. */
   views: readonly GridView[]
 }
 
+/** View switcher of a data grid block: the base views with their counts and the saved views. Composes the view switcher pattern. */
 export function GridViewSwitcher({
   activeViewId,
   labels,

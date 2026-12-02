@@ -58,6 +58,12 @@ function AvatarUploadTrigger({
   )
 }
 
+/**
+ * Workspace section: logo, name, URL and time zone, plus a danger section to
+ * delete the workspace. Composes `SettingsSection`, `SettingsRow`, `Avatar`,
+ * `Input`, `InputGroup` and `Select`. It takes prepared data, calls the
+ * handlers and never fetches, filters or stores anything.
+ */
 export function SettingsWorkspace1({
   error,
   onRetry,

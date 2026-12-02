@@ -6,6 +6,12 @@ import { defaultLogin8Labels } from './labels'
 import { MagicLinkForm } from './magic-link-form'
 import type { Login8Props } from './types'
 
+/**
+ * Passwordless sign-in page in two panes: a magic-link e-mail form with stacked
+ * providers on one side and a free `media` on the other. Composed of
+ * `MagicLinkForm` (Alert, Form, Field, Input, Button) and `StackedProviders`.
+ * It never sends the link.
+ */
 export function Login8({
   error,
   fieldErrors,

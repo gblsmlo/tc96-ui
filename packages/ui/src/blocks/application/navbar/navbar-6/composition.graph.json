@@ -1,0 +1,219 @@
+{
+  "block": "application/navbar/navbar-6",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Navbar6",
+      "from": "@tc96/ui/blocks/application/navbar/navbar-6"
+    },
+    {
+      "id": "Breadcrumb",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbList",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbItem",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbPage",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbLink",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbSeparator",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "AvatarGroup",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "AvatarImage",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "AvatarFallback",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "AvatarGroupCount",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuTrigger",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuPopup",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuGroup",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuGroupLabel",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuCheckboxItem",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuRadioGroup",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuRadioItem",
+      "from": "@tc96/ui/menu"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Navbar6",
+      "child": "Breadcrumb",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Breadcrumb",
+      "child": "BreadcrumbList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "BreadcrumbList",
+      "child": "BreadcrumbItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "BreadcrumbItem",
+      "child": "BreadcrumbPage",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "BreadcrumbItem",
+      "child": "BreadcrumbLink",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "BreadcrumbList",
+      "child": "BreadcrumbSeparator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar6",
+      "child": "AvatarGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AvatarGroup",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarImage",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarFallback",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AvatarGroup",
+      "child": "AvatarGroupCount",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar6",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar6",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuTrigger",
+      "child": "Button",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuPopup",
+      "child": "MenuGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuGroup",
+      "child": "MenuGroupLabel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuGroup",
+      "child": "MenuCheckboxItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "MenuGroup",
+      "child": "MenuRadioGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuRadioGroup",
+      "child": "MenuRadioItem",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-navbar-navbar6--default"
+}

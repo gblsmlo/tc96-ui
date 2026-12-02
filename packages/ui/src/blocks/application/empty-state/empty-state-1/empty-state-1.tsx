@@ -17,6 +17,7 @@ import type { EmptyState1Props } from './types'
 const guideClassName =
   'text-sm underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
+/** Empty state for a list or table with no records where an import is the fastest start: a stacked icon, title, description, up to two actions and a list of guide links. Composes `Empty`, `Button` and `renderAnchor`. Renders a section, not a page: no `main` landmark. It keeps no state and never fetches: the app passes the actions and the guides. */
 export function EmptyState1({
   className,
   guides = [],

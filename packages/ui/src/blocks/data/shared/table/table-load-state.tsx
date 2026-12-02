@@ -4,11 +4,19 @@ import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 import type { TableLoadLabels, TableLoadProps } from './types'
 
+/** Loading skeleton of a data table block, announced to assistive tech. Renders no data. */
 export function TableLoadSkeleton({
   children,
   className,
   label,
-}: Readonly<{ children: ReactNode; className?: string; label: string }>) {
+}: Readonly<{
+  /** Content rendered inside the element. */
+  children: ReactNode
+  /** Extra classes merged into the root element. */
+  className?: string
+  /** Accessible name of the element. */
+  label: string
+}>) {
   return (
     <output
       aria-busy="true"

@@ -150,30 +150,6 @@ export const collectionsSteps: FlowStep[] = tidyTree(
   { direction: 'vertical', gap: [48, 88], nodeSize: flowStepNodeSize },
 )
 
-export const collectionsFailedSteps: FlowStep[] = collectionsSteps.map(
-  (step) => {
-    if (step.id === 'reminder')
-      return {
-        ...step,
-        run: {
-          metrics: ['0,6s'],
-          note: 'O Resend recusou o domínio de envio',
-          status: 'failed' as const,
-        },
-      }
-    if (step.id === 'follow-up')
-      return { ...step, run: { status: 'not-run' as const } }
-    return step
-  },
-)
-
-export const collectionsRunningSteps: FlowStep[] = collectionsSteps.map(
-  (step) =>
-    step.id === 'reminder'
-      ? { ...step, run: { status: 'running' as const } }
-      : step,
-)
-
 export const collectionsLogs: FlowLogEntry[] = [
   {
     description: 'Aprovado: 1.842 tokens, US$ 0,031',

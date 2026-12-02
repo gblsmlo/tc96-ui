@@ -1,0 +1,73 @@
+{
+  "block": "application/settings/integration/settings-integration-4",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsIntegration4",
+      "from": "@tc96/ui/blocks/application/settings/integration/settings-integration-4"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsRow",
+      "child": "Badge",
+      "slot": "endSlot",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSectionHeader",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsIntegration4",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsIntegration4",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsIntegration4",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-settings-integration-settings4--default"
+}

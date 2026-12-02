@@ -11,14 +11,21 @@ import { defaultTableLocale } from './format'
 import type { TableView, TableViewLabels } from './types'
 
 export interface TableViewSwitcherProps {
+  /** Id of the selected view. */
   activeViewId?: string
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: TableViewLabels
+  /** BCP 47 locale used to format dates and numbers. */
   locale?: string
+  /** Called with the new view when the user changes it. */
   onViewChange?: (viewId: string) => void
+  /** Called when the user creates a view. */
   onViewCreate?: () => void
+  /** Views the view switcher offers. */
   views: readonly TableView[]
 }
 
+/** View switcher of a data table block: the base views with their counts and the saved views. Composes the view switcher pattern. */
 export function TableViewSwitcher({
   activeViewId,
   labels,

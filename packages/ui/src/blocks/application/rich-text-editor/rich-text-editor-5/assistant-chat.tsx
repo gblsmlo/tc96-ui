@@ -75,28 +75,53 @@ export type AssistantTurn =
   | { id: string; kind: 'task'; prompt: string; run?: RunState | undefined }
 
 export interface AssistantChatProps {
+  /** Id of the finding that is highlighted, if any. */
   activeFindingId: string | null
+  /** Id of the change that is highlighted, if any. */
   activeId: string | null
+  /** Whether the last assistant run can be undone. */
   canUndo: boolean
+  /** The pending changes, in document order. */
   changes: readonly SuggestionChange[]
+  /** Ref attached to the chat root, used to focus the composer. */
   chatRef: RefObject<HTMLElement | null>
+  /** Formats the time of a change; defaults to a numeric date and time. */
   formatTime?: ((date: Date) => string) | undefined
+  /** The texts of the block, already resolved with their defaults. */
   labels: RichTextEditor5Labels
+  /** Called with the change id when its accept button is pressed. */
   onAccept: (id: string) => void
+  /** Called when the accept-all action is confirmed. */
   onAcceptAll: () => void
+  /** Called when the passage chip is dismissed. */
   onClearPassage: () => void
+  /** Called when the dock is collapsed. */
   onCollapse: () => void
+  /** Called with a finding when its go-to action is pressed. */
   onFinding: (finding: RichTextEditor5Finding) => void
+  /** Called with the change id when its reject button is pressed. */
   onReject: (id: string) => void
+  /** Called when the reject-all action is confirmed. */
   onRejectAll: () => void
+  /** Called with the typed request when it is sent. */
   onRequest: (text: string) => void
+  /** Called with a task when it is picked from the menu. */
   onRun: (task: RichTextEditor5Task) => void
+  /**
+   * Called with the change id when its card is selected, to scroll the editor to it.
+   */
   onSelect: (id: string) => void
+  /** Called with `1` or `-1` to move to the next or previous change. */
   onStep: (direction: 1 | -1) => void
+  /** Called when the running task is stopped. */
   onStop: () => void
+  /** Called when the last run is undone. */
   onUndo: () => void
+  /** The selected passage the next request refers to, if any. */
   passage: Passage | null
+  /** State of the current assistant run, if any. */
   run: RunState | null
+  /** The conversation turns, oldest first. */
   turns: readonly AssistantTurn[]
 }
 
@@ -288,6 +313,9 @@ function Review({
   )
 }
 
+/**
+ * The assistant dock: task menu, conversation, step trace, findings and the suggestion review, with a composer.
+ */
 export function AssistantChat(
   props: Readonly<AssistantChatProps>,
 ): ReactElement {

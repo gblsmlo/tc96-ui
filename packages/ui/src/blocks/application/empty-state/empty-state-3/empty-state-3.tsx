@@ -15,6 +15,7 @@ import { useId } from 'react'
 import { defaultEmptyState3Labels } from './labels'
 import type { EmptyState3Props } from './types'
 
+/** Empty state for a first project or document: an icon frame, two actions and a list of starting templates. Composes `Empty`, `Button`, `IconFrame` and the `List` pattern. Renders a section, not a page. It never creates anything: every choice is a callback. */
 export function EmptyState3({
   className,
   icon,

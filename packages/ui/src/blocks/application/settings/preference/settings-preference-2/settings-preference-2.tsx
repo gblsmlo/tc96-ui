@@ -13,6 +13,12 @@ import { defaultSettingsPreference2Labels } from './labels'
 import { SettingsPreference2Skeleton } from './settings-preference-2-skeleton'
 import type { SettingsPreference2Props } from './types'
 
+/**
+ * Language and interface section: selects for language and font size and a
+ * switch for the e-mail summary. Composes `SettingsSection`, `SettingsRow` and
+ * `Switch`. It takes prepared data, calls the handlers and never fetches,
+ * filters or stores anything.
+ */
 export function SettingsPreference2({
   error,
   onRetry,

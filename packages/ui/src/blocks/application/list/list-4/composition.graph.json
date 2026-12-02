@@ -1,0 +1,53 @@
+{
+  "block": "application/list/list-4",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "List4",
+      "from": "@tc96/ui/blocks/application/list/list-4"
+    },
+    {
+      "id": "List",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "List4",
+      "child": "List",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List4",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List4",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List4",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-list-list4--default"
+}

@@ -20,11 +20,17 @@ export interface ShellProject {
 }
 
 export interface ProjectNavProps {
+  /** Accessible name of the project list. */
   label: string
+  /** The projects to list. */
   projects: ShellProject[]
+  /** Renders each project link. */
   renderLink: ShellRenderLink
 }
 
+/**
+ * The list of projects of `AppShell3`, rendered as sidebar menu items through `renderLink`.
+ */
 export function ProjectNav({
   label,
   projects,

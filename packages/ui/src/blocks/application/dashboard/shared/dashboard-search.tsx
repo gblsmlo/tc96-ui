@@ -6,11 +6,15 @@ import {
 } from '@tc96/ui/input-group'
 
 export interface DashboardSearchProps {
+  /** Accessible name and placeholder of the search input. */
   label: string
+  /** Called with the new value. */
   onValueChange: (value: string) => void
+  /** Current search text. */
   value: string
 }
 
+/** Search input that sits in a panel header. */
 export function DashboardSearch({
   label,
   onValueChange,

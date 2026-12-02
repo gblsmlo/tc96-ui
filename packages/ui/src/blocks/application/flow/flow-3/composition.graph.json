@@ -1,0 +1,93 @@
+{
+  "block": "application/flow/flow-3",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Flow3",
+      "from": "@tc96/ui/blocks/application/flow/flow-3"
+    },
+    {
+      "id": "FlowCanvas",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlowCanvasControls",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "CardPanel",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Progress",
+      "from": "@tc96/ui/progress"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Flow3",
+      "child": "FlowCanvas",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FlowCanvas",
+      "child": "FlowCanvasControls",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Flow3",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Flow3",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "CardPanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardPanel",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardPanel",
+      "child": "Progress",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardPanel",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-flow-flow3--default"
+}

@@ -69,9 +69,3 @@ export const publicationRecord: RecordPreview9Record = {
   text: publicationText,
   tribunal: 'TJSP',
 }
-
-export const unlinkedPublicationRecord: RecordPreview9Record = {
-  ...publicationRecord,
-  id: 'publication_0419',
-  lawsuit: null,
-}

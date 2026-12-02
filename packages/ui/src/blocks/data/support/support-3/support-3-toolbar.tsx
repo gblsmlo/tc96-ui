@@ -8,12 +8,24 @@ import { GridToolbar, GridToolbarButton } from '../../shared/grid/grid-toolbar'
 import type { Support3Labels } from './types'
 
 export interface Support3ToolbarProps {
+  /** Description shown under the title in the toolbar heading. */
   description: string
+  /** Resolved texts of the block, with every key present. */
   labels: Support3Labels
+  /** Renders Restaurar ordem; called when it is pressed. */
   onResetOrder?: () => void
+  /**
+   * Whether the order differs from the saved one; Restaurar ordem shows only
+   * then.
+   */
   orderChanged: boolean
 }
 
+/**
+ * Toolbar of `Support3`: the heading on the left and the controls (search, view
+ * settings menu and the action buttons) on the right. The block builds it from
+ * its own props, so it is not meant to be mounted alone.
+ */
 export function Support3Toolbar({
   description,
   labels,

@@ -1,0 +1,79 @@
+{
+  "block": "application/record-dialog/legal",
+  "domains": [
+    "lawtech"
+  ],
+  "nodes": [
+    {
+      "id": "LegalRecordDialog",
+      "from": "@tc96/ui/blocks/application/record-dialog/legal"
+    },
+    {
+      "id": "RecordDialog",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogHeadline",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "List",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataTable",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "LegalRecordDialog",
+      "child": "RecordDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogHeadline",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "LegalRecordDialog",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "LegalRecordDialog",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "LegalRecordDialog",
+      "child": "List",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "LegalRecordDialog",
+      "child": "DataTable",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-dialog-legal--default"
+}

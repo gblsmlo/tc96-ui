@@ -67,6 +67,12 @@ function ControlRow({
   )
 }
 
+/**
+ * Privacy section: controls rendered as rows, each with a switch or an action button,
+ * and an optional Pro or Beta badge. Composes `SettingsSection`, `SettingsRow`,
+ * `Switch`, `Button` and `Badge`. It takes prepared data, calls the handlers
+ * and never fetches, filters or stores anything.
+ */
 export function SettingsSecurity1({
   error,
   onRetry,

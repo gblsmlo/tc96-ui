@@ -48,6 +48,7 @@ function Line({
   )
 }
 
+/** The preview of how an alvará is divided (reimbursements, success fee, sucumbência and remainder), requested through `onPreview` after a delay. Internal to `FinanceRecordDialog`. */
 export function FinanceRecordAlvaraDivision({
   delayMs,
   division,

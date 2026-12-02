@@ -12,18 +12,26 @@ import type {
 } from '../../shared/types'
 
 export interface RecordGroupMetrics1Metric {
+  /** Phosphor icon of the tile. */
   icon?: Icon
+  /** Stable id of the metric. */
   id: string
+  /** Label of the tile. */
   label: string
+  /** Value and maximum of the meter; the tile shows no meter when omitted. */
   progress?: { max: number; value: number }
+  /** Prepared target text. */
   target?: string
+  /** Prepared value of the tile. */
   value: number | string
 }
 
 export type RecordGroupMetrics1Labels = RecordGroupBlockLabels
 
 export interface RecordGroupMetrics1Props extends RecordGroupBlockProps {
+  /** Overrides for the default English labels. */
   labels?: Partial<RecordGroupMetrics1Labels>
+  /** Metrics to show as tiles. */
   metrics: readonly RecordGroupMetrics1Metric[]
 }
 
@@ -34,6 +42,7 @@ export const defaultRecordGroupMetrics1Labels: RecordGroupMetrics1Labels = {
   title: 'Indicators',
 }
 
+/** The numbers of a record in a `RecordGroup` with no count, as `RecordGroupMetric` tiles in two columns of a `RecordGroupMetrics`. The consumer computes and formats every number. */
 export function RecordGroupMetrics1({
   labels: labelsProp,
   metrics,

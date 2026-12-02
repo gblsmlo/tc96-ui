@@ -2,6 +2,11 @@ import { Skeleton } from '@tc96/ui/skeleton'
 
 const rows = ['a', 'b', 'c', 'd', 'e', 'f']
 
+/**
+ * Loading placeholder of SettingsIntegration8: grey bars in the shape of its
+ * sections and rows, shown while `pending` is true. It renders no data and no
+ * handlers.
+ */
 export function SettingsIntegration8Skeleton() {
   return (
     <div className="grid gap-2 rounded-md border p-3">

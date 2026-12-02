@@ -41,6 +41,7 @@ function FactTile({ fact }: Readonly<{ fact: Card1Fact }>) {
   )
 }
 
+/** Card of detail tiles: a grid of label and value pairs, each value optionally followed by a badge, an avatar stack or an icon. Composes `WidgetShell`, `CardPanel`, `AvatarStack` and `IconFrame`. Renders a card, not a page: no `main` landmark. It never fetches, sorts or persists; the app passes prepared facts and owns the retry. */
 export function Card1({
   error,
   onRetry,

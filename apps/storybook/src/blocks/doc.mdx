@@ -113,15 +113,15 @@ Nine pages of the sign in flow, in `Blocks/Application/Auth`, installed under `a
 
 | Block | Install | What it is |
 | --- | --- | --- |
-| **[Login1](?path=/docs/blocks-application-auth-login-login1-api-reference--api-reference)** | `npx @tc96/cli add login-1` | e-mail and password with a show and hide toggle, "remember me", links to recover the password and to sign up, optional providers |
-| **[Login2](?path=/docs/blocks-application-auth-login-login2-api-reference--api-reference)** | `npx @tc96/cli add login-2` | the minimal sign in: e-mail, password with a show and hide toggle and the submit button, with no "remember me", links, providers or logo |
-| **[Otp1](?path=/docs/blocks-application-auth-otp1-api-reference--api-reference)** | `npx @tc96/cli add otp-1` | one input per digit and a Verificar button that is the only way to send the code, with an optional resend whose countdown is yours |
-| **[Signup1](?path=/docs/blocks-application-auth-register-register1-api-reference--api-reference)** | `npx @tc96/cli add signup-1` | name, e-mail, new password with live feedback and a confirmation, optional providers, and a terms notice that is only links |
-| **[Signup2](?path=/docs/blocks-application-auth-register-register2-api-reference--api-reference)** | `npx @tc96/cli add signup-2` | the minimal sign up: name, e-mail, new password with live feedback and a confirmation, and the submit button, with no providers, terms notice, links or logo |
-| **[ResetPassword1](?path=/docs/blocks-application-auth-resetpassword-resetpassword1-api-reference--api-reference)** | `npx @tc96/cli add reset-password-1` | new password with live feedback and a confirmation, and the way back to sign in; the reset token stays in your app |
-| **[ResetPassword2](?path=/docs/blocks-application-auth-resetpassword-resetpassword2-api-reference--api-reference)** | `npx @tc96/cli add reset-password-2` | `ResetPassword1` with a validity timer you control: the time left above the form, and an expired state with a request for a new link |
-| **[ForgotPassword1](?path=/docs/blocks-application-auth-forgotpassword-forgotpassword1-api-reference--api-reference)** | `npx @tc96/cli add forgot-password-1` | an e-mail field that asks for the reset link, and a confirmation that replaces the form when you pass `sent`, with a resend and the way back to sign in |
-| **[ForgotPassword2](?path=/docs/blocks-application-auth-forgotpassword-forgotpassword2-api-reference--api-reference)** | `npx @tc96/cli add forgot-password-2` | the minimal forgot password: the e-mail field and a confirmation that replaces the form when you pass `sent`, with no resend, link back or logo |
+| **[Login1](?path=/docs/blocks-application-auth-login-login1--doc)** | `npx @tc96/cli add login-1` | e-mail and password with a show and hide toggle, "remember me", links to recover the password and to sign up, optional providers |
+| **[Login2](?path=/docs/blocks-application-auth-login-login2--doc)** | `npx @tc96/cli add login-2` | the minimal sign in: e-mail, password with a show and hide toggle and the submit button, with no "remember me", links, providers or logo |
+| **[Otp1](?path=/docs/blocks-application-auth-otp1--doc)** | `npx @tc96/cli add otp-1` | one input per digit and a Verificar button that is the only way to send the code, with an optional resend whose countdown is yours |
+| **[Signup1](?path=/docs/blocks-application-auth-register-register1--doc)** | `npx @tc96/cli add signup-1` | name, e-mail, new password with live feedback and a confirmation, optional providers, and a terms notice that is only links |
+| **[Signup2](?path=/docs/blocks-application-auth-register-register2--doc)** | `npx @tc96/cli add signup-2` | the minimal sign up: name, e-mail, new password with live feedback and a confirmation, and the submit button, with no providers, terms notice, links or logo |
+| **[ResetPassword1](?path=/docs/blocks-application-auth-resetpassword-resetpassword1--doc)** | `npx @tc96/cli add reset-password-1` | new password with live feedback and a confirmation, and the way back to sign in; the reset token stays in your app |
+| **[ResetPassword2](?path=/docs/blocks-application-auth-resetpassword-resetpassword2--doc)** | `npx @tc96/cli add reset-password-2` | `ResetPassword1` with a validity timer you control: the time left above the form, and an expired state with a request for a new link |
+| **[ForgotPassword1](?path=/docs/blocks-application-auth-forgotpassword-forgotpassword1--doc)** | `npx @tc96/cli add forgot-password-1` | an e-mail field that asks for the reset link, and a confirmation that replaces the form when you pass `sent`, with a resend and the way back to sign in |
+| **[ForgotPassword2](?path=/docs/blocks-application-auth-forgotpassword-forgotpassword2--doc)** | `npx @tc96/cli add forgot-password-2` | the minimal forgot password: the e-mail field and a confirmation that replaces the form when you pass `sent`, with no resend, link back or logo |
 
 All nine share one contract:
 
@@ -155,6 +155,6 @@ A copilot page on the COSS `chat` parts and `Composer`, in `Blocks/AI & Agents/A
 
 | Block | Install | What it is |
 | --- | --- | --- |
-| **[AiChat1](?path=/docs/blocks-ai-agents-ai-chat-aichat1-api-reference--api-reference)** | `npx @tc96/cli add ai-chat-1` | thread switcher, context window meter, transcript with reasoning, code and sources, starter prompts, composer with chips, attach, web search, extended thinking, model and voice |
+| **[AiChat1](?path=/docs/blocks-ai-agents-ai-chat-aichat1--doc)** | `npx @tc96/cli add ai-chat-1` | thread switcher, context window meter, transcript with reasoning, code and sources, starter prompts, composer with chips, attach, web search, extended thinking, model and voice |
 
 The block never calls a model: you pass `messages`, grow the last answer while it streams, set `responding` and receive `onSend`, `onStop` and the answer actions.

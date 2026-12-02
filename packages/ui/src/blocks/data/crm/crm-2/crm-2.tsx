@@ -67,6 +67,7 @@ const stageIdOf = (columnId: string) =>
     ? columnId.slice(stageColumnPrefix.length)
     : columnId
 
+/** The leads of a sales team as a Quadro with one column per pipeline stage or as a Tabela, with search, grouping, filters, selection with bulk actions and pagination. Composes the shared data collection, `CollectionPagination`, `ActionBar`, the view settings sections and the text and tags properties. Controlled: it never filters, sorts or pages `leads`; a card drop calls `onStageChange` and the card moves only when `leads` changes. */
 export function Crm2({
   archivedFilter: archivedFilterProp,
   boardHasMore = false,

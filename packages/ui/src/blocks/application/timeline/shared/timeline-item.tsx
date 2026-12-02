@@ -1,13 +1,21 @@
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 
+/** Props of `TimelineItem`. */
 export interface TimelineItemProps {
+  /** The event content beside the marker. */
   children: ReactNode
+  /** Merged into the item classes. */
   className?: string
+  /** Drops the connector line under the marker and the bottom padding. */
   last?: boolean
+  /** The node at the start of the item, usually an avatar. */
   marker: ReactNode
 }
 
+/**
+ * One row of a timeline: a marker with a connector line to the next row, beside the content. It owns layout only.
+ */
 export function TimelineItem({
   children,
   className,

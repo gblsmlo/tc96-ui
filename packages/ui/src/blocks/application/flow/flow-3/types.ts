@@ -43,14 +43,24 @@ export interface Flow3Labels {
 }
 
 export interface Flow3Props {
+  /** Extra classes merged into the root element. */
   className?: string
+  /** Edges between steps, from source to target. */
   connections: Flow3Connection[]
+  /** Renders the error surface with a retry action. */
   error?: boolean
+  /** Overrides any of the block texts. */
   labels?: Partial<Flow3Labels>
+  /** Called with the step id by Aprovar; without it the button is not rendered. */
   onApprove?: (stepId: string) => void
+  /** Called with the step id by Recusar; without it the button is not rendered. */
   onReject?: (stepId: string) => void
+  /** Called by Reexecutar; without it the button is not rendered. */
   onReplay?: () => void
+  /** Called by the retry action of the error surface. */
   onRetry?: () => void
+  /** Renders the skeleton; it wins over `error` and an empty `steps`. */
   pending?: boolean
+  /** Steps of the run with their status; the block only lays them out and counts them. */
   steps: Flow3Step[]
 }

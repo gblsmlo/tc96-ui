@@ -70,9 +70,6 @@ export const initialVersions: readonly RecordGroupDocuments2Version[] = [
   },
 ]
 
-export const versionStatusOf = (version: RecordGroupDocuments2Version) =>
-  version.status
-
 export const versionFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos os status',
@@ -89,9 +86,3 @@ export const versionSortOptions: readonly RecordGroupFilterOption[] = [
   { label: 'Mais recentes', value: 'newest' },
   { label: 'Mais antigas', value: 'oldest' },
 ]
-
-export const compareVersions = (
-  a: RecordGroupDocuments2Version,
-  b: RecordGroupDocuments2Version,
-  sort: string,
-) => (sort === 'oldest' ? a.number - b.number : b.number - a.number)

@@ -78,16 +78,28 @@ export interface RecordDialog1Labels {
 }
 
 export interface RecordDialog1Props {
+  /** Options of the availability picker. */
   availabilityOptions?: readonly PropertyOption[]
+  /** Options of the calendar picker. */
   calendarOptions?: readonly PropertyOption[]
+  /** Class names merged into the dialog popup. */
   className?: string
+  /** Overrides for the visible texts, merged over the defaults. */
   labels?: Partial<RecordDialog1Labels>
+  /** BCP 47 locale that formats dates and numbers. */
   locale?: string
+  /** Called with the values when the user submits; the app saves them. */
   onCreate: (values: RecordDialog1Values) => void | Promise<void>
+  /** Called when the dialog asks to open or close. */
   onOpenChange: (open: boolean) => void
+  /** Whether the dialog is open. */
   open: boolean
+  /** People offered by the person pickers. */
   people: readonly RecordDialog1Person[]
+  /** The day (an ISO instant) and the `HH:mm` window that prefill the date row; read when the dialog mounts and when it closes. */
   slot?: RecordDialog1Slot
+  /** IANA time zone that formats dates; defaults to the viewer zone. */
   timeZone?: string
+  /** Options of the type picker. */
   typeOptions?: readonly PropertyOption[]
 }

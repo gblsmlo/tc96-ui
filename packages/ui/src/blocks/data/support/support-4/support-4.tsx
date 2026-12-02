@@ -24,6 +24,19 @@ type RowDragAnnouncements = NonNullable<
   DataTableProps<Support4Rule>['rowDragAnnouncements']
 >
 
+/**
+ * An ordered list of routing rules on the collection Data Table, a semantic
+ * `<table>`: a drag handle, the position, the rule with its icon and
+ * description, the scope property, the condition, the effect, the matches of
+ * the period, an enabled switch and a row menu. The first rule that matches
+ * wins, so the order is the data. Reach for it wherever a list is evaluated top
+ * to bottom and people reorder it by hand.
+ *
+ * It is a section, not a page: it renders no `main` landmark. The block never
+ * reorders `rules`: a drop or a keyboard move calls `onRuleMove` with the rule,
+ * its position before and after, and the rule it landed on; the consumer moves
+ * the rule and passes the new array.
+ */
 export function Support4({
   className,
   currency,

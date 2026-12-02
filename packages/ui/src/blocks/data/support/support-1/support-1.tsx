@@ -53,6 +53,17 @@ function useControllable<TValue>(
   return [value, setValue]
 }
 
+/**
+ * A support ticket queue on the collection Data Grid: ticket title with code
+ * and opening time, requester, queue, priority, SLA and status, with the
+ * pattern's `ActionBar` floating over the grid while tickets are selected, to
+ * assign an owner or move them, and a footer with the rows per page selector.
+ * Reach for it on a help desk or operations screen where people triage a queue
+ * of items with deadlines.
+ *
+ * It is a section, not a page: it renders no `main` landmark. The toolbar is
+ * one `CollectionToolbar`.
+ */
 export function Support1({
   activeViewId,
   className,

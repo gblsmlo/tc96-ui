@@ -1,0 +1,55 @@
+{
+  "block": "application/record-dialog/record-dialog-5",
+  "domains": [
+    "saas"
+  ],
+  "nodes": [
+    {
+      "id": "RecordDialog5",
+      "from": "@tc96/ui/blocks/application/record-dialog/record-dialog-5"
+    },
+    {
+      "id": "RecordDialog",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogHeadline",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogBarShell",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialog5",
+      "child": "RecordDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogBarShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialogBarShell",
+      "child": "RecordDialogHeadline",
+      "slot": "headline",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialogBarShell",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-dialog-notes-recorddialog5--default"
+}

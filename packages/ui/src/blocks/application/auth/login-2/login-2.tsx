@@ -22,6 +22,12 @@ function toLogin2Values(
   }
 }
 
+/**
+ * Minimal sign-in page: e-mail, password with a show and hide toggle and the
+ * submit button, with no remember-me, links, providers or logo. Composed of the
+ * shared `AuthCard` (Card and Alert), `AuthPasswordField`, and a Form with
+ * Field, Input and Button. It never authenticates.
+ */
 export function Login2({
   error,
   fieldErrors,

@@ -31,6 +31,11 @@ const statusVariant = {
   published: 'success',
 } as const satisfies Record<Navbar5Status, string>
 
+/**
+ * Page editor header with a breadcrumb trail, a collaborator avatar stack, the
+ * publication status badge and a publish button with an optional menu of extra
+ * publish actions. Composes Breadcrumb, Avatar, Badge, Button and Menu.
+ */
 export function Navbar5({
   actions = [],
   breadcrumb,

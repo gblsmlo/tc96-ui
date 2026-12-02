@@ -62,6 +62,7 @@ export {
 const noOwners: NonNullable<Agenda1Props['owners']> = []
 const noEntries: Agenda1Entry[] = []
 
+/** Agenda window of a person or a team: appointments, tasks, due dates and deadlines on the collection calendar (Dia, Semana or Mês) or as a Lista or a Tabela, with period navigation, filters, drag to reschedule and create on an empty slot. Composes the collection toolbar, the calendar event chip and the shared data collection. Controlled: it never fetches, filters or pages `entries`; the app reads the window of the anchor and period (`agenda1Window` gives its bounds) and passes the result. */
 export function Agenda1({
   anchor: anchorProp,
   className,

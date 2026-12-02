@@ -22,6 +22,13 @@ export const defaultSettingsIntegration8PageSizeOptions: readonly number[] = [
   10, 20, 50,
 ]
 
+/**
+ * API integrations section: a paginated data grid with the key, daily calls and
+ * an enable switch of each integration, plus a switch that pauses all. Composes
+ * `DataGrid`, `DataGridPagination`, `Switch` and `StateSurface`. It takes
+ * prepared data, calls the handlers and never fetches, filters or stores
+ * anything.
+ */
 export function SettingsIntegration8({
   allPaused = false,
   className,

@@ -1,6 +1,15 @@
 import { Skeleton } from '@tc96/ui/skeleton'
 
-export function Timeline3Skeleton({ label }: Readonly<{ label: string }>) {
+/** Props of `Timeline3Skeleton`. */
+interface Timeline3SkeletonProps {
+  /** Accessible name of the skeleton. */
+  label: string
+}
+
+/**
+ * The loading placeholder of `Timeline3`, built from skeleton rows. It carries no data.
+ */
+export function Timeline3Skeleton({ label }: Readonly<Timeline3SkeletonProps>) {
   return (
     <output
       aria-busy="true"

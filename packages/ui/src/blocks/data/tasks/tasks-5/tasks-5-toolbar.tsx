@@ -59,32 +59,97 @@ import { tasks5ToggleableColumns } from './tasks-5-options'
 import type { Tasks5CreateOption, Tasks5Labels } from './types'
 
 export interface Tasks5ToolbarProps {
+  /** Id of the person the Responsável filter keeps; `null` when off. */
   assigneeFilter: string | null
+  /**
+   * The filters the Filtrar submenu offers; a filter shows only when it is
+   * listed and its callback is passed.
+   */
   filters: readonly TasksFilterId[]
+  /** The active grouping, `null` for none. */
   groupBy: TasksGroupBy | null
+  /** The groupings the Agrupamento submenu offers. */
   groupBys: readonly TasksGroupBy[]
+  /** The grouping the Kanban uses: Prioridade or Status. */
   kanbanGroupBy: TasksKanbanGroupBy
+  /** Id of the kind the Projeto filter keeps; `null` when off. */
   kindFilter: string | null
+  /**
+   * The task kinds: the options of Projeto in a row, in the filter and in the
+   * action bar.
+   */
   kinds: readonly TasksOption[]
+  /** Resolved texts of the block, with every key present. */
   labels: Tasks5Labels
+  /**
+   * Whether the data is loading; the toolbar keeps its heading and hides the
+   * controls.
+   */
   loading: boolean
+  /** The layout in use. */
   mode: TasksTableMode
+  /**
+   * The layouts the layout tabs offer, in the order Lista, Kanban, Tabela; with
+   * fewer than two the tabs do not render.
+   */
   modes: readonly TasksTableMode[]
+  /**
+   * Renders the Responsável filter; called with the chosen person id, or `null`
+   * to clear it.
+   */
   onAssigneeFilterChange?: (assigneeId: string | null) => void
+  /**
+   * The kinds of task the Nova tarefa menu offers; the button renders as a menu
+   * only when there is more than one.
+   */
   createOptions: readonly Tasks5CreateOption[]
+  /** Renders the primary create button; called when it is pressed. */
   onCreate?: (optionId?: string) => void
+  /** Called when the Agrupamento submenu changes the grouping. */
   onGroupByChange: (groupBy: TasksGroupBy | null) => void
+  /**
+   * Renders the Projeto filter; called with the chosen kind id, or `null` to
+   * clear it.
+   */
   onKindFilterChange?: (kindId: string | null) => void
+  /** Called when the layout tabs change the layout. */
   onModeChange: (mode: TasksTableMode) => void
+  /**
+   * Renders the Prioridade filter; called with the chosen priority, or `null`
+   * to clear it.
+   */
   onPriorityFilterChange?: (priority: TasksPriorityFilter | null) => void
+  /** Called when the Ordenação submenu changes the sort. */
   onSortChange?: (sort: TasksSort) => void
+  /**
+   * Renders the Status filter; called with the chosen status, or `null` to
+   * clear it.
+   */
   onStatusFilterChange?: (status: TasksStatus | null) => void
+  /**
+   * Called with the new list when the Colunas submenu changes the visible
+   * columns.
+   */
   onVisibleColumnsChange?: (columns: TasksColumnId[]) => void
+  /**
+   * The people: the options of Responsáveis in a row, in the filter and in the
+   * action bar.
+   */
   people: readonly TasksPerson[]
+  /**
+   * The active Prioridade filter, `none` for tasks without one; `null` when
+   * off.
+   */
   priorityFilter: TasksPriorityFilter | null
+  /** The active sort. */
   sort: TasksSort
+  /** The sorts the Ordenação submenu offers; it needs `onSortChange`. */
   sorts: readonly TasksSort[]
+  /** The active Status filter, `null` when off. */
   statusFilter: TasksStatus | null
+  /**
+   * The columns shown in the Tabela and in a list row; the title always stays.
+   */
   visibleColumns: ReadonlySet<TasksColumnId>
 }
 
@@ -169,6 +234,11 @@ function Tasks5CreateAction({
   )
 }
 
+/**
+ * Toolbar of `Tasks5`: the heading on the left and the controls (search, view
+ * settings menu and the action buttons) on the right. The block builds it from
+ * its own props, so it is not meant to be mounted alone.
+ */
 export function Tasks5Toolbar({
   assigneeFilter,
   filters,

@@ -68,6 +68,7 @@ const stageIdOf = (columnId: string) =>
     ? columnId.slice(stageColumnPrefix.length)
     : columnId
 
+/** `Crm2` with one toolbar menu per setting: the filter with its count, the layout, the sort and the grouping, plus a view switcher with saved views. Same leads, fields and bulk actions. Composes the collection toolbar, `ActionBar`, the view settings sections, `CollectionPagination` and the text and tags properties. Controlled: it never filters, sorts or pages `leads`; every text is a key of `labels`. */
 export function Crm3({
   archivedFilter: archivedFilterProp,
   boardHasMore = false,

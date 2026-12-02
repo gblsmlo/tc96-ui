@@ -1,0 +1,123 @@
+{
+  "block": "application/settings/workspace/settings-workspace-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsWorkspace1",
+      "from": "@tc96/ui/blocks/application/settings/workspace/settings-workspace-1"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/ui/input"
+    },
+    {
+      "id": "InputGroup",
+      "from": "@tc96/ui/input-group"
+    },
+    {
+      "id": "InputGroupAddon",
+      "from": "@tc96/ui/input-group"
+    },
+    {
+      "id": "InputGroupInput",
+      "from": "@tc96/ui/input-group"
+    },
+    {
+      "id": "InputGroupText",
+      "from": "@tc96/ui/input-group"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Select",
+      "from": "@tc96/ui/select"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsWorkspace1",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Button",
+      "slot": "endSlot",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Input",
+      "slot": "endSlot",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "InputGroup",
+      "slot": "endSlot",
+      "cardinality": "one"
+    },
+    {
+      "parent": "InputGroup",
+      "child": "InputGroupAddon",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "InputGroup",
+      "child": "InputGroupInput",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "InputGroupAddon",
+      "child": "InputGroupText",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsWorkspace1",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Select",
+      "slot": "endSlot",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-settings-workspace-settings1--default"
+}

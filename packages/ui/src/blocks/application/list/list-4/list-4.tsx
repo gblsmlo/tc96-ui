@@ -9,6 +9,7 @@ import { defaultList4Labels } from './labels'
 import { List4Skeleton } from './list-4-skeleton'
 import type { List4Props } from './types'
 
+/** Directory of integrations: one `List` row per integration with a connect `Button`, or a success `Badge` once connected. Composes `List`, `Badge`, `Button` and `StateSurface`. It never connects anything: the app handles `onConnect` and passes the new state. Loading, error and empty are its own; the precedence is `pending`, then `error`, then empty. */
 export function List4({
   error,
   onRetry,

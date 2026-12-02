@@ -12,16 +12,25 @@ export interface CategoryBarDatum {
 }
 
 export interface CategoryBarChartProps {
+  /** CSS color of the series. */
   color?: string
+  /** Data points of the chart. */
   data: readonly CategoryBarDatum[]
+  /** Formats a numeric value for display. */
   formatValue: (value: number) => string
+  /** Accessible name of the chart. */
   label: string
+  /** Text alternative describing the chart data. */
   summary: string
+  /** Builds the tooltip text of a datum. */
   tooltipText: (datum: CategoryBarDatum) => string
 }
 
 const rowHeight = 36
 
+/**
+ * Bar chart of one value per category, with a text summary for screen readers.
+ */
 export function CategoryBarChart({
   color = 'var(--chart-1)',
   data,

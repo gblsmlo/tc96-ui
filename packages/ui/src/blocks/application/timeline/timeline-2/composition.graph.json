@@ -1,0 +1,33 @@
+{
+  "block": "application/timeline/timeline-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Timeline2",
+      "from": "@tc96/ui/blocks/application/timeline/timeline-2"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Timeline2",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Timeline2",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-timeline-timeline2--default"
+}

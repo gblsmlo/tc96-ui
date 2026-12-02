@@ -74,13 +74,30 @@ export type Support4LabelsOverride = Partial<
 }
 
 export interface Support4Props extends TableFormatProps, TableLoadProps {
+  /** Merged into the root classes. */
   className?: string
+  /** Overrides the texts of the block; `columns` merges key by key. */
   labels?: Support4LabelsOverride
+  /** Called by the switch; without it the switch is disabled. */
   onEnabledChange?: (ruleId: string, enabled: boolean) => void
+  /**
+   * Restaurar ordem renders in the toolbar only with it, and not while
+   * `pending` or `error`.
+   */
   onResetOrder?: () => void
+  /** Called when `rowActions` changes. */
   onRowAction?: (actionId: string, ruleId: string) => void
+  /**
+   * Called once per drop with `{ ruleId, fromIndex, toIndex, overRuleId }`; a
+   * cancelled drag reports nothing. Without it the handles render disabled.
+   */
   onRuleMove?: (move: Support4RuleMove) => void
+  /** Enables Restaurar ordem. */
   orderChanged?: boolean
+  /** The row menu renders only with both. */
   rowActions?: Support4RowAction[]
+  /**
+   * The rules in evaluation order. The position column is the index plus one.
+   */
   rules: Support4Rule[]
 }

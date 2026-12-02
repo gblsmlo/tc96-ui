@@ -1,14 +1,49 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Documents5 } from '@tc96/ui/blocks/data/documents/documents-5'
+import { fn } from 'storybook/test'
 import {
-  type Documents5Controls,
-  documents5ControlArgs,
-  documents5ControlArgTypes,
-} from './documents-5-controls.ts'
-import { ComposedDocuments5 } from './documents-5-layouts.tsx'
+  documents5Labels,
+  people,
+  records,
+  savedViews,
+  typeColors,
+} from '../fixtures/documents-5.ts'
 
 const meta = {
-  args: documents5ControlArgs,
-  argTypes: documents5ControlArgTypes,
+  args: {
+    labels: {
+      ...documents5Labels,
+      create: 'Novo',
+      title: 'Todos os documentos',
+    },
+    mode: 'list',
+    onBulkDelete: fn(),
+    onBulkDownload: fn(),
+    onBulkPinnedChange: fn(),
+    onCreateLink: fn(),
+    onCreateNote: fn(),
+    onDelete: fn(),
+    onDownload: fn(),
+    onGroupByChange: fn(),
+    onModeChange: fn(),
+    onOpen: fn(),
+    onOwnerFilterChange: fn(),
+    onPinnedChange: fn(),
+    onSavedViewSelect: fn(),
+    onSelectedIdsChange: fn(),
+    onSortChange: fn(),
+    onTypeFilterChange: fn(),
+    onUpload: fn(),
+    people,
+    pinnedRecords: records.filter((record) => record.pinned),
+    records: [...records].sort((a, b) =>
+      b.updatedAt.localeCompare(a.updatedAt),
+    ),
+    savedViews,
+    sort: 'updated',
+    typeColors,
+  },
+  component: Documents5,
   decorators: [
     (Story) => (
       <div className="h-[calc(100dvh-2rem)]">
@@ -17,13 +52,13 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  render: (args) => <ComposedDocuments5 {...args} />,
-  tags: ['!autodocs'],
   title: 'Blocks/Data/My Documents/Documents5',
-} satisfies Meta<Documents5Controls>
+} satisfies Meta<typeof Documents5>
 
 export default meta
 
-type Story = StoryObj<Documents5Controls>
+type Story = StoryObj<typeof meta>
 
-export const Documents5: Story = {}
+export const Default: Story = {
+  name: 'Documents5',
+}

@@ -39,6 +39,13 @@ const flowSeries = [
 ]
 const categoryKinds: Dashboard7CategoryKind[] = ['income', 'expense']
 
+/**
+ * Finance dashboard: a header with period select and export, balance and
+ * indicator cards, a cash flow column chart and grid, income and expense
+ * category charts, receivables, due-soon entries and client money with
+ * pagination. Composes StateSurface for the empty state; it never fetches
+ * data.
+ */
 export function Dashboard7({
   account,
   accountBalances,

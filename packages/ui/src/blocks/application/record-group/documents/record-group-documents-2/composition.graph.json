@@ -1,0 +1,73 @@
+{
+  "block": "application/record-group/documents/record-group-documents-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RecordGroupDocuments2",
+      "from": "@tc96/ui/blocks/application/record-group/documents/record-group-documents-2"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupLink",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "RecordPreview",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SelectProperty",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordGroupDocuments2",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupLink",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupLink",
+      "child": "IconFrame",
+      "slot": "leading",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroupDocuments2",
+      "child": "RecordPreview",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordPreview",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupRow",
+      "child": "SelectProperty",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-group-documents-recordgroupdocuments2--default"
+}

@@ -23,6 +23,12 @@ function toResetPassword2Values(
   return { password: String(values.password ?? '') }
 }
 
+/**
+ * ResetPassword1 with a validity timer the consumer drives: the time left above
+ * the form and an expired state that offers a new link. Composed of the shared
+ * `AuthCard` (Card and Alert), `AuthPasswordField`, `AuthPasswordFeedback` and
+ * a Form with Buttons. It never requests the new link or runs the clock.
+ */
 export function ResetPassword2({
   error,
   expiresIn,

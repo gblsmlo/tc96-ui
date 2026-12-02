@@ -13,11 +13,15 @@ export interface Flow2CanvasProps
     ComponentProps<typeof FlowCanvas>,
     'children' | 'direction' | 'labels'
   > {
+  /** Page labels; defaults to the agent labels. */
   labels?: FlowPageLabels
+  /** Disables the Organizar árvore button. */
   locked?: boolean
+  /** Called by Organizar árvore. */
   onTidy: () => void
 }
 
+/** Vertical `FlowCanvas` of `Flow2` with the Organizar árvore button in its controls. */
 export function Flow2Canvas({
   labels = flow2Labels,
   locked = false,

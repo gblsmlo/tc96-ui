@@ -111,6 +111,7 @@ function JobCard({
   )
 }
 
+/** Grid of job cards with company, location, work mode, formatted salary range, a save toggle and an Apply button; an empty list shows an empty state surface. Composes `Card`, `Button` and `StateSurface`. The saved state is controlled: the block never stores it, the app passes `saved` and updates it from `onSaveChange`. It never fetches or persists. */
 export function Card6({
   error,
   onRetry,

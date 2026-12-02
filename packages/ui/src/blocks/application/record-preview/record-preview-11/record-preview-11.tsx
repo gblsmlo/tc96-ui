@@ -13,6 +13,7 @@ import { useRecordPreviewTimestamp } from '../shared/use-record-preview-timestam
 import { resolveRecordPreview11Labels } from './labels'
 import type { RecordPreview11Props } from './types'
 
+/** The quick view of a capture run, with every property read-only and `plain`: Propriedades and Resultado, with a Ver falha action when the run has a `failureId`. It mounts `RecordPreviewFrame`, `RecordPreviewBody` and `RecordGroup`, and never fetches or saves. */
 export function RecordPreview11({
   className,
   finalFocus,

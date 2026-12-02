@@ -19,6 +19,7 @@ export interface Card3Profile {
   stats: Card3Stat[]
 }
 
+/** Texts of `Card3`; every key has a pt-BR default. */
 export interface Card3Labels extends CardLoadLabels {
   follow: string
   message: string
@@ -26,11 +27,18 @@ export interface Card3Labels extends CardLoadLabels {
   title: string
 }
 
+/** Props of `Card3`; `pending`, `error` and `onRetry` come from the shared card load state. */
 export interface Card3Props extends CardLoadProps {
+  /** Extra classes merged into the root element. */
   className?: string
+  /** Texts of the block; any key left out keeps its pt-BR default. */
   labels?: Partial<Card3Labels>
+  /** Locale used to format the stat numbers. Defaults to `pt-BR`. */
   locale?: string
+  /** Called with the profile id by the Follow button; without it the button is not rendered. */
   onFollow?: (id: string) => void
+  /** Called with the profile id by the Message button; without it the button is not rendered. */
   onMessage?: (id: string) => void
+  /** The profile to show; only the first three stats render. */
   profile?: Card3Profile
 }

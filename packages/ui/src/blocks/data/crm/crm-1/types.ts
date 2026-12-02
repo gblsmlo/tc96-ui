@@ -187,14 +187,20 @@ interface Crm1BaseProps extends DataCollectionLoadProps {
 }
 
 export interface Crm1PeopleProps extends Crm1BaseProps {
+  /** The records of the current page, already filtered, sorted and in display order. */
   records: Crm1Person[]
+  /** Which collection the block shows. */
   variant: 'people'
 }
 
 export interface Crm1CompaniesProps extends Crm1BaseProps {
+  /** Called with the ids of the selected records when the user runs the bulk sector change action; the action shows only when set. */
   onBulkSectorChange?: (recordIds: string[], sectorId: string) => void
+  /** The records of the current page, already filtered, sorted and in display order. */
   records: Crm1Company[]
+  /** Sector catalog for the Setor column and the Definir setor action. */
   sectors?: Crm1Option[]
+  /** Which collection the block shows. */
   variant: 'companies'
 }
 

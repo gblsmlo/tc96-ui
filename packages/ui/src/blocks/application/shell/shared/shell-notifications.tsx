@@ -14,12 +14,21 @@ import type { ReactElement } from 'react'
 import type { ShellLabels, ShellNotification } from './types'
 
 export interface ShellNotificationsProps {
+  /** The texts of the shell. */
   labels: ShellLabels
+  /** The notifications to list. */
   notifications: ShellNotification[]
+  /**
+   * Called by the mark-all-read action; without it the action is not rendered.
+   */
   onMarkAllRead?: () => void
+  /** Called with the id of the notification that was picked. */
   onNotificationSelect?: (notificationId: string) => void
 }
 
+/**
+ * The notifications bell of the header: a popover with the list, an unread count and a mark-all-read action.
+ */
 export function ShellNotifications({
   labels,
   notifications,

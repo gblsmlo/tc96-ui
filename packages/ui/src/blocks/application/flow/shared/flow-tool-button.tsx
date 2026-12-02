@@ -4,9 +4,11 @@ import type { ReactElement } from 'react'
 
 export interface FlowToolButtonProps
   extends Omit<ButtonProps, 'aria-label' | 'render'> {
+  /** Accessible name and tooltip text of the icon button. */
   label: string
 }
 
+/** Outline icon button with a tooltip, used in the canvas controls and the page header. */
 export function FlowToolButton({
   children,
   label,

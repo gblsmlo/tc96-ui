@@ -76,6 +76,10 @@ export interface Dashboard5CountSummaryItem {
   label: string
 }
 
+/**
+ * User-visible and screen-reader strings of Dashboard5; pass a partial object
+ * to override the pt-BR defaults.
+ */
 export interface Dashboard5Labels {
   agendaLink: string
   appointmentWhen: (day: string, time: string) => string
@@ -118,19 +122,40 @@ export interface Dashboard5Labels {
 }
 
 export interface Dashboard5Props extends DashboardFormatProps {
+  /** Upcoming appointments listed in their panel. */
   appointments: Dashboard5Appointment[]
+  /** Trail rendered above the title; the last item is the current page. */
   breadcrumbs?: DashboardBreadcrumbItem[]
+  /** Extra classes merged onto the root element. */
   className?: string
+  /** Deadlines listed in their panel. */
   deadlines: Dashboard5Deadline[]
+  /** Count of items due per day, drawn as columns. */
   dueDays?: Dashboard5DueDay[]
+  /** Replaces the content with the error state and its retry action. */
   error?: boolean
+  /**
+   * Partial override of the default user-visible and screen-reader strings;
+   * omitted keys keep the defaults.
+   */
   labels?: Partial<Dashboard5Labels>
+  /** Link targets of the panel headers, one per list. */
   links?: Dashboard5Links
+  /** Counters rendered as metric cards at the top of the dashboard. */
   metrics?: Dashboard5Metrics
+  /** Called when the retry button of the error state is pressed. */
   onRetry?: () => void
+  /** Disables the primary actions while a request runs. */
   pending?: boolean
+  /** Publications listed in their panel. */
   publications?: Dashboard5Publication[]
+  /** Items per work queue, drawn as bars. */
   queues: Dashboard5Queue[]
+  /**
+   * Builds the link element used for every `href`; defaults to a plain anchor,
+   * pass a router link to navigate without a reload.
+   */
   renderLink?: RenderLink
+  /** IANA time zone used to show appointment times and deadline dates. */
   timeZone?: string
 }

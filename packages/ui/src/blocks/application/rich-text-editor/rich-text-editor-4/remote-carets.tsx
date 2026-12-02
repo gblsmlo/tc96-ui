@@ -161,6 +161,9 @@ const boxStyle = (box: Box) => ({
   width: box.width,
 })
 
+/**
+ * Draws the carets and selections of the other people in the room over the editor.
+ */
 export function RemoteCarets({
   containerRef,
   doc,
@@ -169,11 +172,17 @@ export function RemoteCarets({
   followId,
   people,
 }: Readonly<{
+  /** Ref of the element the carets are positioned against. */
   containerRef: RefObject<HTMLElement | null>
+  /** The shared Yjs document the carets are resolved against. */
   doc: Y.Doc
+  /** Range of the comment being drafted, drawn as a pending highlight. */
   draft: TRange | null
+  /** The rich text editor instance the bubble anchors to. */
   editor: PlateEditor
+  /** Id of the person being followed, if any. */
   followId: string | null
+  /** The remote people whose carets and selections are drawn. */
   people: RemotePerson[]
 }>): ReactElement {
   const [layouts, setLayouts] = useState<CaretLayout[]>([])

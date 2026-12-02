@@ -1,0 +1,53 @@
+{
+  "block": "application/settings/preference/settings-preference-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsPreference1",
+      "from": "@tc96/ui/blocks/application/settings/preference/settings-preference-1"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/ui/switch"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsPreference1",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Switch",
+      "slot": "endSlot",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-settings-preference-settings1--default"
+}

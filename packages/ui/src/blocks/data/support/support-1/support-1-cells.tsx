@@ -13,7 +13,13 @@ const slaTones = {
     'text-warning-foreground group-data-[state=selected]:text-foreground',
 } as const satisfies Record<Support1SlaTone, string>
 
-export function TicketCell({ ticket }: Readonly<{ ticket: Support1Ticket }>) {
+/** Cell with the title, the code and the opening time of a ticket. */
+export function TicketCell({
+  ticket,
+}: Readonly<{
+  /** The ticket row the cell renders. */
+  ticket: Support1Ticket
+}>) {
   return (
     <span className="grid min-w-0 gap-0.5">
       <span className="truncate font-medium">{ticket.title}</span>
@@ -26,9 +32,13 @@ export function TicketCell({ ticket }: Readonly<{ ticket: Support1Ticket }>) {
   )
 }
 
+/** Cell with the avatar and the name of the person who opened the ticket. */
 export function RequesterCell({
   ticket,
-}: Readonly<{ ticket: Support1Ticket }>) {
+}: Readonly<{
+  /** The ticket row the cell renders. */
+  ticket: Support1Ticket
+}>) {
   const { requester } = ticket
 
   return (
@@ -51,7 +61,13 @@ export function RequesterCell({
   )
 }
 
-export function SlaCell({ sla }: Readonly<{ sla: Support1Sla }>) {
+/** Cell with the time left to the deadline of a ticket, tinted by its tone. */
+export function SlaCell({
+  sla,
+}: Readonly<{
+  /** Time left to the deadline, with its label, caption and tone. */
+  sla: Support1Sla
+}>) {
   return (
     <span className="grid min-w-0 gap-0.5">
       <span

@@ -11,6 +11,7 @@ import {
   toStatementAdjustmentValues,
 } from './values'
 
+/** The `statementAdjustments` context of `FinanceRecordDialog`: records an adjustment of an account statement, with its direction and reason. Internal to `FinanceRecordDialog`. */
 export function FinanceRecordStatementAdjustments({
   accounts,
   categories,

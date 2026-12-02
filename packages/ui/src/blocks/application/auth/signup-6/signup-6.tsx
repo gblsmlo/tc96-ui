@@ -27,6 +27,12 @@ function toSignup6Values(
   }
 }
 
+/**
+ * Sign-up page in two panes: the form on one side and a free `media` on the
+ * other. Composed of `AuthSplitLayout` (Alert), `AuthSplitProviders`,
+ * `AuthPasswordField`, `AuthPasswordFeedback` and a Form with Field, Input and
+ * Button. It never creates the account.
+ */
 export function Signup6({
   error,
   fieldErrors,

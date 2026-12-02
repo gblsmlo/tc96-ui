@@ -34,6 +34,7 @@ const previewInputOf = (
   }
 }
 
+/** The `alvaras` context of `FinanceRecordDialog`: records an alvará received on a lawsuit with its division preview. Internal to `FinanceRecordDialog`. */
 export function FinanceRecordAlvaras({
   accounts,
   className,

@@ -13,9 +13,15 @@ import type { RichTextEditor1Labels } from './types'
 
 const headingBlocks = ['h1', 'h2', 'h3'] as const
 
+/**
+ * The formatting toolbar of the editor, built from the pattern's toolbar buttons.
+ */
 export function RichTextEditor1Toolbar({
   labels,
-}: Readonly<{ labels: RichTextEditor1Labels }>) {
+}: Readonly<{
+  /** The texts of the block, already resolved with their defaults. */
+  labels: RichTextEditor1Labels
+}>) {
   return (
     <RichTextToolbar
       aria-label={labels.toolbar}

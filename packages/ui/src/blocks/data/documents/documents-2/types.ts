@@ -117,47 +117,90 @@ export type Documents2LabelsOverride = Partial<
 export interface Documents2Props
   extends DataCollectionLoadProps,
     DataCollectionFormatProps {
+  /** Extra classes merged into the root element. */
   className?: string
+  /** Ids of the collapsed groups; the block keeps them locally when absent. */
   collapsedGroupIds?: string[]
+  /** Whether a filter or search is active; picks the no-result text instead of the empty one. */
   filtered?: boolean
+  /** The grouping of the records; `null` means no grouping. The block keeps it locally when absent. */
   groupBy?: Documents2GroupBy | null
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels?: Documents2LabelsOverride
+  /** The active layout. The block keeps it locally when absent. */
   mode?: Documents2Mode
+  /** Called with the ids of the selected records when the user runs the bulk delete action; the action shows only when set. */
   onBulkDelete?: (recordIds: string[]) => void
+  /** Called with the ids of the selected records when the user runs the bulk download action; the action shows only when set. */
   onBulkDownload?: (recordIds: string[]) => void
+  /** Called with the ids of the selected records when the user runs the bulk pinned change action; the action shows only when set. */
   onBulkPinnedChange?: (recordIds: string[], pinned: boolean) => void
+  /** Called with the collapsed group ids when the user collapses or expands a group. */
   onCollapsedGroupIdsChange?: (groupIds: string[]) => void
+  /** Called when the user chooses to create a link; the entry shows only when set. */
   onCreateLink?: () => void
+  /** Called when the user chooses to create a note; the entry shows only when set. */
   onCreateNote?: () => void
+  /** Called with the id of the record the user deletes; Excluir shows only when set. */
   onDelete?: (recordId: string) => void
+  /** Called with the id of the record the user downloads; Baixar shows only when set. */
   onDownload?: (recordId: string) => void
+  /** Called with the new grouping when the user changes it. */
   onGroupByChange?: (groupBy: Documents2GroupBy | null) => void
+  /** Called with the new layout when the user changes it. */
   onModeChange?: (mode: Documents2Mode) => void
+  /** Called with the record the user opens; rows and titles open only when set. */
   onOpen?: (recordId: string) => void
+  /** Called with the new owner id, or `null`, when the user changes the owner filter. */
   onOwnerFilterChange?: (ownerId: string | null) => void
+  /** Called with the new pinned when it changes. */
   onPinnedChange?: (recordId: string, pinned: boolean) => void
+  /** Called when the user chooses to create a saved view; the action shows only when set. */
   onSavedViewCreate?: () => void
+  /** Called when the user chooses to delete a saved view; the action shows only when set. */
   onSavedViewDelete?: (savedViewId: string) => void
+  /** Called when the user chooses to duplicate a saved view; the action shows only when set. */
   onSavedViewDuplicate?: (savedViewId: string) => void
+  /** Called when the user chooses to rename a saved view; the action shows only when set. */
   onSavedViewRename?: (savedViewId: string) => void
+  /** Called when the user chooses to select a saved view; the action shows only when set. */
   onSavedViewSelect?: (savedViewId: string | null) => void
+  /** Called when the user chooses to update a saved view; the action shows only when set. */
   onSavedViewUpdate?: () => void
+  /** Called with the new selection when the user selects records; the select column shows only when set. */
   onSelectedIdsChange?: (recordIds: string[]) => void
+  /** Called with the new sort when the user changes it. */
   onSortChange?: (sort: Documents2Sort) => void
+  /** Called with the new type filter when the user changes it. */
   onTypeFilterChange?: (type: Documents2Type | null) => void
+  /** Called with the files the user picked or dropped; the upload entry shows only when set. */
   onUpload?: (files: File[]) => void
+  /** Id of the owner the list is filtered by; `null` means every owner. */
   ownerFilter?: string | null
+  /** People catalog for the owner, creator and avatar cells. */
   people?: Documents2Person[]
+  /** Records of the pinned strip above the list. */
   pinnedRecords?: Documents2Record[]
+  /** The records of the current page, already filtered, sorted and in display order. */
   records: Documents2Record[]
+  /** Id of the selected saved view; `null` means a base view. */
   savedViewId?: string | null
+  /** The current settings differ from the selected saved view. */
   savedViewModified?: boolean
+  /** Saved views listed after the base views. */
   savedViews?: Documents2SavedView[]
+  /** Shows skeleton rows in the saved view list while it loads. */
   savedViewsLoading?: boolean
+  /** A saved view change is in flight; its actions show a pending state. */
   savedViewsPending?: boolean
+  /** Ids of the selected records; the block keeps them locally when absent. */
   selectedIds?: string[]
+  /** The active sort; `null` means the default order. The block keeps it locally when absent. */
   sort?: Documents2Sort
+  /** Tone of each document type. */
   typeColors?: Documents2TypeColors
+  /** The active type filter. */
   typeFilter?: Documents2Type | null
+  /** File types the upload accepts. */
   uploadAccept?: string
 }

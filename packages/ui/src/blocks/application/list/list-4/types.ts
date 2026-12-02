@@ -16,8 +16,12 @@ export interface List4Labels extends ListLoadLabels {
 }
 
 export interface List4Props extends ListLoadProps {
+  /** Extra classes merged into the root element. */
   className?: string
+  /** Integrations in display order; a connected one shows a badge instead of the action. An empty list renders the empty state. */
   integrations: readonly List4Integration[]
+  /** Overrides any of the block texts. */
   labels?: Partial<List4Labels>
+  /** Called with the integration id; without it no connect action is rendered. */
   onConnect?: (id: string) => void
 }

@@ -22,6 +22,7 @@ import {
 import { resolveRecordPreview5Labels } from './labels'
 import type { RecordPreview5Props } from './types'
 
+/** The quick view of a document row, with every property in its `plain` variant: name, type, owner, size or address, link and pinned state, and a collapsed Registro group. An image with `previewUrl` opens with the picture on top. It mounts `RecordPreviewFrame`, `RecordPreviewBody`, `RecordPreviewCover` and `RecordGroup`, and never fetches or saves. */
 export function RecordPreview5({
   className,
   finalFocus,

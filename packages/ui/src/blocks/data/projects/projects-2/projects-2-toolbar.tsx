@@ -22,15 +22,30 @@ import {
 import type { Projects2Labels, Projects2Task } from './types'
 
 export interface Projects2ToolbarProps {
+  /** Description shown under the title in the toolbar heading. */
   description: string
+  /** Resolved texts of the block, with every key present. */
   labels: Projects2Labels
+  /** Renders the primary create button; called when it is pressed. */
   onCreate?: () => void
+  /** Called when the Mostrar subtarefas switch changes. */
   onShowSubtasksChange?: (showSubtasks: boolean) => void
+  /** The projects the Projeto filter offers. */
   projects: readonly string[]
+  /** Whether sub-tasks show under their task. */
   showSubtasks: boolean
+  /**
+   * The table instance whose sort, columns, density and filters the toolbar
+   * menus read and change.
+   */
   table: UseDataTableReturn<Projects2Task>['table']
 }
 
+/**
+ * Toolbar of `Projects2`: the heading on the left and the controls (search,
+ * view settings menu and the action buttons) on the right. The block builds it
+ * from its own props, so it is not meant to be mounted alone.
+ */
 export function Projects2Toolbar({
   description,
   labels,

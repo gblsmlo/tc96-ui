@@ -1,14 +1,40 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Documents1 } from '@tc96/ui/blocks/data/documents/documents-1'
+import { fn } from 'storybook/test'
 import {
-  type Documents1Controls,
-  documents1ControlArgs,
-  documents1ControlArgTypes,
-} from './documents-1-controls.ts'
-import { ComposedDocuments1 } from './documents-1-layouts.tsx'
+  countDocuments,
+  people,
+  records,
+  typeColors,
+} from '../fixtures/documents-1.ts'
 
 const meta = {
-  args: documents1ControlArgs,
-  argTypes: documents1ControlArgTypes,
+  args: {
+    counts: countDocuments(records),
+    labels: { title: 'Documentos' },
+    mode: 'table',
+    onCollapsedGroupIdsChange: fn(),
+    onCreateLink: fn(),
+    onCreateNote: fn(),
+    onCreatePage: fn(),
+    onDelete: fn(),
+    onDownload: fn(),
+    onGroupByChange: fn(),
+    onModeChange: fn(),
+    onOpen: fn(),
+    onPinnedChange: fn(),
+    onRename: fn(),
+    onSearchChange: fn(),
+    onShare: fn(),
+    onSortChange: fn(),
+    onTypeFilterChange: fn(),
+    onUpload: fn(),
+    onViewChange: fn(),
+    people,
+    records,
+    typeColors,
+  },
+  component: Documents1,
   decorators: [
     (Story) => (
       <div className="h-[calc(100dvh-2rem)]">
@@ -17,13 +43,13 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  render: (args) => <ComposedDocuments1 {...args} />,
-  tags: ['!autodocs'],
   title: 'Blocks/Data/My Documents/Documents1',
-} satisfies Meta<Documents1Controls>
+} satisfies Meta<typeof Documents1>
 
 export default meta
 
-type Story = StoryObj<Documents1Controls>
+type Story = StoryObj<typeof meta>
 
-export const Documents1: Story = {}
+export const Default: Story = {
+  name: 'Documents1',
+}

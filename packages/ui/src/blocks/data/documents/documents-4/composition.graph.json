@@ -1,0 +1,103 @@
+{
+  "block": "data/documents/documents-4",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Documents4",
+      "from": "@tc96/ui/blocks/data/documents/documents-4"
+    },
+    {
+      "id": "CollectionToolbar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ActionBar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ListViewHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ListRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Documents4",
+      "child": "CollectionToolbar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents4",
+      "child": "ActionBar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents4",
+      "child": "ListViewHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents4",
+      "child": "ListRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Documents4",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Documents4",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents4",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Documents4",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Documents4",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-my-documents-documents4--default"
+}

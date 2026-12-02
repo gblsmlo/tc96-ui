@@ -3,13 +3,24 @@ import { cn } from '@tc96/utils'
 import { cloneElement, type ReactElement, type ReactNode } from 'react'
 
 export interface DashboardLinkProps {
+  /**
+   * Accessible name of the link, for when its text alone is not descriptive.
+   */
   'aria-label'?: string
+  /** Link text. */
   children: ReactNode
+  /** Extra classes merged onto the root element. */
   className?: string
+  /** Link target. */
   href: string
+  /**
+   * Builds the link element used for every `href`; defaults to a plain anchor,
+   * pass a router link to navigate without a reload.
+   */
   renderLink: RenderLink
 }
 
+/** Inline link used inside dashboard panels. */
 export function DashboardLink({
   'aria-label': ariaLabel,
   children,

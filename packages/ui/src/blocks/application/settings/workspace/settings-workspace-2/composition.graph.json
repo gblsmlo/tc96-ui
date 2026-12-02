@@ -1,0 +1,83 @@
+{
+  "block": "application/settings/workspace/settings-workspace-2",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsWorkspace2",
+      "from": "@tc96/ui/blocks/application/settings/workspace/settings-workspace-2"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Select",
+      "from": "@tc96/ui/select"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsRow",
+      "child": "Avatar",
+      "slot": "startSlot",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Badge",
+      "slot": "endSlot",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsSectionHeader",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsWorkspace2",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Select",
+      "slot": "endSlot",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-settings-workspace-settings2--default"
+}

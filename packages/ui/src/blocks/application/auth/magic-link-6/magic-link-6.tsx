@@ -20,6 +20,13 @@ function toMagicLink6Values(
   return { email: String(values.email ?? '') }
 }
 
+/**
+ * Passwordless sign-in page in two panes: an e-mail form that requests a magic
+ * link on one side and a free `media` on the other; when `sent` is true a
+ * confirmation replaces the form with an optional resend countdown and a way to
+ * use another e-mail. Composed of `AuthSplitLayout`, `AuthSplitProviders`, and
+ * a Form with Field, Input and Button. It never sends the link.
+ */
 export function MagicLink6({
   destination,
   error,

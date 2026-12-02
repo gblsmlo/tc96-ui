@@ -1,0 +1,73 @@
+{
+  "block": "application/list/list-3",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "List3",
+      "from": "@tc96/ui/blocks/application/list/list-3"
+    },
+    {
+      "id": "Tabs",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "TabsList",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "TabsTab",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "List",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Amount",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "List3",
+      "child": "Tabs",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Tabs",
+      "child": "TabsList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TabsList",
+      "child": "TabsTab",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List3",
+      "child": "List",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List3",
+      "child": "Amount",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List3",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-list-list3--default"
+}

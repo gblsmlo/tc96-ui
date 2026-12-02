@@ -1,0 +1,123 @@
+{
+  "block": "application/auth/signup-3",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Signup3",
+      "from": "@tc96/ui/blocks/application/auth/signup-3"
+    },
+    {
+      "id": "Alert",
+      "from": "@tc96/ui/alert"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "Field",
+      "from": "@tc96/ui/field"
+    },
+    {
+      "id": "Form",
+      "from": "@tc96/ui/form"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/ui/input"
+    },
+    {
+      "id": "InputGroup",
+      "from": "@tc96/ui/input-group"
+    },
+    {
+      "id": "Separator",
+      "from": "@tc96/ui/separator"
+    },
+    {
+      "id": "Signup3PasswordField",
+      "from": "@tc96/ui/blocks/application/auth/signup-3/signup-3-password-field"
+    },
+    {
+      "id": "Signup3Providers",
+      "from": "@tc96/ui/blocks/application/auth/signup-3/signup-3-providers"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Card",
+      "child": "Alert",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Signup3",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "InputGroup",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Signup3",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Field",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card",
+      "child": "Form",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Field",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Field",
+      "child": "InputGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Signup3",
+      "child": "Separator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Signup3PasswordField",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "Signup3Providers",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-auth-register-register3--default"
+}

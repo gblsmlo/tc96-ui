@@ -1,0 +1,103 @@
+{
+  "block": "application/auth/login-7",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Login7",
+      "from": "@tc96/ui/blocks/application/auth/login-7"
+    },
+    {
+      "id": "Alert",
+      "from": "@tc96/ui/alert"
+    },
+    {
+      "id": "AuthPasswordField",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-password-field"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "Field",
+      "from": "@tc96/ui/field"
+    },
+    {
+      "id": "Form",
+      "from": "@tc96/ui/form"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/ui/input"
+    },
+    {
+      "id": "Login7Providers",
+      "from": "@tc96/ui/blocks/application/auth/login-7/login-7-providers"
+    },
+    {
+      "id": "Separator",
+      "from": "@tc96/ui/separator"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Card",
+      "child": "Alert",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Form",
+      "child": "AuthPasswordField",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Login7",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Field",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card",
+      "child": "Form",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Field",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "Login7Providers",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Login7",
+      "child": "Separator",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-auth-login-login7--default"
+}

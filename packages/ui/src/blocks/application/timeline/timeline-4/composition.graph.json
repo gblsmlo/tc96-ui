@@ -1,0 +1,93 @@
+{
+  "block": "application/timeline/timeline-4",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Timeline4",
+      "from": "@tc96/ui/blocks/application/timeline/timeline-4"
+    },
+    {
+      "id": "Sheet",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "SheetTrigger",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "SheetPopup",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "SheetHeader",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "SheetPanel",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Timeline4",
+      "child": "Sheet",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Sheet",
+      "child": "SheetTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Sheet",
+      "child": "SheetPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SheetPopup",
+      "child": "SheetHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SheetPopup",
+      "child": "SheetPanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Timeline4",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Timeline4",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Timeline4",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-timeline-timeline4--default"
+}

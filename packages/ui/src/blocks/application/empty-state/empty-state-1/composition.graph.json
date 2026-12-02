@@ -1,0 +1,83 @@
+{
+  "block": "application/empty-state/empty-state-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "EmptyState1",
+      "from": "@tc96/ui/blocks/application/empty-state/empty-state-1"
+    },
+    {
+      "id": "Empty",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "EmptyHeader",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "EmptyMedia",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "EmptyTitle",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "EmptyDescription",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "EmptyContent",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "EmptyState1",
+      "child": "Empty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Empty",
+      "child": "EmptyHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyHeader",
+      "child": "EmptyMedia",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyHeader",
+      "child": "EmptyTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyHeader",
+      "child": "EmptyDescription",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Empty",
+      "child": "EmptyContent",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyContent",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-empty-state-emptystate1--default"
+}

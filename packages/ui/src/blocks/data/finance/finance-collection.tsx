@@ -52,6 +52,7 @@ export type FinanceCollectionProps<
   TStage extends string,
 > = FinanceBaseProps<TContext, TRecord, TColumn, TView, TSort, TStage> &
   FinanceExtraProps & {
+    /** The context definition: its columns, views, sorts, stage and bulk actions. */
     definition: FinanceDefinition<TRecord, TColumn, TView, TSort>
   }
 
@@ -70,6 +71,7 @@ function fieldOf<TRecord extends FinanceRecordBase, TColumn extends string>(
   return definition.fields[id as Exclude<TColumn, 'title'>]
 }
 
+/** The collection shared by every finance context: it wires one context definition (columns, views, sorts, stage and bulk actions) into the shared data collection, toolbar and skeleton. Internal to `Finance`; it never fetches or filters. */
 export function FinanceCollection<
   TContext extends FinanceContext,
   TRecord extends FinanceRecordBase,

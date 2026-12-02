@@ -20,14 +20,23 @@ import type { ReactElement } from 'react'
 import type { AiChat1Labels, AiChat1Thread, AiChat1Usage } from './types'
 
 export interface AiChat1HeaderProps {
+  /** Formats a token count for the meter. */
   formatCount: (value: number) => string
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: AiChat1Labels
+  /** Called when the user exports; the action shows only when set. */
   onExport?: (() => void) | undefined
+  /** Called when the user starts a new thread. */
   onNewThread?: (() => void) | undefined
+  /** Called with the id of the thread the user switches to. */
   onThreadChange?: ((threadId: string) => void) | undefined
+  /** Id of the open thread. */
   threadId?: string | undefined
+  /** Threads the thread switcher lists. */
   threads: readonly AiChat1Thread[]
+  /** Id of the element that names the section. */
   titleId: string
+  /** Tokens used of the context window. */
   usage?: AiChat1Usage | undefined
 }
 
@@ -54,6 +63,7 @@ function ThreadGroup({
   )
 }
 
+/** Header of the copilot: the thread switcher, the context window meter, export and new thread. Renders what it gets. */
 export function AiChat1Header({
   formatCount,
   labels,

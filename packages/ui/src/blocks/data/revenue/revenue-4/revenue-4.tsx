@@ -21,6 +21,20 @@ import { Revenue4Skeleton } from './revenue-4-skeleton'
 import { Revenue4Toolbar } from './revenue-4-toolbar'
 import type { Revenue4Account, Revenue4Props } from './types'
 
+/**
+ * A revenue book grouped by region on the collection Data Table (a semantic
+ * `<table>`, the `table` layout): one toolbar with the title, the description,
+ * the search, the Exibição menu, Expandir tudo or Recolher tudo and Exportar, a
+ * band of three portfolio indicators below it, and a table whose region rows
+ * carry their subtotals under the ARR, NRR and renewal columns and the region
+ * description under the owner. Reach for it on a revenue, retention or
+ * territory screen where accounts roll up into named groups. It is the same
+ * screen as `Revenue3`; pick it when the page needs table semantics instead of
+ * the WAI-ARIA grid.
+ *
+ * It is a section, not a page: it renders no `main` landmark. Numbers arrive
+ * raw and are formatted with `locale` and `currency`.
+ */
 export function Revenue4({
   accounts,
   className,

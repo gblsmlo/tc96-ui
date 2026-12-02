@@ -38,9 +38,15 @@ import {
 import { useState } from 'react'
 import type { RichTextEditor2Labels } from './types'
 
+/**
+ * The toolbar that appears while the caret is in a table, with add and remove row and column actions.
+ */
 export function WikiTableBar({
   labels,
-}: Readonly<{ labels: RichTextEditor2Labels }>) {
+}: Readonly<{
+  /** The texts of the block, already resolved with their defaults. */
+  labels: RichTextEditor2Labels
+}>) {
   const editor = useEditorRef()
   const readOnly = useEditorReadOnly()
   const inTable = useEditorSelector((current) => isInTable(current), [])

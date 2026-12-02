@@ -1,0 +1,63 @@
+{
+  "block": "application/card/card-7",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Card7",
+      "from": "@tc96/ui/blocks/application/card/card-7"
+    },
+    {
+      "id": "WidgetShell",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CardPanel",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Card7",
+      "child": "WidgetShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card7",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card7",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card7",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "WidgetShell",
+      "child": "CardPanel",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-card-card7--default"
+}

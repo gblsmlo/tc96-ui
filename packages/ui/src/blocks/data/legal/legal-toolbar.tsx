@@ -56,49 +56,93 @@ export interface LegalToolbarColumn {
 }
 
 export interface LegalToolbarProps {
+  /** Whether archived records show: `null` or `exclude` hides them. */
   archivedFilter: LegalArchived | null
+  /** Id of the client the list is filtered by; `null` means every client. */
   clientFilter: string | null
+  /** Client catalog for the Cliente filter and the client cells. */
   clients: readonly LegalOption[]
+  /** Shows skeleton rows in the client catalog while it loads. */
   clientsLoading: boolean
+  /** Column ids in display order. */
   columns: readonly LegalToolbarColumn[]
+  /** Label of the primary create action. */
   create: LegalCreateAction
+  /** The grouping of the records; `null` means no grouping. The block keeps it locally when absent. */
   groupBy: LegalGroupBy | null
+  /** Groupings the settings menu offers. */
   groupings: readonly { id: LegalGroupBy; label: string }[]
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: LegalLabels
+  /** Content of the left toolbar slot. */
   left: ReactNode
+  /** Shows the loading state. */
   loading: boolean
+  /** The active layout. The block keeps it locally when absent. */
   mode: LegalMode
+  /** Layouts the block offers. */
   modes: readonly LegalMode[]
+  /** Called with the new archived filter when the user changes it. */
   onArchivedFilterChange?: (archived: LegalArchived | null) => void
+  /** Called with the new client filter when the user changes it. */
   onClientFilterChange: (clientId: string | null) => void
+  /** Called when the user clicks the primary create action; the action shows only when set. */
   onCreate?: (kind: string | null) => void
+  /** Called with the new grouping when the user changes it. */
   onGroupByChange?: (groupBy: LegalGroupBy | null) => void
+  /** Called with the new layout when the user changes it. */
   onModeChange: (mode: LegalMode) => void
+  /** Called with the new owner id, or `null`, when the user changes the owner filter. */
   onOwnerFilterChange: (ownerId: string | null) => void
+  /** Called with the new pole filter when the user changes it. */
   onPoleFilterChange?: (pole: LegalPole | null) => void
+  /** Called with the current settings when the user saves the preference; the action shows only when set. */
   onSavePreference?: () => void
+  /** Called with the new situation filter when the user changes it. */
   onSituationFilterChange?: (situation: LegalSituation | null) => void
+  /** Called with the new sort when the user changes it. */
   onSortChange?: (sort: string | null) => void
+  /** Called with the new stage filter when the user changes it. */
   onStageFilterChange: (stageIds: string[]) => void
+  /** Called with the new tag filter when the user changes it. */
   onTagFilterChange: (tagIds: string[]) => void
+  /** Called with the new visible column ids when the user changes them. */
   onVisibleColumnsChange: (columnIds: string[]) => void
+  /** Id of the owner the list is filtered by; `null` means every owner. */
   ownerFilter: string | null
+  /** Owner catalog for the Responsável filter and the owner cells. */
   owners: readonly LegalPerson[]
+  /** Shows skeleton rows in the owner catalog while it loads. */
   ownersLoading: boolean
+  /** The active pole filter. */
   poleFilter: LegalPole | null
+  /** The active situation filter. */
   situationFilter: LegalSituation | null
+  /** The active sort; `null` means the default order. The block keeps it locally when absent. */
   sort: string | null
+  /** Sorts the settings menu offers. */
   sorts: readonly { id: string; label: string }[]
+  /** Stages the list is filtered by; empty means every stage. */
   stageFilter: readonly string[]
+  /** Icon of the stage. */
   stageIcon: PhosphorIcon
+  /** Label of the stage. */
   stageLabel: string | null
+  /** Stage catalog: one board column per active stage. */
   stages: readonly LegalStageOption[]
+  /** Shows skeleton rows in the stage catalog while it loads. */
   stagesLoading: boolean
+  /** Ids of the tags the list is filtered by; empty means no filter. */
   tagFilter: readonly string[]
+  /** Tag catalog for the Tags column and the tag filter. */
   tags: readonly LegalOption[]
+  /** Shows skeleton rows in the tag catalog while it loads. */
   tagsLoading: boolean
+  /** Title of the element. */
   title: string
+  /** Accessible name of the toolbar. */
   toolbarLabel: string
+  /** Ids of the visible columns; the title column is always visible. */
   visibleColumns: ReadonlySet<string>
 }
 
@@ -147,6 +191,7 @@ function LegalCreateButton({
   )
 }
 
+/** Toolbar of `Legal`: composes the collection toolbar, the view settings menu and the primary action. Reports every change through its callbacks; it never filters or fetches. */
 export function LegalToolbar({
   archivedFilter,
   clientFilter,

@@ -42,9 +42,13 @@ function paragraphs(text: string): string[] {
     .filter(Boolean)
 }
 
+/** Label of a context chip: the icon and the text of one attached item. */
 export function AiChat1ChipLabel({
   chip,
-}: Readonly<{ chip: AiChat1Chip }>): ReactElement {
+}: Readonly<{
+  /** The context chip to label. */
+  chip: AiChat1Chip
+}>): ReactElement {
   const Icon = chipIcons[chip.kind ?? 'file']
   return (
     <>
@@ -54,11 +58,14 @@ export function AiChat1ChipLabel({
   )
 }
 
+/** One user turn: the question text and its context chips. Renders what it gets. */
 export function AiChat1UserTurn({
   labels,
   message,
 }: Readonly<{
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: AiChat1Labels
+  /** The message to render. */
   message: AiChat1UserMessage
 }>): ReactElement {
   const chips = message.chips ?? []
@@ -84,17 +91,25 @@ export function AiChat1UserTurn({
 }
 
 export interface AiChat1AnswerProps {
+  /** Name shown as the author of the answer. */
   author: string
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: AiChat1Labels
+  /** The message to render. */
   message: AiChat1AssistantMessage
+  /** Called with the id of the answer the user copies. */
   onCopy?: ((text: string, messageId: string) => void) | undefined
+  /** Called with the id of the answer and the rating when the user rates it. */
   onFeedback?:
     | ((messageId: string, feedback: AiChat1Feedback | null) => void)
     | undefined
+  /** Called with the id of the answer the user regenerates. */
   onRegenerate?: ((messageId: string) => void) | undefined
+  /** The last answer is still growing. */
   streaming: boolean
 }
 
+/** One assistant turn: the author, the answer text with its actions (copy, regenerate and feedback). Renders what it gets and never edits the text. */
 export function AiChat1Answer({
   author,
   labels,

@@ -110,17 +110,3 @@ export const openFailureRecord: RecordPreview10Record = {
   views: [{ name: 'Bruno Reis', seenAt: '2026-12-09T14:30:00.000Z' }],
   windows: [{ from: '2026-11-20', oab: '123456/SP', to: '2026-12-09' }],
 }
-
-export const resolvedFailureRecord: RecordPreview10Record = {
-  ...openFailureRecord,
-  id: 'failure_0022',
-  kind: 'capture_stopped',
-  origin: 'external',
-  publicationHasLawsuit: false,
-  resolution: 'checked_by_hand',
-  resolutionNote: { checkedOn: '2026-12-09', found: 2 },
-  resolvedBy: { at: '2026-12-09T15:10:00.000Z', name: 'Ana Lima' },
-  silence: null,
-  state: 'resolved',
-  windows: [],
-}

@@ -1,6 +1,19 @@
 import { DataCollectionRowsSkeleton } from '../../shared/collection/data-collection-load-state'
 
-export function Projects3Skeleton({ label }: Readonly<{ label: string }>) {
+/**
+ * Loading placeholder of `Projects3`: skeleton shapes laid out like its
+ * content, announced to screen readers with `label`. `Projects3` renders it
+ * while `pending` is set.
+ */
+export function Projects3Skeleton({
+  label,
+}: Readonly<{
+  /**
+   * Accessible name announced while the skeleton is shown; the block passes
+   * `labels.loading`.
+   */
+  label: string
+}>) {
   return (
     <DataCollectionRowsSkeleton
       cells={[

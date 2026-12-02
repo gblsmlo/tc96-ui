@@ -4,11 +4,24 @@ import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 import type { StatsLoadLabels, StatsLoadProps } from './types'
 
+export interface StatsSkeletonProps {
+  /** The skeleton content. */
+  children: ReactNode
+  /** Class names merged into the root element. */
+  className?: string
+  /** Accessible name of the busy placeholder. */
+  label: string
+}
+
+/**
+ * The busy placeholder shared by the stats skeletons: an `output` element
+ * named by `label` with `aria-busy`.
+ */
 export function StatsSkeleton({
   children,
   className,
   label,
-}: Readonly<{ children: ReactNode; className?: string; label: string }>) {
+}: Readonly<StatsSkeletonProps>) {
   return (
     <output
       aria-busy="true"

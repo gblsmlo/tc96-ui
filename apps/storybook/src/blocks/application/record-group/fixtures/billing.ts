@@ -8,8 +8,6 @@ import { shellLabels } from './shell.tsx'
 
 export const billingTimeZone = 'UTC'
 
-export const billingIssuedAt = '2026-10-09T12:00:00.000Z'
-
 export const initialBilling: RecordGroupFinance1Record = {
   dueAt: '2026-10-10T12:00:00.000Z',
   issuedAt: null,

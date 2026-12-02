@@ -16,6 +16,13 @@ import {
 import { defaultViewSettings5Labels } from './labels'
 import type { ViewSettings5Props } from './types'
 
+/**
+ * The view settings as one menu button per setting: filter with its active
+ * count, layout showing the current layout icon, sort and grouping. A menu
+ * appears only when its options and handler are given. Composes
+ * `ViewSettingsMenuButton`, `ViewSettingsRadioMenu`, `ViewSettingsSection` and
+ * `ViewSettingsSubmenu`. It keeps no state; the app controls every value.
+ */
 export function ViewSettings5<
   TMode extends string,
   TSort extends string,

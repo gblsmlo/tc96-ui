@@ -29,13 +29,19 @@ export function dataSelectOptions<TValue extends string>(
 }
 
 export interface DataSelectProps<TValue extends string> {
+  /** Accessible name of the control. */
   ariaLabel: string
+  /** Called with the new value when the user changes it. */
   onChange?: (value: TValue) => void
+  /** Options of the control as `{ id, label }` items. */
   options: readonly PropertyOption[]
+  /** The current value. */
   value: TValue
+  /** Which collection the block shows. */
   variant?: PropertyVariant
 }
 
+/** Renders the select part of `Data`. Takes prepared data through props; it never fetches or persists. */
 export function DataSelect<TValue extends string>({
   ariaLabel,
   onChange,
@@ -62,15 +68,23 @@ export function DataSelect<TValue extends string>({
 }
 
 export interface DataOwnerProps {
+  /** Accessible name of the control. */
   ariaLabel: string
+  /** Shows only the avatar, without the name. */
   avatarOnly?: boolean
+  /** Called with the new value when the user changes it. */
   onChange?: (ownerId: string) => void
+  /** Owner catalog for the Responsável filter and the owner cells. */
   owners: readonly DataPerson[]
+  /** Text shown while the field is empty. */
   placeholder: string
+  /** The current value. */
   value: string | null
+  /** Which collection the block shows. */
   variant?: PropertyVariant
 }
 
+/** Renders the owner part of `Data`. Takes prepared data through props; it never fetches or persists. */
 export function DataOwner({
   ariaLabel,
   avatarOnly = false,
@@ -98,14 +112,23 @@ export function DataOwner({
 }
 
 export interface DataDateProps {
+  /** Accessible name of the control. */
   ariaLabel: string
+  /** Text shown instead of the formatted date. */
   displayLabel?: string
+  /** Content shown when there is no value. */
   fallback: string
+  /** BCP 47 locale used to format dates and numbers. */
   locale?: string
+  /** Marks the value as overdue. */
   overdue?: boolean
+  /** IANA time zone dates are shown in; defaults to the viewer zone. */
   timeZone?: string
+  /** The current value. */
   value: string | null
+  /** Which collection the block shows. */
   variant?: PropertyVariant
+  /** Shows the time after the date. */
   withTime?: boolean
 }
 
@@ -120,6 +143,7 @@ function formatDateWithTime(
   return formatDate(date, 'dayTime', { locale, timeZone })
 }
 
+/** Renders the date part of `Data`. Takes prepared data through props; it never fetches or persists. */
 export function DataDate({
   ariaLabel,
   displayLabel,

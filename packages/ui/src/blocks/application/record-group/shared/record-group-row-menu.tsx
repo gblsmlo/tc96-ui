@@ -13,12 +13,17 @@ import type { ReactNode } from 'react'
 import type { RecordGroupRowAction } from './types'
 
 export interface RecordGroupRowMenuProps {
+  /** Actions of the row; the destructive ones go after a separator. */
   actions: readonly RecordGroupRowAction[]
+  /** Extra menu content placed between the safe and the destructive actions. */
   children?: ReactNode
+  /** Accessible label of the three-dots trigger. */
   label: string
+  /** Called with the id of the chosen action. */
   onAction: (actionId: string) => void
 }
 
+/** The three-dots menu of a row in a record group, built from the `ui` menu and button. It renders nothing when there are no actions and no children, and it never runs an action itself. */
 export function RecordGroupRowMenu({
   actions,
   children,

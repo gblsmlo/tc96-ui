@@ -23,6 +23,7 @@ interface FieldProps {
   item: Crm1Row
 }
 
+/** Renders the archived mark of a `Crm1` record. Takes prepared values and never fetches. */
 export function Crm1ArchivedMark({ context, item }: FieldProps) {
   if (!item.archived) return null
   return (
@@ -32,6 +33,7 @@ export function Crm1ArchivedMark({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the name value of a `Crm1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm1NameCell({ context, item }: FieldProps) {
   return (
     <span className="flex min-w-0 items-center gap-2">
@@ -41,6 +43,7 @@ export function Crm1NameCell({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the email value of a `Crm1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm1EmailField({ context, item }: FieldProps) {
   const { labels } = context
   return (
@@ -55,6 +58,7 @@ export function Crm1EmailField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the phone value of a `Crm1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm1PhoneField({ context, item }: FieldProps) {
   const { labels, variant } = context
   return (
@@ -68,6 +72,7 @@ export function Crm1PhoneField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the document value of a `Crm1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm1DocumentField({ context, item }: FieldProps) {
   const variantLabels = context.labels[context.variant]
   return (
@@ -81,6 +86,7 @@ export function Crm1DocumentField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the sector value of a `Crm1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm1SectorField({ context, item }: FieldProps) {
   const { labels, sectors } = context
   return (
@@ -98,6 +104,7 @@ export function Crm1SectorField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the tags value of a `Crm1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm1TagsField({ context, item }: FieldProps) {
   const { labels, tags, variant } = context
   const options = tags

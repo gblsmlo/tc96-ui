@@ -21,11 +21,15 @@ import { inventory2Statuses } from './inventory-2-options'
 import type { Inventory2Labels } from './types'
 
 export interface Inventory2ToolbarProps {
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Inventory2Labels
+  /** Called when the user adds a record; Adicionar shows only when set. */
   onAdd?: () => void
+  /** Props of the table layout. */
   table: UseDataTableReturn<Inventory2Row>['table']
 }
 
+/** Toolbar of `Inventory2`: composes the collection toolbar, the view settings menu and the primary action. Reports every change through its callbacks; it never filters or fetches. */
 export function Inventory2Toolbar({
   labels,
   onAdd,

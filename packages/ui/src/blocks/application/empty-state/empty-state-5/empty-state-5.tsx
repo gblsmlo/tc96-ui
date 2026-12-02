@@ -61,6 +61,7 @@ function ConnectorTile({
   )
 }
 
+/** Empty state that offers services to connect: a grid of connector tiles, each with its initials, name and either a connect action or a connected badge. Composes `Empty`, `Button`, `Badge` and `IconFrame`. It never connects anything: the app owns the connection state. */
 export function EmptyState5({
   className,
   connectors,

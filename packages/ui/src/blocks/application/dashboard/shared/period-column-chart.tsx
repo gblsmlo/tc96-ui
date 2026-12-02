@@ -23,23 +23,36 @@ export interface PeriodLineDatum {
 }
 
 export interface PeriodColumnChartProps {
+  /** Builds the tooltip text of a column. */
   columnTooltip: (datum: PeriodColumnDatum) => string
+  /** Data points of the chart. */
   data: readonly PeriodColumnDatum[]
+  /** Formats the value axis ticks. */
   formatAxis: (value: number) => string
+  /** Height of the chart area in pixels. */
   height?: number
+  /** Accessible name of the chart. */
   label: string
+  /** Optional line series drawn over the columns. */
   line?: {
     color: string
     data: readonly PeriodLineDatum[]
     tooltip: (datum: PeriodLineDatum) => string
   }
+  /** Periods on the horizontal axis, in order. */
   periods: readonly string[]
+  /** Series drawn for each period. */
   series: readonly PeriodColumnSeries[]
+  /** Text alternative describing the chart data. */
   summary: string
 }
 
 const forecastDash = '4 3'
 
+/**
+ * Column chart of series per period, with an optional line series and a text
+ * summary.
+ */
 export function PeriodColumnChart({
   columnTooltip,
   data,

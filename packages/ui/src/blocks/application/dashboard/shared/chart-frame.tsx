@@ -3,12 +3,20 @@ import { useId } from 'react'
 import { ResponsiveContainer } from 'recharts'
 
 export interface ChartFrameProps {
+  /** The chart element to size and label. */
   children: ReactElement
+  /** Height of the chart area in pixels. */
   height?: number
+  /** Accessible name of the chart. */
   label: string
+  /** Text alternative describing the chart data. */
   summary: string
 }
 
+/**
+ * Sizing and accessibility wrapper that gives a chart an accessible name, a
+ * text summary and a fixed height.
+ */
 export function ChartFrame({
   children,
   height = 220,

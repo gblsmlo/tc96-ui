@@ -82,19 +82,34 @@ export type Inventory2LabelsOverride = Partial<
 }
 
 export interface Inventory2Props extends TableFormatProps, TableLoadProps {
+  /** Server error messages by product id and field; the cell shows its message and is marked invalid. */
   cellErrors?: Inventory2CellErrors
+  /** Extra classes merged into the root element. */
   className?: string
+  /** Unsaved edits by product id; the grid shows the draft value and marks the cell as changed. */
   drafts?: Inventory2Drafts
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels?: Inventory2LabelsOverride
+  /** Stock at or below this number shows the low stock warning. */
   lowStockThreshold?: number
+  /** Called when the user adds a record; Adicionar shows only when set. */
   onAdd?: () => void
+  /** Called when the user discards the unsaved edits; the app clears `drafts`. */
   onDiscard?: () => void
+  /** Called with the next unsaved edits whenever the user edits a cell. */
   onDraftsChange?: (drafts: Inventory2Drafts) => void
+  /** Called with the action and the product when the user picks a row action. */
   onRowAction?: (actionId: string, productId: string) => void
+  /** Called with the unsaved edits when the user saves; the app clears `drafts` when it is done. */
   onSave?: (drafts: Inventory2Drafts) => void
+  /** Called with the product id and the new storefront visibility when the user toggles the switch. */
   onVisibleChange?: (productId: string, visible: boolean) => void
+  /** Records per page. */
   pageSize?: number
+  /** The products of the grid or table, already filtered and in display order. */
   products: Inventory2Product[]
+  /** Actions of the row menu. */
   rowActions?: Inventory2RowAction[]
+  /** A save is in flight; the save bar shows its pending state. */
   saving?: boolean
 }

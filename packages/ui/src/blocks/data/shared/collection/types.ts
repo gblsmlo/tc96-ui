@@ -16,7 +16,9 @@ export interface DataCollectionPerson {
 }
 
 export interface DataCollectionFormatProps {
+  /** BCP 47 locale used to format dates and numbers. */
   locale?: string
+  /** IANA time zone dates are shown in; defaults to the viewer zone. */
   timeZone?: string
 }
 
@@ -28,8 +30,11 @@ export interface DataCollectionLoadLabels {
 }
 
 export interface DataCollectionLoadProps {
+  /** Shows the error state in place of the data. */
   error?: boolean
+  /** Called when the user retries after an error. */
   onRetry?: () => void
+  /** Shows the loading state in place of the data. */
   pending?: boolean
 }
 

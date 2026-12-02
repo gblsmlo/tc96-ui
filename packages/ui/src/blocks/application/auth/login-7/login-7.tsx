@@ -25,6 +25,12 @@ import type { Login7Props, Login7Values } from './types'
 
 const defaultValues: Login7Values = { email: '', password: '' }
 
+/**
+ * Sign-in page with the providers stacked above the form, a card and a row of
+ * footer links. Composed of Card, Alert, `Login7Providers`,
+ * `AuthPasswordField`, and a Form with Field, Input and Button. It never
+ * authenticates.
+ */
 export function Login7({
   error,
   fieldErrors,

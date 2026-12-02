@@ -29,12 +29,19 @@ import type {
 } from '../../shared/types'
 
 export interface RecordGroupDocuments1Document {
+  /** Actions of the row menu, after the Open action; destructive ones go last. */
   actions?: readonly RecordGroupRowAction[]
+  /** Tint of the icon frame. */
   color?: string
+  /** Icon rendered inside the icon frame. */
   icon: ReactNode
+  /** Stable id of the document, reported by the callbacks. */
   id: string
+  /** Prepared muted text shown before the row menu. */
   meta?: string
+  /** Name of the document, shown as the button that opens it. */
   name: string
+  /** People with access; up to three avatars show, then a count. */
   sharedWith?: readonly PersonPropertyOption[]
 }
 
@@ -46,11 +53,17 @@ export interface RecordGroupDocuments1Labels extends RecordGroupBlockLabels {
 }
 
 export interface RecordGroupDocuments1Props extends RecordGroupBlockProps {
+  /** Documents to list, already filtered and sorted. */
   documents: readonly RecordGroupDocuments1Document[]
+  /** Overrides for the default English labels. */
   labels?: Partial<RecordGroupDocuments1Labels>
+  /** People the Access submenu lists as checkboxes; the submenu needs `onSharedWithChange` too. */
   members?: readonly PersonPropertyOption[]
+  /** Called with the document id and the id of the chosen row action. */
   onDocumentAction?: (documentId: string, actionId: string) => void
+  /** Called with the document id when its name or the Open action is pressed. */
   onOpenDocument: (id: string) => void
+  /** Called with the document id and the ids of the members that should have access. */
   onSharedWithChange?: (documentId: string, memberIds: string[]) => void
 }
 
@@ -214,6 +227,7 @@ function DocumentRow({
   )
 }
 
+/** The documents of a record: a `RecordGroup` with one `RecordGroupItem` per document, with an `IconFrame` leading, the name as the button that opens it, the people it is shared with as an avatar group, a meta text and the row menu with an Open action and an Access submenu. It holds no state and opens no dialog; every action leaves through a callback. */
 export function RecordGroupDocuments1({
   documents,
   labels: labelsProp,

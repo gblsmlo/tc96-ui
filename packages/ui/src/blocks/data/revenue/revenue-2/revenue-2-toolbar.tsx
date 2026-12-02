@@ -19,15 +19,33 @@ import type {
 } from './types'
 
 export interface Revenue2ToolbarProps {
+  /** The active conditions of the filter builder. */
   conditions: readonly Revenue2Condition[]
+  /** Resolved texts of the block, with every key present. */
   labels: Revenue2Labels
+  /** Content of the toolbar left slot: the heading of the block. */
   left: ReactNode
+  /**
+   * Called with the whole new list when a condition is added, edited or
+   * removed.
+   */
   onConditionsChange?: (conditions: Revenue2Condition[]) => void
+  /** Renders the primary create button; called when it is pressed. */
   onCreate?: () => void
+  /** Renders Salvar visualização; called when it is chosen. */
   onSaveView?: () => void
+  /**
+   * The table instance whose sort, columns, density and filters the toolbar
+   * menus read and change.
+   */
   table: DataTableTable<Revenue2Renewal>
 }
 
+/**
+ * Toolbar of `Revenue2`: the heading on the left and the controls (search, view
+ * settings menu and the action buttons) on the right. The block builds it from
+ * its own props, so it is not meant to be mounted alone.
+ */
 export function Revenue2Toolbar({
   conditions,
   labels,

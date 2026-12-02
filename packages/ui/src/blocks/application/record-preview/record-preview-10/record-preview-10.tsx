@@ -25,6 +25,7 @@ function Facts({
   )
 }
 
+/** The quick view of a capture failure: the title is the failure type and the description its origin and state, followed by facts groups, with Fechar, Copiar detalhes para o suporte and Resolver in the footer. `readOnly` removes the footer. It mounts `RecordPreviewFrame`, `RecordPreviewBody` and `RecordGroup`, copies `record.supportText` itself and never fetches or saves. */
 export function RecordPreview10({
   className,
   finalFocus,

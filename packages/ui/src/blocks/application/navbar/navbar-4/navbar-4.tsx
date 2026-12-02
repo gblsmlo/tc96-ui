@@ -6,6 +6,11 @@ import { useId } from 'react'
 import { defaultNavbar4Labels } from './labels'
 import type { Navbar4Props } from './types'
 
+/**
+ * Editor header with the document title, a save status line, an activation
+ * switch and history, test, submit and close actions. Each control renders
+ * only when its handler is provided; it never saves by itself.
+ */
 export function Navbar4({
   active,
   className,

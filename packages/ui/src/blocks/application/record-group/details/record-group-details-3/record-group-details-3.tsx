@@ -28,12 +28,19 @@ export interface RecordGroupDetails3Labels extends RecordGroupBlockLabels {
 }
 
 export interface RecordGroupDetails3Props extends RecordGroupBlockProps {
+  /** Author of the record; the row is hidden when omitted. */
   author?: PersonPropertyOption
+  /** ISO creation timestamp; the row is hidden when omitted. */
   createdAt?: string
+  /** Overrides for the default English labels. */
   labels?: Partial<RecordGroupDetails3Labels>
+  /** Locale of the timestamps. */
   locale?: string
+  /** Id of the record, shown with a copy button. */
   recordId: string
+  /** Time zone of the timestamps; defaults to the viewer zone. */
   timeZone?: string
+  /** ISO update timestamp; the row is hidden when omitted. */
   updatedAt?: string
 }
 
@@ -82,6 +89,7 @@ function TimestampRow({
   )
 }
 
+/** The register of a record, read only, in a `RecordGroup` with no count: the ID with a copy button, the creation and update timestamps and the author, as `RecordGroupRow` rows. Timestamps come as ISO strings and are formatted here; a missing one hides its row. */
 export function RecordGroupDetails3({
   author,
   createdAt,

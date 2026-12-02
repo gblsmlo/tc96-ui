@@ -1,0 +1,33 @@
+{
+  "block": "application/record-group/activity/record-group-activity-2",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordGroupActivity2",
+      "from": "@tc96/ui/blocks/application/record-group/activity/record-group-activity-2"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupLink",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordGroupActivity2",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupLink",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-record-group-activity-recordgroupactivity2--default"
+}

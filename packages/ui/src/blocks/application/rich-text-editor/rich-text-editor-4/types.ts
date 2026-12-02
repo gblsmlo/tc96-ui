@@ -113,12 +113,26 @@ export interface RichTextEditor4NavbarContext {
 }
 
 export interface RichTextEditor4Props {
+  /** Merged into the root classes. */
   className?: string
+  /**
+   * The initial document; the editor owns it afterwards and reports changes through `onChange`.
+   */
   defaultValue?: RichTextValue
+  /** Overrides the texts of the block, merged group by group. */
   labels?: RichTextEditor4LabelsInput
+  /**
+   * A node, or a function receiving the context, rendered above the page; the block never renders its own navbar.
+   */
   navbar?: ReactNode | ((context: RichTextEditor4NavbarContext) => ReactNode)
+  /** Clock used to stamp comments; defaults to `Date.now`. */
   now?: () => number
+  /** Called with every comment thread whenever they change. */
   onCommentsChange?: (threads: RichTextEditor4Thread[]) => void
+  /**
+   * The collaboration room: a Yjs document and awareness. The block never opens a connection on its own.
+   */
   room: RichTextEditor4Room
+  /** The local person, shown in presence and stamped on comments. */
   user: RichTextEditor4User
 }

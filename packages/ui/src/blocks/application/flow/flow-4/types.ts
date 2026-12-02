@@ -30,13 +30,22 @@ export interface Flow4Labels {
 }
 
 export interface Flow4Props {
+  /** Extra classes merged into the root element. */
   className?: string
+  /** Renders the error surface with a retry action. */
   error?: boolean
+  /** Overrides any of the block texts. */
   labels?: Partial<Flow4Labels>
+  /** Links between nodes, from source (child) to target (parent). */
   links: Flow4Link[]
+  /** Nodes of the map; an empty list renders the empty state. */
   nodes: Flow4Node[]
+  /** Called with the node id when a node is pressed. */
   onNodeSelect?: (id: string) => void
+  /** Called by the retry action of the error surface. */
   onRetry?: () => void
+  /** Renders the skeleton; it wins over `error` and an empty `nodes`. */
   pending?: boolean
+  /** Id of the highlighted node; `null` leaves none selected. */
   selectedId?: string | null
 }

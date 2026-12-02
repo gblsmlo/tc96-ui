@@ -69,6 +69,12 @@ function AppCard({
   )
 }
 
+/**
+ * Integration gallery: one card per tool with a connect button and, once
+ * connected, a switch that pauses it. Composes `Card`, `Switch` and
+ * `StateSurface`. It takes prepared data, calls the handlers and never fetches,
+ * filters or stores anything.
+ */
 export function SettingsIntegration6({
   error,
   onRetry,

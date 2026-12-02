@@ -8,10 +8,16 @@ import type { Crm2Mode } from './types'
 const boardColumns = ['a', 'b', 'c', 'd']
 const boardCards = ['a', 'b']
 
+/** Loading placeholder of `Crm2`, shown while `pending`; renders the shape of its content with no data. */
 export function Crm2Skeleton({
   label,
   mode,
-}: Readonly<{ label: string; mode: Crm2Mode }>) {
+}: Readonly<{
+  /** Accessible name of the element. */
+  label: string
+  /** The active layout. The block keeps it locally when absent. */
+  mode: Crm2Mode
+}>) {
   if (mode === 'table')
     return (
       <DataCollectionRowsSkeleton

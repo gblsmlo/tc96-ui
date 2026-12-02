@@ -48,13 +48,21 @@ export const tasksListToggleableColumns: readonly TasksColumnId[] = [
   'assignees',
 ]
 
+/**
+ * The trailing fields of a list row (Projeto, Prioridade, Vencimento, Tags and
+ * Responsáveis), without the columns hidden by `visibleColumns` or the one the
+ * list is grouped by.
+ */
 export function TasksListRowFields({
   context,
   groupBy = null,
   item,
 }: Readonly<{
+  /** Shared data and callbacks of the collection, read by every field. */
   context: TasksFieldContext
+  /** The active grouping; the field it groups by is not repeated in the row. */
   groupBy?: TasksGroupBy | null
+  /** The task the field renders. */
   item: TasksTask
 }>) {
   const { visibleColumns } = context
@@ -88,13 +96,24 @@ export interface TasksListHeaderSelection {
 }
 
 export interface TasksListHeaderProps {
+  /** Resolved texts of the block, with every key present. */
   labels: TasksLabels
+  /**
+   * State of the select-all checkbox; without it the checkbox does not render.
+   */
   selection?: TasksListHeaderSelection
+  /** Called with the column whose header the user clicked. */
   onSort?: (column: TasksSortColumn) => void
+  /** The active sort. */
   sort: TasksSort
+  /** The direction of the active sort. */
   sortDirection: TasksSortDirection
 }
 
+/**
+ * Header row of the list layout: the select-all checkbox, when `selection` is
+ * passed, and the title column, sortable when `onSort` is passed.
+ */
 export function TasksListHeader({
   labels,
   onSort,

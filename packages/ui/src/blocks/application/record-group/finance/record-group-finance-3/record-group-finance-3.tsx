@@ -11,17 +11,24 @@ import type {
 } from '../../shared/types'
 
 export interface RecordGroupFinance3Row {
+  /** Muted text shown before the value. */
   hint?: string
+  /** Stable id of the row. */
   id: string
+  /** Label of the row. */
   label: string
+  /** Colors the value; no tone keeps the ink color. */
   tone?: RecordGroupTone
+  /** Prepared money text. */
   value: string
 }
 
 export type RecordGroupFinance3Labels = RecordGroupBlockLabels
 
 export interface RecordGroupFinance3Props extends RecordGroupBlockProps {
+  /** Overrides for the default English labels. */
   labels?: Partial<RecordGroupFinance3Labels>
+  /** Rows to list. */
   rows: readonly RecordGroupFinance3Row[]
 }
 
@@ -32,6 +39,7 @@ export const defaultRecordGroupFinance3Labels: RecordGroupFinance3Labels = {
   title: 'Fees',
 }
 
+/** A summary of fees and amounts in a `RecordGroup` with no count: each `RecordGroupRow` is a label and a prepared money text in tabular numbers, colored by tone. While it loads the labels stay and the values become skeletons. */
 export function RecordGroupFinance3({
   labels: labelsProp,
   rows,

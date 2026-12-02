@@ -101,6 +101,7 @@ function createDocuments4Groupings(
 const pickGroupBy = (value: string | null): Documents4GroupBy | null =>
   documents4GroupBys.find((item) => item === value) ?? null
 
+/** A document library as a Lista with a pinned strip, owner and type filters, sort, grouping, saved views, selection with bulk actions and row actions, with the toolbar settings in menus. Composes the list view row parts, the collection toolbar, `ActionBar`, the view settings sections, `Card` and `IconFrame`. Controlled: it never uploads, filters or sorts `records`; the app passes them and handles every callback. */
 export function Documents4({
   className,
   collapsedGroupIds,

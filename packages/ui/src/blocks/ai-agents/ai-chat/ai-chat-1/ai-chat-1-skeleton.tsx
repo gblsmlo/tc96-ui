@@ -1,6 +1,12 @@
 import { Skeleton } from '@tc96/ui/skeleton'
 
-export function AiChat1Skeleton({ label }: Readonly<{ label: string }>) {
+/** Loading placeholder of `AiChat1`, shown while `pending`; renders the shape of the header, the transcript and the composer with no data. */
+export function AiChat1Skeleton({
+  label,
+}: Readonly<{
+  /** Accessible name of the element. */
+  label: string
+}>) {
   return (
     <section
       aria-busy="true"

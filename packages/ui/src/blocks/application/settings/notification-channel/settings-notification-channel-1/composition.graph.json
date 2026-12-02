@@ -1,0 +1,113 @@
+{
+  "block": "application/settings/notification-channel/settings-notification-channel-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsNotificationChannel1",
+      "from": "@tc96/ui/blocks/application/settings/notification-channel/settings-notification-channel-1"
+    },
+    {
+      "id": "Checkbox",
+      "from": "@tc96/ui/checkbox"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableRow",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "Tabs",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "TabsList",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "TabsPanel",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "TabsTab",
+      "from": "@tc96/ui/tabs"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "TableRow",
+      "child": "Checkbox",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsNotificationChannel1",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TabsPanel",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Table",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "Tabs",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Tabs",
+      "child": "TabsList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Tabs",
+      "child": "TabsPanel",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TabsList",
+      "child": "TabsTab",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-settings-notification-channel-settings1--default"
+}

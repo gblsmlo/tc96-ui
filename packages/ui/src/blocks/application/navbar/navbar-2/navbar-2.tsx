@@ -72,6 +72,12 @@ function SegmentSwitcher({
   )
 }
 
+/**
+ * Header bar whose breadcrumb segments are switchers for organization, project
+ * and environment. Each segment is a Menu with a radio group; the environment
+ * renders as a Badge when its option has a `tone`. Selection is controlled by
+ * the consumer.
+ */
 export function Navbar2({
   className,
   environmentId,

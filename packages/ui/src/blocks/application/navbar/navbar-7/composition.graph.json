@@ -1,0 +1,333 @@
+{
+  "block": "application/navbar/navbar-7",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Navbar7",
+      "from": "@tc96/ui/blocks/application/navbar/navbar-7"
+    },
+    {
+      "id": "CommandDialog",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandDialogTrigger",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "KbdGroup",
+      "from": "@tc96/ui/kbd"
+    },
+    {
+      "id": "Kbd",
+      "from": "@tc96/ui/kbd"
+    },
+    {
+      "id": "CommandDialogPopup",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "Command",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandInput",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandPanel",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandEmpty",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandList",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandGroup",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandGroupLabel",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandCollection",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandItem",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandFooter",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "Select",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "SelectTrigger",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "SelectValue",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "SelectPopup",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "SelectItem",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuTrigger",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuPopup",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "Toggle",
+      "from": "@tc96/ui/toggle"
+    },
+    {
+      "id": "Popover",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "PopoverTrigger",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "PopoverPopup",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "Calendar",
+      "from": "@tc96/ui/calendar"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Navbar7",
+      "child": "CommandDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandDialog",
+      "child": "CommandDialogTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandDialogTrigger",
+      "child": "Button",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandDialogTrigger",
+      "child": "KbdGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "KbdGroup",
+      "child": "Kbd",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CommandDialog",
+      "child": "CommandDialogPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandDialogPopup",
+      "child": "Command",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Command",
+      "child": "CommandInput",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Command",
+      "child": "CommandPanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandPanel",
+      "child": "CommandEmpty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandPanel",
+      "child": "CommandList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandList",
+      "child": "CommandGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandGroup",
+      "child": "CommandGroupLabel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandGroup",
+      "child": "CommandCollection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandCollection",
+      "child": "CommandItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Command",
+      "child": "CommandFooter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandFooter",
+      "child": "KbdGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandFooter",
+      "child": "Kbd",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Navbar7",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar7",
+      "child": "Select",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Select",
+      "child": "SelectTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SelectTrigger",
+      "child": "SelectValue",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Select",
+      "child": "SelectPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SelectPopup",
+      "child": "SelectItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Navbar7",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuTrigger",
+      "child": "Button",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar7",
+      "child": "Toggle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar7",
+      "child": "Popover",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Popover",
+      "child": "PopoverTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PopoverTrigger",
+      "child": "Button",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Popover",
+      "child": "PopoverPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PopoverPopup",
+      "child": "Calendar",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-navbar-navbar7--default"
+}

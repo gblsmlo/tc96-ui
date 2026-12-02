@@ -28,24 +28,41 @@ import type { FlowOwner, FlowPageLabels, FlowStepValues } from './types'
 import type { FlowPageState } from './use-flow-page-state'
 
 export interface FlowStepInspectorProps {
+  /** Edges, to list the incoming and outgoing steps. */
   connections: readonly FlowConnection[]
+  /** Maps a step type id to its icon. */
   icons?: Record<string, ReactNode>
+  /** Resolved page labels. */
   labels: FlowPageLabels
+  /** Entries of the Logs tab. */
   logs?: readonly FlowLogEntry[]
+  /** Called with the step id when Excluir is pressed. */
   onDelete: (stepId: string) => void
+  /** Called with the id of a next step to select it. */
   onNext: (stepId: string) => void
+  /** Called by the run action of the empty Status tab. */
   onRun?: () => void
+  /** Called with the form values of the create and edit modes. */
   onSubmit: (values: FlowStepValues) => void
+  /** Options of the Responsável select. */
   owners?: readonly FlowOwner[]
+  /** Last run summary. */
   run?: FlowRunSummary
+  /** Page state that holds the inspector mode, tab and log filter. */
   state: FlowPageState
+  /** Selected step; without it only the create mode opens. */
   step?: FlowStep
+  /** Counters of the selected step. */
   stats?: FlowStepStats
+  /** Types the step form offers. */
   stepTypes: readonly FlowStepType[]
+  /** All steps, to name the neighbours of the selected one. */
   steps: readonly FlowStep[]
+  /** `owner` shows the Responsável field, `path` shows the Caminho field. */
   variant: 'owner' | 'path'
 }
 
+/** Docked inspector of a flow page with the view, edit and create modes of a step and the Build, Status and Logs tabs. Composes `FlowInspector` and `StepForm`. It never saves anything: the caller handles `onSubmit` and `onDelete`. */
 export function FlowStepInspector({
   connections,
   icons,

@@ -1,0 +1,53 @@
+{
+  "block": "application/rich-text-editor/rich-text-editor-4",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RichTextEditor4",
+      "from": "@tc96/ui/blocks/application/rich-text-editor/rich-text-editor-4"
+    },
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Popover",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "PopoverPopup",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RichTextEditor4",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RichTextEditor4",
+      "child": "Popover",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Popover",
+      "child": "PopoverPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RichTextEditor4",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-rich-text-editor-richtexteditor4--default"
+}

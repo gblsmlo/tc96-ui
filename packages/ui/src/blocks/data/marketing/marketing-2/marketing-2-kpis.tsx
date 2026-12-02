@@ -25,15 +25,26 @@ function Kpi({
   )
 }
 
+/**
+ * Band of indicators of `Marketing2`, drawn from `summary`. The block renders
+ * it above the data; it computes nothing itself.
+ */
 export function Marketing2Kpis({
   formatter,
   labels,
   summary,
   total,
 }: Readonly<{
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: TableFormatter
+  /** Resolved texts of the block, with every key present. */
   labels: Marketing2Labels
+  /** The six indicators, already aggregated by the app. */
   summary: Marketing2Summary
+  /** Number of campaigns, the denominator of the Abaixo da meta indicator. */
   total: number
 }>) {
   const budgetShare = summary.budget > 0 ? summary.spend / summary.budget : 0

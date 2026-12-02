@@ -15,13 +15,19 @@ export const financeAccountTypeOf = (
 ): FinanceAccountType =>
   financeAccountTypes.find((known) => known === type) ?? 'other'
 
+/** Renders the account type icon of a `Finance` record. Takes prepared values and never fetches. */
 export function FinanceAccountTypeIcon({
   'aria-hidden': _hidden,
   label,
   type,
   ...props
 }: Readonly<
-  SVGProps<SVGSVGElement> & { label: string; type: FinanceAccountType }
+  SVGProps<SVGSVGElement> & {
+    /** Accessible name of the element. */
+    label: string
+    /** The type of the record. */
+    type: FinanceAccountType
+  }
 >) {
   const Icon = financeAccountTypeIcons[type]
   return <Icon {...props} aria-label={label} role="img" />
@@ -59,10 +65,16 @@ export function financeAccountOptions(
   })
 }
 
+/** Renders the account mark of a `Finance` record. Takes prepared values and never fetches. */
 export function FinanceAccountMark({
   labels,
   type,
-}: Readonly<{ labels: FinanceLabels; type: string | null | undefined }>) {
+}: Readonly<{
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
+  labels: FinanceLabels
+  /** The type of the record. */
+  type: string | null | undefined
+}>) {
   const known = financeAccountTypeOf(type)
   return (
     <FinanceAccountTypeIcon
@@ -73,13 +85,17 @@ export function FinanceAccountMark({
   )
 }
 
+/** Renders the account text part of `Finance`. Takes prepared data through props; it never fetches or persists. */
 export function FinanceAccountText({
   label,
   labels,
   type,
 }: Readonly<{
+  /** Accessible name of the element. */
   label: string | null
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: FinanceLabels
+  /** The type of the record. */
   type: string | null | undefined
 }>) {
   if (label === null || label === '') return null
@@ -96,11 +112,19 @@ interface TransferEnd {
   type: string | null | undefined
 }
 
+/** Renders the transfer accounts part of `Finance`. Takes prepared data through props; it never fetches or persists. */
 export function FinanceTransferAccounts({
   from,
   labels,
   to,
-}: Readonly<{ from: TransferEnd; labels: FinanceLabels; to: TransferEnd }>) {
+}: Readonly<{
+  /** Id of the source account. */
+  from: TransferEnd
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
+  labels: FinanceLabels
+  /** Id of the destination account. */
+  to: TransferEnd
+}>) {
   const name = labels.transferAccounts(from.label, to.label)
   return (
     <fieldset

@@ -25,13 +25,26 @@ import { marketing2Statuses } from './marketing-2-options'
 import type { Marketing2Campaign, Marketing2Labels } from './types'
 
 export interface Marketing2ToolbarProps {
+  /** Description shown under the title in the toolbar heading. */
   description: string
+  /** Resolved texts of the block, with every key present. */
   labels: Marketing2Labels
+  /** Renders the primary create button; called when it is pressed. */
   onCreate?: () => void
+  /** The Exportar button renders only with it. */
   onExport?: () => void
+  /**
+   * The table instance whose sort, columns, density and filters the toolbar
+   * menus read and change.
+   */
   table: DataTableTable<Marketing2Campaign>
 }
 
+/**
+ * Toolbar of `Marketing2`: the heading on the left and the controls (search,
+ * view settings menu and the action buttons) on the right. The block builds it
+ * from its own props, so it is not meant to be mounted alone.
+ */
 export function Marketing2Toolbar({
   description,
   labels,

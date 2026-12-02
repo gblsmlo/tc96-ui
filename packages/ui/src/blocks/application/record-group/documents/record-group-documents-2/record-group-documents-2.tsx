@@ -33,9 +33,13 @@ export type RecordGroupDocuments2Values = Record<
 >
 
 export interface RecordGroupDocuments2Version {
+  /** Version number, shown in the row and reported when it opens. */
   number: number
+  /** Prepared save date text. */
   savedAt: string
+  /** Draft or published; the catalog gives its label and tone. */
   status: RecordGroupDocuments2Status
+  /** Selected option of each preview field, or null. */
   values: RecordGroupDocuments2Values
 }
 
@@ -58,11 +62,17 @@ export type RecordGroupDocuments2LabelsOverride = Partial<
 }
 
 export interface RecordGroupDocuments2Props extends RecordGroupBlockProps {
+  /** Options of the preview fields and the status vocabulary; built with `createRecordGroupDocuments2Catalog`. */
   catalog?: RecordGroupDocuments2Catalog
+  /** Element that receives focus when the preview closes. */
   finalFocus?: () => HTMLElement | null
+  /** Overrides for the default English labels; `fields` and `emptyFields` merge per key. */
   labels?: RecordGroupDocuments2LabelsOverride
+  /** Called with the version number when a row opens its preview, and with null when it closes. */
   onOpenVersionChange: (number: number | null) => void
+  /** Number of the version whose preview is open, or null. */
   openVersion: number | null
+  /** Versions to list, already filtered and sorted. */
   versions: readonly RecordGroupDocuments2Version[]
 }
 
@@ -95,6 +105,7 @@ const fields = [
   { catalogKey: 'target', key: 'expectedTarget' },
 ] as const
 
+/** The version history of a record: a `RecordGroup` with one `RecordGroupLink` button per version and the status in a badge. The open version shows in a read-only `RecordPreview` whose rows are `RecordGroupRow` with select properties. It never creates versions and filters nothing. */
 export function RecordGroupDocuments2({
   catalog = defaultRecordGroupDocuments2Catalog,
   finalFocus,

@@ -13,6 +13,7 @@ import { useId } from 'react'
 import { defaultEmptyState2Labels } from './labels'
 import type { EmptyState2Props } from './types'
 
+/** Empty state for a search with no results: the query in the title, alternative searches as buttons and a clear-search action. Composes `Empty` and `Button`. Renders an `output` region, not a page. It keeps no state and never searches: the app owns the query and the suggestions. */
 export function EmptyState2({
   className,
   icon,

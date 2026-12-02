@@ -38,6 +38,12 @@ import type { Dashboard3Props } from './types'
 const supplyColor = 'var(--chart-1)'
 const forecastColor = 'var(--chart-2)'
 
+/**
+ * Crew coverage dashboard: a header with period select and export, KPI cards,
+ * a supply forecast chart, a crew table with coverage progress and a queue
+ * table with actions. Composes Avatar, Progress and StateSurface; it never
+ * fetches data.
+ */
 export function Dashboard3({
   breadcrumbs,
   className,

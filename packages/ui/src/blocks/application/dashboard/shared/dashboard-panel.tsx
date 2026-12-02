@@ -5,12 +5,20 @@ import type { ReactNode } from 'react'
 import { useId } from 'react'
 
 export interface DashboardPanelProps {
+  /** Element rendered at the end of the panel header. */
   action?: ReactNode
+  /** Content rendered inside the component. */
   children: ReactNode
+  /** Extra classes merged onto the root element. */
   className?: string
+  /** Heading of the panel. */
   title: string
 }
 
+/**
+ * Titled card that groups a dashboard section, with an optional action in its
+ * header.
+ */
 export function DashboardPanel({
   action,
   children,

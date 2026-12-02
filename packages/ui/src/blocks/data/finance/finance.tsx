@@ -8,6 +8,7 @@ import { financeStatementDefinition } from './contexts/statement'
 import { FinanceCollection } from './finance-collection'
 import type { FinanceProps } from './types'
 
+/** The one collection block of the finance domain. `context` picks what it lists: `entries`, `receivables`, `statement`, `clientMoney` or `payments`; every context renders as a table with the same toolbar, selection actions and pagination. Composes the shared data collection, `ActionBar`, `CollectionPagination`, the view settings sections and the text, date and select properties. Controlled: it never filters, sorts or pages `records`; amounts are integer cents and status labels come from `@tc96/ui/lib/vocabulary`. */
 export function Finance(props: Readonly<FinanceProps>) {
   switch (props.context) {
     case 'clientMoney':

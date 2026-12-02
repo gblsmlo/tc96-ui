@@ -55,6 +55,7 @@ const viewIcons = Object.fromEntries(
   ]),
 ) as Record<Inbox1View, ReactNode>
 
+/** A notification inbox as a table: the entries by category and kind, with read state, received time and due date, filters, sort, selection with Marcar como lida and cursor pages. Composes the shared data table, `ActionBar`, `CollectionPagination`, the view settings sections, `Tooltip` and `IconFrame`. Controlled: it never fetches, filters or marks entries; the app passes the page and sends each change to its server. */
 export function Inbox1({
   categories: categoriesProp,
   category: categoryProp,

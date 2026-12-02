@@ -1,0 +1,83 @@
+{
+  "block": "data/documents/documents-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Documents1",
+      "from": "@tc96/ui/blocks/data/documents/documents-1"
+    },
+    {
+      "id": "CollectionPagination",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionSearchField",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Progress",
+      "from": "@tc96/ui/progress"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Documents1",
+      "child": "CollectionPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents1",
+      "child": "CollectionSearchField",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents1",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Documents1",
+      "child": "Progress",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents1",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Documents1",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Documents1",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-my-documents-documents1--default"
+}

@@ -86,18 +86,32 @@ export type RecordPreview5LabelsOverride = Partial<
 }
 
 export interface RecordPreview5Props {
+  /** Class names merged into the sheet popup. */
   className?: string
+  /** Returns the element that takes focus when the sheet closes; the sheet decides when it is omitted. */
   finalFocus?: () => HTMLElement | null
+  /** Overrides for the visible texts; each one falls back to the default label. */
   labels?: RecordPreview5LabelsOverride
+  /** BCP 47 locale that formats dates and numbers. */
   locale?: string
+  /** Called by the download action, which renders only for a file when this is passed. */
   onDownload?: () => void
+  /** Called by the Expand button of the header, which renders only when this is passed. */
   onExpand?: () => void
+  /** Called when the sheet opens or closes. */
   onOpenChange: (open: boolean) => void
+  /** Called by the action that opens the record, which renders only when this is passed. */
   onOpenRecord?: () => void
+  /** Called with the changed fields when the user edits a property in place; the app owns the record and persists the change. */
   onRecordChange: (changes: RecordPreview5Changes) => void
+  /** Whether the sheet is open. */
   open: boolean
+  /** People offered by the person pickers. */
   people: readonly RecordPreview5Person[]
+  /** The record shown; `null` renders the not-found state under `labels.fallbackTitle`. */
   record: RecordPreview5Record
+  /** IANA time zone that formats instants; defaults to the viewer zone. */
   timeZone?: string
+  /** Color of each document type, by type. */
   typeColors?: RecordPreview5TypeColors
 }

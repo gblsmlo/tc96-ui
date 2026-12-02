@@ -1,0 +1,55 @@
+{
+  "block": "application/record-preview/record-preview-10",
+  "domains": [
+    "lawtech"
+  ],
+  "nodes": [
+    {
+      "id": "RecordPreview10",
+      "from": "@tc96/ui/blocks/application/record-preview/record-preview-10"
+    },
+    {
+      "id": "RecordPreviewFrame",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordPreviewBody",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordPreview10",
+      "child": "RecordPreviewFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordPreviewFrame",
+      "child": "RecordPreviewBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordPreview10",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordPreview10",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-record-preview-recordpreview10--default"
+}

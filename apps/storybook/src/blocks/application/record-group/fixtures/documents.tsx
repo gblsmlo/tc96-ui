@@ -3,7 +3,6 @@ import {
   FileDocIcon,
   FileImageIcon,
   FilePdfIcon,
-  FileXlsIcon,
   PencilSimpleIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
@@ -81,18 +80,6 @@ export const initialDocuments: readonly RecordGroupDocuments1Document[] = [
   },
 ]
 
-export const createdDocument: RecordGroupDocuments1Document = {
-  actions: documentActions,
-  color: 'var(--color-emerald-500)',
-  icon: <FileXlsIcon aria-hidden />,
-  id: 'planilha',
-  meta: '09 out',
-  name: 'Planilha de honorários',
-}
-
-export const documentSharingOf = (document: RecordGroupDocuments1Document) =>
-  document.sharedWith?.length ? 'shared' : 'private'
-
 export const documentFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos',
@@ -109,9 +96,3 @@ export const documentSortOptions: readonly RecordGroupFilterOption[] = [
   { label: 'Mais recentes', value: 'recent' },
   { label: 'Nome', value: 'name' },
 ]
-
-export const compareDocuments = (
-  a: RecordGroupDocuments1Document,
-  b: RecordGroupDocuments1Document,
-  sort: string,
-) => (sort === 'name' ? a.name.localeCompare(b.name) : 0)

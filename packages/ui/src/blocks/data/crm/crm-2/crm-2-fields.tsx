@@ -44,6 +44,7 @@ const stageOptionsOf = (stages: readonly Crm2Stage[]) =>
     value: stage.id,
   }))
 
+/** Renders the stage value of a `Crm2` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm2StageField({ context, item, variant }: FieldProps) {
   const { labels, onStageChange, stages } = context
   const editable = Boolean(onStageChange) && canMoveCrm2Lead(item)
@@ -70,6 +71,7 @@ export function Crm2StageField({ context, item, variant }: FieldProps) {
   )
 }
 
+/** Renders the origin value of a `Crm2` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm2OriginField({ context, item, variant }: FieldProps) {
   const { labels, onOriginChange } = context
   return (
@@ -92,12 +94,16 @@ export function Crm2OriginField({ context, item, variant }: FieldProps) {
   )
 }
 
+/** Renders the owner value of a `Crm2` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm2OwnerField({
   avatarOnly,
   context,
   item,
   variant,
-}: FieldProps & { avatarOnly?: boolean }) {
+}: FieldProps & {
+  /** Shows only the avatar, without the name. */
+  avatarOnly?: boolean
+}) {
   const { labels, onOwnerChange, owners } = context
   return (
     <DataOwner
@@ -118,6 +124,7 @@ export function Crm2OwnerField({
   )
 }
 
+/** Renders the contact value of a `Crm2` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm2ContactField({ context, item }: FieldProps) {
   const { labels } = context
   return (
@@ -130,6 +137,7 @@ export function Crm2ContactField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the next action value of a `Crm2` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm2NextActionField({ context, item }: FieldProps) {
   const { labels } = context
   return (
@@ -142,6 +150,7 @@ export function Crm2NextActionField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the deadline value of a `Crm2` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm2DeadlineField({ context, item }: FieldProps) {
   const { labels, locale, timeZone } = context
   return (
@@ -157,6 +166,7 @@ export function Crm2DeadlineField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the value value of a `Crm2` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm2ValueField({ context, item }: FieldProps) {
   const { formatMoney, labels } = context
   if (item.valueCents === null)
@@ -168,6 +178,7 @@ export function Crm2ValueField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the tags value of a `Crm2` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm2TagsField({ context, item }: FieldProps) {
   const { labels, tags } = context
   const options = tags

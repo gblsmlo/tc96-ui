@@ -22,6 +22,7 @@ interface RecordFieldProps {
   record: LegalRecordBase
 }
 
+/** Renders the stage value of a `Legal` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function LegalStageField({
   context,
   label,
@@ -29,7 +30,9 @@ export function LegalStageField({
   record,
   value,
 }: RecordFieldProps & {
+  /** Options of the control as `{ id, label }` items. */
   options?: readonly LegalStageOption[]
+  /** The current value. */
   value: string | null
 }) {
   const { onStageChange } = context
@@ -56,12 +59,16 @@ export function LegalStageField({
   )
 }
 
+/** Renders the owner value of a `Legal` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function LegalOwnerField({
   context,
   label,
   record,
   value,
-}: RecordFieldProps & { value: string | null }) {
+}: RecordFieldProps & {
+  /** The current value. */
+  value: string | null
+}) {
   const { labels, onOwnerChange, owners } = context
   return (
     <DataOwner
@@ -81,13 +88,17 @@ export function LegalOwnerField({
   )
 }
 
+/** Renders the number value of a `Legal` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function LegalNumberField({
   context,
   label,
   value,
 }: Readonly<{
+  /** What the block or part is showing: the context of the record. */
   context: LegalFieldContext
+  /** Accessible name of the element. */
   label: string
+  /** The current value. */
   value: string | null
 }>) {
   const { labels } = context
@@ -103,9 +114,13 @@ export function LegalNumberField({
   )
 }
 
+/** Renders the text value of a `Legal` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function LegalTextField({
   value,
-}: Readonly<{ value: number | string | null }>) {
+}: Readonly<{
+  /** The current value. */
+  value: number | string | null
+}>) {
   if (value === null || value === '') return null
   return (
     <span className="block min-w-0 truncate" title={String(value)}>
@@ -114,9 +129,13 @@ export function LegalTextField({
   )
 }
 
+/** Renders the tone text value of a `Legal` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function LegalToneTextField({
   value,
-}: Readonly<{ value: LegalToneText | null }>) {
+}: Readonly<{
+  /** The current value. */
+  value: LegalToneText | null
+}>) {
   if (!value) return null
   return (
     <span
@@ -129,15 +148,20 @@ export function LegalToneTextField({
   )
 }
 
+/** Renders the date value of a `Legal` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function LegalDateField({
   context,
   label,
   value,
   withTime = false,
 }: Readonly<{
+  /** What the block or part is showing: the context of the record. */
   context: LegalFieldContext
+  /** Accessible name of the element. */
   label: string
+  /** The current value. */
   value: string | null
+  /** Shows the time after the date. */
   withTime?: boolean
 }>) {
   return (
@@ -153,10 +177,16 @@ export function LegalDateField({
   )
 }
 
+/** Renders the amount value of a `Legal` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function LegalAmountField({
   context,
   value,
-}: Readonly<{ context: LegalFieldContext; value: number | null }>) {
+}: Readonly<{
+  /** What the block or part is showing: the context of the record. */
+  context: LegalFieldContext
+  /** The current value. */
+  value: number | null
+}>) {
   if (value === null) return null
   return (
     <span className="tabular-nums" data-slot="legal-amount">
@@ -165,10 +195,16 @@ export function LegalAmountField({
   )
 }
 
+/** Renders the people value of a `Legal` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function LegalPeopleField({
   label,
   names,
-}: Readonly<{ label: string; names: readonly string[] }>) {
+}: Readonly<{
+  /** Accessible name of the element. */
+  label: string
+  /** Names of the items. */
+  names: readonly string[]
+}>) {
   const unique = [...new Set(names)]
   if (unique.length === 0) return null
   return (
@@ -182,13 +218,17 @@ export function LegalPeopleField({
   )
 }
 
+/** Renders the tags value of a `Legal` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function LegalTagsField({
   context,
   record,
   tagIds,
 }: Readonly<{
+  /** What the block or part is showing: the context of the record. */
   context: LegalFieldContext
+  /** The record of the row. */
   record: LegalRecordBase
+  /** Ids of the tags of the record. */
   tagIds: readonly string[]
 }>) {
   const { labels, onTagsChange, tags, tagsLoading } = context
@@ -223,7 +263,13 @@ export function LegalTagsField({
   )
 }
 
-export function LegalArchivedMark({ label }: Readonly<{ label: string }>) {
+/** Renders the archived mark of a `Legal` record. Takes prepared values and never fetches. */
+export function LegalArchivedMark({
+  label,
+}: Readonly<{
+  /** Accessible name of the element. */
+  label: string
+}>) {
   return (
     <Badge className="shrink-0" variant="warning">
       {label}

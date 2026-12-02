@@ -30,9 +30,13 @@ import {
 } from '@tc96/ui/patterns/list-view/components/list-view-header'
 import { Fragment, type ReactNode } from 'react'
 
+/** Renders the caption part of `DataCollection`. Takes prepared data through props; it never fetches or persists. */
 export function DataCollectionCaption({
   parts,
-}: Readonly<{ parts: readonly string[] }>) {
+}: Readonly<{
+  /** The parts of the date to show. */
+  parts: readonly string[]
+}>) {
   return parts.map((part, index) => (
     <Fragment key={`${index}-${part}`}>
       {index > 0 ? <span aria-hidden="true"> · </span> : null}
@@ -41,10 +45,16 @@ export function DataCollectionCaption({
   ))
 }
 
+/** Renders the title value of a `DataCollection` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function DataCollectionTitleCell({
   caption,
   title,
-}: Readonly<{ caption?: readonly string[]; title: string }>) {
+}: Readonly<{
+  /** Secondary text under the title. */
+  caption?: readonly string[]
+  /** Title of the element. */
+  title: string
+}>) {
   return (
     <span className="grid min-w-56 max-w-80 gap-0.5">
       <span className="truncate font-medium">{title}</span>
@@ -66,11 +76,14 @@ export interface DataCollectionListHeaderSelection {
   onCheckedChange: (checked: boolean) => void
 }
 
+/** Header row of the `DataCollection` list: the select-all control and the column titles. Composes the list view header parts. */
 export function DataCollectionListHeader({
   selection,
   title,
 }: Readonly<{
+  /** Selection state of the table. */
   selection: DataCollectionListHeaderSelection
+  /** Title of the element. */
   title: string
 }>) {
   return (
@@ -98,17 +111,27 @@ export interface DataCollectionListRowSelection {
 }
 
 export interface DataCollectionListRowProps {
+  /** Actions rendered at the end of the row or toolbar. */
   actions?: ReactNode
+  /** Secondary text under the title. */
   caption?: readonly string[]
+  /** Fields shown on the row or card, in order. */
   fields?: ReactNode
+  /** Icon rendered before the text. */
   icon?: ReactNode
+  /** Whether the entry is marked read. */
   mark?: ReactNode
+  /** Called with the record the user opens; rows and titles open only when set. */
   onOpen?: () => void
+  /** The open label of the component. */
   openLabel?: string
+  /** Selection state of the table. */
   selection?: DataCollectionListRowSelection
+  /** Title of the element. */
   title: string
 }
 
+/** Renders the list row part of `DataCollection`. Takes prepared data through props; it never fetches or persists. */
 export function DataCollectionListRow({
   actions,
   caption,
@@ -182,14 +205,21 @@ export interface DataCollectionKanbanField {
 }
 
 export interface DataCollectionKanbanCardProps {
+  /** Secondary text under the title. */
   caption: readonly string[]
+  /** Fields shown on the row or card, in order. */
   fields: readonly DataCollectionKanbanField[]
+  /** Content rendered at the bottom. */
   footer?: ReactNode
+  /** Called with the record the user opens; rows and titles open only when set. */
   onOpen?: () => void
+  /** The open label of the component. */
   openLabel?: string
+  /** Title of the element. */
   title: string
 }
 
+/** Renders the kanban card part of `DataCollection`. Takes prepared data through props; it never fetches or persists. */
 export function DataCollectionKanbanCard({
   caption,
   fields,

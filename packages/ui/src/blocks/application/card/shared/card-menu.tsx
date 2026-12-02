@@ -3,13 +3,17 @@ import { Button } from '@tc96/ui/button'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import type { CardMenuAction } from './types'
 
+/** Icon-button menu of a card header or item, listing the given actions. Composes `Button` and `Menu`. It holds no state; the app handles the selection. */
 export function CardMenu({
   actions,
   label,
   onSelect,
 }: Readonly<{
+  /** Entries of the menu, in display order. */
   actions: readonly CardMenuAction[]
+  /** Accessible name of the trigger button. */
   label: string
+  /** Called with the id of the chosen action. */
   onSelect: (actionId: string) => void
 }>) {
   return (

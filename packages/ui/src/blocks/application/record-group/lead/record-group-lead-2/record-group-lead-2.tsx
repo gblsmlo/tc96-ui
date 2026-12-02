@@ -19,11 +19,17 @@ import type {
 export type RecordGroupLead2Status = 'lost' | 'open' | 'won'
 
 export interface RecordGroupLead2Entry {
+  /** Destination of the lead. */
   href: string
+  /** Stable id of the lead. */
   id: string
+  /** Name of the lead. */
   name: string
+  /** Owner of the lead, shown muted after the stage. */
   owner?: string
+  /** Stage of the lead, shown muted after the name. */
   stage?: string
+  /** Open, won or lost; sets the badge label and the tone. */
   status: RecordGroupLead2Status
 }
 
@@ -32,8 +38,11 @@ export interface RecordGroupLead2Labels extends RecordGroupBlockLabels {
 }
 
 export interface RecordGroupLead2Props extends RecordGroupBlockProps {
+  /** Overrides for the default English labels. */
   labels?: Partial<RecordGroupLead2Labels>
+  /** Leads to list, already filtered and sorted. */
   leads: readonly RecordGroupLead2Entry[]
+  /** Swaps the default anchor for a router link. */
   renderLink?: RenderLink
 }
 
@@ -50,6 +59,7 @@ export const defaultRecordGroupLead2Labels: RecordGroupLead2Labels = {
   title: 'Leads',
 }
 
+/** The leads of a contact in a `RecordGroup`: one `RecordGroupLink` per lead, led by a funnel `IconFrame` in the status tone, with the name, the muted stage and owner and a status badge. It filters and sorts nothing. */
 export function RecordGroupLead2({
   labels: labelsProp,
   leads,

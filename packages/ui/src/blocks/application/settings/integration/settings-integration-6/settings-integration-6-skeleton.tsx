@@ -3,6 +3,11 @@ import { Skeleton } from '@tc96/ui/skeleton'
 
 const placeholders = ['a', 'b', 'c', 'd', 'e', 'f']
 
+/**
+ * Loading placeholder of SettingsIntegration6: grey bars in the shape of its
+ * sections and rows, shown while `pending` is true. It renders no data and no
+ * handlers.
+ */
 export function SettingsIntegration6Skeleton() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

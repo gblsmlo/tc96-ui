@@ -38,6 +38,7 @@ export { crm1Modes, crm1Sorts, crm1Variants } from './crm-1-options'
 const noOptions: Crm1Option[] = []
 const noIds: string[] = []
 
+/** The contacts of a workspace as Pessoas or Empresas, shown as a Lista or a Tabela, with search, sort, filters, saved views, selection with archive actions and pagination. Composes the shared data collection, `CollectionPagination`, `ActionBar`, the view settings sections and the text, select and tags properties. Controlled: it never filters, sorts or pages `records`; the app sends each change to its server and passes the page back. `variant` is always controlled. */
 export function Crm1(props: Readonly<Crm1Props>) {
   const {
     archivedFilter: archivedFilterProp,

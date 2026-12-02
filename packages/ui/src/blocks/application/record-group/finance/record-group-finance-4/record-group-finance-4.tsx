@@ -1,7 +1,7 @@
 'use client'
 
-import { ReceiptIcon } from '@phosphor-icons/react'
 import { IconFrame } from '@tc96/ui/icon-frame'
+import { propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
 import { RecordGroupItem } from '@tc96/ui/patterns/records/group/composition/record-group-item/record-group-item'
 import { RecordGroupRow } from '@tc96/ui/patterns/records/group/composition/record-group-row/record-group-row'
@@ -26,21 +26,34 @@ import type {
 export type RecordGroupFinance4Reimbursement = 'reimbursable' | 'reimbursed'
 
 export interface RecordGroupFinance4Expense {
+  /** Actions of the row menu; the menu is omitted when empty. */
   actions?: readonly RecordGroupRowAction[]
+  /** Prepared money text. */
   amount: string
+  /** ISO date, used as the `dateTime` of the time element. */
   date: string
+  /** Prepared text of the date. */
   dateLabel: string
+  /** Prepared absolute date shown as the `title` of the date. */
   dateTitle?: string
+  /** Title of the expense, shown as the button that opens it. */
   description: string
+  /** Stable id of the expense. */
   id: string
+  /** Number of receipts; hidden when zero. */
   receipts: number
+  /** Reimbursement state; no state shows no badge. */
   reimbursement?: RecordGroupFinance4Reimbursement
 }
 
 export interface RecordGroupFinance4Total {
+  /** Stable id of the total. */
   id: string
+  /** Label of the footer row. */
   label: string
+  /** Colors the value; no tone keeps the ink color. */
   tone?: RecordGroupTone
+  /** Prepared money text. */
   value: string
 }
 
@@ -51,10 +64,15 @@ export interface RecordGroupFinance4Labels extends RecordGroupBlockLabels {
 }
 
 export interface RecordGroupFinance4Props extends RecordGroupBlockProps {
+  /** Expenses to list, already filtered and sorted. */
   expenses: readonly RecordGroupFinance4Expense[]
+  /** Overrides for the default English labels. */
   labels?: Partial<RecordGroupFinance4Labels>
+  /** Called with the expense id and the id of the chosen row action. */
   onExpenseAction?: (expenseId: string, actionId: string) => void
+  /** Called with the expense id when its title is pressed. */
   onOpen: (expenseId: string) => void
+  /** Rows shown in the group footer. */
   totals?: readonly RecordGroupFinance4Total[]
 }
 
@@ -77,6 +95,7 @@ export const defaultRecordGroupFinance4Labels: RecordGroupFinance4Labels = {
   title: 'Case expenses',
 }
 
+/** The expenses of a case in a `RecordGroup`: one `RecordGroupItem` per expense, with an `IconFrame`, an open button, the date, the receipts count, the amount, a `RecordStatusBadge` only when the expense has a reimbursement and the row menu. Optional totals render as `RecordGroupRow` rows in the footer. The consumer omits `onAdd` and the row actions when the member cannot record. */
 export function RecordGroupFinance4({
   expenses,
   labels: labelsProp,
@@ -118,7 +137,7 @@ export function RecordGroupFinance4({
             key={expense.id}
             leading={
               <IconFrame color={color} shape="rounded" size="xs">
-                <ReceiptIcon aria-hidden="true" />
+                <propertyIcons.feeType aria-hidden="true" />
               </IconFrame>
             }
             title={

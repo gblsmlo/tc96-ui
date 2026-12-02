@@ -3,11 +3,24 @@ import { cn } from '@tc96/utils'
 import { TimelineList } from '../shared/timeline-list'
 import { TimelineSkeletonItem } from '../shared/timeline-skeleton-item'
 
+/** Props of `Timeline1Skeleton`. */
+interface Timeline1SkeletonProps {
+  /** Merged into the root classes. */
+  className?: string
+  /** Accessible name of the skeleton. */
+  label: string
+  /** Heading shown above the placeholder rows. */
+  title: string
+}
+
+/**
+ * The loading placeholder of `Timeline1`, built from skeleton rows. It carries no data.
+ */
 export function Timeline1Skeleton({
   className,
   label,
   title,
-}: Readonly<{ className?: string; label: string; title: string }>) {
+}: Readonly<Timeline1SkeletonProps>) {
   return (
     <section
       aria-busy="true"

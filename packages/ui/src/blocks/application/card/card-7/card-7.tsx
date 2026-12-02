@@ -18,6 +18,7 @@ const avatarSize = {
   '--avatar-size': 'calc(var(--spacing) * 16)',
 } as CSSProperties
 
+/** Contact summary card with an avatar, name, email, status badge, a stats strip, a list of items with formatted amounts and an optional action button. Composes `WidgetShell`, `CardPanel`, `Avatar`, `IconFrame` and `Button`. It shows its skeleton while there is no contact and no error, so a missing contact reads as loading. It never fetches or persists; the app passes the data and handles `onAction`. */
 export function Card7({
   actionIcon = <ChatCircleIcon />,
   className,

@@ -11,6 +11,12 @@ import { NavbarBreadcrumb } from '../shared/navbar-breadcrumb'
 import { defaultNavbar1Labels } from './labels'
 import type { Navbar1Props } from './types'
 
+/**
+ * Page header bar with a breadcrumb trail on the start side and, on the end
+ * side, an optional status slot, a collaborator avatar stack, an overflow menu
+ * and a share button. Composes the shared breadcrumb and avatar stack with the
+ * Menu and Button components; it never fetches or navigates by itself.
+ */
 export function Navbar1({
   breadcrumbs,
   className,

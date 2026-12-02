@@ -1,0 +1,93 @@
+{
+  "block": "data/inventory/inventory-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Inventory1",
+      "from": "@tc96/ui/blocks/data/inventory/inventory-1"
+    },
+    {
+      "id": "CollectionToolbarHeading",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGrid",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridSearch",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettings",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/ui/switch"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Skeleton",
+      "from": "@tc96/ui/skeleton"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Inventory1",
+      "child": "CollectionToolbarHeading",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Inventory1",
+      "child": "DataGrid",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Inventory1",
+      "child": "DataGridSearch",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Inventory1",
+      "child": "ViewSettings",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Inventory1",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Inventory1",
+      "child": "Switch",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Inventory1",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Inventory1",
+      "child": "Skeleton",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-inventory-inventory1--default"
+}

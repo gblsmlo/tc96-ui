@@ -42,10 +42,16 @@ const dueTone = (days: number) =>
       ? 'text-warning-foreground'
       : 'text-foreground'
 
+/** Cell with the logo or initial, the name and the owner of an account. */
 export function AccountCell({
   labels,
   renewal,
-}: Readonly<{ labels: Revenue2Labels; renewal: Revenue2Renewal }>) {
+}: Readonly<{
+  /** Resolved texts of the block, with every key present. */
+  labels: Revenue2Labels
+  /** The renewal row the cell renders. */
+  renewal: Revenue2Renewal
+}>) {
   const { account, owner } = renewal
 
   return (
@@ -81,13 +87,23 @@ export function AccountCell({
   )
 }
 
+/**
+ * Cell with how long is left to the renewal, tinted by urgency, and the renewal
+ * date.
+ */
 export function RenewalCell({
   formatter,
   labels,
   renewal,
 }: Readonly<{
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: TableFormatter
+  /** Resolved texts of the block, with every key present. */
   labels: Revenue2Labels
+  /** The renewal row the cell renders. */
   renewal: Revenue2Renewal
 }>) {
   const urgency = urgencyOf(renewal.dueInDays)
@@ -111,13 +127,20 @@ export function RenewalCell({
   )
 }
 
+/** Cell with the annual recurring revenue of a renewal and its upside. */
 export function ArrCell({
   formatter,
   labels,
   renewal,
 }: Readonly<{
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: TableFormatter
+  /** Resolved texts of the block, with every key present. */
   labels: Revenue2Labels
+  /** The renewal row the cell renders. */
   renewal: Revenue2Renewal
 }>) {
   const hasUpside = renewal.upside > 0
@@ -142,13 +165,20 @@ export function ArrCell({
   )
 }
 
+/** Cell with the account health as a percentage and a bar. */
 export function HealthCell({
   formatter,
   health,
   labels,
 }: Readonly<{
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: TableFormatter
+  /** Account health as a ratio from 0 to 1. */
   health: number
+  /** Resolved texts of the block, with every key present. */
   labels: Revenue2Labels
 }>) {
   const level = healthLevel(health)
@@ -175,13 +205,17 @@ export function HealthCell({
   )
 }
 
+/** Read-only select that shows the pipeline stage of a renewal. */
 export function StageCell({
   labels,
   options,
   stage,
 }: Readonly<{
+  /** Resolved texts of the block, with every key present. */
   labels: Revenue2Labels
+  /** The options the select offers, with their labels and tones. */
   options: readonly PropertyOption[]
+  /** Pipeline stage of the renewal. */
   stage: Revenue2Stage
 }>) {
   return (
@@ -193,13 +227,17 @@ export function StageCell({
   )
 }
 
+/** Read-only select that shows the risk level of a renewal. */
 export function RiskCell({
   labels,
   options,
   risk,
 }: Readonly<{
+  /** Resolved texts of the block, with every key present. */
   labels: Revenue2Labels
+  /** The options the select offers, with their labels and tones. */
   options: readonly PropertyOption[]
+  /** Risk level of the renewal. */
   risk: Revenue2Risk
 }>) {
   return (

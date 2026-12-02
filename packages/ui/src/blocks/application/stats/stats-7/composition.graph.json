@@ -1,0 +1,33 @@
+{
+  "block": "application/stats/stats-7",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Stats7",
+      "from": "@tc96/ui/blocks/application/stats/stats-7"
+    },
+    {
+      "id": "AreaMetricWidget",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Stats7",
+      "child": "AreaMetricWidget",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Stats7",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-stats-stats7--default"
+}

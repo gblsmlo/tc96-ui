@@ -3,7 +3,20 @@ import { TableLoadSkeleton } from '../../shared/table/table-load-state'
 
 const rows = ['a', 'b', 'c', 'd', 'e', 'f']
 
-export function Support4Skeleton({ label }: Readonly<{ label: string }>) {
+/**
+ * Loading placeholder of `Support4`: skeleton shapes laid out like its content,
+ * announced to screen readers with `label`. `Support4` renders it while
+ * `pending` is set.
+ */
+export function Support4Skeleton({
+  label,
+}: Readonly<{
+  /**
+   * Accessible name announced while the skeleton is shown; the block passes
+   * `labels.loading`.
+   */
+  label: string
+}>) {
   return (
     <TableLoadSkeleton
       className="grid gap-2 rounded-md border p-3"

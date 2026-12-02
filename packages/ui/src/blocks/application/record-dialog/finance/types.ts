@@ -290,14 +290,19 @@ interface FinanceRecordDialogEntriesBaseProps
 
 export interface FinanceRecordDialogLawtechEntriesProps
   extends FinanceRecordDialogEntriesBaseProps {
+  /** Cases the user can pick. */
   cases?: readonly FinanceRecordDialogOption[]
+  /** The product the dialog serves; it decides the fields and the contexts that exist. */
   category: 'lawtech'
+  /** Contracts the user can pick. */
   contracts?: readonly FinanceRecordDialogOption[]
+  /** Cost centers the user can pick. */
   costCenters?: readonly FinanceRecordDialogOption[]
 }
 
 export interface FinanceRecordDialogSaasEntriesProps
   extends FinanceRecordDialogEntriesBaseProps {
+  /** The product the dialog serves; it decides the fields and the contexts that exist. */
   category: 'saas'
 }
 
@@ -307,44 +312,72 @@ export type FinanceRecordDialogEntriesProps =
 
 export interface FinanceRecordDialogCaseExpensesProps
   extends FinanceRecordDialogBaseProps {
+  /** Accounts the user can pick. */
   accounts: readonly FinanceRecordDialogAccount[]
+  /** Whether the user may mark the expense as reimbursable. */
   canReimburse?: boolean
+  /** Categories the user can pick. */
   categories: readonly FinanceRecordDialogCategoryOption[]
+  /** The product the dialog serves; it decides the fields and the contexts that exist. */
   category: 'lawtech'
+  /** The record the dialog creates; the form and its fields follow it. */
   context: 'caseExpenses'
+  /** Cost centers the user can pick. */
   costCenters?: readonly FinanceRecordDialogOption[]
+  /** Called with the values when the user submits; the app saves them. */
   onSave: (values: FinanceRecordDialogCaseExpenseValues) => void | Promise<void>
+  /** The case the expense belongs to. */
   target: FinanceRecordDialogOption
+  /** Values that fill the form; passing them turns the create dialog into the edit dialog. */
   values?: Partial<FinanceRecordDialogCaseExpenseValues>
 }
 
 export interface FinanceRecordDialogAlvarasProps
   extends FinanceRecordDialogBaseProps {
+  /** Accounts the user can pick. */
   accounts: readonly FinanceRecordDialogAccount[]
+  /** The product the dialog serves; it decides the fields and the contexts that exist. */
   category: 'lawtech'
+  /** The record the dialog creates; the form and its fields follow it. */
   context: 'alvaras'
+  /** The division of the alvará that the app computed for the last preview request. */
   division?: FinanceRecordDialogAlvaraDivision
+  /** Message shown when the app could not compute the division. */
   divisionError?: string
+  /** Whether the app is computing the division. */
   divisionLoading?: boolean
+  /** The lawsuit the alvará belongs to. */
   lawsuit: { id: string; title: string }
+  /** Called with the amounts when the division preview should be computed; the app answers through `division`. */
   onPreview: (input: FinanceRecordDialogAlvaraPreviewInput) => void
+  /** Called with the values when the user submits; the app saves them. */
   onSave: (
     values: FinanceRecordDialogAlvaraValues,
     division: FinanceRecordDialogAlvaraDivision,
   ) => void | Promise<void>
+  /** Delay in milliseconds before `onPreview` is called after the user stops typing; defaults to 250. */
   previewDelayMs?: number
+  /** Payers the user can pick for the sucumbência. */
   sucumbenciaPayers?: readonly FinanceRecordDialogOption[]
 }
 
 export interface FinanceRecordDialogClientMoneyProps
   extends FinanceRecordDialogBaseProps {
+  /** Accounts the user can pick. */
   accounts: readonly FinanceRecordDialogAccount[]
+  /** Cases the user can pick. */
   cases?: readonly FinanceRecordDialogOption[]
+  /** The product the dialog serves; it decides the fields and the contexts that exist. */
   category: 'lawtech'
+  /** Clients the user can pick. */
   clients: readonly FinanceRecordDialogOption[]
+  /** The record the dialog creates; the form and its fields follow it. */
   context: 'clientMoney'
+  /** Id of the signed-in person, preselected as the owner. */
   currentUserId?: string
+  /** The kind of record the dialog creates. */
   kind: FinanceRecordDialogClientMoneyKind
+  /** Called with the values when the user submits; the app saves them. */
   onSave: (
     values: FinanceRecordDialogClientMoneyValues,
     meta: {
@@ -352,7 +385,9 @@ export interface FinanceRecordDialogClientMoneyProps
       type: FinanceRecordDialogClientMoneyKind
     },
   ) => void | Promise<void>
+  /** People who can own the record. */
   owners: readonly FinanceRecordDialogPerson[]
+  /** Values that fill the form; passing them turns the create dialog into the edit dialog. */
   values?: Partial<FinanceRecordDialogClientMoneyValues>
 }
 
@@ -368,12 +403,15 @@ interface FinanceRecordDialogPaymentsBaseProps
 
 export interface FinanceRecordDialogFintechPaymentsProps
   extends FinanceRecordDialogPaymentsBaseProps {
+  /** The product the dialog serves; it decides the fields and the contexts that exist. */
   category: 'fintech'
 }
 
 export interface FinanceRecordDialogSaasPaymentsProps
   extends FinanceRecordDialogPaymentsBaseProps {
+  /** The product the dialog serves; it decides the fields and the contexts that exist. */
   category: 'saas'
+  /** Clients the user can pick. */
   clients: readonly FinanceRecordDialogOption[]
 }
 
@@ -383,15 +421,22 @@ export type FinanceRecordDialogPaymentsProps =
 
 export interface FinanceRecordDialogStatementAdjustmentsProps
   extends FinanceRecordDialogBaseProps {
+  /** Accounts the user can pick. */
   accounts: readonly FinanceRecordDialogAccount[]
+  /** Categories the user can pick. */
   categories?: readonly FinanceRecordDialogOption[]
+  /** The product the dialog serves; it decides the fields and the contexts that exist. */
   category: 'fintech' | 'saas'
+  /** The record the dialog creates; the form and its fields follow it. */
   context: 'statementAdjustments'
+  /** Entries the adjustment can point to. */
   entries?: readonly FinanceRecordDialogOption[]
+  /** Called with the values when the user submits; the app saves them. */
   onSave: (
     values: FinanceRecordDialogStatementAdjustmentValues,
     meta: { mode: FinanceRecordDialogMode },
   ) => void | Promise<void>
+  /** Values that fill the form; passing them turns the create dialog into the edit dialog. */
   values?: Partial<FinanceRecordDialogStatementAdjustmentValues>
 }
 

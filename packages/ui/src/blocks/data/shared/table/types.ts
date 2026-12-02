@@ -5,7 +5,9 @@ export interface TablePerson {
 }
 
 export interface TableFormatProps {
+  /** ISO currency code of the amounts, `BRL` by default. */
   currency?: string
+  /** BCP 47 locale used to format dates and numbers. */
   locale?: string
 }
 
@@ -17,8 +19,11 @@ export interface TableLoadLabels {
 }
 
 export interface TableLoadProps {
+  /** Shows the error state in place of the data. */
   error?: boolean
+  /** Called when the user retries after an error. */
   onRetry?: () => void
+  /** Shows the loading state in place of the data. */
   pending?: boolean
 }
 
@@ -39,9 +44,13 @@ export interface TableView {
 }
 
 export interface TableViewProps {
+  /** Id of the selected view. */
   activeViewId?: string
+  /** Called with the new view when the user changes it. */
   onViewChange?: (viewId: string) => void
+  /** Called when the user creates a view. */
   onViewCreate?: () => void
+  /** Views the view switcher offers. */
   views?: TableView[]
 }
 

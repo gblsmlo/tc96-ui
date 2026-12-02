@@ -3,7 +3,20 @@ import { TableLoadSkeleton } from '../../shared/table/table-load-state'
 
 const rows = ['a', 'b', 'c', 'd', 'e', 'f']
 
-export function Team2Skeleton({ label }: Readonly<{ label: string }>) {
+/**
+ * Loading placeholder of `Team2`: skeleton shapes laid out like its content,
+ * announced to screen readers with `label`. `Team2` renders it while `pending`
+ * is set.
+ */
+export function Team2Skeleton({
+  label,
+}: Readonly<{
+  /**
+   * Accessible name announced while the skeleton is shown; the block passes
+   * `labels.loading`.
+   */
+  label: string
+}>) {
   return (
     <TableLoadSkeleton className="grid gap-2 rounded-md border" label={label}>
       <div className="grid grid-cols-[2fr_1fr_1.5fr_1fr] gap-4 border-b p-3">

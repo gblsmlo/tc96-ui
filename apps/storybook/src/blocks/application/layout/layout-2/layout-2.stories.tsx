@@ -1,40 +1,38 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Layout2 as Layout2Block } from '@tc96/ui/blocks/application/layout/layout-2'
+import { Layout2 } from '@tc96/ui/blocks/application/layout/layout-2'
 import { Stats1 } from '@tc96/ui/blocks/application/stats/stats-1'
+import { Crm1 } from '@tc96/ui/blocks/data/crm/crm-1'
+import { fn } from 'storybook/test'
 import { withAppShell } from '../../../../templates/fixtures/app-shell'
-import { crm1ControlArgs } from '../../../data/crm/crm-1/crm-1-controls.ts'
-import { ComposedCrm1 } from '../../../data/crm/crm-1/crm-1-layouts.tsx'
+import { people, tags } from '../../../data/crm/fixtures/crm-1.ts'
 import { stats } from '../../stats/fixtures/stats-1.ts'
 
-function ContactsPage() {
-  return (
-    <Layout2Block top={<Stats1 stats={stats} />}>
-      <ComposedCrm1 {...crm1ControlArgs} />
-    </Layout2Block>
-  )
-}
-
 const meta = {
-  component: ContactsPage,
+  args: {
+    children: (
+      <Crm1
+        mode="table"
+        onCreate={fn()}
+        onOpen={fn()}
+        records={people}
+        tags={tags}
+        variant="people"
+      />
+    ),
+    top: <Stats1 stats={stats} />,
+  },
+  component: Layout2,
   decorators: [
     withAppShell({ breadcrumbs: [{ label: 'Pessoas' }], href: '/contacts' }),
   ],
   parameters: { layout: 'fullscreen' },
-  tags: ['!autodocs'],
   title: 'Blocks/Application/Layout/Layout2',
-} satisfies Meta<typeof ContactsPage>
+} satisfies Meta<typeof Layout2>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Layout2: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Two slots with `gap-4` between them, in the content of `AppShell1`: `top` for the stats (`Stats1`) and the `children` for the collection view (`Crm1`), which grows to fill the rest of the page.',
-      },
-    },
-  },
+export const Default: Story = {
+  name: 'Layout2',
 }

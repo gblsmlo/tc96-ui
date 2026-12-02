@@ -3,14 +3,21 @@ import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
 
 export interface Layout5Props {
+  /** Content after the body with extra top padding; rendered only when passed. */
   bodyBottom?: ReactNode
+  /** Body of the page. */
   children: ReactNode
+  /** Extra classes merged into the root element. */
   className?: string
+  /** Content at the end of the column; rendered only when passed. */
   footer?: ReactNode
+  /** Content above the body, such as the title and properties of the record. */
   header: ReactNode
+  /** Column of 20rem beside the main column from a `@4xl` container width, and below it under that width. */
   sidebar: ReactNode
 }
 
+/** Single page of one record with a sidebar: the `ScrollArea` and the container of `Layout4`, wider (`max-w-6xl`), holding the main column (`header`, `children`, `bodyBottom`, `footer`) and a `sidebar` of 20rem. Composes `ScrollArea`. It owns the scroll and the padding, so the app shell must not add its own. */
 export function Layout5({
   bodyBottom,
   children,

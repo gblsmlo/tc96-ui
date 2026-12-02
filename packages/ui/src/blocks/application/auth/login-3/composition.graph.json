@@ -1,0 +1,93 @@
+{
+  "block": "application/auth/login-3",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Login3",
+      "from": "@tc96/ui/blocks/application/auth/login-3"
+    },
+    {
+      "id": "AuthCard",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-card"
+    },
+    {
+      "id": "AuthPasswordField",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-password-field"
+    },
+    {
+      "id": "AuthProviders",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-providers"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Checkbox",
+      "from": "@tc96/ui/checkbox"
+    },
+    {
+      "id": "Field",
+      "from": "@tc96/ui/field"
+    },
+    {
+      "id": "Form",
+      "from": "@tc96/ui/form"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/ui/input"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Login3",
+      "child": "AuthCard",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "AuthPasswordField",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AuthCard",
+      "child": "AuthProviders",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Field",
+      "child": "Checkbox",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Field",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AuthCard",
+      "child": "Form",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Field",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-auth-login-login3--default"
+}

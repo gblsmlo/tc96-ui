@@ -1,0 +1,83 @@
+{
+  "block": "application/list/list-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "List2",
+      "from": "@tc96/ui/blocks/application/list/list-2"
+    },
+    {
+      "id": "Select",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "SelectTrigger",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "SelectPopup",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "SelectItem",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "List",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Amount",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "List2",
+      "child": "Select",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Select",
+      "child": "SelectTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Select",
+      "child": "SelectPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SelectPopup",
+      "child": "SelectItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List2",
+      "child": "List",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List2",
+      "child": "Amount",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List2",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-list-list2--default"
+}

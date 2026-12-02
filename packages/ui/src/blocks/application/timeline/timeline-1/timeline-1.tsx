@@ -11,6 +11,9 @@ import { defaultTimeline1Labels } from './labels'
 import { Timeline1Skeleton } from './timeline-1-skeleton'
 import type { Timeline1Props } from './types'
 
+/**
+ * A vertical activity timeline: an avatar marker, the actor and action, the time, an optional status `Badge` and attachment chips per event. Composes `TimelineItem`/`TimelineList` and the `StateSurface` pattern for the empty state. It never fetches and keeps no state; `pending`, then `error`, then an empty list take precedence.
+ */
 export function Timeline1({
   className,
   error = false,

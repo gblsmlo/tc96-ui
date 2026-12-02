@@ -25,6 +25,13 @@ function toSignup2Values(
   }
 }
 
+/**
+ * Minimal sign-up page: name, e-mail, a new password with live feedback and a
+ * confirmation, and the submit button, with no providers, terms notice, links
+ * or logo. Composed of the shared `AuthCard` (Card and Alert),
+ * `AuthPasswordField`, `AuthPasswordFeedback` and a Form with Field, Input and
+ * Button. It never creates the account.
+ */
 export function Signup2({
   error,
   fieldErrors,

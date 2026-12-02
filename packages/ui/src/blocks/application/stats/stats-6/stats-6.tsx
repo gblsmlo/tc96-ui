@@ -12,6 +12,12 @@ import type { Stats6Period, Stats6Props } from './types'
 
 const defaultPeriods: Stats6Period[] = ['day', 'week', 'month', 'year']
 
+/**
+ * A portfolio card with a period tab list and one card per sleeve, each
+ * showing an amount, a share gauge and its variation. Composes `WidgetShell`,
+ * the card parts, `Tabs`, `Gauge` and `TrendIndicator`. It never fetches; the
+ * period is controlled by the app.
+ */
 export function Stats6({
   error,
   onRetry,

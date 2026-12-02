@@ -59,6 +59,7 @@ export const agenda1CaptionOf = ({ context, entry }: FieldProps) => [
   ...(entry.caption ? [entry.caption] : []),
 ]
 
+/** Renders the kind value of a `Agenda1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Agenda1KindField({ context, entry }: FieldProps) {
   return (
     <DataSelect<Agenda1Kind>
@@ -69,6 +70,7 @@ export function Agenda1KindField({ context, entry }: FieldProps) {
   )
 }
 
+/** Renders the modality value of a `Agenda1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Agenda1ModalityField({ context, entry }: FieldProps) {
   if (!entry.modality) return null
   return (
@@ -80,11 +82,15 @@ export function Agenda1ModalityField({ context, entry }: FieldProps) {
   )
 }
 
+/** Renders the owner value of a `Agenda1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Agenda1OwnerField({
   avatarOnly,
   context,
   entry,
-}: FieldProps & { avatarOnly?: boolean }) {
+}: FieldProps & {
+  /** Shows only the avatar, without the name. */
+  avatarOnly?: boolean
+}) {
   const { labels, owners } = context
   if (owners.length === 0) return null
   return (
@@ -98,6 +104,7 @@ export function Agenda1OwnerField({
   )
 }
 
+/** Renders the completed mark of a `Agenda1` record. Takes prepared values and never fetches. */
 export function Agenda1CompletedMark({ context, entry }: FieldProps) {
   if (!entry.completed) return null
   return (
@@ -113,6 +120,7 @@ export const canCancelAgenda1 = (
 ) =>
   Boolean(context.onCancel) && entry.kind === 'appointment' && !entry.completed
 
+/** Renders the cancel button part of `Agenda1`. Takes prepared data through props; it never fetches or persists. */
 export function Agenda1CancelButton({ context, entry }: FieldProps) {
   const { labels, onCancel } = context
   if (!onCancel || !canCancelAgenda1(context, entry)) return null

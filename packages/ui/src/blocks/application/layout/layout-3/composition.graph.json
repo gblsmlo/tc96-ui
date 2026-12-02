@@ -1,0 +1,12 @@
+{
+  "block": "application/layout/layout-3",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Layout3",
+      "from": "@tc96/ui/blocks/application/layout/layout-3"
+    }
+  ],
+  "edges": [],
+  "reference": "blocks-application-layout-layout3--default"
+}

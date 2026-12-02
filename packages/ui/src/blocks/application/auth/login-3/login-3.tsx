@@ -19,6 +19,12 @@ import type { Login3Props, Login3Values } from './types'
 
 const defaultValues: Login3Values = { email: '', password: '', remember: false }
 
+/**
+ * Sign-in page split in two columns: the Login1 form on one side and a free
+ * `aside` (a testimonial, an image) on the other, which is hidden on small
+ * screens. Composed of Card and Alert, `AuthProviders`, `AuthPasswordField`,
+ * and a Form with Field, Input, Checkbox and Button. It never authenticates.
+ */
 export function Login3({
   aside,
   error,

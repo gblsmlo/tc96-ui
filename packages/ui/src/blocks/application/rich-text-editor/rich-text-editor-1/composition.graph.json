@@ -1,0 +1,63 @@
+{
+  "block": "application/rich-text-editor/rich-text-editor-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RichTextEditor1",
+      "from": "@tc96/ui/blocks/application/rich-text-editor/rich-text-editor-1"
+    },
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "EditorTitle",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ToastProvider",
+      "from": "@tc96/ui/toast"
+    },
+    {
+      "id": "AlertDialog",
+      "from": "@tc96/ui/alert-dialog"
+    },
+    {
+      "id": "AlertDialogPopup",
+      "from": "@tc96/ui/alert-dialog"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RichTextEditor1",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RichTextEditor",
+      "child": "EditorTitle",
+      "slot": "toolbar",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RichTextEditor1",
+      "child": "ToastProvider",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ToastProvider",
+      "child": "AlertDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AlertDialog",
+      "child": "AlertDialogPopup",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-rich-text-editor-richtexteditor1--default"
+}

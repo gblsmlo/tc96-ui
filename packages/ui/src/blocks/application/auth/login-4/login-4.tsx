@@ -17,6 +17,13 @@ import type { Login4Props, Login4Values } from './types'
 
 const defaultValues: Login4Values = { email: '' }
 
+/**
+ * Passwordless sign-in page: an e-mail form that requests a magic link and,
+ * when `sent` is true, a confirmation with an optional resend countdown and a
+ * link to password sign-in. Composed of the shared `AuthCard` (Card and Alert),
+ * `AuthProviders`, and a Form with Field, Input and Button. It never sends the
+ * link or runs the countdown.
+ */
 export function Login4({
   destination,
   error,

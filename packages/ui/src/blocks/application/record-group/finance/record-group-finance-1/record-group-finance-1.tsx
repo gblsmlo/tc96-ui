@@ -26,8 +26,11 @@ import {
 export type RecordGroupFinance1Field = 'dueAt' | 'issuedAt' | 'method'
 
 export interface RecordGroupFinance1Record {
+  /** ISO due date, or null. */
   dueAt: string | null
+  /** ISO issue date, or null while the charge is not issued. */
   issuedAt: string | null
+  /** Value of the chosen payment method, or null. */
   method: string | null
 }
 
@@ -47,12 +50,19 @@ export type RecordGroupFinance1LabelsOverride = Partial<
 > & { fields?: Partial<RecordGroupFinance1Labels['fields']> }
 
 export interface RecordGroupFinance1Props extends RecordGroupBlockProps {
+  /** Payment method options; built with `createRecordGroupFinance1Catalog`. */
   catalog?: RecordGroupFinance1Catalog
+  /** Overrides for the default English labels; `fields` merges per key. */
   labels?: RecordGroupFinance1LabelsOverride
+  /** Locale of the dates. */
   locale?: string
+  /** Called when the issue button is pressed; the button stays disabled until a method is chosen. */
   onIssue: () => void
+  /** Called with the new payment method value, or null. */
   onMethodChange: (method: string | null) => void
+  /** Current method and dates of the charge. */
   record: RecordGroupFinance1Record
+  /** Time zone of the dates; defaults to the viewer zone. */
   timeZone?: string
 }
 
@@ -75,6 +85,7 @@ export const defaultRecordGroupFinance1Labels: RecordGroupFinance1Labels = {
   title: 'Billing',
 }
 
+/** The billing form of a record in a `RecordGroup` with no count: an editable payment method select, a read-only due date and an issue date as `RecordGroupRow` rows, and a `Button` in the actions slot that issues the charge and then becomes the second copy command. It holds no state; every choice leaves through a callback. */
 export function RecordGroupFinance1({
   catalog = defaultRecordGroupFinance1Catalog,
   labels: labelsProp,

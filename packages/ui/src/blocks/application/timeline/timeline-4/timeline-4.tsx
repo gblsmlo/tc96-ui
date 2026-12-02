@@ -19,6 +19,9 @@ import { defaultTimeline4Labels } from './labels'
 import { Timeline4Skeleton } from './timeline-4-skeleton'
 import type { Timeline4Props } from './types'
 
+/**
+ * An activity feed inside a right-side `Sheet` opened by a trigger button. Composes `TimelineItem`/`TimelineList` and the `StateSurface` pattern for the empty and error states. It never fetches; `open` is controlled by the consumer.
+ */
 export function Timeline4({
   className,
   entries,

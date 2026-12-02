@@ -1,11 +1,8 @@
 import type {
   FinanceRecordDialogAccount,
   FinanceRecordDialogCategoryOption,
-  FinanceRecordDialogEntryValues,
   FinanceRecordDialogOption,
-  FinanceRecordDialogPaymentValues,
   FinanceRecordDialogPerson,
-  FinanceRecordDialogStatementAdjustmentValues,
 } from '@tc96/ui/blocks/application/record-dialog/finance'
 
 export const saasAccounts: readonly FinanceRecordDialogAccount[] = [
@@ -38,58 +35,3 @@ export const saasOwners: readonly FinanceRecordDialogPerson[] = [
 ]
 
 export const saasCurrentUserId = 'marina'
-
-export const saasAdjustmentCategories: readonly FinanceRecordDialogOption[] = [
-  { id: 'assinaturas', label: 'Assinaturas' },
-  { id: 'gateway', label: 'Tarifas do gateway' },
-  { id: 'reembolsos', label: 'Reembolsos' },
-]
-
-export const saasAdjustmentEntries: readonly FinanceRecordDialogOption[] = [
-  { id: 'saas-lanc-1', label: 'Hospedagem em nuvem de novembro' },
-  { id: 'saas-lanc-2', label: 'Assinatura Business · Atlas Logística' },
-]
-
-export const saasIncomeEditValues: Partial<FinanceRecordDialogEntryValues> = {
-  accountId: 'itau',
-  amountCents: 89900,
-  categoryId: 'assinaturas',
-  clientId: 'atlas',
-  dueOn: '2026-12-10',
-  kind: 'other_income',
-  ownerId: 'marina',
-  title: 'Assinatura Business · dezembro',
-}
-
-export const saasExpenseEditValues: Partial<FinanceRecordDialogEntryValues> = {
-  accountId: 'cartao',
-  amountCents: 1245000,
-  categoryId: 'hospedagem',
-  dueOn: '2026-12-05',
-  kind: 'expense',
-  ownerId: 'igor',
-  title: 'Hospedagem em nuvem de dezembro',
-}
-
-export const saasPaymentEditValues: Partial<FinanceRecordDialogPaymentValues> =
-  {
-    amountCents: 89900,
-    client: 'Atlas Logística Ltda.',
-    lastFour: null,
-    method: 'boleto',
-    occurredAt: '2026-11-28T13:20:00.000Z',
-    status: 'pending',
-    title: 'Fatura de novembro · 25 licenças',
-  }
-
-export const saasAdjustmentEditValues: Partial<FinanceRecordDialogStatementAdjustmentValues> =
-  {
-    accountId: 'itau',
-    amountCents: -2490,
-    category: 'Tarifas do gateway',
-    day: '2026-11-28',
-    entryId: null,
-    kind: 'reversal',
-    reason: 'Tarifa cobrada em duplicidade',
-    title: 'Tarifa cobrada em duplicidade',
-  }

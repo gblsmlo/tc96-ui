@@ -1,0 +1,83 @@
+{
+  "block": "application/empty-state/empty-state-5",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "EmptyState5",
+      "from": "@tc96/ui/blocks/application/empty-state/empty-state-5"
+    },
+    {
+      "id": "Empty",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "EmptyHeader",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "EmptyTitle",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "EmptyDescription",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "EmptyState5",
+      "child": "Empty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Empty",
+      "child": "EmptyHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyHeader",
+      "child": "EmptyTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyHeader",
+      "child": "EmptyDescription",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyState5",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "EmptyState5",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "EmptyState5",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-empty-state-emptystate5--default"
+}

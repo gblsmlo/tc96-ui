@@ -1,0 +1,63 @@
+{
+  "block": "application/record-group/finance/record-group-finance-2",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "RecordGroupFinance2",
+      "from": "@tc96/ui/blocks/application/record-group/finance/record-group-finance-2"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupItem",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordStatusBadge",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordGroupFinance2",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupRow",
+      "slot": "footer",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupItem",
+      "child": "IconFrame",
+      "slot": "leading",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroupItem",
+      "child": "RecordStatusBadge",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-group-finance-recordgroupfinance2--default"
+}

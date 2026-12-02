@@ -12,11 +12,25 @@ const placeholderIds = (prefix: string, length: number) =>
 const titleWidths = ['w-40', 'w-32', 'w-48', 'w-36', 'w-44']
 const descriptionWidths = ['w-64', 'w-56', 'w-72', 'w-60', 'w-52']
 
+/** Props of `SettingsSkeleton`. */
+export interface SettingsSkeletonProps {
+  /** The placeholder shapes of the block. */
+  children: ReactNode
+  /** Merged into the root element's classes. */
+  className?: string
+  /** Accessible name of the loading `output`. */
+  label: string
+}
+
+/**
+ * Loading `output` that wraps the skeleton of a settings block and names it
+ * for assistive technology.
+ */
 export function SettingsSkeleton({
   children,
   className,
   label,
-}: Readonly<{ children: ReactNode; className?: string; label: string }>) {
+}: Readonly<SettingsSkeletonProps>) {
   return (
     <output
       aria-busy="true"
@@ -29,11 +43,25 @@ export function SettingsSkeleton({
   )
 }
 
+/** Props of `SettingsSectionSkeleton`. */
+export interface SettingsSectionSkeletonProps {
+  /** Draws a placeholder for the section header button. */
+  action?: boolean
+  /** The placeholder rows inside the section card. */
+  children: ReactNode
+  /** Draws a placeholder line for the section description. */
+  description?: boolean
+}
+
+/**
+ * Placeholder of a settings section: a header with bars for the title and
+ * description, and a card that holds the placeholder rows.
+ */
 export function SettingsSectionSkeleton({
   action = false,
   children,
   description = false,
-}: Readonly<{ action?: boolean; children: ReactNode; description?: boolean }>) {
+}: Readonly<SettingsSectionSkeletonProps>) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-end justify-between gap-3">
@@ -59,17 +87,25 @@ function RowEndSkeleton({ end }: Readonly<{ end: RowEnd }>) {
   return null
 }
 
+/** Props of `SettingsRowsSkeleton`. */
+export interface SettingsRowsSkeletonProps {
+  /** How many placeholder rows to draw. */
+  count: number
+  /** Draws a second bar under the title of each row. Defaults to `true`. */
+  description?: boolean
+  /** The control placeholder at the end of each row. Defaults to `none`. */
+  end?: RowEnd
+  /** The avatar or icon placeholder at the start of each row. Defaults to `none`. */
+  start?: RowStart
+}
+
+/** Placeholder rows shared by the settings skeletons. */
 export function SettingsRowsSkeleton({
   count,
   description = true,
   end = 'none',
   start = 'none',
-}: Readonly<{
-  count: number
-  description?: boolean
-  end?: RowEnd
-  start?: RowStart
-}>) {
+}: Readonly<SettingsRowsSkeletonProps>) {
   return placeholderIds('row', count).map((id, index) => (
     <div className="flex items-center gap-3 py-3" key={id}>
       {start === 'avatar' ? (
@@ -89,9 +125,16 @@ export function SettingsRowsSkeleton({
   ))
 }
 
+/** Props of `SettingsCollapsedSkeleton`. */
+export interface SettingsCollapsedSkeletonProps {
+  /** The placeholder rows under the group header. */
+  children: ReactNode
+}
+
+/** Placeholder of a collapsed settings group: a header bar and its rows. */
 export function SettingsCollapsedSkeleton({
   children,
-}: Readonly<{ children: ReactNode }>) {
+}: Readonly<SettingsCollapsedSkeletonProps>) {
   return (
     <div className="my-1 flex flex-col first:mt-4 last:mb-4">
       <Skeleton className="h-10 w-full rounded-lg" />
@@ -100,10 +143,19 @@ export function SettingsCollapsedSkeleton({
   )
 }
 
+/** Props of `SettingsTableSkeleton`. */
+export interface SettingsTableSkeletonProps {
+  /** How many columns each placeholder row has. */
+  columns: number
+  /** How many body rows to draw; a header row is added. */
+  rows: number
+}
+
+/** Placeholder of a table: a header row and body rows of equal columns. */
 export function SettingsTableSkeleton({
   columns,
   rows,
-}: Readonly<{ columns: number; rows: number }>) {
+}: Readonly<SettingsTableSkeletonProps>) {
   return (
     <div className="flex flex-col divide-y py-2">
       {placeholderIds('row', rows + 1).map((rowId, row) => (

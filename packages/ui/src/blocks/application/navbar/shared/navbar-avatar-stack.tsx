@@ -10,11 +10,17 @@ import type { ReactElement } from 'react'
 import type { NavbarPerson } from './types'
 
 export interface NavbarAvatarStackProps {
+  /** Accessible name of the avatar group. */
   label: string
+  /** How many avatars show before the rest collapses into a +N counter. */
   max?: number
+  /** People shown as avatars. */
   people: NavbarPerson[]
 }
 
+/**
+ * Group of overlapping avatars with a +N counter for the people beyond `max`.
+ */
 export function NavbarAvatarStack({
   label,
   max = 4,

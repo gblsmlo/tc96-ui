@@ -5,11 +5,19 @@ import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 import type { ListLoadLabels, ListLoadProps } from './types'
 
+/** Busy `output` region that wraps the skeleton of a list block. */
 export function ListSkeleton({
   children,
   className,
   label,
-}: Readonly<{ children: ReactNode; className?: string; label: string }>) {
+}: Readonly<{
+  /** Placeholder content. */
+  children: ReactNode
+  /** Extra classes merged into the region. */
+  className?: string
+  /** Accessible name of the busy region. */
+  label: string
+}>) {
   return (
     <output
       aria-busy="true"
@@ -50,10 +58,16 @@ export function listLoadState({
   return null
 }
 
+/** Placeholder rows with an icon, two text lines and an optional trailing amount, button or icon. */
 export function ListRowsSkeleton({
   count,
   end,
-}: Readonly<{ count: number; end: 'amount' | 'button' | 'icon' }>) {
+}: Readonly<{
+  /** Number of placeholder rows. */
+  count: number
+  /** Trailing placeholder of each row. */
+  end: 'amount' | 'button' | 'icon'
+}>) {
   return (
     <div className="grid gap-2">
       {Array.from({ length: count }, (_, index) => `row-${index}`).map((id) => (

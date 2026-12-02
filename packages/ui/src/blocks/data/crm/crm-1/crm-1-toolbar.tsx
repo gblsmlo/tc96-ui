@@ -32,25 +32,45 @@ import type {
 } from './types'
 
 export interface Crm1ToolbarProps {
+  /** Whether archived records show: `null` or `exclude` hides them. */
   archivedFilter: Crm1Archived | null
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Crm1Labels
+  /** The active lead filter. */
   leadFilter: Crm1LeadStatus | null
+  /** Content of the left toolbar slot. */
   left?: ReactNode
+  /** Shows the loading state. */
   loading: boolean
+  /** The active layout. The block keeps it locally when absent. */
   mode: Crm1Mode
+  /** Called with the new archived filter when the user changes it. */
   onArchivedFilterChange?: (archived: Crm1Archived | null) => void
+  /** Called when the user clicks the primary create action; the action shows only when set. */
   onCreate?: () => void
+  /** Called with the new lead filter when the user changes it. */
   onLeadFilterChange?: (leadStatus: Crm1LeadStatus | null) => void
+  /** Called with the new layout when the user changes it. */
   onModeChange: (mode: Crm1Mode) => void
+  /** Called with the current settings when the user saves the preference; the action shows only when set. */
   onSavePreference?: () => void
+  /** Called with the new search text when the user types; the search field shows only when set. */
   onSearchChange?: (search: string) => void
+  /** Called with the new sort when the user changes it. */
   onSortChange?: (sort: Crm1Sort) => void
+  /** Called with the new tag filter when the user changes it. */
   onTagFilterChange: (tagIds: string[]) => void
+  /** The search text. The block keeps it locally when absent. */
   search: string
+  /** The active sort; `null` means the default order. The block keeps it locally when absent. */
   sort: Crm1Sort
+  /** Ids of the tags the list is filtered by; empty means no filter. */
   tagFilter: readonly string[]
+  /** Tag catalog for the Tags column and the tag filter. */
   tags: readonly Crm1Option[]
+  /** Shows skeleton rows in the tag catalog while it loads. */
   tagsLoading: boolean
+  /** Which collection the block shows. */
   variant: Crm1Variant
 }
 
@@ -59,6 +79,7 @@ const pick = <TValue extends string>(
   value: string,
 ): TValue | null => values.find((item) => item === value) ?? null
 
+/** Toolbar of `Crm1`: composes the collection toolbar, the view settings menu and the primary action. Reports every change through its callbacks; it never filters or fetches. */
 export function Crm1Toolbar({
   archivedFilter,
   labels,

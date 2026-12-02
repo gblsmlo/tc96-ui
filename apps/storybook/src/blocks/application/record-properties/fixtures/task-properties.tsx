@@ -18,6 +18,7 @@ import {
 import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
 import { type ReactNode, useEffect, useState } from 'react'
+import { fn } from 'storybook/test'
 
 export const taskCatalogLabels = {
   createdAt: propertyLabels.createdAt,
@@ -99,21 +100,15 @@ const taskValues: TaskValues = {
 
 const TASK_RESPONSE_MS = 800
 
-export function useTaskProperties(
+type ChangeHandler = <TKey extends keyof TaskValues>(
+  key: TKey,
+) => (value: TaskValues[TKey]) => void
+
+function buildTaskProperties(
+  task: TaskValues | null,
   variant: PropertyVariant,
+  change: ChangeHandler,
 ): TaskPropertyItem[] {
-  const [task, setTask] = useState<TaskValues | null>(null)
-
-  useEffect(() => {
-    const response = setTimeout(() => setTask(taskValues), TASK_RESPONSE_MS)
-    return () => clearTimeout(response)
-  }, [])
-
-  const change =
-    <TKey extends keyof TaskValues>(key: TKey) =>
-    (value: TaskValues[TKey]) =>
-      setTask((current) => (current ? { ...current, [key]: value } : current))
-
   const row = (key: TaskPropertyKey, render: () => ReactNode) => ({
     catalogKey: key,
     id: key,
@@ -171,4 +166,24 @@ export function useTaskProperties(
       />
     )),
   ]
+}
+
+export function useTaskProperties(
+  variant: PropertyVariant,
+): TaskPropertyItem[] {
+  const [task, setTask] = useState<TaskValues | null>(null)
+
+  useEffect(() => {
+    const response = setTimeout(() => setTask(taskValues), TASK_RESPONSE_MS)
+    return () => clearTimeout(response)
+  }, [])
+
+  const change: ChangeHandler = (key) => (value) =>
+    setTask((current) => (current ? { ...current, [key]: value } : current))
+
+  return buildTaskProperties(task, variant, change)
+}
+
+export function taskProperties(variant: PropertyVariant): TaskPropertyItem[] {
+  return buildTaskProperties(taskValues, variant, () => fn())
 }

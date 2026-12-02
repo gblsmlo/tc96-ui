@@ -64,6 +64,21 @@ function uniqueOwners(renewals: readonly Revenue1Renewal[]): Revenue1Person[] {
   return [...byId.values()]
 }
 
+/**
+ * A renewals review on the collection Data Grid: account with owner and
+ * segment, renewal due date, ARR with upside, health, stage and risk, filtered
+ * by condition chips (field, operator, value) and with the pattern's
+ * `ActionBar` floating over the grid while renewals are selected, to reassign
+ * the owner or move the stage. Reach for it on a customer success or revenue
+ * screen where people narrow a portfolio with several criteria at once.
+ *
+ * It is a section, not a page: it renders no `main` landmark. The conditions
+ * belong to the consumer: `conditions` feeds the grid's global filter through
+ * `createDataGridConditionFilterFn`, and the `DataGridConditionFilters` chips,
+ * the Filtros field menu and Limpar filtros report through
+ * `onConditionsChange`; without that callback the chips are not rendered but
+ * the conditions still filter.
+ */
 export function Revenue1({
   activeViewId,
   className,

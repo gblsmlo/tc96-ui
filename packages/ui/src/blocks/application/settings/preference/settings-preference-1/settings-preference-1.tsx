@@ -12,6 +12,12 @@ import { defaultSettingsPreference1Labels } from './labels'
 import { SettingsPreference1Skeleton } from './settings-preference-1-skeleton'
 import type { SettingsPreference1Props } from './types'
 
+/**
+ * Interface preferences section: selects for theme, font size and display names
+ * and a switch that underlines links. Composes `SettingsSection`, `SettingsRow`
+ * and `Switch`. It takes prepared data, calls the handlers and never fetches,
+ * filters or stores anything.
+ */
 export function SettingsPreference1({
   error,
   onRetry,

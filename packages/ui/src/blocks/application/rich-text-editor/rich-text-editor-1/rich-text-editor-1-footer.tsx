@@ -65,11 +65,16 @@ function ShortcutsPopover({
   )
 }
 
+/**
+ * The footer of the editor: save state, word and character counts and the shortcuts popover.
+ */
 export function RichTextEditor1Footer({
   labels,
   saveState,
 }: Readonly<{
+  /** The texts of the block, already resolved with their defaults. */
   labels: RichTextEditor1Labels
+  /** Whether the document has unsaved changes. */
   saveState: RichTextEditor1SaveState | null
 }>) {
   const stats = useEditorSelector(

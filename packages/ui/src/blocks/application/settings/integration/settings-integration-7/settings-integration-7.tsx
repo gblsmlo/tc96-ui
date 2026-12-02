@@ -58,6 +58,12 @@ function ConnectorRow({ app, labels, onAction }: Readonly<ConnectorRowProps>) {
   )
 }
 
+/**
+ * Connectors section: connectors with an availability badge and an action
+ * button, plus a build-connector button. Composes `SettingsSection`,
+ * `SettingsRow` and `Badge`. It takes prepared data, calls the handlers and
+ * never fetches, filters or stores anything.
+ */
 export function SettingsIntegration7({
   error,
   onRetry,

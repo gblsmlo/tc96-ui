@@ -19,16 +19,28 @@ const toneClassNames: Record<DashboardMetricTone, string> = {
 }
 
 export interface DashboardMetricCardProps {
+  /** Supporting text under the label. */
   description?: string
+  /** Secondary line under the value. */
   detail?: string
+  /** Link target; when set the card is a link. */
   href?: string
+  /** Stable identifier, used as the data attribute of the card. */
   id: string
+  /** Name of the metric. */
   label: string
+  /**
+   * Builds the link element used for every `href`; defaults to a plain anchor,
+   * pass a router link to navigate without a reload.
+   */
   renderLink?: RenderLink
+  /** Color tone of the value. */
   tone?: DashboardMetricTone
+  /** Formatted value displayed prominently. */
   value: string
 }
 
+/** Card showing one formatted metric, optionally as a link. */
 export function DashboardMetricCard({
   description,
   detail,

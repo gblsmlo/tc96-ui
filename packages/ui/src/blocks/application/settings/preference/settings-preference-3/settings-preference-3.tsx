@@ -53,6 +53,11 @@ function ThemeOption({
   )
 }
 
+/**
+ * Appearance section: a mode select and a grouped color theme select. Composes
+ * `SettingsSection`, `SettingsRow` and `Select`. It takes prepared data, calls
+ * the handlers and never fetches, filters or stores anything.
+ */
 export function SettingsPreference3({
   error,
   onRetry,

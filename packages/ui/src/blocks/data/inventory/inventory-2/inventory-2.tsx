@@ -44,6 +44,7 @@ type CellValueChange = Parameters<
 
 const noDrafts: Inventory2Drafts = {}
 
+/** The product inventory of `Inventory1` on the collection Data Table (a semantic table with pagination) for pages that need table semantics instead of a grid. Editable price and stock with validation per cell, low stock warning, status, visibility switch, row menu and a save bar. A section, not a page. Controlled: the app owns the unsaved edits as `drafts`; it never saves, fetches or filters `products`. */
 export function Inventory2({
   cellErrors,
   className,

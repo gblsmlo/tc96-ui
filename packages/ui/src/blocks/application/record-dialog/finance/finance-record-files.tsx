@@ -16,6 +16,7 @@ interface FinanceRecordFilesProps {
   onChange: (files: readonly File[]) => void
 }
 
+/** A file picker that lists the chosen files and removes them. Internal to `FinanceRecordDialog`. */
 export function FinanceRecordFiles({
   ariaLabel,
   files,

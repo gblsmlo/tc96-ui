@@ -57,10 +57,19 @@ export const countryFlag = (code: string): string =>
 export const deltaDirection = (value: number): Marketing2DeltaDirection =>
   value > 0 ? 'up' : value < 0 ? 'down' : 'flat'
 
+/**
+ * Cell with the channel icon, the name, the country and the objective of a
+ * campaign.
+ */
 export function CampaignCell({
   campaign,
   labels,
-}: Readonly<{ campaign: Marketing2Campaign; labels: Marketing2Labels }>) {
+}: Readonly<{
+  /** The campaign row the cell renders. */
+  campaign: Marketing2Campaign
+  /** Resolved texts of the block, with every key present. */
+  labels: Marketing2Labels
+}>) {
   const Icon = channelIcons[campaign.channel]
 
   return (
@@ -82,15 +91,29 @@ export function CampaignCell({
   )
 }
 
+/**
+ * Change indicator: an arrow and the absolute ratio, with a screen-reader
+ * description of the direction and whether it is favorable.
+ */
 export function DeltaText({
   favorableWhen,
   formatter,
   labels,
   value,
 }: Readonly<{
+  /**
+   * Direction of change that counts as good: `up` paints an increase as good,
+   * `down` paints a decrease as good.
+   */
   favorableWhen: 'down' | 'up'
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: TableFormatter
+  /** Resolved texts of the block, with every key present. */
   labels: Marketing2Labels
+  /** Raw ratio of change; the sign picks the arrow. */
   value: number
 }>) {
   const direction = deltaDirection(value)
@@ -114,6 +137,7 @@ export function DeltaText({
   )
 }
 
+/** A formatted figure with its change indicator below it. */
 export function MetricWithDelta({
   delta,
   favorableWhen,
@@ -121,10 +145,21 @@ export function MetricWithDelta({
   labels,
   value,
 }: Readonly<{
+  /** Raw ratio of change shown under the figure. */
   delta: number
+  /**
+   * Direction of change that counts as good: `up` paints an increase as good,
+   * `down` paints a decrease as good.
+   */
   favorableWhen: 'down' | 'up'
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: TableFormatter
+  /** Resolved texts of the block, with every key present. */
   labels: Marketing2Labels
+  /** The formatted figure shown above the change. */
   value: string
 }>) {
   return (
@@ -140,13 +175,20 @@ export function MetricWithDelta({
   )
 }
 
+/** Cell with the spend of a campaign and its share of the budget. */
 export function SpendCell({
   campaign,
   formatter,
   labels,
 }: Readonly<{
+  /** The campaign row the cell renders. */
   campaign: Marketing2Campaign
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: TableFormatter
+  /** Resolved texts of the block, with every key present. */
   labels: Marketing2Labels
 }>) {
   return (
@@ -163,13 +205,24 @@ export function SpendCell({
   )
 }
 
+/**
+ * Line chart of the campaign trend, tinted by whether it ended above where it
+ * started. The drawing is hidden from assistive technology; a visually hidden
+ * text gives the first and last values instead.
+ */
 export function Sparkline({
   formatter,
   labels,
   points,
 }: Readonly<{
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: TableFormatter
+  /** Resolved texts of the block, with every key present. */
   labels: Marketing2Labels
+  /** The values of the trend line, in time order. */
   points: readonly number[]
 }>) {
   const first = points[0] ?? 0
@@ -204,13 +257,20 @@ export function Sparkline({
   )
 }
 
+/** Cell with the ROAS value and a bar marking its target. */
 export function RoasCell({
   campaign,
   formatter,
   labels,
 }: Readonly<{
+  /** The campaign row the cell renders. */
   campaign: Marketing2Campaign
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: TableFormatter
+  /** Resolved texts of the block, with every key present. */
   labels: Marketing2Labels
 }>) {
   const scale = Math.max(campaign.roas, campaign.roasTarget, 1) * 1.25
@@ -247,13 +307,20 @@ export function RoasCell({
   )
 }
 
+/** Cell with the share of new buyers as a percentage and a bar. */
 export function ShareCell({
   formatter,
   labels,
   ratio,
 }: Readonly<{
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: TableFormatter
+  /** Resolved texts of the block, with every key present. */
   labels: Marketing2Labels
+  /** Share from 0 to 1 drawn as the bar and written as a percentage. */
   ratio: number
 }>) {
   const percent = formatter.percent(ratio)

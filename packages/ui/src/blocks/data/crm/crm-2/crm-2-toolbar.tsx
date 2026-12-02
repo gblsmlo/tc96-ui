@@ -38,34 +38,63 @@ import type {
 } from './types'
 
 export interface Crm2ToolbarProps {
+  /** Whether archived records show: `null` or `exclude` hides them. */
   archivedFilter: Crm2Archived | null
+  /** The grouping of the records; `null` means no grouping. The block keeps it locally when absent. */
   groupBy: Crm2GroupBy
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Crm2Labels
+  /** Content of the left toolbar slot. */
   left?: ReactNode
+  /** Shows the loading state. */
   loading: boolean
+  /** The active layout. The block keeps it locally when absent. */
   mode: Crm2Mode
+  /** Called with the new archived filter when the user changes it. */
   onArchivedFilterChange?: (archived: Crm2Archived | null) => void
+  /** Called when the user clicks the primary create action; the action shows only when set. */
   onCreate?: () => void
+  /** Called with the new grouping when the user changes it. */
   onGroupByChange: (groupBy: Crm2GroupBy) => void
+  /** Called with the new layout when the user changes it. */
   onModeChange: (mode: Crm2Mode) => void
+  /** Called with the new origin filter when the user changes it. */
   onOriginFilterChange?: (origin: Crm2Origin | null) => void
+  /** Called with the new owner id, or `null`, when the user changes the owner filter. */
   onOwnerFilterChange: (ownerId: string | null) => void
+  /** Called with the current settings when the user saves the preference; the action shows only when set. */
   onSavePreference?: () => void
+  /** Called with the new search text when the user types; the search field shows only when set. */
   onSearchChange?: (search: string) => void
+  /** Called with the new sort when the user changes it. */
   onSortChange?: (sort: Crm2Sort) => void
+  /** Called with the new stage filter when the user changes it. */
   onStageFilterChange: (stageId: string | null) => void
+  /** Called with the new tag filter when the user changes it. */
   onTagFilterChange: (tagIds: string[]) => void
+  /** The active origin filter. */
   originFilter: Crm2Origin | null
+  /** Id of the owner the list is filtered by; `null` means every owner. */
   ownerFilter: string | null
+  /** Owner catalog for the Responsável filter and the owner cells. */
   owners: readonly Crm2Person[]
+  /** Shows skeleton rows in the owner catalog while it loads. */
   ownersLoading: boolean
+  /** The search text. The block keeps it locally when absent. */
   search: string
+  /** The active sort; `null` means the default order. The block keeps it locally when absent. */
   sort: Crm2Sort
+  /** Stages the list is filtered by; empty means every stage. */
   stageFilter: string | null
+  /** Stage catalog: one board column per active stage. */
   stages: readonly Crm2Stage[]
+  /** Shows skeleton rows in the stage catalog while it loads. */
   stagesLoading: boolean
+  /** Ids of the tags the list is filtered by; empty means no filter. */
   tagFilter: readonly string[]
+  /** Tag catalog for the Tags column and the tag filter. */
   tags: readonly Crm2Option[]
+  /** Shows skeleton rows in the tag catalog while it loads. */
   tagsLoading: boolean
 }
 
@@ -77,6 +106,7 @@ const pick = <TValue extends string>(
   value: string,
 ): TValue | null => values.find((item) => item === value) ?? null
 
+/** Toolbar of `Crm2`: composes the collection toolbar, the view settings menu and the primary action. Reports every change through its callbacks; it never filters or fetches. */
 export function Crm2Toolbar({
   archivedFilter,
   groupBy,

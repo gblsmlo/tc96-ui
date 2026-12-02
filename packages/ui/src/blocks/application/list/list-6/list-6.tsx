@@ -37,6 +37,7 @@ const trendClassName = (change: number) =>
       ? 'text-destructive-foreground'
       : 'text-muted-foreground'
 
+/** Searchable table of market movers: a search field over a `Table` with name, status badge, price and change. Composes `InputGroup`, `Table`, `Badge`, `IconFrame` and `StateSurface`. It never searches or fetches: the app owns the query and passes the filtered rows. Loading, error, empty and no-result are its own; the precedence is `pending`, then `error`, then empty. */
 export function List6({
   error,
   onRetry,

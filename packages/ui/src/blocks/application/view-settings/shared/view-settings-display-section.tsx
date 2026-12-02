@@ -14,10 +14,17 @@ import type {
 
 export interface ViewSettingsDisplaySectionProps<TSort extends string>
   extends ViewSettingsDisplayProps<TSort> {
+  /** Icons shown beside the density options. */
   densityIcons?: Readonly<Record<ViewSettingsDensity, ReactNode>>
+  /** Overrides for the block texts; keys left out keep the pt-BR defaults. */
   labels: ViewSettingsBlockLabels
 }
 
+/**
+ * The Exibição section shared by the view settings blocks: the density and the
+ * sort as submenus. Composes `ViewSettingsSection` and `ViewSettingsSubmenu`
+ * from the patterns. It keeps no state.
+ */
 export function ViewSettingsDisplaySection<TSort extends string>({
   density,
   densityIcons,

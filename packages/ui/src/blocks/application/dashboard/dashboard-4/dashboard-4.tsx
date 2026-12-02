@@ -70,6 +70,12 @@ const metricFormat = (
       ? { locale, maximumFractionDigits: 1, style: 'percent' }
       : { locale, maximumFractionDigits: 0, style: 'decimal' }
 
+/**
+ * Workspace dashboard: a breadcrumb header, area metric widgets, a searchable,
+ * filterable, sortable modules table with progress rings and favorites, and a
+ * team avatar stack. Composes AreaMetricWidget, AvatarStack, ProgressRing and
+ * StateSurface; it never fetches data.
+ */
 export function Dashboard4({
   breadcrumbs,
   className,

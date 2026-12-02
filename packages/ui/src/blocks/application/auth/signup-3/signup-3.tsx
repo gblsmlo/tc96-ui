@@ -33,6 +33,12 @@ function toSignup3Values(
   }
 }
 
+/**
+ * Sign-up page in two panes: the form with providers and terms on one side and
+ * a marketing pitch with a badge, heading and brand strip on the other.
+ * Composed of Card, Alert, Badge, `Signup3Providers`, `Signup3PasswordField`,
+ * and a Form with Field, Input and Button. It never creates the account.
+ */
 export function Signup3({
   badge,
   brands,

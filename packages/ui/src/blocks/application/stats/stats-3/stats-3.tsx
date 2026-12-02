@@ -45,6 +45,11 @@ function CapacityCell({
   )
 }
 
+/**
+ * A single card split into capacity cells, each with a ratio and a segmented
+ * meter. Composes `WidgetShell` and a segmented `Gauge`. It never fetches or
+ * computes the ratio; `pending` and `error` replace the cells.
+ */
 export function Stats3({
   error,
   onRetry,

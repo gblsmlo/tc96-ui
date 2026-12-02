@@ -68,6 +68,10 @@ const dateDisplayOf = (value: string | null, timeZone: string) =>
 const findPriority = (value: string | null): Projects3Priority | null =>
   dataPriorities.find((priority) => priority === value) ?? null
 
+/**
+ * Editable Tipo field of a task: a select with the type catalog, read-only
+ * without `onTypeChange`.
+ */
 export function Projects3TypeField({ context, item, variant }: FieldProps) {
   const { labels, onTypeChange, types } = context
   return (
@@ -87,6 +91,10 @@ export function Projects3TypeField({ context, item, variant }: FieldProps) {
   )
 }
 
+/**
+ * Editable Status field of a task: a select with the statuses, read-only
+ * without `onStatusChange`.
+ */
 export function Projects3StatusField({ context, item, variant }: FieldProps) {
   const { labels, onStatusChange } = context
   return (
@@ -110,6 +118,10 @@ export function Projects3StatusField({ context, item, variant }: FieldProps) {
   )
 }
 
+/**
+ * Editable Prioridade field of a task, with Sem prioridade, read-only without
+ * `onPriorityChange`.
+ */
 export function Projects3PriorityField({ context, item, variant }: FieldProps) {
   const { labels, onPriorityChange } = context
   return (
@@ -138,6 +150,9 @@ export function Projects3PriorityField({ context, item, variant }: FieldProps) {
   )
 }
 
+/**
+ * Editable Responsável field of a task, read-only without `onAssigneeChange`.
+ */
 export function Projects3AssigneeField({ context, item, variant }: FieldProps) {
   const { assignees, labels, onAssigneeChange } = context
   return (
@@ -159,6 +174,10 @@ export function Projects3AssigneeField({ context, item, variant }: FieldProps) {
   )
 }
 
+/**
+ * Editable Início field of a task: a date picker, read-only without
+ * `onStartChange`.
+ */
 export function Projects3StartField({ context, item, variant }: FieldProps) {
   const { labels, locale, onStartChange, timeZone } = context
   return (
@@ -183,6 +202,10 @@ export function Projects3StartField({ context, item, variant }: FieldProps) {
   )
 }
 
+/**
+ * Editable Vencimento field of a task, with the overdue look and Limpar data,
+ * read-only without `onDueChange`.
+ */
 export function Projects3DueField({ context, item, variant }: FieldProps) {
   const { labels, locale, onDueChange, timeZone } = context
   return (
@@ -203,6 +226,7 @@ export function Projects3DueField({ context, item, variant }: FieldProps) {
   )
 }
 
+/** Editable Tags field of a task, read-only without `onTagsChange`. */
 export function Projects3TagsField({ context, item, variant }: FieldProps) {
   const { labels, onTagsChange, tags, tagsLoading } = context
   const options = tags.map((tag) => ({ label: tag.label, value: tag.id }))
@@ -237,10 +261,16 @@ export function Projects3TagsField({ context, item, variant }: FieldProps) {
   )
 }
 
+/** Shows the archived label for an archived task and nothing for any other. */
 export function Projects3ArchivedMark({
   context,
   item,
-}: Readonly<{ context: Projects3FieldContext; item: Projects3Task }>) {
+}: Readonly<{
+  /** Shared data and callbacks of the table, read by the mark. */
+  context: Projects3FieldContext
+  /** The task the mark is for. */
+  item: Projects3Task
+}>) {
   if (!item.archived) return null
   return (
     <span

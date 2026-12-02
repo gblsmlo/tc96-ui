@@ -12,6 +12,12 @@ import { useFocusFirstInvalid } from '../shared/use-focus-first-invalid'
 import { defaultOtpLabels } from './labels'
 import type { OtpProps } from './types'
 
+/**
+ * One-time code page: one input per digit and a submit button that is the only
+ * way to send the code, with an optional resend whose countdown the consumer
+ * controls. Composed of the shared `AuthCard` (Card and Alert), and a Form with
+ * a Field, the OtpField and Buttons. It never verifies the code.
+ */
 export function Otp1({
   destination,
   error,

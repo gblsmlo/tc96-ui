@@ -34,6 +34,7 @@ interface LegalRecordCreatableProps {
   value: string | null
 }
 
+/** A combobox that lists the given items, plus the ones the user types, and reports the chosen one. Internal to `LegalRecordDialog`. */
 export function LegalRecordCreatable({
   ariaLabel,
   icon: Icon,

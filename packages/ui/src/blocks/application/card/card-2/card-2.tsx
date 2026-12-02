@@ -66,6 +66,7 @@ function IntegrationCard({
   )
 }
 
+/** Grid of integration cards, each with an icon, name, description, optional tier badge and a connect button or a connected mark. Composes `WidgetShell`, `CardPanel`, `IconFrame` and `Button`. It never fetches or persists; the app passes the integrations and handles `onConnect`. */
 export function Card2({
   error,
   onRetry,

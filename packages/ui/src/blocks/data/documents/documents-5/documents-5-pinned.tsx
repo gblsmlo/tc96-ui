@@ -13,10 +13,13 @@ import { documents5OpenTrigger } from './documents-5-records'
 import type { Documents5Record } from './types'
 
 export interface Documents5PinnedProps {
+  /** What the block or part is showing: the context of the record. */
   context: Documents5FieldContext
+  /** The records of the current page, already filtered, sorted and in display order. */
   records: readonly Documents5Record[]
 }
 
+/** Strip of the pinned records of `Documents5`, shown above the list. Renders what it gets. */
 export function Documents5Pinned({
   context,
   records,

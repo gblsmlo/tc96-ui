@@ -1,0 +1,43 @@
+{
+  "block": "application/card/card-5",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Card5",
+      "from": "@tc96/ui/blocks/application/card/card-5"
+    },
+    {
+      "id": "WidgetShell",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Card5",
+      "child": "WidgetShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card5",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card5",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-card-card5--default"
+}

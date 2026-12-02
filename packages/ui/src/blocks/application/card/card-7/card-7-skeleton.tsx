@@ -2,7 +2,13 @@ import { Card, CardPanel } from '@tc96/ui/card'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { CardSkeleton } from '../shared/card-load-state'
 
-export function Card7Skeleton({ label }: Readonly<{ label: string }>) {
+/** Loading placeholder of `Card7`, shaped like its loaded content. Rendered by the block while `pending`; it never fetches. */
+export function Card7Skeleton({
+  label,
+}: Readonly<{
+  /** Accessible name announced while the skeleton is busy. */
+  label: string
+}>) {
   return (
     <CardSkeleton label={label}>
       <Card>

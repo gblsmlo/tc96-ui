@@ -2,11 +2,17 @@ import { Skeleton } from '@tc96/ui/skeleton'
 import type { ReactNode } from 'react'
 import { TimelineItem } from './timeline-item'
 
+/** Props of `TimelineSkeletonItem`. */
 export interface TimelineSkeletonItemProps {
+  /** Replaces the default skeleton lines. */
   children?: ReactNode
+  /** Marks the last row, which has no connector. */
   last?: boolean
 }
 
+/**
+ * A `TimelineItem` with a round skeleton marker and skeleton lines, used while a timeline is pending.
+ */
 export function TimelineSkeletonItem({
   children,
   last,

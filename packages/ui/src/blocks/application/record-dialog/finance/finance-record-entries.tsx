@@ -9,6 +9,7 @@ import type { FinanceRecordDialogEntriesProps } from './types'
 import { useGeneration } from './use-generation'
 import { toEntryValues } from './values'
 
+/** The `entries` context of `FinanceRecordDialog`: income, expense and transfer entries, with the lawtech fields (case, contract, cost center) only for that category. Internal to `FinanceRecordDialog`. */
 export function FinanceRecordEntries(
   props: Readonly<FinanceRecordDialogEntriesProps>,
 ) {

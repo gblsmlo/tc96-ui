@@ -1,0 +1,83 @@
+{
+  "block": "application/auth/signup-2",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Signup2",
+      "from": "@tc96/ui/blocks/application/auth/signup-2"
+    },
+    {
+      "id": "AuthCard",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-card"
+    },
+    {
+      "id": "AuthPasswordFeedback",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-password-feedback"
+    },
+    {
+      "id": "AuthPasswordField",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-password-field"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Field",
+      "from": "@tc96/ui/field"
+    },
+    {
+      "id": "Form",
+      "from": "@tc96/ui/form"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/ui/input"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Signup2",
+      "child": "AuthCard",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "AuthPasswordFeedback",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "AuthPasswordField",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Form",
+      "child": "Field",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AuthCard",
+      "child": "Form",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Field",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-auth-register-register2--default"
+}

@@ -6,14 +6,23 @@ import { type ReactElement, useLayoutEffect, useState } from 'react'
 import type { RichTextEditor5Labels } from './types'
 
 export interface SelectionBubbleProps {
+  /** The rich text editor instance the bubble anchors to. */
   editor: RichTextEditorInstance
+  /** The texts of the block, already resolved with their defaults. */
   labels: RichTextEditor5Labels
+  /** Called when the ask action is pressed. */
   onAsk: () => void
+  /** Called when the spelling action is pressed. */
   onSpelling: () => void
+  /** Called when the summary action is pressed. */
   onSummary: () => void
+  /** The current selection range; the bubble hides when it is empty. */
   range: TRange | null
 }
 
+/**
+ * The floating bubble that offers summary, spelling and ask actions over the current selection.
+ */
 export function SelectionBubble({
   editor,
   labels,

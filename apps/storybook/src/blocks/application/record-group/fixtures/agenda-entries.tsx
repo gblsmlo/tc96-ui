@@ -99,8 +99,6 @@ export const agendaEntries: readonly RecordGroupActivity3Entry[] = [
   },
 ]
 
-export const agendaKindOf = (entry: RecordGroupActivity3Entry) => entry.kind
-
 export const agendaFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos os tipos',
@@ -118,9 +116,3 @@ export const agendaSortOptions: readonly RecordGroupFilterOption[] = [
   { label: 'Mais próximas', value: 'nearest' },
   { label: 'Mais distantes', value: 'farthest' },
 ]
-
-export const compareAgenda = (
-  a: RecordGroupActivity3Entry,
-  b: RecordGroupActivity3Entry,
-  sort: string,
-) => (sort === 'farthest' ? b.at.localeCompare(a.at) : a.at.localeCompare(b.at))

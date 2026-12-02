@@ -72,6 +72,13 @@ function EndpointRow({
   )
 }
 
+/**
+ * Webhooks section: endpoints with their last delivery, an enable switch and a
+ * row menu, with an alert at the top when some endpoint is failing. Composes
+ * `SettingsSection`, `SettingsRow`, `Alert`, `Badge` and `Switch`. It takes
+ * prepared data, calls the handlers and never fetches, filters or stores
+ * anything.
+ */
 export function SettingsIntegration1({
   error,
   onRetry,

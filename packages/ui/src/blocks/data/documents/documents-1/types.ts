@@ -161,55 +161,106 @@ export type Documents1LabelsOverride = Partial<
 }
 
 export interface Documents1Props extends DataCollectionLoadProps {
+  /** Extra classes merged into the root element. */
   className?: string
+  /** Ids of the collapsed groups; the block keeps them locally when absent. */
   collapsedGroupIds?: string[]
+  /** Record count of each view, shown next to the view name. */
   counts?: Partial<Record<Documents1View, number>>
+  /** Whether a filter or search is active; picks the no-result text instead of the empty one. */
   filtered?: boolean
+  /** The grouping of the records; `null` means no grouping. The block keeps it locally when absent. */
   groupBy?: Documents1GroupBy | null
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels?: Documents1LabelsOverride
+  /** BCP 47 locale used to format dates and numbers. */
   locale?: string
+  /** The active layout. The block keeps it locally when absent. */
   mode?: Documents1Mode
+  /** Called with the collapsed group ids when the user collapses or expands a group. */
   onCollapsedGroupIdsChange?: (groupIds: string[]) => void
+  /** Called when the user chooses to create a link; the entry shows only when set. */
   onCreateLink?: () => void
+  /** Called when the user chooses to create a note; the entry shows only when set. */
   onCreateNote?: () => void
+  /** Called when the user chooses to create a page; the entry shows only when set. */
   onCreatePage?: () => void
+  /** Called with the id of the record the user deletes; Excluir shows only when set. */
   onDelete?: (recordId: string) => void
+  /** Called with the id of the record the user downloads; Baixar shows only when set. */
   onDownload?: (recordId: string) => void
+  /** Called with the new grouping when the user changes it. */
   onGroupByChange?: (groupBy: Documents1GroupBy | null) => void
+  /** Called with the new layout when the user changes it. */
   onModeChange?: (mode: Documents1Mode) => void
+  /** Called with the record the user opens; rows and titles open only when set. */
   onOpen?: (recordId: string) => void
+  /** Called with the new page when the user changes it. */
   onPageChange?: (page: number) => void
+  /** Called with the new pinned when it changes. */
   onPinnedChange?: (recordId: string, pinned: boolean) => void
+  /** Called with the id of the record the user renames; Renomear shows only when set. */
   onRename?: (recordId: string) => void
+  /** Called when the user chooses to create a saved view; the action shows only when set. */
   onSavedViewCreate?: () => void
+  /** Called when the user chooses to delete a saved view; the action shows only when set. */
   onSavedViewDelete?: (savedViewId: string) => void
+  /** Called when the user chooses to duplicate a saved view; the action shows only when set. */
   onSavedViewDuplicate?: (savedViewId: string) => void
+  /** Called when the user chooses to rename a saved view; the action shows only when set. */
   onSavedViewRename?: (savedViewId: string) => void
+  /** Called when the user chooses to select a saved view; the action shows only when set. */
   onSavedViewSelect?: (savedViewId: string) => void
+  /** Called when the user chooses to update a saved view; the action shows only when set. */
   onSavedViewUpdate?: () => void
+  /** Called with the current settings when the user saves the preference; the action shows only when set. */
   onSavePreference?: () => void
+  /** Called with the new search text when the user types; the search field shows only when set. */
   onSearchChange?: (search: string) => void
+  /** Called with the id of the record the user shares; Compartilhar shows only when set. */
   onShare?: (recordId: string) => void
+  /** Called with the new sort when the user changes it. */
   onSortChange?: (sort: Documents1Sort | null) => void
+  /** Called with the new type filter when the user changes it. */
   onTypeFilterChange?: (types: Documents1Type[]) => void
+  /** Called with the files the user picked or dropped; the upload entry shows only when set. */
   onUpload?: (files: File[]) => void
+  /** Called with the new view when the user changes it. */
   onViewChange?: (view: Documents1View) => void
+  /** Current page, starting at 1. */
   page?: number
+  /** Number of pages. */
   pageCount?: number
+  /** Records per page. */
   pageSize?: number
+  /** People catalog for the owner, creator and avatar cells. */
   people?: Documents1Person[]
+  /** The records of the current page, already filtered, sorted and in display order. */
   records: Documents1Record[]
+  /** Id of the selected saved view; `null` means a base view. */
   savedViewId?: string | null
+  /** The current settings differ from the selected saved view. */
   savedViewModified?: boolean
+  /** Saved views listed after the base views. */
   savedViews?: Documents1SavedView[]
+  /** Shows skeleton rows in the saved view list while it loads. */
   savedViewsLoading?: boolean
+  /** A saved view change is in flight; its actions show a pending state. */
   savedViewsPending?: boolean
+  /** The search text. The block keeps it locally when absent. */
   search?: string
+  /** The active sort; `null` means the default order. The block keeps it locally when absent. */
   sort?: Documents1Sort | null
+  /** IANA time zone dates are shown in; defaults to the viewer zone. */
   timeZone?: string
+  /** Total number of records across every page. */
   total?: number
+  /** Tone of each document type. */
   typeColors?: Documents1TypeColors
+  /** The active type filter. */
   typeFilter?: Documents1Type[]
+  /** File types the upload accepts. */
   uploadAccept?: string
+  /** The selected view. The block keeps it locally when absent. */
   view?: Documents1View
 }

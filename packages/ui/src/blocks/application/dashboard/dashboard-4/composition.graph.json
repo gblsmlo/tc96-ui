@@ -1,0 +1,257 @@
+{
+  "block": "application/dashboard/dashboard-4",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Dashboard4",
+      "from": "@tc96/ui/blocks/application/dashboard/dashboard-4"
+    },
+    {
+      "id": "TableHead",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "Breadcrumb",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbList",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbItem",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbPage",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbLink",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbSeparator",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "AvatarStack",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "AreaMetricWidget",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableHeader",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableRow",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableBody",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableCell",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "ProgressRing",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "AvatarImage",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "AvatarFallback",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Toggle",
+      "from": "@tc96/ui/toggle"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Dashboard4",
+      "child": "TableHead",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Dashboard4",
+      "child": "Breadcrumb",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Breadcrumb",
+      "child": "BreadcrumbList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "BreadcrumbList",
+      "child": "BreadcrumbItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "BreadcrumbItem",
+      "child": "BreadcrumbPage",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "BreadcrumbItem",
+      "child": "BreadcrumbLink",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "BreadcrumbList",
+      "child": "BreadcrumbSeparator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Dashboard4",
+      "child": "AvatarStack",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Dashboard4",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Dashboard4",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "StateSurface",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Dashboard4",
+      "child": "AreaMetricWidget",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Dashboard4",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableHeader",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableHead",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Table",
+      "child": "TableBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableBody",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableCell",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableCell",
+      "child": "ProgressRing",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarImage",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarFallback",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Toggle",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-dashboard-dashboard4--default"
+}

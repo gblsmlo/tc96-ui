@@ -36,6 +36,7 @@ import { useRecordDialog4Draft } from './use-record-dialog-4-draft'
 const uniqueSorted = (items: readonly string[]) =>
   [...new Set(items)].sort((a, b) => a.localeCompare(b, 'pt-BR'))
 
+/** The create dialog of a contact, built on `RecordDialog` and its inline shell: name headline, phone, email, stage, company and role pickers that take new items, tags, and a menu that adds optional properties. It never saves and never fetches: `onCreate` receives the values. */
 export function RecordDialog4({
   className,
   companies,

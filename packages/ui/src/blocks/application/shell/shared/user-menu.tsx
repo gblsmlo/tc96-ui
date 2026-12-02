@@ -24,9 +24,13 @@ import type { ReactElement } from 'react'
 import type { ShellAction, ShellLabels, ShellTheme, ShellUser } from './types'
 
 export interface UserAvatarProps {
+  /**
+   * The person whose avatar is shown; the initials fill it without a photo.
+   */
   user: ShellUser
 }
 
+/** The avatar of the signed-in person, with initials as the fallback. */
 export function UserAvatar({ user }: Readonly<UserAvatarProps>): ReactElement {
   return (
     <Avatar>
@@ -39,15 +43,27 @@ export function UserAvatar({ user }: Readonly<UserAvatarProps>): ReactElement {
 }
 
 export interface UserMenuProps {
+  /** Renders the trigger as the avatar only. */
   compact?: boolean
+  /** The texts of the shell. */
   labels: ShellLabels
+  /** Called by the sign out action; without it the action is not rendered. */
   onSignOut?: () => void
+  /**
+   * Called with the theme picked; without it the theme group is not rendered.
+   */
   onThemeChange?: (theme: ShellTheme) => void
+  /** The current theme, shown as selected. */
   theme?: ShellTheme
+  /** The signed-in person. */
   user: ShellUser
+  /** Extra items of the account menu. */
   userActions?: ShellAction[]
 }
 
+/**
+ * The account menu of the sidebar footer: the person, extra actions, the theme choice and sign out.
+ */
 export function UserMenu({
   compact = false,
   labels,

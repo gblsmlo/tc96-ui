@@ -9,11 +9,15 @@ import type { FlowAssistantConfig, FlowPageLabels } from './types'
 import type { FlowPageState } from './use-flow-page-state'
 
 export interface FlowAssistantProps {
+  /** Messages, suggestions and handlers of the assistant. */
   assistant: FlowAssistantConfig
+  /** Resolved page labels. */
   labels: FlowPageLabels
+  /** Page state that holds whether the assistant is open and expanded. */
   state: FlowPageState
 }
 
+/** The AI assistant of a flow page: a floating or docked `AssistantPanel` on wide screens and a full-screen `Sheet` on narrow ones. Renders nothing while the assistant is closed. */
 export function FlowAssistant({
   assistant,
   labels,

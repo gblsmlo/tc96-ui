@@ -23,6 +23,7 @@ function resolveItem<TKey extends string>(
   }
 }
 
+/** Label and value rows whose values are badges; a row never shows a label icon and a value icon together. Each row is a `RecordGroupRow`; the consumer renders the value of every item with a property display and owns its state. A pending item shows a skeleton named by `labels.loadingValue`. */
 export function RecordProperties3<
   TKey extends string = RecordProperties3DefaultKey,
 >({

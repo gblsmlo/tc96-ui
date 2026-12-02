@@ -1,0 +1,53 @@
+{
+  "block": "application/onboarding/onboarding-2",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Onboarding2",
+      "from": "@tc96/ui/blocks/application/onboarding/onboarding-2"
+    },
+    {
+      "id": "Progress",
+      "from": "@tc96/ui/progress"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "CardHeader",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "CardContent",
+      "from": "@tc96/ui/card"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Onboarding2",
+      "child": "Progress",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Onboarding2",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card",
+      "child": "CardHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "CardContent",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-onboarding-onboarding2--default"
+}

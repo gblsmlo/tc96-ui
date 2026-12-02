@@ -17,6 +17,7 @@ import { defaultRecordPreview3Catalog } from './catalog'
 import { resolveRecordPreview3Labels } from './labels'
 import type { RecordPreview3Props } from './types'
 
+/** The quick view of a task row: kind, status, priority, dates, people and tags edited in place. It mounts `RecordPreviewFrame`, `RecordPreviewBody` and `RecordGroup`, reports changes through `onRecordChange` and never fetches or saves. */
 export function RecordPreview3({
   catalog = defaultRecordPreview3Catalog,
   className,

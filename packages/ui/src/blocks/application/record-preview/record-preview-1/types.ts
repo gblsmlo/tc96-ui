@@ -108,20 +108,36 @@ export type RecordPreview1LabelsOverride = Partial<
 }
 
 export interface RecordPreview1Props {
+  /** Option lists of the pickers, built with the catalog builder this block exports; falls back to the default catalog. */
   catalog?: RecordPreview1Catalog
+  /** Class names merged into the sheet popup. */
   className?: string
+  /** Returns the element that takes focus when the sheet closes; the sheet decides when it is omitted. */
   finalFocus?: () => HTMLElement | null
+  /** Overrides for the visible texts; each one falls back to the default label. */
   labels?: RecordPreview1LabelsOverride
+  /** BCP 47 locale that formats dates and numbers. */
   locale?: string
+  /** Called by the Expand button of the header, which renders only when this is passed. */
   onExpand?: () => void
+  /** Called when the sheet opens or closes. */
   onOpenChange: (open: boolean) => void
+  /** Called with the changed fields when the user edits a property in place; the app owns the record and persists the change. */
   onRecordChange: (changes: RecordPreview1Changes) => void
+  /** Whether the sheet is open. */
   open: boolean
+  /** People offered by the person pickers. */
   people: readonly RecordPreview1Person[]
+  /** Called by the retry action of the error state. */
   onRetry?: () => void
+  /** The record shown; `null` renders the not-found state under `labels.fallbackTitle`. */
   record: RecordPreview1Record | null
+  /** Load state of the record; the sheet renders its loading, error and not-found states from it. Defaults to ready. */
   status?: RecordPreviewStatus
+  /** IANA time zone that formats instants; defaults to the viewer zone. */
   timeZone?: string
+  /** Reference day of the date pickers. */
   today?: Date
+  /** Options of the Visibility row; the row renders only when this is passed. */
   visibilities?: readonly PropertyOption[]
 }

@@ -115,21 +115,38 @@ export type RecordPreview6LabelsOverride = Partial<
 }
 
 export interface RecordPreview6Props {
+  /** Accounts the user can pick for the entry. */
   accounts: readonly PropertyOption[]
+  /** Categories the user can pick; the list follows the direction of the entry kind. */
   categories: readonly RecordPreview6Category[]
+  /** Class names merged into the sheet popup. */
   className?: string
+  /** Cost centers the user can pick for the entry. */
   costCenters: readonly PropertyOption[]
+  /** ISO 4217 code that formats amounts; defaults to BRL. */
   currency?: string
+  /** Returns the element that takes focus when the sheet closes; the sheet decides when it is omitted. */
   finalFocus?: () => HTMLElement | null
+  /** Overrides for the visible texts; each one falls back to the default label. */
   labels?: RecordPreview6LabelsOverride
+  /** BCP 47 locale that formats dates and numbers. */
   locale?: string
+  /** People who can be the owner of the entry. */
   members: readonly RecordPreview6Person[]
+  /** Called by the Expand button of the header, which renders only when this is passed. */
   onExpand?: () => void
+  /** Called when the sheet opens or closes. */
   onOpenChange: (open: boolean) => void
+  /** Called with the changed fields when the user edits a property in place; the app owns the record and persists the change. */
   onRecordChange: (changes: RecordPreview6Changes) => void
+  /** Called by the retry action of the error state. */
   onRetry?: () => void
+  /** Called by Quitar, which renders only when this is passed and `record.canSettle` is true. */
   onSettle?: () => void
+  /** Whether the sheet is open. */
   open: boolean
+  /** The record shown; `null` renders the not-found state under `labels.fallbackTitle`. */
   record: RecordPreview6Record | null
+  /** Load state of the record; the sheet renders its loading, error and not-found states from it. Defaults to ready. */
   status?: RecordPreviewStatus
 }

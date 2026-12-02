@@ -27,6 +27,12 @@ import type {
   SettingsIntegration3Props,
 } from './types'
 
+/**
+ * API keys section: a table of keys with a masked token, copy button, active
+ * switch and a row menu. Composes `SettingsSection`, `Table`, `Switch` and
+ * `StateSurface`. It takes prepared data, calls the handlers and never fetches,
+ * filters or stores anything.
+ */
 export function SettingsIntegration3({
   error,
   onRetry,

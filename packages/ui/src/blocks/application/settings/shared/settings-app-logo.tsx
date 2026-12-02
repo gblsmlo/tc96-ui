@@ -9,10 +9,22 @@ const initials = (name: string) =>
     .map((word) => word.charAt(0).toUpperCase())
     .join('')
 
+/** Props of `SettingsAppLogo`. */
+export interface SettingsAppLogoProps {
+  /** Inline SVG logo; the initials of `name` show when omitted. */
+  logo?: SettingsAppLogoData
+  /** Name of the integration, source of the fallback initials. */
+  name: string
+}
+
+/**
+ * Logo of an integration: the inline SVG when given, the initials of its name
+ * otherwise, framed by `IconFrame`.
+ */
 export function SettingsAppLogo({
   logo,
   name,
-}: Readonly<{ logo?: SettingsAppLogoData; name: string }>) {
+}: Readonly<SettingsAppLogoProps>) {
   return (
     <IconFrame shape="rounded" size="lg">
       {logo ? (

@@ -26,21 +26,32 @@ import type {
 } from './types'
 
 export interface FlowPageActionsProps {
+  /** Disables Adicionar passo, for a locked canvas. */
   addStepDisabled?: boolean
+  /** Extra items of the Ações menu. */
   children?: ReactNode
+  /** Resolved page labels. */
   labels: FlowPageLabels
+  /** Called by Adicionar passo. */
   onAddStep?: () => void
+  /** Called by Pergunte à IA; without it the button is not rendered. */
   onAskAi?: () => void
+  /** Called by the run action. */
   onRun?: () => void
+  /** Disables the run action and shows a spinner. */
   running?: boolean
 }
 
 export interface FlowPageHeaderProps extends FlowPageActionsProps {
+  /** Breadcrumb trail before the name. */
   breadcrumbs?: FlowBreadcrumbItem[]
+  /** Current page, shown last in the trail. */
   name: string
+  /** Builds the element of each breadcrumb link. */
   renderLink: FlowRenderLink
 }
 
+/** In-page header of a flow page: breadcrumb trail, the page name and the actions. */
 export function FlowPageHeader({
   addStepDisabled = false,
   breadcrumbs = [],
@@ -93,6 +104,7 @@ export function FlowPageHeader({
   )
 }
 
+/** Actions of a flow page (Atalhos, Pergunte à IA, Adicionar passo, run and the Ações menu), without the breadcrumb; rendered in an app header through a portal. */
 export function FlowPageActions({
   addStepDisabled = false,
   children,

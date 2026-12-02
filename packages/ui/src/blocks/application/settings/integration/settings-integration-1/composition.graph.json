@@ -1,0 +1,113 @@
+{
+  "block": "application/settings/integration/settings-integration-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsIntegration1",
+      "from": "@tc96/ui/blocks/application/settings/integration/settings-integration-1"
+    },
+    {
+      "id": "Alert",
+      "from": "@tc96/ui/alert"
+    },
+    {
+      "id": "AlertDescription",
+      "from": "@tc96/ui/alert"
+    },
+    {
+      "id": "AlertTitle",
+      "from": "@tc96/ui/alert"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/ui/switch"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsIntegration1",
+      "child": "Alert",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Alert",
+      "child": "AlertDescription",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Alert",
+      "child": "AlertTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Badge",
+      "slot": "endSlot",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSectionHeader",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsIntegration1",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsIntegration1",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Switch",
+      "slot": "endSlot",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-settings-integration-settings1--default"
+}

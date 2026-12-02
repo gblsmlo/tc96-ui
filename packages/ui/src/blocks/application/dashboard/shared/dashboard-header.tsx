@@ -19,10 +19,19 @@ import { Fragment } from 'react'
 import type { DashboardHeaderLabels, DashboardHeaderProps } from './types'
 
 export interface DashboardHeaderComponentProps extends DashboardHeaderProps {
+  /**
+   * Strings of the header: title, description and the labels of the period
+   * select and export button.
+   */
   labels: DashboardHeaderLabels
+  /** Whether the export button is rendered. */
   showExport?: boolean
 }
 
+/**
+ * Page header with a breadcrumb trail, title, description, period select and
+ * export button.
+ */
 export function DashboardHeader({
   breadcrumbs,
   labels,

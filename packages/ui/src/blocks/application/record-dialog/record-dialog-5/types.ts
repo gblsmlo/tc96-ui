@@ -45,15 +45,26 @@ export interface RecordDialog5Labels {
 }
 
 export interface RecordDialog5Props {
+  /** Class names merged into the dialog popup. */
   className?: string
+  /** Overrides for the visible texts, merged over the defaults. */
   labels?: Partial<RecordDialog5Labels>
+  /** The note to edit; `null` creates a new note. */
   note?: RecordDialog5Note | null
+  /** Called with the note id by the copy link action, which renders only when this is passed. */
   onCopyLink?: (id: string) => void
+  /** Called when the dialog asks to open or close. */
   onOpenChange: (open: boolean) => void
+  /** Called with the values when the user submits; the app saves them. */
   onSave: (values: RecordDialog5Values) => void | Promise<void>
+  /** Whether the dialog is open. */
   open: boolean
+  /** People offered by the person pickers. */
   people: readonly RecordDialog5Person[]
+  /** Options of the priority picker. */
   priorityOptions?: readonly PropertyOption[]
+  /** Name of the record the note belongs to, shown as the trail before the title. */
   recordName: string
+  /** Options of the status picker. */
   statusOptions?: readonly PropertyOption[]
 }

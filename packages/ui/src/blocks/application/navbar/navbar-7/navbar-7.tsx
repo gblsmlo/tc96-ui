@@ -24,6 +24,12 @@ import { Navbar7DateRange } from './navbar-7-date-range'
 import { Navbar7Search } from './navbar-7-search'
 import type { Navbar7Props } from './types'
 
+/**
+ * Analytics header with a breadcrumb trail, a command search, a date range
+ * picker, a compare toggle, a refresh button with an interval select, a share
+ * button and an overflow menu. Every control renders only when its props are
+ * provided.
+ */
 export function Navbar7({
   breadcrumb,
   calendarLocale,

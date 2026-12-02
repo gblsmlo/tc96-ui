@@ -18,6 +18,7 @@ import type { RecordDialog5Props, RecordDialog5Values } from './types'
 const isEmpty = (values: RecordDialog5Values) =>
   values.title.trim() === '' && richTextToPlainText(values.body).trim() === ''
 
+/** The note dialog, built on `RecordDialog` and its bar shell: a title and the status, priority and person pickers over a rich text editor. With `note` null it creates, otherwise it edits that note. It never saves and never fetches: `onSave` receives the values. */
 export function RecordDialog5({
   className,
   labels: labelsProp,

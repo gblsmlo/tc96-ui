@@ -130,14 +130,32 @@ export interface RichTextEditor5NavbarContext {
 }
 
 export interface RichTextEditor5Props {
+  /**
+   * Who your own typing is stamped with; the assistant is always a separate author.
+   */
   author: RichTextEditor5Author
+  /** Merged into the root classes. */
   className?: string
+  /**
+   * The initial document; the editor owns it afterwards and reports changes through `onChange`.
+   */
   defaultValue: RichTextValue
+  /** Formats the time of a change; defaults to a numeric date and time. */
   formatTime?: (date: Date) => string
+  /** Overrides the texts of the block. */
   labels?: Partial<RichTextEditor5Labels>
+  /**
+   * A node, or a function receiving the context, rendered above the page; the block never renders its own navbar.
+   */
   navbar?: ReactNode | ((context: RichTextEditor5NavbarContext) => ReactNode)
+  /** Called with the document after every edit. */
   onChange?: (value: RichTextValue) => void
+  /** Called with each accept or reject decision, one change or all of them. */
   onDecision?: (decision: RichTextEditor5Decision) => void
+  /**
+   * Turns a request into a plan or a stream of events; the default is a built-in local planner. Plug a model in here.
+   */
   planner?: RichTextEditor5Planner
+  /** Milliseconds between steps and edits; `0` runs at once. */
   stepDelay?: number
 }

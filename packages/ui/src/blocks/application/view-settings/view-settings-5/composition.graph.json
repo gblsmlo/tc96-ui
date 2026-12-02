@@ -1,0 +1,41 @@
+{
+  "block": "application/view-settings/view-settings-5",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "ViewSettings5",
+      "from": "@tc96/ui/blocks/application/view-settings/view-settings-5"
+    },
+    { "id": "ViewSettingsMenuButton", "from": "@tc96/ui/patterns" },
+    { "id": "ViewSettingsRadioMenu", "from": "@tc96/ui/patterns" },
+    { "id": "ViewSettingsSection", "from": "@tc96/ui/patterns" },
+    { "id": "ViewSettingsSubmenu", "from": "@tc96/ui/patterns" }
+  ],
+  "edges": [
+    {
+      "parent": "ViewSettings5",
+      "child": "ViewSettingsMenuButton",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ViewSettings5",
+      "child": "ViewSettingsRadioMenu",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ViewSettingsMenuButton",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ViewSettingsSection",
+      "child": "ViewSettingsSubmenu",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-viewsettings-viewsettings5--default"
+}

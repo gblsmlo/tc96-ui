@@ -1,0 +1,113 @@
+{
+  "block": "application/auth/login-9",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Login9",
+      "from": "@tc96/ui/blocks/application/auth/login-9"
+    },
+    {
+      "id": "Alert",
+      "from": "@tc96/ui/alert"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Field",
+      "from": "@tc96/ui/field"
+    },
+    {
+      "id": "Form",
+      "from": "@tc96/ui/form"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/ui/input"
+    },
+    {
+      "id": "MagicLinkForm",
+      "from": "@tc96/ui/blocks/application/auth/login-9/magic-link-form"
+    },
+    {
+      "id": "Separator",
+      "from": "@tc96/ui/separator"
+    },
+    {
+      "id": "StackedProviders",
+      "from": "@tc96/ui/blocks/application/auth/login-9/stacked-providers"
+    },
+    {
+      "id": "TestimonialAside",
+      "from": "@tc96/ui/blocks/application/auth/login-9/testimonial-aside"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Login9",
+      "child": "Alert",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Login9",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Form",
+      "child": "Field",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Login9",
+      "child": "Form",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Field",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Login9",
+      "child": "MagicLinkForm",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Login9",
+      "child": "Separator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Login9",
+      "child": "StackedProviders",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Login9",
+      "child": "TestimonialAside",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-auth-login-login9--default"
+}

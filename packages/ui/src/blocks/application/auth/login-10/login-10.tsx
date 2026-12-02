@@ -19,6 +19,12 @@ import type { Login10Props, Login10Values } from './types'
 
 const defaultValues: Login10Values = { email: '', password: '' }
 
+/**
+ * Sign-in page in two panes: the form with providers, links and footer on one
+ * side and a rotating testimonial aside on the other. Composed of Alert,
+ * `Login10Providers`, `Login10Testimonials`, `AuthPasswordField`, and a Form
+ * with Field, Input and Button. It never authenticates.
+ */
 export function Login10({
   copyright,
   error,

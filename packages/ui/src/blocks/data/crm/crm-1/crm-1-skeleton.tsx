@@ -1,10 +1,16 @@
 import { DataCollectionRowsSkeleton } from '../../shared/collection/data-collection-load-state'
 import type { Crm1Variant } from './types'
 
+/** Loading placeholder of `Crm1`, shown while `pending`; renders the shape of its content with no data. */
 export function Crm1Skeleton({
   label,
   variant,
-}: Readonly<{ label: string; variant: Crm1Variant }>) {
+}: Readonly<{
+  /** Accessible name of the element. */
+  label: string
+  /** Which collection the block shows. */
+  variant: Crm1Variant
+}>) {
   return variant === 'people' ? (
     <DataCollectionRowsSkeleton
       cells={[

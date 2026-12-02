@@ -94,21 +94,62 @@ export type Projects2LabelsOverride = Partial<
 }
 
 export interface Projects2Props extends TableLoadProps {
+  /** Merged into the root classes. */
   className?: string
+  /**
+   * Controls which parents show their sub-tasks, keyed by task id; without it
+   * the table keeps it locally.
+   */
   expanded?: Projects2Expanded
+  /**
+   * Overrides the texts; `columns`, `statuses`, `priorities` and `views` merge
+   * key by key. Keep the object stable, because the columns are rebuilt when it
+   * changes.
+   */
   labels?: Projects2LabelsOverride
+  /** The Nova tarefa button renders only with this callback. */
   onCreate?: () => void
+  /** Called with the resolved state on every toggle. */
   onExpandedChange?: (expanded: Projects2Expanded) => void
+  /** The menu column renders only with this callback and `rowActions`. */
   onRowAction?: (actionId: string, taskId: string) => void
+  /**
+   * The Mostrar subtarefas switch of Configurações renders only with this
+   * callback.
+   */
   onShowSubtasksChange?: (showSubtasks: boolean) => void
+  /** Called once per sort change, from Ordenação or from a column menu. */
   onSortChange?: (sort: Projects2Sort | null) => void
+  /**
+   * The tabs render only with this callback. The block does not filter `tasks`.
+   */
   onViewChange?: (view: Projects2View) => void
+  /**
+   * Initial rows per page. Pages count top-level tasks; sub-tasks ride with
+   * their parent.
+   */
   pageSize?: number
+  /** The options of the rows per page selector. */
   pageSizeOptions?: readonly number[]
+  /** The items of the row menu (`{ id, label, destructive? }`). */
   rowActions?: Projects2RowAction[]
+  /**
+   * Off, the table shows only the top-level tasks and the summary says the
+   * sub-tasks are hidden.
+   */
   showSubtasks?: boolean
+  /**
+   * Controls the sort; status and priority sort by their workflow order, not
+   * alphabetically.
+   */
   sort?: Projects2Sort | null
+  /**
+   * The top-level tasks of the current view, each with its `subtasks`. Keep the
+   * array stable between renders, or the page resets.
+   */
   tasks: Projects2Task[]
+  /** The selected tab. */
   view?: Projects2View
+  /** The count badge of each tab; without it the tabs show only their names. */
   viewCounts?: Projects2ViewCounts
 }

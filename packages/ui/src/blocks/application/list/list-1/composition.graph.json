@@ -1,0 +1,53 @@
+{
+  "block": "application/list/list-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "List1",
+      "from": "@tc96/ui/blocks/application/list/list-1"
+    },
+    {
+      "id": "List",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Amount",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "TrendIndicator",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "List1",
+      "child": "List",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List1",
+      "child": "Amount",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List1",
+      "child": "TrendIndicator",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-list-list1--default"
+}

@@ -1,0 +1,43 @@
+{
+  "block": "application/record-group/automation/record-group-automation-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordGroupAutomation1",
+      "from": "@tc96/ui/blocks/application/record-group/automation/record-group-automation-1"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupLink",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordGroupAutomation1",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupLink",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupLink",
+      "child": "IconFrame",
+      "slot": "leading",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-group-automation-recordgroupautomation1--default"
+}

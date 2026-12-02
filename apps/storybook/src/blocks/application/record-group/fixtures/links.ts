@@ -66,9 +66,6 @@ export const documentLabels: Partial<RecordGroupDocuments3Labels> = {
   title: 'Documento',
 }
 
-export const installmentStatusOf = (link: RecordGroupDocuments3Link) =>
-  link.status ?? ''
-
 export const installmentFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos os status',
@@ -86,9 +83,3 @@ export const installmentSortOptions: readonly RecordGroupFilterOption[] = [
   { label: 'Vencimento', value: 'due' },
   { label: 'Nome (Z-A)', value: 'name-desc' },
 ]
-
-export const compareInstallments = (
-  a: RecordGroupDocuments3Link,
-  b: RecordGroupDocuments3Link,
-  sort: string,
-) => (sort === 'name-desc' ? b.label.localeCompare(a.label) : 0)

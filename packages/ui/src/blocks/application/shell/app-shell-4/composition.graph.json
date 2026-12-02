@@ -1,0 +1,73 @@
+{
+  "block": "application/shell/app-shell-4",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "AppShell4",
+      "from": "@tc96/ui/blocks/application/shell/app-shell-4"
+    },
+    {
+      "id": "SidebarProvider",
+      "from": "@tc96/ui/sidebar"
+    },
+    {
+      "id": "Sidebar",
+      "from": "@tc96/ui/sidebar"
+    },
+    {
+      "id": "SidebarHeader",
+      "from": "@tc96/ui/sidebar"
+    },
+    {
+      "id": "SidebarContent",
+      "from": "@tc96/ui/sidebar"
+    },
+    {
+      "id": "SidebarFooter",
+      "from": "@tc96/ui/sidebar"
+    },
+    {
+      "id": "SidebarInset",
+      "from": "@tc96/ui/sidebar"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "AppShell4",
+      "child": "SidebarProvider",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SidebarProvider",
+      "child": "Sidebar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Sidebar",
+      "child": "SidebarHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Sidebar",
+      "child": "SidebarContent",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Sidebar",
+      "child": "SidebarFooter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SidebarProvider",
+      "child": "SidebarInset",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-shell-appshell4--default"
+}

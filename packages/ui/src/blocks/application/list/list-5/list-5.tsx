@@ -7,6 +7,7 @@ import { defaultList5Labels } from './labels'
 import { List5Skeleton } from './list-5-skeleton'
 import type { List5Props } from './types'
 
+/** Catalog of modules a person can add: one `List` row per module with an icon button, and an optional browse-more button under the list. Composes `List` and `Button`. It never adds anything: the app handles the callbacks. Loading and error are its own; an empty list renders no rows. */
 export function List5({
   error,
   onRetry,

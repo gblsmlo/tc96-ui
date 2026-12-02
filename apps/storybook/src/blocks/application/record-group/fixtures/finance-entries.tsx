@@ -112,16 +112,6 @@ export const financeEntryTotals: readonly RecordGroupFinance2Total[] = [
   },
 ]
 
-const financeAmounts: Record<string, number> = {
-  costs: 380,
-  'fee-1': 4500,
-  'fee-2': 4500,
-  'fee-3': 4500,
-}
-
-export const financeEntryStatusOf = (entry: RecordGroupFinance2Entry) =>
-  entry.status
-
 export const financeEntryFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos os status',
@@ -140,12 +130,3 @@ export const financeEntrySortOptions: readonly RecordGroupFilterOption[] = [
   { label: 'Vencimento', value: 'due' },
   { label: 'Valor', value: 'amount' },
 ]
-
-export const compareFinanceEntries = (
-  a: RecordGroupFinance2Entry,
-  b: RecordGroupFinance2Entry,
-  sort: string,
-) =>
-  sort === 'amount'
-    ? (financeAmounts[b.id] ?? 0) - (financeAmounts[a.id] ?? 0)
-    : a.dueAt.localeCompare(b.dueAt)

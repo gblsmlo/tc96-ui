@@ -9,6 +9,7 @@ import type { FinanceRecordDialogCaseExpensesProps } from './types'
 import { useGeneration } from './use-generation'
 import { toCaseExpenseValues } from './values'
 
+/** The `caseExpenses` context of `FinanceRecordDialog`: records an expense of one case, with receipts and an optional reimbursement. Internal to `FinanceRecordDialog`. */
 export function FinanceRecordCaseExpenses({
   accounts,
   canReimburse = true,

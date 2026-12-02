@@ -6,15 +6,39 @@ import type { ReactElement } from 'react'
 import type { AuthCommonLabels, AuthProvider } from './types'
 
 export interface AuthSplitProvidersProps {
+  /** Labels of the provider buttons, already resolved with their defaults. */
+  /**
+   * Overrides the default (Portuguese) labels; a key left out keeps its
+   * default.
+   */
   labels: Pick<
     AuthCommonLabels,
     'providerContinue' | 'providersGroup' | 'providersSeparator'
   >
+  /** Called with the `id` of the provider button the user chose. */
+  /** Called with the `id` of the provider button the user chose. */
   onSelect?: (id: string) => void
+  /** True while the consumer submits: disables the provider buttons. */
+  /**
+   * True while the consumer submits: disables the submit button with a loading
+   * state and ignores another submit.
+   */
   pending?: boolean
+  /**
+   * Providers offered as buttons above the form; none renders no buttons and no
+   * separator.
+   */
+  /**
+   * Providers offered as buttons above the form; none renders no buttons and no
+   * separator.
+   */
   providers?: readonly AuthProvider[]
 }
 
+/**
+ * Provider buttons of the two-pane auth blocks, stacked, with the separator
+ * that introduces the e-mail form. Composed of Button and Separator.
+ */
 export function AuthSplitProviders({
   labels,
   onSelect,

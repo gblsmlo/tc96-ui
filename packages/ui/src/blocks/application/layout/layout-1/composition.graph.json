@@ -1,0 +1,12 @@
+{
+  "block": "application/layout/layout-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Layout1",
+      "from": "@tc96/ui/blocks/application/layout/layout-1"
+    }
+  ],
+  "edges": [],
+  "reference": "blocks-application-layout-layout1--default"
+}

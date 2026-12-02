@@ -50,11 +50,15 @@ export const documents3UploadOf = (
 export const documents3Opens = (item: Documents3Record) =>
   documents3UploadOf(item) === null
 
+/** Renders the type icon of a `Documents3` record. Takes prepared values and never fetches. */
 export function Documents3TypeIcon({
   context,
   item,
   size = 'xs',
-}: FieldProps & { size?: IconFrameSize }) {
+}: FieldProps & {
+  /** Size of the element. */
+  size?: IconFrameSize
+}) {
   const type = documents3TypeOf(item)
   const TypeIcon = documents3TypeIcons[type]
   return (
@@ -69,6 +73,7 @@ export function Documents3TypeIcon({
   )
 }
 
+/** Renders the pinned badge of a `Documents3` record. Takes prepared values and never fetches. */
 export function Documents3PinnedBadge({ context, item }: FieldProps) {
   if (!item.pinned) return null
   return (
@@ -85,6 +90,7 @@ export function Documents3PinnedBadge({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the pinned mark of a `Documents3` record. Takes prepared values and never fetches. */
 export function Documents3PinnedMark({ context, item }: FieldProps) {
   if (!item.pinned) return null
   return (
@@ -99,6 +105,7 @@ export function Documents3PinnedMark({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the upload state part of `Documents3`. Takes prepared data through props; it never fetches or persists. */
 export function Documents3UploadState({ context, item }: FieldProps) {
   const upload = documents3UploadOf(item)
   const { labels } = context
@@ -137,6 +144,7 @@ export function Documents3UploadState({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the name value of a `Documents3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents3NameField({ context, item }: FieldProps) {
   return (
     <span className="flex min-w-56 max-w-96 items-center gap-2">
@@ -152,6 +160,7 @@ export function Documents3NameField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the type value of a `Documents3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents3TypeField({ context, item, variant }: FieldProps) {
   const { labels } = context
   return (
@@ -169,6 +178,7 @@ export function Documents3TypeField({ context, item, variant }: FieldProps) {
   )
 }
 
+/** Renders the access value of a `Documents3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents3AccessField({ context, item, variant }: FieldProps) {
   const { labels } = context
   return (
@@ -186,12 +196,16 @@ export function Documents3AccessField({ context, item, variant }: FieldProps) {
   )
 }
 
+/** Renders the created by value of a `Documents3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents3CreatedByField({
   avatarOnly,
   context,
   item,
   variant,
-}: FieldProps & { avatarOnly?: boolean }) {
+}: FieldProps & {
+  /** Shows only the avatar, without the name. */
+  avatarOnly?: boolean
+}) {
   const { labels, people } = context
   return (
     <DataOwner
@@ -205,6 +219,7 @@ export function Documents3CreatedByField({
   )
 }
 
+/** Renders the created at value of a `Documents3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents3CreatedAtField({
   context,
   item,
@@ -226,6 +241,7 @@ export function Documents3CreatedAtField({
 export const documents3SizeOf = (item: Documents3Record) =>
   item.kind === 'file' ? item.size : null
 
+/** Renders the size value of a `Documents3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents3SizeField({ context, item }: FieldProps) {
   const size = documents3SizeOf(item)
   return (
@@ -241,6 +257,7 @@ export function Documents3SizeField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the linked to value of a `Documents3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents3LinkedToField({ context, item }: FieldProps) {
   return (
     <span

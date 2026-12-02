@@ -49,6 +49,9 @@ function Face({ entry }: Readonly<{ entry: PresenceEntry }>): ReactElement {
   )
 }
 
+/**
+ * The stack of avatars of the people in the room, with their status and a follow action.
+ */
 export function PresenceStack({
   followId,
   labels,
@@ -56,10 +59,15 @@ export function PresenceStack({
   others,
   self,
 }: Readonly<{
+  /** Id of the person being followed, if any. */
   followId: string | null
+  /** The texts of the block, already resolved with their defaults. */
   labels: RichTextEditor4Labels['presence']
+  /** Called with a person id to follow them, or `null` to stop following. */
   onFollow: (id: string | null) => void
+  /** The other people present in the room. */
   others: PresenceEntry[]
+  /** The local person's presence entry. */
   self: PresenceEntry
 }>): ReactElement {
   const everyone = [self, ...others]

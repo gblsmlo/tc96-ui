@@ -41,13 +41,24 @@ export interface Tasks1ListHeaderSelection {
 }
 
 export interface Tasks1ListHeaderProps {
+  /** Resolved texts of the block, with every key present. */
   labels: Tasks1Labels
+  /**
+   * State of the select-all checkbox; without it the checkbox does not render.
+   */
   selection?: Tasks1ListHeaderSelection
+  /** Called with the column whose header the user clicked. */
   onSort?: (column: TasksSortColumn) => void
+  /** The active sort. */
   sort: TasksSort
+  /** The direction of the active sort. */
   sortDirection: TasksSortDirection
 }
 
+/**
+ * Header row of the list layout: the select-all checkbox, when `selection` is
+ * passed, and the title column, sortable when `onSort` is passed.
+ */
 export function Tasks1ListHeader({
   labels,
   onSort,

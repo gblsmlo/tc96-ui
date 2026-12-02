@@ -3,11 +3,17 @@ import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
 
 export interface ShellContentProps {
+  /** The page content. */
   children?: ReactNode
+  /** Pads the content area. */
   padded: boolean
+  /** Wraps the content in a scroll area. */
   scrollArea: boolean
 }
 
+/**
+ * The content area of the inset, optionally padded and wrapped in a scroll area.
+ */
 export function ShellContent({
   children,
   padded,

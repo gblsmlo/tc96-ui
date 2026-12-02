@@ -61,6 +61,9 @@ import type {
 
 const floatingMarks = ['bold', 'italic', 'underline'] as const
 
+/**
+ * A contract review page: a rich text editor that tracks changes as suggestions, with a review panel (a rail on wide screens, a `Sheet` on narrow ones), accept and reject decisions, and exports. Composes the `RichTextEditor` pattern, `Sheet` and `AlertDialog`. It never persists: `onChange`, `onDecision` and `onExport` belong to the consumer.
+ */
 export function RichTextEditor3({
   author,
   authors = [],

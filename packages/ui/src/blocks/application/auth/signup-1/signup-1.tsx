@@ -27,6 +27,13 @@ function toSignupValues(
   }
 }
 
+/**
+ * Sign-up page: name, e-mail, a new password with live feedback and a
+ * confirmation, optional providers, and a terms notice made only of links.
+ * Composed of the shared `AuthCard` (Card and Alert), `AuthProviders`,
+ * `AuthPasswordField`, `AuthPasswordFeedback` and a Form with Field, Input and
+ * Button. It never creates the account.
+ */
 export function Signup1({
   error,
   fieldErrors,

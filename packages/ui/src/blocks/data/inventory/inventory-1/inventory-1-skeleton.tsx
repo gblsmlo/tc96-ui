@@ -3,7 +3,13 @@ import { GridLoadSkeleton } from '../../shared/grid/grid-load-state'
 
 const rows = ['a', 'b', 'c', 'd', 'e']
 
-export function Inventory1Skeleton({ label }: Readonly<{ label: string }>) {
+/** Loading placeholder of `Inventory1`, shown while `pending`; renders the shape of its content with no data. */
+export function Inventory1Skeleton({
+  label,
+}: Readonly<{
+  /** Accessible name of the element. */
+  label: string
+}>) {
   return (
     <GridLoadSkeleton className="grid gap-4" label={label}>
       <div className="flex items-center justify-between gap-2">

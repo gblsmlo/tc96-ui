@@ -116,6 +116,12 @@ function MemberRow({
   )
 }
 
+/**
+ * Members section: members with a role select, pending invitations with a row
+ * menu, the seats used and an invite button. Composes `SettingsSection`,
+ * `SettingsRow`, `Avatar`, `Badge` and `Select`. It takes prepared data, calls
+ * the handlers and never fetches, filters or stores anything.
+ */
 export function SettingsWorkspace2({
   error,
   onRetry,

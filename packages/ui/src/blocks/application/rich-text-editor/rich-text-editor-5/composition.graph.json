@@ -1,0 +1,43 @@
+{
+  "block": "application/rich-text-editor/rich-text-editor-5",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RichTextEditor5",
+      "from": "@tc96/ui/blocks/application/rich-text-editor/rich-text-editor-5"
+    },
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RichTextEditor5",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RichTextEditor5",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RichTextEditor5",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-rich-text-editor-richtexteditor5--default"
+}

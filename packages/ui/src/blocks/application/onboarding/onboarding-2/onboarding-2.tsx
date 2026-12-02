@@ -18,6 +18,11 @@ import {
 import { defaultOnboarding2Labels } from './labels'
 import type { Onboarding2Props } from './types'
 
+/**
+ * A centered card flow with a `Progress` bar above the card of the current step, ending in a success card.
+ * Composes COSS `Card` and `Progress` with the shared actions and error alert.
+ * It keeps no state and never fetches: the step, `completed` and every move are controlled by the consumer.
+ */
 export function Onboarding2({
   className,
   completed = false,

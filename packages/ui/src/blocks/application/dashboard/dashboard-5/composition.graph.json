@@ -1,0 +1,33 @@
+{
+  "block": "application/dashboard/dashboard-5",
+  "domains": ["lawtech"],
+  "nodes": [
+    {
+      "id": "Dashboard5",
+      "from": "@tc96/ui/blocks/application/dashboard/dashboard-5"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Dashboard5",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Dashboard5",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-dashboard-dashboard5--default"
+}

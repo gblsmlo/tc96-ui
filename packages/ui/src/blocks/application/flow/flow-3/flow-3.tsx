@@ -62,6 +62,7 @@ function toFlowStep(step: Flow3Step): FlowStep {
   }
 }
 
+/** Read-only monitor of a pipeline run: a horizontal `FlowCanvas` where each step is a node with its status and duration, and a side card with the run progress, the steps waiting for approval and a replay button. Composes `FlowCanvas`, `FlowCanvasControls`, `StateSurface`, `Card`, `Badge`, `Progress` and `Button`. Renders a section, not a page. It never fetches, polls or runs a timer: the app passes the statuses and refreshes them. Loading, error and empty are its own; the precedence is `pending`, then `error`, then empty. It computes only the node layout and the summary counts. */
 export function Flow3({
   className,
   connections,

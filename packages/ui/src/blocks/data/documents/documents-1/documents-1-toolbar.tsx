@@ -33,19 +33,33 @@ import type {
 
 export interface Documents1ToolbarProps
   extends Omit<Documents1CreateMenuProps, 'labels'> {
+  /** The grouping of the records; `null` means no grouping. The block keeps it locally when absent. */
   groupBy: Documents1GroupBy | null
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Documents1Labels
+  /** Content of the left toolbar slot. */
   left: ReactNode
+  /** Shows the loading state. */
   loading: boolean
+  /** The active layout. The block keeps it locally when absent. */
   mode: Documents1Mode
+  /** Called with the new grouping when the user changes it. */
   onGroupByChange?: (groupBy: Documents1GroupBy | null) => void
+  /** Called with the new layout when the user changes it. */
   onModeChange: (mode: Documents1Mode) => void
+  /** Called with the current settings when the user saves the preference; the action shows only when set. */
   onSavePreference?: () => void
+  /** Called with the new search text when the user types; the search field shows only when set. */
   onSearchChange?: (search: string) => void
+  /** Called with the new sort when the user changes it. */
   onSortChange?: (sort: Documents1Sort | null) => void
+  /** Called with the new type filter when the user changes it. */
   onTypeFilterChange?: (types: Documents1Type[]) => void
+  /** The search text. The block keeps it locally when absent. */
   search: string
+  /** The active sort; `null` means the default order. The block keeps it locally when absent. */
   sort: Documents1Sort | null
+  /** The active type filter. */
   typeFilter: readonly Documents1Type[]
 }
 
@@ -54,6 +68,7 @@ const pick = <TValue extends string>(
   value: string,
 ): TValue | null => values.find((item) => item === value) ?? null
 
+/** Toolbar of `Documents1`: composes the collection toolbar, the view settings menu and the primary action. Reports every change through its callbacks; it never filters or fetches. */
 export function Documents1Toolbar({
   accept,
   groupBy,

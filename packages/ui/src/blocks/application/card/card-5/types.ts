@@ -10,16 +10,23 @@ export interface Card5Shortcut {
   title: string
 }
 
+/** Texts of `Card5`; every key has a pt-BR default. */
 export interface Card5Labels extends CardLoadLabels {
   emptyDescription: string
   emptyTitle: string
   title: string
 }
 
+/** Props of `Card5`; `pending`, `error` and `onRetry` come from the shared card load state. */
 export interface Card5Props extends CardLoadProps {
+  /** Extra classes merged into the root element. */
   className?: string
+  /** Texts of the block; any key left out keeps its pt-BR default. */
   labels?: Partial<Card5Labels>
+  /** Called with the shortcut id when a shortcut without `href` is pressed. */
   onSelect?: (shortcutId: string) => void
+  /** Renders the link element of a shortcut with `href`. Defaults to a plain anchor; pass the router's link to navigate client-side. */
   renderLink?: RenderLink
+  /** Shortcuts in display order; an empty list renders the empty state. */
   shortcuts: readonly Card5Shortcut[]
 }

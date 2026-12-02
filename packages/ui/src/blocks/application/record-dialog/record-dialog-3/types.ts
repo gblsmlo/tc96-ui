@@ -63,13 +63,22 @@ export interface RecordDialog3Labels {
 }
 
 export interface RecordDialog3Props {
+  /** Class names merged into the dialog popup. */
   className?: string
+  /** Overrides for the visible texts, merged over the defaults. */
   labels?: Partial<RecordDialog3Labels>
+  /** Options of the next action picker. */
   nextActionOptions?: readonly PropertyOption[]
+  /** Called with the values when the user submits; the app saves them. */
   onCreate: (values: RecordDialog3Values) => void | Promise<void>
+  /** Called when the dialog asks to open or close. */
   onOpenChange: (open: boolean) => void
+  /** Whether the dialog is open. */
   open: boolean
+  /** People offered by the person pickers. */
   people: readonly RecordDialog3Person[]
+  /** Options of the source picker. */
   sourceOptions?: readonly PropertyOption[]
+  /** Options of the stage picker. */
   stageOptions?: readonly PropertyOption[]
 }
