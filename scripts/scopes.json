@@ -9,7 +9,7 @@
       "list-view"
     ],
     "watch": {
-      "story": "apps/storybook/src/patterns/collection/behavior.stories.tsx",
+      "story": "apps/storybook/src/patterns/collection/collection.stories.tsx",
       "source": "packages/ui/src/patterns/collection/composition/collection-frame.tsx",
       "lib": "packages/ui/src/patterns/collection/shared/lib/group-runs.ts"
     }

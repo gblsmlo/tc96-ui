@@ -138,7 +138,7 @@ const meta = {
     )
   },
   tags: ['!autodocs'],
-  title: 'Primitives/Chat/Message Actions',
+  title: 'Patterns/Chat/Message Actions',
 } satisfies Meta<MessageActionsArgs>
 
 export default meta

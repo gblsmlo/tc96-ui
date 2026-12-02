@@ -25,7 +25,7 @@ const meta = {
     },
   },
   tags: ['!autodocs'],
-  title: 'Primitives/Chat/Reply Reference',
+  title: 'Patterns/Chat/Reply Reference',
 } satisfies Meta<typeof ChatReplyReference>
 
 export default meta

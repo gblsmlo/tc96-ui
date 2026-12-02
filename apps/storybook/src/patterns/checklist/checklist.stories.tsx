@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Checklist } from '@tc96/ui/patterns'
+import { Checklist, type ChecklistItem } from '@tc96/ui/patterns'
+import { useState } from 'react'
 import {
   expect,
   fn,
@@ -65,9 +66,98 @@ const composed =
     />
   )
 
+const daysFromToday = (dayOffset: number) => {
+  const now = new Date()
+  return new Date(
+    Date.UTC(
+      now.getUTCFullYear(),
+      now.getUTCMonth(),
+      now.getUTCDate() + dayOffset,
+      12,
+    ),
+  ).toISOString()
+}
+
+const defaultAuthors = [
+  { fallback: 'GM', label: 'Gabriel Melo', value: 'gabriel' },
+  { fallback: 'AS', label: 'Ana Souza', value: 'ana' },
+]
+
+const defaultItems: ChecklistItem[] = [
+  {
+    authorId: 'gabriel',
+    completed: false,
+    dueDate: daysFromToday(-1),
+    id: 'first',
+    title: 'Primeira etapa',
+  },
+  {
+    authorId: 'ana',
+    completed: true,
+    dueDate: daysFromToday(0),
+    id: 'second',
+    title: 'Segunda etapa',
+  },
+  {
+    authorId: 'ana',
+    completed: false,
+    dueDate: daysFromToday(1),
+    id: 'third',
+    title: 'Terceira etapa',
+  },
+]
+
 export const Default: Story = {
-  args: { variant: 'complete' },
-  render: composed(),
+  render: function Default() {
+    const [items, setItems] = useState(defaultItems)
+    const [newItemTitle, setNewItemTitle] = useState('')
+    const update = (id: string, change: Partial<ChecklistItem>) =>
+      setItems((current) =>
+        current.map((item) => (item.id === id ? { ...item, ...change } : item)),
+      )
+
+    return (
+      <Checklist
+        addLabel={'Adicionar etapas'}
+        ariaLabel="Etapas"
+        authorOptions={defaultAuthors}
+        creating={false}
+        density={'md'}
+        items={items}
+        newItemTitle={newItemTitle}
+        onCreate={(created, completed) => {
+          setItems((current) => [
+            ...current,
+            { completed, id: `item-${current.length + 1}`, title: created },
+          ])
+          setNewItemTitle('')
+        }}
+        onItemAuthorChange={(id, authorId) => update(id, { authorId })}
+        onItemCompletionChange={(id, completed) => update(id, { completed })}
+        onItemDelete={(id) =>
+          setItems((current) => current.filter((item) => item.id !== id))
+        }
+        onItemDueDateChange={(id, dueDate) => update(id, { dueDate })}
+        onItemMove={(id, targetIndex) =>
+          setItems((current) => {
+            const moving = current.find((item) => item.id === id)
+            if (!moving) return current
+            const rest = current.filter((item) => item.id !== id)
+            return [
+              ...rest.slice(0, targetIndex),
+              moving,
+              ...rest.slice(targetIndex),
+            ]
+          })
+        }
+        onItemRename={(id, renamed) => update(id, { title: renamed })}
+        onNewItemTitleChange={setNewItemTitle}
+        readOnly={false}
+        title={null}
+        variant={'complete'}
+      />
+    )
+  },
 }
 
 export const Card: Story = {

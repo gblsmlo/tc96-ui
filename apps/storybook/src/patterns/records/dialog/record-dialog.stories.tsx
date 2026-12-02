@@ -1,10 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Button } from '@tc96/ui/button'
 import {
   RecordDialog,
+  RecordDialogBarShell,
   RecordDialogCreateMore,
   RecordDialogHeadline,
+  RecordDialogInlineShell,
+  RecordDialogRowShell,
   type RecordDialogSettlement,
   type RecordDialogSize,
+  RecordGroupRow,
+  RichTextEditor,
   useRecordDraft,
 } from '@tc96/ui/patterns'
 import { type FormEvent, useState } from 'react'
@@ -24,8 +30,11 @@ import {
   DescriptionOverBodyFormation,
   InlinePropertiesFormation,
   type ProjectDraft,
+  ProjectPropertyBar,
   PropertyBarOverBodyFormation,
   RowPropertiesFormation,
+  useProjectProperties,
+  useRecordDialogDraft,
 } from './record-dialog-layouts.tsx'
 
 type BehaviorArgs = ComposedRecordDialogProps & {
@@ -209,7 +218,55 @@ export default meta
 
 type Story = StoryObj<BehaviorArgs>
 
-export const Default: Story = {}
+export const Default: Story = {
+  render: function Default() {
+    const [open, setOpen] = useState(true)
+    const [title, setTitle] = useState('')
+    const [keepOpen, setKeepOpen] = useState(false)
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)} variant="outline">
+          New project
+        </Button>
+        <RecordDialog
+          cancelLabel="Cancel"
+          footerStart={
+            <RecordDialogCreateMore
+              checked={keepOpen}
+              label="Create more"
+              onCheckedChange={setKeepOpen}
+            />
+          }
+          keepOpenOnSuccess={keepOpen}
+          onOpenChange={(next) => {
+            setOpen(next)
+            if (!next) setTitle('')
+          }}
+          onSubmit={async () => {
+            await new Promise((resolve) => setTimeout(resolve, 1000))
+            if (keepOpen) setTitle('')
+            return true
+          }}
+          open={open}
+          submitLabel="Create project"
+          submittingLabel="Creating"
+          title="New project"
+          titleAncestor="Projects"
+        >
+          <RecordDialogHeadline
+            descriptionLabel="Description"
+            descriptionPlaceholder="Add description..."
+            onTitleChange={setTitle}
+            title={title}
+            titleLabel="Project title"
+            titlePlaceholder="Project title"
+          />
+        </RecordDialog>
+      </>
+    )
+  },
+}
 
 export const Small: Story = {
   args: { size: 'small' },
@@ -246,41 +303,125 @@ export const ModEnter: Story = {
 }
 
 export const InlineProperties: Story = {
-  render: () => (
-    <ComposedRecordDialog
-      {...recordDialogControlArgs}
-      descriptionMinHeight
-      stretchBody
-    >
-      <InlinePropertiesFormation />
-    </ComposedRecordDialog>
-  ),
+  render: () => {
+    const draft = useRecordDialogDraft()
+    const { lead, priority, status } = useProjectProperties()
+    return (
+      <>
+        <Button onClick={() => draft.setOpen(true)} variant="outline">
+          New project
+        </Button>
+        <RecordDialog
+          cancelLabel="Cancel"
+          onOpenChange={draft.onOpenChange}
+          onSubmit={draft.save}
+          open={draft.open}
+          stretchBody
+          submitLabel="Create project"
+          submittingLabel="Creating"
+          title="New project"
+          titleAncestor="Projects"
+        >
+          <RecordDialogHeadline
+            descriptionLabel="Description"
+            descriptionMinHeight
+            descriptionPlaceholder="Add description..."
+            onTitleChange={draft.setTitle}
+            title={draft.title}
+            titleLabel="Project title"
+            titlePlaceholder="Project title"
+          />
+          <RecordDialogInlineShell>
+            {status}
+            {priority}
+            {lead}
+          </RecordDialogInlineShell>
+        </RecordDialog>
+      </>
+    )
+  },
 }
 
 export const RowProperties: Story = {
-  render: () => (
-    <ComposedRecordDialog
-      {...recordDialogControlArgs}
-      descriptionMinHeight
-      stretchBody
-    >
-      <RowPropertiesFormation />
-    </ComposedRecordDialog>
-  ),
+  render: () => {
+    const draft = useRecordDialogDraft()
+    const { lead, priority, repository, status } = useProjectProperties()
+    return (
+      <>
+        <Button onClick={() => draft.setOpen(true)} variant="outline">
+          New project
+        </Button>
+        <RecordDialog
+          cancelLabel="Cancel"
+          onOpenChange={draft.onOpenChange}
+          onSubmit={draft.save}
+          open={draft.open}
+          stretchBody
+          submitLabel="Create project"
+          submittingLabel="Creating"
+          title="New project"
+          titleAncestor="Projects"
+        >
+          <RecordDialogHeadline
+            descriptionLabel="Description"
+            descriptionMinHeight
+            descriptionPlaceholder="Add description..."
+            onTitleChange={draft.setTitle}
+            title={draft.title}
+            titleLabel="Project title"
+            titlePlaceholder="Project title"
+          />
+          <RecordDialogRowShell>
+            <RecordGroupRow label="Status">{status}</RecordGroupRow>
+            <RecordGroupRow label="Priority">{priority}</RecordGroupRow>
+            <RecordGroupRow label="Lead">{lead}</RecordGroupRow>
+            <RecordGroupRow label="Repository">{repository}</RecordGroupRow>
+          </RecordDialogRowShell>
+        </RecordDialog>
+      </>
+    )
+  },
 }
 
 export const PropertyBarOverBody: Story = {
-  render: () => (
-    <ComposedRecordDialog
-      {...recordDialogControlArgs}
-      bodyWidth="readable"
-      headlineDescription={false}
-      size="large"
-      stretchBody
-    >
-      <PropertyBarOverBodyFormation />
-    </ComposedRecordDialog>
-  ),
+  render: () => {
+    const draft = useRecordDialogDraft()
+
+    return (
+      <>
+        <Button onClick={() => draft.setOpen(true)} variant="outline">
+          New project
+        </Button>
+        <RecordDialog
+          cancelLabel="Cancel"
+          onOpenChange={draft.onOpenChange}
+          onSubmit={draft.save}
+          open={draft.open}
+          bodyWidth="readable"
+          size="large"
+          stretchBody
+          submitLabel="Create project"
+          submittingLabel="Creating"
+          title="New project"
+          titleAncestor="Projects"
+        >
+          <RecordDialogHeadline
+            descriptionPlaceholder="Add description..."
+            onTitleChange={draft.setTitle}
+            title={draft.title}
+            titleLabel="Project title"
+            titlePlaceholder="Project title"
+          />
+          <RecordDialogBarShell bar={<ProjectPropertyBar />}>
+            <RichTextEditor
+              aria-label="Project brief"
+              placeholder="Write the brief"
+            />
+          </RecordDialogBarShell>
+        </RecordDialog>
+      </>
+    )
+  },
 }
 
 export const DescriptionOverBody: Story = {

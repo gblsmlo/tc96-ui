@@ -1,6 +1,11 @@
 import { PaperclipIcon, TagIcon, UserPlusIcon } from '@phosphor-icons/react'
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import {
+  enVocabularyLabels,
+  propertyIcons,
+  propertyLabels,
+} from '@tc96/ui/lib/vocabulary'
+import {
   AssignedProperty,
   AssignedPropertyBadge,
   AttachmentProperty,
@@ -34,6 +39,7 @@ import {
   propertiesControlArgs,
   propertiesControlArgTypes,
 } from './properties-controls'
+import { people, priorityOptions, statusOptions } from './properties-data'
 import { ptBRPropertyLabels } from './properties-labels.ts'
 import { ComposedProperties, PlainPropertyColumn } from './properties-layouts'
 import {
@@ -213,7 +219,111 @@ export default meta
 type Story = StoryObj<StoryArgs>
 type UsageStory = StoryObj
 
-export const Default: Story = {}
+export const Default: Story = {
+  parameters: { docs: { source: { inlineLimit: 400 } } },
+  render: function DefaultProperties() {
+    const [status, setStatus] = useState<string | null>('in-progress')
+    const [priority, setPriority] = useState<string | null>('high')
+    const [assignee, setAssignee] = useState<string | null>('person-2')
+    const [dueDate, setDueDate] = useState<string | null>(
+      '2026-06-19T12:00:00.000Z',
+    )
+    const [tags, setTags] = useState<readonly string[]>(['documents'])
+
+    return (
+      <PropertyCollection
+        ariaLabel="Task properties"
+        items={[
+          {
+            defaultVisible: true,
+            icon: propertyIcons.status,
+            id: 'status',
+            label: propertyLabels.status,
+            render: () => (
+              <SelectProperty
+                ariaLabel="Status"
+                onValueChange={setStatus}
+                options={statusOptions}
+                placeholder="Set status"
+                value={status}
+                variant="badge"
+              />
+            ),
+          },
+          {
+            defaultVisible: true,
+            icon: propertyIcons.priority,
+            id: 'priority',
+            label: enVocabularyLabels.property.priority,
+            render: () => (
+              <SelectProperty
+                ariaLabel="Priority"
+                onValueChange={setPriority}
+                options={priorityOptions}
+                placeholder="Set priority"
+                value={priority}
+                variant="badge"
+              />
+            ),
+          },
+          {
+            defaultVisible: true,
+            icon: propertyIcons.person,
+            id: 'assignee',
+            label: 'Assignee',
+            render: () => (
+              <PersonProperty
+                ariaLabel="Assignee"
+                onValueChange={setAssignee}
+                options={people}
+                placeholder="Set assignee"
+                value={assignee}
+                variant="badge"
+              />
+            ),
+          },
+          {
+            defaultVisible: true,
+            icon: propertyIcons.date,
+            id: 'dueDate',
+            label: enVocabularyLabels.property.dueDate,
+            render: () => (
+              <DateProperty
+                ariaLabel="Due date"
+                labels={ptBRPropertyLabels.date}
+                locale="en-US"
+                onValueChange={setDueDate}
+                timeZone="UTC"
+                value={dueDate}
+                variant="badge"
+              />
+            ),
+          },
+          {
+            icon: propertyIcons.tags,
+            id: 'tags',
+            label: propertyLabels.tags,
+            render: () => (
+              <TagsProperty
+                ariaLabel="Tags"
+                labels={ptBRPropertyLabels.tags}
+                onValueChange={setTags}
+                options={[
+                  { label: 'Documents', value: 'documents' },
+                  { label: 'Follow-up', value: 'return' },
+                ]}
+                placeholder="Add tag"
+                value={tags}
+                variant="badge"
+              />
+            ),
+          },
+        ]}
+        labels={ptBRPropertyLabels.collection}
+      />
+    )
+  },
+}
 
 export const Plain: Story = {
   args: { variant: 'plain' },
@@ -397,7 +507,6 @@ const closeCollectionMenu = async () => {
 }
 
 export const CollectionShowsDefaultVisibleItems: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <PropertyCollection
@@ -418,7 +527,6 @@ export const CollectionShowsDefaultVisibleItems: Story = {
 }
 
 export const CollectionContainerDefaultVisibleWins: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <PropertyCollection
@@ -437,7 +545,6 @@ export const CollectionContainerDefaultVisibleWins: Story = {
 }
 
 export const CollectionWithoutDefaultsStartsEmpty: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <PropertyCollection
@@ -464,7 +571,6 @@ export const CollectionWithoutDefaultsStartsEmpty: Story = {
 }
 
 export const CollectionReadOnlyHidesTrigger: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <PropertyCollection
@@ -485,7 +591,6 @@ export const CollectionReadOnlyHidesTrigger: Story = {
 }
 
 export const Loading: Story = {
-  decorators: [PadCanvas],
   render: () => (
     <PropertyCollection
       ariaLabel="Propriedades da Task"
@@ -515,7 +620,6 @@ export const Loading: Story = {
 }
 
 export const ErrorRetry: Story = {
-  decorators: [PadCanvas],
   render: (args) => (
     <PropertyCollection
       ariaLabel="Propriedades da Task"
@@ -544,7 +648,6 @@ export const ErrorRetry: Story = {
 }
 
 export const ErrorWithoutRetry: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <PropertyCollection
@@ -563,7 +666,6 @@ export const ErrorWithoutRetry: Story = {
 }
 
 export const LoadingOverError: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: (args) => (
     <PropertyCollection
@@ -589,7 +691,6 @@ export const LoadingOverError: Story = {
 }
 
 export const CollectionMenuListsCatalogWithVisibleChecked: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <PropertyCollection
@@ -615,7 +716,6 @@ export const CollectionMenuListsCatalogWithVisibleChecked: Story = {
 }
 
 export const CollectionMenuOpensByKeyboard: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ onVisibleChange }) => (
     <PropertyCollection
@@ -653,7 +753,6 @@ export const CollectionMenuOpensByKeyboard: Story = {
 }
 
 export const CollectionToggleReportsCatalogOrder: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ onVisibleChange }) => (
     <PropertyCollection
@@ -693,7 +792,6 @@ export const CollectionToggleReportsCatalogOrder: Story = {
 }
 
 export const CollectionControlledVisibilityOnlyReports: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ onVisibleChange }) => (
     <PropertyCollection
@@ -847,7 +945,6 @@ const formationSurfaces = (canvasElement: HTMLElement) => {
 }
 
 export const ReadOnlyRemovesTheTriggerAndKeepsDisplaysEditable: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => <ComposedProperties {...propertiesControlArgs} readOnly />,
   play: async ({ canvasElement }) => {
@@ -869,7 +966,6 @@ export const ReadOnlyRemovesTheTriggerAndKeepsDisplaysEditable: Story = {
 }
 
 export const PlainVariantDrawsNoFillAndTheTriggerStaysBadge: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <ComposedProperties {...propertiesControlArgs} variant="plain" />
@@ -887,7 +983,6 @@ export const PlainVariantDrawsNoFillAndTheTriggerStaysBadge: Story = {
 }
 
 export const EmptyValuesMarkEverySurfaceEmpty: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => <ComposedProperties {...propertiesControlArgs} empty />,
   play: async ({ canvasElement }) => {
@@ -901,7 +996,6 @@ export const EmptyValuesMarkEverySurfaceEmpty: Story = {
 }
 
 export const EmptyMutedText: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => <ComposedProperties {...propertiesControlArgs} empty />,
   play: async ({ canvasElement }) => {
@@ -916,7 +1010,6 @@ export const EmptyMutedText: Story = {
 }
 
 export const SurfaceValueUsesPrimaryAndPlaceholderStaysMuted: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => <PlainPropertyColumn />,
   play: async ({ canvasElement }) => {
@@ -935,7 +1028,6 @@ export const SurfaceValueUsesPrimaryAndPlaceholderStaysMuted: Story = {
 }
 
 export const SurfacePlainHoverShowsSecondary: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => <PlainPropertyColumn />,
   play: async ({ canvasElement }) => {
@@ -949,7 +1041,6 @@ export const SurfacePlainHoverShowsSecondary: Story = {
 }
 
 export const SurfacePlainMutedTriggerShowsSecondaryOnHover: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => <PlainPropertyColumn />,
   play: async ({ canvasElement }) => {
@@ -965,7 +1056,6 @@ export const SurfacePlainMutedTriggerShowsSecondaryOnHover: Story = {
 }
 
 export const SurfacePlainKeyboardFocusShowsSecondary: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => <PlainPropertyColumn />,
   play: async ({ canvasElement }) => {
@@ -981,7 +1071,6 @@ export const SurfacePlainKeyboardFocusShowsSecondary: Story = {
 }
 
 export const SurfacePlainOpenPopupKeepsSecondary: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => <PlainPropertyColumn />,
   play: async ({ canvasElement }) => {
@@ -1005,7 +1094,6 @@ export const SurfacePlainOpenPopupKeepsSecondary: Story = {
 }
 
 export const SurfacePlainReadOnlyHasNoBackground: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => <PlainPropertyColumn />,
   play: async ({ canvasElement }) => {
@@ -1018,7 +1106,6 @@ export const SurfacePlainReadOnlyHasNoBackground: Story = {
 }
 
 export const SurfacePlainTextKeepsItsX: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => <PlainPropertyColumn />,
   play: async ({ canvasElement }) => {
@@ -1035,7 +1122,6 @@ export const SurfacePlainTextKeepsItsX: Story = {
 }
 
 export const SurfacePlainRowHeightHolds: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => <PlainPropertyColumn />,
   play: async ({ canvasElement }) => {
@@ -1075,7 +1161,6 @@ const rowOf = (
 }
 
 export const RowNamesFieldsetWithSlotAndVariant: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <TagsProperty
@@ -1099,7 +1184,6 @@ export const RowNamesFieldsetWithSlotAndVariant: Story = {
 }
 
 export const RowResetsChromeAndKeepsLayout: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <TagsProperty
@@ -1135,7 +1219,6 @@ export const RowResetsChromeAndKeepsLayout: Story = {
 }
 
 export const RowCallerOverridesReset: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <TagsProperty
@@ -1158,7 +1241,6 @@ export const RowCallerOverridesReset: Story = {
 }
 
 export const RowOmitsVariantAndLabel: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <PropertyCollection
@@ -1183,7 +1265,6 @@ export const RowOmitsVariantAndLabel: Story = {
 }
 
 export const RowPassesDataAttributes: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <div className="flex flex-col gap-2">
@@ -1221,7 +1302,6 @@ const glyphSize = (glyph: SVGElement | null | undefined) => {
 }
 
 export const AddTriggerEmptyShowsPlaceholderAndNamesAction: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -1244,7 +1324,6 @@ export const AddTriggerEmptyShowsPlaceholderAndNamesAction: Story = {
 }
 
 export const AddTriggerEmptyGlyphMatchesEmptyChips: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -1267,7 +1346,6 @@ export const AddTriggerEmptyGlyphMatchesEmptyChips: Story = {
 }
 
 export const AddTriggerWithValueCollapsesToSign: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -1294,7 +1372,6 @@ export const AddTriggerWithValueCollapsesToSign: Story = {
 }
 
 export const AddTriggerMutedCanBeOverridden: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <AttachmentsProperty
@@ -1312,7 +1389,6 @@ export const AddTriggerMutedCanBeOverridden: Story = {
 }
 
 export const AddTriggerForwardsTriggerProps: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -1345,7 +1421,6 @@ export const AddTriggerForwardsTriggerProps: Story = {
 }
 
 export const AddTriggerRunsOnClickUnlessDisabled: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ onSelect }) => (
     <div className="flex flex-col gap-2">
@@ -1404,7 +1479,6 @@ const positionerAlign = (slot: string) =>
   document.querySelector<HTMLElement>(`[data-slot="${slot}"]`)?.dataset.align
 
 export const CalendarPopoverNamesTriggerAfterPropertyAndLabel: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <DateProperty
@@ -1430,7 +1504,6 @@ export const CalendarPopoverNamesTriggerAfterPropertyAndLabel: Story = {
 }
 
 export const CalendarPopoverAbsentValueIsMuted: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <DateProperty
@@ -1449,7 +1522,6 @@ export const CalendarPopoverAbsentValueIsMuted: Story = {
 }
 
 export const CalendarPopoverOpensNamedDialog: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <DateProperty
@@ -1472,7 +1544,6 @@ export const CalendarPopoverOpensNamedDialog: Story = {
 }
 
 export const CalendarPopoverClearFooterOnlyWithClearAction: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <div className="flex gap-2">
@@ -1512,7 +1583,6 @@ export const CalendarPopoverClearFooterOnlyWithClearAction: Story = {
 }
 
 export const CalendarPopoverAlignsToStartByDefault: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <DateProperty
@@ -1531,7 +1601,6 @@ export const CalendarPopoverAlignsToStartByDefault: Story = {
 }
 
 export const CalendarPopoverAlignOverridesStart: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <DateRangeProperty
@@ -1549,7 +1618,6 @@ export const CalendarPopoverAlignOverridesStart: Story = {
 }
 
 export const CalendarPopoverPlacementWinsOverAlign: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <div className="flex w-full justify-end">
@@ -1570,7 +1638,6 @@ export const CalendarPopoverPlacementWinsOverAlign: Story = {
 }
 
 export const CalendarPopoverDisabledDoesNotOpen: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <DateProperty
@@ -1605,7 +1672,6 @@ const openEntryForm = async (canvasElement: HTMLElement) => {
 }
 
 export const EntryFormLabelsEachEntry: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -1628,7 +1694,6 @@ export const EntryFormLabelsEachEntry: Story = {
 }
 
 export const EntryFormSingleLabelHidesEntryLabel: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -1651,7 +1716,6 @@ export const EntryFormSingleLabelHidesEntryLabel: Story = {
 }
 
 export const EntryFormFallsBackPastTheLabels: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -1674,7 +1738,6 @@ export const EntryFormFallsBackPastTheLabels: Story = {
 }
 
 export const EntryFormNoRemoveWithSingleDraft: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -1694,7 +1757,6 @@ export const EntryFormNoRemoveWithSingleDraft: Story = {
 }
 
 export const EntryFormRemovesTheDraftAtItsIndex: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <EmailProperty
@@ -1724,7 +1786,6 @@ export const EntryFormRemovesTheDraftAtItsIndex: Story = {
 }
 
 export const EntryFormForwardsTypingWithTheFieldIndex: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <EmailProperty
@@ -1757,7 +1818,6 @@ export const EntryFormForwardsTypingWithTheFieldIndex: Story = {
 }
 
 export const EntryFormSavesOnEnterWithoutReachingThePopup: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <EmailProperty
@@ -1784,7 +1844,6 @@ export const EntryFormSavesOnEnterWithoutReachingThePopup: Story = {
 }
 
 export const EntryFormIgnoresOtherKeys: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <EmailProperty
@@ -1807,7 +1866,6 @@ export const EntryFormIgnoresOtherKeys: Story = {
 }
 
 export const EntryFormSavesThroughSubmitWithoutNativeValidation: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <EmailProperty
@@ -1833,7 +1891,6 @@ export const EntryFormSavesThroughSubmitWithoutNativeValidation: Story = {
 }
 
 export const EntryFormAddAnotherDisabledWhenNotAllowed: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -1855,7 +1912,6 @@ export const EntryFormAddAnotherDisabledWhenNotAllowed: Story = {
 }
 
 export const EntryFormAddAnotherAddsAnEntry: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -1880,7 +1936,6 @@ export const EntryFormAddAnotherAddsAnEntry: Story = {
 }
 
 export const EntryFormAnnouncesFieldErrorsAndConsumerRefusal: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <EmailProperty
@@ -1925,7 +1980,6 @@ const closeList = async () => {
 }
 
 export const MultiSelectEmptyAddChipNamesItselfWithPlaceholder: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <PeopleProperty
@@ -1958,7 +2012,6 @@ export const MultiSelectEmptyAddChipNamesItselfWithPlaceholder: Story = {
 }
 
 export const MultiSelectEmptyAddChipShowsAddIcon: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <TagsProperty
@@ -1980,7 +2033,6 @@ export const MultiSelectEmptyAddChipShowsAddIcon: Story = {
 }
 
 export const MultiSelectValuesNameRemovalAndCollapseAddChip: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <TagsProperty
@@ -2006,7 +2058,6 @@ export const MultiSelectValuesNameRemovalAndCollapseAddChip: Story = {
 }
 
 export const MultiSelectReportsAddedOption: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ action }) => (
     <TagsProperty
@@ -2036,7 +2087,6 @@ export const MultiSelectReportsAddedOption: Story = {
 }
 
 export const MultiSelectReportsRemovedOption: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ action }) => (
     <TagsProperty
@@ -2064,7 +2114,6 @@ export const MultiSelectReportsRemovedOption: Story = {
 }
 
 export const MultiSelectCustomTriggerReplacesChips: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <TagsProperty
@@ -2092,7 +2141,6 @@ export const MultiSelectCustomTriggerReplacesChips: Story = {
 }
 
 export const MultiSelectAlignsToEndByDefault: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <div className="flex w-full justify-end">
@@ -2118,7 +2166,6 @@ export const MultiSelectAlignsToEndByDefault: Story = {
 }
 
 export const MultiSelectPlacementOverridesAlign: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <TagsProperty
@@ -2142,7 +2189,6 @@ export const MultiSelectPlacementOverridesAlign: Story = {
 }
 
 export const MultiSelectLoadingAndEmptyLabels: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <TagsProperty
@@ -2206,7 +2252,6 @@ const replaceText = async (field: HTMLElement, text: string) => {
 }
 
 export const EntryListOpensWithTheValueAsDrafts: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -2226,7 +2271,6 @@ export const EntryListOpensWithTheValueAsDrafts: Story = {
 }
 
 export const EntryListOpensWithOneBlankDraftWhenEmpty: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -2247,7 +2291,6 @@ export const EntryListOpensWithOneBlankDraftWhenEmpty: Story = {
 }
 
 export const EntryListReopeningDiscardsTyping: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -2274,7 +2317,6 @@ export const EntryListReopeningDiscardsTyping: Story = {
 }
 
 export const EntryListNewValueWhileOpenKeepsDrafts: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => <ExternalValue />,
   play: async ({ canvasElement }) => {
@@ -2293,7 +2335,6 @@ export const EntryListNewValueWhileOpenKeepsDrafts: Story = {
 }
 
 export const EntryListEditingADraftClearsOnlyItsError: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ action }) => (
     <EmailProperty
@@ -2330,7 +2371,6 @@ export const EntryListEditingADraftClearsOnlyItsError: Story = {
 }
 
 export const EntryListAddsAndRemovesDrafts: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -2359,7 +2399,6 @@ export const EntryListAddsAndRemovesDrafts: Story = {
 }
 
 export const EntryListAddAnotherOnlyWhileValidAndUnderLimit: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -2395,7 +2434,6 @@ export const EntryListAddAnotherOnlyWhileValidAndUnderLimit: Story = {
 }
 
 export const EntryListSavesParsedDraftsWithTheDiff: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ action }) => (
     <EmailProperty
@@ -2438,7 +2476,6 @@ export const EntryListSavesParsedDraftsWithTheDiff: Story = {
 }
 
 export const EntryListInvalidDraftKeepsThePopupOpen: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ action }) => (
     <EmailProperty
@@ -2468,7 +2505,6 @@ export const EntryListInvalidDraftKeepsThePopupOpen: Story = {
 }
 
 export const EntryListDuplicateReportedOnTheSecondDraft: Story = {
-  decorators: [PadCanvas],
   tags: ['!dev', '!autodocs'],
   render: ({ action }) => (
     <EmailProperty

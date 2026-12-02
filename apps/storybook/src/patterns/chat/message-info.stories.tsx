@@ -58,7 +58,7 @@ const meta = {
     },
   },
   tags: ['!autodocs'],
-  title: 'Primitives/Chat/Message Info',
+  title: 'Patterns/Chat/Message Info',
 } satisfies Meta<typeof ChatMessageInfo>
 
 export default meta

@@ -74,7 +74,27 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  render: () => (
+    <AssistantPanel
+      badge
+      description="Li o fluxo, a última execução e o que você anexar."
+      expanded={false}
+      greeting="Oi, Gabriel"
+      labels={{ title: 'Assistente' }}
+      messages={[]}
+      onAttach={() => {}}
+      onEnd={() => {}}
+      onExpandedChange={() => {}}
+      onHistory={() => {}}
+      onNewChat={() => {}}
+      onSend={() => {}}
+      onSuggestion={() => {}}
+      placement="floating"
+      suggestions={suggestions}
+    />
+  ),
+}
 
 export const Docked: Story = { args: { placement: 'docked' } }
 

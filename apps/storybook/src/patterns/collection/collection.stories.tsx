@@ -34,6 +34,7 @@ import {
   type CollectionRecordChange,
   CollectionSearchField,
   CollectionToolbar,
+  DataGridPagination,
   FilterCheckboxSubmenu,
   type FilterCheckboxSubmenuProps,
   FilterRadioSubmenu,
@@ -196,7 +197,111 @@ export default meta
 
 type Story = StoryObj<CollectionStoryArgs>
 
-export const Default: Story = {}
+const referenceItems: Item[] = [
+  { id: 'a', status: 'todo', title: 'Implementar onboarding' },
+  { id: 'b', status: 'done', title: 'Revisar contrato' },
+  { id: 'c', status: 'todo', title: 'Enviar proposta' },
+  { id: 'd', status: 'done', title: 'Atualizar documentação' },
+  { id: 'e', status: 'todo', title: 'Agendar reunião' },
+]
+
+export const Default: Story = {
+  render: function DefaultCollection() {
+    const [preferences, setPreferences] = useState<CollectionPreferences>({
+      groupBy: null,
+      layout: 'datatable',
+    })
+    const [search, setSearch] = useState('')
+    const [status, setStatus] = useState('')
+    const records = referenceItems.filter(
+      (item) =>
+        item.title.toLowerCase().includes(search.toLowerCase()) &&
+        (status === '' || item.status === status),
+    )
+    const collection = { ...flatCollection, records }
+    const { table } = useDataTable<Item>({
+      columns: [
+        { accessorKey: 'title', header: 'Tarefa' },
+        { accessorKey: 'status', header: 'Status' },
+      ],
+      data: records,
+      enablePagination: true,
+      getRowId: (record) => record.id,
+      pageSize: 4,
+    })
+
+    return (
+      <CollectionProvider
+        collection={collection}
+        onPreferencesChange={setPreferences}
+        preferences={preferences}
+      >
+        <CollectionFrame>
+          <CollectionFrameHeader>
+            <CollectionToolbar
+              aria-label="Controles da coleção de tarefas"
+              left={
+                <CollectionSearchField
+                  label="Buscar tarefas"
+                  onCommit={setSearch}
+                  placeholder="Buscar tarefas"
+                  value={search}
+                />
+              }
+              mode="plain"
+              right={
+                <>
+                  <ViewSettings
+                    mode={preferences.layout}
+                    modes={[
+                      { icon: TableIcon, label: 'Tabela', value: 'datatable' },
+                      { icon: RowsIcon, label: 'Lista', value: 'list' },
+                    ]}
+                    onClearFilters={() => setStatus('')}
+                    onModeChange={(layout) =>
+                      setPreferences((current) => ({ ...current, layout }))
+                    }
+                  >
+                    <ViewSettingsSection label="Filtrado por">
+                      <FilterRadioSubmenu
+                        clearLabel="Qualquer status"
+                        icon={RadioButtonIcon}
+                        label="Status"
+                        onValueChange={setStatus}
+                        options={[
+                          ['todo', statusLabels.todo],
+                          ['done', statusLabels.done],
+                        ]}
+                        value={status}
+                      />
+                    </ViewSettingsSection>
+                  </ViewSettings>
+                  <Action label="Nova tarefa" onClick={() => undefined} />
+                </>
+              }
+            />
+          </CollectionFrameHeader>
+          <CollectionFrameBody aria-label="Visualização da coleção">
+            <CollectionLayoutOutlet
+              collection={collection}
+              datatable={{
+                'aria-label': 'Tarefas',
+                bordered: true,
+                emptyMessage: 'Nenhuma tarefa com esses filtros.',
+                table,
+              }}
+              list={{ emptyMessage: 'Nenhuma tarefa com esses filtros.' }}
+              renderListRecord={(record) => record.title}
+            />
+          </CollectionFrameBody>
+          <CollectionFrameFooter>
+            <DataGridPagination table={table} />
+          </CollectionFrameFooter>
+        </CollectionFrame>
+      </CollectionProvider>
+    )
+  },
+}
 
 export const Loading: Story = {
   args: { loading: true },

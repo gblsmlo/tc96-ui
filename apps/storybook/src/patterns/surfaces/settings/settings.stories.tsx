@@ -1,4 +1,4 @@
-import { DotsThreeIcon, TextTIcon } from '@phosphor-icons/react'
+import { BellIcon, DotsThreeIcon, TextTIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
 import { Input } from '@tc96/ui/input'
@@ -90,7 +90,46 @@ export default meta
 
 type Story = StoryObj<SettingsStoryArgs>
 
-export const Default: Story = {}
+export const Default: Story = {
+  render: () => (
+    <SettingsSection
+      header={
+        <SettingsSectionHeader actions={<Button size="sm">New rule</Button>}>
+          <SettingsSectionTitle>Notifications</SettingsSectionTitle>
+          <SettingsSectionDescription>
+            Choose what reaches you and how.
+          </SettingsSectionDescription>
+        </SettingsSectionHeader>
+      }
+    >
+      <SettingsRow
+        description="Sends a summary of the day's activity"
+        endSlot={<Switch aria-label="Email notifications" />}
+        startSlot={<BellIcon aria-hidden="true" />}
+        title="Email notifications"
+      />
+      <SettingsRow
+        description="The language of menus and messages"
+        endSlot={<span className="text-muted-foreground text-sm">English</span>}
+        title="Language"
+      />
+      <div>
+        <SettingsCollapsed defaultOpen title="Advanced">
+          <SettingsRow
+            description="Sends the summary on Mondays"
+            endSlot={<Switch aria-label="Weekly digest" />}
+            title="Weekly digest"
+          />
+          <SettingsRow
+            description="Skips everything that does not mention you"
+            endSlot={<Switch aria-label="Mentions only" />}
+            title="Mentions only"
+          />
+        </SettingsCollapsed>
+      </div>
+    </SettingsSection>
+  ),
+}
 
 export const Closed: Story = { args: { groupOpen: false } }
 

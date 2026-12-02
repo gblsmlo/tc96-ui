@@ -23,7 +23,7 @@ const meta = {
     },
   },
   tags: ['!autodocs'],
-  title: 'Primitives/Chat/Timeline Markers',
+  title: 'Patterns/Chat/Timeline Markers',
 } satisfies Meta<typeof ChatUnreadDivider>
 
 export default meta

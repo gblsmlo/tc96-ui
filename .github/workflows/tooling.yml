@@ -37,6 +37,8 @@ jobs:
       - run: bun run check:ui-registry
       - run: bun run boundaries:check
       - run: bun run overrides:check
+      - run: bun run docs:check
+      - run: bun run composition:check
       - run: bun run typecheck
       - run: bun run lint:ci
       - run: bun run storybook:typecheck

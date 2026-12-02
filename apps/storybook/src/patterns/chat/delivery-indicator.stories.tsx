@@ -29,7 +29,7 @@ const meta = {
     )
   },
   tags: ['!autodocs'],
-  title: 'Primitives/Chat/Delivery Indicator',
+  title: 'Patterns/Chat/Delivery Indicator',
 } satisfies Meta<typeof ChatDeliveryIndicator>
 
 export default meta

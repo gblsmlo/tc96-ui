@@ -73,7 +73,45 @@ export default meta
 
 type Story = StoryObj<ListStoryArgs>
 
-export const Default: Story = {}
+export const Default: Story = {
+  render: () => (
+    <List
+      actions={
+        <>
+          <Button
+            aria-label="Download Quarterly report"
+            size="icon-sm"
+            variant="ghost"
+          >
+            <DownloadSimpleIcon aria-hidden="true" />
+          </Button>
+          <Menu>
+            <MenuTrigger
+              aria-label="More actions for Quarterly report"
+              render={<Button size="icon-sm" variant="ghost" />}
+            >
+              <DotsThreeIcon aria-hidden="true" />
+            </MenuTrigger>
+            <MenuPopup align="end">
+              <MenuItem>
+                <PencilSimpleIcon aria-hidden="true" />
+                Rename
+              </MenuItem>
+              <MenuItem variant="destructive">
+                <TrashIcon aria-hidden="true" />
+                Delete
+              </MenuItem>
+            </MenuPopup>
+          </Menu>
+        </>
+      }
+      description="Updated 2 hours ago by Anna"
+      icon={<FileTextIcon aria-hidden="true" />}
+      title="Quarterly report"
+      variant="outline"
+    />
+  ),
+}
 
 export const StackedRows: Story = {
   parameters: {

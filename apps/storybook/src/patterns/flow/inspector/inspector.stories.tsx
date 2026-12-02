@@ -1,4 +1,4 @@
-import { EnvelopeSimpleIcon } from '@phosphor-icons/react'
+import { EnvelopeSimpleIcon, TrashIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
 import { Field, FieldLabel } from '@tc96/ui/field'
@@ -21,11 +21,12 @@ import {
   SelectValue,
 } from '@tc96/ui/select'
 import { Textarea } from '@tc96/ui/textarea'
+import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { inspectorControlArgs } from './inspector-controls.ts'
 import {
   lastRun,
-  logEntries as sampleLogEntries,
+  logEntries,
   stepDetails,
   testRunStats,
 } from './inspector-data.ts'
@@ -83,7 +84,62 @@ export default meta
 type Story = StoryObj<InspectorStoryArgs>
 
 export const Default: Story = {
-  render: () => <ComposedInspector {...inspectorControlArgs} />,
+  render: () => {
+    const [open, setOpen] = useState(true)
+    const [tab, setTab] = useState<FlowInspectorTab>('build')
+    const [filter, setFilter] = useState<FlowLogFilter>('all')
+
+    return (
+      <>
+        {open ? null : (
+          <div className="flex flex-1 items-center justify-center">
+            <Button onClick={() => setOpen(true)} variant="outline">
+              Ver passo
+            </Button>
+          </div>
+        )}
+        <FlowInspector
+          badge="Visualizando"
+          build={<FlowInspectorDetails items={stepDetails} />}
+          headerActions={
+            <Button aria-label="Excluir passo" size="icon-sm" variant="ghost">
+              <TrashIcon aria-hidden="true" />
+            </Button>
+          }
+          icon={<EnvelopeSimpleIcon aria-hidden="true" />}
+          logs={
+            <FlowInspectorLogs
+              emptyActionLabel="Executar uma vez"
+              entries={
+                filter === 'all'
+                  ? logEntries
+                  : logEntries.filter((entry) => entry.stepId === 'send-email')
+              }
+              filter={filter}
+              onEmptyAction={() => {}}
+              onFilterChange={setFilter}
+            />
+          }
+          onClose={() => setOpen(false)}
+          onTabChange={setTab}
+          open={open}
+          status={
+            <FlowInspectorStatus
+              {...lastRun}
+              stats={testRunStats}
+              status="failed"
+            />
+          }
+          tab={tab}
+          title="Enviar cobrança"
+          width="24rem"
+        >
+          <Button variant="outline">Editar passo</Button>
+          <Button>Próximo passo</Button>
+        </FlowInspector>
+      </>
+    )
+  },
 }
 
 export const StatusTab: Story = {
@@ -124,7 +180,7 @@ export const StandaloneStatus: Story = {
 
 export const StandaloneLogs: Story = {
   decorators: [RendererFrame],
-  render: () => <LogsPanel entries={sampleLogEntries} stepId="send-email" />,
+  render: () => <LogsPanel entries={logEntries} stepId="send-email" />,
 }
 
 const timeout = 5000
@@ -159,7 +215,7 @@ const Frame = ({
 const aside = (canvasElement: HTMLElement, name = 'Detalhes do passo') =>
   within(canvasElement).getByRole('complementary', { name })
 
-const logEntries: FlowLogEntry[] = [
+const storyLogEntries: FlowLogEntry[] = [
   {
     description: 'Passed: 1.842 tokens',
     id: 'a',
@@ -592,7 +648,7 @@ export const LogsListEntries: Story = {
   decorators: [RendererFrame],
   render: ({ onFilterChange }) => (
     <FlowInspectorLogs
-      entries={logEntries}
+      entries={storyLogEntries}
       filter="all"
       onFilterChange={onFilterChange}
     />
@@ -617,7 +673,7 @@ export const LogsCountOneInSingular: Story = {
   decorators: [RendererFrame],
   render: ({ onFilterChange }) => (
     <FlowInspectorLogs
-      entries={logEntries.slice(0, 1)}
+      entries={storyLogEntries.slice(0, 1)}
       filter="step"
       onFilterChange={onFilterChange}
     />
@@ -632,7 +688,7 @@ export const LogsFilterPressedAndReported: Story = {
   decorators: [RendererFrame],
   render: ({ onFilterChange }) => (
     <FlowInspectorLogs
-      entries={logEntries}
+      entries={storyLogEntries}
       filter="step"
       onFilterChange={onFilterChange}
     />
@@ -765,7 +821,7 @@ const status = (
 
 const logs = (
   <FlowInspectorLogs
-    entries={sampleLogEntries}
+    entries={logEntries}
     filter="all"
     onFilterChange={() => {}}
   />
