@@ -1,10 +1,20 @@
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  CreditCardIcon,
+  FileTextIcon,
+  RocketIcon,
+  TagIcon,
+} from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Button } from '@tc96/ui/button'
 import {
   Wizard,
   WizardFooter,
   WizardNext,
   WizardPrevious,
 } from '@tc96/ui/patterns'
+import { useState } from 'react'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../test-utils/meta-component'
 import {
@@ -18,7 +28,6 @@ import { blackFridayDeal, type DealDraft, dealSteps } from './fixtures/deal.tsx'
 import { WizardCanvas } from './wizard-canvas.tsx'
 import {
   type WizardControls,
-  wizardControlArgs,
   wizardControlArgTypes,
 } from './wizard-controls.ts'
 import { behaviorSteps } from './wizard-data.tsx'
@@ -33,7 +42,16 @@ import {
 } from './wizard-layouts.tsx'
 
 const meta = {
-  args: wizardControlArgs,
+  args: {
+    descriptions: true,
+    footer: true,
+    icons: true,
+    label: 'Etapas do cupom',
+    lockedSteps: false,
+    nextLabel: 'Próximo',
+    previousLabel: 'Anterior',
+    value: 'details',
+  },
   argTypes: wizardControlArgTypes,
   component: metaComponent(Wizard),
   parameters: { layout: 'padded' },
@@ -60,8 +78,67 @@ const renderBehavior = (args: StatefulWizardProps) => (
   <StatefulWizard {...args} />
 )
 
+const defaultSteps = [
+  {
+    description: 'Escolha o tipo de cupom',
+    icon: <TagIcon aria-hidden="true" />,
+    title: 'Tipo do cupom',
+    value: 'type',
+  },
+  {
+    description: 'Informe os dados do cupom',
+    icon: <FileTextIcon aria-hidden="true" />,
+    title: 'Detalhes',
+    value: 'details',
+  },
+  {
+    description: 'Limites e ofertas',
+    icon: <CreditCardIcon aria-hidden="true" />,
+    title: 'Uso',
+    value: 'usage',
+  },
+  {
+    description: 'Lance o cupom',
+    icon: <RocketIcon aria-hidden="true" />,
+    title: 'Revisão',
+    value: 'review',
+  },
+]
+
 export const Default: Story = {
   decorators: [WizardCanvas],
+  render: function Default() {
+    const [current, setCurrent] = useState('details')
+    const step = defaultSteps.find((item) => item.value === current)
+
+    return (
+      <Wizard
+        label="Etapas do cupom"
+        onValueChange={setCurrent}
+        steps={defaultSteps}
+        value={current}
+      >
+        <div className="flex min-h-40 flex-col gap-1">
+          <h2 className="font-semibold text-lg">{step?.title}</h2>
+          <p className="text-muted-foreground text-sm">{step?.description}</p>
+        </div>
+        <WizardFooter>
+          <WizardPrevious>
+            <ArrowLeftIcon aria-hidden="true" />
+            Anterior
+          </WizardPrevious>
+          {current === 'review' ? (
+            <Button>Criar cupom</Button>
+          ) : (
+            <WizardNext>
+              Próximo
+              <ArrowRightIcon aria-hidden="true" />
+            </WizardNext>
+          )}
+        </WizardFooter>
+      </Wizard>
+    )
+  },
 }
 
 export const FirstStep: Story = {

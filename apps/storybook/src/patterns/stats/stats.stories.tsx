@@ -37,7 +37,18 @@ import {
 const pausedNames = ['Blog · Guia de presentes', 'Atendimento via WhatsApp']
 
 const meta = {
-  args: statsControlArgs,
+  args: {
+    change: 0.201,
+    changeLabel: 'from last month',
+    format: 'currency',
+    icon: false,
+    label: 'Total revenue',
+    size: 'default',
+    sparkline: false,
+    tone: 'default',
+    trend: true,
+    value: 45231.89,
+  },
   argTypes: statsControlArgTypes,
   component: metaComponent(MetricWidget),
   decorators: [StatsCanvas],
@@ -51,7 +62,18 @@ export default meta
 
 type Story = StoryObj<StatsControls>
 
-export const Default: Story = {}
+export const Default: Story = {
+  render: () => (
+    <MetricWidget
+      change={0.201}
+      changeLabel="from last month"
+      label="Total revenue"
+      size="default"
+      tone="default"
+      value={45231.89}
+    />
+  ),
+}
 
 export const TrendDown: Story = { args: { change: -0.043 } }
 

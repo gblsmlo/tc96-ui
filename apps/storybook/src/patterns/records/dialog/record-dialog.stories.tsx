@@ -1,4 +1,3 @@
-import { ArrowsOutSimpleIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
 import {
@@ -220,98 +219,49 @@ export default meta
 type Story = StoryObj<BehaviorArgs>
 
 export const Default: Story = {
-  render: ({
-    actions,
-    bodyWidth,
-    cancelLabel,
-    createMore,
-    description,
-    errorMessage,
-    headline,
-    headlineDescription,
-    onCreateMoreChange,
-    onOpenAsPage,
-    onOpenChange,
-    onSubmit,
-    onTitleChange,
-    open: controlledOpen,
-    properties,
-    size,
-    stretchBody,
-    submitDisabled,
-    submitLabel,
-    submitOnModEnter,
-    submittingLabel,
-    title,
-    titleAncestor,
-    trigger,
-  }) => {
-    const draft = useRecordDialogDraft()
+  render: function Default() {
+    const [open, setOpen] = useState(true)
+    const [title, setTitle] = useState('')
+    const [keepOpen, setKeepOpen] = useState(false)
 
     return (
       <>
-        <Button onClick={() => draft.setOpen(true)} variant="outline">
-          {trigger}
+        <Button onClick={() => setOpen(true)} variant="outline">
+          New project
         </Button>
         <RecordDialog
-          actions={
-            actions ? (
-              <Button
-                aria-label="Open as page"
-                onClick={onOpenAsPage}
-                size="icon"
-                variant="ghost"
-              >
-                <ArrowsOutSimpleIcon aria-hidden />
-              </Button>
-            ) : undefined
-          }
-          bodyWidth={bodyWidth}
-          cancelLabel={cancelLabel || undefined}
-          description={description || undefined}
-          errorMessage={errorMessage || undefined}
+          cancelLabel="Cancel"
           footerStart={
-            createMore ? (
-              <RecordDialogCreateMore
-                checked={draft.keepOpen}
-                label="Create more"
-                onCheckedChange={(checked) => {
-                  draft.setKeepOpen(checked)
-                  onCreateMoreChange?.(checked)
-                }}
-              />
-            ) : undefined
-          }
-          keepOpenOnSuccess={createMore && draft.keepOpen}
-          onOpenChange={(next) => {
-            draft.onOpenChange(next)
-            onOpenChange?.(next)
-          }}
-          onSubmit={onSubmit ?? draft.save}
-          open={controlledOpen ?? draft.open}
-          properties={properties ? <ProjectPropertyBar /> : undefined}
-          size={size}
-          stretchBody={stretchBody}
-          submitDisabled={submitDisabled}
-          submitLabel={submitLabel}
-          submitOnModEnter={submitOnModEnter}
-          submittingLabel={submittingLabel || undefined}
-          title={title}
-          titleAncestor={titleAncestor || undefined}
-        >
-          {headline ? (
-            <RecordDialogHeadline
-              descriptionLabel={headlineDescription ? 'Description' : undefined}
-              descriptionPlaceholder="Add description..."
-              onTitleChange={(next) => {
-                draft.setTitle(next)
-                onTitleChange?.(next)
-              }}
-              title={draft.title}
-              titleLabel="Project title"
-              titlePlaceholder="Project title"
+            <RecordDialogCreateMore
+              checked={keepOpen}
+              label="Create more"
+              onCheckedChange={setKeepOpen}
             />
-          ) : null}
+          }
+          keepOpenOnSuccess={keepOpen}
+          onOpenChange={(next) => {
+            setOpen(next)
+            if (!next) setTitle('')
+          }}
+          onSubmit={async () => {
+            await new Promise((resolve) => setTimeout(resolve, 1000))
+            if (keepOpen) setTitle('')
+            return true
+          }}
+          open={open}
+          submitLabel="Create project"
+          submittingLabel="Creating"
+          title="New project"
+          titleAncestor="Projects"
+        >
+          <RecordDialogHeadline
+            descriptionLabel="Description"
+            descriptionPlaceholder="Add description..."
+            onTitleChange={setTitle}
+            title={title}
+            titleLabel="Project title"
+            titlePlaceholder="Project title"
+          />
         </RecordDialog>
       </>
     )

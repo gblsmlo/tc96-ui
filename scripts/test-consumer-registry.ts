@@ -1,7 +1,11 @@
 import { existsSync } from 'node:fs'
-import { readFile, rm } from 'node:fs/promises'
+import { readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import ts from 'typescript'
+import {
+  assemblyFileName,
+  assemblyReference,
+} from '../packages/registry/src/assembly'
 import { readAliases, resolveAliasPath } from '../packages/registry/src/config'
 import {
   blockNames,
@@ -13,6 +17,7 @@ import {
   type Consumer,
   createConsumer,
   installPatterns,
+  run,
   saveReport,
 } from './consumer'
 import { files } from './files'
@@ -136,6 +141,23 @@ const laterRun = await installPatterns(consumer, later)
 if (laterRun.addedUi.length)
   throw new Error(`Unexpected COSS files: ${laterRun.addedUi.join(', ')}`)
 expectExports(barrelExports(consumer), all, 'every pattern')
+const references: string[] = []
+for (const name of patternNames) {
+  const folder = join(consumer.root, consumer.patterns, patternSources[name])
+  const assembly = join(folder, assemblyFileName)
+  if (!existsSync(assembly))
+    throw new Error(`The CLI did not write ${assemblyFileName} for ${name}`)
+  const code = assemblyReference(await readFile(assembly, 'utf8'))
+  if (!code) throw new Error(`${assemblyFileName} of ${name} has no reference`)
+  const reference = join(folder, `${name}.assembly-reference.tsx`)
+  await writeFile(reference, code)
+  references.push(reference)
+}
+try {
+  run([join(consumer.root, 'node_modules/.bin/tsc'), '--noEmit'], consumer.root)
+} finally {
+  for (const reference of references) await rm(reference)
+}
 await saveReport('consumer-registry', {
   passed: true,
   patterns: patternNames,
@@ -146,5 +168,6 @@ await saveReport('consumer-registry', {
   patternsPath: consumer.patterns,
   blocksPath,
   barrelExports: all.length,
+  assemblyReferences: references.length,
   uiUntouched: consumer.ui,
 })

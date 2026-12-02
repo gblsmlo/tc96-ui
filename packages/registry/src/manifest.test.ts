@@ -1033,3 +1033,91 @@ test('builds ai-chat-1 on the COSS chat and composer with the state surface only
     expect.arrayContaining(['@ui/chat', '@ui/composer']),
   )
 })
+
+const assemblyItem = (code: string): RegistryItem => ({
+  ...item('patterns/records/dialog/index.ts', ''),
+  assemblies: [
+    {
+      item: 'record-dialog',
+      graphs: [
+        {
+          pattern: 'records/dialog',
+          nodes: [
+            { id: 'RecordDialog', from: '@tc96/ui/patterns' },
+            { id: 'Button', from: '@tc96/ui/button' },
+          ],
+          edges: [
+            {
+              parent: 'RecordDialog',
+              child: 'Button',
+              slot: 'actions',
+              cardinality: 'many',
+            },
+          ],
+          reference: 'patterns-records-recorddialog--default',
+        },
+      ],
+      reference: { story: 'patterns-records-recorddialog--default', code },
+    },
+  ],
+})
+
+test('rewrites the assembly reference and graph imports to the consumer aliases', () => {
+  const code =
+    "import { RecordDialog } from '@tc96/ui/patterns'\nimport { Button } from '@tc96/ui/button'\nimport { useState } from 'react'\n"
+  const built = prepareItem(assemblyItem(code), defaultConfig)
+  const [assembly] = prepareItem(built, config).assemblies ?? []
+
+  expect(assembly?.reference.code).toBe(
+    "import { RecordDialog } from '@consumer/patterns'\nimport { Button } from '@consumer/visual/button'\nimport { useState } from 'react'\n",
+  )
+  expect(assembly?.graphs[0]?.nodes.map((node) => node.from)).toEqual([
+    '@consumer/patterns',
+    '@consumer/visual/button',
+  ])
+  expect(assembly?.reference.story).toBe(
+    'patterns-records-recorddialog--default',
+  )
+})
+
+test('keeps one assembly per item when items are combined', () => {
+  const first = assemblyItem('')
+  const combined = combineItems([
+    first,
+    first,
+    item('patterns/list/index.ts', ''),
+  ])
+
+  expect(combined.assemblies?.map((assembly) => assembly.item)).toEqual([
+    'record-dialog',
+  ])
+  expect(
+    combineItems([item('patterns/list/index.ts', '')]).assemblies,
+  ).toBeUndefined()
+})
+
+test('builds every pattern item with its graph and a self-contained reference', () => {
+  const root = resolve(import.meta.dir, '../../..')
+  expect(build.status).toBe(0)
+  for (const name of patternNames) {
+    const built: RegistryItem = JSON.parse(
+      readFileSync(join(root, `dist/registry/${name}.json`), 'utf8'),
+    )
+    const [assembly] = built.assemblies ?? []
+    expect(assembly?.item).toBe(name)
+    expect(assembly?.graphs[0]?.reference).toBe(assembly?.reference.story)
+    expect(assembly?.reference.code).not.toMatch(/from\s+['"]\.{1,2}\//)
+  }
+})
+
+test('ships the graphs of the patterns an item carries along', () => {
+  const root = resolve(import.meta.dir, '../../..')
+  expect(build.status).toBe(0)
+  const preview: RegistryItem = JSON.parse(
+    readFileSync(join(root, 'dist/registry/record-preview.json'), 'utf8'),
+  )
+  const patterns = preview.assemblies?.[0]?.graphs.map((graph) => graph.pattern)
+
+  expect(patterns?.[0]).toBe('records/preview')
+  expect(patterns).toContain('records/group')
+})

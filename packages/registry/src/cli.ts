@@ -3,6 +3,7 @@ import { readFile, realpath } from 'node:fs/promises'
 import { dirname, join, relative, resolve } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { fileURLToPath } from 'node:url'
+import { assemblyFiles } from './assembly'
 import { aggregateBarrel, writeBarrel } from './barrel'
 import { checkCompatibility, diagnoseDependents } from './check-compatibility'
 import {
@@ -207,6 +208,7 @@ async function main() {
         componentFiles(component, configuration.aliases, configuration.paths),
       ),
       ...patterns.files,
+      ...assemblyFiles(patterns.assemblies ?? [], configuration),
     ],
     dependencies: [
       ...patterns.dependencies,

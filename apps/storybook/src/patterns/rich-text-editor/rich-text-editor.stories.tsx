@@ -336,12 +336,34 @@ const campaignBriefStory = {
 } satisfies CampaignStory
 
 export const Default: Story = {
-  render: ({ onValueChange }) => (
-    <ComposedRichTextEditor
-      {...richTextEditorControlArgs}
-      onValueChange={onValueChange}
-    />
-  ),
+  render: function Default({ onValueChange, placeholder }) {
+    const editor = useRichTextEditor({ features })
+    return (
+      <div className="flex flex-col gap-4">
+        <EditorTitle emptyLabel="Nota sem título" label="Título" />
+        <RichTextEditor
+          aria-label="Nota"
+          editor={editor}
+          onValueChange={onValueChange}
+          placeholder={placeholder}
+          toolbar={
+            <RichTextToolbar aria-label="Formatação do documento">
+              <ToolbarGroup>
+                <RichTextHistoryButton action="undo" label="Desfazer" />
+                <RichTextHistoryButton action="redo" label="Refazer" />
+              </ToolbarGroup>
+              <ToolbarSeparator orientation="vertical" />
+              <ToolbarGroup>
+                <RichTextBlockButton block="h1" label="Título 1" />
+                <RichTextMarkButton label="Negrito" mark="bold" />
+                <RichTextAlignButton alignment="center" label="Centralizar" />
+              </ToolbarGroup>
+            </RichTextToolbar>
+          }
+        />
+      </div>
+    )
+  },
 }
 
 export const WithContent: Story = {

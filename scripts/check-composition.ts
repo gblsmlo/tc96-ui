@@ -126,6 +126,14 @@ export function storyId(title: string, exportName: string) {
 }
 
 export function readStoryIds(file: string, source: string) {
+  return readStoryEntries(file, source).map(({ id }) => id)
+}
+
+/** The id and export name of every story of a stories file, read statically. */
+export function readStoryEntries(
+  file: string,
+  source: string,
+): { id: string; exportName: string }[] {
   const sourceFile = ts.createSourceFile(
     file,
     source,
@@ -170,7 +178,7 @@ export function readStoryIds(file: string, source: string) {
     return []
   const title = titleProperty.initializer.text
 
-  const ids: string[] = []
+  const ids: { id: string; exportName: string }[] = []
   for (const statement of sourceFile.statements) {
     if (
       ts.isVariableStatement(statement) &&
@@ -180,7 +188,10 @@ export function readStoryIds(file: string, source: string) {
     )
       for (const declaration of statement.declarationList.declarations)
         if (ts.isIdentifier(declaration.name))
-          ids.push(storyId(title, declaration.name.text))
+          ids.push({
+            id: storyId(title, declaration.name.text),
+            exportName: declaration.name.text,
+          })
     if (
       ts.isFunctionDeclaration(statement) &&
       statement.name &&
@@ -191,7 +202,10 @@ export function readStoryIds(file: string, source: string) {
         .getModifiers(statement)
         ?.some((modifier) => modifier.kind === ts.SyntaxKind.DefaultKeyword)
     )
-      ids.push(storyId(title, statement.name.text))
+      ids.push({
+        id: storyId(title, statement.name.text),
+        exportName: statement.name.text,
+      })
   }
   return ids
 }

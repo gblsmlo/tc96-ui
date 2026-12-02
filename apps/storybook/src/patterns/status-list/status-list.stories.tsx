@@ -27,10 +27,43 @@ const meta = {
 export default meta
 
 export const Default: StoryObj<RecordStatusListControls> = {
-  args: recordStatusListControlArgs,
+  args: {
+    action: false,
+    announcement: 'DataJud respondeu: ação e objeto',
+    detail: 'buscando ação e objeto',
+    label: 'Fontes consultadas',
+    status: 'running',
+    title: 'DataJud',
+  },
   argTypes: recordStatusListControlArgTypes,
   decorators: [RecordStatusListCanvas],
-  render: (args) => <ComposedRecordStatusList {...args} />,
+  render: ({ action, announcement, detail, label, status, title }) => (
+    <RecordStatusList label={label}>
+      <RecordStatusItem
+        detail="3 publicações, 2 partes, tribunal e vara"
+        status="done"
+        title="DJEN"
+      />
+      <RecordStatusItem
+        action={
+          action ? (
+            <Button size="sm" variant="outline">
+              Tentar de novo
+            </Button>
+          ) : undefined
+        }
+        announcement={announcement}
+        detail={detail}
+        status={status}
+        title={title}
+      />
+      <RecordStatusItem
+        detail="sem consulta direta para o TJSP"
+        status="skipped"
+        title="Tribunal"
+      />
+    </RecordStatusList>
+  ),
 }
 
 interface BehaviorArgs {

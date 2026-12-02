@@ -547,6 +547,30 @@ export interface RegistryFile {
   content: string
   target?: string
 }
+export interface CompositionNode {
+  id: string
+  from: string
+}
+export interface CompositionEdge {
+  parent: string
+  child: string
+  slot: string
+  cardinality: 'one' | 'many'
+  provider?: boolean
+}
+/** A pattern's composition.graph.json: which part goes inside which. */
+export interface CompositionGraph {
+  pattern: string
+  nodes: CompositionNode[]
+  edges: CompositionEdge[]
+  reference: string
+}
+/** How to assemble one pattern item: its graphs and a reference story's code. */
+export interface Assembly {
+  item: string
+  graphs: CompositionGraph[]
+  reference: { story: string; code: string }
+}
 export interface RegistryItem {
   name: string
   type: string
@@ -554,6 +578,7 @@ export interface RegistryItem {
   dependencies: string[]
   /** ui components, as @ui/<item>; the CLI installs the missing ones. */
   registryDependencies?: string[]
+  assemblies?: Assembly[]
   $schema?: string
 }
 /** The tc96-mono layout: one @tc96/ui package holding every layer, and @tc96/utils. */
@@ -672,46 +697,77 @@ export function prepareItem(
         : undefined
       if (!destination || !suffix.length || suffix.includes('..'))
         throw new Error(`Invalid registry path: ${file.path}`)
-      const ast = ts.createSourceFile(
-        file.path,
-        file.content,
-        ts.ScriptTarget.Latest,
-        true,
-      )
-      const edits: { start: number; end: number; value: string }[] = []
-      function visit(node: ts.Node) {
-        if (
-          (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-          node.moduleSpecifier &&
-          ts.isStringLiteral(node.moduleSpecifier)
-        ) {
-          const match = repoImportAlias(node.moduleSpecifier.text)
-          if (match)
-            edits.push({
-              start: node.moduleSpecifier.getStart(ast) + 1,
-              end: node.moduleSpecifier.getEnd() - 1,
-              value:
-                config.aliases[match.alias] +
-                (match.alias === 'blocks'
-                  ? withoutBlockCategory(match.rest)
-                  : match.rest),
-            })
-        }
-        ts.forEachChild(node, visit)
-      }
-      visit(ast)
-      let content = file.content
-      for (const edit of edits.sort((a, b) => b.start - a.start))
-        content =
-          content.slice(0, edit.start) + edit.value + content.slice(edit.end)
       return {
         ...file,
-        content,
+        content: rewriteRepoImports(file.path, file.content, config),
         type: 'registry:file',
         target: `~/${destination}/${(layer === 'blocks' ? suffix.slice(1) : suffix).join('/')}`,
       }
     }),
+    ...(item.assemblies
+      ? {
+          assemblies: item.assemblies.map((assembly) => ({
+            ...assembly,
+            graphs: assembly.graphs.map((graph) => ({
+              ...graph,
+              nodes: graph.nodes.map((node) => ({
+                ...node,
+                from: rewriteRepoSpecifier(node.from, config),
+              })),
+            })),
+            reference: {
+              ...assembly.reference,
+              code: rewriteRepoImports(
+                `${assembly.item}.tsx`,
+                assembly.reference.code,
+                config,
+              ),
+            },
+          })),
+        }
+      : {}),
   }
+}
+/** The consumer's specifier for an @tc96 import of the repo; others are kept. */
+export function rewriteRepoSpecifier(
+  specifier: string,
+  config: InstallConfig,
+): string {
+  const match = repoImportAlias(specifier)
+  if (!match) return specifier
+  return (
+    config.aliases[match.alias] +
+    (match.alias === 'blocks' ? withoutBlockCategory(match.rest) : match.rest)
+  )
+}
+/** Rewrites every @tc96 import and export specifier of a module to the consumer's aliases. */
+export function rewriteRepoImports(
+  path: string,
+  content: string,
+  config: InstallConfig,
+): string {
+  const ast = ts.createSourceFile(path, content, ts.ScriptTarget.Latest, true)
+  const edits: { start: number; end: number; value: string }[] = []
+  function visit(node: ts.Node) {
+    if (
+      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+      node.moduleSpecifier &&
+      ts.isStringLiteral(node.moduleSpecifier) &&
+      repoImportAlias(node.moduleSpecifier.text)
+    )
+      edits.push({
+        start: node.moduleSpecifier.getStart(ast) + 1,
+        end: node.moduleSpecifier.getEnd() - 1,
+        value: rewriteRepoSpecifier(node.moduleSpecifier.text, config),
+      })
+    ts.forEachChild(node, visit)
+  }
+  visit(ast)
+  let rewritten = content
+  for (const edit of edits.sort((a, b) => b.start - a.start))
+    rewritten =
+      rewritten.slice(0, edit.start) + edit.value + rewritten.slice(edit.end)
+  return rewritten
 }
 export function combineItems(items: RegistryItem[]): RegistryItem {
   const files = new Map<string, RegistryFile>()
@@ -732,6 +788,17 @@ export function combineItems(items: RegistryItem[]): RegistryItem {
     registryDependencies: [
       ...new Set(items.flatMap((item) => item.registryDependencies ?? [])),
     ].sort(),
+    ...(items.some((item) => item.assemblies?.length)
+      ? {
+          assemblies: [
+            ...new Map(
+              items
+                .flatMap((item) => item.assemblies ?? [])
+                .map((assembly) => [assembly.item, assembly]),
+            ).values(),
+          ].sort((a, b) => a.item.localeCompare(b.item)),
+        }
+      : {}),
   }
 }
 export function uiDependency(item: string) {

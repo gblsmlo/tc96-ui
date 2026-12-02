@@ -1,11 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { MenuRadioGroup, MenuRadioItem } from '@tc96/ui/menu'
 import {
   ChatsPanel,
   ChatsPanelItem,
   ChatsPanelItemSkeleton,
   ChatsPanelList,
   ChatsPanelSkeleton,
+  CollectionToolbar,
   chatsPanelSkeletonWidths,
+  ViewSettings,
+  ViewSettingsSection,
 } from '@tc96/ui/patterns'
 import { expect, fn, isInaccessible, userEvent, within } from 'storybook/test'
 import { Slot } from '../../../test-utils/anatomy-slot'
@@ -22,7 +26,7 @@ import {
   StandaloneList,
 } from './chats-panel-layouts.tsx'
 import { LeadQualificationScreen } from './chats-panel-lead-qualification.tsx'
-import { channels, chats } from './fixtures/chats'
+import { ChatAvatar, channels, chats, unreadLabel } from './fixtures/chats'
 
 const meta = {
   args: chatsPanelControlArgs,
@@ -42,7 +46,46 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  parameters: { docs: { source: { inlineLimit: 400 } } },
+  render: () => (
+    <ChatsPanel
+      actions={
+        <CollectionToolbar
+          aria-label="Ajustes das conversas"
+          right={
+            <ViewSettings onClearFilters={() => {}}>
+              <ViewSettingsSection label="Ordenação">
+                <MenuRadioGroup defaultValue="recent">
+                  <MenuRadioItem value="recent">Mais recentes</MenuRadioItem>
+                  <MenuRadioItem value="name">Nome</MenuRadioItem>
+                </MenuRadioGroup>
+              </ViewSettingsSection>
+            </ViewSettings>
+          }
+        />
+      }
+      className="h-[32rem] w-96"
+      title="Chat"
+      variant="plain"
+    >
+      <ChatsPanelList>
+        {chats.map((chat) => (
+          <ChatsPanelItem
+            avatar={<ChatAvatar chat={chat} />}
+            channel={channels[chat.channel]}
+            key={chat.id}
+            name={chat.name}
+            preview={chat.lastMessage}
+            time={<time dateTime={chat.lastMessageAt}>{chat.time}</time>}
+            unreadCount={chat.unreadCount}
+            unreadLabel={unreadLabel(chat.unreadCount)}
+          />
+        ))}
+      </ChatsPanelList>
+    </ChatsPanel>
+  ),
+}
 
 export const Card: Story = { args: { variant: 'card' } }
 

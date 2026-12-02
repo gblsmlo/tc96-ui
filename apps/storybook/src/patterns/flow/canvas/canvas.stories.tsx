@@ -1,3 +1,4 @@
+import { LockIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
 import {
@@ -10,6 +11,7 @@ import {
   type FlowStepType,
   serializeStepTransfer,
 } from '@tc96/ui/patterns'
+import { Toggle } from '@tc96/ui/toggle'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { canvasControlArgs } from './canvas-controls.ts'
@@ -61,7 +63,46 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  render: () => <ComposedFlowCanvas {...canvasControlArgs} />,
+  parameters: { docs: { source: { inlineLimit: 400 } } },
+  render: function DefaultCanvas() {
+    const flow = useFlowState(
+      tidy(leadRoutingSteps, leadRoutingConnections, 'horizontal'),
+      leadRoutingConnections,
+    )
+    const [locked, setLocked] = useState(false)
+    return (
+      <FlowCanvas
+        connections={flow.connections}
+        icons={leadRoutingIcons}
+        locked={locked}
+        onConnect={({ source, target }) => flow.connect(source, target)}
+        onConnectionsChange={flow.setConnections}
+        onSelect={flow.setSelectedStepId}
+        onStepAction={(action, stepId) => {
+          if (action === 'delete') flow.remove(stepId)
+        }}
+        onStepDrop={flow.addStep}
+        onStepsChange={flow.setSteps}
+        selectedStepId={flow.selectedStepId}
+        stepTypes={leadRoutingStepTypes}
+        steps={flow.steps}
+      >
+        <FlowCanvasControls>
+          <Toggle
+            aria-label="Travar canvas"
+            onPressedChange={setLocked}
+            pressed={locked}
+            size="sm"
+            variant="outline"
+          >
+            <LockIcon aria-hidden="true" />
+          </Toggle>
+          <FlowShortcutsPopover />
+        </FlowCanvasControls>
+        <FlowCanvasMinimap />
+      </FlowCanvas>
+    )
+  },
 }
 
 export const Vertical: Story = {

@@ -1,6 +1,11 @@
 import { PaperclipIcon, TagIcon, UserPlusIcon } from '@phosphor-icons/react'
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import {
+  enVocabularyLabels,
+  propertyIcons,
+  propertyLabels,
+} from '@tc96/ui/lib/vocabulary'
+import {
   AssignedProperty,
   AssignedPropertyBadge,
   AttachmentProperty,
@@ -34,6 +39,7 @@ import {
   propertiesControlArgs,
   propertiesControlArgTypes,
 } from './properties-controls'
+import { people, priorityOptions, statusOptions } from './properties-data'
 import { ptBRPropertyLabels } from './properties-labels.ts'
 import { ComposedProperties, PlainPropertyColumn } from './properties-layouts'
 import {
@@ -213,7 +219,111 @@ export default meta
 type Story = StoryObj<StoryArgs>
 type UsageStory = StoryObj
 
-export const Default: Story = {}
+export const Default: Story = {
+  parameters: { docs: { source: { inlineLimit: 400 } } },
+  render: function DefaultProperties() {
+    const [status, setStatus] = useState<string | null>('in-progress')
+    const [priority, setPriority] = useState<string | null>('high')
+    const [assignee, setAssignee] = useState<string | null>('person-2')
+    const [dueDate, setDueDate] = useState<string | null>(
+      '2026-06-19T12:00:00.000Z',
+    )
+    const [tags, setTags] = useState<readonly string[]>(['documents'])
+
+    return (
+      <PropertyCollection
+        ariaLabel="Task properties"
+        items={[
+          {
+            defaultVisible: true,
+            icon: propertyIcons.status,
+            id: 'status',
+            label: propertyLabels.status,
+            render: () => (
+              <SelectProperty
+                ariaLabel="Status"
+                onValueChange={setStatus}
+                options={statusOptions}
+                placeholder="Set status"
+                value={status}
+                variant="badge"
+              />
+            ),
+          },
+          {
+            defaultVisible: true,
+            icon: propertyIcons.priority,
+            id: 'priority',
+            label: enVocabularyLabels.property.priority,
+            render: () => (
+              <SelectProperty
+                ariaLabel="Priority"
+                onValueChange={setPriority}
+                options={priorityOptions}
+                placeholder="Set priority"
+                value={priority}
+                variant="badge"
+              />
+            ),
+          },
+          {
+            defaultVisible: true,
+            icon: propertyIcons.person,
+            id: 'assignee',
+            label: 'Assignee',
+            render: () => (
+              <PersonProperty
+                ariaLabel="Assignee"
+                onValueChange={setAssignee}
+                options={people}
+                placeholder="Set assignee"
+                value={assignee}
+                variant="badge"
+              />
+            ),
+          },
+          {
+            defaultVisible: true,
+            icon: propertyIcons.date,
+            id: 'dueDate',
+            label: enVocabularyLabels.property.dueDate,
+            render: () => (
+              <DateProperty
+                ariaLabel="Due date"
+                labels={ptBRPropertyLabels.date}
+                locale="en-US"
+                onValueChange={setDueDate}
+                timeZone="UTC"
+                value={dueDate}
+                variant="badge"
+              />
+            ),
+          },
+          {
+            icon: propertyIcons.tags,
+            id: 'tags',
+            label: propertyLabels.tags,
+            render: () => (
+              <TagsProperty
+                ariaLabel="Tags"
+                labels={ptBRPropertyLabels.tags}
+                onValueChange={setTags}
+                options={[
+                  { label: 'Documents', value: 'documents' },
+                  { label: 'Follow-up', value: 'return' },
+                ]}
+                placeholder="Add tag"
+                value={tags}
+                variant="badge"
+              />
+            ),
+          },
+        ]}
+        labels={ptBRPropertyLabels.collection}
+      />
+    )
+  },
+}
 
 export const Plain: Story = {
   args: { variant: 'plain' },

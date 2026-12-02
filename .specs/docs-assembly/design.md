@@ -78,7 +78,7 @@ Validação (proposed, Fase 2): `bun run composition:check` falha quando um nó 
 
 O grafo é declarado e validado, não derivado só do código: os imports dizem quem depende de quem, mas não que parte o consumidor coloca dentro de qual; o aninhamento das stories prova a aresta sem inventá-la (proposed).
 
-[GAP: o grafo fica em `composition.json` separado ou como seção `Composition` no `AGENTS.md` do pattern — decides: o dono]
+Decidido pelo dono em 2026-12-01: o grafo fica em `composition.graph.json`, ao lado do `index.ts`. O nome `composition.json` foi descartado porque, na raiz do pattern, o Bun resolve `./composition` para o JSON antes da pasta `composition/` e publicava `nodes` e `edges` como exports. Uma aresta só passa quando alguma story escreve a parte filha dentro da pai (ou a passa por `args` do `component` do meta); a aresta fraca, presente só dentro de um auxiliar, é violação (dono, 2026-12-01).
 
 ### 4.4 Registry com referência de montagem (Fase 3)
 
@@ -87,7 +87,9 @@ O item continua sendo montado pelos imports (`build-registry.ts:110-180`) e pass
 - `assembly.graph`: o `composition.json` do pattern e o dos patterns que ele importa, para o agente ver a cadeia (RecordGroup dentro de RecordPreview);
 - `assembly.reference`: a saída de `story:source` da story de referência, com os imports reescritos para os aliases do `components.json` do consumidor.
 
-[GAP: o consumidor recebe a referência como arquivo copiado (`<patterns>/<pattern>/ASSEMBLY.md`), como saída do `tc96 add` ou como as duas — decides: o dono]
+Decidido pelo dono em 2026-12-01: o consumidor recebe a referência como arquivo, `<patterns>/<pattern>/ASSEMBLY.md`, gravado pelo `tc96 add` junto do código instalado, com as partes e seus imports, as arestas de cada grafo e o código da referência. Um `ASSEMBLY.md` editado pelo consumidor é preservado numa reinstalação, salvo se ele aprovar a troca.
+
+O item leva `assemblies: [{ item, graphs, reference: { story, code } }]`. O `build-registry.ts` gera o código da referência sem servidor, com o mesmo `storySnippets` do `story:source`, e falha quando ele ainda importa um arquivo local das stories: a referência precisa ser autocontida, porque o consumidor não tem esses arquivos. O `prepareItem` reescreve os imports da referência e o `from` de cada nó para os aliases do consumidor. Não verificado: se o schema `registry-item.json` do shadcn, que o item declara, aceita a chave `assemblies`.
 
 ## 5. O formato do prompt que o Storybook fornece
 
@@ -166,5 +168,4 @@ Motivos:
 
 ## 10. Lacunas
 
-- [GAP: formato e lugar do grafo (§4.3) — decides: o dono]
-- [GAP: como a referência chega ao consumidor (§4.4) — decides: o dono]
+- Fechadas em 2026-12-01: formato e lugar do grafo (§4.3) e como a referência chega ao consumidor (§4.4), ambas pelo dono.

@@ -74,64 +74,41 @@ export default meta
 type Story = StoryObj<ListStoryArgs>
 
 export const Default: Story = {
-  render: ({
-    actions,
-    description,
-    element,
-    iconColor,
-    onDownload,
-    title,
-    variant,
-  }) => (
+  render: () => (
     <List
       actions={
-        actions ? (
-          element === 'div' ? (
-            <>
-              <Button
-                aria-label={`Download ${title}`}
-                onClick={onDownload}
-                size="icon-sm"
-                variant="ghost"
-              >
-                <DownloadSimpleIcon aria-hidden="true" />
-              </Button>
-              <Menu>
-                <MenuTrigger
-                  aria-label={`More actions for ${title}`}
-                  render={<Button size="icon-sm" variant="ghost" />}
-                >
-                  <DotsThreeIcon aria-hidden="true" />
-                </MenuTrigger>
-                <MenuPopup align="end">
-                  <MenuItem>
-                    <PencilSimpleIcon aria-hidden="true" />
-                    Rename
-                  </MenuItem>
-                  <MenuItem variant="destructive">
-                    <TrashIcon aria-hidden="true" />
-                    Delete
-                  </MenuItem>
-                </MenuPopup>
-              </Menu>
-            </>
-          ) : (
-            <ListChevron />
-          )
-        ) : undefined
+        <>
+          <Button
+            aria-label="Download Quarterly report"
+            size="icon-sm"
+            variant="ghost"
+          >
+            <DownloadSimpleIcon aria-hidden="true" />
+          </Button>
+          <Menu>
+            <MenuTrigger
+              aria-label="More actions for Quarterly report"
+              render={<Button size="icon-sm" variant="ghost" />}
+            >
+              <DotsThreeIcon aria-hidden="true" />
+            </MenuTrigger>
+            <MenuPopup align="end">
+              <MenuItem>
+                <PencilSimpleIcon aria-hidden="true" />
+                Rename
+              </MenuItem>
+              <MenuItem variant="destructive">
+                <TrashIcon aria-hidden="true" />
+                Delete
+              </MenuItem>
+            </MenuPopup>
+          </Menu>
+        </>
       }
-      description={description || undefined}
+      description="Updated 2 hours ago by Anna"
       icon={<FileTextIcon aria-hidden="true" />}
-      iconColor={iconColor || undefined}
-      render={
-        element === 'a'
-          ? (props) => <a {...props} href="#quarterly-report" />
-          : element === 'button'
-            ? (props) => <button {...props} type="button" />
-            : undefined
-      }
-      title={title}
-      variant={variant}
+      title="Quarterly report"
+      variant="outline"
     />
   ),
 }
