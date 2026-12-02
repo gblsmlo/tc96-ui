@@ -23,35 +23,53 @@ import {
 } from '../../shared/property-select-shell'
 import type { PropertyVariant } from '../../shared/property-surface'
 
+/** A labelled group of options in a `SelectProperty`. */
 export interface SelectPropertyGroup {
+  /** Title of the group. */
   label: string
+  /** Options of the group. */
   options: readonly PropertyOption[]
 }
 
 interface SelectPropertyBaseProps {
+  /** Accessible name. The trigger reads `<ariaLabel>: <value>` and a read-only value reads as an image with this name. */
   ariaLabel: string
+  /** Value of the chosen option, or `null` when none. */
   value: string | null
+  /** Called with the next value and a context that carries `previousValue`; runs instead of `onValueChange` when both are set. */
   action?: (
     value: string | null,
     context: PropertyChangeContext<string | null>,
   ) => void
+  /** Adds an option that clears the value, labelled by `labels.emptyOption`. */
   allowEmpty?: boolean
+  /** Classes added to the root element. */
   className?: string
+  /** Disables the trigger so it does not open or change. */
   disabled?: boolean
+  /** Moves the popup against its trigger; each field wins over the display's default. */
   dropdownPlacement?: PropertySelectDropdownPlacement
+  /** Overrides the default texts, merged key by key over `defaultPropertyLabels`. */
   labels?: Partial<SelectPropertyLabels>
+  /** Text shown while there is no value; it also names the empty add button. */
   placeholder?: string
+  /** Shows the value without letting it change. */
   readOnly?: boolean
+  /** `badge` fills the surface; `plain` draws inline text with no fill. */
   variant?: PropertyVariant
+  /** Called with the next value, or `null` when the empty option is picked. */
   onValueChange?: (value: string | null) => void
 }
 
+/** The options of a `SelectProperty`, either flat in `options` or grouped in `groups`. */
 export type SelectPropertyItems =
   | { groups?: undefined; options: readonly PropertyOption[] }
   | { groups: readonly SelectPropertyGroup[]; options?: undefined }
 
+/** Props of `SelectProperty`. */
 export type SelectPropertyProps = SelectPropertyBaseProps & SelectPropertyItems
 
+/** One option picked from a list, with an optional icon and tone. A `null` value reads as absent. */
 export function SelectProperty({
   action,
   allowEmpty = false,
@@ -60,6 +78,7 @@ export function SelectProperty({
   disabled = false,
   dropdownPlacement,
   groups,
+  /** Overrides the default texts, merged key by key over `defaultPropertyLabels`. */
   labels: labelOverrides,
   onValueChange,
   options,

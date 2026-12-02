@@ -14,6 +14,7 @@ import {
   chatsPanelTextClassName,
 } from '../../lib/variants'
 
+/** One placeholder row in the shape of a `ChatsPanelItem`. */
 export function ChatsPanelItemSkeleton({
   nameWidth = 'md',
   previewWidth = 'xl',
@@ -57,6 +58,7 @@ export function ChatsPanelItemSkeleton({
   )
 }
 
+/** The loading list: a busy status with placeholder rows. */
 export function ChatsPanelSkeleton({
   count = 6,
   label,

@@ -20,7 +20,7 @@ Import direction: the files import each other and `collection/shared/` (`use-scr
 - `scripts/bench/data-table.bench.ts` imports `index.ts`.
 - The table blocks import `use-data-table`, `data-table-features`, `data-table-select-column` and `data-table` by path (`packages/ui/src/blocks/AGENTS.md`).
 - `scripts/override-exceptions.json` keys two `TableHeader` entries by `data-table.tsx` and one `TableRow` entry by `data-table-row.tsx`.
-- `apps/storybook/src/patterns/data-table/behavior-expanding.stories.tsx`, `behavior-groups`, `behavior-row-reorder`, `behavior-end-reached` and `behavior-table-blocks` share the Data Table `Behavior` title with `behavior.stories.tsx`; `behavior-table-blocks` imports `conditionLabels` and `operatorLabels` from `apps/storybook/src/patterns/data-grid/data-grid-table-blocks.tsx`.
+- `apps/storybook/src/patterns/data-table/data-table.stories.tsx` holds the plays of the table as test-only stories; the table-blocks ones import `conditionLabels` and `operatorLabels` from `apps/storybook/src/patterns/data-grid/data-grid-table-blocks.tsx`.
 
 ## Invariants
 
@@ -78,7 +78,7 @@ bun scripts/bench/data-table.bench.ts --compare scripts/bench/results/data-table
 
 Run the bench when rendering changed: `--gate` exits 1 when a render counter rose or a scenario disappeared; timing only warns. Regenerate the baseline with `--json` on an idle machine and update `README.md` in the same change.
 
-`Patterns/DataTable` (`apps/storybook/src/patterns/data-table/`) is documented in the six component pages; its `Usages` and `Behavior` read `collection/fixtures/tasks.ts`.
+`Patterns/DataTable` (`apps/storybook/src/patterns/data-table/data-table.stories.tsx`) is documented in one stories file; its test-only stories read `collection/fixtures/tasks.ts`.
 
 ## Pointers
 

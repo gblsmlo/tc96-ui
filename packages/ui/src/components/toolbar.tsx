@@ -4,6 +4,7 @@ import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar";
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/** A row of controls that share one tab stop: arrow keys move focus between them. Built on Base UI Toolbar. */
 export function Toolbar({
   className,
   ...props
@@ -20,6 +21,7 @@ export function Toolbar({
   );
 }
 
+/** A button inside the toolbar, part of its keyboard navigation. Pass `render` to use a COSS `Button`. */
 export function ToolbarButton({
   className,
   ...props
@@ -33,6 +35,7 @@ export function ToolbarButton({
   );
 }
 
+/** A link inside the toolbar, part of its keyboard navigation. */
 export function ToolbarLink({
   className,
   ...props
@@ -46,6 +49,7 @@ export function ToolbarLink({
   );
 }
 
+/** A text input inside the toolbar, part of its keyboard navigation. */
 export function ToolbarInput({
   className,
   ...props
@@ -59,6 +63,7 @@ export function ToolbarInput({
   );
 }
 
+/** Groups related controls in a row; `disabled` applies to the whole group. */
 export function ToolbarGroup({
   className,
   ...props
@@ -72,6 +77,7 @@ export function ToolbarGroup({
   );
 }
 
+/** A 1px divider between controls, vertical in a horizontal toolbar. */
 export function ToolbarSeparator({
   className,
   ...props

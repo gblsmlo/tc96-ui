@@ -9,13 +9,21 @@ import {
 } from '../shared/expandable-list'
 import type { WidgetTone } from '../types'
 
+/** One entry of an activity timeline. */
 export interface Activity {
+  /** Secondary line under the title. */
   description?: ReactNode
+  /** Small icon badge shown on the corner of the avatar. */
   icon?: ReactNode
+  /** Stable key of the activity. */
   id: string
+  /** Person who did it; the name is shown before the title. */
   person: AvatarStackPerson
+  /** When it happened, already formatted. */
   timeLabel: ReactNode
+  /** What the person did. */
   title: ReactNode
+  /** Color of the icon badge. */
   tone?: WidgetTone
 }
 
@@ -26,14 +34,20 @@ const iconTones: Record<WidgetTone, string> = {
   warning: 'text-warning-foreground',
 }
 
+/** Props of `ActivityTimeline`. */
 export interface ActivityTimelineProps
   extends Omit<ComponentProps<'ol'>, 'children'> {
+  /** Accessible name of the list. */
   'aria-label': string
+  /** Activities in display order. */
   activities: readonly Activity[]
+  /** Text shown when there are no activities. Defaults to `Sem atividades`. */
   emptyLabel?: ReactNode
+  /** Collapse settings of the list. */
   expand?: WidgetExpandProps
 }
 
+/** Vertical timeline of activities with avatar, text and time. */
 export function ActivityTimeline({
   activities,
   className,

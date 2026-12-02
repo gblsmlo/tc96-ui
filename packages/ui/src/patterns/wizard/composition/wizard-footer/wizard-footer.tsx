@@ -5,6 +5,7 @@ import type { ReactElement } from 'react'
 import type { WizardFooterProps } from '../../core'
 import { wizardFooterClassName } from '../../lib/variants'
 
+/** The row of actions below the step content. */
 export function WizardFooter({
   className,
   ...props

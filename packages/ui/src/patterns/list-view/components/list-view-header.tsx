@@ -9,22 +9,30 @@ import type {
 } from 'react'
 
 export type ListViewHeaderProps = ComponentPropsWithoutRef<'div'>
+/** Direction of the sorted column. */
 export type ListViewSortDirection = 'asc' | 'desc'
 
+/** Props of `ListViewHeaderCell`. */
 export interface ListViewHeaderCellProps
   extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
+  /** Shows the cell below `lg`, like `ListRowField always`. */
   always?: boolean
   children?: ReactNode
+  /** Called when the label is pressed; makes the label a button. */
   onSort?: () => void
+  /** Arrow shown on the label; `null` or omitted shows none. */
   sortDirection?: ListViewSortDirection | null
+  /** Accessible name of the sort button. */
   sortLabel?: string
 }
 
+/** Props of `ListViewHeaderSelect`. */
 export interface ListViewHeaderSelectProps
   extends Omit<ComponentProps<typeof Checkbox>, 'className'> {
   className?: string
 }
 
+/** Column header row of the list; its cells line up with the row fields. */
 export function ListViewHeader({
   className,
   ...props
@@ -41,6 +49,7 @@ export function ListViewHeader({
   )
 }
 
+/** One header cell; a sort button when `onSort` is set. */
 export function ListViewHeaderCell({
   always = false,
   children,
@@ -86,6 +95,7 @@ export function ListViewHeaderCell({
   )
 }
 
+/** Selection checkbox of the header, before the first column. */
 export function ListViewHeaderSelect({
   className,
   ...props

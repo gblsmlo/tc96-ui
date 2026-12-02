@@ -1,0 +1,124 @@
+{
+  "pattern": "records/group",
+  "nodes": [
+    {
+      "id": "RecordPreview",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordPreviewBody",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupItem",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupLink",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupSubgroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupMetrics",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupMetric",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupDivider",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordStatusBadge",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordPreview",
+      "child": "RecordPreviewBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordPreviewBody",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupLink",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupSubgroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupMetrics",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupDivider",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupSubgroup",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupMetrics",
+      "child": "RecordGroupMetric",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupItem",
+      "child": "RecordStatusBadge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupLink",
+      "child": "RecordStatusBadge",
+      "slot": "meta",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-records-group--inside-record-preview"
+}

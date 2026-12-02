@@ -1,6 +1,7 @@
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/** A placeholder block with a moving highlight, shown while content loads. It has no size: give it one with `className`, matching the content it stands for. */
 export function Skeleton({
   className,
   ...props

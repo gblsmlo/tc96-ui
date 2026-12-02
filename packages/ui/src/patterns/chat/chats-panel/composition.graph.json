@@ -1,0 +1,66 @@
+{
+  "pattern": "chat/chats-panel",
+  "nodes": [
+    {
+      "id": "ChatsPanel",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ChatsPanelList",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ChatsPanelItem",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ChatsPanelSkeleton",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ChatsPanelItemSkeleton",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ChatEmptyState",
+      "from": "@tc96/ui/chat/chat-states"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "ChatsPanel",
+      "child": "ChatsPanelList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatsPanel",
+      "child": "ChatsPanelSkeleton",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatsPanel",
+      "child": "ChatEmptyState",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatsPanel",
+      "child": "CollectionToolbar",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatsPanelList",
+      "child": "ChatsPanelItem",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "patterns-chat-chats-panel--default"
+}

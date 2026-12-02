@@ -2,8 +2,13 @@ import { Card } from '@tc96/ui/card'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement } from 'react'
 
+/** Props of `WidgetShell`; the same as `Card`. */
 export interface WidgetShellProps extends ComponentProps<typeof Card> {}
 
+/**
+ * Card frame every widget mounts on, rendered as a `section` with a
+ * transparent border.
+ */
 export function WidgetShell({
   className,
   render = <section />,

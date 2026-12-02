@@ -30,6 +30,7 @@ import type {
   DataTableTableMeta,
 } from './data-table-types'
 
+/** Options of `useDataTable`. Each table state has a value and an `on*Change` pair; without the value the hook keeps it. */
 export interface UseDataTableOptions<TData extends RowData> {
   /** Row data. */
   data: TData[]
@@ -37,45 +38,75 @@ export interface UseDataTableOptions<TData extends RowData> {
   columns: DataTableColumnDef<TData>[]
   /** Stable row identity. Strongly recommended so selection survives reordering. */
   getRowId?: (row: TData, index: number) => string
+  /** Enables row selection. Defaults to false. */
   enableRowSelection?: boolean
+  /** Enables column sorting. Defaults to false. */
   enableSorting?: boolean
   /** Header edges resize columns; the last visible column takes the remaining width. */
   enableColumnResizing?: boolean
+  /** Enables per-column filters. Left to TanStack's default when omitted. */
   enableColumnFilters?: boolean
   /** Enables client-side pagination. */
   enablePagination?: boolean
+  /** Enables the row tree. Pages then count top-level rows and expanded state survives data edits. Defaults to false. */
   enableExpanding?: boolean
+  /** Returns the sub-rows of a row; needed for the row tree. */
   getSubRows?: (row: TData, index: number) => TData[] | undefined
   /** Rows per page when pagination is enabled. Defaults to 10. */
   pageSize?: number
+  /** Controlled sorting state. */
   sorting?: SortingState
+  /** Called when sorting changes. */
   onSortingChange?: (sorting: SortingState) => void
+  /** Controlled global filter value. Matching uses `includesString`. */
   globalFilter?: unknown
+  /** Called when the global filter changes. */
   onGlobalFilterChange?: (globalFilter: unknown) => void
+  /** Controlled per-column filters. */
   columnFilters?: ColumnFiltersState
+  /** Called when the column filters change. */
   onColumnFiltersChange?: (columnFilters: ColumnFiltersState) => void
+  /** Controlled column visibility. */
   columnVisibility?: ColumnVisibilityState
+  /** Called when column visibility changes. */
   onColumnVisibilityChange?: (columnVisibility: ColumnVisibilityState) => void
+  /** Controlled column order. */
   columnOrder?: ColumnOrderState
+  /** Called when the column order changes. */
   onColumnOrderChange?: (columnOrder: ColumnOrderState) => void
+  /** Controlled column pinning. Pinning only orders the columns; cells are not sticky. */
   columnPinning?: ColumnPinningState
+  /** Called when column pinning changes. */
   onColumnPinningChange?: (columnPinning: ColumnPinningState) => void
+  /** Controlled column widths. */
   columnSizing?: ColumnSizingState
+  /** Called when a column is resized. */
   onColumnSizingChange?: (columnSizing: ColumnSizingState) => void
+  /** Controlled row selection by row id. */
   rowSelection?: RowSelectionState
+  /** Called when the row selection changes. */
   onRowSelectionChange?: (rowSelection: RowSelectionState) => void
+  /** Controlled page index and size. */
   pagination?: PaginationState
+  /** Called when the page index or size changes. */
   onPaginationChange?: (pagination: PaginationState) => void
+  /** Controlled expanded rows. */
   expanded?: ExpandedState
+  /** Called when rows expand or collapse. */
   onExpandedChange?: (expanded: ExpandedState) => void
+  /** Row density. Alone it is the initial value; with `onDensityChange` it is controlled. */
   density?: CollectionDensity
+  /** Called when the density changes, for example from the DataGrid density submenu. */
   onDensityChange?: (density: CollectionDensity) => void
+  /** Makes cells editable: sets `DataTableCell` as the default cell and receives each committed edit of a column with `meta.editable`. */
   onCellValueChange?: (change: DataTableCellValueChange) => void
   /** Escape hatch for any TanStack Table option not surfaced above. */
   tableOptions?: Partial<TableOptions<DataTableFeatures, TData>>
 }
 
+/** Result of `useDataTable`. */
 export interface UseDataTableReturn<TData extends RowData> {
+  /** Instance to pass to `<DataTable table={table} />`. */
   table: ReactTable<DataTableFeatures, TData>
 }
 

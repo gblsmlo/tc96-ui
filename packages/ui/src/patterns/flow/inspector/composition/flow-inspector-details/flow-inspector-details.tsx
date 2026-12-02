@@ -6,16 +6,25 @@ import type { ReactNode } from 'react'
 import { useFlowInspectorLabels } from '../../store/flow-inspector-context'
 import type { FlowInspectorLabels } from '../../types'
 
+/** One label and value pair of the details list. */
 export interface FlowInspectorDetail {
+  /** Stable key of the item. */
   id: string
+  /** Label of the item. */
   label: string
+  /** Text value; an item with neither value nor owner is not drawn. */
   value?: ReactNode
+  /** Owner shown with avatar or initials. */
   owner?: { name: string; avatarUrl?: string }
 }
 
+/** Props of `FlowInspectorDetails`. */
 export interface FlowInspectorDetailsProps {
+  /** Class names for the list. */
   className?: string
+  /** Items to show, in order. */
   items: readonly FlowInspectorDetail[]
+  /** Overrides of the default texts. */
   labels?: Partial<FlowInspectorLabels>
 }
 
@@ -28,6 +37,7 @@ function initialsOf(name: string) {
     .join('')
 }
 
+/** Read-only list of the details of a step. */
 export function FlowInspectorDetails({
   className,
   items,

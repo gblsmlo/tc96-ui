@@ -22,23 +22,41 @@ import {
 import { KanbanColumnSettings } from './kanban-column-settings'
 import { SortableKanbanCard } from './sortable-kanban-card'
 
+/** Props of `KanbanColumn`. */
 export interface KanbanColumnProps<TCard = unknown> {
+  /** Column data to render. */
   column: KanbanColumnData<TCard>
+  /** Renders the column collapsed; the settings button stays. */
   collapsed?: boolean
+  /** Called when the collapse switch changes. */
   onCollapsedChange?: (collapsed: boolean) => void
+  /** Returns the card of a record. */
   renderRecord: (card: TCard) => ReactNode
+  /** Stable key of a card. */
   getKey: (card: TCard) => string | number
+  /** Text shown when the column has no cards. */
   emptyGroupLabel?: ReactNode
+  /** Classes merged after the column classes. */
   className?: string
+  /** Drag id of a card; set by the view. */
   getCardDragId?: (card: TCard) => string
+  /** Accessible name of a card. */
   getRecordLabel?: (card: TCard) => string
+  /** Renders skeleton cards. */
   loading?: boolean
+  /** Shape of the skeleton card. */
   loadingAnatomy?: KanbanCardSkeletonAnatomy
+  /** Skeleton cards while loading. */
   loadingCount?: number
+  /** Accessible name of the skeleton cards. */
   loadingLabel?: string
+  /** Replaces the column title. */
   renderGroupTitle?: (column: KanbanColumnData<TCard>) => ReactNode
+  /** Extra content in the header. */
   renderHeaderActions?: (column: KanbanColumnData<TCard>) => ReactNode
+  /** Makes the cards drag and sort. */
   sortableCards?: boolean
+  /** Header actions of the column. */
   actions?: KanbanColumnActions
 }
 
@@ -277,6 +295,7 @@ const KanbanCardContentSlot = memo(function KanbanCardContentSlot<TCard>({
   props: Pick<KanbanColumnCardProps<TCard>, 'card' | 'renderRecord'>,
 ) => ReactNode
 
+/** One column of the board: header, count, actions and cards. */
 export function KanbanColumn<TCard>({
   column: columnData,
   collapsed = false,

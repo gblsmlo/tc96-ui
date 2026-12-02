@@ -5,6 +5,7 @@ import type { RecordStatusListProps } from '../../core'
 import { recordStatusListClassName } from '../../lib/variants'
 import { RecordStatusListContext } from '../../store/status-list-context'
 
+/** A named list of background work with one polite live region that announces status changes of its items. */
 export function RecordStatusList({
   children,
   className,

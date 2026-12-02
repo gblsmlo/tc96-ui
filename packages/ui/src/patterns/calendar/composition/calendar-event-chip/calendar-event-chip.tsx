@@ -6,11 +6,14 @@ import { cn } from '@tc96/utils'
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { ComponentPropsWithoutRef, ReactElement } from 'react'
 
+/** Visual tone of the chip: `neutral`, `primary`, `success`, `warning` or `destructive`. */
 export type CalendarEventChipTone = VariantProps<
   typeof calendarEventChipVariants
 >['tone']
+/** Chip layout: `chip` (single row) or `block` (fills its container). */
 export type CalendarEventChipDisplay = 'block' | 'chip'
 
+/** Class variants of `CalendarEventChip` for `completed`, `display` and `tone`. */
 export const calendarEventChipVariants = cva(
   'relative isolate flex min-w-0 select-none overflow-hidden rounded-md border-s-2 text-start text-xs leading-4 has-focus-visible:ring-2 has-focus-visible:ring-primary [&_[data-calendar-item-action]]:relative [&_[data-calendar-item-action]]:z-10',
   {
@@ -46,6 +49,7 @@ export const calendarEventChipVariants = cva(
   },
 )
 
+/** Props of `CalendarEventChip`. Also accepts `render` and the props of an `article`. */
 export interface CalendarEventChipProps
   extends useRender.ComponentProps<'article'> {
   /** Distinção visual de item concluído (`TASK-044`). */
@@ -56,11 +60,15 @@ export interface CalendarEventChipProps
   tone?: CalendarEventChipTone
 }
 
+/** Props of `CalendarEventChipTime`: those of a `time`. */
 export type CalendarEventChipTimeProps = ComponentPropsWithoutRef<'time'>
+/** Props of `CalendarEventChipTitle`: those of a `span`. */
 export type CalendarEventChipTitleProps = ComponentPropsWithoutRef<'span'>
+/** Props of `CalendarEventChipOpenTrigger`: those of a `button`. */
 export type CalendarEventChipOpenTriggerProps =
   ComponentPropsWithoutRef<'button'>
 
+/** Calendar item as a compact `article`, with a tone stripe and a completed state. Compose it with the Time, Title and OpenTrigger parts. */
 export function CalendarEventChip({
   className,
   completed = false,
@@ -87,6 +95,7 @@ export function CalendarEventChip({
   })
 }
 
+/** Start time of the chip; keeps its width and is dimmed. */
 export function CalendarEventChipTime({
   className,
   ...props
@@ -103,6 +112,7 @@ export function CalendarEventChipTime({
   )
 }
 
+/** Title of the chip; truncates and takes the remaining width. */
 export function CalendarEventChipTitle({
   className,
   ...props

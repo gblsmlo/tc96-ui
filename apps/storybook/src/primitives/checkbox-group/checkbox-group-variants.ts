@@ -10,10 +10,4 @@ export const frameworkValues: FrameworkValue[] = frameworks.map(
   ({ value }) => value,
 )
 
-export const frameworkLabels: Record<FrameworkValue, string> = {
-  astro: 'Astro',
-  next: 'Next.js',
-  vite: 'Vite',
-}
-
 export const disabledFramework: FrameworkValue = 'astro'

@@ -8,13 +8,19 @@ import type { DataTableFeatures } from './data-table-features'
 
 const DEFAULT_INDENT_PX = 20
 
+/** Props of `DataTableExpandToggle`. */
 export interface DataTableExpandToggleProps<TData extends RowData> {
+  /** Cell content rendered after the toggle. */
   children?: ReactNode
+  /** Accessible name of the toggle button, from the row and whether it is expanded. */
   getLabel: (row: Row<DataTableFeatures, TData>, expanded: boolean) => string
+  /** Indent in pixels per depth level. Defaults to 20. */
   indent?: number
+  /** Row the toggle expands or collapses. */
   row: Row<DataTableFeatures, TData>
 }
 
+/** First-cell wrapper of a row tree: indents by the row depth and shows a caret button with `aria-expanded` when the row has sub-rows. */
 export function DataTableExpandToggle<TData extends RowData>({
   children,
   getLabel,

@@ -1,6 +1,7 @@
 import type { FlowRunStatus } from '../../canvas/core'
 import type { FlowInspectorTab } from '../core'
 
+/** Texts of the inspector parts, in pt-BR by default. */
 export interface FlowInspectorLabels {
   title: string
   close: string

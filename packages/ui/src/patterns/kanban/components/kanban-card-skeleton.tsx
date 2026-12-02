@@ -14,26 +14,35 @@ import {
   KanbanCardTitle,
 } from '../../kanban-card/components/kanban-card'
 
+/** The parts of the card the skeleton mirrors. */
 export interface KanbanCardSkeletonAnatomy {
+  /** Draws the assignee placeholder in the footer. */
   assignee?: boolean
+  /** Number of count placeholders in the footer. */
   counts?: number
+  /** Lines of the description placeholder. */
   descriptionLines?: number
+  /** Number of field rows in the body. */
   fields?: number
+  /** Draws the action menu placeholder. */
   menu?: boolean
 }
 
+/** Props of `KanbanCardSkeleton`. */
 export interface KanbanCardSkeletonProps
   extends KanbanCardSkeletonAnatomy,
     Omit<
       KanbanCardProps,
       'aria-busy' | 'aria-label' | 'children' | 'role' | 'title'
     > {
+  /** Accessible name of the busy skeleton. */
   label?: string
 }
 
 const descriptionWidths = ['w-full', 'w-4/5', 'w-2/3'] as const
 const valueWidths = ['w-20', 'w-16', 'w-24'] as const
 
+/** A loading placeholder with the height of the loaded card. */
 export function KanbanCardSkeleton({
   assignee = true,
   className,

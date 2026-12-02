@@ -1,6 +1,4 @@
-export const switchSizeNames = ['default', 'small'] as const
-
-export type SwitchSizeName = (typeof switchSizeNames)[number]
+export type SwitchSizeName = 'default' | 'small'
 
 export const switchSizeClasses: Record<SwitchSizeName, string | undefined> = {
   default: undefined,

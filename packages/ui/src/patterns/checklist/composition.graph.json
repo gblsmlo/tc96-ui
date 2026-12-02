@@ -1,0 +1,6 @@
+{
+  "pattern": "checklist",
+  "nodes": [{ "id": "Checklist", "from": "@tc96/ui/patterns" }],
+  "edges": [],
+  "reference": "patterns-checklist--default"
+}

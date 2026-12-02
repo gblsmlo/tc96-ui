@@ -1,0 +1,57 @@
+{
+  "pattern": "list",
+  "nodes": [
+    { "id": "List", "from": "@tc96/ui/patterns" },
+    { "id": "Button", "from": "@tc96/ui/button" },
+    { "id": "Menu", "from": "@tc96/ui/menu" },
+    { "id": "RadioGroup", "from": "@tc96/ui/radio-group" },
+    { "id": "Radio", "from": "@tc96/ui/radio-group" },
+    { "id": "CheckboxGroup", "from": "@tc96/ui/checkbox-group" },
+    { "id": "Checkbox", "from": "@tc96/ui/checkbox" }
+  ],
+  "edges": [
+    {
+      "parent": "List",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List",
+      "child": "Menu",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "List",
+      "child": "Radio",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "List",
+      "child": "Radio",
+      "slot": "leading",
+      "cardinality": "one"
+    },
+    {
+      "parent": "List",
+      "child": "Checkbox",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RadioGroup",
+      "child": "List",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CheckboxGroup",
+      "child": "List",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "patterns-list--default"
+}

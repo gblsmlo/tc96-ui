@@ -7,24 +7,44 @@ import {
   type CollectionPaginationProps,
 } from '../../collection-pagination/components/collection-pagination'
 
+/** Structural table `DataGridPagination` reads. */
 export interface PaginatedTable {
+  /** Store holding the pagination state. */
   readonly store: { readonly state: { pagination: PaginationState } }
+  /** Total number of pages. */
   getPageCount: () => number
+  /** Total number of rows across pages. */
   getRowCount: () => number
+  /** Moves to a zero-based page. */
   setPageIndex: (pageIndex: number) => void
+  /** Enables the page size selector when present. */
   setPageSize?: (pageSize: number) => void
 }
 
+/** Props of `DataGridPagination`; other props go to the root `div`. */
 export interface DataGridPaginationProps
   extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Accessible names of the page buttons. */
   buttonLabels?: CollectionPaginationProps['buttonLabels']
+  /** Formats the visible range text. */
   formatRange?: CollectionPaginationProps['formatRange']
+  /** Accessible name of the pagination. Defaults to `Paginação da tabela`. */
   label?: string
+  /**
+   * Label of the page size selector. The selector shows only with this,
+   * `pageSizeOptions` and a table that has `setPageSize`.
+   */
   pageSizeLabel?: string
+  /** Page sizes offered by the selector. */
   pageSizeOptions?: readonly number[]
+  /** Table whose pagination state and row count are shown. */
   table: PaginatedTable
 }
 
+/**
+ * Page navigation and range summary for a paginated table. A page size change
+ * returns to page one.
+ */
 export function DataGridPagination({
   buttonLabels,
   formatRange,

@@ -12,7 +12,6 @@ import {
   EditableToolbar,
   EditableTrigger,
 } from '@tc96/ui/patterns'
-import { useState } from 'react'
 import type { EditableControls } from './editable-controls.ts'
 
 type RootProps = Omit<
@@ -80,17 +79,3 @@ export const ComposedEditable = ({
     )}
   </Editable>
 )
-
-interface StatefulEditableProps
-  extends Omit<EditableProps, 'defaultValue' | 'onValueChange' | 'value'> {
-  initialValue: string
-}
-
-export const StatefulEditable = ({
-  initialValue,
-  ...props
-}: Readonly<StatefulEditableProps>) => {
-  const [value, setValue] = useState(initialValue)
-
-  return <Editable {...props} onValueChange={setValue} value={value} />
-}

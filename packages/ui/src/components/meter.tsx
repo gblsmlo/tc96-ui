@@ -4,6 +4,11 @@ import { Meter as MeterPrimitive } from "@base-ui/react/meter";
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/**
+ * A graphical display of a value within a known range, as a `div` with `role="meter"`.
+ * With no children it renders a `MeterTrack` holding a `MeterIndicator`; children replace that default, so compose `MeterLabel`, `MeterValue` and the track yourself.
+ * Name it with `MeterLabel` or `aria-label`; the value text is announced through `aria-valuetext`.
+ */
 export function Meter({
   className,
   children,
@@ -25,6 +30,7 @@ export function Meter({
   );
 }
 
+/** The visible name of the meter, in `font-medium`. Wires `aria-labelledby` on the meter. */
 export function MeterLabel({
   className,
   ...props
@@ -38,6 +44,7 @@ export function MeterLabel({
   );
 }
 
+/** The full-range bar, 8px high with `bg-input`; holds the `MeterIndicator`. */
 export function MeterTrack({
   className,
   ...props
@@ -51,6 +58,7 @@ export function MeterTrack({
   );
 }
 
+/** The filled part of the track, as wide as the share of the range, in `bg-primary`. */
 export function MeterIndicator({
   className,
   ...props
@@ -64,6 +72,7 @@ export function MeterIndicator({
   );
 }
 
+/** The formatted value in `tabular-nums`. Hidden from assistive technology: the meter announces `aria-valuetext` instead. */
 export function MeterValue({
   className,
   ...props

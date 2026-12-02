@@ -42,28 +42,51 @@ import {
   type DataGridConditionValueLabels,
 } from './data-grid-condition-value'
 
+/** A condition field with an optional icon for its chip. */
 export interface DataGridConditionFilterField extends DataGridConditionField {
+  /** Icon shown before the field label in the chip. */
   icon?: ReactNode
 }
 
+/**
+ * Every text `DataGridConditionFilters` renders; the consumer supplies all of
+ * them.
+ */
 export interface DataGridConditionFilterLabels
   extends DataGridConditionValueLabels {
+  /** Label of the button that opens the fields menu. */
   addFilter: string
+  /** Label of the button that removes every condition. */
   clearFilters: string
+  /** Accessible name of a condition chip, given its field label. */
   condition: (field: string) => string
+  /** Accessible name of the chip actions button, given its field label. */
   conditionActions: (field: string) => string
+  /** Text shown when the field search matches nothing. */
   noFields: string
+  /** Label of the menu item that removes one condition. */
   removeCondition: string
+  /** Placeholder and name of the field search. */
   searchFields: string
 }
 
+/** Props of `DataGridConditionFilters`; other props go to the root `div`. */
 export interface DataGridConditionFiltersProps
   extends Omit<ComponentProps<'div'>, 'children' | 'onChange'> {
+  /** Current conditions. The component keeps no copy. */
   conditions: readonly DataGridCondition[]
+  /** Fields the user can filter by, with kind, label and options. */
   fields: readonly DataGridConditionFilterField[]
+  /** Formats a stored value for display, given its field. */
   formatValue?: (field: DataGridConditionField, value: string) => string
+  /** Texts of the toolbar and of the value editor. */
   labels: DataGridConditionFilterLabels
+  /**
+   * Called with the full next list of conditions after any add, edit, remove
+   * or clear.
+   */
   onConditionsChange: (conditions: DataGridCondition[]) => void
+  /** Display text of each operator. */
   operatorLabels: Record<DataGridConditionOperator, string>
 }
 
@@ -151,6 +174,11 @@ function ConditionChip({
   )
 }
 
+/**
+ * Toolbar of filter chips (field, operator, value) with a searchable menu to
+ * add conditions and a clear button. Pair it with
+ * `createDataGridConditionFilterFn`.
+ */
 export function DataGridConditionFilters({
   className,
   conditions,

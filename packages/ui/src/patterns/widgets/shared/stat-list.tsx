@@ -1,16 +1,23 @@
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 
+/** One label and value pair of a `StatList`. */
 export interface WidgetStat {
+  /** Stable key of the stat. */
   id: string
+  /** Name of the figure. */
   label: ReactNode
+  /** Figure shown under the label. */
   value: ReactNode
 }
 
+/** Props of `StatList`. */
 export interface StatListProps extends Omit<ComponentProps<'dl'>, 'children'> {
+  /** Stats in display order. */
   stats: readonly WidgetStat[]
 }
 
+/** Row of label and value pairs separated by thin dividers. */
 export function StatList({
   className,
   stats,

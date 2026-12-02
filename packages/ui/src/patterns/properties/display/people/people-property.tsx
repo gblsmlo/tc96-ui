@@ -28,26 +28,42 @@ import {
   type PersonPropertyOption,
 } from '../person/person-option-content'
 
+/** Props of `PeopleProperty`. */
 export interface PeoplePropertyProps<TValue extends string = string> {
+  /** Ids of the chosen people. */
   value: readonly TValue[]
+  /** People that can be chosen. */
   options: readonly PersonPropertyOption<TValue>[]
+  /** Called with the next ids and a context that carries `added`, `removed` and `previousValue`; runs instead of `onValueChange` when both are set. */
   action?: (
     value: readonly TValue[],
     context: PropertyListChangeContext<PersonPropertyOption<TValue>, TValue>,
   ) => void
+  /** Accessible name. The trigger reads `<ariaLabel>: <value>` and a read-only value reads as an image with this name. */
   ariaLabel?: string
+  /** Classes added to the root element. */
   className?: string
+  /** Disables the trigger so it does not open or change. */
   disabled?: boolean
+  /** `chips` shows a chip per person; `stack` shows an avatar stack. */
   display?: 'chips' | 'stack'
+  /** Moves the popup against its trigger; each field wins over the display's default. */
   dropdownPlacement?: PropertyMultiSelectDropdownPlacement
+  /** Shows the loading text in the list while the options load. */
   isLoading?: boolean
+  /** Overrides the default texts, merged key by key over `defaultPropertyLabels`. */
   labels?: Partial<PeoplePropertyLabels>
+  /** Text shown while there is no value; it also names the empty add button. */
   placeholder?: string
+  /** Shows the value without letting it change. */
   readOnly?: boolean
+  /** `badge` fills the surface; `plain` draws inline text with no fill. */
   variant?: PropertyVariant
+  /** Called with the next ids. */
   onValueChange?: (value: readonly TValue[]) => void
 }
 
+/** Several people as chips or an avatar stack, with a filterable list to add and remove them. */
 export function PeopleProperty<TValue extends string = string>({
   action,
   ariaLabel = defaultPropertyAriaLabels.people,

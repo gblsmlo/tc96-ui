@@ -21,6 +21,7 @@ const kindIcons = {
   trigger: LightningIcon,
 } as const
 
+/** Draggable button of one step type; a click calls `onAdd`. */
 export function FlowStepLibraryItem({
   collapsed = false,
   disabled = false,

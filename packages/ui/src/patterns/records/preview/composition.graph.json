@@ -1,0 +1,82 @@
+{
+  "pattern": "records/preview",
+  "nodes": [
+    {
+      "id": "RecordPreview",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordPreviewFrame",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordPreviewBody",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordPreviewCover",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordPreviewRegister",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordPreviewDecisions",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupRow",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordPreview",
+      "child": "RecordPreviewBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordPreviewFrame",
+      "child": "RecordPreviewBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordPreviewFrame",
+      "child": "RecordPreviewDecisions",
+      "slot": "footer",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordPreviewBody",
+      "child": "RecordPreviewCover",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordPreviewBody",
+      "child": "RecordPreviewRegister",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordPreviewBody",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "patterns-records-preview--with-group"
+}

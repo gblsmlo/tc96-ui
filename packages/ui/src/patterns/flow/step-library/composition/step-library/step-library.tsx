@@ -15,6 +15,7 @@ import {
 import type { FlowStepLibraryProps } from '../../types'
 import { FlowStepLibraryGroup } from '../step-library-group/step-library-group'
 
+/** Panel of draggable step types grouped by label, with a footer slot for the last run. */
 export function FlowStepLibrary({
   children,
   className,

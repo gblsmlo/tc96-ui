@@ -13,7 +13,9 @@ import { cn } from "@tc96/utils";
 import { Button } from "@tc96/ui/button";
 import { ScrollArea } from "@tc96/ui/scroll-area";
 
-type DrawerPosition = "right" | "left" | "top" | "bottom";
+export type DrawerPosition = "right" | "left" | "top" | "bottom";
+
+export type DrawerVariant = "default" | "straight" | "inset";
 
 const DrawerContext: React.Context<{ position: DrawerPosition }> =
   createContext<{ position: DrawerPosition }>({
@@ -30,16 +32,21 @@ const directionMap: Record<
   top: "up",
 };
 
+/** Creates a handle that links a detached `DrawerTrigger` to a `Drawer` placed elsewhere. */
 export const DrawerCreateHandle: typeof DrawerPrimitive.createHandle =
   DrawerPrimitive.createHandle;
 
+export interface DrawerProps extends DrawerPrimitive.Root.Props {
+  /** The edge the drawer opens from. Sets the default `swipeDirection` that dismisses it and the placement of `DrawerPopup`, `DrawerSwipeArea` and `DrawerBar`. */
+  position?: DrawerPosition;
+}
+
+/** Root of a panel that slides in from an edge and is dismissed by swiping it back. Holds the open state; renders no element. Opens as a modal dialog. */
 export function Drawer({
   swipeDirection,
   position = "bottom",
   ...props
-}: DrawerPrimitive.Root.Props & {
-  position?: DrawerPosition;
-}): React.ReactElement {
+}: DrawerProps): React.ReactElement {
   return (
     <DrawerContext.Provider value={{ position }}>
       <DrawerPrimitive.Root
@@ -50,28 +57,35 @@ export function Drawer({
   );
 }
 
+/** Portal that mounts the drawer parts outside the current tree. `DrawerPopup` already wraps itself in one. */
 export const DrawerPortal: typeof DrawerPrimitive.Portal =
   DrawerPrimitive.Portal;
 
+/** The button that opens the drawer. Pass `handle` to detach it from `Drawer`. */
 export function DrawerTrigger(
   props: DrawerPrimitive.Trigger.Props,
 ): React.ReactElement {
   return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />;
 }
 
+/** A button that closes the drawer. Use `render` to show it as a `Button`. */
 export function DrawerClose(
   props: DrawerPrimitive.Close.Props,
 ): React.ReactElement {
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />;
 }
 
+export interface DrawerSwipeAreaProps extends DrawerPrimitive.SwipeArea.Props {
+  /** The edge that hosts the area. Defaults to the `position` of `Drawer`. */
+  position?: DrawerPosition;
+}
+
+/** A 32px strip on the edge of the screen that opens the drawer when the user swipes from it. */
 export function DrawerSwipeArea({
   className,
   position: positionProp,
   ...props
-}: DrawerPrimitive.SwipeArea.Props & {
-  position?: DrawerPosition;
-}): React.ReactElement {
+}: DrawerSwipeAreaProps): React.ReactElement {
   const { position: contextPosition } = useContext(DrawerContext);
   const position = positionProp ?? contextPosition;
 
@@ -91,6 +105,7 @@ export function DrawerSwipeArea({
   );
 }
 
+/** The dimmed, blurred layer behind the drawer; it fades as the drawer is swiped. `DrawerPopup` renders it. */
 export function DrawerBackdrop({
   className,
   ...props
@@ -107,15 +122,20 @@ export function DrawerBackdrop({
   );
 }
 
+export interface DrawerViewportProps extends DrawerPrimitive.Viewport.Props {
+  /** The edge the popup is pinned to. */
+  position?: DrawerPosition;
+  /** `"inset"` adds a 16px gap around the popup from 640px up. */
+  variant?: DrawerVariant;
+}
+
+/** The fixed layer that holds the popup and places it on its `position`. `DrawerPopup` renders it. */
 export function DrawerViewport({
   className,
   position,
   variant = "default",
   ...props
-}: DrawerPrimitive.Viewport.Props & {
-  position?: DrawerPosition;
-  variant?: "default" | "straight" | "inset";
-}): React.ReactElement {
+}: DrawerViewportProps): React.ReactElement {
   return (
     <DrawerPrimitive.Viewport
       className={cn(
@@ -138,6 +158,24 @@ export function DrawerViewport({
   );
 }
 
+export interface DrawerPopupProps extends DrawerPrimitive.Popup.Props {
+  /** Shows the close button at the top end, labelled "Close". Off by default, since the drawer is dismissed by swiping. */
+  showCloseButton?: boolean;
+  /** The edge the popup sits on. Defaults to the `position` of `Drawer`. */
+  position?: DrawerPosition;
+  /** `"default"` and `"inset"` round the corners that face the page; `"straight"` keeps them square and turns off the stacking scale of nested drawers. `"inset"` floats the popup 16px from the edges from 640px up. */
+  variant?: DrawerVariant;
+  /** Shows the drag bar on the edge that faces the page. */
+  showBar?: boolean;
+  /** Props for the portal the popup renders into. */
+  portalProps?: DrawerPrimitive.Portal.Props;
+}
+
+/**
+ * The drawer itself: a portal with the backdrop, the viewport and a popup that follows the swipe.
+ * A flex column that takes `DrawerHeader`, `DrawerPanel` and `DrawerFooter`. A bottom drawer reserves room for the virtual keyboard.
+ * Drawers opened inside it stack behind it, scaled down. Named by `DrawerTitle` and described by `DrawerDescription`; focus stays inside.
+ */
 export function DrawerPopup({
   className,
   children,
@@ -147,13 +185,7 @@ export function DrawerPopup({
   showBar = false,
   portalProps,
   ...props
-}: DrawerPrimitive.Popup.Props & {
-  showCloseButton?: boolean;
-  position?: DrawerPosition;
-  variant?: "default" | "straight" | "inset";
-  showBar?: boolean;
-  portalProps?: DrawerPrimitive.Portal.Props;
-}): React.ReactElement {
+}: DrawerPopupProps): React.ReactElement {
   const { position: contextPosition } = useContext(DrawerContext);
   const position = positionProp ?? contextPosition;
 
@@ -237,14 +269,18 @@ export function DrawerPopup({
   );
 }
 
+export interface DrawerHeaderProps extends useRender.ComponentProps<"div"> {
+  /** Lets the user select the text of the header. Off by default, so dragging the header swipes the drawer. */
+  allowSelection?: boolean;
+}
+
+/** Stacks the title and the description above the panel. Renders a `div`; change it with `render`. */
 export function DrawerHeader({
   className,
   allowSelection = false,
   render,
   ...props
-}: useRender.ComponentProps<"div"> & {
-  allowSelection?: boolean;
-}): React.ReactElement {
+}: DrawerHeaderProps): React.ReactElement {
   const defaultProps = {
     className: cn(
       "flex flex-col gap-2 p-6 in-[[data-slot=drawer-popup]:has([data-slot=drawer-panel])]:pb-3 max-sm:pb-4",
@@ -261,16 +297,21 @@ export function DrawerHeader({
   });
 }
 
+export interface DrawerFooterProps extends useRender.ComponentProps<"div"> {
+  /** `"default"` draws a top border on a muted background; `"bare"` leaves the footer without either. */
+  variant?: "default" | "bare";
+  /** Lets the user select the text of the footer. Turn it off so dragging the footer swipes the drawer. */
+  allowSelection?: boolean;
+}
+
+/** The actions row, pinned to the bottom of the popup and padded for the safe area. Renders a `div`; change it with `render`. */
 export function DrawerFooter({
   className,
   variant = "default",
   allowSelection = true,
   render,
   ...props
-}: useRender.ComponentProps<"div"> & {
-  variant?: "default" | "bare";
-  allowSelection?: boolean;
-}): React.ReactElement {
+}: DrawerFooterProps): React.ReactElement {
   const defaultProps = {
     className: cn(
       "flex flex-col-reverse gap-2 px-6 pb-(--safe-area-inset-bottom,0px) sm:flex-row sm:justify-end",
@@ -291,6 +332,7 @@ export function DrawerFooter({
   });
 }
 
+/** The heading that names the drawer for assistive technology. */
 export function DrawerTitle({
   className,
   ...props
@@ -304,6 +346,7 @@ export function DrawerTitle({
   );
 }
 
+/** Supporting text that describes the drawer for assistive technology. */
 export function DrawerDescription({
   className,
   ...props
@@ -317,6 +360,16 @@ export function DrawerDescription({
   );
 }
 
+export interface DrawerPanelProps extends useRender.ComponentProps<"div"> {
+  /** Fades the edge of the panel that has more content to scroll to. Only applies while `scrollable`. */
+  scrollFade?: boolean;
+  /** Wraps the content in a `ScrollArea`. Turn it off so the panel grows with its content and the drawer takes the swipe. */
+  scrollable?: boolean;
+  /** Lets the user select the text of the panel. Turn it off so dragging the panel swipes the drawer. */
+  allowSelection?: boolean;
+}
+
+/** The body between the header and the footer. Scrolls on its own by default, while the header and footer stay in place. Renders a `div`; change it with `render`. */
 export function DrawerPanel({
   className,
   scrollFade = true,
@@ -324,11 +377,7 @@ export function DrawerPanel({
   allowSelection = true,
   render,
   ...props
-}: useRender.ComponentProps<"div"> & {
-  scrollFade?: boolean;
-  scrollable?: boolean;
-  allowSelection?: boolean;
-}): React.ReactElement {
+}: DrawerPanelProps): React.ReactElement {
   const defaultProps = {
     className: cn(
       "p-6 in-[[data-slot=drawer-popup]:has([data-slot=drawer-header])]:pt-1 in-[[data-slot=drawer-popup]:has([data-slot=drawer-footer]:not(.border-t))]:pb-1",
@@ -345,7 +394,6 @@ export function DrawerPanel({
   });
 
   if (scrollable) {
-    // The popup reserves keyboard space; extra viewport padding would overflow the panel.
     return (
       <ScrollArea
         className="touch-auto *:data-[slot=scroll-area-viewport]:pb-0!"
@@ -360,14 +408,18 @@ export function DrawerPanel({
   return content;
 }
 
+export interface DrawerBarProps extends useRender.ComponentProps<"div"> {
+  /** The edge the bar sits on. Defaults to the `position` of `Drawer`. */
+  position?: DrawerPosition;
+}
+
+/** The drag handle on the edge of the popup, hidden from assistive technology. `DrawerPopup` renders it when `showBar` is on. */
 export function DrawerBar({
   className,
   position: positionProp,
   render,
   ...props
-}: useRender.ComponentProps<"div"> & {
-  position?: DrawerPosition;
-}): React.ReactElement {
+}: DrawerBarProps): React.ReactElement {
   const { position: contextPosition } = useContext(DrawerContext);
   const position = positionProp ?? contextPosition;
   const horizontal = position === "left" || position === "right";
@@ -394,9 +446,11 @@ export function DrawerBar({
   });
 }
 
+/** Marks the region where pointer drags select text instead of swiping the drawer. `DrawerHeader`, `DrawerPanel` and `DrawerFooter` wrap themselves in it when `allowSelection` is on. */
 export const DrawerContent: typeof DrawerPrimitive.Content =
   DrawerPrimitive.Content;
 
+/** A `nav` that lays out menu rows inside a drawer, with a negative margin that lines the rows up with the panel text. */
 export function DrawerMenu({
   className,
   render,
@@ -414,15 +468,19 @@ export function DrawerMenu({
   });
 }
 
+export interface DrawerMenuItemProps extends useRender.ComponentProps<"button"> {
+  /** `"destructive"` colors the row for an action that removes something. */
+  variant?: "default" | "destructive";
+}
+
+/** A row of the menu that runs an action. Renders a `button`; change it with `render`. */
 export function DrawerMenuItem({
   className,
   variant = "default",
   render,
   disabled,
   ...props
-}: useRender.ComponentProps<"button"> & {
-  variant?: "default" | "destructive";
-}): React.ReactElement {
+}: DrawerMenuItemProps): React.ReactElement {
   const defaultProps = {
     className: cn(
       "flex min-h-9 w-full cursor-default select-none items-center gap-2 rounded-sm px-2 py-1 text-base text-foreground outline-none hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-64 data-[variant=destructive]:text-destructive-foreground sm:min-h-8 sm:text-sm [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg:not([class*='size-'])]:size-4.5 sm:[&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:-mx-0.5 [&>svg]:shrink-0",
@@ -441,6 +499,7 @@ export function DrawerMenuItem({
   });
 }
 
+/** A 1px line between groups of rows. */
 export function DrawerMenuSeparator({
   className,
   render,
@@ -458,6 +517,7 @@ export function DrawerMenuSeparator({
   });
 }
 
+/** Groups related rows. Pair it with `DrawerMenuGroupLabel`. */
 export function DrawerMenuGroup({
   className,
   render,
@@ -475,6 +535,7 @@ export function DrawerMenuGroup({
   });
 }
 
+/** The small caption that names a group of rows. */
 export function DrawerMenuGroupLabel({
   className,
   render,
@@ -495,6 +556,7 @@ export function DrawerMenuGroupLabel({
   });
 }
 
+/** A row that opens a nested drawer, with a caret at the end. */
 export function DrawerMenuTrigger({
   className,
   children,
@@ -515,6 +577,15 @@ export function DrawerMenuTrigger({
   );
 }
 
+export interface DrawerMenuCheckboxItemProps
+  extends CheckboxPrimitive.Root.Props {
+  /** `"default"` shows a check at the start; `"switch"` shows a switch at the end. */
+  variant?: "default" | "switch";
+  /** Replaces the root element. */
+  render?: React.ReactElement;
+}
+
+/** A row that toggles an option. Shows a check mark or a switch, depending on `variant`. */
 export function DrawerMenuCheckboxItem({
   className,
   children,
@@ -525,10 +596,7 @@ export function DrawerMenuCheckboxItem({
   disabled,
   render,
   ...props
-}: CheckboxPrimitive.Root.Props & {
-  variant?: "default" | "switch";
-  render?: React.ReactElement;
-}): React.ReactElement {
+}: DrawerMenuCheckboxItemProps): React.ReactElement {
   return (
     <CheckboxPrimitive.Root
       checked={checked}
@@ -580,6 +648,7 @@ export function DrawerMenuCheckboxItem({
   );
 }
 
+/** Holds a set of `DrawerMenuRadioItem` rows of which one is chosen. */
 export function DrawerMenuRadioGroup({
   className,
   ...props
@@ -593,6 +662,14 @@ export function DrawerMenuRadioGroup({
   );
 }
 
+export interface DrawerMenuRadioItemProps extends RadioPrimitive.Root.Props {
+  /** The value this row stands for in its `DrawerMenuRadioGroup`. */
+  value: string;
+  /** Replaces the root element. */
+  render?: React.ReactElement;
+}
+
+/** A row that chooses one value of its group, with a check at the start of the chosen one. */
 export function DrawerMenuRadioItem({
   className,
   children,
@@ -600,10 +677,7 @@ export function DrawerMenuRadioItem({
   disabled,
   render,
   ...props
-}: RadioPrimitive.Root.Props & {
-  value: string;
-  render?: React.ReactElement;
-}): React.ReactElement {
+}: DrawerMenuRadioItemProps): React.ReactElement {
   return (
     <RadioPrimitive.Root
       className={cn(

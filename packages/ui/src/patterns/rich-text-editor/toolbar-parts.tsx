@@ -66,6 +66,7 @@ const markIcon = {
   underline: TextUnderlineIcon,
 } as const satisfies Record<RichTextMark, PhosphorIcon>
 
+/** Icon of each block type, shared by the toolbar and the `/` menu. */
 export const blockIcon = {
   blockquote: QuotesIcon,
   h1: TextHOneIcon,
@@ -102,6 +103,7 @@ const extraBlockNodeType = {
   todo: 'action_item',
 } as const satisfies Record<RichTextExtraBlock, string>
 
+/** Unstyled toolbar root with roving focus, for a fixed toolbar built inside the editor. */
 export function RichTextToolbar({
   className,
   ...props
@@ -117,6 +119,7 @@ export function RichTextToolbar({
   )
 }
 
+/** Icon toggle button for a toolbar; it keeps the editor selection when pressed. */
 export function RichTextToolbarToggle({
   disabled = false,
   icon: Icon,
@@ -124,10 +127,15 @@ export function RichTextToolbarToggle({
   onToggle,
   pressed,
 }: Readonly<{
+  /** Disables the button. Defaults to `false`. */
   disabled?: boolean
+  /** Icon shown inside the button. */
   icon: PhosphorIcon
+  /** Accessible name of the button. */
   label: string
+  /** Called, with no arguments, when the button is pressed or released. */
   onToggle: () => void
+  /** Whether the button is shown as active. */
   pressed: boolean
 }>): ReactElement {
   return (
@@ -148,10 +156,16 @@ export function RichTextToolbarToggle({
   )
 }
 
+/** Toggle that applies or removes a text mark on the selection and shows whether it is active. */
 export function RichTextMarkButton({
   label,
   mark,
-}: Readonly<{ label: string; mark: RichTextMark }>): ReactElement {
+}: Readonly<{
+  /** Accessible name of the button. */
+  label: string
+  /** Mark the button toggles. */
+  mark: RichTextMark
+}>): ReactElement {
   const { props } = useMarkToolbarButton(
     useMarkToolbarButtonState({ nodeType: mark }),
   )
@@ -166,10 +180,16 @@ export function RichTextMarkButton({
   )
 }
 
+/** Toggle that turns the selected block into the given type, or back into a paragraph. */
 export function RichTextBlockButton({
   block,
   label,
-}: Readonly<{ block: RichTextBlockWithTitle; label: string }>): ReactElement {
+}: Readonly<{
+  /** Block type the button toggles. */
+  block: RichTextBlockWithTitle
+  /** Accessible name of the button. */
+  label: string
+}>): ReactElement {
   const editor = useEditorRef()
   const pressed = useEditorSelector(
     (current) => current.api.some({ match: { type: block } }),
@@ -189,10 +209,16 @@ export function RichTextBlockButton({
   )
 }
 
+/** Toggle that inserts or removes an extra block (callout, code, date, divider, image, table, to-do) at the selection. */
 export function RichTextExtraBlockButton({
   block,
   label,
-}: Readonly<{ block: RichTextExtraBlock; label: string }>): ReactElement {
+}: Readonly<{
+  /** Extra block the button toggles. */
+  block: RichTextExtraBlock
+  /** Accessible name of the button. */
+  label: string
+}>): ReactElement {
   const editor = useEditorRef()
   const type = extraBlockNodeType[block]
   const pressed = useEditorSelector(
@@ -213,10 +239,16 @@ export function RichTextExtraBlockButton({
   )
 }
 
+/** Toggle that aligns the selected block; a block with no alignment counts as `left`. */
 export function RichTextAlignButton({
   alignment,
   label,
-}: Readonly<{ alignment: RichTextAlignment; label: string }>): ReactElement {
+}: Readonly<{
+  /** Alignment the button sets. */
+  alignment: RichTextAlignment
+  /** Accessible name of the button. */
+  label: string
+}>): ReactElement {
   const editor = useEditorRef()
   const pressed = useEditorSelector(
     (current) => {
@@ -240,10 +272,16 @@ export function RichTextAlignButton({
   )
 }
 
+/** Undo or redo button, disabled while the history has nothing to do. */
 export function RichTextHistoryButton({
   action,
   label,
-}: Readonly<{ action: 'redo' | 'undo'; label: string }>): ReactElement {
+}: Readonly<{
+  /** Whether the button undoes or redoes the last change. */
+  action: 'redo' | 'undo'
+  /** Accessible name of the button. */
+  label: string
+}>): ReactElement {
   const editor = useEditorRef()
   const available = useEditorSelector(
     (current) =>
@@ -276,15 +314,20 @@ export function RichTextHistoryButton({
 
 type BlockType = RichTextBlockWithTitle | 'p'
 
+/** Select that shows the type of the current block and turns it into another one, or into a paragraph. */
 export function RichTextBlockSelect({
   blockLabels,
   blocks = RICH_TEXT_BLOCKS,
   label,
   paragraphLabel,
 }: Readonly<{
+  /** Option text of each block type. */
   blockLabels: Readonly<Partial<Record<RichTextBlockWithTitle, string>>>
+  /** Block types offered besides the paragraph. Defaults to `RICH_TEXT_BLOCKS`. */
   blocks?: readonly RichTextBlockWithTitle[]
+  /** Accessible name of the select. */
   label: string
+  /** Option text of the paragraph. */
   paragraphLabel: string
 }>): ReactElement {
   const editor = useEditorRef()

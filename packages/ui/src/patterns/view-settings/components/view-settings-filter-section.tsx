@@ -14,16 +14,24 @@ import type { ReactNode } from 'react'
 import { ViewSettingsSection } from './view-settings'
 
 export interface ViewSettingsFilterOption {
+  /** Icon of the option. */
   icon?: ReactNode
+  /** Text of the option. */
   label: string
+  /** Value stored when the option is checked. */
   value: string
 }
 
 export interface ViewSettingsFilter {
+  /** Text of the item that clears this filter. */
   allLabel: string
+  /** Icon of the filter submenu. */
   icon?: PhosphorIcon
+  /** Key of the filter in the values record. */
   id: string
+  /** Text of the filter submenu. */
   label: string
+  /** Options the user can check. */
   options: readonly ViewSettingsFilterOption[]
 }
 
@@ -32,9 +40,13 @@ export type ViewSettingsFilterValues = Readonly<
 >
 
 export interface ViewSettingsFilterSectionProps {
+  /** The filters, one submenu each. */
   filters: readonly ViewSettingsFilter[]
+  /** Checked values per filter id. */
   filterValues: ViewSettingsFilterValues
+  /** Title of the section. */
   label: string
+  /** Called with the next values of every filter. */
   onFilterValuesChange: (values: ViewSettingsFilterValues) => void
 }
 
@@ -43,6 +55,7 @@ const toggle = (selected: readonly string[], value: string) =>
     ? selected.filter((item) => item !== value)
     : [...selected, value]
 
+/** Section with one multi-choice submenu per filter. */
 export function ViewSettingsFilterSection({
   filters,
   filterValues,

@@ -7,19 +7,29 @@ import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useEffect, useState } from 'react'
 import { WidgetShell } from '../shared/widget-shell'
 
+/** A clock shown in `WorldClockWidget`. */
 export interface WorldClock {
+  /** Stable key of the clock. */
   id: string
+  /** Place name. */
   label: ReactNode
+  /** Secondary text, such as the offset or the day. */
   meta?: ReactNode
+  /** IANA time zone of the place. */
   timeZone: string
 }
 
+/** Props of `WorldClockWidget`. */
 export interface WorldClockWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'>,
     Omit<TimeOfDayOptions, 'timeZone'> {
+  /** Clocks in display order. */
   clocks: readonly WorldClock[]
+  /** Accessible name of the card. Defaults to `Relógios`. */
   label?: string
+  /** Instant every clock shows; the clocks update every second when omitted. */
   now?: Date
+  /** Shows the seconds. Defaults to `true`. */
   showSeconds?: boolean
 }
 
@@ -35,6 +45,7 @@ function useTickingNow(now: Date | undefined): Date {
   return now ?? ticking
 }
 
+/** Card with the current time in several time zones. */
 export function WorldClockWidget({
   className,
   clocks,

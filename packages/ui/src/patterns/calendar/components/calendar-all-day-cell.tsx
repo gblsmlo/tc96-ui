@@ -11,13 +11,19 @@ import type { CalendarItemSegment } from '../lib/calendar-layout'
 import { createCalendarDropId } from '../lib/drag-and-drop'
 import type { CalendarDate } from '../types'
 
+/** Props of `CalendarAllDayCell`. */
 export interface CalendarAllDayCellProps<TRecord> {
+  /** Day the cell stands for. */
   date: CalendarDate
+  /** Whether all-day items can be dropped on the cell. */
   dropEnabled: boolean
+  /** Renders one segment, usually a `CalendarEventChip`. */
   renderSegment: (segment: CalendarItemSegment<TRecord>) => ReactNode
+  /** Segments of the day to stack in the cell. */
   segments: readonly CalendarItemSegment<TRecord>[]
 }
 
+/** One day cell of the time grid's all-day strip; a drop target for all-day items. */
 export function CalendarAllDayCell<TRecord>({
   date,
   dropEnabled,

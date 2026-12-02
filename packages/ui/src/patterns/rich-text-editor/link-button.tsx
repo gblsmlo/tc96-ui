@@ -12,13 +12,19 @@ import { useEditorRef, useEditorSelector } from 'platejs/react'
 import type { FormEvent, ReactElement } from 'react'
 import { useState } from 'react'
 
+/** Texts of the link button and its popover. */
 export interface LinkButtonLabels {
+  /** Text of the button that saves the link. */
   apply: string
+  /** Accessible name of the toolbar button that opens the popover. */
   button: string
+  /** Text of the button that removes the link; shown only on a link. */
   remove: string
+  /** Accessible name of the address field. */
   url: string
 }
 
+/** Toolbar toggle that opens a popover to add, change or remove the link on the selected text. */
 export function LinkButton({
   labels,
 }: Readonly<{ labels: LinkButtonLabels }>): ReactElement {

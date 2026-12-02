@@ -4,11 +4,29 @@ import type { RowData } from '@tanstack/react-table'
 import { Checkbox } from '@tc96/ui/checkbox'
 import type { DataGridColumnDef } from './data-grid-features'
 
+/**
+ * Builds the `select` column: a header checkbox for the page and a per-row
+ * checkbox. Unless `showRowNumbers` is false, a row shows its number until
+ * hover, focus or selection swaps it for the checkbox.
+ */
 export function createSelectColumn<TData extends RowData>(
   options: {
+    /**
+     * Shows the row number (`row.index + 1`) behind the checkbox. Defaults to
+     * true.
+     */
     showRowNumbers?: boolean
+    /** Column width in pixels. Defaults to 44. */
     size?: number
+    /**
+     * Accessible name of the header checkbox. Defaults to `Selecionar todos os
+     * registros`.
+     */
     selectAllLabel?: string
+    /**
+     * Accessible name of a row checkbox, given the row data. Defaults to
+     * `Selecionar registro`.
+     */
     getRowLabel?: (row: TData) => string
   } = {},
 ): DataGridColumnDef<TData> {

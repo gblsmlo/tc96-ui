@@ -108,7 +108,7 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  tags: ['!autodocs'],
+  tags: ['!dev', '!autodocs'],
   title: 'Patterns/Surfaces/Settings/Usages',
 } satisfies Meta<typeof SettingsSection>
 

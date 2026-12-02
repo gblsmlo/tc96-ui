@@ -15,7 +15,28 @@ import {
   TooltipTrigger,
 } from '@tc96/ui/tooltip'
 import { useState } from 'react'
-import type { TooltipControls } from './tooltip-controls.ts'
+
+interface TooltipControls {
+  align: 'start' | 'center' | 'end'
+  iconOnly: boolean
+  open: boolean
+  shortcut: boolean
+  side: 'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'
+  sideOffset: number
+  text: string
+  trigger: string
+}
+
+export const tooltipControlArgs: TooltipControls = {
+  align: 'center',
+  iconOnly: false,
+  open: true,
+  shortcut: false,
+  side: 'top',
+  sideOffset: 4,
+  text: 'A short hint about the trigger',
+  trigger: 'Hover me',
+}
 
 export type TooltipOpenChange = (
   open: boolean,

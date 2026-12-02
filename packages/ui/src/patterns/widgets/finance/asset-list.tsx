@@ -1,8 +1,10 @@
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 
+/** Props of `AssetList`. */
 export interface AssetListProps extends ComponentProps<'ul'> {}
 
+/** Divided list that holds `AssetListItem` rows. */
 export function AssetList({
   className,
   ...props
@@ -16,15 +18,20 @@ export function AssetList({
   )
 }
 
+/** Props of `AssetListItem`. */
 export interface AssetListItemProps
   extends Omit<ComponentProps<'li'>, 'title' | 'value'> {
+  /** Leading icon or logo of the asset. */
   icon?: ReactNode
-  /** Informação secundária à direita, como a variação em 24h. */
+  /** Secondary information on the end side, such as the 24h change. */
   meta?: ReactNode
+  /** Asset name. */
   name: ReactNode
+  /** Value of the asset, already formatted. */
   value: ReactNode
 }
 
+/** Row with the icon, name, value and secondary information of one asset. */
 export function AssetListItem({
   className,
   icon,

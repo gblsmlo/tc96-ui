@@ -24,7 +24,40 @@ import {
   ContextMenuTrigger,
 } from '@tc96/ui/context-menu'
 import { type ComponentProps, useEffect, useRef } from 'react'
-import type { ContextMenuControls } from './context-menu-controls.ts'
+
+interface ContextMenuControls {
+  align: 'start' | 'center' | 'end'
+  checkboxItems: boolean
+  checkboxVariant: 'default' | 'switch'
+  destructiveItem: boolean
+  disabledItem: boolean
+  icons: boolean
+  inset: boolean
+  label: string
+  linkItem: boolean
+  radioGroup: boolean
+  shortcuts: boolean
+  side: 'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'
+  submenu: boolean
+  trigger: string
+}
+
+export const contextMenuControlArgs: ContextMenuControls = {
+  align: 'center',
+  checkboxItems: false,
+  checkboxVariant: 'default',
+  destructiveItem: false,
+  disabledItem: false,
+  icons: true,
+  inset: false,
+  label: '',
+  linkItem: false,
+  radioGroup: false,
+  shortcuts: false,
+  side: 'bottom',
+  submenu: false,
+  trigger: 'Right-click here',
+}
 
 export const triggerAreaClassName =
   'flex h-40 w-72 items-center justify-center rounded-lg border border-dashed text-muted-foreground text-sm'
@@ -64,7 +97,7 @@ interface ComposedContextMenuProps extends ContextMenuControls {
   disabled?: boolean
   onAction?: (action: string) => void
   onCheckedChange?: (checked: boolean, details: unknown) => void
-  onOpenChange?: (open: boolean, details: unknown) => void
+  onOpenChange?: ComponentProps<typeof ContextMenu>['onOpenChange']
   onValueChange?: (value: unknown, details: unknown) => void
   openOnMount?: boolean
 }

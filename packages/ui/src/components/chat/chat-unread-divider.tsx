@@ -3,6 +3,7 @@
 import type { ComponentProps, ReactElement } from "react";
 import { cn } from "@tc96/utils";
 
+/** A horizontal rule with a label in the middle, such as "New messages", to mark where unread messages begin. */
 export function ChatUnreadDivider({
   children,
   className,

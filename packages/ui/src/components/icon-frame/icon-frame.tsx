@@ -44,12 +44,25 @@ export type IconFrameVariant = (typeof iconFrameVariantNames)[number];
 type IconFrameVariantProps = VariantProps<typeof iconFrameVariants>;
 
 export interface IconFrameProps extends useRender.ComponentProps<"span"> {
+  /**
+   * Brand or status color as any CSS color. It sets the icon color and, in `variant="color"`, a 6% tint of it as the background.
+   * Without it the frame uses `bg-muted text-foreground`.
+   */
   color?: string;
+  /** Outline of the frame: a circle or a rounded square. */
   shape?: IconFrameShape;
+  /** Side of the frame, and the default size of an icon inside it. An icon with its own `size-*` class keeps it. */
   size?: IconFrameSize;
+  /** `"color"` fills the frame with a tint; `"plain"` keeps the background transparent and only colors the icon. */
   variant?: IconFrameVariant;
 }
 
+/**
+ * Inline style that applies `color` to a frame, for an element that cannot be passed to `render`.
+ * @param color Any CSS color, or `undefined` for no style.
+ * @param variant `"plain"` sets only `color`; any other variant also adds a 6% tint as background.
+ * @returns The style object, or `undefined` when there is no color.
+ */
 export function iconFrameStyle(
   color: string | undefined,
   variant: IconFrameVariantProps["variant"],
@@ -63,6 +76,11 @@ export function iconFrameStyle(
       };
 }
 
+/**
+ * The decorative frame around the icon of an asset, a category, a channel, a step or a state: a `span` with the icon centered.
+ * It is `aria-hidden="true"` by default and never carries meaning on its own, so the text next to it must name the thing.
+ * Use `render` to change the element.
+ */
 export function IconFrame({
   className,
   color,

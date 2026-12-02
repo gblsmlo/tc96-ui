@@ -8,13 +8,25 @@ import type { DataGridFeatures } from '../lib/data-grid-features'
 
 const DEFAULT_INDENT_PX = 20
 
+/** Props of `DataGridExpandToggle`. */
 export interface DataGridExpandToggleProps<TData extends RowData> {
+  /** Cell content rendered after the toggle. */
   children?: ReactNode
+  /**
+   * Accessible name of the toggle button, given the row and whether it is
+   * expanded.
+   */
   getLabel: (row: Row<DataGridFeatures, TData>, expanded: boolean) => string
+  /** Indent in pixels per depth level. Defaults to 20. */
   indent?: number
+  /** Row the toggle expands and collapses. */
   row: Row<DataGridFeatures, TData>
 }
 
+/**
+ * First-column cell wrapper for a row tree: indents by depth and shows an
+ * expand button, or a same-size spacer on leaf rows.
+ */
 export function DataGridExpandToggle<TData extends RowData>({
   children,
   getLabel,

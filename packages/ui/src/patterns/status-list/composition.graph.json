@@ -1,0 +1,17 @@
+{
+  "pattern": "status-list",
+  "nodes": [
+    { "id": "RecordStatusList", "from": "@tc96/ui/patterns" },
+    { "id": "RecordStatusItem", "from": "@tc96/ui/patterns" }
+  ],
+  "edges": [
+    {
+      "parent": "RecordStatusList",
+      "child": "RecordStatusItem",
+      "slot": "children",
+      "cardinality": "many",
+      "provider": true
+    }
+  ],
+  "reference": "patterns-statuslist--default"
+}

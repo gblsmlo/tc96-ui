@@ -5,8 +5,11 @@ import { type ChatMemberEntry, ChatMemberSection } from "./chat-members";
 import { ChatMessageFooter } from "./chat-message-layout";
 
 export type ChatMessageInfoProps = {
+/** The message to show at the top, usually a `ChatMessageBubble`. Right-aligned and at most 83% wide. */
   message: ReactNode;
+/** The footer line under the message, such as the time. */
   metadata: ReactNode;
+/** Sections of people below the message, such as who read it. Each shows its icon and label as a heading and is omitted when it has no members. */
   groups: readonly {
     id: string;
     label: string;
@@ -15,6 +18,7 @@ export type ChatMessageInfoProps = {
   }[];
 };
 
+/** The detail view of one message: the message with its metadata, then a section of members per group. */
 export function ChatMessageInfo({
   message,
   metadata,

@@ -5,6 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@tc96/ui/avatar'
 import { resolveInitials } from '@tc96/ui/helpers/initials'
 import type { PropertyOption } from '../../shared/property-catalog'
 
+/** Size of a person avatar. */
 export type PersonAvatarSize = 'xs' | 'sm' | 'default' | 'lg' | 'xl'
 
 const personAvatarSizeClassNames: Record<PersonAvatarSize, string | undefined> =
@@ -16,13 +17,18 @@ const personAvatarSizeClassNames: Record<PersonAvatarSize, string | undefined> =
     xl: '[--avatar-size:--spacing(12)]',
   }
 
+/** A person that can be chosen: a `PropertyOption` with an avatar and a supporting line. */
 export interface PersonPropertyOption<TValue extends string = string>
   extends PropertyOption<TValue> {
+  /** Initials shown when there is no image. */
   fallback?: string
+  /** Image of the avatar. */
   imageUrl?: string
+  /** Secondary line under the name, such as an e-mail. */
   supportingLabel?: string
 }
 
+/** Avatar of a person with the image or the fallback initials. */
 export function PersonAvatar({
   option,
   size = 'sm',
@@ -45,6 +51,7 @@ export function PersonAvatar({
   )
 }
 
+/** Avatar, name and supporting line of a person option. */
 export function PersonOptionContent({
   option,
   size,

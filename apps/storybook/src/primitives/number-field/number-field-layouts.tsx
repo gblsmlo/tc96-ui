@@ -11,8 +11,35 @@ import {
   NumberFieldScrubArea,
 } from '@tc96/ui/number-field'
 import { type ComponentProps, useId } from 'react'
-import type { NumberFieldControls } from './number-field-controls.ts'
-import { numberFieldFormats } from './number-field-variants.ts'
+import {
+  type NumberFieldFormatName,
+  type NumberFieldSizeName,
+  numberFieldFormats,
+} from './number-field-variants.ts'
+
+export interface NumberFieldControls {
+  defaultValue: number
+  disabled: boolean
+  format: NumberFieldFormatName
+  invalid: boolean
+  label: string
+  readOnly: boolean
+  scrubArea: boolean
+  size: NumberFieldSizeName
+  steppers: boolean
+}
+
+export const numberFieldControlArgs: NumberFieldControls = {
+  defaultValue: 0,
+  disabled: false,
+  format: 'none',
+  invalid: false,
+  label: 'Quantity',
+  readOnly: false,
+  scrubArea: false,
+  size: 'default',
+  steppers: true,
+}
 
 type NumberFieldProps = ComponentProps<typeof NumberField>
 

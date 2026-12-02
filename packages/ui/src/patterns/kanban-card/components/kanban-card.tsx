@@ -22,8 +22,12 @@ import {
   useContext,
 } from 'react'
 
+/**
+ * `full` shows every slot; `minimal` hides the description, body and footer.
+ */
 export type KanbanCardDisplay = 'full' | 'minimal'
 
+/** Class variants of the card root. */
 export const kanbanCardVariants = cva(
   'relative isolate min-w-0 w-full overflow-hidden transition-colors hover:bg-card/60 has-focus-visible:ring-2 has-focus-visible:ring-primary has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background [&_[data-kanban-card-action]]:relative [&_[data-kanban-card-action]]:z-10',
   {
@@ -87,24 +91,39 @@ const kanbanCardFooterVariants = cva(
   'min-h-9 gap-2 px-3 py-2 text-xs in-[[data-slot=card]:has(>[data-slot=card-panel])]:pt-3',
 )
 
+/** Props of `KanbanCard`. */
 export interface KanbanCardProps extends useRender.ComponentProps<'article'> {
+  /** Draws the card with a dashed border and reduced emphasis. */
   dimmed?: boolean
+  /** `full` or `minimal`. */
   display?: KanbanCardDisplay
+  /**
+   * Adds the hover fill; set it when the card holds a
+   * `KanbanCardOpenTrigger`.
+   */
   interactive?: boolean
+  /** Paints the card as selected and sets `data-state="selected"`. */
   selected?: boolean
 }
 
 export type KanbanCardActionProps = ComponentProps<typeof CardAction>
+/** Props of `KanbanCardActionButton`. */
 export interface KanbanCardActionButtonProps
   extends useRender.ComponentProps<'button'> {
+  /** `icon` for a square icon button. */
   size?: 'default' | 'icon'
 }
 export type KanbanCardBodyProps = ComponentProps<typeof CardContent>
 export type KanbanCardControlProps = ComponentPropsWithoutRef<'span'>
 export type KanbanCardFieldProps = ComponentPropsWithoutRef<'div'>
 export type KanbanCardFieldLabelProps = ComponentProps<typeof Text>
+/** Props of `KanbanCardFieldValue`. */
 export interface KanbanCardFieldValueProps
   extends ComponentPropsWithoutRef<'div'> {
+  /**
+   * Raises the value above the open trigger so its clicks never open the
+   * card.
+   */
   interactive?: boolean
 }
 export type KanbanCardDescriptionProps = ComponentProps<typeof CardDescription>
@@ -115,6 +134,10 @@ export type KanbanCardTitleProps = ComponentProps<typeof CardTitle>
 
 const KanbanCardDisplayContext = createContext<KanbanCardDisplay>('full')
 
+/**
+ * The structural card of the board: an `article` with slots and no content
+ * props. The consumer fills the slots.
+ */
 export function KanbanCard({
   children,
   className,
@@ -147,6 +170,7 @@ export function KanbanCard({
   )
 }
 
+/** Top row holding the title, description and action. */
 export function KanbanCardHeader({
   className,
   ...props
@@ -161,6 +185,7 @@ export function KanbanCardHeader({
   )
 }
 
+/** Title of the card. */
 export function KanbanCardTitle({
   className,
   ...props
@@ -175,6 +200,7 @@ export function KanbanCardTitle({
   )
 }
 
+/** Secondary text under the title; hidden in the `minimal` display. */
 export function KanbanCardDescription({
   className,
   ...props
@@ -190,6 +216,7 @@ export function KanbanCardDescription({
   )
 }
 
+/** Slot at the header end, above the open trigger. */
 export function KanbanCardAction({
   className,
   ...props
@@ -205,6 +232,7 @@ export function KanbanCardAction({
   )
 }
 
+/** Button for the action slot; its clicks never open the card. */
 export function KanbanCardActionButton({
   className,
   render,
@@ -229,6 +257,10 @@ export function KanbanCardActionButton({
   })
 }
 
+/**
+ * Button stretched over the card that opens it; drag starts only past a
+ * small distance.
+ */
 export function KanbanCardOpenTrigger({
   className,
   ...props
@@ -246,6 +278,7 @@ export function KanbanCardOpenTrigger({
   )
 }
 
+/** Two-column grid of fields; hidden in the `minimal` display. */
 export function KanbanCardBody({
   className,
   ...props
@@ -261,6 +294,7 @@ export function KanbanCardBody({
   )
 }
 
+/** One row of the body: a label and a value. */
 export function KanbanCardField({
   className,
   ...props
@@ -274,6 +308,7 @@ export function KanbanCardField({
   )
 }
 
+/** Label column of a field; the widest label sets the column width. */
 export function KanbanCardFieldLabel({
   className,
   ...props
@@ -292,6 +327,7 @@ export function KanbanCardFieldLabel({
   )
 }
 
+/** Value of a field; `interactive` lets it hold controls. */
 export function KanbanCardFieldValue({
   className,
   interactive = false,
@@ -307,6 +343,7 @@ export function KanbanCardFieldValue({
   )
 }
 
+/** Inline control of the card, above the open trigger. */
 export function KanbanCardControl({
   className,
   ...props
@@ -321,6 +358,10 @@ export function KanbanCardControl({
   )
 }
 
+/**
+ * Bottom row for counts, controls and the assignee; hidden in the `minimal`
+ * display.
+ */
 export function KanbanCardFooter({
   className,
   ...props

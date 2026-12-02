@@ -7,6 +7,7 @@ import {
   recordGroupRowPaddingClassName,
 } from '../../lib/variants'
 
+/** A list row: an icon, a title and a trailing control. It is a `div`, never a link; use `RecordGroupLink` when the whole row opens another record. */
 export function RecordGroupItem({
   children,
   className,

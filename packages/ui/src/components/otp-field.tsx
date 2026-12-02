@@ -5,13 +5,20 @@ import type * as React from "react";
 import { cn } from "@tc96/utils";
 import { Separator } from "@tc96/ui/separator";
 
+export interface OTPFieldProps
+  extends React.ComponentProps<typeof OTPFieldPrimitive.Root> {
+  /** Size of every slot. */
+  size?: "default" | "lg";
+}
+
+/**
+ * The root of a one-time code input: a row of single-character `OTPFieldInput` slots that behave as one field (typing and paste move across slots, one tab stop). Place it inside a `Field` with a `FieldLabel` so the group and the first slot are named. Sets `data-size` and `data-slot="otp-field"`.
+ */
 export function OTPField({
   className,
   size = "default",
   ...props
-}: React.ComponentProps<typeof OTPFieldPrimitive.Root> & {
-  size?: "default" | "lg";
-}): React.ReactElement {
+}: OTPFieldProps): React.ReactElement {
   return (
     <OTPFieldPrimitive.Root
       className={cn(
@@ -25,6 +32,9 @@ export function OTPField({
   );
 }
 
+/**
+ * One character slot of an `OTPField`. Give every slot after the first an `aria-label` such as "Character 2 of 6".
+ */
 export function OTPFieldInput({
   className,
   ...props
@@ -42,6 +52,9 @@ export function OTPFieldInput({
   );
 }
 
+/**
+ * A short bar between groups of slots. It takes no character and is skipped by focus.
+ */
 export function OTPFieldSeparator({
   className,
   ...props

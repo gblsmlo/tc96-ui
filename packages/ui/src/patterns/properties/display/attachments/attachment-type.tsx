@@ -7,11 +7,15 @@ import { propertyToneClassName } from '../../shared/property-catalog'
 
 export type { AttachmentType }
 
+/** Props of `AttachmentTypeIcon`. */
 export interface AttachmentTypeIconProps {
+  /** Kind of attachment, which picks the icon. */
   type: AttachmentType
+  /** Classes added to the icon. */
   className?: string
 }
 
+/** Icon of an attachment type, with the type's color. */
 export function AttachmentTypeIcon({
   className,
   type,

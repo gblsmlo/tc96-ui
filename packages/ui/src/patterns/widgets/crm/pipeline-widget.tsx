@@ -14,27 +14,55 @@ import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
 import type { WidgetPeriodOption } from '../types'
 
+/** One stage of the sales funnel. */
 export interface PipelineStage {
+  /** Bar color. Defaults to a chart color picked by position. */
   color?: string
+  /** Number of deals in the stage. */
   count: number
+  /** Stable key of the stage. */
   id: string
+  /** Stage name. */
   label: ReactNode
+  /** Total amount in the stage; negatives count as zero in the bars. */
   value: number
 }
 
+/** Props of `PipelineWidget`. */
 export interface PipelineWidgetProps<TPeriod extends string = string>
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /**
+   * Control shown at the end of the header; replaced by the period toggle when
+   * `periods` has items.
+   */
   action?: ReactNode
+  /**
+   * Formats the deal count of a stage; receives the count. Defaults to the
+   * bare number.
+   */
   countLabel?: (count: number) => ReactNode
+  /** Collapse settings of the stage list. */
   expand?: WidgetExpandProps
+  /** Intl formatting options for the amounts. */
   format?: AmountFormatOptions
+  /**
+   * Accessible name of the list. Defaults to the title when it is a string,
+   * else `Etapas`.
+   */
   listLabel?: string
+  /** Called with the chosen period. */
   onPeriodChange?: (period: TPeriod) => void
+  /** Active period. */
   period?: TPeriod
+  /** Accessible name of the period toggle. */
   periodLabel?: string
+  /** Periods offered in the header toggle. */
   periods?: readonly WidgetPeriodOption<TPeriod>[]
+  /** Stages in funnel order. */
   stages: readonly PipelineStage[]
+  /** Card heading; also names the card region. */
   title: ReactNode
+  /** Caption under the total. Defaults to `Total no funil`. */
   totalLabel?: ReactNode
 }
 
@@ -42,6 +70,7 @@ function stageColor(stage: PipelineStage, index: number) {
   return stage.color ?? `var(--chart-${(index % 5) + 1})`
 }
 
+/** Card with the funnel total and one bar per stage. */
 export function PipelineWidget<TPeriod extends string = string>({
   action,
   className,

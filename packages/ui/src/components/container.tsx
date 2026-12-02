@@ -29,10 +29,13 @@ export const containerVariants = cva("mx-auto w-full", {
 type ContainerVariantProps = VariantProps<typeof containerVariants>;
 
 export interface ContainerProps extends useRender.ComponentProps<"div"> {
+  /** Adds horizontal padding (`px-4`, `px-6` from `sm`). Defaults to `true`. */
   padded?: ContainerVariantProps["padded"];
+  /** Maximum width: `sm`, `md`, `lg` and `xl` map to the Tailwind `screen` widths, `full` removes the limit. Defaults to `lg`. */
   size?: ContainerVariantProps["size"];
 }
 
+/** A horizontally centered block with a maximum width, for the content of a page. Renders a `div`; `render` swaps the element. */
 export function Container({
   className,
   padded,

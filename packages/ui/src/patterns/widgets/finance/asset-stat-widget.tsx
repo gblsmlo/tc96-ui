@@ -6,19 +6,36 @@ import { Amount } from '../shared/amount'
 import { TrendIndicator } from '../shared/trend-indicator'
 import { WidgetShell } from '../shared/widget-shell'
 
+/** Props of `AssetStatWidget`. */
 export interface AssetStatWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /**
+   * Change of the value as a ratio (`0.0044`); the trend badge is hidden when
+   * omitted.
+   */
   change?: number
+  /** Intl formatting options for the change. Defaults to a percentage. */
   changeFormat?: AmountFormatOptions
+  /** Intl formatting options for the value. */
   format?: AmountFormatOptions
+  /** Icon or logo shown at the start of the card. */
   icon?: ReactNode
+  /** Caption above the value. */
   label: ReactNode
+  /** Asset name; names the card region together with the symbol. */
   name: ReactNode
+  /** Ticker shown after the name. */
   symbol?: ReactNode
+  /**
+   * `inverted` renders the card with the dark palette of the theme. Defaults
+   * to `default`.
+   */
   tone?: 'default' | 'inverted'
+  /** Current value of the asset. */
   value: number
 }
 
+/** Card with the current value of one asset and its recent change. */
 export function AssetStatWidget({
   change,
   changeFormat,

@@ -12,10 +12,13 @@ import { defaultFlowShortcutsLabels } from '../lib/labels'
 import { flowShortcutRowClassName } from '../lib/variants'
 import type { FlowShortcutsLabels } from '../types'
 
+/** Props of `FlowShortcutsPopover`. */
 export interface FlowShortcutsPopoverProps {
+  /** Overrides of the default texts. */
   labels?: Partial<FlowShortcutsLabels>
 }
 
+/** Popover that lists the canvas keyboard shortcuts. */
 export function FlowShortcutsPopover({
   labels: labelsProp,
 }: Readonly<FlowShortcutsPopoverProps>): ReactElement {

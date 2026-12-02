@@ -32,7 +32,12 @@ const DENSITIES: [DensityOption, ...DensityOption[]] = [
   { icon: ArrowsInLineVerticalIcon, label: 'Extra alta', value: 'extra-tall' },
 ]
 
+/**
+ * Structural table `DataGridDensitySubmenu` reads, so a `useDataTable`
+ * instance drives it too.
+ */
 export interface DataGridDensityTable {
+  /** Table options carrying the density in `meta`. */
   readonly options: {
     readonly meta?: Pick<
       DataGridTableMeta,
@@ -41,12 +46,20 @@ export interface DataGridDensityTable {
   }
 }
 
+/** Props of `DataGridDensitySubmenu`. */
 export interface DataGridDensitySubmenuProps<_TData extends RowData = RowData> {
+  /** Trigger label. Defaults to `Altura das linhas`. */
   label?: string
+  /** Overrides the label of each density option. */
   densityLabels?: Partial<Record<CollectionDensity, string>>
+  /** Table whose meta holds the density and its change callback. */
   table: DataGridDensityTable
 }
 
+/**
+ * Menu submenu to pick the row density. Selecting an option calls the table
+ * `onDataGridDensityChange`.
+ */
 export function DataGridDensitySubmenu<TData extends RowData>({
   label = 'Altura das linhas',
   densityLabels,

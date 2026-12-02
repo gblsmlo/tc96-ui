@@ -5,6 +5,7 @@ import type { ReactElement } from 'react'
 import type { WizardNextProps } from '../../core'
 import { useWizardContext } from '../../store/wizard-context'
 
+/** Button that moves to the step after the current one; disabled on the last step. The consumer `onClick` runs first and `event.preventDefault()` cancels the move, which is how a step validates. */
 export function WizardNext({
   disabled,
   onClick,

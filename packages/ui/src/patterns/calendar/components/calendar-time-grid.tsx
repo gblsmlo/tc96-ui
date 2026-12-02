@@ -17,27 +17,47 @@ import { CalendarDayColumn } from './calendar-day-column'
 const HOUR_HEIGHT_REM = 3
 const INITIAL_SCROLL_HOUR = 7
 
+/** Props of `CalendarTimeGrid`. */
 export interface CalendarTimeGridProps<TRecord> {
+  /** All-day segments grouped by day key (`calendarDateKey`). */
   allDaySegmentsByDay: ReadonlyMap<string, CalendarItemSegment<TRecord>[]>
+  /** Screen-reader heading of a day column. */
   columnHeadingOf: (date: CalendarDate) => string
+  /** Visible weekday and day number of each day in `range`, by index. */
   dayNumberLabels: readonly { label: string; weekday: string }[]
+  /** Whether items can be dropped on the strip and columns. */
   dropEnabled: boolean
+  /** Screen-reader heading of the grid. */
   gridLabel: string
+  /** Label of each of the 24 hours, from midnight. */
   hourLabels: readonly string[]
+  /** Lane layout of overlapping timed segments, by day key then record key. */
   lanesByDay: ReadonlyMap<string, ReadonlyMap<string, TimeGridLane>>
+  /** Shows a skeleton in each day column instead of segments. */
   loading: boolean
+  /** Accessible name of the skeletons. */
   loadingLabel?: string
+  /** Minutes since midnight of the current instant, for the "now" line; `null` hides it. */
   nowMinutes: number | null
+  /** Called when a bare column is clicked; without it slots are not selectable. */
   onSlotSelect?: (slot: CalendarSlot) => void
+  /** Days to render, one column each. */
   range: readonly CalendarDate[]
+  /** Renders an all-day segment. */
   renderAllDaySegment: (segment: CalendarItemSegment<TRecord>) => ReactNode
+  /** Renders a timed segment. */
   renderSegment: (segment: CalendarItemSegment<TRecord>) => ReactNode
+  /** Minutes a selected slot snaps to. */
   snapMinutes: number
+  /** Timed segments grouped by day key (`calendarDateKey`). */
   timedSegmentsByDay: ReadonlyMap<string, CalendarItemSegment<TRecord>[]>
+  /** Label of the time zone in the header corner. */
   timeZoneLabel: string
+  /** Day highlighted as today. */
   today: CalendarDate
 }
 
+/** Day or week time grid: day headers, an all-day strip and 24 hour rows. Opens scrolled to about 07:00. */
 export function CalendarTimeGrid<TRecord>({
   allDaySegmentsByDay,
   columnHeadingOf,

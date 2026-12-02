@@ -11,6 +11,7 @@ import {
 } from '../../lib/variants'
 import { useRecordGroupLoading } from '../../store/record-group-loading'
 
+/** A label, an optional leading icon and a value, as a `dl`. Inside a loading `RecordGroup` the value is replaced by a skeleton. */
 export function RecordGroupRow({
   align = 'start',
   children,

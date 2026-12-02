@@ -5,13 +5,17 @@ import { CaretRightIcon } from "@phosphor-icons/react";
 import type * as React from "react";
 import { cn } from "@tc96/utils";
 
+/** Creates a handle that links a `MenuTrigger` placed outside `Menu` to it, so one menu can serve a trigger rendered elsewhere. */
 export const MenuCreateHandle: typeof MenuPrimitive.createHandle =
   MenuPrimitive.createHandle;
 
+/** Root of the menu. Holds the open state and renders nothing itself; also exported as `DropdownMenu`. */
 export const Menu: typeof MenuPrimitive.Root = MenuPrimitive.Root;
 
+/** Portal that mounts the popup at the end of the document body. `MenuPopup` already wraps its content in one. */
 export const MenuPortal: typeof MenuPrimitive.Portal = MenuPrimitive.Portal;
 
+/** Element that opens the menu on press, or on hover with `openOnHover`. Gets `aria-haspopup="menu"` and `aria-expanded`, and `data-popup-open` while open. */
 export function MenuTrigger({
   className,
   children,
@@ -28,6 +32,22 @@ export function MenuTrigger({
   );
 }
 
+export interface MenuPopupProps extends MenuPrimitive.Popup.Props {
+  /** Alignment of the menu against the trigger along the side's edge. */
+  align?: MenuPrimitive.Positioner.Props["align"];
+  /** Gap in pixels between the trigger and the menu. */
+  sideOffset?: MenuPrimitive.Positioner.Props["sideOffset"];
+  /** Shift in pixels along the alignment axis. */
+  alignOffset?: MenuPrimitive.Positioner.Props["alignOffset"];
+  /** Side of the trigger the menu opens on. */
+  side?: MenuPrimitive.Positioner.Props["side"];
+  /** Element or ref to position against instead of the trigger. */
+  anchor?: MenuPrimitive.Positioner.Props["anchor"];
+  /** Props for the portal that holds the popup, such as `container`. */
+  portalProps?: MenuPrimitive.Portal.Props;
+}
+
+/** The floating menu with its portal and positioner: at least 160px wide, with `p-2` around a list that scrolls inside the available height. Arrow keys move through the items, typing jumps to one, `Escape` closes it and focus returns to the trigger. */
 export function MenuPopup({
   children,
   className,
@@ -38,14 +58,7 @@ export function MenuPopup({
   anchor,
   portalProps,
   ...props
-}: MenuPrimitive.Popup.Props & {
-  align?: MenuPrimitive.Positioner.Props["align"];
-  sideOffset?: MenuPrimitive.Positioner.Props["sideOffset"];
-  alignOffset?: MenuPrimitive.Positioner.Props["alignOffset"];
-  side?: MenuPrimitive.Positioner.Props["side"];
-  anchor?: MenuPrimitive.Positioner.Props["anchor"];
-  portalProps?: MenuPrimitive.Portal.Props;
-}): React.ReactElement {
+}: MenuPopupProps): React.ReactElement {
   return (
     <MenuPortal {...portalProps}>
       <MenuPrimitive.Positioner
@@ -74,21 +87,27 @@ export function MenuPopup({
   );
 }
 
+/** Groups related items; name it with a `MenuGroupLabel`. */
 export function MenuGroup(
   props: MenuPrimitive.Group.Props,
 ): React.ReactElement {
   return <MenuPrimitive.Group data-slot="menu-group" {...props} />;
 }
 
+export interface MenuItemProps extends MenuPrimitive.Item.Props {
+  /** Indents the label to line up with items that start with an icon. */
+  inset?: boolean;
+  /** `destructive` colors the item for an action that removes or cannot be undone. */
+  variant?: "default" | "destructive";
+}
+
+/** An action. Closes the menu on click unless `closeOnClick` is `false`; a disabled item ignores the pointer, so say why inside the item. */
 export function MenuItem({
   className,
   inset,
   variant = "default",
   ...props
-}: MenuPrimitive.Item.Props & {
-  inset?: boolean;
-  variant?: "default" | "destructive";
-}): React.ReactElement {
+}: MenuItemProps): React.ReactElement {
   return (
     <MenuPrimitive.Item
       className={cn(
@@ -103,16 +122,21 @@ export function MenuItem({
   );
 }
 
+export interface MenuLinkItemProps extends MenuPrimitive.LinkItem.Props {
+  /** Indents the label to line up with items that start with an icon. */
+  inset?: boolean;
+  /** `destructive` colors the item for an action that removes or cannot be undone. */
+  variant?: "default" | "destructive";
+}
+
+/** An item rendered as an anchor, for navigation. Closes the menu on click by default. */
 export function MenuLinkItem({
   className,
   inset,
   variant = "default",
   closeOnClick = true,
   ...props
-}: MenuPrimitive.LinkItem.Props & {
-  inset?: boolean;
-  variant?: "default" | "destructive";
-}): React.ReactElement {
+}: MenuLinkItemProps): React.ReactElement {
   return (
     <MenuPrimitive.LinkItem
       className={cn(
@@ -128,15 +152,20 @@ export function MenuLinkItem({
   );
 }
 
+export interface MenuCheckboxItemProps
+  extends MenuPrimitive.CheckboxItem.Props {
+  /** `default` shows a check mark after the label; `switch` shows a switch. */
+  variant?: "default" | "switch";
+}
+
+/** A toggle item. The indicator sits in a trailing column after the label, and the menu stays open on click. */
 export function MenuCheckboxItem({
   className,
   children,
   checked,
   variant = "default",
   ...props
-}: MenuPrimitive.CheckboxItem.Props & {
-  variant?: "default" | "switch";
-}): React.ReactElement {
+}: MenuCheckboxItemProps): React.ReactElement {
   return (
     <MenuPrimitive.CheckboxItem
       checked={checked}
@@ -187,12 +216,14 @@ export function MenuCheckboxItem({
   );
 }
 
+/** Holds the value of a set of `MenuRadioItem`s. */
 export function MenuRadioGroup(
   props: MenuPrimitive.RadioGroup.Props,
 ): React.ReactElement {
   return <MenuPrimitive.RadioGroup data-slot="menu-radio-group" {...props} />;
 }
 
+/** A choice inside a `MenuRadioGroup`, with its check mark after the label. */
 export function MenuRadioItem({
   className,
   children,
@@ -230,13 +261,17 @@ export function MenuRadioItem({
   );
 }
 
+export interface MenuGroupLabelProps extends MenuPrimitive.GroupLabel.Props {
+  /** Indents the label to line up with items that start with an icon. */
+  inset?: boolean;
+}
+
+/** The muted label that names a `MenuGroup`. */
 export function MenuGroupLabel({
   className,
   inset,
   ...props
-}: MenuPrimitive.GroupLabel.Props & {
-  inset?: boolean;
-}): React.ReactElement {
+}: MenuGroupLabelProps): React.ReactElement {
   return (
     <MenuPrimitive.GroupLabel
       className={cn(
@@ -250,6 +285,7 @@ export function MenuGroupLabel({
   );
 }
 
+/** A 1px line between groups of items. */
 export function MenuSeparator({
   className,
   ...props
@@ -263,6 +299,7 @@ export function MenuSeparator({
   );
 }
 
+/** The key combination of an item, pushed to the end. Hidden from assistive technology, so set `aria-keyshortcuts` on the item. */
 export function MenuShortcut({
   className,
   ...props
@@ -280,20 +317,26 @@ export function MenuShortcut({
   );
 }
 
+/** Root of a nested submenu; place a `MenuSubTrigger` and a `MenuSubPopup` inside it. */
 export function MenuSub(
   props: MenuPrimitive.SubmenuRoot.Props,
 ): React.ReactElement {
   return <MenuPrimitive.SubmenuRoot data-slot="menu-sub" {...props} />;
 }
 
+export interface MenuSubTriggerProps
+  extends MenuPrimitive.SubmenuTrigger.Props {
+  /** Indents the label to line up with items that start with an icon. */
+  inset?: boolean;
+}
+
+/** The item that opens a submenu, with a caret at the end. It opens on hover and with `ArrowRight`. */
 export function MenuSubTrigger({
   className,
   inset,
   children,
   ...props
-}: MenuPrimitive.SubmenuTrigger.Props & {
-  inset?: boolean;
-}): React.ReactElement {
+}: MenuSubTriggerProps): React.ReactElement {
   return (
     <MenuPrimitive.SubmenuTrigger
       className={cn(
@@ -310,17 +353,23 @@ export function MenuSubTrigger({
   );
 }
 
+export interface MenuSubPopupProps extends MenuPrimitive.Popup.Props {
+  /** Alignment of the submenu against its trigger. */
+  align?: MenuPrimitive.Positioner.Props["align"];
+  /** Gap in pixels between the trigger and the submenu. */
+  sideOffset?: MenuPrimitive.Positioner.Props["sideOffset"];
+  /** Shift in pixels along the alignment axis; `-5` by default when `align` is not `center`, so the first items line up. */
+  alignOffset?: MenuPrimitive.Positioner.Props["alignOffset"];
+}
+
+/** The popup of a submenu: a `MenuPopup` that opens on the inline end side of its trigger. */
 export function MenuSubPopup({
   className,
   sideOffset = 0,
   alignOffset,
   align = "start",
   ...props
-}: MenuPrimitive.Popup.Props & {
-  align?: MenuPrimitive.Positioner.Props["align"];
-  sideOffset?: MenuPrimitive.Positioner.Props["sideOffset"];
-  alignOffset?: MenuPrimitive.Positioner.Props["alignOffset"];
-}): React.ReactElement {
+}: MenuSubPopupProps): React.ReactElement {
   const defaultAlignOffset = align !== "center" ? -5 : undefined;
 
   return (

@@ -17,6 +17,7 @@ import {
   chatsPanelUnreadBadgeClassName,
 } from '../../lib/variants'
 
+/** One conversation: avatar with unread count and channel mark, name, time and preview. */
 export function ChatsPanelItem({
   avatar,
   channel,

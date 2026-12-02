@@ -12,23 +12,41 @@ import { WidgetShell } from '../shared/widget-shell'
 import type { WidgetTone } from '../types'
 import { ShareBar } from './market-share-widget'
 
+/** One invoice status with its total. */
 export interface InvoiceStatus {
+  /** Number of invoices in the status. */
   count?: number
+  /** Stable key of the status. */
   id: string
+  /** Status name. */
   label: string
+  /** Color of the status in the bar and in the list. */
   tone: WidgetTone
+  /** Total amount of the invoices in the status. */
   value: number
 }
 
+/** Props of `InvoiceStatusWidget`. */
 export interface InvoiceStatusWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
+  /**
+   * Formats the invoice count of a status; receives the count. Defaults to the
+   * bare number.
+   */
   countLabel?: (count: number) => ReactNode
+  /** Collapse settings of the status list. */
   expand?: WidgetExpandProps
+  /** Intl formatting options for the amounts. */
   format?: AmountFormatOptions
+  /** Locale used for the share announced to screen readers. */
   locale?: string
+  /** Statuses in display order. */
   statuses: readonly InvoiceStatus[]
+  /** Card heading; also names the card region. */
   title: ReactNode
+  /** Caption above the total. Defaults to `Total em aberto`. */
   totalLabel?: ReactNode
 }
 
@@ -39,6 +57,7 @@ const toneColors: Record<WidgetTone, string> = {
   warning: 'var(--warning)',
 }
 
+/** Card with the open invoice total split by status. */
 export function InvoiceStatusWidget({
   action,
   className,

@@ -13,20 +13,49 @@ import {
   ComposerInput,
   ComposerItem,
   type ComposerItemValue,
+  type ComposerLayout,
   ComposerList,
   ComposerPopup,
+  type ComposerProps,
   type ComposerQuery,
   ComposerStatus,
   ComposerSubmit,
   ComposerToken,
   type ComposerTokenPart,
+  type ComposerTokenVariant,
   type ComposerTrigger,
   type ComposerValue,
   useComposerContext,
 } from '@tc96/ui/composer'
-import type { ComposerControls } from './composer-controls.ts'
 import { sampleTriggers, textDraft } from './composer-data.ts'
-import type { ComposerSubmitOnEnterName } from './composer-variants.ts'
+
+export type ComposerInputName = 'contenteditable' | 'textarea'
+
+export interface ComposerControls {
+  defaultText: string
+  disabled: boolean
+  input: ComposerInputName
+  layout: ComposerLayout
+  leading: boolean
+  placeholder: string
+  readOnly: boolean
+  submitDisabled: boolean
+  suggestions: boolean
+  tokenVariant: ComposerTokenVariant
+}
+
+export const composerControlArgs: ComposerControls = {
+  defaultText: '',
+  disabled: false,
+  input: 'contenteditable',
+  layout: 'stacked',
+  leading: false,
+  placeholder: 'Write a message…',
+  readOnly: false,
+  submitDisabled: false,
+  suggestions: false,
+  tokenVariant: 'default',
+}
 
 interface ComposerCallbacks {
   onAction?: (item: ComposerItemValue, query: ComposerQuery) => void
@@ -108,7 +137,7 @@ export const renderChipToken = (token: ComposerTokenPart) => (
 
 interface ComposerBehavior {
   allowEmpty?: boolean
-  submitOnEnter?: ComposerSubmitOnEnterName
+  submitOnEnter?: ComposerProps['submitOnEnter']
 }
 
 export const ComposedComposer = ({

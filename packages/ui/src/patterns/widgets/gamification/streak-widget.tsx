@@ -8,21 +8,40 @@ import { WidgetHeader } from '../shared/widget-header'
 import { WidgetShell } from '../shared/widget-shell'
 import type { StreakDay } from './types'
 
+/** Props of `StreakWidget`. */
 export interface StreakWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
+  /** Screen reader text of an active day. Defaults to `estudou`. */
   activeLabel?: string
+  /**
+   * Color of the icon and of the active days. Defaults to `var(--warning-
+   * foreground)`.
+   */
   color?: string
+  /** Days in a row. */
   days: number
+  /**
+   * Text after the streak; receives the days. Defaults to `dia seguido` or
+   * `dias seguidos`.
+   */
   daysLabel?: (days: number) => ReactNode
+  /** Screen reader text of an inactive day. Defaults to `sem estudo`. */
   inactiveLabel?: string
+  /** Accessible name of the week list. Defaults to `Dias de estudo`. */
   listLabel?: string
+  /** Card heading; also names the card region. */
   title: ReactNode
+  /** Screen reader text of the current day. Defaults to `hoje`. */
   todayLabel?: string
+  /** Days of the week in display order. */
   week: readonly StreakDay[]
+  /** Caption above the week. Defaults to `Últimos 7 dias`. */
   weekLabel?: ReactNode
 }
 
+/** Card with the streak count and the days of the week. */
 export function StreakWidget({
   action,
   activeLabel = 'estudou',

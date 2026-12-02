@@ -27,48 +27,116 @@ import {
 } from '../lib/data-grid-features'
 import type { CollectionDensity, DataGridCellValueChange } from '../types'
 
+/**
+ * Options of `useDataGrid`. Each table state has a value and an `on*Change`
+ * pair: the value makes it controlled and the callback receives the resolved
+ * value. Without the value the hook keeps the state, seeded from
+ * `tableOptions.initialState`.
+ */
 export interface UseDataGridOptions<TData extends RowData> {
+  /** Rows to display. */
   data: TData[]
+  /**
+   * Column definitions. Keep the array referentially stable, since a new one
+   * re-renders every row.
+   */
   columns: DataGridColumnDef<TData>[]
+  /** Stable row id. Needed for selection to survive a data change. */
   getRowId?: (row: TData, index: number) => string
+  /** Enables sorting. Defaults to true. */
   enableSorting?: boolean
+  /** Enables row selection. Defaults to false. */
   enableRowSelection?: boolean
+  /** Enables column resizing. Defaults to true. */
   enableColumnResizing?: boolean
+  /** Enables column filters. Defaults to true. */
   enableColumnFilters?: boolean
+  /**
+   * Paginates the rows client-side. Without it the table yields every row.
+   * Defaults to false.
+   */
   enablePagination?: boolean
+  /**
+   * Enables the row tree: sub-rows come from `getSubRows`, ride with their
+   * parent and the page counts top-level rows only. Defaults to false.
+   */
   enableExpanding?: boolean
+  /** Returns the sub-rows of a row. Used only with `enableExpanding`. */
   getSubRows?: (row: TData, index: number) => TData[] | undefined
+  /** Controlled expanded rows. */
   expanded?: ExpandedState
+  /** Called with the resolved expanded state. */
   onExpandedChange?: (expanded: ExpandedState) => void
+  /** Controlled sorting. */
   sorting?: SortingState
+  /** Called with the resolved sorting. */
   onSortingChange?: (sorting: SortingState) => void
+  /**
+   * Controlled global filter. It holds the search text, or the conditions when
+   * `createDataGridConditionFilterFn` is the global filter function.
+   */
   globalFilter?: unknown
+  /** Called with the resolved global filter. */
   onGlobalFilterChange?: (globalFilter: unknown) => void
+  /** Controlled column filters. */
   columnFilters?: ColumnFiltersState
+  /** Called with the resolved column filters. */
   onColumnFiltersChange?: (columnFilters: ColumnFiltersState) => void
+  /** Controlled column visibility. */
   columnVisibility?: ColumnVisibilityState
+  /** Called with the resolved column visibility. */
   onColumnVisibilityChange?: (columnVisibility: ColumnVisibilityState) => void
+  /** Controlled column order. */
   columnOrder?: ColumnOrderState
+  /** Called with the resolved column order. */
   onColumnOrderChange?: (columnOrder: ColumnOrderState) => void
+  /** Controlled column pinning. */
   columnPinning?: ColumnPinningState
+  /** Called with the resolved column pinning. */
   onColumnPinningChange?: (columnPinning: ColumnPinningState) => void
+  /** Controlled column sizes. */
   columnSizing?: ColumnSizingState
+  /** Called with the resolved column sizes. */
   onColumnSizingChange?: (columnSizing: ColumnSizingState) => void
+  /** Controlled row selection. */
   rowSelection?: RowSelectionState
+  /** Called with the resolved row selection. */
   onRowSelectionChange?: (rowSelection: RowSelectionState) => void
+  /** Controlled pagination. Applied only with `enablePagination`. */
   pagination?: PaginationState
+  /** Called with the resolved pagination. */
   onPaginationChange?: (pagination: PaginationState) => void
+  /** Initial page size. Defaults to 10. */
   pageSize?: number
+  /**
+   * Row density. Without `onDensityChange` it is only the initial value.
+   * Defaults to `short`.
+   */
   density?: CollectionDensity
+  /** Makes `density` controlled and receives each change. */
   onDensityChange?: (density: CollectionDensity) => void
+  /**
+   * Called when an editable cell commits a value. It may be inline: the hook
+   * keeps the latest function.
+   */
   onCellValueChange?: (change: DataGridCellValueChange) => void
+  /**
+   * Escape hatch merged last into the table options, overriding any option
+   * above. `meta` is merged, with the grid keys winning.
+   */
   tableOptions?: Partial<TableOptions<DataGridFeatures, TData>>
 }
 
 export interface UseDataGridReturn<TData extends RowData> {
+  /** TanStack table instance to pass to `DataGrid` and the toolbar parts. */
   table: ReactTable<DataGridFeatures, TData>
 }
 
+/**
+ * Creates the TanStack table with every feature the grid reads and keeps its
+ * state locally unless controlled. Registers `DataGridCell` as the default
+ * cell renderer.
+ */
 export function useDataGrid<TData extends RowData>({
   data,
   columns,

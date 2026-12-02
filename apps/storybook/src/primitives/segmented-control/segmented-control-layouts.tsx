@@ -2,13 +2,14 @@ import { RadioGroupPrimitive, RadioPrimitive } from '@tc96/ui/radio-group'
 import {
   SegmentedControl,
   SegmentedControlItem,
+  type SegmentedControlSize,
 } from '@tc96/ui/segmented-control'
 import { TogglePrimitive } from '@tc96/ui/toggle'
 import { ToggleGroupPrimitive } from '@tc96/ui/toggle-group'
 import type { ComponentProps, ReactElement } from 'react'
-import type { SegmentedControlControls } from './segmented-control-controls.ts'
 import {
   disabledRange,
+  type RangeSelection,
   type RangeValue,
   ranges,
   type SegmentedControlElementName,
@@ -16,6 +17,17 @@ import {
 
 export interface ValueChangeProps {
   onValueChange?: (value: unknown) => void
+}
+
+interface SegmentedControlControls {
+  dayLabel?: string
+  disabledItem?: boolean
+  element?: SegmentedControlElementName
+  icon?: boolean
+  monthLabel?: string
+  size?: SegmentedControlSize
+  value?: RangeSelection
+  weekLabel?: string
 }
 
 interface ItemState {
@@ -68,15 +80,15 @@ const rootRender = (
 }
 
 export const ComposedSegmentedControl = ({
-  dayLabel,
-  disabledItem,
-  element,
+  dayLabel = 'Day',
+  disabledItem = false,
+  element = 'radio',
   icon,
-  monthLabel,
+  monthLabel = 'Month',
   onValueChange,
   size,
-  value,
-  weekLabel,
+  value = 'week',
+  weekLabel = 'Week',
 }: Readonly<SegmentedControlControls & ValueChangeProps>) => {
   const labels: Record<RangeValue, string> = {
     day: dayLabel,

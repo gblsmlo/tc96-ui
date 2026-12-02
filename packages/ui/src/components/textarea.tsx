@@ -7,10 +7,16 @@ import { cn } from "@tc96/utils";
 
 export type TextareaProps = React.ComponentPropsWithoutRef<"textarea"> &
   React.RefAttributes<HTMLTextAreaElement> & {
+    /** Height and padding of the control. A number is passed through to the wrapper as `data-size`. */
     size?: "sm" | "default" | "lg" | number;
+    /** Drops the border, ring and background of the wrapper, for use inside an `InputGroup`. */
     unstyled?: boolean;
   };
 
+/**
+ * A multi-line text control, wired to the surrounding `Field`. It grows with its content.
+ * A bordered `span` wraps the `textarea`, so the border, the focus ring and the invalid and disabled states live on the wrapper.
+ */
 export function Textarea({
   className,
   size = "default",

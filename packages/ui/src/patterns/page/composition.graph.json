@@ -1,0 +1,48 @@
+{
+  "pattern": "page",
+  "nodes": [
+    {
+      "id": "PageWithSidebar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "PageWithoutSidebar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Stack",
+      "from": "@tc96/ui/stack"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "PageWithSidebar",
+      "child": "Stack",
+      "slot": "sidebar",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageWithSidebar",
+      "child": "Stack",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageWithoutSidebar",
+      "child": "Stack",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Stack",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "patterns-page-withsidebar--playground"
+}

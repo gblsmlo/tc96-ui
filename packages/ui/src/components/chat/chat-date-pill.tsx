@@ -3,6 +3,7 @@
 import type { ComponentProps, ReactElement } from "react";
 import { cn } from "@tc96/utils";
 
+/** A small rounded date label that sticks to the top of the conversation while the messages of that day scroll under it. It ignores pointer events. */
 export function ChatDatePill({
   className,
   ...props

@@ -9,6 +9,7 @@ import {
 import type { FlowStepLibraryGroupProps } from '../../types'
 import { FlowStepLibraryItem } from '../step-library-item/step-library-item'
 
+/** One group of step types, a `fieldset` named by the group label. */
 export function FlowStepLibraryGroup({
   collapsed = false,
   disabled = false,

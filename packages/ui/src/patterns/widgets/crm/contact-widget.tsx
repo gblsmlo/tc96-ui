@@ -15,31 +15,60 @@ import type { WidgetExpandProps } from '../shared/expandable-list'
 import { WidgetShell } from '../shared/widget-shell'
 import { type Activity, ActivityTimeline } from './activity-timeline'
 
+/** Button labels of the contact channels. */
 export interface ContactChannelLabels {
+  /** Label of the e-mail button. */
   email: string
+  /** Label of the phone button. */
   phone: string
+  /** Label of the WhatsApp button. */
   whatsapp: string
 }
 
+/** A tag shown under the contact name. */
 export interface ContactTag {
+  /** Stable key of the tag. */
   id: string
+  /** Tag text. */
   label: ReactNode
 }
 
+/** Props of `ContactWidget`. */
 export interface ContactWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** Control shown beside the contact, such as a menu. */
   action?: ReactNode
+  /**
+   * Recent activity of the contact; the section is hidden when omitted and
+   * shows the empty text when it is `[]`.
+   */
   activities?: readonly Activity[]
+  /** Title of the activity section. Defaults to `Atividade recente`. */
   activitiesLabel?: string
+  /**
+   * Labels of the channel buttons. Defaults to `E-mail`, `Ligar` and
+   * `WhatsApp`.
+   */
   channelLabels?: ContactChannelLabels
+  /** Company name shown after the job title. */
   company?: ReactNode
+  /** E-mail address; adds a `mailto:` button. */
   email?: string
+  /** Collapse settings of the activity list. */
   expand?: WidgetExpandProps
+  /** Text shown when `activities` is empty. */
   emptyLabel?: ReactNode
+  /** The contact; its label is the card title. */
   person: AvatarStackPerson
+  /** Phone number; adds a `tel:` button. */
   phone?: string
+  /** Job title shown under the name. */
   jobTitle?: ReactNode
+  /** Tags shown under the name. */
   tags?: readonly ContactTag[]
+  /**
+   * Phone number for WhatsApp; adds a button that opens `wa.me` in a new tab.
+   */
   whatsapp?: string
 }
 
@@ -49,10 +78,12 @@ const defaultChannelLabels: ContactChannelLabels = {
   whatsapp: 'WhatsApp',
 }
 
+/** Builds the `wa.me` link of a phone number, keeping only its digits. */
 export function whatsappHref(phone: string): string {
   return `https://wa.me/${phone.replace(/\D/g, '')}`
 }
 
+/** Card with a contact summary, channel buttons and recent activity. */
 export function ContactWidget({
   action,
   activities,

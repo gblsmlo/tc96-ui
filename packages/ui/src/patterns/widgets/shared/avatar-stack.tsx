@@ -3,13 +3,21 @@ import { resolveInitials } from '@tc96/ui/helpers/initials'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement } from 'react'
 
+/** A person shown in an `AvatarStack`. */
 export interface AvatarStackPerson {
+  /**
+   * Initials shown when there is no image; derived from `label` when omitted.
+   */
   fallback?: string
+  /** Stable key of the person. */
   id: string
+  /** Avatar image address. */
   imageUrl?: string
+  /** Name read by screen readers. */
   label: string
 }
 
+/** Avatar size of an `AvatarStack`. */
 export type AvatarStackSize = 'default' | 'sm'
 
 const avatarClassNames: Record<AvatarStackSize, string | undefined> = {
@@ -22,14 +30,20 @@ const overflowClassNames: Record<AvatarStackSize, string> = {
   sm: 'size-6 text-[0.625rem]',
 }
 
+/** Props of `AvatarStack`. */
 export interface AvatarStackProps
   extends Omit<ComponentProps<'ul'>, 'children'> {
+  /** Accessible name of the list. Defaults to `Pessoas`. */
   'aria-label'?: string
+  /** How many avatars are shown before the `+N` chip. Defaults to 3. */
   max?: number
+  /** People in display order. */
   people: readonly AvatarStackPerson[]
+  /** Size of the avatars and of the overflow chip. Defaults to `default`. */
   size?: AvatarStackSize
 }
 
+/** Overlapping avatars with a `+N` chip for the people that do not fit. */
 export function AvatarStack({
   'aria-label': ariaLabel = 'Pessoas',
   className,

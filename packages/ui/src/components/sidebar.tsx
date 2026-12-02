@@ -76,6 +76,11 @@ export function useSidebar(): SidebarContextProps {
   return context;
 }
 
+/**
+ * The wrapper that holds the sidebar state and lays the sidebar beside its `SidebarInset`. Every other `Sidebar*` part must render inside it.
+ * Ctrl or Cmd plus `B` toggles the sidebar, and every change to the open state is saved in the `sidebar_state` cookie for 7 days.
+ * Below the `md` breakpoint the sidebar is a separate, closed-by-default sheet that `useSidebar` exposes as `openMobile`.
+ */
 export function SidebarProvider({
   defaultOpen = true,
   open: openProp,
@@ -85,8 +90,11 @@ export function SidebarProvider({
   children,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Initial open state when `open` is not passed. Defaults to `true`. */
   defaultOpen?: boolean;
+  /** Controlled open state of the desktop sidebar. The mobile sheet is not controlled by it. */
   open?: boolean;
+  /** Called with the new desktop open state, including changes from the shortcut and the trigger. */
   onOpenChange?: (open: boolean) => void;
 }): React.ReactElement {
   const isMobile = useMediaQuery("max-md");
@@ -177,6 +185,10 @@ export function SidebarProvider({
   );
 }
 
+/**
+ * The navigation panel. On desktop it is fixed to one side of the screen; below the `md` breakpoint it renders its children in a sheet instead.
+ * With `collapsible="none"` it is a plain static column that never collapses and has no sheet.
+ */
 export function Sidebar({
   side = "left",
   variant = "sidebar",
@@ -185,8 +197,11 @@ export function Sidebar({
   children,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Screen edge the sidebar sits on, `left` by default. */
   side?: "left" | "right";
+  /** `sidebar` is flush with the edge and has a border; `floating` and `inset` leave a gap around it, and `inset` expects a `SidebarInset` beside it. */
   variant?: "sidebar" | "floating" | "inset";
+  /** How it collapses: `offcanvas` slides out of view, `icon` shrinks to an icon-only column, `none` never collapses. Defaults to `offcanvas`. */
   collapsible?: "offcanvas" | "icon" | "none";
 }): React.ReactElement {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
@@ -279,6 +294,7 @@ export function Sidebar({
   );
 }
 
+/** An icon button that toggles the sidebar; it opens the sheet on mobile. Its accessible name is "Toggle Sidebar". */
 export function SidebarTrigger({
   className,
   onClick,
@@ -305,6 +321,7 @@ export function SidebarTrigger({
   );
 }
 
+/** A thin strip on the sidebar's edge that toggles it on click. It is out of the tab order, so it is a pointer shortcut only. */
 export function SidebarRail({
   className,
   ...props
@@ -334,6 +351,7 @@ export function SidebarRail({
   );
 }
 
+/** The `main` area beside the sidebar. With `variant="inset"` it gets a margin, rounded corners and a shadow. */
 export function SidebarInset({
   className,
   ...props
@@ -351,6 +369,7 @@ export function SidebarInset({
   );
 }
 
+/** A search or filter `Input` sized for the sidebar. */
 export function SidebarInput({
   className,
   ...props
@@ -365,6 +384,7 @@ export function SidebarInput({
   );
 }
 
+/** The top block of the sidebar, outside the scrollable content; for a logo or a switcher. */
 export function SidebarHeader({
   className,
   ...props
@@ -379,6 +399,7 @@ export function SidebarHeader({
   );
 }
 
+/** The bottom block of the sidebar, outside the scrollable content; for an account menu. */
 export function SidebarFooter({
   className,
   ...props
@@ -393,6 +414,7 @@ export function SidebarFooter({
   );
 }
 
+/** A horizontal divider in the sidebar's border color. */
 export function SidebarSeparator({
   className,
   ...props
@@ -407,6 +429,7 @@ export function SidebarSeparator({
   );
 }
 
+/** The scrollable middle of the sidebar, between the header and the footer. Its groups stack in a column. */
 export function SidebarContent({
   className,
   ...props
@@ -426,6 +449,7 @@ export function SidebarContent({
   );
 }
 
+/** A section of the sidebar content, usually a `SidebarGroupLabel` followed by a `SidebarGroupContent`. */
 export function SidebarGroup({
   className,
   ...props
@@ -440,6 +464,7 @@ export function SidebarGroup({
   );
 }
 
+/** The small heading of a `SidebarGroup`. It fades out when the sidebar collapses to icons. */
 export function SidebarGroupLabel({
   className,
   render,
@@ -462,6 +487,7 @@ export function SidebarGroupLabel({
   });
 }
 
+/** A small button in the top right corner of a `SidebarGroup`, such as an add action. Hidden when the sidebar collapses to icons. */
 export function SidebarGroupAction({
   className,
   render,
@@ -486,6 +512,7 @@ export function SidebarGroupAction({
   });
 }
 
+/** The body of a `SidebarGroup`, usually holding a `SidebarMenu`. */
 export function SidebarGroupContent({
   className,
   ...props
@@ -500,6 +527,7 @@ export function SidebarGroupContent({
   );
 }
 
+/** The `ul` of menu items. */
 export function SidebarMenu({
   className,
   ...props
@@ -514,6 +542,7 @@ export function SidebarMenu({
   );
 }
 
+/** One `li` of a `SidebarMenu`; it is the positioning parent of the item's action and badge. */
 export function SidebarMenuItem({
   className,
   ...props
@@ -528,6 +557,10 @@ export function SidebarMenuItem({
   );
 }
 
+/**
+ * The main button of a menu item; pass `render` to make it a link. A `SidebarMenuAction` or `SidebarMenuBadge` that follows it
+ * makes room at its end. When the sidebar collapses to icons it shrinks to a square, so keep the label in the last `span`.
+ */
 export function SidebarMenuButton({
   isActive = false,
   variant = "default",
@@ -537,7 +570,9 @@ export function SidebarMenuButton({
   render,
   ...props
 }: useRender.ComponentProps<"button"> & {
+  /** Marks the current page: sets `data-active` and highlights the button. */
   isActive?: boolean;
+  /** A label shown in a right-side tooltip, only while the sidebar is collapsed on desktop. A string is the tooltip content; an object is passed to `TooltipPopup`. */
   tooltip?: string | React.ComponentProps<typeof TooltipPopup>;
 } & VariantProps<typeof sidebarMenuButtonVariants>): React.ReactElement {
   const { isMobile, state } = useSidebar();
@@ -583,12 +618,14 @@ export function SidebarMenuButton({
   );
 }
 
+/** A secondary button at the end of a menu item, such as a menu trigger. Place it after the `SidebarMenuButton`; hidden when the sidebar collapses to icons. */
 export function SidebarMenuAction({
   className,
   showOnHover = false,
   render,
   ...props
 }: useRender.ComponentProps<"button"> & {
+  /** On `md` and up, shows the button only while the item is hovered or focused, or its menu is open. */
   showOnHover?: boolean;
 }): React.ReactElement {
   const defaultProps = {
@@ -615,6 +652,7 @@ export function SidebarMenuAction({
   });
 }
 
+/** A count or label at the end of a menu item. It ignores pointer events and is hidden when the sidebar collapses to icons. */
 export function SidebarMenuBadge({
   className,
   ...props
@@ -637,11 +675,13 @@ export function SidebarMenuBadge({
   );
 }
 
+/** A loading placeholder shaped like a menu item, with a text bar of random width between 50% and 90%. */
 export function SidebarMenuSkeleton({
   className,
   showIcon = false,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Adds a square placeholder before the text bar. */
   showIcon?: boolean;
 }): React.ReactElement {
   // Random width between 50 to 90%.
@@ -675,6 +715,7 @@ export function SidebarMenuSkeleton({
   );
 }
 
+/** A nested `ul` of sub-items, indented under a left border. Hidden when the sidebar collapses to icons. */
 export function SidebarMenuSub({
   className,
   ...props
@@ -693,6 +734,7 @@ export function SidebarMenuSub({
   );
 }
 
+/** One `li` of a `SidebarMenuSub`. */
 export function SidebarMenuSubItem({
   className,
   ...props
@@ -707,6 +749,7 @@ export function SidebarMenuSubItem({
   );
 }
 
+/** The link of a sub-item; renders an `a`, and `render` swaps the element. */
 export function SidebarMenuSubButton({
   size = "md",
   isActive = false,
@@ -714,7 +757,9 @@ export function SidebarMenuSubButton({
   render,
   ...props
 }: useRender.ComponentProps<"a"> & {
+  /** Text size, `md` by default. */
   size?: "sm" | "md";
+  /** Marks the current page: sets `data-active` and highlights the link. */
   isActive?: boolean;
 }): React.ReactElement {
   const defaultProps = {

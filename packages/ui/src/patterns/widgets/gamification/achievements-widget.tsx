@@ -11,18 +11,35 @@ import { WidgetHeader } from '../shared/widget-header'
 import { WidgetShell } from '../shared/widget-shell'
 import type { Achievement } from './types'
 
+/** Props of `AchievementsWidget`. */
 export interface AchievementsWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** Achievements in display order. */
   achievements: readonly Achievement[]
+  /** Control shown at the end of the header; replaces the unlocked count. */
   action?: ReactNode
+  /**
+   * Color of the achievement icons. Defaults to `var(--warning-foreground)`.
+   */
   color?: string
+  /**
+   * Formats the count shown in the header; receives the unlocked and total
+   * counts. Defaults to `N de M`.
+   */
   countLabel?: (unlocked: number, total: number) => ReactNode
+  /** Collapse settings of the list. Shows 6 items before collapsing. */
   expand?: WidgetExpandProps
+  /** Screen reader text of a locked achievement. Defaults to `bloqueada`. */
   lockedLabel?: string
+  /** Card heading; also names the card region. */
   title: ReactNode
+  /**
+   * Screen reader text of an unlocked achievement. Defaults to `conquistada`.
+   */
   unlockedLabel?: string
 }
 
+/** Card with a grid of achievements and how many are unlocked. */
 export function AchievementsWidget({
   achievements,
   action,

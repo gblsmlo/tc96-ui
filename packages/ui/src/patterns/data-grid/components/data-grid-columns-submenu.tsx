@@ -12,11 +12,18 @@ import type React from 'react'
 import type { DataGridTable } from '../lib/data-grid-features'
 import type { DataGridColumnMeta } from '../types'
 
+/** Props of `DataGridColumnsSubmenu`. */
 export interface DataGridColumnsSubmenuProps<TData extends RowData> {
+  /** Trigger label. Defaults to `Colunas`. */
   label?: string
+  /** Table whose hideable columns are listed. */
   table: DataGridTable<TData>
 }
 
+/**
+ * Menu submenu with one checkbox per hideable column to toggle its visibility.
+ * Renders nothing when no column can be hidden.
+ */
 export function DataGridColumnsSubmenu<TData extends RowData>({
   label = 'Colunas',
   table,

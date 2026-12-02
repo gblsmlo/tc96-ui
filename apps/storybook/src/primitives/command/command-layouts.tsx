@@ -24,10 +24,11 @@ import {
 } from '@tc96/ui/command'
 import { Kbd, KbdGroup } from '@tc96/ui/kbd'
 import { Fragment, type ReactNode, useEffect, useState } from 'react'
-import { type CommandControls, commandControlArgs } from './command-controls.ts'
 import {
+  type CommandControls,
   type CommandEntry,
   type CommandEntryGroup,
+  commandControlArgs,
   commandEntries,
   commandGroups,
   disabledCommandValue,

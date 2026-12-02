@@ -6,6 +6,7 @@ import type { RecordGroupMetricProps } from '../../core'
 import { clampMetricProgress } from '../../lib/metric-progress'
 import { recordGroupMetricShellClassName } from '../../lib/variants'
 
+/** An indicator tile: a label, a value and, with `progress`, a gauge. `target` shows after the value. */
 export function RecordGroupMetric({
   className,
   icon,

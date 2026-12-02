@@ -17,28 +17,63 @@ import type {
   KanbanColumnOption,
 } from '../../types'
 
+/** Props of `KanbanView`. */
 export interface KanbanViewProps<TCard = unknown> {
+  /**
+   * Columns with their cards; hidden columns stay in the data but are not
+   * rendered.
+   */
   columns: KanbanColumnData<TCard>[]
+  /** Controlled ids of the collapsed columns. */
   collapsedGroupIds?: readonly string[]
+  /** Initial collapsed columns when uncontrolled. */
   defaultCollapsedGroupIds?: readonly string[]
+  /**
+   * Called with the new collapsed column ids; also enables the collapse
+   * switch in the column settings.
+   */
   onCollapsedGroupIdsChange?: (groupIds: readonly string[]) => void
+  /**
+   * Returns the card of a record, usually a `KanbanCard`. It runs twice per
+   * active card (mobile panel and desktop board), so it must be pure and
+   * emit no DOM ids.
+   */
   renderRecord: (card: TCard) => ReactNode
+  /** Stable key of a card. */
   getKey: (card: TCard) => string | number
+  /** Accessible name of a card, used by its drag handle. */
   getRecordLabel?: (card: TCard) => string
+  /** Header actions of a column; `undefined` shows none. */
   getGroupActions?: (
     column: KanbanColumnData<TCard>,
   ) => KanbanColumnActions | undefined
+  /** Text shown in a column with no cards. */
   emptyGroupLabel?: ReactNode
+  /** Renders skeleton cards instead of the real ones and disables drag. */
   loading?: boolean
+  /** Shape of the skeleton card, to match the loaded card. */
   loadingAnatomy?: KanbanCardSkeletonAnatomy
+  /** Skeleton cards per column while loading. */
   loadingCount?: number
+  /** Accessible name of the skeleton cards. */
   loadingLabel?: string
+  /** Hint of the column selector shown below `md`. */
   mobileColumnHint?: string
+  /**
+   * Called when a card is dropped or moved by keyboard. Return `true` to
+   * accept; `false`, a rejection or a throw rolls the card back.
+   */
   onRecordMove?: (move: KanbanCardMove<TCard>) => boolean | Promise<boolean>
+  /** Replaces the title of a column. */
   renderGroupTitle?: (column: KanbanColumnData<TCard>) => ReactNode
+  /** Extra content in a column header. */
   renderHeaderActions?: (column: KanbanColumnData<TCard>) => ReactNode
 }
 
+/**
+ * A board of columns of cards with drag and drop. Controlled: the consumer
+ * passes the columns and accepts or rejects each move.
+ */
 export function KanbanView<TCard>({
   columns,
   collapsedGroupIds,

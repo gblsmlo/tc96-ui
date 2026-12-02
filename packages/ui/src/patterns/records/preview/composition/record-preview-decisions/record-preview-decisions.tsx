@@ -2,6 +2,7 @@ import { cn } from '@tc96/utils'
 import type * as React from 'react'
 import type { RecordPreviewDecisionsProps } from '../../core'
 
+/** A named group of decision buttons, meant for the `footer` of a record preview. It never hides itself. Extra attributes go to the `fieldset`, which carries `data-slot="record-preview-decisions"`. */
 export function RecordPreviewDecisions({
   children,
   className,

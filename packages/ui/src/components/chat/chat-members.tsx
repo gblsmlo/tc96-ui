@@ -13,9 +13,11 @@ export type ChatMemberEntry = {
 };
 
 export type ChatMemberListProps = ComponentProps<"ul"> & {
+/** The people to list, in order. Each entry brings its own avatar, badges and trailing action; `dimmed` mutes the name. */
   members: readonly ChatMemberEntry[];
 };
 
+/** A list of people, one row each: avatar, name with badges, and an optional action at the end. */
 export function ChatMemberList({
   members,
   className,
@@ -49,10 +51,13 @@ export function ChatMemberList({
 }
 
 export type ChatMemberSectionProps = ChatMemberListProps & {
+/** Accessible name of the section. */
   label: string;
+/** Visible heading above the list, in small muted text. Without it the section has only its accessible name. */
   heading?: ReactNode;
 };
 
+/** A labelled section around a `ChatMemberList`. Renders nothing when `members` is empty. */
 export function ChatMemberSection({
   label,
   heading,

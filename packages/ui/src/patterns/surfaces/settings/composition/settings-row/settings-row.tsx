@@ -3,6 +3,9 @@ import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import type { SettingsRowProps } from '../../core'
 
+/**
+ * One row of a settings card: a title with optional description, and optional slots before and after. The row knows nothing about its control; value, saving and the accessible name belong to the consumer.
+ */
 export function SettingsRow({
   className,
   description,

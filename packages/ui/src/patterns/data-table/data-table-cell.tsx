@@ -13,6 +13,7 @@ const ALIGN_CLASS = {
   start: 'text-start',
 } as const
 
+/** Default cell of a table with `onCellValueChange`. Renders an editable input for columns with `meta.editable`, plain text otherwise; render it inside a custom `cell` to keep that column editable. */
 export function DataTableCell<TData extends RowData>({
   context,
 }: {

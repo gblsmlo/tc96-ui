@@ -80,6 +80,7 @@ function SubgroupContent({
   )
 }
 
+/** A collapsible subitem inside a `RecordGroup`. It starts closed and is not a landmark, so many subgroups do not flood the page. */
 export function RecordGroupSubgroup({
   chevron = 'start',
   children,

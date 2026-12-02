@@ -1,0 +1,126 @@
+{
+  "pattern": "properties",
+  "nodes": [
+    {
+      "id": "PropertyCollection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "PropertySurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "AssignedProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "AssignedPropertyBadge",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "AttachmentProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "AttachmentsProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DateProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DatePropertyBadge",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DateRangeProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "EditableText",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "EmailProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlagProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "IconLabelProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "PeopleProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "PersonProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "PersonPropertyBadge",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "PhoneProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ReferenceProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ScheduleProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SelectProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "TagsProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "TextProperty",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "PropertyCollection",
+      "child": "SelectProperty",
+      "slot": "items",
+      "cardinality": "many"
+    },
+    {
+      "parent": "PropertyCollection",
+      "child": "PersonProperty",
+      "slot": "items",
+      "cardinality": "many"
+    },
+    {
+      "parent": "PropertyCollection",
+      "child": "DateProperty",
+      "slot": "items",
+      "cardinality": "many"
+    },
+    {
+      "parent": "PropertyCollection",
+      "child": "TagsProperty",
+      "slot": "items",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AttachmentsProperty",
+      "child": "AttachmentProperty",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "patterns-properties--default"
+}

@@ -1,9 +1,13 @@
+/** Direction of a change, derived from the sign of its value. */
 export type TrendDirection = 'down' | 'flat' | 'up'
 
+/** One choice in a widget period toggle. */
 export interface WidgetPeriodOption<TPeriod extends string = string> {
+  /** Text shown on the toggle item. */
   label: string
+  /** Identifier passed to `onPeriodChange` when the item is selected. */
   value: TPeriod
 }
 
-/** Cor semântica do tema do consumidor. */
+/** Semantic color taken from the consumer theme. */
 export type WidgetTone = 'destructive' | 'info' | 'success' | 'warning'

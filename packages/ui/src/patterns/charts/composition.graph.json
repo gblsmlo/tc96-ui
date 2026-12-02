@@ -1,0 +1,6 @@
+{
+  "pattern": "charts",
+  "nodes": [{ "id": "ScatterChart", "from": "@tc96/ui/patterns" }],
+  "edges": [],
+  "reference": "patterns-charts--default"
+}

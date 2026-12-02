@@ -23,15 +23,20 @@ function haveSamePreferences(
 }
 
 export interface CollectionProviderProps<TRecord> {
+  /** Content, or a function that receives the collection and the preferences. */
   children:
     | ReactNode
     | ((context: CollectionProviderValue<TRecord>) => ReactNode)
+  /** The prepared records, grouping options and key and label getters. */
   collection: CollectionDefinition<TRecord>
+  /** Initial layout and grouping when the preferences are uncontrolled. */
   defaultPreferences?: Partial<CollectionPreferences>
+  /** Called with the next preferences and the reason for the change. */
   onPreferencesChange?: (
     preferences: CollectionPreferences,
     details: CollectionPreferencesChangeDetails,
   ) => void
+  /** Layout and grouping in controlled mode; the provider then only reports changes. */
   preferences?: CollectionPreferences
 }
 
@@ -54,6 +59,7 @@ export interface CollectionPreferencesContextValue {
 const CollectionPreferencesContext =
   createContext<CollectionPreferencesContextValue | null>(null)
 
+/** Holds the active layout and grouping of one collection. It does not fetch, filter or sort. */
 export function CollectionProvider<TRecord>({
   children,
   collection,
@@ -120,6 +126,7 @@ export function CollectionProvider<TRecord>({
   )
 }
 
+/** Reads and updates the preferences of the nearest `CollectionProvider`. Throws outside one. */
 export function useCollectionPreferences(): CollectionPreferencesContextValue {
   const context = useContext(CollectionPreferencesContext)
 

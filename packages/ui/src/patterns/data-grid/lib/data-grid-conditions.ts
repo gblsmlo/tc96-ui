@@ -3,6 +3,10 @@ import { isValidDate, parseDateValue } from '@tc96/ui/helpers/date'
 import type { DataGridSelectOption } from '../types'
 import type { DataGridFeatures } from './data-grid-features'
 
+/**
+ * Operators available to each condition kind, in menu order. The first one is
+ * the default of a new condition.
+ */
 export const DATA_GRID_CONDITION_OPERATORS = {
   date: ['before', 'after', 'between'],
   number: ['eq', 'gt', 'lt', 'between'],
@@ -10,33 +14,54 @@ export const DATA_GRID_CONDITION_OPERATORS = {
   text: ['contains', 'is', 'is-not'],
 } as const
 
+/** Kind of a filterable field: `date`, `number`, `option` or `text`. */
 export type DataGridConditionKind = keyof typeof DATA_GRID_CONDITION_OPERATORS
 
+/** Comparison a condition applies to its value. */
 export type DataGridConditionOperator =
   (typeof DATA_GRID_CONDITION_OPERATORS)[DataGridConditionKind][number]
 
+/** How several conditions combine: all (`and`) or any (`or`). */
 export type DataGridConditionJoin = 'and' | 'or'
 
+/** A field the user can filter by. */
 export interface DataGridConditionField {
+  /** Id of the column the field reads. */
   columnId: string
+  /** Kind that decides the operators and how values are compared. */
   kind: DataGridConditionKind
+  /** Display name of the field. */
   label: string
+  /** Choices of an `option` field. Conditions store the option `value`. */
   options?: readonly DataGridSelectOption[]
 }
 
+/** One filter chip: a field, an operator and its values. */
 export interface DataGridCondition {
+  /** Id of the filtered column. */
   columnId: string
+  /** Stable id of the condition. */
   id: string
+  /** Comparison to apply. */
   operator: DataGridConditionOperator
+  /**
+   * Values the operator reads: one, two for `between`, any number for `is-any-
+   * of`. Dates are `YYYY-MM-DD`.
+   */
   value: readonly string[]
 }
 
+/** Returns the operators of a kind. */
 export function getConditionOperators(
   kind: DataGridConditionKind,
 ): readonly DataGridConditionOperator[] {
   return DATA_GRID_CONDITION_OPERATORS[kind]
 }
 
+/**
+ * Trims values to what the operator accepts: two for `between`, one otherwise,
+ * any number for `is-any-of`.
+ */
 export function normalizeConditionValue(
   operator: DataGridConditionOperator,
   value: readonly string[],
@@ -46,6 +71,7 @@ export function normalizeConditionValue(
   return value.slice(0, 1)
 }
 
+/** Creates an empty condition for a field with its first operator. */
 export function createCondition(
   field: DataGridConditionField,
   id: string,
@@ -59,6 +85,7 @@ export function createCondition(
   }
 }
 
+/** Returns the condition with a new operator and its values trimmed to fit. */
 export function changeConditionOperator(
   condition: DataGridCondition,
   operator: DataGridConditionOperator,
@@ -70,6 +97,10 @@ export function changeConditionOperator(
   }
 }
 
+/**
+ * Whether the condition has values to filter by (two for `between`).
+ * Incomplete conditions filter nothing.
+ */
 export function isConditionComplete(condition: DataGridCondition): boolean {
   const filled = condition.value.filter((entry) => entry.trim() !== '')
   if (condition.operator === 'between') return filled.length === 2
@@ -136,6 +167,10 @@ function matchesDate(condition: DataGridCondition, cell: unknown): boolean {
   return isBetween(actual, first, second ?? Number.NaN)
 }
 
+/**
+ * Tests one cell value against a condition of the given kind. Numbers must be
+ * finite and dates compare by calendar day.
+ */
 export function matchesCondition(
   condition: DataGridCondition,
   cell: unknown,
@@ -147,13 +182,25 @@ export function matchesCondition(
   return matchesDate(condition, cell)
 }
 
+/** Options of `matchesConditions`. */
 export interface MatchConditionsOptions {
+  /** Conditions to apply. */
   conditions: readonly DataGridCondition[]
+  /**
+   * Fields that declare each column kind. Conditions on unknown columns are
+   * ignored.
+   */
   fields: readonly DataGridConditionField[]
+  /** Reads the value of a column for the row under test. */
   getValue: (columnId: string) => unknown
+  /** How the conditions combine. Defaults to `and`. */
   join?: DataGridConditionJoin
 }
 
+/**
+ * Tests a row against every complete condition. It matches when no condition
+ * applies.
+ */
 export function matchesConditions({
   conditions,
   fields,
@@ -176,6 +223,12 @@ export function matchesConditions({
   return join === 'or' ? active.some(test) : active.every(test)
 }
 
+/**
+ * Creates a TanStack filter function that evaluates the whole row against the
+ * conditions in the filter value, whatever column it receives. Use it as the
+ * global filter function (feed it with `table.setGlobalFilter(conditions)`,
+ * `''` to clear) or as one column filter function.
+ */
 export function createDataGridConditionFilterFn<
   TData extends RowData = RowData,
   TFeatures extends TableFeatures = DataGridFeatures,

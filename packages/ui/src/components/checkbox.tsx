@@ -4,6 +4,11 @@ import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/**
+ * A square toggle with a check or a dash (`indeterminate`) indicator.
+ * Name it with a wrapping or `htmlFor` `Label`, or with `aria-label` when no text is visible.
+ * Mark it invalid with `aria-invalid`; inside a `Field` the invalid state comes from the field.
+ */
 export function Checkbox({
   className,
   ...props

@@ -32,23 +32,39 @@ const EmailIcon = propertyIcons.email
 
 type EmailChangeContext = PropertyListChangeContext<string, string>
 
+/** Props of `EmailProperty`. */
 export interface EmailPropertyProps {
+  /** The e-mail addresses. */
   value: readonly string[]
+  /** Called with the next list and a context that carries `added`, `removed` and `previousValue`; runs instead of `onValueChange` when both are set. */
   action?: (value: readonly string[], context: EmailChangeContext) => void
+  /** Closes the add path without making the row read-only: existing addresses stay removable. */
   addDisabled?: boolean
+  /** Accessible name. The trigger reads `<ariaLabel>: <value>` and a read-only value reads as an image with this name. */
   ariaLabel?: string
+  /** Classes added to the root element. */
   className?: string
+  /** Disables the trigger so it does not open or change. */
   disabled?: boolean
+  /** `chips` shows one chip per address and collapses the add trigger to a `+`; `trigger` keeps a single trigger that names the property even when filled. */
   display?: 'chips' | 'trigger'
+  /** `popover` edits in a popup form; `inline` edits in the row. */
   editing?: 'inline' | 'popover'
+  /** A refusal from the consumer, shown below the fields with `role="alert"`; format errors are the pattern's own. */
   errorMessage?: string | null
+  /** Overrides the default texts, merged key by key over `defaultPropertyLabels`. */
   labels?: Partial<EmailPropertyLabels>
+  /** Text shown while there is no value; it also names the empty add button. */
   placeholder?: string
+  /** Shows the value without letting it change. */
   readOnly?: boolean
+  /** `badge` fills the surface; `plain` draws inline text with no fill. */
   variant?: PropertyVariant
+  /** Called with the next list of addresses. */
   onValueChange?: (value: readonly string[]) => void
 }
 
+/** A list of e-mail addresses as chips or a single trigger. The popup parses what the user types and reports the next list. */
 export function EmailProperty({
   action,
   addDisabled = false,

@@ -4,9 +4,11 @@ import { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/** Root of the preview card, a sighted-user preview of a link that opens on hover or keyboard focus. Holds the open state and renders nothing itself. */
 export const PreviewCard: typeof PreviewCardPrimitive.Root =
   PreviewCardPrimitive.Root;
 
+/** The link (or element) that opens the card after `delay` and closes it `closeDelay` after the pointer leaves. It gets no `aria-haspopup`, `aria-expanded` or `aria-describedby`: the card is not available to assistive technology, so the link must make sense on its own. */
 export function PreviewCardTrigger({
   ...props
 }: PreviewCardPrimitive.Trigger.Props): React.ReactElement {
@@ -15,6 +17,18 @@ export function PreviewCardTrigger({
   );
 }
 
+export interface PreviewCardPopupProps extends PreviewCardPrimitive.Popup.Props {
+  /** Alignment of the card against the trigger along the side's edge. */
+  align?: PreviewCardPrimitive.Positioner.Props["align"];
+  /** Gap in pixels between the trigger and the card. */
+  sideOffset?: PreviewCardPrimitive.Positioner.Props["sideOffset"];
+  /** Element or ref to position against instead of the trigger. */
+  anchor?: PreviewCardPrimitive.Positioner.Props["anchor"];
+  /** Props for the portal that holds the card, such as `container`. */
+  portalProps?: PreviewCardPrimitive.Portal.Props;
+}
+
+/** The floating card with its portal and positioner: 16rem wide with `p-4`, placed under the trigger by default. It stays open while the pointer is over it. */
 export function PreviewCardPopup({
   className,
   children,
@@ -23,12 +37,7 @@ export function PreviewCardPopup({
   anchor,
   portalProps,
   ...props
-}: PreviewCardPrimitive.Popup.Props & {
-  align?: PreviewCardPrimitive.Positioner.Props["align"];
-  sideOffset?: PreviewCardPrimitive.Positioner.Props["sideOffset"];
-  anchor?: PreviewCardPrimitive.Positioner.Props["anchor"];
-  portalProps?: PreviewCardPrimitive.Portal.Props;
-}): React.ReactElement {
+}: PreviewCardPopupProps): React.ReactElement {
   return (
     <PreviewCardPrimitive.Portal {...portalProps}>
       <PreviewCardPrimitive.Positioner

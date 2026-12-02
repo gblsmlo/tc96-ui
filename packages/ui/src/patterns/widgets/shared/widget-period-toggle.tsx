@@ -4,14 +4,24 @@ import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/toggle-group'
 import type { ReactElement } from 'react'
 import type { WidgetPeriodOption } from '../types'
 
+/** Props of `WidgetPeriodToggle`. */
 export interface WidgetPeriodToggleProps<TPeriod extends string = string> {
+  /** Accessible name of the group. Defaults to `Período`. */
   'aria-label'?: string
+  /** Extra classes for the group. */
   className?: string
+  /**
+   * Called with the chosen period; not called when the active item is clicked
+   * again.
+   */
   onValueChange?: (period: TPeriod) => void
+  /** Periods the user can choose from. */
   options: readonly WidgetPeriodOption<TPeriod>[]
+  /** Active period; nothing is selected when omitted. */
   value?: TPeriod
 }
 
+/** Toggle group that picks one period for a widget. */
 export function WidgetPeriodToggle<TPeriod extends string = string>({
   'aria-label': ariaLabel = 'Período',
   className,

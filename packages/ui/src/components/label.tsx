@@ -5,6 +5,10 @@ import { useRender } from "@base-ui/react/use-render";
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/**
+ * A standalone `label`, `inline-flex` with a `gap-2`, for a control that has no `Field` around it, such as a `Checkbox` or `Radio` row.
+ * Use `FieldLabel` inside a `Field` instead. Pass `render` to change the element.
+ */
 export function Label({
   className,
   render,

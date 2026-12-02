@@ -5,13 +5,23 @@ import {
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement } from 'react'
 
+/** Props of `Amount`. */
 export interface AmountProps extends Omit<ComponentProps<'span'>, 'children'> {
-  /** Atenua o separador decimal, as casas e os sufixos. */
+  /**
+   * Dims the decimal separator, the fraction digits and the suffixes. Defaults
+   * to `false`.
+   */
   dimFraction?: boolean
+  /**
+   * Intl formatting options for the number; plain decimal formatting when
+   * omitted.
+   */
   format?: AmountFormatOptions
+  /** Number to render. */
   value: number
 }
 
+/** Renders a number with tabular digits, optionally dimming its fraction. */
 export function Amount({
   className,
   dimFraction = false,

@@ -8,14 +8,17 @@ export type CollectionToolbarHeadingProps = ComponentProps<'div'>
 
 export interface CollectionToolbarTitleProps {
   children: ReactNode
+  /** Extra classes for the title. */
   className?: string
 }
 
 export interface CollectionToolbarDescriptionProps {
   children?: ReactNode
+  /** Extra classes for the description. */
   className?: string
 }
 
+/** Wraps the title and the description of a toolbar placed in `left`. */
 export function CollectionToolbarHeading({
   className,
   ...props
@@ -29,6 +32,7 @@ export function CollectionToolbarHeading({
   )
 }
 
+/** The `h2` title of the collection. */
 export function CollectionToolbarTitle({
   children,
   className,
@@ -47,6 +51,7 @@ export function CollectionToolbarTitle({
   )
 }
 
+/** Muted line under the title. Renders nothing when empty. */
 export function CollectionToolbarDescription({
   children,
   className,

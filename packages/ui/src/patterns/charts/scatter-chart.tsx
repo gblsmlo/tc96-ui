@@ -22,27 +22,47 @@ const defaultColors = [
 
 const defaultRadiusRange: RadiusRange = [4, 22]
 
+/** Props of `ScatterChart`. */
 export interface ScatterChartProps<TDatum> {
+  /** Prepared rows, one point each. */
   data: readonly TDatum[]
+  /** Stable key of a row, used to track points between renders. */
   getKey: (datum: TDatum) => ChartKey
+  /** Reads the x value of a row. */
   x: (datum: TDatum) => number
+  /** Reads the y value of a row. */
   y: (datum: TDatum) => number
+  /** Reads the value that sets the point area; area, not radius, grows with it. */
   size: (datum: TDatum) => number
+  /** Reads the color category of a row; each category takes one entry of `colors`. */
   color: (datum: TDatum) => string
+  /** Accessible name of the chart. */
   ariaLabel: string
+  /** Accessible description of the chart. */
   ariaDescription?: string
+  /** Title of the x axis. */
   xLabel?: string
+  /** Title of the y axis. */
   yLabel?: string
+  /** Title of the color legend. */
   colorLabel?: string
+  /** Colors assigned to the categories. Defaults to the `--chart-1` to `--chart-5` tokens. */
   colors?: readonly string[]
+  /** Radius of the smallest and the largest `size`, in pixels. Defaults to `[4, 22]`. */
   radiusRange?: RadiusRange
+  /** Chart height in pixels. Defaults to 360. */
   height?: number
+  /** Class names for the wrapper around the chart. */
   className?: string
+  /** Returns the tooltip text of a row. Without it the default tooltip shows the channel values. */
   formatTooltip?: (datum: TDatum) => string
+  /** Called with the focused row, or `null` when focus leaves the points. */
   onFocusChange?: (datum: TDatum | null) => void
+  /** Called with the selected row, or `null` when the selection clears. */
   onSelect?: (datum: TDatum | null) => void
 }
 
+/** Scatter plot of prepared rows with area-scaled points, color legend, tooltip and keyboard focus. */
 export function ScatterChart<TDatum>({
   data,
   getKey,

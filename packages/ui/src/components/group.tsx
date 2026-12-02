@@ -24,16 +24,24 @@ export const groupVariants = cva(
   },
 );
 
+export interface GroupProps extends React.ComponentProps<"div"> {
+  /** Direction the controls are laid out. A vertical group also needs horizontal `GroupSeparator`s. `data-orientation` is set only when this is passed. */
+  orientation?: VariantProps<typeof groupVariants>["orientation"];
+  /** The controls to join, optionally with `GroupSeparator` and `GroupText` between them. */
+  children: React.ReactNode;
+}
+
+/**
+ * Joins adjacent controls (buttons, inputs, selects, text) into one segmented control, as a `div` with `role="group"`.
+ * Only direct children with a `data-slot` lose the border and radius where they touch; each control stays its own tab stop and there is no arrow-key navigation.
+ * Name the group with `aria-label` or `aria-labelledby`. A `Group` inside a `Group` is spaced 8px apart, not joined.
+ */
 export function Group({
   className,
   orientation,
   children,
   ...props
-}: {
-  className?: string;
-  orientation?: VariantProps<typeof groupVariants>["orientation"];
-  children: React.ReactNode;
-} & React.ComponentProps<"div">): React.ReactElement {
+}: GroupProps): React.ReactElement {
   return (
     <div
       className={cn(groupVariants({ orientation }), className)}
@@ -47,6 +55,7 @@ export function Group({
   );
 }
 
+/** A static piece of text or an addon, styled like the controls it sits beside, as a `div`. Use `render={<label />}` to make it the label of the neighboring input. */
 export function GroupText({
   className,
   render,
@@ -66,13 +75,20 @@ export function GroupText({
   });
 }
 
+export interface GroupSeparatorProps
+  extends React.ComponentProps<typeof Separator> {
+  /** Direction of the line. It is `"vertical"` for a horizontal `Group`; pass `"horizontal"` in a vertical one. */
+  orientation?: React.ComponentProps<typeof Separator>["orientation"];
+}
+
+/**
+ * The divider between two joined controls, with `pointer-events-none`. It takes the focus ring color when the control beside it holds focus.
+ */
 export function GroupSeparator({
   className,
   orientation = "vertical",
   ...props
-}: {
-  className?: string;
-} & React.ComponentProps<typeof Separator>): React.ReactElement {
+}: GroupSeparatorProps): React.ReactElement {
   return (
     <Separator
       className={cn(

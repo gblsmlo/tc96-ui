@@ -9,12 +9,21 @@ import type React from 'react'
 import type { DataGridTable } from '../lib/data-grid-features'
 import type { DataGridColumnMeta } from '../types'
 
+/** Props of `DataGridFilterMenu`. */
 export interface DataGridFilterMenuProps<TData extends RowData> {
+  /** Class on the trigger button. */
   className?: string
+  /** Trigger label. Defaults to `Filtrar`. */
   label?: string
+  /** Table whose filterable columns get an input. */
   table: DataGridTable<TData>
 }
 
+/**
+ * Popover with one text input per filterable column. Each change filters that
+ * column and returns to page one. Renders nothing when no column can be
+ * filtered.
+ */
 export function DataGridFilterMenu<TData extends RowData>({
   className,
   label = 'Filtrar',

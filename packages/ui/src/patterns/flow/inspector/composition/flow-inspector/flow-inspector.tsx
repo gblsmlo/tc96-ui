@@ -14,23 +14,41 @@ import { defaultFlowInspectorLabels } from '../../lib/labels'
 import { FlowInspectorContext } from '../../store/flow-inspector-context'
 import type { FlowInspectorLabels } from '../../types'
 
+/** Props of `FlowInspector`. */
 export interface FlowInspectorProps {
+  /** Badge under the title. */
   badge?: ReactNode
+  /** Content of the Build tab, usually `FlowInspectorDetails` or an edit form. */
   build?: ReactNode
+  /** Footer content; the footer is omitted without it. */
   children?: ReactNode
+  /** Class names for the panel. */
   className?: string
+  /** Tabs that cannot be selected. */
   disabledTabs?: readonly FlowInspectorTab[]
+  /** Actions shown before the close button. */
   headerActions?: ReactNode
+  /** Icon of the step type. */
   icon?: ReactNode
+  /** Overrides of the default texts. */
   labels?: Partial<FlowInspectorLabels>
+  /** Content of the Logs tab, usually `FlowInspectorLogs`. */
   logs?: ReactNode
+  /** Called by the close button and by the sheet dismissal. */
   onClose: () => void
+  /** Called when the user picks another tab. */
   onTabChange: (tab: FlowInspectorTab) => void
+  /** Whether the panel is open. */
   open: boolean
+  /** Content of the Status tab, usually `FlowInspectorStatus`. */
   status?: ReactNode
+  /** Active tab. */
   tab: FlowInspectorTab
+  /** Heading of the panel. */
   title: ReactNode
+  /** Shows the unconnected alert in the Build tab. */
   unconnected?: boolean
+  /** Width of the docked panel, any CSS length. */
   width?: string
 }
 
@@ -38,6 +56,7 @@ function isTab(value: unknown): value is FlowInspectorTab {
   return flowInspectorTabs.some((tab) => tab === value)
 }
 
+/** Side panel with the details of a flow step: header, tabs, scrollable content and footer. Docked from `md`, a sheet below it. */
 export function FlowInspector({
   badge,
   build,

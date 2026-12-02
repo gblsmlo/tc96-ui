@@ -42,8 +42,41 @@ import {
   MenuSubTrigger,
   MenuTrigger,
 } from '@tc96/ui/menu'
-import { type ReactNode, useState } from 'react'
-import type { MenuControls } from './menu-controls.ts'
+import { type ComponentProps, type ReactNode, useState } from 'react'
+
+interface MenuControls {
+  align: 'start' | 'center' | 'end'
+  checkboxItems: boolean
+  checkboxVariant: 'default' | 'switch'
+  destructiveItem: boolean
+  disabledItem: boolean
+  icons: boolean
+  inset: boolean
+  label: string
+  linkItem: boolean
+  radioGroup: boolean
+  shortcuts: boolean
+  side: 'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'
+  submenu: boolean
+  trigger: string
+}
+
+export const menuControlArgs: MenuControls = {
+  align: 'center',
+  checkboxItems: false,
+  checkboxVariant: 'default',
+  destructiveItem: false,
+  disabledItem: false,
+  icons: true,
+  inset: false,
+  label: '',
+  linkItem: false,
+  radioGroup: false,
+  shortcuts: false,
+  side: 'bottom',
+  submenu: false,
+  trigger: 'Open menu',
+}
 
 interface ComposedMenuProps extends MenuControls {
   children?: ReactNode
@@ -52,7 +85,7 @@ interface ComposedMenuProps extends MenuControls {
   defaultOpen?: boolean
   onAction?: (action: string) => void
   onCheckedChange?: (checked: boolean, details: unknown) => void
-  onOpenChange?: (open: boolean, details: unknown) => void
+  onOpenChange?: ComponentProps<typeof Menu>['onOpenChange']
   onValueChange?: (value: unknown, details: unknown) => void
   openOnHover?: boolean
 }

@@ -27,22 +27,34 @@ export type ChatMessageProps = Omit<
   "align" | "children"
 > &
   ChatMessageAnimationProps & {
+/** `outgoing` aligns the message to the end and omits the author and avatar; `incoming` aligns it to the start. */
     side: "incoming" | "outgoing";
+/** Author name above an incoming message. Shown only when the message is not `grouped`. */
     author?: ReactNode;
+/** Avatar beside an incoming message. The column is kept for a `grouped` message, which leaves it empty so bubbles stay aligned. */
     avatar?: ReactNode;
+/** Marks a message that continues a run from the same author: no author line and no avatar, and the bubble has every corner rounded. */
     grouped?: boolean;
+/** Hides the author, avatar and bubble (`invisible`) but keeps their space, for the original while a copy of it is shown elsewhere. */
     lifted?: boolean;
+/** The content. A string is rendered as `ChatMessageText`; any other node is rendered as is inside the bubble. */
     children: ReactNode;
+/** Hover actions beside the bubble, such as a `ChatMessageActionToolbar`. Shown only when `bubble` is on. */
     actions?: ReactNode;
+/** Reaction chips, wrapped in `ChatBubbleReactions` under the bubble. */
     reactions?: ReactNode;
+/** Details under the message, such as the time, wrapped in `ChatMessageFooter`. */
     footer?: ReactNode;
+/** Wraps the content in a `ChatMessageBubble`. With `false` the content is rendered bare, for a custom surface; `actions` is then not shown. Defaults to `true`. */
     bubble?: boolean;
+/** Extra props for the bubble, except those the message sets itself. */
     bubbleProps?: Omit<
       ChatMessageBubbleProps,
       "side" | "firstInGroup" | "children" | keyof ChatMessageAnimationProps
     >;
   };
 
+/** One message of a conversation: author, avatar, bubble with its content, reactions and footer, laid out by `side`. */
 export function ChatMessage({
   side,
   author,

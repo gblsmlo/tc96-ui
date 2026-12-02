@@ -5,6 +5,7 @@ import { useRender } from "@base-ui/react/use-render";
 import type React from "react";
 import { cn } from "@tc96/utils";
 
+/** A bordered, rounded surface that stacks its parts in a column. Compose it with `CardHeader`, `CardPanel` and `CardFooter`; the paddings of each part adjust to the neighbours it has. Pass `render` to draw another element. */
 export function Card({
   className,
   render,
@@ -25,6 +26,7 @@ export function Card({
   });
 }
 
+/** A surface that groups several `Card`s (or a table) into one rounded frame, with a muted background behind them. Direct `Card` children lose their own shadow and join into the frame edges. */
 export function CardFrame({
   className,
   render,
@@ -45,6 +47,7 @@ export function CardFrame({
   });
 }
 
+/** The header row of a `CardFrame`: a grid for `CardFrameTitle` and `CardFrameDescription`, with a second column when a `CardFrameAction` is present. */
 export function CardFrameHeader({
   className,
   render,
@@ -65,6 +68,7 @@ export function CardFrameHeader({
   });
 }
 
+/** The title of a `CardFrame`, in `font-semibold` and small text. */
 export function CardFrameTitle({
   className,
   render,
@@ -82,6 +86,7 @@ export function CardFrameTitle({
   });
 }
 
+/** The muted supporting text under a `CardFrameTitle`. */
 export function CardFrameDescription({
   className,
   render,
@@ -99,6 +104,7 @@ export function CardFrameDescription({
   });
 }
 
+/** A slot at the end of a `CardFrameHeader`, aligned to the end, for a button or a menu. */
 export function CardFrameAction({
   className,
   render,
@@ -119,6 +125,7 @@ export function CardFrameAction({
   });
 }
 
+/** The footer of a `CardFrame`, with the same horizontal padding as its header. */
 export function CardFrameFooter({
   className,
   render,
@@ -136,6 +143,7 @@ export function CardFrameFooter({
   });
 }
 
+/** The header of a `Card`: a grid for `CardTitle` and `CardDescription`, with a second column when a `CardAction` is present. It tightens its bottom padding when a `CardPanel` follows. */
 export function CardHeader({
   className,
   render,
@@ -156,6 +164,7 @@ export function CardHeader({
   });
 }
 
+/** The title of a `Card`, in the heading font at `text-lg`. */
 export function CardTitle({
   className,
   render,
@@ -173,6 +182,7 @@ export function CardTitle({
   });
 }
 
+/** The muted supporting text under a `CardTitle`. */
 export function CardDescription({
   className,
   render,
@@ -190,6 +200,7 @@ export function CardDescription({
   });
 }
 
+/** A slot at the end of a `CardHeader`, spanning both rows and aligned to the top end, for a button or a menu. */
 export function CardAction({
   className,
   render,
@@ -210,6 +221,7 @@ export function CardAction({
   });
 }
 
+/** The body of a `Card`, filling the free height. It drops its top padding after a header and its bottom padding before a footer, unless they draw a border. Also exported as `CardContent`. */
 export function CardPanel({
   className,
   render,
@@ -230,6 +242,7 @@ export function CardPanel({
   });
 }
 
+/** The footer of a `Card`, a row that centers its items vertically. It tightens its top padding when a `CardPanel` precedes it. */
 export function CardFooter({
   className,
   render,

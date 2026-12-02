@@ -11,6 +11,9 @@ import { cn } from '@tc96/utils'
 import { type ReactElement, useId } from 'react'
 import type { SettingsCollapsedProps } from '../../core'
 
+/**
+ * A named `section` with a muted header that expands its content. `actions` sits beside the trigger, so it stays visible while the group is closed and never toggles it. Starts open unless `defaultOpen` or `open` says otherwise.
+ */
 export function SettingsCollapsed({
   actions,
   children,

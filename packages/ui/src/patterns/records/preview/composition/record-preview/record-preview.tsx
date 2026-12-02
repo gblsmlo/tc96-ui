@@ -54,6 +54,7 @@ function RecordPreviewStatusBody({
   )
 }
 
+/** A modal sheet on the right that previews a record: the title, a description, the more, open and close actions, a scrolling panel and an optional footer. It owns no data; the consumer controls `open` and passes the content as `children`. */
 export function RecordPreview({
   children,
   className,

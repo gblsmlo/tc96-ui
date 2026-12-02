@@ -16,15 +16,22 @@ import {
   AutocompleteSeparator,
 } from "@tc96/ui/autocomplete";
 
+/**
+ * The root of a command palette in a dialog: holds the open state and renders no element of its own.
+ * Compose it with `CommandDialogTrigger` and `CommandDialogPopup`, which holds a `Command`.
+ */
 export const CommandDialog: typeof CommandDialogPrimitive.Root =
   CommandDialogPrimitive.Root;
 
+/** The portal the dialog renders into; `CommandDialogPopup` already includes it. */
 export const CommandDialogPortal: typeof CommandDialogPrimitive.Portal =
   CommandDialogPrimitive.Portal;
 
+/** Creates a handle that links a `CommandDialogTrigger` to a `CommandDialog` that is not its parent. */
 export const CommandCreateHandle: typeof CommandDialogPrimitive.createHandle =
   CommandDialogPrimitive.createHandle;
 
+/** A button that opens the dialog; style it with `render`, for example with a `Button`. */
 export function CommandDialogTrigger(
   props: CommandDialogPrimitive.Trigger.Props,
 ): React.ReactElement {
@@ -36,6 +43,7 @@ export function CommandDialogTrigger(
   );
 }
 
+/** The dimmed, blurred layer behind the popup. */
 export function CommandDialogBackdrop({
   className,
   ...props
@@ -52,6 +60,7 @@ export function CommandDialogBackdrop({
   );
 }
 
+/** The fixed container that places the popup near the top of the screen. */
 export function CommandDialogViewport({
   className,
   ...props
@@ -68,12 +77,17 @@ export function CommandDialogViewport({
   );
 }
 
+/**
+ * The dialog surface: a portal, a backdrop, a viewport and the popup, in that order.
+ * Give it an `aria-label`, since the dialog has no visible title; nested dialogs shrink and shift the popup behind them.
+ */
 export function CommandDialogPopup({
   className,
   children,
   portalProps,
   ...props
 }: CommandDialogPrimitive.Popup.Props & {
+  /** Props of the portal the popup renders into. */
   portalProps?: CommandDialogPrimitive.Portal.Props;
 }): React.ReactElement {
   return (
@@ -95,6 +109,11 @@ export function CommandDialogPopup({
   );
 }
 
+/**
+ * The command list: an always-open, inline `Autocomplete` that filters its items as the user types.
+ * The first match is highlighted and stays highlighted, so Enter runs it; the arrow keys move the highlight.
+ * Compose it with `CommandInput`, `CommandPanel` and `CommandList`, on the page or inside `CommandDialogPopup`.
+ */
 export function Command({
   autoHighlight = "always",
   keepHighlight = true,
@@ -111,6 +130,7 @@ export function Command({
   );
 }
 
+/** The search field, focused on mount, with a search icon and no border. It is the combobox of the list: give it an `aria-label`. */
 export function CommandInput({
   className,
   placeholder = undefined,
@@ -133,6 +153,7 @@ export function CommandInput({
   );
 }
 
+/** The scrollable list of items or groups; with `items` on `Command`, its child is a render function. */
 export function CommandList({
   className,
   ...props
@@ -146,6 +167,7 @@ export function CommandList({
   );
 }
 
+/** The message shown when the filter leaves no item; it takes no space otherwise. */
 export function CommandEmpty({
   className,
   ...props
@@ -159,6 +181,7 @@ export function CommandEmpty({
   );
 }
 
+/** The bordered surface around `CommandEmpty` and `CommandList`; round at the bottom unless a `CommandFooter` follows it. */
 export function CommandPanel({
   className,
   ...props
@@ -174,6 +197,7 @@ export function CommandPanel({
   );
 }
 
+/** Groups items under a `CommandGroupLabel`. */
 export function CommandGroup({
   className,
   ...props
@@ -187,6 +211,7 @@ export function CommandGroup({
   );
 }
 
+/** The heading of a `CommandGroup`, which names the group for assistive technology. */
 export function CommandGroupLabel({
   className,
   ...props
@@ -200,8 +225,10 @@ export function CommandGroupLabel({
   );
 }
 
+/** Renders the items of one group inside a `CommandGroup`, so the filter applies per group. */
 export const CommandCollection = AutocompleteCollection;
 
+/** One command. Press or Enter runs it through `onClick`; a disabled item stays listed but cannot run. */
 export function CommandItem({
   className,
   ...props
@@ -215,6 +242,7 @@ export function CommandItem({
   );
 }
 
+/** A rule between groups. */
 export function CommandSeparator({
   className,
   ...props
@@ -228,6 +256,7 @@ export function CommandSeparator({
   );
 }
 
+/** A keyboard hint pushed to the end of an item, in a `kbd` element. */
 export function CommandShortcut({
   className,
   ...props
@@ -244,6 +273,7 @@ export function CommandShortcut({
   );
 }
 
+/** A bar under the panel for hints, such as the navigation keys. */
 export function CommandFooter({
   className,
   ...props

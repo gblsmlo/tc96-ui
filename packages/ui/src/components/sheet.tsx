@@ -9,22 +9,27 @@ import { cn } from "@tc96/utils";
 import { Button } from "@tc96/ui/button";
 import { ScrollArea } from "@tc96/ui/scroll-area";
 
+/** Root of a panel that slides in from an edge of the viewport. Holds the open state, controlled or not; renders no element. Opens as a modal dialog. */
 export const Sheet: typeof SheetPrimitive.Root = SheetPrimitive.Root;
 
+/** Portal that mounts the sheet parts outside the current tree. `SheetPopup` already wraps itself in one. */
 export const SheetPortal: typeof SheetPrimitive.Portal = SheetPrimitive.Portal;
 
+/** The button that opens the sheet. Pass `handle` to detach it from `Sheet` and place it anywhere. */
 export function SheetTrigger(
   props: SheetPrimitive.Trigger.Props,
 ): React.ReactElement {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />;
 }
 
+/** A button that closes the sheet. Use `render` to show it as a `Button`. */
 export function SheetClose(
   props: SheetPrimitive.Close.Props,
 ): React.ReactElement {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />;
 }
 
+/** The dimmed, blurred layer behind the sheet. `SheetPopup` renders it. */
 export function SheetBackdrop({
   className,
   ...props
@@ -41,15 +46,24 @@ export function SheetBackdrop({
   );
 }
 
+export type SheetSide = "right" | "left" | "top" | "bottom";
+
+export type SheetVariant = "default" | "inset";
+
+export interface SheetViewportProps extends SheetPrimitive.Viewport.Props {
+  /** The edge the popup is pinned to. Sets the grid or flex placement of the popup. */
+  side?: SheetSide;
+  /** `"inset"` adds a 16px gap around the popup from 640px up. */
+  variant?: SheetVariant;
+}
+
+/** The fixed layer that holds the popup and places it on its `side`. `SheetPopup` renders it. */
 export function SheetViewport({
   className,
   side,
   variant = "default",
   ...props
-}: SheetPrimitive.Viewport.Props & {
-  side?: "right" | "left" | "top" | "bottom";
-  variant?: "default" | "inset";
-}): React.ReactElement {
+}: SheetViewportProps): React.ReactElement {
   return (
     <SheetPrimitive.Viewport
       className={cn(
@@ -67,6 +81,26 @@ export function SheetViewport({
   );
 }
 
+export interface SheetPopupProps extends SheetPrimitive.Popup.Props {
+  /** Shows the close button at the top end, labelled "Close". */
+  showCloseButton?: boolean;
+  /**
+   * The edge the sheet opens from. `right` and `left` span the full height at up to 448px wide, leaving 48px of page visible on mobile. `top` and `bottom` span the full width and stop 48px short of the opposite edge.
+   */
+  side?: SheetSide;
+  /** `"inset"` floats the popup 16px from the edges with rounded corners from 640px up; below that it stays flush. */
+  variant?: SheetVariant;
+  /** Props for the close button, such as `aria-label`. */
+  closeProps?: SheetPrimitive.Close.Props;
+  /** Props for the portal the popup renders into. */
+  portalProps?: SheetPrimitive.Portal.Props;
+}
+
+/**
+ * The sheet itself: a portal with the backdrop, the viewport and a popup that slides in from `side`.
+ * A flex column that takes `SheetHeader`, `SheetPanel` and `SheetFooter`, with the panel scrolling while the header and footer stay in place.
+ * Named by `SheetTitle` and described by `SheetDescription`; focus stays inside and returns to the trigger on close.
+ */
 export function SheetPopup({
   className,
   children,
@@ -76,13 +110,7 @@ export function SheetPopup({
   closeProps,
   portalProps,
   ...props
-}: SheetPrimitive.Popup.Props & {
-  showCloseButton?: boolean;
-  side?: "right" | "left" | "top" | "bottom";
-  variant?: "default" | "inset";
-  closeProps?: SheetPrimitive.Close.Props;
-  portalProps?: SheetPrimitive.Portal.Props;
-}): React.ReactElement {
+}: SheetPopupProps): React.ReactElement {
   return (
     <SheetPortal {...portalProps}>
       <SheetBackdrop />
@@ -122,6 +150,7 @@ export function SheetPopup({
   );
 }
 
+/** Stacks the title and the description above the panel, with 24px of padding. Renders a `div`; change it with `render`. */
 export function SheetHeader({
   className,
   render,
@@ -142,14 +171,18 @@ export function SheetHeader({
   });
 }
 
+export interface SheetFooterProps extends useRender.ComponentProps<"div"> {
+  /** `"default"` draws a top border on a muted background; `"bare"` leaves the footer without either. */
+  variant?: "default" | "bare";
+}
+
+/** The actions row, pinned to the bottom of the popup. Stacked in reverse order on mobile, in a row ending at the right from 640px up. Renders a `div`; change it with `render`. */
 export function SheetFooter({
   className,
   variant = "default",
   render,
   ...props
-}: useRender.ComponentProps<"div"> & {
-  variant?: "default" | "bare";
-}): React.ReactElement {
+}: SheetFooterProps): React.ReactElement {
   const defaultProps = {
     className: cn(
       "flex flex-col-reverse gap-2 px-6 sm:flex-row sm:justify-end",
@@ -168,6 +201,7 @@ export function SheetFooter({
   });
 }
 
+/** The heading that names the sheet for assistive technology. */
 export function SheetTitle({
   className,
   ...props
@@ -181,6 +215,7 @@ export function SheetTitle({
   );
 }
 
+/** Supporting text that describes the sheet for assistive technology. */
 export function SheetDescription({
   className,
   ...props
@@ -194,14 +229,18 @@ export function SheetDescription({
   );
 }
 
+export interface SheetPanelProps extends useRender.ComponentProps<"div"> {
+  /** Fades the edge of the panel that has more content to scroll to. */
+  scrollFade?: boolean;
+}
+
+/** The scrolling body between the header and the footer. Wraps its content in a `ScrollArea`, so only the panel scrolls. */
 export function SheetPanel({
   className,
   scrollFade = true,
   render,
   ...props
-}: useRender.ComponentProps<"div"> & {
-  scrollFade?: boolean;
-}): React.ReactElement {
+}: SheetPanelProps): React.ReactElement {
   const defaultProps = {
     className: cn(
       "p-6 in-[[data-slot=sheet-popup]:has([data-slot=sheet-header])]:pt-1 in-[[data-slot=sheet-popup]:has([data-slot=sheet-footer]:not(.border-t))]:pb-1",

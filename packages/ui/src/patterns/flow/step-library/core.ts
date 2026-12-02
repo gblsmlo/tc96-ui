@@ -1,28 +1,33 @@
 import type { FlowRunStatus, FlowStepType } from '../canvas/core'
 
+/** A labeled group of step types. */
 export interface FlowStepGroup {
   label: string
   types: FlowStepType[]
 }
 
+/** Texts of `FlowStepLibrary`. */
 export interface FlowStepLibraryLabels {
   title: string
   hint: string
   empty: string
 }
 
+/** Texts of `FlowRunCard`. */
 export interface FlowRunCardLabels {
   statuses: Record<FlowRunStatus, string>
   summary: string
   title: string
 }
 
+/** Default pt-BR texts of `FlowStepLibrary`. */
 export const defaultFlowStepLibraryLabels: FlowStepLibraryLabels = {
   empty: 'Nenhum passo disponível',
   hint: 'Arraste um passo para o canvas ou clique para adicionar',
   title: 'Passos',
 }
 
+/** Default pt-BR texts of `FlowRunCard`. */
 export const defaultFlowRunCardLabels: FlowRunCardLabels = {
   statuses: {
     failed: 'Falhou',
@@ -36,6 +41,7 @@ export const defaultFlowRunCardLabels: FlowRunCardLabels = {
   title: 'Última execução',
 }
 
+/** Groups step types by their `group`, in order of first appearance. */
 export function groupStepTypes(
   types: readonly FlowStepType[],
 ): FlowStepGroup[] {

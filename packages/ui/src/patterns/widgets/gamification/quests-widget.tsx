@@ -14,17 +14,29 @@ import { WidgetHeader } from '../shared/widget-header'
 import { WidgetShell } from '../shared/widget-shell'
 import type { Quest } from './types'
 
+/** Props of `QuestsWidget`. */
 export interface QuestsWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** Control shown at the end of the header; replaces `description`. */
   action?: ReactNode
+  /** Summary shown at the end of the header, such as the done count. */
   description?: ReactNode
+  /** Icon color of a done quest. Defaults to `var(--success-foreground)`. */
   doneColor?: string
+  /** Badge text of a done quest. Defaults to `Concluída`. */
   doneLabel?: ReactNode
+  /** Collapse settings of the list. */
   expand?: WidgetExpandProps
+  /** Quests; pending ones are listed before the done ones. */
   quests: readonly Quest[]
+  /** Card heading; also names the card region. */
   title: ReactNode
 }
 
+/**
+ * Returns the quests with the pending ones first, keeping the order inside
+ * each group.
+ */
 export function orderQuests(quests: readonly Quest[]): Quest[] {
   return [
     ...quests.filter((quest) => !quest.done),
@@ -32,6 +44,7 @@ export function orderQuests(quests: readonly Quest[]): Quest[] {
   ]
 }
 
+/** Card with a list of quests and their progress. */
 export function QuestsWidget({
   action,
   className,

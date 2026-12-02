@@ -6,9 +6,11 @@ import type { ComponentProps, ReactElement } from "react";
 import { cn } from "@tc96/utils";
 
 export type ChatMessageLayoutProps = useRender.ComponentProps<"article"> & {
+/** Side of the conversation the message sits on. It sets `data-align`, which right-aligns the header, content and footer for `end`. */
   align?: "start" | "end";
 };
 
+/** The grid of one message, an `article`: an avatar column when a `ChatMessageAvatar` is a direct child, a header row, then the content. `render` swaps the element. */
 export function ChatMessageLayout({
   align = "start",
   className,
@@ -31,6 +33,7 @@ export function ChatMessageLayout({
   });
 }
 
+/** The avatar slot, 28px wide, aligned with the content row. */
 export function ChatMessageAvatar({
   className,
   ...props
@@ -44,6 +47,7 @@ export function ChatMessageAvatar({
   );
 }
 
+/** The author line above the content, in small muted text. */
 export function ChatMessageHeader({
   className,
   ...props
@@ -60,6 +64,7 @@ export function ChatMessageHeader({
   );
 }
 
+/** The column that holds the bubble, reactions and footer. */
 export function ChatMessageContent({
   className,
   ...props
@@ -76,6 +81,7 @@ export function ChatMessageContent({
   );
 }
 
+/** The line under the content for the time, delivery status and similar details, in very small muted text. */
 export function ChatMessageFooter({
   className,
   ...props

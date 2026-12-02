@@ -1,0 +1,72 @@
+{
+  "pattern": "records/dialog",
+  "nodes": [
+    {
+      "id": "RecordDialog",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogHeadline",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogCreateMore",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogInlineShell",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogRowShell",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogBarShell",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupRow",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogHeadline",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogCreateMore",
+      "slot": "footerStart",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogInlineShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogRowShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogBarShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialogRowShell",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "patterns-records-recorddialog--default"
+}

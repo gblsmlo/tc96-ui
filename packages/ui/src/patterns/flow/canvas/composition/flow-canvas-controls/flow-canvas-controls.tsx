@@ -16,11 +16,15 @@ import { FlowControlButton } from '../../components/flow-control-button'
 import { flowControlsPanelClassName } from '../../lib/variants'
 import { useFlowCanvasContext } from '../../store/flow-canvas-context'
 
+/** Props of `FlowCanvasControls`. */
 export interface FlowCanvasControlsProps {
+  /** Extra buttons rendered after the zoom controls. */
   children?: ReactNode
+  /** Class names for the panel. */
   className?: string
 }
 
+/** Panel with the cursor mode, zoom controls and a slot for the consumer buttons. Render it inside `FlowCanvas`. */
 export function FlowCanvasControls({
   children,
   className,

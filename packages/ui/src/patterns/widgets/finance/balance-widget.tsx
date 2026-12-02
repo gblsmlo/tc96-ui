@@ -19,26 +19,50 @@ import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
 import type { WidgetPeriodOption } from '../types'
 
+/** One point of the balance chart. */
 export interface BalancePoint {
+  /** Axis and tooltip label of the point. */
   label: string
+  /** Balance at the point. */
   value: number
 }
 
+/** Props of `BalanceWidget`. */
 export interface BalanceWidgetProps<TPeriod extends string = string>
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /**
+   * Change of the balance as a ratio (`0.0044`); the trend badge is hidden
+   * when omitted.
+   */
   change?: number
+  /** Intl formatting options for the change. Defaults to a percentage. */
   changeFormat?: AmountFormatOptions
+  /** Caption next to the trend badge. */
   changeLabel?: ReactNode
+  /**
+   * Accessible name of the chart. Defaults to the title when it is a string,
+   * else `Gráfico`.
+   */
   chartLabel?: string
+  /** Chart color. Defaults to `var(--chart-1)`. */
   color?: string
+  /** Chart points in order. */
   data: readonly BalancePoint[]
+  /** Intl formatting options for the amounts. */
   format?: AmountFormatOptions
+  /** Chart height in pixels. Defaults to 160. */
   height?: number
+  /** Called with the chosen period. */
   onPeriodChange?: (period: TPeriod) => void
+  /** Active period. */
   period?: TPeriod
+  /** Accessible name of the period toggle. */
   periodLabel?: string
+  /** Periods offered in the header toggle; no toggle when omitted. */
   periods?: readonly WidgetPeriodOption<TPeriod>[]
+  /** Card heading; also names the card region. */
   title: ReactNode
+  /** Current balance shown above the chart. */
   value: number
 }
 
@@ -64,6 +88,9 @@ function BalanceTooltip({
   )
 }
 
+/**
+ * Card with the current balance, its change and an area chart of its history.
+ */
 export function BalanceWidget<TPeriod extends string = string>({
   change,
   changeFormat,

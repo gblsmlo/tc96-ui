@@ -10,56 +10,43 @@ import {
 import {
   ToggleGroup,
   ToggleGroupItem,
+  type ToggleGroupProps,
   ToggleGroupSeparator,
 } from '@tc96/ui/toggle-group'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/ui/tooltip'
 import { Fragment, useState } from 'react'
-import type { ToggleGroupControls } from './toggle-group-controls.ts'
 import { alignments, disabledAlignment } from './toggle-group-variants.ts'
 
-interface ComposedToggleGroupProps extends ToggleGroupControls {
-  defaultValue?: string[]
-  loopFocus?: boolean
-  multiple?: boolean
-  onValueChange?: (value: string[]) => void
+type ComposedToggleGroupProps = Omit<ToggleGroupProps, 'children'> & {
+  disabledItem?: boolean
+  icons?: boolean
+  label?: string
+  separators?: boolean
+  text?: boolean
 }
 
 export const ComposedToggleGroup = ({
   defaultValue = ['left'],
-  disabled,
   disabledItem,
-  icons,
-  label,
-  loopFocus,
-  multiple,
-  onValueChange,
-  orientation,
+  icons = true,
+  label = 'Text alignment',
   separators,
-  size,
   text,
-  variant,
+  ...props
 }: Readonly<ComposedToggleGroupProps>) => {
   const showText = text || !icons
+  const separatorOrientation =
+    props.orientation === 'vertical' ? 'horizontal' : 'vertical'
   return (
     <ToggleGroup
       aria-label={label || undefined}
       defaultValue={defaultValue}
-      disabled={disabled}
-      loopFocus={loopFocus}
-      multiple={multiple}
-      onValueChange={onValueChange}
-      orientation={orientation}
-      size={size}
-      variant={variant}
+      {...props}
     >
       {alignments.map(({ icon: Icon, label: itemLabel, value }, index) => (
         <Fragment key={value}>
           {separators && index > 0 ? (
-            <ToggleGroupSeparator
-              orientation={
-                orientation === 'vertical' ? 'horizontal' : 'vertical'
-              }
-            />
+            <ToggleGroupSeparator orientation={separatorOrientation} />
           ) : null}
           <ToggleGroupItem
             aria-label={showText ? undefined : itemLabel}

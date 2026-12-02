@@ -7,8 +7,30 @@ import {
 } from '@tc96/ui/number-field'
 import { Slider, SliderValue } from '@tc96/ui/slider'
 import { type ComponentProps, useId, useState } from 'react'
-import type { SliderControls } from './slider-controls.ts'
-import { rangeDefaultValue, singleDefaultValue } from './slider-variants.ts'
+import {
+  rangeDefaultValue,
+  type SliderOrientation,
+  type SliderThumbAlignment,
+  singleDefaultValue,
+} from './slider-variants.ts'
+
+export interface SliderControls {
+  disabled: boolean
+  label: string
+  orientation: SliderOrientation
+  range: boolean
+  showValue: boolean
+  thumbAlignment: SliderThumbAlignment
+}
+
+export const sliderControlArgs: SliderControls = {
+  disabled: false,
+  label: 'Opacity',
+  orientation: 'horizontal',
+  range: false,
+  showValue: true,
+  thumbAlignment: 'edge',
+}
 
 type SliderProps = ComponentProps<typeof Slider>
 

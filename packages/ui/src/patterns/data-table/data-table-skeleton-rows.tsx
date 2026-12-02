@@ -5,8 +5,11 @@ import { TableCell, TableRow } from '@tc96/ui/table'
 import { cn } from '@tc96/utils'
 import { skeletonKeys } from '../collection/shared/lib/skeleton-keys'
 
+/** Shape of a skeleton row while the table loads, so it keeps the height of a loaded row. */
 export interface DataTableRowSkeletonAnatomy {
+  /** Placeholder of the cells after the first: `text` (20px) or `control` (24px). */
   cell?: 'control' | 'text'
+  /** Placeholder lines in the first column with an accessor. */
   lines?: 1 | 2
 }
 

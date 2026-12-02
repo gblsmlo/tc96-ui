@@ -8,20 +8,32 @@ import { WidgetHeader } from '../shared/widget-header'
 import { WidgetShell } from '../shared/widget-shell'
 import type { WidgetTone } from '../types'
 
+/** A label and value pair shown above the meter. */
 export type RiskScoreStat = WidgetStat
 
+/** Props of `RiskScoreWidget`. */
 export interface RiskScoreWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
-  /** Ação no cabeçalho, como um `Button` do COSS. */
+  /** Action in the header, such as a COSS `Button`. */
   action?: ReactNode
+  /** Caption under the high end of the scale. Defaults to `Risco alto`. */
   highLabel?: ReactNode
+  /** Caption under the low end of the scale. Defaults to `Risco baixo`. */
   lowLabel?: ReactNode
+  /** Upper bound of the scale. Defaults to 100. */
   max?: number
-  /** Nome acessível do medidor. Padrão: o título, quando for texto. */
+  /**
+   * Accessible name of the meter. Defaults to the title when it is a string,
+   * else `Pontuação`.
+   */
   meterLabel?: string
+  /** Lower bound of the scale. Defaults to 0. */
   min?: number
+  /** Current score, drawn on the scale. */
   score: number
+  /** Figures shown above the meter. */
   stats?: readonly RiskScoreStat[]
+  /** Card heading; also names the card region. */
   title: ReactNode
   /**
    * Cor do trecho preenchido. O widget não interpreta a pontuação: qual faixa
@@ -37,6 +49,7 @@ const indicatorTones: Record<WidgetTone, string> = {
   warning: 'bg-warning',
 }
 
+/** Card with a striped scale that shows where a score falls. */
 export function RiskScoreWidget({
   action,
   className,

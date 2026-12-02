@@ -1,0 +1,32 @@
+{
+  "pattern": "flow/canvas",
+  "nodes": [
+    { "id": "FlowCanvas", "from": "@tc96/ui/patterns" },
+    { "id": "FlowCanvasControls", "from": "@tc96/ui/patterns" },
+    { "id": "FlowCanvasMinimap", "from": "@tc96/ui/patterns" },
+    { "id": "FlowShortcutsPopover", "from": "@tc96/ui/patterns" }
+  ],
+  "edges": [
+    {
+      "parent": "FlowCanvas",
+      "child": "FlowCanvasControls",
+      "slot": "children",
+      "cardinality": "one",
+      "provider": true
+    },
+    {
+      "parent": "FlowCanvas",
+      "child": "FlowCanvasMinimap",
+      "slot": "children",
+      "cardinality": "one",
+      "provider": true
+    },
+    {
+      "parent": "FlowCanvasControls",
+      "child": "FlowShortcutsPopover",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-flow-canvas--default"
+}

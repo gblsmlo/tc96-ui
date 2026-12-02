@@ -1,15 +1,22 @@
 import { Button } from '@tc96/ui/button'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/ui/field'
 import { Form } from '@tc96/ui/form'
-import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@tc96/ui/otp-field'
-import { type ComponentProps, useState } from 'react'
-import type { OTPFieldControls } from './otp-field-controls.ts'
+import {
+  OTPField,
+  OTPFieldInput,
+  type OTPFieldProps,
+  OTPFieldSeparator,
+} from '@tc96/ui/otp-field'
+import { useState } from 'react'
 import { otpFieldLength, slotLabel } from './otp-field-variants.ts'
 
-type OTPFieldProps = ComponentProps<typeof OTPField>
-
-type ComposedOTPFieldProps = OTPFieldControls &
-  Partial<Omit<OTPFieldProps, keyof OTPFieldControls | 'children'>>
+type ComposedOTPFieldProps = Partial<Omit<OTPFieldProps, 'children'>> & {
+  description?: string
+  invalid?: boolean
+  label?: string
+  placeholder?: string
+  separator?: boolean
+}
 
 interface OTPSlotsProps {
   length: number
@@ -59,7 +66,7 @@ export const ComposedOTPField = ({
   description,
   disabled,
   invalid,
-  label,
+  label = hiddenLabel,
   length = otpFieldLength,
   mask,
   placeholder,

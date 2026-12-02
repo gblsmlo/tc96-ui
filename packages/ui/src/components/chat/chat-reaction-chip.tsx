@@ -13,18 +13,29 @@ import { Toggle } from "@tc96/ui/toggle";
 import { useChatPopupDismissal } from "./hooks/use-chat-popup-dismissal";
 
 export type ChatReactionChipProps = {
+/** Plays a scale-and-fade entrance when the chip mounts. Skipped when the user prefers reduced motion. */
   animateEntrance?: boolean;
+/** The emoji shown before the count. */
   emoji: string;
+/** How many people reacted. */
   count: number;
+/** Whether the current user reacted. It is the pressed state of the toggle; becoming selected plays a short wiggle on the emoji. */
   selected: boolean;
+/** Accessible name of the chip; it should say the emoji, the count and the action. */
   label: string;
+/** Called when the chip is pressed, to add or remove the user's reaction. */
   onClick: () => void;
+/** Who reacted, shown in a popup on hover or keyboard focus, and on a long press with touch. Without it the chip has no popup. */
   reactorContent?: ReactNode;
+/** Accessible name of the reactors popup. */
   reactorLabel?: string;
+/** How the reactors popup aligns with the chip. */
   popupAlign?: ComponentProps<typeof PopoverPopup>["align"];
+/** Classes for the chip toggle. */
   className?: string;
 };
 
+/** A pill that shows one reaction and its count as a toggle, optionally with a popup that lists who reacted. */
 export function ChatReactionChip({
   animateEntrance = false,
   emoji,

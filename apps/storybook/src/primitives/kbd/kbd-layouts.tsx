@@ -1,9 +1,16 @@
 import { ArrowElbowDownLeftIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { Kbd, KbdGroup } from '@tc96/ui/kbd'
-import type { KbdControls } from './kbd-controls.ts'
 
-export const ComposedKbd = ({ icon, keys }: Readonly<KbdControls>) => {
+interface ComposedKbdProps {
+  icon?: boolean
+  keys?: string
+}
+
+export const ComposedKbd = ({
+  icon,
+  keys = '⌘',
+}: Readonly<ComposedKbdProps>) => {
   const names = [...new Set(keys.split(' ').filter(Boolean))]
   const items = names.map((name) => <Kbd key={name}>{name}</Kbd>)
   if (icon)

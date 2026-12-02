@@ -14,6 +14,12 @@ import {
   listRootVariants,
 } from '../../lib/variants'
 
+/**
+ * One icon row: an optional `leading` slot, an icon frame or `media`, a
+ * title with an optional description, and an optional `actions` slot.
+ * `render` turns the row into a static `div`, a link or button row, or a
+ * `label` for a choice.
+ */
 export function List({
   actions,
   className,

@@ -17,6 +17,7 @@ const emptyMediaVariants = cva(
   },
 );
 
+/** The empty state of a region: a centered column with a header, optional content and actions, and room to breathe. Fills its container. */
 export function Empty({
   className,
   ...props
@@ -33,6 +34,7 @@ export function Empty({
   );
 }
 
+/** Groups the media, title and description in a centered column up to `max-w-sm`. */
 export function EmptyHeader({
   className,
   ...props
@@ -49,12 +51,17 @@ export function EmptyHeader({
   );
 }
 
+export interface EmptyMediaProps extends React.ComponentProps<"div"> {
+  /** `default` has no frame; `icon` frames the child icon in a tile with two tilted tiles behind it. */
+  variant?: VariantProps<typeof emptyMediaVariants>["variant"];
+}
+
+/** The picture above the title. The `icon` variant frames an icon in a card-like tile with two tilted tiles behind it. */
 export function EmptyMedia({
   className,
   variant = "default",
   ...props
-}: React.ComponentProps<"div"> &
-  VariantProps<typeof emptyMediaVariants>): React.ReactElement {
+}: EmptyMediaProps): React.ReactElement {
   return (
     <div
       className={cn("relative mb-6", className)}
@@ -88,6 +95,7 @@ export function EmptyMedia({
   );
 }
 
+/** The heading text of the empty state, in the heading font. */
 export function EmptyTitle({
   className,
   ...props
@@ -101,6 +109,7 @@ export function EmptyTitle({
   );
 }
 
+/** The supporting text under the title, in `text-muted-foreground`. Links inside it are underlined. */
 export function EmptyDescription({
   className,
   ...props
@@ -117,6 +126,7 @@ export function EmptyDescription({
   );
 }
 
+/** The actions area under the header, such as buttons or an input, centered up to `max-w-sm`. */
 export function EmptyContent({
   className,
   ...props

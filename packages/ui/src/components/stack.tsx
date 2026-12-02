@@ -47,13 +47,19 @@ export const stackVariants = cva("flex", {
 type StackVariantProps = VariantProps<typeof stackVariants>;
 
 export interface StackProps extends useRender.ComponentProps<"div"> {
+  /** Alignment on the cross axis (`align-items`). Not set by default, so children stretch. */
   align?: StackVariantProps["align"];
+  /** Main axis: `column` stacks children vertically, `row` lines them up. Defaults to `column`. */
   direction?: StackVariantProps["direction"];
+  /** Gap between children on the Tailwind spacing scale, `2` by default. */
   gap?: StackVariantProps["gap"];
+  /** Distribution on the main axis (`justify-content`). */
   justify?: StackVariantProps["justify"];
+  /** Lets children wrap onto new lines when they do not fit. */
   wrap?: StackVariantProps["wrap"];
 }
 
+/** A flex container that spaces its children in one direction. Renders a `div`; `render` swaps the element. */
 export function Stack({
   align,
   className,

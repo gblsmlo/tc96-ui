@@ -9,9 +9,11 @@ export type ChatJumpToLatestButtonProps = Omit<
   ButtonProps,
   "children" | "size" | "variant"
 > & {
+/** The button label, shown after the arrow icon. */
   children: ReactNode;
 };
 
+/** A small outline pill button with a down arrow, for returning to the newest message. `size` and `variant` are fixed. */
 export function ChatJumpToLatestButton({
   className,
   children,

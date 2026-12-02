@@ -7,6 +7,7 @@ import { cn } from "@tc96/utils";
 import { Input } from "@tc96/ui/input";
 import { ScrollArea } from "@tc96/ui/scroll-area";
 
+/** Shares whether the combobox is `multiple` and the chips element, so `ComboboxPopup` anchors to the chips when there are any. */
 export const ComboboxContext: React.Context<{
   chipsRef: React.RefObject<Element | null> | null;
   multiple: boolean;
@@ -18,6 +19,11 @@ export const ComboboxContext: React.Context<{
   multiple: false,
 });
 
+/**
+ * The root of a combobox: a text input that filters a list of options and selects one or many.
+ * Renders no element of its own; compose it with `ComboboxInput` (or `ComboboxChips` for several values) and `ComboboxPopup`.
+ * With `items`, `ComboboxList` takes a render function and Base UI filters the items as the user types.
+ */
 export function Combobox<
   Value,
   Multiple extends boolean | undefined = false,
@@ -33,12 +39,15 @@ export function Combobox<
   );
 }
 
+/** The text input inside `ComboboxChips`, after the chips. Give it an `aria-label` or a `Field` label. */
 export function ComboboxChipsInput({
   className,
   size,
   ...props
 }: Omit<ComboboxPrimitive.Input.Props, "size"> & {
+  /** Height step: `sm`, `default` or `lg`; a number is the native `size` attribute. */
   size?: "sm" | "default" | "lg" | number;
+  /** Ref to the native `input` element. */
   ref?: React.Ref<HTMLInputElement>;
 }): React.ReactElement {
   const sizeValue = (size ?? "default") as "sm" | "default" | "lg" | number;
@@ -58,6 +67,11 @@ export function ComboboxChipsInput({
   );
 }
 
+/**
+ * The single-value input: an input group with an optional leading icon and, at the end, a trigger that opens the list or a clear button.
+ * Once a value is selected and `showClear` is on, the clear button replaces the trigger.
+ * Without a `Field` label, give it an `aria-label`.
+ */
 export function ComboboxInput({
   className,
   showTrigger = true,
@@ -68,12 +82,19 @@ export function ComboboxInput({
   clearProps,
   ...props
 }: Omit<ComboboxPrimitive.Input.Props, "size"> & {
+  /** Shows the button that opens the list. Defaults to `true`. */
   showTrigger?: boolean;
+  /** Shows a clear button once a value is selected. Defaults to `false`. */
   showClear?: boolean;
+  /** Decorative node before the text, such as a search icon; hidden from assistive technology. */
   startAddon?: React.ReactNode;
+  /** Height step: `sm`, `default` or `lg`; a number is the native `size` attribute. */
   size?: "sm" | "default" | "lg" | number;
+  /** Ref to the native `input` element. */
   ref?: React.Ref<HTMLInputElement>;
+  /** Props of the trigger button. */
   triggerProps?: ComboboxPrimitive.Trigger.Props;
+  /** Props of the clear button. */
   clearProps?: ComboboxPrimitive.Clear.Props;
 }): React.ReactElement {
   const sizeValue = (size ?? "default") as "sm" | "default" | "lg" | number;
@@ -141,6 +162,7 @@ export function ComboboxInput({
   );
 }
 
+/** A button that opens the list, for a trigger outside the input. Style it through `render`, for example with a `SelectButton` or a `Button`. */
 export function ComboboxTrigger({
   className,
   children,
@@ -157,6 +179,10 @@ export function ComboboxTrigger({
   );
 }
 
+/**
+ * The floating panel: a portal, a positioner and a bordered surface holding the list.
+ * It is at least as wide as its anchor, which is the chips element when there is one. `className` lands on the surface.
+ */
 export function ComboboxPopup({
   className,
   children,
@@ -168,11 +194,17 @@ export function ComboboxPopup({
   portalProps,
   ...props
 }: ComboboxPrimitive.Popup.Props & {
+  /** Alignment against the anchor. Defaults to `"start"`. */
   align?: ComboboxPrimitive.Positioner.Props["align"];
+  /** Gap between anchor and popup, in pixels. Defaults to `4`. */
   sideOffset?: ComboboxPrimitive.Positioner.Props["sideOffset"];
+  /** Offset along the alignment axis, in pixels. */
   alignOffset?: ComboboxPrimitive.Positioner.Props["alignOffset"];
+  /** Side of the anchor the popup opens on. Defaults to `"bottom"`. */
   side?: ComboboxPrimitive.Positioner.Props["side"];
+  /** Element the popup is positioned against. Defaults to the chips element, then the input. */
   anchor?: ComboboxPrimitive.Positioner.Props["anchor"];
+  /** Props of the portal the popup renders into. */
   portalProps?: ComboboxPrimitive.Portal.Props;
 }): React.ReactElement {
   const { chipsRef } = React.useContext(ComboboxContext);
@@ -208,6 +240,7 @@ export function ComboboxPopup({
   );
 }
 
+/** One option. A check mark shows at the end while it is selected. */
 export function ComboboxItem({
   className,
   children,
@@ -243,6 +276,7 @@ export function ComboboxItem({
   );
 }
 
+/** A thin rule between groups; the last one hides itself. */
 export function ComboboxSeparator({
   className,
   ...props
@@ -256,6 +290,7 @@ export function ComboboxSeparator({
   );
 }
 
+/** Groups items under a `ComboboxGroupLabel`; takes the group's `items` when the list is data-driven. */
 export function ComboboxGroup({
   className,
   ...props
@@ -269,6 +304,7 @@ export function ComboboxGroup({
   );
 }
 
+/** The heading of a `ComboboxGroup`, which names the group for assistive technology. */
 export function ComboboxGroupLabel({
   className,
   ...props
@@ -285,6 +321,7 @@ export function ComboboxGroupLabel({
   );
 }
 
+/** The message shown, with `role="status"`, when the filter leaves no item; it takes no space otherwise. */
 export function ComboboxEmpty({
   className,
   ...props
@@ -301,6 +338,7 @@ export function ComboboxEmpty({
   );
 }
 
+/** A row of items in a grid layout, for two-dimensional keyboard navigation. */
 export function ComboboxRow({
   className,
   ...props
@@ -314,9 +352,11 @@ export function ComboboxRow({
   );
 }
 
+/** The selected value as text or as the result of a render function; shows the `placeholder` while empty. */
 export const ComboboxValue: typeof ComboboxPrimitive.Value =
   ComboboxPrimitive.Value;
 
+/** The scrollable list of options. With `items` on the root, its child is a render function that receives each item. */
 export function ComboboxList({
   className,
   ...props
@@ -335,6 +375,7 @@ export function ComboboxList({
   );
 }
 
+/** A button that clears the selection and the typed text. */
 export function ComboboxClear({
   className,
   ...props
@@ -348,6 +389,7 @@ export function ComboboxClear({
   );
 }
 
+/** A polite live region under the list, for a count or a loading message; it takes no space while empty. */
 export function ComboboxStatus({
   className,
   ...props
@@ -364,15 +406,21 @@ export function ComboboxStatus({
   );
 }
 
+/** Renders the items of one group inside a `ComboboxGroup`, so the filter applies per group. */
 export const ComboboxCollection: typeof ComboboxPrimitive.Collection =
   ComboboxPrimitive.Collection;
 
+/**
+ * The field of a multiple combobox: a bordered box that wraps one `ComboboxChip` per value and a `ComboboxChipsInput`.
+ * It is the popup's anchor and takes the focus ring while the input has focus.
+ */
 export function ComboboxChips({
   className,
   children,
   startAddon,
   ...props
 }: ComboboxPrimitive.Chips.Props & {
+  /** Decorative node before the chips, such as a search icon; hidden from assistive technology. */
   startAddon?: React.ReactNode;
 }): React.ReactElement {
   const { chipsRef } = React.useContext(ComboboxContext);
@@ -401,11 +449,13 @@ export function ComboboxChips({
   );
 }
 
+/** One selected value as a removable chip; the remove button follows its children. */
 export function ComboboxChip({
   children,
   removeProps,
   ...props
 }: ComboboxPrimitive.Chip.Props & {
+  /** Props of the remove button; set its `aria-label` to name the chip, since the default is `"Remove"`. */
   removeProps?: ComboboxPrimitive.ChipRemove.Props;
 }): React.ReactElement {
   return (
@@ -420,6 +470,7 @@ export function ComboboxChip({
   );
 }
 
+/** The button that removes its chip. It is labelled `"Remove"` unless `aria-label` says otherwise. */
 export function ComboboxChipRemove(
   props: ComboboxPrimitive.ChipRemove.Props,
 ): React.ReactElement {
@@ -435,9 +486,11 @@ export function ComboboxChipRemove(
   );
 }
 
+/** Base UI's `createItems`, re-exported. */
 export const createComboboxItems: typeof ComboboxPrimitive.createItems =
   ComboboxPrimitive.createItems;
 
+/** Returns the filter functions Base UI uses, for a custom `filter` on the root. */
 export const useComboboxFilter: typeof ComboboxPrimitive.useFilter =
   ComboboxPrimitive.useFilter;
 

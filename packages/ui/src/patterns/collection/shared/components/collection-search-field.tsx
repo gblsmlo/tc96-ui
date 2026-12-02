@@ -7,7 +7,9 @@ import { cn } from '@tc96/utils'
 import { type FormEvent, type ReactElement, useEffect, useState } from 'react'
 
 export interface CollectionSearchFieldProps {
+  /** Extra classes for the field. */
   className?: string
+  /** Accessible name of the search box. */
   label?: string
   /**
    * Chamado no submit e ao esvaziar, nunca a cada tecla: quem consome escreve o
@@ -15,6 +17,7 @@ export interface CollectionSearchFieldProps {
    * letra digitada.
    */
   onCommit: (value: string) => void
+  /** Placeholder text. */
   placeholder?: string
   /** Valor já confirmado. O rascunho até o submit é local. */
   value?: string

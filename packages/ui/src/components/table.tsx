@@ -7,11 +7,18 @@ import { cn } from "@tc96/utils";
 
 export type TableVariant = "default" | "card";
 
-export type TableProps = React.ComponentProps<"table"> & {
+export interface TableProps extends React.ComponentProps<"table"> {
+  /** `"default"` draws row borders; `"card"` draws each cell as part of a rounded card, for use inside a `CardFrame`. */
   variant?: TableVariant;
+  /** Replaces the container element (a `div` by default), for example with a focusable `section` that scrolls. `className` and the other props still go to the `table`. */
   render?: useRender.ComponentProps<"div">["render"];
-};
+}
 
+/**
+ * A native `table` inside a container that scrolls horizontally when the table is wider than its parent.
+ * The container carries `data-slot="table-container"` and `data-variant`; the `table` carries `data-slot="table"`.
+ * The caption sits below the rows. Compose it with `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell` and `TableCaption`; it never sorts or fetches.
+ */
 export function Table({
   className,
   variant = "default",
@@ -41,6 +48,7 @@ export function Table({
   });
 }
 
+/** The `thead`. Draws a bottom border under its row. */
 export function TableHeader({
   className,
   ...props
@@ -54,6 +62,7 @@ export function TableHeader({
   );
 }
 
+/** The `tbody`. In the `card` variant it draws the card surface, border and radius around its cells. */
 export function TableBody({
   className,
   ...props
@@ -70,6 +79,7 @@ export function TableBody({
   );
 }
 
+/** The `tfoot`, in `font-medium`, for a total or summary row. */
 export function TableFooter({
   className,
   ...props
@@ -86,6 +96,7 @@ export function TableFooter({
   );
 }
 
+/** The `tr`. Highlights on hover and when `data-state="selected"` is set. */
 export function TableRow({
   className,
   ...props
@@ -102,6 +113,7 @@ export function TableRow({
   );
 }
 
+/** The `th`. Use `scope="row"` for a row header in the body. A cell that holds a checkbox shrinks to the checkbox width. */
 export function TableHead({
   className,
   ...props
@@ -118,6 +130,7 @@ export function TableHead({
   );
 }
 
+/** The `td`. Never wraps its text; a cell that holds a checkbox shrinks to the checkbox width. */
 export function TableCell({
   className,
   ...props
@@ -134,6 +147,7 @@ export function TableCell({
   );
 }
 
+/** The `caption`. It names the table for assistive technology and sits below the rows. */
 export function TableCaption({
   className,
   ...props
