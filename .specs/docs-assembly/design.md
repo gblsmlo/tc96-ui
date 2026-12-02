@@ -91,6 +91,18 @@ Decidido pelo dono em 2026-12-01: o consumidor recebe a referência como arquivo
 
 O item leva `assemblies: [{ item, graphs, reference: { story, code } }]`. O `build-registry.ts` gera o código da referência sem servidor, com o mesmo `storySnippets` do `story:source`, e falha quando ele ainda importa um arquivo local das stories: a referência precisa ser autocontida, porque o consumidor não tem esses arquivos. O `prepareItem` reescreve os imports da referência e o `from` de cada nó para os aliases do consumidor. Não verificado: se o schema `registry-item.json` do shadcn, que o item declara, aceita a chave `assemblies`.
 
+### 4.5 Templates por domínio (Fase 5)
+
+Um template é a tela inteira que só existe no Storybook (ADR 0004; ADR 0009 em Draft), montada sobre `PageWithSidebar` ou `PageWithoutSidebar` de `Patterns/Page`. O dono escolheu em 2026-12-02 um por domínio: Processos (LawTech), Lançamentos (FinTech) e Negócios (SaaS).
+
+Desenho (proposed):
+
+- Pasta `apps/storybook/src/templates/<domínio>/<nome>/`, com `<nome>-template.tsx` (a página, que recebe os dados prontos por props e guarda só estado de interface), `<nome>.stories.tsx` (`Templates/<Domínio>/<Nome>`, uma story) e `composition.graph.json`.
+- O grafo do template tem `template`, `domains`, o próprio template como primeiro nó (`from: "./<nome>-template"`), o shell de página e cada block que a tela monta. `bun run composition:check` prova as arestas contra o código do template, como faz com os blocks.
+- A decomposição tela → blocks → patterns → primitivos não é escrita à mão: cada block e cada pattern já tem o próprio grafo, e `bun run assembly:prompt templates/<domínio>/<nome>` os encadeia numa seção `Decomposition`. A referência do prompt de um template é o código da própria página, que é o que se copia.
+
+[GAP: ADR 0009 continua Draft e o 0005 segue Accepted, embora o código já siga o 0009 (não existe `packages/templates`; o `AGENTS.md` diz que template nunca é instalado) — decides: o dono, ao revisar o 0009 e marcar o 0005 como substituído]
+
 ## 5. O formato do prompt que o Storybook fornece
 
 Um prompt por componente, pattern, block ou template, gerado das superfícies de §4, nunca escrito à mão (proposed). Seções, nesta ordem:

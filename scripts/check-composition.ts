@@ -579,6 +579,7 @@ export async function checkComposition() {
       })
   }
   violations.push(...(await checkBlockCompositions(storyIds)))
+  violations.push(...(await checkTemplateCompositions(storyIds)))
   return violations
 }
 
@@ -610,7 +611,9 @@ export function findBlockShapeProblems(block: string, value: unknown) {
   return problems
 }
 
-function moduleOf(from: string) {
+function moduleOf(from: string, localDirectory?: string) {
+  if (localDirectory && from.startsWith('./'))
+    return resolveModule(localDirectory, from.slice(2))
   if (from === patternsAlias) return join(patternsDirectory, 'index.ts')
   if (from.startsWith(blocksAlias))
     return resolveModule(blocksDirectory, from.slice(blocksAlias.length))
@@ -723,6 +726,131 @@ export async function checkBlockCompositions(storyIds: ReadonlySet<string>) {
     if (!storyIds.has(graph.reference))
       violations.push({
         pattern: block,
+        rule: 'reference',
+        message: `reference ${graph.reference} is not a story id`,
+      })
+  }
+  return violations
+}
+
+const templatesDirectory = 'apps/storybook/src/templates'
+
+export function findTemplateShapeProblems(template: string, value: unknown) {
+  if (!isRecord(value)) return ['composition.graph.json is not an object']
+  return findBlockShapeProblems(template, {
+    ...value,
+    block: value.template,
+  }).map((problem) => problem.replace(/^block must be/, 'template must be'))
+}
+
+// A template is a whole page that only lives in Storybook; its graph names
+// the blocks and patterns the page mounts, so the chain page > blocks >
+// patterns > ui is read by following each node's own graph. The first node is
+// the template component, imported from a file of its folder ("./...").
+export async function checkTemplateCompositions(storyIds: ReadonlySet<string>) {
+  const violations: CompositionViolation[] = []
+  const graphs: { template: string; folder: string; value: unknown }[] = []
+  for (const path of await walk(
+    templatesDirectory,
+    (name) => name === 'composition.graph.json',
+  )) {
+    const folder = path.slice(0, -'/composition.graph.json'.length)
+    graphs.push({
+      template: folder.slice(templatesDirectory.length + 1),
+      folder,
+      value: JSON.parse(await readFile(path, 'utf8')),
+    })
+  }
+  const modules = new Set<string>()
+  for (const { folder, value } of graphs)
+    if (isRecord(value) && Array.isArray(value.nodes))
+      for (const node of value.nodes)
+        if (isRecord(node) && typeof node.from === 'string') {
+          const file = moduleOf(node.from, folder)
+          if (file) modules.add(file)
+        }
+  const exportsOf = createExportReader([...modules])
+
+  for (const { template, folder, value } of graphs) {
+    const problems = findTemplateShapeProblems(template, value)
+    for (const message of problems)
+      violations.push({
+        pattern: `templates/${template}`,
+        rule: 'shape',
+        message,
+      })
+    if (problems.length) continue
+    const graph = value as Omit<Composition, 'pattern'>
+    const declared = new Set<string>()
+    for (const node of graph.nodes) {
+      declared.add(node.id)
+      const file = moduleOf(node.from, folder)
+      if (!file || !exportsOf(file)?.has(node.id))
+        violations.push({
+          pattern: `templates/${template}`,
+          rule: 'node',
+          id: node.id,
+          message: file
+            ? `${node.id} is not exported by ${file}`
+            : `${node.id} comes from ${node.from}, which resolves to no module`,
+        })
+    }
+    const [root] = graph.nodes
+    if (root && !root.from.startsWith('./'))
+      violations.push({
+        pattern: `templates/${template}`,
+        rule: 'shape',
+        message: `the first node must be the template itself, from a file of its folder ("./..."); found ${root.id} from ${root.from}`,
+      })
+    const files = (await walk(folder, (name) => name.endsWith('.tsx'))).filter(
+      (file) => !file.endsWith('.stories.tsx'),
+    )
+    const facts = mergeFacts(
+      await Promise.all(
+        files.map(async (file) =>
+          readJsxFacts(file, await readFile(file, 'utf8')),
+        ),
+      ),
+    )
+    for (const edge of graph.edges) {
+      const label = `${edge.parent} > ${edge.child} (${edge.slot})`
+      const entry = {
+        pattern: `templates/${template}`,
+        rule: 'edge',
+        parent: edge.parent,
+        child: edge.child,
+      }
+      const missingNode = [edge.parent, edge.child].find(
+        (name) => !declared.has(name),
+      )
+      if (missingNode) {
+        violations.push({
+          ...entry,
+          message: `${label}: ${missingNode} is not a declared node`,
+        })
+        continue
+      }
+      if (edge.parent === root?.id) {
+        if (!facts.appears.has(edge.child))
+          violations.push({
+            ...entry,
+            message: `${label}: ${edge.child} is never rendered under ${folder}`,
+          })
+        continue
+      }
+      const proof = proveEdge(edge, facts)
+      if (proof !== 'proven')
+        violations.push({
+          ...entry,
+          message:
+            proof === 'missing'
+              ? `${label}: ${[edge.parent, edge.child].filter((name) => !facts.appears.has(name)).join(' and ')} never appears as JSX under ${folder}`
+              : `${label}: both appear under ${folder} but the template never nests them literally`,
+        })
+    }
+    if (!storyIds.has(graph.reference))
+      violations.push({
+        pattern: `templates/${template}`,
         rule: 'reference',
         message: `reference ${graph.reference} is not a story id`,
       })

@@ -1,0 +1,44 @@
+{
+  "template": "lawtech/matters",
+  "domains": ["lawtech"],
+  "nodes": [
+    { "id": "MattersTemplate", "from": "./matters-template" },
+    { "id": "PageWithSidebar", "from": "@tc96/ui/patterns" },
+    { "id": "Legal", "from": "@tc96/ui/blocks/data/legal" },
+    {
+      "id": "RecordPreview7",
+      "from": "@tc96/ui/blocks/application/record-preview/record-preview-7"
+    },
+    {
+      "id": "LegalRecordDialog",
+      "from": "@tc96/ui/blocks/application/record-dialog/legal"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "MattersTemplate",
+      "child": "PageWithSidebar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageWithSidebar",
+      "child": "Legal",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageWithSidebar",
+      "child": "RecordPreview7",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageWithSidebar",
+      "child": "LegalRecordDialog",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "templates-lawtech-matters--default"
+}

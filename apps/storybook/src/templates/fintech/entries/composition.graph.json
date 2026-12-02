@@ -1,0 +1,54 @@
+{
+  "template": "fintech/entries",
+  "domains": ["fintech"],
+  "nodes": [
+    { "id": "EntriesTemplate", "from": "./entries-template" },
+    { "id": "PageWithSidebar", "from": "@tc96/ui/patterns" },
+    {
+      "id": "StatsFinance",
+      "from": "@tc96/ui/blocks/application/stats/finance"
+    },
+    { "id": "Finance", "from": "@tc96/ui/blocks/data/finance" },
+    {
+      "id": "RecordPreview6",
+      "from": "@tc96/ui/blocks/application/record-preview/record-preview-6"
+    },
+    {
+      "id": "FinanceRecordDialog",
+      "from": "@tc96/ui/blocks/application/record-dialog/finance"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "EntriesTemplate",
+      "child": "PageWithSidebar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageWithSidebar",
+      "child": "StatsFinance",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageWithSidebar",
+      "child": "Finance",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageWithSidebar",
+      "child": "RecordPreview6",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageWithSidebar",
+      "child": "FinanceRecordDialog",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "templates-fintech-entries--default"
+}
