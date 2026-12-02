@@ -17,14 +17,24 @@ type SidebarOpenControl =
   | { onSidebarOpenChange: (open: boolean) => void; sidebarOpen: boolean }
 
 export type PageWithSidebarProps = SidebarOpenControl & {
+  /** The page content, in the scrolling area under the header. */
   children?: ReactNode
+  /** Classes merged on the full-height root that provides the sidebar state. */
   className?: string
+  /** Whether the sidebar starts open when the open state is not controlled. Defaults to `true`. */
   defaultSidebarOpen?: boolean
+  /** Content of the 56px header bar, next to the sidebar trigger. */
   header?: ReactNode
+  /** Content of the sidebar panel. */
   sidebar: ReactNode
+  /** The side the sidebar and its trigger sit on. Defaults to `left`. */
   sidebarSide?: 'left' | 'right'
 }
 
+/**
+ * A full-height page shell with a collapsible sidebar, a header bar holding the sidebar trigger, and a scrolling content area.
+ * Pass `sidebarOpen` with `onSidebarOpenChange` to control the sidebar, or `defaultSidebarOpen` to leave it uncontrolled.
+ */
 export function PageWithSidebar({
   children,
   className,

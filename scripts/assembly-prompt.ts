@@ -4,14 +4,18 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import {
+  type BlockName,
+  blockNames,
+  blockSources,
   type PatternName,
   patternNames,
   patternSources,
 } from '../packages/registry/src/manifest'
+import { localImports, storyReference } from './story-reference'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const uiSource = join(root, 'packages/ui/src')
-const patternsRoot = join(uiSource, 'patterns')
+const storiesRoot = join(root, 'apps/storybook/src')
 
 export const assemblyRules = [
   'Controlled: data comes through props; no fetch, filter, sort or persistence.',
@@ -29,32 +33,33 @@ export const assemblyAcceptance = [
 const targetText = `Layout tc96-mono. Imports: @tc96/ui/<component>, @tc96/ui/patterns, @tc96/utils (cn).
 <aliases read from the consumer's components.json when present>`
 
-const helpText = `usage: bun run assembly:prompt <pattern-item> [--server <url>]
+const helpText = `usage: bun run assembly:prompt <item>
+       bun run assembly:prompt --all
 
-Prints the assembly prompt of a pattern (design.md section 5) to stdout.
-<pattern-item> is a name from patternNames in packages/registry/src/manifest.ts.
+Prints the assembly prompt of a pattern or a block (design.md section 5).
+<item> is a name from patternNames or blockNames in
+packages/registry/src/manifest.ts. --all builds every prompt, prints one line
+per failure and a summary, and exits 1 when any prompt cannot be built.
 
 Rules this script follows:
-  Name       the id of the first node of the pattern's composition.graph.json.
-  Goal       the first sentence of the JSDoc of that same first node (the main
-             component, the root of the graph); the node's declaration is found
-             in the pattern folder first, then in packages/ui/src.
-  Parts      one row per node of composition.graph.json, with the import taken from
-             the node's "from" and the props declared by the component's first
-             parameter type (interface or type literal, "extends" followed
-             inside packages/ui/src); only required props are listed, with
-             type and JSDoc.
+  Name       the id of the first node of the item's composition.graph.json.
+  Goal       the first sentence of the JSDoc of that first node (the root of
+             the graph: the pattern's main component, or the block itself);
+             its declaration is found in the item folder first, then in
+             packages/ui/src.
+  Parts      one row per node of composition.graph.json, with the import taken
+             from the node's "from" and the required props of the component's
+             first parameter type, with type and JSDoc.
   Composition one line per edge: Parent > Child (slot, cardinality); an edge
              with provider: true adds "(requires parent as provider)".
-  Reference  stdout of "bun run story:source <reference>", which needs the
-             Storybook dev server at --server or STORYBOOK_URL
-             (default http://localhost:6006).
+  Reference  the code "bun run story:source <reference>" prints, generated
+             statically from the stories under the item's story folder, so no
+             Storybook server is needed.
   Target     fixed text; reading the consumer's components.json is out of
-             scope for v1.
+             scope.
 
 Exit codes: 0 prompt complete; 1 error (unknown item, missing graph, missing
-story); 2 Storybook unreachable (the prompt is printed with a placeholder in
-Reference).`
+JSDoc for the Goal, missing reference story).`
 
 interface CompositionNode {
   id: string
@@ -269,9 +274,25 @@ function nameOf(item: string, composition: Composition) {
   )
 }
 
-export async function buildPrompt(item: PatternName) {
-  const folder = patternSources[item]
-  const patternDirectory = join(patternsRoot, folder)
+const isPattern = (item: string): item is PatternName =>
+  (patternNames as readonly string[]).includes(item)
+const isBlock = (item: string): item is BlockName =>
+  (blockNames as readonly string[]).includes(item)
+
+function locate(item: PatternName | BlockName) {
+  const layer = isPattern(item) ? 'patterns' : 'blocks'
+  const folder = isPattern(item)
+    ? patternSources[item]
+    : blockSources[item as BlockName]
+  return {
+    folder,
+    source: join(uiSource, layer, folder),
+    stories: join(storiesRoot, layer, folder),
+  }
+}
+
+export async function buildPrompt(item: PatternName | BlockName) {
+  const { folder, source: patternDirectory, stories } = locate(item)
   const compositionPath = join(patternDirectory, 'composition.graph.json')
   if (!existsSync(compositionPath)) {
     throw new Error(`composition.graph.json not found: ${compositionPath}`)
@@ -333,27 +354,19 @@ export async function buildPrompt(item: PatternName) {
     '## Reference',
   ]
   const tail = ['', '## Acceptance', ...assemblyAcceptance]
-  return { head, tail, reference: composition.reference }
-}
-
-async function readReference(storyId: string, server: string) {
-  const reachable = await fetch(`${server}/index.json`)
-    .then((response) => response.ok)
-    .catch(() => false)
-  if (!reachable) return undefined
-  const process = Bun.spawn(['bun', 'scripts/story-source.ts', storyId], {
-    cwd: root,
-    env: { ...Bun.env, STORYBOOK_URL: server },
-    stderr: 'pipe',
-    stdout: 'pipe',
-  })
-  const [stdout, stderr, code] = await Promise.all([
-    new Response(process.stdout).text(),
-    new Response(process.stderr).text(),
-    process.exited,
-  ])
-  if (code !== 0) throw new Error(`story:source ${storyId} failed: ${stderr}`)
-  return stdout.trimEnd()
+  const code = storyReference(
+    stories,
+    composition.reference,
+    join(storiesRoot, isPattern(item) ? 'patterns' : 'blocks'),
+  )
+  if (code === undefined)
+    throw new Error(
+      `reference story ${composition.reference} not found under ${stories}`,
+    )
+  return {
+    prompt: [...head, '```tsx', code.trimEnd(), '```', ...tail].join('\n'),
+    localImports: localImports(code),
+  }
 }
 
 async function main(argv: string[]) {
@@ -361,31 +374,37 @@ async function main(argv: string[]) {
     console.log(helpText)
     return
   }
-  const serverFlag = argv.indexOf('--server')
-  const server = (
-    serverFlag >= 0
-      ? argv[serverFlag + 1]
-      : (Bun.env.STORYBOOK_URL ?? 'http://localhost:6006')
-  ) as string
-  const item = argv.find(
-    (arg, position) =>
-      !arg.startsWith('--') && (serverFlag < 0 || position !== serverFlag + 1),
-  )
-  if (!item || !(patternNames as readonly string[]).includes(item)) {
+  if (argv.includes('--all')) {
+    const items = [...patternNames, ...blockNames]
+    let failed = 0
+    for (const item of items)
+      await buildPrompt(item).catch((error: unknown) => {
+        failed += 1
+        console.error(
+          `${item}: ${error instanceof Error ? error.message : error}`,
+        )
+      })
+    console.log(
+      failed
+        ? `${failed} of ${items.length} prompt(s) failed`
+        : `assembly prompts: ${items.length} ok`,
+    )
+    if (failed) process.exit(1)
+    return
+  }
+  const item = argv.find((arg) => !arg.startsWith('-'))
+  if (!item || (!isPattern(item) && !isBlock(item))) {
     console.error(
-      `unknown pattern item: ${item ?? '(none)'}\nvalid: ${patternNames.join(', ')}`,
+      `unknown item: ${item ?? '(none)'}; use a name from patternNames or blockNames`,
     )
     process.exit(1)
   }
-
-  const { head, tail, reference } = await buildPrompt(item as PatternName)
-  const code = await readReference(reference, server)
-  const section =
-    code === undefined
-      ? ['<!-- story:source unavailable: start bun run storybook -->']
-      : ['```ts', code, '```']
-  console.log([...head, ...section, ...tail].join('\n'))
-  if (code === undefined) process.exit(2)
+  const { prompt, localImports: local } = await buildPrompt(item)
+  console.log(prompt)
+  if (local.length)
+    console.error(
+      `warning: the reference still imports local files: ${local.join(', ')}`,
+    )
 }
 
 if (import.meta.main) {
