@@ -20,6 +20,7 @@ const config: StorybookConfig = {
   staticDirs: ['../public'],
   features: {
     componentsManifest: true,
+    docgenServer: false,
   },
   // O autodocs vem da tag `autodocs` no preview.ts; aqui só o nome da página.
   docs: {
