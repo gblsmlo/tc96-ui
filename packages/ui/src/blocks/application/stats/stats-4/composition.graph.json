@@ -1,0 +1,153 @@
+{
+  "block": "application/stats/stats-4",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Stats4",
+      "from": "@tc96/ui/blocks/application/stats/stats-4"
+    },
+    {
+      "id": "WidgetShell",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CardHeader",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "CardTitle",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "CardDescription",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "CardAction",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "Select",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "SelectTrigger",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "SelectPopup",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "SelectItem",
+      "from": "@tc96/ui/select"
+    },
+    {
+      "id": "CardContent",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "Progress",
+      "from": "@tc96/ui/progress"
+    },
+    {
+      "id": "ProgressLabel",
+      "from": "@tc96/ui/progress"
+    },
+    {
+      "id": "ProgressTrack",
+      "from": "@tc96/ui/progress"
+    },
+    {
+      "id": "ProgressIndicator",
+      "from": "@tc96/ui/progress"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Stats4",
+      "child": "WidgetShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetShell",
+      "child": "CardHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetShell",
+      "child": "CardContent",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardHeader",
+      "child": "CardTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardHeader",
+      "child": "CardDescription",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardHeader",
+      "child": "CardAction",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardAction",
+      "child": "Select",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Select",
+      "child": "SelectTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Select",
+      "child": "SelectPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SelectPopup",
+      "child": "SelectItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CardContent",
+      "child": "Progress",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Progress",
+      "child": "ProgressLabel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Progress",
+      "child": "ProgressTrack",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ProgressTrack",
+      "child": "ProgressIndicator",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-stats-stats4--default"
+}

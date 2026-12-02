@@ -65,6 +65,13 @@ function ReconciliationStatus({
   )
 }
 
+/**
+ * The financial summary of a bank statement period: opening balance, inflow,
+ * outflow and closing balance, with the account status and the comparison
+ * against the previous period when given. Composes `Grid`, `MetricWidget` and
+ * `IconFrame`. It never fetches, reconciles or converts amounts; the summary
+ * arrives prepared, in cents.
+ */
 export function StatsFinance({
   className,
   currency = 'BRL',

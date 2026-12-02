@@ -1,0 +1,73 @@
+{
+  "block": "application/settings/catalog/settings-catalog-5",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "SettingsCatalog5",
+      "from": "@tc96/ui/blocks/application/settings/catalog/settings-catalog-5"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "SettingsCollapsed",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsSectionHeader",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "IconFrame",
+      "slot": "startSlot",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsCollapsed",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsCollapsed",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsCatalog5",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-settings-catalog-settings5--default"
+}

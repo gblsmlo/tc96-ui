@@ -89,20 +89,42 @@ export interface RichTextEditor1NavbarContext {
 }
 
 export interface RichTextEditor1Props {
+  /** Merged into the root classes. */
   className?: string
+  /** Initial edit or view mode when `readOnly` is not controlled. */
   defaultReadOnly?: boolean
+  /** Initial title of the document. */
   defaultTitle?: string
+  /** The initial document; without it the page starts empty. */
   defaultValue?: RichTextValue
+  /** Line under the title. */
   description?: string
+  /** Overrides the texts of the block. */
   labels?: Partial<RichTextEditor1Labels>
+  /**
+   * A node, or a function receiving the context, rendered above the page; the block never renders its own navbar.
+   */
   navbar?: ReactNode | ((context: RichTextEditor1NavbarContext) => ReactNode)
+  /** Called with the document after every edit. */
   onChange?: (value: RichTextValue) => void
+  /** Called after the document is cleared. */
   onClear?: () => void
+  /** Called with the format and the copied content. */
   onCopy?: (format: RichTextEditor1CopyFormat, content: string) => void
+  /** Called when the mode changes between edit and view. */
   onReadOnlyChange?: (readOnly: boolean) => void
+  /**
+   * Called with the document `saveDelay` milliseconds after the last change; without it the footer shows no save state.
+   */
   onSave?: (value: RichTextValue) => void
+  /** Called with the title when it changes. */
   onTitleChange?: (title: string) => void
+  /**
+   * Controls the edit or view mode; the toolbar goes away when it is read only.
+   */
   readOnly?: boolean
+  /** Milliseconds of quiet before `onSave` runs. */
   saveDelay?: number
+  /** Text of the status badge beside the title. */
   status?: string
 }

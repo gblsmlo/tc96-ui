@@ -17,22 +17,34 @@ import type {
 } from '../../shared/types'
 
 export interface RecordGroupActivity1Entry {
+  /** Who made the change; shown as an avatar and the name in the sentence. */
   actor: PersonPropertyOption
+  /** ISO timestamp of the change, used as the `dateTime` of the time element. */
   at: string
+  /** Prepared text of the time, such as a relative date. */
   atLabel: string
+  /** Prepared absolute date shown as the `title` of the time. */
   atTitle?: string
+  /** Stable id of the entry. */
   id: string
+  /** What the property changed to, shown after the preposition. */
   object?: string
+  /** Muted word between the subject and the object. */
   preposition?: string
+  /** The property or record that changed. */
   subject?: string
+  /** Marks an automated entry; the avatar becomes a robot icon. */
   system?: boolean
+  /** Muted verb of the sentence. */
   verb: string
 }
 
 export type RecordGroupActivity1Labels = RecordGroupBlockLabels
 
 export interface RecordGroupActivity1Props extends RecordGroupBlockProps {
+  /** Entries to list, already filtered and sorted. */
   entries: readonly RecordGroupActivity1Entry[]
+  /** Overrides for the default English labels. */
   labels?: Partial<RecordGroupActivity1Labels>
 }
 
@@ -65,6 +77,7 @@ function Sentence({
   )
 }
 
+/** The activity feed of a record: a `RecordGroup` with one `RecordGroupItem` per entry, led by the actor avatar or a robot `IconFrame` for system entries, with a sentence and a time. It filters and sorts nothing and never fetches; the consumer passes the visible entries and the filter state. */
 export function RecordGroupActivity1({
   entries,
   labels: labelsProp,

@@ -1,0 +1,123 @@
+{
+  "block": "application/empty-state/empty-state-6",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "EmptyState6",
+      "from": "@tc96/ui/blocks/application/empty-state/empty-state-6"
+    },
+    {
+      "id": "Tabs",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "TabsList",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "TabsTab",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "TabsPanel",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "Empty",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "EmptyHeader",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "EmptyMedia",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "EmptyTitle",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "EmptyDescription",
+      "from": "@tc96/ui/empty"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "EmptyState6",
+      "child": "Tabs",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Tabs",
+      "child": "TabsList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TabsList",
+      "child": "TabsTab",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Tabs",
+      "child": "TabsPanel",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TabsPanel",
+      "child": "Empty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Empty",
+      "child": "EmptyHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyHeader",
+      "child": "EmptyMedia",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyHeader",
+      "child": "EmptyTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyHeader",
+      "child": "EmptyDescription",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyMedia",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Empty",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-empty-state-emptystate6--default"
+}

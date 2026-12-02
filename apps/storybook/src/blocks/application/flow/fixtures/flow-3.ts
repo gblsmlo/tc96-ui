@@ -66,5 +66,3 @@ export const connections: Flow3Connection[] = [
   { id: 'c5', source: 'tests', target: 'approval' },
   { id: 'c6', source: 'approval', target: 'deploy' },
 ]
-
-export const run = { connections, steps }

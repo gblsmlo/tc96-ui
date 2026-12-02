@@ -1,0 +1,53 @@
+{
+  "block": "application/record-group/activity/record-group-activity-3",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordGroupActivity3",
+      "from": "@tc96/ui/blocks/application/record-group/activity/record-group-activity-3"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupItem",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Checkbox",
+      "from": "@tc96/ui/checkbox"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordGroupActivity3",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupActivity3",
+      "child": "Checkbox",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupActivity3",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-record-group-activity-recordgroupactivity3--default"
+}

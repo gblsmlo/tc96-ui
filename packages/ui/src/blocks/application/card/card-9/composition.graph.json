@@ -1,0 +1,53 @@
+{
+  "block": "application/card/card-9",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Card9",
+      "from": "@tc96/ui/blocks/application/card/card-9"
+    },
+    {
+      "id": "CardFrame",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "CardPanel",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Card9",
+      "child": "CardFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card9",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CardFrame",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "CardPanel",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-card-card9--default"
+}

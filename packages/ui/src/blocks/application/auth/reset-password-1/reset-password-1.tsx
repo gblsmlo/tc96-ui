@@ -20,6 +20,13 @@ function toResetPasswordValues(
   return { password: String(values.password ?? '') }
 }
 
+/**
+ * Reset-password page: a new password with live feedback on the character types
+ * still missing, a confirmation and the way back to sign in. Composed of the
+ * shared `AuthCard` (Card and Alert), `AuthPasswordField`,
+ * `AuthPasswordFeedback` and a Form with Buttons. The reset token stays in the
+ * consumer's app: it never resets anything.
+ */
 export function ResetPassword1({
   error,
   fieldErrors,

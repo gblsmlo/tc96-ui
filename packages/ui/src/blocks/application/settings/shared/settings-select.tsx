@@ -14,6 +14,7 @@ interface SettingsSelectProps {
   value: string
 }
 
+/** Select of the settings blocks that reports a value only when one is picked. */
 export function SettingsSelect({
   ariaLabel,
   items,

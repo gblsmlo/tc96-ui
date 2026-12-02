@@ -44,6 +44,7 @@ const stageOptionsOf = (stages: readonly Crm3Stage[]) =>
     value: stage.id,
   }))
 
+/** Renders the stage value of a `Crm3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm3StageField({ context, item, variant }: FieldProps) {
   const { labels, onStageChange, stages } = context
   const editable = Boolean(onStageChange) && canMoveCrm3Lead(item)
@@ -70,6 +71,7 @@ export function Crm3StageField({ context, item, variant }: FieldProps) {
   )
 }
 
+/** Renders the origin value of a `Crm3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm3OriginField({ context, item, variant }: FieldProps) {
   const { labels, onOriginChange } = context
   return (
@@ -92,12 +94,16 @@ export function Crm3OriginField({ context, item, variant }: FieldProps) {
   )
 }
 
+/** Renders the owner value of a `Crm3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm3OwnerField({
   avatarOnly,
   context,
   item,
   variant,
-}: FieldProps & { avatarOnly?: boolean }) {
+}: FieldProps & {
+  /** Shows only the avatar, without the name. */
+  avatarOnly?: boolean
+}) {
   const { labels, onOwnerChange, owners } = context
   return (
     <DataOwner
@@ -118,6 +124,7 @@ export function Crm3OwnerField({
   )
 }
 
+/** Renders the contact value of a `Crm3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm3ContactField({ context, item }: FieldProps) {
   const { labels } = context
   return (
@@ -130,6 +137,7 @@ export function Crm3ContactField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the next action value of a `Crm3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm3NextActionField({ context, item }: FieldProps) {
   const { labels } = context
   return (
@@ -142,6 +150,7 @@ export function Crm3NextActionField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the deadline value of a `Crm3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm3DeadlineField({ context, item }: FieldProps) {
   const { labels, locale, timeZone } = context
   return (
@@ -157,6 +166,7 @@ export function Crm3DeadlineField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the value value of a `Crm3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm3ValueField({ context, item }: FieldProps) {
   const { formatMoney, labels } = context
   if (item.valueCents === null)
@@ -168,6 +178,7 @@ export function Crm3ValueField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the tags value of a `Crm3` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Crm3TagsField({ context, item }: FieldProps) {
   const { labels, tags } = context
   const options = tags

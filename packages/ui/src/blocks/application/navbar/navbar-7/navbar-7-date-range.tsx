@@ -33,6 +33,10 @@ const formatRange = (range: Navbar7Range, locale: string): string | null => {
   return null
 }
 
+/**
+ * Date range picker of Navbar7: a Popover with a Calendar in range mode,
+ * formatted with the block locale.
+ */
 export function Navbar7DateRange({
   calendarLocale = ptBR,
   label,

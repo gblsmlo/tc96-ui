@@ -12,10 +12,13 @@ const trendClassNames: Record<DashboardTrend, string> = {
 }
 
 export interface DashboardKpiCardProps {
+  /** Formatter that turns the raw KPI numbers into display text. */
   formatter: DashboardFormatter
+  /** Indicator rendered by the card. */
   kpi: DashboardKpi
 }
 
+/** Card showing one KPI value with its delta, trend and optional sparkline. */
 export function DashboardKpiCard({
   formatter,
   kpi,

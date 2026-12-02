@@ -1,0 +1,93 @@
+{
+  "block": "data/documents/documents-5",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Documents5",
+      "from": "@tc96/ui/blocks/data/documents/documents-5"
+    },
+    {
+      "id": "ActionBar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ListViewHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ListRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "Tooltip",
+      "from": "@tc96/ui/tooltip"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Documents5",
+      "child": "ActionBar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents5",
+      "child": "ListViewHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents5",
+      "child": "ListRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Documents5",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Documents5",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents5",
+      "child": "Tooltip",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents5",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Documents5",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-my-documents-documents5--default"
+}

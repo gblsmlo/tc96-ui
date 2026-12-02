@@ -7,6 +7,7 @@ import type { FinanceRecordDialogPaymentsProps } from './types'
 import { useGeneration } from './use-generation'
 import { paymentDraftOf, toPaymentValues } from './values'
 
+/** The `payments` context of `FinanceRecordDialog`: records a payment with its method, amount, date and status. Internal to `FinanceRecordDialog`. */
 export function FinanceRecordPayments(
   props: Readonly<FinanceRecordDialogPaymentsProps>,
 ) {

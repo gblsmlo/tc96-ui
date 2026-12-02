@@ -59,7 +59,7 @@ export const documentsPeople: readonly RecordPreview5Person[] = [
   { fallback: 'RA', label: 'Rafael Antunes', value: 'rafael' },
 ]
 
-const preview = (from: string, to: string) =>
+const _preview = (from: string, to: string) =>
   `data:image/svg+xml,${encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="160" height="90" fill="url(#g)"/></svg>`,
   )}`
@@ -76,31 +76,6 @@ export const documentRecord: RecordPreview5Record = {
   size: '2,4 MB',
   type: 'document',
   updatedAt: '2026-11-25T11:05:00.000Z',
-}
-
-export const imageRecord: RecordPreview5Record = {
-  createdAt: '2026-11-20T12:00:00.000Z',
-  id: 'doc-204',
-  kind: 'file',
-  name: 'Foto da fachada do imóvel.jpg',
-  ownerId: 'beatriz',
-  pinned: false,
-  previewUrl: preview('#f9a8d4', '#be185d'),
-  size: '3,1 MB',
-  type: 'image',
-  updatedAt: '2026-11-23T16:30:00.000Z',
-}
-
-export const linkRecord: RecordPreview5Record = {
-  createdAt: '2026-11-02T12:00:00.000Z',
-  id: 'doc-203',
-  kind: 'link',
-  name: 'Consulta processual do TJSP',
-  ownerId: 'beatriz',
-  pinned: false,
-  type: 'link',
-  updatedAt: '2026-11-22T10:15:00.000Z',
-  url: 'https://esaj.tjsp.jus.br/cpopg/open.do',
 }
 
 export const DOCUMENTS_TIME_ZONE = 'America/Sao_Paulo'

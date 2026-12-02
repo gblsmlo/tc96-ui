@@ -1,0 +1,53 @@
+{
+  "block": "application/auth/otp-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Otp1",
+      "from": "@tc96/ui/blocks/application/auth/otp-1"
+    },
+    {
+      "id": "AuthCard",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-card"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Field",
+      "from": "@tc96/ui/field"
+    },
+    {
+      "id": "Form",
+      "from": "@tc96/ui/form"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Otp1",
+      "child": "AuthCard",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Form",
+      "child": "Field",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AuthCard",
+      "child": "Form",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-auth-otp1--default"
+}

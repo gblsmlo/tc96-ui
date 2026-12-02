@@ -61,6 +61,12 @@ function AppRow({ app, labels, onAction }: Readonly<AppRowProps>) {
   )
 }
 
+/**
+ * Connections section: apps grouped by type, each with a status badge and a row
+ * menu. Composes `SettingsSection`, `SettingsRow` and `Badge`. It takes
+ * prepared data, calls the handlers and never fetches, filters or stores
+ * anything.
+ */
 export function SettingsIntegration4({
   error,
   onRetry,

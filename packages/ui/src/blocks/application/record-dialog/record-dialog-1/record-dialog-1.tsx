@@ -35,6 +35,7 @@ import type {
 import { useRecordDialog1Draft } from './use-record-dialog-1-draft'
 import { recordDialog1Variants } from './variants'
 
+/** The create dialog of an agenda activity, built on `RecordDialog`: a title and description headline, then the date window, type, location or link, phone, guests, calendar and availability rows, with the create-more switch in the footer. It renders no trigger, never saves and never fetches: `onCreate` receives the values and the app owns the list of people. */
 export function RecordDialog1({
   availabilityOptions: availabilityOptionsProp,
   calendarOptions: calendarOptionsProp,

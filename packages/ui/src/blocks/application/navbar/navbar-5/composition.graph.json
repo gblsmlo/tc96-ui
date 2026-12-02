@@ -1,0 +1,199 @@
+{
+  "block": "application/navbar/navbar-5",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Navbar5",
+      "from": "@tc96/ui/blocks/application/navbar/navbar-5"
+    },
+    {
+      "id": "Breadcrumb",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbList",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbItem",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbPage",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbLink",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbSeparator",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "AvatarGroup",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "AvatarImage",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "AvatarFallback",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "AvatarGroupCount",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Group",
+      "from": "@tc96/ui/group"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuTrigger",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuPopup",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuItem",
+      "from": "@tc96/ui/menu"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Navbar5",
+      "child": "Breadcrumb",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Breadcrumb",
+      "child": "BreadcrumbList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "BreadcrumbList",
+      "child": "BreadcrumbItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "BreadcrumbItem",
+      "child": "BreadcrumbPage",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "BreadcrumbItem",
+      "child": "BreadcrumbLink",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "BreadcrumbList",
+      "child": "BreadcrumbSeparator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar5",
+      "child": "AvatarGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AvatarGroup",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarImage",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarFallback",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AvatarGroup",
+      "child": "AvatarGroupCount",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar5",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Navbar5",
+      "child": "Group",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Group",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Group",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuTrigger",
+      "child": "Button",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuPopup",
+      "child": "MenuItem",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-navbar-navbar5--default"
+}

@@ -21,19 +21,29 @@ import {
 import type { FlowOwner, FlowPageLabels, FlowStepValues } from './types'
 
 export interface StepFormProps {
+  /** Focuses the name field on mount. */
   autoFocus?: boolean
+  /** Id of the form element, so a button outside it can submit it. */
   formId: string
+  /** Maps a step type id to its icon in the type select. */
   icons?: Record<string, ReactNode>
+  /** Resolved page labels. */
   labels: FlowPageLabels
+  /** Called with the draft values when the form is valid. */
   onSubmit: (values: FlowStepValues) => void
+  /** Options of the Responsável select. */
   owners?: readonly FlowOwner[]
+  /** Options of the type select. */
   stepTypes: readonly FlowStepType[]
+  /** Initial values of the draft. */
   values: FlowStepValues
+  /** `owner` shows the Responsável field, `path` shows the Caminho field. */
   variant: 'owner' | 'path'
 }
 
 const noOwner = '__none__'
 
+/** Form of a workflow step: name, type, description and either Responsável or Caminho. Validates only that the name is filled and never saves: the caller handles `onSubmit`. */
 export function StepForm({
   autoFocus = false,
   formId,

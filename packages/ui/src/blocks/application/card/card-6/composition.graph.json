@@ -1,0 +1,73 @@
+{
+  "block": "application/card/card-6",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Card6",
+      "from": "@tc96/ui/blocks/application/card/card-6"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "CardPanel",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "Toggle",
+      "from": "@tc96/ui/toggle"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Card6",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card6",
+      "child": "CardPanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card6",
+      "child": "Toggle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card6",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card6",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card6",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-card-card6--default"
+}

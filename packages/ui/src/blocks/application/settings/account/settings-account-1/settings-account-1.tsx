@@ -122,6 +122,15 @@ function EmailForm({
   )
 }
 
+/**
+ * Profile and account sections: an avatar, the editable fields, the e-mail with
+ * its own save button, the sessions count and the account actions. Composes the
+ * settings pattern (`SettingsSection`, `SettingsRow`) with `Avatar`, `Input`,
+ * `Field` and `Button`; it renders no `main` landmark. The e-mail form
+ * validates the address and clears its error on the next valid submit. It takes
+ * prepared data, calls the handlers and never fetches, filters or stores
+ * anything.
+ */
 export function SettingsAccount1({
   error,
   onRetry,

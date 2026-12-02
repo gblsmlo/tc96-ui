@@ -23,6 +23,7 @@ const WrappedCell = ({ children }: Readonly<{ children: string }>) => (
   </span>
 )
 
+/** The table of lawsuits found by an OAB lookup, with a checkbox per selectable row and a selection limit. Internal to `LegalRecordDialog`. */
 export function LegalRecordOabTable({
   items,
   labels,

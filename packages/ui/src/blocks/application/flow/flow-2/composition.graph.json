@@ -1,0 +1,123 @@
+{
+  "block": "application/flow/flow-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Flow2",
+      "from": "@tc96/ui/blocks/application/flow/flow-2"
+    },
+    {
+      "id": "Flow2Actions",
+      "from": "@tc96/ui/blocks/application/flow/flow-2/partials"
+    },
+    {
+      "id": "Flow2Menu",
+      "from": "@tc96/ui/blocks/application/flow/flow-2/partials"
+    },
+    {
+      "id": "Flow2Canvas",
+      "from": "@tc96/ui/blocks/application/flow/flow-2/partials"
+    },
+    {
+      "id": "Flow2Library",
+      "from": "@tc96/ui/blocks/application/flow/flow-2/partials"
+    },
+    {
+      "id": "Flow2Dialogs",
+      "from": "@tc96/ui/blocks/application/flow/flow-2/partials"
+    },
+    {
+      "id": "FlowCanvas",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlowCanvasControls",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlowStepLibrary",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlowRunCard",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlowStepInspector",
+      "from": "@tc96/ui/blocks/application/flow/shared/flow-step-inspector"
+    },
+    {
+      "id": "FlowAssistant",
+      "from": "@tc96/ui/blocks/application/flow/shared/flow-assistant"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Flow2",
+      "child": "Flow2Actions",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Flow2Actions",
+      "child": "Flow2Menu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Flow2",
+      "child": "Flow2Canvas",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Flow2",
+      "child": "Flow2Library",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Flow2",
+      "child": "Flow2Dialogs",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Flow2",
+      "child": "FlowCanvas",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FlowCanvas",
+      "child": "FlowCanvasControls",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Flow2",
+      "child": "FlowStepLibrary",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FlowStepLibrary",
+      "child": "FlowRunCard",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Flow2",
+      "child": "FlowStepInspector",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Flow2",
+      "child": "FlowAssistant",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-flow-flow2--default"
+}

@@ -25,9 +25,13 @@ import { UserMenu } from '../shared/user-menu'
 import { WorkspaceSwitcher } from '../shared/workspace-switcher'
 
 export interface AppShell2Props extends AppShellBaseProps {
+  /** Called with the href of the page picked in the search dialog. */
   onNavigate?: (href: string) => void
 }
 
+/**
+ * An application shell with a floating sidebar and a search dialog: the sidebar header holds the workspace switcher and a search button that opens a `CommandDialog` over the navigation. Composes COSS sidebar and command parts with the shared shell pieces. It never routes, fetches or applies a theme.
+ */
 export function AppShell2({
   actions,
   breadcrumbs,

@@ -2,13 +2,23 @@ import { Badge } from '@tc96/ui/badge'
 import type { GridFormatter } from '../../shared/grid/format'
 import type { Revenue3Labels, Revenue3Summary } from './types'
 
+/**
+ * Band of indicators of `Revenue3`, drawn from `summary`. The block renders it
+ * above the data; it computes nothing itself.
+ */
 export function Revenue3Kpis({
   formatter,
   labels,
   summary,
 }: Readonly<{
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: GridFormatter
+  /** Resolved texts of the block, with every key present. */
   labels: Revenue3Labels
+  /** The three portfolio indicators, already aggregated by the app. */
   summary: Revenue3Summary
 }>) {
   const kpis = [

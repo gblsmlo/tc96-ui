@@ -64,7 +64,9 @@ export interface TasksFieldContext {
 }
 
 export interface TasksFieldProps {
+  /** Shared data and callbacks of the collection, read by every field. */
   context: TasksFieldContext
+  /** The task the field renders. */
   item: TasksTask
 }
 
@@ -80,6 +82,7 @@ const dateDisplayOf = (value: string | null, timeZone: string) =>
 export const findTasksPriority = (value: string | null): TasksPriority | null =>
   dataPriorities.find((priority) => priority === value) ?? null
 
+/** Priority of a task as an icon with its label, read-only. */
 export function TasksPriorityMark({ context, item }: TasksFieldProps) {
   const { labels } = context
   return (
@@ -102,6 +105,10 @@ function TasksStatusIcon({ status }: Readonly<{ status: TasksStatus }>) {
   return <PropertyMetaIcon className="size-4" meta={statusAppearance[status]} />
 }
 
+/**
+ * Status of a task as an icon; with `onStatusChange` the icon is a menu that
+ * changes the status.
+ */
 export function TasksStatusMark({ context, item }: TasksFieldProps) {
   const { labels, onStatusChange } = context
   const statusLabel = labels.statuses[item.status]
@@ -144,6 +151,7 @@ export function TasksStatusMark({ context, item }: TasksFieldProps) {
   )
 }
 
+/** Read-only list of the tags of a task. */
 export function TasksTags({ context, item }: TasksFieldProps) {
   const { labels, tagById } = context
   const selected = item.tagIds.flatMap((id) => {
@@ -165,6 +173,7 @@ export function TasksTags({ context, item }: TasksFieldProps) {
   )
 }
 
+/** Editable Tags field of a task, read-only without `onTagsChange`. */
 export function TasksTagsField({ context, item }: TasksFieldProps) {
   const { labels, onTagsChange, tagById } = context
   if (!onTagsChange) return <TasksTags context={context} item={item} />
@@ -186,6 +195,10 @@ export function TasksTagsField({ context, item }: TasksFieldProps) {
   )
 }
 
+/**
+ * Editable Vencimento field of a task, with the overdue look and Limpar data,
+ * read-only without `onDueChange`.
+ */
 export function TasksDueField({ context, item }: TasksFieldProps) {
   const { labels, locale, onDueChange, timeZone } = context
   return (
@@ -207,6 +220,7 @@ export function TasksDueField({ context, item }: TasksFieldProps) {
   )
 }
 
+/** Editable Projeto field of a task, read-only without `onKindChange`. */
 export function TasksKindField({ context, item }: TasksFieldProps) {
   const { kinds, labels, onKindChange } = context
   return (
@@ -234,6 +248,9 @@ export function TasksKindField({ context, item }: TasksFieldProps) {
   )
 }
 
+/**
+ * Editable Responsáveis field of a task, read-only without `onAssigneesChange`.
+ */
 export function TasksAssigneesField({ context, item }: TasksFieldProps) {
   const { labels, onAssigneesChange, people } = context
   return (
@@ -272,6 +289,10 @@ export function formatTasksUpdated(
     : formatDate(date, 'day', { locale, timeZone })
 }
 
+/**
+ * Read-only Atualização field of a task: the time when it changed today, the
+ * day otherwise.
+ */
 export function TasksUpdatedField({ context, item }: TasksFieldProps) {
   const { locale, now, timeZone } = context
   return (
@@ -287,6 +308,9 @@ export function TasksUpdatedField({ context, item }: TasksFieldProps) {
   )
 }
 
+/**
+ * Editable Prioridade field of a task, read-only without `onPriorityChange`.
+ */
 export function TasksPriorityField({ context, item }: TasksFieldProps) {
   const { labels, onPriorityChange } = context
   return (
@@ -315,6 +339,10 @@ export function TasksPriorityField({ context, item }: TasksFieldProps) {
   )
 }
 
+/**
+ * Status of a task as its icon and label; the icon is a menu that changes the
+ * status when `onStatusChange` is passed.
+ */
 export function TasksStatusField({ context, item }: TasksFieldProps) {
   return (
     <IconLabelProperty
@@ -326,6 +354,9 @@ export function TasksStatusField({ context, item }: TasksFieldProps) {
   )
 }
 
+/**
+ * Read-only Criada por field of a task: the avatar and the name of its creator.
+ */
 export function TasksCreatorField({ context, item }: TasksFieldProps) {
   const { labels, people } = context
   return (

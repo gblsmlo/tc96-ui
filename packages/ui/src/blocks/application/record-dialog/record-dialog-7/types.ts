@@ -51,14 +51,24 @@ export interface RecordDialog7Labels {
 }
 
 export interface RecordDialog7Props {
+  /** Class names merged into the dialog popup. */
   className?: string
+  /** Overrides for the visible texts, merged over the defaults. */
   labels?: Partial<RecordDialog7Labels>
+  /** Called with the values when the user submits; the app saves them. */
   onCreate: (values: RecordDialog7Values) => void | Promise<void>
+  /** Called by the open as page button, which renders only when this is passed. */
   onOpenAsPage?: () => void
+  /** Called when the dialog asks to open or close. */
   onOpenChange: (open: boolean) => void
+  /** Whether the dialog is open. */
   open: boolean
+  /** People offered by the person pickers. */
   people: readonly RecordDialog7Person[]
+  /** Options of the priority picker. */
   priorityOptions?: readonly PropertyOption[]
+  /** Repositories offered by the repository picker. */
   repos: readonly string[]
+  /** Options of the status picker. */
   statusOptions?: readonly PropertyOption[]
 }

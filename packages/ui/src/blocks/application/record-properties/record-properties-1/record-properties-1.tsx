@@ -23,6 +23,7 @@ function resolveItem<TKey extends string>(
   }
 }
 
+/** Label and value rows whose labels take the catalog icon and whose values are `plain`; a row with a label icon hides the icon of its value. Each row is a `RecordGroupRow`; the consumer renders the value of every item with a property display and owns its state. A pending item shows a skeleton named by `labels.loadingValue`. */
 export function RecordProperties1<
   TKey extends string = RecordProperties1DefaultKey,
 >({

@@ -54,19 +54,33 @@ import type {
 
 export interface Documents4ToolbarProps
   extends Omit<Documents4CreateMenuProps, 'labels'> {
+  /** The grouping of the records; `null` means no grouping. The block keeps it locally when absent. */
   groupBy: Documents4GroupBy | null
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Documents4Labels
+  /** Shows the loading state. */
   loading: boolean
+  /** The active layout. The block keeps it locally when absent. */
   mode: Documents4Mode
+  /** Called with the new grouping when the user changes it. */
   onGroupByChange: (groupBy: Documents4GroupBy | null) => void
+  /** Called with the new layout when the user changes it. */
   onModeChange: (mode: Documents4Mode) => void
+  /** Called with the new owner id, or `null`, when the user changes the owner filter. */
   onOwnerFilterChange?: (ownerId: string | null) => void
+  /** Called with the new sort when the user changes it. */
   onSortChange?: (sort: Documents4Sort) => void
+  /** Called with the new type filter when the user changes it. */
   onTypeFilterChange?: (type: Documents4Type | null) => void
+  /** Id of the owner the list is filtered by; `null` means every owner. */
   ownerFilter: string | null
+  /** People catalog for the owner, creator and avatar cells. */
   people: readonly Documents4Person[]
+  /** The active sort; `null` means the default order. The block keeps it locally when absent. */
   sort: Documents4Sort
+  /** The active type filter. */
   typeFilter: Documents4Type | null
+  /** Props of the view switcher; the switcher renders only when set. */
   viewSwitcher: ReactNode
 }
 
@@ -178,6 +192,7 @@ function Documents4RadioMenu<TValue extends string>({
   )
 }
 
+/** Toolbar of `Documents4`: composes the collection toolbar, the view settings menu and the primary action. Reports every change through its callbacks; it never filters or fetches. */
 export function Documents4Toolbar({
   accept,
   groupBy,

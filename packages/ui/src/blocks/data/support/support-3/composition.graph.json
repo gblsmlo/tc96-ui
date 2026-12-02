@@ -1,0 +1,83 @@
+{
+  "block": "data/support/support-3",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Support3",
+      "from": "@tc96/ui/blocks/data/support/support-3"
+    },
+    {
+      "id": "CollectionToolbarDescription",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarHeading",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarTitle",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGrid",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/ui/switch"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Support3",
+      "child": "CollectionToolbarHeading",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support3",
+      "child": "DataGrid",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support3",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support3",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support3",
+      "child": "Switch",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbarHeading",
+      "child": "CollectionToolbarDescription",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbarHeading",
+      "child": "CollectionToolbarTitle",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-support-support3--default"
+}

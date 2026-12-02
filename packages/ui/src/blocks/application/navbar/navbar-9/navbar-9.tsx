@@ -39,6 +39,11 @@ const kindIcon = {
   tag: TagIcon,
 } as const satisfies Record<Navbar9BranchKind, unknown>
 
+/**
+ * Repository header with the product name, a path breadcrumb, a
+ * branch/tag/deploy picker, a run button and a share button. The picker is a
+ * Menu with a radio group grouped by ref kind.
+ */
 export function Navbar9({
   branch,
   branches = [],

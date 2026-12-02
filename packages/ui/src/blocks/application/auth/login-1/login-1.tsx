@@ -24,6 +24,13 @@ function toLoginValues(values: Readonly<Record<string, unknown>>): LoginValues {
   }
 }
 
+/**
+ * Sign-in page: e-mail, password with a show and hide toggle, a remember-me
+ * checkbox, optional providers, a link to recover the password and a link to
+ * sign up. Composed of the shared `AuthCard` (Card and Alert), `AuthProviders`,
+ * `AuthPasswordField`, and a Form with Field, Input, Checkbox and Button. It
+ * never authenticates: `onSubmit` receives the values.
+ */
 export function Login1({
   error,
   fieldErrors,

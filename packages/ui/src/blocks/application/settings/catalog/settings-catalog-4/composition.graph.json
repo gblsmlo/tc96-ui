@@ -1,0 +1,119 @@
+{
+  "block": "application/settings/catalog/settings-catalog-4",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "SettingsCatalog4",
+      "from": "@tc96/ui/blocks/application/settings/catalog/settings-catalog-4"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "SelectProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialog",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogHeadline",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupItem",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Menu",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSectionHeader",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroupItem",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroupRow",
+      "child": "SelectProperty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsCatalog4",
+      "child": "RecordDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogHeadline",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsCatalog4",
+      "child": "RecordGroupItem",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsCatalog4",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-settings-catalog-settings4--default"
+}

@@ -2,12 +2,17 @@ import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/toggle-group'
 import type { DashboardFilterOption } from './types'
 
 export interface DashboardFilterProps {
+  /** Accessible name of the filter group. */
   label: string
+  /** Called with the new value. */
   onValueChange: (value: string) => void
+  /** Options to choose from. */
   options: DashboardFilterOption[]
+  /** Value of the selected option. */
   value: string
 }
 
+/** Single-choice pill group that filters a dashboard table. */
 export function DashboardFilter({
   label,
   onValueChange,

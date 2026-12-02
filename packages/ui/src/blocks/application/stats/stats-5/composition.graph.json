@@ -1,0 +1,33 @@
+{
+  "block": "application/stats/stats-5",
+  "domains": ["saas", "fintech"],
+  "nodes": [
+    {
+      "id": "Stats5",
+      "from": "@tc96/ui/blocks/application/stats/stats-5"
+    },
+    {
+      "id": "WidgetShell",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Stats5",
+      "child": "WidgetShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Stats5",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-stats-stats5--default"
+}

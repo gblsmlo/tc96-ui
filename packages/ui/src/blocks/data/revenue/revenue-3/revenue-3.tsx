@@ -21,6 +21,18 @@ import { Revenue3Skeleton } from './revenue-3-skeleton'
 import { Revenue3Toolbar } from './revenue-3-toolbar'
 import type { Revenue3Account, Revenue3Props } from './types'
 
+/**
+ * A revenue book grouped by region on the collection Data Grid: one toolbar
+ * with the title, the description, the search, the Exibição menu, Expandir tudo
+ * or Recolher tudo and Exportar, a band of three portfolio indicators below it,
+ * and a grid whose region rows carry their subtotals under the ARR, NRR and
+ * renewal columns and the region description under the owner. Reach for it on a
+ * revenue, retention or territory screen where accounts roll up into named
+ * groups.
+ *
+ * It is a section, not a page: it renders no `main` landmark. Numbers arrive
+ * raw and are formatted with `locale` and `currency`.
+ */
 export function Revenue3({
   accounts,
   className,

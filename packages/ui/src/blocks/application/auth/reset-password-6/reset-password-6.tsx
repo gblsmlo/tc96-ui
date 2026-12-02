@@ -20,6 +20,12 @@ function toResetPassword6Values(
   return { password: String(values.password ?? '') }
 }
 
+/**
+ * Reset-password page in two panes: the new-password form on one side and a
+ * free `media` on the other. Composed of `AuthSplitLayout` (Alert),
+ * `AuthPasswordField`, `AuthPasswordFeedback` and a Form with Buttons. It never
+ * resets anything.
+ */
 export function ResetPassword6({
   error,
   fieldErrors,

@@ -17,6 +17,7 @@ import { withoutValueIcon } from '../shared/without-value-icon'
 import { resolveRecordPreview7Labels } from './labels'
 import type { RecordPreview7Field, RecordPreview7Props } from './types'
 
+/** The quick view of a legal matter, consistent with `RecordPreview4`: Propriedades (number, phase, contract, owner, tags) and a collapsed Registros group, every property in its `plain` variant. It mounts `RecordPreviewFrame`, `RecordPreviewBody` and `RecordGroup`, locks rows through `readOnly` and `readOnlyFields`, and never fetches or saves. */
 export function RecordPreview7({
   className,
   contracts,

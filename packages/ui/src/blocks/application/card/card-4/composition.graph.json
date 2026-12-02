@@ -1,0 +1,63 @@
+{
+  "block": "application/card/card-4",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Card4",
+      "from": "@tc96/ui/blocks/application/card/card-4"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "CardPanel",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "AvatarStack",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Card4",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card4",
+      "child": "CardPanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card4",
+      "child": "AvatarStack",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card4",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card4",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-card-card4--default"
+}

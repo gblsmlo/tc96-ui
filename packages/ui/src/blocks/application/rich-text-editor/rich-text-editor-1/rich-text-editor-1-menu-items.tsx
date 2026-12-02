@@ -7,6 +7,7 @@ import {
 } from '@tc96/ui/menu'
 import type { RichTextEditor1CopyFormat, RichTextEditor1Labels } from './types'
 
+/** The page menu items: edit or view mode, copy as HTML or text and clear. */
 export function RichTextEditor1MenuItems({
   labels,
   onClear,
@@ -14,10 +15,15 @@ export function RichTextEditor1MenuItems({
   onReadOnlyChange,
   readOnly,
 }: Readonly<{
+  /** The texts of the block, already resolved with their defaults. */
   labels: RichTextEditor1Labels
+  /** Called when the clear action is chosen. */
   onClear: () => void
+  /** Called with the format when a copy action is chosen. */
   onCopy: (format: RichTextEditor1CopyFormat) => void
+  /** Called with the new mode when the edit or view mode is chosen. */
   onReadOnlyChange: (readOnly: boolean) => void
+  /** Whether the document is read only. */
   readOnly: boolean
 }>) {
   return (

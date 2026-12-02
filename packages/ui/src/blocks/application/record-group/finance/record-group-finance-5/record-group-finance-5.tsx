@@ -27,21 +27,34 @@ export type RecordGroupFinance5LineKind =
   | 'sucumbencia'
 
 export interface RecordGroupFinance5Line {
+  /** Prepared money text. */
   amount: string
+  /** Prepared text of the date of the line. */
   dateLabel: string
+  /** Stable id of the line. */
   id: string
+  /** Kind of the line; its label comes from `labels.lineKinds`. */
   kind: RecordGroupFinance5LineKind
 }
 
 export interface RecordGroupFinance5Alvara {
+  /** Actions of the row menu; the menu is omitted when empty. */
   actions?: readonly RecordGroupRowAction[]
+  /** Prepared money text of the whole alvará. */
   amount: string
+  /** Stable id of the alvará. */
   id: string
+  /** Division of the alvará shown below the item. */
   lines: readonly RecordGroupFinance5Line[]
+  /** Number of the alvará, or null to show only the unnumbered label. */
   number: string | null
+  /** ISO received date, used as the `dateTime` of the time element. */
   receivedAt: string
+  /** Prepared text of the received date. */
   receivedLabel: string
+  /** Prepared absolute date shown as the `title` of the received date. */
   receivedTitle?: string
+  /** Marks the alvará as reversed and carries the reason; an empty reason hides its row. */
   reversal?: { reason: string }
 }
 
@@ -54,9 +67,13 @@ export interface RecordGroupFinance5Labels extends RecordGroupBlockLabels {
 }
 
 export interface RecordGroupFinance5Props extends RecordGroupBlockProps {
+  /** Alvarás to list, already filtered and sorted. */
   alvaras: readonly RecordGroupFinance5Alvara[]
+  /** Overrides for the default English labels. */
   labels?: Partial<RecordGroupFinance5Labels>
+  /** Called with the alvará id and the id of the chosen row action. */
   onAlvaraAction?: (alvaraId: string, actionId: string) => void
+  /** Called with the alvará id when its title is pressed. */
   onOpen: (alvaraId: string) => void
 }
 
@@ -78,6 +95,7 @@ export const defaultRecordGroupFinance5Labels: RecordGroupFinance5Labels = {
   unnumbered: 'Alvará',
 }
 
+/** The alvarás of a lawsuit in a `RecordGroup`: one `RecordGroupItem` per alvará, with an `IconFrame`, an open button, the received date, the amount, a neutral `RecordStatusBadge` when reversed and the row menu. The division of each alvará sits below it as `RecordGroupRow` rows, plus the reversal reason. It filters and sorts nothing. */
 export function RecordGroupFinance5({
   alvaras,
   labels: labelsProp,

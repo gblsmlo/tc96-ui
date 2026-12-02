@@ -3,7 +3,13 @@ import { TableLoadSkeleton } from '../../shared/table/table-load-state'
 
 const rows = ['a', 'b', 'c', 'd', 'e']
 
-export function Inventory2Skeleton({ label }: Readonly<{ label: string }>) {
+/** Loading placeholder of `Inventory2`, shown while `pending`; renders the shape of its content with no data. */
+export function Inventory2Skeleton({
+  label,
+}: Readonly<{
+  /** Accessible name of the element. */
+  label: string
+}>) {
   return (
     <TableLoadSkeleton className="grid gap-4" label={label}>
       <div className="flex items-center justify-between gap-2">

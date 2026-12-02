@@ -17,12 +17,19 @@ export interface ShellSection {
 }
 
 export interface SectionRailProps {
+  /** Accessible name of the rail. */
   label: string
+  /** Called with the id of the section picked. */
   onSectionChange?: (sectionId: string) => void
+  /** Id of the current section. */
   sectionId: string
+  /** The sections of the rail. */
   sections: ShellSection[]
 }
 
+/**
+ * The icon rail of `AppShell4`: one button per section, the current one marked.
+ */
 export function SectionRail({
   label,
   onSectionChange,

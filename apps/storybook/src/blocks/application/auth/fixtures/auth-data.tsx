@@ -38,3 +38,7 @@ export const authProviders: AuthProvider[] = [
   { icon: <BrandMark icon={google} />, id: 'google', label: 'Google' },
   { icon: <MonoBrandMark icon={github} />, id: 'github', label: 'GitHub' },
 ]
+
+export const gradientMedia = (
+  <div className="size-full min-h-96 bg-linear-to-br from-primary/80 via-primary/40 to-muted" />
+)

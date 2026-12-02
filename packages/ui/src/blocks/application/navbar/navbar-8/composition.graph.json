@@ -1,0 +1,195 @@
+{
+  "block": "application/navbar/navbar-8",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Navbar8",
+      "from": "@tc96/ui/blocks/application/navbar/navbar-8"
+    },
+    {
+      "id": "SegmentedControl",
+      "from": "@tc96/ui/segmented-control"
+    },
+    {
+      "id": "RadioGroupPrimitive",
+      "from": "@tc96/ui/radio-group"
+    },
+    {
+      "id": "SegmentedControlItem",
+      "from": "@tc96/ui/segmented-control"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Popover",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "PopoverTrigger",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "PopoverPopup",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "PopoverTitle",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuTrigger",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "AvatarImage",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "AvatarFallback",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "MenuPopup",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuGroup",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuGroupLabel",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuSeparator",
+      "from": "@tc96/ui/menu"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Navbar8",
+      "child": "SegmentedControl",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SegmentedControl",
+      "child": "RadioGroupPrimitive",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SegmentedControl",
+      "child": "SegmentedControlItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Navbar8",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar8",
+      "child": "Popover",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Popover",
+      "child": "PopoverTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PopoverTrigger",
+      "child": "Button",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Popover",
+      "child": "PopoverPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PopoverPopup",
+      "child": "PopoverTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar8",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuTrigger",
+      "child": "Button",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuTrigger",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarImage",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarFallback",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuPopup",
+      "child": "MenuGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuGroup",
+      "child": "MenuGroupLabel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuPopup",
+      "child": "MenuSeparator",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-navbar-navbar8--default"
+}

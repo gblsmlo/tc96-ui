@@ -79,6 +79,14 @@ function StatCard({
   )
 }
 
+/**
+ * A responsive grid of KPI cards. Each card shows a label, a value, the trend
+ * against the previous period and, when `onStatAction` is set, an overflow
+ * menu. Composes `WidgetShell`, `Amount`, `TrendIndicator` and `StateSurface`
+ * from the patterns. It renders a section, not a page; it never fetches and
+ * never computes a trend. Precedence: `pending`, then `error`, then the empty
+ * state.
+ */
 export function Stats1({
   error,
   onRetry,

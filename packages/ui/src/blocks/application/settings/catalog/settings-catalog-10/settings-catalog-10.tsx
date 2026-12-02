@@ -69,6 +69,12 @@ function CostCenterRow({
   )
 }
 
+/**
+ * Cost centers section: cost centers with their entry counts and a row menu,
+ * active and archived. Composes `SettingsSection`, `SettingsCollapsed` and
+ * `SettingsRow`. It takes prepared data, calls the handlers and never fetches,
+ * filters or stores anything.
+ */
 export function SettingsCatalog10({
   error,
   onRetry,

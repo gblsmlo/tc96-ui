@@ -45,14 +45,6 @@ export const leads: readonly RecordGroupLead2Entry[] = [
   },
 ]
 
-const leadCreatedAt: Record<string, string> = {
-  contract: '2026-08-14',
-  divorce: '2026-06-02',
-  labor: '2026-11-03',
-}
-
-export const leadStatusOf = (lead: RecordGroupLead2Entry) => lead.status
-
 export const leadFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos os status',
@@ -70,12 +62,3 @@ export const leadSortOptions: readonly RecordGroupFilterOption[] = [
   { label: 'Mais recentes', value: 'recent' },
   { label: 'Nome', value: 'name' },
 ]
-
-export const compareLeads = (
-  a: RecordGroupLead2Entry,
-  b: RecordGroupLead2Entry,
-  sort: string,
-) =>
-  sort === 'name'
-    ? a.name.localeCompare(b.name, 'pt-BR')
-    : (leadCreatedAt[b.id] ?? '').localeCompare(leadCreatedAt[a.id] ?? '')

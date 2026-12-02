@@ -1,0 +1,93 @@
+{
+  "block": "data/crm/crm-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Crm2",
+      "from": "@tc96/ui/blocks/data/crm/crm-2"
+    },
+    {
+      "id": "ActionBar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionPagination",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionSearchField",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "TextProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "TagsProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Alert",
+      "from": "@tc96/ui/alert"
+    },
+    {
+      "id": "Skeleton",
+      "from": "@tc96/ui/skeleton"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Crm2",
+      "child": "ActionBar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Crm2",
+      "child": "CollectionPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Crm2",
+      "child": "CollectionSearchField",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Crm2",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm2",
+      "child": "TextProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm2",
+      "child": "TagsProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm2",
+      "child": "Alert",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Crm2",
+      "child": "Skeleton",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-crm-crm2--default"
+}

@@ -1,11 +1,10 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, relative, resolve } from 'node:path'
 import { defaultPreset, presets, themeRegistryItem } from '@tc96/themes'
 import { build } from 'esbuild'
 import ts from 'typescript'
-import { readStoryEntries } from '../../../scripts/check-composition'
-import { storySnippets } from '../../../scripts/story-component'
+import { localImports, storyReference } from '../../../scripts/story-reference'
 import {
   type Assembly,
   blockNames,
@@ -116,14 +115,6 @@ const graphOf = (folder: string): CompositionGraph | undefined => {
   const path = `packages/ui/src/patterns/${folder}/composition.graph.json`
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : undefined
 }
-const storyFiles = (directory: string): string[] =>
-  existsSync(directory)
-    ? readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-        const path = join(directory, entry.name)
-        if (entry.isDirectory()) return storyFiles(path)
-        return entry.name.endsWith('.stories.tsx') ? [path] : []
-      })
-    : []
 // The consumer receives the reference as its own code, so a relative import
 // would point at a Storybook file it does not have.
 function assemblyOf(
@@ -141,25 +132,22 @@ function assemblyOf(
         shipped.some(({ path }) => path.startsWith(`patterns/${other}/`)),
     )
     .flatMap((other) => graphOf(other) ?? [])
-  for (const file of storyFiles(`apps/storybook/src/patterns/${folder}`)) {
-    const text = readFileSync(file, 'utf8')
-    const story = readStoryEntries(file, text).find(
-      ({ id }) => id === own.reference,
+  const code = storyReference(
+    `apps/storybook/src/patterns/${folder}`,
+    own.reference,
+  )
+  if (code === undefined)
+    throw new Error(`${name}: reference story ${own.reference} not found`)
+  const local = localImports(code)
+  if (local.length)
+    throw new Error(
+      `${name}: reference story ${own.reference} is not self-contained (${local.join(', ')}); write the assembly in the stories file`,
     )
-    if (!story) continue
-    const [code = ''] = storySnippets(text, [story.exportName], file)
-    const local = code.match(/from\s+['"]\.{1,2}\/[^'"]+['"]/g)
-    if (local)
-      throw new Error(
-        `${name}: reference story ${own.reference} is not self-contained (${local.join(', ')}); write the assembly in the stories file`,
-      )
-    return {
-      item: name,
-      graphs: [own, ...others],
-      reference: { story: own.reference, code },
-    }
+  return {
+    item: name,
+    graphs: [own, ...others],
+    reference: { story: own.reference, code },
   }
-  throw new Error(`${name}: reference story ${own.reference} not found`)
 }
 for (const [name, entry] of entries) {
   const pending = [

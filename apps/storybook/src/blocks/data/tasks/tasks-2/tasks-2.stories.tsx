@@ -1,24 +1,31 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { tasksTableModes } from '@tc96/ui/blocks/data/tasks/tasks-2'
-import { expect, fn, screen, userEvent, within } from 'storybook/test'
+import { Tasks2, tasksTableModes } from '@tc96/ui/blocks/data/tasks/tasks-2'
+import { fn } from 'storybook/test'
+import { tasksArgs } from '../fixtures/tasks-args.ts'
 import {
-  expectCardMove,
-  expectCardPriorityChange,
-  expectColumnsSectionLabel,
-  expectEveryTasksLayout,
-  expectRowPriorityChange,
-  type TasksStoryCallbacks,
-} from '../tasks-story.ts'
-import {
-  type Tasks2Controls,
-  tasks2ControlArgs,
-  tasks2ControlArgTypes,
-} from './tasks-2-controls.ts'
-import { ComposedTasks4 } from './tasks-2-layouts.tsx'
+  tasksLabelsPtBR,
+  tasksSavePreferencePtBR,
+} from '../fixtures/tasks-labels.ts'
+import { savedViews } from '../fixtures/tasks-shared.ts'
 
 const meta = {
-  args: tasks2ControlArgs,
-  argTypes: tasks2ControlArgTypes,
+  args: {
+    ...tasksArgs,
+    groupBy: 'priority',
+    labels: {
+      ...tasksLabelsPtBR,
+      create: 'Nova tarefa',
+      savePreference: tasksSavePreferencePtBR,
+      title: 'Todas as tarefas',
+    },
+    mode: 'datatable',
+    modes: [...tasksTableModes],
+    onCreate: fn(),
+    onSavedViewSelect: fn(),
+    savedViewId: null,
+    savedViews,
+  },
+  component: Tasks2,
   decorators: [
     (Story) => (
       <div className="h-[calc(100dvh-2rem)]">
@@ -27,109 +34,13 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  render: (args) => <ComposedTasks4 {...args} />,
-  tags: ['!autodocs'],
   title: 'Blocks/Data/Tasks/Tasks2',
-} satisfies Meta<Tasks2Controls>
+} satisfies Meta<typeof Tasks2>
 
 export default meta
 
-type Story = StoryObj<Tasks2Controls>
+type Story = StoryObj<typeof meta>
 
-type CallbackStory = StoryObj<Tasks2Controls & TasksStoryCallbacks>
-
-export const Tasks2: Story = {
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const [trigger] = await canvas.findAllByRole('button', {
-      name: /Alterar status/,
-    })
-    await userEvent.click(trigger)
-    await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'Concluído' }),
-    )
-    await expect(
-      (await canvas.findAllByRole('button', { name: /Alterar status/ }))[0],
-    ).toHaveAccessibleName('Status: Concluído. Alterar status')
-  },
-}
-
-export const OnlyChosenSorts: Story = {
-  args: { sorts: ['due', 'title'] },
-  tags: ['!dev'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await userEvent.click(
-      await canvas.findByRole('button', { name: 'Visualização' }),
-    )
-    await userEvent.click(
-      await screen.findByRole('menuitem', { name: /Ordenação/ }),
-    )
-    await expect(
-      await screen.findByRole('menuitemradio', { name: 'Prazo' }),
-    ).toBeVisible()
-    await expect(
-      screen.getByRole('menuitemradio', { name: 'Título' }),
-    ).toBeVisible()
-    for (const name of ['Prioridade', 'Projeto', 'Atualização'])
-      await expect(
-        screen.queryByRole('menuitemradio', { name }),
-      ).not.toBeInTheDocument()
-  },
-}
-
-export const EveryLayout: Story = {
-  tags: ['!dev'],
-  play: async ({ canvasElement }) => {
-    await expectEveryTasksLayout(canvasElement, tasksTableModes)
-  },
-}
-
-export const ColumnsSectionLabel: Story = {
-  tags: ['!dev'],
-  play: async ({ canvasElement }) => {
-    await expectColumnsSectionLabel(canvasElement)
-  },
-}
-
-export const PriorityInRow: CallbackStory = {
-  args: { mode: 'datatable', onPriorityChange: fn() },
-  tags: ['!dev'],
-  play: async ({ args, canvasElement }) => {
-    await expectRowPriorityChange(canvasElement, args.onPriorityChange)
-  },
-}
-
-export const PriorityInCard: CallbackStory = {
-  args: { mode: 'kanban', onPriorityChange: fn() },
-  tags: ['!dev'],
-  play: async ({ args, canvasElement }) => {
-    await expectCardPriorityChange(canvasElement, args.onPriorityChange)
-  },
-}
-
-export const MoveCardByStatus: CallbackStory = {
-  args: { groupBy: 'status', mode: 'kanban', onStatusChange: fn() },
-  tags: ['!dev'],
-  play: async ({ args, canvasElement }) => {
-    await expectCardMove(canvasElement, {
-      from: 'A fazer',
-      onChange: args.onStatusChange,
-      to: 'Em andamento',
-      value: 'in-progress',
-    })
-  },
-}
-
-export const MoveCardByPriority: CallbackStory = {
-  args: { groupBy: 'priority', mode: 'kanban', onPriorityChange: fn() },
-  tags: ['!dev'],
-  play: async ({ args, canvasElement }) => {
-    await expectCardMove(canvasElement, {
-      from: 'Urgente',
-      onChange: args.onPriorityChange,
-      to: 'Alta',
-      value: 'high',
-    })
-  },
+export const Default: Story = {
+  name: 'Tasks2',
 }

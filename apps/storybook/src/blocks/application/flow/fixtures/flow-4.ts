@@ -65,5 +65,3 @@ export const links: Flow4Link[] = [
   { id: 'l5', source: 'churn', target: 'retention' },
   { id: 'l6', source: 'referral', target: 'retention' },
 ]
-
-export const map = { links, nodes }

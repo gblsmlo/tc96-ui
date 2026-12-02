@@ -23,12 +23,20 @@ export interface TanstackChartFrameProps<
   TXValue extends ChartValue,
   TYValue extends ChartValue,
 > {
+  /** TanStack chart definition to render. */
   definition: DomChartDefinition<TDatum, TXValue, TYValue>
+  /** Height of the chart area in pixels. */
   height?: number
+  /** Accessible name of the chart. */
   label: string
+  /** Text alternative describing the chart data. */
   summary: string
 }
 
+/**
+ * Frame that renders a TanStack chart definition with an accessible name and
+ * text summary.
+ */
 export function TanstackChartFrame<
   TDatum,
   TXValue extends ChartValue,

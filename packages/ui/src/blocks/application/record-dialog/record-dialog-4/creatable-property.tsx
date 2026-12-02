@@ -22,6 +22,7 @@ import type { RecordDialog4CreatableLabels } from './types'
 const isSameItem = (a: string, b: string) =>
   a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }) === 0
 
+/** A select property whose list also takes a new item typed by the user, reported through `onCreate`. It adds nothing to `items` itself. */
 export function CreatableProperty({
   ariaLabel,
   icon: Icon,
@@ -31,12 +32,19 @@ export function CreatableProperty({
   onValueChange,
   value,
 }: Readonly<{
+  /** Accessible name of the control. */
   ariaLabel: string
+  /** Icon shown in the trigger. */
   icon: PhosphorIcon
+  /** Items offered by the list. */
   items: readonly string[]
+  /** Overrides for the visible texts, merged over the defaults. */
   labels: RecordDialog4CreatableLabels
+  /** Called with the values when the user submits; the app saves them. */
   onCreate: (item: string) => void
+  /** Called with the chosen item, or `null` when it is cleared. */
   onValueChange: (item: string | null) => void
+  /** The chosen item, or `null`. */
   value: string | null
 }>) {
   const [open, setOpen] = useState(false)

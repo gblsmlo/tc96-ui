@@ -22,6 +22,9 @@ import { WorkspaceSwitcher } from '../shared/workspace-switcher'
 
 export type AppShell1Props = AppShellBaseProps
 
+/**
+ * An application shell: a `SidebarProvider` with a `Sidebar` that collapses to an icon rail (workspace switcher, grouped navigation, account menu, `SidebarRail`) beside a `SidebarInset` with the header and the content. Composes COSS sidebar parts and the shared shell pieces. It never routes, fetches or applies a theme: navigation, workspace and theme changes are callbacks.
+ */
 export function AppShell1({
   actions,
   breadcrumbs,

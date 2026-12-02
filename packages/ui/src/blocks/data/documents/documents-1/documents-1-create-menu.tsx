@@ -19,11 +19,17 @@ import { useRef } from 'react'
 import type { Documents1Labels } from './types'
 
 export interface Documents1CreateMenuProps {
+  /** File types the upload picker accepts, as an `accept` attribute value. */
   accept?: string
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Documents1Labels
+  /** Called when the user chooses to create a link; the entry shows only when set. */
   onCreateLink?: () => void
+  /** Called when the user chooses to create a note; the entry shows only when set. */
   onCreateNote?: () => void
+  /** Called when the user chooses to create a page; the entry shows only when set. */
   onCreatePage?: () => void
+  /** Called with the files the user picked or dropped; the upload entry shows only when set. */
   onUpload?: (files: File[]) => void
 }
 
@@ -35,6 +41,7 @@ export const hasDocuments1Create = ({
 }: Omit<Documents1CreateMenuProps, 'labels'>) =>
   Boolean(onCreateLink || onCreateNote || onCreatePage || onUpload)
 
+/** Menu of `Documents1` that creates a document: a link, a note, a page or an upload. Each entry reports through its callback; it never creates anything. */
 export function Documents1CreateMenu({
   accept,
   labels,

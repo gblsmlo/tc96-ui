@@ -22,6 +22,7 @@ const columnVariants = {
   realized: 'secondary',
 } as const
 
+/** Month-by-month cash flow table of Dashboard7 with selectable cells. */
 export function Dashboard7CashFlowGrid({
   dates,
   grid,
@@ -29,10 +30,18 @@ export function Dashboard7CashFlowGrid({
   numbers,
   onCellSelect,
 }: Readonly<{
+  /** Formatter for dates. */
   dates: DateFormatter
+  /** Months and rows to render. */
   grid: Dashboard7CashFlowGridData
+  /**
+   * Partial override of the default user-visible and screen-reader strings;
+   * omitted keys keep the defaults.
+   */
   labels: Dashboard7Labels
+  /** Formatter for money values. */
   numbers: MoneyFormatter
+  /** Called with the row id and month of the grid cell the user selects. */
   onCellSelect?: (rowId: string, month: string) => void
 }>) {
   if (grid.months.length === 0) {

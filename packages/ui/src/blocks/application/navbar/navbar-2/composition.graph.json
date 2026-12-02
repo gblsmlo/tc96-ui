@@ -1,0 +1,143 @@
+{
+  "block": "application/navbar/navbar-2",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Navbar2",
+      "from": "@tc96/ui/blocks/application/navbar/navbar-2"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuTrigger",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "MenuPopup",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuGroup",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuGroupLabel",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuRadioGroup",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuRadioItem",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "Breadcrumb",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbList",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbItem",
+      "from": "@tc96/ui/breadcrumb"
+    },
+    {
+      "id": "BreadcrumbSeparator",
+      "from": "@tc96/ui/breadcrumb"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Navbar2",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuTrigger",
+      "child": "Button",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuTrigger",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuPopup",
+      "child": "MenuGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuGroup",
+      "child": "MenuGroupLabel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuGroup",
+      "child": "MenuRadioGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuRadioGroup",
+      "child": "MenuRadioItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Navbar2",
+      "child": "Breadcrumb",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Breadcrumb",
+      "child": "BreadcrumbList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "BreadcrumbList",
+      "child": "BreadcrumbItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "BreadcrumbList",
+      "child": "BreadcrumbSeparator",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-navbar-navbar2--default"
+}

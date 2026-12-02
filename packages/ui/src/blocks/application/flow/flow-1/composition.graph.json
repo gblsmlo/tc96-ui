@@ -1,0 +1,93 @@
+{
+  "block": "application/flow/flow-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Flow1",
+      "from": "@tc96/ui/blocks/application/flow/flow-1"
+    },
+    {
+      "id": "FlowCanvas",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlowCanvasControls",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlowCanvasMinimap",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlowStepLibrary",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlowRunCard",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "FlowStepInspector",
+      "from": "@tc96/ui/blocks/application/flow/shared/flow-step-inspector"
+    },
+    {
+      "id": "FlowAssistant",
+      "from": "@tc96/ui/blocks/application/flow/shared/flow-assistant"
+    },
+    {
+      "id": "Group",
+      "from": "@tc96/ui/group"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Flow1",
+      "child": "FlowCanvas",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FlowCanvas",
+      "child": "FlowCanvasControls",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FlowCanvas",
+      "child": "FlowCanvasMinimap",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FlowCanvasControls",
+      "child": "Group",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Flow1",
+      "child": "FlowStepLibrary",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FlowStepLibrary",
+      "child": "FlowRunCard",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Flow1",
+      "child": "FlowStepInspector",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Flow1",
+      "child": "FlowAssistant",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-flow-flow1--default"
+}

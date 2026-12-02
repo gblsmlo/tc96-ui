@@ -239,37 +239,67 @@ export interface LegalRecordDialogLabels {
 }
 
 export interface LegalRecordDialogProps {
+  /** Options of the action picker. */
   actions?: readonly LegalRecordDialogOption[]
+  /** Class names merged into the dialog popup. */
   className?: string
+  /** Clients the user can pick. */
   clients: readonly LegalRecordDialogPerson[]
+  /** Contracts the user can pick. */
   contracts?: readonly LegalRecordDialogOption[]
+  /** The record the dialog creates; the form and its fields follow it. */
   context: LegalRecordDialogContext
+  /** Id of the signed-in person, preselected as the owner. */
   currentUserId?: string
+  /** Divisions (varas) the user can pick. */
   divisions?: readonly string[]
+  /** Numbers the app already holds; a lookup of one of them offers to open it instead of creating it. */
   heldNumbers?: readonly string[]
+  /** The kind of record the dialog creates. */
   kind: LegalRecordDialogKind
+  /** Overrides for the visible texts, merged over the defaults. */
   labels?: Partial<LegalRecordDialogLabels>
+  /** Lawyers offered by the OAB import step. */
   lawyers: readonly LegalRecordDialogOabLawyer[]
+  /** BCP 47 locale that formats dates and numbers. */
   locale?: string
+  /** The result of a lookup by number, fed back by the app after `onSearch`. */
   lookup?: LegalRecordDialogLookup
+  /** Phases the user can pick for a matter. */
   matterPhases?: readonly LegalRecordDialogOption[]
+  /** The result of an OAB lookup, fed back by the app after `onSearch`. */
   oab?: LegalRecordDialogOabResult
+  /** Largest number of lawsuits the user can select in one import; defaults to 50. */
   oabLimit?: number
+  /** Called with the selected numbers by the import button of the OAB step. */
   onImport?: (numbers: readonly string[]) => void | Promise<void>
+  /** Called when the dialog asks to open or close. */
   onOpenChange: (open: boolean) => void
+  /** Called with the number when the user opens a lawsuit the app already holds. */
   onOpenHeld?: (number: string) => void
+  /** Called with the values when the user submits; the app saves them. */
   onSave: (
     values: LegalRecordDialogValues,
     meta: { mode: LegalRecordDialogMode; source: 'manual' | 'number' },
   ) => void | Promise<void>
+  /** Called with the query when the user searches by number or OAB; the app answers through `lookup` or `oab`. */
   onSearch?: (query: LegalRecordDialogSearch) => void | Promise<void>
+  /** Whether the dialog is open. */
   open: boolean
+  /** People who can own the record. */
   owners: readonly LegalRecordDialogPerson[]
+  /** Phases the user can pick for a lawsuit. */
   phases: readonly LegalRecordDialogOption[]
+  /** The step the dialog opens on: the origin choice, the manual form, the lookup by number or the OAB import. */
   source?: LegalRecordDialogSource
+  /** Subjects the user can pick. */
   subjects?: readonly LegalRecordDialogOption[]
+  /** IANA time zone that formats dates; defaults to the viewer zone. */
   timeZone?: string
+  /** Decides whether a typed number is valid; defaults to the CNJ check digits. */
   validateNumber?: (number: string) => boolean
+  /** Values that fill the form; passing them turns the create dialog into the edit dialog. */
   values?: Partial<LegalRecordDialogValues>
+  /** Venues (foros) the user can pick. */
   venues?: readonly string[]
 }

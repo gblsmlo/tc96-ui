@@ -21,6 +21,7 @@ function amountFormat(
   return { locale, style: 'decimal' as const }
 }
 
+/** List of business metrics: one `List` row per metric with its value as an `Amount` and, when it has a `change`, a `TrendIndicator`. Composes `List`, `Amount`, `TrendIndicator` and `StateSurface`. It never fetches or formats on its own beyond the locale: the app passes prepared metrics. Loading, error and empty are its own; the precedence is `pending`, then `error`, then empty. */
 export function List1({
   error,
   onRetry,

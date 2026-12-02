@@ -1,0 +1,53 @@
+{
+  "block": "application/settings/integration/settings-integration-6",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsIntegration6",
+      "from": "@tc96/ui/blocks/application/settings/integration/settings-integration-6"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/ui/switch"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Card",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsIntegration6",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsIntegration6",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "Switch",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-settings-integration-settings6--default"
+}

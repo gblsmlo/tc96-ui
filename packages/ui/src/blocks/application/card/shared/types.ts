@@ -19,8 +19,11 @@ export interface CardLoadLabels {
 }
 
 export interface CardLoadProps {
+  /** Renders the error surface with its retry button; `pending` takes precedence. */
   error?: boolean
+  /** Called by the retry button of the error surface; without it the button is not rendered. */
   onRetry?: () => void
+  /** Renders the skeleton in place of the content; wins over `error`. */
   pending?: boolean
 }
 

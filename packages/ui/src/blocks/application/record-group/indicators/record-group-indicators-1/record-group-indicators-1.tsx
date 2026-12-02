@@ -13,18 +13,26 @@ import type {
 } from '../../shared/types'
 
 export interface RecordGroupIndicators1Indicator {
+  /** Muted text shown after the badge. */
   hint?: string
+  /** Phosphor icon shown as the leading of the row. */
   icon?: Icon
+  /** Stable id of the indicator. */
   id: string
+  /** Label of the row. */
   label: string
+  /** Color of the badge; neutral gives the plain secondary badge. */
   tone: RecordGroupTone
+  /** Text of the badge. */
   value: string
 }
 
 export type RecordGroupIndicators1Labels = RecordGroupBlockLabels
 
 export interface RecordGroupIndicators1Props extends RecordGroupBlockProps {
+  /** Indicators to list. */
   indicators: readonly RecordGroupIndicators1Indicator[]
+  /** Overrides for the default English labels. */
   labels?: Partial<RecordGroupIndicators1Labels>
 }
 
@@ -36,6 +44,7 @@ export const defaultRecordGroupIndicators1Labels: RecordGroupIndicators1Labels =
     title: 'Signals',
   }
 
+/** The status signals of a record, such as risk, SLA or priority, in a `RecordGroup` with no count: each `RecordGroupRow` has an icon leading and a `RecordStatusBadge` colored by tone, followed by a muted hint. While it loads the labels stay and the values become skeletons. */
 export function RecordGroupIndicators1({
   indicators,
   labels: labelsProp,

@@ -23,37 +23,53 @@ import type {
 } from '../../shared/types'
 
 interface RecordGroupDetails1FieldBase {
+  /** Phosphor icon shown as the leading of the row. */
   icon?: Icon
+  /** Stable id of the field, reported by `onFieldChange`. */
   id: string
+  /** Label of the row. */
   label: string
+  /** Text shown when the value is empty. */
   placeholder?: string
+  /** Shows the value without letting the user edit it. */
   readOnly?: boolean
 }
 
 export interface RecordGroupDetails1TextField
   extends RecordGroupDetails1FieldBase {
+  /** Shows a copy button next to the value. */
   copyable?: boolean
+  /** Selects the inline text property. */
   type: 'text'
+  /** Current text, or null when empty. */
   value: string | null
 }
 
 export interface RecordGroupDetails1DateField
   extends RecordGroupDetails1FieldBase {
+  /** Selects the date property. */
   type: 'date'
+  /** Current ISO date, or null when empty. */
   value: string | null
 }
 
 export interface RecordGroupDetails1SelectField
   extends RecordGroupDetails1FieldBase {
+  /** Options of the select. */
   options: readonly PropertyOption[]
+  /** Selects the select property. */
   type: 'select'
+  /** Value of the chosen option, or null. */
   value: string | null
 }
 
 export interface RecordGroupDetails1PersonField
   extends RecordGroupDetails1FieldBase {
+  /** People the user can choose. */
   options: readonly PersonPropertyOption[]
+  /** Selects the person property. */
   type: 'person'
+  /** Value of the chosen person, or null. */
   value: string | null
 }
 
@@ -70,10 +86,15 @@ export interface RecordGroupDetails1Labels extends RecordGroupBlockLabels {
 }
 
 export interface RecordGroupDetails1Props extends RecordGroupBlockProps {
+  /** Fields to list, each with its current value. */
   fields: readonly RecordGroupDetails1Field[]
+  /** Overrides for the default English labels. */
   labels?: Partial<RecordGroupDetails1Labels>
+  /** Locale of the date field. */
   locale?: string
+  /** Called with the field id and the new value when a field changes. */
   onFieldChange: (id: string, value: string | null) => void
+  /** Time zone of the date field; defaults to the viewer zone. */
   timeZone?: string
 }
 
@@ -166,6 +187,7 @@ function FieldControl({
   }
 }
 
+/** The secondary data of a record in a `RecordGroup` with no count: one `RecordGroupRow` per typed field, whose value is a text, date, select or person property edited in place. It holds no state; every change leaves through `onFieldChange`. */
 export function RecordGroupDetails1({
   fields,
   labels: labelsProp,

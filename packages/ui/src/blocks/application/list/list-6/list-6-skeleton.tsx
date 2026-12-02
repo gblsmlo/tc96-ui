@@ -1,7 +1,13 @@
 import { Skeleton } from '@tc96/ui/skeleton'
 import { ListSkeleton } from '../shared/list-load-state'
 
-export function List6Skeleton({ label }: Readonly<{ label: string }>) {
+/** Loading placeholder of `List6`, with `aria-busy`. */
+export function List6Skeleton({
+  label,
+}: Readonly<{
+  /** Accessible name of the busy region. */
+  label: string
+}>) {
   return (
     <ListSkeleton className="grid gap-2" label={label}>
       <div className="grid grid-cols-4 gap-4 border-b py-2">

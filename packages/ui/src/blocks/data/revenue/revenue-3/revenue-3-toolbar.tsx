@@ -24,13 +24,32 @@ import { revenue3HealthOrder } from './revenue-3-options'
 import type { Revenue3Account, Revenue3Labels } from './types'
 
 export interface Revenue3ToolbarProps {
+  /**
+   * Whether every region row is collapsed; picks the label and icon of the
+   * expand/collapse button.
+   */
   allCollapsed: boolean
+  /** Resolved texts of the block, with every key present. */
   labels: Revenue3Labels
+  /** The Exportar button of the toolbar renders only with this callback. */
   onExport?: () => void
+  /**
+   * Renders the Expandir tudo / Recolher tudo button; called when it is
+   * pressed.
+   */
   onToggleAll?: () => void
+  /**
+   * The table instance whose sort, columns, density and filters the toolbar
+   * menus read and change.
+   */
   table: UseDataGridReturn<Revenue3Account>['table']
 }
 
+/**
+ * Toolbar of `Revenue3`: the heading on the left and the controls (search, view
+ * settings menu and the action buttons) on the right. The block builds it from
+ * its own props, so it is not meant to be mounted alone.
+ */
 export function Revenue3Toolbar({
   allCollapsed,
   labels,

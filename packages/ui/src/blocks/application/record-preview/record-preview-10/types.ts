@@ -141,19 +141,34 @@ export type RecordPreview10LabelsOverride = Partial<
 }
 
 export interface RecordPreview10Props {
+  /** Class names merged into the sheet popup. */
   className?: string
+  /** Returns the element that takes focus when the sheet closes; the sheet decides when it is omitted. */
   finalFocus?: () => HTMLElement | null
+  /** Overrides for the visible texts; each one falls back to the default label. */
   labels?: RecordPreview10LabelsOverride
+  /** BCP 47 locale that formats dates and numbers. */
   locale?: string
+  /** Called by the Expand button of the header, which renders only when this is passed. */
   onExpand?: () => void
+  /** Called when the sheet opens or closes. */
   onOpenChange: (open: boolean) => void
+  /** Called by the action that opens the lawsuit, which renders only when this is passed. */
   onOpenLawsuit?: () => void
+  /** Called by the action that opens the capture runs, which renders only when this is passed. */
   onOpenRuns?: () => void
+  /** Called by Resolver, which renders only for an open failure when this is passed. */
   onResolve?: () => void
+  /** Called by the retry action of the error state. */
   onRetry?: () => void
+  /** Whether the sheet is open. */
   open: boolean
+  /** Locks every editable property. */
   readOnly?: boolean
+  /** The record shown; `null` renders the not-found state under `labels.fallbackTitle`. */
   record: RecordPreview10Record | null
+  /** Load state of the record; the sheet renders its loading, error and not-found states from it. Defaults to ready. */
   status?: RecordPreviewStatus
+  /** IANA time zone that formats instants; defaults to the viewer zone. */
   timeZone?: string
 }

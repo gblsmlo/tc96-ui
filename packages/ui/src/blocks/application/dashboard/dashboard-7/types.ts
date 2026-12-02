@@ -128,6 +128,10 @@ export interface Dashboard7AmountSummaryItem {
   value: string
 }
 
+/**
+ * User-visible and screen-reader strings of Dashboard7; pass a partial object
+ * to override the pt-BR defaults.
+ */
 export interface Dashboard7Labels {
   account: string
   accountsEmpty: string
@@ -207,34 +211,76 @@ export interface Dashboard7Labels {
 }
 
 export interface Dashboard7Props extends DashboardFormatProps {
+  /** Id of the selected account. */
   account?: string
+  /** Balance of each account. */
   accountBalances?: Dashboard7AccountBalance[]
+  /** Options of the account filter. */
   accountOptions?: DashboardFilterOption[]
+  /** Realized and projected balances. */
   balances?: Dashboard7Balances
+  /** Trail rendered above the title; the last item is the current page. */
   breadcrumbs?: DashboardBreadcrumbItem[]
+  /** Inflow and outflow per month. */
   cashFlow: Dashboard7CashFlowMonth[]
+  /** Months and rows of the cash flow grid. */
   cashFlowGrid?: Dashboard7CashFlowGrid
+  /** Totals of the cash flow period. */
   cashFlowTotals?: Dashboard7CashFlowTotals
+  /** Kind of category shown in the category chart. */
   categoryKind?: Dashboard7CategoryKind
+  /** Extra classes merged onto the root element. */
   className?: string
+  /** Money held per client. */
   clientMoney?: Dashboard7ClientMoney[]
+  /** Current page and page count of the client money table. */
   clientMoneyPagination?: DashboardPagination
+  /** Entries due soon. */
   dueSoon: Dashboard7Entry[]
+  /** Replaces the content with the error state and its retry action. */
   error?: boolean
+  /** Expenses grouped by category. */
   expenseByCategory: Dashboard7Category[]
+  /** Income grouped by category. */
   incomeByCategory: Dashboard7Category[]
+  /**
+   * Financial indicators of the period: cash margin, runway, collection days
+   * and delinquency.
+   */
   indicators?: Dashboard7Indicators
+  /**
+   * Partial override of the default user-visible and screen-reader strings;
+   * omitted keys keep the defaults.
+   */
   labels?: Partial<Dashboard7Labels>
+  /** Called with the account the user picks. */
   onAccountChange?: (account: string) => void
+  /** Called with the category kind the user picks. */
   onCategoryKindChange?: (kind: Dashboard7CategoryKind) => void
+  /** Called with the row id and month of the grid cell the user selects. */
   onCellSelect?: (rowId: string, month: string) => void
+  /** Called with the client money page the user navigates to. */
   onClientMoneyPageChange?: (page: number) => void
+  /**
+   * Called with the period the user picks; the period select renders only with
+   * `period` and `periodOptions`.
+   */
   onPeriodChange?: (period: string) => void
+  /** Called when the retry button of the error state is pressed. */
   onRetry?: () => void
+  /** Disables the primary actions while a request runs. */
   pending?: boolean
+  /** Value of the selected period. */
   period?: string
+  /** Options of the period select. */
   periodOptions?: DashboardOption[]
+  /** Receivables by status. */
   receivables?: Dashboard7Receivables
+  /**
+   * Builds the link element used for every `href`; defaults to a plain anchor,
+   * pass a router link to navigate without a reload.
+   */
   renderLink?: RenderLink
+  /** IANA time zone used to show due dates. */
   timeZone?: string
 }

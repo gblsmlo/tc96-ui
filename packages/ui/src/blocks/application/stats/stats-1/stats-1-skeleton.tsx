@@ -2,7 +2,16 @@ import { Card } from '@tc96/ui/card'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { StatsSkeleton } from '../shared/stats-load-state'
 
-export function Stats1Skeleton({ label }: Readonly<{ label: string }>) {
+export interface Stats1SkeletonProps {
+  /** Accessible name of the element. */
+  label: string
+}
+
+/**
+ * The loading skeleton of `Stats1`, rendered inside a busy `StatsSkeleton`. It
+ * carries no data.
+ */
+export function Stats1Skeleton({ label }: Readonly<Stats1SkeletonProps>) {
   return (
     <StatsSkeleton label={label}>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

@@ -4,12 +4,17 @@ import type { ReactElement } from 'react'
 import type { AiChat1Labels, AiChat1Starter } from './types'
 
 export interface AiChat1StarterViewProps {
+  /** Disables the control. */
   disabled: boolean
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: AiChat1Labels
+  /** Called with the prompt the user picked from the starters. */
   onPrompt: (prompt: string) => void
+  /** Prompt shortcuts of the starter view, grouped by category. */
   starters: readonly AiChat1Starter[]
 }
 
+/** Starter view shown when the thread has no messages: prompt shortcuts grouped by category. Picking one reports the prompt; it never sends it. */
 export function AiChat1StarterView({
   disabled,
   labels,

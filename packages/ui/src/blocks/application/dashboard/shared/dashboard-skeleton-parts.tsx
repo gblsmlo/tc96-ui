@@ -4,6 +4,7 @@ import { Skeleton } from '@tc96/ui/skeleton'
 
 const rowKeys = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight']
 
+/** Loading placeholder of one KPI card. */
 export function KpiSkeleton() {
   return (
     <WidgetShell>
@@ -16,10 +17,16 @@ export function KpiSkeleton() {
   )
 }
 
+/** Loading placeholder of one panel. */
 export function PanelSkeleton({
   className,
   height = 220,
-}: Readonly<{ className?: string; height?: number }>) {
+}: Readonly<{
+  /** Extra classes merged onto the root element. */
+  className?: string
+  /** Height of the chart area in pixels. */
+  height?: number
+}>) {
   return (
     <WidgetShell className={className}>
       <CardPanel className="grid gap-4 p-5">
@@ -30,10 +37,16 @@ export function PanelSkeleton({
   )
 }
 
+/** Loading placeholder of one table. */
 export function TableSkeleton({
   className,
   rows = 5,
-}: Readonly<{ className?: string; rows?: number }>) {
+}: Readonly<{
+  /** Extra classes merged onto the root element. */
+  className?: string
+  /** Number of placeholder rows. */
+  rows?: number
+}>) {
   return (
     <WidgetShell className={className}>
       <CardPanel className="grid gap-3 p-5">

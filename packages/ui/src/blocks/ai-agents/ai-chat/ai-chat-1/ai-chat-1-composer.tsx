@@ -37,26 +37,45 @@ import type {
 } from './types'
 
 export interface AiChat1ComposerProps {
+  /** Entries of the attach menu, grouped by kind. */
   attachActions: readonly AiChat1AttachAction[]
+  /** Context items attached to the draft, shown as removable chips. */
   chips: readonly AiChat1Chip[]
+  /** Disables the control. */
   disabled: boolean
+  /** Whether extended thinking is on. */
   extendedThinking?: boolean | undefined
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: AiChat1Labels
+  /** Whether voice input is listening. */
   listening?: boolean | undefined
+  /** Id of the selected model. */
   model?: string | undefined
+  /** Models the model menu offers. */
   models: readonly AiChat1Model[]
+  /** Called with the id of the attach action the user picked. */
   onAttach?: ((actionId: string) => void) | undefined
+  /** Called with the id of the context chip the user removes. */
   onChipRemove?: ((chipId: string) => void) | undefined
+  /** Called with the new extended thinking state when the user toggles it. */
   onExtendedThinkingChange?: ((enabled: boolean) => void) | undefined
+  /** Called with the new listening state when the user toggles voice input. */
   onListeningChange?: ((listening: boolean) => void) | undefined
+  /** Called with the id of the model the user picks. */
   onModelChange?: ((modelId: string) => void) | undefined
+  /** Called with the draft text and its context when the user sends. */
   onSend: (text: string) => void
+  /** Called when the user stops the answer. */
   onStop?: (() => void) | undefined
+  /** Called with the new web search state when the user toggles it. */
   onWebSearchChange?: ((enabled: boolean) => void) | undefined
+  /** The assistant is answering; the composer shows stop instead of send. */
   responding: boolean
+  /** Whether web search is on. */
   webSearch?: boolean | undefined
 }
 
+/** Docked composer of the copilot: the draft input, context chips, attach menu, web search and extended thinking toggles, model menu and send or stop button. Keeps only the draft text; every action is a callback. */
 export function AiChat1Composer({
   attachActions,
   chips,

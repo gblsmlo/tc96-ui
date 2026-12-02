@@ -3,12 +3,20 @@ import { Button } from '@tc96/ui/button'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import type { SettingsRowAction } from './types'
 
+/** Props of SettingsRowActions. */
 export interface SettingsRowActionsProps {
+  /** The menu items, in order. When the list is empty nothing is rendered. */
   actions: SettingsRowAction[]
+  /** Accessible name of the menu trigger button. */
   label: string
+  /** Called with the id of the picked item. */
   onAction: (actionId: string) => void
 }
 
+/**
+ * Row menu of the settings blocks: a ghost icon button that opens the actions
+ * of one row. Renders nothing when the list of actions is empty.
+ */
 export function SettingsRowActions({
   actions,
   label,

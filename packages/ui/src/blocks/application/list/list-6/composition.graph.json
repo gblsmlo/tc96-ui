@@ -1,0 +1,123 @@
+{
+  "block": "application/list/list-6",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "List6",
+      "from": "@tc96/ui/blocks/application/list/list-6"
+    },
+    {
+      "id": "InputGroup",
+      "from": "@tc96/ui/input-group"
+    },
+    {
+      "id": "InputGroupAddon",
+      "from": "@tc96/ui/input-group"
+    },
+    {
+      "id": "InputGroupInput",
+      "from": "@tc96/ui/input-group"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableHeader",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableBody",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableRow",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableCell",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "List6",
+      "child": "InputGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "InputGroup",
+      "child": "InputGroupAddon",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "InputGroup",
+      "child": "InputGroupInput",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "List6",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableBody",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableCell",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableCell",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "List6",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-list-list6--default"
+}

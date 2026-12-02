@@ -38,6 +38,13 @@ import type { Dashboard1Props } from './types'
 const usedColor = 'var(--chart-1)'
 const totalColor = 'var(--chart-2)'
 
+/**
+ * Fulfillment exceptions dashboard: a header with period select and export,
+ * KPI cards, a capacity bar chart, a reasons donut chart and a searchable,
+ * filterable, paginated exceptions table with row actions. Composes
+ * StateSurface for the empty state and handles pending and error states; it
+ * never fetches data.
+ */
 export function Dashboard1({
   breadcrumbs,
   capacity,

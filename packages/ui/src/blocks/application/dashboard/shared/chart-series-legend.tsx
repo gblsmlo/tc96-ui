@@ -38,13 +38,19 @@ function SeriesMarker({
   )
 }
 
+/**
+ * Legend listing each chart series with its marker, color and optional value.
+ */
 export function ChartSeriesLegend({
   className,
   items,
   label,
 }: Readonly<{
+  /** Extra classes merged onto the root element. */
   className?: string
+  /** Entries to render. */
   items: readonly ChartSeriesLegendItem[]
+  /** Accessible name of the element. */
   label: string
 }>) {
   return (

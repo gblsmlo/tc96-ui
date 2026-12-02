@@ -1,0 +1,85 @@
+{
+  "block": "application/record-dialog/record-dialog-4",
+  "domains": [
+    "saas"
+  ],
+  "nodes": [
+    {
+      "id": "RecordDialog4",
+      "from": "@tc96/ui/blocks/application/record-dialog/record-dialog-4"
+    },
+    {
+      "id": "RecordDialog",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogHeadline",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogCreateMore",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogInlineShell",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SelectProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "TagsProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialog4",
+      "child": "RecordDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogCreateMore",
+      "slot": "footerStart",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogInlineShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialogInlineShell",
+      "child": "RecordDialogHeadline",
+      "slot": "headline",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialogInlineShell",
+      "child": "SelectProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordDialogInlineShell",
+      "child": "TagsProperty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialogInlineShell",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-dialog-contacts-recorddialog4--default"
+}

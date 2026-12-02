@@ -9,6 +9,7 @@ import type { FinanceRecordDialogClientMoneyProps } from './types'
 import { useGeneration } from './use-generation'
 import { toClientMoneyValues } from './values'
 
+/** The `clientMoney` context of `FinanceRecordDialog`: records money received from or transferred to a client. Internal to `FinanceRecordDialog`. */
 export function FinanceRecordClientMoney({
   accounts,
   cases,

@@ -35,12 +35,17 @@ import type { FlowEditorProps } from '../shared/types'
 import { useFlowPageState } from '../shared/use-flow-page-state'
 
 export interface Flow1Props extends FlowEditorProps {
+  /** Enables the redo tool. */
   canRedo?: boolean
+  /** Enables the undo tool. */
   canUndo?: boolean
+  /** Called by the redo tool. */
   onRedo?: () => void
+  /** Called by the undo tool. */
   onUndo?: () => void
 }
 
+/** Editor for automation workflows: a page header (breadcrumb, shortcuts, assistant, add step, run, actions menu), the step library on the left, a horizontal `FlowCanvas` with controls and minimap, the step inspector on the right and the assistant card over the canvas. Composes `FlowCanvas`, `FlowCanvasControls`, `FlowCanvasMinimap`, `FlowStepLibrary`, `FlowRunCard`, `Group` and the menu parts. It keeps only ephemeral state (inspector open, mode, tab, log filter, assistant, grid snapping, lock); steps, connections, selection and every result are props. It never fetches, persists or runs anything: the app handles each callback. Import `@xyflow/react/dist/base.css` once in the global CSS. */
 export function Flow1(props: Readonly<Flow1Props>): ReactElement {
   const {
     assistant,

@@ -8,13 +8,19 @@ import {
 import type { DashboardPagination as DashboardPaginationData } from './types'
 
 export interface DashboardPaginationProps extends DashboardPaginationData {
+  /** Accessible name of the pagination navigation. */
   label: string
+  /** Accessible name of the next page button. */
   nextLabel: string
+  /** Called with the page number the user navigates to. */
   onPageChange: (page: number) => void
+  /** Builds the page position text from the page and page count. */
   pageOf: (page: number, pageCount: number) => string
+  /** Accessible name of the previous page button. */
   previousLabel: string
 }
 
+/** Previous and next page controls with the current position text. */
 export function DashboardPagination({
   label,
   nextLabel,

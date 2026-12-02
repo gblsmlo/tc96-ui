@@ -1,0 +1,34 @@
+{
+  "block": "application/view-settings/view-settings-4",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "ViewSettings4",
+      "from": "@tc96/ui/blocks/application/view-settings/view-settings-4"
+    },
+    { "id": "ViewSettings", "from": "@tc96/ui/patterns" },
+    { "id": "ViewSettingsFilterSection", "from": "@tc96/ui/patterns" },
+    { "id": "MenuSeparator", "from": "@tc96/ui/menu" }
+  ],
+  "edges": [
+    {
+      "parent": "ViewSettings4",
+      "child": "ViewSettings",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ViewSettings",
+      "child": "ViewSettingsFilterSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ViewSettings",
+      "child": "MenuSeparator",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-viewsettings-viewsettings4--default"
+}

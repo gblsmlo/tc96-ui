@@ -3,13 +3,19 @@ import { Button } from '@tc96/ui/button'
 import type { Inventory1Labels } from './types'
 
 export interface Inventory1FooterProps {
+  /** Number of records. */
   count: number
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Inventory1Labels
+  /** Called when the user discards the unsaved edits; the app clears `drafts`. */
   onDiscard?: () => void
+  /** Called with the unsaved edits when the user saves; the app clears `drafts` when it is done. */
   onSave?: () => void
+  /** A save is in flight; the save bar shows its pending state. */
   saving: boolean
 }
 
+/** Footer of `Inventory1`: the record count and the save bar actions. Renders what it gets. */
 export function Inventory1Footer({
   count,
   labels,

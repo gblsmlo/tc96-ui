@@ -23,6 +23,11 @@ const metricFormat = (
       ? { locale, maximumFractionDigits: 1, style: 'percent' }
       : { locale, maximumFractionDigits: 0, style: 'decimal' }
 
+/**
+ * A row of metric widgets with a sparkline each. Composes `AreaMetricWidget`
+ * and `StateSurface` from the patterns. It never fetches or computes the
+ * series; `pending` and `error` replace the row.
+ */
 export function Stats7({
   className,
   currency = 'BRL',

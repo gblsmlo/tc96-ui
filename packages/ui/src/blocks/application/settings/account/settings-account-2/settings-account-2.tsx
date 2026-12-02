@@ -36,6 +36,12 @@ const statusVariant = {
   pending: 'warning',
 } as const satisfies Record<SettingsAccount2InvoiceStatus, string>
 
+/**
+ * Billing section: the current plan with its usage gauges and a table of
+ * invoices. Composes `SettingsSection`, `Card`, `Gauge`, `Table`, `Badge` and
+ * `StateSurface`. It takes prepared data, calls the handlers and never fetches,
+ * filters or stores anything.
+ */
 export function SettingsAccount2({
   error,
   onRetry,

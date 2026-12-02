@@ -15,6 +15,9 @@ import { leafSuggestion } from './collect'
 import { notifyLater, useSuggestionState } from './store'
 import type { SuggestionAuthor } from './types'
 
+/**
+ * Renders the text of a tracked change, styled by its kind: insert, delete or replace.
+ */
 export function SuggestionLeaf(props: PlateLeafProps): ReactElement {
   const editor = useEditorRef() as RichTextEditorInstance
   const { activeId, view } = useSuggestionState(editor)

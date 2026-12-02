@@ -21,6 +21,7 @@ import type {
 } from './types'
 import { useRecordDialog3Draft } from './use-record-dialog-3-draft'
 
+/** The create dialog of a lead, built on `RecordDialog`: a title and description headline, then the stage, source, next action and owner rows, with the create-more switch in the footer. It never saves and never fetches: `onCreate` receives the values. */
 export function RecordDialog3({
   className,
   labels: labelsProp,

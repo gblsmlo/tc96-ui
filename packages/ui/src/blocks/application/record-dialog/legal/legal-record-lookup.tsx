@@ -12,11 +12,14 @@ import type {
 } from './types'
 import { legalRecordDialogVariants } from './variants'
 
+/** Lists the sources a lookup by number found, under the sources heading. Internal to `LegalRecordDialog`. */
 export function LegalRecordSources({
   labels,
   sources,
 }: Readonly<{
+  /** Overrides for the visible texts, merged over the defaults. */
   labels: LegalRecordDialogLabels
+  /** The sources the lookup found. */
   sources: readonly LegalRecordDialogLookupSource[]
 }>) {
   return (
@@ -67,15 +70,20 @@ export function LegalRecordSources({
   )
 }
 
+/** Lists the parties a lookup found, each with its pole and role editable. Internal to `LegalRecordDialog`. */
 export function LegalRecordParties({
   catalogs,
   labels,
   onChange,
   parties,
 }: Readonly<{
+  /** The option lists of the pickers. */
   catalogs: LegalRecordDialogCatalogs
+  /** Overrides for the visible texts, merged over the defaults. */
   labels: LegalRecordDialogLabels
+  /** Called with the parties after one is edited. */
   onChange: (parties: readonly LegalRecordDialogParty[]) => void
+  /** The parties the lookup found. */
   parties: readonly LegalRecordDialogParty[]
 }>) {
   const patch = (id: string, next: Partial<LegalRecordDialogParty>) =>

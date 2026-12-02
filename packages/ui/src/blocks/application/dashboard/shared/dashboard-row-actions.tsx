@@ -4,11 +4,15 @@ import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import type { DashboardRowAction } from './types'
 
 export interface DashboardRowActionsProps {
+  /** Actions listed in the row menu. */
   actions: DashboardRowAction[]
+  /** Accessible name of the menu trigger. */
   label: string
+  /** Called with the id of the action the user picks. */
   onAction: (actionId: string) => void
 }
 
+/** Menu of actions for one table row. */
 export function DashboardRowActions({
   actions,
   label,

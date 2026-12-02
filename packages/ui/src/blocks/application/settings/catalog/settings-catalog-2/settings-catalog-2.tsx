@@ -11,6 +11,11 @@ import { defaultSettingsCatalog2Labels } from './labels'
 import { SettingsCatalog2Skeleton } from './settings-catalog-2-skeleton'
 import type { SettingsCatalog2Props } from './types'
 
+/**
+ * SLA section: one row with a switch that turns SLAs on or off. Composes
+ * `SettingsSection`, `SettingsRow` and `Switch`. It takes prepared data, calls
+ * the handlers and never fetches, filters or stores anything.
+ */
 export function SettingsCatalog2({
   error,
   onRetry,

@@ -37,6 +37,7 @@ interface LegalRecordFormProps
   validateNumber: (number: string) => boolean
 }
 
+/** The form step of `LegalRecordDialog`: a `RecordDialog` with the headline, the sections and the submit that reports its values. Internal to `LegalRecordDialog`. */
 export function LegalRecordForm({
   catalogs,
   className,

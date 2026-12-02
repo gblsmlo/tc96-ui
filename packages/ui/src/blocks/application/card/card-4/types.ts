@@ -9,6 +9,7 @@ export interface Card4Meeting {
   title: string
 }
 
+/** Texts of `Card4`; every key has a pt-BR default. */
 export interface Card4Labels extends CardLoadLabels {
   attendees: (title: string) => string
   emptyDescription: string
@@ -18,10 +19,16 @@ export interface Card4Labels extends CardLoadLabels {
   title: string
 }
 
+/** Props of `Card4`; `pending`, `error` and `onRetry` come from the shared card load state. */
 export interface Card4Props extends CardLoadProps {
+  /** Extra classes merged into the root element. */
   className?: string
+  /** Texts of the block; any key left out keeps its pt-BR default. */
   labels?: Partial<Card4Labels>
+  /** How many attendee avatars show before the stack collapses into a count. Defaults to 4. */
   maxAttendees?: number
+  /** Meetings in display order; an empty list renders the empty state. */
   meetings: readonly Card4Meeting[]
+  /** Called with the meeting id by the Join button; without it no button is rendered. */
   onJoin?: (meetingId: string) => void
 }

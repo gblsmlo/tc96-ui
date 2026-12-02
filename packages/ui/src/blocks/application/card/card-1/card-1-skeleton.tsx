@@ -1,7 +1,13 @@
 import { Skeleton } from '@tc96/ui/skeleton'
 import { CardSkeleton } from '../shared/card-load-state'
 
-export function Card1Skeleton({ label }: Readonly<{ label: string }>) {
+/** Loading placeholder of `Card1`, shaped like its loaded content. Rendered by the block while `pending`; it never fetches. */
+export function Card1Skeleton({
+  label,
+}: Readonly<{
+  /** Accessible name announced while the skeleton is busy. */
+  label: string
+}>) {
   return (
     <CardSkeleton className="p-5" label={label}>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

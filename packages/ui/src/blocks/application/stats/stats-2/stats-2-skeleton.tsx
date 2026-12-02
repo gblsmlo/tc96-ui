@@ -1,7 +1,16 @@
 import { Skeleton } from '@tc96/ui/skeleton'
 import { StatsSkeleton } from '../shared/stats-load-state'
 
-export function Stats2Skeleton({ label }: Readonly<{ label: string }>) {
+export interface Stats2SkeletonProps {
+  /** Accessible name of the element. */
+  label: string
+}
+
+/**
+ * The loading skeleton of `Stats2`, rendered inside a busy `StatsSkeleton`. It
+ * carries no data.
+ */
+export function Stats2Skeleton({ label }: Readonly<Stats2SkeletonProps>) {
   return (
     <StatsSkeleton className="grid gap-5 px-6 pb-6" label={label}>
       <div className="flex flex-col gap-2">

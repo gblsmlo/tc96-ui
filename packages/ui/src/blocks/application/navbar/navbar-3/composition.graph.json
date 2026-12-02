@@ -1,0 +1,337 @@
+{
+  "block": "application/navbar/navbar-3",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Navbar3",
+      "from": "@tc96/ui/blocks/application/navbar/navbar-3"
+    },
+    {
+      "id": "CommandDialog",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandDialogTrigger",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "KbdGroup",
+      "from": "@tc96/ui/kbd"
+    },
+    {
+      "id": "Kbd",
+      "from": "@tc96/ui/kbd"
+    },
+    {
+      "id": "CommandDialogPopup",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "Command",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandInput",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandPanel",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandEmpty",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandList",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandGroup",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandGroupLabel",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandCollection",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandItem",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "CommandFooter",
+      "from": "@tc96/ui/command"
+    },
+    {
+      "id": "Popover",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "PopoverTrigger",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "PopoverPopup",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "PopoverTitle",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuTrigger",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "AvatarImage",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "AvatarFallback",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "MenuPopup",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuGroup",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuGroupLabel",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "MenuItem",
+      "from": "@tc96/ui/menu"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Navbar3",
+      "child": "CommandDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandDialog",
+      "child": "CommandDialogTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandDialogTrigger",
+      "child": "Button",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandDialogTrigger",
+      "child": "KbdGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "KbdGroup",
+      "child": "Kbd",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CommandDialog",
+      "child": "CommandDialogPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandDialogPopup",
+      "child": "Command",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Command",
+      "child": "CommandInput",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Command",
+      "child": "CommandPanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandPanel",
+      "child": "CommandEmpty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandPanel",
+      "child": "CommandList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandList",
+      "child": "CommandGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandGroup",
+      "child": "CommandGroupLabel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandGroup",
+      "child": "CommandCollection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandCollection",
+      "child": "CommandItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Command",
+      "child": "CommandFooter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandFooter",
+      "child": "KbdGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandFooter",
+      "child": "Kbd",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Navbar3",
+      "child": "Popover",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Popover",
+      "child": "PopoverTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PopoverTrigger",
+      "child": "Button",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PopoverTrigger",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Popover",
+      "child": "PopoverPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PopoverPopup",
+      "child": "PopoverTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar3",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuTrigger",
+      "child": "Button",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuTrigger",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarImage",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarFallback",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuPopup",
+      "child": "MenuGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuGroup",
+      "child": "MenuGroupLabel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuGroup",
+      "child": "MenuItem",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-navbar-navbar3--default"
+}

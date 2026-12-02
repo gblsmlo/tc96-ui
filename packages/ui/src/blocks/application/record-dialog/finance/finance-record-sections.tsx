@@ -33,6 +33,7 @@ interface FinanceRecordSectionsProps {
   values: FinanceRecordDraft
 }
 
+/** Renders the rows of a finance form with `RecordGroup` and `RecordGroupRow`, with the validation message of each row. Internal to `FinanceRecordDialog`. */
 export function FinanceRecordSections({
   catalogs,
   definition,

@@ -103,6 +103,7 @@ function createDocuments5Groupings(
 const pickGroupBy = (value: string | null): Documents5GroupBy | null =>
   documents5GroupBys.find((item) => item === value) ?? null
 
+/** A compact document library as a Lista with a pinned strip, selection with bulk actions and row actions. Composes the list view row parts, `ActionBar`, the view settings sections, `Card`, `Tooltip` and `IconFrame`. Controlled: it never uploads, filters or sorts `records`; the app passes them and handles every callback. */
 export function Documents5({
   className,
   collapsedGroupIds,

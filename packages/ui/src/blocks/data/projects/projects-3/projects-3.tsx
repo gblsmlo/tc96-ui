@@ -137,6 +137,19 @@ function orderByGrouping(
 const pickGroupBy = (value: string | null): Projects3GroupBy | null =>
   projects3GroupBys.find((item) => item === value) ?? null
 
+/**
+ * A team's task collection: title with its description, type, priority, status,
+ * start, due date, assignee and tags, shown as a Tabela or a Kanban, with
+ * sub-tasks that expand under their task and groups that collapse. Reach for it
+ * on a Tasks screen that is filtered, sorted and paged by the server.
+ *
+ * The block is controlled and renders what it gets. Mode, search, sort,
+ * grouping, collapsed groups, expanded rows, every filter, the selection, the
+ * saved view and the page are a value and a callback; without the value the
+ * block keeps it locally. The block does **not** filter, sort or page `tasks`:
+ * the consumer sends each change to its server and passes the resulting page
+ * back, with `filtered` saying whether any filter or search is active.
+ */
 export function Projects3({
   archivedFilter: archivedFilterProp,
   assigneeFilter: assigneeFilterProp,

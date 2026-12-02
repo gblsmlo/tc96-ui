@@ -19,6 +19,11 @@ import { useOnboardingFlow } from '../shared/use-onboarding-flow'
 import { defaultOnboarding3Labels } from './labels'
 import type { Onboarding3Props } from './types'
 
+/**
+ * An onboarding inside a COSS `Dialog`, one step per view, ending in a success view.
+ * Composes `DialogPopup`, `DialogHeader`, `DialogPanel` and `DialogFooter` with the shared actions and error alert.
+ * It keeps no state and never fetches: the step, `open`, `completed` and every move are controlled by the consumer.
+ */
 export function Onboarding3({
   className,
   completed = false,

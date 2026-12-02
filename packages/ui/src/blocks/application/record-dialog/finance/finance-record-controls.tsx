@@ -82,6 +82,7 @@ interface FinanceRecordMoneyProps {
   value: number | null
 }
 
+/** A text control that parses and formats an amount in cents. Internal to `FinanceRecordDialog`. */
 export function FinanceRecordMoney({
   ariaLabel,
   fallback,
@@ -101,6 +102,7 @@ export function FinanceRecordMoney({
   )
 }
 
+/** Renders the control of one row of a finance form (text, money, select, date, person, toggle or files) from its row definition. Internal to `FinanceRecordDialog`. */
 export function FinanceRecordControl({
   catalogs,
   format,

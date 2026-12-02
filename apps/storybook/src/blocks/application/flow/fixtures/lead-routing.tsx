@@ -130,33 +130,6 @@ export const leadRoutingConnections: FlowConnection[] = [
   },
 ]
 
-export const leadRoutingFailedSteps: FlowStep[] = leadRoutingSteps.map(
-  (step) => {
-    if (step.id === 'slack')
-      return {
-        ...step,
-        run: {
-          durationMs: 800,
-          note: 'Canal #vendas não encontrado',
-          status: 'failed' as const,
-        },
-      }
-    if (step.id === 'welcome')
-      return { ...step, run: { status: 'not-run' as const } }
-    return step
-  },
-)
-
-export const leadRoutingRunningSteps: FlowStep[] = leadRoutingSteps.map(
-  (step) => {
-    if (step.id === 'slack')
-      return { ...step, run: { status: 'running' as const } }
-    if (step.id === 'welcome')
-      return { ...step, run: { status: 'not-run' as const } }
-    return step
-  },
-)
-
 export const leadRoutingLogs: FlowLogEntry[] = [
   {
     description: 'Aprovado: lead recebido do formulário',

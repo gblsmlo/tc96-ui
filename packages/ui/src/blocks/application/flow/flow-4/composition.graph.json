@@ -1,0 +1,73 @@
+{
+  "block": "application/flow/flow-4",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Flow4",
+      "from": "@tc96/ui/blocks/application/flow/flow-4"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "AvatarFallback",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Progress",
+      "from": "@tc96/ui/progress"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Flow4",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Flow4",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarFallback",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Flow4",
+      "child": "Progress",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Flow4",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Flow4",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-flow-flow4--default"
+}

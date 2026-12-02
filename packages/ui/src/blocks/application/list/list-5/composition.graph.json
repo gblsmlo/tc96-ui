@@ -1,0 +1,33 @@
+{
+  "block": "application/list/list-5",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "List5",
+      "from": "@tc96/ui/blocks/application/list/list-5"
+    },
+    {
+      "id": "List",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "List5",
+      "child": "List",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "List5",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-list-list5--default"
+}

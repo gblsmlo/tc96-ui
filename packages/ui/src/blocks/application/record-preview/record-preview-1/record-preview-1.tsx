@@ -22,6 +22,7 @@ import { defaultRecordPreview1Catalog } from './catalog'
 import { resolveRecordPreview1Labels } from './labels'
 import type { RecordPreview1Props } from './types'
 
+/** The quick view of a task in a right-side sheet, with the description under the title: Propriedades (status, priority, type, tags, assignee), Agenda (date and due date) and a Registro group with the ID, timestamps and author. It mounts `RecordPreviewFrame`, `RecordPreviewBody`, `RecordGroup` and `RecordPreviewRegister`, edits in place through `onRecordChange` and never fetches or saves. */
 export function RecordPreview1({
   catalog = defaultRecordPreview1Catalog,
   className,

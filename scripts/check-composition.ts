@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import ts from 'typescript'
-import { patternSources } from '../packages/registry/src/manifest'
+import { blockSources, patternSources } from '../packages/registry/src/manifest'
 
 export interface CompositionViolation {
   pattern: string
@@ -578,6 +578,155 @@ export async function checkComposition() {
         message: `reference ${composition.reference} is not a story id`,
       })
   }
+  violations.push(...(await checkBlockCompositions(storyIds)))
+  return violations
+}
+
+const blocksDirectory = 'packages/ui/src/blocks'
+const blocksAlias = '@tc96/ui/blocks/'
+export const blockDomains = ['lawtech', 'fintech', 'saas', 'shared'] as const
+
+export function findBlockShapeProblems(block: string, value: unknown) {
+  if (!isRecord(value)) return ['composition.graph.json is not an object']
+  const problems = findShapeProblems(block, {
+    ...value,
+    pattern: value.block,
+  }).map((problem) => problem.replace(/^pattern must be/, 'block must be'))
+  const domains = value.domains
+  if (
+    !Array.isArray(domains) ||
+    !domains.length ||
+    !domains.every((domain) =>
+      blockDomains.includes(domain as (typeof blockDomains)[number]),
+    )
+  )
+    problems.push(
+      `domains must be a non-empty list of ${blockDomains.join(', ')}`,
+    )
+  else if (domains.includes('shared') && domains.length > 1)
+    problems.push(
+      'shared stands alone: list every domain the block serves, or shared',
+    )
+  return problems
+}
+
+function moduleOf(from: string) {
+  if (from === patternsAlias) return join(patternsDirectory, 'index.ts')
+  if (from.startsWith(blocksAlias))
+    return resolveModule(blocksDirectory, from.slice(blocksAlias.length))
+  if (from.startsWith(aliasPrefix))
+    return resolveModule(componentsDirectory, from.slice(aliasPrefix.length))
+  return undefined
+}
+
+// A block's own code is the assembly the consumer copies, so its edges are
+// proven against its source folder; the first node is the block itself, and
+// an edge from it is proven when the child is rendered anywhere in the block.
+export async function checkBlockCompositions(storyIds: ReadonlySet<string>) {
+  const violations: CompositionViolation[] = []
+  const graphs: { block: string; value: unknown }[] = []
+  for (const block of Object.values(blockSources).sort()) {
+    const path = join(blocksDirectory, block, 'composition.graph.json')
+    if (!existsSync(path)) {
+      violations.push({
+        pattern: block,
+        rule: 'coverage',
+        message: `no composition.graph.json at ${join(blocksDirectory, block)}`,
+      })
+      continue
+    }
+    graphs.push({ block, value: JSON.parse(await readFile(path, 'utf8')) })
+  }
+  const modules = new Set<string>()
+  for (const { value } of graphs)
+    if (isRecord(value) && Array.isArray(value.nodes))
+      for (const node of value.nodes)
+        if (isRecord(node) && typeof node.from === 'string') {
+          const file = moduleOf(node.from)
+          if (file) modules.add(file)
+        }
+  const exportsOf = createExportReader([...modules])
+
+  for (const { block, value } of graphs) {
+    const problems = findBlockShapeProblems(block, value)
+    for (const message of problems)
+      violations.push({ pattern: block, rule: 'shape', message })
+    if (problems.length) continue
+    const graph = value as Omit<Composition, 'pattern'>
+    const declared = new Set<string>()
+    for (const node of graph.nodes) {
+      declared.add(node.id)
+      const file = moduleOf(node.from)
+      if (!file || !exportsOf(file)?.has(node.id))
+        violations.push({
+          pattern: block,
+          rule: 'node',
+          id: node.id,
+          message: file
+            ? `${node.id} is not exported by ${file}`
+            : `${node.id} comes from ${node.from}, which resolves to no module under packages/ui/src`,
+        })
+    }
+    const [root] = graph.nodes
+    if (root && !root.from.startsWith(blocksAlias))
+      violations.push({
+        pattern: block,
+        rule: 'shape',
+        message: `the first node must be the block itself, from ${blocksAlias}...; found ${root.id} from ${root.from}`,
+      })
+
+    const source = join(blocksDirectory, block)
+    const files = await walk(source, (name) => name.endsWith('.tsx'))
+    const facts = mergeFacts(
+      await Promise.all(
+        files.map(async (file) =>
+          readJsxFacts(file, await readFile(file, 'utf8')),
+        ),
+      ),
+    )
+    for (const edge of graph.edges) {
+      const label = `${edge.parent} > ${edge.child} (${edge.slot})`
+      const missingNode = [edge.parent, edge.child].find(
+        (name) => !declared.has(name),
+      )
+      const entry = {
+        pattern: block,
+        rule: 'edge',
+        parent: edge.parent,
+        child: edge.child,
+      }
+      if (missingNode) {
+        violations.push({
+          ...entry,
+          message: `${label}: ${missingNode} is not a declared node`,
+        })
+        continue
+      }
+      if (edge.parent === root?.id) {
+        if (!facts.appears.has(edge.child))
+          violations.push({
+            ...entry,
+            message: `${label}: ${edge.child} is never rendered under ${source}`,
+          })
+        continue
+      }
+      const proof = proveEdge(edge, facts)
+      if (proof !== 'proven')
+        violations.push({
+          ...entry,
+          message:
+            proof === 'missing'
+              ? `${label}: ${[edge.parent, edge.child].filter((name) => !facts.appears.has(name)).join(' and ')} never appears as JSX under ${source}`
+              : `${label}: both appear under ${source} but the block never nests them literally`,
+        })
+    }
+    if (!storyIds.has(graph.reference))
+      violations.push({
+        pattern: block,
+        rule: 'reference',
+        message: `reference ${graph.reference} is not a story id`,
+      })
+  }
   return violations
 }
 
@@ -585,7 +734,11 @@ if (import.meta.main) {
   const exceptions = JSON.parse(
     await readFile(exceptionsPath, 'utf8'),
   ) as CompositionException[]
-  const found = withoutExceptions(await checkComposition(), exceptions)
+  const only = process.argv.slice(2).filter((arg) => !arg.startsWith('-'))
+  const found = withoutExceptions(await checkComposition(), exceptions).filter(
+    ({ pattern }) =>
+      !only.length || only.some((prefix) => pattern.startsWith(prefix)),
+  )
   for (const { pattern, rule, message } of found)
     console.error(`${pattern} [${rule}] ${message}`)
   if (found.length) {

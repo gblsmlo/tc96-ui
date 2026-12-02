@@ -12,6 +12,7 @@ import { cn } from '@tc96/utils'
 import { defaultEmptyState6Labels } from './labels'
 import type { EmptyState6Props } from './types'
 
+/** Tabbed empty states: each tab of an underline tab list shows its own icon, title, description and setup action. Composes `Tabs`, `Empty`, `Button` and `IconFrame`. It is controlled: the app owns the selected tab and handles the setup action. */
 export function EmptyState6({
   className,
   labels: labelsProp,

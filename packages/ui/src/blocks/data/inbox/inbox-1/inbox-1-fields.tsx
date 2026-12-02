@@ -33,6 +33,7 @@ function ReadDot({ read }: Readonly<{ read: boolean }>) {
   )
 }
 
+/** Renders the read value of a `Inbox1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Inbox1ReadField({ context, entry }: Readonly<FieldProps>) {
   const { labels, onReadChange } = context
   const state = entry.read ? 'read' : 'unread'
@@ -68,6 +69,7 @@ export function Inbox1ReadField({ context, entry }: Readonly<FieldProps>) {
   )
 }
 
+/** Renders the entry value of a `Inbox1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Inbox1EntryField({ context, entry }: Readonly<FieldProps>) {
   const KindIcon = inbox1KindIcons[entry.kind]
   return (
@@ -92,6 +94,7 @@ export function Inbox1EntryField({ context, entry }: Readonly<FieldProps>) {
   )
 }
 
+/** Renders the due value of a `Inbox1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Inbox1DueField({ context, entry }: Readonly<FieldProps>) {
   const { due } = entry
   if (!due)
@@ -114,6 +117,7 @@ export function Inbox1DueField({ context, entry }: Readonly<FieldProps>) {
   )
 }
 
+/** Renders the received value of a `Inbox1` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Inbox1ReceivedField({ context, entry }: Readonly<FieldProps>) {
   const className = 'whitespace-nowrap text-muted-foreground tabular-nums'
   if (!entry.receivedHint)

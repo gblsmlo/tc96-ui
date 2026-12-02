@@ -11,12 +11,22 @@ export interface DashboardLinkListItem {
 }
 
 export interface DashboardLinkListProps {
+  /** Text shown when `items` is empty. */
   empty: string
+  /** Entries of the list. */
   items: readonly DashboardLinkListItem[]
+  /** Accessible name of the list. */
   label: string
+  /**
+   * Builds the link element used for every `href`; defaults to a plain anchor,
+   * pass a router link to navigate without a reload.
+   */
   renderLink?: RenderLink
 }
 
+/**
+ * List of linked entries with an optional trailing element and an empty text.
+ */
 export function DashboardLinkList({
   empty,
   items,

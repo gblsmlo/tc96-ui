@@ -28,6 +28,12 @@ import type { Stats4Props, Stats4Range } from './types'
 
 const defaultRanges: Stats4Range[] = ['7d', '30d', '90d']
 
+/**
+ * A leads card with the total, the progress against a goal, a stacked bar and
+ * a legend of the sources, plus a range select. Composes `WidgetShell`, the
+ * card parts, `Progress` and `Select`. It never fetches; the selected range is
+ * controlled by the app through `range` and `onRangeChange`.
+ */
 export function Stats4({
   error,
   onRetry,

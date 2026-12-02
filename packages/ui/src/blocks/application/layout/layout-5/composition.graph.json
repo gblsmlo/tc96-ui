@@ -1,0 +1,23 @@
+{
+  "block": "application/layout/layout-5",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Layout5",
+      "from": "@tc96/ui/blocks/application/layout/layout-5"
+    },
+    {
+      "id": "ScrollArea",
+      "from": "@tc96/ui/scroll-area"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Layout5",
+      "child": "ScrollArea",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-layout-layout5--default"
+}

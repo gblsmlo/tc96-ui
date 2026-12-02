@@ -76,6 +76,12 @@ function TagRow({ labels, onTagAction, parent, tag }: Readonly<TagRowProps>) {
   )
 }
 
+/**
+ * Tags section: tags with their lead and task counts and their subtags, each
+ * with a row menu. Composes `SettingsSection`, `SettingsRow` and
+ * `StateSurface`. It takes prepared data, calls the handlers and never fetches,
+ * filters or stores anything.
+ */
 export function SettingsCatalog1({
   error,
   onRetry,

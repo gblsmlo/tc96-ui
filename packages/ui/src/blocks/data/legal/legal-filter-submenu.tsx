@@ -20,13 +20,21 @@ export interface LegalMultiFilterOption {
 }
 
 export interface LegalMultiFilterSubmenuProps {
+  /** Label of the option that clears the filter. */
   allLabel: string
+  /** Icon rendered before the text. */
   icon: PhosphorIcon
+  /** Accessible name of the element. */
   label: string
+  /** Shows the loading state. */
   loading?: boolean
+  /** Called with the new value when the user changes it. */
   onValueChange: (ids: string[]) => void
+  /** Options of the control as `{ id, label }` items. */
   options: readonly LegalMultiFilterOption[]
+  /** Short text summarizing the value. */
   summary: (count: number) => string
+  /** The current value. */
   value: readonly string[]
 }
 
@@ -42,6 +50,7 @@ const groupsOf = (options: readonly LegalMultiFilterOption[]) => {
   return groups
 }
 
+/** Filter submenu of the `Legal` toolbar: several choices of a catalog. Reports the choice through `onChange`; it never filters. */
 export function LegalMultiFilterSubmenu({
   allLabel,
   icon: Icon,
@@ -130,15 +139,23 @@ export function LegalMultiFilterSubmenu({
 export const legalAllValue = '__all__'
 
 export interface LegalSingleFilterSubmenuProps {
+  /** Label of the option that clears the filter. */
   allLabel: string
+  /** Icon rendered before the text. */
   icon: PhosphorIcon
+  /** Accessible name of the element. */
   label: string
+  /** Shows the loading state. */
   loading?: boolean
+  /** Called with the new value when the user changes it. */
   onValueChange: (id: string | null) => void
+  /** Options of the control as `{ id, label }` items. */
   options: readonly { id: string; label: string }[]
+  /** The current value. */
   value: string | null
 }
 
+/** Filter submenu of the `Legal` toolbar: one choice of a catalog. Reports the choice through `onChange`; it never filters. */
 export function LegalSingleFilterSubmenu({
   allLabel,
   icon: Icon,

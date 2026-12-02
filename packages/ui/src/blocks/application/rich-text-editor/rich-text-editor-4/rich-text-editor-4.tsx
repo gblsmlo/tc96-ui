@@ -399,6 +399,9 @@ function CollaborativeEditor({
   )
 }
 
+/**
+ * A collaborative page: a rich text editor bound to a Yjs room, with presence, remote carets and comment threads. Composes the `RichTextEditor` pattern with COSS `Popover` and `Avatar`. It never connects on its own: the room, the user and `onCommentsChange` belong to the consumer.
+ */
 export function RichTextEditor4(
   props: Readonly<RichTextEditor4Props>,
 ): ReactElement {

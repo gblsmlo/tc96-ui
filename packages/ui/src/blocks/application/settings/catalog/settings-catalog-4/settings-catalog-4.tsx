@@ -174,6 +174,13 @@ function NewStageDialog({
   )
 }
 
+/**
+ * Funnel stages section: stages grouped by phase, each with its icon, lead
+ * count and a row menu, plus a dialog to create a stage. Composes
+ * `SettingsSection`, `RecordGroup`, `RecordDialog` and `SelectProperty`. It
+ * renders a `main` landmark. It takes prepared data, calls the handlers and
+ * never fetches, filters or stores anything.
+ */
 export function SettingsCatalog4({
   error,
   onRetry,

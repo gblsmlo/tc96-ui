@@ -1,6 +1,11 @@
 import { Skeleton } from '@tc96/ui/skeleton'
 import { SettingsTableSkeleton } from '../../shared/settings-skeleton'
 
+/**
+ * Loading placeholder of SettingsNotificationChannel1: grey bars in the shape
+ * of its sections and rows, shown while `pending` is true. It renders no data
+ * and no handlers.
+ */
 export function SettingsNotificationChannel1Skeleton() {
   return (
     <>

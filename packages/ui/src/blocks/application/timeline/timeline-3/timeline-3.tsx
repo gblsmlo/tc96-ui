@@ -16,6 +16,9 @@ const statusVariants = {
   rejected: 'error',
 } as const satisfies Record<Timeline3Status, string>
 
+/**
+ * A horizontal approval flow: one card per step with the owner, date and status `Badge`, and approve and reject buttons on the current step. Composes `ScrollArea` and the `StateSurface` pattern for the empty and error states. It never decides: the consumer applies the approval and passes the new steps.
+ */
 export function Timeline3({
   className,
   currentStepId,

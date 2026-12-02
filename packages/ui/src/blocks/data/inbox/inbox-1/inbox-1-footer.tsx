@@ -2,15 +2,23 @@ import { CollectionPagination } from '@tc96/ui/patterns/collection-pagination/co
 import type { Inbox1Labels } from './types'
 
 export interface Inbox1FooterProps {
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Inbox1Labels
+  /** The last mark-as-read failed; shows the error notice. */
   markError: boolean
+  /** Called with the new page when the user changes it. */
   onPageChange: (page: number) => void
+  /** Current page, starting at 1. */
   page: number
+  /** Number of pages. */
   pageCount?: number
+  /** Records per page. */
   pageSize?: number
+  /** Total number of records across every page. */
   total?: number
 }
 
+/** Footer of `Inbox1`: the record count and the save bar actions. Renders what it gets. */
 export function Inbox1Footer({
   labels,
   markError,

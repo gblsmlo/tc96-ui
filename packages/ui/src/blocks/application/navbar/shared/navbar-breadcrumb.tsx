@@ -10,11 +10,18 @@ import { Fragment, type ReactElement } from 'react'
 import type { NavbarBreadcrumbItem, NavbarRenderLink } from './types'
 
 export interface NavbarBreadcrumbProps {
+  /** Trail items; the last one is the current page. */
   items: NavbarBreadcrumbItem[]
+  /** Accessible name of the breadcrumb navigation. */
   label: string
+  /** Builds the link element of each item that has an `href`. */
   renderLink: NavbarRenderLink
 }
 
+/**
+ * Breadcrumb trail used by the navbars; the last item renders as the current
+ * page and items with an `href` render as links built by `renderLink`.
+ */
 export function NavbarBreadcrumb({
   items,
   label,

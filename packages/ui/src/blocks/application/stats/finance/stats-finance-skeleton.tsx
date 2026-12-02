@@ -3,7 +3,18 @@ import { Grid } from '@tc96/ui/grid'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { StatsSkeleton } from '../shared/stats-load-state'
 
-export function StatsFinanceSkeleton({ label }: Readonly<{ label: string }>) {
+export interface StatsFinanceSkeletonProps {
+  /** Accessible name of the element. */
+  label: string
+}
+
+/**
+ * The loading skeleton of `StatsFinance`, rendered inside a busy
+ * `StatsSkeleton`. It carries no data.
+ */
+export function StatsFinanceSkeleton({
+  label,
+}: Readonly<StatsFinanceSkeletonProps>) {
   return (
     <StatsSkeleton label={label}>
       <Grid className="*:min-w-0" columns={4} gap="4">

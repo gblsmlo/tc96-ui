@@ -1,0 +1,33 @@
+{
+  "block": "application/record-group/finance/record-group-finance-3",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "RecordGroupFinance3",
+      "from": "@tc96/ui/blocks/application/record-group/finance/record-group-finance-3"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupRow",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordGroupFinance3",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-record-group-finance-recordgroupfinance3--default"
+}

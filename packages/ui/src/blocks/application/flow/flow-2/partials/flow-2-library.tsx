@@ -16,11 +16,15 @@ export interface Flow2LibraryProps
     ComponentProps<typeof FlowStepLibrary>,
     'children' | 'groups' | 'labels'
   > {
+  /** Page labels; defaults to the agent labels. */
   labels?: FlowPageLabels
+  /** Last run summary; when set the run card shows under the library. */
   run?: FlowRunSummary
+  /** Types listed, grouped by kind. */
   stepTypes: readonly FlowStepType[]
 }
 
+/** Step library of `Flow2`, with the run card under the groups when a run summary exists. Composes `FlowStepLibrary` and `FlowRunCard`. */
 export function Flow2Library({
   labels = flow2Labels,
   run,

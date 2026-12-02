@@ -18,6 +18,7 @@ import type { List2Props, List2Range } from './types'
 
 const defaultRanges: List2Range[] = ['7d', '30d', '12m']
 
+/** Ranked leaderboard with a range select: an ordered list where each `List` row shows its rank, an `Amount` and the share of the total. Composes `Select`, `List`, `Amount` and `StateSurface`. It never fetches: the app owns the range and passes the entries for it. Loading, error and empty are its own; the precedence is `pending`, then `error`, then empty. */
 export function List2({
   error,
   onRetry,

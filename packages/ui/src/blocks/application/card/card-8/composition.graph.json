@@ -1,0 +1,63 @@
+{
+  "block": "application/card/card-8",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Card8",
+      "from": "@tc96/ui/blocks/application/card/card-8"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "CardPanel",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "AvatarStack",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Card8",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card8",
+      "child": "AvatarStack",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card8",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card8",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "CardPanel",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-card-card8--default"
+}

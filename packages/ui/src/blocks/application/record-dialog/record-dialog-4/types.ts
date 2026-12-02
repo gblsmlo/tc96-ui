@@ -84,14 +84,24 @@ export interface RecordDialog4Labels {
 }
 
 export interface RecordDialog4Props {
+  /** Class names merged into the dialog popup. */
   className?: string
+  /** Companies offered by the company picker; the user can add a new one. */
   companies: readonly string[]
+  /** Options of the document type picker. */
   documentTypeOptions?: readonly PropertyOption[]
+  /** Overrides for the visible texts, merged over the defaults. */
   labels?: Partial<RecordDialog4Labels>
+  /** Called with the values when the user submits; the app saves them. */
   onCreate: (values: RecordDialog4Values) => void | Promise<void>
+  /** Called when the dialog asks to open or close. */
   onOpenChange: (open: boolean) => void
+  /** Whether the dialog is open. */
   open: boolean
+  /** Roles offered by the role picker; the user can add a new one. */
   roles: readonly string[]
+  /** Options of the stage picker. */
   stageOptions?: readonly PropertyOption[]
+  /** Tags the user can pick. */
   tagOptions?: readonly PropertyOption<RecordDialog4Tag>[]
 }

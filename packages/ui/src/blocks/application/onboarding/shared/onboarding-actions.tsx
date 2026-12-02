@@ -13,6 +13,10 @@ interface OnboardingActionsProps {
   pending: boolean
 }
 
+/**
+ * Back, skip and forward buttons of an onboarding step; the forward button reads `finish` on the last step.
+ * It never decides when to move: the flow callbacks come from the block.
+ */
 export function OnboardingActions({
   className,
   isFirst,

@@ -39,6 +39,12 @@ import type { Dashboard2Props, Dashboard2SortKey } from './types'
 
 const planColor = 'var(--muted-foreground)'
 
+/**
+ * Retail revenue dashboard: a header with period select and export, KPI cards,
+ * a sales-against-plan chart, a channel mix chart and a sortable, searchable,
+ * paginated orders table with row actions. Composes StateSurface for the empty
+ * state; it never fetches data.
+ */
 export function Dashboard2({
   breadcrumbs,
   channels,

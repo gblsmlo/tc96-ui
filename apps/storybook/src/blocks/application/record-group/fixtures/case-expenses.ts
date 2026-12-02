@@ -76,16 +76,6 @@ export const caseExpenseTotals: readonly RecordGroupFinance4Total[] = [
   { id: 'total', label: 'Total', value: 'R$ 728,90' },
 ]
 
-const caseExpenseAmounts: Record<string, number> = {
-  'filing-fee': 412.5,
-  notary: 86.4,
-  travel: 230,
-}
-
-export const caseExpenseReimbursementOf = (
-  expense: RecordGroupFinance4Expense,
-) => expense.reimbursement ?? 'none'
-
 export const caseExpenseFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos os reembolsos',
@@ -103,12 +93,3 @@ export const caseExpenseSortOptions: readonly RecordGroupFilterOption[] = [
   { label: 'Data', value: 'date' },
   { label: 'Valor', value: 'amount' },
 ]
-
-export const compareCaseExpenses = (
-  a: RecordGroupFinance4Expense,
-  b: RecordGroupFinance4Expense,
-  sort: string,
-) =>
-  sort === 'amount'
-    ? (caseExpenseAmounts[b.id] ?? 0) - (caseExpenseAmounts[a.id] ?? 0)
-    : a.date.localeCompare(b.date)

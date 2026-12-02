@@ -1,0 +1,57 @@
+{
+  "block": "application/record-dialog/finance",
+  "domains": [
+    "lawtech",
+    "fintech",
+    "saas"
+  ],
+  "nodes": [
+    {
+      "id": "FinanceRecordDialog",
+      "from": "@tc96/ui/blocks/application/record-dialog/finance"
+    },
+    {
+      "id": "RecordDialog",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogHeadline",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupRow",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "FinanceRecordDialog",
+      "child": "RecordDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogHeadline",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FinanceRecordDialog",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FinanceRecordDialog",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-record-dialog-finance--default"
+}

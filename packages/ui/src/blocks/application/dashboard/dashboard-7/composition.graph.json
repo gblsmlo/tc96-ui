@@ -1,0 +1,115 @@
+{
+  "block": "application/dashboard/dashboard-7",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "Dashboard7",
+      "from": "@tc96/ui/blocks/application/dashboard/dashboard-7"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableHeader",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableRow",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableHead",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "TableBody",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableCell",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Dashboard7",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableHeader",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableHead",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableHead",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Table",
+      "child": "TableBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableBody",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableCell",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Dashboard7",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Dashboard7",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-dashboard-dashboard7--default"
+}

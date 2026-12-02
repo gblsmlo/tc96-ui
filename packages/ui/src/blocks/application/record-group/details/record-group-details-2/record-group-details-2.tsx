@@ -28,8 +28,11 @@ import type {
 } from '../../shared/types'
 
 export interface RecordGroupDetails2Value {
+  /** ISO due date, or null when there is none. */
   due: string | null
+  /** Marks the due date as overdue. */
   overdue?: boolean
+  /** Start, end, recurrence and reminders of the record. */
   schedule: ScheduleValue
 }
 
@@ -53,13 +56,21 @@ export type RecordGroupDetails2LabelsOverride = Partial<
 > & { fields?: Partial<RecordGroupDetails2Labels['fields']> }
 
 export interface RecordGroupDetails2Props extends RecordGroupBlockProps {
+  /** Lets the user fold the group; it never folds by default. */
   collapsible?: boolean
+  /** Overrides for the default English labels; `fields` merges per key. */
   labels?: RecordGroupDetails2LabelsOverride
+  /** Shows the icon of each row as its leading. */
   leading?: boolean
+  /** Locale of the dates and the schedule. */
   locale?: string
+  /** Called with the part of the value that changed, `due` or `schedule`. */
   onValueChange: (changes: RecordGroupDetails2Changes) => void
+  /** Time zone of the due date. */
   timeZone?: string
+  /** Reference day of the schedule calendar; defaults to the current day. */
   today?: Date
+  /** Current schedule and due date. */
   value: RecordGroupDetails2Value
 }
 
@@ -106,6 +117,7 @@ const reminderOptions = (
   { label: labels.oneDayBefore, value: '1440' },
 ]
 
+/** The schedule of a record in a `RecordGroup` with no count: start, due date, repeat and reminders as `RecordGroupRow` rows with schedule, date, select and tags properties. Repeat and reminders stay disabled until the schedule has a start. It holds no state; every change leaves through `onValueChange` as a partial. */
 export function RecordGroupDetails2({
   collapsible = false,
   labels: labelsProp,

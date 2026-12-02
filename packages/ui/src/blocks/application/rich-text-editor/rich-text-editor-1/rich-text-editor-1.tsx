@@ -37,6 +37,9 @@ const emptyDocument = (): RichTextValue => [
 
 const features = { align: true, h1: true }
 
+/**
+ * A document page: title, description and a rich text editor with a toolbar, a save state footer and an edit or view mode. Composes the `RichTextEditor` pattern and `EditorTitle`, with a COSS `AlertDialog` to confirm clearing. It never persists: `onSave`, `onChange` and the navbar belong to the consumer.
+ */
 export function RichTextEditor1({
   className,
   defaultReadOnly = false,

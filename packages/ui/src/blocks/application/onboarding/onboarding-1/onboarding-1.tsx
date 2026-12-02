@@ -13,6 +13,11 @@ import {
 import { defaultOnboarding1Labels } from './labels'
 import type { Onboarding1Props } from './types'
 
+/**
+ * A sidebar stepper beside the content of the current step, ending in a success state.
+ * Composes the `Wizard` pattern (stepper and `WizardFooter`) with the shared actions and error alert.
+ * It keeps no state and never fetches: the step, `completed` and every move are controlled by the consumer.
+ */
 export function Onboarding1({
   className,
   completed = false,

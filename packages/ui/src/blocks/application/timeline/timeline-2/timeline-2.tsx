@@ -20,6 +20,9 @@ function formatDay(value: string, locale: string) {
   return date ? formatDate(date, 'day', { locale, timeZone: 'UTC' }) : value
 }
 
+/**
+ * A changelog timeline: one row per release with its date (formatted by `formatDate`) and a `Badge` per change kind. Composes `TimelineItem`/`TimelineList` and the `StateSurface` pattern for the empty state. It never fetches and keeps no state; `pending`, then `error`, then an empty list take precedence.
+ */
 export function Timeline2({
   className,
   error = false,

@@ -67,6 +67,7 @@ function MeetingCard({
   )
 }
 
+/** Grid of meeting cards with the time range, duration, an attendee avatar stack and a Join button; an empty list shows an empty state surface. Composes `AvatarStack`, `Button` and `StateSurface`. It never fetches or sorts; the app passes the meetings and handles `onJoin`. */
 export function Card4({
   error,
   onRetry,

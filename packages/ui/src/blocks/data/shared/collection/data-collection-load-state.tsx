@@ -5,11 +5,19 @@ import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 import type { DataCollectionLoadLabels, DataCollectionLoadProps } from './types'
 
+/** Loading skeleton of a data collection, announced to assistive tech with `label`. Renders the shape of its children with no data. */
 export function DataCollectionLoadSkeleton({
   children,
   className,
   label,
-}: Readonly<{ children: ReactNode; className?: string; label: string }>) {
+}: Readonly<{
+  /** Content rendered inside the element. */
+  children: ReactNode
+  /** Extra classes merged into the root element. */
+  className?: string
+  /** Accessible name of the element. */
+  label: string
+}>) {
   return (
     <output
       aria-busy="true"
@@ -31,13 +39,17 @@ export type DataCollectionSkeletonColumns = readonly (readonly [
 
 const skeletonRows = ['a', 'b', 'c', 'd', 'e', 'f']
 
+/** Skeleton rows of a collection table or list, shown while the data loads. Renders no data. */
 export function DataCollectionRowsSkeleton({
   cells,
   grid,
   label,
 }: Readonly<{
+  /** Number of skeleton cells per row. */
   cells: DataCollectionSkeletonColumns
+  /** Grid template of the skeleton cells. */
   grid: string
+  /** Accessible name of the element. */
   label: string
 }>) {
   return (

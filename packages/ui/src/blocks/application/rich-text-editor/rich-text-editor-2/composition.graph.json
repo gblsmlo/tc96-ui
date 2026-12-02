@@ -1,0 +1,43 @@
+{
+  "block": "application/rich-text-editor/rich-text-editor-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RichTextEditor2",
+      "from": "@tc96/ui/blocks/application/rich-text-editor/rich-text-editor-2"
+    },
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "AlertDialog",
+      "from": "@tc96/ui/alert-dialog"
+    },
+    {
+      "id": "AlertDialogPopup",
+      "from": "@tc96/ui/alert-dialog"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RichTextEditor2",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RichTextEditor2",
+      "child": "AlertDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AlertDialog",
+      "child": "AlertDialogPopup",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-rich-text-editor-richtexteditor2--default"
+}

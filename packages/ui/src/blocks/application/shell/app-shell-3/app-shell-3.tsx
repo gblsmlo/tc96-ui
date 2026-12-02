@@ -23,13 +23,23 @@ import { ProjectNav, type ShellProject } from './project-nav'
 import { type ShellUsage, UsageCard } from './usage-card'
 
 export interface AppShell3Props extends AppShellBaseProps {
+  /**
+   * Notifications listed by the bell in the header; without them the bell is not rendered.
+   */
   notifications?: ShellNotification[]
+  /** Called by the mark-all-read action of the notifications. */
   onMarkAllRead?: () => void
+  /** Called with the id of the notification that was picked. */
   onNotificationSelect?: (notificationId: string) => void
+  /** Projects listed under the navigation. */
   projects?: ShellProject[]
+  /** Usage card shown above the account menu. */
   usage?: ShellUsage
 }
 
+/**
+ * An application shell with an inset sidebar, a project list, a usage card above the account menu and a notifications bell in the header. Composes COSS sidebar parts, `Gauge` and the shared shell pieces. It never routes, fetches or applies a theme.
+ */
 export function AppShell3({
   actions,
   breadcrumbs,

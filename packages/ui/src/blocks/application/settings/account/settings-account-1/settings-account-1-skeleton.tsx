@@ -1,5 +1,10 @@
 import { SettingsRowsSkeleton } from '../../shared/settings-skeleton'
 
+/**
+ * Loading placeholder of SettingsAccount1: grey bars in the shape of its
+ * sections and rows, shown while `pending` is true. It renders no data and no
+ * handlers.
+ */
 export function SettingsAccount1Skeleton() {
   return (
     <>

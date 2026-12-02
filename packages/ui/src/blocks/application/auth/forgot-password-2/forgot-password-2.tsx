@@ -18,6 +18,12 @@ function toForgotPassword2Values(
   return { email: String(values.email ?? '') }
 }
 
+/**
+ * Minimal forgot-password page: an e-mail form and, when `sent` is true, a
+ * confirmation that replaces it, with no logo, resend or link back. Composed of
+ * the shared `AuthCard` (Card and Alert), a Form with an e-mail Field and
+ * Input, and a Button. It never sends the e-mail.
+ */
 export function ForgotPassword2({
   destination,
   error,

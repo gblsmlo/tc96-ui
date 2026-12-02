@@ -41,11 +41,20 @@ const team2ToggleColumns: readonly Team2ToggleColumnId[] = [
 type Team2Table = DataTableTable<Team2Member>
 
 export interface Team2ToolbarProps {
+  /** Description shown under the title in the toolbar heading. */
   description: string
+  /** Resolved texts of the block, with every key present. */
   labels: Team2Labels
+  /** Called with the settings the user chose when the saved view is saved. */
   onSave?: (settings: Team2Settings) => void
+  /** Called when the Mostrar pausados switch changes. */
   onShowPausedChange?: (showPaused: boolean) => void
+  /** Whether paused members are listed. */
   showPaused: boolean
+  /**
+   * The table instance whose sort, columns, density and filters the toolbar
+   * menus read and change.
+   */
   table: Team2Table
 }
 
@@ -82,6 +91,11 @@ function ColumnFilter({
   )
 }
 
+/**
+ * Toolbar of `Team2`: the heading on the left and the controls (search, view
+ * settings menu and the action buttons) on the right. The block builds it from
+ * its own props, so it is not meant to be mounted alone.
+ */
 export function Team2Toolbar({
   description,
   labels,

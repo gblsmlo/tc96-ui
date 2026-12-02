@@ -21,13 +21,23 @@ export interface SuggestionReviewLabels {
 }
 
 export interface SuggestionReviewListProps {
+  /** Id of the change that is highlighted, if any. */
   activeId?: string | null
+  /** The pending changes, in document order. */
   changes: readonly SuggestionChange[]
+  /** Merged into the root classes. */
   className?: string
+  /** Formats the time of a change; defaults to a numeric date and time. */
   formatTime?: (date: Date) => string
+  /** The texts of the block, already resolved with their defaults. */
   labels: SuggestionReviewLabels
+  /** Called with the change id when its accept button is pressed. */
   onAccept: (id: string) => void
+  /** Called with the change id when its reject button is pressed. */
   onReject: (id: string) => void
+  /**
+   * Called with the change id when its card is selected, to scroll the editor to it.
+   */
   onSelect?: (id: string) => void
 }
 
@@ -39,6 +49,9 @@ const kindVariant = {
   replace: 'info',
 } as const satisfies Record<SuggestionKind, string>
 
+/**
+ * A list of tracked changes as cards, each with its author, time, before and after text and accept and reject buttons. It never applies a change: the callbacks belong to the editor.
+ */
 export function SuggestionReviewList({
   activeId = null,
   changes,

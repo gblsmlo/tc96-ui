@@ -10,10 +10,18 @@ import type {
   SettingsIntegration8Props,
 } from './types'
 
+/** Inputs of the data grid columns of the block. */
 export interface SettingsIntegration8ColumnsInput {
+  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
   labels: SettingsIntegration8Labels
+  /** Called with the integration id when its copy button is clicked. */
   onCopyKey?: SettingsIntegration8Props['onCopyKey']
+  /**
+   * Called with the integration id and the next value when its switch is
+   * toggled.
+   */
   onEnabledChange?: SettingsIntegration8Props['onEnabledChange']
+  /** Disables every row switch while all integrations are paused. */
   paused: boolean
 }
 

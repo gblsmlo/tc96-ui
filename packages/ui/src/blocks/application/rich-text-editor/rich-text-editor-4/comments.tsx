@@ -85,6 +85,7 @@ const idsOf = (leaf: Record<string, unknown>): string[] =>
     .filter((key) => isCommentKey(key) && key !== draftKey)
     .map((key) => getCommentKeyId(key))
 
+/** Renders the text marked as the anchor of a comment thread. */
 export function CommentLeaf(props: PlateLeafProps): ReactElement {
   const context = useContext(CommentsContext)
   const ids = idsOf(props.leaf as Record<string, unknown>)
@@ -294,9 +295,13 @@ export type CommentsActions = ReturnType<
 
 export const CommentsProvider = CommentsContext.Provider
 
+/** The toolbar button that starts a comment on the selection. */
 export function CommentToolbarButton({
   label,
-}: Readonly<{ label: string }>): ReactElement {
+}: Readonly<{
+  /** Accessible name of the element. */
+  label: string
+}>): ReactElement {
   const { beginCompose } = useComments()
   const canComment = useEditorSelector(
     (editor) => !!editor.selection && RangeApi.isExpanded(editor.selection),
@@ -467,9 +472,13 @@ const virtualAnchor = (getRect: () => DOMRect | undefined) => ({
   getBoundingClientRect: () => getRect() ?? new DOMRect(),
 })
 
+/** The popovers that compose a new comment thread and show an existing one. */
 export function CommentPopovers({
   actions,
-}: Readonly<{ actions: CommentsActions }>): ReactElement | null {
+}: Readonly<{
+  /** The comment actions the popovers call. */
+  actions: CommentsActions
+}>): ReactElement | null {
   const editor = useEditorRef()
   const { labels, popover, threads } = useComments()
 
@@ -526,6 +535,9 @@ export function CommentPopovers({
   return null
 }
 
+/**
+ * The list of comment threads beside the page, with a switch to show resolved ones.
+ */
 export function CommentsRail(): ReactElement {
   const { activeId, labels, openThread, threads } = useComments()
   const [showResolved, setShowResolved] = useState(false)

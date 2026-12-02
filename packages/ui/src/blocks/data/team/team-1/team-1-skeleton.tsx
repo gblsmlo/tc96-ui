@@ -3,7 +3,20 @@ import { GridLoadSkeleton } from '../../shared/grid/grid-load-state'
 
 const rows = ['a', 'b', 'c', 'd', 'e', 'f']
 
-export function Team1Skeleton({ label }: Readonly<{ label: string }>) {
+/**
+ * Loading placeholder of `Team1`: skeleton shapes laid out like its content,
+ * announced to screen readers with `label`. `Team1` renders it while `pending`
+ * is set.
+ */
+export function Team1Skeleton({
+  label,
+}: Readonly<{
+  /**
+   * Accessible name announced while the skeleton is shown; the block passes
+   * `labels.loading`.
+   */
+  label: string
+}>) {
   return (
     <GridLoadSkeleton className="grid gap-2 rounded-md border" label={label}>
       <div className="grid grid-cols-[2fr_1fr_1.5fr_1fr] gap-4 border-b p-3">

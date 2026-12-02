@@ -64,6 +64,13 @@ function ReasonRow({
   )
 }
 
+/**
+ * Lost-lead reasons section: active and archived reasons with a row menu, plus
+ * switches that require a reason and allow a custom one. Composes
+ * `SettingsSection`, `SettingsCollapsed`, `SettingsRow` and `Switch`. It takes
+ * prepared data, calls the handlers and never fetches, filters or stores
+ * anything.
+ */
 export function SettingsCatalog7({
   error,
   onRetry,

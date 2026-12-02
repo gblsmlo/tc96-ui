@@ -9,19 +9,28 @@ import { agenda1Periods } from './agenda-1-options'
 import type { Agenda1Labels, Agenda1Period } from './types'
 
 export interface Agenda1ToolbarProps {
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Agenda1Labels
+  /** Called when the user clicks the primary create action; the action shows only when set. */
   onCreate?: () => void
+  /** Called when the user moves to the next period. */
   onNext: () => void
+  /** Called with the new period when the user changes it. */
   onPeriodChange: (period: Agenda1Period) => void
+  /** Called when the user moves to the previous period. */
   onPrevious: () => void
+  /** Called when the user goes back to today. */
   onToday: () => void
+  /** The active period. */
   period: Agenda1Period
+  /** Text naming the period on screen, such as `23 – 29 de nov.`. */
   periodTitle: string
 }
 
 const isPeriod = (value: string): value is Agenda1Period =>
   agenda1Periods.some((item) => item === value)
 
+/** Toolbar of `Agenda1`: composes the collection toolbar, the view settings menu and the primary action. Reports every change through its callbacks; it never filters or fetches. */
 export function Agenda1Toolbar({
   labels,
   onCreate,

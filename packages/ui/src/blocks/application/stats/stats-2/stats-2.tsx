@@ -17,6 +17,12 @@ import { defaultStats2Labels } from './labels'
 import { Stats2Skeleton } from './stats-2-skeleton'
 import type { Stats2Props } from './types'
 
+/**
+ * A quota card: a meter of the used amount against the limit, the billed cost
+ * and an optional upgrade button. Composes `WidgetShell`, the card parts,
+ * `Meter` and `Amount`. It never fetches or computes the cost; `pending` and
+ * `error` replace the content below the header.
+ */
 export function Stats2({
   error,
   onRetry,

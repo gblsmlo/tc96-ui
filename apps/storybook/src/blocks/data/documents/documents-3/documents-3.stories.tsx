@@ -1,14 +1,40 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Documents3 } from '@tc96/ui/blocks/data/documents/documents-3'
+import { fn } from 'storybook/test'
 import {
-  type Documents3Controls,
-  documents3ControlArgs,
-  documents3ControlArgTypes,
-} from './documents-3-controls.ts'
-import { ComposedDocuments3 } from './documents-3-layouts.tsx'
+  countDocuments,
+  people,
+  records,
+  typeColors,
+} from '../fixtures/documents-3.ts'
 
 const meta = {
-  args: documents3ControlArgs,
-  argTypes: documents3ControlArgTypes,
+  args: {
+    counts: countDocuments(records),
+    labels: { title: 'Documentos' },
+    mode: 'gallery',
+    onCollapsedGroupIdsChange: fn(),
+    onCreateLink: fn(),
+    onCreateNote: fn(),
+    onCreatePage: fn(),
+    onDelete: fn(),
+    onDownload: fn(),
+    onGroupByChange: fn(),
+    onModeChange: fn(),
+    onOpen: fn(),
+    onPinnedChange: fn(),
+    onRename: fn(),
+    onSearchChange: fn(),
+    onShare: fn(),
+    onSortChange: fn(),
+    onTypeFilterChange: fn(),
+    onUpload: fn(),
+    onViewChange: fn(),
+    people,
+    records,
+    typeColors,
+  },
+  component: Documents3,
   decorators: [
     (Story) => (
       <div className="h-[calc(100dvh-2rem)]">
@@ -17,13 +43,13 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  render: (args) => <ComposedDocuments3 {...args} />,
-  tags: ['!autodocs'],
   title: 'Blocks/Data/My Documents/Documents3',
-} satisfies Meta<Documents3Controls>
+} satisfies Meta<typeof Documents3>
 
 export default meta
 
-type Story = StoryObj<Documents3Controls>
+type Story = StoryObj<typeof meta>
 
-export const Documents3: Story = {}
+export const Default: Story = {
+  name: 'Documents3',
+}

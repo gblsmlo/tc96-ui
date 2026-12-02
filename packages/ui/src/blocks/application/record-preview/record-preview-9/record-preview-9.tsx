@@ -23,6 +23,7 @@ function formatDay(value: string, locale: string) {
     : undefined
 }
 
+/** The reading pane of a queued court publication, with every property read-only and `plain`, the full text and the decisions in the footer. Each action renders only when its callback is passed, and the dialogs stay in the app. It mounts `RecordPreviewFrame`, `RecordPreviewBody`, `RecordGroup` and `RecordPreviewDecisions`, and never fetches or saves. */
 export function RecordPreview9({
   className,
   finalFocus,

@@ -1,0 +1,83 @@
+{
+  "block": "application/settings/catalog/settings-catalog-3",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "SettingsCatalog3",
+      "from": "@tc96/ui/blocks/application/settings/catalog/settings-catalog-3"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Group",
+      "from": "@tc96/ui/group"
+    },
+    {
+      "id": "GroupSeparator",
+      "from": "@tc96/ui/group"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Group",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSectionHeader",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsCatalog3",
+      "child": "Group",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Group",
+      "child": "GroupSeparator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsCatalog3",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-settings-catalog-settings3--default"
+}

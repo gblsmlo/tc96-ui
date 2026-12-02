@@ -39,6 +39,7 @@ const choiceIcons = {
   oab: MagnifyingGlassIcon,
 } as const
 
+/** The first step of `LegalRecordDialog`: the choice between a lookup by number, a manual lawsuit, an import by OAB and a matter. Internal to `LegalRecordDialog`. */
 export function LegalRecordOrigin({
   className,
   heldNumbers = [],

@@ -20,6 +20,10 @@ type LinkElementProps = {
   onClick?: (event: MouseEvent<HTMLElement>) => void
 }
 
+/**
+ * Link of Navbar12 that merges its children and class names into the element
+ * returned by `renderLink` and reports selection.
+ */
 export function Navbar12Link({
   children,
   className,

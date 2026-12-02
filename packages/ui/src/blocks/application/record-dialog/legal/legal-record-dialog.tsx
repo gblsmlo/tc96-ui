@@ -21,6 +21,7 @@ const choiceForms = {
   oab: 'oab',
 } as const
 
+/** The create and edit dialog of a lawsuit or a matter, built on `RecordDialog`. `source` picks the step: the origin choice, the manual form, the lookup by number or the import by OAB; `kind` picks a lawsuit or a matter. It never fetches or saves: `onSearch`, `onImport` and `onSave` hand the work to the app, which feeds `lookup` and `oab` back. */
 export function LegalRecordDialog({
   actions,
   clients,

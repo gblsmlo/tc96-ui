@@ -14,6 +14,10 @@ interface OnboardingSuccessProps {
   title: string
 }
 
+/**
+ * The success state of an onboarding: icon, heading that takes focus on mount, description and the start button.
+ * It never leaves the flow on its own: `onFinish` belongs to the consumer.
+ */
 export function OnboardingSuccess({
   className,
   description,

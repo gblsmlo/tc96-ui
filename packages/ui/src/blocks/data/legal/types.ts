@@ -481,81 +481,152 @@ export interface LegalBaseProps<
   TStage extends string,
 > extends DataCollectionFormatProps,
     DataCollectionLoadProps {
+  /** Extra classes merged into the root element. */
   className?: string
+  /** Id of the client the list is filtered by; `null` means every client. */
   clientFilter?: string | null
+  /** Client catalog for the Cliente filter and the client cells. */
   clients?: LegalOption[]
+  /** Shows skeleton rows in the client catalog while it loads. */
   clientsLoading?: boolean
+  /** Ids of the collapsed groups; the block keeps them locally when absent. */
   collapsedGroupIds?: string[]
+  /** What the block or part is showing: the context of the record. */
   context: TContext
+  /** Record count of each view, shown next to the view name. */
   counts?: Partial<Record<TView, number>>
+  /** ISO currency code of the amounts, `BRL` by default. */
   currency?: string
+  /** Whether a filter or search is active; picks the no-result text instead of the empty one. */
   filtered?: boolean
+  /** The grouping of the records; `null` means no grouping. The block keeps it locally when absent. */
   groupBy?: LegalGroupBy | null
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels?: LegalLabelsOverride
+  /** The active layout. The block keeps it locally when absent. */
   mode?: LegalMode
+  /** Layouts the block offers. */
   modes?: readonly LegalMode[]
+  /** Called with the ids of the selected records when the user runs the bulk archive action; the action shows only when set. */
   onBulkArchive?: (recordIds: string[]) => void
+  /** Called with the ids of the selected records when the user runs the bulk owner change action; the action shows only when set. */
   onBulkOwnerChange?: (recordIds: string[], ownerId: string) => void
+  /** Called with the ids of the selected records when the user runs the bulk stage change action; the action shows only when set. */
   onBulkStageChange?: (recordIds: string[], stage: TStage) => void
+  /** Called with the ids of the selected records when the user runs the bulk tag add action; the action shows only when set. */
   onBulkTagAdd?: (recordIds: string[], tagId: string) => void
+  /** Called with the new client filter when the user changes it. */
   onClientFilterChange?: (clientId: string | null) => void
+  /** Called with the collapsed group ids when the user collapses or expands a group. */
   onCollapsedGroupIdsChange?: (groupIds: string[]) => void
+  /** Called when the user clicks the primary create action; the action shows only when set. */
   onCreate?: () => void
+  /** Called with the new grouping when the user changes it. */
   onGroupByChange?: (groupBy: LegalGroupBy | null) => void
+  /** Called with the new layout when the user changes it. */
   onModeChange?: (mode: LegalMode) => void
+  /** Called with the record the user opens; rows and titles open only when set. */
   onOpen?: (recordId: string) => void
+  /** Called with the record id and the new owner id when the user changes it. */
   onOwnerChange?: (recordId: string, ownerId: string) => void
+  /** Called with the new owner id, or `null`, when the user changes the owner filter. */
   onOwnerFilterChange?: (ownerId: string | null) => void
+  /** Called with the new page when the user changes it. */
   onPageChange?: (page: number) => void
+  /** Called when the user chooses to create a saved view; the action shows only when set. */
   onSavedViewCreate?: () => void
+  /** Called when the user chooses to delete a saved view; the action shows only when set. */
   onSavedViewDelete?: (savedViewId: string) => void
+  /** Called when the user chooses to duplicate a saved view; the action shows only when set. */
   onSavedViewDuplicate?: (savedViewId: string) => void
+  /** Called when the user chooses to rename a saved view; the action shows only when set. */
   onSavedViewRename?: (savedViewId: string) => void
+  /** Called when the user chooses to select a saved view; the action shows only when set. */
   onSavedViewSelect?: (savedViewId: string) => void
+  /** Called when the user chooses to update a saved view; the action shows only when set. */
   onSavedViewUpdate?: () => void
+  /** Called with the current settings when the user saves the preference; the action shows only when set. */
   onSavePreference?: (
     preference: LegalPreference<TContext, TColumn, TSort>,
   ) => void
+  /** Called with the new selection when the user selects records; the select column shows only when set. */
   onSelectedIdsChange?: (recordIds: string[]) => void
+  /** Called with the new sort when the user changes it. */
   onSortChange?: (sort: TSort | null) => void
+  /** Called with the record id and the new stage when the user changes it; a board drop calls it and the card moves only when the records change. */
   onStageChange?: (recordId: string, stage: TStage) => void
+  /** Called with the new stage filter when the user changes it. */
   onStageFilterChange?: (stages: TStage[]) => void
+  /** Called with the new tag filter when the user changes it. */
   onTagFilterChange?: (tagIds: string[]) => void
+  /** Called with the new tag ids when the user changes them. */
   onTagsChange?: (recordId: string, tagIds: string[]) => void
+  /** Called with the new view when the user changes it. */
   onViewChange?: (view: TView) => void
+  /** Called with the new visible column ids when the user changes them. */
   onVisibleColumnsChange?: (columns: TColumn[]) => void
+  /** Id of the owner the list is filtered by; `null` means every owner. */
   ownerFilter?: string | null
+  /** Owner catalog for the Responsável filter and the owner cells. */
   owners?: LegalPerson[]
+  /** Shows skeleton rows in the owner catalog while it loads. */
   ownersLoading?: boolean
+  /** Current page, starting at 1. */
   page?: number
+  /** Number of pages. */
   pageCount?: number
+  /** Records per page. */
   pageSize?: number
+  /** The records of the current page, already filtered, sorted and in display order. */
   records: TRecord[]
+  /** Id of the selected saved view; `null` means a base view. */
   savedViewId?: string | null
+  /** The current settings differ from the selected saved view. */
   savedViewModified?: boolean
+  /** Saved views listed after the base views. */
   savedViews?: LegalSavedView[]
+  /** Shows skeleton rows in the saved view list while it loads. */
   savedViewsLoading?: boolean
+  /** A saved view change is in flight; its actions show a pending state. */
   savedViewsPending?: boolean
+  /** Ids of the selected records; the block keeps them locally when absent. */
   selectedIds?: string[]
+  /** The active sort; `null` means the default order. The block keeps it locally when absent. */
   sort?: TSort | null
+  /** Stages the list is filtered by; empty means every stage. */
   stageFilter?: TStage[]
+  /** Ids of the tags the list is filtered by; empty means no filter. */
   tagFilter?: string[]
+  /** Tag catalog for the Tags column and the tag filter. */
   tags?: LegalOption[]
+  /** Shows skeleton rows in the tag catalog while it loads. */
   tagsLoading?: boolean
+  /** Total number of records across every page. */
   total?: number
+  /** The selected view. The block keeps it locally when absent. */
   view?: TView
+  /** Ids of the visible columns; the title column is always visible. */
   visibleColumns?: readonly TColumn[]
 }
 
 export interface LegalMatterExtraProps {
+  /** Whether archived records show: `null` or `exclude` hides them. */
   archivedFilter?: LegalArchived | null
+  /** Called with the new archived filter when the user changes it. */
   onArchivedFilterChange?: (archived: LegalArchived | null) => void
+  /** Called with the new pole filter when the user changes it. */
   onPoleFilterChange?: (pole: LegalPole | null) => void
+  /** Called with the new situation filter when the user changes it. */
   onSituationFilterChange?: (situation: LegalSituation | null) => void
+  /** Called with the ids of the selected records when the user runs the bulk unarchive action; the action shows only when set. */
   onBulkUnarchive?: (recordIds: string[]) => void
+  /** Phase catalog for the Fase column and the Kanban. */
   phases?: LegalPhase[]
+  /** Shows skeleton rows in the phase catalog while it loads. */
   phasesLoading?: boolean
+  /** The active pole filter. */
   poleFilter?: LegalPole | null
+  /** The active situation filter. */
   situationFilter?: LegalSituation | null
 }
 
@@ -572,6 +643,7 @@ export interface LegalMattersProps
       'onCreate'
     >,
     LegalMatterExtraProps {
+  /** Called when the user clicks the primary create action; the action shows only when set. */
   onCreate?: (kind: LegalMatterKind) => void
 }
 

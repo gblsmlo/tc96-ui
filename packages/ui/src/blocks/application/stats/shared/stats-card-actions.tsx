@@ -4,11 +4,18 @@ import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import type { StatsAction } from './types'
 
 export interface StatsCardActionsProps {
+  /** The menu actions; the menu is not rendered when empty. */
   actions: StatsAction[]
+  /** Accessible name of the menu button. */
   label: string
+  /** Called with the id of the chosen action. */
   onAction: (actionId: string) => void
 }
 
+/**
+ * An overflow menu button for a stats card. It renders nothing when `actions`
+ * is empty and never decides what an action does; the app handles `onAction`.
+ */
 export function StatsCardActions({
   actions,
   label,

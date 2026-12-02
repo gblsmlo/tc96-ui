@@ -1,0 +1,63 @@
+{
+  "block": "application/auth/forgot-password-2",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "ForgotPassword2",
+      "from": "@tc96/ui/blocks/application/auth/forgot-password-2"
+    },
+    {
+      "id": "AuthCard",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-card"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Field",
+      "from": "@tc96/ui/field"
+    },
+    {
+      "id": "Form",
+      "from": "@tc96/ui/form"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/ui/input"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "ForgotPassword2",
+      "child": "AuthCard",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Form",
+      "child": "Field",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AuthCard",
+      "child": "Form",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Field",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-auth-forgotpassword-forgotpassword2--default"
+}

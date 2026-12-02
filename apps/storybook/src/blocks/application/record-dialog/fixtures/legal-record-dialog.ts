@@ -4,7 +4,6 @@ import type {
   LegalRecordDialogOabResult,
   LegalRecordDialogOption,
   LegalRecordDialogPerson,
-  LegalRecordDialogValues,
 } from '@tc96/ui/blocks/application/record-dialog/legal'
 
 export const legalRecordDialogValidNumber = '1002345-39.2025.8.26.0100'
@@ -63,14 +62,6 @@ export const legalRecordDialogContracts: readonly LegalRecordDialogOption[] = [
   { id: 'fee-2025-014', label: 'Contrato de honorários 2025/014' },
   { id: 'success-2025-021', label: 'Contrato de êxito 2025/021' },
 ]
-
-export const legalRecordDialogLookupSearching: LegalRecordDialogLookup = {
-  sources: [
-    { id: 'djen', state: 'searching' },
-    { id: 'datajud', state: 'searching' },
-    { id: 'tribunal', state: 'searching' },
-  ],
-}
 
 export const legalRecordDialogLookup: LegalRecordDialogLookup = {
   parties: [
@@ -183,41 +174,4 @@ export const legalRecordDialogOabReady: LegalRecordDialogOabResult = {
   partial: true,
   searchedAt: '2025-11-30T12:00:00Z',
   status: 'ready',
-}
-
-export const legalRecordDialogOabLoading: LegalRecordDialogOabResult = {
-  items: [],
-  oab: '123456/SP',
-  searchedAt: '2025-11-30T12:00:00Z',
-  status: 'loading',
-}
-
-export const legalRecordDialogOabEmpty: LegalRecordDialogOabResult = {
-  items: [],
-  oab: '123456/SP',
-  searchedAt: '2025-11-30T12:00:00Z',
-  status: 'ready',
-}
-
-export const legalRecordDialogOabError: LegalRecordDialogOabResult = {
-  items: [],
-  oab: '123456/SP',
-  searchedAt: '2025-11-30T12:00:00Z',
-  status: 'error',
-}
-
-export const legalRecordDialogEditValues: Partial<LegalRecordDialogValues> = {
-  action: 'indemnity',
-  client: 'ada',
-  contract: 'fee-2025-014',
-  description: 'Indenização por negativação indevida.',
-  instance: 'first',
-  monitor: true,
-  number: legalRecordDialogValidNumber,
-  owner: 'ana',
-  phase: 'discovery',
-  pole: 'plaintiff',
-  subject: 'moral-damages',
-  title: 'Lovelace x Banco Exemplo',
-  venue: 'Foro Central Cível',
 }

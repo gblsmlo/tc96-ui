@@ -15,6 +15,11 @@ const densityIcons = {
   compact: <ListIcon aria-hidden="true" />,
 }
 
+/**
+ * The view settings menu of `ViewSettings2` with an icon on every layout and
+ * density option. Composes `ViewSettings`, `ViewSettingsFilterSection` and
+ * `MenuSeparator`. It keeps no state; the app controls every value.
+ */
 export function ViewSettings4<TMode extends string, TSort extends string>({
   className,
   density,

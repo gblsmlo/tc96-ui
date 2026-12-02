@@ -13,9 +13,13 @@ export interface ShellUsage {
 }
 
 export interface UsageCardProps {
+  /** The usage to show. */
   usage: ShellUsage
 }
 
+/**
+ * The usage card of `AppShell3`: a label, a `Gauge` and an optional action.
+ */
 export function UsageCard({ usage }: Readonly<UsageCardProps>): ReactElement {
   const labelId = useId()
   return (

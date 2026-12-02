@@ -1,6 +1,12 @@
 import { DataCollectionRowsSkeleton } from '../../shared/collection/data-collection-load-state'
 
-export function Documents1Skeleton({ label }: Readonly<{ label: string }>) {
+/** Loading placeholder of `Documents1`, shown while `pending`; renders the shape of its content with no data. */
+export function Documents1Skeleton({
+  label,
+}: Readonly<{
+  /** Accessible name of the element. */
+  label: string
+}>) {
   return (
     <DataCollectionRowsSkeleton
       cells={[

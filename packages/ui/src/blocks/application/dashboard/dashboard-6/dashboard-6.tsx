@@ -20,6 +20,11 @@ import { Dashboard6Skeleton } from './dashboard-6-skeleton'
 import { defaultDashboard6Labels } from './labels'
 import type { Dashboard6Props } from './types'
 
+/**
+ * CRM analytics dashboard: a header with period select and export, summary
+ * metric cards, a pipeline funnel and a loss reasons chart with a stages
+ * table. Composes StateSurface for the empty state; it never fetches data.
+ */
 export function Dashboard6({
   breadcrumbs,
   className,

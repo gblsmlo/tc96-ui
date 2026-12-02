@@ -29,6 +29,11 @@ import { cloneElement, type ReactElement, useState } from 'react'
 import { defaultNavbar8Labels } from './labels'
 import type { Navbar8Props } from './types'
 
+/**
+ * Marketplace header with the brand (optionally a link), a category pill
+ * group, a deploy button, a notifications popover and an avatar menu. Composes
+ * SegmentedControl, Popover, Menu and Avatar.
+ */
 export function Navbar8({
   categories = [],
   category,

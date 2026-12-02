@@ -23,6 +23,7 @@ interface LegalRecordControlProps {
   value: LegalRecordDialogValue
 }
 
+/** Renders the control of one row of the legal record form (text, select, creatable, date, person or toggle) from its row definition. Internal to `LegalRecordDialog`. */
 export function LegalRecordControl({
   catalogs,
   labels,

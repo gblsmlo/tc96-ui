@@ -57,11 +57,14 @@ export interface Documents4ListHeaderSelection {
   onCheckedChange: (checked: boolean) => void
 }
 
+/** Header row of the `Documents4` list: the select-all control and the column titles. Composes the list view header parts. */
 export function Documents4ListHeader({
   context,
   selection,
 }: Readonly<{
+  /** What the block or part is showing: the context of the record. */
   context: Documents4FieldContext
+  /** Selection state of the table. */
   selection?: Documents4ListHeaderSelection
 }>) {
   const { labels } = context

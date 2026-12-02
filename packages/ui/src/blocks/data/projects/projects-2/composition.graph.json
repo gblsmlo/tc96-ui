@@ -1,0 +1,173 @@
+{
+  "block": "data/projects/projects-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Projects2",
+      "from": "@tc96/ui/blocks/data/projects/projects-2"
+    },
+    {
+      "id": "CollectionToolbarDescription",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarHeading",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarTitle",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridPagination",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridSearch",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridSortSubmenu",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataTable",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataTableColumnsSubmenu",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataTableExpandToggle",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "TextProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettings",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Tabs",
+      "from": "@tc96/ui/tabs"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Projects2",
+      "child": "CollectionToolbarHeading",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects2",
+      "child": "DataGridPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects2",
+      "child": "DataGridSearch",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects2",
+      "child": "DataGridSortSubmenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects2",
+      "child": "DataTable",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects2",
+      "child": "DataTableColumnsSubmenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects2",
+      "child": "DataTableExpandToggle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects2",
+      "child": "TextProperty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects2",
+      "child": "ViewSettings",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects2",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects2",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects2",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects2",
+      "child": "Tabs",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbarHeading",
+      "child": "CollectionToolbarDescription",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbarHeading",
+      "child": "CollectionToolbarTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ViewSettings",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-projects-projects2--default"
+}

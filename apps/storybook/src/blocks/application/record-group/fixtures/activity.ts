@@ -55,15 +55,6 @@ export const activityEntries: readonly RecordGroupActivity1Entry[] = [
   },
 ]
 
-const activityKinds: Record<string, string> = {
-  company: 'update',
-  created: 'create',
-  stage: 'automation',
-}
-
-export const activityKindOf = (entry: RecordGroupActivity1Entry) =>
-  activityKinds[entry.id] ?? 'update'
-
 export const activityFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todos os tipos',
@@ -81,9 +72,3 @@ export const activitySortOptions: readonly RecordGroupFilterOption[] = [
   { label: 'Mais recentes', value: 'newest' },
   { label: 'Mais antigas', value: 'oldest' },
 ]
-
-export const compareActivity = (
-  a: RecordGroupActivity1Entry,
-  b: RecordGroupActivity1Entry,
-  sort: string,
-) => (sort === 'oldest' ? a.at.localeCompare(b.at) : b.at.localeCompare(a.at))

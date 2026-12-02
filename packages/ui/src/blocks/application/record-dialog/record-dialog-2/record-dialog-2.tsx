@@ -34,6 +34,7 @@ import type {
 import { useRecordDialog2Draft } from './use-record-dialog-2-draft'
 import { recordDialog2Variants } from './variants'
 
+/** A second layout of the agenda activity create dialog, with the same fields and props as `RecordDialog1`, mounting the property controls directly inside `RecordDialog`. It renders no trigger, never saves and never fetches: `onCreate` receives the values. */
 export function RecordDialog2({
   availabilityOptions: availabilityOptionsProp,
   calendarOptions: calendarOptionsProp,

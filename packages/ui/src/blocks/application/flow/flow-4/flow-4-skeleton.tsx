@@ -1,11 +1,19 @@
 import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 
+/** Loading placeholder of `Flow4`, with `aria-busy`. */
 export function Flow4Skeleton({
   className,
   label,
   title,
-}: Readonly<{ className?: string; label: string; title: string }>) {
+}: Readonly<{
+  /** Extra classes merged into the root element. */
+  className?: string
+  /** Accessible name of the busy region. */
+  label: string
+  /** Heading kept visible while loading. */
+  title: string
+}>) {
   return (
     <section
       aria-busy="true"

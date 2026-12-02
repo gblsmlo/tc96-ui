@@ -1,6 +1,15 @@
 import { Skeleton } from '@tc96/ui/skeleton'
 
-export function Timeline4Skeleton({ label }: Readonly<{ label: string }>) {
+/** Props of `Timeline4Skeleton`. */
+interface Timeline4SkeletonProps {
+  /** Accessible name of the skeleton. */
+  label: string
+}
+
+/**
+ * The loading placeholder of `Timeline4`, built from skeleton rows. It carries no data.
+ */
+export function Timeline4Skeleton({ label }: Readonly<Timeline4SkeletonProps>) {
   return (
     <output aria-busy="true" aria-label={label} className="grid gap-6">
       {[0, 1, 2, 3].map((index) => (

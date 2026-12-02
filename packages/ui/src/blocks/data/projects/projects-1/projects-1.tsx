@@ -38,6 +38,19 @@ function collectProjects(tasks: readonly Projects1Task[]): string[] {
   return [...projects]
 }
 
+/**
+ * A task queue on the collection Data Grid where a task carries its sub-tasks:
+ * a toolbar with the title, the count and the sub-tasks state, the search, a
+ * Configurações menu and Nova tarefa, then Todas, Ativas and Backlog tabs with
+ * their counts and a tree grid with the task, its status, the assignee, the
+ * priority and the project. Reach for it on a delivery or backlog screen where
+ * work splits into smaller steps that ride with their parent.
+ *
+ * It is a section, not a page: it renders no `main` landmark. The tabs, the
+ * expanded rows, the sub-tasks switch and the sort are the consumer's, so they
+ * are controlled (`view`, `expanded`, `showSubtasks`, `sort`) and reported
+ * (`onViewChange`, `onExpandedChange`, `onShowSubtasksChange`, `onSortChange`).
+ */
 export function Projects1({
   className,
   error,

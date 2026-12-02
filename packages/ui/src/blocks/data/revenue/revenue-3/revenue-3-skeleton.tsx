@@ -6,7 +6,20 @@ const groups = [
   { id: 'b', rows: ['b1', 'b2'] },
 ]
 
-export function Revenue3Skeleton({ label }: Readonly<{ label: string }>) {
+/**
+ * Loading placeholder of `Revenue3`: skeleton shapes laid out like its content,
+ * announced to screen readers with `label`. `Revenue3` renders it while
+ * `pending` is set.
+ */
+export function Revenue3Skeleton({
+  label,
+}: Readonly<{
+  /**
+   * Accessible name announced while the skeleton is shown; the block passes
+   * `labels.loading`.
+   */
+  label: string
+}>) {
   return (
     <GridLoadSkeleton className="grid gap-4" label={label}>
       <div className="flex items-center justify-between gap-2">

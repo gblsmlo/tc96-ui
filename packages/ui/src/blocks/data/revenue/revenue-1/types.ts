@@ -162,25 +162,73 @@ export interface Revenue1Props
   extends GridFormatProps,
     GridLoadProps,
     GridViewProps {
+  /** Merged into the root classes. */
   className?: string
+  /**
+   * Controls the visible columns; a column is hidden only when its value is
+   * `false`.
+   */
   columnVisibility?: Revenue1ColumnVisibility
+  /**
+   * The filter conditions; an incomplete one (no value) does not filter.
+   * Conditions join with AND.
+   */
   conditions?: readonly Revenue1Condition[]
+  /** Row height. */
   density?: Revenue1Density
+  /**
+   * Overrides the texts; the records merge key by key. Keep the object stable,
+   * because the columns are rebuilt when it changes.
+   */
   labels?: Revenue1LabelsOverride
+  /**
+   * Called by an owner of Atribuir responsável; the item renders only with it
+   * and at least one owner.
+   */
   onAssignOwner?: (renewalIds: string[], ownerId: string) => void
+  /** Called once per change. */
   onColumnVisibilityChange?: (visibility: Revenue1ColumnVisibility) => void
+  /**
+   * Called by every chip change, the Filtros menu, the chip menu, Limpar
+   * filtros and the Limpar filtros item of Configurações; the chips render only
+   * with it. The page goes back to the first.
+   */
   onConditionsChange?: (conditions: Revenue1Condition[]) => void
+  /** Renders the Nova transação button. */
   onCreate?: () => void
+  /**
+   * With it, `density` is controlled and Configurações > Altura das linhas
+   * reports here.
+   */
   onDensityChange?: (density: Revenue1Density) => void
+  /** Called when `rowActions` changes. */
   onRowAction?: (actionId: string, renewalId: string) => void
+  /** Renders Salvar view at the end of Configurações. */
   onSaveView?: () => void
+  /** Called on every selection change, Limpar seleção included. */
   onSelectedIdsChange?: (renewalIds: string[]) => void
+  /**
+   * Called once per sort change, from Configurações > Ordenação or from a
+   * column menu.
+   */
   onSortChange?: (sort: Revenue1Sort | null) => void
+  /** Called by a stage of Mover etapa; the item renders only with it. */
   onStageUpdate?: (renewalIds: string[], stage: Revenue1Stage) => void
+  /**
+   * The items of the Atribuir responsável submenu of the `ActionBar` and the
+   * options of the Responsável condition.
+   */
   owners?: Revenue1Person[]
+  /** Rows per page of the footer. */
   pageSize?: number
+  /** The rows. Keep the array stable between renders. */
   renewals: Revenue1Renewal[]
+  /** The row menu column renders only with both. */
   rowActions?: Revenue1RowAction[]
+  /** Controls the selected renewal ids. */
   selectedIds?: string[]
+  /**
+   * Controls the sort; risk and stage sort by their order, not alphabetically.
+   */
   sort?: Revenue1Sort | null
 }

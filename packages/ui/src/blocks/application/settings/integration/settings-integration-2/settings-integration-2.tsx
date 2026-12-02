@@ -79,6 +79,12 @@ function AppRow({
   )
 }
 
+/**
+ * Connected apps section: one row per app with its logo, a status badge and a
+ * connect, reconnect or disconnect button. Composes `SettingsSection`,
+ * `SettingsRow` and `Badge`. It takes prepared data, calls the handlers and
+ * never fetches, filters or stores anything.
+ */
 export function SettingsIntegration2({
   error,
   onRetry,

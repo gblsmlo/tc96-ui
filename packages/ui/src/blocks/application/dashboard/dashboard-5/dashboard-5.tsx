@@ -38,6 +38,12 @@ const captureTones = {
 
 const dueDaySeries = [{ color: 'var(--chart-1)', id: 'due' }]
 
+/**
+ * Legal workload dashboard: a header, metric cards, a queue bar chart, a due-
+ * days column chart and panels listing appointments, deadlines and
+ * publications with links. Composes StateSurface for the empty state; it never
+ * fetches data.
+ */
 export function Dashboard5({
   appointments,
   breadcrumbs,

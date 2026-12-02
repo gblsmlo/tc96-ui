@@ -42,6 +42,7 @@ const amountDirection = {
   transfer: 'none',
 } as const satisfies Record<RecordPreview6Kind, 'in' | 'none' | 'out'>
 
+/** The quick view of a finance entry: Resumo (status, kind, amount, due date), Origem and Classificação (account, category, cost center, owner). `record.canEdit` locks the editable rows, `record.dueOnly` locks all but the due date, and Quitar renders only with `onSettle` and `record.canSettle`. It mounts `RecordPreviewFrame`, `RecordPreviewBody` and `RecordGroup`, and never fetches or saves. */
 export function RecordPreview6({
   accounts,
   categories,

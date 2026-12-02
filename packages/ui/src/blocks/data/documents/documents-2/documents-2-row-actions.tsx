@@ -87,10 +87,16 @@ export const hasDocuments2RowActions = (context: Documents2FieldContext) =>
       context.onDelete,
   )
 
+/** Row actions menu of `Documents2`: open, rename, share, download, pin and delete, each shown only when its callback is set. It never changes the record. */
 export function Documents2RowActions({
   context,
   item,
-}: Readonly<{ context: Documents2FieldContext; item: Documents2Record }>) {
+}: Readonly<{
+  /** What the block or part is showing: the context of the record. */
+  context: Documents2FieldContext
+  /** The record to render. */
+  item: Documents2Record
+}>) {
   const groups = documents2RowActionsOf(context, item)
   if (groups.length === 0) return null
   return (

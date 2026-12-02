@@ -1,0 +1,119 @@
+{
+  "block": "application/stats/stats-6",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "Stats6",
+      "from": "@tc96/ui/blocks/application/stats/stats-6"
+    },
+    {
+      "id": "WidgetShell",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CardHeader",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "CardTitle",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "Tabs",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "TabsList",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "TabsTab",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "CardContent",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/ui/card"
+    },
+    {
+      "id": "TrendIndicator",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Gauge",
+      "from": "@tc96/ui/gauge"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Stats6",
+      "child": "WidgetShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetShell",
+      "child": "CardHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetShell",
+      "child": "CardContent",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardHeader",
+      "child": "CardTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardHeader",
+      "child": "Tabs",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Tabs",
+      "child": "TabsList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TabsList",
+      "child": "TabsTab",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CardContent",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card",
+      "child": "CardContent",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "TrendIndicator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "Gauge",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-stats-stats6--default"
+}

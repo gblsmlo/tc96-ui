@@ -37,6 +37,7 @@ interface FinanceRecordFormProps {
   titleAncestor?: string
 }
 
+/** The shared form of every finance context: a `RecordDialog` with the headline, the sections and the submit that reports its draft. Internal to `FinanceRecordDialog`. */
 export function FinanceRecordForm({
   catalogs,
   children,

@@ -20,6 +20,7 @@ function labelOf<TKey extends string>(
   return item.label ?? entry?.label ?? item.id
 }
 
+/** Label and value rows whose labels have no icon: the catalog holds only labels, and the `plain` values keep their own icons. Each row is a `RecordGroupRow`; the consumer renders the value of every item with a property display and owns its state. A pending item shows a skeleton named by `labels.loadingValue`. */
 export function RecordProperties2<
   TKey extends string = RecordProperties2DefaultKey,
 >({

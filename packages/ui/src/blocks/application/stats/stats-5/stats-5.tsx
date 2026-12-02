@@ -45,6 +45,12 @@ function TrendBadge({
   )
 }
 
+/**
+ * A card of three metrics side by side, each with a value and a trend badge
+ * whose tone follows whether lower is better. Composes `WidgetShell` and
+ * `Badge`. It never fetches or computes a trend; `pending` and `error` replace
+ * the list.
+ */
 export function Stats5({
   error,
   onRetry,

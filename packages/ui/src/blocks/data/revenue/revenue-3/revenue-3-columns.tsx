@@ -41,7 +41,13 @@ const tileColor = (id: string) => {
   return tileColors[hash % tileColors.length]
 }
 
-export function OwnerCell({ person }: Readonly<{ person: Revenue3Person }>) {
+/** Cell with the avatar and the name of an account owner. */
+export function OwnerCell({
+  person,
+}: Readonly<{
+  /** The owner the cell shows, with avatar and name. */
+  person: Revenue3Person
+}>) {
   return (
     <span className="flex min-w-0 items-center gap-2">
       <Avatar className="[--avatar-size:--spacing(6)]">
@@ -53,13 +59,20 @@ export function OwnerCell({ person }: Readonly<{ person: Revenue3Person }>) {
   )
 }
 
+/** Net revenue retention of a region as a percentage, with a trend arrow. */
 export function Revenue3Nrr({
   formatter,
   labels,
   value,
 }: Readonly<{
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: GridFormatter
+  /** Resolved texts of the block, with every key present. */
   labels: Revenue3Labels
+  /** Net revenue retention as a ratio; below 1 is drawn as a decline. */
   value: number
 }>) {
   const below = value < 1

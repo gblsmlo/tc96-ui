@@ -15,6 +15,7 @@ import { AiChat1StarterView } from './ai-chat-1-starter'
 import { defaultAiChat1Labels } from './labels'
 import type { AiChat1Props } from './types'
 
+/** Full-page copilot: a header with the thread switcher, context window meter, export and new thread, a transcript of questions and answers, and a docked composer with context chips, attach, web search, extended thinking, model and send. With no messages the transcript gives way to a starter view of prompt shortcuts. Composes the `chat` parts and `Composer`. Controlled: it never calls a model, streams, fetches or persists; the app passes the messages, grows the last answer while it streams and sets `responding`. */
 export function AiChat1({
   attachActions = [],
   chips = [],

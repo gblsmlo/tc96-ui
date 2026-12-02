@@ -1,0 +1,83 @@
+{
+  "block": "data/support/support-4",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Support4",
+      "from": "@tc96/ui/blocks/data/support/support-4"
+    },
+    {
+      "id": "CollectionToolbarDescription",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarHeading",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarTitle",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataTable",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/ui/switch"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Support4",
+      "child": "CollectionToolbarHeading",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support4",
+      "child": "DataTable",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support4",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support4",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support4",
+      "child": "Switch",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbarHeading",
+      "child": "CollectionToolbarDescription",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbarHeading",
+      "child": "CollectionToolbarTitle",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-support-support4--default"
+}

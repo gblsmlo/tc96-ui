@@ -38,6 +38,7 @@ const dateFields: readonly RecordDialog7DateField[] = [
   'targetDate',
 ]
 
+/** The create dialog of a project, built on `RecordDialog` and its inline shell: title headline, status, priority, lead, dates and repository pickers, a menu that adds optional properties, and the create-more switch. It never saves and never fetches: `onCreate` receives the values. */
 export function RecordDialog7({
   className,
   labels: labelsProp,

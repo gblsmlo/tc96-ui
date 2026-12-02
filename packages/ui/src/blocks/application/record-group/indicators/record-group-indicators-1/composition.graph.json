@@ -1,0 +1,43 @@
+{
+  "block": "application/record-group/indicators/record-group-indicators-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordGroupIndicators1",
+      "from": "@tc96/ui/blocks/application/record-group/indicators/record-group-indicators-1"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordGroupRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordStatusBadge",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordGroupIndicators1",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupRow",
+      "child": "RecordStatusBadge",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-group-indicators-recordgroupindicators1--default"
+}

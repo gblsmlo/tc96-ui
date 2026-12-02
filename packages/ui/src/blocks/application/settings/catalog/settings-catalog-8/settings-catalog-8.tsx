@@ -101,6 +101,12 @@ function AccountRow({
   )
 }
 
+/**
+ * Accounts section: bank and cash accounts with their opening balance, a
+ * default flag and a row menu, active and archived. Composes `SettingsSection`,
+ * `SettingsCollapsed`, `SettingsRow` and `FlagProperty`. It takes prepared
+ * data, calls the handlers and never fetches, filters or stores anything.
+ */
 export function SettingsCatalog8({
   error,
   onRetry,

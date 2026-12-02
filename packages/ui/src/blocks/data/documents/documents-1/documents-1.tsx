@@ -62,6 +62,7 @@ const viewIcons = Object.fromEntries(
   }),
 ) as Record<Documents1View, ReactNode>
 
+/** A document library as a Tabela or a Galeria with search, type filter, sort, grouping, saved views, upload progress, row actions and pagination. Composes the shared data collection, `CollectionSearchField`, `CollectionPagination`, the view settings sections, `Progress` and `IconFrame`. Controlled: it never uploads, filters, sorts or pages `records`; the app passes the page and handles every callback. */
 export function Documents1({
   className,
   collapsedGroupIds,

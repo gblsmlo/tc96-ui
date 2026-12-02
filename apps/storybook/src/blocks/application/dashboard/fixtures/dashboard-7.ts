@@ -275,17 +275,3 @@ export const cashFlowGrid: Dashboard7CashFlowGrid = {
     },
   ],
 }
-
-export const emptyFinance = {
-  accountBalances: [],
-  balances: undefined,
-  cashFlow: [],
-  cashFlowGrid: { months: [], rows: [] },
-  cashFlowTotals: undefined,
-  clientMoney: [],
-  dueSoon: [],
-  expenseByCategory: [],
-  incomeByCategory: [],
-  indicators: {},
-  receivables: undefined,
-}

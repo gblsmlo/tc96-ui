@@ -27,13 +27,32 @@ import { revenue4HealthOrder } from './revenue-4-options'
 import type { Revenue4Account, Revenue4Labels } from './types'
 
 export interface Revenue4ToolbarProps {
+  /**
+   * Whether every region row is collapsed; picks the label and icon of the
+   * expand/collapse button.
+   */
   allCollapsed: boolean
+  /** Resolved texts of the block, with every key present. */
   labels: Revenue4Labels
+  /** The Exportar button of the toolbar renders only with this callback. */
   onExport?: () => void
+  /**
+   * Renders the Expandir tudo / Recolher tudo button; called when it is
+   * pressed.
+   */
   onToggleAll?: () => void
+  /**
+   * The table instance whose sort, columns, density and filters the toolbar
+   * menus read and change.
+   */
   table: UseDataTableReturn<Revenue4Account>['table']
 }
 
+/**
+ * Toolbar of `Revenue4`: the heading on the left and the controls (search, view
+ * settings menu and the action buttons) on the right. The block builds it from
+ * its own props, so it is not meant to be mounted alone.
+ */
 export function Revenue4Toolbar({
   allCollapsed,
   labels,

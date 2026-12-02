@@ -22,9 +22,13 @@ import type { ReactElement } from 'react'
 import type { ShellLabels, ShellWorkspace } from './types'
 
 export interface WorkspaceLogoProps {
+  /**
+   * The workspace whose logo is shown; without a `logo` the first letter of its name shows.
+   */
   workspace: ShellWorkspace
 }
 
+/** The logo of a workspace, or the first letter of its name. */
 export function WorkspaceLogo({
   workspace,
 }: Readonly<WorkspaceLogoProps>): ReactElement {
@@ -40,13 +44,21 @@ export function WorkspaceLogo({
 }
 
 export interface WorkspaceSwitcherProps {
+  /** Renders the trigger as the logo only. */
   compact?: boolean
+  /** The texts of the shell. */
   labels: ShellLabels
+  /** Called with the workspace id picked. */
   onWorkspaceChange?: (workspaceId: string) => void
+  /** Id of the current workspace. */
   workspaceId: string
+  /** The workspaces offered by the menu. */
   workspaces: ShellWorkspace[]
 }
 
+/**
+ * The workspace menu of the sidebar header, with one radio item per workspace.
+ */
 export function WorkspaceSwitcher({
   compact = false,
   labels,

@@ -2,11 +2,19 @@ import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import { KpiSkeleton, TableSkeleton } from '../shared/dashboard-skeleton-parts'
 
+/** Loading placeholder of Dashboard4. */
 export function Dashboard4Skeleton({
   className,
   label,
   title,
-}: Readonly<{ className?: string; label: string; title: string }>) {
+}: Readonly<{
+  /** Extra classes merged onto the root element. */
+  className?: string
+  /** Accessible name of the element. */
+  label: string
+  /** Document name shown at the start of the bar. */
+  title: string
+}>) {
   return (
     <section
       aria-busy="true"

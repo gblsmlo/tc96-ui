@@ -43,6 +43,7 @@ type CellValueChange = Parameters<
 
 const noDrafts: Inventory1Drafts = {}
 
+/** A product inventory on the collection Data Grid: name and SKU, category, editable price and stock with validation per cell, low stock warning, status, storefront visibility switch and row menu, with a save bar under the grid. A section, not a page: it renders no `main` landmark. Controlled: the app owns the unsaved edits as `drafts` and receives them through `onDraftsChange`; it never saves, fetches or filters `products`. */
 export function Inventory1({
   cellErrors,
   className,

@@ -22,6 +22,7 @@ import { defaultRecordPreview2Catalog } from './catalog'
 import { resolveRecordPreview2Labels } from './labels'
 import type { RecordPreview2Props } from './types'
 
+/** A second layout of the task quick view, with the same props as `RecordPreview1`. It mounts `RecordPreviewFrame`, `RecordPreviewBody`, `RecordGroup` and `RecordPreviewRegister`, edits in place through `onRecordChange` and never fetches or saves. */
 export function RecordPreview2({
   catalog = defaultRecordPreview2Catalog,
   className,

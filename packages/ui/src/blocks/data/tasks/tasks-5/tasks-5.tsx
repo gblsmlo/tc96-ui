@@ -134,6 +134,18 @@ function createTasks5Groupings(
 const pickGroupBy = (value: string | null): TasksGroupBy | null =>
   tasksGroupBys.find((item) => item === value) ?? null
 
+/**
+ * A task collection with two layouts, Kanban and Tabela, switched from the
+ * toolbar, whose primary create button opens a menu of the kinds of task to
+ * create. The toolbar carries the heading with its description, the view
+ * settings menu (layout, grouping, sorting, filters, columns) and that button;
+ * an `ActionBar` appears when tasks are selected. Reach for it on a task screen
+ * where a task can start as several kinds.
+ *
+ * The block is controlled and renders what it gets: it never fetches, filters,
+ * sorts or pages `tasks`. The consumer applies each filter, sort and edit to
+ * its data and passes the result back.
+ */
 export function Tasks5({
   assigneeFilter: assigneeFilterProp,
   className,

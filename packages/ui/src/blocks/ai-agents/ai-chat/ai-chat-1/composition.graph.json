@@ -1,0 +1,143 @@
+{
+  "block": "ai-agents/ai-chat/ai-chat-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "AiChat1",
+      "from": "@tc96/ui/blocks/ai-agents/ai-chat/ai-chat-1"
+    },
+    {
+      "id": "Composer",
+      "from": "@tc96/ui/composer"
+    },
+    {
+      "id": "ChatConversation",
+      "from": "@tc96/ui/chat/chat-conversation"
+    },
+    {
+      "id": "ChatMessage",
+      "from": "@tc96/ui/chat/chat-message"
+    },
+    {
+      "id": "ChatTypingIndicator",
+      "from": "@tc96/ui/chat/chat-typing-indicator"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Meter",
+      "from": "@tc96/ui/meter"
+    },
+    {
+      "id": "Tabs",
+      "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "Collapsible",
+      "from": "@tc96/ui/collapsible"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "Toggle",
+      "from": "@tc96/ui/toggle"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Skeleton",
+      "from": "@tc96/ui/skeleton"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "AiChat1",
+      "child": "Composer",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AiChat1",
+      "child": "ChatConversation",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AiChat1",
+      "child": "ChatMessage",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AiChat1",
+      "child": "ChatTypingIndicator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AiChat1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AiChat1",
+      "child": "Meter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AiChat1",
+      "child": "Tabs",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AiChat1",
+      "child": "Collapsible",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AiChat1",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AiChat1",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AiChat1",
+      "child": "Toggle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AiChat1",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AiChat1",
+      "child": "Skeleton",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-ai-agents-ai-chat-aichat1--default"
+}

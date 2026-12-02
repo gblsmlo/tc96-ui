@@ -162,25 +162,73 @@ export interface Revenue2Props
   extends TableFormatProps,
     TableLoadProps,
     TableViewProps {
+  /** Merged into the root classes. */
   className?: string
+  /**
+   * Controls the visible columns; a column is hidden only when its value is
+   * `false`.
+   */
   columnVisibility?: Revenue2ColumnVisibility
+  /**
+   * The filter conditions; an incomplete one (no value) does not filter.
+   * Conditions join with AND.
+   */
   conditions?: readonly Revenue2Condition[]
+  /** Row height. */
   density?: Revenue2Density
+  /**
+   * Overrides the texts; the records merge key by key. Keep the object stable,
+   * because the columns are rebuilt when it changes.
+   */
   labels?: Revenue2LabelsOverride
+  /**
+   * Called by an owner of Atribuir responsável; the item renders only with it
+   * and at least one owner.
+   */
   onAssignOwner?: (renewalIds: string[], ownerId: string) => void
+  /** Called once per change. */
   onColumnVisibilityChange?: (visibility: Revenue2ColumnVisibility) => void
+  /**
+   * Called by every chip change, the Filtros menu, the chip menu, Limpar
+   * filtros and the Limpar filtros item of Configurações; the chips render only
+   * with it. The page goes back to the first.
+   */
   onConditionsChange?: (conditions: Revenue2Condition[]) => void
+  /** Renders the Nova transação button. */
   onCreate?: () => void
+  /**
+   * With it, `density` is controlled and Configurações > Altura das linhas
+   * reports here.
+   */
   onDensityChange?: (density: Revenue2Density) => void
+  /** Called when `rowActions` changes. */
   onRowAction?: (actionId: string, renewalId: string) => void
+  /** Renders Salvar view at the end of Configurações. */
   onSaveView?: () => void
+  /** Called on every selection change, Limpar seleção included. */
   onSelectedIdsChange?: (renewalIds: string[]) => void
+  /**
+   * Called once per sort change, from Configurações > Ordenação; the table has
+   * no column menu.
+   */
   onSortChange?: (sort: Revenue2Sort | null) => void
+  /** Called by a stage of Mover etapa; the item renders only with it. */
   onStageUpdate?: (renewalIds: string[], stage: Revenue2Stage) => void
+  /**
+   * The items of the Atribuir responsável submenu of the `ActionBar` and the
+   * options of the Responsável condition.
+   */
   owners?: Revenue2Person[]
+  /** Rows per page of the footer. */
   pageSize?: number
+  /** The rows. Keep the array stable between renders. */
   renewals: Revenue2Renewal[]
+  /** The row menu column renders only with both. */
   rowActions?: Revenue2RowAction[]
+  /** Controls the selected renewal ids. */
   selectedIds?: string[]
+  /**
+   * Controls the sort; risk and stage sort by their order, not alphabetically.
+   */
   sort?: Revenue2Sort | null
 }

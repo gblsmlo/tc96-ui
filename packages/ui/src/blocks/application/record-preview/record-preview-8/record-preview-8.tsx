@@ -34,6 +34,7 @@ function formatDay(
     : undefined
 }
 
+/** The quick view of a deadline of a queue row, with every property read-only and `plain`. For a proposed deadline, the Confirmar and Rejeitar decisions render in the footer when `onConfirm` and `onReject` are passed; the dialogs that follow stay in the app. It mounts `RecordPreviewFrame`, `RecordPreviewBody` and `RecordGroup`, and never fetches or saves. */
 export function RecordPreview8({
   className,
   finalFocus,

@@ -127,6 +127,12 @@ function categoryRows(
   ])
 }
 
+/**
+ * Categories section: income and expense categories with their subcategories
+ * and entry counts, active and archived. Composes `SettingsSection`,
+ * `SettingsCollapsed`, `SettingsRow` and `IconLabelProperty`. It takes prepared
+ * data, calls the handlers and never fetches, filters or stores anything.
+ */
 export function SettingsCatalog9({
   error,
   onRetry,

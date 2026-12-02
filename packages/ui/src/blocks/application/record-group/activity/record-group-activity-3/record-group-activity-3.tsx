@@ -22,14 +22,23 @@ import type {
 export type RecordGroupActivity3Kind = 'appointment' | 'deadline' | 'task'
 
 export interface RecordGroupActivity3Entry {
+  /** Actions of the row menu; the menu is omitted when empty. */
   actions?: readonly RecordGroupRowAction[]
+  /** ISO timestamp of the entry, used as the `dateTime` of the time element. */
   at: string
+  /** Prepared text of the date. */
   atLabel: string
+  /** Prepared absolute date shown as the `title` of the date. */
   atTitle?: string
+  /** Marks a task as done; the title is struck through. */
   done?: boolean
+  /** Stable id of the entry. */
   id: string
+  /** Decides the leading: a checkbox for a task, a flag for a deadline, a calendar for an appointment. */
   kind: RecordGroupActivity3Kind
+  /** Colors the date with the danger tone and sets `data-overdue`. */
   overdue?: boolean
+  /** Title of the entry, shown as the button that opens it. */
   title: string
 }
 
@@ -38,10 +47,15 @@ export interface RecordGroupActivity3Labels extends RecordGroupBlockLabels {
 }
 
 export interface RecordGroupActivity3Props extends RecordGroupBlockProps {
+  /** Entries to list, already filtered and sorted. */
   entries: readonly RecordGroupActivity3Entry[]
+  /** Overrides for the default English labels. */
   labels?: Partial<RecordGroupActivity3Labels>
+  /** Called with the entry id and the id of the chosen row action. */
   onEntryAction?: (entryId: string, actionId: string) => void
+  /** Called with the entry id when its title is pressed. */
   onOpen: (entryId: string) => void
+  /** Called with the entry id and the new done state when a task checkbox changes. */
   onToggle: (entryId: string, done: boolean) => void
 }
 
@@ -86,6 +100,7 @@ function EntryMarker({
   )
 }
 
+/** The agenda of a record: tasks, deadlines and appointments in one `RecordGroup`. A task leads with a checkbox, the other kinds with an `IconFrame`; each row has an open button, a date and the three-dots row menu. It filters nothing and never fetches. */
 export function RecordGroupActivity3({
   entries,
   labels: labelsProp,

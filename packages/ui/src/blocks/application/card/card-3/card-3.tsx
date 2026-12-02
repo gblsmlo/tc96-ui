@@ -11,6 +11,7 @@ import { Card3Skeleton } from './card-3-skeleton'
 import { defaultCard3Labels } from './labels'
 import type { Card3Props } from './types'
 
+/** Profile card with an avatar, name, role, availability badge, up to three stats and optional Message and Follow buttons. Composes `WidgetShell`, `CardPanel`, `Avatar` and `Button`. Renders nothing when there is no profile and the card is neither pending nor in error. It never fetches or persists; the app passes the profile and handles the actions. */
 export function Card3({
   error,
   onRetry,

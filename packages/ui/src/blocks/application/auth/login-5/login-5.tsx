@@ -18,6 +18,13 @@ import type { Login5Props, Login5Values } from './types'
 
 const defaultValues: Login5Values = { email: '', password: '' }
 
+/**
+ * Sign-in page that starts at a list of methods (passkey, SSO, e-mail) and
+ * moves to an e-mail and password form when the e-mail method is chosen;
+ * `method` makes that step controlled. Composed of the shared `AuthCard` (Card
+ * and Alert), `AuthPasswordField`, and a Form with Field, Input and Button. It
+ * never authenticates.
+ */
 export function Login5({
   error,
   fieldErrors,

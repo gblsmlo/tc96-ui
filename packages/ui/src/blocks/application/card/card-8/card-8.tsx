@@ -106,6 +106,7 @@ function MeetingCard({
   )
 }
 
+/** Grid of meeting cards with description, time, duration, provider icon, tag badge, attendee avatar stack, a Join button and an optional actions menu; an empty list shows an empty state surface. Composes `AvatarStack`, `Button`, a menu and `StateSurface`. It never fetches or sorts; the app passes the meetings and handles `onJoin` and `onActionSelect`. */
 export function Card8({
   actions,
   className,

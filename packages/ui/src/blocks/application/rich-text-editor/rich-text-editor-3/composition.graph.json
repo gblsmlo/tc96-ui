@@ -1,0 +1,83 @@
+{
+  "block": "application/rich-text-editor/rich-text-editor-3",
+  "domains": ["lawtech"],
+  "nodes": [
+    {
+      "id": "RichTextEditor3",
+      "from": "@tc96/ui/blocks/application/rich-text-editor/rich-text-editor-3"
+    },
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Sheet",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "SheetPopup",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "SheetHeader",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "SheetPanel",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "AlertDialog",
+      "from": "@tc96/ui/alert-dialog"
+    },
+    {
+      "id": "AlertDialogPopup",
+      "from": "@tc96/ui/alert-dialog"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RichTextEditor3",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RichTextEditor3",
+      "child": "Sheet",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Sheet",
+      "child": "SheetPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SheetPopup",
+      "child": "SheetHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SheetPopup",
+      "child": "SheetPanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RichTextEditor3",
+      "child": "AlertDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AlertDialog",
+      "child": "AlertDialogPopup",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-rich-text-editor-richtexteditor3--default"
+}

@@ -38,10 +38,19 @@ const ruleIcons = {
 const tone = (rule: Support4Rule) =>
   rule.enabled ? 'text-foreground' : 'text-muted-foreground'
 
+/**
+ * Cell with the position of a rule in the evaluation order; a disabled rule is
+ * dimmed.
+ */
 export function RankCell({
   position,
   rule,
-}: Readonly<{ position: number; rule: Support4Rule }>) {
+}: Readonly<{
+  /** Position of the rule in the evaluation order, starting at 1. */
+  position: number
+  /** The rule at this position; a disabled rule is dimmed. */
+  rule: Support4Rule
+}>) {
   return (
     <span
       className={cn('tabular-nums', tone(rule))}
@@ -53,7 +62,13 @@ export function RankCell({
   )
 }
 
-export function RuleCell({ rule }: Readonly<{ rule: Support4Rule }>) {
+/** Cell with the icon, the name and the description of a rule. */
+export function RuleCell({
+  rule,
+}: Readonly<{
+  /** The rule whose name and description the cell shows. */
+  rule: Support4Rule
+}>) {
   const Icon = ruleIcons[rule.icon]
 
   return (
@@ -76,10 +91,18 @@ export function RuleCell({ rule }: Readonly<{ rule: Support4Rule }>) {
   )
 }
 
+/** Read-only select that shows what a rule applies to. */
 export function ScopeCell({
   ariaLabel,
   rule,
-}: Readonly<{ ariaLabel: string; rule: Support4Rule }>) {
+}: Readonly<{
+  /**
+   * Accessible name of the select, built from the column label and the rule name.
+   */
+  ariaLabel: string
+  /** The rule whose scope the select shows. */
+  rule: Support4Rule
+}>) {
   const { label, tone = 'neutral' } = rule.scope
 
   return (
@@ -91,10 +114,16 @@ export function ScopeCell({
   )
 }
 
+/** Cell with the condition or the effect of a rule, with its icon. */
 export function ClauseCell({
   kind,
   rule,
-}: Readonly<{ kind: 'condition' | 'effect'; rule: Support4Rule }>) {
+}: Readonly<{
+  /** Which side of the rule the cell shows: its condition or its effect. */
+  kind: 'condition' | 'effect'
+  /** The rule whose clause the cell shows. */
+  rule: Support4Rule
+}>) {
   const Icon = kind === 'condition' ? FunnelSimpleIcon : LightningIcon
 
   return (
@@ -105,13 +134,20 @@ export function ClauseCell({
   )
 }
 
+/** Cell with how many records the rule matched. */
 export function MatchesCell({
   formatter,
   labels,
   rule,
 }: Readonly<{
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: TableFormatter
+  /** Resolved texts of the block, with every key present. */
   labels: Support4Labels
+  /** The rule whose match count the cell shows. */
   rule: Support4Rule
 }>) {
   const matches = formatter.number(rule.matches)
@@ -130,13 +166,22 @@ export function MatchesCell({
   )
 }
 
+/**
+ * Switch that turns a rule on or off; disabled while no `onEnabledChange` is
+ * passed.
+ */
 export function EnabledCell({
   labels,
   onEnabledChange,
   rule,
 }: Readonly<{
+  /** Resolved texts of the block, with every key present. */
   labels: Support4Labels
+  /**
+   * Makes the rule switch editable; called with the rule id and the new state.
+   */
   onEnabledChange?: (ruleId: string, enabled: boolean) => void
+  /** The rule the switch turns on or off. */
   rule: Support4Rule
 }>) {
   return (
@@ -149,15 +194,20 @@ export function EnabledCell({
   )
 }
 
+/** Row menu trigger with the actions of a rule. */
 export function RowActionsCell({
   actions,
   labels,
   onRowAction,
   rule,
 }: Readonly<{
+  /** The items of the row menu. */
   actions: Support4RowAction[]
+  /** Resolved texts of the block, with every key present. */
   labels: Support4Labels
+  /** Called with the chosen action id and the rule id. */
   onRowAction: (actionId: string, ruleId: string) => void
+  /** The rule the menu acts on. */
   rule: Support4Rule
 }>) {
   return (

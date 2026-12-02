@@ -22,7 +22,13 @@ type Inventory2CellContext = Parameters<
   typeof DataTableCell<Inventory2Row>
 >[0]['context']
 
-export function ProductCell({ product }: Readonly<{ product: Inventory2Row }>) {
+/** Renders the  part of `ProductCell`. Takes prepared data through props; it never fetches or persists. */
+export function ProductCell({
+  product,
+}: Readonly<{
+  /** The product of the row. */
+  product: Inventory2Row
+}>) {
   return (
     <span className="grid min-w-0 gap-0.5">
       <span className="truncate font-medium">{product.name}</span>
@@ -33,13 +39,17 @@ export function ProductCell({ product }: Readonly<{ product: Inventory2Row }>) {
   )
 }
 
+/** Renders the  part of `StatusCell`. Takes prepared data through props; it never fetches or persists. */
 export function StatusCell({
   labels,
   options,
   status,
 }: Readonly<{
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Inventory2Labels
+  /** Options of the control as `{ id, label }` items. */
   options: readonly PropertyOption[]
+  /** The status of the record. */
   status: Inventory2Status
 }>) {
   return (
@@ -51,6 +61,7 @@ export function StatusCell({
   )
 }
 
+/** Renders the  part of `EditableNumberCell`. Takes prepared data through props; it never fetches or persists. */
 export function EditableNumberCell({
   adornment,
   changed,
@@ -59,11 +70,17 @@ export function EditableNumberCell({
   labels,
   text,
 }: Readonly<{
+  /** Text shown beside the number, such as a unit. */
   adornment?: ReactNode
+  /** Marks the cell as changed from its saved value. */
   changed: boolean
+  /** What the block or part is showing: the context of the record. */
   context: Inventory2CellContext
+  /** Lets the member change the value. */
   editable: boolean
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Inventory2Labels
+  /** The text to show. */
   text: string
 }>) {
   return (
@@ -87,9 +104,13 @@ export function EditableNumberCell({
   )
 }
 
+/** Renders the  part of `LowStockIcon`. Takes prepared data through props; it never fetches or persists. */
 export function LowStockIcon({
   labels,
-}: Readonly<{ labels: Inventory2Labels }>) {
+}: Readonly<{
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
+  labels: Inventory2Labels
+}>) {
   return (
     <span className="inline-flex shrink-0 items-center" data-low-stock="">
       <WarningIcon
@@ -101,13 +122,17 @@ export function LowStockIcon({
   )
 }
 
+/** Renders the  part of `VisibleCell`. Takes prepared data through props; it never fetches or persists. */
 export function VisibleCell({
   labels,
   onVisibleChange,
   product,
 }: Readonly<{
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Inventory2Labels
+  /** Called with the product id and the new storefront visibility when the user toggles the switch. */
   onVisibleChange?: (productId: string, visible: boolean) => void
+  /** The product of the row. */
   product: Inventory2Row
 }>) {
   return (
@@ -120,15 +145,20 @@ export function VisibleCell({
   )
 }
 
+/** Renders the  part of `RowActionsCell`. Takes prepared data through props; it never fetches or persists. */
 export function RowActionsCell({
   actions,
   labels,
   onRowAction,
   product,
 }: Readonly<{
+  /** Actions rendered at the end of the row or toolbar. */
   actions: Inventory2RowAction[]
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Inventory2Labels
+  /** Called with the action and the product when the user picks a row action. */
   onRowAction: (actionId: string, productId: string) => void
+  /** The product of the row. */
   product: Inventory2Row
 }>) {
   return (

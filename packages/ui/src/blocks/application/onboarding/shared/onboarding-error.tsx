@@ -5,6 +5,9 @@ interface OnboardingErrorProps {
   title: string
 }
 
+/**
+ * An error `Alert` with a title; renders nothing without a message.
+ */
 export function OnboardingError({
   error,
   title,

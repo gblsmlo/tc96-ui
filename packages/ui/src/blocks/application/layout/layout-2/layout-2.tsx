@@ -2,11 +2,15 @@ import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
 
 export interface Layout2Props {
+  /** Body of the page. */
   children: ReactNode
+  /** Extra classes merged into the root element. */
   className?: string
+  /** Content above the body, such as stats. */
   top: ReactNode
 }
 
+/** Page body with two slots and `gap-4` between them: `top` for stats and the `children`, which grow to fill the rest of the page, for a collection view. It renders plain markup and composes no pattern. */
 export function Layout2({
   children,
   className,

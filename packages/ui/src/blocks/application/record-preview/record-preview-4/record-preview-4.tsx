@@ -25,6 +25,7 @@ function partiesLabel(names: readonly string[]) {
   return names.length > 1 ? `${first} +${names.length - 1}` : first
 }
 
+/** The quick view of a lawsuit, with every property in its `plain` variant: Propriedades (parties, CNJ number with a copy action, phase, contract, owner, tags), Informações do processo (court, venue, action, subject, instance, value) and a collapsed Registros group. It mounts `RecordPreviewFrame`, `RecordPreviewBody` and `RecordGroup`, locks rows through `readOnly` and `readOnlyFields`, and never fetches or saves. */
 export function RecordPreview4({
   catalog = defaultRecordPreview4Catalog,
   className,

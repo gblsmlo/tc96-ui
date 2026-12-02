@@ -61,14 +61,30 @@ export interface RichTextEditor3NavbarContext {
 }
 
 export interface RichTextEditor3Props {
+  /** Who the changes you type are stamped with. */
   author: RichTextEditor3Author
+  /**
+   * The people the change cards can be attributed to; used to resolve names.
+   */
   authors?: readonly RichTextEditor3Author[]
+  /** Merged into the root classes. */
   className?: string
+  /** The initial document, including any changes made by other people. */
   defaultValue: RichTextValue
+  /** Formats the time of a change; defaults to a numeric date and time. */
   formatTime?: (date: Date) => string
+  /** Overrides the texts of the block. */
   labels?: Partial<RichTextEditor3Labels>
+  /**
+   * A node, or a function receiving the context, rendered above the page; the block never renders its own navbar.
+   */
   navbar?: ReactNode | ((context: RichTextEditor3NavbarContext) => ReactNode)
+  /** Called with the document after every edit. */
   onChange?: (value: RichTextValue) => void
+  /** Called with each accept or reject decision, one change or all of them. */
   onDecision?: (decision: RichTextEditor3Decision) => void
+  /**
+   * Called with the export format and its content when an export action is chosen.
+   */
   onExport?: (format: RichTextEditor3ExportFormat, content: string) => void
 }

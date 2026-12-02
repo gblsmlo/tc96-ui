@@ -1,0 +1,93 @@
+{
+  "block": "data/projects/projects-3",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Projects3",
+      "from": "@tc96/ui/blocks/data/projects/projects-3"
+    },
+    {
+      "id": "ActionBar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionPagination",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionSearchField",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataTableExpandToggle",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DateProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SelectProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "TagsProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettingsSection",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Projects3",
+      "child": "ActionBar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects3",
+      "child": "CollectionPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects3",
+      "child": "CollectionSearchField",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects3",
+      "child": "DataTableExpandToggle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects3",
+      "child": "DateProperty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects3",
+      "child": "SelectProperty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects3",
+      "child": "TagsProperty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects3",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-projects-projects3--default"
+}

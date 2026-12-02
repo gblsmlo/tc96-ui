@@ -5,15 +5,23 @@ import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
 
 export interface FlowPageLayoutProps {
+  /** Content of the main area. */
   canvas: ReactNode
+  /** Extra classes merged into the root element. */
   className?: string
+  /** Draws the border and radius around the page; turn it off when the app shell frames it. */
   framed?: boolean
+  /** Content above the three columns. */
   header: ReactNode
+  /** Docked panel on the right. */
   inspector: ReactNode
+  /** Content layered over the canvas, such as the assistant. */
   overlay?: ReactNode
+  /** Renders the left column; receives `true` when the screen is narrow and the library should collapse. */
   renderLibrary: (collapsed: boolean) => ReactNode
 }
 
+/** Frame of a flow page: header on top, then the step library, the canvas with its overlay and the inspector in a row. The library collapses on narrow screens. */
 export function FlowPageLayout({
   canvas,
   className,

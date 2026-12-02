@@ -19,6 +19,13 @@ function toForgotPasswordValues(
   return { email: String(values.email ?? '') }
 }
 
+/**
+ * Forgot-password page: an e-mail form that asks for the reset link and, when
+ * `sent` is true, a confirmation that replaces the form with an optional resend
+ * countdown and the way back to sign in. Composed of the shared `AuthCard`
+ * (Card and Alert), a Form with an e-mail Field and Input, and Buttons. It
+ * never sends the e-mail or runs the countdown: the consumer does both.
+ */
 export function ForgotPassword1({
   destination,
   error,

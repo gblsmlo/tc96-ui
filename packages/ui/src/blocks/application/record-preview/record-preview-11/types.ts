@@ -68,15 +68,26 @@ export type RecordPreview11LabelsOverride = Partial<
 }
 
 export interface RecordPreview11Props {
+  /** Class names merged into the sheet popup. */
   className?: string
+  /** Returns the element that takes focus when the sheet closes; the sheet decides when it is omitted. */
   finalFocus?: () => HTMLElement | null
+  /** Overrides for the visible texts; each one falls back to the default label. */
   labels?: RecordPreview11LabelsOverride
+  /** BCP 47 locale that formats dates and numbers. */
   locale?: string
+  /** Called when the sheet opens or closes. */
   onOpenChange: (open: boolean) => void
+  /** Called with the id of the failure by Ver falha, which renders only when the run has a `failureId` and this is passed. */
   onOpenFailure?: (failureId: string) => void
+  /** Called by the retry action of the error state. */
   onRetry?: () => void
+  /** Whether the sheet is open. */
   open: boolean
+  /** The record shown; `null` renders the not-found state under `labels.fallbackTitle`. */
   record: RecordPreview11Record | null
+  /** Load state of the record; the sheet renders its loading, error and not-found states from it. Defaults to ready. */
   status?: RecordPreviewStatus
+  /** IANA time zone that formats instants; defaults to the viewer zone. */
   timeZone?: string
 }

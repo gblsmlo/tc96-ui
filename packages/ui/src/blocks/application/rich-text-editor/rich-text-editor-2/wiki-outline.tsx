@@ -44,9 +44,13 @@ function useOutline(): { items: OutlineItem[]; jump: (index: number) => void } {
   return { items, jump }
 }
 
+/** The heading outline as a rail beside the page, for wide screens. */
 export function WikiOutlineRail({
   labels,
-}: Readonly<{ labels: RichTextEditor2Labels }>) {
+}: Readonly<{
+  /** The texts of the block, already resolved with their defaults. */
+  labels: RichTextEditor2Labels
+}>) {
   const { items, jump } = useOutline()
   if (items.length === 0) return null
 
@@ -92,9 +96,13 @@ export function WikiOutlineRail({
   )
 }
 
+/** The heading outline in a popover, for narrow screens. */
 export function WikiOutlinePopover({
   labels,
-}: Readonly<{ labels: RichTextEditor2Labels }>) {
+}: Readonly<{
+  /** The texts of the block, already resolved with their defaults. */
+  labels: RichTextEditor2Labels
+}>) {
   const { items, jump } = useOutline()
   const [open, setOpen] = useState(false)
 

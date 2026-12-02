@@ -4,7 +4,20 @@ import { TableLoadSkeleton } from '../../shared/table/table-load-state'
 const kpis = ['a', 'b', 'c', 'd', 'e', 'f']
 const rows = ['a', 'b', 'c', 'd', 'e', 'f']
 
-export function Marketing2Skeleton({ label }: Readonly<{ label: string }>) {
+/**
+ * Loading placeholder of `Marketing2`: skeleton shapes laid out like its
+ * content, announced to screen readers with `label`. `Marketing2` renders it
+ * while `pending` is set.
+ */
+export function Marketing2Skeleton({
+  label,
+}: Readonly<{
+  /**
+   * Accessible name announced while the skeleton is shown; the block passes
+   * `labels.loading`.
+   */
+  label: string
+}>) {
   return (
     <TableLoadSkeleton className="grid gap-4" label={label}>
       <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-3 xl:grid-cols-6">

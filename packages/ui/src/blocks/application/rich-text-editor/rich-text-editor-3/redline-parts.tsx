@@ -11,23 +11,43 @@ import {
 import type { RichTextEditor3Labels } from './types'
 
 export interface RedlineReviewPanelProps {
+  /** Id of the change that is highlighted, if any. */
   activeId: string | null
+  /** The pending changes, in document order. */
   changes: readonly SuggestionChange[]
+  /** Formats the time of a change; defaults to a numeric date and time. */
   formatTime?: ((date: Date) => string) | undefined
+  /** The texts of the block, already resolved with their defaults. */
   labels: RichTextEditor3Labels
+  /** Called with the change id when its accept button is pressed. */
   onAccept: (id: string) => void
+  /** Called when the accept-all action is confirmed. */
   onAcceptAll: () => void
+  /** Called with the change id when its reject button is pressed. */
   onReject: (id: string) => void
+  /** Called when the reject-all action is confirmed. */
   onRejectAll: () => void
+  /**
+   * Called with the change id when its card is selected, to scroll the editor to it.
+   */
   onSelect: (id: string) => void
+  /** Called with `1` or `-1` to move to the next or previous change. */
   onStep: (direction: 1 | -1) => void
+  /** Called with the view the reader picked. */
   onViewChange: (view: SuggestionView) => void
+  /** Shows the panel title row. */
   showTitle: boolean
+  /**
+   * The suggestion view in effect: all changes, the final text or the original text.
+   */
   view: SuggestionView
 }
 
 const views: readonly SuggestionView[] = ['all', 'final', 'original']
 
+/**
+ * The review panel of `RichTextEditor3`: the change list with a view switch, previous and next, and the accept-all and reject-all actions.
+ */
 export function RedlineReviewPanel({
   activeId,
   changes,

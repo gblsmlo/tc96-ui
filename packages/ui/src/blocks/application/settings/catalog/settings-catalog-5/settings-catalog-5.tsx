@@ -15,6 +15,12 @@ import { defaultSettingsCatalog5Labels } from './labels'
 import { SettingsCatalog5Skeleton } from './settings-catalog-5-skeleton'
 import type { SettingsCatalog5Action, SettingsCatalog5Props } from './types'
 
+/**
+ * Project statuses section: statuses in collapsible groups, each with its icon,
+ * project count and a row menu. Composes `SettingsSection`,
+ * `SettingsCollapsed`, `SettingsRow` and `IconFrame`. It takes prepared data,
+ * calls the handlers and never fetches, filters or stores anything.
+ */
 export function SettingsCatalog5({
   error,
   onRetry,

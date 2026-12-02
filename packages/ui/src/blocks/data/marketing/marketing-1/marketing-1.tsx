@@ -34,6 +34,18 @@ import type {
 
 const defaultPageSizeOptions = [10, 20, 50]
 
+/**
+ * A campaign performance screen on the collection Data Grid: a toolbar that
+ * carries the title, the count and the period, the search, one Configurações
+ * menu and the Exportar and Nova campanha buttons, a band of six indicators
+ * below it, and a grid with the spend, the conversions, an in-cell trend line,
+ * the CPA, the ROAS against its target and the share of new buyers. Reach for
+ * it on an analytics screen where each row carries several metrics to compare.
+ *
+ * It is a section, not a page: it renders no `main` landmark. Numbers arrive
+ * raw and are formatted with `locale` and `currency`; the block sums nothing,
+ * so the indicator band comes from `summary`.
+ */
 export function Marketing1({
   campaigns,
   className,

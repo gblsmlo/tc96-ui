@@ -28,6 +28,11 @@ const isMenu = (item: Navbar12Item): item is Navbar12MenuItem =>
 const linkClassName =
   'flex items-start gap-3 rounded-lg p-2 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring'
 
+/**
+ * Marketing site header with a logo, top-level links and mega menus, a call to
+ * action and a Sheet navigation for small screens. Menus open in a Popover (on
+ * hover when `openOnHover` is set); links are built by `renderLink`.
+ */
 export function Navbar12({
   className,
   cta,

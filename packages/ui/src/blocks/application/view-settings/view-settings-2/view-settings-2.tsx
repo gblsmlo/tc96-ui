@@ -9,6 +9,12 @@ import { countActiveFilters, resolveViewSettingsLabels } from '../shared/labels'
 import { ViewSettingsDisplaySection } from '../shared/view-settings-display-section'
 import type { ViewSettings2Props } from './types'
 
+/**
+ * The view settings menu of `ViewSettings1` with layout tabs in one row above
+ * the sections. Composes `ViewSettings`, `ViewSettingsFilterSection` and
+ * `MenuSeparator`. It keeps no state; the app controls the mode, density, sort
+ * and filters.
+ */
 export function ViewSettings2<TMode extends string, TSort extends string>({
   className,
   density,

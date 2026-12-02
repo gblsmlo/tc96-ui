@@ -35,6 +35,7 @@ function DetailRow({
   )
 }
 
+/** Delivery card in a framed card with a title, an optional actions menu and rows for address, duration and tracking, plus optional notes. Composes `CardFrame`, `Card`, `IconFrame` and a menu. It shows its skeleton while there is no delivery and no error. It never fetches or persists; the app passes the delivery and handles `onActionSelect`. */
 export function Card9({
   actions,
   className,

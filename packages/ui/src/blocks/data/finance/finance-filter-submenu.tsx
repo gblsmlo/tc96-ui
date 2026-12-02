@@ -21,13 +21,21 @@ export interface FinanceMultiFilterOption {
 }
 
 export interface FinanceMultiFilterSubmenuProps {
+  /** Label of the option that clears the filter. */
   allLabel: string
+  /** Icon rendered before the text. */
   icon: PhosphorIcon
+  /** Accessible name of the element. */
   label: string
+  /** Shows the loading state. */
   loading?: boolean
+  /** Called with the new value when the user changes it. */
   onValueChange: (ids: string[]) => void
+  /** Options of the control as `{ id, label }` items. */
   options: readonly FinanceMultiFilterOption[]
+  /** Short text summarizing the value. */
   summary: (count: number) => string
+  /** The current value. */
   value: readonly string[]
 }
 
@@ -43,6 +51,7 @@ const groupsOf = (options: readonly FinanceMultiFilterOption[]) => {
   return groups
 }
 
+/** Filter submenu of the `Finance` toolbar: several choices of a catalog. Reports the choice through `onChange`; it never filters. */
 export function FinanceMultiFilterSubmenu({
   allLabel,
   icon: Icon,
@@ -131,15 +140,23 @@ export function FinanceMultiFilterSubmenu({
 export const financeAllValue = '__all__'
 
 export interface FinanceSingleFilterSubmenuProps {
+  /** Label of the option that clears the filter. */
   allLabel?: string
+  /** Icon rendered before the text. */
   icon: PhosphorIcon
+  /** Accessible name of the element. */
   label: string
+  /** Shows the loading state. */
   loading?: boolean
+  /** Called with the new value when the user changes it. */
   onValueChange: (id: string | null) => void
+  /** Options of the control as `{ id, label }` items. */
   options: readonly { icon?: PropertyIcon; id: string; label: string }[]
+  /** The current value. */
   value: string | null
 }
 
+/** Filter submenu of the `Finance` toolbar: one choice of a catalog. Reports the choice through `onChange`; it never filters. */
 export function FinanceSingleFilterSubmenu({
   allLabel,
   icon: Icon,

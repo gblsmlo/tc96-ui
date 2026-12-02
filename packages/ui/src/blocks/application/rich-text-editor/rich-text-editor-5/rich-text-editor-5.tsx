@@ -54,6 +54,9 @@ function SelectionWatcher({
   return null
 }
 
+/**
+ * A plan page with an assistant: a rich text editor beside a chat dock that runs tasks (summary, spelling, checklist, owners, questions), streams steps and edits into the document as suggestions, and lists findings. Composes the `RichTextEditor` pattern with COSS `Button` and `Badge`. The assistant is a `planner` function; the default is local and the block never calls a model.
+ */
 export function RichTextEditor5({
   author,
   className,

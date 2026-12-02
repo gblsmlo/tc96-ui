@@ -1,0 +1,33 @@
+{
+  "block": "application/record-properties/record-properties-3",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordProperties3",
+      "from": "@tc96/ui/blocks/application/record-properties/record-properties-3"
+    },
+    {
+      "id": "RecordGroupRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Skeleton",
+      "from": "@tc96/ui/skeleton"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordProperties3",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupRow",
+      "child": "Skeleton",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-properties-recordproperties3--default"
+}

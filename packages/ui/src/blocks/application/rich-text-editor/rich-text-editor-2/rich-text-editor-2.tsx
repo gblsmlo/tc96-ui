@@ -28,6 +28,9 @@ const defaultSettings: RichTextEditor2Settings = {
   smallText: false,
 }
 
+/**
+ * A wiki page: a rich text editor with `@` mentions, a heading outline, table controls and page settings (full width, small text, lock). Composes the `RichTextEditor` pattern with a COSS `AlertDialog` to confirm table removal. It never persists: `onSave` and the navbar belong to the consumer.
+ */
 export function RichTextEditor2({
   className,
   defaultSettings: settingsProp,

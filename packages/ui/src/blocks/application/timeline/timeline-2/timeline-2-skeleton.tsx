@@ -18,11 +18,24 @@ function SkeletonRelease({ last }: Readonly<{ last?: boolean }>) {
   )
 }
 
+/** Props of `Timeline2Skeleton`. */
+interface Timeline2SkeletonProps {
+  /** Merged into the root classes. */
+  className?: string
+  /** Accessible name of the skeleton. */
+  label: string
+  /** Heading shown above the placeholder rows. */
+  title: string
+}
+
+/**
+ * The loading placeholder of `Timeline2`, built from skeleton rows. It carries no data.
+ */
 export function Timeline2Skeleton({
   className,
   label,
   title,
-}: Readonly<{ className?: string; label: string; title: string }>) {
+}: Readonly<Timeline2SkeletonProps>) {
   return (
     <section
       aria-busy="true"

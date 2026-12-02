@@ -67,6 +67,12 @@ const toCommandGroups = (groups: Navbar3RouteGroup[]): CommandRouteGroup[] =>
     }))
     .filter((group) => group.items.length)
 
+/**
+ * Application header with a logo slot, a command palette search over route
+ * groups (opened with the search button or Cmd/Ctrl+K), a notifications
+ * popover and a user menu. Composes Command, Popover, Menu, Avatar, Badge and
+ * Kbd; navigation is delegated to `onNavigate`.
+ */
 export function Navbar3({
   className,
   labels,

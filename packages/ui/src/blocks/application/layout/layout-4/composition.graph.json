@@ -1,0 +1,23 @@
+{
+  "block": "application/layout/layout-4",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Layout4",
+      "from": "@tc96/ui/blocks/application/layout/layout-4"
+    },
+    {
+      "id": "ScrollArea",
+      "from": "@tc96/ui/scroll-area"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Layout4",
+      "child": "ScrollArea",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-layout-layout4--default"
+}

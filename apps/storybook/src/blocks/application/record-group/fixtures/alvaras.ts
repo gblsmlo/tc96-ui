@@ -89,9 +89,6 @@ export const alvaras: readonly RecordGroupFinance5Alvara[] = [
   },
 ]
 
-export const alvaraStatusOf = (alvara: RecordGroupFinance5Alvara) =>
-  alvara.reversal ? 'reversed' : 'active'
-
 export const alvaraFilters: readonly RecordGroupFilterField[] = [
   {
     allLabel: 'Todas as situações',
@@ -108,12 +105,3 @@ export const alvaraSortOptions: readonly RecordGroupFilterOption[] = [
   { label: 'Mais recentes', value: 'newest' },
   { label: 'Mais antigos', value: 'oldest' },
 ]
-
-export const compareAlvaras = (
-  a: RecordGroupFinance5Alvara,
-  b: RecordGroupFinance5Alvara,
-  sort: string,
-) =>
-  sort === 'oldest'
-    ? a.receivedAt.localeCompare(b.receivedAt)
-    : b.receivedAt.localeCompare(a.receivedAt)

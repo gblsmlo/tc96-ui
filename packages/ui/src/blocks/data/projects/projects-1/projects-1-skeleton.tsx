@@ -4,7 +4,20 @@ import { GridLoadSkeleton } from '../../shared/grid/grid-load-state'
 const tabs = ['all', 'active', 'backlog']
 const rows = ['a', 'b', 'c', 'd', 'e']
 
-export function Projects1Skeleton({ label }: Readonly<{ label: string }>) {
+/**
+ * Loading placeholder of `Projects1`: skeleton shapes laid out like its
+ * content, announced to screen readers with `label`. `Projects1` renders it
+ * while `pending` is set.
+ */
+export function Projects1Skeleton({
+  label,
+}: Readonly<{
+  /**
+   * Accessible name announced while the skeleton is shown; the block passes
+   * `labels.loading`.
+   */
+  label: string
+}>) {
   return (
     <GridLoadSkeleton className="grid gap-4" label={label}>
       <div className="flex items-center gap-4 border-b pb-2">

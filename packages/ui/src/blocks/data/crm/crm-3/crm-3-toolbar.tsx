@@ -56,28 +56,51 @@ import type {
 } from './types'
 
 export interface Crm3ToolbarProps {
+  /** Whether archived records show: `null` or `exclude` hides them. */
   archivedFilter: Crm3Archived | null
+  /** The grouping of the records; `null` means no grouping. The block keeps it locally when absent. */
   groupBy: Crm3GroupBy
+  /** Texts the component shows; any key left out keeps its pt-BR default. */
   labels: Crm3Labels
+  /** Shows the loading state. */
   loading: boolean
+  /** The active layout. The block keeps it locally when absent. */
   mode: Crm3Mode
+  /** Called with the new archived filter when the user changes it. */
   onArchivedFilterChange?: (archived: Crm3Archived | null) => void
+  /** Called when the user clicks the primary create action; the action shows only when set. */
   onCreate?: () => void
+  /** Called with the new grouping when the user changes it. */
   onGroupByChange: (groupBy: Crm3GroupBy) => void
+  /** Called with the new layout when the user changes it. */
   onModeChange: (mode: Crm3Mode) => void
+  /** Called with the new origin filter when the user changes it. */
   onOriginFilterChange?: (origin: Crm3Origin | null) => void
+  /** Called with the new owner id, or `null`, when the user changes the owner filter. */
   onOwnerFilterChange?: (ownerId: string | null) => void
+  /** Called with the new sort when the user changes it. */
   onSortChange?: (sort: Crm3Sort) => void
+  /** Called with the new stage filter when the user changes it. */
   onStageFilterChange?: (stageId: string | null) => void
+  /** Called with the new tag filter when the user changes it. */
   onTagFilterChange?: (tagIds: string[]) => void
+  /** The active origin filter. */
   originFilter: Crm3Origin | null
+  /** Id of the owner the list is filtered by; `null` means every owner. */
   ownerFilter: string | null
+  /** Owner catalog for the Responsável filter and the owner cells. */
   owners: readonly Crm3Person[]
+  /** The active sort; `null` means the default order. The block keeps it locally when absent. */
   sort: Crm3Sort
+  /** Stages the list is filtered by; empty means every stage. */
   stageFilter: string | null
+  /** Stage catalog: one board column per active stage. */
   stages: readonly Crm3Stage[]
+  /** Ids of the tags the list is filtered by; empty means no filter. */
   tagFilter: readonly string[]
+  /** Tag catalog for the Tags column and the tag filter. */
   tags: readonly Crm3Option[]
+  /** Props of the view switcher; the switcher renders only when set. */
   viewSwitcher: ReactNode
 }
 
@@ -177,6 +200,7 @@ function Crm3RadioMenu<TValue extends string>({
   )
 }
 
+/** Toolbar of `Crm3`: composes the collection toolbar, the view settings menu and the primary action. Reports every change through its callbacks; it never filters or fetches. */
 export function Crm3Toolbar({
   archivedFilter,
   groupBy,

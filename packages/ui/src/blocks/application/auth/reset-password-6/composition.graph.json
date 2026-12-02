@@ -1,0 +1,63 @@
+{
+  "block": "application/auth/reset-password-6",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "ResetPassword6",
+      "from": "@tc96/ui/blocks/application/auth/reset-password-6"
+    },
+    {
+      "id": "AuthPasswordFeedback",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-password-feedback"
+    },
+    {
+      "id": "AuthPasswordField",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-password-field"
+    },
+    {
+      "id": "AuthSplitLayout",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-split-layout"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Form",
+      "from": "@tc96/ui/form"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Form",
+      "child": "AuthPasswordFeedback",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "AuthPasswordField",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ResetPassword6",
+      "child": "AuthSplitLayout",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AuthSplitLayout",
+      "child": "Form",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-auth-resetpassword-resetpassword6--default"
+}

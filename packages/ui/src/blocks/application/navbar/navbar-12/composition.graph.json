@@ -1,0 +1,151 @@
+{
+  "block": "application/navbar/navbar-12",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Navbar12",
+      "from": "@tc96/ui/blocks/application/navbar/navbar-12"
+    },
+    {
+      "id": "Popover",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "PopoverTrigger",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "PopoverPopup",
+      "from": "@tc96/ui/popover"
+    },
+    {
+      "id": "MenuGroup",
+      "from": "@tc96/ui/menu"
+    },
+    {
+      "id": "Sheet",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "SheetTrigger",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "SheetPopup",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "SheetHeader",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "SheetTitle",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "SheetPanel",
+      "from": "@tc96/ui/sheet"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Navbar12",
+      "child": "Popover",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Popover",
+      "child": "PopoverTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PopoverTrigger",
+      "child": "Button",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Popover",
+      "child": "PopoverPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PopoverPopup",
+      "child": "MenuGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar12",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar12",
+      "child": "Sheet",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Sheet",
+      "child": "SheetTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SheetTrigger",
+      "child": "Button",
+      "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Sheet",
+      "child": "SheetPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SheetPopup",
+      "child": "SheetHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SheetHeader",
+      "child": "SheetTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SheetPopup",
+      "child": "SheetPanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SheetPanel",
+      "child": "MenuGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar12",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-navbar-navbar12--default"
+}

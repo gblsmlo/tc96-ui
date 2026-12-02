@@ -20,7 +20,9 @@ export interface DocsException {
 const formatRoots = [
   'apps/storybook/src/primitives',
   'apps/storybook/src/patterns',
+  'apps/storybook/src/blocks',
 ]
+const blocksDirectory = 'packages/ui/src/blocks'
 const componentsDirectory = 'packages/ui/src/components'
 const manifestPath = 'packages/ui/ui.manifest.json'
 const exceptionsPath = 'scripts/docs-format-exceptions.json'
@@ -225,18 +227,87 @@ export async function findMissingJsDoc(files: readonly string[]) {
   return found.flat()
 }
 
+/** Members of every exported `*Props` interface or type literal of a block file. */
+export function findPropsWithoutJsDoc(file: string, source: string) {
+  const sourceFile = ts.createSourceFile(
+    file,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+  )
+  const found: DocsViolation[] = []
+  const check = (members: ts.NodeArray<ts.TypeElement>, owner: string) => {
+    for (const member of members) {
+      if (!ts.isPropertySignature(member) && !ts.isMethodSignature(member))
+        continue
+      if (hasJsDoc(member)) continue
+      found.push({
+        file,
+        line:
+          sourceFile.getLineAndCharacterOfPosition(member.getStart(sourceFile))
+            .line + 1,
+        rule: 'jsdoc',
+        message: `${owner}: prop "${member.name.getText(sourceFile)}" has no JSDoc`,
+      })
+    }
+  }
+  for (const statement of sourceFile.statements) {
+    if (!isExported(statement)) continue
+    if (
+      ts.isInterfaceDeclaration(statement) &&
+      statement.name.text.endsWith('Props')
+    )
+      check(statement.members, statement.name.text)
+    if (
+      ts.isTypeAliasDeclaration(statement) &&
+      statement.name.text.endsWith('Props') &&
+      ts.isTypeLiteralNode(statement.type)
+    )
+      check(statement.type.members, statement.name.text)
+  }
+  return found
+}
+
+async function blockSourceFiles(directory: string): Promise<string[]> {
+  if (!existsSync(directory)) return []
+  const files: string[] = []
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name)
+    if (entry.isDirectory()) files.push(...(await blockSourceFiles(path)))
+    else if (/\.tsx?$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name))
+      files.push(path)
+  }
+  return files
+}
+
+export async function findBlockJsDoc() {
+  const found: DocsViolation[] = []
+  for (const file of await blockSourceFiles(blocksDirectory)) {
+    const source = await readFile(file, 'utf8')
+    if (file.endsWith('.tsx')) found.push(...findInSource(file, source))
+    found.push(...findPropsWithoutJsDoc(file, source))
+  }
+  return found
+}
+
 if (import.meta.main) {
   const exceptions = JSON.parse(
     await readFile(exceptionsPath, 'utf8'),
   ) as DocsException[]
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
   const sources = await manifestComponentFiles(manifest, componentsDirectory)
+  const only = process.argv.slice(2).filter((arg) => !arg.startsWith('-'))
   const found = withoutExceptions(
     [
       ...(await findLegacyFormat(formatRoots)),
       ...(await findMissingJsDoc(sources)),
+      ...(await findBlockJsDoc()),
     ],
     exceptions,
+  ).filter(
+    ({ file }) =>
+      !only.length || only.some((prefix) => file.startsWith(prefix)),
   )
   for (const { file, line, message } of found)
     console.error(`${file}${line ? `:${line}` : ''} ${message}`)

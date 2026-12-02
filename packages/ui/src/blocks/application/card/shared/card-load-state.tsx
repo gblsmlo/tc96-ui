@@ -4,11 +4,19 @@ import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 import type { CardLoadLabels, CardLoadProps } from './types'
 
+/** Busy wrapper (`output` with `aria-busy`) that every card skeleton renders its placeholder shapes inside. */
 export function CardSkeleton({
   children,
   className,
   label,
-}: Readonly<{ children: ReactNode; className?: string; label: string }>) {
+}: Readonly<{
+  /** Placeholder shapes of the card. */
+  children: ReactNode
+  /** Extra classes merged into the wrapper. */
+  className?: string
+  /** Accessible name announced while the skeleton is busy. */
+  label: string
+}>) {
   return (
     <output
       aria-busy="true"

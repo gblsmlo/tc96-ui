@@ -107,18 +107,57 @@ export type Team2LabelsOverride = Partial<
 }
 
 export interface Team2Props extends TableFormatProps, TableLoadProps {
+  /** Merged into the root classes. */
   className?: string
+  /**
+   * Controls the visible columns; a column is hidden only when its value is
+   * `false`.
+   */
   columnVisibility?: Team2ColumnVisibility
+  /**
+   * The row height: `short`, `medium`, `tall` or `extra-tall`. Controlled only
+   * with `onDensityChange`.
+   */
   density?: Team2Density
+  /**
+   * Overrides the texts of the block; `columns`, `densities`, `presence` and
+   * `priorities` merge key by key. Keep the object stable, because the columns
+   * are rebuilt when it changes.
+   */
   labels?: Team2LabelsOverride
+  /** The rows. Keep the array stable between renders. */
   members: Team2Member[]
+  /** Called once per change, from the Propriedades exibidas submenu. */
   onColumnVisibilityChange?: (visibility: Team2ColumnVisibility) => void
+  /** Called when the Altura das linhas submenu changes the density. */
   onDensityChange?: (density: Team2Density) => void
+  /**
+   * Called by Salvar preferência with the sort, the full column visibility, the
+   * density and `showPaused`; the item renders only with it.
+   */
   onSave?: (settings: Team2Settings) => void
+  /**
+   * The item renders only with this callback. The block does not filter
+   * `members`.
+   */
   onShowPausedChange?: (showPaused: boolean) => void
+  /**
+   * Called once per sort change, from the Ordenação submenu; the table has no
+   * column menu.
+   */
   onSortChange?: (sort: Team2Sort | null) => void
+  /** Initial rows per page of the footer. */
   pageSize?: number
+  /**
+   * The choices of the Linhas por página selector; `pageSize` joins them when
+   * it is not listed.
+   */
   pageSizeOptions?: readonly number[]
+  /** The state of the Mostrar membros pausados item. */
   showPaused?: boolean
+  /**
+   * Controls the sort. When it changes the table follows it; without it the
+   * table sorts locally.
+   */
   sort?: Team2Sort | null
 }

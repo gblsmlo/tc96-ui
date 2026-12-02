@@ -55,7 +55,9 @@ export type LegalCollectionProps<
   'onCreate'
 > &
   LegalMatterExtraProps & {
+    /** The context definition: its columns, views, sorts, stage and bulk actions. */
     definition: LegalDefinition<TRecord, TColumn, TView, TSort>
+    /** Called when the user clicks the primary create action; the action shows only when set. */
     onCreate?: (kind: string | null) => void
   }
 
@@ -71,6 +73,7 @@ function fieldOf<TRecord extends LegalRecordBase, TColumn extends string>(
   return definition.fields[id as Exclude<TColumn, 'title'>]
 }
 
+/** The collection shared by every legal context: it wires one context definition (columns, views, sorts, stage and bulk actions) into the shared data collection, toolbar and skeleton. Internal to `Legal`; it never fetches or filters. */
 export function LegalCollection<
   TContext extends LegalContext,
   TRecord extends LegalRecordBase,

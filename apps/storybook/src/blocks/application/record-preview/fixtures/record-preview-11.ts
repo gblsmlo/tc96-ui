@@ -65,17 +65,3 @@ export const failedRunRecord: RecordPreview11Record = {
   startedAt: '2026-12-09T13:01:05.000Z',
   state: 'dead',
 }
-
-export const doneRunRecord: RecordPreview11Record = {
-  createdAt: '2026-12-08T13:00:00.000Z',
-  duration: '48 s',
-  error: null,
-  failureId: null,
-  finishedAt: '2026-12-08T13:00:53.000Z',
-  id: 'run_501',
-  kind: 'oab-lookup',
-  movements: 12,
-  publications: 4,
-  startedAt: '2026-12-08T13:00:05.000Z',
-  state: 'done',
-}

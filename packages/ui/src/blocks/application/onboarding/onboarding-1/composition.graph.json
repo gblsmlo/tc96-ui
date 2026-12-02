@@ -1,0 +1,33 @@
+{
+  "block": "application/onboarding/onboarding-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Onboarding1",
+      "from": "@tc96/ui/blocks/application/onboarding/onboarding-1"
+    },
+    {
+      "id": "Wizard",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "WizardFooter",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Onboarding1",
+      "child": "Wizard",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Wizard",
+      "child": "WizardFooter",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-onboarding-onboarding1--default"
+}

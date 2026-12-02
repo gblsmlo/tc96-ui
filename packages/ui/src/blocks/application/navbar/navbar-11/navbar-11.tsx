@@ -20,6 +20,10 @@ import type { ReactElement } from 'react'
 import { defaultNavbar11Labels } from './labels'
 import type { Navbar11Props } from './types'
 
+/**
+ * Documentation header with the brand, section tabs, a source switcher, a
+ * version badge and an avatar menu. Composes Tabs, Menu, Badge and Avatar.
+ */
 export function Navbar11({
   className,
   labels: labelsProp,

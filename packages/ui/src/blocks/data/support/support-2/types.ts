@@ -139,32 +139,78 @@ export interface Support2Props
   extends TableFormatProps,
     TableLoadProps,
     TableViewProps {
+  /** Merged into the root classes. */
   className?: string
+  /**
+   * Controls the visible columns; a column is hidden only when its value is
+   * `false`.
+   */
   columnVisibility?: Support2ColumnVisibility
+  /** Row height. */
   density?: Support2Density
+  /**
+   * Overrides the texts of the block; `columns`, `priorities`, `queues` and
+   * `statuses` merge key by key. Keep the object stable, because the columns
+   * are rebuilt when it changes.
+   */
   labels?: Support2LabelsOverride
+  /**
+   * Called by an owner of Atribuir responsável; the item renders only with it
+   * and at least one owner.
+   */
   onAssignOwner?: (ticketIds: string[], ownerId: string) => void
+  /** Called once per change, from Exibição > Colunas. */
   onColumnVisibilityChange?: (visibility: Support2ColumnVisibility) => void
+  /** Renders the Novo chamado button. */
   onCreate?: () => void
+  /**
+   * With it, `density` is controlled and Exibição > Altura das linhas reports
+   * here.
+   */
   onDensityChange?: (density: Support2Density) => void
+  /** Renders the Exportar CSV button. */
   onExport?: () => void
+  /** Called by the footer selector; the page goes back to the first. */
   onPageSizeChange?: (pageSize: number) => void
+  /** Called by the queue filter and by Limpar filtros. */
   onQueueChange?: (queue: Support2Queue | null) => void
+  /** The row menu column renders only with it and a non-empty `rowActions`. */
   onRowAction?: (actionId: string, ticketId: string) => void
+  /** Renders Salvar visão at the end of Exibição. */
   onSaveView?: () => void
+  /** Called on every keystroke of the search. */
   onSearchChange?: (search: string) => void
+  /** Called on every selection change, Limpar seleção included. */
   onSelectedIdsChange?: (ticketIds: string[]) => void
+  /**
+   * Called once per sort change, from Exibição > Ordenação; the table has no
+   * column menu.
+   */
   onSortChange?: (sort: Support2Sort | null) => void
+  /** Called by the status filter and by Limpar filtros. */
   onStatusChange?: (status: Support2Status | null) => void
+  /** Called by a status of Atualizar status; the item renders only with it. */
   onStatusUpdate?: (ticketIds: string[], status: Support2Status) => void
+  /** The items of the Atribuir responsável submenu of the `ActionBar`. */
   owners?: Support2Person[]
+  /** Controls the rows per page. */
   pageSize?: number
+  /** The options of Linhas por página. */
   pageSizeOptions?: readonly number[]
+  /** Controls the queue filter of Exibição > Fila; `null` is Todas as filas. */
   queue?: Support2Queue | null
+  /** The items of the row menu. */
   rowActions?: Support2RowAction[]
+  /** Controls the search text; without it the table keeps it. */
   search?: string
+  /** Controls the selected ticket ids. */
   selectedIds?: string[]
+  /** Controls the sort. */
   sort?: Support2Sort | null
+  /**
+   * Controls the status filter of Exibição > Status; `null` is Todos os status.
+   */
   status?: Support2Status | null
+  /** The rows. Keep the array stable between renders. */
   tickets: Support2Ticket[]
 }

@@ -11,6 +11,7 @@ import type { Card5Props, Card5Shortcut } from './types'
 const tileClassName =
   'flex flex-1 flex-col items-start gap-3 rounded-[inherit] p-5 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring'
 
+/** Grid of shortcut tiles; a tile with `href` renders as a link and one without renders as a button that calls `onSelect`. An empty list shows an empty state surface. Composes `WidgetShell`, `IconFrame` and `StateSurface`. It never fetches or navigates by itself; the app passes the shortcuts and the link renderer. */
 export function Card5({
   error,
   onRetry,

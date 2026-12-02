@@ -28,18 +28,36 @@ import type {
 } from './types'
 
 export interface Support2ToolbarProps {
+  /** Resolved texts of the block, with every key present. */
   labels: Support2Labels
+  /** Content of the toolbar left slot: the heading of the block. */
   left: ReactNode
+  /** Renders the primary create button; called when it is pressed. */
   onCreate?: () => void
+  /** Renders the Exportar CSV button. */
   onExport?: () => void
+  /** Called with the chosen queue, or `null` to show every queue. */
   onQueueChange: (queue: Support2Queue | null) => void
+  /** Renders Salvar visualização; called when it is chosen. */
   onSaveView?: () => void
+  /** Called with the chosen status, or `null` to show every status. */
   onStatusChange: (status: Support2Status | null) => void
+  /** The active queue; `null` for every queue. */
   queue: Support2Queue | null
+  /** The active status filter; `null` for every status. */
   status: Support2Status | null
+  /**
+   * The table instance whose sort, columns, density and filters the toolbar
+   * menus read and change.
+   */
   table: DataTableTable<Support2Ticket>
 }
 
+/**
+ * Toolbar of `Support2`: the heading on the left and the controls (search, view
+ * settings menu and the action buttons) on the right. The block builds it from
+ * its own props, so it is not meant to be mounted alone.
+ */
 export function Support2Toolbar({
   labels,
   left,

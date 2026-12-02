@@ -38,6 +38,12 @@ import { Fragment, type ReactElement } from 'react'
 import { defaultNavbar6Labels } from './labels'
 import type { Navbar6Props } from './types'
 
+/**
+ * Board header with a breadcrumb trail, a collaborator avatar stack, sort and
+ * filter menus, an invite button and an overflow menu. Every control renders
+ * only when its props are provided; sorting and filtering are controlled by
+ * the consumer.
+ */
 export function Navbar6({
   breadcrumb,
   className,

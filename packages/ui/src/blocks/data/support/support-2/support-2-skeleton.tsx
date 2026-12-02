@@ -4,7 +4,20 @@ import { TableLoadSkeleton } from '../../shared/table/table-load-state'
 const rows = ['a', 'b', 'c', 'd', 'e', 'f']
 const grid = 'grid grid-cols-[1.5rem_3fr_2fr_1fr_1fr_1.5fr_1fr] gap-4'
 
-export function Support2Skeleton({ label }: Readonly<{ label: string }>) {
+/**
+ * Loading placeholder of `Support2`: skeleton shapes laid out like its content,
+ * announced to screen readers with `label`. `Support2` renders it while
+ * `pending` is set.
+ */
+export function Support2Skeleton({
+  label,
+}: Readonly<{
+  /**
+   * Accessible name announced while the skeleton is shown; the block passes
+   * `labels.loading`.
+   */
+  label: string
+}>) {
   return (
     <TableLoadSkeleton className="grid gap-4" label={label}>
       <div className="flex items-center justify-between gap-2">

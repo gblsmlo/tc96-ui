@@ -7,6 +7,12 @@ import { MagicLinkForm } from './magic-link-form'
 import { TestimonialAside } from './testimonial-aside'
 import type { Login9Props } from './types'
 
+/**
+ * Passwordless sign-in page in two panes: a magic-link e-mail form on one side
+ * and a testimonial aside, with a rating and an optional brand strip, on the
+ * other. Composed of `MagicLinkForm` and `TestimonialAside` (Avatar). It never
+ * sends the link.
+ */
 export function Login9({
   brands,
   brandsLabel,

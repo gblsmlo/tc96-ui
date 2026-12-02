@@ -39,11 +39,15 @@ export function formatDocuments2Updated(
   return formatDate(date, 'date', { locale, timeZone })
 }
 
+/** Renders the type icon of a `Documents2` record. Takes prepared values and never fetches. */
 export function Documents2TypeIcon({
   context,
   item,
   size = 'xs',
-}: FieldProps & { size?: IconFrameSize }) {
+}: FieldProps & {
+  /** Size of the element. */
+  size?: IconFrameSize
+}) {
   const TypeIcon = documents2TypeIcons[item.type]
   return (
     <IconFrame
@@ -57,6 +61,7 @@ export function Documents2TypeIcon({
   )
 }
 
+/** Renders the pinned mark of a `Documents2` record. Takes prepared values and never fetches. */
 export function Documents2PinnedMark({ context, item }: FieldProps) {
   if (!item.pinned) return null
   return (
@@ -71,11 +76,15 @@ export function Documents2PinnedMark({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the owner value of a `Documents2` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents2OwnerField({
   avatarOnly,
   context,
   item,
-}: FieldProps & { avatarOnly?: boolean }) {
+}: FieldProps & {
+  /** Shows only the avatar, without the name. */
+  avatarOnly?: boolean
+}) {
   const { labels, people } = context
   return (
     <DataOwner
@@ -88,6 +97,7 @@ export function Documents2OwnerField({
   )
 }
 
+/** Renders the updated value of a `Documents2` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents2UpdatedField({ context, item }: FieldProps) {
   const { locale, timeZone } = context
   return (
@@ -100,6 +110,7 @@ export function Documents2UpdatedField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the size value of a `Documents2` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents2SizeField({ context, item }: FieldProps) {
   return (
     <span
@@ -114,6 +125,7 @@ export function Documents2SizeField({ context, item }: FieldProps) {
   )
 }
 
+/** Renders the type value of a `Documents2` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function Documents2TypeField({ context, item }: FieldProps) {
   const TypeIcon = documents2TypeIcons[item.type]
   return (

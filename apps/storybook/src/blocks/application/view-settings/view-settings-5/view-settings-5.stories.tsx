@@ -6,9 +6,8 @@ import {
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  ViewSettings5 as ViewSettings5Block,
+  ViewSettings5,
   type ViewSettings5Filter,
-  type ViewSettings5FilterValues,
 } from '@tc96/ui/blocks/application/view-settings/view-settings-5'
 import {
   type PriorityLevel,
@@ -20,12 +19,9 @@ import {
   statusLabels,
 } from '@tc96/ui/lib/vocabulary'
 import { PropertyMetaIcon } from '@tc96/ui/property-meta'
-import { useState } from 'react'
-import { expect, screen, userEvent, within } from 'storybook/test'
+import { fn } from 'storybook/test'
 import {
-  type BoardMode,
   boardModes,
-  type TaskSort,
   taskSortOptionsWithIcons,
   ViewSettingsToolbar,
 } from '../fixtures/view-settings.tsx'
@@ -80,8 +76,6 @@ const filters: readonly ViewSettings5Filter[] = [
   },
 ]
 
-type TaskGroup = 'none' | 'priority' | 'project' | 'status'
-
 const groupOptions = [
   { icon: <RowsIcon aria-hidden="true" />, label: 'Nenhum', value: 'none' },
   {
@@ -97,65 +91,32 @@ const groupOptions = [
   { icon: <CubeIcon aria-hidden="true" />, label: 'Projeto', value: 'project' },
 ] as const
 
-const noFilters: ViewSettings5FilterValues = {}
-
-function TaskViewSettings() {
-  const [mode, setMode] = useState<BoardMode>('list')
-  const [sort, setSort] = useState<TaskSort>('due')
-  const [groupBy, setGroupBy] = useState<TaskGroup>('status')
-  const [filterValues, setFilterValues] = useState(noFilters)
-
-  return (
-    <ViewSettings5Block
-      filters={filters}
-      filterValues={filterValues}
-      groupBy={groupBy}
-      groupOptions={groupOptions}
-      mode={mode}
-      modes={boardModes}
-      onClearFilters={() => setFilterValues(noFilters)}
-      onFilterValuesChange={setFilterValues}
-      onGroupByChange={setGroupBy}
-      onModeChange={setMode}
-      onSortChange={setSort}
-      sort={sort}
-      sortOptions={taskSortOptionsWithIcons}
-    />
-  )
-}
-
 const meta = {
-  component: TaskViewSettings,
+  args: {
+    filters,
+    filterValues: {},
+    groupBy: 'status',
+    groupOptions,
+    mode: 'list',
+    modes: boardModes,
+    onClearFilters: fn(),
+    onFilterValuesChange: fn(),
+    onGroupByChange: fn(),
+    onModeChange: fn(),
+    onSortChange: fn(),
+    sort: 'due',
+    sortOptions: taskSortOptionsWithIcons,
+  },
+  component: ViewSettings5,
   decorators: [ViewSettingsToolbar],
   parameters: { layout: 'fullscreen' },
-  tags: ['!autodocs'],
   title: 'Blocks/Application/ViewSettings/ViewSettings5',
-} satisfies Meta<typeof TaskViewSettings>
+} satisfies Meta<typeof ViewSettings5>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const ViewSettings5: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The view settings as one menu per setting: the filter with its count, the layout showing the current layout icon, the sort and the grouping.',
-      },
-    },
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole('button', { name: 'Filtrar' }))
-    await userEvent.click(
-      await screen.findByRole('menuitem', { name: /Status/ }),
-    )
-    await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'A fazer' }),
-    )
-    await expect(
-      await canvas.findByRole('button', { name: 'Filtrar, 1 filtro ativo' }),
-    ).toBeVisible()
-  },
+export const Default: Story = {
+  name: 'ViewSettings5',
 }

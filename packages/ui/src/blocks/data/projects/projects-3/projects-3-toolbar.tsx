@@ -39,31 +39,76 @@ import type {
 } from './types'
 
 export interface Projects3ToolbarProps {
+  /** The Arquivadas filter; `null` and `exclude` hide archived tasks. */
   archivedFilter: Projects3Archived | null
+  /** Id of the person the Responsável filter keeps; `null` when off. */
   assigneeFilter: string | null
+  /**
+   * The options of Responsável in a row, in the filter, in the action bar and
+   * in the grouping.
+   */
   assignees: readonly Projects3Person[]
+  /**
+   * Shows skeleton rows in the Responsável filter submenu while the options
+   * load.
+   */
   assigneesLoading: boolean
+  /** The active grouping, `null` for none. */
   groupBy: Projects3GroupBy | null
+  /** The grouping the Kanban uses: Prioridade or Status. */
   kanbanGroupBy: Projects3KanbanGroupBy
+  /** Resolved texts of the block, with every key present. */
   labels: Projects3Labels
+  /** Content of the toolbar left slot: the heading of the block. */
   left?: ReactNode
+  /**
+   * Whether the data is loading; the toolbar keeps its heading and hides the
+   * controls.
+   */
   loading: boolean
+  /** The layout in use. */
   mode: Projects3Mode
+  /**
+   * Called with the chosen Arquivadas option, or `null` to hide archived tasks.
+   */
   onArchivedFilterChange?: (archived: Projects3Archived | null) => void
+  /**
+   * Renders the Responsável filter; called with the chosen person id, or `null`
+   * to clear it.
+   */
   onAssigneeFilterChange?: (assigneeId: string | null) => void
+  /** Renders the primary create button; called when it is pressed. */
   onCreate?: () => void
+  /** Called when the Agrupamento submenu changes the grouping. */
   onGroupByChange: (groupBy: Projects3GroupBy | null) => void
+  /** Called when the layout tabs change the layout. */
   onModeChange: (mode: Projects3Mode) => void
+  /** Renders Salvar preferência at the end of Exibição; called when chosen. */
   onSavePreference?: () => void
+  /**
+   * Renders the search field; called on submit and when the field is emptied.
+   */
   onSearchChange?: (search: string) => void
+  /** Called when the Ordenação submenu changes the sort. */
   onSortChange?: (sort: Projects3Sort) => void
+  /**
+   * Renders the Status filter; called with the chosen status, or `null` to
+   * clear it.
+   */
   onStatusFilterChange?: (status: Projects3Status | null) => void
+  /** Called with the ids the Tags filter keeps. */
   onTagFilterChange?: (tagIds: string[]) => void
+  /** The text of the search field. */
   search: string
+  /** The active sort. */
   sort: Projects3Sort
+  /** The active Status filter, `null` when off. */
   statusFilter: Projects3Status | null
+  /** Ids of the tags the Tags filter keeps. */
   tagFilter: readonly string[]
+  /** The tag catalog: the tags of a row and the Tags filter. */
   tags: readonly Projects3Option[]
+  /** Shows skeleton rows in the Tags filter submenu while the options load. */
   tagsLoading: boolean
 }
 
@@ -72,6 +117,11 @@ const pick = <TValue extends string>(
   value: string,
 ): TValue | null => values.find((item) => item === value) ?? null
 
+/**
+ * Toolbar of `Projects3`: the heading on the left and the controls (search,
+ * view settings menu and the action buttons) on the right. The block builds it
+ * from its own props, so it is not meant to be mounted alone.
+ */
 export function Projects3Toolbar({
   archivedFilter,
   assigneeFilter,

@@ -12,6 +12,7 @@ import { IconFrame } from '@tc96/ui/icon-frame'
 import { defaultEmptyState4Labels } from './labels'
 import type { EmptyState4Props } from './types'
 
+/** Empty state that asks the user to invite a first teammate: an icon frame, an invite action and a copy-link action. Composes `Empty`, `Button` and `IconFrame`. It never invites or copies: the app handles both callbacks and passes `copied` once the link is on the clipboard. */
 export function EmptyState4({
   className,
   copied = false,

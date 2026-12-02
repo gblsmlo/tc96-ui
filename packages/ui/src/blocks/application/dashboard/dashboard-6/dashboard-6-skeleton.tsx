@@ -5,11 +5,19 @@ import {
   TableSkeleton,
 } from '../shared/dashboard-skeleton-parts'
 
+/** Loading placeholder of Dashboard6. */
 export function Dashboard6Skeleton({
   className,
   label,
   title,
-}: Readonly<{ className?: string; label: string; title: string }>) {
+}: Readonly<{
+  /** Extra classes merged onto the root element. */
+  className?: string
+  /** Accessible name of the element. */
+  label: string
+  /** Document name shown at the start of the bar. */
+  title: string
+}>) {
   return (
     <section
       aria-busy="true"

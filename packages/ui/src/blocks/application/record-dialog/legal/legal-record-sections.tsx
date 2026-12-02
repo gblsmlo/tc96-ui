@@ -64,6 +64,7 @@ interface LegalRecordSectionsProps {
   values: LegalRecordDialogValues
 }
 
+/** Renders the rows of the legal record form grouped in sections with `RecordGroup` and `RecordGroupRow`. Internal to `LegalRecordDialog`. */
 export function LegalRecordSections({
   catalogs,
   labels,

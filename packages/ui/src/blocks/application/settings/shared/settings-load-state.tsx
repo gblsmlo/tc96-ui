@@ -4,8 +4,14 @@ import type { ReactNode } from 'react'
 import { SettingsSkeleton } from './settings-skeleton'
 import type { SettingsLoadLabels, SettingsLoadProps } from './types'
 
+/**
+ * Options of `settingsLoadState`: the load flags, the texts and the skeleton of
+ * the calling block.
+ */
 export interface SettingsLoadStateOptions extends SettingsLoadProps {
+  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
   labels: SettingsLoadLabels
+  /** Placeholder rendered inside the loading `output` while `pending` is true. */
   skeleton: ReactNode
 }
 

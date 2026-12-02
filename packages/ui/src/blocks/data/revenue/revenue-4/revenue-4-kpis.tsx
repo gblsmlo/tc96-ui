@@ -2,13 +2,23 @@ import { Badge } from '@tc96/ui/badge'
 import type { TableFormatter } from '../../shared/table/format'
 import type { Revenue4Labels, Revenue4Summary } from './types'
 
+/**
+ * Band of indicators of `Revenue4`, drawn from `summary`. The block renders it
+ * above the data; it computes nothing itself.
+ */
 export function Revenue4Kpis({
   formatter,
   labels,
   summary,
 }: Readonly<{
+  /**
+   * Formatter for numbers, currency, percentages and dates, built from `locale`
+   * and `currency`.
+   */
   formatter: TableFormatter
+  /** Resolved texts of the block, with every key present. */
   labels: Revenue4Labels
+  /** The three portfolio indicators, already aggregated by the app. */
   summary: Revenue4Summary
 }>) {
   const kpis = [

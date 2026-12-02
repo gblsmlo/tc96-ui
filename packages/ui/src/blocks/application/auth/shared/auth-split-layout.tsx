@@ -4,19 +4,55 @@ import { Alert, AlertDescription, AlertTitle } from '@tc96/ui/alert'
 import type { ReactElement, ReactNode, Ref } from 'react'
 
 export interface AuthSplitLayoutProps {
+  /** Ref of the error Alert, which the block focuses when `error` appears. */
+  /** Ref of the error Alert, which the block focuses when `error` appears. */
   alertRef?: Ref<HTMLDivElement>
+  /** Content rendered inside the component. */
+  /** Form and other content of the form column. */
   children: ReactNode
+  /** Text under the title. */
+  /** Text under the title. */
   description?: ReactNode
+  /**
+   * Message shown in an error Alert above the form; the first invalid control
+   * or the alert takes focus when it appears.
+   */
+  /**
+   * Message shown in an error Alert above the form; the first invalid control
+   * or the alert takes focus when it appears.
+   */
   error?: string
+  /** Title of the error Alert. */
+  /** Title of the error Alert. */
   errorTitle: string
+  /** Content below the card, such as the link to sign up. */
+  /** Content below the card, such as the link to sign up. */
   footer?: ReactNode
+  /** Brand mark rendered above the title. */
+  /** Brand mark rendered above the title. */
   logo?: ReactNode
+  /** Content of the media column, hidden on small screens. */
+  /**
+   * Content of the pane beside the form (an image, a gradient), hidden on small
+   * screens.
+   */
   media?: ReactNode
+  /** Accessible label of the media pane. */
+  /** Accessible label of the media pane. */
   mediaLabel: string
+  /** Heading of the form column. */
+  /** Heading of the page. */
   title: ReactNode
+  /** Ref of the heading, which the block focuses after a state change. */
+  /** Ref of the heading, which the block focuses after a state change. */
   titleRef?: Ref<HTMLHeadingElement>
 }
 
+/**
+ * Two-pane page shell shared by the `-6` auth blocks: a `main` with the form
+ * column (logo, title, description, error Alert, content) and a `media` column
+ * hidden on small screens.
+ */
 export function AuthSplitLayout({
   alertRef,
   children,

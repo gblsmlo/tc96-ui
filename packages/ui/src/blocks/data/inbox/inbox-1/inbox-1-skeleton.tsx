@@ -14,7 +14,13 @@ const headers = [
   'received',
 ]
 
-export function Inbox1Skeleton({ label }: Readonly<{ label: string }>) {
+/** Loading placeholder of `Inbox1`, shown while `pending`; renders the shape of its content with no data. */
+export function Inbox1Skeleton({
+  label,
+}: Readonly<{
+  /** Accessible name of the element. */
+  label: string
+}>) {
   return (
     <DataCollectionLoadSkeleton label={label}>
       <div className="grid gap-2 rounded-md border">

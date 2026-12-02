@@ -1,0 +1,163 @@
+{
+  "block": "data/revenue/revenue-2",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "Revenue2",
+      "from": "@tc96/ui/blocks/data/revenue/revenue-2"
+    },
+    {
+      "id": "ActionBar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarDescription",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarHeading",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarTitle",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridConditionFilters",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridDensitySubmenu",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridPagination",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridSortSubmenu",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataTable",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataTableColumnsSubmenu",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettings",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Revenue2",
+      "child": "ActionBar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "CollectionToolbarHeading",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "DataGridConditionFilters",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "DataGridDensitySubmenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "DataGridPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "DataGridSortSubmenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "DataTable",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "DataTableColumnsSubmenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "ViewSettings",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbarHeading",
+      "child": "CollectionToolbarDescription",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbarHeading",
+      "child": "CollectionToolbarTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ViewSettings",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-revenue-revenue2--default"
+}

@@ -17,6 +17,7 @@ function formatDay(value: string, locale: string) {
   return date ? formatDate(date, 'day', { locale, timeZone: 'UTC' }) : value
 }
 
+/** Transaction feed with a period switch: `Tabs` over a list of `List` rows, each with a credit or debit icon, the day and a signed `Amount`. Composes `Tabs`, `List`, `Amount` and `StateSurface`. It never fetches: the app owns the period and passes the transactions for it. Loading, error and empty are its own; the precedence is `pending`, then `error`, then empty. */
 export function List3({
   error,
   onRetry,

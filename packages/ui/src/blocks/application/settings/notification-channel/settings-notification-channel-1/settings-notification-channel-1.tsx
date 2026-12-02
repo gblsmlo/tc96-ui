@@ -22,6 +22,12 @@ import { defaultSettingsNotificationChannel1Labels } from './labels'
 import { SettingsNotificationChannel1Skeleton } from './settings-notification-channel-1-skeleton'
 import type { SettingsNotificationChannel1Props } from './types'
 
+/**
+ * Notification channels section: a tab per category, each with a table of
+ * events by channel and a checkbox in every cell. Composes `SettingsSection`,
+ * `Tabs`, `Table` and `Checkbox`. It takes prepared data, calls the handlers
+ * and never fetches, filters or stores anything.
+ */
 export function SettingsNotificationChannel1({
   error,
   onRetry,
