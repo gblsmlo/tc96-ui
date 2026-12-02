@@ -1,0 +1,44 @@
+{
+  "template": "saas/deals",
+  "domains": ["saas"],
+  "nodes": [
+    { "id": "DealsTemplate", "from": "./deals-template" },
+    { "id": "PageWithSidebar", "from": "@tc96/ui/patterns" },
+    { "id": "Crm2", "from": "@tc96/ui/blocks/data/crm/crm-2" },
+    {
+      "id": "RecordPreview3",
+      "from": "@tc96/ui/blocks/application/record-preview/record-preview-3"
+    },
+    {
+      "id": "RecordDialog3",
+      "from": "@tc96/ui/blocks/application/record-dialog/record-dialog-3"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "DealsTemplate",
+      "child": "PageWithSidebar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageWithSidebar",
+      "child": "Crm2",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageWithSidebar",
+      "child": "RecordPreview3",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageWithSidebar",
+      "child": "RecordDialog3",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "templates-saas-deals--default"
+}
