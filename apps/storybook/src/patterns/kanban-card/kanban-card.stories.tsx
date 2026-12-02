@@ -157,6 +157,7 @@ const [deal] = initialDeals
 
 export const CardIsAnArticle: Story = {
   tags: ['!dev', '!autodocs'],
+  render: ({ onOpen }) => <DealCardExample onOpen={onOpen} />,
   play: async ({ canvasElement }) => {
     const card = within(canvasElement).getByRole('article')
 
@@ -168,6 +169,7 @@ export const CardIsAnArticle: Story = {
 
 export const OpenTriggerOpensTheCard: Story = {
   tags: ['!dev', '!autodocs'],
+  render: ({ onOpen }) => <DealCardExample onOpen={onOpen} />,
   play: async ({ args, canvasElement }) => {
     const trigger = within(canvasElement).getByRole('button', {
       name: `Abrir negócio ${deal?.company}`,
@@ -184,6 +186,7 @@ export const OpenTriggerOpensTheCard: Story = {
 
 export const InteractiveFieldKeepsItsClick: Story = {
   tags: ['!dev', '!autodocs'],
+  render: ({ onOpen }) => <DealCardExample onOpen={onOpen} />,
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const body = within(canvasElement.ownerDocument.body)
@@ -201,6 +204,7 @@ export const InteractiveFieldKeepsItsClick: Story = {
 
 export const ControlsKeepTheirClick: Story = {
   tags: ['!dev', '!autodocs'],
+  render: ({ onOpen }) => <DealCardExample onOpen={onOpen} />,
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const body = within(canvasElement.ownerDocument.body)

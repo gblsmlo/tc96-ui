@@ -18,7 +18,7 @@ import {
 } from '@tc96/ui/patterns'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component'
-import { FinanceCanvas, FinanceDashboardCanvas } from './finance-canvas.tsx'
+import { FinanceCanvas } from './finance-canvas.tsx'
 import {
   type FinanceControls,
   financeControlArgs,
@@ -171,7 +171,7 @@ export const AssetStatWithoutChange: Story = {
 }
 
 export const MarketOverview: Story = {
-  decorators: [FinanceDashboardCanvas],
+  parameters: { dashboard: true },
   tags: ['!dev', '!autodocs'],
   render: () => (
     <div className="grid w-full gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
@@ -200,7 +200,7 @@ export const MarketOverview: Story = {
 }
 
 export const PersonalOverview: Story = {
-  decorators: [FinanceDashboardCanvas],
+  parameters: { dashboard: true },
   tags: ['!dev', '!autodocs'],
   render: () => (
     <div className="grid w-full gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
@@ -236,7 +236,7 @@ export const PersonalOverview: Story = {
 }
 
 export const BusinessOverview: Story = {
-  decorators: [FinanceDashboardCanvas],
+  parameters: { dashboard: true },
   tags: ['!dev', '!autodocs'],
   render: () => (
     <div className="grid w-full gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
