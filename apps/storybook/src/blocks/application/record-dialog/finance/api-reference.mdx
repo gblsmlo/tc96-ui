@@ -62,6 +62,12 @@ A category only shows its own fields. `fintech` and `saas` never show Caso ou pr
 | `owners` | `FinanceRecordDialogPerson[]` | required | Responsável options (`{ value, label, fallback?, imageUrl? }`). |
 | `currentUserId` | `string` | - | The starting Responsável; without it the field starts empty. |
 | `cases`, `contracts`, `costCenters` | `{ id, label }[]` | `[]` | `lawtech` only. Caso ou processo, Contrato and Centro de custo options. |
+| `initialValues` | `Partial<FinanceRecordDialogEntryValues>` | - | Create only. Starts the form on `kind` with these values (a Contrato and its Cliente, say) without turning it into the edit dialog. Switching the Tipo starts the new form clean. |
+| `emptyCategory` | `(kind) => ReactNode` | - | Shown in place of the Categoria control when the catalog has no option for the Tipo, so the consumer can say why and where to add one. The submit stays locked, since Categoria is required. |
+| `kinds` | `("income" \| "expense" \| "transfer")[]` | - | Create only. With two or more, the dialog shows a Tipo row and the member switches the form without closing it; `kind` is the one it starts on. Switching clears the typed values. |
+| `onKindChange` | `(kind) => void` | - | Called when the member picks another Tipo. |
+| `onChange` | `(values, field) => Partial<FinanceRecordDialogEntryValues> \| void` | - | Called after each field change with the draft and the field. The partial it returns is applied to the draft, so the consumer derives a field (the Cliente of a Contrato) without the block knowing the rule. |
+| `schedule` | `FinanceRecordDialogSchedule \| null` | - | Create only, on an income. Replaces Valor, Vencimento and Parcelas with a "Parcelas" section: the first due date, the number of parcelas and one editable row (`dueOn`, `amountCents`) per parcela. The consumer owns the rows and the rules (`onTermsChange`, `onRowsChange`, `notice`, `error`); `invalid: true` locks the submit, and the Descrição stops being required (`titlePlaceholder` is what it shows instead). `onSave` does not carry the rows. |
 | `values` | `Partial<FinanceRecordDialogEntryValues>` | - | When set, the dialog edits the entry. The block compares the content, not the reference: the form resets when the content changes or the dialog opens again. |
 
 | Field | `income` | `expense` | `transfer` |

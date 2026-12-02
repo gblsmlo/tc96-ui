@@ -1,4 +1,5 @@
 import type { PersonPropertyOption } from '@tc96/ui/patterns/properties/display/person/person-option-content'
+import type { ReactNode } from 'react'
 
 export type FinanceRecordDialogPerson = PersonPropertyOption
 
@@ -97,6 +98,7 @@ export type FinanceRecordDialogFieldLabelId =
   | 'title'
   | 'toAccount'
   | 'transferOn'
+  | 'type'
 
 export type FinanceRecordDialogIssue =
   | 'digits'
@@ -147,6 +149,7 @@ export interface FinanceRecordDialogLabels {
   accountTypes: Record<FinanceRecordDialogAccountType, string>
   cancel: string
   dateClear: string
+  entryTypes: Record<FinanceRecordDialogEntryType, string>
   directions: Record<FinanceRecordDialogStatementDirection, string>
   division: {
     dueOn: string
@@ -166,6 +169,11 @@ export interface FinanceRecordDialogLabels {
   issues: Record<FinanceRecordDialogIssue, string>
   methods: Record<FinanceRecordDialogPaymentMethod, string>
   reimbursableHint: string
+  schedule: {
+    heading: string
+    rowAmount: (position: number) => string
+    rowDueOn: (position: number) => string
+  }
   statuses: Record<FinanceRecordDialogPaymentStatusChoice, string>
 }
 
@@ -261,6 +269,28 @@ export interface FinanceRecordDialogAlvaraPreviewInput {
   sucumbenciaPayerId: string | null
 }
 
+export interface FinanceRecordDialogScheduleRow {
+  amountCents: number | null
+  dueOn: string
+}
+
+export interface FinanceRecordDialogScheduleTerms {
+  dueOn?: string
+  installments?: number | null
+}
+
+export interface FinanceRecordDialogSchedule {
+  dueOn: string
+  error?: string
+  installments: number | null
+  invalid?: boolean
+  notice?: string
+  titlePlaceholder?: string
+  onRowsChange: (rows: readonly FinanceRecordDialogScheduleRow[]) => void
+  onTermsChange: (terms: FinanceRecordDialogScheduleTerms) => void
+  rows: readonly FinanceRecordDialogScheduleRow[]
+}
+
 interface FinanceRecordDialogBaseProps {
   className?: string
   currency?: string
@@ -280,11 +310,20 @@ interface FinanceRecordDialogEntriesBaseProps
   context: 'entries'
   currentUserId?: string
   kind: FinanceRecordDialogEntryType
+  emptyCategory?: (kind: FinanceRecordDialogEntryType) => ReactNode
+  initialValues?: Partial<FinanceRecordDialogEntryValues>
+  kinds?: readonly FinanceRecordDialogEntryType[]
+  onChange?: (
+    values: Partial<FinanceRecordDialogEntryValues>,
+    field: keyof FinanceRecordDialogEntryValues,
+  ) => Partial<FinanceRecordDialogEntryValues> | undefined
+  onKindChange?: (kind: FinanceRecordDialogEntryType) => void
   onSave: (
     values: FinanceRecordDialogEntryValues,
     meta: { mode: FinanceRecordDialogMode; type: FinanceRecordDialogEntryType },
   ) => void | Promise<void>
   owners: readonly FinanceRecordDialogPerson[]
+  schedule?: FinanceRecordDialogSchedule | null
   values?: Partial<FinanceRecordDialogEntryValues>
 }
 

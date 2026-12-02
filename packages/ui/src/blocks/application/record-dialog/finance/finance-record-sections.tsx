@@ -1,6 +1,6 @@
 import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
 import { RecordGroupRow } from '@tc96/ui/patterns/records/group/composition/record-group-row/record-group-row'
-import { useId } from 'react'
+import { type ReactNode, useId } from 'react'
 import type {
   FinanceRecordDialogFormDefinition,
   FinanceRecordDialogRow,
@@ -25,9 +25,15 @@ import { financeRecordFieldIcons } from './vocabulary'
 interface FinanceRecordSectionsProps {
   catalogs: FinanceRecordCatalogs
   definition: FinanceRecordDialogFormDefinition
+  emptyCatalogs?: Readonly<Record<string, ReactNode>>
   format: FinanceRecordFormat
   issueOf: (row: FinanceRecordDialogRow) => FinanceRecordDialogIssue | null
   labels: FinanceRecordDialogLabels
+  leading?: {
+    onChange: (value: FinanceRecordDraftValue) => void
+    row: FinanceRecordDialogRow
+    value: FinanceRecordDraftValue
+  }
   locks?: Readonly<Record<string, string>>
   onChange: (id: string, value: FinanceRecordDraftValue) => void
   values: FinanceRecordDraft
@@ -36,16 +42,21 @@ interface FinanceRecordSectionsProps {
 export function FinanceRecordSections({
   catalogs,
   definition,
+  emptyCatalogs,
   format,
   issueOf,
   labels,
+  leading,
   locks,
   onChange,
   values,
 }: Readonly<FinanceRecordSectionsProps>) {
   const issueId = useId()
 
-  const row = (item: FinanceRecordDialogRow) => {
+  const row = (
+    item: FinanceRecordDialogRow,
+    own?: Pick<NonNullable<typeof leading>, 'onChange' | 'value'>,
+  ) => {
     const issue = issueOf(item)
     const messageId = `${issueId}-${item.id}`
     const labelId = item.labelId ?? (item.id as FinanceRecordDialogFieldLabelId)
@@ -55,16 +66,25 @@ export function FinanceRecordSections({
     )
     const Icon = financeRecordFieldIcons[labelId]
 
-    const control = (
+    const hint =
+      item.control === 'select' &&
+      item.catalog &&
+      (catalogs[item.catalog]?.length ?? 0) === 0
+        ? emptyCatalogs?.[item.catalog]
+        : undefined
+
+    const control = hint ?? (
       <FinanceRecordControl
         catalogs={catalogs}
         format={format}
         labels={labels}
         lock={locks?.[item.id]}
-        onChange={(value) => onChange(item.id, value)}
+        onChange={(value) =>
+          own ? own.onChange(value) : onChange(item.id, value)
+        }
         row={item}
         text={text}
-        value={values[item.id] ?? null}
+        value={own ? own.value : (values[item.id] ?? null)}
       />
     )
 
@@ -97,7 +117,8 @@ export function FinanceRecordSections({
 
   return (
     <RecordGroup collapsible={false}>
-      {financeRecordRows(definition, values).map(row)}
+      {leading ? row(leading.row, leading) : null}
+      {financeRecordRows(definition, values).map((item) => row(item))}
     </RecordGroup>
   )
 }

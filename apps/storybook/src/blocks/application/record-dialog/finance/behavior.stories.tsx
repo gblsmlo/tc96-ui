@@ -10,6 +10,8 @@ import type {
   FinanceRecordDialogEntryValues,
   FinanceRecordDialogMode,
   FinanceRecordDialogPaymentValues,
+  FinanceRecordDialogScheduleRow,
+  FinanceRecordDialogScheduleTerms,
   FinanceRecordDialogStatementAdjustmentValues,
 } from '@tc96/ui/blocks/application/record-dialog/finance'
 import { defaultFinanceRecordDialogLabels } from '@tc96/ui/blocks/application/record-dialog/finance'
@@ -34,8 +36,10 @@ import {
   type ComposedEntriesDialogProps,
   ComposedPaymentsDialog,
   type ComposedPaymentsDialogProps,
+  ComposedScheduledEntriesDialog,
   ComposedStatementAdjustmentsDialog,
   type ComposedStatementAdjustmentsDialogProps,
+  scheduledEntriesRows,
 } from './finance-record-dialog-layouts.tsx'
 import {
   choose,
@@ -75,6 +79,10 @@ import {
 import { withDefaultAccount, withoutDefaultAccount } from './fixtures/shared.ts'
 
 interface BehaviorArgs {
+  onChangeEntry: NonNullable<ComposedEntriesDialogProps['onChange']>
+  onKindChange: NonNullable<ComposedEntriesDialogProps['onKindChange']>
+  onRowsChange: (rows: readonly FinanceRecordDialogScheduleRow[]) => void
+  onTermsChange: (terms: FinanceRecordDialogScheduleTerms) => void
   onAnswered: () => void
   onOpenChange: (open: boolean) => void
   onPreview: (input: FinanceRecordDialogAlvaraPreviewInput) => void
@@ -107,6 +115,10 @@ interface BehaviorArgs {
 const meta = {
   args: {
     onAnswered: fn(),
+    onChangeEntry: fn(),
+    onKindChange: fn(),
+    onRowsChange: fn(),
+    onTermsChange: fn(),
     onOpenChange: fn(),
     onPreview: fn(),
     onSaveAdjustment: fn(),
@@ -3115,3 +3127,311 @@ export const AnAdjustmentReopensEmpty = adjustments(
     )
   },
 )
+
+const extensionTitle = 'Novo lançamento'
+const allKinds = ['income', 'expense', 'transfer'] as const
+
+export const TheKindSwitchesInsideTheDialog: Story = {
+  play: async ({ args }) => {
+    const dialog = await dialogNamed(extensionTitle)
+
+    await expect(submitOf(dialog, 'Criar receita')).toBeDisabled()
+    await expect(
+      within(dialog).getByRole('combobox', { name: /^Cliente(: |$)/ }),
+    ).toBeVisible()
+
+    await choose(dialog, 'Tipo', 'Despesa')
+    await expect(submitOf(dialog, 'Criar despesa')).toBeDisabled()
+    await expect(
+      within(dialog).queryByRole('combobox', { name: /^Cliente(: |$)/ }),
+    ).toBeNull()
+    await expect(args.onKindChange).toHaveBeenLastCalledWith('expense')
+
+    await choose(dialog, 'Tipo', 'Transferência')
+    await expect(submitOf(dialog, 'Transferir')).toBeDisabled()
+    await expect(
+      within(dialog).getByRole('combobox', { name: /^Conta de origem(: |$)/ }),
+    ).toBeVisible()
+    await expect(args.onKindChange).toHaveBeenCalledTimes(2)
+    await expect(dialog).toBeInTheDocument()
+  },
+  render: ({ onKindChange, onOpenChange }) => (
+    <ComposedEntriesDialog
+      kind="income"
+      kinds={allKinds}
+      onKindChange={onKindChange}
+      onOpenChange={onOpenChange}
+    />
+  ),
+}
+
+export const NoKindRowWithoutKinds: Story = {
+  play: async () => {
+    const dialog = await dialogNamed(extensionTitle)
+
+    await expect(
+      within(dialog).queryByRole('combobox', { name: /^Tipo(: |$)/ }),
+    ).toBeNull()
+  },
+  render: ({ onOpenChange }) => (
+    <ComposedEntriesDialog kind="income" onOpenChange={onOpenChange} />
+  ),
+}
+
+export const TheConsumerDerivesFieldsFromAChange: Story = {
+  play: async ({ args }) => {
+    const dialog = await dialogNamed(extensionTitle)
+
+    await choose(dialog, 'Contrato', 'Contrato de honorários 2025/014')
+    await waitFor(() =>
+      expect(
+        within(dialog).getByRole('combobox', { name: /^Cliente(: |$)/ }),
+      ).toHaveAccessibleName(/Moinho Santa Clara Ltda\./),
+    )
+    await expect(args.onChangeEntry).toHaveBeenCalledWith(
+      expect.objectContaining({ contractId: 'contrato-moinho' }),
+      'contractId',
+    )
+  },
+  render: ({ onChangeEntry, onOpenChange }) => (
+    <ComposedEntriesDialog
+      kind="income"
+      onChange={(values, field) => {
+        onChangeEntry(values, field)
+        if (field === 'contractId' && values.contractId === 'contrato-moinho')
+          return { clientId: 'moinho' }
+      }}
+      onOpenChange={onOpenChange}
+    />
+  ),
+}
+
+export const AScheduleReplacesTheAmountDueDateAndInstallments: Story = {
+  play: async () => {
+    const dialog = await dialogNamed(extensionTitle)
+    const schedule = within(
+      await within(dialog).findByRole('region', { name: 'Parcelas' }),
+    )
+
+    await expect(
+      within(dialog).queryByRole('textbox', { name: 'Valor' }),
+    ).toBeNull()
+    await expect(
+      within(dialog).queryByRole('button', { name: /^Vencimento(: |$)/ }),
+    ).toBeNull()
+    await expect(
+      schedule.getByRole('textbox', { name: 'Parcelas' }),
+    ).toHaveValue('2')
+    await expect(
+      schedule.getByRole('textbox', { name: 'Valor da parcela 2' }),
+    ).toBeVisible()
+    await expect(
+      schedule.getByText('Proposed from the contract.'),
+    ).toBeVisible()
+  },
+  render: (args) => <ComposedScheduledEntriesDialog {...args} />,
+}
+
+export const EditingAScheduleRowReportsTheNewRows: Story = {
+  play: async ({ args }) => {
+    const dialog = await dialogNamed(extensionTitle)
+
+    await typeInto(dialog, 'Valor da parcela 1', '2.000,00')
+    await expect(args.onRowsChange).toHaveBeenLastCalledWith([
+      { amountCents: 200_000, dueOn: '2026-12-10' },
+      { amountCents: 150_000, dueOn: '2027-01-10' },
+    ])
+    await expect(dateOf(dialog, 'Vencimento da parcela 2')).toBeVisible()
+  },
+  render: (args) => <ComposedScheduledEntriesDialog {...args} />,
+}
+
+export const ChangingTheTermsReportsThem: Story = {
+  play: async ({ args }) => {
+    const dialog = await dialogNamed(extensionTitle)
+
+    await typeInto(dialog, 'Parcelas', '3')
+    await expect(args.onTermsChange).toHaveBeenLastCalledWith({
+      installments: 3,
+    })
+  },
+  render: (args) => <ComposedScheduledEntriesDialog {...args} />,
+}
+
+export const AnInvalidScheduleLocksTheSubmit: Story = {
+  play: async () => {
+    const dialog = await dialogNamed(extensionTitle)
+
+    await expect(await within(dialog).findByRole('alert')).toHaveTextContent(
+      'The rows differ from the contract.',
+    )
+    await expect(submitOf(dialog, 'Criar receita')).toBeDisabled()
+    await expect(textOf(dialog, 'Valor da parcela 1')).toBeVisible()
+  },
+  render: (args) => (
+    <ComposedScheduledEntriesDialog
+      {...args}
+      error="The rows differ from the contract."
+      invalid
+    />
+  ),
+}
+
+export const AScheduleOnlyAppliesToIncome: Story = {
+  play: async () => {
+    const dialog = await dialogNamed(extensionTitle)
+
+    await expect(
+      within(dialog).queryByRole('region', { name: 'Parcelas' }),
+    ).toBeNull()
+    await expect(
+      within(dialog).getByRole('textbox', { name: 'Valor' }),
+    ).toBeVisible()
+  },
+  render: ({ onOpenChange }) => (
+    <ComposedEntriesDialog
+      kind="expense"
+      onOpenChange={onOpenChange}
+      schedule={{
+        dueOn: '2026-12-10',
+        installments: 2,
+        onRowsChange: () => undefined,
+        onTermsChange: () => undefined,
+        rows: scheduledEntriesRows,
+      }}
+    />
+  ),
+}
+
+export const TheScheduleMakesTheDescriptionOptional: Story = {
+  play: async () => {
+    const dialog = await dialogNamed(extensionTitle)
+
+    await choose(dialog, 'Cliente', 'Moinho Santa Clara Ltda.')
+    await choose(dialog, 'Contrato', 'Contrato de honorários 2025/014')
+    await choose(dialog, 'Categoria', 'Honorários')
+    await expect(submitOf(dialog, 'Criar receita')).toBeEnabled()
+    await expect(
+      within(dialog).getByPlaceholderText('Proposed title'),
+    ).toBeVisible()
+  },
+  render: (args) => (
+    <ComposedScheduledEntriesDialog
+      {...args}
+      titlePlaceholder="Proposed title"
+    />
+  ),
+}
+
+export const InitialValuesFillTheCreateForm: Story = {
+  play: async () => {
+    const dialog = await dialogNamed(extensionTitle)
+
+    await expect(
+      within(dialog).getByRole('combobox', { name: /^Contrato(: |$)/ }),
+    ).toHaveAccessibleName(/Contrato de honorários 2025\/014/)
+    await expect(
+      within(dialog).getByRole('combobox', { name: /^Cliente(: |$)/ }),
+    ).toHaveAccessibleName(/Moinho Santa Clara Ltda\./)
+    await expect(
+      within(dialog).getByRole('heading', { name: extensionTitle }),
+    ).toBeVisible()
+  },
+  render: ({ onOpenChange }) => (
+    <ComposedEntriesDialog
+      initialValues={{ clientId: 'moinho', contractId: 'contrato-moinho' }}
+      kind="income"
+      onOpenChange={onOpenChange}
+    />
+  ),
+}
+
+export const SwitchingTheKindKeepsWhatStillApplies: Story = {
+  play: async () => {
+    const dialog = await dialogNamed(extensionTitle)
+
+    await typeText(dialog, 'Descrição', 'Honorários de dezembro')
+    await typeInto(dialog, 'Valor', '4.500,00')
+    await choose(dialog, 'Caso ou processo', caseName)
+    await choose(dialog, 'Contrato', contractName)
+    await choose(dialog, 'Tipo', 'Despesa')
+
+    await expect(textOf(dialog, 'Descrição')).toHaveValue(
+      'Honorários de dezembro',
+    )
+    await expect(textOf(dialog, 'Valor').value.replace(/\s/g, ' ')).toBe(
+      'R$ 4.500,00',
+    )
+    await expect(selectOf(dialog, 'Caso ou processo')).toHaveAccessibleName(
+      `Caso ou processo: ${caseName}`,
+    )
+    await expect(
+      within(dialog).queryByRole('combobox', { name: /^Contrato(: |$)/ }),
+    ).toBeNull()
+  },
+  render: ({ onOpenChange }) => (
+    <ComposedEntriesDialog
+      kind="income"
+      kinds={allKinds}
+      onOpenChange={onOpenChange}
+    />
+  ),
+}
+
+export const SwitchingTheKindDropsTheInitialValues: Story = {
+  play: async () => {
+    const dialog = await dialogNamed(extensionTitle)
+
+    await expect(
+      within(dialog).getByRole('combobox', { name: /^Contrato(: |$)/ }),
+    ).toHaveAccessibleName(/Contrato de honorários 2025\/014/)
+    await choose(dialog, 'Tipo', 'Despesa')
+    await choose(dialog, 'Tipo', 'Receita')
+
+    await expect(
+      within(dialog).getByRole('combobox', { name: /^Contrato(: |$)/ }),
+    ).not.toHaveAccessibleName(/Contrato de honorários 2025\/014/)
+  },
+  render: ({ onOpenChange }) => (
+    <ComposedEntriesDialog
+      initialValues={{ clientId: 'moinho', contractId: 'contrato-moinho' }}
+      kind="income"
+      kinds={allKinds}
+      onOpenChange={onOpenChange}
+    />
+  ),
+}
+
+export const AnEmptyCategoryCatalogShowsTheConsumersHint: Story = {
+  play: async () => {
+    const dialog = await dialogNamed(extensionTitle)
+
+    await expect(
+      within(dialog).getByText('No income category yet.'),
+    ).toBeVisible()
+    await expect(
+      within(dialog).queryByRole('combobox', { name: /^Categoria(: |$)/ }),
+    ).toBeNull()
+    await expect(submitOf(dialog, 'Criar receita')).toBeDisabled()
+
+    await choose(dialog, 'Tipo', 'Despesa')
+    await expect(
+      within(dialog).getByText('No expense category yet.'),
+    ).toBeVisible()
+  },
+  render: ({ onOpenChange }) => (
+    <ComposedEntriesDialog
+      categories={[]}
+      emptyCategory={(kind) => (
+        <span>
+          {kind === 'income'
+            ? 'No income category yet.'
+            : 'No expense category yet.'}
+        </span>
+      )}
+      kind="income"
+      kinds={allKinds}
+      onOpenChange={onOpenChange}
+    />
+  ),
+}

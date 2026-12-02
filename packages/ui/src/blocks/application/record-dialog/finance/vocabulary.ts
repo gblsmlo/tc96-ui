@@ -81,6 +81,7 @@ export const financeRecordFieldIcons: Record<
   title: ChatTextIcon,
   toAccount: financeRecordIcons.account,
   transferOn: CalendarBlankIcon,
+  type: financeRecordIcons.type,
 }
 
 const financeRecordStatesPtBr = {
@@ -108,6 +109,11 @@ export const financeRecordDialogLabelsPtBr: FinanceRecordDialogLabels = {
   accountTypes: financeRecordAccountTypesPtBr,
   cancel: 'Cancelar',
   dateClear: 'Limpar data',
+  entryTypes: {
+    expense: 'Despesa',
+    income: 'Receita',
+    transfer: 'Transferência',
+  },
   directions: { in: 'Entrada', out: 'Saída' },
   division: {
     dueOn: 'Vencimento do repasse',
@@ -182,6 +188,7 @@ export const financeRecordDialogLabelsPtBr: FinanceRecordDialogLabels = {
       label: 'Conta de destino',
     },
     transferOn: { fallback: 'Escolher data', label: 'Repasse em' },
+    type: { fallback: 'Escolher tipo', label: 'Tipo' },
   },
   files: { add: 'Anexar comprovante', remove: (name) => `Remover ${name}` },
   forms: {
@@ -275,6 +282,11 @@ export const financeRecordDialogLabelsPtBr: FinanceRecordDialogLabels = {
   },
   methods: { boleto: 'Boleto', card: 'Cartão', pix: 'Pix' },
   reimbursableHint: 'Vincule um contrato ao caso para reembolsar.',
+  schedule: {
+    heading: 'Parcelas',
+    rowAmount: (position) => `Valor da parcela ${position}`,
+    rowDueOn: (position) => `Vencimento da parcela ${position}`,
+  },
   statuses: {
     pending: financeRecordStatesPtBr.pending,
     settled: financeRecordStatesPtBr.paid,

@@ -33,5 +33,6 @@ export interface FinanceRecordDialogFormDefinition {
   anchor?: readonly string[]
   differ?: readonly [string, string]
   headline?: boolean
+  headlineOptional?: boolean
   rows: readonly FinanceRecordDialogRow[]
 }

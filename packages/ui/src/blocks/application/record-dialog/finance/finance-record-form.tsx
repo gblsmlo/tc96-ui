@@ -1,7 +1,7 @@
 import { RecordDialog } from '@tc96/ui/patterns/records/dialog/composition/record-dialog/record-dialog'
 import { RecordDialogHeadline } from '@tc96/ui/patterns/records/dialog/composition/record-dialog/record-dialog-headline'
 import { useRecordDraft } from '@tc96/ui/patterns/records/dialog/hooks/use-record-draft'
-import { type ReactNode, useState } from 'react'
+import { type ComponentProps, type ReactNode, useState } from 'react'
 import type { FinanceRecordDialogFormDefinition } from './contexts/definition'
 import { FinanceRecordSections } from './finance-record-sections'
 import type {
@@ -23,16 +23,32 @@ interface FinanceRecordFormProps {
   children?: ReactNode | ((draft: FinanceRecordDraft) => ReactNode)
   className?: string
   definition: FinanceRecordDialogFormDefinition
+  emptyCatalogs?: ComponentProps<typeof FinanceRecordSections>['emptyCatalogs']
   error?: string
   format: FinanceRecordFormat
+  headlinePlaceholder?: string
   formId: FinanceRecordDialogFormId
   initial: FinanceRecordDraft
   labels: FinanceRecordDialogLabels
+  leading?: Omit<
+    NonNullable<ComponentProps<typeof FinanceRecordSections>['leading']>,
+    'onChange'
+  > & {
+    onChange: (
+      value: FinanceRecordDraftValue,
+      draft: FinanceRecordDraft,
+    ) => void
+  }
   locks?: Readonly<Record<string, string>>
   mode: FinanceRecordDialogMode
+  onDraftChange?: (
+    draft: FinanceRecordDraft,
+    field: string,
+  ) => FinanceRecordDraft | undefined
   onOpenChange: (open: boolean) => void
   onSubmit: (draft: FinanceRecordDraft) => void | Promise<void>
   open: boolean
+  resetKey?: string
   submitLocked?: boolean | ((draft: FinanceRecordDraft) => boolean)
   titleAncestor?: string
 }
@@ -42,21 +58,32 @@ export function FinanceRecordForm({
   children,
   className,
   definition,
+  emptyCatalogs,
   error,
   format,
   formId,
+  headlinePlaceholder,
   initial,
   labels,
+  leading,
   locks,
   mode,
+  onDraftChange,
   onOpenChange,
   onSubmit,
   open,
+  resetKey,
   submitLocked = false,
   titleAncestor,
 }: Readonly<FinanceRecordFormProps>) {
   const { draft, latest, reset, update } = useRecordDraft(initial)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [seenKey, setSeenKey] = useState(resetKey)
+  if (seenKey !== resetKey) {
+    setSeenKey(resetKey)
+    setErrorMessage(null)
+    reset(initial)
+  }
   const text = labels.forms[formId]
   const headline = text.headline ?? labels.fields.title
 
@@ -78,8 +105,10 @@ export function FinanceRecordForm({
     return true
   }
 
-  const change = (id: string, value: FinanceRecordDraftValue) =>
-    update({ [id]: value })
+  const change = (id: string, value: FinanceRecordDraftValue) => {
+    const patch = onDraftChange?.({ ...latest.current, [id]: value }, id)
+    update({ [id]: value, ...patch })
+  }
 
   return (
     <RecordDialog
@@ -107,17 +136,26 @@ export function FinanceRecordForm({
             onTitleChange={(title) => update({ title })}
             title={String(draft.title ?? '')}
             titleLabel={headline.label}
-            titlePlaceholder={headline.fallback}
+            titlePlaceholder={headlinePlaceholder ?? headline.fallback}
           />
         )}
         <FinanceRecordSections
           catalogs={catalogs}
           definition={definition}
+          emptyCatalogs={emptyCatalogs}
           format={format}
           issueOf={(row) =>
             financeRecordRowIssue(definition, row, draft, format.today)
           }
           labels={labels}
+          leading={
+            leading
+              ? {
+                  ...leading,
+                  onChange: (value) => leading.onChange(value, latest.current),
+                }
+              : undefined
+          }
           locks={locks}
           onChange={change}
           values={draft}

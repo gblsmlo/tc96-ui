@@ -13,6 +13,8 @@ import {
   type FinanceRecordDialogEntryType,
   type FinanceRecordDialogLabels,
   type FinanceRecordDialogPaymentsProps,
+  type FinanceRecordDialogScheduleRow,
+  type FinanceRecordDialogScheduleTerms,
   type FinanceRecordDialogStatementAdjustmentsProps,
   financeRecordDialogLabelsPtBr,
 } from '@tc96/ui/blocks/application/record-dialog/finance'
@@ -121,8 +123,14 @@ export interface ComposedEntriesDialogProps
   categories?: readonly FinanceRecordDialogCategoryOption[]
   category?: 'lawtech' | 'saas'
   currentUserId?: string | null
+  emptyCategory?: FinanceRecordDialogEntriesProps['emptyCategory']
+  initialValues?: FinanceRecordDialogEntriesProps['initialValues']
   kind?: FinanceRecordDialogEntryType
+  kinds?: FinanceRecordDialogEntriesProps['kinds']
+  onChange?: FinanceRecordDialogEntriesProps['onChange']
+  onKindChange?: FinanceRecordDialogEntriesProps['onKindChange']
   onSave?: FinanceRecordDialogEntriesProps['onSave']
+  schedule?: FinanceRecordDialogEntriesProps['schedule']
 }
 
 export function ComposedEntriesDialog({
@@ -131,11 +139,17 @@ export function ComposedEntriesDialog({
   category = 'lawtech',
   currentUserId,
   editing = false,
+  emptyCategory,
+  initialValues,
   kind = 'income',
+  kinds,
   labels = financeRecordDialogLabelsPtBr,
+  onChange,
+  onKindChange,
   onOpenChange,
   onSave,
   open = true,
+  schedule,
   values: valuesProp,
 }: Readonly<ComposedEntriesDialogProps>) {
   const lawtech = category === 'lawtech'
@@ -161,10 +175,16 @@ export function ComposedEntriesDialog({
         ? undefined
         : (currentUserId ??
           (lawtech ? lawtechCurrentUserId : saasCurrentUserId)),
+    emptyCategory,
+    initialValues,
     kind,
+    kinds,
     labels,
+    onChange,
+    onKindChange,
     onSave: onSave ?? noop,
     owners: lawtech ? lawtechOwners : saasOwners,
+    schedule,
     values: valuesProp ?? (editing ? editValues : undefined),
     ...format,
   } as const
@@ -586,6 +606,60 @@ export function ComposedFinanceRecordDialog({
       category={category === 'saas' ? 'saas' : 'lawtech'}
       key={`${category}-${kind}`}
       kind={kind === 'received' ? 'income' : kind}
+    />
+  )
+}
+
+export const scheduledEntriesRows: readonly FinanceRecordDialogScheduleRow[] = [
+  { amountCents: 150_000, dueOn: '2026-12-10' },
+  { amountCents: 150_000, dueOn: '2027-01-10' },
+]
+
+export function ComposedScheduledEntriesDialog({
+  error,
+  invalid,
+  onOpenChange,
+  onRowsChange,
+  onTermsChange,
+  titlePlaceholder,
+}: Readonly<{
+  onOpenChange?: (open: boolean) => void
+  onRowsChange: (rows: readonly FinanceRecordDialogScheduleRow[]) => void
+  onTermsChange: (terms: FinanceRecordDialogScheduleTerms) => void
+  error?: string
+  invalid?: boolean
+  titlePlaceholder?: string
+}>) {
+  const [rows, setRows] = useState(scheduledEntriesRows)
+  const [terms, setTerms] = useState({ dueOn: '2026-12-10', installments: 2 })
+
+  return (
+    <ComposedEntriesDialog
+      kind="income"
+      onOpenChange={onOpenChange}
+      schedule={{
+        dueOn: terms.dueOn,
+        error,
+        installments: terms.installments,
+        invalid,
+        notice: 'Proposed from the contract.',
+        onRowsChange: (next) => {
+          setRows(next)
+          onRowsChange(next)
+        },
+        onTermsChange: (next) => {
+          setTerms((held) => ({
+            dueOn: next.dueOn ?? held.dueOn,
+            installments:
+              next.installments === undefined
+                ? held.installments
+                : (next.installments ?? held.installments),
+          }))
+          onTermsChange(next)
+        },
+        rows,
+        titlePlaceholder,
+      }}
     />
   )
 }

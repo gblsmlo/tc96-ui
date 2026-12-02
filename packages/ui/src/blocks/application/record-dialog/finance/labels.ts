@@ -13,6 +13,7 @@ export const defaultFinanceRecordDialogLabels: FinanceRecordDialogLabels = {
   },
   cancel: 'Cancel',
   dateClear: 'Clear date',
+  entryTypes: { expense: 'Expense', income: 'Income', transfer: 'Transfer' },
   directions: { in: 'Money in', out: 'Money out' },
   division: {
     dueOn: 'Transfer due date',
@@ -72,6 +73,7 @@ export const defaultFinanceRecordDialogLabels: FinanceRecordDialogLabels = {
       label: 'Destination account',
     },
     transferOn: { fallback: 'Choose date', label: 'Transfer on' },
+    type: { fallback: 'Choose type', label: 'Type' },
   },
   files: { add: 'Attach receipt', remove: (name) => `Remove ${name}` },
   forms: {
@@ -165,6 +167,11 @@ export const defaultFinanceRecordDialogLabels: FinanceRecordDialogLabels = {
   },
   methods: { boleto: 'Boleto', card: 'Card', pix: 'Pix' },
   reimbursableHint: 'Link a contract to the case to reimburse.',
+  schedule: {
+    heading: 'Installments',
+    rowAmount: (position) => `Installment ${position} amount`,
+    rowDueOn: (position) => `Installment ${position} due date`,
+  },
   statuses: { pending: 'Pending', settled: 'Settled' },
 }
 
@@ -185,6 +192,8 @@ export function resolveFinanceRecordDialogLabels(
     issues: { ...base.issues, ...labels?.issues },
     methods: { ...base.methods, ...labels?.methods },
     statuses: { ...base.statuses, ...labels?.statuses },
+    entryTypes: { ...base.entryTypes, ...labels?.entryTypes },
+    schedule: { ...base.schedule, ...labels?.schedule },
   }
 }
 

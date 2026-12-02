@@ -56,7 +56,12 @@ export function canSubmitFinanceRecord(
   draft: FinanceRecordDraft,
   today?: string,
 ) {
-  if (definition.headline !== false && !isFilled(draft, 'title')) return false
+  if (
+    definition.headline !== false &&
+    !definition.headlineOptional &&
+    !isFilled(draft, 'title')
+  )
+    return false
   const valid = financeRecordRows(definition, draft).every(
     (row) =>
       (!row.required || isFilled(draft, row.id)) &&
