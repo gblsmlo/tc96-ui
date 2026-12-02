@@ -43,7 +43,7 @@ const meta = {
     },
   },
   tags: ['!autodocs'],
-  title: 'Primitives/Chat/Collapsible Message',
+  title: 'Patterns/Chat/Collapsible Message',
 } satisfies Meta<typeof ChatCollapsibleMessage>
 
 export default meta

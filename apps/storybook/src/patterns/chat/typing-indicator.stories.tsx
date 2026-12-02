@@ -14,7 +14,7 @@ const meta = {
     },
   },
   tags: ['!autodocs'],
-  title: 'Primitives/Chat/Typing Indicator',
+  title: 'Patterns/Chat/Typing Indicator',
 } satisfies Meta<typeof ChatTypingIndicator>
 
 export default meta

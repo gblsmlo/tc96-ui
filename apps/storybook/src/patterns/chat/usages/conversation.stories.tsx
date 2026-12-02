@@ -171,7 +171,7 @@ const meta = {
     )
   },
   tags: ['!autodocs'],
-  title: 'Primitives/Chat/Usages/Conversation',
+  title: 'Patterns/Chat/Usages/Conversation',
 } satisfies Meta<ConversationArgs>
 
 export default meta

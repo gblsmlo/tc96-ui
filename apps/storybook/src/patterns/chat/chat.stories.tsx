@@ -169,7 +169,7 @@ const meta = {
     ),
   ],
   parameters: { docs },
-  title: 'Primitives/Chat',
+  title: 'Patterns/Chat',
 } satisfies Meta<typeof ChatMessage>
 
 export default meta

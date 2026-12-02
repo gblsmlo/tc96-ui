@@ -54,7 +54,7 @@ const meta = {
     },
   },
   tags: ['!autodocs'],
-  title: 'Primitives/Chat/Status Bar',
+  title: 'Patterns/Chat/Status Bar',
 } satisfies Meta<typeof ChatStatusBar>
 
 export default meta

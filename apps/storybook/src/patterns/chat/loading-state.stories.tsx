@@ -21,7 +21,7 @@ const meta = {
     },
   },
   tags: ['!autodocs'],
-  title: 'Primitives/Chat/Loading State',
+  title: 'Patterns/Chat/Loading State',
 } satisfies Meta<typeof ChatLoadingState>
 
 export default meta

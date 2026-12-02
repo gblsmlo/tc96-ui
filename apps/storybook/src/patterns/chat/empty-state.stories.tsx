@@ -63,7 +63,7 @@ const meta = {
     },
   },
   tags: ['!autodocs'],
-  title: 'Primitives/Chat/Empty State',
+  title: 'Patterns/Chat/Empty State',
 } satisfies Meta<typeof ChatEmptyState>
 
 export default meta
