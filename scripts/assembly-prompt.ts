@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -279,7 +279,100 @@ const isPattern = (item: string): item is PatternName =>
 const isBlock = (item: string): item is BlockName =>
   (blockNames as readonly string[]).includes(item)
 
-function locate(item: PatternName | BlockName) {
+const templatePrefix = 'templates/'
+const templatesRoot = join(storiesRoot, 'templates')
+const isTemplate = (item: string) =>
+  item.startsWith(templatePrefix) &&
+  existsSync(
+    join(
+      templatesRoot,
+      item.slice(templatePrefix.length),
+      'composition.graph.json',
+    ),
+  )
+
+function templateNames(directory = templatesRoot): string[] {
+  if (!existsSync(directory)) return []
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    if (!entry.isDirectory()) return []
+    const path = join(directory, entry.name)
+    const nested = templateNames(path)
+    return existsSync(join(path, 'composition.graph.json'))
+      ? [`${templatePrefix}${path.slice(templatesRoot.length + 1)}`, ...nested]
+      : nested
+  })
+}
+
+function graphOf(path: string): Composition | undefined {
+  return existsSync(path)
+    ? (JSON.parse(readFileSync(path, 'utf8')) as Composition)
+    : undefined
+}
+
+const patternGraphs = () =>
+  Object.values(patternSources).flatMap(
+    (folder) =>
+      graphOf(join(uiSource, 'patterns', folder, 'composition.graph.json')) ??
+      [],
+  )
+
+function decomposition(composition: Composition) {
+  const patterns = patternGraphs()
+  const lines: string[] = []
+  for (const node of composition.nodes.slice(1)) {
+    const graph = node.from.startsWith('@tc96/ui/blocks/')
+      ? graphOf(
+          join(
+            uiSource,
+            'blocks',
+            node.from.slice('@tc96/ui/blocks/'.length),
+            'composition.graph.json',
+          ),
+        )
+      : node.from === '@tc96/ui/patterns'
+        ? (patterns.find((graph) => graph.nodes[0]?.id === node.id) ??
+          patterns.find((graph) =>
+            graph.nodes.some((part) => part.id === node.id),
+          ))
+        : undefined
+    if (!graph) continue
+    const kind = node.from.startsWith('@tc96/ui/blocks/') ? 'block' : 'pattern'
+    lines.push(
+      '',
+      `### ${node.id} (${kind} ${(graph as { block?: string }).block ?? graph.pattern})`,
+      ...(() => {
+        const reachable = new Set([node.id])
+        let grew = true
+        while (grew) {
+          grew = false
+          for (const edge of graph.edges)
+            if (reachable.has(edge.parent) && !reachable.has(edge.child)) {
+              reachable.add(edge.child)
+              grew = true
+            }
+        }
+        const edges = graph.edges.filter((edge) => reachable.has(edge.parent))
+        return edges.length
+          ? edges.map(
+              (edge) =>
+                `- ${edge.parent} > ${edge.child} (${edge.slot}, ${edge.cardinality})`,
+            )
+          : ['- Mounted alone: its parts render inside it.']
+      })(),
+    )
+  }
+  return lines
+}
+
+function locate(item: PatternName | BlockName | string) {
+  if (isTemplate(item)) {
+    const folder = item.slice(templatePrefix.length)
+    return {
+      folder,
+      source: join(templatesRoot, folder),
+      stories: join(templatesRoot, folder),
+    }
+  }
   const layer = isPattern(item) ? 'patterns' : 'blocks'
   const folder = isPattern(item)
     ? patternSources[item]
@@ -291,7 +384,7 @@ function locate(item: PatternName | BlockName) {
   }
 }
 
-export async function buildPrompt(item: PatternName | BlockName) {
+export async function buildPrompt(item: PatternName | BlockName | string) {
   const { folder, source: patternDirectory, stories } = locate(item)
   const compositionPath = join(patternDirectory, 'composition.graph.json')
   if (!existsSync(compositionPath)) {
@@ -348,17 +441,30 @@ export async function buildPrompt(item: PatternName | BlockName) {
     '## Composition',
     ...edges,
     '',
+    ...(isTemplate(item)
+      ? ['## Decomposition', ...decomposition(composition), '']
+      : []),
     '## Rules',
     ...assemblyRules.map((rule) => `- ${rule}`),
     '',
     '## Reference',
   ]
   const tail = ['', '## Acceptance', ...assemblyAcceptance]
-  const code = storyReference(
-    stories,
-    composition.reference,
-    join(storiesRoot, isPattern(item) ? 'patterns' : 'blocks'),
-  )
+  const rootFile =
+    isTemplate(item) && root.from.startsWith('./')
+      ? ['.tsx', '.ts']
+          .map((extension) =>
+            join(stories, `${root.from.slice(2)}${extension}`),
+          )
+          .find((candidate) => existsSync(candidate))
+      : undefined
+  const code = rootFile
+    ? readFileSync(rootFile, 'utf8')
+    : storyReference(
+        stories,
+        composition.reference,
+        join(storiesRoot, isPattern(item) ? 'patterns' : 'blocks'),
+      )
   if (code === undefined)
     throw new Error(
       `reference story ${composition.reference} not found under ${stories}`,
@@ -375,7 +481,7 @@ async function main(argv: string[]) {
     return
   }
   if (argv.includes('--all')) {
-    const items = [...patternNames, ...blockNames]
+    const items = [...patternNames, ...blockNames, ...templateNames()]
     let failed = 0
     for (const item of items)
       await buildPrompt(item).catch((error: unknown) => {
@@ -393,9 +499,9 @@ async function main(argv: string[]) {
     return
   }
   const item = argv.find((arg) => !arg.startsWith('-'))
-  if (!item || (!isPattern(item) && !isBlock(item))) {
+  if (!item || (!isPattern(item) && !isBlock(item) && !isTemplate(item))) {
     console.error(
-      `unknown item: ${item ?? '(none)'}; use a name from patternNames or blockNames`,
+      `unknown item: ${item ?? '(none)'}; use a name from patternNames or blockNames, or templates/<folder> for a template with a graph`,
     )
     process.exit(1)
   }
