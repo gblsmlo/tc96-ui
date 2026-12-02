@@ -142,6 +142,16 @@ Entrega (proposed): um botão `Copy assembly prompt` na página `Doc` e o mesmo 
 
 As regras de `## Rules` saem de uma lista única no repo, a mesma que os cinco checks aplicam, para o prompt não divergir dos scripts (proposed).
 
+### 5.1 Loop de aceitação (Fase 6)
+
+Meta do dono (2026-12-02): 9 evals, três por domínio (um pattern, um block, uma tela), com no mínimo 8/9 aprovadas (OBJ-1).
+
+Desenho (proposed), em `scripts/evals/` (`bun run evals`):
+
+- `cases.ts` declara cada caso: domínio, nível, o pedido em pt-BR, os itens cuja documentação o modelo recebe (os prompts de `assembly:prompt`, inclusive os de template) e os itens que o `tc96 add` instala no consumidor.
+- `run-evals.ts` monta um consumidor tc96-mono limpo, instala os itens, envia a cada caso o pedido mais a documentação ao modelo (Claude Opus 5.5 por padrão, esforço `high`, streaming, fallback do servidor para recusas) e julga o arquivo devolvido no consumidor: `tsc` só nos diagnósticos desse arquivo, sem `Intl` de datas, sem `fetch`, sem import relativo para fora e sem `@tc96/` quando os aliases do consumidor diferem. Escreve um relatório com aprovado ou reprovado por caso, o total contra OBJ-1 e o uso de tokens.
+- `--dry-run` gera os prompts sem chamar a API; a execução real gasta API e só roda com o aval do dono.
+
 ## 6. Decisões de fronteira
 
 | Decisão | Motivo |

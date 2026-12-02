@@ -37,7 +37,7 @@ O leitor da documentação é um agente de IA: quem consome o tc96-ui não copia
 
 | ID | Objetivo | Métrica | Meta |
 | --- | --- | --- | --- |
-| OBJ-1 | O agente montador produz código válido lendo só a doc | taxa de evals da Fase 6 que passam `typecheck` e os cinco checks | [GAP: taxa mínima e tamanho do conjunto de evals — decides: o dono] |
+| OBJ-1 | O agente montador produz código válido lendo só a doc | taxa de evals da Fase 6 que passam `typecheck` e os cinco checks | 9 evals (3 por domínio: um pattern, um block, uma tela), no mínimo 8/9 (dono, 2026-12-02) |
 | OBJ-2 | Um único formato de doc | componentes de `Primitives` e `Patterns` e blocks ainda nas páginas antigas | 0 componentes ao fim das Fases 1 e 2, 0 blocks ao fim da Fase 4 (proposed) |
 | OBJ-3 | Todo pattern declara como suas partes se encaixam | patterns com grafo de composição validado por script | 100% ao fim da Fase 2 (proposed) |
 | OBJ-4 | Instalar um item entrega peças e referência de montagem | itens do registry com referência de montagem | 100% dos itens de pattern ao fim da Fase 3 (proposed) |
@@ -101,6 +101,5 @@ O leitor da documentação é um agente de IA: quem consome o tc96-ui não copia
 
 ## 8. Lacunas
 
-- [GAP: taxa mínima de evals e tamanho do conjunto (OBJ-1) — decides: o dono]
 - [GAP: quais domínios entram primeiro nas Fases 4 e 5 (LawTech, FinTech ou SaaS) — decides: o dono]
 - [GAP: a referência de montagem chega ao consumidor como arquivo copiado, como saída do CLI ou como as duas coisas (Fase 3) — decides: o dono]
