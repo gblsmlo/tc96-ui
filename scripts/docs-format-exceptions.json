@@ -5,11 +5,6 @@
     "reason": "Composition-only node (Popover + Calendar + InputGroup); no DatePicker component exists for the single-file format; the owner decided on 2026-12-01 that it becomes a pattern; see .specs/docs-assembly/tasks/0002-agents-md-internal-scope.md."
   },
   {
-    "file": "apps/storybook/src/blocks/application/stats/finance",
-    "rule": "legacy-format",
-    "reason": "behavior.stories.tsx holds 7 plays of block-specific logic; the block contract says blocks have no play, but deleting the coverage is the owner's call (2026-12-02, phase 4 of .specs/docs-assembly)."
-  },
-  {
     "file": "apps/storybook/src/blocks/data/finance",
     "rule": "legacy-format",
     "reason": "behavior.stories.tsx holds 21 plays of block-specific logic; the block contract says blocks have no play, but deleting the coverage is the owner's call (2026-12-02, phase 4 of .specs/docs-assembly)."
