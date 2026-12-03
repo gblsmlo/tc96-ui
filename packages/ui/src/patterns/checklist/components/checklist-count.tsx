@@ -16,16 +16,8 @@ export function ChecklistCount({
 }>): ReactElement {
   const label = checklistProgressLabel(completed, total)
 
-  return (
-    <span
-      aria-label={meter ? label : undefined}
-      aria-valuemax={meter ? total : undefined}
-      aria-valuemin={meter ? 0 : undefined}
-      aria-valuenow={meter ? completed : undefined}
-      className={CHECKLIST_COUNT_CLASSNAME}
-      data-slot="checklist-count"
-      role={meter ? 'progressbar' : undefined}
-    >
+  const ring = (
+    <>
       <svg
         aria-hidden="true"
         className="-rotate-90 size-3.5 shrink-0"
@@ -53,7 +45,29 @@ export function ChecklistCount({
         />
       </svg>
       <span aria-hidden="true">{`${completed}/${total}`}</span>
-      {meter ? null : <span className="sr-only">{label}</span>}
+    </>
+  )
+
+  if (meter) {
+    return (
+      <span
+        aria-label={label}
+        aria-valuemax={total}
+        aria-valuemin={0}
+        aria-valuenow={completed}
+        className={CHECKLIST_COUNT_CLASSNAME}
+        data-slot="checklist-count"
+        role="progressbar"
+      >
+        {ring}
+      </span>
+    )
+  }
+
+  return (
+    <span className={CHECKLIST_COUNT_CLASSNAME} data-slot="checklist-count">
+      {ring}
+      <span className="sr-only">{label}</span>
     </span>
   )
 }
