@@ -15,55 +15,49 @@ import { useMemo, useState } from 'react'
 import {
   DataCollection,
   type DataCollectionDefinition,
-} from '../../shared/collection/data-collection'
-import { DataCollectionFrame } from '../../shared/collection/data-collection-frame'
-import { dataCollectionLoadState } from '../../shared/collection/data-collection-load-state'
+} from '../shared/collection/data-collection'
+import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
+import { dataCollectionLoadState } from '../shared/collection/data-collection-load-state'
 import {
   defaultDataCollectionLocale,
   defaultDataCollectionTimeZone,
-} from '../../shared/collection/labels'
+} from '../shared/collection/labels'
 import {
   useControllable,
   useStableHandler,
-} from '../../shared/collection/use-controllable'
+} from '../shared/collection/use-controllable'
 import {
-  agenda1Range,
-  createAgenda1Formatters,
-  shiftAgenda1Anchor,
-} from './agenda-1-calendar'
-import { createAgenda1Columns } from './agenda-1-columns'
-import {
-  type Agenda1FieldContext,
-  createAgenda1Options,
-} from './agenda-1-fields'
-import { agenda1Kinds, agenda1ReschedulableKinds } from './agenda-1-options'
-import {
-  renderAgenda1CalendarChip,
-  renderAgenda1ListRow,
-} from './agenda-1-records'
-import { Agenda1Skeleton } from './agenda-1-skeleton'
-import { Agenda1Toolbar } from './agenda-1-toolbar'
-import { resolveAgenda1Labels } from './labels'
+  agendaRange,
+  createAgendaFormatters,
+  shiftAgendaAnchor,
+} from './agenda-calendar'
+import { createAgendaColumns } from './agenda-columns'
+import { type AgendaFieldContext, createAgendaOptions } from './agenda-fields'
+import { agendaKinds, agendaReschedulableKinds } from './agenda-options'
+import { renderAgendaCalendarChip, renderAgendaListRow } from './agenda-records'
+import { AgendaSkeleton } from './agenda-skeleton'
+import { AgendaToolbar } from './agenda-toolbar'
+import { resolveAgendaLabels } from './labels'
 import type {
-  Agenda1Entry,
-  Agenda1GroupBy,
-  Agenda1Mode,
-  Agenda1Period,
-  Agenda1Props,
+  AgendaEntry,
+  AgendaGroupBy,
+  AgendaMode,
+  AgendaPeriod,
+  AgendaProps,
 } from './types'
 
 export {
-  agenda1Kinds,
-  agenda1Modalities,
-  agenda1Modes,
-  agenda1Periods,
-} from './agenda-1-options'
+  agendaKinds,
+  agendaModalities,
+  agendaModes,
+  agendaPeriods,
+} from './agenda-options'
 
-const noOwners: NonNullable<Agenda1Props['owners']> = []
-const noEntries: Agenda1Entry[] = []
+const noOwners: NonNullable<AgendaProps['owners']> = []
+const noEntries: AgendaEntry[] = []
 
-/** Agenda window of a person or a team: appointments, tasks, due dates and deadlines on the collection calendar (Dia, Semana or Mês) or as a Lista or a Tabela, with period navigation, filters, drag to reschedule and create on an empty slot. Composes the collection toolbar, the calendar event chip and the shared data collection. Controlled: it never fetches, filters or pages `entries`; the app reads the window of the anchor and period (`agenda1Window` gives its bounds) and passes the result. */
-export function Agenda1({
+/** Agenda window of a person or a team: appointments, tasks, due dates and deadlines on the collection calendar (Dia, Semana or Mês) or as a Lista or a Tabela, with period navigation, filters, drag to reschedule and create on an empty slot. Composes the collection toolbar, the calendar event chip and the shared data collection. Controlled: it never fetches, filters or pages `entries`; the app reads the window of the anchor and period (`agendaWindow` gives its bounds) and passes the result. */
+export function Agenda({
   anchor: anchorProp,
   className,
   collapsedGroupIds,
@@ -90,20 +84,16 @@ export function Agenda1({
   period: periodProp,
   timeZone = defaultDataCollectionTimeZone,
   weekStartsOn = 1,
-}: Readonly<Agenda1Props>) {
-  const labels = useMemo(() => resolveAgenda1Labels(labelsProp), [labelsProp])
+}: Readonly<AgendaProps>) {
+  const labels = useMemo(() => resolveAgendaLabels(labelsProp), [labelsProp])
   const [mountedAt] = useState(() => new Date())
   const today = useMemo(
     () => toZonedDateTime(now ? new Date(now) : mountedAt, timeZone).date,
     [mountedAt, now, timeZone],
   )
   const todayKey = calendarDateKey(today)
-  const [mode] = useControllable<Agenda1Mode>(
-    modeProp,
-    'calendar',
-    onModeChange,
-  )
-  const [period, setPeriod] = useControllable<Agenda1Period>(
+  const [mode] = useControllable<AgendaMode>(modeProp, 'calendar', onModeChange)
+  const [period, setPeriod] = useControllable<AgendaPeriod>(
     periodProp,
     'week',
     onPeriodChange,
@@ -113,7 +103,7 @@ export function Agenda1({
     todayKey,
     onAnchorChange,
   )
-  const [groupBy] = useControllable<Agenda1GroupBy | null>(
+  const [groupBy] = useControllable<AgendaGroupBy | null>(
     groupByProp,
     'day',
     onGroupByChange,
@@ -127,21 +117,21 @@ export function Agenda1({
     [anchor, today],
   )
   const formatters = useMemo(
-    () => createAgenda1Formatters(locale, timeZone, weekStartsOn),
+    () => createAgendaFormatters(locale, timeZone, weekStartsOn),
     [locale, timeZone, weekStartsOn],
   )
   const firstDayKey = useMemo(
     () =>
       calendarDateKey(
-        agenda1Range(anchorDate, period, weekStartsOn)[0] ?? anchorDate,
+        agendaRange(anchorDate, period, weekStartsOn)[0] ?? anchorDate,
       ),
     [anchorDate, period, weekStartsOn],
   )
   const goTo = (date: CalendarDate) => setAnchor(calendarDateKey(date))
 
-  const context = useMemo<Agenda1FieldContext>(
+  const context = useMemo<AgendaFieldContext>(
     () => ({
-      ...createAgenda1Options(labels),
+      ...createAgendaOptions(labels),
       formatters,
       labels,
       onCancel: cancelEntry,
@@ -153,13 +143,13 @@ export function Agenda1({
 
   const records = pending ? noEntries : entries
 
-  const collection = useMemo<DataCollectionDefinition<Agenda1Entry>>(() => {
-    const dayOf = (entry: Agenda1Entry) => {
+  const collection = useMemo<DataCollectionDefinition<AgendaEntry>>(() => {
+    const dayOf = (entry: AgendaEntry) => {
       const key = formatters.dayKeyOf(entry.start)
       return key < firstDayKey ? firstDayKey : key
     }
     const dayKeys = [...new Set(records.map(dayOf))].sort()
-    const kinds = agenda1Kinds.filter((kind) =>
+    const kinds = agendaKinds.filter((kind) =>
       records.some((entry) => entry.kind === kind),
     )
     return {
@@ -198,19 +188,19 @@ export function Agenda1({
     const rank = new Map(
       dimension.options.map((option, index) => [option.id, index]),
     )
-    const rankOf = (entry: Agenda1Entry) =>
+    const rankOf = (entry: AgendaEntry) =>
       rank.get(dimension.getGroupId(entry) ?? '') ?? rank.size
     return [...records].sort((a, b) => rankOf(a) - rankOf(b))
   }, [collection, groupBy, mode, records])
 
-  const columns = useMemo(() => createAgenda1Columns(context), [context])
-  const { table } = useDataTable<Agenda1Entry>({
+  const columns = useMemo(() => createAgendaColumns(context), [context])
+  const { table } = useDataTable<AgendaEntry>({
     columns,
     data: tableRecords,
     getRowId: (entry) => entry.id,
   })
 
-  const calendar = useMemo<CollectionCalendarViewProps<Agenda1Entry>>(
+  const calendar = useMemo<CollectionCalendarViewProps<AgendaEntry>>(
     () => ({
       anchor: fromZonedDateTime({ date: anchorDate, minutes: 720 }, timeZone),
       getRecordSchedule: (entry) => ({
@@ -225,7 +215,7 @@ export function Agenda1({
       now: now ? new Date(now) : undefined,
       onRecordReschedule: onReschedule
         ? (change) => {
-            if (!agenda1ReschedulableKinds.includes(change.record.kind))
+            if (!agendaReschedulableKinds.includes(change.record.kind))
               return false
             return onReschedule({
               allDay: change.isAllDay,
@@ -252,7 +242,7 @@ export function Agenda1({
               ).toISOString(),
             })
         : undefined,
-      renderRecord: renderAgenda1CalendarChip(context),
+      renderRecord: renderAgendaCalendarChip(context),
       timeZone,
       weekStartsOn,
     }),
@@ -278,21 +268,21 @@ export function Agenda1({
     labels,
     onRetry,
     pending: pending && mode !== 'calendar',
-    skeleton: <Agenda1Skeleton label={labels.loading} />,
+    skeleton: <AgendaSkeleton label={labels.loading} />,
   })
 
   return (
     <DataCollectionFrame
       className={className}
-      data-block="agenda-1"
+      data-block="agenda"
       title={labels.title}
       toolbar={
-        <Agenda1Toolbar
+        <AgendaToolbar
           labels={labels}
           onCreate={create ? () => create() : undefined}
-          onNext={() => goTo(shiftAgenda1Anchor(anchorDate, period, 1))}
+          onNext={() => goTo(shiftAgendaAnchor(anchorDate, period, 1))}
           onPeriodChange={setPeriod}
-          onPrevious={() => goTo(shiftAgenda1Anchor(anchorDate, period, -1))}
+          onPrevious={() => goTo(shiftAgendaAnchor(anchorDate, period, -1))}
           onToday={() => setAnchor(todayKey)}
           period={period}
           periodTitle={formatters.periodTitle(anchorDate, period)}
@@ -300,7 +290,7 @@ export function Agenda1({
       }
     >
       {loadState ?? (
-        <DataCollection<Agenda1Entry>
+        <DataCollection<AgendaEntry>
           calendar={calendar}
           collapsedGroupIds={collapsedGroupIds}
           collection={collection}
@@ -317,7 +307,7 @@ export function Agenda1({
               : undefined
           }
           onOpen={openEntry}
-          renderListRecord={renderAgenda1ListRow(context)}
+          renderListRecord={renderAgendaListRow(context)}
           table={table}
         />
       )}

@@ -1,7 +1,7 @@
-import { DataCollectionRowsSkeleton } from '../../shared/collection/data-collection-load-state'
+import { DataCollectionRowsSkeleton } from '../shared/collection/data-collection-load-state'
 
-/** Loading placeholder of `Agenda1`, shown while `pending`; renders the shape of its content with no data. */
-export function Agenda1Skeleton({
+/** Loading placeholder of `Agenda`, shown while `pending`; renders the shape of its content with no data. */
+export function AgendaSkeleton({
   label,
 }: Readonly<{
   /** Accessible name of the element. */

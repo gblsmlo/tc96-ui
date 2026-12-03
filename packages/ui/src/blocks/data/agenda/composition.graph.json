@@ -1,10 +1,10 @@
 {
-  "block": "data/agenda/agenda-1",
+  "block": "data/agenda",
   "domains": ["saas"],
   "nodes": [
     {
-      "id": "Agenda1",
-      "from": "@tc96/ui/blocks/data/agenda/agenda-1"
+      "id": "Agenda",
+      "from": "@tc96/ui/blocks/data/agenda"
     },
     {
       "id": "CollectionToolbar",
@@ -29,35 +29,35 @@
   ],
   "edges": [
     {
-      "parent": "Agenda1",
+      "parent": "Agenda",
       "child": "CollectionToolbar",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Agenda1",
+      "parent": "Agenda",
       "child": "CalendarEventChip",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Agenda1",
+      "parent": "Agenda",
       "child": "ToggleGroup",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Agenda1",
+      "parent": "Agenda",
       "child": "Button",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Agenda1",
+      "parent": "Agenda",
       "child": "Text",
       "slot": "children",
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-data-agenda-agenda1--default"
+  "reference": "blocks-data-agenda--default"
 }

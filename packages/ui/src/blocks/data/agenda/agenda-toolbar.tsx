@@ -5,33 +5,33 @@ import { CollectionToolbar } from '@tc96/ui/patterns/toolbar/components/collecti
 import { Text } from '@tc96/ui/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/toggle-group'
 import { ToolbarButton } from '@tc96/ui/toolbar'
-import { agenda1Periods } from './agenda-1-options'
-import type { Agenda1Labels, Agenda1Period } from './types'
+import { agendaPeriods } from './agenda-options'
+import type { AgendaLabels, AgendaPeriod } from './types'
 
-export interface Agenda1ToolbarProps {
+export interface AgendaToolbarProps {
   /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: Agenda1Labels
+  labels: AgendaLabels
   /** Called when the user clicks the primary create action; the action shows only when set. */
   onCreate?: () => void
   /** Called when the user moves to the next period. */
   onNext: () => void
   /** Called with the new period when the user changes it. */
-  onPeriodChange: (period: Agenda1Period) => void
+  onPeriodChange: (period: AgendaPeriod) => void
   /** Called when the user moves to the previous period. */
   onPrevious: () => void
   /** Called when the user goes back to today. */
   onToday: () => void
   /** The active period. */
-  period: Agenda1Period
+  period: AgendaPeriod
   /** Text naming the period on screen, such as `23 – 29 de nov.`. */
   periodTitle: string
 }
 
-const isPeriod = (value: string): value is Agenda1Period =>
-  agenda1Periods.some((item) => item === value)
+const isPeriod = (value: string): value is AgendaPeriod =>
+  agendaPeriods.some((item) => item === value)
 
-/** Toolbar of `Agenda1`: composes the collection toolbar, the view settings menu and the primary action. Reports every change through its callbacks; it never filters or fetches. */
-export function Agenda1Toolbar({
+/** Toolbar of `Agenda`: composes the collection toolbar, the view settings menu and the primary action. Reports every change through its callbacks; it never filters or fetches. */
+export function AgendaToolbar({
   labels,
   onCreate,
   onNext,
@@ -40,7 +40,7 @@ export function Agenda1Toolbar({
   onToday,
   period,
   periodTitle,
-}: Readonly<Agenda1ToolbarProps>) {
+}: Readonly<AgendaToolbarProps>) {
   return (
     <CollectionToolbar
       aria-label={labels.toolbar}
@@ -53,7 +53,7 @@ export function Agenda1Toolbar({
           }}
           value={[period]}
         >
-          {agenda1Periods.map((item) => (
+          {agendaPeriods.map((item) => (
             <ToggleGroupItem
               key={item}
               render={

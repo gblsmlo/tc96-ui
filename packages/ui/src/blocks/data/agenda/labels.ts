@@ -2,10 +2,10 @@ import { propertyLabels, statusLabels } from '@tc96/ui/lib/vocabulary'
 import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionModeLabels,
-} from '../../shared/collection/labels'
-import type { Agenda1Labels, Agenda1LabelsOverride } from './types'
+} from '../shared/collection/labels'
+import type { AgendaLabels, AgendaLabelsOverride } from './types'
 
-export const defaultAgenda1Labels: Agenda1Labels = {
+export const defaultAgendaLabels: AgendaLabels = {
   ...defaultDataCollectionLoadLabels,
   allDay: 'Dia inteiro',
   cancel: 'Cancelar',
@@ -60,10 +60,10 @@ export const defaultAgenda1Labels: Agenda1Labels = {
   unassigned: 'Sem responsável',
 }
 
-export function resolveAgenda1Labels(
-  labels: Agenda1LabelsOverride | undefined,
-): Agenda1Labels {
-  const base = defaultAgenda1Labels
+export function resolveAgendaLabels(
+  labels: AgendaLabelsOverride | undefined,
+): AgendaLabels {
+  const base = defaultAgendaLabels
   return {
     ...base,
     ...labels,

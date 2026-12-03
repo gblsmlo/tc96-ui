@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Agenda1, agenda1Window } from '@tc96/ui/blocks/data/agenda/agenda-1'
+import { Agenda, agendaWindow } from '@tc96/ui/blocks/data/agenda'
 import { fn } from 'storybook/test'
 import {
   agendaAnchor,
@@ -8,9 +8,9 @@ import {
   entries,
   entriesBetween,
   owners,
-} from '../fixtures/agenda-1.ts'
+} from './fixtures/agenda.ts'
 
-const { from, to } = agenda1Window(agendaAnchor, 'week', agendaTimeZone)
+const { from, to } = agendaWindow(agendaAnchor, 'week', agendaTimeZone)
 
 const meta = {
   args: {
@@ -31,15 +31,15 @@ const meta = {
     period: 'week',
     timeZone: agendaTimeZone,
   },
-  component: Agenda1,
+  component: Agenda,
   parameters: { layout: 'padded' },
-  title: 'Blocks/Data/Agenda/Agenda1',
-} satisfies Meta<typeof Agenda1>
+  title: 'Blocks/Data/Agenda',
+} satisfies Meta<typeof Agenda>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  name: 'Agenda1',
+  name: 'Agenda',
 }

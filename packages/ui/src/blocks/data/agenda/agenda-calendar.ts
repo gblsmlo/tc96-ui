@@ -10,29 +10,29 @@ import {
   fromZonedDateTime,
   toZonedDateTime,
 } from '@tc96/ui/helpers/zoned-date-time'
-import type { Agenda1Entry, Agenda1Period, Agenda1Window } from './types'
+import type { AgendaEntry, AgendaPeriod, AgendaWindow } from './types'
 
-export function agenda1TodayKey(now: Date, timeZone: string): string {
+export function agendaTodayKey(now: Date, timeZone: string): string {
   return calendarDateKey(toZonedDateTime(now, timeZone).date)
 }
 
-export function agenda1Range(
+export function agendaRange(
   anchor: CalendarDate,
-  period: Agenda1Period,
+  period: AgendaPeriod,
   weekStartsOn: 0 | 1,
 ): CalendarDate[] {
   return calendarRange(anchor, period, weekStartsOn)
 }
 
-export function agenda1Window(
+export function agendaWindow(
   anchor: string,
-  period: Agenda1Period,
+  period: AgendaPeriod,
   timeZone: string,
   weekStartsOn: 0 | 1 = 1,
-): Agenda1Window {
+): AgendaWindow {
   const date = parseCalendarDateKey(anchor)
   if (!date) throw new RangeError(`Invalid calendar date: ${anchor}`)
-  const days = agenda1Range(date, period, weekStartsOn)
+  const days = agendaRange(date, period, weekStartsOn)
   const first = days[0] ?? date
   const last = days[days.length - 1] ?? date
   return {
@@ -47,9 +47,9 @@ export function agenda1Window(
   }
 }
 
-export function shiftAgenda1Anchor(
+export function shiftAgendaAnchor(
   anchor: CalendarDate,
-  period: Agenda1Period,
+  period: AgendaPeriod,
   direction: -1 | 1,
 ): CalendarDate {
   if (period === 'day') return addCalendarDays(anchor, direction)
@@ -62,28 +62,28 @@ export function shiftAgenda1Anchor(
   }
 }
 
-export interface Agenda1Formatters {
+export interface AgendaFormatters {
   dayKeyOf: (instant: string) => string
   dayLabel: (date: CalendarDate) => string
-  periodTitle: (anchor: CalendarDate, period: Agenda1Period) => string
+  periodTitle: (anchor: CalendarDate, period: AgendaPeriod) => string
   time: (instant: string) => string
-  when: (entry: Agenda1Entry, allDayLabel: string) => string[]
+  when: (entry: AgendaEntry, allDayLabel: string) => string[]
 }
 
-export function createAgenda1Formatters(
+export function createAgendaFormatters(
   locale: string,
   timeZone: string,
   weekStartsOn: 0 | 1,
-): Agenda1Formatters {
+): AgendaFormatters {
   const zoned = { locale, timeZone }
 
   return {
-    dayKeyOf: (instant) => agenda1TodayKey(new Date(instant), timeZone),
+    dayKeyOf: (instant) => agendaTodayKey(new Date(instant), timeZone),
     dayLabel: (date) => formatDate(date, 'dayFull', { locale }),
     periodTitle: (anchor, period) => {
       if (period === 'day') return formatDate(anchor, 'day', { locale })
       if (period === 'month') return formatDate(anchor, 'monthLong', { locale })
-      const days = agenda1Range(anchor, 'week', weekStartsOn)
+      const days = agendaRange(anchor, 'week', weekStartsOn)
       const first = days[0] ?? anchor
       const last = days[days.length - 1] ?? anchor
       return formatDateRange(

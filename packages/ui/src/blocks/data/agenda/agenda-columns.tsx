@@ -2,28 +2,28 @@ import type { DataTableColumnDef } from '@tc96/ui/patterns/data-table/data-table
 import {
   DataCollectionCaption,
   DataCollectionTitleCell,
-} from '../../shared/collection/data-collection-record-parts'
+} from '../shared/collection/data-collection-record-parts'
 import {
-  Agenda1CancelButton,
-  type Agenda1FieldContext,
-  Agenda1KindField,
-  Agenda1ModalityField,
-  Agenda1OwnerField,
-  agenda1WhenOf,
-} from './agenda-1-fields'
-import type { Agenda1ColumnId, Agenda1Entry } from './types'
+  AgendaCancelButton,
+  type AgendaFieldContext,
+  AgendaKindField,
+  AgendaModalityField,
+  AgendaOwnerField,
+  agendaWhenOf,
+} from './agenda-fields'
+import type { AgendaColumnId, AgendaEntry } from './types'
 
-export function createAgenda1Columns(
-  context: Agenda1FieldContext,
-): DataTableColumnDef<Agenda1Entry>[] {
+export function createAgendaColumns(
+  context: AgendaFieldContext,
+): DataTableColumnDef<AgendaEntry>[] {
   const { labels, onCancel, owners } = context
-  const column = (id: Agenda1ColumnId) => ({
+  const column = (id: AgendaColumnId) => ({
     header: labels.columns[id],
     id,
     meta: { label: labels.columns[id] },
   })
 
-  const columns: DataTableColumnDef<Agenda1Entry>[] = [
+  const columns: DataTableColumnDef<AgendaEntry>[] = [
     {
       ...column('title'),
       accessorFn: (entry) => entry.title,
@@ -42,7 +42,7 @@ export function createAgenda1Columns(
       ...column('kind'),
       accessorFn: (entry) => entry.kind,
       cell: ({ row }) => (
-        <Agenda1KindField context={context} entry={row.original} />
+        <AgendaKindField context={context} entry={row.original} />
       ),
       size: 160,
     },
@@ -52,7 +52,7 @@ export function createAgenda1Columns(
       cell: ({ row }) => (
         <span className="whitespace-nowrap tabular-nums">
           <DataCollectionCaption
-            parts={agenda1WhenOf({ context, entry: row.original })}
+            parts={agendaWhenOf({ context, entry: row.original })}
           />
         </span>
       ),
@@ -62,7 +62,7 @@ export function createAgenda1Columns(
       ...column('modality'),
       accessorFn: (entry) => entry.modality ?? null,
       cell: ({ row }) => (
-        <Agenda1ModalityField context={context} entry={row.original} />
+        <AgendaModalityField context={context} entry={row.original} />
       ),
       size: 170,
     },
@@ -80,7 +80,7 @@ export function createAgenda1Columns(
       ...column('owner'),
       accessorFn: (entry) => entry.ownerId ?? null,
       cell: ({ row }) => (
-        <Agenda1OwnerField context={context} entry={row.original} />
+        <AgendaOwnerField context={context} entry={row.original} />
       ),
       size: 190,
     })
@@ -88,7 +88,7 @@ export function createAgenda1Columns(
     columns.push({
       ...column('actions'),
       cell: ({ row }) => (
-        <Agenda1CancelButton context={context} entry={row.original} />
+        <AgendaCancelButton context={context} entry={row.original} />
       ),
       meta: { align: 'end', label: labels.columns.actions },
       size: 120,

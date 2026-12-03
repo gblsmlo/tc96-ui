@@ -1,20 +1,17 @@
-import type {
-  Agenda1Entry,
-  Agenda1Person,
-} from '@tc96/ui/blocks/data/agenda/agenda-1'
+import type { AgendaEntry, AgendaPerson } from '@tc96/ui/blocks/data/agenda'
 
 export const agendaAnchor = '2026-11-25'
 export const agendaNow = '2026-11-25T13:00:00.000Z'
 export const agendaTimeZone = 'America/Sao_Paulo'
 
-export const owners: Agenda1Person[] = [
+export const owners: AgendaPerson[] = [
   { id: 'beatriz', label: 'Beatriz Nogueira' },
   { id: 'rafael', label: 'Rafael Antunes' },
   { id: 'camila', label: 'Camila Duarte' },
   { id: 'thiago', label: 'Thiago Freitas' },
 ]
 
-export const entries: Agenda1Entry[] = [
+export const entries: AgendaEntry[] = [
   {
     allDay: false,
     end: '2026-11-18T17:00:00.000Z',
@@ -166,7 +163,7 @@ export const entries: Agenda1Entry[] = [
 ]
 
 export const entriesBetween = (
-  items: readonly Agenda1Entry[],
+  items: readonly AgendaEntry[],
   from: string,
   to: string,
 ) => {

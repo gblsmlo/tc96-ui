@@ -5,45 +5,45 @@ import {
   CalendarEventChipTitle,
 } from '@tc96/ui/patterns/calendar/composition/calendar-event-chip/calendar-event-chip'
 import type { CollectionCalendarViewProps } from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
-import { DataCollectionListRow } from '../../shared/collection/data-collection-record-parts'
+import { DataCollectionListRow } from '../shared/collection/data-collection-record-parts'
 import {
-  Agenda1CancelButton,
-  Agenda1CompletedMark,
-  type Agenda1FieldContext,
-  Agenda1KindField,
-  Agenda1ModalityField,
-  Agenda1OwnerField,
-  agenda1CaptionOf,
-  canCancelAgenda1,
-} from './agenda-1-fields'
-import { agenda1ChipTones } from './agenda-1-options'
-import type { Agenda1Entry } from './types'
+  AgendaCancelButton,
+  AgendaCompletedMark,
+  type AgendaFieldContext,
+  AgendaKindField,
+  AgendaModalityField,
+  AgendaOwnerField,
+  agendaCaptionOf,
+  canCancelAgenda,
+} from './agenda-fields'
+import { agendaChipTones } from './agenda-options'
+import type { AgendaEntry } from './types'
 
-type Agenda1RenderContext = Parameters<
-  CollectionCalendarViewProps<Agenda1Entry>['renderRecord']
+type AgendaRenderContext = Parameters<
+  CollectionCalendarViewProps<AgendaEntry>['renderRecord']
 >[1]
 
-export const renderAgenda1ListRow =
-  (context: Agenda1FieldContext) => (entry: Agenda1Entry) => {
+export const renderAgendaListRow =
+  (context: AgendaFieldContext) => (entry: AgendaEntry) => {
     const { labels, onOpen } = context
     return (
       <DataCollectionListRow
         actions={
-          canCancelAgenda1(context, entry) ? (
-            <Agenda1CancelButton context={context} entry={entry} />
+          canCancelAgenda(context, entry) ? (
+            <AgendaCancelButton context={context} entry={entry} />
           ) : undefined
         }
-        caption={agenda1CaptionOf({ context, entry })}
+        caption={agendaCaptionOf({ context, entry })}
         fields={
           <>
-            <Agenda1KindField context={context} entry={entry} />
-            <Agenda1ModalityField context={context} entry={entry} />
-            <Agenda1OwnerField avatarOnly context={context} entry={entry} />
+            <AgendaKindField context={context} entry={entry} />
+            <AgendaModalityField context={context} entry={entry} />
+            <AgendaOwnerField avatarOnly context={context} entry={entry} />
           </>
         }
         mark={
           entry.completed ? (
-            <Agenda1CompletedMark context={context} entry={entry} />
+            <AgendaCompletedMark context={context} entry={entry} />
           ) : undefined
         }
         onOpen={onOpen ? () => onOpen(entry) : undefined}
@@ -53,9 +53,9 @@ export const renderAgenda1ListRow =
     )
   }
 
-export const renderAgenda1CalendarChip =
-  (context: Agenda1FieldContext) =>
-  (entry: Agenda1Entry, placement: Agenda1RenderContext) => {
+export const renderAgendaCalendarChip =
+  (context: AgendaFieldContext) =>
+  (entry: AgendaEntry, placement: AgendaRenderContext) => {
     const { formatters, labels, onOpen } = context
     const showsTime =
       !entry.allDay && placement.placement !== 'all-day' && placement.isStart
@@ -72,7 +72,7 @@ export const renderAgenda1CalendarChip =
         completed={Boolean(entry.completed)}
         data-kind={entry.kind}
         display={placement.placement === 'time-grid' ? 'block' : 'chip'}
-        tone={agenda1ChipTones[entry.kind]}
+        tone={agendaChipTones[entry.kind]}
       >
         {placement.placement === 'month' ? (
           <>
