@@ -36,6 +36,10 @@ Metadata:
 - `authorId` and `dueDate` are three-state: `undefined` hides the property, `null` shows it empty (`No due date` for the date). With both `undefined` the metadata area is not rendered.
 - A due date within one day of today renders as a relative label (`formatRelativeDay`); otherwise as a short date. `dueStatus` maps the day offset to `overdue`, `today` or `upcoming`, and a missing date to `upcoming`. The offset is computed in `timeZone` against `new Date()` at render.
 
+Columns:
+
+- The `ol` declares five columns (checkbox, title, author, due date, delete) and every `li`, draft `form`, row and metadata span is a `grid-cols-subgrid` of it, so author, date and delete line up across rows whatever the title length; the date and the delete button take an explicit `col-start`, so a row without an author keeps its date in the date column. A dragged `li` sits in the top layer with `data-dnd-dragging` and has no grid parent, so `checklistItemVariants` restates the five columns there. `PersonProperty` and the date take `max-w-none`: inside an `auto` track, their `max-w-full` together with the `plain` negative start margin truncated the text.
+
 Ordering:
 
 - dnd-kit pointer and keyboard sensors are attached to the handle, plus Alt+ArrowUp and Alt+ArrowDown through `handleMoveShortcut`. With fewer than two items the handle is disabled.

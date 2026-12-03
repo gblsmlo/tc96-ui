@@ -37,13 +37,14 @@ export function ChecklistMetadata({
 
   return (
     <span
-      className="flex shrink-0 items-center gap-3 text-muted-foreground"
+      className="col-span-2 grid grid-cols-subgrid items-center gap-x-3 text-muted-foreground"
       data-due={item.dueDate !== undefined ? status : undefined}
       data-slot="checklist-actions"
     >
       {item.authorId !== undefined ? (
         <PersonProperty
           ariaLabel="Author"
+          className="max-w-none"
           options={authorOptions}
           placeholder="Sem responsável"
           readOnly={readOnly || !onItemAuthorChange}
