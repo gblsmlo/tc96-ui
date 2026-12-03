@@ -1,15 +1,15 @@
 import { Skeleton } from '@tc96/ui/skeleton'
-import { TableLoadSkeleton } from '../../shared/table/table-load-state'
+import { TableLoadSkeleton } from '../shared/table/table-load-state'
 
 const tabs = ['all', 'active', 'backlog']
 const rows = ['a', 'b', 'c', 'd', 'e']
 
 /**
- * Loading placeholder of `Projects2`: skeleton shapes laid out like its
- * content, announced to screen readers with `label`. `Projects2` renders it
+ * Loading placeholder of `ProjectsQueue`: skeleton shapes laid out like its
+ * content, announced to screen readers with `label`. `ProjectsQueue` renders it
  * while `pending` is set.
  */
-export function Projects2Skeleton({
+export function ProjectsQueueSkeleton({
   label,
 }: Readonly<{
   /**

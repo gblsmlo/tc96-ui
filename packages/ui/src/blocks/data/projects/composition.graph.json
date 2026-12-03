@@ -1,10 +1,10 @@
 {
-  "block": "data/projects/projects-2",
+  "block": "data/projects",
   "domains": ["saas"],
   "nodes": [
     {
-      "id": "Projects2",
-      "from": "@tc96/ui/blocks/data/projects/projects-2"
+      "id": "Projects",
+      "from": "@tc96/ui/blocks/data/projects"
     },
     {
       "id": "CollectionToolbarDescription",
@@ -69,83 +69,107 @@
     {
       "id": "Tabs",
       "from": "@tc96/ui/tabs"
+    },
+    {
+      "id": "ActionBar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionPagination",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionSearchField",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DateProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SelectProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "TagsProperty",
+      "from": "@tc96/ui/patterns"
     }
   ],
   "edges": [
     {
-      "parent": "Projects2",
+      "parent": "Projects",
       "child": "CollectionToolbarHeading",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Projects2",
+      "parent": "Projects",
       "child": "DataGridPagination",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Projects2",
+      "parent": "Projects",
       "child": "DataGridSearch",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Projects2",
+      "parent": "Projects",
       "child": "DataGridSortSubmenu",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Projects2",
+      "parent": "Projects",
       "child": "DataTable",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Projects2",
+      "parent": "Projects",
       "child": "DataTableColumnsSubmenu",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Projects2",
+      "parent": "Projects",
       "child": "DataTableExpandToggle",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Projects2",
+      "parent": "Projects",
       "child": "TextProperty",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Projects2",
+      "parent": "Projects",
       "child": "ViewSettings",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Projects2",
+      "parent": "Projects",
       "child": "Avatar",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Projects2",
+      "parent": "Projects",
       "child": "Badge",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Projects2",
+      "parent": "Projects",
       "child": "Button",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Projects2",
+      "parent": "Projects",
       "child": "Tabs",
       "slot": "children",
       "cardinality": "one"
@@ -167,7 +191,49 @@
       "child": "ViewSettingsSection",
       "slot": "children",
       "cardinality": "many"
+    },
+    {
+      "parent": "Projects",
+      "child": "ActionBar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects",
+      "child": "CollectionPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects",
+      "child": "CollectionSearchField",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects",
+      "child": "DateProperty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects",
+      "child": "SelectProperty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects",
+      "child": "TagsProperty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "one"
     }
   ],
-  "reference": "blocks-data-projects-projects2--default"
+  "reference": "blocks-data-projects--default"
 }

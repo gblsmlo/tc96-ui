@@ -1,34 +1,42 @@
 'use client'
 
 import { Badge } from '@tc96/ui/badge'
-import { DataGrid } from '@tc96/ui/patterns/data-grid/components/data-grid'
 import { DataGridPagination } from '@tc96/ui/patterns/data-grid/components/data-grid-pagination'
-import { useDataGrid } from '@tc96/ui/patterns/data-grid/hooks/use-data-grid'
+import { DataTable } from '@tc96/ui/patterns/data-table/data-table'
+import { useDataTable } from '@tc96/ui/patterns/data-table/use-data-table'
 import {
   CollectionToolbarHeading,
   CollectionToolbarTitle,
 } from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@tc96/ui/tabs'
 import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
-import { GridFrame } from '../../shared/grid/grid-frame'
-import { gridLoadState } from '../../shared/grid/grid-load-state'
-import { sortFromSorting, sortingFromSort } from '../../shared/grid/grid-state'
-import { GridToolbar } from '../../shared/grid/grid-toolbar'
-import { resolveProjects1Labels } from './labels'
-import { createProjects1Columns } from './projects-1-columns'
-import { Projects1Skeleton } from './projects-1-skeleton'
-import { Projects1Toolbar } from './projects-1-toolbar'
-import type { Projects1Props, Projects1Task, Projects1View } from './types'
+import { TableFrame } from '../shared/table/table-frame'
+import { tableLoadState } from '../shared/table/table-load-state'
+import { sortFromSorting, sortingFromSort } from '../shared/table/table-state'
+import { TableToolbar } from '../shared/table/table-toolbar'
+import { createProjectsQueueColumns } from './projects-queue-columns'
+import { resolveProjectsQueueLabels } from './projects-queue-labels'
+import { ProjectsQueueSkeleton } from './projects-queue-skeleton'
+import { ProjectsQueueToolbar } from './projects-queue-toolbar'
+import type {
+  ProjectsQueueProps,
+  ProjectsQueueTask,
+  ProjectsQueueView,
+} from './types'
 
-const projects1Views: readonly Projects1View[] = ['all', 'active', 'backlog']
+const projectsQueueViews: readonly ProjectsQueueView[] = [
+  'all',
+  'active',
+  'backlog',
+]
 
 const defaultPageSizeOptions: readonly number[] = [5, 10, 20]
 
-const subtasksOf = (task: Projects1Task) => task.subtasks
+const subtasksOf = (task: ProjectsQueueTask) => task.subtasks
 
-function collectProjects(tasks: readonly Projects1Task[]): string[] {
+function collectProjects(tasks: readonly ProjectsQueueTask[]): string[] {
   const projects = new Set<string>()
-  const visit = (list: readonly Projects1Task[]) => {
+  const visit = (list: readonly ProjectsQueueTask[]) => {
     for (const task of list) {
       projects.add(task.project)
       if (task.subtasks) visit(task.subtasks)
@@ -39,19 +47,20 @@ function collectProjects(tasks: readonly Projects1Task[]): string[] {
 }
 
 /**
- * A task queue on the collection Data Grid where a task carries its sub-tasks:
- * a toolbar with the title, the count and the sub-tasks state, the search, a
- * Configurações menu and Nova tarefa, then Todas, Ativas and Backlog tabs with
- * their counts and a tree grid with the task, its status, the assignee, the
- * priority and the project. Reach for it on a delivery or backlog screen where
- * work splits into smaller steps that ride with their parent.
+ * A task queue on the collection Data Table (a semantic `<table>`, the `table`
+ * layout) where a task carries its sub-tasks: a toolbar with the title, the
+ * count and the sub-tasks state, the search, a Configurações menu and Nova
+ * tarefa, then Todas, Ativas and Backlog tabs with their counts and a table
+ * with the task, its status, the assignee, the priority and the project. Reach
+ * for it on a delivery or backlog screen where work splits into smaller steps
+ * that ride with their parent.
  *
  * It is a section, not a page: it renders no `main` landmark. The tabs, the
  * expanded rows, the sub-tasks switch and the sort are the consumer's, so they
  * are controlled (`view`, `expanded`, `showSubtasks`, `sort`) and reported
  * (`onViewChange`, `onExpandedChange`, `onShowSubtasksChange`, `onSortChange`).
  */
-export function Projects1({
+export function ProjectsQueue({
   className,
   error,
   expanded,
@@ -72,8 +81,11 @@ export function Projects1({
   tasks,
   view = 'all',
   viewCounts,
-}: Readonly<Projects1Props>) {
-  const labels = useMemo(() => resolveProjects1Labels(labelsProp), [labelsProp])
+}: Readonly<ProjectsQueueProps>) {
+  const labels = useMemo(
+    () => resolveProjectsQueueLabels(labelsProp),
+    [labelsProp],
+  )
   const rowActionRef = useRef(onRowAction)
   useLayoutEffect(() => {
     rowActionRef.current = onRowAction
@@ -86,7 +98,7 @@ export function Projects1({
   const hasRowMenu = Boolean(onRowAction)
   const columns = useMemo(
     () =>
-      createProjects1Columns({
+      createProjectsQueueColumns({
         labels,
         onRowAction: hasRowMenu ? handleRowAction : undefined,
         rowActions,
@@ -104,12 +116,13 @@ export function Projects1({
     () => (sort === undefined ? undefined : sortingFromSort(sort)),
     [sort],
   )
-  const { table } = useDataGrid<Projects1Task>({
+  const { table } = useDataTable<ProjectsQueueTask>({
     columns,
     data: rows,
     density: 'medium',
     enableExpanding: showSubtasks,
     enablePagination: true,
+    enableSorting: true,
     expanded,
     getRowId: (task) => task.id,
     getSubRows: subtasksOf,
@@ -121,37 +134,37 @@ export function Projects1({
     sorting: controlledSorting,
   })
 
-  const loadState = gridLoadState({
+  const loadState = tableLoadState({
     error,
     labels,
     onRetry,
     pending,
-    skeleton: <Projects1Skeleton label={labels.loading} />,
+    skeleton: <ProjectsQueueSkeleton label={labels.loading} />,
   })
 
   const content = (
-    <DataGrid
-      aria-label={labels.title}
-      emptyMessage={labels.empty}
-      footer={
-        <DataGridPagination
-          pageSizeLabel={labels.rowsPerPage}
-          pageSizeOptions={pageSizeOptions}
-          table={table}
-        />
-      }
-      table={table}
-    />
+    <div className="grid gap-4">
+      <DataTable
+        aria-label={labels.title}
+        emptyMessage={labels.empty}
+        table={table}
+      />
+      <DataGridPagination
+        pageSizeLabel={labels.rowsPerPage}
+        pageSizeOptions={pageSizeOptions}
+        table={table}
+      />
+    </div>
   )
 
   return (
-    <GridFrame
+    <TableFrame
       className={className}
-      data-block="projects-1"
+      data-block="projects"
       title={labels.title}
       toolbar={
         loadState ? (
-          <GridToolbar
+          <TableToolbar
             aria-label={labels.toolbar}
             left={
               <CollectionToolbarHeading>
@@ -160,7 +173,7 @@ export function Projects1({
             }
           />
         ) : (
-          <Projects1Toolbar
+          <ProjectsQueueToolbar
             description={labels.summary(tasks.length, showSubtasks)}
             labels={labels}
             onCreate={onCreate}
@@ -175,11 +188,11 @@ export function Projects1({
       {loadState ??
         (onViewChange ? (
           <Tabs
-            onValueChange={(next) => onViewChange(next as Projects1View)}
+            onValueChange={(next) => onViewChange(next as ProjectsQueueView)}
             value={view}
           >
             <TabsList aria-label={labels.viewsLabel} variant="underline">
-              {projects1Views.map((id) => (
+              {projectsQueueViews.map((id) => (
                 <TabsTab data-view={id} key={id} value={id}>
                   {labels.views[id]}
                   {viewCounts ? (
@@ -197,6 +210,6 @@ export function Projects1({
         ) : (
           content
         ))}
-    </GridFrame>
+    </TableFrame>
   )
 }

@@ -1,14 +1,14 @@
-import { DataCollectionKanbanCard } from '../../shared/collection/data-collection-record-parts'
+import { DataCollectionKanbanCard } from '../shared/collection/data-collection-record-parts'
 import {
-  Projects3DueField,
-  type Projects3FieldContext,
-  Projects3PriorityField,
-  Projects3TagsField,
-} from './projects-3-fields'
-import type { Projects3Task } from './types'
+  ProjectsTasksDueField,
+  type ProjectsTasksFieldContext,
+  ProjectsTasksPriorityField,
+  ProjectsTasksTagsField,
+} from './projects-tasks-fields'
+import type { ProjectsTask } from './types'
 
-export const renderProjects3KanbanCard =
-  (context: Projects3FieldContext) => (task: Projects3Task) => {
+export const renderProjectsTasksKanbanCard =
+  (context: ProjectsTasksFieldContext) => (task: ProjectsTask) => {
     const { labels, onDueChange, onOpen, onPriorityChange, onTagsChange } =
       context
     return (
@@ -20,7 +20,7 @@ export const renderProjects3KanbanCard =
             interactive: Boolean(onDueChange),
             label: labels.columns.due,
             value: (
-              <Projects3DueField
+              <ProjectsTasksDueField
                 context={context}
                 item={task}
                 variant="plain"
@@ -32,7 +32,7 @@ export const renderProjects3KanbanCard =
             interactive: Boolean(onPriorityChange),
             label: labels.columns.priority,
             value: (
-              <Projects3PriorityField
+              <ProjectsTasksPriorityField
                 context={context}
                 item={task}
                 variant="plain"
@@ -44,7 +44,7 @@ export const renderProjects3KanbanCard =
             interactive: Boolean(onTagsChange),
             label: labels.columns.tags,
             value: (
-              <Projects3TagsField
+              <ProjectsTasksTagsField
                 context={context}
                 item={task}
                 variant="plain"

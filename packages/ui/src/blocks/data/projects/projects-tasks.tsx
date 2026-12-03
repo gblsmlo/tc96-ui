@@ -8,64 +8,64 @@ import { useMemo } from 'react'
 import {
   DataCollection,
   type DataCollectionDefinition,
-} from '../../shared/collection/data-collection'
-import { DataCollectionFrame } from '../../shared/collection/data-collection-frame'
-import { dataCollectionLoadState } from '../../shared/collection/data-collection-load-state'
-import { DataCollectionViewSwitcher } from '../../shared/collection/data-collection-view-switcher'
+} from '../shared/collection/data-collection'
+import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
+import { dataCollectionLoadState } from '../shared/collection/data-collection-load-state'
+import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
   defaultDataCollectionLocale,
   defaultDataCollectionTimeZone,
-} from '../../shared/collection/labels'
+} from '../shared/collection/labels'
 import {
   useControllable,
   useStableHandler,
-} from '../../shared/collection/use-controllable'
-import { dataPriorities } from '../../shared/properties/data-priority'
-import { resolveProjects3Labels } from './labels'
-import { createProjects3Columns } from './projects-3-columns'
-import type { Projects3FieldContext } from './projects-3-fields'
+} from '../shared/collection/use-controllable'
+import { dataPriorities } from '../shared/properties/data-priority'
+import { createProjectsTasksColumns } from './projects-tasks-columns'
+import type { ProjectsTasksFieldContext } from './projects-tasks-fields'
+import { resolveProjectsTasksLabels } from './projects-tasks-labels'
 import {
-  projects3GroupBys,
-  projects3NoGroup,
-  projects3Statuses,
-} from './projects-3-options'
-import { renderProjects3KanbanCard } from './projects-3-records'
-import { createProjects3SelectionActions } from './projects-3-selection-actions'
-import { Projects3Skeleton } from './projects-3-skeleton'
-import { Projects3Toolbar } from './projects-3-toolbar'
+  projectsTasksGroupBys,
+  projectsTasksNoGroup,
+  projectsTasksStatuses,
+} from './projects-tasks-options'
+import { renderProjectsTasksKanbanCard } from './projects-tasks-records'
+import { createProjectsTasksSelectionActions } from './projects-tasks-selection-actions'
+import { ProjectsTasksSkeleton } from './projects-tasks-skeleton'
+import { ProjectsTasksToolbar } from './projects-tasks-toolbar'
 import type {
-  Projects3Archived,
-  Projects3Expanded,
-  Projects3GroupBy,
-  Projects3KanbanGroupBy,
-  Projects3Labels,
-  Projects3Mode,
-  Projects3Person,
-  Projects3Props,
-  Projects3Sort,
-  Projects3Status,
-  Projects3Task,
+  ProjectsTask,
+  ProjectsTasksArchived,
+  ProjectsTasksExpanded,
+  ProjectsTasksGroupBy,
+  ProjectsTasksKanbanGroupBy,
+  ProjectsTasksLabels,
+  ProjectsTasksMode,
+  ProjectsTasksPerson,
+  ProjectsTasksProps,
+  ProjectsTasksSort,
+  ProjectsTasksStatus,
 } from './types'
 
 export {
-  projects3GroupBys,
-  projects3Modes,
-  projects3Sorts,
-  projects3Statuses,
-} from './projects-3-options'
+  projectsTasksGroupBys,
+  projectsTasksModes,
+  projectsTasksSorts,
+  projectsTasksStatuses,
+} from './projects-tasks-options'
 
-type Projects3Grouping =
-  DataCollectionDefinition<Projects3Task>['groupings'][number]
+type ProjectsTasksGrouping =
+  DataCollectionDefinition<ProjectsTask>['groupings'][number]
 
-const noAssignees: NonNullable<Projects3Props['assignees']> = []
-const noOptions: NonNullable<Projects3Props['tags']> = []
+const noAssignees: NonNullable<ProjectsTasksProps['assignees']> = []
+const noOptions: NonNullable<ProjectsTasksProps['tags']> = []
 const noIds: string[] = []
-const noExpanded: Projects3Expanded = {}
+const noExpanded: ProjectsTasksExpanded = {}
 const allTasksView = ['all'] as const
 
-const subtaskIdsOf = (tasks: readonly Projects3Task[]) => {
+const subtaskIdsOf = (tasks: readonly ProjectsTask[]) => {
   const ids = new Set<string>()
-  const visit = (list: readonly Projects3Task[]) => {
+  const visit = (list: readonly ProjectsTask[]) => {
     for (const task of list) {
       ids.add(task.id)
       if (task.subtasks) visit(task.subtasks)
@@ -75,27 +75,27 @@ const subtaskIdsOf = (tasks: readonly Projects3Task[]) => {
   return ids
 }
 
-function createProjects3Groupings(
-  labels: Projects3Labels,
-  assignees: readonly Projects3Person[],
+function createProjectsTasksGroupings(
+  labels: ProjectsTasksLabels,
+  assignees: readonly ProjectsTasksPerson[],
   subtaskIds: ReadonlySet<string>,
-): Projects3Grouping[] {
+): ProjectsTasksGrouping[] {
   const topLevel =
-    (read: (task: Projects3Task) => string) =>
-    (task: Projects3Task): string | null =>
+    (read: (task: ProjectsTask) => string) =>
+    (task: ProjectsTask): string | null =>
       subtaskIds.has(task.id) ? null : read(task)
   return [
     {
       getGroupId: topLevel((task) => task.status),
       id: 'status',
       label: labels.groupings.status,
-      options: projects3Statuses.map((status) => ({
+      options: projectsTasksStatuses.map((status) => ({
         id: status,
         label: labels.statuses[status],
       })),
     },
     {
-      getGroupId: topLevel((task) => task.priority ?? projects3NoGroup),
+      getGroupId: topLevel((task) => task.priority ?? projectsTasksNoGroup),
       id: 'priority',
       label: labels.groupings.priority,
       options: [
@@ -103,11 +103,11 @@ function createProjects3Groupings(
           id: priority,
           label: labels.priorities[priority],
         })),
-        { id: projects3NoGroup, label: labels.noPriority },
+        { id: projectsTasksNoGroup, label: labels.noPriority },
       ],
     },
     {
-      getGroupId: topLevel((task) => task.assigneeId ?? projects3NoGroup),
+      getGroupId: topLevel((task) => task.assigneeId ?? projectsTasksNoGroup),
       id: 'assignee',
       label: labels.groupings.assignee,
       options: [
@@ -115,27 +115,27 @@ function createProjects3Groupings(
           id: assignee.id,
           label: assignee.label,
         })),
-        { id: projects3NoGroup, label: labels.unassigned },
+        { id: projectsTasksNoGroup, label: labels.unassigned },
       ],
     },
   ]
 }
 
 function orderByGrouping(
-  tasks: Projects3Task[],
-  grouping: Projects3Grouping | undefined,
-): Projects3Task[] {
+  tasks: ProjectsTask[],
+  grouping: ProjectsTasksGrouping | undefined,
+): ProjectsTask[] {
   if (!grouping) return tasks
   const rank = new Map(
     grouping.options.map((option, index) => [option.id, index]),
   )
-  const rankOf = (task: Projects3Task) =>
+  const rankOf = (task: ProjectsTask) =>
     rank.get(grouping.getGroupId(task) ?? '') ?? grouping.options.length
   return [...tasks].sort((a, b) => rankOf(a) - rankOf(b))
 }
 
-const pickGroupBy = (value: string | null): Projects3GroupBy | null =>
-  projects3GroupBys.find((item) => item === value) ?? null
+const pickGroupBy = (value: string | null): ProjectsTasksGroupBy | null =>
+  projectsTasksGroupBys.find((item) => item === value) ?? null
 
 /**
  * A team's task collection: title with its description, type, priority, status,
@@ -150,7 +150,7 @@ const pickGroupBy = (value: string | null): Projects3GroupBy | null =>
  * the consumer sends each change to its server and passes the resulting page
  * back, with `filtered` saying whether any filter or search is active.
  */
-export function Projects3({
+export function ProjectsTasks({
   archivedFilter: archivedFilterProp,
   assigneeFilter: assigneeFilterProp,
   assignees = noAssignees,
@@ -217,20 +217,23 @@ export function Projects3({
   timeZone = defaultDataCollectionTimeZone,
   total,
   types = noOptions,
-}: Readonly<Projects3Props>) {
-  const labels = useMemo(() => resolveProjects3Labels(labelsProp), [labelsProp])
-  const [mode, setMode] = useControllable<Projects3Mode>(
+}: Readonly<ProjectsTasksProps>) {
+  const labels = useMemo(
+    () => resolveProjectsTasksLabels(labelsProp),
+    [labelsProp],
+  )
+  const [mode, setMode] = useControllable<ProjectsTasksMode>(
     modeProp,
     'table',
     onModeChange,
   )
   const [search, setSearch] = useControllable(searchProp, '', onSearchChange)
-  const [sort, setSort] = useControllable<Projects3Sort>(
+  const [sort, setSort] = useControllable<ProjectsTasksSort>(
     sortProp,
     'newest',
     onSortChange,
   )
-  const [groupBy, setGroupBy] = useControllable<Projects3GroupBy | null>(
+  const [groupBy, setGroupBy] = useControllable<ProjectsTasksGroupBy | null>(
     groupByProp,
     null,
     onGroupByChange,
@@ -240,13 +243,13 @@ export function Projects3({
     noIds,
     onCollapsedGroupIdsChange,
   )
-  const [expanded, setExpanded] = useControllable<Projects3Expanded>(
+  const [expanded, setExpanded] = useControllable<ProjectsTasksExpanded>(
     expandedProp,
     noExpanded,
     onExpandedChange,
   )
   const [statusFilter, setStatusFilter] =
-    useControllable<Projects3Status | null>(
+    useControllable<ProjectsTasksStatus | null>(
       statusFilterProp,
       null,
       onStatusFilterChange,
@@ -257,7 +260,7 @@ export function Projects3({
     onAssigneeFilterChange,
   )
   const [archivedFilter, setArchivedFilter] =
-    useControllable<Projects3Archived | null>(
+    useControllable<ProjectsTasksArchived | null>(
       archivedFilterProp,
       null,
       onArchivedFilterChange,
@@ -288,7 +291,7 @@ export function Projects3({
   const changeTags = useStableHandler(onTagsChange)
   const changeType = useStableHandler(onTypeChange)
 
-  const context = useMemo<Projects3FieldContext>(
+  const context = useMemo<ProjectsTasksFieldContext>(
     () => ({
       assignees,
       labels,
@@ -335,13 +338,13 @@ export function Projects3({
       onBulkTypeChange,
   )
 
-  const kanbanGroupBy: Projects3KanbanGroupBy =
+  const kanbanGroupBy: ProjectsTasksKanbanGroupBy =
     groupBy === 'priority' ? 'priority' : 'status'
   const activeGroupBy = mode === 'kanban' ? kanbanGroupBy : groupBy
 
   const subtaskIds = useMemo(() => subtaskIdsOf(tasks), [tasks])
   const groupings = useMemo(
-    () => createProjects3Groupings(labels, assignees, subtaskIds),
+    () => createProjectsTasksGroupings(labels, assignees, subtaskIds),
     [assignees, labels, subtaskIds],
   )
   const tableTasks = useMemo(
@@ -354,7 +357,7 @@ export function Projects3({
         : tasks,
     [groupBy, groupings, mode, tasks],
   )
-  const collection = useMemo<DataCollectionDefinition<Projects3Task>>(
+  const collection = useMemo<DataCollectionDefinition<ProjectsTask>>(
     () => ({
       getKey: (task) => task.id,
       getLabel: (task) => task.title,
@@ -365,14 +368,14 @@ export function Projects3({
   )
 
   const columns = useMemo(
-    () => createProjects3Columns(context, selectable),
+    () => createProjectsTasksColumns(context, selectable),
     [context, selectable],
   )
   const rowSelection = useMemo(
     () => Object.fromEntries(selectedIds.map((id) => [id, true as const])),
     [selectedIds],
   )
-  const { table } = useDataTable<Projects3Task>({
+  const { table } = useDataTable<ProjectsTask>({
     columns,
     data: tableTasks,
     enableExpanding: true,
@@ -390,7 +393,7 @@ export function Projects3({
     },
   })
 
-  const kanban = useMemo<CollectionKanbanViewProps<Projects3Task>>(
+  const kanban = useMemo<CollectionKanbanViewProps<ProjectsTask>>(
     () => ({
       emptyGroupLabel: labels.emptyColumn,
       onRecordMove:
@@ -399,7 +402,7 @@ export function Projects3({
               if (card.archived || targetGroup.grouping !== 'status')
                 return false
               if (sourceGroup.id === targetGroup.id) return false
-              const status = projects3Statuses.find(
+              const status = projectsTasksStatuses.find(
                 (item) => item === targetGroup.value,
               )
               if (status && status !== card.status)
@@ -416,7 +419,7 @@ export function Projects3({
     labels,
     onRetry,
     pending,
-    skeleton: <Projects3Skeleton label={labels.loading} />,
+    skeleton: <ProjectsTasksSkeleton label={labels.loading} />,
   })
 
   const hasTasks = total === undefined ? tasks.length > 0 : total > 0
@@ -425,10 +428,10 @@ export function Projects3({
   return (
     <DataCollectionFrame
       className={className}
-      data-block="projects-3"
+      data-block="projects"
       title={labels.title}
       toolbar={
-        <Projects3Toolbar
+        <ProjectsTasksToolbar
           archivedFilter={archivedFilter}
           assigneeFilter={assigneeFilter}
           assignees={assignees}
@@ -487,7 +490,7 @@ export function Projects3({
       }
     >
       {loadState ?? (
-        <DataCollection<Projects3Task>
+        <DataCollection<ProjectsTask>
           collapsedGroupIds={collapsedGroupIds}
           collection={collection}
           emptyMessage={filtered ? labels.noResult : labels.empty}
@@ -516,12 +519,12 @@ export function Projects3({
           }
           onGroupByChange={(next) => setGroupBy(pickGroupBy(next))}
           onOpen={openTask ? (task) => openTask(task.id) : undefined}
-          renderKanbanRecord={renderProjects3KanbanCard(context)}
+          renderKanbanRecord={renderProjectsTasksKanbanCard(context)}
           selectionActions={
             selectable
               ? ({ clearSelection, selectedCount, selectedRows }) => (
                   <ActionBar
-                    actions={createProjects3SelectionActions({
+                    actions={createProjectsTasksSelectionActions({
                       assignees,
                       labels,
                       onBulkArchive,

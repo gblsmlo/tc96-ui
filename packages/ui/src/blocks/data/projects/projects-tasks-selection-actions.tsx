@@ -7,33 +7,33 @@ import type {
   ActionBarGroup,
   ActionBarItem,
 } from '@tc96/ui/patterns/action-bar/components/action-bar'
-import { dataPriorities } from '../../shared/properties/data-priority'
+import { dataPriorities } from '../shared/properties/data-priority'
 import type {
-  Projects3Labels,
-  Projects3Option,
-  Projects3Person,
-  Projects3Priority,
-  Projects3Status,
-  Projects3Task,
+  ProjectsTask,
+  ProjectsTasksLabels,
+  ProjectsTasksOption,
+  ProjectsTasksPerson,
+  ProjectsTasksPriority,
+  ProjectsTasksStatus,
 } from './types'
 
-export interface Projects3SelectionActionsOptions {
-  assignees: readonly Projects3Person[]
-  labels: Projects3Labels
+export interface ProjectsTasksSelectionActionsOptions {
+  assignees: readonly ProjectsTasksPerson[]
+  labels: ProjectsTasksLabels
   onBulkArchive?: (taskIds: string[]) => void
   onBulkAssigneeChange?: (taskIds: string[], assigneeId: string | null) => void
   onBulkPriorityChange?: (
     taskIds: string[],
-    priority: Projects3Priority | null,
+    priority: ProjectsTasksPriority | null,
   ) => void
-  onBulkStatusChange?: (taskIds: string[], status: Projects3Status) => void
+  onBulkStatusChange?: (taskIds: string[], status: ProjectsTasksStatus) => void
   onBulkTypeChange?: (taskIds: string[], type: string) => void
   onDone: () => void
-  selectedRows: readonly Projects3Task[]
-  types: readonly Projects3Option[]
+  selectedRows: readonly ProjectsTask[]
+  types: readonly ProjectsTasksOption[]
 }
 
-export function createProjects3SelectionActions({
+export function createProjectsTasksSelectionActions({
   assignees,
   labels,
   onBulkArchive,
@@ -44,16 +44,16 @@ export function createProjects3SelectionActions({
   onDone,
   selectedRows,
   types,
-}: Projects3SelectionActionsOptions): ActionBarGroup<Projects3Task>[] {
+}: ProjectsTasksSelectionActionsOptions): ActionBarGroup<ProjectsTask>[] {
   const ids = selectedRows.map((task) => task.id)
   const apply =
-    (report: () => void): ActionBarItem<Projects3Task>['onSelect'] =>
+    (report: () => void): ActionBarItem<ProjectsTask>['onSelect'] =>
     () => {
       onDone()
       report()
     }
 
-  const more: ActionBarGroup<Projects3Task>[] = []
+  const more: ActionBarGroup<ProjectsTask>[] = []
   if (onBulkPriorityChange)
     more.push({
       id: 'priority',
@@ -99,7 +99,7 @@ export function createProjects3SelectionActions({
       label: labels.columns.assignee,
     })
 
-  const items: ActionBarItem<Projects3Task>[] = []
+  const items: ActionBarItem<ProjectsTask>[] = []
   if (onBulkStatusChange)
     items.push({
       icon: <CheckCircleIcon aria-hidden="true" />,

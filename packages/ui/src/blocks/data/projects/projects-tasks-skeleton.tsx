@@ -1,11 +1,11 @@
-import { DataCollectionRowsSkeleton } from '../../shared/collection/data-collection-load-state'
+import { DataCollectionRowsSkeleton } from '../shared/collection/data-collection-load-state'
 
 /**
- * Loading placeholder of `Projects3`: skeleton shapes laid out like its
- * content, announced to screen readers with `label`. `Projects3` renders it
+ * Loading placeholder of `ProjectsTasks`: skeleton shapes laid out like its
+ * content, announced to screen readers with `label`. `ProjectsTasks` renders it
  * while `pending` is set.
  */
-export function Projects3Skeleton({
+export function ProjectsTasksSkeleton({
   label,
 }: Readonly<{
   /**

@@ -8,11 +8,11 @@ import {
   defaultDataCollectionLoadLabels,
   defaultDataCollectionModeLabels,
   defaultDataCollectionSavedViewLabels,
-} from '../../shared/collection/labels'
-import { defaultDataPriorityLabels } from '../../shared/properties/data-priority'
-import type { Projects3Labels, Projects3LabelsOverride } from './types'
+} from '../shared/collection/labels'
+import { defaultDataPriorityLabels } from '../shared/properties/data-priority'
+import type { ProjectsTasksLabels, ProjectsTasksLabelsOverride } from './types'
 
-export const defaultProjects3Labels: Projects3Labels = {
+export const defaultProjectsTasksLabels: ProjectsTasksLabels = {
   ...defaultDataCollectionLoadLabels,
   allAssignees: 'Todos os responsáveis',
   allStatuses: 'Todos os status',
@@ -106,10 +106,10 @@ export const defaultProjects3Labels: Projects3Labels = {
   viewList: 'Visualizações',
 }
 
-export function resolveProjects3Labels(
-  labels: Projects3LabelsOverride | undefined,
-): Projects3Labels {
-  const base = defaultProjects3Labels
+export function resolveProjectsTasksLabels(
+  labels: ProjectsTasksLabelsOverride | undefined,
+): ProjectsTasksLabels {
+  const base = defaultProjectsTasksLabels
   return {
     ...base,
     ...labels,

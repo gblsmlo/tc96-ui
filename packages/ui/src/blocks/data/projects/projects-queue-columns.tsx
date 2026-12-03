@@ -9,54 +9,54 @@ import { Button } from '@tc96/ui/button'
 import { getInitials } from '@tc96/ui/helpers/initials'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import {
-  DataGridExpandToggle,
-  type DataGridExpandToggleProps,
-} from '@tc96/ui/patterns/data-grid/components/data-grid-expand-toggle'
-import type { UseDataGridOptions } from '@tc96/ui/patterns/data-grid/hooks/use-data-grid'
+  DataTableExpandToggle,
+  type DataTableExpandToggleProps,
+} from '@tc96/ui/patterns/data-table/data-table-expand-toggle'
+import type { UseDataTableOptions } from '@tc96/ui/patterns/data-table/use-data-table'
 import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
 import { cn } from '@tc96/utils'
 import {
   dataPriorities,
   dataPriorityAppearance,
   dataPriorityRank,
-} from '../../shared/properties/data-priority'
+} from '../shared/properties/data-priority'
 import {
   DataSelect,
   dataSelectOptions,
-} from '../../shared/properties/data-properties'
+} from '../shared/properties/data-properties'
 import {
-  projects1StatusAppearance,
-  projects1Statuses,
-} from './projects-1-options'
+  projectsQueueStatusAppearance,
+  projectsQueueStatuses,
+} from './projects-queue-options'
 import type {
-  Projects1ColumnId,
-  Projects1Labels,
-  Projects1Person,
-  Projects1RowAction,
-  Projects1Task,
+  ProjectsQueueColumnId,
+  ProjectsQueueLabels,
+  ProjectsQueuePerson,
+  ProjectsQueueRowAction,
+  ProjectsQueueTask,
 } from './types'
 
-type TaskRow = DataGridExpandToggleProps<Projects1Task>['row']
+type TaskRow = DataTableExpandToggleProps<ProjectsQueueTask>['row']
 
 const equalsFilter = (row: TaskRow, columnId: string, value: unknown) =>
   !value || row.getValue(columnId) === value
 
-export interface Projects1ColumnsInput {
-  labels: Projects1Labels
+export interface ProjectsQueueColumnsInput {
+  labels: ProjectsQueueLabels
   onRowAction?: (actionId: string, taskId: string) => void
-  rowActions?: Projects1RowAction[]
+  rowActions?: ProjectsQueueRowAction[]
 }
 
 function TaskCell({
   labels,
   row,
-}: Readonly<{ labels: Projects1Labels; row: TaskRow }>) {
+}: Readonly<{ labels: ProjectsQueueLabels; row: TaskRow }>) {
   const task = row.original
   const done = task.status === 'done'
   const Icon = done ? CheckCircleIcon : CircleIcon
 
   return (
-    <DataGridExpandToggle
+    <DataTableExpandToggle
       getLabel={(current, expanded) =>
         expanded
           ? labels.collapse(current.original.title)
@@ -75,15 +75,15 @@ function TaskCell({
       />
       <span
         className={cn('truncate', done && 'text-muted-foreground line-through')}
-        data-slot="projects-1-task-title"
+        data-slot="projects-queue-title"
       >
         {task.title}
       </span>
-    </DataGridExpandToggle>
+    </DataTableExpandToggle>
   )
 }
 
-function AssigneeCell({ person }: Readonly<{ person: Projects1Person }>) {
+function AssigneeCell({ person }: Readonly<{ person: ProjectsQueuePerson }>) {
   return (
     <span className="flex min-w-0 items-center gap-2">
       <Avatar className="[--avatar-size:--spacing(6)]">
@@ -95,16 +95,16 @@ function AssigneeCell({ person }: Readonly<{ person: Projects1Person }>) {
   )
 }
 
-export function createProjects1Columns({
+export function createProjectsQueueColumns({
   labels,
   onRowAction,
   rowActions,
-}: Readonly<Projects1ColumnsInput>): UseDataGridOptions<Projects1Task>['columns'] {
-  const title = (id: Projects1ColumnId) => labels.columns[id]
+}: Readonly<ProjectsQueueColumnsInput>): UseDataTableOptions<ProjectsQueueTask>['columns'] {
+  const title = (id: ProjectsQueueColumnId) => labels.columns[id]
   const statusOptions = dataSelectOptions(
-    projects1Statuses,
+    projectsQueueStatuses,
     labels.statuses,
-    projects1StatusAppearance,
+    projectsQueueStatusAppearance,
   )
   const priorityOptions = dataSelectOptions(
     dataPriorities,
@@ -112,7 +112,7 @@ export function createProjects1Columns({
     dataPriorityAppearance,
   )
 
-  const columns: UseDataGridOptions<Projects1Task>['columns'] = [
+  const columns: UseDataTableOptions<ProjectsQueueTask>['columns'] = [
     {
       accessorFn: (task) => task.title,
       cell: ({ row }) => <TaskCell labels={labels} row={row} />,
@@ -139,8 +139,8 @@ export function createProjects1Columns({
       meta: { label: title('status') },
       size: 150,
       sortFn: (a, b) =>
-        projects1Statuses.indexOf(a.original.status) -
-        projects1Statuses.indexOf(b.original.status),
+        projectsQueueStatuses.indexOf(a.original.status) -
+        projectsQueueStatuses.indexOf(b.original.status),
     },
     {
       accessorFn: (task) => task.assignee.label,

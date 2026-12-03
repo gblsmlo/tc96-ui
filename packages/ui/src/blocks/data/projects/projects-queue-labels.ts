@@ -3,12 +3,12 @@ import {
   statusLabels,
   viewSettingsLabels,
 } from '@tc96/ui/lib/vocabulary'
-import { defaultGridLoadLabels } from '../../shared/grid/labels'
-import { defaultDataPriorityLabels } from '../../shared/properties/data-priority'
-import type { Projects1Labels, Projects1LabelsOverride } from './types'
+import { defaultDataPriorityLabels } from '../shared/properties/data-priority'
+import { defaultTableLoadLabels } from '../shared/table/labels'
+import type { ProjectsQueueLabels, ProjectsQueueLabelsOverride } from './types'
 
-export const defaultProjects1Labels: Projects1Labels = {
-  ...defaultGridLoadLabels,
+export const defaultProjectsQueueLabels: ProjectsQueueLabels = {
+  ...defaultTableLoadLabels,
   allOptions: 'Todas',
   clearFilters: viewSettingsLabels.clearFilters,
   clearSort: 'Limpar ordenação',
@@ -52,15 +52,18 @@ export const defaultProjects1Labels: Projects1Labels = {
   viewsLabel: 'Visões das tarefas',
 }
 
-export function resolveProjects1Labels(
-  labels: Projects1LabelsOverride | undefined,
-): Projects1Labels {
+export function resolveProjectsQueueLabels(
+  labels: ProjectsQueueLabelsOverride | undefined,
+): ProjectsQueueLabels {
   return {
-    ...defaultProjects1Labels,
+    ...defaultProjectsQueueLabels,
     ...labels,
-    columns: { ...defaultProjects1Labels.columns, ...labels?.columns },
-    priorities: { ...defaultProjects1Labels.priorities, ...labels?.priorities },
-    statuses: { ...defaultProjects1Labels.statuses, ...labels?.statuses },
-    views: { ...defaultProjects1Labels.views, ...labels?.views },
+    columns: { ...defaultProjectsQueueLabels.columns, ...labels?.columns },
+    priorities: {
+      ...defaultProjectsQueueLabels.priorities,
+      ...labels?.priorities,
+    },
+    statuses: { ...defaultProjectsQueueLabels.statuses, ...labels?.statuses },
+    views: { ...defaultProjectsQueueLabels.views, ...labels?.views },
   }
 }

@@ -5,24 +5,24 @@ import {
 import type { DataTableColumnDef } from '@tc96/ui/patterns/data-table/data-table-features'
 import { createDataTableSelectColumn } from '@tc96/ui/patterns/data-table/data-table-select-column'
 import {
-  Projects3ArchivedMark,
-  Projects3AssigneeField,
-  Projects3DueField,
-  type Projects3FieldContext,
-  Projects3PriorityField,
-  Projects3StartField,
-  Projects3StatusField,
-  Projects3TagsField,
-  Projects3TypeField,
-} from './projects-3-fields'
-import type { Projects3ColumnId, Projects3Task } from './types'
+  ProjectsTasksArchivedMark,
+  ProjectsTasksAssigneeField,
+  ProjectsTasksDueField,
+  type ProjectsTasksFieldContext,
+  ProjectsTasksPriorityField,
+  ProjectsTasksStartField,
+  ProjectsTasksStatusField,
+  ProjectsTasksTagsField,
+  ProjectsTasksTypeField,
+} from './projects-tasks-fields'
+import type { ProjectsTask, ProjectsTasksColumnId } from './types'
 
-type TaskRow = DataTableExpandToggleProps<Projects3Task>['row']
+type TaskRow = DataTableExpandToggleProps<ProjectsTask>['row']
 
-function Projects3TitleCell({
+function ProjectsTasksTitleCell({
   context,
   row,
-}: Readonly<{ context: Projects3FieldContext; row: TaskRow }>) {
+}: Readonly<{ context: ProjectsTasksFieldContext; row: TaskRow }>) {
   const { labels } = context
   const task = row.original
   return (
@@ -34,10 +34,10 @@ function Projects3TitleCell({
       }
       row={row}
     >
-      <span className="grid min-w-0 gap-0.5" data-slot="projects-3-title">
+      <span className="grid min-w-0 gap-0.5" data-slot="projects-tasks-title">
         <span className="flex min-w-0 items-center gap-2">
           <span className="min-w-0 truncate font-medium">{task.title}</span>
-          <Projects3ArchivedMark context={context} item={task} />
+          <ProjectsTasksArchivedMark context={context} item={task} />
         </span>
         {task.description ? (
           <span className="truncate text-muted-foreground">
@@ -49,11 +49,11 @@ function Projects3TitleCell({
   )
 }
 
-function createProjects3SelectColumn(
-  context: Projects3FieldContext,
-): DataTableColumnDef<Projects3Task> {
+function createProjectsTasksSelectColumn(
+  context: ProjectsTasksFieldContext,
+): DataTableColumnDef<ProjectsTask> {
   const { labels } = context
-  const column = createDataTableSelectColumn<Projects3Task>({
+  const column = createDataTableSelectColumn<ProjectsTask>({
     getRowLabel: (task) => labels.selectTask(task.title),
     selectAllLabel: labels.selectAll,
   })
@@ -67,30 +67,30 @@ function createProjects3SelectColumn(
   }
 }
 
-export function createProjects3Columns(
-  context: Projects3FieldContext,
+export function createProjectsTasksColumns(
+  context: ProjectsTasksFieldContext,
   selectable: boolean,
-): DataTableColumnDef<Projects3Task>[] {
+): DataTableColumnDef<ProjectsTask>[] {
   const { labels } = context
-  const column = (id: Projects3ColumnId) => ({
+  const column = (id: ProjectsTasksColumnId) => ({
     header: labels.columns[id],
     id,
     meta: { label: labels.columns[id] },
   })
 
   return [
-    ...(selectable ? [createProjects3SelectColumn(context)] : []),
+    ...(selectable ? [createProjectsTasksSelectColumn(context)] : []),
     {
       ...column('title'),
       accessorFn: (task) => task.title,
-      cell: ({ row }) => <Projects3TitleCell context={context} row={row} />,
+      cell: ({ row }) => <ProjectsTasksTitleCell context={context} row={row} />,
       size: 360,
     },
     {
       ...column('type'),
       accessorFn: (task) => task.type,
       cell: ({ row }) => (
-        <Projects3TypeField context={context} item={row.original} />
+        <ProjectsTasksTypeField context={context} item={row.original} />
       ),
       size: 170,
     },
@@ -98,7 +98,7 @@ export function createProjects3Columns(
       ...column('priority'),
       accessorFn: (task) => task.priority,
       cell: ({ row }) => (
-        <Projects3PriorityField context={context} item={row.original} />
+        <ProjectsTasksPriorityField context={context} item={row.original} />
       ),
       size: 150,
     },
@@ -106,7 +106,7 @@ export function createProjects3Columns(
       ...column('status'),
       accessorFn: (task) => task.status,
       cell: ({ row }) => (
-        <Projects3StatusField context={context} item={row.original} />
+        <ProjectsTasksStatusField context={context} item={row.original} />
       ),
       size: 170,
     },
@@ -114,7 +114,7 @@ export function createProjects3Columns(
       ...column('start'),
       accessorFn: (task) => task.startAt,
       cell: ({ row }) => (
-        <Projects3StartField context={context} item={row.original} />
+        <ProjectsTasksStartField context={context} item={row.original} />
       ),
       size: 140,
     },
@@ -122,7 +122,7 @@ export function createProjects3Columns(
       ...column('due'),
       accessorFn: (task) => task.dueAt,
       cell: ({ row }) => (
-        <Projects3DueField context={context} item={row.original} />
+        <ProjectsTasksDueField context={context} item={row.original} />
       ),
       size: 150,
     },
@@ -130,7 +130,7 @@ export function createProjects3Columns(
       ...column('assignee'),
       accessorFn: (task) => task.assigneeId,
       cell: ({ row }) => (
-        <Projects3AssigneeField context={context} item={row.original} />
+        <ProjectsTasksAssigneeField context={context} item={row.original} />
       ),
       size: 190,
     },
@@ -138,7 +138,7 @@ export function createProjects3Columns(
       ...column('tags'),
       accessorFn: (task) => task.tagIds,
       cell: ({ row }) => (
-        <Projects3TagsField context={context} item={row.original} />
+        <ProjectsTasksTagsField context={context} item={row.original} />
       ),
       size: 220,
     },

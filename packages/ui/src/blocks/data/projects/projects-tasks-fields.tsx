@@ -9,50 +9,50 @@ import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-pro
 import {
   dataPriorities,
   dataPriorityAppearance,
-} from '../../shared/properties/data-priority'
+} from '../shared/properties/data-priority'
 import {
   DataOwner,
   DataSelect,
   dataSelectOptions,
-} from '../../shared/properties/data-properties'
-import type { DataPropertyVariant } from '../../shared/properties/types'
+} from '../shared/properties/data-properties'
+import type { DataPropertyVariant } from '../shared/properties/types'
 import {
-  projects3StatusAppearance,
-  projects3Statuses,
-} from './projects-3-options'
+  projectsTasksStatusAppearance,
+  projectsTasksStatuses,
+} from './projects-tasks-options'
 import type {
-  Projects3Labels,
-  Projects3Option,
-  Projects3Person,
-  Projects3Priority,
-  Projects3Status,
-  Projects3Task,
+  ProjectsTask,
+  ProjectsTasksLabels,
+  ProjectsTasksOption,
+  ProjectsTasksPerson,
+  ProjectsTasksPriority,
+  ProjectsTasksStatus,
 } from './types'
 
-export interface Projects3FieldContext {
-  assignees: readonly Projects3Person[]
-  labels: Projects3Labels
+export interface ProjectsTasksFieldContext {
+  assignees: readonly ProjectsTasksPerson[]
+  labels: ProjectsTasksLabels
   locale: string
   onAssigneeChange?: (taskId: string, assigneeId: string) => void
   onDueChange?: (taskId: string, dueAt: string | null) => void
   onOpen?: (taskId: string) => void
   onPriorityChange?: (
     taskId: string,
-    priority: Projects3Priority | null,
+    priority: ProjectsTasksPriority | null,
   ) => void
   onStartChange?: (taskId: string, startAt: string) => void
-  onStatusChange?: (taskId: string, status: Projects3Status) => void
+  onStatusChange?: (taskId: string, status: ProjectsTasksStatus) => void
   onTagsChange?: (taskId: string, tagIds: string[]) => void
   onTypeChange?: (taskId: string, type: string) => void
-  tags: readonly Projects3Option[]
+  tags: readonly ProjectsTasksOption[]
   tagsLoading: boolean
   timeZone: string
-  types: readonly Projects3Option[]
+  types: readonly ProjectsTasksOption[]
 }
 
 interface FieldProps {
-  context: Projects3FieldContext
-  item: Projects3Task
+  context: ProjectsTasksFieldContext
+  item: ProjectsTask
   variant?: DataPropertyVariant
 }
 
@@ -65,14 +65,14 @@ const dateDisplayOf = (value: string | null, timeZone: string) =>
     ? { timeZone: 'UTC', value: `${value}T12:00:00.000Z` }
     : { timeZone, value }
 
-const findPriority = (value: string | null): Projects3Priority | null =>
+const findPriority = (value: string | null): ProjectsTasksPriority | null =>
   dataPriorities.find((priority) => priority === value) ?? null
 
 /**
  * Editable Tipo field of a task: a select with the type catalog, read-only
  * without `onTypeChange`.
  */
-export function Projects3TypeField({ context, item, variant }: FieldProps) {
+export function ProjectsTasksTypeField({ context, item, variant }: FieldProps) {
   const { labels, onTypeChange, types } = context
   return (
     <DataSelect<string>
@@ -95,10 +95,14 @@ export function Projects3TypeField({ context, item, variant }: FieldProps) {
  * Editable Status field of a task: a select with the statuses, read-only
  * without `onStatusChange`.
  */
-export function Projects3StatusField({ context, item, variant }: FieldProps) {
+export function ProjectsTasksStatusField({
+  context,
+  item,
+  variant,
+}: FieldProps) {
   const { labels, onStatusChange } = context
   return (
-    <DataSelect<Projects3Status>
+    <DataSelect<ProjectsTasksStatus>
       ariaLabel={labels.columns.status}
       onChange={
         onStatusChange
@@ -108,9 +112,9 @@ export function Projects3StatusField({ context, item, variant }: FieldProps) {
           : undefined
       }
       options={dataSelectOptions(
-        projects3Statuses,
+        projectsTasksStatuses,
         labels.statuses,
-        projects3StatusAppearance,
+        projectsTasksStatusAppearance,
       )}
       value={item.status}
       variant={variant}
@@ -122,7 +126,11 @@ export function Projects3StatusField({ context, item, variant }: FieldProps) {
  * Editable Prioridade field of a task, with Sem prioridade, read-only without
  * `onPriorityChange`.
  */
-export function Projects3PriorityField({ context, item, variant }: FieldProps) {
+export function ProjectsTasksPriorityField({
+  context,
+  item,
+  variant,
+}: FieldProps) {
   const { labels, onPriorityChange } = context
   return (
     <SelectProperty
@@ -153,7 +161,11 @@ export function Projects3PriorityField({ context, item, variant }: FieldProps) {
 /**
  * Editable Responsável field of a task, read-only without `onAssigneeChange`.
  */
-export function Projects3AssigneeField({ context, item, variant }: FieldProps) {
+export function ProjectsTasksAssigneeField({
+  context,
+  item,
+  variant,
+}: FieldProps) {
   const { assignees, labels, onAssigneeChange } = context
   return (
     <DataOwner
@@ -178,7 +190,11 @@ export function Projects3AssigneeField({ context, item, variant }: FieldProps) {
  * Editable Início field of a task: a date picker, read-only without
  * `onStartChange`.
  */
-export function Projects3StartField({ context, item, variant }: FieldProps) {
+export function ProjectsTasksStartField({
+  context,
+  item,
+  variant,
+}: FieldProps) {
   const { labels, locale, onStartChange, timeZone } = context
   return (
     <DateProperty
@@ -206,7 +222,7 @@ export function Projects3StartField({ context, item, variant }: FieldProps) {
  * Editable Vencimento field of a task, with the overdue look and Limpar data,
  * read-only without `onDueChange`.
  */
-export function Projects3DueField({ context, item, variant }: FieldProps) {
+export function ProjectsTasksDueField({ context, item, variant }: FieldProps) {
   const { labels, locale, onDueChange, timeZone } = context
   return (
     <DateProperty
@@ -227,7 +243,7 @@ export function Projects3DueField({ context, item, variant }: FieldProps) {
 }
 
 /** Editable Tags field of a task, read-only without `onTagsChange`. */
-export function Projects3TagsField({ context, item, variant }: FieldProps) {
+export function ProjectsTasksTagsField({ context, item, variant }: FieldProps) {
   const { labels, onTagsChange, tags, tagsLoading } = context
   const options = tags.map((tag) => ({ label: tag.label, value: tag.id }))
   if (!onTagsChange) {
@@ -262,20 +278,20 @@ export function Projects3TagsField({ context, item, variant }: FieldProps) {
 }
 
 /** Shows the archived label for an archived task and nothing for any other. */
-export function Projects3ArchivedMark({
+export function ProjectsTasksArchivedMark({
   context,
   item,
 }: Readonly<{
   /** Shared data and callbacks of the table, read by the mark. */
-  context: Projects3FieldContext
+  context: ProjectsTasksFieldContext
   /** The task the mark is for. */
-  item: Projects3Task
+  item: ProjectsTask
 }>) {
   if (!item.archived) return null
   return (
     <span
       className="shrink-0 text-muted-foreground"
-      data-slot="projects-3-archived"
+      data-slot="projects-tasks-archived"
     >
       {context.labels.archived}
     </span>

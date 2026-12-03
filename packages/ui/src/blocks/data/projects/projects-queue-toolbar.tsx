@@ -1,10 +1,10 @@
 import { FlagIcon, FolderIcon } from '@phosphor-icons/react'
 import { MenuCheckboxItem, MenuSeparator } from '@tc96/ui/menu'
 import { FilterRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-filter-submenu'
-import { DataGridColumnsSubmenu } from '@tc96/ui/patterns/data-grid/components/data-grid-columns-submenu'
 import { DataGridSearch } from '@tc96/ui/patterns/data-grid/components/data-grid-search'
 import { DataGridSortSubmenu } from '@tc96/ui/patterns/data-grid/components/data-grid-sort-submenu'
-import type { UseDataGridReturn } from '@tc96/ui/patterns/data-grid/hooks/use-data-grid'
+import { DataTableColumnsSubmenu } from '@tc96/ui/patterns/data-table/data-table-columns-submenu'
+import type { UseDataTableReturn } from '@tc96/ui/patterns/data-table/use-data-table'
 import {
   CollectionToolbarDescription,
   CollectionToolbarHeading,
@@ -14,15 +14,15 @@ import {
   ViewSettings,
   ViewSettingsSection,
 } from '@tc96/ui/patterns/view-settings/components'
-import { GridToolbar, GridToolbarButton } from '../../shared/grid/grid-toolbar'
-import { dataPriorities } from '../../shared/properties/data-priority'
-import type { Projects1Labels, Projects1Task } from './types'
+import { dataPriorities } from '../shared/properties/data-priority'
+import { TableToolbar, TableToolbarButton } from '../shared/table/table-toolbar'
+import type { ProjectsQueueLabels, ProjectsQueueTask } from './types'
 
-export interface Projects1ToolbarProps {
+export interface ProjectsQueueToolbarProps {
   /** Description shown under the title in the toolbar heading. */
   description: string
   /** Resolved texts of the block, with every key present. */
-  labels: Projects1Labels
+  labels: ProjectsQueueLabels
   /** Renders the primary create button; called when it is pressed. */
   onCreate?: () => void
   /** Called when the Mostrar subtarefas switch changes. */
@@ -35,15 +35,15 @@ export interface Projects1ToolbarProps {
    * The table instance whose sort, columns, density and filters the toolbar
    * menus read and change.
    */
-  table: UseDataGridReturn<Projects1Task>['table']
+  table: UseDataTableReturn<ProjectsQueueTask>['table']
 }
 
 /**
- * Toolbar of `Projects1`: the heading on the left and the controls (search,
+ * Toolbar of `ProjectsQueue`: the heading on the left and the controls (search,
  * view settings menu and the action buttons) on the right. The block builds it
  * from its own props, so it is not meant to be mounted alone.
  */
-export function Projects1Toolbar({
+export function ProjectsQueueToolbar({
   description,
   labels,
   onCreate,
@@ -51,7 +51,7 @@ export function Projects1Toolbar({
   projects,
   showSubtasks,
   table,
-}: Readonly<Projects1ToolbarProps>) {
+}: Readonly<ProjectsQueueToolbarProps>) {
   const filters = table.store.state.columnFilters
   const filterValue = (id: string) =>
     (filters.find((filter) => filter.id === id)?.value as string | undefined) ??
@@ -62,7 +62,7 @@ export function Projects1Toolbar({
   }
 
   return (
-    <GridToolbar
+    <TableToolbar
       aria-label={labels.toolbar}
       left={
         <CollectionToolbarHeading>
@@ -76,7 +76,7 @@ export function Projects1Toolbar({
         <>
           <DataGridSearch
             aria-label={labels.search}
-            className="w-40 sm:w-64 sm:max-w-none"
+            className="w-40 sm:w-64"
             placeholder={labels.search}
             table={table}
           />
@@ -109,7 +109,7 @@ export function Projects1Toolbar({
                 label={labels.sortBy}
                 table={table}
               />
-              <DataGridColumnsSubmenu
+              <DataTableColumnsSubmenu
                 label={labels.columnsMenu}
                 table={table}
               />
@@ -138,9 +138,9 @@ export function Projects1Toolbar({
             </ViewSettingsSection>
           </ViewSettings>
           {onCreate ? (
-            <GridToolbarButton onClick={onCreate} variant="default">
+            <TableToolbarButton onClick={onCreate} variant="default">
               {labels.create}
-            </GridToolbarButton>
+            </TableToolbarButton>
           ) : null}
         </>
       }

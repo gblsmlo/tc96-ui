@@ -1,20 +1,43 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Projects3 } from '@tc96/ui/blocks/data/projects/projects-3'
-import { fn } from 'storybook/test'
+import { Projects } from '@tc96/ui/blocks/data/projects'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import {
   assignees,
   pageSize,
+  queueExpanded,
+  queueTasks,
   savedViews,
   tags,
   tasks,
   types,
-} from '../fixtures/projects-3.ts'
+} from './fixtures/projects.ts'
 
 const active = tasks.filter((task) => !task.archived)
 
 const meta = {
   args: {
+    context: 'queue',
+    expanded: queueExpanded,
+    onRetry: fn(),
+    tasks: queueTasks,
+  },
+  component: Projects,
+  parameters: { layout: 'padded' },
+  title: 'Blocks/Data/Projects',
+} satisfies Meta<typeof Projects>
+
+export default meta
+
+type Story = StoryObj<typeof Projects>
+
+export const Default: Story = {
+  name: 'Projects',
+}
+
+export const Tasks: Story = {
+  args: {
     assignees,
+    context: 'tasks',
     expanded: {},
     labels: { create: 'Nova tarefa', title: 'Tarefas' },
     mode: 'table',
@@ -57,15 +80,15 @@ const meta = {
     total: active.length,
     types,
   },
-  component: Projects3,
-  parameters: { layout: 'padded' },
-  title: 'Blocks/Data/Projects/Projects3',
-} satisfies Meta<typeof Projects3>
+}
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
-  name: 'Projects3',
+export const QueueTabs: Story = {
+  args: { onViewChange: fn() },
+  play: async ({ args, canvasElement }) => {
+    if (args.context !== 'queue') return
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('tab', { name: /Backlog/ }))
+    await expect(args.onViewChange).toHaveBeenCalledWith('backlog')
+  },
+  tags: ['!dev', '!autodocs'],
 }

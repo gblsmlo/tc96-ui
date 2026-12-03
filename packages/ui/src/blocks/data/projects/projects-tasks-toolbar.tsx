@@ -15,50 +15,50 @@ import { CollectionSearchField } from '@tc96/ui/patterns/collection/shared/compo
 import { SortRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-sort-submenu'
 import { ViewSettingsSection } from '@tc96/ui/patterns/view-settings/components'
 import type { ReactNode } from 'react'
-import { DataCollectionSettingsToolbar } from '../../shared/collection/data-collection-settings-toolbar'
-import { DataCollectionToolbarButton } from '../../shared/collection/data-collection-toolbar'
+import { DataCollectionSettingsToolbar } from '../shared/collection/data-collection-settings-toolbar'
+import { DataCollectionToolbarButton } from '../shared/collection/data-collection-toolbar'
 import {
-  projects3ArchivedChoices,
-  projects3GroupBys,
-  projects3KanbanGroupBys,
-  projects3Modes,
-  projects3NoGroup,
-  projects3Sorts,
-  projects3Statuses,
-} from './projects-3-options'
+  projectsTasksArchivedChoices,
+  projectsTasksGroupBys,
+  projectsTasksKanbanGroupBys,
+  projectsTasksModes,
+  projectsTasksNoGroup,
+  projectsTasksSorts,
+  projectsTasksStatuses,
+} from './projects-tasks-options'
 import type {
-  Projects3Archived,
-  Projects3GroupBy,
-  Projects3KanbanGroupBy,
-  Projects3Labels,
-  Projects3Mode,
-  Projects3Option,
-  Projects3Person,
-  Projects3Sort,
-  Projects3Status,
+  ProjectsTasksArchived,
+  ProjectsTasksGroupBy,
+  ProjectsTasksKanbanGroupBy,
+  ProjectsTasksLabels,
+  ProjectsTasksMode,
+  ProjectsTasksOption,
+  ProjectsTasksPerson,
+  ProjectsTasksSort,
+  ProjectsTasksStatus,
 } from './types'
 
-export interface Projects3ToolbarProps {
+export interface ProjectsTasksToolbarProps {
   /** The Arquivadas filter; `null` and `exclude` hide archived tasks. */
-  archivedFilter: Projects3Archived | null
+  archivedFilter: ProjectsTasksArchived | null
   /** Id of the person the Responsável filter keeps; `null` when off. */
   assigneeFilter: string | null
   /**
    * The options of Responsável in a row, in the filter, in the action bar and
    * in the grouping.
    */
-  assignees: readonly Projects3Person[]
+  assignees: readonly ProjectsTasksPerson[]
   /**
    * Shows skeleton rows in the Responsável filter submenu while the options
    * load.
    */
   assigneesLoading: boolean
   /** The active grouping, `null` for none. */
-  groupBy: Projects3GroupBy | null
+  groupBy: ProjectsTasksGroupBy | null
   /** The grouping the Kanban uses: Prioridade or Status. */
-  kanbanGroupBy: Projects3KanbanGroupBy
+  kanbanGroupBy: ProjectsTasksKanbanGroupBy
   /** Resolved texts of the block, with every key present. */
-  labels: Projects3Labels
+  labels: ProjectsTasksLabels
   /** Content of the toolbar left slot: the heading of the block. */
   left?: ReactNode
   /**
@@ -67,11 +67,11 @@ export interface Projects3ToolbarProps {
    */
   loading: boolean
   /** The layout in use. */
-  mode: Projects3Mode
+  mode: ProjectsTasksMode
   /**
    * Called with the chosen Arquivadas option, or `null` to hide archived tasks.
    */
-  onArchivedFilterChange?: (archived: Projects3Archived | null) => void
+  onArchivedFilterChange?: (archived: ProjectsTasksArchived | null) => void
   /**
    * Renders the Responsável filter; called with the chosen person id, or `null`
    * to clear it.
@@ -80,9 +80,9 @@ export interface Projects3ToolbarProps {
   /** Renders the primary create button; called when it is pressed. */
   onCreate?: () => void
   /** Called when the Agrupamento submenu changes the grouping. */
-  onGroupByChange: (groupBy: Projects3GroupBy | null) => void
+  onGroupByChange: (groupBy: ProjectsTasksGroupBy | null) => void
   /** Called when the layout tabs change the layout. */
-  onModeChange: (mode: Projects3Mode) => void
+  onModeChange: (mode: ProjectsTasksMode) => void
   /** Renders Salvar preferência at the end of Exibição; called when chosen. */
   onSavePreference?: () => void
   /**
@@ -90,24 +90,24 @@ export interface Projects3ToolbarProps {
    */
   onSearchChange?: (search: string) => void
   /** Called when the Ordenação submenu changes the sort. */
-  onSortChange?: (sort: Projects3Sort) => void
+  onSortChange?: (sort: ProjectsTasksSort) => void
   /**
    * Renders the Status filter; called with the chosen status, or `null` to
    * clear it.
    */
-  onStatusFilterChange?: (status: Projects3Status | null) => void
+  onStatusFilterChange?: (status: ProjectsTasksStatus | null) => void
   /** Called with the ids the Tags filter keeps. */
   onTagFilterChange?: (tagIds: string[]) => void
   /** The text of the search field. */
   search: string
   /** The active sort. */
-  sort: Projects3Sort
+  sort: ProjectsTasksSort
   /** The active Status filter, `null` when off. */
-  statusFilter: Projects3Status | null
+  statusFilter: ProjectsTasksStatus | null
   /** Ids of the tags the Tags filter keeps. */
   tagFilter: readonly string[]
   /** The tag catalog: the tags of a row and the Tags filter. */
-  tags: readonly Projects3Option[]
+  tags: readonly ProjectsTasksOption[]
   /** Shows skeleton rows in the Tags filter submenu while the options load. */
   tagsLoading: boolean
 }
@@ -118,11 +118,11 @@ const pick = <TValue extends string>(
 ): TValue | null => values.find((item) => item === value) ?? null
 
 /**
- * Toolbar of `Projects3`: the heading on the left and the controls (search,
+ * Toolbar of `ProjectsTasks`: the heading on the left and the controls (search,
  * view settings menu and the action buttons) on the right. The block builds it
  * from its own props, so it is not meant to be mounted alone.
  */
-export function Projects3Toolbar({
+export function ProjectsTasksToolbar({
   archivedFilter,
   assigneeFilter,
   assignees,
@@ -149,7 +149,7 @@ export function Projects3Toolbar({
   tagFilter,
   tags,
   tagsLoading,
-}: Readonly<Projects3ToolbarProps>) {
+}: Readonly<ProjectsTasksToolbarProps>) {
   const showStatus = Boolean(onStatusFilterChange)
   const showAssignee =
     Boolean(onAssigneeFilterChange) &&
@@ -167,18 +167,18 @@ export function Projects3Toolbar({
     (showTags && tagFilter.length > 0 ? 1 : 0)
   const groupOptions =
     mode === 'kanban'
-      ? projects3KanbanGroupBys.map(
+      ? projectsTasksKanbanGroupBys.map(
           (item) => [item, labels.groupings[item]] as const,
         )
       : [
-          [projects3NoGroup, labels.groupings.none] as const,
-          ...projects3GroupBys.map(
+          [projectsTasksNoGroup, labels.groupings.none] as const,
+          ...projectsTasksGroupBys.map(
             (item) => [item, labels.groupings[item]] as const,
           ),
         ]
 
   return (
-    <DataCollectionSettingsToolbar<Projects3Mode>
+    <DataCollectionSettingsToolbar<ProjectsTasksMode>
       actions={
         onCreate ? (
           <DataCollectionToolbarButton onClick={onCreate} variant="default">
@@ -192,7 +192,7 @@ export function Projects3Toolbar({
       loading={loading}
       mode={mode}
       modeLabels={labels.modes}
-      modes={projects3Modes}
+      modes={projectsTasksModes}
       onClearFilters={() => {
         if (showStatus) onStatusFilterChange?.(null)
         if (showAssignee) onAssigneeFilterChange?.(null)
@@ -216,11 +216,11 @@ export function Projects3Toolbar({
       {onSortChange ? (
         <>
           <ViewSettingsSection label={labels.sort}>
-            <SortRadioSubmenu<Projects3Sort>
+            <SortRadioSubmenu<ProjectsTasksSort>
               icon={ArrowsDownUpIcon}
               label={labels.sortBy}
               onValueChange={onSortChange}
-              options={projects3Sorts.map(
+              options={projectsTasksSorts.map(
                 (item) => [item, labels.sorts[item]] as const,
               )}
               value={sort}
@@ -234,11 +234,13 @@ export function Projects3Toolbar({
           icon={ShapesIcon}
           label={labels.groupBy}
           onValueChange={(value) =>
-            onGroupByChange(pick(projects3GroupBys, value))
+            onGroupByChange(pick(projectsTasksGroupBys, value))
           }
           options={groupOptions}
           value={
-            mode === 'kanban' ? kanbanGroupBy : (groupBy ?? projects3NoGroup)
+            mode === 'kanban'
+              ? kanbanGroupBy
+              : (groupBy ?? projectsTasksNoGroup)
           }
         />
       </ViewSettingsSection>
@@ -252,9 +254,9 @@ export function Projects3Toolbar({
                 icon={propertyIcons.status}
                 label={labels.columns.status}
                 onValueChange={(value) =>
-                  onStatusFilterChange?.(pick(projects3Statuses, value))
+                  onStatusFilterChange?.(pick(projectsTasksStatuses, value))
                 }
-                options={projects3Statuses.map(
+                options={projectsTasksStatuses.map(
                   (item) => [item, labels.statuses[item]] as const,
                 )}
                 value={statusFilter ?? ''}
@@ -282,10 +284,10 @@ export function Projects3Toolbar({
                 label={labels.archivedFilter}
                 onValueChange={(value) =>
                   onArchivedFilterChange?.(
-                    pick(projects3ArchivedChoices, value),
+                    pick(projectsTasksArchivedChoices, value),
                   )
                 }
-                options={projects3ArchivedChoices.map(
+                options={projectsTasksArchivedChoices.map(
                   (item) => [item, labels.archivedOptions[item]] as const,
                 )}
                 value={archivedValue}
