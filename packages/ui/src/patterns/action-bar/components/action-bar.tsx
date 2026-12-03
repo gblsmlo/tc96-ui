@@ -231,11 +231,6 @@ export function ActionBar<TData = unknown>({
       data-slot="action-bar"
       role="toolbar"
     >
-      <DotsSixVerticalIcon
-        aria-hidden="true"
-        className="size-4 shrink-0 text-muted-foreground"
-      />
-      <span className="shrink-0 whitespace-nowrap px-1 font-medium text-sm">
       {storageKey ? (
         <Button
           {...handleProps}
@@ -260,7 +255,7 @@ export function ActionBar<TData = unknown>({
           className="size-4 shrink-0 text-muted-foreground"
         />
       )}
-      <span className="px-1 font-medium text-sm">
+      <span className="shrink-0 whitespace-nowrap px-1 font-medium text-sm">
         {formatSelection(selectedCount)}
       </span>
       {actions.map((group, groupIndex) => (
