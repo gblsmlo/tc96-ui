@@ -33,25 +33,33 @@ export function parseDependency(dependency: string) {
     : { name: dependency, declared: undefined }
 }
 
-function declaredDependencies(root: string) {
+const dependencyFields = [
+  'dependencies',
+  'devDependencies',
+  'peerDependencies',
+  'optionalDependencies',
+]
+
+function declaredSpecifiers(root: string) {
   const manifest = join(root, 'package.json')
-  if (!existsSync(manifest)) return new Set<string>()
+  const specifiers = new Map<string, string[]>()
+  if (!existsSync(manifest)) return specifiers
   const fields = JSON.parse(readFileSync(manifest, 'utf8'))
-  return new Set(
-    [
-      'dependencies',
-      'devDependencies',
-      'peerDependencies',
-      'optionalDependencies',
-    ].flatMap((field) => Object.keys(fields[field] ?? {})),
-  )
+  for (const field of dependencyFields)
+    for (const [name, specifier] of Object.entries(fields[field] ?? {}))
+      specifiers.set(name, [...(specifiers.get(name) ?? []), String(specifier)])
+  return specifiers
 }
+
+const managedByWorkspace = /^(catalog|workspace):/
 
 /**
  * Dependencies the consumer's package.json does not declare, or that are
  * missing or incompatible once installed, once per package. A package found
  * only as a transitive dependency or above the root can resolve to a second
- * copy, so it is installed too. A declared range wins over a bare name.
+ * copy, so it is installed too. A declared range wins over a bare name. A
+ * dependency the target package declares through `catalog:` or `workspace:`
+ * is never installed: the install would replace the specifier.
  */
 export function missingDependencies(
   root: string,
@@ -64,12 +72,15 @@ export function missingDependencies(
     if (!wanted.has(name) || declared) wanted.set(name, declared)
   }
   const owner = target ? join(root, target.directory) : root
+  const ownerSpecifiers = declaredSpecifiers(owner)
   const own = new Set([
-    ...declaredDependencies(root),
-    ...declaredDependencies(owner),
+    ...declaredSpecifiers(root).keys(),
+    ...ownerSpecifiers.keys(),
   ])
   return [...wanted]
     .filter(([name, declared]) => {
+      if (ownerSpecifiers.get(name)?.some((s) => managedByWorkspace.test(s)))
+        return false
       const installed = own.has(name) && installedVersion(owner, name)
       return !installed || (declared && !compatibleVersion(installed, declared))
     })

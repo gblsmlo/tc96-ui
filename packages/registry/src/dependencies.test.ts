@@ -87,3 +87,41 @@ test('installs into the target package with each package manager', () => {
     'zod',
   ])
 })
+
+async function declaring(spec: string, installed?: string) {
+  const root = await monorepo({ workspaces: ['packages/*'] })
+  await writeFile(
+    join(root, 'packages/ui/package.json'),
+    JSON.stringify({
+      name: '@acme/ui',
+      peerDependencies: { react: spec },
+      devDependencies: { react: spec },
+    }),
+  )
+  if (installed) {
+    await mkdir(join(root, 'node_modules/react'), { recursive: true })
+    await writeFile(
+      join(root, 'node_modules/react/package.json'),
+      JSON.stringify({ version: installed }),
+    )
+  }
+  return {
+    root,
+    target: dependencyTarget(root, 'packages/ui/src/patterns'),
+  }
+}
+
+test('never re-adds a dependency declared through catalog:', async () => {
+  const { root, target } = await declaring('catalog:', '19.3.1')
+  expect(missingDependencies(root, ['react@19.1.1'], target)).toEqual([])
+})
+
+test('never re-adds a catalog: dependency that is not installed yet', async () => {
+  const { root, target } = await declaring('catalog:')
+  expect(missingDependencies(root, ['react@19.1.1'], target)).toEqual([])
+})
+
+test('never re-adds a workspace: dependency', async () => {
+  const { root, target } = await declaring('workspace:*')
+  expect(missingDependencies(root, ['react@19.1.1'], target)).toEqual([])
+})

@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from 'bun:test'
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { checkCompatibility, diagnoseDependents } from './check-compatibility'
@@ -165,4 +165,79 @@ test('without blocks the check is the same as before', async () => {
   })
   expect(plain.status).toBe('incompatible')
   expect(empty).toEqual(plain)
+})
+
+test('follows a tsconfig extends that names a workspace package', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'tc96-compat-'))
+  roots.push(root)
+  await write(
+    root,
+    'package.json',
+    JSON.stringify({ workspaces: ['packages/*'] }),
+  )
+  await write(
+    root,
+    'packages/config/package.json',
+    JSON.stringify({
+      name: '@acme/config',
+      exports: { './tsconfig.react.json': './tsconfig.react.json' },
+    }),
+  )
+  await write(
+    root,
+    'packages/config/tsconfig.react.json',
+    JSON.stringify({
+      compilerOptions: {
+        jsx: 'react-jsx',
+        module: 'ESNext',
+        moduleResolution: 'Bundler',
+        strict: true,
+      },
+    }),
+  )
+  await mkdir(join(root, 'node_modules/@acme'), { recursive: true })
+  await symlink(
+    join(root, 'packages/config'),
+    join(root, 'node_modules/@acme/config'),
+  )
+  await write(
+    root,
+    'node_modules/react/jsx-runtime.d.ts',
+    'export function jsx(type: string, props: object): unknown\nexport function jsxs(type: string, props: object): unknown\n',
+  )
+  await write(
+    root,
+    'node_modules/react/package.json',
+    JSON.stringify({
+      name: 'react',
+      version: '19.0.0',
+      types: 'jsx-runtime.d.ts',
+    }),
+  )
+  await write(
+    root,
+    'packages/ui/tsconfig.json',
+    JSON.stringify({
+      extends: '@acme/config/tsconfig.react.json',
+      include: ['src'],
+    }),
+  )
+  const item: RegistryItem = {
+    name: 'login',
+    type: 'registry:block',
+    dependencies: [],
+    files: [
+      {
+        path: 'blocks/login.tsx',
+        type: 'registry:file',
+        target: '~/packages/ui/src/blocks/login.tsx',
+        content: 'export const element = <div />\n',
+      },
+    ],
+  }
+  const report = await checkCompatibility(root, item, false, {
+    project: 'packages/ui/src/blocks',
+  })
+  expect(report.diagnostics).toEqual([])
+  expect(report.status).toBe('compatible')
 })
