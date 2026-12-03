@@ -231,6 +231,11 @@ export function ActionBar<TData = unknown>({
       data-slot="action-bar"
       role="toolbar"
     >
+      <DotsSixVerticalIcon
+        aria-hidden="true"
+        className="size-4 shrink-0 text-muted-foreground"
+      />
+      <span className="shrink-0 whitespace-nowrap px-1 font-medium text-sm">
       {storageKey ? (
         <Button
           {...handleProps}
@@ -263,7 +268,7 @@ export function ActionBar<TData = unknown>({
           {groupIndex > 0 ? (
             <hr
               aria-orientation="vertical"
-              className="mx-1 h-5 w-px border-0 bg-border"
+              className="ms-1 me-1.5 h-5 w-px border-0 bg-border"
             />
           ) : null}
           {group.items.map((action) => (
@@ -279,7 +284,7 @@ export function ActionBar<TData = unknown>({
         <Button
           aria-label={clearSelectionLabel}
           onClick={onClearSelection}
-          size="sm"
+          size="icon-sm"
           title={clearSelectionLabel}
           variant="ghost"
         >

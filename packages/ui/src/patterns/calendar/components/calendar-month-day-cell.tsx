@@ -106,7 +106,7 @@ export function CalendarMonthDayCell<TRecord>({
         <Popover>
           <PopoverTrigger
             aria-label={`Mostrar mais ${hiddenCount} ${hiddenCount === 1 ? 'item' : 'itens'} de ${dayLabel}`}
-            className="self-start rounded-sm px-1.5 text-muted-foreground text-xs outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-popup-open:text-foreground"
+            className="min-h-6 self-start rounded-sm px-1.5 text-muted-foreground text-xs outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-popup-open:text-foreground"
           >
             {overflowLabel(hiddenCount)}
           </PopoverTrigger>
