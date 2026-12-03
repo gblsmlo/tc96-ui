@@ -71,7 +71,7 @@ Why each rule exists, with its contrast: `ACCESSIBILITY.md`.
 
 ### MenuSubPopup (`menu-sub-content`)
 
-A `MenuPopup` with `side="inline-end"`, `align="start"`, `sideOffset={0}` and `alignOffset={-5}` when `align` is not `center`. No class of its own.
+A `MenuPopup` with `side="inline-end"`, `align="start"`, `sideOffset={0}` and `alignOffset={-9}` when `align` is not `center`, the popup padding plus its border, so the first item lines up with the trigger. No class of its own.
 
 ### MenuItem (`menu-item`)
 
@@ -127,7 +127,7 @@ A `MenuPopup` with `side="inline-end"`, `align="start"`, `sideOffset={0}` and `a
 
 | Name | Selectors | Description |
 | --- | --- | --- |
-| `layout` | `grid-cols-[1fr_auto] gap-4` | label, then the switch |
+| `layout` | `grid-cols-[minmax(0,1fr)_auto] gap-4` | label, then the switch; a long label truncates instead of pushing the switch out |
 | `size` | `pe-1.5` | |
 
 #### Label, `default`
@@ -135,6 +135,7 @@ A `MenuPopup` with `side="inline-end"`, `align="start"`, `sideOffset={0}` and `a
 | Name | Selectors | Description |
 | --- | --- | --- |
 | `layout` | `col-start-1 row-start-1 flex min-w-0 items-center gap-2` | an icon may precede the text |
+| `icon` | `[&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-mx-0.5` | an icon before the text lines up with `MenuItem` and shares its 80% |
 
 #### Check, `default`
 
@@ -148,7 +149,8 @@ A `MenuPopup` with `side="inline-end"`, `align="start"`, `sideOffset={0}` and `a
 
 | Name | Selectors | Description |
 | --- | --- | --- |
-| `layout` | `col-start-1` | |
+| `layout` | `col-start-1 flex min-w-0 items-center gap-2` | an icon may precede the text |
+| `icon` | `[&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-mx-0.5` | an icon before the text lines up with `MenuItem` and shares its 80% |
 
 #### Track, `switch`
 
@@ -203,6 +205,7 @@ A `MenuPopup` with `side="inline-end"`, `align="start"`, `sideOffset={0}` and `a
 | Name | Selectors | Description |
 | --- | --- | --- |
 | `layout` | `col-start-1 row-start-1 flex min-w-0 items-center gap-2` | |
+| `icon` | `[&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-mx-0.5` | an icon before the text lines up with `MenuItem` and shares its 80% |
 
 #### Check
 
@@ -261,7 +264,7 @@ A `kbd` with `aria-hidden="true"`.
 | `open` | `data-popup-open:bg-accent data-popup-open:text-accent-foreground` | stays lit while the submenu is open |
 | `disabled` | `data-disabled:pointer-events-none data-disabled:opacity-64` | |
 | `focus` | `outline-none` | |
-| `icon` | `[&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&>svg:not(:last-child)]:-mx-0.5` | |
+| `icon` | `[&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&>svg:not(:last-child)]:-mx-0.5 [&>svg:not([class*='opacity-'])]:opacity-80` | leading icon at 80%, as in `MenuItem` |
 
 #### Chevron
 

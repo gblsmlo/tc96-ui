@@ -68,7 +68,7 @@ export function ViewSwitcherMenu({
           />
         }
       >
-        {icon ? <span className="shrink-0">{icon}</span> : null}
+        {icon ? <span className="-mx-0.5 shrink-0">{icon}</span> : null}
         <span className="min-w-0 truncate font-medium">{label}</span>
         <CaretDownIcon aria-hidden="true" className="shrink-0" />
       </PopoverTrigger>
@@ -192,7 +192,7 @@ export function ViewSwitcherItem({
   return (
     <div
       className={cn(
-        'flex min-w-0 items-center rounded-md',
+        'flex min-w-0 items-center rounded-lg',
         selected && 'bg-accent/60',
       )}
       data-selected={selected ? '' : undefined}
@@ -211,7 +211,7 @@ export function ViewSwitcherItem({
           />
         }
       >
-        {icon ? <span className="shrink-0">{icon}</span> : null}
+        {icon ? <span className="-mx-0.5 shrink-0">{icon}</span> : null}
         <span className="truncate">{label}</span>
         {count === undefined ? null : (
           <span

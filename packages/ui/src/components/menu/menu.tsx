@@ -172,7 +172,7 @@ export function MenuCheckboxItem({
       className={cn(
         "grid min-h-8 pointer-coarse:min-h-11 in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)] cursor-default items-center gap-2 rounded-sm py-1 ps-2 text-base text-foreground outline-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-64 sm:min-h-7 sm:text-sm [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         variant === "switch"
-          ? "grid-cols-[1fr_auto] gap-4 pe-1.5"
+          ? "grid-cols-[minmax(0,1fr)_auto] gap-4 pe-1.5"
           : "grid-cols-[minmax(0,1fr)_.75rem] gap-4 pe-2.5",
         className,
       )}
@@ -181,7 +181,9 @@ export function MenuCheckboxItem({
     >
       {variant === "switch" ? (
         <>
-          <span className="col-start-1">{children}</span>
+          <span className="col-start-1 flex min-w-0 items-center gap-2 [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-mx-0.5">
+            {children}
+          </span>
           <MenuPrimitive.CheckboxItemIndicator
             className="inset-shadow-[0_1px_--theme(--color-black/4%)] inline-flex h-[calc(var(--thumb-size)+2px)] w-[calc(var(--thumb-size)*2-2px)] shrink-0 items-center rounded-full p-px outline-none transition-[background-color,box-shadow] duration-200 [--thumb-size:--spacing(4)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background data-checked:bg-primary data-unchecked:bg-input data-disabled:opacity-64 sm:[--thumb-size:--spacing(3)]"
             keepMounted
@@ -191,7 +193,7 @@ export function MenuCheckboxItem({
         </>
       ) : (
         <>
-          <span className="col-start-1 row-start-1 flex min-w-0 items-center gap-2">
+          <span className="col-start-1 row-start-1 flex min-w-0 items-center gap-2 [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-mx-0.5">
             {children}
           </span>
           <MenuPrimitive.CheckboxItemIndicator className="col-start-2 row-start-1 -me-0.5">
@@ -238,7 +240,7 @@ export function MenuRadioItem({
       data-slot="menu-radio-item"
       {...props}
     >
-      <span className="col-start-1 row-start-1 flex min-w-0 items-center gap-2">
+      <span className="col-start-1 row-start-1 flex min-w-0 items-center gap-2 [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-mx-0.5">
             {children}
           </span>
       <MenuPrimitive.RadioItemIndicator className="col-start-2 row-start-1 -me-0.5">
@@ -340,7 +342,7 @@ export function MenuSubTrigger({
   return (
     <MenuPrimitive.SubmenuTrigger
       className={cn(
-        "flex min-h-8 pointer-coarse:min-h-11 items-center gap-2 rounded-sm px-2 py-1 text-base text-foreground outline-none data-disabled:pointer-events-none data-highlighted:bg-accent data-popup-open:bg-accent data-inset:ps-7.5 sm:data-inset:ps-7 data-highlighted:text-accent-foreground data-popup-open:text-accent-foreground data-disabled:opacity-64 sm:min-h-7 sm:text-sm [&>svg:not(:last-child)]:-mx-0.5 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none",
+        "flex min-h-8 pointer-coarse:min-h-11 items-center gap-2 rounded-sm px-2 py-1 text-base text-foreground outline-none data-disabled:pointer-events-none data-highlighted:bg-accent data-popup-open:bg-accent data-inset:ps-7.5 sm:data-inset:ps-7 data-highlighted:text-accent-foreground data-popup-open:text-accent-foreground data-disabled:opacity-64 sm:min-h-7 sm:text-sm [&>svg:not(:last-child)]:-mx-0.5 [&>svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none",
         className,
       )}
       data-inset={inset}
@@ -358,7 +360,7 @@ export interface MenuSubPopupProps extends MenuPrimitive.Popup.Props {
   align?: MenuPrimitive.Positioner.Props["align"];
   /** Gap in pixels between the trigger and the submenu. */
   sideOffset?: MenuPrimitive.Positioner.Props["sideOffset"];
-  /** Shift in pixels along the alignment axis; `-5` by default when `align` is not `center`, so the first items line up. */
+  /** Shift in pixels along the alignment axis; `-9` by default when `align` is not `center` (the popup's 8px padding plus its 1px border), so the first item lines up with the trigger. */
   alignOffset?: MenuPrimitive.Positioner.Props["alignOffset"];
 }
 
@@ -370,7 +372,7 @@ export function MenuSubPopup({
   align = "start",
   ...props
 }: MenuSubPopupProps): React.ReactElement {
-  const defaultAlignOffset = align !== "center" ? -5 : undefined;
+  const defaultAlignOffset = align !== "center" ? -9 : undefined;
 
   return (
     <MenuPopup

@@ -40,7 +40,9 @@ export function ViewSettingsFieldSection({
       label={
         <span className="flex justify-between gap-2">
           {label}{' '}
-          <span data-slot="view-settings-field-count">{fields.length}</span>
+          <span className="-me-0.5" data-slot="view-settings-field-count">
+            {fields.length}
+          </span>
         </span>
       }
     >
@@ -54,15 +56,13 @@ export function ViewSettingsFieldSection({
             onCheckedChange={(checked) => onVisibleChange(id, checked)}
             variant="switch"
           >
-            <span className="flex min-w-0 items-center gap-2">
-              {Icon ? <Icon aria-hidden="true" /> : null}
-              <span className="truncate">{fieldLabel}</span>
-              {typeLabel ? (
-                <span className="ms-auto shrink-0 text-muted-foreground text-xs">
-                  {typeLabel}
-                </span>
-              ) : null}
-            </span>
+            {Icon ? <Icon aria-hidden="true" /> : null}
+            <span className="truncate">{fieldLabel}</span>
+            {typeLabel ? (
+              <span className="ms-auto shrink-0 text-muted-foreground text-xs">
+                {typeLabel}
+              </span>
+            ) : null}
           </MenuCheckboxItem>
         ),
       )}
