@@ -13,6 +13,8 @@ import {
 } from '@tc96/ui/menu'
 import { cn } from '@tc96/utils'
 import { Fragment, type ReactNode } from 'react'
+import { useMovableOffset } from '../hooks/use-movable-offset'
+import { isRestingOffset } from '../lib/offset'
 
 export interface ActionBarContext<TData = unknown> {
   /** Number of selected records. */
@@ -60,6 +62,8 @@ export interface ActionBarProps<TData = unknown> {
   formatSelection?: (count: number) => string
   /** Accessible name of the toolbar. */
   label?: string
+  /** Accessible name of the move handle, shown only with `storageKey`. */
+  moveLabel?: string
   /** Message shown above the bar. */
   notice?: string
   /** Called by the clear button, which only shows with a handler. */
@@ -68,6 +72,14 @@ export interface ActionBarProps<TData = unknown> {
   selectedCount: number
   /** The selected records, passed to every action. */
   selectedRows?: readonly TData[]
+  /**
+   * localStorage key that turns the grip into a move handle: dragging it or
+   * pressing the arrow keys (Shift for bigger steps) moves the bar within the
+   * screen, and the position is saved under this key and restored on the next
+   * render. Home or a double click returns the bar to where the caller placed
+   * it and removes the key.
+   */
+  storageKey?: string
 }
 
 function selectionLabel(count: number) {
@@ -182,12 +194,26 @@ export function ActionBar<TData = unknown>({
   clearSelectionLabel = 'Limpar seleção',
   formatSelection = selectionLabel,
   label = 'Ações dos itens selecionados',
+  moveLabel = 'Mover barra de ações',
   notice,
   onClearSelection,
   selectedCount,
   selectedRows = [],
+  storageKey,
 }: Readonly<ActionBarProps<TData>>): ReactNode {
-  if (selectedCount < 1) return null
+  const visible = selectedCount >= 1
+  const { dragging, handleProps, offset, rootRef } =
+    useMovableOffset<HTMLDivElement>(storageKey, visible)
+
+  if (!visible) return null
+
+  const rootProps = {
+    'data-dragging': dragging || undefined,
+    ref: rootRef,
+    style: isRestingOffset(offset)
+      ? undefined
+      : { translate: `${offset.x}px ${offset.y}px` },
+  }
 
   const context: ActionBarContext<TData> = {
     selectedCount,
@@ -196,6 +222,7 @@ export function ActionBar<TData = unknown>({
 
   const bar = (
     <div
+      {...(notice ? {} : rootProps)}
       aria-label={label}
       className={cn(
         'flex min-h-11 w-fit max-w-full items-center gap-1 overflow-x-auto rounded-xl border bg-popover px-2 py-1 text-popover-foreground shadow-(shadow:--popover-shadow)',
@@ -204,10 +231,30 @@ export function ActionBar<TData = unknown>({
       data-slot="action-bar"
       role="toolbar"
     >
-      <DotsSixVerticalIcon
-        aria-hidden="true"
-        className="size-4 shrink-0 text-muted-foreground"
-      />
+      {storageKey ? (
+        <Button
+          {...handleProps}
+          aria-label={moveLabel}
+          className={cn(
+            'shrink-0 touch-none',
+            dragging ? 'cursor-grabbing' : 'cursor-grab',
+          )}
+          data-slot="action-bar-handle"
+          size="icon-sm"
+          title={moveLabel}
+          variant="ghost"
+        >
+          <DotsSixVerticalIcon
+            aria-hidden="true"
+            className="text-muted-foreground"
+          />
+        </Button>
+      ) : (
+        <DotsSixVerticalIcon
+          aria-hidden="true"
+          className="size-4 shrink-0 text-muted-foreground"
+        />
+      )}
       <span className="px-1 font-medium text-sm">
         {formatSelection(selectedCount)}
       </span>
@@ -245,7 +292,10 @@ export function ActionBar<TData = unknown>({
   if (!notice) return bar
 
   return (
-    <div className="flex w-fit max-w-full flex-col items-center gap-2">
+    <div
+      {...rootProps}
+      className="flex w-fit max-w-full flex-col items-center gap-2"
+    >
       <output
         className="block max-w-full rounded-md border bg-popover px-3 py-1.5 text-center text-muted-foreground text-sm shadow-(shadow:--popover-shadow)"
         data-slot="action-bar-notice"

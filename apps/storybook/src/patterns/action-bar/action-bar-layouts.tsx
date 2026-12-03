@@ -26,6 +26,7 @@ export interface ComposedActionBarProps extends ActionBarControls {
   onAction?: ActionHandler
   onClearSelection?: () => void
   onMore?: (context: ActionBarContext<DraftRow>) => void
+  storageKey?: string
 }
 
 const clearNothing = () => {}
@@ -50,6 +51,7 @@ export const ComposedActionBar = ({
   onMore,
   selectedCount,
   shortcuts,
+  storageKey,
   submenu,
   variant,
 }: Readonly<ComposedActionBarProps>) => {
@@ -147,6 +149,7 @@ export const ComposedActionBar = ({
       }
       selectedCount={selectedCount}
       selectedRows={draftRows(selectedCount)}
+      storageKey={storageKey}
     />
   )
 }
