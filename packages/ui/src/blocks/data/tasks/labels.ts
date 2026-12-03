@@ -72,6 +72,15 @@ export const defaultTasksLabels: TasksLabels = {
   noPriority: enVocabularyLabels.priority.none,
   noResult: 'No tasks match these filters.',
   openTask: (title) => `Open task: ${title}`,
+  pageRange: (first, last, total) =>
+    total === 0 ? '0 of 0' : `${first}–${last} of ${total}`,
+  pagination: 'Task pagination',
+  paginationButtons: {
+    first: 'First page',
+    last: 'Last page',
+    next: 'Next page',
+    previous: 'Previous page',
+  },
   peoplePicker: {
     add: 'Add assignee',
     count: (count) => (count === 1 ? '1 assignee' : `${count} assignees`),
@@ -81,6 +90,7 @@ export const defaultTasksLabels: TasksLabels = {
   },
   priorities: enVocabularyLabels.priority,
   retry: 'Try again',
+  savePreference: enVocabularyLabels.viewSettings.savePreference,
   savedViews: {
     create: 'Save view',
     delete: 'Delete',
@@ -141,6 +151,10 @@ export function resolveTasksLabels<TLabels extends TasksLabels>(
     filterBy: { ...base.filterBy, ...labels?.filterBy },
     groupings: { ...base.groupings, ...labels?.groupings },
     modes: { ...base.modes, ...labels?.modes },
+    paginationButtons: {
+      ...base.paginationButtons,
+      ...labels?.paginationButtons,
+    },
     peoplePicker: { ...base.peoplePicker, ...labels?.peoplePicker },
     priorities: { ...base.priorities, ...labels?.priorities },
     savedViews: { ...base.savedViews, ...labels?.savedViews },

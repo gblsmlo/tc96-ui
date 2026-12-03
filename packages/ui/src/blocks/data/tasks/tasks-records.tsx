@@ -16,7 +16,7 @@ import {
 } from '@tc96/ui/patterns/list-view/components/list-view-header'
 import { IconLabelProperty } from '@tc96/ui/patterns/properties/display/icon-label/icon-label-property'
 import { cn } from '@tc96/utils'
-import { DataCollectionKanbanCard } from '../../shared/collection/data-collection-record-parts'
+import { DataCollectionKanbanCard } from '../shared/collection/data-collection-record-parts'
 import {
   TasksAssigneesField,
   TasksDueField,

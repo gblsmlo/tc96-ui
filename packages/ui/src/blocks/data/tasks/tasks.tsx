@@ -4,73 +4,81 @@ import { CubeIcon } from '@phosphor-icons/react'
 import { priorityAppearance, statusAppearance } from '@tc96/ui/lib/vocabulary'
 import { ActionBar } from '@tc96/ui/patterns/action-bar/components/action-bar'
 import type { CollectionKanbanViewProps } from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
+import { CollectionPagination } from '@tc96/ui/patterns/collection-pagination/components/collection-pagination'
 import { useDataTable } from '@tc96/ui/patterns/data-table/use-data-table'
 import { PropertyMetaIcon } from '@tc96/ui/property-meta'
 import { useMemo, useState } from 'react'
 import {
   DataCollection,
   type DataCollectionDefinition,
-} from '../../shared/collection/data-collection'
-import { DataCollectionFrame } from '../../shared/collection/data-collection-frame'
-import { dataCollectionLoadState } from '../../shared/collection/data-collection-load-state'
+} from '../shared/collection/data-collection'
+import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
+import { dataCollectionLoadState } from '../shared/collection/data-collection-load-state'
+import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
   defaultDataCollectionLocale,
   defaultDataCollectionTimeZone,
-} from '../../shared/collection/labels'
+} from '../shared/collection/labels'
 import {
   useControllable,
   useStableHandler,
-} from '../../shared/collection/use-controllable'
-import { dataPriorities } from '../../shared/properties/data-priority'
+} from '../shared/collection/use-controllable'
+import { dataPriorities } from '../shared/properties/data-priority'
+import { defaultTasksLabels, resolveTasksLabels } from './labels'
 import {
-  type TasksColumnId,
-  type TasksGroupBy,
-  type TasksKanbanGroupBy,
-  type TasksOption,
-  type TasksPriorityFilter,
-  type TasksSort,
-  type TasksSortColumn,
-  type TasksSortDirection,
-  type TasksStatus,
-  type TasksTableMode,
-  type TasksTask,
   tasksColumnIds,
   tasksDefaultSortDirection,
   tasksFilterIds,
   tasksGroupBys,
+  tasksModes,
   tasksNoGroup,
   tasksSorts,
   tasksStatuses,
-  tasksTableModes,
-} from '../shared'
+} from './options'
 import {
   orderTasksByGrouping,
+  type TasksGrouping,
   tasksCollectionMode,
-} from '../shared/tasks-collection'
-import { createTasksCells, createTasksColumns } from '../shared/tasks-columns'
+} from './tasks-collection'
+import { createTasksCells, createTasksColumns } from './tasks-columns'
+import { findTasksPriority, type TasksFieldContext } from './tasks-fields'
 import {
-  findTasksPriority,
-  type TasksFieldContext,
-} from '../shared/tasks-fields'
-import { createTasksSelectionActions } from '../shared/tasks-selection-actions'
-import { resolveTasks2Labels } from './labels'
-import { renderTasks2KanbanCard } from './tasks-4-records'
-import { Tasks4Skeleton } from './tasks-4-skeleton'
-import { Tasks4Toolbar } from './tasks-4-toolbar'
-import type { Tasks4Labels, Tasks4Props } from './types'
+  renderTasksKanbanCard,
+  renderTasksListRow,
+  TasksListHeader,
+} from './tasks-records'
+import { createTasksSelectionActions } from './tasks-selection-actions'
+import { TasksSkeleton } from './tasks-skeleton'
+import { TasksToolbar } from './tasks-toolbar'
+import type {
+  TasksColumnId,
+  TasksGroupBy,
+  TasksKanbanGroupBy,
+  TasksLabels,
+  TasksMode,
+  TasksOption,
+  TasksPriorityFilter,
+  TasksProps,
+  TasksSort,
+  TasksSortColumn,
+  TasksSortDirection,
+  TasksStatus,
+  TasksTask,
+} from './types'
 
-type Tasks4Grouping = DataCollectionDefinition<TasksTask>['groupings'][number]
-
-const noPeople: NonNullable<Tasks4Props['people']> = []
-const noOptions: NonNullable<Tasks4Props['kinds']> = []
-const noTags: NonNullable<Tasks4Props['tags']> = []
+const noOptions: NonNullable<TasksProps['kinds']> = []
+const noPeople: NonNullable<TasksProps['people']> = []
+const noTags: NonNullable<TasksProps['tags']> = []
 const noIds: string[] = []
+const noCreateOptions: NonNullable<TasksProps['createOptions']> = []
+const tasksAllView = 'all'
+const tasksViews = [tasksAllView] as const
 const groupIcon = 'size-4'
 
-function createTasks2Groupings(
-  labels: Tasks4Labels,
+function createTasksGroupings(
+  labels: TasksLabels,
   kinds: readonly TasksOption[],
-): Tasks4Grouping[] {
+): TasksGrouping[] {
   return [
     {
       getGroupId: (task) => task.priority ?? tasksNoGroup,
@@ -134,59 +142,77 @@ const pickGroupBy = (value: string | null): TasksGroupBy | null =>
   tasksGroupBys.find((item) => item === value) ?? null
 
 /**
- * A task collection with two layouts, Kanban and Tabela, switched from the
- * toolbar. The toolbar carries the heading with its description, the view
- * settings menu (layout, grouping, sorting, filters, columns) and the primary
- * create button; an `ActionBar` appears when tasks are selected. Reach for it
- * on a task screen that lets people change the same data as a board or a table.
+ * The one collection block of the tasks domain: the tasks as a Lista, a Kanban
+ * or a Tabela, switched from the toolbar. The toolbar carries the view switcher
+ * with the saved views, the view settings menu (layout, grouping, sorting,
+ * filters, columns, Salvar preferência) and the Nova tarefa button, a menu of
+ * kinds when `createOptions` has items; an `ActionBar` appears when tasks are
+ * selected and `CollectionPagination` pages the list and the table.
  *
  * The block is controlled and renders what it gets: it never fetches, filters,
  * sorts or pages `tasks`. The consumer applies each filter, sort and edit to
  * its data and passes the result back.
  */
-export function Tasks4({
+export function Tasks({
   assigneeFilter: assigneeFilterProp,
   className,
   collapsedGroupIds: collapsedGroupIdsProp,
+  createOptions = noCreateOptions,
   error,
   filtered = false,
   filters = tasksFilterIds,
   groupBy: groupByProp,
   groupBys = tasksGroupBys,
-  labels: labelsProp,
-  locale = defaultDataCollectionLocale,
   kindFilter: kindFilterProp,
   kinds = noOptions,
+  labels: labelsProp,
+  locale = defaultDataCollectionLocale,
   mode: modeProp,
-  modes = tasksTableModes,
+  modes = tasksModes,
   now: nowProp,
   onAssigneeFilterChange,
   onAssigneesChange,
   onBulkAssigneesChange,
   onBulkDelete,
-  onBulkPriorityChange,
   onBulkKindChange,
+  onBulkPriorityChange,
   onBulkStatusChange,
   onCollapsedGroupIdsChange,
   onCreate,
   onDueChange,
   onGroupByChange,
-  onModeChange,
-  onOpen,
-  onPriorityChange,
-  onPriorityFilterChange,
   onKindChange,
   onKindFilterChange,
-  onTagsChange,
+  onModeChange,
+  onOpen,
+  onPageChange,
+  onPriorityChange,
+  onPriorityFilterChange,
   onRetry,
+  onSavedViewCreate,
+  onSavedViewDelete,
+  onSavedViewDuplicate,
+  onSavedViewRename,
+  onSavedViewSelect,
+  onSavedViewUpdate,
+  onSavePreference,
   onSelectedIdsChange,
   onSortChange,
   onStatusChange,
   onStatusFilterChange,
+  onTagsChange,
   onVisibleColumnsChange,
+  page: pageProp,
+  pageCount,
+  pageSize,
   pending,
   people = noPeople,
   priorityFilter: priorityFilterProp,
+  savedViewId,
+  savedViewModified,
+  savedViews,
+  savedViewsLoading,
+  savedViewsPending,
   selectedIds: selectedIdsProp,
   sort: sortProp,
   sortDirection: sortDirectionProp,
@@ -195,20 +221,24 @@ export function Tasks4({
   tags = noTags,
   tasks,
   timeZone = defaultDataCollectionTimeZone,
+  total,
   visibleColumns: visibleColumnsProp,
-}: Readonly<Tasks4Props>) {
-  const labels = useMemo(() => resolveTasks2Labels(labelsProp), [labelsProp])
+}: Readonly<TasksProps>) {
+  const labels = useMemo(
+    () => resolveTasksLabels(defaultTasksLabels, labelsProp),
+    [labelsProp],
+  )
   const [mountedAt] = useState(() => new Date())
   const now = useMemo(
     () => (nowProp ? new Date(nowProp) : mountedAt),
     [mountedAt, nowProp],
   )
-  const [modeState, setMode] = useControllable<TasksTableMode>(
+  const [modeState, setMode] = useControllable<TasksMode>(
     modeProp,
-    'datatable',
+    'list',
     onModeChange,
   )
-  const offeredModes = tasksTableModes.filter((item) => modes.includes(item))
+  const offeredModes = tasksModes.filter((item) => modes.includes(item))
   const mode =
     offeredModes.find((item) => item === modeState) ??
     offeredModes[0] ??
@@ -238,45 +268,16 @@ export function Tasks4({
         : { direction: tasksDefaultSortDirection[column], sort: column },
     )
   const sortColumn = useStableHandler(onSortChange ? sortByColumn : undefined)
-  const [selectedIds, setSelectedIds] = useControllable<string[]>(
-    selectedIdsProp,
-    noIds,
-    onSelectedIdsChange,
-  )
-  const selectable = Boolean(
-    onBulkAssigneesChange ||
-      onBulkDelete ||
-      onBulkPriorityChange ||
-      onBulkKindChange ||
-      onBulkStatusChange,
-  )
-  const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds])
-  const toggleSelected = useStableHandler(
-    selectable
-      ? (taskId: string, checked: boolean) =>
-          setSelectedIds(
-            checked
-              ? [...selectedIds.filter((id) => id !== taskId), taskId]
-              : selectedIds.filter((id) => id !== taskId),
-          )
-      : undefined,
-  )
   const [groupBy, setGroupBy] = useControllable<TasksGroupBy | null>(
     groupByProp,
-    'priority',
+    null,
     onGroupByChange,
   )
-  const [statusFilter, setStatusFilter] = useControllable<TasksStatus | null>(
-    statusFilterProp,
-    null,
-    onStatusFilterChange,
+  const [collapsedGroupIds, setCollapsedGroupIds] = useControllable<string[]>(
+    collapsedGroupIdsProp,
+    noIds,
+    onCollapsedGroupIdsChange,
   )
-  const [priorityFilter, setPriorityFilter] =
-    useControllable<TasksPriorityFilter | null>(
-      priorityFilterProp,
-      null,
-      onPriorityFilterChange,
-    )
   const [visibleColumnList, setVisibleColumnList] = useControllable<
     readonly TasksColumnId[]
   >(
@@ -290,43 +291,80 @@ export function Tasks4({
     () => new Set<TasksColumnId>([...visibleColumnList, 'title']),
     [visibleColumnList],
   )
-  const [assigneeFilter, setAssigneeFilter] = useControllable<string | null>(
-    assigneeFilterProp,
+  const [statusFilter, setStatusFilter] = useControllable<TasksStatus | null>(
+    statusFilterProp,
     null,
-    onAssigneeFilterChange,
+    onStatusFilterChange,
   )
+  const [priorityFilter, setPriorityFilter] =
+    useControllable<TasksPriorityFilter | null>(
+      priorityFilterProp,
+      null,
+      onPriorityFilterChange,
+    )
   const [kindFilter, setKindFilter] = useControllable<string | null>(
     kindFilterProp,
     null,
     onKindFilterChange,
   )
+  const [assigneeFilter, setAssigneeFilter] = useControllable<string | null>(
+    assigneeFilterProp,
+    null,
+    onAssigneeFilterChange,
+  )
+  const [selectedIds, setSelectedIds] = useControllable<string[]>(
+    selectedIdsProp,
+    noIds,
+    onSelectedIdsChange,
+  )
+  const [page, setPage] = useControllable(pageProp, 1, onPageChange)
 
   const openTask = useStableHandler(onOpen)
   const changeAssignees = useStableHandler(onAssigneesChange)
   const changeDue = useStableHandler(onDueChange)
-  const changePriority = useStableHandler(onPriorityChange)
   const changeKind = useStableHandler(onKindChange)
-  const changeTags = useStableHandler(onTagsChange)
+  const changePriority = useStableHandler(onPriorityChange)
   const changeStatus = useStableHandler(onStatusChange)
+  const changeTags = useStableHandler(onTagsChange)
 
+  const selectable = Boolean(
+    selectedIdsProp ||
+      onSelectedIdsChange ||
+      onBulkAssigneesChange ||
+      onBulkDelete ||
+      onBulkKindChange ||
+      onBulkPriorityChange ||
+      onBulkStatusChange,
+  )
+  const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds])
+  const toggleSelected = useStableHandler(
+    selectable
+      ? (taskId: string, checked: boolean) =>
+          setSelectedIds(
+            checked
+              ? [...selectedIds.filter((id) => id !== taskId), taskId]
+              : selectedIds.filter((id) => id !== taskId),
+          )
+      : undefined,
+  )
   const tagById = useMemo(
     () => new Map(tags.map((tag) => [tag.id, tag])),
     [tags],
   )
   const context = useMemo<TasksFieldContext>(
     () => ({
+      kinds,
       labels,
       locale,
       now,
       onAssigneesChange: changeAssignees,
       onDueChange: changeDue,
-      onOpen: openTask,
       onKindChange: changeKind,
+      onOpen: openTask,
       onPriorityChange: changePriority,
       onSelectedChange: toggleSelected,
       onStatusChange: changeStatus,
       onTagsChange: changeTags,
-      kinds,
       people,
       selectedIds: selectedSet,
       tagById,
@@ -340,11 +378,11 @@ export function Tasks4({
       changePriority,
       changeStatus,
       changeTags,
+      kinds,
       labels,
       locale,
       now,
       openTask,
-      kinds,
       people,
       selectedSet,
       tagById,
@@ -359,7 +397,7 @@ export function Tasks4({
   const activeGroupBy = mode === 'kanban' ? kanbanGroupBy : groupBy
 
   const groupings = useMemo(
-    () => createTasks2Groupings(labels, kinds),
+    () => createTasksGroupings(labels, kinds),
     [kinds, labels],
   )
   const records = useMemo(
@@ -442,22 +480,30 @@ export function Tasks4({
     [changePriority, changeStatus, kanbanGroupBy, labels.emptyColumn],
   )
 
+  const selectedRows = useMemo(
+    () => tasks.filter((task) => selectedSet.has(task.id)),
+    [selectedSet, tasks],
+  )
+
   const loadState = dataCollectionLoadState({
     error,
     labels,
     onRetry,
     pending,
-    skeleton: <Tasks4Skeleton label={labels.loading} />,
+    skeleton: <TasksSkeleton label={labels.loading} />,
   })
+
+  const hasTasks = total === undefined ? tasks.length > 0 : total > 0
 
   return (
     <DataCollectionFrame
       className={className}
-      data-block="tasks-4"
+      data-block="tasks"
       title={labels.title}
       toolbar={
-        <Tasks4Toolbar
+        <TasksToolbar
           assigneeFilter={assigneeFilter}
+          createOptions={createOptions}
           filters={filters}
           groupBy={groupBy}
           groupBys={groupBys}
@@ -465,6 +511,27 @@ export function Tasks4({
           kindFilter={kindFilter}
           kinds={kinds}
           labels={labels}
+          left={
+            <DataCollectionViewSwitcher<typeof tasksAllView>
+              label={labels.viewList}
+              modified={savedViewModified}
+              onSavedViewCreate={onSavedViewCreate}
+              onSavedViewDelete={onSavedViewDelete}
+              onSavedViewDuplicate={onSavedViewDuplicate}
+              onSavedViewRename={onSavedViewRename}
+              onSavedViewSelect={onSavedViewSelect}
+              onSavedViewUpdate={onSavedViewUpdate}
+              onViewChange={() => onSavedViewSelect?.(null)}
+              savedViewId={savedViewId}
+              savedViewLabels={labels.savedViews}
+              savedViews={savedViews}
+              savedViewsLoading={savedViewsLoading}
+              savedViewsPending={savedViewsPending}
+              view={tasksAllView}
+              viewLabels={{ [tasksAllView]: labels.title }}
+              views={tasksViews}
+            />
+          }
           loading={Boolean(loadState)}
           mode={mode}
           modes={offeredModes}
@@ -478,6 +545,7 @@ export function Tasks4({
           onPriorityFilterChange={
             onPriorityFilterChange ? setPriorityFilter : undefined
           }
+          onSavePreference={onSavePreference}
           onSortChange={onSortChange ? setSort : undefined}
           onStatusFilterChange={
             onStatusFilterChange ? setStatusFilter : undefined
@@ -497,26 +565,61 @@ export function Tasks4({
       {loadState ?? (
         <DataCollection<TasksTask>
           collapseEmptyGroups
-          collapsedGroupIds={collapsedGroupIdsProp}
+          collapsedGroupIds={collapsedGroupIds}
           collection={collection}
           emptyMessage={filtered ? labels.noResult : labels.empty}
+          footer={
+            mode !== 'kanban' && pageCount !== undefined && hasTasks ? (
+              <CollectionPagination
+                buttonLabels={labels.paginationButtons}
+                formatRange={labels.pageRange}
+                label={labels.pagination}
+                onPageChange={setPage}
+                page={page}
+                pageCount={pageCount}
+                pageSize={pageSize}
+                total={total}
+              />
+            ) : undefined
+          }
           getGroupToggleLabel={labels.groupToggle}
           getRowOpenLabel={(task) => labels.openTask(task.title)}
           groupBy={activeGroupBy}
           kanban={kanban}
           label={labels.title}
+          listHeader={
+            <TasksListHeader
+              labels={labels}
+              onSort={sortColumn}
+              selection={
+                selectable && tasks.length > 0
+                  ? {
+                      checked: tasks.every((task) => selectedSet.has(task.id)),
+                      indeterminate:
+                        selectedSet.size > 0 &&
+                        !tasks.every((task) => selectedSet.has(task.id)),
+                      onCheckedChange: (checked) =>
+                        setSelectedIds(
+                          checked ? tasks.map((task) => task.id) : noIds,
+                        ),
+                    }
+                  : undefined
+              }
+              sort={sort}
+              sortDirection={sortDirection}
+            />
+          }
           mode={tasksCollectionMode[mode]}
-          onCollapsedGroupIdsChange={
-            onCollapsedGroupIdsChange
-              ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
-              : undefined
+          onCollapsedGroupIdsChange={(groupIds) =>
+            setCollapsedGroupIds([...groupIds])
           }
           onGroupByChange={(next) => setGroupBy(pickGroupBy(next))}
           onOpen={openTask ? (task) => openTask(task.id) : undefined}
-          renderKanbanRecord={renderTasks2KanbanCard(context)}
+          renderKanbanRecord={renderTasksKanbanCard(context)}
+          renderListRecord={renderTasksListRow(context, groupBy)}
           selectionActions={
             selectable
-              ? ({ clearSelection, selectedCount, selectedRows }) => (
+              ? ({ clearSelection, selectedCount, selectedRows: rows }) => (
                   <ActionBar
                     actions={createTasksSelectionActions({
                       kinds,
@@ -528,14 +631,14 @@ export function Tasks4({
                       onBulkStatusChange,
                       onDone: clearSelection,
                       people,
-                      selectedRows,
+                      selectedRows: rows,
                     })}
                     clearSelectionLabel={labels.clearSelection}
                     formatSelection={labels.selectedCount}
                     label={labels.selectionActions}
                     onClearSelection={clearSelection}
                     selectedCount={selectedCount}
-                    selectedRows={selectedRows}
+                    selectedRows={rows}
                   />
                 )
               : undefined
@@ -543,6 +646,31 @@ export function Tasks4({
           table={table}
         />
       )}
+      {!loadState && mode === 'list' && selectable ? (
+        <div className="pointer-events-none sticky bottom-3 flex justify-center">
+          <ActionBar
+            actions={createTasksSelectionActions({
+              kinds,
+              labels,
+              onBulkAssigneesChange,
+              onBulkDelete,
+              onBulkKindChange,
+              onBulkPriorityChange,
+              onBulkStatusChange,
+              onDone: () => setSelectedIds(noIds),
+              people,
+              selectedRows,
+            })}
+            className="pointer-events-auto"
+            clearSelectionLabel={labels.clearSelection}
+            formatSelection={labels.selectedCount}
+            label={labels.selectionActions}
+            onClearSelection={() => setSelectedIds(noIds)}
+            selectedCount={selectedRows.length}
+            selectedRows={selectedRows}
+          />
+        </div>
+      ) : null}
     </DataCollectionFrame>
   )
 }

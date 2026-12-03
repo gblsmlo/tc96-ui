@@ -1,10 +1,12 @@
 import type { StatusCategory } from '@tc96/ui/lib/vocabulary'
 import type { CollectionLayout } from '@tc96/ui/patterns/collection/core'
+import type { CollectionPaginationButtonLabels } from '@tc96/ui/patterns/collection-pagination/components/collection-pagination'
 import type {
   PeoplePropertyLabels,
   TagsPropertyLabels,
 } from '@tc96/ui/patterns/properties/core'
 import type { PropertyTone } from '@tc96/ui/property-meta'
+import type { ReactNode } from 'react'
 import type {
   DataCollectionFormatProps,
   DataCollectionLoadLabels,
@@ -12,8 +14,8 @@ import type {
   DataCollectionPerson,
   DataCollectionSavedView,
   DataCollectionSavedViewLabels,
-} from '../../shared/collection/types'
-import type { DataPriority } from '../../shared/properties/data-priority'
+} from '../shared/collection/types'
+import type { DataPriority } from '../shared/properties/data-priority'
 
 export type TasksMode = Extract<
   CollectionLayout,
@@ -86,6 +88,7 @@ export interface TasksVocabularyLabels {
   filterBy: Record<TasksFilterId, string>
   groupings: Record<TasksGroupBy | 'none', string>
   modes: Record<TasksMode, string>
+  paginationButtons: CollectionPaginationButtonLabels
   peoplePicker: PeoplePropertyLabels
   priorities: Record<TasksPriority, string>
   savedViews: DataCollectionSavedViewLabels
@@ -120,6 +123,9 @@ export interface TasksLabels
   noKind: string
   noResult: string
   openTask: (title: string) => string
+  pageRange: (first: number, last: number, total: number) => string
+  pagination: string
+  savePreference: string
   selectedCount: (count: number) => string
   selectionActions: string
   selectAll: string
@@ -401,4 +407,24 @@ export interface TasksBaseProps<
    * the moment the block mounted.
    */
   now?: string
+}
+
+export interface TasksCreateOption extends TasksOption {
+  icon?: ReactNode
+}
+
+export interface TasksProps
+  extends Omit<TasksBaseProps, 'onCreate'>,
+    TasksPaginationProps,
+    TasksSavedViewProps {
+  /**
+   * The kinds of task the Nova tarefa button offers as a menu; without them the
+   * button creates at once.
+   */
+  createOptions?: TasksCreateOption[]
+  /**
+   * Renders the Nova tarefa button; called with the chosen kind id, or with no
+   * argument when the button has no menu.
+   */
+  onCreate?: (optionId?: string) => void
 }

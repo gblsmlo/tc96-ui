@@ -1,29 +1,21 @@
 {
-  "block": "data/tasks/tasks-1",
+  "block": "data/tasks",
   "domains": ["saas"],
   "nodes": [
     {
-      "id": "Tasks1",
-      "from": "@tc96/ui/blocks/data/tasks/tasks-1"
+      "id": "Tasks",
+      "from": "@tc96/ui/blocks/data/tasks"
     },
     {
       "id": "ActionBar",
       "from": "@tc96/ui/patterns"
     },
     {
+      "id": "CollectionPagination",
+      "from": "@tc96/ui/patterns"
+    },
+    {
       "id": "CollectionToolbar",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "IconLabelProperty",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ListRow",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ListViewHeader",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -41,42 +33,40 @@
     {
       "id": "ViewSettingsSubmenu",
       "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
     }
   ],
   "edges": [
     {
-      "parent": "Tasks1",
+      "parent": "Tasks",
       "child": "ActionBar",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Tasks1",
+      "parent": "Tasks",
+      "child": "CollectionPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Tasks",
       "child": "CollectionToolbar",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Tasks1",
-      "child": "IconLabelProperty",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Tasks1",
-      "child": "ListRow",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Tasks1",
-      "child": "ListViewHeader",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Tasks1",
+      "parent": "Tasks",
       "child": "ViewSettings",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Tasks",
+      "child": "Button",
       "slot": "children",
       "cardinality": "one"
     },
@@ -99,5 +89,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-data-tasks-tasks1--default"
+  "reference": "blocks-data-tasks--default"
 }

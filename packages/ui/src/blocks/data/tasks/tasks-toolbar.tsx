@@ -1,5 +1,6 @@
 import {
   CalendarDotsIcon,
+  CaretDownIcon,
   ClockCounterClockwiseIcon,
   CubeIcon,
   type Icon as PhosphorIcon,
@@ -11,18 +12,15 @@ import {
   UserCircleIcon,
   UserIcon,
 } from '@phosphor-icons/react'
+import { Button } from '@tc96/ui/button'
 import {
   priorityAppearance,
   propertyIcons,
   statusAppearance,
 } from '@tc96/ui/lib/vocabulary'
+import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
 import { CollectionToolbar } from '@tc96/ui/patterns/toolbar/components/collection-toolbar'
-import {
-  CollectionToolbarDescription,
-  CollectionToolbarHeading,
-  CollectionToolbarTitle,
-} from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
 import {
   ViewSettings,
   ViewSettingsFieldSection,
@@ -32,29 +30,34 @@ import {
   ViewSettingsSubmenu,
 } from '@tc96/ui/patterns/view-settings/components'
 import { PropertyMetaIcon } from '@tc96/ui/property-meta'
-import { dataCollectionModeIcons } from '../../shared/collection/data-collection-toolbar'
+import { ToolbarButton } from '@tc96/ui/toolbar'
+import type { ReactNode } from 'react'
+import { dataCollectionModeIcons } from '../shared/collection/data-collection-toolbar'
 import {
-  type TasksColumnId,
-  type TasksFilterId,
-  type TasksGroupBy,
-  type TasksKanbanGroupBy,
-  type TasksOption,
-  type TasksPerson,
-  type TasksPriorityFilter,
-  type TasksSort,
-  type TasksStatus,
-  type TasksTableMode,
   tasksColumnIds,
   tasksKanbanGroupBys,
   tasksNoGroup,
   tasksPriorityFilters,
   tasksStatuses,
-} from '../shared'
-import { tasksTableToggleableColumns } from '../shared/tasks-columns'
-import { tasks4ToggleableColumns } from './tasks-4-options'
-import type { Tasks4Labels } from './types'
+} from './options'
+import { tasksTableToggleableColumns } from './tasks-columns'
+import { tasksListToggleableColumns } from './tasks-records'
+import type {
+  TasksColumnId,
+  TasksCreateOption,
+  TasksFilterId,
+  TasksGroupBy,
+  TasksKanbanGroupBy,
+  TasksLabels,
+  TasksMode,
+  TasksOption,
+  TasksPerson,
+  TasksPriorityFilter,
+  TasksSort,
+  TasksStatus,
+} from './types'
 
-export interface Tasks4ToolbarProps {
+export interface TasksToolbarProps {
   /** Id of the person the Responsável filter keeps; `null` when off. */
   assigneeFilter: string | null
   /**
@@ -76,26 +79,38 @@ export interface Tasks4ToolbarProps {
    */
   kinds: readonly TasksOption[]
   /** Resolved texts of the block, with every key present. */
-  labels: Tasks4Labels
+  labels: TasksLabels
   /**
    * Whether the data is loading; the toolbar keeps its heading and hides the
    * controls.
    */
   loading: boolean
   /** The layout in use. */
-  mode: TasksTableMode
+  mode: TasksMode
   /**
    * The layouts the layout tabs offer, in the order Lista, Kanban, Tabela; with
    * fewer than two the tabs do not render.
    */
-  modes: readonly TasksTableMode[]
+  modes: readonly TasksMode[]
   /**
    * Renders the Responsável filter; called with the chosen person id, or `null`
    * to clear it.
    */
   onAssigneeFilterChange?: (assigneeId: string | null) => void
-  /** Renders the primary create button; called when it is pressed. */
-  onCreate?: () => void
+  /**
+   * The kinds of task the Nova tarefa menu offers; without them the button
+   * creates at once.
+   */
+  createOptions: readonly TasksCreateOption[]
+  /** The view switcher rendered in the toolbar left slot. */
+  left: ReactNode
+  /**
+   * Renders the Nova tarefa button; called with the chosen kind id, or with no
+   * argument when the button has no menu.
+   */
+  onCreate?: (optionId?: string) => void
+  /** Renders Salvar preferência at the end of Exibição; called when chosen. */
+  onSavePreference?: () => void
   /** Called when the Agrupamento submenu changes the grouping. */
   onGroupByChange: (groupBy: TasksGroupBy | null) => void
   /**
@@ -104,7 +119,7 @@ export interface Tasks4ToolbarProps {
    */
   onKindFilterChange?: (kindId: string | null) => void
   /** Called when the layout tabs change the layout. */
-  onModeChange: (mode: TasksTableMode) => void
+  onModeChange: (mode: TasksMode) => void
   /**
    * Renders the Prioridade filter; called with the chosen priority, or `null`
    * to clear it.
@@ -144,14 +159,15 @@ export interface Tasks4ToolbarProps {
   visibleColumns: ReadonlySet<TasksColumnId>
 }
 
-type Tasks4GroupOption = TasksGroupBy | typeof tasksNoGroup
+type TasksGroupOption = TasksGroupBy | typeof tasksNoGroup
 
 const optionIcon = 'size-4'
 
 const modeIcons = {
   datatable: dataCollectionModeIcons.table,
   kanban: dataCollectionModeIcons.kanban,
-} as const satisfies Record<TasksTableMode, ViewSettingsMode['icon']>
+  list: dataCollectionModeIcons.list,
+} as const satisfies Record<TasksMode, ViewSettingsMode['icon']>
 
 const sortIcons = {
   due: CalendarDotsIcon,
@@ -178,7 +194,7 @@ const groupIcons = {
   none: RowsIcon,
   priority: propertyIcons.priority,
   status: propertyIcons.status,
-} as const satisfies Record<Tasks4GroupOption, PhosphorIcon>
+} as const satisfies Record<TasksGroupOption, PhosphorIcon>
 
 const pick = <TValue extends string>(
   values: readonly TValue[],
@@ -195,13 +211,44 @@ const iconOption = <TValue extends string>(
   value,
 })
 
+function TasksCreateAction({
+  label,
+  onCreate,
+  options,
+}: Readonly<{
+  label: string
+  onCreate: (optionId?: string) => void
+  options: readonly TasksCreateOption[]
+}>) {
+  if (options.length === 0)
+    return <Action label={label} onClick={() => onCreate()} />
+
+  return (
+    <Menu>
+      <MenuTrigger render={<ToolbarButton render={<Button type="button" />} />}>
+        {label}
+        <CaretDownIcon aria-hidden="true" />
+      </MenuTrigger>
+      <MenuPopup align="end">
+        {options.map((option) => (
+          <MenuItem key={option.id} onClick={() => onCreate(option.id)}>
+            {option.icon}
+            {option.label}
+          </MenuItem>
+        ))}
+      </MenuPopup>
+    </Menu>
+  )
+}
+
 /**
- * Toolbar of `Tasks4`: the heading on the left and the controls (search, view
- * settings menu and the action buttons) on the right. The block builds it from
+ * Toolbar of `Tasks`: the view switcher on the left and the controls (view
+ * settings menu and the create button) on the right. The block builds it from
  * its own props, so it is not meant to be mounted alone.
  */
-export function Tasks4Toolbar({
+export function TasksToolbar({
   assigneeFilter,
+  createOptions,
   filters,
   groupBy,
   groupBys,
@@ -209,6 +256,7 @@ export function Tasks4Toolbar({
   kindFilter,
   kinds,
   labels,
+  left,
   loading,
   mode,
   modes,
@@ -218,6 +266,7 @@ export function Tasks4Toolbar({
   onKindFilterChange,
   onModeChange,
   onPriorityFilterChange,
+  onSavePreference,
   onSortChange,
   onStatusFilterChange,
   onVisibleColumnsChange,
@@ -227,7 +276,7 @@ export function Tasks4Toolbar({
   sorts,
   statusFilter,
   visibleColumns,
-}: Readonly<Tasks4ToolbarProps>) {
+}: Readonly<TasksToolbarProps>) {
   const showStatus = filters.includes('status') && Boolean(onStatusFilterChange)
   const showPriority =
     filters.includes('priority') && Boolean(onPriorityFilterChange)
@@ -243,21 +292,23 @@ export function Tasks4Toolbar({
     (showPriority && priorityFilter ? 1 : 0) +
     (showAssignee && assigneeFilter ? 1 : 0) +
     (showKind && kindFilter ? 1 : 0)
-  const groupValues: readonly Tasks4GroupOption[] =
+  const groupValues: readonly TasksGroupOption[] =
     mode === 'kanban'
       ? tasksKanbanGroupBys.filter((item) => groupBys.includes(item))
       : [tasksNoGroup, ...groupBys]
   const showGroup = groupBys.length > 0
   const showSort = Boolean(onSortChange) && sorts.length > 0
   const viewModes = modes.map(
-    (value): ViewSettingsMode<TasksTableMode> => ({
+    (value): ViewSettingsMode<TasksMode> => ({
       icon: modeIcons[value],
       label: labels.modes[value],
       value,
     }),
   )
   const fields = (
-    mode === 'datatable' ? tasksTableToggleableColumns : tasks4ToggleableColumns
+    mode === 'datatable'
+      ? tasksTableToggleableColumns
+      : tasksListToggleableColumns
   ).map((id) => ({
     icon: columnIcons[id],
     id,
@@ -269,16 +320,7 @@ export function Tasks4Toolbar({
     <CollectionToolbar
       aria-label={labels.toolbar}
       className="min-h-14 flex-wrap gap-y-3"
-      left={
-        <CollectionToolbarHeading>
-          <CollectionToolbarTitle>{labels.title}</CollectionToolbarTitle>
-          {labels.description ? (
-            <CollectionToolbarDescription>
-              {labels.description}
-            </CollectionToolbarDescription>
-          ) : null}
-        </CollectionToolbarHeading>
-      }
+      left={left}
       right={
         loading ? undefined : (
           <>
@@ -299,11 +341,13 @@ export function Tasks4Toolbar({
                   : undefined
               }
               onModeChange={onModeChange}
+              onSavePreference={onSavePreference}
+              savePreferenceLabel={labels.savePreference}
             >
               {showGroup || showSort ? (
                 <ViewSettingsSection label={labels.layoutBy}>
                   {showGroup ? (
-                    <ViewSettingsSubmenu<Tasks4GroupOption>
+                    <ViewSettingsSubmenu<TasksGroupOption>
                       icon={StackIcon}
                       label={labels.groupBy}
                       onValueChange={(value) =>
@@ -432,7 +476,11 @@ export function Tasks4Toolbar({
               ) : null}
             </ViewSettings>
             {onCreate ? (
-              <Action label={labels.create} onClick={onCreate} />
+              <TasksCreateAction
+                label={labels.create}
+                onCreate={onCreate}
+                options={createOptions}
+              />
             ) : null}
           </>
         )

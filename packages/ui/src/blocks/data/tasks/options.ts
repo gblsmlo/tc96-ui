@@ -1,4 +1,4 @@
-import { dataPriorities } from '../../shared/properties/data-priority'
+import { dataPriorities } from '../shared/properties/data-priority'
 import type {
   TasksColumnId,
   TasksFilterId,

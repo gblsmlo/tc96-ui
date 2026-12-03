@@ -7,7 +7,7 @@ import type {
   ActionBarGroup,
   ActionBarItem,
 } from '@tc96/ui/patterns/action-bar/components/action-bar'
-import { dataPriorities } from '../../shared/properties/data-priority'
+import { dataPriorities } from '../shared/properties/data-priority'
 import { tasksStatuses } from './options'
 import type {
   TasksLabels,

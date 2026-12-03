@@ -1,11 +1,11 @@
-import { DataCollectionRowsSkeleton } from '../../shared/collection/data-collection-load-state'
+import { DataCollectionRowsSkeleton } from '../shared/collection/data-collection-load-state'
 
 /**
- * Loading placeholder of `Tasks1`: skeleton shapes laid out like its content,
- * announced to screen readers with `label`. `Tasks1` renders it while `pending`
+ * Loading placeholder of `Tasks`: skeleton shapes laid out like its content,
+ * announced to screen readers with `label`. `Tasks` renders it while `pending`
  * is set.
  */
-export function Tasks1Skeleton({
+export function TasksSkeleton({
   label,
 }: Readonly<{
   /**
@@ -18,12 +18,14 @@ export function Tasks1Skeleton({
     <DataCollectionRowsSkeleton
       cells={[
         ['title', 'title'],
+        ['tags', 'badge'],
         ['due', 'text'],
         ['kind', 'text'],
         ['assignees', 'avatar'],
+        ['priority', 'badge'],
         ['updated', 'text'],
       ]}
-      grid="grid-cols-[3fr_1fr_1.5fr_1.5fr_1fr]"
+      grid="grid-cols-[3.5fr_1.5fr_1.5fr_1.5fr_1.5fr_1.5fr_1.5fr]"
       label={label}
     />
   )

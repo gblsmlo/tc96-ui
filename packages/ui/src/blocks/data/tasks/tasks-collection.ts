@@ -1,5 +1,5 @@
-import type { DataCollectionDefinition } from '../../shared/collection/data-collection'
-import type { DataCollectionMode } from '../../shared/collection/types'
+import type { DataCollectionDefinition } from '../shared/collection/data-collection'
+import type { DataCollectionMode } from '../shared/collection/types'
 import type { TasksMode, TasksTask } from './types'
 
 export type TasksGrouping =

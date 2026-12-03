@@ -26,11 +26,11 @@ import { PropertyMetaIcon } from '@tc96/ui/property-meta'
 import {
   dataPriorities,
   dataPriorityAppearance,
-} from '../../shared/properties/data-priority'
+} from '../shared/properties/data-priority'
 import {
   DataOwner,
   dataSelectOptions,
-} from '../../shared/properties/data-properties'
+} from '../shared/properties/data-properties'
 import { tasksStatuses } from './options'
 import type {
   TasksColumnId,
