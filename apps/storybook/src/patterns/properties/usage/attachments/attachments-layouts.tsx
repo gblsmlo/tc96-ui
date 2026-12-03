@@ -5,7 +5,6 @@ import {
   type AttachmentsPropertyAction,
 } from '@tc96/ui/patterns'
 import { useState } from 'react'
-import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import type { AttachmentsControls } from './attachments-controls.ts'
 import {
   type AttachmentItem,
@@ -58,10 +57,7 @@ export function StatefulAttachments({
               : undefined
           }
           type={item.type}
-          labels={{
-            ...ptBRPropertyLabels.attachment,
-            remove: `Remover ${item.label}`,
-          }}
+          removeLabel={`Remover ${item.label}`}
         />
       ))}
     </AttachmentsProperty>

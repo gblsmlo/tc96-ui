@@ -23,6 +23,8 @@ export interface AttachmentPropertyProps
   labels?: Partial<AttachmentPropertyLabels>
   /** Called by the remove button; without it there is no remove button. */
   onRemove?: () => void
+  /** Accessible name of the remove button, final text as the consumer wants it read; defaults to `labels.remove`. */
+  removeLabel?: string
   /** Kind of attachment, which picks the icon. */
   type?: AttachmentType
 }
@@ -34,6 +36,7 @@ export function AttachmentProperty({
   label,
   labels: labelOverrides,
   onRemove,
+  removeLabel,
   type,
   ...props
 }: Readonly<AttachmentPropertyProps>) {
@@ -63,7 +66,7 @@ export function AttachmentProperty({
       />
       {onRemove ? (
         <button
-          aria-label={labels.remove}
+          aria-label={removeLabel ?? labels.remove}
           className="h-full shrink-0 cursor-pointer px-1.5 opacity-80 transition-opacity hover:opacity-100"
           data-slot="attachment-property-remove"
           onClick={onRemove}

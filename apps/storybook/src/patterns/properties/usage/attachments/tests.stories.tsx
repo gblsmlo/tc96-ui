@@ -210,10 +210,7 @@ export const EveryTypeHasItsIcon: Story = {
           label={item.label}
           onRemove={() => undefined}
           type={item.type}
-          labels={{
-            ...ptBRPropertyLabels.attachment,
-            remove: `Remover ${item.label}`,
-          }}
+          removeLabel={`Remover ${item.label}`}
         />
       ))}
     </AttachmentsProperty>
@@ -230,6 +227,46 @@ export const EveryTypeHasItsIcon: Story = {
         '[data-slot="attachment-property-remove"]',
       ),
     ).toHaveLength(4)
+  },
+}
+
+export const RemoveButtonsNameTheirAttachment: Story = {
+  render: () => (
+    <AttachmentsProperty ariaLabel="Arquivos">
+      <AttachmentProperty
+        href="#contrato"
+        label="Contrato.pdf"
+        onRemove={() => undefined}
+        removeLabel="Remover Contrato.pdf"
+        type="pdf"
+      />
+      <AttachmentProperty
+        href="#proposta"
+        label="Proposta.pdf"
+        onRemove={() => undefined}
+        removeLabel="Remover Proposta.pdf"
+        type="pdf"
+      />
+      <AttachmentProperty
+        href="#ata"
+        label="Ata.pdf"
+        onRemove={() => undefined}
+        type="pdf"
+      />
+    </AttachmentsProperty>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    await expect(
+      canvas.getByRole('button', { name: 'Remover Contrato.pdf' }),
+    ).toBeInTheDocument()
+    await expect(
+      canvas.getByRole('button', { name: 'Remover Proposta.pdf' }),
+    ).toBeInTheDocument()
+    await expect(
+      canvas.getByRole('button', { name: 'Remove attachment' }),
+    ).toBeInTheDocument()
   },
 }
 
