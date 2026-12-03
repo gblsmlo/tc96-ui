@@ -75,7 +75,7 @@ const Composed = ({
               className={textarea ? 'ml-auto' : undefined}
               disabled={disabled}
               onClick={onSearch}
-              size="xs"
+              size="sm"
               variant="secondary"
             >
               Search

@@ -16,7 +16,7 @@ function member(name: string, extra: Partial<ChatMemberEntry> = {}) {
       <Button
         aria-label={`Remove ${name}`}
         onClick={() => onRemove(name)}
-        size="xs"
+        size="sm"
         variant="ghost"
       >
         Remove
