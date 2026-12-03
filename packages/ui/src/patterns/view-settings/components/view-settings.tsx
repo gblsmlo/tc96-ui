@@ -196,7 +196,7 @@ function ViewSettingsModeTabs<TMode extends string>({
             'flex min-w-0 flex-auto cursor-default select-none items-center justify-center rounded-md text-muted-foreground outline-none data-checked:bg-background not-data-checked:data-highlighted:bg-accent data-highlighted:text-foreground data-checked:text-foreground data-checked:shadow-(shadow:--input-shadow) dark:data-checked:bg-input [&_svg:not([class*=size-])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0',
             layout === 'stacked'
               ? 'flex-col gap-1.5 px-2 py-2 text-xs'
-              : 'min-h-7 gap-1.5 px-1.5 text-sm',
+              : 'min-h-8 gap-1.5 px-1.5 text-sm pointer-coarse:min-h-11 sm:min-h-7',
           )}
           closeOnClick
           data-layout={layout}
