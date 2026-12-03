@@ -16,6 +16,7 @@ import {
 import { DialogShell } from '../../components/dialog-shell'
 import type { RecordDialogProps } from '../../core'
 import { useSettledAction } from '../../hooks/use-settled-action'
+import { recordDialogReadableColumn } from '../../lib/variants'
 
 const FIRST_FIELD =
   'input:not([type="hidden"]):not(:disabled), textarea:not(:disabled), select:not(:disabled)'
@@ -86,7 +87,7 @@ export function RecordDialog({
       aria-busy={pending || undefined}
       className={cn(
         stretchBody && 'flex flex-1 flex-col',
-        bodyWidth === 'readable' && 'mx-auto w-full max-w-2xl',
+        bodyWidth === 'readable' && recordDialogReadableColumn,
       )}
       data-body-width={bodyWidth}
       data-slot="record-dialog-form"
@@ -102,6 +103,7 @@ export function RecordDialog({
   return (
     <DialogShell
       actions={actions}
+      bodyWidth={bodyWidth}
       className={className}
       description={description}
       dismissible={!pending}
@@ -122,6 +124,9 @@ export function RecordDialog({
           <Button
             aria-keyshortcuts={
               submitOnModEnter ? 'Meta+Enter Control+Enter' : undefined
+            }
+            className={
+              submitOnModEnter ? 'pe-[calc(--spacing(1.5)-1px)]' : undefined
             }
             data-slot="record-dialog-submit"
             disabled={pending || submitDisabled}

@@ -12,25 +12,27 @@ import {
 } from '@tc96/ui/dialog'
 import { cn } from '@tc96/utils'
 import { type ReactNode, useRef } from 'react'
-import type { RecordDialogSize } from '../core'
+import type { RecordDialogBodyWidth, RecordDialogSize } from '../core'
+import { recordDialogReadableColumn } from '../lib/variants'
 import { DialogError } from './dialog-error'
 
 const SIZE_CLASS: Record<RecordDialogSize, string> = {
   small: 'max-w-md',
   default: 'max-w-2xl',
-  large: 'max-w-4xl sm:min-h-136',
+  large: 'max-w-4xl',
 }
 
 const STRETCH_MIN_HEIGHT: Record<RecordDialogSize, string | undefined> = {
   small: undefined,
   default: 'sm:min-h-96',
-  large: undefined,
+  large: 'sm:min-h-136',
 }
 
 const TITLE_CLASS = 'font-medium font-sans text-foreground text-sm'
 
 interface DialogShellProps {
   actions?: ReactNode
+  bodyWidth?: RecordDialogBodyWidth
   children?: ReactNode
   className?: string
   description?: ReactNode
@@ -72,6 +74,7 @@ function TitleTrail({
 
 export function DialogShell({
   actions,
+  bodyWidth = 'fill',
   children,
   className,
   description,
@@ -89,6 +92,7 @@ export function DialogShell({
   title,
   titleAncestor,
 }: DialogShellProps) {
+  const readable = bodyWidth === 'readable'
   const opener = useRef<HTMLElement | null>(null)
   const wasOpen = useRef(false)
 
@@ -118,7 +122,7 @@ export function DialogShell({
     <>
       {footerStart ? (
         <div
-          className="flex items-center gap-2 sm:me-2"
+          className="flex items-center gap-2 max-sm:order-last sm:me-2"
           data-slot="dialog-footer-start"
         >
           {footerStart}
@@ -143,7 +147,13 @@ export function DialogShell({
       >
         {actionsRow}
         <DialogHeader>
-          <div className="flex flex-col gap-2" data-slot="dialog-heading">
+          <div
+            className={cn(
+              'flex flex-col gap-2',
+              readable && recordDialogReadableColumn,
+            )}
+            data-slot="dialog-heading"
+          >
             <TitleTrail ancestor={titleAncestor}>
               <DialogTitle className={TITLE_CLASS}>{title}</DialogTitle>
             </TitleTrail>
@@ -153,7 +163,10 @@ export function DialogShell({
           </div>
           {properties ? (
             <div
-              className="mt-2 flex flex-wrap items-center gap-2"
+              className={cn(
+                'flex flex-wrap items-center gap-2',
+                readable && recordDialogReadableColumn,
+              )}
               data-slot="dialog-properties"
             >
               {properties}
