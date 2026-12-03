@@ -181,7 +181,6 @@ export function EntriesTemplate({
       }
     >
       <Stack className="p-4" gap="4">
-        <h2 className="sr-only">Resumo</h2>
         <StatsFinance locale="pt-BR" summary={summary} />
         <Finance
           accounts={accounts}

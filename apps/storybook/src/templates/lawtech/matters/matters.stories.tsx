@@ -17,7 +17,6 @@ import {
   MATTER_TIME_ZONE,
   matterContracts,
   matterPreviewLabels,
-  matterRecord,
 } from '../../../blocks/application/record-preview/fixtures/record-preview-7.ts'
 import {
   clients,
@@ -28,17 +27,6 @@ import {
   tags,
 } from '../../../blocks/data/legal/fixtures/legal.ts'
 import { MattersTemplate } from './matters-template'
-
-const previewRecords = matters.map((matter) => ({
-  ...matterRecord,
-  contractId: null,
-  description: matter.number,
-  id: matter.id,
-  phaseId: matter.phaseId,
-  responsibleId: matter.ownerId,
-  tagIds: matter.tagIds,
-  title: matter.title,
-}))
 
 const meta = {
   args: {
@@ -97,7 +85,6 @@ const meta = {
       tags: tags.map((tag) => ({ label: tag.label, value: tag.id })),
       timeZone: MATTER_TIME_ZONE,
     },
-    previewRecords,
   },
   component: MattersTemplate,
   parameters: { layout: 'fullscreen' },

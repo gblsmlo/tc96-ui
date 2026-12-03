@@ -13,22 +13,30 @@ import type {
 export type RecordPreview7Person = PersonPropertyOption
 
 export interface RecordPreview7Record {
-  contractId: string | null
-  createdAt: string
+  /** Id of the contract the matter is billed under; absent or `null` shows the no-contract text. */
+  contractId?: string | null
+  /** ISO instant the record was created; the row is hidden when absent. */
+  createdAt?: string
+  /** Prose shown under the title, read-only. */
   description?: string | null
+  /** Id of the record, copyable in the Record group. */
   id: string
+  /** Case number shown in the number row; `null` or absent shows the no-number text. */
+  number?: string | null
+  /** Id of the responsible lawyer, one of `people`. */
+  ownerId: string | null
+  /** Id of the current phase, one of `phases`. */
   phaseId: string | null
-  responsibleId: string | null
+  /** Ids of the tags, each one of `tags`. */
   tagIds: readonly string[]
+  /** Title of the record, shown as the sheet title. */
   title: string
-  updatedAt: string
+  /** ISO instant the record was last updated; the row is hidden when absent. */
+  updatedAt?: string
 }
 
 export type RecordPreview7Changes = Partial<
-  Pick<
-    RecordPreview7Record,
-    'contractId' | 'phaseId' | 'responsibleId' | 'tagIds'
-  >
+  Pick<RecordPreview7Record, 'contractId' | 'ownerId' | 'phaseId' | 'tagIds'>
 >
 
 export type RecordPreview7Field =

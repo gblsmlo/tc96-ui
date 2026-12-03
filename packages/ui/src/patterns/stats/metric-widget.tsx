@@ -67,9 +67,9 @@ export function MetricWidget({
     >
       <CardPanel className="grid gap-4 p-5">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="truncate text-muted-foreground text-sm" id={titleId}>
+          <p className="truncate text-muted-foreground text-sm" id={titleId}>
             {label}
-          </h3>
+          </p>
           {icon}
         </div>
         <div className="grid gap-2">
