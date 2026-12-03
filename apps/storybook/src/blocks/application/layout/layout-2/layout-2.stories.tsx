@@ -1,16 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Layout2 } from '@tc96/ui/blocks/application/layout/layout-2'
 import { Stats1 } from '@tc96/ui/blocks/application/stats/stats-1'
-import { Crm1 } from '@tc96/ui/blocks/data/crm/crm-1'
+import { Crm } from '@tc96/ui/blocks/data/crm'
 import { fn } from 'storybook/test'
 import { withAppShell } from '../../../../templates/fixtures/app-shell'
-import { people, tags } from '../../../data/crm/fixtures/crm-1.ts'
+import { people, tags } from '../../../data/crm/fixtures/crm.ts'
 import { stats } from '../../stats/fixtures/stats-1.ts'
 
 const meta = {
   args: {
     children: (
-      <Crm1
+      <Crm
+        context="contacts"
         mode="table"
         onCreate={fn()}
         onOpen={fn()}

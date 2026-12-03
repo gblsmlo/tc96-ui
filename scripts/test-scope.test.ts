@@ -66,8 +66,8 @@ describe('derived scopes', () => {
   })
 
   it('derives a block and a pattern sub-folder', () => {
-    expect(resolveScope(scopes, 'blocks/data/crm/crm-3').stories).toEqual([
-      'src/blocks/data/crm/crm-3/',
+    expect(resolveScope(scopes, 'blocks/data/crm').stories).toEqual([
+      'src/blocks/data/crm/',
     ])
     expect(resolveScope(scopes, 'properties/display/date').bun).toEqual([
       'packages/ui/src/patterns/properties/display/date',

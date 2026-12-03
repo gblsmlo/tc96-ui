@@ -1,0 +1,129 @@
+'use client'
+
+import { DownloadSimpleIcon, PulseIcon } from '@phosphor-icons/react'
+import { MenuSeparator } from '@tc96/ui/menu'
+import { FilterRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-filter-submenu'
+import { DataGridDensitySubmenu } from '@tc96/ui/patterns/data-grid/components/data-grid-density-submenu'
+import { DataGridSearch } from '@tc96/ui/patterns/data-grid/components/data-grid-search'
+import { DataGridSortSubmenu } from '@tc96/ui/patterns/data-grid/components/data-grid-sort-submenu'
+import { DataTableColumnsSubmenu } from '@tc96/ui/patterns/data-table/data-table-columns-submenu'
+import type { DataTableTable } from '@tc96/ui/patterns/data-table/data-table-features'
+import {
+  CollectionToolbarDescription,
+  CollectionToolbarHeading,
+  CollectionToolbarTitle,
+} from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
+import {
+  ViewSettings,
+  ViewSettingsSection,
+} from '@tc96/ui/patterns/view-settings/components'
+import { TableToolbar, TableToolbarButton } from '../shared/table/table-toolbar'
+import { marketingStatuses } from './marketing-options'
+import type { MarketingCampaign, MarketingLabels } from './types'
+
+export interface MarketingToolbarProps {
+  /** Description shown under the title in the toolbar heading. */
+  description: string
+  /** Resolved texts of the block, with every key present. */
+  labels: MarketingLabels
+  /** Renders the primary create button; called when it is pressed. */
+  onCreate?: () => void
+  /** The Exportar button renders only with it. */
+  onExport?: () => void
+  /**
+   * The table instance whose sort, columns, density and filters the toolbar
+   * menus read and change.
+   */
+  table: DataTableTable<MarketingCampaign>
+}
+
+/**
+ * Toolbar of `Marketing`: the heading on the left and the controls (search,
+ * view settings menu and the action buttons) on the right. The block builds it
+ * from its own props, so it is not meant to be mounted alone.
+ */
+export function MarketingToolbar({
+  description,
+  labels,
+  onCreate,
+  onExport,
+  table,
+}: Readonly<MarketingToolbarProps>) {
+  const statusColumn = table.getColumn('status')
+
+  return (
+    <TableToolbar
+      aria-label={labels.toolbar}
+      left={
+        <CollectionToolbarHeading>
+          <CollectionToolbarTitle>{labels.title}</CollectionToolbarTitle>
+          <CollectionToolbarDescription>
+            {description}
+          </CollectionToolbarDescription>
+        </CollectionToolbarHeading>
+      }
+      right={
+        <>
+          <DataGridSearch
+            aria-label={labels.search}
+            className="w-40 sm:w-64"
+            placeholder={labels.search}
+            table={table}
+          />
+          <ViewSettings
+            activeFilterCount={table.store.state.columnFilters.length}
+            clearLabel={labels.clearFilters}
+            formatTriggerLabel={labels.settingsWithFilters}
+            label={labels.settings}
+            onClearFilters={() => table.resetColumnFilters()}
+          >
+            <ViewSettingsSection label={labels.display}>
+              <DataGridSortSubmenu
+                clearLabel={labels.clearSort}
+                getOptionLabel={labels.sortOption}
+                label={labels.sortBy}
+                table={table}
+              />
+              <DataTableColumnsSubmenu
+                label={labels.columnsMenu}
+                table={table}
+              />
+              <DataGridDensitySubmenu
+                densityLabels={labels.densities}
+                label={labels.density}
+                table={table}
+              />
+            </ViewSettingsSection>
+            <MenuSeparator />
+            <ViewSettingsSection label={labels.filters}>
+              <FilterRadioSubmenu
+                clearLabel={labels.filterAll}
+                icon={PulseIcon}
+                label={labels.columns.status}
+                onValueChange={(value) => {
+                  statusColumn?.setFilterValue(value || undefined)
+                  table.setPageIndex(0)
+                }}
+                options={marketingStatuses.map(
+                  (status) => [status, labels.statuses[status]] as const,
+                )}
+                value={String(statusColumn?.getFilterValue() ?? '')}
+              />
+            </ViewSettingsSection>
+          </ViewSettings>
+          {onExport ? (
+            <TableToolbarButton onClick={onExport}>
+              <DownloadSimpleIcon aria-hidden="true" />
+              {labels.export}
+            </TableToolbarButton>
+          ) : null}
+          {onCreate ? (
+            <TableToolbarButton onClick={onCreate} variant="default">
+              {labels.create}
+            </TableToolbarButton>
+          ) : null}
+        </>
+      }
+    />
+  )
+}

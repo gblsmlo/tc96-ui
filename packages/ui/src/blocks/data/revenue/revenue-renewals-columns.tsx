@@ -1,0 +1,210 @@
+import { DotsThreeIcon } from '@phosphor-icons/react'
+import { Button } from '@tc96/ui/button'
+import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
+import type { DataTableColumnDef } from '@tc96/ui/patterns/data-table/data-table-features'
+import { createDataTableSelectColumn } from '@tc96/ui/patterns/data-table/data-table-select-column'
+import { dataSelectOptions } from '../shared/properties/data-properties'
+import type { TableFormatter } from '../shared/table/format'
+import {
+  AccountCell,
+  ArrCell,
+  HealthCell,
+  RenewalCell,
+  RiskCell,
+  revenueRenewalsRiskRank,
+  StageCell,
+} from './revenue-renewals-cells'
+import {
+  revenueRenewalsRiskAppearance,
+  revenueRenewalsRisks,
+  revenueRenewalsStageAppearance,
+  revenueRenewalsStages,
+} from './revenue-renewals-options'
+import type {
+  RevenueRenewal,
+  RevenueRenewalsColumnId,
+  RevenueRenewalsLabels,
+  RevenueRenewalsRowAction,
+  RevenueRenewalsStage,
+} from './types'
+
+export interface RevenueRenewalsColumnsInput {
+  formatter: TableFormatter
+  labels: RevenueRenewalsLabels
+  onRowAction?: (actionId: string, renewalId: string) => void
+  rowActions?: RevenueRenewalsRowAction[]
+}
+
+export const revenueRenewalsFilterOnlyColumns = ['owner', 'segment'] as const
+
+const stageRank = {
+  'commercial-review': 1,
+  'legal-review': 2,
+  preparing: 0,
+  signed: 3,
+} as const satisfies Record<RevenueRenewalsStage, number>
+
+export function createRevenueRenewalsColumns({
+  formatter,
+  labels,
+  onRowAction,
+  rowActions,
+}: Readonly<RevenueRenewalsColumnsInput>): DataTableColumnDef<RevenueRenewal>[] {
+  const stageOptions = dataSelectOptions(
+    revenueRenewalsStages,
+    labels.stages,
+    revenueRenewalsStageAppearance,
+  )
+  const riskOptions = dataSelectOptions(
+    revenueRenewalsRisks,
+    labels.risks,
+    revenueRenewalsRiskAppearance,
+  )
+  const title = (id: RevenueRenewalsColumnId) => labels.columns[id]
+
+  const columns: DataTableColumnDef<RevenueRenewal>[] = [
+    createDataTableSelectColumn<RevenueRenewal>({
+      getRowLabel: (renewal) => labels.selectAccount(renewal.account.name),
+      selectAllLabel: labels.selectAll,
+    }),
+    {
+      accessorFn: (renewal) => renewal.account.name,
+      cell: ({ row }) => <AccountCell labels={labels} renewal={row.original} />,
+      enableColumnFilter: false,
+      enableHiding: false,
+      header: title('account'),
+      id: 'account',
+      meta: { label: title('account') },
+      size: 300,
+    },
+    {
+      accessorFn: (renewal) => renewal.renewalDate,
+      cell: ({ row }) => (
+        <RenewalCell
+          formatter={formatter}
+          labels={labels}
+          renewal={row.original}
+        />
+      ),
+      enableColumnFilter: false,
+      header: title('renewal'),
+      id: 'renewal',
+      meta: { label: title('renewal') },
+      size: 150,
+    },
+    {
+      accessorFn: (renewal) => renewal.arr,
+      cell: ({ row }) => (
+        <ArrCell formatter={formatter} labels={labels} renewal={row.original} />
+      ),
+      enableColumnFilter: false,
+      header: title('arr'),
+      id: 'arr',
+      meta: { label: title('arr') },
+      size: 190,
+    },
+    {
+      accessorFn: (renewal) => Math.round(renewal.health * 100),
+      cell: ({ row }) => (
+        <HealthCell
+          formatter={formatter}
+          health={row.original.health}
+          labels={labels}
+        />
+      ),
+      enableColumnFilter: false,
+      header: title('health'),
+      id: 'health',
+      meta: { label: title('health') },
+      size: 150,
+    },
+    {
+      accessorFn: (renewal) => renewal.stage,
+      cell: ({ row }) => (
+        <StageCell
+          labels={labels}
+          options={stageOptions}
+          stage={row.original.stage}
+        />
+      ),
+      enableColumnFilter: false,
+      header: title('stage'),
+      id: 'stage',
+      meta: { label: title('stage') },
+      size: 180,
+      sortFn: (left, right) =>
+        stageRank[left.original.stage] - stageRank[right.original.stage],
+    },
+    {
+      accessorFn: (renewal) => renewal.risk,
+      cell: ({ row }) => (
+        <RiskCell
+          labels={labels}
+          options={riskOptions}
+          risk={row.original.risk}
+        />
+      ),
+      enableColumnFilter: false,
+      header: title('risk'),
+      id: 'risk',
+      meta: { label: title('risk') },
+      size: 120,
+      sortFn: (left, right) =>
+        revenueRenewalsRiskRank[left.original.risk] -
+        revenueRenewalsRiskRank[right.original.risk],
+    },
+    {
+      accessorFn: (renewal) => renewal.owner.id,
+      enableColumnFilter: false,
+      enableHiding: false,
+      enableSorting: false,
+      header: labels.fields.owner,
+      id: 'owner',
+    },
+    {
+      accessorFn: (renewal) => renewal.account.segment,
+      enableColumnFilter: false,
+      enableHiding: false,
+      enableSorting: false,
+      header: labels.fields.segment,
+      id: 'segment',
+    },
+  ]
+
+  if (onRowAction && rowActions?.length) {
+    columns.push({
+      cell: ({ row }) => (
+        <Menu>
+          <MenuTrigger
+            aria-label={labels.rowActionsFor(row.original.account.name)}
+            render={<Button size="icon-sm" variant="ghost" />}
+          >
+            <DotsThreeIcon aria-hidden="true" />
+          </MenuTrigger>
+          <MenuPopup align="end">
+            {rowActions.map((action) => (
+              <MenuItem
+                key={action.id}
+                onClick={() => onRowAction(action.id, row.original.id)}
+                variant={action.destructive ? 'destructive' : undefined}
+              >
+                {action.label}
+              </MenuItem>
+            ))}
+          </MenuPopup>
+        </Menu>
+      ),
+      enableColumnFilter: false,
+      enableHiding: false,
+      enablePinning: false,
+      enableResizing: false,
+      enableSorting: false,
+      header: () => <span className="sr-only">{title('actions')}</span>,
+      id: 'actions',
+      meta: { align: 'end', label: title('actions') },
+      size: 56,
+    })
+  }
+
+  return columns
+}

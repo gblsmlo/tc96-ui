@@ -8,7 +8,7 @@ import {
   type RecordPreview3Props,
   type RecordPreview3Record,
 } from '@tc96/ui/blocks/application/record-preview/record-preview-3'
-import { Crm2, type Crm2Props } from '@tc96/ui/blocks/data/crm/crm-2'
+import { Crm, type CrmLeadsProps } from '@tc96/ui/blocks/data/crm'
 import { Button } from '@tc96/ui/button'
 import { PageWithSidebar } from '@tc96/ui/patterns'
 import {
@@ -32,7 +32,7 @@ const navigation = [
 
 export interface DealsTemplateProps {
   /** Props of the deals board and table, without `onCreate` and `onOpen`, which the page owns. */
-  crm: Omit<Crm2Props, 'onCreate' | 'onOpen'>
+  crm: Omit<CrmLeadsProps, 'onCreate' | 'onOpen'>
   /** Props of the quick view, without the open state, the record and the expand action, which the page owns. */
   preview: Omit<
     RecordPreview3Props,
@@ -48,7 +48,7 @@ export interface DealsTemplateProps {
 
 /**
  * The deals page of a sales team: `PageWithSidebar` with the CRM navigation (Negócios active), the page title and a
- * "Novo negócio" action in the header, and the `Crm2` block (a board with one column per stage, or a table) as content.
+ * "Novo negócio" action in the header, and the `Crm` block in its `leads` context (a board with one column per stage, or a table) as content.
  * Activating a deal opens `RecordPreview3` for it; the header action opens `RecordDialog3`. The page keeps only UI state
  * (the previewed deal and the dialog); every list, option and handler comes through props.
  */
@@ -107,7 +107,7 @@ export function DealsTemplate({
         </SidebarGroup>
       }
     >
-      <Crm2 {...crm} onOpen={setPreviewedId} />
+      <Crm context="leads" {...crm} onOpen={setPreviewedId} />
       <RecordPreview3
         {...preview}
         onExpand={

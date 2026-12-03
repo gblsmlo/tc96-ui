@@ -4,7 +4,7 @@
   "nodes": [
     { "id": "DealsTemplate", "from": "./deals-template" },
     { "id": "PageWithSidebar", "from": "@tc96/ui/patterns" },
-    { "id": "Crm2", "from": "@tc96/ui/blocks/data/crm/crm-2" },
+    { "id": "Crm", "from": "@tc96/ui/blocks/data/crm" },
     {
       "id": "RecordPreview3",
       "from": "@tc96/ui/blocks/application/record-preview/record-preview-3"
@@ -23,7 +23,7 @@
     },
     {
       "parent": "PageWithSidebar",
-      "child": "Crm2",
+      "child": "Crm",
       "slot": "children",
       "cardinality": "one"
     },

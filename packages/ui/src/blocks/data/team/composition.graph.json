@@ -1,0 +1,143 @@
+{
+  "block": "data/team",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Team",
+      "from": "@tc96/ui/blocks/data/team"
+    },
+    {
+      "id": "AvatarStack",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarDescription",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarHeading",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionToolbarTitle",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridDensitySubmenu",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridPagination",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataGridSortSubmenu",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataTable",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "DataTableColumnsSubmenu",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ProgressRing",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettings",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/ui/avatar"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Team",
+      "child": "AvatarStack",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Team",
+      "child": "CollectionToolbarHeading",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Team",
+      "child": "DataGridDensitySubmenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Team",
+      "child": "DataGridPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Team",
+      "child": "DataGridSortSubmenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Team",
+      "child": "DataTable",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Team",
+      "child": "DataTableColumnsSubmenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Team",
+      "child": "ProgressRing",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Team",
+      "child": "ViewSettings",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Team",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbarHeading",
+      "child": "CollectionToolbarDescription",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollectionToolbarHeading",
+      "child": "CollectionToolbarTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ViewSettings",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-team--default"
+}
