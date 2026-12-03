@@ -1,0 +1,167 @@
+import {
+  Card,
+  CardAction,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@tc96/ui/card'
+import {
+  DataCollectionCaption,
+  DataCollectionListRow,
+} from '../shared/collection/data-collection-record-parts'
+import {
+  DocumentsAccessField,
+  DocumentsCreatedAtField,
+  DocumentsCreatedByField,
+  type DocumentsFieldContext,
+  DocumentsPinnedBadge,
+  DocumentsPinnedMark,
+  DocumentsTypeIcon,
+  DocumentsUploadState,
+  documentsOpens,
+  documentsUploadOf,
+} from './documents-fields'
+import {
+  DocumentsRowActions,
+  documentsRowActionsOf,
+} from './documents-row-actions'
+import type { DocumentsRecord } from './types'
+
+export const documentsOpenTrigger =
+  'max-w-full truncate text-start outline-none after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset'
+
+const detailOf = (item: DocumentsRecord): string | null | undefined => {
+  if (item.kind === 'file') return item.size
+  if (item.kind === 'link') return item.site ?? item.url
+  return item.excerpt
+}
+
+export const renderDocumentsListRow =
+  (context: DocumentsFieldContext) => (item: DocumentsRecord) => {
+    const { labels, onOpen, onSelectedChange, selectedIds } = context
+    const detail = detailOf(item)
+    const hasUpload = documentsUploadOf(item) !== null
+    return (
+      <DataCollectionListRow
+        actions={
+          documentsRowActionsOf(context, item).length > 0 ? (
+            <DocumentsRowActions context={context} item={item} />
+          ) : undefined
+        }
+        caption={[
+          ...(detail ? [detail] : []),
+          ...(item.linkedTo ? [item.linkedTo] : []),
+        ]}
+        fields={
+          hasUpload ? (
+            <DocumentsUploadState context={context} item={item} />
+          ) : (
+            <>
+              <DocumentsAccessField context={context} item={item} />
+              <DocumentsCreatedAtField context={context} item={item} />
+              <DocumentsCreatedByField
+                avatarOnly
+                context={context}
+                item={item}
+              />
+            </>
+          )
+        }
+        icon={<DocumentsTypeIcon context={context} item={item} />}
+        mark={
+          item.pinned ? (
+            <DocumentsPinnedMark context={context} item={item} />
+          ) : undefined
+        }
+        onOpen={
+          onOpen && documentsOpens(item) ? () => onOpen(item.id) : undefined
+        }
+        openLabel={labels.openRecord(item.name)}
+        selection={
+          onSelectedChange
+            ? {
+                checked: selectedIds.has(item.id),
+                label: labels.selectRecord(item.name),
+                onCheckedChange: (checked) =>
+                  onSelectedChange(item.id, checked),
+              }
+            : undefined
+        }
+        title={item.name}
+      />
+    )
+  }
+
+export const renderDocumentsGalleryCard =
+  (context: DocumentsFieldContext) => (item: DocumentsRecord) => {
+    const { labels, onOpen } = context
+    const detail = detailOf(item)
+    const hasUpload = documentsUploadOf(item) !== null
+    return (
+      <Card
+        className="h-full min-h-52 overflow-hidden"
+        data-slot="documents-card"
+        render={<article aria-label={item.name} />}
+      >
+        <div
+          className="relative flex aspect-video shrink-0 items-center justify-center overflow-hidden bg-muted"
+          data-slot="documents-preview"
+        >
+          {item.kind === 'file' && item.previewUrl ? (
+            <img
+              alt=""
+              className="size-full object-cover"
+              loading="lazy"
+              src={item.previewUrl}
+            />
+          ) : (
+            <DocumentsTypeIcon context={context} item={item} size="xl" />
+          )}
+          <DocumentsPinnedBadge context={context} item={item} />
+        </div>
+        <CardHeader className="gap-1 p-4">
+          <CardTitle
+            className="flex min-w-0 items-center gap-1 text-sm leading-5"
+            render={(props) => <h3 {...props} />}
+          >
+            {onOpen && documentsOpens(item) ? (
+              <button
+                aria-label={labels.openRecord(item.name)}
+                className="min-w-0 truncate text-start outline-none after:absolute after:inset-0 focus-visible:underline"
+                onClick={() => onOpen(item.id)}
+                type="button"
+              >
+                {item.name}
+              </button>
+            ) : (
+              <span className="min-w-0 truncate">{item.name}</span>
+            )}
+          </CardTitle>
+          <CardDescription className="truncate tabular-nums">
+            <DataCollectionCaption
+              parts={[
+                ...(detail ? [detail] : []),
+                ...(item.linkedTo ? [item.linkedTo] : []),
+              ]}
+            />
+          </CardDescription>
+          {documentsRowActionsOf(context, item).length > 0 ? (
+            <CardAction className="relative z-10">
+              <DocumentsRowActions context={context} item={item} />
+            </CardAction>
+          ) : null}
+        </CardHeader>
+        <CardFooter className="mt-auto justify-between gap-3 px-4 pt-0 pb-4">
+          {hasUpload ? (
+            <DocumentsUploadState context={context} item={item} />
+          ) : (
+            <>
+              <DocumentsCreatedByField context={context} item={item} />
+              <DocumentsCreatedAtField context={context} item={item} />
+            </>
+          )}
+        </CardFooter>
+      </Card>
+    )
+  }
