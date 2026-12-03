@@ -53,53 +53,6 @@ const closeList = async () => {
   await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
 }
 
-interface Suggestion {
-  label: string
-  value: string
-}
-
-interface SuggestionGroup {
-  items: Suggestion[]
-  value: string
-}
-
-const _cities: Suggestion[] = [
-  { label: 'Berlin', value: 'berlin' },
-  { label: 'Lisbon', value: 'lisbon' },
-  { label: 'London', value: 'london' },
-  { label: 'Madrid', value: 'madrid' },
-  { label: 'Porto', value: 'porto' },
-  { label: 'São Paulo', value: 'sao-paulo' },
-  { label: 'Toronto', value: 'toronto' },
-]
-
-const _helpSuggestions: SuggestionGroup[] = [
-  {
-    items: [
-      { label: 'Reset two-factor authentication', value: 'reset-2fa' },
-      { label: 'Export invoices as CSV', value: 'export-invoices' },
-    ],
-    value: 'Recent searches',
-  },
-  {
-    items: [
-      { label: 'Change the billing email', value: 'billing-email' },
-      { label: 'Invite people to a workspace', value: 'invite-people' },
-      { label: 'Move a project to another team', value: 'move-project' },
-      { label: 'Set up single sign-on', value: 'sso' },
-    ],
-    value: 'Articles',
-  },
-]
-
-const _teammates: Suggestion[] = [
-  { label: 'ana.lima@northwind.io', value: 'u-ana' },
-  { label: 'bruno.costa@northwind.io', value: 'u-bruno' },
-  { label: 'carla.mendes@northwind.io', value: 'u-carla' },
-  { label: 'diego.rocha@northwind.io', value: 'u-diego' },
-  { label: 'mariana.souza@northwind.io', value: 'u-mariana' },
-]
-
 const meta = {
   args: { onOpenChange: fn(), onValueChange: fn() },
   component: Autocomplete,

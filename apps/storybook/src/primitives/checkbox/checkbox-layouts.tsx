@@ -63,13 +63,6 @@ export const ComposedCheckbox = ({
   )
 }
 
-export const WrappedLabelCheckbox = () => (
-  <Label>
-    <Checkbox />
-    Label text
-  </Label>
-)
-
 export const AriaLabelCheckbox = () => <Checkbox aria-label="Select item" />
 
 export const CardCheckbox = () => (
