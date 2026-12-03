@@ -114,6 +114,50 @@ export const States: Story = {
   },
 }
 
+export const KeepsFocusIndicatorInForcedColors: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: (args) => (
+    <div className="flex items-center gap-3">
+      {variants.map((variant) => (
+        <Button {...args} key={variant} variant={variant}>
+          {variant}
+        </Button>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const forcedColorsOutlines = (element: Element): string[] =>
+      [...document.styleSheets]
+        .flatMap((sheet) => [...sheet.cssRules])
+        .flatMap(function unwrap(rule: CSSRule): CSSRule[] {
+          return rule instanceof CSSStyleRule || !('cssRules' in rule)
+            ? [rule]
+            : [...(rule as CSSGroupingRule).cssRules].flatMap(unwrap)
+        })
+        .filter(
+          (rule): rule is CSSStyleRule =>
+            rule instanceof CSSStyleRule && element.matches(rule.selectorText),
+        )
+        .flatMap((rule) => [...rule.cssRules])
+        .filter(
+          (rule): rule is CSSMediaRule =>
+            rule instanceof CSSMediaRule &&
+            rule.conditionText.includes('forced-colors: active'),
+        )
+        .flatMap((media) => [...media.cssRules])
+        .map((rule) => (rule as CSSStyleRule).style.outline)
+
+    for (const variant of variants) {
+      await userEvent.tab()
+      const button = canvas.getByRole('button', { name: variant })
+      await expect(button).toHaveFocus()
+      await expect(forcedColorsOutlines(button)).toContain(
+        'transparent solid 2px',
+      )
+    }
+  },
+}
+
 export const Loading: Story = {
   args: { loading: true },
   play: async ({ args, canvas, userEvent }) => {

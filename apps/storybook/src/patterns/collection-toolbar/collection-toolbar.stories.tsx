@@ -506,6 +506,29 @@ export const PrimaryActionHasNoIcon: Story = {
   },
 }
 
+export const DisabledActionLooksDisabled: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <CollectionToolbar
+      right={<Action disabled label="Nova tarefa" onClick={onAction} />}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    onAction.mockClear()
+    const action = within(canvasElement).getByRole('button', {
+      name: 'Nova tarefa',
+    })
+    await expect(action).toHaveAttribute('aria-disabled', 'true')
+    await expect(action).toHaveAttribute('data-disabled')
+    await expect(getComputedStyle(action).opacity).toBe('0.64')
+    await expect(getComputedStyle(action).pointerEvents).toBe('none')
+    await userEvent.tab()
+    await expect(action).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(onAction).not.toHaveBeenCalled()
+  },
+}
+
 export const HeadingTitleIsAnH2AboveItsDescription: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
