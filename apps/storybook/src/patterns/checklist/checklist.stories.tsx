@@ -341,13 +341,8 @@ export const DelegatesChangesToConsumer: Story = {
     await userEvent.type(title, 'Etapa revisada')
     await userEvent.click(canvasElement.ownerDocument.body)
     const handle = canvas.getByLabelText('Reordenar Primeira etapa')
-    handle.dispatchEvent(
-      new KeyboardEvent('keydown', {
-        altKey: true,
-        bubbles: true,
-        key: 'ArrowDown',
-      }),
-    )
+    handle.focus()
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}')
     await userEvent.click(
       canvas.getByRole('button', { name: 'Excluir Primeira etapa' }),
     )
@@ -718,6 +713,28 @@ export const KeyboardReachesRowControls: Story = {
 export const PlainHandleMovesByKeyboard: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onItemMove: fn(), variant: 'plain' },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const handle = canvas.getByRole('button', {
+      name: 'Reordenar Primeira etapa',
+    })
+
+    ;(focusedElement(canvasElement) as HTMLElement | null)?.blur()
+    await userEvent.tab()
+    await expect(handle).toHaveFocus()
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}')
+
+    await expect(args.onItemMove).toHaveBeenCalledOnce()
+    await expect(args.onItemMove).toHaveBeenLastCalledWith('first', 1)
+
+    await userEvent.tab()
+    await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull())
+  },
+}
+
+export const CardHandleMovesByKeyboard: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onItemMove: fn(), variant: 'card' },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const handle = canvas.getByRole('button', {

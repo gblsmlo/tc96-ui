@@ -146,7 +146,7 @@ export const checklistDragHandleVariants = cva(
     },
     variants: {
       variant: {
-        card: '-left-9 -translate-y-1/2 invisible absolute top-1/2 z-10 focus-visible:visible group-hover:visible',
+        card: '-left-9 -translate-y-1/2 absolute top-1/2 z-10',
         plain: '-left-9 -translate-y-1/2 absolute top-1/2 z-10',
       },
     },
