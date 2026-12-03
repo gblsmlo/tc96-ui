@@ -1,7 +1,7 @@
-import type { AccordionOpenItem } from './accordion-variants.ts'
+import type { AccordionItemValue } from './accordion-variants.ts'
 
 export interface AccordionControls {
-  defaultValue: AccordionOpenItem
+  defaultValue: AccordionItemValue[]
   disabled: boolean
   disabledItem: boolean
   firstTrigger: string
@@ -11,7 +11,7 @@ export interface AccordionControls {
 }
 
 export const accordionControlArgs: AccordionControls = {
-  defaultValue: 'none',
+  defaultValue: [],
   disabled: false,
   disabledItem: false,
   firstTrigger: 'First section',
