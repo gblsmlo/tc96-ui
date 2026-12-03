@@ -1,12 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Inbox1 } from '@tc96/ui/blocks/data/inbox/inbox-1'
+import { Inbox } from '@tc96/ui/blocks/data/inbox'
 import { fn } from 'storybook/test'
-import {
-  entries,
-  originColors,
-  pageSize,
-  readInbox,
-} from '../fixtures/inbox-1.ts'
+import { entries, originColors, pageSize, readInbox } from './fixtures/inbox.ts'
 
 const { items, total } = readInbox(entries)
 
@@ -30,15 +25,15 @@ const meta = {
     sort: 'newest',
     total,
   },
-  component: Inbox1,
+  component: Inbox,
   parameters: { layout: 'padded' },
-  title: 'Blocks/Data/Inbox/Inbox1',
-} satisfies Meta<typeof Inbox1>
+  title: 'Blocks/Data/Inbox',
+} satisfies Meta<typeof Inbox>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  name: 'Inbox1',
+  name: 'Inbox',
 }

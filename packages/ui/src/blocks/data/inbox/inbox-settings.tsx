@@ -9,41 +9,41 @@ import {
   ViewSettingsSubmenu,
 } from '@tc96/ui/patterns/view-settings/components'
 import {
-  inbox1KindsOf,
-  inbox1ReadFilters,
-  inbox1ReceivedFilters,
-  inbox1Sorts,
-} from './inbox-1-options'
+  inboxKindsOf,
+  inboxReadFilters,
+  inboxReceivedFilters,
+  inboxSorts,
+} from './inbox-options'
 import type {
-  Inbox1Category,
-  Inbox1Kind,
-  Inbox1Labels,
-  Inbox1ReadFilter,
-  Inbox1ReceivedFilter,
-  Inbox1Sort,
+  InboxCategory,
+  InboxKind,
+  InboxLabels,
+  InboxReadFilter,
+  InboxReceivedFilter,
+  InboxSort,
 } from './types'
 
-export interface Inbox1SettingsProps {
+export interface InboxSettingsProps {
   /** The selected category; `null` means every category. */
-  category: Inbox1Category | null
+  category: InboxCategory | null
   /** The active kind filter. */
-  kindFilter: Inbox1Kind | null
+  kindFilter: InboxKind | null
   /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: Inbox1Labels
+  labels: InboxLabels
   /** Called with the new kind filter when the user changes it. */
-  onKindFilterChange: (kind: Inbox1Kind | null) => void
+  onKindFilterChange: (kind: InboxKind | null) => void
   /** Called with the new read filter when the user changes it. */
-  onReadFilterChange: (filter: Inbox1ReadFilter | null) => void
+  onReadFilterChange: (filter: InboxReadFilter | null) => void
   /** Called with the new received filter when the user changes it. */
-  onReceivedFilterChange: (filter: Inbox1ReceivedFilter | null) => void
+  onReceivedFilterChange: (filter: InboxReceivedFilter | null) => void
   /** Called with the new sort when the user changes it. */
-  onSortChange: (sort: Inbox1Sort) => void
+  onSortChange: (sort: InboxSort) => void
   /** The active read state filter; `null` means no filter. */
-  readFilter: Inbox1ReadFilter | null
+  readFilter: InboxReadFilter | null
   /** The active received time filter; `null` means no filter. */
-  receivedFilter: Inbox1ReceivedFilter | null
+  receivedFilter: InboxReceivedFilter | null
   /** The active sort; `null` means the default order. The block keeps it locally when absent. */
-  sort: Inbox1Sort
+  sort: InboxSort
 }
 
 const textOptions = <TValue extends string>(
@@ -51,8 +51,8 @@ const textOptions = <TValue extends string>(
   labelOf: Readonly<Record<TValue, string>>,
 ) => values.map((value) => ({ label: labelOf[value], value }))
 
-/** Renders the settings part of `Inbox1`. Takes prepared data through props; it never fetches or persists. */
-export function Inbox1Settings({
+/** Renders the settings part of `Inbox`. Takes prepared data through props; it never fetches or persists. */
+export function InboxSettings({
   category,
   kindFilter,
   labels,
@@ -63,22 +63,22 @@ export function Inbox1Settings({
   readFilter,
   receivedFilter,
   sort,
-}: Readonly<Inbox1SettingsProps>) {
-  const kinds = inbox1KindsOf(category)
+}: Readonly<InboxSettingsProps>) {
+  const kinds = inboxKindsOf(category)
 
   return (
     <>
       <ViewSettingsSection label={labels.sort}>
-        <ViewSettingsSubmenu<Inbox1Sort>
+        <ViewSettingsSubmenu<InboxSort>
           icon={ArrowsDownUpIcon}
           label={labels.sortBy}
           onValueChange={onSortChange}
-          options={textOptions(inbox1Sorts, labels.sorts)}
+          options={textOptions(inboxSorts, labels.sorts)}
           value={sort}
         />
       </ViewSettingsSection>
       <ViewSettingsSection label={labels.filters}>
-        <ViewSettingsSubmenu<Inbox1ReadFilter>
+        <ViewSettingsSubmenu<InboxReadFilter>
           all={{
             label: labels.allReadStates,
             onSelect: () => onReadFilterChange(null),
@@ -86,10 +86,10 @@ export function Inbox1Settings({
           icon={EnvelopeOpenIcon}
           label={labels.readFilter}
           onValueChange={onReadFilterChange}
-          options={textOptions(inbox1ReadFilters, labels.readFilters)}
+          options={textOptions(inboxReadFilters, labels.readFilters)}
           value={readFilter ?? undefined}
         />
-        <ViewSettingsSubmenu<Inbox1Kind>
+        <ViewSettingsSubmenu<InboxKind>
           all={{
             label: labels.allKinds,
             onSelect: () => onKindFilterChange(null),
@@ -100,7 +100,7 @@ export function Inbox1Settings({
           options={textOptions(kinds, labels.kinds)}
           value={kindFilter ?? undefined}
         />
-        <ViewSettingsSubmenu<Inbox1ReceivedFilter>
+        <ViewSettingsSubmenu<InboxReceivedFilter>
           all={{
             label: labels.anyDate,
             onSelect: () => onReceivedFilterChange(null),
@@ -108,7 +108,7 @@ export function Inbox1Settings({
           icon={ClockIcon}
           label={labels.receivedFilter}
           onValueChange={onReceivedFilterChange}
-          options={textOptions(inbox1ReceivedFilters, labels.receivedFilters)}
+          options={textOptions(inboxReceivedFilters, labels.receivedFilters)}
           value={receivedFilter ?? undefined}
         />
       </ViewSettingsSection>

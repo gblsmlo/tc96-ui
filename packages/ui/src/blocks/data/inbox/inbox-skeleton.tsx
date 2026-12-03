@@ -1,5 +1,5 @@
 import { Skeleton } from '@tc96/ui/skeleton'
-import { DataCollectionLoadSkeleton } from '../../shared/collection/data-collection-load-state'
+import { DataCollectionLoadSkeleton } from '../shared/collection/data-collection-load-state'
 
 const rows = ['a', 'b', 'c', 'd', 'e', 'f']
 const grid =
@@ -14,8 +14,8 @@ const headers = [
   'received',
 ]
 
-/** Loading placeholder of `Inbox1`, shown while `pending`; renders the shape of its content with no data. */
-export function Inbox1Skeleton({
+/** Loading placeholder of `Inbox`, shown while `pending`; renders the shape of its content with no data. */
+export function InboxSkeleton({
   label,
 }: Readonly<{
   /** Accessible name of the element. */

@@ -10,22 +10,22 @@ import {
   UserCheckIcon,
 } from '@phosphor-icons/react'
 import type {
-  Inbox1Category,
-  Inbox1DueTone,
-  Inbox1Kind,
-  Inbox1ReadFilter,
-  Inbox1ReceivedFilter,
-  Inbox1Sort,
+  InboxCategory,
+  InboxDueTone,
+  InboxKind,
+  InboxReadFilter,
+  InboxReceivedFilter,
+  InboxSort,
 } from './types'
 
-export const inbox1Categories: readonly Inbox1Category[] = [
+export const inboxCategories: readonly InboxCategory[] = [
   'tasks',
   'deadlines',
   'court',
   'monitoring',
 ]
 
-export const inbox1Kinds: readonly Inbox1Kind[] = [
+export const inboxKinds: readonly InboxKind[] = [
   'task-assigned',
   'task-due',
   'deadline-internal',
@@ -37,7 +37,7 @@ export const inbox1Kinds: readonly Inbox1Kind[] = [
   'failure-opened',
 ]
 
-export const inbox1KindsByCategory = {
+export const inboxKindsByCategory = {
   court: ['publication', 'movement'],
   deadlines: [
     'deadline-internal',
@@ -47,33 +47,33 @@ export const inbox1KindsByCategory = {
   ],
   monitoring: ['failure-opened'],
   tasks: ['task-assigned', 'task-due'],
-} as const satisfies Record<Inbox1Category, readonly Inbox1Kind[]>
+} as const satisfies Record<InboxCategory, readonly InboxKind[]>
 
-export const inbox1Sorts: readonly Inbox1Sort[] = ['newest', 'oldest', 'unread']
+export const inboxSorts: readonly InboxSort[] = ['newest', 'oldest', 'unread']
 
-export const inbox1ReadFilters: readonly Inbox1ReadFilter[] = ['unread', 'read']
+export const inboxReadFilters: readonly InboxReadFilter[] = ['unread', 'read']
 
-export const inbox1ReceivedFilters: readonly Inbox1ReceivedFilter[] = [
+export const inboxReceivedFilters: readonly InboxReceivedFilter[] = [
   'today',
   'last7',
   'last30',
 ]
 
-export function inbox1KindsOf(
-  category: Inbox1Category | null,
-): readonly Inbox1Kind[] {
-  return category ? inbox1KindsByCategory[category] : inbox1Kinds
+export function inboxKindsOf(
+  category: InboxCategory | null,
+): readonly InboxKind[] {
+  return category ? inboxKindsByCategory[category] : inboxKinds
 }
 
-export const inbox1CategoryIcons = {
+export const inboxCategoryIcons = {
   all: TrayIcon,
   court: GavelIcon,
   deadlines: CalendarDotsIcon,
   monitoring: PulseIcon,
   tasks: ListChecksIcon,
-} as const satisfies Record<Inbox1Category | 'all', Icon>
+} as const satisfies Record<InboxCategory | 'all', Icon>
 
-export const inbox1KindIcons = {
+export const inboxKindIcons = {
   'deadline-at-risk': CalendarXIcon,
   'deadline-fatal': CalendarDotsIcon,
   'deadline-internal': CalendarDotsIcon,
@@ -83,10 +83,10 @@ export const inbox1KindIcons = {
   publication: NewspaperIcon,
   'task-assigned': UserCheckIcon,
   'task-due': ListChecksIcon,
-} as const satisfies Record<Inbox1Kind, Icon>
+} as const satisfies Record<InboxKind, Icon>
 
-export const inbox1DueToneClasses = {
+export const inboxDueToneClasses = {
   attention: 'text-warning-foreground',
   error: 'font-medium text-destructive-foreground',
   neutral: undefined,
-} as const satisfies Record<Inbox1DueTone, string | undefined>
+} as const satisfies Record<InboxDueTone, string | undefined>

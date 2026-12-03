@@ -3,22 +3,22 @@ import { IconFrame } from '@tc96/ui/icon-frame'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/ui/tooltip'
 import { cn } from '@tc96/utils'
 import { useId } from 'react'
-import { inbox1DueToneClasses, inbox1KindIcons } from './inbox-1-options'
-import type { Inbox1Entry, Inbox1Labels, Inbox1OriginColors } from './types'
+import { inboxDueToneClasses, inboxKindIcons } from './inbox-options'
+import type { InboxEntry, InboxLabels, InboxOriginColors } from './types'
 
-export interface Inbox1FieldContext {
-  labels: Inbox1Labels
+export interface InboxFieldContext {
+  labels: InboxLabels
   onOpen?: (entryId: string) => void
   onReadChange?: (entryId: string, read: boolean) => void
-  originColors?: Inbox1OriginColors
+  originColors?: InboxOriginColors
 }
 
 interface FieldProps {
-  context: Inbox1FieldContext
-  entry: Inbox1Entry
+  context: InboxFieldContext
+  entry: InboxEntry
 }
 
-export const opensEntry = (entry: Inbox1Entry) => entry.openable !== false
+export const opensEntry = (entry: InboxEntry) => entry.openable !== false
 
 function ReadDot({ read }: Readonly<{ read: boolean }>) {
   return (
@@ -28,13 +28,13 @@ function ReadDot({ read }: Readonly<{ read: boolean }>) {
         'block size-2.5 rounded-full',
         read ? 'border border-muted-foreground' : 'bg-primary',
       )}
-      data-slot="inbox-1-read-dot"
+      data-slot="inbox-read-dot"
     />
   )
 }
 
-/** Renders the read value of a `Inbox1` record as a property display. Takes prepared values; it never fetches or edits them. */
-export function Inbox1ReadField({ context, entry }: Readonly<FieldProps>) {
+/** Renders the read value of a `Inbox` record as a property display. Takes prepared values; it never fetches or edits them. */
+export function InboxReadField({ context, entry }: Readonly<FieldProps>) {
   const { labels, onReadChange } = context
   const state = entry.read ? 'read' : 'unread'
 
@@ -69,9 +69,9 @@ export function Inbox1ReadField({ context, entry }: Readonly<FieldProps>) {
   )
 }
 
-/** Renders the entry value of a `Inbox1` record as a property display. Takes prepared values; it never fetches or edits them. */
-export function Inbox1EntryField({ context, entry }: Readonly<FieldProps>) {
-  const KindIcon = inbox1KindIcons[entry.kind]
+/** Renders the entry value of a `Inbox` record as a property display. Takes prepared values; it never fetches or edits them. */
+export function InboxEntryField({ context, entry }: Readonly<FieldProps>) {
+  const KindIcon = inboxKindIcons[entry.kind]
   return (
     <span className="flex min-w-56 max-w-96 items-center gap-2">
       <IconFrame
@@ -94,8 +94,8 @@ export function Inbox1EntryField({ context, entry }: Readonly<FieldProps>) {
   )
 }
 
-/** Renders the due value of a `Inbox1` record as a property display. Takes prepared values; it never fetches or edits them. */
-export function Inbox1DueField({ context, entry }: Readonly<FieldProps>) {
+/** Renders the due value of a `Inbox` record as a property display. Takes prepared values; it never fetches or edits them. */
+export function InboxDueField({ context, entry }: Readonly<FieldProps>) {
   const { due } = entry
   if (!due)
     return (
@@ -109,7 +109,7 @@ export function Inbox1DueField({ context, entry }: Readonly<FieldProps>) {
     )
   return (
     <span
-      className={cn('whitespace-nowrap', inbox1DueToneClasses[due.tone])}
+      className={cn('whitespace-nowrap', inboxDueToneClasses[due.tone])}
       data-tone={due.tone}
     >
       {due.label}
@@ -117,14 +117,14 @@ export function Inbox1DueField({ context, entry }: Readonly<FieldProps>) {
   )
 }
 
-/** Renders the received value of a `Inbox1` record as a property display. Takes prepared values; it never fetches or edits them. */
-export function Inbox1ReceivedField({ context, entry }: Readonly<FieldProps>) {
+/** Renders the received value of a `Inbox` record as a property display. Takes prepared values; it never fetches or edits them. */
+export function InboxReceivedField({ context, entry }: Readonly<FieldProps>) {
   const className = 'whitespace-nowrap text-muted-foreground tabular-nums'
   if (!entry.receivedHint)
     return <span className={className}>{entry.received}</span>
 
   return (
-    <Inbox1ReceivedHint
+    <InboxReceivedHint
       className={className}
       context={context}
       entry={entry}
@@ -133,7 +133,7 @@ export function Inbox1ReceivedField({ context, entry }: Readonly<FieldProps>) {
   )
 }
 
-function Inbox1ReceivedHint({
+function InboxReceivedHint({
   className,
   context,
   entry,
@@ -149,7 +149,7 @@ function Inbox1ReceivedHint({
           className,
           'cursor-pointer rounded-sm bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring',
         )}
-        data-slot="inbox-1-received"
+        data-slot="inbox-received"
         onClick={
           onOpen && opensEntry(entry) ? () => onOpen(entry.id) : undefined
         }

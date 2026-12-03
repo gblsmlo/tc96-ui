@@ -1,29 +1,29 @@
 import { ArrowSquareOutIcon, EnvelopeOpenIcon } from '@phosphor-icons/react'
 import type { ActionBarGroup } from '@tc96/ui/patterns/action-bar/components/action-bar'
-import { opensEntry } from './inbox-1-fields'
-import type { Inbox1Entry, Inbox1Labels } from './types'
+import { opensEntry } from './inbox-fields'
+import type { InboxEntry, InboxLabels } from './types'
 
-export interface Inbox1SelectionActionsOptions {
+export interface InboxSelectionActionsOptions {
   clearSelection: () => void
-  labels: Inbox1Labels
+  labels: InboxLabels
   onMarkRead?: (entryIds: string[]) => void
   onOpen?: (entryId: string) => void
-  selectedRows: readonly Inbox1Entry[]
+  selectedRows: readonly InboxEntry[]
 }
 
-export function createInbox1SelectionActions({
+export function createInboxSelectionActions({
   clearSelection,
   labels,
   onMarkRead,
   onOpen,
   selectedRows,
-}: Inbox1SelectionActionsOptions): ActionBarGroup<Inbox1Entry>[] {
+}: InboxSelectionActionsOptions): ActionBarGroup<InboxEntry>[] {
   const [only] = selectedRows.length === 1 ? selectedRows : []
   const unreadIds = selectedRows
     .filter((entry) => !entry.read)
     .map((entry) => entry.id)
 
-  const items: ActionBarGroup<Inbox1Entry>['items'] = [
+  const items: ActionBarGroup<InboxEntry>['items'] = [
     ...(onOpen
       ? [
           {
