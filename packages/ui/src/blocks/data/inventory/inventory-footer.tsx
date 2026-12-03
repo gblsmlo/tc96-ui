@@ -1,12 +1,12 @@
 import { CheckCircleIcon, PencilSimpleIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
-import type { Inventory1Labels } from './types'
+import type { InventoryLabels } from './types'
 
-export interface Inventory1FooterProps {
+export interface InventoryFooterProps {
   /** Number of records. */
   count: number
   /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: Inventory1Labels
+  labels: InventoryLabels
   /** Called when the user discards the unsaved edits; the app clears `drafts`. */
   onDiscard?: () => void
   /** Called with the unsaved edits when the user saves; the app clears `drafts` when it is done. */
@@ -15,14 +15,14 @@ export interface Inventory1FooterProps {
   saving: boolean
 }
 
-/** Footer of `Inventory1`: the record count and the save bar actions. Renders what it gets. */
-export function Inventory1Footer({
+/** Footer of `Inventory`: the record count and the save bar actions. Renders what it gets. */
+export function InventoryFooter({
   count,
   labels,
   onDiscard,
   onSave,
   saving,
-}: Readonly<Inventory1FooterProps>) {
+}: Readonly<InventoryFooterProps>) {
   const idle = count === 0 || saving
   const Icon = count === 0 ? CheckCircleIcon : PencilSimpleIcon
 
@@ -30,7 +30,7 @@ export function Inventory1Footer({
     <div
       className="flex flex-wrap items-center justify-between gap-3"
       data-dirty={count > 0 || undefined}
-      data-slot="inventory-1-footer"
+      data-slot="inventory-footer"
     >
       <output
         aria-live="polite"

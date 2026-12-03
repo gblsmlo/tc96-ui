@@ -1,25 +1,25 @@
 import { DotsThreeIcon, WarningIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
-import { DataGridInputCell } from '@tc96/ui/patterns/data-grid/components/data-grid-input-cell'
+import { DataTableCell } from '@tc96/ui/patterns/data-table/data-table-cell'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 import { Switch } from '@tc96/ui/switch'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
-import { DataSelect } from '../../shared/properties/data-properties'
+import { DataSelect } from '../shared/properties/data-properties'
 import type {
-  Inventory1Labels,
-  Inventory1Product,
-  Inventory1RowAction,
-  Inventory1Status,
+  InventoryLabels,
+  InventoryProduct,
+  InventoryRowAction,
+  InventoryStatus,
 } from './types'
 
-export interface Inventory1Row extends Inventory1Product {
-  saved: Inventory1Product
+export interface InventoryRow extends InventoryProduct {
+  saved: InventoryProduct
 }
 
-type Inventory1CellContext = Parameters<
-  typeof DataGridInputCell<Inventory1Row>
+type InventoryCellContext = Parameters<
+  typeof DataTableCell<InventoryRow>
 >[0]['context']
 
 /** Renders the  part of `ProductCell`. Takes prepared data through props; it never fetches or persists. */
@@ -27,7 +27,7 @@ export function ProductCell({
   product,
 }: Readonly<{
   /** The product of the row. */
-  product: Inventory1Row
+  product: InventoryRow
 }>) {
   return (
     <span className="grid min-w-0 gap-0.5">
@@ -46,11 +46,11 @@ export function StatusCell({
   status,
 }: Readonly<{
   /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: Inventory1Labels
+  labels: InventoryLabels
   /** Options of the control as `{ id, label }` items. */
   options: readonly PropertyOption[]
   /** The status of the record. */
-  status: Inventory1Status
+  status: InventoryStatus
 }>) {
   return (
     <DataSelect
@@ -75,11 +75,11 @@ export function EditableNumberCell({
   /** Marks the cell as changed from its saved value. */
   changed: boolean
   /** What the block or part is showing: the context of the record. */
-  context: Inventory1CellContext
+  context: InventoryCellContext
   /** Lets the member change the value. */
   editable: boolean
   /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: Inventory1Labels
+  labels: InventoryLabels
   /** The text to show. */
   text: string
 }>) {
@@ -94,7 +94,7 @@ export function EditableNumberCell({
       {adornment}
       {editable ? (
         <span className="min-w-0 flex-1">
-          <DataGridInputCell context={context} numeric />
+          <DataTableCell context={context} />
         </span>
       ) : (
         <span className="px-1 tabular-nums">{text}</span>
@@ -109,7 +109,7 @@ export function LowStockIcon({
   labels,
 }: Readonly<{
   /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: Inventory1Labels
+  labels: InventoryLabels
 }>) {
   return (
     <span className="inline-flex shrink-0 items-center" data-low-stock="">
@@ -129,11 +129,11 @@ export function VisibleCell({
   product,
 }: Readonly<{
   /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: Inventory1Labels
+  labels: InventoryLabels
   /** Called with the product id and the new storefront visibility when the user toggles the switch. */
   onVisibleChange?: (productId: string, visible: boolean) => void
   /** The product of the row. */
-  product: Inventory1Row
+  product: InventoryRow
 }>) {
   return (
     <Switch
@@ -153,13 +153,13 @@ export function RowActionsCell({
   product,
 }: Readonly<{
   /** Actions rendered at the end of the row or toolbar. */
-  actions: Inventory1RowAction[]
+  actions: InventoryRowAction[]
   /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: Inventory1Labels
+  labels: InventoryLabels
   /** Called with the action and the product when the user picks a row action. */
   onRowAction: (actionId: string, productId: string) => void
   /** The product of the row. */
-  product: Inventory1Row
+  product: InventoryRow
 }>) {
   return (
     <Menu>

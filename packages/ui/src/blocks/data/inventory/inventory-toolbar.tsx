@@ -12,29 +12,26 @@ import {
   ViewSettings,
   ViewSettingsSection,
 } from '@tc96/ui/patterns/view-settings/components'
-import {
-  TableToolbar,
-  TableToolbarButton,
-} from '../../shared/table/table-toolbar'
-import type { Inventory2Row } from './inventory-2-cells'
-import { inventory2Statuses } from './inventory-2-options'
-import type { Inventory2Labels } from './types'
+import { TableToolbar, TableToolbarButton } from '../shared/table/table-toolbar'
+import type { InventoryRow } from './inventory-cells'
+import { inventoryStatuses } from './inventory-options'
+import type { InventoryLabels } from './types'
 
-export interface Inventory2ToolbarProps {
+export interface InventoryToolbarProps {
   /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: Inventory2Labels
+  labels: InventoryLabels
   /** Called when the user adds a record; Adicionar shows only when set. */
   onAdd?: () => void
   /** Props of the table layout. */
-  table: UseDataTableReturn<Inventory2Row>['table']
+  table: UseDataTableReturn<InventoryRow>['table']
 }
 
-/** Toolbar of `Inventory2`: composes the collection toolbar, the view settings menu and the primary action. Reports every change through its callbacks; it never filters or fetches. */
-export function Inventory2Toolbar({
+/** Toolbar of `Inventory`: composes the collection toolbar, the view settings menu and the primary action. Reports every change through its callbacks; it never filters or fetches. */
+export function InventoryToolbar({
   labels,
   onAdd,
   table,
-}: Readonly<Inventory2ToolbarProps>) {
+}: Readonly<InventoryToolbarProps>) {
   const statusColumn = table.getColumn('status')
   const statusFilter = (statusColumn?.getFilterValue() as string) ?? ''
   const setStatusFilter = (value: string) => {
@@ -74,7 +71,7 @@ export function Inventory2Toolbar({
                 icon={propertyIcons.status}
                 label={labels.statusFilter}
                 onValueChange={setStatusFilter}
-                options={inventory2Statuses.map((status) => [
+                options={inventoryStatuses.map((status) => [
                   status,
                   labels.statuses[status],
                 ])}

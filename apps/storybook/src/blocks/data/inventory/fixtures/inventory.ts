@@ -1,9 +1,9 @@
 import type {
-  Inventory1Product,
-  Inventory1RowAction,
-} from '@tc96/ui/blocks/data/inventory/inventory-1'
+  InventoryProduct,
+  InventoryRowAction,
+} from '@tc96/ui/blocks/data/inventory'
 
-export const products: Inventory1Product[] = [
+export const products: InventoryProduct[] = [
   {
     category: 'Vestuário',
     id: 'prd-1042',
@@ -66,7 +66,7 @@ export const products: Inventory1Product[] = [
   },
 ]
 
-export const rowActions: Inventory1RowAction[] = [
+export const rowActions: InventoryRowAction[] = [
   { id: 'edit', label: 'Editar detalhes' },
   { id: 'duplicate', label: 'Duplicar' },
   { destructive: true, id: 'archive', label: 'Arquivar' },

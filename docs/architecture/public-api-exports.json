@@ -2701,33 +2701,19 @@
     "Revenue4Summary",
     "Revenue4ToggleColumnId"
   ],
-  "block:inventory-1": [
-    "Inventory1",
-    "Inventory1CellErrors",
-    "Inventory1ColumnId",
-    "Inventory1Draft",
-    "Inventory1Drafts",
-    "Inventory1EditableField",
-    "Inventory1Labels",
-    "Inventory1LabelsOverride",
-    "Inventory1Product",
-    "Inventory1Props",
-    "Inventory1RowAction",
-    "Inventory1Status"
-  ],
-  "block:inventory-2": [
-    "Inventory2",
-    "Inventory2CellErrors",
-    "Inventory2ColumnId",
-    "Inventory2Draft",
-    "Inventory2Drafts",
-    "Inventory2EditableField",
-    "Inventory2Labels",
-    "Inventory2LabelsOverride",
-    "Inventory2Product",
-    "Inventory2Props",
-    "Inventory2RowAction",
-    "Inventory2Status"
+  "block:inventory": [
+    "Inventory",
+    "InventoryCellErrors",
+    "InventoryColumnId",
+    "InventoryDraft",
+    "InventoryDrafts",
+    "InventoryEditableField",
+    "InventoryLabels",
+    "InventoryLabelsOverride",
+    "InventoryProduct",
+    "InventoryProps",
+    "InventoryRowAction",
+    "InventoryStatus"
   ],
   "block:projects-1": [
     "Projects1",

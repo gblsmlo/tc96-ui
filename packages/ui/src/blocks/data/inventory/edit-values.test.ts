@@ -5,9 +5,9 @@ import {
   draftCount,
   parseStock,
 } from './edit-values'
-import type { Inventory1Product } from './types'
+import type { InventoryProduct } from './types'
 
-const product: Inventory1Product = {
+const product: InventoryProduct = {
   category: 'Vestuário',
   id: 'p1',
   name: 'Camiseta',

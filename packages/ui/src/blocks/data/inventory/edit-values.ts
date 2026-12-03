@@ -1,16 +1,16 @@
 import type {
-  Inventory2Draft,
-  Inventory2Drafts,
-  Inventory2EditableField,
-  Inventory2Product,
+  InventoryDraft,
+  InventoryDrafts,
+  InventoryEditableField,
+  InventoryProduct,
 } from './types'
 
-export interface Inventory2PriceFormat {
+export interface InventoryPriceFormat {
   format: (amount: number) => string
   parse: (text: string) => number | null
 }
 
-export function createPriceFormat(locale: string): Inventory2PriceFormat {
+export function createPriceFormat(locale: string): InventoryPriceFormat {
   const decimal = new Intl.NumberFormat(locale, {
     maximumFractionDigits: 2,
     minimumFractionDigits: 2,
@@ -35,7 +35,7 @@ export function parseStock(text: string): number | null {
   return Number(normalized)
 }
 
-export function draftCount(drafts: Inventory2Drafts): number {
+export function draftCount(drafts: InventoryDrafts): number {
   return Object.values(drafts).reduce(
     (total, draft) => total + Object.keys(draft).length,
     0,
@@ -43,13 +43,13 @@ export function draftCount(drafts: Inventory2Drafts): number {
 }
 
 export function applyDraft(
-  drafts: Inventory2Drafts,
-  product: Inventory2Product,
-  field: Inventory2EditableField,
+  drafts: InventoryDrafts,
+  product: InventoryProduct,
+  field: InventoryEditableField,
   value: number,
-): Inventory2Drafts {
+): InventoryDrafts {
   const { [field]: _previous, ...rest } = drafts[product.id] ?? {}
-  const draft: Inventory2Draft =
+  const draft: InventoryDraft =
     value === product[field] ? rest : { ...rest, [field]: value }
   const { [product.id]: _row, ...others } = drafts
   return Object.keys(draft).length > 0

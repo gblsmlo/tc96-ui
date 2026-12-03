@@ -1,17 +1,17 @@
 import { Skeleton } from '@tc96/ui/skeleton'
-import { GridLoadSkeleton } from '../../shared/grid/grid-load-state'
+import { TableLoadSkeleton } from '../shared/table/table-load-state'
 
 const rows = ['a', 'b', 'c', 'd', 'e']
 
-/** Loading placeholder of `Inventory1`, shown while `pending`; renders the shape of its content with no data. */
-export function Inventory1Skeleton({
+/** Loading placeholder of `Inventory`, shown while `pending`; renders the shape of its content with no data. */
+export function InventorySkeleton({
   label,
 }: Readonly<{
   /** Accessible name of the element. */
   label: string
 }>) {
   return (
-    <GridLoadSkeleton className="grid gap-4" label={label}>
+    <TableLoadSkeleton className="grid gap-4" label={label}>
       <div className="flex items-center justify-between gap-2">
         <Skeleton className="h-8 w-72 max-w-full" />
         <Skeleton className="h-8 w-24" />
@@ -37,6 +37,6 @@ export function Inventory1Skeleton({
         <Skeleton className="h-4 w-40" />
         <Skeleton className="h-8 w-48" />
       </div>
-    </GridLoadSkeleton>
+    </TableLoadSkeleton>
   )
 }

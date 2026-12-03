@@ -1,10 +1,11 @@
 'use client'
 
-import { DataGrid } from '@tc96/ui/patterns/data-grid/components/data-grid'
+import { DataGridPagination } from '@tc96/ui/patterns/data-grid/components/data-grid-pagination'
+import { DataTable } from '@tc96/ui/patterns/data-table/data-table'
 import {
-  type UseDataGridOptions,
-  useDataGrid,
-} from '@tc96/ui/patterns/data-grid/hooks/use-data-grid'
+  type UseDataTableOptions,
+  useDataTable,
+} from '@tc96/ui/patterns/data-table/use-data-table'
 import {
   CollectionToolbarDescription,
   CollectionToolbarHeading,
@@ -13,45 +14,45 @@ import {
 import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import {
   createTableFormatter,
-  defaultGridCurrency,
-  defaultGridLocale,
-} from '../../shared/grid/format'
-import { GridFrame } from '../../shared/grid/grid-frame'
-import { gridLoadState } from '../../shared/grid/grid-load-state'
-import { GridToolbar } from '../../shared/grid/grid-toolbar'
+  defaultTableCurrency,
+  defaultTableLocale,
+} from '../shared/table/format'
+import { TableFrame } from '../shared/table/table-frame'
+import { tableLoadState } from '../shared/table/table-load-state'
+import { TableToolbar } from '../shared/table/table-toolbar'
 import {
   applyDraft,
   createPriceFormat,
   draftCount,
   parseStock,
 } from './edit-values'
-import type { Inventory1Row } from './inventory-1-cells'
-import { createInventory1Columns } from './inventory-1-columns'
-import { Inventory1Footer } from './inventory-1-footer'
-import { Inventory1Skeleton } from './inventory-1-skeleton'
-import { Inventory1Toolbar } from './inventory-1-toolbar'
-import { resolveInventory1Labels } from './labels'
+import type { InventoryRow } from './inventory-cells'
+import { createInventoryColumns } from './inventory-columns'
+import { InventoryFooter } from './inventory-footer'
+import { InventorySkeleton } from './inventory-skeleton'
+import { InventoryToolbar } from './inventory-toolbar'
+import { resolveInventoryLabels } from './labels'
 import type {
-  Inventory1Drafts,
-  Inventory1EditableField,
-  Inventory1Props,
+  InventoryDrafts,
+  InventoryEditableField,
+  InventoryProps,
 } from './types'
 
 type CellValueChange = Parameters<
-  NonNullable<UseDataGridOptions<Inventory1Row>['onCellValueChange']>
+  NonNullable<UseDataTableOptions<InventoryRow>['onCellValueChange']>
 >[0]
 
-const noDrafts: Inventory1Drafts = {}
+const noDrafts: InventoryDrafts = {}
 
-/** A product inventory on the collection Data Grid: name and SKU, category, editable price and stock with validation per cell, low stock warning, status, storefront visibility switch and row menu, with a save bar under the grid. A section, not a page: it renders no `main` landmark. Controlled: the app owns the unsaved edits as `drafts` and receives them through `onDraftsChange`; it never saves, fetches or filters `products`. */
-export function Inventory1({
+/** The product inventory on the collection Data Table (a semantic table with pagination). Editable price and stock with validation per cell, low stock warning, status, visibility switch, row menu and a save bar. A section, not a page. Controlled: the app owns the unsaved edits as `drafts`; it never saves, fetches or filters `products`. */
+export function Inventory({
   cellErrors,
   className,
-  currency = defaultGridCurrency,
+  currency = defaultTableCurrency,
   drafts = noDrafts,
   error,
   labels: labelsProp,
-  locale = defaultGridLocale,
+  locale = defaultTableLocale,
   lowStockThreshold = 10,
   onAdd,
   onDiscard,
@@ -65,11 +66,8 @@ export function Inventory1({
   products,
   rowActions,
   saving = false,
-}: Readonly<Inventory1Props>) {
-  const labels = useMemo(
-    () => resolveInventory1Labels(labelsProp),
-    [labelsProp],
-  )
+}: Readonly<InventoryProps>) {
+  const labels = useMemo(() => resolveInventoryLabels(labelsProp), [labelsProp])
   const formatter = useMemo(
     () => createTableFormatter({ currency, locale }),
     [currency, locale],
@@ -95,7 +93,7 @@ export function Inventory1({
 
   const columns = useMemo(
     () =>
-      createInventory1Columns({
+      createInventoryColumns({
         cellErrors,
         editable,
         formatter,
@@ -121,7 +119,7 @@ export function Inventory1({
     ],
   )
 
-  const rows = useMemo<Inventory1Row[]>(
+  const rows = useMemo<InventoryRow[]>(
     () =>
       products.map((product) => ({
         ...product,
@@ -138,14 +136,14 @@ export function Inventory1({
   }: CellValueChange) => {
     const product = products.find((item) => item.id === rowId)
     if (!(product && onDraftsChange)) return
-    const field = columnId as Inventory1EditableField
+    const field = columnId as InventoryEditableField
     const parsed =
       field === 'price' ? priceFormat.parse(value) : parseStock(value)
     if (parsed === null) return
     onDraftsChange(applyDraft(drafts, product, field, parsed))
   }
 
-  const { table } = useDataGrid<Inventory1Row>({
+  const { table } = useDataTable<InventoryRow>({
     columns,
     data: rows,
     density: 'tall',
@@ -156,25 +154,25 @@ export function Inventory1({
     tableOptions: { autoResetPageIndex: false },
   })
 
-  const loadState = gridLoadState({
+  const loadState = tableLoadState({
     error,
     labels,
     onRetry,
     pending,
-    skeleton: <Inventory1Skeleton label={labels.loading} />,
+    skeleton: <InventorySkeleton label={labels.loading} />,
   })
 
   const count = draftCount(drafts)
   const hasFooter = editable && Boolean(onSave || onDiscard)
 
   return (
-    <GridFrame
+    <TableFrame
       className={className}
-      data-block="inventory-1"
+      data-block="inventory"
       title={labels.title}
       toolbar={
         loadState ? (
-          <GridToolbar
+          <TableToolbar
             aria-label={labels.toolbar}
             left={
               <CollectionToolbarHeading>
@@ -186,19 +184,20 @@ export function Inventory1({
             }
           />
         ) : (
-          <Inventory1Toolbar labels={labels} onAdd={onAdd} table={table} />
+          <InventoryToolbar labels={labels} onAdd={onAdd} table={table} />
         )
       }
     >
       {loadState ?? (
         <>
-          <DataGrid
+          <DataTable
             aria-label={labels.title}
             emptyMessage={labels.empty}
             table={table}
           />
+          <DataGridPagination table={table} />
           {hasFooter ? (
-            <Inventory1Footer
+            <InventoryFooter
               count={count}
               labels={labels}
               onDiscard={onDiscard}
@@ -208,6 +207,6 @@ export function Inventory1({
           ) : null}
         </>
       )}
-    </GridFrame>
+    </TableFrame>
   )
 }

@@ -1,9 +1,9 @@
 import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
-import { defaultGridLoadLabels } from '../../shared/grid/labels'
-import type { Inventory1Labels, Inventory1LabelsOverride } from './types'
+import { defaultTableLoadLabels } from '../shared/table/labels'
+import type { InventoryLabels, InventoryLabelsOverride } from './types'
 
-export const defaultInventory1Labels: Inventory1Labels = {
-  ...defaultGridLoadLabels,
+export const defaultInventoryLabels: InventoryLabels = {
+  ...defaultTableLoadLabels,
   addProduct: 'Adicionar produto',
   allSaved: 'Todas as alterações salvas',
   allStatuses: 'Todos',
@@ -49,13 +49,13 @@ export const defaultInventory1Labels: Inventory1Labels = {
   visibleFor: (product) => `Mostrar ${product} na loja`,
 }
 
-export function resolveInventory1Labels(
-  labels: Inventory1LabelsOverride | undefined,
-): Inventory1Labels {
+export function resolveInventoryLabels(
+  labels: InventoryLabelsOverride | undefined,
+): InventoryLabels {
   return {
-    ...defaultInventory1Labels,
+    ...defaultInventoryLabels,
     ...labels,
-    columns: { ...defaultInventory1Labels.columns, ...labels?.columns },
-    statuses: { ...defaultInventory1Labels.statuses, ...labels?.statuses },
+    columns: { ...defaultInventoryLabels.columns, ...labels?.columns },
+    statuses: { ...defaultInventoryLabels.statuses, ...labels?.statuses },
   }
 }

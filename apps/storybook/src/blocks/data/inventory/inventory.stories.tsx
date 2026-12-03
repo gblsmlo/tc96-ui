@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Inventory2 } from '@tc96/ui/blocks/data/inventory/inventory-2'
+import { Inventory } from '@tc96/ui/blocks/data/inventory'
 import { fn } from 'storybook/test'
-import { products, rowActions } from '../fixtures/inventory-2.ts'
+import { products, rowActions } from './fixtures/inventory.ts'
 
 const meta = {
   args: {
@@ -14,15 +14,15 @@ const meta = {
     products,
     rowActions,
   },
-  component: Inventory2,
+  component: Inventory,
   parameters: { layout: 'padded' },
-  title: 'Blocks/Data/Inventory/Inventory2',
-} satisfies Meta<typeof Inventory2>
+  title: 'Blocks/Data/Inventory',
+} satisfies Meta<typeof Inventory>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  name: 'Inventory2',
+  name: 'Inventory',
 }

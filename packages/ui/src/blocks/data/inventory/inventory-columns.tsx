@@ -1,45 +1,45 @@
 import type { DataTableColumnMeta } from '@tc96/ui/patterns/data-table/data-table-aggregation'
 import type { UseDataTableOptions } from '@tc96/ui/patterns/data-table/use-data-table'
-import { dataSelectOptions } from '../../shared/properties/data-properties'
-import type { TableFormatter } from '../../shared/table/format'
-import { type Inventory2PriceFormat, parseStock } from './edit-values'
+import { dataSelectOptions } from '../shared/properties/data-properties'
+import type { TableFormatter } from '../shared/table/format'
+import { type InventoryPriceFormat, parseStock } from './edit-values'
 import {
   EditableNumberCell,
-  type Inventory2Row,
+  type InventoryRow,
   LowStockIcon,
   ProductCell,
   RowActionsCell,
   StatusCell,
   VisibleCell,
-} from './inventory-2-cells'
+} from './inventory-cells'
 import {
-  inventory2StatusAppearance,
-  inventory2Statuses,
-} from './inventory-2-options'
+  inventoryStatusAppearance,
+  inventoryStatuses,
+} from './inventory-options'
 import type {
-  Inventory2CellErrors,
-  Inventory2ColumnId,
-  Inventory2EditableField,
-  Inventory2Labels,
-  Inventory2RowAction,
+  InventoryCellErrors,
+  InventoryColumnId,
+  InventoryEditableField,
+  InventoryLabels,
+  InventoryRowAction,
 } from './types'
 
-export interface Inventory2ColumnsInput {
-  cellErrors?: Inventory2CellErrors
+export interface InventoryColumnsInput {
+  cellErrors?: InventoryCellErrors
   editable: boolean
   formatter: TableFormatter
-  labels: Inventory2Labels
+  labels: InventoryLabels
   lowStockThreshold: number
   onRowAction?: (actionId: string, productId: string) => void
   onVisibleChange?: (productId: string, visible: boolean) => void
-  priceFormat: Inventory2PriceFormat
-  rowActions?: Inventory2RowAction[]
+  priceFormat: InventoryPriceFormat
+  rowActions?: InventoryRowAction[]
 }
 
-const isChanged = (row: Inventory2Row, field: Inventory2EditableField) =>
+const isChanged = (row: InventoryRow, field: InventoryEditableField) =>
   row[field] !== row.saved[field]
 
-export function createInventory2Columns({
+export function createInventoryColumns({
   cellErrors,
   editable,
   formatter,
@@ -49,17 +49,17 @@ export function createInventory2Columns({
   onVisibleChange,
   priceFormat,
   rowActions,
-}: Readonly<Inventory2ColumnsInput>): UseDataTableOptions<Inventory2Row>['columns'] {
+}: Readonly<InventoryColumnsInput>): UseDataTableOptions<InventoryRow>['columns'] {
   const statusOptions = dataSelectOptions(
-    inventory2Statuses,
+    inventoryStatuses,
     labels.statuses,
-    inventory2StatusAppearance,
+    inventoryStatusAppearance,
   )
-  const title = (id: Inventory2ColumnId) => labels.columns[id]
+  const title = (id: InventoryColumnId) => labels.columns[id]
   const getCellError = (row: { id: string }, columnId: string) =>
-    cellErrors?.[row.id]?.[columnId as Inventory2EditableField]
+    cellErrors?.[row.id]?.[columnId as InventoryEditableField]
 
-  const columns: UseDataTableOptions<Inventory2Row>['columns'] = [
+  const columns: UseDataTableOptions<InventoryRow>['columns'] = [
     {
       accessorFn: (product) => `${product.name} ${product.sku}`,
       cell: ({ row }) => <ProductCell product={row.original} />,
@@ -111,7 +111,7 @@ export function createInventory2Columns({
           return undefined
         },
         variant: 'number',
-      } satisfies DataTableColumnMeta<Inventory2Row>,
+      } satisfies DataTableColumnMeta<InventoryRow>,
       sortFn: (a, b) => a.original.price - b.original.price,
       size: 150,
     },
@@ -155,7 +155,7 @@ export function createInventory2Columns({
           return undefined
         },
         variant: 'number',
-      } satisfies DataTableColumnMeta<Inventory2Row>,
+      } satisfies DataTableColumnMeta<InventoryRow>,
       sortFn: (a, b) => a.original.stock - b.original.stock,
       size: 130,
     },
