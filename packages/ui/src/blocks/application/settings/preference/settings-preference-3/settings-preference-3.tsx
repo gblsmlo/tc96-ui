@@ -107,7 +107,7 @@ export function SettingsPreference3({
                 <SelectTrigger aria-label={labels.mode} className="w-52">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectPopup>
+                <SelectPopup listProps={{ 'aria-label': labels.mode }}>
                   {modeOptions.map((option) => (
                     <SelectItem key={option.value} value={option.value}>
                       {option.label}
@@ -139,7 +139,7 @@ export function SettingsPreference3({
                     )}
                   </SelectValue>
                 </SelectTrigger>
-                <SelectPopup>
+                <SelectPopup listProps={{ 'aria-label': labels.theme }}>
                   {themeGroups.map((group, index) => (
                     <Fragment key={group.id}>
                       {index > 0 ? <SelectSeparator /> : null}

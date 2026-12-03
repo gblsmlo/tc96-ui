@@ -84,6 +84,7 @@ export function LinkButton({
         <LinkIcon aria-hidden="true" />
       </ToolbarButton>
       <PopoverPopup
+        aria-label={labels.button}
         finalFocus={false}
         side="top"
         sideOffset={8}

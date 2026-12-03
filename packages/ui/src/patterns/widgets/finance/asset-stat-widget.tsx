@@ -73,9 +73,12 @@ export function AssetStatWidget({
           <h3 className="truncate font-semibold text-sm" id={titleId}>
             {name}
             {symbol ? (
-              <span className="ms-1.5 font-normal text-muted-foreground text-sm">
-                {symbol}
-              </span>
+              <>
+                {' '}
+                <span className="ms-1.5 font-normal text-muted-foreground text-sm">
+                  {symbol}
+                </span>
+              </>
             ) : null}
           </h3>
           <div className="grid gap-1">

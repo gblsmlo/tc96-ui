@@ -77,7 +77,9 @@ function MemberRow({
               >
                 <SelectValue />
               </SelectTrigger>
-              <SelectPopup>
+              <SelectPopup
+                listProps={{ 'aria-label': labels.memberRole(member.name) }}
+              >
                 {roles.map((option) => (
                   <SelectItem key={option.value} value={option.value}>
                     {option.label}
