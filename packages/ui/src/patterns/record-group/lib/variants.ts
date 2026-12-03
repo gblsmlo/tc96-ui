@@ -48,7 +48,7 @@ export const recordGroupRowGapClassName =
   'gap-[var(--record-group-row-gap,0px)]'
 
 export const recordGroupLinkOffsetClassName =
-  '-mx-[var(--record-group-hover-offset,0px)] px-[calc(var(--record-group-row-padding,0px)+var(--record-group-hover-offset,0px))]'
+  '-mx-[var(--record-group-hover-offset,0px)] w-[calc(100%+var(--record-group-hover-offset,0px)*2)] px-[calc(var(--record-group-row-padding,0px)+var(--record-group-hover-offset,0px))]'
 
 const recordGroupRoomyRows =
   'px-1 [--record-group-row-height:calc(var(--spacing)*8)]'

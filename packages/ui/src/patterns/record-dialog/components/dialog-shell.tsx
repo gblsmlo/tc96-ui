@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from '@tc96/ui/dialog'
 import { cn } from '@tc96/utils'
-import type { ReactNode } from 'react'
+import { type ReactNode, useRef } from 'react'
 import type { RecordDialogSize } from '../core'
 import { DialogError } from './dialog-error'
 
@@ -89,6 +89,17 @@ export function DialogShell({
   title,
   titleAncestor,
 }: DialogShellProps) {
+  const opener = useRef<HTMLElement | null>(null)
+  const wasOpen = useRef(false)
+
+  if (open && !wasOpen.current && typeof document !== 'undefined') {
+    opener.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null
+  }
+  wasOpen.current = open
+
   const handleOpenChange = (next: boolean) => {
     if (!next && !dismissible) return
     onOpenChange(next)
@@ -127,6 +138,7 @@ export function DialogShell({
         )}
         closeProps={{ disabled: !dismissible }}
         data-size={size}
+        finalFocus={() => (opener.current?.isConnected ? opener.current : true)}
         data-pending={pending ? '' : undefined}
       >
         {actionsRow}

@@ -1251,6 +1251,43 @@ export const PlainChecklistTakesTheRowHeight: ControlsStory = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const ButtonLinkFillsTheCard: Story = {
+  decorators: [RecordGroupCanvas],
+  play: async ({ canvasElement }) => {
+    const group = regionOf(canvasElement, 'Documentos')
+    const link = group.querySelector<HTMLElement>(
+      '[data-slot="record-group-link"]',
+    )
+    const item = link?.closest('li') as HTMLElement
+    const offset = -Number.parseFloat(
+      getComputedStyle(link as HTMLElement).marginLeft,
+    )
+    const row = (link as HTMLElement).getBoundingClientRect()
+    const edge = item.getBoundingClientRect()
+
+    await expect(link?.tagName).toBe('BUTTON')
+    await expect(offset).toBeGreaterThan(0)
+    await expect(Math.round(row.right)).toBe(Math.round(edge.right + offset))
+    await expect(Math.round(row.left)).toBe(Math.round(edge.left - offset))
+  },
+  render: () => (
+    <RecordGroup title="Documentos" variant="card">
+      <ul>
+        <li>
+          <RecordGroupLink
+            leading={<ReceiptIcon aria-hidden />}
+            meta="15/10/2026"
+            render={<button type="button" />}
+          >
+            contrato-assinado.pdf
+          </RecordGroupLink>
+        </li>
+      </ul>
+    </RecordGroup>
+  ),
+  tags: ['!dev', '!autodocs'],
+}
+
 export const Anatomy: Story = {
   ...anatomyDefaults,
   play: async ({ canvasElement }) => {

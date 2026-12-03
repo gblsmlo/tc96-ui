@@ -128,6 +128,38 @@ const SessionHarness = ({
   )
 }
 
+const OpenerHarness = ({ onSave, ...props }: BehaviorArgs) => {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <>
+      <button onClick={() => setOpen(true)} type="button">
+        Open project dialog
+      </button>
+      <ComposedRecordDialog
+        {...props}
+        onOpenChange={(next) => {
+          props.onOpenChange(next)
+          setOpen(next)
+        }}
+        open={open}
+      />
+    </>
+  )
+}
+
+const openFromOpener = async (canvasElement: HTMLElement) => {
+  const opener = await page(canvasElement).findByRole('button', {
+    name: 'Open project dialog',
+  })
+  await userEvent.click(opener)
+  await findDialog(canvasElement)
+  await waitFor(() =>
+    expect(canvasElement.ownerDocument.activeElement).not.toBe(opener),
+  )
+  return opener
+}
+
 const leaveThroughOpenAsPage = (canvasElement: HTMLElement) =>
   userEvent.click(
     page(canvasElement).getByRole('button', { name: 'Open as page' }),
@@ -591,6 +623,48 @@ export const ClosesThroughEscapeAndCancelWhenIdle: Story = {
 
     await expect(openChanges(args)).toEqual([false, false])
     await expect(args.onSubmit).not.toHaveBeenCalled()
+  },
+}
+
+export const ReturnsFocusToTheOpenerOnEscape: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: (args) => <OpenerHarness {...args} open={false} />,
+  play: async ({ args, canvasElement }) => {
+    settleWith(args, () => true)
+    const opener = await openFromOpener(canvasElement)
+
+    await userEvent.keyboard('{Escape}')
+
+    await waitFor(() => expect(opener).toHaveFocus())
+  },
+}
+
+export const ReturnsFocusToTheOpenerOnCancel: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: (args) => <OpenerHarness {...args} open={false} />,
+  play: async ({ args, canvasElement }) => {
+    settleWith(args, () => true)
+    const opener = await openFromOpener(canvasElement)
+
+    await userEvent.click(
+      page(canvasElement).getByRole('button', { name: 'Cancel' }),
+    )
+
+    await waitFor(() => expect(opener).toHaveFocus())
+  },
+}
+
+export const ReturnsFocusToTheOpenerAfterSubmit: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: (args) => <OpenerHarness {...args} open={false} />,
+  play: async ({ args, canvasElement }) => {
+    settleWith(args, () => true)
+    const opener = await openFromOpener(canvasElement)
+    await typeDraft(canvasElement)
+
+    await userEvent.click(saveButton(canvasElement))
+
+    await waitFor(() => expect(opener).toHaveFocus())
   },
 }
 
