@@ -312,6 +312,32 @@ export function storyComponent(
     const edits: [number, number, string][] = []
     let inlined = true
     const name = parameter.name
+    const substitution = (
+      node: ts.Node,
+      replacement: string,
+    ): [number, number, string] => {
+      const parent = node.parent
+      if (
+        ts.isJsxExpression(parent) &&
+        ts.isJsxAttribute(parent.parent) &&
+        /^'[^'"\\\n]*'$/.test(replacement)
+      ) {
+        return [
+          parent.getStart(source),
+          parent.getEnd(),
+          `"${replacement.slice(1, -1)}"`,
+        ]
+      }
+      if (
+        replacement === '[]' &&
+        ts.isSpreadElement(parent) &&
+        ts.isArrayLiteralExpression(parent.parent) &&
+        parent.parent.elements.length === 1
+      ) {
+        return [parent.parent.getStart(source), parent.parent.getEnd(), '[]']
+      }
+      return [node.getStart(source), node.getEnd(), replacement]
+    }
 
     const inlineObject = (objectName: string, objectArgs: Arg[]) => {
       const visit = (node: ts.Node) => {
@@ -368,11 +394,7 @@ export function storyComponent(
           edits.push(
             child
               ? [node.parent.getStart(source), node.parent.getEnd(), child]
-              : [
-                  node.getStart(source),
-                  node.getEnd(),
-                  expressionOf(node.name.text),
-                ],
+              : substitution(node, expressionOf(node.name.text)),
           )
           return
         }
@@ -423,13 +445,15 @@ export function storyComponent(
           !isMemberName(node as ts.Identifier) &&
           !isBinding(node)
         ) {
-          edits.push([
-            node.getStart(source),
-            node.getEnd(),
+          edits.push(
             ts.isShorthandPropertyAssignment(node.parent)
-              ? `${(node as ts.Identifier).text}: ${replacement}`
-              : replacement,
-          ])
+              ? [
+                  node.getStart(source),
+                  node.getEnd(),
+                  `${(node as ts.Identifier).text}: ${replacement}`,
+                ]
+              : substitution(node, replacement),
+          )
         }
         ts.forEachChild(node, visit)
       }

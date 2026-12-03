@@ -6,6 +6,7 @@
     "dev": "storybook dev -p 6006",
     "build": "storybook build",
     "lint:ci": "biome ci .storybook src vite.config.ts vitest.config.ts",
+    "pr-ops:format": "biome check --write .storybook src vite.config.ts vitest.config.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
