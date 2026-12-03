@@ -141,21 +141,15 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const Right: Story = {
-  render: (args) => (
-    <ComposedDrawer {...drawerControlArgs} {...args} position="right" />
-  ),
+  args: { position: 'right' },
 }
 
 export const Left: Story = {
-  render: (args) => (
-    <ComposedDrawer {...drawerControlArgs} {...args} position="left" />
-  ),
+  args: { position: 'left' },
 }
 
 export const Top: Story = {
-  render: (args) => (
-    <ComposedDrawer {...drawerControlArgs} {...args} position="top" />
-  ),
+  args: { position: 'top' },
 }
 
 export const Straight: Story = {
