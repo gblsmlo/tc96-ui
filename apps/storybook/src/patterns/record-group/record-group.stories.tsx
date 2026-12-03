@@ -40,8 +40,8 @@ import {
   waitFor,
   within,
 } from 'storybook/test'
-import { IconSlot, Slot } from '../../../test-utils/anatomy-slot'
-import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
+import { IconSlot, Slot } from '../../test-utils/anatomy-slot'
+import { ptBRPropertyLabels } from '../properties/properties-labels.ts'
 import { part, rowsOf } from './fixtures/group-dom'
 import * as activity from './layouts/activity.tsx'
 import * as affiliations from './layouts/affiliations.tsx'
@@ -658,7 +658,7 @@ const meta = {
     RecordGroupSubgroup,
     RecordStatusBadge,
   },
-  title: 'Patterns/Records/Group',
+  title: 'Patterns/RecordGroup',
 } satisfies Meta<typeof RecordGroup>
 
 export default meta

@@ -1,11 +1,11 @@
 import type { useRender } from '@base-ui/react/use-render'
 import type { ReactNode } from 'react'
-import type { PropertyIcon } from '../../properties/shared/property-catalog'
+import type { PropertyIcon } from '../properties/shared/property-catalog'
 import type {
   ViewSettingsFilter,
   ViewSettingsFilterValues,
-} from '../../view-settings/components/view-settings-filter-section'
-import type { ViewSettingsOption } from '../../view-settings/components/view-settings-submenu'
+} from '../view-settings/components/view-settings-filter-section'
+import type { ViewSettingsOption } from '../view-settings/components/view-settings-submenu'
 
 export type RecordGroupVariant = 'card' | 'inset' | 'plain'
 

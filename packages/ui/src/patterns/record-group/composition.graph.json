@@ -1,5 +1,5 @@
 {
-  "pattern": "records/group",
+  "pattern": "record-group",
   "nodes": [
     {
       "id": "RecordPreview",
@@ -120,5 +120,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "patterns-records-group--inside-record-preview"
+  "reference": "patterns-recordgroup--inside-record-preview"
 }

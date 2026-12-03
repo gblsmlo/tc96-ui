@@ -1,9 +1,9 @@
 'use client'
 
 import type { Icon } from '@phosphor-icons/react'
-import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
-import { RecordGroupMetric } from '@tc96/ui/patterns/records/group/composition/record-group-metric/record-group-metric'
-import { RecordGroupMetrics } from '@tc96/ui/patterns/records/group/composition/record-group-metrics/record-group-metrics'
+import { RecordGroup } from '@tc96/ui/patterns/record-group/composition/record-group/record-group'
+import { RecordGroupMetric } from '@tc96/ui/patterns/record-group/composition/record-group-metric/record-group-metric'
+import { RecordGroupMetrics } from '@tc96/ui/patterns/record-group/composition/record-group-metrics/record-group-metrics'
 import { defaultRecordGroupBlockLabels } from '../../shared/labels'
 import { recordGroupShell } from '../../shared/record-group-shell'
 import type {

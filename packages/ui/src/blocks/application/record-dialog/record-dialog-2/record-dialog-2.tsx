@@ -5,9 +5,9 @@ import { PhoneProperty } from '@tc96/ui/patterns/properties/display/phone/phone-
 import { ScheduleProperty } from '@tc96/ui/patterns/properties/display/schedule/schedule-property'
 import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
 import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
-import { RecordDialog } from '@tc96/ui/patterns/records/dialog/composition/record-dialog/record-dialog'
-import { RecordDialogCreateMore } from '@tc96/ui/patterns/records/dialog/composition/record-dialog/record-dialog-create-more'
-import { RecordDialogHeadline } from '@tc96/ui/patterns/records/dialog/composition/record-dialog/record-dialog-headline'
+import { RecordDialog } from '@tc96/ui/patterns/record-dialog/composition/record-dialog/record-dialog'
+import { RecordDialogCreateMore } from '@tc96/ui/patterns/record-dialog/composition/record-dialog/record-dialog-create-more'
+import { RecordDialogHeadline } from '@tc96/ui/patterns/record-dialog/composition/record-dialog/record-dialog-headline'
 import { useMemo, useState } from 'react'
 import { resolveRecordDialog2Labels } from './labels'
 import {

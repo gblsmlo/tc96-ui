@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
-import type { PersonPropertyOption } from '../../properties/display/person/person-option-content'
+import type { PersonPropertyOption } from '../properties/display/person/person-option-content'
 
 /** Lookup state of the record: `"loading"` is only handled by `RecordPreviewFrame`. */
 export type RecordPreviewStatus = 'error' | 'loading' | 'not-found' | 'ready'

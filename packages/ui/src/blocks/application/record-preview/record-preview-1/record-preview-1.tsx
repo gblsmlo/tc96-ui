@@ -6,11 +6,11 @@ import { PersonProperty } from '@tc96/ui/patterns/properties/display/person/pers
 import { ScheduleProperty } from '@tc96/ui/patterns/properties/display/schedule/schedule-property'
 import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
-import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
-import { RecordGroupRow } from '@tc96/ui/patterns/records/group/composition/record-group-row/record-group-row'
-import { RecordPreviewBody } from '@tc96/ui/patterns/records/preview/composition/record-preview-body/record-preview-body'
-import { RecordPreviewFrame } from '@tc96/ui/patterns/records/preview/composition/record-preview-frame/record-preview-frame'
-import { RecordPreviewRegister } from '@tc96/ui/patterns/records/preview/composition/record-preview-register/record-preview-register'
+import { RecordGroup } from '@tc96/ui/patterns/record-group/composition/record-group/record-group'
+import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
+import { RecordPreviewBody } from '@tc96/ui/patterns/record-preview/composition/record-preview-body/record-preview-body'
+import { RecordPreviewFrame } from '@tc96/ui/patterns/record-preview/composition/record-preview-frame/record-preview-frame'
+import { RecordPreviewRegister } from '@tc96/ui/patterns/record-preview/composition/record-preview-register/record-preview-register'
 import { useMemo } from 'react'
 import {
   noRepeat,

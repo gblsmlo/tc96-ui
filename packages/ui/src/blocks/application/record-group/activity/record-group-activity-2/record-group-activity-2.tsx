@@ -5,8 +5,8 @@ import {
   PersonAvatar,
   type PersonPropertyOption,
 } from '@tc96/ui/patterns/properties/display/person/person-option-content'
-import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
-import { RecordGroupLink } from '@tc96/ui/patterns/records/group/composition/record-group-link/record-group-link'
+import { RecordGroup } from '@tc96/ui/patterns/record-group/composition/record-group/record-group'
+import { RecordGroupLink } from '@tc96/ui/patterns/record-group/composition/record-group-link/record-group-link'
 import { defaultRecordGroupBlockLabels } from '../../shared/labels'
 import { recordGroupShell } from '../../shared/record-group-shell'
 import type {

@@ -1,5 +1,5 @@
 import { DateProperty } from '@tc96/ui/patterns/properties/display/date/date-property'
-import { RecordGroupRow } from '@tc96/ui/patterns/records/group/composition/record-group-row/record-group-row'
+import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
 import type * as React from 'react'
 import { withoutValueIcon } from './without-value-icon'
 

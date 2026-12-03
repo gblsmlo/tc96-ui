@@ -471,7 +471,7 @@ async function main(): Promise<void> {
   const scopes = readScopes()
   if (!name || !isScope(scopes, name)) {
     console.error(
-      `Usage: bun run test:scope <pattern folder, e.g. collection or records/dialog> [--deps] [--scenario=declared,watch] [--poll]`,
+      `Usage: bun run test:scope <pattern folder, e.g. collection or record-dialog> [--deps] [--scenario=declared,watch] [--poll]`,
     )
     process.exit(1)
   }

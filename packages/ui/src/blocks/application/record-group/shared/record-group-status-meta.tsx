@@ -1,4 +1,4 @@
-import { RecordStatusBadge } from '@tc96/ui/patterns/records/group/composition/record-status-badge/record-status-badge'
+import { RecordStatusBadge } from '@tc96/ui/patterns/record-group/composition/record-status-badge/record-status-badge'
 import type { ReactNode } from 'react'
 import { recordGroupMetaClassName } from './classes'
 import { type RecordGroupTone, recordGroupToneColor } from './tone'

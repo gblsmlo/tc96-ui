@@ -4,7 +4,7 @@ import {
   ArrowUpRightIcon,
 } from '@phosphor-icons/react'
 import type { FinanceRecordDialogEntryType } from '@tc96/ui/blocks/application/record-dialog/finance'
-import type { RecordGroupAddItem } from '@tc96/ui/patterns/records/group/core'
+import type { RecordGroupAddItem } from '@tc96/ui/patterns/record-group/core'
 
 export const entryAddItems: readonly (RecordGroupAddItem & {
   id: FinanceRecordDialogEntryType

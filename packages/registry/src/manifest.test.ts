@@ -349,10 +349,10 @@ test('builds the record-dialog item shipping the headline and create-more parts'
   const paths = item.files.map((file) => file.path)
 
   expect(paths).toContain(
-    'patterns/records/dialog/composition/record-dialog/record-dialog-headline.tsx',
+    'patterns/record-dialog/composition/record-dialog/record-dialog-headline.tsx',
   )
   expect(paths).toContain(
-    'patterns/records/dialog/composition/record-dialog/record-dialog-create-more.tsx',
+    'patterns/record-dialog/composition/record-dialog/record-dialog-create-more.tsx',
   )
   expect(item.registryDependencies).toEqual(
     expect.arrayContaining([
@@ -1035,13 +1035,13 @@ test('builds ai-chat-1 on the COSS chat and composer with the state surface only
 })
 
 const assemblyItem = (code: string): RegistryItem => ({
-  ...item('patterns/records/dialog/index.ts', ''),
+  ...item('patterns/record-dialog/index.ts', ''),
   assemblies: [
     {
       item: 'record-dialog',
       graphs: [
         {
-          pattern: 'records/dialog',
+          pattern: 'record-dialog',
           nodes: [
             { id: 'RecordDialog', from: '@tc96/ui/patterns' },
             { id: 'Button', from: '@tc96/ui/button' },
@@ -1054,10 +1054,10 @@ const assemblyItem = (code: string): RegistryItem => ({
               cardinality: 'many',
             },
           ],
-          reference: 'patterns-records-recorddialog--default',
+          reference: 'patterns-recorddialog--default',
         },
       ],
-      reference: { story: 'patterns-records-recorddialog--default', code },
+      reference: { story: 'patterns-recorddialog--default', code },
     },
   ],
 })
@@ -1075,9 +1075,7 @@ test('rewrites the assembly reference and graph imports to the consumer aliases'
     '@consumer/patterns',
     '@consumer/visual/button',
   ])
-  expect(assembly?.reference.story).toBe(
-    'patterns-records-recorddialog--default',
-  )
+  expect(assembly?.reference.story).toBe('patterns-recorddialog--default')
 })
 
 test('keeps one assembly per item when items are combined', () => {
@@ -1118,6 +1116,6 @@ test('ships the graphs of the patterns an item carries along', () => {
   )
   const patterns = preview.assemblies?.[0]?.graphs.map((graph) => graph.pattern)
 
-  expect(patterns?.[0]).toBe('records/preview')
-  expect(patterns).toContain('records/group')
+  expect(patterns?.[0]).toBe('record-preview')
+  expect(patterns).toContain('record-group')
 })

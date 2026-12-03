@@ -1,7 +1,7 @@
 import type {
   RecordPreviewStatus,
   RecordPreviewStatusLabels,
-} from '@tc96/ui/patterns/records/preview/core'
+} from '@tc96/ui/patterns/record-preview/core'
 
 export type RecordPreview11State =
   | 'dead'

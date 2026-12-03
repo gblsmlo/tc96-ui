@@ -12,19 +12,19 @@
     "reason": "O separator entre itens da lista é mais discreto que o do COSS: as linhas agrupam itens sem competir com o conteúdo; `bg-border/40` mantém o token do tema com 40% da opacidade."
   },
   {
-    "file": "packages/ui/src/patterns/records/dialog/components/dialog-shell.tsx",
+    "file": "packages/ui/src/patterns/record-dialog/components/dialog-shell.tsx",
     "component": "DialogTitle",
     "className": "text-foreground",
     "reason": "Shell do dialog portado do Lemind: o título vem depois do ancestral em `text-muted-foreground` numa trilha, e `font-medium text-sm text-foreground` o traz ao tamanho do ancestral em vez do `text-xl` do COSS; `text-foreground` é o token do tema."
   },
   {
-    "file": "packages/ui/src/patterns/records/dialog/composition/record-dialog/record-dialog.tsx",
+    "file": "packages/ui/src/patterns/record-dialog/composition/record-dialog/record-dialog.tsx",
     "component": "Kbd",
     "className": "text-primary-foreground",
     "reason": "A dica de atalho fica dentro do botão de enviar, que é `bg-primary`. O `text-muted-foreground` do `Kbd` do COSS é par de `background` e `muted` e ficava em 2,69:1 no claro e 3,00:1 no escuro sobre `primary` (axe, texto de 12 px); `text-primary-foreground` é o par que o tema garante para `primary`, o mesmo do rótulo do botão."
   },
   {
-    "file": "packages/ui/src/patterns/records/dialog/composition/record-dialog/record-dialog.tsx",
+    "file": "packages/ui/src/patterns/record-dialog/composition/record-dialog/record-dialog.tsx",
     "component": "Kbd",
     "className": "bg-primary-foreground/16",
     "reason": "O `bg-muted` do `Kbd` do COSS é 4% de preto ou de branco e some sobre o `bg-primary` do botão de enviar; `bg-primary-foreground/16` é a tecla clara sobre o botão escuro (e o inverso no escuro), com o texto acima de 4,5:1 nos dois temas."
@@ -138,7 +138,7 @@
     "reason": "O chip do valor selecionado e o ComboboxChip do COSS, com raio de `radius-md - 1px` (7px), enquanto todo chip de PropertySurface usa o `rounded-sm` do Badge (6px); o ComboboxChip nao repassa className sem trocar a classe inteira, entao o raio entra pelo container."
   },
   {
-    "file": "packages/ui/src/patterns/records/group/composition/record-group/record-group.tsx",
+    "file": "packages/ui/src/patterns/record-group/composition/record-group/record-group.tsx",
     "component": "Card",
     "className": "bg-muted/72",
     "reason": "O invólucro dos variantes `card` e `inset` do RecordGroup é um painel rebaixado, sem sombra, e não o card elevado do Card; `bg-muted/72` usa o token do tema com 72% de opacidade no lugar de `bg-card`."
@@ -204,25 +204,25 @@
     "reason": "O anel de foco do teclado no `Card` do nó usa o token `ring`, o mesmo dos controles do COSS."
   },
   {
-    "file": "packages/ui/src/patterns/records/dialog/composition/record-dialog/record-dialog-headline.tsx",
+    "file": "packages/ui/src/patterns/record-dialog/composition/record-dialog/record-dialog-headline.tsx",
     "component": "Input",
     "className": "[&_input]:placeholder:text-muted-foreground/60",
-    "reason": "O título e a descrição do `RecordDialogHeadline` são campos sem borda (`unstyled`): o placeholder é o único sinal do campo vazio e fica em `muted-foreground/60`, abaixo do `/72` do COSS, para recuar diante do conteúdo do dialog; volta ao token do tema no foco. Portado das stories de `Patterns/Records/RecordDialog`, onde já rodava com axe."
+    "reason": "O título e a descrição do `RecordDialogHeadline` são campos sem borda (`unstyled`): o placeholder é o único sinal do campo vazio e fica em `muted-foreground/60`, abaixo do `/72` do COSS, para recuar diante do conteúdo do dialog; volta ao token do tema no foco. Portado das stories de `Patterns/RecordDialog`, onde já rodava com axe."
   },
   {
-    "file": "packages/ui/src/patterns/records/dialog/composition/record-dialog/record-dialog-headline.tsx",
+    "file": "packages/ui/src/patterns/record-dialog/composition/record-dialog/record-dialog-headline.tsx",
     "component": "Input",
     "className": "[&_input]:focus:placeholder:text-muted-foreground",
     "reason": "No foco, o placeholder do campo sem borda do `RecordDialogHeadline` volta ao `muted-foreground` inteiro, o par que o tema garante para `background`, porque é ali que a pessoa lê a orientação do campo."
   },
   {
-    "file": "packages/ui/src/patterns/records/dialog/composition/record-dialog/record-dialog-headline.tsx",
+    "file": "packages/ui/src/patterns/record-dialog/composition/record-dialog/record-dialog-headline.tsx",
     "component": "Textarea",
     "className": "[&_textarea]:placeholder:text-muted-foreground/60",
-    "reason": "O título e a descrição do `RecordDialogHeadline` são campos sem borda (`unstyled`): o placeholder é o único sinal do campo vazio e fica em `muted-foreground/60`, abaixo do `/72` do COSS, para recuar diante do conteúdo do dialog; volta ao token do tema no foco. Portado das stories de `Patterns/Records/RecordDialog`, onde já rodava com axe."
+    "reason": "O título e a descrição do `RecordDialogHeadline` são campos sem borda (`unstyled`): o placeholder é o único sinal do campo vazio e fica em `muted-foreground/60`, abaixo do `/72` do COSS, para recuar diante do conteúdo do dialog; volta ao token do tema no foco. Portado das stories de `Patterns/RecordDialog`, onde já rodava com axe."
   },
   {
-    "file": "packages/ui/src/patterns/records/dialog/composition/record-dialog/record-dialog-headline.tsx",
+    "file": "packages/ui/src/patterns/record-dialog/composition/record-dialog/record-dialog-headline.tsx",
     "component": "Textarea",
     "className": "[&_textarea]:focus:placeholder:text-muted-foreground",
     "reason": "No foco, o placeholder do campo sem borda do `RecordDialogHeadline` volta ao `muted-foreground` inteiro, o par que o tema garante para `background`, porque é ali que a pessoa lê a orientação do campo."

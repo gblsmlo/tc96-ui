@@ -8,7 +8,7 @@ import {
 import { Field } from '@tc96/ui/field'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import { Input } from '@tc96/ui/input'
-import { RecordDialog } from '@tc96/ui/patterns/records/dialog/composition/record-dialog/record-dialog'
+import { RecordDialog } from '@tc96/ui/patterns/record-dialog/composition/record-dialog/record-dialog'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/ui/tooltip'
 import { useState } from 'react'
 import { formatLegalRecordNumber } from './number'

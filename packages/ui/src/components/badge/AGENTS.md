@@ -22,10 +22,10 @@ The component comes from COSS, built on the Base UI `useRender` hook, and is own
 
 ## Dependents
 
-- `packages/ui/src/patterns`: `collection` (data-grid, kanban and list layouts, shared components), `properties/shared` (`PropertySurface` chips), `records/group` (`RecordStatusBadge`), `widgets` (crm, gamification, productivity, shared), `flow` (canvas, inspector, step library), `chat` (assistant panel, chats panel item).
+- `packages/ui/src/patterns`: `collection` (data-grid, kanban and list layouts, shared components), `properties/shared` (`PropertySurface` chips), `record-group` (`RecordStatusBadge`), `widgets` (crm, gamification, productivity, shared), `flow` (canvas, inspector, step library), `chat` (assistant panel, chats panel item).
 - `packages/ui/src/blocks/application/shell/shared`.
 - `sidebar.tsx` has its own `SidebarMenuBadge`; an edit here does not reach it.
-- `RecordStatusBadge` and the `PropertySurface` chips build on `Badge` with their own classes; read `records/group/AGENTS.md` and `properties/AGENTS.md` before changing the radius, height or padding here.
+- `RecordStatusBadge` and the `PropertySurface` chips build on `Badge` with their own classes; read `record-group/AGENTS.md` and `properties/AGENTS.md` before changing the radius, height or padding here.
 
 ## Invariants
 

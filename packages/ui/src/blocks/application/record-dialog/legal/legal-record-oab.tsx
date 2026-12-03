@@ -11,7 +11,7 @@ import {
 import { formatDate, parseDayOrInstant } from '@tc96/ui/helpers/date'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import { List } from '@tc96/ui/patterns/list/composition/list/list'
-import { RecordDialog } from '@tc96/ui/patterns/records/dialog/composition/record-dialog/record-dialog'
+import { RecordDialog } from '@tc96/ui/patterns/record-dialog/composition/record-dialog/record-dialog'
 import { Radio, RadioGroup } from '@tc96/ui/radio-group'
 import { Spinner } from '@tc96/ui/spinner'
 import { Text } from '@tc96/ui/text'
