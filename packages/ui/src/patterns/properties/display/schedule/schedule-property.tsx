@@ -47,6 +47,8 @@ export interface SchedulePropertyProps {
   className?: string
   /** Hides the time section so only a day can be picked. */
   dateOnly?: boolean
+  /** Text shown instead of the formatted schedule; it also names the trigger. The popup still reads and edits the whole `value`. */
+  displayLabel?: string
   /** Moves the popup against its trigger; `{ side: 'none' }` keeps it below the trigger instead of flipping to the side. */
   dropdownPlacement?: SchedulePropertyDropdownPlacement
   /** `rows` lists the sections under the calendar and opens one at a time; `drill-in` replaces the popup with the section editor and a back button. */
@@ -99,6 +101,7 @@ export function ScheduleProperty({
   calendarProps,
   className,
   dateOnly = false,
+  displayLabel,
   dropdownPlacement,
   footerLayout,
   labels: labelOverrides,
@@ -123,7 +126,8 @@ export function ScheduleProperty({
   const recurrenceOptions =
     recurrenceOptionsProp ?? scheduleRecurrenceOptions(labels)
   const reminderOptions = reminderOptionsProp ?? scheduleReminderOptions(labels)
-  const label = formatScheduleProperty(value, labels.fallback, locale)
+  const label =
+    displayLabel ?? formatScheduleProperty(value, labels.fallback, locale)
   const repeatLabel = scheduleRecurrenceLabel(
     value.frequency,
     recurrenceOptions,
