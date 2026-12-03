@@ -188,7 +188,7 @@ bun run test:consumer:registry
 
 ## Pointers
 
-- [ADR 0005](../../.specs/adr/0005-installable-templates.md) and the plan `.specs/app-shell-templates/tasks/0001-app-shell-templates.md`.
+- [ADR 0005](../../.specs/adr/0005-installable-templates.md).
 - `docs/architecture/tc96-ui.md`, section Templates: App Shells, for the decisions behind the shells; `docs/accessibility.md` for their contrast ratios.
 - `apps/storybook/src/blocks/doc.mdx` (`Blocks/Doc`) for the consumer commands and the `base.css` line of the flow editors.
 - [ADR 0009](../../.specs/adr/0009-blocks-layer.md) and `docs/architecture/layer-decision-map.md` for the layer, the categories and the rule that blocks consume patterns.
