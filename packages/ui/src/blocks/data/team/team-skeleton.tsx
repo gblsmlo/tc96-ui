@@ -1,14 +1,14 @@
 import { Skeleton } from '@tc96/ui/skeleton'
-import { TableLoadSkeleton } from '../../shared/table/table-load-state'
+import { TableLoadSkeleton } from '../shared/table/table-load-state'
 
 const rows = ['a', 'b', 'c', 'd', 'e', 'f']
 
 /**
- * Loading placeholder of `Team2`: skeleton shapes laid out like its content,
- * announced to screen readers with `label`. `Team2` renders it while `pending`
+ * Loading placeholder of `Team`: skeleton shapes laid out like its content,
+ * announced to screen readers with `label`. `Team` renders it while `pending`
  * is set.
  */
-export function Team2Skeleton({
+export function TeamSkeleton({
   label,
 }: Readonly<{
   /**

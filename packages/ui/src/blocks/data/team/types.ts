@@ -1,6 +1,6 @@
 import type { CollectionDensity } from '@tc96/ui/patterns/data-table/data-table-types'
-import type { DataPriority } from '../../shared/properties/data-priority'
-import type { DataOptionAppearance } from '../../shared/properties/types'
+import type { DataPriority } from '../shared/properties/data-priority'
+import type { DataOptionAppearance } from '../shared/properties/types'
 import type {
   TableColumnVisibility,
   TableFormatProps,
@@ -9,9 +9,9 @@ import type {
   TablePerson,
   TableSettingsLabels,
   TableSort,
-} from '../../shared/table/types'
+} from '../shared/table/types'
 
-export type Team2ColumnId =
+export type TeamColumnId =
   | 'activity'
   | 'joined'
   | 'lastSeen'
@@ -22,29 +22,29 @@ export type Team2ColumnId =
   | 'role'
   | 'team'
 
-export type Team2ToggleColumnId = Exclude<Team2ColumnId, 'member'>
+export type TeamToggleColumnId = Exclude<TeamColumnId, 'member'>
 
-export type Team2SortKey = 'joined' | 'lastSeen' | 'member' | 'rating' | 'role'
+export type TeamSortKey = 'joined' | 'lastSeen' | 'member' | 'rating' | 'role'
 
-export type Team2Presence = 'away' | 'offline' | 'online'
+export type TeamPresence = 'away' | 'offline' | 'online'
 
-export type Team2Density = CollectionDensity
+export type TeamDensity = CollectionDensity
 
-export type Team2Person = TablePerson
+export type TeamPerson = TablePerson
 
-export type Team2Priority = DataPriority
+export type TeamPriority = DataPriority
 
-export interface Team2Role {
+export interface TeamRole {
   label: string
   tone?: DataOptionAppearance['tone']
 }
 
-export interface Team2Team {
-  members: Team2Person[]
+export interface TeamTeam {
+  members: TeamPerson[]
   name: string
 }
 
-export interface Team2Member {
+export interface TeamMember {
   activity: number
   email: string
   id: string
@@ -54,28 +54,28 @@ export interface Team2Member {
   lastSeen: string
   location: string
   name: string
-  presence: Team2Presence
-  priority: Team2Priority
+  presence: TeamPresence
+  priority: TeamPriority
   rating: number
-  role: Team2Role
-  team: Team2Team
+  role: TeamRole
+  team: TeamTeam
 }
 
-export type Team2Sort = TableSort<Team2SortKey>
+export type TeamSort = TableSort<TeamSortKey>
 
-export type Team2ColumnVisibility = TableColumnVisibility<Team2ToggleColumnId>
+export type TeamColumnVisibility = TableColumnVisibility<TeamToggleColumnId>
 
-export interface Team2Settings {
-  columnVisibility: Team2ColumnVisibility
-  density: Team2Density
+export interface TeamSettings {
+  columnVisibility: TeamColumnVisibility
+  density: TeamDensity
   showPaused: boolean
-  sort: Team2Sort | null
+  sort: TeamSort | null
 }
 
-export interface Team2Labels extends TableLoadLabels, TableSettingsLabels {
+export interface TeamLabels extends TableLoadLabels, TableSettingsLabels {
   activity: (percent: string) => string
   clearFilters: string
-  columns: Record<Team2ColumnId, string>
+  columns: Record<TeamColumnId, string>
   density: string
   display: string
   displayedProperties: string
@@ -84,8 +84,8 @@ export interface Team2Labels extends TableLoadLabels, TableSettingsLabels {
   filters: string
   pageSize: string
   pausedMembers: string
-  presence: Record<Team2Presence, string>
-  priorities: Record<Team2Priority, string>
+  presence: Record<TeamPresence, string>
+  priorities: Record<TeamPriority, string>
   rating: (rating: string) => string
   save: string
   settings: string
@@ -97,45 +97,45 @@ export interface Team2Labels extends TableLoadLabels, TableSettingsLabels {
   you: string
 }
 
-export type Team2LabelsOverride = Partial<
-  Omit<Team2Labels, 'columns' | 'densities' | 'presence' | 'priorities'>
+export type TeamLabelsOverride = Partial<
+  Omit<TeamLabels, 'columns' | 'densities' | 'presence' | 'priorities'>
 > & {
-  columns?: Partial<Team2Labels['columns']>
-  densities?: Partial<Team2Labels['densities']>
-  presence?: Partial<Team2Labels['presence']>
-  priorities?: Partial<Team2Labels['priorities']>
+  columns?: Partial<TeamLabels['columns']>
+  densities?: Partial<TeamLabels['densities']>
+  presence?: Partial<TeamLabels['presence']>
+  priorities?: Partial<TeamLabels['priorities']>
 }
 
-export interface Team2Props extends TableFormatProps, TableLoadProps {
+export interface TeamProps extends TableFormatProps, TableLoadProps {
   /** Merged into the root classes. */
   className?: string
   /**
    * Controls the visible columns; a column is hidden only when its value is
    * `false`.
    */
-  columnVisibility?: Team2ColumnVisibility
+  columnVisibility?: TeamColumnVisibility
   /**
    * The row height: `short`, `medium`, `tall` or `extra-tall`. Controlled only
    * with `onDensityChange`.
    */
-  density?: Team2Density
+  density?: TeamDensity
   /**
    * Overrides the texts of the block; `columns`, `densities`, `presence` and
    * `priorities` merge key by key. Keep the object stable, because the columns
    * are rebuilt when it changes.
    */
-  labels?: Team2LabelsOverride
+  labels?: TeamLabelsOverride
   /** The rows. Keep the array stable between renders. */
-  members: Team2Member[]
+  members: TeamMember[]
   /** Called once per change, from the Propriedades exibidas submenu. */
-  onColumnVisibilityChange?: (visibility: Team2ColumnVisibility) => void
+  onColumnVisibilityChange?: (visibility: TeamColumnVisibility) => void
   /** Called when the Altura das linhas submenu changes the density. */
-  onDensityChange?: (density: Team2Density) => void
+  onDensityChange?: (density: TeamDensity) => void
   /**
    * Called by Salvar preferência with the sort, the full column visibility, the
    * density and `showPaused`; the item renders only with it.
    */
-  onSave?: (settings: Team2Settings) => void
+  onSave?: (settings: TeamSettings) => void
   /**
    * The item renders only with this callback. The block does not filter
    * `members`.
@@ -145,7 +145,7 @@ export interface Team2Props extends TableFormatProps, TableLoadProps {
    * Called once per sort change, from the Ordenação submenu; the table has no
    * column menu.
    */
-  onSortChange?: (sort: Team2Sort | null) => void
+  onSortChange?: (sort: TeamSort | null) => void
   /** Initial rows per page of the footer. */
   pageSize?: number
   /**
@@ -159,5 +159,5 @@ export interface Team2Props extends TableFormatProps, TableLoadProps {
    * Controls the sort. When it changes the table follows it; without it the
    * table sorts locally.
    */
-  sort?: Team2Sort | null
+  sort?: TeamSort | null
 }

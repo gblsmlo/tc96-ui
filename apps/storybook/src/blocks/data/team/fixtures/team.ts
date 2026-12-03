@@ -1,61 +1,60 @@
 import type {
-  Team1ColumnVisibility,
-  Team1Member,
-  Team1Person,
-  Team1Role,
-  Team1Settings,
-  Team1Sort,
-  Team1Team,
-} from '@tc96/ui/blocks/data/team/team-1'
+  TeamColumnVisibility,
+  TeamMember,
+  TeamPerson,
+  TeamRole,
+  TeamSettings,
+  TeamSort,
+  TeamTeam,
+} from '@tc96/ui/blocks/data/team'
 
-const person = (id: string, label: string): Team1Person => ({ id, label })
+const person = (id: string, label: string): TeamPerson => ({ id, label })
 
-const roles: Record<'admin' | 'editor' | 'owner' | 'viewer', Team1Role> = {
+const roles: Record<'admin' | 'editor' | 'owner' | 'viewer', TeamRole> = {
   admin: { label: 'Administrador', tone: 'info' },
   editor: { label: 'Editor', tone: 'neutral' },
   owner: { label: 'Proprietário', tone: 'success' },
   viewer: { label: 'Leitor', tone: 'neutral' },
 }
 
-const teams: Record<'growth' | 'platform' | 'product' | 'support', Team1Team> =
-  {
-    growth: {
-      members: [
-        person('t-growth-1', 'Camila Duarte'),
-        person('t-growth-2', 'Rafael Nunes'),
-        person('t-growth-3', 'Helena Prado'),
-        person('t-growth-4', 'Otávio Reis'),
-      ],
-      name: 'Crescimento',
-    },
-    platform: {
-      members: [
-        person('t-platform-1', 'Bruno Tavares'),
-        person('t-platform-2', 'Larissa Moura'),
-      ],
-      name: 'Plataforma',
-    },
-    product: {
-      members: [
-        person('t-product-1', 'Marina Alves'),
-        person('t-product-2', 'Diego Farias'),
-        person('t-product-3', 'Sofia Lima'),
-      ],
-      name: 'Produto',
-    },
-    support: {
-      members: [
-        person('t-support-1', 'Gustavo Pires'),
-        person('t-support-2', 'Priscila Rocha'),
-        person('t-support-3', 'Henrique Melo'),
-        person('t-support-4', 'Júlia Barros'),
-        person('t-support-5', 'Caio Matos'),
-      ],
-      name: 'Suporte',
-    },
-  }
+const teams: Record<'growth' | 'platform' | 'product' | 'support', TeamTeam> = {
+  growth: {
+    members: [
+      person('t-growth-1', 'Camila Duarte'),
+      person('t-growth-2', 'Rafael Nunes'),
+      person('t-growth-3', 'Helena Prado'),
+      person('t-growth-4', 'Otávio Reis'),
+    ],
+    name: 'Crescimento',
+  },
+  platform: {
+    members: [
+      person('t-platform-1', 'Bruno Tavares'),
+      person('t-platform-2', 'Larissa Moura'),
+    ],
+    name: 'Plataforma',
+  },
+  product: {
+    members: [
+      person('t-product-1', 'Marina Alves'),
+      person('t-product-2', 'Diego Farias'),
+      person('t-product-3', 'Sofia Lima'),
+    ],
+    name: 'Produto',
+  },
+  support: {
+    members: [
+      person('t-support-1', 'Gustavo Pires'),
+      person('t-support-2', 'Priscila Rocha'),
+      person('t-support-3', 'Henrique Melo'),
+      person('t-support-4', 'Júlia Barros'),
+      person('t-support-5', 'Caio Matos'),
+    ],
+    name: 'Suporte',
+  },
+}
 
-export const members: Team1Member[] = [
+export const members: TeamMember[] = [
   {
     activity: 0.92,
     email: 'ana.souza@exemplo.com.br',
@@ -227,16 +226,16 @@ export const members: Team1Member[] = [
   },
 ]
 
-export const initialSort: Team1Sort = { direction: 'asc', key: 'member' }
+export const initialSort: TeamSort = { direction: 'asc', key: 'member' }
 
-export const defaultVisibility: Team1ColumnVisibility = {
+export const defaultVisibility: TeamColumnVisibility = {
   location: false,
   priority: false,
 }
 
 export const pageSizeOptions = [4, 8, 12]
 
-export const factorySettings: Team1Settings = {
+export const factorySettings: TeamSettings = {
   columnVisibility: defaultVisibility,
   density: 'tall',
   showPaused: false,

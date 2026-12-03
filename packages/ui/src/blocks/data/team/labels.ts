@@ -1,14 +1,14 @@
 import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
+import { defaultDataPriorityLabels } from '../shared/properties/data-priority'
 import {
-  defaultGridLoadLabels,
-  defaultGridSettingsLabels,
-} from '../../shared/grid/labels'
-import { defaultDataPriorityLabels } from '../../shared/properties/data-priority'
-import type { Team1Labels, Team1LabelsOverride } from './types'
+  defaultTableLoadLabels,
+  defaultTableSettingsLabels,
+} from '../shared/table/labels'
+import type { TeamLabels, TeamLabelsOverride } from './types'
 
-export const defaultTeam1Labels: Team1Labels = {
-  ...defaultGridLoadLabels,
-  ...defaultGridSettingsLabels,
+export const defaultTeamLabels: TeamLabels = {
+  ...defaultTableLoadLabels,
+  ...defaultTableSettingsLabels,
   activity: (percent) => `Atividade de ${percent}`,
   clearFilters: viewSettingsLabels.clearFilters,
   columns: {
@@ -49,15 +49,15 @@ export const defaultTeam1Labels: Team1Labels = {
   you: '(Você)',
 }
 
-export function resolveTeam1Labels(
-  labels: Team1LabelsOverride | undefined,
-): Team1Labels {
+export function resolveTeamLabels(
+  labels: TeamLabelsOverride | undefined,
+): TeamLabels {
   return {
-    ...defaultTeam1Labels,
+    ...defaultTeamLabels,
     ...labels,
-    columns: { ...defaultTeam1Labels.columns, ...labels?.columns },
-    densities: { ...defaultTeam1Labels.densities, ...labels?.densities },
-    presence: { ...defaultTeam1Labels.presence, ...labels?.presence },
-    priorities: { ...defaultTeam1Labels.priorities, ...labels?.priorities },
+    columns: { ...defaultTeamLabels.columns, ...labels?.columns },
+    densities: { ...defaultTeamLabels.densities, ...labels?.densities },
+    presence: { ...defaultTeamLabels.presence, ...labels?.presence },
+    priorities: { ...defaultTeamLabels.priorities, ...labels?.priorities },
   }
 }

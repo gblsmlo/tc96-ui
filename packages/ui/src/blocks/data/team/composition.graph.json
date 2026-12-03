@@ -1,10 +1,10 @@
 {
-  "block": "data/team/team-2",
+  "block": "data/team",
   "domains": ["saas"],
   "nodes": [
     {
-      "id": "Team2",
-      "from": "@tc96/ui/blocks/data/team/team-2"
+      "id": "Team",
+      "from": "@tc96/ui/blocks/data/team"
     },
     {
       "id": "AvatarStack",
@@ -61,61 +61,61 @@
   ],
   "edges": [
     {
-      "parent": "Team2",
+      "parent": "Team",
       "child": "AvatarStack",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Team2",
+      "parent": "Team",
       "child": "CollectionToolbarHeading",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Team2",
+      "parent": "Team",
       "child": "DataGridDensitySubmenu",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Team2",
+      "parent": "Team",
       "child": "DataGridPagination",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Team2",
+      "parent": "Team",
       "child": "DataGridSortSubmenu",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Team2",
+      "parent": "Team",
       "child": "DataTable",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Team2",
+      "parent": "Team",
       "child": "DataTableColumnsSubmenu",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Team2",
+      "parent": "Team",
       "child": "ProgressRing",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Team2",
+      "parent": "Team",
       "child": "ViewSettings",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Team2",
+      "parent": "Team",
       "child": "Avatar",
       "slot": "children",
       "cardinality": "one"
@@ -139,5 +139,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-data-team-team2--default"
+  "reference": "blocks-data-team--default"
 }

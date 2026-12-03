@@ -1,38 +1,38 @@
 import { IdentificationBadgeIcon, StarIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/ui/avatar'
 import { getInitials } from '@tc96/ui/helpers/initials'
-import type { UseDataGridOptions } from '@tc96/ui/patterns/data-grid/hooks/use-data-grid'
+import type { DataTableColumnDef } from '@tc96/ui/patterns/data-table/data-table-features'
 import { AvatarStack } from '@tc96/ui/patterns/widgets/shared/avatar-stack'
 import { ProgressRing } from '@tc96/ui/patterns/widgets/shared/progress-ring'
 import { cn } from '@tc96/utils'
-import type { GridFormatter } from '../../shared/grid/format'
 import {
   dataPriorities,
   dataPriorityAppearance,
-} from '../../shared/properties/data-priority'
+} from '../shared/properties/data-priority'
 import {
   DataDate,
   DataSelect,
   dataSelectOptions,
-} from '../../shared/properties/data-properties'
+} from '../shared/properties/data-properties'
+import type { TableFormatter } from '../shared/table/format'
 import type {
-  Team1ColumnId,
-  Team1Labels,
-  Team1Member,
-  Team1Presence,
+  TeamColumnId,
+  TeamLabels,
+  TeamMember,
+  TeamPresence,
 } from './types'
 
 const presenceDot = {
   away: 'bg-warning',
   offline: 'bg-muted-foreground',
   online: 'bg-success',
-} as const satisfies Record<Team1Presence, string>
+} as const satisfies Record<TeamPresence, string>
 
 const starPositions = [1, 2, 3, 4, 5]
 
 interface ColumnsInput {
-  formatter: GridFormatter
-  labels: Team1Labels
+  formatter: TableFormatter
+  labels: TeamLabels
   locale?: string
 }
 
@@ -43,7 +43,7 @@ function PresenceDot({
 }: Readonly<{
   className?: string
   label: string
-  presence: Team1Presence
+  presence: TeamPresence
 }>) {
   return (
     <span
@@ -62,7 +62,7 @@ function PresenceDot({
 function MemberCell({
   labels,
   member,
-}: Readonly<{ labels: Team1Labels; member: Team1Member }>) {
+}: Readonly<{ labels: TeamLabels; member: TeamMember }>) {
   return (
     <div className="flex min-w-0 items-center gap-3">
       <span className="relative shrink-0">
@@ -98,8 +98,8 @@ function RatingCell({
   labels,
   rating,
 }: Readonly<{
-  formatter: GridFormatter
-  labels: Team1Labels
+  formatter: TableFormatter
+  labels: TeamLabels
   rating: number
 }>) {
   const filled = Math.round(rating)
@@ -134,9 +134,9 @@ function LastSeenCell({
   labels,
   member,
 }: Readonly<{
-  formatter: GridFormatter
-  labels: Team1Labels
-  member: Team1Member
+  formatter: TableFormatter
+  labels: TeamLabels
+  member: TeamMember
 }>) {
   if (member.presence === 'online') {
     return (
@@ -162,8 +162,8 @@ function ActivityCell({
   labels,
   ratio,
 }: Readonly<{
-  formatter: GridFormatter
-  labels: Team1Labels
+  formatter: TableFormatter
+  labels: TeamLabels
   ratio: number
 }>) {
   const percent = formatter.percent(ratio)
@@ -179,12 +179,12 @@ function ActivityCell({
   )
 }
 
-export function createTeam1Columns({
+export function createTeamColumns({
   formatter,
   labels,
   locale,
-}: Readonly<ColumnsInput>): UseDataGridOptions<Team1Member>['columns'] {
-  const title = (id: Team1ColumnId) => labels.columns[id]
+}: Readonly<ColumnsInput>): DataTableColumnDef<TeamMember>[] {
+  const title = (id: TeamColumnId) => labels.columns[id]
   const priorityOptions = dataSelectOptions(
     dataPriorities,
     labels.priorities,

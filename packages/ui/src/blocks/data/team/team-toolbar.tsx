@@ -17,17 +17,17 @@ import {
   ViewSettings,
   ViewSettingsSection,
 } from '@tc96/ui/patterns/view-settings/components'
-import { sortFromSorting } from '../../shared/table/table-state'
-import { TableToolbar } from '../../shared/table/table-toolbar'
+import { sortFromSorting } from '../shared/table/table-state'
+import { TableToolbar } from '../shared/table/table-toolbar'
 import type {
-  Team2ColumnVisibility,
-  Team2Labels,
-  Team2Member,
-  Team2Settings,
-  Team2ToggleColumnId,
+  TeamColumnVisibility,
+  TeamLabels,
+  TeamMember,
+  TeamSettings,
+  TeamToggleColumnId,
 } from './types'
 
-const team2ToggleColumns: readonly Team2ToggleColumnId[] = [
+const teamToggleColumns: readonly TeamToggleColumnId[] = [
   'role',
   'team',
   'rating',
@@ -38,15 +38,15 @@ const team2ToggleColumns: readonly Team2ToggleColumnId[] = [
   'joined',
 ]
 
-type Team2Table = DataTableTable<Team2Member>
+type TeamTable = DataTableTable<TeamMember>
 
-export interface Team2ToolbarProps {
+export interface TeamToolbarProps {
   /** Description shown under the title in the toolbar heading. */
   description: string
   /** Resolved texts of the block, with every key present. */
-  labels: Team2Labels
+  labels: TeamLabels
   /** Called with the settings the user chose when the saved view is saved. */
-  onSave?: (settings: Team2Settings) => void
+  onSave?: (settings: TeamSettings) => void
   /** Called when the Mostrar pausados switch changes. */
   onShowPausedChange?: (showPaused: boolean) => void
   /** Whether paused members are listed. */
@@ -55,7 +55,7 @@ export interface Team2ToolbarProps {
    * The table instance whose sort, columns, density and filters the toolbar
    * menus read and change.
    */
-  table: Team2Table
+  table: TeamTable
 }
 
 const uniqueOptions = (values: readonly string[]) =>
@@ -70,9 +70,9 @@ function ColumnFilter({
 }: Readonly<{
   icon: typeof UsersThreeIcon
   id: 'role' | 'team'
-  labels: Team2Labels
+  labels: TeamLabels
   options: readonly (readonly [string, string])[]
-  table: Team2Table
+  table: TeamTable
 }>) {
   const column = table.getColumn(id)
 
@@ -92,24 +92,24 @@ function ColumnFilter({
 }
 
 /**
- * Toolbar of `Team2`: the heading on the left and the controls (search, view
+ * Toolbar of `Team`: the heading on the left and the controls (search, view
  * settings menu and the action buttons) on the right. The block builds it from
  * its own props, so it is not meant to be mounted alone.
  */
-export function Team2Toolbar({
+export function TeamToolbar({
   description,
   labels,
   onSave,
   onShowPausedChange,
   showPaused,
   table,
-}: Readonly<Team2ToolbarProps>) {
+}: Readonly<TeamToolbarProps>) {
   const members = table.options.data
   const activeFilterCount = table.store.state.columnFilters.length
 
-  const currentVisibility = (): Team2ColumnVisibility =>
+  const currentVisibility = (): TeamColumnVisibility =>
     Object.fromEntries(
-      team2ToggleColumns.map((id) => [
+      teamToggleColumns.map((id) => [
         id,
         table.getColumn(id)?.getIsVisible() ?? true,
       ]),

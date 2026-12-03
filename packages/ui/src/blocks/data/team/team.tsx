@@ -1,8 +1,8 @@
 'use client'
 
-import { DataGrid } from '@tc96/ui/patterns/data-grid/components/data-grid'
 import { DataGridPagination } from '@tc96/ui/patterns/data-grid/components/data-grid-pagination'
-import { useDataGrid } from '@tc96/ui/patterns/data-grid/hooks/use-data-grid'
+import { DataTable } from '@tc96/ui/patterns/data-table/data-table'
+import { useDataTable } from '@tc96/ui/patterns/data-table/use-data-table'
 import {
   CollectionToolbarHeading,
   CollectionToolbarTitle,
@@ -10,24 +10,24 @@ import {
 import { useMemo } from 'react'
 import {
   createTableFormatter,
-  defaultGridLocale,
-} from '../../shared/grid/format'
-import { GridFrame } from '../../shared/grid/grid-frame'
-import { gridLoadState } from '../../shared/grid/grid-load-state'
+  defaultTableLocale,
+} from '../shared/table/format'
+import { TableFrame } from '../shared/table/table-frame'
+import { tableLoadState } from '../shared/table/table-load-state'
 import {
   pageSizeChoices,
   sortFromSorting,
   sortingFromSort,
   visibilityFromState,
-} from '../../shared/grid/grid-state'
-import { GridToolbar } from '../../shared/grid/grid-toolbar'
-import { resolveTeam1Labels } from './labels'
-import { createTeam1Columns } from './team-1-columns'
-import { Team1Skeleton } from './team-1-skeleton'
-import { Team1Toolbar } from './team-1-toolbar'
-import type { Team1ColumnVisibility, Team1Member, Team1Props } from './types'
+} from '../shared/table/table-state'
+import { TableToolbar } from '../shared/table/table-toolbar'
+import { resolveTeamLabels } from './labels'
+import { createTeamColumns } from './team-columns'
+import { TeamSkeleton } from './team-skeleton'
+import { TeamToolbar } from './team-toolbar'
+import type { TeamColumnVisibility, TeamMember, TeamProps } from './types'
 
-export const defaultTeam1ColumnVisibility: Team1ColumnVisibility = {
+export const defaultTeamColumnVisibility: TeamColumnVisibility = {
   location: false,
   priority: false,
 }
@@ -35,28 +35,28 @@ export const defaultTeam1ColumnVisibility: Team1ColumnVisibility = {
 const defaultPageSizeOptions = [10, 20, 50]
 
 /**
- * A member table on the collection Data Grid: avatar with presence, role, team,
- * rating, last seen, activity and join date, with a toolbar that holds the
- * heading and one settings menu (sort, displayed columns, row height, filters
- * and save) and a footer with the page size. Reach for it on a team or people
- * screen where each person has a few measurable properties.
+ * A member table on the collection Data Table (a semantic `<table>`):
+ * avatar with presence, role, team, rating, last seen,
+ * activity and join date, with a toolbar that holds the heading and one
+ * settings menu (sort, displayed columns, row height, filters and save) and a
+ * footer with the page size. Reach for it on a team or people screen where each
+ * person has a few measurable properties.
  *
  * It is a section, not a page: it renders no `main` landmark. The heading is
  * the toolbar's: the `left` slot of one `CollectionToolbar` carries
  * `labels.title` as the only `h2` and `labels.summary` (the member count after
  * the filters) as its description, and the `right` slot the `ViewSettings`,
- * whose sections are the Data Grid submenus (`DataGridSortSubmenu`,
- * `DataGridColumnsSubmenu`, `DataGridDensitySubmenu`) and two
- * `FilterRadioSubmenu`s.
+ * whose sections are `DataGridSortSubmenu`, `DataTableColumnsSubmenu` and
+ * `DataGridDensitySubmenu` and two `FilterRadioSubmenu`s.
  */
-export function Team1({
+export function Team({
   className,
   columnVisibility,
   currency,
   density = 'tall',
   error,
   labels: labelsProp,
-  locale = defaultGridLocale,
+  locale = defaultTableLocale,
   members,
   onColumnVisibilityChange,
   onDensityChange,
@@ -69,14 +69,14 @@ export function Team1({
   pending,
   showPaused = false,
   sort,
-}: Readonly<Team1Props>) {
-  const labels = useMemo(() => resolveTeam1Labels(labelsProp), [labelsProp])
+}: Readonly<TeamProps>) {
+  const labels = useMemo(() => resolveTeamLabels(labelsProp), [labelsProp])
   const formatter = useMemo(
     () => createTableFormatter({ currency, locale }),
     [currency, locale],
   )
   const columns = useMemo(
-    () => createTeam1Columns({ formatter, labels, locale }),
+    () => createTeamColumns({ formatter, labels, locale }),
     [formatter, labels, locale],
   )
 
@@ -84,12 +84,13 @@ export function Team1({
     () => (sort === undefined ? undefined : sortingFromSort(sort)),
     [sort],
   )
-  const { table } = useDataGrid<Team1Member>({
+  const { table } = useDataTable<TeamMember>({
     columns,
     data: members,
     density,
     onDensityChange,
     enablePagination: true,
+    enableSorting: true,
     getRowId: (member) => member.id,
     pageSize,
     sorting: controlledSorting,
@@ -103,27 +104,27 @@ export function Team1({
       : undefined,
     tableOptions: {
       initialState: {
-        columnVisibility: columnVisibility ?? defaultTeam1ColumnVisibility,
+        columnVisibility: columnVisibility ?? defaultTeamColumnVisibility,
       },
     },
   })
 
-  const loadState = gridLoadState({
+  const loadState = tableLoadState({
     error,
     labels,
     onRetry,
     pending,
-    skeleton: <Team1Skeleton label={labels.loading} />,
+    skeleton: <TeamSkeleton label={labels.loading} />,
   })
 
   return (
-    <GridFrame
+    <TableFrame
       className={className}
-      data-block="team-1"
+      data-block="team"
       title={labels.title}
       toolbar={
         loadState ? (
-          <GridToolbar
+          <TableToolbar
             aria-label={labels.toolbar}
             left={
               <CollectionToolbarHeading>
@@ -132,7 +133,7 @@ export function Team1({
             }
           />
         ) : (
-          <Team1Toolbar
+          <TeamToolbar
             description={labels.summary(table.getRowCount())}
             labels={labels}
             onSave={onSave}
@@ -144,19 +145,19 @@ export function Team1({
       }
     >
       {loadState ?? (
-        <DataGrid
-          aria-label={labels.title}
-          emptyMessage={labels.empty}
-          footer={
-            <DataGridPagination
-              pageSizeLabel={labels.pageSize}
-              pageSizeOptions={pageSizeChoices(pageSizeOptions, pageSize)}
-              table={table}
-            />
-          }
-          table={table}
-        />
+        <>
+          <DataTable
+            aria-label={labels.title}
+            emptyMessage={labels.empty}
+            table={table}
+          />
+          <DataGridPagination
+            pageSizeLabel={labels.pageSize}
+            pageSizeOptions={pageSizeChoices(pageSizeOptions, pageSize)}
+            table={table}
+          />
+        </>
       )}
-    </GridFrame>
+    </TableFrame>
   )
 }
