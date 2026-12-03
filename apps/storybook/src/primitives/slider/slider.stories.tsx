@@ -31,12 +31,13 @@ const meta = {
   component: Slider,
   decorators: [SliderCanvas],
   parameters: { layout: 'centered' },
-  render: (args) => (
+  render: ({ children, disabled, orientation, thumbAlignment, ...root }) => (
     <ComposedSlider
       {...sliderControlArgs}
-      disabled={args.disabled ?? false}
-      orientation={args.orientation ?? 'horizontal'}
-      thumbAlignment={args.thumbAlignment ?? 'edge'}
+      {...root}
+      disabled={disabled ?? false}
+      orientation={orientation ?? 'horizontal'}
+      thumbAlignment={thumbAlignment ?? 'edge'}
     />
   ),
   subcomponents: { SliderValue },
@@ -48,13 +49,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  render: () => (
-    <ComposedSlider
-      {...sliderControlArgs}
-      onValueChange={onValueChange}
-      onValueCommitted={onValueCommitted}
-    />
-  ),
+  args: { onValueChange, onValueCommitted },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement)
 
@@ -88,14 +83,7 @@ export const Default: Story = {
 }
 
 export const Bounds: Story = {
-  render: () => (
-    <ComposedSlider
-      {...sliderControlArgs}
-      defaultValue={40}
-      max={90}
-      min={10}
-    />
-  ),
+  args: { defaultValue: 40, max: 90, min: 10 },
   play: async ({ canvasElement }) => {
     const thumb = within(canvasElement).getByRole('slider', { name: 'Opacity' })
     await expect(thumb).toHaveAttribute('aria-valuenow', '40')
@@ -105,7 +93,7 @@ export const Bounds: Story = {
 }
 
 export const Step: Story = {
-  render: () => <ComposedSlider {...sliderControlArgs} step={5} />,
+  args: { step: 5 },
   play: async ({ canvasElement }) => {
     const thumb = within(canvasElement).getByRole('slider', { name: 'Opacity' })
     await userEvent.tab()
@@ -156,10 +144,11 @@ export const Range: Story = {
 }
 
 export const RangeMinimumDistance: Story = {
-  render: () => (
+  args: { minStepsBetweenValues: 10, onValueChange },
+  render: ({ minStepsBetweenValues, onValueChange }) => (
     <ComposedSlider
       {...sliderControlArgs}
-      minStepsBetweenValues={10}
+      minStepsBetweenValues={minStepsBetweenValues}
       onValueChange={onValueChange}
       range
     />
@@ -185,13 +174,7 @@ export const RangeMinimumDistance: Story = {
 }
 
 export const FormattedValue: Story = {
-  render: () => (
-    <ComposedSlider
-      {...sliderControlArgs}
-      format={{ style: 'unit', unit: 'percent' }}
-      locale="en-US"
-    />
-  ),
+  args: { format: { style: 'unit', unit: 'percent' }, locale: 'en-US' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const thumb = canvas.getByRole('slider', { name: 'Opacity' })

@@ -43,11 +43,6 @@ export const selectOptions: SelectOption[] = selectOptionGroups.flatMap(
   (group) => group.items,
 )
 
-export const selectValueNames: string[] = [
-  'none',
-  ...selectOptions.map((option) => option.value),
-]
-
 export interface SelectControls {
   align: SelectAlignName
   alignItemWithTrigger: boolean

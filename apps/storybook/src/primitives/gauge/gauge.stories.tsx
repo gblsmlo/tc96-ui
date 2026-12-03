@@ -124,11 +124,12 @@ export const DecorativeRing: Story = {
 }
 
 export const Empty: Story = {
-  render: () => (
+  args: { value: 0 },
+  render: (args) => (
     <div className="grid gap-4">
-      <Gauge aria-label="Zero" value={0} variant="ring" />
-      <Gauge aria-label="Empty" empty value={0} variant="ring" />
-      <Gauge aria-label="Empty bar" empty value={0} />
+      <Gauge {...args} aria-label="Zero" variant="ring" />
+      <Gauge {...args} aria-label="Empty" empty variant="ring" />
+      <Gauge {...args} aria-label="Empty bar" empty />
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -148,12 +149,12 @@ export const Empty: Story = {
 }
 
 export const Sizes: Story = {
-  render: () => (
+  render: (args) => (
     <div className="grid gap-4">
-      <Gauge aria-label="Small" size="sm" value={40} />
-      <Gauge aria-label="Large" size="lg" value={40} />
-      <Gauge aria-label="Small ring" size="sm" value={40} variant="ring" />
-      <Gauge aria-label="Large ring" size="lg" value={40} variant="ring" />
+      <Gauge {...args} aria-label="Small" size="sm" />
+      <Gauge {...args} aria-label="Large" size="lg" />
+      <Gauge {...args} aria-label="Small ring" size="sm" variant="ring" />
+      <Gauge {...args} aria-label="Large ring" size="lg" variant="ring" />
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -173,10 +174,10 @@ export const Sizes: Story = {
 }
 
 export const Tones: Story = {
-  render: () => (
+  render: (args) => (
     <div className="grid gap-3">
       {gaugeTones.map((tone) => (
-        <Gauge aria-label={tone} key={tone} tone={tone} value={60} />
+        <Gauge {...args} aria-label={tone} key={tone} tone={tone} />
       ))}
     </div>
   ),
@@ -191,27 +192,18 @@ export const Tones: Story = {
 }
 
 export const CustomColor: Story = {
-  render: () => (
+  args: { color: 'rgb(37, 99, 235)' },
+  render: (args) => (
     <div className="grid gap-4">
+      <Gauge {...args} aria-label="Bar" tone="success" />
       <Gauge
-        aria-label="Bar"
-        color="rgb(37, 99, 235)"
-        tone="success"
-        value={60}
-      />
-      <Gauge
+        {...args}
         aria-label="Segments"
-        color="rgb(37, 99, 235)"
         segments={4}
         value={50}
         variant="segmented"
       />
-      <Gauge
-        aria-label="Ring"
-        color="rgb(37, 99, 235)"
-        value={60}
-        variant="ring"
-      />
+      <Gauge {...args} aria-label="Ring" variant="ring" />
     </div>
   ),
   play: async ({ canvasElement }) => {

@@ -318,7 +318,7 @@ export const AutoSubmitSendsCode: Story = {
 }
 
 export const MaskHidesCharacters: Story = {
-  render: () => <ComposedOTPField mask />,
+  args: { mask: true },
   play: async ({ canvasElement }) => {
     const slots = slotsOf(canvasElement)
     for (const slot of slots) {
@@ -331,7 +331,7 @@ export const MaskHidesCharacters: Story = {
 }
 
 export const DisabledIgnoresInput: Story = {
-  render: () => <ComposedOTPField disabled />,
+  args: { disabled: true },
   play: async ({ canvasElement }) => {
     const slots = slotsOf(canvasElement)
     await expect(rootOf(canvasElement)).toHaveAttribute('data-disabled')
@@ -346,13 +346,7 @@ export const DisabledIgnoresInput: Story = {
 }
 
 export const ReadOnlyKeepsCode: Story = {
-  render: () => (
-    <ComposedOTPField
-      defaultValue="4829"
-      onValueChange={onValueChange}
-      readOnly
-    />
-  ),
+  args: { defaultValue: '4829', onValueChange, readOnly: true },
   play: async ({ canvasElement }) => {
     const slots = slotsOf(canvasElement)
     await expect(rootOf(canvasElement)).toHaveAttribute('data-readonly')

@@ -45,6 +45,7 @@ const closeList = async () => {
 }
 
 const meta = {
+  args: { defaultOpen: false, disabled: false, multiple: false },
   beforeEach: () => {
     onOpenChange.mockClear()
     onValueChange.mockClear()
@@ -53,7 +54,15 @@ const meta = {
   component: Select,
   decorators: [SelectCanvas],
   parameters: { layout: 'centered' },
-  render: () => <ComposedSelect {...selectControlArgs} />,
+  render: ({ defaultOpen, defaultValue, disabled, multiple }) => (
+    <ComposedSelect
+      {...selectControlArgs}
+      defaultValue={defaultValue as readonly string[] | undefined}
+      disabled={disabled ?? false}
+      multiple={multiple ?? false}
+      open={defaultOpen ?? false}
+    />
+  ),
   subcomponents: {
     SelectButton,
     SelectGroup,
@@ -83,7 +92,7 @@ export const Large: Story = {
 }
 
 export const Disabled: Story = {
-  render: () => <ComposedSelect {...selectControlArgs} disabled />,
+  args: { disabled: true },
 }
 
 export const Invalid: Story = {
@@ -91,7 +100,7 @@ export const Invalid: Story = {
 }
 
 export const Open: Story = {
-  render: () => <ComposedSelect {...selectControlArgs} open />,
+  args: { defaultOpen: true },
 }
 
 export const WithoutLabel: Story = {
@@ -103,17 +112,14 @@ export const WithIcon: Story = {
 }
 
 export const WithGroups: Story = {
-  render: () => <ComposedSelect {...selectControlArgs} groups open />,
+  args: { defaultOpen: true },
+  render: ({ defaultOpen }) => (
+    <ComposedSelect {...selectControlArgs} groups open={defaultOpen ?? false} />
+  ),
 }
 
 export const Multiple: Story = {
-  render: () => (
-    <ComposedSelect
-      {...selectControlArgs}
-      defaultValue={['next', 'vite']}
-      multiple
-    />
-  ),
+  args: { defaultValue: ['next', 'vite'], multiple: true },
 }
 
 export const InField: Story = {

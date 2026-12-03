@@ -14,12 +14,19 @@ import { ComposedToolbar } from './toolbar-layouts.tsx'
 const onAction = fn()
 
 const meta = {
+  args: { disabled: false, orientation: 'horizontal' },
   beforeEach: () => {
     onAction.mockClear()
   },
   component: Toolbar,
   parameters: { layout: 'centered' },
-  render: () => <ComposedToolbar />,
+  render: ({ disabled, loopFocus, orientation }) => (
+    <ComposedToolbar
+      disabled={disabled}
+      loopFocus={loopFocus}
+      orientation={orientation}
+    />
+  ),
   subcomponents: {
     ToolbarButton,
     ToolbarGroup,
@@ -73,10 +80,14 @@ export const WithoutGroups: Story = {
 }
 
 export const Separators: Story = {
-  render: () => (
+  render: ({ disabled, loopFocus }) => (
     <div className="flex items-start gap-8">
-      <ComposedToolbar />
-      <ComposedToolbar orientation="vertical" />
+      <ComposedToolbar disabled={disabled} loopFocus={loopFocus} />
+      <ComposedToolbar
+        disabled={disabled}
+        loopFocus={loopFocus}
+        orientation="vertical"
+      />
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -103,7 +114,7 @@ export const Separators: Story = {
 }
 
 export const Vertical: Story = {
-  render: () => <ComposedToolbar orientation="vertical" />,
+  args: { orientation: 'vertical' },
   play: async ({ canvasElement }) => {
     const undo = buttonNamed(canvasElement, 'Undo')
     const redo = buttonNamed(canvasElement, 'Redo')
@@ -221,7 +232,8 @@ export const NoLoopFocus: Story = {
 }
 
 export const Disabled: Story = {
-  render: () => <ComposedToolbar disabled input />,
+  args: { disabled: true },
+  render: ({ disabled }) => <ComposedToolbar disabled={disabled} input />,
   play: async ({ canvasElement }) => {
     const toolbar = within(canvasElement).getByRole('toolbar')
     const input = within(toolbar).getByRole('textbox', { name: 'Search' })

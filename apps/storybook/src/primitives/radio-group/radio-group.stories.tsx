@@ -17,19 +17,25 @@ const radioNamed = (canvasElement: HTMLElement, name: string) =>
   within(canvasElement).getByRole('radio', { name })
 
 const meta = {
-  args: { defaultValue: 'next', disabled: false, onValueChange },
+  args: {
+    defaultValue: 'next',
+    disabled: false,
+    onValueChange,
+    readOnly: false,
+  },
   beforeEach: () => {
     onValueChange.mockClear()
     onSubmit.mockClear()
   },
   component: RadioGroup,
   parameters: { layout: 'centered' },
-  render: ({ defaultValue, disabled }) => (
+  render: ({ defaultValue, disabled, readOnly }) => (
     <ComposedRadioGroup
       {...radioGroupControlArgs}
       defaultValue={String(defaultValue ?? 'none')}
       disabled={disabled ?? radioGroupControlArgs.disabled}
       onValueChange={onValueChange}
+      readOnly={readOnly ?? false}
     />
   ),
   subcomponents: { Radio },
@@ -195,13 +201,7 @@ export const Disabled: Story = {
 }
 
 export const ReadOnly: Story = {
-  render: () => (
-    <ComposedRadioGroup
-      {...radioGroupControlArgs}
-      onValueChange={onValueChange}
-      readOnly
-    />
-  ),
+  args: { readOnly: true },
   play: async ({ canvasElement }) => {
     const astro = radioNamed(canvasElement, 'Astro')
     await expect(within(canvasElement).getByRole('radiogroup')).toHaveAttribute(

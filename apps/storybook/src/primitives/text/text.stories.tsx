@@ -55,10 +55,10 @@ export const Muted: Story = {
 }
 
 export const Foregrounds: Story = {
-  render: () => (
+  render: (args) => (
     <div className="flex flex-col gap-2">
       {textForegroundNames.map((foreground) => (
-        <Text foreground={foreground} key={foreground}>
+        <Text {...args} foreground={foreground} key={foreground}>
           {foreground} foreground
         </Text>
       ))}
@@ -75,10 +75,10 @@ export const Foregrounds: Story = {
 }
 
 export const Sizes: Story = {
-  render: () => (
+  render: (args) => (
     <div className="flex flex-col gap-3">
       {textSizes.map((size) => (
-        <Text key={size} leading="none" size={size}>
+        <Text {...args} key={size} leading="none" size={size}>
           {size} interface text
         </Text>
       ))}
@@ -95,10 +95,10 @@ export const Sizes: Story = {
 }
 
 export const Weights: Story = {
-  render: () => (
+  render: (args) => (
     <div className="flex flex-col gap-2">
       {textWeightNames.map((weight) => (
-        <Text key={weight} weight={weight}>
+        <Text {...args} key={weight} weight={weight}>
           {weight} interface text
         </Text>
       ))}
@@ -115,10 +115,10 @@ export const Weights: Story = {
 }
 
 export const Families: Story = {
-  render: () => (
+  render: (args) => (
     <div className="flex flex-col gap-2">
       {textFamilyNames.map((family) => (
-        <Text family={family} key={family}>
+        <Text {...args} family={family} key={family}>
           {family} interface text
         </Text>
       ))}

@@ -64,13 +64,6 @@ export const ComposedSwitch = ({
   )
 }
 
-export const WrappedLabelSwitch = () => (
-  <Label>
-    <Switch />
-    Label text
-  </Label>
-)
-
 export const SwitchAtEnd = () => {
   const id = useId()
   const descriptionId = `${id}-description`

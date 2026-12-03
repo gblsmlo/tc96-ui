@@ -28,11 +28,4 @@ export const rangeSelections = ['day', 'week', 'month', 'none'] as const
 
 export type RangeSelection = (typeof rangeSelections)[number]
 
-export const rangeSelectionLabels: Record<RangeSelection, string> = {
-  day: 'Day',
-  month: 'Month',
-  none: 'None',
-  week: 'Week',
-}
-
 export const disabledRange: RangeValue = 'month'
