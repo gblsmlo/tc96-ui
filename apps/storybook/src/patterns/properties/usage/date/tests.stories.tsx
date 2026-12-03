@@ -477,6 +477,38 @@ export const PickingADayShowsItInTheLocale: Story = {
   },
 }
 
+export const ReadOnlyValueIsNamed: Story = {
+  args: { ariaLabel: 'Prazo', readOnly: true },
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).getByRole('img', { name: 'Prazo: Jun 19' }),
+    ).toBeVisible()
+  },
+}
+
+export const ReadOnlyTooltipValueIsNamed: Story = {
+  args: { ...tooltipArgs, ariaLabel: 'Criado', readOnly: true },
+  play: async ({ canvasElement }) => {
+    const surface = within(canvasElement).getByRole('img', {
+      name: 'Criado: há 53 minutos',
+    })
+
+    await expect(surface).toHaveAttribute('tabindex', '0')
+    await expect(surface).toHaveAccessibleDescription(FULL_DATE)
+  },
+}
+
+export const ReadOnlyOverdueNameEndsWithTheOverdueWord: Story = {
+  args: { ...overdueArgs, readOnly: true },
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).getByRole('img', {
+        name: 'Vencimento: 14 nov · venceu',
+      }),
+    ).toBeVisible()
+  },
+}
+
 export const NotOverdueHasNoAttribute: Story = {
   args: { onValueChange: fn() },
   play: async ({ args, canvasElement }) => {

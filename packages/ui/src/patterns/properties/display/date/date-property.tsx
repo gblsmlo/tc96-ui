@@ -139,6 +139,7 @@ export function DateProperty({
   if (!isEditable({ action, onValueChange, readOnly })) {
     return (
       <DatePropertyBadge
+        ariaLabel={accessibleLabel}
         className={className}
         displayLabel={displayLabel}
         isOverdue={isOverdue}
@@ -192,6 +193,7 @@ export function DateProperty({
 
 /** The `DateProperty` value on a `badge` surface. */
 export function DatePropertyBadge({
+  ariaLabel,
   className,
   displayLabel,
   isOverdue = false,
@@ -204,6 +206,7 @@ export function DatePropertyBadge({
 }: Readonly<
   Pick<
     DatePropertyProps,
+    | 'ariaLabel'
     | 'className'
     | 'displayLabel'
     | 'isOverdue'
@@ -223,6 +226,7 @@ export function DatePropertyBadge({
   const DateIcon = propertyIcons.date
   const surface = (
     <PropertySurface
+      aria-label={ariaLabel ? `${ariaLabel}: ${label}` : undefined}
       className={cn('max-w-full', isOverdue && 'font-medium', className)}
       data-overdue={isOverdue || undefined}
       data-slot="property-surface"
