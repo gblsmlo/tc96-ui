@@ -353,7 +353,7 @@ export const InvertedAssetStatScopesDarkTheme: Story = {
       canvasElement.querySelector('[data-slot="asset-stat-widget-scope"]'),
     ).toHaveClass('dark')
     await expect(
-      within(canvasElement).getByRole('region', { name: /^Zcash ?ZEC$/ }),
+      within(canvasElement).getByRole('region', { name: /^Zcash ZEC$/ }),
     ).toBeVisible()
     await expect(canvasElement.textContent).toContain('09.34%')
   },
