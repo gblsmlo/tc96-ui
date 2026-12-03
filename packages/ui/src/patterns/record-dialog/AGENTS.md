@@ -51,7 +51,7 @@ Header and labels:
 
 Parts:
 
-- `RecordDialogHeadline` always autofocuses the title, with no prop to turn it off, because the Base UI `Dialog` focuses the first tabbable field on open anyway. Focus therefore does not return to the opener on close: the title takes focus before Base UI records the opener (issue #210). The title is controlled so the consumer can drive `submitDisabled`; an uncontrolled description is cleared by `form.reset()`.
+- `RecordDialogHeadline` always autofocuses the title, with no prop to turn it off, because the Base UI `Dialog` focuses the first tabbable field on open anyway. `DialogShell` records the focused element before the dialog opens and passes it as `finalFocus`, so focus returns to the opener on close even though the title takes focus first. The title is controlled so the consumer can drive `submitDisabled`; an uncontrolled description is cleared by `form.reset()`.
 - `RecordDialogCreateMore` only renders the switch; the consumer passes its state to `keepOpenOnSuccess` and resets its fields after a save.
 - `useRecordDraft` writes `latest` inside `update`, so a Mod+Enter submit in the same event as a blur commit reads the committed value. `reset()` puts back the first draft; `reset(next)` puts back `next`, which the Legal block uses to return to the values of the record being edited, recomputed from its props.
 
