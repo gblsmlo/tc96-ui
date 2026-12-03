@@ -65,7 +65,7 @@ export function MetricWidget({
       data-widget="metric"
       {...props}
     >
-      <CardPanel className="grid gap-4 p-5">
+      <CardPanel className="grid content-start gap-4 p-5">
         <div className="flex items-center justify-between gap-3">
           <p className="truncate text-muted-foreground text-sm" id={titleId}>
             {label}

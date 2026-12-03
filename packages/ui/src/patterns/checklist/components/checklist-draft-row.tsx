@@ -49,6 +49,7 @@ export function ChecklistDraftRow({
       data-slot="checklist-draft-item"
     >
       <form
+        className="col-span-full grid grid-cols-subgrid"
         onSubmit={(event) => {
           event.preventDefault()
           create(false)

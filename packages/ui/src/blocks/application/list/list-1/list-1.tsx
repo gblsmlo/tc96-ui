@@ -75,6 +75,7 @@ export function List1({
               />
               {metric.change === undefined ? null : (
                 <TrendIndicator
+                  className="min-w-18 justify-end"
                   format={{
                     locale,
                     maximumFractionDigits: 1,

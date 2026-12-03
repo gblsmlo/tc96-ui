@@ -1,30 +1,33 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { EditableTextSize } from '../../properties/display/editable-text/editable-text'
 
-export const checklistRowVariants = cva('flex min-w-0 items-center gap-2', {
-  compoundVariants: [
-    { class: 'h-10 px-3', density: 'md', variant: 'card' },
-    {
-      class: 'h-[var(--record-group-row-height,calc(var(--spacing)*9))] px-2',
+export const checklistRowVariants = cva(
+  'col-span-full grid min-w-0 grid-cols-subgrid items-center',
+  {
+    compoundVariants: [
+      { class: 'h-10 px-3', density: 'md', variant: 'card' },
+      {
+        class: 'h-[var(--record-group-row-height,calc(var(--spacing)*9))] px-2',
+        density: 'md',
+        variant: 'plain',
+      },
+    ],
+    defaultVariants: {
       density: 'md',
-      variant: 'plain',
+      variant: 'card',
     },
-  ],
-  defaultVariants: {
-    density: 'md',
-    variant: 'card',
-  },
-  variants: {
-    density: {
-      md: null,
-      sm: 'h-8 px-2',
-    },
-    variant: {
-      card: null,
-      plain: null,
+    variants: {
+      density: {
+        md: null,
+        sm: 'h-8 px-2',
+      },
+      variant: {
+        card: null,
+        plain: null,
+      },
     },
   },
-})
+)
 
 export type ChecklistDensity = NonNullable<
   VariantProps<typeof checklistRowVariants>['density']
@@ -46,7 +49,7 @@ export const checklistCheckboxVariants = cva(
 )
 
 export const checklistDraftInputVariants = cva(
-  'min-w-0 flex-1 rounded-sm bg-transparent outline-none placeholder:text-foreground/40 focus-visible:outline-2 focus-visible:outline-ring',
+  'col-span-4 min-w-0 flex-1 rounded-sm bg-transparent outline-none placeholder:text-foreground/40 focus-visible:outline-2 focus-visible:outline-ring',
   {
     defaultVariants: {
       density: 'md',
@@ -60,7 +63,7 @@ export const checklistDraftInputVariants = cva(
   },
 )
 
-export const checklistDueDateVariants = cva('', {
+export const checklistDueDateVariants = cva('col-start-2 max-w-none', {
   defaultVariants: {
     status: 'upcoming',
   },
@@ -100,24 +103,27 @@ export type ChecklistVariant = NonNullable<
   VariantProps<typeof checklistVariants>['variant']
 >
 
-export const checklistListVariants = cva('', {
-  defaultVariants: {
-    variant: 'card',
-  },
-  variants: {
-    variant: {
-      card: null,
-      plain: 'flex flex-col gap-0.5',
+export const checklistListVariants = cva(
+  'grid grid-cols-[auto_minmax(0,1fr)_auto_auto_auto] gap-x-2',
+  {
+    defaultVariants: {
+      variant: 'card',
+    },
+    variants: {
+      variant: {
+        card: null,
+        plain: 'gap-y-0.5',
+      },
     },
   },
-})
+)
 
 export type ChecklistFrame = NonNullable<
   VariantProps<typeof checklistListVariants>['variant']
 >
 
 export const checklistItemVariants = cva(
-  'group relative min-w-0 transition-colors hover:bg-muted/60 data-dragging:opacity-40',
+  'group relative col-span-full grid min-w-0 grid-cols-subgrid transition-colors hover:bg-muted/60 data-dragging:opacity-40 [&[data-dnd-dragging]]:grid-cols-[auto_minmax(0,1fr)_auto_auto_auto]',
   {
     defaultVariants: {
       variant: 'card',
@@ -148,7 +154,7 @@ export const checklistDragHandleVariants = cva(
 )
 
 export const CHECKLIST_DELETE_BUTTON_CLASSNAME =
-  'opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100'
+  'col-start-5 opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100'
 
 export const CHECKLIST_TITLE_CLASSNAME =
   'min-w-0 flex-1 group-data-completed:text-muted-foreground group-data-completed:line-through'

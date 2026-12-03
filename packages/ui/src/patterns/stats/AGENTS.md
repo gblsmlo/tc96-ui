@@ -21,6 +21,7 @@ Import direction: both files import `Amount`, `WidgetShell` and (`MetricWidget` 
 
 - Both cards render `WidgetShell` with `aria-labelledby` pointing at a `useId()` title, so each is a `region` named by `label`; plays query `getByRole('region', { name })`.
 - `MetricWidget` renders a number through `Amount` with `dimFraction` and any other `value` as given; the trend row renders only when `change` or `changeLabel` is set.
+- The `MetricWidget` panel is a grid with `content-start`: a card stretched to its row (`h-full`, as `StatsFinance` does) keeps label, value and trend packed at the top, so sibling cards line up even when one has an extra line. Without it the grid spreads the spare height across its rows.
 - `tone="inverted"` on `MetricWidget` wraps the card in `<div className="dark contents" data-slot="metric-widget-scope">` and sets `data-tone` on the shell; the dark palette comes from the consumer's theme.
 - `AreaMetricWidget` draws its chart inside a `div aria-hidden="true"` with `data-slot="area-metric-chart"`, because the card already shows the value, and drops the chart below two points.
 
