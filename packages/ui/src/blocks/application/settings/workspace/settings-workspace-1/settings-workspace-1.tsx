@@ -165,7 +165,9 @@ export function SettingsWorkspace1({
                   >
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectPopup>
+                  <SelectPopup
+                    listProps={{ 'aria-label': labels.timeZoneLabel }}
+                  >
                     {timeZones.map((item) => (
                       <SelectItem key={item.value} value={item.value}>
                         {item.label}

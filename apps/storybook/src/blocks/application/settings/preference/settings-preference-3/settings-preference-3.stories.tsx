@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SettingsPreference3 } from '@tc96/ui/blocks/application/settings/preference/settings-preference-3'
-import { fn } from 'storybook/test'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { settingsPreference3Data } from '../../fixtures/settings-preference-3.ts'
 
 const meta = {
@@ -20,4 +20,18 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   name: 'SettingsPreference3',
+}
+
+export const NamesOpenListbox: Story = {
+  name: 'Names The Open Listbox',
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const trigger = canvas.getAllByRole('combobox')[0]
+    if (!trigger) throw new Error('Select trigger not found')
+    const name = trigger.getAttribute('aria-label')
+    await userEvent.click(trigger)
+    const listbox = await within(document.body).findByRole('listbox')
+    await expect(listbox).toHaveAccessibleName(name ?? '')
+  },
+  tags: ['!dev', '!autodocs'],
 }

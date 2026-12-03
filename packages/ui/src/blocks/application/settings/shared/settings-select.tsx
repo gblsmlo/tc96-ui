@@ -32,7 +32,7 @@ export function SettingsSelect({
       <SelectTrigger aria-label={ariaLabel} className="w-44">
         <SelectValue />
       </SelectTrigger>
-      <SelectPopup>
+      <SelectPopup listProps={{ 'aria-label': ariaLabel }}>
         {items.map((item) => (
           <SelectItem key={item.value} value={item.value}>
             {item.label}
