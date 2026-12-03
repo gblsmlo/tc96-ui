@@ -121,7 +121,7 @@ bun run test:scope properties                                    # every node, 3
 bun run test:scope properties --deps                             # adds checklist, 44 story files
 bun test --isolate packages/ui/src/patterns/properties
 bunx biome check packages/ui/src/patterns/properties
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/properties
 ```
 

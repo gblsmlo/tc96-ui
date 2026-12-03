@@ -36,7 +36,7 @@ Import direction: `components/` → `collection/shared/lib/skeleton-keys.ts` and
 
 ```bash
 bunx biome check packages/ui/src/patterns/gallery
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/gallery
 bun scripts/bench/gallery.bench.ts --compare scripts/bench/results/gallery.base.json --gate
 ```

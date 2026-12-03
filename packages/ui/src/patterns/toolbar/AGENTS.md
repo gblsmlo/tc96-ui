@@ -41,7 +41,7 @@ Import direction: `components/` → `@tc96/ui/<component>`, `@tc96/utils` and Re
 ```bash
 bun test --isolate packages/ui/src/patterns/toolbar
 bunx biome check packages/ui/src/patterns/toolbar
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection-toolbar
 ```
 

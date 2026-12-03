@@ -53,7 +53,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`
 ```bash
 bun test --isolate packages/ui/src/patterns/calendar
 bunx biome check packages/ui/src/patterns/calendar
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/calendar
 bun scripts/bench/calendar.bench.ts --compare scripts/bench/results/calendar.base.json --gate
 ```

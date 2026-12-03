@@ -56,7 +56,7 @@ Import direction: `composition/` → `core.ts`. Outgoing: `@tc96/ui/text`, `@tc9
 
 ```bash
 bunx biome check packages/ui/src/patterns/surfaces/settings
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 bun test packages/registry
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/surfaces/settings
 ```

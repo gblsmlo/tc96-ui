@@ -58,7 +58,7 @@ Import direction: `composition/` → `components/`, `hooks/` and `core.ts`; `Rec
 
 ```bash
 bunx biome check packages/ui/src/patterns/record-preview
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-preview
 ```
 

@@ -58,7 +58,7 @@ Moves:
 ```bash
 bun test --isolate packages/ui/src/patterns/wizard
 bunx biome check packages/ui/src/patterns/wizard
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 bun test packages/registry
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/wizard
 ```
