@@ -19,7 +19,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from '@tc96/ui/sidebar'
-import { type ReactElement, useId } from 'react'
+import { type ReactElement, useId, useState } from 'react'
 import type {
   ShellLabels,
   ShellNavGroup,
@@ -88,11 +88,19 @@ function ShellNavBranch({
   item,
   renderLink,
 }: Readonly<ShellNavItemProps>): ReactElement {
-  const open = Boolean(item.active || item.items?.some((sub) => sub.active))
+  const containsActive = Boolean(
+    item.active || item.items?.some((sub) => sub.active),
+  )
+  const [open, setOpen] = useState(containsActive)
+  const [wasActive, setWasActive] = useState(containsActive)
+  if (containsActive !== wasActive) {
+    setWasActive(containsActive)
+    if (containsActive) setOpen(true)
+  }
 
   return (
     <SidebarMenuItem>
-      <Collapsible defaultOpen={open}>
+      <Collapsible onOpenChange={setOpen} open={open}>
         <CollapsibleTrigger
           render={
             <SidebarMenuButton isActive={item.active} tooltip={item.title} />
@@ -145,8 +153,10 @@ function ShellNavSection({
 
   return (
     <SidebarGroup>
-      <SidebarGroupLabel id={labelId}>{group.label}</SidebarGroupLabel>
-      <SidebarMenu aria-labelledby={labelId}>
+      {group.label ? (
+        <SidebarGroupLabel id={labelId}>{group.label}</SidebarGroupLabel>
+      ) : null}
+      <SidebarMenu aria-labelledby={group.label ? labelId : undefined}>
         {group.items.map((item) =>
           item.items?.length ? (
             <ShellNavBranch
@@ -191,10 +201,10 @@ export function ShellNav({
 }: Readonly<ShellNavProps>): ReactElement {
   return (
     <nav aria-label={label}>
-      {groups.map((group) => (
+      {groups.map((group, index) => (
         <ShellNavSection
           group={group}
-          key={group.label}
+          key={group.label ?? index}
           labels={labels}
           renderLink={renderLink}
         />
