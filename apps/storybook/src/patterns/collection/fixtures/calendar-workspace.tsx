@@ -9,6 +9,9 @@ import {
   type CalendarRecordReschedule,
   CalendarView,
   type CalendarViewMode,
+  CollectionFrame,
+  CollectionFrameBody,
+  CollectionFrameHeader,
   toZonedDateTime,
 } from '@tc96/ui/patterns'
 import { useCallback, useMemo, useState } from 'react'
@@ -137,66 +140,69 @@ export function CalendarWorkspace({
 
   return (
     <div className="flex min-w-0 flex-col gap-3 p-4">
-      <CalendarToolbar
-        activeFilterCount={ownerFilter.length + kindFilter.length}
-        anchorDate={toZonedDateTime(anchor, TIME_ZONE).date}
-        aria-label="Controles do calendário"
-        createLabel="Novo compromisso"
-        filters={
-          <>
-            <FilterCheckboxSubmenu
-              icon={UsersIcon}
-              label="Responsável"
-              onToggle={(id) =>
-                setOwnerFilter((current) => toggleValue(current, id))
-              }
-              options={personOptions}
-              selected={ownerFilter}
-            />
-            <FilterCheckboxSubmenu
-              icon={TagIcon}
-              label="Tipo"
-              onToggle={(kind) =>
-                setKindFilter((current) => toggleValue(current, kind))
-              }
-              options={kindOptions}
-              selected={kindFilter}
-            />
-          </>
-        }
-        mode={mode}
-        onAnchorChange={setAnchor}
-        onClearFilters={() => {
-          setOwnerFilter([])
-          setKindFilter([])
-        }}
-        onModeChange={setMode}
-        today={ANCHOR}
-      />
+      <CollectionFrame>
+        <CollectionFrameHeader>
+          <CalendarToolbar
+            activeFilterCount={ownerFilter.length + kindFilter.length}
+            anchorDate={toZonedDateTime(anchor, TIME_ZONE).date}
+            aria-label="Controles do calendário"
+            createLabel="Novo compromisso"
+            filters={
+              <>
+                <FilterCheckboxSubmenu
+                  icon={UsersIcon}
+                  label="Responsável"
+                  onToggle={(id) =>
+                    setOwnerFilter((current) => toggleValue(current, id))
+                  }
+                  options={personOptions}
+                  selected={ownerFilter}
+                />
+                <FilterCheckboxSubmenu
+                  icon={TagIcon}
+                  label="Tipo"
+                  onToggle={(kind) =>
+                    setKindFilter((current) => toggleValue(current, kind))
+                  }
+                  options={kindOptions}
+                  selected={kindFilter}
+                />
+              </>
+            }
+            mode={mode}
+            onAnchorChange={setAnchor}
+            onClearFilters={() => {
+              setOwnerFilter([])
+              setKindFilter([])
+            }}
+            onModeChange={setMode}
+            today={ANCHOR}
+          />
+        </CollectionFrameHeader>
 
-      {!loading && visibleEvents.length === 0 ? (
-        <p className="text-muted-foreground text-sm">
-          Nenhum compromisso com esses filtros.
-        </p>
-      ) : null}
-
-      <div className="flex h-160 min-h-0 flex-col">
-        <CalendarView
-          anchor={anchor}
-          collection={collection}
-          getRecordSchedule={getEventSchedule}
-          loading={loading}
-          loadingLabel="Carregando compromisso"
-          locale={CALENDAR_LOCALE}
-          mode={mode}
-          now={NOW}
-          onRecordReschedule={rescheduleEvent}
-          onDaySelect={openDay}
-          renderRecord={renderEvent}
-          timeZone={TIME_ZONE}
-          weekStartsOn={CALENDAR_WEEK_STARTS_ON}
-        />
-      </div>
+        <CollectionFrameBody aria-label="Visualização da agenda">
+          {!loading && visibleEvents.length === 0 ? (
+            <p className="text-muted-foreground text-sm">
+              Nenhum compromisso com esses filtros.
+            </p>
+          ) : null}
+          <CalendarView
+            anchor={anchor}
+            collection={collection}
+            getRecordSchedule={getEventSchedule}
+            loading={loading}
+            loadingLabel="Carregando compromisso"
+            locale={CALENDAR_LOCALE}
+            mode={mode}
+            now={NOW}
+            onRecordReschedule={rescheduleEvent}
+            onDaySelect={openDay}
+            renderRecord={renderEvent}
+            timeZone={TIME_ZONE}
+            weekStartsOn={CALENDAR_WEEK_STARTS_ON}
+          />
+        </CollectionFrameBody>
+      </CollectionFrame>
     </div>
   )
 }

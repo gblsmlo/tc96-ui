@@ -351,7 +351,7 @@ export function PagedActivityGroup({
         shown < events.length ? (
           <Button
             onClick={() => setShown((count) => count + pageSize)}
-            size="xs"
+            size="sm"
             variant="ghost"
           >
             Ver mais
