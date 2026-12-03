@@ -29,8 +29,4 @@ export const accordionItems = [
 
 export type AccordionItemValue = (typeof accordionItems)[number]['value']
 
-export const accordionOpenItems = ['none', 'first', 'second', 'third'] as const
-
-export type AccordionOpenItem = (typeof accordionOpenItems)[number]
-
 export const disabledItemValue: AccordionItemValue = 'third'

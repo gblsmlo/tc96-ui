@@ -16,7 +16,10 @@ import {
 import { accordionControlArgs } from './accordion-controls.ts'
 import { AccordionCanvas } from './accordion-frame.tsx'
 import { ComposedAccordion } from './accordion-layouts.tsx'
-import { accordionItems } from './accordion-variants.ts'
+import {
+  type AccordionItemValue,
+  accordionItems,
+} from './accordion-variants.ts'
 
 const { firstTrigger, secondTrigger, thirdTrigger } = accordionControlArgs
 const [first, second, third] = accordionItems
@@ -36,70 +39,15 @@ const slotsOf = (canvasElement: HTMLElement, slot: string) => [
 
 const triggerPress = expect.objectContaining({ reason: 'trigger-press' })
 
-const _billingQuestions = [
-  {
-    answer:
-      'Yes. Switch plans from Settings → Billing at any time. An upgrade starts today and is prorated; a downgrade starts on your next billing date.',
-    question: 'Can I change my plan later?',
-    value: 'change-plan',
-  },
-  {
-    answer:
-      'Your workspace moves to the Free plan. Nothing is deleted, but projects beyond the first three become read-only until you upgrade.',
-    question: 'What happens when my trial ends?',
-    value: 'trial-end',
-  },
-  {
-    answer:
-      'Annual plans are refunded in full within 30 days of purchase. Monthly plans are not refunded, but you can cancel before the next charge.',
-    question: 'Do you offer refunds?',
-    value: 'refunds',
-  },
-]
-
-const _productSections = [
-  {
-    content:
-      'A relaxed shirt cut from washed linen, with a camp collar, a chest pocket and a straight hem you can wear untucked.',
-    title: 'Description',
-    value: 'description',
-  },
-  {
-    content:
-      '100% European linen. Machine wash cold on a gentle cycle and hang to dry; iron while slightly damp.',
-    title: 'Materials and care',
-    value: 'materials',
-  },
-  {
-    content:
-      'Free standard shipping on orders over $75, delivered in 3 to 5 business days. Returns are free within 30 days.',
-    title: 'Shipping and returns',
-    value: 'shipping',
-  },
-]
-
-const _filterGroups = [
-  {
-    options: ['Shirts', 'Trousers', 'Jackets', 'Knitwear'],
-    title: 'Category',
-    value: 'category',
-  },
-  { options: ['XS', 'S', 'M', 'L', 'XL'], title: 'Size', value: 'size' },
-  {
-    options: ['Black', 'Navy', 'Olive', 'Sand'],
-    title: 'Color',
-    value: 'color',
-  },
-]
-
 const meta = {
   args: { disabled: false, multiple: false, onValueChange: fn() },
   component: Accordion,
   decorators: [AccordionCanvas],
   parameters: { layout: 'centered' },
-  render: ({ disabled, multiple, onValueChange }) => (
+  render: ({ defaultValue, disabled, multiple, onValueChange }) => (
     <ComposedAccordion
       {...accordionControlArgs}
+      defaultValue={(defaultValue as AccordionItemValue[] | undefined) ?? []}
       disabled={disabled ?? false}
       multiple={multiple}
       onValueChange={onValueChange}
@@ -119,7 +67,7 @@ export const StackedPanelContent: Story = {
   render: () => (
     <ComposedAccordion
       {...accordionControlArgs}
-      defaultValue="first"
+      defaultValue={['first']}
       richPanels
     />
   ),
@@ -361,7 +309,7 @@ export const OrientationOnlyMarks: Story = {
   render: () => (
     <ComposedAccordion
       {...accordionControlArgs}
-      defaultValue="first"
+      defaultValue={['first']}
       orientation="horizontal"
     />
   ),
@@ -406,9 +354,7 @@ export const ClosedPanelAttributes: Story = {
 }
 
 export const DefaultOpen: Story = {
-  render: () => (
-    <ComposedAccordion {...accordionControlArgs} defaultValue="second" />
-  ),
+  args: { defaultValue: ['second'] },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
@@ -488,14 +434,7 @@ export const DisabledIgnoresPress: Story = {
 }
 
 export const Disabled: Story = {
-  render: () => (
-    <ComposedAccordion
-      {...accordionControlArgs}
-      defaultValue="first"
-      disabled
-      disabledItem={false}
-    />
-  ),
+  args: { defaultValue: ['first'], disabled: true },
   play: async ({ canvasElement }) => {
     await expect(slotOf(canvasElement, 'accordion')).toHaveAttribute(
       'data-disabled',
@@ -565,7 +504,7 @@ export const ClassNameOnContentWrapper: Story = {
   render: () => (
     <ComposedAccordion
       {...accordionControlArgs}
-      defaultValue="first"
+      defaultValue={['first']}
       panelClassName="pb-6"
     />
   ),

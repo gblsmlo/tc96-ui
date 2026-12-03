@@ -49,15 +49,11 @@ export const ComposedAccordion = ({
 
   return (
     <Accordion
-      defaultValue={
-        value !== undefined || defaultValue === 'none'
-          ? undefined
-          : [defaultValue]
-      }
+      defaultValue={value === undefined ? defaultValue : undefined}
       disabled={disabled}
       hiddenUntilFound={hiddenUntilFound}
       keepMounted={keepMounted}
-      key={defaultValue}
+      key={defaultValue.join()}
       multiple={multiple}
       onValueChange={onValueChange}
       orientation={orientation}
