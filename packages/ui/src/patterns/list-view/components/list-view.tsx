@@ -209,7 +209,7 @@ export function ListView<TRecord>({
           {header}
         </div>
       ) : null}
-      <div className="flex flex-col gap-1 p-2" data-slot="list-view-body">
+      <div className="flex flex-col gap-1 p-1" data-slot="list-view-body">
         {grouping === null && preparedGroups === undefined ? (
           <ListRowHeadingLevelContext.Provider value={2}>
             <div className="flex flex-col gap-0.5" data-slot="list-view-items">

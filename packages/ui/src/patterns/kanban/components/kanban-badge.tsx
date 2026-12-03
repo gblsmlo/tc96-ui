@@ -1,4 +1,5 @@
 import { Badge } from '@tc96/ui/badge'
+import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 
 /** Props of `KanbanBadge`. */
@@ -18,7 +19,7 @@ export function KanbanBadge({
   tone: _tone = 'neutral',
 }: KanbanBadgeProps) {
   return (
-    <Badge className={className} variant="secondary">
+    <Badge className={cn('tabular-nums', className)} variant="secondary">
       {children}
     </Badge>
   )

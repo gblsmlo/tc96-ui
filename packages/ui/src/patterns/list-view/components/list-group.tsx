@@ -102,16 +102,17 @@ export function ListGroup<TRecord>({
       >
         <div
           className={cn(
-            'sticky z-20 flex min-h-9 items-center justify-between rounded-lg bg-card px-1.5',
+            'sticky z-20 flex min-h-10 items-center justify-between rounded-lg bg-card pe-1.5',
             stickyBelowHeader ? 'top-9' : 'top-0',
           )}
           data-slot="list-group-header"
         >
-          <div className="flex min-w-0 items-center gap-1">
+          <div className="flex min-w-0 items-center gap-2">
             <CollapsibleTrigger
               render={
                 <Button
                   aria-label={getGroupToggleLabel(groupLabel, collapsed)}
+                  className="-me-2 sm:-me-1"
                   size="icon-sm"
                   variant="ghost"
                 />
@@ -124,7 +125,10 @@ export function ListGroup<TRecord>({
               )}
             </CollapsibleTrigger>
             {renderGroupTitle ? null : (
-              <span className="flex size-5 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4">
+              <span
+                className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4"
+                data-slot="list-group-icon"
+              >
                 {group.icon}
               </span>
             )}
@@ -132,7 +136,7 @@ export function ListGroup<TRecord>({
               {renderGroupTitle?.(group) ?? group.label}
             </h2>
             <Badge
-              className="size-5 min-w-5 shrink-0 rounded-full p-0 text-xs tabular-nums sm:size-5 sm:min-w-5"
+              className="shrink-0 tabular-nums"
               data-slot="list-group-count"
               variant="secondary"
             >

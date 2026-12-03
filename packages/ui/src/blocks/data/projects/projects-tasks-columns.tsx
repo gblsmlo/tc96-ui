@@ -4,6 +4,7 @@ import {
 } from '@tc96/ui/patterns/data-table/data-table-expand-toggle'
 import type { DataTableColumnDef } from '@tc96/ui/patterns/data-table/data-table-features'
 import { createDataTableSelectColumn } from '@tc96/ui/patterns/data-table/data-table-select-column'
+import { PropertyMetaIcon } from '@tc96/ui/property-meta'
 import {
   ProjectsTasksArchivedMark,
   ProjectsTasksAssigneeField,
@@ -15,6 +16,7 @@ import {
   ProjectsTasksTagsField,
   ProjectsTasksTypeField,
 } from './projects-tasks-fields'
+import { projectsTasksStatusAppearance } from './projects-tasks-options'
 import type { ProjectsTask, ProjectsTasksColumnId } from './types'
 
 type TaskRow = DataTableExpandToggleProps<ProjectsTask>['row']
@@ -34,16 +36,22 @@ function ProjectsTasksTitleCell({
       }
       row={row}
     >
-      <span className="grid min-w-0 gap-0.5" data-slot="projects-tasks-title">
-        <span className="flex min-w-0 items-center gap-2">
-          <span className="min-w-0 truncate font-medium">{task.title}</span>
-          <ProjectsTasksArchivedMark context={context} item={task} />
-        </span>
-        {task.description ? (
-          <span className="truncate text-muted-foreground">
-            {task.description}
+      <span className="flex min-w-0 items-center gap-2">
+        <PropertyMetaIcon
+          className="size-4 shrink-0"
+          meta={projectsTasksStatusAppearance[task.status]}
+        />
+        <span className="grid min-w-0 gap-0.5" data-slot="projects-tasks-title">
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="min-w-0 truncate font-medium">{task.title}</span>
+            <ProjectsTasksArchivedMark context={context} item={task} />
           </span>
-        ) : null}
+          {task.description ? (
+            <span className="truncate text-muted-foreground">
+              {task.description}
+            </span>
+          ) : null}
+        </span>
       </span>
     </DataTableExpandToggle>
   )

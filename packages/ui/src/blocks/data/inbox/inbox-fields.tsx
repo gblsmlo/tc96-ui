@@ -1,5 +1,5 @@
 import { Button } from '@tc96/ui/button'
-import { IconFrame } from '@tc96/ui/icon-frame'
+import { iconFrameStyle } from '@tc96/ui/icon-frame'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/ui/tooltip'
 import { cn } from '@tc96/utils'
 import { useId } from 'react'
@@ -74,14 +74,12 @@ export function InboxEntryField({ context, entry }: Readonly<FieldProps>) {
   const KindIcon = inboxKindIcons[entry.kind]
   return (
     <span className="flex min-w-56 max-w-96 items-center gap-2">
-      <IconFrame
-        color={context.originColors?.[entry.origin]}
+      <KindIcon
+        aria-hidden="true"
+        className="size-4 shrink-0"
         data-origin={entry.origin}
-        shape="rounded"
-        size="sm"
-      >
-        <KindIcon />
-      </IconFrame>
+        style={iconFrameStyle(context.originColors?.[entry.origin], 'plain')}
+      />
       <span
         className={cn(
           'min-w-0 truncate',

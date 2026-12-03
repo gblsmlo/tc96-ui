@@ -153,7 +153,10 @@ export function PeopleProperty<TValue extends string = string>({
   return (
     <PropertyRow
       ariaLabel={ariaLabel}
-      className={cn(display === 'stack' ? 'min-w-0' : 'w-full', className)}
+      className={cn(
+        display === 'stack' ? 'flex min-w-0 items-center' : 'w-full',
+        className,
+      )}
       data-display={display}
       slot="people-property"
       variant={variant}

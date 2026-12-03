@@ -111,6 +111,8 @@ export interface DataTableProps<TData extends RowData>
   renderGroupCell?: (context: DataTableGroupCellContext<TData>) => ReactNode
   /** Accessible name of a group's toggle button. Defaults to `Expandir`/`Recolher` plus the group. */
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
+  /** Icon shown before a group's label, from the group returned by `getRowGroup`. */
+  getGroupIcon?: (group: string) => ReactNode
   /** Enables row reorder and reports each move. Handles render disabled while grouped, sorted or `loading`. */
   onRowMove?: (move: DataTableRowMove) => void
   /** Spoken texts of the row drag. */
@@ -165,6 +167,7 @@ export function DataTable<TData extends RowData>({
   onCollapsedGroupIdsChange,
   renderGroupCell,
   getGroupToggleLabel,
+  getGroupIcon,
   onRowMove,
   rowDragAnnouncements,
   onEndReached,
@@ -350,6 +353,7 @@ export function DataTable<TData extends RowData>({
           ) : rows.length ? (
             <DataTableBody
               collapsedGroupIds={collapsedGroupIds}
+              getGroupIcon={getGroupIcon}
               getGroupToggleLabel={getGroupToggleLabel}
               getRowCanOpen={getRowCanOpen}
               getRowGroup={getRowGroup}

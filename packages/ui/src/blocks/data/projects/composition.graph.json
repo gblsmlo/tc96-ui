@@ -55,10 +55,6 @@
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "Avatar",
-      "from": "@tc96/ui/avatar"
-    },
-    {
       "id": "Badge",
       "from": "@tc96/ui/badge"
     },
@@ -147,12 +143,6 @@
     {
       "parent": "Projects",
       "child": "ViewSettings",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "Avatar",
       "slot": "children",
       "cardinality": "one"
     },

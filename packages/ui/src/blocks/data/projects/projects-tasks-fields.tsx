@@ -272,7 +272,7 @@ export function ProjectsTasksTagsField({ context, item, variant }: FieldProps) {
       options={options}
       placeholder={labels.noTags}
       value={item.tagIds}
-      variant={variant}
+      variant={variant ?? 'badge'}
     />
   )
 }

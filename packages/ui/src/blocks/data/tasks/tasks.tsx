@@ -46,6 +46,7 @@ import {
   renderTasksKanbanCard,
   renderTasksListRow,
   TasksListHeader,
+  tasksListColumns,
 } from './tasks-records'
 import { createTasksSelectionActions } from './tasks-selection-actions'
 import { TasksSkeleton } from './tasks-skeleton'
@@ -272,11 +273,6 @@ export function Tasks({
     groupByProp,
     null,
     onGroupByChange,
-  )
-  const [collapsedGroupIds, setCollapsedGroupIds] = useControllable<string[]>(
-    collapsedGroupIdsProp,
-    noIds,
-    onCollapsedGroupIdsChange,
   )
   const [visibleColumnList, setVisibleColumnList] = useControllable<
     readonly TasksColumnId[]
@@ -565,7 +561,7 @@ export function Tasks({
       {loadState ?? (
         <DataCollection<TasksTask>
           collapseEmptyGroups
-          collapsedGroupIds={collapsedGroupIds}
+          collapsedGroupIds={collapsedGroupIdsProp}
           collection={collection}
           emptyMessage={filtered ? labels.noResult : labels.empty}
           footer={
@@ -589,6 +585,7 @@ export function Tasks({
           label={labels.title}
           listHeader={
             <TasksListHeader
+              columns={tasksListColumns(visibleColumns, groupBy)}
               labels={labels}
               onSort={sortColumn}
               selection={
@@ -610,8 +607,10 @@ export function Tasks({
             />
           }
           mode={tasksCollectionMode[mode]}
-          onCollapsedGroupIdsChange={(groupIds) =>
-            setCollapsedGroupIds([...groupIds])
+          onCollapsedGroupIdsChange={
+            onCollapsedGroupIdsChange
+              ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
+              : undefined
           }
           onGroupByChange={(next) => setGroupBy(pickGroupBy(next))}
           onOpen={openTask ? (task) => openTask(task.id) : undefined}

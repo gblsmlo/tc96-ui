@@ -28,6 +28,7 @@ import {
   ListViewHeaderCell,
   ListViewHeaderSelect,
 } from '@tc96/ui/patterns/list-view/components/list-view-header'
+import { cn } from '@tc96/utils'
 import { Fragment, type ReactNode } from 'react'
 
 /** Renders the caption part of `DataCollection`. Takes prepared data through props; it never fetches or persists. */
@@ -67,7 +68,7 @@ export function DataCollectionTitleCell({
   )
 }
 
-const listSelectWidth = '-me-0.5 w-5 ps-1'
+const listSelectWidth = '-me-0.5 w-4'
 
 export interface DataCollectionListHeaderSelection {
   checked: boolean
@@ -76,11 +77,27 @@ export interface DataCollectionListHeaderSelection {
   onCheckedChange: (checked: boolean) => void
 }
 
+export interface DataCollectionListColumn {
+  /** Width class shared with the row field of the column. */
+  className: string
+  id: string
+  label: string
+}
+
 /** Header row of the `DataCollection` list: the select-all control and the column titles. Composes the list view header parts. */
 export function DataCollectionListHeader({
+  actions = false,
+  columns,
+  icon = false,
   selection,
   title,
 }: Readonly<{
+  /** Reserves the width of the row actions button after the columns, so the titles stay over their fields. */
+  actions?: boolean
+  /** Titles of the trailing fields, in row order; each takes the width class of its field. */
+  columns?: readonly DataCollectionListColumn[]
+  /** The rows carry a leading icon: the title column also covers it, so the field titles stay over their fields when the list is narrower than its columns. */
+  icon?: boolean
   /** Selection state of the table. */
   selection: DataCollectionListHeaderSelection
   /** Title of the element. */
@@ -97,10 +114,54 @@ export function DataCollectionListHeader({
           selection.onCheckedChange(checked === true)
         }
       />
-      <ListViewHeaderCell always className="min-w-80 flex-1">
+      <ListViewHeaderCell
+        always
+        className={icon ? 'min-w-86 flex-1' : 'min-w-80 flex-1'}
+      >
         {title}
       </ListViewHeaderCell>
+      {columns?.length ? (
+        <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 gap-4">
+            {columns.map((column) => (
+              <ListViewHeaderCell
+                always
+                className={column.className}
+                key={column.id}
+              >
+                {column.label}
+              </ListViewHeaderCell>
+            ))}
+          </div>
+          {actions ? (
+            <span aria-hidden="true" className="w-8 shrink-0 sm:w-7" />
+          ) : null}
+        </div>
+      ) : null}
     </ListViewHeader>
+  )
+}
+
+/** One trailing field of a `DataCollection` list row, at the width of its header column. */
+export function DataCollectionListField({
+  children,
+  className,
+  columnId,
+}: Readonly<{
+  /** The field to show. */
+  children?: ReactNode
+  /** Width class shared with the header cell of the column. */
+  className?: string
+  /** Id of the column the field belongs to. */
+  columnId: string
+}>) {
+  return (
+    <span
+      className={cn('flex min-w-0 shrink-0', className)}
+      data-column-id={columnId}
+    >
+      {children}
+    </span>
   )
 }
 
@@ -169,7 +230,7 @@ export function DataCollectionListRow({
           />
         </ListRowLeading>
       ) : null}
-      {icon ? <ListRowLeading>{icon}</ListRowLeading> : null}
+      {icon ? <ListRowLeading className="-me-1">{icon}</ListRowLeading> : null}
       <ListRowBody>
         {mark ? (
           <ListRowHeader>

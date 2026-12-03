@@ -102,7 +102,7 @@ function KanbanColumnHeader<TCard>({
     <header
       className={cn(
         'mb-3 flex shrink-0 items-center justify-between gap-3 pt-3',
-        column.collapsed ? 'flex-col px-1.5' : 'px-3',
+        column.collapsed ? 'flex-col px-1.5' : 'px-5',
       )}
     >
       <div
@@ -113,24 +113,26 @@ function KanbanColumnHeader<TCard>({
       >
         <span
           aria-hidden="true"
-          className="size-3 shrink-0 rounded-full"
-          style={{ backgroundColor: column.color ?? defaultColumnColor }}
-        />
+          className="flex h-7 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4"
+          data-slot="kanban-column-marker"
+        >
+          {column.icon ?? (
+            <span
+              className="size-3 rounded-full"
+              style={{ backgroundColor: column.color ?? defaultColumnColor }}
+            />
+          )}
+        </span>
         <h2
           className={cn(
-            'truncate font-semibold text-sm leading-none',
-            column.collapsed && 'order-1 max-h-48 [writing-mode:vertical-rl]',
+            'truncate font-medium text-sm leading-none',
+            column.collapsed && 'max-h-48 [writing-mode:vertical-rl]',
           )}
           id={titleId}
         >
           {renderGroupTitle?.(column) ?? column.title}
         </h2>
-        <KanbanBadge
-          className={column.collapsed ? 'order-0' : undefined}
-          tone="neutral"
-        >
-          {column.count}
-        </KanbanBadge>
+        <KanbanBadge tone="neutral">{column.count}</KanbanBadge>
       </div>
       {actions?.onSettingsOpen ||
       settingsPopover ||
@@ -340,7 +342,7 @@ export function KanbanColumn<TCard>({
       data-collapsed={column.collapsed ? 'true' : undefined}
       data-slot="kanban-column"
       className={cn(
-        'flex h-full min-h-0 min-w-0 max-w-full flex-col rounded-lg border border-border bg-card text-card-foreground shadow-none',
+        'flex max-h-full min-h-0 min-w-0 max-w-full flex-col rounded-lg border border-border bg-card text-card-foreground shadow-none',
         column.collapsed && 'w-12',
         className,
       )}

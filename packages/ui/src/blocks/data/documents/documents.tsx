@@ -31,9 +31,11 @@ import {
 } from './documents-options'
 import { DocumentsPinned } from './documents-pinned'
 import {
+  documentsListColumns,
   renderDocumentsGalleryCard,
   renderDocumentsListRow,
 } from './documents-records'
+import { documentsRowActionsOf } from './documents-row-actions'
 import { createDocumentsSelectionActions } from './documents-selection-actions'
 import { DocumentsSkeleton } from './documents-skeleton'
 import { DocumentsToolbar } from './documents-toolbar'
@@ -420,6 +422,11 @@ export function Documents({
           listHeader={
             selectable && records.length > 0 ? (
               <DataCollectionListHeader
+                actions={records.some(
+                  (item) => documentsRowActionsOf(context, item).length > 0,
+                )}
+                columns={documentsListColumns(labels)}
+                icon
                 selection={{
                   checked: allSelected,
                   indeterminate: selectedSet.size > 0 && !allSelected,

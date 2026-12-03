@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 /** A column of the board with its cards; the consumer owns the data. */
 export interface KanbanColumnData<TCard = unknown> {
   /** Stable identifier of the column. */
@@ -10,6 +12,8 @@ export interface KanbanColumnData<TCard = unknown> {
   cards: TCard[]
   /** CSS color used for the column marker and its tinted surface. */
   color?: string
+  /** Icon of the group the column shows; it replaces the color marker in the header. */
+  icon?: ReactNode
   /** Hidden columns remain in consumer data so view settings can restore them. */
   hidden?: boolean
 }

@@ -4,9 +4,7 @@ import {
   DotsThreeIcon,
   FolderIcon,
 } from '@phosphor-icons/react'
-import { Avatar, AvatarFallback, AvatarImage } from '@tc96/ui/avatar'
 import { Button } from '@tc96/ui/button'
-import { getInitials } from '@tc96/ui/helpers/initials'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import {
   DataTableExpandToggle,
@@ -21,6 +19,7 @@ import {
   dataPriorityRank,
 } from '../shared/properties/data-priority'
 import {
+  DataOwner,
   DataSelect,
   dataSelectOptions,
 } from '../shared/properties/data-properties'
@@ -31,7 +30,6 @@ import {
 import type {
   ProjectsQueueColumnId,
   ProjectsQueueLabels,
-  ProjectsQueuePerson,
   ProjectsQueueRowAction,
   ProjectsQueueTask,
 } from './types'
@@ -64,34 +62,27 @@ function TaskCell({
       }
       row={row}
     >
-      <Icon
-        aria-hidden="true"
-        className={cn(
-          'size-4 shrink-0',
-          done ? 'text-foreground' : 'text-muted-foreground',
-        )}
-        data-done={done ? 'true' : undefined}
-        weight={done ? 'fill' : 'regular'}
-      />
-      <span
-        className={cn('truncate', done && 'text-muted-foreground line-through')}
-        data-slot="projects-queue-title"
-      >
-        {task.title}
+      <span className="flex min-w-0 items-center gap-2">
+        <Icon
+          aria-hidden="true"
+          className={cn(
+            'size-4 shrink-0',
+            done ? 'text-foreground' : 'text-muted-foreground',
+          )}
+          data-done={done ? 'true' : undefined}
+          weight={done ? 'fill' : 'regular'}
+        />
+        <span
+          className={cn(
+            'truncate',
+            done && 'text-muted-foreground line-through',
+          )}
+          data-slot="projects-queue-title"
+        >
+          {task.title}
+        </span>
       </span>
     </DataTableExpandToggle>
-  )
-}
-
-function AssigneeCell({ person }: Readonly<{ person: ProjectsQueuePerson }>) {
-  return (
-    <span className="flex min-w-0 items-center gap-2">
-      <Avatar className="[--avatar-size:--spacing(6)]">
-        {person.imageUrl ? <AvatarImage alt="" src={person.imageUrl} /> : null}
-        <AvatarFallback>{getInitials(person.label)}</AvatarFallback>
-      </Avatar>
-      <span className="truncate">{person.label}</span>
-    </span>
   )
 }
 
@@ -144,7 +135,14 @@ export function createProjectsQueueColumns({
     },
     {
       accessorFn: (task) => task.assignee.label,
-      cell: ({ row }) => <AssigneeCell person={row.original.assignee} />,
+      cell: ({ row }) => (
+        <DataOwner
+          ariaLabel={title('assignee')}
+          owners={[row.original.assignee]}
+          placeholder={title('assignee')}
+          value={row.original.assignee.id}
+        />
+      ),
       enableColumnFilter: false,
       header: title('assignee'),
       id: 'assignee',

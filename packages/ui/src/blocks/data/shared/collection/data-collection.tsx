@@ -29,7 +29,7 @@ export type DataCollectionDefinition<TRecord extends RowData> =
 export interface DataCollectionProps<TRecord extends RowData> {
   /** Props of the calendar layout; the calendar is available only when set. */
   calendar?: CollectionCalendarViewProps<TRecord>
-  /** Collapses a group that has no records. */
+  /** Collapses a group that has no records. Defaults to `true`. */
   collapseEmptyGroups?: boolean
   /** Ids of the collapsed groups; the block keeps them locally when absent. */
   collapsedGroupIds?: readonly string[]
@@ -84,7 +84,7 @@ export interface DataCollectionProps<TRecord extends RowData> {
 /** The collection every data block mounts: the Tabela, Lista, Quadro, Galeria or Calendário of the collection pattern behind one toolbar, load state and footer. Projects the records it gets; it never fetches, sorts or pages them. */
 export function DataCollection<TRecord extends RowData>({
   calendar,
-  collapseEmptyGroups,
+  collapseEmptyGroups = true,
   collapsedGroupIds,
   collection,
   emptyGroupMessage,
@@ -146,7 +146,11 @@ export function DataCollection<TRecord extends RowData>({
       idOf.set(dimension.unassignedLabel, `${dimension.id}:unassigned`)
     const prefix = `${dimension.id}:`
     const labelOfId = new Map([...idOf].map(([group, id]) => [id, group]))
+    const iconOf = new Map(
+      dimension.options.map((option) => [option.label, option.icon]),
+    )
     return {
+      getGroupIcon: (group: string) => iconOf.get(group),
       getRowGroup: (record: TRecord) => {
         const groupId = dimension.getGroupId(record)
         if (groupId === null) return dimension.unassignedLabel ?? null
@@ -189,6 +193,7 @@ export function DataCollection<TRecord extends RowData>({
                       ? tableGrouping.toGroups(collapsedGroupIds)
                       : undefined,
                   emptyMessage,
+                  getGroupIcon: tableGrouping?.getGroupIcon,
                   getGroupToggleLabel,
                   getRowCanOpen: getRowCanOpen
                     ? (row) => getRowCanOpen(row.original)

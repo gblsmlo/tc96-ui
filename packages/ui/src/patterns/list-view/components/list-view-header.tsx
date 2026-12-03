@@ -40,7 +40,7 @@ export function ListViewHeader({
   return (
     <div
       className={cn(
-        'flex h-[calc(--spacing(10)-1px)] min-w-0 items-center gap-3 whitespace-nowrap px-4 font-medium text-muted-foreground text-sm leading-none',
+        'flex h-[calc(--spacing(10)-1px)] min-w-0 items-center gap-3 whitespace-nowrap px-2.5 font-medium text-muted-foreground text-sm leading-none',
         className,
       )}
       data-slot="list-view-header-row"

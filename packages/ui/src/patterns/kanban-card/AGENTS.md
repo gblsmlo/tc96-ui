@@ -22,7 +22,7 @@ Imported by path, not through `index.ts`, so moving `components/kanban-card.tsx`
 ## Invariants
 
 - `KanbanCard` is only structure: the root `article` and its slots, with no content props (decided on 2026-11-14 by the owner, replacing the props anatomy of the Pipeline card). It stays an `article` (tested).
-- `KanbanCardHeader` holds `KanbanCardTitle`, `KanbanCardDescription` and `KanbanCardAction`; `KanbanCardBody` is a two-column grid whose label column takes the widest `KanbanCardFieldLabel`, 8px before the values, one `KanbanCardField` per row; `KanbanCardFooter` sits 12px below the body.
+- `KanbanCardHeader` holds `KanbanCardTitle`, `KanbanCardDescription` and `KanbanCardAction`; `KanbanCardBody` is a two-column grid whose label column takes the widest `KanbanCardFieldLabel`, 8px before the values, one `KanbanCardField` per row; the label is at most 24px tall and never wraps (the value column gives way), so beside a value of several lines it stays on the first one and never paints over the next row; `KanbanCardFooter` sits 12px below the body.
 - In `minimal` the description, body and footer hide, so a consumer that wants the assignee there puts it in the header.
 - `KanbanCardOpenTrigger` is stretched over the card; `KanbanCardAction`, `KanbanCardActionButton`, `KanbanCardControl` and `KanbanCardFieldValue interactive` set `data-kanban-card-action` and sit above it with `z-10`, so their clicks never open the card.
 - Drag, the drag handle and the skeleton belong to `kanban/`: the card knows nothing about the board.
