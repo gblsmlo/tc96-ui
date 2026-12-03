@@ -176,12 +176,12 @@ export function PhoneProperty({
     />
   )
 
-  const summary =
-    value.length > 1
-      ? `${internationalPhoneLabel(value[0])} +${value.length - 1}`
-      : value[0]
-        ? internationalPhoneLabel(value[0])
-        : placeholder
+  const [first] = value
+  const summary = first
+    ? value.length > 1
+      ? `${internationalPhoneLabel(first)} +${value.length - 1}`
+      : internationalPhoneLabel(first)
+    : placeholder
 
   if (display === 'trigger') {
     return (
