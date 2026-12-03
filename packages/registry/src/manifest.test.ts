@@ -553,18 +553,16 @@ test('builds the app-shell-1 item with the shell shared files and the sidebar fr
   expect(paths.some((path) => /\.test\.(ts|tsx)$/.test(path))).toBe(false)
 })
 
-test('builds every tasks item with the tasks shared contract', () => {
+test('builds the tasks item with its contract at the group path', () => {
   const root = resolve(import.meta.dir, '../../..')
   expect(build.status).toBe(0)
-  for (const name of ['tasks-1', 'tasks-2', 'tasks-3', 'tasks-4', 'tasks-5']) {
-    const item: RegistryItem = JSON.parse(
-      readFileSync(join(root, `dist/registry/${name}.json`), 'utf8'),
-    )
-    const paths = item.files.map((file) => file.path)
-    expect(paths).toContain(`blocks/data/tasks/${name}/index.ts`)
-    expect(paths).toContain('blocks/data/tasks/shared/index.ts')
-    expect(paths).toContain('blocks/data/tasks/shared/labels.ts')
-  }
+  const item: RegistryItem = JSON.parse(
+    readFileSync(join(root, 'dist/registry/tasks.json'), 'utf8'),
+  )
+  const paths = item.files.map((file) => file.path)
+  expect(paths).toContain('blocks/data/tasks/index.ts')
+  expect(paths).toContain('blocks/data/tasks/labels.ts')
+  expect(paths).toContain('blocks/data/tasks/types.ts')
 })
 
 test('builds the login-1 item with the auth shared files and the form parts from COSS', () => {
