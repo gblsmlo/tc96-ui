@@ -285,6 +285,32 @@ export const HidesCloseButton: Story = {
   },
 }
 
+export const LongTitleClearsCloseButton: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ComposedSheet
+      {...sheetControlArgs}
+      title="Edit the details of the quarterly settlement agreement draft"
+    />
+  ),
+  play: async () => {
+    const sheet = await screen.findByRole('dialog')
+    const heading = popupOf(sheet).querySelector(
+      '[data-slot="sheet-title"]',
+    ) as HTMLElement
+    const lines = new Range()
+    lines.selectNodeContents(heading)
+    const textEnd = Math.max(
+      ...[...lines.getClientRects()].map((line) => line.right),
+    )
+    const close = within(sheet).getByRole('button', { name: 'Close' })
+    await expect(textEnd).toBeLessThanOrEqual(
+      close.getBoundingClientRect().left,
+    )
+    await closeSheet()
+  },
+}
+
 export const ActionKeepsOpen: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
