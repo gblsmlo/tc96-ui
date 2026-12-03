@@ -666,6 +666,9 @@ export const LoadingRowKeepsHeight: Story = {
 
 export const WholeRowOpens: Story = {
   tags: ['!dev', '!autodocs'],
+  render: ({ onMenu, onOpen }) => (
+    <DocumentRow onMenu={onMenu} onOpen={onOpen} />
+  ),
   play: async ({ args, canvasElement }) => {
     const description = within(canvasElement).getByText('Mariana Souza')
     const { height, left, top, width } = description.getBoundingClientRect()
@@ -709,6 +712,9 @@ export const TriggerOpensWithTheKeyboard: Story = {
 
 export const FocusablePropertyForwardsTheClick: Story = {
   tags: ['!dev', '!autodocs'],
+  render: ({ onMenu, onOpen }) => (
+    <DocumentRow onMenu={onMenu} onOpen={onOpen} />
+  ),
   play: async ({ args, canvasElement }) => {
     const date = dateSurface(canvasElement)
 
@@ -725,6 +731,9 @@ export const FocusablePropertyForwardsTheClick: Story = {
 
 export const PropertyTooltipOnKeyboardFocus: Story = {
   tags: ['!dev', '!autodocs'],
+  render: ({ onMenu, onOpen }) => (
+    <DocumentRow onMenu={onMenu} onOpen={onOpen} />
+  ),
   play: async ({ args, canvasElement }) => {
     const date = dateSurface(canvasElement)
 
@@ -744,6 +753,9 @@ export const PropertyTooltipOnKeyboardFocus: Story = {
 
 export const ActionKeepsItsClick: Story = {
   tags: ['!dev', '!autodocs'],
+  render: ({ onMenu, onOpen }) => (
+    <DocumentRow onMenu={onMenu} onOpen={onOpen} />
+  ),
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', { name: 'Mais ações' }),
