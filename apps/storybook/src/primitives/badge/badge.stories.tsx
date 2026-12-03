@@ -179,10 +179,3 @@ export const DisabledButton: Story = {
     await expect(args.onClick).not.toHaveBeenCalled()
   },
 }
-
-const _releases = [
-  { name: 'Billing export', status: 'Shipped', variant: 'success' },
-  { name: 'Audit log', status: 'In review', variant: 'info' },
-  { name: 'SSO settings', status: 'Blocked', variant: 'warning' },
-  { name: 'Legacy import', status: 'Failed', variant: 'error' },
-] as const

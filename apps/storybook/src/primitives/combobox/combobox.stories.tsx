@@ -29,7 +29,12 @@ import {
   GroupedCombobox,
   InputInsidePopupCombobox,
 } from './combobox-layouts.tsx'
-import { comboboxControlArgs, comboboxSizeNames } from './combobox-variants.ts'
+import {
+  type ComboboxOption,
+  comboboxControlArgs,
+  comboboxOptions,
+  comboboxSizeNames,
+} from './combobox-variants.ts'
 
 const onOpenChange = fn()
 const onValueChange = fn()
@@ -45,7 +50,16 @@ const closeList = async () => {
   await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
 }
 
+const valuesOf = (selected: unknown) =>
+  (Array.isArray(selected) ? selected : selected ? [selected] : []).map(
+    (option: ComboboxOption) => option.value,
+  )
+
+const optionsNamed = (...values: string[]) =>
+  comboboxOptions.filter((option) => values.includes(option.value))
+
 const meta = {
+  args: { defaultOpen: false, disabled: false, multiple: false },
   beforeEach: () => {
     onOpenChange.mockClear()
     onValueChange.mockClear()
@@ -54,7 +68,15 @@ const meta = {
   component: Combobox,
   decorators: [ComboboxCanvas],
   parameters: { layout: 'centered' },
-  render: () => <ComposedCombobox {...comboboxControlArgs} />,
+  render: ({ defaultOpen, defaultValue, disabled, multiple }) => (
+    <ComposedCombobox
+      {...comboboxControlArgs}
+      defaultValue={valuesOf(defaultValue)}
+      disabled={disabled ?? false}
+      multiple={multiple ?? false}
+      open={defaultOpen ?? false}
+    />
+  ),
   subcomponents: {
     ComboboxChip,
     ComboboxChips,
@@ -92,7 +114,7 @@ export const Large: Story = {
 }
 
 export const Disabled: Story = {
-  render: () => <ComposedCombobox {...comboboxControlArgs} disabled />,
+  args: { disabled: true },
 }
 
 export const Invalid: Story = {
@@ -100,7 +122,7 @@ export const Invalid: Story = {
 }
 
 export const Open: Story = {
-  render: () => <ComposedCombobox {...comboboxControlArgs} open />,
+  args: { defaultOpen: true },
 }
 
 export const WithStartAddon: Story = {
@@ -124,13 +146,7 @@ export const WithoutTrigger: Story = {
 }
 
 export const Multiple: Story = {
-  render: () => (
-    <ComposedCombobox
-      {...comboboxControlArgs}
-      defaultValue={['apple', 'mango']}
-      multiple
-    />
-  ),
+  args: { defaultValue: optionsNamed('apple', 'mango'), multiple: true },
 }
 
 export const WithGroups: Story = {

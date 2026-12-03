@@ -13,8 +13,16 @@ import {
 } from './calendar-layouts.tsx'
 
 const meta = {
+  args: { captionLayout: 'label', mode: 'single', showOutsideDays: true },
   component: Calendar,
-  render: () => <ComposedCalendar {...calendarControlArgs} />,
+  render: ({ captionLayout, mode, showOutsideDays }) => (
+    <ComposedCalendar
+      {...calendarControlArgs}
+      captionLayout={captionLayout ?? calendarControlArgs.captionLayout}
+      mode={mode ?? calendarControlArgs.mode}
+      showOutsideDays={showOutsideDays ?? calendarControlArgs.showOutsideDays}
+    />
+  ),
   title: 'Primitives/Calendar',
 } satisfies Meta<typeof Calendar>
 
@@ -25,38 +33,27 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const Multiple: Story = {
-  render: () => <ComposedCalendar {...calendarControlArgs} mode="multiple" />,
+  args: { mode: 'multiple' },
 }
 
 export const Range: Story = {
-  render: () => <ComposedCalendar {...calendarControlArgs} mode="range" />,
+  args: { mode: 'range' },
 }
 
 export const CaptionDropdown: Story = {
-  render: () => (
-    <ComposedCalendar {...calendarControlArgs} captionLayout="dropdown" />
-  ),
+  args: { captionLayout: 'dropdown' },
 }
 
 export const CaptionDropdownMonths: Story = {
-  render: () => (
-    <ComposedCalendar
-      {...calendarControlArgs}
-      captionLayout="dropdown-months"
-    />
-  ),
+  args: { captionLayout: 'dropdown-months' },
 }
 
 export const CaptionDropdownYears: Story = {
-  render: () => (
-    <ComposedCalendar {...calendarControlArgs} captionLayout="dropdown-years" />
-  ),
+  args: { captionLayout: 'dropdown-years' },
 }
 
 export const WithoutOutsideDays: Story = {
-  render: () => (
-    <ComposedCalendar {...calendarControlArgs} showOutsideDays={false} />
-  ),
+  args: { showOutsideDays: false },
 }
 
 export const WithPresets: Story = {
