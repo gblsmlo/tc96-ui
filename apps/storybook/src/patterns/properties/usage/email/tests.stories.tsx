@@ -282,6 +282,22 @@ export const InlineSwapsTriggerForField: Story = {
   },
 }
 
+export const InlineAddMovesFocusToTheField: Story = {
+  args: { editing: 'inline' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    addTrigger(canvasElement).focus()
+    await userEvent.keyboard('{Enter}')
+
+    await waitFor(() =>
+      expect(
+        canvas.getByRole('textbox', { name: 'Adicionar e-mail' }),
+      ).toHaveFocus(),
+    )
+  },
+}
+
 export const InlineRejectedFormatKeepsField: Story = {
   args: { editing: 'inline' },
   play: async ({ args, canvasElement }) => {
