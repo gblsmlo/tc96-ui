@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordGroupFinance2 } from '@tc96/ui/blocks/application/record-group/finance/record-group-finance-2'
 import { fn } from 'storybook/test'
+import { expectAmountsShareOneEdge } from '../../fixtures/amount-columns.ts'
 import {
   financeEntries,
   financeEntryFilters,
@@ -33,4 +34,11 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   name: 'RecordGroupFinance2',
+}
+
+export const AmountsShareOneEdge: Story = {
+  play: async ({ canvasElement }) => {
+    await expectAmountsShareOneEdge(canvasElement)
+  },
+  tags: ['!dev', '!autodocs'],
 }

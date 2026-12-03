@@ -8,7 +8,13 @@ import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/recor
 import { RecordStatusBadge } from '@tc96/ui/patterns/record-group/composition/record-status-badge/record-status-badge'
 import { cn } from '@tc96/utils'
 import { Fragment } from 'react'
-import { recordGroupMetaClassName } from '../../shared/classes'
+import {
+  recordGroupAmountClassName,
+  recordGroupAmountColumnsClassName,
+  recordGroupBadgeCellClassName,
+  recordGroupMenuCellClassName,
+  recordGroupMetaClassName,
+} from '../../shared/classes'
 import { defaultRecordGroupBlockLabels } from '../../shared/labels'
 import { RecordGroupOpenTitle } from '../../shared/record-group-open-title'
 import { RecordGroupRowMenu } from '../../shared/record-group-row-menu'
@@ -139,15 +145,28 @@ export function RecordGroupFinance5({
                 </span>
               }
             >
-              <span className="shrink-0 tabular-nums">{alvara.amount}</span>
-              {alvara.reversal ? (
-                <RecordStatusBadge>{labels.reversed}</RecordStatusBadge>
-              ) : null}
-              <RecordGroupRowMenu
-                actions={alvara.actions ?? []}
-                label={labels.rowActions(name)}
-                onAction={(actionId) => onAlvaraAction?.(alvara.id, actionId)}
-              />
+              <span className={recordGroupAmountColumnsClassName}>
+                <span
+                  className={recordGroupAmountClassName}
+                  data-slot="record-group-finance-amount"
+                >
+                  {alvara.amount}
+                </span>
+                <span className={recordGroupBadgeCellClassName}>
+                  {alvara.reversal ? (
+                    <RecordStatusBadge>{labels.reversed}</RecordStatusBadge>
+                  ) : null}
+                </span>
+                <span className={recordGroupMenuCellClassName}>
+                  <RecordGroupRowMenu
+                    actions={alvara.actions ?? []}
+                    label={labels.rowActions(name)}
+                    onAction={(actionId) =>
+                      onAlvaraAction?.(alvara.id, actionId)
+                    }
+                  />
+                </span>
+              </span>
             </RecordGroupItem>
             {alvara.lines.map((line) => (
               <RecordGroupRow
@@ -159,7 +178,16 @@ export function RecordGroupFinance5({
                   <span className={recordGroupMetaClassName}>
                     {line.dateLabel}
                   </span>
-                  <span className="shrink-0 tabular-nums">{line.amount}</span>
+                  <span className={recordGroupAmountColumnsClassName}>
+                    <span
+                      className={recordGroupAmountClassName}
+                      data-slot="record-group-finance-amount"
+                    >
+                      {line.amount}
+                    </span>
+                    <span className={recordGroupBadgeCellClassName} />
+                    <span className={recordGroupMenuCellClassName} />
+                  </span>
                 </span>
               </RecordGroupRow>
             ))}

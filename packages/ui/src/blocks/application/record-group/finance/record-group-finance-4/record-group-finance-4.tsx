@@ -7,7 +7,13 @@ import { RecordGroupItem } from '@tc96/ui/patterns/record-group/composition/reco
 import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
 import { RecordStatusBadge } from '@tc96/ui/patterns/record-group/composition/record-status-badge/record-status-badge'
 import { cn } from '@tc96/utils'
-import { recordGroupMetaClassName } from '../../shared/classes'
+import {
+  recordGroupAmountClassName,
+  recordGroupAmountColumnsClassName,
+  recordGroupBadgeCellClassName,
+  recordGroupMenuCellClassName,
+  recordGroupMetaClassName,
+} from '../../shared/classes'
 import { defaultRecordGroupBlockLabels } from '../../shared/labels'
 import { RecordGroupOpenTitle } from '../../shared/record-group-open-title'
 import { RecordGroupRowMenu } from '../../shared/record-group-row-menu'
@@ -113,11 +119,16 @@ export function RecordGroupFinance4({
         totals?.length
           ? totals.map(({ id, label, tone, value }) => (
               <RecordGroupRow align="between" key={id} label={label}>
-                <span
-                  className="tabular-nums"
-                  style={{ color: recordGroupToneColor(tone) }}
-                >
-                  {value}
+                <span className={recordGroupAmountColumnsClassName}>
+                  <span
+                    className={recordGroupAmountClassName}
+                    data-slot="record-group-finance-amount"
+                    style={{ color: recordGroupToneColor(tone) }}
+                  >
+                    {value}
+                  </span>
+                  <span className={recordGroupBadgeCellClassName} />
+                  <span className={recordGroupMenuCellClassName} />
                 </span>
               </RecordGroupRow>
             ))
@@ -160,17 +171,30 @@ export function RecordGroupFinance4({
               </span>
             }
           >
-            <span className="shrink-0 tabular-nums">{expense.amount}</span>
-            {expense.reimbursement ? (
-              <RecordStatusBadge color={color}>
-                {labels.reimbursement[expense.reimbursement]}
-              </RecordStatusBadge>
-            ) : null}
-            <RecordGroupRowMenu
-              actions={expense.actions ?? []}
-              label={labels.rowActions(expense.description)}
-              onAction={(actionId) => onExpenseAction?.(expense.id, actionId)}
-            />
+            <span className={recordGroupAmountColumnsClassName}>
+              <span
+                className={recordGroupAmountClassName}
+                data-slot="record-group-finance-amount"
+              >
+                {expense.amount}
+              </span>
+              <span className={recordGroupBadgeCellClassName}>
+                {expense.reimbursement ? (
+                  <RecordStatusBadge color={color}>
+                    {labels.reimbursement[expense.reimbursement]}
+                  </RecordStatusBadge>
+                ) : null}
+              </span>
+              <span className={recordGroupMenuCellClassName}>
+                <RecordGroupRowMenu
+                  actions={expense.actions ?? []}
+                  label={labels.rowActions(expense.description)}
+                  onAction={(actionId) =>
+                    onExpenseAction?.(expense.id, actionId)
+                  }
+                />
+              </span>
+            </span>
           </RecordGroupItem>
         )
       })}
