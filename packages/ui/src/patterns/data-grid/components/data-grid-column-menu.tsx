@@ -15,15 +15,54 @@ import { MenuItem, MenuPopup, MenuSeparator } from '@tc96/ui/menu'
 import type { DataGridColumn, DataGridTable } from '../lib/data-grid-features'
 import { moveColumn } from '../lib/move-column'
 
+export interface DataGridColumnMenuLabels {
+  /** Row that sorts the column ascending. Defaults to `Ordem crescente`. */
+  sortAscending?: string
+  /** Row that sorts the column descending. Defaults to `Ordem decrescente`. */
+  sortDescending?: string
+  /** Row that clears the column sort. Defaults to `Limpar ordenação`. */
+  clearSorting?: string
+  /** Row that moves the column one place to the start. Defaults to `Mover para esquerda`. */
+  moveStart?: string
+  /** Row that moves the column one place to the end. Defaults to `Mover para direita`. */
+  moveEnd?: string
+  /** Row that pins the column to the start. Defaults to `Fixar à esquerda`. */
+  pinStart?: string
+  /** Row that pins the column to the end. Defaults to `Fixar à direita`. */
+  pinEnd?: string
+  /** Row that unpins a pinned column. Defaults to `Desafixar coluna`. */
+  unpin?: string
+  /** Row that hides the column. Defaults to `Ocultar coluna`. */
+  hide?: string
+  /** Accessible name of the header button that opens the menu. Defaults to `Opções da coluna {column}`. */
+  getTriggerLabel?: (columnLabel: string) => string
+}
+
+export const defaultColumnMenuLabels = {
+  sortAscending: 'Ordem crescente',
+  sortDescending: 'Ordem decrescente',
+  clearSorting: 'Limpar ordenação',
+  moveStart: 'Mover para esquerda',
+  moveEnd: 'Mover para direita',
+  pinStart: 'Fixar à esquerda',
+  pinEnd: 'Fixar à direita',
+  unpin: 'Desafixar coluna',
+  hide: 'Ocultar coluna',
+  getTriggerLabel: (columnLabel: string) => `Opções da coluna ${columnLabel}`,
+} satisfies Required<DataGridColumnMenuLabels>
+
 export interface DataGridColumnMenuProps<TData extends RowData> {
   column: DataGridColumn<TData>
   table: DataGridTable<TData>
+  labels?: DataGridColumnMenuLabels
 }
 
 export function DataGridColumnMenu<TData extends RowData>({
   column,
   table,
+  labels,
 }: DataGridColumnMenuProps<TData>) {
+  const text = { ...defaultColumnMenuLabels, ...labels }
   const canSort = column.getCanSort()
   const canHide = column.getCanHide()
   const canPin = column.getCanPin()
@@ -35,16 +74,16 @@ export function DataGridColumnMenu<TData extends RowData>({
         <>
           <MenuItem onClick={() => column.toggleSorting(false)}>
             <CaretUpIcon aria-hidden="true" />
-            Ordem crescente
+            {text.sortAscending}
           </MenuItem>
           <MenuItem onClick={() => column.toggleSorting(true)}>
             <CaretDownIcon aria-hidden="true" />
-            Ordem decrescente
+            {text.sortDescending}
           </MenuItem>
           {sorted ? (
             <MenuItem onClick={() => column.clearSorting()}>
               <CaretUpDownIcon aria-hidden="true" />
-              Limpar ordenação
+              {text.clearSorting}
             </MenuItem>
           ) : null}
           <MenuSeparator />
@@ -52,11 +91,11 @@ export function DataGridColumnMenu<TData extends RowData>({
       ) : null}
       <MenuItem onClick={() => moveColumn(table, column.id, -1)}>
         <ArrowLeftIcon aria-hidden="true" />
-        Mover para esquerda
+        {text.moveStart}
       </MenuItem>
       <MenuItem onClick={() => moveColumn(table, column.id, 1)}>
         <ArrowRightIcon aria-hidden="true" />
-        Mover para direita
+        {text.moveEnd}
       </MenuItem>
       {canPin ? (
         <>
@@ -64,17 +103,17 @@ export function DataGridColumnMenu<TData extends RowData>({
           {column.getIsPinned() ? (
             <MenuItem onClick={() => column.pin(false)}>
               <PushPinSlashIcon aria-hidden="true" />
-              Desafixar coluna
+              {text.unpin}
             </MenuItem>
           ) : (
             <>
               <MenuItem onClick={() => column.pin('start')}>
                 <PushPinIcon aria-hidden="true" />
-                Fixar à esquerda
+                {text.pinStart}
               </MenuItem>
               <MenuItem onClick={() => column.pin('end')}>
                 <PushPinIcon aria-hidden="true" />
-                Fixar à direita
+                {text.pinEnd}
               </MenuItem>
             </>
           )}
@@ -85,7 +124,7 @@ export function DataGridColumnMenu<TData extends RowData>({
           <MenuSeparator />
           <MenuItem onClick={() => column.toggleVisibility(false)}>
             <EyeSlashIcon aria-hidden="true" />
-            Ocultar coluna
+            {text.hide}
           </MenuItem>
         </>
       ) : null}

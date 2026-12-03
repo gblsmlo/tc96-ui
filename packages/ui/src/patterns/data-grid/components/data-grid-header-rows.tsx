@@ -6,15 +6,18 @@ import type { RowData } from '@tanstack/react-table'
 import { type ColumnLayouts, resolveColumnLayout } from '../lib/column-layout'
 import type { DataGridTable } from '../lib/data-grid-features'
 import { DataGridColumnHeader } from './data-grid-column-header'
+import type { DataGridColumnMenuLabels } from './data-grid-column-menu'
 
 export interface DataGridHeaderRowsProps<TData extends RowData> {
   columnLayouts: ColumnLayouts
+  columnMenuLabels?: DataGridColumnMenuLabels
   fillColumnId?: string
   table: DataGridTable<TData>
 }
 
 export function DataGridHeaderRows<TData extends RowData>({
   columnLayouts,
+  columnMenuLabels,
   fillColumnId,
   table,
 }: DataGridHeaderRowsProps<TData>) {
@@ -64,7 +67,10 @@ export function DataGridHeaderRows<TData extends RowData>({
                 tabIndex={-1}
               >
                 {header.isPlaceholder ? null : (
-                  <DataGridColumnHeader header={header} />
+                  <DataGridColumnHeader
+                    columnMenuLabels={columnMenuLabels}
+                    header={header}
+                  />
                 )}
               </div>
             )

@@ -34,7 +34,7 @@ import {
 } from './data-grid-layouts.tsx'
 import '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'
 import { sleep } from '../../test-utils/sleep'
@@ -616,6 +616,8 @@ const expandingColumns: DataGridColumnDef<QueueTask>[] = [
   },
 ]
 
+const subtasksOf = (task: QueueTask) => task.subtasks
+
 function QueueGrid({
   enableExpanding = true,
   expanded,
@@ -633,7 +635,7 @@ function QueueGrid({
     enableExpanding,
     enablePagination: pageSize !== undefined,
     getRowId: (task) => task.id,
-    getSubRows: (task) => task.subtasks,
+    getSubRows: subtasksOf,
     pageSize,
     ...(expanded ? { expanded } : {}),
     ...(onExpandedChange ? { onExpandedChange } : {}),
@@ -703,6 +705,48 @@ export const OnlyRowsWithSubTasksExposeAriaExpanded: Story = {
     await expect(rows[1]).not.toHaveAttribute('aria-expanded')
     await expect(rows[2]).toHaveAttribute('aria-expanded', 'false')
     await expect(rows[3]).not.toHaveAttribute('aria-expanded')
+  },
+}
+
+function SwappableSubRowsGrid() {
+  const [withSubTasks, setWithSubTasks] = useState(true)
+  const getSubRows = useCallback(
+    (task: QueueTask) => (withSubTasks ? task.subtasks : undefined),
+    [withSubTasks],
+  )
+  const { table } = useDataGrid<QueueTask>({
+    columns: expandingColumns,
+    data: queue,
+    enableExpanding: true,
+    getRowId: (task) => task.id,
+    getSubRows,
+  })
+
+  return (
+    <>
+      <Button onClick={() => setWithSubTasks(false)} type="button">
+        Remover subtarefas
+      </Button>
+      <DataGrid aria-label="Fila de tarefas" table={table} />
+    </>
+  )
+}
+
+export const ANewGetSubRowsRebuildsTheTree: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <SwappableSubRowsGrid />,
+  play: async ({ canvasElement }) => {
+    const grid = expandingGridOf(canvasElement)
+    await expect(expandingBodyRowsOf(grid)[0]).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
+    await userEvent.click(
+      within(canvasElement).getByRole('button', { name: 'Remover subtarefas' }),
+    )
+    await waitFor(() =>
+      expect(expandingBodyRowsOf(grid)[0]).not.toHaveAttribute('aria-expanded'),
+    )
   },
 }
 

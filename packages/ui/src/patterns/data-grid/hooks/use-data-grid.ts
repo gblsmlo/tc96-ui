@@ -61,7 +61,10 @@ export interface UseDataGridOptions<TData extends RowData> {
    * parent and the page counts top-level rows only. Defaults to false.
    */
   enableExpanding?: boolean
-  /** Returns the sub-rows of a row. Used only with `enableExpanding`. */
+  /**
+   * Returns the sub-rows of a row. Used only with `enableExpanding`. A new
+   * function rebuilds the tree, so pass a stable one.
+   */
   getSubRows?: (row: TData, index: number) => TData[] | undefined
   /** Controlled expanded rows. */
   expanded?: ExpandedState
@@ -282,9 +285,14 @@ export function useDataGrid<TData extends RowData>({
     ],
   )
 
+  const treeData = useMemo(
+    () => (enableExpanding && getSubRows ? [...data] : data),
+    [data, enableExpanding, getSubRows],
+  )
+
   const table = useTable<DataGridFeatures, TData>({
     features: dataGridFeatures,
-    data,
+    data: treeData,
     columns,
     defaultColumn,
     getRowId,

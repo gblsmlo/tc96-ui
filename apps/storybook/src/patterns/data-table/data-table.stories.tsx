@@ -719,6 +719,8 @@ const expandingColumns: DataTableColumnDef<QueueTask>[] = [
 
 const onExpandedChange = fn()
 
+const subtasksOf = (task: QueueTask) => task.subtasks
+
 function QueueTable({
   expanded,
   onExpandedChange,
@@ -734,7 +736,7 @@ function QueueTable({
     enableExpanding: true,
     enablePagination: pageSize !== undefined,
     getRowId: (task) => task.id,
-    getSubRows: (task) => task.subtasks,
+    getSubRows: subtasksOf,
     pageSize,
     ...(expanded ? { expanded } : {}),
     ...(onExpandedChange ? { onExpandedChange } : {}),
@@ -778,6 +780,49 @@ export const ExpandingKeepsTheTableRole: Story = {
       await expect(row).not.toHaveAttribute('aria-level')
       await expect(row).not.toHaveAttribute('aria-expanded')
     }
+  },
+}
+
+function SwappableSubRowsTable() {
+  const [withSubTasks, setWithSubTasks] = useState(true)
+  const getSubRows = useCallback(
+    (task: QueueTask) => (withSubTasks ? task.subtasks : undefined),
+    [withSubTasks],
+  )
+  const { table } = useDataTable<QueueTask>({
+    columns: expandingColumns,
+    data: queue,
+    enableExpanding: true,
+    getRowId: (task) => task.id,
+    getSubRows,
+  })
+
+  return (
+    <>
+      <Button onClick={() => setWithSubTasks(false)} type="button">
+        Remover subtarefas
+      </Button>
+      <DataTable aria-label="Fila de tarefas" table={table} />
+    </>
+  )
+}
+
+export const ANewGetSubRowsRebuildsTheTree: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <SwappableSubRowsTable />,
+  play: async ({ canvasElement }) => {
+    const table = expandingTableOf(canvasElement)
+    await expect(
+      within(table).getAllByRole('button', { name: /^Expandir subtarefas/ }),
+    ).toHaveLength(2)
+    await userEvent.click(
+      within(canvasElement).getByRole('button', { name: 'Remover subtarefas' }),
+    )
+    await waitFor(() =>
+      expect(
+        within(table).queryAllByRole('button', { name: /subtarefas/ }),
+      ).toHaveLength(0),
+    )
   },
 }
 

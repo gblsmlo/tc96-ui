@@ -37,6 +37,7 @@ import type {
 } from '../types'
 import { DataGridAddRow } from './data-grid-add-row'
 import { DataGridBody } from './data-grid-body'
+import type { DataGridColumnMenuLabels } from './data-grid-column-menu'
 import { DataGridFooter } from './data-grid-footer'
 import type { DataGridGroupCellContext } from './data-grid-group-row'
 import { DataGridHeaderRows } from './data-grid-header-rows'
@@ -141,6 +142,11 @@ export interface DataGridProps<TData extends RowData> {
    */
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
   /**
+   * Texts of the column header menu and its trigger. Each one defaults to its
+   * pt-BR text.
+   */
+  columnMenuLabels?: DataGridColumnMenuLabels
+  /**
    * Called once per drop with the move when a row is dragged by a
    * `createRowDragColumn` handle. The consumer reorders `data`; the grid never
    * does.
@@ -210,6 +216,7 @@ export function DataGrid<TData extends RowData>({
   onCollapsedGroupIdsChange,
   renderGroupCell,
   getGroupToggleLabel,
+  columnMenuLabels,
   onRowMove,
   rowDragAnnouncements,
   getRowSelected,
@@ -405,6 +412,7 @@ export function DataGrid<TData extends RowData>({
       >
         <DataGridHeaderRows
           columnLayouts={columnLayouts}
+          columnMenuLabels={columnMenuLabels}
           fillColumnId={fillColumnId}
           table={table}
         />
