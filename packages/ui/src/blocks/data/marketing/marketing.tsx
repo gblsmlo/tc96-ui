@@ -1,8 +1,8 @@
 'use client'
 
-import { DataGrid } from '@tc96/ui/patterns/data-grid/components/data-grid'
 import { DataGridPagination } from '@tc96/ui/patterns/data-grid/components/data-grid-pagination'
-import { useDataGrid } from '@tc96/ui/patterns/data-grid/hooks/use-data-grid'
+import { DataTable } from '@tc96/ui/patterns/data-table/data-table'
+import { useDataTable } from '@tc96/ui/patterns/data-table/use-data-table'
 import {
   CollectionToolbarHeading,
   CollectionToolbarTitle,
@@ -10,43 +10,41 @@ import {
 import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import {
   createTableFormatter,
-  defaultGridLocale,
-} from '../../shared/grid/format'
-import { GridFrame } from '../../shared/grid/grid-frame'
-import { gridLoadState } from '../../shared/grid/grid-load-state'
+  defaultTableLocale,
+} from '../shared/table/format'
+import { TableFrame } from '../shared/table/table-frame'
+import { tableLoadState } from '../shared/table/table-load-state'
 import {
   pageSizeChoices,
   sortFromSorting,
   sortingFromSort,
   visibilityFromState,
-} from '../../shared/grid/grid-state'
-import { GridToolbar } from '../../shared/grid/grid-toolbar'
-import { resolveMarketing1Labels } from './labels'
-import { createMarketing1Columns } from './marketing-1-columns'
-import { Marketing1Kpis } from './marketing-1-kpis'
-import { Marketing1Skeleton } from './marketing-1-skeleton'
-import { Marketing1Toolbar } from './marketing-1-toolbar'
+} from '../shared/table/table-state'
+import { TableToolbar } from '../shared/table/table-toolbar'
+import { resolveMarketingLabels } from './labels'
+import { createMarketingColumns } from './marketing-columns'
+import { MarketingSkeleton } from './marketing-skeleton'
+import { MarketingToolbar } from './marketing-toolbar'
 import type {
-  Marketing1Campaign,
-  Marketing1ColumnVisibility,
-  Marketing1Props,
+  MarketingCampaign,
+  MarketingColumnVisibility,
+  MarketingProps,
 } from './types'
 
 const defaultPageSizeOptions = [10, 20, 50]
 
 /**
- * A campaign performance screen on the collection Data Grid: a toolbar that
- * carries the title, the count and the period, the search, one Configurações
- * menu and the Exportar and Nova campanha buttons, a band of six indicators
- * below it, and a grid with the spend, the conversions, an in-cell trend line,
- * the CPA, the ROAS against its target and the share of new buyers. Reach for
- * it on an analytics screen where each row carries several metrics to compare.
+ * A campaign performance screen on the collection Data Table, a semantic
+ * `<table>`: a toolbar that carries the title, the count and the period, the
+ * search, one Configurações menu and the Exportar and Nova campanha buttons, and
+ * a table with the spend, the conversions, an in-cell trend line, the CPA, the
+ * ROAS against its target and the share of new buyers. Reach for it on an
+ * analytics screen where each row carries several metrics to compare.
  *
  * It is a section, not a page: it renders no `main` landmark. Numbers arrive
- * raw and are formatted with `locale` and `currency`; the block sums nothing,
- * so the indicator band comes from `summary`.
+ * raw and are formatted with `locale` and `currency`; the block sums nothing.
  */
-export function Marketing1({
+export function Marketing({
   campaigns,
   className,
   columnVisibility,
@@ -54,7 +52,7 @@ export function Marketing1({
   density = 'tall',
   error,
   labels: labelsProp,
-  locale = defaultGridLocale,
+  locale = defaultTableLocale,
   onColumnVisibilityChange,
   onCreate,
   onDensityChange,
@@ -68,12 +66,8 @@ export function Marketing1({
   period,
   rowActions,
   sort,
-  summary,
-}: Readonly<Marketing1Props>) {
-  const labels = useMemo(
-    () => resolveMarketing1Labels(labelsProp),
-    [labelsProp],
-  )
+}: Readonly<MarketingProps>) {
+  const labels = useMemo(() => resolveMarketingLabels(labelsProp), [labelsProp])
   const formatter = useMemo(
     () => createTableFormatter({ currency, locale }),
     [currency, locale],
@@ -90,7 +84,7 @@ export function Marketing1({
   const hasRowMenu = Boolean(onRowAction)
   const columns = useMemo(
     () =>
-      createMarketing1Columns({
+      createMarketingColumns({
         formatter,
         labels,
         onRowAction: hasRowMenu ? handleRowAction : undefined,
@@ -103,21 +97,20 @@ export function Marketing1({
     () => (sort === undefined ? undefined : sortingFromSort(sort)),
     [sort],
   )
-  const { table } = useDataGrid<Marketing1Campaign>({
+  const { table } = useDataTable<MarketingCampaign>({
     columns,
     data: campaigns,
     density,
     onDensityChange,
     enablePagination: true,
+    enableSorting: true,
     getRowId: (campaign) => campaign.id,
     pageSize,
     sorting: controlledSorting,
     onSortingChange: onSortChange
       ? (sorting) => onSortChange(sortFromSorting(sorting))
       : undefined,
-    columnVisibility: columnVisibility as
-      | Marketing1ColumnVisibility
-      | undefined,
+    columnVisibility: columnVisibility as MarketingColumnVisibility | undefined,
     onColumnVisibilityChange: onColumnVisibilityChange
       ? (visibility) =>
           onColumnVisibilityChange(visibilityFromState(visibility))
@@ -127,12 +120,12 @@ export function Marketing1({
     },
   })
 
-  const loadState = gridLoadState({
+  const loadState = tableLoadState({
     error,
     labels,
     onRetry,
     pending,
-    skeleton: <Marketing1Skeleton label={labels.loading} />,
+    skeleton: <MarketingSkeleton label={labels.loading} />,
   })
 
   const activeInView = table
@@ -148,13 +141,13 @@ export function Marketing1({
   )
 
   return (
-    <GridFrame
+    <TableFrame
       className={className}
-      data-block="marketing-1"
+      data-block="marketing"
       title={labels.title}
       toolbar={
         loadState ? (
-          <GridToolbar
+          <TableToolbar
             aria-label={labels.toolbar}
             left={
               <CollectionToolbarHeading>
@@ -163,7 +156,7 @@ export function Marketing1({
             }
           />
         ) : (
-          <Marketing1Toolbar
+          <MarketingToolbar
             description={description}
             labels={labels}
             onCreate={onCreate}
@@ -174,27 +167,19 @@ export function Marketing1({
       }
     >
       {loadState ?? (
-        <>
-          <Marketing1Kpis
-            formatter={formatter}
-            labels={labels}
-            summary={summary}
-            total={campaigns.length}
-          />
-          <DataGrid
+        <div className="grid gap-2">
+          <DataTable
             aria-label={labels.title}
             emptyMessage={labels.empty}
-            footer={
-              <DataGridPagination
-                pageSizeLabel={labels.pageSize}
-                pageSizeOptions={pageSizeChoices(pageSizeOptions, pageSize)}
-                table={table}
-              />
-            }
             table={table}
           />
-        </>
+          <DataGridPagination
+            pageSizeLabel={labels.pageSize}
+            pageSizeOptions={pageSizeChoices(pageSizeOptions, pageSize)}
+            table={table}
+          />
+        </div>
       )}
-    </GridFrame>
+    </TableFrame>
   )
 }

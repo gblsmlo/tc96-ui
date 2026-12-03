@@ -1,12 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Marketing2 } from '@tc96/ui/blocks/data/marketing/marketing-2'
+import { Marketing } from '@tc96/ui/blocks/data/marketing'
 import { fn } from 'storybook/test'
-import {
-  campaigns,
-  pageSizeOptions,
-  period,
-  summary,
-} from '../fixtures/marketing-2.ts'
+import { campaigns, pageSizeOptions, period } from './fixtures/marketing.ts'
 
 const meta = {
   args: {
@@ -15,17 +10,16 @@ const meta = {
     pageSize: 8,
     pageSizeOptions,
     period,
-    summary,
   },
-  component: Marketing2,
+  component: Marketing,
   parameters: { layout: 'padded' },
-  title: 'Blocks/Data/Marketing/Marketing2',
-} satisfies Meta<typeof Marketing2>
+  title: 'Blocks/Data/Marketing',
+} satisfies Meta<typeof Marketing>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  name: 'Marketing2',
+  name: 'Marketing',
 }

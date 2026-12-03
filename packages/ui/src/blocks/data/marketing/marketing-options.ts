@@ -1,15 +1,15 @@
 import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
-import type { Marketing2Status } from './types'
+import type { MarketingStatus } from './types'
 
-export const marketing2Statuses: readonly Marketing2Status[] = [
+export const marketingStatuses: readonly MarketingStatus[] = [
   'active',
   'learning',
   'paused',
   'ended',
 ]
 
-export const marketing2StatusAppearance =
-  defineStatusAppearance<Marketing2Status>({
+export const marketingStatusAppearance =
+  defineStatusAppearance<MarketingStatus>({
     active: 'in-progress',
     ended: 'done',
     learning: 'in-review',

@@ -6,18 +6,18 @@ import type {
   TableLoadProps,
   TableSettingsLabels,
   TableSort,
-} from '../../shared/table/types'
+} from '../shared/table/types'
 
-export type Marketing2Channel =
+export type MarketingChannel =
   | 'display'
   | 'email'
   | 'search'
   | 'social'
   | 'video'
 
-export type Marketing2Status = 'active' | 'ended' | 'learning' | 'paused'
+export type MarketingStatus = 'active' | 'ended' | 'learning' | 'paused'
 
-export type Marketing2ToggleColumnId =
+export type MarketingToggleColumnId =
   | 'conversions'
   | 'cpa'
   | 'newBuyers'
@@ -26,12 +26,9 @@ export type Marketing2ToggleColumnId =
   | 'status'
   | 'trend'
 
-export type Marketing2ColumnId =
-  | Marketing2ToggleColumnId
-  | 'actions'
-  | 'campaign'
+export type MarketingColumnId = MarketingToggleColumnId | 'actions' | 'campaign'
 
-export type Marketing2SortKey =
+export type MarketingSortKey =
   | 'campaign'
   | 'conversions'
   | 'cpa'
@@ -40,11 +37,11 @@ export type Marketing2SortKey =
   | 'spend'
   | 'status'
 
-export type Marketing2DeltaDirection = 'down' | 'flat' | 'up'
+export type MarketingDeltaDirection = 'down' | 'flat' | 'up'
 
-export interface Marketing2Campaign {
+export interface MarketingCampaign {
   budget: number
-  channel: Marketing2Channel
+  channel: MarketingChannel
   conversions: number
   conversionsDelta: number
   country: string
@@ -57,122 +54,98 @@ export interface Marketing2Campaign {
   roas: number
   roasTarget: number
   spend: number
-  status: Marketing2Status
+  status: MarketingStatus
   trend: number[]
 }
 
-export type Marketing2Density = NonNullable<
-  UseDataTableOptions<Marketing2Campaign>['density']
+export type MarketingDensity = NonNullable<
+  UseDataTableOptions<MarketingCampaign>['density']
 >
 
-export interface Marketing2Summary {
-  averageCpa: number
-  averageCpaDelta: number
-  averageRoas: number
-  belowTarget: number
-  budget: number
-  conversions: number
-  conversionsDelta: number
-  ctr: number
-  impressions: number
-  roasTarget: number
-  spend: number
-}
-
-export interface Marketing2Period {
+export interface MarketingPeriod {
   from: string
   to: string
 }
 
-export interface Marketing2RowAction {
+export interface MarketingRowAction {
   destructive?: boolean
   id: string
   label: string
 }
 
-export type Marketing2Sort = TableSort<Marketing2SortKey>
+export type MarketingSort = TableSort<MarketingSortKey>
 
-export type Marketing2ColumnVisibility =
-  TableColumnVisibility<Marketing2ToggleColumnId>
+export type MarketingColumnVisibility =
+  TableColumnVisibility<MarketingToggleColumnId>
 
-export interface Marketing2Labels extends TableLoadLabels, TableSettingsLabels {
-  channels: Record<Marketing2Channel, string>
+export interface MarketingLabels extends TableLoadLabels, TableSettingsLabels {
+  channels: Record<MarketingChannel, string>
   clearFilters: string
-  columns: Record<Marketing2ColumnId, string>
+  columns: Record<MarketingColumnId, string>
   columnsMenu: string
   create: string
-  ctr: (percent: string) => string
-  delta: (direction: Marketing2DeltaDirection, favorable: boolean) => string
+  delta: (direction: MarketingDeltaDirection, favorable: boolean) => string
   density: string
   display: string
   empty: string
   export: string
   filterAll: string
   filters: string
-  kpiBelowTarget: string
-  kpiConversions: string
-  kpiCpa: string
-  kpiImpressions: string
-  kpiRoas: string
-  kpiSpend: string
-  kpis: string
   newBuyersShare: (percent: string) => string
   ofBudget: (percent: string) => string
-  ofCampaigns: (total: number) => string
   pageSize: string
   period: (from: string, to: string) => string
   roasOfTarget: (value: string, target: string) => string
-  roasTarget: (target: string) => string
   rowActionsFor: (campaign: string) => string
   search: string
   settings: string
   sortBy: string
-  statuses: Record<Marketing2Status, string>
+  statuses: Record<MarketingStatus, string>
   subtitle: (total: number, active: number, period: string) => string
   title: string
   toolbar: string
   trendSummary: (from: string, to: string) => string
 }
 
-export type Marketing2LabelsOverride = Partial<
-  Omit<Marketing2Labels, 'channels' | 'columns' | 'densities' | 'statuses'>
+export type MarketingLabelsOverride = Partial<
+  Omit<MarketingLabels, 'channels' | 'columns' | 'densities' | 'statuses'>
 > & {
-  channels?: Partial<Marketing2Labels['channels']>
-  columns?: Partial<Marketing2Labels['columns']>
-  densities?: Partial<Marketing2Labels['densities']>
-  statuses?: Partial<Marketing2Labels['statuses']>
+  channels?: Partial<MarketingLabels['channels']>
+  columns?: Partial<MarketingLabels['columns']>
+  densities?: Partial<MarketingLabels['densities']>
+  statuses?: Partial<MarketingLabels['statuses']>
 }
 
-export interface Marketing2Props extends TableFormatProps, TableLoadProps {
+export interface MarketingProps extends TableFormatProps, TableLoadProps {
   /** The rows. Keep the array stable between renders. */
-  campaigns: Marketing2Campaign[]
+  campaigns: MarketingCampaign[]
   /** Merged into the root classes. */
   className?: string
   /**
    * Controls the visible columns; a column is hidden only when its value is
    * `false`.
    */
-  columnVisibility?: Marketing2ColumnVisibility
+  columnVisibility?: MarketingColumnVisibility
   /** The row height. Controlled only with `onDensityChange`. */
-  density?: Marketing2Density
+  density?: MarketingDensity
   /**
    * Overrides the texts of the block; `channels`, `columns`, `densities` and
    * `statuses` merge key by key. Keep the object stable, because the columns
    * are rebuilt when it changes.
    */
-  labels?: Marketing2LabelsOverride
+  labels?: MarketingLabelsOverride
   /** Called once per change, from the Colunas submenu. */
-  onColumnVisibilityChange?: (visibility: Marketing2ColumnVisibility) => void
+  onColumnVisibilityChange?: (visibility: MarketingColumnVisibility) => void
   /** The Nova campanha button renders only with it. */
   onCreate?: () => void
   /** Called when the Altura das linhas submenu changes the density. */
-  onDensityChange?: (density: Marketing2Density) => void
+  onDensityChange?: (density: MarketingDensity) => void
   /** The Exportar button renders only with it. */
   onExport?: () => void
   /** The menu column renders only with `rowActions` and this callback. */
   onRowAction?: (actionId: string, campaignId: string) => void
   /** Called once per sort change, from the Ordenação submenu. */
-  onSortChange?: (sort: Marketing2Sort | null) => void
+  onSortChange?: (sort: MarketingSort | null) => void
   /** Initial rows per page of the footer. */
   pageSize?: number
   /**
@@ -181,11 +154,9 @@ export interface Marketing2Props extends TableFormatProps, TableLoadProps {
    */
   pageSizeOptions?: readonly number[]
   /** ISO dates shown in the subtitle. */
-  period: Marketing2Period
+  period: MarketingPeriod
   /** The items of the row menu. */
-  rowActions?: Marketing2RowAction[]
+  rowActions?: MarketingRowAction[]
   /** Controls the sort. Without it the table sorts locally. */
-  sort?: Marketing2Sort | null
-  /** The six indicators, already aggregated by the app. */
-  summary: Marketing2Summary
+  sort?: MarketingSort | null
 }

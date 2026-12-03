@@ -17,18 +17,15 @@ import {
   ViewSettings,
   ViewSettingsSection,
 } from '@tc96/ui/patterns/view-settings/components'
-import {
-  TableToolbar,
-  TableToolbarButton,
-} from '../../shared/table/table-toolbar'
-import { marketing2Statuses } from './marketing-2-options'
-import type { Marketing2Campaign, Marketing2Labels } from './types'
+import { TableToolbar, TableToolbarButton } from '../shared/table/table-toolbar'
+import { marketingStatuses } from './marketing-options'
+import type { MarketingCampaign, MarketingLabels } from './types'
 
-export interface Marketing2ToolbarProps {
+export interface MarketingToolbarProps {
   /** Description shown under the title in the toolbar heading. */
   description: string
   /** Resolved texts of the block, with every key present. */
-  labels: Marketing2Labels
+  labels: MarketingLabels
   /** Renders the primary create button; called when it is pressed. */
   onCreate?: () => void
   /** The Exportar button renders only with it. */
@@ -37,21 +34,21 @@ export interface Marketing2ToolbarProps {
    * The table instance whose sort, columns, density and filters the toolbar
    * menus read and change.
    */
-  table: DataTableTable<Marketing2Campaign>
+  table: DataTableTable<MarketingCampaign>
 }
 
 /**
- * Toolbar of `Marketing2`: the heading on the left and the controls (search,
+ * Toolbar of `Marketing`: the heading on the left and the controls (search,
  * view settings menu and the action buttons) on the right. The block builds it
  * from its own props, so it is not meant to be mounted alone.
  */
-export function Marketing2Toolbar({
+export function MarketingToolbar({
   description,
   labels,
   onCreate,
   onExport,
   table,
-}: Readonly<Marketing2ToolbarProps>) {
+}: Readonly<MarketingToolbarProps>) {
   const statusColumn = table.getColumn('status')
 
   return (
@@ -107,7 +104,7 @@ export function Marketing2Toolbar({
                   statusColumn?.setFilterValue(value || undefined)
                   table.setPageIndex(0)
                 }}
-                options={marketing2Statuses.map(
+                options={marketingStatuses.map(
                   (status) => [status, labels.statuses[status]] as const,
                 )}
                 value={String(statusColumn?.getFilterValue() ?? '')}

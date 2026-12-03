@@ -6,10 +6,10 @@ import {
 import {
   defaultTableLoadLabels,
   defaultTableSettingsLabels,
-} from '../../shared/table/labels'
-import type { Marketing2Labels, Marketing2LabelsOverride } from './types'
+} from '../shared/table/labels'
+import type { MarketingLabels, MarketingLabelsOverride } from './types'
 
-export const defaultMarketing2Labels: Marketing2Labels = {
+export const defaultMarketingLabels: MarketingLabels = {
   ...defaultTableLoadLabels,
   ...defaultTableSettingsLabels,
   channels: {
@@ -33,7 +33,6 @@ export const defaultMarketing2Labels: Marketing2Labels = {
   },
   columnsMenu: viewSettingsLabels.columns,
   create: 'Nova campanha',
-  ctr: (percent) => `CTR ${percent}`,
   delta: (direction, favorable) =>
     direction === 'flat'
       ? 'Sem variação'
@@ -45,21 +44,12 @@ export const defaultMarketing2Labels: Marketing2Labels = {
   export: 'Exportar',
   filterAll: 'Todos',
   filters: viewSettingsLabels.filters,
-  kpiBelowTarget: 'Abaixo da meta',
-  kpiConversions: 'Conversões',
-  kpiCpa: 'CPA médio',
-  kpiImpressions: 'Impressões',
-  kpiRoas: 'ROAS médio',
-  kpiSpend: 'Investimento',
-  kpis: 'Indicadores da campanha',
   loading: 'Carregando campanhas',
   newBuyersShare: (percent) => `${percent} de novos compradores`,
   ofBudget: (percent) => `${percent} do orçamento`,
-  ofCampaigns: (total) => `de ${total} campanhas`,
   pageSize: 'Linhas por página',
   period: (from, to) => `${from} a ${to}`,
   roasOfTarget: (value, target) => `ROAS ${value}, meta ${target}`,
-  roasTarget: (target) => `meta ${target}`,
   rowActionsFor: (campaign) => `Ações de ${campaign}`,
   search: 'Buscar campanhas',
   settings: 'Configurações',
@@ -77,15 +67,15 @@ export const defaultMarketing2Labels: Marketing2Labels = {
   trendSummary: (from, to) => `Tendência de ${from} para ${to} no período`,
 }
 
-export function resolveMarketing2Labels(
-  labels: Marketing2LabelsOverride | undefined,
-): Marketing2Labels {
+export function resolveMarketingLabels(
+  labels: MarketingLabelsOverride | undefined,
+): MarketingLabels {
   return {
-    ...defaultMarketing2Labels,
+    ...defaultMarketingLabels,
     ...labels,
-    channels: { ...defaultMarketing2Labels.channels, ...labels?.channels },
-    columns: { ...defaultMarketing2Labels.columns, ...labels?.columns },
-    densities: { ...defaultMarketing2Labels.densities, ...labels?.densities },
-    statuses: { ...defaultMarketing2Labels.statuses, ...labels?.statuses },
+    channels: { ...defaultMarketingLabels.channels, ...labels?.channels },
+    columns: { ...defaultMarketingLabels.columns, ...labels?.columns },
+    densities: { ...defaultMarketingLabels.densities, ...labels?.densities },
+    statuses: { ...defaultMarketingLabels.statuses, ...labels?.statuses },
   }
 }

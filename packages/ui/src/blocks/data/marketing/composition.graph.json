@@ -1,10 +1,10 @@
 {
-  "block": "data/marketing/marketing-2",
+  "block": "data/marketing",
   "domains": ["saas"],
   "nodes": [
     {
-      "id": "Marketing2",
-      "from": "@tc96/ui/blocks/data/marketing/marketing-2"
+      "id": "Marketing",
+      "from": "@tc96/ui/blocks/data/marketing"
     },
     {
       "id": "CollectionToolbarDescription",
@@ -61,61 +61,61 @@
   ],
   "edges": [
     {
-      "parent": "Marketing2",
+      "parent": "Marketing",
       "child": "CollectionToolbarHeading",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Marketing2",
+      "parent": "Marketing",
       "child": "DataGridDensitySubmenu",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Marketing2",
+      "parent": "Marketing",
       "child": "DataGridPagination",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Marketing2",
+      "parent": "Marketing",
       "child": "DataGridSearch",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Marketing2",
+      "parent": "Marketing",
       "child": "DataGridSortSubmenu",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Marketing2",
+      "parent": "Marketing",
       "child": "DataTable",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Marketing2",
+      "parent": "Marketing",
       "child": "DataTableColumnsSubmenu",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Marketing2",
+      "parent": "Marketing",
       "child": "ViewSettings",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Marketing2",
+      "parent": "Marketing",
       "child": "Button",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Marketing2",
+      "parent": "Marketing",
       "child": "IconFrame",
       "slot": "children",
       "cardinality": "one"
@@ -139,5 +139,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-data-marketing-marketing2--default"
+  "reference": "blocks-data-marketing--default"
 }

@@ -11,13 +11,13 @@ import {
 import { IconFrame } from '@tc96/ui/icon-frame'
 import { cn } from '@tc96/utils'
 import type { ComponentType } from 'react'
-import type { TableFormatter } from '../../shared/table/format'
+import type { TableFormatter } from '../shared/table/format'
 import { buildSparklinePath } from './sparkline'
 import type {
-  Marketing2Campaign,
-  Marketing2Channel,
-  Marketing2DeltaDirection,
-  Marketing2Labels,
+  MarketingCampaign,
+  MarketingChannel,
+  MarketingDeltaDirection,
+  MarketingLabels,
 } from './types'
 
 const channelIcons = {
@@ -27,7 +27,7 @@ const channelIcons = {
   social: UsersThreeIcon,
   video: PlayIcon,
 } as const satisfies Record<
-  Marketing2Channel,
+  MarketingChannel,
   ComponentType<{ 'aria-hidden'?: 'true' }>
 >
 
@@ -54,7 +54,7 @@ export const countryFlag = (code: string): string =>
         .join('')
     : ''
 
-export const deltaDirection = (value: number): Marketing2DeltaDirection =>
+export const deltaDirection = (value: number): MarketingDeltaDirection =>
   value > 0 ? 'up' : value < 0 ? 'down' : 'flat'
 
 /**
@@ -66,9 +66,9 @@ export function CampaignCell({
   labels,
 }: Readonly<{
   /** The campaign row the cell renders. */
-  campaign: Marketing2Campaign
+  campaign: MarketingCampaign
   /** Resolved texts of the block, with every key present. */
-  labels: Marketing2Labels
+  labels: MarketingLabels
 }>) {
   const Icon = channelIcons[campaign.channel]
 
@@ -112,7 +112,7 @@ export function DeltaText({
    */
   formatter: TableFormatter
   /** Resolved texts of the block, with every key present. */
-  labels: Marketing2Labels
+  labels: MarketingLabels
   /** Raw ratio of change; the sign picks the arrow. */
   value: number
 }>) {
@@ -158,7 +158,7 @@ export function MetricWithDelta({
    */
   formatter: TableFormatter
   /** Resolved texts of the block, with every key present. */
-  labels: Marketing2Labels
+  labels: MarketingLabels
   /** The formatted figure shown above the change. */
   value: string
 }>) {
@@ -182,14 +182,14 @@ export function SpendCell({
   labels,
 }: Readonly<{
   /** The campaign row the cell renders. */
-  campaign: Marketing2Campaign
+  campaign: MarketingCampaign
   /**
    * Formatter for numbers, currency, percentages and dates, built from `locale`
    * and `currency`.
    */
   formatter: TableFormatter
   /** Resolved texts of the block, with every key present. */
-  labels: Marketing2Labels
+  labels: MarketingLabels
 }>) {
   return (
     <span className="grid justify-items-end">
@@ -221,7 +221,7 @@ export function Sparkline({
    */
   formatter: TableFormatter
   /** Resolved texts of the block, with every key present. */
-  labels: Marketing2Labels
+  labels: MarketingLabels
   /** The values of the trend line, in time order. */
   points: readonly number[]
 }>) {
@@ -264,14 +264,14 @@ export function RoasCell({
   labels,
 }: Readonly<{
   /** The campaign row the cell renders. */
-  campaign: Marketing2Campaign
+  campaign: MarketingCampaign
   /**
    * Formatter for numbers, currency, percentages and dates, built from `locale`
    * and `currency`.
    */
   formatter: TableFormatter
   /** Resolved texts of the block, with every key present. */
-  labels: Marketing2Labels
+  labels: MarketingLabels
 }>) {
   const scale = Math.max(campaign.roas, campaign.roasTarget, 1) * 1.25
   const value = `${formatter.number(campaign.roas, 1)}x`
@@ -319,7 +319,7 @@ export function ShareCell({
    */
   formatter: TableFormatter
   /** Resolved texts of the block, with every key present. */
-  labels: Marketing2Labels
+  labels: MarketingLabels
   /** Share from 0 to 1 drawn as the bar and written as a percentage. */
   ratio: number
 }>) {

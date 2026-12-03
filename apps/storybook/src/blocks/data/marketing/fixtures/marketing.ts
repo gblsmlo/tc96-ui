@@ -1,14 +1,13 @@
 import type {
-  Marketing1Campaign,
-  Marketing1Channel,
-  Marketing1ColumnVisibility,
-  Marketing1Density,
-  Marketing1Period,
-  Marketing1RowAction,
-  Marketing1Sort,
-  Marketing1Status,
-  Marketing1Summary,
-} from '@tc96/ui/blocks/data/marketing/marketing-1'
+  MarketingCampaign,
+  MarketingChannel,
+  MarketingColumnVisibility,
+  MarketingDensity,
+  MarketingPeriod,
+  MarketingRowAction,
+  MarketingSort,
+  MarketingStatus,
+} from '@tc96/ui/blocks/data/marketing'
 
 const trendOf = (seed: number, slope: number) =>
   Array.from({ length: 14 }, (_, index) =>
@@ -20,10 +19,10 @@ const trendOf = (seed: number, slope: number) =>
 type Row = readonly [
   id: string,
   name: string,
-  channel: Marketing1Channel,
+  channel: MarketingChannel,
   country: string,
   objective: string,
-  status: Marketing1Status,
+  status: MarketingStatus,
   spend: number,
   budget: number,
   conversions: number,
@@ -255,7 +254,7 @@ const rows: readonly Row[] = [
   ],
 ]
 
-export const campaigns: Marketing1Campaign[] = rows.map(
+export const campaigns: MarketingCampaign[] = rows.map(
   (
     [
       id,
@@ -296,25 +295,11 @@ export const campaigns: Marketing1Campaign[] = rows.map(
   }),
 )
 
-export const summary: Marketing1Summary = {
-  averageCpa: 41.62,
-  averageCpaDelta: -0.018,
-  averageRoas: 4.6,
-  belowTarget: 6,
-  budget: 366500,
-  conversions: 7060,
-  conversionsDelta: 0.047,
-  ctr: 0.0312,
-  impressions: 12480000,
-  roasTarget: 4.5,
-  spend: 293400,
-}
+export const period: MarketingPeriod = { from: '2026-09-06', to: '2026-10-05' }
 
-export const period: Marketing1Period = { from: '2026-09-06', to: '2026-10-05' }
+export const initialSort: MarketingSort = { direction: 'desc', key: 'spend' }
 
-export const initialSort: Marketing1Sort = { direction: 'desc', key: 'spend' }
-
-export const rowActions: Marketing1RowAction[] = [
+export const rowActions: MarketingRowAction[] = [
   { id: 'open', label: 'Abrir campanha' },
   { id: 'duplicate', label: 'Duplicar' },
   { destructive: true, id: 'pause', label: 'Pausar' },
@@ -322,13 +307,13 @@ export const rowActions: Marketing1RowAction[] = [
 
 export const pageSizeOptions = [4, 8, 12]
 
-export interface Marketing1ViewSettings {
-  columnVisibility: Marketing1ColumnVisibility
-  density: Marketing1Density
-  sort: Marketing1Sort | null
+export interface MarketingViewSettings {
+  columnVisibility: MarketingColumnVisibility
+  density: MarketingDensity
+  sort: MarketingSort | null
 }
 
-export const factorySettings: Marketing1ViewSettings = {
+export const factorySettings: MarketingViewSettings = {
   columnVisibility: {},
   density: 'tall',
   sort: initialSort,

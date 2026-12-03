@@ -1,15 +1,14 @@
 import { Skeleton } from '@tc96/ui/skeleton'
-import { TableLoadSkeleton } from '../../shared/table/table-load-state'
+import { TableLoadSkeleton } from '../shared/table/table-load-state'
 
-const kpis = ['a', 'b', 'c', 'd', 'e', 'f']
 const rows = ['a', 'b', 'c', 'd', 'e', 'f']
 
 /**
- * Loading placeholder of `Marketing2`: skeleton shapes laid out like its
- * content, announced to screen readers with `label`. `Marketing2` renders it
+ * Loading placeholder of `Marketing`: skeleton shapes laid out like its
+ * content, announced to screen readers with `label`. `Marketing` renders it
  * while `pending` is set.
  */
-export function Marketing2Skeleton({
+export function MarketingSkeleton({
   label,
 }: Readonly<{
   /**
@@ -20,15 +19,6 @@ export function Marketing2Skeleton({
 }>) {
   return (
     <TableLoadSkeleton className="grid gap-4" label={label}>
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-3 xl:grid-cols-6">
-        {kpis.map((id) => (
-          <div className="grid gap-2 bg-background p-4" key={id}>
-            <Skeleton className="h-3 w-16" />
-            <Skeleton className="h-6 w-24" />
-            <Skeleton className="h-3 w-20" />
-          </div>
-        ))}
-      </div>
       <div className="flex items-center justify-between gap-2">
         <Skeleton className="h-8 w-64 max-w-full" />
         <Skeleton className="h-8 w-56" />

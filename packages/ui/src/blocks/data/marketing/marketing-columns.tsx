@@ -1,12 +1,12 @@
 import { DotsThreeIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
-import type { UseDataGridOptions } from '@tc96/ui/patterns/data-grid/hooks/use-data-grid'
-import type { GridFormatter } from '../../shared/grid/format'
+import type { DataTableColumnDef } from '@tc96/ui/patterns/data-table/data-table-features'
 import {
   DataSelect,
   dataSelectOptions,
-} from '../../shared/properties/data-properties'
+} from '../shared/properties/data-properties'
+import type { TableFormatter } from '../shared/table/format'
 import {
   CampaignCell,
   MetricWithDelta,
@@ -14,40 +14,40 @@ import {
   ShareCell,
   Sparkline,
   SpendCell,
-} from './marketing-1-cells'
+} from './marketing-cells'
 import {
-  marketing1StatusAppearance,
-  marketing1Statuses,
-} from './marketing-1-options'
+  marketingStatusAppearance,
+  marketingStatuses,
+} from './marketing-options'
 import type {
-  Marketing1Campaign,
-  Marketing1ColumnId,
-  Marketing1Labels,
-  Marketing1RowAction,
+  MarketingCampaign,
+  MarketingColumnId,
+  MarketingLabels,
+  MarketingRowAction,
 } from './types'
 
-export interface Marketing1ColumnsInput {
-  formatter: GridFormatter
-  labels: Marketing1Labels
+export interface MarketingColumnsInput {
+  formatter: TableFormatter
+  labels: MarketingLabels
   onRowAction?: (actionId: string, campaignId: string) => void
-  rowActions?: Marketing1RowAction[]
+  rowActions?: MarketingRowAction[]
 }
 
-export function createMarketing1Columns({
+export function createMarketingColumns({
   formatter,
   labels,
   onRowAction,
   rowActions,
-}: Readonly<Marketing1ColumnsInput>): UseDataGridOptions<Marketing1Campaign>['columns'] {
-  const title = (id: Marketing1ColumnId) => labels.columns[id]
+}: Readonly<MarketingColumnsInput>): DataTableColumnDef<MarketingCampaign>[] {
+  const title = (id: MarketingColumnId) => labels.columns[id]
   const statusOptions = dataSelectOptions(
-    marketing1Statuses,
+    marketingStatuses,
     labels.statuses,
-    marketing1StatusAppearance,
+    marketingStatusAppearance,
   )
   const hasRowMenu = Boolean(onRowAction && rowActions?.length)
 
-  const columns: UseDataGridOptions<Marketing1Campaign>['columns'] = [
+  const columns: DataTableColumnDef<MarketingCampaign>[] = [
     {
       accessorFn: (campaign) => campaign.name,
       cell: ({ row }) => (
