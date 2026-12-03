@@ -138,6 +138,7 @@ export function SheetPopup({
             <SheetPrimitive.Close
               aria-label="Close"
               className="absolute end-2 top-2"
+              data-slot="sheet-close-button"
               render={<Button size="icon" variant="ghost" />}
               {...closeProps}
             >
@@ -150,7 +151,7 @@ export function SheetPopup({
   );
 }
 
-/** Stacks the title and the description above the panel, with 24px of padding. Renders a `div`; change it with `render`. */
+/** Stacks the title and the description above the panel, with 24px of padding, widened at the end to clear the close button when `SheetPopup` shows it. Renders a `div`; change it with `render`. */
 export function SheetHeader({
   className,
   render,
@@ -158,7 +159,7 @@ export function SheetHeader({
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "flex flex-col gap-2 p-6 in-[[data-slot=sheet-popup]:has([data-slot=sheet-panel])]:pb-3 max-sm:pb-4",
+      "flex flex-col gap-2 p-6 in-[[data-slot=sheet-popup]:has([data-slot=sheet-panel])]:pb-3 in-[[data-slot=sheet-popup]:has(>[data-slot=sheet-close-button])]:pe-12 max-sm:pb-4",
       className,
     ),
     "data-slot": "sheet-header",

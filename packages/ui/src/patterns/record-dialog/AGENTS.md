@@ -35,11 +35,12 @@ Settling:
 Layout:
 
 - The submit sits outside the panel and points at the form with `form={id}`. Without `children` there is no panel, and an empty form still hosts the submit.
-- `stretchBody` replaces the COSS `DialogPanel`, which has no stretch support, with a shell-owned `div[data-slot=dialog-panel][data-stretch]`; the COSS scroll fade does not apply there. The default size then gets `sm:min-h-96` so there is height to stretch; `large` already has `sm:min-h-136`.
-- `bodyWidth="readable"` centers the form in a 672px column, not the panel, so the panel keeps scrolling at the popup's width. It is a prop, not a wrapper of one body, so every body in a `large` popup reuses it.
-- The `properties` bar is in the header, not in `children`, so it stays in view while the panel scrolls; it is outside the form, so its values live in consumer state (or `useRecordDraft`) and are read in `onSubmit`. Use it when the title is the dialog title. With an editable `RecordDialogHeadline` the bar goes in `RecordDialogBarShell` instead; `Inline` pins chips and `Row` pins one row per property to the bottom of a stretched body.
+- `stretchBody` replaces the COSS `DialogPanel`, which has no stretch support, with a shell-owned `div[data-slot=dialog-panel][data-stretch]`; the COSS scroll fade does not apply there. The default size then gets `sm:min-h-96` and `large` gets `sm:min-h-136`, so there is height to stretch. Without `stretchBody` every size follows its content, so a short body in a `large` popup leaves no empty band above the footer.
+- `bodyWidth="readable"` centers the form in a 672px column, not the panel, so the panel keeps scrolling at the popup's width. It is a prop, not a wrapper of one body, so every body in a `large` popup reuses it. The header's title group and property bar take the same column, so the trail and the form start at one left edge.
+- The `properties` bar is in the header, not in `children`, so it stays in view while the panel scrolls; it is outside the form, so its values live in consumer state (or `useRecordDraft`) and are read in `onSubmit`. It sits 8px under the heading (the header's own gap), the same distance as the bar of `RecordDialogBarShell` under the headline. Use it when the title is the dialog title. With an editable `RecordDialogHeadline` the bar goes in `RecordDialogBarShell` instead; `Inline` pins chips and `Row` pins one row per property to the bottom of a stretched body.
 - The shells put `headline` first and pin the properties, rows or bar after it; without `headline` (the `Layouts` formations, where `ComposedRecordDialog` renders it) the inline and row shells add `pt-3`.
-- The footer is `sm:items-center` so `footerStart` content lines up with the buttons.
+- The footer is `sm:items-center` so `footerStart` content lines up with the buttons. Below `sm` the footer stacks in reverse and `footerStart` takes `order-last`, so the create-more switch sits above the submit it changes.
+- With `submitOnModEnter` the submit trims its end padding so the key hint sits as far from the button's end as from its top and bottom.
 - Below `sm` the popup is full width whatever the size.
 
 Header and labels:
