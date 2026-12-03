@@ -1,0 +1,143 @@
+{
+  "block": "data/crm",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Crm",
+      "from": "@tc96/ui/blocks/data/crm"
+    },
+    {
+      "id": "ActionBar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionPagination",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "CollectionSearchField",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "TextProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SelectProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "TagsProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "CollectionToolbar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Alert",
+      "from": "@tc96/ui/alert"
+    },
+    {
+      "id": "Skeleton",
+      "from": "@tc96/ui/skeleton"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Crm",
+      "child": "ActionBar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Crm",
+      "child": "CollectionPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Crm",
+      "child": "CollectionSearchField",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Crm",
+      "child": "ViewSettingsSection",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm",
+      "child": "TextProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm",
+      "child": "SelectProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm",
+      "child": "TagsProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm",
+      "child": "CollectionToolbar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Crm",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm",
+      "child": "Alert",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Crm",
+      "child": "Skeleton",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-crm--default"
+}

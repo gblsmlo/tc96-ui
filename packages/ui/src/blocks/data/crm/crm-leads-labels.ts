@@ -1,0 +1,136 @@
+import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
+import type { CrmLeadsLabels, CrmLeadsLabelsOverride } from './types'
+
+export const defaultCrmLeadsLabels: CrmLeadsLabels = {
+  activeFilters: (count) =>
+    count === 1 ? 'Filtrar, 1 ativo' : `Filtrar, ${count} ativos`,
+  allTags: 'Todas as tags',
+  archive: 'Arquivar',
+  archivedOptions: {
+    exclude: 'Sem arquivados',
+    include: 'Com arquivados',
+    only: 'Só arquivados',
+  },
+  boardHasMore:
+    'Algumas etapas mostram só os primeiros leads. Filtre ou use a tabela para ver o resto.',
+  clearFilters: viewSettingsLabels.clearFilters,
+  clearSelection: 'Limpar seleção',
+  columns: {
+    contact: 'Contato',
+    nextAction: 'Próxima ação',
+    nextActionAt: propertyLabels.dueDate,
+    origin: 'Origem',
+    owner: propertyLabels.owner,
+    stage: propertyLabels.stage,
+    tags: propertyLabels.tags,
+    title: 'Lead',
+    value: 'Valor',
+  },
+  create: 'Novo lead',
+  createInStage: (stage) => `Novo lead em ${stage}`,
+  empty: 'Nenhum lead ainda.',
+  emptyColumn: 'Nenhum lead nesta etapa.',
+  errorDescription: 'Verifique sua conexão e tente novamente.',
+  errorTitle: 'Não foi possível listar os leads',
+  filter: 'Filtrar',
+  filterBy: {
+    archived: 'Arquivados',
+    origin: 'Origem',
+    owner: propertyLabels.owner,
+    stage: propertyLabels.stage,
+    tags: propertyLabels.tags,
+  },
+  filterProperties: viewSettingsLabels.filters,
+  group: 'Agrupar',
+  groupBy: viewSettingsLabels.groupBy,
+  groupings: {
+    origin: 'Origem',
+    owner: propertyLabels.owner,
+    stage: propertyLabels.stage,
+  },
+  layout: 'Visualização',
+  layoutBy: 'Exibir como',
+  loading: 'Carregando leads',
+  modes: { kanban: 'Quadro', table: 'Tabela' },
+  moveToStage: 'Mover para etapa',
+  noContact: '—',
+  noDeadline: '—',
+  noNextAction: 'Sem próxima ação',
+  noResult: 'Nenhum lead com esses filtros.',
+  noValue: 'Sem valor',
+  openRecord: (title) => `Abrir ${title}`,
+  origins: {
+    event: 'Evento',
+    'existing-client': 'Cliente atual',
+    other: 'Outro',
+    'paid-ads': 'Anúncios pagos',
+    referral: 'Indicação',
+    'social-media': 'Redes sociais',
+    website: 'Site',
+  },
+  pageRange: (first, last, total) =>
+    total === 0 ? '0 de 0' : `${first}–${last} de ${total}`,
+  pagination: 'Paginação de leads',
+  paginationButtons: {
+    first: 'Primeira página',
+    last: 'Última página',
+    next: 'Próxima página',
+    previous: 'Página anterior',
+  },
+  retry: 'Tentar novamente',
+  savedViews: {
+    create: 'Salvar visão',
+    delete: 'Excluir',
+    duplicate: 'Duplicar',
+    modified: (label) => `${label} (alterada)`,
+    options: (label) => `Opções de ${label}`,
+    rename: 'Renomear',
+    savedViews: 'Minhas visões',
+    search: 'Buscar visões',
+    searchPlaceholder: 'Buscar visões...',
+    update: (label) => `Atualizar “${label}”`,
+  },
+  selectAll: 'Selecionar todos os leads',
+  selectRecord: (title) => `Selecionar ${title}`,
+  selectedCount: (count) =>
+    count === 1 ? '1 lead selecionado' : `${count} leads selecionados`,
+  selectionActions: 'Ações dos leads selecionados',
+  sort: 'Ordenar',
+  sortBy: viewSettingsLabels.sortBy,
+  sorts: {
+    created: 'Mais recentes',
+    'next-action': 'Próxima ação mais próxima',
+    updated: 'Atualizados há pouco',
+    value: 'Maior valor',
+  },
+  title: 'Leads',
+  toolbar: 'Controles de leads',
+  unassigned: 'Sem responsável',
+  viewCountName: (label, count) =>
+    `${label}, ${count} ${count === 1 ? 'lead' : 'leads'}`,
+  viewList: 'Visões',
+  views: { all: 'Todos os leads' },
+}
+
+export function resolveCrmLeadsLabels(
+  labels: CrmLeadsLabelsOverride | undefined,
+): CrmLeadsLabels {
+  const base = defaultCrmLeadsLabels
+  return {
+    ...base,
+    ...labels,
+    archivedOptions: { ...base.archivedOptions, ...labels?.archivedOptions },
+    columns: { ...base.columns, ...labels?.columns },
+    filterBy: { ...base.filterBy, ...labels?.filterBy },
+    groupings: { ...base.groupings, ...labels?.groupings },
+    modes: { ...base.modes, ...labels?.modes },
+    origins: { ...base.origins, ...labels?.origins },
+    paginationButtons: {
+      ...base.paginationButtons,
+      ...labels?.paginationButtons,
+    },
+    savedViews: { ...base.savedViews, ...labels?.savedViews },
+    sorts: { ...base.sorts, ...labels?.sorts },
+    views: { ...base.views, ...labels?.views },
+  }
+}

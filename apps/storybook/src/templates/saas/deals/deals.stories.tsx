@@ -12,8 +12,8 @@ import {
   owners,
   stages,
   stageValues,
-  tags,
-} from '../../../blocks/data/crm/fixtures/crm-2.ts'
+  leadTags as tags,
+} from '../../../blocks/data/crm/fixtures/crm.ts'
 import { DealsTemplate } from './deals-template'
 
 const previewRecords = boardLeads.map((lead) => ({
@@ -44,7 +44,6 @@ const meta = {
       onGroupByChange: fn(),
       onModeChange: fn(),
       onOwnerFilterChange: fn(),
-      onSearchChange: fn(),
       onStageChange: fn(),
       onStageFilterChange: fn(),
       onTagFilterChange: fn(),
