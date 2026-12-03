@@ -155,7 +155,13 @@ export function CalendarTimeGrid<TRecord>({
         ))}
       </div>
 
-      <ScrollArea className="min-h-0 flex-1" fill ref={viewportRef} scrollFade>
+      <ScrollArea
+        className="min-h-0 flex-1"
+        fill
+        ref={viewportRef}
+        scrollFade
+        scrollbarGutter
+      >
         <div
           className="grid"
           style={{
