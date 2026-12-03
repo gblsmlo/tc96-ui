@@ -159,11 +159,11 @@ export const Indeterminate: Story = {
 }
 
 export const Statuses: Story = {
-  render: () => (
+  render: (args) => (
     <div className="flex flex-col gap-4">
-      <ComposedProgress label="Progressing" value={40} />
-      <ComposedProgress label="Complete" value={100} />
-      <ComposedProgress label="Indeterminate" value={null} />
+      <ComposedProgress {...args} label="Progressing" />
+      <ComposedProgress {...args} label="Complete" value={args.max ?? 100} />
+      <ComposedProgress {...args} label="Indeterminate" value={null} />
     </div>
   ),
   play: async ({ canvasElement }) => {

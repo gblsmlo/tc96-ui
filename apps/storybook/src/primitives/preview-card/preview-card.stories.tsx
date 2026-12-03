@@ -79,13 +79,13 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  render: ({ onOpenChange }) => (
+  render: ({ defaultOpen, onOpenChange }) => (
     <div className="flex w-80 justify-center">
       <ComposedPreviewCard
         {...previewCardControlArgs}
         delay={shortDelay}
         onOpenChange={onOpenChange}
-        open={false}
+        open={defaultOpen ?? false}
       />
     </div>
   ),

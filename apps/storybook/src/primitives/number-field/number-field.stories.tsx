@@ -40,12 +40,14 @@ const meta = {
   component: NumberField,
   decorators: [NumberFieldCanvas],
   parameters: { layout: 'centered' },
-  render: (args) => (
+  render: ({ children, defaultValue, disabled, readOnly, size, ...root }) => (
     <ComposedNumberField
       {...numberFieldControlArgs}
-      disabled={args.disabled ?? false}
-      readOnly={args.readOnly ?? false}
-      size={args.size ?? 'default'}
+      {...root}
+      defaultValue={defaultValue ?? numberFieldControlArgs.defaultValue}
+      disabled={disabled ?? false}
+      readOnly={readOnly ?? false}
+      size={size ?? 'default'}
     />
   ),
   subcomponents: {
@@ -63,13 +65,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  render: () => (
-    <ComposedNumberField
-      {...numberFieldControlArgs}
-      onValueChange={onValueChange}
-      onValueCommitted={onValueCommitted}
-    />
-  ),
+  args: { onValueChange, onValueCommitted },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement)
     const input = canvas.getByRole('textbox', { name: 'Quantity' })
@@ -128,7 +124,7 @@ export const Default: Story = {
 }
 
 export const Step: Story = {
-  render: () => <ComposedNumberField {...numberFieldControlArgs} step={5} />,
+  args: { step: 5 },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const input = canvas.getByRole('textbox', { name: 'Quantity' })
@@ -142,14 +138,7 @@ export const Step: Story = {
 }
 
 export const Bounds: Story = {
-  render: () => (
-    <ComposedNumberField
-      {...numberFieldControlArgs}
-      defaultValue={10}
-      max={10}
-      min={9}
-    />
-  ),
+  args: { defaultValue: 10, max: 10, min: 9 },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const input = canvas.getByRole('textbox', { name: 'Quantity' })
@@ -165,9 +154,7 @@ export const Bounds: Story = {
 }
 
 export const ClampsOnBlur: Story = {
-  render: () => (
-    <ComposedNumberField {...numberFieldControlArgs} max={10} min={0} />
-  ),
+  args: { max: 10, min: 0 },
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', {
       name: 'Quantity',
@@ -181,13 +168,7 @@ export const ClampsOnBlur: Story = {
 }
 
 export const TypedInput: Story = {
-  render: () => (
-    <ComposedNumberField
-      {...numberFieldControlArgs}
-      onValueChange={onValueChange}
-      onValueCommitted={onValueCommitted}
-    />
-  ),
+  args: { onValueChange, onValueCommitted },
   play: async ({ canvasElement, step }) => {
     const input = within(canvasElement).getByRole('textbox', {
       name: 'Quantity',
@@ -220,12 +201,13 @@ export const TypedInput: Story = {
 }
 
 export const Currency: Story = {
-  render: () => (
+  args: { format: { currency: 'USD', style: 'currency' }, locale: 'en-US' },
+  render: ({ format, locale }) => (
     <ComposedNumberField
       {...numberFieldControlArgs}
-      format="currency"
+      format={format}
       label="Price"
-      locale="en-US"
+      locale={locale}
     />
   ),
   play: async ({ canvasElement }) => {

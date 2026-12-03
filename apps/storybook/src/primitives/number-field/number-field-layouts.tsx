@@ -11,16 +11,11 @@ import {
   NumberFieldScrubArea,
 } from '@tc96/ui/number-field'
 import { type ComponentProps, useId } from 'react'
-import {
-  type NumberFieldFormatName,
-  type NumberFieldSizeName,
-  numberFieldFormats,
-} from './number-field-variants.ts'
+import type { NumberFieldSizeName } from './number-field-variants.ts'
 
 export interface NumberFieldControls {
   defaultValue: number
   disabled: boolean
-  format: NumberFieldFormatName
   invalid: boolean
   label: string
   readOnly: boolean
@@ -32,7 +27,6 @@ export interface NumberFieldControls {
 export const numberFieldControlArgs: NumberFieldControls = {
   defaultValue: 0,
   disabled: false,
-  format: 'none',
   invalid: false,
   label: 'Quantity',
   readOnly: false,
@@ -53,7 +47,6 @@ interface QuantityFormProps {
 export const ComposedNumberField = ({
   defaultValue,
   disabled,
-  format,
   invalid,
   label,
   readOnly,
@@ -65,8 +58,7 @@ export const ComposedNumberField = ({
   <NumberField
     defaultValue={defaultValue}
     disabled={disabled}
-    format={numberFieldFormats[format]}
-    key={`${defaultValue}-${format}`}
+    key={defaultValue}
     readOnly={readOnly}
     size={size}
     {...props}

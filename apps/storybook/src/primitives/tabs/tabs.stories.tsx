@@ -148,8 +148,8 @@ export const Underline: Story = {
 }
 
 export const Sizes: Story = {
-  render: () => (
-    <Tabs defaultValue="overview">
+  render: (args) => (
+    <Tabs {...args}>
       <TabsList size="sm">
         <TabsTab value="overview">{first}</TabsTab>
         <TabsTab size="lg" value="activity">
