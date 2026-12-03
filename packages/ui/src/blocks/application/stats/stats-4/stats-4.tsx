@@ -148,7 +148,7 @@ export function Stats4({
                 : null}
             </div>
             <ul
-              className="grid gap-2 sm:grid-cols-2"
+              className="grid gap-x-12 gap-y-2 sm:grid-cols-2"
               data-slot="stats-4-legend"
             >
               {sources.map((source) => (
