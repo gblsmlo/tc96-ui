@@ -220,12 +220,9 @@ export const InDialog: Story = {
 }
 
 export const ServerErrors: Story = {
+  args: { errors: { email: takenError } },
   render: (args) => (
-    <Form
-      className="flex flex-col gap-4"
-      {...args}
-      errors={{ email: takenError }}
-    >
+    <Form className="flex flex-col gap-4" {...args}>
       <Field name="email">
         <FieldLabel>Email</FieldLabel>
         <Input required type="email" />
