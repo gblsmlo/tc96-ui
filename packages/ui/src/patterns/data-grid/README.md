@@ -74,13 +74,15 @@ function Invoices({ invoices }: { invoices: Invoice[] }) {
 ## Rows that expand, reorder and load more
 
 ```tsx
+const subtasksOf = (task: Task) => task.subtasks
+
 const { table } = useDataGrid<Task>({
   columns,
   data: tasks,
   enableExpanding: true,
   enablePagination: true,
   getRowId: (task) => task.id,
-  getSubRows: (task) => task.subtasks,
+  getSubRows: subtasksOf,
 })
 
 const columns: DataGridColumnDef<Task>[] = [

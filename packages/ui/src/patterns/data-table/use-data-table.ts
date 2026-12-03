@@ -263,9 +263,14 @@ export function useDataTable<TData extends RowData>({
     [editable],
   )
 
+  const treeData = useMemo(
+    () => (enableExpanding && getSubRows ? [...data] : data),
+    [data, enableExpanding, getSubRows],
+  )
+
   const table = useTable<DataTableFeatures, TData>({
     features: dataTableFeatures,
-    data,
+    data: treeData,
     columns,
     ...(defaultColumn ? { defaultColumn } : {}),
     getRowId,

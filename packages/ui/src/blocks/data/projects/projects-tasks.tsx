@@ -63,6 +63,8 @@ const noIds: string[] = []
 const noExpanded: ProjectsTasksExpanded = {}
 const allTasksView = ['all'] as const
 
+const subtasksOf = (task: ProjectsTask) => task.subtasks
+
 const subtaskIdsOf = (tasks: readonly ProjectsTask[]) => {
   const ids = new Set<string>()
   const visit = (list: readonly ProjectsTask[]) => {
@@ -382,7 +384,7 @@ export function ProjectsTasks({
     enableRowSelection: selectable,
     expanded,
     getRowId: (task) => task.id,
-    getSubRows: (task) => task.subtasks,
+    getSubRows: subtasksOf,
     onExpandedChange: setExpanded,
     onRowSelectionChange: (selection) =>
       setSelectedIds(Object.keys(selection).filter((id) => selection[id])),

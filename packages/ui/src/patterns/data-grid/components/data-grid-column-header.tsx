@@ -7,14 +7,20 @@ import { cn } from '@tc96/utils'
 import { HEADER_ALIGN } from '../lib/constants'
 import type { DataGridHeader } from '../lib/data-grid-features'
 import type { DataGridColumnMeta } from '../types'
-import { DataGridColumnMenu } from './data-grid-column-menu'
+import {
+  DataGridColumnMenu,
+  type DataGridColumnMenuLabels,
+  defaultColumnMenuLabels,
+} from './data-grid-column-menu'
 import { DataGridColumnTypeIcon } from './data-grid-column-type-icon'
 import { DataGridResizeHandle } from './data-grid-resize-handle'
 
 export function DataGridColumnHeader<TData extends RowData>({
   header,
+  columnMenuLabels,
 }: {
   header: DataGridHeader<TData>
+  columnMenuLabels?: DataGridColumnMenuLabels
 }) {
   const { column } = header
   const meta = (column.columnDef.meta ?? {}) as DataGridColumnMeta
@@ -33,7 +39,10 @@ export function DataGridColumnHeader<TData extends RowData>({
       {showMenu ? (
         <Menu modal={false}>
           <MenuTrigger
-            aria-label={`Opções da coluna ${meta.label ?? column.id}`}
+            aria-label={(
+              columnMenuLabels?.getTriggerLabel ??
+              defaultColumnMenuLabels.getTriggerLabel
+            )(meta.label ?? column.id)}
             className={cn(
               'flex size-full min-w-0 items-center gap-1.5 rounded-sm px-1 font-medium outline-none hover:bg-accent/40 focus-visible:ring-1 focus-visible:ring-ring data-popup-open:bg-accent/40',
               align,
@@ -59,7 +68,11 @@ export function DataGridColumnHeader<TData extends RowData>({
               className="ms-auto size-3.5 shrink-0 text-muted-foreground"
             />
           </MenuTrigger>
-          <DataGridColumnMenu column={column} table={table} />
+          <DataGridColumnMenu
+            column={column}
+            labels={columnMenuLabels}
+            table={table}
+          />
         </Menu>
       ) : (
         <div

@@ -1,6 +1,7 @@
 export type { DataGridProps } from './components/data-grid'
 export { DataGrid } from './components/data-grid'
 export { DataGridCell } from './components/data-grid-cell'
+export type { DataGridColumnMenuLabels } from './components/data-grid-column-menu'
 export {
   DATA_GRID_COLUMN_TYPE_ICONS,
   DataGridColumnTypeIcon,
