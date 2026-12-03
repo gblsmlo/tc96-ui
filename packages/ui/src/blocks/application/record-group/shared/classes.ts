@@ -9,6 +9,6 @@ export const recordGroupAmountColumnsClassName =
 
 export const recordGroupAmountClassName = 'text-end tabular-nums'
 
-export const recordGroupBadgeCellClassName = 'flex min-w-0 justify-start'
+export const recordGroupBadgeCellClassName = 'flex min-w-0'
 
 export const recordGroupMenuCellClassName = 'flex w-8 justify-end sm:w-7'

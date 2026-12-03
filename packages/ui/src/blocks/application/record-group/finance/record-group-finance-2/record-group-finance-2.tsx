@@ -126,6 +126,7 @@ export function RecordGroupFinance2({
                 <span className={recordGroupAmountColumnsClassName}>
                   <span
                     className={recordGroupAmountClassName}
+                    data-slot="record-group-finance-amount"
                     style={{ color: recordGroupToneColor(tone) }}
                   >
                     {value}
@@ -168,7 +169,12 @@ export function RecordGroupFinance2({
             }
           >
             <span className={recordGroupAmountColumnsClassName}>
-              <span className={recordGroupAmountClassName}>{entry.amount}</span>
+              <span
+                className={recordGroupAmountClassName}
+                data-slot="record-group-finance-amount"
+              >
+                {entry.amount}
+              </span>
               <span className={recordGroupBadgeCellClassName}>
                 <RecordStatusBadge color={color}>
                   {labels.status[entry.status]}

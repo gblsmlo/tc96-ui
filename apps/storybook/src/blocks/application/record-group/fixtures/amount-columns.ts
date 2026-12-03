@@ -1,11 +1,11 @@
 import { expect } from 'storybook/test'
 
-const amountPattern = /^R\$\s/
-
 export async function expectAmountsShareOneEdge(canvasElement: HTMLElement) {
   const amounts = [
-    ...canvasElement.querySelectorAll<HTMLElement>('span.tabular-nums'),
-  ].filter((element) => amountPattern.test(element.textContent ?? ''))
+    ...canvasElement.querySelectorAll<HTMLElement>(
+      '[data-slot="record-group-finance-amount"]',
+    ),
+  ]
 
   await expect(amounts.length).toBeGreaterThan(1)
 

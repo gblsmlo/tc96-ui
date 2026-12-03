@@ -146,7 +146,10 @@ export function RecordGroupFinance5({
               }
             >
               <span className={recordGroupAmountColumnsClassName}>
-                <span className={recordGroupAmountClassName}>
+                <span
+                  className={recordGroupAmountClassName}
+                  data-slot="record-group-finance-amount"
+                >
                   {alvara.amount}
                 </span>
                 <span className={recordGroupBadgeCellClassName}>
@@ -176,7 +179,10 @@ export function RecordGroupFinance5({
                     {line.dateLabel}
                   </span>
                   <span className={recordGroupAmountColumnsClassName}>
-                    <span className={recordGroupAmountClassName}>
+                    <span
+                      className={recordGroupAmountClassName}
+                      data-slot="record-group-finance-amount"
+                    >
                       {line.amount}
                     </span>
                     <span className={recordGroupBadgeCellClassName} />
