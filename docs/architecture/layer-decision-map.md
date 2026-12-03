@@ -50,7 +50,7 @@ Templates/               páginas inteiras, montadas sobre Patterns/Page
 | --- | --- | --- |
 | Foundations | `Foundations/Grid` | Um MDX com os valores dos tokens |
 | Primitives | `Primitives/Alert` | Um arquivo de stories por componente, com a página de docs gerada |
-| Patterns | `Patterns/Records/RecordDialog` | Um arquivo de stories por componente, com a página de docs gerada. As cascas de página são as stories `WithSidebar` e `WithoutSidebar` de `Patterns/Page` |
+| Patterns | `Patterns/RecordDialog` | Um arquivo de stories por componente, com a página de docs gerada. As cascas de página são as stories `WithSidebar` e `WithoutSidebar` de `Patterns/Page` |
 | Blocks | `Blocks/<Bloco>` | Uma story por variação, com o código à mostra |
 | Templates | `Templates/<Página>` | Uma story por página, montada sobre `Patterns/Page` |
 
@@ -60,7 +60,7 @@ Templates/               páginas inteiras, montadas sobre Patterns/Page
 - Um componente importado e configurado por props vai para `Patterns`; uma peça copiada e editada vai para `Blocks`.
 - A ordem tem uma única fonte, o `storySort` em `apps/storybook/.storybook/preview.ts`: `Introduction`, `Foundations`, `Primitives`, `Patterns`, `Blocks`, `Templates`.
 
-As raízes `Get Started`, `Theme` e `UI` foram renomeadas para `Introduction`, `Foundations` e `Primitives` em 2026-11-30, junto com as pastas em `apps/storybook/src/` e os ids das stories (`ui-button--…` passou a `primitives-button--…`). Desde 2026-12-01, todo componente de `Primitives` e `Patterns` é documentado num arquivo de stories, com a página de docs gerada pelo autodocs a partir das stories e do JSDoc do componente. Já seguem esse modelo `Primitives/Accordion`, `Alert`, `AlertDialog`, `Autocomplete`, `Avatar`, `Badge`, `Button`, `Input` e `Patterns/Records/RecordDialog`; os outros mantêm as páginas antigas até serem movidos.
+As raízes `Get Started`, `Theme` e `UI` foram renomeadas para `Introduction`, `Foundations` e `Primitives` em 2026-11-30, junto com as pastas em `apps/storybook/src/` e os ids das stories (`ui-button--…` passou a `primitives-button--…`). Desde 2026-12-01, todo componente de `Primitives` e `Patterns` é documentado num arquivo de stories, com a página de docs gerada pelo autodocs a partir das stories e do JSDoc do componente. Já seguem esse modelo `Primitives/Accordion`, `Alert`, `AlertDialog`, `Autocomplete`, `Avatar`, `Badge`, `Button`, `Input` e `Patterns/RecordDialog`; os outros mantêm as páginas antigas até serem movidos.
 
 ## Mapa mental
 
@@ -146,7 +146,7 @@ Caminho: `packages/ui/src/blocks/<categoria>/<grupo>/<block>/`. Story: `Blocks/<
 
 | Categoria | Pasta | Escolha quando a tela serve para… | Grupos atuais e previstos | Patterns que costuma consumir |
 | --- | --- | --- | --- | --- |
-| Application | `application/` | dar moldura ou acesso ao app | `shell` (`app-shell-1..4`), `auth` (`login-1`, `signup-1`, `forgot-password-1`, `reset-password-1`, `otp-1`), `settings` (`settings-<categoria>-<n>`, em oito categorias), `stats` (`stats-1..6`), `card` (`card-1..6`), `list` (`list-1..6`), `empty-state` (`empty-state-1..6`), `timeline` (`timeline-1..4`), `dashboard` (`dashboard-1..3`), `navbar` (`navbar-1..12`), `onboarding` (`onboarding-1..3`), `rich-text-editor` (`rich-text-editor-1..5`), `flow` (`flow-1..4`), `record-dialog` (`record-dialog-1..7`, por categoria: `Agenda` 1 e 2, `Leads` 3, `Contacts` 4, `Notes` 5, `Legal` 6, `Projects` 7), `errors` | `surfaces/settings`, `surfaces/state`, `widgets`, `records/dialog` |
+| Application | `application/` | dar moldura ou acesso ao app | `shell` (`app-shell-1..4`), `auth` (`login-1`, `signup-1`, `forgot-password-1`, `reset-password-1`, `otp-1`), `settings` (`settings-<categoria>-<n>`, em oito categorias), `stats` (`stats-1..6`), `card` (`card-1..6`), `list` (`list-1..6`), `empty-state` (`empty-state-1..6`), `timeline` (`timeline-1..4`), `dashboard` (`dashboard-1..3`), `navbar` (`navbar-1..12`), `onboarding` (`onboarding-1..3`), `rich-text-editor` (`rich-text-editor-1..5`), `flow` (`flow-1..4`), `record-dialog` (`record-dialog-1..7`, por categoria: `Agenda` 1 e 2, `Leads` 3, `Contacts` 4, `Notes` 5, `Legal` 6, `Projects` 7), `errors` | `surfaces/settings`, `surfaces/state`, `widgets`, `record-dialog` |
 | Data | `data/` | ver e editar registros de qualquer domínio | por domínio: `support`, `team`, `revenue`, `inventory`, `projects`, `finance`, `marketing`, `legal` | `collection`, `records/*`, `properties`, `editable` |
 | Charts | `charts/` | ler métricas | `dashboard`, `report` | `widgets` |
 | Solutions | `solutions/` | uma vertical sem categoria própria (CRM, helpdesk) | `crm` (candidatos: `Templates/Contacts`, `DealBoard`, `ContactDetail`) | vários |

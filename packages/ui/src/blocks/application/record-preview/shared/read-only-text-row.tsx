@@ -1,5 +1,5 @@
 import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
-import { RecordGroupRow } from '@tc96/ui/patterns/records/group/composition/record-group-row/record-group-row'
+import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
 import type * as React from 'react'
 
 /** A `RecordGroupRow` with a read-only, plain text property, copyable when `copyLabel` is passed. Shared by the record preview blocks. */

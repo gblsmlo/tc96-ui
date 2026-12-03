@@ -13,8 +13,8 @@ import {
   PersonAvatar,
   type PersonPropertyOption,
 } from '@tc96/ui/patterns/properties/display/person/person-option-content'
-import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
-import { RecordGroupItem } from '@tc96/ui/patterns/records/group/composition/record-group-item/record-group-item'
+import { RecordGroup } from '@tc96/ui/patterns/record-group/composition/record-group/record-group'
+import { RecordGroupItem } from '@tc96/ui/patterns/record-group/composition/record-group-item/record-group-item'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/ui/tooltip'
 import type { ReactNode } from 'react'
 import { recordGroupMetaClassName } from '../../shared/classes'

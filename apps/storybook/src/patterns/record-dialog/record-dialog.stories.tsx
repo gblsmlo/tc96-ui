@@ -211,7 +211,7 @@ const meta = {
   component: RecordDialog,
   parameters: { docs: { story: { height: '640px', inline: false } } },
   subcomponents: { RecordDialogCreateMore, RecordDialogHeadline },
-  title: 'Patterns/Records/RecordDialog',
+  title: 'Patterns/RecordDialog',
 } satisfies Meta<BehaviorArgs>
 
 export default meta

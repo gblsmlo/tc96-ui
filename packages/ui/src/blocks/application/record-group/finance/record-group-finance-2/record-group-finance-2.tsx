@@ -6,10 +6,10 @@ import {
 ;('use client')
 
 import { IconFrame } from '@tc96/ui/icon-frame'
-import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
-import { RecordGroupItem } from '@tc96/ui/patterns/records/group/composition/record-group-item/record-group-item'
-import { RecordGroupRow } from '@tc96/ui/patterns/records/group/composition/record-group-row/record-group-row'
-import { RecordStatusBadge } from '@tc96/ui/patterns/records/group/composition/record-status-badge/record-status-badge'
+import { RecordGroup } from '@tc96/ui/patterns/record-group/composition/record-group/record-group'
+import { RecordGroupItem } from '@tc96/ui/patterns/record-group/composition/record-group-item/record-group-item'
+import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
+import { RecordStatusBadge } from '@tc96/ui/patterns/record-group/composition/record-status-badge/record-status-badge'
 import { cn } from '@tc96/utils'
 import { recordGroupMetaClassName } from '../../shared/classes'
 import { defaultRecordGroupBlockLabels } from '../../shared/labels'

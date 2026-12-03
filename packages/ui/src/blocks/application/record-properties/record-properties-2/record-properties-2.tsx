@@ -1,4 +1,4 @@
-import { RecordGroupRow } from '@tc96/ui/patterns/records/group/composition/record-group-row/record-group-row'
+import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import { useMemo } from 'react'

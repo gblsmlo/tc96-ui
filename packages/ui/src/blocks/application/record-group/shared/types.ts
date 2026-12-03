@@ -3,7 +3,7 @@ import type {
   RecordGroupAddItem,
   RecordGroupFilterProps,
   RecordGroupVariant,
-} from '@tc96/ui/patterns/records/group/core'
+} from '@tc96/ui/patterns/record-group/core'
 import type { ReactNode } from 'react'
 
 export type RecordGroupBlockFilter = Omit<

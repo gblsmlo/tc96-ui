@@ -15,8 +15,8 @@ import {
   TextProperty,
 } from '@tc96/ui/patterns'
 import { type ReactNode, useState } from 'react'
-import { sleep } from '../../../test-utils/sleep'
-import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
+import { sleep } from '../../test-utils/sleep'
+import { ptBRPropertyLabels } from '../properties/properties-labels.ts'
 import { people, priorityOptions, statusOptions } from './project-record'
 import type { RecordDialogControls } from './record-dialog-controls.ts'
 

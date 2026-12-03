@@ -17,7 +17,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/` → `core.t
 ## Dependents
 
 - Every block under `packages/ui/src/blocks/application/record-dialog/` (`record-dialog-1` to `-5`, `-7` and `legal/`) and `blocks/application/settings/catalog/settings-catalog-4` import `composition/record-dialog/*.tsx` by file path, not through the barrel. The Legal block also imports `hooks/use-record-draft.ts` by file path. Renaming or moving these files breaks the blocks and their registry items.
-- `packages/ui/src/patterns/index.ts` re-exports `records/dialog/index`.
+- `packages/ui/src/patterns/index.ts` re-exports `record-dialog/index`.
 - Stories that mount the blocks outside this pattern: `collection/usages/contacts.stories.tsx` and `collection/fixtures/contacts-usage.tsx` (`RecordDialog4`), `collection/usages/calendar.stories.tsx` (`RecordDialog1`), `blocks/application/record-group/activity/record-group-activity-2/record-group-activity-2.stories.tsx` (`RecordDialog5`, composed next to the block because a block never imports another block) and `patterns/surfaces/settings/usages/workspace/pipeline-stages.stories.tsx`.
 
 ## Invariants
@@ -88,17 +88,17 @@ Override exceptions, registered in `scripts/override-exceptions.json`:
 ## Verify
 
 ```bash
-bun run test:scope records/dialog
-bunx biome check packages/ui/src/patterns/records/dialog
+bun run test:scope record-dialog
+bunx biome check packages/ui/src/patterns/record-dialog
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
-cd apps/storybook && bunx vitest run --project=storybook src/patterns/records/dialog
-cd apps/storybook && bunx vitest run --project=storybook-dark src/patterns/records/dialog
+cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-dialog
+cd apps/storybook && bunx vitest run --project=storybook-dark src/patterns/record-dialog
 ```
 
-Run both theme projects, one at a time: contrast differs per theme, and the key hint failed only in `storybook-dark`. The pattern has no bun tests; its interface tests are the `play` functions of `Patterns/Records/RecordDialog`, which render only the formations of `record-dialog-layouts.tsx`, and every story runs axe with `test: 'error'`. A change to a file a block imports by path also needs the block stories under `Blocks/Application/Record Dialog`.
+Run both theme projects, one at a time: contrast differs per theme, and the key hint failed only in `storybook-dark`. The pattern has no bun tests; its interface tests are the `play` functions of `Patterns/RecordDialog`, which render only the formations of `record-dialog-layouts.tsx`, and every story runs axe with `test: 'error'`. A change to a file a block imports by path also needs the block stories under `Blocks/Application/Record Dialog`.
 
 ## Pointers
 
 - Public API: `index.ts` and the `record-dialog` entry of `docs/architecture/public-api-exports.json`; props, defaults and their JSDoc are in `core.ts`, shown on the generated `Doc` page.
-- Docs: `Patterns/Records/RecordDialog`, one story file (`apps/storybook/src/patterns/records/dialog/record-dialog.stories.tsx`) with the generated `Doc` page; stories that only test carry `'!dev'`.
+- Docs: `Patterns/RecordDialog`, one story file (`apps/storybook/src/patterns/record-dialog/record-dialog.stories.tsx`) with the generated `Doc` page; stories that only test carry `'!dev'`.
 - Accessibility: `docs/accessibility.md`, Registros de contraste (`RecordDialog`).

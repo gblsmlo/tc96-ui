@@ -28,8 +28,7 @@ export const layerExports: Record<string, string> = {
     './src/patterns/data-table/data-table-types.ts',
   './patterns/data-table/use-data-table':
     './src/patterns/data-table/use-data-table.ts',
-  './patterns/records/dialog/hooks/*':
-    './src/patterns/records/dialog/hooks/*.ts',
+  './patterns/record-dialog/hooks/*': './src/patterns/record-dialog/hooks/*.ts',
   './patterns/*': './src/patterns/*.tsx',
   './blocks/*': './src/blocks/*/index.ts',
 }

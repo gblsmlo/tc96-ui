@@ -1,7 +1,7 @@
 import {
   countActiveRecordGroupFilters,
   type RecordGroupProps,
-} from '@tc96/ui/patterns/records/group/core'
+} from '@tc96/ui/patterns/record-group/core'
 import type { RecordGroupBlockLabels, RecordGroupBlockProps } from './types'
 
 export function recordGroupShell(

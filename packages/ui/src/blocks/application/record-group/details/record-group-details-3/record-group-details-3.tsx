@@ -9,8 +9,8 @@ import {
   type PersonPropertyOption,
 } from '@tc96/ui/patterns/properties/display/person/person-property'
 import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
-import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
-import { RecordGroupRow } from '@tc96/ui/patterns/records/group/composition/record-group-row/record-group-row'
+import { RecordGroup } from '@tc96/ui/patterns/record-group/composition/record-group/record-group'
+import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
 import { recordGroupWithoutValueIcon } from '../../shared/classes'
 import { defaultRecordGroupBlockLabels } from '../../shared/labels'
 import { recordGroupShell } from '../../shared/record-group-shell'

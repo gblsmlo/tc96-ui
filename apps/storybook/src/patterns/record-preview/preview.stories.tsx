@@ -215,7 +215,7 @@ const meta = {
     RecordPreviewFrame,
     RecordPreviewRegister,
   },
-  title: 'Patterns/Records/Preview',
+  title: 'Patterns/RecordPreview',
 } satisfies Meta<typeof RecordPreview>
 
 export default meta

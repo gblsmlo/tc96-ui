@@ -14,7 +14,7 @@ import type {
   RecordGroupAddItem,
   RecordGroupFilterField,
   RecordGroupFilterOption,
-} from '@tc96/ui/patterns/records/group/core'
+} from '@tc96/ui/patterns/record-group/core'
 import { shellLabels } from './shell.tsx'
 
 export const agendaLabels: Partial<RecordGroupActivity3Labels> = {

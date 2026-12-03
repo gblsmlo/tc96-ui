@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import type { PersonPropertyOption } from '../../properties/display/person/person-property'
-import type { RecordGroupFilterProps } from '../../records/group/core'
+import type { RecordGroupFilterProps } from '../../record-group/core'
 import type { ChecklistDensity, ChecklistVariant } from '../lib/variants'
 
 export type { ChecklistDensity, ChecklistVariant } from '../lib/variants'

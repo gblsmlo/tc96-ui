@@ -1,5 +1,5 @@
 {
-  "pattern": "records/dialog",
+  "pattern": "record-dialog",
   "nodes": [
     {
       "id": "RecordDialog",
@@ -68,5 +68,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "patterns-records-recorddialog--default"
+  "reference": "patterns-recorddialog--default"
 }

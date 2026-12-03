@@ -14,7 +14,7 @@ import {
   TextProperty,
 } from '@tc96/ui/patterns'
 import { useState } from 'react'
-import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
+import { ptBRPropertyLabels } from '../properties/properties-labels.ts'
 import type { RecordGroupControls } from './record-group-controls.ts'
 
 interface ComposedRecordGroupProps extends RecordGroupControls {

@@ -15,7 +15,7 @@ Import direction: `composition/state-guard/` â†’ `composition/state-surface/` â†
 ## Dependents
 
 - `packages/ui/src/patterns/index.ts` re-exports `surfaces/state/index`.
-- `records/preview/composition/record-preview/record-preview.tsx` imports `StateSurface` by file path for the error and not found states; renaming `composition/state-surface/state-surface.tsx` breaks it. Adoption in `collection` and `record-dialog` is a later unit. A pattern that imports it by file path receives the files without the barrel.
+- `record-preview/composition/record-preview/record-preview.tsx` imports `StateSurface` by file path for the error and not found states; renaming `composition/state-surface/state-surface.tsx` breaks it. Adoption in `collection` and `record-dialog` is a later unit. A pattern that imports it by file path receives the files without the barrel.
 
 ## Invariants
 

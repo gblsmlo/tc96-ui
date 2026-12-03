@@ -22,7 +22,7 @@ import {
   TextProperty,
 } from '@tc96/ui/patterns'
 import { useState } from 'react'
-import { ptBRPropertyLabels } from '../../../properties/properties-labels.ts'
+import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
 
 export const statusOptions: PropertyOption[] = createVocabularyOptions(
   ['progress', 'hold', 'done'],

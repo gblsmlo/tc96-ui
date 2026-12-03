@@ -3,7 +3,7 @@ import { viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
 import type {
   RecordGroupFilterField,
   RecordGroupFilterOption,
-} from '@tc96/ui/patterns/records/group/core'
+} from '@tc96/ui/patterns/record-group/core'
 import { fn } from 'storybook/test'
 
 export const shellDecorators: Decorator[] = [

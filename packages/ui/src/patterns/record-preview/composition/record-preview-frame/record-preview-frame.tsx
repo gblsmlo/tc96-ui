@@ -1,6 +1,6 @@
 'use client'
 
-import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
+import { RecordGroup } from '@tc96/ui/patterns/record-group/composition/record-group/record-group'
 import type * as React from 'react'
 import type { RecordPreviewFrameProps } from '../../core'
 import { RecordPreview } from '../record-preview/record-preview'

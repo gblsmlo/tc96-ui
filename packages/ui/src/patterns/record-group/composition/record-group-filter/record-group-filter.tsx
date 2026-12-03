@@ -14,8 +14,8 @@ import {
   MenuTrigger,
 } from '@tc96/ui/menu'
 import type { ReactElement } from 'react'
-import { ViewSettingsFilterSection } from '../../../../view-settings/components/view-settings-filter-section'
-import { ViewSettingsSubmenu } from '../../../../view-settings/components/view-settings-submenu'
+import { ViewSettingsFilterSection } from '../../../view-settings/components/view-settings-filter-section'
+import { ViewSettingsSubmenu } from '../../../view-settings/components/view-settings-submenu'
 import {
   countActiveRecordGroupFilters,
   type RecordGroupFilterProps,

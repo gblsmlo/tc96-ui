@@ -6,8 +6,8 @@ import {
 } from '@tc96/ui/accordion'
 import { Badge } from '@tc96/ui/badge'
 import { IconFrame } from '@tc96/ui/icon-frame'
-import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
-import { RecordGroupRow } from '@tc96/ui/patterns/records/group/composition/record-group-row/record-group-row'
+import { RecordGroup } from '@tc96/ui/patterns/record-group/composition/record-group/record-group'
+import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
 import type {
   LegalRecordDialogRow,
   LegalRecordDialogSection,

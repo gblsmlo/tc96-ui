@@ -1,9 +1,9 @@
 'use client'
 
 import type { Icon } from '@phosphor-icons/react'
-import { RecordGroup } from '@tc96/ui/patterns/records/group/composition/record-group/record-group'
-import { RecordGroupRow } from '@tc96/ui/patterns/records/group/composition/record-group-row/record-group-row'
-import { RecordStatusBadge } from '@tc96/ui/patterns/records/group/composition/record-status-badge/record-status-badge'
+import { RecordGroup } from '@tc96/ui/patterns/record-group/composition/record-group/record-group'
+import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
+import { RecordStatusBadge } from '@tc96/ui/patterns/record-group/composition/record-status-badge/record-status-badge'
 import { defaultRecordGroupBlockLabels } from '../../shared/labels'
 import { recordGroupShell } from '../../shared/record-group-shell'
 import { type RecordGroupTone, recordGroupToneColor } from '../../shared/tone'
