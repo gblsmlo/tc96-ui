@@ -16,7 +16,10 @@ import {
   SelectProperty,
   TagsProperty,
 } from '@tc96/ui/patterns'
-import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
+import {
+  ptBRPhoneCountries,
+  ptBRPropertyLabels,
+} from '../../properties/properties-labels.ts'
 import {
   type Contact,
   type ContactTag,
@@ -66,6 +69,7 @@ export function EmailsField({ contact, onChange }: Readonly<FieldProps>) {
 export function PhonesField({ contact, onChange }: Readonly<FieldProps>) {
   return (
     <PhoneProperty
+      {...ptBRPhoneCountries}
       placeholder="Sem telefone"
       ariaLabel="Telefones"
       display="trigger"

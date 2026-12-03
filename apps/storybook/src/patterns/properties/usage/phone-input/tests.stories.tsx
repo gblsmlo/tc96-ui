@@ -227,3 +227,26 @@ export const RejectedNumber: Story = {
     ).toHaveAttribute('aria-invalid', 'true')
   },
 }
+
+export const CountryNamesFromTheConsumer: Story = {
+  render: (args) => (
+    <PhoneInput
+      {...args}
+      countryNames={{ BR: 'Brazil (consumer)', PT: 'Portugal (consumer)' }}
+      defaultCountry="PT"
+      sortLocale="en-US"
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const trigger = countryTrigger(canvasElement, 'Portugal (consumer)')
+
+    await expect(trigger).toBeVisible()
+    await userEvent.click(trigger)
+    await expect(
+      await screen.findByRole('option', { name: /^Brazil \(consumer\)/ }),
+    ).toBeVisible()
+    await expect(
+      screen.queryByRole('option', { name: /^Brasil/ }),
+    ).not.toBeInTheDocument()
+  },
+}

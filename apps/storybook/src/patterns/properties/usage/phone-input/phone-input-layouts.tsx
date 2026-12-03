@@ -3,7 +3,10 @@ import {
   type PhoneInputProps,
 } from '@tc96/ui/patterns/properties/display/phone-input/phone-input'
 import { useState } from 'react'
-import { ptBRPropertyLabels } from '../../properties-labels.ts'
+import {
+  ptBRPhoneCountries,
+  ptBRPropertyLabels,
+} from '../../properties-labels.ts'
 import type { PhoneInputControls } from './phone-input-controls.ts'
 
 type StatefulPhoneInputProps = Omit<PhoneInputProps, 'onValueChange'> & {
@@ -19,6 +22,7 @@ export function StatefulPhoneInput({
 
   return (
     <PhoneInput
+      {...ptBRPhoneCountries}
       {...props}
       onValueChange={(next) => {
         setValue(next)

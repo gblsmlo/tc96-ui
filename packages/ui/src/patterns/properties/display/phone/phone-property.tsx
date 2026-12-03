@@ -25,6 +25,7 @@ import {
 import { IconLabelProperty } from '../icon-label/icon-label-property'
 import {
   type PhoneCountryCode,
+  type PhoneCountryNames,
   PhoneInput,
   phoneNumberSchema,
 } from '../phone-input/index'
@@ -44,6 +45,8 @@ export interface PhonePropertyProps {
   ariaLabel?: string
   /** Classes added to the root element. */
   className?: string
+  /** Country names by ISO code for the country list, in the consumer's language; a missing code falls back to the English name. */
+  countryNames?: PhoneCountryNames
   /** Country assumed for a number typed in national format. */
   defaultCountry?: PhoneCountryCode
   /** A refusal from the consumer, such as a duplicate in the workspace; format errors are the pattern's own. */
@@ -60,6 +63,8 @@ export interface PhonePropertyProps {
   placeholder?: string
   /** Shows the value without letting it change. */
   readOnly?: boolean
+  /** BCP 47 tag that orders the country list; defaults to `en-US`. */
+  sortLocale?: string
   /** `badge` fills the surface; `plain` draws inline text with no fill. */
   variant?: PropertyVariant
   /** Called with the next list of numbers. */
@@ -81,6 +86,7 @@ export function PhoneProperty({
   addDisabled = false,
   ariaLabel = defaultPropertyAriaLabels.phone,
   className,
+  countryNames,
   defaultCountry,
   disabled = false,
   display = 'chips',
@@ -89,6 +95,7 @@ export function PhoneProperty({
   onValueChange,
   placeholder = defaultPropertyPlaceholders.phone,
   readOnly = false,
+  sortLocale,
   value,
   variant = 'plain',
 }: Readonly<PhonePropertyProps>) {
@@ -155,12 +162,14 @@ export function PhoneProperty({
       renderField={(field) => (
         <PhoneInput
           ariaLabel={field.ariaLabel}
+          countryNames={countryNames}
           defaultCountry={defaultCountry}
           invalid={field.invalid}
           labels={labels}
           onKeyDown={field.onKeyDown}
           onValueChange={(next) => field.onChange(next ?? '')}
           placeholder={labels.inputPlaceholder}
+          sortLocale={sortLocale}
           value={field.draft || null}
         />
       )}

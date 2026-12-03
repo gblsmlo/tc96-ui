@@ -24,7 +24,7 @@ import {
 } from '@tc96/ui/input-group'
 import type React from 'react'
 import type { ComponentRef } from 'react'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import PhoneNumberInput from 'react-phone-number-input/input-max'
 import {
   defaultPropertyLabels,
@@ -33,10 +33,12 @@ import {
 } from '../../shared/property-labels'
 import { propertySelectItemClassName } from '../../shared/property-select-shell'
 import {
+  buildPhoneCountries,
+  defaultPhoneCountrySortLocale,
   findPhoneCountry,
   type PhoneCountry,
   type PhoneCountryCode,
-  phoneCountries,
+  type PhoneCountryNames,
 } from './countries'
 import {
   defaultPhoneCountry,
@@ -50,6 +52,8 @@ export interface PhoneInputProps {
   ariaLabel?: string
   className?: string
   defaultCountry?: PhoneCountryCode
+  /** Country names by ISO code, in the consumer's language; a missing code falls back to the English name. */
+  countryNames?: PhoneCountryNames
   disabled?: boolean
   invalid?: boolean
   labels?: Partial<PhoneInputLabels>
@@ -57,6 +61,8 @@ export interface PhoneInputProps {
   placeholder?: string
   readOnly?: boolean
   required?: boolean
+  /** BCP 47 tag that orders the country list; defaults to `en-US`. */
+  sortLocale?: string
   onBlur?: React.FocusEventHandler<HTMLInputElement>
   onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>
 }
@@ -64,6 +70,7 @@ export interface PhoneInputProps {
 export function PhoneInput({
   ariaLabel,
   className,
+  countryNames,
   defaultCountry = defaultPhoneCountry,
   disabled = false,
   invalid = false,
@@ -75,6 +82,7 @@ export function PhoneInput({
   placeholder,
   readOnly = false,
   required = false,
+  sortLocale = defaultPhoneCountrySortLocale,
   value,
 }: Readonly<PhoneInputProps>) {
   const fieldRef = useRef<ComponentRef<typeof InputGroup>>(null)
@@ -85,7 +93,14 @@ export function PhoneInput({
   const [chosenCountry, setChosenCountry] =
     useState<PhoneCountryCode>(defaultCountry)
 
-  const country = findPhoneCountry(phoneNumberCountry(value) ?? chosenCountry)
+  const countries = useMemo(
+    () => buildPhoneCountries(countryNames, sortLocale),
+    [countryNames, sortLocale],
+  )
+  const country = findPhoneCountry(
+    countries,
+    phoneNumberCountry(value) ?? chosenCountry,
+  )
 
   const filter = useComboboxFilter({ sensitivity: 'base' })
   const matchesQuery = useCallback(
@@ -112,7 +127,7 @@ export function PhoneInput({
         <InputGroupAddon align="inline-start">
           <Combobox
             filter={matchesQuery}
-            items={phoneCountries}
+            items={countries}
             itemToStringLabel={(item: PhoneCountry) => item.name}
             onValueChange={selectCountry}
             value={country}

@@ -59,7 +59,7 @@ Editing:
 - The `Editable` root renders as a `span` with `contents`, so no box enters the inline layouts of `TextProperty`, `EmailProperty` and `checklist`.
 - Email and phone popups copy drafts from `value` on open, so a `value` change while open does not overwrite typing. Enter saves and stops propagation, because the Base UI popup closes on Enter. The form sets `noValidate`: the browser bubble would block submit before the pattern's pt-BR message.
 - `PhoneInput` takes the country from the number itself, even incomplete (`+551198`), before `defaultCountry`. `phoneNumberSchema` validates with the same library that formats the field; values are E.164. `PhoneProperty` shows every number through `internationalPhoneLabel` (same library, international format with country code; an unparseable value shows raw), in the label, the trigger summary and the remove button's name; the emitted value stays E.164.
-- The `TextProperty` add button unmounts on click and mounts `EditableText` with `autoFocus`, which focuses the field during the commit, so the focus starts the edit session (`EditableField` never moves focus itself). Without it the focus fell with the removed button and a Base UI dialog pulled it to its popup, so keyboard users lost their place and typing went nowhere (the `Create Contact` story kept one character in CI). With `editing="inline"` the field takes no focus on mount.
+- The `TextProperty` add button unmounts on click and mounts `EditableText` with `autoFocus`, which focuses the field during the commit, so the focus starts the edit session (`EditableField` never moves focus itself). Without it the focus fell with the removed button and a Base UI dialog pulled it to its popup, so keyboard users lost their place and typing went nowhere (the `Create Contact` story kept one character in CI). `EmailProperty` with `editing="inline"` does the same for its add trigger; the `TextProperty` inline field, which is already on screen, takes no focus on mount.
 - `TextProperty` swallows a rejected clipboard promise. With the inline field the accessible name belongs to the field; a labelled `img` around it would announce the value twice.
 
 Errors:
@@ -70,7 +70,7 @@ Errors:
 
 Markup:
 
-- `AttachmentProperty` puts the link inside the surface: a button inside an anchor is invalid markup. The right-hand affordance is always remove; `action` only decides how the target opens.
+- `AttachmentProperty` puts the link inside the surface: a button inside an anchor is invalid markup. The right-hand affordance is always remove; `action` only decides how the target opens. The remove button is named `labels.remove`, or `removeLabel` per attachment, so a row of attachments has one distinct name for each button; the consumer passes the final text.
 - A `plain` `PropertySurface` rendered as a `button` or `a` draws the `secondary` box on hover, on `focus-visible` and while `data-popup-open` (issue #424), so an editable plain value no longer looks like static text. `-ms-1.5 px-1.5` keep its text on the x of a read-only plain value in the same column and `-my-0.5 h-6` keep it at the 20px of a `text-sm` line, so neither the text nor the row moves; hover changes only colors. Only the start is pulled out: `-mx-1.5`, the issue's proposal, made a trigger at the end of a `RecordGroupItem` overflow the row by 6px (`Patterns/RecordGroup/Composition/Items`, `Behavior`). The read-only `span` never fills, and a muted trigger keeps `text-muted-foreground` at rest.
 - The multi-select add chip (`PeopleProperty`, `TagsProperty`, the `ScheduleProperty` reminders) is a `PropertySurface` button, the same surface as the empty chip of `PersonProperty`: muted outline with a `size-4` icon and `gap-1.5` while empty, and a filled `w-6` plus chip once there is a value. Its accessible name is the placeholder while empty and `addLabel` with a value. It is not a COSS `Button`, which differed in radius, icon size and fill.
 - `PropertyAddTrigger` (email, phone, attachments) follows the same standard: `size-4` glyph, empty or with a value.
@@ -81,7 +81,7 @@ Copy:
 - Texts that take a value are composed as today, with the words from `labels`: `${ariaLabel}: ${value}`, `${labels.remove} ${label}`, `${labels.from} ${date}`, `${frequency} · ${labels.until} ${date}`, `${labels.country}: ${name}`. `labels.count` (tags) and `labels.removeEntry` (email, phone) are functions because their word order differs by language.
 - `SelectProperty` shows its empty option only with `allowEmpty`, and `TextProperty` its copy button only with `copyable`, because a default label can no longer switch them on.
 - `ScheduleProperty` builds its default recurrence and reminder options from `labels`; `locale` defaults to `en-US` like every display.
-- `PhoneInput` country names still come from the pt-BR locale file of `react-phone-number-input`.
+- `PhoneInput` country names default to the English locale file of `react-phone-number-input` and the list sorts with `en-US`; `countryNames` (by ISO code, a missing code keeps the English name) and `sortLocale` override them, and `PhoneProperty` passes both through.
 
 ## Styling
 
