@@ -1,5 +1,9 @@
 import { PushPinIcon, WarningCircleIcon } from '@phosphor-icons/react'
-import { IconFrame, type IconFrameSize } from '@tc96/ui/icon-frame'
+import {
+  IconFrame,
+  type IconFrameSize,
+  iconFrameStyle,
+} from '@tc96/ui/icon-frame'
 import { Progress } from '@tc96/ui/progress'
 import {
   DataDate,
@@ -56,13 +60,22 @@ export const documentsOpens = (item: DocumentsRecord) =>
 export function DocumentsTypeIcon({
   context,
   item,
-  size = 'xs',
+  size,
 }: FieldProps & {
-  /** Size of the element. */
+  /** Size of the frame; without it the icon renders as a 16px glyph with no frame, as on a row. */
   size?: IconFrameSize
 }) {
   const type = documentsTypeOf(item)
   const TypeIcon = documentsTypeIcons[type]
+  if (!size)
+    return (
+      <TypeIcon
+        aria-hidden="true"
+        className="size-4 shrink-0"
+        data-type={type}
+        style={iconFrameStyle(context.typeColors?.[type], 'plain')}
+      />
+    )
   return (
     <IconFrame
       color={context.typeColors?.[type]}

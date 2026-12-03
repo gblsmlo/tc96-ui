@@ -30,6 +30,7 @@ export interface DataTableGroupRowProps<TData extends RowData> {
   count: number
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
   group: string
+  icon?: ReactNode
   labelColumnId?: string
   onToggle: (group: string, collapsed: boolean) => void
   renderGroupCell?: (context: DataTableGroupCellContext<TData>) => ReactNode
@@ -40,7 +41,7 @@ const defaultGroupToggleLabel = (group: string, collapsed: boolean) =>
   collapsed ? `Expandir ${group}` : `Recolher ${group}`
 
 const groupCellClassName =
-  'h-10 whitespace-nowrap bg-muted/40 px-2.5 align-middle font-medium'
+  'h-10 whitespace-nowrap bg-muted/40 align-middle font-medium'
 
 const ALIGN_CLASS = {
   center: 'text-center',
@@ -48,33 +49,55 @@ const ALIGN_CLASS = {
   start: 'text-start',
 } as const
 
-function DataTableGroupLabel({
+function DataTableGroupToggle({
+  className,
   collapsed,
-  count,
   getGroupToggleLabel = defaultGroupToggleLabel,
   group,
   onToggle,
 }: Pick<
   DataTableGroupRowProps<RowData>,
-  'collapsed' | 'count' | 'getGroupToggleLabel' | 'group' | 'onToggle'
->) {
+  'collapsed' | 'getGroupToggleLabel' | 'group' | 'onToggle'
+> & { className?: string }) {
   return (
-    <div className="flex min-w-0 items-center gap-1">
-      <Button
-        aria-expanded={!collapsed}
-        aria-label={getGroupToggleLabel(group, collapsed)}
-        data-slot="data-table-group-toggle"
-        onClick={() => onToggle(group, !collapsed)}
-        size="icon-sm"
-        type="button"
-        variant="ghost"
-      >
-        {collapsed ? (
-          <CaretRightIcon aria-hidden="true" />
-        ) : (
-          <CaretDownIcon aria-hidden="true" />
-        )}
-      </Button>
+    <Button
+      aria-expanded={!collapsed}
+      aria-label={getGroupToggleLabel(group, collapsed)}
+      className={className}
+      data-slot="data-table-group-toggle"
+      onClick={() => onToggle(group, !collapsed)}
+      size="icon-sm"
+      type="button"
+      variant="ghost"
+    >
+      {collapsed ? (
+        <CaretRightIcon aria-hidden="true" />
+      ) : (
+        <CaretDownIcon aria-hidden="true" />
+      )}
+    </Button>
+  )
+}
+
+function DataTableGroupLabel({
+  count,
+  group,
+  icon,
+  toggle,
+}: Pick<DataTableGroupRowProps<RowData>, 'count' | 'group' | 'icon'> & {
+  toggle?: ReactNode
+}) {
+  return (
+    <div className="flex min-w-0 items-center gap-2">
+      {toggle}
+      {icon ? (
+        <span
+          className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4"
+          data-slot="data-table-group-icon"
+        >
+          {icon}
+        </span>
+      ) : null}
       <span className="truncate" data-slot="data-table-group-label">
         {group}
       </span>
@@ -95,20 +118,52 @@ function DataTableGroupRowView<TData extends RowData>({
   count,
   getGroupToggleLabel,
   group,
+  icon,
   labelColumnId,
   onToggle,
   renderGroupCell,
   rows,
 }: DataTableGroupRowProps<TData>) {
+  const labelIndex = Math.max(
+    columns.findIndex((column) => column.id === labelColumnId),
+    0,
+  )
+  const toggleIndex = columns
+    .slice(0, labelIndex)
+    .findIndex((column) => column.id === 'select')
+  const toggleProps = { collapsed, getGroupToggleLabel, group, onToggle }
   const label = (
     <DataTableGroupLabel
-      collapsed={collapsed}
       count={count}
-      getGroupToggleLabel={getGroupToggleLabel}
       group={group}
-      onToggle={onToggle}
+      icon={icon}
+      toggle={
+        toggleIndex < 0 ? (
+          <DataTableGroupToggle className="-me-2 sm:-me-1" {...toggleProps} />
+        ) : undefined
+      }
     />
   )
+  const labelCellClassName = cn(
+    groupCellClassName,
+    'text-start',
+    toggleIndex < 0 ? 'ps-1 pe-2.5' : 'px-2.5',
+  )
+  const leadingCells = columns.slice(0, labelIndex).map((column, index) => (
+    <td
+      className={cn(
+        groupCellClassName,
+        index === toggleIndex ? 'ps-1 pe-0' : 'px-2.5',
+      )}
+      data-column-id={column.id}
+      data-slot="data-table-group-cell"
+      key={column.id}
+    >
+      {index === toggleIndex ? (
+        <DataTableGroupToggle className="-me-2" {...toggleProps} />
+      ) : null}
+    </td>
+  ))
 
   if (!renderGroupCell) {
     return (
@@ -116,9 +171,10 @@ function DataTableGroupRowView<TData extends RowData>({
         data-collapsed={collapsed ? 'true' : undefined}
         data-slot="data-table-group-row"
       >
+        {leadingCells}
         <th
-          className={cn(groupCellClassName, 'text-start')}
-          colSpan={columns.length}
+          className={labelCellClassName}
+          colSpan={columns.length - labelIndex}
           scope="rowgroup"
         >
           {label}
@@ -127,26 +183,17 @@ function DataTableGroupRowView<TData extends RowData>({
     )
   }
 
-  const labelIndex = Math.max(
-    columns.findIndex((column) => column.id === labelColumnId),
-    0,
-  )
-
   return (
     <TableRow
       data-collapsed={collapsed ? 'true' : undefined}
       data-slot="data-table-group-row"
     >
-      {columns.map((column, index) => {
-        const align =
-          ALIGN_CLASS[
-            (column.columnDef.meta as DataTableColumnMeta<TData> | undefined)
-              ?.align ?? 'start'
-          ]
-        if (index === labelIndex) {
+      {leadingCells}
+      {columns.slice(labelIndex).map((column, offset) => {
+        if (offset === 0) {
           return (
             <th
-              className={cn(groupCellClassName, 'text-start')}
+              className={labelCellClassName}
               data-column-id={column.id}
               key={column.id}
               scope="rowgroup"
@@ -155,16 +202,19 @@ function DataTableGroupRowView<TData extends RowData>({
             </th>
           )
         }
+        const align =
+          ALIGN_CLASS[
+            (column.columnDef.meta as DataTableColumnMeta<TData> | undefined)
+              ?.align ?? 'start'
+          ]
         return (
           <td
-            className={cn(groupCellClassName, align)}
+            className={cn(groupCellClassName, 'px-2.5', align)}
             data-column-id={column.id}
             data-slot="data-table-group-cell"
             key={column.id}
           >
-            {index < labelIndex
-              ? null
-              : renderGroupCell({ collapsed, column, count, group, rows })}
+            {renderGroupCell({ collapsed, column, count, group, rows })}
           </td>
         )
       })}

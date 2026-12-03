@@ -123,7 +123,7 @@ export function TasksStatusMark({ context, item }: TasksFieldProps) {
     <Menu>
       <MenuTrigger
         aria-label={labels.changeStatus(statusLabel)}
-        className="relative z-10"
+        className="relative z-10 -m-2 sm:-m-1.5"
         data-slot="tasks-status"
         render={<Button size="icon-sm" type="button" variant="ghost" />}
       >

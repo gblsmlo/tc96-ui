@@ -124,7 +124,7 @@ export function TagsProperty<TValue extends string = string>({
   return (
     <div
       className={cn(
-        display === 'count' ? 'min-w-0' : 'min-w-0 w-full',
+        display === 'count' ? 'flex min-w-0 items-center' : 'min-w-0 w-full',
         className,
       )}
       data-display={display}

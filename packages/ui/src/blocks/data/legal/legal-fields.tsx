@@ -105,6 +105,7 @@ export function LegalNumberField({
   return (
     <TextProperty
       ariaLabel={label}
+      className="tabular-nums"
       copyable
       labels={{ copy: labels.copyNumber, fallback: labels.noValue }}
       trailingVisibility="always"

@@ -27,10 +27,6 @@
       "from": "@tc96/ui/tooltip"
     },
     {
-      "id": "IconFrame",
-      "from": "@tc96/ui/icon-frame"
-    },
-    {
       "id": "Button",
       "from": "@tc96/ui/button"
     }
@@ -65,12 +61,6 @@
       "child": "Tooltip",
       "slot": "children",
       "cardinality": "one"
-    },
-    {
-      "parent": "Inbox",
-      "child": "IconFrame",
-      "slot": "children",
-      "cardinality": "many"
     },
     {
       "parent": "Inbox",

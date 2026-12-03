@@ -15,8 +15,11 @@ import {
   ListViewHeaderSelect,
 } from '@tc96/ui/patterns/list-view/components/list-view-header'
 import { IconLabelProperty } from '@tc96/ui/patterns/properties/display/icon-label/icon-label-property'
-import { cn } from '@tc96/utils'
-import { DataCollectionKanbanCard } from '../shared/collection/data-collection-record-parts'
+import type { ReactNode } from 'react'
+import {
+  DataCollectionKanbanCard,
+  DataCollectionListField,
+} from '../shared/collection/data-collection-record-parts'
 import {
   TasksAssigneesField,
   TasksDueField,
@@ -25,7 +28,6 @@ import {
   TasksPriorityField,
   TasksPriorityMark,
   TasksStatusMark,
-  TasksTags,
   TasksTagsField,
 } from './tasks-fields'
 import type {
@@ -38,7 +40,7 @@ import type {
   TasksTask,
 } from './types'
 
-const tasksLeadingWidth = 'w-5'
+const tasksLeadingWidth = '-me-0.5 w-4'
 
 export const tasksListToggleableColumns: readonly TasksColumnId[] = [
   'kind',
@@ -48,10 +50,50 @@ export const tasksListToggleableColumns: readonly TasksColumnId[] = [
   'assignees',
 ]
 
+const tasksListFieldWidth: Partial<Record<TasksColumnId, string>> = {
+  assignees: 'w-40',
+  due: 'w-32',
+  kind: 'w-32',
+  priority: 'w-28',
+  tags: 'w-24',
+}
+
+/**
+ * The trailing columns a list row shows, in order: the visible list columns
+ * without the one the list is grouped by.
+ */
+export function tasksListColumns(
+  visibleColumns: ReadonlySet<TasksColumnId>,
+  groupBy: TasksGroupBy | null = null,
+): TasksColumnId[] {
+  return tasksListToggleableColumns.filter(
+    (column) => visibleColumns.has(column) && column !== groupBy,
+  )
+}
+
+const tasksListSortColumnOf: Partial<Record<TasksColumnId, TasksSortColumn>> = {
+  due: 'due',
+  kind: 'kind',
+  priority: 'priority',
+}
+
+const tasksListFieldOf: Partial<
+  Record<
+    TasksColumnId,
+    (props: { context: TasksFieldContext; item: TasksTask }) => ReactNode
+  >
+> = {
+  assignees: TasksAssigneesField,
+  due: TasksDueField,
+  kind: TasksKindField,
+  priority: TasksPriorityField,
+  tags: TasksTagsField,
+}
+
 /**
  * The trailing fields of a list row (Projeto, Prioridade, Vencimento, Tags and
  * Responsáveis), without the columns hidden by `visibleColumns` or the one the
- * list is grouped by.
+ * list is grouped by. Each field takes the width of its header column.
  */
 export function TasksListRowFields({
   context,
@@ -65,25 +107,21 @@ export function TasksListRowFields({
   /** The task the field renders. */
   item: TasksTask
 }>) {
-  const { visibleColumns } = context
-  const shows = (column: TasksColumnId) =>
-    visibleColumns.has(column) && column !== groupBy
   return (
     <ListRowTrailing>
       <ListRowField always>
-        {shows('kind') ? (
-          <TasksKindField context={context} item={item} />
-        ) : null}
-        {shows('priority') ? (
-          <TasksPriorityField context={context} item={item} />
-        ) : null}
-        {shows('due') ? <TasksDueField context={context} item={item} /> : null}
-        {shows('tags') ? (
-          <TasksTagsField context={context} item={item} />
-        ) : null}
-        {shows('assignees') ? (
-          <TasksAssigneesField context={context} item={item} />
-        ) : null}
+        {tasksListColumns(context.visibleColumns, groupBy).map((column) => {
+          const Field = tasksListFieldOf[column]
+          return Field ? (
+            <DataCollectionListField
+              className={tasksListFieldWidth[column]}
+              columnId={column}
+              key={column}
+            >
+              <Field context={context} item={item} />
+            </DataCollectionListField>
+          ) : null
+        })}
       </ListRowField>
     </ListRowTrailing>
   )
@@ -96,6 +134,8 @@ export interface TasksListHeaderSelection {
 }
 
 export interface TasksListHeaderProps {
+  /** The trailing columns of the rows, in order; each header cell takes the width of its field. */
+  columns?: readonly TasksColumnId[]
   /** Resolved texts of the block, with every key present. */
   labels: TasksLabels
   /**
@@ -115,6 +155,7 @@ export interface TasksListHeaderProps {
  * passed, and the title column, sortable when `onSort` is passed.
  */
 export function TasksListHeader({
+  columns = [],
   labels,
   onSort,
   selection,
@@ -136,17 +177,14 @@ export function TasksListHeader({
         <ListViewHeaderSelect
           aria-label={labels.selectAll}
           checked={selection.checked}
-          className={cn(tasksLeadingWidth, '-me-0.5 ps-1')}
+          className={tasksLeadingWidth}
           indeterminate={selection.indeterminate}
           onCheckedChange={(checked) =>
             selection.onCheckedChange(checked === true)
           }
         />
       ) : (
-        <ListViewHeaderCell
-          always
-          className={cn(tasksLeadingWidth, '-me-0.5 ps-1')}
-        />
+        <ListViewHeaderCell always className={tasksLeadingWidth} />
       )}
       <ListViewHeaderCell
         always
@@ -155,6 +193,23 @@ export function TasksListHeader({
       >
         {labels.columns.title}
       </ListViewHeaderCell>
+      {columns.length ? (
+        <div className="flex shrink-0 gap-4">
+          {columns.map((column) => {
+            const sortColumn = tasksListSortColumnOf[column]
+            return (
+              <ListViewHeaderCell
+                always
+                className={tasksListFieldWidth[column]}
+                key={column}
+                {...(sortColumn ? sortable(sortColumn) : {})}
+              >
+                {labels.columns[column]}
+              </ListViewHeaderCell>
+            )
+          })}
+        </div>
+      ) : null}
     </ListViewHeader>
   )
 }
@@ -170,7 +225,7 @@ export const renderTasksListRow =
         interactive={Boolean(onOpen)}
         selected={selected}
       >
-        <ListRowLeading className={cn(tasksLeadingWidth, '-me-0.5 ps-1')}>
+        <ListRowLeading className={tasksLeadingWidth}>
           {onSelectedChange ? (
             <ListRowSelect
               aria-label={labels.selectTask(task.title)}
@@ -224,6 +279,7 @@ export const renderTasksKanbanCard =
       onDueChange,
       onOpen,
       onPriorityChange,
+      onTagsChange,
       kinds,
       visibleColumns,
     } = context
@@ -264,12 +320,17 @@ export const renderTasksKanbanCard =
                 },
               ]
             : []),
+          ...(visibleColumns.has('tags')
+            ? [
+                {
+                  id: 'tags',
+                  interactive: Boolean(onTagsChange),
+                  label: labels.columns.tags,
+                  value: <TasksTagsField context={context} item={task} />,
+                },
+              ]
+            : []),
         ]}
-        footer={
-          visibleColumns.has('tags') && task.tagIds.length > 0 ? (
-            <TasksTags context={context} item={task} />
-          ) : undefined
-        }
         onOpen={onOpen ? () => onOpen(task.id) : undefined}
         openLabel={labels.openTask(task.title)}
         title={task.title}

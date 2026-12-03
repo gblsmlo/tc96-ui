@@ -118,7 +118,7 @@ export function ListRow({
   return (
     <article
       className={cn(
-        'group/list-row relative flex min-h-9 min-w-0 items-center gap-3 overflow-hidden rounded-lg px-2',
+        'group/list-row relative flex min-h-9 min-w-0 items-center gap-3 overflow-hidden rounded-lg px-1.5',
         listRowDensity[density],
         interactive && 'hover:bg-muted/50',
         selected && 'bg-muted hover:bg-muted',

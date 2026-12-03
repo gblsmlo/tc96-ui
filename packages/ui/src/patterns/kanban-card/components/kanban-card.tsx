@@ -316,7 +316,7 @@ export function KanbanCardFieldLabel({
   return (
     <Text
       className={cn(
-        'flex min-w-0 items-center gap-2 [&>svg]:size-3.5 [&>svg]:shrink-0',
+        'flex max-h-6 min-w-0 items-center gap-2 whitespace-nowrap [&>svg]:size-3.5 [&>svg]:shrink-0',
         className,
       )}
       data-slot="kanban-card-field-label"

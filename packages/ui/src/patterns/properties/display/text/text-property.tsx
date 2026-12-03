@@ -85,7 +85,7 @@ export function TextProperty({
     return (
       <PropertySurface
         aria-label={labels.add ?? fallback}
-        className={cn('gap-1', className)}
+        className={className}
         muted
         onClick={() => setEditingInline(true)}
         render={<button type="button" />}

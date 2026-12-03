@@ -40,6 +40,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`
 | `data-kanban-card-draggable`, `data-kanban-card-drag-id` | drag wrappers and handles | drag-scroll exclusion and focus restore after a move; not styled |
 | `data-counts`, `data-description-lines`, `data-fields` | the `output` of `KanbanCardSkeleton`, from `loadingAnatomy` | tests; not styled |
 
+- The header marker is the column `icon` (`CollectionLayoutOutlet` passes the group icon) or, without one, the `color` dot, inside a 28px box so an open and a collapsed column put it on the same line. A collapsed column keeps the open order: marker, title, count. The open header takes `px-5`, so the marker lines up with the card text. Columns are `max-h-full` on an `items-start` board: each column ends at its last card and scrolls past the board height.
 - Colors only from theme tokens; the column tint is `color-mix` over `var(--card)`. A column without `color` takes `defaultColumnColor` (`lib/column-color.ts`, `var(--color-slate-400)`, the gray of the first stage), so every column has a marker and a tint, and the settings swatch with that value reads as checked. Consumers and stories pass Tailwind primitive tokens (`var(--color-green-500)`) rather than hex values.
 - Hover-only affordances pair `group-hover` with `group-focus-within` and `pointer-coarse:opacity-100`, because `hover:` does not fire on touch in v4.
 

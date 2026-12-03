@@ -1034,7 +1034,9 @@ export const KanbanTakesTheGroupColorAndCollapsed: Story = {
     await userEvent.click(
       within(region()).getByRole('button', { name: /^Configurar seção/ }),
     )
-    const marker = region().querySelector('header span[aria-hidden="true"]')
+    const marker = region().querySelector(
+      '[data-slot="kanban-column-marker"] > span',
+    )
     await expect(
       marker ? getComputedStyle(marker).backgroundColor : 'missing',
     ).not.toBe('rgba(0, 0, 0, 0)')

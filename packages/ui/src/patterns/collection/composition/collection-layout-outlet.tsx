@@ -194,6 +194,7 @@ function CollectionLayout<TRecord extends RowData>({
           id: group.id,
           title: group.label,
           ...(state?.color === undefined ? {} : { color: state.color }),
+          ...(group.icon === undefined ? {} : { icon: group.icon }),
         }
       }),
     [getColumnState, kanbanGroups],

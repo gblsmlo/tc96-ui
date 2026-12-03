@@ -8,6 +8,8 @@ import {
 } from '@tc96/ui/card'
 import {
   DataCollectionCaption,
+  type DataCollectionListColumn,
+  DataCollectionListField,
   DataCollectionListRow,
 } from '../shared/collection/data-collection-record-parts'
 import {
@@ -37,6 +39,33 @@ const detailOf = (item: DocumentsRecord): string | null | undefined => {
   return item.excerpt
 }
 
+const documentsListFieldWidth = {
+  access: 'w-32',
+  createdAt: 'w-28',
+  createdBy: 'w-24',
+} as const
+
+/** The trailing columns of a list row, with the width class of each field. */
+export const documentsListColumns = (
+  labels: DocumentsFieldContext['labels'],
+): DataCollectionListColumn[] => [
+  {
+    className: documentsListFieldWidth.access,
+    id: 'access',
+    label: labels.columns.access,
+  },
+  {
+    className: documentsListFieldWidth.createdAt,
+    id: 'createdAt',
+    label: labels.columns.createdAt,
+  },
+  {
+    className: documentsListFieldWidth.createdBy,
+    id: 'createdBy',
+    label: labels.columns.createdBy,
+  },
+]
+
 export const renderDocumentsListRow =
   (context: DocumentsFieldContext) => (item: DocumentsRecord) => {
     const { labels, onOpen, onSelectedChange, selectedIds } = context
@@ -58,13 +87,28 @@ export const renderDocumentsListRow =
             <DocumentsUploadState context={context} item={item} />
           ) : (
             <>
-              <DocumentsAccessField context={context} item={item} />
-              <DocumentsCreatedAtField context={context} item={item} />
-              <DocumentsCreatedByField
-                avatarOnly
-                context={context}
-                item={item}
-              />
+              <DataCollectionListField
+                className={documentsListFieldWidth.access}
+                columnId="access"
+              >
+                <DocumentsAccessField context={context} item={item} />
+              </DataCollectionListField>
+              <DataCollectionListField
+                className={documentsListFieldWidth.createdAt}
+                columnId="createdAt"
+              >
+                <DocumentsCreatedAtField context={context} item={item} />
+              </DataCollectionListField>
+              <DataCollectionListField
+                className={documentsListFieldWidth.createdBy}
+                columnId="createdBy"
+              >
+                <DocumentsCreatedByField
+                  avatarOnly
+                  context={context}
+                  item={item}
+                />
+              </DataCollectionListField>
             </>
           )
         }
