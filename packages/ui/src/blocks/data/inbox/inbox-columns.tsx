@@ -1,17 +1,17 @@
 import type { DataTableColumnDef } from '@tc96/ui/patterns/data-table/data-table-features'
 import { createDataTableSelectColumn } from '@tc96/ui/patterns/data-table/data-table-select-column'
 import {
-  Inbox1DueField,
-  Inbox1EntryField,
-  type Inbox1FieldContext,
-  Inbox1ReadField,
-  Inbox1ReceivedField,
-} from './inbox-1-fields'
-import type { Inbox1Entry } from './types'
+  InboxDueField,
+  InboxEntryField,
+  type InboxFieldContext,
+  InboxReadField,
+  InboxReceivedField,
+} from './inbox-fields'
+import type { InboxEntry } from './types'
 
-export function createInbox1Columns(
-  context: Inbox1FieldContext,
-): DataTableColumnDef<Inbox1Entry>[] {
+export function createInboxColumns(
+  context: InboxFieldContext,
+): DataTableColumnDef<InboxEntry>[] {
   const { labels } = context
   const column = (id: keyof typeof labels.columns) => ({
     header: labels.columns[id],
@@ -20,14 +20,14 @@ export function createInbox1Columns(
   })
 
   return [
-    createDataTableSelectColumn<Inbox1Entry>({
+    createDataTableSelectColumn<InboxEntry>({
       getRowLabel: (entry) => labels.selectEntry(entry.title),
       selectAllLabel: labels.selectAll,
     }),
     {
       ...column('read'),
       cell: ({ row }) => (
-        <Inbox1ReadField context={context} entry={row.original} />
+        <InboxReadField context={context} entry={row.original} />
       ),
       enableSorting: false,
       header: () => <span className="sr-only">{labels.columns.read}</span>,
@@ -37,7 +37,7 @@ export function createInbox1Columns(
       ...column('entry'),
       accessorFn: (entry) => entry.title,
       cell: ({ row }) => (
-        <Inbox1EntryField context={context} entry={row.original} />
+        <InboxEntryField context={context} entry={row.original} />
       ),
       size: 360,
     },
@@ -65,7 +65,7 @@ export function createInbox1Columns(
       ...column('due'),
       accessorFn: (entry) => entry.due?.label ?? null,
       cell: ({ row }) => (
-        <Inbox1DueField context={context} entry={row.original} />
+        <InboxDueField context={context} entry={row.original} />
       ),
       size: 180,
     },
@@ -73,7 +73,7 @@ export function createInbox1Columns(
       ...column('received'),
       accessorFn: (entry) => entry.received,
       cell: ({ row }) => (
-        <Inbox1ReceivedField context={context} entry={row.original} />
+        <InboxReceivedField context={context} entry={row.original} />
       ),
       size: 120,
     },

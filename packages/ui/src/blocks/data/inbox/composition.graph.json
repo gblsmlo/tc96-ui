@@ -1,10 +1,10 @@
 {
-  "block": "data/inbox/inbox-1",
+  "block": "data/inbox",
   "domains": ["shared"],
   "nodes": [
     {
-      "id": "Inbox1",
-      "from": "@tc96/ui/blocks/data/inbox/inbox-1"
+      "id": "Inbox",
+      "from": "@tc96/ui/blocks/data/inbox"
     },
     {
       "id": "ActionBar",
@@ -37,47 +37,47 @@
   ],
   "edges": [
     {
-      "parent": "Inbox1",
+      "parent": "Inbox",
       "child": "ActionBar",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Inbox1",
+      "parent": "Inbox",
       "child": "CollectionPagination",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Inbox1",
+      "parent": "Inbox",
       "child": "ViewSettingsSection",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Inbox1",
+      "parent": "Inbox",
       "child": "Skeleton",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Inbox1",
+      "parent": "Inbox",
       "child": "Tooltip",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Inbox1",
+      "parent": "Inbox",
       "child": "IconFrame",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Inbox1",
+      "parent": "Inbox",
       "child": "Button",
       "slot": "children",
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-data-inbox-inbox1--default"
+  "reference": "blocks-data-inbox--default"
 }

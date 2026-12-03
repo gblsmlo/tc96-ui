@@ -1,36 +1,36 @@
 import {
-  type Inbox1Category,
-  type Inbox1Entry,
-  type Inbox1Kind,
-  type Inbox1OriginColors,
-  type Inbox1ReadFilter,
-  type Inbox1ReceivedFilter,
-  type Inbox1Sort,
-  inbox1KindsByCategory,
-} from '@tc96/ui/blocks/data/inbox/inbox-1'
+  type InboxCategory,
+  type InboxEntry,
+  type InboxKind,
+  type InboxOriginColors,
+  type InboxReadFilter,
+  type InboxReceivedFilter,
+  type InboxSort,
+  inboxKindsByCategory,
+} from '@tc96/ui/blocks/data/inbox'
 
-export interface Inbox1FixtureEntry extends Inbox1Entry {
+export interface InboxFixtureEntry extends InboxEntry {
   minutesAgo: number
 }
 
-export interface Inbox1Query {
-  category?: Inbox1Category | null
+export interface InboxQuery {
+  category?: InboxCategory | null
   cursor?: number
-  kind?: Inbox1Kind | null
-  read?: Inbox1ReadFilter | null
-  received?: Inbox1ReceivedFilter | null
-  sort?: Inbox1Sort
+  kind?: InboxKind | null
+  read?: InboxReadFilter | null
+  received?: InboxReceivedFilter | null
+  sort?: InboxSort
 }
 
-export interface Inbox1Page {
-  items: Inbox1FixtureEntry[]
+export interface InboxPage {
+  items: InboxFixtureEntry[]
   nextCursor: number | null
   total: number
 }
 
 export const pageSize = 6
 
-export const originColors: Inbox1OriginColors = {
+export const originColors: InboxOriginColors = {
   deadline: 'var(--color-orange-700)',
   monitoring: 'var(--color-slate-500)',
   movement: 'var(--color-teal-700)',
@@ -38,7 +38,7 @@ export const originColors: Inbox1OriginColors = {
   task: 'var(--color-blue-600)',
 }
 
-export const entries: Inbox1FixtureEntry[] = [
+export const entries: InboxFixtureEntry[] = [
   {
     due: { label: '27 nov. · em 2 dias', tone: 'neutral' },
     id: 'inb-01',
@@ -210,9 +210,9 @@ export const entries: Inbox1FixtureEntry[] = [
 ]
 
 export function withReadState(
-  source: readonly Inbox1FixtureEntry[],
+  source: readonly InboxFixtureEntry[],
   marks: ReadonlyMap<string, boolean>,
-): Inbox1FixtureEntry[] {
+): InboxFixtureEntry[] {
   if (marks.size === 0) return [...source]
   return source.map((entry) => {
     const read = marks.get(entry.id)
@@ -224,22 +224,22 @@ const receivedLimit = {
   last30: 30 * 24 * 60,
   last7: 7 * 24 * 60,
   today: 15 * 60,
-} as const satisfies Record<Inbox1ReceivedFilter, number>
+} as const satisfies Record<InboxReceivedFilter, number>
 
 const comparators = {
-  newest: (a: Inbox1FixtureEntry, b: Inbox1FixtureEntry) =>
+  newest: (a: InboxFixtureEntry, b: InboxFixtureEntry) =>
     a.minutesAgo - b.minutesAgo,
-  oldest: (a: Inbox1FixtureEntry, b: Inbox1FixtureEntry) =>
+  oldest: (a: InboxFixtureEntry, b: InboxFixtureEntry) =>
     b.minutesAgo - a.minutesAgo,
-  unread: (a: Inbox1FixtureEntry, b: Inbox1FixtureEntry) =>
+  unread: (a: InboxFixtureEntry, b: InboxFixtureEntry) =>
     Number(a.read) - Number(b.read) || a.minutesAgo - b.minutesAgo,
 } as const satisfies Record<
-  Inbox1Sort,
-  (a: Inbox1FixtureEntry, b: Inbox1FixtureEntry) => number
+  InboxSort,
+  (a: InboxFixtureEntry, b: InboxFixtureEntry) => number
 >
 
 export function readInbox(
-  source: readonly Inbox1FixtureEntry[],
+  source: readonly InboxFixtureEntry[],
   {
     category = null,
     cursor = 0,
@@ -247,10 +247,10 @@ export function readInbox(
     read = null,
     received = null,
     sort = 'newest',
-  }: Inbox1Query = {},
-): Inbox1Page {
-  const kinds: readonly Inbox1Kind[] | null = category
-    ? inbox1KindsByCategory[category]
+  }: InboxQuery = {},
+): InboxPage {
+  const kinds: readonly InboxKind[] | null = category
+    ? inboxKindsByCategory[category]
     : null
   const kindFilter = kind && (!kinds || kinds.includes(kind)) ? kind : null
   const matching = source

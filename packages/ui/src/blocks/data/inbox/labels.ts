@@ -1,8 +1,8 @@
 import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
-import { defaultDataCollectionLoadLabels } from '../../shared/collection/labels'
-import type { Inbox1Labels, Inbox1LabelsOverride } from './types'
+import { defaultDataCollectionLoadLabels } from '../shared/collection/labels'
+import type { InboxLabels, InboxLabelsOverride } from './types'
 
-export const defaultInbox1Labels: Inbox1Labels = {
+export const defaultInboxLabels: InboxLabels = {
   ...defaultDataCollectionLoadLabels,
   actions: {
     markRead: 'Marcar como lida',
@@ -103,10 +103,10 @@ export const defaultInbox1Labels: Inbox1Labels = {
     `${label}, ${count} ${count === 1 ? 'não lida' : 'não lidas'}`,
 }
 
-export function resolveInbox1Labels(
-  labels: Inbox1LabelsOverride | undefined,
-): Inbox1Labels {
-  const base = defaultInbox1Labels
+export function resolveInboxLabels(
+  labels: InboxLabelsOverride | undefined,
+): InboxLabels {
+  const base = defaultInboxLabels
   return {
     ...base,
     ...labels,

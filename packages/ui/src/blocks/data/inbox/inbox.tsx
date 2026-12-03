@@ -6,57 +6,57 @@ import { type ReactNode, useMemo } from 'react'
 import {
   DataCollection,
   type DataCollectionDefinition,
-} from '../../shared/collection/data-collection'
-import { DataCollectionFrame } from '../../shared/collection/data-collection-frame'
-import { dataCollectionLoadState } from '../../shared/collection/data-collection-load-state'
-import { DataCollectionSettingsToolbar } from '../../shared/collection/data-collection-settings-toolbar'
-import { DataCollectionViewSwitcher } from '../../shared/collection/data-collection-view-switcher'
+} from '../shared/collection/data-collection'
+import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
+import { dataCollectionLoadState } from '../shared/collection/data-collection-load-state'
+import { DataCollectionSettingsToolbar } from '../shared/collection/data-collection-settings-toolbar'
+import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
   useControllable,
   useStableHandler,
-} from '../../shared/collection/use-controllable'
-import { createInbox1Columns } from './inbox-1-columns'
-import { type Inbox1FieldContext, opensEntry } from './inbox-1-fields'
-import { Inbox1Footer } from './inbox-1-footer'
+} from '../shared/collection/use-controllable'
+import { createInboxColumns } from './inbox-columns'
+import { type InboxFieldContext, opensEntry } from './inbox-fields'
+import { InboxFooter } from './inbox-footer'
 import {
-  inbox1Categories,
-  inbox1CategoryIcons,
-  inbox1KindsOf,
-} from './inbox-1-options'
-import { createInbox1SelectionActions } from './inbox-1-selection-actions'
-import { Inbox1Settings } from './inbox-1-settings'
-import { Inbox1Skeleton } from './inbox-1-skeleton'
-import { resolveInbox1Labels } from './labels'
+  inboxCategories,
+  inboxCategoryIcons,
+  inboxKindsOf,
+} from './inbox-options'
+import { createInboxSelectionActions } from './inbox-selection-actions'
+import { InboxSettings } from './inbox-settings'
+import { InboxSkeleton } from './inbox-skeleton'
+import { resolveInboxLabels } from './labels'
 import type {
-  Inbox1Category,
-  Inbox1Entry,
-  Inbox1Kind,
-  Inbox1Props,
-  Inbox1ReadFilter,
-  Inbox1ReceivedFilter,
-  Inbox1Sort,
+  InboxCategory,
+  InboxEntry,
+  InboxKind,
+  InboxProps,
+  InboxReadFilter,
+  InboxReceivedFilter,
+  InboxSort,
 } from './types'
 
 export {
-  inbox1Categories,
-  inbox1Kinds,
-  inbox1KindsByCategory,
-  inbox1Sorts,
-} from './inbox-1-options'
+  inboxCategories,
+  inboxKinds,
+  inboxKindsByCategory,
+  inboxSorts,
+} from './inbox-options'
 
-type Inbox1View = 'all' | Inbox1Category
+type InboxView = 'all' | InboxCategory
 
-const noSelection: NonNullable<Inbox1Props['selectedIds']> = []
+const noSelection: NonNullable<InboxProps['selectedIds']> = []
 
 const viewIcons = Object.fromEntries(
-  Object.entries(inbox1CategoryIcons).map(([view, Icon]) => [
+  Object.entries(inboxCategoryIcons).map(([view, Icon]) => [
     view,
     <Icon aria-hidden="true" className="size-4" key={view} />,
   ]),
-) as Record<Inbox1View, ReactNode>
+) as Record<InboxView, ReactNode>
 
 /** A notification inbox as a table: the entries by category and kind, with read state, received time and due date, filters, sort, selection with Marcar como lida and cursor pages. Composes the shared data table, `ActionBar`, `CollectionPagination`, the view settings sections, `Tooltip` and `IconFrame`. Controlled: it never fetches, filters or marks entries; the app passes the page and sends each change to its server. */
-export function Inbox1({
+export function Inbox({
   categories: categoriesProp,
   category: categoryProp,
   className,
@@ -88,37 +88,37 @@ export function Inbox1({
   selectedIds: selectedIdsProp,
   sort: sortProp,
   total,
-}: Readonly<Inbox1Props>) {
-  const labels = useMemo(() => resolveInbox1Labels(labelsProp), [labelsProp])
+}: Readonly<InboxProps>) {
+  const labels = useMemo(() => resolveInboxLabels(labelsProp), [labelsProp])
   const categories = useMemo(
     () =>
       categoriesProp
-        ? inbox1Categories.filter((item) => categoriesProp.includes(item))
-        : inbox1Categories,
+        ? inboxCategories.filter((item) => categoriesProp.includes(item))
+        : inboxCategories,
     [categoriesProp],
   )
-  const [category, setCategory] = useControllable<Inbox1Category | null>(
+  const [category, setCategory] = useControllable<InboxCategory | null>(
     categoryProp,
     null,
     onCategoryChange,
   )
-  const [sort, setSort] = useControllable<Inbox1Sort>(
+  const [sort, setSort] = useControllable<InboxSort>(
     sortProp,
     'newest',
     onSortChange,
   )
-  const [readFilter, setReadFilter] = useControllable<Inbox1ReadFilter | null>(
+  const [readFilter, setReadFilter] = useControllable<InboxReadFilter | null>(
     readFilterProp,
     null,
     onReadFilterChange,
   )
-  const [kindFilter, setKindFilter] = useControllable<Inbox1Kind | null>(
+  const [kindFilter, setKindFilter] = useControllable<InboxKind | null>(
     kindFilterProp,
     null,
     onKindFilterChange,
   )
   const [receivedFilter, setReceivedFilter] =
-    useControllable<Inbox1ReceivedFilter | null>(
+    useControllable<InboxReceivedFilter | null>(
       receivedFilterProp,
       null,
       onReceivedFilterChange,
@@ -132,9 +132,9 @@ export function Inbox1({
   const open = useStableHandler(onOpen)
   const changeRead = useStableHandler(onReadChange)
 
-  const changeCategory = (next: Inbox1Category | null) => {
+  const changeCategory = (next: InboxCategory | null) => {
     setCategory(next)
-    if (kindFilter && !inbox1KindsOf(next).includes(kindFilter))
+    if (kindFilter && !inboxKindsOf(next).includes(kindFilter))
       setKindFilter(null)
   }
   const clearFilters = () => {
@@ -144,20 +144,20 @@ export function Inbox1({
   }
   const activeFilterCount =
     (readFilter ? 1 : 0) + (kindFilter ? 1 : 0) + (receivedFilter ? 1 : 0)
-  const views = useMemo<readonly Inbox1View[]>(
+  const views = useMemo<readonly InboxView[]>(
     () => ['all', ...categories],
     [categories],
   )
-  const viewLabels = useMemo<Record<Inbox1View, string>>(
+  const viewLabels = useMemo<Record<InboxView, string>>(
     () => ({ all: labels.allCategories, ...labels.categories }),
     [labels],
   )
 
-  const context = useMemo<Inbox1FieldContext>(
+  const context = useMemo<InboxFieldContext>(
     () => ({ labels, onOpen: open, onReadChange: changeRead, originColors }),
     [changeRead, labels, open, originColors],
   )
-  const collection = useMemo<DataCollectionDefinition<Inbox1Entry>>(
+  const collection = useMemo<DataCollectionDefinition<InboxEntry>>(
     () => ({
       getKey: (entry) => entry.id,
       getLabel: (entry) => entry.title,
@@ -166,12 +166,12 @@ export function Inbox1({
     }),
     [entries],
   )
-  const columns = useMemo(() => createInbox1Columns(context), [context])
+  const columns = useMemo(() => createInboxColumns(context), [context])
   const rowSelection = useMemo(
     () => Object.fromEntries(selectedIds.map((id) => [id, true as const])),
     [selectedIds],
   )
-  const { table } = useDataTable<Inbox1Entry>({
+  const { table } = useDataTable<InboxEntry>({
     columns,
     data: entries,
     enableRowSelection: true,
@@ -186,14 +186,14 @@ export function Inbox1({
     labels,
     onRetry,
     pending,
-    skeleton: <Inbox1Skeleton label={labels.loading} />,
+    skeleton: <InboxSkeleton label={labels.loading} />,
   })
   const filtered = filteredProp ?? (category !== null || activeFilterCount > 0)
 
   return (
     <DataCollectionFrame
       className={className}
-      data-block="inbox-1"
+      data-block="inbox"
       data-category={category ?? 'all'}
       title={labels.title}
       toolbar={
@@ -201,7 +201,7 @@ export function Inbox1({
           activeFilterCount={activeFilterCount}
           labels={labels}
           left={
-            <DataCollectionViewSwitcher<Inbox1View>
+            <DataCollectionViewSwitcher<InboxView>
               counts={counts}
               icons={viewIcons}
               label={labels.categoryList}
@@ -217,7 +217,7 @@ export function Inbox1({
           loading={Boolean(loadState)}
           onClearFilters={clearFilters}
         >
-          <Inbox1Settings
+          <InboxSettings
             category={category}
             kindFilter={kindFilter}
             labels={labels}
@@ -233,11 +233,11 @@ export function Inbox1({
       }
     >
       {loadState ?? (
-        <DataCollection<Inbox1Entry>
+        <DataCollection<InboxEntry>
           collection={collection}
           emptyMessage={filtered ? labels.emptyFiltered : labels.empty}
           footer={
-            <Inbox1Footer
+            <InboxFooter
               labels={labels}
               markError={markError}
               onPageChange={setPage}
@@ -258,7 +258,7 @@ export function Inbox1({
             selectedRows,
           }) => (
             <ActionBar
-              actions={createInbox1SelectionActions({
+              actions={createInboxSelectionActions({
                 clearSelection,
                 labels,
                 onMarkRead,
