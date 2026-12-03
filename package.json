@@ -38,6 +38,7 @@
     "docs:build": "bun run --cwd apps/docs build",
     "docs:dev": "bun run --cwd apps/docs dev",
     "lint:ci": "biome check scripts packages/registry/src",
+    "pr-ops:format": "biome check --write scripts packages/registry/src && bun run --cwd apps/storybook pr-ops:format",
     "check": "bun run ui-registry:check && bun run boundaries:check && bun run overrides:check && bun run vocabulary:check && bun run dates:check && bun run docs:check && bun run composition:check && bun run typecheck && bun run lint:ci && bun run storybook:typecheck && bun run storybook:lint && bun run test && bun run build && bun run public-api:check && bun run storybook:test && bun run storybook:build && bun run docs:build",
     "release:check": "bun run check && bun run test:consumer:registry && bun run test:consumer:ssr && bun run bench:views && bun run pack:check",
     "public-api:check": "bun scripts/verify-public-api.ts",
@@ -94,5 +95,8 @@
   },
   "engines": {
     "node": ">=22.12"
+  },
+  "prOps": {
+    "generated": []
   }
 }

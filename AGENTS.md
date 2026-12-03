@@ -90,6 +90,7 @@ bun run typecheck            # tsc --noEmit
 bun run storybook:typecheck
 bun run lint:ci              # biome on scripts and registry
 bun run storybook:lint
+bun run pr-ops:format        # biome safe autofix on the lint:ci and storybook:lint paths only; no generate command, and prOps.generated in package.json is empty on purpose
 bun run ui-registry:check && bun run boundaries:check && bun run overrides:check && bun run vocabulary:check && bun run dates:check
 bun run docs:check && bun run composition:check
 bun run public-api:check
@@ -98,6 +99,7 @@ bun run test:scope <pattern>  # one pattern folder (record-dialog): biome, bun t
 bun run storybook:test       # vitest browser + axe (a11y violations fail)
 bun run story:source <id>    # one story as a ready-to-use component; needs the dev server
 bun run assembly:prompt <item>  # the assembly prompt of a pattern or block item, or templates/<domain>/<name> (.specs/docs-assembly/design.md §5); --all builds every one
+bun run test:consumer:registry && bun run test:consumer:ssr  # need npm on PATH and a built CLI (`bun run build` first, which makes dist/cli)
 bun run check                # full gate; run before a release or PR
 bun run themes:build         # regenerate the example presets CSS from packages/themes; themes:check fails when it is stale
 ```

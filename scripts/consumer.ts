@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
+import { existsSync } from 'node:fs'
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
@@ -44,6 +45,18 @@ export async function pack(directory: string) {
   return join(destination, result[0].filename)
 }
 
+function requirePrerequisites() {
+  const npm = spawnSync('npm', ['--version'], { stdio: 'ignore' })
+  if (npm.error || npm.status !== 0)
+    throw new Error(
+      'npm is not on PATH. Add its directory to PATH (on macOS with Homebrew, /opt/homebrew/bin) and run the command again.',
+    )
+  if (!existsSync(resolve('dist/cli/package.json')))
+    throw new Error(
+      'dist/cli is not built. Run `bun run build` and run the command again.',
+    )
+}
+
 export interface Consumer {
   root: string
   /** Directory of the consumer's COSS components, relative to root. */
@@ -55,6 +68,7 @@ export interface Consumer {
 // Copies apps/example and installs packages/ui into it with imports rewritten to the
 // consumer's aliases. The consumer then customizes its button with a marker class.
 export async function createConsumer(name: string): Promise<Consumer> {
+  requirePrerequisites()
   const root = join(tmpdir(), 'tc96-consumers', name)
   await rm(root, { recursive: true, force: true })
   await cp(resolve('apps/example'), root, {

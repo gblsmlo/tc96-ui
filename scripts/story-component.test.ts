@@ -55,6 +55,11 @@ export const Destructured: Story = {
   render: ({ variant }) => <Badge variant={variant}>{variant}</Badge>,
 }
 
+export const Empty: Story = {
+  args: { initial: [] },
+  render: ({ initial }) => <List items={[...initial]} />,
+}
+
 export const UsesMeta: Story = {
   render: () => <Button>{meta.title}</Button>,
 }
@@ -88,7 +93,13 @@ test('inlines args into spreads, member reads and destructured params', () => {
     `return (<Button onClick={() => {}} variant="ghost" size="lg">{'ghost'}</Button>)`,
   )
   expect(storyComponent(stories, 'Destructured')).toContain(
-    `return (<Badge variant={'ghost'}>{'ghost'}</Badge>)`,
+    `return (<Badge variant="ghost">{'ghost'}</Badge>)`,
+  )
+})
+
+test('prints an empty array arg without a spread', () => {
+  expect(storyComponent(stories, 'Empty')).toContain(
+    'return (<List items={[]} />)',
   )
 })
 
