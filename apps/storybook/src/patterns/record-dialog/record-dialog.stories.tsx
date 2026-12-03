@@ -201,7 +201,7 @@ const expectedSize: Record<
   { maxWidth: number; minHeight: string }
 > = {
   default: { maxWidth: 672, minHeight: '0px' },
-  large: { maxWidth: 896, minHeight: '544px' },
+  large: { maxWidth: 896, minHeight: '0px' },
   small: { maxWidth: 448, minHeight: '0px' },
 }
 
@@ -822,6 +822,11 @@ export const ModEnterShowsTheHintAndShortcut: Story = {
       save.querySelector('[data-slot="record-dialog-submit-hint"]'),
     ).toHaveAttribute('aria-hidden', 'true')
     await expect(save).toHaveAccessibleName('Create project')
+    const hint = save.querySelector('[data-slot="record-dialog-submit-hint"]')
+    if (!hint) throw new Error('The key hint did not render.')
+    const button = save.getBoundingClientRect()
+    const box = hint.getBoundingClientRect()
+    await expect(button.right - box.right).toBeCloseTo(box.top - button.top, 0)
   },
 }
 
@@ -1015,6 +1020,30 @@ export const FooterStartBeforeTheButtons: Story = {
   },
 }
 
+export const FooterStartSitsAboveTheButtonsOnPhones: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { createMore: true },
+  play: async ({ canvasElement }) => {
+    const { page: browser } = await import('vitest/browser')
+    const { innerHeight, innerWidth } = window
+    await browser.viewport(390, 800)
+
+    try {
+      await findDialog(canvasElement)
+      const start = slotIn(canvasElement, '[data-slot="dialog-footer-start"]')
+      if (!start) throw new Error('The footer start did not render.')
+
+      await waitFor(() =>
+        expect(start.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+          saveButton(canvasElement).getBoundingClientRect().top,
+        ),
+      )
+    } finally {
+      await browser.viewport(innerWidth, innerHeight)
+    }
+  },
+}
+
 export const NoPanelWithoutChildren: Story = {
   tags: ['!dev', '!autodocs'],
   args: { headline: false },
@@ -1104,7 +1133,10 @@ export const PropertiesSitUnderTheTitle: Story = {
       'data-slot',
       'dialog-title-trail',
     )
-    await expect(getComputedStyle(bar).marginTop).toBe('8px')
+    await expect(
+      bar.getBoundingClientRect().top -
+        (heading?.getBoundingClientRect().bottom ?? 0),
+    ).toBe(8)
     await expect(
       within(bar).getByRole('combobox', { name: /^Status/ }),
     ).toBeVisible()
@@ -1193,13 +1225,18 @@ export const ReadableBodyWidthCentersTheForm: Story = {
     await browser.viewport(1280, 900)
 
     try {
-      await findDialog(canvasElement)
+      const dialog = await findDialog(canvasElement)
       const body = slotIn(canvasElement, '[data-slot="dialog-panel"]')
       const form = slotIn(canvasElement, '[data-slot="record-dialog-form"]')
+      const heading = slotIn(canvasElement, '[data-slot="dialog-heading"]')
       if (!body || !form) throw new Error('The body did not render.')
 
       await expect(form).toHaveAttribute('data-body-width', 'readable')
+      await expect(getComputedStyle(dialog).minHeight).toBe('544px')
       await waitFor(() => expect(form.getBoundingClientRect().width).toBe(672))
+      await expect(heading?.getBoundingClientRect().left).toBe(
+        form.getBoundingClientRect().left,
+      )
       const panel = body.getBoundingClientRect()
       const column = form.getBoundingClientRect()
       await expect(column.left - panel.left).toBeCloseTo(

@@ -1,5 +1,7 @@
 import { cva } from 'class-variance-authority'
 
+export const recordDialogReadableColumn = 'mx-auto w-full max-w-2xl'
+
 export const recordDialogDescriptionVariants = cva(
   'grid w-full [&_textarea]:resize-none [&_textarea]:px-0 [&_textarea]:pt-0.5 [&_textarea]:placeholder:text-muted-foreground/60 [&_textarea]:focus:placeholder:text-muted-foreground',
   {
