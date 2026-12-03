@@ -87,10 +87,7 @@ export function addLocalDays(date: Date, days: number): Date {
 }
 
 export function formatScheduleDay(date: Date, locale: string): string {
-  return formatDate(calendarDateFromDate(date), 'day', { locale }).replaceAll(
-    '.',
-    '',
-  )
+  return formatDate(calendarDateFromDate(date), 'day', { locale })
 }
 
 export function formatScheduleProperty(

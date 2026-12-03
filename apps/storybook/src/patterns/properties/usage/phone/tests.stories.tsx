@@ -3,7 +3,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { PhoneProperty } from '@tc96/ui/patterns'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { isIcon } from '../../../../test-utils/is-icon'
-import { ptBRPropertyLabels } from '../../properties-labels.ts'
+import {
+  ptBRPhoneCountries,
+  ptBRPropertyLabels,
+} from '../../properties-labels.ts'
 import * as examples from './examples.tsx'
 import { PhoneCanvas } from './phone-canvas.tsx'
 import { phoneControlArgs } from './phone-controls.ts'
@@ -20,6 +23,7 @@ const meta = {
     ariaLabel: 'Telefones',
     placeholder: 'Sem telefone',
     labels: ptBRPropertyLabels.phone,
+    ...ptBRPhoneCountries,
   },
   component: PhoneProperty,
   decorators: [PhoneCanvas],

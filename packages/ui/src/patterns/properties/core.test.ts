@@ -34,7 +34,7 @@ describe('properties core', () => {
         'Sem data',
         'pt-BR',
       ),
-    ).toBe('26 de out')
+    ).toBe('26 de out.')
     expect(
       scheduleRecurrenceLabel('daily', defaultScheduleRecurrenceOptions),
     ).toBe('Daily')

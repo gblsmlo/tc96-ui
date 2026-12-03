@@ -249,6 +249,7 @@ export function EmailProperty({
             <PropertySurface className="w-48">
               <EditableText
                 ariaLabel={labels.add}
+                autoFocus
                 className="text-sm"
                 onCommit={(next) => {
                   const candidate = next?.trim() ?? ''

@@ -1,6 +1,9 @@
 import { PhoneProperty, type PhonePropertyProps } from '@tc96/ui/patterns'
 import { useState } from 'react'
-import { ptBRPropertyLabels } from '../../properties-labels.ts'
+import {
+  ptBRPhoneCountries,
+  ptBRPropertyLabels,
+} from '../../properties-labels.ts'
 import type { PhoneControls } from './phone-controls.ts'
 
 type StatefulPhoneProps = Omit<
@@ -20,6 +23,7 @@ export const StatefulPhone = ({
     <PhoneProperty
       ariaLabel="Telefones"
       placeholder="Sem telefone"
+      {...ptBRPhoneCountries}
       {...props}
       onValueChange={setValue}
       value={value}
@@ -62,6 +66,7 @@ export function PrimaryNumberPhone({
 
   return (
     <PhoneProperty
+      {...ptBRPhoneCountries}
       placeholder="Sem telefone"
       addDisabled={value.length > 0}
       ariaLabel="Telefone principal"

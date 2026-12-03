@@ -110,10 +110,10 @@ async function expectLastControlReachable(body: ReturnType<typeof within>) {
 export const NameCarriesRecurrence: Story = {
   play: async ({ args, canvasElement }) => {
     const trigger = within(canvasElement).getByRole('button', {
-      name: 'Data: 26 de out · 14:00 – 16:00 · Semanalmente',
+      name: 'Data: 26 de out. · 14:00 – 16:00 · Semanalmente',
     })
 
-    await expect(trigger).toHaveTextContent(/^26 de out · 14:00 – 16:00$/)
+    await expect(trigger).toHaveTextContent(/^26 de out\. · 14:00 – 16:00$/)
     await expect(
       [...trigger.querySelectorAll('svg')].some((svg) =>
         isIcon(svg, RepeatIcon),
@@ -139,8 +139,37 @@ export const WithoutHandlerIsLabelledImage: Story = {
 
     await expect(canvas.queryByRole('button')).toBeNull()
     await expect(
-      canvas.getByRole('img', { name: 'Data: 26 de out · Semanalmente' }),
+      canvas.getByRole('img', { name: 'Data: 26 de out. · Semanalmente' }),
     ).toBeVisible()
+  },
+}
+
+export const DisplayLabelReplacesTheTriggerText: Story = {
+  args: { displayLabel: '26 de out.' },
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', {
+      name: 'Data: 26 de out. · Semanalmente',
+    })
+
+    await expect(trigger).toHaveTextContent(/^26 de out\.$/)
+
+    const body = await openPopup(canvasElement)
+
+    await expect(body.getByRole('button', { name: 'Hora' })).toHaveTextContent(
+      '14:00 – 16:00',
+    )
+    await closePopup()
+  },
+}
+
+export const DisplayLabelOnReadOnlySurface: Story = {
+  args: { displayLabel: '26 de out.', readOnly: true },
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).getByRole('img', {
+        name: 'Data: 26 de out. · Semanalmente',
+      }),
+    ).toHaveTextContent(/^26 de out\.$/)
   },
 }
 
@@ -153,7 +182,7 @@ export const ReadOnlyWinsOverHandler: Story = {
     await expect(canvas.queryByRole('button')).toBeNull()
     await expect(
       canvas.getByRole('img', {
-        name: 'Data: 26 de out · 14:00 – 16:00 · Semanalmente',
+        name: 'Data: 26 de out. · 14:00 – 16:00 · Semanalmente',
       }),
     ).toBeVisible()
     await expect(args.onValueChange).not.toHaveBeenCalled()
@@ -178,10 +207,10 @@ export const AllDayValueShowsTheDayAlone: Story = {
   render: () => <ComposedSchedule {...scheduleControlArgs} value="allDay" />,
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('button', {
-      name: 'Data: 28 de out',
+      name: 'Data: 28 de out.',
     })
 
-    await expect(trigger).toHaveTextContent(/^28 de out$/)
+    await expect(trigger).toHaveTextContent(/^28 de out\.$/)
     await expect(trigger).not.toHaveAttribute('data-empty')
   },
 }
@@ -282,7 +311,7 @@ export const PresetEmitsDayAndCloses: Story = {
     )
     await popupClosed()
     await expect(
-      canvas.getByRole('button', { name: 'Data: 8 de out' }),
+      canvas.getByRole('button', { name: 'Data: 8 de out.' }),
     ).toBeVisible()
   },
 }
@@ -413,7 +442,7 @@ export const StaysOpenWhileSectionIsOpen: Story = {
     await expect(popup()).not.toBeNull()
     await expect(
       within(canvasElement).getByRole('button', { name: /^Data:/ }),
-    ).toHaveTextContent('8 de out · 14:00 – 16:00')
+    ).toHaveTextContent('8 de out. · 14:00 – 16:00')
 
     await closePopup()
   },
@@ -780,7 +809,7 @@ export const PipelineMeeting: Story = {
   play: async ({ canvasElement }) => {
     await expect(
       within(canvasElement).getByRole('button', {
-        name: 'Data: 12 de out · 09:00 – 10:00 · Semanalmente',
+        name: 'Data: 12 de out. · 09:00 – 10:00 · Semanalmente',
       }),
     ).toBeVisible()
   },
@@ -790,7 +819,7 @@ export const TaskDeadline: Story = {
   render: () => <examples.TaskDeadline />,
   play: async ({ canvasElement }) => {
     await expect(
-      within(canvasElement).getByRole('button', { name: 'Prazo: 16 de out' }),
+      within(canvasElement).getByRole('button', { name: 'Prazo: 16 de out.' }),
     ).toBeVisible()
   },
 }
@@ -800,7 +829,7 @@ export const QuarterlyReview: Story = {
   play: async ({ canvasElement }) => {
     await expect(
       within(canvasElement).getByRole('button', {
-        name: 'Data: 3 de nov · 15:00 – 16:30 · Trimestralmente',
+        name: 'Data: 3 de nov. · 15:00 – 16:30 · Trimestralmente',
       }),
     ).toBeVisible()
   },
@@ -811,7 +840,7 @@ export const ReadOnlyAgenda: Story = {
   play: async ({ canvasElement }) => {
     await expect(
       within(canvasElement).getByRole('img', {
-        name: 'Data: 7 de out · 15:00 – 15:30 · Dias úteis',
+        name: 'Data: 7 de out. · 15:00 – 15:30 · Dias úteis',
       }),
     ).toBeVisible()
   },

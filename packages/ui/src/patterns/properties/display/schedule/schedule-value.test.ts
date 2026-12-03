@@ -19,14 +19,14 @@ describe('formatScheduleProperty', () => {
     ).toBe('Sem data')
   })
 
-  test('shows an all-day value as the day, without year or period', () => {
+  test('shows an all-day value as the day, without year, keeping the abbreviation period', () => {
     expect(
       formatScheduleProperty(
         { ...emptyScheduleValue, from: october26 },
         'Sem data',
         'pt-BR',
       ),
-    ).toBe('26 de out')
+    ).toBe('26 de out.')
   })
 
   test('joins the start and end times to the day', () => {
@@ -39,11 +39,11 @@ describe('formatScheduleProperty', () => {
     }
 
     expect(formatScheduleProperty(timed, 'Sem data', 'pt-BR')).toBe(
-      '26 de out · 14:00 – 16:00',
+      '26 de out. · 14:00 – 16:00',
     )
     expect(
       formatScheduleProperty({ ...timed, endTime: '' }, 'Sem data', 'pt-BR'),
-    ).toBe('26 de out · 14:00')
+    ).toBe('26 de out. · 14:00')
   })
 
   test('ignores stored times on an all-day value', () => {
@@ -53,7 +53,7 @@ describe('formatScheduleProperty', () => {
         'Sem data',
         'pt-BR',
       ),
-    ).toBe('26 de out')
+    ).toBe('26 de out.')
   })
 })
 

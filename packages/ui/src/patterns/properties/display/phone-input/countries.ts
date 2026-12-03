@@ -4,7 +4,7 @@ import {
   getCountries,
   getCountryCallingCode,
 } from 'react-phone-number-input/input-max'
-import countryNames from 'react-phone-number-input/locale/pt-BR.json'
+import englishCountryNames from 'react-phone-number-input/locale/en.json'
 
 export type PhoneCountryCode = Country
 
@@ -15,21 +15,29 @@ export interface PhoneCountry {
   name: string
 }
 
-const toPhoneCountry = (code: PhoneCountryCode): PhoneCountry => ({
-  callingCode: getCountryCallingCode(code),
-  code,
-  flag: flags[code],
-  name: countryNames[code],
-})
+export type PhoneCountryNames = Partial<Record<PhoneCountryCode, string>>
 
-const byName = new Intl.Collator('pt-BR')
+export const defaultPhoneCountrySortLocale = 'en-US'
 
-export const phoneCountries: readonly PhoneCountry[] = getCountries()
-  .map(toPhoneCountry)
-  .sort((first, second) => byName.compare(first.name, second.name))
+export function buildPhoneCountries(
+  names: PhoneCountryNames = {},
+  sortLocale: string = defaultPhoneCountrySortLocale,
+): readonly PhoneCountry[] {
+  const byName = new Intl.Collator(sortLocale)
 
-const byCode = new Map(phoneCountries.map((country) => [country.code, country]))
+  return getCountries()
+    .map((code) => ({
+      callingCode: getCountryCallingCode(code),
+      code,
+      flag: flags[code],
+      name: names[code] ?? englishCountryNames[code],
+    }))
+    .sort((first, second) => byName.compare(first.name, second.name))
+}
 
-export function findPhoneCountry(code: PhoneCountryCode): PhoneCountry {
-  return byCode.get(code) ?? toPhoneCountry(code)
+export function findPhoneCountry(
+  countries: readonly PhoneCountry[],
+  code: PhoneCountryCode,
+): PhoneCountry {
+  return countries.find((country) => country.code === code) ?? countries[0]
 }

@@ -1,5 +1,11 @@
 import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import type { PropertyLabels } from '@tc96/ui/patterns'
+import ptBRCountryNames from 'react-phone-number-input/locale/pt-BR.json'
+
+export const ptBRPhoneCountries = {
+  countryNames: ptBRCountryNames,
+  sortLocale: 'pt-BR',
+}
 
 const ptBRPhoneInputLabels = {
   country: 'País',
