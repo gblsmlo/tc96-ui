@@ -95,6 +95,12 @@ export const WithShortcuts: Story = {
   render: () => <ComposedActionBar {...actionBarControlArgs} shortcuts />,
 }
 
+export const Movable: Story = {
+  render: (args) => (
+    <ComposedActionBar {...args} storageKey="storybook:action-bar:movable" />
+  ),
+}
+
 const clearSelection = () => {}
 
 const selectedMembers = [
@@ -801,5 +807,142 @@ export const ClassNameMergesIntoRoot: Story = {
     const toolbar = getToolbar(canvasElement)
     await expect(toolbar.getBoundingClientRect().width).toBe(384)
     await expect(toolbar).not.toHaveClass('w-fit')
+  },
+}
+
+const positionKey = 'storybook:action-bar:position'
+
+const forgetPosition = () => {
+  window.localStorage.removeItem(positionKey)
+  return () => window.localStorage.removeItem(positionKey)
+}
+
+const savedPosition = () => window.localStorage.getItem(positionKey)
+
+const getHandle = (canvasElement: HTMLElement) =>
+  within(canvasElement).getByRole('button', { name: 'Mover barra de ações' })
+
+const centerOf = (element: HTMLElement) => {
+  const box = element.getBoundingClientRect()
+  return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
+}
+
+const dragBy = async (handle: HTMLElement, dx: number, dy: number) => {
+  const start = centerOf(handle)
+  await userEvent.pointer([
+    {
+      coords: { clientX: start.x, clientY: start.y },
+      keys: '[MouseLeft>]',
+      target: handle,
+    },
+    { coords: { clientX: start.x + dx, clientY: start.y + dy } },
+    { keys: '[/MouseLeft]' },
+  ])
+}
+
+export const NoHandleWithoutStorageKey: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <ComposedActionBar {...actionBarControlArgs} />,
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).queryByRole('button', {
+        name: 'Mover barra de ações',
+      }),
+    ).toBeNull()
+    await expect(getToolbar(canvasElement)).not.toHaveAttribute('style')
+  },
+}
+
+export const DragMovesAndSavesThePosition: Story = {
+  beforeEach: forgetPosition,
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div className="p-24">
+      <ComposedActionBar {...actionBarControlArgs} storageKey={positionKey} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const toolbar = getToolbar(canvasElement)
+    const handle = getHandle(canvasElement)
+    await expect(handle).toHaveAttribute('data-slot', 'action-bar-handle')
+    const before = toolbar.getBoundingClientRect()
+    await dragBy(handle, -30, -20)
+    await waitFor(() =>
+      expect(toolbar.getBoundingClientRect().left).toBe(before.left - 30),
+    )
+    await expect(toolbar.getBoundingClientRect().top).toBe(before.top - 20)
+    await expect(toolbar).not.toHaveAttribute('data-dragging')
+    await expect(savedPosition()).toBe('{"x":-30,"y":-20}')
+  },
+}
+
+export const ArrowKeysMoveAndHomeResets: Story = {
+  beforeEach: forgetPosition,
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div className="p-24">
+      <ComposedActionBar {...actionBarControlArgs} storageKey={positionKey} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const toolbar = getToolbar(canvasElement)
+    const handle = getHandle(canvasElement)
+    const before = toolbar.getBoundingClientRect()
+    handle.focus()
+    await userEvent.keyboard('{ArrowUp}{ArrowUp}{Shift>}{ArrowLeft}{/Shift}')
+    await expect(toolbar.getBoundingClientRect().top).toBe(before.top - 16)
+    await expect(toolbar.getBoundingClientRect().left).toBe(before.left - 40)
+    await expect(savedPosition()).toBe('{"x":-40,"y":-16}')
+    await userEvent.keyboard('{Home}')
+    await expect(toolbar.getBoundingClientRect().left).toBe(before.left)
+    await expect(toolbar.getBoundingClientRect().top).toBe(before.top)
+    await expect(savedPosition()).toBeNull()
+  },
+}
+
+export const RestoresTheSavedPosition: Story = {
+  beforeEach: () => {
+    window.localStorage.setItem(positionKey, '{"x":-24,"y":-12}')
+    return () => window.localStorage.removeItem(positionKey)
+  },
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div className="p-24">
+      <ComposedActionBar
+        {...actionBarControlArgs}
+        notice={mixedNotice}
+        storageKey={positionKey}
+      />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const root = getToolbar(canvasElement).parentElement as HTMLElement
+    await expect(root.style.translate).toBe('-24px -12px')
+    await userEvent.dblClick(getHandle(canvasElement))
+    await expect(root.style.translate).toBe('')
+    await expect(savedPosition()).toBeNull()
+  },
+}
+
+export const StaysInsideTheScreen: Story = {
+  beforeEach: forgetPosition,
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div className="p-24">
+      <ComposedActionBar {...actionBarControlArgs} storageKey={positionKey} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const toolbar = getToolbar(canvasElement)
+    await dragBy(getHandle(canvasElement), -5000, -5000)
+    await waitFor(() => expect(toolbar.getBoundingClientRect().left).toBe(0))
+    await expect(toolbar.getBoundingClientRect().top).toBe(0)
+    await dragBy(getHandle(canvasElement), 10000, 10000)
+    await waitFor(() =>
+      expect(toolbar.getBoundingClientRect().right).toBe(window.innerWidth),
+    )
+    await expect(toolbar.getBoundingClientRect().bottom).toBe(
+      window.innerHeight,
+    )
   },
 }
