@@ -7,6 +7,7 @@ import {
   alvaraSortOptions,
   alvaras,
 } from '../../fixtures/alvaras.ts'
+import { expectAmountsShareOneEdge } from '../../fixtures/amount-columns.ts'
 import { shellDecorators, shellFilter } from '../../fixtures/shell.tsx'
 
 const meta = {
@@ -31,4 +32,11 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   name: 'RecordGroupFinance5',
+}
+
+export const AmountsShareOneEdge: Story = {
+  play: async ({ canvasElement }) => {
+    await expectAmountsShareOneEdge(canvasElement)
+  },
+  tags: ['!dev', '!autodocs'],
 }
