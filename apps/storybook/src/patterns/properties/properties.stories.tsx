@@ -1323,6 +1323,30 @@ export const AddTriggerEmptyShowsPlaceholderAndNamesAction: Story = {
   },
 }
 
+export const AddTriggerEmptyUsesMutedTextAndGap: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <EmailProperty
+      ariaLabel="E-mails"
+      placeholder="Sem e-mail"
+      onValueChange={ignore}
+      value={[]}
+      labels={ptBRPropertyLabels.email}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', {
+      name: 'Adicionar e-mail',
+    })
+    const style = getComputedStyle(trigger)
+
+    await expect(style.color).toBe(
+      resolveColor(canvasElement, 'var(--muted-foreground)'),
+    )
+    await expect(style.columnGap).toBe('6px')
+  },
+}
+
 export const AddTriggerEmptyGlyphMatchesEmptyChips: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
