@@ -180,7 +180,7 @@ Import direction: a block folder → its group's `shared/`, its category's `shar
 ```bash
 bunx biome check packages/ui/src/blocks apps/storybook/src/blocks apps/storybook/src/templates
 bun run typecheck && bun run storybook:typecheck
-bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run boundaries:check && bun run overrides:check && bun run public-api:check
 bun test --isolate packages/registry/src
 cd apps/storybook && bunx vitest run --project=storybook --maxWorkers=2 src/blocks src/templates
 bun run test:consumer:registry

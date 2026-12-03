@@ -36,7 +36,7 @@ Imported by path, not through `index.ts`, so moving `components/action-bar.tsx` 
 
 ```bash
 bunx biome check packages/ui/src/patterns/action-bar
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/action-bar
 ```
 

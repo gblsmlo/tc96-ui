@@ -71,7 +71,7 @@ Import direction: the files import each other and `collection/shared/` (`use-scr
 
 ```bash
 bunx biome check packages/ui/src/patterns/data-table
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/data-table
 bun scripts/bench/data-table.bench.ts --compare scripts/bench/results/data-table.base.json --gate
 ```

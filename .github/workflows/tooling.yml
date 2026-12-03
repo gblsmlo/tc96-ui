@@ -34,7 +34,7 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      - run: bun run check:ui-registry
+      - run: bun run ui-registry:check
       - run: bun run boundaries:check
       - run: bun run overrides:check
       - run: bun run docs:check
@@ -44,7 +44,7 @@ jobs:
       - run: bun run storybook:typecheck
       - run: bun run storybook:lint
       - run: bun run build
-      - run: bun run verify:public-api
+      - run: bun run public-api:check
 
   release:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'chore/release-')

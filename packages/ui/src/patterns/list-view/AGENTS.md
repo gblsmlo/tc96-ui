@@ -51,7 +51,7 @@ Import direction: `components/` → `collection/shared/lib/project-collection.ts
 
 ```bash
 bunx biome check packages/ui/src/patterns/list-view
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/list-view
 bun scripts/bench/list.bench.ts --compare scripts/bench/results/list.base.json --gate
 ```

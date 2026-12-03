@@ -27,7 +27,7 @@ export const assemblyRules = [
 
 export const assemblyAcceptance = [
   'bun run typecheck',
-  'bun run check:ui-registry && bun run boundaries:check && bun run overrides:check && bun run vocabulary:check && bun run dates:check',
+  'bun run ui-registry:check && bun run boundaries:check && bun run overrides:check && bun run vocabulary:check && bun run dates:check',
 ]
 
 const targetText = `Layout tc96-mono. Imports: @tc96/ui/<component>, @tc96/ui/patterns, @tc96/utils (cn).

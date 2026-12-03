@@ -90,7 +90,7 @@ Override exceptions, registered in `scripts/override-exceptions.json`:
 ```bash
 bun run test:scope record-dialog
 bunx biome check packages/ui/src/patterns/record-dialog
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-dialog
 cd apps/storybook && bunx vitest run --project=storybook-dark src/patterns/record-dialog
 ```

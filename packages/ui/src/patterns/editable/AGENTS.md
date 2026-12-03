@@ -86,7 +86,7 @@ State lives in `data-*` attributes and is styled by their variants, never by a p
 bun run test:scope editable          # biome, checks and the plays of src/patterns/editable/
 bun run test:scope editable --deps   # adds properties and checklist, which render EditableField
 bunx biome check packages/ui/src/patterns/editable
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/editable
 ```
 

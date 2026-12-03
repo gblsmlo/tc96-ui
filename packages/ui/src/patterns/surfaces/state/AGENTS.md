@@ -40,7 +40,7 @@ Import direction: `composition/state-guard/` â†’ `composition/state-surface/` â†
 ```bash
 bun test --isolate packages/ui/src/patterns/surfaces/state
 bunx biome check packages/ui/src/patterns/surfaces/state
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/surfaces/state
 ```
 

@@ -76,7 +76,7 @@ No class is keyed on a `data-*` attribute (no `data-*:` or `group-data-*:` varia
 
 ```bash
 bunx biome check packages/ui/src/patterns/widgets
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/widgets
 ```
 

@@ -39,7 +39,7 @@ Import direction: `composition/` → `components/`. Everything else imported is 
 ```bash
 bunx biome check packages/ui/src/patterns/page apps/storybook/src/patterns/page
 bun run typecheck && bun run storybook:typecheck
-bun run check:ui-registry && bun run boundaries:check && bun run overrides:check && bun run verify:public-api
+bun run ui-registry:check && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 bun run test:registry
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/page
 ```
