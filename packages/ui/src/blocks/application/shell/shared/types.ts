@@ -29,7 +29,7 @@ export interface ShellNavItem {
 
 export interface ShellNavGroup {
   items: ShellNavItem[]
-  label: string
+  label?: string
 }
 
 export interface ShellWorkspace {

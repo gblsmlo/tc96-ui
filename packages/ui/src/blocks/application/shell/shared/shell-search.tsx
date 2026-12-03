@@ -37,7 +37,7 @@ interface ShellRoute {
 
 interface ShellRouteGroup {
   items: ShellRoute[]
-  value: string
+  value?: string
 }
 
 export function toShellRoutes(groups: ShellNavGroup[]): ShellRouteGroup[] {
@@ -115,8 +115,13 @@ export function ShellSearch({
             <CommandEmpty>{labels.searchEmpty}</CommandEmpty>
             <CommandList>
               {(group: ShellRouteGroup) => (
-                <CommandGroup items={group.items} key={group.value}>
-                  <CommandGroupLabel>{group.value}</CommandGroupLabel>
+                <CommandGroup
+                  items={group.items}
+                  key={group.value ?? group.items[0]?.value}
+                >
+                  {group.value ? (
+                    <CommandGroupLabel>{group.value}</CommandGroupLabel>
+                  ) : null}
                   <CommandCollection>
                     {(route: ShellRoute) => (
                       <CommandItem

@@ -72,6 +72,38 @@ export function WorkspaceSwitcher({
     workspaces[0]
   if (!active) return null
 
+  const identity = (
+    <>
+      <WorkspaceLogo workspace={active} />
+      <span className="grid flex-1 text-start text-sm leading-tight">
+        <span className="truncate font-medium">{active.name}</span>
+        {active.description ? (
+          <span className="truncate text-xs">{active.description}</span>
+        ) : null}
+      </span>
+    </>
+  )
+  const buttonClassName = compact ? 'h-8 p-0' : undefined
+
+  if (workspaces.length <= 1) {
+    return (
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            className={buttonClassName}
+            render={<div />}
+            size="lg"
+            tooltip={
+              compact ? { children: active.name, hidden: false } : undefined
+            }
+          >
+            {identity}
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    )
+  }
+
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -79,7 +111,7 @@ export function WorkspaceSwitcher({
           <MenuTrigger
             render={
               <SidebarMenuButton
-                className={compact ? 'h-8 p-0' : undefined}
+                className={buttonClassName}
                 size="lg"
                 tooltip={
                   compact
@@ -89,13 +121,7 @@ export function WorkspaceSwitcher({
               />
             }
           >
-            <WorkspaceLogo workspace={active} />
-            <span className="grid flex-1 text-start text-sm leading-tight">
-              <span className="truncate font-medium">{active.name}</span>
-              {active.description ? (
-                <span className="truncate text-xs">{active.description}</span>
-              ) : null}
-            </span>
+            {identity}
             <CaretUpDownIcon aria-hidden="true" className="ms-auto" />
           </MenuTrigger>
           <MenuPopup
