@@ -17,8 +17,10 @@ export interface AuthSplitLayoutProps {
   error?: string
   /** Title of the error Alert. */
   errorTitle: string
-  /** Content below the card, such as the link to sign up. */
+  /** Row after the form and the providers, such as the link to sign up. */
   footer?: ReactNode
+  /** Fine print that closes the form column, such as the terms notice. */
+  legal?: ReactNode
   /** Brand mark rendered above the title. */
   logo?: ReactNode
   /**
@@ -36,8 +38,8 @@ export interface AuthSplitLayoutProps {
 
 /**
  * Two-pane page shell shared by the `-6` auth blocks: a `main` with the form
- * column (logo, title, description, error Alert, content) and a `media` column
- * hidden on small screens.
+ * column (logo, title, description, error Alert, content, footer, legal) and a
+ * `media` column hidden on small screens.
  */
 export function AuthSplitLayout({
   alertRef,
@@ -46,6 +48,7 @@ export function AuthSplitLayout({
   error,
   errorTitle,
   footer,
+  legal,
   logo,
   media,
   mediaLabel,
@@ -54,13 +57,13 @@ export function AuthSplitLayout({
 }: Readonly<AuthSplitLayoutProps>): ReactElement {
   return (
     <div className="grid min-h-svh md:grid-cols-2">
-      <main className="flex flex-col gap-6 p-6 md:p-10">
+      <main className="flex flex-col gap-6 p-6">
         {logo ? <div className="flex">{logo}</div> : null}
         <div className="flex flex-1 items-center justify-center">
           <div className="flex w-full max-w-sm flex-col gap-6">
             <div className="flex flex-col gap-1">
               <h1
-                className="font-semibold text-2xl outline-none"
+                className="font-heading font-semibold text-2xl outline-none"
                 ref={titleRef}
                 tabIndex={titleRef ? -1 : undefined}
               >
@@ -77,12 +80,24 @@ export function AuthSplitLayout({
               </Alert>
             ) : null}
             {children}
-            {footer ? (
-              <div
-                className="mt-6 flex flex-wrap items-center gap-1 text-muted-foreground text-sm"
-                data-slot="auth-footer"
-              >
-                {footer}
+            {footer || legal ? (
+              <div className="flex flex-col gap-2">
+                {footer ? (
+                  <div
+                    className="flex flex-wrap items-center gap-1 text-muted-foreground text-sm"
+                    data-slot="auth-footer"
+                  >
+                    {footer}
+                  </div>
+                ) : null}
+                {legal ? (
+                  <p
+                    className="flex flex-wrap items-center gap-x-1 text-muted-foreground text-xs"
+                    data-slot="auth-legal"
+                  >
+                    {legal}
+                  </p>
+                ) : null}
               </div>
             ) : null}
           </div>

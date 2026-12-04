@@ -79,7 +79,7 @@ export function MagicLinkForm({
     <div className="flex w-full max-w-sm flex-col gap-6">
       {logo ? <div className="flex">{logo}</div> : null}
       <div className="flex flex-col gap-1">
-        <h1 className="font-semibold text-2xl">{labels.title}</h1>
+        <h1 className="font-heading font-semibold text-2xl">{labels.title}</h1>
         <p className="text-muted-foreground text-sm">{labels.description}</p>
       </div>
       {error ? (
