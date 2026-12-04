@@ -70,7 +70,7 @@ export function SettingsRolePermission1({
             title={labels.emptyTitle}
           />
         ) : (
-          <ul className="grid grid-cols-1 gap-3 py-4 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-3 py-3 sm:grid-cols-2">
             {capabilities.map((capability) => (
               <li
                 className="flex items-start justify-between gap-3 rounded-lg border p-4"

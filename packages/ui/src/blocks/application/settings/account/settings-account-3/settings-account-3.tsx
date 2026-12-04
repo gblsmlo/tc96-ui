@@ -84,7 +84,9 @@ export function SettingsAccount3({
               <TableHeader>
                 <TableRow>
                   <TableHead>{labels.columnDate}</TableHead>
-                  <TableHead>{labels.columnAmount}</TableHead>
+                  <TableHead className="text-right">
+                    {labels.columnAmount}
+                  </TableHead>
                   <TableHead>{labels.columnStatus}</TableHead>
                   <TableHead>
                     <span className="sr-only">{labels.columnActions}</span>
@@ -95,7 +97,7 @@ export function SettingsAccount3({
                 {invoices.map((invoice) => (
                   <TableRow key={invoice.id}>
                     <TableCell>{invoice.date}</TableCell>
-                    <TableCell>
+                    <TableCell className="text-right tabular-nums">
                       {formatAmount(invoice.amount, { currency, locale })}
                     </TableCell>
                     <TableCell>

@@ -72,7 +72,7 @@ export function SettingsSectionSkeleton({
         {action ? <Skeleton className="h-8 w-24 shrink-0" /> : null}
       </div>
       <Card>
-        <div className="flex flex-col divide-y px-6">{children}</div>
+        <div className="flex flex-col divide-y px-6 py-3">{children}</div>
       </Card>
     </div>
   )

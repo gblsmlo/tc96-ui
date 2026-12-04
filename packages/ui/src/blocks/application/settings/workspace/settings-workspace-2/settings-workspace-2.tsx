@@ -55,11 +55,17 @@ function MemberRow({
       description={member.email}
       endSlot={
         owner ? (
-          <Text
-            foreground="muted"
-            render={<span>{labels.owner}</span>}
-            size="sm"
-          />
+          <div className="flex items-center gap-3">
+            <Text
+              className="w-36 px-3"
+              foreground="muted"
+              render={<span>{labels.owner}</span>}
+              size="sm"
+            />
+            {onMemberAction ? (
+              <span aria-hidden="true" className="size-8 sm:size-7" />
+            ) : null}
+          </div>
         ) : (
           <div className="flex items-center gap-3">
             <Select

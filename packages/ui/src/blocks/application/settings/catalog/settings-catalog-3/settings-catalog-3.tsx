@@ -34,32 +34,28 @@ function RuleItem({ labels, onRuleAction, rule }: Readonly<RuleItemProps>) {
 
   return (
     <div className="flex items-center justify-between gap-3 py-3">
-      <div className="flex min-w-0 flex-col gap-2">
-        <div className="flex items-center gap-2">
-          <Text
-            className="w-10"
-            foreground="muted"
-            render={<span>{labels.whenLabel}</span>}
-            size="sm"
-          />
-          <Group aria-label={labels.condition}>
-            <Badge variant="outline">{field}</Badge>
-            <GroupSeparator />
-            <Badge variant="outline">{operator}</Badge>
-            <GroupSeparator />
-            <Badge variant="outline">
-              {ValueIcon ? <ValueIcon aria-hidden="true" /> : null}
-              {value.label}
-            </Badge>
-          </Group>
-        </div>
-        <div className="flex items-center gap-2">
-          <Text
-            className="w-10"
-            foreground="muted"
-            render={<span>{labels.thenLabel}</span>}
-            size="sm"
-          />
+      <div className="grid min-w-0 grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-3 gap-y-2">
+        <Text
+          foreground="muted"
+          render={<span>{labels.whenLabel}</span>}
+          size="sm"
+        />
+        <Group aria-label={labels.condition}>
+          <Badge variant="outline">{field}</Badge>
+          <GroupSeparator />
+          <Badge variant="outline">{operator}</Badge>
+          <GroupSeparator />
+          <Badge variant="outline">
+            {ValueIcon ? <ValueIcon aria-hidden="true" /> : null}
+            {value.label}
+          </Badge>
+        </Group>
+        <Text
+          foreground="muted"
+          render={<span>{labels.thenLabel}</span>}
+          size="sm"
+        />
+        <div className="flex min-w-0 items-center gap-2">
           {ActionIcon ? (
             <ActionIcon aria-hidden="true" className="size-4 text-foreground" />
           ) : null}
