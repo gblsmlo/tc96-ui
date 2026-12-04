@@ -1,8 +1,9 @@
-import { ArrowElbowDownRightIcon, DotsThreeIcon } from '@phosphor-icons/react'
+import { DotsThreeIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import {
+  SettingsCollapsed,
   SettingsRow,
   SettingsSection,
   SettingsSectionDescription,
@@ -71,54 +72,58 @@ function Swatch({ color }: { color: string }) {
   return <span aria-hidden="true" className={`size-3 rounded-full ${color}`} />
 }
 
-function TagRow({ tag, parent }: { tag: Tag; parent?: string }) {
-  const { color, leads, name, tasks } = tag
+function TagEnd({ tag, parent }: { tag: Tag; parent?: string }) {
+  const { leads, name, tasks } = tag
 
   return (
-    <SettingsRow
-      className={parent ? 'ps-2' : undefined}
-      description={parent ? `Subtag of ${parent}` : undefined}
-      endSlot={
-        <div className="flex items-center gap-3">
-          <Text
-            foreground="muted"
-            render={
-              <span>
-                {count(leads, 'lead')} · {count(tasks, 'task')}
-              </span>
-            }
-            size="sm"
-          />
-          <Menu>
-            <MenuTrigger
-              aria-label={`Actions for ${name}`}
-              render={<Button size="icon-xs" variant="ghost" />}
-            >
-              <DotsThreeIcon aria-hidden="true" />
-            </MenuTrigger>
-            <MenuPopup align="end">
-              <MenuItem>Edit</MenuItem>
-              {parent ? null : <MenuItem>Add subtag</MenuItem>}
-              <MenuItem variant="destructive">Delete</MenuItem>
-            </MenuPopup>
-          </Menu>
-        </div>
-      }
-      startSlot={
-        parent ? (
-          <span className="flex items-center gap-2">
-            <ArrowElbowDownRightIcon
-              aria-hidden="true"
-              className="size-4 text-muted-foreground"
-            />
-            <Swatch color={color} />
+    <div className="flex items-center gap-3">
+      <Text
+        foreground="muted"
+        render={
+          <span>
+            {count(leads, 'lead')} · {count(tasks, 'task')}
           </span>
-        ) : (
-          <Swatch color={color} />
-        )
+        }
+        size="sm"
+      />
+      <Menu>
+        <MenuTrigger
+          aria-label={`Actions for ${name}`}
+          render={<Button size="icon-xs" variant="ghost" />}
+        >
+          <DotsThreeIcon aria-hidden="true" />
+        </MenuTrigger>
+        <MenuPopup align="end">
+          <MenuItem>Edit</MenuItem>
+          {parent ? null : <MenuItem>Add subtag</MenuItem>}
+          <MenuItem variant="destructive">Delete</MenuItem>
+        </MenuPopup>
+      </Menu>
+    </div>
+  )
+}
+
+function TagGroup({ tag }: { tag: Tag }) {
+  return (
+    <SettingsCollapsed
+      actions={<TagEnd tag={tag} />}
+      nested
+      title={
+        <span className="flex items-center gap-2">
+          <Swatch color={tag.color} />
+          {tag.name}
+        </span>
       }
-      title={name}
-    />
+    >
+      {(tag.subtags ?? []).map((subtag) => (
+        <SettingsRow
+          endSlot={<TagEnd parent={tag.name} tag={subtag} />}
+          key={subtag.name}
+          startSlot={<Swatch color={subtag.color} />}
+          title={subtag.name}
+        />
+      ))}
+    </SettingsCollapsed>
   )
 }
 
@@ -165,17 +170,17 @@ export const Tags: Story = {
     await expect(
       canvas.getByRole('heading', { level: 2, name: 'Tags' }),
     ).toBeVisible()
-    await expect(canvas.getByText('Subtag of Labor')).toBeVisible()
+    const labor = canvas.getByRole('region', { name: 'Labor' })
+    await expect(within(labor).getByText('Termination')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'New tag' })).toBeVisible()
   },
   render: () => (
     <TagsSection>
-      {tags.flatMap((tag) => [
-        <TagRow key={tag.name} tag={tag} />,
-        ...(tag.subtags ?? []).map((subtags) => (
-          <TagRow key={subtags.name} tag={subtags} parent={tag.name} />
-        )),
-      ])}
+      <div>
+        {tags.map((tag) => (
+          <TagGroup key={tag.name} tag={tag} />
+        ))}
+      </div>
     </TagsSection>
   ),
 }

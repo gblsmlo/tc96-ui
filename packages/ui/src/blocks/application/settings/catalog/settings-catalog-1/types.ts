@@ -25,7 +25,6 @@ export interface SettingsCatalog1Labels extends SettingsLoadLabels {
   emptyDescription: string
   emptyTitle: string
   newTag: string
-  subtagOf: (parent: string) => string
   usage: (leads: number, tasks: number) => string
   title: string
 }

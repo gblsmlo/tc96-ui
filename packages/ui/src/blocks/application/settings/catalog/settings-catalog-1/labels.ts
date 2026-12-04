@@ -17,7 +17,6 @@ export const defaultSettingsCatalog1Labels: SettingsCatalog1Labels = {
   emptyDescription: 'Crie uma tag para organizar leads e tarefas.',
   emptyTitle: 'Nenhuma tag ainda',
   newTag: 'Nova tag',
-  subtagOf: (parent) => `Subtag de ${parent}`,
   title: propertyLabels.tags,
   usage: (leads, tasks) =>
     `${plural(leads, 'lead', 'leads')} · ${plural(tasks, 'tarefa', 'tarefas')}`,

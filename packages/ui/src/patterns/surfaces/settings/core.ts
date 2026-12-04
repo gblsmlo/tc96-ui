@@ -46,12 +46,14 @@ export interface SettingsRowProps {
 }
 
 export interface SettingsCollapsedProps {
-  /** Content beside the trigger that stays visible while the group is closed and does not toggle it. */
+  /** Content at the end of the header, such as a count, a badge and a row menu, spaced like the end cell of a `SettingsRow`; it stays visible while the group is closed and does not toggle it. */
   actions?: ReactNode
-  /** The content shown while the group is open. */
+  /** The content shown while the group is open. Without it the header has no chevron and does not toggle, so an item with no subitems keeps the look of its siblings. */
   children?: ReactNode
   /** Classes added to the root after its base classes. */
   className?: string
+  /** Whether the content holds subitems of the titled item, such as subcategories under a category: the rows then line up under the title and the actions instead of the header edges. */
+  nested?: boolean
   /** Whether an uncontrolled group starts open. */
   defaultOpen?: boolean
   /** Called with the next open state when the user toggles the group. */

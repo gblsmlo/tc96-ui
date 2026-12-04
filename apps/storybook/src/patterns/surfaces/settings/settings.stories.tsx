@@ -155,6 +155,24 @@ export const WithMenu: Story = { args: { control: 'menu' } }
 
 export const GroupWithActions: Story = { args: { groupActions: true } }
 
+const count = (value: string) => (
+  <span className="text-muted-foreground text-sm">{value}</span>
+)
+
+export const Nested: Story = {
+  render: () => (
+    <SettingsSection header={header('Categories')}>
+      <div>
+        <SettingsCollapsed actions={count('48 entries')} nested title="Fees">
+          <SettingsRow endSlot={count('12 entries')} title="Consultations" />
+          <SettingsRow endSlot={count('6 entries')} title="Legal opinions" />
+        </SettingsCollapsed>
+        <SettingsCollapsed actions={count('21 entries')} title="Court costs" />
+      </div>
+    </SettingsSection>
+  ),
+}
+
 const rowSlot = (root: Element, name: string) =>
   root.querySelector(`[data-slot="settings-row-${name}"]`)
 
@@ -952,5 +970,29 @@ export const CollapsedAnatomySlots: Story = {
       'settings-collapsed-items',
       'settings-row',
     ])
+  },
+}
+
+export const NestedRowsLineUpUnderTheTitle: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: Nested.render,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const box = (text: string) => canvas.getByText(text).getBoundingClientRect()
+    await expect(box('Consultations').left).toBe(box('Fees').left)
+    await expect(box('12 entries').right).toBe(box('48 entries').right)
+  },
+}
+
+export const CollapsedWithoutContentDoesNotToggle: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: Nested.render,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const leaf = canvas.getByRole('region', { name: 'Court costs' })
+    await expect(within(leaf).queryByRole('button')).toBeNull()
+    await expect(
+      canvas.getByText('Court costs').getBoundingClientRect().left,
+    ).toBe(canvas.getByText('Fees').getBoundingClientRect().left)
   },
 }

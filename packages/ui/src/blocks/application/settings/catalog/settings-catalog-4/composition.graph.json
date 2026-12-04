@@ -11,6 +11,10 @@
       "from": "@tc96/ui/button"
     },
     {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
       "id": "Menu",
       "from": "@tc96/ui/menu"
     },
@@ -31,7 +35,7 @@
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "RecordGroupItem",
+      "id": "SettingsRow",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -61,9 +65,9 @@
       "cardinality": "one"
     },
     {
-      "parent": "RecordGroupItem",
+      "parent": "SettingsRow",
       "child": "Menu",
-      "slot": "children",
+      "slot": "endSlot",
       "cardinality": "one"
     },
     {
@@ -92,9 +96,9 @@
     },
     {
       "parent": "SettingsCatalog4",
-      "child": "RecordGroupItem",
+      "child": "SettingsRow",
       "slot": "children",
-      "cardinality": "one"
+      "cardinality": "many"
     },
     {
       "parent": "RecordDialog",
@@ -113,6 +117,12 @@
       "child": "SettingsSectionHeader",
       "slot": "header",
       "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "IconFrame",
+      "slot": "startSlot",
+      "cardinality": "many"
     }
   ],
   "reference": "blocks-application-settings-catalog--funnel-stages"
