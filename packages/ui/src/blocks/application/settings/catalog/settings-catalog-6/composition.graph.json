@@ -11,6 +11,10 @@
       "from": "@tc96/ui/button"
     },
     {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
       "id": "SettingsCollapsed",
       "from": "@tc96/ui/patterns"
     },
@@ -76,6 +80,12 @@
       "parent": "SettingsRow",
       "child": "Switch",
       "slot": "endSlot",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "IconFrame",
+      "slot": "startSlot",
       "cardinality": "many"
     }
   ],

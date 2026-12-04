@@ -7,6 +7,7 @@ import {
   RepeatIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
+import { IconFrame } from '@tc96/ui/icon-frame'
 import { SettingsCollapsed } from '@tc96/ui/patterns/surfaces/settings/composition/settings-collapsed/settings-collapsed'
 import { SettingsRow } from '@tc96/ui/patterns/surfaces/settings/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
@@ -41,8 +42,8 @@ const actionTypeIcons: Record<SettingsCatalog6ActionType, Icon> = {
  * Next actions section: the required actions of each open stage, each with a
  * required switch and a row menu, plus a switch that blocks stage changes while
  * required actions are open. Composes `SettingsSection`, `SettingsCollapsed`,
- * `SettingsRow` and `Switch`. It takes prepared data, calls the handlers and
- * never fetches, filters or stores anything.
+ * `SettingsRow`, `IconFrame` and `Switch`. It takes prepared data, calls the
+ * handlers and never fetches, filters or stores anything.
  */
 export function SettingsCatalog6({
   error,
@@ -167,10 +168,12 @@ export function SettingsCatalog6({
                           }
                           key={action.id}
                           startSlot={
-                            <ActionIcon
-                              aria-hidden="true"
-                              className="text-muted-foreground"
-                            />
+                            <IconFrame shape="rounded">
+                              <ActionIcon
+                                aria-hidden="true"
+                                className="size-4 text-muted-foreground"
+                              />
+                            </IconFrame>
                           }
                           title={action.title}
                         />

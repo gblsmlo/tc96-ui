@@ -1,4 +1,3 @@
-import { ArrowElbowDownRightIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { IconLabelProperty } from '@tc96/ui/patterns/properties/display/icon-label/icon-label-property'
 import { SettingsCollapsed } from '@tc96/ui/patterns/surfaces/settings/composition/settings-collapsed/settings-collapsed'
@@ -30,7 +29,7 @@ const directionDots: Record<SettingsCatalog9Direction, string> = {
   income: 'bg-green-700 dark:bg-green-500',
 }
 
-interface CategoryRowProps {
+interface CategoryItemProps {
   archived?: boolean
   category: SettingsCatalog9Category
   labels: SettingsCatalog9Labels
@@ -38,13 +37,13 @@ interface CategoryRowProps {
   parent?: string
 }
 
-function CategoryRow({
+function CategoryActions({
   archived,
   category,
   labels,
   onCategoryAction,
   parent,
-}: Readonly<CategoryRowProps>) {
+}: Readonly<CategoryItemProps>) {
   const actions = archived
     ? [{ id: 'restore', label: labels.restore }]
     : [
@@ -56,61 +55,81 @@ function CategoryRow({
       ]
 
   return (
+    <div className="grid grid-cols-[auto_6rem_auto] items-center justify-items-end gap-3">
+      <Text
+        foreground="muted"
+        render={<span>{labels.entries(category.entries)}</span>}
+        size="sm"
+      />
+      {parent ? (
+        <span aria-hidden="true" />
+      ) : (
+        <IconLabelProperty
+          label={labels.direction(category.direction)}
+          leading={
+            <SettingsSwatch
+              className={cn('size-2', directionDots[category.direction])}
+            />
+          }
+        />
+      )}
+      {onCategoryAction ? (
+        <SettingsRowActions
+          actions={actions}
+          label={labels.actions(category.name)}
+          onAction={(action) =>
+            onCategoryAction(category.id, action as SettingsCatalog9Action)
+          }
+        />
+      ) : null}
+    </div>
+  )
+}
+
+function CategoryRow(props: Readonly<CategoryItemProps>) {
+  const { archived, category, labels, parent } = props
+
+  return (
     <SettingsRow
-      className={parent ? 'ps-2' : undefined}
-      description={parent ? labels.subcategoryOf(parent) : undefined}
-      endSlot={
-        <div className="grid grid-cols-[auto_6rem_auto] items-center justify-items-end gap-3">
-          <Text
-            foreground="muted"
-            render={<span>{labels.entries(category.entries)}</span>}
-            size="sm"
-          />
-          {parent ? (
-            <span aria-hidden="true" />
-          ) : (
-            <IconLabelProperty
-              label={labels.direction(category.direction)}
-              leading={
-                <SettingsSwatch
-                  className={cn('size-2', directionDots[category.direction])}
-                />
-              }
-            />
-          )}
-          {onCategoryAction ? (
-            <SettingsRowActions
-              actions={actions}
-              label={labels.actions(category.name)}
-              onAction={(action) =>
-                onCategoryAction(category.id, action as SettingsCatalog9Action)
-              }
-            />
-          ) : null}
-        </div>
+      description={
+        archived && parent ? labels.subcategoryOf(parent) : undefined
       }
-      startSlot={
-        parent ? (
-          <ArrowElbowDownRightIcon
-            aria-hidden="true"
-            className="text-muted-foreground"
-          />
-        ) : undefined
-      }
+      endSlot={<CategoryActions {...props} />}
       title={category.name}
     />
   )
 }
 
-function categoryRows(
+function CategoryGroup(props: Readonly<CategoryItemProps>) {
+  const { category, labels, onCategoryAction } = props
+
+  return (
+    <SettingsCollapsed
+      actions={<CategoryActions {...props} />}
+      nested
+      title={category.name}
+    >
+      {(category.subcategories ?? []).map((subcategory) => (
+        <CategoryRow
+          category={subcategory}
+          key={subcategory.id}
+          labels={labels}
+          onCategoryAction={onCategoryAction}
+          parent={category.name}
+        />
+      ))}
+    </SettingsCollapsed>
+  )
+}
+
+function archivedRows(
   list: SettingsCatalog9Category[],
   labels: SettingsCatalog9Labels,
   onCategoryAction: SettingsCatalog9Props['onCategoryAction'],
-  archived?: boolean,
 ) {
   return list.flatMap((category) => [
     <CategoryRow
-      archived={archived}
+      archived
       category={category}
       key={category.id}
       labels={labels}
@@ -118,7 +137,7 @@ function categoryRows(
     />,
     ...(category.subcategories ?? []).map((subcategory) => (
       <CategoryRow
-        archived={archived}
+        archived
         category={subcategory}
         key={subcategory.id}
         labels={labels}
@@ -131,7 +150,8 @@ function categoryRows(
 
 /**
  * Categories section: income and expense categories with their subcategories
- * and entry counts, active and archived. Composes `SettingsSection`,
+ * and entry counts, active and archived. Each active category is a
+ * `SettingsCollapsed` with its subcategories inside. Composes `SettingsSection`,
  * `SettingsCollapsed`, `SettingsRow` and `IconLabelProperty`. It takes prepared
  * data, calls the handlers and never fetches, filters or stores anything.
  */
@@ -183,19 +203,22 @@ export function SettingsCatalog9({
               kind="empty"
               title={labels.emptyTitle}
             />
-          ) : (
-            categoryRows(categories, labels, onCategoryAction)
-          )}
-          {archivedCategories.length > 0 ? (
+          ) : null}
+          {categories.length > 0 || archivedCategories.length > 0 ? (
             <div>
-              <SettingsCollapsed defaultOpen={false} title={labels.archived}>
-                {categoryRows(
-                  archivedCategories,
-                  labels,
-                  onCategoryAction,
-                  true,
-                )}
-              </SettingsCollapsed>
+              {categories.map((category) => (
+                <CategoryGroup
+                  category={category}
+                  key={category.id}
+                  labels={labels}
+                  onCategoryAction={onCategoryAction}
+                />
+              ))}
+              {archivedCategories.length > 0 ? (
+                <SettingsCollapsed defaultOpen={false} title={labels.archived}>
+                  {archivedRows(archivedCategories, labels, onCategoryAction)}
+                </SettingsCollapsed>
+              ) : null}
             </div>
           ) : null}
         </>

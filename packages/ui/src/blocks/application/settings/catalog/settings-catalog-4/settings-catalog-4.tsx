@@ -1,19 +1,19 @@
 import { DotsThreeIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
+import { IconFrame } from '@tc96/ui/icon-frame'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
 import { RecordDialog } from '@tc96/ui/patterns/record-dialog/composition/record-dialog/record-dialog'
 import { RecordDialogHeadline } from '@tc96/ui/patterns/record-dialog/composition/record-dialog/record-dialog-headline'
-import { RecordGroup } from '@tc96/ui/patterns/record-group/composition/record-group/record-group'
-import { RecordGroupItem } from '@tc96/ui/patterns/record-group/composition/record-group-item/record-group-item'
 import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
+import { SettingsCollapsed } from '@tc96/ui/patterns/surfaces/settings/composition/settings-collapsed/settings-collapsed'
+import { SettingsRow } from '@tc96/ui/patterns/surfaces/settings/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
 import {
   SettingsSectionDescription,
   SettingsSectionHeader,
   SettingsSectionTitle,
 } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section-header'
-import { Text } from '@tc96/ui/text'
 import { cn } from '@tc96/utils'
 import { useState } from 'react'
 import { settingsLoadState } from '../../shared/settings-load-state'
@@ -54,20 +54,10 @@ function StageItem({
     onStageAction?.(stage.id, action)
 
   return (
-    <RecordGroupItem
-      leading={<Icon aria-hidden="true" className={tone} />}
-      title={name}
-    >
-      <div className="flex min-w-0 items-center gap-3">
-        {description ? (
-          <Text
-            className="truncate"
-            foreground="muted"
-            render={<span>{description}</span>}
-            size="sm"
-          />
-        ) : null}
-        {onStageAction ? (
+    <SettingsRow
+      description={description}
+      endSlot={
+        onStageAction ? (
           <Menu>
             <MenuTrigger
               aria-label={labels.actions(name)}
@@ -92,9 +82,15 @@ function StageItem({
               )}
             </MenuPopup>
           </Menu>
-        ) : null}
-      </div>
-    </RecordGroupItem>
+        ) : undefined
+      }
+      startSlot={
+        <IconFrame className={tone} shape="rounded">
+          <Icon aria-hidden="true" className="size-4" />
+        </IconFrame>
+      }
+      title={name}
+    />
   )
 }
 
@@ -177,9 +173,9 @@ function NewStageDialog({
 /**
  * Funnel stages section: stages grouped by phase, each with its icon, lead
  * count and a row menu, plus a dialog to create a stage. Composes
- * `SettingsSection`, `RecordGroup`, `RecordDialog` and `SelectProperty`. It
- * renders a `main` landmark. It takes prepared data, calls the handlers and
- * never fetches, filters or stores anything.
+ * `SettingsSection`, `SettingsCollapsed`, `SettingsRow`, `IconFrame`,
+ * `RecordDialog` and `SelectProperty`. It renders a `main` landmark. It takes prepared data, calls
+ * the handlers and never fetches, filters or stores anything.
  */
 export function SettingsCatalog4({
   error,
@@ -223,11 +219,11 @@ export function SettingsCatalog4({
         }
       >
         {loadState ?? (
-          <div className="flex flex-col gap-3 py-4">
+          <div>
             {phases.map((phase) => {
               const group = stages.filter((stage) => stage.phase === phase.id)
               return (
-                <RecordGroup key={phase.id} title={phase.label}>
+                <SettingsCollapsed key={phase.id} title={phase.label}>
                   {group.map((stage, index) => (
                     <StageItem
                       first={index === 0}
@@ -239,7 +235,7 @@ export function SettingsCatalog4({
                       stage={stage}
                     />
                   ))}
-                </RecordGroup>
+                </SettingsCollapsed>
               )
             })}
           </div>

@@ -43,16 +43,16 @@
       "cardinality": "one"
     },
     {
-      "parent": "SettingsRow",
+      "parent": "SettingsCatalog9",
       "child": "IconLabelProperty",
-      "slot": "endSlot",
+      "slot": "children",
       "cardinality": "one"
     },
     {
       "parent": "SettingsSection",
       "child": "SettingsCollapsed",
       "slot": "children",
-      "cardinality": "one"
+      "cardinality": "many"
     },
     {
       "parent": "SettingsCatalog9",

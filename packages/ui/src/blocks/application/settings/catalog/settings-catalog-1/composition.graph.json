@@ -11,6 +11,10 @@
       "from": "@tc96/ui/button"
     },
     {
+      "id": "SettingsCollapsed",
+      "from": "@tc96/ui/patterns"
+    },
+    {
       "id": "SettingsRow",
       "from": "@tc96/ui/patterns"
     },
@@ -33,6 +37,18 @@
       "child": "Button",
       "slot": "actions",
       "cardinality": "one"
+    },
+    {
+      "parent": "SettingsCatalog1",
+      "child": "SettingsCollapsed",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsCollapsed",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "many"
     },
     {
       "parent": "SettingsCatalog1",

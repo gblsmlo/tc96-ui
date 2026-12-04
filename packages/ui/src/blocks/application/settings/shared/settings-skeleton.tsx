@@ -138,7 +138,7 @@ export function SettingsCollapsedSkeleton({
   return (
     <div className="my-1 flex flex-col first:mt-4 last:mb-4">
       <Skeleton className="h-10 w-full rounded-lg" />
-      <div className="flex flex-col px-4">{children}</div>
+      <div className="flex flex-col">{children}</div>
     </div>
   )
 }

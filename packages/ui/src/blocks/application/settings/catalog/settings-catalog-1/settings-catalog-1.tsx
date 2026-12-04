@@ -1,5 +1,5 @@
-import { ArrowElbowDownRightIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
+import { SettingsCollapsed } from '@tc96/ui/patterns/surfaces/settings/composition/settings-collapsed/settings-collapsed'
 import { SettingsRow } from '@tc96/ui/patterns/surfaces/settings/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
 import {
@@ -29,7 +29,12 @@ interface TagRowProps {
   tag: SettingsCatalog1Tag
 }
 
-function TagRow({ labels, onTagAction, parent, tag }: Readonly<TagRowProps>) {
+function TagActions({
+  labels,
+  onTagAction,
+  parent,
+  tag,
+}: Readonly<TagRowProps>) {
   const actions = [
     { id: 'edit', label: labels.edit },
     ...(parent ? [] : [{ id: 'add-subtag', label: labels.addSubtag }]),
@@ -37,48 +42,62 @@ function TagRow({ labels, onTagAction, parent, tag }: Readonly<TagRowProps>) {
   ]
 
   return (
-    <SettingsRow
-      className={parent ? 'ps-2' : undefined}
-      description={parent ? labels.subtagOf(parent) : undefined}
-      endSlot={
-        <div className="flex items-center gap-3">
-          <Text
-            foreground="muted"
-            render={<span>{labels.usage(tag.leads, tag.tasks)}</span>}
-            size="sm"
-          />
-          {onTagAction ? (
-            <SettingsRowActions
-              actions={actions}
-              label={labels.actions(tag.name)}
-              onAction={(action) =>
-                onTagAction(tag.id, action as SettingsCatalog1Action)
-              }
-            />
-          ) : null}
-        </div>
-      }
-      startSlot={
-        parent ? (
-          <span className="flex items-center gap-2">
-            <ArrowElbowDownRightIcon
-              aria-hidden="true"
-              className="size-4 text-muted-foreground"
-            />
-            <SettingsSwatch className={tag.colorClassName} />
-          </span>
-        ) : (
+    <div className="flex items-center gap-3">
+      <Text
+        foreground="muted"
+        render={<span>{labels.usage(tag.leads, tag.tasks)}</span>}
+        size="sm"
+      />
+      {onTagAction ? (
+        <SettingsRowActions
+          actions={actions}
+          label={labels.actions(tag.name)}
+          onAction={(action) =>
+            onTagAction(tag.id, action as SettingsCatalog1Action)
+          }
+        />
+      ) : null}
+    </div>
+  )
+}
+
+function TagGroup(props: Readonly<TagRowProps>) {
+  const { labels, onTagAction, tag } = props
+
+  return (
+    <SettingsCollapsed
+      actions={<TagActions {...props} />}
+      nested
+      title={
+        <span className="flex items-center gap-2">
           <SettingsSwatch className={tag.colorClassName} />
-        )
+          {tag.name}
+        </span>
       }
-      title={tag.name}
-    />
+    >
+      {(tag.subtags ?? []).map((subtag) => (
+        <SettingsRow
+          endSlot={
+            <TagActions
+              labels={labels}
+              onTagAction={onTagAction}
+              parent={tag.name}
+              tag={subtag}
+            />
+          }
+          key={subtag.id}
+          startSlot={<SettingsSwatch className={subtag.colorClassName} />}
+          title={subtag.name}
+        />
+      ))}
+    </SettingsCollapsed>
   )
 }
 
 /**
  * Tags section: tags with their lead and task counts and their subtags, each
- * with a row menu. Composes `SettingsSection`, `SettingsRow` and
+ * with a row menu. Each tag is a `SettingsCollapsed` with its subtags inside.
+ * Composes `SettingsSection`, `SettingsCollapsed`, `SettingsRow` and
  * `StateSurface`. It takes prepared data, calls the handlers and never fetches,
  * filters or stores anything.
  */
@@ -129,23 +148,16 @@ export function SettingsCatalog1({
             title={labels.emptyTitle}
           />
         ) : (
-          tags.flatMap((tag) => [
-            <TagRow
-              key={tag.id}
-              labels={labels}
-              onTagAction={onTagAction}
-              tag={tag}
-            />,
-            ...(tag.subtags ?? []).map((subtag) => (
-              <TagRow
-                key={subtag.id}
+          <div>
+            {tags.map((tag) => (
+              <TagGroup
+                key={tag.id}
                 labels={labels}
                 onTagAction={onTagAction}
-                parent={tag.name}
-                tag={subtag}
+                tag={tag}
               />
-            )),
-          ])
+            ))}
+          </div>
         ))}
     </SettingsSection>
   )

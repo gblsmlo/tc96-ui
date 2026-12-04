@@ -1,4 +1,4 @@
-import { ArrowElbowDownRightIcon, DotsThreeIcon } from '@phosphor-icons/react'
+import { DotsThreeIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
@@ -85,61 +85,76 @@ function CategoryMenu({
   )
 }
 
-function CategoryRow({
-  archived,
-  category,
-  parent,
-}: {
+interface CategoryItemProps {
   archived?: boolean
   category: Category
   parent?: string
-}) {
+}
+
+function CategoryEnd({ archived, category, parent }: CategoryItemProps) {
   const { direction, entries, name } = category
 
   return (
-    <SettingsRow
-      className={parent ? 'ps-2' : undefined}
-      description={parent ? `Subcategory of ${parent}` : undefined}
-      endSlot={
-        <div className="flex items-center gap-3">
-          <Text
-            foreground="muted"
-            render={<span>{count(entries)}</span>}
-            size="sm"
-          />
-          {parent ? null : (
-            <IconLabelProperty
-              leading={
-                <span
-                  aria-hidden="true"
-                  className={`size-2 rounded-full ${directionDots[direction]}`}
-                />
-              }
-              label={direction}
+    <div className="grid grid-cols-[auto_5rem_auto] items-center justify-items-end gap-3">
+      <Text
+        foreground="muted"
+        render={<span>{count(entries)}</span>}
+        size="sm"
+      />
+      {parent ? (
+        <span aria-hidden="true" />
+      ) : (
+        <IconLabelProperty
+          leading={
+            <span
+              aria-hidden="true"
+              className={`size-2 rounded-full ${directionDots[direction]}`}
             />
-          )}
-          <CategoryMenu archived={archived} name={name} parent={parent} />
-        </div>
-      }
-      startSlot={
-        parent ? (
-          <ArrowElbowDownRightIcon
-            aria-hidden="true"
-            className="text-muted-foreground"
-          />
-        ) : undefined
-      }
-      title={name}
+          }
+          label={direction}
+        />
+      )}
+      <CategoryMenu archived={archived} name={name} parent={parent} />
+    </div>
+  )
+}
+
+function CategoryRow(props: CategoryItemProps) {
+  const { archived, category, parent } = props
+
+  return (
+    <SettingsRow
+      description={archived && parent ? `Subcategory of ${parent}` : undefined}
+      endSlot={<CategoryEnd {...props} />}
+      title={category.name}
     />
   )
 }
 
-function categoryRows(list: Category[], archived?: boolean) {
+function CategoryGroup({ category }: { category: Category }) {
+  return (
+    <SettingsCollapsed
+      actions={<CategoryEnd category={category} />}
+      nested
+      title={category.name}
+    >
+      {(category.subcategories ?? []).map((subcategory) => (
+        <CategoryRow
+          category={subcategory}
+          key={subcategory.name}
+          parent={category.name}
+        />
+      ))}
+    </SettingsCollapsed>
+  )
+}
+
+function archivedRows(list: Category[]) {
   return list.flatMap((category) => [
-    <CategoryRow archived={archived} category={category} key={category.name} />,
+    <CategoryRow archived category={category} key={category.name} />,
     ...(category.subcategories ?? []).map((subcategory) => (
       <CategoryRow
-        archived={archived}
+        archived
         category={subcategory}
         key={subcategory.name}
         parent={category.name}
@@ -194,16 +209,24 @@ export const Categories: Story = {
       canvas.getByRole('heading', { level: 2, name: 'Categories' }),
     ).toBeVisible()
     await expect(canvas.getByText('48 entries')).toBeVisible()
+    const courtCosts = canvas.getByRole('region', { name: 'Court costs' })
+    await expect(within(courtCosts).getByText('Filing fees')).toBeVisible()
+    const legalFees = canvas.getByRole('region', { name: 'Legal fees' })
+    await expect(
+      within(legalFees).queryByRole('button', { expanded: true }),
+    ).toBeNull()
     await expect(
       canvas.getByRole('button', { name: 'New category' }),
     ).toBeVisible()
   },
   render: () => (
     <CategoriesSection>
-      {categoryRows(categories)}
       <div>
+        {categories.map((category) => (
+          <CategoryGroup category={category} key={category.name} />
+        ))}
         <SettingsCollapsed defaultOpen={false} title="Archived">
-          {categoryRows(archivedCategories, true)}
+          {archivedRows(archivedCategories)}
         </SettingsCollapsed>
       </div>
     </CategoriesSection>

@@ -1,4 +1,7 @@
-import { SettingsRowsSkeleton } from '../../shared/settings-skeleton'
+import {
+  SettingsCollapsedSkeleton,
+  SettingsRowsSkeleton,
+} from '../../shared/settings-skeleton'
 
 /**
  * Loading placeholder of SettingsCatalog1: grey bars in the shape of its
@@ -6,5 +9,23 @@ import { SettingsRowsSkeleton } from '../../shared/settings-skeleton'
  * handlers.
  */
 export function SettingsCatalog1Skeleton() {
-  return <SettingsRowsSkeleton count={5} description={false} end="menu" />
+  return (
+    <>
+      <SettingsCollapsedSkeleton key="group-0">
+        {null}
+      </SettingsCollapsedSkeleton>
+      <SettingsCollapsedSkeleton key="group-1">
+        {null}
+      </SettingsCollapsedSkeleton>
+      <SettingsCollapsedSkeleton key="group-2">
+        {null}
+      </SettingsCollapsedSkeleton>
+      <SettingsCollapsedSkeleton key="group-3">
+        <SettingsRowsSkeleton count={1} description={false} end="menu" />
+      </SettingsCollapsedSkeleton>
+      <SettingsCollapsedSkeleton key="group-4">
+        {null}
+      </SettingsCollapsedSkeleton>
+    </>
+  )
 }
