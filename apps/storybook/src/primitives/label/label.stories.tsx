@@ -52,11 +52,11 @@ const GroupCaption = () => {
         Group caption
       </Label>
       <RadioGroup aria-labelledby={id} defaultValue="one">
-        <Label className="font-normal">
+        <Label>
           <Radio value="one" />
           Option one
         </Label>
-        <Label className="font-normal">
+        <Label>
           <Radio value="two" />
           Option two
         </Label>
