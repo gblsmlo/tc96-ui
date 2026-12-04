@@ -7,18 +7,13 @@ const starPositions = [1, 2, 3, 4, 5]
 
 export interface TestimonialAsideProps {
   /** Brand strip shown at the bottom, such as customer names or logos. */
-  /** Brand strip shown at the bottom, such as customer names or logos. */
   brands?: ReactNode
-  /** Accessible label of the brand strip. */
   /** Accessible label of the brand strip. */
   brandsLabel?: string
   /** Accessible label of the aside. */
-  /** Visible label. */
   label: string
   /** Builds the accessible label of the star rating from the number of stars. */
-  /** Builds the accessible label of the star rating from the number of stars. */
   ratingLabel: (stars: number) => string
-  /** Quote, author and optional star rating shown in the aside. */
   /** Quote, author and optional star rating shown in the aside. */
   testimonial?: Login9Testimonial
 }

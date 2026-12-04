@@ -21,36 +21,18 @@ export interface MagicLinkFormProps {
    * Message shown in an error Alert above the form; the first invalid control
    * or the alert takes focus when it appears.
    */
-  /**
-   * Message shown in an error Alert above the form; the first invalid control
-   * or the alert takes focus when it appears.
-   */
   error?: string
-  /**
-   * Error message per field, matched to the field by name; each one shows under
-   * its field and the first invalid control takes focus.
-   */
   /**
    * Error message per field, matched to the field by name; each one shows under
    * its field and the first invalid control takes focus.
    */
   fieldErrors?: AuthFieldErrors<Login8Values>
   /** Labels of the form, already resolved with their defaults. */
-  /**
-   * Overrides the default (Portuguese) labels; a key left out keeps its
-   * default.
-   */
   labels: Login8Labels
-  /** Brand mark rendered above the title. */
   /** Brand mark rendered above the title. */
   logo?: ReactNode
   /** Called with the `id` of the provider button the user chose. */
-  /** Called with the `id` of the provider button the user chose. */
   onProviderSelect?: (id: string) => void
-  /**
-   * Called with the form values after the browser validates them; never called
-   * while `pending`.
-   */
   /**
    * Called with the form values after the browser validates them; never called
    * while `pending`.
@@ -60,15 +42,7 @@ export interface MagicLinkFormProps {
    * True while the consumer submits: disables the submit button with a loading
    * state and ignores another submit.
    */
-  /**
-   * True while the consumer submits: disables the submit button with a loading
-   * state.
-   */
   pending: boolean
-  /**
-   * Providers offered as buttons above the form; none renders no buttons and no
-   * separator.
-   */
   /**
    * Providers offered as buttons above the form; none renders no buttons and no
    * separator.

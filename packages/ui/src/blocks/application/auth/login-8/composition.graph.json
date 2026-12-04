@@ -89,5 +89,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-auth-login-login8--default"
+  "reference": "blocks-application-auth-login--magic-link-media"
 }

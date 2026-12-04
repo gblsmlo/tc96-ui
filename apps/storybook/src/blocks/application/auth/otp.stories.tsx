@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Otp1 } from '@tc96/ui/blocks/application/auth/otp-1'
 import { fn } from 'storybook/test'
-import { authLogo } from '../fixtures/auth-data'
+import { authLogo } from './fixtures/auth-data'
 
 const meta = {
   args: {
@@ -12,13 +12,11 @@ const meta = {
   },
   component: Otp1,
   parameters: { layout: 'fullscreen' },
-  title: 'Blocks/Application/Auth/Otp1',
+  title: 'Blocks/Application/Auth/Otp',
 } satisfies Meta<typeof Otp1>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  name: 'Otp1',
-}
+export const Card: Story = {}
