@@ -91,6 +91,26 @@ export function Signup6({
           </>
         ) : undefined
       }
+      legal={
+        legalLinks.length ? (
+          <>
+            <span>{labels.termsLead}</span>
+            {legalLinks.map((link, index) => (
+              <Fragment key={link.href}>
+                {index > 0 ? <span>{labels.termsAnd}</span> : null}
+                <Button
+                  className="px-0 underline"
+                  render={renderLink(link.href)}
+                  size="xs"
+                  variant="link"
+                >
+                  {link.label}
+                </Button>
+              </Fragment>
+            ))}
+          </>
+        ) : undefined
+      }
       logo={logo}
       media={media}
       mediaLabel={labels.mediaLabel}
@@ -156,24 +176,6 @@ export function Signup6({
         pending={pending}
         providers={showProviders ? providers : undefined}
       />
-      {legalLinks.length ? (
-        <p className="flex flex-wrap items-center gap-x-1 text-muted-foreground text-xs">
-          <span>{labels.termsLead}</span>
-          {legalLinks.map((link, index) => (
-            <Fragment key={link.href}>
-              {index > 0 ? <span>{labels.termsAnd}</span> : null}
-              <Button
-                className="px-0 underline"
-                render={renderLink(link.href)}
-                size="sm"
-                variant="link"
-              >
-                {link.label}
-              </Button>
-            </Fragment>
-          ))}
-        </p>
-      ) : null}
     </AuthSplitLayout>
   )
 }
