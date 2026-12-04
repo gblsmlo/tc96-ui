@@ -46,7 +46,7 @@ export function ShellNotifications({
           <Button
             aria-label={labels.notificationsTrigger(unread)}
             className="relative"
-            size="icon"
+            size="icon-sm"
             variant="ghost"
           />
         }
