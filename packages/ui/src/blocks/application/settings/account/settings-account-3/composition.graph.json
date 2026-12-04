@@ -1,0 +1,83 @@
+{
+  "block": "application/settings/account/settings-account-3",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "SettingsAccount3",
+      "from": "@tc96/ui/blocks/application/settings/account/settings-account-3"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/ui/table"
+    },
+    {
+      "id": "TableRow",
+      "from": "@tc96/ui/table"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "TableRow",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsAccount3",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-settings-account--invoices"
+}

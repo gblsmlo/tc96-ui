@@ -85,5 +85,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-application-settings-integration-settings3--default"
+  "reference": "blocks-application-settings-integration--api-keys"
 }

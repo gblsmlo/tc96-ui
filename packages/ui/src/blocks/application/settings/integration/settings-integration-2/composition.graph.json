@@ -69,5 +69,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-settings-integration-settings2--default"
+  "reference": "blocks-application-settings-integration--connected-apps"
 }

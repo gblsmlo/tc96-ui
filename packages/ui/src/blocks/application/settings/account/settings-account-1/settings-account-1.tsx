@@ -1,8 +1,5 @@
 import { CameraIcon } from '@phosphor-icons/react'
-import { useForm } from '@tanstack/react-form'
 import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
-import { Button } from '@tc96/ui/button'
-import { Field, FieldError } from '@tc96/ui/field'
 import { Input } from '@tc96/ui/input'
 import { SettingsRow } from '@tc96/ui/patterns/surfaces/settings/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
@@ -12,11 +9,10 @@ import {
   SettingsSectionTitle,
 } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section-header'
 import { cn } from '@tc96/utils'
-import { useState } from 'react'
 import { settingsLoadState } from '../../shared/settings-load-state'
 import { defaultSettingsAccount1Labels } from './labels'
 import { SettingsAccount1Skeleton } from './settings-account-1-skeleton'
-import type { SettingsAccount1Labels, SettingsAccount1Props } from './types'
+import type { SettingsAccount1Props } from './types'
 
 interface AvatarUploadTriggerProps {
   initials: string
@@ -47,89 +43,11 @@ function AvatarUploadTrigger({
   )
 }
 
-interface EmailFormProps {
-  defaultEmail: string
-  labels: SettingsAccount1Labels
-  onSubmit?: (email: string) => void
-}
-
-function EmailForm({
-  defaultEmail,
-  labels,
-  onSubmit,
-}: Readonly<EmailFormProps>) {
-  const [savedEmail, setSavedEmail] = useState(defaultEmail)
-  const form = useForm({
-    defaultValues: { email: defaultEmail },
-    onSubmit: ({ value }) => {
-      const next = value.email.trim()
-      onSubmit?.(next)
-      setSavedEmail(next)
-      form.reset({ email: next })
-    },
-  })
-
-  return (
-    <form
-      className="flex items-start gap-3"
-      noValidate
-      onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        form.handleSubmit()
-      }}
-    >
-      <form.Field
-        name="email"
-        validators={{
-          onSubmit: ({ value }) =>
-            /^\S+@\S+\.\S+$/.test(value.trim())
-              ? undefined
-              : labels.emailInvalid,
-        }}
-      >
-        {(field) => (
-          <Field invalid={field.state.meta.errors.length > 0} name={field.name}>
-            <Input
-              aria-label={labels.emailLabel}
-              className="w-56"
-              onBlur={field.handleBlur}
-              onChange={(event) =>
-                field.handleChange(event.currentTarget.value)
-              }
-              type="email"
-              value={field.state.value}
-            />
-            <FieldError match={field.state.meta.errors.length > 0}>
-              {field.state.meta.errors.join(' ')}
-            </FieldError>
-          </Field>
-        )}
-      </form.Field>
-      <form.Subscribe selector={(state) => state.values.email}>
-        {(email) => (
-          <Button
-            disabled={email.trim() === savedEmail}
-            size="sm"
-            type="submit"
-            variant="outline"
-          >
-            {labels.emailSave}
-          </Button>
-        )}
-      </form.Subscribe>
-    </form>
-  )
-}
-
 /**
- * Profile and account sections: an avatar, the editable fields, the e-mail with
- * its own save button, the sessions count and the account actions. Composes the
- * settings pattern (`SettingsSection`, `SettingsRow`) with `Avatar`, `Input`,
- * `Field` and `Button`; it renders no `main` landmark. The e-mail form
- * validates the address and clears its error on the next valid submit. It takes
- * prepared data, calls the handlers and never fetches, filters or stores
- * anything.
+ * Profile section: an avatar upload button and the editable fields. Composes
+ * the settings pattern (`SettingsSection`, `SettingsRow`) with `Avatar` and
+ * `Input`; it renders no `main` landmark. It takes prepared data, calls the
+ * handlers and never fetches, filters or stores anything.
  */
 export function SettingsAccount1({
   error,
@@ -137,15 +55,10 @@ export function SettingsAccount1({
   pending,
   avatarInitials,
   className,
-  email,
   fields,
   labels: labelsProp,
-  onDeleteAccount,
-  onEmailSubmit,
   onFieldCommit,
-  onSignOutEverywhere,
   onUploadAvatar,
-  sessionCount,
 }: Readonly<SettingsAccount1Props>) {
   const labels = { ...defaultSettingsAccount1Labels, ...labelsProp }
   const loadState = settingsLoadState({
@@ -203,60 +116,6 @@ export function SettingsAccount1({
           </>
         )}
       </SettingsSection>
-      {loadState ? null : (
-        <SettingsSection
-          header={
-            <SettingsSectionHeader>
-              <SettingsSectionTitle>{labels.accountTitle}</SettingsSectionTitle>
-              <SettingsSectionDescription>
-                {labels.accountDescription}
-              </SettingsSectionDescription>
-            </SettingsSectionHeader>
-          }
-        >
-          <SettingsRow
-            description={labels.emailDescription}
-            endSlot={
-              <EmailForm
-                defaultEmail={email}
-                labels={labels}
-                onSubmit={onEmailSubmit}
-              />
-            }
-            title={labels.emailTitle}
-          />
-          <SettingsRow
-            description={labels.sessionsDescription(sessionCount)}
-            endSlot={
-              onSignOutEverywhere ? (
-                <Button
-                  onClick={onSignOutEverywhere}
-                  size="sm"
-                  variant="outline"
-                >
-                  {labels.signOutEverywhere}
-                </Button>
-              ) : undefined
-            }
-            title={labels.sessionsTitle}
-          />
-          <SettingsRow
-            description={labels.deleteAccountDescription}
-            endSlot={
-              onDeleteAccount ? (
-                <Button
-                  onClick={onDeleteAccount}
-                  size="sm"
-                  variant="destructive"
-                >
-                  {labels.deleteAccount}
-                </Button>
-              ) : undefined
-            }
-            title={labels.deleteAccountTitle}
-          />
-        </SettingsSection>
-      )}
     </div>
   )
 }

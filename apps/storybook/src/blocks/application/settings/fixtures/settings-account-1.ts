@@ -17,12 +17,10 @@ export const settingsAccount1Fields: SettingsAccount1Field[] = [
   },
 ]
 
-export const settingsAccount1Account: Pick<
+export const settingsAccount1Profile: Pick<
   SettingsAccount1Props,
-  'avatarInitials' | 'email' | 'fields' | 'sessionCount'
+  'avatarInitials' | 'fields'
 > = {
   avatarInitials: 'AR',
-  email: 'ana@acme.com',
   fields: settingsAccount1Fields,
-  sessionCount: 2,
 }

@@ -69,5 +69,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-settings-catalog-settings5--default"
+  "reference": "blocks-application-settings-catalog--project-statuses"
 }

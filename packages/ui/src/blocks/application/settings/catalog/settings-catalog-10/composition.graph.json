@@ -69,5 +69,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-settings-catalog-settings10--default"
+  "reference": "blocks-application-settings-catalog--cost-centers"
 }

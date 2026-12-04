@@ -49,5 +49,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-application-settings-role-permission-settings1--default"
+  "reference": "blocks-application-settings-role-permission--role-capabilities"
 }

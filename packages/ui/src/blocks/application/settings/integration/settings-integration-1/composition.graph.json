@@ -109,5 +109,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-settings-integration-settings1--default"
+  "reference": "blocks-application-settings-integration--webhook-endpoints"
 }
