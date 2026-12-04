@@ -30,7 +30,7 @@ Import direction: `components/` → `@tc96/ui/<component>`, `@tc96/utils` and Re
 
 | Attribute | Where | Styled by |
 | --- | --- | --- |
-| `data-mode="default\|plain"` | the toolbar root | consumers; the component picks its classes from the `mode` prop, and `apps/storybook/src/patterns/collection-toolbar/behavior.stories.tsx` and the table and data grid block plays assert it |
+| `data-mode="default\|plain"` | the toolbar root | consumers; the component picks its classes from the `mode` prop, and `apps/storybook/src/patterns/collection-toolbar/collection-toolbar.stories.tsx` and the table and data grid block plays assert it |
 
 - `data-slot` names set here: `collection-toolbar-heading`, `collection-toolbar-title`, `collection-toolbar-description`. `toolbar` and `toolbar-group` come from COSS.
 - No `cva` variants: the only design axis is the `mode` conditional inside `CollectionToolbar`, and every class is a complete string. Colors only from theme tokens.
@@ -45,7 +45,7 @@ bun run typecheck && bun run boundaries:check && bun run overrides:check && bun 
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection-toolbar
 ```
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/collection-toolbar/behavior.stories.tsx`, on the five pages of `Patterns/CollectionToolbar` (API Reference, Playground, Layouts, Behavior, Usages); `PresetsMenu` and `Action` are tested there too, inside the bar. Layouts are only arrangements of the slots, drawn with anatomy placeholders (`DefaultSlots` and the others in `toolbar-layouts.tsx`), because each screen fills them its own way; what fills them lives in Usages, each story naming the layout it fills. The Playground picks the content of each slot with a select, and `ComposedToolbar` builds the view switcher and the view settings from the compositions in `apps/storybook/src/patterns/view-switcher/` and `view-settings/`. The only bun test is `components/collection-toolbar.test.ts`, which renders nothing. Stories run axe with `test: 'error'`. The layout wrapper is the `ToolbarCanvas` decorator, `w-full max-w-6xl p-6`.
+Interface tests are `play` functions in `apps/storybook/src/patterns/collection-toolbar/collection-toolbar.stories.tsx` (`Patterns/CollectionToolbar`); `PresetsMenu` and `Action` are tested there too, inside the bar. Layouts are only arrangements of the slots, drawn with anatomy placeholders (`DefaultSlots` and the others in `toolbar-layouts.tsx`), because each screen fills them its own way; what fills them lives in Usages, each story naming the layout it fills. The Playground picks the content of each slot with a select, and `ComposedToolbar` builds the view switcher and the view settings from the compositions in `apps/storybook/src/patterns/view-switcher/` and `view-settings/`. The only bun test is `components/collection-toolbar.test.ts`, which renders nothing. Stories run axe with `test: 'error'`. The layout wrapper is the `ToolbarCanvas` decorator, `w-full max-w-6xl p-6`.
 
 ## Pointers
 

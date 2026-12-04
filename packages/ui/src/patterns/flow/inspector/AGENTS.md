@@ -1,6 +1,6 @@
 # Flow inspector pattern
 
-The side panel of the details of a flow step: `FlowInspector` (the frame: header, tabs, scrollable content, footer) and three read renderers for its tabs, `FlowInspectorDetails`, `FlowInspectorStatus` and `FlowInspectorLogs`. The consumer owns `open`, `tab`, the log `filter`, the edit form (passed as `build`) and every action; the pattern never fetches, filters, persists or ships CSS. Its only state is the dock media query. Decided in [ADR 0006](../../../../../.specs/adr/0006-flow-family-on-react-flow.md) (D8).
+The side panel of the details of a flow step: `FlowInspector` (the frame: header, tabs, scrollable content, footer) and three read renderers for its tabs, `FlowInspectorDetails`, `FlowInspectorStatus` and `FlowInspectorLogs`. The consumer owns `open`, `tab`, the log `filter`, the edit form (passed as `build`) and every action; the pattern never fetches, filters, persists or ships CSS. Its only state is the dock media query. Decided in [ADR 0006](../../../../../../.specs/adr/0006-flow-family-on-react-flow.md) (D8).
 
 ## Map
 
@@ -63,7 +63,7 @@ bun run typecheck && bun run boundaries:check && bun run overrides:check && bun 
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/flow/inspector
 ```
 
-Interface tests are the `play` functions of `apps/storybook/src/patterns/flow/inspector/behavior.stories.tsx` (`Patterns/Flow/Inspector/Behavior`): the frame (dock, tabs, footer, labels, and the Sheet below `md` through the `mobile2` viewport global) and the three renderers. The only bun test left is `core.test.ts`. The stories are the six pages of `Patterns/Flow/Inspector` in the same folder. Each meta fixes the `desktop` viewport as environment so the dock renders; the Sheet stories set `mobile2` through `globals`, not `args`. `Usages/Edit Step` carries an example form (`Field`, `Input`, `Textarea`, `Select`) whose first field takes `autoFocus`: the pattern does not move focus on open in the dock.
+Interface tests are the `play` functions of `apps/storybook/src/patterns/flow/inspector/inspector.stories.tsx` (`Patterns/Flow/Inspector`): the frame (dock, tabs, footer, labels, and the Sheet below `md` through the `mobile2` viewport global) and the three renderers. The only bun test left is `core.test.ts`. The stories are the six pages of `Patterns/Flow/Inspector` in the same folder. Each meta fixes the `desktop` viewport as environment so the dock renders; the Sheet stories set `mobile2` through `globals`, not `args`. `Usages/Edit Step` carries an example form (`Field`, `Input`, `Textarea`, `Select`) whose first field takes `autoFocus`: the pattern does not move focus on open in the dock.
 
 ## Pointers
 

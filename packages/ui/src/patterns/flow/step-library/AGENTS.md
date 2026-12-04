@@ -56,7 +56,7 @@ cd apps/storybook && bunx vitest run --project=storybook src/patterns/flow/step-
 bun run build:registry
 ```
 
-Interface tests are the `play` functions of `apps/storybook/src/patterns/flow/step-library/behavior.stories.tsx` (`Patterns/Flow/Step Library/Behavior`): the panel (groups, click, drag payload, loading, empty, labels, footer, collapsed names), the item (description, collapsed, disabled) and the run card (status, progress, zero steps). The drag payload story dispatches a `dragstart` with a constructed `DataTransfer`; Chromium keeps `effectAllowed` at `none` on a constructed one, so the story spies the setter. The only bun test left is `core.test.ts`. The stories are the six pages of `Patterns/Flow/Step Library` in the same folder.
+Interface tests are the `play` functions of `apps/storybook/src/patterns/flow/step-library/step-library.stories.tsx` (`Patterns/Flow/Step Library`): the panel (groups, click, drag payload, loading, empty, labels, footer, collapsed names), the item (description, collapsed, disabled) and the run card (status, progress, zero steps). The drag payload story dispatches a `dragstart` with a constructed `DataTransfer`; Chromium keeps `effectAllowed` at `none` on a constructed one, so the story spies the setter. The only bun test left is `core.test.ts`. The stories are the six pages of `Patterns/Flow/Step Library` in the same folder.
 
 ## Pointers
 

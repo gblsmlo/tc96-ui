@@ -58,13 +58,13 @@ Groups the trigger and the popup and holds the open state. Alias for `Popover.Ro
 | `actionsRef` | `RefObject` of `{ close, unmount }` | - | Gives `close()`, which closes the popup through `onOpenChange` with the reason `"imperative-action"`. |
 | `modal` | `boolean` or `"trap-focus"` | `false` | `true` locks the page scroll and blocks presses outside the popup, except on the trigger; on touch the page still scrolls unless the popup spans almost the whole viewport width. It traps focus only when a `PopoverClose` is inside the popup, which the date picker does not render. `"trap-focus"` traps focus under the same condition, without locking scroll or blocking outside presses. |
 
-Also takes every prop of Base UI `Popover.Root`. Source: `packages/ui/src/popover.tsx`.
+Also takes every prop of Base UI `Popover.Root`. Source: `packages/ui/src/components/popover.tsx`.
 
 `ChangeEventDetails` is `PopoverPrimitive.Root.ChangeEventDetails`, with the `reason` of the change, such as `"trigger-press"`, `"escape-key"` or `"outside-press"`. Picking a date does not close the popup: to close on select, call `actionsRef.current.close()` in the `onSelect` of `Calendar`, so `onOpenChange` hears the close like one made by the user. Setting a controlled `open` to `false` closes the popup without calling `onOpenChange`. In range mode, close only when the end differs from the start, since the first pick of a range sets both to the same day.
 
 ## PopoverTrigger
 
-The button that shows the value and toggles the popup. Renders a `button` with `aria-haspopup="dialog"` and `aria-expanded`; with `render={<Button variant="outline" />}` it takes the look of an outline [Button](?path=/docs/primitives-button-api-reference--api-reference). Its children are an optional icon and the formatted value, or a placeholder while nothing is picked.
+The button that shows the value and toggles the popup. Renders a `button` with `aria-haspopup="dialog"` and `aria-expanded`; with `render={<Button variant="outline" />}` it takes the look of an outline [Button](?path=/docs/primitives-button--doc). Its children are an optional icon and the formatted value, or a placeholder while nothing is picked.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -110,7 +110,7 @@ Beside an input, the popup opens from the small trigger button, so `align="start
 
 ## Calendar
 
-The month grid that picks the value. Renders a `div` with `data-slot="calendar"`, which the popup detects to change its radius and padding, holding a `table` with `role="grid"` named by the month and the year, such as "March 2026". The date picker relies on these props; the rest of the API, the `data-*` attributes and the range classes are on the [Calendar](?path=/docs/primitives-calendar-api-reference--api-reference) page.
+The month grid that picks the value. Renders a `div` with `data-slot="calendar"`, which the popup detects to change its radius and padding, holding a `table` with `role="grid"` named by the month and the year, such as "March 2026". The date picker relies on these props; the rest of the API, the `data-*` attributes and the range classes are on the [Calendar](?path=/docs/primitives-calendar--doc) page.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

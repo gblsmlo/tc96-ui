@@ -33,7 +33,7 @@ Import direction: `components/` → `@tc96/ui/<component>`, `@tc96/utils`, `@pho
 
 | Attribute | Where | Styled by |
 | --- | --- | --- |
-| `data-slot="view-settings-mode-tab"`, `data-layout="inline\|stacked"` | each layout tab | the component, and the plays in `apps/storybook/src/patterns/view-settings/behavior.stories.tsx` |
+| `data-slot="view-settings-mode-tab"`, `data-layout="inline\|stacked"` | each layout tab | the component, and the plays in `apps/storybook/src/patterns/view-settings/view-settings.stories.tsx` |
 | `data-checked` | the active tab (Base UI) | the component: `background` with a shadow, `input` in dark |
 | `data-slot="view-settings-current-value"` | the current value in a `ViewSettingsSubmenu` trigger | the component: `muted-foreground`, end-aligned |
 | `data-slot="view-settings-field-count"`, `data-field` | the count in a field section label, each field row | the plays |
@@ -49,7 +49,7 @@ bun run typecheck && bun run boundaries:check && bun run overrides:check && bun 
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/view-settings
 ```
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/view-settings/behavior.stories.tsx`, on the four pages of `Patterns/ViewSettings`. `view-settings-layouts.tsx` holds `ComposedViewSettings`, the stateful composition that the Playground, Layouts and the `CollectionToolbar` stories share; `FieldSettingsLayout` in the same file groups and sorts the fields for the field settings. `view-settings-data.tsx` holds the modes, filters and fields. `ViewSettingsCanvas` puts the story in the `right` slot of a `CollectionToolbar`. `FilterRadioSubmenu`, an item for the sections, stays in `collection/shared/` and on the `Patterns/Collection` pages.
+Interface tests are `play` functions in `apps/storybook/src/patterns/view-settings/view-settings.stories.tsx` (`Patterns/ViewSettings`). `view-settings-layouts.tsx` holds `ComposedViewSettings`, the stateful composition that the Playground, Layouts and the `CollectionToolbar` stories share; `FieldSettingsLayout` in the same file groups and sorts the fields for the field settings. `view-settings-data.tsx` holds the modes, filters and fields. `ViewSettingsCanvas` puts the story in the `right` slot of a `CollectionToolbar`. `FilterRadioSubmenu`, an item for the sections, stays in `collection/shared/` and on the `Patterns/Collection` pages.
 
 ## Pointers
 

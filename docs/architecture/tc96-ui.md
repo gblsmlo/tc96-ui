@@ -478,7 +478,7 @@ Decidido em 2026-10-23 ([ADR 0006](../../.specs/adr/0006-flow-family-on-react-fl
 
 - Aprovação da estratégia de validação e do limite da verificação de compatibilidade.
 - Metas mensuráveis por view e matriz inicial de ambientes SSR/navegadores.
-- Execução da migração conforme o [plano em revisão](../plans/2026-09-29-reestruturacao-tc96-ui.md).
+- Execução da migração conforme o plano em revisão.
 
 ## Data Grid: linhas memoizadas e estado derivado
 

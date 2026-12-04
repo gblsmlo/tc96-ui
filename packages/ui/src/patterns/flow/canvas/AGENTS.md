@@ -64,7 +64,7 @@ cd apps/storybook && bunx vitest run --project=storybook src/patterns/flow/canva
 bun run build:registry
 ```
 
-Interface tests are the `play` functions of `apps/storybook/src/patterns/flow/canvas/behavior.stories.tsx` (`Patterns/Flow/Canvas/Behavior`): states (loading, empty, node names), selection, toolbar and menus, edge controls, drop (a `DragEvent` with a real `DataTransfer` on the pane), keyboard (Backspace, V and H, keys from the portaled shortcuts popover) and lock (disabled controls, mode forced to `select`), mostly over `fixtures/two-steps.ts`. The bun tests left in this folder are pure logic: `core.test.ts` and `lib/to-react-flow.test.ts`.
+Interface tests are the `play` functions of `apps/storybook/src/patterns/flow/canvas/canvas.stories.tsx` (`Patterns/Flow/Canvas`): states (loading, empty, node names), selection, toolbar and menus, edge controls, drop (a `DragEvent` with a real `DataTransfer` on the pane), keyboard (Backspace, V and H, keys from the portaled shortcuts popover) and lock (disabled controls, mode forced to `select`), mostly over `fixtures/two-steps.ts`. The bun tests left in this folder are pure logic: `core.test.ts` and `lib/to-react-flow.test.ts`.
 
 Never run the bare `bun test packages/ui/src/patterns`; use `bun run test:patterns`.
 

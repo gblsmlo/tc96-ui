@@ -21,7 +21,7 @@ Import direction: `components/` → `hooks/`, `lib/`, `types.ts`; `hooks/` → `
 - `collection/index.ts` re-exports `index.ts` whole.
 - `scripts/bench/data-grid.bench.ts` imports this folder's `index.ts` and queries the slots `data-grid-row`, `data-grid-cell` and `data-grid-group-row`.
 - `apps/storybook/src/patterns/data-grid/data-grid.stories.tsx` holds the plays of the view as test-only stories; they query `data-grid-row`, `data-grid-group-row`, `data-grid-group-cell`, `data-grid-expand`, `data-grid-row-drag-handle` and `data-loading-more`.
-- The hidden `Anatomy` story of `data-grid.stories.tsx` checks `data-grid`, `data-grid-header`, `data-grid-header-row`, `data-grid-header-cell`, `data-grid-body`, `data-grid-group-row`, `data-grid-row`, `data-grid-cell`, `data-grid-footer` and `data-grid-pagination`, and the `ReleaseTasks` and `TasksByAssignee` stories query `data-grid-group-row`. Outside it, the root `Patterns/Collection` Behavior (`apps/storybook/src/patterns/collection/behavior.stories.tsx`) queries `data-grid`, and the hidden `Anatomy` of `data-table.stories.tsx` checks `data-grid-pagination`.
+- The hidden `Anatomy` story of `data-grid.stories.tsx` checks `data-grid`, `data-grid-header`, `data-grid-header-row`, `data-grid-header-cell`, `data-grid-body`, `data-grid-group-row`, `data-grid-row`, `data-grid-cell`, `data-grid-footer` and `data-grid-pagination`, and the `ReleaseTasks` and `TasksByAssignee` stories query `data-grid-group-row`. Outside it, the root `Patterns/Collection` (`apps/storybook/src/patterns/collection/collection.stories.tsx`) queries `data-grid`, and the hidden `Anatomy` of `data-table.stories.tsx` checks `data-grid-pagination`.
 
 ## Invariants
 

@@ -20,4 +20,4 @@ Local accessibility and usability decisions for the gauge. The repo-wide rules (
 
 ## Verified by
 
-The plays in `apps/storybook/src/ui/gauge/` check the meter role and value, the clamp, the filled segment count, empty apart from zero, the decorative `GaugeRing` and the stack labels; axe runs on every story in the `storybook` and `storybook-dark` projects.
+The plays in `apps/storybook/src/primitives/gauge/` check the meter role and value, the clamp, the filled segment count, empty apart from zero, the decorative `GaugeRing` and the stack labels; axe runs on every story in the `storybook` and `storybook-dark` projects.

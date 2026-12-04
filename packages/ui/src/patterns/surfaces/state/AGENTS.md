@@ -44,9 +44,9 @@ bun run typecheck && bun run boundaries:check && bun run overrides:check && bun 
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/surfaces/state
 ```
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/surfaces/state/behavior.stories.tsx` (surface and guard), and they run axe with `test: 'error'`. The bun test left is `core.test.ts`: the kinds tuple and the `@ts-expect-error` cases that require `surface` outside `data`, which only `bun run typecheck` enforces.
+Interface tests are `play` functions in `apps/storybook/src/patterns/surfaces/state/state.stories.tsx` (`Patterns/Surfaces/State`, surface and guard), and they run axe with `test: 'error'`. The bun test left is `core.test.ts`: the kinds tuple and the `@ts-expect-error` cases that require `surface` outside `data`, which only `bun run typecheck` enforces.
 
 ## Pointers
 
 - Public API: `index.ts` and the `state-surface` entry of `docs/architecture/public-api-exports.json`.
-- Decisions: `docs/architecture/tc96-ui.md`; measured contrast: `docs/accessibility.md`; plan: `docs/plans/2026-10-04-state-surface.md`.
+- Decisions: `docs/architecture/tc96-ui.md`; measured contrast: `docs/accessibility.md`.

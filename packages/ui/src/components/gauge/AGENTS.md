@@ -14,7 +14,7 @@ COSS has `Meter` and `Progress` but no segmented bar, stacked bar or ring; each 
 ## Architecture
 
 - Layer: `packages/ui`. `gauge.tsx` imports only Base UI `Meter`, `class-variance-authority` and `cn` from `@tc96/utils`.
-- Resolution: `packages/ui/package.json` exports `./gauge` as `./src/gauge/index.ts`, ahead of the `./*` pattern.
+- Resolution: `packages/ui/package.json` exports `./gauge` as `./src/components/gauge/index.ts`, ahead of the `./*` pattern.
 - Manifest: the `gauge` item of `packages/ui/ui.manifest.json` lists the five files with `origin: "own"`; `sync:coss` never touches it.
 
 ## Dependents
@@ -53,5 +53,5 @@ cd apps/storybook && bunx vitest run --project=storybook src/ui/gauge
 ## Pointers
 
 - `ACCESSIBILITY.md` and `TOKENS.md` (this folder).
-- Stories: `apps/storybook/src/ui/gauge/`; the API text is `api-reference.mdx` there.
+- Stories: `apps/storybook/src/primitives/gauge/gauge.stories.tsx`, with the generated `Doc` page.
 - Decisions: `.specs/adr/0008-ui-owned-source.md`; `docs/architecture/tc96-ui.md`, section "UI: Gauge".

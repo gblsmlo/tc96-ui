@@ -263,15 +263,15 @@ O anel e o `Meter` usam `primary` (15:1 sobre o card); a trilha do anel e as bor
 
 ### `Alert`
 
-As decisões e as medidas do alert ficam em `packages/ui/src/alert/ACCESSIBILITY.md`.
+As decisões e as medidas do alert ficam em `packages/ui/src/components/alert/ACCESSIBILITY.md`.
 
 ### `Badge`
 
-As decisões e as medidas do badge ficam em `packages/ui/src/badge/ACCESSIBILITY.md`.
+As decisões e as medidas do badge ficam em `packages/ui/src/components/badge/ACCESSIBILITY.md`.
 
 ### `Menu`
 
-As decisões e as medidas do menu ficam em `packages/ui/src/menu/ACCESSIBILITY.md`.
+As decisões e as medidas do menu ficam em `packages/ui/src/components/menu/ACCESSIBILITY.md`.
 
 ### `property-meta`
 
@@ -281,7 +281,7 @@ O tom `purple` (`--purple-foreground`) foi criado em 2026-11-25 (com o nome `com
 
 ### `ContextMenu`
 
-`packages/ui/src/context-menu.tsx` repete as decisões do `Menu` (check à direita, atalho `aria-hidden`, itens de 44px com ponteiro grosso, popup de 160px no mínimo com 8px de respiro), e as duas regras do tema (`apps/example/packages/ui/src/styles.css`) também alcançam os slots `context-menu-*`. Os pares são os mesmos do menu, sobre o mesmo `--popover`: contorno de foco 4,73:1 (claro) e 3,52:1 (escuro), atalho 5,73:1 e 5,10:1. Em `Primitives/ContextMenu/Behavior`, `CheckAfterLabel` confere o check depois do rótulo, `ShortcutOutOfName` o nome do item sem o atalho e `FocusOutlineOnKeyboard` o contorno no foco por teclado; o axe passa nos dois temas. A nota para o consumidor copiar as regras está em `apps/docs/content/docs/installation.mdx` (`Regras de tema do menu`).
+`packages/ui/src/components/context-menu.tsx` repete as decisões do `Menu` (check à direita, atalho `aria-hidden`, itens de 44px com ponteiro grosso, popup de 160px no mínimo com 8px de respiro), e as duas regras do tema (`apps/example/packages/ui/src/styles.css`) também alcançam os slots `context-menu-*`. Os pares são os mesmos do menu, sobre o mesmo `--popover`: contorno de foco 4,73:1 (claro) e 3,52:1 (escuro), atalho 5,73:1 e 5,10:1. Em `Primitives/ContextMenu`, `FocusOutlineOnKeyboard` confere o contorno no foco por teclado; o axe passa nos dois temas. A nota para o consumidor copiar as regras está em `apps/docs/content/docs/installation.mdx` (`Regras de tema do menu`).
 
 ### `Toast`
 
@@ -334,7 +334,7 @@ Contraste (medido em 2026-10-23, tema `Default`, cores do Tailwind 4.3.3 em sRGB
 
 O ícone do `Alert` `warning` do COSS usa `--warning`, que no claro não chega a 3:1; o inspector aplica `[&>svg]:text-warning-foreground` no `Alert`. `overrides:check` só acompanha borda, raio e sombra, e rejeitou uma exceção de cor como sem uso, então a classe não entra em `scripts/override-exceptions.json`. Nenhum valor de token mudou, e o axe das oito stories passa no claro e no escuro.
 
-As decisões e as medidas do `Alert` em `Primitives/Alert`, com a regra do `styles.css` do exemplo que redefine `--success` como `--success-foreground` e `--warning` como `--warning-foreground` em `[data-slot="alert"]`, ficam em `packages/ui/src/alert/ACCESSIBILITY.md`. Nota para o consumidor: sem essa regra no tema dele, os ícones de `success` e `warning` voltam a reprovar no claro, e por isso o inspector mantém a própria classe.
+As decisões e as medidas do `Alert` em `Primitives/Alert`, com a regra do `styles.css` do exemplo que redefine `--success` como `--success-foreground` e `--warning` como `--warning-foreground` em `[data-slot="alert"]`, ficam em `packages/ui/src/components/alert/ACCESSIBILITY.md`. Nota para o consumidor: sem essa regra no tema dele, os ícones de `success` e `warning` voltam a reprovar no claro, e por isso o inspector mantém a própria classe.
 
 Contraste do `Toast` em `Primitives/Toast`, medido em 2026-11-02 nas cores computadas dos toasts abertos sobre `popover` (texto 4,5:1, ícone 3:1). O ícone de estado usa os mesmos `--success` e `--warning`, e falha no claro do mesmo jeito; a mesma regra do `styles.css` passou a valer também em `[data-slot="toast-icon"]`, o que cobre os toasts empilhados e os ancorados. O ícone de `loading` é o `popover-foreground` com 80% de opacidade, e o texto não muda. A mesma nota para o consumidor vale aqui.
 
