@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Field, FieldError, FieldLabel } from '@tc96/ui/field'
 import { Input } from '@tc96/ui/input'
 import { expect } from 'storybook/test'
 
@@ -8,6 +9,13 @@ const types = ['text', 'search', 'file'] as const
 const meta = {
   title: 'Primitives/Input',
   component: Input,
+  decorators: [
+    (Story) => (
+      <div className="flex w-64 flex-col gap-3">
+        <Story />
+      </div>
+    ),
+  ],
   argTypes: {
     size: { control: 'select', options: sizes },
     type: { control: 'select', options: types },
@@ -38,10 +46,10 @@ type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {
   render: (args) => (
-    <div className="grid w-64 gap-1.5">
-      <label htmlFor="playground-input">Email</label>
-      <Input {...args} id="playground-input" />
-    </div>
+    <Field>
+      <FieldLabel>Email</FieldLabel>
+      <Input {...args} />
+    </Field>
   ),
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByLabelText('Email')
@@ -52,56 +60,51 @@ export const Playground: Story = {
 
 export const Sizes: Story = {
   render: (args) => (
-    <div className="flex w-64 flex-col gap-3">
+    <>
       {sizes.map((size) => (
-        <div className="grid gap-1.5" key={size}>
-          <label htmlFor={`size-${size}`}>{size}</label>
-          <Input {...args} id={`size-${size}`} size={size} />
-        </div>
+        <Field key={size}>
+          <FieldLabel>{size}</FieldLabel>
+          <Input {...args} size={size} />
+        </Field>
       ))}
-    </div>
+    </>
   ),
 }
 
 export const Types: Story = {
   render: (args) => (
-    <div className="flex w-64 flex-col gap-3">
+    <>
       {types.map((type) => (
-        <div className="grid gap-1.5" key={type}>
-          <label htmlFor={`type-${type}`}>{type}</label>
-          <Input {...args} id={`type-${type}`} type={type} />
-        </div>
+        <Field key={type}>
+          <FieldLabel>{type}</FieldLabel>
+          <Input {...args} type={type} />
+        </Field>
       ))}
-    </div>
+    </>
   ),
 }
 
 export const States: Story = {
   render: (args) => (
-    <div className="flex w-64 flex-col gap-3">
-      <div className="grid gap-1.5">
-        <label htmlFor="states-default">Default</label>
-        <Input {...args} id="states-default" />
-      </div>
-      <div className="grid gap-1.5">
-        <label htmlFor="states-disabled">Disabled</label>
-        <Input {...args} disabled id="states-disabled" />
-      </div>
-      <div className="grid gap-1.5">
-        <label htmlFor="states-invalid">Invalid</label>
-        <Input
-          {...args}
-          aria-describedby="states-invalid-error"
-          aria-invalid="true"
-          id="states-invalid"
-        />
-        <p id="states-invalid-error">Enter a valid email.</p>
-      </div>
-      <div className="grid gap-1.5">
-        <label htmlFor="states-unstyled">Unstyled</label>
-        <Input {...args} id="states-unstyled" unstyled />
-      </div>
-    </div>
+    <>
+      <Field>
+        <FieldLabel>Default</FieldLabel>
+        <Input {...args} />
+      </Field>
+      <Field disabled>
+        <FieldLabel>Disabled</FieldLabel>
+        <Input {...args} />
+      </Field>
+      <Field invalid>
+        <FieldLabel>Invalid</FieldLabel>
+        <Input {...args} aria-invalid="true" />
+        <FieldError match>Enter a valid email.</FieldError>
+      </Field>
+      <Field>
+        <FieldLabel>Unstyled</FieldLabel>
+        <Input {...args} unstyled />
+      </Field>
+    </>
   ),
   play: async ({ canvas, userEvent, step }) => {
     const enabled = canvas.getByLabelText('Default')
@@ -129,10 +132,17 @@ export const LongText: Story = {
   args: {
     defaultValue: 'A value that is much longer than the field it is written in',
   },
+  decorators: [
+    (Story) => (
+      <div className="w-40">
+        <Story />
+      </div>
+    ),
+  ],
   render: (args) => (
-    <div className="grid gap-1.5" style={{ width: 160 }}>
-      <label htmlFor="long-text-input">Description</label>
-      <Input {...args} id="long-text-input" />
-    </div>
+    <Field>
+      <FieldLabel>Description</FieldLabel>
+      <Input {...args} />
+    </Field>
   ),
 }
