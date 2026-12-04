@@ -1,0 +1,73 @@
+{
+  "template": "lawtech/inbox",
+  "domains": ["lawtech"],
+  "nodes": [
+    {
+      "id": "InboxTemplate",
+      "from": "./inbox-template"
+    },
+    {
+      "id": "AppShellInsetSidebar",
+      "from": "@tc96/ui/blocks/application/shell/app-shell-inset-sidebar"
+    },
+    {
+      "id": "Grid",
+      "from": "@tc96/ui/grid"
+    },
+    {
+      "id": "MetricWidget",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Inbox",
+      "from": "@tc96/ui/blocks/data/inbox"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "InboxTemplate",
+      "child": "AppShellInsetSidebar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellInsetSidebar",
+      "child": "Grid",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Grid",
+      "child": "MetricWidget",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "InboxTemplate",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "InboxTemplate",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AppShellInsetSidebar",
+      "child": "Inbox",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "templates-lawtech-inbox--default"
+}
