@@ -9,6 +9,7 @@ import { Login7 } from '@tc96/ui/blocks/application/auth/login-7'
 import { Login8 } from '@tc96/ui/blocks/application/auth/login-8'
 import { Login9 } from '@tc96/ui/blocks/application/auth/login-9'
 import { Login10 } from '@tc96/ui/blocks/application/auth/login-10'
+import { MagicLink6 } from '@tc96/ui/blocks/application/auth/magic-link-6'
 import { fn } from 'storybook/test'
 import { authLogo, authProviders, gradientMedia } from './fixtures/auth-data'
 import { testimonial } from './fixtures/login-3'
@@ -182,4 +183,102 @@ export const TestimonialCarousel: Story = {
       testimonials={login10Testimonials}
     />
   ),
+}
+
+interface LoginPlaygroundArgs {
+  error?: string
+  frame: 'card' | 'split'
+  onProviderSelect: (id: string) => void
+  onSubmit: (values: unknown) => void
+  pending: boolean
+  sent: boolean
+  signIn: 'password' | 'magic-link'
+}
+
+export const Playground: StoryObj<LoginPlaygroundArgs> = {
+  args: {
+    frame: 'card',
+    onProviderSelect: fn(),
+    onSubmit: fn(),
+    pending: false,
+    sent: false,
+    signIn: 'password',
+  },
+  argTypes: {
+    error: { control: 'text' },
+    frame: { control: 'inline-radio', options: ['card', 'split'] },
+    signIn: { control: 'inline-radio', options: ['password', 'magic-link'] },
+  },
+  parameters: {
+    controls: { include: ['signIn', 'frame', 'sent', 'pending', 'error'] },
+  },
+  render: ({
+    error,
+    frame,
+    onProviderSelect,
+    onSubmit,
+    pending,
+    sent,
+    signIn,
+  }) => {
+    if (signIn === 'magic-link' && frame === 'split') {
+      return (
+        <MagicLink6
+          destination="ana@acme.com"
+          error={error}
+          logo={authLogo}
+          media={gradientMedia}
+          onProviderSelect={onProviderSelect}
+          onReset={() => undefined}
+          onSubmit={onSubmit}
+          pending={pending}
+          providers={authProviders}
+          sent={sent}
+          signupHref="/signup"
+        />
+      )
+    }
+    if (signIn === 'magic-link') {
+      return (
+        <Login4
+          destination="ana@acme.com"
+          error={error}
+          logo={authLogo}
+          onProviderSelect={onProviderSelect}
+          onSubmit={onSubmit}
+          passwordLoginHref="/login"
+          pending={pending}
+          providers={authProviders}
+          sent={sent}
+        />
+      )
+    }
+    if (frame === 'split') {
+      return (
+        <Login6
+          error={error}
+          forgotPasswordHref="/forgot-password"
+          logo={authLogo}
+          media={gradientMedia}
+          onProviderSelect={onProviderSelect}
+          onSubmit={onSubmit}
+          pending={pending}
+          providers={authProviders}
+          signupHref="/signup"
+        />
+      )
+    }
+    return (
+      <Login1
+        error={error}
+        forgotPasswordHref="/forgot-password"
+        logo={authLogo}
+        onProviderSelect={onProviderSelect}
+        onSubmit={onSubmit}
+        pending={pending}
+        providers={authProviders}
+        signupHref="/signup"
+      />
+    )
+  },
 }

@@ -51,3 +51,40 @@ export const MediaPanel: Story = {
     />
   ),
 }
+
+interface ResetPasswordPlaygroundArgs {
+  error?: string
+  frame: 'card' | 'split'
+  onSubmit: (values: unknown) => void
+  pending: boolean
+}
+
+export const Playground: StoryObj<ResetPasswordPlaygroundArgs> = {
+  args: { frame: 'card', onSubmit: fn(), pending: false },
+  argTypes: {
+    error: { control: 'text' },
+    frame: { control: 'inline-radio', options: ['card', 'split'] },
+  },
+  parameters: { controls: { include: ['frame', 'pending', 'error'] } },
+  render: ({ error, frame, onSubmit, pending }) =>
+    frame === 'split' ? (
+      <ResetPassword6
+        error={error}
+        loginHref="/login"
+        logo={authLogo}
+        media={gradientMedia}
+        onSubmit={onSubmit}
+        pending={pending}
+      />
+    ) : (
+      <ResetPassword1
+        error={error}
+        loginHref="/login"
+        logo={authLogo}
+        onSubmit={onSubmit}
+        passwordMinLength={8}
+        passwordSuggestions={['lowercase', 'uppercase', 'number', 'symbol']}
+        pending={pending}
+      />
+    ),
+}
