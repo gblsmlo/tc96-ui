@@ -92,7 +92,7 @@ export function Signup3({
         <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2">
           <div className="flex flex-col items-start gap-5">
             {badge ? <Badge variant="outline">{badge}</Badge> : null}
-            <h1 className="font-semibold text-4xl tracking-tight sm:text-5xl">
+            <h1 className="font-heading font-semibold text-4xl tracking-tight sm:text-5xl">
               {labels.heading}
             </h1>
             <p className="max-w-lg text-lg text-muted-foreground">

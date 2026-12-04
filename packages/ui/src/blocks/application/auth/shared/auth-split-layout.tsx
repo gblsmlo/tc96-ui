@@ -63,7 +63,7 @@ export function AuthSplitLayout({
           <div className="flex w-full max-w-sm flex-col gap-6">
             <div className="flex flex-col gap-1">
               <h1
-                className="font-semibold text-2xl outline-none"
+                className="font-heading font-semibold text-2xl outline-none"
                 ref={titleRef}
                 tabIndex={titleRef ? -1 : undefined}
               >

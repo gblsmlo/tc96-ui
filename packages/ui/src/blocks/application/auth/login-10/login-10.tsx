@@ -63,7 +63,7 @@ export function Login10({
         {logo ? <div className="flex">{logo}</div> : null}
         <div className="flex flex-1 flex-col justify-center gap-10">
           <div className="flex max-w-lg flex-col gap-3">
-            <h2 className="font-semibold text-4xl tracking-tight">
+            <h2 className="font-heading font-semibold text-4xl tracking-tight">
               {labels.asideHeading}
             </h2>
             <p className="text-lg text-muted-foreground">
@@ -88,7 +88,9 @@ export function Login10({
           <div className="flex w-full max-w-sm flex-col gap-6">
             {logo ? <div className="flex lg:hidden">{logo}</div> : null}
             <div className="flex flex-col gap-1">
-              <h1 className="font-semibold text-2xl">{labels.title}</h1>
+              <h1 className="font-heading font-semibold text-2xl">
+                {labels.title}
+              </h1>
               <p className="text-muted-foreground text-sm">
                 {labels.description}
               </p>
