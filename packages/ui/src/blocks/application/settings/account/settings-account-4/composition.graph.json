@@ -1,0 +1,73 @@
+{
+  "block": "application/settings/account/settings-account-4",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsAccount4",
+      "from": "@tc96/ui/blocks/application/settings/account/settings-account-4"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Field",
+      "from": "@tc96/ui/field"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/ui/input"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsRow",
+      "child": "Button",
+      "slot": "endSlot",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsAccount4",
+      "child": "Field",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Field",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsAccount4",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-settings-account--general"
+}

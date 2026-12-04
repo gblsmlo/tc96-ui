@@ -97,6 +97,8 @@ export const blockNames = [
   'settings-integration-7',
   'settings-integration-8',
   'settings-account-2',
+  'settings-account-3',
+  'settings-account-4',
   'stats-1',
   'stats-2',
   'stats-3',
@@ -296,6 +298,8 @@ export const blockSources: Record<BlockName, string> = {
   'settings-integration-8':
     'application/settings/integration/settings-integration-8',
   'settings-account-2': 'application/settings/account/settings-account-2',
+  'settings-account-3': 'application/settings/account/settings-account-3',
+  'settings-account-4': 'application/settings/account/settings-account-4',
   'stats-1': 'application/stats/stats-1',
   'stats-2': 'application/stats/stats-2',
   'stats-3': 'application/stats/stats-3',

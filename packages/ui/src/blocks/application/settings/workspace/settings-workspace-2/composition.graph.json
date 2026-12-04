@@ -79,5 +79,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-settings-workspace-settings2--default"
+  "reference": "blocks-application-settings-workspace--members"
 }

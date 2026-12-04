@@ -75,5 +75,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-settings-integration-settings7--default"
+  "reference": "blocks-application-settings-integration--connector-catalog"
 }

@@ -1,46 +1,20 @@
-import { DownloadSimpleIcon } from '@phosphor-icons/react'
-import { Badge } from '@tc96/ui/badge'
 import { Button } from '@tc96/ui/button'
 import { Card } from '@tc96/ui/card'
 import { Gauge } from '@tc96/ui/gauge'
 import { formatAmount } from '@tc96/ui/helpers/format'
-import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
-import {
-  SettingsSectionDescription,
-  SettingsSectionHeader,
-  SettingsSectionTitle,
-} from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section-header'
-import { StateSurface } from '@tc96/ui/patterns/surfaces/state/composition/state-surface/state-surface'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@tc96/ui/table'
+import { SettingsSectionHeader } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section-header'
 import { Text } from '@tc96/ui/text'
 import { cn } from '@tc96/utils'
 import { useId } from 'react'
 import { settingsLoadState } from '../../shared/settings-load-state'
 import { defaultSettingsAccount2Labels } from './labels'
 import { SettingsAccount2Skeleton } from './settings-account-2-skeleton'
-import type {
-  SettingsAccount2InvoiceStatus,
-  SettingsAccount2Props,
-} from './types'
-
-const statusVariant = {
-  failed: 'error',
-  paid: 'success',
-  pending: 'warning',
-} as const satisfies Record<SettingsAccount2InvoiceStatus, string>
+import type { SettingsAccount2Props } from './types'
 
 /**
- * Billing section: the current plan with its usage gauges and a table of
- * invoices. Composes `SettingsSection`, `Card`, `Gauge`, `Table`, `Badge` and
- * `StateSurface`. It takes prepared data, calls the handlers and never fetches,
- * filters or stores anything.
+ * Billing section: the current plan with its usage gauges. Composes
+ * `SettingsSectionHeader`, `Card` and `Gauge`. It takes prepared data, calls the
+ * handler and never fetches, filters or stores anything.
  */
 export function SettingsAccount2({
   error,
@@ -48,11 +22,9 @@ export function SettingsAccount2({
   pending,
   className,
   currency = 'BRL',
-  invoices,
   labels: labelsProp,
   locale = 'pt-BR',
   onChangePlan,
-  onDownload,
   plan,
   usage,
 }: Readonly<SettingsAccount2Props>) {
@@ -151,68 +123,6 @@ export function SettingsAccount2({
           </Card>
         )}
       </section>
-      {loadState ? null : (
-        <SettingsSection
-          header={
-            <SettingsSectionHeader>
-              <SettingsSectionTitle>
-                {labels.invoicesTitle}
-              </SettingsSectionTitle>
-              <SettingsSectionDescription>
-                {labels.invoicesDescription}
-              </SettingsSectionDescription>
-            </SettingsSectionHeader>
-          }
-        >
-          {invoices.length === 0 ? (
-            <StateSurface
-              description={labels.emptyDescription}
-              kind="empty"
-              title={labels.emptyTitle}
-            />
-          ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{labels.columnDate}</TableHead>
-                  <TableHead>{labels.columnAmount}</TableHead>
-                  <TableHead>{labels.columnStatus}</TableHead>
-                  <TableHead>
-                    <span className="sr-only">{labels.columnActions}</span>
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {invoices.map((invoice) => (
-                  <TableRow key={invoice.id}>
-                    <TableCell>{invoice.date}</TableCell>
-                    <TableCell>
-                      {formatAmount(invoice.amount, { currency, locale })}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={statusVariant[invoice.status]}>
-                        {labels.statuses[invoice.status]}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-end">
-                      {onDownload ? (
-                        <Button
-                          aria-label={labels.download(invoice.date)}
-                          onClick={() => onDownload(invoice.id)}
-                          size="icon-sm"
-                          variant="ghost"
-                        >
-                          <DownloadSimpleIcon aria-hidden="true" />
-                        </Button>
-                      ) : null}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          )}
-        </SettingsSection>
-      )}
     </div>
   )
 }

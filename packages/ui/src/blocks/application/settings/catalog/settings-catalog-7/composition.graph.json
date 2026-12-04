@@ -79,5 +79,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-settings-catalog-settings7--default"
+  "reference": "blocks-application-settings-catalog--lost-reasons"
 }

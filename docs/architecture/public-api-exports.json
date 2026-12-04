@@ -1869,12 +1869,22 @@
   ],
   "block:settings-account-2": [
     "SettingsAccount2",
-    "SettingsAccount2Invoice",
-    "SettingsAccount2InvoiceStatus",
     "SettingsAccount2Labels",
     "SettingsAccount2Plan",
     "SettingsAccount2Props",
     "SettingsAccount2Usage"
+  ],
+  "block:settings-account-3": [
+    "SettingsAccount3",
+    "SettingsAccount3Invoice",
+    "SettingsAccount3InvoiceStatus",
+    "SettingsAccount3Labels",
+    "SettingsAccount3Props"
+  ],
+  "block:settings-account-4": [
+    "SettingsAccount4",
+    "SettingsAccount4Labels",
+    "SettingsAccount4Props"
   ],
   "block:stats-1": [
     "Stats1",
