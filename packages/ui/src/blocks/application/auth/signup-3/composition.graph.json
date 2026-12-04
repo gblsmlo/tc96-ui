@@ -119,5 +119,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-auth-register-register3--default"
+  "reference": "blocks-application-auth-signup--trial"
 }

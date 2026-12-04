@@ -79,5 +79,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-auth-register-register2--default"
+  "reference": "blocks-application-auth-signup--minimal"
 }
