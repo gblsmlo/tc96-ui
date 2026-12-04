@@ -2,285 +2,251 @@
 <div align="center">
 
 # tc96 ui
-COSS components, React patterns and blocks without business rules, installed as source into the `@tc96/ui` package of your monorepo
+
+UI components, React patterns and page blocks without business rules, installed as source into your monorepo by the `tc96` CLI
 
 [![npm version](https://img.shields.io/npm/v/@tc96/cli?style=flat&colorA=18181B&colorB=0EA5E9)](https://www.npmjs.com/package/@tc96/cli)
 [![npm downloads](https://img.shields.io/npm/dm/@tc96/cli?style=flat&colorA=18181B&colorB=0EA5E9)](https://www.npmjs.com/package/@tc96/cli)
-[![License](https://img.shields.io/github/license/gblsmlo/tc96-ui?style=flat&colorA=18181B&colorB=0EA5E9)](https://github.com/gblsmlo/tc96-ui/blob/main/LICENSE)
+[![License](https://img.shields.io/npm/l/@tc96/cli?style=flat&colorA=18181B&colorB=0EA5E9)](https://github.com/gblsmlo/tc96-ui/blob/main/LICENSE)
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=white&labelColor=18181B)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&logo=typescript&logoColor=white&labelColor=18181B)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat&logo=typescript&logoColor=white&labelColor=18181B)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat&logo=tailwindcss&logoColor=white&labelColor=18181B)
-![shadcn](https://img.shields.io/badge/shadcn-registry-FFFFFF?style=flat&logo=shadcnui&logoColor=white&labelColor=18181B)
-![Storybook](https://img.shields.io/badge/Storybook-stories-FF4785?style=flat&logo=storybook&logoColor=white&labelColor=18181B)
-![Bun](https://img.shields.io/badge/Bun-tests-FBF0DF?style=flat&logo=bun&logoColor=white&labelColor=18181B)
+![Base UI](https://img.shields.io/badge/Base_UI-1-FFFFFF?style=flat&labelColor=18181B)
+![Storybook](https://img.shields.io/badge/Storybook-10-FF4785?style=flat&logo=storybook&logoColor=white&labelColor=18181B)
+![Bun](https://img.shields.io/badge/Bun-workspaces-FBF0DF?style=flat&logo=bun&logoColor=white&labelColor=18181B)
+
 </div>
 
-<img width="1337" height="754" alt="Screenshot 2026-10-12 at 14 18 51" src="https://github.com/user-attachments/assets/7f2e0024-8ffe-46e1-a0a6-145c56a8ee96" />
+<img width="1337" height="754" alt="A collection screen built with tc96 ui" src="https://github.com/user-attachments/assets/7f2e0024-8ffe-46e1-a0a6-145c56a8ee96" />
 
-## Overview
+## What it is
 
-- **Source, not a dependency**: the CLI copies the pattern source into your workspace. You own it and change it as you like
-- **Built on COSS**: patterns import `Button`, `Menu`, `Popover` and the rest from your project's own UI alias
-- **Themeable**: patterns ship no CSS or tokens, only layout classes on top of your components; a theme is a separate, optional install (`tc96 add --theme`)
-- **No business rules**: your app provides prepared data and handles events. Filtering, sorting, persistence and API calls stay with you
-- **Layered**: imports only go down a layer (`blocks` → `patterns` → `ui` → `utils`), checked by a boundaries script
-- **Tested**: Storybook stories, bun tests, consumer install checks and a view benchmark
+tc96 ui is a catalog of interface code for product applications: tables, kanban boards, record dialogs, settings screens, sign in pages, dashboards. You do not add it as a dependency. The `tc96` CLI copies the source of what you ask for into your own `@tc96/ui` package, and from then on the code is yours to read and change.
 
-## Get Started
+The catalog has three layers, and each one only uses the ones below it:
 
-In a monorepo with the tc96-mono layout (`packages/ui` as `@tc96/ui`, `packages/utils` as `@tc96/utils`), prepare it once at the root:
+| Layer | What it is | How you use it |
+| --- | --- | --- |
+| **ui** | Single components built on [Base UI](https://base-ui.com), from [COSS](https://coss.com/ui): `Button`, `Menu`, `Dialog`, `Sidebar`, plus `Text` and `IconFrame` | Imported and configured by props |
+| **patterns** | Two or more components joined behind one API that serves more than one case: `collection`, `record-dialog`, `properties` | Imported and configured by props |
+| **blocks** | A part of a page, or a whole page, with realistic content: an application shell, a login page, a finance table | Installed, then edited |
+
+## Why
+
+- **Source, not a dependency.** There is no runtime package to upgrade and no API you cannot change. The CLI writes files; you own them.
+- **No business rules.** Every piece is controlled: your app passes prepared data and handles the events. Nothing fetches, filters, sorts, persists or keeps a session.
+- **No theme imposed.** Patterns and blocks ship no CSS and no tokens, only layout classes on top of your components. A theme is a separate, optional install.
+- **Your components are reused.** If you already have a `Button`, the CLI keeps yours, customizations included, and only installs the components you lack.
+- **Checked before it writes.** The CLI type-checks what it is about to install against your own components and stops when they do not fit.
+- **Ready for coding agents.** Every installed pattern comes with an `ASSEMBLY.md` that says which part goes inside which, with a working reference.
+
+## Documentation
+
+| Guide | What it covers |
+| --- | --- |
+| [CLI](https://github.com/gblsmlo/tc96-ui/blob/main/docs/cli.md) | Every command and option, what the CLI changes in your repository, themes and updating |
+| [Consumers](https://github.com/gblsmlo/tc96-ui/blob/main/docs/consumers.md) | The layout your monorepo needs, `components.json`, installing elsewhere, and the full list of patterns and blocks |
+| [Install with an AI agent](https://github.com/gblsmlo/tc96-ui/blob/main/docs/install-with-ai-agent.md) | Prompts to paste into a coding agent, for patterns, blocks and themes |
+
+## Requirements
+
+- React 19, TypeScript and Tailwind CSS 4
+- A monorepo with a `components.json` at its root. The default is the tc96-mono layout: `packages/ui` as `@tc96/ui` and `packages/utils` as `@tc96/utils`
+- Node 22 or newer to run the CLI. Bun is not required
+
+## Quick start
+
+**1. Prepare the repository once, at its root.**
 
 ```bash
 npx @tc96/cli init
 ```
 
-`init` writes `components.json` with every layer in `packages/ui/src` and adds the layer exports `packages/ui/package.json` lacks. Edit the aliases in `components.json` to install a layer elsewhere; `init` keeps an existing `components.json`.
+`init` writes `components.json` with every layer in `packages/ui/src` and adds the exports that `packages/ui/package.json` lacks. It keeps a `components.json` that already exists.
 
-Install one or more patterns by name:
+**2. Preview what an install would change.**
+
+```bash
+npx @tc96/cli add collection properties --dry-run
+```
+
+**3. Install.**
 
 ```bash
 npx @tc96/cli add collection properties
 ```
 
-The Record family has three items: `record-dialog`, `record-preview` and `record-group`.
-
-```bash
-npx @tc96/cli add record-dialog record-preview record-group
-```
-
-Preview what would change before writing anything, or compare installed files with the current version:
-
-```bash
-npx @tc96/cli add record-dialog --dry-run
-npx @tc96/cli add record-dialog --diff
-```
-
-If the repo blocks `npx`, use `bunx @tc96/cli add ...` or `pnpm dlx @tc96/cli add ...`.
-
-### Themes
-
-Install one theme preset as your only theme:
-
-```bash
-npx @tc96/cli add --theme claude
-```
-
-It writes `themes/claude.css` next to the stylesheet that `components.json` names in `tailwind.css`, imports it after `tailwindcss` with the preset's web fonts, and asks before changing your CSS (`--yes` skips the question, `--dry-run` only lists the changes). Installing another theme replaces it. `npx @tc96/cli --help` lists the themes.
-
-Before copying anything, the CLI type-checks the patterns against your own `ui` components. If they do not type-check, it stops with exit code 1, in a `--dry-run` too. Fix the diagnostics it prints, or pass `--force` to install anyway.
-
-**Quick Start:**
+**4. Import from your own package.**
 
 ```tsx
 import { CollectionLayoutOutlet, TextProperty } from '@tc96/ui/patterns'
 ```
 
-### Blocks
+If the repository blocks `npx`, use `bunx @tc96/cli ...` or `pnpm dlx @tc96/cli ...`. The [CLI guide](https://github.com/gblsmlo/tc96-ui/blob/main/docs/cli.md) has every option.
 
-A block is a numbered variation of a page, a page frame or a page section that you install and then edit, such as an application shell. Blocks consume patterns; a pattern never imports a block. They live in categories: Application, Auth, Data, Charts, Solutions, AI & Agents, eCommerce and Marketing. The first ones are application shells, `app-shell-collapsible-sidebar` to `app-shell-section-rail`, followed by the auth pages and the flow editors:
+## Catalog
 
-```bash
-npx @tc96/cli add app-shell-collapsible-sidebar
-```
+`npx @tc96/cli --help` lists every item of the version you run. The [Consumers guide](https://github.com/gblsmlo/tc96-ui/blob/main/docs/consumers.md) describes each one.
 
-The CLI writes a block where the `blocks` alias resolves (`packages/ui/src/blocks` in the default layout), and you import it from its folder:
+| Layer | Count | Examples |
+| --- | --- | --- |
+| Patterns | 23 | `collection`, `properties`, `editable`, `record-dialog`, `record-preview`, `rich-text-editor`, `wizard`, `widgets` |
+| Blocks | 184 | Application shells, 21 auth pages, 30 settings screens, dashboards, navbars, record dialogs and previews, flow editors, and one data block per domain (`crm`, `finance`, `legal` and ten more) |
+| ui components | 74 | Installed on demand when a pattern or block needs them |
+| Themes | 47 | `twincan` (the tc96 theme), `claude`, `vercel`, `supabase`, `catppuccin` |
 
-```tsx
-import { AppShellCollapsibleSidebar } from '@tc96/ui/blocks/application/shell/app-shell-collapsible-sidebar'
-```
-
-The `blocks` alias needs to resolve only when you install a block; a consumer that still uses `aliases.templates` or the `templates` entry keeps working with a warning. The Blocks page in Storybook lists every block and its options.
-
-#### Auth pages
-
-`login-1`, `login-2`, `otp-1`, `signup-1`, `signup-2`, `reset-password-1`, `reset-password-2`, `forgot-password-1` and `forgot-password-2` are the pages of the sign in flow. Each one is a whole page (the `main`, the centered card and your `logo` above it), so you only mount it on the route:
+A block is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1
-npx @tc96/cli add forgot-password-1
 ```
 
 ```tsx
-import { Login1 } from '@tc96/ui/blocks/application/auth/login-1'
+import { Login1 } from '@tc96/ui/blocks/auth/login-1'
 ```
 
-The pages are controlled: you pass `pending`, `error` and `fieldErrors` and receive `onSubmit(values)`, after the native constraints pass. They never fetch, keep a session or import an auth provider; links go through `renderLink` and only appear when you pass their `href`, every text is in `labels` (pt-BR by default), and the resend and link validity countdowns are numbers you count down and pass in. `login-2`, `signup-2` and `forgot-password-2` are the minimal `login-1`, `signup-1` and `forgot-password-1`, with only the fields and the submit button (no logo, links or providers). `reset-password-2` is `reset-password-1` with a validity timer for the reset link, and `forgot-password-1` and `forgot-password-2` swap their form for a confirmation when you pass `sent`.
-
-#### Application: flow editors
-
-`flow-1` and `flow-2` are two editor pages with the same anatomy: a page header (name, shortcuts, ask the AI, add step, run, actions menu), a step library on the left, a canvas on React Flow in the middle, an inspector with Build, Status and Logs on the right and an AI assistant card over the canvas. `flow-1` lays the steps out horizontally, with undo, redo, lock and a minimap; `flow-2` lays them out as a vertical tree, with edge controls and an "Organizar árvore" button.
+A theme is a separate install, and a project has one:
 
 ```bash
-npx @tc96/cli add flow-1
-npx @tc96/cli add flow-2
+npx @tc96/cli add --theme claude
 ```
-
-Both bring `@xyflow/react` and `d3-hierarchy`, the `tabs`, `context-menu`, `progress` and `alert` COSS components and the `flow-canvas`, `flow-step-library`, `flow-inspector` and `chat-assistant` pattern files they import. Import the React Flow stylesheet once in your global CSS; without it the canvas does not place nodes or edges:
-
-```css
-@import '@xyflow/react/dist/base.css';
-```
-
-The block is controlled: you pass the steps, the connections, the selection, the run state and the logs, and receive `onStepAdd`, `onStepChange`, `onStepsChange`, `onConnect`, `onRun` and the other callbacks. It never fetches, saves, keeps a history or calls a model; every text is in `labels`, in pt-BR by default.
-
-### How it works
-
-- **Your COSS components:** if a `ui` component is missing, the CLI installs it from its own package. If you already have it, yours is reused, customizations included
-- **Your aliases:** imports are rewritten to the aliases in your root `components.json`; each alias resolves through the exports of the workspace package that owns it, or through the root `tsconfig` `paths`
-- **Your files:** existing files are kept. shadcn asks before overwriting anything
-
-### Requirements
-
-- React 19, TypeScript and Tailwind CSS 4
-- A Bun monorepo with the tc96-mono layout, or any workspace with a `components.json` at its root
-- Node and npm to run the CLI. Bun is not required
-
-### Consumer structure
-
-The default is the tc96-mono layout: one `@tc96/ui` workspace package holds every layer, and `@tc96/utils` holds `cn`. Packages resolve through their `exports`, with no `tsconfig` `paths`:
-
-```text
-components.json        written by tc96 init
-packages/
-  ui/                  @tc96/ui
-    package.json       exports ./*, ./hooks/*, ./lib/*, ./helpers/*, ./patterns, ./patterns/*, ./blocks/*
-    src/
-      components/      COSS components and the ones COSS does not have, such as Text and IconFrame (@tc96/ui/<component>)
-      hooks/ lib/      hooks and modules of the components (@tc96/ui/hooks/*, @tc96/ui/lib/*)
-      helpers/         React-free functions, such as amount formatting and rich text helpers (@tc96/ui/helpers/*)
-      patterns/        tc96 patterns (@tc96/ui/patterns)
-      blocks/          tc96 blocks (@tc96/ui/blocks/<category>/<group>/<block>)
-  utils/               @tc96/utils, exports cn
-apps/
-  web/                 routes and pages
-```
-
-```json
-{
-  "aliases": {
-    "components": "@tc96/ui",
-    "ui": "@tc96/ui",
-    "utils": "@tc96/utils",
-    "lib": "@tc96/ui/lib",
-    "hooks": "@tc96/ui/hooks",
-    "helpers": "@tc96/ui/helpers",
-    "patterns": "@tc96/ui/patterns",
-    "blocks": "@tc96/ui/blocks"
-  }
-}
-```
-
-To install elsewhere, change these aliases. Each one must resolve through the exports of the workspace package that owns it (`"./patterns/*": "./src/patterns/*.tsx"`) or through the root `tsconfig` `paths` (`"@acme/ui/patterns/*": ["./packages/ui/src/patterns/*"]`). Without `hooks` and `lib`, hooks and lib files go under the `ui` directory; without `helpers`, `patterns` or `blocks`, the alias replaces the last segment of `ui`. Imports only go down a layer: `patterns` can import `ui` and `utils`. `Text` and `IconFrame` are ui components: the CLI installs them with the COSS ones when a pattern needs them, and adds their folder export to the ui package. The CLI adds the npm dependencies to the workspace package that holds the `patterns` path, `packages/ui/package.json` here.
-
-### Install with an AI agent
-
-Paste this into your coding agent, replacing the pattern names:
-
-````text
-Install the tc96 patterns `collection` and `properties` in this project.
-
-1. Find the root `components.json`. If it is missing and the repo has `packages/ui` (`@tc96/ui`) and `packages/utils` (`@tc96/utils`), run `npx @tc96/cli init` and show me what it wrote. Otherwise stop and ask me; do not run `shadcn init --force`, which rewrites it.
-2. Check that each alias in `components.json` resolves, through the exports of the workspace package that owns it or through the root `tsconfig.json` `paths`. If something is missing, show me the change and wait for my approval before editing.
-3. Preview first, from any directory inside the repo (the CLI searches upward for `components.json`; use `--cwd` to override):
-   npx @tc96/cli add collection properties --dry-run
-   Read the output. If it lists files that already exist or a destination I did not expect, such as a legacy folder with the same name, stop and ask me. If it stops with "do not type-check against your components", report the diagnostics and wait; do not add `--force`.
-4. Install:
-   npx @tc96/cli add collection properties
-   Answer no to any shadcn prompt that would overwrite a file I own. If the repo blocks npx, use `bunx` or `pnpm dlx`.
-5. Do not edit the installed files or the COSS components in `ui`. Import from the `patterns` alias (`import { CollectionLayoutOutlet } from '@tc96/ui/patterns'`).
-6. Run the typecheck and lint scripts of the workspace that received the files, and report what was installed, where, and any errors.
-````
-
-## Patterns
-
-| Pattern | Contents |
-| --- | --- |
-| `collection` | List, Kanban, Data Grid and Calendar layouts, toolbar, pagination, selection |
-| `properties` | Text, Date, Select, Person and other property displays, plus property groups |
-| `editable` | Inline editing compound |
-| `checklist` | Controlled item creation, completion, renaming, ordering, deletion and progress |
-| `record-dialog` | `RecordDialog` for create and edit; the handler returns `boolean \| Promise<boolean>` and the pattern settles the dialog. `RecordDialogHeadline` (borderless title and description) and `RecordDialogCreateMore` (the switch for `footerStart` + `keepOpenOnSuccess`) are optional parts of the same item |
-| `record-preview` | `RecordPreview`, a right-side sheet that previews a record with its three header actions (more, open, close) and an optional footer, plus the parts every record preview assembles; open state and content belong to the consumer |
-| `record-group` | `RecordGroup`, a collapsible group of label and value rows with optional header actions and footer, `RecordGroupRow`, its row, and `RecordGroupAction`, an icon action for the header; collapse state is optional and rows belong to the consumer |
-| `widgets` | Dashboard widgets in four groups: finance (market share, asset stats, risk score, balance, budget, cash flow, transactions, invoices), productivity (task progress, upcoming event, project card, agenda, world clock), CRM (pipeline, deals, activity feed, contact card) and gamification (level, streak, achievements, quests, progress HUD and footer), plus shared metric, stat list, avatar stack, progress ring, metric pill and the IconFrame element |
-| `rich-text-editor` | Notion-style block editor on headless Plate: paragraphs, headings, quote, nested lists, five marks, floating toolbar, `/` menu and a separate editable title |
-| `state-surface` | `StateSurface` for empty, no-result, error, permission and not-found, and `StateGuard`, which mounts its children only when the state is `data` |
-| `settings` | `SettingsSection`, a divided card of settings with an optional title, and `SettingsRow`, a row with title, description, an optional `startSlot` and the control in `endSlot`; values and controls belong to the consumer |
-| `chats-panel` | `ChatsPanel`, a titled list of conversations for an inbox in a `plain`, `card` or `inset` shell, `ChatsPanelItem`, a row with avatar, unread count, channel mark (an `@thesvg/icons` icon, a peer dependency), time and preview, `ChatsPanelList`, its list, and `ChatsPanelSkeleton`, a loading list in the shape of the rows; sorting, filtering and selection belong to the consumer |
-| `wizard` | `Wizard`, a multi-step flow in a card with the steps in a side nav (an `IconFrame` with the icon, a check or the number, title and description) and the current step in a panel, `WizardFooter`, its row of actions, and `WizardPrevious` and `WizardNext`, which move to the adjacent step and let the consumer cancel the move to validate; the step, its data and the submission belong to the consumer |
-| `list` | `List`, a row with an `IconFrame` holding the icon, a title, an optional description clamped to two lines and an optional `actions` slot at the end, `outline` or `plain`; through `render` it is a static row with actions, a whole-row link or button, or the `label` of a `Radio` or `Checkbox` in a list of choices; texts, handlers and the group state belong to the consumer |
-
-Filter Builder and responsive layouts are out of scope for the first version.
 
 ## Updating
 
-There is no package to update. To compare your installed files with the current version, run:
+There is no package to update. Compare what you installed with the current version and apply what you want:
 
 ```bash
 npx @tc96/cli add collection --diff
 ```
 
-Then apply the changes you want by hand.
-
 ## Development
 
+Everything from here on is about working in this repository. The copy of this file published to npm ends above this heading.
+
+### Setup
+
+You need [Bun](https://bun.sh) 1.4.2 (the version in `packageManager`) and Node 22.12 or newer; `mise.toml` and `.node-version` pin the Node the maintainers use.
+
 ```bash
-# Install dependencies
+git clone https://github.com/gblsmlo/tc96-ui.git
+cd tc96-ui
 bun install
-
-# Start Storybook dev server
 bun run storybook
-
-# Run tests
-bun run test
-bun run storybook:test
-
-# Type checking
-bun run typecheck
-
-# Lint
-bun run lint:ci
-
-# Build the registry
-bun run build
-
-# Full verification (run before a release)
-bun run check
-bun run release:check
 ```
 
-## Project Structure
+Storybook opens on `http://localhost:6006`. It is the workbench and the documentation: every component, pattern and block has its stories there, and the interface tests are the stories' `play` functions.
+
+### Project structure
 
 ```text
 packages/
-├── ui/                # @tc96/ui, the same layout the consumer receives
-│   └── src/
-│       ├── components/  # COSS-origin and own components (Text, IconFrame), listed in ui.manifest.json
-│       ├── hooks/ lib/  # Hooks and modules of the components
-│       ├── helpers/     # React-free helpers shared by patterns, such as amount formatting
-│       ├── patterns/    # Pattern source
-│       └── blocks/      # Installable blocks
-├── utils/             # @tc96/utils, shared helpers (cn)
-└── registry/          # Registry build and the CLI, published as @tc96/cli
+  ui/          @tc96/ui, the same package and layout a consumer receives
+    src/components/   ui components, listed in ui.manifest.json
+    src/hooks/ lib/   hooks and modules of the components
+    src/helpers/      React-free functions: amounts, dates, rich text
+    src/patterns/     patterns, one folder each, some grouped in families
+    src/blocks/       blocks, as <category>/<group>/<block>
+  utils/       @tc96/utils, exports cn
+  themes/      @tc96/themes, the theme presets as data and the CSS built from them
+  registry/    the registry build and the CLI published as @tc96/cli
 apps/
-├── storybook/         # Stories and interaction tests
-└── docs/              # Documentation site
-docs/architecture/     # Boundaries and decisions (in Portuguese)
-scripts/               # Boundary, COSS sync and release checks
+  storybook/   stories, interaction tests and the Storybook-only templates
+  example/     an example consumer, used by the install tests; owns the stylesheet
+  docs/        documentation site
+docs/          architecture, accessibility and the public API baseline
+scripts/       the checks, the scoped test runner and the consumer tests
+.specs/        specs and architecture decision records (ADRs)
 ```
 
-The [architecture document](docs/architecture/tc96-ui.md) records the boundaries and decisions. It is written in Portuguese.
+Only `@tc96/cli` is published. `bun run build` writes it to `dist/cli` with the whole registry inside, so the CLI needs no hosting.
 
-## Contributing
+### Architecture
 
-Contributions are welcome! Please:
+Imports only go down:
 
-1. Check existing [issues](https://github.com/gblsmlo/tc96-ui/issues) or create a new one
-2. Fork the repository and create a feature branch
-3. Run `bun run check` before submitting
-4. Submit a Pull Request with a clear description
+```text
+blocks  →  patterns  →  ui  →  utils          helpers: no React; any layer may import it
+```
+
+A pattern never imports a block, and a block never imports another block. Which layer new code belongs to is decided with the [layer decision map](docs/architecture/layer-decision-map.md).
+
+Three rules shape every piece:
+
+- **Controlled.** Data comes in through props and events go out through callbacks. No fetching, filtering, sorting or persistence inside a pattern or block.
+- **No CSS, tokens or theme.** Only layout classes on top of the ui components. A pattern never restates the radius, border or shadow of a component, and never wraps one to change how it looks; the component is changed in `packages/ui`.
+- **One vocabulary.** Status and priority icons, tones and labels come from `@tc96/ui/lib/vocabulary`, and every date a user sees is written by `@tc96/ui/helpers/date`.
+
+These rules are enforced by scripts, all part of `bun run check`:
+
+| Command | Fails when |
+| --- | --- |
+| `bun run boundaries:check` | an import goes up a layer or crosses between blocks |
+| `bun run ui-registry:check` | a ui component file and `ui.manifest.json` disagree |
+| `bun run overrides:check` | a class overrides a ui component's style without a registered exception |
+| `bun run vocabulary:check` | a status, priority or property label, tone or icon is declared outside the vocabulary |
+| `bun run dates:check` | a date is formatted outside `helpers/date` |
+| `bun run docs:check` | an exported component or public prop lacks JSDoc |
+| `bun run composition:check` | a pattern's or block's `composition.graph.json` does not match its code and stories |
+| `bun run public-api:check` | the exports differ from the recorded baseline |
+| `bun run themes:check` | the generated preset CSS is stale |
+
+Further reading, mostly in Portuguese:
+
+- [Architecture and decisions](docs/architecture/tc96-ui.md)
+- [Installation contract](docs/architecture/installation-contract.md), what the CLI promises a consumer
+- [Accessibility and usability](docs/accessibility.md), the contrast rules and every measured ratio
+- [ADRs](.specs/adr), one file per lasting decision
+- [AGENTS.md](AGENTS.md), the full working guide, in English; each pattern has its own `AGENTS.md` next to its code
+
+### Commands
+
+```bash
+bun run storybook             # Storybook dev server
+bun run typecheck             # tsc on the packages
+bun run lint:ci               # Biome on scripts and registry
+bun run storybook:typecheck   # tsc on the stories
+bun run storybook:lint        # Biome on the stories
+bun run test                  # bun tests: helpers, boundaries, patterns, blocks, themes, registry
+bun run test:scope <pattern>  # one pattern: Biome, bun tests, checks and its stories' plays
+bun run storybook:test        # every story's play in a browser, with axe
+bun run build                 # the registry and the CLI, into dist/
+bun run themes:build          # regenerate the example presets CSS
+bun run check                 # the full gate
+bun run release:check         # the full gate plus consumer installs, SSR, benchmarks and pack
+```
+
+### Testing
+
+- **Behavior a user sees** (clicks, menus, visibility, callbacks) is tested by a story `play`, in a real browser, and accessibility violations found by axe fail the run.
+- **Code that renders nothing** (pure functions, `core.ts`, `lib/`) is tested with `bun test`, next to the file it covers.
+- **The install itself** is tested end to end: `test:consumer:registry` and `test:consumer:ssr` pack the CLI and install into a copy of `apps/example`. Both need `bun run build` first.
+
+While working on one pattern, run its scope instead of the whole suite:
+
+```bash
+bun run test:scope record-dialog
+```
+
+### Contributing
+
+1. Look for an existing [issue](https://github.com/gblsmlo/tc96-ui/issues) or open one that describes the change.
+2. Branch from `main` (`feat/...`, `fix/...`, `refactor/...`).
+3. Read the `AGENTS.md` of the pattern or block group you are about to change; it lists the behavior that is intentional.
+4. Follow the conventions: Biome formatting (2 spaces, single quotes, no semicolons), no inline comments in pattern or component code, JSDoc in English on every exported component and public prop.
+5. A new or changed export changes the public API baseline. Regenerate it with `bun scripts/verify-public-api.ts --record` and say so in the pull request.
+6. Run `bun run check` before opening the pull request.
+7. Use a [Conventional Commits](https://www.conventionalcommits.org) title (`feat(collection): ...`), fill the pull request template and close the issue with one `Closes #N` line per issue.
+
+### Releases
+
+`@tc96/cli` is published by the `Publish` workflow, which runs on `main`, publishes to npm with provenance and creates the GitHub release. `feat` commits raise the minor version and `fix` commits the patch.
+
+### Credits
+
+- [COSS](https://coss.com/ui) and [Base UI](https://base-ui.com), the origin of the ui components
+- [tweakcn](https://github.com/jnsahaj/tweakcn) (Apache-2.0), the reference for the theme structure and the origin of 42 of the presets
 
 ## License
 
-MIT License - see [LICENSE](./LICENSE) for details.
+MIT. See [LICENSE](./LICENSE).
