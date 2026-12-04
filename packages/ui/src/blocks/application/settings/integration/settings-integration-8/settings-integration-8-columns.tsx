@@ -76,11 +76,13 @@ export function createSettingsIntegration8Columns({
     {
       accessorFn: (item) => item.calls,
       cell: ({ row }) => (
-        <span className="text-sm tabular-nums">{row.original.callsLabel}</span>
+        <span className="w-full text-end text-sm tabular-nums">
+          {row.original.callsLabel}
+        </span>
       ),
       header: labels.callsColumn,
       id: 'calls',
-      meta: { label: labels.callsColumn },
+      meta: { align: 'end', label: labels.callsColumn },
       size: 170,
     },
     {

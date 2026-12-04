@@ -60,13 +60,15 @@ function CategoryRow({
       className={parent ? 'ps-2' : undefined}
       description={parent ? labels.subcategoryOf(parent) : undefined}
       endSlot={
-        <div className="flex items-center gap-3">
+        <div className="grid grid-cols-[auto_6rem_auto] items-center justify-items-end gap-3">
           <Text
             foreground="muted"
             render={<span>{labels.entries(category.entries)}</span>}
             size="sm"
           />
-          {parent ? null : (
+          {parent ? (
+            <span aria-hidden="true" />
+          ) : (
             <IconLabelProperty
               label={labels.direction(category.direction)}
               leading={

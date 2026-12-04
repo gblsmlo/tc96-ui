@@ -79,7 +79,6 @@ function EmailForm({
         {(email) => (
           <Button
             disabled={email.trim() === savedEmail}
-            size="sm"
             type="submit"
             variant="outline"
           >

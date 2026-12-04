@@ -41,7 +41,7 @@ export function SettingsAccount2({
 
   return (
     <div
-      className={cn('mx-auto flex w-full max-w-3xl flex-col gap-8', className)}
+      className={cn('mx-auto flex w-full max-w-2xl flex-col gap-8', className)}
     >
       <section aria-labelledby={planId} className="flex flex-col gap-3">
         <SettingsSectionHeader>

@@ -60,7 +60,7 @@ function AppBlock({
         title={app.name}
       />
       {app.connected && app.channels?.length ? (
-        <div className="flex flex-col ps-12" data-slot="settings-channels">
+        <div className="flex flex-col ps-14" data-slot="settings-channels">
           {app.channels.map((channel) => (
             <SettingsRow
               description={channel.description}
