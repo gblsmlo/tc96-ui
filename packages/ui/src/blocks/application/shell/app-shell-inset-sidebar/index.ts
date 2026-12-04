@@ -1,4 +1,5 @@
 export type {
+  AppShellBaseProps,
   ShellAction,
   ShellBreadcrumbItem,
   ShellLabels,
@@ -12,5 +13,9 @@ export type {
   ShellUser,
   ShellWorkspace,
 } from '../shared/types'
-export { AppShell4, type AppShell4Props } from './app-shell-4'
-export type { ShellSection } from './section-rail'
+export {
+  AppShellInsetSidebar,
+  type AppShellInsetSidebarProps,
+} from './app-shell-inset-sidebar'
+export type { ShellProject } from './project-nav'
+export type { ShellUsage } from './usage-card'

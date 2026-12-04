@@ -1,10 +1,10 @@
 {
-  "block": "application/shell/app-shell-3",
+  "block": "application/shell/app-shell-floating-sidebar",
   "domains": ["shared"],
   "nodes": [
     {
-      "id": "AppShell3",
-      "from": "@tc96/ui/blocks/application/shell/app-shell-3"
+      "id": "AppShellFloatingSidebar",
+      "from": "@tc96/ui/blocks/application/shell/app-shell-floating-sidebar"
     },
     {
       "id": "SidebarProvider",
@@ -33,7 +33,7 @@
   ],
   "edges": [
     {
-      "parent": "AppShell3",
+      "parent": "AppShellFloatingSidebar",
       "child": "SidebarProvider",
       "slot": "children",
       "cardinality": "one"
@@ -69,5 +69,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-shell-appshell3--default"
+  "reference": "blocks-application-app-shell--floating-sidebar"
 }

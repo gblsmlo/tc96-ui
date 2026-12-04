@@ -78,16 +78,16 @@ import { CollectionLayoutOutlet, TextProperty } from '@tc96/ui/patterns'
 
 ### Blocks
 
-A block is a numbered variation of a page, a page frame or a page section that you install and then edit, such as an application shell. Blocks consume patterns; a pattern never imports a block. They live in categories: Application, Auth, Data, Charts, Solutions, AI & Agents, eCommerce and Marketing. The first ones are application shells, `app-shell-1` to `app-shell-4`, followed by the auth pages and the flow editors:
+A block is a numbered variation of a page, a page frame or a page section that you install and then edit, such as an application shell. Blocks consume patterns; a pattern never imports a block. They live in categories: Application, Auth, Data, Charts, Solutions, AI & Agents, eCommerce and Marketing. The first ones are application shells, `app-shell-collapsible-sidebar` to `app-shell-section-rail`, followed by the auth pages and the flow editors:
 
 ```bash
-npx @tc96/cli add app-shell-1
+npx @tc96/cli add app-shell-collapsible-sidebar
 ```
 
 The CLI writes a block where the `blocks` alias resolves (`packages/ui/src/blocks` in the default layout), and you import it from its folder:
 
 ```tsx
-import { AppShell1 } from '@tc96/ui/blocks/application/shell/app-shell-1'
+import { AppShellCollapsibleSidebar } from '@tc96/ui/blocks/application/shell/app-shell-collapsible-sidebar'
 ```
 
 The `blocks` alias needs to resolve only when you install a block; a consumer that still uses `aliases.templates` or the `templates` entry keeps working with a warning. The Blocks page in Storybook lists every block and its options.

@@ -29,7 +29,7 @@ export interface ProjectNavProps {
 }
 
 /**
- * The list of projects of `AppShell3`, rendered as sidebar menu items through `renderLink`.
+ * The list of projects of `AppShellInsetSidebar`, rendered as sidebar menu items through `renderLink`.
  */
 export function ProjectNav({
   label,

@@ -20,12 +20,12 @@ import type { AppShellBaseProps } from '../shared/types'
 import { UserMenu } from '../shared/user-menu'
 import { WorkspaceSwitcher } from '../shared/workspace-switcher'
 
-export type AppShell1Props = AppShellBaseProps
+export type AppShellCollapsibleSidebarProps = AppShellBaseProps
 
 /**
  * An application shell: a `SidebarProvider` with a `Sidebar` that collapses to an icon rail (workspace switcher, grouped navigation, account menu, `SidebarRail`) beside a `SidebarInset` with the header and the content. Composes COSS sidebar parts and the shared shell pieces. It never routes, fetches or applies a theme: navigation, workspace and theme changes are callbacks.
  */
-export function AppShell1({
+export function AppShellCollapsibleSidebar({
   actions,
   breadcrumbs,
   children,
@@ -46,7 +46,7 @@ export function AppShell1({
   userActions,
   workspaceId,
   workspaces,
-}: Readonly<AppShell1Props>): ReactElement {
+}: Readonly<AppShellCollapsibleSidebarProps>): ReactElement {
   const labels = resolveShellLabels(labelsProp)
 
   return (

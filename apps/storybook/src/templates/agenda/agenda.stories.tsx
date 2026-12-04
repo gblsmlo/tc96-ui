@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'An agenda page: the calendar toolbar and `CalendarView` of the `Calendar` usage mounted in `CollectionFrame`. It renders inside `Blocks/Application/Shell/AppShell1` with `scrollArea={false}`, so the shell adds no scroll area and the collection body is the only part that scrolls; the Code panel shows only the page, which goes in the `children` of the shell.',
+          'An agenda page: the calendar toolbar and `CalendarView` of the `Calendar` usage mounted in `CollectionFrame`. It renders inside `AppShellCollapsibleSidebar` (`Blocks/Application/App Shell`) with `scrollArea={false}`, so the shell adds no scroll area and the collection body is the only part that scrolls; the Code panel shows only the page, which goes in the `children` of the shell.',
       },
       story: appShellDocs,
     },

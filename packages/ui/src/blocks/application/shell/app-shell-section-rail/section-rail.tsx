@@ -28,7 +28,7 @@ export interface SectionRailProps {
 }
 
 /**
- * The icon rail of `AppShell4`: one button per section, the current one marked.
+ * The icon rail of `AppShellSectionRail`: one button per section, the current one marked.
  */
 export function SectionRail({
   label,

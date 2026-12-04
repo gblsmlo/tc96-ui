@@ -305,7 +305,7 @@ test('a dry run lists the plan and the diff without writing', async () => {
 test('a block needs the blocks path, which patterns alone do not', async () => {
   const root = await installConsumer()
   try {
-    const result = installItem(root, 'app-shell-1')
+    const result = installItem(root, 'app-shell-collapsible-sidebar')
     expect(result.status).not.toBe(0)
     expect(result.stderr).toContain('"@consumer/blocks/*": ["./src/blocks/*"]')
     expect(install(root).status).toBe(0)
@@ -322,7 +322,7 @@ test('installs a block with the COSS hook its components need', async () => {
     )
     tsconfig.compilerOptions.paths['@consumer/blocks/*'] = ['./src/blocks/*']
     await writeFile(join(root, 'tsconfig.json'), JSON.stringify(tsconfig))
-    const result = installItem(root, 'app-shell-1')
+    const result = installItem(root, 'app-shell-collapsible-sidebar')
     expect(result.stderr).not.toContain('Error')
     expect(result.status).toBe(0)
     expect(
@@ -333,14 +333,14 @@ test('installs a block with the COSS hook its components need', async () => {
     )
     expect(
       await readFile(
-        join(root, 'src/blocks/shell/app-shell-1/index.ts'),
+        join(root, 'src/blocks/shell/app-shell-collapsible-sidebar/index.ts'),
         'utf8',
       ),
     ).toBe(
-      'import { sidebar } from "@consumer/ui/sidebar"\nexport const AppShell1 = sidebar\n',
+      'import { sidebar } from "@consumer/ui/sidebar"\nexport const AppShellCollapsibleSidebar = sidebar\n',
     )
     expect(existsSync(join(root, 'src/patterns/index.ts'))).toBe(false)
-    const again = installItem(root, 'app-shell-1')
+    const again = installItem(root, 'app-shell-collapsible-sidebar')
     expect(again.status).toBe(0)
     expect(again.stdout).toContain(
       'Every ui component the patterns use is already installed',
@@ -407,13 +407,15 @@ test('installs a block under aliases.templates with a deprecation warning', asyn
       }),
     )
     await addPath(root, '@consumer/shells', 'src/shells')
-    const result = installItem(root, 'app-shell-1')
+    const result = installItem(root, 'app-shell-collapsible-sidebar')
     expect(result.status).toBe(0)
     expect(result.stderr).toContain(
       'components.json aliases.templates is deprecated; rename it to aliases.blocks.',
     )
     expect(
-      existsSync(join(root, 'src/shells/shell/app-shell-1/index.ts')),
+      existsSync(
+        join(root, 'src/shells/shell/app-shell-collapsible-sidebar/index.ts'),
+      ),
     ).toBe(true)
   } finally {
     await rm(root, { recursive: true, force: true })
@@ -424,18 +426,21 @@ test('writes a block to the templates path of a tsconfig that was not renamed', 
   const root = await installConsumer()
   try {
     await addPath(root, '@consumer/templates', 'src/templates')
-    const result = installItem(root, 'app-shell-1')
+    const result = installItem(root, 'app-shell-collapsible-sidebar')
     expect(result.status).toBe(0)
     expect(result.stderr).toContain(
       'tsconfig.json paths has "@consumer/templates/*" but no "@consumer/blocks/*"',
     )
     expect(
       await readFile(
-        join(root, 'src/templates/shell/app-shell-1/index.ts'),
+        join(
+          root,
+          'src/templates/shell/app-shell-collapsible-sidebar/index.ts',
+        ),
         'utf8',
       ),
     ).toBe(
-      'import { sidebar } from "@consumer/ui/sidebar"\nexport const AppShell1 = sidebar\n',
+      'import { sidebar } from "@consumer/ui/sidebar"\nexport const AppShellCollapsibleSidebar = sidebar\n',
     )
   } finally {
     await rm(root, { recursive: true, force: true })
