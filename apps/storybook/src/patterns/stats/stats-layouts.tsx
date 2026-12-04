@@ -110,6 +110,7 @@ export function Sparkline({
 export function ComposedMetric({
   change,
   changeLabel,
+  compact,
   format,
   icon,
   label,
@@ -123,6 +124,7 @@ export function ComposedMetric({
     <MetricWidget
       change={trend ? change : undefined}
       changeLabel={changeLabel || undefined}
+      compact={compact}
       format={statsFormats[format]}
       icon={
         icon ? (

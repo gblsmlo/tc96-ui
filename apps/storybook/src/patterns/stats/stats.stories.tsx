@@ -85,6 +85,10 @@ export const WithIcon: Story = {
   render: () => <ComposedMetric {...statsControlArgs} icon />,
 }
 
+export const Compact: Story = {
+  render: () => <ComposedMetric {...statsControlArgs} compact icon size="sm" />,
+}
+
 export const WithSparkline: Story = {
   render: () => (
     <ComposedMetric
@@ -169,6 +173,29 @@ export const NamesTheRegionByItsLabel: Story = {
     await expect(region).toHaveAttribute('data-widget', 'metric')
     await expect(region).toHaveAttribute('data-tone', 'default')
     await expect(region).toHaveTextContent('$45,231.89')
+  },
+}
+
+export const MarksACompactCard: Story = {
+  name: 'Marks a compact card and puts the value beside the label',
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div className="grid gap-4">
+      <MetricWidget compact label="Compact" value={120} />
+      <MetricWidget label="Default" value={120} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const compact = card(canvasElement, 'Compact')
+    await expect(compact).toHaveAttribute('data-compact')
+    const label = within(compact).getByText('Compact')
+    await expect(label.previousElementSibling).toHaveTextContent('120')
+    const valueBox = label.previousElementSibling?.getBoundingClientRect()
+    const labelBox = label.getBoundingClientRect()
+    await expect(valueBox?.right).toBeLessThanOrEqual(labelBox.left)
+    await expect(card(canvasElement, 'Default')).not.toHaveAttribute(
+      'data-compact',
+    )
   },
 }
 

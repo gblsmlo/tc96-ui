@@ -22,6 +22,7 @@ Import direction: both files import `Amount`, `WidgetShell` and (`MetricWidget` 
 - Both cards render `WidgetShell` with `aria-labelledby` pointing at a `useId()` title, so each is a `region` named by `label`; plays query `getByRole('region', { name })`.
 - `MetricWidget` renders a number through `Amount` with `dimFraction` and any other `value` as given; the trend row renders only when `change` or `changeLabel` is set.
 - The `MetricWidget` panel is a grid with `content-start`: a card stretched to its row (`h-full`, as `StatsFinance` does) keeps label, value and trend packed at the top, so sibling cards line up even when one has an extra line. Without it the grid spreads the spare height across its rows.
+- `compact` puts the value and the label on one line, value first (`2 Prazos fatais`), with `icon` at the end of that line and the trend row below, in a `p-4 gap-3` panel. The label keeps the `titleId`, so the region name is still the label alone. It is independent of `size`: the value stays at the size the consumer passes. `data-compact` is absent, not `false`, when the card is not compact.
 - `tone="inverted"` on `MetricWidget` wraps the card in `<div className="dark contents" data-slot="metric-widget-scope">` and sets `data-tone` on the shell; the dark palette comes from the consumer's theme.
 - `AreaMetricWidget` draws its chart inside a `div aria-hidden="true"` with `data-slot="area-metric-chart"`, because the card already shows the value, and drops the chart below two points.
 
@@ -32,6 +33,7 @@ Import direction: both files import `Amount`, `WidgetShell` and (`MetricWidget` 
 | `data-widget="metric"` | the `MetricWidget` shell |
 | `data-size="default\|sm"` | the `MetricWidget` shell; `sm` reads the value at `text-2xl` |
 | `data-tone="default\|inverted"` | the `MetricWidget` shell |
+| `data-compact` | the `MetricWidget` shell, set only when `compact`; value and label share one line and the panel reads `p-4 gap-3` instead of `p-5 gap-4` |
 | `data-slot="area-metric-chart"` | the `AreaMetricWidget` chart wrapper |
 
 - The frame is the widgets' `WidgetShell`: border, shadow and radius belong to `Card` and the consumer theme. No override exception is registered for this folder.
