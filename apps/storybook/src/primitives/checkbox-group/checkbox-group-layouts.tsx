@@ -57,7 +57,7 @@ export const ComposedCheckboxGroup = ({
         </Label>
       ) : null}
       {frameworks.map(({ label: text, value }) => (
-        <Label className={parent ? 'ms-4' : undefined} key={value}>
+        <Label className={parent ? 'ms-6' : undefined} key={value}>
           <Checkbox
             disabled={disabledItem && value === disabledFramework}
             value={value}
@@ -147,18 +147,18 @@ export const NestedPermissions = () => {
         <Checkbox parent />
         Editor permissions
       </Label>
-      <Label className="ms-4">
+      <Label className="ms-6">
         <Checkbox value="view-dashboard" />
         View dashboard
       </Label>
-      <Label className="ms-4">
+      <Label className="ms-6">
         <Checkbox value="access-reports" />
         Access reports
       </Label>
       <CheckboxGroup
         allValues={userPermissionValues}
         aria-labelledby={usersCaptionId}
-        className="ms-4"
+        className="ms-6"
         onValueChange={changeUsers}
         value={usersValue}
       >
@@ -167,7 +167,7 @@ export const NestedPermissions = () => {
           Manage users
         </Label>
         {userPermissions.map(({ label, value }) => (
-          <Label className="ms-4" key={value}>
+          <Label className="ms-6" key={value}>
             <Checkbox value={value} />
             {label}
           </Label>

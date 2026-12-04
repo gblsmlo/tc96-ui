@@ -25,7 +25,7 @@ const emailError = 'Enter a valid email address.'
 const takenError = 'This email is already registered.'
 
 const EmailForm = (props: ComponentProps<typeof Form>) => (
-  <Form className="flex flex-col gap-4" {...props}>
+  <Form {...props}>
     <Field name="email">
       <FieldLabel>Email</FieldLabel>
       <Input placeholder="you@example.com" required type="email" />
@@ -37,7 +37,7 @@ const EmailForm = (props: ComponentProps<typeof Form>) => (
 )
 
 const SeveralFieldsForm = (props: ComponentProps<typeof Form>) => (
-  <Form className="flex flex-col gap-4" {...props}>
+  <Form {...props}>
     <Field name="name">
       <FieldLabel>Name</FieldLabel>
       <Input required type="text" />
@@ -56,7 +56,7 @@ const ValidateActionForm = (props: ComponentProps<typeof Form>) => {
   const actionsRef = useRef<FormPrimitive.Actions>(null)
   return (
     <div className="flex flex-col gap-4">
-      <Form actionsRef={actionsRef} className="flex flex-col gap-4" {...props}>
+      <Form actionsRef={actionsRef} {...props}>
         <Field name="email">
           <FieldLabel>Email</FieldLabel>
           <Input required type="email" />
@@ -96,11 +96,7 @@ const NewProjectForm = ({
   }
 
   return (
-    <Form
-      className="flex flex-col gap-4"
-      errors={errors}
-      onFormSubmit={handleSubmit}
-    >
+    <Form errors={errors} onFormSubmit={handleSubmit}>
       <Field name="name">
         <FieldLabel>Project name</FieldLabel>
         <Input placeholder="Website redesign" type="text" />
@@ -179,7 +175,7 @@ export const SeveralFields: Story = {
 
 export const Inline: Story = {
   render: (args) => (
-    <Form className="flex items-start gap-2" {...args}>
+    <Form className="flex-row items-start gap-2" {...args}>
       <Field className="flex-1" name="email">
         <FieldLabel className="sr-only">Email</FieldLabel>
         <Input placeholder="you@example.com" required type="email" />
@@ -222,7 +218,7 @@ export const InDialog: Story = {
 export const ServerErrors: Story = {
   args: { errors: { email: takenError } },
   render: (args) => (
-    <Form className="flex flex-col gap-4" {...args}>
+    <Form {...args}>
       <Field name="email">
         <FieldLabel>Email</FieldLabel>
         <Input required type="email" />
@@ -322,7 +318,7 @@ export const ValidatesThroughActionsRef: Story = {
   },
 }
 
-export const NoLayoutOfItsOwn: Story = {
+export const StacksFieldsByDefault: Story = {
   render: () => (
     <Form aria-label="Contact">
       <Field name="email">
@@ -335,15 +331,16 @@ export const NoLayoutOfItsOwn: Story = {
   play: async ({ canvasElement }) => {
     const form = within(canvasElement).getByRole('form', { name: 'Contact' })
     await expect(form.tagName).toBe('FORM')
-    await expect(form).not.toHaveAttribute('class')
-    await expect(getComputedStyle(form).display).toBe('block')
+    const style = getComputedStyle(form)
+    await expect(style.display).toBe('flex')
+    await expect(style.flexDirection).toBe('column')
+    await expect(style.rowGap).toBe('16px')
   },
 }
 
 export const CallsOnSubmitWhenValid: Story = {
   render: () => (
     <Form
-      className="flex flex-col gap-4"
       onSubmit={(event) => {
         event.preventDefault()
         onSubmit(Object.fromEntries(new FormData(event.currentTarget)))
@@ -375,7 +372,7 @@ export const CallsOnSubmitWhenValid: Story = {
 
 export const ErrorChildrenReplaceErrors: Story = {
   render: () => (
-    <Form className="flex flex-col gap-4" errors={{ email: takenError }}>
+    <Form errors={{ email: takenError }}>
       <Field name="email">
         <FieldLabel>Email</FieldLabel>
         <Input required type="email" />

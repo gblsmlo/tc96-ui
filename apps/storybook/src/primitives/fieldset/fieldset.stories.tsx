@@ -8,7 +8,7 @@ import type { ComponentProps } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 
 const BillingFields = (props: ComponentProps<typeof Fieldset>) => (
-  <Fieldset className="flex flex-col gap-6" {...props}>
+  <Fieldset {...props}>
     <FieldsetLegend>Billing details</FieldsetLegend>
     <Field>
       <FieldLabel>Company</FieldLabel>
@@ -26,13 +26,13 @@ const BillingFields = (props: ComponentProps<typeof Fieldset>) => (
 )
 
 const NestedFields = (props: ComponentProps<typeof Fieldset>) => (
-  <Fieldset className="flex flex-col gap-6" {...props}>
+  <Fieldset {...props}>
     <FieldsetLegend>Billing details</FieldsetLegend>
     <Field>
       <FieldLabel>Company</FieldLabel>
       <Input placeholder="Enter company name" type="text" />
     </Field>
-    <Fieldset className="flex flex-col gap-4">
+    <Fieldset>
       <FieldsetLegend>Address</FieldsetLegend>
       <Field>
         <FieldLabel>Street</FieldLabel>
@@ -133,7 +133,7 @@ export const NestedDisabled: Story = {
 
 export const WithRadioGroup: Story = {
   render: (args) => (
-    <Fieldset className="flex flex-col gap-4" {...args}>
+    <Fieldset {...args}>
       <FieldsetLegend>Billing cycle</FieldsetLegend>
       <RadioGroup defaultValue="monthly">
         <Label>
