@@ -41,7 +41,7 @@ bun run typecheck && bun run boundaries:check && bun run overrides:check && bun 
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/view-switcher
 ```
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/view-switcher/behavior.stories.tsx`, on the five pages of `Patterns/ViewSwitcher`, one story per guarantee and one per non-default trigger `variant`. The plays check button variants by class name, because `:hover` does not respond to synthetic events. `view-switcher-layouts.tsx` holds `ComposedViewSwitcher`, the stateful composition that the Playground, Layouts, Usages and the `CollectionToolbar` stories share. `ViewSwitcherCanvas` puts the story in the `left` slot of a `CollectionToolbar`.
+Interface tests are `play` functions in `apps/storybook/src/patterns/view-switcher/view-switcher.stories.tsx` (`Patterns/ViewSwitcher`), one story per guarantee and one per non-default trigger `variant`. The plays check button variants by class name, because `:hover` does not respond to synthetic events. `view-switcher-layouts.tsx` holds `ComposedViewSwitcher`, the stateful composition that the Playground, Layouts, Usages and the `CollectionToolbar` stories share. `ViewSwitcherCanvas` puts the story in the `left` slot of a `CollectionToolbar`.
 
 ## Pointers
 

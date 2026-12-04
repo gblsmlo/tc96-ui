@@ -8,20 +8,20 @@ description: Use o CLI do tc96 para instalar componentes, patterns, blocks e tem
 Use o CLI do tc96 para instalar componentes, patterns, blocks e temas no seu
 monorepo.
 
-O pacote é `@tc96/ui` e o comando é `tc96`. Os exemplos usam `npx`; `bunx` e
+O pacote é `@tc96/cli` e o comando é `tc96`. Os exemplos usam `npx`; `bunx` e
 `pnpm dlx` funcionam da mesma forma.
 
 ## init
 
 Use o `init` para configurar um monorepo no layout do tc96-mono. Ele grava o
 `components.json` quando ele falta e acrescenta ao
-`packages/components/package.json` os `exports` de camada que faltam.
+`packages/ui/package.json` os `exports` de camada que faltam.
 
 ```sh
-npx @tc96/ui init
+npx @tc96/cli init
 ```
 
-O `init` exige `packages/components` (`@tc96/components`) e `packages/utils`
+O `init` exige `packages/ui` (`@tc96/ui`) e `packages/utils`
 (`@tc96/utils`, que exporta `cn`). Para instalar em outro lugar, escreva o
 `components.json` você mesmo; veja [Projeto existente](./installation#projeto-existente).
 
@@ -43,7 +43,7 @@ Use o `add` para instalar patterns e blocks, com os componentes de `ui` e as
 dependências npm que faltam.
 
 ```sh
-npx @tc96/ui add [item...]
+npx @tc96/cli add [item...]
 ```
 
 O CLI procura o `components.json` a partir de `--cwd` e sobe até achar o
@@ -53,12 +53,12 @@ preservados: num terminal, o CLI pergunta antes de sobrescrever cada um; com
 `--yes` ou sem terminal, preserva sem perguntar.
 
 ```sh
-npx @tc96/ui add collection properties
+npx @tc96/cli add collection properties
 ```
 
 ```sh
-npx @tc96/ui add record-dialog --dry-run
-npx @tc96/ui add record-dialog --diff
+npx @tc96/cli add record-dialog --dry-run
+npx @tc96/cli add record-dialog --diff
 ```
 
 **Opções**
@@ -77,6 +77,7 @@ Options:
   --view          print the new files without writing them.
   --diff          print the changes to existing files without writing them.
   --yes           preserve existing files that differ without asking.
+  --overwrite     replace existing files that differ without asking.
   --force         install even when the patterns do not type-check against your components.
   --theme <name>  also install a theme. see add --theme.
   -h, --help      display help for command
@@ -86,8 +87,8 @@ Options:
 
 | Tipo | Itens |
 | --- | --- |
-| Patterns | `collection` `properties` `editable` `checklist` `checkbox-card` `record-dialog` `record-preview` `record-group` `record-status-list` `widgets` `stats` `rich-text-editor` `state-surface` `settings` `chats-panel` `wizard` `flow-canvas` `flow-step-library` `flow-inspector` `chat-assistant` `list` `charts` |
-| Blocks | 165 blocks por família, como `app-shell-collapsible-sidebar`, `login-1`, `signup-1`, `otp-1`, `flow-1`; `npx @tc96/ui --help` lista todos |
+| Patterns | `collection` `properties` `editable` `checklist` `checkbox-card` `record-dialog` `record-preview` `record-group` `record-status-list` `widgets` `stats` `rich-text-editor` `state-surface` `settings` `chats-panel` `wizard` `flow-canvas` `flow-step-library` `flow-inspector` `chat-assistant` `list` `charts` `page` |
+| Blocks | 184 blocks por família, como `app-shell-collapsible-sidebar`, `login-1`, `signup-1`, `otp-1`, `flow-1`; `npx @tc96/cli --help` lista todos |
 
 Depois de instalar patterns, o CLI regrava o `index.ts` do diretório de
 `patterns`, que exporta todos os instalados. Se você já tinha um `index.ts` seu
@@ -99,14 +100,14 @@ própria.
 Use o `add --theme` para instalar um tema como o único do projeto.
 
 ```sh
-npx @tc96/ui add --theme twincan
+npx @tc96/cli add --theme twincan
 ```
 
 O CLI grava `themes/<nome>.css` ao lado do stylesheet que o `components.json`
 indica em `tailwind.css`, importa o arquivo depois do `tailwindcss` com as
 fontes web do tema e remove o tema que ele substitui. Antes de mudar o seu CSS,
 ele pergunta, a menos que você passe `--yes`. A opção combina com itens:
-`npx @tc96/ui add --theme twincan collection` instala os dois.
+`npx @tc96/cli add --theme twincan collection` instala os dois.
 
 **Opções**
 

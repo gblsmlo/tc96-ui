@@ -40,7 +40,7 @@ bun run typecheck && bun run boundaries:check && bun run overrides:check && bun 
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection-pagination
 ```
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/collection-pagination/behavior.stories.tsx`, on the five pages of `Patterns/CollectionPagination`. `collection-pagination-layouts.tsx` holds `ComposedCollectionPagination`, which keeps the page and the page size for the Playground, Layouts and Usages, and `StatefulPagination`, which keeps only the page for the Behavior plays.
+Interface tests are `play` functions in `apps/storybook/src/patterns/collection-pagination/collection-pagination.stories.tsx` (`Patterns/CollectionPagination`). `collection-pagination-layouts.tsx` holds `ComposedCollectionPagination`, which keeps the page and the page size for the Playground, Layouts and Usages, and `StatefulPagination`, which keeps only the page for the Behavior plays.
 
 ## Pointers
 

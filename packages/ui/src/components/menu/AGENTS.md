@@ -14,7 +14,7 @@ The parts come from COSS on top of Base UI `Menu` and are owned by this repo (AD
 ## Architecture
 
 - Layer: `packages/ui`, the bottom of `templates` → `parttens` → `ui` → `utils`. `menu.tsx` imports only Base UI, `@phosphor-icons/react` and `cn` from `@tc96/utils`.
-- Resolution: `packages/ui/package.json` exports `./menu` as `./src/menu/index.ts`, ahead of the `./*` → `./src/*.tsx` pattern that serves the single-file components; `tsconfig.base.json` maps `@tc96/ui/*` to `packages/ui/src/*`, which reaches `menu/index.ts` as a folder index.
+- Resolution: `packages/ui/package.json` exports `./menu` as `./src/components/menu/index.ts`, ahead of the `./*` → `./src/components/*.tsx` pattern that serves the single-file components; `tsconfig.base.json` maps `@tc96/ui/*` to `packages/ui/src/components/*`, which reaches `menu/index.ts` as a folder index.
 - Manifest: the `menu` item of `packages/ui/ui.manifest.json` lists the five files of this folder. `ui-registry:check` fails on a file here that the manifest does not list.
 - Scripts: `scripts/check-boundaries.ts` and `packages/registry/src/build-registry.ts` read a manifest path ending in `/index` as the folder module, so `@tc96/ui/menu` still resolves to the `menu` item.
 - Consumer: the registry item `ui/menu.json` ships the five files to `<ui alias>/menu/`, so the consumer imports `<ui alias>/menu` and also receives the agent docs. A consumer that already has a single `menu.tsx` keeps it, and that file wins over the folder in module resolution.
@@ -22,7 +22,7 @@ The parts come from COSS on top of Base UI `Menu` and are owned by this repo (AD
 
 ## Dependents
 
-- `packages/ui/src/chat/chat-message-actions.tsx`.
+- `packages/ui/src/components/chat/chat-message-actions.tsx`.
 - `packages/ui/src/patterns`: `collection` (data-grid and data-table submenus, filter submenu), `properties/composition/property-collection.tsx`, `action-bar`, `toolbar`, `flow/canvas`.
 - `packages/ui/src/blocks`: the shell user menu and workspace switcher, the workflow editor and agent builder.
 - `context-menu.tsx` is a separate COSS item with its own copies of the item classes; an edit here does not reach it.
@@ -60,5 +60,5 @@ An edit of a class a pattern or template relies on runs the whole Storybook suit
 
 - `ACCESSIBILITY.md` (this folder): the menu's accessibility decisions and measures.
 - `TOKENS.md` (this folder): the blueprint of every part.
-- Stories: `apps/storybook/src/ui/menu/`; the API Reference is `api-reference.mdx` there, and the compositions the pages share are in `menu-layouts.tsx`. A change to a prop, a default or a `data-*` attribute updates that page by hand: nothing checks it.
+- Stories: `apps/storybook/src/primitives/menu/menu.stories.tsx`, with the generated `Doc` page; the compositions the stories share are in `menu-layouts.tsx`.
 - Decision and history: `docs/architecture/tc96-ui.md` (`Itens de menu do COSS ficam em packages/ui`), `.specs/adr/0008-ui-owned-source.md`.

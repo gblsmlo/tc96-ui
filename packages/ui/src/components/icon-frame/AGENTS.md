@@ -14,7 +14,7 @@ COSS has no icon frame. `IconFrame` started in the removed `packages/elements` l
 ## Architecture
 
 - Layer: `packages/ui`, the bottom of `templates` → `parttens` → `ui` → `utils`. `icon-frame.tsx` imports only Base UI (`useRender`, `mergeProps`), `class-variance-authority` and `cn` from `@tc96/utils`.
-- Resolution: `packages/ui/package.json` exports `./icon-frame` as `./src/icon-frame/index.ts`, ahead of the `./*` pattern.
+- Resolution: `packages/ui/package.json` exports `./icon-frame` as `./src/components/icon-frame/index.ts`, ahead of the `./*` pattern.
 - Manifest: the `icon-frame` item of `packages/ui/ui.manifest.json` lists the five files of this folder with `origin: "own"`; `sync:coss` never touches it.
 - Consumer: the registry item `ui/icon-frame.json` ships the five files to `<ui alias>/icon-frame/`, installed through the `@ui/icon-frame` registry dependency of every pattern that imports it.
 
@@ -22,7 +22,7 @@ COSS has no icon frame. `IconFrame` started in the removed `packages/elements` l
 
 - `packages/ui/src/patterns`: `flow` (canvas step icon, inspector header, step library item, run card), `surfaces/state` (`StateSurface`), `widgets` (finance, gamification, and `widgets/shared/index.ts`, which re-exports `IconFrame` and its types from the widgets barrel), `wizard` (step item).
 - `packages/ui/src/blocks/application/shell/shared/workspace-switcher.tsx`.
-- `iconFrameStyle` is imported alone by `apps/storybook/src/patterns/collection/usages/documents.stories.tsx`.
+- `iconFrameStyle` is imported alone by `apps/storybook/src/patterns/collection/fixtures/documents-usage.tsx`.
 
 ## Invariants
 
@@ -50,5 +50,5 @@ cd apps/storybook && bunx vitest run --project=storybook src/ui/icon-frame
 ## Pointers
 
 - `ACCESSIBILITY.md` and `TOKENS.md` (this folder).
-- Stories: `apps/storybook/src/ui/icon-frame/`; the API text is `api-reference.mdx` there.
+- Stories: `apps/storybook/src/primitives/icon-frame/icon-frame.stories.tsx`, with the generated `Doc` page.
 - Decisions: `.specs/adr/0008-ui-owned-source.md`, `.specs/adr/0006-flow-family-on-react-flow.md`.

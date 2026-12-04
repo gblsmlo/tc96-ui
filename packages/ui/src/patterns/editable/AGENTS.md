@@ -90,7 +90,7 @@ bun run typecheck && bun run boundaries:check && bun run overrides:check && bun 
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/editable
 ```
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/editable/behavior.stories.tsx` (`Patterns/Editable/Behavior`), run by the command above. `Patterns/Properties/Tests/EditableText` (`apps/storybook/src/patterns/properties/usage/editable-text/tests.stories.tsx`, out of the sidebar) exercises `EditableField` through `EditableText`, and the `Editable` story in `apps/storybook/src/ui/input.stories.tsx` is a COSS `Input` story. A change to the session also runs `bun run test:scope editable --deps`, which adds the plays of `properties` and `checklist` (`scripts/scopes.json`). The pattern has no bun test.
+Interface tests are `play` functions in `apps/storybook/src/patterns/editable/editable.stories.tsx` (`Patterns/Editable`), run by the command above. `Patterns/Properties/Tests/EditableText` (`apps/storybook/src/patterns/properties/usage/editable-text/tests.stories.tsx`, out of the sidebar) exercises `EditableField` through `EditableText`. A change to the session also runs `bun run test:scope editable --deps`, which adds the plays of `properties` and `checklist` (`scripts/scopes.json`). The pattern has no bun test.
 
 ## Pointers
 

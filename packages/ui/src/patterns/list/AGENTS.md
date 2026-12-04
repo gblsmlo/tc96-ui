@@ -50,4 +50,4 @@ The stories are in `apps/storybook/src/patterns/list/`, on the five pages of `Pa
 ## Pointers
 
 - Public API: `index.ts` and the `list` entry of `docs/architecture/public-api-exports.json`.
-- `Patterns/List/API Reference` (`apps/storybook/src/patterns/list/api-reference.mdx`): the consumer contract of the three uses.
+- `Patterns/List` (`apps/storybook/src/patterns/list/list.stories.tsx`), with the generated `Doc` page: the consumer contract of the three uses.

@@ -62,9 +62,9 @@ bun run typecheck && bun run boundaries:check && bun run overrides:check && bun 
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-preview
 ```
 
-The stories are in `apps/storybook/src/patterns/record-preview/`, on the pages of `Patterns/RecordPreview` (no `Usages`: previews with real content are the blocks `RecordPreview1` to `RecordPreview11`, `Blocks/Application/Record Preview`), and run axe with `test: 'error'`. The `Variants` page (`variants.stories.tsx`) holds `Default` (the composed sheet of the Playground) and `ErrorRetry` and `NotFound`, each with a `play`; there is no `Loading` variant, the loading is `RecordGroup`'s (`FrameLoading` in `behavior/parts.stories.tsx` proves the frame delegates to it). The `Layouts` page has one story per part (`Frame`, `Cover`, `Register`, `Decisions`), built by `record-preview-parts.tsx`; the guarantees of the parts are in `behavior/parts.stories.tsx`. Interface tests are `play` functions on the `Behavior` page, in `behavior.stories.tsx` (`RecordPreview`) and `behavior/` (the header actions in `action.stories.tsx`, `RecordPreviewBody` and the parts); the pattern has no bun tests.
+The stories are in `apps/storybook/src/patterns/record-preview/preview.stories.tsx` (`Patterns/RecordPreview`, no `Usages`: previews with real content are the blocks `RecordPreview1` to `RecordPreview11`, `Blocks/Application/Record Preview`), and run axe with `test: 'error'`. `Default` is the composed sheet; `ErrorRetry` and `NotFound` each have a `play`; there is no `Loading` story, the loading is `RecordGroup`'s (`FrameLoading` proves the frame delegates to it). `Frame`, `Cover`, `Register` and `Decisions` show one part each, built by `record-preview-parts.tsx`. Interface tests are the `play` functions of the test-only stories in the same file (`RecordPreview`, the header actions, `RecordPreviewBody` and the parts); the pattern has no bun tests.
 
 ## Pointers
 
 - Public API: `index.ts` and the `record-preview` entry of `docs/architecture/public-api-exports.json`. Props are in `core.ts`.
-- Decisions and the break note: `docs/architecture/tc96-ui.md`; contrast: `docs/accessibility.md`; plan: `docs/plans/2026-10-04-record-preview.md`.
+- Decisions and the break note: `docs/architecture/tc96-ui.md`; contrast: `docs/accessibility.md`.
