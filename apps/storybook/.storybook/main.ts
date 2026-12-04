@@ -16,7 +16,6 @@ const config: StorybookConfig = {
     getAbsolutePath('@storybook/addon-a11y'),
     getAbsolutePath('@storybook/addon-vitest'),
     getAbsolutePath('@storybook/addon-mcp'),
-    'msw-storybook-addon',
   ],
   staticDirs: ['../public'],
   features: {
