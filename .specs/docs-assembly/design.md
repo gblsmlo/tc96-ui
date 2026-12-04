@@ -138,6 +138,8 @@ bun run typecheck
 bun run check:ui-registry && bun run boundaries:check && bun run overrides:check && bun run vocabulary:check && bun run dates:check
 ```
 
+Revisão de 2026-12-04 (portar o media panel de auth para o tc96-mono e o lemind): o prompt de um pattern ou block passa a ser de instalação e montagem. `--cwd <consumer>` lê os aliases do `components.json` do consumidor (sem ele, os padrões do tc96-mono), e todo import do prompt sai reescrito como o `tc96 add` reescreve os arquivos, sem a pasta de categoria do block (`blocks/application/auth` vira `blocks/auth`). Entram as seções `Install` (`tc96 init`, o dry run, o add, onde os arquivos caem e o que fazer com uma cópia antiga em outro caminho) e, no block, `Mount` (todas as props do block com seu papel: handler, state, route, slot, labels, option), `Wiring` (o que o consumidor liga a cada papel) e `Inside the block` (as partes que a página não importa, com as arestas do grafo). A `Reference` nomeia as fixtures e os pacotes que só elas importam, e o `Acceptance` lista as verificações do consumidor, não os scripts deste repo. O template mantém o formato acima.
+
 Entrega (proposed): um botão `Copy assembly prompt` na página `Doc` e o mesmo texto pelo MCP. Se o `addon-mcp` não aceitar uma ferramenta própria, o prompt vira uma story-documento lida por `docs-list` (ver §9).
 
 As regras de `## Rules` saem de uma lista única no repo, a mesma que os cinco checks aplicam, para o prompt não divergir dos scripts (proposed).
