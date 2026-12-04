@@ -4,9 +4,9 @@ import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
 import { RecordDialog } from '@tc96/ui/patterns/record-dialog/composition/record-dialog/record-dialog'
 import { RecordDialogHeadline } from '@tc96/ui/patterns/record-dialog/composition/record-dialog/record-dialog-headline'
-import { RecordGroup } from '@tc96/ui/patterns/record-group/composition/record-group/record-group'
 import { RecordGroupItem } from '@tc96/ui/patterns/record-group/composition/record-group-item/record-group-item'
 import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
+import { SettingsCollapsed } from '@tc96/ui/patterns/surfaces/settings/composition/settings-collapsed/settings-collapsed'
 import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
 import {
   SettingsSectionDescription,
@@ -177,9 +177,9 @@ function NewStageDialog({
 /**
  * Funnel stages section: stages grouped by phase, each with its icon, lead
  * count and a row menu, plus a dialog to create a stage. Composes
- * `SettingsSection`, `RecordGroup`, `RecordDialog` and `SelectProperty`. It
- * renders a `main` landmark. It takes prepared data, calls the handlers and
- * never fetches, filters or stores anything.
+ * `SettingsSection`, `SettingsCollapsed`, `RecordGroupItem`, `RecordDialog` and
+ * `SelectProperty`. It renders a `main` landmark. It takes prepared data, calls
+ * the handlers and never fetches, filters or stores anything.
  */
 export function SettingsCatalog4({
   error,
@@ -223,11 +223,11 @@ export function SettingsCatalog4({
         }
       >
         {loadState ?? (
-          <div className="flex flex-col gap-3 py-4">
+          <div>
             {phases.map((phase) => {
               const group = stages.filter((stage) => stage.phase === phase.id)
               return (
-                <RecordGroup key={phase.id} title={phase.label}>
+                <SettingsCollapsed key={phase.id} title={phase.label}>
                   {group.map((stage, index) => (
                     <StageItem
                       first={index === 0}
@@ -239,7 +239,7 @@ export function SettingsCatalog4({
                       stage={stage}
                     />
                   ))}
-                </RecordGroup>
+                </SettingsCollapsed>
               )
             })}
           </div>

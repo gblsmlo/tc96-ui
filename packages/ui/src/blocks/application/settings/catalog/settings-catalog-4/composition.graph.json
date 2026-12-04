@@ -27,7 +27,7 @@
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "RecordGroup",
+      "id": "SettingsCollapsed",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -86,7 +86,7 @@
     },
     {
       "parent": "SettingsSection",
-      "child": "RecordGroup",
+      "child": "SettingsCollapsed",
       "slot": "children",
       "cardinality": "many"
     },
