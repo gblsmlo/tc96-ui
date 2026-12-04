@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { blockNames, patternNames } from './manifest'
+import { blockNames, type PromptSource, patternNames } from './manifest'
 
 test('help lists every pattern and block', () => {
   const result = spawnSync(
@@ -528,5 +528,108 @@ test('updating a pattern with no blocks directory checks only the pattern', asyn
     expect(result.stdout).not.toContain('installed block files')
   } finally {
     await rm(root, { recursive: true, force: true })
+  }
+})
+
+const promptSource: PromptSource = {
+  item: 'login-6',
+  kind: 'block',
+  name: 'Login6',
+  goal: 'Sign-in page in two panes.',
+  folder: 'application/auth/login-6',
+  root: { id: 'Login6', from: '@tc96/ui/blocks/application/auth/login-6' },
+  parts: [],
+  edges: [],
+  decomposition: [],
+  rows: [
+    {
+      name: 'onSubmit',
+      type: '(values: LoginValues) => void',
+      description: 'Called with the form values.',
+      required: true,
+    },
+  ],
+  rendersPage: true,
+  sharedParts: [],
+  uiParts: [],
+  hasShared: true,
+  siblings: [],
+  code: "import { Login6 } from '@tc96/ui/blocks/application/auth/login-6'\n\nexport default function Page() {\n  return <Login6 onSubmit={() => undefined} />\n}\n",
+  fixtures: [],
+  fixturePackages: [],
+}
+
+async function promptRegistry(prompt?: PromptSource) {
+  const directory = await mkdtemp(join(tmpdir(), 'tc96-prompt-registry-'))
+  await writeFile(
+    join(directory, 'login-6.json'),
+    JSON.stringify({
+      name: 'login-6',
+      type: 'registry:block',
+      files: [],
+      dependencies: [],
+      ...(prompt ? { prompt } : {}),
+    }),
+  )
+  return directory
+}
+
+function prompt(root: string, directory: string, ...items: string[]) {
+  return spawnSync(
+    process.execPath,
+    [
+      join(import.meta.dir, 'cli.ts'),
+      'add',
+      ...items,
+      '--prompt',
+      '--cwd',
+      root,
+      '--registry-dir',
+      directory,
+    ],
+    { encoding: 'utf8' },
+  )
+}
+
+test('--prompt prints a block prompt with the consumer aliases and writes nothing', async () => {
+  const root = await consumer()
+  const directory = await promptRegistry(promptSource)
+  try {
+    const result = prompt(root, directory, 'login-6')
+    expect(result.status).toBe(0)
+    expect(result.stdout).toStartWith('# Install and assemble Login6\n')
+    expect(result.stdout).toContain(join(root, 'components.json'))
+    expect(result.stdout).toMatch(/import \{ Login6 \} from '@consumer\//)
+    expect(result.stdout).not.toContain('@tc96/ui/blocks')
+    expect(result.stdout).not.toMatch(/\bstor(?:y|ies)\b|storybook/i)
+    expect(existsSync(join(root, 'src/blocks'))).toBe(false)
+  } finally {
+    await rm(root, { recursive: true, force: true })
+    await rm(directory, { recursive: true, force: true })
+  }
+})
+
+test('--prompt refuses patterns, unknown items, items without a prompt and write options', async () => {
+  const root = await consumer()
+  const directory = await promptRegistry()
+  try {
+    expect(prompt(root, directory, 'checklist').stderr).toContain(
+      'checklist is a pattern: tc96 add checklist writes its ASSEMBLY.md next to it.',
+    )
+    expect(prompt(root, directory, 'nothing').stderr).toContain(
+      'Unknown pattern or block: nothing',
+    )
+    expect(prompt(root, directory, 'login-6').stderr).toContain(
+      'login-6 has no assembly prompt in this registry.',
+    )
+    expect(prompt(root, directory, 'login-6', '--dry-run').stderr).toContain(
+      '--prompt cannot be combined with --dry-run',
+    )
+    expect(prompt(root, directory).stderr).toContain(
+      'Choose at least one block.',
+    )
+  } finally {
+    await rm(root, { recursive: true, force: true })
+    await rm(directory, { recursive: true, force: true })
   }
 })

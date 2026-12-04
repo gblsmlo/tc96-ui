@@ -56,7 +56,7 @@ test('writes the parts, every graph and the reference into the markdown', () => 
   expect(markdown).toContain(
     '### record-group\n\n- Mounted alone: its parts render inside it.',
   )
-  expect(markdown).toContain('`patterns-recordpreview--with-group`')
+  expect(markdown).not.toMatch(/\bstor(?:y|ies)\b|storybook/i)
 })
 
 test('reads back the exact reference code from the markdown', () => {

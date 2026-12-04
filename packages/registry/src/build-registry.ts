@@ -4,6 +4,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { defaultPreset, presets, themeRegistryItem } from '@tc96/themes'
 import { build } from 'esbuild'
 import ts from 'typescript'
+import { collectPrompt } from '../../../scripts/assembly-prompt'
 import { localImports, storyReference } from '../../../scripts/story-reference'
 import {
   type Assembly,
@@ -255,6 +256,16 @@ for (const [name, entry] of entries) {
   await writeFile(
     join(output, `${name}.json`),
     `${JSON.stringify(prepareItem(item, defaultConfig), null, 2)}\n`,
+  )
+}
+// collectPrompt reads each block's npm and ui dependencies back from
+// dist/registry, so the prompts go in once every item is written.
+for (const name of blockNames) {
+  const path = join(output, `${name}.json`)
+  const item = JSON.parse(await readFile(path, 'utf8')) as RegistryItem
+  await writeFile(
+    path,
+    `${JSON.stringify({ ...item, prompt: await collectPrompt(name) }, null, 2)}\n`,
   )
 }
 const uiVersions: Record<string, string> = {}

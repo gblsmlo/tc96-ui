@@ -536,6 +536,42 @@ export interface Assembly {
   graphs: CompositionGraph[]
   reference: { story: string; code: string }
 }
+/** One prop of the component a block page mounts. */
+export interface PromptProp {
+  name: string
+  type: string
+  description: string
+  required: boolean
+}
+
+/**
+ * Everything an assembly prompt says that does not depend on the consumer,
+ * with imports still written with the tc96-ui aliases. The registry ships it
+ * in each block item, and `renderPrompt` writes it for one consumer.
+ */
+export interface PromptSource {
+  item: string
+  kind: 'pattern' | 'block' | 'template'
+  name: string
+  goal: string
+  folder: string
+  root: { id: string; from: string }
+  parts: { id: string; from: string; props: string }[]
+  edges: string[]
+  decomposition: string[]
+  rows: PromptProp[]
+  rendersPage: boolean
+  sharedParts: string[]
+  uiParts: string[]
+  hasShared: boolean
+  installed?: { dependencies: string[]; registryDependencies: string[] }
+  siblings: string[]
+  frame?: string
+  code: string
+  fixtures: string[]
+  fixturePackages: string[]
+}
+
 export interface RegistryItem {
   name: string
   type: string
@@ -544,6 +580,8 @@ export interface RegistryItem {
   /** ui components, as @ui/<item>; the CLI installs the missing ones. */
   registryDependencies?: string[]
   assemblies?: Assembly[]
+  /** A block's assembly prompt, still written with the tc96-ui aliases. */
+  prompt?: PromptSource
   $schema?: string
 }
 /** The tc96-mono layout: one @tc96/ui package holding every layer, and @tc96/utils. */
