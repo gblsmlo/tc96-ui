@@ -7,7 +7,7 @@ description: Como instalar o CLI e estruturar o monorepo que recebe os component
 
 Como instalar o CLI e estruturar o monorepo que recebe os componentes, patterns e blocks do tc96.
 
-O CLI é o pacote `@tc96/ui`, com o comando `tc96`. Ele copia o código-fonte para
+O CLI é o pacote `@tc96/cli`, com o comando `tc96`. Ele copia o código-fonte para
 o seu monorepo: não há pacote de runtime para instalar nem atualizar.
 
 Escolha o caminho que corresponde ao seu ponto de partida:
@@ -27,15 +27,15 @@ Escolha o caminho que corresponde ao seu ponto de partida:
 
 ### Estrutura
 
-O padrão é o layout do tc96-mono: o pacote `@tc96/components` guarda todas as
+O padrão é o layout do tc96-mono: o pacote `@tc96/ui` guarda todas as
 camadas e o `@tc96/utils` guarda o `cn`. Os pacotes resolvem pelos `exports`,
 sem `paths` no `tsconfig`.
 
 ```text
 packages/
-  components/          @tc96/components
+  ui/                  @tc96/ui
     src/
-      ui/              componentes COSS e os do tc96 que o COSS não tem (Text, IconFrame)
+      components/      componentes COSS e os do tc96 que o COSS não tem (Text, IconFrame)
       hooks/           hooks dos componentes
       lib/             módulos dos componentes
       helpers/         funções sem React
@@ -45,47 +45,45 @@ packages/
     package.json
   utils/               @tc96/utils, exporta cn
 apps/
-  web/                 importa de @tc96/components
+  web/                 importa de @tc96/ui
 components.json
 package.json
 ```
-
-O pacote de componentes não pode se chamar `@tc96/ui`: esse é o nome do CLI no
-npm, e um pacote local com o mesmo nome faz o `npx @tc96/ui` resolver para ele em
-vez do CLI.
 
 ### Inicializar
 
 Rode uma vez na raiz do monorepo:
 
 ```sh
-npx @tc96/ui init
+npx @tc96/cli init
 ```
 
 O `init` grava o `components.json` com esse layout e acrescenta ao
-`packages/components/package.json` os `exports` de camada que faltam. Um
+`packages/ui/package.json` os `exports` de camada que faltam. Um
 `components.json` que já existe é mantido.
 
 ```json title="components.json"
 {
   "aliases": {
-    "components": "@tc96/components/ui",
-    "ui": "@tc96/components/ui",
+    "components": "@tc96/ui",
+    "ui": "@tc96/ui",
     "utils": "@tc96/utils",
-    "lib": "@tc96/components/lib",
-    "hooks": "@tc96/components/hooks",
-    "helpers": "@tc96/components/helpers",
-    "patterns": "@tc96/components/patterns",
-    "blocks": "@tc96/components/blocks"
+    "lib": "@tc96/ui/lib",
+    "hooks": "@tc96/ui/hooks",
+    "helpers": "@tc96/ui/helpers",
+    "patterns": "@tc96/ui/patterns",
+    "blocks": "@tc96/ui/blocks"
   }
 }
 ```
 
-```json title="packages/components/package.json"
+Trecho do `packages/ui/package.json` depois do `init`:
+
+```json title="packages/ui/package.json"
 {
-  "name": "@tc96/components",
+  "name": "@tc96/ui",
   "exports": {
-    "./ui/*": "./src/ui/*.tsx",
+    "./*": "./src/components/*.tsx",
     "./hooks/*": "./src/hooks/*.ts",
     "./lib/*": "./src/lib/*.ts",
     "./helpers/*": "./src/helpers/*.ts",
@@ -102,22 +100,22 @@ O `init` grava o `components.json` com esse layout e acrescenta ao
 Instale um ou vários patterns e blocks de uma vez:
 
 ```sh
-npx @tc96/ui add collection properties
+npx @tc96/cli add collection properties
 ```
 
 ```sh
-npx @tc96/ui add login-1 app-shell-collapsible-sidebar
+npx @tc96/cli add login-1 app-shell-collapsible-sidebar
 ```
 
-Se o repositório bloqueia o `npx`, use `bunx @tc96/ui` ou `pnpm dlx @tc96/ui`.
+Se o repositório bloqueia o `npx`, use `bunx @tc96/cli` ou `pnpm dlx @tc96/cli`.
 A lista de itens e todas as opções estão na [referência do CLI](./cli).
 
 ### Importar
 
 ```tsx
-import { Button } from '@tc96/components/ui/button'
-import { CollectionViewOutlet, TextProperty } from '@tc96/components/patterns'
-import { Login1 } from '@tc96/components/blocks/login-1'
+import { Button } from '@tc96/ui/button'
+import { CollectionLayoutOutlet, TextProperty } from '@tc96/ui/patterns'
+import { Login1 } from '@tc96/ui/blocks/auth/login-1'
 import { cn } from '@tc96/utils'
 ```
 
@@ -170,7 +168,7 @@ Alguns componentes declaram tokens de tema, como o `--info` do `badge` e o
 token no arquivo de `tailwind.css` do `components.json` e lista os que não
 encontrar, prontos para copiar.
 
-Para instalar um tema completo, use `npx @tc96/ui add --theme <nome>`; ele é
+Para instalar um tema completo, use `npx @tc96/cli add --theme <nome>`; ele é
 descrito na [referência do CLI](./cli#add---theme).
 
 ### Regras de tema do menu
@@ -206,7 +204,7 @@ Não há pacote para atualizar. Compare os arquivos instalados com a versão atu
 e incorpore as correções manualmente:
 
 ```sh
-npx @tc96/ui add collection --diff
+npx @tc96/cli add collection --diff
 ```
 
 Filter Builder não faz parte desta versão.
