@@ -1,4 +1,3 @@
-
 <div align="center">
 
 # @tc96/ui
@@ -18,7 +17,7 @@ UI components, React patterns and page blocks without business rules, installed 
 
 </div>
 
-<img width="1337" height="754" alt="A collection screen built with tc96 ui" src="https://github.com/user-attachments/assets/7f2e0024-8ffe-46e1-a0a6-145c56a8ee96" />
+<img width="1483" height="613" alt="tc96-ui" src="https://github.com/user-attachments/assets/4dc3c7f7-86c6-4e26-81fb-6655f4f75254" />
 
 ## What it is
 
