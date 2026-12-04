@@ -6,6 +6,7 @@ for (const path of [
   'chat/assistant',
   'chat/chats-panel',
   'charts',
+  'checkbox-card',
   'checklist',
   'collection',
   'data-grid',

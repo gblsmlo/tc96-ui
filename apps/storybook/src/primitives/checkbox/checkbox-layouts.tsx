@@ -65,18 +65,6 @@ export const ComposedCheckbox = ({
 
 export const AriaLabelCheckbox = () => <Checkbox aria-label="Select item" />
 
-export const CardCheckbox = () => (
-  <Label className="flex max-w-xs items-start gap-3 rounded-lg border p-3 has-data-checked:bg-accent/50">
-    <Checkbox />
-    <span className="flex flex-col gap-1">
-      Label text
-      <span className="font-normal text-muted-foreground text-xs">
-        Describe what checking the box does.
-      </span>
-    </span>
-  </Label>
-)
-
 export const FieldCheckbox = ({
   required = false,
 }: Readonly<FieldCheckboxProps>) => (

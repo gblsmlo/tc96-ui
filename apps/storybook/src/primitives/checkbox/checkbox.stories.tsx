@@ -7,7 +7,6 @@ import type { FormEvent } from 'react'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import {
   AriaLabelCheckbox,
-  CardCheckbox,
   ComposedCheckbox,
   checkboxControlArgs,
   FieldCheckbox,
@@ -168,10 +167,6 @@ export const WithDescription: Story = {
 
 export const WithoutVisibleLabel: Story = {
   render: () => <AriaLabelCheckbox />,
-}
-
-export const AsCard: Story = {
-  render: () => <CardCheckbox />,
 }
 
 export const InField: Story = {

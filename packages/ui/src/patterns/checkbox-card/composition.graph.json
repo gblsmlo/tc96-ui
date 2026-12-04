@@ -1,0 +1,16 @@
+{
+  "pattern": "checkbox-card",
+  "nodes": [
+    { "id": "CheckboxCard", "from": "@tc96/ui/patterns" },
+    { "id": "CheckboxGroup", "from": "@tc96/ui/checkbox-group" }
+  ],
+  "edges": [
+    {
+      "parent": "CheckboxGroup",
+      "child": "CheckboxCard",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "patterns-checkboxcard--default"
+}
