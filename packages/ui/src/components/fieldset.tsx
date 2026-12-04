@@ -5,7 +5,7 @@ import type React from "react";
 import { cn } from "@tc96/utils";
 
 /**
- * Groups related fields under one `FieldsetLegend`.
+ * Groups related fields under one `FieldsetLegend`, stacked in a column with a `gap-6`.
  * Renders a native `fieldset`, so `disabled` turns off every control inside it, nested fieldsets included. The parts inside read the state through `data-disabled`.
  */
 export function Fieldset({
@@ -14,7 +14,7 @@ export function Fieldset({
 }: FieldsetPrimitive.Root.Props): React.ReactElement {
   return (
     <FieldsetPrimitive.Root
-      className={className}
+      className={cn("flex flex-col gap-6", className)}
       data-slot="fieldset"
       {...props}
     />
