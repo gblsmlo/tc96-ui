@@ -12,5 +12,8 @@ export type {
   ShellUser,
   ShellWorkspace,
 } from '../shared/types'
-export { AppShell4, type AppShell4Props } from './app-shell-4'
+export {
+  AppShellSectionRail,
+  type AppShellSectionRailProps,
+} from './app-shell-section-rail'
 export type { ShellSection } from './section-rail'

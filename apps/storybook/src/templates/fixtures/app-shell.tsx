@@ -1,9 +1,9 @@
 import type { Decorator } from '@storybook/react-vite'
 import {
-  AppShell1,
+  AppShellCollapsibleSidebar,
   type ShellBreadcrumbItem,
   type ShellNavGroup,
-} from '@tc96/ui/blocks/application/shell/app-shell-1'
+} from '@tc96/ui/blocks/application/shell/app-shell-collapsible-sidebar'
 import { type ReactNode, useState } from 'react'
 import {
   shellNavigation,
@@ -48,7 +48,7 @@ function AppShellFrame({
   const [actionsContainer, setActionsContainer] =
     useState<HTMLDivElement | null>(null)
   return (
-    <AppShell1
+    <AppShellCollapsibleSidebar
       actions={
         slot ? (
           <div className="flex items-center gap-2" ref={setActionsContainer} />
@@ -68,7 +68,7 @@ function AppShellFrame({
       workspaces={shellWorkspaces}
     >
       {children(actionsContainer)}
-    </AppShell1>
+    </AppShellCollapsibleSidebar>
   )
 }
 

@@ -54,10 +54,10 @@ export const patternSources: Record<PatternName, string> = {
   page: 'page',
 }
 export const blockNames = [
-  'app-shell-1',
-  'app-shell-2',
-  'app-shell-3',
-  'app-shell-4',
+  'app-shell-collapsible-sidebar',
+  'app-shell-floating-sidebar',
+  'app-shell-inset-sidebar',
+  'app-shell-section-rail',
   'login-1',
   'login-2',
   'otp-1',
@@ -242,10 +242,11 @@ export const blockNames = [
 export type BlockName = (typeof blockNames)[number]
 /** Folder under packages/ui/src/blocks; the consumer receives it without the category. */
 export const blockSources: Record<BlockName, string> = {
-  'app-shell-1': 'application/shell/app-shell-1',
-  'app-shell-2': 'application/shell/app-shell-2',
-  'app-shell-3': 'application/shell/app-shell-3',
-  'app-shell-4': 'application/shell/app-shell-4',
+  'app-shell-collapsible-sidebar':
+    'application/shell/app-shell-collapsible-sidebar',
+  'app-shell-floating-sidebar': 'application/shell/app-shell-floating-sidebar',
+  'app-shell-inset-sidebar': 'application/shell/app-shell-inset-sidebar',
+  'app-shell-section-rail': 'application/shell/app-shell-section-rail',
   'login-1': 'application/auth/login-1',
   'login-2': 'application/auth/login-2',
   'otp-1': 'application/auth/otp-1',

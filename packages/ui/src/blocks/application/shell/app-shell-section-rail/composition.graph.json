@@ -1,10 +1,10 @@
 {
-  "block": "application/shell/app-shell-4",
+  "block": "application/shell/app-shell-section-rail",
   "domains": ["shared"],
   "nodes": [
     {
-      "id": "AppShell4",
-      "from": "@tc96/ui/blocks/application/shell/app-shell-4"
+      "id": "AppShellSectionRail",
+      "from": "@tc96/ui/blocks/application/shell/app-shell-section-rail"
     },
     {
       "id": "SidebarProvider",
@@ -33,7 +33,7 @@
   ],
   "edges": [
     {
-      "parent": "AppShell4",
+      "parent": "AppShellSectionRail",
       "child": "SidebarProvider",
       "slot": "children",
       "cardinality": "one"
@@ -69,5 +69,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-shell-appshell4--default"
+  "reference": "blocks-application-app-shell--section-rail"
 }

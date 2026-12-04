@@ -18,7 +18,7 @@ export interface UsageCardProps {
 }
 
 /**
- * The usage card of `AppShell3`: a label, a `Gauge` and an optional action.
+ * The usage card of `AppShellInsetSidebar`: a label, a `Gauge` and an optional action.
  */
 export function UsageCard({ usage }: Readonly<UsageCardProps>): ReactElement {
   const labelId = useId()

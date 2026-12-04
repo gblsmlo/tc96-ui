@@ -12,4 +12,7 @@ export type {
   ShellUser,
   ShellWorkspace,
 } from '../shared/types'
-export { AppShell2, type AppShell2Props } from './app-shell-2'
+export {
+  AppShellFloatingSidebar,
+  type AppShellFloatingSidebarProps,
+} from './app-shell-floating-sidebar'

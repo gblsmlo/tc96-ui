@@ -85,10 +85,13 @@ test('accepts the widgets pattern', () => {
   expect(selectItems(['widgets'])).toEqual(['widgets'])
 })
 test('accepts blocks next to patterns', () => {
-  expect(selectItems(['app-shell-1', 'widgets', 'app-shell-1'])).toEqual([
-    'app-shell-1',
-    'widgets',
-  ])
+  expect(
+    selectItems([
+      'app-shell-collapsible-sidebar',
+      'widgets',
+      'app-shell-collapsible-sidebar',
+    ]),
+  ).toEqual(['app-shell-collapsible-sidebar', 'widgets'])
 })
 test('installs the legal record dialog with the legal block', () => {
   expect(selectItems(['legal'])).toEqual(['legal', 'record-dialog-legal'])
@@ -122,19 +125,20 @@ test('names only known items as companions', () => {
 test('maps block files and imports to the blocks destination', () => {
   const result = prepareItem(
     item(
-      'blocks/application/shell/app-shell-1/app-shell-1.tsx',
+      'blocks/application/shell/app-shell-collapsible-sidebar/app-shell-collapsible-sidebar.tsx',
       'import { Sidebar } from "@tc96/ui/sidebar"\nimport { ProgressRing } from "@tc96/ui/patterns/widgets/shared/progress-ring"\nimport { NavMain } from "@tc96/ui/blocks/application/shell/shared/nav-main"\n',
     ),
     config,
   )
   expect(result.files[0]).toMatchObject({
-    target: '~/apps/web/src/blocks/shell/app-shell-1/app-shell-1.tsx',
+    target:
+      '~/apps/web/src/blocks/shell/app-shell-collapsible-sidebar/app-shell-collapsible-sidebar.tsx',
     content:
       'import { Sidebar } from "@consumer/visual/sidebar"\nimport { ProgressRing } from "@consumer/patterns/widgets/shared/progress-ring"\nimport { NavMain } from "@consumer/blocks/shell/shared/nav-main"\n',
   })
   const built = prepareItem(
     item(
-      'blocks/application/shell/app-shell-1/app-shell-1.tsx',
+      'blocks/application/shell/app-shell-collapsible-sidebar/app-shell-collapsible-sidebar.tsx',
       'import { ProgressRing } from "@tc96/ui/patterns/widgets/shared/progress-ring"\n',
     ),
     defaultConfig,
@@ -143,10 +147,16 @@ test('maps block files and imports to the blocks destination', () => {
     'import { ProgressRing } from "@consumer/patterns/widgets/shared/progress-ring"\n',
   )
   expect(() =>
-    prepareItem(item('blocks/application/shell/app-shell-1/index.ts', ''), {
-      ...config,
-      paths: { ...config.paths, blocks: undefined },
-    }),
+    prepareItem(
+      item(
+        'blocks/application/shell/app-shell-collapsible-sidebar/index.ts',
+        '',
+      ),
+      {
+        ...config,
+        paths: { ...config.paths, blocks: undefined },
+      },
+    ),
   ).toThrow('Invalid registry path')
 })
 test('rejects unknown or excluded patterns', () => {
@@ -530,18 +540,23 @@ test('resolves the core entry of a pattern from a block import', () => {
   )
 })
 
-test('builds the app-shell-1 item with the shell shared files and the sidebar from COSS', () => {
+test('builds the app-shell-collapsible-sidebar item with the shell shared files and the sidebar from COSS', () => {
   const root = resolve(import.meta.dir, '../../..')
   expect(build.status).toBe(0)
   const item: RegistryItem = JSON.parse(
-    readFileSync(join(root, 'dist/registry/app-shell-1.json'), 'utf8'),
+    readFileSync(
+      join(root, 'dist/registry/app-shell-collapsible-sidebar.json'),
+      'utf8',
+    ),
   )
   const paths = item.files.map((file) => file.path)
 
-  expect(item.name).toBe('app-shell-1')
+  expect(item.name).toBe('app-shell-collapsible-sidebar')
   expect(item.registryDependencies).toContain('@ui/sidebar')
   expect(item.registryDependencies).toContain('@ui/breadcrumb')
-  expect(paths).toContain('blocks/application/shell/app-shell-1/index.ts')
+  expect(paths).toContain(
+    'blocks/application/shell/app-shell-collapsible-sidebar/index.ts',
+  )
   expect(paths).toContain('blocks/application/shell/shared/shell-nav.tsx')
   expect(
     paths.every(

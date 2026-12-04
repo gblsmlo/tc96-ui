@@ -4,33 +4,33 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Blocks
 
-A block is the composition of a page, a page frame or a page section, such as an application shell or a sign-in page. It comes in numbered variations (`app-shell-1` to `app-shell-4`), is built from your COSS components and the patterns, and is yours to edit once installed. Blocks consume patterns; a pattern never imports a block, and a block never imports another block.
+A block is the composition of a page, a page frame or a page section, such as an application shell or a sign-in page. It comes in numbered variations (`app-shell-collapsible-sidebar` to `app-shell-section-rail`), is built from your COSS components and the patterns, and is yours to edit once installed. Blocks consume patterns; a pattern never imports a block, and a block never imports another block.
 
 Blocks live in categories, by what the screen is for: **Application** (frame: shell, settings), **Auth** (access), **Data**, **Charts**, **Solutions**, **AI & Agents**, **eCommerce** and **Marketing**. Each block sits at `Blocks/<Category>/<Group>/<Name>` in the sidebar and at `<category>/<group>/<block>/` in the source. A category without groups, such as Auth, puts its blocks directly under it: `Blocks/Application/Auth/<Name>` and `auth/<block>/`.
 
-Screens that only live in Storybook, with example data and no install, are under `Templates` (`Templates/Contacts`, `Templates/Workspace Settings`). Each one renders inside [AppShell1](?path=/docs/blocks-application-shell-appshell1--doc). Copy the page from the Code panel of the story, which shows only the page, and render it in the `children` of your shell (the `<Outlet />` of the layout route).
+Screens that only live in Storybook, with example data and no install, are under `Templates` (`Templates/Contacts`, `Templates/Workspace Settings`). Each one renders inside [AppShellCollapsibleSidebar](?path=/story/blocks-application-app-shell--collapsible-sidebar). Copy the page from the Code panel of the story, which shows only the page, and render it in the `children` of your shell (the `<Outlet />` of the layout route).
 
 ## Install
 
 Install a block by name:
 
 ```bash
-npx @tc96/cli add app-shell-1
+npx @tc96/cli add app-shell-collapsible-sidebar
 ```
 
 Install several at once, or a block next to patterns:
 
 ```bash
-npx @tc96/cli add app-shell-1 app-shell-3
-npx @tc96/cli add app-shell-4 collection
+npx @tc96/cli add app-shell-collapsible-sidebar app-shell-inset-sidebar
+npx @tc96/cli add app-shell-section-rail collection
 ```
 
 Preview what would change before writing anything, print the new files, or compare installed files with the current version:
 
 ```bash
-npx @tc96/cli add app-shell-1 --dry-run
-npx @tc96/cli add app-shell-1 --view
-npx @tc96/cli add app-shell-1 --diff
+npx @tc96/cli add app-shell-collapsible-sidebar --dry-run
+npx @tc96/cli add app-shell-collapsible-sidebar --view
+npx @tc96/cli add app-shell-collapsible-sidebar --diff
 ```
 
 If the repo blocks `npx`, use `bunx @tc96/cli add ...` or `pnpm dlx @tc96/cli add ...`. Run `npx @tc96/cli --help` for the list of patterns and blocks.
@@ -55,11 +55,11 @@ To keep blocks inside the app instead of a package, set the alias and point it t
 
 ## What the CLI installs
 
-For `add app-shell-1`, the CLI:
+For `add app-shell-collapsible-sidebar`, the CLI:
 
-- writes `application/shell/app-shell-1/` and the group's `application/shell/shared/` under the alias path;
+- writes `application/shell/app-shell-collapsible-sidebar/` and the group's `application/shell/shared/` under the alias path;
 - installs only the COSS components you do not have yet (`sidebar`, `breadcrumb`, `menu`, …) and the COSS hooks they need (`hooks/use-media-query.ts`) in your `ui` directory;
-- writes the `helpers` files the block uses, and the pattern files it imports: `app-shell-3` brings `widgets/shared/progress-ring.tsx`;
+- writes the `helpers` files the block uses, and the pattern files it imports: `app-shell-inset-sidebar` brings `widgets/shared/progress-ring.tsx`;
 - type-checks the block against your own components before writing, and preserves any file of yours that differs unless you approve;
 - when you install or update a pattern, type-checks the blocks you already installed against it, and reports only the errors the update causes.
 
@@ -70,12 +70,12 @@ It never edits your CSS.
 Import the block from its folder and mount it in the layout route of your app:
 
 ```tsx
-import { AppShell1 } from '@acme/blocks/application/shell/app-shell-1'
+import { AppShellCollapsibleSidebar } from '@acme/blocks/application/shell/app-shell-collapsible-sidebar'
 import { Link, Outlet } from '@tanstack/react-router'
 
 export function AppLayout() {
   return (
-    <AppShell1
+    <AppShellCollapsibleSidebar
       breadcrumbs={breadcrumbs}
       defaultOpen={sidebarCookie !== 'false'}
       navigation={navigation}
@@ -86,12 +86,12 @@ export function AppLayout() {
       workspaces={workspaces}
     >
       <Outlet />
-    </AppShell1>
+    </AppShellCollapsibleSidebar>
   )
 }
 ```
 
-- **Links:** every link renders through `renderLink`, so your router owns navigation. `AppShell2` and `AppShell4` also take `onNavigate` for the ⌘K search, which navigates from code.
+- **Links:** every link renders through `renderLink`, so your router owns navigation. `AppShellFloatingSidebar` and `AppShellSectionRail` also take `onNavigate` for the ⌘K search, which navigates from code.
 - **Sidebar state:** COSS writes the `sidebar_state` cookie on every toggle. Read it on the server or in the loader and pass `defaultOpen`, or control the sidebar with `open` and `onOpenChange`.
 - **Theme:** the account menu shows Light, Dark and System only when you pass `theme` and `onThemeChange`. The block never applies a theme.
 - **Texts:** every text the block owns is in `labels`, with pt-BR defaults.
@@ -100,12 +100,12 @@ export function AppLayout() {
 
 ## Catalog
 
-### Application / Shell
+### Application / App Shell
 
-- **[AppShell1](?path=/docs/blocks-application-shell-appshell1--doc)**, `npx @tc96/cli add app-shell-1`: sidebar that collapses to an icon rail, with workspace switcher, grouped navigation with nested items, counters and pinned items with their own menu, account menu and a breadcrumb header.
-- **[AppShell2](?path=/docs/blocks-application-shell-appshell2--doc)**, `npx @tc96/cli add app-shell-2`: floating sidebar with a ⌘K page search under the workspace switcher.
-- **[AppShell3](?path=/docs/blocks-application-shell-appshell3--doc)**, `npx @tc96/cli add app-shell-3`: inset sidebar with projects and progress rings, a usage panel, and a notifications popover in the header.
-- **[AppShell4](?path=/docs/blocks-application-shell-appshell4--doc)**, `npx @tc96/cli add app-shell-4`: icon rail of sections beside the navigation of the active section, with ⌘K search, notifications and a Create action in the header.
+- **[AppShellCollapsibleSidebar](?path=/story/blocks-application-app-shell--collapsible-sidebar)**, `npx @tc96/cli add app-shell-collapsible-sidebar`: sidebar that collapses to an icon rail, with workspace switcher, grouped navigation with nested items, counters and pinned items with their own menu, account menu and a breadcrumb header.
+- **[AppShellFloatingSidebar](?path=/story/blocks-application-app-shell--floating-sidebar)**, `npx @tc96/cli add app-shell-floating-sidebar`: floating sidebar with a ⌘K page search under the workspace switcher.
+- **[AppShellInsetSidebar](?path=/story/blocks-application-app-shell--inset-sidebar)**, `npx @tc96/cli add app-shell-inset-sidebar`: inset sidebar with projects and progress rings, a usage panel, and a notifications popover in the header.
+- **[AppShellSectionRail](?path=/story/blocks-application-app-shell--section-rail)**, `npx @tc96/cli add app-shell-section-rail`: icon rail of sections beside the navigation of the active section, with ⌘K search, notifications and a Create action in the header.
 
 ### Auth
 

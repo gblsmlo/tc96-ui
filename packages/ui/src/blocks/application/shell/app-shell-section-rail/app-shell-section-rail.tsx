@@ -25,7 +25,8 @@ import { UserMenu } from '../shared/user-menu'
 import { WorkspaceSwitcher } from '../shared/workspace-switcher'
 import { SectionRail, type ShellSection } from './section-rail'
 
-export interface AppShell4Props extends Omit<AppShellBaseProps, 'navigation'> {
+export interface AppShellSectionRailProps
+  extends Omit<AppShellBaseProps, 'navigation'> {
   /**
    * Notifications listed by the bell in the header; without them the bell is not rendered.
    */
@@ -51,7 +52,7 @@ const sidebarWidth = {
 /**
  * An application shell with two sidebars: an icon rail of sections and a second sidebar with the navigation of the current section, plus search and notifications in the header. Composes COSS sidebar parts, `Separator` and the shared shell pieces. It never routes, fetches or applies a theme: the current section is controlled.
  */
-export function AppShell4({
+export function AppShellSectionRail({
   actions,
   breadcrumbs,
   children,
@@ -78,7 +79,7 @@ export function AppShell4({
   userActions,
   workspaceId,
   workspaces,
-}: Readonly<AppShell4Props>): ReactElement {
+}: Readonly<AppShellSectionRailProps>): ReactElement {
   const labels = resolveShellLabels(labelsProp)
   const active =
     sections.find((section) => section.id === sectionId) ?? sections[0]

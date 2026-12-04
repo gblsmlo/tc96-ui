@@ -1464,10 +1464,10 @@
     "wizardStepStatus",
     "wizardStepStatuses"
   ],
-  "block:app-shell-1": [
-    "AppShell1",
-    "AppShell1Props",
+  "block:app-shell-collapsible-sidebar": [
     "AppShellBaseProps",
+    "AppShellCollapsibleSidebar",
+    "AppShellCollapsibleSidebarProps",
     "ShellAction",
     "ShellBreadcrumbItem",
     "ShellLabels",
@@ -1480,10 +1480,10 @@
     "ShellUser",
     "ShellWorkspace"
   ],
-  "block:app-shell-2": [
-    "AppShell2",
-    "AppShell2Props",
+  "block:app-shell-floating-sidebar": [
     "AppShellBaseProps",
+    "AppShellFloatingSidebar",
+    "AppShellFloatingSidebarProps",
     "ShellAction",
     "ShellBreadcrumbItem",
     "ShellLabels",
@@ -1496,10 +1496,10 @@
     "ShellUser",
     "ShellWorkspace"
   ],
-  "block:app-shell-3": [
-    "AppShell3",
-    "AppShell3Props",
+  "block:app-shell-inset-sidebar": [
     "AppShellBaseProps",
+    "AppShellInsetSidebar",
+    "AppShellInsetSidebarProps",
     "ShellAction",
     "ShellBreadcrumbItem",
     "ShellLabels",
@@ -1515,9 +1515,9 @@
     "ShellUser",
     "ShellWorkspace"
   ],
-  "block:app-shell-4": [
-    "AppShell4",
-    "AppShell4Props",
+  "block:app-shell-section-rail": [
+    "AppShellSectionRail",
+    "AppShellSectionRailProps",
     "ShellAction",
     "ShellBreadcrumbItem",
     "ShellLabels",

@@ -13,6 +13,9 @@ export type {
   ShellUser,
   ShellWorkspace,
 } from '../shared/types'
-export { AppShell3, type AppShell3Props } from './app-shell-3'
+export {
+  AppShellInsetSidebar,
+  type AppShellInsetSidebarProps,
+} from './app-shell-inset-sidebar'
 export type { ShellProject } from './project-nav'
 export type { ShellUsage } from './usage-card'

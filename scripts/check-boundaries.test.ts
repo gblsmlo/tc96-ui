@@ -91,7 +91,7 @@ test('lets blocks depend on patterns and ui', async () => {
 test('rejects patterns depending on blocks', async () => {
   const result = await workspace({
     'packages/ui/src/patterns/a.ts':
-      "import { AppShell1 } from '@tc96/ui/blocks/application/shell/app-shell-1'\n",
+      "import { AppShellCollapsibleSidebar } from '@tc96/ui/blocks/application/shell/app-shell-collapsible-sidebar'\n",
   })
   expect(result.status).not.toBe(0)
   expect(result.stderr).toContain('patterns cannot depend on blocks')
@@ -108,9 +108,9 @@ test('rejects blocks depending on the registry', async () => {
 
 test("lets a block depend on its own folder and its group's shared", async () => {
   const result = await workspace({
-    'packages/ui/src/blocks/application/shell/app-shell-1/app-shell-1.tsx':
+    'packages/ui/src/blocks/application/shell/app-shell-collapsible-sidebar/app-shell-collapsible-sidebar.tsx':
       "import { nav } from './nav'\nimport { labels } from '../shared/labels'\nexport const page = [nav, labels]\n",
-    'packages/ui/src/blocks/application/shell/app-shell-1/nav.ts':
+    'packages/ui/src/blocks/application/shell/app-shell-collapsible-sidebar/nav.ts':
       'export const nav = []\n',
     'packages/ui/src/blocks/application/shell/shared/labels.ts':
       'export const labels = {}\n',
@@ -162,7 +162,7 @@ test("lets a grouped block depend on its category's shared", async () => {
 
 test("rejects a grouped block depending on another category's shared", async () => {
   const result = await workspace({
-    'packages/ui/src/blocks/application/shell/app-shell-1/app-shell-1.tsx':
+    'packages/ui/src/blocks/application/shell/app-shell-collapsible-sidebar/app-shell-collapsible-sidebar.tsx':
       "import { frame } from '../../../data/shared/grid/grid-frame'\nexport const page = frame\n",
     'packages/ui/src/blocks/data/shared/grid/grid-frame.ts':
       'export const frame = {}\n',
@@ -175,20 +175,20 @@ test("rejects a grouped block depending on another category's shared", async () 
 
 test('rejects a block depending on another block of its group', async () => {
   const result = await workspace({
-    'packages/ui/src/blocks/application/shell/app-shell-2/app-shell-2.tsx':
-      "import { page } from '../app-shell-1/app-shell-1'\nexport const next = page\n",
-    'packages/ui/src/blocks/application/shell/app-shell-1/app-shell-1.tsx':
+    'packages/ui/src/blocks/application/shell/app-shell-floating-sidebar/app-shell-floating-sidebar.tsx':
+      "import { page } from '../app-shell-collapsible-sidebar/app-shell-collapsible-sidebar'\nexport const next = page\n",
+    'packages/ui/src/blocks/application/shell/app-shell-collapsible-sidebar/app-shell-collapsible-sidebar.tsx':
       'export const page = 1\n',
   })
   expect(result.status).not.toBe(0)
   expect(result.stderr).toContain(
-    'a block cannot depend on packages/ui/src/blocks/application/shell/app-shell-1/app-shell-1.tsx',
+    'a block cannot depend on packages/ui/src/blocks/application/shell/app-shell-collapsible-sidebar/app-shell-collapsible-sidebar.tsx',
   )
 })
 
 test("rejects a block depending on another group's shared", async () => {
   const result = await workspace({
-    'packages/ui/src/blocks/application/shell/app-shell-1/app-shell-1.tsx':
+    'packages/ui/src/blocks/application/shell/app-shell-collapsible-sidebar/app-shell-collapsible-sidebar.tsx':
       "import { labels } from '../../settings/shared/labels'\nexport const page = labels\n",
     'packages/ui/src/blocks/application/settings/shared/labels.ts':
       'export const labels = {}\n',
@@ -252,7 +252,7 @@ test("rejects a block of a category without groups depending on another category
 
 test("rejects a grouped block depending on a category's shared without groups", async () => {
   const result = await workspace({
-    'packages/ui/src/blocks/application/shell/app-shell-1/app-shell-1.tsx':
+    'packages/ui/src/blocks/application/shell/app-shell-collapsible-sidebar/app-shell-collapsible-sidebar.tsx':
       "import { labels } from '../../../auth/shared/labels'\nexport const page = labels\n",
     'packages/ui/src/blocks/auth/shared/labels.ts':
       'export const labels = {}\n',

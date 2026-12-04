@@ -1,13 +1,13 @@
 {
-  "name": "app-shell-1",
+  "name": "app-shell-collapsible-sidebar",
   "type": "registry:block",
   "dependencies": [],
   "registryDependencies": ["@ui/sidebar"],
   "files": [
     {
-      "path": "blocks/application/shell/app-shell-1/index.ts",
+      "path": "blocks/application/shell/app-shell-collapsible-sidebar/index.ts",
       "type": "registry:file",
-      "content": "import { sidebar } from \"@tc96/ui/sidebar\"\nexport const AppShell1 = sidebar\n"
+      "content": "import { sidebar } from \"@tc96/ui/sidebar\"\nexport const AppShellCollapsibleSidebar = sidebar\n"
     }
   ]
 }

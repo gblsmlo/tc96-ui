@@ -32,13 +32,13 @@ import type {
   ShellSettings,
   ShellUser,
   ShellWorkspace,
-} from '@tc96/ui/blocks/application/shell/app-shell-1'
+} from '@tc96/ui/blocks/application/shell/app-shell-collapsible-sidebar'
 import type {
   ShellNotification,
   ShellProject,
   ShellUsage,
-} from '@tc96/ui/blocks/application/shell/app-shell-3'
-import type { ShellSection } from '@tc96/ui/blocks/application/shell/app-shell-4'
+} from '@tc96/ui/blocks/application/shell/app-shell-inset-sidebar'
+import type { ShellSection } from '@tc96/ui/blocks/application/shell/app-shell-section-rail'
 import { Button } from '@tc96/ui/button'
 import { Input } from '@tc96/ui/input'
 import {
@@ -218,7 +218,7 @@ export function ShellHeaderActions(): ReactElement {
   return (
     <Button size="sm">
       <PlusIcon aria-hidden="true" />
-      Novo negócio
+      <span className="max-sm:sr-only">Novo negócio</span>
     </Button>
   )
 }
