@@ -12,27 +12,18 @@ import { type ReactElement, useState } from 'react'
 
 export interface Signup3PasswordFieldProps {
   /** Accessible label of the button that hides the password. */
-  /** Accessible label of the button that hides the password. */
   hideLabel: string
   /** Label of the field. */
-  /** Visible label. */
   label: string
-  /** Minimum length the browser enforces. */
   /** Minimum length the browser enforces. */
   minLength?: number
   /**
    * Name of the form field, which is also the key of its value and of its
    * `fieldErrors` entry.
    */
-  /**
-   * Name of the form field, which is also the key of its value and of its
-   * `fieldErrors` entry.
-   */
   name: string
   /** Placeholder text of the input. */
-  /** Placeholder text of the input. */
   placeholder?: string
-  /** Accessible label of the button that reveals the password. */
   /** Accessible label of the button that reveals the password. */
   showLabel: string
 }

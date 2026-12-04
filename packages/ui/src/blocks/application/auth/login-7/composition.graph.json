@@ -99,5 +99,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-auth-login-login7--default"
+  "reference": "blocks-application-auth-login--footer-links"
 }

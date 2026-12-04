@@ -89,5 +89,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-auth-register-register1--default"
+  "reference": "blocks-application-auth-signup--card"
 }

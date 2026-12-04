@@ -12,39 +12,26 @@ import type { ReactElement, ReactNode, Ref } from 'react'
 
 export interface AuthCardProps {
   /** Ref of the error Alert, which the block focuses when `error` appears. */
-  /** Ref of the error Alert, which the block focuses when `error` appears. */
   alertRef?: Ref<HTMLDivElement>
-  /** Content rendered inside the component. */
   /** Form and other content of the card. */
   children?: ReactNode
-  /** Text under the title. */
   /** Text under the title. */
   description?: ReactNode
   /**
    * Message shown in an error Alert above the form; the first invalid control
    * or the alert takes focus when it appears.
    */
-  /**
-   * Message shown in an error Alert above the form; the first invalid control
-   * or the alert takes focus when it appears.
-   */
   error?: string
-  /** Title of the error Alert. */
   /** Title of the error Alert. */
   errorTitle: string
   /** Content below the card, such as the link to sign up. */
-  /** Content below the card, such as the link to sign up. */
   footer?: ReactNode
-  /** Brand mark rendered above the title. */
   /** Brand mark rendered above the title. */
   logo?: ReactNode
   /** Content rendered below the card, such as a terms notice. */
-  /** Content rendered below the card, such as a terms notice. */
   notice?: ReactNode
   /** Heading of the card. */
-  /** Heading of the page. */
   title: ReactNode
-  /** Ref of the heading, which the block focuses after a state change. */
   /** Ref of the heading, which the block focuses after a state change. */
   titleRef?: Ref<HTMLDivElement>
 }

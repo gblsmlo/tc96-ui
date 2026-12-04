@@ -6,12 +6,7 @@ import type { Login10Labels, Login10Testimonial } from './types'
 
 export interface Login10TestimonialsProps {
   /** Labels of the testimonial selector, already resolved with their defaults. */
-  /**
-   * Overrides the default (Portuguese) labels; a key left out keeps its
-   * default.
-   */
   labels: Pick<Login10Labels, 'showTestimonial' | 'testimonials'>
-  /** Testimonials the aside rotates through. */
   /** Testimonials the aside rotates through. */
   testimonials: readonly Login10Testimonial[]
 }

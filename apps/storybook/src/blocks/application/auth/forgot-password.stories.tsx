@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ForgotPassword1 } from '@tc96/ui/blocks/application/auth/forgot-password-1'
+import { ForgotPassword2 } from '@tc96/ui/blocks/application/auth/forgot-password-2'
 import { fn } from 'storybook/test'
-import { authLogo } from '../fixtures/auth-data'
+import { authLogo } from './fixtures/auth-data'
 
 const meta = {
   args: {
@@ -12,13 +13,17 @@ const meta = {
   },
   component: ForgotPassword1,
   parameters: { layout: 'fullscreen' },
-  title: 'Blocks/Application/Auth/ForgotPassword/ForgotPassword1',
+  subcomponents: { ForgotPassword2 },
+  title: 'Blocks/Application/Auth/ForgotPassword',
 } satisfies Meta<typeof ForgotPassword1>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  name: 'ForgotPassword1',
+export const Card: Story = {}
+
+export const Minimal: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => <ForgotPassword2 onSubmit={() => undefined} />,
 }
