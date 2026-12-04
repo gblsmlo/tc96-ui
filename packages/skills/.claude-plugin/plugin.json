@@ -1,0 +1,5 @@
+{
+  "name": "tc96-ui",
+  "description": "Install tc96-ui blocks into a consumer monorepo and wire them to the consumer's own logic.",
+  "version": "0.1.0"
+}
