@@ -109,28 +109,40 @@ export function AppLayout() {
 
 ### Auth
 
-Nine pages of the sign in flow, in `Blocks/Application/Auth`, installed under `application/auth/`. Each one is a whole page: it renders the `main` and centers the card in the window (the numbered `-1` pages also put your `logo` above it), so you only mount it on the route and never wrap it in another `main`.
+Twenty-one pages of the sign in flow, installed under `application/auth/` and documented in one Storybook page per flow: `Login`, `Signup`, `ForgotPassword`, `ResetPassword`, `Otp` and `MagicLink`, under `Blocks/Application/Auth`. Each block is a story named by its layout (`Card`, `Minimal`, `MediaPanel`...). `Login`, `Signup` and `ResetPassword` end with a `Playground` whose `frame` control switches between the card and the two-pane block. Each block is a whole page: it renders the `main`, so you only mount it on the route and never wrap it in another `main`.
 
-| Block | Install | What it is |
-| --- | --- | --- |
-| **[Login1](?path=/story/blocks-application-auth-login--card)** | `npx @tc96/cli add login-1` | e-mail and password with a show and hide toggle, "remember me", links to recover the password and to sign up, optional providers |
-| **[Login2](?path=/story/blocks-application-auth-login--minimal)** | `npx @tc96/cli add login-2` | the minimal sign in: e-mail, password with a show and hide toggle and the submit button, with no "remember me", links, providers or logo |
-| **[Otp1](?path=/story/blocks-application-auth-otp--card)** | `npx @tc96/cli add otp-1` | one input per digit and a Verificar button that is the only way to send the code, with an optional resend whose countdown is yours |
-| **[Signup1](?path=/story/blocks-application-auth-signup--card)** | `npx @tc96/cli add signup-1` | name, e-mail, new password with live feedback and a confirmation, optional providers, and a terms notice that is only links |
-| **[Signup2](?path=/story/blocks-application-auth-signup--minimal)** | `npx @tc96/cli add signup-2` | the minimal sign up: name, e-mail, new password with live feedback and a confirmation, and the submit button, with no providers, terms notice, links or logo |
-| **[ResetPassword1](?path=/story/blocks-application-auth-resetpassword--card)** | `npx @tc96/cli add reset-password-1` | new password with live feedback and a confirmation, and the way back to sign in; the reset token stays in your app |
-| **[ResetPassword2](?path=/story/blocks-application-auth-resetpassword--link-countdown)** | `npx @tc96/cli add reset-password-2` | `ResetPassword1` with a validity timer you control: the time left above the form, and an expired state with a request for a new link |
-| **[ForgotPassword1](?path=/story/blocks-application-auth-forgotpassword--card)** | `npx @tc96/cli add forgot-password-1` | an e-mail field that asks for the reset link, and a confirmation that replaces the form when you pass `sent`, with a resend and the way back to sign in |
-| **[ForgotPassword2](?path=/story/blocks-application-auth-forgotpassword--minimal)** | `npx @tc96/cli add forgot-password-2` | the minimal forgot password: the e-mail field and a confirmation that replaces the form when you pass `sent`, with no resend, link back or logo |
+| Flow | Block | Install | What it is |
+| --- | --- | --- | --- |
+| Login | **[Login1](?path=/story/blocks-application-auth-login--card)** | `npx @tc96/cli add login-1` | e-mail and password with a show and hide toggle, "remember me", links to recover the password and to sign up, optional providers |
+| Login | **[Login2](?path=/story/blocks-application-auth-login--minimal)** | `npx @tc96/cli add login-2` | the minimal sign in: e-mail, password with a show and hide toggle and the submit button, with no "remember me", links, providers or logo |
+| Login | **[Login3](?path=/story/blocks-application-auth-login--split-screen)** | `npx @tc96/cli add login-3` | the `Login1` form in two columns, with your `aside` (a testimonial, an image) beside it, hidden on small screens |
+| Login | **[Login4](?path=/story/blocks-application-auth-login--magic-link)** | `npx @tc96/cli add login-4` | an e-mail field that asks for a magic link, optional providers, and a confirmation when you pass `sent`, with a resend and a link to sign in with a password |
+| Login | **[Login5](?path=/story/blocks-application-auth-login--method-picker)** | `npx @tc96/cli add login-5` | a list of sign in methods (passkey, SSO, e-mail) that moves to e-mail and password when the e-mail method is chosen |
+| Login | **[Login6](?path=/story/blocks-application-auth-login--media-panel)** | `npx @tc96/cli add login-6` | two panes without a card: the form with providers below it, and your `media` beside it, hidden on small screens |
+| Login | **[Login7](?path=/story/blocks-application-auth-login--footer-links)** | `npx @tc96/cli add login-7` | a centered card with providers and a row of `footerLinks` under the page |
+| Login | **[Login8](?path=/story/blocks-application-auth-login--magic-link-media)** | `npx @tc96/cli add login-8` | a magic link form with stacked providers in two panes, with your `media` on the other side; no sent state |
+| Login | **[Login9](?path=/story/blocks-application-auth-login--magic-link-testimonial)** | `npx @tc96/cli add login-9` | a magic link form in two panes, with a testimonial (quote, rating, author) and a brand row on the other side |
+| Login | **[Login10](?path=/story/blocks-application-auth-login--testimonial-carousel)** | `npx @tc96/cli add login-10` | the form with providers, links and a footer, beside a testimonial carousel that moves only when the user picks a testimonial, hidden below `lg` |
+| Signup | **[Signup1](?path=/story/blocks-application-auth-signup--card)** | `npx @tc96/cli add signup-1` | name, e-mail, new password with live feedback and a confirmation, optional providers, and a terms notice that is only links |
+| Signup | **[Signup2](?path=/story/blocks-application-auth-signup--minimal)** | `npx @tc96/cli add signup-2` | the minimal sign up: name, e-mail, new password with live feedback and a confirmation, and the submit button, with no providers, terms notice, links or logo |
+| Signup | **[Signup3](?path=/story/blocks-application-auth-signup--trial)** | `npx @tc96/cli add signup-3` | a trial sign up: a heading column with a badge and a brand row, beside a card with providers, e-mail, password and the terms notice |
+| Signup | **[Signup6](?path=/story/blocks-application-auth-signup--media-panel)** | `npx @tc96/cli add signup-6` | the `Signup1` form in two panes, with providers and the terms notice below it, and your `media` beside it |
+| ForgotPassword | **[ForgotPassword1](?path=/story/blocks-application-auth-forgotpassword--card)** | `npx @tc96/cli add forgot-password-1` | an e-mail field that asks for the reset link, and a confirmation that replaces the form when you pass `sent`, with a resend and the way back to sign in |
+| ForgotPassword | **[ForgotPassword2](?path=/story/blocks-application-auth-forgotpassword--minimal)** | `npx @tc96/cli add forgot-password-2` | the minimal forgot password: the e-mail field and a confirmation that replaces the form when you pass `sent`, with no resend, link back or logo |
+| ResetPassword | **[ResetPassword1](?path=/story/blocks-application-auth-resetpassword--card)** | `npx @tc96/cli add reset-password-1` | new password with live feedback and a confirmation, and the way back to sign in; the reset token stays in your app |
+| ResetPassword | **[ResetPassword2](?path=/story/blocks-application-auth-resetpassword--link-countdown)** | `npx @tc96/cli add reset-password-2` | `ResetPassword1` with a validity timer you control: the time left above the form, and an expired state with a request for a new link |
+| ResetPassword | **[ResetPassword6](?path=/story/blocks-application-auth-resetpassword--media-panel)** | `npx @tc96/cli add reset-password-6` | the `ResetPassword1` form in two panes, with your `media` beside it |
+| Otp | **[Otp1](?path=/story/blocks-application-auth-otp--card)** | `npx @tc96/cli add otp-1` | one input per digit and a Verificar button that is the only way to send the code, with an optional resend whose countdown is yours |
+| MagicLink | **[MagicLink6](?path=/story/blocks-application-auth-magiclink--media-panel)** | `npx @tc96/cli add magic-link-6` | a magic link form with providers in two panes, with your `media` beside it, a link to sign up, and a confirmation when you pass `sent`, with a resend and a way to use another e-mail |
 
-All nine share one contract:
+All of them share one contract:
 
 - **Controlled:** you pass `pending`, `error` and `fieldErrors`, and the block keeps only interaction state (password visibility, the typed password for the feedback). It never fetches, keeps a session, reads a cookie or imports an auth provider.
 - **`onSubmit(values)`:** it runs only after the native constraints pass and never while `pending`; the values are typed per block (`{ email, password, remember }`, `{ email, password }`, `{ code }`, `{ password }`...). The password confirmation is checked by the block and never sent.
 - **Links:** every link renders through `renderLink(href)` and only when you pass its `href` (`loginHref`, `signupHref`, `forgotPasswordHref`, `termsHref`...); without `renderLink` it is a plain `a`. `Login2`, `Signup2` and `ForgotPassword2` have no links, so they take no `renderLink`, `logo` or `href`.
 - **Texts:** every text the block owns is in `labels`, with pt-BR defaults.
 - **Timers are yours:** the resend countdown (`resendIn`) and the link validity (`expiresIn`, `requestNewLinkIn`) are numbers you count down and pass in; no block runs a timer, and a visible countdown is never read by a screen reader every second.
-- **State you decide:** `ForgotPassword1` and `ForgotPassword2` show its confirmation only when you pass `sent`, and `ResetPassword2` its expired state only when `expiresIn` reaches zero; focus moves to the new title on that change, never on mount.
+- **State you decide:** `ForgotPassword1`, `ForgotPassword2`, `Login4` and `MagicLink6` show their confirmation only when you pass `sent`, and `ResetPassword2` its expired state only when `expiresIn` reaches zero; focus moves to the new title on that change, never on mount.
 
 ### Application / Flow
 
