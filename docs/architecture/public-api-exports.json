@@ -175,6 +175,10 @@
     "ChecklistProps",
     "ChecklistVariant"
   ],
+  "checkbox-card": [
+    "CheckboxCard",
+    "CheckboxCardProps"
+  ],
   "record-dialog": [
     "RecordDialog",
     "RecordDialogBarShell",
@@ -705,6 +709,8 @@
     "ChatsPanelSkeletonProps",
     "ChatsPanelSkeletonWidth",
     "ChatsPanelVariant",
+    "CheckboxCard",
+    "CheckboxCardProps",
     "Checklist",
     "ChecklistDensity",
     "ChecklistItem",
@@ -780,6 +786,7 @@
     "DataGridCellVariant",
     "DataGridColumn",
     "DataGridColumnDef",
+    "DataGridColumnMenuLabels",
     "DataGridColumnMeta",
     "DataGridColumnType",
     "DataGridColumnTypeIcon",
