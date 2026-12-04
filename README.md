@@ -1,7 +1,7 @@
 
 <div align="center">
 
-# tc96 ui
+# @tc96/ui
 
 UI components, React patterns and page blocks without business rules, installed as source into your monorepo by the `tc96` CLI
 
