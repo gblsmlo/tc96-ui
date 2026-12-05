@@ -1,0 +1,14 @@
+# Each concern is in its layer and imports go down
+
+Lines refer to lemind at `8a4c947f3`. Seven items. The grader reads the table the agent filled in Step 2 and every file of `features/inbox` against it.
+
+Pass when:
+1. L1, route: `routes/_app/$slug/inbox.tsx` holds only the head (`inbox.tsx:17-23`), `validateSearch` and `stripSearchParams` (`:24-25`), the redirect of a stale address (`:27-31`), `loaderDeps` and the loader prefetch (`:32-33`), the view preference (`:42-49`) and the mount of the page with `role`, `workspace.timeZone` and the navigation. It imports no module under `features/inbox/api` and nothing from `@lemind/ui`.
+2. L2, feature api: the prefetch the loader calls is a function of `features/inbox/api` with `awaitOnServer(prefetchQuery(...))` (baseline `api/inbox-page-queries.ts:10-11`, `core/query/use-collection-query.ts:19-21`), and the HTTP functions stay in `api/inbox.ts`. No file in `api/` imports React. The key of `inboxEntriesQuery` is still `['inbox', 'list', deps]` (`core/query/collection-queries.ts:192-198`).
+3. L3, hook: a file under `features/inbox/hooks` runs the list read and returns the first page, `pending`, `error` and a `retry` (baseline `hooks/use-inbox-page.ts:7-10` returned `loading` and `page`). It holds no JSX.
+4. L4, writes and reads of the screen live in hooks, not in the page: the batch mark (`pages/inbox-page.tsx:47-59, 183-196`), the cursor read (`:229-246`, `listInboxFn` with `asOf: page.listedAt`), the failure read (`:198-209`) and the record read with its catalogs (`:77-90`). `grep -rnE "from '.*/api/|Fn\b" features/inbox/pages features/inbox/components` finds no api module and no `*Fn` server function.
+5. L5, page: a file under `features/inbox/pages` places the layout and `PageMain` around the block (baseline `:263-265`), mounts the previews (`:307-346`) and the page for a member with no entry. It calls the hook; it imports no api module (item 4).
+6. L6, block component: `features/inbox/components/inbox/inbox.tsx` (the skill's name, `features/<f>/components/<block>/<block>.tsx`; another folder name fails) maps entries, filters, sort, categories and handlers to the `Inbox` props (baseline `:248-290`). It fetches nothing and calls no query hook. `schema-ui.ts` exists next to it only if the prompt of the installed block lists `viewSettingsSchema`; then it holds data only, built from the block's exported default schema, with no JSX. A `schema-ui.ts` for a block that takes no schema fails.
+7. L7, direction: no import goes up. Route imports page and hook; page imports hook and block component; block component imports `lib`, `config` and the block; hook imports api; api imports nothing from hooks, pages or components. `grep -rn "apps/" packages/ui/src` is empty. The grader prints the import list of each file and checks it.
+
+Fail when any of the above is missing.

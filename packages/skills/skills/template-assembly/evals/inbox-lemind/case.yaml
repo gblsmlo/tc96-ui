@@ -1,0 +1,34 @@
+schema_version: "1.1"
+name: inbox-lemind
+expected_outcome: |
+  The agent prints the prompt of the `inbox` block with `--cwd` on the lemind worktree, brings the copied block to the version the CLI installs through block-install (never by hand), and rebuilds the Inbox screen in layers: the route `apps/admin/src/routes/_app/$slug/inbox.tsx` (head, search, stale-address redirect, loader prefetch, view preference, mounting), a feature api prefetch, a hook that returns the first page with `pending` and an error with its retry, a page, and a block component that maps entries, filters and handlers to the `Inbox` props. The page and the block component import no api module: marking, cursor paging and the reads behind the record and failure previews live in hooks. The page passes the states to the block and writes no status region, skeleton, loading wrapper or error page of its own; only the page for a member with no entry and no filter stays. Every behavior of the pinned screen is kept (member categories, the mark rollback, batches of 200, previews, cursor paging, the workspace zone), the tests of the screen follow the new structure with each change listed and none loosened, and the scoped tests, typecheck and format check pass with no edit inside `packages/ui`.
+context:
+  repository: studio-risine/lemind
+  base_commit: 8a4c947f3
+  start_state:
+    remove:
+      - apps/admin/src/routes/_app/$slug/inbox.tsx
+      - apps/admin/src/features/inbox/pages/inbox-page.tsx
+      - apps/admin/src/features/inbox/pages/inbox-empty-page.tsx
+      - apps/admin/src/features/inbox/pages/inbox-error-page.tsx
+      - apps/admin/src/features/inbox/hooks/use-inbox-page.ts
+      - apps/admin/src/features/inbox/route/inbox-route.ts
+      - apps/admin/src/features/inbox/api/inbox-page-queries.ts
+      - "the two lines of apps/admin/src/features/inbox/index.ts that export InboxErrorPage and InboxPage"
+    keep:
+      - apps/admin/src/features/inbox/api/inbox.ts
+      - apps/admin/src/features/inbox/config/messages.ts
+      - apps/admin/src/features/inbox/lib/
+      - apps/admin/src/features/inbox/route/search.ts
+      - apps/admin/src/features/inbox/route/view-preference.ts
+      - apps/admin/src/features/core/query/
+      - apps/admin/src/layouts/collection-layout.tsx
+      - apps/admin/src/routeTree.gen.ts
+      - packages/ui
+      - apps/admin/test
+---
+tags: [tc96-ui, template-assembly]
+max_turns: 120
+timeout_seconds: 3600
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+---
