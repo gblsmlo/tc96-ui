@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Agenda, agendaWindow } from '@tc96/ui/blocks/data/agenda'
-import { fn } from 'storybook/test'
+import { expect, fn, within } from 'storybook/test'
 import {
   agendaAnchor,
   agendaNow,
@@ -42,4 +42,26 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   name: 'Agenda',
+}
+
+export const DeadlinesHaveNoDragHandle: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(
+      await canvas.findByRole('button', {
+        name: 'Mover Atualizar planilha de custos',
+      }),
+    ).toBeInTheDocument()
+    await expect(
+      canvas.queryByRole('button', {
+        name: 'Mover Pagar fatura do fornecedor de TI',
+      }),
+    ).toBeNull()
+    await expect(
+      canvas.queryByRole('button', {
+        name: 'Mover Entrega da declaração anual',
+      }),
+    ).toBeNull()
+  },
 }
