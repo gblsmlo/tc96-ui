@@ -1,3 +1,4 @@
+import { BankIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { financeRecordDialogLabelsPtBr } from '@tc96/ui/blocks/application/record-dialog/finance'
 import type { RecordPreview6Record } from '@tc96/ui/blocks/application/record-preview/record-preview-6'
@@ -72,6 +73,20 @@ const meta = {
     timeZone: financeRecordDialogTimeZone,
     today: financeRecordDialogToday,
     total: entries.length,
+    shell: {
+      onSignOut: fn(),
+      onWorkspaceChange: fn(),
+      user: { email: 'rafael@risine.example', name: 'Rafael Lima' },
+      workspaceId: 'finance',
+      workspaces: [
+        {
+          description: 'Financeiro',
+          id: 'finance',
+          logo: <BankIcon aria-hidden="true" />,
+          name: 'Risine Finance',
+        },
+      ],
+    },
   },
   component: EntriesTemplate,
   parameters: { layout: 'fullscreen' },
