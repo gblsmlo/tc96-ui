@@ -17,6 +17,8 @@ import { useEffect } from 'react'
 import { DndProvider } from 'react-dnd'
 import { HTML5Backend } from 'react-dnd-html5-backend'
 
+const dndContext = () => (typeof window === 'undefined' ? undefined : window)
+
 export interface BlockDragLabels {
   handle: string
   selection: string
@@ -201,7 +203,9 @@ export const blockDragPlugins = (label: string, selectionLabel: string) => [
     render: {
       aboveNodes: blockDraggable(label),
       aboveSlate: ({ children }) => (
-        <DndProvider backend={HTML5Backend}>{children}</DndProvider>
+        <DndProvider backend={HTML5Backend} context={dndContext()}>
+          {children}
+        </DndProvider>
       ),
     },
   }),
