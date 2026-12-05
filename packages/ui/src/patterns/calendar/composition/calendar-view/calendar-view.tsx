@@ -38,6 +38,8 @@ import type {
 export interface CalendarViewProps<TRecord = unknown> {
   /** Instante de referência; a view projeta o período visível no `timeZone`. */
   anchor: Date
+  /** Whether a record can be moved or resized. A record it rejects gets no drag handle and no resize edges. Defaults to every record while `onRecordReschedule` is set. */
+  canRescheduleRecord?: (record: TRecord) => boolean
   /** Só `getKey`, `getLabel` e `items` são lidos — data não é dimensão de agrupamento estática. */
   collection: CollectionDefinition<TRecord>
   /** Nome acessível do arraste ("Mover {label}"). Default: `collection.getLabel`. */
@@ -82,6 +84,7 @@ export interface CalendarViewProps<TRecord = unknown> {
 /** Controlled calendar of day, week or month over a collection of records, with drag to reschedule, resize, slot selection and a "now" line. Never fetches or persists: it reports changes. */
 export function CalendarView<TRecord>({
   anchor,
+  canRescheduleRecord,
   collection,
   getRecordLabel,
   getRecordSchedule,
@@ -165,8 +168,10 @@ export function CalendarView<TRecord>({
   ) => {
     const dateKey = calendarDateKey(segment.date)
     const label = resolveLabel(segment.record)
+    const reschedulable =
+      dragEnabled && (canRescheduleRecord?.(segment.record) ?? true)
     const schedule =
-      dragEnabled && placement === 'time-grid' && !segment.isAllDay
+      reschedulable && placement === 'time-grid' && !segment.isAllDay
         ? resolveSchedule(segment.record)
         : null
     const resizable = schedule?.end != null
@@ -198,7 +203,7 @@ export function CalendarView<TRecord>({
     return (
       <DraggableCalendarItem
         className={placement === 'time-grid' ? 'h-full' : undefined}
-        disabled={!dragEnabled}
+        disabled={!reschedulable}
         dragLabel={`Mover ${label}`}
         dragType={segment.isAllDay ? 'calendar-item-all-day' : 'calendar-item'}
         id={createCalendarRecordDragId(segment.recordKey, dateKey)}

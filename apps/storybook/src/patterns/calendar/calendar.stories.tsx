@@ -463,6 +463,39 @@ export const ResizesWithTheKeyboard: Story = {
   },
 }
 
+export const RejectedRecordHasNoHandle: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onRecordReschedule: fn() },
+  render: ({ onRecordReschedule }) => (
+    <CalendarFrame>
+      <StatefulCalendar
+        canRescheduleRecord={(record) => record.id !== 'kickoff'}
+        initialRecords={calendarSamples}
+        mode="week"
+        onRecordReschedule={onRecordReschedule}
+      />
+    </CalendarFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(
+      canvas.queryByRole('button', { name: 'Mover Kickoff do trimestre' }),
+    ).toBeNull()
+    const kickoff = canvasElement.querySelector(
+      '[data-calendar-item-id="kickoff"]',
+    )
+    await expect(kickoff).not.toBeNull()
+    await expect(
+      kickoff?.querySelectorAll('[data-calendar-item-resize]'),
+    ).toHaveLength(0)
+    await expect(kickoff).not.toHaveAttribute('data-calendar-item-draggable')
+
+    await expect(
+      canvas.getByRole('button', { name: 'Mover Revisão do pipeline' }),
+    ).toBeInTheDocument()
+  },
+}
+
 const overflowTriggerName = /^Mostrar mais 1 item de /
 
 export const MonthOverflowListsHiddenItems: Story = {
