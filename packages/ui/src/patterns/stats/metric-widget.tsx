@@ -24,6 +24,8 @@ export interface MetricWidgetProps
   changeLabel?: ReactNode
   /** Content below the value, such as a sparkline, a meter or a breakdown. */
   children?: ReactNode
+  /** Dense layout for rows of cards: the value and the label share the first line (`2 Prazos fatais`), with the icon at its end and the trend below, in a tighter panel. It does not change the value size; use `size` for that. */
+  compact?: boolean
   /** How a numeric `value` reads. Defaults to US dollars; ignored when `value` is a node. */
   format?: AmountFormatOptions
   /** Rendered at the end of the header, such as an `IconFrame` or a period toggle. */
@@ -47,6 +49,7 @@ export function MetricWidget({
   changeLabel,
   children,
   className,
+  compact = false,
   format,
   icon,
   label,
@@ -56,55 +59,75 @@ export function MetricWidget({
   ...props
 }: Readonly<MetricWidgetProps>): ReactElement {
   const titleId = useId()
+  const valueNode =
+    typeof value === 'number' ? (
+      <Amount
+        className={cn(valueClassName, valueSizeClassName[size])}
+        dimFraction
+        value={value}
+        {...(format ? { format } : {})}
+      />
+    ) : (
+      <span
+        className={cn(valueClassName, valueSizeClassName[size], 'tabular-nums')}
+      >
+        {value}
+      </span>
+    )
+  const trendRow =
+    change === undefined && !changeLabel ? null : (
+      <div className="flex items-center gap-2 text-muted-foreground text-sm">
+        {change === undefined ? null : (
+          <TrendIndicator
+            value={change}
+            {...(changeFormat ? { format: changeFormat } : {})}
+          />
+        )}
+        {changeLabel}
+      </div>
+    )
   const card = (
     <WidgetShell
       aria-labelledby={titleId}
       className={className}
+      data-compact={compact ? '' : undefined}
       data-size={size}
       data-tone={tone}
       data-widget="metric"
       {...props}
     >
-      <CardPanel className="grid content-start gap-4 p-5">
-        <div className="flex items-center justify-between gap-3">
-          <p className="truncate text-muted-foreground text-sm" id={titleId}>
-            {label}
-          </p>
-          {icon}
-        </div>
-        <div className="grid gap-2">
-          {typeof value === 'number' ? (
-            <Amount
-              className={cn(valueClassName, valueSizeClassName[size])}
-              dimFraction
-              value={value}
-              {...(format ? { format } : {})}
-            />
-          ) : (
-            <span
-              className={cn(
-                valueClassName,
-                valueSizeClassName[size],
-                'tabular-nums',
-              )}
-            >
-              {value}
-            </span>
-          )}
-          {change === undefined && !changeLabel ? null : (
-            <div className="flex items-center gap-2 text-muted-foreground text-sm">
-              {change === undefined ? null : (
-                <TrendIndicator
-                  value={change}
-                  {...(changeFormat ? { format: changeFormat } : {})}
-                />
-              )}
-              {changeLabel}
+      {compact ? (
+        <CardPanel className="grid content-start gap-3 p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-baseline gap-2">
+              {valueNode}
+              <p
+                className="truncate text-muted-foreground text-sm"
+                id={titleId}
+              >
+                {label}
+              </p>
             </div>
-          )}
-        </div>
-        {children}
-      </CardPanel>
+            {icon}
+          </div>
+          {trendRow}
+          {children}
+        </CardPanel>
+      ) : (
+        <CardPanel className="grid content-start gap-4 p-5">
+          <div className="flex items-center justify-between gap-3">
+            <p className="truncate text-muted-foreground text-sm" id={titleId}>
+              {label}
+            </p>
+            {icon}
+          </div>
+          <div className="grid gap-2">
+            {valueNode}
+            {trendRow}
+          </div>
+          {children}
+        </CardPanel>
+      )}
     </WidgetShell>
   )
 

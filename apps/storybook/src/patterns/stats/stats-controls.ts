@@ -12,6 +12,7 @@ export type StatsFormatName = (typeof statsFormatNames)[number]
 export interface StatsControls {
   change: number
   changeLabel: string
+  compact: boolean
   format: StatsFormatName
   icon: boolean
   label: string
@@ -25,6 +26,7 @@ export interface StatsControls {
 export const statsControlArgs: StatsControls = {
   change: 0.201,
   changeLabel: 'from last month',
+  compact: false,
   format: 'currency',
   icon: false,
   label: 'Total revenue',
@@ -41,6 +43,9 @@ export const statsControlArgTypes: Partial<ArgTypes<StatsControls>> = {
   },
   changeLabel: {
     control: 'text',
+  },
+  compact: {
+    control: 'boolean',
   },
   format: {
     control: 'select',
