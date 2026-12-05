@@ -39,11 +39,13 @@ import {
   combineItems,
   isBlock,
   omitInstalled,
+  type PatternName,
   patternNames,
   prepareItem,
   type RegistryItem,
   selectItems,
 } from './manifest'
+import { promptConfig, renderPrompt } from './prompt'
 import {
   planTheme,
   readTheme,
@@ -83,6 +85,7 @@ Options:
   --overwrite     replace existing files that differ without asking.
   --force         install even when the patterns do not type-check against your components.
   --theme <name>  also install a theme. see add --theme.
+  --prompt        print the assembly prompt of each block with your aliases, without writing files.
   -h, --help      display help for command
 
 Patterns: ${patternNames.join(' ')}
@@ -158,6 +161,7 @@ async function main() {
         '--yes',
         '--preserve-existing',
         '--overwrite',
+        '--prompt',
       ].includes(argument)
     )
       flags.add(argument)
@@ -166,6 +170,17 @@ async function main() {
     else names.push(argument)
   }
   cwd = findProjectRoot(cwd)
+  if (flags.has('--prompt')) {
+    const others = [
+      ...[...flags].filter((flag) => flag !== '--prompt'),
+      ...(force ? ['--force'] : []),
+      ...(themeName ? ['--theme'] : []),
+    ]
+    if (others.length)
+      throw new Error(`--prompt cannot be combined with ${others[0]}`)
+    console.log(await blockPrompts(cwd, registryDirectory, names))
+    return
+  }
   if (themeName) {
     await installTheme(cwd, registryDirectory, themeName, flags)
     if (!names.length) return
@@ -415,6 +430,33 @@ async function main() {
     `Installed: ${selected.join(', ')}. Visual and behavioral compatibility still require consumer validation.`,
   )
 }
+async function blockPrompts(
+  cwd: string,
+  registryDirectory: string,
+  names: string[],
+) {
+  if (!names.length) throw new Error('Choose at least one block.')
+  for (const name of names) {
+    if (patternNames.includes(name as PatternName) || name === 'view')
+      throw new Error(
+        `${name} is a pattern: tc96 add ${name} writes its ASSEMBLY.md next to it. --prompt prints the prompt of a block.`,
+      )
+    if (!isBlock(name)) throw new Error(`Unknown pattern or block: ${name}`)
+  }
+  const { config, source } = await promptConfig(cwd, true)
+  const prompts = await Promise.all(
+    names.map(async (name) => {
+      const item = JSON.parse(
+        await readFile(join(registryDirectory, `${name}.json`), 'utf8'),
+      ) as RegistryItem
+      if (!item.prompt)
+        throw new Error(`${name} has no assembly prompt in this registry.`)
+      return renderPrompt(item.prompt, config, source)
+    }),
+  )
+  return prompts.join('\n\n')
+}
+
 async function installTheme(
   cwd: string,
   registryDirectory: string,

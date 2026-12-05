@@ -22,7 +22,7 @@ export function assemblyMarkdown(assembly: Assembly): string {
   return [
     `# Assemble ${own?.pattern ?? assembly.item}`,
     '',
-    `Written by \`tc96 add ${assembly.item}\`. It says which part goes inside which, and shows one complete assembly taken from the tc96-ui story \`${assembly.reference.story}\`. A later install keeps your edits to this file unless you approve the overwrite.`,
+    `Written by \`tc96 add ${assembly.item}\`. It says which part goes inside which, and shows one complete assembly as reference code, whose values are fixtures. A later install keeps your edits to this file unless you approve the overwrite.`,
     '',
     '## Parts',
     '',
