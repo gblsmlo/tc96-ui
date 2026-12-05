@@ -1,3 +1,4 @@
+import { HandshakeIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { createRecordPreview3Catalog } from '@tc96/ui/blocks/application/record-preview/record-preview-3'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
@@ -93,6 +94,20 @@ const meta = {
       timeZone: TASKS_TIME_ZONE,
     },
     previewRecords,
+    shell: {
+      onSignOut: fn(),
+      onWorkspaceChange: fn(),
+      user: { email: 'marina@risine.example', name: 'Marina Costa' },
+      workspaceId: 'sales',
+      workspaces: [
+        {
+          description: 'Time comercial',
+          id: 'sales',
+          logo: <HandshakeIcon aria-hidden="true" />,
+          name: 'Risine CRM',
+        },
+      ],
+    },
   },
   component: DealsTemplate,
   parameters: { layout: 'fullscreen' },

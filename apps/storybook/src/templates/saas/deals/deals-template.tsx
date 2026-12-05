@@ -8,29 +8,42 @@ import {
   type RecordPreview3Props,
   type RecordPreview3Record,
 } from '@tc96/ui/blocks/application/record-preview/record-preview-3'
+import {
+  AppShellInsetSidebar,
+  type AppShellInsetSidebarProps,
+  type ShellBreadcrumbItem,
+  type ShellNavGroup,
+} from '@tc96/ui/blocks/application/shell/app-shell-inset-sidebar'
 import { Crm, type CrmLeadsProps } from '@tc96/ui/blocks/data/crm'
 import { Button } from '@tc96/ui/button'
-import { PageWithSidebar } from '@tc96/ui/patterns'
-import {
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '@tc96/ui/sidebar'
+import { PageMain } from '@tc96/ui/patterns'
 import { Stack } from '@tc96/ui/stack'
 import { Text } from '@tc96/ui/text'
 import { useState } from 'react'
 
-const navigation = [
-  { href: '#deals', label: 'Negócios' },
-  { href: '#contacts', label: 'Contatos' },
-  { href: '#companies', label: 'Empresas' },
-  { href: '#activities', label: 'Atividades' },
-] as const
+const navigation: ShellNavGroup[] = [
+  {
+    items: [
+      { href: '#deals', title: 'Negócios', active: true },
+      { href: '#contacts', title: 'Contatos' },
+      { href: '#companies', title: 'Empresas' },
+      { href: '#activities', title: 'Atividades' },
+    ],
+    label: 'CRM',
+  },
+]
+
+const breadcrumbs: ShellBreadcrumbItem[] = [
+  { href: '#crm', label: 'CRM' },
+  { label: 'Negócios' },
+]
 
 export interface DealsTemplateProps {
+  /** Props of the app shell, without the navigation, the breadcrumb and the content, which the page owns. */
+  shell: Omit<
+    AppShellInsetSidebarProps,
+    'breadcrumbs' | 'children' | 'navigation'
+  >
   /** Props of the deals board and table, without `onCreate` and `onOpen`, which the page owns. */
   crm: Omit<CrmLeadsProps, 'onCreate' | 'onOpen'>
   /** Props of the quick view, without the open state, the record and the expand action, which the page owns. */
@@ -47,8 +60,8 @@ export interface DealsTemplateProps {
 }
 
 /**
- * The deals page of a sales team: `PageWithSidebar` with the CRM navigation (Negócios active), the page title and a
- * "Novo negócio" action in the header, and the `Crm` block in its `leads` context (a board with one column per stage, or a table) as content.
+ * The deals page of a sales team: `AppShellInsetSidebar` with the CRM navigation (Negócios active) and a `PageMain` whose header holds the page title and a
+ * "Novo negócio" action, and whose content is the `Crm` block in its `leads` context (a board with one column per stage, or a table).
  * Activating a deal opens `RecordPreview3` for it; the header action opens `RecordDialog3`. The page keeps only UI state
  * (the previewed deal and the dialog); every list, option and handler comes through props.
  */
@@ -58,6 +71,7 @@ export function DealsTemplate({
   onExpand,
   preview,
   previewRecords,
+  shell,
 }: Readonly<DealsTemplateProps>) {
   const [previewedId, setPreviewedId] = useState<string | null>(null)
   const [dialogOpen, setDialogOpen] = useState(false)
@@ -65,49 +79,29 @@ export function DealsTemplate({
     previewRecords.find((record) => record.id === previewedId) ?? null
 
   return (
-    <PageWithSidebar
-      header={
-        <Stack align="center" className="justify-between" direction="row">
-          <h1>
-            <Text size="lg" weight="semibold">
-              Negócios
-            </Text>
-          </h1>
-          <Button onClick={() => setDialogOpen(true)} size="sm">
-            <PlusIcon />
-            Novo negócio
-          </Button>
-        </Stack>
-      }
-      sidebar={
-        <SidebarGroup>
-          <SidebarGroupLabel>CRM</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {navigation.map((item) => (
-                <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton
-                    isActive={item.href === '#deals'}
-                    render={(props) => (
-                      <a
-                        {...props}
-                        aria-current={
-                          item.href === '#deals' ? 'page' : undefined
-                        }
-                        href={item.href}
-                      />
-                    )}
-                  >
-                    {item.label}
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      }
+    <AppShellInsetSidebar
+      {...shell}
+      breadcrumbs={breadcrumbs}
+      navigation={navigation}
+      scrollArea={false}
     >
-      <Crm context="leads" {...crm} onOpen={setPreviewedId} />
+      <PageMain
+        header={
+          <Stack align="center" className="justify-between" direction="row">
+            <h1>
+              <Text size="lg" weight="semibold">
+                Negócios
+              </Text>
+            </h1>
+            <Button onClick={() => setDialogOpen(true)} size="sm">
+              <PlusIcon />
+              Novo negócio
+            </Button>
+          </Stack>
+        }
+      >
+        <Crm context="leads" {...crm} onOpen={setPreviewedId} />
+      </PageMain>
       <RecordPreview3
         {...preview}
         onExpand={
@@ -128,6 +122,6 @@ export function DealsTemplate({
         onOpenChange={setDialogOpen}
         open={dialogOpen}
       />
-    </PageWithSidebar>
+    </AppShellInsetSidebar>
   )
 }

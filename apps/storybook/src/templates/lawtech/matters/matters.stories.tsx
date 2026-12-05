@@ -1,3 +1,4 @@
+import { ScalesIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import {
@@ -84,6 +85,20 @@ const meta = {
       phases: phases.map((phase) => ({ label: phase.label, value: phase.id })),
       tags: tags.map((tag) => ({ label: tag.label, value: tag.id })),
       timeZone: MATTER_TIME_ZONE,
+    },
+    shell: {
+      onSignOut: fn(),
+      onWorkspaceChange: fn(),
+      user: { email: 'helena@escritorio.example', name: 'Helena Prado' },
+      workspaceId: 'office',
+      workspaces: [
+        {
+          description: 'Contencioso cível',
+          id: 'office',
+          logo: <ScalesIcon aria-hidden="true" />,
+          name: 'Prado Advocacia',
+        },
+      ],
     },
   },
   component: MattersTemplate,

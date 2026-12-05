@@ -29,10 +29,10 @@ Introduction/            instalação, como usar, convenções
 Foundations/             tokens: cor, tipografia, espaçamento, raio, sombra, movimento, grid
 Primitives/              Button, Input, Box, Stack, Slot, Grid, Container
 Patterns/
-  Page/                  WithSidebar, WithoutSidebar
+  Page/                  Main
   <outros patterns>/
 Blocks/                  partes de página com conteúdo realista, para copiar
-Templates/               páginas inteiras, montadas sobre Patterns/Page
+Templates/               páginas inteiras, montadas sobre um AppShell e Patterns/Page/Main
 ```
 
 | Ordem | Raiz | Critério de entrada | Pode usar |
@@ -40,9 +40,9 @@ Templates/               páginas inteiras, montadas sobre Patterns/Page
 | 1 | `Introduction` | Texto: instalação, como usar, convenções | nada |
 | 2 | `Foundations` | Tokens: cor, tipografia, espaçamento, raio, sombra, movimento, grid | nada |
 | 3 | `Primitives` | Uma peça única, construída sobre a Base UI ou de layout, sem nenhum domínio do produto: `Button`, `Input`, `Box`, `Stack`, `Slot`, `Grid`, `Container` | Foundations |
-| 4 | `Patterns` | Junta dois ou mais primitivos, é importado como componente (tem API e props) e serve a mais de um caso. As cascas de página ficam no grupo `Patterns/Page` | Primitives |
+| 4 | `Patterns` | Junta dois ou mais primitivos, é importado como componente (tem API e props) e serve a mais de um caso. O miolo da página fica no grupo `Patterns/Page` | Primitives |
 | 5 | `Blocks` | Uma parte de página com conteúdo realista, copiada e adaptada, não importada | Primitives, Patterns |
-| 6 | `Templates` | Uma página inteira pronta para copiar, montada sobre `Patterns/Page` | todas as anteriores |
+| 6 | `Templates` | Uma página inteira pronta para copiar, montada sobre um `AppShell*` e `Patterns/Page/Main` | todas as anteriores |
 
 ### Como cada raiz é documentada
 
@@ -50,9 +50,9 @@ Templates/               páginas inteiras, montadas sobre Patterns/Page
 | --- | --- | --- |
 | Foundations | `Foundations/Grid` | Um MDX com os valores dos tokens |
 | Primitives | `Primitives/Alert` | Um arquivo de stories por componente, com a página de docs gerada |
-| Patterns | `Patterns/RecordDialog` | Um arquivo de stories por componente, com a página de docs gerada. As cascas de página são as stories `WithSidebar` e `WithoutSidebar` de `Patterns/Page` |
+| Patterns | `Patterns/RecordDialog` | Um arquivo de stories por componente, com a página de docs gerada. O miolo da página é a story `Main` de `Patterns/Page`; a casca é um `AppShell*` |
 | Blocks | `Blocks/<Bloco>` | Uma story por variação, com o código à mostra |
-| Templates | `Templates/<Página>` | Uma story por página, montada sobre `Patterns/Page` |
+| Templates | `Templates/<Página>` | Uma story por página, montada sobre um `AppShell*` e `Patterns/Page/Main` |
 
 ### Regras que fecham a estrutura
 

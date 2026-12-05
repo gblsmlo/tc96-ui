@@ -16,6 +16,12 @@ import type {
   RecordPreview6Record,
 } from '@tc96/ui/blocks/application/record-preview/record-preview-6'
 import { RecordPreview6 } from '@tc96/ui/blocks/application/record-preview/record-preview-6'
+import {
+  AppShellInsetSidebar,
+  type AppShellInsetSidebarProps,
+  type ShellBreadcrumbItem,
+  type ShellNavGroup,
+} from '@tc96/ui/blocks/application/shell/app-shell-inset-sidebar'
 import type { StatsFinanceSummary } from '@tc96/ui/blocks/application/stats/finance'
 import { StatsFinance } from '@tc96/ui/blocks/application/stats/finance'
 import type {
@@ -26,27 +32,27 @@ import type {
 } from '@tc96/ui/blocks/data/finance'
 import { Finance } from '@tc96/ui/blocks/data/finance'
 import { Button } from '@tc96/ui/button'
-import { PageWithSidebar } from '@tc96/ui/patterns'
+import { PageMain } from '@tc96/ui/patterns'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
-import {
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '@tc96/ui/sidebar'
 import { Stack } from '@tc96/ui/stack'
-import { Text } from '@tc96/ui/text'
 import { useState } from 'react'
 
-const navigation = [
-  { href: '#entries', label: 'Lançamentos' },
-  { href: '#receivables', label: 'Contas a receber' },
-  { href: '#statement', label: 'Extrato' },
-  { href: '#payments', label: 'Pagamentos' },
-] as const
+const navigation: ShellNavGroup[] = [
+  {
+    items: [
+      { href: '#entries', title: 'Lançamentos', active: true },
+      { href: '#receivables', title: 'Contas a receber' },
+      { href: '#statement', title: 'Extrato' },
+      { href: '#payments', title: 'Pagamentos' },
+    ],
+    label: 'Financeiro',
+  },
+]
+
+const breadcrumbs: ShellBreadcrumbItem[] = [
+  { href: '#finance', label: 'Financeiro' },
+  { label: 'Lançamentos' },
+]
 
 /** Props of `EntriesTemplate`. Every list is prepared by the app: the page never fetches, filters, sorts or saves. */
 export interface EntriesTemplateProps {
@@ -68,6 +74,11 @@ export interface EntriesTemplateProps {
   dialogLabels?: Partial<FinanceRecordDialogLabels>
   /** People who can own the entry in the dialog. */
   dialogOwners: readonly FinanceRecordDialogPerson[]
+  /** Props of the app shell, without the navigation, the breadcrumb and the content, which the page owns. */
+  shell: Omit<
+    AppShellInsetSidebarProps,
+    'breadcrumbs' | 'children' | 'navigation'
+  >
   /** Called with the changed fields when the user edits a property of the previewed entry. */
   onEntryChange: (entryId: string, changes: RecordPreview6Changes) => void
   /** Called with the values when the user saves the new entry. */
@@ -107,8 +118,8 @@ export interface EntriesTemplateProps {
 }
 
 /**
- * The entries page of a finance app (Lançamentos): a sidebar with the finance navigation, a header with the title and the
- * "Novo lançamento" action, the summary cards and the entries list. Built on `PageWithSidebar` and mounts `StatsFinance`,
+ * The entries page of a finance app (Lançamentos): `AppShellInsetSidebar` with the finance navigation and a `PageMain` whose header holds the title and the
+ * "Novo lançamento" action, and whose content is the summary cards and the entries list. Mounts `StatsFinance`,
  * `Finance` with the `entries` context, `RecordPreview6` and `FinanceRecordDialog`. The primary action opens the dialog and
  * activating a row opens the preview of that entry; the page keeps only that UI state.
  */
@@ -136,6 +147,7 @@ export function EntriesTemplate({
   previewLabels,
   previewMembers,
   previewRecords,
+  shell,
   summary,
   timeZone,
   today,
@@ -147,55 +159,40 @@ export function EntriesTemplate({
     previewRecords.find((record) => record.id === previewId) ?? null
 
   return (
-    <PageWithSidebar
-      header={
-        <Stack align="center" direction="row" justify="between">
-          <h1 className="font-semibold text-lg">Lançamentos</h1>
-          <Button onClick={() => setDialogOpen(true)}>
-            <PlusIcon />
-            Novo lançamento
-          </Button>
-        </Stack>
-      }
-      sidebar={
-        <>
-          <SidebarHeader>
-            <Text weight="semibold">Financeiro</Text>
-          </SidebarHeader>
-          <SidebarGroup>
-            <SidebarGroupLabel>Navegação</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {navigation.map((item) => (
-                  <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton
-                      isActive={item.href === '#entries'}
-                      render={<a href={item.href}>{item.label}</a>}
-                    ></SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </>
-      }
+    <AppShellInsetSidebar
+      {...shell}
+      breadcrumbs={breadcrumbs}
+      navigation={navigation}
+      scrollArea={false}
     >
-      <Stack className="p-4" gap="4">
-        <StatsFinance locale="pt-BR" summary={summary} />
-        <Finance
-          accounts={accounts}
-          context="entries"
-          counts={counts}
-          onOpen={setPreviewId}
-          onPageChange={onPageChange}
-          owners={owners}
-          page={page}
-          pageCount={pageCount}
-          pageSize={pageSize}
-          records={entries}
-          total={total}
-        />
-      </Stack>
+      <PageMain
+        header={
+          <Stack align="center" direction="row" justify="between">
+            <h1 className="font-semibold text-lg">Lançamentos</h1>
+            <Button onClick={() => setDialogOpen(true)}>
+              <PlusIcon />
+              Novo lançamento
+            </Button>
+          </Stack>
+        }
+      >
+        <Stack gap="4">
+          <StatsFinance locale="pt-BR" summary={summary} />
+          <Finance
+            accounts={accounts}
+            context="entries"
+            counts={counts}
+            onOpen={setPreviewId}
+            onPageChange={onPageChange}
+            owners={owners}
+            page={page}
+            pageCount={pageCount}
+            pageSize={pageSize}
+            records={entries}
+            total={total}
+          />
+        </Stack>
+      </PageMain>
       <RecordPreview6
         accounts={previewAccounts}
         categories={previewCategories}
@@ -234,6 +231,6 @@ export function EntriesTemplate({
         timeZone={timeZone}
         today={today}
       />
-    </PageWithSidebar>
+    </AppShellInsetSidebar>
   )
 }

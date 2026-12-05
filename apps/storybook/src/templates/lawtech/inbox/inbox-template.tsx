@@ -21,7 +21,7 @@ import { Inbox, type InboxProps } from '@tc96/ui/blocks/data/inbox'
 import { Grid } from '@tc96/ui/grid'
 import { formatAmount } from '@tc96/ui/helpers/format'
 import { IconFrame } from '@tc96/ui/icon-frame'
-import { MetricWidget } from '@tc96/ui/patterns'
+import { MetricWidget, PageMain } from '@tc96/ui/patterns'
 import { trendDirection } from '@tc96/ui/patterns/widgets/shared/trend-indicator'
 import type { ReactNode } from 'react'
 
@@ -159,7 +159,7 @@ export interface InboxTemplateProps {
 
 /**
  * The inbox page of a law office: `AppShellInsetSidebar` with the office navigation (Caixa de entrada active) and the
- * breadcrumb, which names the page (the `h1` is for screen readers only), then four compact `MetricWidget` indicator cards, each with its icon in an `IconFrame` and a trend `Badge` where a rise is bad (red) and a fall is good (green), and the `Inbox` block. The page keeps no state; the
+ * breadcrumb, which names the page (the `h1` is for screen readers only), then a `PageMain` whose header holds four compact `MetricWidget` indicator cards, each with its icon in an `IconFrame` and a trend `Badge` where a rise is bad (red) and a fall is good (green), and whose content is the `Inbox` block, the only part that scrolls. The page keeps no state; the
  * workspace, the person, every entry, indicator and handler come through props.
  */
 export function InboxTemplate({
@@ -173,40 +173,50 @@ export function InboxTemplate({
       {...shell}
       breadcrumbs={breadcrumbs}
       navigation={navigation}
+      scrollArea={false}
     >
-      <h1 className="sr-only">Caixa de entrada</h1>
-      <Grid
-        className="list-none *:min-w-0 xl:grid-cols-4"
-        columns={2}
-        gap="4"
-        render={<ul aria-label="Resumo" />}
+      <PageMain
+        header={
+          <>
+            <h1 className="sr-only">Caixa de entrada</h1>
+            <Grid
+              className="list-none *:min-w-0 xl:grid-cols-4"
+              columns={2}
+              gap="4"
+              render={<ul aria-label="Resumo" />}
+            >
+              {indicators.map((indicator) => {
+                const { change, value } = stats[indicator.id]
+                return (
+                  <li key={indicator.id}>
+                    <MetricWidget
+                      className="h-full"
+                      compact
+                      changeLabel={
+                        change === undefined ? undefined : (
+                          <>
+                            <TrendBadge value={change} />
+                            {previousPeriod ? `vs. ${previousPeriod}` : null}
+                          </>
+                        )
+                      }
+                      format={countFormat}
+                      icon={
+                        <IconFrame shape="rounded">{indicator.icon}</IconFrame>
+                      }
+                      label={indicator.label}
+                      size="sm"
+                      value={value}
+                    />
+                  </li>
+                )
+              })}
+            </Grid>
+          </>
+        }
       >
-        {indicators.map((indicator) => {
-          const { change, value } = stats[indicator.id]
-          return (
-            <li key={indicator.id}>
-              <MetricWidget
-                className="h-full"
-                compact
-                changeLabel={
-                  change === undefined ? undefined : (
-                    <>
-                      <TrendBadge value={change} />
-                      {previousPeriod ? `vs. ${previousPeriod}` : null}
-                    </>
-                  )
-                }
-                format={countFormat}
-                icon={<IconFrame shape="rounded">{indicator.icon}</IconFrame>}
-                label={indicator.label}
-                size="sm"
-                value={value}
-              />
-            </li>
-          )
-        })}
-      </Grid>
-      <Inbox {...inbox} />
+        <Inbox {...inbox} />
+      </PageMain>
     </AppShellInsetSidebar>
   )
 }

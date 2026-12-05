@@ -2,13 +2,26 @@
   "template": "fintech/entries",
   "domains": ["fintech"],
   "nodes": [
-    { "id": "EntriesTemplate", "from": "./entries-template" },
-    { "id": "PageWithSidebar", "from": "@tc96/ui/patterns" },
+    {
+      "id": "EntriesTemplate",
+      "from": "./entries-template"
+    },
+    {
+      "id": "AppShellInsetSidebar",
+      "from": "@tc96/ui/blocks/application/shell/app-shell-inset-sidebar"
+    },
+    {
+      "id": "PageMain",
+      "from": "@tc96/ui/patterns"
+    },
     {
       "id": "StatsFinance",
       "from": "@tc96/ui/blocks/application/stats/finance"
     },
-    { "id": "Finance", "from": "@tc96/ui/blocks/data/finance" },
+    {
+      "id": "Finance",
+      "from": "@tc96/ui/blocks/data/finance"
+    },
     {
       "id": "RecordPreview6",
       "from": "@tc96/ui/blocks/application/record-preview/record-preview-6"
@@ -21,30 +34,36 @@
   "edges": [
     {
       "parent": "EntriesTemplate",
-      "child": "PageWithSidebar",
+      "child": "AppShellInsetSidebar",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "PageWithSidebar",
+      "parent": "AppShellInsetSidebar",
+      "child": "PageMain",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageMain",
       "child": "StatsFinance",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "PageWithSidebar",
+      "parent": "PageMain",
       "child": "Finance",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "PageWithSidebar",
+      "parent": "AppShellInsetSidebar",
       "child": "RecordPreview6",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "PageWithSidebar",
+      "parent": "AppShellInsetSidebar",
       "child": "FinanceRecordDialog",
       "slot": "children",
       "cardinality": "one"

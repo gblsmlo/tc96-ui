@@ -11,6 +11,10 @@
       "from": "@tc96/ui/blocks/application/shell/app-shell-inset-sidebar"
     },
     {
+      "id": "PageMain",
+      "from": "@tc96/ui/patterns"
+    },
+    {
       "id": "Grid",
       "from": "@tc96/ui/grid"
     },
@@ -40,8 +44,14 @@
     },
     {
       "parent": "AppShellInsetSidebar",
-      "child": "Grid",
+      "child": "PageMain",
       "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageMain",
+      "child": "Grid",
+      "slot": "header",
       "cardinality": "one"
     },
     {
@@ -63,7 +73,7 @@
       "cardinality": "many"
     },
     {
-      "parent": "AppShellInsetSidebar",
+      "parent": "PageMain",
       "child": "Inbox",
       "slot": "children",
       "cardinality": "one"

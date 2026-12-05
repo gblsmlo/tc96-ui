@@ -2,9 +2,22 @@
   "template": "saas/deals",
   "domains": ["saas"],
   "nodes": [
-    { "id": "DealsTemplate", "from": "./deals-template" },
-    { "id": "PageWithSidebar", "from": "@tc96/ui/patterns" },
-    { "id": "Crm", "from": "@tc96/ui/blocks/data/crm" },
+    {
+      "id": "DealsTemplate",
+      "from": "./deals-template"
+    },
+    {
+      "id": "AppShellInsetSidebar",
+      "from": "@tc96/ui/blocks/application/shell/app-shell-inset-sidebar"
+    },
+    {
+      "id": "PageMain",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Crm",
+      "from": "@tc96/ui/blocks/data/crm"
+    },
     {
       "id": "RecordPreview3",
       "from": "@tc96/ui/blocks/application/record-preview/record-preview-3"
@@ -17,24 +30,30 @@
   "edges": [
     {
       "parent": "DealsTemplate",
-      "child": "PageWithSidebar",
+      "child": "AppShellInsetSidebar",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "PageWithSidebar",
+      "parent": "AppShellInsetSidebar",
+      "child": "PageMain",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageMain",
       "child": "Crm",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "PageWithSidebar",
+      "parent": "AppShellInsetSidebar",
       "child": "RecordPreview3",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "PageWithSidebar",
+      "parent": "AppShellInsetSidebar",
       "child": "RecordDialog3",
       "slot": "children",
       "cardinality": "one"

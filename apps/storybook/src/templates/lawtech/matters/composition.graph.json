@@ -2,9 +2,22 @@
   "template": "lawtech/matters",
   "domains": ["lawtech"],
   "nodes": [
-    { "id": "MattersTemplate", "from": "./matters-template" },
-    { "id": "PageWithSidebar", "from": "@tc96/ui/patterns" },
-    { "id": "Legal", "from": "@tc96/ui/blocks/data/legal" },
+    {
+      "id": "MattersTemplate",
+      "from": "./matters-template"
+    },
+    {
+      "id": "AppShellInsetSidebar",
+      "from": "@tc96/ui/blocks/application/shell/app-shell-inset-sidebar"
+    },
+    {
+      "id": "PageMain",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Legal",
+      "from": "@tc96/ui/blocks/data/legal"
+    },
     {
       "id": "RecordPreview7",
       "from": "@tc96/ui/blocks/application/record-preview/record-preview-7"
@@ -17,24 +30,30 @@
   "edges": [
     {
       "parent": "MattersTemplate",
-      "child": "PageWithSidebar",
+      "child": "AppShellInsetSidebar",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "PageWithSidebar",
+      "parent": "AppShellInsetSidebar",
+      "child": "PageMain",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageMain",
       "child": "Legal",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "PageWithSidebar",
+      "parent": "AppShellInsetSidebar",
       "child": "RecordPreview7",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "PageWithSidebar",
+      "parent": "AppShellInsetSidebar",
       "child": "LegalRecordDialog",
       "slot": "children",
       "cardinality": "one"
