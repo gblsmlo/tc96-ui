@@ -45,7 +45,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  name: 'Tasks',
+  name: 'List',
 }
 
 export const Kanban: Story = {
@@ -54,10 +54,6 @@ export const Kanban: Story = {
 
 export const Table: Story = {
   args: { mode: 'datatable' },
-}
-
-export const CreateMenu: Story = {
-  args: { createOptions },
 }
 
 export const CreateFromMenu: Story = {
