@@ -10,6 +10,10 @@ import {
 } from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@tc96/ui/tabs'
 import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
+import {
+  DataCollectionReloading,
+  isDataCollectionReloading,
+} from '../shared/collection/data-collection-load-state'
 import { TableFrame } from '../shared/table/table-frame'
 import { tableLoadState } from '../shared/table/table-load-state'
 import { sortFromSorting, sortingFromSort } from '../shared/table/table-state'
@@ -135,11 +139,13 @@ export function ProjectsQueue({
     sorting: controlledSorting,
   })
 
+  const isReloading = isDataCollectionReloading(pending, tasks.length)
+
   const loadState = tableLoadState({
     error,
     labels,
     onRetry,
-    pending,
+    pending: pending && !isReloading,
     skeleton: <ProjectsQueueSkeleton label={labels.loading} />,
   })
 
@@ -187,31 +193,34 @@ export function ProjectsQueue({
         )
       }
     >
-      {loadState ??
-        (onViewChange ? (
-          <Tabs
-            onValueChange={(next) => onViewChange(next as ProjectsQueueView)}
-            value={view}
-          >
-            <TabsList aria-label={labels.viewsLabel} variant="underline">
-              {projectsQueueViews.map((id) => (
-                <TabsTab data-view={id} key={id} value={id}>
-                  {labels.views[id]}
-                  {viewCounts ? (
-                    <Badge className="tabular-nums" variant="secondary">
-                      {viewCounts[id]}
-                    </Badge>
-                  ) : null}
-                </TabsTab>
-              ))}
-            </TabsList>
-            <TabsPanel className="pt-2" value={view}>
-              {content}
-            </TabsPanel>
-          </Tabs>
-        ) : (
-          content
-        ))}
+      {loadState ?? (
+        <DataCollectionReloading label={labels.loading} reloading={isReloading}>
+          {onViewChange ? (
+            <Tabs
+              onValueChange={(next) => onViewChange(next as ProjectsQueueView)}
+              value={view}
+            >
+              <TabsList aria-label={labels.viewsLabel} variant="underline">
+                {projectsQueueViews.map((id) => (
+                  <TabsTab data-view={id} key={id} value={id}>
+                    {labels.views[id]}
+                    {viewCounts ? (
+                      <Badge className="tabular-nums" variant="secondary">
+                        {viewCounts[id]}
+                      </Badge>
+                    ) : null}
+                  </TabsTab>
+                ))}
+              </TabsList>
+              <TabsPanel className="pt-2" value={view}>
+                {content}
+              </TabsPanel>
+            </Tabs>
+          ) : (
+            content
+          )}
+        </DataCollectionReloading>
+      )}
     </TableFrame>
   )
 }

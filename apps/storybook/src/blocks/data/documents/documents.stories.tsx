@@ -2,6 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Documents } from '@tc96/ui/blocks/data/documents'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
+  expectBulkActionsDisabled,
+  expectRecordsStayWhileReloading,
+  expectSkeletonWhilePending,
+  reloadingA11y,
+} from '../../../test-utils/reloading.ts'
+import {
   countDocuments,
   people,
   records,
@@ -156,6 +162,21 @@ export const DisplayMenuFiltersByType: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const LinkSiteIcon: Story = {
+  args: { mode: 'list' },
+  play: async ({ canvasElement }) => {
+    const icons = canvasElement.querySelectorAll(
+      '[data-slot="documents-site-icon"]',
+    )
+    await expect(icons).toHaveLength(2)
+    const icon = icons[0]
+    await expect(icon).toHaveAttribute('alt', '')
+    await expect(icon).toHaveAttribute('referrerpolicy', 'no-referrer')
+    await expect(icon).toHaveAttribute('loading', 'lazy')
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 export const DisplayMenuSorts: Story = {
   play: async ({ args, canvasElement }) => {
     const sortSpy = args.onSortChange
@@ -167,6 +188,71 @@ export const DisplayMenuSorts: Story = {
     )
     await expect(sortSpy).toHaveBeenLastCalledWith('name')
     await closeMenu()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const [firstRecord] = records
+
+export const Reloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: { pending: true, selectedIds: [firstRecord.id] },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstRecord.name,
+      'Carregando documentos',
+    )
+    await expectBulkActionsDisabled(
+      canvasElement,
+      'Ações dos documentos selecionados',
+      'Limpar seleção',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const LinkPreview: Story = {
+  args: { mode: 'gallery' },
+  play: async ({ canvasElement }) => {
+    const card = within(canvasElement).getByRole('article', {
+      name: 'Índice IGP-M acumulado',
+    })
+    const image = card.querySelector('[data-slot="documents-preview"] img')
+    await expect(image).not.toBeNull()
+    await expect(image?.getAttribute('src')).toMatch(/^data:image\/svg\+xml/)
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const SharedMark: Story = {
+  args: { mode: 'gallery' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const shared = canvas.getByRole('article', {
+      name: 'Índice IGP-M acumulado',
+    })
+    await expect(
+      shared.querySelector('[data-slot="documents-shared-mark"]'),
+    ).toHaveAttribute('role', 'img')
+    const privateCard = canvas.getByRole('article', {
+      name: 'Procuração ad judicia.docx',
+    })
+    await expect(
+      privateCard.querySelector('[data-slot="documents-shared-mark"]'),
+    ).toBeNull()
+    const pinned = canvas.getByRole('region', { name: 'Fixados' })
+    await expect(
+      pinned.querySelector('[data-slot="documents-shared-mark"]'),
+    ).not.toBeNull()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const PendingShowsSkeleton: Story = {
+  args: { pending: true, pinnedRecords: [], records: [], total: 0 },
+  play: async ({ canvasElement }) => {
+    await expectSkeletonWhilePending(canvasElement)
   },
   tags: ['!dev', '!autodocs'],
 }

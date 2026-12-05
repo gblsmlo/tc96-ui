@@ -19,6 +19,7 @@ import {
   type DocumentsFieldContext,
   DocumentsPinnedBadge,
   DocumentsPinnedMark,
+  DocumentsSharedMark,
   DocumentsTypeIcon,
   DocumentsUploadState,
   documentsOpens,
@@ -152,7 +153,7 @@ export const renderDocumentsGalleryCard =
           className="relative flex aspect-video shrink-0 items-center justify-center overflow-hidden bg-muted"
           data-slot="documents-preview"
         >
-          {item.kind === 'file' && item.previewUrl ? (
+          {(item.kind === 'file' || item.kind === 'link') && item.previewUrl ? (
             <img
               alt=""
               className="size-full object-cover"
@@ -182,13 +183,16 @@ export const renderDocumentsGalleryCard =
               <span className="min-w-0 truncate">{item.name}</span>
             )}
           </CardTitle>
-          <CardDescription className="truncate tabular-nums">
-            <DataCollectionCaption
-              parts={[
-                ...(detail ? [detail] : []),
-                ...(item.linkedTo ? [item.linkedTo] : []),
-              ]}
-            />
+          <CardDescription className="flex min-w-0 items-center gap-1 tabular-nums">
+            <DocumentsSharedMark context={context} item={item} />
+            <span className="truncate">
+              <DataCollectionCaption
+                parts={[
+                  ...(detail ? [detail] : []),
+                  ...(item.linkedTo ? [item.linkedTo] : []),
+                ]}
+              />
+            </span>
           </CardDescription>
           {documentsRowActionsOf(context, item).length > 0 ? (
             <CardAction className="relative z-10">

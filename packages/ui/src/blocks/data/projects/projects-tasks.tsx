@@ -10,7 +10,12 @@ import {
   type DataCollectionDefinition,
 } from '../shared/collection/data-collection'
 import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
-import { dataCollectionLoadState } from '../shared/collection/data-collection-load-state'
+import {
+  DataCollectionReloading,
+  dataCollectionLoadState,
+  disableWhileReloading,
+  isDataCollectionReloading,
+} from '../shared/collection/data-collection-load-state'
 import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
   defaultDataCollectionLocale,
@@ -417,11 +422,13 @@ export function ProjectsTasks({
     [changeStatus, kanbanGroupBy, labels.emptyColumn],
   )
 
+  const isReloading = isDataCollectionReloading(pending, tasks.length)
+
   const loadState = dataCollectionLoadState({
     error,
     labels,
     onRetry,
-    pending,
+    pending: pending && !isReloading,
     skeleton: <ProjectsTasksSkeleton label={labels.loading} />,
   })
 
@@ -494,64 +501,69 @@ export function ProjectsTasks({
       }
     >
       {loadState ?? (
-        <DataCollection<ProjectsTask>
-          collapsedGroupIds={collapsedGroupIds}
-          collection={collection}
-          emptyMessage={filtered ? labels.noResult : labels.empty}
-          footer={
-            pageCount !== undefined && hasTasks ? (
-              <CollectionPagination
-                buttonLabels={labels.paginationButtons}
-                formatRange={labels.pageRange}
-                label={labels.pagination}
-                onPageChange={setPage}
-                page={page}
-                pageCount={pageCount}
-                pageSize={pageSize}
-                total={total}
-              />
-            ) : undefined
-          }
-          getGroupToggleLabel={labels.groupToggle}
-          getRowOpenLabel={(task) => labels.openTask(task.title)}
-          groupBy={activeGroupBy}
-          kanban={kanban}
-          label={labels.title}
-          mode={mode}
-          onCollapsedGroupIdsChange={(groupIds) =>
-            setCollapsedGroupIds([...groupIds])
-          }
-          onGroupByChange={(next) => setGroupBy(pickGroupBy(next))}
-          onOpen={openTask ? (task) => openTask(task.id) : undefined}
-          renderKanbanRecord={renderProjectsTasksKanbanCard(context)}
-          selectionActions={
-            selectable
-              ? ({ clearSelection, selectedCount, selectedRows }) => (
-                  <ActionBar
-                    actions={createProjectsTasksSelectionActions({
-                      assignees,
-                      labels,
-                      onBulkArchive,
-                      onBulkAssigneeChange,
-                      onBulkPriorityChange,
-                      onBulkStatusChange,
-                      onBulkTypeChange,
-                      onDone: clearSelection,
-                      selectedRows,
-                      types,
-                    })}
-                    clearSelectionLabel={labels.clearSelection}
-                    formatSelection={labels.selectedCount}
-                    label={labels.selectionActions}
-                    onClearSelection={clearSelection}
-                    selectedCount={selectedCount}
-                    selectedRows={selectedRows}
-                  />
-                )
-              : undefined
-          }
-          table={table}
-        />
+        <DataCollectionReloading label={labels.loading} reloading={isReloading}>
+          <DataCollection<ProjectsTask>
+            collapsedGroupIds={collapsedGroupIds}
+            collection={collection}
+            emptyMessage={filtered ? labels.noResult : labels.empty}
+            footer={
+              pageCount !== undefined && hasTasks ? (
+                <CollectionPagination
+                  buttonLabels={labels.paginationButtons}
+                  formatRange={labels.pageRange}
+                  label={labels.pagination}
+                  onPageChange={setPage}
+                  page={page}
+                  pageCount={pageCount}
+                  pageSize={pageSize}
+                  total={total}
+                />
+              ) : undefined
+            }
+            getGroupToggleLabel={labels.groupToggle}
+            getRowOpenLabel={(task) => labels.openTask(task.title)}
+            groupBy={activeGroupBy}
+            kanban={kanban}
+            label={labels.title}
+            mode={mode}
+            onCollapsedGroupIdsChange={(groupIds) =>
+              setCollapsedGroupIds([...groupIds])
+            }
+            onGroupByChange={(next) => setGroupBy(pickGroupBy(next))}
+            onOpen={openTask ? (task) => openTask(task.id) : undefined}
+            renderKanbanRecord={renderProjectsTasksKanbanCard(context)}
+            selectionActions={
+              selectable
+                ? ({ clearSelection, selectedCount, selectedRows }) => (
+                    <ActionBar
+                      actions={disableWhileReloading(
+                        createProjectsTasksSelectionActions({
+                          assignees,
+                          labels,
+                          onBulkArchive,
+                          onBulkAssigneeChange,
+                          onBulkPriorityChange,
+                          onBulkStatusChange,
+                          onBulkTypeChange,
+                          onDone: clearSelection,
+                          selectedRows,
+                          types,
+                        }),
+                        isReloading,
+                      )}
+                      clearSelectionLabel={labels.clearSelection}
+                      formatSelection={labels.selectedCount}
+                      label={labels.selectionActions}
+                      onClearSelection={clearSelection}
+                      selectedCount={selectedCount}
+                      selectedRows={selectedRows}
+                    />
+                  )
+                : undefined
+            }
+            table={table}
+          />
+        </DataCollectionReloading>
       )}
     </DataCollectionFrame>
   )

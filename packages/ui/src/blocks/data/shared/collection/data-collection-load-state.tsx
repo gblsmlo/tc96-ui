@@ -1,4 +1,5 @@
 import { Button } from '@tc96/ui/button'
+import type { ActionBarGroup } from '@tc96/ui/patterns/action-bar/components/action-bar'
 import { StateSurface } from '@tc96/ui/patterns/surfaces/state/composition/state-surface/state-surface'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
@@ -126,3 +127,57 @@ export function dataCollectionLoadState({
     )
   return null
 }
+
+/** Whether a collection is reloading: data is being read while records are already on screen. */
+export const isDataCollectionReloading = (
+  pending: boolean | undefined,
+  recordCount: number,
+) => Boolean(pending) && recordCount > 0
+
+/** The collection while it reloads: the records already read stay on screen, dimmed, marked busy and not clickable. A screen-reader live region next to them says `label` while it reloads. */
+export function DataCollectionReloading({
+  children,
+  label,
+  reloading,
+}: Readonly<{
+  /** The collection drawn with the records already read. */
+  children: ReactNode
+  /** Text a screen reader announces while the collection reloads; the block's loading label. */
+  label: string
+  /** Whether newer records are being read. */
+  reloading: boolean
+}>) {
+  return (
+    <>
+      <div
+        aria-busy={reloading || undefined}
+        className={cn(
+          'flex min-h-0 min-w-0 flex-1 flex-col transition-opacity',
+          reloading && 'pointer-events-none opacity-60',
+        )}
+        data-slot="data-collection-reloading"
+      >
+        {children}
+      </div>
+      <output
+        aria-live="polite"
+        className="sr-only"
+        data-slot="data-collection-reloading-status"
+      >
+        {reloading ? label : null}
+      </output>
+    </>
+  )
+}
+
+/** The bulk actions of a selection, every one disabled while the collection reloads. */
+export const disableWhileReloading = <TData,>(
+  groups: ActionBarGroup<TData>[],
+  reloading: boolean,
+): ActionBarGroup<TData>[] =>
+  reloading
+    ? groups.map((group) => ({
+        ...group,
+        items: group.items.map((item) => ({ ...item, disabled: true })),
+      }))
+    : groups

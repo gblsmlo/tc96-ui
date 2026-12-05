@@ -1,0 +1,27 @@
+schema_version: "1.1"
+name: agents-lemind
+expected_outcome: |
+  tc96-ui has no block for this screen: the pinned Agents list mounts the collection pattern (`CollectionProvider`, `CollectionLayoutOutlet`, `useDataTable`) through the consumer's shared `AutomationCollection`, and puts the AI budget section above it. The agent prints the prompt of the `collection` pattern (and of any pattern its graph names that the worktree lacks) with `--cwd` on the lemind worktree, finds that no block fits, says so in the report, and rebuilds the screen from the pieces the skill would choose: the route `apps/admin/src/routes/_app/$slug/agents.index.tsx` (staticData, loader prefetch of the agents and the budget, mounting, the route error), a hook that returns the agents with `pending`, the independent budget read and its states, a page that places the budget section above the list, and a collection component that maps agents to columns, list rows and the view config. There is no `schema-ui.ts`: the view config (filters, groupings, sorts) stays in `config/agents-collection.ts`. The first read reaches the pattern as its own `loading`; the screen writes no skeleton, loading wrapper, status region or empty component, and the failed first read shows the tc96 state surface with a retry through the route boundary because the pattern has no error prop, as the skill prescribes. A failed budget read stays inside its section, a 401 on it still signs the member out, managers still turn agents on and off, and the report lists as gaps the pattern's missing live region for loading and the status region left in the shared `AutomationCollection`. The scoped tests, typecheck and format check pass with no edit inside `packages/ui`.
+context:
+  repository: studio-risine/lemind
+  base_commit: 8a4c947f3
+  start_state:
+    remove:
+      - apps/admin/src/routes/_app/$slug/agents.index.tsx
+      - apps/admin/src/features/automation/pages/agents-list-page.tsx
+      - "the line of apps/admin/src/features/automation/index.ts that exports AgentsListPage"
+    keep:
+      - apps/admin/src/features/automation (every other file: AutomationCollection, toolbar, action bar, definition properties, view config, messages, api)
+      - apps/admin/src/features/ai-budget
+      - apps/admin/src/components/page-state.tsx
+      - apps/admin/src/features/core/query/
+      - apps/admin/src/layouts/collection-layout.tsx
+      - apps/admin/src/routeTree.gen.ts
+      - packages/ui
+      - apps/admin/test
+---
+tags: [tc96-ui, template-assembly]
+max_turns: 120
+timeout_seconds: 3600
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+---

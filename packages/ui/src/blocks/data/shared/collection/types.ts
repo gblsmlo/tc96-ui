@@ -34,7 +34,7 @@ export interface DataCollectionLoadProps {
   error?: boolean
   /** Called when the user retries after an error. */
   onRetry?: () => void
-  /** Shows the loading state in place of the data. */
+  /** Data is being read. While true, a block with no records shows its skeleton and a block with records keeps them, dimmed, with the bulk actions disabled. */
   pending?: boolean
 }
 

@@ -1,0 +1,71 @@
+import { expect, waitFor, within } from 'storybook/test'
+
+const reloadingSelector = '[data-slot="data-collection-reloading"]'
+const skeletonSelector = '[data-slot="data-collection-skeleton"]'
+
+export async function expectRecordsStayWhileReloading(
+  canvasElement: HTMLElement,
+  recordText: string,
+  loadingLabel: string,
+) {
+  await waitFor(() =>
+    expect(canvasElement.querySelector(reloadingSelector)).not.toBeNull(),
+  )
+  const region = canvasElement.querySelector<HTMLElement>(reloadingSelector)
+  if (!region) throw new Error('The reloading region is missing')
+  await expect(region).toHaveAttribute('aria-busy', 'true')
+  await expect(region).toHaveClass('opacity-60', 'pointer-events-none')
+  await expect(canvasElement.querySelector(skeletonSelector)).toBeNull()
+  await expect(
+    (await within(region).findAllByText(recordText)).length,
+  ).toBeGreaterThan(0)
+  await expect(within(canvasElement).getByRole('status')).toHaveTextContent(
+    loadingLabel,
+  )
+}
+
+export async function expectNoReloadingAnnouncement(
+  canvasElement: HTMLElement,
+) {
+  const status = canvasElement.querySelector(
+    '[data-slot="data-collection-reloading-status"]',
+  )
+  await expect(status).not.toBeNull()
+  await expect(status).toBeEmptyDOMElement()
+}
+
+export async function expectBulkActionsDisabled(
+  canvasElement: HTMLElement,
+  toolbarName: string,
+  clearSelectionLabel: string,
+) {
+  const toolbar = await within(canvasElement).findByRole('toolbar', {
+    name: toolbarName,
+  })
+  const actions = within(toolbar)
+    .getAllByRole('button')
+    .filter(
+      (button) => button.getAttribute('aria-label') !== clearSelectionLabel,
+    )
+  await expect(actions.length).toBeGreaterThan(0)
+  for (const action of actions) await expect(action).toBeDisabled()
+}
+
+export async function expectSkeletonWhilePending(canvasElement: HTMLElement) {
+  await expect(
+    await within(canvasElement).findByRole('status', { busy: true }),
+  ).toHaveAttribute('data-slot', 'data-collection-skeleton')
+  await expect(canvasElement.querySelector(reloadingSelector)).toBeNull()
+}
+
+export const reloadingA11y = {
+  config: {
+    rules: [
+      {
+        enabled: false,
+        id: 'color-contrast',
+        selector: `${reloadingSelector}, ${reloadingSelector} *`,
+      },
+    ],
+  },
+}

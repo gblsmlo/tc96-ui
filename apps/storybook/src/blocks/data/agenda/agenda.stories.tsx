@@ -2,6 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Agenda, agendaWindow } from '@tc96/ui/blocks/data/agenda'
 import { expect, fn, within } from 'storybook/test'
 import {
+  expectNoReloadingAnnouncement,
+  expectRecordsStayWhileReloading,
+  reloadingA11y,
+} from '../../../test-utils/reloading.ts'
+import {
   agendaAnchor,
   agendaNow,
   agendaTimeZone,
@@ -64,4 +69,32 @@ export const DeadlinesHaveNoDragHandle: Story = {
       }),
     ).toBeNull()
   },
+}
+
+const [firstEntry] = entriesBetween(entries, from, to)
+
+export const ReloadingList: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: { mode: 'list', pending: true },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstEntry.title,
+      'Carregando compromissos',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const CalendarIgnoresReloading: Story = {
+  args: { pending: true },
+  play: async ({ canvasElement }) => {
+    const region = canvasElement.querySelector(
+      '[data-slot="data-collection-reloading"]',
+    )
+    await expect(region).not.toHaveAttribute('aria-busy')
+    await expect(region).not.toHaveClass('opacity-60')
+    await expectNoReloadingAnnouncement(canvasElement)
+  },
+  tags: ['!dev', '!autodocs'],
 }

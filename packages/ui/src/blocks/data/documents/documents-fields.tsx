@@ -67,6 +67,17 @@ export function DocumentsTypeIcon({
 }) {
   const type = documentsTypeOf(item)
   const TypeIcon = documentsTypeIcons[type]
+  if (!size && item.kind === 'link' && item.iconUrl)
+    return (
+      <img
+        alt=""
+        className="size-4 shrink-0"
+        data-slot="documents-site-icon"
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        src={item.iconUrl}
+      />
+    )
   if (!size)
     return (
       <TypeIcon
@@ -101,6 +112,22 @@ export function DocumentsPinnedBadge({ context, item }: FieldProps) {
       <IconFrame shape="circle" size="xs">
         <PushPinIcon aria-hidden="true" weight="fill" />
       </IconFrame>
+    </span>
+  )
+}
+
+/** Renders the shared mark of a `Documents` record on a card, only while it is shared. Takes prepared values and never fetches. */
+export function DocumentsSharedMark({ context, item }: FieldProps) {
+  if (item.access !== 'shared') return null
+  const SharedIcon = documentsAccessIcons.shared
+  return (
+    <span
+      aria-label={context.labels.access.shared}
+      className="inline-flex shrink-0 text-muted-foreground"
+      data-slot="documents-shared-mark"
+      role="img"
+    >
+      <SharedIcon aria-hidden="true" className="size-3.5" />
     </span>
   )
 }

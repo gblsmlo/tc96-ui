@@ -2,6 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Projects } from '@tc96/ui/blocks/data/projects'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
+  expectBulkActionsDisabled,
+  expectRecordsStayWhileReloading,
+  reloadingA11y,
+} from '../../../test-utils/reloading.ts'
+import {
   assignees,
   pageSize,
   queueExpanded,
@@ -168,6 +173,30 @@ export const QueueDisplayMenuToggleSubtasks: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+const [firstTask] = active
+
+export const TasksReloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: {
+    ...Tasks.args,
+    pending: true,
+    selectedIds: [firstTask.id],
+  },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstTask.title,
+      'Carregando tarefas',
+    )
+    await expectBulkActionsDisabled(
+      canvasElement,
+      'Ações das tarefas selecionadas',
+      'Limpar seleção',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 export const QueueDisplayMenuFiltersByPriority: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -227,6 +256,21 @@ export const QueueDisplayMenuSortsAndHidesColumns: Story = {
       expect(
         canvas.queryAllByRole('columnheader', { name: /Prioridade/ }),
       ).toHaveLength(0),
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const [firstQueueTask] = queueTasks
+
+export const QueueReloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: { pending: true },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstQueueTask.title,
+      'Carregando tarefas',
     )
   },
   tags: ['!dev', '!autodocs'],

@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Inbox } from '@tc96/ui/blocks/data/inbox'
 import { fn } from 'storybook/test'
+import {
+  expectBulkActionsDisabled,
+  expectRecordsStayWhileReloading,
+  reloadingA11y,
+} from '../../../test-utils/reloading.ts'
 import { entries, originColors, pageSize, readInbox } from './fixtures/inbox.ts'
 
 const { items, total } = readInbox(entries)
@@ -36,4 +41,24 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   name: 'Inbox',
+}
+
+const [firstEntry] = items
+
+export const Reloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: { pending: true, selectedIds: [firstEntry.id] },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstEntry.title,
+      'Carregando entradas',
+    )
+    await expectBulkActionsDisabled(
+      canvasElement,
+      'Ações das entradas selecionadas',
+      'Limpar seleção',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
 }
