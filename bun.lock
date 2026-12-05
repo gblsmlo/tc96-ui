@@ -130,6 +130,9 @@
         "typescript": "6.0.3",
       },
     },
+    "packages/skills": {
+      "name": "@tc96/skills",
+    },
     "packages/themes": {
       "name": "@tc96/themes",
     },
@@ -697,6 +700,8 @@
     "@tc96/example": ["@tc96/example@workspace:apps/example"],
 
     "@tc96/registry": ["@tc96/registry@workspace:packages/registry"],
+
+    "@tc96/skills": ["@tc96/skills@workspace:packages/skills"],
 
     "@tc96/storybook": ["@tc96/storybook@workspace:apps/storybook"],
 
