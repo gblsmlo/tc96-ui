@@ -49,7 +49,7 @@ bun run typecheck && bun run boundaries:check && bun run overrides:check && bun 
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/view-settings
 ```
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/view-settings/view-settings.stories.tsx` (`Patterns/ViewSettings`). `view-settings-layouts.tsx` holds `ComposedViewSettings`, the stateful composition that the Playground, Layouts and the `CollectionToolbar` stories share; `FieldSettingsLayout` in the same file groups and sorts the fields for the field settings. `view-settings-data.tsx` holds the modes, filters and fields. `ViewSettingsCanvas` puts the story in the `right` slot of a `CollectionToolbar`. `FilterRadioSubmenu`, an item for the sections, stays in `collection/shared/` and on the `Patterns/Collection` pages.
+Interface tests are `play` functions in `apps/storybook/src/patterns/view-settings/view-settings.stories.tsx` (`Patterns/ViewSettings`). `view-settings-layouts.tsx` holds `PropertySubmenusLayout`, the one full menu every display story renders (tabs, Organizado por, Filtrado por, one Exibir group with every field and its switch, footer; `Default` is this menu), also used by the `CollectionToolbar` stories. `view-settings-data.tsx` holds the modes, filters and fields. `ViewSettingsCanvas` puts the story in the `right` slot of a `CollectionToolbar`. `FilterRadioSubmenu`, an item for the sections, stays in `collection/shared/` and on the `Patterns/Collection` pages.
 
 ## Pointers
 

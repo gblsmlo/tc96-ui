@@ -6,7 +6,6 @@ import {
   HashIcon,
   RowsIcon,
   TableIcon,
-  TagSimpleIcon,
   TextTIcon,
   UserCircleIcon,
   UserIcon,
@@ -24,56 +23,6 @@ import {
 } from '@tc96/ui/lib/vocabulary'
 import type { ViewSettingsMode, ViewSettingsOption } from '@tc96/ui/patterns'
 import { PropertyMetaIcon } from '@tc96/ui/property-meta'
-
-export type FilterKey = 'assignee' | 'date' | 'priority' | 'status' | 'tags'
-
-export type Filters = Record<FilterKey, readonly string[]>
-
-export const noFilters: Filters = {
-  assignee: [],
-  date: [],
-  priority: [],
-  status: [],
-  tags: [],
-}
-
-export const filterDefinitions = [
-  {
-    icon: propertyIcons.status,
-    allLabel: 'Todos',
-    id: 'status',
-    label: 'Status',
-    options: ['A fazer', 'Em andamento', 'Em revisão', 'Concluído'],
-  },
-  {
-    icon: UserIcon,
-    allLabel: 'Todos',
-    id: 'assignee',
-    label: 'Responsável',
-    options: ['Sem responsável', 'Ana Souza', 'Bruno Lima'],
-  },
-  {
-    icon: propertyIcons.priority,
-    allLabel: 'Todas',
-    id: 'priority',
-    label: 'Prioridade',
-    options: ['Sem prioridade', 'Urgente', 'Alta', 'Média', 'Baixa'],
-  },
-  {
-    icon: TagSimpleIcon,
-    allLabel: 'Todas',
-    id: 'tags',
-    label: 'Tags',
-    options: ['Documento', 'Retorno', 'Prazo'],
-  },
-  {
-    icon: CalendarDotsIcon,
-    allLabel: 'Todos',
-    id: 'date',
-    label: 'Prazo',
-    options: ['Hoje', 'Esta semana', 'Atrasado', 'Sem prazo'],
-  },
-] as const
 
 export type ViewLayout = 'datagrid' | 'kanban' | 'list'
 

@@ -184,7 +184,7 @@ function ViewSettingsModeTabs<TMode extends string>({
   return (
     <MenuRadioGroup
       className={cn(
-        'flex rounded-lg',
+        'mb-1.5 flex rounded-lg',
         layout === 'stacked' ? 'gap-1 p-1' : 'gap-0.5 p-0.5',
       )}
       onValueChange={(next: TMode) => onModeChange?.(next)}
@@ -221,7 +221,7 @@ export function ViewSettingsSection({
 }: Readonly<ViewSettingsSectionProps>): ReactElement {
   return (
     <MenuGroup>
-      <MenuGroupLabel>{label}</MenuGroupLabel>
+      <MenuGroupLabel className="px-2 pt-2.5 pb-1.5">{label}</MenuGroupLabel>
       {children}
     </MenuGroup>
   )

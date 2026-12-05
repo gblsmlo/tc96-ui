@@ -21,6 +21,7 @@ export function ViewSettingsShowAllFields({
 }: Readonly<ViewSettingsShowAllFieldsProps>): ReactElement {
   return (
     <MenuItem
+      className="mt-1"
       closeOnClick={false}
       disabled={hiddenCount <= 0}
       onClick={onShowAll}
