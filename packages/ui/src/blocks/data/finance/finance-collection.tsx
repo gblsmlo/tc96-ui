@@ -11,7 +11,12 @@ import {
   type DataCollectionDefinition,
 } from '../shared/collection/data-collection'
 import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
-import { dataCollectionLoadState } from '../shared/collection/data-collection-load-state'
+import {
+  DataCollectionReloading,
+  dataCollectionLoadState,
+  disableWhileReloading,
+  isDataCollectionReloading,
+} from '../shared/collection/data-collection-load-state'
 import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
   useControllable,
@@ -547,11 +552,13 @@ export function FinanceCollection<
     rowSelection,
   })
 
+  const isReloading = isDataCollectionReloading(pending, records.length)
+
   const loadState = dataCollectionLoadState({
     error,
     labels: { ...labels, ...contextLabels },
     onRetry,
-    pending,
+    pending: pending && !isReloading,
     skeleton: (
       <FinanceSkeleton
         cells={definition.columns
@@ -665,66 +672,72 @@ export function FinanceCollection<
       }
     >
       {loadState ?? (
-        <DataCollection<TRecord>
-          collapsedGroupIds={collapsedGroupIds}
-          collection={collection}
-          emptyGroupMessage={contextLabels.emptyGroup}
-          emptyMessage={
-            (filtered ? contextLabels.noResult : contextLabels.empty)[view]
-          }
-          footer={
-            pageCount !== undefined && hasRecords ? (
-              <CollectionPagination
-                buttonLabels={labels.paginationButtons}
-                formatRange={labels.pageRange}
-                label={contextLabels.pagination}
-                onPageChange={setPage}
-                page={page}
-                pageCount={pageCount}
-                pageSize={pageSize}
-                total={total}
-              />
-            ) : undefined
-          }
-          getGroupToggleLabel={labels.groupToggle}
-          getRowCanOpen={definition.getRowCanOpen}
-          getRowOpenLabel={(item) => contextLabels.openRecord(item.title)}
-          groupBy={activeGroupBy}
-          label={contextLabels.title}
-          mode="table"
-          onCollapsedGroupIdsChange={
-            onCollapsedGroupIdsChange
-              ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
-              : undefined
-          }
-          onOpen={
-            openRecord ? (item) => openRecord(getOpenId(item)) : undefined
-          }
-          selectionActions={
-            selectable
-              ? ({ clearSelection, selectedRows }) => (
-                  <ActionBar
-                    actions={
-                      definition.selectionActions?.({
-                        extras,
-                        labels,
-                        onDone: clearSelection,
-                        owners,
-                        selectedRows,
-                      }) ?? []
-                    }
-                    clearSelectionLabel={labels.clearSelection}
-                    formatSelection={labels.selectedCount}
-                    label={contextLabels.selectionActions}
-                    onClearSelection={clearSelection}
-                    selectedCount={selectedRows.length}
-                    selectedRows={selectedRows}
-                  />
-                )
-              : undefined
-          }
-          table={table}
-        />
+        <DataCollectionReloading
+          label={contextLabels.loading}
+          reloading={isReloading}
+        >
+          <DataCollection<TRecord>
+            collapsedGroupIds={collapsedGroupIds}
+            collection={collection}
+            emptyGroupMessage={contextLabels.emptyGroup}
+            emptyMessage={
+              (filtered ? contextLabels.noResult : contextLabels.empty)[view]
+            }
+            footer={
+              pageCount !== undefined && hasRecords ? (
+                <CollectionPagination
+                  buttonLabels={labels.paginationButtons}
+                  formatRange={labels.pageRange}
+                  label={contextLabels.pagination}
+                  onPageChange={setPage}
+                  page={page}
+                  pageCount={pageCount}
+                  pageSize={pageSize}
+                  total={total}
+                />
+              ) : undefined
+            }
+            getGroupToggleLabel={labels.groupToggle}
+            getRowCanOpen={definition.getRowCanOpen}
+            getRowOpenLabel={(item) => contextLabels.openRecord(item.title)}
+            groupBy={activeGroupBy}
+            label={contextLabels.title}
+            mode="table"
+            onCollapsedGroupIdsChange={
+              onCollapsedGroupIdsChange
+                ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
+                : undefined
+            }
+            onOpen={
+              openRecord ? (item) => openRecord(getOpenId(item)) : undefined
+            }
+            selectionActions={
+              selectable
+                ? ({ clearSelection, selectedRows }) => (
+                    <ActionBar
+                      actions={disableWhileReloading(
+                        definition.selectionActions?.({
+                          extras,
+                          labels,
+                          onDone: clearSelection,
+                          owners,
+                          selectedRows,
+                        }) ?? [],
+                        isReloading,
+                      )}
+                      clearSelectionLabel={labels.clearSelection}
+                      formatSelection={labels.selectedCount}
+                      label={contextLabels.selectionActions}
+                      onClearSelection={clearSelection}
+                      selectedCount={selectedRows.length}
+                      selectedRows={selectedRows}
+                    />
+                  )
+                : undefined
+            }
+            table={table}
+          />
+        </DataCollectionReloading>
       )}
     </DataCollectionFrame>
   )

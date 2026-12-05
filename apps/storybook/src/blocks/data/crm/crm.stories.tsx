@@ -2,6 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Crm } from '@tc96/ui/blocks/data/crm'
 import { fn } from 'storybook/test'
 import {
+  expectBulkActionsDisabled,
+  expectRecordsStayWhileReloading,
+  reloadingA11y,
+} from '../../../test-utils/reloading.ts'
+import {
   boardLeads,
   companies,
   counts,
@@ -93,4 +98,48 @@ export const Leads: Story = {
 
 export const LeadsTable: Story = {
   args: { ...leadsArgs, mode: 'table' },
+}
+
+const [firstContact] = people
+const [firstLead] = boardLeads
+
+export const ContactsReloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: { mode: 'table', pending: true, selectedIds: [firstContact.id] },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstContact.name,
+      'Carregando pessoas',
+    )
+    await expectBulkActionsDisabled(
+      canvasElement,
+      'Ações das pessoas selecionadas',
+      'Limpar seleção',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const LeadsReloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: {
+    ...leadsArgs,
+    mode: 'table',
+    pending: true,
+    selectedIds: [firstLead.id],
+  },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstLead.title,
+      'Carregando leads',
+    )
+    await expectBulkActionsDisabled(
+      canvasElement,
+      'Ações dos leads selecionados',
+      'Limpar seleção',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
 }

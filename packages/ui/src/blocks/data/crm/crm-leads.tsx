@@ -13,7 +13,12 @@ import {
   type DataCollectionDefinition,
 } from '../shared/collection/data-collection'
 import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
-import { dataCollectionLoadState } from '../shared/collection/data-collection-load-state'
+import {
+  DataCollectionReloading,
+  dataCollectionLoadState,
+  disableWhileReloading,
+  isDataCollectionReloading,
+} from '../shared/collection/data-collection-load-state'
 import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
   defaultDataCollectionLocale,
@@ -344,11 +349,13 @@ export function CrmLeads({
     rowSelection,
   })
 
+  const isReloading = isDataCollectionReloading(pending, leads.length)
+
   const loadState = dataCollectionLoadState({
     error,
     labels,
     onRetry,
-    pending,
+    pending: pending && !isReloading,
     skeleton: <CrmLeadsSkeleton label={labels.loading} mode={mode} />,
   })
 
@@ -424,56 +431,61 @@ export function CrmLeads({
       }
     >
       {loadState ?? (
-        <DataCollection<CrmLead>
-          collection={collection}
-          emptyMessage={filtered ? labels.noResult : labels.empty}
-          footer={
-            !isBoard && pageCount !== undefined && hasRecords ? (
-              <CollectionPagination
-                buttonLabels={labels.paginationButtons}
-                formatRange={labels.pageRange}
-                label={labels.pagination}
-                onPageChange={setPage}
-                page={page}
-                pageCount={pageCount}
-                pageSize={pageSize}
-                total={total}
-              />
-            ) : undefined
-          }
-          getRowOpenLabel={(item) => labels.openRecord(item.title)}
-          groupBy={isBoard ? groupBy : null}
-          kanban={kanban}
-          label={labels.title}
-          mode={mode}
-          onOpen={openLead ? (item) => openLead(item.id) : undefined}
-          renderKanbanRecord={renderCrmLeadsKanbanCard(context)}
-          selectionActions={
-            selectable
-              ? ({ clearSelection, selectedCount, selectedRows }) => (
-                  <ActionBar
-                    actions={createCrmLeadsSelectionActions({
-                      labels,
-                      onBulkArchive,
-                      onBulkOwnerChange,
-                      onBulkStageChange,
-                      onDone: clearSelection,
-                      owners,
-                      selectedRows,
-                      stages,
-                    })}
-                    clearSelectionLabel={labels.clearSelection}
-                    formatSelection={labels.selectedCount}
-                    label={labels.selectionActions}
-                    onClearSelection={clearSelection}
-                    selectedCount={selectedCount}
-                    selectedRows={selectedRows}
-                  />
-                )
-              : undefined
-          }
-          table={table}
-        />
+        <DataCollectionReloading label={labels.loading} reloading={isReloading}>
+          <DataCollection<CrmLead>
+            collection={collection}
+            emptyMessage={filtered ? labels.noResult : labels.empty}
+            footer={
+              !isBoard && pageCount !== undefined && hasRecords ? (
+                <CollectionPagination
+                  buttonLabels={labels.paginationButtons}
+                  formatRange={labels.pageRange}
+                  label={labels.pagination}
+                  onPageChange={setPage}
+                  page={page}
+                  pageCount={pageCount}
+                  pageSize={pageSize}
+                  total={total}
+                />
+              ) : undefined
+            }
+            getRowOpenLabel={(item) => labels.openRecord(item.title)}
+            groupBy={isBoard ? groupBy : null}
+            kanban={kanban}
+            label={labels.title}
+            mode={mode}
+            onOpen={openLead ? (item) => openLead(item.id) : undefined}
+            renderKanbanRecord={renderCrmLeadsKanbanCard(context)}
+            selectionActions={
+              selectable
+                ? ({ clearSelection, selectedCount, selectedRows }) => (
+                    <ActionBar
+                      actions={disableWhileReloading(
+                        createCrmLeadsSelectionActions({
+                          labels,
+                          onBulkArchive,
+                          onBulkOwnerChange,
+                          onBulkStageChange,
+                          onDone: clearSelection,
+                          owners,
+                          selectedRows,
+                          stages,
+                        }),
+                        isReloading,
+                      )}
+                      clearSelectionLabel={labels.clearSelection}
+                      formatSelection={labels.selectedCount}
+                      label={labels.selectionActions}
+                      onClearSelection={clearSelection}
+                      selectedCount={selectedCount}
+                      selectedRows={selectedRows}
+                    />
+                  )
+                : undefined
+            }
+            table={table}
+          />
+        </DataCollectionReloading>
       )}
     </DataCollectionFrame>
   )

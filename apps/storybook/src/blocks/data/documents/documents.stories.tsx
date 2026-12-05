@@ -2,6 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Documents } from '@tc96/ui/blocks/data/documents'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import {
+  expectBulkActionsDisabled,
+  expectRecordsStayWhileReloading,
+  expectSkeletonWhilePending,
+  reloadingA11y,
+} from '../../../test-utils/reloading.ts'
+import {
   countDocuments,
   people,
   records,
@@ -104,6 +110,34 @@ export const ListSelection: Story = {
 
     await userEvent.click(canvas.getByRole('button', { name: 'Baixar' }))
     await expect(args.onBulkDownload).toHaveBeenCalledWith(['doc-201'])
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const [firstRecord] = records
+
+export const Reloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: { pending: true, selectedIds: [firstRecord.id] },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstRecord.name,
+      'Carregando documentos',
+    )
+    await expectBulkActionsDisabled(
+      canvasElement,
+      'Ações dos documentos selecionados',
+      'Limpar seleção',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const PendingShowsSkeleton: Story = {
+  args: { pending: true, pinnedRecords: [], records: [], total: 0 },
+  play: async ({ canvasElement }) => {
+    await expectSkeletonWhilePending(canvasElement)
   },
   tags: ['!dev', '!autodocs'],
 }
