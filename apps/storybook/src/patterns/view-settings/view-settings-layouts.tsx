@@ -4,16 +4,12 @@ import {
   SortAscendingIcon,
 } from '@phosphor-icons/react'
 import { propertyLabels } from '@tc96/ui/lib/vocabulary'
-import { MenuSeparator } from '@tc96/ui/menu'
 import {
-  ViewSettings,
+  defineViewSettingsSubmenu,
   type ViewSettingsField,
-  ViewSettingsFieldSection,
+  ViewSettingsMenu,
   type ViewSettingsMode,
   type ViewSettingsOption,
-  ViewSettingsSection,
-  ViewSettingsShowAllFields,
-  ViewSettingsSubmenu,
 } from '@tc96/ui/patterns'
 import { useState } from 'react'
 import type { ViewSettingsControls } from './view-settings-controls.ts'
@@ -124,7 +120,13 @@ export function PropertySubmenusLayout({
     fields.some((field, index) => field.visible !== taskFields[index]?.visible)
 
   return (
-    <ViewSettings
+    <ViewSettingsMenu
+      fields={{
+        fields: fields.map(toMenuField),
+        label: 'Exibir',
+        onVisibleChange: setVisible,
+        showAll: { hiddenCount, onShowAll: showAll },
+      }}
       label={label}
       mode={mode}
       modes={modes}
@@ -133,71 +135,76 @@ export function PropertySubmenusLayout({
       onSavePreference={savePreference ? () => undefined : undefined}
       resetDisabled={!modified}
       resetLabel={resetLabel}
+      sections={[
+        {
+          id: 'organize',
+          label: 'Organizado por',
+          submenus: [
+            defineViewSettingsSubmenu({
+              icon: RowsIcon,
+              id: 'density',
+              label: 'Densidade',
+              onValueChange: setDensity,
+              options: densityOptions,
+              value: density,
+            }),
+            defineViewSettingsSubmenu({
+              icon: SortAscendingIcon,
+              id: 'sort',
+              label: 'Ordenação',
+              onValueChange: setSort,
+              options: sortOptions,
+              value: sort,
+            }),
+          ],
+        },
+        {
+          id: 'filter',
+          label: 'Filtrado por',
+          submenus: [
+            defineViewSettingsSubmenu({
+              id: 'status',
+              label: 'Status',
+              onValueChange: setStatus,
+              options: statusOptions,
+              value: status,
+            }),
+            defineViewSettingsSubmenu({
+              id: 'priority',
+              label: 'Prioridade',
+              onValueChange: setPriority,
+              options: priorityOptions,
+              value: priority,
+            }),
+            defineViewSettingsSubmenu({
+              id: 'assignee',
+              label: 'Responsável',
+              onValueChange: setAssignee,
+              options: assigneeOptions,
+              value: assignee,
+            }),
+            defineViewSettingsSubmenu({
+              icon: startDateIcon,
+              id: 'start',
+              label: 'Início',
+              onValueChange: setStartDate,
+              options: dateRangeOptions,
+              value: startDate,
+            }),
+            defineViewSettingsSubmenu({
+              icon: CalendarDotsIcon,
+              id: 'due',
+              label: 'Prazo',
+              onValueChange: setDueDate,
+              options: dateRangeOptions,
+              value: dueDate,
+            }),
+          ],
+        },
+      ]}
       savePreferenceDisabled={!modified}
       savePreferenceLabel={savePreferenceLabel}
-    >
-      <ViewSettingsSection label="Organizado por">
-        <ViewSettingsSubmenu
-          icon={RowsIcon}
-          label="Densidade"
-          onValueChange={setDensity}
-          options={densityOptions}
-          value={density}
-        />
-        <ViewSettingsSubmenu
-          icon={SortAscendingIcon}
-          label="Ordenação"
-          onValueChange={setSort}
-          options={sortOptions}
-          value={sort}
-        />
-      </ViewSettingsSection>
-      <MenuSeparator />
-      <ViewSettingsSection label="Filtrado por">
-        <ViewSettingsSubmenu
-          label="Status"
-          onValueChange={setStatus}
-          options={statusOptions}
-          value={status}
-        />
-        <ViewSettingsSubmenu
-          label="Prioridade"
-          onValueChange={setPriority}
-          options={priorityOptions}
-          value={priority}
-        />
-        <ViewSettingsSubmenu
-          label="Responsável"
-          onValueChange={setAssignee}
-          options={assigneeOptions}
-          value={assignee}
-        />
-        <ViewSettingsSubmenu
-          icon={startDateIcon}
-          label="Início"
-          onValueChange={setStartDate}
-          options={dateRangeOptions}
-          value={startDate}
-        />
-        <ViewSettingsSubmenu
-          icon={CalendarDotsIcon}
-          label="Prazo"
-          onValueChange={setDueDate}
-          options={dateRangeOptions}
-          value={dueDate}
-        />
-      </ViewSettingsSection>
-      <MenuSeparator />
-      <ViewSettingsFieldSection
-        fields={fields.map(toMenuField)}
-        label="Exibir"
-        onVisibleChange={setVisible}
-      />
-      <ViewSettingsShowAllFields
-        hiddenCount={hiddenCount}
-        onShowAll={showAll}
-      />
-    </ViewSettings>
+    />
   )
 }
 

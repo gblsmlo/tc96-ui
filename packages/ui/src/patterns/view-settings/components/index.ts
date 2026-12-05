@@ -22,6 +22,17 @@ export type {
   ViewSettingsFilterValues,
 } from './view-settings-filter-section'
 export { ViewSettingsFilterSection } from './view-settings-filter-section'
+export type {
+  ViewSettingsMenuFields,
+  ViewSettingsMenuProps,
+  ViewSettingsMenuSection,
+  ViewSettingsMenuShowAll,
+  ViewSettingsMenuSubmenu,
+} from './view-settings-menu'
+export {
+  defineViewSettingsSubmenu,
+  ViewSettingsMenu,
+} from './view-settings-menu'
 export type { ViewSettingsMenuButtonProps } from './view-settings-menu-button'
 export { ViewSettingsMenuButton } from './view-settings-menu-button'
 export type { ViewSettingsRadioMenuProps } from './view-settings-radio-menu'

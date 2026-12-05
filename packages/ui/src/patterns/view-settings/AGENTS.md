@@ -6,7 +6,7 @@ Not a pattern: the display settings of a collection in one menu (`ViewSettings`,
 
 | Folder | Holds |
 | --- | --- |
-| `components/` | `view-settings.tsx`: the popover, its layout tabs, the footer and the section; `view-settings-submenu.tsx`, `view-settings-field-section.tsx`, `view-settings-show-all-fields.tsx`: the field organization; `view-settings-filter-section.tsx`: one multi-choice submenu per property; `view-settings-menu-button.tsx` and `view-settings-radio-menu.tsx`: the icon-trigger menu and its single-choice variant, for a toolbar with one menu per setting; `index.ts`: the barrel every block imports |
+| `components/` | `view-settings-menu.tsx`: the whole display menu from data (`ViewSettingsMenu`, the default for a collection; `defineViewSettingsSubmenu` types a submenu by its option values); `view-settings.tsx`: the popover, its layout tabs, the footer and the section; `view-settings-submenu.tsx`, `view-settings-field-section.tsx`, `view-settings-show-all-fields.tsx`: the field organization; `view-settings-filter-section.tsx`: one multi-choice submenu per property; `view-settings-menu-button.tsx` and `view-settings-radio-menu.tsx`: the icon-trigger menu and its single-choice variant, for a toolbar with one menu per setting; `index.ts`: the barrel every block imports |
 | `index.ts` | re-exports `components/index.ts` |
 
 Import direction: `components/` → `@tc96/ui/<component>`, `@tc96/utils`, `@phosphor-icons/react`, React and `../../toolbar/components/collection-toolbar-menu-trigger`. It never imports a pattern.
@@ -20,6 +20,7 @@ Import direction: `components/` → `@tc96/ui/<component>`, `@tc96/utils`, `@pho
 
 ## Invariants
 
+- `ViewSettingsMenu` is the default: a consumer builds its display menu with it and keeps no menu component of its own. It renders its sections in order with a separator between them, then one fields group with every field (shown or hidden) and the show-all item; a section without submenus and a fields group without fields do not render. `ViewSettings` with children stays for a menu that does not follow this shape.
 - The trigger is the toolbar's menu trigger, a ghost `ToolbarButton`, so `ViewSettings` must render inside a `CollectionToolbar`.
 - The layout tabs render only with two modes or more. Up to three sit in one row (`data-layout="inline"`), four or more stack the icon above the label (`data-layout="stacked"`); `modeLayout` overrides that choice and leaves the popup width to the count; the popup is `w-80` (320px) up to three tabs and `w-96` from four, so a submenu trigger fits its label and current value (`Responsável`, `Sem responsável`) with room between them.
 - `ViewSettingsSubmenu` shows the label of the current option after its own label, and the option's icon in place of its own when the option has one, so the trigger reads the state without opening it. Without `value` no option is checked.

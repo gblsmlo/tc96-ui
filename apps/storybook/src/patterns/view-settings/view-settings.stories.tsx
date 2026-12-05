@@ -5,6 +5,7 @@ import {
   ViewSettings,
   ViewSettingsFieldSection,
   ViewSettingsFilterSection,
+  ViewSettingsMenu,
   ViewSettingsMenuButton,
   type ViewSettingsOption,
   ViewSettingsRadioMenu,
@@ -32,11 +33,12 @@ import {
 const meta = {
   args: viewSettingsControlArgs,
   argTypes: viewSettingsControlArgTypes,
-  component: metaComponent(ViewSettings),
+  component: metaComponent(ViewSettingsMenu),
   decorators: [ViewSettingsCanvas],
   parameters: { layout: 'fullscreen' },
   render: (args) => <PropertySubmenusLayout {...args} />,
   subcomponents: {
+    ViewSettings,
     ViewSettingsFieldSection,
     ViewSettingsFilterSection,
     ViewSettingsMenuButton,
