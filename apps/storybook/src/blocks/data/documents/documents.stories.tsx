@@ -2,6 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Documents } from '@tc96/ui/blocks/data/documents'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import {
+  expectBulkActionsDisabled,
+  expectRecordsStayWhileReloading,
+  expectSkeletonWhilePending,
+  reloadingA11y,
+} from '../../../test-utils/reloading.ts'
+import {
   countDocuments,
   people,
   records,
@@ -123,6 +129,26 @@ export const LinkSiteIcon: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+const [firstRecord] = records
+
+export const Reloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: { pending: true, selectedIds: [firstRecord.id] },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstRecord.name,
+      'Carregando documentos',
+    )
+    await expectBulkActionsDisabled(
+      canvasElement,
+      'Ações dos documentos selecionados',
+      'Limpar seleção',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 export const LinkPreview: Story = {
   args: { mode: 'gallery' },
   play: async ({ canvasElement }) => {
@@ -156,6 +182,14 @@ export const SharedMark: Story = {
     await expect(
       pinned.querySelector('[data-slot="documents-shared-mark"]'),
     ).not.toBeNull()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const PendingShowsSkeleton: Story = {
+  args: { pending: true, pinnedRecords: [], records: [], total: 0 },
+  play: async ({ canvasElement }) => {
+    await expectSkeletonWhilePending(canvasElement)
   },
   tags: ['!dev', '!autodocs'],
 }

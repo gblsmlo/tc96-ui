@@ -2,6 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Legal } from '@tc96/ui/blocks/data/legal'
 import { fn } from 'storybook/test'
 import {
+  expectBulkActionsDisabled,
+  expectRecordsStayWhileReloading,
+  reloadingA11y,
+} from '../../../test-utils/reloading.ts'
+import {
   clients,
   contracts,
   deadlineCounts,
@@ -104,4 +109,29 @@ export const Clients: ContextStory = {
     records: firmClients,
     total: firmClients.length,
   },
+}
+
+const [firstMatter] = matters
+
+export const Reloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: {
+    onBulkArchive: fn(),
+    onBulkOwnerChange: fn(),
+    pending: true,
+    selectedIds: [firstMatter.id],
+  },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstMatter.title,
+      'Carregando processos',
+    )
+    await expectBulkActionsDisabled(
+      canvasElement,
+      'Ações dos processos selecionados',
+      'Limpar seleção',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
 }

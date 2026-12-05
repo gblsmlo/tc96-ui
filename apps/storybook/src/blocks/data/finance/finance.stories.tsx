@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Finance } from '@tc96/ui/blocks/data/finance'
 import { fn } from 'storybook/test'
+import {
+  expectBulkActionsDisabled,
+  expectRecordsStayWhileReloading,
+  reloadingA11y,
+} from '../../../test-utils/reloading.ts'
 import { entryCountsOf } from './fixtures/dataset.ts'
 import { fintechDataset } from './fixtures/fintech.ts'
 import { lawtechDataset } from './fixtures/lawtech.ts'
@@ -101,4 +106,24 @@ export const BankStatement: ContextStory = {
     total: fintechDataset.statementLines.length,
   },
   name: 'Extrato bancário',
+}
+
+const [firstEntry] = entries
+
+export const Reloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: { pending: true, selectedIds: [firstEntry.id] },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstEntry.title,
+      'Carregando lançamentos',
+    )
+    await expectBulkActionsDisabled(
+      canvasElement,
+      'Ações dos lançamentos selecionados',
+      'Limpar seleção',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
 }

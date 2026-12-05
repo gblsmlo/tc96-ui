@@ -8,7 +8,12 @@ import {
   type DataCollectionDefinition,
 } from '../shared/collection/data-collection'
 import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
-import { dataCollectionLoadState } from '../shared/collection/data-collection-load-state'
+import {
+  DataCollectionReloading,
+  dataCollectionLoadState,
+  disableWhileReloading,
+  isDataCollectionReloading,
+} from '../shared/collection/data-collection-load-state'
 import { DataCollectionSettingsToolbar } from '../shared/collection/data-collection-settings-toolbar'
 import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
@@ -181,11 +186,13 @@ export function Inbox({
     rowSelection,
   })
 
+  const isReloading = isDataCollectionReloading(pending, entries.length)
+
   const loadState = dataCollectionLoadState({
     error,
     labels,
     onRetry,
-    pending,
+    pending: pending && !isReloading,
     skeleton: <InboxSkeleton label={labels.loading} />,
   })
   const filtered = filteredProp ?? (category !== null || activeFilterCount > 0)
@@ -233,48 +240,53 @@ export function Inbox({
       }
     >
       {loadState ?? (
-        <DataCollection<InboxEntry>
-          collection={collection}
-          emptyMessage={filtered ? labels.emptyFiltered : labels.empty}
-          footer={
-            <InboxFooter
-              labels={labels}
-              markError={markError}
-              onPageChange={setPage}
-              page={page}
-              pageCount={entries.length > 0 ? pageCount : undefined}
-              pageSize={pageSize}
-              total={total}
-            />
-          }
-          getRowCanOpen={opensEntry}
-          getRowOpenLabel={(entry) => labels.openEntry(entry.title)}
-          label={labels.title}
-          mode="table"
-          onOpen={open ? (entry) => open(entry.id) : undefined}
-          selectionActions={({
-            clearSelection,
-            selectedCount,
-            selectedRows,
-          }) => (
-            <ActionBar
-              actions={createInboxSelectionActions({
-                clearSelection,
-                labels,
-                onMarkRead,
-                onOpen: open,
-                selectedRows,
-              })}
-              clearSelectionLabel={labels.clearSelection}
-              formatSelection={labels.selectedCount}
-              label={labels.selectionActions}
-              onClearSelection={clearSelection}
-              selectedCount={selectedCount}
-              selectedRows={selectedRows}
-            />
-          )}
-          table={table}
-        />
+        <DataCollectionReloading label={labels.loading} reloading={isReloading}>
+          <DataCollection<InboxEntry>
+            collection={collection}
+            emptyMessage={filtered ? labels.emptyFiltered : labels.empty}
+            footer={
+              <InboxFooter
+                labels={labels}
+                markError={markError}
+                onPageChange={setPage}
+                page={page}
+                pageCount={entries.length > 0 ? pageCount : undefined}
+                pageSize={pageSize}
+                total={total}
+              />
+            }
+            getRowCanOpen={opensEntry}
+            getRowOpenLabel={(entry) => labels.openEntry(entry.title)}
+            label={labels.title}
+            mode="table"
+            onOpen={open ? (entry) => open(entry.id) : undefined}
+            selectionActions={({
+              clearSelection,
+              selectedCount,
+              selectedRows,
+            }) => (
+              <ActionBar
+                actions={disableWhileReloading(
+                  createInboxSelectionActions({
+                    clearSelection,
+                    labels,
+                    onMarkRead,
+                    onOpen: open,
+                    selectedRows,
+                  }),
+                  isReloading,
+                )}
+                clearSelectionLabel={labels.clearSelection}
+                formatSelection={labels.selectedCount}
+                label={labels.selectionActions}
+                onClearSelection={clearSelection}
+                selectedCount={selectedCount}
+                selectedRows={selectedRows}
+              />
+            )}
+            table={table}
+          />
+        </DataCollectionReloading>
       )}
     </DataCollectionFrame>
   )

@@ -13,7 +13,12 @@ import {
   type DataCollectionDefinition,
 } from '../shared/collection/data-collection'
 import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
-import { dataCollectionLoadState } from '../shared/collection/data-collection-load-state'
+import {
+  DataCollectionReloading,
+  dataCollectionLoadState,
+  disableWhileReloading,
+  isDataCollectionReloading,
+} from '../shared/collection/data-collection-load-state'
 import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
   defaultDataCollectionLocale,
@@ -481,11 +486,13 @@ export function Tasks({
     [selectedSet, tasks],
   )
 
+  const isReloading = isDataCollectionReloading(pending, tasks.length)
+
   const loadState = dataCollectionLoadState({
     error,
     labels,
     onRetry,
-    pending,
+    pending: pending && !isReloading,
     skeleton: <TasksSkeleton label={labels.loading} />,
   })
 
@@ -559,107 +566,117 @@ export function Tasks({
       }
     >
       {loadState ?? (
-        <DataCollection<TasksTask>
-          collapseEmptyGroups
-          collapsedGroupIds={collapsedGroupIdsProp}
-          collection={collection}
-          emptyMessage={filtered ? labels.noResult : labels.empty}
-          footer={
-            mode !== 'kanban' && pageCount !== undefined && hasTasks ? (
-              <CollectionPagination
-                buttonLabels={labels.paginationButtons}
-                formatRange={labels.pageRange}
-                label={labels.pagination}
-                onPageChange={setPage}
-                page={page}
-                pageCount={pageCount}
-                pageSize={pageSize}
-                total={total}
-              />
-            ) : undefined
-          }
-          getGroupToggleLabel={labels.groupToggle}
-          getRowOpenLabel={(task) => labels.openTask(task.title)}
-          groupBy={activeGroupBy}
-          kanban={kanban}
-          label={labels.title}
-          listHeader={
-            <TasksListHeader
-              columns={tasksListColumns(visibleColumns, groupBy)}
-              labels={labels}
-              onSort={sortColumn}
-              selection={
-                selectable && tasks.length > 0
-                  ? {
-                      checked: tasks.every((task) => selectedSet.has(task.id)),
-                      indeterminate:
-                        selectedSet.size > 0 &&
-                        !tasks.every((task) => selectedSet.has(task.id)),
-                      onCheckedChange: (checked) =>
-                        setSelectedIds(
-                          checked ? tasks.map((task) => task.id) : noIds,
+        <DataCollectionReloading label={labels.loading} reloading={isReloading}>
+          <DataCollection<TasksTask>
+            collapseEmptyGroups
+            collapsedGroupIds={collapsedGroupIdsProp}
+            collection={collection}
+            emptyMessage={filtered ? labels.noResult : labels.empty}
+            footer={
+              mode !== 'kanban' && pageCount !== undefined && hasTasks ? (
+                <CollectionPagination
+                  buttonLabels={labels.paginationButtons}
+                  formatRange={labels.pageRange}
+                  label={labels.pagination}
+                  onPageChange={setPage}
+                  page={page}
+                  pageCount={pageCount}
+                  pageSize={pageSize}
+                  total={total}
+                />
+              ) : undefined
+            }
+            getGroupToggleLabel={labels.groupToggle}
+            getRowOpenLabel={(task) => labels.openTask(task.title)}
+            groupBy={activeGroupBy}
+            kanban={kanban}
+            label={labels.title}
+            listHeader={
+              <TasksListHeader
+                columns={tasksListColumns(visibleColumns, groupBy)}
+                labels={labels}
+                onSort={sortColumn}
+                selection={
+                  selectable && tasks.length > 0
+                    ? {
+                        checked: tasks.every((task) =>
+                          selectedSet.has(task.id),
                         ),
-                    }
-                  : undefined
-              }
-              sort={sort}
-              sortDirection={sortDirection}
-            />
-          }
-          mode={tasksCollectionMode[mode]}
-          onCollapsedGroupIdsChange={
-            onCollapsedGroupIdsChange
-              ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
-              : undefined
-          }
-          onGroupByChange={(next) => setGroupBy(pickGroupBy(next))}
-          onOpen={openTask ? (task) => openTask(task.id) : undefined}
-          renderKanbanRecord={renderTasksKanbanCard(context)}
-          renderListRecord={renderTasksListRow(context, groupBy)}
-          selectionActions={
-            selectable
-              ? ({ clearSelection, selectedCount, selectedRows: rows }) => (
-                  <ActionBar
-                    actions={createTasksSelectionActions({
-                      kinds,
-                      labels,
-                      onBulkAssigneesChange,
-                      onBulkDelete,
-                      onBulkKindChange,
-                      onBulkPriorityChange,
-                      onBulkStatusChange,
-                      onDone: clearSelection,
-                      people,
-                      selectedRows: rows,
-                    })}
-                    clearSelectionLabel={labels.clearSelection}
-                    formatSelection={labels.selectedCount}
-                    label={labels.selectionActions}
-                    onClearSelection={clearSelection}
-                    selectedCount={selectedCount}
-                    selectedRows={rows}
-                  />
-                )
-              : undefined
-          }
-          table={table}
-        />
+                        indeterminate:
+                          selectedSet.size > 0 &&
+                          !tasks.every((task) => selectedSet.has(task.id)),
+                        onCheckedChange: (checked) =>
+                          setSelectedIds(
+                            checked ? tasks.map((task) => task.id) : noIds,
+                          ),
+                      }
+                    : undefined
+                }
+                sort={sort}
+                sortDirection={sortDirection}
+              />
+            }
+            mode={tasksCollectionMode[mode]}
+            onCollapsedGroupIdsChange={
+              onCollapsedGroupIdsChange
+                ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
+                : undefined
+            }
+            onGroupByChange={(next) => setGroupBy(pickGroupBy(next))}
+            onOpen={openTask ? (task) => openTask(task.id) : undefined}
+            renderKanbanRecord={renderTasksKanbanCard(context)}
+            renderListRecord={renderTasksListRow(context, groupBy)}
+            selectionActions={
+              selectable
+                ? ({ clearSelection, selectedCount, selectedRows: rows }) => (
+                    <ActionBar
+                      actions={disableWhileReloading(
+                        createTasksSelectionActions({
+                          kinds,
+                          labels,
+                          onBulkAssigneesChange,
+                          onBulkDelete,
+                          onBulkKindChange,
+                          onBulkPriorityChange,
+                          onBulkStatusChange,
+                          onDone: clearSelection,
+                          people,
+                          selectedRows: rows,
+                        }),
+                        isReloading,
+                      )}
+                      clearSelectionLabel={labels.clearSelection}
+                      formatSelection={labels.selectedCount}
+                      label={labels.selectionActions}
+                      onClearSelection={clearSelection}
+                      selectedCount={selectedCount}
+                      selectedRows={rows}
+                    />
+                  )
+                : undefined
+            }
+            table={table}
+          />
+        </DataCollectionReloading>
       )}
       {!loadState && mode === 'list' && selectable ? (
         <div className="pointer-events-none sticky bottom-3 flex justify-center">
           <ActionBar
-            actions={createTasksSelectionActions({
-              kinds,
-              labels,
-              onBulkAssigneesChange,
-              onBulkDelete,
-              onBulkKindChange,
-              onBulkPriorityChange,
-              onBulkStatusChange,
-              onDone: () => setSelectedIds(noIds),
-              people,
-              selectedRows,
-            })}
+            actions={disableWhileReloading(
+              createTasksSelectionActions({
+                kinds,
+                labels,
+                onBulkAssigneesChange,
+                onBulkDelete,
+                onBulkKindChange,
+                onBulkPriorityChange,
+                onBulkStatusChange,
+                onDone: () => setSelectedIds(noIds),
+                people,
+                selectedRows,
+              }),
+              isReloading,
+            )}
             className="pointer-events-auto"
             clearSelectionLabel={labels.clearSelection}
             formatSelection={labels.selectedCount}

@@ -14,7 +14,12 @@ import {
   type DataCollectionDefinition,
 } from '../shared/collection/data-collection'
 import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
-import { dataCollectionLoadState } from '../shared/collection/data-collection-load-state'
+import {
+  DataCollectionReloading,
+  dataCollectionLoadState,
+  disableWhileReloading,
+  isDataCollectionReloading,
+} from '../shared/collection/data-collection-load-state'
 import { DataCollectionKanbanCard } from '../shared/collection/data-collection-record-parts'
 import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
@@ -523,11 +528,13 @@ export function LegalCollection<
     [changeOwner, changeStage, contextLabels.emptyGroup, definition, stages],
   )
 
+  const isReloading = isDataCollectionReloading(pending, records.length)
+
   const loadState = dataCollectionLoadState({
     error,
     labels: { ...labels, ...contextLabels },
     onRetry,
-    pending,
+    pending: pending && !isReloading,
     skeleton: (
       <LegalSkeleton
         cells={definition.columns
@@ -671,85 +678,93 @@ export function LegalCollection<
       }
     >
       {loadState ?? (
-        <DataCollection<TRecord>
-          collapsedGroupIds={collapsedGroupIds}
-          collection={collection}
-          emptyGroupMessage={contextLabels.emptyGroup}
-          emptyMessage={
-            (filtered ? contextLabels.noResult : contextLabels.empty)[view]
-          }
-          footer={
-            mode === 'table' && pageCount !== undefined && hasRecords ? (
-              <CollectionPagination
-                buttonLabels={labels.paginationButtons}
-                formatRange={labels.pageRange}
-                label={contextLabels.pagination}
-                onPageChange={setPage}
-                page={page}
-                pageCount={pageCount}
-                pageSize={pageSize}
-                total={total}
-              />
-            ) : undefined
-          }
-          getGroupToggleLabel={labels.groupToggle}
-          getRowOpenLabel={(item) => contextLabels.openRecord(item.title)}
-          groupBy={activeGroupBy}
-          kanban={kanban}
-          label={contextLabels.title}
-          mode={mode}
-          onCollapsedGroupIdsChange={
-            onCollapsedGroupIdsChange
-              ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
-              : undefined
-          }
-          onOpen={openRecord ? (item) => openRecord(item.id) : undefined}
-          renderKanbanRecord={renderKanbanRecord}
-          selectionActions={
-            selectable
-              ? ({ clearSelection, selectedRows }) => (
-                  <ActionBar
-                    actions={createLegalSelectionActions<TRecord>({
-                      isArchived: definition.isArchived,
-                      labels,
-                      onBulkArchive,
-                      onBulkOwnerChange: definition.getOwnerId
-                        ? onBulkOwnerChange
-                        : undefined,
-                      onBulkStageChange: onBulkStageChange
-                        ? (ids, stageId) =>
-                            onBulkStageChange(ids, stageId as TStage)
-                        : undefined,
-                      onBulkTagAdd,
-                      onBulkUnarchive,
-                      onDone: clearSelection,
-                      ownerLabel: labels.owner,
-                      owners,
-                      selectedRows,
-                      stageLabel,
-                      stages: definition.stagesForRecord
-                        ? viewStages.filter((stage) =>
-                            selectedRows.every((row) =>
-                              definition
-                                .stagesForRecord?.(row, viewStages)
-                                .some((option) => option.id === stage.id),
-                            ),
-                          )
-                        : viewStages,
-                      tags,
-                    })}
-                    clearSelectionLabel={labels.clearSelection}
-                    formatSelection={labels.selectedCount}
-                    label={contextLabels.selectionActions}
-                    onClearSelection={clearSelection}
-                    selectedCount={selectedRows.length}
-                    selectedRows={selectedRows}
-                  />
-                )
-              : undefined
-          }
-          table={table}
-        />
+        <DataCollectionReloading
+          label={contextLabels.loading}
+          reloading={isReloading}
+        >
+          <DataCollection<TRecord>
+            collapsedGroupIds={collapsedGroupIds}
+            collection={collection}
+            emptyGroupMessage={contextLabels.emptyGroup}
+            emptyMessage={
+              (filtered ? contextLabels.noResult : contextLabels.empty)[view]
+            }
+            footer={
+              mode === 'table' && pageCount !== undefined && hasRecords ? (
+                <CollectionPagination
+                  buttonLabels={labels.paginationButtons}
+                  formatRange={labels.pageRange}
+                  label={contextLabels.pagination}
+                  onPageChange={setPage}
+                  page={page}
+                  pageCount={pageCount}
+                  pageSize={pageSize}
+                  total={total}
+                />
+              ) : undefined
+            }
+            getGroupToggleLabel={labels.groupToggle}
+            getRowOpenLabel={(item) => contextLabels.openRecord(item.title)}
+            groupBy={activeGroupBy}
+            kanban={kanban}
+            label={contextLabels.title}
+            mode={mode}
+            onCollapsedGroupIdsChange={
+              onCollapsedGroupIdsChange
+                ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
+                : undefined
+            }
+            onOpen={openRecord ? (item) => openRecord(item.id) : undefined}
+            renderKanbanRecord={renderKanbanRecord}
+            selectionActions={
+              selectable
+                ? ({ clearSelection, selectedRows }) => (
+                    <ActionBar
+                      actions={disableWhileReloading(
+                        createLegalSelectionActions<TRecord>({
+                          isArchived: definition.isArchived,
+                          labels,
+                          onBulkArchive,
+                          onBulkOwnerChange: definition.getOwnerId
+                            ? onBulkOwnerChange
+                            : undefined,
+                          onBulkStageChange: onBulkStageChange
+                            ? (ids, stageId) =>
+                                onBulkStageChange(ids, stageId as TStage)
+                            : undefined,
+                          onBulkTagAdd,
+                          onBulkUnarchive,
+                          onDone: clearSelection,
+                          ownerLabel: labels.owner,
+                          owners,
+                          selectedRows,
+                          stageLabel,
+                          stages: definition.stagesForRecord
+                            ? viewStages.filter((stage) =>
+                                selectedRows.every((row) =>
+                                  definition
+                                    .stagesForRecord?.(row, viewStages)
+                                    .some((option) => option.id === stage.id),
+                                ),
+                              )
+                            : viewStages,
+                          tags,
+                        }),
+                        isReloading,
+                      )}
+                      clearSelectionLabel={labels.clearSelection}
+                      formatSelection={labels.selectedCount}
+                      label={contextLabels.selectionActions}
+                      onClearSelection={clearSelection}
+                      selectedCount={selectedRows.length}
+                      selectedRows={selectedRows}
+                    />
+                  )
+                : undefined
+            }
+            table={table}
+          />
+        </DataCollectionReloading>
       )}
     </DataCollectionFrame>
   )

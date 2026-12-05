@@ -2,6 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Tasks } from '@tc96/ui/blocks/data/tasks'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import {
+  expectBulkActionsDisabled,
+  expectRecordsStayWhileReloading,
+  expectSkeletonWhilePending,
+  reloadingA11y,
+} from '../../../test-utils/reloading.ts'
+import {
   createOptions,
   savedViews,
   tasksArgs,
@@ -70,6 +76,34 @@ export const CreateFromMenu: Story = {
       await body.findByRole('menuitem', { name: 'Checklist' }),
     )
     await expect(args.onCreate).toHaveBeenCalledWith('checklist')
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const [firstTask] = tasksArgs.tasks
+
+export const Reloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: { pending: true, selectedIds: [firstTask.id] },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstTask.title,
+      'Carregando tarefas',
+    )
+    await expectBulkActionsDisabled(
+      canvasElement,
+      'Ações das tarefas selecionadas',
+      'Limpar seleção',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const PendingShowsSkeleton: Story = {
+  args: { pending: true, tasks: [], total: 0 },
+  play: async ({ canvasElement }) => {
+    await expectSkeletonWhilePending(canvasElement)
   },
   tags: ['!dev', '!autodocs'],
 }

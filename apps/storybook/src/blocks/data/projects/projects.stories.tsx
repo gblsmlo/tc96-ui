@@ -2,6 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Projects } from '@tc96/ui/blocks/data/projects'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import {
+  expectBulkActionsDisabled,
+  expectRecordsStayWhileReloading,
+  reloadingA11y,
+} from '../../../test-utils/reloading.ts'
+import {
   assignees,
   pageSize,
   queueExpanded,
@@ -89,6 +94,45 @@ export const QueueTabs: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('tab', { name: /Backlog/ }))
     await expect(args.onViewChange).toHaveBeenCalledWith('backlog')
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const [firstTask] = active
+
+export const TasksReloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: {
+    ...Tasks.args,
+    pending: true,
+    selectedIds: [firstTask.id],
+  },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstTask.title,
+      'Carregando tarefas',
+    )
+    await expectBulkActionsDisabled(
+      canvasElement,
+      'Ações das tarefas selecionadas',
+      'Limpar seleção',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const [firstQueueTask] = queueTasks
+
+export const QueueReloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: { pending: true },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstQueueTask.title,
+      'Carregando tarefas',
+    )
   },
   tags: ['!dev', '!autodocs'],
 }
