@@ -1,0 +1,39 @@
+schema_version: "1.1"
+name: documents-lemind
+expected_outcome: |
+  The agent prints the prompt of the `documents` block with `--cwd` on the lemind worktree, brings the copied block to the version the CLI installs through block-install (never by hand), and rebuilds the Documents library screen in layers: the route `apps/admin/src/routes/_app/$slug/documents.index.tsx` (head, search, loader prefetch, view preference, mounting), a feature api prefetch, hooks that return the library, the owners and the writes, a page, and a block component that maps library items, search and handlers to the `Documents` props. The owners read leaves the block component (it fetched with `useQuery`) and every write (note, page, weblink, rename, upload) leaves the page: both live in hooks. The page passes `pending` and the error with its retry to the block and writes no status region, skeleton, loading wrapper or error page of its own. Every dialog, action, the paste handler, the truncation line and the Novo gating of the pinned screen still work, the tests follow the new structure with each change listed and none loosened, and the scoped tests, typecheck and format check pass with no edit inside `packages/ui`.
+context:
+  repository: studio-risine/lemind
+  base_commit: 8a4c947f3
+  start_state:
+    remove:
+      - apps/admin/src/routes/_app/$slug/documents.index.tsx
+      - apps/admin/src/features/documents/pages/documents-page.tsx
+      - apps/admin/src/features/documents/pages/document-error-page.tsx
+      - apps/admin/src/features/documents/hooks/use-documents-page.ts
+      - apps/admin/src/features/documents/route/documents-route.ts
+      - apps/admin/src/features/documents/api/documents-page-queries.ts
+      - apps/admin/src/features/documents/components/collection-view/documents-collection-view.tsx
+      - "the lines of apps/admin/src/features/documents/index.ts that export DocumentErrorPage and DocumentsPage"
+    keep:
+      - apps/admin/src/features/documents/api (every other file)
+      - apps/admin/src/features/documents/components (every other file, the dialogs and the record preview included)
+      - apps/admin/src/features/documents/config/
+      - apps/admin/src/features/documents/forms/
+      - apps/admin/src/features/documents/hooks/use-document-actions.ts
+      - apps/admin/src/features/documents/hooks/use-document-upload.tsx
+      - apps/admin/src/features/documents/hooks/use-library-actions.ts
+      - apps/admin/src/features/documents/lib/
+      - apps/admin/src/features/documents/route/search.ts
+      - apps/admin/src/features/documents/route/view-preference.ts
+      - apps/admin/src/features/core/query/
+      - apps/admin/src/layouts/collection-layout.tsx
+      - apps/admin/src/routeTree.gen.ts
+      - packages/ui
+      - apps/admin/test
+---
+tags: [tc96-ui, template-assembly]
+max_turns: 120
+timeout_seconds: 3600
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+---

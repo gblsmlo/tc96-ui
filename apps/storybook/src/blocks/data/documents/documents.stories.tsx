@@ -114,6 +114,21 @@ export const ListSelection: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const LinkSiteIcon: Story = {
+  args: { mode: 'list' },
+  play: async ({ canvasElement }) => {
+    const icons = canvasElement.querySelectorAll(
+      '[data-slot="documents-site-icon"]',
+    )
+    await expect(icons).toHaveLength(2)
+    const icon = icons[0]
+    await expect(icon).toHaveAttribute('alt', '')
+    await expect(icon).toHaveAttribute('referrerpolicy', 'no-referrer')
+    await expect(icon).toHaveAttribute('loading', 'lazy')
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 const [firstRecord] = records
 
 export const Reloading: Story = {
@@ -130,6 +145,43 @@ export const Reloading: Story = {
       'Ações dos documentos selecionados',
       'Limpar seleção',
     )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const LinkPreview: Story = {
+  args: { mode: 'gallery' },
+  play: async ({ canvasElement }) => {
+    const card = within(canvasElement).getByRole('article', {
+      name: 'Índice IGP-M acumulado',
+    })
+    const image = card.querySelector('[data-slot="documents-preview"] img')
+    await expect(image).not.toBeNull()
+    await expect(image?.getAttribute('src')).toMatch(/^data:image\/svg\+xml/)
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const SharedMark: Story = {
+  args: { mode: 'gallery' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const shared = canvas.getByRole('article', {
+      name: 'Índice IGP-M acumulado',
+    })
+    await expect(
+      shared.querySelector('[data-slot="documents-shared-mark"]'),
+    ).toHaveAttribute('role', 'img')
+    const privateCard = canvas.getByRole('article', {
+      name: 'Procuração ad judicia.docx',
+    })
+    await expect(
+      privateCard.querySelector('[data-slot="documents-shared-mark"]'),
+    ).toBeNull()
+    const pinned = canvas.getByRole('region', { name: 'Fixados' })
+    await expect(
+      pinned.querySelector('[data-slot="documents-shared-mark"]'),
+    ).not.toBeNull()
   },
   tags: ['!dev', '!autodocs'],
 }

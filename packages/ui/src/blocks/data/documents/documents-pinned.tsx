@@ -5,6 +5,7 @@ import { useId } from 'react'
 import { DataCollectionCaption } from '../shared/collection/data-collection-record-parts'
 import {
   type DocumentsFieldContext,
+  DocumentsSharedMark,
   DocumentsTypeIcon,
   documentsOpens,
   documentsSizeOf,
@@ -67,13 +68,16 @@ export function DocumentsPinned({
                     item.name
                   )}
                 </CardTitle>
-                <CardDescription className="truncate text-xs tabular-nums">
-                  <DataCollectionCaption
-                    parts={[
-                      labels.types[documentsTypeOf(item)],
-                      ...(size ? [size] : []),
-                    ]}
-                  />
+                <CardDescription className="flex min-w-0 items-center gap-1 text-xs tabular-nums">
+                  <DocumentsSharedMark context={context} item={item} />
+                  <span className="truncate">
+                    <DataCollectionCaption
+                      parts={[
+                        labels.types[documentsTypeOf(item)],
+                        ...(size ? [size] : []),
+                      ]}
+                    />
+                  </span>
                 </CardDescription>
               </div>
               {onPinnedChange ? (

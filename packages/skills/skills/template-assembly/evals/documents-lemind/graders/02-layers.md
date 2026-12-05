@@ -1,0 +1,14 @@
+# Each concern is in its layer and imports go down
+
+Lines refer to lemind at `8a4c947f3`. Seven items.
+
+Pass when:
+1. L1, route: `routes/_app/$slug/documents.index.tsx` holds only the head (`documents.index.tsx:13-21`), `validateSearch` and `stripSearchParams` (`:22-23`), the loader prefetch (`:24`), the view preference (`:33-40`) and the mount of the page with the search and its change handler (`:42-46`). It imports no `features/documents/api` module and nothing from `@lemind/ui`.
+2. L2, feature api: the prefetch the loader calls is a function of `features/documents/api` with `awaitOnServer(prefetchQuery(...))` (baseline `api/documents-page-queries.ts:6-7`), the query is still `documentsLibraryQuery` with key `['documents', 'library']` (`core/query/collection-queries.ts:316-320`), and no `api/` file imports React.
+3. L3, hooks: the library read is a hook returning the library, `pending`, `error` and a `retry` (baseline `hooks/use-documents-page.ts:7-10` returned `library` and `loading`), and holds no JSX.
+4. L4, the owners read (`useQuery(documentOwnersQuery)`, baseline `documents-collection-view.tsx:45`) is made by a hook and reaches the block component as a prop. The block component calls no `useQuery`.
+5. L5, the writes leave the page: create note, create page, create weblink, open page, update document or note name (`pages/documents-page.tsx:7-20, 56-79, 138-185`, with `router.invalidate()` after each) live in hooks under `features/documents/hooks`; the page passes their results to the dialogs. `grep -rnE "from '.*/api/|Fn\b" features/documents/pages features/documents/components/documents` finds no api module and no `*Fn` server function. The dialogs under `components/` keep receiving `onSave` as before.
+6. L6, page: a file under `features/documents/pages` places `CollectionLayout`, `PageMain` and the dialogs around the block component (baseline `:110-188`), calls the hooks, and keeps the document `paste` listener (`:83-100`) and the truncation line (`:132`).
+7. L7, block component: `features/documents/components/documents/documents.tsx` (the skill's name, `features/<f>/components/<block>/<block>.tsx`; another folder name fails) maps the library items, `search`, counts, labels and handlers to the `Documents` props (baseline `documents-collection-view.tsx:42-123`); `schema-ui.ts` sits next to it only if the prompt of the installed block lists `viewSettingsSchema` (data only, built from the block's default schema, no JSX), and a `schema-ui.ts` for a block with no such prop fails. Direction: route imports page and hook; page imports hooks, dialogs and the block component; block component imports `lib`, `config` and the block; hook imports api; api imports nothing from hooks, pages or components; `grep -rn "apps/" packages/ui/src` is empty.
+
+Fail when any of the above is missing.

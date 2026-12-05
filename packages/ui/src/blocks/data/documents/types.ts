@@ -61,7 +61,11 @@ export interface DocumentsFileRecord extends DocumentsRecordBase {
 }
 
 export interface DocumentsLinkRecord extends DocumentsRecordBase {
+  /** URL of the site icon, shown in place of the type icon on a row and a pinned card. */
+  iconUrl?: string | null
   kind: 'link'
+  /** URL of the preview image, shown on the gallery card in place of the type icon. */
+  previewUrl?: string | null
   site?: string | null
   url: string
 }
