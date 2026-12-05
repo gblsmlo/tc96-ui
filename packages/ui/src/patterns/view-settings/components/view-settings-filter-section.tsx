@@ -1,17 +1,9 @@
 'use client'
 
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
-import {
-  MenuCheckboxItem,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuSeparator,
-  MenuSub,
-  MenuSubPopup,
-  MenuSubTrigger,
-} from '@tc96/ui/menu'
 import type { ReactNode } from 'react'
 import { ViewSettingsSection } from './view-settings'
+import { ViewSettingsMultiSubmenu } from './view-settings-multi-submenu'
 
 export interface ViewSettingsFilterOption {
   /** Icon of the option. */
@@ -50,11 +42,6 @@ export interface ViewSettingsFilterSectionProps {
   onFilterValuesChange: (values: ViewSettingsFilterValues) => void
 }
 
-const toggle = (selected: readonly string[], value: string) =>
-  selected.includes(value)
-    ? selected.filter((item) => item !== value)
-    : [...selected, value]
-
 /** Section with one multi-choice submenu per filter. */
 export function ViewSettingsFilterSection({
   filters,
@@ -67,44 +54,17 @@ export function ViewSettingsFilterSection({
 
   return (
     <ViewSettingsSection label={label}>
-      {filters.map((filter) => {
-        const { allLabel, icon: Icon, id, options } = filter
-        const selected = filterValues[id] ?? []
-        return (
-          <MenuSub key={id}>
-            <MenuSubTrigger>
-              {Icon ? <Icon aria-hidden="true" /> : null}
-              {filter.label}
-            </MenuSubTrigger>
-            <MenuSubPopup>
-              <MenuGroup>
-                <MenuGroupLabel>{filter.label}</MenuGroupLabel>
-                <MenuCheckboxItem
-                  checked={selected.length === 0}
-                  closeOnClick={false}
-                  onCheckedChange={() => setSelected(id, [])}
-                >
-                  {allLabel}
-                </MenuCheckboxItem>
-                <MenuSeparator />
-                {options.map((option) => (
-                  <MenuCheckboxItem
-                    checked={selected.includes(option.value)}
-                    closeOnClick={false}
-                    key={option.value}
-                    onCheckedChange={() =>
-                      setSelected(id, toggle(selected, option.value))
-                    }
-                  >
-                    {option.icon}
-                    {option.label}
-                  </MenuCheckboxItem>
-                ))}
-              </MenuGroup>
-            </MenuSubPopup>
-          </MenuSub>
-        )
-      })}
+      {filters.map((filter) => (
+        <ViewSettingsMultiSubmenu
+          allLabel={filter.allLabel}
+          icon={filter.icon}
+          key={filter.id}
+          label={filter.label}
+          onSelectedChange={(selected) => setSelected(filter.id, selected)}
+          options={filter.options}
+          selected={filterValues[filter.id] ?? []}
+        />
+      ))}
     </ViewSettingsSection>
   )
 }

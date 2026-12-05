@@ -85,6 +85,7 @@ export function ProjectsQueue({
   tasks,
   view = 'all',
   viewCounts,
+  viewSettingsSchema,
 }: Readonly<ProjectsQueueProps>) {
   const labels = useMemo(
     () => resolveProjectsQueueLabels(labelsProp),
@@ -187,6 +188,7 @@ export function ProjectsQueue({
             projects={projects}
             showSubtasks={showSubtasks}
             table={table}
+            viewSettingsSchema={viewSettingsSchema}
           />
         )
       }

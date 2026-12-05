@@ -80,4 +80,4 @@ export const tasksColumnIds: readonly TasksColumnId[] = [
   'updated',
 ]
 
-export const tasksNoGroup = 'none'
+export const tasksNoGroup = 'none' as const

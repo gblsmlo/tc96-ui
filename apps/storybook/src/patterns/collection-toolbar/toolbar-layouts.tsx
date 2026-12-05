@@ -35,7 +35,7 @@ import {
   spreadsheetModes,
   viewModes,
 } from '../view-settings/view-settings-data.tsx'
-import { ComposedViewSettings } from '../view-settings/view-settings-layouts.tsx'
+import { PropertySubmenusLayout } from '../view-settings/view-settings-layouts.tsx'
 import { viewSwitcherControlArgs } from '../view-switcher/view-switcher-controls.ts'
 import {
   ComposedViewSwitcher,
@@ -61,7 +61,7 @@ export function ComposedToolbar({
 }: Readonly<ComposedToolbarProps>) {
   const [searchValue, setSearchValue] = useState('')
   const settingsMenu = (
-    <ComposedViewSettings {...viewSettingsControlArgs} modes={viewModes} />
+    <PropertySubmenusLayout {...viewSettingsControlArgs} modes={viewModes} />
   )
 
   const searchField = (
@@ -177,9 +177,8 @@ export function SearchFieldToolbar() {
 export const SpreadsheetSettingsToolbar = () => (
   <CollectionToolbar
     right={
-      <ComposedViewSettings
+      <PropertySubmenusLayout
         {...viewSettingsControlArgs}
-        filters={false}
         modes={spreadsheetModes}
       />
     }

@@ -85,6 +85,7 @@ export const defaultProjectsTasksLabels: ProjectsTasksLabels = {
   },
   priorities: defaultDataPriorityLabels,
   savedViews: defaultDataCollectionSavedViewLabels,
+  reset: 'Redefinir',
   savePreference: viewSettingsLabels.savePreference,
   search: 'Buscar tarefas',
   selectAll: 'Selecionar todas as tarefas',

@@ -18,6 +18,13 @@ import type {
   TablePerson,
   TableSort,
 } from '../shared/table/types'
+import type { ProjectsQueueViewSettingsSchema } from './projects-queue-schema-ui'
+import type {
+  ProjectsTasksGroupBy,
+  ProjectsTasksKanbanGroupBy,
+  ProjectsTasksMode,
+} from './projects-tasks-ids'
+import type { ProjectsTasksViewSettingsSchema } from './projects-tasks-schema-ui'
 
 export type ProjectsQueueView = 'active' | 'all' | 'backlog'
 
@@ -81,10 +88,12 @@ export interface ProjectsQueueLabels extends TableLoadLabels {
   filters: string
   filtersTrigger: (label: string, activeFilters: number) => string
   priorities: Record<ProjectsQueuePriority, string>
+  reset: string
   rowActionsFor: (task: string) => string
   rowsPerPage: string
   search: string
   settings: string
+  showAllColumns: string
   showSubtasks: string
   sortBy: string
   sortOption: (column: string, direction: 'asc' | 'desc') => string
@@ -164,9 +173,19 @@ export interface ProjectsQueueProps extends TableLoadProps {
   view?: ProjectsQueueView
   /** The count badge of each tab; without it the tabs show only their names. */
   viewCounts?: ProjectsQueueViewCounts
+  /**
+   * The Configurações menu as data; defaults to a schema built from `labels`
+   * and `onShowSubtasksChange`. A custom schema must keep the item ids
+   * `subtasks` (Mostrar subtarefas, only with `onShowSubtasksChange`), `sort`
+   * (Ordenação), `priority` and `project` (the filters) and the fields group
+   * `columns`, whose ids are table column ids; the block maps them to the
+   * table sorting, column filters and column visibility, and supplies the
+   * options of `sort` and `project`. With a custom schema, `labels` no longer
+   * shapes the menu texts and items. Spread `projectsQueueViewSettingsSchema`
+   * to change only some of it.
+   */
+  viewSettingsSchema?: ProjectsQueueViewSettingsSchema
 }
-
-export type ProjectsTasksMode = 'kanban' | 'table'
 
 export type ProjectsTasksStatus = Extract<
   StatusCategory,
@@ -177,12 +196,11 @@ export type ProjectsTasksPriority = DataPriority
 
 export type ProjectsTasksSort = 'due' | 'newest' | 'priority'
 
-export type ProjectsTasksGroupBy = 'assignee' | 'priority' | 'status'
-
-export type ProjectsTasksKanbanGroupBy = Extract<
+export type {
   ProjectsTasksGroupBy,
-  'priority' | 'status'
->
+  ProjectsTasksKanbanGroupBy,
+  ProjectsTasksMode,
+}
 
 export type ProjectsTasksArchived = 'exclude' | 'include' | 'only'
 
@@ -259,6 +277,7 @@ export interface ProjectsTasksLabels
   pagination: string
   paginationButtons: CollectionPaginationButtonLabels
   priorities: Record<ProjectsTasksPriority, string>
+  reset: string
   savedViews: DataCollectionSavedViewLabels
   savePreference: string
   search: string
@@ -485,6 +504,17 @@ export interface ProjectsTasksProps
   total?: number
   /** The type catalog: the options of Tipo in a row and in the action bar. */
   types?: ProjectsTasksOption[]
+  /**
+   * The Exibição menu as data; defaults to a schema built from `labels`. A
+   * custom schema must keep the item ids `sort` (Ordenação), `groupBy`
+   * (Agrupamento), `status`, `assignee`, `archived` and `tags` (the filters),
+   * with the modes `table` and `kanban`; the block maps them to the matching
+   * props and supplies the options of `sort`, `status`, `assignee`, `archived`
+   * and `tags`. With a custom schema, `labels` no longer shapes the menu
+   * texts and items. Spread `projectsTasksViewSettingsSchema` to change only
+   * some of it.
+   */
+  viewSettingsSchema?: ProjectsTasksViewSettingsSchema
 }
 
 export type ProjectsProps =

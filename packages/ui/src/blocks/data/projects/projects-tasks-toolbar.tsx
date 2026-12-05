@@ -1,22 +1,19 @@
-import {
-  ArchiveIcon,
-  ArrowsDownUpIcon,
-  ShapesIcon,
-  TagIcon,
-  UserIcon,
-} from '@phosphor-icons/react'
-import { propertyIcons } from '@tc96/ui/lib/vocabulary'
-import { MenuSeparator } from '@tc96/ui/menu'
-import {
-  FilterCheckboxSubmenu,
-  FilterRadioSubmenu,
-} from '@tc96/ui/patterns/collection/shared/components/collection-filter-submenu'
 import { CollectionSearchField } from '@tc96/ui/patterns/collection/shared/components/collection-search-field'
-import { SortRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-sort-submenu'
-import { ViewSettingsSection } from '@tc96/ui/patterns/view-settings/components'
-import type { ReactNode } from 'react'
-import { DataCollectionSettingsToolbar } from '../shared/collection/data-collection-settings-toolbar'
-import { DataCollectionToolbarButton } from '../shared/collection/data-collection-toolbar'
+import { CollectionToolbar } from '@tc96/ui/patterns/toolbar/components/collection-toolbar'
+import {
+  CollectionToolbarDescription,
+  CollectionToolbarHeading,
+  CollectionToolbarTitle,
+} from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
+import {
+  ViewSettingsMenu,
+  type ViewSettingsValue,
+} from '@tc96/ui/patterns/view-settings/components'
+import { type ReactNode, useMemo } from 'react'
+import {
+  DataCollectionToolbarButton,
+  dataCollectionModeIcons,
+} from '../shared/collection/data-collection-toolbar'
 import {
   projectsTasksArchivedChoices,
   projectsTasksGroupBys,
@@ -26,6 +23,10 @@ import {
   projectsTasksSorts,
   projectsTasksStatuses,
 } from './projects-tasks-options'
+import {
+  createProjectsTasksViewSettings,
+  type ProjectsTasksViewSettingsSchema,
+} from './projects-tasks-schema-ui'
 import type {
   ProjectsTasksArchived,
   ProjectsTasksGroupBy,
@@ -110,12 +111,18 @@ export interface ProjectsTasksToolbarProps {
   tags: readonly ProjectsTasksOption[]
   /** Shows skeleton rows in the Tags filter submenu while the options load. */
   tagsLoading: boolean
+  /** The Exibição menu as data; built from `labels` when absent. */
+  viewSettingsSchema?: ProjectsTasksViewSettingsSchema
 }
 
 const pick = <TValue extends string>(
   values: readonly TValue[],
-  value: string,
-): TValue | null => values.find((item) => item === value) ?? null
+  value: string | null,
+): TValue | null =>
+  value === null ? null : (values.find((item) => item === value) ?? null)
+
+const sameIds = (a: readonly string[], b: readonly string[]) =>
+  a.length === b.length && a.every((id) => b.includes(id))
 
 /**
  * Toolbar of `ProjectsTasks`: the heading on the left and the controls (search,
@@ -149,6 +156,7 @@ export function ProjectsTasksToolbar({
   tagFilter,
   tags,
   tagsLoading,
+  viewSettingsSchema,
 }: Readonly<ProjectsTasksToolbarProps>) {
   const showStatus = Boolean(onStatusFilterChange)
   const showAssignee =
@@ -157,155 +165,149 @@ export function ProjectsTasksToolbar({
   const showArchived = Boolean(onArchivedFilterChange)
   const showTags =
     Boolean(onTagFilterChange) && (tags.length > 0 || tagsLoading)
-  const archivedValue =
-    archivedFilter && archivedFilter !== 'exclude' ? archivedFilter : ''
-  const hasFilters = showStatus || showAssignee || showArchived || showTags
-  const activeFilterCount =
-    (showStatus && statusFilter ? 1 : 0) +
-    (showAssignee && assigneeFilter ? 1 : 0) +
-    (showArchived && archivedValue ? 1 : 0) +
-    (showTags && tagFilter.length > 0 ? 1 : 0)
-  const groupOptions =
-    mode === 'kanban'
-      ? projectsTasksKanbanGroupBys.map(
-          (item) => [item, labels.groupings[item]] as const,
-        )
-      : [
-          [projectsTasksNoGroup, labels.groupings.none] as const,
-          ...projectsTasksGroupBys.map(
-            (item) => [item, labels.groupings[item]] as const,
-          ),
-        ]
+  const schema = useMemo(
+    () =>
+      viewSettingsSchema ??
+      createProjectsTasksViewSettings({
+        filters: [
+          ...(showStatus ? (['status'] as const) : []),
+          ...(showAssignee ? (['assignee'] as const) : []),
+          ...(showArchived ? (['archived'] as const) : []),
+          ...(showTags ? (['tags'] as const) : []),
+        ],
+        groupBys: projectsTasksGroupBys,
+        kanbanGroupBys: projectsTasksKanbanGroupBys,
+        labels,
+        modes: projectsTasksModes,
+      }),
+    [
+      labels,
+      showArchived,
+      showAssignee,
+      showStatus,
+      showTags,
+      viewSettingsSchema,
+    ],
+  )
+  const layoutValue = (
+    layout: ProjectsTasksMode,
+  ): ViewSettingsValue<typeof schema>['layouts'][ProjectsTasksMode] => ({
+    archived:
+      archivedFilter && archivedFilter !== 'exclude' ? archivedFilter : null,
+    assignee: assigneeFilter,
+    groupBy:
+      layout === 'kanban' ? kanbanGroupBy : (groupBy ?? projectsTasksNoGroup),
+    sort,
+    status: statusFilter,
+    tags: tagFilter,
+  })
+  const value: ViewSettingsValue<typeof schema> = {
+    layouts: { kanban: layoutValue('kanban'), table: layoutValue('table') },
+    mode,
+  }
 
   return (
-    <DataCollectionSettingsToolbar<ProjectsTasksMode>
-      actions={
-        onCreate ? (
-          <DataCollectionToolbarButton onClick={onCreate} variant="default">
-            {labels.create}
-          </DataCollectionToolbarButton>
-        ) : null
+    <CollectionToolbar
+      aria-label={labels.toolbar}
+      className="min-h-14 flex-wrap gap-y-3"
+      left={
+        left ?? (
+          <CollectionToolbarHeading>
+            <CollectionToolbarTitle>{labels.title}</CollectionToolbarTitle>
+            <CollectionToolbarDescription />
+          </CollectionToolbarHeading>
+        )
       }
-      activeFilterCount={activeFilterCount}
-      labels={labels}
-      left={left}
-      loading={loading}
-      mode={mode}
-      modeLabels={labels.modes}
-      modes={projectsTasksModes}
-      onClearFilters={() => {
-        if (showStatus) onStatusFilterChange?.(null)
-        if (showAssignee) onAssigneeFilterChange?.(null)
-        if (showArchived) onArchivedFilterChange?.(null)
-        if (showTags) onTagFilterChange?.([])
-      }}
-      onModeChange={onModeChange}
-      onSavePreference={onSavePreference}
-      savePreferenceLabel={labels.savePreference}
-      search={
-        onSearchChange ? (
-          <CollectionSearchField
-            label={labels.search}
-            onCommit={onSearchChange}
-            placeholder={labels.search}
-            value={search}
-          />
-        ) : null
-      }
-    >
-      {onSortChange ? (
+      right={
         <>
-          <ViewSettingsSection label={labels.sort}>
-            <SortRadioSubmenu<ProjectsTasksSort>
-              icon={ArrowsDownUpIcon}
-              label={labels.sortBy}
-              onValueChange={onSortChange}
-              options={projectsTasksSorts.map(
-                (item) => [item, labels.sorts[item]] as const,
-              )}
-              value={sort}
+          {loading || !onSearchChange ? null : (
+            <CollectionSearchField
+              label={labels.search}
+              onCommit={onSearchChange}
+              placeholder={labels.search}
+              value={search}
             />
-          </ViewSettingsSection>
-          <MenuSeparator />
+          )}
+          <ViewSettingsMenu
+            formatTriggerLabel={labels.filterCount}
+            icons={dataCollectionModeIcons}
+            loading={{
+              assignee: showAssignee && assigneesLoading,
+              tags: showTags && tagsLoading,
+            }}
+            onSavePreference={
+              onSavePreference ? () => onSavePreference() : undefined
+            }
+            onValueChange={(next, details) => {
+              if (details.reason === 'mode') {
+                onModeChange(next.mode)
+                return
+              }
+              const before = layoutValue(mode)
+              const after = next.layouts[next.mode]
+              if (after.status !== before.status) {
+                onStatusFilterChange?.(
+                  pick(projectsTasksStatuses, after.status),
+                )
+              }
+              if (after.assignee !== before.assignee) {
+                onAssigneeFilterChange?.(after.assignee)
+              }
+              if (after.archived !== before.archived) {
+                onArchivedFilterChange?.(
+                  pick(projectsTasksArchivedChoices, after.archived),
+                )
+              }
+              if (!sameIds(after.tags, before.tags)) {
+                onTagFilterChange?.([...after.tags])
+              }
+              if (after.groupBy !== before.groupBy) {
+                onGroupByChange(pick(projectsTasksGroupBys, after.groupBy))
+              }
+              const nextSort = pick(projectsTasksSorts, after.sort)
+              if (after.sort !== before.sort && nextSort) {
+                onSortChange?.(nextSort)
+              }
+            }}
+            options={{
+              archived: showArchived
+                ? projectsTasksArchivedChoices.map((item) => ({
+                    label: labels.archivedOptions[item],
+                    value: item,
+                  }))
+                : undefined,
+              assignee: showAssignee
+                ? assignees.map((assignee) => ({
+                    label: assignee.label,
+                    value: assignee.id,
+                  }))
+                : undefined,
+              sort: onSortChange
+                ? projectsTasksSorts.map((item) => ({
+                    label: labels.sorts[item],
+                    value: item,
+                  }))
+                : undefined,
+              status: showStatus
+                ? projectsTasksStatuses.map((item) => ({
+                    label: labels.statuses[item],
+                    value: item,
+                  }))
+                : undefined,
+              tags: showTags
+                ? tags.map((tag) => ({ label: tag.label, value: tag.id }))
+                : undefined,
+            }}
+            schema={schema}
+            value={value}
+          />
+          {loading || !onCreate ? null : (
+            <DataCollectionToolbarButton onClick={onCreate} variant="default">
+              {labels.create}
+            </DataCollectionToolbarButton>
+          )}
         </>
-      ) : null}
-      <ViewSettingsSection label={labels.grouping}>
-        <SortRadioSubmenu<string>
-          icon={ShapesIcon}
-          label={labels.groupBy}
-          onValueChange={(value) =>
-            onGroupByChange(pick(projectsTasksGroupBys, value))
-          }
-          options={groupOptions}
-          value={
-            mode === 'kanban'
-              ? kanbanGroupBy
-              : (groupBy ?? projectsTasksNoGroup)
-          }
-        />
-      </ViewSettingsSection>
-      {hasFilters ? (
-        <>
-          <MenuSeparator />
-          <ViewSettingsSection label={labels.filters}>
-            {showStatus ? (
-              <FilterRadioSubmenu
-                clearLabel={labels.allStatuses}
-                icon={propertyIcons.status}
-                label={labels.columns.status}
-                onValueChange={(value) =>
-                  onStatusFilterChange?.(pick(projectsTasksStatuses, value))
-                }
-                options={projectsTasksStatuses.map(
-                  (item) => [item, labels.statuses[item]] as const,
-                )}
-                value={statusFilter ?? ''}
-              />
-            ) : null}
-            {showAssignee ? (
-              <FilterRadioSubmenu
-                clearLabel={labels.allAssignees}
-                icon={UserIcon}
-                label={labels.columns.assignee}
-                loading={assigneesLoading}
-                onValueChange={(value) =>
-                  onAssigneeFilterChange?.(value || null)
-                }
-                options={assignees.map(
-                  (assignee) => [assignee.id, assignee.label] as const,
-                )}
-                value={assigneeFilter ?? ''}
-              />
-            ) : null}
-            {showArchived ? (
-              <FilterRadioSubmenu
-                clearLabel={labels.archivedOptions.exclude}
-                icon={ArchiveIcon}
-                label={labels.archivedFilter}
-                onValueChange={(value) =>
-                  onArchivedFilterChange?.(
-                    pick(projectsTasksArchivedChoices, value),
-                  )
-                }
-                options={projectsTasksArchivedChoices.map(
-                  (item) => [item, labels.archivedOptions[item]] as const,
-                )}
-                value={archivedValue}
-              />
-            ) : null}
-            {showTags ? (
-              <FilterCheckboxSubmenu
-                icon={TagIcon}
-                label={labels.columns.tags}
-                loading={tagsLoading}
-                onValueChange={(tagIds) => onTagFilterChange?.(tagIds)}
-                options={tags.map((tag) => [tag.id, tag.label] as const)}
-                value={tagFilter}
-              />
-            ) : null}
-          </ViewSettingsSection>
-        </>
-      ) : null}
-    </DataCollectionSettingsToolbar>
+      }
+    />
   )
 }

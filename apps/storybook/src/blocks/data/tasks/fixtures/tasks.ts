@@ -258,6 +258,7 @@ export const tasksLabelsPtBR: TasksLabels = {
     remove: 'Remover',
   },
   priorities: priorityLabels,
+  reset: 'Redefinir',
   retry: 'Tentar novamente',
   savePreference: 'Salvar preferência',
   savedViews: {
@@ -277,6 +278,7 @@ export const tasksLabelsPtBR: TasksLabels = {
     count === 1 ? '1 tarefa selecionada' : `${count} tarefas selecionadas`,
   selectionActions: 'Ações das tarefas selecionadas',
   selectTask: (title) => `Selecionar ${title}`,
+  showAllColumns: 'Mostrar todas as colunas',
   sort: 'Ordenar',
   sortBy: viewSettingsLabels.sortBy,
   sortColumn: (column, direction) =>

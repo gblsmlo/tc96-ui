@@ -1,9 +1,5 @@
-import { FlagIcon, FolderIcon } from '@phosphor-icons/react'
-import { MenuCheckboxItem, MenuSeparator } from '@tc96/ui/menu'
-import { FilterRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-filter-submenu'
 import { DataGridSearch } from '@tc96/ui/patterns/data-grid/components/data-grid-search'
-import { DataGridSortSubmenu } from '@tc96/ui/patterns/data-grid/components/data-grid-sort-submenu'
-import { DataTableColumnsSubmenu } from '@tc96/ui/patterns/data-table/data-table-columns-submenu'
+import type { DataGridColumnMeta } from '@tc96/ui/patterns/data-grid/types'
 import type { UseDataTableReturn } from '@tc96/ui/patterns/data-table/use-data-table'
 import {
   CollectionToolbarDescription,
@@ -11,11 +7,18 @@ import {
   CollectionToolbarTitle,
 } from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
 import {
-  ViewSettings,
-  ViewSettingsSection,
+  ViewSettingsMenu,
+  type ViewSettingsSchemaOption,
+  type ViewSettingsValue,
 } from '@tc96/ui/patterns/view-settings/components'
+import { useMemo } from 'react'
 import { dataPriorities } from '../shared/properties/data-priority'
 import { TableToolbar, TableToolbarButton } from '../shared/table/table-toolbar'
+import {
+  createProjectsQueueViewSettings,
+  type ProjectsQueueHideableColumnId,
+  type ProjectsQueueViewSettingsSchema,
+} from './projects-queue-schema-ui'
 import type { ProjectsQueueLabels, ProjectsQueueTask } from './types'
 
 export interface ProjectsQueueToolbarProps {
@@ -36,7 +39,19 @@ export interface ProjectsQueueToolbarProps {
    * menus read and change.
    */
   table: UseDataTableReturn<ProjectsQueueTask>['table']
+  /** The Configurações menu as data; built from `labels` when absent. */
+  viewSettingsSchema?: ProjectsQueueViewSettingsSchema
 }
+
+const hideableColumns: readonly ProjectsQueueHideableColumnId[] = [
+  'status',
+  'assignee',
+  'priority',
+  'project',
+]
+
+const sameIds = (a: readonly string[], b: readonly string[]) =>
+  a.length === b.length && a.every((id) => b.includes(id))
 
 /**
  * Toolbar of `ProjectsQueue`: the heading on the left and the controls (search,
@@ -51,14 +66,57 @@ export function ProjectsQueueToolbar({
   projects,
   showSubtasks,
   table,
+  viewSettingsSchema,
 }: Readonly<ProjectsQueueToolbarProps>) {
+  const hasSubtasksToggle = Boolean(onShowSubtasksChange)
+  const schema = useMemo(
+    () =>
+      viewSettingsSchema ??
+      createProjectsQueueViewSettings({
+        columns: hideableColumns,
+        labels,
+        showSubtasksToggle: hasSubtasksToggle,
+      }),
+    [hasSubtasksToggle, labels, viewSettingsSchema],
+  )
   const filters = table.store.state.columnFilters
-  const filterValue = (id: string) =>
-    (filters.find((filter) => filter.id === id)?.value as string | undefined) ??
-    ''
-  const setFilter = (id: string, value: string) => {
+  const filterValue = (id: string) => {
+    const value = filters.find((filter) => filter.id === id)?.value
+    return typeof value === 'string' && value !== '' ? value : null
+  }
+  const setFilter = (id: string, value: string | null) => {
     table.getColumn(id)?.setFilterValue(value || undefined)
     table.setPageIndex(0)
+  }
+  const sortColumns = table
+    .getAllLeafColumns()
+    .filter((column) => column.getCanSort())
+  const sortOptions = sortColumns.flatMap((column) => {
+    const meta = (column.columnDef.meta ?? {}) as DataGridColumnMeta
+    const columnLabel = meta.label ?? column.id
+    return (['asc', 'desc'] as const).map(
+      (direction): ViewSettingsSchemaOption => ({
+        label: labels.sortOption(columnLabel, direction),
+        value: `${column.id}-${direction}`,
+      }),
+    )
+  })
+  const activeSort = table.store.state.sorting[0]
+  const sortValue = activeSort
+    ? `${activeSort.id}-${activeSort.desc ? 'desc' : 'asc'}`
+    : null
+  const visibleColumnIds = hideableColumns.filter(
+    (id) => table.getColumn(id)?.getIsVisible() ?? false,
+  )
+  const value: ViewSettingsValue<typeof schema> = {
+    columns: visibleColumnIds,
+    priority:
+      dataPriorities.find((item) => item === filterValue('priority')) ?? null,
+    project: filterValue('project'),
+    sort: sortOptions.some((option) => option.value === sortValue)
+      ? sortValue
+      : null,
+    subtasks: showSubtasks,
   }
 
   return (
@@ -80,63 +138,55 @@ export function ProjectsQueueToolbar({
             placeholder={labels.search}
             table={table}
           />
-          <ViewSettings
-            activeFilterCount={filters.length}
-            clearLabel={labels.clearFilters}
+          <ViewSettingsMenu
             formatTriggerLabel={labels.filtersTrigger}
-            label={labels.settings}
-            onClearFilters={() => {
-              table.resetColumnFilters()
-              table.setPageIndex(0)
-            }}
-          >
-            <ViewSettingsSection label={labels.display}>
-              {onShowSubtasksChange ? (
-                <MenuCheckboxItem
-                  checked={showSubtasks}
-                  closeOnClick={false}
-                  onCheckedChange={(checked) =>
-                    onShowSubtasksChange(Boolean(checked))
+            onValueChange={(next, details) => {
+              if (details.reason === 'clear') {
+                table.resetColumnFilters()
+                table.setPageIndex(0)
+                return
+              }
+              if (
+                'subtasks' in next &&
+                next.subtasks !== showSubtasks &&
+                onShowSubtasksChange
+              ) {
+                onShowSubtasksChange(next.subtasks)
+              }
+              if (next.sort !== value.sort) {
+                const column = sortColumns.find(
+                  (entry) =>
+                    next.sort === `${entry.id}-asc` ||
+                    next.sort === `${entry.id}-desc`,
+                )
+                if (next.sort === null || !column) table.resetSorting()
+                else column.toggleSorting(next.sort.endsWith('-desc'))
+              }
+              if (!sameIds(next.columns, value.columns)) {
+                for (const id of hideableColumns) {
+                  const visible = next.columns.includes(id)
+                  if (visible !== value.columns.includes(id)) {
+                    table.getColumn(id)?.toggleVisibility(visible)
                   }
-                  variant="switch"
-                >
-                  {labels.showSubtasks}
-                </MenuCheckboxItem>
-              ) : null}
-              <DataGridSortSubmenu
-                clearLabel={labels.clearSort}
-                getOptionLabel={labels.sortOption}
-                label={labels.sortBy}
-                table={table}
-              />
-              <DataTableColumnsSubmenu
-                label={labels.columnsMenu}
-                table={table}
-              />
-            </ViewSettingsSection>
-            <MenuSeparator />
-            <ViewSettingsSection label={labels.filters}>
-              <FilterRadioSubmenu
-                clearLabel={labels.allOptions}
-                icon={FlagIcon}
-                label={labels.columns.priority}
-                onValueChange={(value) => setFilter('priority', value)}
-                options={dataPriorities.map((priority) => [
-                  priority,
-                  labels.priorities[priority],
-                ])}
-                value={filterValue('priority')}
-              />
-              <FilterRadioSubmenu
-                clearLabel={labels.allOptions}
-                icon={FolderIcon}
-                label={labels.columns.project}
-                onValueChange={(value) => setFilter('project', value)}
-                options={projects.map((project) => [project, project])}
-                value={filterValue('project')}
-              />
-            </ViewSettingsSection>
-          </ViewSettings>
+                }
+              }
+              if (next.priority !== value.priority) {
+                setFilter('priority', next.priority)
+              }
+              if (next.project !== value.project) {
+                setFilter('project', next.project)
+              }
+            }}
+            options={{
+              project: projects.map((project) => ({
+                label: project,
+                value: project,
+              })),
+              sort: sortOptions,
+            }}
+            schema={schema}
+            value={value}
+          />
           {onCreate ? (
             <TableToolbarButton onClick={onCreate} variant="default">
               {labels.create}

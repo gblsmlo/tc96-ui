@@ -224,6 +224,7 @@ export function ProjectsTasks({
   timeZone = defaultDataCollectionTimeZone,
   total,
   types = noOptions,
+  viewSettingsSchema,
 }: Readonly<ProjectsTasksProps>) {
   const labels = useMemo(
     () => resolveProjectsTasksLabels(labelsProp),
@@ -495,6 +496,7 @@ export function ProjectsTasks({
           tagFilter={tagFilter}
           tags={tags}
           tagsLoading={tagsLoading}
+          viewSettingsSchema={viewSettingsSchema}
         />
       }
     >

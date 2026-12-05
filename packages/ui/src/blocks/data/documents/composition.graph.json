@@ -15,7 +15,11 @@
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "ViewSettingsSection",
+      "id": "CollectionToolbar",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "ViewSettingsMenu",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -54,9 +58,15 @@
     },
     {
       "parent": "Documents",
-      "child": "ViewSettingsSection",
+      "child": "CollectionToolbar",
       "slot": "children",
-      "cardinality": "many"
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents",
+      "child": "ViewSettingsMenu",
+      "slot": "children",
+      "cardinality": "one"
     },
     {
       "parent": "Documents",

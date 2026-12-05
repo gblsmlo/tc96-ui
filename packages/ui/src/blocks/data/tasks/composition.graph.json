@@ -19,19 +19,7 @@
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "ViewSettings",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettingsFieldSection",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettingsSection",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettingsSubmenu",
+      "id": "ViewSettingsMenu",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -60,7 +48,7 @@
     },
     {
       "parent": "Tasks",
-      "child": "ViewSettings",
+      "child": "ViewSettingsMenu",
       "slot": "children",
       "cardinality": "one"
     },
@@ -69,24 +57,6 @@
       "child": "Button",
       "slot": "children",
       "cardinality": "one"
-    },
-    {
-      "parent": "ViewSettings",
-      "child": "ViewSettingsFieldSection",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "ViewSettings",
-      "child": "ViewSettingsSection",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "ViewSettings",
-      "child": "ViewSettingsSubmenu",
-      "slot": "children",
-      "cardinality": "many"
     }
   ],
   "reference": "blocks-data-tasks--default"

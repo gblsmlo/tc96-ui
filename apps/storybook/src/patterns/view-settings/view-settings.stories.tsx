@@ -1,16 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { statusLabels } from '@tc96/ui/lib/vocabulary'
 import { MenuItem } from '@tc96/ui/menu'
 import {
   CollectionToolbar,
+  defaultViewSettingsValue,
   ViewSettings,
   ViewSettingsFieldSection,
   ViewSettingsFilterSection,
+  ViewSettingsMenu,
   ViewSettingsMenuButton,
+  type ViewSettingsOption,
   ViewSettingsRadioMenu,
   ViewSettingsSection,
   ViewSettingsShowAllFields,
   ViewSettingsSubmenu,
 } from '@tc96/ui/patterns'
+import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'
 import { metaComponent } from '../../test-utils/meta-component'
@@ -22,22 +27,21 @@ import {
 } from './view-settings-controls.ts'
 import { spreadsheetModes, viewModes } from './view-settings-data.tsx'
 import {
-  ComposedViewSettings,
-  FieldSettingsLayout,
   InlineModeTabsLayout,
   PropertySubmenusLayout,
   StackedModeTabsLayout,
-  SwitchOptionsLayout,
 } from './view-settings-layouts.tsx'
+import { tasksViewSettingsSchema } from './view-settings-schema-ui.ts'
 
 const meta = {
   args: viewSettingsControlArgs,
   argTypes: viewSettingsControlArgTypes,
-  component: metaComponent(ViewSettings),
+  component: metaComponent(ViewSettingsMenu),
   decorators: [ViewSettingsCanvas],
   parameters: { layout: 'fullscreen' },
-  render: (args) => <ComposedViewSettings {...args} />,
+  render: (args) => <PropertySubmenusLayout {...args} />,
   subcomponents: {
+    ViewSettings,
     ViewSettingsFieldSection,
     ViewSettingsFilterSection,
     ViewSettingsMenuButton,
@@ -53,70 +57,41 @@ export default meta
 
 type Story = StoryObj<ViewSettingsControls>
 
-export const Default: Story = {}
+const openMenu = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  await userEvent.click(
+    within(canvasElement).getByRole('button', { name: 'Exibição' }),
+  )
+  await screen.findByRole('menu')
+}
 
 const describe = (story: string) => ({ docs: { description: { story } } })
 
+export const Default: Story = {
+  parameters: describe(
+    'The whole menu, shown open: the layout tabs, Organizado por with the density and the sort, Filtrado por with one submenu per property, Exibir with every field and its switch, the show-all item and the footer. Each submenu trigger shows the icon and label of its current option, and each option has its own icon and a check on the chosen one. For a single choice per property, such as the status, priority, assignee and dates of a task.',
+  ),
+  play: async (context) => {
+    await openMenu(context)
+    const menu = within(await screen.findByRole('menu'))
+    await userEvent.click(menu.getByRole('menuitem', { name: /^Status/ }))
+    await screen.findByRole('menuitemradio', { name: statusLabels.backlog })
+  },
+}
+
 export const InlineModeTabs: Story = {
   parameters: describe(
-    'Up to three layout tabs in one row above the sections, each with its icon beside the label. For a collection shown in two or three layouts.',
+    'The same menu with up to three layout tabs in one row, each with its icon beside the label. For a collection shown in two or three layouts.',
   ),
   render: () => <InlineModeTabsLayout {...viewSettingsControlArgs} />,
+  play: openMenu,
 }
 
 export const StackedModeTabs: Story = {
   parameters: describe(
-    'Four or more layout tabs above the sections, each with its icon above the label, in a wider menu. For a collection shown in four layouts or more.',
+    'The same menu with four or more layout tabs, each with its icon above the label, in a wider menu. For a collection shown in four layouts or more.',
   ),
   render: () => <StackedModeTabsLayout {...viewSettingsControlArgs} />,
-}
-
-export const FieldSettings: Story = {
-  parameters: describe(
-    'The fields of a collection grouped and sorted by two separate submenus, Agrupamento (none, type, visibility) and Ordenação (manual, name A-Z, name Z-A), each showing its current value. The name order applies inside each group; every row has a switch that shows or hides the field.',
-  ),
-  render: () => <FieldSettingsLayout {...viewSettingsControlArgs} />,
-}
-
-export const FieldSettingsOpen: Story = {
-  parameters: describe(
-    'The field settings with the menu open, to see the whole structure at once: the layout tabs, the two submenus, the Visíveis and Ocultos groups with their counts, and the footer.',
-  ),
-  render: () => <FieldSettingsLayout {...viewSettingsControlArgs} />,
-  play: async ({ canvasElement }) => {
-    await userEvent.click(
-      within(canvasElement).getByRole('button', { name: 'Exibição' }),
-    )
-    await screen.findByRole('menu')
-  },
-}
-
-export const SwitchOptions: Story = {
-  parameters: describe(
-    'Display options that are on or off, each a switch in one section; the menu stays open while they change. Shown open. For settings that take no value beyond on and off, such as showing completed tasks or subtasks.',
-  ),
-  render: () => <SwitchOptionsLayout {...viewSettingsControlArgs} />,
-  play: async ({ canvasElement }) => {
-    await userEvent.click(
-      within(canvasElement).getByRole('button', { name: 'Exibição' }),
-    )
-    await screen.findByRole('menu')
-  },
-}
-
-export const PropertySubmenus: Story = {
-  parameters: describe(
-    'An Exibição section with the density and the sort, then one submenu per property, each trigger with the icon and label of its current option, and each option with its own icon and a check on the chosen one. A property without a value shows only its icon and name. Shown open on Status. For a single choice per property, such as the status, priority, assignee and dates of a task.',
-  ),
-  render: () => <PropertySubmenusLayout {...viewSettingsControlArgs} />,
-  play: async ({ canvasElement }) => {
-    await userEvent.click(
-      within(canvasElement).getByRole('button', { name: 'Exibição' }),
-    )
-    const menu = within(await screen.findByRole('menu'))
-    await userEvent.click(menu.getByRole('menuitem', { name: /Status/ }))
-    await screen.findByRole('menuitemradio', { name: 'Backlog' })
-  },
+  play: openMenu,
 }
 
 export const Anatomy: Story = {
@@ -150,7 +125,7 @@ export const TriggerIsAGhostToolbarButton: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <CollectionToolbar
-      right={<ComposedViewSettings {...viewSettingsControlArgs} />}
+      right={<PropertySubmenusLayout {...viewSettingsControlArgs} />}
     />
   ),
   play: async ({ canvasElement }) => {
@@ -166,7 +141,7 @@ export const NoTabsUseTheBaseWidth: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <CollectionToolbar
-      right={<ComposedViewSettings {...viewSettingsControlArgs} />}
+      right={<PropertySubmenusLayout {...viewSettingsControlArgs} modes={[]} />}
     />
   ),
   play: async ({ canvasElement }) => {
@@ -283,9 +258,8 @@ export const ThreeModesKeepTheirLabelsWhole: Story = {
   render: () => (
     <CollectionToolbar
       right={
-        <ComposedViewSettings
+        <PropertySubmenusLayout
           {...viewSettingsControlArgs}
-          filters={false}
           modes={spreadsheetModes}
         />
       }
@@ -359,62 +333,51 @@ export const ClearFiltersKeepsTheMenuOpen: Story = {
   },
 }
 
-const fieldSettings = () => (
+const fullMenu = () => (
   <CollectionToolbar
-    right={<FieldSettingsLayout {...viewSettingsControlArgs} />}
+    right={<PropertySubmenusLayout {...viewSettingsControlArgs} />}
   />
 )
 
-const fieldGroup = (name: string) =>
-  screen.getByRole('group', { name: new RegExp(`^${name} \\d+$`) })
+const displayGroup = () => screen.getByRole('group', { name: /^Exibir \d+$/ })
 
-export const SubmenuTriggerShowsTheCurrentValue: Story = {
+export const VisibleAndHiddenFieldsShareOneGroup: Story = {
   tags: ['!dev', '!autodocs'],
-  render: fieldSettings,
+  render: fullMenu,
   play: async ({ canvasElement }) => {
-    const menu = await openSettings(canvasElement)
-    const trigger = menu.getByRole('menuitem', { name: /Agrupamento/ })
-    await expect(trigger).toHaveTextContent('AgrupamentoVisibilidade')
-    await userEvent.click(trigger)
-    await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'Tipo' }),
-    )
-    await waitFor(() =>
-      expect(
-        screen.getByRole('menuitem', { name: /Agrupamento/ }),
-      ).toHaveTextContent('AgrupamentoTipo'),
-    )
-    await userEvent.keyboard('{Escape}')
-    await closeMenu()
-  },
-}
-
-export const FieldSwitchKeepsTheMenuOpenAndMovesTheField: Story = {
-  tags: ['!dev', '!autodocs'],
-  render: fieldSettings,
-  play: async ({ canvasElement }) => {
-    const menu = await openSettings(canvasElement)
-    const visible = fieldGroup('Visíveis')
-    await expect(visible).toHaveAccessibleName('Visíveis 4')
-    await userEvent.click(
-      within(visible).getByRole('menuitemcheckbox', { name: /Status/ }),
-    )
+    await openSettings(canvasElement)
+    const group = within(displayGroup())
+    await expect(displayGroup()).toHaveAccessibleName('Exibir 8')
     await expect(
-      menu.getByRole('menuitemcheckbox', { name: /Status/ }),
-    ).toBeVisible()
-    await expect(fieldGroup('Visíveis')).toHaveAccessibleName('Visíveis 3')
+      group.getByRole('menuitemcheckbox', { name: /Status/ }),
+    ).toHaveAttribute('aria-checked', 'true')
     await expect(
-      within(fieldGroup('Ocultos')).getByRole('menuitemcheckbox', {
-        name: /Status/,
-      }),
+      group.getByRole('menuitemcheckbox', { name: /Estimativa/ }),
     ).toHaveAttribute('aria-checked', 'false')
+    await expect(screen.queryByRole('group', { name: /^Visíveis/ })).toBeNull()
+    await expect(screen.queryByRole('group', { name: /^Ocultos/ })).toBeNull()
     await closeMenu()
   },
 }
 
-export const ShowAllFieldsEmptiesTheHiddenSection: Story = {
+export const FieldSwitchKeepsTheMenuOpenAndKeepsTheField: Story = {
   tags: ['!dev', '!autodocs'],
-  render: fieldSettings,
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    const status = () =>
+      within(displayGroup()).getByRole('menuitemcheckbox', { name: /Status/ })
+    await userEvent.click(status())
+    await expect(screen.getByRole('menu')).toBeVisible()
+    await expect(status()).toHaveAttribute('aria-checked', 'false')
+    await expect(displayGroup()).toHaveAccessibleName('Exibir 8')
+    await closeMenu()
+  },
+}
+
+export const ShowAllFieldsTurnsEverySwitchOn: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
   play: async ({ canvasElement }) => {
     const menu = await openSettings(canvasElement)
     const showAll = menu.getByRole('menuitem', {
@@ -422,33 +385,64 @@ export const ShowAllFieldsEmptiesTheHiddenSection: Story = {
     })
     await userEvent.click(showAll)
     await expect(screen.getByRole('menu')).toBeVisible()
-    await expect(screen.queryByRole('group', { name: /^Ocultos/ })).toBeNull()
+    for (const field of within(displayGroup()).getAllByRole(
+      'menuitemcheckbox',
+    )) {
+      await expect(field).toHaveAttribute('aria-checked', 'true')
+    }
     await expect(showAll).toHaveAttribute('aria-disabled', 'true')
     await closeMenu()
   },
 }
 
+const statusFilterOptions: readonly ViewSettingsOption[] = [
+  { label: statusLabels.todo, value: 'todo' },
+  { label: statusLabels['in-progress'], value: 'in-progress' },
+]
+
+function AllSubmenuToolbar() {
+  const [value, setValue] = useState<string>()
+  return (
+    <CollectionToolbar
+      right={
+        <ViewSettings>
+          <ViewSettingsSection label="Filtrado por">
+            <ViewSettingsSubmenu
+              all={{ label: 'Todos', onSelect: () => setValue(undefined) }}
+              label="Status"
+              onValueChange={setValue}
+              options={statusFilterOptions}
+              value={value}
+            />
+          </ViewSettingsSection>
+        </ViewSettings>
+      }
+    />
+  )
+}
+
 export const AllIsCheckedUntilAFilterValueIsPicked: Story = {
   tags: ['!dev', '!autodocs'],
-  render: () => (
-    <CollectionToolbar
-      right={<ComposedViewSettings {...viewSettingsControlArgs} />}
-    />
-  ),
+  render: () => <AllSubmenuToolbar />,
   play: async ({ canvasElement }) => {
     const menu = await openSettings(canvasElement)
-    await userEvent.click(menu.getByRole('menuitem', { name: 'Status' }))
-    const all = await screen.findByRole('menuitemcheckbox', { name: 'Todos' })
+    await userEvent.click(menu.getByRole('menuitem', { name: /Status/ }))
+    const all = await screen.findByRole('menuitemradio', { name: 'Todos' })
     await expect(all).toHaveAttribute('aria-checked', 'true')
     await userEvent.click(
-      screen.getByRole('menuitemcheckbox', { name: 'A fazer' }),
+      screen.getByRole('menuitemradio', { name: statusLabels.todo }),
     )
-    await expect(all).toHaveAttribute('aria-checked', 'false')
-    await userEvent.click(all)
-    await expect(all).toHaveAttribute('aria-checked', 'true')
-    await expect(
-      screen.getByRole('menuitemcheckbox', { name: 'A fazer' }),
-    ).toHaveAttribute('aria-checked', 'false')
+    await waitFor(() =>
+      expect(
+        screen.getByRole('menuitemradio', { name: 'Todos' }),
+      ).toHaveAttribute('aria-checked', 'false'),
+    )
+    await userEvent.click(screen.getByRole('menuitemradio', { name: 'Todos' }))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('menuitemradio', { name: statusLabels.todo }),
+      ).toHaveAttribute('aria-checked', 'false'),
+    )
     await userEvent.keyboard('{Escape}')
     await closeMenu()
   },
@@ -464,22 +458,24 @@ export const SubmenuTriggerFollowsTheCurrentOption: Story = {
   play: async ({ canvasElement }) => {
     const menu = await openSettings(canvasElement)
     await expect(
-      menu.getByRole('menuitem', { name: /Início/ }),
-    ).toHaveTextContent(/^Início$/)
-    const status = menu.getByRole('menuitem', { name: /Status/ })
-    await expect(status).toHaveTextContent('StatusA fazer')
+      menu.getByRole('menuitem', { name: /^Início/ }),
+    ).toHaveTextContent('InícioQualquer')
+    const status = menu.getByRole('menuitem', { name: /^Status/ })
+    await expect(status).toHaveTextContent('StatusTodos')
     await userEvent.click(status)
     await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'Em andamento' }),
+      await screen.findByRole('menuitemradio', {
+        name: statusLabels['in-progress'],
+      }),
     )
     await waitFor(() =>
       expect(
-        screen.getByRole('menuitem', { name: /Status/ }),
-      ).toHaveTextContent('StatusEm andamento'),
+        screen.getByRole('menuitem', { name: /^Status/ }),
+      ).toHaveTextContent(`Status${statusLabels['in-progress']}`),
     )
     await expect(
       screen
-        .getByRole('menuitem', { name: /Status/ })
+        .getByRole('menuitem', { name: /^Status/ })
         .querySelector('[data-slot="property-meta-icon"][data-tone="purple"]'),
     ).not.toBeNull()
     await userEvent.keyboard('{Escape}')
@@ -556,6 +552,327 @@ export const ResetRendersOnlyWithItsHandler: Story = {
     await userEvent.click(menu.getByRole('menuitem', { name: 'Redefinir' }))
     await expect(onReset).toHaveBeenCalledTimes(1)
     await expect(screen.getByRole('menu')).toBeVisible()
+    await closeMenu()
+  },
+}
+
+const triggerButton = (canvasElement: HTMLElement, name: RegExp | string) =>
+  within(canvasElement).getByRole('button', { hidden: true, name })
+
+const menuItem = (name: RegExp | string) =>
+  screen.getByRole('menuitem', { name })
+
+const pickOption = async (trigger: RegExp, option: RegExp | string) => {
+  await userEvent.click(menuItem(trigger))
+  const radio = await screen.findByRole('menuitemradio', { name: option })
+  await userEvent.click(radio)
+  await waitFor(() => expect(radio).toHaveAttribute('aria-checked', 'true'))
+  await userEvent.keyboard('{Escape}')
+  await waitFor(() => expect(radio).not.toBeVisible())
+}
+
+const switchTab = async (canvasElement: HTMLElement, tab: string) => {
+  await userEvent.click(triggerButton(canvasElement, /^Exibição/))
+  await userEvent.click(await screen.findByRole('menuitemradio', { name: tab }))
+  await expectMenuClosed()
+}
+
+const openDisplay = async (canvasElement: HTMLElement) => {
+  await userEvent.click(triggerButton(canvasElement, /^Exibição/))
+  return within(await screen.findByRole('menu'))
+}
+
+const groupingOptions = async () => {
+  await userEvent.click(menuItem(/^Agrupamento/))
+  await screen.findByRole('menuitemradio', { name: 'Status' })
+  return screen
+    .getAllByRole('menuitemradio')
+    .filter((radio) => !radio.matches('[data-slot="view-settings-mode-tab"]'))
+    .map((radio) => radio.textContent)
+    .sort()
+}
+
+export const SingleChoiceChecksItsOptionAndShowsItInTheTrigger: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await expect(menuItem(/^Densidade/)).toHaveTextContent(
+      'DensidadeConfortável',
+    )
+    await pickOption(/^Densidade/, 'Compacta')
+    await expect(menuItem(/^Densidade/)).toHaveTextContent('DensidadeCompacta')
+    await expect(screen.getByRole('menu')).toBeVisible()
+    await closeMenu()
+  },
+}
+
+export const MultiChoiceChecksEachOptionAndKeepsTheMenuOpen: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await userEvent.click(menuItem(/^Tags/))
+    const frontend = await screen.findByRole('menuitemcheckbox', {
+      name: 'Frontend',
+    })
+    const backend = screen.getByRole('menuitemcheckbox', { name: 'Backend' })
+    await expect(frontend).toHaveAttribute('aria-checked', 'false')
+    await userEvent.click(frontend)
+    await userEvent.click(backend)
+    await waitFor(() => {
+      expect(frontend).toHaveAttribute('aria-checked', 'true')
+      expect(backend).toHaveAttribute('aria-checked', 'true')
+    })
+    await expect(frontend).toBeVisible()
+    await userEvent.click(frontend)
+    await waitFor(() =>
+      expect(frontend).toHaveAttribute('aria-checked', 'false'),
+    )
+    await expect(backend).toHaveAttribute('aria-checked', 'true')
+    await userEvent.keyboard('{Escape}')
+    await closeMenu()
+  },
+}
+
+export const ToggleSwitchesOnAndKeepsTheMenuOpen: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    const toggle = () =>
+      screen.getByRole('menuitemcheckbox', { name: 'Mostrar subtarefas' })
+    await expect(toggle()).toHaveAttribute('aria-checked', 'false')
+    await userEvent.click(toggle())
+    await waitFor(() =>
+      expect(toggle()).toHaveAttribute('aria-checked', 'true'),
+    )
+    await expect(screen.getByRole('menu')).toBeVisible()
+    await userEvent.click(toggle())
+    await waitFor(() =>
+      expect(toggle()).toHaveAttribute('aria-checked', 'false'),
+    )
+    await closeMenu()
+  },
+}
+
+export const KanbanOffersOnlyPriorityAndStatusAndEachLayoutKeepsItsGrouping: Story =
+  {
+    tags: ['!dev', '!autodocs'],
+    render: fullMenu,
+    play: async ({ canvasElement }) => {
+      await openSettings(canvasElement)
+      await expect(await groupingOptions()).toEqual([
+        'Prioridade',
+        'Responsável',
+        'Sem agrupamento',
+        'Status',
+      ])
+      await userEvent.click(
+        screen.getByRole('menuitemradio', { name: 'Responsável' }),
+      )
+      await userEvent.keyboard('{Escape}')
+      await closeMenu()
+
+      await switchTab(canvasElement, 'Kanban')
+      await openSettings(canvasElement)
+      await expect(menuItem(/^Agrupamento/)).toHaveTextContent(
+        'AgrupamentoStatus',
+      )
+      await expect(await groupingOptions()).toEqual(['Prioridade', 'Status'])
+      await userEvent.click(
+        screen.getByRole('menuitemradio', { name: 'Prioridade' }),
+      )
+      await userEvent.keyboard('{Escape}')
+      await closeMenu()
+
+      await switchTab(canvasElement, 'Lista')
+      await openSettings(canvasElement)
+      await expect(menuItem(/^Agrupamento/)).toHaveTextContent(
+        'AgrupamentoResponsável',
+      )
+      await expect(await groupingOptions()).toHaveLength(4)
+      await userEvent.keyboard('{Escape}')
+      await closeMenu()
+
+      await switchTab(canvasElement, 'Kanban')
+      await openSettings(canvasElement)
+      await expect(menuItem(/^Agrupamento/)).toHaveTextContent(
+        'AgrupamentoPrioridade',
+      )
+      await closeMenu()
+    },
+  }
+
+export const ResetStaysDisabledAfterOnlySwitchingTabs: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await switchTab(canvasElement, 'Kanban')
+    await switchTab(canvasElement, 'Tabela')
+    const menu = await openDisplay(canvasElement)
+    await expect(
+      menu.getByRole('menuitem', { name: 'Redefinir' }),
+    ).toHaveAttribute('aria-disabled', 'true')
+    await expect(
+      menu.getByRole('menuitem', { name: 'Salvar preferência' }),
+    ).toHaveAttribute('aria-disabled', 'true')
+    await closeMenu()
+  },
+}
+
+export const ResetResetsOnlyTheCurrentLayoutAndKeepsTheTab: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await pickOption(/^Densidade/, 'Compacta')
+    await closeMenu()
+
+    await switchTab(canvasElement, 'Kanban')
+    await openSettings(canvasElement)
+    await pickOption(/^Agrupamento/, 'Prioridade')
+    await waitFor(() =>
+      expect(menuItem('Redefinir')).not.toHaveAttribute(
+        'aria-disabled',
+        'true',
+      ),
+    )
+    await userEvent.click(menuItem('Redefinir'))
+    await expect(screen.getByRole('menu')).toBeVisible()
+    await waitFor(() =>
+      expect(menuItem(/^Agrupamento/)).toHaveTextContent('AgrupamentoStatus'),
+    )
+    await expect(menuItem('Redefinir')).toHaveAttribute('aria-disabled', 'true')
+    await expect(
+      screen.getByRole('menuitemradio', { name: 'Kanban' }),
+    ).toHaveAttribute('aria-checked', 'true')
+    await closeMenu()
+
+    await switchTab(canvasElement, 'Lista')
+    await openSettings(canvasElement)
+    await expect(menuItem(/^Densidade/)).toHaveTextContent('DensidadeCompacta')
+    await expect(menuItem('Redefinir')).not.toHaveAttribute(
+      'aria-disabled',
+      'true',
+    )
+    await closeMenu()
+  },
+}
+
+export const ClearFiltersOnlyClearsFiltersAndTheTriggerCountFollows: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await expect(triggerButton(canvasElement, 'Exibição')).toBeInTheDocument()
+    await expect(menuItem('Limpar filtros')).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    )
+    await pickOption(/^Densidade/, 'Compacta')
+    await pickOption(/^Status/, statusLabels.todo)
+    await waitFor(() =>
+      expect(triggerButton(canvasElement, 'Exibição (1)')).toBeInTheDocument(),
+    )
+    await userEvent.click(menuItem('Limpar filtros'))
+    await expect(screen.getByRole('menu')).toBeVisible()
+    await waitFor(() =>
+      expect(triggerButton(canvasElement, 'Exibição')).toBeInTheDocument(),
+    )
+    await expect(menuItem(/^Status/)).toHaveTextContent('StatusTodos')
+    await expect(menuItem(/^Densidade/)).toHaveTextContent('DensidadeCompacta')
+    await expect(menuItem('Limpar filtros')).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    )
+    await closeMenu()
+  },
+}
+
+export const RuntimeOptionsShowTheirLoadingState: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <CollectionToolbar
+      right={
+        <PropertySubmenusLayout {...viewSettingsControlArgs} loadingOptions />
+      }
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await userEvent.click(menuItem(/^Responsável/))
+    await waitFor(() =>
+      expect(document.querySelector('[aria-busy="true"]')).not.toBeNull(),
+    )
+    await expect(
+      screen.queryByRole('menuitemradio', { name: 'Ana Souza' }),
+    ).toBeNull()
+    await userEvent.keyboard('{Escape}')
+    await userEvent.click(menuItem(/^Tags/))
+    await waitFor(() =>
+      expect(document.querySelector('[aria-busy="true"]')).not.toBeNull(),
+    )
+    await expect(
+      screen.queryByRole('menuitemcheckbox', { name: 'Frontend' }),
+    ).toBeNull()
+    await userEvent.keyboard('{Escape}')
+    await closeMenu()
+  },
+}
+
+export const RuntimeOptionsAppearOnceTheyAreLoaded: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await userEvent.click(menuItem(/^Responsável/))
+    await screen.findByRole('menuitemradio', { name: 'Ana Souza' })
+    await expect(document.querySelector('[aria-busy="true"]')).toBeNull()
+    await userEvent.keyboard('{Escape}')
+    await closeMenu()
+  },
+}
+
+const startingValue = defaultViewSettingsValue(tasksViewSettingsSchema)
+
+export const FieldsInAnotherOrderAreNotAChange: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <CollectionToolbar
+      right={
+        <ViewSettingsMenu
+          defaultValue={{
+            ...startingValue,
+            layouts: {
+              ...startingValue.layouts,
+              list: {
+                ...startingValue.layouts.list,
+                columns: ['due', 'assignee', 'status', 'title'],
+              },
+            },
+          }}
+          schema={tasksViewSettingsSchema}
+        />
+      }
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await expect(menuItem('Redefinir')).toHaveAttribute('aria-disabled', 'true')
+    const status = () =>
+      within(displayGroup()).getByRole('menuitemcheckbox', { name: /Status/ })
+    await userEvent.click(status())
+    await waitFor(() =>
+      expect(menuItem('Redefinir')).not.toHaveAttribute(
+        'aria-disabled',
+        'true',
+      ),
+    )
+    await userEvent.click(status())
+    await waitFor(() =>
+      expect(menuItem('Redefinir')).toHaveAttribute('aria-disabled', 'true'),
+    )
     await closeMenu()
   },
 }

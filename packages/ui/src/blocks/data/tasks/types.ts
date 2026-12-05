@@ -1,5 +1,3 @@
-import type { StatusCategory } from '@tc96/ui/lib/vocabulary'
-import type { CollectionLayout } from '@tc96/ui/patterns/collection/core'
 import type { CollectionPaginationButtonLabels } from '@tc96/ui/patterns/collection-pagination/components/collection-pagination'
 import type {
   PeoplePropertyLabels,
@@ -17,11 +15,22 @@ import type {
 } from '../shared/collection/types'
 import type { DataPriority } from '../shared/properties/data-priority'
 
-export type TasksMode = Extract<
-  CollectionLayout,
-  'datatable' | 'kanban' | 'list'
->
+import type {
+  TasksColumnId,
+  TasksFilterId,
+  TasksGroupBy,
+  TasksKanbanGroupBy,
+  TasksMode,
+} from './tasks-ids'
+import type { TasksViewSettingsSchema } from './tasks-schema-ui'
 
+export type {
+  TasksColumnId,
+  TasksFilterId,
+  TasksGroupBy,
+  TasksKanbanGroupBy,
+  TasksMode,
+}
 export type TasksListMode = Exclude<TasksMode, 'datatable'>
 
 export type TasksTableMode = Exclude<TasksMode, 'list'>
@@ -35,23 +44,6 @@ export type TasksPriorityFilter = TasksPriority | 'none'
 export type TasksSort = 'due' | 'priority' | 'kind' | 'title' | 'updated'
 
 export type TasksSortDirection = 'asc' | 'desc'
-
-export type TasksGroupBy = 'priority' | 'kind' | 'status'
-
-export type TasksKanbanGroupBy = Extract<TasksGroupBy, 'priority' | 'status'>
-
-export type TasksFilterId = 'assignee' | 'priority' | 'kind' | 'status'
-
-export type TasksColumnId =
-  | 'assignees'
-  | 'creator'
-  | 'due'
-  | 'priority'
-  | 'kind'
-  | 'status'
-  | 'tags'
-  | 'title'
-  | 'updated'
 
 export type TasksSortColumn = Extract<TasksSort, TasksColumnId>
 
@@ -125,11 +117,13 @@ export interface TasksLabels
   openTask: (title: string) => string
   pageRange: (first: number, last: number, total: number) => string
   pagination: string
+  reset: string
   savePreference: string
   selectedCount: (count: number) => string
   selectionActions: string
   selectAll: string
   selectTask: (title: string) => string
+  showAllColumns: string
   sort: string
   sortBy: string
   sortColumn: (
@@ -191,6 +185,18 @@ export interface TasksViewBuilderProps<TMode extends TasksMode = TasksMode> {
    * The title always stays.
    */
   visibleColumns?: readonly TasksColumnId[]
+  /**
+   * The Exibição menu as data; defaults to a schema built from `labels`,
+   * `modes`, `groupBys`, `filters` and the columns each layout toggles. A
+   * custom schema must keep the item ids `groupBy` and `sort` (Agrupamento,
+   * Ordenação), `status`, `priority`, `assignee` and `kind` (the filters) and
+   * the fields group `columns`, with the modes of `modes`; the block maps them
+   * to `groupBy`, `sort`, the filter props and `visibleColumns`, and supplies
+   * the options of `sort`, `status`, `priority`, `assignee` and `kind`. With a
+   * custom schema, `labels`, `groupBys` and `filters` no longer shape the menu
+   * texts and items. Spread `tasksViewSettingsSchema` to change only some of it.
+   */
+  viewSettingsSchema?: TasksViewSettingsSchema
 }
 
 export interface TasksViewStateProps<TMode extends TasksMode = TasksMode> {
