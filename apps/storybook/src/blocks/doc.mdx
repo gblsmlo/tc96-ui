@@ -109,7 +109,7 @@ export function AppLayout() {
 
 ### Auth
 
-Twenty-one pages of the sign in flow, installed under `application/auth/` and documented in one Storybook page per flow: `Login`, `Signup`, `ForgotPassword`, `ResetPassword`, `Otp` and `MagicLink`, under `Blocks/Application/Auth`. Each block is a story named by its layout (`Card`, `Minimal`, `MediaPanel`...). `Login`, `Signup` and `ResetPassword` end with a `Playground` whose `frame` control switches between the card and the two-pane block. Each block is a whole page: it renders the `main`, so you only mount it on the route and never wrap it in another `main`.
+Twenty-two pages of the sign in flow, installed under `application/auth/` and documented in one Storybook page per flow: `Login`, `Signup`, `ForgotPassword`, `ResetPassword`, `Otp` and `MagicLink`, under `Blocks/Application/Auth`. Each block is a story named by its layout (`Card`, `Minimal`, `MediaPanel`...). `Login` ends with a `Playground` whose `frame` control switches between the card and the two-pane block. Each block is a whole page: it renders the `main`, so you only mount it on the route and never wrap it in another `main`.
 
 | Flow | Block | Install | What it is |
 | --- | --- | --- | --- |
@@ -129,6 +129,7 @@ Twenty-one pages of the sign in flow, installed under `application/auth/` and do
 | Signup | **[Signup6](?path=/story/blocks-application-auth-signup--media-panel)** | `npx @tc96/cli add signup-6` | the `Signup1` form in two panes, with providers and the terms notice below it, and your `media` beside it |
 | ForgotPassword | **[ForgotPassword1](?path=/story/blocks-application-auth-forgotpassword--card)** | `npx @tc96/cli add forgot-password-1` | an e-mail field that asks for the reset link, and a confirmation that replaces the form when you pass `sent`, with a resend and the way back to sign in |
 | ForgotPassword | **[ForgotPassword2](?path=/story/blocks-application-auth-forgotpassword--minimal)** | `npx @tc96/cli add forgot-password-2` | the minimal forgot password: the e-mail field and a confirmation that replaces the form when you pass `sent`, with no resend, link back or logo |
+| ForgotPassword | **[ForgotPassword6](?path=/story/blocks-application-auth-forgotpassword--media-panel)** | `npx @tc96/cli add forgot-password-6` | the `ForgotPassword1` form and confirmation in two panes, with your `media` beside it |
 | ResetPassword | **[ResetPassword1](?path=/story/blocks-application-auth-resetpassword--card)** | `npx @tc96/cli add reset-password-1` | new password with live feedback and a confirmation, and the way back to sign in; the reset token stays in your app |
 | ResetPassword | **[ResetPassword2](?path=/story/blocks-application-auth-resetpassword--link-countdown)** | `npx @tc96/cli add reset-password-2` | `ResetPassword1` with a validity timer you control: the time left above the form, and an expired state with a request for a new link |
 | ResetPassword | **[ResetPassword6](?path=/story/blocks-application-auth-resetpassword--media-panel)** | `npx @tc96/cli add reset-password-6` | the `ResetPassword1` form in two panes, with your `media` beside it |

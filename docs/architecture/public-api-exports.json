@@ -2516,6 +2516,16 @@
     "ResetPassword6Props",
     "ResetPassword6Values"
   ],
+  "block:forgot-password-6": [
+    "AuthBaseProps",
+    "AuthCommonLabels",
+    "AuthFieldErrors",
+    "AuthRenderLink",
+    "ForgotPassword6",
+    "ForgotPassword6Labels",
+    "ForgotPassword6Props",
+    "ForgotPassword6Values"
+  ],
   "block:magic-link-6": [
     "AuthBaseProps",
     "AuthCommonLabels",
