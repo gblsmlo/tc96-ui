@@ -203,6 +203,8 @@ export function Agenda({
   const calendar = useMemo<CollectionCalendarViewProps<AgendaEntry>>(
     () => ({
       anchor: fromZonedDateTime({ date: anchorDate, minutes: 720 }, timeZone),
+      canRescheduleRecord: (entry) =>
+        agendaReschedulableKinds.includes(entry.kind),
       getRecordSchedule: (entry) => ({
         end: entry.end ? new Date(entry.end) : null,
         isAllDay: entry.allDay,
