@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Tasks } from '@tc96/ui/blocks/data/tasks'
-import { expect, fn, userEvent, within } from 'storybook/test'
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
   createOptions,
   savedViews,
@@ -9,6 +9,24 @@ import {
 } from './fixtures/tasks.ts'
 
 const pageSize = 6
+
+const openDisplayMenu = async (
+  canvasElement: HTMLElement,
+  name = 'Visualização',
+) => {
+  await userEvent.click(within(canvasElement).getByRole('button', { name }))
+  return within(await screen.findByRole('menu'))
+}
+
+const closeMenu = async () => {
+  while (screen.queryAllByRole('menu').length > 0) {
+    const open = screen.queryAllByRole('menu').length
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() =>
+      expect(screen.queryAllByRole('menu').length).toBeLessThan(open),
+    )
+  }
+}
 
 const meta = {
   args: {
@@ -70,6 +88,68 @@ export const CreateFromMenu: Story = {
       await body.findByRole('menuitem', { name: 'Checklist' }),
     )
     await expect(args.onCreate).toHaveBeenCalledWith('checklist')
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const DisplayMenuFiltersByStatus: Story = {
+  play: async ({ args, canvasElement }) => {
+    const statusSpy = args.onStatusFilterChange
+    if (!statusSpy) throw new Error('The story needs onStatusFilterChange.')
+    const menu = await openDisplayMenu(canvasElement)
+    await userEvent.click(menu.getByRole('menuitem', { name: /^Status/ }))
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'A fazer' }),
+    )
+    await expect(statusSpy).toHaveBeenLastCalledWith('todo')
+    await closeMenu()
+    await expect(
+      within(canvasElement).getByRole('button', { name: 'Visualização (1)' }),
+    ).toBeVisible()
+
+    await userEvent.click(
+      within(canvasElement).getByRole('button', { name: 'Visualização (1)' }),
+    )
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Limpar filtros' }),
+    )
+    await expect(statusSpy).toHaveBeenLastCalledWith(null)
+    await closeMenu()
+    await expect(
+      within(canvasElement).getByRole('button', { name: 'Visualização' }),
+    ).toBeVisible()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const DisplayMenuToggleColumn: Story = {
+  play: async ({ args, canvasElement }) => {
+    const columnsSpy = args.onVisibleColumnsChange
+    if (!columnsSpy) throw new Error('The story needs onVisibleColumnsChange.')
+    await openDisplayMenu(canvasElement)
+    await userEvent.click(
+      await screen.findByRole('menuitemcheckbox', { name: 'Projeto' }),
+    )
+    await expect(columnsSpy).toHaveBeenCalled()
+    const next = columnsSpy.mock.lastCall?.[0] ?? []
+    await expect(next).not.toContain('kind')
+    await expect(next).toContain('priority')
+    await closeMenu()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const DisplayMenuKanbanGroupsByPriorityOrStatus: Story = {
+  args: { mode: 'kanban', tasks: tasksArgs.tasks },
+  play: async ({ canvasElement }) => {
+    const menu = await openDisplayMenu(canvasElement)
+    await userEvent.click(menu.getByRole('menuitem', { name: /^Agrupamento/ }))
+    await screen.findByRole('menuitemradio', { name: 'Prioridade' })
+    const submenu = within(screen.getAllByRole('menu').at(-1) as HTMLElement)
+    await expect(
+      submenu.getAllByRole('menuitemradio').map((item) => item.textContent),
+    ).toEqual(['Prioridade', 'Status'])
+    await closeMenu()
   },
   tags: ['!dev', '!autodocs'],
 }

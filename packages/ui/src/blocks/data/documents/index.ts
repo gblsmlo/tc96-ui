@@ -7,6 +7,8 @@ export {
   documentsViews,
   documentsViewTypes,
 } from './documents'
+export { documentsViewSettingsSchema } from './documents-schema-defaults'
+export type { DocumentsViewSettingsSchema } from './documents-schema-ui'
 export type {
   DocumentsAccess,
   DocumentsColumnId,

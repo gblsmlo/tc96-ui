@@ -223,6 +223,7 @@ export function Tasks({
   tasks,
   timeZone = defaultDataCollectionTimeZone,
   total,
+  viewSettingsSchema,
   visibleColumns: visibleColumnsProp,
 }: Readonly<TasksProps>) {
   const labels = useMemo(
@@ -239,7 +240,10 @@ export function Tasks({
     'list',
     onModeChange,
   )
-  const offeredModes = tasksModes.filter((item) => modes.includes(item))
+  const offeredModes = useMemo(
+    () => tasksModes.filter((item) => modes.includes(item)),
+    [modes],
+  )
   const mode =
     offeredModes.find((item) => item === modeState) ??
     offeredModes[0] ??
@@ -554,6 +558,7 @@ export function Tasks({
           sort={sort}
           sorts={sorts}
           statusFilter={statusFilter}
+          viewSettingsSchema={viewSettingsSchema}
           visibleColumns={visibleColumns}
         />
       }

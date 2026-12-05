@@ -2,16 +2,15 @@ import {
   ArrowsDownUpIcon,
   FileTextIcon,
   ListBulletsIcon,
-  UserCircleIcon,
 } from '@phosphor-icons/react'
-import { MenuSeparator } from '@tc96/ui/menu'
+import { CollectionToolbar } from '@tc96/ui/patterns/toolbar/components/collection-toolbar'
 import {
-  FilterCheckboxSubmenu,
-  FilterRadioSubmenu,
-} from '@tc96/ui/patterns/collection/shared/components/collection-filter-submenu'
-import { ViewSettingsSection } from '@tc96/ui/patterns/view-settings/components'
-import type { ReactNode } from 'react'
-import { DataCollectionSettingsToolbar } from '../shared/collection/data-collection-settings-toolbar'
+  ViewSettingsMenu,
+  type ViewSettingsSchemaOption,
+  type ViewSettingsValue,
+} from '@tc96/ui/patterns/view-settings/components'
+import { type ReactNode, useMemo } from 'react'
+import { dataCollectionModeIcons } from '../shared/collection/data-collection-toolbar'
 import {
   DocumentsCreateMenu,
   type DocumentsCreateMenuProps,
@@ -19,10 +18,13 @@ import {
 } from './documents-create-menu'
 import {
   documentsGroupings,
-  documentsModes,
   documentsSorts,
   documentsTypes,
 } from './documents-options'
+import {
+  createDocumentsViewSettings,
+  type DocumentsViewSettingsSchema,
+} from './documents-schema-ui'
 import type {
   DocumentsGroupBy,
   DocumentsLabels,
@@ -64,12 +66,31 @@ export interface DocumentsToolbarProps
   sort: DocumentsSort | null
   /** The active type filter. */
   typeFilter: readonly DocumentsType[]
+  /** The Exibição menu as data; built from `labels` when absent. */
+  viewSettingsSchema?: DocumentsViewSettingsSchema
 }
 
-const pick = <TValue extends string>(
+const icons = {
+  ...dataCollectionModeIcons,
+  group: ListBulletsIcon,
+  sort: ArrowsDownUpIcon,
+  type: FileTextIcon,
+}
+
+const choose = <TValue extends string>(
   values: readonly TValue[],
-  value: string,
-): TValue | null => values.find((item) => item === value) ?? null
+  value: string | null,
+): TValue | null =>
+  value === null ? null : (values.find((item) => item === value) ?? null)
+
+const sameIds = (a: readonly string[], b: readonly string[]) =>
+  a.length === b.length && a.every((id) => b.includes(id))
+
+const valueOptions = <TValue extends string>(
+  values: readonly TValue[],
+  labelOf: Readonly<Record<TValue, string>>,
+): ViewSettingsSchemaOption[] =>
+  values.map((value) => ({ label: labelOf[value], value }))
 
 /** Toolbar of `Documents`: composes the collection toolbar, the view settings menu and the primary action. Reports every change through its callbacks; it never filters or fetches. */
 export function DocumentsToolbar({
@@ -93,95 +114,89 @@ export function DocumentsToolbar({
   people,
   sort,
   typeFilter,
+  viewSettingsSchema,
 }: Readonly<DocumentsToolbarProps>) {
-  const activeFilterCount =
-    (onCreatorFilterChange && creatorFilter ? 1 : 0) +
-    (onTypeFilterChange && typeFilter.length > 0 ? 1 : 0)
-  const filters = Boolean(onTypeFilterChange || onCreatorFilterChange)
   const create = { onCreateLink, onCreateNote, onCreatePage, onUpload }
+  const schema = useMemo(
+    () => viewSettingsSchema ?? createDocumentsViewSettings(labels),
+    [labels, viewSettingsSchema],
+  )
+  const layoutValue = {
+    creator: onCreatorFilterChange ? creatorFilter : null,
+    groupBy: onGroupByChange ? groupBy : null,
+    sort: onSortChange ? sort : null,
+    type: onTypeFilterChange ? typeFilter : [],
+  }
+  const value: ViewSettingsValue<typeof schema> = {
+    layouts: {
+      gallery: layoutValue,
+      list: layoutValue,
+      table: layoutValue,
+    },
+    mode,
+  }
 
   return (
-    <DataCollectionSettingsToolbar<DocumentsMode>
-      actions={
-        hasDocumentsCreate(create) ? (
-          <DocumentsCreateMenu accept={accept} labels={labels} {...create} />
-        ) : null
-      }
-      activeFilterCount={activeFilterCount}
-      labels={labels}
+    <CollectionToolbar
+      aria-label={labels.toolbar}
+      className="min-h-14 flex-wrap gap-y-3"
       left={left}
-      loading={loading}
-      mode={mode}
-      modeLabels={labels.modes}
-      modes={documentsModes}
-      onClearFilters={() => {
-        onCreatorFilterChange?.(null)
-        onTypeFilterChange?.([])
-      }}
-      onModeChange={onModeChange}
-      onSavePreference={onSavePreference}
-      savePreferenceLabel={labels.savePreference}
-    >
-      {onSortChange ? (
-        <ViewSettingsSection label={labels.sort}>
-          <FilterRadioSubmenu
-            clearLabel={labels.defaultSort}
-            icon={ArrowsDownUpIcon}
-            label={labels.sortBy}
-            onValueChange={(value) => onSortChange(pick(documentsSorts, value))}
-            options={documentsSorts.map(
-              (item) => [item, labels.sorts[item]] as const,
-            )}
-            value={sort ?? ''}
-          />
-        </ViewSettingsSection>
-      ) : null}
-      {onSortChange && onGroupByChange ? <MenuSeparator /> : null}
-      {onGroupByChange ? (
-        <ViewSettingsSection label={labels.group}>
-          <FilterRadioSubmenu
-            clearLabel={labels.noGrouping}
-            icon={ListBulletsIcon}
-            label={labels.groupBy}
-            onValueChange={(value) =>
-              onGroupByChange(pick(documentsGroupings, value))
+      right={
+        <>
+          <ViewSettingsMenu
+            formatTriggerLabel={labels.filterCount}
+            icons={icons}
+            onSavePreference={
+              onSavePreference ? () => onSavePreference() : undefined
             }
-            options={documentsGroupings.map(
-              (item) => [item, labels.groupings[item]] as const,
-            )}
-            value={groupBy ?? ''}
+            onValueChange={(next, details) => {
+              if (details.reason === 'mode') {
+                onModeChange(next.mode)
+                return
+              }
+              const after = next.layouts[next.mode]
+              if (after.sort !== layoutValue.sort) {
+                onSortChange?.(choose(documentsSorts, after.sort))
+              }
+              if (after.groupBy !== layoutValue.groupBy) {
+                onGroupByChange?.(choose(documentsGroupings, after.groupBy))
+              }
+              if (!sameIds(after.type, layoutValue.type)) {
+                onTypeFilterChange?.(
+                  documentsTypes.filter((type) => after.type.includes(type)),
+                )
+              }
+              if (after.creator !== layoutValue.creator) {
+                onCreatorFilterChange?.(after.creator)
+              }
+            }}
+            options={{
+              creator: onCreatorFilterChange
+                ? people.map(
+                    (person): ViewSettingsSchemaOption => ({
+                      label: person.label,
+                      value: person.id,
+                    }),
+                  )
+                : undefined,
+              groupBy: onGroupByChange
+                ? valueOptions(documentsGroupings, labels.groupings)
+                : undefined,
+              sort: onSortChange
+                ? valueOptions(documentsSorts, labels.sorts)
+                : undefined,
+              type: onTypeFilterChange
+                ? valueOptions(documentsTypes, labels.types)
+                : undefined,
+            }}
+            schema={schema}
+            value={value}
           />
-        </ViewSettingsSection>
-      ) : null}
-      {(onSortChange || onGroupByChange) && filters ? <MenuSeparator /> : null}
-      {filters ? (
-        <ViewSettingsSection label={labels.filters}>
-          {onTypeFilterChange ? (
-            <FilterCheckboxSubmenu<DocumentsType>
-              clearLabel={labels.allTypes}
-              icon={FileTextIcon}
-              label={labels.columns.type}
-              onValueChange={onTypeFilterChange}
-              options={documentsTypes.map(
-                (item) => [item, labels.types[item]] as const,
-              )}
-              value={typeFilter}
-            />
-          ) : null}
-          {onCreatorFilterChange ? (
-            <FilterRadioSubmenu
-              clearLabel={labels.allCreators}
-              icon={UserCircleIcon}
-              label={labels.columns.createdBy}
-              onValueChange={(value) => onCreatorFilterChange(value || null)}
-              options={people.map(
-                (person) => [person.id, person.label] as const,
-              )}
-              value={creatorFilter ?? ''}
-            />
-          ) : null}
-        </ViewSettingsSection>
-      ) : null}
-    </DataCollectionSettingsToolbar>
+          {loading || !hasDocumentsCreate(create) ? null : (
+            <DocumentsCreateMenu accept={accept} labels={labels} {...create} />
+          )}
+        </>
+      }
+    />
   )
 }

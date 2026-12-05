@@ -1,12 +1,8 @@
-import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 import {
-  CalendarBlankIcon,
   CalendarDotsIcon,
   GridFourIcon,
-  HashIcon,
   RowsIcon,
   TableIcon,
-  TextTIcon,
   UserCircleIcon,
   UserIcon,
 } from '@phosphor-icons/react'
@@ -14,8 +10,6 @@ import {
   type PriorityLevel,
   priorityAppearance,
   priorityLabels,
-  propertyIcons,
-  propertyLabels,
   type StatusCategory,
   statusAppearance,
   statusCategories,
@@ -48,53 +42,6 @@ export const agendaModes: readonly ViewSettingsMode<AgendaLayout>[] = [
   { icon: RowsIcon, label: 'Lista', value: 'list' },
   { icon: TableIcon, label: 'Tabela', value: 'datagrid' },
   { icon: CalendarDotsIcon, label: 'Agenda', value: 'calendar' },
-]
-
-export type FieldType = 'date' | 'number' | 'person' | 'select' | 'text'
-
-export const fieldTypes: readonly {
-  icon: PhosphorIcon
-  label: string
-  value: FieldType
-}[] = [
-  { icon: TextTIcon, label: 'Texto', value: 'text' },
-  { icon: propertyIcons.status, label: 'Seleção', value: 'select' },
-  { icon: UserIcon, label: 'Pessoa', value: 'person' },
-  { icon: CalendarDotsIcon, label: 'Data', value: 'date' },
-  { icon: HashIcon, label: 'Número', value: 'number' },
-]
-
-export interface CollectionField {
-  id: string
-  label: string
-  type: FieldType
-  visible: boolean
-}
-
-export const taskFields: readonly CollectionField[] = [
-  { id: 'title', label: 'Título', type: 'text', visible: true },
-  { id: 'status', label: propertyLabels.status, type: 'select', visible: true },
-  {
-    id: 'assignee',
-    label: propertyLabels.owner,
-    type: 'person',
-    visible: true,
-  },
-  { id: 'due', label: propertyLabels.dueDate, type: 'date', visible: true },
-  {
-    id: 'priority',
-    label: propertyLabels.priority,
-    type: 'select',
-    visible: false,
-  },
-  { id: 'estimate', label: 'Estimativa', type: 'number', visible: false },
-  {
-    id: 'created',
-    label: propertyLabels.createdAt,
-    type: 'date',
-    visible: false,
-  },
-  { id: 'description', label: 'Descrição', type: 'text', visible: false },
 ]
 
 export type TaskStatus = Exclude<StatusCategory, 'canceled'>
@@ -143,14 +90,3 @@ export const assigneeOptions: readonly ViewSettingsOption<TaskAssignee>[] = [
     value: 'bruno',
   },
 ]
-
-export type DateRange = 'next-week' | 'overdue' | 'this-week' | 'today'
-
-export const dateRangeOptions: readonly ViewSettingsOption<DateRange>[] = [
-  { label: 'Hoje', value: 'today' },
-  { label: 'Esta semana', value: 'this-week' },
-  { label: 'Próxima semana', value: 'next-week' },
-  { label: 'Atrasado', value: 'overdue' },
-]
-
-export const startDateIcon = CalendarBlankIcon

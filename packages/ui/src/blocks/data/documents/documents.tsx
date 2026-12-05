@@ -133,6 +133,7 @@ export function Documents({
   typeFilter: typeFilterProp,
   uploadAccept,
   view: viewProp,
+  viewSettingsSchema,
 }: Readonly<DocumentsProps>) {
   const labels = useMemo(() => resolveDocumentsLabels(labelsProp), [labelsProp])
   const [mode, setMode] = useControllable<DocumentsMode>(
@@ -391,6 +392,7 @@ export function Documents({
           people={people}
           sort={sort}
           typeFilter={typeFilter}
+          viewSettingsSchema={viewSettingsSchema}
         />
       }
     >

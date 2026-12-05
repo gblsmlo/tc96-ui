@@ -1,15 +1,17 @@
 # ViewSettings
 
-Not a pattern: the display settings of a collection in one menu (`ViewSettings`, `ViewSettingsSection`) and the parts that organize its fields (`ViewSettingsSubmenu`, `ViewSettingsFieldSection`, `ViewSettingsShowAllFields`), usually placed in the `right` slot of a `CollectionToolbar`. The root barrel `packages/ui/src/patterns/index.ts` re-exports `index.ts`, so the registry treats this folder as an area that ships only with the items whose files import it. It keeps no state: the consumer passes the modes, the active mode, the filter count and the sections, groups and sorts the fields itself, and handles the callbacks.
+Not a pattern: the display settings of a collection in one menu (`ViewSettings`, `ViewSettingsSection`) and the parts that organize its fields (`ViewSettingsSubmenu`, `ViewSettingsFieldSection`, `ViewSettingsShowAllFields`), usually placed in the `right` slot of a `CollectionToolbar`. The root barrel `packages/ui/src/patterns/index.ts` re-exports `index.ts`, so the registry treats this folder as an area that ships only with the items whose files import it. The package keeps no state of its own: `ViewSettingsMenu` is controlled by `value` (or uncontrolled from `defaultValue`), and the consumer stores the value and handles the callbacks.
 
 ## Map
 
 | Folder | Holds |
 | --- | --- |
-| `components/` | `view-settings-menu.tsx`: the whole display menu from data (`ViewSettingsMenu`, the default for a collection; `defineViewSettingsSubmenu` types a submenu by its option values); `view-settings.tsx`: the popover, its layout tabs, the footer and the section; `view-settings-submenu.tsx`, `view-settings-field-section.tsx`, `view-settings-show-all-fields.tsx`: the field organization; `view-settings-filter-section.tsx`: one multi-choice submenu per property; `view-settings-menu-button.tsx` and `view-settings-radio-menu.tsx`: the icon-trigger menu and its single-choice variant, for a toolbar with one menu per setting; `index.ts`: the barrel every block imports |
+| `components/` | `view-settings-menu.tsx`: `ViewSettingsMenu`, the whole display menu from a schema and one value, the default for a collection; `view-settings.tsx`: the popover, its layout tabs, the footer and the section; `view-settings-submenu.tsx`, `view-settings-field-section.tsx`, `view-settings-show-all-fields.tsx`: the field organization; `view-settings-filter-section.tsx`: one multi-choice submenu per property; `view-settings-multi-submenu.tsx` and `view-settings-loading-rows.tsx`: internal pieces the menu and the filter section share; `view-settings-icons.tsx`: internal resolver of icon names and appearances; `view-settings-menu-button.tsx` and `view-settings-radio-menu.tsx`: the icon-trigger menu and its single-choice variant, for a toolbar with one menu per setting; `index.ts`: the barrel every block imports, which also re-exports `lib/` and `hooks/` |
+| `lib/` | `view-settings-schema.ts`: React-free types and pure functions of the schema and the value (`defineViewSettings`, `resolveViewSettingsLayout`, counting, clearing, reset, snapshot, restore), tested next to it |
+| `hooks/` | `use-view-settings-state.ts`: `useViewSettingsState`, the value in React state |
 | `index.ts` | re-exports `components/index.ts` |
 
-Import direction: `components/` → `@tc96/ui/<component>`, `@tc96/utils`, `@phosphor-icons/react`, React and `../../toolbar/components/collection-toolbar-menu-trigger`. It never imports a pattern.
+Import direction: `components/` → `lib/`, `@tc96/ui/<component>`, `@tc96/ui/lib/vocabulary`, `@tc96/utils`, `@phosphor-icons/react`, React and `../../toolbar/components/collection-toolbar-menu-trigger`. It never imports a pattern.
 
 ## Dependents
 
@@ -20,7 +22,12 @@ Import direction: `components/` → `@tc96/ui/<component>`, `@tc96/utils`, `@pho
 
 ## Invariants
 
-- `ViewSettingsMenu` is the default: a consumer builds its display menu with it and keeps no menu component of its own. It renders its sections in order with a separator between them, then one fields group with every field (shown or hidden) and the show-all item; a section without submenus and a fields group without fields do not render. `ViewSettings` with children stays for a menu that does not follow this shape.
+- `ViewSettingsMenu` is the default: a consumer builds its display menu with it and keeps no menu component of its own. It renders `resolveViewSettingsLayout` for the current `mode`, so the layout decides sections, items, options and fields; a section without renderable items and a fields group without fields do not render, and a `single` or `multi` item with neither static nor runtime options does not render (unless `loading`). `ViewSettings` with children stays for a menu that does not follow this shape.
+- The value is one object: with `modes`, `mode` plus `layouts[mode]` per layout; switching tabs changes only `mode` and keeps every layout's values, including those the layout hides. The old props `sections`, `fields`, `modes`, `mode`, `onModeChange` and `defineViewSettingsSubmenu` no longer exist.
+- The footer is computed by the package: the trigger count is `countActiveFilters`; "Limpar filtros" shows only when some item has `countsAsFilter`; "Redefinir" resets only the current layout and keeps the tab (`reason: 'reset'`); "Salvar preferência" shows only with `onSavePreference` and receives `snapshotViewSettings`. `isViewSettingsModified` ignores `mode` and disables both reset and save, so switching tabs alone is not a change.
+- `onValueChange` receives the whole next value and `details`: `id` is the item id for `item`, `'mode'` for `mode`, the fields group id for field toggles and `showAll`, absent for `clear` and `reset`. `toggle`, `multi` and field rows keep the menu open.
+- Icon names in the schema resolve from the `icons` prop first, then `viewSettingsIcons` and `propertyIcons` of `@tc96/ui/lib/vocabulary`; an unknown name renders no icon. `appearance` draws `PropertyMetaIcon` from `statusAppearance` or `priorityAppearance`.
+- `value` and `defaultValue` together, or a switch between controlled and uncontrolled, warn in development.
 - The trigger is the toolbar's menu trigger, a ghost `ToolbarButton`, so `ViewSettings` must render inside a `CollectionToolbar`.
 - The layout tabs render only with two modes or more. Up to three sit in one row (`data-layout="inline"`), four or more stack the icon above the label (`data-layout="stacked"`); `modeLayout` overrides that choice and leaves the popup width to the count; the popup is `w-80` (320px) up to three tabs and `w-96` from four, so a submenu trigger fits its label and current value (`Responsável`, `Sem responsável`) with room between them.
 - `ViewSettingsSubmenu` shows the label of the current option after its own label, and the option's icon in place of its own when the option has one, so the trigger reads the state without opening it. Without `value` no option is checked.
@@ -49,6 +56,8 @@ bunx biome check packages/ui/src/patterns/view-settings
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/view-settings
 ```
+
+`ViewSettingsFilterSection` and `ViewSettingsSubmenu` keep path and exports (the record group imports them by path); `ViewSettingsSubmenu` gained an optional `loading`.
 
 Interface tests are `play` functions in `apps/storybook/src/patterns/view-settings/view-settings.stories.tsx` (`Patterns/ViewSettings`). `view-settings-layouts.tsx` holds `PropertySubmenusLayout`, the one full menu every display story renders (tabs, Organizado por, Filtrado por, one Exibir group with every field and its switch, footer; `Default` is this menu), also used by the `CollectionToolbar` stories. `view-settings-data.tsx` holds the modes, filters and fields. `ViewSettingsCanvas` puts the story in the `right` slot of a `CollectionToolbar`. `FilterRadioSubmenu`, an item for the sections, stays in `collection/shared/` and on the `Patterns/Collection` pages.
 

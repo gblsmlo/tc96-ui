@@ -31,10 +31,12 @@ export const defaultProjectsQueueLabels: ProjectsQueueLabels = {
   filtersTrigger: (label, activeFilters) => `${label} (${activeFilters})`,
   loading: 'Carregando tarefas',
   priorities: defaultDataPriorityLabels,
+  reset: 'Redefinir',
   rowActionsFor: (task) => `Ações de ${task}`,
   rowsPerPage: 'Linhas por página',
   search: 'Buscar tarefas',
   settings: 'Configurações',
+  showAllColumns: 'Mostrar todas as colunas',
   showSubtasks: 'Mostrar subtarefas',
   sortBy: viewSettingsLabels.sortBy,
   sortOption: (column, direction) =>

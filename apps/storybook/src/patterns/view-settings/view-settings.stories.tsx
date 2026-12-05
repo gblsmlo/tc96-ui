@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { statusLabels } from '@tc96/ui/lib/vocabulary'
 import { MenuItem } from '@tc96/ui/menu'
 import {
   CollectionToolbar,
+  defaultViewSettingsValue,
   ViewSettings,
   ViewSettingsFieldSection,
   ViewSettingsFilterSection,
@@ -29,6 +31,7 @@ import {
   PropertySubmenusLayout,
   StackedModeTabsLayout,
 } from './view-settings-layouts.tsx'
+import { tasksViewSettingsSchema } from './view-settings-schema-ui.ts'
 
 const meta = {
   args: viewSettingsControlArgs,
@@ -70,8 +73,8 @@ export const Default: Story = {
   play: async (context) => {
     await openMenu(context)
     const menu = within(await screen.findByRole('menu'))
-    await userEvent.click(menu.getByRole('menuitem', { name: /Status/ }))
-    await screen.findByRole('menuitemradio', { name: 'Backlog' })
+    await userEvent.click(menu.getByRole('menuitem', { name: /^Status/ }))
+    await screen.findByRole('menuitemradio', { name: statusLabels.backlog })
   },
 }
 
@@ -393,8 +396,8 @@ export const ShowAllFieldsTurnsEverySwitchOn: Story = {
 }
 
 const statusFilterOptions: readonly ViewSettingsOption[] = [
-  { label: 'A fazer', value: 'todo' },
-  { label: 'Em andamento', value: 'doing' },
+  { label: statusLabels.todo, value: 'todo' },
+  { label: statusLabels['in-progress'], value: 'in-progress' },
 ]
 
 function AllSubmenuToolbar() {
@@ -427,7 +430,7 @@ export const AllIsCheckedUntilAFilterValueIsPicked: Story = {
     const all = await screen.findByRole('menuitemradio', { name: 'Todos' })
     await expect(all).toHaveAttribute('aria-checked', 'true')
     await userEvent.click(
-      screen.getByRole('menuitemradio', { name: 'A fazer' }),
+      screen.getByRole('menuitemradio', { name: statusLabels.todo }),
     )
     await waitFor(() =>
       expect(
@@ -437,7 +440,7 @@ export const AllIsCheckedUntilAFilterValueIsPicked: Story = {
     await userEvent.click(screen.getByRole('menuitemradio', { name: 'Todos' }))
     await waitFor(() =>
       expect(
-        screen.getByRole('menuitemradio', { name: 'A fazer' }),
+        screen.getByRole('menuitemradio', { name: statusLabels.todo }),
       ).toHaveAttribute('aria-checked', 'false'),
     )
     await userEvent.keyboard('{Escape}')
@@ -455,22 +458,24 @@ export const SubmenuTriggerFollowsTheCurrentOption: Story = {
   play: async ({ canvasElement }) => {
     const menu = await openSettings(canvasElement)
     await expect(
-      menu.getByRole('menuitem', { name: /Início/ }),
-    ).toHaveTextContent(/^Início$/)
-    const status = menu.getByRole('menuitem', { name: /Status/ })
-    await expect(status).toHaveTextContent('StatusA fazer')
+      menu.getByRole('menuitem', { name: /^Início/ }),
+    ).toHaveTextContent('InícioQualquer')
+    const status = menu.getByRole('menuitem', { name: /^Status/ })
+    await expect(status).toHaveTextContent('StatusTodos')
     await userEvent.click(status)
     await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'Em andamento' }),
+      await screen.findByRole('menuitemradio', {
+        name: statusLabels['in-progress'],
+      }),
     )
     await waitFor(() =>
       expect(
-        screen.getByRole('menuitem', { name: /Status/ }),
-      ).toHaveTextContent('StatusEm andamento'),
+        screen.getByRole('menuitem', { name: /^Status/ }),
+      ).toHaveTextContent(`Status${statusLabels['in-progress']}`),
     )
     await expect(
       screen
-        .getByRole('menuitem', { name: /Status/ })
+        .getByRole('menuitem', { name: /^Status/ })
         .querySelector('[data-slot="property-meta-icon"][data-tone="purple"]'),
     ).not.toBeNull()
     await userEvent.keyboard('{Escape}')
@@ -547,6 +552,327 @@ export const ResetRendersOnlyWithItsHandler: Story = {
     await userEvent.click(menu.getByRole('menuitem', { name: 'Redefinir' }))
     await expect(onReset).toHaveBeenCalledTimes(1)
     await expect(screen.getByRole('menu')).toBeVisible()
+    await closeMenu()
+  },
+}
+
+const triggerButton = (canvasElement: HTMLElement, name: RegExp | string) =>
+  within(canvasElement).getByRole('button', { hidden: true, name })
+
+const menuItem = (name: RegExp | string) =>
+  screen.getByRole('menuitem', { name })
+
+const pickOption = async (trigger: RegExp, option: RegExp | string) => {
+  await userEvent.click(menuItem(trigger))
+  const radio = await screen.findByRole('menuitemradio', { name: option })
+  await userEvent.click(radio)
+  await waitFor(() => expect(radio).toHaveAttribute('aria-checked', 'true'))
+  await userEvent.keyboard('{Escape}')
+  await waitFor(() => expect(radio).not.toBeVisible())
+}
+
+const switchTab = async (canvasElement: HTMLElement, tab: string) => {
+  await userEvent.click(triggerButton(canvasElement, /^Exibição/))
+  await userEvent.click(await screen.findByRole('menuitemradio', { name: tab }))
+  await expectMenuClosed()
+}
+
+const openDisplay = async (canvasElement: HTMLElement) => {
+  await userEvent.click(triggerButton(canvasElement, /^Exibição/))
+  return within(await screen.findByRole('menu'))
+}
+
+const groupingOptions = async () => {
+  await userEvent.click(menuItem(/^Agrupamento/))
+  await screen.findByRole('menuitemradio', { name: 'Status' })
+  return screen
+    .getAllByRole('menuitemradio')
+    .filter((radio) => !radio.matches('[data-slot="view-settings-mode-tab"]'))
+    .map((radio) => radio.textContent)
+    .sort()
+}
+
+export const SingleChoiceChecksItsOptionAndShowsItInTheTrigger: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await expect(menuItem(/^Densidade/)).toHaveTextContent(
+      'DensidadeConfortável',
+    )
+    await pickOption(/^Densidade/, 'Compacta')
+    await expect(menuItem(/^Densidade/)).toHaveTextContent('DensidadeCompacta')
+    await expect(screen.getByRole('menu')).toBeVisible()
+    await closeMenu()
+  },
+}
+
+export const MultiChoiceChecksEachOptionAndKeepsTheMenuOpen: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await userEvent.click(menuItem(/^Tags/))
+    const frontend = await screen.findByRole('menuitemcheckbox', {
+      name: 'Frontend',
+    })
+    const backend = screen.getByRole('menuitemcheckbox', { name: 'Backend' })
+    await expect(frontend).toHaveAttribute('aria-checked', 'false')
+    await userEvent.click(frontend)
+    await userEvent.click(backend)
+    await waitFor(() => {
+      expect(frontend).toHaveAttribute('aria-checked', 'true')
+      expect(backend).toHaveAttribute('aria-checked', 'true')
+    })
+    await expect(frontend).toBeVisible()
+    await userEvent.click(frontend)
+    await waitFor(() =>
+      expect(frontend).toHaveAttribute('aria-checked', 'false'),
+    )
+    await expect(backend).toHaveAttribute('aria-checked', 'true')
+    await userEvent.keyboard('{Escape}')
+    await closeMenu()
+  },
+}
+
+export const ToggleSwitchesOnAndKeepsTheMenuOpen: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    const toggle = () =>
+      screen.getByRole('menuitemcheckbox', { name: 'Mostrar subtarefas' })
+    await expect(toggle()).toHaveAttribute('aria-checked', 'false')
+    await userEvent.click(toggle())
+    await waitFor(() =>
+      expect(toggle()).toHaveAttribute('aria-checked', 'true'),
+    )
+    await expect(screen.getByRole('menu')).toBeVisible()
+    await userEvent.click(toggle())
+    await waitFor(() =>
+      expect(toggle()).toHaveAttribute('aria-checked', 'false'),
+    )
+    await closeMenu()
+  },
+}
+
+export const KanbanOffersOnlyPriorityAndStatusAndEachLayoutKeepsItsGrouping: Story =
+  {
+    tags: ['!dev', '!autodocs'],
+    render: fullMenu,
+    play: async ({ canvasElement }) => {
+      await openSettings(canvasElement)
+      await expect(await groupingOptions()).toEqual([
+        'Prioridade',
+        'Responsável',
+        'Sem agrupamento',
+        'Status',
+      ])
+      await userEvent.click(
+        screen.getByRole('menuitemradio', { name: 'Responsável' }),
+      )
+      await userEvent.keyboard('{Escape}')
+      await closeMenu()
+
+      await switchTab(canvasElement, 'Kanban')
+      await openSettings(canvasElement)
+      await expect(menuItem(/^Agrupamento/)).toHaveTextContent(
+        'AgrupamentoStatus',
+      )
+      await expect(await groupingOptions()).toEqual(['Prioridade', 'Status'])
+      await userEvent.click(
+        screen.getByRole('menuitemradio', { name: 'Prioridade' }),
+      )
+      await userEvent.keyboard('{Escape}')
+      await closeMenu()
+
+      await switchTab(canvasElement, 'Lista')
+      await openSettings(canvasElement)
+      await expect(menuItem(/^Agrupamento/)).toHaveTextContent(
+        'AgrupamentoResponsável',
+      )
+      await expect(await groupingOptions()).toHaveLength(4)
+      await userEvent.keyboard('{Escape}')
+      await closeMenu()
+
+      await switchTab(canvasElement, 'Kanban')
+      await openSettings(canvasElement)
+      await expect(menuItem(/^Agrupamento/)).toHaveTextContent(
+        'AgrupamentoPrioridade',
+      )
+      await closeMenu()
+    },
+  }
+
+export const ResetStaysDisabledAfterOnlySwitchingTabs: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await switchTab(canvasElement, 'Kanban')
+    await switchTab(canvasElement, 'Tabela')
+    const menu = await openDisplay(canvasElement)
+    await expect(
+      menu.getByRole('menuitem', { name: 'Redefinir' }),
+    ).toHaveAttribute('aria-disabled', 'true')
+    await expect(
+      menu.getByRole('menuitem', { name: 'Salvar preferência' }),
+    ).toHaveAttribute('aria-disabled', 'true')
+    await closeMenu()
+  },
+}
+
+export const ResetResetsOnlyTheCurrentLayoutAndKeepsTheTab: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await pickOption(/^Densidade/, 'Compacta')
+    await closeMenu()
+
+    await switchTab(canvasElement, 'Kanban')
+    await openSettings(canvasElement)
+    await pickOption(/^Agrupamento/, 'Prioridade')
+    await waitFor(() =>
+      expect(menuItem('Redefinir')).not.toHaveAttribute(
+        'aria-disabled',
+        'true',
+      ),
+    )
+    await userEvent.click(menuItem('Redefinir'))
+    await expect(screen.getByRole('menu')).toBeVisible()
+    await waitFor(() =>
+      expect(menuItem(/^Agrupamento/)).toHaveTextContent('AgrupamentoStatus'),
+    )
+    await expect(menuItem('Redefinir')).toHaveAttribute('aria-disabled', 'true')
+    await expect(
+      screen.getByRole('menuitemradio', { name: 'Kanban' }),
+    ).toHaveAttribute('aria-checked', 'true')
+    await closeMenu()
+
+    await switchTab(canvasElement, 'Lista')
+    await openSettings(canvasElement)
+    await expect(menuItem(/^Densidade/)).toHaveTextContent('DensidadeCompacta')
+    await expect(menuItem('Redefinir')).not.toHaveAttribute(
+      'aria-disabled',
+      'true',
+    )
+    await closeMenu()
+  },
+}
+
+export const ClearFiltersOnlyClearsFiltersAndTheTriggerCountFollows: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await expect(triggerButton(canvasElement, 'Exibição')).toBeInTheDocument()
+    await expect(menuItem('Limpar filtros')).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    )
+    await pickOption(/^Densidade/, 'Compacta')
+    await pickOption(/^Status/, statusLabels.todo)
+    await waitFor(() =>
+      expect(triggerButton(canvasElement, 'Exibição (1)')).toBeInTheDocument(),
+    )
+    await userEvent.click(menuItem('Limpar filtros'))
+    await expect(screen.getByRole('menu')).toBeVisible()
+    await waitFor(() =>
+      expect(triggerButton(canvasElement, 'Exibição')).toBeInTheDocument(),
+    )
+    await expect(menuItem(/^Status/)).toHaveTextContent('StatusTodos')
+    await expect(menuItem(/^Densidade/)).toHaveTextContent('DensidadeCompacta')
+    await expect(menuItem('Limpar filtros')).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    )
+    await closeMenu()
+  },
+}
+
+export const RuntimeOptionsShowTheirLoadingState: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <CollectionToolbar
+      right={
+        <PropertySubmenusLayout {...viewSettingsControlArgs} loadingOptions />
+      }
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await userEvent.click(menuItem(/^Responsável/))
+    await waitFor(() =>
+      expect(document.querySelector('[aria-busy="true"]')).not.toBeNull(),
+    )
+    await expect(
+      screen.queryByRole('menuitemradio', { name: 'Ana Souza' }),
+    ).toBeNull()
+    await userEvent.keyboard('{Escape}')
+    await userEvent.click(menuItem(/^Tags/))
+    await waitFor(() =>
+      expect(document.querySelector('[aria-busy="true"]')).not.toBeNull(),
+    )
+    await expect(
+      screen.queryByRole('menuitemcheckbox', { name: 'Frontend' }),
+    ).toBeNull()
+    await userEvent.keyboard('{Escape}')
+    await closeMenu()
+  },
+}
+
+export const RuntimeOptionsAppearOnceTheyAreLoaded: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: fullMenu,
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await userEvent.click(menuItem(/^Responsável/))
+    await screen.findByRole('menuitemradio', { name: 'Ana Souza' })
+    await expect(document.querySelector('[aria-busy="true"]')).toBeNull()
+    await userEvent.keyboard('{Escape}')
+    await closeMenu()
+  },
+}
+
+const startingValue = defaultViewSettingsValue(tasksViewSettingsSchema)
+
+export const FieldsInAnotherOrderAreNotAChange: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <CollectionToolbar
+      right={
+        <ViewSettingsMenu
+          defaultValue={{
+            ...startingValue,
+            layouts: {
+              ...startingValue.layouts,
+              list: {
+                ...startingValue.layouts.list,
+                columns: ['due', 'assignee', 'status', 'title'],
+              },
+            },
+          }}
+          schema={tasksViewSettingsSchema}
+        />
+      }
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    await openSettings(canvasElement)
+    await expect(menuItem('Redefinir')).toHaveAttribute('aria-disabled', 'true')
+    const status = () =>
+      within(displayGroup()).getByRole('menuitemcheckbox', { name: /Status/ })
+    await userEvent.click(status())
+    await waitFor(() =>
+      expect(menuItem('Redefinir')).not.toHaveAttribute(
+        'aria-disabled',
+        'true',
+      ),
+    )
+    await userEvent.click(status())
+    await waitFor(() =>
+      expect(menuItem('Redefinir')).toHaveAttribute('aria-disabled', 'true'),
+    )
     await closeMenu()
   },
 }

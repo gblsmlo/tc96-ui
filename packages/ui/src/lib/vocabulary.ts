@@ -1,4 +1,5 @@
 import {
+  ArchiveIcon,
   ArrowDownLeftIcon,
   ArrowsLeftRightIcon,
   ArrowUpRightIcon,
@@ -17,15 +18,21 @@ import {
   CircleHalfIcon,
   CircleIcon,
   ClockCountdownIcon,
+  ClockCounterClockwiseIcon,
+  ColumnsIcon,
   CreditCardIcon,
   CubeIcon,
   CurrencyCircleDollarIcon,
   EnvelopeSimpleIcon,
+  EyeIcon,
   FileIcon,
   FileTextIcon,
   FolderSimpleIcon,
+  FunnelIcon,
   GavelIcon,
+  GridFourIcon,
   HandCoinsIcon,
+  HashIcon,
   InvoiceIcon,
   LinkIcon,
   MapPinIcon,
@@ -37,10 +44,16 @@ import {
   ProhibitIcon,
   RadioButtonIcon,
   ReceiptIcon,
+  RowsIcon,
   ShapesIcon,
   SignpostIcon,
+  SortAscendingIcon,
+  StackIcon,
+  TableIcon,
   TagIcon,
+  TextTIcon,
   TreeStructureIcon,
+  UserCircleIcon,
   UserIcon,
   UserPlusIcon,
   UsersIcon,
@@ -324,6 +337,29 @@ export const propertyIcons = {
 } as const satisfies Record<string, VocabularyIcon>
 
 export type PropertyIconKey = keyof typeof propertyIcons
+
+export const viewSettingsIcons = {
+  archive: ArchiveIcon,
+  calendar: CalendarDotsIcon,
+  columns: ColumnsIcon,
+  density: RowsIcon,
+  eye: EyeIcon,
+  filter: FunnelIcon,
+  group: StackIcon,
+  kanban: GridFourIcon,
+  list: RowsIcon,
+  number: HashIcon,
+  project: CubeIcon,
+  recent: ClockCounterClockwiseIcon,
+  sort: SortAscendingIcon,
+  table: TableIcon,
+  tag: TagIcon,
+  text: TextTIcon,
+  user: UserIcon,
+  userCircle: UserCircleIcon,
+} as const satisfies Record<string, VocabularyIcon>
+
+export type ViewSettingsIconKey = keyof typeof viewSettingsIcons
 
 export const referenceKindIcons = {
   account: BuildingsIcon,

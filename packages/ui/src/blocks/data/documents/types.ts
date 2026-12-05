@@ -7,6 +7,7 @@ import type {
   DataCollectionSavedViewLabels,
   DataCollectionSettingsToolbarLabels,
 } from '../shared/collection/types'
+import type { DocumentsViewSettingsSchema } from './documents-schema-ui'
 
 export type DocumentsMode = 'gallery' | 'list' | 'table'
 
@@ -277,6 +278,16 @@ export interface DocumentsProps extends DataCollectionLoadProps {
   typeColors?: DocumentsTypeColors
   /** The active type filter. */
   typeFilter?: DocumentsType[]
+  /**
+   * The Exibição menu as data; defaults to a schema built from `labels`. A
+   * custom schema must keep the modes `table`, `list` and `gallery` and the
+   * item ids `sort` (Ordenar), `groupBy` (Agrupar), `type` and `creator` (the
+   * filters); the block maps them to `sort`, `groupBy`, `typeFilter` and
+   * `creatorFilter` and supplies their options. With a custom schema, `labels`
+   * no longer shape the menu texts. Spread `documentsViewSettingsSchema` to
+   * change only some of it.
+   */
+  viewSettingsSchema?: DocumentsViewSettingsSchema
   /** File types the upload accepts. */
   uploadAccept?: string
   /** The selected view. The block keeps it locally when absent. */

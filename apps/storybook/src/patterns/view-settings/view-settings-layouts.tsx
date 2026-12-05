@@ -1,209 +1,77 @@
+import { UserCircleIcon, UserIcon } from '@phosphor-icons/react'
 import {
-  CalendarDotsIcon,
-  RowsIcon,
-  SortAscendingIcon,
-} from '@phosphor-icons/react'
-import { propertyLabels } from '@tc96/ui/lib/vocabulary'
-import {
-  defineViewSettingsSubmenu,
-  type ViewSettingsField,
+  useViewSettingsState,
   ViewSettingsMenu,
   type ViewSettingsMode,
-  type ViewSettingsOption,
+  type ViewSettingsSchemaOption,
 } from '@tc96/ui/patterns'
-import { useState } from 'react'
 import type { ViewSettingsControls } from './view-settings-controls.ts'
 import {
   agendaModes,
-  assigneeOptions,
-  type CollectionField,
-  type DateRange,
-  dateRangeOptions,
-  type FieldType,
-  fieldTypes,
-  priorityOptions,
-  startDateIcon,
-  statusOptions,
-  type TaskAssignee,
-  type TaskPriority,
-  type TaskStatus,
-  taskFields,
+  spreadsheetModes,
   viewModes,
 } from './view-settings-data.tsx'
+import {
+  agendaViewSettingsSchema,
+  plainViewSettingsSchema,
+  spreadsheetViewSettingsSchema,
+  tasksViewSettingsSchema,
+} from './view-settings-schema-ui.ts'
 
-type Density = 'comfortable' | 'compact'
-
-type ViewSort = 'due' | 'updated'
-
-const densityOptions: readonly ViewSettingsOption<Density>[] = [
-  { label: 'Confortável', value: 'comfortable' },
-  { label: 'Compacta', value: 'compact' },
+const assigneeOptions: readonly ViewSettingsSchemaOption[] = [
+  { icon: 'user', label: 'Sem responsável', value: 'unassigned' },
+  { icon: 'userCircle', label: 'Ana Souza', value: 'ana' },
+  { icon: 'userCircle', label: 'Bruno Lima', value: 'bruno' },
 ]
 
-const sortOptions: readonly ViewSettingsOption<ViewSort>[] = [
-  { label: propertyLabels.dueDate, value: 'due' },
-  { label: 'Atualização', value: 'updated' },
+const tagOptions: readonly ViewSettingsSchemaOption[] = [
+  { icon: 'tag', label: 'Frontend', value: 'frontend' },
+  { icon: 'tag', label: 'Backend', value: 'backend' },
+  { icon: 'tag', label: 'Design', value: 'design' },
 ]
 
-const fieldType = (type: FieldType) =>
-  fieldTypes.find(({ value }) => value === type) ?? fieldTypes[0]
+const icons = { user: UserIcon, userCircle: UserCircleIcon }
 
-const toMenuField = (field: CollectionField): ViewSettingsField => {
-  const { icon, label } = fieldType(field.type)
-  return {
-    icon,
-    id: field.id,
-    label: field.label,
-    typeLabel: label,
-    visible: field.visible,
-  }
-}
+type DisplaySchema =
+  | typeof agendaViewSettingsSchema
+  | typeof plainViewSettingsSchema
+  | typeof spreadsheetViewSettingsSchema
+  | typeof tasksViewSettingsSchema
+
+const schemaByModes = new Map<readonly ViewSettingsMode[], DisplaySchema>([
+  [viewModes, tasksViewSettingsSchema],
+  [spreadsheetModes, spreadsheetViewSettingsSchema],
+  [agendaModes, agendaViewSettingsSchema],
+])
 
 export interface PropertySubmenusLayoutProps extends ViewSettingsControls {
+  loadingOptions?: boolean
   modes?: readonly ViewSettingsMode[]
 }
 
 export function PropertySubmenusLayout({
-  label,
+  loadingOptions = false,
   modes = viewModes,
-  resetLabel,
-  reset: showReset,
   savePreference,
-  savePreferenceLabel,
 }: Readonly<PropertySubmenusLayoutProps>) {
-  const initialMode = modes[0]?.value
-  const [mode, setMode] = useState(initialMode)
-  const [status, setStatus] = useState<TaskStatus>('todo')
-  const [priority, setPriority] = useState<TaskPriority>('none')
-  const [assignee, setAssignee] = useState<TaskAssignee>('unassigned')
-  const [startDate, setStartDate] = useState<DateRange>()
-  const [dueDate, setDueDate] = useState<DateRange>()
-  const [density, setDensity] = useState<Density>('comfortable')
-  const [sort, setSort] = useState<ViewSort>('due')
-  const [fields, setFields] = useState(taskFields)
-
-  const hiddenCount = fields.filter(({ visible }) => !visible).length
-
-  const setVisible = (id: string, visible: boolean) => {
-    setFields((current) =>
-      current.map((field) => (field.id === id ? { ...field, visible } : field)),
-    )
-  }
-
-  const showAll = () => {
-    setFields((current) =>
-      current.map((field) => ({ ...field, visible: true })),
-    )
-  }
-
-  const reset = () => {
-    setMode(initialMode)
-    setDensity('comfortable')
-    setSort('due')
-    setStatus('todo')
-    setPriority('none')
-    setAssignee('unassigned')
-    setStartDate(undefined)
-    setDueDate(undefined)
-    setFields(taskFields)
-  }
-
-  const modified =
-    mode !== initialMode ||
-    density !== 'comfortable' ||
-    sort !== 'due' ||
-    status !== 'todo' ||
-    priority !== 'none' ||
-    assignee !== 'unassigned' ||
-    startDate !== undefined ||
-    dueDate !== undefined ||
-    fields.some((field, index) => field.visible !== taskFields[index]?.visible)
+  const schema: DisplaySchema =
+    modes.length === 0
+      ? plainViewSettingsSchema
+      : (schemaByModes.get(modes) ?? tasksViewSettingsSchema)
+  const state = useViewSettingsState(schema)
 
   return (
     <ViewSettingsMenu
-      fields={{
-        fields: fields.map(toMenuField),
-        label: 'Exibir',
-        onVisibleChange: setVisible,
-        showAll: { hiddenCount, onShowAll: showAll },
-      }}
-      label={label}
-      mode={mode}
-      modes={modes}
-      onModeChange={setMode}
-      onReset={showReset ? reset : undefined}
+      icons={icons}
+      loading={loadingOptions ? { assignee: true, tags: true } : undefined}
       onSavePreference={savePreference ? () => undefined : undefined}
-      resetDisabled={!modified}
-      resetLabel={resetLabel}
-      sections={[
-        {
-          id: 'organize',
-          label: 'Organizado por',
-          submenus: [
-            defineViewSettingsSubmenu({
-              icon: RowsIcon,
-              id: 'density',
-              label: 'Densidade',
-              onValueChange: setDensity,
-              options: densityOptions,
-              value: density,
-            }),
-            defineViewSettingsSubmenu({
-              icon: SortAscendingIcon,
-              id: 'sort',
-              label: 'Ordenação',
-              onValueChange: setSort,
-              options: sortOptions,
-              value: sort,
-            }),
-          ],
-        },
-        {
-          id: 'filter',
-          label: 'Filtrado por',
-          submenus: [
-            defineViewSettingsSubmenu({
-              id: 'status',
-              label: 'Status',
-              onValueChange: setStatus,
-              options: statusOptions,
-              value: status,
-            }),
-            defineViewSettingsSubmenu({
-              id: 'priority',
-              label: 'Prioridade',
-              onValueChange: setPriority,
-              options: priorityOptions,
-              value: priority,
-            }),
-            defineViewSettingsSubmenu({
-              id: 'assignee',
-              label: 'Responsável',
-              onValueChange: setAssignee,
-              options: assigneeOptions,
-              value: assignee,
-            }),
-            defineViewSettingsSubmenu({
-              icon: startDateIcon,
-              id: 'start',
-              label: 'Início',
-              onValueChange: setStartDate,
-              options: dateRangeOptions,
-              value: startDate,
-            }),
-            defineViewSettingsSubmenu({
-              icon: CalendarDotsIcon,
-              id: 'due',
-              label: 'Prazo',
-              onValueChange: setDueDate,
-              options: dateRangeOptions,
-              value: dueDate,
-            }),
-          ],
-        },
-      ]}
-      savePreferenceDisabled={!modified}
-      savePreferenceLabel={savePreferenceLabel}
+      options={
+        loadingOptions
+          ? undefined
+          : { assignee: assigneeOptions, tags: tagOptions }
+      }
+      schema={schema}
+      {...state}
     />
   )
 }

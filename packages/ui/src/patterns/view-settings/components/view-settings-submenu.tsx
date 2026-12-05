@@ -12,6 +12,7 @@ import {
   MenuSubTrigger,
 } from '@tc96/ui/menu'
 import type { ReactElement, ReactNode } from 'react'
+import { ViewSettingsLoadingRows } from './view-settings-loading-rows'
 
 export interface ViewSettingsOption<TValue extends string = string> {
   /** Icon of the option. */
@@ -36,6 +37,8 @@ export interface ViewSettingsSubmenuProps<TValue extends string = string> {
   icon?: PhosphorIcon
   /** Text of the trigger. */
   label: string
+  /** Replaces the options with skeleton rows while they load. */
+  loading?: boolean
   /** Called with the chosen option. */
   onValueChange: (value: TValue) => void
   /** Single-choice options. */
@@ -51,6 +54,7 @@ export function ViewSettingsSubmenu<TValue extends string = string>({
   all,
   icon: Icon,
   label,
+  loading = false,
   onValueChange,
   options,
   value,
@@ -70,7 +74,7 @@ export function ViewSettingsSubmenu<TValue extends string = string>({
           {current?.label ?? (allChecked ? all?.label : undefined)}
         </span>
       </MenuSubTrigger>
-      <MenuSubPopup>
+      <MenuSubPopup aria-busy={loading || undefined}>
         {all ? (
           <>
             <MenuGroup>
@@ -85,17 +89,21 @@ export function ViewSettingsSubmenu<TValue extends string = string>({
             <MenuSeparator />
           </>
         ) : null}
-        <MenuRadioGroup
-          onValueChange={(next: TValue) => onValueChange(next)}
-          value={value ?? null}
-        >
-          {options.map((option) => (
-            <MenuRadioItem key={option.value} value={option.value}>
-              {option.icon}
-              {option.label}
-            </MenuRadioItem>
-          ))}
-        </MenuRadioGroup>
+        {loading ? (
+          <ViewSettingsLoadingRows />
+        ) : (
+          <MenuRadioGroup
+            onValueChange={(next: TValue) => onValueChange(next)}
+            value={value ?? null}
+          >
+            {options.map((option) => (
+              <MenuRadioItem key={option.value} value={option.value}>
+                {option.icon}
+                {option.label}
+              </MenuRadioItem>
+            ))}
+          </MenuRadioGroup>
+        )}
       </MenuSubPopup>
     </MenuSub>
   )

@@ -1,37 +1,16 @@
-import {
-  CalendarDotsIcon,
-  CaretDownIcon,
-  ClockCounterClockwiseIcon,
-  CubeIcon,
-  type Icon as PhosphorIcon,
-  RowsIcon,
-  SortAscendingIcon,
-  StackIcon,
-  TagIcon,
-  TextTIcon,
-  UserCircleIcon,
-  UserIcon,
-} from '@phosphor-icons/react'
+import { CaretDownIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
-import {
-  priorityAppearance,
-  propertyIcons,
-  statusAppearance,
-} from '@tc96/ui/lib/vocabulary'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
 import { CollectionToolbar } from '@tc96/ui/patterns/toolbar/components/collection-toolbar'
 import {
-  ViewSettings,
-  ViewSettingsFieldSection,
-  type ViewSettingsMode,
-  type ViewSettingsOption,
-  ViewSettingsSection,
-  ViewSettingsSubmenu,
+  resolveViewSettingsLayout,
+  ViewSettingsMenu,
+  type ViewSettingsSchemaOption,
+  type ViewSettingsValue,
 } from '@tc96/ui/patterns/view-settings/components'
-import { PropertyMetaIcon } from '@tc96/ui/property-meta'
 import { ToolbarButton } from '@tc96/ui/toolbar'
-import type { ReactNode } from 'react'
+import { type ReactNode, useMemo } from 'react'
 import { dataCollectionModeIcons } from '../shared/collection/data-collection-toolbar'
 import {
   tasksColumnIds,
@@ -42,6 +21,10 @@ import {
 } from './options'
 import { tasksTableToggleableColumns } from './tasks-columns'
 import { tasksListToggleableColumns } from './tasks-records'
+import {
+  createTasksViewSettings,
+  type TasksViewSettingsSchema,
+} from './tasks-schema-ui'
 import type {
   TasksColumnId,
   TasksCreateOption,
@@ -153,63 +136,37 @@ export interface TasksToolbarProps {
   sorts: readonly TasksSort[]
   /** The active Status filter, `null` when off. */
   statusFilter: TasksStatus | null
+  /** The Exibição menu as data; built from the other props when absent. */
+  viewSettingsSchema?: TasksViewSettingsSchema
   /**
    * The columns shown in the Tabela and in a list row; the title always stays.
    */
   visibleColumns: ReadonlySet<TasksColumnId>
 }
 
-type TasksGroupOption = TasksGroupBy | typeof tasksNoGroup
-
-const optionIcon = 'size-4'
-
-const modeIcons = {
-  datatable: dataCollectionModeIcons.table,
-  kanban: dataCollectionModeIcons.kanban,
-  list: dataCollectionModeIcons.list,
-} as const satisfies Record<TasksMode, ViewSettingsMode['icon']>
-
 const sortIcons = {
-  due: CalendarDotsIcon,
-  kind: CubeIcon,
-  priority: propertyIcons.priority,
-  title: TextTIcon,
-  updated: ClockCounterClockwiseIcon,
-} as const satisfies Record<TasksSort, PhosphorIcon>
+  due: 'calendar',
+  kind: 'project',
+  priority: 'priority',
+  title: 'text',
+  updated: 'recent',
+} as const satisfies Record<TasksSort, string>
 
-const columnIcons = {
-  assignees: UserIcon,
-  creator: UserIcon,
-  due: CalendarDotsIcon,
-  kind: CubeIcon,
-  priority: propertyIcons.priority,
-  status: propertyIcons.status,
-  tags: TagIcon,
-  title: TextTIcon,
-  updated: ClockCounterClockwiseIcon,
-} as const satisfies Record<TasksColumnId, PhosphorIcon>
-
-const groupIcons = {
-  kind: CubeIcon,
-  none: RowsIcon,
-  priority: propertyIcons.priority,
-  status: propertyIcons.status,
-} as const satisfies Record<TasksGroupOption, PhosphorIcon>
-
-const pick = <TValue extends string>(
+const choose = <TValue extends string>(
   values: readonly TValue[],
-  value: string,
-): TValue | null => values.find((item) => item === value) ?? null
+  value: string | null,
+): TValue | null =>
+  value === null ? null : (values.find((item) => item === value) ?? null)
 
-const iconOption = <TValue extends string>(
-  value: TValue,
-  label: string,
-  Icon: PhosphorIcon,
-): ViewSettingsOption<TValue> => ({
-  icon: <Icon aria-hidden="true" />,
-  label,
-  value,
-})
+const sameIds = (a: readonly string[], b: readonly string[]) =>
+  a.length === b.length && a.every((id) => b.includes(id))
+
+const tasksFilterOrder: readonly TasksFilterId[] = [
+  'status',
+  'priority',
+  'assignee',
+  'kind',
+]
 
 function TasksCreateAction({
   label,
@@ -275,6 +232,7 @@ export function TasksToolbar({
   sort,
   sorts,
   statusFilter,
+  viewSettingsSchema,
   visibleColumns,
 }: Readonly<TasksToolbarProps>) {
   const showStatus = filters.includes('status') && Boolean(onStatusFilterChange)
@@ -286,35 +244,113 @@ export function TasksToolbar({
     people.length > 0
   const showKind =
     filters.includes('kind') && Boolean(onKindFilterChange) && kinds.length > 0
-  const hasFilters = showStatus || showPriority || showAssignee || showKind
-  const activeFilterCount =
-    (showStatus && statusFilter ? 1 : 0) +
-    (showPriority && priorityFilter ? 1 : 0) +
-    (showAssignee && assigneeFilter ? 1 : 0) +
-    (showKind && kindFilter ? 1 : 0)
-  const groupValues: readonly TasksGroupOption[] =
-    mode === 'kanban'
-      ? tasksKanbanGroupBys.filter((item) => groupBys.includes(item))
-      : [tasksNoGroup, ...groupBys]
-  const showGroup = groupBys.length > 0
   const showSort = Boolean(onSortChange) && sorts.length > 0
-  const viewModes = modes.map(
-    (value): ViewSettingsMode<TasksMode> => ({
-      icon: modeIcons[value],
-      label: labels.modes[value],
-      value,
-    }),
+  const canToggleColumns = Boolean(onVisibleColumnsChange)
+  const schema = useMemo(
+    () =>
+      viewSettingsSchema ??
+      createTasksViewSettings({
+        columns: {
+          datatable: canToggleColumns ? tasksTableToggleableColumns : [],
+          list: canToggleColumns ? tasksListToggleableColumns : [],
+        },
+        filters: tasksFilterOrder.filter(
+          (id) =>
+            (id === 'status' && showStatus) ||
+            (id === 'priority' && showPriority) ||
+            (id === 'assignee' && showAssignee) ||
+            (id === 'kind' && showKind),
+        ),
+        groupBys,
+        kanbanGroupBys: tasksKanbanGroupBys,
+        labels,
+        modes,
+      }),
+    [
+      canToggleColumns,
+      groupBys,
+      labels,
+      modes,
+      showAssignee,
+      showKind,
+      showPriority,
+      showStatus,
+      viewSettingsSchema,
+    ],
   )
-  const fields = (
-    mode === 'datatable'
-      ? tasksTableToggleableColumns
-      : tasksListToggleableColumns
-  ).map((id) => ({
-    icon: columnIcons[id],
-    id,
-    label: labels.columns[id],
-    visible: visibleColumns.has(id),
-  }))
+  const toggleableOf = (layout: TasksMode) => {
+    const ids = resolveViewSettingsLayout(schema, layout).fields?.fields ?? []
+    return tasksColumnIds.filter((column) =>
+      ids.some((field) => field.id === column),
+    )
+  }
+  const layoutValue = (layout: TasksMode) => ({
+    assignee: assigneeFilter,
+    columns: toggleableOf(layout).filter((id) => visibleColumns.has(id)),
+    groupBy: layout === 'kanban' ? kanbanGroupBy : (groupBy ?? tasksNoGroup),
+    kind: kindFilter,
+    priority: priorityFilter,
+    sort,
+    status: statusFilter,
+  })
+  const value: ViewSettingsValue<typeof schema> = {
+    layouts: {
+      datatable: layoutValue('datatable'),
+      kanban: layoutValue('kanban'),
+      list: layoutValue('list'),
+    },
+    mode,
+  }
+  const options = {
+    assignee: showAssignee
+      ? people.map(
+          (person): ViewSettingsSchemaOption => ({
+            icon: 'userCircle',
+            label: person.label,
+            value: person.id,
+          }),
+        )
+      : undefined,
+    kind: showKind
+      ? kinds.map(
+          (kind): ViewSettingsSchemaOption => ({
+            icon: 'project',
+            label: kind.label,
+            value: kind.id,
+          }),
+        )
+      : undefined,
+    priority: showPriority
+      ? tasksPriorityFilters.map(
+          (priority): ViewSettingsSchemaOption => ({
+            appearance: { kind: 'priority', value: priority },
+            label:
+              priority === 'none'
+                ? labels.noPriority
+                : labels.priorities[priority],
+            value: priority,
+          }),
+        )
+      : undefined,
+    sort: showSort
+      ? sorts.map(
+          (item): ViewSettingsSchemaOption => ({
+            icon: sortIcons[item],
+            label: labels.sorts[item],
+            value: item,
+          }),
+        )
+      : undefined,
+    status: showStatus
+      ? tasksStatuses.map(
+          (status): ViewSettingsSchemaOption => ({
+            appearance: { kind: 'status', value: status },
+            label: labels.statuses[status],
+            value: status,
+          }),
+        )
+      : undefined,
+  }
 
   return (
     <CollectionToolbar
@@ -324,157 +360,58 @@ export function TasksToolbar({
       right={
         loading ? undefined : (
           <>
-            <ViewSettings
-              activeFilterCount={activeFilterCount}
-              clearLabel={labels.clearFilters}
-              label={labels.layout}
-              mode={mode}
-              modes={viewModes}
-              onClearFilters={
-                hasFilters
-                  ? () => {
-                      if (showStatus) onStatusFilterChange?.(null)
-                      if (showPriority) onPriorityFilterChange?.(null)
-                      if (showAssignee) onAssigneeFilterChange?.(null)
-                      if (showKind) onKindFilterChange?.(null)
-                    }
-                  : undefined
+            <ViewSettingsMenu
+              icons={dataCollectionModeIcons}
+              onSavePreference={
+                onSavePreference ? () => onSavePreference() : undefined
               }
-              onModeChange={onModeChange}
-              onSavePreference={onSavePreference}
-              savePreferenceLabel={labels.savePreference}
-            >
-              {showGroup || showSort ? (
-                <ViewSettingsSection label={labels.layoutBy}>
-                  {showGroup ? (
-                    <ViewSettingsSubmenu<TasksGroupOption>
-                      icon={StackIcon}
-                      label={labels.groupBy}
-                      onValueChange={(value) =>
-                        onGroupByChange(pick(groupBys, value))
-                      }
-                      options={groupValues.map((item) =>
-                        iconOption(
-                          item,
-                          labels.groupings[item],
-                          groupIcons[item],
-                        ),
-                      )}
-                      value={
-                        mode === 'kanban'
-                          ? kanbanGroupBy
-                          : (groupBy ?? tasksNoGroup)
-                      }
-                    />
-                  ) : null}
-                  {showSort ? (
-                    <ViewSettingsSubmenu<TasksSort>
-                      icon={SortAscendingIcon}
-                      label={labels.sortBy}
-                      onValueChange={(value) => onSortChange?.(value)}
-                      options={sorts.map((item) =>
-                        iconOption(item, labels.sorts[item], sortIcons[item]),
-                      )}
-                      value={sort}
-                    />
-                  ) : null}
-                </ViewSettingsSection>
-              ) : null}
-              {hasFilters ? (
-                <ViewSettingsSection label={labels.filter}>
-                  {showStatus ? (
-                    <ViewSettingsSubmenu<TasksStatus>
-                      icon={propertyIcons.status}
-                      label={labels.filterBy.status}
-                      all={{
-                        label: labels.filterAll.status,
-                        onSelect: () => onStatusFilterChange?.(null),
-                      }}
-                      onValueChange={(value) => onStatusFilterChange?.(value)}
-                      options={tasksStatuses.map((status) => ({
-                        icon: (
-                          <PropertyMetaIcon
-                            className={optionIcon}
-                            meta={statusAppearance[status]}
-                          />
-                        ),
-                        label: labels.statuses[status],
-                        value: status,
-                      }))}
-                      value={statusFilter ?? undefined}
-                    />
-                  ) : null}
-                  {showPriority ? (
-                    <ViewSettingsSubmenu<TasksPriorityFilter>
-                      icon={propertyIcons.priority}
-                      label={labels.filterBy.priority}
-                      all={{
-                        label: labels.filterAll.priority,
-                        onSelect: () => onPriorityFilterChange?.(null),
-                      }}
-                      onValueChange={(value) => onPriorityFilterChange?.(value)}
-                      options={tasksPriorityFilters.map((priority) => ({
-                        icon: (
-                          <PropertyMetaIcon
-                            className={optionIcon}
-                            meta={priorityAppearance[priority]}
-                          />
-                        ),
-                        label:
-                          priority === 'none'
-                            ? labels.noPriority
-                            : labels.priorities[priority],
-                        value: priority,
-                      }))}
-                      value={priorityFilter ?? undefined}
-                    />
-                  ) : null}
-                  {showAssignee ? (
-                    <ViewSettingsSubmenu
-                      icon={UserIcon}
-                      label={labels.filterBy.assignee}
-                      all={{
-                        label: labels.filterAll.assignee,
-                        onSelect: () => onAssigneeFilterChange?.(null),
-                      }}
-                      onValueChange={(value) => onAssigneeFilterChange?.(value)}
-                      options={people.map((person) =>
-                        iconOption(person.id, person.label, UserCircleIcon),
-                      )}
-                      value={assigneeFilter ?? undefined}
-                    />
-                  ) : null}
-                  {showKind ? (
-                    <ViewSettingsSubmenu
-                      icon={CubeIcon}
-                      label={labels.filterBy.kind}
-                      all={{
-                        label: labels.filterAll.kind,
-                        onSelect: () => onKindFilterChange?.(null),
-                      }}
-                      onValueChange={(value) => onKindFilterChange?.(value)}
-                      options={kinds.map((kind) =>
-                        iconOption(kind.id, kind.label, CubeIcon),
-                      )}
-                      value={kindFilter ?? undefined}
-                    />
-                  ) : null}
-                </ViewSettingsSection>
-              ) : null}
-              {onVisibleColumnsChange ? (
-                <ViewSettingsFieldSection
-                  fields={fields}
-                  label={labels.visibleColumns}
-                  onVisibleChange={(id, visible) =>
-                    onVisibleColumnsChange(
-                      tasksColumnIds.filter((column) =>
-                        column === id ? visible : visibleColumns.has(column),
-                      ),
-                    )
-                  }
-                />
-              ) : null}
-            </ViewSettings>
+              onValueChange={(next, details) => {
+                if (details.reason === 'mode') {
+                  onModeChange(next.mode)
+                  return
+                }
+                const before = layoutValue(mode)
+                const after = next.layouts[next.mode]
+                if (after.status !== before.status) {
+                  onStatusFilterChange?.(choose(tasksStatuses, after.status))
+                }
+                if (after.priority !== before.priority) {
+                  onPriorityFilterChange?.(
+                    choose(tasksPriorityFilters, after.priority),
+                  )
+                }
+                if (after.assignee !== before.assignee) {
+                  onAssigneeFilterChange?.(after.assignee)
+                }
+                if (after.kind !== before.kind) {
+                  onKindFilterChange?.(after.kind)
+                }
+                if (after.groupBy !== before.groupBy) {
+                  onGroupByChange(
+                    choose(
+                      groupBys,
+                      after.groupBy === tasksNoGroup ? null : after.groupBy,
+                    ),
+                  )
+                }
+                const nextSort = choose(sorts, after.sort)
+                if (after.sort !== before.sort && nextSort) {
+                  onSortChange?.(nextSort)
+                }
+                if (!sameIds(after.columns, before.columns)) {
+                  onVisibleColumnsChange?.(
+                    tasksColumnIds.filter((column) =>
+                      toggleableOf(next.mode).includes(column)
+                        ? after.columns.includes(column)
+                        : visibleColumns.has(column),
+                    ),
+                  )
+                }
+              }}
+              options={options}
+              schema={schema}
+              value={value}
+            />
             {onCreate ? (
               <TasksCreateAction
                 label={labels.create}

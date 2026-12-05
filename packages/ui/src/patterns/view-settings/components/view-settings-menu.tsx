@@ -1,113 +1,365 @@
 'use client'
 
-import { MenuSeparator } from '@tc96/ui/menu'
-import { Fragment, type ReactElement } from 'react'
+import { RowsIcon } from '@phosphor-icons/react'
+import { MenuCheckboxItem, MenuSeparator } from '@tc96/ui/menu'
+import { Fragment, type ReactElement, useRef, useState } from 'react'
 import {
-  ViewSettings,
-  type ViewSettingsProps,
-  ViewSettingsSection,
-} from './view-settings'
+  type AnyViewSettingsSchema,
+  clearViewSettingsFilters,
+  countActiveFilters,
+  defaultViewSettingsValue,
+  fromValueRecord,
+  isViewSettingsModified,
+  type JsonValue,
+  type ModeValueOf,
+  type RuntimeItemIdOf,
+  resetViewSettings,
+  resolveViewSettingsLayout,
+  snapshotViewSettings,
+  toValueRecord,
+  type ViewSettingsItem,
+  type ViewSettingsSchemaOption,
+  type ViewSettingsSnapshot,
+  type ViewSettingsValue,
+} from '../lib/view-settings-schema'
+import { ViewSettings, ViewSettingsSection } from './view-settings'
+import { ViewSettingsFieldSection } from './view-settings-field-section'
 import {
-  type ViewSettingsField,
-  ViewSettingsFieldSection,
-} from './view-settings-field-section'
+  renderViewSettingsOptionIcon,
+  resolveViewSettingsIcon,
+  type ViewSettingsIconMap,
+} from './view-settings-icons'
+import { ViewSettingsMultiSubmenu } from './view-settings-multi-submenu'
 import { ViewSettingsShowAllFields } from './view-settings-show-all-fields'
-import {
-  ViewSettingsSubmenu,
-  type ViewSettingsSubmenuProps,
-} from './view-settings-submenu'
+import { ViewSettingsSubmenu } from './view-settings-submenu'
 
-export interface ViewSettingsMenuSubmenu<TValue extends string = string>
-  extends ViewSettingsSubmenuProps<TValue> {
-  /** Key of the submenu among its siblings. */
-  id: string
+export type ViewSettingsChangeReason =
+  | 'clear'
+  | 'item'
+  | 'mode'
+  | 'reset'
+  | 'showAll'
+
+export interface ViewSettingsChangeDetails {
+  /** Item id for `item`, `mode` for `mode`, the fields group id for `showAll` and field toggles; absent for `clear` and `reset`. */
+  id?: string
+  /** What the user did. */
+  reason: ViewSettingsChangeReason
 }
 
-export interface ViewSettingsMenuSection {
-  /** Key of the section among its siblings. */
-  id: string
-  /** Title of the section. */
-  label: string
-  /** Submenus of the section, one per property. The section does not render without them. */
-  submenus: readonly ViewSettingsMenuSubmenu[]
+export interface ViewSettingsMenuProps<S extends AnyViewSettingsSchema> {
+  /** Extra classes for the trigger. */
+  className?: string
+  /** Initial value when the menu keeps its own; defaults to the schema defaults. */
+  defaultValue?: ViewSettingsValue<S>
+  /** Writes the trigger label from the label and the active filter count. */
+  formatTriggerLabel?: (label: string, activeFilterCount: number) => string
+  /** Phosphor icons by the names the schema uses, taking precedence over the vocabulary. */
+  icons?: ViewSettingsIconMap
+  /** Items whose options are still loading, by item id. Only items without options in the schema. */
+  loading?: { readonly [Id in RuntimeItemIdOf<S>]?: boolean }
+  /** Called with the whole next value and what changed it. */
+  onValueChange?: (
+    next: ViewSettingsValue<S>,
+    details: ViewSettingsChangeDetails,
+  ) => void
+  /** Called with the value ready to store; the save item only shows with it. */
+  onSavePreference?: (snapshot: ViewSettingsSnapshot) => void
+  /** Options of the items that have none in the schema, by item id. */
+  options?: {
+    readonly [Id in RuntimeItemIdOf<S>]?: readonly ViewSettingsSchemaOption[]
+  }
+  /** The menu as data: modes, sections, fields and labels. */
+  schema: S
+  /** The whole value; makes the menu controlled. */
+  value?: ViewSettingsValue<S>
 }
 
-/** Types one submenu of a section by its option values, so `onValueChange` receives the union instead of `string`. */
-export function defineViewSettingsSubmenu<TValue extends string>(
-  submenu: ViewSettingsMenuSubmenu<TValue>,
-): ViewSettingsMenuSubmenu {
-  return submenu as unknown as ViewSettingsMenuSubmenu
+type LayoutValues = Readonly<Record<string, JsonValue>>
+
+type ValueRecord = Readonly<Record<string, unknown>>
+
+function layoutOf(
+  schema: AnyViewSettingsSchema,
+  value: ValueRecord,
+): { mode: string | undefined; values: LayoutValues } {
+  if (!schema.modes) return { mode: undefined, values: value as LayoutValues }
+  const mode = String(value.mode)
+  const layouts = value.layouts as Readonly<Record<string, LayoutValues>>
+  return { mode, values: layouts[mode] ?? {} }
 }
 
-export interface ViewSettingsMenuShowAll {
-  /** Number of hidden fields; the item stays disabled at zero. */
-  hiddenCount: number
-  /** Text of the item. */
-  label?: string
-  /** Called when the item is pressed. */
-  onShowAll: () => void
+function withLayout(
+  schema: AnyViewSettingsSchema,
+  value: ValueRecord,
+  mode: string | undefined,
+  values: LayoutValues,
+): ValueRecord {
+  if (!schema.modes || mode === undefined) return values
+  const layouts = value.layouts as Readonly<Record<string, LayoutValues>>
+  return { ...value, layouts: { ...layouts, [mode]: values } }
 }
 
-export interface ViewSettingsMenuFields {
-  /** Every field of the collection, shown or hidden, in one group. */
-  fields: readonly ViewSettingsField[]
-  /** Title of the group. */
-  label: string
-  /** Called with the field id and its next visibility. */
-  onVisibleChange: (id: string, visible: boolean) => void
-  /** Adds the item that shows every hidden field. */
-  showAll?: ViewSettingsMenuShowAll
-}
-
-export interface ViewSettingsMenuProps<TMode extends string = string>
-  extends Omit<ViewSettingsProps<TMode>, 'children'> {
-  /** The fields group, with a switch per field. Does not render without fields. */
-  fields?: ViewSettingsMenuFields
-  /** Sections of submenus, in order, separated by a line. */
-  sections?: readonly ViewSettingsMenuSection[]
+function insertInOrder(
+  ids: readonly string[],
+  id: string,
+  order: readonly string[],
+): readonly string[] {
+  const position = order.indexOf(id)
+  const before = ids.findIndex((entry) => order.indexOf(entry) > position)
+  return before === -1
+    ? [...ids, id]
+    : [...ids.slice(0, before), id, ...ids.slice(before)]
 }
 
 /**
- * The whole display menu from data: layout tabs, sections of submenus, one
- * group with every field and its switch, and the footer. The default for a
- * collection; compose `ViewSettings` by hand only for a menu that does not
- * follow this shape.
+ * The whole display menu from a schema and one value: layout tabs, sections of
+ * submenus and switches, the fields group and the footer. The package counts
+ * the active filters and decides what "Limpar filtros", "Redefinir" and
+ * "Salvar preferência" do; the consumer stores the value and handles
+ * `onValueChange`. Compose `ViewSettings` by hand only for a menu that does
+ * not follow this shape.
  */
-export function ViewSettingsMenu<TMode extends string = string>({
-  fields,
-  sections = [],
-  ...settings
-}: Readonly<ViewSettingsMenuProps<TMode>>): ReactElement {
-  const visibleSections = sections.filter(({ submenus }) => submenus.length > 0)
-  const hasFields = Boolean(fields && fields.fields.length > 0)
+export function ViewSettingsMenu<S extends AnyViewSettingsSchema>({
+  className,
+  defaultValue,
+  formatTriggerLabel,
+  icons,
+  loading,
+  onSavePreference,
+  onValueChange,
+  options,
+  schema,
+  value: controlledValue,
+}: Readonly<ViewSettingsMenuProps<S>>): ReactElement {
+  const isControlled = controlledValue !== undefined
+  const [uncontrolledValue, setUncontrolledValue] = useState<
+    ViewSettingsValue<S>
+  >(() => defaultValue ?? defaultViewSettingsValue(schema))
+  const current = isControlled ? controlledValue : uncontrolledValue
+  const latest = useRef(current)
+  latest.current = current
+
+  const emit = (next: ValueRecord, details: ViewSettingsChangeDetails) => {
+    const nextValue = fromValueRecord(schema, next)
+    latest.current = nextValue
+    if (!isControlled) setUncontrolledValue(nextValue)
+    onValueChange?.(nextValue, details)
+  }
+
+  const record = toValueRecord(current)
+  const { mode, values } = layoutOf(schema, record)
+  const resolved = resolveViewSettingsLayout(schema, mode as ModeValueOf<S>)
+  const activeFilterCount = countActiveFilters(schema, current)
+  const modified = isViewSettingsModified(schema, current)
+  const hasFilterItems = schema.sections.some((section) =>
+    section.items.some((item) => item.countsAsFilter),
+  )
+  const runtimeOptions = options as
+    | Readonly<Record<string, readonly ViewSettingsSchemaOption[] | undefined>>
+    | undefined
+  const runtimeLoading = loading as
+    | Readonly<Record<string, boolean | undefined>>
+    | undefined
+
+  const latestRecord = () => toValueRecord(latest.current)
+  const setItem = (id: string, next: JsonValue) => {
+    const { mode: latestMode, values: latestValues } = layoutOf(
+      schema,
+      latestRecord(),
+    )
+    emit(
+      withLayout(schema, latestRecord(), latestMode, {
+        ...latestValues,
+        [id]: next,
+      }),
+      { id, reason: 'item' },
+    )
+  }
+
+  const renderItem = (item: ViewSettingsItem): ReactElement | null => {
+    const icon = resolveViewSettingsIcon(item.icon, icons)
+    if (item.kind === 'toggle') {
+      const Icon = icon
+      return (
+        <MenuCheckboxItem
+          checked={values[item.id] === true}
+          closeOnClick={false}
+          key={item.id}
+          onCheckedChange={(checked) => setItem(item.id, checked)}
+          variant="switch"
+        >
+          {Icon ? <Icon aria-hidden="true" /> : null}
+          <span className="truncate">{item.label}</span>
+        </MenuCheckboxItem>
+      )
+    }
+    const itemOptions = item.options ?? runtimeOptions?.[item.id]
+    const isLoading = runtimeLoading?.[item.id] === true
+    if (!itemOptions && !isLoading) return null
+    const choices = (itemOptions ?? []).map((option) => ({
+      icon: renderViewSettingsOptionIcon(option, icons),
+      label: option.label,
+      value: option.value,
+    }))
+    if (item.kind === 'multi') {
+      const selected = values[item.id]
+      return (
+        <ViewSettingsMultiSubmenu
+          allLabel={item.allLabel}
+          icon={icon}
+          key={item.id}
+          label={item.label}
+          loading={isLoading}
+          onSelectedChange={(next) => setItem(item.id, [...next])}
+          options={choices}
+          selected={Array.isArray(selected) ? (selected as string[]) : []}
+        />
+      )
+    }
+    const selected = values[item.id]
+    return (
+      <ViewSettingsSubmenu
+        all={
+          item.allLabel
+            ? {
+                label: item.allLabel,
+                onSelect: () => setItem(item.id, null),
+              }
+            : undefined
+        }
+        icon={icon}
+        key={item.id}
+        label={item.label}
+        loading={isLoading}
+        onValueChange={(next) => setItem(item.id, next)}
+        options={choices}
+        value={typeof selected === 'string' ? selected : undefined}
+      />
+    )
+  }
+
+  const renderedSections = resolved.sections
+    .map((section) => ({
+      id: section.id,
+      items: section.items
+        .map(renderItem)
+        .filter((node): node is ReactElement => node !== null),
+      label: section.label,
+    }))
+    .filter((section) => section.items.length > 0)
+
+  const fieldsDefinition = resolved.fields
+  const fieldOrder = fieldsDefinition?.fields.map((field) => field.id) ?? []
+  const savedFieldIds = fieldsDefinition ? values[fieldsDefinition.id] : []
+  const visibleFieldIds = Array.isArray(savedFieldIds)
+    ? (savedFieldIds as string[])
+    : []
+  const fields =
+    fieldsDefinition?.fields.map((field) => ({
+      icon: resolveViewSettingsIcon(field.icon, icons),
+      id: field.id,
+      label: field.label,
+      typeLabel: field.typeLabel,
+      visible: visibleFieldIds.includes(field.id),
+    })) ?? []
+  const hiddenFieldIds = fieldOrder.filter(
+    (id) => !visibleFieldIds.includes(id),
+  )
+
+  const setVisibleFields = (
+    next: readonly string[],
+    details: ViewSettingsChangeDetails,
+  ) => {
+    if (!fieldsDefinition) return
+    const { mode: latestMode, values: latestValues } = layoutOf(
+      schema,
+      latestRecord(),
+    )
+    emit(
+      withLayout(schema, latestRecord(), latestMode, {
+        ...latestValues,
+        [fieldsDefinition.id]: [...next],
+      }),
+      details,
+    )
+  }
+
+  const modes = (schema.modes ?? []).map((option) => ({
+    icon: resolveViewSettingsIcon(option.icon, icons) ?? RowsIcon,
+    label: option.label,
+    value: option.value,
+  }))
 
   return (
-    <ViewSettings {...settings}>
-      {visibleSections.map(({ id, label, submenus }, index) => (
-        <Fragment key={id}>
+    <ViewSettings
+      activeFilterCount={activeFilterCount}
+      className={className}
+      clearLabel={schema.labels?.clearFilters}
+      formatTriggerLabel={formatTriggerLabel}
+      label={schema.labels?.trigger}
+      mode={mode}
+      modes={modes}
+      onClearFilters={
+        hasFilterItems
+          ? () =>
+              emit(
+                toValueRecord(clearViewSettingsFilters(schema, latest.current)),
+                { reason: 'clear' },
+              )
+          : undefined
+      }
+      onModeChange={(next) =>
+        emit({ ...latestRecord(), mode: next }, { id: 'mode', reason: 'mode' })
+      }
+      onReset={() =>
+        emit(toValueRecord(resetViewSettings(schema, latest.current)), {
+          reason: 'reset',
+        })
+      }
+      onSavePreference={
+        onSavePreference
+          ? () => onSavePreference(snapshotViewSettings(schema, latest.current))
+          : undefined
+      }
+      resetDisabled={!modified}
+      resetLabel={schema.labels?.reset}
+      savePreferenceDisabled={!modified}
+      savePreferenceLabel={schema.labels?.savePreference}
+    >
+      {renderedSections.map((section, index) => (
+        <Fragment key={section.id}>
           {index > 0 ? <MenuSeparator /> : null}
-          <ViewSettingsSection label={label}>
-            {submenus.map(({ id: submenuId, ...submenu }) => (
-              <ViewSettingsSubmenu key={submenuId} {...submenu} />
-            ))}
+          <ViewSettingsSection label={section.label}>
+            {section.items}
           </ViewSettingsSection>
         </Fragment>
       ))}
-      {fields && hasFields ? (
+      {fieldsDefinition && fields.length > 0 ? (
         <>
-          {visibleSections.length > 0 ? <MenuSeparator /> : null}
+          {renderedSections.length > 0 ? <MenuSeparator /> : null}
           <ViewSettingsFieldSection
-            fields={fields.fields}
-            label={fields.label}
-            onVisibleChange={fields.onVisibleChange}
+            fields={fields}
+            label={fieldsDefinition.label}
+            onVisibleChange={(id, visible) =>
+              setVisibleFields(
+                visible
+                  ? insertInOrder(visibleFieldIds, id, fieldOrder)
+                  : visibleFieldIds.filter((entry) => entry !== id),
+                { id: fieldsDefinition.id, reason: 'item' },
+              )
+            }
           />
-          {fields.showAll ? (
-            <ViewSettingsShowAllFields
-              hiddenCount={fields.showAll.hiddenCount}
-              label={fields.showAll.label}
-              onShowAll={fields.showAll.onShowAll}
-            />
-          ) : null}
+          <ViewSettingsShowAllFields
+            hiddenCount={hiddenFieldIds.length}
+            label={fieldsDefinition.showAllLabel}
+            onShowAll={() =>
+              setVisibleFields([...visibleFieldIds, ...hiddenFieldIds], {
+                id: fieldsDefinition.id,
+                reason: 'showAll',
+              })
+            }
+          />
         </>
       ) : null}
     </ViewSettings>

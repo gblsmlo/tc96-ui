@@ -89,6 +89,7 @@ export const defaultTasksLabels: TasksLabels = {
     remove: 'Remove',
   },
   priorities: enVocabularyLabels.priority,
+  reset: 'Reset',
   retry: 'Try again',
   savePreference: enVocabularyLabels.viewSettings.savePreference,
   savedViews: {
@@ -108,6 +109,7 @@ export const defaultTasksLabels: TasksLabels = {
     count === 1 ? '1 task selected' : `${count} tasks selected`,
   selectionActions: 'Selected task actions',
   selectTask: (title) => `Select ${title}`,
+  showAllColumns: 'Show all columns',
   sort: 'Sort',
   sortBy: enVocabularyLabels.viewSettings.sortBy,
   sortColumn: (column, direction) =>

@@ -27,15 +27,7 @@
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "DataGridSortSubmenu",
-      "from": "@tc96/ui/patterns"
-    },
-    {
       "id": "DataTable",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataTableColumnsSubmenu",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -47,11 +39,7 @@
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "ViewSettings",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettingsSection",
+      "id": "ViewSettingsMenu",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -112,19 +100,7 @@
     },
     {
       "parent": "Projects",
-      "child": "DataGridSortSubmenu",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
       "child": "DataTable",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "DataTableColumnsSubmenu",
       "slot": "children",
       "cardinality": "one"
     },
@@ -142,7 +118,7 @@
     },
     {
       "parent": "Projects",
-      "child": "ViewSettings",
+      "child": "ViewSettingsMenu",
       "slot": "children",
       "cardinality": "one"
     },
@@ -177,12 +153,6 @@
       "cardinality": "one"
     },
     {
-      "parent": "ViewSettings",
-      "child": "ViewSettingsSection",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
       "parent": "Projects",
       "child": "ActionBar",
       "slot": "children",
@@ -215,12 +185,6 @@
     {
       "parent": "Projects",
       "child": "TagsProperty",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "ViewSettingsSection",
       "slot": "children",
       "cardinality": "one"
     }
