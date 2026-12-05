@@ -2,13 +2,7 @@
 
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
-import {
-  Menu,
-  MenuPopup,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuTrigger,
-} from '@tc96/ui/menu'
+import { Menu, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import type { ReactNode } from 'react'
 

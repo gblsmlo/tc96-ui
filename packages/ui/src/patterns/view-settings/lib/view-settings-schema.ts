@@ -473,7 +473,8 @@ function validateSchema(schema: WideSchema) {
     )
     return
   }
-  if (!modeIds.includes(String(schema.defaults.mode))) {
+  const defaultMode = schema.defaults.mode
+  if (typeof defaultMode !== 'string' || !modeIds.includes(defaultMode)) {
     fail('defaults.mode is not a mode')
   }
   const layouts = schema.defaults.layouts
