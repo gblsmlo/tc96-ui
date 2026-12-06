@@ -4,6 +4,7 @@ import {
   enVocabularyLabels,
   propertyIcons,
   propertyLabels,
+  statusLabels,
 } from '@tc96/ui/lib/vocabulary'
 import {
   AssignedProperty,
@@ -24,12 +25,15 @@ import {
   PropertyCollection,
   type PropertyCollectionItem,
   PropertySurface,
+  type RecordPropertyRawValue,
+  RecordPropertyValue,
   ReferenceProperty,
   ScheduleProperty,
   SelectProperty,
   TagsProperty,
   TextProperty,
 } from '@tc96/ui/patterns'
+import { defineRecordProperties } from '@tc96/ui/patterns/properties/core'
 import { useEffect, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { isIcon } from '../../test-utils/is-icon'
@@ -205,6 +209,7 @@ const meta = {
     PersonPropertyBadge,
     PhoneProperty,
     PropertySurface,
+    RecordPropertyValue,
     ReferenceProperty,
     ScheduleProperty,
     SelectProperty,
@@ -468,6 +473,134 @@ export const TextUsage: UsageStory = {
   decorators: [TextCanvas],
   name: 'Text',
   render: (args) => <ComposedText {...(args as TextControls)} />,
+}
+
+const recordSchema = defineRecordProperties({
+  properties: [
+    {
+      icon: 'status',
+      id: 'status',
+      kind: 'select',
+      label: propertyLabels.status,
+      options: [
+        {
+          appearance: { kind: 'status', value: 'todo' },
+          label: statusLabels.todo,
+          value: 'todo',
+        },
+        {
+          appearance: { kind: 'status', value: 'done' },
+          label: statusLabels.done,
+          value: 'done',
+        },
+      ],
+    },
+    {
+      icon: 'person',
+      id: 'owner',
+      kind: 'person',
+      label: propertyLabels.owner,
+    },
+    { icon: 'tags', id: 'tags', kind: 'tags', label: propertyLabels.tags },
+    {
+      icon: 'date',
+      id: 'dueDate',
+      kind: 'date',
+      label: propertyLabels.dueDate,
+    },
+    {
+      id: 'code',
+      kind: 'text',
+      label: 'Código',
+      readOnly: true,
+    },
+  ],
+})
+
+const recordOptions = {
+  owner: people,
+  tags: [
+    { label: 'Cliente', value: 'client' },
+    { label: 'Interno', value: 'internal' },
+  ],
+}
+
+const recordValues: Readonly<Record<string, RecordPropertyRawValue>> = {
+  code: 'TC-104',
+  dueDate: '2026-06-19T12:00:00.000Z',
+  owner: people[0]?.value ?? null,
+  status: 'todo',
+  tags: ['client'],
+}
+
+function RecordPropertyValueColumn({
+  onValueChange,
+}: Readonly<{
+  onValueChange?: (id: string, value: RecordPropertyRawValue) => void
+}>) {
+  const [values, setValues] = useState(recordValues)
+  return (
+    <div className="flex w-80 flex-col items-start gap-2">
+      {recordSchema.properties.map((property) => (
+        <RecordPropertyValue
+          key={property.id}
+          locale="pt-BR"
+          onValueChange={(next) => {
+            setValues((current) => ({ ...current, [property.id]: next }))
+            onValueChange?.(property.id, next)
+          }}
+          options={
+            property.id === 'owner' || property.id === 'tags'
+              ? recordOptions[property.id]
+              : undefined
+          }
+          property={property}
+          value={values[property.id] ?? null}
+          variant="badge"
+        />
+      ))}
+    </div>
+  )
+}
+
+export const RecordPropertyValueUsage: UsageStory = {
+  name: 'Record Property Value',
+  render: () => <RecordPropertyValueColumn />,
+}
+
+type RecordPropertyValueStory = StoryObj<{
+  onValueChange: (id: string, value: RecordPropertyRawValue) => void
+}>
+
+export const RecordPropertyValueEmitsItsValue: RecordPropertyValueStory = {
+  args: { onValueChange: fn() },
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('combobox', { name: /Status/ }),
+    )
+    await userEvent.click(
+      await screen.findByRole('option', { name: statusLabels.done }),
+    )
+    await expect(args.onValueChange).toHaveBeenCalledWith('status', 'done')
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
+    await expect(
+      within(canvasElement).getByRole('combobox', { name: /Status/ }),
+    ).toHaveTextContent(statusLabels.done)
+  },
+  render: (args) => (
+    <RecordPropertyValueColumn onValueChange={args.onValueChange} />
+  ),
+  tags: ['!dev', '!autodocs'],
+}
+
+export const RecordPropertyValueReadOnlyProperty: UsageStory = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText('TC-104')).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: /Código/ })).toBeNull()
+  },
+  render: () => <RecordPropertyValueColumn />,
+  tags: ['!dev', '!autodocs'],
 }
 
 const ignore = () => undefined

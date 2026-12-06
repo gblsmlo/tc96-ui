@@ -1,21 +1,14 @@
 export {
-  createRecordProperties3Catalog,
-  defaultRecordProperties3Catalog,
-  defaultRecordProperties3CatalogLabels,
-} from './catalog'
+  defaultRecordPropertiesLabels,
+  resolveRecordPropertiesLabels,
+} from '../shared/labels'
 export {
-  defaultRecordProperties3Labels,
-  resolveRecordProperties3Labels,
-} from './labels'
-export { RecordProperties3 } from './record-properties-3'
+  type DefaultRecordPropertiesSchema,
+  defaultRecordPropertiesSchema,
+} from '../shared/schema-ui'
 export type {
-  RecordProperties3Catalog,
-  RecordProperties3CatalogEntry,
-  RecordProperties3CatalogItem,
-  RecordProperties3CatalogLabels,
-  RecordProperties3CustomItem,
-  RecordProperties3DefaultKey,
-  RecordProperties3Item,
-  RecordProperties3Labels,
-  RecordProperties3Props,
-} from './types'
+  RecordPropertiesLabels,
+  RecordPropertiesProps,
+  RecordPropertiesRenderContext,
+} from '../shared/types'
+export { RecordProperties3 } from './record-properties-3'
