@@ -147,7 +147,7 @@ import { AppShellCollapsibleSidebar } from '@tc96/ui/blocks/shell/app-shell-coll
 | Record dialog | `record-dialog-1` to `-5`, `record-dialog-7`, `record-dialog-legal`, `record-dialog-finance` | 8 |
 | Record group | `record-group-activity-1` to `-3`, `-details-1` to `-3`, `-finance-1` to `-5`, `-documents-1` to `-3`, `-lead-1` and `-2`, `-metrics-1`, `-indicators-1`, `-automation-1` | 19 |
 | Record preview | `record-preview-1` to `record-preview-11` | 11 |
-| Record properties | `record-properties-1` to `record-properties-3` | 3 |
+| Record properties | One block per domain: `record-properties-agenda`, `-contacts`, `-leads`, `-legal`, `-notes`, `-projects` | 6 |
 | AI chat | `ai-chat-1` | 1 |
 | Data | One block per domain: `agenda`, `crm`, `documents`, `finance`, `inbox`, `inventory`, `legal`, `marketing`, `projects`, `revenue`, `support`, `tasks`, `team` | 13 |
 

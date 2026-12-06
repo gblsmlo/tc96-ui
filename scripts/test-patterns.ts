@@ -23,6 +23,7 @@ for (const path of [
   'record-dialog',
   'record-group',
   'record-preview',
+  'record-properties',
   'rich-text-editor',
   'stats',
   'status-list',

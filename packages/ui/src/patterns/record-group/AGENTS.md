@@ -32,6 +32,7 @@ Import direction: `composition/` → `components/`, `store/`, `lib/`, `core.ts`;
 - `checklist/components/checklist-group.tsx` imports `composition/record-group/record-group.tsx`, `composition/record-group-action/record-group-action.tsx` and `composition/record-group-filter/record-group-filter.tsx` by file path, and `checklist/types/index.ts` and `checklist/lib/filter.ts` import the `RecordGroupFilterProps` type from `core.ts`, (the `trigger` and `complete` variants of `Checklist`); moving or renaming either breaks the checklist.
 - `packages/ui/src/blocks/application/record-group/shared/record-group-shell.ts` maps the props of every `RecordGroup<Category><n>` block onto `RecordGroupProps` and imports `countActiveRecordGroupFilters` from `core.ts`; renaming a shell prop breaks every block.
 - `checklist/lib/filter.ts` imports `countActiveRecordGroupFilters` from `core.ts`.
+- `record-properties/composition/record-properties/record-properties.tsx` imports `composition/record-group-row/record-group-row` by file path, makes each row a subgrid and overrides the `start` label width through `[data-slot=record-group-row-label]`; renaming that slot breaks its label column.
 - `checklist/lib/variants.ts` reads two CSS variables that the content wrapper sets, in `plain`: `--record-group-hover-offset` (`checklistItemVariants`) and `--record-group-row-height` (`checklistRowVariants`, `md`). They are strings in classes, not imports, so renaming either here breaks the checklist without a type error.
 
 ## Invariants

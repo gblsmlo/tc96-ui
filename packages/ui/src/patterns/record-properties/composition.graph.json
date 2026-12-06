@@ -1,0 +1,11 @@
+{
+  "pattern": "record-properties",
+  "nodes": [
+    {
+      "id": "RecordProperties",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [],
+  "reference": "patterns-recordproperties--default"
+}
