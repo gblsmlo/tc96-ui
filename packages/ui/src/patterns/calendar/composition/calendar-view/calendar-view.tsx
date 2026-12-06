@@ -7,6 +7,7 @@ import { toZonedDateTime } from '@tc96/ui/helpers/zoned-date-time'
 import type { ReactNode } from 'react'
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import type { CollectionDefinition } from '../../../collection/types/collection'
+import type { CollectionViewLoadingProps } from '../../../collection/types/view-status'
 import { CalendarMonthGrid } from '../../components/calendar-month-grid'
 import { CalendarResizeHandle } from '../../components/calendar-resize-handle'
 import { CalendarSegmentContent } from '../../components/calendar-segment-content'
@@ -35,7 +36,8 @@ import type {
 } from '../../types'
 
 /** Props of `CalendarView`. */
-export interface CalendarViewProps<TRecord = unknown> {
+export interface CalendarViewProps<TRecord = unknown>
+  extends CollectionViewLoadingProps {
   /** Instante de referência; a view projeta o período visível no `timeZone`. */
   anchor: Date
   /** Whether a record can be moved or resized. A record it rejects gets no drag handle and no resize edges. Defaults to every record while `onRecordReschedule` is set. */
@@ -46,12 +48,6 @@ export interface CalendarViewProps<TRecord = unknown> {
   getRecordLabel?: (record: TRecord) => string
   /** `null` = item sem lugar no calendário; a view não o renderiza. */
   getRecordSchedule: (record: TRecord) => CalendarRecordSchedule | null
-  /** Shows skeletons instead of the items and turns off drops and slot selection. Defaults to false. */
-  loading?: boolean
-  /** Esqueletos distribuídos pela grade durante o carregamento. */
-  loadingCount?: number
-  /** Accessible name of the skeletons. Defaults to `Carregando compromisso`. */
-  loadingLabel?: string
   /** Localidade dos rótulos de data e hora. */
   locale?: string
   /** Chips visíveis por célula do mês antes do "+N". */

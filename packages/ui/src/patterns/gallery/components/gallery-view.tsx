@@ -1,10 +1,12 @@
 'use client'
 
 import { Empty, EmptyDescription } from '@tc96/ui/empty'
+import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 import { skeletonKeys } from '../../collection/shared/lib/skeleton-keys'
 import type { CollectionDefinition } from '../../collection/types/collection'
+import type { CollectionViewStatusProps } from '../../collection/types/view-status'
 import {
   GalleryRowSkeleton,
   type GalleryRowSkeletonAnatomy,
@@ -22,19 +24,10 @@ const pageRowsClassName = {
 } as const satisfies Record<GalleryPageSize, string>
 
 /** Props of `GalleryView`. */
-export interface GalleryViewProps<TRecord> {
+export interface GalleryViewProps<TRecord>
+  extends CollectionViewStatusProps<GalleryRowSkeletonAnatomy> {
   /** Records to show, flat and in source order; only `getKey` and `records` are read. */
   collection: CollectionDefinition<TRecord>
-  /** Content shown when the collection is empty. Defaults to `No items to show.` */
-  emptyMessage?: ReactNode
-  /** Renders skeleton cards instead of the records and sets `aria-busy`. Defaults to false. */
-  loading?: boolean
-  /** Shape of each skeleton card. */
-  loadingAnatomy?: GalleryRowSkeletonAnatomy
-  /** Number of skeleton cards while `loading`, when `pageSize` is not set. Defaults to 4. */
-  loadingCount?: number
-  /** Accessible name of each skeleton card. Defaults to `Loading item`. */
-  loadingLabel?: string
   /** Size of the page the consumer passes. Reserves the height of a full page and sets the skeleton count while loading; it does not paginate. */
   pageSize?: GalleryPageSize
   /** Renders the card of one record. */
@@ -44,7 +37,7 @@ export interface GalleryViewProps<TRecord> {
 /** Responsive grid of cards (one column, two from `sm`, three from `lg`) over one collection, with loading and empty states. Never groups, sorts or paginates. */
 export function GalleryView<TRecord>({
   collection,
-  emptyMessage = 'No items to show.',
+  emptyMessage = viewStatusLabels.empty,
   loading = false,
   loadingAnatomy,
   loadingCount = 4,

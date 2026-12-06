@@ -1,3 +1,4 @@
+import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
@@ -50,7 +51,7 @@ export function KanbanCardSkeleton({
   descriptionLines = 2,
   display = 'full',
   fields = 0,
-  label = 'Carregando card',
+  label = viewStatusLabels.loadingCard,
   menu = false,
   ...props
 }: KanbanCardSkeletonProps): ReactElement {

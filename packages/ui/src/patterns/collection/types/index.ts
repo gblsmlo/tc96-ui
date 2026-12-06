@@ -11,3 +11,10 @@ export type {
   CollectionPreferencesChangeReason,
   CollectionRecordChange,
 } from './collection'
+export type {
+  CollectionViewEmptyProps,
+  CollectionViewEndReachedProps,
+  CollectionViewLoadingProps,
+  CollectionViewSkeletonProps,
+  CollectionViewStatusProps,
+} from './view-status'

@@ -2,12 +2,14 @@
 
 'use client'
 
+import type { ReactNode } from 'react'
+
 export function DataGridEmptyRow({
   ariaRowIndex,
   message,
 }: {
   ariaRowIndex: number
-  message: string
+  message: ReactNode
 }) {
   return (
     <div

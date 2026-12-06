@@ -1,6 +1,7 @@
 'use client'
 
 import { flexRender, type Row, type RowData } from '@tanstack/react-table'
+import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import { ScrollArea } from '@tc96/ui/scroll-area'
 import {
   Table,
@@ -32,6 +33,10 @@ import {
 } from '../collection/shared/hooks/use-scrollbar-insets'
 import { DEFAULT_END_REACHED_THRESHOLD } from '../collection/shared/lib/end-reached'
 import { isRowReorderActive } from '../collection/shared/lib/row-reorder'
+import type {
+  CollectionViewEndReachedProps,
+  CollectionViewStatusProps,
+} from '../collection/types/view-status'
 import {
   aggregate,
   type DataTableAggregation,
@@ -66,19 +71,11 @@ export type DataTableSelectionActionsProp<TData extends RowData> =
 
 /** Props of `DataTable`. Also accepts the props of the root `table` element, except `children`. */
 export interface DataTableProps<TData extends RowData>
-  extends Omit<ComponentProps<'table'>, 'children'> {
+  extends Omit<ComponentProps<'table'>, 'children'>,
+    CollectionViewStatusProps<DataTableRowSkeletonAnatomy>,
+    CollectionViewEndReachedProps {
   /** Table instance returned by `useDataTable`. */
   table: DataTableTable<TData>
-  /** Renders skeleton rows instead of the data and sets `aria-busy`. Disables row reorder and aggregations. */
-  loading?: boolean
-  /** Shape of each skeleton row: `lines` in the first accessor column and `cell` kind in the others. */
-  loadingAnatomy?: DataTableRowSkeletonAnatomy
-  /** Number of skeleton rows while `loading`. Defaults to 5; pass the page size when the table paginates. */
-  loadingCount?: number
-  /** Accessible name of each skeleton row. Defaults to `Carregando linha`. */
-  loadingLabel?: string
-  /** Text shown when there are no rows. Defaults to `Nenhum registro para exibir.` */
-  emptyMessage?: string
   /** Moldura do DataGrid, para as duas views lerem como a mesma superfície. */
   bordered?: boolean
   /** Controlled footer aggregation per column id. Columns declare their options in `meta.aggregations`. */
@@ -117,14 +114,6 @@ export interface DataTableProps<TData extends RowData>
   onRowMove?: (move: DataTableRowMove) => void
   /** Spoken texts of the row drag. */
   rowDragAnnouncements?: DataTableRowDragAnnouncements
-  /** Called once per data length when the scroll nears the end, or when the rows do not fill the viewport. Not called while `loading` or `loadingMore`. */
-  onEndReached?: () => void
-  /** How many rows from the end `onEndReached` fires. Defaults to 5. */
-  endReachedThreshold?: number
-  /** Appends skeleton rows to the last group and sets `aria-busy`. Needs rows and not `loading`. */
-  loadingMore?: boolean
-  /** Number of skeleton rows `loadingMore` appends. Defaults to 3. */
-  loadingMoreRowCount?: number
 }
 
 const NO_GROUPS: readonly string[] = []
@@ -149,8 +138,8 @@ export function DataTable<TData extends RowData>({
   loading = false,
   loadingAnatomy = {},
   loadingCount = 5,
-  loadingLabel = 'Carregando linha',
-  emptyMessage = 'Nenhum registro para exibir.',
+  loadingLabel = viewStatusLabels.loadingRow,
+  emptyMessage = viewStatusLabels.empty,
   bordered = true,
   aggregations: controlledAggregations,
   defaultAggregations = {},

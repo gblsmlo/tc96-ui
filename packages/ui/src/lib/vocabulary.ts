@@ -412,6 +412,15 @@ export type ViewSettingsLabelKey =
   | 'savePreference'
   | 'sortBy'
 
+export type ViewStatusLabelKey =
+  | 'empty'
+  | 'emptyColumn'
+  | 'emptyGroup'
+  | 'loadingAppointment'
+  | 'loadingCard'
+  | 'loadingItem'
+  | 'loadingRow'
+
 export interface VocabularyLabels {
   accountRole: Record<AccountRole, (account: string) => string>
   accountType: Record<AccountType, string>
@@ -425,6 +434,7 @@ export interface VocabularyLabels {
   state: Record<DomainState, string>
   status: Record<StatusCategory, string>
   viewSettings: Record<ViewSettingsLabelKey, string>
+  viewStatus: Record<ViewStatusLabelKey, string>
 }
 
 export const ptBRVocabularyLabels: VocabularyLabels = {
@@ -522,6 +532,15 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     properties: 'Propriedades',
     savePreference: 'Salvar preferência',
     sortBy: 'Ordenação',
+  },
+  viewStatus: {
+    empty: 'Nenhum registro para exibir.',
+    emptyColumn: 'Nenhum item nesta coluna.',
+    emptyGroup: 'Nenhum item neste grupo.',
+    loadingAppointment: 'Carregando compromisso',
+    loadingCard: 'Carregando card',
+    loadingItem: 'Carregando registro',
+    loadingRow: 'Carregando linha',
   },
 }
 
@@ -621,6 +640,15 @@ export const enVocabularyLabels: VocabularyLabels = {
     savePreference: 'Save preference',
     sortBy: 'Sorting',
   },
+  viewStatus: {
+    empty: 'No records to show.',
+    emptyColumn: 'No items in this column.',
+    emptyGroup: 'No items in this group.',
+    loadingAppointment: 'Loading appointment',
+    loadingCard: 'Loading card',
+    loadingItem: 'Loading record',
+    loadingRow: 'Loading row',
+  },
 }
 
 export const statusLabels = ptBRVocabularyLabels.status
@@ -640,6 +668,8 @@ export const accountTypeLabels = ptBRVocabularyLabels.accountType
 export const emptyValueLabels = ptBRVocabularyLabels.emptyValue
 
 export const viewSettingsLabels = ptBRVocabularyLabels.viewSettings
+
+export const viewStatusLabels = ptBRVocabularyLabels.viewStatus
 
 export interface VocabularyOption<TValue extends string = string>
   extends VocabularyAppearance {

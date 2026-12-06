@@ -1,3 +1,4 @@
+import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
@@ -40,7 +41,7 @@ const pillWidths = ['w-20', 'w-16', 'w-24'] as const
 /** A loading placeholder with the height of the loaded row. */
 export function ListRowSkeleton({
   action = true,
-  label = 'Loading item',
+  label = viewStatusLabels.loadingItem,
   lines = 2,
   media = 'icon',
   pills = 3,
