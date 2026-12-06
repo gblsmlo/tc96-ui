@@ -6,7 +6,7 @@
 
 | Folder | Holds |
 | --- | --- |
-| `composition/page-main/` | `PageMain` on `ScrollArea`: optional header and footer around the content, optional side panel |
+| `composition/page-main/` | `PageMain` on `ScrollArea`: a CSS grid with optional header and footer around the content, optional side panel |
 
 Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import into another pattern or a block.
 
@@ -14,11 +14,13 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 
 - `packages/ui/src/patterns/index.ts` re-exports `page/index`.
 - `patternSources` in `packages/registry/src/manifest.ts` maps the item `page` to this folder.
+- `packages/ui/src/blocks/application/single-shell/single-shell-1/single-shell-1.tsx` imports `composition/page-main/page-main` by file path; renaming that file breaks the block.
 - Templates mount `PageMain` as the child of `AppShellInsetSidebar` with `scrollArea={false}` (`apps/storybook/src/templates/{lawtech/inbox,lawtech/matters,saas/deals,fintech/entries}`). `PageWithSidebar` and `PageWithoutSidebar` were removed on 2026-12-04 (owner): a page shell with its own sidebar overlapped what the app shell does.
 
 ## Invariants
 
-- `PageMain` renders a `div`, never a `main`: the app shell's `SidebarInset` is already the page's `main`, and a second one would break the one-`main` rule. The content and the side panel scroll through `ScrollArea` (axe fails a bare `overflow-y-auto` with `scrollable-region-focusable`). The side panel is a `div`, not an `aside`, because a complementary landmark inside `main` is not top-level. Header and footer render only when passed; with only `children` it is the bare content region. Mount it in a shell with `padded={false}`, so it fills the height.
+- `PageMain` renders a `div`, never a `main`: the app shell's `SidebarInset` is already the page's `main`, and a second one would break the one-`main` rule. The content and the side panel scroll through `ScrollArea` (axe fails a bare `overflow-y-auto` with `scrollable-region-focusable`). The side panel is a `div`, not an `aside`, because a complementary landmark inside `main` is not top-level. Header and footer render only when passed; with only `children` it is the bare content region. The root is at least as tall as its parent (`min-h-full`), so the footer sits at the bottom of the screen when the content is short; mount it in a shell with `padded={false}`.
+- The root is a grid, not nested flex rows, so the header can choose its columns: with `headerSpan="content"` it sits above the content column only and the side panel spans the header and content rows from the top. The footer always spans every column. Row templates list only the regions present, so an absent header or footer leaves no empty gap.
 
 ## Styling
 

@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import { expect } from 'storybook/test'
 
 const sides = ['left', 'right'] as const
+const headerSpans = ['full', 'content'] as const
 
 function Placeholder({
   children,
@@ -43,6 +44,13 @@ const content = (
   </Stack>
 )
 
+const regionOutlines = [
+  '*:data-[slot=page-main-header]:rounded-md *:data-[slot=page-main-header]:border *:data-[slot=page-main-header]:border-dashed *:data-[slot=page-main-header]:border-muted-foreground/40 *:data-[slot=page-main-header]:p-2',
+  '*:data-[slot=page-main-content]:rounded-md *:data-[slot=page-main-content]:border *:data-[slot=page-main-content]:border-dashed *:data-[slot=page-main-content]:border-muted-foreground/40 *:data-[slot=page-main-content]:p-2',
+  '*:data-[slot=page-main-sidebar]:rounded-md *:data-[slot=page-main-sidebar]:border *:data-[slot=page-main-sidebar]:border-dashed *:data-[slot=page-main-sidebar]:border-muted-foreground/40 *:data-[slot=page-main-sidebar]:p-2',
+  '*:data-[slot=page-main-footer]:rounded-md *:data-[slot=page-main-footer]:border *:data-[slot=page-main-footer]:border-dashed *:data-[slot=page-main-footer]:border-muted-foreground/40 *:data-[slot=page-main-footer]:p-2',
+].join(' ')
+
 const rows = Array.from({ length: 40 }, (_, index) => index + 1)
 
 const longContent = (
@@ -58,8 +66,12 @@ const longContent = (
 const meta = {
   title: 'Patterns/Page/Main',
   component: PageMain,
-  args: { children: content },
+  args: {
+    children: content,
+    className: regionOutlines,
+  },
   argTypes: {
+    headerSpan: { control: 'select', options: headerSpans },
     sidebarSide: { control: 'select', options: sides },
     children: { control: false },
     footer: { control: false },
@@ -68,13 +80,13 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <main className="flex h-96 flex-col p-4">
+      <main className="flex h-dvh flex-col p-4">
         <Story />
       </main>
     ),
   ],
   parameters: {
-    controls: { include: ['sidebarSide'] },
+    controls: { include: ['headerSpan', 'sidebarSide'] },
     docs: {
       description: {
         component:
@@ -125,6 +137,32 @@ export const HeaderContentFooter: Story = {
   },
 }
 
+export const FillsParentHeight: Story = {
+  args: { footer, header },
+  decorators: [
+    (Story) => (
+      <div className="h-80" data-testid="block-parent">
+        <Story />
+      </div>
+    ),
+  ],
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const parent = canvasElement.querySelector(
+      '[data-testid="block-parent"]',
+    ) as HTMLElement
+    const root = region(canvasElement, 'page-main') as HTMLElement
+    const bottom = region(canvasElement, 'page-main-footer') as HTMLElement
+
+    await expect(root.getBoundingClientRect().height).toBe(
+      parent.getBoundingClientRect().height,
+    )
+    await expect(bottom.getBoundingClientRect().bottom).toBe(
+      root.getBoundingClientRect().bottom,
+    )
+  },
+}
+
 export const WithSidebar: Story = {
   args: { footer, header, sidebar },
   play: async ({ canvasElement }) => {
@@ -146,6 +184,36 @@ export const SidebarOnTheLeft: Story = {
 
     await expect(panel.getBoundingClientRect().right).toBeLessThanOrEqual(
       body.getBoundingClientRect().left,
+    )
+  },
+}
+
+export const HeaderOverContent: Story = {
+  args: { footer, header, headerSpan: 'content', sidebar },
+  play: async ({ canvasElement }) => {
+    const root = region(canvasElement, 'page-main') as HTMLElement
+    const top = region(canvasElement, 'page-main-header') as HTMLElement
+    const body = region(canvasElement, 'page-main-content') as HTMLElement
+    const panel = region(canvasElement, 'page-main-sidebar') as HTMLElement
+    const bottom = region(canvasElement, 'page-main-footer') as HTMLElement
+
+    await expect(panel.getBoundingClientRect().top).toBe(
+      top.getBoundingClientRect().top,
+    )
+    await expect(top.getBoundingClientRect().right).toBeLessThanOrEqual(
+      panel.getBoundingClientRect().left,
+    )
+    await expect(top.getBoundingClientRect().left).toBe(
+      body.getBoundingClientRect().left,
+    )
+    await expect(top.getBoundingClientRect().right).toBe(
+      body.getBoundingClientRect().right,
+    )
+    await expect(panel.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      bottom.getBoundingClientRect().top,
+    )
+    await expect(bottom.getBoundingClientRect().width).toBe(
+      root.getBoundingClientRect().width,
     )
   },
 }
