@@ -1,6 +1,7 @@
 'use client'
 
 export * from './action-bar/index'
+export * from './activity/index'
 export * from './calendar/index'
 export * from './charts/index'
 export * from './chat/assistant/index'

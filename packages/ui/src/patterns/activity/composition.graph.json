@@ -1,0 +1,85 @@
+{
+  "pattern": "activity",
+  "nodes": [
+    { "id": "ActivityFeed", "from": "@tc96/ui/patterns" },
+    { "id": "Activity", "from": "@tc96/ui/patterns" },
+    { "id": "ActivityHeader", "from": "@tc96/ui/patterns" },
+    { "id": "ActivityFilter", "from": "@tc96/ui/patterns" },
+    { "id": "ActivityGroup", "from": "@tc96/ui/patterns" },
+    { "id": "ActivityItem", "from": "@tc96/ui/patterns" },
+    { "id": "ActivitySentence", "from": "@tc96/ui/patterns" },
+    { "id": "ActivityTime", "from": "@tc96/ui/patterns" },
+    { "id": "ActivityComment", "from": "@tc96/ui/patterns" },
+    { "id": "ActivityConnectorStatus", "from": "@tc96/ui/patterns" },
+    { "id": "ActivityComposer", "from": "@tc96/ui/patterns" }
+  ],
+  "edges": [
+    {
+      "parent": "ActivityFeed",
+      "child": "ActivityComposer",
+      "slot": "composer",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Activity",
+      "child": "ActivityHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Activity",
+      "child": "ActivityGroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Activity",
+      "child": "ActivityComposer",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityHeader",
+      "child": "ActivityFilter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityGroup",
+      "child": "ActivityItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ActivityItem",
+      "child": "ActivitySentence",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityItem",
+      "child": "ActivityComment",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityItem",
+      "child": "ActivityConnectorStatus",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivitySentence",
+      "child": "ActivityTime",
+      "slot": "time",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityComment",
+      "child": "ActivityTime",
+      "slot": "time",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-activity--default"
+}

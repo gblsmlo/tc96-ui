@@ -13,6 +13,7 @@ import {
   CellSignalLowIcon,
   CellSignalMediumIcon,
   ChartPieSliceIcon,
+  ChatCircleTextIcon,
   CheckCircleIcon,
   CircleDashedIcon,
   CircleHalfIcon,
@@ -44,6 +45,7 @@ import {
   ProhibitIcon,
   RadioButtonIcon,
   ReceiptIcon,
+  RobotIcon,
   RowsIcon,
   ShapesIcon,
   SignpostIcon,
@@ -63,6 +65,8 @@ import {
   WalletIcon,
   WarningCircleIcon,
   WaveformIcon,
+  WebhooksLogoIcon,
+  WhatsappLogoIcon,
   XCircleIcon,
   type IconWeight,
 } from '@phosphor-icons/react'
@@ -360,6 +364,17 @@ export const viewSettingsIcons = {
 } as const satisfies Record<string, VocabularyIcon>
 
 export type ViewSettingsIconKey = keyof typeof viewSettingsIcons
+
+export const activityIcons = {
+  automation: RobotIcon,
+  calendar: CalendarDotsIcon,
+  comment: ChatCircleTextIcon,
+  email: EnvelopeSimpleIcon,
+  webhook: WebhooksLogoIcon,
+  whatsapp: WhatsappLogoIcon,
+} as const satisfies Record<string, VocabularyIcon>
+
+export type ActivityIconKey = keyof typeof activityIcons
 
 export const referenceKindIcons = {
   account: BuildingsIcon,

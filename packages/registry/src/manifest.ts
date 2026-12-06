@@ -2,6 +2,7 @@ import { isAbsolute, normalize } from 'node:path'
 import ts from 'typescript'
 
 export const patternNames = [
+  'activity',
   'collection',
   'properties',
   'editable',
@@ -30,6 +31,7 @@ export const patternNames = [
 export type PatternName = (typeof patternNames)[number]
 /** Folder under packages/ui/src/patterns, kept as the path in the consumer. */
 export const patternSources: Record<PatternName, string> = {
+  activity: 'activity',
   collection: 'collection',
   properties: 'properties',
   editable: 'editable',

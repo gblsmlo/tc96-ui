@@ -144,6 +144,12 @@
     "reason": "O invólucro dos variantes `card` e `inset` do RecordGroup é um painel rebaixado, sem sombra, e não o card elevado do Card; `bg-muted/72` usa o token do tema com 72% de opacidade no lugar de `bg-card`."
   },
   {
+    "file": "packages/ui/src/patterns/activity/composition/activity/activity.tsx",
+    "component": "Card",
+    "className": "bg-muted/72",
+    "reason": "O painel da variante `card` do Activity é o mesmo painel rebaixado e sem sombra do `RecordGroup` (`recordGroupShellClassName`), e não o card elevado do Card; `bg-muted/72` usa o token do tema com 72% de opacidade no lugar de `bg-card`."
+  },
+  {
     "file": "packages/ui/src/patterns/chat/chats-panel/composition/chats-panel/chats-panel.tsx",
     "component": "Card",
     "className": "bg-muted/72",

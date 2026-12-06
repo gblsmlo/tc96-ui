@@ -1,7 +1,7 @@
 import { DotsThreeIcon, TargetIcon, UsersIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import {
-  type Activity,
+  type ActivityEntry,
   ActivityFeedWidget,
   ContactWidget,
   DealsWidget,
@@ -15,6 +15,7 @@ import { type ReactElement, useState } from 'react'
 import type { CrmControls } from './crm-controls.ts'
 import {
   activities,
+  activityClock,
   bareDeals,
   contactActivities,
   deals,
@@ -59,16 +60,22 @@ export function TopDeals(): ReactElement {
 }
 
 export function RecentActivity(): ReactElement {
-  return <ActivityFeedWidget activities={activities} title="Recent activity" />
+  return (
+    <ActivityFeedWidget
+      entries={activities}
+      {...activityClock}
+      title="Recent activity"
+    />
+  )
 }
 
 export function Contact({
   action = true,
-  activities: contactItems = contactActivities,
+  entries = contactActivities,
   expand,
 }: Readonly<{
   action?: boolean
-  activities?: Activity[]
+  entries?: ActivityEntry[]
   expand?: WidgetExpandProps
 }>): ReactElement {
   return (
@@ -80,14 +87,15 @@ export function Contact({
           </Button>
         ) : undefined
       }
-      activities={contactItems}
       activitiesLabel="Recent activity"
       channelLabels={{ email: 'Email', phone: 'Call', whatsapp: 'WhatsApp' }}
       company="Acme Corp"
       email="ana.martins@acme.com"
       emptyLabel="No activity yet"
+      entries={entries}
       expand={expand}
       jobTitle="Head of Operations"
+      {...activityClock}
       person={people.ana}
       phone="+1 415 555 0132"
       tags={[
@@ -172,9 +180,10 @@ export function ComposedCrm({
     return (
       <ActivityFeedWidget
         action={headerAction}
-        activities={empty ? [] : activities}
         emptyLabel="No activity yet"
+        entries={empty ? [] : activities}
         expand={expand}
+        {...activityClock}
         title={title || 'Recent activity'}
       />
     )
@@ -182,7 +191,7 @@ export function ComposedCrm({
     return (
       <Contact
         action={action}
-        activities={empty ? [] : contactActivities}
+        entries={empty ? [] : contactActivities}
         expand={expand}
       />
     )

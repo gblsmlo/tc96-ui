@@ -1,12 +1,6 @@
+import { BuildingIcon } from '@phosphor-icons/react'
 import {
-  BuildingIcon,
-  CalendarBlankIcon,
-  EnvelopeSimpleIcon,
-  FileTextIcon,
-  PhoneIcon,
-} from '@phosphor-icons/react'
-import {
-  type Activity,
+  type ActivityEntry,
   type Deal,
   IconFrame,
   type MarketShareSegment,
@@ -87,67 +81,83 @@ export const bareDeals: Deal[] = [
   { id: 'training', name: 'Team training', value: 2250 },
 ]
 
-export const activities: Activity[] = [
+export const activityClock = {
+  locale: 'en',
+  now: new Date('2026-06-12T15:00:00.000Z'),
+  timeZone: 'UTC',
+}
+
+const person = (id: keyof typeof people) => ({
+  id,
+  kind: 'person' as const,
+  label: people[id].label,
+})
+
+export const activities: ActivityEntry[] = [
   {
-    description: 'Discussed renewal terms and the Q3 rollout.',
-    icon: <PhoneIcon aria-hidden="true" />,
+    actor: person('ana'),
+    at: '2026-06-12T13:00:00.000Z',
     id: 'call',
-    person: people.ana,
-    timeLabel: '2h ago',
-    title: 'called Acme Corp',
-    tone: 'success',
+    kind: 'action',
+    object: 'Acme Corp',
+    verb: 'called',
   },
   {
-    icon: <EnvelopeSimpleIcon aria-hidden="true" />,
+    actor: person('gabriel'),
+    at: '2026-06-12T10:00:00.000Z',
     id: 'mail',
-    person: people.gabriel,
-    timeLabel: '5h ago',
-    title: 'sent a proposal to Globex',
-    tone: 'info',
+    kind: 'action',
+    object: 'Globex',
+    subject: 'a proposal',
+    preposition: 'to',
+    verb: 'sent',
   },
   {
-    description: 'Demo scheduled for Thursday, 10:00.',
-    icon: <CalendarBlankIcon aria-hidden="true" />,
+    actor: person('marina'),
+    at: '2026-06-11T14:00:00.000Z',
     id: 'meeting',
-    person: people.marina,
-    timeLabel: 'Yesterday',
-    title: 'booked a demo with Initech',
+    kind: 'action',
+    object: 'Initech',
+    subject: 'a demo',
+    preposition: 'with',
+    verb: 'booked',
   },
   {
-    icon: <FileTextIcon aria-hidden="true" />,
+    actor: person('ana'),
+    at: '2026-06-10T09:30:00.000Z',
     id: 'note',
-    person: people.ana,
-    timeLabel: '2 days ago',
-    title: 'flagged Umbrella as at risk',
-    tone: 'warning',
+    kind: 'action',
+    object: 'at risk',
+    subject: 'Umbrella',
+    preposition: 'as',
+    verb: 'flagged',
   },
 ]
 
-export const contactActivities: Activity[] = [
+export const contactActivities: ActivityEntry[] = [
   {
-    description: 'Asked for the enterprise tier comparison.',
-    icon: <PhoneIcon aria-hidden="true" />,
+    actor: person('gabriel'),
+    at: '2026-06-12T13:00:00.000Z',
     id: 'call',
-    person: people.gabriel,
-    timeLabel: '2h ago',
-    title: 'called Ana',
-    tone: 'success',
+    kind: 'action',
+    object: 'Ana',
+    verb: 'called',
   },
   {
-    icon: <EnvelopeSimpleIcon aria-hidden="true" />,
+    actor: person('marina'),
+    at: '2026-06-11T16:00:00.000Z',
     id: 'mail',
-    person: people.marina,
-    timeLabel: 'Yesterday',
-    title: 'sent the renewal proposal',
-    tone: 'info',
+    kind: 'action',
+    object: 'the renewal proposal',
+    verb: 'sent',
   },
   {
-    description: 'Quarterly review booked for Jun 18, 14:00.',
-    icon: <CalendarBlankIcon aria-hidden="true" />,
+    actor: person('gabriel'),
+    at: '2026-06-09T12:00:00.000Z',
     id: 'meeting',
-    person: people.gabriel,
-    timeLabel: '3 days ago',
-    title: 'scheduled a review',
+    kind: 'action',
+    object: 'a review',
+    verb: 'scheduled',
   },
 ]
 

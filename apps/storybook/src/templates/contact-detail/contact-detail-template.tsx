@@ -2,12 +2,8 @@ import {
   ArrowLeftIcon,
   BriefcaseIcon,
   BuildingIcon,
-  CalendarBlankIcon,
-  CalendarCheckIcon,
   EnvelopeSimpleIcon,
-  FileTextIcon,
   HandshakeIcon,
-  MonitorPlayIcon,
   PhoneIcon,
   PlusIcon,
   RadioButtonIcon,
@@ -18,7 +14,7 @@ import { Button } from '@tc96/ui/button'
 import { formatDate, parseDayOrInstant } from '@tc96/ui/helpers/date'
 import { getInitials } from '@tc96/ui/helpers/initials'
 import {
-  type Activity,
+  type ActivityActionEntry,
   ActivityFeedWidget,
   DateProperty,
   DealsWidget,
@@ -33,7 +29,6 @@ import {
   type WidgetTone,
 } from '@tc96/ui/patterns'
 import { Text } from '@tc96/ui/text'
-import type { ReactNode } from 'react'
 import {
   type Contact,
   stageOptions as contactStageOptions,
@@ -41,7 +36,6 @@ import {
   tagOptions,
 } from '../../patterns/collection/fixtures/contacts'
 import {
-  type ActivityKind,
   activityKindOptions,
   type DealActivity,
   initialActivities,
@@ -55,14 +49,6 @@ import { peopleById, TIME_ZONE } from '../../patterns/collection/fixtures/tasks'
 import { ptBRPropertyLabels } from '../../patterns/properties/properties-labels.ts'
 
 const LOCALE = 'pt-BR'
-
-const activityIcon: Record<ActivityKind, ReactNode> = {
-  call: <PhoneIcon aria-hidden="true" />,
-  closing: <CalendarCheckIcon aria-hidden="true" />,
-  demo: <MonitorPlayIcon aria-hidden="true" />,
-  meeting: <CalendarBlankIcon aria-hidden="true" />,
-  proposal: <FileTextIcon aria-hidden="true" />,
-}
 
 const dealStageTone: Partial<Record<Deal['stage'], WidgetTone>> = {
   lost: 'destructive',
@@ -101,20 +87,19 @@ const toWidgetDeal = (deal: Deal): DealsWidgetDeal => {
   }
 }
 
-const toActivity = (activity: DealActivity): Activity => {
+const toActivity = (activity: DealActivity): ActivityActionEntry => {
   const kind = activityKindOptions.find(
     (option) => option.value === activity.kind,
   )
+  const owner = ownerOf(activity.ownerId)
   return {
-    description: kind?.label,
-    icon: activityIcon[activity.kind],
+    actor: { id: owner.id, kind: 'person', label: owner.label },
+    at: activity.start,
     id: activity.id,
-    person: ownerOf(activity.ownerId),
-    timeLabel: formatDate(new Date(activity.start), 'dayTime', {
-      locale: LOCALE,
-      timeZone: TIME_ZONE,
-    }),
-    title: activity.title,
+    kind: 'action',
+    object: activity.title,
+    subject: kind?.label,
+    verb: 'registrou',
   }
 }
 
@@ -270,8 +255,10 @@ export function ContactDetailTemplate({
             title="Negócios"
           />
           <ActivityFeedWidget
-            activities={contactActivities.map(toActivity)}
             emptyLabel="Nenhuma atividade registrada"
+            entries={contactActivities.map(toActivity)}
+            locale={LOCALE}
+            timeZone={TIME_ZONE}
             title="Atividade"
           />
         </div>

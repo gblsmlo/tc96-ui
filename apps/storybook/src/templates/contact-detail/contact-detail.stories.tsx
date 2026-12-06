@@ -41,7 +41,7 @@ export const Default: Story = {
       canvas.getByRole('list', { name: 'Negócios' }),
     ).toHaveTextContent('Padaria Estrela')
     await expect(
-      canvas.getByRole('list', { name: 'Atividade' }),
+      canvas.getByRole('group', { name: 'Atividade' }),
     ).toBeInTheDocument()
   },
 }
