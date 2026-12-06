@@ -1,0 +1,23 @@
+{
+  "block": "application/record-properties/leads",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "LeadsRecordProperties",
+      "from": "@tc96/ui/blocks/application/record-properties/leads"
+    },
+    {
+      "id": "RecordProperties",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "LeadsRecordProperties",
+      "child": "RecordProperties",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-properties-leads--default"
+}

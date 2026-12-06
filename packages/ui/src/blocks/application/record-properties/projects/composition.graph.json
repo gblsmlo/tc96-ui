@@ -1,0 +1,23 @@
+{
+  "block": "application/record-properties/projects",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "ProjectsRecordProperties",
+      "from": "@tc96/ui/blocks/application/record-properties/projects"
+    },
+    {
+      "id": "RecordProperties",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "ProjectsRecordProperties",
+      "child": "RecordProperties",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-properties-projects--default"
+}

@@ -287,6 +287,15 @@
     "RecordStatusBadge",
     "RecordStatusBadgeProps"
   ],
+  "record-properties": [
+    "RecordProperties",
+    "RecordPropertiesLabels",
+    "RecordPropertiesProps",
+    "RecordPropertiesRenderContext",
+    "RecordPropertiesVariant",
+    "defaultRecordPropertiesLabels",
+    "resolveRecordPropertiesLabels"
+  ],
   "record-status-list": [
     "RecordStatus",
     "RecordStatusItem",
@@ -1275,11 +1284,16 @@
     "RecordPreviewRegisterProps",
     "RecordPreviewStatus",
     "RecordPreviewStatusLabels",
+    "RecordProperties",
     "RecordPropertiesChangeDetails",
     "RecordPropertiesDefinition",
+    "RecordPropertiesLabels",
     "RecordPropertiesOf",
+    "RecordPropertiesProps",
+    "RecordPropertiesRenderContext",
     "RecordPropertiesSchema",
     "RecordPropertiesValue",
+    "RecordPropertiesVariant",
     "RecordProperty",
     "RecordPropertyAppearance",
     "RecordPropertyDisplayLabels",
@@ -1560,6 +1574,7 @@
     "defaultFlowStepLibraryLabels",
     "defaultMaxListDepth",
     "defaultPropertyLabels",
+    "defaultRecordPropertiesLabels",
     "defaultRecordPropertiesValue",
     "defaultScheduleRecurrenceOptions",
     "defaultScheduleReminderOptions",
@@ -1613,6 +1628,7 @@
     "removeTableColumn",
     "removeTableRow",
     "resetViewSettings",
+    "resolveRecordPropertiesLabels",
     "resolveViewSettingsLayout",
     "resolveViewSwitcherGroups",
     "restoreSettingsValue",
@@ -3806,35 +3822,41 @@
     "defaultRecordPreview11Labels",
     "resolveRecordPreview11Labels"
   ],
-  "block:record-properties-1": [
-    "DefaultRecordPropertiesSchema",
-    "RecordProperties1",
-    "RecordPropertiesLabels",
-    "RecordPropertiesProps",
-    "RecordPropertiesRenderContext",
-    "defaultRecordPropertiesLabels",
-    "defaultRecordPropertiesSchema",
-    "resolveRecordPropertiesLabels"
+  "block:record-properties-agenda": [
+    "AgendaRecordProperties",
+    "AgendaRecordPropertiesProps",
+    "AgendaRecordPropertiesSchema",
+    "agendaRecordPropertiesSchema"
   ],
-  "block:record-properties-2": [
-    "DefaultRecordPropertiesSchema",
-    "RecordProperties2",
-    "RecordPropertiesLabels",
-    "RecordPropertiesProps",
-    "RecordPropertiesRenderContext",
-    "defaultRecordPropertiesLabels",
-    "defaultRecordPropertiesSchema",
-    "resolveRecordPropertiesLabels"
+  "block:record-properties-contacts": [
+    "ContactsRecordProperties",
+    "ContactsRecordPropertiesProps",
+    "ContactsRecordPropertiesSchema",
+    "contactsRecordPropertiesSchema"
   ],
-  "block:record-properties-3": [
-    "DefaultRecordPropertiesSchema",
-    "RecordProperties3",
-    "RecordPropertiesLabels",
-    "RecordPropertiesProps",
-    "RecordPropertiesRenderContext",
-    "defaultRecordPropertiesLabels",
-    "defaultRecordPropertiesSchema",
-    "resolveRecordPropertiesLabels"
+  "block:record-properties-leads": [
+    "LeadsRecordProperties",
+    "LeadsRecordPropertiesProps",
+    "LeadsRecordPropertiesSchema",
+    "leadsRecordPropertiesSchema"
+  ],
+  "block:record-properties-legal": [
+    "LegalRecordProperties",
+    "LegalRecordPropertiesProps",
+    "LegalRecordPropertiesSchema",
+    "legalRecordPropertiesSchema"
+  ],
+  "block:record-properties-notes": [
+    "NotesRecordProperties",
+    "NotesRecordPropertiesProps",
+    "NotesRecordPropertiesSchema",
+    "notesRecordPropertiesSchema"
+  ],
+  "block:record-properties-projects": [
+    "ProjectsRecordProperties",
+    "ProjectsRecordPropertiesProps",
+    "ProjectsRecordPropertiesSchema",
+    "projectsRecordPropertiesSchema"
   ],
   "block:view-settings-1": [
     "ViewSettings1",

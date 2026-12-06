@@ -1,11 +1,41 @@
-import type { RecordPropertiesLabels } from './types'
+import type { RecordPropertyDisplayLabels } from '@tc96/ui/patterns/properties/composition/record-property-value/record-property-value'
+import type { RecordPropertiesLabels } from '@tc96/ui/patterns/record-properties/core'
 
-export const defaultRecordPropertiesLabels: RecordPropertiesLabels = {
-  loadingValue: (label) => `Loading ${label}`,
+export const recordPropertiesLocalePtBr = 'pt-BR'
+
+export const recordPropertiesLabelsPtBr: RecordPropertiesLabels = {
+  loadingValue: (label) => `Carregando ${label}`,
 }
 
-export function resolveRecordPropertiesLabels(
-  labels?: Partial<RecordPropertiesLabels>,
-): RecordPropertiesLabels {
-  return { ...defaultRecordPropertiesLabels, ...labels }
+export const recordPropertiesDisplayLabelsPtBr = {
+  date: { clear: 'Limpar data', fallback: 'Sem data' },
+  people: {
+    add: 'Adicionar pessoa',
+    count: (count: number) => `${count} ${count === 1 ? 'pessoa' : 'pessoas'}`,
+    empty: 'Nenhuma pessoa encontrada.',
+    loading: 'Carregando pessoas…',
+    remove: 'Remover',
+  },
+  select: { emptyOption: 'Nenhum', fallback: '—' },
+  tags: {
+    add: 'Adicionar tag',
+    count: (count: number) => `${count} ${count === 1 ? 'tag' : 'tags'}`,
+    empty: 'Nenhuma tag encontrada.',
+    loading: 'Carregando tags…',
+    remove: 'Remover tag',
+  },
+  text: { copy: 'Copiar', fallback: 'Não informado' },
+} satisfies Required<RecordPropertyDisplayLabels>
+
+export function resolveRecordPropertiesDisplayLabelsPtBr(
+  labels?: RecordPropertyDisplayLabels,
+): RecordPropertyDisplayLabels {
+  const base = recordPropertiesDisplayLabelsPtBr
+  return {
+    date: { ...base.date, ...labels?.date },
+    people: { ...base.people, ...labels?.people },
+    select: { ...base.select, ...labels?.select },
+    tags: { ...base.tags, ...labels?.tags },
+    text: { ...base.text, ...labels?.text },
+  }
 }

@@ -1,21 +1,21 @@
 import { FileTextIcon } from '@phosphor-icons/react'
-import { RecordProperties2 } from '@tc96/ui/blocks/application/record-properties/record-properties-2'
 import {
   Checklist,
   type ChecklistItem,
   RecordGroup,
   RecordGroupLink,
+  RecordProperties,
 } from '@tc96/ui/patterns'
 import { Text } from '@tc96/ui/text'
 import { useState } from 'react'
-import { documentLinks } from '../../record-group/fixtures/links.ts'
 import {
   taskDisplayLabels,
   taskPropertiesLabels,
   taskPropertiesOptions,
   taskPropertiesSchema,
   useTaskProperties,
-} from '../../record-properties/fixtures/task-properties.tsx'
+} from '../../../../patterns/record-properties/fixtures/task-properties.tsx'
+import { documentLinks } from '../../record-group/fixtures/links.ts'
 
 export const taskTitle = 'Contestação do processo Almeida'
 
@@ -63,10 +63,11 @@ export function TaskBody() {
 
 export function TaskProperties() {
   return (
-    <RecordProperties2
+    <RecordProperties
       {...useTaskProperties()}
       ariaLabel="Propriedades da tarefa"
       displayLabels={taskDisplayLabels}
+      labelIcons={false}
       labels={taskPropertiesLabels}
       options={taskPropertiesOptions}
       schema={taskPropertiesSchema}
