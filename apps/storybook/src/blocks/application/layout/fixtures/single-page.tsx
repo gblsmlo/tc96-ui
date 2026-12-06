@@ -1,13 +1,24 @@
-import { FileTextIcon } from '@phosphor-icons/react'
+import { FileTextIcon, PaperclipIcon } from '@phosphor-icons/react'
+import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
+import { Button } from '@tc96/ui/button'
 import {
+  type ActivityCommentEntry,
+  ActivityComposer,
+  ActivityComposerQuote,
+  type ActivityEntry,
+  ActivityFeed,
+  type ActivityValue,
   Checklist,
   type ChecklistItem,
+  defaultActivityValue,
+  defineActivity,
   RecordGroup,
   RecordGroupLink,
   RecordProperties,
 } from '@tc96/ui/patterns'
 import { Text } from '@tc96/ui/text'
-import { useState } from 'react'
+import { Textarea } from '@tc96/ui/textarea'
+import { useRef, useState } from 'react'
 import {
   taskDisplayLabels,
   taskPropertiesLabels,
@@ -141,5 +152,187 @@ export function TaskDocumentsCard() {
         </RecordGroupLink>
       ))}
     </RecordGroup>
+  )
+}
+
+export function TaskChecklist() {
+  return (
+    <Checklist
+      {...useTaskSteps()}
+      addLabel="Adicionar subtarefas"
+      ariaLabel="Subtarefas"
+      locale="pt-BR"
+      title="Subtarefas"
+      variant="plain"
+    />
+  )
+}
+
+const taskActivitySchema = defineActivity({
+  version: 1,
+  labels: {
+    title: 'Atividade',
+    filter: 'Filtrar e ordenar',
+    filterSection: 'Filtrar',
+    clearFilters: 'Limpar filtros',
+    commented: 'comentou',
+    edited: 'editado',
+    empty: 'Nenhuma atividade',
+    kind: { action: 'Ações', comment: 'Comentários', connector: 'Conectores' },
+  },
+  connectors: [{ id: 'gmail', label: 'Gmail', icon: 'email' }],
+  connectorStates: [{ id: 'sent', label: 'Enviado', category: 'done' }],
+  filters: [{ id: 'kind', label: 'Tipo', allLabel: 'Todos' }],
+  sort: {
+    label: 'Ordenar',
+    options: [
+      { value: 'newest', label: 'Mais recentes' },
+      { value: 'oldest', label: 'Mais antigas' },
+    ],
+    default: 'newest',
+  },
+  comment: { variant: 'plain' },
+})
+
+type TaskActivityEntry = ActivityEntry<typeof taskActivitySchema>
+
+const marina = { id: 'marina', kind: 'person', label: 'Marina Alves' } as const
+const rafael = { id: 'rafael', kind: 'person', label: 'Rafael Souza' } as const
+
+const taskActivityEntries: readonly TaskActivityEntry[] = [
+  {
+    actor: marina,
+    at: '2026-12-06T17:48:00.000Z',
+    body: 'Os extratos de 2024 já estão na pasta. Rafael, pode conferir os juros?',
+    id: 'comment',
+    kind: 'comment',
+    replies: [
+      {
+        actor: rafael,
+        at: '2026-12-06T17:55:00.000Z',
+        body: 'Conferi: os juros estão 1,2 ponto acima da taxa contratada.',
+        id: 'comment-reply',
+        kind: 'comment',
+        verb: 'respondeu',
+      },
+    ],
+  },
+  {
+    at: '2026-12-06T17:20:00.000Z',
+    connector: 'gmail',
+    id: 'gmail',
+    kind: 'connector',
+    object: 'Carlos Menezes',
+    state: 'sent',
+    verb: 'enviou e-mail para',
+  },
+  {
+    actor: rafael,
+    at: '2026-12-06T17:00:00.000Z',
+    id: 'status',
+    kind: 'action',
+    object: 'Em andamento',
+    preposition: 'para',
+    subject: 'Status de A fazer',
+    verb: 'alterou',
+  },
+  {
+    actor: marina,
+    at: '2026-12-05T12:12:00.000Z',
+    id: 'created',
+    kind: 'action',
+    verb: 'criou a tarefa',
+  },
+]
+
+function applyTaskActivityValue(
+  value: ActivityValue<typeof taskActivitySchema>,
+): readonly TaskActivityEntry[] {
+  const { kind } = value.filters
+  const filtered = taskActivityEntries.filter(
+    (entry) => !kind?.length || kind.includes(entry.kind),
+  )
+  return value.sort === 'oldest' ? [...filtered].reverse() : filtered
+}
+
+export function TaskActivity() {
+  const [value, setValue] = useState(defaultActivityValue(taskActivitySchema))
+  const [quoted, setQuoted] = useState<ActivityCommentEntry>()
+  const field = useRef<HTMLTextAreaElement>(null)
+  const visible = applyTaskActivityValue(value)
+  return (
+    <ActivityFeed
+      collapsibleGroups
+      composer={
+        <ActivityComposer
+          leading={
+            <Avatar aria-hidden="true">
+              <AvatarFallback>MC</AvatarFallback>
+            </Avatar>
+          }
+          render={
+            <form
+              onSubmit={(event) => {
+                event.preventDefault()
+                setQuoted(undefined)
+              }}
+            />
+          }
+        >
+          {quoted ? (
+            <ActivityComposerQuote
+              actor={quoted.actor.label}
+              onRemove={() => setQuoted(undefined)}
+              removeLabel="Remover citação"
+            >
+              {quoted.body}
+            </ActivityComposerQuote>
+          ) : null}
+          <Textarea
+            aria-label="Comentário"
+            ref={field}
+            placeholder="Escreva um comentário. Use @ para mencionar."
+            rows={2}
+          />
+          <div className="mt-2 flex items-center gap-1">
+            <Button aria-label="Anexar arquivo" size="icon-sm" variant="ghost">
+              <PaperclipIcon aria-hidden="true" />
+            </Button>
+            <Button className="ms-auto" size="sm" type="submit">
+              Comentar
+            </Button>
+          </div>
+        </ActivityComposer>
+      }
+      count={visible.length}
+      entries={visible}
+      locale="pt-BR"
+      now={new Date('2026-12-06T18:00:00.000Z')}
+      onValueChange={setValue}
+      renderBody={(entry) => (
+        <>
+          <p>{entry.body}</p>
+          <button
+            aria-label={`Responder a ${entry.actor.label}`}
+            className="mt-1 inline-flex min-h-6 items-center font-medium text-muted-foreground text-xs underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+            onClick={() => {
+              setQuoted(entry)
+              field.current?.focus()
+            }}
+            type="button"
+          >
+            Responder
+          </button>
+        </>
+      )}
+      people={[
+        { id: 'marina', label: 'Marina Alves' },
+        { id: 'rafael', label: 'Rafael Souza' },
+      ]}
+      schema={taskActivitySchema}
+      timeZone="America/Sao_Paulo"
+      value={value}
+      variant="plain"
+    />
   )
 }

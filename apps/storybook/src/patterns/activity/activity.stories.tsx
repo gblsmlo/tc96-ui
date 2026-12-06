@@ -15,6 +15,7 @@ import {
   ActivityComment,
   type ActivityCommentEntry,
   ActivityComposer,
+  ActivityComposerQuote,
   ActivityConnectorStatus,
   type ActivityEntry,
   ActivityFeed,
@@ -23,6 +24,7 @@ import {
   ActivityGroup,
   ActivityHeader,
   ActivityItem,
+  ActivityReplies,
   ActivitySentence,
   ActivityTime,
   type ActivityValue,
@@ -30,7 +32,7 @@ import {
   defineActivity,
 } from '@tc96/ui/patterns'
 import { Textarea } from '@tc96/ui/textarea'
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 
 const schema = defineActivity({
@@ -347,11 +349,13 @@ const meta = {
     Activity,
     ActivityComment,
     ActivityComposer,
+    ActivityComposerQuote,
     ActivityConnectorStatus,
     ActivityFilter,
     ActivityGroup,
     ActivityHeader,
     ActivityItem,
+    ActivityReplies,
     ActivitySentence,
     ActivityTime,
   },
@@ -430,6 +434,32 @@ export const ComposedByHand: Story = {
                 <AvatarFallback>MA</AvatarFallback>
               </Avatar>
             }
+            replies={
+              <ActivityReplies>
+                <ActivityItem
+                  kind="comment"
+                  leading={
+                    <Avatar aria-hidden="true">
+                      <AvatarFallback>RS</AvatarFallback>
+                    </Avatar>
+                  }
+                >
+                  <ActivityComment
+                    actor="Rafael Souza"
+                    time={
+                      <ActivityTime
+                        at="2026-12-06T17:55:00.000Z"
+                        now={now}
+                        timeZone={timeZone}
+                      />
+                    }
+                    verb="respondeu"
+                  >
+                    Revisado, pode protocolar.
+                  </ActivityComment>
+                </ActivityItem>
+              </ActivityReplies>
+            }
             trailing={iconButton(
               'Mais ações',
               <DotsThreeIcon aria-hidden="true" />,
@@ -483,6 +513,9 @@ export const ComposedByHand: Story = {
             </Avatar>
           }
         >
+          <ActivityComposerQuote actor="Marina Alves">
+            Anexei a procuração assinada.
+          </ActivityComposerQuote>
           <Textarea aria-label="Comentário" rows={2} />
         </ActivityComposer>
       </Activity>
@@ -578,6 +611,147 @@ export const Empty: Story = {
 
 export const Loading: Story = {
   render: () => <FilterableFeed entries={[]} loading />,
+}
+
+const threadEntries: readonly Entry[] = entries.map((entry) =>
+  entry.id === 'comment' && entry.kind === 'comment'
+    ? {
+        ...entry,
+        replies: [
+          {
+            actor: rafael,
+            at: '2026-12-06T17:55:00.000Z',
+            body: 'Revisado. Pode protocolar.',
+            id: 'comment-reply',
+            kind: 'comment',
+            verb: 'respondeu',
+          },
+        ],
+      }
+    : entry,
+)
+
+function ThreadFeed() {
+  const [quoted, setQuoted] = useState<ActivityCommentEntry>()
+  const field = useRef<HTMLTextAreaElement>(null)
+  const quote = (entry: ActivityCommentEntry) => {
+    setQuoted(entry)
+    field.current?.focus()
+  }
+  return (
+    <FilterableFeed
+      composer={
+        <ActivityComposer
+          leading={
+            <Avatar aria-hidden="true">
+              <AvatarFallback>RS</AvatarFallback>
+            </Avatar>
+          }
+          render={
+            <form
+              onSubmit={(event) => {
+                event.preventDefault()
+                setQuoted(undefined)
+              }}
+            />
+          }
+        >
+          {quoted ? (
+            <ActivityComposerQuote
+              actor={quoted.actor.label}
+              onRemove={() => setQuoted(undefined)}
+              removeLabel="Remover citação"
+            >
+              {quoted.body}
+            </ActivityComposerQuote>
+          ) : null}
+          <Textarea
+            aria-label="Comentário"
+            placeholder="Escreva um comentário. Use @ para mencionar."
+            ref={field}
+            rows={2}
+          />
+          <div className="mt-2 flex items-center gap-1">
+            <Button className="ms-auto" size="sm" type="submit">
+              Comentar
+            </Button>
+          </div>
+        </ActivityComposer>
+      }
+      entries={threadEntries}
+      renderBody={(entry) => (
+        <>
+          <CommentBody entry={entry} />
+          <button
+            aria-label={`Responder a ${entry.actor.label}`}
+            className="mt-1 inline-flex min-h-6 items-center font-medium text-muted-foreground text-xs underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+            onClick={() => quote(entry)}
+            type="button"
+          >
+            Responder
+          </button>
+        </>
+      )}
+      renderTrailing={(entry) =>
+        entry.kind === 'comment' ? undefined : trailingOf(entry)
+      }
+    />
+  )
+}
+
+export const Replies: Story = {
+  render: () => <ThreadFeed />,
+}
+
+export const ReplyQuotesTheCommentInTheComposer: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const comment = canvas.getByRole('article', { name: 'Marina Alves' })
+    const row = comment.closest('[data-slot="activity-item"]') as HTMLElement
+    await expect(
+      within(row).getByRole('article', { name: 'Rafael Souza' }),
+    ).toBeVisible()
+    await expect(canvas.queryByRole('textbox', { name: 'Resposta' })).toBeNull()
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Responder a Rafael Souza' }),
+    )
+    const quote = canvasElement.querySelector(
+      '[data-slot="activity-composer"] [data-slot="activity-composer-quote"]',
+    ) as HTMLElement
+    await expect(quote).toHaveTextContent('Revisado. Pode protocolar.')
+    await expect(
+      canvas.getByRole('textbox', { name: 'Comentário' }),
+    ).toHaveFocus()
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Remover citação' }),
+    )
+    await expect(
+      canvasElement.querySelector('[data-slot="activity-composer-quote"]'),
+    ).toBeNull()
+  },
+  render: () => <ThreadFeed />,
+  tags: ['!dev', '!autodocs'],
+}
+
+export const CollapsibleGroups: Story = {
+  render: () => <FilterableFeed collapsibleGroups />,
+}
+
+export const CollapsibleGroupHidesItsDay: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const today = canvas.getByRole('button', { name: 'Hoje' })
+    await expect(today).toHaveAttribute('aria-expanded', 'true')
+    await expect(canvas.getByRole('list', { name: 'Hoje' })).toBeVisible()
+    await userEvent.click(today)
+    await expect(today).toHaveAttribute('aria-expanded', 'false')
+    await waitFor(() =>
+      expect(canvas.queryByRole('list', { name: 'Hoje' })).toBeNull(),
+    )
+    await expect(canvas.getByRole('list', { name: 'Ontem' })).toBeVisible()
+  },
+  render: () => <FilterableFeed collapsibleGroups />,
+  tags: ['!dev', '!autodocs'],
 }
 
 const filterButton = (canvasElement: HTMLElement, name: string | RegExp) =>

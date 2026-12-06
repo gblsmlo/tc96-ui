@@ -19,6 +19,7 @@ const loadingRows = ['first', 'second', 'third'] as const
 /** The whole feed of a record from a schema, the entries and a value: the header with the title, the count and the filter popover, one `ActivityGroup` per day in the order received, an `ActivityItem` per entry and the composer. It never filters or sorts: the consumer applies the value it receives to the entries it passes. It is controlled with `value`, or keeps its own value from `defaultValue`. */
 export function ActivityFeed<D extends ActivityDefinition>({
   className,
+  collapsibleGroups = false,
   commentVariant,
   composer,
   count,
@@ -65,7 +66,11 @@ export function ActivityFeed<D extends ActivityDefinition>({
         />
       </ActivityHeader>
       {days.map((day, index) => (
-        <ActivityGroup key={`${day.key}-${index}`} label={day.label}>
+        <ActivityGroup
+          collapsible={collapsibleGroups}
+          key={`${day.key}-${index}`}
+          label={day.label}
+        >
           {day.entries.map((entry) => (
             <ActivityEntryItem
               commentVariant={resolvedCommentVariant}

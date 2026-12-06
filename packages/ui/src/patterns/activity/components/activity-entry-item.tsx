@@ -4,6 +4,7 @@ import type { ReactElement, ReactNode } from 'react'
 import { ActivityComment } from '../composition/activity-comment/activity-comment'
 import { ActivityConnectorStatus } from '../composition/activity-connector-status/activity-connector-status'
 import { ActivityItem } from '../composition/activity-item/activity-item'
+import { ActivityReplies } from '../composition/activity-replies/activity-replies'
 import { ActivitySentence } from '../composition/activity-sentence/activity-sentence'
 import { ActivityTime } from '../composition/activity-time/activity-time'
 import type {
@@ -108,6 +109,27 @@ export function ActivityEntryItem<D extends ActivityDefinition>({
         framed={isCard}
         kind="comment"
         leading={leadingOf()}
+        replies={
+          entry.replies?.length ? (
+            <ActivityReplies>
+              {entry.replies.map((reply) => (
+                <ActivityEntryItem
+                  commentVariant={commentVariant}
+                  entry={{ ...reply, replies: undefined }}
+                  icons={icons}
+                  key={reply.id}
+                  locale={locale}
+                  now={now}
+                  renderBody={renderBody}
+                  renderLeading={renderLeading}
+                  renderTrailing={renderTrailing}
+                  schema={schema}
+                  timeZone={timeZone}
+                />
+              ))}
+            </ActivityReplies>
+          ) : undefined
+        }
         trailing={isCard ? undefined : trailing}
       >
         <ActivityComment

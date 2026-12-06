@@ -11,7 +11,9 @@
     { "id": "ActivityTime", "from": "@tc96/ui/patterns" },
     { "id": "ActivityComment", "from": "@tc96/ui/patterns" },
     { "id": "ActivityConnectorStatus", "from": "@tc96/ui/patterns" },
-    { "id": "ActivityComposer", "from": "@tc96/ui/patterns" }
+    { "id": "ActivityComposer", "from": "@tc96/ui/patterns" },
+    { "id": "ActivityReplies", "from": "@tc96/ui/patterns" },
+    { "id": "ActivityComposerQuote", "from": "@tc96/ui/patterns" }
   ],
   "edges": [
     {
@@ -67,6 +69,24 @@
       "child": "ActivityConnectorStatus",
       "slot": "children",
       "cardinality": "one"
+    },
+    {
+      "parent": "ActivityComposer",
+      "child": "ActivityComposerQuote",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityItem",
+      "child": "ActivityReplies",
+      "slot": "replies",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityReplies",
+      "child": "ActivityItem",
+      "slot": "children",
+      "cardinality": "many"
     },
     {
       "parent": "ActivitySentence",

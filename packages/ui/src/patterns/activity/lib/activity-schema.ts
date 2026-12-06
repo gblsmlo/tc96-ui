@@ -150,6 +150,8 @@ export interface ActivityCommentEntry extends ActivityEntryBase {
   readonly body: string
   readonly edited?: boolean
   readonly kind: 'comment'
+  /** Answers to this comment, oldest first, drawn under it; one level only, so the replies of a reply are ignored. */
+  readonly replies?: readonly ActivityCommentEntry[]
   readonly verb?: string
 }
 

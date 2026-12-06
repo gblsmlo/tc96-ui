@@ -1,12 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SingleShell1 } from '@tc96/ui/blocks/application/single-shell/single-shell-1'
+import { Separator } from '@tc96/ui/separator'
 import { withAppShell } from '../../../templates/fixtures/app-shell'
 import {
+  TaskActivity,
   TaskBody,
+  TaskChecklist,
   TaskDocumentsCard,
   TaskHeader,
   TaskProperties,
-  TaskSubtasks,
   taskBreadcrumbs,
 } from '../layout/fixtures/single-page.tsx'
 
@@ -15,7 +17,11 @@ const meta = {
     children: (
       <>
         <TaskBody />
-        <TaskSubtasks />
+        <div className="pt-4">
+          <TaskChecklist />
+        </div>
+        <Separator />
+        <TaskActivity />
       </>
     ),
     header: (
@@ -32,7 +38,6 @@ const meta = {
       breadcrumbs: taskBreadcrumbs,
       href: '/inbox',
       padded: false,
-      scrollArea: false,
     }),
   ],
   parameters: { layout: 'fullscreen' },
