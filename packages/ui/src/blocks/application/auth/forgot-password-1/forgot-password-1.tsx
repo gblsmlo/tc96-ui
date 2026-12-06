@@ -79,7 +79,7 @@ export function ForgotPassword1({
         titleRef={titleRef}
       >
         {onResend ? (
-          <div className="flex items-center justify-center gap-1 text-sm">
+          <div className="flex flex-wrap items-center gap-1 text-sm">
             <span>{labels.didNotReceive}</span>
             <Button
               className="underline"

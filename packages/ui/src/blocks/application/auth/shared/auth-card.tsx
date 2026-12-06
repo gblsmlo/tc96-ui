@@ -26,7 +26,7 @@ export interface AuthCardProps {
   errorTitle: string
   /** Content below the card, such as the link to sign up. */
   footer?: ReactNode
-  /** Brand mark rendered above the title. */
+  /** Brand mark rendered above the card, centered. */
   logo?: ReactNode
   /** Content rendered below the card, such as a terms notice. */
   notice?: ReactNode
@@ -37,9 +37,9 @@ export interface AuthCardProps {
 }
 
 /**
- * Centered page shell shared by the single-column auth blocks: a `main` with a
- * Card holding the logo, title, description, an error Alert and the content,
- * with a footer and a notice below it.
+ * Centered page shell shared by the single-column auth blocks: a `main` with
+ * the logo centered above a Card holding the left-aligned title, description,
+ * an error Alert and the content, with a footer and a notice below it.
  */
 export function AuthCard({
   alertRef,
@@ -56,11 +56,9 @@ export function AuthCard({
   return (
     <main className="flex min-h-svh items-center justify-center p-4 sm:p-6">
       <div className="flex w-full max-w-sm flex-col gap-6">
+        {logo ? <div className="flex justify-center">{logo}</div> : null}
         <Card>
-          <CardHeader className="justify-items-center text-center">
-            {logo ? (
-              <div className="mb-2 flex justify-center">{logo}</div>
-            ) : null}
+          <CardHeader>
             <CardTitle
               ref={titleRef}
               render={(props) => <h1 {...props} />}

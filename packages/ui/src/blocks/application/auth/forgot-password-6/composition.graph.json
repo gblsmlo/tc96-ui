@@ -1,0 +1,63 @@
+{
+  "block": "application/auth/forgot-password-6",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "ForgotPassword6",
+      "from": "@tc96/ui/blocks/application/auth/forgot-password-6"
+    },
+    {
+      "id": "AuthSplitLayout",
+      "from": "@tc96/ui/blocks/application/auth/shared/auth-split-layout"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/ui/button"
+    },
+    {
+      "id": "Field",
+      "from": "@tc96/ui/field"
+    },
+    {
+      "id": "Form",
+      "from": "@tc96/ui/form"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/ui/input"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "ForgotPassword6",
+      "child": "AuthSplitLayout",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Form",
+      "child": "Field",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AuthSplitLayout",
+      "child": "Form",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Field",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-auth-forgotpassword--media-panel"
+}
