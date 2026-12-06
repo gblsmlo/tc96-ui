@@ -172,7 +172,7 @@ export const WithSidebar: Story = {
     await expect(body.getBoundingClientRect().right).toBeLessThanOrEqual(
       panel.getBoundingClientRect().left,
     )
-    await expect(panel.getBoundingClientRect().width).toBe(288)
+    await expect(panel.getBoundingClientRect().width).toBe(384)
   },
 }
 

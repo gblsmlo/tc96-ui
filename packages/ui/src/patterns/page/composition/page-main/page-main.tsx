@@ -99,7 +99,7 @@ export function PageMain({
       {hasSidebar ? (
         <div
           className={cn(
-            'flex min-h-0 w-72 flex-col',
+            'flex min-h-0 w-96 flex-col',
             sidebarRows,
             sidebarColumn,
           )}

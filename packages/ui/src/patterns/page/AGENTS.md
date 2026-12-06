@@ -20,7 +20,7 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 ## Invariants
 
 - `PageMain` renders a `div`, never a `main`: the app shell's `SidebarInset` is already the page's `main`, and a second one would break the one-`main` rule. The content and the side panel scroll through `ScrollArea` (axe fails a bare `overflow-y-auto` with `scrollable-region-focusable`). The side panel is a `div`, not an `aside`, because a complementary landmark inside `main` is not top-level. Header and footer render only when passed; with only `children` it is the bare content region. The root is at least as tall as its parent (`min-h-full`), so the footer sits at the bottom of the screen when the content is short; mount it in a shell with `padded={false}`.
-- The root is a grid, not nested flex rows, so the header can choose its columns: with `headerSpan="content"` it sits above the content column only and the side panel spans the header and content rows from the top. The footer always spans every column. Row templates list only the regions present, so an absent header or footer leaves no empty gap.
+- The root is a grid, not nested flex rows, so the header can choose its columns: with `headerSpan="content"` it sits above the content column only and the side panel spans the header and content rows from the top. The footer always spans every column. The side panel is 24rem (`w-96`) wide, raised from 18rem by the owner on 2026-12-06 for every consumer, templates included. Row templates list only the regions present, so an absent header or footer leaves no empty gap.
 
 ## Styling
 

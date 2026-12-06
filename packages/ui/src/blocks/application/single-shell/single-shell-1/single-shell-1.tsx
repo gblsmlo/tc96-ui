@@ -15,13 +15,13 @@ export interface SingleShell1Props {
    * The columns the header spans. `content` keeps it above the body only, so the sidebar starts at the top; `full` crosses the sidebar. Defaults to `content`.
    */
   headerSpan?: 'full' | 'content'
-  /** Record groups beside the body, in a column of 18rem, stacked `gap-4` apart; rendered only when passed. */
+  /** Record groups beside the body, in a column of 24rem, stacked `gap-4` apart; rendered only when passed. */
   sidebar?: ReactNode
   /** The side the sidebar sits on. Defaults to `right`. */
   sidebarSide?: 'left' | 'right'
 }
 
-/** Page of one record inside an app shell: the header with the title and record properties, the body below it and the record groups in a sidebar. A centered container takes 80% of the shell content area, between 64rem and 90rem, so the side space grows with the screen and with a collapsed shell sidebar; the body stays at most `max-w-2xl` wide so its lines stay readable. Composes `PageMain`, which owns the scroll of the body and of the sidebar, so the app shell runs with `padded={false}` and `scrollArea={false}`. */
+/** Page of one record inside an app shell: the header with the title and record properties, the body below it and the record groups in a sidebar. A centered container takes 80% of the shell content area, between 72rem and 90rem, so the side space grows with the screen and with a collapsed shell sidebar; the body stays at most `max-w-2xl` wide so its lines stay readable; 72rem is the 42rem body plus the 24rem sidebar, the gap and the padding. Composes `PageMain`, which owns the scroll of the body and of the sidebar, so the app shell runs with `padded={false}` and `scrollArea={false}`. */
 export function SingleShell1({
   children,
   className,
@@ -34,7 +34,7 @@ export function SingleShell1({
   return (
     <div
       className={cn(
-        'mx-auto flex min-h-0 w-full max-w-[clamp(64rem,80%,90rem)] flex-1 flex-col px-4 py-4 md:px-6 lg:px-10',
+        'mx-auto flex min-h-0 w-full max-w-[clamp(72rem,80%,90rem)] flex-1 flex-col px-4 py-4 md:px-6 lg:px-10',
         className,
       )}
       data-slot="single-shell"
