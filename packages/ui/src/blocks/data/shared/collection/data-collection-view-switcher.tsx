@@ -1,21 +1,14 @@
 import {
-  ArrowsClockwiseIcon,
-  CopyIcon,
-  PencilSimpleIcon,
-  TrashIcon,
-} from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { MenuItem, MenuSeparator } from '@tc96/ui/menu'
+  ViewSwitcher,
+  type ViewSwitcherIcon,
+} from '@tc96/ui/patterns/view-switcher/components'
+import { type ReactNode, useMemo } from 'react'
 import {
-  ViewSwitcherCreate,
-  ViewSwitcherItem,
-  ViewSwitcherItems,
-  ViewSwitcherMenu,
-  ViewSwitcherSearch,
-} from '@tc96/ui/patterns/view-switcher/components/view-switcher'
-import { PopoverClose } from '@tc96/ui/popover'
-import { Separator } from '@tc96/ui/separator'
-import { type ReactNode, useState } from 'react'
+  createDataCollectionViewSwitcher,
+  dataCollectionSavedViewIconName,
+  dataCollectionSavedViewPrefix,
+  dataCollectionViewIconName,
+} from './data-collection-view-switcher-schema-ui'
 import {
   defaultDataCollectionLocale,
   defaultDataCollectionSavedViewLabels,
@@ -24,8 +17,6 @@ import type {
   DataCollectionSavedView,
   DataCollectionSavedViewLabels,
 } from './types'
-
-const savedViewSearchFrom = 6
 
 export interface DataCollectionViewSwitcherProps<TView extends string> {
   /** Record count of each view, shown next to the view name. */
@@ -74,7 +65,7 @@ export interface DataCollectionViewSwitcherProps<TView extends string> {
   views: readonly TView[]
 }
 
-/** View switcher of a data collection: the base views with their counts, then the saved views with create, update, rename, duplicate and delete. Composes the view switcher pattern; it never applies a saved view. */
+/** View switcher of a data collection: the base views with their counts, then the saved views with create, update, rename, duplicate and delete. A `ViewSwitcher` on the static schema of `data-collection-view-switcher-schema-ui.ts`; it never applies a saved view. */
 export function DataCollectionViewSwitcher<TView extends string>({
   counts,
   icons,
@@ -99,145 +90,104 @@ export function DataCollectionViewSwitcher<TView extends string>({
   viewLabels,
   views,
 }: Readonly<DataCollectionViewSwitcherProps<TView>>) {
-  const [query, setQuery] = useState('')
-  const labels = { ...defaultDataCollectionSavedViewLabels, ...savedViewLabels }
-  const activeSavedView = savedViews?.find((item) => item.id === savedViewId)
-  const activeLabel = activeSavedView?.label ?? viewLabels[view]
-  const needle = query.trim().toLocaleLowerCase(locale)
-  const visibleSavedViews = savedViews?.filter((item) =>
-    item.label.toLocaleLowerCase(locale).includes(needle),
+  const labels = useMemo(
+    () => ({ ...defaultDataCollectionSavedViewLabels, ...savedViewLabels }),
+    [savedViewLabels],
   )
-  const showSavedViews = Boolean(savedViews?.length) || savedViewsLoading
-  const showUpdate = Boolean(activeSavedView && modified && onSavedViewUpdate)
+  const schema = useMemo(
+    () => createDataCollectionViewSwitcher(label, labels),
+    [label, labels],
+  )
+  const activeSavedView = savedViews?.find((item) => item.id === savedViewId)
+
+  const iconMap = useMemo(() => {
+    const map: Record<string, ViewSwitcherIcon> = {}
+    for (const item of views) {
+      const node = icons?.[item]
+      if (node != null) map[dataCollectionViewIconName(item)] = () => node
+    }
+    for (const item of savedViews ?? []) {
+      const node = item.icon
+      if (node != null) {
+        map[dataCollectionSavedViewIconName(item.id)] = () => node
+      }
+    }
+    return map
+  }, [icons, savedViews, views])
+
+  const toSavedViewId = (id: string) =>
+    id.slice(dataCollectionSavedViewPrefix.length)
+  const savedViewHandler =
+    (handler: ((savedViewId: string) => void) | undefined) =>
+    (id: string, details: { group: string }) => {
+      if (details.group === 'saved') handler?.(toSavedViewId(id))
+    }
 
   return (
-    <ViewSwitcherMenu
-      icon={activeSavedView ? activeSavedView.icon : icons?.[view]}
-      label={modified ? labels.modified(activeLabel) : activeLabel}
-    >
-      {(savedViews?.length ?? 0) >= savedViewSearchFrom ? (
-        <ViewSwitcherSearch
-          label={labels.search}
-          onValueChange={setQuery}
-          placeholder={labels.searchPlaceholder}
-          value={query}
-        />
-      ) : null}
-      <ViewSwitcherItems label={label}>
-        {views.map((item) => {
-          const count = counts?.[item]
-          return (
-            <ViewSwitcherItem
-              aria-label={
-                count === undefined || !viewCountName
-                  ? undefined
-                  : viewCountName(viewLabels[item], count)
+    <ViewSwitcher
+      counts={counts}
+      formatCountLabel={
+        viewCountName
+          ? (itemLabel, count) => viewCountName(itemLabel, Number(count))
+          : undefined
+      }
+      formatOptionsLabel={labels.options}
+      formatTriggerLabel={(itemLabel, isModified) =>
+        isModified ? labels.modified(itemLabel) : itemLabel
+      }
+      formatUpdateLabel={labels.update}
+      icons={iconMap}
+      loading={{ saved: savedViewsLoading }}
+      locale={locale}
+      modified={modified}
+      onCreate={onSavedViewCreate}
+      onDelete={
+        onSavedViewDelete ? savedViewHandler(onSavedViewDelete) : undefined
+      }
+      onDuplicate={
+        onSavedViewDuplicate || onViewDuplicate
+          ? (id, details) => {
+              if (details.group === 'saved') {
+                onSavedViewDuplicate?.(toSavedViewId(id))
+              } else {
+                onViewDuplicate?.(id as TView)
               }
-              count={count}
-              icon={icons?.[item]}
-              key={item}
-              label={viewLabels[item]}
-              onSelect={() => onViewChange(item)}
-              options={
-                onViewDuplicate ? (
-                  <MenuItem onClick={() => onViewDuplicate(item)}>
-                    <CopyIcon aria-hidden="true" />
-                    {labels.duplicate}
-                  </MenuItem>
-                ) : undefined
-              }
-              optionsLabel={labels.options(viewLabels[item])}
-              selected={!activeSavedView && item === view}
-            />
-          )
-        })}
-      </ViewSwitcherItems>
-      {showSavedViews ? (
-        <>
-          <Separator />
-          <ViewSwitcherItems
-            label={labels.savedViews}
-            loading={savedViewsLoading}
-          >
-            {visibleSavedViews?.map((item) => (
-              <ViewSwitcherItem
-                icon={item.icon}
-                key={item.id}
-                label={item.label}
-                onSelect={() => onSavedViewSelect?.(item.id)}
-                options={
-                  onSavedViewRename ||
-                  onSavedViewDuplicate ||
-                  onSavedViewDelete ? (
-                    <>
-                      {onSavedViewRename ? (
-                        <MenuItem onClick={() => onSavedViewRename(item.id)}>
-                          <PencilSimpleIcon aria-hidden="true" />
-                          {labels.rename}
-                        </MenuItem>
-                      ) : null}
-                      {onSavedViewDuplicate ? (
-                        <MenuItem
-                          disabled={savedViewsPending}
-                          onClick={() => onSavedViewDuplicate(item.id)}
-                        >
-                          <CopyIcon aria-hidden="true" />
-                          {labels.duplicate}
-                        </MenuItem>
-                      ) : null}
-                      {onSavedViewDelete ? (
-                        <>
-                          {onSavedViewRename || onSavedViewDuplicate ? (
-                            <MenuSeparator />
-                          ) : null}
-                          <MenuItem
-                            onClick={() => onSavedViewDelete(item.id)}
-                            variant="destructive"
-                          >
-                            <TrashIcon aria-hidden="true" />
-                            {labels.delete}
-                          </MenuItem>
-                        </>
-                      ) : null}
-                    </>
-                  ) : undefined
-                }
-                optionsLabel={labels.options(item.label)}
-                selected={item.id === activeSavedView?.id}
-              />
-            ))}
-          </ViewSwitcherItems>
-        </>
-      ) : null}
-      {showUpdate || onSavedViewCreate ? (
-        <>
-          <Separator />
-          {showUpdate && activeSavedView ? (
-            <PopoverClose
-              data-slot="data-collection-saved-view-update"
-              onClick={onSavedViewUpdate}
-              render={
-                <Button
-                  className="w-full justify-start"
-                  disabled={savedViewsPending}
-                  size="sm"
-                  type="button"
-                  variant="ghost"
-                />
-              }
-            >
-              <ArrowsClockwiseIcon aria-hidden="true" />
-              {labels.update(activeSavedView.label)}
-            </PopoverClose>
-          ) : null}
-          {onSavedViewCreate ? (
-            <ViewSwitcherCreate
-              label={labels.create}
-              onClick={onSavedViewCreate}
-            />
-          ) : null}
-        </>
-      ) : null}
-    </ViewSwitcherMenu>
+            }
+          : undefined
+      }
+      onRename={
+        onSavedViewRename ? savedViewHandler(onSavedViewRename) : undefined
+      }
+      onUpdate={onSavedViewUpdate ? () => onSavedViewUpdate() : undefined}
+      onValueChange={(next, { group }) => {
+        if (group === 'saved') onSavedViewSelect?.(toSavedViewId(next))
+        else onViewChange(next as TView)
+      }}
+      pending={savedViewsPending}
+      schema={schema}
+      value={
+        activeSavedView
+          ? `${dataCollectionSavedViewPrefix}${activeSavedView.id}`
+          : view
+      }
+      views={{
+        saved: savedViews?.map((item) => ({
+          icon:
+            item.icon == null
+              ? undefined
+              : dataCollectionSavedViewIconName(item.id),
+          id: `${dataCollectionSavedViewPrefix}${item.id}`,
+          label: item.label,
+        })),
+        views: views.map((item) => ({
+          icon:
+            icons?.[item] == null
+              ? undefined
+              : dataCollectionViewIconName(item),
+          id: item,
+          label: viewLabels[item],
+        })),
+      }}
+    />
   )
 }

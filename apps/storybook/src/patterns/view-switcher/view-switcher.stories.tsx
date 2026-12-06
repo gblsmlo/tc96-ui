@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { MenuItem } from '@tc96/ui/menu'
 import {
   CollectionToolbar,
+  defineViewSwitcher,
+  ViewSwitcher,
   ViewSwitcherCreate,
   ViewSwitcherItem,
   ViewSwitcherItems,
@@ -27,7 +29,7 @@ import type { SwitcherVariantName } from './view-switcher-variants.ts'
 const meta = {
   args: viewSwitcherControlArgs,
   argTypes: viewSwitcherControlArgTypes,
-  component: metaComponent(ViewSwitcherMenu),
+  component: metaComponent(ViewSwitcher),
   decorators: [ViewSwitcherCanvas],
   parameters: { layout: 'fullscreen' },
   render: (args) => <ComposedViewSwitcher {...args} />,
@@ -35,6 +37,7 @@ const meta = {
     ViewSwitcherCreate,
     ViewSwitcherItem,
     ViewSwitcherItems,
+    ViewSwitcherMenu,
     ViewSwitcherSearch,
   },
   title: 'Patterns/ViewSwitcher',
@@ -51,7 +54,7 @@ export const FavoritesAbove: Story = {
     docs: {
       description: {
         story:
-          'Two `ViewSwitcherItems` in the popover: the favorites first, under their own label, then the other views after a separator. For a list long enough that the user pins the views they return to.',
+          'The two groups of the schema: Favoritos first, under its own visible label (`showLabel`), then the other views after a separator. For a list long enough that the user pins the views they return to.',
       },
     },
   },
@@ -62,7 +65,7 @@ const describe = (story: string) => ({ docs: { description: { story } } })
 
 export const ManagedViews: Story = {
   parameters: describe(
-    'The saved views of a contact list, on the [Default](?path=/story/patterns-viewswitcher--default) layout: the popover searches the views, the selected one has its options menu (favorite, duplicate, delete) and Criar nova view adds one.',
+    'The saved views of a contact list, on the [Default](?path=/story/patterns-viewswitcher--default) layout: the popover searches the views, each view has its options menu (duplicate, and delete while more than one view is left) and Criar nova view adds one.',
   ),
   render: () => (
     <ComposedViewSwitcher {...viewSwitcherControlArgs} create options search />
@@ -752,5 +755,298 @@ export const LoadingKeepsTheKnownViewSelectable: Story = {
     await userEvent.click(known)
     await expect(onSelect).toHaveBeenCalledTimes(1)
     await expectClosed()
+  },
+}
+
+const savedGroupSchema = defineViewSwitcher({
+  defaultView: 'all',
+  groups: [
+    {
+      id: 'base',
+      label: 'Views',
+      views: [
+        { id: 'all', label: 'Todas' },
+        { id: 'team', label: 'Equipe' },
+      ],
+    },
+    {
+      actions: ['rename', 'duplicate', 'delete', 'update'],
+      id: 'saved',
+      label: 'Salvas',
+      showLabel: true,
+    },
+  ],
+  labels: { empty: 'Nada encontrado' },
+  search: { label: 'Buscar', minViews: 0 },
+})
+
+const savedFixture = [{ id: 'mine', label: 'Minha fila' }]
+
+const onSchemaChange = fn()
+const onSchemaRename = fn()
+const onSchemaDelete = fn()
+const onSchemaUpdate = fn()
+
+export const SchemaSelectionNamesTheTrigger: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ViewSwitcher
+      onValueChange={onSchemaChange}
+      schema={savedGroupSchema}
+      views={{ saved: savedFixture }}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    onSchemaChange.mockClear()
+    const dialog = within(await open(canvasElement, 'Todas'))
+    await expect(dialog.getByRole('button', { name: 'Todas' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    )
+    await expect(
+      dialog.queryByRole('button', { name: 'Criar nova view' }),
+    ).toBeNull()
+    await userEvent.click(dialog.getByRole('button', { name: 'Minha fila' }))
+    await expect(onSchemaChange).toHaveBeenCalledWith('mine', {
+      group: 'saved',
+      reason: 'select',
+    })
+    await expectClosed()
+    await expect(
+      within(canvasElement).getByRole('button', { name: 'Minha fila' }),
+    ).toBeVisible()
+  },
+}
+
+export const SchemaSearchFiltersEveryGroup: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ViewSwitcher schema={savedGroupSchema} views={{ saved: savedFixture }} />
+  ),
+  play: async ({ canvasElement }) => {
+    const dialog = within(await open(canvasElement, 'Todas'))
+    await userEvent.click(dialog.getByRole('searchbox', { name: 'Buscar' }))
+    await userEvent.paste('FILA')
+    await waitFor(() =>
+      expect(dialog.queryByRole('button', { name: 'Equipe' })).toBeNull(),
+    )
+    await expect(
+      dialog.getByRole('button', { name: 'Minha fila' }),
+    ).toBeVisible()
+    await userEvent.paste('zzz')
+    await expect(await dialog.findByText('Nada encontrado')).toBeVisible()
+    await expect(dialog.queryByRole('group')).toBeNull()
+    await closeDialog()
+  },
+}
+
+export const SchemaSearchKeepsAFixedGroup: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ViewSwitcher
+      schema={defineViewSwitcher({
+        ...savedGroupSchema,
+        groups: [
+          { ...savedGroupSchema.groups[0], searchable: false },
+          savedGroupSchema.groups[1],
+        ],
+      })}
+      views={{ saved: savedFixture }}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const dialog = within(await open(canvasElement, 'Todas'))
+    await userEvent.click(dialog.getByRole('searchbox', { name: 'Buscar' }))
+    await userEvent.paste('zzz')
+    await waitFor(() =>
+      expect(dialog.queryByRole('button', { name: 'Minha fila' })).toBeNull(),
+    )
+    await expect(dialog.getByRole('button', { name: 'Equipe' })).toBeVisible()
+    await expect(dialog.queryByText('Nada encontrado')).toBeNull()
+    await closeDialog()
+  },
+}
+
+export const SchemaSearchWaitsForMinViews: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ViewSwitcher
+      schema={defineViewSwitcher({
+        ...savedGroupSchema,
+        search: { minViews: 4 },
+      })}
+      views={{ saved: savedFixture }}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const dialog = within(await open(canvasElement, 'Todas'))
+    await expect(dialog.queryByRole('searchbox')).toBeNull()
+    await closeDialog()
+  },
+}
+
+export const SchemaActionRunsWithTheViewAndCloses: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ViewSwitcher
+      onDelete={onSchemaDelete}
+      onDuplicate={fn()}
+      onRename={onSchemaRename}
+      pending
+      schema={savedGroupSchema}
+      views={{ saved: savedFixture }}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    onSchemaRename.mockClear()
+    const dialog = within(await open(canvasElement, 'Todas'))
+    await expect(
+      dialog.queryByRole('button', { name: 'Opções de Todas' }),
+    ).toBeNull()
+    await userEvent.click(
+      dialog.getByRole('button', { name: 'Opções de Minha fila' }),
+    )
+    const menu = within(await screen.findByRole('menu'))
+    await expect(
+      menu.getAllByRole('menuitem').map((item) => item.textContent),
+    ).toEqual(['Renomear', 'Duplicar', 'Excluir'])
+    await expect(menu.getByRole('separator')).toBeInTheDocument()
+    await expect(
+      menu.getByRole('menuitem', { name: 'Duplicar' }),
+    ).toHaveAttribute('aria-disabled', 'true')
+    await userEvent.click(menu.getByRole('menuitem', { name: 'Renomear' }))
+    await expect(onSchemaRename).toHaveBeenCalledWith('mine', {
+      group: 'saved',
+    })
+    await expectClosed()
+  },
+}
+
+export const SchemaActionShowsOnlyWithItsHandler: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ViewSwitcher
+      onDelete={onSchemaDelete}
+      schema={savedGroupSchema}
+      views={{ saved: savedFixture }}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    onSchemaDelete.mockClear()
+    const dialog = within(await open(canvasElement, 'Todas'))
+    await userEvent.click(
+      dialog.getByRole('button', { name: 'Opções de Minha fila' }),
+    )
+    const menu = within(await screen.findByRole('menu'))
+    await expect(
+      menu.getAllByRole('menuitem').map((item) => item.textContent),
+    ).toEqual(['Excluir'])
+    await expect(menu.queryByRole('separator')).toBeNull()
+    await userEvent.click(menu.getByRole('menuitem', { name: 'Excluir' }))
+    await expect(onSchemaDelete).toHaveBeenCalledWith('mine', {
+      group: 'saved',
+    })
+    await expectClosed()
+  },
+}
+
+export const SchemaLoadingGroupIsBusyUnderItsLabel: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ViewSwitcher loading={{ saved: true }} schema={savedGroupSchema} />
+  ),
+  play: async ({ canvasElement }) => {
+    const dialog = within(await open(canvasElement, 'Todas'))
+    const saved = dialog.getByRole('group', { name: 'Salvas' })
+    await expect(saved).toHaveAttribute('aria-busy', 'true')
+    await expect(
+      saved.querySelector('[data-slot="view-switcher-group-label"]'),
+    ).toHaveTextContent('Salvas')
+    await expect(
+      dialog.getByRole('group', { name: 'Views' }),
+    ).not.toHaveAttribute('aria-busy')
+    await closeDialog()
+  },
+}
+
+export const SchemaCountNamesTheRow: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ViewSwitcher
+      counts={{ all: 3 }}
+      formatCountLabel={(label, count) => `${label}, ${count} pessoas`}
+      onCreate={onCreate}
+      schema={savedGroupSchema}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    onCreate.mockClear()
+    const dialog = within(await open(canvasElement, 'Todas'))
+    await expect(
+      dialog.getByRole('button', { name: 'Todas, 3 pessoas' }),
+    ).toBeVisible()
+    await expect(dialog.getByRole('button', { name: 'Equipe' })).toBeVisible()
+    await userEvent.click(
+      dialog.getByRole('button', { name: 'Criar nova view' }),
+    )
+    await expect(onCreate).toHaveBeenCalledTimes(1)
+    await expectClosed()
+  },
+}
+
+const formatModified = (label: string, modified: boolean) =>
+  modified ? `${label} (modificada)` : label
+
+export const SchemaUpdateSitsBeforeCreate: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ViewSwitcher
+      defaultValue="mine"
+      formatTriggerLabel={formatModified}
+      formatUpdateLabel={(label) => `Atualizar “${label}”`}
+      modified
+      onCreate={onCreate}
+      onUpdate={onSchemaUpdate}
+      schema={savedGroupSchema}
+      views={{ saved: savedFixture }}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    onSchemaUpdate.mockClear()
+    const dialog = await open(canvasElement, 'Minha fila (modificada)')
+    const actions = [
+      ...dialog.querySelectorAll<HTMLElement>(
+        '[data-slot="view-switcher-update"], [data-slot="view-switcher-create"]',
+      ),
+    ].map((element) => element.textContent)
+    await expect(actions).toEqual(['Atualizar “Minha fila”', 'Criar nova view'])
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'Atualizar “Minha fila”' }),
+    )
+    await expect(onSchemaUpdate).toHaveBeenCalledWith('mine', {
+      group: 'saved',
+    })
+    await expectClosed()
+  },
+}
+
+export const SchemaUpdateNeedsItsGroup: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ViewSwitcher
+      defaultValue="all"
+      formatTriggerLabel={formatModified}
+      modified
+      onUpdate={onSchemaUpdate}
+      schema={savedGroupSchema}
+      views={{ saved: savedFixture }}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const dialog = await open(canvasElement, 'Todas (modificada)')
+    await expect(
+      dialog.querySelector('[data-slot="view-switcher-update"]'),
+    ).toBeNull()
+    await closeDialog()
   },
 }
