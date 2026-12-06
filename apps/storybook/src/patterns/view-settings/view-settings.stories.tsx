@@ -635,27 +635,6 @@ export const MultiChoiceChecksEachOptionAndKeepsTheMenuOpen: Story = {
   },
 }
 
-export const ToggleSwitchesOnAndKeepsTheMenuOpen: Story = {
-  tags: ['!dev', '!autodocs'],
-  render: fullMenu,
-  play: async ({ canvasElement }) => {
-    await openSettings(canvasElement)
-    const toggle = () =>
-      screen.getByRole('menuitemcheckbox', { name: 'Mostrar subtarefas' })
-    await expect(toggle()).toHaveAttribute('aria-checked', 'false')
-    await userEvent.click(toggle())
-    await waitFor(() =>
-      expect(toggle()).toHaveAttribute('aria-checked', 'true'),
-    )
-    await expect(screen.getByRole('menu')).toBeVisible()
-    await userEvent.click(toggle())
-    await waitFor(() =>
-      expect(toggle()).toHaveAttribute('aria-checked', 'false'),
-    )
-    await closeMenu()
-  },
-}
-
 export const KanbanOffersOnlyPriorityAndStatusAndEachLayoutKeepsItsGrouping: Story =
   {
     tags: ['!dev', '!autodocs'],

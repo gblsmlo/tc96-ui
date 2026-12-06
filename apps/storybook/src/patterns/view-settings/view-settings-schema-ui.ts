@@ -45,12 +45,6 @@ const organizeSection = {
         { label: propertyLabels.owner, value: 'assignee' },
       ],
     },
-    {
-      icon: 'eye',
-      id: 'showSubtasks',
-      kind: 'toggle',
-      label: 'Mostrar subtarefas',
-    },
   ],
   label: 'Organizado por',
 } as const
@@ -238,7 +232,6 @@ const layoutDefaults = {
   due: null,
   groupBy: 'none',
   priority: null,
-  showSubtasks: false,
   sort: 'due-asc',
   start: null,
   status: null,
