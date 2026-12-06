@@ -1,4 +1,38 @@
-# Worked example: the auth media panel
+# Case: auth forms
+
+Blocks that draw a sign-in, sign-up, password or one-time-code form: `login-*`, `signup-*`, `reset-password-*`, `forgot-password-*`, `magic-link-*`, `otp-*`. The block owns the fields and their state; the consumer owns the submit, the validation, the messages, the session and the routes.
+
+## Survey (adds to Step 1)
+
+- Pages of the flow: grep the app for `login`, `sign-in`, `signup`, `forgot-password`, `reset-password` routes and page components.
+- Logic of the flow: auth actions or client calls, form hooks, validators, message helpers, the session check and the redirect when signed in, the brand or media asset.
+- Every view the page shows besides the form: check inbox, refused link, success state, a second sign-in method.
+
+## Wiring rules (add to Step 4)
+
+| Prop | Consumer source |
+| --- | --- |
+| `onSubmit` | the consumer's auth action, called with the block's values |
+| `pending`, `error`, `fieldErrors` | the consumer's state, its messages helper, its validator |
+| `*Href`, `renderLink` | its real routes |
+| `media`, `logo` | its own asset or component, or left out |
+| `providers` | only its real sign-in methods, or left out |
+
+- A feature the consumer does not have (social providers, terms page, magic link, resend) is left out and reported.
+- `providers` holds the consumer's real sign-in methods (a social provider, or another method it has, such as a magic link offered from the password form), each named so the block's own wording reads right (`label: 'link por e-mail'` gives "Continuar com link por e-mail"); never bend `providerContinue` or another label to make it carry something else.
+- The block owns field state. When the consumer's form hook owns field state too, keep the hook's submit, validation and error mapping and drop its field state; the old form component is no longer mounted.
+- Every validator the old form ran (on blur, change or submit) runs in the new submit, and its message reaches the field through `fieldErrors`, with the same text. The browser's own `required` and `type="email"` checks are not a substitute: list each validator call of the old hook and point to the line that still calls it. The block's browser checks run before `onSubmit`, so for an empty or malformed value the browser's message shows instead of the consumer's: list that under behavior changes and prompt gaps.
+- The error alert keeps the consumer's title per flow through `labels.errorTitle` (or the block's key for it) when the old page had its own.
+- Behavior around the form (session check, redirect when signed in, unverified e-mail, link error alert, toasts) is kept around the block or passed through its props.
+- When the block draws the whole page, the views it does not draw need a small frame of the consumer's own that mirrors the block's panes (form column, media pane hidden below `md`).
+- A flow that is a view of another page (a magic link inside `/login`) keeps that shape: the page holds the view state and mounts one block per view, and the switch between views is a prop the block documents for it (a real sign-in method in `providers`).
+- Typical differences to list before touching tests: a field the block adds (a required confirm password), a heading level, a marker (`data-*`) or an action inside an alert that the block cannot carry, validation that moved from blur to submit.
+
+## Browser checks (add to Step 5)
+
+- At desktop width each page shows the form column and the media pane side by side; at 375 px the media pane is hidden.
+
+## Worked example: the auth media panel
 
 The media panel family is four blocks on one frame, `AuthSplitLayout`, in `blocks/auth/shared/`: `login-6` (sign in), `signup-6` (sign up), `reset-password-6` (new password from a link) and `magic-link-6` (passwordless sign in with a `sent` state). The form column reads title, error alert, form, providers, then the account switch and the optional fine print; `media` fills a rounded pane on the right from `md` up.
 
