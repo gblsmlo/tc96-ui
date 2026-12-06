@@ -5,11 +5,6 @@
     "reason": "Icon of the theme mode row (light, dark, system), not a status."
   },
   {
-    "file": "apps/storybook/src/patterns/surfaces/settings/usages/profile/theme-picker.stories.tsx",
-    "match": "CircleHalfIcon",
-    "reason": "Icon of the theme mode row (light, dark, system), not a status."
-  },
-  {
     "file": "apps/storybook/src/blocks/application/card/fixtures/card-1.ts",
     "match": "Em andamento",
     "reason": "Free badge content of CardBadgeData: the tone is a Badge variant, not a status property."
