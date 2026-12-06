@@ -1,6 +1,7 @@
 import { Button } from '@tc96/ui/button'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import { SettingsCollapsed } from '@tc96/ui/patterns/surfaces/settings/composition/settings-collapsed/settings-collapsed'
+import { SettingsFields } from '@tc96/ui/patterns/surfaces/settings/composition/settings-fields/settings-fields'
 import { SettingsRow } from '@tc96/ui/patterns/surfaces/settings/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
 import {
@@ -15,11 +16,17 @@ import { defaultSettingsCatalog5Labels } from './labels'
 import { SettingsCatalog5Skeleton } from './settings-catalog-5-skeleton'
 import type { SettingsCatalog5Action, SettingsCatalog5Props } from './types'
 
+const groupsSchema = {
+  defaults: {},
+  fields: [{ control: 'slot', id: 'groups' }],
+} as const
+
 /**
  * Project statuses section: statuses in collapsible groups, each with its icon,
- * project count and a row menu. Composes `SettingsSection`,
- * `SettingsCollapsed`, `SettingsRow` and `IconFrame`. It takes prepared data,
- * calls the handlers and never fetches, filters or stores anything.
+ * project count and a row menu, rendered in the slot of a settings schema.
+ * Composes `SettingsSection`, `SettingsFields`, `SettingsCollapsed`,
+ * `SettingsRow` and `IconFrame`. It takes prepared data, calls the handlers and
+ * never fetches, filters or stores anything.
  */
 export function SettingsCatalog5({
   error,
@@ -65,41 +72,64 @@ export function SettingsCatalog5({
       }
     >
       {loadState ?? (
-        <div>
-          {groups.map((group) => (
-            <SettingsCollapsed key={group.id} title={group.title}>
-              {group.statuses.map(
-                ({ icon: StatusIcon, id, label, projects, toneClassName }) => (
-                  <SettingsRow
-                    description={
-                      projects === undefined
-                        ? undefined
-                        : labels.projects(projects)
-                    }
-                    endSlot={
-                      onStatusAction ? (
-                        <SettingsRowActions
-                          actions={actions}
-                          label={labels.actions(label)}
-                          onAction={(action) =>
-                            onStatusAction(id, action as SettingsCatalog5Action)
+        <SettingsFields
+          schema={groupsSchema}
+          slots={{
+            groups: (
+              <div>
+                {groups.map((group) => (
+                  <SettingsCollapsed key={group.id} title={group.title}>
+                    {group.statuses.map(
+                      ({
+                        icon: StatusIcon,
+                        id,
+                        label,
+                        projects,
+                        toneClassName,
+                      }) => (
+                        <SettingsRow
+                          description={
+                            projects === undefined
+                              ? undefined
+                              : labels.projects(projects)
                           }
+                          endSlot={
+                            onStatusAction ? (
+                              <SettingsRowActions
+                                actions={actions}
+                                label={labels.actions(label)}
+                                onAction={(action) =>
+                                  onStatusAction(
+                                    id,
+                                    action as SettingsCatalog5Action,
+                                  )
+                                }
+                              />
+                            ) : undefined
+                          }
+                          key={id}
+                          startSlot={
+                            <IconFrame
+                              className={toneClassName}
+                              shape="rounded"
+                            >
+                              <StatusIcon
+                                aria-hidden="true"
+                                className="size-4"
+                              />
+                            </IconFrame>
+                          }
+                          title={label}
                         />
-                      ) : undefined
-                    }
-                    key={id}
-                    startSlot={
-                      <IconFrame className={toneClassName} shape="rounded">
-                        <StatusIcon aria-hidden="true" className="size-4" />
-                      </IconFrame>
-                    }
-                    title={label}
-                  />
-                ),
-              )}
-            </SettingsCollapsed>
-          ))}
-        </div>
+                      ),
+                    )}
+                  </SettingsCollapsed>
+                ))}
+              </div>
+            ),
+          }}
+          value={groupsSchema.defaults}
+        />
       )}
     </SettingsSection>
   )

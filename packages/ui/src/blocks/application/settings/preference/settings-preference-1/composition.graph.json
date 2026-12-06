@@ -7,7 +7,7 @@
       "from": "@tc96/ui/blocks/application/settings/preference/settings-preference-1"
     },
     {
-      "id": "SettingsRow",
+      "id": "SettingsFields",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -17,19 +17,9 @@
     {
       "id": "SettingsSectionHeader",
       "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "Switch",
-      "from": "@tc96/ui/switch"
     }
   ],
   "edges": [
-    {
-      "parent": "SettingsSection",
-      "child": "SettingsRow",
-      "slot": "children",
-      "cardinality": "one"
-    },
     {
       "parent": "SettingsPreference1",
       "child": "SettingsSection",
@@ -43,10 +33,10 @@
       "cardinality": "one"
     },
     {
-      "parent": "SettingsRow",
-      "child": "Switch",
-      "slot": "endSlot",
-      "cardinality": "one"
+      "parent": "SettingsSection",
+      "child": "SettingsFields",
+      "slot": "children",
+      "cardinality": "many"
     }
   ],
   "reference": "blocks-application-settings-preference--interface"

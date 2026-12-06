@@ -1,5 +1,6 @@
 import { Badge } from '@tc96/ui/badge'
 import { Button } from '@tc96/ui/button'
+import { SettingsFields } from '@tc96/ui/patterns/surfaces/settings/composition/settings-fields/settings-fields'
 import { SettingsRow } from '@tc96/ui/patterns/surfaces/settings/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
 import {
@@ -69,9 +70,11 @@ function ControlRow({
 
 /**
  * Privacy section: controls rendered as rows, each with a switch or an action button,
- * and an optional Pro or Beta badge. Composes `SettingsSection`, `SettingsRow`,
- * `Switch`, `Button` and `Badge`. It takes prepared data, calls the handlers
- * and never fetches, filters or stores anything.
+ * and an optional Pro or Beta badge. Plain switch rows come from a settings
+ * schema; rows with a badge or a button stay as `SettingsRow` slots. Composes
+ * `SettingsSection`, `SettingsFields`, `SettingsRow`, `Switch`, `Button` and
+ * `Badge`. It takes prepared data, calls the handlers and never fetches, filters
+ * or stores anything.
  */
 export function SettingsSecurity1({
   error,
@@ -91,6 +94,39 @@ export function SettingsSecurity1({
     pending,
     skeleton: <SettingsSecurity1Skeleton />,
   })
+  const isPlainSwitch = (control: SettingsSecurity1Control) =>
+    control.actionLabel === undefined && control.plan === undefined
+  const schema = {
+    defaults: Object.fromEntries(
+      controls
+        .filter(isPlainSwitch)
+        .map((control) => [control.id, control.checked ?? false]),
+    ),
+    fields: controls.map((control) =>
+      isPlainSwitch(control)
+        ? ({
+            control: 'switch',
+            description: control.description,
+            id: control.id,
+            title: control.title,
+          } as const)
+        : ({ control: 'slot', id: control.id } as const),
+    ),
+  }
+  const slots = Object.fromEntries(
+    controls
+      .filter((control) => !isPlainSwitch(control))
+      .map((control) => [
+        control.id,
+        <ControlRow
+          control={control}
+          key={control.id}
+          labels={labels}
+          onAction={onAction}
+          onCheckedChange={onCheckedChange}
+        />,
+      ]),
+  )
 
   return (
     <SettingsSection
@@ -104,16 +140,14 @@ export function SettingsSecurity1({
         </SettingsSectionHeader>
       }
     >
-      {loadState ??
-        controls.map((control) => (
-          <ControlRow
-            control={control}
-            key={control.id}
-            labels={labels}
-            onAction={onAction}
-            onCheckedChange={onCheckedChange}
-          />
-        ))}
+      {loadState ?? (
+        <SettingsFields
+          onValueChange={(next, { id }) => onCheckedChange?.(id, next[id])}
+          schema={schema}
+          slots={slots}
+          value={schema.defaults}
+        />
+      )}
     </SettingsSection>
   )
 }

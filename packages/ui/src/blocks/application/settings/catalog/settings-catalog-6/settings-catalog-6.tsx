@@ -9,6 +9,7 @@ import {
 import { Button } from '@tc96/ui/button'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import { SettingsCollapsed } from '@tc96/ui/patterns/surfaces/settings/composition/settings-collapsed/settings-collapsed'
+import { SettingsFields } from '@tc96/ui/patterns/surfaces/settings/composition/settings-fields/settings-fields'
 import { SettingsRow } from '@tc96/ui/patterns/surfaces/settings/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
 import {
@@ -30,6 +31,11 @@ import type {
   SettingsCatalog6Props,
 } from './types'
 
+const actionsSchema = {
+  defaults: {},
+  fields: [{ control: 'slot', id: 'stages' }],
+} as const
+
 const actionTypeIcons: Record<SettingsCatalog6ActionType, Icon> = {
   call: PhoneIcon,
   email: EnvelopeSimpleIcon,
@@ -41,9 +47,11 @@ const actionTypeIcons: Record<SettingsCatalog6ActionType, Icon> = {
 /**
  * Next actions section: the required actions of each open stage, each with a
  * required switch and a row menu, plus a switch that blocks stage changes while
- * required actions are open. Composes `SettingsSection`, `SettingsCollapsed`,
- * `SettingsRow`, `IconFrame` and `Switch`. It takes prepared data, calls the
- * handlers and never fetches, filters or stores anything.
+ * required actions are open. The switch is built from a settings schema and the
+ * stages go in its slot. Composes `SettingsSection`, `SettingsFields`,
+ * `SettingsCollapsed`, `SettingsRow`, `IconFrame` and `Switch`. It takes
+ * prepared data, calls the handlers and never fetches, filters or stores
+ * anything.
  */
 export function SettingsCatalog6({
   error,
@@ -70,6 +78,17 @@ export function SettingsCatalog6({
     { id: 'edit', label: labels.edit },
     { destructive: true, id: 'delete', label: labels.delete },
   ]
+  const gatesSchema = {
+    defaults: { blockStageChanges },
+    fields: [
+      {
+        control: 'switch',
+        description: labels.blockStageChangesDescription,
+        id: 'blockStageChanges',
+        title: labels.blockStageChanges,
+      },
+    ],
+  } as const
 
   return (
     <div
@@ -83,16 +102,12 @@ export function SettingsCatalog6({
         }
       >
         {loadState ?? (
-          <SettingsRow
-            description={labels.blockStageChangesDescription}
-            endSlot={
-              <Switch
-                aria-label={labels.blockStageChanges}
-                checked={blockStageChanges}
-                onCheckedChange={onBlockStageChangesChange}
-              />
+          <SettingsFields
+            onValueChange={(next) =>
+              onBlockStageChangesChange?.(next.blockStageChanges)
             }
-            title={labels.blockStageChanges}
+            schema={gatesSchema}
+            value={gatesSchema.defaults}
           />
         )}
       </SettingsSection>
@@ -122,67 +137,75 @@ export function SettingsCatalog6({
               title={labels.emptyTitle}
             />
           ) : (
-            <div>
-              {stages.map((stage) => (
-                <SettingsCollapsed
-                  key={stage.id}
-                  title={labels.leaving(stage.name)}
-                >
-                  {stage.actions.length === 0 ? (
-                    <Text
-                      foreground="muted"
-                      render={<p className="py-3" />}
-                      size="sm"
-                    >
-                      {labels.emptyStage}
-                    </Text>
-                  ) : (
-                    stage.actions.map((action) => {
-                      const ActionIcon = actionTypeIcons[action.type]
+            <SettingsFields
+              schema={actionsSchema}
+              slots={{
+                stages: (
+                  <div>
+                    {stages.map((stage) => (
+                      <SettingsCollapsed
+                        key={stage.id}
+                        title={labels.leaving(stage.name)}
+                      >
+                        {stage.actions.length === 0 ? (
+                          <Text
+                            foreground="muted"
+                            render={<p className="py-3" />}
+                            size="sm"
+                          >
+                            {labels.emptyStage}
+                          </Text>
+                        ) : (
+                          stage.actions.map((action) => {
+                            const ActionIcon = actionTypeIcons[action.type]
 
-                      return (
-                        <SettingsRow
-                          description={labels.actionType(action.type)}
-                          endSlot={
-                            <>
-                              <Switch
-                                aria-label={labels.required(action.title)}
-                                checked={action.required}
-                                onCheckedChange={(checked) =>
-                                  onRequiredChange?.(action.id, checked)
+                            return (
+                              <SettingsRow
+                                description={labels.actionType(action.type)}
+                                endSlot={
+                                  <>
+                                    <Switch
+                                      aria-label={labels.required(action.title)}
+                                      checked={action.required}
+                                      onCheckedChange={(checked) =>
+                                        onRequiredChange?.(action.id, checked)
+                                      }
+                                    />
+                                    {onNextActionAction ? (
+                                      <SettingsRowActions
+                                        actions={actions}
+                                        label={labels.actions(action.title)}
+                                        onAction={(item) =>
+                                          onNextActionAction(
+                                            action.id,
+                                            item as SettingsCatalog6Action,
+                                          )
+                                        }
+                                      />
+                                    ) : null}
+                                  </>
                                 }
+                                key={action.id}
+                                startSlot={
+                                  <IconFrame shape="rounded">
+                                    <ActionIcon
+                                      aria-hidden="true"
+                                      className="size-4 text-muted-foreground"
+                                    />
+                                  </IconFrame>
+                                }
+                                title={action.title}
                               />
-                              {onNextActionAction ? (
-                                <SettingsRowActions
-                                  actions={actions}
-                                  label={labels.actions(action.title)}
-                                  onAction={(item) =>
-                                    onNextActionAction(
-                                      action.id,
-                                      item as SettingsCatalog6Action,
-                                    )
-                                  }
-                                />
-                              ) : null}
-                            </>
-                          }
-                          key={action.id}
-                          startSlot={
-                            <IconFrame shape="rounded">
-                              <ActionIcon
-                                aria-hidden="true"
-                                className="size-4 text-muted-foreground"
-                              />
-                            </IconFrame>
-                          }
-                          title={action.title}
-                        />
-                      )
-                    })
-                  )}
-                </SettingsCollapsed>
-              ))}
-            </div>
+                            )
+                          })
+                        )}
+                      </SettingsCollapsed>
+                    ))}
+                  </div>
+                ),
+              }}
+              value={actionsSchema.defaults}
+            />
           )}
         </SettingsSection>
       )}

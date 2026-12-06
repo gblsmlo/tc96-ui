@@ -49,6 +49,10 @@
     {
       "id": "SettingsSectionHeader",
       "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsFields",
+      "from": "@tc96/ui/patterns"
     }
   ],
   "edges": [
@@ -123,6 +127,12 @@
       "child": "IconFrame",
       "slot": "startSlot",
       "cardinality": "many"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsFields",
+      "slot": "children",
+      "cardinality": "one"
     }
   ],
   "reference": "blocks-application-settings-catalog--funnel-stages"

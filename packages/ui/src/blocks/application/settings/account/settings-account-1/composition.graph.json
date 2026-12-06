@@ -11,8 +11,8 @@
       "from": "@tc96/ui/avatar"
     },
     {
-      "id": "Input",
-      "from": "@tc96/ui/input"
+      "id": "SettingsFields",
+      "from": "@tc96/ui/patterns"
     },
     {
       "id": "SettingsRow",
@@ -35,12 +35,6 @@
       "cardinality": "one"
     },
     {
-      "parent": "SettingsRow",
-      "child": "Input",
-      "slot": "endSlot",
-      "cardinality": "many"
-    },
-    {
       "parent": "SettingsSection",
       "child": "SettingsRow",
       "slot": "children",
@@ -56,6 +50,12 @@
       "parent": "SettingsSection",
       "child": "SettingsSectionHeader",
       "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsFields",
+      "slot": "children",
       "cardinality": "one"
     }
   ],
