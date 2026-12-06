@@ -203,7 +203,7 @@ export const tasksLabelsPtBR: TasksLabels = {
   emptyColumn: 'Nenhuma tarefa nesta coluna.',
   errorDescription: 'Verifique sua conexão e tente novamente.',
   errorTitle: 'Não foi possível carregar as tarefas',
-  filter: 'Filtrar',
+  filter: viewSettingsLabels.filters,
   filterAll: {
     assignee: 'Todos',
     kind: 'Todos',
@@ -227,7 +227,7 @@ export const tasksLabelsPtBR: TasksLabels = {
   groupToggle: (group, collapsed) =>
     collapsed ? `Expandir ${group}` : `Recolher ${group}`,
   layout: 'Visualização',
-  layoutBy: 'Exibir como',
+  layoutBy: viewSettingsLabels.organizeBy,
   loading: 'Carregando tarefas',
   modes: {
     datatable: 'Tabela',

@@ -15,7 +15,7 @@
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "ViewSettingsSection",
+      "id": "ViewSettingsMenu",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -46,9 +46,9 @@
     },
     {
       "parent": "Inbox",
-      "child": "ViewSettingsSection",
+      "child": "ViewSettingsMenu",
       "slot": "children",
-      "cardinality": "many"
+      "cardinality": "one"
     },
     {
       "parent": "Inbox",

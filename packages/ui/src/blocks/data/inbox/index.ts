@@ -5,6 +5,15 @@ export {
   inboxKindsByCategory,
   inboxSorts,
 } from './inbox'
+export {
+  defineInboxViewSettings,
+  type InboxViewSettingsOptions,
+  inboxViewSettingsSchema,
+} from './inbox-schema-defaults'
+export type {
+  InboxViewSettingsLabels,
+  InboxViewSettingsSchema,
+} from './inbox-schema-ui'
 export type {
   InboxActionId,
   InboxCategory,

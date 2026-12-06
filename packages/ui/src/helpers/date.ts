@@ -147,7 +147,7 @@ export function parseDayOrInstant(value: unknown): CalendarDate | Date | null {
   if (value instanceof Date) return isValidDate(value) ? value : null
   const raw = String(value)
   if (DATE_ONLY_PATTERN.test(raw)) {
-    const [year, month, day] = raw.split('-').map(Number)
+    const [year = 0, month = 0, day = 0] = raw.split('-').map(Number)
     return { day, month, year }
   }
   const date = new Date(raw)

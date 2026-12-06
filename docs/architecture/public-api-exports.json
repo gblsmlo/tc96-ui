@@ -3001,10 +3001,15 @@
     "InboxReadFilter",
     "InboxReceivedFilter",
     "InboxSort",
+    "InboxViewSettingsLabels",
+    "InboxViewSettingsOptions",
+    "InboxViewSettingsSchema",
+    "defineInboxViewSettings",
     "inboxCategories",
     "inboxKinds",
     "inboxKindsByCategory",
-    "inboxSorts"
+    "inboxSorts",
+    "inboxViewSettingsSchema"
   ],
   "block:crm": [
     "Crm",
@@ -3127,8 +3132,10 @@
     "DocumentsTypeColors",
     "DocumentsUpload",
     "DocumentsView",
+    "DocumentsViewSettingsOptions",
     "DocumentsViewSettingsSchema",
     "DocumentsWrittenRecord",
+    "defineDocumentsViewSettings",
     "documentsModes",
     "documentsSorts",
     "documentsTypeOf",

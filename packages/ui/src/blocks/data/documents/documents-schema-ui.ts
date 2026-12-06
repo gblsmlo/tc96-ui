@@ -8,12 +8,11 @@ export interface DocumentsViewSettingsLabels {
   defaultSort: string
   display: string
   filters: string
-  group: string
   groupBy: string
   modes: Readonly<Record<'gallery' | 'list' | 'table', string>>
   noGrouping: string
+  organizeBy: string
   savePreference: string
-  sort: string
   sortBy: string
 }
 
@@ -54,20 +53,7 @@ export function createDocumentsViewSettings(
     ],
     sections: [
       {
-        id: 'sort',
-        items: [
-          {
-            allLabel: labels.defaultSort,
-            icon: 'sort',
-            id: 'sort',
-            kind: 'single',
-            label: labels.sortBy,
-          },
-        ],
-        label: labels.sort,
-      },
-      {
-        id: 'group',
+        id: 'layout',
         items: [
           {
             allLabel: labels.noGrouping,
@@ -76,8 +62,15 @@ export function createDocumentsViewSettings(
             kind: 'single',
             label: labels.groupBy,
           },
+          {
+            allLabel: labels.defaultSort,
+            icon: 'sort',
+            id: 'sort',
+            kind: 'single',
+            label: labels.sortBy,
+          },
         ],
-        label: labels.group,
+        label: labels.organizeBy,
       },
       {
         id: 'filters',
