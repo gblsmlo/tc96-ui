@@ -3861,5 +3861,9 @@
   "block:layout-5": [
     "Layout5",
     "Layout5Props"
+  ],
+  "block:single-shell-1": [
+    "SingleShell1",
+    "SingleShell1Props"
   ]
 }

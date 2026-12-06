@@ -9,6 +9,10 @@ export interface PageMainProps {
   className?: string
   /** Content of a `header` above the content; nothing renders when it is empty. */
   header?: ReactNode
+  /**
+   * The columns the header spans. `full` crosses the side panel; `content` keeps the header above the content only, so the side panel starts at the top. Defaults to `full`.
+   */
+  headerSpan?: 'full' | 'content'
   /** Content of a `footer` below the content; nothing renders when it is empty. */
   footer?: ReactNode
   /** Content of a panel beside the content; nothing renders when it is empty. */
@@ -17,8 +21,29 @@ export interface PageMainProps {
   sidebarSide?: 'left' | 'right'
 }
 
+const rowTemplates = {
+  both: 'grid-rows-[auto_minmax(0,1fr)_auto]',
+  footer: 'grid-rows-[minmax(0,1fr)_auto]',
+  header: 'grid-rows-[auto_minmax(0,1fr)]',
+  none: 'grid-rows-[minmax(0,1fr)]',
+} as const
+
+const columnTemplates = {
+  left: 'grid-cols-[auto_minmax(0,1fr)]',
+  none: 'grid-cols-[minmax(0,1fr)]',
+  right: 'grid-cols-[minmax(0,1fr)_auto]',
+} as const
+
+function rowTemplate(hasHeader: boolean, hasFooter: boolean): string {
+  if (hasHeader && hasFooter) return rowTemplates.both
+  if (hasHeader) return rowTemplates.header
+  if (hasFooter) return rowTemplates.footer
+  return rowTemplates.none
+}
+
 /**
  * The main region of a page inside an app shell: optional header and footer around the content, and an optional panel beside the content.
+ * It is at least as tall as its parent, so the footer sits at the bottom of the screen even when the content is short.
  * It renders no `main`, because the shell's inset already is the page's main landmark; with only `children` it is the bare content region.
  */
 export function PageMain({
@@ -26,40 +51,68 @@ export function PageMain({
   className,
   footer,
   header,
+  headerSpan = 'full',
   sidebar,
   sidebarSide = 'right',
 }: Readonly<PageMainProps>): ReactElement {
-  const panel = sidebar ? (
-    <div
-      className="flex min-h-0 w-72 shrink-0 flex-col"
-      data-slot="page-main-sidebar"
-    >
-      <ScrollArea className="min-h-0 flex-1">{sidebar}</ScrollArea>
-    </div>
-  ) : null
+  const hasHeader = Boolean(header)
+  const hasFooter = Boolean(footer)
+  const hasSidebar = Boolean(sidebar)
+  const contentColumn =
+    hasSidebar && sidebarSide === 'left' ? 'col-start-2' : 'col-start-1'
+  const sidebarColumn = sidebarSide === 'left' ? 'col-start-1' : 'col-start-2'
+  const contentRow = hasHeader ? 'row-start-2' : 'row-start-1'
+  const sidebarRows =
+    hasHeader && headerSpan === 'content' ? 'row-[1/3]' : contentRow
 
   return (
     <div
-      className={cn('flex min-h-0 min-w-0 flex-1 flex-col gap-4', className)}
+      className={cn(
+        'grid min-h-full min-w-0 flex-1 gap-4',
+        rowTemplate(hasHeader, hasFooter),
+        hasSidebar ? columnTemplates[sidebarSide] : columnTemplates.none,
+        className,
+      )}
       data-slot="page-main"
     >
-      {header ? (
-        <header className="shrink-0" data-slot="page-main-header">
+      {hasHeader ? (
+        <header
+          className={cn(
+            'row-start-1 min-w-0',
+            headerSpan === 'content' ? contentColumn : 'col-span-full',
+          )}
+          data-slot="page-main-header"
+        >
           {header}
         </header>
       ) : null}
-      <div className="flex min-h-0 flex-1 gap-4">
-        {sidebarSide === 'left' ? panel : null}
-        <div
-          className="flex min-h-0 min-w-0 flex-1 flex-col"
-          data-slot="page-main-content"
-        >
-          <ScrollArea className="min-h-0 flex-1">{children}</ScrollArea>
-        </div>
-        {sidebarSide === 'right' ? panel : null}
+      <div
+        className={cn(
+          'flex min-h-0 min-w-0 flex-col',
+          contentRow,
+          contentColumn,
+        )}
+        data-slot="page-main-content"
+      >
+        <ScrollArea className="min-h-0 flex-1">{children}</ScrollArea>
       </div>
-      {footer ? (
-        <footer className="shrink-0" data-slot="page-main-footer">
+      {hasSidebar ? (
+        <div
+          className={cn(
+            'flex min-h-0 w-96 flex-col',
+            sidebarRows,
+            sidebarColumn,
+          )}
+          data-slot="page-main-sidebar"
+        >
+          <ScrollArea className="min-h-0 flex-1">{sidebar}</ScrollArea>
+        </div>
+      ) : null}
+      {hasFooter ? (
+        <footer
+          className="col-span-full row-start-[-2] min-w-0"
+          data-slot="page-main-footer"
+        >
           {footer}
         </footer>
       ) : null}

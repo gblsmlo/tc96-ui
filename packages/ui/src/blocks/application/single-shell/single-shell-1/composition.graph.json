@@ -1,0 +1,23 @@
+{
+  "block": "application/single-shell/single-shell-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SingleShell1",
+      "from": "@tc96/ui/blocks/application/single-shell/single-shell-1"
+    },
+    {
+      "id": "PageMain",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SingleShell1",
+      "child": "PageMain",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-single-shell--default"
+}
