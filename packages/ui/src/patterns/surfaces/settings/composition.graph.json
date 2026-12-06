@@ -1,51 +1,6 @@
 {
   "pattern": "surfaces/settings",
-  "nodes": [
-    { "id": "SettingsSection", "from": "@tc96/ui/patterns" },
-    { "id": "SettingsSectionHeader", "from": "@tc96/ui/patterns" },
-    { "id": "SettingsSectionTitle", "from": "@tc96/ui/patterns" },
-    { "id": "SettingsSectionDescription", "from": "@tc96/ui/patterns" },
-    { "id": "SettingsRow", "from": "@tc96/ui/patterns" },
-    { "id": "SettingsCollapsed", "from": "@tc96/ui/patterns" }
-  ],
-  "edges": [
-    {
-      "parent": "SettingsSection",
-      "child": "SettingsSectionHeader",
-      "slot": "header",
-      "cardinality": "one"
-    },
-    {
-      "parent": "SettingsSectionHeader",
-      "child": "SettingsSectionTitle",
-      "slot": "children",
-      "cardinality": "one",
-      "provider": true
-    },
-    {
-      "parent": "SettingsSectionHeader",
-      "child": "SettingsSectionDescription",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "SettingsSection",
-      "child": "SettingsRow",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "SettingsSection",
-      "child": "SettingsCollapsed",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "SettingsCollapsed",
-      "child": "SettingsRow",
-      "slot": "children",
-      "cardinality": "many"
-    }
-  ],
+  "nodes": [{ "id": "SettingsFields", "from": "@tc96/ui/patterns" }],
+  "edges": [],
   "reference": "patterns-surfaces-settings--default"
 }
