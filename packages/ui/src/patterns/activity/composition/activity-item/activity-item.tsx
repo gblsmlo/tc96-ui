@@ -9,6 +9,7 @@ export function ActivityItem({
   framed = false,
   kind,
   leading,
+  replies,
   trailing,
   ...props
 }: Readonly<ActivityItemProps>): ReactElement {
@@ -45,6 +46,9 @@ export function ActivityItem({
         >
           {trailing}
         </div>
+      ) : null}
+      {replies ? (
+        <div className="col-span-2 col-start-2 min-w-0">{replies}</div>
       ) : null}
     </li>
   )

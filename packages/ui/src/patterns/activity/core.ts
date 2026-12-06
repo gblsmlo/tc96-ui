@@ -90,6 +90,10 @@ export interface ActivityFilterProps<D extends ActivityDefinition> {
 }
 
 export interface ActivityGroupProps extends ComponentProps<'div'> {
+  /** Turns the heading into a button that shows and hides the day; needs `label`. */
+  collapsible?: boolean
+  /** Starts a `collapsible` group open. Defaults to `true`. */
+  defaultOpen?: boolean
   /** Names the day and the list, shown as a muted heading above it; without it the group has neither. */
   label?: string
 }
@@ -102,6 +106,8 @@ export interface ActivityItemProps
   framed?: boolean
   /** Fills the 32px leading track: an `Avatar`, an `IconFrame` or an input. */
   leading?: ReactNode
+  /** The thread under the content, usually an `ActivityReplies`; it spans the content and trailing columns, so a reply's buttons line up with the comment's. */
+  replies?: ReactNode
   /** Fills the trailing column, aligned to the first line: buttons or a menu. Without it the content spans the trailing column. */
   trailing?: ReactNode
 }
@@ -162,6 +168,17 @@ export interface ActivityConnectorStatusProps<D extends ActivityDefinition>
   state: ConnectorStateIdOf<D>
 }
 
+export type ActivityRepliesProps = ComponentProps<'ol'>
+
+export interface ActivityComposerQuoteProps extends ComponentProps<'div'> {
+  /** The author of the quoted comment. */
+  actor: ReactNode
+  /** Called by the remove button; without it the quote has no button. */
+  onRemove?: () => void
+  /** Names the remove button; required with `onRemove`, since the pattern has no default copy. */
+  removeLabel?: string
+}
+
 export interface ActivityComposerProps extends useRender.ComponentProps<'div'> {
   /** Fills the 32px leading track with the avatar of who writes. */
   leading?: ReactNode
@@ -172,6 +189,8 @@ export interface ActivityFeedProps<D extends ActivityDefinition> {
   className?: string
   /** Sets the surface of the comments; the schema's `comment.variant`, then `"plain"`. */
   commentVariant?: ActivityCommentVariant
+  /** Lets each day be shown and hidden from its heading, every day starting open. */
+  collapsibleGroups?: boolean
   /** Renders the composer after the last day, usually an `ActivityComposer`. */
   composer?: ReactNode
   /** Renders a muted count after the title. */
