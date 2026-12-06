@@ -54,6 +54,7 @@ export const defaultInboxLabels: InboxLabels = {
   noDue: 'Sem vencimento',
   noDueMark: '—',
   openEntry: (title) => `Abrir ${title}`,
+  organizeBy: viewSettingsLabels.organizeBy,
   pageRange: (first, last, total) =>
     total === 0 ? '0 de 0' : `${first}–${last} de ${total}`,
   pagination: 'Paginação da Inbox',
@@ -90,7 +91,6 @@ export const defaultInboxLabels: InboxLabels = {
     count === 1 ? '1 selecionada' : `${count} selecionadas`,
   selectEntry: (title) => `Selecionar ${title}`,
   selectionActions: 'Ações das entradas selecionadas',
-  sort: 'Ordenar',
   sortBy: viewSettingsLabels.sortBy,
   sorts: {
     newest: 'Mais recentes',

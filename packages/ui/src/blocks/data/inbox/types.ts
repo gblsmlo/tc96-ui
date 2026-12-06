@@ -3,6 +3,7 @@ import type {
   DataCollectionLoadLabels,
   DataCollectionLoadProps,
 } from '../shared/collection/types'
+import type { InboxViewSettingsSchema } from './inbox-schema-ui'
 
 export type InboxCategory = 'court' | 'deadlines' | 'monitoring' | 'tasks'
 
@@ -86,6 +87,7 @@ export interface InboxLabels extends DataCollectionLoadLabels {
   noDue: string
   noDueMark: string
   openEntry: (title: string) => string
+  organizeBy: string
   pageRange: (first: number, last: number, total: number) => string
   pagination: string
   paginationButtons: CollectionPaginationButtonLabels
@@ -99,7 +101,6 @@ export interface InboxLabels extends DataCollectionLoadLabels {
   selectedCount: (count: number) => string
   selectEntry: (title: string) => string
   selectionActions: string
-  sort: string
   sortBy: string
   sorts: Record<InboxSort, string>
   title: string
@@ -182,4 +183,13 @@ export interface InboxProps extends DataCollectionLoadProps {
   sort?: InboxSort
   /** Total number of records across every page. */
   total?: number
+  /**
+   * The Exibição menu as data: the sort and the read, kind and received
+   * filters; the block maps them to `sort`, `readFilter`, `kindFilter` and
+   * `receivedFilter` and supplies their options. With a custom schema,
+   * `labels` no longer shape the menu texts. Build it with
+   * `defineInboxViewSettings`, or spread `inboxViewSettingsSchema` to change
+   * only some of it.
+   */
+  viewSettingsSchema?: InboxViewSettingsSchema
 }

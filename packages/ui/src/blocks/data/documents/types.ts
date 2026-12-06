@@ -110,7 +110,6 @@ export interface DocumentsLabels
   empty: Record<DocumentsView, string>
   emptyGroup: string
   filters: string
-  group: string
   groupBy: string
   groupings: Record<DocumentsGroupBy, string>
   groupToggle: (group: string, collapsed: boolean) => string
@@ -122,6 +121,7 @@ export interface DocumentsLabels
   noResult: string
   noSize: string
   open: string
+  organizeBy: string
   openRecord: (name: string) => string
   pageRange: (first: number, last: number, total: number) => string
   pagination: string
@@ -137,7 +137,6 @@ export interface DocumentsLabels
   selectionActions: string
   selectRecord: (name: string) => string
   share: string
-  sort: string
   sortBy: string
   sorts: Record<DocumentsSort, string>
   types: Record<DocumentsType, string>

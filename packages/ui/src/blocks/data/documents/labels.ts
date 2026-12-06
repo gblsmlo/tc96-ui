@@ -47,7 +47,6 @@ export const defaultDocumentsLabels: DocumentsLabels = {
   errorTitle: 'Não foi possível listar os documentos',
   filterCount: (label, count) => `${label} (${count})`,
   filters: viewSettingsLabels.filters,
-  group: 'Agrupar',
   groupBy: viewSettingsLabels.groupBy,
   groupings: {
     pinned: 'Fixados',
@@ -69,6 +68,7 @@ export const defaultDocumentsLabels: DocumentsLabels = {
   noSize: '—',
   open: 'Abrir',
   openRecord: (name) => `Abrir ${name}`,
+  organizeBy: viewSettingsLabels.organizeBy,
   pageRange: (first, last, total) =>
     total === 0 ? '0 de 0' : `${first}–${last} de ${total}`,
   pagination: 'Paginação de documentos',
@@ -97,7 +97,6 @@ export const defaultDocumentsLabels: DocumentsLabels = {
   selectionActions: 'Ações dos documentos selecionados',
   selectRecord: (name) => `Selecionar ${name}`,
   share: 'Visibilidade',
-  sort: 'Ordenar',
   sortBy: viewSettingsLabels.sortBy,
   sorts: {
     name: 'Nome',

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Inbox } from '@tc96/ui/blocks/data/inbox'
-import { fn } from 'storybook/test'
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
   expectBulkActionsDisabled,
   expectRecordsStayWhileReloading,
@@ -41,6 +41,40 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   name: 'Inbox',
+}
+
+const closeMenu = async () => {
+  while (screen.queryAllByRole('menu').length > 0) {
+    const open = screen.queryAllByRole('menu').length
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() =>
+      expect(screen.queryAllByRole('menu').length).toBeLessThan(open),
+    )
+  }
+}
+
+export const DisplayMenuFiltersByReadState: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Exibição' }))
+    const menu = within(await screen.findByRole('menu'))
+    await expect(menu.getByText('Organizado por')).toBeVisible()
+    await expect(menu.getByText('Filtrado por')).toBeVisible()
+    await userEvent.click(menu.getByRole('menuitem', { name: /^Leitura/ }))
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'Não lidas' }),
+    )
+    await expect(args.onReadFilterChange).toHaveBeenLastCalledWith('unread')
+    await closeMenu()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Exibição (1)' }))
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Limpar filtros' }),
+    )
+    await expect(args.onReadFilterChange).toHaveBeenLastCalledWith(null)
+    await closeMenu()
+  },
+  tags: ['!dev', '!autodocs'],
 }
 
 const [firstEntry] = items

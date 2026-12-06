@@ -14,7 +14,6 @@ import {
   disableWhileReloading,
   isDataCollectionReloading,
 } from '../shared/collection/data-collection-load-state'
-import { DataCollectionSettingsToolbar } from '../shared/collection/data-collection-settings-toolbar'
 import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
   useControllable,
@@ -29,8 +28,8 @@ import {
   inboxKindsOf,
 } from './inbox-options'
 import { createInboxSelectionActions } from './inbox-selection-actions'
-import { InboxSettings } from './inbox-settings'
 import { InboxSkeleton } from './inbox-skeleton'
+import { InboxToolbar } from './inbox-toolbar'
 import { resolveInboxLabels } from './labels'
 import type {
   InboxCategory,
@@ -60,7 +59,7 @@ const viewIcons = Object.fromEntries(
   ]),
 ) as Record<InboxView, ReactNode>
 
-/** A notification inbox as a table: the entries by category and kind, with read state, received time and due date, filters, sort, selection with Marcar como lida and cursor pages. Composes the shared data table, `ActionBar`, `CollectionPagination`, the view settings sections and `Tooltip`. Controlled: it never fetches, filters or marks entries; the app passes the page and sends each change to its server. */
+/** A notification inbox as a table: the entries by category and kind, with read state, received time and due date, filters, sort, selection with Marcar como lida and cursor pages. Composes the shared data table, `ActionBar`, `CollectionPagination`, the view settings menu and `Tooltip`. Controlled: it never fetches, filters or marks entries; the app passes the page and sends each change to its server. */
 export function Inbox({
   categories: categoriesProp,
   category: categoryProp,
@@ -93,6 +92,7 @@ export function Inbox({
   selectedIds: selectedIdsProp,
   sort: sortProp,
   total,
+  viewSettingsSchema,
 }: Readonly<InboxProps>) {
   const labels = useMemo(() => resolveInboxLabels(labelsProp), [labelsProp])
   const categories = useMemo(
@@ -141,11 +141,6 @@ export function Inbox({
     setCategory(next)
     if (kindFilter && !inboxKindsOf(next).includes(kindFilter))
       setKindFilter(null)
-  }
-  const clearFilters = () => {
-    setReadFilter(null)
-    setKindFilter(null)
-    setReceivedFilter(null)
   }
   const activeFilterCount =
     (readFilter ? 1 : 0) + (kindFilter ? 1 : 0) + (receivedFilter ? 1 : 0)
@@ -204,8 +199,9 @@ export function Inbox({
       data-category={category ?? 'all'}
       title={labels.title}
       toolbar={
-        <DataCollectionSettingsToolbar
-          activeFilterCount={activeFilterCount}
+        <InboxToolbar
+          category={category}
+          kindFilter={kindFilter}
           labels={labels}
           left={
             <DataCollectionViewSwitcher<InboxView>
@@ -221,22 +217,15 @@ export function Inbox({
               views={views}
             />
           }
-          loading={Boolean(loadState)}
-          onClearFilters={clearFilters}
-        >
-          <InboxSettings
-            category={category}
-            kindFilter={kindFilter}
-            labels={labels}
-            onKindFilterChange={setKindFilter}
-            onReadFilterChange={setReadFilter}
-            onReceivedFilterChange={setReceivedFilter}
-            onSortChange={setSort}
-            readFilter={readFilter}
-            receivedFilter={receivedFilter}
-            sort={sort}
-          />
-        </DataCollectionSettingsToolbar>
+          onKindFilterChange={setKindFilter}
+          onReadFilterChange={setReadFilter}
+          onReceivedFilterChange={setReceivedFilter}
+          onSortChange={setSort}
+          readFilter={readFilter}
+          receivedFilter={receivedFilter}
+          sort={sort}
+          viewSettingsSchema={viewSettingsSchema}
+        />
       }
     >
       {loadState ?? (

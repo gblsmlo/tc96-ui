@@ -34,7 +34,7 @@ export const defaultTasksLabels: TasksLabels = {
   emptyColumn: 'No tasks in this column.',
   errorDescription: 'Check your connection and try again.',
   errorTitle: 'Could not load the tasks',
-  filter: 'Filter',
+  filter: enVocabularyLabels.viewSettings.filters,
   filterAll: {
     assignee: 'All',
     kind: 'All',
@@ -58,7 +58,7 @@ export const defaultTasksLabels: TasksLabels = {
   groupToggle: (group, collapsed) =>
     collapsed ? `Expand ${group}` : `Collapse ${group}`,
   layout: 'Layout',
-  layoutBy: 'Show as',
+  layoutBy: enVocabularyLabels.viewSettings.organizeBy,
   loading: 'Loading tasks',
   modes: {
     datatable: 'Table',

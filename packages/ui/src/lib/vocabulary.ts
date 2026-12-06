@@ -408,6 +408,7 @@ export type ViewSettingsLabelKey =
   | 'display'
   | 'filters'
   | 'groupBy'
+  | 'organizeBy'
   | 'properties'
   | 'savePreference'
   | 'sortBy'
@@ -529,6 +530,7 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     display: 'Exibição',
     filters: 'Filtrado por',
     groupBy: 'Agrupamento',
+    organizeBy: 'Organizado por',
     properties: 'Propriedades',
     savePreference: 'Salvar preferência',
     sortBy: 'Ordenação',
@@ -636,6 +638,7 @@ export const enVocabularyLabels: VocabularyLabels = {
     display: 'Display',
     filters: 'Filtered by',
     groupBy: 'Grouping',
+    organizeBy: 'Organized by',
     properties: 'Properties',
     savePreference: 'Save preference',
     sortBy: 'Sorting',
