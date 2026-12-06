@@ -1,8 +1,5 @@
 import { FileTextIcon } from '@phosphor-icons/react'
-import {
-  createRecordProperties2Catalog,
-  RecordProperties2,
-} from '@tc96/ui/blocks/application/record-properties/record-properties-2'
+import { RecordProperties2 } from '@tc96/ui/blocks/application/record-properties/record-properties-2'
 import {
   Checklist,
   type ChecklistItem,
@@ -13,8 +10,10 @@ import { Text } from '@tc96/ui/text'
 import { useState } from 'react'
 import { documentLinks } from '../../record-group/fixtures/links.ts'
 import {
-  taskCatalogLabels,
+  taskDisplayLabels,
   taskPropertiesLabels,
+  taskPropertiesOptions,
+  taskPropertiesSchema,
   useTaskProperties,
 } from '../../record-properties/fixtures/task-properties.tsx'
 
@@ -32,8 +31,6 @@ const paragraphs = [
   'A peça segue o modelo de contestação bancária do escritório, com preliminar de inépcia da inicial pela falta do demonstrativo do débito atualizado.',
   'Depois da revisão, protocolar pelo PJe e registrar o protocolo nesta tarefa. O prazo interno é 09/12, para deixar três dias de folga.',
 ]
-
-const catalog = createRecordProperties2Catalog(taskCatalogLabels)
 
 export function TaskHeader() {
   return (
@@ -65,14 +62,14 @@ export function TaskBody() {
 }
 
 export function TaskProperties() {
-  const items = useTaskProperties('plain')
-
   return (
     <RecordProperties2
+      {...useTaskProperties()}
       ariaLabel="Propriedades da tarefa"
-      catalog={catalog}
-      items={items}
+      displayLabels={taskDisplayLabels}
       labels={taskPropertiesLabels}
+      options={taskPropertiesOptions}
+      schema={taskPropertiesSchema}
     />
   )
 }

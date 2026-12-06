@@ -1,39 +1,28 @@
+'use client'
+
+import { RecordPropertyValue } from '@tc96/ui/patterns/properties/composition/record-property-value/record-property-value'
+import type { RecordPropertiesDefinition } from '@tc96/ui/patterns/properties/core'
 import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
-import { useMemo } from 'react'
-import { defaultRecordProperties2Catalog } from './catalog'
-import { resolveRecordProperties2Labels } from './labels'
-import type {
-  RecordProperties2Catalog,
-  RecordProperties2DefaultKey,
-  RecordProperties2Item,
-  RecordProperties2Props,
-} from './types'
+import type { DefaultRecordPropertiesSchema } from '../shared/schema-ui'
+import type { RecordPropertiesProps } from '../shared/types'
+import { useRecordPropertyRows } from '../shared/use-record-property-rows'
 
-function labelOf<TKey extends string>(
-  item: RecordProperties2Item<TKey>,
-  catalog: RecordProperties2Catalog<TKey>,
-) {
-  const entry =
-    item.catalogKey === undefined ? undefined : catalog[item.catalogKey]
-  return item.label ?? entry?.label ?? item.id
-}
-
-/** Label and value rows whose labels have no icon: the catalog holds only labels, and the `plain` values keep their own icons. Each row is a `RecordGroupRow`; the consumer renders the value of every item with a property display and owns its state. A pending item shows a skeleton named by `labels.loadingValue`. */
+/** Label and value rows of a record, built from a schema: no label has an icon, and the `plain` values keep their own icons. Each row is a `RecordGroupRow` whose value is the display of the property's `kind` (`RecordPropertyValue`), or the `render` of its id; the consumer passes the value and receives the whole next value through `onValueChange`. A loading value shows a skeleton named by `labels.loadingValue`. */
 export function RecordProperties2<
-  TKey extends string = RecordProperties2DefaultKey,
->({
-  ariaLabel,
-  catalog = defaultRecordProperties2Catalog as RecordProperties2Catalog<TKey>,
-  className,
-  items,
-  labels: labelsProp,
-}: Readonly<RecordProperties2Props<TKey>>) {
-  const labels = useMemo(
-    () => resolveRecordProperties2Labels(labelsProp),
-    [labelsProp],
-  )
+  S extends RecordPropertiesDefinition = DefaultRecordPropertiesSchema,
+>(props: Readonly<RecordPropertiesProps<S>>) {
+  const {
+    ariaLabel,
+    className,
+    displayLabels,
+    icons,
+    locale,
+    readOnly,
+    timeZone,
+  } = props
+  const { labels, rows } = useRecordPropertyRows(props)
   return (
     <fieldset
       aria-label={ariaLabel}
@@ -41,21 +30,37 @@ export function RecordProperties2<
       data-slot="record-properties"
     >
       <div className="grid grid-cols-1 gap-x-8 @lg:grid-cols-2">
-        {items.map((item) => {
-          const label = labelOf(item, catalog)
+        {rows.map((row) => {
           return (
-            <RecordGroupRow key={item.id} label={label}>
-              {item.pending ? (
+            <RecordGroupRow key={row.property.id} label={row.property.label}>
+              {row.pending ? (
                 <output
                   aria-busy="true"
-                  aria-label={labels.loadingValue(label)}
+                  aria-label={labels.loadingValue(row.property.label)}
                   className="flex h-6 items-center"
                   data-slot="record-properties-pending"
                 >
                   <Skeleton className="h-4 w-24" />
                 </output>
+              ) : row.custom ? (
+                row.custom({
+                  onValueChange: (next) => row.onValueChange?.(next),
+                  property: row.property,
+                  value: row.value,
+                })
               ) : (
-                item.render()
+                <RecordPropertyValue
+                  icons={icons}
+                  labels={displayLabels}
+                  locale={locale}
+                  onValueChange={row.onValueChange}
+                  options={row.options}
+                  property={row.property}
+                  readOnly={readOnly}
+                  timeZone={timeZone}
+                  value={row.value}
+                  variant="plain"
+                />
               )}
             </RecordGroupRow>
           )

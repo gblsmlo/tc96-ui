@@ -6,7 +6,8 @@ Controlled property displays (date, date range, editable text, email, flag, icon
 
 | Folder | Holds |
 | --- | --- |
-| `composition/` | `PropertyCollection` and `assigned/` (`AssignedProperty`) |
+| `composition/` | `PropertyCollection`, `assigned/` (`AssignedProperty`) and `record-property-value/` (`RecordPropertyValue`, the display of one schema property) |
+| `lib/` | `record-properties-schema.ts`: the React-free schema contract of record properties (`defineRecordProperties`, the value types, `defaultRecordPropertiesValue`, `selectRecordProperties`), re-exported by `core.ts` and the barrel; `.specs/record-properties-schema/design.md` |
 | `display/<property>/` | one folder per display, each with its own `index.ts`; `display/index.ts` re-exports all but `phone-input/` |
 | `hooks/` | `useEntryListEditor`: the popup session (drafts, row errors, save, diff) of email and phone |
 | `shared/` | the surface, select and multi-select shells, calendar popover, tooltip, entry form, add trigger, row `fieldset` |
@@ -22,6 +23,7 @@ Import direction: `composition/` → `display/`, `shared/`; `display/<property>/
 - `checklist` imports by file path, not through the barrel: `display/date/date-property.tsx`, `display/person/person-property.tsx` (`PersonProperty`, `PersonPropertyOption`) and `display/editable-text/editable-text.tsx` (`EditableText`, `EditableTextSize`). Renaming or moving these breaks `checklist`. The path is deliberate: an import through the barrel would make the `checklist` registry item ship every file of `properties`.
 - `record-group` imports `shared/property-catalog.ts` (`PropertyIcon`) by file path, as a type, from its `core.ts`. Renaming or moving it breaks `record-group`.
 - `packages/ui/src/blocks/data/` imports `PropertyOption` from `@tc96/ui/patterns/properties/core` and the displays by file path (`display/select/select-property.tsx`, `display/person/person-property.tsx`, `display/date/date-property.tsx`).
+- `packages/ui/src/blocks/application/record-properties/` imports `composition/record-property-value/record-property-value.tsx` and `display/person/person-property.tsx` by file path, and the schema contract from `core`.
 - `packages/ui/src/patterns/index.ts` re-exports `properties/index`.
 
 ## Invariants
@@ -61,6 +63,11 @@ Editing:
 - `PhoneInput` takes the country from the number itself, even incomplete (`+551198`), before `defaultCountry`. `phoneNumberSchema` validates with the same library that formats the field; values are E.164. `PhoneProperty` shows every number through `internationalPhoneLabel` (same library, international format with country code; an unparseable value shows raw), in the label, the trigger summary and the remove button's name; the emitted value stays E.164.
 - The `TextProperty` add button unmounts on click and mounts `EditableText` with `autoFocus`, which focuses the field during the commit, so the focus starts the edit session (`EditableField` never moves focus itself). Without it the focus fell with the removed button and a Base UI dialog pulled it to its popup, so keyboard users lost their place and typing went nowhere (the `Create Contact` story kept one character in CI). `EmailProperty` with `editing="inline"` does the same for its add trigger; the `TextProperty` inline field, which is already on screen, takes no focus on mount.
 - `TextProperty` swallows a rejected clipboard promise. With the inline field the accessible name belongs to the field; a labelled `img` around it would announce the value twice.
+
+Schema:
+
+- A record properties schema holds only data (`JSON.stringify` keeps it whole): icons are names resolved through `propertyIcons` plus the `icons` prop, and an option's `appearance` points to `statusAppearance` or `priorityAppearance`; a name with no match renders no icon. `defineRecordProperties` throws on an empty or repeated id and on a repeated option value, because a bad `schema-ui.ts` is the author's bug.
+- `RecordPropertyValue` picks the display by `kind` and names it with the property's `label`. Options passed by prop (the server's people, tags, types) win over the schema's. It is read-only with `readOnly`, with the property's own `readOnly` or without `onValueChange`; `text` commits through `onCommit`, so it has no read-only flag of its own.
 
 Errors:
 

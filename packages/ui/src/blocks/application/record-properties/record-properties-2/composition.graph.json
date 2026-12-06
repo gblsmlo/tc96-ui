@@ -11,6 +11,10 @@
       "from": "@tc96/ui/patterns"
     },
     {
+      "id": "RecordPropertyValue",
+      "from": "@tc96/ui/patterns"
+    },
+    {
       "id": "Skeleton",
       "from": "@tc96/ui/skeleton"
     }
@@ -21,6 +25,12 @@
       "child": "RecordGroupRow",
       "slot": "children",
       "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupRow",
+      "child": "RecordPropertyValue",
+      "slot": "children",
+      "cardinality": "one"
     },
     {
       "parent": "RecordGroupRow",
