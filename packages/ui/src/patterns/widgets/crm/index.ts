@@ -1,7 +1,5 @@
 export type { ActivityFeedWidgetProps } from './activity-feed-widget'
 export { ActivityFeedWidget } from './activity-feed-widget'
-export type { Activity, ActivityTimelineProps } from './activity-timeline'
-export { ActivityTimeline } from './activity-timeline'
 export type {
   ContactChannelLabels,
   ContactTag,

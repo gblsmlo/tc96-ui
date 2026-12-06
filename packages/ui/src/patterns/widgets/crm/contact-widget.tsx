@@ -10,10 +10,11 @@ import { CardPanel } from '@tc96/ui/card'
 import { resolveInitials } from '@tc96/ui/helpers/initials'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
+import type { ActivityDefinition, ActivityEntry } from '../../activity/core'
 import type { AvatarStackPerson } from '../shared/avatar-stack'
 import type { WidgetExpandProps } from '../shared/expandable-list'
 import { WidgetShell } from '../shared/widget-shell'
-import { type Activity, ActivityTimeline } from './activity-timeline'
+import { WidgetActivityEntries } from './widget-activity-entries'
 
 /** Button labels of the contact channels. */
 export interface ContactChannelLabels {
@@ -38,11 +39,6 @@ export interface ContactWidgetProps
   extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
   /** Control shown beside the contact, such as a menu. */
   action?: ReactNode
-  /**
-   * Recent activity of the contact; the section is hidden when omitted and
-   * shows the empty text when it is `[]`.
-   */
-  activities?: readonly Activity[]
   /** Title of the activity section. Defaults to `Atividade recente`. */
   activitiesLabel?: string
   /**
@@ -56,16 +52,29 @@ export interface ContactWidgetProps
   email?: string
   /** Collapse settings of the activity list. */
   expand?: WidgetExpandProps
-  /** Text shown when `activities` is empty. */
+  /**
+   * Recent activity of the contact, with `at` as an ISO 8601 instant; the
+   * section is hidden when omitted and shows the empty text when it is `[]`.
+   */
+  entries?: readonly ActivityEntry[]
+  /** Text shown when `entries` is empty. */
   emptyLabel?: ReactNode
+  /** The language of the activity times; `pt-BR` by default. */
+  locale?: string
+  /** The reference instant of the relative times; without it, the time of the first render. */
+  now?: Date
   /** The contact; its label is the card title. */
   person: AvatarStackPerson
   /** Phone number; adds a `tel:` button. */
   phone?: string
   /** Job title shown under the name. */
   jobTitle?: ReactNode
+  /** Resolves the connector labels and states of the entries; none by default. */
+  schema?: ActivityDefinition
   /** Tags shown under the name. */
   tags?: readonly ContactTag[]
+  /** The IANA time zone that decides what day it is; the viewer's by default. */
+  timeZone?: string
   /**
    * Phone number for WhatsApp; adds a button that opens `wa.me` in a new tab.
    */
@@ -86,18 +95,22 @@ export function whatsappHref(phone: string): string {
 /** Card with a contact summary, channel buttons and recent activity. */
 export function ContactWidget({
   action,
-  activities,
   activitiesLabel = 'Atividade recente',
   channelLabels = defaultChannelLabels,
   className,
   company,
   email,
+  entries,
   expand,
   emptyLabel,
   jobTitle,
+  locale,
+  now,
   person,
   phone,
+  schema,
   tags,
+  timeZone,
   whatsapp,
   ...props
 }: Readonly<ContactWidgetProps>): ReactElement {
@@ -188,7 +201,7 @@ export function ContactWidget({
             ))}
           </div>
         ) : null}
-        {activities ? (
+        {entries ? (
           <div className="grid gap-3">
             <h4
               className="text-muted-foreground text-sm"
@@ -196,12 +209,15 @@ export function ContactWidget({
             >
               {activitiesLabel}
             </h4>
-            <ActivityTimeline
-              activities={activities}
+            <WidgetActivityEntries
               aria-label={activitiesLabel}
-              {...(emptyLabel === undefined ? {} : { emptyLabel })}
-              {...(expand ? { expand } : {})}
-              {...(expand ? { expand } : {})}
+              emptyLabel={emptyLabel}
+              entries={entries}
+              expand={expand}
+              locale={locale}
+              now={now}
+              schema={schema}
+              timeZone={timeZone}
             />
           </div>
         ) : null}

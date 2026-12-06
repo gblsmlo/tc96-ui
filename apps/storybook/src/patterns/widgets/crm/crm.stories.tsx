@@ -1,12 +1,13 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
 import {
+  type ActivityEntry,
   ActivityFeedWidget,
-  ActivityTimeline,
   ContactWidget,
   DealList,
   DealListItem,
   DealsWidget,
+  defineActivity,
   PipelineWidget,
 } from '@tc96/ui/patterns'
 import { expect, fn, userEvent, within } from 'storybook/test'
@@ -17,6 +18,7 @@ import {
   crmControlArgs,
   crmControlArgTypes,
 } from './crm-controls.ts'
+import { activityClock } from './crm-data.tsx'
 import {
   BareDeals,
   ComposedCrm,
@@ -65,23 +67,31 @@ const twoDeals = [
   },
 ]
 
-const twoActivities = [
+const twoActivities: ActivityEntry[] = [
   {
-    description: 'Discussed renewal terms.',
-    icon: <svg aria-hidden="true" />,
+    actor: { id: 'ana', kind: 'person', label: 'Ana Martins' },
+    at: '2026-06-12T13:00:00.000Z',
     id: 'call',
-    person: { id: 'ana', label: 'Ana Martins' },
-    timeLabel: '2h ago',
-    title: 'called Acme Corp',
-    tone: 'success' as const,
+    kind: 'action',
+    object: 'Acme Corp',
+    verb: 'called',
   },
   {
+    actor: { id: 'gabriel', kind: 'person', label: 'Gabriel Melo' },
+    at: '2026-06-11T10:00:00.000Z',
     id: 'mail',
-    person: { id: 'gabriel', label: 'Gabriel Melo' },
-    timeLabel: 'Yesterday',
-    title: 'sent a proposal',
+    kind: 'action',
+    subject: 'a proposal',
+    verb: 'sent',
   },
 ]
+
+const mailSchema = defineActivity({
+  connectors: [{ icon: 'email', id: 'gmail', label: 'Gmail' }],
+  connectorStates: [{ category: 'done', id: 'sent', label: 'Sent' }],
+  labels: { empty: 'No activity', filter: 'Filter', title: 'Activity' },
+  version: 1,
+})
 
 const wideCanvas: Decorator = (Story) => (
   <div className="w-full max-w-xl">
@@ -104,7 +114,6 @@ const meta = {
   render: (args) => <ComposedCrm {...args} />,
   subcomponents: {
     ActivityFeedWidget,
-    ActivityTimeline,
     ContactWidget,
     DealList,
     DealListItem,
@@ -213,11 +222,31 @@ export const RecentCustomerActivity: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => <RecentActivity />,
   play: async ({ canvasElement }) => {
-    const list = within(canvasElement).getByRole('list', {
+    const list = within(canvasElement).getByRole('group', {
       name: 'Recent activity',
     })
     await expect(list).toHaveTextContent('Ana Martins called Acme Corp')
-    await expect(list).toHaveTextContent('2 days ago')
+    await expect(list).toHaveTextContent(
+      'Marina Souza booked a demo with Initech',
+    )
+    await expect(list).toHaveTextContent(
+      'Ana Martins flagged Umbrella as at risk',
+    )
+  },
+}
+
+export const RecentActivityShowsTheDayOfOlderEntries: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <RecentActivity />,
+  play: async ({ canvasElement }) => {
+    const list = within(canvasElement).getByRole('group', {
+      name: 'Recent activity',
+    })
+    const times = [...list.querySelectorAll('time')]
+    await expect(times).toHaveLength(4)
+    await expect(times[0]).not.toHaveTextContent(/Jun/)
+    await expect(times[2]).toHaveTextContent(/Jun 11/)
+    await expect(times[3]).toHaveTextContent(/Jun 10/)
   },
 }
 
@@ -231,7 +260,7 @@ export const ContactCard: Story = {
     ).toHaveTextContent('Head of Operations · Acme Corp')
     await expect(canvas.getByRole('link', { name: 'Email' })).toBeVisible()
     await expect(
-      canvas.getByRole('list', { name: 'Recent activity' }),
+      canvas.getByRole('group', { name: 'Recent activity' }),
     ).toHaveTextContent('Gabriel Melo called Ana')
   },
 }
@@ -414,35 +443,67 @@ export const ActivityFeedNamesThePersonAndTime: Story = {
   decorators: [wideCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
-    <ActivityFeedWidget activities={twoActivities} title="Recent activity" />
+    <ActivityFeedWidget
+      entries={twoActivities}
+      {...activityClock}
+      title="Recent activity"
+    />
   ),
   play: async ({ canvasElement }) => {
     const items = [
-      ...canvasElement.querySelectorAll('[data-slot="activity-feed-item"]'),
+      ...canvasElement.querySelectorAll('[data-slot="activity-item"]'),
     ]
     await expect(items).toHaveLength(2)
     await expect(items[0]).toHaveTextContent('Ana Martins called Acme Corp')
-    await expect(items[0]).toHaveTextContent('Discussed renewal terms.')
-    await expect(items[0]).toHaveTextContent('2h ago')
+    await expect(items[0]).toHaveTextContent('2 hours ago')
+    await expect(items[0]?.querySelector('time')).toHaveAttribute(
+      'datetime',
+      '2026-06-12T13:00:00.000Z',
+    )
   },
 }
 
-export const ActivityFeedTonesTheIconOnlyWhenGiven: Story = {
+export const ActivityFeedDrawsEachEntryKind: Story = {
   decorators: [wideCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
-    <ActivityFeedWidget activities={twoActivities} title="Recent activity" />
+    <ActivityFeedWidget
+      entries={[
+        ...twoActivities,
+        {
+          actor: { id: 'gabriel', kind: 'person', label: 'Gabriel Melo' },
+          at: '2026-06-12T12:00:00.000Z',
+          body: 'Renewal terms agreed.',
+          id: 'note',
+          kind: 'comment',
+        },
+        {
+          at: '2026-06-12T11:00:00.000Z',
+          connector: 'gmail',
+          id: 'gmail',
+          kind: 'connector',
+          object: 'the proposal',
+          state: 'sent',
+          verb: 'sent',
+        },
+      ]}
+      schema={mailSchema}
+      {...activityClock}
+      title="Recent activity"
+    />
   ),
   play: async ({ canvasElement }) => {
-    const items = [
-      ...canvasElement.querySelectorAll('[data-slot="activity-feed-item"]'),
-    ]
+    const kinds = [
+      ...canvasElement.querySelectorAll('[data-slot="activity-item"]'),
+    ].map((item) => item.getAttribute('data-kind'))
+    await expect(kinds).toEqual(['action', 'action', 'comment', 'connector'])
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('article')).toHaveTextContent(
+      'Renewal terms agreed.',
+    )
     await expect(
-      items[0]?.querySelector('[data-slot="activity-feed-icon"]'),
-    ).toHaveClass('text-success-foreground')
-    await expect(
-      items[1]?.querySelector('[data-slot="activity-feed-icon"]'),
-    ).toBeNull()
+      canvasElement.querySelector('[data-slot="activity-connector-status"]'),
+    ).toHaveTextContent('Sent')
   },
 }
 
@@ -450,13 +511,18 @@ export const ActivityFeedIsAnOrderedList: Story = {
   decorators: [wideCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
-    <ActivityFeedWidget activities={twoActivities} title="Recent activity" />
+    <ActivityFeedWidget
+      entries={twoActivities}
+      {...activityClock}
+      title="Recent activity"
+    />
   ),
   play: async ({ canvasElement }) => {
-    await expect(
-      within(canvasElement).getByRole('list', { name: 'Recent activity' })
-        .tagName,
-    ).toBe('OL')
+    const group = within(canvasElement).getByRole('group', {
+      name: 'Recent activity',
+    })
+    await expect(group.querySelector('ol')).not.toBeNull()
+    await expect(within(group).getAllByRole('listitem')).toHaveLength(2)
   },
 }
 
@@ -540,28 +606,31 @@ export const ContactOpensWhatsAppInANewTab: Story = {
   },
 }
 
-export const ContactReusesTheTimeline: Story = {
+export const ContactReusesTheActivityParts: Story = {
   decorators: [wideCanvas],
   tags: ['!dev', '!autodocs'],
   render: () => (
     <ContactWidget
-      activities={[
+      entries={[
         {
+          actor: { id: 'ana', kind: 'person', label: 'Ana Martins' },
+          at: '2026-06-12T13:00:00.000Z',
           id: 'call',
-          person: { id: 'ana', label: 'Ana Martins' },
-          timeLabel: '2h ago',
-          title: 'called about the renewal',
+          kind: 'action',
+          object: 'about the renewal',
+          verb: 'called',
         },
       ]}
+      {...activityClock}
       person={{ id: 'ana', label: 'Ana Martins' }}
     />
   ),
   play: async ({ canvasElement }) => {
     await expect(
-      within(canvasElement).getByRole('list', { name: 'Atividade recente' }),
+      within(canvasElement).getByRole('group', { name: 'Atividade recente' }),
     ).toHaveTextContent('Ana Martins called about the renewal')
     await expect(
-      canvasElement.querySelectorAll('[data-slot="activity-feed-item"]'),
+      canvasElement.querySelectorAll('[data-slot="activity-item"]'),
     ).toHaveLength(1)
   },
 }
@@ -571,8 +640,8 @@ export const ContactEmptyActivity: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <ContactWidget
-      activities={[]}
       emptyLabel="Nenhum contato ainda"
+      entries={[]}
       person={{ id: 'joao', label: 'João Lima' }}
     />
   ),

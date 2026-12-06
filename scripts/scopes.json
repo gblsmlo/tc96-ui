@@ -1,4 +1,7 @@
 {
+  "activity": {
+    "dependents": ["widgets"]
+  },
   "collection": {
     "dependents": [
       "calendar",

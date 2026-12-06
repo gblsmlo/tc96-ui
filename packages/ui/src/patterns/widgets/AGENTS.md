@@ -10,7 +10,7 @@ Dashboard cards that show prepared numbers, lists, charts and progress, grouped 
 | `crm/`, `finance/`, `gamification/`, `productivity/` | one domain each, with its own `index.ts` barrel |
 | `types/` | `TrendDirection`, `WidgetPeriodOption`, `WidgetTone`, shared by `shared/` and the domains |
 
-Import direction: `<domain>/` → `shared/`, `types/`, and files of the same domain only (`ShareBar` from `finance/market-share-widget.tsx`, `ActivityTimeline`, `XpMeter`); `shared/` → `types/`, never a domain; no domain imports another. Recharts is used only by the three chart widgets.
+Import direction: `<domain>/` → `shared/`, `types/`, and files of the same domain only (`ShareBar` from `finance/market-share-widget.tsx`, `crm/widget-activity-entries.tsx`, `XpMeter`); `shared/` → `types/`, never a domain; no domain imports another. `crm/` also imports the `activity` pattern by file path (`../../activity/components/activity-entry-item.tsx`, `composition/activity-group/`, `hooks/use-activity-now.ts`, `lib/activity-schema.ts` and the types of `core.ts`); the registry ships those files with the `widgets` item. Recharts is used only by the three chart widgets.
 
 The pattern has no bun tests and no `test/dom.ts`; its interface tests are Storybook plays (see Verify). The folder is not split into `composition/` and `components/`; grouping by domain is the layout.
 
@@ -18,10 +18,11 @@ Six files still carry JSDoc in Portuguese (`shared/amount.tsx`, `shared/trend-in
 
 ## Dependents
 
+- `crm/activity-feed-widget.tsx` and `crm/contact-widget.tsx` draw their rows with `ActivityEntryItem` of `activity/`: renaming or moving `activity/components/activity-entry-item.tsx`, `activity/hooks/use-activity-now.ts` or `ActivityGroup` breaks them. `ActivityTimeline` and the widgets' `Activity` type left the catalog on 2026-12-06 (owner); both widgets take `entries: readonly ActivityEntry[]` plus `now`, `locale`, `timeZone` and an optional `schema` for connector entries.
 - `packages/ui/src/patterns/index.ts` re-exports `widgets/index`; the stories import from `@tc96/ui/patterns`, not by path.
 - `stats/metric-widget.tsx` and `stats/area-metric-widget.tsx` import `shared/amount`, `shared/trend-indicator` and `shared/widget-shell` by relative path; moving or renaming those files breaks the `stats` pattern.
 - `packages/registry/src/manifest.ts` and `scripts/test-patterns.ts` list `widgets`; `packages/registry/src/manifest.test.ts` asserts the path `parttens/src/widgets/index.ts`. Renaming the folder or the barrel breaks both.
-- `WidgetShell` (`shared/widget-shell.tsx`) renders `Card` from `@tc96/ui/card`; the registry item for `widgets` depends on that COSS component. `AvatarStack`, `ActivityTimeline` and `ContactWidget` import `@tc96/ui/avatar` the same way, and `ProgressRing` renders `GaugeRing` from `@tc96/ui/gauge`. The meters of `BudgetWidget`, `QuestsWidget`, `XpMeter` and `ProjectCardWidget` are `Gauge`; `RiskScoreWidget` keeps its striped scale on the Base UI `Meter`, and `ShareBar` its own columns.
+- `WidgetShell` (`shared/widget-shell.tsx`) renders `Card` from `@tc96/ui/card`; the registry item for `widgets` depends on that COSS component. `AvatarStack` and `ContactWidget` import `@tc96/ui/avatar` the same way, and `ProgressRing` renders `GaugeRing` from `@tc96/ui/gauge`. The meters of `BudgetWidget`, `QuestsWidget`, `XpMeter` and `ProjectCardWidget` are `Gauge`; `RiskScoreWidget` keeps its striped scale on the Base UI `Meter`, and `ShareBar` its own columns.
 
 ## Invariants
 
@@ -42,7 +43,7 @@ Periods and expansion:
 
 - `WidgetPeriodToggle` holds a one-item `value` array and emits only when a period is selected; clicking the active item emits nothing (tested). The six widgets with `periods` are controlled through `period` and `onPeriodChange` and put the toggle in the header: `PipelineWidget` and `BudgetWidget` drop `action` when `periods` has items, `TaskProgressWidget` moves the trend into the panel and shows it in the header only when there are no periods.
 - `ExpandableList` is the single collapse mechanism, and widgets forward `expand` to it. `AchievementsWidget` spreads `visibleCount={6}` before `expand`, so the consumer can still override it. `TransactionsWidget` keeps its own copy of the same logic with the expand props flattened and sets `data-expanded` on the shell; both copies are tested.
-- `ContactWidget` hides the activity section when `activities` is `undefined` and shows the empty `p` when it is `[]`. No widget has a loading or skeleton state.
+- `ContactWidget` hides the activity section when `entries` is `undefined` and shows the empty `p` when it is `[]`. No widget has a loading or skeleton state.
 
 Charts, time and markup:
 
@@ -50,7 +51,7 @@ Charts, time and markup:
 - `WorldClockWidget` renders every clock from one instant; without `now` it ticks every second, with `now` it never ticks. `AgendaWidget` keys events by `calendarDateKey` and `calendarProps` cannot override `mode`, `modifiers`, `onSelect` or `selected`.
 - `UpcomingEventWidget` defaults the window to 30 minutes on each side and calls `copyToClipboard(joinHref)` before `onCopy(joinHref)`.
 - `ContactWidget` builds a channel link only for a value it receives and renders it as a COSS `Button` through `render={<a />}`; WhatsApp opens with `target="_blank" rel="noreferrer"`.
-- Every avatar (`AvatarStack`, `ActivityTimeline`, `ContactWidget`) is the `@tc96/ui/avatar` `Avatar`, sized by its `--avatar-size` class (`[--avatar-size:--spacing(6)]`), never a `size-*` class, and sits in a `rounded-full border border-input bg-card` wrapper so the COSS fallback stays visible on the card. The `AvatarStack` overflow chip is not an `Avatar`: its `size-*` classes in `overflowClassNames` (`avatar-stack.tsx`) must match the `--avatar-size` of `avatarClassNames` there, or the chip and the avatars drift apart.
+- Every avatar of the widgets (`AvatarStack`, `ContactWidget`) is the `@tc96/ui/avatar` `Avatar`, sized by its `--avatar-size` class (`[--avatar-size:--spacing(6)]`), never a `size-*` class, and sits in a `rounded-full border border-input bg-card` wrapper so the COSS fallback stays visible on the card. The avatars of the activity rows come from the `activity` pattern (`ActivityLeading`) and have no wrapper. The `AvatarStack` overflow chip is not an `Avatar`: its `size-*` classes in `overflowClassNames` (`avatar-stack.tsx`) must match the `--avatar-size` of `avatarClassNames` there, or the chip and the avatars drift apart.
 - `ProgressFooter` renders the ring `empty` and omits `srLabel` when `score.value` is `null`.
 - Default labels are pt-BR strings exposed as props; the CRM, finance and productivity stories pass English labels, the gamification stories keep the defaults.
 
