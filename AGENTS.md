@@ -138,6 +138,8 @@ Before reporting a change as done, run Biome on the files you touched, `typechec
 
 - Describe a change by what the user sees, in UI language: the button label, the section title, the menu row, the story page. Write "the trigger label stays 'Exibição'", not "`labels.display` is shared".
 - Use simple, direct sentences. Do not name a prop, key or file when a UI name says the same.
+- Leave out what the request did not ask for: no "where it lives" section (path, branch, worktree) and no suggestion unrelated to the change.
+- Say each thing once: no closing summary or result line that repeats the bullets above.
 - Report in this order, one bullet per piece of information:
   - What changed: one bullet per kind of change, each as `<from> -> <to>` where it is a rename (section titles, consumer defaults, rows inside sections).
   - Verification: what ran and passed; what did not run; what failed or timed out, with the cause in one sentence (for example "the Storybook run hit the 10-minute limit because it runs every story at once").
