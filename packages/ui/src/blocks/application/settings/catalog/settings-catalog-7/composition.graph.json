@@ -31,8 +31,8 @@
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "Switch",
-      "from": "@tc96/ui/switch"
+      "id": "SettingsFields",
+      "from": "@tc96/ui/patterns"
     }
   ],
   "edges": [
@@ -49,7 +49,7 @@
       "cardinality": "one"
     },
     {
-      "parent": "SettingsSection",
+      "parent": "SettingsCatalog7",
       "child": "SettingsRow",
       "slot": "children",
       "cardinality": "one"
@@ -73,9 +73,9 @@
       "cardinality": "one"
     },
     {
-      "parent": "SettingsRow",
-      "child": "Switch",
-      "slot": "endSlot",
+      "parent": "SettingsSection",
+      "child": "SettingsFields",
+      "slot": "children",
       "cardinality": "one"
     }
   ],

@@ -7,6 +7,7 @@ import { RecordDialog } from '@tc96/ui/patterns/record-dialog/composition/record
 import { RecordDialogHeadline } from '@tc96/ui/patterns/record-dialog/composition/record-dialog/record-dialog-headline'
 import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
 import { SettingsCollapsed } from '@tc96/ui/patterns/surfaces/settings/composition/settings-collapsed/settings-collapsed'
+import { SettingsFields } from '@tc96/ui/patterns/surfaces/settings/composition/settings-fields/settings-fields'
 import { SettingsRow } from '@tc96/ui/patterns/surfaces/settings/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
 import {
@@ -26,6 +27,11 @@ import type {
   SettingsCatalog4Props,
   SettingsCatalog4Stage,
 } from './types'
+
+const phasesSchema = {
+  defaults: {},
+  fields: [{ control: 'slot', id: 'phases' }],
+} as const
 
 interface StageItemProps {
   first: boolean
@@ -172,9 +178,10 @@ function NewStageDialog({
 
 /**
  * Funnel stages section: stages grouped by phase, each with its icon, lead
- * count and a row menu, plus a dialog to create a stage. Composes
- * `SettingsSection`, `SettingsCollapsed`, `SettingsRow`, `IconFrame`,
- * `RecordDialog` and `SelectProperty`. It renders a `main` landmark. It takes prepared data, calls
+ * count and a row menu, plus a dialog to create a stage. The phases are the
+ * slot of a settings schema. Composes `SettingsSection`, `SettingsFields`,
+ * `SettingsCollapsed`, `SettingsRow`, `IconFrame`, `RecordDialog` and
+ * `SelectProperty`. It renders a `main` landmark. It takes prepared data, calls
  * the handlers and never fetches, filters or stores anything.
  */
 export function SettingsCatalog4({
@@ -219,26 +226,36 @@ export function SettingsCatalog4({
         }
       >
         {loadState ?? (
-          <div>
-            {phases.map((phase) => {
-              const group = stages.filter((stage) => stage.phase === phase.id)
-              return (
-                <SettingsCollapsed key={phase.id} title={phase.label}>
-                  {group.map((stage, index) => (
-                    <StageItem
-                      first={index === 0}
-                      key={stage.id}
-                      labels={labels}
-                      last={index === group.length - 1}
-                      onStageAction={onStageAction}
-                      phase={phase}
-                      stage={stage}
-                    />
-                  ))}
-                </SettingsCollapsed>
-              )
-            })}
-          </div>
+          <SettingsFields
+            schema={phasesSchema}
+            slots={{
+              phases: (
+                <div>
+                  {phases.map((phase) => {
+                    const group = stages.filter(
+                      (stage) => stage.phase === phase.id,
+                    )
+                    return (
+                      <SettingsCollapsed key={phase.id} title={phase.label}>
+                        {group.map((stage, index) => (
+                          <StageItem
+                            first={index === 0}
+                            key={stage.id}
+                            labels={labels}
+                            last={index === group.length - 1}
+                            onStageAction={onStageAction}
+                            phase={phase}
+                            stage={stage}
+                          />
+                        ))}
+                      </SettingsCollapsed>
+                    )
+                  })}
+                </div>
+              ),
+            }}
+            value={phasesSchema.defaults}
+          />
         )}
       </SettingsSection>
       {onStageCreate ? (

@@ -1,5 +1,6 @@
 import { Button } from '@tc96/ui/button'
 import { SettingsCollapsed } from '@tc96/ui/patterns/surfaces/settings/composition/settings-collapsed/settings-collapsed'
+import { SettingsFields } from '@tc96/ui/patterns/surfaces/settings/composition/settings-fields/settings-fields'
 import { SettingsRow } from '@tc96/ui/patterns/surfaces/settings/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
 import {
@@ -8,7 +9,6 @@ import {
   SettingsSectionTitle,
 } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section-header'
 import { StateSurface } from '@tc96/ui/patterns/surfaces/state/composition/state-surface/state-surface'
-import { Switch } from '@tc96/ui/switch'
 import { cn } from '@tc96/utils'
 import { settingsLoadState } from '../../shared/settings-load-state'
 import { SettingsRowActions } from '../../shared/settings-row-actions'
@@ -66,10 +66,10 @@ function ReasonRow({
 
 /**
  * Lost-lead reasons section: active and archived reasons with a row menu, plus
- * switches that require a reason and allow a custom one. Composes
- * `SettingsSection`, `SettingsCollapsed`, `SettingsRow` and `Switch`. It takes
- * prepared data, calls the handlers and never fetches, filters or stores
- * anything.
+ * switches that require a reason and allow a custom one, built from a settings
+ * schema. Composes `SettingsSection`, `SettingsFields`, `SettingsCollapsed` and
+ * `SettingsRow`. It takes prepared data, calls the handlers and never fetches,
+ * filters or stores anything.
  */
 export function SettingsCatalog7({
   error,
@@ -94,6 +94,23 @@ export function SettingsCatalog7({
     pending,
     skeleton: <SettingsCatalog7Skeleton />,
   })
+  const policySchema = {
+    defaults: { allowCustomReason, requireReason },
+    fields: [
+      {
+        control: 'switch',
+        description: labels.requireReasonDescription,
+        id: 'requireReason',
+        title: labels.requireReason,
+      },
+      {
+        control: 'switch',
+        description: labels.allowCustomReasonDescription,
+        id: 'allowCustomReason',
+        title: labels.allowCustomReason,
+      },
+    ],
+  } as const
 
   return (
     <div
@@ -110,30 +127,15 @@ export function SettingsCatalog7({
         }
       >
         {loadState ?? (
-          <>
-            <SettingsRow
-              description={labels.requireReasonDescription}
-              endSlot={
-                <Switch
-                  aria-label={labels.requireReason}
-                  checked={requireReason}
-                  onCheckedChange={onRequireReasonChange}
-                />
-              }
-              title={labels.requireReason}
-            />
-            <SettingsRow
-              description={labels.allowCustomReasonDescription}
-              endSlot={
-                <Switch
-                  aria-label={labels.allowCustomReason}
-                  checked={allowCustomReason}
-                  onCheckedChange={onAllowCustomReasonChange}
-                />
-              }
-              title={labels.allowCustomReason}
-            />
-          </>
+          <SettingsFields
+            onValueChange={(next, { id }) =>
+              id === 'requireReason'
+                ? onRequireReasonChange?.(next.requireReason)
+                : onAllowCustomReasonChange?.(next.allowCustomReason)
+            }
+            schema={policySchema}
+            value={policySchema.defaults}
+          />
         )}
       </SettingsSection>
       {loadState ? null : (

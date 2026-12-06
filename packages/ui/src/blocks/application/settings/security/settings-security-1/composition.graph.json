@@ -15,6 +15,10 @@
       "from": "@tc96/ui/button"
     },
     {
+      "id": "SettingsFields",
+      "from": "@tc96/ui/patterns"
+    },
+    {
       "id": "SettingsRow",
       "from": "@tc96/ui/patterns"
     },
@@ -66,6 +70,12 @@
       "parent": "SettingsRow",
       "child": "Switch",
       "slot": "endSlot",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsFields",
+      "slot": "children",
       "cardinality": "one"
     }
   ],

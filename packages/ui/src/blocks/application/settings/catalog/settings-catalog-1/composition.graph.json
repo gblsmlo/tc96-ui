@@ -29,6 +29,10 @@
     {
       "id": "StateSurface",
       "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SettingsFields",
+      "from": "@tc96/ui/patterns"
     }
   ],
   "edges": [
@@ -71,6 +75,12 @@
     {
       "parent": "SettingsSection",
       "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsFields",
       "slot": "children",
       "cardinality": "one"
     }

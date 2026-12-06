@@ -1,4 +1,58 @@
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
+import type {
+  AnySettingsSchema,
+  SettingsChangeDetails,
+  SettingsIconName,
+  SettingsSlotIdOf,
+  SettingsValue,
+} from './lib/settings-schema'
+
+export type {
+  AnySettingsSchema,
+  SettingsChangeDetails,
+  SettingsControl,
+  SettingsDefinition,
+  SettingsField,
+  SettingsFieldIdOf,
+  SettingsFieldValue,
+  SettingsIconName,
+  SettingsInputField,
+  SettingsSchema,
+  SettingsSchemaOption,
+  SettingsSelectField,
+  SettingsSlotField,
+  SettingsSlotIdOf,
+  SettingsSwitchField,
+  SettingsValue,
+  SettingsValueField,
+} from './lib/settings-schema'
+export {
+  defaultSettingsValue,
+  defineSettings,
+  restoreSettingsValue,
+} from './lib/settings-schema'
+
+export type SettingsIconMap = Readonly<Record<SettingsIconName, PhosphorIcon>>
+
+export interface SettingsFieldsProps<S extends AnySettingsSchema> {
+  className?: string
+  /** Initial value when the component keeps its own; defaults to the schema defaults. */
+  defaultValue?: SettingsValue<S>
+  /** Phosphor icons by the names the schema uses, taking precedence over the vocabulary's `propertyIcons`; an unknown name renders no icon. */
+  icons?: SettingsIconMap
+  /** Called only when a field's value differs from the current one: a switch or a select at once, an input on blur or Enter (Escape restores it). */
+  onValueChange?: (
+    next: SettingsValue<S>,
+    details: SettingsChangeDetails<S>,
+  ) => void
+  /** The rows as data: each field's title, description, icon name and control, and the defaults. */
+  schema: S
+  /** Content of each `slot` field, by field id, rendered in the field's place with no row around it; a slot with no content renders nothing. */
+  slots?: { readonly [Id in SettingsSlotIdOf<S>]?: ReactNode }
+  /** Makes the fields controlled. */
+  value?: SettingsValue<S>
+}
 
 export interface SettingsSectionProps {
   /** The rows, or groups of rows, drawn inside the card. */

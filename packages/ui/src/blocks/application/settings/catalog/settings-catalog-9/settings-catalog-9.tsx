@@ -1,6 +1,7 @@
 import { Button } from '@tc96/ui/button'
 import { IconLabelProperty } from '@tc96/ui/patterns/properties/display/icon-label/icon-label-property'
 import { SettingsCollapsed } from '@tc96/ui/patterns/surfaces/settings/composition/settings-collapsed/settings-collapsed'
+import { SettingsFields } from '@tc96/ui/patterns/surfaces/settings/composition/settings-fields/settings-fields'
 import { SettingsRow } from '@tc96/ui/patterns/surfaces/settings/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
 import {
@@ -28,6 +29,11 @@ const directionDots: Record<SettingsCatalog9Direction, string> = {
   expense: 'bg-red-700 dark:bg-red-500',
   income: 'bg-green-700 dark:bg-green-500',
 }
+
+const categoriesSchema = {
+  defaults: {},
+  fields: [{ control: 'slot', id: 'categories' }],
+} as const
 
 interface CategoryItemProps {
   archived?: boolean
@@ -151,7 +157,8 @@ function archivedRows(
 /**
  * Categories section: income and expense categories with their subcategories
  * and entry counts, active and archived. Each active category is a
- * `SettingsCollapsed` with its subcategories inside. Composes `SettingsSection`,
+ * `SettingsCollapsed` with its subcategories inside, rendered in the slot of a
+ * settings schema. Composes `SettingsSection`, `SettingsFields`,
  * `SettingsCollapsed`, `SettingsRow` and `IconLabelProperty`. It takes prepared
  * data, calls the handlers and never fetches, filters or stores anything.
  */
@@ -205,21 +212,36 @@ export function SettingsCatalog9({
             />
           ) : null}
           {categories.length > 0 || archivedCategories.length > 0 ? (
-            <div>
-              {categories.map((category) => (
-                <CategoryGroup
-                  category={category}
-                  key={category.id}
-                  labels={labels}
-                  onCategoryAction={onCategoryAction}
-                />
-              ))}
-              {archivedCategories.length > 0 ? (
-                <SettingsCollapsed defaultOpen={false} title={labels.archived}>
-                  {archivedRows(archivedCategories, labels, onCategoryAction)}
-                </SettingsCollapsed>
-              ) : null}
-            </div>
+            <SettingsFields
+              schema={categoriesSchema}
+              slots={{
+                categories: (
+                  <div>
+                    {categories.map((category) => (
+                      <CategoryGroup
+                        category={category}
+                        key={category.id}
+                        labels={labels}
+                        onCategoryAction={onCategoryAction}
+                      />
+                    ))}
+                    {archivedCategories.length > 0 ? (
+                      <SettingsCollapsed
+                        defaultOpen={false}
+                        title={labels.archived}
+                      >
+                        {archivedRows(
+                          archivedCategories,
+                          labels,
+                          onCategoryAction,
+                        )}
+                      </SettingsCollapsed>
+                    ) : null}
+                  </div>
+                ),
+              }}
+              value={categoriesSchema.defaults}
+            />
           ) : null}
         </>
       )}

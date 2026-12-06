@@ -1,9 +1,33 @@
 export * from './composition/index'
 export type {
+  AnySettingsSchema,
+  SettingsChangeDetails,
   SettingsCollapsedProps,
+  SettingsControl,
+  SettingsDefinition,
+  SettingsField,
+  SettingsFieldIdOf,
+  SettingsFieldsProps,
+  SettingsFieldValue,
+  SettingsIconMap,
+  SettingsIconName,
+  SettingsInputField,
   SettingsRowProps,
+  SettingsSchema,
+  SettingsSchemaOption,
   SettingsSectionDescriptionProps,
   SettingsSectionHeaderProps,
   SettingsSectionProps,
   SettingsSectionTitleProps,
+  SettingsSelectField,
+  SettingsSlotField,
+  SettingsSlotIdOf,
+  SettingsSwitchField,
+  SettingsValue,
+  SettingsValueField,
+} from './core'
+export {
+  defaultSettingsValue,
+  defineSettings,
+  restoreSettingsValue,
 } from './core'

@@ -407,7 +407,11 @@ test('builds the settings item depending on the ui Text and shipping no test fil
   expect(item.registryDependencies).toEqual([
     '@ui/card',
     '@ui/collapsible',
+    '@ui/input',
+    '@ui/select',
+    '@ui/switch',
     '@ui/text',
+    '@ui/vocabulary',
   ])
   expect(paths.some((path) => path.startsWith('elements/'))).toBe(false)
   expect(paths).toContain('patterns/surfaces/settings/index.ts')

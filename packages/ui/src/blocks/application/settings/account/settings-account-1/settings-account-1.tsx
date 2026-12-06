@@ -1,6 +1,6 @@
 import { CameraIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
-import { Input } from '@tc96/ui/input'
+import { SettingsFields } from '@tc96/ui/patterns/surfaces/settings/composition/settings-fields/settings-fields'
 import { SettingsRow } from '@tc96/ui/patterns/surfaces/settings/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
 import {
@@ -44,9 +44,9 @@ function AvatarUploadTrigger({
 }
 
 /**
- * Profile section: an avatar upload button and the editable fields. Composes
- * the settings pattern (`SettingsSection`, `SettingsRow`) with `Avatar` and
- * `Input`; it renders no `main` landmark. It takes prepared data, calls the
+ * Profile section: an avatar upload button and the editable fields, built from
+ * a settings schema. Composes `SettingsSection`, `SettingsFields` and
+ * `SettingsRow` with `Avatar`; it renders no `main` landmark. It takes prepared data, calls the
  * handlers and never fetches, filters or stores anything.
  */
 export function SettingsAccount1({
@@ -69,6 +69,21 @@ export function SettingsAccount1({
     skeleton: <SettingsAccount1Skeleton />,
   })
 
+  const schema = {
+    defaults: Object.fromEntries(
+      fields.map((field) => [field.id, field.value]),
+    ),
+    fields: [
+      { control: 'slot', id: 'avatar' } as const,
+      ...fields.map((field) => ({
+        control: 'input' as const,
+        description: field.description,
+        id: field.id,
+        title: field.label,
+      })),
+    ],
+  }
+
   return (
     <div
       className={cn('mx-auto flex w-full max-w-2xl flex-col gap-8', className)}
@@ -84,36 +99,26 @@ export function SettingsAccount1({
         }
       >
         {loadState ?? (
-          <>
-            <SettingsRow
-              description={labels.avatarDescription}
-              endSlot={
-                <AvatarUploadTrigger
-                  initials={avatarInitials}
-                  label={labels.uploadAvatar}
-                  onClick={onUploadAvatar}
+          <SettingsFields
+            onValueChange={(next, { id }) => onFieldCommit?.(id, next[id])}
+            schema={schema}
+            slots={{
+              avatar: (
+                <SettingsRow
+                  description={labels.avatarDescription}
+                  endSlot={
+                    <AvatarUploadTrigger
+                      initials={avatarInitials}
+                      label={labels.uploadAvatar}
+                      onClick={onUploadAvatar}
+                    />
+                  }
+                  title={labels.avatarTitle}
                 />
-              }
-              title={labels.avatarTitle}
-            />
-            {fields.map((field) => (
-              <SettingsRow
-                description={field.description}
-                endSlot={
-                  <Input
-                    aria-label={field.label}
-                    className="w-56"
-                    defaultValue={field.value}
-                    onBlur={(event) =>
-                      onFieldCommit?.(field.id, event.currentTarget.value)
-                    }
-                  />
-                }
-                key={field.id}
-                title={field.label}
-              />
-            ))}
-          </>
+              ),
+            }}
+            value={schema.defaults}
+          />
         )}
       </SettingsSection>
     </div>

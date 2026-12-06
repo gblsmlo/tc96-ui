@@ -1,5 +1,6 @@
 import { Button } from '@tc96/ui/button'
 import { SettingsCollapsed } from '@tc96/ui/patterns/surfaces/settings/composition/settings-collapsed/settings-collapsed'
+import { SettingsFields } from '@tc96/ui/patterns/surfaces/settings/composition/settings-fields/settings-fields'
 import { SettingsRow } from '@tc96/ui/patterns/surfaces/settings/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/ui/patterns/surfaces/settings/composition/settings-section/settings-section'
 import {
@@ -21,6 +22,11 @@ import type {
   SettingsCatalog1Props,
   SettingsCatalog1Tag,
 } from './types'
+
+const tagsSchema = {
+  defaults: {},
+  fields: [{ control: 'slot', id: 'tags' }],
+} as const
 
 interface TagRowProps {
   labels: SettingsCatalog1Labels
@@ -96,10 +102,11 @@ function TagGroup(props: Readonly<TagRowProps>) {
 
 /**
  * Tags section: tags with their lead and task counts and their subtags, each
- * with a row menu. Each tag is a `SettingsCollapsed` with its subtags inside.
- * Composes `SettingsSection`, `SettingsCollapsed`, `SettingsRow` and
- * `StateSurface`. It takes prepared data, calls the handlers and never fetches,
- * filters or stores anything.
+ * with a row menu. Each tag is a `SettingsCollapsed` with its subtags inside,
+ * rendered in the slot of a settings schema. Composes `SettingsSection`,
+ * `SettingsFields`, `SettingsCollapsed`, `SettingsRow` and `StateSurface`. It
+ * takes prepared data, calls the handlers and never fetches, filters or stores
+ * anything.
  */
 export function SettingsCatalog1({
   error,
@@ -148,16 +155,24 @@ export function SettingsCatalog1({
             title={labels.emptyTitle}
           />
         ) : (
-          <div>
-            {tags.map((tag) => (
-              <TagGroup
-                key={tag.id}
-                labels={labels}
-                onTagAction={onTagAction}
-                tag={tag}
-              />
-            ))}
-          </div>
+          <SettingsFields
+            schema={tagsSchema}
+            slots={{
+              tags: (
+                <div>
+                  {tags.map((tag) => (
+                    <TagGroup
+                      key={tag.id}
+                      labels={labels}
+                      onTagAction={onTagAction}
+                      tag={tag}
+                    />
+                  ))}
+                </div>
+              ),
+            }}
+            value={tagsSchema.defaults}
+          />
         ))}
     </SettingsSection>
   )
