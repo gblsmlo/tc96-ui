@@ -1,6 +1,7 @@
 'use client'
 
 import { Empty, EmptyDescription } from '@tc96/ui/empty'
+import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import { ScrollArea } from '@tc96/ui/scroll-area'
 import { Separator } from '@tc96/ui/separator'
 import { Fragment, type ReactNode, useMemo, useRef, useState } from 'react'
@@ -8,7 +9,6 @@ import {
   scrollbarInsetStyle,
   useScrollbarInsets,
 } from '../../collection/shared/hooks/use-scrollbar-insets'
-
 import { projectCollection } from '../../collection/shared/lib/project-collection'
 import { skeletonKeys } from '../../collection/shared/lib/skeleton-keys'
 import type {
@@ -16,6 +16,7 @@ import type {
   CollectionGroup,
   CollectionGroupingId,
 } from '../../collection/types/collection'
+import type { CollectionViewStatusProps } from '../../collection/types/view-status'
 import { ListGroup, type ListGroupActions } from './list-group'
 import { ListRowHeadingLevelContext } from './list-row'
 import {
@@ -39,7 +40,8 @@ export interface ListViewColumn
 }
 
 /** Props of `ListView`. */
-export interface ListViewProps<TRecord> {
+export interface ListViewProps<TRecord>
+  extends CollectionViewStatusProps<ListRowSkeletonAnatomy> {
   /** The collection definition with its records and groupings. */
   collection: CollectionDefinition<TRecord>
   /**
@@ -62,8 +64,6 @@ export interface ListViewProps<TRecord> {
   separated?: boolean
   /** Text, or a function of the group, shown in an empty group. */
   emptyGroupLabel?: ReactNode | ((group: CollectionGroup<TRecord>) => ReactNode)
-  /** Shown in the empty block of an empty flat list. */
-  emptyMessage?: ReactNode
   /** Header actions of a group. */
   getGroupActions?: (
     group: CollectionGroup<TRecord>,
@@ -78,14 +78,6 @@ export interface ListViewProps<TRecord> {
   selection?: ListViewHeaderSelectProps
   /** `null` reads the collection as a flat list, with no group header or collapse. */
   grouping: CollectionGroupingId | null
-  /** Renders skeleton rows instead of the records. */
-  loading?: boolean
-  /** Shape of the skeleton row, to match the loaded row. */
-  loadingAnatomy?: ListRowSkeletonAnatomy
-  /** Skeletons per group, or for the whole list when there is no grouping. */
-  loadingCount?: number
-  /** Accessible name of the skeleton rows. */
-  loadingLabel?: string
   /** Called with the effective collapsed group ids. */
   onCollapsedGroupIdsChange?: (groupIds: readonly string[]) => void
   /** Replaces the group title. */
@@ -105,8 +97,8 @@ export function ListView<TRecord>({
   collapseEmptyGroups = false,
   defaultCollapsedGroupIds = [],
   separated = false,
-  emptyGroupLabel = 'No items in this group.',
-  emptyMessage = 'No items to show.',
+  emptyGroupLabel = viewStatusLabels.emptyGroup,
+  emptyMessage = viewStatusLabels.empty,
   getGroupActions,
   getGroupToggleLabel,
   columns,

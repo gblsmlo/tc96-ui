@@ -1,3 +1,4 @@
+import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
@@ -8,7 +9,7 @@ export interface CalendarItemSkeletonProps {
   className?: string
   /** `chip` is a single row; `block` fills its container in a column. Defaults to `chip`. */
   display?: 'block' | 'chip'
-  /** Accessible name. Defaults to `Carregando compromisso`. */
+  /** Accessible name. Defaults to `viewStatusLabels.loadingAppointment`. */
   label?: string
 }
 
@@ -16,7 +17,7 @@ export interface CalendarItemSkeletonProps {
 export function CalendarItemSkeleton({
   className,
   display = 'chip',
-  label = 'Carregando compromisso',
+  label = viewStatusLabels.loadingAppointment,
 }: CalendarItemSkeletonProps): ReactElement {
   return (
     <output

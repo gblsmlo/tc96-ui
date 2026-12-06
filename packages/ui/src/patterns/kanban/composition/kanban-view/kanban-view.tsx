@@ -4,6 +4,10 @@ import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { useCollapsedGroups } from '../../../collection/shared/hooks/use-collapsed-groups'
+import type {
+  CollectionViewLoadingProps,
+  CollectionViewSkeletonProps,
+} from '../../../collection/types/view-status'
 import type { KanbanCardSkeletonAnatomy } from '../../components/kanban-card-skeleton'
 import { KanbanColumn } from '../../components/kanban-column'
 import { KanbanColumnSelector } from '../../components/kanban-column-selector'
@@ -18,7 +22,9 @@ import type {
 } from '../../types'
 
 /** Props of `KanbanView`. */
-export interface KanbanViewProps<TCard = unknown> {
+export interface KanbanViewProps<TCard = unknown>
+  extends CollectionViewLoadingProps,
+    CollectionViewSkeletonProps<KanbanCardSkeletonAnatomy> {
   /**
    * Columns with their cards; hidden columns stay in the data but are not
    * rendered.
@@ -49,14 +55,6 @@ export interface KanbanViewProps<TCard = unknown> {
   ) => KanbanColumnActions | undefined
   /** Text shown in a column with no cards. */
   emptyGroupLabel?: ReactNode
-  /** Renders skeleton cards instead of the real ones and disables drag. */
-  loading?: boolean
-  /** Shape of the skeleton card, to match the loaded card. */
-  loadingAnatomy?: KanbanCardSkeletonAnatomy
-  /** Skeleton cards per column while loading. */
-  loadingCount?: number
-  /** Accessible name of the skeleton cards. */
-  loadingLabel?: string
   /** Hint of the column selector shown below `md`. */
   mobileColumnHint?: string
   /**

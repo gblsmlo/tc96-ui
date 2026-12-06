@@ -29,7 +29,7 @@ export interface DataGridBodyProps<TData extends RowData> {
   columnLayouts: ColumnLayouts
   columns: readonly DataGridColumn<TData>[]
   density: CollectionDensity
-  emptyMessage: string
+  emptyMessage: ReactNode
   entries: readonly BodyEntry<TData>[]
   expandable: boolean
   focusedColumnId?: string

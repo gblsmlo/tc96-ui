@@ -22,6 +22,7 @@ import type {
   CollectionGroup,
   CollectionRecordChange,
 } from '../types/collection'
+import type { CollectionViewStatusProps } from '../types/view-status'
 
 // `lazy` drops the generic signature of a layout, so the cast restores it for JSX.
 function lazyLayout<TComponent>(load: () => Promise<TComponent>): TComponent {
@@ -101,7 +102,8 @@ export type CollectionListViewProps<TRecord> = Omit<
   'collection' | 'grouping' | 'renderRecord'
 >
 
-export interface CollectionLayoutOutletProps<TRecord extends RowData> {
+export interface CollectionLayoutOutletProps<TRecord extends RowData>
+  extends Pick<CollectionViewStatusProps<never>, 'emptyMessage' | 'loading'> {
   /** The prepared records and groupings the active layout renders. */
   collection: CollectionDefinition<TRecord>
   /** Groups already projected by the consumer; when omitted they come from the active grouping. */
@@ -120,8 +122,6 @@ export interface CollectionLayoutOutletProps<TRecord extends RowData> {
   kanban?: CollectionKanbanViewProps<TRecord>
   /** Props of the list layout. */
   list?: CollectionListViewProps<TRecord>
-  /** Shows the loading state in whichever layout is active. */
-  loading?: boolean
   /** Called when a layout edits or moves a record. Return `false` to refuse the change. */
   onRecordChange?: (
     change: CollectionRecordChange<TRecord>,
@@ -154,6 +154,7 @@ function CollectionLayout<TRecord extends RowData>({
   datatable,
   gallery,
   kanban,
+  emptyMessage,
   list,
   loading,
   onRecordChange,
@@ -246,7 +247,13 @@ function CollectionLayout<TRecord extends RowData>({
       )
     }
 
-    return <DataGrid {...datagrid} loading={datagrid.loading ?? loading} />
+    return (
+      <DataGrid
+        {...datagrid}
+        emptyMessage={datagrid.emptyMessage ?? emptyMessage}
+        loading={datagrid.loading ?? loading}
+      />
+    )
   }
 
   if (preferences.layout === 'datatable') {
@@ -256,7 +263,13 @@ function CollectionLayout<TRecord extends RowData>({
       )
     }
 
-    return <DataTable {...datatable} loading={datatable.loading ?? loading} />
+    return (
+      <DataTable
+        {...datatable}
+        emptyMessage={datatable.emptyMessage ?? emptyMessage}
+        loading={datatable.loading ?? loading}
+      />
+    )
   }
 
   if (preferences.layout === 'calendar') {
@@ -287,6 +300,7 @@ function CollectionLayout<TRecord extends RowData>({
         collection={collection}
         renderRecord={renderGalleryRecord}
         {...gallery}
+        emptyMessage={gallery?.emptyMessage ?? emptyMessage}
         loading={gallery?.loading ?? loading}
       />
     )
@@ -306,6 +320,7 @@ function CollectionLayout<TRecord extends RowData>({
         renderRecord={renderListRecord}
         {...list}
         groups={groups ?? list?.groups}
+        emptyMessage={list?.emptyMessage ?? emptyMessage}
         loading={list?.loading ?? loading}
       />
     )

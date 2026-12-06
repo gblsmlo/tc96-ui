@@ -1,10 +1,10 @@
 import { Card, CardFooter, CardHeader } from '@tc96/ui/card'
+import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import { Separator } from '@tc96/ui/separator'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import { skeletonKeys } from '../../collection/shared/lib/skeleton-keys'
-
 import type { CollectionDensity } from '../../collection/types/collection'
 
 export type { CollectionDensity }
@@ -27,7 +27,7 @@ export interface GalleryRowSkeletonAnatomy {
 
 /** Props of `GalleryRowSkeleton`: the anatomy plus its accessible name. */
 export interface GalleryRowSkeletonProps extends GalleryRowSkeletonAnatomy {
-  /** Accessible name of the skeleton. Defaults to `Loading item`. */
+  /** Accessible name of the skeleton. Defaults to `viewStatusLabels.loadingItem`. */
   label?: string
 }
 
@@ -41,7 +41,7 @@ export function GalleryRowSkeleton({
   descriptionLines = 1,
   eyebrow = true,
   footer = true,
-  label = 'Loading item',
+  label = viewStatusLabels.loadingItem,
   titleLines = 1,
 }: GalleryRowSkeletonProps): ReactElement {
   return (

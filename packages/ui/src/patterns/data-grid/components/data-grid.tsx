@@ -3,6 +3,7 @@
 'use client'
 
 import type { RowData } from '@tanstack/react-table'
+import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import { ScrollArea } from '@tc96/ui/scroll-area'
 import { cn } from '@tc96/utils'
 import { type ReactNode, useMemo, useRef } from 'react'
@@ -14,6 +15,10 @@ import {
 } from '../../collection/shared/hooks/use-scrollbar-insets'
 import { DEFAULT_END_REACHED_THRESHOLD } from '../../collection/shared/lib/end-reached'
 import { isRowReorderActive } from '../../collection/shared/lib/row-reorder'
+import type {
+  CollectionViewEndReachedProps,
+  CollectionViewStatusProps,
+} from '../../collection/types/view-status'
 import { useColumnLayouts } from '../hooks/use-column-layouts'
 import { useDataGridCellEvents } from '../hooks/use-data-grid-cell-events'
 import { useDataGridCellSelection } from '../hooks/use-data-grid-cell-selection'
@@ -54,7 +59,9 @@ import type { DataGridRowSkeletonAnatomy } from './data-grid-skeleton-rows'
  * `useDataGrid`. It is controlled: the consumer passes prepared data and
  * handles events.
  */
-export interface DataGridProps<TData extends RowData> {
+export interface DataGridProps<TData extends RowData>
+  extends CollectionViewStatusProps<DataGridRowSkeletonAnatomy>,
+    CollectionViewEndReachedProps {
   /** Table instance from `useDataGrid` that the grid renders. */
   table: DataGridTable<TData>
   /**
@@ -73,44 +80,6 @@ export interface DataGridProps<TData extends RowData> {
    * Row height. Defaults to the table density (`useDataGrid`), then `short`.
    */
   density?: CollectionDensity
-  /**
-   * Renders skeleton rows instead of the data. Disables virtualization and row
-   * reorder.
-   */
-  loading?: boolean
-  /**
-   * Cell shape of the skeleton rows, so they keep the height of loaded rows.
-   * Defaults to `text`.
-   */
-  loadingAnatomy?: DataGridRowSkeletonAnatomy
-  /**
-   * Number of skeleton rows while `loading`. Pass the page size when the grid
-   * paginates. Defaults to 5.
-   */
-  loadingCount?: number
-  /** Accessible name of each skeleton row. Defaults to `Carregando linha`. */
-  loadingLabel?: string
-  /**
-   * Appends skeleton rows after the last row, marks the grid busy and
-   * suppresses `onEndReached`. Needs rows and no `loading`.
-   */
-  loadingMore?: boolean
-  /** Number of skeleton rows `loadingMore` appends. Defaults to 3. */
-  loadingMoreRowCount?: number
-  /**
-   * Called once per `data.length` when the viewport comes within
-   * `endReachedThreshold` rows of the end. Use it without pagination.
-   */
-  onEndReached?: () => void
-  /**
-   * Distance to the end, in rows, that triggers `onEndReached`. Defaults to 5.
-   */
-  endReachedThreshold?: number
-  /**
-   * Text of the row shown when there are no rows. Defaults to `Nenhum registro
-   * para exibir.`.
-   */
-  emptyMessage?: string
   /** Maximum height of the scrolling viewport. A number is read as pixels. */
   maxHeight?: number | string
   /**
@@ -203,12 +172,12 @@ export function DataGrid<TData extends RowData>({
   loading = false,
   loadingAnatomy,
   loadingCount = 5,
-  loadingLabel = 'Carregando linha',
+  loadingLabel = viewStatusLabels.loadingRow,
   loadingMore = false,
   loadingMoreRowCount = 3,
   onEndReached,
   endReachedThreshold = DEFAULT_END_REACHED_THRESHOLD,
-  emptyMessage = 'Nenhum registro para exibir.',
+  emptyMessage = viewStatusLabels.empty,
   maxHeight,
   getRowGroup,
   collapsedGroupIds: controlledCollapsedGroupIds,
