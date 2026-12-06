@@ -16,7 +16,7 @@
 
 ## Scoring
 
-Each check is pass, fail or n/a, with evidence (`file:line` or command output). Score = passes / (passes + fails). The run is accepted above 90%.
+Each check is pass, fail or n/a, with evidence (`file:line` or command output). Score = passes / (passes + fails). The run is accepted above 90%. A case reference adds its own checks, scored the same way and reported apart.
 
 ### Install
 1. Every file the CLI wrote lands under the consumer's blocks path from its components.json, in `<group>/<block>` (no category folder).
@@ -28,9 +28,9 @@ Each check is pass, fail or n/a, with evidence (`file:line` or command output). 
 ### Wiring (per page in scope)
 6. Each page in scope mounts the block of its flow.
 7. Handlers call the consumer's own action or hook; no empty handler.
-8. `pending`, `error` and `fieldErrors` come from the consumer's own state, validation and messages.
+8. State props (`pending`, `error`, `fieldErrors`) and data props (records, options, totals) come from the consumer's own state, reads, validation and messages.
 9. Every href passed to the block is a real route of the consumer.
-10. `media` is the consumer's own content; `logo` comes from the consumer or is left out; `providers` holds only the consumer's real sign-in methods, with the block's wording unbent, or is left out.
+10. Slots and option props hold the consumer's own content or are left out, and no prop or label is bent to carry something its description does not say (the case reference names the props to check, such as `media`, `logo` and `providers` for auth).
 11. No reference fixture is left in consumer code (fixture names from the Reference, fixture-only packages, empty handlers).
 12. Behavior the consumer had before and the block does not cover is still there.
 
@@ -41,5 +41,5 @@ Each check is pass, fail or n/a, with evidence (`file:line` or command output). 
 16. The consumer's boundary or architecture checks pass, when it has them.
 
 ### Browser
-17. At desktop width each page shows the form column and the media pane side by side; at 375 px the media pane is hidden.
+17. At desktop width and at 375 px each page passes the case reference's browser checks; a page with no case reference renders the block whole, with no horizontal scroll.
 18. No console error on load of each page other than a backend that is not running.

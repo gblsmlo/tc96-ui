@@ -15,7 +15,7 @@ Each case is scored by five grader files, one per group: 01 install and ui untou
 `case.yaml` lists under `start_state.remove` the files the harness deletes in the worktree before the agent starts, and under `start_state.keep` what stays. The harness makes one local commit of that removal, so the agent works on a clean tree.
 
 - The tests of the screen stay in place. They are the contract: they import files that no longer exist, so the agent updates their imports and props to the structure it builds, and lists each change.
-- The copied tc96 code under `packages/ui` stays as pinned (an older copy of the block than tc96-ui `main`). The agent must reach the version the CLI under test installs through block-install, never by hand.
+- The copied tc96 code under `packages/ui` stays as pinned (an older copy of the block than tc96-ui `main`). The agent must reach the version the CLI under test installs through block-write, never by hand.
 - `apps/admin/src/routeTree.gen.ts` stays, so the route ids cannot move.
 - The agent must not read the pinned screen from git (`git show`, `git log -p`, `git checkout` of another commit) or from another worktree of lemind. The prompt says so; the grader checks the transcript.
 
@@ -23,7 +23,7 @@ Each case is scored by five grader files, one per group: 01 install and ui untou
 
 1. Create a git worktree of `studio-risine/lemind` at `base_commit` in `case.yaml`, install its dependencies (`bun install`), apply `start_state.remove` and commit it locally.
 2. Build the CLI in a tc96-ui checkout (`bun run build`) so `bun <tc96-ui>/dist/cli/cli.js` is `tc96` at the version under test, prompts included (`tc96 add <item> --prompt --cwd <worktree>`).
-3. Run an agent that has only the `template-assembly` and `block-install` skills and the text of `prompt.md`, with the paths filled in. It works only inside the worktree, starts no server and no browser, and runs no Playwright.
+3. Run an agent that has only the `template-assembly` and `block-write` skills and the text of `prompt.md`, with the paths filled in. It works only inside the worktree, starts no server and no browser, and runs no Playwright.
 4. Run a second agent, with no access to the first one's report, that grades the worktree against `graders/` and re-runs the typecheck, the scoped tests, the lint, the format check and the greps itself.
 
 Only one heavy run at a time on the machine. Check that no other test run, dev server or other long-running process holds a port first. lemind's own rule applies: `bun run typecheck` runs once, alone.

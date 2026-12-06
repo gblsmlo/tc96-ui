@@ -1,6 +1,6 @@
 ---
 name: template-assembly
-description: Use when a whole screen built from tc96-ui blocks must be assembled in a consumer monorepo, with its data, states and layers — "assemble the finance template", "build the clients screen from the data blocks", "wire this page to our API", "where do the fetch, the hook and the block mapping go", "the screen flashes empty while it reloads", "add loading and error to this screen". Prints the assembly prompt and composition graph (`tc96 add <template-or-block> --prompt`), maps each node of the graph to one layer and one file (route, feature api, hook, page, block component, schema-ui), installs missing blocks through block-install, writes the layers bottom-up, passes one `pending` state for every read, error with retry and empty to the block as props instead of building a loading or empty component, then proves each state with the consumer's own tests and gates. Not for installing or porting a single block (block-install), changing a block or the tc96-ui library, installing a theme, or designing a backend API.
+description: Use when a whole screen built from tc96-ui blocks must be assembled in a consumer monorepo, with its data, states and layers — "assemble the finance template", "build the clients screen from the data blocks", "wire this page to our API", "where do the fetch, the hook and the block mapping go", "the screen flashes empty while it reloads", "add loading and error to this screen". Prints the assembly prompt and composition graph (`tc96 add <template-or-block> --prompt`), maps each node of the graph to one layer and one file (route, feature api, hook, page, block component, schema-ui), installs missing blocks through block-write, writes the layers bottom-up, passes one `pending` state for every read, error with retry and empty to the block as props instead of building a loading or empty component, then proves each state with the consumer's own tests and gates. Not for installing or porting a single block (block-write), changing a block or the tc96-ui library, installing a theme, or designing a backend API.
 tags:
   - skill
   - tc96-ui
@@ -10,7 +10,7 @@ tags:
 
 # Assemble a tc96-ui template in a consumer
 
-A template is a whole page: an app shell block, the page main area and the blocks it mounts. This skill decides where each part lives in the consumer, who owns each state, and proves every state. Installing a single block is [block-install](../block-install/SKILL.md); this skill uses it for every block the screen needs and adds what block-install does not cover: the layers around the blocks and the data states.
+A template is a whole page: an app shell block, the page main area and the blocks it mounts. This skill decides where each part lives in the consumer, who owns each state, and proves every state. Installing a single block is [block-write](../block-write/SKILL.md); this skill uses it for every block the screen needs and adds what block-write does not cover: the layers around the blocks and the data states.
 
 The layer table, folder tree and code examples are in [references/layers.md](references/layers.md); the states contract, the tests and the anti-patterns are in [references/states.md](references/states.md).
 
@@ -58,7 +58,7 @@ A node with no row is a node you forgot; a row with no node is code the template
 
 ## Step 3: Install the blocks
 
-Run block-install for every block and the shell that is not in the consumer yet, one family at a time. Stop at its Step 3 (install and typecheck); the wiring below replaces its Step 4 for blocks that sit inside this screen.
+Run block-write for every block and the shell that is not in the consumer yet, one family at a time. Stop at its Step 3 (install and typecheck); the wiring below replaces its Step 4 for blocks that sit inside this screen.
 
 ## Step 4: Write the layers, bottom-up
 
