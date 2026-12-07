@@ -137,8 +137,8 @@ function FieldValue({
         ariaLabel={field.label}
         calendarLocale={props.calendarLocale}
         labels={{
-          ...(field.placeholder ? { fallback: field.placeholder } : {}),
           ...props.displayLabels?.date,
+          ...(field.placeholder ? { fallback: field.placeholder } : {}),
         }}
         locale={props.locale}
         onValueChange={onChange}
@@ -156,8 +156,8 @@ function FieldValue({
       <TextProperty
         ariaLabel={field.label}
         labels={{
-          ...(field.placeholder ? { fallback: field.placeholder } : {}),
           ...props.displayLabels?.text,
+          ...(field.placeholder ? { fallback: field.placeholder } : {}),
         }}
         value={
           instant

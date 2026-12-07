@@ -147,8 +147,8 @@ export function RecordPropertyValue({
         allowClear={property.allowClear}
         ariaLabel={ariaLabel}
         labels={{
-          ...(property.placeholder ? { fallback: property.placeholder } : {}),
           ...labels?.date,
+          ...(property.placeholder ? { fallback: property.placeholder } : {}),
         }}
         locale={locale}
         onValueChange={change}
@@ -166,8 +166,8 @@ export function RecordPropertyValue({
         ariaLabel={ariaLabel}
         copyable={property.copyable}
         labels={{
-          ...(property.placeholder ? { fallback: property.placeholder } : {}),
           ...labels?.text,
+          ...(property.placeholder ? { fallback: property.placeholder } : {}),
         }}
         onCommit={change}
         value={asString(value)}

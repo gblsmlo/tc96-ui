@@ -1,29 +1,29 @@
 export {
   type DetailsRecordGroupSchema,
   detailsRecordGroupSchema,
-} from './details-schema-ui'
+} from '../../shared/record-group/fields/details-schema-ui'
 export {
   type FinanceRecordGroupSchema,
   financeRecordGroupSchema,
-} from './finance-schema-ui'
+} from '../../shared/record-group/fields/finance-schema-ui'
 export {
   type IndicatorsRecordGroupSchema,
   indicatorsRecordGroupSchema,
-} from './indicators-schema-ui'
+} from '../../shared/record-group/fields/indicators-schema-ui'
 export {
   type InfoRecordGroupSchema,
   infoRecordGroupSchema,
-} from './info-schema-ui'
+} from '../../shared/record-group/fields/info-schema-ui'
 export {
   type LeadRecordGroupSchema,
   leadRecordGroupSchema,
-} from './lead-schema-ui'
+} from '../../shared/record-group/fields/lead-schema-ui'
 export {
   type PropertiesRecordGroupSchema,
   propertiesRecordGroupSchema,
-} from './properties-schema-ui'
-export { RecordGroup1, type RecordGroup1Props } from './record-group-1'
+} from '../../shared/record-group/fields/properties-schema-ui'
 export {
   type ScheduleRecordGroupSchema,
   scheduleRecordGroupSchema,
-} from './schedule-schema-ui'
+} from '../../shared/record-group/fields/schedule-schema-ui'
+export { RecordGroup1, type RecordGroup1Props } from './record-group-1'

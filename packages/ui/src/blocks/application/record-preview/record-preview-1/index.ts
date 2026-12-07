@@ -1,23 +1,17 @@
 export {
-  createRecordPreview1Catalog,
-  defaultRecordPreview1Catalog,
-  defaultRecordPreview1CatalogLabels,
-} from './catalog'
+  type DetailsRecordPreviewSchema,
+  detailsRecordPreviewSchema,
+} from './details-schema-ui'
 export {
-  defaultRecordPreview1Labels,
-  resolveRecordPreview1Labels,
-} from './labels'
-export { RecordPreview1 } from './record-preview-1'
-export type {
-  RecordPreview1Catalog,
-  RecordPreview1CatalogKey,
-  RecordPreview1CatalogLabels,
-  RecordPreview1Changes,
-  RecordPreview1Field,
-  RecordPreview1Group,
-  RecordPreview1Labels,
-  RecordPreview1LabelsOverride,
-  RecordPreview1Person,
-  RecordPreview1Props,
-  RecordPreview1Record,
-} from './types'
+  type FinanceRecordPreviewSchema,
+  financeRecordPreviewSchema,
+} from './finance-schema-ui'
+export {
+  type MatterRecordPreviewSchema,
+  matterRecordPreviewSchema,
+} from './matter-schema-ui'
+export { RecordPreview1, type RecordPreview1Props } from './record-preview-1'
+export {
+  type TaskRecordPreviewSchema,
+  taskRecordPreviewSchema,
+} from './task-schema-ui'

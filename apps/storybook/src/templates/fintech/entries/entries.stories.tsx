@@ -1,7 +1,7 @@
 import { BankIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { financeRecordDialogLabelsPtBr } from '@tc96/ui/blocks/application/record-dialog/finance'
-import type { RecordPreview6Record } from '@tc96/ui/blocks/application/record-preview/record-preview-6'
+import { stateLabels, statusLabels } from '@tc96/ui/lib/vocabulary'
 import { expect, fn, waitFor, within } from 'storybook/test'
 import {
   saasAccounts,
@@ -14,33 +14,54 @@ import {
   financeRecordDialogTimeZone,
   financeRecordDialogToday,
 } from '../../../blocks/application/record-dialog/finance/fixtures/shared.ts'
-import {
-  entryMembers,
-  entryPreviewLabels,
-} from '../../../blocks/application/record-preview/fixtures/record-preview-6.ts'
 import { entryCountsOf } from '../../../blocks/data/finance/fixtures/dataset.ts'
 import { fintechDataset } from '../../../blocks/data/finance/fixtures/fintech.ts'
-import { EntriesTemplate } from './entries-template'
+import { type EntriesPreviewRecord, EntriesTemplate } from './entries-template'
 
 const { accounts, entries, owners } = fintechDataset
 
-const previewRecords: RecordPreview6Record[] = entries.map((entry) => ({
-  accountId: entry.accountId,
-  amountCents: entry.amountCents,
-  canEdit: entry.canEdit,
-  canSettle: entry.canSettle,
-  categoryId: entry.categoryId,
-  costCenterId: null,
-  counterpartAccountId: entry.counterpartAccountId,
-  dueOn: entry.dueOn,
-  id: entry.id,
-  kind: entry.kind,
-  payer: null,
-  responsibleId: entry.ownerId,
-  situation: entry.situation,
-  target: null,
-  title: entry.title,
+const brl = new Intl.NumberFormat('pt-BR', {
+  currency: 'BRL',
+  style: 'currency',
+})
+
+const situationBadges = {
+  canceled: { label: statusLabels.canceled },
+  open: { label: 'A vencer', tone: 'warning' },
+  overdue: { label: stateLabels.overdue, tone: 'danger' },
+  renegotiated: { label: 'Renegociado', tone: 'info' },
+  settled: { label: stateLabels.paid, tone: 'success' },
+} as const
+
+const people = owners.map((owner) => ({
+  fallback: owner.label
+    .split(' ')
+    .map((part) => part[0])
+    .join(''),
+  label: owner.label,
+  value: owner.id,
 }))
+
+const previewRecords: EntriesPreviewRecord[] = entries.map((entry) => {
+  const amount = brl.format(entry.amountCents / 100)
+  const badge = situationBadges[entry.situation]
+  const paid = entry.situation === 'settled'
+  return {
+    canSettle: entry.canSettle,
+    id: entry.id,
+    title: entry.title,
+    value: {
+      entries: [{ badge, id: entry.id, text: amount, title: entry.title }],
+      fees: {
+        contracted: amount,
+        receivable: paid ? brl.format(0) : amount,
+        received: paid ? amount : brl.format(0),
+        standing: { ...badge, text: entry.dueOn },
+      },
+      info: { createdBy: entry.ownerId, id: entry.id },
+    },
+  }
+})
 
 const pageEntries = entries.slice(0, 10)
 
@@ -55,7 +76,6 @@ const meta = {
     dialogLabels: financeRecordDialogLabelsPtBr,
     dialogOwners: saasOwners,
     entries: pageEntries,
-    onEntryChange: fn(),
     onEntrySave: fn(),
     onEntrySettle: fn(),
     onPageChange: fn(),
@@ -63,11 +83,10 @@ const meta = {
     page: 1,
     pageCount: Math.ceil(entries.length / 10),
     pageSize: 10,
-    previewAccounts: accounts.map(({ id, label }) => ({ label, value: id })),
-    previewCategories: [],
-    previewCostCenters: [],
-    previewLabels: entryPreviewLabels,
-    previewMembers: entryMembers,
+    preview: {
+      groups: { info: { options: { createdBy: people } } },
+      timeZone: 'America/Sao_Paulo',
+    },
     previewRecords,
     summary: fintechDataset.statementSummary,
     timeZone: financeRecordDialogTimeZone,
@@ -113,7 +132,7 @@ export const Default: Story = {
       name: pageEntries[0].title,
     })
     await waitFor(() => expect(preview).toBeVisible())
-    await body.getByRole('button', { name: 'Fechar detalhes' }).click()
+    await body.getByRole('button', { name: 'Fechar' }).click()
     await waitFor(() => expect(body.queryByRole('dialog')).toBeNull())
   },
 }

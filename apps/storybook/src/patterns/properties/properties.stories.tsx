@@ -1128,21 +1128,21 @@ export const EmptyValuesMarkEverySurfaceEmpty: Story = {
   },
 }
 
-export const EmptyMutedText: Story = {
+export const EmptyTextUsesForeground: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => <ComposedProperties {...propertiesControlArgs} empty />,
   play: async ({ canvasElement }) => {
     const { displays } = formationSurfaces(canvasElement)
-    const muted = resolveColor(canvasElement, 'var(--muted-foreground)')
+    const foreground = resolveColor(canvasElement, 'var(--foreground)')
 
     for (const surface of displays) {
       await expect(surface).toHaveAttribute('data-variant', 'badge')
-      await expect(getComputedStyle(surface).color).toBe(muted)
+      await expect(getComputedStyle(surface).color).toBe(foreground)
     }
   },
 }
 
-export const SurfaceValueUsesPrimaryAndPlaceholderStaysMuted: Story = {
+export const SurfaceValueUsesPrimaryAndPlaceholderUsesForeground: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => <PlainPropertyColumn />,
   play: async ({ canvasElement }) => {
@@ -1456,7 +1456,7 @@ export const AddTriggerEmptyShowsPlaceholderAndNamesAction: Story = {
   },
 }
 
-export const AddTriggerEmptyUsesMutedTextAndGap: Story = {
+export const AddTriggerEmptyUsesForegroundTextAndGap: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <EmailProperty
@@ -1474,7 +1474,7 @@ export const AddTriggerEmptyUsesMutedTextAndGap: Story = {
     const style = getComputedStyle(trigger)
 
     await expect(style.color).toBe(
-      resolveColor(canvasElement, 'var(--muted-foreground)'),
+      resolveColor(canvasElement, 'var(--foreground)'),
     )
     await expect(style.columnGap).toBe('6px')
   },
