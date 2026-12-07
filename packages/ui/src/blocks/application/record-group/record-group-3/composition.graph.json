@@ -1,0 +1,23 @@
+{
+  "block": "application/record-group/record-group-3",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordGroup3",
+      "from": "@tc96/ui/blocks/application/record-group/record-group-3"
+    },
+    {
+      "id": "RecordGroupView",
+      "from": "@tc96/ui/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordGroup3",
+      "child": "RecordGroupView",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-group-recordgroup3--metrics"
+}
