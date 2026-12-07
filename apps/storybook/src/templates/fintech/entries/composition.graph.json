@@ -23,8 +23,8 @@
       "from": "@tc96/ui/blocks/data/finance"
     },
     {
-      "id": "RecordPreview6",
-      "from": "@tc96/ui/blocks/application/record-preview/record-preview-6"
+      "id": "RecordPreview1",
+      "from": "@tc96/ui/blocks/application/record-preview/record-preview-1"
     },
     {
       "id": "FinanceRecordDialog",
@@ -58,7 +58,7 @@
     },
     {
       "parent": "AppShellInsetSidebar",
-      "child": "RecordPreview6",
+      "child": "RecordPreview1",
       "slot": "children",
       "cardinality": "one"
     },

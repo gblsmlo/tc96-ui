@@ -8,14 +8,12 @@ import type {
   FinanceRecordDialogPerson,
 } from '@tc96/ui/blocks/application/record-dialog/finance'
 import { FinanceRecordDialog } from '@tc96/ui/blocks/application/record-dialog/finance'
-import type {
-  RecordPreview6Category,
-  RecordPreview6Changes,
-  RecordPreview6LabelsOverride,
-  RecordPreview6Person,
-  RecordPreview6Record,
-} from '@tc96/ui/blocks/application/record-preview/record-preview-6'
-import { RecordPreview6 } from '@tc96/ui/blocks/application/record-preview/record-preview-6'
+import {
+  type FinanceRecordPreviewSchema,
+  financeRecordPreviewSchema,
+  RecordPreview1,
+  type RecordPreview1Props,
+} from '@tc96/ui/blocks/application/record-preview/record-preview-1'
 import {
   AppShellInsetSidebar,
   type AppShellInsetSidebarProps,
@@ -32,8 +30,7 @@ import type {
 } from '@tc96/ui/blocks/data/finance'
 import { Finance } from '@tc96/ui/blocks/data/finance'
 import { Button } from '@tc96/ui/button'
-import { PageMain } from '@tc96/ui/patterns'
-import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
+import { PageMain, type RecordPreviewValue } from '@tc96/ui/patterns'
 import { Stack } from '@tc96/ui/stack'
 import { useState } from 'react'
 
@@ -55,6 +52,19 @@ const breadcrumbs: ShellBreadcrumbItem[] = [
 ]
 
 /** Props of `EntriesTemplate`. Every list is prepared by the app: the page never fetches, filters, sorts or saves. */
+export interface EntriesPreviewRecord {
+  /** Lists Quitar in the more menu of the preview. */
+  canSettle?: boolean
+  /** Text under the preview title. */
+  description?: string
+  /** Id of the entry the record previews. */
+  id: string
+  /** Title of the preview. */
+  title: string
+  /** Values of the Honorários, Lançamentos and Registro groups. */
+  value: RecordPreviewValue<FinanceRecordPreviewSchema>
+}
+
 export interface EntriesTemplateProps {
   /** Accounts of the entries list: the Conta filter and the account cells. */
   accounts: FinanceAccount[]
@@ -79,13 +89,11 @@ export interface EntriesTemplateProps {
     AppShellInsetSidebarProps,
     'breadcrumbs' | 'children' | 'navigation'
   >
-  /** Called with the changed fields when the user edits a property of the previewed entry. */
-  onEntryChange: (entryId: string, changes: RecordPreview6Changes) => void
   /** Called with the values when the user saves the new entry. */
   onEntrySave: (values: FinanceRecordDialogEntryValues) => void
   /** Called with the new page when the user changes it. */
   onPageChange: (page: number) => void
-  /** Called with the id of the previewed entry when the user chooses Quitar. */
+  /** Called with the id of the previewed entry when the user chooses Quitar in the more menu, which lists it only for a record with `canSettle`. */
   onEntrySettle: (entryId: string) => void
   /** Number of pages of the entries list. */
   pageCount: number
@@ -95,18 +103,20 @@ export interface EntriesTemplateProps {
   pageSize: number
   /** People who can own an entry in the list filters and cells. */
   owners: FinancePerson[]
-  /** Categories the preview offers. */
-  previewCategories: readonly RecordPreview6Category[]
-  /** Cost centers the preview offers. */
-  previewCostCenters: readonly PropertyOption[]
-  /** Texts of the entry preview. */
-  previewLabels?: RecordPreview6LabelsOverride
-  /** People who can be the owner of the previewed entry. */
-  previewMembers: readonly RecordPreview6Person[]
-  /** Accounts the preview offers. */
-  previewAccounts: readonly PropertyOption[]
+  /** Props of the entry preview, without the open state, the record, the schema and the more menu, which the page owns. */
+  preview?: Omit<
+    RecordPreview1Props<FinanceRecordPreviewSchema>,
+    | 'description'
+    | 'moreActions'
+    | 'onMoreAction'
+    | 'onOpenChange'
+    | 'open'
+    | 'schema'
+    | 'title'
+    | 'value'
+  >
   /** The preview data of every entry, matched to the list by id. */
-  previewRecords: readonly RecordPreview6Record[]
+  previewRecords: readonly EntriesPreviewRecord[]
   /** Balances and flows of the summary cards above the list. */
   summary: StatsFinanceSummary
   /** The current calendar day (`2026-12-01`) the dialog uses as the default due date. */
@@ -120,7 +130,7 @@ export interface EntriesTemplateProps {
 /**
  * The entries page of a finance app (Lançamentos): `AppShellInsetSidebar` with the finance navigation and a `PageMain` whose header holds the title and the
  * "Novo lançamento" action, and whose content is the summary cards and the entries list. Mounts `StatsFinance`,
- * `Finance` with the `entries` context, `RecordPreview6` and `FinanceRecordDialog`. The primary action opens the dialog and
+ * `Finance` with the `entries` context, `RecordPreview1` with its finance schema and `FinanceRecordDialog`. The primary action opens the dialog and
  * activating a row opens the preview of that entry; the page keeps only that UI state.
  */
 export function EntriesTemplate({
@@ -133,7 +143,6 @@ export function EntriesTemplate({
   dialogLabels,
   dialogOwners,
   entries,
-  onEntryChange,
   onEntrySave,
   onEntrySettle,
   onPageChange,
@@ -141,11 +150,7 @@ export function EntriesTemplate({
   page,
   pageCount,
   pageSize,
-  previewAccounts,
-  previewCategories,
-  previewCostCenters,
-  previewLabels,
-  previewMembers,
+  preview,
   previewRecords,
   shell,
   summary,
@@ -193,24 +198,22 @@ export function EntriesTemplate({
           />
         </Stack>
       </PageMain>
-      <RecordPreview6
-        accounts={previewAccounts}
-        categories={previewCategories}
-        costCenters={previewCostCenters}
-        labels={previewLabels}
-        locale="pt-BR"
-        members={previewMembers}
+      <RecordPreview1
+        {...preview}
+        description={previewRecord?.description}
+        moreActions={
+          previewRecord?.canSettle ? [{ id: 'settle', label: 'Quitar' }] : []
+        }
+        onMoreAction={() => {
+          if (previewId) onEntrySettle(previewId)
+        }}
         onOpenChange={(open) => {
           if (!open) setPreviewId(null)
         }}
-        onRecordChange={(changes) => {
-          if (previewId) onEntryChange(previewId, changes)
-        }}
-        onSettle={() => {
-          if (previewId) onEntrySettle(previewId)
-        }}
-        open={previewRecord !== null}
-        record={previewRecord}
+        open={previewId !== null}
+        schema={financeRecordPreviewSchema}
+        title={previewRecord?.title}
+        value={previewRecord ? previewRecord.value : null}
       />
       <FinanceRecordDialog
         accounts={dialogAccounts}

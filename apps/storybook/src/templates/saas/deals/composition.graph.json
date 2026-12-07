@@ -19,8 +19,8 @@
       "from": "@tc96/ui/blocks/data/crm"
     },
     {
-      "id": "RecordPreview3",
-      "from": "@tc96/ui/blocks/application/record-preview/record-preview-3"
+      "id": "RecordPreview1",
+      "from": "@tc96/ui/blocks/application/record-preview/record-preview-1"
     },
     {
       "id": "RecordDialog3",
@@ -48,7 +48,7 @@
     },
     {
       "parent": "AppShellInsetSidebar",
-      "child": "RecordPreview3",
+      "child": "RecordPreview1",
       "slot": "children",
       "cardinality": "one"
     },

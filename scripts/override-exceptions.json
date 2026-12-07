@@ -388,5 +388,11 @@
     "component": "Button",
     "className": "rounded-full",
     "reason": "O alternador de leitura da Inbox é um botão `ghost` `icon-xs` redondo em volta do ponto de lida/não lida, como no lemind (`features/inbox/components/inbox-read-toggle.tsx`); o COSS não tem botão de ícone redondo, e o raio `rounded-md` do `icon-xs` desenharia um quadrado em volta de um círculo no hover e no foco."
+  },
+  {
+    "file": "packages/ui/src/patterns/record-preview/composition/record-preview-view/record-preview-view.tsx",
+    "component": "SegmentedControlItem",
+    "className": "text-foreground",
+    "reason": "As abas do `RecordPreviewView` ficam no `SegmentedControl` dentro do sheet; o `text-muted-foreground/96` do COSS sobre `bg-muted` ficava em 4,31:1 no escuro (axe, texto de 14 px). `text-foreground` é o token do tema e passa nos dois modos; a aba ativa continua marcada pelo indicador (decisão do dono, 2026-12-06: texto `foreground` em vez de `muted` para contraste)."
   }
 ]

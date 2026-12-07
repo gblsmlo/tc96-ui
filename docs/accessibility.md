@@ -242,6 +242,14 @@ O `supportingLabel` de uma pessoa dentro do chip de `PeopleProperty` media 4,47:
 
 O placeholder de um `TagsProperty` somente leitura e vazio, em `muted-foreground` sobre o badge `secondary`, mede 5,03:1 no claro e 4,83:1 no escuro.
 
+### Placeholder de `PropertySurface`
+
+O placeholder de uma propriedade vazia (`data-empty="true"`, como "Não informado") era `text-muted-foreground` e media 4,36:1 no escuro sobre o shell `card` de um `RecordGroup` (`#938d89` sobre `#2c2a28`, axe em `Blocks/Application/Record Preview/RecordPreview1`, story `Details`, com o campo Profissão vazio), abaixo de 4,5:1. Decidido pelo dono em 2026-12-06: o placeholder passa a `text-foreground`, no badge e na superfície `plain`. Calculado com os tokens do `Twincan` sobre o mesmo fundo: 13,11:1 no escuro e 14,27:1 no claro (o fundo claro, `muted` a 72% sobre branco, é estimado; o escuro é o que o axe mediu). O placeholder deixa de se distinguir do valor pela cor no `Twincan`, em que `primary` e `foreground` são o mesmo stone; o que marca a ausência é o badge `outline` e o texto do placeholder.
+
+### Abas do `RecordPreviewView`
+
+As abas do `RecordPreviewView` passaram a ser um `SegmentedControl` (dono, 2026-12-06). O texto das abas inativas, `text-muted-foreground/96` do COSS sobre o `bg-muted` do controle dentro do sheet, media 4,31:1 no escuro (`#8f8985` sobre `#292725`, axe em `Blocks/Application/Record Preview/RecordPreview2`, story `Task`, texto de 14 px), abaixo de 4,5:1. Seguindo a decisão do placeholder acima, as abas usam `text-foreground` (exceção em `scripts/override-exceptions.json`); o axe passa nos dois temas. A aba ativa continua marcada pelo indicador `background`/`input`.
+
 ### `PropertySurface` `plain` interativa
 
 O gatilho `plain` (um `button` ou `a`) pinta a caixa `secondary` no hover, no foco por teclado e com o popup aberto, com o texto em `secondary-foreground` (issue #424). Medido em 2026-11-21 em `Patterns/Properties/Layouts/Plain Column`, tema `Twincan`, com o `secondary` (4% de preto no claro, 4% de branco no escuro) composto sobre o `background`: 13,30:1 no claro e 14,49:1 no escuro. O axe passa nos dois temas sem exceção, inclusive com o foco no gatilho (`Patterns/Properties/Behavior/Surface Plain Keyboard Focus Shows Secondary`). A caixa em si mede 1,09:1 (claro) e 1,11:1 (escuro) contra o fundo, como o `Badge` `secondary`; o indicador de foco continua sendo o anel `ring` de 2px.

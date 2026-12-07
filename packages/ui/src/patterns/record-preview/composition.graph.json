@@ -2,6 +2,10 @@
   "pattern": "record-preview",
   "nodes": [
     {
+      "id": "RecordPreviewView",
+      "from": "@tc96/ui/patterns"
+    },
+    {
       "id": "RecordPreview",
       "from": "@tc96/ui/patterns"
     },

@@ -116,7 +116,7 @@ import { CollectionLayoutOutlet, TextProperty } from '@tc96/ui/patterns'
 
 ## Blocks
 
-185 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>` and is imported from its own folder:
+177 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>` and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 app-shell-collapsible-sidebar
@@ -146,7 +146,7 @@ import { AppShellCollapsibleSidebar } from '@tc96/ui/blocks/shell/app-shell-coll
 | View settings | `view-settings-1` to `view-settings-5` | 5 |
 | Record dialog | `record-dialog-1` to `-5`, `record-dialog-7`, `record-dialog-legal`, `record-dialog-finance` | 8 |
 | Record group | `record-group-1` (fields), `record-group-2` (list), `record-group-3` (metrics), each with one schema per category | 3 |
-| Record preview | `record-preview-1` to `record-preview-11` | 11 |
+| Record preview | `record-preview-1` (groups), `record-preview-2` (tabs), `record-preview-3` (documents, with a cover), each with one schema per variation | 3 |
 | Record properties | One block per domain: `record-properties-agenda`, `-contacts`, `-leads`, `-legal`, `-notes`, `-projects` | 6 |
 | AI chat | `ai-chat-1` | 1 |
 | Data | One block per domain: `agenda`, `crm`, `documents`, `finance`, `inbox`, `inventory`, `legal`, `marketing`, `projects`, `revenue`, `support`, `tasks`, `team` | 13 |

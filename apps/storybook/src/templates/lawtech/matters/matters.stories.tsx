@@ -15,10 +15,9 @@ import {
   legalRecordDialogVenues,
 } from '../../../blocks/application/record-dialog/fixtures/legal-record-dialog.ts'
 import {
-  MATTER_TIME_ZONE,
-  matterContracts,
-  matterPreviewLabels,
-} from '../../../blocks/application/record-preview/fixtures/record-preview-7.ts'
+  documentsValue,
+  financeFieldsValue,
+} from '../../../blocks/application/record-group/record-group-values.ts'
 import {
   clients,
   matterCounts,
@@ -27,7 +26,42 @@ import {
   phases,
   tags,
 } from '../../../blocks/data/legal/fixtures/legal.ts'
-import { MattersTemplate } from './matters-template'
+import { type MattersPreviewRecord, MattersTemplate } from './matters-template'
+
+const people = owners.map((owner) => ({
+  fallback: owner.label
+    .split(' ')
+    .map((part) => part[0])
+    .join(''),
+  label: owner.label,
+  value: owner.id,
+}))
+
+const previewRecords: MattersPreviewRecord[] = matters.map((matter) => ({
+  description: matter.number ?? undefined,
+  id: matter.id,
+  title: matter.title,
+  value: {
+    documents: documentsValue,
+    fees: financeFieldsValue,
+    info: { createdBy: matter.ownerId, id: matter.id },
+    lawsuit: {
+      court: matter.court,
+      instance: matter.instance,
+    },
+    parties: {
+      client: matter.clients[0] ?? null,
+      pole: matter.pole,
+    },
+    properties: {
+      area: matter.area,
+      number: matter.number,
+      owner: matter.ownerId,
+      phase: matter.phaseId,
+      tags: matter.tagIds,
+    },
+  },
+}))
 
 const meta = {
   args: {
@@ -70,22 +104,32 @@ const meta = {
     },
     onExpand: fn(),
     preview: {
-      contracts: matterContracts,
-      labels: matterPreviewLabels,
-      locale: 'pt-BR',
-      onRecordChange: fn(),
-      people: owners.map((owner) => ({
-        fallback: owner.label
-          .split(' ')
-          .map((part) => part[0])
-          .join(''),
-        label: owner.label,
-        value: owner.id,
-      })),
-      phases: phases.map((phase) => ({ label: phase.label, value: phase.id })),
-      tags: tags.map((tag) => ({ label: tag.label, value: tag.id })),
-      timeZone: MATTER_TIME_ZONE,
+      groups: {
+        info: { options: { createdBy: people } },
+        parties: {
+          options: {
+            client: clients.map((client) => ({
+              fallback: client.label.slice(0, 2).toUpperCase(),
+              label: client.label,
+              value: client.label,
+            })),
+          },
+        },
+        properties: {
+          options: {
+            owner: people,
+            phase: phases.map((phase) => ({
+              label: phase.label,
+              value: phase.id,
+            })),
+            tags: tags.map((tag) => ({ label: tag.label, value: tag.id })),
+          },
+        },
+      },
+      onValueChange: fn(),
+      timeZone: 'America/Sao_Paulo',
     },
+    previewRecords,
     shell: {
       onSignOut: fn(),
       onWorkspaceChange: fn(),

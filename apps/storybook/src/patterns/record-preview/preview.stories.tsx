@@ -11,6 +11,7 @@ import {
   type RecordPreviewProps,
   RecordPreviewRegister,
   type RecordPreviewStatusLabels,
+  RecordPreviewView,
 } from '@tc96/ui/patterns'
 import { type ComponentProps, useState } from 'react'
 import {
@@ -26,6 +27,11 @@ import {
 import { recordPreviewControlArgs } from './record-preview-controls.ts'
 import { ComposedRecordPreview } from './record-preview-layouts.tsx'
 import { ComposedRecordPreviewParts } from './record-preview-parts.tsx'
+import {
+  groupsPreviewSchema,
+  previewValue,
+  tabsPreviewSchema,
+} from './record-preview-schema-ui.ts'
 
 const statusLabels: Omit<RecordPreviewStatusLabels, 'loading'> = {
   errorDescription: 'Close the details and try again.',
@@ -214,6 +220,7 @@ const meta = {
     RecordPreviewDecisions,
     RecordPreviewFrame,
     RecordPreviewRegister,
+    RecordPreviewView,
   },
   title: 'Patterns/RecordPreview',
 } satisfies Meta<typeof RecordPreview>
@@ -264,6 +271,75 @@ export const WithGroup: Story = {
       within(dialog).getByRole('region', { name: /Notes/ }),
     ).toBeVisible()
   },
+}
+
+export const Groups: Story = {
+  render: () => (
+    <RecordPreviewView
+      onOpenChange={() => undefined}
+      open
+      schema={groupsPreviewSchema}
+      slots={{
+        notice: (
+          <p className="text-muted-foreground text-sm">
+            Waiting for the client to sign the brief.
+          </p>
+        ),
+      }}
+      title="Implement onboarding"
+      value={previewValue}
+    />
+  ),
+}
+
+export const Tabs: Story = {
+  render: () => (
+    <RecordPreviewView
+      onOpenChange={() => undefined}
+      open
+      schema={tabsPreviewSchema}
+      title="Implement onboarding"
+      value={previewValue}
+    />
+  ),
+}
+
+export const ViewRendersSlotsAndCardGroups: Story = {
+  ...Groups,
+  play: async ({ canvasElement }) => {
+    const dialog = await page(canvasElement).findByRole('dialog', {
+      name: 'Implement onboarding',
+    })
+    const body = within(dialog)
+
+    await expect(
+      body.getByText('Waiting for the client to sign the brief.'),
+    ).toBeVisible()
+    await expect(
+      [...dialog.querySelectorAll('[data-slot="record-group"]')].map((group) =>
+        group.getAttribute('data-variant'),
+      ),
+    ).toEqual(['card', 'card', 'card'])
+    await expect(body.getByRole('region', { name: /^Files/ })).toBeVisible()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const ViewTabsShowOneCategoryAtATime: Story = {
+  ...Tabs,
+  play: async ({ canvasElement }) => {
+    const dialog = await page(canvasElement).findByRole('dialog', {
+      name: 'Implement onboarding',
+    })
+    const body = within(dialog)
+
+    await expect(body.getByRole('tablist', { name: 'Sections' })).toBeVisible()
+    await expect(body.getByRole('region', { name: 'Details' })).toBeVisible()
+    await expect(body.queryByRole('region', { name: /^Files/ })).toBeNull()
+    await userEvent.click(body.getByRole('tab', { name: 'Files' }))
+    await expect(body.getByRole('region', { name: /^Files/ })).toBeVisible()
+  },
+  tags: ['!dev', '!autodocs'],
 }
 
 export const FrameWithParts: Story = {

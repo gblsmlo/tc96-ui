@@ -1,166 +1,72 @@
 'use client'
 
-import { DateProperty } from '@tc96/ui/patterns/properties/display/date/date-property'
-import { PeopleProperty } from '@tc96/ui/patterns/properties/display/people/people-property'
-import { PersonProperty } from '@tc96/ui/patterns/properties/display/person/person-property'
-import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
-import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
-import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
-import { RecordGroup } from '@tc96/ui/patterns/record-group/composition/record-group/record-group'
-import { RecordGroupRow } from '@tc96/ui/patterns/record-group/composition/record-group-row/record-group-row'
-import { RecordPreviewBody } from '@tc96/ui/patterns/record-preview/composition/record-preview-body/record-preview-body'
-import { RecordPreviewFrame } from '@tc96/ui/patterns/record-preview/composition/record-preview-frame/record-preview-frame'
-import { useMemo } from 'react'
-import { useRecordPreviewTimestamp } from '../shared/use-record-preview-timestamp'
-import { withoutValueIcon } from '../shared/without-value-icon'
-import { defaultRecordPreview3Catalog } from './catalog'
-import { resolveRecordPreview3Labels } from './labels'
-import type { RecordPreview3Props } from './types'
+import { ptBR } from '@daypicker/react/locale'
+import { FileTextIcon } from '@phosphor-icons/react'
+import { RecordPreviewCover } from '@tc96/ui/patterns/record-preview/composition/record-preview-cover/record-preview-cover'
+import { RecordPreviewView } from '@tc96/ui/patterns/record-preview/composition/record-preview-view/record-preview-view'
+import type {
+  RecordPreviewCoverProps,
+  RecordPreviewGroupsDefinition,
+  RecordPreviewViewProps,
+} from '@tc96/ui/patterns/record-preview/core'
+import { cn } from '@tc96/utils'
+import type { ReactNode } from 'react'
+import { recordGroupActionIcons } from '../../shared/record-group/icons'
+import { recordGroupLabelsPtBr } from '../../shared/record-group/labels'
+import { recordPreviewLabelsPtBr } from '../shared/labels'
 
-/** The quick view of a task row: kind, status, priority, dates, people and tags edited in place. It mounts `RecordPreviewFrame`, `RecordPreviewBody` and `RecordGroup`, reports changes through `onRecordChange` and never fetches or saves. */
-export function RecordPreview3({
-  catalog = defaultRecordPreview3Catalog,
-  className,
-  finalFocus,
-  kinds,
-  labels: labelsProp,
-  locale = 'en-US',
-  onExpand,
-  onOpenChange,
-  onRecordChange,
-  onRetry,
-  open,
-  people,
-  record,
-  status = 'ready',
-  tags,
-  timeZone,
-}: Readonly<RecordPreview3Props>) {
-  const labels = useMemo(
-    () => resolveRecordPreview3Labels(labelsProp),
-    [labelsProp],
-  )
+export type RecordPreview3Cover = Omit<RecordPreviewCoverProps, 'fallback'> & {
+  /** Defaults to a document icon. */
+  fallback?: ReactNode
+}
 
-  const formatTimestamp = useRecordPreviewTimestamp(locale, timeZone)
+export type RecordPreview3Props<
+  S extends RecordPreviewGroupsDefinition = RecordPreviewGroupsDefinition,
+> = RecordPreviewViewProps<S> & {
+  /** Fills the schema's `cover` slot; without it the slot stays empty. */
+  cover?: RecordPreview3Cover
+}
 
+/** The quick view of a document in a right-side sheet: a `display: 'groups'` schema made with `defineRecordPreview` whose first section is the `cover` slot, where `RecordPreviewCover` shows the file's thumbnail (or a document icon without `src`), followed by `card` `RecordGroupView`s with their slice of `value`. The schemas sit next to it (`<variation>-schema-ui.ts`, the files to edit) and assemble the group schemas of the category's `shared/record-group/`. Texts and calendars are pt-BR by default; `labels`, `groupLabels`, `locale` and `calendarLocale` override them. It holds no state and never fetches or saves: values arrive through `value` and leave through `onValueChange` and the handlers in `groups`. */
+export function RecordPreview3<S extends RecordPreviewGroupsDefinition>({
+  calendarLocale = ptBR,
+  cover,
+  groupLabels,
+  icons,
+  labels,
+  locale = 'pt-BR',
+  slots,
+  ...props
+}: Readonly<RecordPreview3Props<S>>) {
   return (
-    <RecordPreviewFrame
-      className={className}
-      closeLabel={labels.close}
-      description={record?.description ?? undefined}
-      expand={onExpand && { label: labels.expand, onClick: onExpand }}
-      fallbackTitle={labels.fallbackTitle}
-      finalFocus={finalFocus}
-      hasRecord={Boolean(record)}
-      onOpenChange={onOpenChange}
-      onRetry={onRetry}
-      open={open}
-      status={status}
-      statusLabels={labels.status}
-      title={record?.title}
-    >
-      {record ? (
-        <RecordPreviewBody>
-          <RecordGroup title={labels.groups.properties}>
-            <RecordGroupRow label={labels.fields.status}>
-              <SelectProperty
-                ariaLabel={labels.fields.status}
-                labels={labels.select}
-                onValueChange={(status) => {
-                  if (status) onRecordChange({ status })
-                }}
-                options={catalog.status}
-                value={record.status}
+    <RecordPreviewView
+      {...props}
+      calendarLocale={calendarLocale}
+      groupLabels={{ ...recordGroupLabelsPtBr, ...groupLabels }}
+      icons={{ ...recordGroupActionIcons, ...icons }}
+      labels={{ ...recordPreviewLabelsPtBr, ...labels }}
+      locale={locale}
+      slots={
+        {
+          ...slots,
+          ...(cover && {
+            cover: (
+              <RecordPreviewCover
+                {...cover}
+                className={cn('aspect-[160/63] h-auto', cover.className)}
+                fallback={
+                  cover.fallback ?? (
+                    <FileTextIcon
+                      aria-hidden
+                      className="size-10 text-muted-foreground"
+                    />
+                  )
+                }
               />
-            </RecordGroupRow>
-            <RecordGroupRow label={labels.fields.priority}>
-              <SelectProperty
-                allowEmpty
-                ariaLabel={labels.fields.priority}
-                labels={labels.select}
-                onValueChange={(priority) => onRecordChange({ priority })}
-                options={catalog.priority}
-                placeholder={labels.noPriority}
-                value={record.priority}
-              />
-            </RecordGroupRow>
-            <RecordGroupRow label={labels.fields.kind}>
-              <SelectProperty
-                allowEmpty
-                ariaLabel={labels.fields.kind}
-                labels={labels.select}
-                onValueChange={(kindId) => onRecordChange({ kindId })}
-                options={kinds}
-                placeholder={labels.noKind}
-                value={record.kindId}
-              />
-            </RecordGroupRow>
-            <RecordGroupRow label={labels.fields.assignees}>
-              <PeopleProperty
-                ariaLabel={labels.fields.assignees}
-                labels={labels.peoplePicker}
-                onValueChange={(assigneeIds) => onRecordChange({ assigneeIds })}
-                options={people}
-                placeholder={labels.unassigned}
-                value={record.assigneeIds}
-              />
-            </RecordGroupRow>
-            <RecordGroupRow label={labels.fields.tags}>
-              <TagsProperty
-                ariaLabel={labels.fields.tags}
-                labels={labels.tagPicker}
-                onValueChange={(tagIds) => onRecordChange({ tagIds })}
-                options={tags}
-                placeholder={labels.tagsPlaceholder}
-                value={record.tagIds}
-              />
-            </RecordGroupRow>
-            <RecordGroupRow label={labels.fields.due}>
-              <DateProperty
-                ariaLabel={labels.fields.due}
-                className={withoutValueIcon}
-                isOverdue={record.overdue}
-                labels={labels.date}
-                locale={locale}
-                onValueChange={(dueAt) => onRecordChange({ dueAt })}
-                value={record.dueAt}
-              />
-            </RecordGroupRow>
-          </RecordGroup>
-          <RecordGroup title={labels.groups.record}>
-            <RecordGroupRow label={labels.fields.id}>
-              <TextProperty
-                ariaLabel={labels.fields.id}
-                copyable
-                labels={{ copy: labels.copyId }}
-                value={record.id}
-                variant="plain"
-              />
-            </RecordGroupRow>
-            <RecordGroupRow label={labels.fields.updated}>
-              <DateProperty
-                ariaLabel={labels.fields.updated}
-                className={withoutValueIcon}
-                displayLabel={formatTimestamp(record.updatedAt)}
-                locale={locale}
-                readOnly
-                value={record.updatedAt}
-                variant="plain"
-              />
-            </RecordGroupRow>
-            <RecordGroupRow label={labels.fields.creator}>
-              <PersonProperty
-                ariaLabel={labels.fields.creator}
-                options={people}
-                placeholder={labels.noCreator}
-                readOnly
-                value={record.creatorId}
-                variant="plain"
-              />
-            </RecordGroupRow>
-          </RecordGroup>
-        </RecordPreviewBody>
-      ) : null}
-    </RecordPreviewFrame>
+            ),
+          }),
+        } as RecordPreviewViewProps<S>['slots']
+      }
+    />
   )
 }

@@ -1,55 +1,33 @@
 {
   "block": "application/record-preview/record-preview-3",
-  "domains": [
-    "saas"
-  ],
+  "domains": ["shared"],
   "nodes": [
     {
       "id": "RecordPreview3",
       "from": "@tc96/ui/blocks/application/record-preview/record-preview-3"
     },
     {
-      "id": "RecordPreviewFrame",
+      "id": "RecordPreviewView",
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "RecordPreviewBody",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "RecordGroup",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "RecordGroupRow",
+      "id": "RecordPreviewCover",
       "from": "@tc96/ui/patterns"
     }
   ],
   "edges": [
     {
       "parent": "RecordPreview3",
-      "child": "RecordPreviewFrame",
+      "child": "RecordPreviewView",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "RecordPreviewFrame",
-      "child": "RecordPreviewBody",
-      "slot": "children",
+      "parent": "RecordPreview3",
+      "child": "RecordPreviewCover",
+      "slot": "slots",
       "cardinality": "one"
-    },
-    {
-      "parent": "RecordPreviewBody",
-      "child": "RecordGroup",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "RecordGroup",
-      "child": "RecordGroupRow",
-      "slot": "children",
-      "cardinality": "many"
     }
   ],
-  "reference": "blocks-application-record-preview-recordpreview3--default"
+  "reference": "blocks-application-record-preview-recordpreview3--document"
 }
