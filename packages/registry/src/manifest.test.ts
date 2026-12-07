@@ -484,7 +484,6 @@ test('lists every block folder in blockSources', () => {
   const root = resolve(import.meta.dir, '../../..')
   const folders = [
     '*/*/*/index.ts',
-    'application/record-group/*/*/index.ts',
     'application/settings/*/*/index.ts',
     '*/*/index.ts',
   ]

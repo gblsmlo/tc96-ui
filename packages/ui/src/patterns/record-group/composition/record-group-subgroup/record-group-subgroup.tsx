@@ -82,7 +82,6 @@ function SubgroupContent({
 
 /** A collapsible subitem inside a `RecordGroup`. It starts closed and is not a landmark, so many subgroups do not flood the page. */
 export function RecordGroupSubgroup({
-  chevron = 'start',
   children,
   className,
   collapsible = true,
@@ -121,12 +120,11 @@ export function RecordGroupSubgroup({
             headerClassName,
           )}
         >
-          {chevron === 'start' ? chevronIcon : null}
           <SubgroupHeading
             count={count}
             meta={meta}
             title={title}
-            trailing={chevron === 'end' ? chevronIcon : undefined}
+            trailing={chevronIcon}
           />
         </CollapsibleTrigger>
       </h3>

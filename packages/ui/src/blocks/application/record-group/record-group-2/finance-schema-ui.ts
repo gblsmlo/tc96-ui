@@ -1,0 +1,32 @@
+import { propertyLabels, stateLabels } from '@tc96/ui/lib/vocabulary'
+import { defineRecordGroup } from '@tc96/ui/patterns/record-group/core'
+
+export const financeRecordGroupSchema = defineRecordGroup({
+  actions: [
+    { icon: 'pay', id: 'pay', label: 'Registrar pagamento' },
+    { icon: 'edit', id: 'edit', label: 'Editar' },
+    { destructive: true, icon: 'remove', id: 'remove', label: 'Excluir' },
+  ],
+  display: 'list',
+  filters: [
+    {
+      allLabel: 'Todos os status',
+      id: 'status',
+      label: propertyLabels.status,
+      options: [
+        { label: 'A vencer', value: 'pending' },
+        { label: stateLabels.overdue, value: 'overdue' },
+        { label: stateLabels.paid, value: 'paid' },
+      ],
+    },
+  ],
+  icon: 'amount',
+  labels: {
+    add: 'Novo lançamento',
+    empty: 'Nenhum lançamento ainda',
+    loading: 'Carregando lançamentos',
+  },
+  title: 'Lançamentos',
+})
+
+export type FinanceRecordGroupSchema = typeof financeRecordGroupSchema

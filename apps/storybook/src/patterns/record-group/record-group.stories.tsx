@@ -11,6 +11,7 @@ import { Input } from '@tc96/ui/input'
 import {
   Checklist,
   DateProperty,
+  defineRecordGroup,
   RecordGroup,
   RecordGroupAction,
   RecordGroupDivider,
@@ -24,13 +25,12 @@ import {
   RecordGroupRow,
   RecordGroupSubgroup,
   type RecordGroupVariant,
-  RecordPreview,
-  RecordPreviewBody,
+  RecordGroupView,
   RecordStatusBadge,
   SelectProperty,
   TextProperty,
 } from '@tc96/ui/patterns'
-import { type ComponentProps, type ReactNode, useState } from 'react'
+import { type ComponentProps, useState } from 'react'
 import {
   expect,
   fireEvent,
@@ -43,42 +43,31 @@ import {
 import { IconSlot, Slot } from '../../test-utils/anatomy-slot'
 import { ptBRPropertyLabels } from '../properties/properties-labels.ts'
 import { part, rowsOf } from './fixtures/group-dom'
-import * as activity from './layouts/activity.tsx'
-import * as affiliations from './layouts/affiliations.tsx'
-import * as court from './layouts/court.tsx'
-import * as documents from './layouts/documents.tsx'
-import * as events from './layouts/events.tsx'
-import * as feed from './layouts/feed.tsx'
-import * as finance from './layouts/finance.tsx'
-import * as items from './layouts/items.tsx'
 import {
   InstallmentsGroup,
   InstallmentsLinkGroup,
   installments,
 } from './layouts/items.tsx'
 import { LinkedRecordsGroup } from './layouts/links.tsx'
-import * as matter from './layouts/matter.tsx'
 import { IndicatorsGroup } from './layouts/metrics.tsx'
-import * as parties from './layouts/parties.tsx'
-import * as relations from './layouts/relations.tsx'
-import { PropertiesGroup, statusOptions } from './layouts/rows.tsx'
-import * as service from './layouts/service.tsx'
-import * as tasks from './layouts/tasks.tsx'
-import * as timesheet from './layouts/timesheet.tsx'
+import { statusOptions } from './layouts/rows.tsx'
 import { RecordGroupCanvas } from './record-group-canvas.tsx'
 import {
   recordGroupControlArgs,
   recordGroupVariants,
 } from './record-group-controls.ts'
-import { ComposedRecordGroup } from './record-group-layouts.tsx'
-
-const layoutsDefaults = {
-  decorators: [RecordGroupCanvas],
-} satisfies Story
+import {
+  ComposedRecordGroup,
+  FieldsLayout,
+  ListLayout,
+  type ListLayoutArgs,
+  MetricsLayout,
+  type RecordGroupStateArgs,
+  recordGroupStates,
+} from './record-group-layouts.tsx'
 
 const excludedControls = [
   'actionsAlign',
-  'chevron',
   'collapsible',
   'defaultOpen',
   'empty',
@@ -155,58 +144,6 @@ function DisableAfterFirstClick() {
     </div>
   )
 }
-
-const rowSelector = [
-  '[data-slot="record-group-row"]',
-  '[data-slot="record-group-item"]',
-  '[data-slot="record-group-link"]',
-].join(', ')
-
-const openSubgroups = async (canvasElement: HTMLElement) => {
-  for (const trigger of canvasElement.querySelectorAll<HTMLElement>(
-    '[data-slot="record-group-subgroup"] h3 > button[aria-expanded="false"]',
-  )) {
-    await userEvent.click(trigger)
-    await waitFor(() =>
-      expect(trigger).toHaveAttribute('aria-expanded', 'true'),
-    )
-  }
-}
-
-const expectRowsFit = async (canvasElement: HTMLElement) => {
-  await openSubgroups(canvasElement)
-  const rows = canvasElement.querySelectorAll<HTMLElement>(rowSelector)
-
-  await expect(rows.length).toBeGreaterThan(0)
-  await waitFor(async () => {
-    for (const row of rows) {
-      const bound = (row.closest('[data-slot="collapsible-panel"]') ??
-        row.closest('[data-slot="record-group"]')) as HTMLElement
-      await expect(row.scrollWidth).toBeLessThanOrEqual(row.clientWidth)
-      await expect(row.getBoundingClientRect().right).toBeLessThanOrEqual(
-        bound.getBoundingClientRect().right + 0.5,
-      )
-    }
-  })
-  for (const heading of canvasElement.querySelectorAll<HTMLElement>(
-    '[data-slot="record-group-subgroup"] h3',
-  )) {
-    await expect(heading.scrollWidth).toBeLessThanOrEqual(heading.clientWidth)
-  }
-  for (const badge of canvasElement.querySelectorAll<HTMLElement>(
-    '[data-slot="badge"][data-color="custom"]',
-  )) {
-    await expect(badge.getAttribute('style')).toContain('color-mix(in srgb')
-  }
-}
-
-const stack = (children: ReactNode) => (
-  <div className="flex flex-col gap-6">{children}</div>
-)
-
-const arrangementsDefaults = {
-  decorators: [RecordGroupCanvas],
-} satisfies Story
 
 const filters = [
   {
@@ -673,378 +610,43 @@ export const Default: ControlsStory = {
   render: (args) => <ComposedRecordGroup {...args} />,
 }
 
-export const InsideRecordPreview: Story = {
-  render: () => (
-    <RecordPreview
-      closeLabel="Close preview"
-      description="Sprint 12"
-      onOpenChange={() => undefined}
-      open
-      title="Implement onboarding"
-    >
-      <RecordPreviewBody>
-        <RecordGroup collapsible={false} title="Details">
-          <RecordGroupRow label="Status">In progress</RecordGroupRow>
-          <RecordGroupRow label="Owner">Ana Lima</RecordGroupRow>
-        </RecordGroup>
-        <RecordGroup count={2} title="Notes">
-          <RecordGroupRow label="Kickoff">Scheduled</RecordGroupRow>
-        </RecordGroup>
-      </RecordPreviewBody>
-    </RecordPreview>
-  ),
-  play: async ({ canvasElement }) => {
-    const dialog = await within(canvasElement.ownerDocument.body).findByRole(
-      'dialog',
-      { name: 'Implement onboarding' },
-    )
+type StateStory = StoryObj<RecordGroupStateArgs>
 
-    await expect(
-      within(dialog).getByRole('region', { name: 'Details' }),
-    ).toBeVisible()
-    await expect(
-      within(dialog).getByRole('region', { name: /Notes/ }),
-    ).toBeVisible()
+const stateDefaults = {
+  args: { state: 'ready' },
+  argTypes: {
+    state: {
+      control: 'radio',
+      description: 'The structural state of the formation.',
+      options: recordGroupStates,
+    },
   },
+  decorators: [RecordGroupCanvas],
+} satisfies StateStory
+
+export const Fields: StateStory = {
+  ...stateDefaults,
+  render: (args) => <FieldsLayout {...args} />,
 }
 
-export const PropertyRows: Story = {
-  ...layoutsDefaults,
-  render: () => <PropertiesGroup />,
+export const List: StoryObj<ListLayoutArgs> = {
+  ...stateDefaults,
+  args: { ...stateDefaults.args, itemActions: false },
+  argTypes: {
+    ...stateDefaults.argTypes,
+    itemActions: {
+      control: 'boolean',
+      description:
+        'Passes `onItemAction`, which renders the item actions of the schema.',
+    },
+    onItemAction: { control: false },
+  },
+  render: (args) => <ListLayout {...args} />,
 }
 
-export const EditablePropertyRows: Story = {
-  ...layoutsDefaults,
-  render: () => <PropertiesGroup editable />,
-}
-
-export const BetweenPropertyRows: Story = {
-  ...layoutsDefaults,
-  render: () => <PropertiesGroup align="between" />,
-}
-
-export const Items: Story = {
-  ...layoutsDefaults,
-  render: () => <items.InstallmentsGroup editable />,
-}
-
-export const ItemsWithMenu: Story = {
-  ...layoutsDefaults,
-  render: () => <items.InstallmentsMenuGroup />,
-}
-
-export const ItemsWithLinkTitles: Story = {
-  ...layoutsDefaults,
-  render: () => <items.InstallmentsLinkGroup />,
-}
-
-export const Links: Story = {
-  ...layoutsDefaults,
-  render: () => <LinkedRecordsGroup />,
-}
-
-export const Metrics: Story = {
-  ...layoutsDefaults,
-  render: () => <IndicatorsGroup />,
-}
-
-export const OneColumnMetrics: Story = {
-  ...layoutsDefaults,
-  render: () => <IndicatorsGroup columns={1} />,
-}
-
-export const Activity: Story = {
-  ...layoutsDefaults,
-  render: () => <activity.ActivityGroup title="Atividades" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const ActivityPhaseHistory: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <activity.PhaseHistoryGroup title="Histórico de fases" variant="plain" />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const ActivityWithFilter: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <activity.FilteredActivityGroup title="Atividades" variant="plain" />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const ActivityWithPaging: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <activity.PagedActivityGroup title="Atividades" variant="plain" />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const Affiliations: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <affiliations.AffiliationsGroup
-      links={affiliations.people}
-      title="Pessoas"
-      variant="plain"
-    />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const AffiliationsWithMenu: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <affiliations.AffiliationsMenuGroup title="Pessoas" variant="plain" />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const AffiliationsWithFilter: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <affiliations.AffiliationsMenuGroup
-      title="Pessoas"
-      variant="plain"
-      withFilter
-    />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const Court: Story = {
-  ...layoutsDefaults,
-  render: () => <court.CourtGroup title="Tribunal" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const CourtWithProperties: Story = {
-  ...layoutsDefaults,
-  render: () => <court.CourtPropertiesGroup title="Tribunal" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const DocumentFiles: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <documents.DocumentsGroup
-      entries={documents.files}
-      title="Documentos"
-      variant="plain"
-    />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const MixedDocuments: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <documents.DocumentsGroup
-      entries={documents.resources}
-      title="Documentos"
-      variant="plain"
-    />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const DocumentsWithMenu: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <documents.DocumentsMenuGroup title="Documentos" variant="plain" />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const Events: Story = {
-  ...layoutsDefaults,
-  render: () => <events.EventsGroup title="Eventos" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const EventsWithMenu: Story = {
-  ...layoutsDefaults,
-  render: () => <events.EventsMenuGroup title="Eventos" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const Feed: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <feed.FeedGroup title="Publicações e andamentos" variant="plain" />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const FeedWithFilter: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <feed.FilteredFeedGroup title="Publicações e andamentos" variant="plain" />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const FeedWithPaging: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <feed.PagedFeedGroup title="Publicações e andamentos" variant="plain" />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const FinanceSummary: Story = {
-  ...layoutsDefaults,
-  render: () => <finance.SummaryGroup title="Honorários" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const FinanceEntries: Story = {
-  ...layoutsDefaults,
-  render: () => <finance.EntriesGroup title="Lançamentos" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const FinanceEntriesWithMenu: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <finance.EntriesMenuGroup title="Lançamentos" variant="plain" />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const FinanceEntriesWithFilterAndMenu: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <finance.EntriesMenuGroup title="Lançamentos" variant="plain" withFilter />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const FinanceGrouped: Story = {
-  ...layoutsDefaults,
-  render: () => <finance.GroupedFinance title="Financeiro" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const FinanceInstallments: Story = {
-  ...layoutsDefaults,
-  render: () => <finance.InstallmentsGroup title="Parcelas" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const FinanceExpenses: Story = {
-  ...layoutsDefaults,
-  render: () => <finance.ExpensesGroup title="Despesas" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const MatterGrouped: Story = {
-  ...layoutsDefaults,
-  render: () => <matter.MatterGroup title="Processo" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const Parties: Story = {
-  ...layoutsDefaults,
-  render: () => <parties.PartiesGroup title="Partes" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const PartiesWithMenu: Story = {
-  ...layoutsDefaults,
-  render: () => <parties.PartiesMenuGroup title="Partes" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const PartiesWithFilter: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <parties.PartiesMenuGroup title="Partes" variant="plain" withFilter />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const Relations: Story = {
-  ...layoutsDefaults,
-  render: () => <relations.RelationsGroup title="Vínculos" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const RelatedProceedings: Story = {
-  ...layoutsDefaults,
-  render: () => <relations.ProceedingsGroup title="Vínculos" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const RelationsWithMenu: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <relations.RelationsMenuGroup title="Vínculos" variant="plain" />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const ServiceGrouped: Story = {
-  ...layoutsDefaults,
-  render: () => <service.ServiceGroup title="Atendimento" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const ServiceEntries: Story = {
-  ...layoutsDefaults,
-  render: () => <service.EntriesGroup title="Atendimentos" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const Tasks: Story = {
-  ...layoutsDefaults,
-  render: () => <tasks.TasksGroup title="Tarefas" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const TasksWithMenu: Story = {
-  ...layoutsDefaults,
-  render: () => <tasks.TasksGroup title="Tarefas" variant="plain" withMenu />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const TasksAgenda: Story = {
-  ...layoutsDefaults,
-  render: () => <tasks.AgendaGroup title="Agenda" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const TasksGrouped: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <tasks.ProcessTodoGroup title="Prazos e tarefas" variant="plain" />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const TimesheetSummary: Story = {
-  ...layoutsDefaults,
-  render: () => <timesheet.SummaryGroup title="Horas" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const TimesheetEntries: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <timesheet.EntriesGroup title="Lançamentos de horas" variant="plain" />
-  ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const TimesheetWithMenu: Story = {
-  ...layoutsDefaults,
-  render: () => (
-    <timesheet.EntriesMenuGroup title="Lançamentos de horas" variant="plain" />
-  ),
-  tags: ['!dev', '!autodocs'],
+export const Metrics: StateStory = {
+  ...stateDefaults,
+  render: (args) => <MetricsLayout {...args} />,
 }
 
 export const Variants: ControlsStory = {
@@ -1490,285 +1092,6 @@ export const ActionClicksUnlessDisabled: Story = {
 
     await expect(add).toHaveBeenCalledTimes(1)
   },
-  tags: ['!dev', '!autodocs'],
-}
-
-export const ActivityRowsFit: Story = {
-  ...arrangementsDefaults,
-  play: async ({ canvasElement }) => {
-    await expectRowsFit(canvasElement)
-    const titles = canvasElement.querySelectorAll<HTMLElement>(
-      '[data-slot="record-group-item-title"]',
-    )
-    const long = titles[3] as HTMLElement
-    const time = long.parentElement?.querySelector('time') as HTMLElement
-    await expect(long.scrollWidth).toBeGreaterThan(long.clientWidth)
-    await expect(time.scrollWidth).toBeLessThanOrEqual(time.clientWidth)
-  },
-  render: () =>
-    stack(
-      <>
-        <activity.ActivityGroup title="Atividades" variant="plain" />
-        <activity.PhaseHistoryGroup
-          title="Histórico de fases"
-          variant="plain"
-        />
-        <activity.FilteredActivityGroup
-          title="Atividades com filtro"
-          variant="plain"
-        />
-      </>,
-    ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const AffiliationsRowsFit: Story = {
-  ...arrangementsDefaults,
-  play: async ({ canvasElement }) => {
-    await expectRowsFit(canvasElement)
-  },
-  render: () =>
-    stack(
-      <>
-        <affiliations.AffiliationsGroup
-          links={affiliations.people}
-          title="Pessoas"
-          variant="plain"
-        />
-        <affiliations.AffiliationsGroup
-          links={affiliations.companies}
-          title="Empresas"
-          variant="plain"
-        />
-        <affiliations.AffiliationsMenuGroup
-          title="Pessoas com filtro"
-          variant="plain"
-          withFilter
-        />
-      </>,
-    ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const CourtRowsFit: Story = {
-  ...arrangementsDefaults,
-  play: async ({ canvasElement }) => {
-    await expectRowsFit(canvasElement)
-  },
-  render: () =>
-    stack(
-      <>
-        <court.CourtGroup title="Tribunal" variant="plain" />
-        <court.CourtPropertiesGroup
-          title="Tribunal detalhado"
-          variant="plain"
-        />
-      </>,
-    ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const DocumentsRowsFit: Story = {
-  ...arrangementsDefaults,
-  play: async ({ canvasElement }) => {
-    await expectRowsFit(canvasElement)
-    const long = canvasElement.querySelectorAll<HTMLElement>(
-      '[data-slot="record-group-link"]',
-    )[2] as HTMLElement
-    const name = long.querySelector(
-      '[data-slot="record-group-link-name"]',
-    ) as HTMLElement
-    const linkMeta = long.querySelector(
-      '[data-slot="record-group-link-meta"]',
-    ) as HTMLElement
-    await expect(name.scrollWidth).toBeGreaterThan(name.clientWidth)
-    await expect(linkMeta.scrollWidth).toBeLessThanOrEqual(linkMeta.clientWidth)
-
-    for (const trailing of canvasElement.querySelectorAll<HTMLElement>(
-      '[data-slot="record-group-item-trailing"]',
-    )) {
-      const [label, button] = [...trailing.children] as HTMLElement[]
-      await expect(
-        (button as HTMLElement).getBoundingClientRect().left -
-          (label as HTMLElement).getBoundingClientRect().right,
-      ).toBeCloseTo(4, 0)
-    }
-  },
-  render: () =>
-    stack(
-      <>
-        <documents.DocumentsGroup
-          entries={documents.files}
-          title="Arquivos"
-          variant="plain"
-        />
-        <documents.DocumentsGroup
-          entries={documents.resources}
-          title="Recursos"
-          variant="plain"
-        />
-        <documents.DocumentsMenuGroup
-          title="Arquivos com menu"
-          variant="plain"
-        />
-      </>,
-    ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const EventsRowsFit: Story = {
-  ...arrangementsDefaults,
-  play: async ({ canvasElement }) => {
-    await expectRowsFit(canvasElement)
-  },
-  render: () =>
-    stack(
-      <>
-        <events.EventsGroup title="Eventos" variant="plain" />
-        <events.EventsMenuGroup title="Eventos com menu" variant="plain" />
-      </>,
-    ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const FeedRowsFit: Story = {
-  ...arrangementsDefaults,
-  play: async ({ canvasElement }) => {
-    await expectRowsFit(canvasElement)
-  },
-  render: () =>
-    stack(
-      <>
-        <feed.FeedGroup title="Publicações e andamentos" variant="plain" />
-        <feed.FilteredFeedGroup
-          title="Publicações e andamentos com filtro"
-          variant="plain"
-        />
-      </>,
-    ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const FinanceRowsFit: Story = {
-  ...arrangementsDefaults,
-  play: async ({ canvasElement }) => {
-    await expectRowsFit(canvasElement)
-  },
-  render: () =>
-    stack(
-      <>
-        <finance.SummaryGroup title="Honorários" variant="plain" />
-        <finance.EntriesGroup title="Lançamentos" variant="plain" />
-        <finance.EntriesMenuGroup
-          title="Lançamentos com filtro e menu"
-          variant="plain"
-          withFilter
-        />
-        <finance.InstallmentsGroup title="Parcelas" variant="plain" />
-        <finance.ExpensesGroup title="Despesas" variant="plain" />
-        <finance.GroupedFinance title="Financeiro" variant="plain" />
-      </>,
-    ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const MatterRowsFit: Story = {
-  ...arrangementsDefaults,
-  play: async ({ canvasElement }) => {
-    await expectRowsFit(canvasElement)
-  },
-  render: () => <matter.MatterGroup title="Processo" variant="plain" />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const PartiesRowsFit: Story = {
-  ...arrangementsDefaults,
-  play: async ({ canvasElement }) => {
-    await expectRowsFit(canvasElement)
-  },
-  render: () =>
-    stack(
-      <>
-        <parties.PartiesGroup title="Partes" variant="plain" />
-        <parties.PartiesMenuGroup
-          title="Partes com filtro"
-          variant="plain"
-          withFilter
-        />
-      </>,
-    ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const RelationsRowsFit: Story = {
-  ...arrangementsDefaults,
-  play: async ({ canvasElement }) => {
-    await expectRowsFit(canvasElement)
-  },
-  render: () =>
-    stack(
-      <>
-        <relations.RelationsGroup title="Vínculos" variant="plain" />
-        <relations.ProceedingsGroup
-          title="Vínculos do processo"
-          variant="plain"
-        />
-        <relations.RelationsMenuGroup
-          title="Vínculos com menu"
-          variant="plain"
-        />
-      </>,
-    ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const ServiceRowsFit: Story = {
-  ...arrangementsDefaults,
-  play: async ({ canvasElement }) => {
-    await expectRowsFit(canvasElement)
-  },
-  render: () =>
-    stack(
-      <>
-        <service.ServiceGroup title="Atendimento" variant="plain" />
-        <service.EntriesGroup title="Atendimentos" variant="plain" />
-      </>,
-    ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const TasksRowsFit: Story = {
-  ...arrangementsDefaults,
-  play: async ({ canvasElement }) => {
-    await expectRowsFit(canvasElement)
-  },
-  render: () =>
-    stack(
-      <>
-        <tasks.TasksGroup title="Tarefas com menu" variant="plain" withMenu />
-        <tasks.AgendaGroup title="Agenda" variant="plain" />
-        <tasks.ProcessTodoGroup title="Prazos e tarefas" variant="plain" />
-      </>,
-    ),
-  tags: ['!dev', '!autodocs'],
-}
-
-export const TimesheetRowsFit: Story = {
-  ...arrangementsDefaults,
-  play: async ({ canvasElement }) => {
-    await expectRowsFit(canvasElement)
-    const longTitle = canvasElement.querySelectorAll<HTMLElement>(
-      '[data-slot="record-group-item-title"]',
-    )[2] as HTMLElement
-    await expect(longTitle.scrollWidth).toBeGreaterThan(longTitle.clientWidth)
-  },
-  render: () =>
-    stack(
-      <>
-        <timesheet.SummaryGroup title="Horas" variant="plain" />
-        <timesheet.EntriesGroup title="Lançamentos de horas" variant="plain" />
-      </>,
-    ),
   tags: ['!dev', '!autodocs'],
 }
 
@@ -2782,48 +2105,34 @@ export const EmptyBodyIsAPlainContainer: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const ChevronAfterTheTitleAtEnd: Story = {
+export const ChevronFollowsTheTitle: Story = {
   ...groupLayoutDefaults,
   render: () => (
     <div className="flex w-96 flex-col gap-4">
-      <RecordGroup title="Start">
-        <p>Body</p>
-      </RecordGroup>
-      <RecordGroup chevron="end" title="End">
+      <RecordGroup title="Details">
         <p>Body</p>
       </RecordGroup>
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const parts = (name: string) => {
-      const trigger = canvas.getByRole('button', { name })
-      return {
-        icon: trigger.querySelector('svg') as SVGElement,
-        title: within(trigger).getByText(name),
-        trigger,
-      }
-    }
+    const trigger = within(canvasElement).getByRole('button', {
+      name: 'Details',
+    })
+    const icon = trigger.querySelector('svg') as SVGElement
+    const title = within(trigger).getByText('Details')
 
-    const start = parts('Start')
-    await expect(start.icon.getBoundingClientRect().right).toBeLessThanOrEqual(
-      start.title.getBoundingClientRect().left,
+    await expect(trigger.querySelectorAll('svg')).toHaveLength(1)
+    await expect(icon.getBoundingClientRect().left).toBeGreaterThanOrEqual(
+      title.getBoundingClientRect().right,
     )
-
-    const end = parts('End')
-    await expect(end.icon.getBoundingClientRect().left).toBeGreaterThanOrEqual(
-      end.title.getBoundingClientRect().right,
-    )
-    await expect(end.title.getBoundingClientRect().left).toBeCloseTo(
-      start.title.getBoundingClientRect().left -
-        start.icon.getBoundingClientRect().width -
-        4,
+    await expect(title.getBoundingClientRect().left).toBeCloseTo(
+      trigger.getBoundingClientRect().left,
       0,
     )
 
-    await userEvent.click(end.trigger)
+    await userEvent.click(trigger)
     await waitFor(() =>
-      expect(end.trigger).toHaveAttribute('aria-expanded', 'false'),
+      expect(trigger).toHaveAttribute('aria-expanded', 'false'),
     )
   },
   tags: ['!dev', '!autodocs'],
@@ -3993,13 +3302,13 @@ export const SubgroupNotCollapsibleShowsItsContent: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const SubgroupChevronAtTheEnd: Story = {
+export const SubgroupChevronSitsAtTheEnd: Story = {
   render: () => (
     <div className="w-96">
-      <RecordGroupSubgroup chevron="end" count={4} title="Versão 2">
+      <RecordGroupSubgroup count={4} title="Versão 2">
         <p>Body</p>
       </RecordGroupSubgroup>
-      <RecordGroupSubgroup chevron="end" meta="Rascunho" title="Versão 3">
+      <RecordGroupSubgroup meta="Rascunho" title="Versão 3">
         <p>Body 3</p>
       </RecordGroupSubgroup>
     </div>
@@ -4031,6 +3340,233 @@ export const SubgroupChevronAtTheEnd: Story = {
     await userEvent.click(trigger)
     await waitFor(() => expect(canvas.queryByText('Body')).not.toBeNull())
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const listActionArgs = {
+  itemActions: true,
+  onItemAction: fn(),
+  state: 'ready',
+} satisfies ListLayoutArgs
+
+export const ListItemActionsCallOnItemActionWithTheItem: StoryObj<ListLayoutArgs> =
+  {
+    args: listActionArgs,
+    decorators: [RecordGroupCanvas],
+    render: (args) => <ListLayout {...args} />,
+    play: async ({ args, canvasElement }) => {
+      await userEvent.click(
+        within(canvasElement).getByRole('button', {
+          name: 'Actions: Invoice 118, installment 1',
+        }),
+      )
+      const menu = await screen.findByRole('menu')
+      await expect(
+        within(menu)
+          .getAllByRole('menuitem')
+          .map((item) => item.textContent),
+      ).toEqual(['Edit', 'Duplicate', 'Unlink'])
+      await expect(within(menu).getAllByRole('separator')).toHaveLength(1)
+
+      await userEvent.click(
+        within(menu).getByRole('menuitem', { name: 'Unlink' }),
+      )
+      await expect(args.onItemAction).toHaveBeenCalledWith('invoice', 'unlink')
+      await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+    },
+    tags: ['!dev', '!autodocs'],
+  }
+
+export const ListItemActionsFollowTheItem: StoryObj<ListLayoutArgs> = {
+  args: listActionArgs,
+  decorators: [RecordGroupCanvas],
+  render: (args) => <ListLayout {...args} />,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', {
+        name: 'Actions: Document request',
+      }),
+    )
+    const menu = await screen.findByRole('menu')
+    await expect(
+      within(menu)
+        .getAllByRole('menuitem')
+        .map((item) => item.textContent),
+    ).toEqual(['Edit'])
+    await expect(within(menu).queryByRole('separator')).toBeNull()
+
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const ListItemActionsSitOutsideTheTitleLink: StoryObj<ListLayoutArgs> = {
+  args: listActionArgs,
+  decorators: [RecordGroupCanvas],
+  render: (args) => <ListLayout {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const link = canvas.getByRole('link', { name: 'Service agreement 2026' })
+
+    await expect(link).toHaveAttribute('href', '#contract-2026')
+    await expect(canvasElement.querySelector('a button, button a')).toBeNull()
+    await expect(
+      canvas
+        .getByRole('button', { name: 'Actions: Service agreement 2026' })
+        .closest('a'),
+    ).toBeNull()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const ListItemActionsNeedTheHandler: StoryObj<ListLayoutArgs> = {
+  args: { ...listActionArgs, itemActions: false },
+  decorators: [RecordGroupCanvas],
+  render: (args) => <ListLayout {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    await expect(canvas.queryByRole('button', { name: /^Actions:/ })).toBeNull()
+    await expect(
+      canvas.getByRole('link', { name: /Service agreement 2026/ }),
+    ).toHaveAttribute('data-slot', 'record-group-link')
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const singleActionSchema = defineRecordGroup({
+  actions: [{ icon: 'link', id: 'copy', label: 'Copy link' }],
+  display: 'list',
+  title: 'Linked records',
+})
+
+export const ListSingleItemActionWithAnIconIsAButton: StoryObj<
+  ComponentProps<typeof RecordGroupView<typeof singleActionSchema>>
+> = {
+  args: {
+    onItemAction: fn(),
+    schema: singleActionSchema,
+    value: [{ href: '#contract', id: 'contract', title: 'Contract' }],
+  },
+  decorators: [RecordGroupCanvas],
+  render: (args) => <RecordGroupView {...args} />,
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', {
+        name: 'Copy link: Contract',
+      }),
+    )
+
+    await expect(args.onItemAction).toHaveBeenCalledWith('contract', 'copy')
+    await expect(screen.queryByRole('menu')).toBeNull()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const dateFieldsSchema = defineRecordGroup({
+  display: 'fields',
+  fields: [
+    { id: 'start', kind: 'schedule', label: 'Start' },
+    { id: 'createdAt', kind: 'dateTime', label: 'Created' },
+    {
+      countLabel: { one: '{count} reminder', other: '{count} reminders' },
+      display: 'count',
+      id: 'reminders',
+      kind: 'tags',
+      label: 'Reminders',
+      options: [
+        { label: '10 minutes before', value: '10' },
+        { label: '30 minutes before', value: '30' },
+      ],
+    },
+  ],
+  title: 'Record',
+})
+
+type DateFieldsStory = StoryObj<
+  ComponentProps<typeof RecordGroupView<typeof dateFieldsSchema>>
+>
+
+export const FieldsScheduleShowsTheDayAndTimes: DateFieldsStory = {
+  args: {
+    locale: 'en-US',
+    onValueChange: fn(),
+    schema: dateFieldsSchema,
+    timeZone: 'UTC',
+    value: {
+      createdAt: '2026-11-23T01:34:00.000Z',
+      reminders: ['10', '30'],
+      start: { day: '2026-11-30', endTime: '01:00', startTime: '00:00' },
+    },
+  },
+  decorators: [RecordGroupCanvas],
+  render: (args) => <RecordGroupView {...args} />,
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).getByRole('button', {
+        name: /^Start: .+ · 00:00 – 01:00$/,
+      }),
+    ).toBeVisible()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const FieldsScheduleEditsTheDayAndTimesOnly: DateFieldsStory = {
+  ...FieldsScheduleShowsTheDayAndTimes,
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', { name: /^Start: / }),
+    )
+    const popup = await screen.findByRole('dialog', { name: 'Start' })
+
+    await waitFor(() => expect(within(popup).getByRole('grid')).toBeVisible())
+    await expect(within(popup).getByRole('switch')).toBeVisible()
+    await expect(within(popup).queryByText(/repeat|reminder/i)).toBeNull()
+    await expect(popup.querySelectorAll(':disabled')).toHaveLength(0)
+
+    await userEvent.click(within(popup).getByRole('switch'))
+    await expect(args.onValueChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        start: { allDay: true, day: '2026-11-30' },
+      }),
+      { id: 'start' },
+    )
+
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  },
+}
+
+export const FieldsTagsCountUsesTheCountLabel: DateFieldsStory = {
+  ...FieldsScheduleShowsTheDayAndTimes,
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByText('2 reminders')).toBeVisible()
+  },
+}
+
+export const FieldsDateTimeIsReadOnly: DateFieldsStory = {
+  ...FieldsScheduleShowsTheDayAndTimes,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    await expect(canvas.getByText(/^11\/23\/2026, 1:34/)).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: /^Created/ })).toBeNull()
+    await expect(canvas.queryByRole('textbox')).toBeNull()
+  },
+}
+
+export const FieldsBadgeLeadsTheText: StateStory = {
+  ...stateDefaults,
+  render: (args) => <FieldsLayout {...args} />,
+  play: async ({ canvasElement }) => {
+    const badge = within(canvasElement).getByText('On track')
+    const text = within(canvasElement).getByText('due in 2 weeks')
+
+    await expect(
+      badge.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
   },
   tags: ['!dev', '!autodocs'],
 }

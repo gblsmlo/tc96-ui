@@ -11,11 +11,20 @@ import {
   RecordGroup,
   type RecordGroupFilterValues,
   RecordGroupRow,
+  RecordGroupView,
   TextProperty,
 } from '@tc96/ui/patterns'
 import { useState } from 'react'
 import { ptBRPropertyLabels } from '../properties/properties-labels.ts'
 import type { RecordGroupControls } from './record-group-controls.ts'
+import {
+  fieldsSchema,
+  fieldsValue,
+  listSchema,
+  listValue,
+  metricsSchema,
+  metricsValue,
+} from './record-group-schema-ui.ts'
 
 interface ComposedRecordGroupProps extends RecordGroupControls {
   onAction?: () => void
@@ -41,7 +50,6 @@ const sortOptions = [
 export function ComposedRecordGroup({
   actions,
   actionsAlign,
-  chevron,
   collapsible,
   count,
   defaultOpen,
@@ -65,7 +73,6 @@ export function ComposedRecordGroup({
     <RecordGroup
       actionsAlign={actionsAlign}
       add={actions ? { label: 'Add property', onClick: onAction } : undefined}
-      chevron={chevron}
       collapsible={collapsible}
       count={count ? 4 : undefined}
       defaultOpen={defaultOpen}
@@ -134,5 +141,72 @@ export function ComposedRecordGroup({
         </>
       )}
     </RecordGroup>
+  )
+}
+
+export const recordGroupStates = ['ready', 'loading', 'empty', 'error'] as const
+
+export type RecordGroupState = (typeof recordGroupStates)[number]
+
+export interface RecordGroupStateArgs {
+  state: RecordGroupState
+}
+
+const stateProps = (state: RecordGroupState) => ({
+  error: state === 'error' ? 'The group could not be loaded.' : undefined,
+  loading: state === 'loading',
+})
+
+export function FieldsLayout({ state }: Readonly<RecordGroupStateArgs>) {
+  const [value, setValue] = useState(fieldsValue)
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const [sortValue, setSortValue] = useState('label')
+
+  return (
+    <RecordGroupView
+      {...stateProps(state)}
+      displayLabels={ptBRPropertyLabels}
+      filterValues={filterValues}
+      onFilterValuesChange={setFilterValues}
+      onSortChange={setSortValue}
+      onValueChange={setValue}
+      schema={fieldsSchema}
+      sortValue={sortValue}
+      value={state === 'empty' ? {} : value}
+    />
+  )
+}
+
+export interface ListLayoutArgs extends RecordGroupStateArgs {
+  itemActions?: boolean
+  onItemAction?: (itemId: string, actionId: string) => void
+}
+
+export function ListLayout({
+  itemActions = false,
+  onItemAction,
+  state,
+}: Readonly<ListLayoutArgs>) {
+  return (
+    <RecordGroupView
+      {...stateProps(state)}
+      onAdd={() => undefined}
+      onItemAction={
+        itemActions ? (onItemAction ?? (() => undefined)) : undefined
+      }
+      onViewAll={() => undefined}
+      schema={listSchema}
+      value={state === 'empty' ? [] : listValue}
+    />
+  )
+}
+
+export function MetricsLayout({ state }: Readonly<RecordGroupStateArgs>) {
+  return (
+    <RecordGroupView
+      {...stateProps(state)}
+      schema={metricsSchema}
+      value={state === 'empty' ? {} : metricsValue}
+    />
   )
 }

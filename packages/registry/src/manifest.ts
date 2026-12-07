@@ -200,25 +200,9 @@ export const blockNames = [
   'record-dialog-legal',
   'record-dialog-finance',
   'record-dialog-7',
-  'record-group-activity-1',
-  'record-group-activity-2',
-  'record-group-activity-3',
-  'record-group-details-1',
-  'record-group-details-2',
-  'record-group-details-3',
-  'record-group-finance-1',
-  'record-group-finance-2',
-  'record-group-finance-3',
-  'record-group-finance-4',
-  'record-group-finance-5',
-  'record-group-lead-1',
-  'record-group-lead-2',
-  'record-group-metrics-1',
-  'record-group-indicators-1',
-  'record-group-documents-1',
-  'record-group-documents-2',
-  'record-group-documents-3',
-  'record-group-automation-1',
+  'record-group-1',
+  'record-group-2',
+  'record-group-3',
   'record-preview-1',
   'record-preview-2',
   'record-preview-3',
@@ -407,42 +391,9 @@ export const blockSources: Record<BlockName, string> = {
   'record-dialog-legal': 'application/record-dialog/legal',
   'record-dialog-finance': 'application/record-dialog/finance',
   'record-dialog-7': 'application/record-dialog/record-dialog-7',
-  'record-group-activity-1':
-    'application/record-group/activity/record-group-activity-1',
-  'record-group-activity-2':
-    'application/record-group/activity/record-group-activity-2',
-  'record-group-activity-3':
-    'application/record-group/activity/record-group-activity-3',
-  'record-group-details-1':
-    'application/record-group/details/record-group-details-1',
-  'record-group-details-2':
-    'application/record-group/details/record-group-details-2',
-  'record-group-details-3':
-    'application/record-group/details/record-group-details-3',
-  'record-group-finance-1':
-    'application/record-group/finance/record-group-finance-1',
-  'record-group-finance-2':
-    'application/record-group/finance/record-group-finance-2',
-  'record-group-finance-3':
-    'application/record-group/finance/record-group-finance-3',
-  'record-group-finance-4':
-    'application/record-group/finance/record-group-finance-4',
-  'record-group-finance-5':
-    'application/record-group/finance/record-group-finance-5',
-  'record-group-lead-1': 'application/record-group/lead/record-group-lead-1',
-  'record-group-lead-2': 'application/record-group/lead/record-group-lead-2',
-  'record-group-metrics-1':
-    'application/record-group/metrics/record-group-metrics-1',
-  'record-group-indicators-1':
-    'application/record-group/indicators/record-group-indicators-1',
-  'record-group-documents-1':
-    'application/record-group/documents/record-group-documents-1',
-  'record-group-documents-2':
-    'application/record-group/documents/record-group-documents-2',
-  'record-group-documents-3':
-    'application/record-group/documents/record-group-documents-3',
-  'record-group-automation-1':
-    'application/record-group/automation/record-group-automation-1',
+  'record-group-1': 'application/record-group/record-group-1',
+  'record-group-2': 'application/record-group/record-group-2',
+  'record-group-3': 'application/record-group/record-group-3',
   'record-preview-1': 'application/record-preview/record-preview-1',
   'record-preview-2': 'application/record-preview/record-preview-2',
   'record-preview-3': 'application/record-preview/record-preview-3',

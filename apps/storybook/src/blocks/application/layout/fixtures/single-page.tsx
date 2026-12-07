@@ -26,7 +26,15 @@ import {
   taskPropertiesSchema,
   useTaskProperties,
 } from '../../../../patterns/record-properties/fixtures/task-properties.tsx'
-import { documentLinks } from '../../record-group/fixtures/links.ts'
+
+const documentLinks = [
+  {
+    href: '#/documentos/contrato-assinado.pdf',
+    id: 'contrato-assinado',
+    label: 'contrato-assinado.pdf',
+    meta: 'PDF · 12 ago',
+  },
+] as const
 
 export const taskTitle = 'Contestação do processo Almeida'
 

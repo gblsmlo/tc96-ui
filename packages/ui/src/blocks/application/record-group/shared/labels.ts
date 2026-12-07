@@ -1,16 +1,15 @@
-import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
-import type { RecordGroupBlockLabels } from './types'
+import { viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
+import type { RecordGroupViewLabels } from '@tc96/ui/patterns/record-group/core'
 
-export const defaultRecordGroupBlockLabels: Omit<
-  RecordGroupBlockLabels,
-  'empty' | 'title'
-> = {
-  add: 'Add',
-  clearFilters: enVocabularyLabels.viewSettings.clearFilters,
-  filter: 'Filter',
-  filters: 'Filters',
-  loading: 'Loading',
-  noMatches: 'Nothing matches the filters',
-  sort: 'Sort',
-  viewAll: 'View all',
+export const recordGroupLabelsPtBr: RecordGroupViewLabels = {
+  add: 'Adicionar',
+  clearFilters: viewSettingsLabels.clearFilters,
+  empty: 'Nada aqui ainda',
+  filter: 'Filtrar',
+  filters: viewSettingsLabels.filters,
+  itemActions: 'Ações',
+  loading: 'Carregando',
+  noMatches: 'Nada corresponde aos filtros',
+  sort: 'Ordenar',
+  viewAll: 'Ver tudo',
 }
