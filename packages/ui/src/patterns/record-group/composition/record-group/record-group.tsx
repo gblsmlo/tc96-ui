@@ -53,7 +53,6 @@ export function RecordGroup({
   actions,
   actionsAlign = 'between',
   add,
-  chevron = 'start',
   children,
   className,
   collapsible = true,
@@ -183,9 +182,8 @@ export function RecordGroup({
               <CollapsibleTrigger
                 className={recordGroupTriggerVariants({ variant })}
               >
-                {chevron === 'start' ? chevronIcon : null}
                 {titleText}
-                {chevron === 'end' ? chevronIcon : null}
+                {chevronIcon}
               </CollapsibleTrigger>
             ) : (
               titleText

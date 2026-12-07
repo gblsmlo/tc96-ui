@@ -14,12 +14,9 @@ export const recordGroupActionsAligns: readonly RecordGroupActionsAlign[] = [
   'start',
 ]
 
-export const recordGroupChevrons = ['start', 'end'] as const
-
 export interface RecordGroupControls {
   actions: boolean
   actionsAlign: RecordGroupActionsAlign
-  chevron: (typeof recordGroupChevrons)[number]
   collapsible: boolean
   count: boolean
   defaultOpen: boolean
@@ -37,7 +34,6 @@ export interface RecordGroupControls {
 export const recordGroupControlArgs: RecordGroupControls = {
   actions: true,
   actionsAlign: 'between',
-  chevron: 'start',
   collapsible: true,
   count: false,
   defaultOpen: true,

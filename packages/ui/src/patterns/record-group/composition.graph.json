@@ -2,11 +2,7 @@
   "pattern": "record-group",
   "nodes": [
     {
-      "id": "RecordPreview",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "RecordPreviewBody",
+      "id": "RecordGroupView",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -47,18 +43,6 @@
     }
   ],
   "edges": [
-    {
-      "parent": "RecordPreview",
-      "child": "RecordPreviewBody",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "RecordPreviewBody",
-      "child": "RecordGroup",
-      "slot": "children",
-      "cardinality": "many"
-    },
     {
       "parent": "RecordGroup",
       "child": "RecordGroupRow",
@@ -120,5 +104,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "patterns-recordgroup--inside-record-preview"
+  "reference": "patterns-recordgroup--list"
 }

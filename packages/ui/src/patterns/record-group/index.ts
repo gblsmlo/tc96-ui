@@ -4,6 +4,7 @@ export type {
   RecordGroupActionsAlign,
   RecordGroupAdd,
   RecordGroupAddItem,
+  RecordGroupDisplayLabels,
   RecordGroupDividerProps,
   RecordGroupFilterField,
   RecordGroupFilterOption,
@@ -20,5 +21,22 @@ export type {
   RecordGroupSubgroupProps,
   RecordGroupVariant,
   RecordGroupViewAll,
+  RecordGroupViewLabels,
+  RecordGroupViewProps,
   RecordStatusBadgeProps,
 } from './core'
+export {
+  defineRecordGroup,
+  type RecordGroupBadgeValue,
+  type RecordGroupDefinition,
+  type RecordGroupField,
+  type RecordGroupItemActionDefinition,
+  type RecordGroupListItem,
+  type RecordGroupMetricValue,
+  type RecordGroupScheduleValue,
+  type RecordGroupSchema,
+  type RecordGroupSchemaOption,
+  type RecordGroupTone,
+  type RecordGroupValue,
+} from './lib/record-group-schema'
+export { defaultRecordGroupViewLabels } from './lib/view'
