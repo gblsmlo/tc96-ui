@@ -10,29 +10,11 @@ export interface CollectionControls {
   actionLabel: string
   empty: boolean
   emptyMessage: string
-  filterClear: boolean
-  filterLoading: boolean
   height: CollectionFrameHeight
   layout: CollectionLayout
   loading: boolean
   pagination: boolean
-  search: boolean
   toolbar: boolean
-}
-
-export const collectionControlArgs: CollectionControls = {
-  action: true,
-  actionLabel: 'Nova tarefa',
-  empty: false,
-  emptyMessage: 'Nenhuma tarefa com esses filtros.',
-  filterClear: false,
-  filterLoading: false,
-  height: 'content',
-  layout: 'datatable',
-  loading: false,
-  pagination: true,
-  search: false,
-  toolbar: true,
 }
 
 export const collectionControlArgTypes: Partial<ArgTypes<CollectionControls>> =
@@ -52,18 +34,7 @@ export const collectionControlArgTypes: Partial<ArgTypes<CollectionControls>> =
     },
     emptyMessage: {
       control: 'text',
-      description:
-        'The `emptyMessage` of the List, Gallery, Data Table and Data Grid layouts.',
-    },
-    filterClear: {
-      control: 'boolean',
-      description:
-        'Passes a `clearLabel` to each `FilterCheckboxSubmenu` (Status, Prioridade, Responsável, Estimativa), which adds the item that clears the choice; off, the submenus have no such item.',
-    },
-    filterLoading: {
-      control: 'boolean',
-      description:
-        'The `loading` of the Responsável `FilterCheckboxSubmenu`: skeleton rows replace its options while the people load.',
+      description: 'The `emptyMessage` of `CollectionLayoutOutlet`.',
     },
     height: {
       control: 'inline-radio',
@@ -74,7 +45,7 @@ export const collectionControlArgTypes: Partial<ArgTypes<CollectionControls>> =
     layout: {
       control: 'select',
       description:
-        'The `layout` of the `CollectionProvider` preferences: the layout `CollectionLayoutOutlet` mounts.',
+        'The `layout` of the `CollectionProvider` preferences: the layout `CollectionLayoutOutlet` mounts. The modes of `ViewSettings` switch it too.',
       options: collectionLayouts,
     },
     loading: {
@@ -85,16 +56,11 @@ export const collectionControlArgTypes: Partial<ArgTypes<CollectionControls>> =
     pagination: {
       control: 'boolean',
       description:
-        'Adds a `CollectionFrameFooter` with the pagination of the Data Table, List and Gallery; Data Grid pages in its own footer. Without it every record renders.',
-    },
-    search: {
-      control: 'boolean',
-      description:
-        'Adds a `CollectionSearchField` after the view switcher, filtering the tasks by title.',
+        'Adds a `CollectionFrameFooter` with the pagination of the Data Table, Data Grid, List and Gallery. Without it every record renders.',
     },
     toolbar: {
       control: 'boolean',
       description:
-        'Adds the `CollectionFrameHeader` with the toolbar: view switcher, `ViewSettings` and the action.',
+        'Adds the `CollectionFrameHeader` with the toolbar: `ViewSwitcherMenu`, `ViewSettings` and the action.',
     },
   }

@@ -15,7 +15,7 @@ import {
   useDataGrid,
 } from '@tc96/ui/patterns'
 import { type ReactElement, useCallback, useMemo, useState } from 'react'
-import { gridProjects } from './data-grid-data.ts'
+import { gridItems } from './data-grid-data.ts'
 
 export interface RenewalRecord {
   account: string
@@ -375,23 +375,23 @@ export function InventoryGrid({
 
 export const PAGE_SIZE_OPTIONS = [3, 5, 8] as const
 
-export interface ProjectRow {
+export interface ItemRow {
   id: string
-  name: string
   owner: string
+  title: string
 }
 
-const projectRows: ProjectRow[] = gridProjects.map((project) => ({
-  id: project.id,
-  name: project.name,
-  owner: project.owner,
+const itemRows: ItemRow[] = gridItems.map((item) => ({
+  id: item.id,
+  owner: item.owner,
+  title: item.title,
 }))
 
-const projectColumns: DataGridColumnDef<ProjectRow>[] = [
+const itemColumns: DataGridColumnDef<ItemRow>[] = [
   {
-    accessorKey: 'name',
-    header: 'Projeto',
-    meta: { label: 'Projeto', type: 'title' },
+    accessorKey: 'title',
+    header: 'Item',
+    meta: { label: 'Item', type: 'title' },
     size: 240,
   },
   {
@@ -403,17 +403,17 @@ const projectColumns: DataGridColumnDef<ProjectRow>[] = [
 ]
 
 export function PageSizeGrid(): ReactElement {
-  const { table } = useDataGrid<ProjectRow>({
-    columns: projectColumns,
-    data: projectRows,
+  const { table } = useDataGrid<ItemRow>({
+    columns: itemColumns,
+    data: itemRows,
     enablePagination: true,
-    getRowId: (project) => project.id,
+    getRowId: (item) => item.id,
     pageSize: 5,
   })
 
   return (
-    <DataGrid<ProjectRow>
-      aria-label="Projetos"
+    <DataGrid<ItemRow>
+      aria-label="Itens"
       footer={
         <DataGridPagination
           pageSizeLabel="Linhas por página"

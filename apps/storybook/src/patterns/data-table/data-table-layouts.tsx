@@ -15,23 +15,29 @@ import {
 } from '@tc96/ui/patterns'
 import { type ReactElement, useCallback, useMemo } from 'react'
 import {
+  type CollectionItem,
+  collectionItems,
+  statusLabelOf,
+} from '../collection/fixtures/default-collection'
+import {
   createDataTableColumns,
   taskTableAggregations,
 } from '../collection/fixtures/task-fields'
 import { useTasks } from '../collection/fixtures/task-renderers'
 import { initialTasks, type Task } from '../collection/fixtures/tasks'
 import type { DataTableControls } from './data-table-controls.ts'
-import { PROJECT_PAGE_SIZE, type Project, projects } from './data-table-data.ts'
 
 export const TASK_PAGE_SIZE = 5
+
+const ITEM_PAGE_SIZE = 5
 
 const sumInHours = (value: number, aggregation: 'count' | 'sum') =>
   aggregation === 'sum' ? `${value} h` : String(value)
 
-const selectColumn: DataTableColumnDef<Project> = {
+const selectColumn: DataTableColumnDef<CollectionItem> = {
   cell: ({ row }) => (
     <Checkbox
-      aria-label={`Selecionar ${row.original.name}`}
+      aria-label={`Selecionar ${row.original.title}`}
       checked={row.getIsSelected()}
       disabled={!row.getCanSelect()}
       onCheckedChange={(value) => row.toggleSelected(Boolean(value))}
@@ -40,7 +46,7 @@ const selectColumn: DataTableColumnDef<Project> = {
   enableResizing: false,
   header: ({ table }) => (
     <Checkbox
-      aria-label="Selecionar todos os projetos"
+      aria-label="Selecionar todos os itens"
       checked={table.getIsAllPageRowsSelected()}
       indeterminate={
         table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()
@@ -54,20 +60,20 @@ const selectColumn: DataTableColumnDef<Project> = {
   size: 40,
 }
 
-const projectColumns = ({
+const itemColumns = ({
   footer,
   selection,
 }: Readonly<{ footer: boolean; selection: boolean }>) => {
-  const columns: DataTableColumnDef<Project>[] = [
+  const columns: DataTableColumnDef<CollectionItem>[] = [
     {
-      accessorKey: 'name',
+      accessorKey: 'title',
       cell: ({ row }) => (
-        <span className="font-medium">{row.original.name}</span>
+        <span className="font-medium">{row.original.title}</span>
       ),
-      header: 'Projeto',
+      header: 'Item',
       meta: footer
-        ? { aggregations: ['count'], label: 'Projeto' }
-        : { label: 'Projeto' },
+        ? { aggregations: ['count'], label: 'Item' }
+        : { label: 'Item' },
       minSize: 160,
       size: 280,
     },
@@ -78,8 +84,9 @@ const projectColumns = ({
       size: 200,
     },
     {
-      accessorKey: 'status',
+      accessorFn: (item) => statusLabelOf(item.status),
       header: propertyLabels.status,
+      id: 'status',
       meta: { label: propertyLabels.status },
       size: 180,
     },
@@ -115,13 +122,13 @@ const ColumnsToolbar = <TData extends object>({
   />
 )
 
-const ignoreProject = () => undefined
+const ignoreItem = () => undefined
 
-interface ProjectsTableProps extends DataTableControls {
-  onOpen?: (project: Project) => void
+interface ItemsTableProps extends DataTableControls {
+  onOpen?: (item: CollectionItem) => void
 }
 
-function ProjectsTable({
+function ItemsTable({
   bordered,
   columnsMenu,
   empty,
@@ -130,49 +137,49 @@ function ProjectsTable({
   loading,
   loadingCell,
   loadingLines,
-  onOpen = ignoreProject,
+  onOpen = ignoreItem,
   pagination,
   resizable,
   rowClick,
   selectedRow,
   selection,
-}: Readonly<ProjectsTableProps>): ReactElement {
+}: Readonly<ItemsTableProps>): ReactElement {
   const columns = useMemo(
-    () => projectColumns({ footer, selection }),
+    () => itemColumns({ footer, selection }),
     [footer, selection],
   )
-  const { table } = useDataTable<Project>({
+  const { table } = useDataTable<CollectionItem>({
     columns,
-    data: empty ? [] : [...projects],
+    data: empty ? [] : [...collectionItems],
     enableColumnResizing: resizable,
     enablePagination: pagination,
     enableRowSelection: selection,
-    getRowId: (project) => project.id,
-    pageSize: PROJECT_PAGE_SIZE,
+    getRowId: (item) => item.id,
+    pageSize: ITEM_PAGE_SIZE,
     ...(selectedRow
-      ? { tableOptions: { initialState: { rowSelection: { 'P-102': true } } } }
+      ? { tableOptions: { initialState: { rowSelection: { 'item-2': true } } } }
       : {}),
   })
   const onRowOpen = useCallback<
-    NonNullable<DataTableProps<Project>['onRowOpen']>
+    NonNullable<DataTableProps<CollectionItem>['onRowOpen']>
   >((row) => onOpen(row.original), [onOpen])
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
       {columnsMenu ? <ColumnsToolbar table={table} /> : null}
-      <DataTable<Project>
-        aria-label="Projetos do trimestre"
+      <DataTable<CollectionItem>
+        aria-label="Itens da coleção"
         bordered={bordered}
-        defaultAggregations={footer ? { hours: 'sum', name: 'count' } : {}}
+        defaultAggregations={footer ? { hours: 'sum', title: 'count' } : {}}
         emptyMessage={emptyMessage}
         loading={loading}
         loadingAnatomy={{ cell: loadingCell, lines: loadingLines }}
-        loadingCount={pagination ? PROJECT_PAGE_SIZE : projects.length}
+        loadingCount={pagination ? ITEM_PAGE_SIZE : collectionItems.length}
         table={table}
         {...(rowClick
           ? {
-              getRowOpenLabel: (row: { original: Project }) =>
-                `Abrir ${row.original.name}`,
+              getRowOpenLabel: (row: { original: CollectionItem }) =>
+                `Abrir ${row.original.title}`,
               onRowOpen,
             }
           : {})}
@@ -182,8 +189,8 @@ function ProjectsTable({
   )
 }
 
-export const ComposedDataTable = (props: Readonly<ProjectsTableProps>) => (
-  <ProjectsTable
+export const ComposedDataTable = (props: Readonly<ItemsTableProps>) => (
+  <ItemsTable
     {...props}
     key={[props.selectedRow, props.footer, props.selection].join()}
   />

@@ -406,7 +406,7 @@ export const EmptyShowsTheMessageRow: Story = {
   render: () => <ComposedDataTable {...dataTableControlArgs} empty />,
   play: async ({ canvasElement }) => {
     const table = within(canvasElement).getByRole('table', {
-      name: 'Projetos do trimestre',
+      name: 'Itens da coleção',
     })
     const headers = within(table).getAllByRole('columnheader')
     const bodyRows = bodyRowsOf(table)
@@ -428,7 +428,7 @@ export const UnusedOptionsKeepTheMarkup: Story = {
   render: () => <ComposedDataTable {...dataTableControlArgs} />,
   play: async ({ canvasElement }) => {
     const table = within(canvasElement).getByRole('table', {
-      name: 'Projetos do trimestre',
+      name: 'Itens da coleção',
     })
 
     await expect(table).not.toHaveAttribute('data-density')

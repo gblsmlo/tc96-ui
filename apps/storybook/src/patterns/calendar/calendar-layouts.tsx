@@ -11,13 +11,15 @@ import {
   type CalendarViewProps,
 } from '@tc96/ui/patterns'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
-import {
-  ANCHOR,
-  NOW,
-  TIME_ZONE,
-} from '../collection/fixtures/calendar-view-harness'
+import { itemSchedule } from '../collection/fixtures/default-collection'
 import type { CalendarControls, CalendarToneName } from './calendar-controls.ts'
-import { type CalendarSample, calendarSamplesWith } from './calendar-data.ts'
+import {
+  CALENDAR_ANCHOR,
+  CALENDAR_NOW,
+  CALENDAR_TIME_ZONE,
+  type CalendarSample,
+  calendarSamplesWith,
+} from './calendar-data.ts'
 
 type ConsumerHandledProps =
   | 'anchor'
@@ -46,12 +48,6 @@ export interface StatefulCalendarProps
   ) => void
 }
 
-const scheduleOf = (record: CalendarSample) => ({
-  end: record.end ? new Date(record.end) : null,
-  isAllDay: record.isAllDay,
-  start: new Date(record.start),
-})
-
 const minutesLabel = (minutes: number) =>
   `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`
 
@@ -62,7 +58,7 @@ const timeLabelOf = (
   context.startMinutes === null
     ? formatDate(new Date(record.start), 'time', {
         locale: 'pt-BR',
-        timeZone: TIME_ZONE,
+        timeZone: CALENDAR_TIME_ZONE,
       })
     : minutesLabel(context.startMinutes)
 
@@ -162,13 +158,13 @@ export const StatefulCalendar = ({
   return (
     <CalendarView<CalendarSample>
       {...props}
-      anchor={new Date(ANCHOR)}
+      anchor={CALENDAR_ANCHOR}
       collection={collection}
-      getRecordSchedule={scheduleOf}
-      now={NOW}
+      getRecordSchedule={itemSchedule}
+      now={CALENDAR_NOW}
       onRecordReschedule={reschedule}
       renderRecord={renderRecord}
-      timeZone={TIME_ZONE}
+      timeZone={CALENDAR_TIME_ZONE}
     />
   )
 }

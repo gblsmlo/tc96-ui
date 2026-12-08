@@ -1,16 +1,16 @@
 import {
   ArrowsDownUpIcon,
-  CalendarDotsIcon,
-  CardsIcon,
   GridFourIcon,
   RadioButtonIcon,
-  RowsIcon,
   SignpostIcon,
-  TableIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/ui/button'
-import { statusLabels } from '@tc96/ui/lib/vocabulary'
+import {
+  propertyIcons,
+  propertyLabels,
+  statusLabels,
+} from '@tc96/ui/lib/vocabulary'
 import { MenuItem } from '@tc96/ui/menu'
 import {
   Action,
@@ -47,6 +47,9 @@ import {
   type ViewSettingsMode,
   type ViewSettingsProps,
   ViewSettingsSection,
+  ViewSwitcherItem,
+  ViewSwitcherItems,
+  ViewSwitcherMenu,
 } from '@tc96/ui/patterns'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
@@ -54,19 +57,21 @@ import { Slot } from '../../test-utils/anatomy-slot'
 import { metaComponent } from '../../test-utils/meta-component'
 import {
   type CollectionControls,
-  collectionControlArgs,
   collectionControlArgTypes,
 } from './collection-controls'
-import { ComposedCollection } from './collection-layouts'
-import { CalendarUsage } from './fixtures/calendar-usage'
-import { initialCampaigns } from './fixtures/campaigns'
-import { CampaignsUsage } from './fixtures/campaigns-usage'
-import { ContactsUsage } from './fixtures/contacts-usage'
-import { initialDocuments } from './fixtures/documents'
-import { DocumentsUsage } from './fixtures/documents-usage'
-import { resetPersistedMock } from './fixtures/persisted-mock'
-import { PipelineUsage } from './fixtures/pipeline-usage'
-import { TasksUsage } from './fixtures/tasks-usage'
+import {
+  type CollectionItem,
+  collectionItems,
+  createItemCollection,
+  itemCalendar,
+  itemGridColumns,
+  itemStatusOptions,
+  itemTableColumns,
+  layoutModes,
+  renderItemCard,
+  renderItemKanbanCard,
+  renderItemRow,
+} from './fixtures/default-collection'
 
 interface Item {
   id: string
@@ -115,7 +120,6 @@ interface BehaviorArgs {
   onCommit: (value: string) => void
   onModeChange: (mode: string) => void
   onRecordMove: (move: CollectionKanbanCardMove<Item>) => boolean
-  onPageChange: (page: number) => void
   onPreferencesChange: (
     preferences: CollectionPreferences,
     details: CollectionPreferencesChangeDetails,
@@ -129,53 +133,179 @@ interface BehaviorArgs {
 
 type CollectionStoryArgs = BehaviorArgs & CollectionControls
 
-const controlsOf = ({
+const PAGE_SIZE = 5
+
+const allItemsView = { label: 'Todos os itens', value: '' }
+
+const statusFilterOptions = itemStatusOptions.map(
+  ({ label, value }) => [value, label] as const,
+)
+
+function ItemCollection({
   action,
   actionLabel,
   empty,
   emptyMessage,
-  filterClear,
-  filterLoading,
   height,
-  layout,
+  layout: defaultLayout,
   loading,
   pagination,
-  search,
   toolbar,
-}: CollectionControls): CollectionControls => ({
-  action,
-  actionLabel,
-  empty,
-  emptyMessage,
-  filterClear,
-  filterLoading,
-  height,
-  layout,
-  loading,
-  pagination,
-  search,
-  toolbar,
-})
+}: Readonly<CollectionControls>) {
+  const [preferences, setPreferences] = useState<CollectionPreferences>({
+    groupBy: 'status',
+    layout: defaultLayout,
+  })
+  const [status, setStatus] = useState('')
+  const [page, setPage] = useState(1)
+  const { layout } = preferences
+
+  const records = empty
+    ? []
+    : collectionItems.filter((item) => !status || item.status === status)
+  const pagesRecords = pagination && (layout === 'list' || layout === 'gallery')
+  const collection = createItemCollection(
+    pagesRecords
+      ? records.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+      : records,
+  )
+  const tableOptions = {
+    data: records,
+    enablePagination: pagination,
+    getRowId: (item: CollectionItem) => item.id,
+    pageSize: PAGE_SIZE,
+  }
+  const { table } = useDataTable<CollectionItem>({
+    ...tableOptions,
+    columns: itemTableColumns,
+  })
+  const { table: grid } = useDataGrid<CollectionItem>({
+    ...tableOptions,
+    columns: itemGridColumns,
+  })
+
+  const views = [allItemsView, ...itemStatusOptions]
+  const activeView = views.find((view) => view.value === status) ?? views[0]
+  const filterBy = (next: string) => {
+    setStatus(next)
+    setPage(1)
+  }
+
+  return (
+    <div className={height === 'fill' ? 'flex h-dvh flex-col p-6' : 'p-6'}>
+      <CollectionProvider
+        collection={collection}
+        onPreferencesChange={(next) => {
+          setPreferences(next)
+          setPage(1)
+        }}
+        preferences={preferences}
+      >
+        <CollectionFrame height={height}>
+          {toolbar ? (
+            <CollectionFrameHeader>
+              <CollectionToolbar
+                aria-label="Controles da coleção"
+                left={
+                  <ViewSwitcherMenu label={activeView.label}>
+                    <ViewSwitcherItems>
+                      {views.map((view) => (
+                        <ViewSwitcherItem
+                          key={view.value}
+                          label={view.label}
+                          onSelect={() => filterBy(view.value)}
+                          selected={view === activeView}
+                        />
+                      ))}
+                    </ViewSwitcherItems>
+                  </ViewSwitcherMenu>
+                }
+                mode="plain"
+                right={
+                  <>
+                    <ViewSettings
+                      activeFilterCount={status ? 1 : 0}
+                      mode={layout}
+                      modes={layoutModes}
+                      onClearFilters={() => filterBy('')}
+                      onModeChange={(next) =>
+                        setPreferences((current) => ({
+                          ...current,
+                          layout: next,
+                        }))
+                      }
+                    >
+                      <ViewSettingsSection label="Filtrado por">
+                        <FilterRadioSubmenu
+                          clearLabel="Qualquer status"
+                          icon={propertyIcons.status}
+                          label={propertyLabels.status}
+                          onValueChange={filterBy}
+                          options={statusFilterOptions}
+                          value={status}
+                        />
+                      </ViewSettingsSection>
+                    </ViewSettings>
+                    {action ? (
+                      <Action label={actionLabel} onClick={() => undefined} />
+                    ) : null}
+                  </>
+                }
+              />
+            </CollectionFrameHeader>
+          ) : null}
+          <CollectionFrameBody aria-label="Visualização da coleção">
+            <CollectionLayoutOutlet
+              calendar={itemCalendar}
+              collection={collection}
+              datagrid={{ 'aria-label': 'Itens', table: grid }}
+              datatable={{ 'aria-label': 'Itens', bordered: true, table }}
+              emptyMessage={emptyMessage}
+              loading={loading}
+              renderGalleryRecord={renderItemCard}
+              renderKanbanRecord={renderItemKanbanCard}
+              renderListRecord={renderItemRow}
+            />
+          </CollectionFrameBody>
+          {pagination && layout === 'datatable' ? (
+            <CollectionFrameFooter>
+              <DataGridPagination table={table} />
+            </CollectionFrameFooter>
+          ) : null}
+          {pagesRecords ? (
+            <CollectionFrameFooter>
+              <CollectionPagination
+                label="Paginação dos itens"
+                onPageChange={setPage}
+                page={page}
+                pageCount={Math.max(1, Math.ceil(records.length / PAGE_SIZE))}
+                pageSize={PAGE_SIZE}
+                total={records.length}
+              />
+            </CollectionFrameFooter>
+          ) : null}
+        </CollectionFrame>
+      </CollectionProvider>
+    </div>
+  )
+}
 
 const meta = {
   args: {
-    ...collectionControlArgs,
-    onClearFilters: fn(),
-    onCommit: fn(),
-    onModeChange: fn(),
-    onRecordMove: fn(() => true),
-    onPageChange: fn(),
-    onPreferencesChange: fn(),
-    onRecordChange: fn(() => true),
-    onRowOpen: fn(),
-    onSavePreference: fn(),
-    onValueChange: fn(),
-    onValuesChange: fn(),
+    action: true,
+    actionLabel: 'Novo item',
+    empty: false,
+    emptyMessage: 'Nenhum item com esses filtros.',
+    height: 'content',
+    layout: 'datatable',
+    loading: false,
+    pagination: true,
+    toolbar: true,
   },
   argTypes: collectionControlArgTypes,
   component: metaComponent(CollectionProvider),
   parameters: { layout: 'fullscreen' },
-  render: (args) => <ComposedCollection {...controlsOf(args)} />,
+  render: (args) => <ItemCollection key={args.layout} {...args} />,
   subcomponents: {
     Action,
     CollectionFrame,
@@ -197,110 +327,8 @@ export default meta
 
 type Story = StoryObj<CollectionStoryArgs>
 
-const referenceItems: Item[] = [
-  { id: 'a', status: 'todo', title: 'Implementar onboarding' },
-  { id: 'b', status: 'done', title: 'Revisar contrato' },
-  { id: 'c', status: 'todo', title: 'Enviar proposta' },
-  { id: 'd', status: 'done', title: 'Atualizar documentação' },
-  { id: 'e', status: 'todo', title: 'Agendar reunião' },
-]
-
 export const Default: Story = {
-  render: function DefaultCollection() {
-    const [preferences, setPreferences] = useState<CollectionPreferences>({
-      groupBy: null,
-      layout: 'datatable',
-    })
-    const [search, setSearch] = useState('')
-    const [status, setStatus] = useState('')
-    const records = referenceItems.filter(
-      (item) =>
-        item.title.toLowerCase().includes(search.toLowerCase()) &&
-        (status === '' || item.status === status),
-    )
-    const collection = { ...flatCollection, records }
-    const { table } = useDataTable<Item>({
-      columns: [
-        { accessorKey: 'title', header: 'Tarefa' },
-        { accessorKey: 'status', header: 'Status' },
-      ],
-      data: records,
-      enablePagination: true,
-      getRowId: (record) => record.id,
-      pageSize: 4,
-    })
-
-    return (
-      <CollectionProvider
-        collection={collection}
-        onPreferencesChange={setPreferences}
-        preferences={preferences}
-      >
-        <CollectionFrame>
-          <CollectionFrameHeader>
-            <CollectionToolbar
-              aria-label="Controles da coleção de tarefas"
-              left={
-                <CollectionSearchField
-                  label="Buscar tarefas"
-                  onCommit={setSearch}
-                  placeholder="Buscar tarefas"
-                  value={search}
-                />
-              }
-              mode="plain"
-              right={
-                <>
-                  <ViewSettings
-                    mode={preferences.layout}
-                    modes={[
-                      { icon: TableIcon, label: 'Tabela', value: 'datatable' },
-                      { icon: RowsIcon, label: 'Lista', value: 'list' },
-                    ]}
-                    onClearFilters={() => setStatus('')}
-                    onModeChange={(layout) =>
-                      setPreferences((current) => ({ ...current, layout }))
-                    }
-                  >
-                    <ViewSettingsSection label="Filtrado por">
-                      <FilterRadioSubmenu
-                        clearLabel="Qualquer status"
-                        icon={RadioButtonIcon}
-                        label="Status"
-                        onValueChange={setStatus}
-                        options={[
-                          ['todo', statusLabels.todo],
-                          ['done', statusLabels.done],
-                        ]}
-                        value={status}
-                      />
-                    </ViewSettingsSection>
-                  </ViewSettings>
-                  <Action label="Nova tarefa" onClick={() => undefined} />
-                </>
-              }
-            />
-          </CollectionFrameHeader>
-          <CollectionFrameBody aria-label="Visualização da coleção">
-            <CollectionLayoutOutlet
-              collection={collection}
-              datatable={{
-                'aria-label': 'Tarefas',
-                bordered: true,
-                emptyMessage: 'Nenhuma tarefa com esses filtros.',
-                table,
-              }}
-              list={{ emptyMessage: 'Nenhuma tarefa com esses filtros.' }}
-              renderListRecord={(record) => record.title}
-            />
-          </CollectionFrameBody>
-          <CollectionFrameFooter>
-            <DataGridPagination table={table} />
-          </CollectionFrameFooter>
-        </CollectionFrame>
-      </CollectionProvider>
-    )
-  },
+  parameters: { docs: { source: { inlineLimit: 240 } } },
 }
 
 export const Loading: Story = {
@@ -309,110 +337,6 @@ export const Loading: Story = {
 
 export const Empty: Story = {
   args: { empty: true },
-}
-
-export const Tasks: Story = {
-  beforeEach: () => {
-    if (import.meta.env.VITEST) resetPersistedMock()
-  },
-  play: async ({ canvasElement }) => {
-    await expect(
-      await within(canvasElement).findByText(
-        'Implementar onboarding',
-        {},
-        { timeout: 3000 },
-      ),
-    ).toBeVisible()
-  },
-  render: () => <TasksUsage defaultLayout="list" fetchDelay={200} />,
-}
-
-export const Contacts: Story = {
-  decorators: [
-    (Story) => (
-      <main className="flex h-dvh flex-col p-6">
-        <Story />
-      </main>
-    ),
-  ],
-  play: async ({ canvasElement }) => {
-    await expect(
-      await within(canvasElement).findByText('Marcos Tavares'),
-    ).toBeVisible()
-  },
-  render: () => <ContactsUsage />,
-}
-
-export const Pipeline: Story = {
-  decorators: [
-    (Story) => (
-      <main className="flex h-dvh flex-col p-6">
-        <Story />
-      </main>
-    ),
-  ],
-  play: async ({ canvasElement }) => {
-    await expect(
-      within(
-        within(canvasElement).getByRole('region', { name: /^Negociação/ }),
-      ).getByText('Banco Aurora'),
-    ).toBeVisible()
-  },
-  render: () => <PipelineUsage />,
-}
-
-export const Campaigns: Story = {
-  play: async ({ canvasElement }) => {
-    await expect(
-      await within(canvasElement).findByText(
-        'Black Friday · Catálogo completo',
-      ),
-    ).toBeVisible()
-  },
-  render: () => (
-    <CampaignsUsage
-      defaultLayout="datatable"
-      initialCampaigns={initialCampaigns}
-      loading={false}
-    />
-  ),
-}
-
-export const Documents: Story = {
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-
-    await expect(
-      await within(canvas.getByRole('region', { name: 'Fixados' })).findByRole(
-        'article',
-        { name: 'Plano técnico de publicações' },
-      ),
-    ).toBeVisible()
-    await expect(
-      await within(canvas.getByRole('region', { name: 'Recentes' })).findByText(
-        'Ideias para o editor',
-      ),
-    ).toBeVisible()
-  },
-  render: () => (
-    <DocumentsUsage
-      defaultLayout="list"
-      initialDocuments={initialDocuments}
-      loading={false}
-    />
-  ),
-}
-
-export const Calendar: Story = {
-  play: async ({ canvasElement }) => {
-    await expect(
-      within(canvasElement).getByRole('button', { name: 'Nova atividade' }),
-    ).toBeVisible()
-    await expect(
-      canvasElement.querySelector('[data-calendar-item-id]'),
-    ).not.toBeNull()
-  },
-  render: () => <CalendarUsage />,
 }
 
 const anatomyCollection = {
@@ -673,15 +597,6 @@ function LayoutButtons() {
   )
 }
 
-const layoutModes: readonly ViewSettingsMode<CollectionLayout>[] = [
-  { icon: TableIcon, label: 'Tabela', value: 'datatable' },
-  { icon: RowsIcon, label: 'Lista', value: 'list' },
-  { icon: TableIcon, label: 'Planilha', value: 'datagrid' },
-  { icon: CardsIcon, label: 'Galeria', value: 'gallery' },
-  { icon: GridFourIcon, label: 'Kanban', value: 'kanban' },
-  { icon: CalendarDotsIcon, label: 'Calendário', value: 'calendar' },
-]
-
 function LayoutTabs() {
   const { preferences, setPreferences } = useCollectionPreferences()
 
@@ -774,6 +689,7 @@ export const UncontrolledStartsOnKanban: Story = {
 }
 
 export const ForwardsTheReasonOfAChange: Story = {
+  args: { onPreferencesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onPreferencesChange }) => (
     <CollectionProvider
@@ -799,6 +715,7 @@ export const ForwardsTheReasonOfAChange: Story = {
 }
 
 export const ControlledOnlyReports: Story = {
+  args: { onPreferencesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onPreferencesChange }) => (
     <CollectionProvider
@@ -883,6 +800,7 @@ export const NeedsOnlyTheActiveLayoutProps: Story = {
 }
 
 export const ForwardsTheRowClick: Story = {
+  args: { onRowOpen: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onRowOpen }) => <Outlet onRowOpen={onRowOpen} />,
   play: async ({ args, canvasElement }) => {
@@ -1076,6 +994,7 @@ const column = (canvasElement: HTMLElement, name: string) =>
   )
 
 export const KanbanMoveCallsOnRecordChange: Story = {
+  args: { onRecordChange: fn(() => true) },
   tags: ['!dev', '!autodocs'],
   render: ({ onRecordChange }) => <Board onRecordChange={onRecordChange} />,
   play: async ({ args, canvasElement }) => {
@@ -1139,6 +1058,7 @@ async function dragWithPointer(from: Element, to: Element) {
 }
 
 export const KanbanOnMoveCardWins: Story = {
+  args: { onRecordChange: fn(() => true), onRecordMove: fn(() => true) },
   tags: ['!dev', '!autodocs'],
   render: ({ onRecordMove, onRecordChange }) => (
     <Board onRecordMove={onRecordMove} onRecordChange={onRecordChange} />
@@ -1298,6 +1218,7 @@ const searchbox = (canvasElement: HTMLElement) =>
   within(canvasElement).getByRole('searchbox', { name: 'Buscar contatos' })
 
 export const SearchCommitsOnSubmit: Story = {
+  args: { onCommit: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onCommit }) => (
     <CollectionToolbar
@@ -1321,6 +1242,7 @@ export const SearchCommitsOnSubmit: Story = {
 }
 
 export const SearchCommitsWhenEmptied: Story = {
+  args: { onCommit: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onCommit }) => (
     <CollectionToolbar
@@ -1426,6 +1348,7 @@ const openTypeSubmenu = async (canvasElement: HTMLElement) => {
 }
 
 export const FilterSubmenuMarksAndReturnsTheChoice: Story = {
+  args: { onValueChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <FilterSubmenu onValueChange={onValueChange} value="person" />
@@ -1447,6 +1370,7 @@ export const FilterSubmenuMarksAndReturnsTheChoice: Story = {
 }
 
 export const FilterSubmenuMarksAllWithoutValue: Story = {
+  args: { onValueChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <FilterSubmenu onValueChange={onValueChange} />
@@ -1466,6 +1390,7 @@ export const FilterSubmenuMarksAllWithoutValue: Story = {
 }
 
 export const FilterSubmenuAllReturnsEmptyString: Story = {
+  args: { onValueChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <FilterSubmenu onValueChange={onValueChange} value="person" />
@@ -1483,6 +1408,7 @@ export const FilterSubmenuAllReturnsEmptyString: Story = {
 }
 
 export const FilterSubmenuLoading: Story = {
+  args: { onValueChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <FilterSubmenu loading onValueChange={onValueChange} />
@@ -1568,6 +1494,7 @@ const phaseSubmenuOf = (item: HTMLElement) =>
   item.closest('[role="menu"]') as HTMLElement
 
 export const CheckboxFilterTogglesWithoutClosing: Story = {
+  args: { onValuesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValuesChange }) => (
     <PhaseFilterSubmenu onValueChange={onValuesChange} />
@@ -1600,6 +1527,7 @@ export const CheckboxFilterTogglesWithoutClosing: Story = {
 }
 
 export const CheckboxFilterAnnouncesTheGroups: Story = {
+  args: { onValuesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValuesChange }) => (
     <PhaseFilterSubmenu onValueChange={onValuesChange} />
@@ -1631,6 +1559,7 @@ export const CheckboxFilterAnnouncesTheGroups: Story = {
 }
 
 export const CheckboxFilterClearResets: Story = {
+  args: { onValuesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValuesChange }) => (
     <PhaseFilterSubmenu
@@ -1663,6 +1592,7 @@ export const CheckboxFilterClearResets: Story = {
 }
 
 export const CheckboxFilterHasNoClearWithoutLabel: Story = {
+  args: { onValuesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValuesChange }) => (
     <PhaseFilterSubmenu onValueChange={onValuesChange} />
@@ -1683,6 +1613,7 @@ export const CheckboxFilterHasNoClearWithoutLabel: Story = {
 }
 
 export const CheckboxFilterLoading: Story = {
+  args: { onValuesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValuesChange }) => (
     <PhaseFilterSubmenu
@@ -1750,6 +1681,7 @@ const checkedSorts = (submenu: HTMLElement) =>
     .map((item) => item.textContent)
 
 export const SortSubmenuAlwaysHasAChoice: Story = {
+  args: { onValueChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <DeadlineSortSubmenu onValueChange={onValueChange} />
@@ -1795,6 +1727,7 @@ const popupWidths = [
 ] as const
 
 export const ModeTabCallsOnModeChange: Story = {
+  args: { onModeChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onModeChange }) => (
     <CollectionToolbar
@@ -1903,6 +1836,7 @@ export const ClearIsDisabledWithoutFilters: Story = {
 }
 
 export const ClearCallsOnClearFilters: Story = {
+  args: { onClearFilters: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onClearFilters }) => (
     <SettingsMenu activeFilterCount={2} onClearFilters={onClearFilters} />
@@ -1952,6 +1886,7 @@ export const SaveIsDisabledByItsProp: Story = {
 }
 
 export const SaveCallsOnSavePreference: Story = {
+  args: { onSavePreference: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onSavePreference }) => (
     <SettingsMenu

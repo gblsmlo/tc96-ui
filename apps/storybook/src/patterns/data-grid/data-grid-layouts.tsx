@@ -30,10 +30,10 @@ import { initialTasks, people, type Task } from '../collection/fixtures/tasks'
 import type { DataGridControls } from './data-grid-controls.ts'
 import {
   GRID_PAGE_SIZE,
-  type GridProject,
-  gridProjects,
-  projectPriorityOptions,
-  projectStatusOptions,
+  type GridItem,
+  gridItems,
+  itemPrioritySelectOptions,
+  itemStatusSelectOptions,
 } from './data-grid-data.ts'
 
 export const TASK_PAGE_SIZE = 5
@@ -99,14 +99,12 @@ const selectionActionBar = <TData,>({
   />
 )
 
-const projectColumns = (
-  selection: boolean,
-): DataGridColumnDef<GridProject>[] => {
-  const columns: DataGridColumnDef<GridProject>[] = [
+const itemColumns = (selection: boolean): DataGridColumnDef<GridItem>[] => {
+  const columns: DataGridColumnDef<GridItem>[] = [
     {
-      accessorKey: 'name',
-      header: 'Projeto',
-      meta: { label: 'Projeto', type: 'title' },
+      accessorKey: 'title',
+      header: 'Item',
+      meta: { label: 'Item', type: 'title' },
       size: 220,
     },
     {
@@ -115,7 +113,7 @@ const projectColumns = (
       meta: {
         editable: true,
         label: propertyLabels.status,
-        options: projectStatusOptions,
+        options: itemStatusSelectOptions,
         type: 'status',
         variant: 'select',
       },
@@ -133,7 +131,7 @@ const projectColumns = (
       meta: {
         badgeVariant: 'outline',
         label: propertyLabels.priority,
-        options: projectPriorityOptions,
+        options: itemPrioritySelectOptions,
         type: 'select',
         variant: 'badge',
       },
@@ -163,7 +161,7 @@ const projectColumns = (
       size: 120,
     },
   ]
-  return selection ? [createSelectColumn<GridProject>(), ...columns] : columns
+  return selection ? [createSelectColumn<GridItem>(), ...columns] : columns
 }
 
 const GridToolbar = <TData extends object>({
@@ -185,15 +183,15 @@ const GridToolbar = <TData extends object>({
     }
     left={
       <DataGridSearch
-        aria-label="Buscar projetos"
-        placeholder="Buscar projetos…"
+        aria-label="Buscar itens"
+        placeholder="Buscar itens…"
         table={table}
       />
     }
   />
 )
 
-function ProjectsGrid({
+function ItemsGrid({
   addRow,
   density,
   empty,
@@ -208,10 +206,10 @@ function ProjectsGrid({
   selectionActions,
   toolbar,
 }: Readonly<DataGridControls>): ReactElement {
-  const [records, setRecords] = useState<GridProject[]>(() =>
-    empty ? [] : [...gridProjects],
+  const [records, setRecords] = useState<GridItem[]>(() =>
+    empty ? [] : [...gridItems],
   )
-  const columns = useMemo(() => projectColumns(selection), [selection])
+  const columns = useMemo(() => itemColumns(selection), [selection])
   const onCellValueChange = useCallback(
     ({ columnId, rowId, value }: DataGridCellValueChange) =>
       setRecords((current) =>
@@ -221,7 +219,7 @@ function ProjectsGrid({
       ),
     [],
   )
-  const addProject = useCallback(
+  const addItem = useCallback(
     () =>
       setRecords((current) => [
         ...current,
@@ -229,16 +227,20 @@ function ProjectsGrid({
           billable: false,
           due: '2026-12-15',
           hours: 0,
-          id: `P-${201 + current.length}`,
-          name: 'Novo projeto',
+          day: '2026-12-15',
+          end: null,
+          id: `item-${current.length + 1}`,
+          isAllDay: true,
           owner: 'Ana Lima',
           priority: 'low',
-          status: 'planned',
+          start: '2026-12-15T12:00:00.000Z',
+          status: 'todo',
+          title: `Item ${current.length + 1}`,
         },
       ]),
     [],
   )
-  const { table } = useDataGrid<GridProject>({
+  const { table } = useDataGrid<GridItem>({
     columns,
     data: records,
     density,
@@ -248,27 +250,27 @@ function ProjectsGrid({
     onCellValueChange,
     pageSize: GRID_PAGE_SIZE,
     ...(selectedRow
-      ? { tableOptions: { initialState: { rowSelection: { 'P-102': true } } } }
+      ? { tableOptions: { initialState: { rowSelection: { 'item-2': true } } } }
       : {}),
   })
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
       {toolbar ? <GridToolbar table={table} /> : null}
-      <DataGrid<GridProject>
-        aria-label="Projetos do trimestre"
+      <DataGrid<GridItem>
+        aria-label="Itens da coleção"
         emptyMessage={emptyMessage}
         loading={loading}
         loadingAnatomy={{ cell: loadingCell }}
-        loadingCount={pagination ? GRID_PAGE_SIZE : gridProjects.length}
+        loadingCount={pagination ? GRID_PAGE_SIZE : gridItems.length}
         table={table}
         {...(fillColumn ? {} : { fillColumn: false })}
         {...(grouped
-          ? { getRowGroup: (record: GridProject) => record.owner }
+          ? { getRowGroup: (record: GridItem) => record.owner }
           : {})}
-        {...(addRow ? { onRecordAdd: addProject } : {})}
+        {...(addRow ? { onRecordAdd: addItem } : {})}
         {...(selectionActions
-          ? { selectionActions: selectionActionBar<GridProject> }
+          ? { selectionActions: selectionActionBar<GridItem> }
           : {})}
       />
     </div>
@@ -276,7 +278,7 @@ function ProjectsGrid({
 }
 
 export const ComposedDataGrid = (props: Readonly<DataGridControls>) => (
-  <ProjectsGrid
+  <ItemsGrid
     {...props}
     key={[props.density, props.empty, props.selectedRow].join()}
   />
