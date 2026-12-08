@@ -67,7 +67,7 @@ export function FinanceMultiFilterSubmenu({
     value.length === 0
       ? allLabel
       : selected.length === 1 && value.length === 1
-        ? selected[0].label
+        ? (selected[0]?.label ?? summary(value.length))
         : summary(value.length)
 
   const renderOption = (option: FinanceMultiFilterOption) => (

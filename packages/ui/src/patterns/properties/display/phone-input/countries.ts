@@ -39,5 +39,7 @@ export function findPhoneCountry(
   countries: readonly PhoneCountry[],
   code: PhoneCountryCode,
 ): PhoneCountry {
-  return countries.find((country) => country.code === code) ?? countries[0]
+  const country = countries.find((entry) => entry.code === code) ?? countries[0]
+  if (!country) throw new Error('No phone country available')
+  return country
 }
