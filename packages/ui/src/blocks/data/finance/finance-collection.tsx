@@ -185,7 +185,7 @@ export function FinanceCollection<
   }, [definition, viewsProp])
   const [view, setView] = useControllable<TView>(
     viewProp,
-    offeredViews.find((item) => item === 'all') ?? offeredViews[0],
+    offeredViews.find((item) => item === 'all') ?? (offeredViews[0] as TView),
     onViewChange,
   )
   const [groupBy, setGroupBy] = useControllable<FinanceGroupBy | null>(
