@@ -15,47 +15,29 @@ import {
 import { PropertyRow } from '../shared/property-row'
 import { PropertySurface } from '../shared/property-surface'
 
-/** One property the record can show in a `PropertyCollection`. */
 export interface PropertyCollectionItem {
-  /** Identifies the item in `defaultVisible`, `visible` and `onVisibleChange`. */
   id: string
-  /** Names the item in the menu. */
   label: string
-  /** Icon shown beside the label in the menu. */
   icon?: PropertyIcon
-  /** Shows the item at first, unless the collection sets `defaultVisible`. */
   defaultVisible?: boolean
-  /** Renders the display while the item is visible. */
   render: () => React.ReactNode
 }
 
-/** Props of `PropertyCollection`. */
 export interface PropertyCollectionProps {
-  /** Every property the record can show, in catalog order. */
   items: readonly PropertyCollectionItem[]
-  /** Names the `fieldset` that wraps the items. */
   ariaLabel?: string
-  /** Classes added to the `fieldset`. */
   className?: string
-  /** Ids visible at first when the visibility is uncontrolled; wins over the items' own `defaultVisible`. */
   defaultVisible?: readonly string[]
-  /** Replaces the values with `labels.error` and removes the menu trigger; shown when the record failed to load. Ignored while `loading`. */
   error?: boolean
-  /** Overrides the texts of the collection, merged over `defaultPropertyLabels.collection`. */
   labels?: Partial<PropertyCollectionLabels>
-  /** Shows one skeleton per visible item and removes the menu trigger. Wins over `error`. */
   loading?: boolean
-  /** Removes the menu trigger; the displays keep their own handlers. */
   readOnly?: boolean
-  /** Ids that are visible; makes the visibility controlled, so a menu click only calls `onVisibleChange`. */
   visible?: readonly string[]
-  /** Called by the retry button, which renders only in the error state and only with this handler. */
   onRetry?: () => void
-  /** Called with the visible ids in catalog order when the user toggles an item. */
   onVisibleChange?: (visible: readonly string[]) => void
 }
 
-/** The properties of one record in a row, with a menu to pick which of them show. It renders the visible items in catalog order through their `render` and, unless `readOnly`, `loading` or `error`, a menu trigger that toggles them. */
+/** The properties of one record in a row, with a menu to pick which of them show. */
 export function PropertyCollection({
   ariaLabel,
   className,

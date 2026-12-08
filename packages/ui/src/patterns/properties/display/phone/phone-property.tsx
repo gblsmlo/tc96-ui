@@ -35,52 +35,25 @@ const PhoneIcon = propertyIcons.phone
 
 type PhoneChangeContext = PropertyListChangeContext<string, string>
 
-/** Props of `PhoneProperty`. */
 export interface PhonePropertyProps {
-  /** Phone numbers in E.164 format. */
   value: readonly string[]
-  /** Called with the next list and a context that carries `added`, `removed` and `previousValue`; runs instead of `onValueChange` when both are set. */
   action?: (value: readonly string[], context: PhoneChangeContext) => void
-  /** Accessible name. The trigger reads `<ariaLabel>: <value>` and a read-only value reads as an image with this name. */
   ariaLabel?: string
-  /** Classes added to the root element. */
   className?: string
-  /** Country names by ISO code for the country list, in the consumer's language; a missing code falls back to the English name. */
   countryNames?: PhoneCountryNames
-  /** Country assumed for a number typed in national format. */
   defaultCountry?: PhoneCountryCode
-  /** A refusal from the consumer, such as a duplicate in the workspace; format errors are the pattern's own. */
   errorMessage?: string | null
-  /** Disables the trigger so it does not open or change. */
   disabled?: boolean
-  /** `chips` shows one chip per number and collapses the add trigger to a `+`; `trigger` keeps a single trigger that names the property even when filled. */
   display?: 'chips' | 'trigger'
-  /** Closes the add path without making the row read-only: existing numbers stay removable, which serves a contract that keeps a single number. */
   addDisabled?: boolean
-  /** Overrides the default texts, merged key by key over `defaultPropertyLabels`. */
   labels?: Partial<PhonePropertyLabels>
-  /** Text shown while there is no value; it also names the empty add button. */
   placeholder?: string
-  /** Shows the value without letting it change. */
   readOnly?: boolean
-  /** BCP 47 tag that orders the country list; defaults to `en-US`. */
   sortLocale?: string
-  /** `badge` fills the surface; `plain` draws inline text with no fill. */
   variant?: PropertyVariant
-  /** Called with the next list of numbers. */
   onValueChange?: (value: readonly string[]) => void
 }
 
-/**
- * Telefones como fileira de chips, no mesmo gatilho de `TagsProperty`: vazia, o
- * gatilho se explica ("Adicionar telefone"); com números na fileira o contexto
- * já está dado e sobra o `+`, sem repetir a palavra ao lado de cada um.
- *
- * A diferença para Tags é a origem do valor: tag vem de catálogo fechado e o
- * popup é uma lista; telefone é digitado, e o popup é um campo. O componente não
- * valida formato — quem consome conhece o contrato do próprio domínio e devolve
- * a recusa por `errorMessage`.
- */
 export function PhoneProperty({
   action,
   addDisabled = false,

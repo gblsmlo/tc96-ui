@@ -12,24 +12,16 @@ import { PropertySurface } from '../../shared/property-surface'
 import { IconLabelProperty } from '../icon-label/icon-label-property'
 import { type AttachmentType, AttachmentTypeIcon } from './attachment-type'
 
-/** Props of `AttachmentProperty`; it also takes every prop of an `a`, except `children` and `download`. */
 export interface AttachmentPropertyProps
   extends Omit<ComponentPropsWithoutRef<'a'>, 'children' | 'download'> {
-  /** How the link opens: as a regular anchor or as a download. */
   action?: 'anchor' | 'download'
-  /** Name of the attachment. */
   label: ReactNode
-  /** Overrides the texts, merged over `defaultPropertyLabels.attachment`. */
   labels?: Partial<AttachmentPropertyLabels>
-  /** Called by the remove button; without it there is no remove button. */
   onRemove?: () => void
-  /** Accessible name of the remove button, final text as the consumer wants it read; defaults to `labels.remove`. */
   removeLabel?: string
-  /** Kind of attachment, which picks the icon. */
   type?: AttachmentType
 }
 
-/** One attachment: a link with its type icon and label, and a remove button when `onRemove` is set. */
 export function AttachmentProperty({
   action = 'anchor',
   className,
