@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   defaultViewSwitcherValue,
   defineViewSwitcher,
+  formatViewSwitcherLabel,
   listViewSwitcherViews,
   resolveViewSwitcherGroups,
   restoreViewSwitcherValue,
@@ -288,5 +289,19 @@ describe('restoreViewSwitcherValue', () => {
     for (const stored of [undefined, null, 3, {}, ['all']]) {
       expect(restoreViewSwitcherValue(schema, stored)).toBe('all')
     }
+  })
+})
+
+describe('formatViewSwitcherLabel', () => {
+  test('puts the label in place of every {label}', () => {
+    expect(formatViewSwitcherLabel('{label} · {label}', 'Minha fila')).toBe(
+      'Minha fila · Minha fila',
+    )
+  })
+
+  test('returns a text without {label} unchanged', () => {
+    expect(formatViewSwitcherLabel('Atualizar view', 'Minha fila')).toBe(
+      'Atualizar view',
+    )
   })
 })

@@ -41,6 +41,7 @@ import {
   DataGridColumnsSubmenu,
   DataGridDensitySubmenu,
   DataGridPagination,
+  defineViewSwitcher,
   FilterCheckboxSubmenu,
   FilterRadioSubmenu,
   useDataGrid,
@@ -48,13 +49,8 @@ import {
   ViewSettings,
   type ViewSettingsMode,
   ViewSettingsSection,
-  ViewSwitcherCreate,
-  ViewSwitcherItem,
-  ViewSwitcherItems,
-  ViewSwitcherMenu,
-  ViewSwitcherSearch,
+  ViewSwitcher,
 } from '@tc96/ui/patterns'
-import { Separator } from '@tc96/ui/separator'
 import { type ReactElement, useCallback, useMemo, useState } from 'react'
 import type { CollectionControls } from './collection-controls'
 import { collectionTasks } from './fixtures/collection-tasks'
@@ -184,6 +180,14 @@ const viewIcon = (
   </span>
 )
 
+const taskViewSwitcherSchema = defineViewSwitcher({
+  groups: [{ id: 'views', label: 'Views' }],
+  labels: { create: 'Criar nova view', empty: 'Nenhuma view encontrada' },
+  search: { label: 'Buscar views', placeholder: 'Buscar views...' },
+})
+
+const taskViewIcons = { view: () => viewIcon }
+
 export interface CollectionScreenProps {
   actionLabel?: string
   defaultLayout: CollectionLayout
@@ -218,7 +222,6 @@ export function CollectionScreen({
   })
   const [views, setViews] = useState(() => createSavedViews(defaultLayout))
   const [viewId, setViewId] = useState('all')
-  const [viewQuery, setViewQuery] = useState('')
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState<TaskQuery>(emptyTaskQuery)
   const [calendarMode, setCalendarMode] = useState<CalendarViewMode>('month')
@@ -342,11 +345,6 @@ export function CollectionScreen({
       ),
     )
 
-  const filteredViews = views.filter((view) =>
-    view.label
-      .toLocaleLowerCase('pt-BR')
-      .includes(viewQuery.toLocaleLowerCase('pt-BR')),
-  )
   const createView = () => {
     const id = `saved-${views.length + 1}`
     setViews((current) => [
@@ -604,31 +602,23 @@ export function CollectionScreen({
                 }
                 left={
                   <>
-                    <ViewSwitcherMenu icon={viewIcon} label={activeView.label}>
-                      <ViewSwitcherSearch
-                        onValueChange={setViewQuery}
-                        value={viewQuery}
-                      />
-                      {filteredViews.length ? (
-                        <ViewSwitcherItems>
-                          {filteredViews.map((view) => (
-                            <ViewSwitcherItem
-                              icon={viewIcon}
-                              key={view.id}
-                              label={view.label}
-                              onSelect={() => selectView(view)}
-                              selected={view.id === activeView.id}
-                            />
-                          ))}
-                        </ViewSwitcherItems>
-                      ) : (
-                        <p className="px-2 py-1.5 text-muted-foreground text-sm">
-                          Nenhuma view encontrada
-                        </p>
-                      )}
-                      <Separator />
-                      <ViewSwitcherCreate onClick={createView} />
-                    </ViewSwitcherMenu>
+                    <ViewSwitcher
+                      icons={taskViewIcons}
+                      onCreate={createView}
+                      onValueChange={(next) => {
+                        const view = views.find(({ id }) => id === next)
+                        if (view) selectView(view)
+                      }}
+                      schema={taskViewSwitcherSchema}
+                      value={activeView.id}
+                      views={{
+                        views: views.map(({ id, label }) => ({
+                          icon: 'view',
+                          id,
+                          label,
+                        })),
+                      }}
+                    />
                     {withSearch ? (
                       <CollectionSearchField
                         label="Buscar tarefas"
