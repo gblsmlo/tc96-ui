@@ -21,6 +21,7 @@ export function ChecklistGroup({
   addLabel,
   autoFocusDraft = false,
   filter,
+  showAddAction = true,
   title,
   ...body
 }: Readonly<
@@ -29,6 +30,7 @@ export function ChecklistGroup({
     addLabel: string
     autoFocusDraft?: boolean
     filter?: RecordGroupFilterProps
+    showAddAction?: boolean
     title: ReactNode
   }
 >): ReactElement {
@@ -58,16 +60,18 @@ export function ChecklistGroup({
         <>
           {actions}
           {filter ? <RecordGroupFilter {...filter} /> : null}
-          <RecordGroupAction
-            disabled={body.readOnly}
-            icon={PlusIcon}
-            label={addLabel}
-            onClick={() => {
-              pendingFocus.current = true
-              setOpen(true)
-              setFocusRequest((current) => current + 1)
-            }}
-          />
+          {showAddAction ? (
+            <RecordGroupAction
+              disabled={body.readOnly}
+              icon={PlusIcon}
+              label={addLabel}
+              onClick={() => {
+                pendingFocus.current = true
+                setOpen(true)
+                setFocusRequest((current) => current + 1)
+              }}
+            />
+          ) : null}
         </>
       }
       onOpenChange={setOpen}

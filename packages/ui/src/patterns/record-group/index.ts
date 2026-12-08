@@ -4,6 +4,7 @@ export type {
   RecordGroupActionsAlign,
   RecordGroupAdd,
   RecordGroupAddItem,
+  RecordGroupAddSeparator,
   RecordGroupDisplayLabels,
   RecordGroupDividerProps,
   RecordGroupFilterField,

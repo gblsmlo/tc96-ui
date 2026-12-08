@@ -540,11 +540,17 @@ export function RecordGroupView<S extends RecordGroupDefinition>(
       add={
         onAdd
           ? {
-              items: schema.add?.items?.map((item) => ({
-                icon: iconElement(resolveRecordGroupIcon(item.icon, icons)),
-                id: item.id,
-                label: item.label,
-              })),
+              items: schema.add?.items?.map((item) =>
+                'type' in item
+                  ? item
+                  : {
+                      icon: iconElement(
+                        resolveRecordGroupIcon(item.icon, icons),
+                      ),
+                      id: item.id,
+                      label: item.label,
+                    },
+              ),
               label: labels.add,
               onClick: () => onAdd(),
               onSelect: onAdd,

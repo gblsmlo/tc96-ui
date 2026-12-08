@@ -40,6 +40,8 @@ export interface ChecklistProps
   filter?: RecordGroupFilterProps
   /** Items to show, in display order. */
   items: readonly ChecklistItem[]
+  /** Renders the `+` action in the group header of `trigger` and `complete`; the draft row still creates items when it is `false`. Defaults to `true`. */
+  showAddAction?: boolean
   /** Locale of due-date labels. */
   locale?: string
   /** Controlled text of the draft row. */

@@ -99,6 +99,9 @@ test('installs the legal record dialog with the legal block', () => {
 test('installs the finance record dialog with the finance block', () => {
   expect(selectItems(['finance'])).toEqual(['finance', 'record-dialog-finance'])
 })
+test('installs the tasks record dialog with the tasks block', () => {
+  expect(selectItems(['tasks'])).toEqual(['tasks', 'record-dialog-tasks'])
+})
 test('installs each domain block with its own record dialog', () => {
   expect(selectItems(['legal', 'finance'])).toEqual([
     'legal',

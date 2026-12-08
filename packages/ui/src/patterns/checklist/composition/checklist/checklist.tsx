@@ -35,6 +35,7 @@ export function Checklist({
   onItemRename,
   onNewItemTitleChange,
   readOnly = false,
+  showAddAction = true,
   title,
   timeZone = resolveTimeZone(),
   variant = 'card',
@@ -128,6 +129,7 @@ export function Checklist({
               : undefined
           }
           onDraftLeave={composing ? () => setComposing(false) : undefined}
+          showAddAction={showAddAction}
           title={title ?? ariaLabel}
         />
       ) : (

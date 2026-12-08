@@ -200,6 +200,7 @@ export const blockNames = [
   'record-dialog-legal',
   'record-dialog-finance',
   'record-dialog-7',
+  'record-dialog-tasks',
   'record-group-1',
   'record-group-2',
   'record-group-3',
@@ -383,6 +384,7 @@ export const blockSources: Record<BlockName, string> = {
   'record-dialog-legal': 'application/record-dialog/legal',
   'record-dialog-finance': 'application/record-dialog/finance',
   'record-dialog-7': 'application/record-dialog/record-dialog-7',
+  'record-dialog-tasks': 'application/record-dialog/tasks',
   'record-group-1': 'application/record-group/record-group-1',
   'record-group-2': 'application/record-group/record-group-2',
   'record-group-3': 'application/record-group/record-group-3',
@@ -421,6 +423,7 @@ export const itemAreas: Partial<Record<ItemName, string[]>> = {
 export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   finance: ['record-dialog-finance'],
   legal: ['record-dialog-legal'],
+  tasks: ['record-dialog-tasks'],
 }
 export function isBlock(name: string): name is BlockName {
   return blockNames.includes(name as BlockName)

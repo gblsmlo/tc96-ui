@@ -39,13 +39,18 @@ export interface RecordGroupAddItem {
   label: string
 }
 
+export interface RecordGroupAddSeparator {
+  /** Draws a divider between the rows before and after it. */
+  type: 'separator'
+}
+
 export interface RecordGroupAdd {
   /** Disables the add button. */
   disabled?: boolean
   /** Replaces the default plus icon. */
   icon?: PropertyIcon
-  /** Turns the button into a menu of types; an empty list renders nothing. */
-  items?: readonly RecordGroupAddItem[]
+  /** Turns the button into a menu of types, with `{ type: 'separator' }` between groups; an empty list renders nothing. */
+  items?: readonly (RecordGroupAddItem | RecordGroupAddSeparator)[]
   /** Names the add button, or the menu with `items`. */
   label: string
   /** Called when the button is pressed, without `items`. */
@@ -340,6 +345,7 @@ export {
   countRecordGroupValue,
   defineRecordGroup,
   type RecordGroupAddItemDefinition,
+  type RecordGroupAddSeparatorDefinition,
   type RecordGroupAppearance,
   type RecordGroupBadgeField,
   type RecordGroupBadgeValue,
