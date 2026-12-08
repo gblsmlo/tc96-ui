@@ -1,5 +1,7 @@
 import {
   ViewSwitcher,
+  type ViewSwitcherActionDetails,
+  type ViewSwitcherActionName,
   type ViewSwitcherIcon,
 } from '@tc96/ui/patterns/view-switcher/components'
 import { type ReactNode, useMemo } from 'react'
@@ -94,10 +96,30 @@ export function DataCollectionViewSwitcher<TView extends string>({
     () => ({ ...defaultDataCollectionSavedViewLabels, ...savedViewLabels }),
     [savedViewLabels],
   )
-  const schema = useMemo(
-    () => createDataCollectionViewSwitcher(label, labels),
-    [label, labels],
-  )
+  const canDuplicateView = onViewDuplicate !== undefined
+  const canRename = onSavedViewRename !== undefined
+  const canDuplicate = onSavedViewDuplicate !== undefined
+  const canDelete = onSavedViewDelete !== undefined
+  const canUpdate = onSavedViewUpdate !== undefined
+  const schema = useMemo(() => {
+    const saved: ViewSwitcherActionName[] = []
+    if (canRename) saved.push('rename')
+    if (canDuplicate) saved.push('duplicate')
+    if (canDelete) saved.push('delete')
+    if (canUpdate) saved.push('update')
+    return createDataCollectionViewSwitcher(label, labels, {
+      saved,
+      views: canDuplicateView ? ['duplicate'] : [],
+    })
+  }, [
+    canDelete,
+    canDuplicate,
+    canDuplicateView,
+    canRename,
+    canUpdate,
+    label,
+    labels,
+  ])
   const activeSavedView = savedViews?.find((item) => item.id === savedViewId)
 
   const iconMap = useMemo(() => {
@@ -117,11 +139,20 @@ export function DataCollectionViewSwitcher<TView extends string>({
 
   const toSavedViewId = (id: string) =>
     id.slice(dataCollectionSavedViewPrefix.length)
-  const savedViewHandler =
-    (handler: ((savedViewId: string) => void) | undefined) =>
-    (id: string, details: { group: string }) => {
-      if (details.group === 'saved') handler?.(toSavedViewId(id))
+  const runAction = (
+    id: string,
+    { action, group }: ViewSwitcherActionDetails,
+  ) => {
+    if (group !== 'saved') {
+      if (action === 'duplicate') onViewDuplicate?.(id as TView)
+      return
     }
+    const savedId = toSavedViewId(id)
+    if (action === 'rename') onSavedViewRename?.(savedId)
+    if (action === 'duplicate') onSavedViewDuplicate?.(savedId)
+    if (action === 'delete') onSavedViewDelete?.(savedId)
+    if (action === 'update') onSavedViewUpdate?.()
+  }
 
   return (
     <ViewSwitcher
@@ -131,34 +162,12 @@ export function DataCollectionViewSwitcher<TView extends string>({
           ? (itemLabel, count) => viewCountName(itemLabel, Number(count))
           : undefined
       }
-      formatOptionsLabel={labels.options}
-      formatTriggerLabel={(itemLabel, isModified) =>
-        isModified ? labels.modified(itemLabel) : itemLabel
-      }
-      formatUpdateLabel={labels.update}
       icons={iconMap}
       loading={{ saved: savedViewsLoading }}
       locale={locale}
       modified={modified}
+      onAction={runAction}
       onCreate={onSavedViewCreate}
-      onDelete={
-        onSavedViewDelete ? savedViewHandler(onSavedViewDelete) : undefined
-      }
-      onDuplicate={
-        onSavedViewDuplicate || onViewDuplicate
-          ? (id, details) => {
-              if (details.group === 'saved') {
-                onSavedViewDuplicate?.(toSavedViewId(id))
-              } else {
-                onViewDuplicate?.(id as TView)
-              }
-            }
-          : undefined
-      }
-      onRename={
-        onSavedViewRename ? savedViewHandler(onSavedViewRename) : undefined
-      }
-      onUpdate={onSavedViewUpdate ? () => onSavedViewUpdate() : undefined}
       onValueChange={(next, { group }) => {
         if (group === 'saved') onSavedViewSelect?.(toSavedViewId(next))
         else onViewChange(next as TView)

@@ -35,9 +35,21 @@ export interface ViewSwitcherLabels {
   readonly delete?: string
   readonly duplicate?: string
   readonly empty?: string
+  /** Trigger text while `modified`; `{label}` is the selected view. Defaults to `{label}`. */
+  readonly modified?: string
+  /** Name of a view's options button; `{label}` is the view. Defaults to `Opções de {label}`. */
+  readonly options?: string
   readonly rename?: string
   readonly trigger?: string
+  /** Text of the update item; `{label}` is the selected view. Defaults to `Atualizar view`. */
   readonly update?: string
+}
+
+const labelToken = '{label}'
+
+/** Writes a schema text, putting `label` in place of every `{label}`. */
+export function formatViewSwitcherLabel(template: string, label: string) {
+  return template.replaceAll(labelToken, label)
 }
 
 export interface ViewSwitcherDefinition {

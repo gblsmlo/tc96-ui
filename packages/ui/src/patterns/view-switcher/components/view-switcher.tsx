@@ -21,10 +21,12 @@ import {
 import {
   type AnyViewSwitcherSchema,
   defaultViewSwitcherValue,
+  formatViewSwitcherLabel,
   type ResolvedViewSwitcherGroup,
   resolveViewSwitcherGroups,
   showsViewSwitcherSearch,
   type ViewIdOf,
+  type ViewSwitcherActionName,
   type ViewSwitcherIconName,
   type ViewSwitcherRuntimeLoading,
   type ViewSwitcherRuntimeViews,
@@ -55,14 +57,10 @@ export interface ViewSwitcherChangeDetails {
 }
 
 export interface ViewSwitcherActionDetails {
+  action: ViewSwitcherActionName
   /** Id of the group the view sits in. */
   group: string
 }
-
-type ViewHandler<S> = (
-  view: ViewIdOf<S>,
-  details: ViewSwitcherActionDetails,
-) => void
 
 export interface ViewSwitcherProps<S extends AnyViewSwitcherSchema> {
   className?: string
@@ -72,30 +70,18 @@ export interface ViewSwitcherProps<S extends AnyViewSwitcherSchema> {
   defaultValue?: ViewSwitcherValue<S>
   /** Names a row that has a count; without it the row is named by its label alone. */
   formatCountLabel?: (label: string, count: number | string) => string
-  /** Names the options button of a row. Defaults to `Opções de {label}`. */
-  formatOptionsLabel?: (label: string) => string
-  /** Writes the trigger text from the selected view label. Defaults to the label alone. */
-  formatTriggerLabel?: (label: string, modified: boolean) => string
-  /** Writes the update item from the selected view label. Defaults to `labels.update` of the schema. */
-  formatUpdateLabel?: (label: string) => string
   /** Icons by the names the schema uses, taking precedence over the vocabulary. */
   icons?: ViewSwitcherIconMap
   /** By runtime group id: shows skeleton rows after the group's views. */
   loading?: ViewSwitcherRuntimeLoading<S>
   /** Locale of the search match. Defaults to `pt-BR`. */
   locale?: string
-  /** The selected view differs from what is saved; the update item shows only then. */
+  /** The selected view differs from what is saved: the trigger uses `labels.modified` and the update item shows. */
   modified?: boolean
+  /** Called with the view and the action its group lists in the schema; without it no action shows. */
+  onAction?: (view: ViewIdOf<S>, details: ViewSwitcherActionDetails) => void
   /** The create item only shows with it, last in the popover. */
   onCreate?: () => void
-  /** Shows Excluir in the options menu of the groups that list `delete`. */
-  onDelete?: ViewHandler<S>
-  /** Shows Duplicar in the options menu of the groups that list `duplicate`. */
-  onDuplicate?: ViewHandler<S>
-  /** Shows Renomear in the options menu of the groups that list `rename`. */
-  onRename?: ViewHandler<S>
-  /** Shows the update item for a modified selected view whose group lists `update`. */
-  onUpdate?: ViewHandler<S>
   onValueChange?: (
     next: ViewIdOf<S>,
     details: ViewSwitcherChangeDetails,
@@ -131,10 +117,10 @@ function resolveIcon(
 /**
  * The whole view switcher from a static schema and the selected view id:
  * search, groups of views with their options menus, the empty text, the
- * update item and the create item. Each action shows only when its handler is
- * passed and the view's group lists it; the package filters the views by the
- * search, disables duplicate and update while `pending` and closes the popover
- * on every choice. Compose `ViewSwitcherMenu` by hand only for a switcher that
+ * update item and the create item. The schema holds the texts and decides
+ * which actions each group shows; `onAction` receives them all. The package
+ * filters the views by the search, disables duplicate and update while
+ * `pending` and closes the popover on every choice. Compose `ViewSwitcherMenu` by hand only for a switcher that
  * does not follow this shape.
  */
 export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
@@ -142,18 +128,12 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
   counts,
   defaultValue,
   formatCountLabel,
-  formatOptionsLabel,
-  formatTriggerLabel,
-  formatUpdateLabel,
   icons,
   loading,
   locale,
   modified = false,
+  onAction,
   onCreate,
-  onDelete,
-  onDuplicate,
-  onRename,
-  onUpdate,
   onValueChange,
   pending = false,
   schema,
@@ -197,28 +177,38 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
     onValueChange?.(next, { group, reason: 'select' })
   }
 
+  const allows = (
+    group: ResolvedViewSwitcherGroup,
+    action: ViewSwitcherActionName,
+  ) => onAction !== undefined && group.actions.includes(action)
+
+  const runAction = (
+    view: ViewSwitcherSchemaView,
+    group: string,
+    action: ViewSwitcherActionName,
+  ) => onAction?.(view.id as ViewIdOf<S>, { action, group })
+
   const renderActions = (
     group: ResolvedViewSwitcherGroup,
     view: ViewSwitcherSchemaView,
   ) => {
-    const id = view.id as ViewIdOf<S>
-    const details = { group: group.id }
-    const rename = group.actions.includes('rename') ? onRename : undefined
-    const duplicate = group.actions.includes('duplicate')
-      ? onDuplicate
-      : undefined
-    const remove = group.actions.includes('delete') ? onDelete : undefined
+    const rename = allows(group, 'rename')
+    const duplicate = allows(group, 'duplicate')
+    const remove = allows(group, 'delete')
     if (!rename && !duplicate && !remove) return undefined
     return (
       <>
         {rename ? (
-          <MenuItem onClick={() => rename(id, details)}>
+          <MenuItem onClick={() => runAction(view, group.id, 'rename')}>
             <PencilSimpleIcon aria-hidden="true" />
             {labels?.rename ?? 'Renomear'}
           </MenuItem>
         ) : null}
         {duplicate ? (
-          <MenuItem disabled={pending} onClick={() => duplicate(id, details)}>
+          <MenuItem
+            disabled={pending}
+            onClick={() => runAction(view, group.id, 'duplicate')}
+          >
             <CopyIcon aria-hidden="true" />
             {labels?.duplicate ?? 'Duplicar'}
           </MenuItem>
@@ -226,7 +216,10 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
         {remove ? (
           <>
             {rename || duplicate ? <MenuSeparator /> : null}
-            <MenuItem onClick={() => remove(id, details)} variant="destructive">
+            <MenuItem
+              onClick={() => runAction(view, group.id, 'delete')}
+              variant="destructive"
+            >
               <TrashIcon aria-hidden="true" />
               {labels?.delete ?? 'Excluir'}
             </MenuItem>
@@ -236,14 +229,19 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
     )
   }
 
-  const update =
-    modified && selected && selectedGroup?.actions.includes('update')
-      ? onUpdate
-      : undefined
+  const showsUpdate =
+    modified &&
+    selected !== undefined &&
+    selectedGroup !== undefined &&
+    allows(selectedGroup, 'update')
 
   const triggerLabel = selected
-    ? (formatTriggerLabel?.(selected.label, modified) ?? selected.label)
+    ? formatViewSwitcherLabel(
+        modified ? (labels?.modified ?? '{label}') : '{label}',
+        selected.label,
+      )
     : (labels?.trigger ?? 'Selecionar view')
+  const optionsTemplate = labels?.options ?? 'Opções de {label}'
 
   return (
     <ViewSwitcherMenu
@@ -288,7 +286,10 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
                   label={view.label}
                   onSelect={() => select(view, group.id)}
                   options={renderActions(group, view)}
-                  optionsLabel={formatOptionsLabel?.(view.label)}
+                  optionsLabel={formatViewSwitcherLabel(
+                    optionsTemplate,
+                    view.label,
+                  )}
                   selected={view.id === current}
                 />
               )
@@ -304,13 +305,11 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
           {labels?.empty ?? 'Nenhuma view encontrada'}
         </p>
       ) : null}
-      {update || onCreate ? <Separator /> : null}
-      {update && selected && selectedGroup ? (
+      {showsUpdate || onCreate ? <Separator /> : null}
+      {showsUpdate && selected && selectedGroup ? (
         <PopoverClose
           data-slot="view-switcher-update"
-          onClick={() =>
-            update(selected.id as ViewIdOf<S>, { group: selectedGroup.id })
-          }
+          onClick={() => runAction(selected, selectedGroup.id, 'update')}
           render={
             <Button
               className="w-full justify-start"
@@ -322,9 +321,10 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
           }
         >
           <ArrowsClockwiseIcon aria-hidden="true" />
-          {formatUpdateLabel?.(selected.label) ??
-            labels?.update ??
-            'Atualizar view'}
+          {formatViewSwitcherLabel(
+            labels?.update ?? 'Atualizar view',
+            selected.label,
+          )}
         </PopoverClose>
       ) : null}
       {onCreate ? (

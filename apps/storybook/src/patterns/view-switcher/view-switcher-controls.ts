@@ -50,7 +50,7 @@ export const viewSwitcherControlArgTypes: Partial<
   options: {
     control: 'boolean',
     description:
-      'Passes `onDuplicate` and `onDelete`: every view gets its options menu with the actions its group lists; delete is left out while one view is left.',
+      'Passes `onAction`: every view gets its options menu with the actions its group lists in the schema (duplicate and delete); delete is left out of the schema while one view is left.',
   },
   search: {
     control: 'boolean',
