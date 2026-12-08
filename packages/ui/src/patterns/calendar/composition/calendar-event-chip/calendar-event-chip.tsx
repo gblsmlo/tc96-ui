@@ -26,7 +26,7 @@ export const calendarEventChipVariants = cva(
       completed: {
         // Concluída aparece com distinção visual, nunca some (TASK-044).
         false: null,
-        true: 'opacity-60 [&_[data-slot=calendar-event-chip-title]]:line-through',
+        true: '[&_[data-slot=calendar-event-chip-time]]:text-muted-foreground [&_[data-slot=calendar-event-chip-time]]:opacity-100 [&_[data-slot=calendar-event-chip-title]]:text-muted-foreground [&_[data-slot=calendar-event-chip-title]]:line-through',
       },
       display: {
         block:
