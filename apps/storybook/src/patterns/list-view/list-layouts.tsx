@@ -25,6 +25,11 @@ import {
 import { Text } from '@tc96/ui/text'
 import { useState } from 'react'
 import {
+  type CollectionItem,
+  collectionItems,
+  createItemCollection,
+} from '../collection/fixtures/default-collection'
+import {
   renderTaskListRow,
   useTasks,
 } from '../collection/fixtures/task-renderers'
@@ -35,13 +40,10 @@ import {
 } from '../collection/fixtures/tasks'
 import { ptBRPropertyLabels } from '../properties/properties-labels.ts'
 import type { ListControls, ListSelection } from './list-controls.ts'
-import {
-  type SampleRecord,
-  sampleCollection,
-  sampleRecords,
-} from './list-data.ts'
 
 const ignore = () => undefined
+
+const listItems = collectionItems.slice(0, 6)
 
 type RowControls = Pick<
   ListControls,
@@ -72,7 +74,7 @@ export function SampleListRow({
   selected = false,
   selection = 'none',
   trigger,
-}: Readonly<RowControls & RowSelection & { record: SampleRecord }>) {
+}: Readonly<RowControls & RowSelection & { record: CollectionItem }>) {
   const icon = leading ? (
     <IconFrame shape="rounded">
       <FileTextIcon aria-hidden="true" />
@@ -171,9 +173,9 @@ export const ComposedList = ({
     })
 
   return (
-    <ListView<SampleRecord>
+    <ListView<CollectionItem>
       collapseEmptyGroups={collapseEmptyGroups}
-      collection={sampleCollection(empty ? [] : sampleRecords)}
+      collection={createItemCollection(empty ? [] : listItems)}
       emptyGroupLabel={emptyGroupLabel}
       emptyMessage={emptyMessage}
       getGroupActions={() => (addAction ? { onRecordAdd } : undefined)}
@@ -207,8 +209,8 @@ export const ComposedList = ({
 }
 
 export const SingleLineList = () => (
-  <ListView<SampleRecord>
-    collection={sampleCollection(sampleRecords)}
+  <ListView<CollectionItem>
+    collection={createItemCollection(listItems)}
     grouping="status"
     renderRecord={(record) => (
       <ListRow density="compact">
@@ -227,8 +229,8 @@ export const SingleLineList = () => (
 )
 
 export const HeaderList = () => (
-  <ListView<SampleRecord>
-    collection={sampleCollection(sampleRecords)}
+  <ListView<CollectionItem>
+    collection={createItemCollection(listItems)}
     grouping="status"
     header={
       <ListViewHeader>
@@ -414,8 +416,8 @@ export const SortableHeaderList = ({
   }
 
   return (
-    <ListView<SampleRecord>
-      collection={sampleCollection(sampleRecords)}
+    <ListView<CollectionItem>
+      collection={createItemCollection(listItems)}
       grouping={null}
       header={
         <ListViewHeader>

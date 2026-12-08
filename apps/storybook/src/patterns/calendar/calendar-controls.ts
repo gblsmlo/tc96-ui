@@ -54,7 +54,7 @@ export const calendarControlArgTypes: Partial<ArgTypes<CalendarControls>> = {
   completed: {
     control: 'boolean',
     description:
-      'Passes `completed` to the item of "Kickoff do trimestre", which dims it and strikes the title.',
+      'Passes `completed` to the item of "Item 1", which dims it and strikes the title.',
   },
   empty: {
     control: 'boolean',
@@ -73,7 +73,7 @@ export const calendarControlArgTypes: Partial<ArgTypes<CalendarControls>> = {
   maxVisibleMonthRecords: {
     control: { max: 4, min: 1, step: 1, type: 'number' },
     description:
-      'The `maxVisibleMonthRecords` of `CalendarView`; acts only in `month`, where Wednesday 12 holds four items.',
+      'The `maxVisibleMonthRecords` of `CalendarView`; acts only in `month`, where Wednesday 14 holds four items.',
   },
   mode: {
     control: 'inline-radio',

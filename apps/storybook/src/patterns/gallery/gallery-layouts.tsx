@@ -13,6 +13,11 @@ import { Text } from '@tc96/ui/text'
 import { useEffect, useState } from 'react'
 import { sleep } from '../../test-utils/sleep'
 import {
+  type CollectionItem,
+  collectionItems,
+  createItemCollection,
+} from '../collection/fixtures/default-collection'
+import {
   type DocumentActions,
   renderDocumentCard,
 } from '../collection/fixtures/document-renderers'
@@ -21,12 +26,7 @@ import {
   initialDocuments,
 } from '../collection/fixtures/documents'
 import type { GalleryControls } from './gallery-controls.ts'
-import {
-  documentCardAnatomy,
-  type SampleRecord,
-  sampleCollection,
-  sampleRecords,
-} from './gallery-data.ts'
+import { documentCardAnatomy } from './gallery-data.ts'
 
 export function useSimulatedLoading(delay: number | undefined) {
   const [loading, setLoading] = useState(delay !== undefined)
@@ -71,7 +71,7 @@ export function SampleCard({
   footer,
   record,
   titleLines,
-}: Readonly<CardControls & { record: SampleRecord }>) {
+}: Readonly<CardControls & { record: CollectionItem }>) {
   const compact = density === 'compact'
 
   return (
@@ -150,11 +150,11 @@ export const ComposedGallery = ({
   pageSize,
   titleLines,
 }: Readonly<GalleryControls>) => (
-  <GalleryView<SampleRecord>
-    collection={sampleCollection(
+  <GalleryView<CollectionItem>
+    collection={createItemCollection(
       empty
         ? []
-        : sampleRecords.slice(0, pageSize === 'none' ? undefined : pageSize),
+        : collectionItems.slice(0, pageSize === 'none' ? undefined : pageSize),
     )}
     emptyMessage={emptyMessage}
     loading={loading}

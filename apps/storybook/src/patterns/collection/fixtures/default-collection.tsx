@@ -6,7 +6,10 @@ import {
   TableIcon,
 } from '@phosphor-icons/react'
 import { Card, CardDescription, CardHeader, CardTitle } from '@tc96/ui/card'
-import { createStatusOptions } from '@tc96/ui/lib/vocabulary'
+import {
+  createPriorityOptions,
+  createStatusOptions,
+} from '@tc96/ui/lib/vocabulary'
 import {
   CalendarEventChip,
   CalendarEventChipTitle,
@@ -32,34 +35,88 @@ export const itemStatusOptions = createStatusOptions([
   'done',
 ])
 
+export const itemPriorityOptions = createPriorityOptions([
+  'high',
+  'medium',
+  'low',
+])
+
 export type ItemStatus = (typeof itemStatusOptions)[number]['value']
 
+export type ItemPriority = (typeof itemPriorityOptions)[number]['value']
+
 export interface CollectionItem {
+  billable: boolean
   day: string
+  end: string | null
+  hours: number
   id: string
+  isAllDay: boolean
   owner: string
+  priority: ItemPriority
+  start: string
   status: ItemStatus
   title: string
 }
 
-const owners = ['Ana', 'Bruno', 'Carla', 'Diego']
+export const itemOwners = [
+  'Ana Lima',
+  'Bruno Reis',
+  'Carla Souza',
+  'Diego Alves',
+]
 
-export const collectionItems: CollectionItem[] = Array.from(
-  { length: 12 },
-  (_, index) => ({
-    day: `2026-10-${String(2 + index * 2).padStart(2, '0')}`,
-    id: `item-${index + 1}`,
-    owner: owners[index % owners.length],
-    status: itemStatusOptions[index % itemStatusOptions.length].value,
-    title: `Item ${index + 1}`,
-  }),
+type ItemRow = [
+  status: ItemStatus,
+  priority: ItemPriority,
+  day: string,
+  time: string | null,
+  minutes: number | null,
+  hours: number,
+  billable: boolean,
+]
+
+const itemRows: ItemRow[] = [
+  ['todo', 'high', '2026-10-12', '09:00', 90, 120, true],
+  ['in-progress', 'medium', '2026-10-12', '14:00', 60, 80, true],
+  ['done', 'low', '2026-10-13', null, null, 210, false],
+  ['todo', 'medium', '2026-10-14', '10:00', 30, 64, true],
+  ['in-progress', 'high', '2026-10-14', '10:15', 45, 96, true],
+  ['done', 'low', '2026-10-14', '16:00', null, 40, false],
+  ['todo', 'low', '2026-10-15', '11:00', 120, 56, false],
+  ['in-progress', 'medium', '2026-10-16', '09:30', 60, 150, true],
+  ['done', 'high', '2026-10-05', '13:00', 60, 30, true],
+  ['todo', 'medium', '2026-10-21', null, null, 24, false],
+  ['in-progress', 'low', '2026-10-26', '15:00', 90, 72, true],
+  ['done', 'medium', '2026-10-14', '18:00', 60, 48, false],
+]
+
+export const collectionItems: readonly CollectionItem[] = itemRows.map(
+  ([status, priority, day, time, minutes, hours, billable], index) => {
+    const start = `${day}T${time ?? '12:00'}:00.000Z`
+    return {
+      billable,
+      day,
+      end: minutes
+        ? new Date(Date.parse(start) + minutes * 60_000).toISOString()
+        : null,
+      hours,
+      id: `item-${index + 1}`,
+      isAllDay: time === null,
+      owner: itemOwners[index % itemOwners.length],
+      priority,
+      start,
+      status,
+      title: `Item ${index + 1}`,
+    }
+  },
 )
 
 export const statusLabelOf = (status: ItemStatus) =>
   itemStatusOptions.find((option) => option.value === status)?.label ?? status
 
 export const createItemCollection = (
-  records: CollectionItem[],
+  records: readonly CollectionItem[],
 ): CollectionDefinition<CollectionItem> => ({
   getKey: (item) => item.id,
   getLabel: (item) => item.title,
@@ -133,13 +190,15 @@ export const renderItemKanbanCard = (item: CollectionItem) => (
   </KanbanCard>
 )
 
+export const itemSchedule = (item: CollectionItem) => ({
+  end: item.end ? new Date(item.end) : null,
+  isAllDay: item.isAllDay,
+  start: new Date(item.start),
+})
+
 export const itemCalendar: CollectionCalendarViewProps<CollectionItem> = {
   anchor: new Date('2026-10-14T12:00:00.000Z'),
-  getRecordSchedule: (item) => ({
-    end: null,
-    isAllDay: true,
-    start: new Date(`${item.day}T12:00:00.000Z`),
-  }),
+  getRecordSchedule: itemSchedule,
   mode: 'month',
   renderRecord: (item) => (
     <CalendarEventChip>

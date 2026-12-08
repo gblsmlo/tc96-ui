@@ -14,10 +14,14 @@ import {
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'
 import { metaComponent } from '../../test-utils/meta-component'
+import {
+  type CollectionItem,
+  statusLabelOf,
+} from '../collection/fixtures/default-collection'
 import { initialTasks } from '../collection/fixtures/tasks'
 import { KanbanCanvas } from './kanban-canvas.tsx'
 import { type KanbanControls, kanbanControlArgs } from './kanban-controls.ts'
-import { LOAD_DELAY, type SampleCard } from './kanban-data.ts'
+import { boardItems, LOAD_DELAY } from './kanban-data.ts'
 import {
   ComposedKanban,
   DealColumn,
@@ -48,11 +52,25 @@ const anatomyColumns: KanbanColumnData<AnatomyCard>[] = [
 
 const ignore = () => undefined
 
+const todoLabel = statusLabelOf('todo')
+
+const inProgressLabel = statusLabelOf('in-progress')
+
+const doneLabel = statusLabelOf('done')
+
+const todoCards = boardItems.filter((item) => item.status === 'todo')
+
+const inProgressCards = boardItems.filter(
+  (item) => item.status === 'in-progress',
+)
+
+const firstCard = todoCards[0] as CollectionItem
+
 interface KanbanStoryArgs extends KanbanControls {
   onRecordAdd: (columnId: string) => void
   onCollapsedGroupIdsChange: (groupIds: readonly string[]) => void
   onColorChange: (columnId: string, color: string) => void
-  onRecordMove: (move: KanbanCardMove<SampleCard>) => boolean
+  onRecordMove: (move: KanbanCardMove<CollectionItem>) => boolean
   onOpen: () => void
 }
 
@@ -171,11 +189,13 @@ const column = (canvasElement: HTMLElement, name: string) =>
 const dragOverlay = () => document.querySelector('[data-dnd-overlay]')
 
 const tabToTheFirstHandle = async (canvasElement: HTMLElement) => {
-  const todo = column(canvasElement, 'A fazer')
-  todo.getByRole('button', { name: 'Adicionar item à seção A fazer' }).focus()
+  const todo = column(canvasElement, todoLabel)
+  todo
+    .getByRole('button', { name: `Adicionar item à seção ${todoLabel}` })
+    .focus()
   await userEvent.tab()
   await expect(
-    todo.getByRole('button', { name: 'Mover card Primeiro card' }),
+    todo.getByRole('button', { name: `Mover card ${firstCard.title}` }),
   ).toHaveFocus()
 }
 
@@ -198,8 +218,8 @@ export const LoadingKeepsCardHeight: Story = {
       '[data-pattern="kanban-card"]',
     )?.getBoundingClientRect().height
 
-    await column(canvasElement, 'A fazer').findByText(
-      'Primeiro card',
+    await column(canvasElement, todoLabel).findByText(
+      firstCard.title,
       undefined,
       { timeout: LOAD_DELAY * 2 },
     )
@@ -275,7 +295,7 @@ export const CollapsedColumnHidesItsCards: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => <ComposedKanban {...kanbanControlArgs} collapsed />,
   play: async ({ canvasElement }) => {
-    const todo = within(canvasElement).getByRole('region', { name: 'A fazer' })
+    const todo = within(canvasElement).getByRole('region', { name: todoLabel })
 
     await expect(todo).toHaveAttribute('data-collapsed', 'true')
     await expect(within(todo).queryAllByRole('article')).toHaveLength(0)
@@ -283,8 +303,8 @@ export const CollapsedColumnHidesItsCards: Story = {
       within(todo).queryByRole('button', { name: /^Adicionar item/ }),
     ).toBeNull()
     await expect(
-      column(canvasElement, 'Em andamento').getAllByRole('article'),
-    ).toHaveLength(1)
+      column(canvasElement, inProgressLabel).getAllByRole('article'),
+    ).toHaveLength(inProgressCards.length)
   },
 }
 
@@ -292,14 +312,14 @@ export const EmptyColumnShowsItsLabel: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => <ComposedKanban {...kanbanControlArgs} />,
   play: async ({ canvasElement }) => {
-    const done = column(canvasElement, 'Concluído')
+    const done = column(canvasElement, doneLabel)
 
     await expect(
       done.getByText(kanbanControlArgs.emptyGroupLabel),
     ).toBeVisible()
     await expect(done.queryAllByRole('article')).toHaveLength(0)
     await expect(
-      column(canvasElement, 'A fazer').queryByText(
+      column(canvasElement, todoLabel).queryByText(
         kanbanControlArgs.emptyGroupLabel,
       ),
     ).toBeNull()
@@ -310,12 +330,12 @@ export const TabReachesTheHandleAndTheOpenTrigger: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => <ComposedKanban {...kanbanControlArgs} />,
   play: async ({ canvasElement }) => {
-    const todo = column(canvasElement, 'A fazer')
+    const todo = column(canvasElement, todoLabel)
 
     await tabToTheFirstHandle(canvasElement)
     await userEvent.tab()
     await expect(
-      todo.getByRole('button', { name: 'Abrir Primeiro card' }),
+      todo.getByRole('button', { name: `Abrir ${firstCard.title}` }),
     ).toHaveFocus()
   },
 }
@@ -327,7 +347,7 @@ export const HiddenColumnIsLeftOut: Story = {
     const canvas = within(canvasElement)
 
     await expect(canvas.getAllByRole('region')).toHaveLength(2)
-    await expect(canvas.queryByRole('region', { name: 'Concluído' })).toBeNull()
+    await expect(canvas.queryByRole('region', { name: doneLabel })).toBeNull()
   },
 }
 
@@ -347,14 +367,14 @@ export const KeyboardMoveReportsTheColumns: Story = {
     await expect(args.onRecordMove).toHaveBeenCalledOnce()
     await expect(args.onRecordMove).toHaveBeenLastCalledWith(
       expect.objectContaining({
-        card: { id: 'card-1', title: 'Primeiro card' },
+        card: firstCard,
         sourceColumnId: 'todo',
-        targetColumnId: 'doing',
+        targetColumnId: 'in-progress',
       }),
     )
     await waitFor(() =>
       expect(
-        column(canvasElement, 'Em andamento').getByText('Primeiro card'),
+        column(canvasElement, inProgressLabel).getByText(firstCard.title),
       ).toBeVisible(),
     )
   },
@@ -377,11 +397,11 @@ export const RejectedMoveRollsBack: Story = {
     await expect(args.onRecordMove).toHaveBeenCalledOnce()
     await waitFor(() =>
       expect(
-        column(canvasElement, 'A fazer').getByText('Primeiro card'),
+        column(canvasElement, todoLabel).getByText(firstCard.title),
       ).toBeVisible(),
     )
     await expect(
-      column(canvasElement, 'Em andamento').queryByText('Primeiro card'),
+      column(canvasElement, inProgressLabel).queryByText(firstCard.title),
     ).toBeNull()
   },
 }
@@ -394,20 +414,24 @@ export const MobileShowsOneColumn: Story = {
     const canvas = within(canvasElement)
 
     await expect(canvas.getAllByRole('region')).toHaveLength(1)
-    await expect(canvas.getByRole('region', { name: 'A fazer' })).toBeVisible()
+    await expect(canvas.getByRole('region', { name: todoLabel })).toBeVisible()
     await expect(
-      canvas.getByRole('button', { name: 'A fazer · 2' }),
+      canvas.getByRole('button', {
+        name: `${todoLabel} · ${todoCards.length}`,
+      }),
     ).toHaveAttribute('aria-pressed', 'true')
     await expect(
       canvas.queryByRole('button', { name: /^Mover card/ }),
     ).toBeNull()
 
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Em andamento · 1' }),
+      canvas.getByRole('button', {
+        name: `${inProgressLabel} · ${inProgressCards.length}`,
+      }),
     )
 
     await expect(
-      await canvas.findByRole('region', { name: 'Em andamento' }),
+      await canvas.findByRole('region', { name: inProgressLabel }),
     ).toBeVisible()
     await expect(canvas.getAllByRole('region')).toHaveLength(1)
   },
@@ -415,12 +439,14 @@ export const MobileShowsOneColumn: Story = {
 
 const openColumnSettings = async (canvasElement: HTMLElement) => {
   await userEvent.click(
-    column(canvasElement, 'A fazer').getByRole('button', {
-      name: 'Configurar seção A fazer',
+    column(canvasElement, todoLabel).getByRole('button', {
+      name: `Configurar seção ${todoLabel}`,
     }),
   )
   return within(
-    await screen.findByRole('dialog', { name: 'Configurar seção A fazer' }),
+    await screen.findByRole('dialog', {
+      name: `Configurar seção ${todoLabel}`,
+    }),
   )
 }
 
@@ -478,7 +504,7 @@ export const SettingsSwitchCollapsesTheColumn: Story = {
     await waitFor(() =>
       expect(
         within(canvasElement)
-          .getByRole('region', { name: 'A fazer' })
+          .getByRole('region', { name: todoLabel })
           .closest('[data-collapsed="true"]'),
       ).not.toBeNull(),
     )

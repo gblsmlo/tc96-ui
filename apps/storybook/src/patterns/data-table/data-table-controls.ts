@@ -24,7 +24,7 @@ export const dataTableControlArgs: DataTableControls = {
   bordered: true,
   columnsMenu: false,
   empty: false,
-  emptyMessage: 'Nenhum projeto para exibir.',
+  emptyMessage: 'Nenhum item para exibir.',
   footer: true,
   loading: false,
   loadingCell: 'text',
@@ -58,7 +58,7 @@ export const dataTableControlArgTypes: Partial<ArgTypes<DataTableControls>> = {
   footer: {
     control: 'boolean',
     description:
-      'Gives Projeto and Horas `meta.aggregations`, which adds the footer with a count and a sum.',
+      'Gives Item and Horas `meta.aggregations`, which adds the footer with a count and a sum.',
   },
   loading: {
     control: 'boolean',

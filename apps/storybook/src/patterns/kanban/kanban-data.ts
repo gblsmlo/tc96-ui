@@ -4,38 +4,34 @@ import type {
   KanbanColumnColorOption,
   KanbanColumnData,
 } from '@tc96/ui/patterns'
+import {
+  type CollectionItem,
+  collectionItems,
+  type ItemStatus,
+  itemStatusOptions,
+} from '../collection/fixtures/default-collection'
 
-export interface SampleCard {
-  id: string
-  title: string
+const statusColors: Record<ItemStatus, string> = {
+  done: 'var(--color-green-500)',
+  'in-progress': 'var(--color-blue-500)',
+  todo: 'var(--color-slate-400)',
 }
 
-export const sampleColumns: KanbanColumnData<SampleCard>[] = [
-  {
-    cards: [
-      { id: 'card-1', title: 'Primeiro card' },
-      { id: 'card-2', title: 'Segundo card' },
-    ],
-    color: 'var(--color-slate-400)',
-    count: 2,
-    id: 'todo',
-    title: 'A fazer',
-  },
-  {
-    cards: [{ id: 'card-3', title: 'Terceiro card' }],
-    color: 'var(--color-blue-500)',
-    count: 1,
-    id: 'doing',
-    title: 'Em andamento',
-  },
-  {
-    cards: [],
-    color: 'var(--color-green-500)',
-    count: 0,
-    id: 'done',
-    title: 'Concluído',
-  },
-]
+export const boardItems = collectionItems.filter(
+  (item) => item.status !== 'done',
+)
+
+export const boardColumns: KanbanColumnData<CollectionItem>[] =
+  itemStatusOptions.map(({ label, value }) => {
+    const cards = boardItems.filter((item) => item.status === value)
+    return {
+      cards,
+      color: statusColors[value],
+      count: cards.length,
+      id: value,
+      title: label,
+    }
+  })
 
 export const columnColorOptions: KanbanColumnColorOption[] = [
   { label: 'Cinza', value: 'var(--color-slate-400)' },
