@@ -21,41 +21,25 @@ import { formatDateRangeProperty } from './date-range-format'
 
 export type { DateRange }
 
-/** Props of `DateRangeProperty`. */
 export interface DateRangePropertyProps {
-  /** The selected range, or `undefined` when there is none. */
   value: DateRange | undefined
-  /** Shows the clear button below the calendar. */
   allowClear?: boolean
-  /** Accessible name. The trigger reads `<ariaLabel>: <value>` and a read-only value reads as an image with this name. */
   ariaLabel?: string
   /** DayPicker locale object for the calendar grid, which does not accept a tag. */
   calendarLocale?: DayPickerLocale
-  /** Props passed to the calendar, spread after the display's own; `calendarProps.locale` wins. */
   calendarProps?: PropertyCalendarProps
-  /** Classes added to the root element. */
   className?: string
-  /** Disables the trigger so it does not open or change. */
   disabled?: boolean
-  /** Text shown instead of the formatted range; it also names the trigger. */
   displayLabel?: string
-  /** Moves the popup against its trigger; each field wins over the display's default. */
   dropdownPlacement?: PropertyPopoverDropdownPlacement
-  /** Overrides the default texts, merged key by key over `defaultPropertyLabels`. */
   labels?: Partial<DateRangePropertyLabels>
-  /** BCP 47 tag used to format text; defaults to `en-US`. */
   locale?: string
-  /** How many months the calendar shows side by side. */
   numberOfMonths?: number
-  /** Shows the value without letting it change. */
   readOnly?: boolean
-  /** `badge` fills the surface; `plain` draws inline text with no fill. */
   variant?: PropertyVariant
-  /** Called with the next range, or `undefined` when cleared. */
   onValueChange?: (value: DateRange | undefined) => void
 }
 
-/** A date range shown on a surface that opens a calendar. The popup stays open after the first click and only the clear button closes it. */
 export function DateRangeProperty({
   allowClear = true,
   ariaLabel,
