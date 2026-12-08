@@ -904,6 +904,30 @@ export const CompleteAddActionOpensAndFocusesDraft: Story = {
   },
 }
 
+export const CompleteWithoutAddActionKeepsDraftRow: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    newItemTitle: 'Nova etapa',
+    onCreate: fn(),
+    showAddAction: false,
+    variant: 'complete',
+  },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    await expect(
+      canvas.queryByRole('button', { name: 'Adicionar etapas' }),
+    ).toBeNull()
+    await expect(
+      canvasElement.querySelector('[data-slot="record-group-actions"] button'),
+    ).toBeNull()
+
+    submitDraft(canvasElement)
+    await expect(args.onCreate).toHaveBeenCalledOnce()
+    await expect(args.onCreate).toHaveBeenLastCalledWith('Nova etapa', false)
+  },
+}
+
 const statusFilters = [
   {
     allLabel: 'Todas',

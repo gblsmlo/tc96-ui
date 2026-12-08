@@ -754,6 +754,46 @@ export const CollapsibleGroupHidesItsDay: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const HeaderActions: Story = {
+  render: () => (
+    <FilterableFeed
+      actions={
+        <Button size="xs" variant="ghost">
+          Ver tudo
+        </Button>
+      }
+    />
+  ),
+}
+
+export const HeaderActionsSitBeforeTheFilter: Story = {
+  play: async ({ canvasElement }) => {
+    const header = canvasElement.querySelector('[data-slot="activity-header"]')
+    await expect(header).not.toBeNull()
+    const seeAll = within(header as HTMLElement).getByRole('button', {
+      name: 'Ver tudo',
+    })
+    const trigger = header?.querySelector(
+      '[data-slot="activity-filter-trigger"]',
+    )
+    await expect(trigger).not.toBeNull()
+    await expect(
+      seeAll.compareDocumentPosition(trigger as Element) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  },
+  render: () => (
+    <FilterableFeed
+      actions={
+        <Button size="xs" variant="ghost">
+          Ver tudo
+        </Button>
+      }
+    />
+  ),
+  tags: ['!dev', '!autodocs'],
+}
+
 const filterButton = (canvasElement: HTMLElement, name: string | RegExp) =>
   within(canvasElement).getByRole('button', { name })
 

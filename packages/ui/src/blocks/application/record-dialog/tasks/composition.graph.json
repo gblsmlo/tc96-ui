@@ -1,0 +1,63 @@
+{
+  "block": "application/record-dialog/tasks",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "TasksRecordDialog",
+      "from": "@tc96/ui/blocks/application/record-dialog/tasks"
+    },
+    {
+      "id": "RecordDialog",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogHeadline",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogCreateMore",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "RecordDialogInlineShell",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "TasksRecordDialog",
+      "child": "RecordDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogCreateMore",
+      "slot": "footerStart",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogInlineShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialogInlineShell",
+      "child": "RecordDialogHeadline",
+      "slot": "headline",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TasksRecordDialog",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-dialog-tasks--default"
+}

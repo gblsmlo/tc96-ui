@@ -3067,6 +3067,52 @@ export const AddMenu: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const AddMenuSeparator: Story = {
+  ...shellDefaults,
+  render: () => (
+    <RecordGroup
+      add={{
+        items: [
+          { id: 'document', label: 'Documento' },
+          { id: 'note', label: 'Nota' },
+          { type: 'separator' },
+          { id: 'weblink', label: 'Weblink' },
+          { id: 'upload', label: 'Enviar arquivo' },
+        ],
+        label: 'Adicionar documento',
+        onSelect,
+      }}
+      title="Documentos"
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', {
+        name: 'Adicionar documento',
+      }),
+    )
+    const menu = await screen.findByRole('menu', {
+      name: 'Adicionar documento',
+    })
+    const separators = within(menu).getAllByRole('separator')
+
+    await expect(separators).toHaveLength(1)
+    await expect(within(menu).getAllByRole('menuitem')).toHaveLength(4)
+    const [separator] = separators as [HTMLElement]
+    await expect(
+      within(menu)
+        .getByRole('menuitem', { name: 'Nota' })
+        .compareDocumentPosition(separator) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    await expect(
+      separator.compareDocumentPosition(
+        within(menu).getByRole('menuitem', { name: 'Weblink' }),
+      ) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 export const StatusBadgeNeutralWithoutColor: Story = {
   play: async ({ canvasElement }) => {
     const [badge] = badgesOf(canvasElement) as [HTMLElement]

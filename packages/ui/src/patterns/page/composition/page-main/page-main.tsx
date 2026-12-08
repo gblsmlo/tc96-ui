@@ -34,6 +34,8 @@ const columnTemplates = {
   right: 'grid-cols-[minmax(0,1fr)_auto]',
 } as const
 
+const scrollAreaClassName = 'min-h-0 w-auto flex-1 -mx-2'
+
 function rowTemplate(hasHeader: boolean, hasFooter: boolean): string {
   if (hasHeader && hasFooter) return rowTemplates.both
   if (hasHeader) return rowTemplates.header
@@ -94,7 +96,12 @@ export function PageMain({
         )}
         data-slot="page-main-content"
       >
-        <ScrollArea className="min-h-0 flex-1">{children}</ScrollArea>
+        <ScrollArea
+          className={scrollAreaClassName}
+          contentProps={{ className: 'px-2' }}
+        >
+          {children}
+        </ScrollArea>
       </div>
       {hasSidebar ? (
         <div
@@ -105,7 +112,12 @@ export function PageMain({
           )}
           data-slot="page-main-sidebar"
         >
-          <ScrollArea className="min-h-0 flex-1">{sidebar}</ScrollArea>
+          <ScrollArea
+            className={scrollAreaClassName}
+            contentProps={{ className: 'px-2' }}
+          >
+            {sidebar}
+          </ScrollArea>
         </div>
       ) : null}
       {hasFooter ? (

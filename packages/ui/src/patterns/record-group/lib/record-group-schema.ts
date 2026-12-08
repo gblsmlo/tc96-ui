@@ -107,6 +107,10 @@ export interface RecordGroupAddItemDefinition {
   readonly icon?: RecordGroupIconName
 }
 
+export interface RecordGroupAddSeparatorDefinition {
+  readonly type: 'separator'
+}
+
 export interface RecordGroupItemActionDefinition {
   readonly id: string
   readonly label: string
@@ -137,7 +141,12 @@ export interface RecordGroupSchemaLabels {
 interface RecordGroupDefinitionBase {
   readonly title: string
   readonly labels?: RecordGroupSchemaLabels
-  readonly add?: { readonly items?: readonly RecordGroupAddItemDefinition[] }
+  readonly add?: {
+    readonly items?: readonly (
+      | RecordGroupAddItemDefinition
+      | RecordGroupAddSeparatorDefinition
+    )[]
+  }
   readonly filters?: readonly RecordGroupFilterDefinition[]
   readonly sortOptions?: readonly RecordGroupSchemaOption[]
 }
@@ -308,7 +317,9 @@ function validate(schema: RecordGroupDefinition) {
     'filter',
   )
   assertUnique(
-    (schema.add?.items ?? []).map((item) => item.id),
+    (schema.add?.items ?? []).flatMap((item) =>
+      'type' in item ? [] : [item.id],
+    ),
     'add item',
   )
 }

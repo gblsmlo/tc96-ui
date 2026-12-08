@@ -127,6 +127,21 @@ describe('defineRecordGroup', () => {
       },
       'duplicate item action "edit"',
     ],
+    [
+      'a repeated add item id around a separator',
+      {
+        add: {
+          items: [
+            { id: 'note', label: 'Note' },
+            { type: 'separator' },
+            { id: 'note', label: 'Note' },
+          ],
+        },
+        display: 'list',
+        title: 'Links',
+      },
+      'duplicate add item "note"',
+    ],
   ] as const)('throws on %s', (_, schema, message) => {
     expect(() => defineRecordGroup(schema)).toThrow(message)
   })
@@ -149,5 +164,24 @@ describe('countRecordGroupValue', () => {
 
   test('counts nothing without a value', () => {
     expect(countRecordGroupValue(fieldsSchema, undefined)).toBe(0)
+  })
+})
+
+describe('defineRecordGroup add separators', () => {
+  test('accepts several separators without ids', () => {
+    const schema = {
+      add: {
+        items: [
+          { id: 'a', label: 'A' },
+          { type: 'separator' },
+          { id: 'b', label: 'B' },
+          { type: 'separator' },
+        ],
+      },
+      display: 'list',
+      title: 'Links',
+    } as const
+
+    expect(defineRecordGroup(schema)).toBe(schema)
   })
 })

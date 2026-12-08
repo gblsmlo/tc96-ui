@@ -348,6 +348,7 @@
     "RecordGroupActionsAlign",
     "RecordGroupAdd",
     "RecordGroupAddItem",
+    "RecordGroupAddSeparator",
     "RecordGroupBadgeValue",
     "RecordGroupDefinition",
     "RecordGroupDisplayLabels",
@@ -1393,6 +1394,7 @@
     "RecordGroupActionsAlign",
     "RecordGroupAdd",
     "RecordGroupAddItem",
+    "RecordGroupAddSeparator",
     "RecordGroupBadgeValue",
     "RecordGroupDefinition",
     "RecordGroupDisplayLabels",
@@ -3651,6 +3653,22 @@
     "createRecordDialog7PriorityOptions",
     "createRecordDialog7StatusOptions"
   ],
+  "block:record-dialog-tasks": [
+    "TasksRecordDialog",
+    "TasksRecordDialogLabels",
+    "TasksRecordDialogOption",
+    "TasksRecordDialogPerson",
+    "TasksRecordDialogPropertyId",
+    "TasksRecordDialogProps",
+    "TasksRecordDialogValues",
+    "createTasksRecordDialogPriorityOptions",
+    "createTasksRecordDialogStatusOptions",
+    "createTasksRecordDialogVisibilityOptions",
+    "defaultTasksRecordDialogLabels",
+    "defaultTasksRecordDialogProperties",
+    "resolveTasksRecordDialogLabels",
+    "tasksRecordDialogProperties"
+  ],
   "block:record-group-1": [
     "DetailsRecordGroupSchema",
     "FinanceRecordGroupSchema",
@@ -3708,6 +3726,15 @@
     "TaskRecordPreviewSchema",
     "matterRecordPreviewSchema",
     "taskRecordPreviewSchema"
+  ],
+  "block:record-preview-3": [
+    "DocumentDetailsRecordPreviewSchema",
+    "DocumentRecordPreviewSchema",
+    "RecordPreview3",
+    "RecordPreview3Cover",
+    "RecordPreview3Props",
+    "documentDetailsRecordPreviewSchema",
+    "documentRecordPreviewSchema"
   ],
   "block:record-properties-agenda": [
     "AgendaRecordProperties",

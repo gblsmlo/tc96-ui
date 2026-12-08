@@ -185,6 +185,8 @@ export interface ActivityComposerProps extends useRender.ComponentProps<'div'> {
 }
 
 export interface ActivityFeedProps<D extends ActivityDefinition> {
+  /** Renders extra header actions, such as a "see all" button, at the end of the header and before the filter. */
+  actions?: ReactNode
   /** Adds classes to the root. */
   className?: string
   /** Sets the surface of the comments; the schema's `comment.variant`, then `"plain"`. */
