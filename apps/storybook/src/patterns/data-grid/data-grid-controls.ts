@@ -32,7 +32,7 @@ export const dataGridControlArgs: DataGridControls = {
   addRow: false,
   density: 'short',
   empty: false,
-  emptyMessage: 'Nenhum projeto para exibir.',
+  emptyMessage: 'Nenhum item para exibir.',
   fillColumn: true,
   grouped: false,
   loading: false,

@@ -35,7 +35,11 @@ import {
   TIME_ZONE,
 } from '../collection/fixtures/calendar-view-harness'
 import { CalendarWorkspace } from '../collection/fixtures/calendar-workspace'
-import { type CalendarSample, calendarSamples } from './calendar-data.ts'
+import {
+  type CalendarSample,
+  calendarSamples,
+  completedSampleId,
+} from './calendar-data.ts'
 
 const meta = {
   args: calendarControlArgs,
@@ -139,6 +143,20 @@ interface CalendarBehaviorArgs {
 }
 
 const LOAD_DELAY = 2000
+
+const sampleById = (id: string) => {
+  const sample = calendarSamples.find((current) => current.id === id)
+  if (!sample) throw new Error(`The fixture has no ${id}.`)
+  return sample
+}
+
+const completedSample = sampleById(completedSampleId)
+
+const blockSample = sampleById('item-8')
+
+const actionSample = sampleById('item-2')
+
+const overflowDay = '2026-10-14'
 
 function LoadingWorkspace() {
   const [loading, setLoading] = useState(true)
@@ -265,16 +283,16 @@ export const OpenTriggerCoversTheItem: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const open = canvas.getByRole('button', {
-      name: 'Abrir Kickoff do trimestre',
+      name: `Abrir ${completedSample.title}`,
     })
-    const title = within(itemOf(open)).getByText('Kickoff do trimestre')
+    const title = within(itemOf(open)).getByText(completedSample.title)
 
     const hit = centerOf(title)
     await expect(hit).toBe(open)
     await userEvent.click(hit as Element)
     await expect(args.onOpen).toHaveBeenCalledOnce()
     await expect(args.onOpen).toHaveBeenLastCalledWith(
-      expect.objectContaining({ id: 'kickoff' }),
+      expect.objectContaining({ id: completedSample.id }),
     )
   },
 }
@@ -288,12 +306,14 @@ export const OpenTriggerTakesKeyboardFocus: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const open = canvas.getByRole('button', {
-      name: 'Abrir Kickoff do trimestre',
+      name: `Abrir ${completedSample.title}`,
     })
     const item = itemOf(open)
     await expect(getComputedStyle(item).boxShadow).toBe('none')
 
-    canvas.getByRole('button', { name: 'Mover Kickoff do trimestre' }).focus()
+    canvas
+      .getByRole('button', { name: `Mover ${completedSample.title}` })
+      .focus()
     await userEvent.tab()
     await expect(open).toHaveFocus()
     await waitFor(() =>
@@ -303,7 +323,7 @@ export const OpenTriggerTakesKeyboardFocus: Story = {
     await userEvent.keyboard('{Enter}')
     await expect(args.onOpen).toHaveBeenCalledOnce()
     await expect(args.onOpen).toHaveBeenLastCalledWith(
-      expect.objectContaining({ id: 'kickoff' }),
+      expect.objectContaining({ id: completedSample.id }),
     )
   },
 }
@@ -317,17 +337,17 @@ export const BlockTimeOpensTheItem: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const open = canvas.getByRole('button', {
-      name: 'Abrir Planejamento da sprint',
+      name: `Abrir ${blockSample.title}`,
     })
     const block = itemOf(open)
     await expect(block).toHaveAttribute('data-display', 'block')
 
-    const hit = centerOf(within(block).getByText('10:00'))
+    const hit = centerOf(within(block).getByText('09:30'))
     await expect(hit).toBe(open)
     await userEvent.click(hit as Element)
     await expect(args.onOpen).toHaveBeenCalledOnce()
     await expect(args.onOpen).toHaveBeenLastCalledWith(
-      expect.objectContaining({ id: 'planning' }),
+      expect.objectContaining({ id: blockSample.id }),
     )
   },
 }
@@ -345,7 +365,7 @@ export const ItemActionStaysAboveTheTrigger: Story = {
   ),
   play: async ({ args, canvasElement }) => {
     const action = within(canvasElement).getByRole('button', {
-      name: 'Concluir Revisão do pipeline',
+      name: `Concluir ${actionSample.title}`,
     })
 
     const hit = centerOf(action)
@@ -353,7 +373,7 @@ export const ItemActionStaysAboveTheTrigger: Story = {
     await userEvent.click(hit as Element)
     await expect(args.onAction).toHaveBeenCalledOnce()
     await expect(args.onAction).toHaveBeenLastCalledWith(
-      expect.objectContaining({ id: 'pipeline' }),
+      expect.objectContaining({ id: actionSample.id }),
     )
     await expect(args.onOpen).not.toHaveBeenCalled()
   },
@@ -373,9 +393,9 @@ export const SelectsTheSlotUnderThePointer: Story = {
   ),
   play: async ({ args, canvasElement }) => {
     const column = canvasElement.querySelector<HTMLElement>(
-      '[data-slot="calendar-time-grid"] [data-calendar-date="2026-08-09"]',
+      '[data-slot="calendar-time-grid"] [data-calendar-date="2026-10-11"]',
     )
-    if (!column) throw new Error('The time grid has no August 9 column.')
+    if (!column) throw new Error('The time grid has no October 11 column.')
     const box = column.getBoundingClientRect()
     const coords = {
       clientX: box.left + box.width / 2,
@@ -388,7 +408,7 @@ export const SelectsTheSlotUnderThePointer: Story = {
     ])
     await expect(args.onSlotSelect).toHaveBeenCalledOnce()
     await expect(args.onSlotSelect).toHaveBeenLastCalledWith({
-      day: { day: 9, month: 8, year: 2026 },
+      day: { day: 11, month: 10, year: 2026 },
       endMinutes: 10 * 60 + 45,
       startMinutes: 10 * 60 + 30,
     })
@@ -437,7 +457,7 @@ export const ResizesWithTheKeyboard: Story = {
   ),
   play: async ({ args, canvasElement }) => {
     const handle = within(canvasElement).getByRole('button', {
-      name: 'Mover Kickoff do trimestre',
+      name: `Mover ${completedSample.title}`,
     })
 
     handle.focus()
@@ -445,9 +465,9 @@ export const ResizesWithTheKeyboard: Story = {
     await expect(args.onRecordReschedule).toHaveBeenCalledOnce()
     await expect(args.onRecordReschedule).toHaveBeenLastCalledWith(
       expect.objectContaining({
-        end: new Date('2026-08-10T13:45:00.000Z'),
-        recordKey: 'kickoff',
-        start: new Date('2026-08-10T12:00:00.000Z'),
+        end: new Date('2026-10-12T10:45:00.000Z'),
+        recordKey: completedSample.id,
+        start: new Date('2026-10-12T09:00:00.000Z'),
       }),
     )
 
@@ -455,9 +475,9 @@ export const ResizesWithTheKeyboard: Story = {
     await expect(args.onRecordReschedule).toHaveBeenCalledTimes(2)
     await expect(args.onRecordReschedule).toHaveBeenLastCalledWith(
       expect.objectContaining({
-        end: new Date('2026-08-10T13:45:00.000Z'),
-        recordKey: 'kickoff',
-        start: new Date('2026-08-10T11:45:00.000Z'),
+        end: new Date('2026-10-12T10:45:00.000Z'),
+        recordKey: completedSample.id,
+        start: new Date('2026-10-12T08:45:00.000Z'),
       }),
     )
   },
@@ -469,7 +489,7 @@ export const RejectedRecordHasNoHandle: Story = {
   render: ({ onRecordReschedule }) => (
     <CalendarFrame>
       <StatefulCalendar
-        canRescheduleRecord={(record) => record.id !== 'kickoff'}
+        canRescheduleRecord={(record) => record.id !== completedSample.id}
         initialRecords={calendarSamples}
         mode="week"
         onRecordReschedule={onRecordReschedule}
@@ -479,19 +499,19 @@ export const RejectedRecordHasNoHandle: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
-      canvas.queryByRole('button', { name: 'Mover Kickoff do trimestre' }),
+      canvas.queryByRole('button', { name: `Mover ${completedSample.title}` }),
     ).toBeNull()
-    const kickoff = canvasElement.querySelector(
-      '[data-calendar-item-id="kickoff"]',
+    const lockedItem = canvasElement.querySelector(
+      `[data-calendar-item-id="${completedSample.id}"]`,
     )
-    await expect(kickoff).not.toBeNull()
+    await expect(lockedItem).not.toBeNull()
     await expect(
-      kickoff?.querySelectorAll('[data-calendar-item-resize]'),
+      lockedItem?.querySelectorAll('[data-calendar-item-resize]'),
     ).toHaveLength(0)
-    await expect(kickoff).not.toHaveAttribute('data-calendar-item-draggable')
+    await expect(lockedItem).not.toHaveAttribute('data-calendar-item-draggable')
 
     await expect(
-      canvas.getByRole('button', { name: 'Mover Revisão do pipeline' }),
+      canvas.getByRole('button', { name: `Mover ${actionSample.title}` }),
     ).toBeInTheDocument()
   },
 }
@@ -508,9 +528,9 @@ export const MonthOverflowListsHiddenItems: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const cell = canvasElement.querySelector<HTMLElement>(
-      '[data-calendar-date="2026-08-12"]',
+      `[data-calendar-date="${overflowDay}"]`,
     )
-    if (!cell) throw new Error('The month grid has no August 12 cell.')
+    if (!cell) throw new Error('The month grid has no overflow day cell.')
     const visible = within(cell)
       .getAllByRole('button', { name: /^Abrir / })
       .map((button) => button.getAttribute('aria-label'))
@@ -549,13 +569,15 @@ export const MonthOverflowTitleSelectsDay: Story = {
     )
     const popup = await screen.findByRole('dialog')
     await userEvent.click(
-      within(popup).getByRole('button', { name: /^Mostrar todos os 4 itens/ }),
+      within(popup).getByRole('button', {
+        name: /^Mostrar todos os 4 itens/,
+      }),
     )
 
     await expect(args.onDaySelect).toHaveBeenCalledOnce()
     await expect(args.onDaySelect).toHaveBeenLastCalledWith({
-      day: 12,
-      month: 8,
+      day: 14,
+      month: 10,
       year: 2026,
     })
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())

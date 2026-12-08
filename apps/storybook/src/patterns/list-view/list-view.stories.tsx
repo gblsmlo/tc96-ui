@@ -554,13 +554,13 @@ export const TitleLevelFollowsGrouping: Story = {
     await expect(
       within(required(flat, 'the flat list')).getByRole('heading', {
         level: 2,
-        name: 'Primeiro registro',
+        name: 'Item 1',
       }),
     ).toBeVisible()
     await expect(
       within(required(grouped, 'the grouped list')).getByRole('heading', {
         level: 3,
-        name: 'Primeiro registro',
+        name: 'Item 1',
       }),
     ).toBeVisible()
   },
@@ -798,7 +798,7 @@ export const CheckboxSelectsTheRow: Story = {
   render: () => <ComposedList {...listControlArgs} selection="checkbox" />,
   play: async ({ canvasElement }) => {
     const checkbox = within(canvasElement).getByRole('checkbox', {
-      name: 'Selecionar Primeiro registro',
+      name: 'Selecionar Item 1',
     })
     const row = rowOf(checkbox)
 
@@ -818,7 +818,7 @@ export const CheckboxOverIconReplacesTheIcon: Story = {
   render: () => <ComposedList {...listControlArgs} selection="icon" />,
   play: async ({ canvasElement }) => {
     const checkbox = within(canvasElement).getByRole('checkbox', {
-      name: 'Selecionar Primeiro registro',
+      name: 'Selecionar Item 1',
     })
     const row = rowOf(checkbox)
     const media = row.querySelector('[data-slot="list-row-select-media"]')
@@ -845,7 +845,7 @@ export const CheckboxSitsSixteenPixelsBeforeTheIcon: Story = {
   render: () => <ComposedList {...listControlArgs} selection="checkbox" />,
   play: async ({ canvasElement }) => {
     const checkbox = within(canvasElement).getByRole('checkbox', {
-      name: 'Selecionar Primeiro registro',
+      name: 'Selecionar Item 1',
     })
     const icon = rowOf(checkbox).querySelector('[data-slot="icon-frame"]')
     if (!icon) throw new Error('The row did not render its icon.')

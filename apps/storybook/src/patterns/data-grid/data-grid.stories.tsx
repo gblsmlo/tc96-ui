@@ -27,6 +27,7 @@ import {
   dataGridControlArgs,
   dataGridControlArgTypes,
 } from './data-grid-controls.ts'
+import { gridItems } from './data-grid-data.ts'
 import {
   ComposedDataGrid,
   TASK_PAGE_SIZE,
@@ -305,7 +306,7 @@ export const EmptyShowsTheMessageRow: Story = {
   render: () => <ComposedDataGrid {...dataGridControlArgs} empty />,
   play: async ({ canvasElement }) => {
     const grid = within(canvasElement).getByRole('grid', {
-      name: 'Projetos do trimestre',
+      name: 'Itens da coleção',
     })
     const rows = within(grid).getAllByRole('row')
     const messageRow = rows.find(
@@ -1492,21 +1493,25 @@ export const PageSizeSelectorResizesThePage: Story = {
   render: () => <PageSizeGrid />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const grid = canvas.getByRole('grid', { name: 'Projetos' })
+    const grid = canvas.getByRole('grid', { name: 'Itens' })
     await expect(rowsOf(grid)).toHaveLength(5)
 
     await userEvent.click(
       canvas.getByRole('button', { name: 'Próxima página' }),
     )
-    await expect(await canvas.findByText('2 / 2')).toBeVisible()
+    await expect(
+      await canvas.findByText(`2 / ${Math.ceil(gridItems.length / 5)}`),
+    ).toBeVisible()
 
     await userEvent.click(
       canvas.getByRole('combobox', { name: 'Linhas por página' }),
     )
     await userEvent.click(await screen.findByRole('option', { name: '3' }))
     await waitFor(() => expect(rowsOf(grid)).toHaveLength(3))
-    await expect(canvas.getByText('1–3 de 8')).toBeVisible()
-    await expect(canvas.getByText('1 / 3')).toBeVisible()
+    await expect(canvas.getByText(`1–3 de ${gridItems.length}`)).toBeVisible()
+    await expect(
+      canvas.getByText(`1 / ${Math.ceil(gridItems.length / 3)}`),
+    ).toBeVisible()
   },
 }
 

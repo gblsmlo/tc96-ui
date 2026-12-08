@@ -10,6 +10,7 @@ import {
   type DealStage,
   initialDeals,
 } from '../collection/fixtures/deals'
+import type { CollectionItem } from '../collection/fixtures/default-collection'
 import { projectTaskColumns } from '../collection/fixtures/kanban-tasks'
 import { DealCard } from '../collection/fixtures/pipeline-usage'
 import {
@@ -21,10 +22,9 @@ import { SampleKanbanCard } from '../kanban-card/kanban-card-layouts.tsx'
 import { type KanbanControls, kanbanControlArgs } from './kanban-controls.ts'
 import {
   applyCardMove,
+  boardColumns,
   columnColorOptions,
   dealCardAnatomy,
-  type SampleCard,
-  sampleColumns,
   taskCardAnatomy,
 } from './kanban-data.ts'
 
@@ -51,7 +51,7 @@ export interface ComposedKanbanProps extends KanbanControls {
   onRecordAdd?: (columnId: string) => void
   onCollapsedGroupIdsChange?: (groupIds: readonly string[]) => void
   onColorChange?: (columnId: string, color: string) => void
-  onRecordMove?: (move: KanbanCardMove<SampleCard>) => boolean
+  onRecordMove?: (move: KanbanCardMove<CollectionItem>) => boolean
 }
 
 export function ComposedKanban({
@@ -71,7 +71,7 @@ export function ComposedKanban({
   openTrigger,
   settingsAction,
 }: Readonly<ComposedKanbanProps>) {
-  const [columns, setColumns] = useState(sampleColumns)
+  const [columns, setColumns] = useState(boardColumns)
   const [collapsedIds, setCollapsedIds] = useState<readonly string[]>([])
   const firstColumnId = columns[0]?.id
   const lastColumnId = columns.at(-1)?.id
@@ -80,7 +80,7 @@ export function ComposedKanban({
       ? [...collapsedIds, firstColumnId]
       : collapsedIds
   const shownColumns = columns.map(
-    (column): KanbanColumnData<SampleCard> => ({
+    (column): KanbanColumnData<CollectionItem> => ({
       ...column,
       hidden: hidden && column.id === lastColumnId,
     }),
@@ -103,7 +103,7 @@ export function ComposedKanban({
   }
 
   return (
-    <KanbanView<SampleCard>
+    <KanbanView<CollectionItem>
       collapsedGroupIds={collapsedGroupIds}
       columns={shownColumns}
       {...(settingsAction
