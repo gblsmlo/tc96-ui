@@ -17,18 +17,6 @@ export interface CollectionControls {
   toolbar: boolean
 }
 
-export const collectionControlArgs: CollectionControls = {
-  action: true,
-  actionLabel: 'Novo item',
-  empty: false,
-  emptyMessage: 'Nenhum item com esses filtros.',
-  height: 'content',
-  layout: 'datatable',
-  loading: false,
-  pagination: true,
-  toolbar: true,
-}
-
 export const collectionControlArgTypes: Partial<ArgTypes<CollectionControls>> =
   {
     action: {

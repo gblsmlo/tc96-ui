@@ -57,7 +57,6 @@ import { Slot } from '../../test-utils/anatomy-slot'
 import { metaComponent } from '../../test-utils/meta-component'
 import {
   type CollectionControls,
-  collectionControlArgs,
   collectionControlArgTypes,
 } from './collection-controls'
 import {
@@ -121,7 +120,6 @@ interface BehaviorArgs {
   onCommit: (value: string) => void
   onModeChange: (mode: string) => void
   onRecordMove: (move: CollectionKanbanCardMove<Item>) => boolean
-  onPageChange: (page: number) => void
   onPreferencesChange: (
     preferences: CollectionPreferences,
     details: CollectionPreferencesChangeDetails,
@@ -294,18 +292,15 @@ function ItemCollection({
 
 const meta = {
   args: {
-    ...collectionControlArgs,
-    onClearFilters: fn(),
-    onCommit: fn(),
-    onModeChange: fn(),
-    onRecordMove: fn(() => true),
-    onPageChange: fn(),
-    onPreferencesChange: fn(),
-    onRecordChange: fn(() => true),
-    onRowOpen: fn(),
-    onSavePreference: fn(),
-    onValueChange: fn(),
-    onValuesChange: fn(),
+    action: true,
+    actionLabel: 'Novo item',
+    empty: false,
+    emptyMessage: 'Nenhum item com esses filtros.',
+    height: 'content',
+    layout: 'datatable',
+    loading: false,
+    pagination: true,
+    toolbar: true,
   },
   argTypes: collectionControlArgTypes,
   component: metaComponent(CollectionProvider),
@@ -332,7 +327,9 @@ export default meta
 
 type Story = StoryObj<CollectionStoryArgs>
 
-export const Default: Story = {}
+export const Default: Story = {
+  parameters: { docs: { source: { inlineLimit: 240 } } },
+}
 
 export const Loading: Story = {
   args: { loading: true },
@@ -692,6 +689,7 @@ export const UncontrolledStartsOnKanban: Story = {
 }
 
 export const ForwardsTheReasonOfAChange: Story = {
+  args: { onPreferencesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onPreferencesChange }) => (
     <CollectionProvider
@@ -717,6 +715,7 @@ export const ForwardsTheReasonOfAChange: Story = {
 }
 
 export const ControlledOnlyReports: Story = {
+  args: { onPreferencesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onPreferencesChange }) => (
     <CollectionProvider
@@ -801,6 +800,7 @@ export const NeedsOnlyTheActiveLayoutProps: Story = {
 }
 
 export const ForwardsTheRowClick: Story = {
+  args: { onRowOpen: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onRowOpen }) => <Outlet onRowOpen={onRowOpen} />,
   play: async ({ args, canvasElement }) => {
@@ -994,6 +994,7 @@ const column = (canvasElement: HTMLElement, name: string) =>
   )
 
 export const KanbanMoveCallsOnRecordChange: Story = {
+  args: { onRecordChange: fn(() => true) },
   tags: ['!dev', '!autodocs'],
   render: ({ onRecordChange }) => <Board onRecordChange={onRecordChange} />,
   play: async ({ args, canvasElement }) => {
@@ -1057,6 +1058,7 @@ async function dragWithPointer(from: Element, to: Element) {
 }
 
 export const KanbanOnMoveCardWins: Story = {
+  args: { onRecordChange: fn(() => true), onRecordMove: fn(() => true) },
   tags: ['!dev', '!autodocs'],
   render: ({ onRecordMove, onRecordChange }) => (
     <Board onRecordMove={onRecordMove} onRecordChange={onRecordChange} />
@@ -1216,6 +1218,7 @@ const searchbox = (canvasElement: HTMLElement) =>
   within(canvasElement).getByRole('searchbox', { name: 'Buscar contatos' })
 
 export const SearchCommitsOnSubmit: Story = {
+  args: { onCommit: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onCommit }) => (
     <CollectionToolbar
@@ -1239,6 +1242,7 @@ export const SearchCommitsOnSubmit: Story = {
 }
 
 export const SearchCommitsWhenEmptied: Story = {
+  args: { onCommit: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onCommit }) => (
     <CollectionToolbar
@@ -1344,6 +1348,7 @@ const openTypeSubmenu = async (canvasElement: HTMLElement) => {
 }
 
 export const FilterSubmenuMarksAndReturnsTheChoice: Story = {
+  args: { onValueChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <FilterSubmenu onValueChange={onValueChange} value="person" />
@@ -1365,6 +1370,7 @@ export const FilterSubmenuMarksAndReturnsTheChoice: Story = {
 }
 
 export const FilterSubmenuMarksAllWithoutValue: Story = {
+  args: { onValueChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <FilterSubmenu onValueChange={onValueChange} />
@@ -1384,6 +1390,7 @@ export const FilterSubmenuMarksAllWithoutValue: Story = {
 }
 
 export const FilterSubmenuAllReturnsEmptyString: Story = {
+  args: { onValueChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <FilterSubmenu onValueChange={onValueChange} value="person" />
@@ -1401,6 +1408,7 @@ export const FilterSubmenuAllReturnsEmptyString: Story = {
 }
 
 export const FilterSubmenuLoading: Story = {
+  args: { onValueChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <FilterSubmenu loading onValueChange={onValueChange} />
@@ -1486,6 +1494,7 @@ const phaseSubmenuOf = (item: HTMLElement) =>
   item.closest('[role="menu"]') as HTMLElement
 
 export const CheckboxFilterTogglesWithoutClosing: Story = {
+  args: { onValuesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValuesChange }) => (
     <PhaseFilterSubmenu onValueChange={onValuesChange} />
@@ -1518,6 +1527,7 @@ export const CheckboxFilterTogglesWithoutClosing: Story = {
 }
 
 export const CheckboxFilterAnnouncesTheGroups: Story = {
+  args: { onValuesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValuesChange }) => (
     <PhaseFilterSubmenu onValueChange={onValuesChange} />
@@ -1549,6 +1559,7 @@ export const CheckboxFilterAnnouncesTheGroups: Story = {
 }
 
 export const CheckboxFilterClearResets: Story = {
+  args: { onValuesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValuesChange }) => (
     <PhaseFilterSubmenu
@@ -1581,6 +1592,7 @@ export const CheckboxFilterClearResets: Story = {
 }
 
 export const CheckboxFilterHasNoClearWithoutLabel: Story = {
+  args: { onValuesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValuesChange }) => (
     <PhaseFilterSubmenu onValueChange={onValuesChange} />
@@ -1601,6 +1613,7 @@ export const CheckboxFilterHasNoClearWithoutLabel: Story = {
 }
 
 export const CheckboxFilterLoading: Story = {
+  args: { onValuesChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValuesChange }) => (
     <PhaseFilterSubmenu
@@ -1668,6 +1681,7 @@ const checkedSorts = (submenu: HTMLElement) =>
     .map((item) => item.textContent)
 
 export const SortSubmenuAlwaysHasAChoice: Story = {
+  args: { onValueChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onValueChange }) => (
     <DeadlineSortSubmenu onValueChange={onValueChange} />
@@ -1713,6 +1727,7 @@ const popupWidths = [
 ] as const
 
 export const ModeTabCallsOnModeChange: Story = {
+  args: { onModeChange: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onModeChange }) => (
     <CollectionToolbar
@@ -1821,6 +1836,7 @@ export const ClearIsDisabledWithoutFilters: Story = {
 }
 
 export const ClearCallsOnClearFilters: Story = {
+  args: { onClearFilters: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onClearFilters }) => (
     <SettingsMenu activeFilterCount={2} onClearFilters={onClearFilters} />
@@ -1870,6 +1886,7 @@ export const SaveIsDisabledByItsProp: Story = {
 }
 
 export const SaveCallsOnSavePreference: Story = {
+  args: { onSavePreference: fn() },
   tags: ['!dev', '!autodocs'],
   render: ({ onSavePreference }) => (
     <SettingsMenu
