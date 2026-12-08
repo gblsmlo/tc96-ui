@@ -26,42 +26,26 @@ import {
 
 const TagIcon = propertyIcons.tags
 
-/** Props of `TagsProperty`. */
 export interface TagsPropertyProps<TValue extends string = string> {
-  /** Values of the chosen tags. */
   value: readonly TValue[]
-  /** Tags that can be chosen. */
   options: readonly PropertyOption<TValue>[]
-  /** Called with the next values and a context that carries `added`, `removed` and `previousValue`; runs instead of `onValueChange` when both are set. */
   action?: (
     value: readonly TValue[],
     context: PropertyListChangeContext<PropertyOption<TValue>, TValue>,
   ) => void
-  /** Accessible name. The trigger reads `<ariaLabel>: <value>` and a read-only value reads as an image with this name. */
   ariaLabel?: string
-  /** Classes added to the root element. */
   className?: string
-  /** Disables the trigger so it does not open or change. */
   disabled?: boolean
-  /** `chips` shows a chip per tag; `count` shows a single trigger with the number of tags. */
   display?: 'chips' | 'count'
-  /** Moves the popup against its trigger; each field wins over the display's default. */
   dropdownPlacement?: PropertyMultiSelectDropdownPlacement
-  /** Shows the loading text in the list while the options load. */
   isLoading?: boolean
-  /** Overrides the default texts, merged key by key over `defaultPropertyLabels`. */
   labels?: Partial<TagsPropertyLabels>
-  /** Text shown while there is no value; it also names the empty add button. */
   placeholder?: string
-  /** Shows the value without letting it change. */
   readOnly?: boolean
-  /** `badge` fills the surface; `plain` draws inline text with no fill. */
   variant?: PropertyVariant
-  /** Called with the next values. */
   onValueChange?: (value: readonly TValue[]) => void
 }
 
-/** Several options as chips or a count, with a filterable list to add and remove them. */
 export function TagsProperty<TValue extends string = string>({
   action,
   ariaLabel = defaultPropertyAriaLabels.tags,

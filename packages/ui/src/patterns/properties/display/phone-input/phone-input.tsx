@@ -52,7 +52,6 @@ export interface PhoneInputProps {
   ariaLabel?: string
   className?: string
   defaultCountry?: PhoneCountryCode
-  /** Country names by ISO code, in the consumer's language; a missing code falls back to the English name. */
   countryNames?: PhoneCountryNames
   disabled?: boolean
   invalid?: boolean
@@ -61,7 +60,6 @@ export interface PhoneInputProps {
   placeholder?: string
   readOnly?: boolean
   required?: boolean
-  /** BCP 47 tag that orders the country list; defaults to `en-US`. */
   sortLocale?: string
   onBlur?: React.FocusEventHandler<HTMLInputElement>
   onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>
