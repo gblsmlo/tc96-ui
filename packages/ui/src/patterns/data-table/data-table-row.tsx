@@ -7,6 +7,7 @@ import { memo } from 'react'
 import { interactiveDescendants } from '../collection/shared/lib/interactive-descendants'
 import { columnAlignClass } from './data-table-align'
 import type { DataTableFeatures, DataTableTable } from './data-table-features'
+import { columnFitClass } from './data-table-width'
 
 export interface DataTableRowProps<TData extends RowData> {
   canSelect: boolean
@@ -46,6 +47,7 @@ function DataTableRowView<TData extends RowData>({
             cn(
               onRowOpen && ['pointer-events-none', interactiveDescendants],
               columnAlignClass(cell.column),
+              columnFitClass(cell.column),
             ) || undefined
           }
           key={cell.id}

@@ -28,6 +28,8 @@ export interface DataTableColumnMeta<TData> extends EditableCellMeta {
   aggregations?: readonly DataTableAggregation[]
   /** Aligns the header and every body cell of the column. Without it no class is added. */
   align?: DataTableAlign
+  /** Shrinks the column to the width of its content, in the header, the body and the loading rows. Without it no class is added. */
+  fit?: boolean
   /** Renders the cell as an editable input. Needs `onCellValueChange` on `useDataTable`. */
   editable?: boolean
   /** Input kind of an editable cell. `number` uses a numeric input. Defaults to `text`. */
@@ -41,6 +43,8 @@ export interface DataTableColumnMeta<TData> extends EditableCellMeta {
   getAggregationValue?: (row: TData) => number | null | undefined
   /** Column name in the columns submenu and in editable cell names. Falls back to the column id. */
   label?: string
+  /** Classes of the column's loading placeholder, to size it like its loaded content (it fills the cell by default). */
+  skeletonClassName?: string
 }
 
 export const defaultAggregationLabels: DataTableAggregationLabels = {

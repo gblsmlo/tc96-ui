@@ -25,6 +25,7 @@ export function createDataTableSelectColumn<TData extends RowData>(
     enableHiding: false,
     enablePinning: false,
     enableResizing: false,
+    meta: { fit: true, skeletonClassName: 'size-4' },
     header: ({ table }) => (
       <Checkbox
         aria-label={options.selectAllLabel ?? 'Selecionar todos os registros'}

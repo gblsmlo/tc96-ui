@@ -62,6 +62,7 @@ import type {
   DataTableRowMove,
   DataTableTableMeta,
 } from './data-table-types'
+import { columnFitClass, columnSkeletonClass } from './data-table-width'
 import { useHorizontalOverflow } from './use-horizontal-overflow'
 
 export type { DataTableRowSkeletonAnatomy } from './data-table-skeleton-rows'
@@ -183,6 +184,8 @@ export function DataTable<TData extends RowData>({
   const rows = table.getRowModel().rows
   const visibleColumns = table.getVisibleLeafColumns()
   const columnCount = visibleColumns.length
+  const cellClassNames = visibleColumns.map(columnFitClass)
+  const barClassNames = visibleColumns.map(columnSkeletonClass)
   const linesColumnIndex = Math.max(
     visibleColumns.findIndex((column) => column.accessorFn),
     0,
@@ -307,6 +310,7 @@ export function DataTable<TData extends RowData>({
                       cn(
                         resizable && 'relative',
                         columnAlignClass(header.column),
+                        columnFitClass(header.column),
                       ) || undefined
                     }
                     key={header.id}
@@ -334,6 +338,8 @@ export function DataTable<TData extends RowData>({
               <DataTableSkeletonRows
                 label={loadingLabel}
                 anatomy={loadingAnatomy}
+                barClassNames={barClassNames}
+                cellClassNames={cellClassNames}
                 columnCount={columnCount}
                 linesColumnIndex={linesColumnIndex}
                 rowCount={loadingCount}
@@ -353,6 +359,8 @@ export function DataTable<TData extends RowData>({
                   <DataTableSkeletonRows
                     label={loadingLabel}
                     anatomy={loadingAnatomy}
+                    barClassNames={barClassNames}
+                    cellClassNames={cellClassNames}
                     columnCount={columnCount}
                     linesColumnIndex={linesColumnIndex}
                     loadingMore

@@ -217,6 +217,94 @@ export const LoadingKeepsTheRowHeight: Story = {
   },
 }
 
+interface FlagRow {
+  id: string
+  note: string
+  title: string
+}
+
+const flagRows: FlagRow[] = [
+  { id: 'a', note: 'Vence amanhã', title: 'Ação de cobrança' },
+  { id: 'b', note: 'Sem prazo', title: 'Renovação de contrato' },
+  { id: 'c', note: 'Atrasada', title: 'Audiência de conciliação' },
+]
+
+const flagColumns: DataTableColumnDef<FlagRow>[] = [
+  {
+    accessorFn: (row) => row.title,
+    header: 'Título',
+    id: 'title',
+  },
+  {
+    cell: () => <span className="inline-flex size-6" data-testid="flag" />,
+    header: () => <span className="sr-only">Leitura</span>,
+    id: 'flag',
+    meta: {
+      fit: true,
+      skeletonClassName: 'w-6',
+    } satisfies DataTableColumnMeta<FlagRow>,
+  },
+  {
+    accessorFn: (row) => row.note,
+    header: 'Observação',
+    id: 'note',
+  },
+]
+
+function FitColumnTable() {
+  const [loading, setIsLoading] = useState(true)
+  const { table } = useDataTable<FlagRow>({
+    columns: flagColumns,
+    data: flagRows,
+    getRowId: (row) => row.id,
+  })
+
+  useEffect(() => {
+    let active = true
+    sleep(LOAD_DELAY).then(() => {
+      if (active) setIsLoading(false)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  return (
+    <DataTable
+      aria-label="Itens com coluna ajustada"
+      loading={loading}
+      loadingCount={flagRows.length}
+      table={table}
+    />
+  )
+}
+
+export const FitColumnKeepsItsWidthWhileLoading: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <FitColumnTable />,
+  play: async ({ canvasElement }) => {
+    const table = within(canvasElement).getByRole('table', {
+      name: 'Itens com coluna ajustada',
+    })
+    const header = within(table).getByRole('columnheader', { name: 'Leitura' })
+    const placeholder = table.querySelector('tbody tr td:nth-child(2) > *')
+    await expect(table).toHaveAttribute('aria-busy', 'true')
+    await expect(placeholder?.getBoundingClientRect().width).toBe(24)
+    const loadingWidth = header.getBoundingClientRect().width
+
+    await within(table).findAllByTestId('flag', {}, { timeout: LOAD_DELAY * 2 })
+    await expect(table).not.toHaveAttribute('aria-busy')
+    await expect(header.getBoundingClientRect().width).toBeCloseTo(
+      loadingWidth,
+      0,
+    )
+    await expect(header.className).toMatch(/(^|\s)w-px(\s|$)/)
+    await expect(
+      within(table).getByRole('columnheader', { name: 'Título' }).className,
+    ).not.toMatch(/(^|\s)w-px(\s|$)/)
+  },
+}
+
 export const RowOpensFromAPlainArea: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onOpen: fn() },

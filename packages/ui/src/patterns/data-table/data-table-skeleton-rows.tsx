@@ -15,6 +15,8 @@ export interface DataTableRowSkeletonAnatomy {
 
 export interface DataTableSkeletonRowsProps {
   anatomy: DataTableRowSkeletonAnatomy
+  barClassNames?: readonly (string | undefined)[]
+  cellClassNames?: readonly (string | undefined)[]
   columnCount: number
   label: string
   linesColumnIndex: number
@@ -25,6 +27,8 @@ export interface DataTableSkeletonRowsProps {
 
 export function DataTableSkeletonRows({
   anatomy,
+  barClassNames,
+  cellClassNames,
   columnCount,
   label,
   linesColumnIndex,
@@ -40,7 +44,7 @@ export function DataTableSkeletonRows({
       key={rowKey}
     >
       {skeletonKeys(rowKey, columnCount).map((cellKey, index) => (
-        <TableCell key={cellKey}>
+        <TableCell className={cellClassNames?.[index]} key={cellKey}>
           {index === 0 ? (
             <output aria-busy="true" className="sr-only">
               {label}
@@ -56,6 +60,7 @@ export function DataTableSkeletonRows({
               className={cn(
                 'min-w-4 w-full',
                 anatomy.cell === 'control' ? 'h-6' : 'my-0.5 h-4',
+                barClassNames?.[index],
               )}
             />
           )}
