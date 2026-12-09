@@ -14,6 +14,8 @@ import type {
   CollectionPreferencesChangeDetails,
   CollectionPreferencesChangeReason,
 } from '../types/collection'
+import { CollectionBusyProvider } from './collection-busy'
+import { CollectionLoadingLabelContext } from './collection-loading-label'
 
 function haveSamePreferences(
   left: CollectionPreferences | undefined,
@@ -121,7 +123,11 @@ export function CollectionProvider<TRecord>({
 
   return (
     <CollectionPreferencesContext.Provider value={preferencesValue}>
-      {typeof children === 'function' ? children(value) : children}
+      <CollectionLoadingLabelContext.Provider value={collection.loadingLabel}>
+        <CollectionBusyProvider>
+          {typeof children === 'function' ? children(value) : children}
+        </CollectionBusyProvider>
+      </CollectionLoadingLabelContext.Provider>
     </CollectionPreferencesContext.Provider>
   )
 }

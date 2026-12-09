@@ -241,7 +241,9 @@ export const SkeletonFollowsAnatomy: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const skeleton = canvas.getByRole('status', { name: 'Carregando negócio' })
+    const [skeleton] = canvas.getAllByRole('status', {
+      name: 'Carregando negócio',
+    })
 
     await expect(skeleton).toHaveAttribute('aria-busy', 'true')
     await expect(skeleton).toHaveAttribute('data-fields', '3')

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Legal } from '@tc96/ui/blocks/data/legal'
 import { fn } from 'storybook/test'
+import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectBulkActionsDisabled,
   expectRecordsStayWhileReloading,
@@ -134,4 +135,28 @@ export const Reloading: Story = {
     )
   },
   tags: ['!dev', '!autodocs'],
+}
+
+export const MountsOnceInTheTable: Story = {
+  args: { mode: 'table' },
+  ...mountsOnce(
+    { pending: true, records: [], total: 0 },
+    {
+      footer: true,
+      mode: 'table',
+      recordText: firstMatter.title,
+    },
+  ),
+}
+
+export const MountsOnceInTheKanban: Story = {
+  args: { mode: 'kanban' },
+  ...mountsOnce(
+    { pending: true, records: [], total: 0 },
+    {
+      footer: false,
+      mode: 'kanban',
+      recordText: firstMatter.title,
+    },
+  ),
 }

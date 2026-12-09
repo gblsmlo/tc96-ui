@@ -10,7 +10,10 @@ import {
   useScrollbarInsets,
 } from '../../collection/shared/hooks/use-scrollbar-insets'
 import { projectCollection } from '../../collection/shared/lib/project-collection'
-import { skeletonKeys } from '../../collection/shared/lib/skeleton-keys'
+import {
+  DEFAULT_LOADING_ROWS,
+  skeletonKeys,
+} from '../../collection/shared/lib/skeleton-keys'
 import type {
   CollectionDefinition,
   CollectionGroup,
@@ -106,7 +109,7 @@ export function ListView<TRecord>({
   header: headerProp,
   loading = false,
   loadingAnatomy,
-  loadingCount = 1,
+  loadingCount = DEFAULT_LOADING_ROWS,
   loadingLabel,
   onCollapsedGroupIdsChange,
   renderGroupTitle,

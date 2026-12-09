@@ -9,8 +9,12 @@ import {
   type CollectionLayoutOutletProps,
 } from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
 import { CollectionProvider } from '@tc96/ui/patterns/collection/store/collection-provider'
-import type { DataTableSelectionActionsProp } from '@tc96/ui/patterns/data-table/data-table'
+import type {
+  DataTableRowSkeletonAnatomy,
+  DataTableSelectionActionsProp,
+} from '@tc96/ui/patterns/data-table/data-table'
 import type { DataTableTable } from '@tc96/ui/patterns/data-table/data-table-features'
+import type { ListRowSkeletonAnatomy } from '@tc96/ui/patterns/list-view/components/list-row-skeleton'
 import { type ReactNode, useMemo } from 'react'
 import type { DataCollectionMode } from './types'
 import { useControllable } from './use-controllable'
@@ -25,6 +29,15 @@ const layoutOf = {
 
 export type DataCollectionDefinition<TRecord extends RowData> =
   CollectionLayoutOutletProps<TRecord>['collection']
+
+export interface DataCollectionLoadingAnatomy {
+  /** Skeleton cards of the Kanban layout; also settable in `kanban.loadingAnatomy`. */
+  kanban?: CollectionKanbanViewProps<never>['loadingAnatomy']
+  /** Skeleton rows of the list layout. */
+  list?: ListRowSkeletonAnatomy
+  /** Skeleton rows of the table layout. */
+  table?: DataTableRowSkeletonAnatomy
+}
 
 export interface DataCollectionProps<TRecord extends RowData> {
   /** Props of the calendar layout; the calendar is available only when set. */
@@ -57,6 +70,14 @@ export interface DataCollectionProps<TRecord extends RowData> {
   label: string
   /** Props of the list header; the list shows a header only when set. */
   listHeader?: ReactNode
+  /** Draws skeleton rows in the active layout while the first records load. The collection, its layout header and the footer stay mounted: only the rows change when the data arrives. */
+  loading?: boolean
+  /** The shape of the skeleton rows of each layout, so they keep the height of a loaded row. */
+  loadingAnatomy?: DataCollectionLoadingAnatomy
+  /** Number of skeleton rows of the table and the ungrouped list; defaults to 10, and a grouped list or a Kanban column shows 2. */
+  loadingCount?: number
+  /** Accessible name of the skeleton rows; the block's loading label. */
+  loadingLabel?: string
   /** Shows a loading row at the end while more records load. */
   loadingMore?: boolean
   /** The active layout. The block keeps it locally when absent. */
@@ -98,6 +119,10 @@ export function DataCollection<TRecord extends RowData>({
   kanban,
   label,
   listHeader,
+  loading,
+  loadingAnatomy,
+  loadingCount,
+  loadingLabel,
   loadingMore,
   mode,
   onCollapsedGroupIdsChange,
@@ -126,6 +151,8 @@ export function DataCollection<TRecord extends RowData>({
     () => ({ groupBy: activeGroupBy, layout: layoutOf[mode] }),
     [activeGroupBy, mode],
   )
+
+  const groupedCount = loadingCount === undefined ? 2 : loadingCount
 
   const tableGrouping = useMemo(() => {
     const dimension =
@@ -184,6 +211,7 @@ export function DataCollection<TRecord extends RowData>({
         <CollectionLayoutOutlet
           calendar={calendar}
           collection={collection}
+          loading={loading}
           datatable={
             table
               ? {
@@ -202,6 +230,9 @@ export function DataCollection<TRecord extends RowData>({
                   getRowOpenLabel: getRowOpenLabel
                     ? (row) => getRowOpenLabel(row.original)
                     : undefined,
+                  loadingAnatomy: loadingAnatomy?.table,
+                  loadingCount,
+                  loadingLabel,
                   loadingMore,
                   onCollapsedGroupIdsChange:
                     tableGrouping && onCollapsedGroupIdsChange
@@ -215,8 +246,18 @@ export function DataCollection<TRecord extends RowData>({
                 }
               : undefined
           }
-          gallery={{ emptyMessage, ...gallery }}
-          kanban={kanban}
+          gallery={{
+            emptyMessage,
+            loadingCount,
+            loadingLabel,
+            ...gallery,
+          }}
+          kanban={{
+            loadingAnatomy: loadingAnatomy?.kanban,
+            loadingCount: groupedCount,
+            loadingLabel,
+            ...kanban,
+          }}
           list={{
             collapseEmptyGroups,
             collapsedGroupIds,
@@ -224,6 +265,9 @@ export function DataCollection<TRecord extends RowData>({
             emptyMessage,
             getGroupToggleLabel,
             header: listHeader,
+            loadingAnatomy: loadingAnatomy?.list,
+            loadingCount: activeGroupBy === null ? loadingCount : groupedCount,
+            loadingLabel,
             onCollapsedGroupIdsChange,
           }}
           renderGalleryRecord={renderGalleryRecord}

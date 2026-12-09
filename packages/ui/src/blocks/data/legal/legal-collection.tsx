@@ -15,11 +15,11 @@ import {
 } from '../shared/collection/data-collection'
 import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
 import {
-  DataCollectionReloading,
-  dataCollectionLoadState,
+  dataCollectionErrorState,
   disableWhileReloading,
   isDataCollectionReloading,
 } from '../shared/collection/data-collection-load-state'
+import { dataCollectionLoadingAnatomy } from '../shared/collection/data-collection-loading'
 import { DataCollectionKanbanCard } from '../shared/collection/data-collection-record-parts'
 import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
@@ -34,7 +34,6 @@ import type {
 import { resolveLegalLabels } from './labels'
 import { legalModes } from './legal-options'
 import { createLegalSelectionActions } from './legal-selection-actions'
-import { LegalSkeleton } from './legal-skeleton'
 import { LegalToolbar } from './legal-toolbar'
 import type {
   LegalArchived,
@@ -531,22 +530,19 @@ export function LegalCollection<
 
   const isReloading = isDataCollectionReloading(pending, records.length)
 
-  const loadState = dataCollectionLoadState({
-    error,
+  const loading = Boolean(pending && !isReloading)
+
+  const loadState = dataCollectionErrorState({
+    error: error && !loading,
     labels: { ...labels, ...contextLabels },
     onRetry,
-    pending: pending && !isReloading,
-    skeleton: (
-      <LegalSkeleton
-        cells={definition.columns
-          .filter((id) => visibleColumns.has(id))
-          .map(
-            (id) => [id, fieldOf(definition, id)?.skeleton ?? 'title'] as const,
-          )}
-        label={contextLabels.loading}
-      />
-    ),
   })
+  const busy = loading || loadState !== null
+  const loadingAnatomy = dataCollectionLoadingAnatomy(
+    definition.columns
+      .filter((id) => visibleColumns.has(id))
+      .map((id) => [id, fieldOf(definition, id)?.skeleton ?? 'title'] as const),
+  )
 
   const hasRecords = total === undefined ? records.length > 0 : total > 0
   const isMatters = contextName === 'matters'
@@ -600,7 +596,7 @@ export function LegalCollection<
               views={definition.views}
             />
           }
-          loading={Boolean(loadState)}
+          loading={busy}
           mode={mode}
           modes={offeredModes}
           onArchivedFilterChange={
@@ -679,93 +675,94 @@ export function LegalCollection<
       }
     >
       {loadState ?? (
-        <DataCollectionReloading
-          label={contextLabels.loading}
-          reloading={isReloading}
-        >
-          <DataCollection<TRecord>
-            collapsedGroupIds={collapsedGroupIds}
-            collection={collection}
-            emptyGroupMessage={contextLabels.emptyGroup}
-            emptyMessage={
-              (filtered ? contextLabels.noResult : contextLabels.empty)[view]
-            }
-            footer={
-              mode === 'table' && pageCount !== undefined && hasRecords ? (
-                <CollectionPagination
-                  buttonLabels={labels.paginationButtons}
-                  formatRange={labels.pageRange}
-                  label={contextLabels.pagination}
-                  onPageChange={setPage}
-                  page={page}
-                  pageCount={pageCount}
-                  pageSize={pageSize}
-                  total={total}
-                />
-              ) : undefined
-            }
-            getGroupToggleLabel={labels.groupToggle}
-            getRowOpenLabel={(item) => contextLabels.openRecord(item.title)}
-            groupBy={activeGroupBy}
-            kanban={kanban}
-            label={contextLabels.title}
-            mode={mode}
-            onCollapsedGroupIdsChange={
-              onCollapsedGroupIdsChange
-                ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
-                : undefined
-            }
-            onOpen={openRecord ? (item) => openRecord(item.id) : undefined}
-            renderKanbanRecord={renderKanbanRecord}
-            selectionActions={
-              selectable
-                ? ({ clearSelection, selectedRows }) => (
-                    <ActionBar
-                      actions={disableWhileReloading(
-                        createLegalSelectionActions<TRecord>({
-                          isArchived: definition.isArchived,
-                          labels,
-                          onBulkArchive,
-                          onBulkOwnerChange: definition.getOwnerId
-                            ? onBulkOwnerChange
-                            : undefined,
-                          onBulkStageChange: onBulkStageChange
-                            ? (ids, stageId) =>
-                                onBulkStageChange(ids, stageId as TStage)
-                            : undefined,
-                          onBulkTagAdd,
-                          onBulkUnarchive,
-                          onDone: clearSelection,
-                          ownerLabel: labels.owner,
-                          owners,
-                          selectedRows,
-                          stageLabel,
-                          stages: definition.stagesForRecord
-                            ? viewStages.filter((stage) =>
-                                selectedRows.every((row) =>
-                                  definition
-                                    .stagesForRecord?.(row, viewStages)
-                                    .some((option) => option.id === stage.id),
-                                ),
-                              )
-                            : viewStages,
-                          tags,
-                        }),
-                        isReloading,
-                      )}
-                      clearSelectionLabel={labels.clearSelection}
-                      formatSelection={labels.selectedCount}
-                      label={contextLabels.selectionActions}
-                      onClearSelection={clearSelection}
-                      selectedCount={selectedRows.length}
-                      selectedRows={selectedRows}
-                    />
-                  )
-                : undefined
-            }
-            table={table}
-          />
-        </DataCollectionReloading>
+        <DataCollection<TRecord>
+          loading={pending}
+          loadingAnatomy={loadingAnatomy}
+          loadingLabel={contextLabels.loading}
+          collapsedGroupIds={collapsedGroupIds}
+          collection={collection}
+          emptyGroupMessage={contextLabels.emptyGroup}
+          emptyMessage={
+            (filtered ? contextLabels.noResult : contextLabels.empty)[view]
+          }
+          footer={
+            mode === 'table' &&
+            pageCount !== undefined &&
+            (hasRecords || loading) ? (
+              <CollectionPagination
+                buttonLabels={labels.paginationButtons}
+                formatRange={labels.pageRange}
+                label={contextLabels.pagination}
+                loading={loading}
+                onPageChange={setPage}
+                page={page}
+                pageCount={pageCount}
+                pageSize={pageSize}
+                total={total}
+              />
+            ) : undefined
+          }
+          getGroupToggleLabel={labels.groupToggle}
+          getRowOpenLabel={(item) => contextLabels.openRecord(item.title)}
+          groupBy={activeGroupBy}
+          kanban={kanban}
+          label={contextLabels.title}
+          mode={mode}
+          onCollapsedGroupIdsChange={
+            onCollapsedGroupIdsChange
+              ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
+              : undefined
+          }
+          onOpen={openRecord ? (item) => openRecord(item.id) : undefined}
+          renderKanbanRecord={renderKanbanRecord}
+          selectionActions={
+            selectable
+              ? ({ clearSelection, selectedRows }) => (
+                  <ActionBar
+                    actions={disableWhileReloading(
+                      createLegalSelectionActions<TRecord>({
+                        isArchived: definition.isArchived,
+                        labels,
+                        onBulkArchive,
+                        onBulkOwnerChange: definition.getOwnerId
+                          ? onBulkOwnerChange
+                          : undefined,
+                        onBulkStageChange: onBulkStageChange
+                          ? (ids, stageId) =>
+                              onBulkStageChange(ids, stageId as TStage)
+                          : undefined,
+                        onBulkTagAdd,
+                        onBulkUnarchive,
+                        onDone: clearSelection,
+                        ownerLabel: labels.owner,
+                        owners,
+                        selectedRows,
+                        stageLabel,
+                        stages: definition.stagesForRecord
+                          ? viewStages.filter((stage) =>
+                              selectedRows.every((row) =>
+                                definition
+                                  .stagesForRecord?.(row, viewStages)
+                                  .some((option) => option.id === stage.id),
+                              ),
+                            )
+                          : viewStages,
+                        tags,
+                      }),
+                      isReloading,
+                    )}
+                    clearSelectionLabel={labels.clearSelection}
+                    formatSelection={labels.selectedCount}
+                    label={contextLabels.selectionActions}
+                    onClearSelection={clearSelection}
+                    selectedCount={selectedRows.length}
+                    selectedRows={selectedRows}
+                  />
+                )
+              : undefined
+          }
+          table={table}
+        />
       )}
     </DataCollectionFrame>
   )

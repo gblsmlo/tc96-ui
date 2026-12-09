@@ -1,4 +1,5 @@
 import type { RowData } from '@tanstack/react-table'
+import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import {
   type ComponentType,
   lazy,
@@ -16,6 +17,7 @@ import type { KanbanViewProps } from '../../kanban/composition/kanban-view/kanba
 import type { KanbanCardMove, KanbanColumnData } from '../../kanban/types'
 import type { ListViewProps } from '../../list-view/components/list-view'
 import { projectCollection } from '../shared/lib/project-collection'
+import { useCollectionLoadingLabel } from '../store/collection-loading-label'
 import { useCollectionPreferences } from '../store/collection-provider'
 import type {
   CollectionDefinition,
@@ -23,6 +25,13 @@ import type {
   CollectionRecordChange,
 } from '../types/collection'
 import type { CollectionViewStatusProps } from '../types/view-status'
+import { CollectionLayoutFallback } from './collection-layout-fallback'
+import {
+  CollectionLayoutPendingMarker,
+  CollectionLayoutReloading,
+  isCollectionReloading,
+  useReportCollectionLoading,
+} from './collection-layout-reloading'
 
 // `lazy` drops the generic signature of a layout, so the cast restores it for JSX.
 function lazyLayout<TComponent>(load: () => Promise<TComponent>): TComponent {
@@ -114,7 +123,7 @@ export interface CollectionLayoutOutletProps<TRecord extends RowData>
   datagrid?: CollectionDataGridViewProps<TRecord>
   /** Props of the data table layout, including its table instance. */
   datatable?: CollectionDataTableViewProps<TRecord>
-  /** Shown while the code of the active layout loads. */
+  /** Replaces the default skeleton of the active layout, shown while its code loads. */
   fallback?: ReactNode
   /** Props of the gallery layout. */
   gallery?: CollectionGalleryViewProps<TRecord>
@@ -136,13 +145,51 @@ export interface CollectionLayoutOutletProps<TRecord extends RowData>
 
 /** Mounts the layout the user picked in the collection preferences. Each layout loads on demand and receives only its own props. */
 export function CollectionLayoutOutlet<TRecord extends RowData>({
-  fallback = null,
+  fallback,
   ...props
 }: CollectionLayoutOutletProps<TRecord>) {
+  const { preferences } = useCollectionPreferences()
+  const layout = preferences.layout
+  // The calendar has its own loading state and must stay navigable.
+  const reloading =
+    layout !== 'calendar' &&
+    isCollectionReloading(props.loading, props.collection.records.length)
+  const loading = Boolean(props.loading)
+  const definitionLabel = useCollectionLoadingLabel()
+  const label =
+    {
+      datagrid: props.datagrid,
+      datatable: props.datatable,
+      gallery: props.gallery,
+      kanban: props.kanban,
+      list: props.list,
+    }[layout as 'list']?.loadingLabel ??
+    definitionLabel ??
+    viewStatusLabels.loadingRow
+
+  useReportCollectionLoading(loading)
+
   return (
-    <Suspense fallback={fallback}>
-      <CollectionLayout {...props} />
-    </Suspense>
+    <CollectionLayoutReloading label={label} reloading={reloading}>
+      <Suspense
+        fallback={
+          <>
+            <CollectionLayoutPendingMarker />
+            {fallback ?? (
+              <CollectionLayoutFallback
+                datagrid={props.datagrid}
+                datatable={props.datatable}
+                gallery={props.gallery}
+                kanban={props.kanban}
+                list={props.list}
+              />
+            )}
+          </>
+        }
+      >
+        <CollectionLayout {...props} loading={loading && !reloading} />
+      </Suspense>
+    </CollectionLayoutReloading>
   )
 }
 
@@ -163,6 +210,11 @@ function CollectionLayout<TRecord extends RowData>({
   renderListRecord,
 }: Omit<CollectionLayoutOutletProps<TRecord>, 'fallback'>) {
   const { preferences: currentPreferences } = useCollectionPreferences()
+  const definitionLabel = useCollectionLoadingLabel()
+  const labelProp = (own: string | undefined) => {
+    const loadingLabel = own ?? definitionLabel
+    return loadingLabel ? { loadingLabel } : {}
+  }
   // Deferred so a layout switch keeps the current layout on screen while the next one loads.
   const preferences = useDeferredValue(currentPreferences)
   const canRenderKanban = Boolean(renderKanbanRecord)
@@ -251,6 +303,7 @@ function CollectionLayout<TRecord extends RowData>({
       <DataGrid
         {...datagrid}
         emptyMessage={datagrid.emptyMessage ?? emptyMessage}
+        {...labelProp(datagrid.loadingLabel)}
         loading={datagrid.loading ?? loading}
       />
     )
@@ -267,6 +320,7 @@ function CollectionLayout<TRecord extends RowData>({
       <DataTable
         {...datatable}
         emptyMessage={datatable.emptyMessage ?? emptyMessage}
+        {...labelProp(datatable.loadingLabel)}
         loading={datatable.loading ?? loading}
       />
     )
@@ -283,6 +337,7 @@ function CollectionLayout<TRecord extends RowData>({
       <CalendarView
         collection={collection}
         {...calendar}
+        {...labelProp(calendar.loadingLabel)}
         loading={calendar.loading ?? loading}
       />
     )
@@ -301,6 +356,7 @@ function CollectionLayout<TRecord extends RowData>({
         renderRecord={renderGalleryRecord}
         {...gallery}
         emptyMessage={gallery?.emptyMessage ?? emptyMessage}
+        {...labelProp(gallery?.loadingLabel)}
         loading={gallery?.loading ?? loading}
       />
     )
@@ -321,6 +377,7 @@ function CollectionLayout<TRecord extends RowData>({
         {...list}
         groups={groups ?? list?.groups}
         emptyMessage={list?.emptyMessage ?? emptyMessage}
+        {...labelProp(list?.loadingLabel)}
         loading={list?.loading ?? loading}
       />
     )
@@ -339,6 +396,7 @@ function CollectionLayout<TRecord extends RowData>({
       getKey={collection.getKey}
       renderRecord={renderKanbanRecord}
       {...kanbanProps}
+      {...labelProp(kanbanProps.loadingLabel)}
       loading={kanbanProps.loading ?? loading}
       {...(onCollectionRecordMove || canWriteGroup ? { onRecordMove } : {})}
     />

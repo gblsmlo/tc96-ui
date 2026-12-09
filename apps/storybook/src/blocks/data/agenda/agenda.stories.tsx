@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Agenda, agendaWindow } from '@tc96/ui/blocks/data/agenda'
 import { expect, fn, within } from 'storybook/test'
+import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectNoReloadingAnnouncement,
   expectRecordsStayWhileReloading,
@@ -90,11 +91,47 @@ export const CalendarIgnoresReloading: Story = {
   args: { pending: true },
   play: async ({ canvasElement }) => {
     const region = canvasElement.querySelector(
-      '[data-slot="data-collection-reloading"]',
+      '[data-slot="collection-layout-reloading"]',
     )
     await expect(region).not.toHaveAttribute('aria-busy')
     await expect(region).not.toHaveClass('opacity-60')
     await expectNoReloadingAnnouncement(canvasElement)
   },
   tags: ['!dev', '!autodocs'],
+}
+
+export const MountsOnceInCalendar: Story = {
+  args: { mode: 'calendar' },
+  ...mountsOnce(
+    { pending: true, entries: [] },
+    {
+      footer: false,
+      mode: 'calendar',
+      recordText: firstEntry.title,
+    },
+  ),
+}
+
+export const MountsOnceInList: Story = {
+  args: { mode: 'list' },
+  ...mountsOnce(
+    { pending: true, entries: [] },
+    {
+      footer: false,
+      mode: 'list',
+      recordText: firstEntry.title,
+    },
+  ),
+}
+
+export const MountsOnceInTable: Story = {
+  args: { mode: 'table' },
+  ...mountsOnce(
+    { pending: true, entries: [] },
+    {
+      footer: false,
+      mode: 'table',
+      recordText: firstEntry.title,
+    },
+  ),
 }

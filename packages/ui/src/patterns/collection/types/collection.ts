@@ -35,6 +35,8 @@ export interface CollectionDefinition<TRecord = unknown> {
   getKey: (record: TRecord) => string | number
   getLabel: (record: TRecord) => string
   groupings: readonly CollectionGroupingDimension<TRecord>[]
+  /** What a screen reader hears while this collection loads or reloads, such as "Carregando notas". Every layout uses it unless a block sets its own `loadingLabel`; without it the generic `viewStatusLabels.loadingRow` is used. */
+  loadingLabel?: string
   records: readonly TRecord[]
 }
 

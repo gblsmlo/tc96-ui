@@ -309,7 +309,7 @@ export function KanbanColumn<TCard>({
   getRecordLabel = (card) => String(getKey(card)),
   loading = false,
   loadingAnatomy,
-  loadingCount = 1,
+  loadingCount = 2,
   loadingLabel,
   renderGroupTitle,
   renderHeaderActions,

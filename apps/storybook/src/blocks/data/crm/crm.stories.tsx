@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Crm } from '@tc96/ui/blocks/data/crm'
 import { fn } from 'storybook/test'
+import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectBulkActionsDisabled,
   expectRecordsStayWhileReloading,
@@ -142,4 +143,52 @@ export const LeadsReloading: Story = {
     )
   },
   tags: ['!dev', '!autodocs'],
+}
+
+export const ContactsMountOnceInTheTable: Story = {
+  args: { mode: 'table' },
+  ...mountsOnce(
+    { pending: true, records: [], total: 0 },
+    {
+      footer: true,
+      mode: 'table',
+      recordText: firstContact.name,
+    },
+  ),
+}
+
+export const ContactsMountOnceInTheList: Story = {
+  args: { mode: 'list' },
+  ...mountsOnce(
+    { pending: true, records: [], total: 0 },
+    {
+      footer: true,
+      mode: 'list',
+      recordText: firstContact.name,
+    },
+  ),
+}
+
+export const LeadsMountOnceInTheTable: Story = {
+  args: { ...leadsArgs, mode: 'table' },
+  ...mountsOnce(
+    { pending: true, leads: [], total: 0 },
+    {
+      footer: false,
+      mode: 'table',
+      recordText: firstLead.title,
+    },
+  ),
+}
+
+export const LeadsMountOnceInTheKanban: Story = {
+  args: { ...leadsArgs, mode: 'kanban' },
+  ...mountsOnce(
+    { pending: true, leads: [], total: 0 },
+    {
+      footer: false,
+      mode: 'kanban',
+      recordText: firstLead.title,
+    },
+  ),
 }

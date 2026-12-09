@@ -11,11 +11,11 @@ import {
 } from '../shared/collection/data-collection'
 import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
 import {
-  DataCollectionReloading,
-  dataCollectionLoadState,
+  dataCollectionErrorState,
   disableWhileReloading,
   isDataCollectionReloading,
 } from '../shared/collection/data-collection-load-state'
+import { dataCollectionTableLoadingAnatomy } from '../shared/collection/data-collection-loading'
 import { DataCollectionListHeader } from '../shared/collection/data-collection-record-parts'
 import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
@@ -26,7 +26,10 @@ import {
   useControllable,
   useStableHandler,
 } from '../shared/collection/use-controllable'
-import { createDocumentsColumns } from './documents-columns'
+import {
+  createDocumentsColumns,
+  documentsColumnSkeletons,
+} from './documents-columns'
 import { type DocumentsFieldContext, documentsOpens } from './documents-fields'
 import {
   documentsTypeOf,
@@ -42,7 +45,6 @@ import {
 } from './documents-records'
 import { documentsRowActionsOf } from './documents-row-actions'
 import { createDocumentsSelectionActions } from './documents-selection-actions'
-import { DocumentsSkeleton } from './documents-skeleton'
 import { DocumentsToolbar } from './documents-toolbar'
 import { resolveDocumentsLabels } from './labels'
 import type {
@@ -334,13 +336,14 @@ export function Documents({
 
   const isReloading = isDataCollectionReloading(pending, records.length)
 
-  const loadState = dataCollectionLoadState({
-    error,
+  const loading = Boolean(pending && !isReloading)
+
+  const loadState = dataCollectionErrorState({
+    error: error && !loading,
     labels,
     onRetry,
-    pending: pending && !isReloading,
-    skeleton: <DocumentsSkeleton label={labels.loading} />,
   })
+  const busy = loading || loadState !== null
 
   const hasRecords = total === undefined ? records.length > 0 : total > 0
 
@@ -349,7 +352,7 @@ export function Documents({
       className={cn('lg:[&_[data-slot=gallery-view]]:grid-cols-4', className)}
       data-block="documents"
       subheader={
-        loadState ? undefined : (
+        busy ? undefined : (
           <DocumentsPinned context={context} records={pinnedRecords} />
         )
       }
@@ -385,7 +388,7 @@ export function Documents({
               views={documentsViews}
             />
           }
-          loading={Boolean(loadState)}
+          loading={busy}
           mode={mode}
           onCreateLink={onCreateLink}
           onCreateNote={onCreateNote}
@@ -407,75 +410,77 @@ export function Documents({
       }
     >
       {loadState ?? (
-        <DataCollectionReloading label={labels.loading} reloading={isReloading}>
-          <DataCollection<DocumentsRecord>
-            collapsedGroupIds={collapsedGroupIds}
-            collection={collection}
-            emptyGroupMessage={labels.emptyGroup}
-            emptyMessage={filtered ? labels.noResult : labels.empty[view]}
-            footer={
-              pageCount !== undefined && hasRecords ? (
-                <CollectionPagination
-                  buttonLabels={labels.paginationButtons}
-                  formatRange={labels.pageRange}
-                  label={labels.pagination}
-                  onPageChange={setPage}
-                  page={page}
-                  pageCount={pageCount}
-                  pageSize={pageSize}
-                  total={total}
-                />
-              ) : undefined
-            }
-            getGroupToggleLabel={labels.groupToggle}
-            getRowCanOpen={documentsOpens}
-            getRowOpenLabel={(item) => labels.openRecord(item.name)}
-            groupBy={groupBy}
-            label={labels.title}
-            listHeader={
-              selectable && records.length > 0 ? (
-                <DataCollectionListHeader
-                  actions={records.some(
-                    (item) => documentsRowActionsOf(context, item).length > 0,
-                  )}
-                  columns={documentsListColumns(labels)}
-                  icon
-                  selection={{
-                    checked: allSelected,
-                    indeterminate: selectedSet.size > 0 && !allSelected,
-                    label: labels.selectAll,
-                    onCheckedChange: (checked) =>
-                      setSelectedIds(
-                        checked ? records.map((item) => item.id) : noIds,
-                      ),
-                  }}
-                  title={labels.columns.name}
-                />
-              ) : undefined
-            }
-            mode={mode}
-            onCollapsedGroupIdsChange={
-              onCollapsedGroupIdsChange
-                ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
-                : undefined
-            }
-            onOpen={openRecord ? (item) => openRecord(item.id) : undefined}
-            renderGalleryRecord={renderDocumentsGalleryCard(context)}
-            renderListRecord={renderDocumentsListRow(context)}
-            selectionActions={
-              selectable
-                ? ({ clearSelection, selectedRows: rows }) =>
-                    selectionBar(rows, clearSelection)
-                : undefined
-            }
-            table={table}
-          />
-        </DataCollectionReloading>
+        <DataCollection<DocumentsRecord>
+          loading={pending}
+          loadingAnatomy={dataCollectionTableLoadingAnatomy(
+            table,
+            documentsColumnSkeletons,
+          )}
+          loadingLabel={labels.loading}
+          collapsedGroupIds={collapsedGroupIds}
+          collection={collection}
+          emptyGroupMessage={labels.emptyGroup}
+          emptyMessage={filtered ? labels.noResult : labels.empty[view]}
+          footer={
+            pageCount !== undefined && (hasRecords || loading) ? (
+              <CollectionPagination
+                buttonLabels={labels.paginationButtons}
+                formatRange={labels.pageRange}
+                label={labels.pagination}
+                loading={loading}
+                onPageChange={setPage}
+                page={page}
+                pageCount={pageCount}
+                pageSize={pageSize}
+                total={total}
+              />
+            ) : undefined
+          }
+          getGroupToggleLabel={labels.groupToggle}
+          getRowCanOpen={documentsOpens}
+          getRowOpenLabel={(item) => labels.openRecord(item.name)}
+          groupBy={groupBy}
+          label={labels.title}
+          listHeader={
+            selectable && (records.length > 0 || loading) ? (
+              <DataCollectionListHeader
+                actions={records.some(
+                  (item) => documentsRowActionsOf(context, item).length > 0,
+                )}
+                columns={documentsListColumns(labels)}
+                icon
+                selection={{
+                  checked: allSelected,
+                  indeterminate: selectedSet.size > 0 && !allSelected,
+                  label: labels.selectAll,
+                  onCheckedChange: (checked) =>
+                    setSelectedIds(
+                      checked ? records.map((item) => item.id) : noIds,
+                    ),
+                }}
+                title={labels.columns.name}
+              />
+            ) : undefined
+          }
+          mode={mode}
+          onCollapsedGroupIdsChange={
+            onCollapsedGroupIdsChange
+              ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
+              : undefined
+          }
+          onOpen={openRecord ? (item) => openRecord(item.id) : undefined}
+          renderGalleryRecord={renderDocumentsGalleryCard(context)}
+          renderListRecord={renderDocumentsListRow(context)}
+          selectionActions={
+            selectable
+              ? ({ clearSelection, selectedRows: rows }) =>
+                  selectionBar(rows, clearSelection)
+              : undefined
+          }
+          table={table}
+        />
       )}
-      {!loadState &&
-      mode === 'list' &&
-      selectable &&
-      selectedRows.length > 0 ? (
+      {!busy && mode === 'list' && selectable && selectedRows.length > 0 ? (
         <div className="pointer-events-none sticky bottom-3 flex justify-center">
           {selectionBar(selectedRows, () => setSelectedIds(noIds))}
         </div>

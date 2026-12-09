@@ -19,10 +19,6 @@
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "Skeleton",
-      "from": "@tc96/ui/skeleton"
-    },
-    {
       "id": "Tooltip",
       "from": "@tc96/ui/tooltip"
     },
@@ -49,12 +45,6 @@
       "child": "ViewSettingsMenu",
       "slot": "children",
       "cardinality": "one"
-    },
-    {
-      "parent": "Inbox",
-      "child": "Skeleton",
-      "slot": "children",
-      "cardinality": "many"
     },
     {
       "parent": "Inbox",

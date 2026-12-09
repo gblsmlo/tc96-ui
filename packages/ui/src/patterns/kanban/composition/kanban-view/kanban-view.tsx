@@ -84,7 +84,7 @@ export function KanbanView<TCard>({
   emptyGroupLabel,
   loading = false,
   loadingAnatomy,
-  loadingCount = 1,
+  loadingCount = 2,
   loadingLabel,
   mobileColumnHint,
   onRecordMove,

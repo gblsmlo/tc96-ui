@@ -33,6 +33,7 @@ import {
 } from '../collection/shared/hooks/use-scrollbar-insets'
 import { DEFAULT_END_REACHED_THRESHOLD } from '../collection/shared/lib/end-reached'
 import { isRowReorderActive } from '../collection/shared/lib/row-reorder'
+import { DEFAULT_LOADING_ROWS } from '../collection/shared/lib/skeleton-keys'
 import type {
   CollectionViewEndReachedProps,
   CollectionViewStatusProps,
@@ -137,7 +138,7 @@ export function DataTable<TData extends RowData>({
   table,
   loading = false,
   loadingAnatomy = {},
-  loadingCount = 5,
+  loadingCount = DEFAULT_LOADING_ROWS,
   loadingLabel = viewStatusLabels.loadingRow,
   emptyMessage = viewStatusLabels.empty,
   bordered = true,

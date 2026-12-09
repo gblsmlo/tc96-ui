@@ -25,3 +25,7 @@ export type {
   CollectionListViewProps,
 } from './collection-layout-outlet'
 export { CollectionLayoutOutlet } from './collection-layout-outlet'
+export {
+  CollectionLayoutReloading,
+  isCollectionReloading,
+} from './collection-layout-reloading'

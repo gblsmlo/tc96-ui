@@ -350,7 +350,9 @@ export const LoadingKeepsGroupsOpen: Story = {
     await expect(list).toHaveAttribute('aria-busy', 'true')
     await expect(
       canvas.getAllByRole('status', { name: 'Carregando tarefa' }),
-    ).toHaveLength(list.querySelectorAll('[data-slot="list-group"]').length)
+    ).toHaveLength(
+      list.querySelectorAll('[data-slot="list-group"]').length * 10,
+    )
     await expect(canvas.queryByText('Nenhuma tarefa neste grupo.')).toBeNull()
     await expect(
       canvas.queryAllByRole('button', { name: /^Expand / }),
@@ -651,11 +653,14 @@ export const LoadingRowKeepsHeight: Story = {
     ]
     const rowIn = (view: Element | undefined) =>
       required(view?.querySelector('[data-slot="list-row"]'), 'a row')
-    const skeleton = within(
+    const [skeleton] = within(
       required(loadingView, 'the loading list'),
-    ).getByRole('status', { name: 'Carregando documento' })
+    ).getAllByRole('status', { name: 'Carregando documento' })
 
-    await expect(skeleton).toHaveAttribute('data-media', 'icon')
+    await expect(required(skeleton, 'a skeleton row')).toHaveAttribute(
+      'data-media',
+      'icon',
+    )
     await expect(skeleton).toHaveAttribute('data-lines', '2')
     await expect(skeleton).toHaveAttribute('data-pills', '1')
     await expect(rowIn(loadingView).getBoundingClientRect().height).toBe(

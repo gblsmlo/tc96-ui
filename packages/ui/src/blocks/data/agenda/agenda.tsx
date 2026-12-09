@@ -18,8 +18,7 @@ import {
 } from '../shared/collection/data-collection'
 import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
 import {
-  DataCollectionReloading,
-  dataCollectionLoadState,
+  dataCollectionErrorState,
   isDataCollectionReloading,
 } from '../shared/collection/data-collection-load-state'
 import {
@@ -37,9 +36,9 @@ import {
 } from './agenda-calendar'
 import { createAgendaColumns } from './agenda-columns'
 import { type AgendaFieldContext, createAgendaOptions } from './agenda-fields'
+import { agendaLoadingAnatomy } from './agenda-loading'
 import { agendaKinds, agendaReschedulableKinds } from './agenda-options'
 import { renderAgendaCalendarChip, renderAgendaListRow } from './agenda-records'
-import { AgendaSkeleton } from './agenda-skeleton'
 import { AgendaToolbar } from './agenda-toolbar'
 import { resolveAgendaLabels } from './labels'
 import type {
@@ -271,12 +270,12 @@ export function Agenda({
     ],
   )
 
-  const loadState = dataCollectionLoadState({
-    error: error && !pending,
+  const loading = Boolean(pending && !isReloading && mode !== 'calendar')
+
+  const loadState = dataCollectionErrorState({
+    error: error && !loading,
     labels,
     onRetry,
-    pending: pending && !isReloading && mode !== 'calendar',
-    skeleton: <AgendaSkeleton label={labels.loading} />,
   })
 
   return (
@@ -298,28 +297,29 @@ export function Agenda({
       }
     >
       {loadState ?? (
-        <DataCollectionReloading label={labels.loading} reloading={isReloading}>
-          <DataCollection<AgendaEntry>
-            calendar={calendar}
-            collapsedGroupIds={collapsedGroupIds}
-            collection={collection}
-            emptyGroupMessage={labels.emptyGroup}
-            emptyMessage={filtered ? labels.noResult : labels.empty}
-            getGroupToggleLabel={labels.groupToggle}
-            getRowOpenLabel={(entry) => labels.openEntry(entry.title)}
-            groupBy={records.length > 0 ? groupBy : null}
-            label={labels.title}
-            mode={mode}
-            onCollapsedGroupIdsChange={
-              onCollapsedGroupIdsChange
-                ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
-                : undefined
-            }
-            onOpen={openEntry}
-            renderListRecord={renderAgendaListRow(context)}
-            table={table}
-          />
-        </DataCollectionReloading>
+        <DataCollection<AgendaEntry>
+          loading={pending}
+          loadingAnatomy={agendaLoadingAnatomy}
+          loadingLabel={labels.loading}
+          calendar={calendar}
+          collapsedGroupIds={collapsedGroupIds}
+          collection={collection}
+          emptyGroupMessage={labels.emptyGroup}
+          emptyMessage={filtered ? labels.noResult : labels.empty}
+          getGroupToggleLabel={labels.groupToggle}
+          getRowOpenLabel={(entry) => labels.openEntry(entry.title)}
+          groupBy={records.length > 0 ? groupBy : null}
+          label={labels.title}
+          mode={mode}
+          onCollapsedGroupIdsChange={
+            onCollapsedGroupIdsChange
+              ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
+              : undefined
+          }
+          onOpen={openEntry}
+          renderListRecord={renderAgendaListRow(context)}
+          table={table}
+        />
       )}
     </DataCollectionFrame>
   )

@@ -22,6 +22,7 @@ import {
 import { cn } from '@tc96/utils'
 import type React from 'react'
 import { useId } from 'react'
+import { useCollectionBusy } from '../../collection/store/collection-busy'
 
 export interface CollectionPaginationButtonLabels {
   /** Accessible name of the first page button. */
@@ -49,6 +50,8 @@ export interface CollectionPaginationProps
   buttonLabels?: Partial<CollectionPaginationButtonLabels>
   /** Writes the visible range from the first and last record shown and the total. */
   formatRange?: (first: number, last: number, total: number) => string
+  /** Keeps the footer on screen while the page loads: every control is disabled and the footer is marked busy. Inside a `CollectionProvider` it is also busy while the collection's layout code or records are loading, so it never needs this prop from a consumer. */
+  loading?: boolean
   /** Called with the target page. */
   onPageChange: (page: number) => void
   /** Called with the chosen page size; the size selector shows only with `pageSizeOptions` and `pageSizeLabel` too. */
@@ -77,6 +80,7 @@ export function CollectionPagination({
   className,
   formatRange = defaultFormatRange,
   label,
+  loading: loadingProp = false,
   onPageChange,
   onPageSizeChange,
   page,
@@ -88,6 +92,8 @@ export function CollectionPagination({
   ...props
 }: CollectionPaginationProps): React.ReactElement {
   const pageSizeLabelId = useId()
+  const collectionBusy = useCollectionBusy()
+  const loading = loadingProp || collectionBusy
   const buttonLabels = { ...defaultButtonLabels, ...buttonLabelsProp }
   const lastPage = Math.max(pageCount, 1)
   const currentPage = Math.min(Math.max(page, 1), lastPage)
@@ -102,7 +108,7 @@ export function CollectionPagination({
         <PaginationItem>
           <Button
             aria-label={buttonLabels.first}
-            disabled={currentPage <= 1}
+            disabled={loading || currentPage <= 1}
             onClick={() => onPageChange(1)}
             size="icon-sm"
             variant="ghost"
@@ -113,7 +119,7 @@ export function CollectionPagination({
         <PaginationItem>
           <Button
             aria-label={buttonLabels.previous}
-            disabled={currentPage <= 1}
+            disabled={loading || currentPage <= 1}
             onClick={() => onPageChange(currentPage - 1)}
             size="icon-sm"
             variant="ghost"
@@ -133,7 +139,7 @@ export function CollectionPagination({
         <PaginationItem>
           <Button
             aria-label={buttonLabels.next}
-            disabled={currentPage >= lastPage}
+            disabled={loading || currentPage >= lastPage}
             onClick={() => onPageChange(currentPage + 1)}
             size="icon-sm"
             variant="ghost"
@@ -144,7 +150,7 @@ export function CollectionPagination({
         <PaginationItem>
           <Button
             aria-label={buttonLabels.last}
-            disabled={currentPage >= lastPage}
+            disabled={loading || currentPage >= lastPage}
             onClick={() => onPageChange(lastPage)}
             size="icon-sm"
             variant="ghost"
@@ -173,6 +179,7 @@ export function CollectionPagination({
         'flex flex-wrap items-center justify-between gap-2 p-2',
         className,
       )}
+      aria-busy={loading || undefined}
       data-slot="collection-pagination"
       {...props}
     >
@@ -193,6 +200,7 @@ export function CollectionPagination({
                 label: String(size),
                 value: size,
               }))}
+              disabled={loading}
               onValueChange={(size) => {
                 if (size !== null) onPageSizeChange(size)
               }}

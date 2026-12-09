@@ -10,6 +10,7 @@ import { Empty, EmptyDescription } from '@tc96/ui/empty'
 import { Separator } from '@tc96/ui/separator'
 import { cn } from '@tc96/utils'
 import { Fragment, type ReactNode, useId } from 'react'
+import { DEFAULT_LOADING_ROWS } from '../../collection/shared/lib/skeleton-keys'
 import type { CollectionGroup } from '../../collection/types/collection'
 import {
   ListRowSkeleton,
@@ -76,7 +77,7 @@ export function ListGroup<TRecord>({
   group,
   loading = false,
   loadingAnatomy,
-  loadingCount = 1,
+  loadingCount = DEFAULT_LOADING_ROWS,
   loadingLabel,
   onCollapsedChange,
   renderGroupTitle,
