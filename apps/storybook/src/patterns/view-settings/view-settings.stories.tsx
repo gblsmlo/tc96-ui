@@ -483,6 +483,33 @@ export const SubmenuTriggerFollowsTheCurrentOption: Story = {
   },
 }
 
+export const PickingAnOptionKeepsTheMenuOpen: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <CollectionToolbar
+      right={<PropertySubmenusLayout {...viewSettingsControlArgs} />}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const menu = await openSettings(canvasElement)
+    await userEvent.click(menu.getByRole('menuitem', { name: /^Status/ }))
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: statusLabels.todo }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole('menuitemradio', { name: statusLabels.todo }),
+      ).toHaveAttribute('aria-checked', 'true'),
+    )
+    await expect(
+      screen.getByRole('menuitemradio', { name: statusLabels.todo }),
+    ).toBeVisible()
+    await expect(menu.getByRole('menuitem', { name: /^Status/ })).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+    await closeMenu()
+  },
+}
+
 export const ResetComesBeforeSaveAndKeepsTheMenuOpen: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
