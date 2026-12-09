@@ -10,17 +10,20 @@ import {
 } from '../shared/collection/data-collection'
 import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
 import {
-  DataCollectionReloading,
-  dataCollectionLoadState,
+  dataCollectionErrorState,
   disableWhileReloading,
   isDataCollectionReloading,
 } from '../shared/collection/data-collection-load-state'
+import { dataCollectionTableLoadingAnatomy } from '../shared/collection/data-collection-loading'
 import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
   useControllable,
   useStableHandler,
 } from '../shared/collection/use-controllable'
-import { createCrmContactsColumns } from './crm-contacts-columns'
+import {
+  createCrmContactsColumns,
+  crmContactsColumnSkeletons,
+} from './crm-contacts-columns'
 import type {
   CrmContactsFieldContext,
   CrmContactsRow,
@@ -29,7 +32,6 @@ import { resolveCrmContactsLabels } from './crm-contacts-labels'
 import { crmContactsVariants } from './crm-contacts-options'
 import { renderCrmContactsListRow } from './crm-contacts-records'
 import { createCrmContactsSelectionActions } from './crm-contacts-selection-actions'
-import { CrmContactsSkeleton } from './crm-contacts-skeleton'
 import { CrmContactsToolbar } from './crm-contacts-toolbar'
 import type {
   CrmContactsArchived,
@@ -191,15 +193,14 @@ export function CrmContacts(props: Readonly<CrmContactsProps>) {
 
   const isReloading = isDataCollectionReloading(pending, records.length)
 
-  const loadState = dataCollectionLoadState({
-    error,
+  const loading = Boolean(pending && !isReloading)
+
+  const loadState = dataCollectionErrorState({
+    error: error && !loading,
     labels: { ...labels, ...variantLabels },
     onRetry,
-    pending: pending && !isReloading,
-    skeleton: (
-      <CrmContactsSkeleton label={variantLabels.loading} variant={variant} />
-    ),
   })
+  const busy = loading || loadState !== null
 
   const changeVariant = (next: CrmContactsVariant) => {
     if (next !== variant && selectedIds.length > 0) setSelectedIds([])
@@ -247,7 +248,7 @@ export function CrmContacts(props: Readonly<CrmContactsProps>) {
               />
             ) : undefined
           }
-          loading={Boolean(loadState)}
+          loading={busy}
           mode={mode}
           onArchivedFilterChange={
             onArchivedFilterChange ? setArchivedFilter : undefined
@@ -269,63 +270,63 @@ export function CrmContacts(props: Readonly<CrmContactsProps>) {
       }
     >
       {loadState ?? (
-        <DataCollectionReloading
-          label={variantLabels.loading}
-          reloading={isReloading}
-        >
-          <DataCollection<CrmContactsRow>
-            collection={collection}
-            emptyMessage={
-              filtered ? variantLabels.noResult : variantLabels.empty
-            }
-            footer={
-              pageCount !== undefined && hasRecords ? (
-                <CollectionPagination
-                  buttonLabels={labels.paginationButtons}
-                  formatRange={labels.pageRange}
-                  label={variantLabels.pagination}
-                  onPageChange={setPage}
-                  page={page}
-                  pageCount={pageCount}
-                  pageSize={pageSize}
-                  total={total}
-                />
-              ) : undefined
-            }
-            getRowOpenLabel={(item) => labels.openRecord(item.name)}
-            label={variantLabels.title}
-            mode={mode}
-            onOpen={openRecord ? (item) => openRecord(item.id) : undefined}
-            renderListRecord={renderCrmContactsListRow(context)}
-            selectionActions={
-              selectable
-                ? ({ clearSelection, selectedCount, selectedRows }) => (
-                    <ActionBar
-                      actions={disableWhileReloading(
-                        createCrmContactsSelectionActions({
-                          labels,
-                          onBulkArchive,
-                          onBulkSectorChange,
-                          onBulkUnarchive,
-                          onDone: clearSelection,
-                          sectors,
-                          selectedRows,
-                        }),
-                        isReloading,
-                      )}
-                      clearSelectionLabel={labels.clearSelection}
-                      formatSelection={labels.selectedCount}
-                      label={variantLabels.selectionActions}
-                      onClearSelection={clearSelection}
-                      selectedCount={selectedCount}
-                      selectedRows={selectedRows}
-                    />
-                  )
-                : undefined
-            }
-            table={table}
-          />
-        </DataCollectionReloading>
+        <DataCollection<CrmContactsRow>
+          loading={pending}
+          loadingAnatomy={dataCollectionTableLoadingAnatomy(
+            table,
+            crmContactsColumnSkeletons,
+          )}
+          loadingLabel={variantLabels.loading}
+          collection={collection}
+          emptyMessage={filtered ? variantLabels.noResult : variantLabels.empty}
+          footer={
+            pageCount !== undefined && (hasRecords || loading) ? (
+              <CollectionPagination
+                buttonLabels={labels.paginationButtons}
+                formatRange={labels.pageRange}
+                label={variantLabels.pagination}
+                loading={loading}
+                onPageChange={setPage}
+                page={page}
+                pageCount={pageCount}
+                pageSize={pageSize}
+                total={total}
+              />
+            ) : undefined
+          }
+          getRowOpenLabel={(item) => labels.openRecord(item.name)}
+          label={variantLabels.title}
+          mode={mode}
+          onOpen={openRecord ? (item) => openRecord(item.id) : undefined}
+          renderListRecord={renderCrmContactsListRow(context)}
+          selectionActions={
+            selectable
+              ? ({ clearSelection, selectedCount, selectedRows }) => (
+                  <ActionBar
+                    actions={disableWhileReloading(
+                      createCrmContactsSelectionActions({
+                        labels,
+                        onBulkArchive,
+                        onBulkSectorChange,
+                        onBulkUnarchive,
+                        onDone: clearSelection,
+                        sectors,
+                        selectedRows,
+                      }),
+                      isReloading,
+                    )}
+                    clearSelectionLabel={labels.clearSelection}
+                    formatSelection={labels.selectedCount}
+                    label={variantLabels.selectionActions}
+                    onClearSelection={clearSelection}
+                    selectedCount={selectedCount}
+                    selectedRows={selectedRows}
+                  />
+                )
+              : undefined
+          }
+          table={table}
+        />
       )}
     </DataCollectionFrame>
   )

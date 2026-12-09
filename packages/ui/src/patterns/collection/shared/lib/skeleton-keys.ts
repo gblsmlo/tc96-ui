@@ -3,3 +3,5 @@ export function skeletonKeys(prefix: string, count: number): string[] {
     (_, position) => `${prefix}-${position + 1}`,
   )
 }
+
+export const DEFAULT_LOADING_ROWS = 10

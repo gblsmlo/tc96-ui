@@ -1,5 +1,6 @@
 import type { DataTableColumnDef } from '@tc96/ui/patterns/data-table/data-table-features'
 import { createDataTableSelectColumn } from '@tc96/ui/patterns/data-table/data-table-select-column'
+import type { DataCollectionSkeletonCell } from '../shared/collection/data-collection-loading'
 import {
   DocumentsAccessField,
   DocumentsCreatedAtField,
@@ -112,4 +113,16 @@ export function createDocumentsColumns(
         ]
       : []),
   ]
+}
+
+export const documentsColumnSkeletons: Readonly<
+  Record<string, DataCollectionSkeletonCell>
+> = {
+  name: 'title',
+  type: 'badge',
+  linkedTo: 'text',
+  access: 'badge',
+  createdBy: 'avatar',
+  createdAt: 'text',
+  size: 'text',
 }

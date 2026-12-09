@@ -1,6 +1,6 @@
 import { expect, waitFor, within } from 'storybook/test'
 
-const reloadingSelector = '[data-slot="data-collection-reloading"]'
+const reloadingSelector = '[data-slot="collection-layout-reloading"]'
 const skeletonSelector = '[data-slot="data-collection-skeleton"]'
 
 export async function expectRecordsStayWhileReloading(
@@ -28,7 +28,7 @@ export async function expectNoReloadingAnnouncement(
   canvasElement: HTMLElement,
 ) {
   const status = canvasElement.querySelector(
-    '[data-slot="data-collection-reloading-status"]',
+    '[data-slot="collection-layout-reloading-status"]',
   )
   await expect(status).not.toBeNull()
   await expect(status).toBeEmptyDOMElement()
@@ -52,10 +52,22 @@ export async function expectBulkActionsDisabled(
 }
 
 export async function expectSkeletonWhilePending(canvasElement: HTMLElement) {
+  const collection = await waitFor(() => {
+    const node = canvasElement.querySelector<HTMLElement>(
+      '[data-slot="data-collection"]',
+    )
+    if (!node) throw new Error('The collection is not on screen while pending')
+    return node
+  })
+  await waitFor(() =>
+    expect(
+      collection.querySelectorAll('output[aria-busy="true"]').length,
+    ).toBeGreaterThan(0),
+  )
+  await expect(canvasElement.querySelector(skeletonSelector)).toBeNull()
   await expect(
-    await within(canvasElement).findByRole('status', { busy: true }),
-  ).toHaveAttribute('data-slot', 'data-collection-skeleton')
-  await expect(canvasElement.querySelector(reloadingSelector)).toBeNull()
+    canvasElement.querySelector(reloadingSelector),
+  ).not.toHaveAttribute('aria-busy')
 }
 
 export const reloadingA11y = {

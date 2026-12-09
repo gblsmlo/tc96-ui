@@ -8,7 +8,7 @@ The data blocks take the same state props (`DataCollectionLoadProps`). There is 
 
 | Prop | Meaning | What the block does |
 | --- | --- | --- |
-| `pending` | Data is being read | No records: its skeleton, announced as busy. Records on screen: keeps them, dimmed and `aria-busy`, disables bulk actions, and announces its loading label in its own live region (`data-slot="data-collection-reloading-status"`) |
+| `pending` | Data is being read | No records: its skeleton, announced as busy. Records on screen: keeps them, dimmed and `aria-busy`, disables bulk actions, and announces its loading label in its own live region (`data-slot="collection-layout-reloading-status"`) |
 | `error` with `onRetry` | The read failed and there is nothing to show | Shows its error surface; retry calls `onRetry` |
 | none of these, zero records | Data was read and is empty | Shows its own empty state |
 

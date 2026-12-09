@@ -113,6 +113,10 @@ const collection = useMemo<CollectionDefinition<Task>>(
 
 - `setGroupId` é o par de escrita de `getGroupId`. Sem ele, um card do Kanban
   não pode ser arrastado para outra coluna daquela dimensão.
+- `loadingLabel` é o que um leitor de tela ouve enquanto a coleção carrega ou
+  recarrega, como "Carregando notas". Todo layout o usa, a não ser que o bloco
+  passe o próprio `loadingLabel`; sem ele vale o rótulo genérico do pacote. Quem
+  usa a coleção passa só `loading`.
 - `getGroupId` retornando `null` coloca o registro no grupo sem atribuição;
   `unassignedLabel` dá nome a esse grupo.
 - Kanban exige um agrupamento ou `groups` preparados; `groupBy: null` lança

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Finance } from '@tc96/ui/blocks/data/finance'
 import { fn } from 'storybook/test'
+import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectBulkActionsDisabled,
   expectRecordsStayWhileReloading,
@@ -126,4 +127,16 @@ export const Reloading: Story = {
     )
   },
   tags: ['!dev', '!autodocs'],
+}
+
+export const MountsOnceInTheTable: Story = {
+  args: {},
+  ...mountsOnce(
+    { pending: true, records: [], total: 0 },
+    {
+      footer: true,
+      mode: 'table',
+      recordText: firstEntry.title,
+    },
+  ),
 }

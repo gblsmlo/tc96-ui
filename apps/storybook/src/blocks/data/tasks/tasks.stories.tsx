@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Tasks } from '@tc96/ui/blocks/data/tasks'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
+import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectBulkActionsDisabled,
   expectRecordsStayWhileReloading,
@@ -186,4 +187,41 @@ export const PendingShowsSkeleton: Story = {
     await expectSkeletonWhilePending(canvasElement)
   },
   tags: ['!dev', '!autodocs'],
+}
+
+export const MountsOnceInTheList: Story = {
+  args: { mode: 'list' },
+  ...mountsOnce(
+    { pending: true, tasks: [], total: 0 },
+    {
+      footer: true,
+      header: true,
+      mode: 'list',
+      recordText: firstTask.title,
+    },
+  ),
+}
+
+export const MountsOnceInTheTable: Story = {
+  args: { mode: 'datatable' },
+  ...mountsOnce(
+    { pending: true, tasks: [], total: 0 },
+    {
+      footer: true,
+      mode: 'table',
+      recordText: firstTask.title,
+    },
+  ),
+}
+
+export const MountsOnceInTheKanban: Story = {
+  args: { mode: 'kanban', tasks: tasksArgs.tasks },
+  ...mountsOnce(
+    { pending: true, tasks: [], total: 0 },
+    {
+      footer: false,
+      mode: 'kanban',
+      recordText: firstTask.title,
+    },
+  ),
 }

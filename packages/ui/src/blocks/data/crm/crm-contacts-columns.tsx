@@ -1,5 +1,6 @@
 import type { DataTableColumnDef } from '@tc96/ui/patterns/data-table/data-table-features'
 import { createDataTableSelectColumn } from '@tc96/ui/patterns/data-table/data-table-select-column'
+import type { DataCollectionSkeletonCell } from '../shared/collection/data-collection-loading'
 import {
   CrmContactsDocumentField,
   CrmContactsEmailField,
@@ -98,4 +99,15 @@ export function createCrmContactsColumns(
     },
     tags,
   ]
+}
+
+export const crmContactsColumnSkeletons: Readonly<
+  Record<string, DataCollectionSkeletonCell>
+> = {
+  name: 'title',
+  email: 'text',
+  phone: 'text',
+  document: 'text',
+  sector: 'badge',
+  tags: 'badge',
 }

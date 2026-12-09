@@ -9,17 +9,17 @@ import {
 } from '../shared/collection/data-collection'
 import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
 import {
-  DataCollectionReloading,
-  dataCollectionLoadState,
+  dataCollectionErrorState,
   disableWhileReloading,
   isDataCollectionReloading,
 } from '../shared/collection/data-collection-load-state'
+import { dataCollectionTableLoadingAnatomy } from '../shared/collection/data-collection-loading'
 import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
   useControllable,
   useStableHandler,
 } from '../shared/collection/use-controllable'
-import { createInboxColumns } from './inbox-columns'
+import { createInboxColumns, inboxColumnSkeletons } from './inbox-columns'
 import { type InboxFieldContext, opensEntry } from './inbox-fields'
 import { InboxFooter } from './inbox-footer'
 import {
@@ -28,7 +28,6 @@ import {
   inboxKindsOf,
 } from './inbox-options'
 import { createInboxSelectionActions } from './inbox-selection-actions'
-import { InboxSkeleton } from './inbox-skeleton'
 import { InboxToolbar } from './inbox-toolbar'
 import { resolveInboxLabels } from './labels'
 import type {
@@ -183,12 +182,12 @@ export function Inbox({
 
   const isReloading = isDataCollectionReloading(pending, entries.length)
 
-  const loadState = dataCollectionLoadState({
-    error,
+  const loading = Boolean(pending && !isReloading)
+
+  const loadState = dataCollectionErrorState({
+    error: error && !loading,
     labels,
     onRetry,
-    pending: pending && !isReloading,
-    skeleton: <InboxSkeleton label={labels.loading} />,
   })
   const filtered = filteredProp ?? (category !== null || activeFilterCount > 0)
 
@@ -229,53 +228,58 @@ export function Inbox({
       }
     >
       {loadState ?? (
-        <DataCollectionReloading label={labels.loading} reloading={isReloading}>
-          <DataCollection<InboxEntry>
-            collection={collection}
-            emptyMessage={filtered ? labels.emptyFiltered : labels.empty}
-            footer={
-              <InboxFooter
-                labels={labels}
-                markError={markError}
-                onPageChange={setPage}
-                page={page}
-                pageCount={entries.length > 0 ? pageCount : undefined}
-                pageSize={pageSize}
-                total={total}
-              />
-            }
-            getRowCanOpen={opensEntry}
-            getRowOpenLabel={(entry) => labels.openEntry(entry.title)}
-            label={labels.title}
-            mode="table"
-            onOpen={open ? (entry) => open(entry.id) : undefined}
-            selectionActions={({
-              clearSelection,
-              selectedCount,
-              selectedRows,
-            }) => (
-              <ActionBar
-                actions={disableWhileReloading(
-                  createInboxSelectionActions({
-                    clearSelection,
-                    labels,
-                    onMarkRead,
-                    onOpen: open,
-                    selectedRows,
-                  }),
-                  isReloading,
-                )}
-                clearSelectionLabel={labels.clearSelection}
-                formatSelection={labels.selectedCount}
-                label={labels.selectionActions}
-                onClearSelection={clearSelection}
-                selectedCount={selectedCount}
-                selectedRows={selectedRows}
-              />
-            )}
-            table={table}
-          />
-        </DataCollectionReloading>
+        <DataCollection<InboxEntry>
+          loading={pending}
+          loadingAnatomy={dataCollectionTableLoadingAnatomy(
+            table,
+            inboxColumnSkeletons,
+          )}
+          loadingLabel={labels.loading}
+          collection={collection}
+          emptyMessage={filtered ? labels.emptyFiltered : labels.empty}
+          footer={
+            <InboxFooter
+              labels={labels}
+              loading={loading}
+              markError={markError}
+              onPageChange={setPage}
+              page={page}
+              pageCount={entries.length > 0 || loading ? pageCount : undefined}
+              pageSize={pageSize}
+              total={total}
+            />
+          }
+          getRowCanOpen={opensEntry}
+          getRowOpenLabel={(entry) => labels.openEntry(entry.title)}
+          label={labels.title}
+          mode="table"
+          onOpen={open ? (entry) => open(entry.id) : undefined}
+          selectionActions={({
+            clearSelection,
+            selectedCount,
+            selectedRows,
+          }) => (
+            <ActionBar
+              actions={disableWhileReloading(
+                createInboxSelectionActions({
+                  clearSelection,
+                  labels,
+                  onMarkRead,
+                  onOpen: open,
+                  selectedRows,
+                }),
+                isReloading,
+              )}
+              clearSelectionLabel={labels.clearSelection}
+              formatSelection={labels.selectedCount}
+              label={labels.selectionActions}
+              onClearSelection={clearSelection}
+              selectedCount={selectedCount}
+              selectedRows={selectedRows}
+            />
+          )}
+          table={table}
+        />
       )}
     </DataCollectionFrame>
   )

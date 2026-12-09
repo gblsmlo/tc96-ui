@@ -51,10 +51,6 @@
       "from": "@tc96/ui/alert"
     },
     {
-      "id": "Skeleton",
-      "from": "@tc96/ui/skeleton"
-    },
-    {
       "id": "Button",
       "from": "@tc96/ui/button"
     }
@@ -125,12 +121,6 @@
       "child": "Alert",
       "slot": "children",
       "cardinality": "one"
-    },
-    {
-      "parent": "Crm",
-      "child": "Skeleton",
-      "slot": "children",
-      "cardinality": "many"
     },
     {
       "parent": "Crm",

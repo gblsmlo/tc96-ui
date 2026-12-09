@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Inbox } from '@tc96/ui/blocks/data/inbox'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
+import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectBulkActionsDisabled,
   expectRecordsStayWhileReloading,
@@ -95,4 +96,15 @@ export const Reloading: Story = {
     )
   },
   tags: ['!dev', '!autodocs'],
+}
+
+export const MountsOnceInTheTable: Story = {
+  ...mountsOnce(
+    { pending: true, entries: [], total: 0 },
+    {
+      footer: true,
+      mode: 'table',
+      recordText: firstEntry.title,
+    },
+  ),
 }

@@ -11,8 +11,7 @@ import {
 } from '../shared/collection/data-collection'
 import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
 import {
-  DataCollectionReloading,
-  dataCollectionLoadState,
+  dataCollectionErrorState,
   disableWhileReloading,
   isDataCollectionReloading,
 } from '../shared/collection/data-collection-load-state'
@@ -29,6 +28,7 @@ import { dataPriorities } from '../shared/properties/data-priority'
 import { createProjectsTasksColumns } from './projects-tasks-columns'
 import type { ProjectsTasksFieldContext } from './projects-tasks-fields'
 import { resolveProjectsTasksLabels } from './projects-tasks-labels'
+import { projectsTasksLoadingAnatomy } from './projects-tasks-loading'
 import {
   projectsTasksGroupBys,
   projectsTasksNoGroup,
@@ -36,7 +36,6 @@ import {
 } from './projects-tasks-options'
 import { renderProjectsTasksKanbanCard } from './projects-tasks-records'
 import { createProjectsTasksSelectionActions } from './projects-tasks-selection-actions'
-import { ProjectsTasksSkeleton } from './projects-tasks-skeleton'
 import { ProjectsTasksToolbar } from './projects-tasks-toolbar'
 import type {
   ProjectsTask,
@@ -424,13 +423,14 @@ export function ProjectsTasks({
 
   const isReloading = isDataCollectionReloading(pending, tasks.length)
 
-  const loadState = dataCollectionLoadState({
-    error,
+  const loading = Boolean(pending && !isReloading)
+
+  const loadState = dataCollectionErrorState({
+    error: error && !loading,
     labels,
     onRetry,
-    pending: pending && !isReloading,
-    skeleton: <ProjectsTasksSkeleton label={labels.loading} />,
   })
+  const busy = loading || loadState !== null
 
   const hasTasks = total === undefined ? tasks.length > 0 : total > 0
   const showSavedViews = savedViews !== undefined || savedViewsLoading
@@ -472,7 +472,7 @@ export function ProjectsTasks({
               />
             ) : undefined
           }
-          loading={Boolean(loadState)}
+          loading={busy}
           mode={mode}
           onArchivedFilterChange={
             onArchivedFilterChange ? setArchivedFilter : undefined
@@ -501,69 +501,71 @@ export function ProjectsTasks({
       }
     >
       {loadState ?? (
-        <DataCollectionReloading label={labels.loading} reloading={isReloading}>
-          <DataCollection<ProjectsTask>
-            collapsedGroupIds={collapsedGroupIds}
-            collection={collection}
-            emptyMessage={filtered ? labels.noResult : labels.empty}
-            footer={
-              pageCount !== undefined && hasTasks ? (
-                <CollectionPagination
-                  buttonLabels={labels.paginationButtons}
-                  formatRange={labels.pageRange}
-                  label={labels.pagination}
-                  onPageChange={setPage}
-                  page={page}
-                  pageCount={pageCount}
-                  pageSize={pageSize}
-                  total={total}
-                />
-              ) : undefined
-            }
-            getGroupToggleLabel={labels.groupToggle}
-            getRowOpenLabel={(task) => labels.openTask(task.title)}
-            groupBy={activeGroupBy}
-            kanban={kanban}
-            label={labels.title}
-            mode={mode}
-            onCollapsedGroupIdsChange={(groupIds) =>
-              setCollapsedGroupIds([...groupIds])
-            }
-            onGroupByChange={(next) => setGroupBy(pickGroupBy(next))}
-            onOpen={openTask ? (task) => openTask(task.id) : undefined}
-            renderKanbanRecord={renderProjectsTasksKanbanCard(context)}
-            selectionActions={
-              selectable
-                ? ({ clearSelection, selectedCount, selectedRows }) => (
-                    <ActionBar
-                      actions={disableWhileReloading(
-                        createProjectsTasksSelectionActions({
-                          assignees,
-                          labels,
-                          onBulkArchive,
-                          onBulkAssigneeChange,
-                          onBulkPriorityChange,
-                          onBulkStatusChange,
-                          onBulkTypeChange,
-                          onDone: clearSelection,
-                          selectedRows,
-                          types,
-                        }),
-                        isReloading,
-                      )}
-                      clearSelectionLabel={labels.clearSelection}
-                      formatSelection={labels.selectedCount}
-                      label={labels.selectionActions}
-                      onClearSelection={clearSelection}
-                      selectedCount={selectedCount}
-                      selectedRows={selectedRows}
-                    />
-                  )
-                : undefined
-            }
-            table={table}
-          />
-        </DataCollectionReloading>
+        <DataCollection<ProjectsTask>
+          loading={pending}
+          loadingAnatomy={projectsTasksLoadingAnatomy}
+          loadingLabel={labels.loading}
+          collapsedGroupIds={collapsedGroupIds}
+          collection={collection}
+          emptyMessage={filtered ? labels.noResult : labels.empty}
+          footer={
+            pageCount !== undefined && (hasTasks || loading) ? (
+              <CollectionPagination
+                buttonLabels={labels.paginationButtons}
+                formatRange={labels.pageRange}
+                label={labels.pagination}
+                loading={loading}
+                onPageChange={setPage}
+                page={page}
+                pageCount={pageCount}
+                pageSize={pageSize}
+                total={total}
+              />
+            ) : undefined
+          }
+          getGroupToggleLabel={labels.groupToggle}
+          getRowOpenLabel={(task) => labels.openTask(task.title)}
+          groupBy={activeGroupBy}
+          kanban={kanban}
+          label={labels.title}
+          mode={mode}
+          onCollapsedGroupIdsChange={(groupIds) =>
+            setCollapsedGroupIds([...groupIds])
+          }
+          onGroupByChange={(next) => setGroupBy(pickGroupBy(next))}
+          onOpen={openTask ? (task) => openTask(task.id) : undefined}
+          renderKanbanRecord={renderProjectsTasksKanbanCard(context)}
+          selectionActions={
+            selectable
+              ? ({ clearSelection, selectedCount, selectedRows }) => (
+                  <ActionBar
+                    actions={disableWhileReloading(
+                      createProjectsTasksSelectionActions({
+                        assignees,
+                        labels,
+                        onBulkArchive,
+                        onBulkAssigneeChange,
+                        onBulkPriorityChange,
+                        onBulkStatusChange,
+                        onBulkTypeChange,
+                        onDone: clearSelection,
+                        selectedRows,
+                        types,
+                      }),
+                      isReloading,
+                    )}
+                    clearSelectionLabel={labels.clearSelection}
+                    formatSelection={labels.selectedCount}
+                    label={labels.selectionActions}
+                    onClearSelection={clearSelection}
+                    selectedCount={selectedCount}
+                    selectedRows={selectedRows}
+                  />
+                )
+              : undefined
+          }
+          table={table}
+        />
       )}
     </DataCollectionFrame>
   )

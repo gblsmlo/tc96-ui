@@ -514,30 +514,39 @@ export const OverlayFloatsAboveTheFooter: Story = {
 }
 
 function SwitchableOutlet({
+  empty = false,
   layout,
   listLoading,
   loading,
+  loadingLabel,
   switcher = 'buttons',
 }: Readonly<{
+  empty?: boolean
   layout: CollectionLayout
   listLoading?: boolean
   loading?: boolean
+  loadingLabel?: string
   switcher?: 'buttons' | 'tabs'
 }>) {
+  const shown = {
+    ...groupedCollection,
+    ...(empty ? { records: [] } : {}),
+    ...(loadingLabel ? { loadingLabel } : {}),
+  }
   const { table } = useDataTable<Item>({
     columns: [{ accessorKey: 'title', header: 'Item' }],
-    data: groupedCollection.records,
+    data: shown.records,
     getRowId: (record) => record.id,
   })
   const { table: gridTable } = useDataGrid<Item>({
     columns: [{ accessorKey: 'title', header: 'Item' }],
-    data: groupedCollection.records,
+    data: shown.records,
     getRowId: (record) => record.id,
   })
 
   return (
     <CollectionProvider
-      collection={groupedCollection}
+      collection={shown}
       defaultPreferences={{ groupBy: 'status', layout }}
     >
       {switcher === 'tabs' ? <LayoutTabs /> : <LayoutButtons />}
@@ -549,7 +558,7 @@ function SwitchableOutlet({
           renderRecord: renderTitle,
           timeZone: 'UTC',
         }}
-        collection={groupedCollection}
+        collection={shown}
         datagrid={{ 'aria-label': 'Itens', table: gridTable }}
         datatable={{ 'aria-label': 'Itens', table }}
         loading={loading}
@@ -817,7 +826,7 @@ export const ForwardsTheRowClick: Story = {
 
 export const LoadingReachesEveryLayout: Story = {
   tags: ['!dev', '!autodocs'],
-  render: () => <SwitchableOutlet layout="datatable" loading />,
+  render: () => <SwitchableOutlet empty layout="datatable" loading />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
 
@@ -860,16 +869,73 @@ export const LoadingReachesEveryLayout: Story = {
   },
 }
 
+export const LoadingWithRecordsReloads: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <SwitchableOutlet layout="list" loading />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const reloading = canvasElement.querySelector(
+      '[data-slot="collection-layout-reloading"]',
+    )
+
+    await expect(reloading).toHaveAttribute('aria-busy', 'true')
+    await expect(reloading).toHaveAttribute('inert')
+    await expect(canvas.getByText('Primeiro item')).toBeInTheDocument()
+    await expect(layoutRoot(canvasElement, 'list-view')).not.toHaveAttribute(
+      'aria-busy',
+    )
+    await expect(
+      canvasElement.querySelector(
+        '[data-slot="collection-layout-reloading-status"]',
+      ),
+    ).not.toBeEmptyDOMElement()
+  },
+}
+
+export const LoadingSpeaksTheDefinitionText: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <SwitchableOutlet
+      empty
+      layout="list"
+      loading
+      loadingLabel="Carregando itens do catálogo"
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const labels = (slot: string) => [
+      ...layoutRoot(canvasElement, slot).querySelectorAll('output[aria-label]'),
+    ]
+
+    await waitFor(() => expect(labels('list-view').length).toBeGreaterThan(0))
+    for (const output of labels('list-view'))
+      await expect(output).toHaveAttribute(
+        'aria-label',
+        'Carregando itens do catálogo',
+      )
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Kanban' }))
+    await waitFor(() => expect(labels('kanban-view').length).toBeGreaterThan(0))
+    for (const output of labels('kanban-view'))
+      await expect(output).toHaveAttribute(
+        'aria-label',
+        'Carregando itens do catálogo',
+      )
+  },
+}
+
 export const LayoutLoadingWins: Story = {
   tags: ['!dev', '!autodocs'],
-  render: () => <SwitchableOutlet layout="list" listLoading={false} loading />,
+  render: () => (
+    <SwitchableOutlet empty layout="list" listLoading={false} loading />
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
 
     await expect(layoutRoot(canvasElement, 'list-view')).not.toHaveAttribute(
       'aria-busy',
     )
-    await expect(canvas.getByText('Primeiro item')).toBeInTheDocument()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Tabela' }))
     await expect(canvas.getByRole('table', { name: 'Itens' })).toHaveAttribute(

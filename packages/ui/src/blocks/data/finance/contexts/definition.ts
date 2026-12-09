@@ -5,7 +5,7 @@ import type {
   PropertyOption,
 } from '@tc96/ui/patterns/properties/core'
 import type { ReactNode } from 'react'
-import type { DataCollectionSkeletonCell } from '../../shared/collection/data-collection-load-state'
+import type { DataCollectionSkeletonCell } from '../../shared/collection/data-collection-loading'
 import type {
   FinanceAccount,
   FinanceCategory,

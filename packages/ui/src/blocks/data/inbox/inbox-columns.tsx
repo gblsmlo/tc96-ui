@@ -1,5 +1,6 @@
 import type { DataTableColumnDef } from '@tc96/ui/patterns/data-table/data-table-features'
 import { createDataTableSelectColumn } from '@tc96/ui/patterns/data-table/data-table-select-column'
+import type { DataCollectionSkeletonCell } from '../shared/collection/data-collection-loading'
 import {
   InboxDueField,
   InboxEntryField,
@@ -78,4 +79,14 @@ export function createInboxColumns(
       size: 120,
     },
   ]
+}
+
+export const inboxColumnSkeletons: Readonly<
+  Record<string, DataCollectionSkeletonCell>
+> = {
+  entry: 'avatar',
+  origin: 'text',
+  reason: 'text',
+  due: 'text',
+  received: 'text',
 }

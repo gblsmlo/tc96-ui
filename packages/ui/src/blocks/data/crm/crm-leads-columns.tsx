@@ -1,5 +1,6 @@
 import type { DataTableColumnDef } from '@tc96/ui/patterns/data-table/data-table-features'
 import { createDataTableSelectColumn } from '@tc96/ui/patterns/data-table/data-table-select-column'
+import type { DataCollectionSkeletonCell } from '../shared/collection/data-collection-loading'
 import {
   CrmLeadsContactField,
   CrmLeadsDeadlineField,
@@ -109,4 +110,18 @@ export function createCrmLeadsColumns(
       size: 200,
     },
   ]
+}
+
+export const crmLeadsColumnSkeletons: Readonly<
+  Record<string, DataCollectionSkeletonCell>
+> = {
+  title: 'text',
+  contact: 'text',
+  stage: 'badge',
+  origin: 'text',
+  owner: 'avatar',
+  value: 'text',
+  nextAction: 'text',
+  nextActionAt: 'text',
+  tags: 'badge',
 }
