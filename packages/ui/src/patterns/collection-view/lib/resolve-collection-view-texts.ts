@@ -53,6 +53,7 @@ export function collectionViewDefaultTexts(
     viewSwitcher,
   } = labels
   return {
+    actions: collection.actions,
     anyValue: viewSettings.anyValue,
     clearFilters: viewSettings.clearFilters,
     clearSelection: collection.clearSelection,
@@ -80,6 +81,7 @@ export function collectionViewDefaultTexts(
     pageRange: collection.pageRange,
     pagination: collection.pagination,
     previousPage: collection.previousPage,
+    recordActions: collection.recordActions,
     reset: viewSettings.reset,
     retry: viewStatus.retry,
     savePreference: viewSettings.savePreference,

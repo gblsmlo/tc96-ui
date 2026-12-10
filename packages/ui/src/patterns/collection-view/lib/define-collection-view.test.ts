@@ -66,6 +66,20 @@ describe('defineCollectionView: a valid definition', () => {
     expect(define(noSelection)).toBe(noSelection)
   })
 
+  test('accepts a column named actions when no action is drawn on the row', () => {
+    const selectionOnly: CollectionViewInput = {
+      ...valid,
+      actions: { remove: { on: 'selection' } },
+      columns: [{ id: 'actions' }, { id: 'title' }],
+      labels: {
+        ...valid.labels,
+        actions: { remove: 'Remove' },
+        columns: { actions: 'Actions', title: 'Title' },
+      },
+    }
+    expect(define(selectionOnly)).toBe(selectionOnly)
+  })
+
   test('accepts a max on an action that runs on the selection', () => {
     const limited: CollectionViewInput = {
       ...valid,
@@ -109,6 +123,18 @@ describe('defineCollectionView: throws', () => {
       },
     })
     expect(message).toMatch(/^defineCollectionView: .*select/i)
+  })
+
+  test('on a column named actions when an action is drawn on the row', () => {
+    const message = messageOf({
+      ...valid,
+      columns: [{ id: 'actions' }, { id: 'title' }],
+      labels: {
+        ...valid.labels,
+        columns: { actions: 'Actions', title: 'Title' },
+      },
+    })
+    expect(message).toMatch(/^defineCollectionView: columns: .*"actions"/)
   })
 
   test('on duplicate sort ids', () => {

@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import type { DataTableColumnDef } from '../../data-table/data-table-features'
 import { createDataTableSelectColumn } from '../../data-table/data-table-select-column'
 import type { CollectionViewColumnDescription } from '../lib/resolve-collection-view-columns'
@@ -37,6 +38,7 @@ export interface CreateCollectionViewColumnsOptions<
   locale: string
   timeZone: string | undefined
   report: (action: CollectionViewAction<D>) => void
+  rowMenuOf: ((record: CollectionViewRow<D>) => ReactNode) | undefined
 }
 
 export function createCollectionViewColumns<
@@ -51,6 +53,7 @@ export function createCollectionViewColumns<
   locale,
   options,
   report,
+  rowMenuOf,
   texts,
   timeZone,
 }: Readonly<
@@ -101,5 +104,19 @@ export function createCollectionViewColumns<
     },
   )
 
-  return [...select, ...columns]
+  const rowMenu: DataTableColumnDef<CollectionViewRow<D>>[] =
+    rowMenuOf === undefined
+      ? []
+      : [
+          {
+            cell: ({ row }) => rowMenuOf(row.original),
+            enableHiding: false,
+            header: () => <span className="sr-only">{resolved.actions}</span>,
+            id: 'actions',
+            meta: { align: 'end', label: resolved.actions, skeleton: 'none' },
+            size: 56,
+          },
+        ]
+
+  return [...select, ...columns, ...rowMenu]
 }

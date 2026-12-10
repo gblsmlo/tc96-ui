@@ -37,8 +37,8 @@ export const inboxView = defineCollectionView({
     received: { options: inboxReceivedFilters },
   },
   actions: {
-    open: { on: ['row', 'selection'], max: 1, when: { openable: true } },
-    markRead: { on: ['row', 'selection'], when: { read: false } },
+    open: { on: 'selection', max: 1, when: { openable: true } },
+    markRead: { on: 'selection', when: { read: false } },
   },
   edits: ['read'],
   pagination: true,

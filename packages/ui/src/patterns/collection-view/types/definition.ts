@@ -97,6 +97,7 @@ export interface CollectionViewPluralText {
 }
 
 export interface CollectionViewTexts {
+  readonly actions: string
   readonly anyValue: string
   readonly clearFilters: string
   readonly clearSelection: string
@@ -124,6 +125,7 @@ export interface CollectionViewTexts {
   readonly pageRange: string
   readonly pagination: string
   readonly previousPage: string
+  readonly recordActions: string
   readonly reset: string
   readonly retry: string
   readonly savePreference: string
