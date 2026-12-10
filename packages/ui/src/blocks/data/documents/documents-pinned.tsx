@@ -39,12 +39,12 @@ export function DocumentsPinned({
       <h2 className="font-medium text-muted-foreground text-xs" id={headingId}>
         {labels.pinnedGroups.pinned}
       </h2>
-      <ul className="flex min-w-0 gap-3 overflow-x-auto pb-1">
+      <ul className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {records.map((item) => {
           const size = documentsSizeOf(item)
           return (
             <Card
-              className="w-64 shrink-0 flex-row items-center gap-3 p-3"
+              className="min-w-0 flex-row items-center gap-3 p-3"
               data-slot="documents-pinned-item"
               key={item.id}
               render={<li />}
