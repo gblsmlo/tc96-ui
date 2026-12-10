@@ -499,6 +499,35 @@ describe('nextCollectionViewState: layout', () => {
       }),
     ).toBe(base)
   })
+
+  test('in the kanban, no grouping falls back to the grouping the kanban layout declares', () => {
+    const start = stateWith({ layout: 'kanban', page: 4 })
+    const next = nextCollectionViewState(definition, start, {
+      type: 'groupBy',
+      groupBy: null,
+    })
+    expect(next.groupBy).toBe('status')
+    expect(next.collapsedGroupIds).toEqual([])
+    expect(next.page).toBe(1)
+  })
+
+  test('in the kanban already grouped by its own grouping, no grouping changes nothing', () => {
+    const start = stateWith({ layout: 'kanban', groupBy: 'status' })
+    expect(
+      nextCollectionViewState(definition, start, {
+        type: 'groupBy',
+        groupBy: null,
+      }),
+    ).toBe(start)
+  })
+
+  test('outside the kanban, no grouping clears the grouping', () => {
+    const next = nextCollectionViewState(definition, base, {
+      type: 'groupBy',
+      groupBy: null,
+    })
+    expect(next.groupBy).toBeNull()
+  })
 })
 
 describe('nextCollectionViewState: sort and search', () => {

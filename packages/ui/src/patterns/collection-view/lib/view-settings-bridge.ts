@@ -10,6 +10,7 @@ import type {
   CollectionViewState,
   CollectionViewStateOf,
 } from '../types/state'
+import { kanbanGroupBy } from './kanban-group-by'
 import {
   collectionViewLayoutModes,
   collectionViewSettingsIds,
@@ -51,7 +52,11 @@ export function collectionViewSettingsValue<
       current.sort?.id ?? input.defaults?.sort?.id ?? sorts[0]
   }
   if (Object.keys(input.groupings ?? {}).length > 0) {
-    value[collectionViewSettingsIds.groupBy] = current.groupBy
+    value[collectionViewSettingsIds.groupBy] = kanbanGroupBy(
+      input,
+      current.layout,
+      current.groupBy,
+    )
   }
   for (const [id, filter] of Object.entries(input.filters ?? {})) {
     const list = filterValueList(current.filters[id])
