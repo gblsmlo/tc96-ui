@@ -2,7 +2,6 @@
 
 import { DragDropProvider, DragOverlay } from '@dnd-kit/react'
 import { calendarDateKey, calendarRange } from '@tc96/ui/helpers/calendar-date'
-import { formatDate } from '@tc96/ui/helpers/date'
 import { toZonedDateTime } from '@tc96/ui/helpers/zoned-date-time'
 import type { ReactNode } from 'react'
 import { useLayoutEffect, useMemo, useRef } from 'react'
@@ -15,11 +14,20 @@ import { CalendarTimeGrid } from '../../components/calendar-time-grid'
 import { DraggableCalendarItem } from '../../components/draggable-calendar-item'
 import { useCalendarDragAndDrop } from '../../hooks/use-calendar-drag-and-drop'
 import { useNow } from '../../hooks/use-now'
+import {
+  CALENDAR_HOUR_LABELS,
+  CALENDAR_VIEW_CLASS,
+  calendarDayNumberLabels,
+  createCalendarLabelFormatters,
+  DEFAULT_CALENDAR_LOCALE,
+  DEFAULT_CALENDAR_WEEK_STARTS_ON,
+} from '../../lib/calendar-frame'
 import type {
   CalendarItemSegment,
   TimeGridLane,
 } from '../../lib/calendar-layout'
 import { assignTimeGridLanes, segmentRecords } from '../../lib/calendar-layout'
+import { DEFAULT_CALENDAR_LOADING_COUNT } from '../../lib/calendar-skeleton'
 import { createCalendarRecordDragId } from '../../lib/drag-and-drop'
 import {
   type CalendarResizeDirection,
@@ -77,7 +85,7 @@ export interface CalendarViewProps<TRecord = unknown>
   weekStartsOn?: 0 | 1
 }
 
-/** Controlled calendar of day, week or month over a collection of records, with drag to reschedule, resize, slot selection and a "now" line. Never fetches or persists: it reports changes. */
+/** Controlled calendar of day, week or month over a collection of records, with drag to reschedule, resize, slot selection and a "now" line. Never fetches or persists: it reports changes. While `loading`, the items it already has for the visible range stay on screen, and skeletons show only when that range has none. */
 export function CalendarView<TRecord>({
   anchor,
   canRescheduleRecord,
@@ -85,9 +93,9 @@ export function CalendarView<TRecord>({
   getRecordLabel,
   getRecordSchedule,
   loading = false,
-  loadingCount = 3,
+  loadingCount = DEFAULT_CALENDAR_LOADING_COUNT,
   loadingLabel,
-  locale = 'pt-BR',
+  locale = DEFAULT_CALENDAR_LOCALE,
   maxVisibleMonthRecords = 3,
   mode,
   now: controlledNow,
@@ -97,7 +105,7 @@ export function CalendarView<TRecord>({
   renderRecord,
   snapMinutes = 15,
   timeZone,
-  weekStartsOn = 0,
+  weekStartsOn = DEFAULT_CALENDAR_WEEK_STARTS_ON,
 }: CalendarViewProps<TRecord>) {
   const now = useNow(controlledNow)
   const contentRef = useRef<HTMLDivElement | null>(null)
@@ -143,7 +151,7 @@ export function CalendarView<TRecord>({
     [collection.getKey, collection.records, range, resolveSchedule, timeZone],
   )
   const labels = useMemo(
-    () => createLabelFormatters(locale, timeZone),
+    () => createCalendarLabelFormatters(locale, timeZone),
     [locale, timeZone],
   )
 
@@ -271,7 +279,7 @@ export function CalendarView<TRecord>({
   return (
     <div
       aria-busy={loading ? 'true' : undefined}
-      className="flex h-full min-h-0 min-w-0 flex-col"
+      className={CALENDAR_VIEW_CLASS}
       data-calendar-mode={mode}
       data-slot="calendar-view"
       ref={contentRef}
@@ -298,15 +306,10 @@ export function CalendarView<TRecord>({
           <CalendarTimeGrid
             allDaySegmentsByDay={timeGrid.allDaySegmentsByDay}
             columnHeadingOf={labels.fullDate}
-            dayNumberLabels={range.map((date) => ({
-              label: String(date.day),
-              weekday: labels.weekdayShort(date),
-            }))}
+            dayNumberLabels={calendarDayNumberLabels(range, labels)}
             dropEnabled={dragEnabled && !loading}
             gridLabel={labels.rangeTitle(range)}
-            hourLabels={HOURS.map(
-              (hour) => `${String(hour).padStart(2, '0')}:00`,
-            )}
+            hourLabels={CALENDAR_HOUR_LABELS}
             lanesByDay={timeGrid.lanesByDay}
             loading={loading}
             nowMinutes={zonedNow.minutes}
@@ -349,27 +352,4 @@ export function CalendarView<TRecord>({
       </DragDropProvider>
     </div>
   )
-}
-
-const HOURS = Array.from({ length: 24 }, (_, hour) => hour)
-
-function createLabelFormatters(locale: string, timeZone: string) {
-  const full = (date: CalendarDate) => formatDate(date, 'dateFull', { locale })
-
-  return {
-    fullDate: full,
-    monthTitle: (date: CalendarDate) =>
-      formatDate(date, 'monthLong', { locale }),
-    rangeTitle: (range: readonly CalendarDate[]) => {
-      const first = range[0]
-      const last = range[range.length - 1]
-      if (!first || !last) return ''
-
-      return range.length === 1 ? full(first) : `${full(first)} – ${full(last)}`
-    },
-    timeZoneLabel: (instant: Date) =>
-      formatDate(instant, 'timeZoneOffset', { locale, timeZone }),
-    weekdayShort: (date: CalendarDate) =>
-      formatDate(date, 'weekday', { locale }),
-  }
 }

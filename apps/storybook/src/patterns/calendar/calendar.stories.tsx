@@ -89,7 +89,7 @@ export const WeekStartsOnMonday: Story = {
 }
 
 export const Loading: Story = {
-  args: { loading: true },
+  args: { empty: true, loading: true },
 }
 
 export const Empty: Story = {
@@ -171,7 +171,13 @@ function LoadingWorkspace() {
     }
   }, [])
 
-  return <CalendarWorkspace loading={loading} />
+  return (
+    <CalendarWorkspace
+      key={String(loading)}
+      loading={loading}
+      {...(loading ? { initialEvents: [] } : {})}
+    />
+  )
 }
 
 const calendarOf = (canvasElement: HTMLElement) => {
@@ -220,6 +226,40 @@ export const LoadsIntoItems: Story = {
     await expect(
       (await canvas.findAllByRole('button', { name: /^Abrir / })).length,
     ).toBeGreaterThan(0)
+  },
+}
+
+export const ReloadKeepsItems: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <CalendarWorkspace loading />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const expectItemsStay = async () => {
+      await expect(calendarOf(canvasElement)).toHaveAttribute(
+        'aria-busy',
+        'true',
+      )
+      await expect(
+        (await canvas.findAllByRole('button', { name: /^Abrir / })).length,
+      ).toBeGreaterThan(0)
+      await expect(
+        canvasElement.querySelector('[data-slot="calendar-item-skeleton"]'),
+      ).toBeNull()
+      await expect(
+        canvas.queryAllByRole('button', { name: /^Mover / }),
+      ).toHaveLength(0)
+    }
+
+    await expectItemsStay()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Mês' }))
+    await waitFor(() =>
+      expect(calendarOf(canvasElement)).toHaveAttribute(
+        'data-calendar-mode',
+        'month',
+      ),
+    )
+    await expectItemsStay()
   },
 }
 

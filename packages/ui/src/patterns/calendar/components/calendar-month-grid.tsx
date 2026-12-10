@@ -5,9 +5,15 @@ import {
   isSameCalendarDate,
 } from '@tc96/ui/helpers/calendar-date'
 import type { ReactNode } from 'react'
-import type { CalendarItemSegment } from '../lib/calendar-layout'
+import { useMemo } from 'react'
+import {
+  type CalendarItemSegment,
+  hasCalendarSegments,
+} from '../lib/calendar-layout'
+import { calendarSkeletonDays } from '../lib/calendar-skeleton'
 import type { CalendarDate } from '../types'
 import { CalendarMonthDayCell } from './calendar-month-day-cell'
+import { CalendarMonthGridFrame } from './calendar-month-grid-frame'
 
 /** Props of `CalendarMonthGrid`. */
 export interface CalendarMonthGridProps<TRecord> {
@@ -19,9 +25,9 @@ export interface CalendarMonthGridProps<TRecord> {
   dropEnabled: boolean
   /** Screen-reader heading of the grid. */
   gridLabel: string
-  /** Shows skeletons in the first `loadingCount` cells instead of segments. */
+  /** Shows a skeleton chip in `loadingCount` cells only when no day has a segment; the segments it already has stay on screen. */
   loading: boolean
-  /** Number of cells that show a skeleton while `loading`. */
+  /** Number of cells that show a skeleton while `loading`; the cells are picked from each day's key, so they vary by month and never move between renders. */
   loadingCount: number
   /** Accessible name of the skeletons. */
   loadingLabel?: string
@@ -58,57 +64,37 @@ export function CalendarMonthGrid<TRecord>({
   today,
   weekdayLabels,
 }: CalendarMonthGridProps<TRecord>) {
-  const weeks: CalendarDate[][] = []
-  for (let index = 0; index < range.length; index += 7) {
-    weeks.push(range.slice(index, index + 7) as CalendarDate[])
-  }
+  const showSkeletons = loading && !hasCalendarSegments(segmentsByDay)
+  const skeletonDays = useMemo(
+    () =>
+      showSkeletons
+        ? calendarSkeletonDays(range, loadingCount, anchorMonth)
+        : null,
+    [anchorMonth, loadingCount, range, showSkeletons],
+  )
 
   return (
-    <div
-      className="grid min-w-0 overflow-hidden rounded-lg border border-border/80 bg-border/70"
-      data-slot="calendar-month-grid"
-    >
-      <h2 className="sr-only">{gridLabel}</h2>
-      <div aria-hidden="true" className="grid grid-cols-7 gap-px">
-        {weekdayLabels.map((label) => (
-          <div
-            className="bg-background px-1.5 py-2 text-center font-medium text-muted-foreground text-xs"
-            key={label}
-          >
-            {label}
-          </div>
-        ))}
-      </div>
-
-      {weeks.map((week, weekIndex) => (
-        <div
-          className="grid grid-cols-7 gap-px pt-px"
-          key={calendarDateKey(week[0] as CalendarDate)}
-        >
-          {week.map((date, dayIndex) => {
-            const position = weekIndex * 7 + dayIndex
-
-            return (
-              <CalendarMonthDayCell
-                date={date}
-                dayLabel={dayLabelOf(date)}
-                dropEnabled={dropEnabled}
-                isOutsideMonth={date.month !== anchorMonth}
-                isToday={isSameCalendarDate(date, today)}
-                key={calendarDateKey(date)}
-                loading={loading}
-                maxVisibleRecords={maxVisibleRecords}
-                overflowLabel={(hiddenCount) => `+${hiddenCount}`}
-                renderSegment={renderSegment}
-                segments={segmentsByDay.get(calendarDateKey(date)) ?? []}
-                showSkeleton={loading && position < loadingCount}
-                {...(loadingLabel ? { loadingLabel } : {})}
-                {...(onDaySelect ? { onDaySelect } : {})}
-              />
-            )
-          })}
-        </div>
-      ))}
-    </div>
+    <CalendarMonthGridFrame
+      gridLabel={gridLabel}
+      range={range}
+      renderDay={(date) => (
+        <CalendarMonthDayCell
+          date={date}
+          dayLabel={dayLabelOf(date)}
+          dropEnabled={dropEnabled}
+          isOutsideMonth={date.month !== anchorMonth}
+          isToday={isSameCalendarDate(date, today)}
+          key={calendarDateKey(date)}
+          maxVisibleRecords={maxVisibleRecords}
+          overflowLabel={(hiddenCount) => `+${hiddenCount}`}
+          renderSegment={renderSegment}
+          segments={segmentsByDay.get(calendarDateKey(date)) ?? []}
+          showSkeleton={skeletonDays?.has(calendarDateKey(date)) ?? false}
+          {...(loadingLabel ? { loadingLabel } : {})}
+          {...(onDaySelect ? { onDaySelect } : {})}
+        />
+      )}
+      weekdayLabels={weekdayLabels}
+    />
   )
 }
