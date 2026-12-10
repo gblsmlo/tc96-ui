@@ -31,6 +31,12 @@ function filterValueList(
   return typeof value === 'string' ? [value] : value
 }
 
+function singleFilterValue(
+  value: CollectionViewFilterValue | undefined,
+): string | null {
+  return filterValueList(value)[0] ?? null
+}
+
 function sortItemOf(
   definition: CollectionViewInput,
   texts: CollectionViewTexts,
@@ -66,15 +72,20 @@ function groupItemOf(
   }
 }
 
-function filterItemsOf(definition: CollectionViewInput): ViewSettingsItem[] {
+function filterItemsOf(
+  definition: CollectionViewInput,
+  texts: CollectionViewTexts,
+): ViewSettingsItem[] {
   return Object.entries(definition.filters ?? {}).map(([id, filter]) => {
-    const item: ViewSettingsItem = {
-      kind: 'multi',
+    const base = {
       id: `${collectionViewSettingsIds.filterPrefix}${id}`,
       label: definition.labels.filters?.[id] ?? id,
       icon: filter.icon,
       countsAsFilter: true,
     }
+    const item: ViewSettingsItem = filter.multiple
+      ? { ...base, kind: 'multi' }
+      : { ...base, kind: 'single', allLabel: texts.anyValue }
     const options = filter.options
     if (typeof options === 'string' || 'by' in options) return item
     return {
@@ -112,10 +123,10 @@ function defaultsOf(
   if (Object.keys(definition.groupings ?? {}).length > 0) {
     defaults[collectionViewSettingsIds.groupBy] = initial.groupBy
   }
-  for (const id of Object.keys(definition.filters ?? {})) {
-    defaults[`${collectionViewSettingsIds.filterPrefix}${id}`] = [
-      ...filterValueList(initial.filters[id]),
-    ]
+  for (const [id, filter] of Object.entries(definition.filters ?? {})) {
+    defaults[`${collectionViewSettingsIds.filterPrefix}${id}`] = filter.multiple
+      ? [...filterValueList(initial.filters[id])]
+      : singleFilterValue(initial.filters[id])
   }
   if (fieldIds.length > 0) {
     defaults[collectionViewSettingsIds.columns] = initial.visibleColumns.filter(
@@ -138,7 +149,7 @@ export function resolveCollectionViewSettings<
     sortItemOf(input, resolved),
     groupItemOf(input, resolved),
   ].filter((item): item is ViewSettingsItem => item !== null)
-  const filters = filterItemsOf(input)
+  const filters = filterItemsOf(input, resolved)
   const fields = hideableFieldsOf(input)
   if (display.length === 0 && filters.length === 0 && fields.length === 0) {
     return null

@@ -8,7 +8,7 @@ One collection screen driven by data: the consumer hands `CollectionView` a defi
 | --- | --- |
 | `core.ts` | the React-free surface: the definition and state types, `defineCollectionView`, `extendCollectionView`, `initialCollectionViewState`, `nextCollectionViewState`, `collectionViewType` |
 | `parts.ts` | the React side of the contract: the parts types, `CollectionViewProps` and `defineCollectionParts` |
-| `types/` | `definition.ts`, `state.ts`, `checks.ts` (React-free) and `parts.ts` (React types); `index.ts` re-exports the first three |
+| `types/` | `definition.ts` (with the catalog option types, `CollectionViewCatalogOption` and `CollectionViewCatalogsOf`, so `lib/` reads them without React), `state.ts`, `checks.ts` (React-free) and `parts.ts` (React types, re-exports the catalog types); `index.ts` re-exports the first three |
 | `lib/` | pure functions: state rules, definition checks and merge, and the resolvers that turn a definition into texts, columns, toolbar, settings schema, switcher schema, selection actions and group labels, plus the two bridges between the display menu or the switcher and a state change |
 | `hooks/` | `useCollectionViewState`: the state holder, controlled or not, and the only place a state change is reported |
 | `components/` | the parts of one `CollectionView`, never public: columns, toolbar, switcher, settings, selection bar, footer and error surface |

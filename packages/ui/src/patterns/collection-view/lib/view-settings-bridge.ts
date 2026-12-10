@@ -48,10 +48,11 @@ export function collectionViewSettingsValue<
   if (Object.keys(input.groupings ?? {}).length > 0) {
     value[collectionViewSettingsIds.groupBy] = current.groupBy
   }
-  for (const id of Object.keys(input.filters ?? {})) {
-    value[`${collectionViewSettingsIds.filterPrefix}${id}`] = [
-      ...filterValueList(current.filters[id]),
-    ]
+  for (const [id, filter] of Object.entries(input.filters ?? {})) {
+    const list = filterValueList(current.filters[id])
+    value[`${collectionViewSettingsIds.filterPrefix}${id}`] = filter.multiple
+      ? [...list]
+      : (list[0] ?? null)
   }
   const hideable = hideableColumnIds(input)
   if (hideable.length > 0) {
@@ -77,8 +78,10 @@ function visibleColumnsChange(
   return {
     type: 'visibleColumns',
     visibleColumns: [
-      ...fixed,
-      ...stringList(next[collectionViewSettingsIds.columns]),
+      ...new Set([
+        ...fixed,
+        ...stringList(next[collectionViewSettingsIds.columns]),
+      ]),
     ],
   }
 }
@@ -101,7 +104,6 @@ function sortChange(
 
 function filterChange(
   definition: CollectionViewInput,
-  state: CollectionViewState,
   next: Readonly<Record<string, unknown>>,
   itemId: string,
 ): CollectionViewChange | null {
@@ -109,20 +111,19 @@ function filterChange(
   const spec = definition.filters?.[filter]
   if (spec === undefined) return null
 
-  const chosen = stringList(next[itemId])
   if (spec.multiple) {
+    const chosen = stringList(next[itemId])
     return {
       type: 'filter',
       filter,
       value: chosen.length === 0 ? null : chosen,
     }
   }
-  const previous = filterValueList(state.filters[filter])
-  const added = chosen.filter((id) => !previous.includes(id))
+  const picked = next[itemId]
   return {
     type: 'filter',
     filter,
-    value: added.at(-1) ?? chosen.at(-1) ?? null,
+    value: typeof picked === 'string' ? picked : null,
   }
 }
 
@@ -143,7 +144,7 @@ function itemChange(
   }
   if (itemId === columns) return visibleColumnsChange(definition, state, next)
   if (itemId.startsWith(filterPrefix)) {
-    return filterChange(definition, state, next, itemId)
+    return filterChange(definition, next, itemId)
   }
   return null
 }

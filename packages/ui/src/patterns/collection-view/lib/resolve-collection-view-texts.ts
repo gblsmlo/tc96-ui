@@ -53,6 +53,7 @@ export function collectionViewDefaultTexts(
     viewSwitcher,
   } = labels
   return {
+    anyValue: viewSettings.anyValue,
     clearFilters: viewSettings.clearFilters,
     clearSelection: collection.clearSelection,
     collapseGroup: collection.collapseGroup,
