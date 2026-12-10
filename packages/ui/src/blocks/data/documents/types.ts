@@ -9,7 +9,7 @@ import type {
 } from '../shared/collection/types'
 import type { DocumentsViewSettingsSchema } from './documents-schema-ui'
 
-export type DocumentsMode = 'gallery' | 'list' | 'table'
+export type DocumentsMode = 'gallery' | 'table'
 
 export type DocumentsKind = 'file' | 'link' | 'note' | 'page'
 
@@ -34,8 +34,6 @@ export type DocumentsPinnedGroup = 'pinned' | 'recent'
 export type DocumentsPerson = DataCollectionPerson
 
 export type DocumentsSavedView = DataCollectionSavedView
-
-export type DocumentsTypeColors = Partial<Record<DocumentsType, string>>
 
 export type DocumentsUpload =
   | { progress: number; status: 'uploading' }
@@ -86,7 +84,6 @@ export type DocumentsColumnId =
   | 'actions'
   | 'createdAt'
   | 'createdBy'
-  | 'linkedTo'
   | 'name'
   | 'size'
   | 'type'
@@ -117,7 +114,6 @@ export interface DocumentsLabels
   noCreator: string
   noDate: string
   noGrouping: string
-  noLink: string
   noResult: string
   noSize: string
   open: string
@@ -277,13 +273,13 @@ export interface DocumentsProps extends DataCollectionLoadProps {
   timeZone?: string
   /** Total number of records across every page. */
   total?: number
-  /** Tone of each document type. */
-  typeColors?: DocumentsTypeColors
   /** The active type filter. */
   typeFilter?: DocumentsType[]
+  /** How the Tipo column renders: `plain` shows the icon and the label in the type tone, `badge` shows a badge. */
+  typeVariant?: 'badge' | 'plain'
   /**
    * The Exibição menu as data; defaults to a schema built from `labels`. A
-   * custom schema must keep the modes `table`, `list` and `gallery` and the
+   * custom schema must keep the modes `table` and `gallery` and the
    * item ids `sort` (Ordenar), `groupBy` (Agrupar), `type` and `creator` (the
    * filters); the block maps them to `sort`, `groupBy`, `typeFilter` and
    * `creatorFilter` and supplies their options. With a custom schema, `labels`

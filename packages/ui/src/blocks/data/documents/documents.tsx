@@ -16,7 +16,6 @@ import {
   isDataCollectionReloading,
 } from '../shared/collection/data-collection-load-state'
 import { dataCollectionTableLoadingAnatomy } from '../shared/collection/data-collection-loading'
-import { DataCollectionListHeader } from '../shared/collection/data-collection-record-parts'
 import { DataCollectionViewSwitcher } from '../shared/collection/data-collection-view-switcher'
 import {
   defaultDataCollectionLocale,
@@ -38,12 +37,7 @@ import {
   documentsViews,
 } from './documents-options'
 import { DocumentsPinned } from './documents-pinned'
-import {
-  documentsListColumns,
-  renderDocumentsGalleryCard,
-  renderDocumentsListRow,
-} from './documents-records'
-import { documentsRowActionsOf } from './documents-row-actions'
+import { renderDocumentsGalleryCard } from './documents-records'
 import { createDocumentsSelectionActions } from './documents-selection-actions'
 import { DocumentsToolbar } from './documents-toolbar'
 import { resolveDocumentsLabels } from './labels'
@@ -78,7 +72,7 @@ const viewIcons = Object.fromEntries(
   }),
 ) as Record<DocumentsView, ReactNode>
 
-/** The one collection block of the documents domain: notes, pages, weblinks and files as a Tabela, a Lista or a Galeria, with views by type, type and Criado por filters, sort, grouping, saved views, a pinned strip, upload progress, row actions, selection with bulk actions and pagination. Composes the shared data collection, `ActionBar`, `CollectionPagination`, the view settings sections, `Card`, `Progress` and `IconFrame`. Controlled: it never uploads, filters, sorts or pages `records`; the app passes the page and handles every callback. */
+/** The one collection block of the documents domain: notes, pages, weblinks and files as a Tabela or a Galeria, with views by type, type and Criado por filters, sort, grouping, saved views, a pinned strip, upload progress, row actions, selection with bulk actions and pagination. Composes the shared data collection, `ActionBar`, `CollectionPagination`, the view settings sections, `Card`, `Progress` and `IconFrame`. Controlled: it never uploads, filters, sorts or pages `records`; the app passes the page and handles every callback. */
 export function Documents({
   className,
   collapsedGroupIds,
@@ -136,8 +130,8 @@ export function Documents({
   sort: sortProp,
   timeZone = defaultDataCollectionTimeZone,
   total,
-  typeColors,
   typeFilter: typeFilterProp,
+  typeVariant = 'plain',
   uploadAccept,
   view: viewProp,
   viewSettingsSchema,
@@ -205,10 +199,6 @@ export function Documents({
   const share = useStableHandler(onShare)
   const remove = useStableHandler(onDelete)
 
-  const offersRowActions = Boolean(
-    onDelete || onDownload || onOpen || onPinnedChange || onRename || onShare,
-  )
-
   const context = useMemo<DocumentsFieldContext>(
     () => ({
       labels,
@@ -223,7 +213,7 @@ export function Documents({
       people,
       selectedIds: selectedSet,
       timeZone,
-      typeColors,
+      typeVariant,
     }),
     [
       changePinned,
@@ -238,7 +228,7 @@ export function Documents({
       share,
       timeZone,
       toggleSelected,
-      typeColors,
+      typeVariant,
     ],
   )
 
@@ -331,12 +321,6 @@ export function Documents({
       selectedRows={rows}
     />
   )
-  const selectedRows = useMemo(
-    () => records.filter((item) => selectedSet.has(item.id)),
-    [records, selectedSet],
-  )
-  const allSelected =
-    records.length > 0 && records.every((item) => selectedSet.has(item.id))
 
   const isReloading = isDataCollectionReloading(pending, records.length)
 
@@ -445,32 +429,6 @@ export function Documents({
           getRowOpenLabel={(item) => labels.openRecord(item.name)}
           groupBy={groupBy}
           label={labels.title}
-          listHeader={
-            selectable && (records.length > 0 || loading) ? (
-              <DataCollectionListHeader
-                actions={
-                  records.length > 0
-                    ? records.some(
-                        (item) =>
-                          documentsRowActionsOf(context, item).length > 0,
-                      )
-                    : offersRowActions
-                }
-                columns={documentsListColumns(labels)}
-                icon
-                selection={{
-                  checked: allSelected,
-                  indeterminate: selectedSet.size > 0 && !allSelected,
-                  label: labels.selectAll,
-                  onCheckedChange: (checked) =>
-                    setSelectedIds(
-                      checked ? records.map((item) => item.id) : noIds,
-                    ),
-                }}
-                title={labels.columns.name}
-              />
-            ) : undefined
-          }
           mode={mode}
           onCollapsedGroupIdsChange={
             onCollapsedGroupIdsChange
@@ -479,7 +437,6 @@ export function Documents({
           }
           onOpen={openRecord ? (item) => openRecord(item.id) : undefined}
           renderGalleryRecord={renderDocumentsGalleryCard(context)}
-          renderListRecord={renderDocumentsListRow(context)}
           selectionActions={
             selectable
               ? ({ clearSelection, selectedRows: rows }) =>
@@ -489,11 +446,6 @@ export function Documents({
           table={table}
         />
       )}
-      {!busy && mode === 'list' && selectable && selectedRows.length > 0 ? (
-        <div className="pointer-events-none sticky bottom-3 flex justify-center">
-          {selectionBar(selectedRows, () => setSelectedIds(noIds))}
-        </div>
-      ) : null}
     </DataCollectionFrame>
   )
 }

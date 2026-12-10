@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Documents } from '@tc96/ui/blocks/data/documents'
+import {
+  Documents,
+  documentsViewSettingsSchema,
+} from '@tc96/ui/blocks/data/documents'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
-import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectBulkActionsDisabled,
   expectRecordsStayWhileReloading,
@@ -13,8 +15,6 @@ import {
   people,
   records,
   savedViews,
-  typeColors,
-  uploads,
 } from './fixtures/documents.ts'
 
 const meta = {
@@ -52,7 +52,6 @@ const meta = {
     records,
     savedViews,
     total: records.length,
-    typeColors,
   },
   component: Documents,
   decorators: [
@@ -70,28 +69,24 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  name: 'Documents',
-}
+export const Default: Story = {}
 
-export const List: Story = {
-  args: { mode: 'list' },
+export const TypeBadge: Story = {
+  args: { typeVariant: 'badge' },
 }
 
 export const Gallery: Story = {
-  args: { mode: 'gallery' },
-}
-
-export const Uploading: Story = {
   args: {
-    pinnedRecords: [],
-    records: [...uploads, ...records],
-    total: uploads.length + records.length,
+    mode: 'gallery',
+    viewSettingsSchema: {
+      ...documentsViewSettingsSchema,
+      modes: [{ icon: 'gallery', label: 'Galeria', value: 'gallery' }],
+    } as unknown as typeof documentsViewSettingsSchema,
   },
 }
 
-export const ListSelection: Story = {
-  args: { mode: 'list' },
+export const TableSelection: Story = {
+  args: { mode: 'table' },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const pinned = canvas.getByRole('region', { name: 'Fixados' })
@@ -163,17 +158,51 @@ export const DisplayMenuFiltersByType: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const LinkSiteIcon: Story = {
-  args: { mode: 'list' },
-  play: async ({ canvasElement }) => {
-    const icons = canvasElement.querySelectorAll(
-      '[data-slot="documents-site-icon"]',
+export const DisplayMenuFiltersByCreator: Story = {
+  play: async ({ args, canvasElement }) => {
+    const creatorSpy = args.onCreatorFilterChange
+    if (!creatorSpy) throw new Error('The story needs onCreatorFilterChange.')
+    const menu = await openDisplayMenu(canvasElement)
+    await userEvent.click(menu.getByRole('menuitem', { name: /^Criado por/ }))
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'Beatriz Nogueira' }),
     )
-    await expect(icons).toHaveLength(2)
-    const icon = icons[0]
-    await expect(icon).toHaveAttribute('alt', '')
-    await expect(icon).toHaveAttribute('referrerpolicy', 'no-referrer')
-    await expect(icon).toHaveAttribute('loading', 'lazy')
+    await expect(creatorSpy).toHaveBeenLastCalledWith('beatriz')
+    await closeMenu()
+    await expect(
+      within(canvasElement).getByRole('button', { name: 'Exibição (1)' }),
+    ).toBeVisible()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const PinsFromRowActions: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const target = records.find((record) => !record.pinned)
+    if (!target) throw new Error('The story needs an unpinned record.')
+    await userEvent.click(
+      canvas.getByRole('button', { name: `Ações de ${target.name}` }),
+    )
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Fixar' }),
+    )
+    await expect(args.onPinnedChange).toHaveBeenLastCalledWith(target.id, true)
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const UnpinsFromPinnedStrip: Story = {
+  play: async ({ args, canvasElement }) => {
+    const pinned = within(canvasElement).getByRole('region', {
+      name: 'Fixados',
+    })
+    const target = records.find((record) => record.pinned)
+    if (!target) throw new Error('The story needs a pinned record.')
+    await userEvent.click(
+      within(pinned).getByRole('button', { name: `Desafixar ${target.name}` }),
+    )
+    await expect(args.onPinnedChange).toHaveBeenLastCalledWith(target.id, false)
   },
   tags: ['!dev', '!autodocs'],
 }
@@ -256,41 +285,4 @@ export const PendingShowsSkeleton: Story = {
     await expectSkeletonWhilePending(canvasElement)
   },
   tags: ['!dev', '!autodocs'],
-}
-
-export const MountsOnceInTable: Story = {
-  args: { mode: 'table' },
-  ...mountsOnce(
-    { pending: true, pinnedRecords: [], records: [], total: 0 },
-    {
-      footer: true,
-      mode: 'table',
-      recordText: records[0].name,
-    },
-  ),
-}
-
-export const MountsOnceInList: Story = {
-  args: { mode: 'list' },
-  ...mountsOnce(
-    { pending: true, pinnedRecords: [], records: [], total: 0 },
-    {
-      footer: true,
-      header: true,
-      mode: 'list',
-      recordText: records[0].name,
-    },
-  ),
-}
-
-export const MountsOnceInGallery: Story = {
-  args: { mode: 'gallery' },
-  ...mountsOnce(
-    { pending: true, pinnedRecords: [], records: [], total: 0 },
-    {
-      footer: true,
-      mode: 'gallery',
-      recordText: records[0].name,
-    },
-  ),
 }

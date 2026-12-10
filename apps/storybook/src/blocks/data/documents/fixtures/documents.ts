@@ -3,7 +3,6 @@ import {
   type DocumentsRecord,
   type DocumentsSort,
   type DocumentsType,
-  type DocumentsTypeColors,
   type DocumentsView,
   documentsTypeOf,
   documentsViews,
@@ -16,15 +15,6 @@ export const people: DocumentsPerson[] = [
   { id: 'camila', label: 'Camila Duarte' },
   { id: 'thiago', label: 'Thiago Freitas' },
 ]
-
-export const typeColors: DocumentsTypeColors = {
-  audio: '#0891b2',
-  document: '#2563eb',
-  image: '#db2777',
-  link: '#059669',
-  note: '#d97706',
-  video: '#7c3aed',
-}
 
 const preview = (from: string, to: string) =>
   `data:image/svg+xml,${encodeURIComponent(

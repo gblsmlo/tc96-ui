@@ -1,16 +1,21 @@
 import {
+  BrowserIcon,
   FileTextIcon,
+  FilmSlateIcon,
   GlobeIcon,
   type Icon,
-  ImageIcon,
-  LinkSimpleIcon,
+  ImageSquareIcon,
   LockSimpleIcon,
-  MusicNotesIcon,
-  NotePencilIcon,
+  NotepadIcon,
   SquaresFourIcon,
   UsersIcon,
-  VideoIcon,
+  WaveformIcon,
 } from '@phosphor-icons/react'
+import {
+  type PropertyTone,
+  propertyToneClassName,
+  propertyToneColor,
+} from '@tc96/ui/lib/property-tone'
 import type {
   DocumentsAccess,
   DocumentsGroupBy,
@@ -21,11 +26,7 @@ import type {
   DocumentsView,
 } from './types'
 
-export const documentsModes: readonly DocumentsMode[] = [
-  'table',
-  'list',
-  'gallery',
-]
+export const documentsModes: readonly DocumentsMode[] = ['table', 'gallery']
 
 export const documentsViews: readonly DocumentsView[] = [
   'all',
@@ -68,20 +69,35 @@ export const documentsGroupings: readonly DocumentsGroupBy[] = [
 ]
 
 export const documentsTypeIcons: Record<DocumentsType, Icon> = {
-  audio: MusicNotesIcon,
+  audio: WaveformIcon,
   document: FileTextIcon,
-  image: ImageIcon,
-  link: LinkSimpleIcon,
-  note: NotePencilIcon,
-  video: VideoIcon,
+  image: ImageSquareIcon,
+  link: BrowserIcon,
+  note: NotepadIcon,
+  video: FilmSlateIcon,
 }
+
+export const documentsTypeTones: Record<DocumentsType, PropertyTone> = {
+  audio: 'success',
+  document: 'info',
+  image: 'purple',
+  link: 'teal',
+  note: 'warning',
+  video: 'danger',
+}
+
+export const documentsTypeClassName = (type: DocumentsType) =>
+  propertyToneClassName[documentsTypeTones[type]]
+
+export const documentsTypeColor = (type: DocumentsType) =>
+  propertyToneColor[documentsTypeTones[type]]
 
 export const documentsViewIcons: Record<DocumentsView, Icon> = {
   all: SquaresFourIcon,
   documents: FileTextIcon,
-  links: LinkSimpleIcon,
-  media: ImageIcon,
-  notes: NotePencilIcon,
+  links: BrowserIcon,
+  media: ImageSquareIcon,
+  notes: NotepadIcon,
 }
 
 export const documentsAccessIcons: Record<DocumentsAccess, Icon> = {

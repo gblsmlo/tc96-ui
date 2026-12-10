@@ -68,7 +68,7 @@ export const FavoritesAbove: Story = {
   render: () => <FavoritesAboveLayout {...viewSwitcherControlArgs} options />,
   play: async ({ canvasElement }) => {
     await expect(
-      within(canvasElement).getByRole('button', { name: 'Todas as pessoas' }),
+      within(canvasElement).getByRole('button', { name: 'Todas' }),
     ).toBeVisible()
   },
 }

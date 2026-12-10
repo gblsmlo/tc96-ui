@@ -9,7 +9,7 @@ export interface DocumentsViewSettingsLabels {
   display: string
   filters: string
   groupBy: string
-  modes: Readonly<Record<'gallery' | 'list' | 'table', string>>
+  modes: Readonly<Record<'gallery' | 'table', string>>
   noGrouping: string
   organizeBy: string
   savePreference: string
@@ -36,7 +36,6 @@ export function createDocumentsViewSettings(
     defaults: {
       layouts: {
         gallery: layoutDefaults,
-        list: layoutDefaults,
         table: layoutDefaults,
       },
       mode: 'table',
@@ -48,7 +47,6 @@ export function createDocumentsViewSettings(
     },
     modes: [
       { icon: 'table', label: labels.modes.table, value: 'table' },
-      { icon: 'list', label: labels.modes.list, value: 'list' },
       { icon: 'gallery', label: labels.modes.gallery, value: 'gallery' },
     ],
     sections: [

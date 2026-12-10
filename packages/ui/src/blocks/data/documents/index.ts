@@ -29,7 +29,6 @@ export type {
   DocumentsSavedView,
   DocumentsSort,
   DocumentsType,
-  DocumentsTypeColors,
   DocumentsUpload,
   DocumentsView,
   DocumentsWrittenRecord,
