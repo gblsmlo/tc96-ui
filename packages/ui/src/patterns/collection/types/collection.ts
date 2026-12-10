@@ -1,14 +1,9 @@
 import type { ReactNode } from 'react'
+import type { CollectionLayout } from './layout'
+
+export type { CollectionDensity, CollectionLayout } from './layout'
 
 export type CollectionGroupingId = string
-export type CollectionDensity = 'compact' | 'medium' | 'comfortable'
-export type CollectionLayout =
-  | 'calendar'
-  | 'datagrid'
-  | 'datatable'
-  | 'gallery'
-  | 'kanban'
-  | 'list'
 
 export interface CollectionOption {
   icon?: ReactNode

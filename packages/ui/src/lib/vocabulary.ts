@@ -421,25 +421,82 @@ export type ViewSettingsLabelKey =
   | 'clearFilters'
   | 'columns'
   | 'display'
+  | 'filterCount'
   | 'filters'
   | 'groupBy'
+  | 'noGrouping'
   | 'organizeBy'
   | 'properties'
+  | 'reset'
   | 'savePreference'
+  | 'showAllColumns'
   | 'sortBy'
 
 export type ViewStatusLabelKey =
   | 'empty'
   | 'emptyColumn'
+  | 'emptyFiltered'
   | 'emptyGroup'
+  | 'errorDescription'
+  | 'errorTitle'
   | 'loadingAppointment'
   | 'loadingCard'
   | 'loadingItem'
   | 'loadingRow'
+  | 'retry'
+
+export type ViewSwitcherLabelKey =
+  | 'create'
+  | 'delete'
+  | 'duplicate'
+  | 'empty'
+  | 'modified'
+  | 'options'
+  | 'rename'
+  | 'savedViews'
+  | 'search'
+  | 'searchPlaceholder'
+  | 'trigger'
+  | 'update'
+
+export type CollectionLabelKey =
+  | 'clearSelection'
+  | 'collapseGroup'
+  | 'create'
+  | 'expandGroup'
+  | 'firstPage'
+  | 'lastPage'
+  | 'nextPage'
+  | 'openRecord'
+  | 'pageRange'
+  | 'pagination'
+  | 'previousPage'
+  | 'search'
+  | 'selectAll'
+  | 'selectRecord'
+  | 'selectionActions'
+  | 'toolbar'
+
+export type CollectionCountLabelKey = 'selectedCount' | 'viewCount'
+
+export type ViewLayoutLabelKey =
+  | 'calendar'
+  | 'datagrid'
+  | 'datatable'
+  | 'gallery'
+  | 'kanban'
+  | 'list'
+
+export interface CountLabel {
+  one: string
+  other: string
+}
 
 export interface VocabularyLabels {
   accountRole: Record<AccountRole, (account: string) => string>
   accountType: Record<AccountType, string>
+  collection: Record<CollectionLabelKey, string>
+  collectionCount: Record<CollectionCountLabelKey, CountLabel>
   emptyValue: {
     display: (property: string) => string
     placeholder: (property: string) => string
@@ -449,8 +506,10 @@ export interface VocabularyLabels {
   property: Record<PropertyLabelKey, string>
   state: Record<DomainState, string>
   status: Record<StatusCategory, string>
+  viewLayout: Record<ViewLayoutLabelKey, string>
   viewSettings: Record<ViewSettingsLabelKey, string>
   viewStatus: Record<ViewStatusLabelKey, string>
+  viewSwitcher: Record<ViewSwitcherLabelKey, string>
 }
 
 export const ptBRVocabularyLabels: VocabularyLabels = {
@@ -464,6 +523,34 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     cash: 'Caixa',
     credit_card: 'Cartão de crédito',
     other: 'Outra',
+  },
+  collection: {
+    clearSelection: 'Limpar seleção',
+    collapseGroup: 'Recolher {group}',
+    create: 'Novo',
+    expandGroup: 'Expandir {group}',
+    firstPage: 'Primeira página',
+    lastPage: 'Última página',
+    nextPage: 'Próxima página',
+    openRecord: 'Abrir {label}',
+    pageRange: '{first}–{last} de {total}',
+    pagination: 'Paginação',
+    previousPage: 'Página anterior',
+    search: 'Buscar',
+    selectAll: 'Selecionar todos',
+    selectRecord: 'Selecionar {label}',
+    selectionActions: 'Ações dos itens selecionados',
+    toolbar: 'Controles da coleção',
+  },
+  collectionCount: {
+    selectedCount: {
+      one: '{count} selecionado',
+      other: '{count} selecionados',
+    },
+    viewCount: {
+      one: '{label}, {count} registro',
+      other: '{label}, {count} registros',
+    },
   },
   emptyValue: {
     display: (property) => `Sem ${property.toLocaleLowerCase('pt-BR')}`,
@@ -539,25 +626,55 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     'in-review': 'Em revisão',
     todo: 'A fazer',
   },
+  viewLayout: {
+    calendar: 'Calendário',
+    datagrid: 'Grade de dados',
+    datatable: 'Tabela',
+    gallery: 'Galeria',
+    kanban: 'Kanban',
+    list: 'Lista',
+  },
   viewSettings: {
     clearFilters: 'Limpar filtros',
     columns: 'Colunas',
     display: 'Exibição',
+    filterCount: '{label} ({count})',
     filters: 'Filtrado por',
     groupBy: 'Agrupamento',
+    noGrouping: 'Sem agrupamento',
     organizeBy: 'Organizado por',
     properties: 'Propriedades',
+    reset: 'Redefinir',
     savePreference: 'Salvar preferência',
+    showAllColumns: 'Mostrar todas',
     sortBy: 'Ordenação',
   },
   viewStatus: {
     empty: 'Nenhum registro para exibir.',
     emptyColumn: 'Nenhum item nesta coluna.',
+    emptyFiltered: 'Nenhum registro corresponde aos filtros.',
     emptyGroup: 'Nenhum item neste grupo.',
+    errorDescription: 'Verifique sua conexão e tente novamente.',
+    errorTitle: 'Não foi possível carregar os registros.',
     loadingAppointment: 'Carregando compromisso',
     loadingCard: 'Carregando card',
     loadingItem: 'Carregando registro',
     loadingRow: 'Carregando linha',
+    retry: 'Tentar novamente',
+  },
+  viewSwitcher: {
+    create: 'Nova visualização',
+    delete: 'Excluir',
+    duplicate: 'Duplicar',
+    empty: 'Nenhuma visualização encontrada.',
+    modified: '{label} (alterada)',
+    options: 'Opções de {label}',
+    rename: 'Renomear',
+    savedViews: 'Visualizações salvas',
+    search: 'Buscar visualização',
+    searchPlaceholder: 'Buscar…',
+    trigger: 'Visualizações',
+    update: 'Atualizar {label}',
   },
 }
 
@@ -572,6 +689,34 @@ export const enVocabularyLabels: VocabularyLabels = {
     cash: 'Cash',
     credit_card: 'Credit card',
     other: 'Other',
+  },
+  collection: {
+    clearSelection: 'Clear selection',
+    collapseGroup: 'Collapse {group}',
+    create: 'New',
+    expandGroup: 'Expand {group}',
+    firstPage: 'First page',
+    lastPage: 'Last page',
+    nextPage: 'Next page',
+    openRecord: 'Open {label}',
+    pageRange: '{first}–{last} of {total}',
+    pagination: 'Pagination',
+    previousPage: 'Previous page',
+    search: 'Search',
+    selectAll: 'Select all',
+    selectRecord: 'Select {label}',
+    selectionActions: 'Selected items actions',
+    toolbar: 'Collection controls',
+  },
+  collectionCount: {
+    selectedCount: {
+      one: '{count} selected',
+      other: '{count} selected',
+    },
+    viewCount: {
+      one: '{label}, {count} record',
+      other: '{label}, {count} records',
+    },
   },
   emptyValue: {
     display: (property) => `No ${property.toLocaleLowerCase('en')}`,
@@ -647,25 +792,55 @@ export const enVocabularyLabels: VocabularyLabels = {
     'in-review': 'In review',
     todo: 'To do',
   },
+  viewLayout: {
+    calendar: 'Calendar',
+    datagrid: 'Data grid',
+    datatable: 'Table',
+    gallery: 'Gallery',
+    kanban: 'Kanban',
+    list: 'List',
+  },
   viewSettings: {
     clearFilters: 'Clear filters',
     columns: 'Columns',
     display: 'Display',
+    filterCount: '{label} ({count})',
     filters: 'Filtered by',
     groupBy: 'Grouping',
+    noGrouping: 'No grouping',
     organizeBy: 'Organized by',
     properties: 'Properties',
+    reset: 'Reset',
     savePreference: 'Save preference',
+    showAllColumns: 'Show all',
     sortBy: 'Sorting',
   },
   viewStatus: {
     empty: 'No records to show.',
     emptyColumn: 'No items in this column.',
+    emptyFiltered: 'No records match the filters.',
     emptyGroup: 'No items in this group.',
+    errorDescription: 'Check your connection and try again.',
+    errorTitle: 'Could not load the records.',
     loadingAppointment: 'Loading appointment',
     loadingCard: 'Loading card',
     loadingItem: 'Loading record',
     loadingRow: 'Loading row',
+    retry: 'Try again',
+  },
+  viewSwitcher: {
+    create: 'New view',
+    delete: 'Delete',
+    duplicate: 'Duplicate',
+    empty: 'No views found.',
+    modified: '{label} (edited)',
+    options: '{label} options',
+    rename: 'Rename',
+    savedViews: 'Saved views',
+    search: 'Search views',
+    searchPlaceholder: 'Search…',
+    trigger: 'Views',
+    update: 'Update {label}',
   },
 }
 

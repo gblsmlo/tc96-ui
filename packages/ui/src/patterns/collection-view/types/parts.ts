@@ -1,0 +1,176 @@
+import type { ComponentType, ReactNode } from 'react'
+
+import type {
+  CollectionViewAddedActionIds,
+  CollectionViewCatalogNames,
+  CollectionViewColumnIds,
+  CollectionViewIconKeys,
+  CollectionViewInput,
+  CollectionViewLayoutIds,
+  CollectionViewRecordOf,
+  CollectionViewTextsOf,
+  CollectionViewViewIds,
+} from './definition'
+import type {
+  CollectionViewAction,
+  CollectionViewChangeOf,
+  CollectionViewRecordAction,
+  CollectionViewStateOf,
+} from './state'
+
+export type CollectionViewIcon = ComponentType<{ className?: string }>
+
+export interface CollectionViewCatalogOption {
+  readonly id: string
+  readonly label: string
+  readonly icon?: string
+}
+
+export type CollectionViewCatalogsOf<D> = {
+  readonly [K in CollectionViewCatalogNames<D>]?: readonly CollectionViewCatalogOption[]
+}
+
+export interface CollectionViewCellProps<D, TOptions = undefined> {
+  record: CollectionViewRecordOf<D>
+  texts: CollectionViewTextsOf<D>
+  catalogs: CollectionViewCatalogsOf<D>
+  icons: Readonly<Record<string, CollectionViewIcon | undefined>>
+  options: TOptions
+  locale: string
+  timeZone?: string
+  report: (action: CollectionViewRecordAction<D>) => void
+}
+
+export interface CollectionViewRecordProps<D, TOptions = undefined>
+  extends CollectionViewCellProps<D, TOptions> {
+  selected: boolean
+  visibleColumns: readonly string[]
+}
+
+export interface CollectionViewSlotProps<D, TOptions = undefined> {
+  state: CollectionViewStateOf<D>
+  records: readonly CollectionViewRecordOf<D>[]
+  texts: CollectionViewTextsOf<D>
+  catalogs: CollectionViewCatalogsOf<D>
+  icons: Readonly<Record<string, CollectionViewIcon | undefined>>
+  options: TOptions
+  locale: string
+  timeZone?: string
+  report: (action: CollectionViewAction<D>) => void
+}
+
+export type CollectionViewCell<D, TOptions = undefined> = ComponentType<
+  CollectionViewCellProps<D, TOptions>
+>
+export type CollectionViewRecordRenderer<
+  D,
+  TOptions = undefined,
+> = ComponentType<CollectionViewRecordProps<D, TOptions>>
+export type CollectionViewSlot =
+  | 'beforeRecords'
+  | 'footer'
+  | 'toolbarEnd'
+  | 'toolbarStart'
+
+type RendererLayout = 'calendar' | 'gallery' | 'kanban' | 'list'
+
+export type CollectionViewPartsInput<D, TOptions = undefined> = {
+  readonly cells: {
+    readonly [K in CollectionViewColumnIds<D>]: CollectionViewCell<D, TOptions>
+  }
+  readonly icons?: {
+    readonly [K in CollectionViewIconKeys<D>]?: CollectionViewIcon
+  }
+  readonly slots?: {
+    readonly [S in CollectionViewSlot]?: ComponentType<
+      CollectionViewSlotProps<D, TOptions>
+    >
+  }
+  readonly selection?: CollectionViewCell<D, TOptions>
+} & ([CollectionViewLayoutIds<D> & RendererLayout] extends [never]
+  ? { readonly records?: never }
+  : {
+      readonly records: {
+        readonly [L in CollectionViewLayoutIds<D> &
+          RendererLayout]: CollectionViewRecordRenderer<D, TOptions>
+      }
+    }) &
+  (undefined extends TOptions
+    ? { readonly options?: TOptions }
+    : { readonly options: TOptions })
+
+declare const collectionViewPartsMark: unique symbol
+
+export type CollectionViewParts<
+  D,
+  TOptions = undefined,
+> = CollectionViewPartsInput<D, TOptions> & {
+  readonly [collectionViewPartsMark]?: D
+}
+
+export interface CollectionViewRun {
+  readonly ids: readonly string[]
+  readonly choice?: string | readonly string[]
+}
+
+type AddedActionHandlers<D> = [CollectionViewAddedActionIds<D>] extends [never]
+  ? { actions?: never }
+  : {
+      actions: {
+        readonly [K in CollectionViewAddedActionIds<D>]: (
+          run: CollectionViewRun,
+        ) => void
+      }
+    }
+
+export type CollectionViewProps<
+  D extends CollectionViewInput,
+  TOptions = undefined,
+> = {
+  definition: D
+  parts: CollectionViewParts<NoInfer<D>, TOptions>
+  /** The page to show, already filtered, sorted and paginated by the consumer; rendered in the given order. */
+  records: readonly CollectionViewRecordOf<D>[]
+  /** The whole screen state; makes the component controlled. There is no control per field. */
+  state?: CollectionViewStateOf<D>
+  /** Laid over `initialCollectionViewState(definition)` when `state` is absent. */
+  defaultState?: Partial<CollectionViewStateOf<D>>
+  /** Called at most once per gesture, with the whole next state and the change that produced it. Never called on mount, from an effect, or for a gesture that changes nothing. */
+  onStateChange?: (
+    next: CollectionViewStateOf<D>,
+    change: CollectionViewChangeOf<D>,
+  ) => void
+  /** Called at most once per gesture with what the person asks the consumer to do with data; after `onStateChange` when a gesture calls both. The error surface and its retry button render without it. */
+  onAction?: (action: CollectionViewAction<D>) => void
+  /** Options of the filters, groupings and choices whose `options` name a catalog. */
+  catalogs?: CollectionViewCatalogsOf<D>
+  counts?: { readonly [K in CollectionViewViewIds<D> | 'all']?: number }
+  /** The saved views of the `saved` group, shown only when the definition sets `views.saved`; `icon` is a key of `parts.icons`. */
+  savedViews?: readonly {
+    readonly id: string
+    readonly label: string
+    readonly icon?: string
+  }[]
+  /** The selected saved view differs from what is stored: the switcher offers the update item. */
+  savedViewModified?: boolean
+  /** A saved view change is in flight: duplicate and update stay disabled. */
+  savedViewsPending?: boolean
+  /** Rendered only when the definition sets `pagination`. */
+  pageCount?: number
+  /** With `total`, the footer shows the visible range. */
+  pageSize?: number
+  total?: number
+  /** Records are loading: skeleton rows without records, the reloading overlay over records already shown. */
+  pending?: boolean
+  /** The load failed: the pattern's own error surface, with its default texts and a retry button reporting `onAction({ type: 'retry' })`, replaces the table and the footer; the toolbar stays. Ignored while loading without records. */
+  error?: boolean
+  /** The records are narrowed by a filter or a view, so an empty page shows `texts.emptyFiltered`. */
+  filtered?: boolean
+  /** Defaults to `pt-BR`. */
+  locale?: string
+  /** Passed to every cell, record renderer and slot; without it an instant shows in the viewer's zone. */
+  timeZone?: string
+  /** Screen-level content per slot, rendered after the slot of the parts map. */
+  slots?: { readonly [S in CollectionViewSlot]?: ReactNode }
+  className?: string
+} & AddedActionHandlers<D>
