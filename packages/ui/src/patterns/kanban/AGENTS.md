@@ -7,9 +7,9 @@ A board of columns of cards, usable alone or mounted by `CollectionLayoutOutlet`
 | Folder | Holds |
 | --- | --- |
 | `composition/kanban-view/` | `KanbanView` and its server-render test |
-| `components/` | the column, its header and settings popover (`KanbanColumnSettings`), the column selector, the badge, the card skeleton and the sortable card wrapper |
+| `components/` | the column, its frame (`KanbanColumnFrame`: box, header and card list), its settings popover (`KanbanColumnSettings`), the column selector, the badge, the card skeleton and the sortable card wrapper |
 | `hooks/` | drag and drop, horizontal drag-scroll, the active column |
-| `lib/` | the React-free drag helpers |
+| `lib/` | the React-free drag helpers and the board class names (`board-layout.ts`) |
 | `types.ts` | the column, actions, move and color option contracts |
 
 Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`; `components/kanban-card-skeleton.tsx` imports `kanban-card/components/kanban-card` by path. It never imports another layout.
@@ -17,6 +17,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`
 ## Dependents
 
 - `packages/ui/src/patterns/index.ts` re-exports `index.ts`; `collection/composition/collection-layout-outlet.tsx` imports the view by file path and mounts it, so the `collection` registry item ships this folder.
+- `collection/composition/collection-layout-fallback.tsx` imports `components/kanban-column-frame.tsx`, `components/kanban-column-selector.tsx` and `lib/board-layout.ts` by path, to draw the loading board before the view's code loads.
 - `scripts/bench/kanban.bench.ts` imports `index.ts`.
 - `kanban-card/` holds the card and its own `AGENTS.md`.
 
@@ -29,6 +30,8 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`
 - `KanbanView` always renders the mobile panel and the desktop board and lets CSS pick one, so the active column's cards render twice: `renderRecord` must be pure and emit no DOM ids. Below `md` sorting is off; a collapsed column has no drop target.
 - The board drag-scrolls only while card drag is enabled, and a click within 500ms of a drag is suppressed.
 - `KanbanCardSkeleton` follows the card through `loadingAnatomy` (`descriptionLines`, `fields`, `counts`, `menu`, `assignee`), at the real line heights, and wraps the card in an `output` with `aria-busy`, because an `article` cannot be `status`; the stories check that the loading card keeps the loaded height. `KanbanBadge` accepts `tone` and ignores it.
+- `KanbanView` and the collection's loading fallback draw the board with the same `lib/board-layout.ts` classes and every column with `KanbanColumnFrame`, so columns and card skeletons keep their position and size when the view replaces the fallback. The fallback sits in the collection's first chunk, so `kanban-column-frame.tsx`, `kanban-column-selector.tsx` and `board-layout.ts` import no dnd-kit and no popover: the column passes `KanbanColumnSettings` through `renderSettings`.
+- While loading, the column header keeps its add button, settings button and settings popover mounted but disabled, and the count badge holds a `Skeleton` instead of a zero; `renderHeaderActions` is the consumer's and is not disabled.
 
 ## Styling
 

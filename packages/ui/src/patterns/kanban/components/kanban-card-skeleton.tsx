@@ -106,10 +106,10 @@ export function KanbanCardSkeleton({
           <KanbanCardBody aria-hidden="true">
             {skeletonKeys('field', fields).map((key, position) => (
               <KanbanCardField key={key}>
-                <Skeleton className="my-0.75 h-3.5 w-14" />
+                <Skeleton className="my-0.5 h-4 w-14" />
                 <Skeleton
                   className={cn(
-                    'my-0.75 h-3.5',
+                    'my-0.5 h-4',
                     valueWidths[position % valueWidths.length],
                   )}
                 />

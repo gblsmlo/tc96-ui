@@ -14,11 +14,19 @@ import { KanbanColumnSelector } from '../../components/kanban-column-selector'
 import { useActiveColumnId } from '../../hooks/use-active-column-id'
 import { useHorizontalDragScroll } from '../../hooks/use-horizontal-drag-scroll'
 import { useKanbanDragAndDrop } from '../../hooks/use-kanban-drag-and-drop'
+import {
+  createColumnOptions,
+  DEFAULT_KANBAN_LOADING_COUNT,
+  KANBAN_BOARD_CLASS,
+  KANBAN_BOARD_SCROLL_AREA_CLASS,
+  KANBAN_MOBILE_PANEL_CLASS,
+  KANBAN_STACK_CLASS,
+  KANBAN_VIEW_CLASS,
+} from '../../lib/board-layout'
 import type {
   KanbanCardMove,
   KanbanColumnActions,
   KanbanColumnData,
-  KanbanColumnOption,
 } from '../../types'
 
 /** Props of `KanbanView`. */
@@ -84,7 +92,7 @@ export function KanbanView<TCard>({
   emptyGroupLabel,
   loading = false,
   loadingAnatomy,
-  loadingCount = 2,
+  loadingCount = DEFAULT_KANBAN_LOADING_COUNT,
   loadingLabel,
   mobileColumnHint,
   onRecordMove,
@@ -195,7 +203,7 @@ export function KanbanView<TCard>({
   return (
     <div
       aria-busy={loading ? 'true' : undefined}
-      className="h-full min-h-0"
+      className={KANBAN_VIEW_CLASS}
       data-slot="kanban-view"
     >
       <DragDropProvider
@@ -203,7 +211,7 @@ export function KanbanView<TCard>({
         onDragOver={handleDragOver}
         onDragStart={handleDragStart}
       >
-        <div className="flex h-full min-h-0 flex-col gap-2">
+        <div className={KANBAN_STACK_CLASS}>
           <KanbanColumnSelector
             columns={columnOptions}
             onValueChange={setActiveColumnId}
@@ -211,7 +219,7 @@ export function KanbanView<TCard>({
             {...(mobileColumnHint ? { hint: mobileColumnHint } : {})}
           />
 
-          <div className="grid min-h-0 flex-1 gap-2 md:hidden">
+          <div className={KANBAN_MOBILE_PANEL_CLASS}>
             {activeColumn ? (
               <KanbanColumn
                 column={activeColumn}
@@ -224,7 +232,7 @@ export function KanbanView<TCard>({
 
           <ScrollArea
             className={cn(
-              'hidden min-h-0 flex-1 md:block',
+              KANBAN_BOARD_SCROLL_AREA_CLASS,
               '[&_[data-orientation=horizontal][data-slot=scroll-area-scrollbar]]:!delay-0',
               showHorizontalScrollbar
                 ? '[&_[data-orientation=horizontal][data-slot=scroll-area-scrollbar]]:!opacity-100'
@@ -243,10 +251,7 @@ export function KanbanView<TCard>({
             ref={cardDragEnabled ? rootRef : undefined}
             scrollFade
           >
-            <div
-              className="flex h-full min-h-full w-max items-start gap-2 [&>[data-slot=kanban-column]]:shrink-0 [&>[data-slot=kanban-column]:not([data-collapsed])]:w-76 xl:[&>[data-slot=kanban-column]:not([data-collapsed])]:w-88"
-              ref={boardContentRef}
-            >
+            <div className={KANBAN_BOARD_CLASS} ref={boardContentRef}>
               {visibleColumns.map((column) => (
                 <KanbanColumn
                   column={column}
@@ -267,13 +272,4 @@ export function KanbanView<TCard>({
       </DragDropProvider>
     </div>
   )
-}
-
-function createColumnOptions(
-  columns: KanbanColumnData[],
-): KanbanColumnOption[] {
-  return columns.map((column) => ({
-    label: `${column.title} · ${column.count}`,
-    value: column.id,
-  }))
 }
