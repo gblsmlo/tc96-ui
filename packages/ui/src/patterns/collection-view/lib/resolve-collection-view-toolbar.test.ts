@@ -139,3 +139,39 @@ describe('resolveCollectionViewToolbar: heading, settings and preference', () =>
     ).toBe(false)
   })
 })
+
+describe('resolveCollectionViewToolbar: create', () => {
+  test('offers no create button without definition.create', () => {
+    const texts = resolveCollectionViewTexts(minimal, 'pt-BR')
+    expect(resolveCollectionViewToolbar(minimal, texts).create).toBeNull()
+  })
+
+  test('offers a plain create button named by texts.create without options', () => {
+    const plain = {
+      ...minimal,
+      create: {},
+      texts: { create: 'New request' },
+    } as const satisfies CollectionViewInput
+    const texts = resolveCollectionViewTexts(plain, 'pt-BR')
+    expect(resolveCollectionViewToolbar(plain, texts).create).toEqual({
+      label: 'New request',
+      options: [],
+    })
+  })
+
+  test('lists the create options in order with labels.create, the id when unlabeled', () => {
+    const withOptions = {
+      ...minimal,
+      create: { options: ['bug', 'idea'] },
+      labels: { ...minimal.labels, create: { bug: 'Bug report' } },
+    } as const satisfies CollectionViewInput
+    const texts = resolveCollectionViewTexts(withOptions, 'en')
+    expect(resolveCollectionViewToolbar(withOptions, texts).create).toEqual({
+      label: 'New',
+      options: [
+        { id: 'bug', label: 'Bug report' },
+        { id: 'idea', label: 'idea' },
+      ],
+    })
+  })
+})

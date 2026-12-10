@@ -564,6 +564,72 @@ export const OpenRecord: Story = {
   },
 }
 
+const plainCreateView = defineCollectionView({
+  ...entriesView,
+  create: {},
+  texts: { title: 'Entradas' },
+})
+
+const createMenuView = defineCollectionView({
+  ...entriesView,
+  create: { options: ['note', 'task'] },
+  labels: {
+    ...entriesView.labels,
+    create: { note: 'Nova nota', task: 'Nova tarefa' },
+  },
+  texts: { title: 'Anotações' },
+})
+
+const createParts = {
+  cells: entriesParts.cells,
+  icons: entriesParts.icons,
+}
+
+const plainCreateParts = defineCollectionParts(plainCreateView, createParts)
+
+const createMenuParts = defineCollectionParts(createMenuView, createParts)
+
+export const Create: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onAction, onStateChange },
+  render: (args) => (
+    <>
+      <CollectionView
+        {...args}
+        definition={plainCreateView}
+        parts={plainCreateParts}
+      />
+      <CollectionView
+        {...args}
+        definition={createMenuView}
+        parts={createMenuParts}
+      />
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    clearReports()
+    const [plain, menu] = within(canvasElement).getAllByRole('button', {
+      name: labels.collection.create,
+    })
+    await userEvent.click(plain)
+    await expect(onAction).toHaveBeenCalledTimes(1)
+    await expect(onAction).toHaveBeenLastCalledWith({ type: 'create' })
+
+    await userEvent.click(menu)
+    await userEvent.click(
+      await screen.findByRole('menuitem', {
+        name: createMenuView.labels.create.task,
+      }),
+    )
+    await expect(onAction).toHaveBeenCalledTimes(2)
+    await expect(onAction).toHaveBeenLastCalledWith({
+      option: 'task',
+      type: 'create',
+    })
+    await expect(onStateChange).not.toHaveBeenCalled()
+  },
+}
+
 const sortedView = defineCollectionView({
   ...entriesView,
   defaults: { sort: { direction: 'desc', id: 'due' } },
