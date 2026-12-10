@@ -1,3 +1,4 @@
+import type { CollectionLayout } from '../../collection/types/layout'
 import type {
   JsonValue,
   ViewSettingsDefinition,
@@ -23,6 +24,40 @@ export const collectionViewSettingsIds = {
   sort: 'sort',
   filterPrefix: 'filter:',
 } as const
+
+const drawnLayouts: Partial<
+  Readonly<
+    Record<
+      CollectionLayout,
+      { readonly icon: string; readonly groups: boolean }
+    >
+  >
+> = {
+  datatable: { groups: true, icon: 'table' },
+  gallery: { groups: false, icon: 'gallery' },
+  list: { groups: false, icon: 'list' },
+}
+
+export function collectionViewLayoutModes(
+  definition: CollectionViewInput,
+): readonly CollectionLayout[] {
+  const drawn = (Object.keys(definition.layouts) as CollectionLayout[]).filter(
+    (layout) => Object.hasOwn(drawnLayouts, layout),
+  )
+  return drawn.length > 1 ? drawn : []
+}
+
+export function withLayoutModes(
+  modes: readonly CollectionLayout[],
+  layout: CollectionLayout,
+  value: Record<string, JsonValue>,
+): Record<string, JsonValue> {
+  if (modes.length === 0) return value
+  return {
+    mode: modes.includes(layout) ? layout : (modes[0] as CollectionLayout),
+    layouts: Object.fromEntries(modes.map((mode) => [mode, value])),
+  }
+}
 
 function filterValueList(
   value: CollectionViewFilterValue | undefined,
@@ -157,7 +192,13 @@ export function resolveCollectionViewSettings<
   ].filter((item): item is ViewSettingsItem => item !== null)
   const filters = filterItemsOf(input, resolved)
   const fields = hideableFieldsOf(input)
-  if (display.length === 0 && filters.length === 0 && fields.length === 0) {
+  const modes = collectionViewLayoutModes(input)
+  if (
+    modes.length === 0 &&
+    display.length === 0 &&
+    filters.length === 0 &&
+    fields.length === 0
+  ) {
     return null
   }
 
@@ -169,6 +210,11 @@ export function resolveCollectionViewSettings<
     sections.push({ id: 'filters', label: resolved.filters, items: filters })
   }
 
+  const ungrouped = display.some(
+    (item) => item.id === collectionViewSettingsIds.groupBy,
+  )
+    ? modes.filter((layout) => drawnLayouts[layout]?.groups === false)
+    : []
   const initial = initialCollectionViewState(
     input,
   ) as unknown as CollectionViewState
@@ -176,6 +222,21 @@ export function resolveCollectionViewSettings<
     readonly defaults: Record<string, JsonValue>
   } = {
     version: 1,
+    modes:
+      modes.length === 0
+        ? undefined
+        : modes.map((layout) => ({
+            value: layout,
+            label: resolved.layouts[layout],
+            icon: drawnLayouts[layout]?.icon,
+          })),
+    layouts:
+      ungrouped.length === 0
+        ? undefined
+        : ungrouped.map((layout) => ({
+            layout,
+            items: { [collectionViewSettingsIds.groupBy]: { hidden: true } },
+          })),
     sections,
     fields:
       fields.length > 0
@@ -192,10 +253,14 @@ export function resolveCollectionViewSettings<
       reset: resolved.reset,
       savePreference: resolved.savePreference,
     },
-    defaults: defaultsOf(
-      input,
-      initial,
-      fields.map((field) => field.id),
+    defaults: withLayoutModes(
+      modes,
+      initial.layout,
+      defaultsOf(
+        input,
+        initial,
+        fields.map((field) => field.id),
+      ),
     ),
   }
   return defineViewSettings<ViewSettingsDefinition>(schema as never)

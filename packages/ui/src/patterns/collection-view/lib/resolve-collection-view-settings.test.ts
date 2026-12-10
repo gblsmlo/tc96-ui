@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { ViewSettingsItem } from '../../view-settings/lib/view-settings-schema'
+import {
+  resolveViewSettingsLayout,
+  type ViewSettingsItem,
+} from '../../view-settings/lib/view-settings-schema'
 import type {
   CollectionViewInput,
   CollectionViewType,
@@ -68,6 +71,11 @@ const nothing = {
   layouts: { datatable: true },
   columns: [{ id: 'title' }],
   labels: { columns: { title: 'Title' } },
+} as const satisfies CollectionViewInput
+
+const layered = {
+  ...full,
+  layouts: { datatable: true, list: true, gallery: true },
 } as const satisfies CollectionViewInput
 
 type Wide = typeof full
@@ -229,7 +237,7 @@ describe('resolveCollectionViewSettings: columns and texts', () => {
   })
 
   test('starts every item at the value of the initial state', () => {
-    for (const definition of [full, sortsOnly]) {
+    for (const definition of [full, sortsOnly, layered]) {
       expect<unknown>(schemaOf(definition).defaults).toEqual(
         collectionViewSettingsValue(
           definition as Wide,
@@ -244,5 +252,46 @@ describe('resolveCollectionViewSettings: nothing to adjust', () => {
   test('gives no schema when there is no sort, grouping, filter or hideable column', () => {
     const texts = resolveCollectionViewTexts(nothing, 'pt-BR')
     expect(resolveCollectionViewSettings(nothing, texts)).toBeNull()
+  })
+})
+
+describe('resolveCollectionViewSettings: layout tabs', () => {
+  test('offers one tab per declared layout it draws, labelled, starting at the initial layout', () => {
+    const schema = schemaOf(layered, 'en')
+    expect(schema.modes?.map(({ label, value }) => [value, label])).toEqual([
+      ['datatable', 'Table'],
+      ['list', 'List'],
+      ['gallery', 'Gallery'],
+    ])
+    expect((schema.defaults as { mode?: string }).mode).toBe('datatable')
+  })
+
+  test('offers no tab for a single drawn layout or a layout it does not draw', () => {
+    const withKanban = {
+      ...full,
+      layouts: { datatable: true, kanban: { groupBy: 'owner' } },
+    } as const satisfies CollectionViewInput
+    expect(schemaOf(full).modes).toBeUndefined()
+    expect(schemaOf(withKanban).modes).toBeUndefined()
+  })
+
+  test('hides the grouping in the layouts that draw no groups', () => {
+    const schema = schemaOf(layered)
+    const idsIn = (mode: 'datatable' | 'gallery' | 'list') =>
+      resolveViewSettingsLayout(schema, mode as never).sections.flatMap(
+        (section) => section.items.map((item) => item.id),
+      )
+    expect(idsIn('datatable')).toContain('groupBy')
+    expect(idsIn('list')).not.toContain('groupBy')
+    expect(idsIn('gallery')).not.toContain('groupBy')
+    expect(idsIn('gallery')).toContain('sort')
+  })
+
+  test('gives a schema for the layout tabs alone', () => {
+    const tabsOnly = {
+      ...nothing,
+      layouts: { datatable: true, gallery: true },
+    } as const satisfies CollectionViewInput
+    expect(schemaOf(tabsOnly).modes).toHaveLength(2)
   })
 })
