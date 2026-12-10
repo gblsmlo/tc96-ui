@@ -2,8 +2,11 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 await import('../test/dom')
 
-const { cleanup, render, waitFor } = await import('@testing-library/react')
+const { act, cleanup, render, renderHook, waitFor } = await import(
+  '@testing-library/react'
+)
 const { Screen, nextButton, records } = await import('../test/outlet-screen')
+const { useDelayedBusy } = await import('../shared/hooks/use-delayed-busy')
 
 afterEach(cleanup)
 
@@ -21,6 +24,11 @@ describe('CollectionLayoutOutlet reload rule', () => {
     )
     expect(wrapper?.getAttribute('aria-busy')).toBe('true')
     expect(wrapper?.hasAttribute('inert')).toBe(true)
+    expect(wrapper?.hasAttribute('data-reloading')).toBe(false)
+    await waitFor(() =>
+      expect(wrapper?.hasAttribute('data-reloading')).toBe(true),
+    )
+    expect(wrapper?.classList.contains('opacity-60')).toBe(true)
     expect(view.container.textContent).toContain('Primeiro item')
     expect(
       view.container.querySelectorAll('[data-slot="list-view"] output').length,
@@ -57,5 +65,35 @@ describe('CollectionLayoutOutlet reload rule', () => {
         .querySelector('[data-slot="collection-layout-reloading"]')
         ?.hasAttribute('aria-busy'),
     ).toBe(false)
+  })
+})
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+describe('useDelayedBusy', () => {
+  const timing = { delayMs: 40, minDurationMs: 80 }
+
+  test('stays false when the busy time ends before the delay', async () => {
+    const hook = renderHook(({ busy }) => useDelayedBusy(busy, timing), {
+      initialProps: { busy: true },
+    })
+    expect(hook.result.current).toBe(false)
+
+    await act(() => sleep(10))
+    hook.rerender({ busy: false })
+    await act(() => sleep(60))
+    expect(hook.result.current).toBe(false)
+  })
+
+  test('once shown, stays shown for the minimum even when busy ends', async () => {
+    const hook = renderHook(({ busy }) => useDelayedBusy(busy, timing), {
+      initialProps: { busy: true },
+    })
+    await waitFor(() => expect(hook.result.current).toBe(true))
+
+    hook.rerender({ busy: false })
+    await act(() => sleep(20))
+    expect(hook.result.current).toBe(true)
+    await waitFor(() => expect(hook.result.current).toBe(false))
   })
 })

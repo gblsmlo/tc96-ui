@@ -1,5 +1,6 @@
 import { cn } from '@tc96/utils'
 import { type ReactNode, useLayoutEffect } from 'react'
+import { useDelayedBusy } from '../shared/hooks/use-delayed-busy'
 import { useCollectionBusyReporter } from '../store/collection-busy'
 
 /** Whether a collection is reloading: records are being read while some are already on screen. With no records the collection is loading for the first time and draws skeleton rows instead. */
@@ -8,7 +9,7 @@ export const isCollectionReloading = (
   recordCount: number,
 ) => Boolean(loading) && recordCount > 0
 
-/** The layout while it reloads: the records already read stay on screen, dimmed, marked busy and out of reach of the pointer and the keyboard, so no row action or bulk action fires. A polite live region next to them says `label` while it reloads. Always mounted, so the layout never remounts. */
+/** The layout while it reloads: the records already read stay on screen, marked busy and out of reach of the pointer and the keyboard at once, so no row action or bulk action fires, and a polite live region next to them says `label`. The records dim only once the reload has lasted 300 ms, and stay dimmed for at least 300 ms, so a quick reload never blinks. Always mounted, so the layout never remounts. */
 export function CollectionLayoutReloading({
   children,
   label,
@@ -21,14 +22,18 @@ export function CollectionLayoutReloading({
   /** Whether newer records are being read. */
   reloading: boolean
 }>) {
+  const dimmed = useDelayedBusy(reloading)
+
   return (
     <>
       <div
         aria-busy={reloading || undefined}
         className={cn(
-          'flex min-h-0 min-w-0 flex-1 flex-col transition-opacity',
-          reloading && 'pointer-events-none opacity-60',
+          'flex min-h-0 min-w-0 flex-1 flex-col transition-opacity motion-reduce:transition-none',
+          reloading && 'pointer-events-none',
+          dimmed && 'opacity-60',
         )}
+        data-reloading={dimmed ? '' : undefined}
         data-slot="collection-layout-reloading"
         inert={reloading || undefined}
       >
