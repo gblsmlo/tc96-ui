@@ -1,3 +1,5 @@
+'use client'
+
 import {
   CaretDownIcon,
   FileTextIcon,
@@ -13,44 +15,28 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from '@tc96/ui/menu'
+import type { CollectionViewSlotProps } from '@tc96/ui/patterns/collection-view/parts'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import { useRef } from 'react'
-import type { DocumentsLabels } from './types'
+import { documentsCreateOptions } from './documents-options'
+import type { documentsView } from './documents-view'
+import type { DocumentsCreateOption, DocumentsPartsOptions } from './types'
 
-export interface DocumentsCreateMenuProps {
-  /** File types the upload picker accepts, as an `accept` attribute value. */
-  accept?: string
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: DocumentsLabels
-  /** Called when the user chooses to create a link; the entry shows only when set. */
-  onCreateLink?: () => void
-  /** Called when the user chooses to create a note; the entry shows only when set. */
-  onCreateNote?: () => void
-  /** Called when the user chooses to create a page; the entry shows only when set. */
-  onCreatePage?: () => void
-  /** Called with the files the user picked or dropped; the upload entry shows only when set. */
-  onUpload?: (files: File[]) => void
-}
+const createIcons = {
+  link: LinkSimpleIcon,
+  note: NotePencilIcon,
+  page: FileTextIcon,
+} as const satisfies Record<DocumentsCreateOption, unknown>
 
-export const hasDocumentsCreate = ({
-  onCreateLink,
-  onCreateNote,
-  onCreatePage,
-  onUpload,
-}: Omit<DocumentsCreateMenuProps, 'labels'>) =>
-  Boolean(onCreateLink || onCreateNote || onCreatePage || onUpload)
-
-/** Menu of `Documents` that creates a document: a link, a note, a page or an upload. Each entry reports through its callback; it never creates anything. */
+/** The Novo menu of `Documents`, through the `toolbarEnd` slot: each create option reports `create` with it, and Enviar arquivo reports the picked files as the `upload` event. It never creates or uploads anything. */
 export function DocumentsCreateMenu({
-  accept,
-  labels,
-  onCreateLink,
-  onCreateNote,
-  onCreatePage,
-  onUpload,
-}: Readonly<DocumentsCreateMenuProps>) {
+  options,
+  report,
+  texts,
+}: Readonly<
+  CollectionViewSlotProps<typeof documentsView, DocumentsPartsOptions>
+>) {
   const input = useRef<HTMLInputElement>(null)
-  const creates = Boolean(onCreatePage || onCreateNote || onCreateLink)
 
   return (
     <>
@@ -58,53 +44,44 @@ export function DocumentsCreateMenu({
         <MenuTrigger
           render={<ToolbarButton render={<Button type="button" />} />}
         >
-          {labels.create}
+          {texts.create}
           <CaretDownIcon aria-hidden="true" />
         </MenuTrigger>
         <MenuPopup align="end">
-          {onCreatePage ? (
-            <MenuItem onClick={onCreatePage}>
-              <FileTextIcon aria-hidden="true" />
-              {labels.createPage}
-            </MenuItem>
-          ) : null}
-          {onCreateNote ? (
-            <MenuItem onClick={onCreateNote}>
-              <NotePencilIcon aria-hidden="true" />
-              {labels.createNote}
-            </MenuItem>
-          ) : null}
-          {onCreateLink ? (
-            <MenuItem onClick={onCreateLink}>
-              <LinkSimpleIcon aria-hidden="true" />
-              {labels.createLink}
-            </MenuItem>
-          ) : null}
-          {creates && onUpload ? <MenuSeparator /> : null}
-          {onUpload ? (
-            <MenuItem onClick={() => input.current?.click()}>
-              <UploadSimpleIcon aria-hidden="true" />
-              {labels.upload}
-            </MenuItem>
-          ) : null}
+          {documentsCreateOptions.map((option) => {
+            const CreateIcon = createIcons[option]
+            return (
+              <MenuItem
+                key={option}
+                onClick={() => report({ option, type: 'create' })}
+              >
+                <CreateIcon aria-hidden="true" />
+                {texts.createOptions[option]}
+              </MenuItem>
+            )
+          })}
+          <MenuSeparator />
+          <MenuItem onClick={() => input.current?.click()}>
+            <UploadSimpleIcon aria-hidden="true" />
+            {texts.upload}
+          </MenuItem>
         </MenuPopup>
       </Menu>
-      {onUpload ? (
-        <input
-          accept={accept}
-          data-slot="documents-upload-input"
-          hidden
-          multiple
-          onChange={(event) => {
-            const files = Array.from(event.target.files ?? [])
-            event.target.value = ''
-            if (files.length > 0) onUpload(files)
-          }}
-          ref={input}
-          tabIndex={-1}
-          type="file"
-        />
-      ) : null}
+      <input
+        accept={options.uploadAccept}
+        data-slot="documents-upload-input"
+        hidden
+        multiple
+        onChange={(event) => {
+          const files = Array.from(event.target.files ?? [])
+          event.target.value = ''
+          if (files.length > 0)
+            report({ event: 'upload', payload: files, type: 'event' })
+        }}
+        ref={input}
+        tabIndex={-1}
+        type="file"
+      />
     </>
   )
 }

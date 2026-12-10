@@ -1,32 +1,27 @@
+export { Documents, type DocumentsProps } from './documents'
 export {
-  Documents,
-  documentsModes,
+  documentsCreateOptions,
+  documentsRowOf,
   documentsSorts,
   documentsTypeOf,
   documentsTypes,
   documentsViews,
   documentsViewTypes,
-} from './documents'
-export {
-  type DocumentsViewSettingsOptions,
-  defineDocumentsViewSettings,
-  documentsViewSettingsSchema,
-} from './documents-schema-defaults'
-export type { DocumentsViewSettingsSchema } from './documents-schema-ui'
+} from './documents-options'
+export { documentsIcons, documentsParts } from './documents-parts'
+export { DocumentsPinned, type DocumentsPinnedProps } from './documents-pinned'
+export { documentsView } from './documents-view'
 export type {
   DocumentsAccess,
+  DocumentsActionId,
   DocumentsColumnId,
+  DocumentsCreateOption,
   DocumentsFileRecord,
-  DocumentsGroupBy,
   DocumentsKind,
-  DocumentsLabels,
-  DocumentsLabelsOverride,
   DocumentsLinkRecord,
-  DocumentsMode,
-  DocumentsPerson,
-  DocumentsProps,
+  DocumentsPartsOptions,
   DocumentsRecord,
-  DocumentsSavedView,
+  DocumentsRow,
   DocumentsSort,
   DocumentsType,
   DocumentsUpload,

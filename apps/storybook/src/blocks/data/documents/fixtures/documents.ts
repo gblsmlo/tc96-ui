@@ -1,7 +1,5 @@
 import {
-  type DocumentsPerson,
   type DocumentsRecord,
-  type DocumentsSort,
   type DocumentsType,
   type DocumentsView,
   documentsTypeOf,
@@ -9,7 +7,7 @@ import {
   documentsViewTypes,
 } from '@tc96/ui/blocks/data/documents'
 
-export const people: DocumentsPerson[] = [
+export const people = [
   { id: 'beatriz', label: 'Beatriz Nogueira' },
   { id: 'rafael', label: 'Rafael Antunes' },
   { id: 'camila', label: 'Camila Duarte' },
@@ -210,49 +208,19 @@ export const savedViews = [
 
 export const pageSize = 5
 
-export interface DocumentsQuery {
-  sort: DocumentsSort | null
-  typeFilter: readonly DocumentsType[]
-  view: DocumentsView
-}
-
-export interface DocumentsPage {
-  counts: Record<DocumentsView, number>
-  items: DocumentsRecord[]
-  total: number
-}
-
-const inView = (view: DocumentsView, item: DocumentsRecord) => {
-  const types = documentsViewTypes[view]
-  return types.length === 0 || types.includes(documentsTypeOf(item))
-}
-
-const byNewest = (a: DocumentsRecord, b: DocumentsRecord) =>
-  b.createdAt.localeCompare(a.createdAt)
-
-export function queryDocuments(
-  items: readonly DocumentsRecord[],
-  { sort, typeFilter, view }: DocumentsQuery,
-): DocumentsRecord[] {
-  return items
-    .filter(
-      (item) =>
-        inView(view, item) &&
-        (typeFilter.length === 0 || typeFilter.includes(documentsTypeOf(item))),
-    )
-    .sort((a, b) => {
-      if (sort === 'name') return a.name.localeCompare(b.name, 'pt-BR')
-      if (sort === 'oldest') return byNewest(b, a)
-      return byNewest(a, b)
-    })
-}
+const inView = (view: DocumentsView, item: DocumentsRecord) =>
+  (documentsViewTypes[view] as readonly DocumentsType[]).includes(
+    documentsTypeOf(item),
+  )
 
 export const countDocuments = (
   items: readonly DocumentsRecord[],
-): Record<DocumentsView, number> =>
-  Object.fromEntries(
+): Record<DocumentsView | 'all', number> => ({
+  all: items.length,
+  ...(Object.fromEntries(
     documentsViews.map((view) => [
       view,
       items.filter((item) => inView(view, item)).length,
     ]),
-  ) as Record<DocumentsView, number>
+  ) as Record<DocumentsView, number>),
+})
