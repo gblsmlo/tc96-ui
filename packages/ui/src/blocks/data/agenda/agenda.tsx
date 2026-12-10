@@ -282,6 +282,7 @@ export function Agenda({
     <DataCollectionFrame
       className={className}
       data-block="agenda"
+      height={mode === 'calendar' ? 'fill' : 'content'}
       title={labels.title}
       toolbar={
         <AgendaToolbar
