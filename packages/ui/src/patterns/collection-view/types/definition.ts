@@ -284,6 +284,7 @@ export interface CollectionViewCatalogOption {
   readonly id: string
   readonly label: string
   readonly icon?: string
+  readonly imageUrl?: string
 }
 
 export type CollectionViewCatalogsOf<D> = {
