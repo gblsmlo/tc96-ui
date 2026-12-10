@@ -50,8 +50,11 @@ import {
 } from '../../data-grid/components/data-grid-frame'
 import { DataGridHeaderRows } from '../../data-grid/components/data-grid-header-rows'
 import { DataGridSkeletonRows } from '../../data-grid/components/data-grid-skeleton-rows'
-import { buildColumnLayouts } from '../../data-grid/lib/column-layout'
-import { resolveFillColumnId } from '../../data-grid/lib/columns'
+import {
+  buildColumnLayouts,
+  gridMinWidthOf,
+} from '../../data-grid/lib/column-layout'
+import { resolveColumnSizing } from '../../data-grid/lib/columns'
 import { resolveDensity } from '../../data-grid/lib/density'
 import {
   createSkeletonRowIds,
@@ -62,6 +65,7 @@ import type { DataTableProps } from '../../data-table/data-table'
 import {
   DataTableColGroup,
   FIXED_TABLE_CLASS,
+  tableMinWidthOf,
 } from '../../data-table/data-table-col-group'
 import type { DataTableTable } from '../../data-table/data-table-features'
 import { DataTableSkeletonRows } from '../../data-table/data-table-skeleton-rows'
@@ -200,6 +204,7 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
     const table = datatable?.table as DataTableTable<TRecord> | undefined
     const headerGroups = table?.getHeaderGroups() ?? []
     const columns = table?.getVisibleLeafColumns() ?? []
+    const resizedColumnIds = Object.keys(table?.store.state.columnSizing ?? {})
     const loadingLabel =
       datatable?.loadingLabel ?? definitionLabel ?? viewStatusLabels.loadingRow
     return (
@@ -211,9 +216,12 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
         <Table
           aria-busy="true"
           className={FIXED_TABLE_CLASS}
-          style={{ minWidth: table?.getTotalSize() }}
+          style={{ minWidth: tableMinWidthOf(columns, resizedColumnIds) }}
         >
-          <DataTableColGroup columns={columns} />
+          <DataTableColGroup
+            columns={columns}
+            resizedColumnIds={resizedColumnIds}
+          />
           <TableHeader>
             {headerGroups.map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -320,12 +328,16 @@ function DataGridFallback<TRecord extends RowData>({
 }>) {
   const table = datagrid?.table
   const columns = table?.getVisibleLeafColumns() ?? []
-  const fillColumnId = resolveFillColumnId(columns, datagrid?.fillColumn)
-  const columnLayouts = buildColumnLayouts(columns, fillColumnId)
+  const sizing = resolveColumnSizing(
+    columns,
+    datagrid?.fillColumn,
+    Object.keys(table?.store.state.columnSizing ?? {}),
+  )
+  const columnLayouts = buildColumnLayouts(columns, sizing)
 
   return (
     <DataGridFrame
-      fill={Boolean(fillColumnId)}
+      fill={Boolean(sizing.fillColumnId) || sizing.growColumnIds.size > 0}
       rootProps={{
         className: datagrid?.className,
         'data-layout': 'datagrid',
@@ -342,13 +354,15 @@ function DataGridFallback<TRecord extends RowData>({
         <>
           <DataGridHeaderRows
             columnLayouts={columnLayouts}
-            fillColumnId={fillColumnId}
+            sizing={sizing}
             renderHeader={(header) => (
               <DataGridColumnHeaderLabel header={header} />
             )}
             table={table}
           />
-          <DataGridBodyFrame style={{ minWidth: table.getTotalSize() }}>
+          <DataGridBodyFrame
+            style={{ minWidth: gridMinWidthOf(columns, sizing) }}
+          >
             <DataGridSkeletonRows
               columnLayouts={columnLayouts}
               columns={columns}

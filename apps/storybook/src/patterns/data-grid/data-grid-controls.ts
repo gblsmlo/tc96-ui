@@ -64,7 +64,7 @@ export const dataGridControlArgTypes: Partial<ArgTypes<DataGridControls>> = {
   fillColumn: {
     control: 'boolean',
     description:
-      'Off passes `fillColumn={false}`: every column keeps its width and the grid shrinks to them.',
+      'On, the `Item` column (`meta.grow`) takes the spare width. Off passes `fillColumn={false}`: every column keeps its width and the grid shrinks to them.',
   },
   grouped: {
     control: 'boolean',

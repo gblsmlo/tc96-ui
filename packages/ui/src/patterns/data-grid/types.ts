@@ -1,3 +1,4 @@
+import type { ColumnWidthMeta } from '../collection/shared/lib/column-width'
 import type {
   RowDragAnnouncements,
   RowMove,
@@ -93,7 +94,7 @@ export type DataGridRowMove = RowMove
 export type DataGridRowDragAnnouncements = RowDragAnnouncements
 
 /** Column `meta` the grid reads. */
-export interface DataGridColumnMeta {
+export interface DataGridColumnMeta extends ColumnWidthMeta {
   /** How the cell renders. Defaults to `text`. */
   variant?: DataGridCellVariant
   /** Column type that adds an icon to the header. */

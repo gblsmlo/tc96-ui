@@ -4,23 +4,28 @@
 
 import type { RowData } from '@tanstack/react-table'
 import type { ReactNode } from 'react'
-import { type ColumnLayouts, resolveColumnLayout } from '../lib/column-layout'
+import {
+  type ColumnLayouts,
+  type ColumnSizing,
+  gridMinWidthOf,
+  resolveColumnLayout,
+} from '../lib/column-layout'
 import type { DataGridHeader, DataGridTable } from '../lib/data-grid-features'
 
 export interface DataGridHeaderRowsProps<TData extends RowData> {
   columnLayouts: ColumnLayouts
-  fillColumnId?: string
+  sizing: ColumnSizing
   renderHeader: (header: DataGridHeader<TData>) => ReactNode
   table: DataGridTable<TData>
 }
 
 export function DataGridHeaderRows<TData extends RowData>({
   columnLayouts,
-  fillColumnId,
   renderHeader,
+  sizing,
   table,
 }: DataGridHeaderRowsProps<TData>) {
-  const totalSize = table.getTotalSize()
+  const totalSize = gridMinWidthOf(table.getVisibleLeafColumns(), sizing)
 
   return (
     <div
@@ -43,7 +48,7 @@ export function DataGridHeaderRows<TData extends RowData>({
             const sorted = header.column.getIsSorted()
             const layout =
               columnLayouts.get(header.column.id) ??
-              resolveColumnLayout(header.column, fillColumnId)
+              resolveColumnLayout(header.column, sizing)
             return (
               <div
                 aria-colindex={columnIndex + 1}
