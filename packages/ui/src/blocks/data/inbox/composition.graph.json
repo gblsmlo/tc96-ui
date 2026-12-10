@@ -7,15 +7,7 @@
       "from": "@tc96/ui/blocks/data/inbox"
     },
     {
-      "id": "ActionBar",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionPagination",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettingsMenu",
+      "id": "CollectionView",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -30,19 +22,7 @@
   "edges": [
     {
       "parent": "Inbox",
-      "child": "ActionBar",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Inbox",
-      "child": "CollectionPagination",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Inbox",
-      "child": "ViewSettingsMenu",
+      "child": "CollectionView",
       "slot": "children",
       "cardinality": "one"
     },

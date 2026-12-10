@@ -256,11 +256,17 @@ export type CollectionViewEventsOf<D> = D extends { readonly events?: infer E }
           : never
       }
   : Record<never, never>
+type WidenText<T> = T extends string
+  ? string
+  : T extends object
+    ? { readonly [K in keyof T]: WidenText<T[K]> }
+    : T
+
 export type CollectionViewTextsOf<D> = CollectionViewTexts &
   (D extends { readonly texts?: infer T }
     ? unknown extends T
       ? unknown
-      : NonNullable<T>
+      : WidenText<NonNullable<T>>
     : unknown)
 
 type CatalogName<O> = O extends string ? O : never
