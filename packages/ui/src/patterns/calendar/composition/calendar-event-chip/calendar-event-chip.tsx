@@ -6,7 +6,7 @@ import { cn } from '@tc96/utils'
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { ComponentPropsWithoutRef, ReactElement } from 'react'
 
-/** Visual tone of the chip: `neutral`, `primary`, `success`, `warning` or `destructive`. */
+/** Visual tone of the chip: `primary`, `success`, `warning` or `destructive`. */
 export type CalendarEventChipTone = VariantProps<
   typeof calendarEventChipVariants
 >['tone']
@@ -20,7 +20,7 @@ export const calendarEventChipVariants = cva(
     defaultVariants: {
       completed: false,
       display: 'chip',
-      tone: 'neutral',
+      tone: 'primary',
     },
     variants: {
       completed: {
@@ -36,10 +36,8 @@ export const calendarEventChipVariants = cva(
       tone: {
         destructive:
           'border-s-destructive bg-destructive/8 text-destructive-foreground dark:bg-destructive/16',
-        neutral:
-          'border-s-muted-foreground/40 bg-muted/60 text-foreground dark:bg-muted/40',
         primary:
-          'border-s-primary bg-primary/8 text-foreground dark:bg-primary/16',
+          'border-s-primary/50 bg-primary/5 text-foreground dark:bg-primary/8',
         success:
           'border-s-success bg-success/8 text-success-foreground dark:bg-success/16',
         warning:
@@ -74,7 +72,7 @@ export function CalendarEventChip({
   completed = false,
   display = 'chip',
   render,
-  tone = 'neutral',
+  tone = 'primary',
   ...props
 }: CalendarEventChipProps): ReactElement {
   const defaultProps = {

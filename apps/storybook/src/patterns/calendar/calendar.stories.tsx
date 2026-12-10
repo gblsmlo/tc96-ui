@@ -1,30 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  type CalendarDate,
   CalendarEventChip,
   CalendarEventChipOpenTrigger,
+  type CalendarEventChipProps,
   CalendarEventChipTime,
   CalendarEventChipTitle,
   CalendarItemSkeleton,
-  type CalendarRecordReschedule,
-  type CalendarSlot,
   CalendarView,
+  type CalendarViewMode,
 } from '@tc96/ui/patterns'
-import { metaComponent } from '../../test-utils/meta-component'
-import { CalendarCanvas, EventChipCanvas } from './calendar-canvas.tsx'
-import {
-  type CalendarControls,
-  calendarControlArgs,
-  calendarControlArgTypes,
-} from './calendar-controls.ts'
-import {
-  CalendarFrame,
-  ComposedCalendar,
-  StatefulCalendar,
-} from './calendar-layouts.tsx'
-import '@storybook/react-vite'
 import { useEffect, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
+import { metaComponent } from '../../test-utils/meta-component'
 import { sleep } from '../../test-utils/sleep'
 import {
   ANCHOR,
@@ -35,11 +22,19 @@ import {
   TIME_ZONE,
 } from '../collection/fixtures/calendar-view-harness'
 import { CalendarWorkspace } from '../collection/fixtures/calendar-workspace'
+import { CalendarCanvas, EventChipCanvas } from './calendar-canvas.tsx'
 import {
-  type CalendarSample,
-  calendarSamples,
-  completedSampleId,
-} from './calendar-data.ts'
+  type CalendarControls,
+  calendarControlArgs,
+  calendarControlArgTypes,
+  calendarEventChipTones,
+} from './calendar-controls.ts'
+import { calendarSamples } from './calendar-data.ts'
+import {
+  CalendarFrame,
+  type CalendarHandlers,
+  ComposedCalendar,
+} from './calendar-layouts.tsx'
 
 const meta = {
   args: calendarControlArgs,
@@ -48,14 +43,7 @@ const meta = {
   decorators: [CalendarCanvas],
   parameters: {
     controls: {
-      exclude: [
-        'completed',
-        'empty',
-        'loading',
-        'mode',
-        'tone',
-        'weekStartsOn',
-      ],
+      exclude: ['empty', 'loading', 'mode'],
     },
   },
   render: (args) => <ComposedCalendar {...args} />,
@@ -67,11 +55,11 @@ const meta = {
     CalendarItemSkeleton,
   },
   title: 'Patterns/Calendar',
-} satisfies Meta<CalendarControls & CalendarBehaviorArgs>
+} satisfies Meta<CalendarControls & CalendarHandlers>
 
 export default meta
 
-type Story = StoryObj<CalendarControls & CalendarBehaviorArgs>
+type Story = StoryObj<CalendarControls & CalendarHandlers>
 
 export const Default: Story = {}
 
@@ -83,11 +71,6 @@ export const Month: Story = {
   args: { mode: 'month' },
 }
 
-export const WeekStartsOnMonday: Story = {
-  args: { weekStartsOn: 1 },
-  name: 'weekStartsOn 1',
-}
-
 export const Loading: Story = {
   args: { empty: true, loading: true },
 }
@@ -96,50 +79,49 @@ export const Empty: Story = {
   args: { empty: true },
 }
 
-export const TonePrimary: Story = {
-  args: { tone: 'primary' },
-  name: 'Tone primary',
-}
+const SampleChip = ({
+  label,
+  ...props
+}: Readonly<CalendarEventChipProps & { label: string }>) => (
+  <CalendarEventChip {...props}>
+    <CalendarEventChipTime>09:30</CalendarEventChipTime>
+    <CalendarEventChipTitle>{label}</CalendarEventChipTitle>
+    <CalendarEventChipOpenTrigger aria-label={`Abrir ${label}`} />
+  </CalendarEventChip>
+)
 
-export const ToneSuccess: Story = {
-  args: { tone: 'success' },
-  name: 'Tone success',
-}
+const chipGroupClassName = 'flex flex-col gap-2'
 
-export const ToneWarning: Story = {
-  args: { tone: 'warning' },
-  name: 'Tone warning',
-}
+const chipGroupLabelClassName = 'font-medium text-muted-foreground text-xs'
 
-export const ToneDestructive: Story = {
-  args: { tone: 'destructive' },
-  name: 'Tone destructive',
-}
-
-export const Completed: Story = {
-  args: { completed: true },
-}
-
-export const WithoutTime: Story = {
-  render: () => <ComposedCalendar {...calendarControlArgs} time={false} />,
-}
-
-export const WithItemAction: Story = {
-  render: () => <ComposedCalendar {...calendarControlArgs} action />,
-}
-
-export const WithoutOpenTrigger: Story = {
+export const EventChips: Story = {
+  parameters: { calendarCanvas: false, controls: { disable: true } },
   render: () => (
-    <ComposedCalendar {...calendarControlArgs} openTrigger={false} />
+    <div className="grid w-[36rem] max-w-full grid-cols-2 gap-6 p-4">
+      <div className={chipGroupClassName}>
+        <p className={chipGroupLabelClassName}>Tones</p>
+        {calendarEventChipTones.map((tone) => (
+          <SampleChip key={tone} label={tone} tone={tone} />
+        ))}
+      </div>
+      <div className={chipGroupClassName}>
+        <p className={chipGroupLabelClassName}>Variants</p>
+        <SampleChip label="chip" tone="primary" />
+        <div className="@container-size/calendar-item h-14">
+          <SampleChip display="block" label="block" tone="primary" />
+        </div>
+        <SampleChip completed label="completed" tone="primary" />
+      </div>
+    </div>
   ),
 }
 
-interface CalendarBehaviorArgs {
-  onAction: (record: CalendarSample) => void
-  onOpen: (record: CalendarSample) => void
-  onRecordReschedule: (change: CalendarRecordReschedule<CalendarSample>) => void
-  onDaySelect: (date: CalendarDate) => void
-  onSlotSelect: (slot: CalendarSlot) => void
+export const WithoutTime: Story = {
+  args: { time: false },
+}
+
+export const WithoutOpenTrigger: Story = {
+  args: { openTrigger: false },
 }
 
 const LOAD_DELAY = 2000
@@ -150,11 +132,11 @@ const sampleById = (id: string) => {
   return sample
 }
 
-const completedSample = sampleById(completedSampleId)
+const firstSample = sampleById('item-1')
 
 const blockSample = sampleById('item-8')
 
-const actionSample = sampleById('item-2')
+const secondSample = sampleById('item-2')
 
 const overflowDay = '2026-10-14'
 
@@ -185,6 +167,14 @@ const calendarOf = (canvasElement: HTMLElement) => {
   if (!node) throw new Error('The story did not render the calendar.')
   return node
 }
+
+const waitForMode = (canvasElement: HTMLElement, mode: CalendarViewMode) =>
+  waitFor(() =>
+    expect(calendarOf(canvasElement)).toHaveAttribute(
+      'data-calendar-mode',
+      mode,
+    ),
+  )
 
 const firstDateOf = (canvasElement: HTMLElement) =>
   calendarOf(canvasElement)
@@ -274,23 +264,13 @@ export const ModeSwitchesTheGrid: Story = {
     ).not.toBeNull()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Mês' }))
-    await waitFor(() =>
-      expect(calendarOf(canvasElement)).toHaveAttribute(
-        'data-calendar-mode',
-        'month',
-      ),
-    )
+    await waitForMode(canvasElement, 'month')
     await expect(
       canvasElement.querySelector('[data-slot="calendar-month-grid"]'),
     ).not.toBeNull()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Semana' }))
-    await waitFor(() =>
-      expect(calendarOf(canvasElement)).toHaveAttribute(
-        'data-calendar-mode',
-        'week',
-      ),
-    )
+    await waitForMode(canvasElement, 'week')
     await expect(firstDateOf(canvasElement)).toBe(weekStart)
   },
 }
@@ -317,22 +297,19 @@ export const AnchorMovesThePeriod: Story = {
 export const OpenTriggerCoversTheItem: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onOpen: fn() },
-  render: ({ onOpen }) => (
-    <ComposedCalendar {...calendarControlArgs} onOpen={onOpen} />
-  ),
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const open = canvas.getByRole('button', {
-      name: `Abrir ${completedSample.title}`,
+      name: `Abrir ${firstSample.title}`,
     })
-    const title = within(itemOf(open)).getByText(completedSample.title)
+    const title = within(itemOf(open)).getByText(firstSample.title)
 
     const hit = centerOf(title)
     await expect(hit).toBe(open)
     await userEvent.click(hit as Element)
     await expect(args.onOpen).toHaveBeenCalledOnce()
     await expect(args.onOpen).toHaveBeenLastCalledWith(
-      expect.objectContaining({ id: completedSample.id }),
+      expect.objectContaining({ id: firstSample.id }),
     )
   },
 }
@@ -340,20 +317,15 @@ export const OpenTriggerCoversTheItem: Story = {
 export const OpenTriggerTakesKeyboardFocus: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onOpen: fn() },
-  render: ({ onOpen }) => (
-    <ComposedCalendar {...calendarControlArgs} onOpen={onOpen} />
-  ),
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const open = canvas.getByRole('button', {
-      name: `Abrir ${completedSample.title}`,
+      name: `Abrir ${firstSample.title}`,
     })
     const item = itemOf(open)
     await expect(getComputedStyle(item).boxShadow).toBe('none')
 
-    canvas
-      .getByRole('button', { name: `Mover ${completedSample.title}` })
-      .focus()
+    canvas.getByRole('button', { name: `Mover ${firstSample.title}` }).focus()
     await userEvent.tab()
     await expect(open).toHaveFocus()
     await waitFor(() =>
@@ -363,7 +335,7 @@ export const OpenTriggerTakesKeyboardFocus: Story = {
     await userEvent.keyboard('{Enter}')
     await expect(args.onOpen).toHaveBeenCalledOnce()
     await expect(args.onOpen).toHaveBeenLastCalledWith(
-      expect.objectContaining({ id: completedSample.id }),
+      expect.objectContaining({ id: firstSample.id }),
     )
   },
 }
@@ -371,9 +343,6 @@ export const OpenTriggerTakesKeyboardFocus: Story = {
 export const BlockTimeOpensTheItem: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onOpen: fn() },
-  render: ({ onOpen }) => (
-    <ComposedCalendar {...calendarControlArgs} onOpen={onOpen} />
-  ),
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const open = canvas.getByRole('button', {
@@ -392,45 +361,9 @@ export const BlockTimeOpensTheItem: Story = {
   },
 }
 
-export const ItemActionStaysAboveTheTrigger: Story = {
-  tags: ['!dev', '!autodocs'],
-  args: { onAction: fn(), onOpen: fn() },
-  render: ({ onAction, onOpen }) => (
-    <ComposedCalendar
-      {...calendarControlArgs}
-      action
-      onAction={onAction}
-      onOpen={onOpen}
-    />
-  ),
-  play: async ({ args, canvasElement }) => {
-    const action = within(canvasElement).getByRole('button', {
-      name: `Concluir ${actionSample.title}`,
-    })
-
-    const hit = centerOf(action)
-    await expect(hit?.closest('button')).toBe(action)
-    await userEvent.click(hit as Element)
-    await expect(args.onAction).toHaveBeenCalledOnce()
-    await expect(args.onAction).toHaveBeenLastCalledWith(
-      expect.objectContaining({ id: actionSample.id }),
-    )
-    await expect(args.onOpen).not.toHaveBeenCalled()
-  },
-}
-
 export const SelectsTheSlotUnderThePointer: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onSlotSelect: fn() },
-  render: ({ onSlotSelect }) => (
-    <CalendarFrame>
-      <StatefulCalendar
-        initialRecords={calendarSamples}
-        mode="week"
-        onSlotSelect={onSlotSelect}
-      />
-    </CalendarFrame>
-  ),
   play: async ({ args, canvasElement }) => {
     const column = canvasElement.querySelector<HTMLElement>(
       '[data-slot="calendar-time-grid"] [data-calendar-date="2026-10-11"]',
@@ -457,11 +390,7 @@ export const SelectsTheSlotUnderThePointer: Story = {
 
 export const EmptyRendersTheBareGrid: Story = {
   tags: ['!dev', '!autodocs'],
-  render: () => (
-    <CalendarFrame>
-      <StatefulCalendar initialRecords={[]} mode="week" />
-    </CalendarFrame>
-  ),
+  args: { empty: true },
   play: async ({ canvasElement }) => {
     const calendar = calendarOf(canvasElement)
     await expect(calendar).not.toHaveAttribute('aria-busy')
@@ -486,18 +415,9 @@ export const EmptyRendersTheBareGrid: Story = {
 export const ResizesWithTheKeyboard: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onRecordReschedule: fn() },
-  render: ({ onRecordReschedule }) => (
-    <CalendarFrame>
-      <StatefulCalendar
-        initialRecords={calendarSamples}
-        mode="week"
-        onRecordReschedule={onRecordReschedule}
-      />
-    </CalendarFrame>
-  ),
   play: async ({ args, canvasElement }) => {
     const handle = within(canvasElement).getByRole('button', {
-      name: `Mover ${completedSample.title}`,
+      name: `Mover ${firstSample.title}`,
     })
 
     handle.focus()
@@ -506,7 +426,7 @@ export const ResizesWithTheKeyboard: Story = {
     await expect(args.onRecordReschedule).toHaveBeenLastCalledWith(
       expect.objectContaining({
         end: new Date('2026-10-12T10:45:00.000Z'),
-        recordKey: completedSample.id,
+        recordKey: firstSample.id,
         start: new Date('2026-10-12T09:00:00.000Z'),
       }),
     )
@@ -516,7 +436,7 @@ export const ResizesWithTheKeyboard: Story = {
     await expect(args.onRecordReschedule).toHaveBeenLastCalledWith(
       expect.objectContaining({
         end: new Date('2026-10-12T10:45:00.000Z'),
-        recordKey: completedSample.id,
+        recordKey: firstSample.id,
         start: new Date('2026-10-12T08:45:00.000Z'),
       }),
     )
@@ -525,24 +445,16 @@ export const ResizesWithTheKeyboard: Story = {
 
 export const RejectedRecordHasNoHandle: Story = {
   tags: ['!dev', '!autodocs'],
-  args: { onRecordReschedule: fn() },
-  render: ({ onRecordReschedule }) => (
-    <CalendarFrame>
-      <StatefulCalendar
-        canRescheduleRecord={(record) => record.id !== completedSample.id}
-        initialRecords={calendarSamples}
-        mode="week"
-        onRecordReschedule={onRecordReschedule}
-      />
-    </CalendarFrame>
-  ),
+  args: {
+    canRescheduleRecord: (record) => record.id !== firstSample.id,
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
-      canvas.queryByRole('button', { name: `Mover ${completedSample.title}` }),
+      canvas.queryByRole('button', { name: `Mover ${firstSample.title}` }),
     ).toBeNull()
     const lockedItem = canvasElement.querySelector(
-      `[data-calendar-item-id="${completedSample.id}"]`,
+      `[data-calendar-item-id="${firstSample.id}"]`,
     )
     await expect(lockedItem).not.toBeNull()
     await expect(
@@ -551,7 +463,7 @@ export const RejectedRecordHasNoHandle: Story = {
     await expect(lockedItem).not.toHaveAttribute('data-calendar-item-draggable')
 
     await expect(
-      canvas.getByRole('button', { name: `Mover ${actionSample.title}` }),
+      canvas.getByRole('button', { name: `Mover ${secondSample.title}` }),
     ).toBeInTheDocument()
   },
 }
@@ -560,11 +472,7 @@ const overflowTriggerName = /^Mostrar mais 1 item de /
 
 export const MonthOverflowListsHiddenItems: Story = {
   tags: ['!dev', '!autodocs'],
-  render: () => (
-    <CalendarFrame>
-      <StatefulCalendar initialRecords={calendarSamples} mode="month" />
-    </CalendarFrame>
-  ),
+  args: { mode: 'month' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const cell = canvasElement.querySelector<HTMLElement>(
@@ -593,16 +501,7 @@ export const MonthOverflowListsHiddenItems: Story = {
 
 export const MonthOverflowTitleSelectsDay: Story = {
   tags: ['!dev', '!autodocs'],
-  args: { onDaySelect: fn() },
-  render: ({ onDaySelect }) => (
-    <CalendarFrame>
-      <StatefulCalendar
-        initialRecords={calendarSamples}
-        mode="month"
-        onDaySelect={onDaySelect}
-      />
-    </CalendarFrame>
-  ),
+  args: { mode: 'month', onDaySelect: fn() },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', { name: overflowTriggerName }),
@@ -658,7 +557,7 @@ export const MonthOverview: Story = {
 }
 
 const slotClassName =
-  'flex h-4 min-w-12 items-center justify-center rounded-sm border border-dashed px-1 text-[0.625rem] text-muted-foreground'
+  'flex h-4 min-w-12 items-center justify-center rounded-sm border border-dashed px-1 text-[0.625rem]'
 
 const anatomyRecords: CalendarTestRecord[] = [
   {
@@ -684,7 +583,6 @@ const anatomyRecords: CalendarTestRecord[] = [
 
 export const Anatomy: Story = {
   tags: ['!dev', '!autodocs'],
-  decorators: [CalendarCanvas],
   render: () => (
     <CalendarFrame>
       <CalendarView<CalendarTestRecord>

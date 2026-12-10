@@ -55,7 +55,7 @@ export const agendaModalityAppearance = {
 } as const satisfies Record<AgendaModality, DataOptionAppearance>
 
 export const agendaChipTones = {
-  appointment: 'neutral',
+  appointment: 'primary',
   deadline: 'destructive',
   due: 'warning',
   task: 'primary',

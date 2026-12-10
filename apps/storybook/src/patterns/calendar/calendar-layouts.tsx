@@ -1,4 +1,3 @@
-import { CheckIcon } from '@phosphor-icons/react'
 import { formatDate } from '@tc96/ui/helpers/date'
 import {
   CalendarEventChip,
@@ -12,13 +11,13 @@ import {
 } from '@tc96/ui/patterns'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import { itemSchedule } from '../collection/fixtures/default-collection'
-import type { CalendarControls, CalendarToneName } from './calendar-controls.ts'
+import type { CalendarControls } from './calendar-controls.ts'
 import {
   CALENDAR_ANCHOR,
   CALENDAR_NOW,
   CALENDAR_TIME_ZONE,
   type CalendarSample,
-  calendarSamplesWith,
+  calendarSamples,
 } from './calendar-data.ts'
 
 type ConsumerHandledProps =
@@ -31,12 +30,9 @@ type ConsumerHandledProps =
   | 'timeZone'
 
 export interface CalendarItemOptions {
-  action?: boolean
-  onAction?: (record: CalendarSample) => void
   onOpen?: (record: CalendarSample) => void
   openTrigger?: boolean
   time?: boolean
-  tone?: CalendarToneName
 }
 
 export interface StatefulCalendarProps
@@ -63,14 +59,11 @@ const timeLabelOf = (
     : minutesLabel(context.startMinutes)
 
 export const StatefulCalendar = ({
-  action = false,
-  onAction,
   initialRecords,
   onOpen,
   onRecordReschedule,
   openTrigger = true,
   time = true,
-  tone,
   ...props
 }: Readonly<StatefulCalendarProps>) => {
   const [records, setRecords] = useState(initialRecords)
@@ -82,18 +75,6 @@ export const StatefulCalendar = ({
       records,
     }),
     [records],
-  )
-
-  const toggleCompleted = useCallback(
-    (id: string) =>
-      setRecords((current) =>
-        current.map((record) =>
-          record.id === id
-            ? { ...record, completed: !record.completed }
-            : record,
-        ),
-      ),
-    [],
   )
 
   const reschedule = useCallback(
@@ -119,9 +100,7 @@ export const StatefulCalendar = ({
   const renderRecord = useCallback(
     (record: CalendarSample, context: CalendarRecordRenderContext) => (
       <CalendarEventChip
-        completed={record.completed}
         display={context.placement === 'time-grid' ? 'block' : 'chip'}
-        {...(tone ? { tone } : {})}
       >
         {time && !record.isAllDay ? (
           <CalendarEventChipTime>
@@ -129,21 +108,6 @@ export const StatefulCalendar = ({
           </CalendarEventChipTime>
         ) : null}
         <CalendarEventChipTitle>{record.title}</CalendarEventChipTitle>
-        {action ? (
-          <button
-            aria-label={`Concluir ${record.title}`}
-            aria-pressed={record.completed}
-            className="flex size-4 shrink-0 items-center justify-center rounded-sm outline-none hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring"
-            data-calendar-item-action=""
-            onClick={() => {
-              onAction?.(record)
-              toggleCompleted(record.id)
-            }}
-            type="button"
-          >
-            <CheckIcon aria-hidden="true" className="size-3" />
-          </button>
-        ) : null}
         {openTrigger ? (
           <CalendarEventChipOpenTrigger
             aria-label={`Abrir ${record.title}`}
@@ -152,7 +116,7 @@ export const StatefulCalendar = ({
         ) : null}
       </CalendarEventChip>
     ),
-    [action, onAction, onOpen, openTrigger, time, toggleCompleted, tone],
+    [onOpen, openTrigger, time],
   )
 
   return (
@@ -175,38 +139,24 @@ export const CalendarFrame = ({
   <div className="flex min-h-0 flex-1 flex-col p-4">{children}</div>
 )
 
+export type CalendarHandlers = Pick<
+  StatefulCalendarProps,
+  | 'canRescheduleRecord'
+  | 'onDaySelect'
+  | 'onOpen'
+  | 'onRecordReschedule'
+  | 'onSlotSelect'
+>
+
 export const ComposedCalendar = ({
-  action,
-  completed,
   empty,
-  loading,
-  locale,
-  maxVisibleMonthRecords,
-  mode,
-  onAction,
-  onOpen,
-  openTrigger,
-  time,
-  tone,
-  weekStartsOn,
-}: Readonly<
-  CalendarControls & Pick<CalendarItemOptions, 'onAction' | 'onOpen'>
->) => (
+  ...props
+}: Readonly<CalendarControls & CalendarHandlers>) => (
   <CalendarFrame>
     <StatefulCalendar
-      action={action}
-      initialRecords={calendarSamplesWith({ completed, empty })}
-      key={[completed, empty].join()}
-      loading={loading}
-      locale={locale}
-      maxVisibleMonthRecords={maxVisibleMonthRecords}
-      mode={mode}
-      openTrigger={openTrigger}
-      time={time}
-      tone={tone}
-      weekStartsOn={weekStartsOn}
-      {...(onAction ? { onAction } : {})}
-      {...(onOpen ? { onOpen } : {})}
+      {...props}
+      initialRecords={empty ? [] : calendarSamples}
+      key={String(empty)}
     />
   </CalendarFrame>
 )
