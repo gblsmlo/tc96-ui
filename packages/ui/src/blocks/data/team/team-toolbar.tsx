@@ -140,7 +140,7 @@ export function TeamToolbar({
                     columnVisibility: currentVisibility(),
                     density:
                       (table.options.meta as DataTableTableMeta | undefined)
-                        ?.dataGridDensity ?? 'tall',
+                        ?.dataGridDensity ?? 'medium',
                     showPaused,
                     sort: sortFromSorting(table.store.state.sorting),
                   })

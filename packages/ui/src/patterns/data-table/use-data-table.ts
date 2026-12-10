@@ -236,7 +236,7 @@ export function useDataTable<TData extends RowData>({
       ...consumerMeta,
       ...(tracksDensity
         ? {
-            dataGridDensity: density ?? 'short',
+            dataGridDensity: density ?? 'medium',
             onDataGridDensityChange: setDensity,
           }
         : {}),

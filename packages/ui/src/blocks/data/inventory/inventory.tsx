@@ -146,7 +146,7 @@ export function Inventory({
   const { table } = useDataTable<InventoryRow>({
     columns,
     data: rows,
-    density: 'tall',
+    density: 'medium',
     enablePagination: true,
     getRowId: (product) => product.id,
     onCellValueChange: editable ? handleCellValueChange : undefined,

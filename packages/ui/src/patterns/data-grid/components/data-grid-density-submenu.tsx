@@ -1,7 +1,6 @@
 'use client'
 
 import {
-  ArrowsInLineVerticalIcon,
   ArrowsVerticalIcon,
   EqualsIcon,
   MinusIcon,
@@ -26,10 +25,8 @@ interface DensityOption {
 
 const DENSITIES: [DensityOption, ...DensityOption[]] = [
   { icon: MinusIcon, label: 'Compacta', value: 'compact' },
-  { icon: EqualsIcon, label: 'Padrão', value: 'short' },
-  { icon: EqualsIcon, label: 'Média', value: 'medium' },
-  { icon: ArrowsVerticalIcon, label: 'Alta', value: 'tall' },
-  { icon: ArrowsInLineVerticalIcon, label: 'Extra alta', value: 'extra-tall' },
+  { icon: EqualsIcon, label: 'Padrão', value: 'medium' },
+  { icon: ArrowsVerticalIcon, label: 'Confortável', value: 'comfortable' },
 ]
 
 /**
@@ -65,7 +62,7 @@ export function DataGridDensitySubmenu<TData extends RowData>({
   densityLabels,
   table,
 }: DataGridDensitySubmenuProps<TData>): React.ReactElement {
-  const density = table.options.meta?.dataGridDensity ?? 'short'
+  const density = table.options.meta?.dataGridDensity ?? 'medium'
   const selected =
     DENSITIES.find((option) => option.value === density) ?? DENSITIES[0]
   const SelectedIcon = selected.icon

@@ -13,27 +13,21 @@ export const CELL_ALIGN: Record<DataGridAlign, string> = {
 }
 
 export const ROW_DENSITY: Record<CollectionDensity, string> = {
-  compact: 'min-h-8',
-  'extra-tall': 'min-h-18',
+  comfortable: 'min-h-14',
+  compact: 'min-h-9',
   medium: 'min-h-11',
-  short: 'min-h-9',
-  tall: 'min-h-14',
 }
 
 export const CELL_DENSITY: Record<CollectionDensity, string> = {
-  compact: 'px-2 py-1',
-  'extra-tall': 'px-3 py-4',
+  comfortable: 'px-3 py-3',
+  compact: 'px-2 py-1.5',
   medium: 'px-2.5 py-2',
-  short: 'px-2 py-1.5',
-  tall: 'px-3 py-3',
 }
 
 export const ROW_HEIGHT: Record<CollectionDensity, number> = {
-  compact: 32,
-  'extra-tall': 72,
+  comfortable: 56,
+  compact: 36,
   medium: 44,
-  short: 36,
-  tall: 56,
 }
 
 export const DEFAULT_MAX_HEIGHT_PX = 600

@@ -17,7 +17,7 @@ export interface GalleryControls {
 
 export const galleryControlArgs: GalleryControls = {
   action: true,
-  density: 'compact',
+  density: 'medium',
   descriptionLines: 2,
   empty: false,
   emptyMessage: 'Nenhum registro para exibir.',
@@ -38,7 +38,7 @@ export const galleryControlArgTypes: Partial<ArgTypes<GalleryControls>> = {
     control: 'inline-radio',
     description:
       'Sets the padding of every card; the skeleton follows through `density`.',
-    options: ['compact', 'short', 'medium', 'tall', 'extra-tall'],
+    options: ['compact', 'medium', 'comfortable'],
   },
   descriptionLines: {
     control: { max: 4, min: 0, type: 'range' },

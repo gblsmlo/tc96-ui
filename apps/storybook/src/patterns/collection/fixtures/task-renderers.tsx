@@ -77,7 +77,7 @@ export function useTasks(initial: readonly Task[] = initialTasks) {
 export const renderTaskListRow =
   (
     updateTask: UpdateTask,
-    density: CollectionDensity = 'short',
+    density: CollectionDensity = 'medium',
     onOpen: (task: Task) => void = () => undefined,
   ) =>
   (task: Task) => {

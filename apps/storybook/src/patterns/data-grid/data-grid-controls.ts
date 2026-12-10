@@ -2,10 +2,9 @@ import type { ArgTypes } from '@storybook/react-vite'
 import type { CollectionDensity } from '@tc96/ui/patterns'
 
 export const dataGridDensities: CollectionDensity[] = [
-  'short',
+  'compact',
   'medium',
-  'tall',
-  'extra-tall',
+  'comfortable',
 ]
 
 export const loadingCells = ['text', 'control'] as const
@@ -25,12 +24,11 @@ export interface DataGridControls {
   selectedRow: boolean
   selection: boolean
   selectionActions: boolean
-  toolbar: boolean
 }
 
 export const dataGridControlArgs: DataGridControls = {
   addRow: false,
-  density: 'short',
+  density: 'medium',
   empty: false,
   emptyMessage: 'Nenhum item para exibir.',
   fillColumn: true,
@@ -41,7 +39,6 @@ export const dataGridControlArgs: DataGridControls = {
   selectedRow: false,
   selection: true,
   selectionActions: true,
-  toolbar: false,
 }
 
 export const dataGridControlArgTypes: Partial<ArgTypes<DataGridControls>> = {
@@ -100,10 +97,5 @@ export const dataGridControlArgTypes: Partial<ArgTypes<DataGridControls>> = {
     control: 'boolean',
     description:
       'Passes `selectionActions`, an action bar shown over the footer while rows are selected.',
-  },
-  toolbar: {
-    control: 'boolean',
-    description:
-      'Adds a toolbar above the grid with `DataGridSearch`, `DataGridFilterMenu`, the sort, density and columns submenus, and `DataGridSelectionSummary`.',
   },
 }

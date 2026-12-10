@@ -237,7 +237,7 @@ export const pageSizeOptions = [4, 8, 12]
 
 export const factorySettings: TeamSettings = {
   columnVisibility: defaultVisibility,
-  density: 'tall',
+  density: 'medium',
   showPaused: false,
   sort: initialSort,
 }

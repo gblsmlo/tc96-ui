@@ -29,12 +29,7 @@ export type RevenueRenewalsHealth = 'at-risk' | 'healthy' | 'watchlist'
 
 export type RevenueRenewalsUrgency = 'later' | 'overdue' | 'soon'
 
-export type RevenueRenewalsDensity =
-  | 'compact'
-  | 'extra-tall'
-  | 'medium'
-  | 'short'
-  | 'tall'
+export type RevenueRenewalsDensity = 'comfortable' | 'compact' | 'medium'
 
 export type RevenueRenewalsToggleColumnId =
   | 'arr'
@@ -242,12 +237,7 @@ export interface RevenueRenewalsProps
 
 export type RevenueRegionsHealth = 'atRisk' | 'healthy' | 'watch'
 
-export type RevenueRegionsDensity =
-  | 'compact'
-  | 'extra-tall'
-  | 'medium'
-  | 'short'
-  | 'tall'
+export type RevenueRegionsDensity = 'comfortable' | 'compact' | 'medium'
 
 export type RevenueRegionsToggleColumnId =
   | 'arr'

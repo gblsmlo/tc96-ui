@@ -101,7 +101,7 @@ export function SupportRules({
   const { table } = useDataTable<SupportRule>({
     columns,
     data: rules,
-    density: 'tall',
+    density: 'medium',
     enableSorting: false,
     getRowId: (rule) => rule.id,
   })

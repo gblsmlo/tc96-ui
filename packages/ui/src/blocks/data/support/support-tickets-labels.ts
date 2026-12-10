@@ -30,11 +30,9 @@ export const defaultSupportTicketsLabels: SupportTicketsLabels = {
   create: 'Novo chamado',
   clearSort: 'Limpar ordenação',
   densities: {
+    comfortable: 'Confortável',
     compact: 'Compacta',
-    'extra-tall': 'Extra alta',
-    medium: 'Média',
-    short: 'Padrão',
-    tall: 'Alta',
+    medium: 'Padrão',
   },
   density: 'Altura das linhas',
   filterCount: (label, count) => `${label} (${count})`,

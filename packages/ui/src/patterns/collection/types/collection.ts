@@ -1,12 +1,7 @@
 import type { ReactNode } from 'react'
 
 export type CollectionGroupingId = string
-export type CollectionDensity =
-  | 'compact'
-  | 'short'
-  | 'medium'
-  | 'tall'
-  | 'extra-tall'
+export type CollectionDensity = 'compact' | 'medium' | 'comfortable'
 export type CollectionLayout =
   | 'calendar'
   | 'datagrid'

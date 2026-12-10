@@ -21,11 +21,9 @@ export const defaultRevenueRegionsLabels: RevenueRegionsLabels = {
   },
   columnsMenu: viewSettingsLabels.columns,
   densities: {
+    comfortable: 'Confortável',
     compact: 'Compacta',
-    'extra-tall': 'Extra alta',
-    medium: 'Média',
-    short: 'Padrão',
-    tall: 'Alta',
+    medium: 'Padrão',
   },
   density: 'Altura das linhas',
   description: 'Retenção líquida e renovações de toda a carteira.',

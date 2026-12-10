@@ -7,21 +7,11 @@ import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   ActionBar,
   type CollectionDensity,
-  CollectionToolbar,
   createSelectColumn,
   DataGrid,
   type DataGridCellValueChange,
   type DataGridColumnDef,
-  DataGridColumnsSubmenu,
-  DataGridDensitySubmenu,
-  DataGridFilterMenu,
-  DataGridSearch,
-  DataGridSelectionSummary,
-  DataGridSortSubmenu,
-  type DataGridTable,
   useDataGrid,
-  ViewSettings,
-  ViewSettingsSection,
 } from '@tc96/ui/patterns'
 import { type ReactElement, useCallback, useMemo, useState } from 'react'
 import { createDataGridColumns } from '../collection/fixtures/task-fields'
@@ -164,33 +154,6 @@ const itemColumns = (selection: boolean): DataGridColumnDef<GridItem>[] => {
   return selection ? [createSelectColumn<GridItem>(), ...columns] : columns
 }
 
-const GridToolbar = <TData extends object>({
-  table,
-}: Readonly<{ table: DataGridTable<TData> }>) => (
-  <CollectionToolbar
-    right={
-      <>
-        <DataGridSelectionSummary table={table} />
-        <DataGridFilterMenu table={table} />
-        <ViewSettings onClearFilters={() => table.resetColumnFilters()}>
-          <ViewSettingsSection label="Organizado por">
-            <DataGridSortSubmenu table={table} />
-            <DataGridDensitySubmenu table={table} />
-            <DataGridColumnsSubmenu table={table} />
-          </ViewSettingsSection>
-        </ViewSettings>
-      </>
-    }
-    left={
-      <DataGridSearch
-        aria-label="Buscar itens"
-        placeholder="Buscar itens…"
-        table={table}
-      />
-    }
-  />
-)
-
 function ItemsGrid({
   addRow,
   density,
@@ -204,7 +167,6 @@ function ItemsGrid({
   selectedRow,
   selection,
   selectionActions,
-  toolbar,
 }: Readonly<DataGridControls>): ReactElement {
   const [records, setRecords] = useState<GridItem[]>(() =>
     empty ? [] : [...gridItems],
@@ -256,7 +218,6 @@ function ItemsGrid({
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      {toolbar ? <GridToolbar table={table} /> : null}
       <DataGrid<GridItem>
         aria-label="Itens da coleção"
         emptyMessage={emptyMessage}

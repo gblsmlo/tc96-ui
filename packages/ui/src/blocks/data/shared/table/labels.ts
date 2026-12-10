@@ -24,11 +24,9 @@ export const defaultTableViewLabels: TableViewLabels = {
 export const defaultTableSettingsLabels: TableSettingsLabels = {
   clearSort: 'Limpar ordenação',
   densities: {
+    comfortable: 'Confortável',
     compact: 'Compacta',
-    'extra-tall': 'Extra alta',
-    medium: 'Média',
-    short: 'Padrão',
-    tall: 'Alta',
+    medium: 'Padrão',
   },
   settingsWithFilters: (settings, activeFilters) =>
     `${settings} (${activeFilters})`,

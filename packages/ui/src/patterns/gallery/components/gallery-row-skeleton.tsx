@@ -13,7 +13,7 @@ export type { CollectionDensity }
 export interface GalleryRowSkeletonAnatomy {
   /** Shows an action button placeholder in the header. Defaults to false. */
   action?: boolean
-  /** Card padding step; `compact` uses tighter padding. Defaults to `compact`. */
+  /** Card padding step; `compact` uses tighter padding. Defaults to `medium`. */
   density?: CollectionDensity
   /** Placeholder lines of the description; 0 omits it. Defaults to 1. */
   descriptionLines?: number
@@ -37,7 +37,7 @@ const descriptionWidths = ['w-full', 'w-11/12', 'w-4/5', 'w-2/3'] as const
 /** Card-shaped placeholder for a gallery item while data loads, announced as busy. */
 export function GalleryRowSkeleton({
   action = false,
-  density = 'compact',
+  density = 'medium',
   descriptionLines = 1,
   eyebrow = true,
   footer = true,

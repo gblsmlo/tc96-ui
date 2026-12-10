@@ -55,7 +55,7 @@ function Invoices({ invoices }: { invoices: Invoice[] }) {
 | `pagination` | footer pagination; defaults to the table (`enablePagination`); `false` scrolls instead |
 | `footer` | replaces the pagination slot |
 | `fillColumn` | column that absorbs spare width; defaults to the last unpinned common column; `false` keeps declared widths |
-| `density` | `short`, `medium`, `tall`, `extra-tall`; defaults to the table meta |
+| `density` | `compact` (36px), `medium` (44px), `comfortable` (56px); defaults to the table meta, then `medium` |
 | `loading`, `loadingCount` | skeleton rows |
 | `emptyMessage` | text of the empty row |
 | `maxHeight` | viewport max height |

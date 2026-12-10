@@ -213,7 +213,7 @@ export const SingleLineList = () => (
     collection={createItemCollection(listItems)}
     grouping="status"
     renderRecord={(record) => (
-      <ListRow density="compact">
+      <ListRow>
         <ListRowHeader>
           <ListRowTitle>
             <ListRowOpenTrigger onClick={ignore}>
@@ -306,7 +306,7 @@ export function TasksList({
       loadingLabel="Carregando tarefa"
       {...(onCollapsedGroupIdsChange ? { onCollapsedGroupIdsChange } : {})}
       renderGroupTitle={(group) => group.label}
-      renderRecord={renderTaskListRow(updateTask, 'short', onOpen)}
+      renderRecord={renderTaskListRow(updateTask, 'medium', onOpen)}
     />
   )
 }

@@ -69,7 +69,7 @@ export function SupportTickets({
   activeViewId,
   className,
   columnVisibility,
-  density = 'tall',
+  density = 'medium',
   error,
   labels: labelsProp,
   locale,

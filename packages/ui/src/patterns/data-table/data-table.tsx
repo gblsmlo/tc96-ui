@@ -101,7 +101,7 @@ export interface DataTableProps<TData extends RowData>
   getRowOpenLabel?: (row: Row<DataTableFeatures, TData>) => string
   /** Returns `false` for rows that lead nowhere; they render without the open button. */
   getRowCanOpen?: (row: Row<DataTableFeatures, TData>) => boolean
-  /** Row padding step. Falls back to the density kept in the table meta by `useDataTable`; without either, rows keep the COSS padding. */
+  /** Row padding step. Falls back to the density kept in the table meta by `useDataTable`; without either, `medium`. */
   density?: CollectionDensity
   /** Action bar floating at the bottom while rows are selected. */
   selectionActions?: DataTableSelectionActionsProp<TData>
@@ -128,12 +128,10 @@ export interface DataTableProps<TData extends RowData>
 const NO_GROUPS: readonly string[] = []
 const FALLBACK_ROW_HEIGHT_PX = 40
 
-const DENSITY_CLASS: Record<CollectionDensity, string | undefined> = {
-  compact: '[&_tbody_td]:py-1.5',
-  'extra-tall': '[&_tbody_td]:py-7',
-  medium: '[&_tbody_td]:py-3.5',
-  short: undefined,
-  tall: '[&_tbody_td]:py-5',
+const DENSITY_CLASS: Record<CollectionDensity, string> = {
+  comfortable: '[&_tbody_td]:h-14 [&_tbody_td]:py-1.5',
+  compact: '[&_tbody_td]:h-9 [&_tbody_td]:py-0',
+  medium: '[&_tbody_td]:h-11 [&_tbody_td]:py-1',
 }
 
 const columnMetaOf = <TData,>(column: {
@@ -207,7 +205,9 @@ export function DataTable<TData extends RowData>({
           columnMetaOf<TData>(column).aggregations?.length),
     )
   const density =
-    densityProp ?? (meta as DataTableTableMeta | undefined)?.dataGridDensity
+    densityProp ??
+    (meta as DataTableTableMeta | undefined)?.dataGridDensity ??
+    'medium'
   const { collapsedGroupIds, setGroupCollapsed } = useCollapsedGroups({
     controlled: controlledCollapsedGroupIds,
     defaultValue: defaultCollapsedGroupIds,
@@ -279,11 +279,7 @@ export function DataTable<TData extends RowData>({
               data-bordered={bordered ? '' : undefined}
             />
           }
-          className={cn(
-            FIXED_TABLE_CLASS,
-            density && DENSITY_CLASS[density],
-            className,
-          )}
+          className={cn(FIXED_TABLE_CLASS, DENSITY_CLASS[density], className)}
           style={{ minWidth: table.getTotalSize(), ...style }}
           {...props}
         >
