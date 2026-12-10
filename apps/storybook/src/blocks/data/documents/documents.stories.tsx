@@ -106,6 +106,32 @@ export const TableSelection: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const RenamesTheSelectedRecord: Story = {
+  args: { mode: 'table' },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const [first, second] = records.filter((record) => !record.pinned)
+    if (!first || !second) throw new Error('The story needs two records.')
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: `Selecionar ${first.name}` }),
+    )
+    await userEvent.click(canvas.getByRole('button', { name: 'Renomear' }))
+    await expect(args.onRename).toHaveBeenLastCalledWith(first.id)
+
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: `Selecionar ${first.name}` }),
+    )
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: `Selecionar ${second.name}` }),
+    )
+    await expect(canvas.getByText('2 selecionados')).toBeVisible()
+    await expect(
+      canvas.queryByRole('button', { name: 'Renomear' }),
+    ).not.toBeInTheDocument()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 const openDisplayMenu = async (
   canvasElement: HTMLElement,
   name = 'Exibição',

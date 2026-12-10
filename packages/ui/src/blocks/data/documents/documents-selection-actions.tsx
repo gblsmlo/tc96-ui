@@ -1,5 +1,6 @@
 import {
   DownloadSimpleIcon,
+  PencilSimpleIcon,
   PushPinIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
@@ -15,6 +16,7 @@ export interface DocumentsSelectionActionsOptions {
   onBulkDownload?: (recordIds: string[]) => void
   onBulkPinnedChange?: (recordIds: string[], pinned: boolean) => void
   onDone: () => void
+  onRename?: (recordId: string) => void
   selectedRows: readonly DocumentsRecord[]
 }
 
@@ -24,6 +26,7 @@ export function createDocumentsSelectionActions({
   onBulkDownload,
   onBulkPinnedChange,
   onDone,
+  onRename,
   selectedRows,
 }: DocumentsSelectionActionsOptions): ActionBarGroup<DocumentsRecord>[] {
   const fileIds = selectedRows
@@ -43,6 +46,15 @@ export function createDocumentsSelectionActions({
     }
 
   const items: ActionBarItem<DocumentsRecord>[] = []
+  const [only] = selectedRows
+  if (onRename && only && selectedRows.length === 1)
+    items.push({
+      disabled: only.canEdit === false,
+      icon: <PencilSimpleIcon aria-hidden="true" />,
+      id: 'rename',
+      label: labels.rename,
+      onSelect: apply(() => onRename(only.id)),
+    })
   if (onBulkDownload)
     items.push({
       disabled: fileIds.length === 0,
