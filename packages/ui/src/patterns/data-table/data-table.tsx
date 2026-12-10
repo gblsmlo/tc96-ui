@@ -46,9 +46,17 @@ import {
   type DataTableColumnMeta,
   defaultAggregationLabels,
 } from './data-table-aggregation'
-import { DataTableAggregationCell } from './data-table-aggregation-cell'
+import {
+  DataTableAggregationCell,
+  DataTableAggregationPlaceholder,
+} from './data-table-aggregation-cell'
 import { columnAlignClass } from './data-table-align'
 import { DataTableBody } from './data-table-body'
+import {
+  DataTableColGroup,
+  FIXED_TABLE_CLASS,
+  fillColumnIdOf,
+} from './data-table-col-group'
 import type { DataTableFeatures, DataTableTable } from './data-table-features'
 import type { DataTableGroupCellContext } from './data-table-group-row'
 import { DataTableResizeHandle } from './data-table-resize-handle'
@@ -138,7 +146,7 @@ export function DataTable<TData extends RowData>({
   table,
   loading = false,
   loadingAnatomy = {},
-  loadingCount = DEFAULT_LOADING_ROWS,
+  loadingCount: loadingCountProp,
   loadingLabel = viewStatusLabels.loadingRow,
   emptyMessage = viewStatusLabels.empty,
   bordered = true,
@@ -183,22 +191,20 @@ export function DataTable<TData extends RowData>({
   const rows = table.getRowModel().rows
   const visibleColumns = table.getVisibleLeafColumns()
   const columnCount = visibleColumns.length
-  const linesColumnIndex = Math.max(
-    visibleColumns.findIndex((column) => column.accessorFn),
-    0,
-  )
   const resizable = Boolean(table.options.enableColumnResizing)
-  const fillColumnId = visibleColumns.at(-1)?.id
+  const fillColumnId = fillColumnIdOf(visibleColumns)
   const meta = table.options.meta
+  const loadingCount = loadingCountProp ?? DEFAULT_LOADING_ROWS
   const aggregatedRows: Row<DataTableFeatures, TData>[] =
     table.getPrePaginatedRowModel().rows
-  const showAggregations = !loading && aggregatedRows.length > 0
+  const mountsAggregations = loading || aggregatedRows.length > 0
   const hasFooter = table
     .getAllLeafColumns()
     .some(
       (column) =>
         column.columnDef.footer ||
-        (showAggregations && columnMetaOf<TData>(column).aggregations?.length),
+        (mountsAggregations &&
+          columnMetaOf<TData>(column).aggregations?.length),
     )
   const density =
     densityProp ?? (meta as DataTableTableMeta | undefined)?.dataGridDensity
@@ -274,30 +280,14 @@ export function DataTable<TData extends RowData>({
             />
           }
           className={cn(
-            resizable &&
-              'table-fixed [&_td]:overflow-hidden [&_td]:text-ellipsis [&_th]:overflow-hidden',
+            FIXED_TABLE_CLASS,
             density && DENSITY_CLASS[density],
             className,
           )}
-          style={
-            resizable ? { minWidth: table.getTotalSize(), ...style } : style
-          }
+          style={{ minWidth: table.getTotalSize(), ...style }}
           {...props}
         >
-          {resizable ? (
-            <colgroup>
-              {visibleColumns.map((column) => (
-                <col
-                  key={column.id}
-                  style={
-                    column.id === fillColumnId
-                      ? undefined
-                      : { width: column.getSize() }
-                  }
-                />
-              ))}
-            </colgroup>
-          ) : null}
+          <DataTableColGroup columns={visibleColumns} />
           <TableHeader className="sticky top-0 z-10 not-in-data-[variant=card]:bg-[color-mix(in_srgb,var(--card),var(--color-black)_2%)] dark:not-in-data-[variant=card]:bg-[color-mix(in_srgb,var(--card),var(--color-white)_2%)]">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -334,8 +324,7 @@ export function DataTable<TData extends RowData>({
               <DataTableSkeletonRows
                 label={loadingLabel}
                 anatomy={loadingAnatomy}
-                columnCount={columnCount}
-                linesColumnIndex={linesColumnIndex}
+                columns={visibleColumns}
                 rowCount={loadingCount}
                 scope="loading"
               />
@@ -353,8 +342,7 @@ export function DataTable<TData extends RowData>({
                   <DataTableSkeletonRows
                     label={loadingLabel}
                     anatomy={loadingAnatomy}
-                    columnCount={columnCount}
-                    linesColumnIndex={linesColumnIndex}
+                    columns={visibleColumns}
                     loadingMore
                     rowCount={loadingMoreCount}
                     scope="loading-more"
@@ -404,7 +392,12 @@ export function DataTable<TData extends RowData>({
                     const content =
                       header.isPlaceholder ? null : options.length === 0 ? (
                         flexRender(column.columnDef.footer, header.getContext())
-                      ) : showAggregations ? (
+                      ) : loading ? (
+                        <DataTableAggregationPlaceholder
+                          align={meta.align}
+                          empty={aggregation === null}
+                        />
+                      ) : mountsAggregations ? (
                         <DataTableAggregationCell
                           align={meta.align}
                           labels={labels}

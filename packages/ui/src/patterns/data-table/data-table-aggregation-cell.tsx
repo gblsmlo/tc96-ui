@@ -1,6 +1,7 @@
 'use client'
 
 import { Menu, MenuPopup, MenuRadioGroup, MenuRadioItem } from '@tc96/ui/menu'
+import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
 import type {
@@ -10,6 +11,15 @@ import type {
 import { DataTableAggregationTrigger } from './data-table-aggregation-trigger'
 
 const NONE = '__none__'
+
+type AggregationAlign = 'center' | 'end' | 'start'
+
+const alignClass = (align: AggregationAlign) =>
+  cn(
+    'flex',
+    align === 'end' && 'justify-end',
+    align === 'center' && 'justify-center',
+  )
 
 const isAggregation = (
   value: unknown,
@@ -25,7 +35,7 @@ export function DataTableAggregationCell({
   result,
   value,
 }: Readonly<{
-  align?: 'center' | 'end' | 'start'
+  align?: AggregationAlign
   labels: DataTableAggregationLabels
   onValueChange: (value: DataTableAggregation | null) => void
   options: readonly DataTableAggregation[]
@@ -34,11 +44,7 @@ export function DataTableAggregationCell({
 }>): ReactElement {
   return (
     <div
-      className={cn(
-        'flex',
-        align === 'end' && 'justify-end',
-        align === 'center' && 'justify-center',
-      )}
+      className={alignClass(align)}
       data-aggregation={value ?? undefined}
       data-slot="data-table-aggregation"
     >
@@ -64,6 +70,17 @@ export function DataTableAggregationCell({
           </MenuRadioGroup>
         </MenuPopup>
       </Menu>
+    </div>
+  )
+}
+
+export function DataTableAggregationPlaceholder({
+  align = 'start',
+  empty,
+}: Readonly<{ align?: AggregationAlign; empty: boolean }>): ReactElement {
+  return (
+    <div className={cn(alignClass(align), 'h-7 items-center sm:h-6')}>
+      {empty ? null : <Skeleton className="h-4 w-16" />}
     </div>
   )
 }

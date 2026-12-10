@@ -10,6 +10,7 @@ import {
   countGroupRows,
   splitGroupSections,
 } from '../collection/shared/lib/group-runs'
+import { NON_LABEL_COLUMN_IDS } from './data-table-col-group'
 import type { DataTableFeatures, DataTableTable } from './data-table-features'
 import {
   type DataTableGroupCellContext,
@@ -44,7 +45,6 @@ export interface DataTableBodyProps<TData extends RowData> {
 }
 
 const defaultRowOpenLabel = 'Abrir registro'
-const NON_LABEL_COLUMN_IDS: readonly string[] = ['select', 'actions', 'drag']
 const NO_ROW_GROUPS: ReadonlyMap<string, string | null> = new Map()
 
 export function DataTableBody<TData extends RowData>({

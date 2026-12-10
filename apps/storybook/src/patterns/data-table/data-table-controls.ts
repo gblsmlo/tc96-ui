@@ -83,7 +83,7 @@ export const dataTableControlArgTypes: Partial<ArgTypes<DataTableControls>> = {
   resizable: {
     control: 'boolean',
     description:
-      'Passes `enableColumnResizing` to `useDataTable`: fixed column widths with a resize handle in each header.',
+      'Passes `enableColumnResizing` to `useDataTable`: a resize handle in each header.',
   },
   rowClick: {
     control: 'boolean',
