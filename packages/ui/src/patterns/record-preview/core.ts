@@ -53,6 +53,8 @@ export interface RecordPreviewMoreAction {
   id: string
   /** Sets the text of the menu row. */
   label: string
+  /** Shows the row as destructive. */
+  variant?: 'destructive'
 }
 
 export interface RecordPreviewMore {
