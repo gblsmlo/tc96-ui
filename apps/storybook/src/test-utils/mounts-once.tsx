@@ -6,7 +6,6 @@ const collectionSelector = '[data-slot="data-collection"]'
 const busySelector = 'output[aria-busy="true"]'
 
 const layoutHeaderSelector = {
-  calendar: '[data-slot="calendar-view"]',
   gallery: undefined,
   kanban: '[data-slot="kanban-column"]',
   list: '[data-slot="list-view-header"]',
@@ -14,7 +13,6 @@ const layoutHeaderSelector = {
 } as const
 
 const layoutColumnSelector = {
-  calendar: undefined,
   gallery: undefined,
   kanban: '[data-slot="kanban-column"]',
   list: '[data-slot="list-view-header-cell"], [data-slot="list-view-header-select"]',
