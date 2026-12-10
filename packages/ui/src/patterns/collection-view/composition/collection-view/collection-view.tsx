@@ -13,7 +13,10 @@ import {
   CollectionFrameBody,
   CollectionFrameHeader,
 } from '../../../collection/composition/collection-frame'
-import { CollectionLayoutOutlet } from '../../../collection/composition/collection-layout-outlet'
+import {
+  type CollectionKanbanCardMove,
+  CollectionLayoutOutlet,
+} from '../../../collection/composition/collection-layout-outlet'
 import {
   SelectionActions,
   type SelectionActionsProp,
@@ -32,8 +35,10 @@ import { CollectionViewFooter } from '../../components/collection-view-footer'
 import { CollectionViewSelectionBar } from '../../components/collection-view-selection-bar'
 import { CollectionViewToolbar } from '../../components/collection-view-toolbar'
 import { useCollectionViewState } from '../../hooks/use-collection-view-state'
+import { collectionViewGroupings } from '../../lib/collection-view-groupings'
 import { collectionViewGroupLabels } from '../../lib/group-labels'
 import { isAllowedBy } from '../../lib/is-allowed-by'
+import { kanbanGroupBy } from '../../lib/kanban-group-by'
 import { resolveCollectionViewColumns } from '../../lib/resolve-collection-view-columns'
 import { resolveCollectionViewSettings } from '../../lib/resolve-collection-view-settings'
 import {
@@ -66,6 +71,7 @@ interface LooseParts<D, TOptions> {
   options?: TOptions
   records?: {
     readonly gallery?: CollectionViewRecordRenderer<D, TOptions>
+    readonly kanban?: CollectionViewRecordRenderer<D, TOptions>
     readonly list?: CollectionViewRecordRenderer<D, TOptions>
   }
   slots?: {
@@ -81,7 +87,17 @@ type AddedActionHandlers = Readonly<
 
 const noIcons: Readonly<Record<string, CollectionViewIcon | undefined>> = {}
 
-/** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher and the display menu, the layout in `state.layout`, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `list` and `gallery` layouts, the last two through `parts.records`, and offers the declared ones as tabs of the display menu; a state on `kanban`, `calendar` or `datagrid` throws in this version. */
+function toggledGroup(
+  before: readonly string[],
+  next: readonly string[],
+): { readonly collapsed: boolean; readonly id: string } | undefined {
+  const added = next.find((id) => !before.includes(id))
+  const removed = before.find((id) => !next.includes(id))
+  const id = added ?? removed
+  return id === undefined ? undefined : { collapsed: added !== undefined, id }
+}
+
+/** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher and the display menu, the layout in `state.layout`, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `list`, `gallery` and `kanban` layouts, the last three through `parts.records`, groups the list and the kanban by `state.groupBy`, and offers the declared ones as tabs of the display menu; a kanban drop reports one `move` action and never moves the card itself. A state on `calendar` or `datagrid` throws in this version. */
 export function CollectionView<
   const D extends CollectionViewInput,
   TOptions = undefined,
@@ -220,17 +236,17 @@ export function CollectionView<
     rowSelection,
   })
 
+  const groupBy = kanbanGroupBy(definition, current.layout, current.groupBy)
   const groupLabels = useMemo(
     () =>
-      current.groupBy === null
+      groupBy === null
         ? null
-        : collectionViewGroupLabels(definition, current.groupBy, catalogMap),
-    [catalogMap, current.groupBy, definition],
+        : collectionViewGroupLabels(definition, groupBy, catalogMap),
+    [catalogMap, groupBy, definition],
   )
-  const groupField =
-    current.groupBy === null
-      ? undefined
-      : definition.groupings?.[current.groupBy]?.field
+  const grouping =
+    groupBy === null ? undefined : definition.groupings?.[groupBy]
+  const groupField = grouping?.field
   const collapsedLabels = useMemo(
     () =>
       groupLabels === null
@@ -240,20 +256,62 @@ export function CollectionView<
   )
   const changeCollapsedGroups = (next: readonly string[]) => {
     if (groupLabels === null || collapsedLabels === undefined) return
-    const added = next.find((label) => !collapsedLabels.includes(label))
-    const removed = collapsedLabels.find((label) => !next.includes(label))
-    const label = added ?? removed
-    if (label === undefined) return
+    const toggled = toggledGroup(collapsedLabels, next)
+    if (toggled === undefined) return
     apply({
-      collapsed: added !== undefined,
-      groupId: groupLabels.idOf(label) ?? label,
+      collapsed: toggled.collapsed,
+      groupId: groupLabels.idOf(toggled.id) ?? toggled.id,
       type: 'collapseGroup',
     })
   }
+  const groupIdPrefix = `${groupBy}:`
+  const collapsedGroupIds = useMemo(
+    () => current.collapsedGroupIds.map((id) => `${groupIdPrefix}${id}`),
+    [current.collapsedGroupIds, groupIdPrefix],
+  )
+  const changeCollapsedGroupIds = (next: readonly string[]) => {
+    const toggled = toggledGroup(
+      current.collapsedGroupIds,
+      next.map((id) => id.slice(groupIdPrefix.length)),
+    )
+    if (toggled === undefined) return
+    apply({
+      collapsed: toggled.collapsed,
+      groupId: toggled.id,
+      type: 'collapseGroup',
+    })
+  }
+  const getGroupToggleLabel = (group: string, collapsed: boolean) =>
+    formatCollectionViewText(
+      collapsed ? resolved.expandGroup : resolved.collapseGroup,
+      { group },
+    )
+  const moves =
+    onAction !== undefined && grouping?.movable === true
+      ? {
+          getRecordCanMove: (record: CollectionViewRow<D>) =>
+            isAllowedBy(grouping.moveWhen, record),
+          onRecordMove: ({
+            card,
+            sourceGroup,
+            targetGroup,
+          }: CollectionKanbanCardMove<CollectionViewRow<D>>) => {
+            if (sourceGroup.id !== targetGroup.id) {
+              onAction({
+                groupBy: targetGroup.grouping,
+                id: String(recordField(card, keyField)),
+                to: targetGroup.value,
+                type: 'move',
+              } as CollectionViewAction<D>)
+            }
+            return false
+          },
+        }
+      : {}
 
   const preferences = useMemo(
-    () => ({ groupBy: null, layout: current.layout }),
-    [current.layout],
+    () => ({ groupBy, layout: current.layout }),
+    [current.layout, groupBy],
   )
   const drawnLayout = useDeferredValue(current.layout)
   const selectedIds = useMemo(
@@ -279,6 +337,7 @@ export function CollectionView<
       )
     return {
       gallery: recordParts?.gallery && renderWith(recordParts.gallery),
+      kanban: recordParts?.kanban && renderWith(recordParts.kanban),
       list: recordParts?.list && renderWith(recordParts.list),
     }
   }, [
@@ -298,11 +357,25 @@ export function CollectionView<
     () => ({
       getKey: (record) => String(recordField(record, keyField)),
       getLabel: (record) => String(recordField(record, labelField)),
-      groupings: [],
+      groupings: collectionViewGroupings<D, CollectionViewRow<D>>(
+        definition,
+        catalogMap,
+        resolved.noGroupValue,
+        locale,
+      ),
       loadingLabel: resolved.loading,
       records: rows,
     }),
-    [keyField, labelField, resolved.loading, rows],
+    [
+      catalogMap,
+      definition,
+      keyField,
+      labelField,
+      locale,
+      resolved.loading,
+      resolved.noGroupValue,
+      rows,
+    ],
   )
 
   const slotProps: CollectionViewSlotProps<D, TOptions> = {
@@ -400,13 +473,7 @@ export function CollectionView<
                     'aria-label': resolved.title,
                     collapsedGroupIds: collapsedLabels,
                     emptyMessage,
-                    getGroupToggleLabel: (group, collapsed) =>
-                      formatCollectionViewText(
-                        collapsed
-                          ? resolved.expandGroup
-                          : resolved.collapseGroup,
-                        { group },
-                      ),
+                    getGroupToggleLabel,
                     getRowCanOpen: (row) =>
                       isAllowedBy(definition.record.openWhen, row.original),
                     getRowGroup:
@@ -436,8 +503,16 @@ export function CollectionView<
                     table,
                   }}
                   emptyMessage={emptyMessage}
+                  kanban={{ emptyGroupLabel: resolved.emptyColumn, ...moves }}
+                  list={{
+                    collapsedGroupIds,
+                    emptyGroupLabel: resolved.emptyGroup,
+                    getGroupToggleLabel,
+                    onCollapsedGroupIdsChange: changeCollapsedGroupIds,
+                  }}
                   loading={pending}
                   renderGalleryRecord={renderers.gallery}
+                  renderKanbanRecord={renderers.kanban}
                   renderListRecord={renderers.list}
                 />
                 {drawnLayout === 'datatable' ? null : (
