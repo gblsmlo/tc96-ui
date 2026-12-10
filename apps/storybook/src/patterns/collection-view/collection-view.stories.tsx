@@ -564,6 +564,56 @@ export const OpenRecord: Story = {
   },
 }
 
+const rowMenuOf = (container: HTMLElement, id: string) =>
+  within(container).queryByRole('button', {
+    name: fill(labels.collection.recordActions, { label: titleOf(id) }),
+  })
+
+const runFromRowMenu = async (container: HTMLElement) => {
+  clearReports()
+  await expect(rowMenuOf(container, 'e3')).toBeNull()
+  const trigger = rowMenuOf(container, 'e1')
+  if (!trigger) throw new globalThis.Error('Entry e1 has no row menu.')
+  await userEvent.click(trigger)
+  await userEvent.click(
+    await screen.findByRole('menuitem', {
+      name: entriesView.labels.actions.markRead,
+    }),
+  )
+  await expect(onAction).toHaveBeenCalledTimes(1)
+  await expect(onAction).toHaveBeenCalledWith({
+    action: 'markRead',
+    ids: ['e1'],
+    type: 'run',
+  })
+  await expect(onStateChange).not.toHaveBeenCalled()
+}
+
+export const RowMenu: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onAction, onStateChange },
+  play: async ({ canvasElement }) => {
+    await runFromRowMenu(canvasElement)
+  },
+}
+
+export const GalleryRowMenu: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <CollectionView
+      {...layoutsProps}
+      defaultState={{ layout: 'gallery' }}
+      definition={layoutsView}
+      onAction={onAction}
+      onStateChange={onStateChange}
+      parts={layoutsParts}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    await runFromRowMenu(canvasElement)
+  },
+}
+
 const sortedView = defineCollectionView({
   ...entriesView,
   defaults: { sort: { direction: 'desc', id: 'due' } },

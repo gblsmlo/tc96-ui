@@ -32,6 +32,7 @@ import {
 } from '../../components/collection-view-columns'
 import { CollectionViewError } from '../../components/collection-view-error'
 import { CollectionViewFooter } from '../../components/collection-view-footer'
+import { CollectionViewRowMenu } from '../../components/collection-view-row-menu'
 import { CollectionViewSelectionBar } from '../../components/collection-view-selection-bar'
 import { CollectionViewToolbar } from '../../components/collection-view-toolbar'
 import { useCollectionViewState } from '../../hooks/use-collection-view-state'
@@ -46,6 +47,11 @@ import {
   resolveCollectionViewTexts,
 } from '../../lib/resolve-collection-view-texts'
 import { resolveCollectionViewToolbar } from '../../lib/resolve-collection-view-toolbar'
+import {
+  type CollectionViewRowAction,
+  collectionViewHasRowActions,
+  resolveCollectionViewRowActions,
+} from '../../lib/row-actions'
 import type {
   CollectionViewInput,
   CollectionViewTexts,
@@ -97,7 +103,7 @@ function toggledGroup(
   return id === undefined ? undefined : { collapsed: added !== undefined, id }
 }
 
-/** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher and the display menu, the layout in `state.layout`, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `list`, `gallery` and `kanban` layouts, the last three through `parts.records`, groups the list and the kanban by `state.groupBy`, and offers the declared ones as tabs of the display menu; a kanban drop reports one `move` action and never moves the card itself. A state on `calendar` or `datagrid` throws in this version. */
+/** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher and the display menu, the layout in `state.layout`, the row menu, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `list`, `gallery` and `kanban` layouts, the last three through `parts.records`, groups the list and the kanban by `state.groupBy`, and offers the declared ones as tabs of the display menu; a kanban drop reports one `move` action and never moves the card itself. A state on `calendar` or `datagrid` throws in this version. */
 export function CollectionView<
   const D extends CollectionViewInput,
   TOptions = undefined,
@@ -173,6 +179,45 @@ export function CollectionView<
   const keyField = definition.record.key
   const labelField = definition.record.label
   const rows = useMemo(() => [...records] as CollectionViewRow<D>[], [records])
+
+  const runRowAction = useLatestCallback(
+    (action: CollectionViewRowAction<D>, id: string) => {
+      if (action.added) {
+        handlers?.[String(action.id)]?.({ ids: [id] })
+        return
+      }
+      report({
+        action: action.id,
+        ids: [id],
+        type: 'run',
+      } as unknown as CollectionViewAction<D>)
+    },
+  )
+  const rowMenuOf = useMemo(() => {
+    if (!collectionViewHasRowActions(definition)) return undefined
+    return (record: CollectionViewRow<D>): ReactNode => {
+      const actions = resolveCollectionViewRowActions(definition, record)
+      if (actions.length === 0) return null
+      const id = String(recordField(record, keyField))
+      return (
+        <CollectionViewRowMenu
+          actions={actions}
+          icons={icons}
+          label={formatCollectionViewText(resolved.recordActions, {
+            label: String(recordField(record, labelField)),
+          })}
+          onRun={(action) => runRowAction(action, id)}
+        />
+      )
+    }
+  }, [
+    definition,
+    icons,
+    keyField,
+    labelField,
+    resolved.recordActions,
+    runRowAction,
+  ])
   const columns = useMemo(
     () =>
       createCollectionViewColumns<D, TOptions>({
@@ -184,6 +229,7 @@ export function CollectionView<
         locale,
         options: options as TOptions,
         report,
+        rowMenuOf,
         texts,
         timeZone,
       }),
@@ -196,6 +242,7 @@ export function CollectionView<
       locale,
       options,
       report,
+      rowMenuOf,
       texts,
       timeZone,
     ],
@@ -338,6 +385,7 @@ export function CollectionView<
             options={options as TOptions}
             record={record}
             report={report}
+            rowMenu={rowMenuOf?.(record) ?? null}
             selected={selectedIds.has(id)}
             {...(definition.selection
               ? {
@@ -366,6 +414,7 @@ export function CollectionView<
     options,
     recordParts,
     report,
+    rowMenuOf,
     selectRecord,
     selectedIds,
     texts,

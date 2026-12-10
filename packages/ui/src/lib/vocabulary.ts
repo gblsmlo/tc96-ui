@@ -463,6 +463,7 @@ export type ViewSwitcherLabelKey =
   | 'update'
 
 export type CollectionLabelKey =
+  | 'actions'
   | 'clearSelection'
   | 'collapseGroup'
   | 'create'
@@ -475,6 +476,7 @@ export type CollectionLabelKey =
   | 'pageRange'
   | 'pagination'
   | 'previousPage'
+  | 'recordActions'
   | 'search'
   | 'selectAll'
   | 'selectRecord'
@@ -529,6 +531,7 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     other: 'Outra',
   },
   collection: {
+    actions: 'Ações',
     clearSelection: 'Limpar seleção',
     collapseGroup: 'Recolher {group}',
     create: 'Novo',
@@ -541,6 +544,7 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     pageRange: '{first}–{last} de {total}',
     pagination: 'Paginação',
     previousPage: 'Página anterior',
+    recordActions: 'Ações de {label}',
     search: 'Buscar',
     selectAll: 'Selecionar todos',
     selectRecord: 'Selecionar {label}',
@@ -697,6 +701,7 @@ export const enVocabularyLabels: VocabularyLabels = {
     other: 'Other',
   },
   collection: {
+    actions: 'Actions',
     clearSelection: 'Clear selection',
     collapseGroup: 'Collapse {group}',
     create: 'New',
@@ -709,6 +714,7 @@ export const enVocabularyLabels: VocabularyLabels = {
     pageRange: '{first}–{last} of {total}',
     pagination: 'Pagination',
     previousPage: 'Previous page',
+    recordActions: 'Actions for {label}',
     search: 'Search',
     selectAll: 'Select all',
     selectRecord: 'Select {label}',

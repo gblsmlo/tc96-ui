@@ -38,6 +38,8 @@ export interface CollectionViewCellProps<D, TOptions = undefined> {
 
 export interface CollectionViewRecordProps<D, TOptions = undefined>
   extends CollectionViewCellProps<D, TOptions> {
+  /** The menu of the actions the definition offers on the row and this record passes, the same one the table draws; `null` when there is none. */
+  rowMenu: ReactNode
   selected: boolean
   /** Set only when the definition sets `selection`: reports one `select` change with the next selected ids. */
   onSelectedChange?: (selected: boolean) => void

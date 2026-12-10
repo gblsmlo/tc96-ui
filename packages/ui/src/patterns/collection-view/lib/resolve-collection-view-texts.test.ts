@@ -98,6 +98,8 @@ function expectedTexts(labels: VocabularyLabels) {
     selectAll: collection.selectAll,
     selectRecord: collection.selectRecord,
     openRecord: collection.openRecord,
+    recordActions: collection.recordActions,
+    actions: collection.actions,
     expandGroup: collection.expandGroup,
     collapseGroup: collection.collapseGroup,
     pagination: collection.pagination,
