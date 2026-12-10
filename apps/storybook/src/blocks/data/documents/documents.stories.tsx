@@ -177,6 +177,7 @@ export const DisplayMenuFiltersByCreator: Story = {
 }
 
 export const PinsFromRowActions: Story = {
+  args: { mode: 'gallery' },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const target = records.find((record) => !record.pinned)

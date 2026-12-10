@@ -20,7 +20,6 @@ export const defaultDocumentsLabels: DocumentsLabels = {
   clearSelection: 'Limpar seleção',
   columns: {
     access: 'Visibilidade',
-    actions: 'Ações',
     createdAt: propertyLabels.createdAt,
     createdBy: 'Criado por',
     name: 'Nome',

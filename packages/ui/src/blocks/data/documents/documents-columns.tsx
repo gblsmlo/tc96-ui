@@ -12,10 +12,6 @@ import {
   documentsSizeOf,
 } from './documents-fields'
 import { documentsTypeOf } from './documents-options'
-import {
-  DocumentsRowActions,
-  hasDocumentsRowActions,
-} from './documents-row-actions'
 import type { DocumentsRecord } from './types'
 
 export function createDocumentsColumns(
@@ -103,22 +99,6 @@ export function createDocumentsColumns(
       meta: { align: 'end', label: labels.columns.size },
       size: 110,
     },
-    ...(hasDocumentsRowActions(context)
-      ? [
-          {
-            cell: ({ row }) => (
-              <DocumentsRowActions context={context} item={row.original} />
-            ),
-            enableSorting: false,
-            header: () => (
-              <span className="sr-only">{labels.columns.actions}</span>
-            ),
-            id: 'actions',
-            meta: { align: 'end', label: labels.columns.actions },
-            size: 56,
-          } satisfies DataTableColumnDef<DocumentsRecord>,
-        ]
-      : []),
   ]
 }
 

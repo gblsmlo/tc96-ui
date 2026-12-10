@@ -81,7 +81,6 @@ export type DocumentsRecord =
 
 export type DocumentsColumnId =
   | 'access'
-  | 'actions'
   | 'createdAt'
   | 'createdBy'
   | 'name'
