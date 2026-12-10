@@ -50,7 +50,9 @@ O CLI procura o `components.json` a partir de `--cwd` e sobe até achar o
 primeiro. Antes de gravar, confere se os patterns compilam contra os seus
 componentes e para se não compilarem. Arquivos existentes que diferem são
 preservados: num terminal, o CLI pergunta antes de sobrescrever cada um; com
-`--yes` ou sem terminal, preserva sem perguntar.
+`--yes` (ou `--preserve-existing`), preserva sem perguntar; com `--overwrite`,
+substitui sem perguntar; sem terminal e sem uma das duas, o CLI para antes de
+gravar e lista os arquivos que diferem.
 
 ```sh
 npx @tc96/cli add collection properties

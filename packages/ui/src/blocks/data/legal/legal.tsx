@@ -11,7 +11,7 @@ import { LegalCollection } from './legal-collection'
 import { legalMatterKinds, pickLegal } from './legal-options'
 import type { LegalProps } from './types'
 
-/** The one collection block of the legal domain. `context` picks what it lists: `matters`, `deadlines`, `publications`, `monitoring`, `contracts`, `fees` or `clients`; every context renders as a Tabela or a Kanban with the same toolbar, selection actions and pagination. Composes the shared data collection, `ActionBar`, `CollectionPagination`, the view settings sections and the text, people and tags properties. Controlled: it never filters, sorts or pages `records`; statuses come from `@tc96/ui/lib/vocabulary`. */
+/** The one collection block of the legal domain. `context` picks what it lists: `matters`, `deadlines`, `publications`, `monitoring`, `contracts`, `fees` or `clients`; every context renders as a Tabela, and every context except `publications` also as a Kanban, with the same toolbar, selection actions and pagination. Composes the shared data collection, `ActionBar`, `CollectionPagination`, the view settings sections and the text, people and tags properties. Controlled: it never filters, sorts or pages `records`; statuses come from `@tc96/ui/lib/vocabulary`. */
 export function Legal(props: Readonly<LegalProps>) {
   switch (props.context) {
     case 'clients':
