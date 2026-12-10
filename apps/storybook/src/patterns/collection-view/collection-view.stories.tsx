@@ -9,6 +9,7 @@ import {
   defineCollectionParts,
   defineCollectionView,
 } from '@tc96/ui/patterns'
+import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../test-utils/meta-component'
 import {
@@ -95,6 +96,12 @@ const titleOf = (id: string) => {
   return entry.title
 }
 
+const areaLabelOf = (id: string) => {
+  const area = entryCatalogs.areas.find((candidate) => candidate.id === id)
+  if (!area) throw new Error(`The fixture has no area ${id}.`)
+  return area.label
+}
+
 const selectBoxOf = (container: HTMLElement, id: string) =>
   within(container).getByRole('checkbox', {
     name: startsWith(
@@ -144,6 +151,62 @@ const expectViewsClosed = () =>
 
 const rowsOf = (container: HTMLElement) =>
   Array.from(within(container).getByRole('table').querySelectorAll('tbody tr'))
+
+const closeViews = async () => {
+  await userEvent.keyboard('{Escape}')
+  await expectViewsClosed()
+}
+
+const openViewOptions = async (
+  views: Awaited<ReturnType<typeof openViews>>,
+  savedView: string,
+) => {
+  await userEvent.click(
+    views.getByRole('button', {
+      name: fill(labels.viewSwitcher.options, { label: savedView }),
+    }),
+  )
+  return within(await screen.findByRole('menu'))
+}
+
+const updatePrefix = startsWith(labels.viewSwitcher.update.split('{label}')[0])
+
+const optionsPrefix = startsWith(
+  labels.viewSwitcher.options.split('{label}')[0],
+)
+
+type SavedViewList = NonNullable<EntriesViewProps['savedViews']>
+
+const createdView = { id: 'created', label: 'Minha visualização' }
+const renamedLabel = 'Renomeada'
+
+function SavedViewsHarness(props: EntriesViewProps) {
+  const [savedViews, setSavedViews] = useState<SavedViewList>(
+    props.savedViews ?? [],
+  )
+  return (
+    <CollectionView
+      {...props}
+      onAction={(action) => {
+        props.onAction?.(action)
+        if (action.type !== 'savedView') return
+        setSavedViews((current) => {
+          if (action.operation === 'create') return [...current, createdView]
+          if (action.operation === 'rename')
+            return current.map((view) =>
+              view.id === action.savedViewId
+                ? { ...view, label: renamedLabel }
+                : view,
+            )
+          if (action.operation === 'delete')
+            return current.filter((view) => view.id !== action.savedViewId)
+          return current
+        })
+      }}
+      savedViews={savedViews}
+    />
+  )
+}
 
 const scopedView = defineCollectionView({
   ...entriesView,
@@ -509,6 +572,270 @@ export const StatesRender: Story = {
       within(canvas.getByRole('region', { name: 'English' })).getByText(
         englishLabels.viewStatus.empty,
       ),
+    ).toBeVisible()
+  },
+}
+
+const savedViewArgs = {
+  defaultState: { savedViewId: 'legal-open' },
+  onAction,
+  onStateChange,
+  savedViewModified: true,
+  savedViews: savedEntryViews,
+}
+
+export const SavedViewTrip: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onAction, onStateChange },
+  render: (args) => <SavedViewsHarness {...args} />,
+  play: async ({ canvasElement }) => {
+    clearReports()
+    let views = await openViews(canvasElement, entriesView.labels.views.all)
+    await userEvent.click(
+      views.getByRole('button', { name: labels.viewSwitcher.create }),
+    )
+    await expect(onAction).toHaveBeenCalledTimes(1)
+    await expect(onAction).toHaveBeenCalledWith({
+      operation: 'create',
+      savedViewId: null,
+      type: 'savedView',
+    })
+    await expect(onStateChange).not.toHaveBeenCalled()
+    await expectViewsClosed()
+
+    clearReports()
+    views = await openViews(canvasElement, entriesView.labels.views.all)
+    await userEvent.click(
+      views.getByRole('button', { name: startsWith(createdView.label) }),
+    )
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ page: 1, savedViewId: createdView.id }),
+      { savedViewId: createdView.id, type: 'savedView' },
+    )
+    await expect(onAction).not.toHaveBeenCalled()
+    await expectViewsClosed()
+
+    clearReports()
+    views = await openViews(canvasElement, createdView.label)
+    let menu = await openViewOptions(views, createdView.label)
+    await userEvent.click(
+      menu.getByRole('menuitem', { name: labels.viewSwitcher.rename }),
+    )
+    await expect(onAction).toHaveBeenCalledTimes(1)
+    await expect(onAction).toHaveBeenCalledWith({
+      operation: 'rename',
+      savedViewId: createdView.id,
+      type: 'savedView',
+    })
+    await expect(onStateChange).not.toHaveBeenCalled()
+    await expectViewsClosed()
+
+    clearReports()
+    views = await openViews(canvasElement, renamedLabel)
+    menu = await openViewOptions(views, renamedLabel)
+    await userEvent.click(
+      menu.getByRole('menuitem', { name: labels.viewSwitcher.delete }),
+    )
+    await expect(onAction).toHaveBeenCalledTimes(1)
+    await expect(onAction).toHaveBeenCalledWith({
+      operation: 'delete',
+      savedViewId: createdView.id,
+      type: 'savedView',
+    })
+    await expect(onStateChange).not.toHaveBeenCalled()
+    await expectViewsClosed()
+  },
+}
+
+export const SavedViewMenu: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: savedViewArgs,
+  play: async ({ canvasElement }) => {
+    const current = savedEntryViews[0].label
+    const other = savedEntryViews[1]
+
+    clearReports()
+    let views = await openViews(canvasElement, current)
+    await userEvent.click(
+      views.getByRole('button', { name: labels.viewSwitcher.create }),
+    )
+    await expect(onAction).toHaveBeenCalledTimes(1)
+    await expect(onAction).toHaveBeenCalledWith({
+      operation: 'create',
+      savedViewId: null,
+      type: 'savedView',
+    })
+    await expect(onStateChange).not.toHaveBeenCalled()
+    await expectViewsClosed()
+
+    clearReports()
+    views = await openViews(canvasElement, current)
+    await userEvent.click(views.getByRole('button', { name: updatePrefix }))
+    await expect(onAction).toHaveBeenCalledTimes(1)
+    await expect(onAction).toHaveBeenCalledWith({
+      operation: 'update',
+      savedViewId: 'legal-open',
+      type: 'savedView',
+    })
+    await expect(onStateChange).not.toHaveBeenCalled()
+    await expectViewsClosed()
+
+    for (const [operation, label] of [
+      ['rename', labels.viewSwitcher.rename],
+      ['duplicate', labels.viewSwitcher.duplicate],
+      ['delete', labels.viewSwitcher.delete],
+    ] as const) {
+      clearReports()
+      views = await openViews(canvasElement, current)
+      const menu = await openViewOptions(views, other.label)
+      await userEvent.click(menu.getByRole('menuitem', { name: label }))
+      await expect(onAction).toHaveBeenCalledTimes(1)
+      await expect(onAction).toHaveBeenCalledWith({
+        operation,
+        savedViewId: other.id,
+        type: 'savedView',
+      })
+      await expect(onStateChange).not.toHaveBeenCalled()
+      await expectViewsClosed()
+    }
+
+    clearReports()
+    const display = await openDisplay(canvasElement)
+    await userEvent.click(
+      display.getByRole('menuitem', {
+        name: labels.viewSettings.savePreference,
+      }),
+    )
+    await expect(onAction).toHaveBeenCalledTimes(1)
+    await expect(onAction).toHaveBeenCalledWith({
+      state: expect.objectContaining({ savedViewId: 'legal-open' }),
+      type: 'savePreference',
+    })
+    await expect(onStateChange).not.toHaveBeenCalled()
+    await closeMenus()
+
+    clearReports()
+    views = await openViews(canvasElement, current)
+    await userEvent.click(
+      views.getByRole('button', { name: startsWith(other.label) }),
+    )
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ page: 1, savedViewId: other.id }),
+      { savedViewId: other.id, type: 'savedView' },
+    )
+    await expect(onAction).not.toHaveBeenCalled()
+    await expectViewsClosed()
+  },
+}
+
+export const SavedViewsOffered: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: savedViewArgs,
+  play: async ({ canvasElement }) => {
+    const views = await openViews(canvasElement, savedEntryViews[0].label)
+    const group = within(
+      views.getByRole('group', { name: labels.viewSwitcher.savedViews }),
+    )
+    for (const savedView of savedEntryViews) {
+      await expect(
+        group.getByRole('button', { name: startsWith(savedView.label) }),
+      ).toBeVisible()
+    }
+    const menu = await openViewOptions(views, savedEntryViews[1].label)
+    await expect(
+      menu.getAllByRole('menuitem').map((item) => item.textContent),
+    ).toEqual([
+      labels.viewSwitcher.rename,
+      labels.viewSwitcher.duplicate,
+      labels.viewSwitcher.delete,
+    ])
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+    await expect(
+      views.getByRole('button', { name: updatePrefix }),
+    ).toBeVisible()
+    await expect(
+      views.getByRole('button', { name: labels.viewSwitcher.create }),
+    ).toBeVisible()
+    await closeViews()
+  },
+}
+
+export const NoSavedViews: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { savedViews: savedEntryViews },
+  render: (args) => (
+    <CollectionView {...args} definition={scopedView} parts={scopedParts} />
+  ),
+  play: async ({ canvasElement }) => {
+    const views = await openViews(canvasElement, entriesView.labels.views.all)
+    await expect(
+      views.getByRole('button', {
+        name: startsWith(entriesView.labels.views.late),
+      }),
+    ).toBeVisible()
+    await expect(
+      views.queryByRole('group', { name: labels.viewSwitcher.savedViews }),
+    ).toBeNull()
+    await expect(
+      views.queryByRole('button', { name: labels.viewSwitcher.create }),
+    ).toBeNull()
+    await expect(
+      views.queryByRole('button', {
+        name: startsWith(savedEntryViews[0].label),
+      }),
+    ).toBeNull()
+    await expect(
+      views.queryAllByRole('button', { name: optionsPrefix }),
+    ).toHaveLength(0)
+    await closeViews()
+  },
+}
+
+export const Grouping: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onAction, onStateChange, records: groupedEntries },
+  play: async ({ canvasElement }) => {
+    clearReports()
+    const canvas = within(canvasElement)
+    const legal = areaLabelOf('legal')
+    const collapseLegal = {
+      name: startsWith(fill(labels.collection.collapseGroup, { group: legal })),
+    }
+    await expect(canvas.queryByRole('button', collapseLegal)).toBeNull()
+
+    await chooseInDisplay(
+      canvasElement,
+      labels.viewSettings.groupBy,
+      entriesView.labels.groupings.area,
+    )
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        collapsedGroupIds: [],
+        groupBy: 'area',
+        page: 1,
+      }),
+      { groupBy: 'area', type: 'groupBy' },
+    )
+    await expect(onAction).not.toHaveBeenCalled()
+    await closeMenus()
+
+    clearReports()
+    await userEvent.click(await canvas.findByRole('button', collapseLegal))
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ collapsedGroupIds: ['legal'] }),
+      { collapsed: true, groupId: 'legal', type: 'collapseGroup' },
+    )
+    await expect(onAction).not.toHaveBeenCalled()
+    await waitFor(() => expect(canvas.queryByText(titleOf('e1'))).toBeNull())
+    await expect(
+      canvas.getByRole('button', {
+        name: startsWith(fill(labels.collection.expandGroup, { group: legal })),
+      }),
     ).toBeVisible()
   },
 }
