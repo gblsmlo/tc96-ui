@@ -1,3 +1,4 @@
+import type { CollectionLayout } from '../../collection/types/layout'
 import type { JsonValue } from '../../view-settings/lib/view-settings-schema'
 import type {
   CollectionViewFilterValue,
@@ -9,7 +10,11 @@ import type {
   CollectionViewState,
   CollectionViewStateOf,
 } from '../types/state'
-import { collectionViewSettingsIds } from './resolve-collection-view-settings'
+import {
+  collectionViewLayoutModes,
+  collectionViewSettingsIds,
+  withLayoutModes,
+} from './resolve-collection-view-settings'
 
 function filterValueList(
   value: CollectionViewFilterValue | undefined,
@@ -60,7 +65,11 @@ export function collectionViewSettingsValue<
       (id) => hideable.includes(id),
     )
   }
-  return value
+  return withLayoutModes(
+    collectionViewLayoutModes(input),
+    current.layout,
+    value,
+  )
 }
 
 export interface CollectionViewSettingsDetails {
@@ -157,6 +166,16 @@ export function changeFromViewSettings<const D extends CollectionViewInput>(
 ): CollectionViewChangeOf<D> | null {
   const input: CollectionViewInput = definition
   const current = state as unknown as CollectionViewState
+  const modes: readonly string[] = collectionViewLayoutModes(input)
+  const layout = modes.includes(next.mode as string)
+    ? (next.mode as CollectionLayout)
+    : null
+  const values =
+    layout === null
+      ? next
+      : ((next.layouts as Readonly<Record<string, Record<string, unknown>>>)[
+          layout
+        ] ?? {})
   let change: CollectionViewChange | null = null
   switch (details.reason) {
     case 'clear':
@@ -166,15 +185,16 @@ export function changeFromViewSettings<const D extends CollectionViewInput>(
       change = { type: 'resetSettings' }
       break
     case 'showAll':
-      change = visibleColumnsChange(input, current, next)
+      change = visibleColumnsChange(input, current, values)
       break
     case 'item':
       change =
         details.id === undefined
           ? null
-          : itemChange(input, current, next, details.id)
+          : itemChange(input, current, values, details.id)
       break
     case 'mode':
+      change = layout === null ? null : { type: 'layout', layout }
       break
   }
   return change as unknown as CollectionViewChangeOf<D> | null

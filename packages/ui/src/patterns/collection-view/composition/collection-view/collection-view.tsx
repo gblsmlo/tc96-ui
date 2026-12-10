@@ -2,13 +2,22 @@
 
 import { defaultDateLocale } from '@tc96/ui/helpers/date'
 import { cn } from '@tc96/utils'
-import { type ComponentType, type ReactNode, useMemo } from 'react'
+import {
+  type ComponentType,
+  type ReactNode,
+  useDeferredValue,
+  useMemo,
+} from 'react'
 import {
   CollectionFrame,
   CollectionFrameBody,
   CollectionFrameHeader,
 } from '../../../collection/composition/collection-frame'
 import { CollectionLayoutOutlet } from '../../../collection/composition/collection-layout-outlet'
+import {
+  SelectionActions,
+  type SelectionActionsProp,
+} from '../../../collection/shared/components/selection-actions'
 import { useLatestCallback } from '../../../collection/shared/hooks/use-latest-callback'
 import { CollectionProvider } from '../../../collection/store/collection-provider'
 import type { CollectionDefinition } from '../../../collection/types/collection'
@@ -41,6 +50,7 @@ import type {
   CollectionViewCell,
   CollectionViewIcon,
   CollectionViewProps,
+  CollectionViewRecordRenderer,
   CollectionViewRun,
   CollectionViewSlot,
   CollectionViewSlotProps,
@@ -54,6 +64,10 @@ interface LooseParts<D, TOptions> {
   cells: Readonly<Record<string, CollectionViewCell<D, TOptions> | undefined>>
   icons?: Readonly<Record<string, CollectionViewIcon | undefined>>
   options?: TOptions
+  records?: {
+    readonly gallery?: CollectionViewRecordRenderer<D, TOptions>
+    readonly list?: CollectionViewRecordRenderer<D, TOptions>
+  }
   slots?: {
     readonly [S in CollectionViewSlot]?: ComponentType<
       CollectionViewSlotProps<D, TOptions>
@@ -67,7 +81,7 @@ type AddedActionHandlers = Readonly<
 
 const noIcons: Readonly<Record<string, CollectionViewIcon | undefined>> = {}
 
-/** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher and the display menu, the table, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. Only the `datatable` layout renders in this version. */
+/** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher and the display menu, the layout in `state.layout`, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `list` and `gallery` layouts, the last two through `parts.records`, and offers the declared ones as tabs of the display menu; a state on `kanban`, `calendar` or `datagrid` throws in this version. */
 export function CollectionView<
   const D extends CollectionViewInput,
   TOptions = undefined,
@@ -99,6 +113,7 @@ export function CollectionView<
     cells,
     icons: partIcons,
     options,
+    records: recordParts,
     slots: partSlots,
   } = props.parts as unknown as LooseParts<D, TOptions>
   const handlers = (props as unknown as { actions?: AddedActionHandlers })
@@ -237,9 +252,48 @@ export function CollectionView<
   }
 
   const preferences = useMemo(
-    () => ({ groupBy: current.groupBy, layout: 'datatable' as const }),
-    [current.groupBy],
+    () => ({ groupBy: null, layout: current.layout }),
+    [current.layout],
   )
+  const drawnLayout = useDeferredValue(current.layout)
+  const selectedIds = useMemo(
+    () => new Set(current.selectedIds),
+    [current.selectedIds],
+  )
+  const renderers = useMemo(() => {
+    const renderWith =
+      (Part: CollectionViewRecordRenderer<D, TOptions>) =>
+      (record: CollectionViewRow<D>): ReactNode => (
+        <Part
+          catalogs={catalogMap}
+          icons={icons}
+          locale={locale}
+          options={options as TOptions}
+          record={record}
+          report={report}
+          selected={selectedIds.has(String(recordField(record, keyField)))}
+          texts={texts}
+          timeZone={timeZone}
+          visibleColumns={current.visibleColumns}
+        />
+      )
+    return {
+      gallery: recordParts?.gallery && renderWith(recordParts.gallery),
+      list: recordParts?.list && renderWith(recordParts.list),
+    }
+  }, [
+    catalogMap,
+    current.visibleColumns,
+    icons,
+    keyField,
+    locale,
+    options,
+    recordParts,
+    report,
+    selectedIds,
+    texts,
+    timeZone,
+  ])
   const collection = useMemo<CollectionDefinition<CollectionViewRow<D>>>(
     () => ({
       getKey: (record) => String(recordField(record, keyField)),
@@ -273,6 +327,27 @@ export function CollectionView<
       </>
     )
   }
+
+  const selectionBar: SelectionActionsProp<CollectionViewRow<D>> | undefined =
+    definition.selection
+      ? ({ clearSelection, selectedRows }) => (
+          <CollectionViewSelectionBar
+            catalogs={catalogMap}
+            definition={definition}
+            handlers={handlers}
+            icons={icons}
+            locale={locale}
+            onAction={report}
+            onChange={apply}
+            onClearSelection={clearSelection}
+            records={records}
+            reloading={pending && records.length > 0}
+            selectedRows={selectedRows}
+            state={state}
+            texts={texts}
+          />
+        )
+      : undefined
 
   const emptyMessage = filtered ? resolved.emptyFiltered : resolved.empty
   const named =
@@ -318,68 +393,61 @@ export function CollectionView<
               collection={collection}
               preferences={preferences}
             >
-              <CollectionLayoutOutlet
-                collection={collection}
-                datatable={{
-                  'aria-label': resolved.title,
-                  collapsedGroupIds: collapsedLabels,
-                  emptyMessage,
-                  getGroupToggleLabel: (group, collapsed) =>
-                    formatCollectionViewText(
-                      collapsed ? resolved.expandGroup : resolved.collapseGroup,
-                      { group },
-                    ),
-                  getRowCanOpen: (row) =>
-                    isAllowedBy(definition.record.openWhen, row.original),
-                  getRowGroup:
-                    groupLabels === null || groupField === undefined
-                      ? undefined
-                      : (record) => {
-                          const value = recordField(record, groupField)
-                          return value == null
-                            ? null
-                            : groupLabels.labelOf(String(value))
-                        },
-                  getRowOpenLabel: (row) =>
-                    formatCollectionViewText(resolved.openRecord, {
-                      label: String(recordField(row.original, labelField)),
-                    }),
-                  loadingLabel: resolved.loading,
-                  onCollapsedGroupIdsChange:
-                    groupLabels === null ? undefined : changeCollapsedGroups,
-                  onRowOpen: onAction
-                    ? (row) =>
-                        onAction({
-                          id: String(recordField(row.original, keyField)),
-                          type: 'open',
-                        })
-                    : undefined,
-                  selectionActions: definition.selection
-                    ? ({ clearSelection, selectedRows }) => (
-                        <CollectionViewSelectionBar
-                          catalogs={catalogMap}
-                          definition={definition}
-                          handlers={handlers}
-                          icons={icons}
-                          locale={locale}
-                          onAction={report}
-                          onChange={apply}
-                          onClearSelection={clearSelection}
-                          records={records}
-                          reloading={pending && records.length > 0}
-                          selectedRows={selectedRows}
-                          state={state}
-                          texts={texts}
-                        />
-                      )
-                    : undefined,
-                  table,
-                }}
-                emptyMessage={
-                  filtered ? resolved.emptyFiltered : resolved.empty
-                }
-                loading={pending}
-              />
+              <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+                <CollectionLayoutOutlet
+                  collection={collection}
+                  datatable={{
+                    'aria-label': resolved.title,
+                    collapsedGroupIds: collapsedLabels,
+                    emptyMessage,
+                    getGroupToggleLabel: (group, collapsed) =>
+                      formatCollectionViewText(
+                        collapsed
+                          ? resolved.expandGroup
+                          : resolved.collapseGroup,
+                        { group },
+                      ),
+                    getRowCanOpen: (row) =>
+                      isAllowedBy(definition.record.openWhen, row.original),
+                    getRowGroup:
+                      groupLabels === null || groupField === undefined
+                        ? undefined
+                        : (record) => {
+                            const value = recordField(record, groupField)
+                            return value == null
+                              ? null
+                              : groupLabels.labelOf(String(value))
+                          },
+                    getRowOpenLabel: (row) =>
+                      formatCollectionViewText(resolved.openRecord, {
+                        label: String(recordField(row.original, labelField)),
+                      }),
+                    loadingLabel: resolved.loading,
+                    onCollapsedGroupIdsChange:
+                      groupLabels === null ? undefined : changeCollapsedGroups,
+                    onRowOpen: onAction
+                      ? (row) =>
+                          onAction({
+                            id: String(recordField(row.original, keyField)),
+                            type: 'open',
+                          })
+                      : undefined,
+                    selectionActions: selectionBar,
+                    table,
+                  }}
+                  emptyMessage={emptyMessage}
+                  loading={pending}
+                  renderGalleryRecord={renderers.gallery}
+                  renderListRecord={renderers.list}
+                />
+                {drawnLayout === 'datatable' ? null : (
+                  <SelectionActions
+                    selectionActions={selectionBar}
+                    slot="collection-view-selection-actions"
+                    table={table}
+                  />
+                )}
+              </div>
               <CollectionViewFooter
                 definition={definition}
                 onChange={apply}

@@ -20,6 +20,8 @@ import {
   entryCatalogs,
   entryCounts,
   groupedEntries,
+  layoutsParts,
+  layoutsView,
   savedEntryViews,
 } from './collection-view-fixtures.tsx'
 
@@ -72,6 +74,34 @@ export const SavedViews: Story = {
 
 export const Grouped: Story = {
   args: { defaultState: { groupBy: 'area' }, records: groupedEntries },
+}
+
+const layoutsProps = {
+  catalogs: entryCatalogs,
+  counts: entryCounts,
+  records: entries,
+}
+
+export const List: Story = {
+  render: () => (
+    <CollectionView
+      {...layoutsProps}
+      defaultState={{ layout: 'list' }}
+      definition={layoutsView}
+      parts={layoutsParts}
+    />
+  ),
+}
+
+export const Gallery: Story = {
+  render: () => (
+    <CollectionView
+      {...layoutsProps}
+      defaultState={{ layout: 'gallery' }}
+      definition={layoutsView}
+      parts={layoutsParts}
+    />
+  ),
 }
 
 const labels = ptBRVocabularyLabels
@@ -1255,5 +1285,226 @@ export const NoHandler: Story = {
     await expect(
       bare.queryAllByRole('button', { name: openRecordPrefix }),
     ).toHaveLength(0)
+  },
+}
+
+type DrawnLayout = 'datatable' | 'gallery' | 'list'
+
+const chooseLayout = async (container: HTMLElement, layout: DrawnLayout) => {
+  const menu = await openDisplay(container)
+  await userEvent.click(
+    menu.getByRole('menuitemradio', { name: labels.viewLayout[layout] }),
+  )
+  await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+}
+
+const listRowsOf = (container: HTMLElement) =>
+  Array.from(container.querySelectorAll<HTMLElement>('[data-slot="list-row"]'))
+
+const galleryCardsOf = (container: HTMLElement) =>
+  Array.from(
+    container.querySelectorAll<HTMLElement>(
+      '[data-slot="gallery-view"] article',
+    ),
+  )
+
+const recordOf = (records: readonly HTMLElement[], id: string) => {
+  const found = records.find((record) =>
+    record.textContent?.includes(titleOf(id)),
+  )
+  if (!found) throw new globalThis.Error(`No record shows entry ${id}.`)
+  return found
+}
+
+const keptState = {
+  filters: { read: 'unread' },
+  page: 2,
+  selectedIds: ['e1'],
+  sort: { direction: 'asc', id: 'oldest' },
+} as const
+
+const expectOneLayoutChange = async (layout: DrawnLayout) => {
+  await expect(onStateChange).toHaveBeenCalledTimes(1)
+  await expect(onStateChange).toHaveBeenCalledWith(
+    expect.objectContaining({ ...keptState, layout }),
+    { layout, type: 'layout' },
+  )
+  await expect(onAction).not.toHaveBeenCalled()
+}
+
+export const LayoutSwitch: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <CollectionView
+      {...layoutsProps}
+      {...pagedArgs}
+      defaultState={keptState}
+      definition={layoutsView}
+      onAction={onAction}
+      onStateChange={onStateChange}
+      parts={layoutsParts}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    clearReports()
+    const selected = fill(labels.collectionCount.selectedCount.one, {
+      count: 1,
+    })
+    await expect(rowsOf(canvasElement)).toHaveLength(entries.length)
+    await expect(selectBoxOf(canvasElement, 'e1')).toBeChecked()
+
+    await chooseLayout(canvasElement, 'list')
+    await expectOneLayoutChange('list')
+    await waitFor(() =>
+      expect(listRowsOf(canvasElement)).toHaveLength(entries.length),
+    )
+    await expect(within(canvasElement).queryByRole('table')).toBeNull()
+    const firstRow = recordOf(listRowsOf(canvasElement), 'e1')
+    await expect(firstRow).toHaveAttribute('data-state', 'selected')
+    await expect(recordOf(listRowsOf(canvasElement), 'e2')).not.toHaveAttribute(
+      'data-state',
+    )
+    await expect(within(firstRow).getByText('Marina Costa')).toBeVisible()
+    await expect(
+      within(selectionBarOf(canvasElement) as HTMLElement).getByText(selected),
+    ).toBeVisible()
+    await expect(
+      within(recordOf(listRowsOf(canvasElement), 'e4')).queryByRole('button'),
+    ).toBeNull()
+
+    clearReports()
+    await userEvent.click(
+      within(canvasElement).getByRole('button', { name: titleOf('e2') }),
+    )
+    await expect(onAction).toHaveBeenCalledTimes(1)
+    await expect(onAction).toHaveBeenCalledWith({ id: 'e2', type: 'open' })
+    await expect(onStateChange).not.toHaveBeenCalled()
+
+    clearReports()
+    await chooseLayout(canvasElement, 'gallery')
+    await expectOneLayoutChange('gallery')
+    await waitFor(() =>
+      expect(galleryCardsOf(canvasElement)).toHaveLength(entries.length),
+    )
+    await expect(listRowsOf(canvasElement)).toHaveLength(0)
+    await expect(recordOf(galleryCardsOf(canvasElement), 'e1')).toHaveAttribute(
+      'data-state',
+      'selected',
+    )
+    await expect(
+      within(selectionBarOf(canvasElement) as HTMLElement).getByText(selected),
+    ).toBeVisible()
+
+    clearReports()
+    const menu = await openDisplay(canvasElement)
+    await expect(
+      menu.getByRole('menuitemradio', { name: labels.viewLayout.gallery }),
+    ).toBeChecked()
+    await expect(
+      menu.queryByRole('menuitem', {
+        name: startsWith(labels.viewSettings.groupBy),
+      }),
+    ).toBeNull()
+    await expect(
+      menu.getByRole('menuitem', {
+        name: startsWith(labels.viewSettings.sortBy),
+      }),
+    ).toBeVisible()
+    await userEvent.click(
+      menu.getByRole('menuitemradio', { name: labels.viewLayout.datatable }),
+    )
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+    await expectOneLayoutChange('datatable')
+    await waitFor(() =>
+      expect(rowsOf(canvasElement)).toHaveLength(entries.length),
+    )
+    await expect(selectBoxOf(canvasElement, 'e1')).toBeChecked()
+    await expect(galleryCardsOf(canvasElement)).toHaveLength(0)
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+  },
+}
+
+const titledLayoutsView = (title: string) =>
+  defineCollectionView({
+    ...layoutsView,
+    texts: { ...layoutsView.texts, title },
+  })
+
+export const LayoutStatesRender: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <>
+      <section aria-label="List loading">
+        <CollectionView
+          catalogs={entryCatalogs}
+          defaultState={{ layout: 'list' }}
+          definition={titledLayoutsView('Lista carregando')}
+          parts={layoutsParts}
+          pending
+          records={[]}
+        />
+      </section>
+      <section aria-label="Gallery empty">
+        <CollectionView
+          catalogs={entryCatalogs}
+          defaultState={{ layout: 'gallery' }}
+          definition={titledLayoutsView('Galeria vazia')}
+          parts={layoutsParts}
+          records={[]}
+        />
+      </section>
+      <section aria-label="List filtered">
+        <CollectionView
+          catalogs={entryCatalogs}
+          defaultState={{ layout: 'list' }}
+          definition={titledLayoutsView('Lista filtrada')}
+          filtered
+          parts={layoutsParts}
+          records={[]}
+        />
+      </section>
+      <section aria-label="Gallery failed">
+        <CollectionView
+          catalogs={entryCatalogs}
+          defaultState={{ layout: 'gallery' }}
+          definition={titledLayoutsView('Galeria com erro')}
+          error
+          parts={layoutsParts}
+          records={entries}
+        />
+      </section>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const sectionOf = (name: string) =>
+      canvas.getByRole('region', { name }) as HTMLElement
+
+    const loading = sectionOf('List loading')
+    await expect(
+      (
+        await within(loading).findAllByRole('status', {
+          name: labels.viewStatus.loadingRow,
+        })
+      ).length,
+    ).toBeGreaterThan(0)
+    await expect(
+      listRowsOf(loading).filter((row) => !row.closest('output')),
+    ).toHaveLength(0)
+
+    const empty = sectionOf('Gallery empty')
+    await expect(
+      await within(empty).findByText(labels.viewStatus.empty),
+    ).toBeVisible()
+    await expect(galleryCardsOf(empty)).toHaveLength(0)
+
+    const filtered = sectionOf('List filtered')
+    await expect(
+      await within(filtered).findByText(labels.viewStatus.emptyFiltered),
+    ).toBeVisible()
+
+    const failed = sectionOf('Gallery failed')
+    await expect(within(failed).getByRole('alert')).toBeVisible()
+    await expect(galleryCardsOf(failed)).toHaveLength(0)
   },
 }

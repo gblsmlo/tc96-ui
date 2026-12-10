@@ -254,3 +254,62 @@ describe('collectionViewSettingsValue', () => {
     })
   })
 })
+
+describe('the layout tabs', () => {
+  const layered = {
+    ...definition,
+    layouts: { datatable: true, list: true, gallery: true },
+  } as const satisfies CollectionViewInput
+  const listState: CollectionViewStateOf<typeof layered> = {
+    ...state,
+    layout: 'list',
+  }
+  const value = collectionViewSettingsValue(layered, listState) as {
+    mode: string
+    layouts: Record<string, Record<string, unknown>>
+  }
+
+  test('the value names the state layout and holds the same values in every tab', () => {
+    expect(value.mode).toBe('list')
+    expect(Object.keys(value.layouts)).toEqual(['datatable', 'list', 'gallery'])
+    expect(value.layouts.gallery).toEqual(settingsValue)
+    expect(value.layouts.list).toEqual(settingsValue)
+  })
+
+  test('a tab pick becomes one layout change', () => {
+    expect(
+      changeFromViewSettings(
+        layered,
+        listState,
+        { ...value, mode: 'gallery' },
+        { reason: 'mode', id: 'mode' },
+      ),
+    ).toEqual({ type: 'layout', layout: 'gallery' })
+  })
+
+  test('an item reads the values of the current tab', () => {
+    expect(
+      changeFromViewSettings(
+        layered,
+        listState,
+        {
+          ...value,
+          layouts: {
+            ...value.layouts,
+            list: { ...settingsValue, sort: 'oldest' },
+          },
+        },
+        { reason: 'item', id: 'sort' },
+      ),
+    ).toEqual({ type: 'sort', sort: { id: 'oldest', direction: 'asc' } })
+  })
+
+  test('a single layout keeps the flat value and reports no layout change', () => {
+    expect(collectionViewSettingsValue(definition, state)).toEqual(
+      settingsValue,
+    )
+    expect(
+      change({ ...settingsValue, mode: 'gallery' }, { reason: 'mode' }),
+    ).toBeNull()
+  })
+})

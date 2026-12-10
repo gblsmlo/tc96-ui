@@ -5,15 +5,24 @@ import {
   TrayIcon,
 } from '@phosphor-icons/react'
 import { Badge } from '@tc96/ui/badge'
+import { Card, CardDescription, CardHeader, CardTitle } from '@tc96/ui/card'
 import type { CalendarDate } from '@tc96/ui/helpers/calendar-date'
 import { formatDate } from '@tc96/ui/helpers/date'
 import { emptyValueLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   type CollectionViewCellProps,
+  type CollectionViewRecordProps,
   collectionViewType,
   defineCollectionParts,
   defineCollectionView,
+  ListRow,
+  ListRowBody,
+  ListRowField,
+  ListRowOpenTrigger,
+  ListRowTitle,
+  ListRowTrailing,
 } from '@tc96/ui/patterns'
+import { Text } from '@tc96/ui/text'
 
 export interface Entry {
   area: 'finance' | 'legal' | 'sales'
@@ -114,6 +123,73 @@ export const entriesParts = defineCollectionParts(entriesView, {
     markRead: CheckIcon,
     unread: EnvelopeSimpleIcon,
   },
+})
+
+export const layoutsView = defineCollectionView({
+  ...entriesView,
+  layouts: { datatable: true, gallery: true, list: true },
+})
+
+type EntryRecordProps = CollectionViewRecordProps<typeof layoutsView>
+
+function EntryTitle({ record, report }: EntryRecordProps) {
+  return record.openable ? (
+    <ListRowOpenTrigger onClick={() => report({ id: record.id, type: 'open' })}>
+      {record.title}
+    </ListRowOpenTrigger>
+  ) : (
+    record.title
+  )
+}
+
+function EntryRow(props: EntryRecordProps) {
+  const { record, selected, visibleColumns } = props
+  return (
+    <ListRow selected={selected}>
+      <ListRowBody>
+        <ListRowTitle>
+          <EntryTitle {...props} />
+        </ListRowTitle>
+      </ListRowBody>
+      {visibleColumns.includes('owner') ? (
+        <ListRowTrailing>
+          <ListRowField always>
+            <Text foreground="muted" size="sm">
+              {record.owner}
+            </Text>
+          </ListRowField>
+        </ListRowTrailing>
+      ) : null}
+    </ListRow>
+  )
+}
+
+function EntryCard(props: EntryRecordProps) {
+  const { record, selected, visibleColumns } = props
+  return (
+    <Card
+      className={
+        selected ? 'relative h-full ring-2 ring-primary' : 'relative h-full'
+      }
+      data-state={selected ? 'selected' : undefined}
+      render={<article />}
+    >
+      <CardHeader>
+        <CardTitle render={(heading) => <h2 {...heading} />}>
+          <EntryTitle {...props} />
+        </CardTitle>
+        {visibleColumns.includes('owner') ? (
+          <CardDescription>{record.owner}</CardDescription>
+        ) : null}
+      </CardHeader>
+    </Card>
+  )
+}
+
+export const layoutsParts = defineCollectionParts(layoutsView, {
+  cells: entriesParts.cells,
+  icons: entriesParts.icons,
+  records: { gallery: EntryCard, list: EntryRow },
 })
 
 export const entries: Entry[] = [
