@@ -10,6 +10,7 @@ for (const path of [
   'checkbox-card',
   'checklist',
   'collection',
+  'collection-view',
   'data-grid',
   'data-table',
   'editable',

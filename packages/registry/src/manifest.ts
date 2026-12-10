@@ -4,6 +4,7 @@ import ts from 'typescript'
 export const patternNames = [
   'activity',
   'collection',
+  'collection-view',
   'properties',
   'editable',
   'checklist',
@@ -33,6 +34,7 @@ export type PatternName = (typeof patternNames)[number]
 export const patternSources: Record<PatternName, string> = {
   activity: 'activity',
   collection: 'collection',
+  'collection-view': 'collection-view',
   properties: 'properties',
   editable: 'editable',
   checklist: 'checklist',
