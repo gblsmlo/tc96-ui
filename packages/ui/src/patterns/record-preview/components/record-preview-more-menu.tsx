@@ -24,6 +24,7 @@ export function RecordPreviewMoreMenu({
             disabled={action.disabled}
             key={action.id}
             onClick={() => onAction(action.id)}
+            variant={action.variant}
           >
             {action.label}
           </MenuItem>

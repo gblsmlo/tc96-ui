@@ -308,6 +308,7 @@ export function Documents({
           onBulkDownload,
           onBulkPinnedChange,
           onDone: clear,
+          onRename: rename,
           selectedRows: rows,
         }),
         isReloading,

@@ -25,6 +25,7 @@ import { InboxFooter } from './inbox-footer'
 import {
   inboxCategories,
   inboxCategoryIcons,
+  inboxDueToneClasses,
   inboxKindsOf,
 } from './inbox-options'
 import { createInboxSelectionActions } from './inbox-selection-actions'
@@ -51,18 +52,14 @@ type InboxView = 'all' | InboxCategory
 
 const noSelection: NonNullable<InboxProps['selectedIds']> = []
 
-const viewIcons = Object.fromEntries(
-  Object.entries(inboxCategoryIcons).map(([view, Icon]) => [
-    view,
-    <Icon aria-hidden="true" className="size-4" key={view} />,
-  ]),
-) as Record<InboxView, ReactNode>
-
 /** A notification inbox as a table: the entries by category and kind, with read state, received time and due date, filters, sort, selection with Marcar como lida and cursor pages. Composes the shared data table, `ActionBar`, `CollectionPagination`, the view settings menu and `Tooltip`. Controlled: it never fetches, filters or marks entries; the app passes the page and sends each change to its server. */
 export function Inbox({
   categories: categoriesProp,
   category: categoryProp,
   className,
+  columnSizes,
+  dueToneClasses: dueToneClassesProp,
+  icons: iconsProp,
   counts,
   entries,
   error,
@@ -151,9 +148,33 @@ export function Inbox({
     [labels],
   )
 
+  const icons = useMemo(
+    () => ({ ...inboxCategoryIcons, ...iconsProp }),
+    [iconsProp],
+  )
+  const viewIcons = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(icons).map(([view, Icon]) => [
+          view,
+          <Icon aria-hidden="true" className="size-4" key={view} />,
+        ]),
+      ) as Record<InboxView, ReactNode>,
+    [icons],
+  )
+  const dueToneClasses = useMemo(
+    () => ({ ...inboxDueToneClasses, ...dueToneClassesProp }),
+    [dueToneClassesProp],
+  )
   const context = useMemo<InboxFieldContext>(
-    () => ({ labels, onOpen: open, onReadChange: changeRead }),
-    [changeRead, labels, open],
+    () => ({
+      dueToneClasses,
+      icons,
+      labels,
+      onOpen: open,
+      onReadChange: changeRead,
+    }),
+    [changeRead, dueToneClasses, icons, labels, open],
   )
   const collection = useMemo<DataCollectionDefinition<InboxEntry>>(
     () => ({
@@ -164,7 +185,10 @@ export function Inbox({
     }),
     [entries],
   )
-  const columns = useMemo(() => createInboxColumns(context), [context])
+  const columns = useMemo(
+    () => createInboxColumns(context, columnSizes),
+    [columnSizes, context],
+  )
   const rowSelection = useMemo(
     () => Object.fromEntries(selectedIds.map((id) => [id, true as const])),
     [selectedIds],

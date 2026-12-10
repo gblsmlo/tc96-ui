@@ -860,6 +860,40 @@ export const MoreDisabled: PreviewStory = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const MoreDestructiveLast: PreviewStory = {
+  ...actionDefaults,
+  args: {
+    ...actionDefaults.args,
+    more: {
+      actions: [
+        { id: 'duplicate', label: 'Duplicate' },
+        { id: 'delete', label: 'Delete', variant: 'destructive' },
+      ],
+      label: 'More actions',
+      onAction,
+    },
+  },
+  play: async ({ canvasElement }) => {
+    onAction.mockClear()
+    const dialog = await openDialog(canvasElement)
+
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'More actions' }),
+    )
+    const items = await page(canvasElement).findAllByRole('menuitem')
+
+    await expect(items.map((item) => item.textContent)).toEqual([
+      'Duplicate',
+      'Delete',
+    ])
+    await expect(items[0]).toHaveAttribute('data-variant', 'default')
+    await expect(items[1]).toHaveAttribute('data-variant', 'destructive')
+    await userEvent.click(items[1])
+    await expect(onAction).toHaveBeenCalledWith('delete')
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 export const MoreEmpty: PreviewStory = {
   ...actionDefaults,
   play: async ({ canvasElement }) => {
