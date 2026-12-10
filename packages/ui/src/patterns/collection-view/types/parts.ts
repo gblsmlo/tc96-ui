@@ -135,7 +135,7 @@ export type CollectionViewProps<
     next: CollectionViewStateOf<D>,
     change: CollectionViewChangeOf<D>,
   ) => void
-  /** Called at most once per gesture with what the person asks the consumer to do with data; after `onStateChange` when a gesture calls both. The error surface and its retry button render without it. */
+  /** Called at most once per gesture with what the person asks the consumer to do with data; after `onStateChange` when a gesture calls both. The error surface and its retry button render without it; rows render no open button without it. */
   onAction?: (action: CollectionViewAction<D>) => void
   /** Options of the filters, groupings and choices whose `options` name a catalog. */
   catalogs?: CollectionViewCatalogsOf<D>
@@ -157,7 +157,7 @@ export type CollectionViewProps<
   total?: number
   /** Records are loading: skeleton rows without records, the reloading overlay over records already shown. */
   pending?: boolean
-  /** The load failed: the pattern's own error surface, with its default texts and a retry button reporting `onAction({ type: 'retry' })`, replaces the table and the footer; the toolbar stays. Ignored while loading without records. */
+  /** The load failed: the pattern's own error surface, with its default texts and a retry button reporting `onAction({ type: 'retry' })`, replaces the table and the footer, whatever `pending` and `records` hold; the toolbar stays. Clear it when a retry starts. */
   error?: boolean
   /** The records are narrowed by a filter or a view, so an empty page shows `texts.emptyFiltered`. */
   filtered?: boolean
