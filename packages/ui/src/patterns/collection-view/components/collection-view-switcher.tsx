@@ -20,8 +20,9 @@ import type {
   CollectionViewInput,
   CollectionViewTexts,
   CollectionViewTextsOf,
+  CollectionViewViewIds,
 } from '../types/definition'
-import type { CollectionViewIcon, CollectionViewProps } from '../types/parts'
+import type { CollectionViewIcon } from '../types/parts'
 import type {
   CollectionViewAction,
   CollectionViewChangeOf,
@@ -36,8 +37,16 @@ export interface CollectionViewSwitcherProps<D extends CollectionViewInput> {
   texts: CollectionViewTextsOf<D>
   icons: Readonly<Record<string, CollectionViewIcon | undefined>>
   locale: string
-  counts: CollectionViewProps<D>['counts']
-  savedViews: CollectionViewProps<D>['savedViews']
+  counts:
+    | { readonly [K in CollectionViewViewIds<D> | 'all']?: number }
+    | undefined
+  savedViews:
+    | readonly {
+        readonly id: string
+        readonly label: string
+        readonly icon?: string
+      }[]
+    | undefined
   modified: boolean
   pending: boolean
   onChange: (change: CollectionViewChangeOf<D>) => void

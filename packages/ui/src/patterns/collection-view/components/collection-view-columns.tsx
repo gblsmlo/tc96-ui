@@ -17,6 +17,8 @@ import type {
 } from '../types/parts'
 import type { CollectionViewAction } from '../types/state'
 
+export type CollectionViewRow<D> = CollectionViewRecordOf<D> & object
+
 export function recordField(record: unknown, field: string): unknown {
   return (record as Readonly<Record<string, unknown>>)[field]
 }
@@ -53,11 +55,11 @@ export function createCollectionViewColumns<
   timeZone,
 }: Readonly<
   CreateCollectionViewColumnsOptions<D, TOptions>
->): DataTableColumnDef<CollectionViewRecordOf<D>>[] {
+>): DataTableColumnDef<CollectionViewRow<D>>[] {
   const resolved: CollectionViewTexts = texts
   const select = definition.selection
     ? [
-        createDataTableSelectColumn<CollectionViewRecordOf<D>>({
+        createDataTableSelectColumn<CollectionViewRow<D>>({
           getRowLabel: (record) =>
             formatCollectionViewText(resolved.selectRecord, {
               label: String(recordField(record, definition.record.label)),
@@ -68,7 +70,7 @@ export function createCollectionViewColumns<
     : []
 
   const columns = descriptions.map(
-    (description): DataTableColumnDef<CollectionViewRecordOf<D>> => {
+    (description): DataTableColumnDef<CollectionViewRow<D>> => {
       const Cell = cells[description.id]
       return {
         cell: ({ row }) =>

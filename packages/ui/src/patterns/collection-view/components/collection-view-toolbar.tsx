@@ -12,11 +12,11 @@ import type {
   CollectionViewInput,
   CollectionViewTexts,
   CollectionViewTextsOf,
+  CollectionViewViewIds,
 } from '../types/definition'
 import type {
   CollectionViewCatalogsOf,
   CollectionViewIcon,
-  CollectionViewProps,
 } from '../types/parts'
 import type {
   CollectionViewAction,
@@ -34,8 +34,16 @@ export interface CollectionViewToolbarProps<D extends CollectionViewInput> {
   texts: CollectionViewTextsOf<D>
   icons: Readonly<Record<string, CollectionViewIcon | undefined>>
   catalogs: CollectionViewCatalogsOf<D>
-  counts: CollectionViewProps<D>['counts']
-  savedViews: CollectionViewProps<D>['savedViews']
+  counts:
+    | { readonly [K in CollectionViewViewIds<D> | 'all']?: number }
+    | undefined
+  savedViews:
+    | readonly {
+        readonly id: string
+        readonly label: string
+        readonly icon?: string
+      }[]
+    | undefined
   savedViewModified: boolean
   savedViewsPending: boolean
   locale: string

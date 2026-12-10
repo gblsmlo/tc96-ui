@@ -13,6 +13,7 @@ import { CollectionProvider } from '../../../collection/store/collection-provide
 import type { CollectionDefinition } from '../../../collection/types/collection'
 import { useDataTable } from '../../../data-table/use-data-table'
 import {
+  type CollectionViewRow,
   createCollectionViewColumns,
   recordField,
 } from '../../components/collection-view-columns'
@@ -32,7 +33,6 @@ import {
 import { resolveCollectionViewToolbar } from '../../lib/resolve-collection-view-toolbar'
 import type {
   CollectionViewInput,
-  CollectionViewRecordOf,
   CollectionViewTexts,
 } from '../../types/definition'
 import type {
@@ -141,7 +141,7 @@ export function CollectionView<
 
   const keyField = definition.record.key
   const labelField = definition.record.label
-  const rows = useMemo(() => [...records], [records])
+  const rows = useMemo(() => [...records] as CollectionViewRow<D>[], [records])
   const columns = useMemo(
     () =>
       createCollectionViewColumns<D, TOptions>({
@@ -185,7 +185,7 @@ export function CollectionView<
       ),
     [current.visibleColumns, descriptions],
   )
-  const { table } = useDataTable<CollectionViewRecordOf<D>>({
+  const { table } = useDataTable<CollectionViewRow<D>>({
     columnVisibility,
     columns,
     data: rows,
@@ -234,15 +234,15 @@ export function CollectionView<
     () => ({ groupBy: current.groupBy, layout: 'datatable' as const }),
     [current.groupBy],
   )
-  const collection = useMemo<CollectionDefinition<CollectionViewRecordOf<D>>>(
+  const collection = useMemo<CollectionDefinition<CollectionViewRow<D>>>(
     () => ({
       getKey: (record) => String(recordField(record, keyField)),
       getLabel: (record) => String(recordField(record, labelField)),
       groupings: [],
       loadingLabel: resolved.loading,
-      records,
+      records: rows,
     }),
-    [keyField, labelField, records, resolved.loading],
+    [keyField, labelField, resolved.loading, rows],
   )
 
   const slotProps: CollectionViewSlotProps<D, TOptions> = {
