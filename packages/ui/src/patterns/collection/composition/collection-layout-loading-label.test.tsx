@@ -114,11 +114,9 @@ describe('the collection definition names its own loading', () => {
       <FallbackScreen layout="calendar" loadingLabel={notes} />,
     )
 
-    expect(
-      view.container
-        .querySelector('[data-slot="collection-layout-fallback"]')
-        ?.getAttribute('aria-label'),
-    ).toBe(notes)
+    const labels = skeletonLabels(view.container, 'collection-layout-fallback')
+    expect(labels.length).toBeGreaterThan(0)
+    expect(new Set(labels)).toEqual(new Set([notes]))
   })
 
   test('lets a block loadingLabel win over the definition text', async () => {
@@ -165,10 +163,8 @@ describe('the collection definition names its own loading', () => {
 
     const calendar = render(<FallbackScreen layout="calendar" />)
     expect(
-      calendar.container
-        .querySelector('[data-slot="collection-layout-fallback"]')
-        ?.getAttribute('aria-label'),
-    ).toBe(viewStatusLabels.loadingAppointment)
+      new Set(skeletonLabels(calendar.container, 'collection-layout-fallback')),
+    ).toEqual(new Set([viewStatusLabels.loadingAppointment]))
     calendar.unmount()
 
     const view = render(<Screen items={records} />)
