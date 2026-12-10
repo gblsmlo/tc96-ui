@@ -63,12 +63,7 @@ export interface TableViewLabels {
   viewsEmpty: string
 }
 
-export type TableDensity =
-  | 'compact'
-  | 'extra-tall'
-  | 'medium'
-  | 'short'
-  | 'tall'
+export type TableDensity = 'comfortable' | 'compact' | 'medium'
 
 export interface TableSettingsLabels {
   clearSort: string

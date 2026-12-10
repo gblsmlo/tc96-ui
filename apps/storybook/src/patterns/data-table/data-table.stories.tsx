@@ -72,7 +72,7 @@ const meta = {
   decorators: [DataTableCanvas],
   parameters: {
     controls: {
-      exclude: ['bordered', 'empty', 'loading', 'resizable', 'selectedRow'],
+      exclude: ['empty', 'loading', 'resizable', 'selectedRow'],
     },
   },
   render: (args) => <PlaygroundDataTable {...args} />,
@@ -93,11 +93,6 @@ type Story = StoryObj<DataTableControls & DataTableBehaviorArgs>
 
 export const Default: Story = {}
 
-export const Borderless: Story = {
-  args: { bordered: false },
-  name: 'bordered false',
-}
-
 export const Loading: Story = {
   args: { loading: true },
 }
@@ -108,10 +103,6 @@ export const Empty: Story = {
 
 export const SelectedRow: Story = {
   args: { selectedRow: true },
-}
-
-export const WithColumnsMenu: Story = {
-  render: () => <ComposedDataTable {...dataTableControlArgs} columnsMenu />,
 }
 
 export const WithoutFooter: Story = {
@@ -214,6 +205,34 @@ export const LoadingKeepsTheRowHeight: Story = {
     await expect(bodyRowsOf(table)[0]?.getBoundingClientRect().height).toBe(
       skeletonRowHeight,
     )
+  },
+}
+
+export const DefaultRowsFollowTheMediumDensity: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const table = tableOf(canvasElement)
+
+    await expect(table).toHaveAttribute('data-density', 'medium')
+    for (const row of bodyRowsOf(table)) {
+      await expect(row.getBoundingClientRect().height).toBe(44)
+    }
+  },
+}
+
+export const DescriptionAddsASecondLine: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { description: true },
+  play: async ({ canvasElement }) => {
+    const table = tableOf(canvasElement)
+    const [first] = firstTwo()
+
+    await expect(
+      within(table).getByText(first.description, { exact: false }),
+    ).toBeVisible()
+    await expect(
+      bodyRowsOf(table)[0]?.getBoundingClientRect().height,
+    ).toBeGreaterThan(44)
   },
 }
 
@@ -431,7 +450,7 @@ export const UnusedOptionsKeepTheMarkup: Story = {
       name: 'Itens da coleção',
     })
 
-    await expect(table).not.toHaveAttribute('data-density')
+    await expect(table).toHaveAttribute('data-density', 'medium')
     await expect(table).not.toHaveAttribute('aria-busy')
     await expect(table.querySelectorAll('tbody')).toHaveLength(1)
     await expect(
@@ -1328,7 +1347,7 @@ function MembersToolbar({
 
 function MembersTable() {
   const [sorting, setSorting] = useState<SortingState>([])
-  const [density, setDensity] = useState<CollectionDensity>('short')
+  const [density, setDensity] = useState<CollectionDensity>('medium')
   const { table } = useDataTable<Member>({
     columns: memberColumns,
     data: members,
@@ -1448,16 +1467,18 @@ export const DensitySubmenuChangesTheRowHeight: Story = {
     onDensityChange.mockClear()
     const table = tableBlocksTableOf(canvasElement)
     const row = () => table.querySelector('tbody tr') as HTMLElement
-    await expect(table).toHaveAttribute('data-density', 'short')
-    const shortHeight = row().getBoundingClientRect().height
+    await expect(table).toHaveAttribute('data-density', 'medium')
+    await expect(row().getBoundingClientRect().height).toBe(44)
 
     await openViewSettings(canvasElement, 'Altura das linhas')
     await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'Alta' }),
+      await screen.findByRole('menuitemradio', { name: 'Confortável' }),
     )
-    await expect(onDensityChange).toHaveBeenLastCalledWith('tall')
-    await waitFor(() => expect(table).toHaveAttribute('data-density', 'tall'))
-    await expect(row().getBoundingClientRect().height).toBe(shortHeight + 20)
+    await expect(onDensityChange).toHaveBeenLastCalledWith('comfortable')
+    await waitFor(() =>
+      expect(table).toHaveAttribute('data-density', 'comfortable'),
+    )
+    await expect(row().getBoundingClientRect().height).toBe(56)
     await closeMenus()
   },
 }

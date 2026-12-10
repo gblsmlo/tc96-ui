@@ -54,7 +54,7 @@ const meta = {
   decorators: [DataGridCanvas],
   parameters: {
     controls: {
-      exclude: ['density', 'empty', 'fillColumn', 'loading', 'selectedRow'],
+      exclude: ['empty', 'fillColumn', 'loading', 'selectedRow'],
     },
   },
   render: (args) => <ComposedDataGrid {...args} />,
@@ -79,21 +79,6 @@ type Story = StoryObj<DataGridControls>
 
 export const Default: Story = {}
 
-export const DensityMedium: Story = {
-  args: { density: 'medium' },
-  name: 'Density medium',
-}
-
-export const DensityTall: Story = {
-  args: { density: 'tall' },
-  name: 'Density tall',
-}
-
-export const DensityExtraTall: Story = {
-  args: { density: 'extra-tall' },
-  name: 'Density extra-tall',
-}
-
 export const Loading: Story = {
   args: { loading: true },
 }
@@ -104,10 +89,6 @@ export const Empty: Story = {
 
 export const SelectedRow: Story = {
   args: { selectedRow: true },
-}
-
-export const WithToolbar: Story = {
-  render: () => <ComposedDataGrid {...dataGridControlArgs} toolbar />,
 }
 
 export const GroupedByOwner: Story = {
@@ -180,7 +161,7 @@ function LoadingTasksGrid() {
     }
   }, [])
 
-  return <TasksGrid density="short" loading={loading} />
+  return <TasksGrid loading={loading} />
 }
 
 const gridOf = (canvasElement: HTMLElement) =>
@@ -202,7 +183,7 @@ const pageOf = (page: number) =>
 
 export const LoadingRowsAreAnnounced: Story = {
   tags: ['!dev', '!autodocs'],
-  render: () => <TasksGrid density="short" loading />,
+  render: () => <TasksGrid loading />,
   play: async ({ canvasElement }) => {
     const statuses = within(canvasElement).getAllByRole('status')
     const rows = canvasElement.querySelectorAll('[role=row][data-cell]')

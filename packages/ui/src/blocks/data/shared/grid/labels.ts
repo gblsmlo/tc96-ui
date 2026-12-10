@@ -24,11 +24,9 @@ export const defaultGridViewLabels: GridViewLabels = {
 export const defaultGridSettingsLabels: GridSettingsLabels = {
   clearSort: 'Limpar ordenação',
   densities: {
+    comfortable: 'Confortável',
     compact: 'Compacta',
-    'extra-tall': 'Extra alta',
-    medium: 'Média',
-    short: 'Padrão',
-    tall: 'Alta',
+    medium: 'Padrão',
   },
   settingsWithFilters: (settings, activeFilters) =>
     `${settings} (${activeFilters})`,

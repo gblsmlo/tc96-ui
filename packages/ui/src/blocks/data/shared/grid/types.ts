@@ -63,7 +63,7 @@ export interface GridViewLabels {
   viewsEmpty: string
 }
 
-export type GridDensity = 'compact' | 'extra-tall' | 'medium' | 'short' | 'tall'
+export type GridDensity = 'comfortable' | 'compact' | 'medium'
 
 export interface GridSettingsLabels {
   clearSort: string

@@ -140,12 +140,7 @@ export const LoadingKeepsPageHeight: Story = {
 export const SkeletonFollowsAnatomy: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
-    <ComposedGallery
-      {...galleryControlArgs}
-      density="compact"
-      descriptionLines={3}
-      loading
-    />
+    <ComposedGallery {...galleryControlArgs} descriptionLines={3} loading />
   ),
   play: async ({ canvasElement }) => {
     const skeletons = within(canvasElement).getAllByRole('status', {
@@ -155,7 +150,7 @@ export const SkeletonFollowsAnatomy: Story = {
     await expect(skeletons).toHaveLength(4)
     for (const skeleton of skeletons) {
       await expect(skeleton).toHaveAttribute('aria-busy', 'true')
-      await expect(skeleton).toHaveAttribute('data-density', 'compact')
+      await expect(skeleton).toHaveAttribute('data-density', 'medium')
       await expect(skeleton).toHaveAttribute('data-description-lines', '3')
     }
     await expect(galleryIn(canvasElement)).not.toHaveAttribute('data-page-size')

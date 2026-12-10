@@ -115,7 +115,7 @@ export interface TeamProps extends TableFormatProps, TableLoadProps {
    */
   columnVisibility?: TeamColumnVisibility
   /**
-   * The row height: `short`, `medium`, `tall` or `extra-tall`. Controlled only
+   * The row height: `compact`, `medium` or `comfortable`. Controlled only
    * with `onDensityChange`.
    */
   density?: TeamDensity

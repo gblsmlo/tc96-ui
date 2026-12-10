@@ -24,12 +24,7 @@ export type SupportStatus = 'open' | 'pending' | 'resolved'
 
 export type SupportSlaTone = 'breached' | 'closed' | 'healthy' | 'warning'
 
-export type SupportDensity =
-  | 'compact'
-  | 'extra-tall'
-  | 'medium'
-  | 'short'
-  | 'tall'
+export type SupportDensity = 'comfortable' | 'compact' | 'medium'
 
 export type SupportTicketToggleColumnId =
   | 'priority'

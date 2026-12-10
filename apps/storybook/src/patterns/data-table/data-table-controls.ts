@@ -1,4 +1,11 @@
 import type { ArgTypes } from '@storybook/react-vite'
+import type { CollectionDensity } from '@tc96/ui/patterns'
+
+export const dataTableDensities: CollectionDensity[] = [
+  'compact',
+  'medium',
+  'comfortable',
+]
 
 export const loadingCells = ['text', 'control'] as const
 
@@ -6,7 +13,8 @@ export type LoadingCellName = (typeof loadingCells)[number]
 
 export interface DataTableControls {
   bordered: boolean
-  columnsMenu: boolean
+  density: CollectionDensity
+  description: boolean
   empty: boolean
   emptyMessage: string
   footer: boolean
@@ -22,7 +30,8 @@ export interface DataTableControls {
 
 export const dataTableControlArgs: DataTableControls = {
   bordered: true,
-  columnsMenu: false,
+  density: 'medium',
+  description: false,
   empty: false,
   emptyMessage: 'Nenhum item para exibir.',
   footer: true,
@@ -41,10 +50,15 @@ export const dataTableControlArgTypes: Partial<ArgTypes<DataTableControls>> = {
     control: 'boolean',
     description: 'The `bordered` of `DataTable`: the frame around the table.',
   },
-  columnsMenu: {
+  density: {
+    control: 'inline-radio',
+    description: 'The `density` of `DataTable`, the row height.',
+    options: dataTableDensities,
+  },
+  description: {
     control: 'boolean',
     description:
-      'Adds a toolbar above the table with a `DataTableColumnsSubmenu` inside its view settings.',
+      'Adds a `DataTableDescription` under each title, a second line that grows the row past the density height.',
   },
   empty: {
     control: 'boolean',

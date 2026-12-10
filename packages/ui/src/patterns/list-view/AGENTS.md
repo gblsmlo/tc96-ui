@@ -32,7 +32,7 @@ Import direction: `components/` → `collection/shared/lib/project-collection.ts
 - `ListView` is `min-h-0 flex-1` and scrolls itself through the `ScrollArea` of `@tc96/ui/scroll-area`, fading only its bottom edge through `viewportProps`, because its group headers stick to the top opaque, at `z-20` above the row fields' `z-10`, and a top fade would wash them out. Its vertical scrollbar starts below the sticky `list-view-header` through the shared `useScrollbarInsets`, as in the Data Table, so only the rows region shows a scrollbar.
 - The consumer's renderer runs in a memoized leaf below the stateful component: it re-runs only when its identity or inputs change, so a renderer that reads other state with a stable identity goes stale.
 
-- `ListRow` `density` is the shared `CollectionDensity`, with the row heights of the tables: `compact` (`py-1`), `short` (36px, the default), `medium` 44px, `tall` 56px, `extra-tall` 72px.
+- `ListRow` `density` is the shared `CollectionDensity`, with the row heights of the tables: `compact` (36px), `medium` (44px, the default), `comfortable` (56px).
 
 ## Styling
 

@@ -95,7 +95,7 @@ export function RevenueRenewals({
   columnVisibility,
   conditions = noConditions,
   currency,
-  density = 'tall',
+  density = 'medium',
   error,
   labels: labelsProp,
   locale,

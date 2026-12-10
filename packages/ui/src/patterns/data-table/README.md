@@ -32,7 +32,7 @@ With `onCellValueChange` on `useDataTable`, a column with `meta.editable` (text,
 
 ## Density
 
-`density` (`short`, `medium`, `tall`, `extra-tall`) on `useDataTable` or `DataTable` sets the body row height; `onDensityChange` makes it controlled. `DataGridDensitySubmenu` inside a `ViewSettings` changes it. Without a density the rows keep the COSS height.
+`density` (`compact` 36px, `medium` 44px, `comfortable` 56px) on `useDataTable` or `DataTable` sets the body row height; `onDensityChange` makes it controlled. `DataGridDensitySubmenu` inside a `ViewSettings` changes it. Without a density the rows use `medium`.
 
 ## Cell renderers
 

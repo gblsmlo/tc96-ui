@@ -97,11 +97,9 @@ function PlainArea({
 }
 
 const listRowDensity: Record<CollectionDensity, string> = {
-  compact: 'py-1',
-  'extra-tall': 'min-h-18 py-4',
+  comfortable: 'min-h-14 py-3',
+  compact: 'py-1.5',
   medium: 'min-h-11 py-2',
-  short: 'py-1.5',
-  tall: 'min-h-14 py-3',
 }
 
 /**
@@ -110,7 +108,7 @@ const listRowDensity: Record<CollectionDensity, string> = {
  */
 export function ListRow({
   className,
-  density = 'short',
+  density = 'medium',
   interactive = true,
   selected = false,
   ...props

@@ -142,10 +142,6 @@ export const Separated: Story = {
   args: { separated: true },
 }
 
-export const Compact: Story = {
-  args: { density: 'compact' },
-}
-
 export const TitleOnlyRows: Story = {
   render: () => (
     <ComposedList

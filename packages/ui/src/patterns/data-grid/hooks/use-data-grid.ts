@@ -113,7 +113,7 @@ export interface UseDataGridOptions<TData extends RowData> {
   pageSize?: number
   /**
    * Row density. Without `onDensityChange` it is only the initial value.
-   * Defaults to `short`.
+   * Defaults to `medium`.
    */
   density?: CollectionDensity
   /** Makes `density` controlled and receives each change. */
@@ -172,7 +172,7 @@ export function useDataGrid<TData extends RowData>({
   pagination: controlledPagination,
   onPaginationChange,
   pageSize = 10,
-  density: densityProp = 'short',
+  density: densityProp = 'medium',
   onDensityChange,
   onCellValueChange,
   tableOptions,

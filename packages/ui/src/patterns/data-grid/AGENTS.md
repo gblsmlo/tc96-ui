@@ -114,7 +114,7 @@ ARIA and layout:
 - The grid is the `ScrollArea` of `@tc96/ui/scroll-area`; its default `clampContentMinWidth` puts `style={{ minWidth: 0 }}` on the content, the only way to beat Base UI's inline `minWidth: fit-content`. The frame classes on its root are registered in `scripts/override-exceptions.json`.
 
 - Each skeleton row carries a visually hidden `output` with `aria-busy` in its first cell, holding `loadingLabel` (`"Carregando linha"`): a `tr` or a `role="row"` cannot be wrapped in a status, as List and Kanban wrap their skeletons.
-- `density` is the shared `CollectionDensity` (`compact`, `short`, `medium`, `tall`, `extra-tall`); `compact` is the step below `short`.
+- `density` is the shared `CollectionDensity`: `compact` (36px rows), `medium` (44px, the default) and `comfortable` (56px).
 
 ## Styling
 

@@ -26,7 +26,7 @@ export const listControlArgs: ListControls = {
   action: true,
   addAction: false,
   collapseEmptyGroups: false,
-  density: 'short',
+  density: 'medium',
   description: true,
   empty: false,
   emptyGroupLabel: 'Nenhum registro neste grupo.',

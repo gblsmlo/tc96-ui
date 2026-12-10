@@ -49,7 +49,7 @@ export function Marketing({
   className,
   columnVisibility,
   currency,
-  density = 'tall',
+  density = 'medium',
   error,
   labels: labelsProp,
   locale = defaultTableLocale,

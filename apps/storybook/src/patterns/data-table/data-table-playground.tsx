@@ -1,19 +1,14 @@
 import { Checkbox } from '@tc96/ui/checkbox'
 import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
-  CollectionToolbar,
   DataGridPagination,
   DataTable,
   type DataTableColumnDef,
-  DataTableColumnsSubmenu,
   DataTableDescription,
   type DataTableProps,
-  type DataTableTable,
   DataTableTitle,
   DataTableTitleCell,
   useDataTable,
-  ViewSettings,
-  ViewSettingsSection,
 } from '@tc96/ui/patterns'
 import { type ReactElement, useCallback, useMemo } from 'react'
 import { DescriptionSegments } from '../collection/fixtures/description-segments'
@@ -61,10 +56,12 @@ const selectColumn: DataTableColumnDef<Task> = {
 }
 
 const taskColumns = ({
+  description,
   footer,
   onChange,
   selection,
 }: Readonly<{
+  description: boolean
   footer: boolean
   onChange: UpdateTask
   selection: boolean
@@ -75,11 +72,13 @@ const taskColumns = ({
       cell: ({ row }) => (
         <DataTableTitleCell>
           <DataTableTitle>{row.original.title}</DataTableTitle>
-          <DataTableDescription>
-            <DescriptionSegments
-              segments={[row.original.id, row.original.description]}
-            />
-          </DataTableDescription>
+          {description ? (
+            <DataTableDescription>
+              <DescriptionSegments
+                segments={[row.original.id, row.original.description]}
+              />
+            </DataTableDescription>
+          ) : null}
         </DataTableTitleCell>
       ),
       header: 'Tarefa',
@@ -155,20 +154,6 @@ const taskColumns = ({
   return selection ? [selectColumn, ...columns] : columns
 }
 
-const ColumnsToolbar = ({
-  table,
-}: Readonly<{ table: DataTableTable<Task> }>) => (
-  <CollectionToolbar
-    right={
-      <ViewSettings onClearFilters={() => undefined}>
-        <ViewSettingsSection label="Organizado por">
-          <DataTableColumnsSubmenu table={table} />
-        </ViewSettingsSection>
-      </ViewSettings>
-    }
-  />
-)
-
 const ignoreTask = () => undefined
 
 const secondTaskId = initialTasks[1]?.id ?? ''
@@ -179,7 +164,8 @@ interface PlaygroundTableProps extends DataTableControls {
 
 function PlaygroundTable({
   bordered,
-  columnsMenu,
+  density,
+  description,
   empty,
   emptyMessage,
   footer,
@@ -195,8 +181,8 @@ function PlaygroundTable({
 }: Readonly<PlaygroundTableProps>): ReactElement {
   const { tasks, updateTask } = useTasks(initialTasks)
   const columns = useMemo(
-    () => taskColumns({ footer, onChange: updateTask, selection }),
-    [footer, selection, updateTask],
+    () => taskColumns({ description, footer, onChange: updateTask, selection }),
+    [description, footer, selection, updateTask],
   )
   const { table } = useDataTable<Task>({
     columns,
@@ -221,11 +207,11 @@ function PlaygroundTable({
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      {columnsMenu ? <ColumnsToolbar table={table} /> : null}
       <DataTable<Task>
         aria-label="Tarefas do lançamento"
         bordered={bordered}
         defaultAggregations={footer ? { estimate: 'sum', title: 'count' } : {}}
+        density={density}
         emptyMessage={emptyMessage}
         loading={loading}
         loadingAnatomy={{ cell: loadingCell, lines: loadingLines }}

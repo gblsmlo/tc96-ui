@@ -83,7 +83,7 @@ export interface DataGridProps<TData extends RowData>
   /** Content that replaces the default pagination footer. */
   footer?: ReactNode
   /**
-   * Row height. Defaults to the table density (`useDataGrid`), then `short`.
+   * Row height. Defaults to the table density (`useDataGrid`), then `medium`.
    */
   density?: CollectionDensity
   /** Maximum height of the scrolling viewport. A number is read as pixels. */

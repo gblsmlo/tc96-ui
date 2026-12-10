@@ -315,6 +315,6 @@ export interface MarketingViewSettings {
 
 export const factorySettings: MarketingViewSettings = {
   columnVisibility: {},
-  density: 'tall',
+  density: 'medium',
   sort: initialSort,
 }

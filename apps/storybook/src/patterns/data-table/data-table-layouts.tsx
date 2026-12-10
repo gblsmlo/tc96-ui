@@ -130,7 +130,7 @@ interface ItemsTableProps extends DataTableControls {
 
 function ItemsTable({
   bordered,
-  columnsMenu,
+  density,
   empty,
   emptyMessage,
   footer,
@@ -166,11 +166,11 @@ function ItemsTable({
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      {columnsMenu ? <ColumnsToolbar table={table} /> : null}
       <DataTable<CollectionItem>
         aria-label="Itens da coleção"
         bordered={bordered}
         defaultAggregations={footer ? { hours: 'sum', title: 'count' } : {}}
+        density={density}
         emptyMessage={emptyMessage}
         loading={loading}
         loadingAnatomy={{ cell: loadingCell, lines: loadingLines }}
