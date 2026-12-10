@@ -111,7 +111,7 @@ export function MenuItem({
   return (
     <MenuPrimitive.Item
       className={cn(
-        "flex min-h-8 pointer-coarse:min-h-11 cursor-default select-none items-center gap-2 rounded-sm px-2 py-1 text-base text-foreground outline-none data-disabled:pointer-events-none data-highlighted:bg-accent data-inset:ps-7.5 sm:data-inset:ps-7 data-[variant=destructive]:text-destructive-foreground data-highlighted:text-accent-foreground data-disabled:opacity-64 sm:min-h-7 sm:text-sm [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg:not([class*='size-'])]:size-4.5 sm:[&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:-mx-0.5 [&>svg]:shrink-0",
+        "flex min-h-8 pointer-coarse:min-h-11 cursor-default select-none items-center gap-2 rounded-sm px-2 py-1 text-base text-foreground outline-none data-disabled:pointer-events-none data-highlighted:bg-accent data-inset:ps-8 sm:data-inset:ps-7.5 data-[variant=destructive]:text-destructive-foreground data-highlighted:text-accent-foreground data-disabled:opacity-64 sm:min-h-7 sm:text-sm [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg:not([class*='size-'])]:size-4.5 sm:[&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:-ms-0.5 [&>svg]:shrink-0",
         className,
       )}
       data-inset={inset}
@@ -140,7 +140,7 @@ export function MenuLinkItem({
   return (
     <MenuPrimitive.LinkItem
       className={cn(
-        "flex min-h-8 pointer-coarse:min-h-11 cursor-default select-none items-center gap-2 rounded-sm px-2 py-1 text-base text-foreground outline-none data-disabled:pointer-events-none data-highlighted:bg-accent data-inset:ps-7.5 sm:data-inset:ps-7 data-[variant=destructive]:text-destructive-foreground data-highlighted:text-accent-foreground data-disabled:opacity-64 sm:min-h-7 sm:text-sm [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg:not([class*='size-'])]:size-4.5 sm:[&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:-mx-0.5 [&>svg]:shrink-0",
+        "flex min-h-8 pointer-coarse:min-h-11 cursor-default select-none items-center gap-2 rounded-sm px-2 py-1 text-base text-foreground outline-none data-disabled:pointer-events-none data-highlighted:bg-accent data-inset:ps-8 sm:data-inset:ps-7.5 data-[variant=destructive]:text-destructive-foreground data-highlighted:text-accent-foreground data-disabled:opacity-64 sm:min-h-7 sm:text-sm [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg:not([class*='size-'])]:size-4.5 sm:[&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:-ms-0.5 [&>svg]:shrink-0",
         className,
       )}
       closeOnClick={closeOnClick}
@@ -181,7 +181,7 @@ export function MenuCheckboxItem({
     >
       {variant === "switch" ? (
         <>
-          <span className="col-start-1 flex min-w-0 items-center gap-2 [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-mx-0.5">
+          <span className="col-start-1 flex min-w-0 items-center gap-2 [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-ms-0.5">
             {children}
           </span>
           <MenuPrimitive.CheckboxItemIndicator
@@ -193,7 +193,7 @@ export function MenuCheckboxItem({
         </>
       ) : (
         <>
-          <span className="col-start-1 row-start-1 flex min-w-0 items-center gap-2 [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-mx-0.5">
+          <span className="col-start-1 row-start-1 flex min-w-0 items-center gap-2 [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-ms-0.5">
             {children}
           </span>
           <MenuPrimitive.CheckboxItemIndicator className="col-start-2 row-start-1 -me-0.5">
@@ -240,7 +240,7 @@ export function MenuRadioItem({
       data-slot="menu-radio-item"
       {...props}
     >
-      <span className="col-start-1 row-start-1 flex min-w-0 items-center gap-2 [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-mx-0.5">
+      <span className="col-start-1 row-start-1 flex min-w-0 items-center gap-2 [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-ms-0.5">
             {children}
           </span>
       <MenuPrimitive.RadioItemIndicator className="col-start-2 row-start-1 -me-0.5">
@@ -277,7 +277,7 @@ export function MenuGroupLabel({
   return (
     <MenuPrimitive.GroupLabel
       className={cn(
-        "px-2 py-1.5 font-medium text-muted-foreground text-xs data-inset:ps-7.5 sm:data-inset:ps-7",
+        "px-2 py-1.5 font-medium text-muted-foreground text-xs data-inset:ps-8 sm:data-inset:ps-7.5",
         className,
       )}
       data-inset={inset}
@@ -342,7 +342,7 @@ export function MenuSubTrigger({
   return (
     <MenuPrimitive.SubmenuTrigger
       className={cn(
-        "flex min-h-8 pointer-coarse:min-h-11 items-center gap-2 rounded-sm px-2 py-1 text-base text-foreground outline-none data-disabled:pointer-events-none data-highlighted:bg-accent data-popup-open:bg-accent data-inset:ps-7.5 sm:data-inset:ps-7 data-highlighted:text-accent-foreground data-popup-open:text-accent-foreground data-disabled:opacity-64 sm:min-h-7 sm:text-sm [&>svg:not(:last-child)]:-mx-0.5 [&>svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none",
+        "flex min-h-8 pointer-coarse:min-h-11 items-center gap-2 rounded-sm px-2 py-1 text-base text-foreground outline-none data-disabled:pointer-events-none data-highlighted:bg-accent data-popup-open:bg-accent data-inset:ps-8 sm:data-inset:ps-7.5 data-highlighted:text-accent-foreground data-popup-open:text-accent-foreground data-disabled:opacity-64 sm:min-h-7 sm:text-sm [&>svg:not(:last-child)]:-ms-0.5 [&>svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none",
         className,
       )}
       data-inset={inset}

@@ -30,7 +30,7 @@ The parts come from COSS on top of Base UI `Menu` and are owned by this repo (AD
 ## Invariants
 
 - The check of `MenuCheckboxItem` and `MenuRadioItem` sits in a trailing column after the label, as in `SelectItem` and the `switch` variant; the label span is `flex items-center gap-2`, so an icon may precede the text.
-- `inset` padding equals the label start after an icon (`ps-7.5`, `sm:ps-7`), on items, link items, submenu triggers and group labels.
+- `inset` padding equals the label start after an icon (`ps-8`, `sm:ps-7.5`), on items, link items, submenu triggers and group labels.
 - `TOKENS.md` and `menu.tsx` carry the same classes: the rows of an element's table, joined, hold exactly the classes of its string. An edit that touches one and not the other is incomplete, and `scripts/ui-tokens.test.ts` fails on it.
 - Items are 44px tall with a coarse pointer (`pointer-coarse:min-h-11`).
 - `MenuShortcut` renders `aria-hidden`; an item with a shortcut sets `aria-keyshortcuts` (`Meta+K`).

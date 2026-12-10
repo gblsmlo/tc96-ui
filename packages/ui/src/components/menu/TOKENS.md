@@ -83,14 +83,14 @@ A `MenuPopup` with `side="inline-end"`, `align="start"`, `sideOffset={0}` and `a
 | `size` | `min-h-8 px-2 py-1 text-base` | 32px, 16px text |
 | `size:sm` | `sm:min-h-7 sm:text-sm` | 28px, 14px text |
 | `size:coarse` | `pointer-coarse:min-h-11` | 44px |
-| `inset` | `data-inset:ps-7.5 sm:data-inset:ps-7` | label start after an icon |
+| `inset` | `data-inset:ps-8 sm:data-inset:ps-7.5` | label start after an icon |
 | `shape` | `rounded-sm` | |
 | `color` | `text-foreground` | |
 | `highlighted` | `data-highlighted:bg-accent data-highlighted:text-accent-foreground` | |
 | `destructive` | `data-[variant=destructive]:text-destructive-foreground` | |
 | `disabled` | `data-disabled:pointer-events-none data-disabled:opacity-64` | |
 | `focus` | `outline-none` | keyboard focus comes from the theme rule |
-| `icon` | `[&>svg:not([class*='size-'])]:size-4.5 sm:[&>svg:not([class*='size-'])]:size-4 [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:pointer-events-none [&>svg]:-mx-0.5 [&>svg]:shrink-0` | 18px, 16px from `sm`, at 80% |
+| `icon` | `[&>svg:not([class*='size-'])]:size-4.5 sm:[&>svg:not([class*='size-'])]:size-4 [&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:pointer-events-none [&>svg]:-ms-0.5 [&>svg]:shrink-0` | 18px, 16px from `sm`, at 80% |
 
 ### MenuLinkItem (`menu-link-item`)
 
@@ -135,7 +135,7 @@ A `MenuPopup` with `side="inline-end"`, `align="start"`, `sideOffset={0}` and `a
 | Name | Selectors | Description |
 | --- | --- | --- |
 | `layout` | `col-start-1 row-start-1 flex min-w-0 items-center gap-2` | an icon may precede the text |
-| `icon` | `[&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-mx-0.5` | an icon before the text lines up with `MenuItem` and shares its 80% |
+| `icon` | `[&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-ms-0.5` | an icon before the text lines up with `MenuItem` and shares its 80% |
 
 #### Check, `default`
 
@@ -150,7 +150,7 @@ A `MenuPopup` with `side="inline-end"`, `align="start"`, `sideOffset={0}` and `a
 | Name | Selectors | Description |
 | --- | --- | --- |
 | `layout` | `col-start-1 flex min-w-0 items-center gap-2` | an icon may precede the text |
-| `icon` | `[&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-mx-0.5` | an icon before the text lines up with `MenuItem` and shares its 80% |
+| `icon` | `[&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-ms-0.5` | an icon before the text lines up with `MenuItem` and shares its 80% |
 
 #### Track, `switch`
 
@@ -205,7 +205,7 @@ A `MenuPopup` with `side="inline-end"`, `align="start"`, `sideOffset={0}` and `a
 | Name | Selectors | Description |
 | --- | --- | --- |
 | `layout` | `col-start-1 row-start-1 flex min-w-0 items-center gap-2` | |
-| `icon` | `[&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-mx-0.5` | an icon before the text lines up with `MenuItem` and shares its 80% |
+| `icon` | `[&>svg:not([class*='opacity-'])]:opacity-80 [&>svg]:-ms-0.5` | an icon before the text lines up with `MenuItem` and shares its 80% |
 
 #### Check
 
@@ -224,7 +224,7 @@ A `MenuPopup` with `side="inline-end"`, `align="start"`, `sideOffset={0}` and `a
 | `size` | `px-2 py-1.5 text-xs` | |
 | `type` | `font-medium` | |
 | `color` | `text-muted-foreground` | |
-| `inset` | `data-inset:ps-7.5 sm:data-inset:ps-7` | |
+| `inset` | `data-inset:ps-8 sm:data-inset:ps-7.5` | |
 
 ### MenuSeparator (`menu-separator`)
 
@@ -257,14 +257,14 @@ A `kbd` with `aria-hidden="true"`.
 | `size` | `min-h-8 px-2 py-1 text-base` | |
 | `size:sm` | `sm:min-h-7 sm:text-sm` | |
 | `size:coarse` | `pointer-coarse:min-h-11` | |
-| `inset` | `data-inset:ps-7.5 sm:data-inset:ps-7` | |
+| `inset` | `data-inset:ps-8 sm:data-inset:ps-7.5` | |
 | `shape` | `rounded-sm` | |
 | `color` | `text-foreground` | |
 | `highlighted` | `data-highlighted:bg-accent data-highlighted:text-accent-foreground` | |
 | `open` | `data-popup-open:bg-accent data-popup-open:text-accent-foreground` | stays lit while the submenu is open |
 | `disabled` | `data-disabled:pointer-events-none data-disabled:opacity-64` | |
 | `focus` | `outline-none` | |
-| `icon` | `[&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&>svg:not(:last-child)]:-mx-0.5 [&>svg:not([class*='opacity-'])]:opacity-80` | leading icon at 80%, as in `MenuItem` |
+| `icon` | `[&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&>svg:not(:last-child)]:-ms-0.5 [&>svg:not([class*='opacity-'])]:opacity-80` | leading icon at 80%, as in `MenuItem` |
 
 #### Chevron
 
