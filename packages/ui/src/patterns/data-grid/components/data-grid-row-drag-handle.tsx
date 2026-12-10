@@ -28,7 +28,7 @@ export function createRowDragColumn<TData extends RowData>({
 }: CreateRowDragColumnOptions<TData>): DataGridColumnDef<TData> {
   return {
     id: 'drag',
-    meta: { align: 'center' },
+    meta: { align: 'center', skeleton: 'none' },
     size,
     enableSorting: false,
     enableHiding: false,

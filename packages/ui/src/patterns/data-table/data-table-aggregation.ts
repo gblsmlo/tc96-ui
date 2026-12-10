@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { EditableCellMeta } from '../collection/shared/lib/editable-cell'
+import type { CellSkeletonShape } from '../collection/types/cell-skeleton'
 import type { DataTableAlign } from './data-table-types'
 
 /** Footer calculation of a column: row count or sum of its numeric values. */
@@ -41,6 +42,8 @@ export interface DataTableColumnMeta<TData> extends EditableCellMeta {
   getAggregationValue?: (row: TData) => number | null | undefined
   /** Column name in the columns submenu and in editable cell names. Falls back to the column id. */
   label?: string
+  /** Placeholder of this column's cells while the table is `loading` or `loadingMore`. Without it the cell follows `loadingAnatomy`: `title` in the first column with an accessor when `lines` is 2, otherwise `control` or `text` from `cell`. */
+  skeleton?: CellSkeletonShape
 }
 
 export const defaultAggregationLabels: DataTableAggregationLabels = {

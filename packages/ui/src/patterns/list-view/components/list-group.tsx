@@ -8,6 +8,7 @@ import {
 } from '@tc96/ui/collapsible'
 import { Empty, EmptyDescription } from '@tc96/ui/empty'
 import { Separator } from '@tc96/ui/separator'
+import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import { Fragment, type ReactNode, useId } from 'react'
 import { DEFAULT_LOADING_ROWS } from '../../collection/shared/lib/skeleton-keys'
@@ -141,12 +142,17 @@ export function ListGroup<TRecord>({
               data-slot="list-group-count"
               variant="secondary"
             >
-              {group.count}
+              {loading ? (
+                <Skeleton aria-hidden="true" className="h-4 w-3" />
+              ) : (
+                group.count
+              )}
             </Badge>
           </div>
-          {!loading && actions?.onRecordAdd ? (
+          {actions?.onRecordAdd ? (
             <Button
               aria-label={actions.addLabel ?? `Add item to ${groupLabel}`}
+              disabled={loading}
               onClick={() => actions.onRecordAdd?.(group.id)}
               size="icon-sm"
               variant="ghost"

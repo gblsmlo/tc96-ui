@@ -65,7 +65,7 @@ export function ListRowSkeleton({
         )}
         <ListRowBody aria-hidden="true">
           <Skeleton className="my-0.5 h-4 w-1/3" />
-          {lines === 2 ? <Skeleton className="my-1 h-3 w-1/2" /> : null}
+          {lines === 2 ? <Skeleton className="my-0.5 h-4 w-1/2" /> : null}
         </ListRowBody>
         {pills > 0 || action ? (
           <ListRowTrailing aria-hidden="true">

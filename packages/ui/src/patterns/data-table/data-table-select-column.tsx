@@ -2,6 +2,7 @@
 
 import type { RowData } from '@tanstack/react-table'
 import { Checkbox } from '@tc96/ui/checkbox'
+import { Skeleton } from '@tc96/ui/skeleton'
 import type { DataTableColumnDef } from './data-table-features'
 
 /** Options of `createDataTableSelectColumn`. */
@@ -14,6 +15,10 @@ export interface CreateDataTableSelectColumnOptions<TData extends RowData> {
   size?: number
 }
 
+const checkboxSkeleton = () => (
+  <Skeleton className="size-4.5 rounded-[.25rem] sm:size-4" />
+)
+
 /** Column `select` with a select-all checkbox for the page and one checkbox per row. Not sortable, hideable, pinnable or resizable. */
 export function createDataTableSelectColumn<TData extends RowData>(
   options: CreateDataTableSelectColumnOptions<TData> = {},
@@ -25,6 +30,7 @@ export function createDataTableSelectColumn<TData extends RowData>(
     enableHiding: false,
     enablePinning: false,
     enableResizing: false,
+    meta: { skeleton: checkboxSkeleton },
     header: ({ table }) => (
       <Checkbox
         aria-label={options.selectAllLabel ?? 'Selecionar todos os registros'}

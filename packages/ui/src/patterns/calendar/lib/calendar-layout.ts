@@ -183,3 +183,11 @@ export function assignTimeGridLanes(
 
   return lanes
 }
+
+export function hasCalendarSegments<TRecord>(
+  segmentsByDay: ReadonlyMap<string, readonly CalendarItemSegment<TRecord>[]>,
+): boolean {
+  for (const segments of segmentsByDay.values())
+    if (segments.length > 0) return true
+  return false
+}

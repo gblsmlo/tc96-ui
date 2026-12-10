@@ -10,13 +10,13 @@ import {
   PopoverPopup,
   PopoverTrigger,
 } from '@tc96/ui/popover'
-import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 import { useId } from 'react'
 import type { CalendarItemSegment } from '../lib/calendar-layout'
 import { createCalendarDropId } from '../lib/drag-and-drop'
 import type { CalendarDate } from '../types'
 import { CalendarItemSkeleton } from './calendar-item-skeleton'
+import { CalendarMonthDayCellFrame } from './calendar-month-grid-frame'
 
 export interface CalendarMonthDayCellProps<TRecord> {
   date: CalendarDate
@@ -24,7 +24,6 @@ export interface CalendarMonthDayCellProps<TRecord> {
   dropEnabled: boolean
   isOutsideMonth: boolean
   isToday: boolean
-  loading: boolean
   loadingLabel?: string
   maxVisibleRecords: number
   onDaySelect?: (date: CalendarDate) => void
@@ -40,7 +39,6 @@ export function CalendarMonthDayCell<TRecord>({
   dropEnabled,
   isOutsideMonth,
   isToday,
-  loading,
   loadingLabel,
   maxVisibleRecords,
   onDaySelect,
@@ -60,36 +58,18 @@ export function CalendarMonthDayCell<TRecord>({
     id: createCalendarDropId('day', dateKey, instanceId),
     type: 'calendar-day',
   })
-  const visibleSegments = loading ? [] : segments.slice(0, maxVisibleRecords)
-  const hiddenSegments = loading ? [] : segments.slice(maxVisibleRecords)
+  const visibleSegments = segments.slice(0, maxVisibleRecords)
+  const hiddenSegments = segments.slice(maxVisibleRecords)
   const hiddenCount = hiddenSegments.length
 
   return (
-    <div
-      className={cn(
-        'flex min-h-24 min-w-0 flex-col gap-1 p-1.5',
-        isOutsideMonth && 'text-muted-foreground',
-        isDropTarget
-          ? 'bg-accent/40 ring-1 ring-ring ring-inset'
-          : isOutsideMonth
-            ? 'bg-muted/30'
-            : 'bg-background',
-      )}
-      data-calendar-date={dateKey}
-      data-outside-month={isOutsideMonth ? '' : undefined}
-      data-today={isToday ? '' : undefined}
-      ref={ref}
+    <CalendarMonthDayCellFrame
+      cellRef={ref}
+      date={date}
+      isDropTarget={isDropTarget}
+      isOutsideMonth={isOutsideMonth}
+      isToday={isToday}
     >
-      <span
-        aria-hidden="true"
-        className={cn(
-          'flex size-6 items-center justify-center rounded-full text-xs tabular-nums',
-          isToday && 'bg-primary font-semibold text-primary-foreground',
-        )}
-      >
-        {date.day}
-      </span>
-
       {showSkeleton ? (
         <CalendarItemSkeleton
           {...(loadingLabel ? { label: loadingLabel } : {})}
@@ -134,6 +114,6 @@ export function CalendarMonthDayCell<TRecord>({
           </PopoverPopup>
         </Popover>
       ) : null}
-    </div>
+    </CalendarMonthDayCellFrame>
   )
 }

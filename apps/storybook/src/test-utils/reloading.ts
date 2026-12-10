@@ -14,7 +14,8 @@ export async function expectRecordsStayWhileReloading(
   const region = canvasElement.querySelector<HTMLElement>(reloadingSelector)
   if (!region) throw new Error('The reloading region is missing')
   await expect(region).toHaveAttribute('aria-busy', 'true')
-  await expect(region).toHaveClass('opacity-60', 'pointer-events-none')
+  await expect(region).toHaveAttribute('inert')
+  await expect(region).toHaveClass('pointer-events-none')
   await expect(canvasElement.querySelector(skeletonSelector)).toBeNull()
   await expect(
     (await within(region).findAllByText(recordText)).length,
@@ -22,6 +23,8 @@ export async function expectRecordsStayWhileReloading(
   await expect(within(canvasElement).getByRole('status')).toHaveTextContent(
     loadingLabel,
   )
+  await waitFor(() => expect(region).toHaveAttribute('data-reloading'))
+  await expect(region).toHaveClass('opacity-60')
 }
 
 export async function expectNoReloadingAnnouncement(

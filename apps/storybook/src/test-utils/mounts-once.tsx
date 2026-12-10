@@ -13,7 +13,23 @@ const layoutHeaderSelector = {
   table: 'thead',
 } as const
 
+const layoutColumnSelector = {
+  calendar: undefined,
+  gallery: undefined,
+  kanban: '[data-slot="kanban-column"]',
+  list: '[data-slot="list-view-header-cell"], [data-slot="list-view-header-select"]',
+  table: 'thead th',
+} as const
+
 export type MountsOnceMode = keyof typeof layoutHeaderSelector
+
+const columnSpansOf = (root: ParentNode, selector: string | undefined) =>
+  selector
+    ? [...root.querySelectorAll<HTMLElement>(selector)].map((node) => {
+        const { width, x } = node.getBoundingClientRect()
+        return { width: Math.round(width), x: Math.round(x) }
+      })
+    : []
 
 interface ArrivalHostProps {
   children: (arrived: boolean) => ReactNode
@@ -47,7 +63,7 @@ export interface ExpectMountsOnceOptions {
 const nodeOf = (root: ParentNode, selector: string | undefined) =>
   selector ? root.querySelector(selector) : null
 
-/** LOAD-R7: while pending the collection, its layout header and its footer are on screen with skeleton rows; when the data arrives, only the rows change and every one of those nodes is the same DOM node. */
+/** LOAD-R7: while pending the collection, its layout header and its footer are on screen with skeleton rows; when the data arrives, only the rows change, every one of those nodes is the same DOM node, and each header cell or Kanban column keeps its x and its width. */
 export async function expectMountsOnce(
   canvasElement: HTMLElement,
   {
@@ -99,6 +115,7 @@ export async function expectMountsOnce(
     await expect(
       footerNode.querySelectorAll('button:not(:disabled)'),
     ).toHaveLength(0)
+  const columnSpans = columnSpansOf(collection, layoutColumnSelector[mode])
 
   deliverData()
 
@@ -116,6 +133,9 @@ export async function expectMountsOnce(
   ).toBe(frame)
   if (headerSelector)
     await expect(nodeOf(collection, headerSelector)).toBe(header)
+  await expect(columnSpansOf(collection, layoutColumnSelector[mode])).toEqual(
+    columnSpans,
+  )
   if (footerNode)
     await expect(
       canvasElement.querySelector('[data-slot="collection-pagination"]'),

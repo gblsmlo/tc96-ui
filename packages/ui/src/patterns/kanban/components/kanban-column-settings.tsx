@@ -16,6 +16,7 @@ export interface KanbanColumnSettingsProps {
   actions: KanbanColumnActions
   /** The column being configured. */
   column: Pick<KanbanBoardColumn, 'collapsed' | 'color' | 'id' | 'title'>
+  disabled?: boolean
   /** Accessible name of the settings button. */
   label: string
   /** Called when the collapse switch changes; omitted hides the switch. */
@@ -29,6 +30,7 @@ export interface KanbanColumnSettingsProps {
 export function KanbanColumnSettings({
   actions,
   column,
+  disabled = false,
   label,
   onCollapsedChange,
 }: Readonly<KanbanColumnSettingsProps>): ReactElement {
@@ -47,6 +49,7 @@ export function KanbanColumnSettings({
     >
       <PopoverTrigger
         aria-label={label}
+        disabled={disabled}
         render={<Button size="icon-sm" variant="ghost" />}
       >
         <DotsThreeIcon aria-hidden="true" />

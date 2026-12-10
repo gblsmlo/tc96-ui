@@ -210,9 +210,10 @@ export const LoadingKeepsCardHeight: Story = {
     await expect(
       canvas.queryByText(kanbanControlArgs.emptyGroupLabel),
     ).toBeNull()
-    await expect(
-      canvas.queryByRole('button', { name: /^Adicionar item/ }),
-    ).toBeNull()
+    const addButton = column(canvasElement, todoLabel).getByRole('button', {
+      name: `Adicionar item à seção ${todoLabel}`,
+    })
+    await expect(addButton).toBeDisabled()
     const skeletonHeight = firstVisible(
       board,
       '[data-pattern="kanban-card"]',
@@ -224,6 +225,7 @@ export const LoadingKeepsCardHeight: Story = {
       { timeout: LOAD_DELAY * 2 },
     )
     await expect(board).not.toHaveAttribute('aria-busy')
+    await expect(addButton).toBeEnabled()
     await expect(skeletonHeight).toBeGreaterThan(0)
     await expect(
       firstVisible(

@@ -5,6 +5,7 @@ import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import { ScrollArea } from '@tc96/ui/scroll-area'
 import { Separator } from '@tc96/ui/separator'
 import { Fragment, type ReactNode, useMemo, useRef, useState } from 'react'
+import { useLoadingRowCount } from '../../collection/shared/hooks/use-loading-row-count'
 import {
   scrollbarInsetStyle,
   useScrollbarInsets,
@@ -109,13 +110,19 @@ export function ListView<TRecord>({
   header: headerProp,
   loading = false,
   loadingAnatomy,
-  loadingCount = DEFAULT_LOADING_ROWS,
+  loadingCount,
   loadingLabel,
   onCollapsedGroupIdsChange,
   renderGroupTitle,
   renderRecord,
   selection,
 }: ListViewProps<TRecord>) {
+  const flatLoadingCount = useLoadingRowCount({
+    explicit: loadingCount,
+    fallback: DEFAULT_LOADING_ROWS,
+    pageSize: undefined,
+    rowCount: collection.records.length,
+  })
   const [choices, setChoices] = useState<Readonly<Record<string, boolean>>>(
     () =>
       Object.fromEntries(
@@ -209,7 +216,7 @@ export function ListView<TRecord>({
           <ListRowHeadingLevelContext.Provider value={2}>
             <div className="flex flex-col gap-0.5" data-slot="list-view-items">
               {loading ? (
-                skeletonKeys('loading', loadingCount).map((skeletonKey) => (
+                skeletonKeys('loading', flatLoadingCount).map((skeletonKey) => (
                   <ListRowSkeleton
                     key={skeletonKey}
                     {...loadingAnatomy}
@@ -252,7 +259,7 @@ export function ListView<TRecord>({
                 key={group.id}
                 loading={loading}
                 {...(loadingAnatomy ? { loadingAnatomy } : {})}
-                loadingCount={loadingCount}
+                loadingCount={loadingCount ?? DEFAULT_LOADING_ROWS}
                 onCollapsedChange={(collapsed) =>
                   setGroupCollapsed(group.id, collapsed)
                 }

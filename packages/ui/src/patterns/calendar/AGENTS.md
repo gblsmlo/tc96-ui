@@ -8,9 +8,9 @@ A day, week or month calendar of one collection, usable alone or mounted by `Col
 | --- | --- |
 | `composition/calendar-view/` | `CalendarView` |
 | `composition/calendar-event-chip/` | `CalendarEventChip` and its parts, with the chip test |
-| `components/` | the time grid, day column, month grid and cells, all-day cell, resize handle, item skeleton and draggable item |
+| `components/` | the time grid, day column, month grid and cells, all-day cell, resize handle, item skeleton and draggable item; their drag-free frames (`calendar-time-grid-frame.tsx`: grid, all-day cell, day column, skeleton cards, now line; `calendar-month-grid-frame.tsx`: grid and day cell) |
 | `hooks/` | drag and drop, the clock |
-| `lib/` | layout, slot, drag and resize math, each with its test |
+| `lib/` | layout, slot, drag and resize math and the seeded skeleton arrangement (`calendar-skeleton.ts`), each with its test; the labels, hour labels, defaults and root class shared with the fallback (`calendar-frame.ts`) |
 | `types.ts` | the schedule, slot, placement and reschedule contracts |
 
 Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts` and `collection/types/`; the date helpers come from `@tc96/ui/helpers`. It never imports another layout.
@@ -18,6 +18,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`
 ## Dependents
 
 - `packages/ui/src/patterns/index.ts` re-exports `index.ts`; `collection/composition/collection-layout-outlet.tsx` imports the view by file path and mounts it, so the `collection` registry item ships this folder.
+- `collection/composition/collection-layout-fallback.tsx` imports `components/calendar-time-grid-frame.tsx`, `calendar-month-grid-frame.tsx`, `calendar-item-skeleton.tsx`, `hooks/use-now.ts`, `lib/calendar-frame.ts` and `lib/calendar-skeleton.ts` by path, to draw the loading calendar before the view's code loads.
 - `scripts/bench/calendar.bench.ts` imports `index.ts`.
 
 ## Invariants
@@ -28,6 +29,9 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`
 - `onSlotSelect` fires only for a click that both starts and ends on the bare time-grid column (not on an item, resize edge or the end of a drag), and is ignored while `loading`. The slot is the pointer position floored to `snapMinutes`, one `snapMinutes` long, clamped to the day. Without the prop the column has no handler, no cursor class and no tab stop: the time grid is pointer-only for creation, and the consumer's toolbar action is the keyboard path.
 - A full month cell collapses its overflow behind a "+N" `Popover` that lists only the hidden segments, so no item renders twice with the same drag id; an item drags out of the popup like any chip. With `onDaySelect`, the popup's day title is a `PopoverClose` that calls it; without it, the title is plain text.
 - In the time grid, a timed item with an `end` gets two pointer-only resize edges (`aria-hidden`, no tab stop) on its top and bottom (top only on the first segment, bottom only on the last). The pointer drags an edge with pointer capture and a live preview that never touches the optimistic override; release goes through the same `onRecordReschedule` commit as a drop. The keyboard path is the move handle, so an item keeps two tab stops like a kanban card: Alt+ArrowUp/ArrowDown moves the start and Shift+ArrowUp/ArrowDown the end, one grid line at a time, announced through `aria-keyshortcuts` and ignored while a drag is active. The moved edge lands on the `snapMinutes` wall-clock grid of `timeZone`, and the item keeps at least `snapMinutes` of duration. Items without `end`, all-day items and month chips do not resize.
+- While `loading`, the calendar keeps every segment it has for the visible range on screen, so a period change with records in memory never blanks it; skeletons render only when the range has no segment at all (the first load). Every part takes `loading` as the consumer passed it: `CalendarMonthGrid` and `CalendarTimeGrid` decide the skeleton themselves with `hasCalendarSegments` (`lib/calendar-layout.ts`), and the time grid sets `loading` on its day columns only in that empty case; the all-day row has no skeleton. `loading` still turns off drag, drop, resize and slot selection, and keeps `aria-busy` on the root.
+- Skeleton cards come only from `lib/calendar-skeleton.ts`, seeded by each day's `calendarDateKey`: never `Math.random`, the clock or `useId`, so a re-render or a hydration never moves one and another week gets another arrangement. In the time grid each day gets 0 to 3 `block` cards snapped to half hours, apart from each other, between 07:00 and 19:00 (on screen at the opening scroll), and a range never comes out empty; a `CalendarDayColumn` without `skeletonBlocks` uses the arrangement of its day alone. The month grid puts its `loadingCount` chips on the days ranked first by the same seed. In a day column only the first card is a named `status`; the others are `aria-hidden`.
+- `CalendarView` and the collection's loading fallback draw the grid through the same frames, labels, defaults and skeleton arrangement, and the time grid sets its opening scroll (07:00) in a layout effect, so headers, columns, cells and skeleton cards keep their place when the view replaces the fallback. The fallback sits in the collection's first chunk, so the frame files, `use-now.ts` and the two `lib/` files import no dnd-kit, no popover and nothing from `composition/`.
 - The consumer's renderer runs in a memoized leaf below the stateful component: it re-runs only when its identity or inputs change, so a renderer that reads other state with a stable identity goes stale.
 
 ## Styling

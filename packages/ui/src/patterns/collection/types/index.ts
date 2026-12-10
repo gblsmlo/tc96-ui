@@ -1,3 +1,4 @@
+export type { CellSkeletonKind, CellSkeletonShape } from './cell-skeleton'
 export type {
   CollectionDefinition,
   CollectionDensity,

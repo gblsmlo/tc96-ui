@@ -17,6 +17,7 @@ Import direction: `components/` → `hooks/`, `lib/`, `types.ts`; `hooks/` → `
 ## Dependents
 
 - `collection/composition/collection-layout-outlet.tsx` imports `components/data-grid.tsx` by path, not through the barrel.
+- `collection/composition/collection-layout-fallback.tsx` imports `components/data-grid-frame.tsx`, `data-grid-header-rows.tsx`, `data-grid-column-header-label.tsx`, `data-grid-skeleton-rows.tsx` and `lib/column-layout.ts`, `columns.ts`, `density.ts`, `skeleton.ts` by path, to draw the loading grid before the grid's code loads.
 - `collection/core.ts` imports `lib/data-grid-features.ts` and `types.ts` by path.
 - `collection/index.ts` re-exports `index.ts` whole.
 - `scripts/bench/data-grid.bench.ts` imports this folder's `index.ts` and queries the slots `data-grid-row`, `data-grid-cell` and `data-grid-group-row`.
@@ -53,7 +54,8 @@ Groups and pagination:
 - `DataGridPagination` renders the page size selector only with `pageSizeOptions`, `pageSizeLabel` and a table that has `setPageSize`; a change calls `setPageSize` and returns to page one. `DataGrid` renders `DataGridPagination` without those props, so a grid with the selector passes it as `footer`; the parent that builds the `footer` element must keep `data` referentially stable, or the page index resets on every render.
 - `DataGridSearch` and `DataGridFilterMenu` return to page one on every change; the search filters per keystroke, unlike `CollectionSearchField`.
 - Virtualization applies only without `getRowGroup`, not loading and with rows, because only then is `entries[i]` the `i`-th virtual row.
-- Loading rows keep the height of loaded rows when `loadingAnatomy.cell` matches the cells: `control` (24px, the property surfaces) or `text` (20px); the density sets the row minimum either way. Pass the page size as `loadingCount` when the grid paginates. The skeleton rows carry `data-cell`.
+- `DataGrid` and the collection's loading fallback share `DataGridFrame`, `DataGridBodyFrame`, `DataGridHeaderRows` (the cell content comes through `renderHeader`: the column menu in the grid, `DataGridColumnHeaderLabel` in the fallback) and `DataGridSkeletonRows`, and resolve density, fill column and loading row count with the same `lib/` functions, so header cells and skeleton rows keep their position and size when the grid replaces the fallback. The fallback sits in the collection's first chunk, so those files import no menu, no dnd-kit and no row component.
+- Loading rows keep the height of loaded rows when `loadingAnatomy.cell` matches the cells: `control` (24px, the property surfaces) or `text` (20px); the density sets the row minimum either way. Each skeleton cell is a `CellSkeleton` shaped by `meta.skeleton`, else `control` when `loadingAnatomy.cell` is `control`, else `text`, and takes the column's `meta.align`; `select` and `drag` declare `none`. The loading row count is `loadingCount`, else the table's page size when the table itself paginates (not `manualPagination`), else the last row count on screen capped at 20, else 5 (`useLoadingRowCount`). The skeleton rows carry `data-cell`.
 
 Row tree (`enableExpanding`):
 

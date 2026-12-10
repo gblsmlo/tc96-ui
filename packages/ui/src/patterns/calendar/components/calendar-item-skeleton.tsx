@@ -32,8 +32,8 @@ export function CalendarItemSkeleton({
       )}
       data-slot="calendar-item-skeleton"
     >
-      <Skeleton aria-hidden="true" className="h-3 w-8 shrink-0" />
-      <Skeleton aria-hidden="true" className="h-3 w-2/3" />
+      <Skeleton aria-hidden="true" className="h-4 w-8 shrink-0" />
+      <Skeleton aria-hidden="true" className="h-4 w-2/3" />
     </output>
   )
 }

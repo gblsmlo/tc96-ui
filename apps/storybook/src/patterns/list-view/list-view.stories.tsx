@@ -360,15 +360,18 @@ export const LoadingKeepsGroupsOpen: Story = {
   },
 }
 
-export const LoadingHidesGroupActions: Story = {
+export const LoadingDisablesGroupActions: Story = {
   tags: ['!dev', '!autodocs'],
   render: ({ onRecordAdd }) => (
     <TasksList grouping="status" loading onRecordAdd={onRecordAdd} />
   ),
   play: async ({ args, canvasElement }) => {
-    await expect(
-      within(canvasElement).queryAllByRole('button', { name: /^Add item to/ }),
-    ).toHaveLength(0)
+    const addButtons = within(canvasElement).getAllByRole('button', {
+      name: /^Add item to/,
+    })
+
+    await expect(addButtons.length).toBeGreaterThan(0)
+    for (const button of addButtons) await expect(button).toBeDisabled()
     await expect(args.onRecordAdd).not.toHaveBeenCalled()
   },
 }

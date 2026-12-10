@@ -3,22 +3,21 @@
 'use client'
 
 import type { RowData } from '@tanstack/react-table'
+import type { ReactNode } from 'react'
 import { type ColumnLayouts, resolveColumnLayout } from '../lib/column-layout'
-import type { DataGridTable } from '../lib/data-grid-features'
-import { DataGridColumnHeader } from './data-grid-column-header'
-import type { DataGridColumnMenuLabels } from './data-grid-column-menu'
+import type { DataGridHeader, DataGridTable } from '../lib/data-grid-features'
 
 export interface DataGridHeaderRowsProps<TData extends RowData> {
   columnLayouts: ColumnLayouts
-  columnMenuLabels?: DataGridColumnMenuLabels
   fillColumnId?: string
+  renderHeader: (header: DataGridHeader<TData>) => ReactNode
   table: DataGridTable<TData>
 }
 
 export function DataGridHeaderRows<TData extends RowData>({
   columnLayouts,
-  columnMenuLabels,
   fillColumnId,
+  renderHeader,
   table,
 }: DataGridHeaderRowsProps<TData>) {
   const totalSize = table.getTotalSize()
@@ -66,12 +65,7 @@ export function DataGridHeaderRows<TData extends RowData>({
                 style={layout?.style}
                 tabIndex={-1}
               >
-                {header.isPlaceholder ? null : (
-                  <DataGridColumnHeader
-                    columnMenuLabels={columnMenuLabels}
-                    header={header}
-                  />
-                )}
+                {header.isPlaceholder ? null : renderHeader(header)}
               </div>
             )
           })}

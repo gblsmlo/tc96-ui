@@ -32,6 +32,7 @@ import {
   isCollectionReloading,
   useReportCollectionLoading,
 } from './collection-layout-reloading'
+import { createKanbanColumns } from './kanban-columns'
 
 // `lazy` drops the generic signature of a layout, so the cast restores it for JSX.
 function lazyLayout<TComponent>(load: () => Promise<TComponent>): TComponent {
@@ -177,9 +178,12 @@ export function CollectionLayoutOutlet<TRecord extends RowData>({
             <CollectionLayoutPendingMarker />
             {fallback ?? (
               <CollectionLayoutFallback
+                calendar={props.calendar}
+                collection={props.collection}
                 datagrid={props.datagrid}
                 datatable={props.datatable}
                 gallery={props.gallery}
+                groups={props.groups}
                 kanban={props.kanban}
                 list={props.list}
               />
@@ -236,20 +240,8 @@ function CollectionLayout<TRecord extends RowData>({
     onRecordMove: onCollectionRecordMove,
     ...kanbanProps
   } = kanban ?? {}
-  const columns = useMemo<KanbanColumnData<TRecord>[]>(
-    () =>
-      kanbanGroups.map((group) => {
-        const state = getColumnState?.(group)
-
-        return {
-          cards: [...group.records],
-          count: group.count,
-          id: group.id,
-          title: group.label,
-          ...(state?.color === undefined ? {} : { color: state.color }),
-          ...(group.icon === undefined ? {} : { icon: group.icon }),
-        }
-      }),
+  const columns = useMemo(
+    () => createKanbanColumns(kanbanGroups, getColumnState),
     [getColumnState, kanbanGroups],
   )
   const canWriteGroup = Boolean(

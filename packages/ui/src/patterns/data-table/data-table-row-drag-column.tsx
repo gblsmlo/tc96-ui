@@ -29,6 +29,7 @@ export function createDataTableRowDragColumn<TData extends RowData>({
     enableHiding: false,
     enablePinning: false,
     enableResizing: false,
+    meta: { skeleton: 'none' },
     header: () =>
       headerLabel ? <span className="sr-only">{headerLabel}</span> : null,
     cell: ({ row }) => (

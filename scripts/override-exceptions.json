@@ -318,19 +318,19 @@
     "reason": "O avatar de upload é renderizado como `button` para trocar a foto, e o `Avatar` do COSS não tem estado de foco: o anel com o token `ring` é o foco visível do botão, como nos demais controles do COSS."
   },
   {
-    "file": "packages/ui/src/patterns/data-grid/components/data-grid.tsx",
+    "file": "packages/ui/src/patterns/data-grid/components/data-grid-frame.tsx",
     "component": "ScrollArea",
     "className": "rounded-md",
     "reason": "A moldura da Data Grid (borda, raio e fundo) fica na raiz do `ScrollArea` para que as barras de rolagem e o cabeçalho fixo fiquem dentro dela; antes a mesma classe estava no primitivo do Base UI, e a migração para o `ScrollArea` da UI manteve o desenho."
   },
   {
-    "file": "packages/ui/src/patterns/data-grid/components/data-grid.tsx",
+    "file": "packages/ui/src/patterns/data-grid/components/data-grid-frame.tsx",
     "component": "ScrollArea",
     "className": "border",
     "reason": "A moldura da Data Grid (borda, raio e fundo) fica na raiz do `ScrollArea` para que as barras de rolagem e o cabeçalho fixo fiquem dentro dela; antes a mesma classe estava no primitivo do Base UI, e a migração para o `ScrollArea` da UI manteve o desenho."
   },
   {
-    "file": "packages/ui/src/patterns/data-grid/components/data-grid.tsx",
+    "file": "packages/ui/src/patterns/data-grid/components/data-grid-frame.tsx",
     "component": "ScrollArea",
     "className": "bg-background",
     "reason": "A moldura da Data Grid (borda, raio e fundo) fica na raiz do `ScrollArea` para que as barras de rolagem e o cabeçalho fixo fiquem dentro dela; antes a mesma classe estava no primitivo do Base UI, e a migração para o `ScrollArea` da UI manteve o desenho."

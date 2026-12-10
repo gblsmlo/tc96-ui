@@ -1,9 +1,10 @@
 'use client'
 
-import { Skeleton } from '@tc96/ui/skeleton'
 import { TableCell, TableRow } from '@tc96/ui/table'
-import { cn } from '@tc96/utils'
+import { CellSkeleton } from '../collection/shared/components/cell-skeleton'
 import { skeletonKeys } from '../collection/shared/lib/skeleton-keys'
+import type { CellSkeletonShape } from '../collection/types/cell-skeleton'
+import { columnAlignClass } from './data-table-align'
 
 /** Shape of a skeleton row while the table loads, so it keeps the height of a loaded row. */
 export interface DataTableRowSkeletonAnatomy {
@@ -13,25 +14,51 @@ export interface DataTableRowSkeletonAnatomy {
   lines?: 1 | 2
 }
 
+interface SkeletonColumn {
+  accessorFn?: unknown
+  columnDef: { meta?: unknown }
+  id: string
+}
+
 export interface DataTableSkeletonRowsProps {
   anatomy: DataTableRowSkeletonAnatomy
-  columnCount: number
+  columns: readonly SkeletonColumn[]
   label: string
-  linesColumnIndex: number
   loadingMore?: boolean
   rowCount: number
   scope: string
 }
 
+const shapeOf = (
+  column: SkeletonColumn,
+  index: number,
+  linesColumnIndex: number,
+  anatomy: DataTableRowSkeletonAnatomy,
+): CellSkeletonShape => {
+  const declared = (
+    column.columnDef.meta as { skeleton?: CellSkeletonShape } | undefined
+  )?.skeleton
+  if (declared) return declared
+  if (index === linesColumnIndex && anatomy.lines === 2) return 'title'
+  return anatomy.cell === 'control' ? 'control' : 'text'
+}
+
 export function DataTableSkeletonRows({
   anatomy,
-  columnCount,
+  columns,
   label,
-  linesColumnIndex,
   loadingMore = false,
   rowCount,
   scope,
 }: DataTableSkeletonRowsProps) {
+  const linesColumnIndex = Math.max(
+    columns.findIndex((column) => column.accessorFn),
+    0,
+  )
+  const shapes = columns.map((column, index) =>
+    shapeOf(column, index, linesColumnIndex, anatomy),
+  )
+
   return skeletonKeys(scope, rowCount).map((rowKey) => (
     <TableRow
       data-cell={anatomy.cell ?? 'text'}
@@ -39,26 +66,17 @@ export function DataTableSkeletonRows({
       data-loading-more={loadingMore ? 'true' : undefined}
       key={rowKey}
     >
-      {skeletonKeys(rowKey, columnCount).map((cellKey, index) => (
-        <TableCell key={cellKey}>
+      {columns.map((column, index) => (
+        <TableCell
+          className={columnAlignClass(column)}
+          key={`${rowKey}-${column.id}`}
+        >
           {index === 0 ? (
             <output aria-busy="true" className="sr-only">
               {label}
             </output>
           ) : null}
-          {index === linesColumnIndex && anatomy.lines === 2 ? (
-            <div className="flex min-w-4 flex-col">
-              <Skeleton className="my-0.5 h-4 w-full" />
-              <Skeleton className="h-3 w-1/2" />
-            </div>
-          ) : (
-            <Skeleton
-              className={cn(
-                'min-w-4 w-full',
-                anatomy.cell === 'control' ? 'h-6' : 'my-0.5 h-4',
-              )}
-            />
-          )}
+          <CellSkeleton shape={shapes[index] ?? 'text'} />
         </TableCell>
       ))}
     </TableRow>
