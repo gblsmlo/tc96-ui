@@ -1,0 +1,234 @@
+import { describe, expect, test } from 'bun:test'
+
+import type { ViewSettingsItem } from '../../view-settings/lib/view-settings-schema'
+import type {
+  CollectionViewInput,
+  CollectionViewType,
+} from '../types/definition'
+import { initialCollectionViewState } from './initial-collection-view-state'
+import {
+  collectionViewSettingsIds,
+  resolveCollectionViewSettings,
+} from './resolve-collection-view-settings'
+import { resolveCollectionViewTexts } from './resolve-collection-view-texts'
+import { collectionViewSettingsValue } from './view-settings-bridge'
+
+interface Request {
+  readonly id: string
+  readonly title: string
+}
+
+const record = {
+  type: {} as CollectionViewType<Request>,
+  key: 'id',
+  label: 'title',
+} as const
+
+const full = {
+  key: 'requests',
+  record,
+  layouts: { datatable: true },
+  columns: [
+    { id: 'title' },
+    { id: 'owner', hideable: true },
+    { id: 'amount', hideable: true, hidden: true },
+  ],
+  sorts: ['newest', 'oldest'],
+  filters: {
+    status: { options: ['open', 'closed'] },
+    tag: { multiple: true, options: ['ui', 'api'] },
+    label: { options: 'labelsCatalog' },
+  },
+  groupings: {
+    owner: { field: 'owner', options: 'people' },
+  },
+  savePreference: true,
+  defaults: { sort: { id: 'newest', direction: 'desc' } },
+  labels: {
+    columns: { title: 'Title', owner: 'Owner', amount: 'Amount' },
+    sorts: { newest: 'Newest', oldest: 'Oldest' },
+    filters: { status: 'Status', tag: 'Tag', label: 'Label' },
+    options: { status: { open: 'Open now' } },
+    groupings: { owner: 'Owner' },
+  },
+} as const satisfies CollectionViewInput
+
+const sortsOnly = {
+  key: 'requests',
+  record,
+  layouts: { datatable: true },
+  columns: [{ id: 'title' }],
+  sorts: ['newest'],
+  labels: { columns: { title: 'Title' }, sorts: { newest: 'Newest' } },
+} as const satisfies CollectionViewInput
+
+const nothing = {
+  key: 'requests',
+  record,
+  layouts: { datatable: true },
+  columns: [{ id: 'title' }],
+  labels: { columns: { title: 'Title' } },
+} as const satisfies CollectionViewInput
+
+type Wide = typeof full
+
+function schemaOf(definition: CollectionViewInput, locale = 'pt-BR') {
+  const wide = definition as Wide
+  const texts = resolveCollectionViewTexts(wide, locale)
+  const schema = resolveCollectionViewSettings(wide, texts)
+  if (!schema) throw new Error('no settings schema')
+  return schema
+}
+
+function itemsOf(definition: CollectionViewInput): readonly ViewSettingsItem[] {
+  return schemaOf(definition).sections.flatMap((section) => section.items)
+}
+
+function itemOf(definition: CollectionViewInput, id: string) {
+  return itemsOf(definition).find((item) => item.id === id)
+}
+
+function optionsOf(item: ViewSettingsItem | undefined) {
+  return item && item.kind !== 'toggle' ? item.options : undefined
+}
+
+describe('collectionViewSettingsIds', () => {
+  test('reserves the ids the bridge reads', () => {
+    expect(collectionViewSettingsIds.sort).toBe('sort')
+    expect(collectionViewSettingsIds.groupBy).toBe('groupBy')
+    expect(collectionViewSettingsIds.columns).toBe('columns')
+    expect(collectionViewSettingsIds.filterPrefix).toBe('filter:')
+  })
+})
+
+describe('resolveCollectionViewSettings: items', () => {
+  test('has one item per sort, grouping and filter the definition declares', () => {
+    expect(
+      itemsOf(full)
+        .map((item) => item.id)
+        .sort(),
+    ).toEqual([
+      'filter:label',
+      'filter:status',
+      'filter:tag',
+      'groupBy',
+      'sort',
+    ])
+  })
+
+  test('prefixes each filter id so it never collides with sort, groupBy or columns', () => {
+    const colliding = {
+      ...full,
+      filters: { sort: { options: ['a'] }, columns: { options: ['b'] } },
+      labels: {
+        ...full.labels,
+        filters: { sort: 'Sort', columns: 'Columns' },
+        options: {},
+      },
+    } as const satisfies CollectionViewInput
+    const ids = itemsOf(colliding).map((item) => item.id)
+    expect(ids).toContain('filter:sort')
+    expect(ids).toContain('filter:columns')
+    expect(ids.filter((id) => id === 'sort')).toHaveLength(1)
+  })
+
+  test('offers the sorts, labelled, under the sort item', () => {
+    const sort = itemOf(full, 'sort')
+    expect(sort?.label).toBe(resolveCollectionViewTexts(full, 'pt-BR').sortBy)
+    expect(optionsOf(sort)?.map((o) => [o.value, o.label])).toEqual([
+      ['newest', 'Newest'],
+      ['oldest', 'Oldest'],
+    ])
+  })
+
+  test('offers the groupings under the groupBy item with the no-grouping choice', () => {
+    const groupBy = itemOf(full, 'groupBy')
+    const texts = resolveCollectionViewTexts(full, 'pt-BR')
+    expect(groupBy?.label).toBe(texts.groupBy)
+    expect(groupBy && groupBy.kind !== 'toggle' && groupBy.allLabel).toBe(
+      texts.noGrouping,
+    )
+  })
+
+  test('makes a multiple filter a multi item and the others single items', () => {
+    expect(itemOf(full, 'filter:tag')?.kind).toBe('multi')
+    expect(itemOf(full, 'filter:status')?.kind).toBe('single')
+  })
+
+  test('labels a filter item with the filter label', () => {
+    expect(itemOf(full, 'filter:status')?.label).toBe('Status')
+    expect(itemOf(full, 'filter:tag')?.label).toBe('Tag')
+  })
+
+  test('offers a literal option list with the option labels, then the option id', () => {
+    expect(
+      optionsOf(itemOf(full, 'filter:status'))?.map((o) => [o.value, o.label]),
+    ).toEqual([
+      ['open', 'Open now'],
+      ['closed', 'closed'],
+    ])
+  })
+
+  test('leaves the options of a catalog filter to the runtime', () => {
+    expect(optionsOf(itemOf(full, 'filter:label'))).toBeUndefined()
+  })
+
+  test('has no groupBy or filter item when the definition declares none', () => {
+    expect(itemsOf(sortsOnly).map((item) => item.id)).toEqual(['sort'])
+  })
+})
+
+describe('resolveCollectionViewSettings: columns and texts', () => {
+  test('lists only the hideable columns in the columns group, in order', () => {
+    const fields = schemaOf(full).fields
+    expect(fields?.id).toBe('columns')
+    expect(fields?.fields.map((f) => [f.id, f.label])).toEqual([
+      ['owner', 'Owner'],
+      ['amount', 'Amount'],
+    ])
+  })
+
+  test('has no columns group when no column is hideable', () => {
+    expect(schemaOf(sortsOnly).fields).toBeUndefined()
+  })
+
+  test('takes the group, show-all and menu texts from the resolved texts', () => {
+    for (const locale of ['pt-BR', 'en']) {
+      const texts = resolveCollectionViewTexts(full, locale)
+      const schema = schemaOf(full, locale)
+      expect(schema.fields?.label).toBe(texts.visibleColumns)
+      expect(schema.fields?.showAllLabel).toBe(texts.showAllColumns)
+      expect(schema.labels?.trigger).toBe(texts.display)
+      expect(schema.labels?.clearFilters).toBe(texts.clearFilters)
+      expect(schema.labels?.reset).toBe(texts.reset)
+      expect(schema.labels?.savePreference).toBe(texts.savePreference)
+    }
+  })
+
+  test('takes the texts from a definition override', () => {
+    const custom = {
+      ...full,
+      texts: { visibleColumns: 'Campos', sortBy: 'Ordem' },
+    } as const satisfies CollectionViewInput
+    expect(schemaOf(custom).fields?.label).toBe('Campos')
+    expect(itemOf(custom, 'sort')?.label).toBe('Ordem')
+  })
+
+  test('starts every item at the value of the initial state', () => {
+    for (const definition of [full, sortsOnly]) {
+      expect(schemaOf(definition).defaults).toEqual(
+        collectionViewSettingsValue(
+          definition as Wide,
+          initialCollectionViewState(definition as Wide),
+        ),
+      )
+    }
+  })
+})
+
+describe('resolveCollectionViewSettings: nothing to adjust', () => {
+  test('gives no schema when there is no sort, grouping, filter or hideable column', () => {
+    const texts = resolveCollectionViewTexts(nothing, 'pt-BR')
+    expect(resolveCollectionViewSettings(nothing, texts)).toBeNull()
+  })
+})
