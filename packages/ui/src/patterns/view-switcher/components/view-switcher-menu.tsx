@@ -146,7 +146,7 @@ export function ViewSwitcherItems({
           ).map((key) => (
             <div
               aria-hidden="true"
-              className="flex h-8 items-center gap-1.5 px-2.5 sm:h-7"
+              className="flex h-8 items-center gap-2 px-2.5 sm:h-7"
               key={key}
             >
               <Skeleton className="size-4 shrink-0 rounded-sm" />
@@ -204,7 +204,7 @@ export function ViewSwitcherItem({
         onClick={onSelect}
         render={
           <Button
-            className="min-w-0 flex-1 justify-start"
+            className="min-w-0 flex-1 justify-start gap-2"
             size="sm"
             type="button"
             variant="ghost"
@@ -262,7 +262,7 @@ export function ViewSwitcherCreate({
       onClick={onClick}
       render={
         <Button
-          className="w-full justify-start"
+          className="w-full justify-start gap-2.5"
           size="sm"
           type="button"
           variant="ghost"

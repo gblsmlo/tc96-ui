@@ -312,7 +312,7 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
           onClick={() => runAction(selected, selectedGroup.id, 'update')}
           render={
             <Button
-              className="w-full justify-start"
+              className="w-full justify-start gap-2.5"
               disabled={pending}
               size="sm"
               type="button"

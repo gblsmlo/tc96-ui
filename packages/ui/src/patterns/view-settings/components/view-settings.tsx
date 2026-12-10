@@ -134,8 +134,6 @@ export function ViewSettings<TMode extends string = string>({
         ) : null}
         {children}
         <MenuSeparator />
-        {/* Limpar antes de guardar: descartar volta ao ponto de partida, guardar
-            avança a partir dele — a ordem é a mesma sequência de decisão. */}
         {onClearFilters ? (
           <MenuItem
             closeOnClick={false}
@@ -193,10 +191,10 @@ function ViewSettingsModeTabs<TMode extends string>({
       {modes.map(({ icon: Icon, label, value: modeValue }) => (
         <MenuPrimitive.RadioItem
           className={cn(
-            'flex min-w-0 flex-auto cursor-default select-none items-center justify-center rounded-md text-muted-foreground outline-none data-checked:bg-background not-data-checked:data-highlighted:bg-accent data-highlighted:text-foreground data-checked:text-foreground data-checked:shadow-(shadow:--input-shadow) dark:data-checked:bg-input [&_svg:not([class*=size-])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+            'flex min-w-0 flex-auto cursor-default select-none items-center justify-center rounded-md text-muted-foreground outline-none data-checked:bg-background not-data-checked:data-highlighted:bg-accent data-highlighted:text-foreground data-checked:text-foreground data-checked:shadow-(shadow:--input-shadow) dark:data-checked:bg-input [&_svg:not([class*=size-])]:size-4.5 sm:[&_svg:not([class*=size-])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0',
             layout === 'stacked'
               ? 'flex-col gap-1.5 px-2 py-2 text-xs'
-              : 'min-h-8 gap-1.5 px-1.5 text-sm pointer-coarse:min-h-11 sm:min-h-7',
+              : 'min-h-8 gap-2 px-2 text-sm pointer-coarse:min-h-11 sm:min-h-7',
           )}
           closeOnClick
           data-layout={layout}
@@ -204,9 +202,7 @@ function ViewSettingsModeTabs<TMode extends string>({
           key={modeValue}
           value={modeValue}
         >
-          <span className="inline-flex size-4 shrink-0 items-center justify-center rounded-sm bg-primary text-primary-foreground">
-            <Icon aria-hidden="true" className="size-3" />
-          </span>
+          <Icon aria-hidden="true" />
           <span className="truncate">{label}</span>
         </MenuPrimitive.RadioItem>
       ))}
@@ -221,7 +217,7 @@ export function ViewSettingsSection({
 }: Readonly<ViewSettingsSectionProps>): ReactElement {
   return (
     <MenuGroup>
-      <MenuGroupLabel className="px-2 pt-2.5 pb-1.5">{label}</MenuGroupLabel>
+      <MenuGroupLabel>{label}</MenuGroupLabel>
       {children}
     </MenuGroup>
   )
