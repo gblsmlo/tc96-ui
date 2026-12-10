@@ -1,0 +1,211 @@
+import {
+  CheckIcon,
+  ClockCountdownIcon,
+  EnvelopeSimpleIcon,
+  TrayIcon,
+} from '@phosphor-icons/react'
+import { Badge } from '@tc96/ui/badge'
+import type { CalendarDate } from '@tc96/ui/helpers/calendar-date'
+import { formatDate } from '@tc96/ui/helpers/date'
+import { emptyValueLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
+import {
+  type CollectionViewCellProps,
+  collectionViewType,
+  defineCollectionParts,
+  defineCollectionView,
+} from '@tc96/ui/patterns'
+
+export interface Entry {
+  area: 'finance' | 'legal' | 'sales'
+  due: CalendarDate | null
+  id: string
+  openable: boolean
+  owner: string
+  read: boolean
+  title: string
+}
+
+export const entriesView = defineCollectionView({
+  actions: {
+    markRead: {
+      icon: 'markRead',
+      on: ['row', 'selection'],
+      when: { read: false },
+    },
+    open: { max: 1, on: 'selection', when: { openable: true } },
+  },
+  columns: [
+    { grow: true, id: 'title', loading: 'title', size: 320 },
+    { hideable: true, id: 'area', loading: 'badge', size: 160 },
+    { hideable: true, id: 'owner', size: 180 },
+    { hideable: true, id: 'due', size: 140 },
+  ],
+  defaults: { sort: { direction: 'desc', id: 'newest' } },
+  filters: {
+    area: { multiple: true, options: 'areas' },
+    read: { options: ['unread', 'read'] },
+  },
+  groupings: { area: { field: 'area', options: 'areas' } },
+  key: 'entries',
+  labels: {
+    actions: { markRead: 'Marcar como lida', open: 'Abrir' },
+    columns: {
+      area: 'Área',
+      due: 'Prazo',
+      owner: 'Responsável',
+      title: 'Entrada',
+    },
+    filters: { area: 'Área', read: 'Leitura' },
+    groupings: { area: 'Área' },
+    options: { read: { read: 'Lidas', unread: 'Não lidas' } },
+    sorts: { newest: 'Mais recentes', oldest: 'Mais antigas' },
+    views: { all: 'Todas', late: 'Atrasadas', unread: 'Não lidas' },
+  },
+  layouts: { datatable: true },
+  pagination: true,
+  record: {
+    key: 'id',
+    label: 'title',
+    openWhen: { openable: true },
+    type: collectionViewType<Entry>(),
+  },
+  savePreference: true,
+  selection: true,
+  sorts: ['newest', 'oldest'],
+  texts: { title: 'Caixa de entrada' },
+  views: { all: true, items: ['unread', 'late'], saved: true },
+})
+
+type EntryCellProps = CollectionViewCellProps<typeof entriesView>
+
+function TitleCell({ record }: EntryCellProps) {
+  return <span className="truncate font-medium">{record.title}</span>
+}
+
+function AreaCell({ catalogs, record }: EntryCellProps) {
+  const area = catalogs.areas?.find((option) => option.id === record.area)
+  return <Badge variant="outline">{area?.label ?? record.area}</Badge>
+}
+
+function OwnerCell({ record }: EntryCellProps) {
+  return <span className="truncate text-muted-foreground">{record.owner}</span>
+}
+
+function DueCell({ locale, record }: EntryCellProps) {
+  return record.due === null ? (
+    <span className="text-muted-foreground">
+      {emptyValueLabels.display(propertyLabels.due)}
+    </span>
+  ) : (
+    <span>{formatDate(record.due, 'day', { locale })}</span>
+  )
+}
+
+export const entriesParts = defineCollectionParts(entriesView, {
+  cells: {
+    area: AreaCell,
+    due: DueCell,
+    owner: OwnerCell,
+    title: TitleCell,
+  },
+  icons: {
+    all: TrayIcon,
+    late: ClockCountdownIcon,
+    markRead: CheckIcon,
+    unread: EnvelopeSimpleIcon,
+  },
+})
+
+export const entries: Entry[] = [
+  {
+    area: 'legal',
+    due: { day: 12, month: 12, year: 2026 },
+    id: 'e1',
+    openable: true,
+    owner: 'Marina Costa',
+    read: false,
+    title: 'Intimação do processo 0012',
+  },
+  {
+    area: 'finance',
+    due: { day: 14, month: 12, year: 2026 },
+    id: 'e2',
+    openable: true,
+    owner: 'Paulo Reis',
+    read: false,
+    title: 'Conciliação de dezembro',
+  },
+  {
+    area: 'sales',
+    due: null,
+    id: 'e3',
+    openable: true,
+    owner: 'Ana Lima',
+    read: true,
+    title: 'Proposta para a Alfa Ltda.',
+  },
+  {
+    area: 'legal',
+    due: { day: 18, month: 12, year: 2026 },
+    id: 'e4',
+    openable: false,
+    owner: 'Marina Costa',
+    read: true,
+    title: 'Prazo de recurso arquivado',
+  },
+  {
+    area: 'finance',
+    due: { day: 9, month: 12, year: 2026 },
+    id: 'e5',
+    openable: true,
+    owner: 'Paulo Reis',
+    read: false,
+    title: 'Cobrança em atraso do contrato 88',
+  },
+  {
+    area: 'sales',
+    due: { day: 20, month: 12, year: 2026 },
+    id: 'e6',
+    openable: true,
+    owner: 'Ana Lima',
+    read: true,
+    title: 'Renovação do plano anual',
+  },
+  {
+    area: 'legal',
+    due: null,
+    id: 'e7',
+    openable: true,
+    owner: 'Rui Matos',
+    read: false,
+    title: 'Procuração para assinatura',
+  },
+  {
+    area: 'finance',
+    due: { day: 22, month: 12, year: 2026 },
+    id: 'e8',
+    openable: true,
+    owner: 'Paulo Reis',
+    read: true,
+    title: 'Nota fiscal 4410',
+  },
+]
+
+export const groupedEntries: Entry[] = [...entries].sort((a, b) =>
+  a.area.localeCompare(b.area),
+)
+
+export const entryCatalogs = {
+  areas: [
+    { id: 'legal', label: 'Jurídico' },
+    { id: 'finance', label: 'Financeiro' },
+    { id: 'sales', label: 'Comercial' },
+  ],
+}
+
+export const entryCounts = { all: 24, late: 3, unread: 9 }
+
+export const savedEntryViews = [
+  { id: 'legal-open', label: 'Jurídico em aberto' },
+  { id: 'my-week', label: 'Minha semana' },
+]

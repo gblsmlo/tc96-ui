@@ -1,0 +1,256 @@
+import { describe, expect, test } from 'bun:test'
+
+import type {
+  CollectionViewInput,
+  CollectionViewType,
+} from '../types/definition'
+import type { CollectionViewStateOf } from '../types/state'
+import {
+  type CollectionViewSettingsDetails,
+  changeFromViewSettings,
+  collectionViewSettingsValue,
+} from './view-settings-bridge'
+
+interface Request {
+  readonly id: string
+  readonly title: string
+}
+
+const base = {
+  key: 'requests',
+  record: {
+    type: {} as CollectionViewType<Request>,
+    key: 'id',
+    label: 'title',
+  },
+  layouts: { datatable: true },
+  columns: [
+    { id: 'title' },
+    { id: 'owner', hideable: true },
+    { id: 'amount', hideable: true },
+  ],
+  sorts: ['newest', 'oldest'],
+  filters: {
+    status: { options: ['open', 'closed'] },
+    tag: { multiple: true, options: ['ui', 'api'] },
+  },
+  groupings: { owner: { field: 'owner', options: 'people' } },
+  labels: {
+    columns: { title: 'Title', owner: 'Owner', amount: 'Amount' },
+    sorts: { newest: 'Newest', oldest: 'Oldest' },
+    filters: { status: 'Status', tag: 'Tag' },
+    groupings: { owner: 'Owner' },
+  },
+} as const satisfies CollectionViewInput
+
+const definition = {
+  ...base,
+  defaults: { sort: { id: 'newest', direction: 'desc' } },
+} as const satisfies CollectionViewInput
+
+const withoutDefaultSort = base
+
+type State = CollectionViewStateOf<typeof definition>
+
+const state: State = {
+  layout: 'datatable',
+  view: null,
+  savedViewId: null,
+  sort: { id: 'newest', direction: 'desc' },
+  filters: { status: 'open', tag: ['ui'] },
+  search: '',
+  groupBy: 'owner',
+  collapsedGroupIds: [],
+  visibleColumns: ['title', 'owner'],
+  selectedIds: [],
+  page: 1,
+  density: 'medium',
+}
+
+const settingsValue = {
+  sort: 'newest',
+  groupBy: 'owner',
+  columns: ['owner'],
+  'filter:status': 'open',
+  'filter:tag': ['ui'],
+}
+
+function change(
+  next: Readonly<Record<string, unknown>>,
+  details: CollectionViewSettingsDetails,
+) {
+  return changeFromViewSettings(definition, state, next, details)
+}
+
+describe('changeFromViewSettings: the menu buttons', () => {
+  test('clear becomes clearing the filters', () => {
+    expect(change(settingsValue, { reason: 'clear' })).toEqual({
+      type: 'clearFilters',
+    })
+  })
+
+  test('reset becomes resetting the settings', () => {
+    expect(change(settingsValue, { reason: 'reset' })).toEqual({
+      type: 'resetSettings',
+    })
+  })
+})
+
+describe('changeFromViewSettings: an item', () => {
+  test('a sort pick becomes a sort change in ascending order', () => {
+    expect(
+      change(
+        { ...settingsValue, sort: 'oldest' },
+        { reason: 'item', id: 'sort' },
+      ),
+    ).toEqual({ type: 'sort', sort: { id: 'oldest', direction: 'asc' } })
+  })
+
+  test('picking the default sort keeps the direction the definition defaults to', () => {
+    expect(
+      change(
+        { ...settingsValue, sort: 'newest' },
+        { reason: 'item', id: 'sort' },
+      ),
+    ).toEqual({ type: 'sort', sort: { id: 'newest', direction: 'desc' } })
+  })
+
+  test('picking any sort is ascending when the definition has no default sort', () => {
+    expect(
+      changeFromViewSettings(
+        withoutDefaultSort,
+        state,
+        { ...settingsValue, sort: 'newest' },
+        { reason: 'item', id: 'sort' },
+      ),
+    ).toEqual({ type: 'sort', sort: { id: 'newest', direction: 'asc' } })
+  })
+
+  test('a grouping pick becomes a groupBy change', () => {
+    expect(
+      change(
+        { ...settingsValue, groupBy: 'owner' },
+        { reason: 'item', id: 'groupBy' },
+      ),
+    ).toEqual({ type: 'groupBy', groupBy: 'owner' })
+  })
+
+  test('the no-grouping choice becomes a groupBy change to null', () => {
+    expect(
+      change(
+        { ...settingsValue, groupBy: null },
+        { reason: 'item', id: 'groupBy' },
+      ),
+    ).toEqual({ type: 'groupBy', groupBy: null })
+  })
+
+  test('a single filter pick becomes a filter change with its value', () => {
+    expect(
+      change(
+        { ...settingsValue, 'filter:status': 'closed' },
+        { reason: 'item', id: 'filter:status' },
+      ),
+    ).toEqual({ type: 'filter', filter: 'status', value: 'closed' })
+  })
+
+  test('the all choice of a filter becomes a filter change to null', () => {
+    expect(
+      change(
+        { ...settingsValue, 'filter:status': null },
+        { reason: 'item', id: 'filter:status' },
+      ),
+    ).toEqual({ type: 'filter', filter: 'status', value: null })
+  })
+
+  test('a multiple filter pick becomes a filter change with the picked ids', () => {
+    expect(
+      change(
+        { ...settingsValue, 'filter:tag': ['ui', 'api'] },
+        { reason: 'item', id: 'filter:tag' },
+      ),
+    ).toEqual({ type: 'filter', filter: 'tag', value: ['ui', 'api'] })
+  })
+
+  test('reports only the item that changed, whatever else the value holds', () => {
+    const next = { ...settingsValue, sort: 'oldest', groupBy: null }
+    expect(change(next, { reason: 'item', id: 'filter:status' })).toEqual({
+      type: 'filter',
+      filter: 'status',
+      value: 'open',
+    })
+  })
+})
+
+describe('changeFromViewSettings: the columns', () => {
+  test('a field toggle becomes a visibleColumns change with the columns left', () => {
+    expect(
+      change(
+        { ...settingsValue, columns: [] },
+        { reason: 'item', id: 'columns' },
+      ),
+    ).toEqual({ type: 'visibleColumns', visibleColumns: ['title'] })
+    expect(
+      change(
+        { ...settingsValue, columns: ['owner', 'amount'] },
+        { reason: 'item', id: 'columns' },
+      ),
+    ).toEqual({
+      type: 'visibleColumns',
+      visibleColumns: ['title', 'owner', 'amount'],
+    })
+  })
+
+  test('show all becomes a visibleColumns change with every column shown', () => {
+    expect(
+      change(
+        { ...settingsValue, columns: ['owner', 'amount'] },
+        { reason: 'showAll', id: 'columns' },
+      ),
+    ).toEqual({
+      type: 'visibleColumns',
+      visibleColumns: ['title', 'owner', 'amount'],
+    })
+  })
+})
+
+describe('changeFromViewSettings: one change per gesture', () => {
+  test('never reports more than one change object and does not write to its input', () => {
+    const next = Object.freeze({
+      ...settingsValue,
+      columns: Object.freeze(['owner']),
+    })
+    const result = change(next, { reason: 'item', id: 'columns' })
+    expect(Array.isArray(result)).toBe(false)
+    expect(next.columns).toEqual(['owner'])
+  })
+})
+
+describe('collectionViewSettingsValue', () => {
+  test('reads the sort id, the grouping, the visible columns and each filter from the state', () => {
+    const value = collectionViewSettingsValue(definition, state)
+    expect(value.sort).toBe('newest')
+    expect(value.groupBy).toBe('owner')
+    expect(value.columns).toEqual(['owner'])
+    expect(value['filter:status']).toBe('open')
+    expect(value['filter:tag']).toEqual(['ui'])
+  })
+
+  test('reads no grouping as null', () => {
+    const value = collectionViewSettingsValue(definition, {
+      ...state,
+      groupBy: null,
+    })
+    expect(value.groupBy).toBeNull()
+  })
+
+  test('round-trips: the value of a state, changed at one item, reports that item', () => {
+    const value = {
+      ...collectionViewSettingsValue(definition, state),
+      groupBy: null,
+    }
+    expect(change(value, { reason: 'item', id: 'groupBy' })).toEqual({
+      type: 'groupBy',
+      groupBy: null,
+    })
+  })
+})

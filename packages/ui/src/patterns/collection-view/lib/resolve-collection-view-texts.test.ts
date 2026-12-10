@@ -1,0 +1,249 @@
+import { describe, expect, test } from 'bun:test'
+
+import {
+  enVocabularyLabels,
+  ptBRVocabularyLabels,
+  type VocabularyLabels,
+} from '../../../lib/vocabulary'
+import type {
+  CollectionViewInput,
+  CollectionViewType,
+} from '../types/definition'
+import {
+  collectionViewDefaultTexts,
+  formatCollectionViewText,
+  pluralCollectionViewText,
+  resolveCollectionViewTexts,
+} from './resolve-collection-view-texts'
+
+interface Request {
+  readonly id: string
+  readonly title: string
+}
+
+const bare = {
+  key: 'requests',
+  record: {
+    type: {} as CollectionViewType<Request>,
+    key: 'id',
+    label: 'title',
+  },
+  layouts: { datatable: true },
+  columns: [{ id: 'title' }],
+  labels: { columns: { title: 'Title' } },
+} as const satisfies CollectionViewInput
+
+const overridden = {
+  ...bare,
+  texts: {
+    title: 'Requests',
+    empty: 'Nothing to see',
+    savedViews: { create: 'Save a new one' },
+    selectedCount: { one: '{count} picked' },
+    layouts: { datatable: 'Grid' },
+  },
+} as const satisfies CollectionViewInput
+
+function deepFreeze<T>(value: T): T {
+  if (typeof value === 'object' && value !== null) {
+    for (const child of Object.values(value)) deepFreeze(child)
+    Object.freeze(value)
+  }
+  return value
+}
+
+function expectedTexts(labels: VocabularyLabels) {
+  const { collection, collectionCount, viewLayout, viewSettings } = labels
+  const { viewStatus, viewSwitcher } = labels
+  return {
+    loading: viewStatus.loadingRow,
+    empty: viewStatus.empty,
+    emptyFiltered: viewStatus.emptyFiltered,
+    errorTitle: viewStatus.errorTitle,
+    errorDescription: viewStatus.errorDescription,
+    retry: viewStatus.retry,
+    display: viewSettings.display,
+    sortBy: viewSettings.sortBy,
+    filters: viewSettings.filters,
+    groupBy: viewSettings.groupBy,
+    visibleColumns: viewSettings.columns,
+    clearFilters: viewSettings.clearFilters,
+    savePreference: viewSettings.savePreference,
+    reset: viewSettings.reset,
+    noGrouping: viewSettings.noGrouping,
+    anyValue: viewSettings.anyValue,
+    showAllColumns: viewSettings.showAllColumns,
+    filterCount: viewSettings.filterCount,
+    viewList: viewSwitcher.trigger,
+    savedViews: {
+      create: viewSwitcher.create,
+      rename: viewSwitcher.rename,
+      duplicate: viewSwitcher.duplicate,
+      delete: viewSwitcher.delete,
+      update: viewSwitcher.update,
+      modified: viewSwitcher.modified,
+      options: viewSwitcher.options,
+      savedViews: viewSwitcher.savedViews,
+      search: viewSwitcher.search,
+      searchPlaceholder: viewSwitcher.searchPlaceholder,
+      empty: viewSwitcher.empty,
+    },
+    viewCount: collectionCount.viewCount,
+    selectedCount: collectionCount.selectedCount,
+    selectionActions: collection.selectionActions,
+    clearSelection: collection.clearSelection,
+    selectAll: collection.selectAll,
+    selectRecord: collection.selectRecord,
+    openRecord: collection.openRecord,
+    expandGroup: collection.expandGroup,
+    collapseGroup: collection.collapseGroup,
+    pagination: collection.pagination,
+    pageRange: collection.pageRange,
+    firstPage: collection.firstPage,
+    previousPage: collection.previousPage,
+    nextPage: collection.nextPage,
+    lastPage: collection.lastPage,
+    toolbar: collection.toolbar,
+    search: collection.search,
+    create: collection.create,
+    layouts: {
+      calendar: viewLayout.calendar,
+      datagrid: viewLayout.datagrid,
+      datatable: viewLayout.datatable,
+      gallery: viewLayout.gallery,
+      kanban: viewLayout.kanban,
+      list: viewLayout.list,
+    },
+  }
+}
+
+describe('resolveCollectionViewTexts: no texts in the definition', () => {
+  test('gives the Portuguese vocabulary when no locale is given', () => {
+    expect(resolveCollectionViewTexts(bare)).toEqual(
+      expectedTexts(ptBRVocabularyLabels),
+    )
+  })
+
+  test('gives the Portuguese vocabulary for pt-BR', () => {
+    expect(resolveCollectionViewTexts(bare, 'pt-BR')).toEqual(
+      expectedTexts(ptBRVocabularyLabels),
+    )
+  })
+
+  test('gives the English vocabulary for en', () => {
+    expect(resolveCollectionViewTexts(bare, 'en')).toEqual(
+      expectedTexts(enVocabularyLabels),
+    )
+  })
+
+  test('shows no heading because the title belongs to the domain', () => {
+    expect(resolveCollectionViewTexts(bare, 'pt-BR').title).toBeUndefined()
+    expect(resolveCollectionViewTexts(bare, 'en').title).toBeUndefined()
+  })
+
+  test('takes the layout names from the vocabulary of the six layouts', () => {
+    const texts = resolveCollectionViewTexts(bare, 'en')
+    expect(Object.keys(texts.layouts).sort()).toEqual([
+      'calendar',
+      'datagrid',
+      'datatable',
+      'gallery',
+      'kanban',
+      'list',
+    ])
+  })
+})
+
+describe('resolveCollectionViewTexts: a texts override', () => {
+  test('replaces only the fields it names', () => {
+    const base = expectedTexts(ptBRVocabularyLabels)
+    expect(resolveCollectionViewTexts(overridden, 'pt-BR')).toEqual({
+      ...base,
+      title: 'Requests',
+      empty: 'Nothing to see',
+      savedViews: { ...base.savedViews, create: 'Save a new one' },
+      selectedCount: { ...base.selectedCount, one: '{count} picked' },
+      layouts: { ...base.layouts, datatable: 'Grid' },
+    })
+  })
+
+  test('wins over the vocabulary in English too', () => {
+    const texts = resolveCollectionViewTexts(overridden, 'en')
+    const base = expectedTexts(enVocabularyLabels)
+    expect(texts.empty).toBe('Nothing to see')
+    expect(texts.retry).toBe(base.retry)
+    expect(texts.selectedCount.other).toBe(base.selectedCount.other)
+  })
+
+  test('does not write to the definition', () => {
+    const frozen = deepFreeze({
+      ...overridden,
+      texts: { ...overridden.texts },
+    })
+    expect(() => resolveCollectionViewTexts(frozen, 'pt-BR')).not.toThrow()
+    expect(frozen.texts.empty).toBe('Nothing to see')
+  })
+})
+
+describe('collectionViewDefaultTexts', () => {
+  test('maps every text to its vocabulary key', () => {
+    expect(collectionViewDefaultTexts(ptBRVocabularyLabels)).toEqual(
+      expectedTexts(ptBRVocabularyLabels),
+    )
+    expect(collectionViewDefaultTexts(enVocabularyLabels)).toEqual(
+      expectedTexts(enVocabularyLabels),
+    )
+  })
+})
+
+describe('formatCollectionViewText', () => {
+  test('puts each named value in place of its {name}', () => {
+    expect(
+      formatCollectionViewText('{first}–{last} de {total}', {
+        first: 1,
+        last: 25,
+        total: 140,
+      }),
+    ).toBe('1–25 de 140')
+  })
+
+  test('writes text and numbers alike', () => {
+    expect(
+      formatCollectionViewText('{label} ({count})', {
+        label: 'Status',
+        count: 2,
+      }),
+    ).toBe('Status (2)')
+  })
+
+  test('leaves a template without names as it is', () => {
+    expect(formatCollectionViewText('Nenhum registro', { count: 1 })).toBe(
+      'Nenhum registro',
+    )
+  })
+})
+
+describe('pluralCollectionViewText', () => {
+  const text = { one: 'um caso', other: 'varios casos' }
+
+  test('follows the plural rules of the locale for every count', () => {
+    for (const locale of ['pt-BR', 'en']) {
+      const rules = new Intl.PluralRules(locale)
+      for (const count of [0, 1, 2, 5, 21]) {
+        const form = rules.select(count) === 'one' ? 'one' : 'other'
+        expect(pluralCollectionViewText(text, count, locale)).toBe(text[form])
+      }
+    }
+  })
+
+  test('uses the singular form for one in English and the plural for zero', () => {
+    expect(pluralCollectionViewText(text, 1, 'en')).toBe('um caso')
+    expect(pluralCollectionViewText(text, 0, 'en')).toBe('varios casos')
+  })
+
+  test('writes the count in the chosen form', () => {
+    const counted = { one: '{count} caso', other: '{count} casos' }
+    expect(pluralCollectionViewText(counted, 1, 'en')).toMatch(/caso$/)
+    expect(pluralCollectionViewText(counted, 3, 'en')).toMatch(/casos$/)
+  })
+})
