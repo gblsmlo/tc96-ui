@@ -92,13 +92,13 @@ const startsWith = (text: string) =>
 
 const titleOf = (id: string) => {
   const entry = entries.find((candidate) => candidate.id === id)
-  if (!entry) throw new Error(`The fixture has no entry ${id}.`)
+  if (!entry) throw new globalThis.Error(`The fixture has no entry ${id}.`)
   return entry.title
 }
 
 const areaLabelOf = (id: string) => {
   const area = entryCatalogs.areas.find((candidate) => candidate.id === id)
-  if (!area) throw new Error(`The fixture has no area ${id}.`)
+  if (!area) throw new globalThis.Error(`The fixture has no area ${id}.`)
   return area.label
 }
 
@@ -116,6 +116,7 @@ const closeMenus = async () => {
 }
 
 const openDisplay = async (container: HTMLElement) => {
+  await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
   await userEvent.click(
     within(container).getByRole('button', {
       name: startsWith(labels.viewSettings.display),
@@ -226,6 +227,12 @@ const scopedParts = defineCollectionParts(scopedView, {
   cells: entriesParts.cells,
   icons: entriesParts.icons,
 })
+
+const titledView = (title: string) =>
+  defineCollectionView({
+    ...entriesView,
+    texts: { ...entriesView.texts, title },
+  })
 
 const pagedArgs = { pageCount: 3, pageSize: 8, total: 24 }
 
@@ -402,13 +409,17 @@ export const PageChange: Story = {
   args: { ...pagedArgs, onAction, onStateChange },
   play: async ({ canvasElement }) => {
     clearReports()
+    const footer = canvasElement.querySelector<HTMLElement>(
+      '[data-slot="collection-pagination"]',
+    )
+    if (!footer)
+      throw new globalThis.Error('The collection has no pagination footer.')
+    const range = within(footer)
     const pagination = within(
-      within(canvasElement).getByRole('navigation', {
-        name: labels.collection.pagination,
-      }),
+      range.getByRole('navigation', { name: labels.collection.pagination }),
     )
     await expect(
-      pagination.getByText(
+      range.getByText(
         fill(labels.collection.pageRange, { first: 1, last: 8, total: 24 }),
       ),
     ).toBeVisible()
@@ -422,7 +433,7 @@ export const PageChange: Story = {
     )
     await expect(onAction).not.toHaveBeenCalled()
     await expect(
-      await pagination.findByText(
+      await range.findByText(
         fill(labels.collection.pageRange, { first: 9, last: 16, total: 24 }),
       ),
     ).toBeVisible()
@@ -485,10 +496,19 @@ export const RetryError: Story = {
   render: (args) => (
     <>
       <section aria-label="With handler">
-        <CollectionView {...args} error />
+        <CollectionView
+          {...args}
+          definition={titledView('Com tratador')}
+          error
+        />
       </section>
       <section aria-label="Without handler">
-        <CollectionView {...args} error onAction={undefined} />
+        <CollectionView
+          {...args}
+          definition={titledView('Sem tratador')}
+          error
+          onAction={undefined}
+        />
       </section>
     </>
   ),
@@ -527,19 +547,38 @@ export const StatesRender: Story = {
   render: (args) => (
     <>
       <section aria-label="Loading">
-        <CollectionView {...args} pending records={[]} />
+        <CollectionView
+          {...args}
+          definition={titledView('Carregando')}
+          pending
+          records={[]}
+        />
       </section>
       <section aria-label="Empty">
-        <CollectionView {...args} records={[]} />
+        <CollectionView
+          {...args}
+          definition={titledView('Vazia')}
+          records={[]}
+        />
       </section>
       <section aria-label="Filtered">
-        <CollectionView {...args} filtered records={[]} />
+        <CollectionView
+          {...args}
+          definition={titledView('Filtrada')}
+          filtered
+          records={[]}
+        />
       </section>
       <section aria-label="Failed">
-        <CollectionView {...args} error />
+        <CollectionView {...args} definition={titledView('Falhou')} error />
       </section>
       <section aria-label="English">
-        <CollectionView {...args} locale="en" records={[]} />
+        <CollectionView
+          {...args}
+          definition={titledView('Inbox')}
+          locale="en"
+          records={[]}
+        />
       </section>
     </>
   ),
@@ -556,12 +595,12 @@ export const StatesRender: Story = {
       await expect(row.closest('[aria-busy="true"]')).not.toBeNull()
     }
     await expect(
-      within(canvas.getByRole('region', { name: 'Empty' })).getByText(
+      await within(canvas.getByRole('region', { name: 'Empty' })).findByText(
         labels.viewStatus.empty,
       ),
     ).toBeVisible()
     await expect(
-      within(canvas.getByRole('region', { name: 'Filtered' })).getByText(
+      await within(canvas.getByRole('region', { name: 'Filtered' })).findByText(
         labels.viewStatus.emptyFiltered,
       ),
     ).toBeVisible()
@@ -569,7 +608,7 @@ export const StatesRender: Story = {
       within(canvas.getByRole('region', { name: 'Failed' })).getByRole('alert'),
     ).toBeVisible()
     await expect(
-      within(canvas.getByRole('region', { name: 'English' })).getByText(
+      await within(canvas.getByRole('region', { name: 'English' })).findByText(
         englishLabels.viewStatus.empty,
       ),
     ).toBeVisible()
@@ -650,7 +689,13 @@ export const SavedViewTrip: Story = {
 
 export const SavedViewMenu: Story = {
   tags: ['!dev', '!autodocs'],
-  args: savedViewArgs,
+  args: {
+    ...savedViewArgs,
+    defaultState: {
+      savedViewId: 'legal-open',
+      sort: { direction: 'asc', id: 'oldest' },
+    },
+  },
   play: async ({ canvasElement }) => {
     const current = savedEntryViews[0].label
     const other = savedEntryViews[1]
@@ -701,6 +746,7 @@ export const SavedViewMenu: Story = {
     }
 
     clearReports()
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
     const display = await openDisplay(canvasElement)
     await userEvent.click(
       display.getByRole('menuitem', {

@@ -71,6 +71,7 @@ function expectedTexts(labels: VocabularyLabels) {
     savePreference: viewSettings.savePreference,
     reset: viewSettings.reset,
     noGrouping: viewSettings.noGrouping,
+    anyValue: viewSettings.anyValue,
     showAllColumns: viewSettings.showAllColumns,
     filterCount: viewSettings.filterCount,
     viewList: viewSwitcher.trigger,

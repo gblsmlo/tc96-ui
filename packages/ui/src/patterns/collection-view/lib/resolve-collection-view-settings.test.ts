@@ -155,6 +155,20 @@ describe('resolveCollectionViewSettings: items', () => {
     expect(itemOf(full, 'filter:status')?.kind).toBe('single')
   })
 
+  test('gives a single filter item the any-value choice and a null default', () => {
+    for (const locale of ['pt-BR', 'en']) {
+      const texts = resolveCollectionViewTexts(full, locale)
+      const schema = schemaOf(full, locale)
+      const status = schema.sections
+        .flatMap((section) => section.items)
+        .find((item) => item.id === 'filter:status')
+      expect(status && status.kind !== 'toggle' && status.allLabel).toBe(
+        texts.anyValue,
+      )
+      expect(schema.defaults['filter:status']).toBeNull()
+    }
+  })
+
   test('labels a filter item with the filter label', () => {
     expect(itemOf(full, 'filter:status')?.label).toBe('Status')
     expect(itemOf(full, 'filter:tag')?.label).toBe('Tag')
@@ -216,7 +230,7 @@ describe('resolveCollectionViewSettings: columns and texts', () => {
 
   test('starts every item at the value of the initial state', () => {
     for (const definition of [full, sortsOnly]) {
-      expect(schemaOf(definition).defaults).toEqual(
+      expect<unknown>(schemaOf(definition).defaults).toEqual(
         collectionViewSettingsValue(
           definition as Wide,
           initialCollectionViewState(definition as Wide),

@@ -70,7 +70,7 @@ const state: State = {
 const settingsValue = {
   sort: 'newest',
   groupBy: 'owner',
-  columns: ['title', 'owner'],
+  columns: ['owner'],
   'filter:status': 'open',
   'filter:tag': ['ui'],
 }
@@ -185,13 +185,13 @@ describe('changeFromViewSettings: the columns', () => {
   test('a field toggle becomes a visibleColumns change with the columns left', () => {
     expect(
       change(
-        { ...settingsValue, columns: ['title'] },
+        { ...settingsValue, columns: [] },
         { reason: 'item', id: 'columns' },
       ),
     ).toEqual({ type: 'visibleColumns', visibleColumns: ['title'] })
     expect(
       change(
-        { ...settingsValue, columns: ['title', 'owner', 'amount'] },
+        { ...settingsValue, columns: ['owner', 'amount'] },
         { reason: 'item', id: 'columns' },
       ),
     ).toEqual({
@@ -203,7 +203,7 @@ describe('changeFromViewSettings: the columns', () => {
   test('show all becomes a visibleColumns change with every column shown', () => {
     expect(
       change(
-        { ...settingsValue, columns: ['title', 'owner', 'amount'] },
+        { ...settingsValue, columns: ['owner', 'amount'] },
         { reason: 'showAll', id: 'columns' },
       ),
     ).toEqual({
@@ -217,11 +217,11 @@ describe('changeFromViewSettings: one change per gesture', () => {
   test('never reports more than one change object and does not write to its input', () => {
     const next = Object.freeze({
       ...settingsValue,
-      columns: Object.freeze(['title']),
+      columns: Object.freeze(['owner']),
     })
     const result = change(next, { reason: 'item', id: 'columns' })
     expect(Array.isArray(result)).toBe(false)
-    expect(next.columns).toEqual(['title'])
+    expect(next.columns).toEqual(['owner'])
   })
 })
 
@@ -230,7 +230,7 @@ describe('collectionViewSettingsValue', () => {
     const value = collectionViewSettingsValue(definition, state)
     expect(value.sort).toBe('newest')
     expect(value.groupBy).toBe('owner')
-    expect(value.columns).toEqual(['title', 'owner'])
+    expect(value.columns).toEqual(['owner'])
     expect(value['filter:status']).toBe('open')
     expect(value['filter:tag']).toEqual(['ui'])
   })
