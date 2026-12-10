@@ -9,7 +9,7 @@ export const defaultInboxLabels: InboxLabels = {
     open: 'Abrir',
   },
   allCategories: 'Todos',
-  allKinds: 'Todos os motivos',
+  allKinds: 'Todos',
   allReadStates: 'Todas',
   anyDate: 'Qualquer data',
   categories: {

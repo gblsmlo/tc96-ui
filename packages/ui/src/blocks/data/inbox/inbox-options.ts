@@ -86,7 +86,8 @@ export const inboxKindIcons = {
 } as const satisfies Record<InboxKind, Icon>
 
 export const inboxDueToneClasses = {
-  attention: 'text-warning-foreground',
+  attention:
+    'text-warning-foreground in-data-[state=selected]:text-[color-mix(in_srgb,var(--warning-foreground)_90%,var(--foreground))]',
   error: 'font-medium text-destructive-foreground',
   neutral: undefined,
 } as const satisfies Record<InboxDueTone, string | undefined>

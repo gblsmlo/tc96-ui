@@ -52,7 +52,7 @@ export const entries: InboxFixtureEntry[] = [
     title: 'Revisar minuta do contrato social da Padaria Trigo Bom',
   },
   {
-    due: { label: 'Data fatal 25 nov. · hoje', tone: 'attention' },
+    due: { label: '25 nov. · hoje', tone: 'attention' },
     id: 'inb-02',
     kind: 'deadline-fatal',
     minutesAgo: 18,
@@ -76,7 +76,7 @@ export const entries: InboxFixtureEntry[] = [
     title: 'Intimação no processo 0812345-67.2026.8.26.0100',
   },
   {
-    due: { label: 'Data fatal 24 nov. · venceu', tone: 'error' },
+    due: { label: '24 nov. · venceu', tone: 'error' },
     id: 'inb-04',
     kind: 'deadline-at-risk',
     minutesAgo: 64,
@@ -124,7 +124,7 @@ export const entries: InboxFixtureEntry[] = [
     title: 'Captura de publicações do TJSP interrompida',
   },
   {
-    due: { label: 'Data interna 28 nov. · em 3 dias', tone: 'neutral' },
+    due: { label: '28 nov. · em 3 dias', tone: 'neutral' },
     id: 'inb-08',
     kind: 'deadline-internal',
     minutesAgo: 1510,
@@ -136,7 +136,7 @@ export const entries: InboxFixtureEntry[] = [
     title: 'Apelação na ação revisional de aluguel',
   },
   {
-    due: { label: 'Data fatal 2 dez. · em 7 dias', tone: 'neutral' },
+    due: { label: '2 dez. · em 7 dias', tone: 'neutral' },
     id: 'inb-09',
     kind: 'deadline-stalled',
     minutesAgo: 2900,
@@ -184,7 +184,7 @@ export const entries: InboxFixtureEntry[] = [
     title: 'Conclusos para decisão no processo 0023456-90.2026.5.02.0011',
   },
   {
-    due: { label: 'Data fatal 20 nov. · venceu', tone: 'error' },
+    due: { label: '20 nov. · venceu', tone: 'error' },
     id: 'inb-13',
     kind: 'deadline-fatal',
     minutesAgo: 13000,

@@ -32,7 +32,7 @@ export function createInboxColumns(
       ),
       enableSorting: false,
       header: () => <span className="sr-only">{labels.columns.read}</span>,
-      size: 40,
+      size: 44,
     },
     {
       ...column('entry'),
