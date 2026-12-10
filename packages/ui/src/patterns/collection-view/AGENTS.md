@@ -1,6 +1,6 @@
 # CollectionView
 
-One collection screen driven by data: the consumer hands `CollectionView` a definition (what the screen offers), a parts map (cells, icons, slots) and one page of records, and the pattern mounts the frame, the toolbar with the view switcher and the display menu, the table, the selection bar, the pagination and the loading, empty and error states from the existing collection patterns. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. Only the `datatable` layout renders in this version; the other layouts are typed and not drawn.
+One collection screen driven by data: the consumer hands `CollectionView` a definition (what the screen offers), a parts map (cells, icons, slots) and one page of records, and the pattern mounts the frame, the toolbar with the view switcher and the display menu, the layout in `state.layout`, the selection bar, the pagination and the loading, empty and error states from the existing collection patterns. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `list` and `gallery` layouts; `kanban`, `calendar` and `datagrid` are typed and not drawn, and a state on one of them throws in the outlet.
 
 ## Map
 
@@ -19,9 +19,9 @@ Import direction: `composition/` → `components/` → `hooks/` → `lib/` → `
 ## Dependents
 
 - `patterns/index.ts` re-exports `collection-view/index`.
-- The folder imports by file path: `collection/composition/collection-frame`, `collection/composition/collection-layout-outlet`, `collection/shared/hooks/use-latest-callback`, `collection/store/collection-provider`, `collection/types/layout` and `collection/types/collection`; `data-table/use-data-table`, `data-table/data-table-select-column` and `data-table/data-table-features`; `toolbar/components/collection-toolbar` and `collection-toolbar-heading`; `view-settings` (`components` barrel, `components/view-settings-icons`, `lib/view-settings-schema`); `view-switcher` (`components` barrel, `lib/view-switcher-schema`); `action-bar/components/action-bar`; `collection-pagination/components/collection-pagination`; `surfaces/state/composition/state-surface/state-surface`. Renaming or moving one of these breaks this folder.
+- The folder imports by file path: `collection/composition/collection-frame`, `collection/composition/collection-layout-outlet`, `collection/shared/components/selection-actions`, `collection/shared/hooks/use-latest-callback`, `collection/store/collection-provider`, `collection/types/layout` and `collection/types/collection`; `data-table/use-data-table`, `data-table/data-table-select-column` and `data-table/data-table-features`; `toolbar/components/collection-toolbar` and `collection-toolbar-heading`; `view-settings` (`components` barrel, `components/view-settings-icons`, `lib/view-settings-schema`); `view-switcher` (`components` barrel, `lib/view-switcher-schema`); `action-bar/components/action-bar`; `collection-pagination/components/collection-pagination`; `surfaces/state/composition/state-surface/state-surface`. Renaming or moving one of these breaks this folder.
 - `collection/types/layout.ts` (`CollectionLayout`, `CollectionDensity`) is the only file outside the folder that `core.ts` reaches. Adding an import to it breaks the React-free rule.
-- `lib/vocabulary.ts` owns every default text and the view layout names this folder shows (`collection`, `collectionCount`, `viewLayout`, `viewSettings`, `viewStatus`, `viewSwitcher`). Its `viewLayout` keys must equal `CollectionLayout`.
+- `lib/vocabulary.ts` owns every default text and the view layout names this folder shows (`collection`, `collectionCount`, `viewLayout`, `viewSettings`, `viewStatus`, `viewSwitcher`). Its `viewLayout` keys must equal `CollectionLayout`, and its `viewSettingsIcons` must hold `table`, `list` and `gallery`, the icons of the layout tabs.
 
 ## Invariants
 
@@ -31,14 +31,16 @@ Reporting:
 - Selection is one page: `page`, `view`, `savedView`, `sort`, `filter`, `clearFilters`, `resetSettings`, `search` and `groupBy` clear `selectedIds` in the same state they return, and report only their own change. `layout`, `collapseGroup`, `visibleColumns`, `density` and `select` keep it. A gesture that changes nothing returns the same object and keeps the selection. The selection bar, `max` and the run ids count only selected ids whose record is in `records`, and a checkbox change reports only such ids.
 - A saved-view operation, the save preference action, opening a record and retry report once through `onAction` and never call `onStateChange`. Choosing a saved view is a state change (`savedView`).
 - The selection run is the one gesture on both channels, in this order: `onStateChange` with `select` and `cause: 'action'` and no ids, then `onAction({ type: 'run', ... })`. An action added by `extendCollectionView` (listed in `__added.actions`) is routed to `actions[id]({ ids, choice })` and never to `onAction`.
-- Opening a record needs `onAction`: without it no row has an open button. A record that fails `record.openWhen` renders no open button.
+- Opening a record needs `onAction`: without it no table row has an open button. A record that fails `record.openWhen` renders no open button in the table. A list or gallery renderer draws its own open trigger and reports `open` through `report`; it is not told whether `onAction` is passed or whether the record passes `openWhen`, so it checks the record's own fields.
+- The layout tabs of the display menu are the declared layouts this version draws, shown only from two; picking one reports one `layout` change, which keeps view, filters, sort, search, selection and page. The grouping item is hidden in the list and gallery tabs, which draw no groups; the state keeps `groupBy`, so the table regroups when it comes back.
 
 Rendering:
 
-- Records render in the order given: the table's own sorting, filtering and pagination are off, and its selection, column visibility and collapsed groups are controlled from the state. Grouping only wraps consecutive rows that share a group.
+- Records render in the order given: the table's own sorting, filtering and pagination are off, and its selection, column visibility and collapsed groups are controlled from the state. Grouping only wraps consecutive rows that share a group, and only in the table: the list is always flat.
+- The list and the gallery render each record through `parts.records.list` and `parts.records.gallery`, with the props of a cell plus `selected` and `visibleColumns`. A renderer cannot change the selection: the record props carry no toggle. The selection bar still shows in both, from the same table instance, so a selection kept from the table can be run or cleared. It follows the layout on screen (a deferred `state.layout`), not the state, so it never shows beside the table's own bar while the next layout's code loads.
 - The state keeps option ids (`groupBy`, `collapsedGroupIds`); the table keys its groups by the label it shows. `lib/group-labels.ts` maps both ways, and two options with the same label share the first one's id.
 - `error` replaces the body and the footer with the error surface and keeps the toolbar and the `beforeRecords` slot. The retry button always renders: with no `onAction` the click does nothing. `error` wins over `pending` and `records`: the order is error, then skeleton rows, then the reload notice, then the empty message.
-- `pending` with records on screen reloads them in place; `pending` without records draws the table's own skeleton rows from each column's `loading` shape.
+- `pending` with records on screen reloads them in place; `pending` without records draws the active layout's own skeleton (the table's from each column's `loading` shape).
 - The footer renders the pagination only when the definition sets `pagination` and `pageCount` is passed.
 - The frame is named (`region` and the table's `aria-label`) only when `texts.title` is set.
 
@@ -54,11 +56,12 @@ Identifiers:
 
 ## Styling
 
-No COSS style is overridden here, so the folder has no override exception. The pattern sets layout classes only: the frame is `h-full gap-4` and the body a flex column. Cells and slots are the consumer's.
+No COSS style is overridden here, so the folder has no override exception. The pattern sets layout classes only: the frame is `h-full gap-4`, the body a flex column, and the layout sits in a `relative` flex column that positions the list and gallery selection bar. Cells, record renderers and slots are the consumer's.
 
 | Attribute | Where |
 | --- | --- |
-| `data-slot="collection-view-body"` | the wrapper of the table and the footer, shown unless `error` |
+| `data-slot="collection-view-body"` | the wrapper of the layout and the footer, shown unless `error` |
+| `data-slot="collection-view-selection-actions"` | the selection bar floating over the bottom of the list or the gallery, while records are selected |
 
 All other `data-slot` and `data-*` attributes come from the patterns mounted inside.
 
