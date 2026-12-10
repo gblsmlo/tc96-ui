@@ -2,7 +2,6 @@ import {
   type InboxCategory,
   type InboxEntry,
   type InboxKind,
-  type InboxOriginColors,
   type InboxReadFilter,
   type InboxReceivedFilter,
   type InboxSort,
@@ -29,14 +28,6 @@ export interface InboxPage {
 }
 
 export const pageSize = 6
-
-export const originColors: InboxOriginColors = {
-  deadline: 'var(--color-orange-700)',
-  monitoring: 'var(--color-slate-500)',
-  movement: 'var(--color-teal-700)',
-  publication: 'var(--color-violet-600)',
-  task: 'var(--color-blue-600)',
-}
 
 export const entries: InboxFixtureEntry[] = [
   {

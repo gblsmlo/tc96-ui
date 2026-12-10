@@ -2,12 +2,14 @@ import type { DataTableColumnDef } from '@tc96/ui/patterns/data-table/data-table
 import { createDataTableSelectColumn } from '@tc96/ui/patterns/data-table/data-table-select-column'
 import type { DataCollectionSkeletonCell } from '../shared/collection/data-collection-loading'
 import {
+  InboxAreaField,
   InboxDueField,
   InboxEntryField,
   type InboxFieldContext,
   InboxReadField,
   InboxReceivedField,
 } from './inbox-fields'
+import { inboxCategoryOf } from './inbox-options'
 import type { InboxEntry } from './types'
 
 export function createInboxColumns(
@@ -18,6 +20,10 @@ export function createInboxColumns(
     header: labels.columns[id],
     id,
     meta: { label: labels.columns[id] },
+  })
+  const growColumn = (id: keyof typeof labels.columns) => ({
+    ...column(id),
+    meta: { grow: true, label: labels.columns[id] },
   })
 
   return [
@@ -40,10 +46,18 @@ export function createInboxColumns(
       cell: ({ row }) => (
         <InboxEntryField context={context} entry={row.original} />
       ),
-      size: 360,
+      size: 420,
     },
     {
-      ...column('origin'),
+      ...growColumn('area'),
+      accessorFn: (entry) => labels.categories[inboxCategoryOf(entry.kind)],
+      cell: ({ row }) => (
+        <InboxAreaField context={context} entry={row.original} />
+      ),
+      size: 160,
+    },
+    {
+      ...growColumn('origin'),
       accessorFn: (entry) => labels.origins[entry.origin],
       cell: ({ row }) => (
         <span className="whitespace-nowrap">
@@ -53,7 +67,7 @@ export function createInboxColumns(
       size: 140,
     },
     {
-      ...column('reason'),
+      ...growColumn('reason'),
       accessorFn: (entry) => entry.reason,
       cell: ({ row }) => (
         <span className="block max-w-80 truncate text-muted-foreground">
@@ -63,7 +77,7 @@ export function createInboxColumns(
       size: 220,
     },
     {
-      ...column('due'),
+      ...growColumn('due'),
       accessorFn: (entry) => entry.due?.label ?? null,
       cell: ({ row }) => (
         <InboxDueField context={context} entry={row.original} />
@@ -71,7 +85,7 @@ export function createInboxColumns(
       size: 180,
     },
     {
-      ...column('received'),
+      ...growColumn('received'),
       accessorFn: (entry) => entry.received,
       cell: ({ row }) => (
         <InboxReceivedField context={context} entry={row.original} />
@@ -84,7 +98,8 @@ export function createInboxColumns(
 export const inboxColumnSkeletons: Readonly<
   Record<string, DataCollectionSkeletonCell>
 > = {
-  entry: 'avatar',
+  entry: 'title',
+  area: 'avatar',
   origin: 'text',
   reason: 'text',
   due: 'text',
