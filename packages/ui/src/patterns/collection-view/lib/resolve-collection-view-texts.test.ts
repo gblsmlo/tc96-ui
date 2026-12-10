@@ -58,7 +58,9 @@ function expectedTexts(labels: VocabularyLabels) {
   return {
     loading: viewStatus.loadingRow,
     empty: viewStatus.empty,
+    emptyColumn: viewStatus.emptyColumn,
     emptyFiltered: viewStatus.emptyFiltered,
+    emptyGroup: viewStatus.emptyGroup,
     errorTitle: viewStatus.errorTitle,
     errorDescription: viewStatus.errorDescription,
     retry: viewStatus.retry,
@@ -71,6 +73,7 @@ function expectedTexts(labels: VocabularyLabels) {
     savePreference: viewSettings.savePreference,
     reset: viewSettings.reset,
     noGrouping: viewSettings.noGrouping,
+    noGroupValue: collection.noGroupValue,
     anyValue: viewSettings.anyValue,
     showAllColumns: viewSettings.showAllColumns,
     filterCount: viewSettings.filterCount,

@@ -75,7 +75,12 @@ const nothing = {
 
 const layered = {
   ...full,
-  layouts: { datatable: true, list: true, gallery: true },
+  layouts: {
+    datatable: true,
+    list: true,
+    gallery: true,
+    kanban: { groupBy: 'owner' },
+  },
 } as const satisfies CollectionViewInput
 
 type Wide = typeof full
@@ -262,27 +267,29 @@ describe('resolveCollectionViewSettings: layout tabs', () => {
       ['datatable', 'Table'],
       ['list', 'List'],
       ['gallery', 'Gallery'],
+      ['kanban', 'Kanban'],
     ])
     expect((schema.defaults as { mode?: string }).mode).toBe('datatable')
   })
 
   test('offers no tab for a single drawn layout or a layout it does not draw', () => {
-    const withKanban = {
+    const withCalendar = {
       ...full,
-      layouts: { datatable: true, kanban: { groupBy: 'owner' } },
+      layouts: { datatable: true, calendar: true },
     } as const satisfies CollectionViewInput
     expect(schemaOf(full).modes).toBeUndefined()
-    expect(schemaOf(withKanban).modes).toBeUndefined()
+    expect(schemaOf(withCalendar).modes).toBeUndefined()
   })
 
   test('hides the grouping in the layouts that draw no groups', () => {
     const schema = schemaOf(layered)
-    const idsIn = (mode: 'datatable' | 'gallery' | 'list') =>
+    const idsIn = (mode: 'datatable' | 'gallery' | 'kanban' | 'list') =>
       resolveViewSettingsLayout(schema, mode as never).sections.flatMap(
         (section) => section.items.map((item) => item.id),
       )
     expect(idsIn('datatable')).toContain('groupBy')
-    expect(idsIn('list')).not.toContain('groupBy')
+    expect(idsIn('list')).toContain('groupBy')
+    expect(idsIn('kanban')).toContain('groupBy')
     expect(idsIn('gallery')).not.toContain('groupBy')
     expect(idsIn('gallery')).toContain('sort')
   })

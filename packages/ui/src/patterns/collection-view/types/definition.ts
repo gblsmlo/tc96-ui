@@ -104,7 +104,9 @@ export interface CollectionViewTexts {
   readonly create: string
   readonly display: string
   readonly empty: string
+  readonly emptyColumn: string
   readonly emptyFiltered: string
+  readonly emptyGroup: string
   readonly errorDescription: string
   readonly errorTitle: string
   readonly expandGroup: string
@@ -116,6 +118,7 @@ export interface CollectionViewTexts {
   readonly layouts: { readonly [L in CollectionLayout]: string }
   readonly loading: string
   readonly nextPage: string
+  readonly noGroupValue: string
   readonly noGrouping: string
   readonly openRecord: string
   readonly pageRange: string

@@ -10,6 +10,7 @@ import type {
 } from '../types/state'
 import { filterOptionIds } from './filter-option-ids'
 import { initialCollectionViewState } from './initial-collection-view-state'
+import { kanbanGroupBy } from './kanban-group-by'
 
 type State = CollectionViewState
 type Change = CollectionViewChange
@@ -127,17 +128,6 @@ function dropUnofferedFilters(
   return next
 }
 
-function kanbanGroupBy(
-  definition: CollectionViewInput,
-  layout: State['layout'],
-  groupBy: State['groupBy'],
-): State['groupBy'] {
-  const kanban = definition.layouts.kanban
-  return layout === 'kanban' && groupBy === null && kanban !== undefined
-    ? kanban.groupBy
-    : groupBy
-}
-
 function reduce(
   definition: CollectionViewInput,
   state: State,
@@ -212,14 +202,11 @@ function reduce(
     case 'search':
       if (change.search === state.search) return state
       return { ...state, search: change.search, page: 1 }
-    case 'groupBy':
-      if (change.groupBy === state.groupBy) return state
-      return {
-        ...state,
-        groupBy: change.groupBy,
-        collapsedGroupIds: [],
-        page: 1,
-      }
+    case 'groupBy': {
+      const groupBy = kanbanGroupBy(definition, state.layout, change.groupBy)
+      if (groupBy === state.groupBy) return state
+      return { ...state, groupBy, collapsedGroupIds: [], page: 1 }
+    }
     case 'collapseGroup': {
       const collapsed = state.collapsedGroupIds.includes(change.groupId)
       if (collapsed === change.collapsed) return state
