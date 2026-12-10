@@ -7,20 +7,32 @@
       "from": "@tc96/ui/blocks/data/tasks"
     },
     {
-      "id": "ActionBar",
+      "id": "CollectionView",
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "CollectionPagination",
+      "id": "ListRow",
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "CollectionToolbar",
+      "id": "DateProperty",
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "ViewSettingsMenu",
+      "id": "PeopleProperty",
       "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "SelectProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "TagsProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/ui/menu"
     },
     {
       "id": "Button",
@@ -30,33 +42,51 @@
   "edges": [
     {
       "parent": "Tasks",
-      "child": "ActionBar",
+      "child": "CollectionView",
       "slot": "children",
       "cardinality": "one"
     },
     {
       "parent": "Tasks",
-      "child": "CollectionPagination",
+      "child": "ListRow",
       "slot": "children",
-      "cardinality": "one"
+      "cardinality": "many"
     },
     {
       "parent": "Tasks",
-      "child": "CollectionToolbar",
+      "child": "DateProperty",
       "slot": "children",
-      "cardinality": "one"
+      "cardinality": "many"
     },
     {
       "parent": "Tasks",
-      "child": "ViewSettingsMenu",
+      "child": "PeopleProperty",
       "slot": "children",
-      "cardinality": "one"
+      "cardinality": "many"
+    },
+    {
+      "parent": "Tasks",
+      "child": "SelectProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Tasks",
+      "child": "TagsProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Tasks",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "many"
     },
     {
       "parent": "Tasks",
       "child": "Button",
       "slot": "children",
-      "cardinality": "one"
+      "cardinality": "many"
     }
   ],
   "reference": "blocks-data-tasks--default"

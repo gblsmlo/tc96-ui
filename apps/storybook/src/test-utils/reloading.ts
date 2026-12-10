@@ -57,7 +57,7 @@ export async function expectBulkActionsDisabled(
 export async function expectSkeletonWhilePending(canvasElement: HTMLElement) {
   const collection = await waitFor(() => {
     const node = canvasElement.querySelector<HTMLElement>(
-      '[data-slot="data-collection"]',
+      '[data-slot="data-collection"], [data-slot="collection-view-body"]',
     )
     if (!node) throw new Error('The collection is not on screen while pending')
     return node

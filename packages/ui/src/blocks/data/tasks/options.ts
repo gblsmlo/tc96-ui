@@ -1,83 +1,40 @@
-import { dataPriorities } from '../shared/properties/data-priority'
 import type {
-  TasksColumnId,
-  TasksFilterId,
-  TasksGroupBy,
-  TasksKanbanGroupBy,
-  TasksListMode,
-  TasksMode,
-  TasksPriorityFilter,
+  TasksCreateOption,
+  TasksPriority,
+  TasksPriorityChoice,
   TasksSort,
-  TasksSortDirection,
   TasksStatus,
-  TasksTableMode,
 } from './types'
 
-export const tasksModes: readonly TasksMode[] = ['list', 'kanban', 'datatable']
-
-export const tasksListModes: readonly TasksListMode[] = ['list', 'kanban']
-
-export const tasksTableModes: readonly TasksTableMode[] = [
-  'datatable',
-  'kanban',
-]
-
-export const tasksStatuses: readonly TasksStatus[] = [
+export const tasksStatuses = [
   'todo',
   'in-progress',
   'done',
   'canceled',
-]
+] as const satisfies readonly TasksStatus[]
 
-export const tasksPriorityFilters: readonly TasksPriorityFilter[] = [
-  ...dataPriorities,
+export const tasksPriorities = [
+  'urgent',
+  'high',
+  'medium',
+  'low',
+] as const satisfies readonly TasksPriority[]
+
+export const tasksPriorityChoices = [
+  ...tasksPriorities,
   'none',
-]
+] as const satisfies readonly TasksPriorityChoice[]
 
-export const tasksSorts: readonly TasksSort[] = [
+export const tasksSorts = [
   'due',
   'updated',
   'priority',
   'title',
   'kind',
-]
+] as const satisfies readonly TasksSort[]
 
-export const tasksDefaultSortDirection = {
-  due: 'asc',
-  priority: 'desc',
-  kind: 'asc',
-  title: 'asc',
-  updated: 'desc',
-} as const satisfies Record<TasksSort, TasksSortDirection>
-
-export const tasksGroupBys: readonly TasksGroupBy[] = [
-  'priority',
-  'status',
-  'kind',
-]
-
-export const tasksKanbanGroupBys: readonly TasksKanbanGroupBy[] = [
-  'priority',
-  'status',
-]
-
-export const tasksFilterIds: readonly TasksFilterId[] = [
-  'status',
-  'priority',
-  'assignee',
-  'kind',
-]
-
-export const tasksColumnIds: readonly TasksColumnId[] = [
-  'title',
-  'status',
-  'priority',
-  'tags',
-  'due',
-  'kind',
-  'assignees',
-  'creator',
-  'updated',
-]
-
-export const tasksNoGroup = 'none' as const
+export const tasksCreateOptions = [
+  'task',
+  'checklist',
+  'from-template',
+] as const satisfies readonly TasksCreateOption[]
