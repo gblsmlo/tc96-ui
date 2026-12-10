@@ -36,6 +36,31 @@ function sourceFiles(dir: string): string[] {
   })
 }
 
+const jsxTextProps = new Set([
+  'title',
+  'description',
+  'label',
+  'aria-label',
+  'placeholder',
+])
+
+const sentenceLike = /[A-Z][a-z]+ /
+
+function jsxStringOf(
+  initializer: ts.JsxAttributeValue | undefined,
+): string | undefined {
+  if (initializer === undefined) return undefined
+  if (ts.isStringLiteral(initializer)) return initializer.text
+  if (!ts.isJsxExpression(initializer) || !initializer.expression) {
+    return undefined
+  }
+  const { expression } = initializer
+  return ts.isStringLiteral(expression) ||
+    ts.isNoSubstitutionTemplateLiteral(expression)
+    ? expression.text
+    : undefined
+}
+
 function offendersIn(fileName: string, text: string): string[] {
   const kind = fileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
   const source = ts.createSourceFile(
@@ -52,12 +77,30 @@ function offendersIn(fileName: string, text: string): string[] {
   }
   const visit = (node: ts.Node) => {
     if (
+      ts.isImportDeclaration(node) ||
+      ts.isExportDeclaration(node) ||
+      ts.isLiteralTypeNode(node)
+    ) {
+      return
+    }
+    if (
+      ts.isJsxAttribute(node) &&
+      jsxTextProps.has(node.name.getText(source))
+    ) {
+      const text = jsxStringOf(node.initializer)
+      if (text !== undefined && text.trim() !== '') {
+        report(node, `string in the ${node.name.getText(source)} prop: ${text}`)
+      }
+    }
+    if (
       ts.isStringLiteral(node) ||
       ts.isNoSubstitutionTemplateLiteral(node) ||
       ts.isTemplateHead(node)
     ) {
       if (vocabularyValues.has(node.text)) {
         report(node, `vocabulary text written as a literal: ${node.text}`)
+      } else if (sentenceLike.test(node.text)) {
+        report(node, `sentence written as a literal: ${node.text}`)
       }
     } else if (ts.isJsxText(node) && node.text.trim() !== '') {
       report(node, `JSX text: ${node.text.trim()}`)
@@ -82,6 +125,70 @@ describe('default texts come from the vocabulary', () => {
     )
     expect(offenders).toHaveLength(4)
     expect(offenders.some((line) => line.includes('JSX text'))).toBe(true)
+  })
+
+  test('the scan flags a sentence that is not in the vocabulary', () => {
+    const offenders = offendersIn(
+      'sample.ts',
+      [
+        `const a = 'Algo deu errado ao carregar'`,
+        `const b = \`Nothing here yet\``,
+        `const c = \`Something went wrong \${x}\``,
+      ].join('\n'),
+    )
+    expect(offenders).toHaveLength(3)
+    expect(
+      offenders.every((line) => line.includes('sentence written as a literal')),
+    ).toBe(true)
+  })
+
+  test('the scan flags a string passed to a text prop of JSX', () => {
+    const offenders = offendersIn(
+      'sample.tsx',
+      [
+        'const a = <Surface title="ok" />',
+        `const b = <Surface description={'ok'} />`,
+        'const c = <Surface label={`ok`} />',
+        'const d = <Surface aria-label="ok" />',
+        'const e = <Input placeholder="ok" />',
+      ].join('\n'),
+    )
+    expect(offenders).toHaveLength(5)
+    expect(offenders.every((line) => line.includes('prop:'))).toBe(true)
+  })
+
+  test('the scan lets a text prop take a value and other props take strings', () => {
+    expect(
+      offendersIn(
+        'sample.tsx',
+        [
+          'const a = <Surface title={texts.title} label={label} />',
+          `const b = <Surface data-slot="surface" variant="outline" />`,
+          'const c = <Surface title="" />',
+        ].join('\n'),
+      ),
+    ).toEqual([])
+  })
+
+  test('the scan does not read type-level literals, which are compile messages', () => {
+    expect(
+      offendersIn(
+        'sample.ts',
+        'type Fail = Error<"must be a grouping id here">',
+      ),
+    ).toEqual([])
+  })
+
+  test('the scan does not read import and export specifiers', () => {
+    expect(
+      offendersIn(
+        'sample.ts',
+        [
+          `import { x } from '@tc96/ui/Some Path/'`,
+          `export { y } from './Some Module/'`,
+        ].join('\n'),
+      ),
+    ).toEqual([])
   })
 
   test('the scan lets identifiers, ids and blank JSX through', () => {

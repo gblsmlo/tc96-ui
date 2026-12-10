@@ -124,3 +124,39 @@ describe('collectionViewOptionLabel: the id last', () => {
     ).toBe('zed')
   })
 })
+
+describe('collectionViewOptionLabel: a filter and a grouping with the same id', () => {
+  const shared = {
+    key: 'requests',
+    record: {
+      type: {} as CollectionViewType<Request>,
+      key: 'id',
+      label: 'title',
+    },
+    layouts: { datatable: true },
+    columns: [{ id: 'title' }],
+    filters: { owner: { options: ['ana', 'bia'] } },
+    groupings: { owner: { field: 'owner', options: 'people' } },
+    labels: {
+      columns: { title: 'Title' },
+      filters: { owner: 'Owner' },
+      groupings: { owner: 'Owner' },
+      options: { owner: { ana: 'Literal Ana' } },
+    },
+  } as const satisfies CollectionViewInput
+
+  test('a group label is the catalog label', () => {
+    expect(
+      collectionViewOptionLabel(shared, 'owner', 'ana', catalogs, 'grouping'),
+    ).toBe('Ana Souza')
+  })
+
+  test('a filter option label comes from labels.options, then the id', () => {
+    expect(
+      collectionViewOptionLabel(shared, 'owner', 'ana', catalogs, 'filter'),
+    ).toBe('Literal Ana')
+    expect(
+      collectionViewOptionLabel(shared, 'owner', 'bia', catalogs, 'filter'),
+    ).toBe('bia')
+  })
+})

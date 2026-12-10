@@ -105,3 +105,39 @@ describe('collectionViewGroupLabels: a catalog grouping without its catalog', ()
     expect(labels.labelOf('ana')).toBe('ana')
   })
 })
+
+describe('collectionViewGroupLabels: a filter and a grouping with the same id', () => {
+  const shared = {
+    key: 'requests',
+    record: {
+      type: {} as CollectionViewType<Request>,
+      key: 'id',
+      label: 'title',
+    },
+    layouts: { datatable: true },
+    columns: [{ id: 'title' }],
+    filters: { owner: { options: ['ana', 'bia'] } },
+    groupings: { owner: { field: 'owner', options: 'people' } },
+    labels: {
+      columns: { title: 'Title' },
+      filters: { owner: 'Owner' },
+      groupings: { owner: 'Owner' },
+    },
+  } as const satisfies CollectionViewInput
+
+  test('labels a group with the catalog label, not the filter literal', () => {
+    const labels = collectionViewGroupLabels(shared, 'owner', catalogs)
+    expect(labels.labelOf('ana')).toBe('Ana Souza')
+    expect(labels.labelOf('bia')).toBe('Bia Lima')
+    expect(labels.idOf('Ana Souza')).toBe('ana')
+  })
+
+  test('keeps the catalog label when labels.options names the option too', () => {
+    const withLabels = {
+      ...shared,
+      labels: { ...shared.labels, options: { owner: { ana: 'Literal Ana' } } },
+    } as const satisfies CollectionViewInput
+    const labels = collectionViewGroupLabels(withLabels, 'owner', catalogs)
+    expect(labels.labelOf('ana')).toBe('Ana Souza')
+  })
+})

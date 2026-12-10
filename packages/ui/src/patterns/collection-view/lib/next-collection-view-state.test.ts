@@ -179,7 +179,7 @@ describe('nextCollectionViewState: gestures that change two fields', () => {
     ).toBe(start)
   })
 
-  test('a view change keeps layout, sort, search, grouping, columns and selection', () => {
+  test('a view change keeps layout, sort, search, grouping and columns and clears the selection', () => {
     const next = nextCollectionViewState(definition, base, {
       type: 'view',
       view: 'team',
@@ -189,6 +189,7 @@ describe('nextCollectionViewState: gestures that change two fields', () => {
       view: 'team',
       savedViewId: null,
       page: 1,
+      selectedIds: [],
     })
   })
 
@@ -197,7 +198,12 @@ describe('nextCollectionViewState: gestures that change two fields', () => {
       type: 'savedView',
       savedViewId: 'saved-2',
     })
-    expect(next).toEqual({ ...base, savedViewId: 'saved-2', page: 1 })
+    expect(next).toEqual({
+      ...base,
+      savedViewId: 'saved-2',
+      page: 1,
+      selectedIds: [],
+    })
   })
 
   test('leaving the saved view sets it to null and resets the page', () => {
@@ -370,11 +376,11 @@ describe('nextCollectionViewState: clear filters', () => {
     expect(next.page).toBe(1)
   })
 
-  test('clear filters keeps view, saved view, sort, search, grouping and selection', () => {
+  test('clear filters keeps view, saved view, sort, search and grouping and clears the selection', () => {
     const next = nextCollectionViewState(definition, base, {
       type: 'clearFilters',
     })
-    expect(next).toEqual({ ...base, filters: {}, page: 1 })
+    expect(next).toEqual({ ...base, filters: {}, page: 1, selectedIds: [] })
   })
 
   test('clear filters with no filter set and on page 1 changes nothing', () => {
@@ -416,7 +422,7 @@ describe('nextCollectionViewState: reset settings', () => {
     expect(next.page).toBe(1)
   })
 
-  test('keeps view, saved view, search, layout and selection', () => {
+  test('keeps view, saved view, search and layout', () => {
     const next = nextCollectionViewState(definition, start, {
       type: 'resetSettings',
     })
@@ -424,7 +430,13 @@ describe('nextCollectionViewState: reset settings', () => {
     expect(next.savedViewId).toBe(start.savedViewId)
     expect(next.search).toBe(start.search)
     expect(next.layout).toBe('list')
-    expect(next.selectedIds).toEqual(start.selectedIds)
+  })
+
+  test('clears the selection', () => {
+    const next = nextCollectionViewState(definition, start, {
+      type: 'resetSettings',
+    })
+    expect(next.selectedIds).toEqual([])
   })
 
   test('a state that already holds the initial settings on page 1 changes nothing', () => {
@@ -636,7 +648,7 @@ describe('nextCollectionViewState: visible columns, selection, page and density'
       type: 'page',
       page: 7,
     })
-    expect(next).toEqual({ ...base, page: 7 })
+    expect(next).toEqual({ ...base, page: 7, selectedIds: [] })
   })
 
   test.each([0, -4])('page %d is floored at 1', (page) => {
@@ -700,5 +712,103 @@ describe('nextCollectionViewState: purity', () => {
       nextCollectionViewState(definition, start, change)
     }
     expect(start).toEqual(before)
+  })
+})
+
+describe('nextCollectionViewState: selection is one page', () => {
+  const clearing = [
+    ['page', { type: 'page', page: 7 }],
+    ['view', { type: 'view', view: 'team' }],
+    ['savedView', { type: 'savedView', savedViewId: 'saved-2' }],
+    ['sort', { type: 'sort', sort: { id: 'newest', direction: 'asc' } }],
+    ['filter', { type: 'filter', filter: 'status', value: 'open' }],
+    ['clearFilters', { type: 'clearFilters' }],
+    ['resetSettings', { type: 'resetSettings' }],
+    ['search', { type: 'search', search: 'globex' }],
+    ['groupBy', { type: 'groupBy', groupBy: 'status' }],
+  ] as const
+
+  const keeping = [
+    ['layout', { type: 'layout', layout: 'list' }],
+    [
+      'collapseGroup',
+      { type: 'collapseGroup', groupId: 'bia', collapsed: true },
+    ],
+    ['visibleColumns', { type: 'visibleColumns', visibleColumns: ['title'] }],
+    ['density', { type: 'density', density: 'compact' }],
+  ] as const
+
+  test.each(clearing)('%s clears the selected ids', (_name, change) => {
+    const next = nextCollectionViewState(definition, base, change)
+    expect(next).not.toBe(base)
+    expect(next.selectedIds).toEqual([])
+  })
+
+  test.each(keeping)('%s keeps the selected ids', (_name, change) => {
+    const next = nextCollectionViewState(definition, base, change)
+    expect(next).not.toBe(base)
+    expect(next.selectedIds).toEqual(base.selectedIds)
+  })
+
+  test('select sets the selection it is given and keeps the page', () => {
+    const next = nextCollectionViewState(definition, base, {
+      type: 'select',
+      selectedIds: ['r1', 'r2', 'r3'],
+    })
+    expect(next).toEqual({ ...base, selectedIds: ['r1', 'r2', 'r3'] })
+  })
+
+  test.each([
+    ['page', { type: 'page', page: 3 }],
+    ['sort', { type: 'sort', sort: { id: 'oldest', direction: 'asc' } }],
+    ['filter', { type: 'filter', filter: 'status', value: 'closed' }],
+    ['search', { type: 'search', search: 'acme' }],
+    ['groupBy', { type: 'groupBy', groupBy: 'owner' }],
+  ] as const)(
+    'a %s gesture that changes nothing keeps the selection and returns the same object',
+    (_name, change) => {
+      const start = stateWith({ page: 3, collapsedGroupIds: [] })
+      const next = nextCollectionViewState(definition, start, change)
+      expect(next).toBe(start)
+      expect(next.selectedIds).toEqual(['r1', 'r2'])
+    },
+  )
+
+  test('clearFilters with no filter set keeps the selection and returns the same object', () => {
+    const start = stateWith({ filters: {}, page: 1 })
+    expect(
+      nextCollectionViewState(definition, start, { type: 'clearFilters' }),
+    ).toBe(start)
+  })
+
+  test('resetSettings on initial settings keeps the selection and returns the same object', () => {
+    const initial = stateWith({
+      sort: { id: 'newest', direction: 'desc' },
+      filters: { status: 'open' },
+      groupBy: null,
+      collapsedGroupIds: [],
+      visibleColumns: ['title', 'status', 'owner'],
+      density: 'compact',
+      page: 1,
+    })
+    expect(
+      nextCollectionViewState(definition, initial, { type: 'resetSettings' }),
+    ).toBe(initial)
+  })
+
+  test('view and savedView that change nothing keep the selection and return the same object', () => {
+    const start = stateWith({ savedViewId: null, page: 1 })
+    expect(
+      nextCollectionViewState(definition, start, {
+        type: 'view',
+        view: 'mine',
+      }),
+    ).toBe(start)
+    expect(
+      nextCollectionViewState(definition, start, {
+        type: 'savedView',
+        savedViewId: null,
+      }),
+    ).toBe(start)
   })
 })

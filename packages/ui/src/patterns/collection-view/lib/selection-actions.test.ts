@@ -186,9 +186,36 @@ describe('resolveCollectionViewSelectionActions: disabled', () => {
     expect(actionOf(['r1', 'r2', 'r3'], 'merge').disabled).toBe(true)
   })
 
-  test('counts the whole selection against the maximum, not only the eligible ids', () => {
+  test('counts the selected records that are on screen against the maximum, even when some are not eligible', () => {
+    expect(actionOf(['r1', 'r2', 'r3'], 'merge').disabled).toBe(true)
+    expect(actionOf(['r1', 'r3'], 'markRead').disabled).toBe(false)
+  })
+
+  test('does not count a selected id that is not in the records against the maximum', () => {
     const action = actionOf(['r1', 'r2', 'gone'], 'merge')
+    expect(action.disabled).toBe(false)
+    expect(action.ids).toEqual(['r1', 'r2'])
+  })
+
+  test('still disables above the maximum when the extra id has a record', () => {
+    expect(actionOf(['r1', 'r2', 'gone', 'r5'], 'merge').disabled).toBe(true)
+  })
+
+  test('is disabled when the only eligible id is not in the records', () => {
+    const action = actionOf(['gone', 'r3'], 'markRead')
+    expect(action.ids).toEqual([])
     expect(action.disabled).toBe(true)
+  })
+
+  test('ignores selected ids when the records list is empty', () => {
+    const action = resolveCollectionViewSelectionActions(
+      definition,
+      { ...baseState, selectedIds: ['r1', 'r2'] },
+      [],
+      catalogs,
+    ).find((entry) => entry.id === 'archive')
+    expect(action?.ids).toEqual([])
+    expect(action?.disabled).toBe(true)
   })
 
   test('has no limit when the action sets no maximum', () => {

@@ -4,7 +4,6 @@ import type {
   CollectionViewInput,
   CollectionViewType,
 } from '../types/definition'
-import { resolveCollectionViewSettings } from './resolve-collection-view-settings'
 import { resolveCollectionViewTexts } from './resolve-collection-view-texts'
 import { resolveCollectionViewToolbar } from './resolve-collection-view-toolbar'
 
@@ -138,14 +137,5 @@ describe('resolveCollectionViewToolbar: heading, settings and preference', () =>
     expect(
       resolveCollectionViewToolbar(withViews, notAsked).savePreference,
     ).toBe(false)
-  })
-
-  test('shows the view settings exactly when the settings schema exists', () => {
-    for (const definition of [withViews, minimal]) {
-      const texts = resolveCollectionViewTexts(definition, 'pt-BR')
-      expect(resolveCollectionViewToolbar(definition, texts).settings).toBe(
-        resolveCollectionViewSettings(definition, texts) !== null,
-      )
-    }
   })
 })

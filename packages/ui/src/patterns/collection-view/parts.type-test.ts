@@ -117,4 +117,12 @@ defineCollectionParts(extended, { cells: { title: TextCell, status: TextCell } }
 // @ts-expect-error an added action needs its handler
 const missingHandler: CollectionViewProps<Extended> = { definition: extended, parts: extendedParts, records: [] }
 
-export { extendedProps, missingHandler, plainProps }
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error the parts map takes icons for the keys the definition names only
+defineCollectionParts(requestView, { cells: { title: TextCell, status: TextCell, owner: TextCell }, icons: { all: icon, nope: icon } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error the handlers are for the actions the extension added only
+const unknownHandler: CollectionViewProps<Extended> = { definition: extended, parts: extendedParts, records: [], actions: { archive: () => {}, nope: () => {} } }
+
+export { extendedProps, missingHandler, plainProps, unknownHandler }

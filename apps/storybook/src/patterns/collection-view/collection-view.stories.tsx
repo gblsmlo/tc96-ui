@@ -8,6 +8,7 @@ import {
   type CollectionViewProps,
   defineCollectionParts,
   defineCollectionView,
+  initialCollectionViewState,
 } from '@tc96/ui/patterns'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
@@ -256,6 +257,7 @@ export const Sort: Story = {
     )
     await expect(onAction).not.toHaveBeenCalled()
     await closeMenus()
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
   },
 }
 
@@ -264,6 +266,9 @@ export const Filter: Story = {
   args: { ...pagedArgs, defaultState: { page: 2 }, onAction, onStateChange },
   play: async ({ canvasElement }) => {
     clearReports()
+    const rowTexts = () => rowsOf(canvasElement).map((row) => row.textContent)
+    const before = rowTexts()
+    await expect(before).toHaveLength(entries.length)
     await chooseInDisplay(
       canvasElement,
       entriesView.labels.filters.read,
@@ -276,6 +281,25 @@ export const Filter: Story = {
     )
     await expect(onAction).not.toHaveBeenCalled()
     await closeMenus()
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(rowTexts()).toEqual(before)
+
+    clearReports()
+    await chooseInDisplay(
+      canvasElement,
+      entriesView.labels.filters.area,
+      areaLabelOf('legal'),
+      'menuitemcheckbox',
+    )
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ filters: { area: ['legal'], read: 'unread' } }),
+      { filter: 'area', type: 'filter', value: ['legal'] },
+    )
+    await expect(onAction).not.toHaveBeenCalled()
+    await closeMenus()
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(rowTexts()).toEqual(before)
   },
 }
 
@@ -303,6 +327,7 @@ export const ClearFilters: Story = {
     )
     await expect(onAction).not.toHaveBeenCalled()
     await closeMenus()
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
   },
 }
 
@@ -337,6 +362,7 @@ export const ViewSwitch: Story = {
     )
     await expect(onAction).not.toHaveBeenCalled()
     await expectViewsClosed()
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
   },
 }
 
@@ -462,9 +488,27 @@ export const OpenRecord: Story = {
   },
 }
 
+const sortedView = defineCollectionView({
+  ...entriesView,
+  defaults: { sort: { direction: 'desc', id: 'due' } },
+  labels: {
+    ...entriesView.labels,
+    sorts: { due: 'Prazo', owner: 'Responsável' },
+  },
+  sorts: ['due', 'owner'],
+})
+
+const sortedParts = defineCollectionParts(sortedView, {
+  cells: entriesParts.cells,
+  icons: entriesParts.icons,
+})
+
 export const GivenOrder: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onAction, onStateChange },
+  render: (args) => (
+    <CollectionView {...args} definition={sortedView} parts={sortedParts} />
+  ),
   play: async ({ canvasElement }) => {
     clearReports()
     const expectGivenOrder = async () => {
@@ -478,14 +522,15 @@ export const GivenOrder: Story = {
     await chooseInDisplay(
       canvasElement,
       labels.viewSettings.sortBy,
-      entriesView.labels.sorts.oldest,
+      sortedView.labels.sorts.owner,
     )
     await expect(onStateChange).toHaveBeenCalledTimes(1)
     await expect(onStateChange).toHaveBeenCalledWith(
-      expect.objectContaining({ sort: { direction: 'asc', id: 'oldest' } }),
-      { sort: { direction: 'asc', id: 'oldest' }, type: 'sort' },
+      expect.objectContaining({ sort: { direction: 'asc', id: 'owner' } }),
+      { sort: { direction: 'asc', id: 'owner' }, type: 'sort' },
     )
     await closeMenus()
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
     await expectGivenOrder()
   },
 }
@@ -641,6 +686,7 @@ export const SavedViewTrip: Story = {
     })
     await expect(onStateChange).not.toHaveBeenCalled()
     await expectViewsClosed()
+    await expect(onAction).toHaveBeenCalledTimes(1)
 
     clearReports()
     views = await openViews(canvasElement, entriesView.labels.views.all)
@@ -654,6 +700,7 @@ export const SavedViewTrip: Story = {
     )
     await expect(onAction).not.toHaveBeenCalled()
     await expectViewsClosed()
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
 
     clearReports()
     views = await openViews(canvasElement, createdView.label)
@@ -669,6 +716,7 @@ export const SavedViewTrip: Story = {
     })
     await expect(onStateChange).not.toHaveBeenCalled()
     await expectViewsClosed()
+    await expect(onAction).toHaveBeenCalledTimes(1)
 
     clearReports()
     views = await openViews(canvasElement, renamedLabel)
@@ -684,6 +732,7 @@ export const SavedViewTrip: Story = {
     })
     await expect(onStateChange).not.toHaveBeenCalled()
     await expectViewsClosed()
+    await expect(onAction).toHaveBeenCalledTimes(1)
   },
 }
 
@@ -713,6 +762,7 @@ export const SavedViewMenu: Story = {
     })
     await expect(onStateChange).not.toHaveBeenCalled()
     await expectViewsClosed()
+    await expect(onAction).toHaveBeenCalledTimes(1)
 
     clearReports()
     views = await openViews(canvasElement, current)
@@ -725,6 +775,7 @@ export const SavedViewMenu: Story = {
     })
     await expect(onStateChange).not.toHaveBeenCalled()
     await expectViewsClosed()
+    await expect(onAction).toHaveBeenCalledTimes(1)
 
     for (const [operation, label] of [
       ['rename', labels.viewSwitcher.rename],
@@ -743,6 +794,7 @@ export const SavedViewMenu: Story = {
       })
       await expect(onStateChange).not.toHaveBeenCalled()
       await expectViewsClosed()
+      await expect(onAction).toHaveBeenCalledTimes(1)
     }
 
     clearReports()
@@ -760,6 +812,7 @@ export const SavedViewMenu: Story = {
     })
     await expect(onStateChange).not.toHaveBeenCalled()
     await closeMenus()
+    await expect(onAction).toHaveBeenCalledTimes(1)
 
     clearReports()
     views = await openViews(canvasElement, current)
@@ -773,6 +826,7 @@ export const SavedViewMenu: Story = {
     )
     await expect(onAction).not.toHaveBeenCalled()
     await expectViewsClosed()
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
   },
 }
 
@@ -868,6 +922,7 @@ export const Grouping: Story = {
     )
     await expect(onAction).not.toHaveBeenCalled()
     await closeMenus()
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
 
     clearReports()
     await userEvent.click(await canvas.findByRole('button', collapseLegal))
@@ -883,5 +938,322 @@ export const Grouping: Story = {
         name: startsWith(fill(labels.collection.expandGroup, { group: legal })),
       }),
     ).toBeVisible()
+  },
+}
+
+const footerOf = (container: HTMLElement) => {
+  const footer = container.querySelector<HTMLElement>(
+    '[data-slot="collection-pagination"]',
+  )
+  if (!footer)
+    throw new globalThis.Error('The collection has no pagination footer.')
+  return within(footer)
+}
+
+const selectionBarOf = (container: HTMLElement) =>
+  within(container).queryByRole('toolbar', {
+    name: labels.collection.selectionActions,
+  })
+
+const expectRange = (
+  container: HTMLElement,
+  range: { first: number; last: number },
+) =>
+  expect(
+    footerOf(container).getByText(
+      fill(labels.collection.pageRange, { ...range, total: 24 }),
+    ),
+  ).toBeVisible()
+
+const nextPageOf = (container: HTMLElement) =>
+  within(
+    footerOf(container).getByRole('navigation', {
+      name: labels.collection.pagination,
+    }),
+  ).getByRole('button', { name: labels.collection.nextPage })
+
+type EntriesState = NonNullable<EntriesViewProps['state']>
+
+function ControlledHarness(props: EntriesViewProps) {
+  const [state, setState] = useState<EntriesState>({
+    ...initialCollectionViewState(entriesView),
+    page: 2,
+    selectedIds: ['e3'],
+  })
+  return (
+    <CollectionView
+      {...props}
+      onStateChange={(next, change) => {
+        props.onStateChange?.(next, change)
+        setState(next)
+      }}
+      state={state}
+    />
+  )
+}
+
+export const Controlled: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { ...pagedArgs, onAction, onStateChange },
+  render: (args) => <ControlledHarness {...args} />,
+  play: async ({ canvasElement }) => {
+    clearReports()
+    await expect(selectBoxOf(canvasElement, 'e3')).toBeChecked()
+    await expect(selectBoxOf(canvasElement, 'e1')).not.toBeChecked()
+    await expectRange(canvasElement, { first: 9, last: 16 })
+    await expect(
+      within(canvasElement).getByText(
+        fill(labels.collectionCount.selectedCount.one, { count: 1 }),
+      ),
+    ).toBeVisible()
+
+    await userEvent.click(selectBoxOf(canvasElement, 'e1'))
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        page: 2,
+        selectedIds: expect.arrayContaining(['e1', 'e3']),
+      }),
+      { selectedIds: expect.arrayContaining(['e1', 'e3']), type: 'select' },
+    )
+    await expect(onAction).not.toHaveBeenCalled()
+    await waitFor(() => expect(selectBoxOf(canvasElement, 'e1')).toBeChecked())
+    await expect(selectBoxOf(canvasElement, 'e3')).toBeChecked()
+    await expect(
+      within(canvasElement).getByText(
+        fill(labels.collectionCount.selectedCount.other, { count: 2 }),
+      ),
+    ).toBeVisible()
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+
+    clearReports()
+    await userEvent.click(nextPageOf(canvasElement))
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ page: 3, selectedIds: [] }),
+      { page: 3, type: 'page' },
+    )
+    await expect(onAction).not.toHaveBeenCalled()
+    await waitFor(() => expectRange(canvasElement, { first: 17, last: 24 }))
+    await waitFor(() => expect(selectionBarOf(canvasElement)).toBeNull())
+    await expect(selectBoxOf(canvasElement, 'e1')).not.toBeChecked()
+    await expect(selectBoxOf(canvasElement, 'e3')).not.toBeChecked()
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+
+    clearReports()
+    await chooseInDisplay(
+      canvasElement,
+      labels.viewSettings.sortBy,
+      entriesView.labels.sorts.oldest,
+    )
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        page: 1,
+        sort: { direction: 'asc', id: 'oldest' },
+      }),
+      { sort: { direction: 'asc', id: 'oldest' }, type: 'sort' },
+    )
+    await expect(onAction).not.toHaveBeenCalled()
+    await closeMenus()
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await waitFor(() => expectRange(canvasElement, { first: 1, last: 8 }))
+
+    const sortMenu = await openDisplay(canvasElement)
+    await userEvent.click(
+      sortMenu.getByRole('menuitem', {
+        name: startsWith(labels.viewSettings.sortBy),
+      }),
+    )
+    await expect(
+      await screen.findByRole('menuitemradio', {
+        name: startsWith(entriesView.labels.sorts.oldest),
+      }),
+    ).toBeChecked()
+    await closeMenus()
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+  },
+}
+
+export const Rejected: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { ...pagedArgs, onAction, onStateChange },
+  render: (args) => (
+    <CollectionView {...args} state={initialCollectionViewState(entriesView)} />
+  ),
+  play: async ({ canvasElement }) => {
+    clearReports()
+    const select = { selectedIds: ['e1'], type: 'select' }
+    await userEvent.click(selectBoxOf(canvasElement, 'e1'))
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ selectedIds: ['e1'] }),
+      select,
+    )
+    await expect(selectBoxOf(canvasElement, 'e1')).not.toBeChecked()
+    await expect(selectionBarOf(canvasElement)).toBeNull()
+
+    await userEvent.click(selectBoxOf(canvasElement, 'e1'))
+    await expect(onStateChange).toHaveBeenCalledTimes(2)
+    await expect(onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ selectedIds: ['e1'] }),
+      select,
+    )
+    await expect(selectBoxOf(canvasElement, 'e1')).not.toBeChecked()
+    await expect(onAction).not.toHaveBeenCalled()
+
+    clearReports()
+    await userEvent.click(nextPageOf(canvasElement))
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 2 }),
+      { page: 2, type: 'page' },
+    )
+    await expectRange(canvasElement, { first: 1, last: 8 })
+
+    await userEvent.click(nextPageOf(canvasElement))
+    await expect(onStateChange).toHaveBeenCalledTimes(2)
+    await expect(onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 2 }),
+      { page: 2, type: 'page' },
+    )
+    await expectRange(canvasElement, { first: 1, last: 8 })
+    await expect(onAction).not.toHaveBeenCalled()
+  },
+}
+
+export const PageSelection: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { ...pagedArgs, onAction, onStateChange },
+  play: async ({ canvasElement }) => {
+    clearReports()
+    await userEvent.click(selectBoxOf(canvasElement, 'e1'))
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(
+      await within(canvasElement).findByRole('toolbar', {
+        name: labels.collection.selectionActions,
+      }),
+    ).toBeVisible()
+
+    clearReports()
+    await userEvent.click(nextPageOf(canvasElement))
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ page: 2, selectedIds: [] }),
+      { page: 2, type: 'page' },
+    )
+    await expect(onAction).not.toHaveBeenCalled()
+    await waitFor(() => expect(selectionBarOf(canvasElement)).toBeNull())
+    await expect(selectBoxOf(canvasElement, 'e1')).not.toBeChecked()
+
+    clearReports()
+    await userEvent.click(selectBoxOf(canvasElement, 'e5'))
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ selectedIds: ['e5'] }),
+      { selectedIds: ['e5'], type: 'select' },
+    )
+    const bar = within(
+      await within(canvasElement).findByRole('toolbar', {
+        name: labels.collection.selectionActions,
+      }),
+    )
+    await expect(
+      bar.getByText(
+        fill(labels.collectionCount.selectedCount.one, { count: 1 }),
+      ),
+    ).toBeVisible()
+
+    clearReports()
+    await userEvent.click(
+      bar.getByRole('button', { name: entriesView.labels.actions.markRead }),
+    )
+    await expect(onAction).toHaveBeenCalledTimes(1)
+    await expect(onAction).toHaveBeenCalledWith({
+      action: 'markRead',
+      ids: ['e5'],
+      type: 'run',
+    })
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+  },
+}
+
+export const ErrorPending: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onAction, onStateChange },
+  render: (args) => (
+    <>
+      <section aria-label="Without records">
+        <CollectionView
+          {...args}
+          definition={titledView('Sem registros')}
+          error
+          pending
+          records={[]}
+        />
+      </section>
+      <section aria-label="With records">
+        <CollectionView
+          {...args}
+          definition={titledView('Com registros')}
+          error
+          pending
+        />
+      </section>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    for (const name of ['Without records', 'With records']) {
+      const section = within(canvas.getByRole('region', { name }))
+      await expect(section.getByRole('alert')).toBeVisible()
+      await expect(
+        section.getByText(labels.viewStatus.errorTitle),
+      ).toBeVisible()
+      await expect(section.queryByRole('table')).toBeNull()
+      await expect(
+        section.queryAllByText(labels.viewStatus.loadingRow),
+      ).toHaveLength(0)
+      await expect(
+        section.getByRole('toolbar', { name: labels.collection.toolbar }),
+      ).toBeVisible()
+    }
+  },
+}
+
+const openRecordPrefix = startsWith(
+  labels.collection.openRecord.split('{label}')[0],
+)
+
+export const NoHandler: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onAction, onStateChange },
+  render: (args) => (
+    <>
+      <section aria-label="With handler">
+        <CollectionView {...args} definition={titledView('Com tratador')} />
+      </section>
+      <section aria-label="Without handler">
+        <CollectionView
+          {...args}
+          definition={titledView('Sem tratador')}
+          onAction={undefined}
+        />
+      </section>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const handled = within(canvas.getByRole('region', { name: 'With handler' }))
+    const bare = within(canvas.getByRole('region', { name: 'Without handler' }))
+    await expect(
+      handled.getAllByRole('button', { name: openRecordPrefix }).length,
+    ).toBeGreaterThan(0)
+    await expect(bare.getAllByRole('row').length).toBeGreaterThan(
+      entries.length,
+    )
+    await expect(
+      bare.queryAllByRole('button', { name: openRecordPrefix }),
+    ).toHaveLength(0)
   },
 }
