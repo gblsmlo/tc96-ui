@@ -94,7 +94,7 @@ const itemColumns = (selection: boolean): DataGridColumnDef<GridItem>[] => {
     {
       accessorKey: 'title',
       header: 'Item',
-      meta: { label: 'Item', type: 'title' },
+      meta: { grow: true, label: 'Item', type: 'title' },
       size: 220,
     },
     {

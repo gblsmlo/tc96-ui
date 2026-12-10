@@ -81,7 +81,6 @@ export function Inbox({
   onRetry,
   onSelectedIdsChange,
   onSortChange,
-  originColors,
   page: pageProp,
   pageCount,
   pageSize,
@@ -153,8 +152,8 @@ export function Inbox({
   )
 
   const context = useMemo<InboxFieldContext>(
-    () => ({ labels, onOpen: open, onReadChange: changeRead, originColors }),
-    [changeRead, labels, open, originColors],
+    () => ({ labels, onOpen: open, onReadChange: changeRead }),
+    [changeRead, labels, open],
   )
   const collection = useMemo<DataCollectionDefinition<InboxEntry>>(
     () => ({

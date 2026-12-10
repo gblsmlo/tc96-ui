@@ -212,14 +212,11 @@ export function DocumentsTypeField({ context, item, variant }: FieldProps) {
       />
     )
   return (
-    <span
-      className={cn(
-        'flex min-w-0 items-center gap-1.5',
-        documentsTypeClassName(type),
-      )}
-      data-type={type}
-    >
-      <TypeIcon aria-hidden="true" className="size-4 shrink-0" />
+    <span className="flex min-w-0 items-center gap-1.5" data-type={type}>
+      <TypeIcon
+        aria-hidden="true"
+        className={cn('size-4 shrink-0', documentsTypeClassName(type))}
+      />
       <span className="truncate">{labels.types[type]}</span>
     </span>
   )

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { ColumnWidthMeta } from '../collection/shared/lib/column-width'
 import type { EditableCellMeta } from '../collection/shared/lib/editable-cell'
 import type { CellSkeletonShape } from '../collection/types/cell-skeleton'
 import type { DataTableAlign } from './data-table-types'
@@ -24,7 +25,9 @@ export interface DataTableAggregationLabels {
 }
 
 /** Typed `meta` of a DataTable column; use it with `satisfies` on the column definition. */
-export interface DataTableColumnMeta<TData> extends EditableCellMeta {
+export interface DataTableColumnMeta<TData>
+  extends EditableCellMeta,
+    ColumnWidthMeta {
   /** Aggregations offered in the footer menu of this column; replaces its `footer`. */
   aggregations?: readonly DataTableAggregation[]
   /** Aligns the header and every body cell of the column. Without it no class is added. */

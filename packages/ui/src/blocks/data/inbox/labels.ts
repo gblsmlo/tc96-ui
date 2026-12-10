@@ -13,8 +13,8 @@ export const defaultInboxLabels: InboxLabels = {
   allReadStates: 'Todas',
   anyDate: 'Qualquer data',
   categories: {
-    court: 'Tribunal',
-    deadlines: 'Prazos',
+    court: 'Jurídico',
+    deadlines: 'Agenda',
     monitoring: 'Monitoramento',
     tasks: 'Tarefas',
   },
@@ -22,6 +22,7 @@ export const defaultInboxLabels: InboxLabels = {
   clearFilters: viewSettingsLabels.clearFilters,
   clearSelection: 'Limpar seleção',
   columns: {
+    area: 'Área',
     due: 'Vencimento',
     entry: 'Entrada',
     origin: 'Origem',

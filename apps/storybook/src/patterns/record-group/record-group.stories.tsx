@@ -147,7 +147,7 @@ function DisableAfterFirstClick() {
 
 const filters = [
   {
-    allLabel: 'Todos os tipos',
+    allLabel: 'Todos',
     id: 'kind',
     label: 'Tipo',
     options: [
@@ -1223,11 +1223,11 @@ export const FilterSubmenus: Story = {
     ).toHaveAttribute('aria-disabled', 'true')
 
     const kind = await openSubmenu(popup, 'Tipo', {
-      name: 'Todos os tipos',
+      name: 'Todos',
       role: 'menuitemcheckbox',
     })
     await expect(
-      kind.getByRole('menuitemcheckbox', { name: 'Todos os tipos' }),
+      kind.getByRole('menuitemcheckbox', { name: 'Todos' }),
     ).toBeChecked()
     await userEvent.click(
       kind.getByRole('menuitemcheckbox', { name: 'Prazos' }),
@@ -1236,7 +1236,7 @@ export const FilterSubmenus: Story = {
       kind: ['deadline'],
     })
     await expect(
-      kind.getByRole('menuitemcheckbox', { name: 'Todos os tipos' }),
+      kind.getByRole('menuitemcheckbox', { name: 'Todos' }),
     ).not.toBeChecked()
     await expect(
       within(canvasElement).getByRole('button', { name: 'Filtrar (1)' }),

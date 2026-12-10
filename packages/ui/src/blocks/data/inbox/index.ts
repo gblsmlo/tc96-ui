@@ -25,7 +25,6 @@ export type {
   InboxLabels,
   InboxLabelsOverride,
   InboxOrigin,
-  InboxOriginColors,
   InboxProps,
   InboxReadFilter,
   InboxReceivedFilter,

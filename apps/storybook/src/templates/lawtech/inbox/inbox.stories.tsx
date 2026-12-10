@@ -8,7 +8,6 @@ import {
 import { expect, fn, within } from 'storybook/test'
 import {
   entries,
-  originColors,
   pageSize,
   readInbox,
 } from '../../../blocks/data/inbox/fixtures/inbox.ts'
@@ -47,7 +46,6 @@ const meta = {
       onReceivedFilterChange: fn(),
       onSelectedIdsChange: fn(),
       onSortChange: fn(),
-      originColors,
       page: 1,
       pageCount: Math.ceil(total / pageSize),
       pageSize,

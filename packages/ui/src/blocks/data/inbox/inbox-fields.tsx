@@ -1,16 +1,18 @@
 import { Button } from '@tc96/ui/button'
-import { iconFrameStyle } from '@tc96/ui/icon-frame'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/ui/tooltip'
 import { cn } from '@tc96/utils'
 import { useId } from 'react'
-import { inboxDueToneClasses, inboxKindIcons } from './inbox-options'
-import type { InboxEntry, InboxLabels, InboxOriginColors } from './types'
+import {
+  inboxCategoryIcons,
+  inboxCategoryOf,
+  inboxDueToneClasses,
+} from './inbox-options'
+import type { InboxEntry, InboxLabels } from './types'
 
 export interface InboxFieldContext {
   labels: InboxLabels
   onOpen?: (entryId: string) => void
   onReadChange?: (entryId: string, read: boolean) => void
-  originColors?: InboxOriginColors
 }
 
 interface FieldProps {
@@ -70,24 +72,27 @@ export function InboxReadField({ context, entry }: Readonly<FieldProps>) {
 }
 
 /** Renders the entry value of a `Inbox` record as a property display. Takes prepared values; it never fetches or edits them. */
-export function InboxEntryField({ context, entry }: Readonly<FieldProps>) {
-  const KindIcon = inboxKindIcons[entry.kind]
+export function InboxEntryField({ entry }: Readonly<FieldProps>) {
   return (
-    <span className="flex min-w-56 max-w-96 items-center gap-2">
-      <KindIcon
-        aria-hidden="true"
-        className="size-4 shrink-0"
-        data-origin={entry.origin}
-        style={iconFrameStyle(context.originColors?.[entry.origin], 'plain')}
-      />
-      <span
-        className={cn(
-          'min-w-0 truncate',
-          entry.read ? 'font-normal' : 'font-semibold',
-        )}
-      >
-        {entry.title}
-      </span>
+    <span
+      className={cn(
+        'block min-w-0 truncate',
+        entry.read ? 'font-normal' : 'font-semibold',
+      )}
+    >
+      {entry.title}
+    </span>
+  )
+}
+
+/** Renders the area of a `Inbox` record, its category with the category icon. Takes prepared values; it never fetches or edits them. */
+export function InboxAreaField({ context, entry }: Readonly<FieldProps>) {
+  const category = inboxCategoryOf(entry.kind)
+  const AreaIcon = inboxCategoryIcons[category]
+  return (
+    <span className="flex min-w-0 items-center gap-1.5">
+      <AreaIcon aria-hidden="true" className="size-4 shrink-0" />
+      <span className="truncate">{context.labels.categories[category]}</span>
     </span>
   )
 }

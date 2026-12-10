@@ -5,7 +5,7 @@ export const activityRecordGroupSchema = defineRecordGroup({
   display: 'list',
   filters: [
     {
-      allLabel: 'Todos os tipos',
+      allLabel: 'Todos',
       id: 'kind',
       label: propertyLabels.type,
       options: [

@@ -52,6 +52,7 @@ export interface InboxEntry {
 }
 
 export type InboxColumnId =
+  | 'area'
   | 'due'
   | 'entry'
   | 'origin'
@@ -60,8 +61,6 @@ export type InboxColumnId =
   | 'received'
 
 export type InboxActionId = 'markRead' | 'open'
-
-export type InboxOriginColors = Partial<Record<InboxOrigin, string>>
 
 export interface InboxLabels extends DataCollectionLoadLabels {
   actions: Record<InboxActionId, string>
@@ -165,8 +164,6 @@ export interface InboxProps extends DataCollectionLoadProps {
   onSelectedIdsChange?: (entryIds: string[]) => void
   /** Called with the new sort when the user changes it. */
   onSortChange?: (sort: InboxSort) => void
-  /** Tone of each origin of an entry. */
-  originColors?: InboxOriginColors
   /** Current page, starting at 1. */
   page?: number
   /** Number of pages. */

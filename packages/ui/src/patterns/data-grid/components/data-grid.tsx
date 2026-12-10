@@ -27,10 +27,11 @@ import { useDataGridFocus } from '../hooks/use-data-grid-focus'
 import { DataGridRowContext } from '../hooks/use-data-grid-row-context'
 import { useDataGridRows } from '../hooks/use-data-grid-rows'
 import { useDataGridVirtualizer } from '../hooks/use-data-grid-virtualizer'
+import { gridMinWidthOf } from '../lib/column-layout'
 import {
   findFirstNavigableColumnIndex,
   indexColumns,
-  resolveFillColumnId,
+  resolveColumnSizing,
 } from '../lib/columns'
 import { ROW_HEIGHT } from '../lib/constants'
 import type { DataGridTable } from '../lib/data-grid-features'
@@ -76,8 +77,9 @@ export interface DataGridProps<TData extends RowData>
    */
   showPagination?: boolean
   /**
-   * Id of the column that absorbs spare width. Defaults to the last unpinned
-   * common column; `false` keeps the declared widths.
+   * Id of the one column that absorbs spare width, ignoring `meta.grow`.
+   * `false` keeps every declared width. Without it the columns with
+   * `meta.grow` share the spare width and the others keep their size.
    */
   fillColumn?: string | false
   /** Content that replaces the default pagination footer. */
@@ -210,12 +212,16 @@ export function DataGrid<TData extends RowData>({
     footer ?? (showsPagination ? <DataGridPagination table={table} /> : null)
   const density = resolveDensity(table, densityProp)
   const leafColumns = table.getVisibleLeafColumns()
-  const fillColumnId = resolveFillColumnId(leafColumns, fillColumn)
+  const columnSizing = resolveColumnSizing(
+    leafColumns,
+    fillColumn,
+    Object.keys(table.store.state.columnSizing),
+  )
   const columnIndexById = useMemo(
     () => indexColumns(leafColumns),
     [leafColumns],
   )
-  const columnLayouts = useColumnLayouts(leafColumns, fillColumnId)
+  const columnLayouts = useColumnLayouts(leafColumns, columnSizing)
   const firstNavigableColumn = findFirstNavigableColumnIndex(leafColumns)
 
   const { collapsedGroupIds, setGroupCollapsed } = useCollapsedGroups({
@@ -350,12 +356,15 @@ export function DataGrid<TData extends RowData>({
     loadingMoreCount +
     (onRecordAdd ? 1 : 0) +
     (footerContent ? 1 : 0)
-  const totalSize = table.getTotalSize()
+  const totalSize = gridMinWidthOf(leafColumns, columnSizing)
 
   return (
     <DataGridFrame
       data-slot="data-grid"
-      fill={Boolean(fillColumnId)}
+      fill={
+        Boolean(columnSizing.fillColumnId) ||
+        columnSizing.growColumnIds.size > 0
+      }
       overlay={
         <DataGridSelectionActions
           selectionActions={selectionActions}
@@ -389,7 +398,7 @@ export function DataGrid<TData extends RowData>({
     >
       <DataGridHeaderRows
         columnLayouts={columnLayouts}
-        fillColumnId={fillColumnId}
+        sizing={columnSizing}
         renderHeader={(header) => (
           <DataGridColumnHeader
             columnMenuLabels={columnMenuLabels}

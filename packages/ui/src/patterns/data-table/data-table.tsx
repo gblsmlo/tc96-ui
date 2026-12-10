@@ -55,7 +55,7 @@ import { DataTableBody } from './data-table-body'
 import {
   DataTableColGroup,
   FIXED_TABLE_CLASS,
-  fillColumnIdOf,
+  tableMinWidthOf,
 } from './data-table-col-group'
 import type { DataTableFeatures, DataTableTable } from './data-table-features'
 import type { DataTableGroupCellContext } from './data-table-group-row'
@@ -190,7 +190,7 @@ export function DataTable<TData extends RowData>({
   const visibleColumns = table.getVisibleLeafColumns()
   const columnCount = visibleColumns.length
   const resizable = Boolean(table.options.enableColumnResizing)
-  const fillColumnId = fillColumnIdOf(visibleColumns)
+  const resizedColumnIds = Object.keys(table.store.state.columnSizing)
   const meta = table.options.meta
   const loadingCount = loadingCountProp ?? DEFAULT_LOADING_ROWS
   const aggregatedRows: Row<DataTableFeatures, TData>[] =
@@ -280,10 +280,16 @@ export function DataTable<TData extends RowData>({
             />
           }
           className={cn(FIXED_TABLE_CLASS, DENSITY_CLASS[density], className)}
-          style={{ minWidth: table.getTotalSize(), ...style }}
+          style={{
+            minWidth: tableMinWidthOf(visibleColumns, resizedColumnIds),
+            ...style,
+          }}
           {...props}
         >
-          <DataTableColGroup columns={visibleColumns} />
+          <DataTableColGroup
+            columns={visibleColumns}
+            resizedColumnIds={resizedColumnIds}
+          />
           <TableHeader className="sticky top-0 z-10 not-in-data-[variant=card]:bg-[color-mix(in_srgb,var(--card),var(--color-black)_2%)] dark:not-in-data-[variant=card]:bg-[color-mix(in_srgb,var(--card),var(--color-white)_2%)]">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -306,7 +312,6 @@ export function DataTable<TData extends RowData>({
                     {resizable &&
                     !header.isPlaceholder &&
                     header.subHeaders.length === 0 &&
-                    header.column.id !== fillColumnId &&
                     header.column.getCanResize() ? (
                       <DataTableResizeHandle header={header} table={table} />
                     ) : null}

@@ -71,10 +71,6 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 
-export const TypeBadge: Story = {
-  args: { typeVariant: 'badge' },
-}
-
 export const Gallery: Story = {
   args: {
     mode: 'gallery',

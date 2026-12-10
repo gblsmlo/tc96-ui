@@ -6,7 +6,7 @@ import {
   expectRecordsStayWhileReloading,
   reloadingA11y,
 } from '../../../test-utils/reloading.ts'
-import { entries, originColors, pageSize, readInbox } from './fixtures/inbox.ts'
+import { entries, pageSize, readInbox } from './fixtures/inbox.ts'
 
 const { items, total } = readInbox(entries)
 
@@ -23,7 +23,6 @@ const meta = {
     onReceivedFilterChange: fn(),
     onSelectedIdsChange: fn(),
     onSortChange: fn(),
-    originColors,
     page: 1,
     pageCount: Math.ceil(total / pageSize),
     pageSize,
@@ -221,13 +220,13 @@ export const CategorySwitcherReportsCategory: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Todos' }))
     const list = within(await screen.findByRole('dialog', { name: 'Todos' }))
-    await userEvent.click(list.getByRole('button', { name: 'Prazos' }))
+    await userEvent.click(list.getByRole('button', { name: 'Agenda' }))
     await expect(args.onCategoryChange).toHaveBeenLastCalledWith('deadlines')
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Prazos' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Agenda' }))
     const reopened = within(
-      await screen.findByRole('dialog', { name: 'Prazos' }),
+      await screen.findByRole('dialog', { name: 'Agenda' }),
     )
     await userEvent.click(reopened.getByRole('button', { name: 'Todos' }))
     await expect(args.onCategoryChange).toHaveBeenLastCalledWith(null)

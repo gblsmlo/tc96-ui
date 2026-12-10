@@ -54,7 +54,7 @@ function Invoices({ invoices }: { invoices: Invoice[] }) {
 | `table` | the instance from `useDataGrid` |
 | `pagination` | footer pagination; defaults to the table (`enablePagination`); `false` scrolls instead |
 | `footer` | replaces the pagination slot |
-| `fillColumn` | column that absorbs spare width; defaults to the last unpinned common column; `false` keeps declared widths |
+| `fillColumn` | the one column that absorbs spare width, ignoring `meta.grow`; `false` keeps declared widths; without it the columns with `meta.grow` share the spare width (96px minimum each) |
 | `density` | `compact` (36px), `medium` (44px), `comfortable` (56px); defaults to the table meta, then `medium` |
 | `loading`, `loadingCount` | skeleton rows |
 | `emptyMessage` | text of the empty row |

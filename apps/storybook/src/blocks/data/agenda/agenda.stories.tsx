@@ -73,66 +73,6 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   name: 'Agenda',
   render: function Render(args) {
-    const [period, setPeriod] = useState<AgendaPeriod>('week')
-    const [anchor, setAnchor] = useState(agendaAnchor)
-    const range = agendaWindow(anchor, period, agendaTimeZone)
-    return (
-      <Agenda
-        {...args}
-        anchor={anchor}
-        entries={entriesBetween(entries, range.from, range.to)}
-        onAnchorChange={setAnchor}
-        onPeriodChange={setPeriod}
-        period={period}
-      />
-    )
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const pressed = (name: string) =>
-      expect(canvas.getByRole('button', { name })).toHaveAttribute(
-        'aria-pressed',
-        'true',
-      )
-
-    const title = () => canvasElement.querySelector('[aria-live="polite"]')
-
-    await pressed('Semana')
-
-    await userEvent.click(canvas.getByRole('button', { name: 'Dia' }))
-    await pressed('Dia')
-    await expect(title()).toHaveTextContent('25 de nov.')
-    await userEvent.click(
-      canvas.getByRole('button', { name: 'Próximo período' }),
-    )
-    await expect(title()).toHaveTextContent('26 de nov.')
-    await userEvent.click(canvas.getByRole('button', { name: 'Hoje' }))
-    await expect(title()).toHaveTextContent('25 de nov.')
-
-    await userEvent.click(canvas.getByRole('button', { name: 'Mês' }))
-    await pressed('Mês')
-    await expect(title()).toHaveTextContent(/novembro/i)
-    await userEvent.click(
-      canvas.getByRole('button', { name: 'Próximo período' }),
-    )
-    await expect(title()).toHaveTextContent(/dezembro/i)
-    await userEvent.click(
-      canvas.getByRole('button', { name: 'Período anterior' }),
-    )
-
-    await userEvent.click(canvas.getByRole('button', { name: 'Semana' }))
-    await pressed('Semana')
-    await userEvent.click(canvas.getByRole('button', { name: 'Hoje' }))
-    await expect(canvasElement.querySelector('[data-today]')).not.toBeNull()
-    await expect(
-      canvasElement.querySelector('[data-slot="calendar-now-line"]'),
-    ).not.toBeNull()
-  },
-}
-
-export const WorkingWeek: Story = {
-  name: 'Working week',
-  render: function Render(args) {
     const [records, setRecords] = useState<AgendaEntry[]>(entries)
     const [view, setView] = useState({
       anchor: agendaAnchor,
@@ -242,6 +182,71 @@ export const WorkingWeek: Story = {
       </ToastProvider>
     )
   },
+}
+
+export const PeriodNavigation: Story = {
+  render: function Render(args) {
+    const [period, setPeriod] = useState<AgendaPeriod>('week')
+    const [anchor, setAnchor] = useState(agendaAnchor)
+    const range = agendaWindow(anchor, period, agendaTimeZone)
+    return (
+      <Agenda
+        {...args}
+        anchor={anchor}
+        entries={entriesBetween(entries, range.from, range.to)}
+        onAnchorChange={setAnchor}
+        onPeriodChange={setPeriod}
+        period={period}
+      />
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const pressed = (name: string) =>
+      expect(canvas.getByRole('button', { name })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      )
+
+    const title = () => canvasElement.querySelector('[aria-live="polite"]')
+
+    await pressed('Semana')
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Dia' }))
+    await pressed('Dia')
+    await expect(title()).toHaveTextContent('25 de nov.')
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Próximo período' }),
+    )
+    await expect(title()).toHaveTextContent('26 de nov.')
+    await userEvent.click(canvas.getByRole('button', { name: 'Hoje' }))
+    await expect(title()).toHaveTextContent('25 de nov.')
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Mês' }))
+    await pressed('Mês')
+    await expect(title()).toHaveTextContent(/novembro/i)
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Próximo período' }),
+    )
+    await expect(title()).toHaveTextContent(/dezembro/i)
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Período anterior' }),
+    )
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Semana' }))
+    await pressed('Semana')
+    await userEvent.click(canvas.getByRole('button', { name: 'Hoje' }))
+    await expect(canvasElement.querySelector('[data-today]')).not.toBeNull()
+    await expect(
+      canvasElement.querySelector('[data-slot="calendar-now-line"]'),
+    ).not.toBeNull()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const WorkingWeek: Story = {
+  ...Default,
+  name: 'Working week',
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement)
     const item = (id: string) =>
@@ -310,10 +315,11 @@ export const WorkingWeek: Story = {
       ).toBeInTheDocument()
     })
   },
+  tags: ['!dev', '!autodocs'],
 }
 
 export const CancelOffersUndo: Story = {
-  ...WorkingWeek,
+  ...Default,
   args: { mode: 'list' },
   name: 'Cancel offers undo',
   play: async ({ canvasElement }) => {

@@ -1,13 +1,10 @@
 import {
   CalendarDotsIcon,
-  CalendarXIcon,
   GavelIcon,
   type Icon,
   ListChecksIcon,
-  NewspaperIcon,
   PulseIcon,
   TrayIcon,
-  UserCheckIcon,
 } from '@phosphor-icons/react'
 import type {
   InboxCategory,
@@ -65,6 +62,11 @@ export function inboxKindsOf(
   return category ? inboxKindsByCategory[category] : inboxKinds
 }
 
+export const inboxCategoryOf = (kind: InboxKind): InboxCategory =>
+  inboxCategories.find((category) =>
+    (inboxKindsByCategory[category] as readonly InboxKind[]).includes(kind),
+  ) ?? 'tasks'
+
 export const inboxCategoryIcons = {
   all: TrayIcon,
   court: GavelIcon,
@@ -72,18 +74,6 @@ export const inboxCategoryIcons = {
   monitoring: PulseIcon,
   tasks: ListChecksIcon,
 } as const satisfies Record<InboxCategory | 'all', Icon>
-
-export const inboxKindIcons = {
-  'deadline-at-risk': CalendarXIcon,
-  'deadline-fatal': CalendarDotsIcon,
-  'deadline-internal': CalendarDotsIcon,
-  'deadline-stalled': CalendarDotsIcon,
-  'failure-opened': PulseIcon,
-  movement: GavelIcon,
-  publication: NewspaperIcon,
-  'task-assigned': UserCheckIcon,
-  'task-due': ListChecksIcon,
-} as const satisfies Record<InboxKind, Icon>
 
 export const inboxDueToneClasses = {
   attention:

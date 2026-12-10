@@ -12,7 +12,7 @@ export const documentsRecordGroupSchema = defineRecordGroup({
   display: 'list',
   filters: [
     {
-      allLabel: 'Todos os tipos',
+      allLabel: 'Todos',
       id: 'type',
       label: propertyLabels.type,
       options: [
