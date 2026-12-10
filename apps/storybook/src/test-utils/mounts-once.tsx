@@ -2,7 +2,8 @@ import type { StoryContext } from '@storybook/react-vite'
 import { type ComponentType, type ReactNode, useEffect, useState } from 'react'
 import { expect, waitFor, within } from 'storybook/test'
 
-const collectionSelector = '[data-slot="data-collection"]'
+const collectionSelector =
+  '[data-slot="data-collection"], [data-slot="collection-view-body"]'
 const busySelector = 'output[aria-busy="true"]'
 
 const layoutHeaderSelector = {

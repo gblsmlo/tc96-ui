@@ -583,7 +583,7 @@ test('builds the tasks item with its contract at the group path', () => {
   )
   const paths = item.files.map((file) => file.path)
   expect(paths).toContain('blocks/data/tasks/index.ts')
-  expect(paths).toContain('blocks/data/tasks/labels.ts')
+  expect(paths).toContain('blocks/data/tasks/tasks-view.ts')
   expect(paths).toContain('blocks/data/tasks/types.ts')
 })
 

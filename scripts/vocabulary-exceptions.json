@@ -38,5 +38,10 @@
     "file": "packages/ui/src/blocks/data/legal/labels.ts",
     "match": "'Situação' is not a vocabulary term",
     "reason": "Label of the Situação filter of Legal matters (active, archived), a filter of its own and not the lifecycle Status."
+  },
+  {
+    "file": "packages/ui/src/blocks/data/tasks/tasks-view.ts",
+    "match": "status and priority labels come from the vocabulary",
+    "reason": "tasksView is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the status and priority labels are repeated; tasks-view.test.ts fails when they differ from statusLabels and priorityLabels."
   }
 ]
