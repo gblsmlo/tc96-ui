@@ -23,7 +23,7 @@ export interface CalendarEvent {
 export const kindOptions = [
   { label: 'Reunião', tone: 'primary', value: 'meeting' },
   { label: 'Cliente', tone: 'success', value: 'customer' },
-  { label: 'Foco', tone: 'neutral', value: 'focus' },
+  { label: 'Foco', tone: 'primary', value: 'focus' },
   { label: 'Prazo', tone: 'destructive', value: 'deadline' },
   { label: 'Ausência', tone: 'warning', value: 'out-of-office' },
 ] as const satisfies readonly {

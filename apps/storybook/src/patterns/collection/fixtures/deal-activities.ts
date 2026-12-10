@@ -18,7 +18,7 @@ export interface DealActivity {
 }
 
 export const activityKindOptions = [
-  { label: 'Ligação', tone: 'neutral', value: 'call' },
+  { label: 'Ligação', tone: 'primary', value: 'call' },
   { label: 'Reunião', tone: 'primary', value: 'meeting' },
   { label: 'Demo', tone: 'success', value: 'demo' },
   { label: 'Proposta', tone: 'warning', value: 'proposal' },

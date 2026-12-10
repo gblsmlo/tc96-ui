@@ -230,11 +230,11 @@ export const initialTasks: Task[] = [
 ]
 
 export const STATUS_TONE: Record<TaskStatus, CalendarEventChipTone> = {
-  backlog: 'neutral',
+  backlog: 'primary',
   done: 'success',
   'in-progress': 'primary',
   'in-review': 'warning',
-  todo: 'neutral',
+  todo: 'primary',
 }
 
 export const groupings: CollectionDefinition<Task>['groupings'] = [
