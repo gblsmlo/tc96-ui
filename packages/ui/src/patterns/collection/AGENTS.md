@@ -2,7 +2,7 @@
 
 ## Overview
 
-Collection is the screen of one set of records: a toolbar, the layout the user picked, and a footer. The consumer brings the records already prepared. The provider remembers the active layout and grouping. The frame stacks those three areas. The outlet mounts the layout. The pattern never fetches, sorts, persists or ships CSS. Its only state is the uncontrolled preferences.
+Collection is the screen of one set of records: a toolbar, the layout the user picked, and a footer. The consumer brings the records already prepared. The provider remembers the active layout and grouping. The frame stacks those three areas. The outlet mounts the layout. The pattern never fetches, sorts, persists or ships CSS. Its state is the preferences (layout and grouping), kept by the provider when `preferences` is not passed and only reported when it is passed, plus the busy state (`CollectionBusyProvider`: layout code pending and records loading).
 
 The six layouts (`calendar`, `data-grid`, `data-table`, `gallery`, `kanban`, `list-view`) are patterns of their own, each with its own `AGENTS.md`. This file holds only what the collection adds around them.
 
