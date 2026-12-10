@@ -14,6 +14,7 @@ import type { CellSelection } from '../lib/selection'
 import { createSkeletonRowIds } from '../lib/skeleton'
 import type { CollectionDensity } from '../types'
 import { DataGridEmptyRow } from './data-grid-empty-row'
+import { DataGridBodyFrame } from './data-grid-frame'
 import {
   type DataGridGroupCellContext,
   DataGridGroupRow,
@@ -25,7 +26,6 @@ import {
 } from './data-grid-skeleton-rows'
 
 export interface DataGridBodyProps<TData extends RowData> {
-  columnIds: readonly string[]
   columnLayouts: ColumnLayouts
   columns: readonly DataGridColumn<TData>[]
   density: CollectionDensity
@@ -56,7 +56,6 @@ export interface DataGridBodyProps<TData extends RowData> {
 }
 
 export function DataGridBody<TData extends RowData>({
-  columnIds,
   columnLayouts,
   columns,
   density,
@@ -120,7 +119,7 @@ export function DataGridBody<TData extends RowData>({
         <DataGridSkeletonRows
           label={loadingLabel}
           {...(loadingAnatomy ? { anatomy: loadingAnatomy } : {})}
-          columnIds={columnIds}
+          columns={columns}
           columnLayouts={columnLayouts}
           density={density}
           headerRowCount={headerRowCount}
@@ -184,7 +183,7 @@ export function DataGridBody<TData extends RowData>({
       <DataGridSkeletonRows
         label={loadingLabel}
         {...(loadingAnatomy ? { anatomy: loadingAnatomy } : {})}
-        columnIds={columnIds}
+        columns={columns}
         columnLayouts={columnLayouts}
         density={density}
         headerRowCount={headerRowCount}
@@ -197,14 +196,12 @@ export function DataGridBody<TData extends RowData>({
   }
 
   return (
-    <div
-      className="relative grid"
+    <DataGridBodyFrame
       data-slot="data-grid-body"
       data-virtualized={virtualized ? 'true' : undefined}
-      role="rowgroup"
       style={{ height: virtualized ? totalSize : undefined, minWidth }}
     >
       {renderContent()}
-    </div>
+    </DataGridBodyFrame>
   )
 }

@@ -2,6 +2,7 @@ import type {
   RowDragAnnouncements,
   RowMove,
 } from '../collection/shared/lib/row-reorder'
+import type { CellSkeletonShape } from '../collection/types/cell-skeleton'
 
 /**
  * How `DataGridCell` renders a column. `custom` leaves the cell to the column
@@ -99,6 +100,11 @@ export interface DataGridColumnMeta {
   type?: DataGridColumnType
   /** Cell alignment. Defaults to `start`. */
   align?: DataGridAlign
+  /**
+   * Placeholder the column's cells draw while the grid loads. Defaults to
+   * `control` when `loadingAnatomy.cell` is `control`, else `text`.
+   */
+  skeleton?: CellSkeletonShape
   /**
    * Display name of the column in menus and accessible names. Defaults to the
    * column id.

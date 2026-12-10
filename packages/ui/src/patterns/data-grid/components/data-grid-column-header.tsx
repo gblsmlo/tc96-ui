@@ -7,6 +7,7 @@ import { cn } from '@tc96/utils'
 import { HEADER_ALIGN } from '../lib/constants'
 import type { DataGridHeader } from '../lib/data-grid-features'
 import type { DataGridColumnMeta } from '../types'
+import { DataGridColumnHeaderLabel } from './data-grid-column-header-label'
 import {
   DataGridColumnMenu,
   type DataGridColumnMenuLabels,
@@ -75,17 +76,7 @@ export function DataGridColumnHeader<TData extends RowData>({
           />
         </Menu>
       ) : (
-        <div
-          className={cn(
-            'flex min-w-0 flex-1 items-center gap-1.5 truncate px-1 font-medium',
-            align,
-          )}
-        >
-          {meta.type ? (
-            <DataGridColumnTypeIcon aria-hidden="true" type={meta.type} />
-          ) : null}
-          <span className="truncate">{label}</span>
-        </div>
+        <DataGridColumnHeaderLabel header={header} />
       )}
 
       {column.getCanResize() ? (
