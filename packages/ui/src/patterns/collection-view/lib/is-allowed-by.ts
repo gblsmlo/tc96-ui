@@ -4,5 +4,9 @@ export function isAllowedBy(
   when: CollectionViewWhen | undefined,
   record: object,
 ): boolean {
-  throw new Error('not implemented')
+  if (when === undefined) return true
+  const fields = record as Readonly<Record<string, unknown>>
+  return Object.entries(when).every(
+    ([field, value]) => fields[field] !== !value,
+  )
 }
