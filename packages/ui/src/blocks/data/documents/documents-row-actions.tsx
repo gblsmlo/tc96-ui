@@ -113,16 +113,6 @@ export function documentsRowActionsOf(
   return [reach, arrange, access, remove].filter((group) => group.length > 0)
 }
 
-export const hasDocumentsRowActions = (context: DocumentsFieldContext) =>
-  Boolean(
-    context.onOpen ||
-      context.onDownload ||
-      context.onRename ||
-      context.onPinnedChange ||
-      context.onShare ||
-      context.onDelete,
-  )
-
 /** Row actions menu of `Documents`: open, rename, share, download, pin and delete, each shown only when its callback is set. It never changes the record. */
 export function DocumentsRowActions({
   context,

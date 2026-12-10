@@ -6,19 +6,11 @@ import {
   CardHeader,
   CardTitle,
 } from '@tc96/ui/card'
+import { DataCollectionCaption } from '../shared/collection/data-collection-record-parts'
 import {
-  DataCollectionCaption,
-  type DataCollectionListColumn,
-  DataCollectionListField,
-  DataCollectionListRow,
-} from '../shared/collection/data-collection-record-parts'
-import {
-  DocumentsAccessField,
-  DocumentsCreatedAtField,
   DocumentsCreatedByField,
   type DocumentsFieldContext,
   DocumentsPinnedBadge,
-  DocumentsPinnedMark,
   DocumentsSharedMark,
   DocumentsTypeIcon,
   DocumentsUploadState,
@@ -39,104 +31,6 @@ const detailOf = (item: DocumentsRecord): string | null | undefined => {
   if (item.kind === 'link') return item.site ?? item.url
   return item.excerpt
 }
-
-const documentsListFieldWidth = {
-  access: 'w-32',
-  createdAt: 'w-28',
-  createdBy: 'w-24',
-} as const
-
-/** The trailing columns of a list row, with the width class of each field. */
-export const documentsListColumns = (
-  labels: DocumentsFieldContext['labels'],
-): DataCollectionListColumn[] => [
-  {
-    className: documentsListFieldWidth.access,
-    id: 'access',
-    label: labels.columns.access,
-  },
-  {
-    className: documentsListFieldWidth.createdAt,
-    id: 'createdAt',
-    label: labels.columns.createdAt,
-  },
-  {
-    className: documentsListFieldWidth.createdBy,
-    id: 'createdBy',
-    label: labels.columns.createdBy,
-  },
-]
-
-export const renderDocumentsListRow =
-  (context: DocumentsFieldContext) => (item: DocumentsRecord) => {
-    const { labels, onOpen, onSelectedChange, selectedIds } = context
-    const detail = detailOf(item)
-    const hasUpload = documentsUploadOf(item) !== null
-    return (
-      <DataCollectionListRow
-        actions={
-          documentsRowActionsOf(context, item).length > 0 ? (
-            <DocumentsRowActions context={context} item={item} />
-          ) : undefined
-        }
-        caption={[
-          ...(detail ? [detail] : []),
-          ...(item.linkedTo ? [item.linkedTo] : []),
-        ]}
-        fields={
-          hasUpload ? (
-            <DocumentsUploadState context={context} item={item} />
-          ) : (
-            <>
-              <DataCollectionListField
-                className={documentsListFieldWidth.access}
-                columnId="access"
-              >
-                <DocumentsAccessField context={context} item={item} />
-              </DataCollectionListField>
-              <DataCollectionListField
-                className={documentsListFieldWidth.createdAt}
-                columnId="createdAt"
-              >
-                <DocumentsCreatedAtField context={context} item={item} />
-              </DataCollectionListField>
-              <DataCollectionListField
-                className={documentsListFieldWidth.createdBy}
-                columnId="createdBy"
-              >
-                <DocumentsCreatedByField
-                  avatarOnly
-                  context={context}
-                  item={item}
-                />
-              </DataCollectionListField>
-            </>
-          )
-        }
-        icon={<DocumentsTypeIcon context={context} item={item} />}
-        mark={
-          item.pinned ? (
-            <DocumentsPinnedMark context={context} item={item} />
-          ) : undefined
-        }
-        onOpen={
-          onOpen && documentsOpens(item) ? () => onOpen(item.id) : undefined
-        }
-        openLabel={labels.openRecord(item.name)}
-        selection={
-          onSelectedChange
-            ? {
-                checked: selectedIds.has(item.id),
-                label: labels.selectRecord(item.name),
-                onCheckedChange: (checked) =>
-                  onSelectedChange(item.id, checked),
-              }
-            : undefined
-        }
-        title={item.name}
-      />
-    )
-  }
 
 export const renderDocumentsGalleryCard =
   (context: DocumentsFieldContext) => (item: DocumentsRecord) => {
@@ -161,7 +55,7 @@ export const renderDocumentsGalleryCard =
               src={item.previewUrl}
             />
           ) : (
-            <DocumentsTypeIcon context={context} item={item} size="xl" />
+            <DocumentsTypeIcon item={item} size="xl" />
           )}
           <DocumentsPinnedBadge context={context} item={item} />
         </div>
@@ -204,10 +98,11 @@ export const renderDocumentsGalleryCard =
           {hasUpload ? (
             <DocumentsUploadState context={context} item={item} />
           ) : (
-            <>
-              <DocumentsCreatedByField context={context} item={item} />
-              <DocumentsCreatedAtField context={context} item={item} />
-            </>
+            <DocumentsCreatedByField
+              context={context}
+              item={item}
+              variant="plain"
+            />
           )}
         </CardFooter>
       </Card>

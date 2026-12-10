@@ -41,7 +41,7 @@ export const fixedAndSavedViewSwitcherSchema = defineViewSwitcher({
       label: 'Views',
       searchable: false,
       views: [
-        { id: 'all', label: 'Todas as pessoas' },
+        { id: 'all', label: 'Todas' },
         { id: 'mine', label: 'Minhas pessoas' },
       ],
     },

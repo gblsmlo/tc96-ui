@@ -49,7 +49,7 @@ export function DocumentsPinned({
               key={item.id}
               render={<li />}
             >
-              <DocumentsTypeIcon context={context} item={item} size="sm" />
+              <DocumentsTypeIcon item={item} size="sm" />
               <div className="grid min-w-0 flex-1 gap-0.5">
                 <CardTitle
                   className="truncate font-medium text-sm leading-5"

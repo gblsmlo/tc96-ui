@@ -15,7 +15,7 @@ export const savedViews: SavedView[] = [
   {
     count: 248,
     id: 'all',
-    label: 'Todas as pessoas',
+    label: 'Todas',
   },
   {
     count: 0,

@@ -130,7 +130,6 @@ export function DocumentsToolbar({
   const value: ViewSettingsValue<typeof schema> = {
     layouts: {
       gallery: layoutValue,
-      list: layoutValue,
       table: layoutValue,
     },
     mode,

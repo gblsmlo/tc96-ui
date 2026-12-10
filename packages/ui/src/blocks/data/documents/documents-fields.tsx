@@ -5,6 +5,7 @@ import {
   iconFrameStyle,
 } from '@tc96/ui/icon-frame'
 import { Progress } from '@tc96/ui/progress'
+import { cn } from '@tc96/utils'
 import {
   DataDate,
   DataOwner,
@@ -14,15 +15,17 @@ import type { DataPropertyVariant } from '../shared/properties/types'
 import {
   documentsAccesses,
   documentsAccessIcons,
+  documentsTypeClassName,
+  documentsTypeColor,
   documentsTypeIcons,
   documentsTypeOf,
   documentsTypes,
+  documentsTypeTones,
 } from './documents-options'
 import type {
   DocumentsLabels,
   DocumentsPerson,
   DocumentsRecord,
-  DocumentsTypeColors,
   DocumentsUpload,
 } from './types'
 
@@ -39,7 +42,7 @@ export interface DocumentsFieldContext {
   people: readonly DocumentsPerson[]
   selectedIds: ReadonlySet<string>
   timeZone: string
-  typeColors?: DocumentsTypeColors
+  typeVariant?: DataPropertyVariant
 }
 
 interface FieldProps {
@@ -58,38 +61,26 @@ export const documentsOpens = (item: DocumentsRecord) =>
 
 /** Renders the type icon of a `Documents` record. Takes prepared values and never fetches. */
 export function DocumentsTypeIcon({
-  context,
   item,
   size,
-}: FieldProps & {
+}: Pick<FieldProps, 'item'> & {
   /** Size of the frame; without it the icon renders as a 16px glyph with no frame, as on a row. */
   size?: IconFrameSize
 }) {
   const type = documentsTypeOf(item)
   const TypeIcon = documentsTypeIcons[type]
-  if (!size && item.kind === 'link' && item.iconUrl)
-    return (
-      <img
-        alt=""
-        className="size-4 shrink-0"
-        data-slot="documents-site-icon"
-        loading="lazy"
-        referrerPolicy="no-referrer"
-        src={item.iconUrl}
-      />
-    )
   if (!size)
     return (
       <TypeIcon
         aria-hidden="true"
         className="size-4 shrink-0"
         data-type={type}
-        style={iconFrameStyle(context.typeColors?.[type], 'plain')}
+        style={iconFrameStyle(documentsTypeColor(type), 'plain')}
       />
     )
   return (
     <IconFrame
-      color={context.typeColors?.[type]}
+      color={documentsTypeColor(type)}
       data-type={type}
       shape="rounded"
       size={size}
@@ -190,7 +181,6 @@ export function DocumentsUploadState({ context, item }: FieldProps) {
 export function DocumentsNameField({ context, item }: FieldProps) {
   return (
     <span className="flex min-w-56 max-w-96 items-center gap-2">
-      <DocumentsTypeIcon context={context} item={item} />
       <span className="grid min-w-0 gap-1">
         <span className="flex min-w-0 items-center gap-1.5">
           <span className="min-w-0 truncate font-medium">{item.name}</span>
@@ -204,19 +194,34 @@ export function DocumentsNameField({ context, item }: FieldProps) {
 
 /** Renders the type value of a `Documents` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function DocumentsTypeField({ context, item, variant }: FieldProps) {
+  const type = documentsTypeOf(item)
+  const TypeIcon = documentsTypeIcons[type]
   const { labels } = context
+  if (variant === 'badge')
+    return (
+      <DataSelect
+        ariaLabel={labels.columns.type}
+        options={documentsTypes.map((value) => ({
+          icon: documentsTypeIcons[value],
+          label: labels.types[value],
+          tone: documentsTypeTones[value],
+          value,
+        }))}
+        value={type}
+        variant="badge"
+      />
+    )
   return (
-    <DataSelect
-      ariaLabel={labels.columns.type}
-      options={documentsTypes.map((type) => ({
-        icon: documentsTypeIcons[type],
-        label: labels.types[type],
-        tone: 'neutral' as const,
-        value: type,
-      }))}
-      value={documentsTypeOf(item)}
-      variant={variant}
-    />
+    <span
+      className={cn(
+        'flex min-w-0 items-center gap-1.5',
+        documentsTypeClassName(type),
+      )}
+      data-type={type}
+    >
+      <TypeIcon aria-hidden="true" className="size-4 shrink-0" />
+      <span className="truncate">{labels.types[type]}</span>
+    </span>
   )
 }
 
@@ -295,21 +300,6 @@ export function DocumentsSizeField({ context, item }: FieldProps) {
       }
     >
       {size ?? context.labels.noSize}
-    </span>
-  )
-}
-
-/** Renders the linked to value of a `Documents` record as a property display. Takes prepared values; it never fetches or edits them. */
-export function DocumentsLinkedToField({ context, item }: FieldProps) {
-  return (
-    <span
-      className={
-        item.linkedTo
-          ? 'block max-w-64 truncate'
-          : 'block text-muted-foreground'
-      }
-    >
-      {item.linkedTo ?? context.labels.noLink}
     </span>
   )
 }

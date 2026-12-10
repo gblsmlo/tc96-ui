@@ -6,17 +6,12 @@ import {
   DocumentsCreatedAtField,
   DocumentsCreatedByField,
   type DocumentsFieldContext,
-  DocumentsLinkedToField,
   DocumentsNameField,
   DocumentsSizeField,
   DocumentsTypeField,
   documentsSizeOf,
 } from './documents-fields'
 import { documentsTypeOf } from './documents-options'
-import {
-  DocumentsRowActions,
-  hasDocumentsRowActions,
-} from './documents-row-actions'
 import type { DocumentsRecord } from './types'
 
 export function createDocumentsColumns(
@@ -51,23 +46,23 @@ export function createDocumentsColumns(
       ...column('type'),
       accessorFn: (item) => documentsTypeOf(item),
       cell: ({ row }) => (
-        <DocumentsTypeField context={context} item={row.original} />
+        <DocumentsTypeField
+          context={context}
+          item={row.original}
+          variant={context.typeVariant}
+        />
       ),
       size: 150,
-    },
-    {
-      ...column('linkedTo'),
-      accessorFn: (item) => item.linkedTo,
-      cell: ({ row }) => (
-        <DocumentsLinkedToField context={context} item={row.original} />
-      ),
-      size: 220,
     },
     {
       ...column('access'),
       accessorFn: (item) => item.access,
       cell: ({ row }) => (
-        <DocumentsAccessField context={context} item={row.original} />
+        <DocumentsAccessField
+          context={context}
+          item={row.original}
+          variant="plain"
+        />
       ),
       size: 170,
     },
@@ -75,7 +70,11 @@ export function createDocumentsColumns(
       ...column('createdBy'),
       accessorFn: (item) => item.createdById,
       cell: ({ row }) => (
-        <DocumentsCreatedByField context={context} item={row.original} />
+        <DocumentsCreatedByField
+          context={context}
+          item={row.original}
+          variant="plain"
+        />
       ),
       size: 190,
     },
@@ -83,7 +82,11 @@ export function createDocumentsColumns(
       ...column('createdAt'),
       accessorFn: (item) => item.createdAt,
       cell: ({ row }) => (
-        <DocumentsCreatedAtField context={context} item={row.original} />
+        <DocumentsCreatedAtField
+          context={context}
+          item={row.original}
+          variant="plain"
+        />
       ),
       size: 140,
     },
@@ -96,22 +99,6 @@ export function createDocumentsColumns(
       meta: { align: 'end', label: labels.columns.size },
       size: 110,
     },
-    ...(hasDocumentsRowActions(context)
-      ? [
-          {
-            cell: ({ row }) => (
-              <DocumentsRowActions context={context} item={row.original} />
-            ),
-            enableSorting: false,
-            header: () => (
-              <span className="sr-only">{labels.columns.actions}</span>
-            ),
-            id: 'actions',
-            meta: { align: 'end', label: labels.columns.actions },
-            size: 56,
-          } satisfies DataTableColumnDef<DocumentsRecord>,
-        ]
-      : []),
   ]
 }
 
@@ -120,7 +107,6 @@ export const documentsColumnSkeletons: Readonly<
 > = {
   name: 'title',
   type: 'badge',
-  linkedTo: 'text',
   access: 'badge',
   createdBy: 'avatar',
   createdAt: 'text',

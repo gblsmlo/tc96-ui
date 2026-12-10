@@ -3,7 +3,6 @@ import {
   FileTextIcon,
   LinkSimpleIcon,
   NotePencilIcon,
-  PlusIcon,
   UploadSimpleIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
@@ -59,7 +58,6 @@ export function DocumentsCreateMenu({
         <MenuTrigger
           render={<ToolbarButton render={<Button type="button" />} />}
         >
-          <PlusIcon aria-hidden="true" />
           {labels.create}
           <CaretDownIcon aria-hidden="true" />
         </MenuTrigger>
