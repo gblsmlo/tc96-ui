@@ -196,6 +196,10 @@ O gatilho da agregação no rodapé é um `Button` `ghost`, com `bg-accent` no h
 
 Vencimento em tom de atenção no bloco `Blocks/Data/Inbox`, medido em 2026-12-09 nas cores computadas da story `Inbox` (texto 4,5:1). Na linha selecionada, `--warning-foreground` puro fica em 4,41:1 sobre o fundo da seleção no claro e reprova no axe; ali o texto passa a ser `--warning-foreground` misturado a 90% com `--foreground`, como no `RecordStatusBadge`, sem mudar token. Claro: 4,82:1 em repouso e 4,97:1 na linha selecionada. Escuro: 10,15:1 e 9,54:1. O tom de erro (`--destructive-foreground`) não muda: 6,15:1 e 5,63:1 no claro, 6,05:1 e 5,47:1 no escuro.
 
+### `Documents`
+
+O tipo em texto simples (coluna Tipo da tabela, `typeVariant` padrão) pinta só o ícone com o tom do tipo; o rótulo fica na cor do texto. Com o rótulo no tom, o `teal-foreground` do Weblink ficou em 3,51:1 sobre a linha com hover (`#009689` sobre `#fafaf9`, medido pelo axe em 2026-12-10), abaixo dos 4,5:1 de texto; o ícone precisa de 3:1 e o `teal-foreground` dá 3,66:1 sobre o fundo claro (calculado em `property-meta`), sem mudar o valor de nenhum token. A versão com badge não mudou. As 12 stories de `Blocks/Data/Documents` passam no axe no tema claro; o escuro não foi medido.
+
 ### `state-surface`
 
 Contraste de `state-surface`, medido no navegador sobre o `--background` do tema de exemplo (texto 4,5:1, ícone 3:1). Claro: título 14,52:1, descrição 5,48:1. Escuro: título 16,03:1, descrição 5,35:1. Ícone sobre a moldura composta sobre o fundo (gráfico, 3:1): `text-foreground` sobre `bg-muted/60`, claro 13,80:1 e escuro 15,12:1; `var(--destructive)` sobre o fundo de 6%, claro 3,37:1 e escuro 4,68:1. A descrição em escuro (`text-muted-foreground` do `EmptyDescription` do COSS) depende do `--muted-foreground` escuro do tema: com 80% de `stone-500` mede 5,35:1; com 90% ficava em 4,44:1.

@@ -24,6 +24,10 @@ export function createDocumentsColumns(
     id,
     meta: { label: labels.columns[id] },
   })
+  const growColumn = (id: keyof typeof labels.columns) => ({
+    ...column(id),
+    meta: { grow: true, label: labels.columns[id] },
+  })
 
   return [
     ...(selectable
@@ -40,10 +44,10 @@ export function createDocumentsColumns(
       cell: ({ row }) => (
         <DocumentsNameField context={context} item={row.original} />
       ),
-      size: 340,
+      size: 420,
     },
     {
-      ...column('type'),
+      ...growColumn('type'),
       accessorFn: (item) => documentsTypeOf(item),
       cell: ({ row }) => (
         <DocumentsTypeField
@@ -55,7 +59,15 @@ export function createDocumentsColumns(
       size: 150,
     },
     {
-      ...column('access'),
+      ...growColumn('size'),
+      accessorFn: (item) => documentsSizeOf(item),
+      cell: ({ row }) => (
+        <DocumentsSizeField context={context} item={row.original} />
+      ),
+      size: 110,
+    },
+    {
+      ...growColumn('access'),
       accessorFn: (item) => item.access,
       cell: ({ row }) => (
         <DocumentsAccessField
@@ -67,7 +79,7 @@ export function createDocumentsColumns(
       size: 170,
     },
     {
-      ...column('createdBy'),
+      ...growColumn('createdBy'),
       accessorFn: (item) => item.createdById,
       cell: ({ row }) => (
         <DocumentsCreatedByField
@@ -79,7 +91,7 @@ export function createDocumentsColumns(
       size: 190,
     },
     {
-      ...column('createdAt'),
+      ...growColumn('createdAt'),
       accessorFn: (item) => item.createdAt,
       cell: ({ row }) => (
         <DocumentsCreatedAtField
@@ -90,15 +102,6 @@ export function createDocumentsColumns(
       ),
       size: 140,
     },
-    {
-      ...column('size'),
-      accessorFn: (item) => documentsSizeOf(item),
-      cell: ({ row }) => (
-        <DocumentsSizeField context={context} item={row.original} />
-      ),
-      meta: { align: 'end', label: labels.columns.size },
-      size: 110,
-    },
   ]
 }
 
@@ -107,8 +110,8 @@ export const documentsColumnSkeletons: Readonly<
 > = {
   name: 'title',
   type: 'badge',
+  size: 'text',
   access: 'badge',
   createdBy: 'avatar',
   createdAt: 'text',
-  size: 'text',
 }

@@ -15,7 +15,7 @@ export const defaultDocumentsLabels: DocumentsLabels = {
   },
   actionsFor: (name) => `Ações de ${name}`,
   allCreators: 'Todas',
-  allTypes: 'Todos os tipos',
+  allTypes: 'Todos',
   clearFilters: viewSettingsLabels.clearFilters,
   clearSelection: 'Limpar seleção',
   columns: {
