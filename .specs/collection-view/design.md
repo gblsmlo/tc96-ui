@@ -1580,3 +1580,12 @@ Fases de #745 e as seções que cada uma consome. Os números de issue são os q
 - [GAP: mudar o size de uma coluna por change também desliga o grow dela, como columnSizes faz hoje (inbox-columns.tsx:99-101), ou os dois membros ficam independentes — decides: dono em #756] (seção 20; proposta do arquiteto: independentes)
 - [GAP: um consumidor que muda texts.markError por change não vê o novo texto na linha fixa de erro do Inbox, que lê inboxView.texts.markError; o Inbox lê os textos da definição que recebeu, ou o consumidor passa o próprio slots.footer — decides: dono em #756] (seção 20)
 - [GAP: tone destructive numa ação e escolha múltipla em ação em massa ficam fora do formato ou entram — decides: dono em #761] (seção 10.2)
+
+## 22. Lições do piloto do Inbox (#756)
+
+- **Linha fixa de `markError` respeita `extendCollectionView`:** `Inbox` lê `(definition ?? inboxView).texts?.markError` com fallback para `inboxView.texts.markError` e mantém qualquer `slots?.footer` passado pelo consumidor abaixo do alerta.
+- **Textos usados dentro de células ficam em `texts`:** como `CollectionViewCellProps` recebe `texts` e `icons` (e não `definition.labels`), rótulos lidos pelas células (`categories`, `origins`, `markRead`, `markUnread`, `noDue`, `noDueMark`) ficam em `inboxView.texts`, aproveitando o merge profundo de objetos aninhados em `extendCollectionView`.
+- **Ícones em células:** `CollectionViewIcon` é `ComponentType<{ className?: string }>`, então `InboxAreaCell` envolve o ícone em `<span aria-hidden="true">` em vez de passar `aria-hidden` diretamente ao componente de ícone.
+- **Ações em massa desabilitadas durante reload:** `CollectionView` passa `reloading={pending && records.length > 0}` para `CollectionViewSelectionBar`, preservando a regra de desabilitar ações em massa enquanto os registros recarregam no lugar.
+- **Alargamento de literais em `CollectionViewTextsOf`:** como `defineCollectionView` usa `const D`, os valores de `texts` vinham como literais (`'Inbox'`), o que impedia `extendCollectionView(..., { change: { texts } })` de aceitar outra `string`; `CollectionViewTextsOf` agora alarga folhas `string` recursivamente preservando as chaves conhecidas.
+

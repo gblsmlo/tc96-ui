@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Inbox } from '@tc96/ui/blocks/data/inbox'
+import { Inbox, type InboxProps } from '@tc96/ui/blocks/data/inbox'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
+import { metaComponent } from '../../../test-utils/meta-component.ts'
 import {
   expectBulkActionsDisabled,
   expectRecordsStayWhileReloading,
@@ -12,27 +13,47 @@ const { items, total } = readInbox(entries)
 
 const meta = {
   args: {
-    entries: items,
-    onCategoryChange: fn(),
-    onKindFilterChange: fn(),
-    onMarkRead: fn(),
-    onOpen: fn(),
-    onPageChange: fn(),
-    onReadChange: fn(),
-    onReadFilterChange: fn(),
-    onReceivedFilterChange: fn(),
-    onSelectedIdsChange: fn(),
-    onSortChange: fn(),
-    page: 1,
+    onAction: fn(),
+    onStateChange: fn(),
     pageCount: Math.ceil(total / pageSize),
     pageSize,
-    sort: 'newest',
+    records: items,
     total,
   },
-  component: Inbox,
-  parameters: { layout: 'padded' },
+  component: metaComponent<InboxProps>(Inbox),
+  parameters: {
+    docs: {
+      usage: `
+import { ScalesIcon } from '@phosphor-icons/react'
+import { Inbox, inboxParts, inboxView } from '@tc96/ui/blocks/data/inbox'
+import { extendCollectionView, defineCollectionParts } from '@tc96/ui/patterns/collection-view'
+
+const view = extendCollectionView(inboxView, {
+  change: {
+    columns: { entry: { size: 520 } },
+    labels: { views: { court: 'Tribunais' } },
+    texts: {
+      categories: { court: 'Tribunais' },
+      title: 'Caixa de entrada',
+    },
+  },
+})
+
+const parts = defineCollectionParts(view, {
+  ...inboxParts,
+  icons: { ...inboxParts.icons, court: ScalesIcon },
+})
+
+export function InboxScreen({ records }) {
+  return <Inbox definition={view} parts={parts} records={records} />
+}
+`,
+    },
+    layout: 'padded',
+  },
+  render: (args) => <Inbox {...args} />,
   title: 'Blocks/Data/Inbox',
-} satisfies Meta<typeof Inbox>
+} satisfies Meta<InboxProps>
 
 export default meta
 
@@ -57,20 +78,26 @@ export const DisplayMenuFiltersByReadState: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Exibição' }))
     const menu = within(await screen.findByRole('menu'))
-    await expect(menu.getByText('Organizado por')).toBeVisible()
+    await expect(menu.getByText('Exibição')).toBeVisible()
     await expect(menu.getByText('Filtrado por')).toBeVisible()
     await userEvent.click(menu.getByRole('menuitem', { name: /^Leitura/ }))
     await userEvent.click(
       await screen.findByRole('menuitemradio', { name: 'Não lidas' }),
     )
-    await expect(args.onReadFilterChange).toHaveBeenLastCalledWith('unread')
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ filters: { read: 'unread' }, page: 1 }),
+      { filter: 'read', type: 'filter', value: 'unread' },
+    )
     await closeMenu()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Exibição (1)' }))
     await userEvent.click(
       await screen.findByRole('menuitem', { name: 'Limpar filtros' }),
     )
-    await expect(args.onReadFilterChange).toHaveBeenLastCalledWith(null)
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ filters: {}, page: 1 }),
+      { type: 'clearFilters' },
+    )
     await closeMenu()
   },
   tags: ['!dev', '!autodocs'],
@@ -80,7 +107,7 @@ const [firstEntry] = items
 
 export const Reloading: Story = {
   parameters: { a11y: reloadingA11y },
-  args: { pending: true, selectedIds: [firstEntry.id] },
+  args: { defaultState: { selectedIds: [firstEntry.id] }, pending: true },
   play: async ({ canvasElement }) => {
     await expectRecordsStayWhileReloading(
       canvasElement,
@@ -125,19 +152,23 @@ export const RowReadButtonTogglesReadState: Story = {
         name: `Marcar ${unreadEntry.title} como lida`,
       }),
     )
-    await expect(args.onReadChange).toHaveBeenLastCalledWith(
-      unreadEntry.id,
-      true,
-    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      field: 'read',
+      id: unreadEntry.id,
+      type: 'edit',
+      value: true,
+    })
     await userEvent.click(
       canvas.getByRole('button', {
         name: `Marcar ${readEntry.title} como não lida`,
       }),
     )
-    await expect(args.onReadChange).toHaveBeenLastCalledWith(
-      readEntry.id,
-      false,
-    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      field: 'read',
+      id: readEntry.id,
+      type: 'edit',
+      value: false,
+    })
   },
   tags: ['!dev', '!autodocs'],
 }
@@ -159,10 +190,11 @@ export const MarkReadActionSendsOnlyUnreadIds: Story = {
     await userEvent.click(
       actions.getByRole('button', { name: 'Marcar como lida' }),
     )
-    await expect(args.onMarkRead).toHaveBeenCalledWith([
-      unreadEntry.id,
-      secondUnreadEntry.id,
-    ])
+    await expect(args.onAction).toHaveBeenCalledWith({
+      action: 'markRead',
+      ids: [unreadEntry.id, secondUnreadEntry.id],
+      type: 'run',
+    })
   },
   tags: ['!dev', '!autodocs'],
 }
@@ -181,7 +213,11 @@ export const OpenActionNeedsExactlyOneRow: Story = {
     await expect(actions.getByRole('button', { name: 'Abrir' })).toBeDisabled()
     await selectEntry(canvas, readEntry.title)
     await userEvent.click(actions.getByRole('button', { name: 'Abrir' }))
-    await expect(args.onOpen).toHaveBeenCalledWith(unreadEntry.id)
+    await expect(args.onAction).toHaveBeenCalledWith({
+      action: 'open',
+      ids: [unreadEntry.id],
+      type: 'run',
+    })
   },
   tags: ['!dev', '!autodocs'],
 }
@@ -193,7 +229,10 @@ export const RowTriggerOpensEntry: Story = {
         name: `Abrir ${firstEntry.title}`,
       }),
     )
-    await expect(args.onOpen).toHaveBeenLastCalledWith(firstEntry.id)
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      id: firstEntry.id,
+      type: 'open',
+    })
   },
   tags: ['!dev', '!autodocs'],
 }
@@ -202,14 +241,18 @@ export const SelectingRowsReportsIds: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await selectEntry(canvas, firstEntry.title)
-    await expect(args.onSelectedIdsChange).toHaveBeenLastCalledWith([
-      firstEntry.id,
-    ])
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ selectedIds: [firstEntry.id] }),
+      { selectedIds: [firstEntry.id], type: 'select' },
+    )
     await userEvent.click(
       canvas.getByRole('checkbox', { name: 'Selecionar todas as entradas' }),
     )
-    await expect(args.onSelectedIdsChange).toHaveBeenLastCalledWith(
-      items.map((entry) => entry.id),
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        selectedIds: items.map((entry) => entry.id),
+      }),
+      { selectedIds: items.map((entry) => entry.id), type: 'select' },
     )
   },
   tags: ['!dev', '!autodocs'],
@@ -221,7 +264,10 @@ export const CategorySwitcherReportsCategory: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Todos' }))
     const list = within(await screen.findByRole('dialog', { name: 'Todos' }))
     await userEvent.click(list.getByRole('button', { name: 'Agenda' }))
-    await expect(args.onCategoryChange).toHaveBeenLastCalledWith('deadlines')
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 1, view: 'deadlines' }),
+      { type: 'view', view: 'deadlines' },
+    )
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 
     await userEvent.click(canvas.getByRole('button', { name: 'Agenda' }))
@@ -229,7 +275,10 @@ export const CategorySwitcherReportsCategory: Story = {
       await screen.findByRole('dialog', { name: 'Agenda' }),
     )
     await userEvent.click(reopened.getByRole('button', { name: 'Todos' }))
-    await expect(args.onCategoryChange).toHaveBeenLastCalledWith(null)
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 1, view: null }),
+      { type: 'view', view: null },
+    )
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   },
   tags: ['!dev', '!autodocs'],
@@ -239,13 +288,14 @@ export const DisplayMenuFiltersByKind: Story = {
   play: async ({ args, canvasElement }) => {
     await openDisplayItem(canvasElement, 'Exibição', /^Motivo/)
     await expect(
-      await screen.findByRole('menuitemradio', { name: 'Todos' }),
+      await screen.findByRole('menuitemradio', { name: 'Qualquer' }),
     ).toBeVisible()
     await userEvent.click(
       await screen.findByRole('menuitemradio', { name: 'Nova publicação' }),
     )
-    await expect(args.onKindFilterChange).toHaveBeenLastCalledWith(
-      'publication',
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ filters: { kind: 'publication' }, page: 1 }),
+      { filter: 'kind', type: 'filter', value: 'publication' },
     )
     await closeMenu()
   },
@@ -258,7 +308,10 @@ export const DisplayMenuFiltersByReceivedTime: Story = {
     await userEvent.click(
       await screen.findByRole('menuitemradio', { name: 'Hoje' }),
     )
-    await expect(args.onReceivedFilterChange).toHaveBeenLastCalledWith('today')
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ filters: { received: 'today' }, page: 1 }),
+      { filter: 'received', type: 'filter', value: 'today' },
+    )
     await closeMenu()
   },
   tags: ['!dev', '!autodocs'],
@@ -270,7 +323,13 @@ export const DisplayMenuSortsEntries: Story = {
     await userEvent.click(
       await screen.findByRole('menuitemradio', { name: 'Mais antigas' }),
     )
-    await expect(args.onSortChange).toHaveBeenLastCalledWith('oldest')
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        page: 1,
+        sort: { direction: 'asc', id: 'oldest' },
+      }),
+      { sort: { direction: 'asc', id: 'oldest' }, type: 'sort' },
+    )
     await closeMenu()
   },
   tags: ['!dev', '!autodocs'],
@@ -281,7 +340,10 @@ export const PaginationGoesToNextPage: Story = {
     await userEvent.click(
       within(canvasElement).getByRole('button', { name: 'Próxima página' }),
     )
-    await expect(args.onPageChange).toHaveBeenLastCalledWith(2)
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 2 }),
+      { page: 2, type: 'page' },
+    )
   },
   tags: ['!dev', '!autodocs'],
 }

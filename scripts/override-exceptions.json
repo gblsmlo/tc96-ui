@@ -384,7 +384,7 @@
     "reason": "A superfície da List (borda em `border/80`, raio, fundo `card/40` e sombra) fica na raiz do `ScrollArea` para que a barra de rolagem e o fade fiquem dentro dela; é a mesma superfície do `div` com `overflow-auto` que ela substituiu."
   },
   {
-    "file": "packages/ui/src/blocks/data/inbox/inbox-fields.tsx",
+    "file": "packages/ui/src/blocks/data/inbox/inbox-cells.tsx",
     "component": "Button",
     "className": "rounded-full",
     "reason": "O alternador de leitura da Inbox é um botão `ghost` `icon-xs` redondo em volta do ponto de lida/não lida, como no lemind (`features/inbox/components/inbox-read-toggle.tsx`); o COSS não tem botão de ícone redondo, e o raio `rounded-md` do `icon-xs` desenharia um quadrado em volta de um círculo no hover e no foco."

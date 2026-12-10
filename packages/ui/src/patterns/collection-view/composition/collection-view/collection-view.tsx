@@ -366,6 +366,7 @@ export function CollectionView<
                           onChange={apply}
                           onClearSelection={clearSelection}
                           records={records}
+                          reloading={pending && records.length > 0}
                           selectedRows={selectedRows}
                           state={state}
                           texts={texts}

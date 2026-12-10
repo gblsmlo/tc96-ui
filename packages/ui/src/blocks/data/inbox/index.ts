@@ -1,19 +1,13 @@
+export { Inbox, type InboxProps } from './inbox'
 export {
-  Inbox,
   inboxCategories,
+  inboxDueToneClasses,
   inboxKinds,
   inboxKindsByCategory,
   inboxSorts,
-} from './inbox'
-export {
-  defineInboxViewSettings,
-  type InboxViewSettingsOptions,
-  inboxViewSettingsSchema,
-} from './inbox-schema-defaults'
-export type {
-  InboxViewSettingsLabels,
-  InboxViewSettingsSchema,
-} from './inbox-schema-ui'
+} from './inbox-options'
+export { inboxCategoryIcons, inboxParts } from './inbox-parts'
+export { inboxView } from './inbox-view'
 export type {
   InboxActionId,
   InboxCategory,
@@ -22,10 +16,8 @@ export type {
   InboxDueTone,
   InboxEntry,
   InboxKind,
-  InboxLabels,
-  InboxLabelsOverride,
   InboxOrigin,
-  InboxProps,
+  InboxPartsOptions,
   InboxReadFilter,
   InboxReceivedFilter,
   InboxSort,

@@ -1,28 +1,20 @@
-import {
-  CalendarDotsIcon,
-  GavelIcon,
-  type Icon,
-  ListChecksIcon,
-  PulseIcon,
-  TrayIcon,
-} from '@phosphor-icons/react'
 import type {
   InboxCategory,
-  InboxDueTone,
   InboxKind,
+  InboxPartsOptions,
   InboxReadFilter,
   InboxReceivedFilter,
   InboxSort,
 } from './types'
 
-export const inboxCategories: readonly InboxCategory[] = [
+export const inboxCategories = [
   'tasks',
   'deadlines',
   'court',
   'monitoring',
-]
+] as const satisfies readonly InboxCategory[]
 
-export const inboxKinds: readonly InboxKind[] = [
+export const inboxKinds = [
   'task-assigned',
   'task-due',
   'deadline-internal',
@@ -32,7 +24,7 @@ export const inboxKinds: readonly InboxKind[] = [
   'deadline-at-risk',
   'deadline-stalled',
   'failure-opened',
-]
+] as const satisfies readonly InboxKind[]
 
 export const inboxKindsByCategory = {
   court: ['publication', 'movement'],
@@ -46,15 +38,22 @@ export const inboxKindsByCategory = {
   tasks: ['task-assigned', 'task-due'],
 } as const satisfies Record<InboxCategory, readonly InboxKind[]>
 
-export const inboxSorts: readonly InboxSort[] = ['newest', 'oldest', 'unread']
+export const inboxSorts = [
+  'newest',
+  'oldest',
+  'unread',
+] as const satisfies readonly InboxSort[]
 
-export const inboxReadFilters: readonly InboxReadFilter[] = ['unread', 'read']
+export const inboxReadFilters = [
+  'unread',
+  'read',
+] as const satisfies readonly InboxReadFilter[]
 
-export const inboxReceivedFilters: readonly InboxReceivedFilter[] = [
+export const inboxReceivedFilters = [
   'today',
   'last7',
   'last30',
-]
+] as const satisfies readonly InboxReceivedFilter[]
 
 export function inboxKindsOf(
   category: InboxCategory | null,
@@ -67,17 +66,9 @@ export const inboxCategoryOf = (kind: InboxKind): InboxCategory =>
     (inboxKindsByCategory[category] as readonly InboxKind[]).includes(kind),
   ) ?? 'tasks'
 
-export const inboxCategoryIcons = {
-  all: TrayIcon,
-  court: GavelIcon,
-  deadlines: CalendarDotsIcon,
-  monitoring: PulseIcon,
-  tasks: ListChecksIcon,
-} as const satisfies Record<InboxCategory | 'all', Icon>
-
-export const inboxDueToneClasses = {
+export const inboxDueToneClasses: InboxPartsOptions['dueToneClasses'] = {
   attention:
     'text-warning-foreground in-data-[state=selected]:text-[color-mix(in_srgb,var(--warning-foreground)_90%,var(--foreground))]',
   error: 'font-medium text-destructive-foreground',
   neutral: undefined,
-} as const satisfies Record<InboxDueTone, string | undefined>
+}

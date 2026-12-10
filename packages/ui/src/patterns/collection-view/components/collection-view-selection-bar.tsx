@@ -47,6 +47,7 @@ export interface CollectionViewSelectionBarProps<
   onClearSelection: () => void
   onChange: (change: CollectionViewChangeOf<D>) => void
   onAction: (action: CollectionViewAction<D>) => void
+  reloading?: boolean
 }
 
 export function CollectionViewSelectionBar<D extends CollectionViewInput>({
@@ -59,6 +60,7 @@ export function CollectionViewSelectionBar<D extends CollectionViewInput>({
   onChange,
   onClearSelection,
   records,
+  reloading = false,
   selectedRows,
   state,
   texts,
@@ -98,7 +100,7 @@ export function CollectionViewSelectionBar<D extends CollectionViewInput>({
   const actions: ActionBarGroup<CollectionViewRecordOf<D>>[] = [
     {
       items: offered.map((action) => ({
-        disabled: action.disabled,
+        disabled: reloading || action.disabled,
         icon: iconOf(action.icon),
         id: String(action.id),
         label: action.label,
