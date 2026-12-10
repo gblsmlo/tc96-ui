@@ -105,6 +105,7 @@ export function CollectionViewSelectionBar<D extends CollectionViewInput>({
         id: String(action.id),
         label: action.label,
         onSelect: action.choices === null ? () => run(action) : undefined,
+        variant: action.tone,
         submenu:
           action.choices === null
             ? undefined

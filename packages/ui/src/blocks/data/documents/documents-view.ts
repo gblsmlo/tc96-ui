@@ -77,6 +77,7 @@ export const documentsView = defineCollectionView({
     delete: {
       on: ['row', 'selection'],
       icon: 'delete',
+      tone: 'destructive',
       when: { uploading: false, canDelete: true },
     },
   },

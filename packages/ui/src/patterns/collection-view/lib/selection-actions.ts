@@ -15,6 +15,7 @@ export interface CollectionViewSelectionAction<D> {
   readonly id: CollectionViewActionIds<D>
   readonly label: string
   readonly icon: string | undefined
+  readonly tone: 'destructive' | undefined
   readonly added: boolean
   readonly disabled: boolean
   readonly ids: readonly string[]
@@ -84,6 +85,7 @@ export function resolveCollectionViewSelectionActions<
         id,
         label: input.labels.actions?.[id] ?? id,
         icon: action.icon,
+        tone: action.tone,
         added: added?.includes(id) ?? false,
         disabled: overMax || ids.length === 0,
         ids,

@@ -234,6 +234,30 @@ export const RowMenuOffersWhatTheRecordAllows: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const DeleteIsDestructive: Story = {
+  args: { defaultState: { selectedIds: [records[0].id] } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const target = records.find((record) => record.canDelete !== false)
+    if (!target) throw new Error('The story needs a deletable record.')
+    await userEvent.click(
+      canvas.getByRole('button', { name: `Ações de ${target.name}` }),
+    )
+    await expect(
+      await screen.findByRole('menuitem', { name: 'Excluir' }),
+    ).toHaveAttribute('data-variant', 'destructive')
+    await closeMenu()
+    await expect(
+      within(
+        canvas.getByRole('toolbar', {
+          name: 'Ações dos documentos selecionados',
+        }),
+      ).getByRole('button', { name: 'Excluir' }),
+    ).toHaveClass('text-destructive-foreground')
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 export const UnpinsFromPinnedStrip: Story = {
   play: async ({ args, canvasElement }) => {
     const pinned = within(canvasElement).getByRole('region', {

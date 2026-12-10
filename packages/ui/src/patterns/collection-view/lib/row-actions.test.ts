@@ -27,7 +27,11 @@ const definition = {
     unpin: { on: 'row', when: { pinned: true } },
     archive: { on: 'selection' },
     move: { on: 'row', choices: ['inbox', 'trash'] },
-    delete: { on: ['row', 'selection'], when: { canDelete: true } },
+    delete: {
+      on: ['row', 'selection'],
+      tone: 'destructive',
+      when: { canDelete: true },
+    },
   },
   labels: {
     columns: { name: 'Name' },
@@ -71,6 +75,15 @@ describe('resolveCollectionViewRowActions', () => {
     expect(offered).not.toContain('move')
   })
 
+  test('carries the tone of an action and none for the others', () => {
+    const tones = resolveCollectionViewRowActions(definition, {
+      id: 'f1',
+      name: 'One',
+      pinned: false,
+    }).map((action) => action.tone)
+    expect(tones).toEqual([undefined, undefined, 'destructive'])
+  })
+
   test('carries the label, the icon key and whether the extension added it', () => {
     const [open] = resolveCollectionViewRowActions(
       { ...definition, __added: { actions: ['open'], columns: [] } },
@@ -80,6 +93,7 @@ describe('resolveCollectionViewRowActions', () => {
       id: 'open',
       label: 'Open',
       icon: 'open',
+      tone: undefined,
       added: true,
     })
   })

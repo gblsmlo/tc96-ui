@@ -10,6 +10,7 @@ export interface CollectionViewRowAction<D> {
   readonly id: CollectionViewActionIds<D>
   readonly label: string
   readonly icon: string | undefined
+  readonly tone: 'destructive' | undefined
   readonly added: boolean
 }
 
@@ -45,6 +46,7 @@ export function resolveCollectionViewRowActions<
       id,
       label: input.labels.actions?.[id] ?? id,
       icon: action.icon,
+      tone: action.tone,
       added: added?.includes(id) ?? false,
     })) as unknown as readonly CollectionViewRowAction<D>[]
 }

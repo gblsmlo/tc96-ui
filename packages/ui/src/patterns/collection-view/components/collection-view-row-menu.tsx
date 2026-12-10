@@ -33,7 +33,11 @@ export function CollectionViewRowMenu<D>({
           const Icon =
             action.icon === undefined ? undefined : icons[action.icon]
           return (
-            <MenuItem key={String(action.id)} onClick={() => onRun(action)}>
+            <MenuItem
+              key={String(action.id)}
+              onClick={() => onRun(action)}
+              variant={action.tone}
+            >
               {Icon === undefined ? null : <Icon />}
               {action.label}
             </MenuItem>

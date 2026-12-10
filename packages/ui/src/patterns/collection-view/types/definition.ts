@@ -57,6 +57,7 @@ export interface CollectionViewGroupingInput {
 
 interface CollectionViewActionBase {
   readonly icon?: string
+  readonly tone?: 'destructive'
   readonly when?: CollectionViewWhen
   readonly choices?: CollectionViewOptionsInput
 }

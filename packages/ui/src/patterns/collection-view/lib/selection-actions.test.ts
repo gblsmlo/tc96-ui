@@ -26,7 +26,7 @@ const definition = {
   selection: true,
   actions: {
     open: { on: 'row' },
-    archive: { on: 'selection', icon: 'archive' },
+    archive: { on: 'selection', icon: 'archive', tone: 'destructive' },
     markRead: { on: ['row', 'selection'], when: { read: false } },
     merge: { on: 'selection', max: 2 },
     reassign: { on: 'selection', choices: 'people' },
@@ -114,6 +114,11 @@ describe('resolveCollectionViewSelectionActions: which actions are offered', () 
     expect(actionOf(['r1'], 'markRead').label).toBe('Mark as read')
     expect(actionOf(['r1'], 'archive').icon).toBe('archive')
     expect(actionOf(['r1'], 'merge').icon).toBeUndefined()
+  })
+
+  test('carries the tone of an action and none for the others', () => {
+    expect(actionOf(['r1'], 'archive').tone).toBe('destructive')
+    expect(actionOf(['r1'], 'markRead').tone).toBeUndefined()
   })
 
   test('marks no action as added when the definition was not extended', () => {
