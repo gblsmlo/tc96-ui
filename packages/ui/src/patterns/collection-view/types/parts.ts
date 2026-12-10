@@ -39,6 +39,8 @@ export interface CollectionViewCellProps<D, TOptions = undefined> {
 export interface CollectionViewRecordProps<D, TOptions = undefined>
   extends CollectionViewCellProps<D, TOptions> {
   selected: boolean
+  /** Set only when the definition sets `selection`: reports one `select` change with the next selected ids. */
+  onSelectedChange?: (selected: boolean) => void
   visibleColumns: readonly string[]
 }
 

@@ -35,7 +35,8 @@ const drawnLayouts: Partial<
 > = {
   datatable: { groups: true, icon: 'table' },
   gallery: { groups: false, icon: 'gallery' },
-  list: { groups: false, icon: 'list' },
+  kanban: { groups: true, icon: 'kanban' },
+  list: { groups: true, icon: 'list' },
 }
 
 export function collectionViewLayoutModes(
