@@ -201,6 +201,22 @@ export function CollectionView<
     ],
   )
 
+  const onScreenIds = useMemo(
+    () => new Set(rows.map((record) => String(recordField(record, keyField)))),
+    [keyField, rows],
+  )
+  const select = (ids: readonly string[]) =>
+    apply({
+      selectedIds: ids.filter((id) => onScreenIds.has(id)),
+      type: 'select',
+    })
+  const selectRecord = useLatestCallback((id: string, selected: boolean) =>
+    select(
+      selected
+        ? [...current.selectedIds, id]
+        : current.selectedIds.filter((selectedId) => selectedId !== id),
+    ),
+  )
   const rowSelection = useMemo(
     () =>
       Object.fromEntries(current.selectedIds.map((id) => [id, true as const])),
@@ -222,17 +238,8 @@ export function CollectionView<
     data: rows,
     enableRowSelection: definition.selection === true,
     getRowId: (record) => String(recordField(record, keyField)),
-    onRowSelectionChange: (selection) => {
-      const onScreen = new Set(
-        rows.map((record) => String(recordField(record, keyField))),
-      )
-      apply({
-        selectedIds: Object.keys(selection).filter(
-          (id) => selection[id] && onScreen.has(id),
-        ),
-        type: 'select',
-      })
-    },
+    onRowSelectionChange: (selection) =>
+      select(Object.keys(selection).filter((id) => selection[id])),
     rowSelection,
   })
 
@@ -321,20 +328,29 @@ export function CollectionView<
   const renderers = useMemo(() => {
     const renderWith =
       (Part: CollectionViewRecordRenderer<D, TOptions>) =>
-      (record: CollectionViewRow<D>): ReactNode => (
-        <Part
-          catalogs={catalogMap}
-          icons={icons}
-          locale={locale}
-          options={options as TOptions}
-          record={record}
-          report={report}
-          selected={selectedIds.has(String(recordField(record, keyField)))}
-          texts={texts}
-          timeZone={timeZone}
-          visibleColumns={current.visibleColumns}
-        />
-      )
+      (record: CollectionViewRow<D>): ReactNode => {
+        const id = String(recordField(record, keyField))
+        return (
+          <Part
+            catalogs={catalogMap}
+            icons={icons}
+            locale={locale}
+            options={options as TOptions}
+            record={record}
+            report={report}
+            selected={selectedIds.has(id)}
+            {...(definition.selection
+              ? {
+                  onSelectedChange: (selected: boolean) =>
+                    selectRecord(id, selected),
+                }
+              : {})}
+            texts={texts}
+            timeZone={timeZone}
+            visibleColumns={current.visibleColumns}
+          />
+        )
+      }
     return {
       gallery: recordParts?.gallery && renderWith(recordParts.gallery),
       kanban: recordParts?.kanban && renderWith(recordParts.kanban),
@@ -343,12 +359,14 @@ export function CollectionView<
   }, [
     catalogMap,
     current.visibleColumns,
+    definition.selection,
     icons,
     keyField,
     locale,
     options,
     recordParts,
     report,
+    selectRecord,
     selectedIds,
     texts,
     timeZone,
