@@ -97,6 +97,7 @@ export interface CollectionViewPluralText {
 }
 
 export interface CollectionViewTexts {
+  readonly anyValue: string
   readonly clearFilters: string
   readonly clearSelection: string
   readonly collapseGroup: string
@@ -267,6 +268,16 @@ export type CollectionViewCatalogNames<D> =
   | CatalogName<StringMember<ValuesOf<D, 'filters'>, 'options'>>
   | CatalogName<StringMember<ValuesOf<D, 'groupings'>, 'options'>>
   | CatalogName<StringMember<ValuesOf<D, 'actions'>, 'choices'>>
+
+export interface CollectionViewCatalogOption {
+  readonly id: string
+  readonly label: string
+  readonly icon?: string
+}
+
+export type CollectionViewCatalogsOf<D> = {
+  readonly [K in CollectionViewCatalogNames<D>]?: readonly CollectionViewCatalogOption[]
+}
 
 export type CollectionViewIconKeys<D> =
   | CollectionViewViewIds<D>

@@ -1,11 +1,9 @@
 import type {
+  CollectionViewCatalogOption,
+  CollectionViewCatalogsOf,
   CollectionViewInput,
   CollectionViewOptionsInput,
 } from '../types/definition'
-import type {
-  CollectionViewCatalogOption,
-  CollectionViewCatalogsOf,
-} from '../types/parts'
 import { collectionViewOptionLabel } from './option-label'
 
 export interface CollectionViewGroupLabels {

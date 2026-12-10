@@ -1,5 +1,7 @@
-import type { CollectionViewInput } from '../types/definition'
-import type { CollectionViewCatalogsOf } from '../types/parts'
+import type {
+  CollectionViewCatalogsOf,
+  CollectionViewInput,
+} from '../types/definition'
 import type { CollectionViewState } from '../types/state'
 
 function unionOf(lists: readonly (readonly string[])[]): readonly string[] {

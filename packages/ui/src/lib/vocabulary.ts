@@ -418,6 +418,7 @@ export type PropertyLabelKey =
 export type AccountRole = 'counterpart' | 'destination' | 'origin'
 
 export type ViewSettingsLabelKey =
+  | 'anyValue'
   | 'clearFilters'
   | 'columns'
   | 'display'
@@ -635,6 +636,7 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     list: 'Lista',
   },
   viewSettings: {
+    anyValue: 'Qualquer',
     clearFilters: 'Limpar filtros',
     columns: 'Colunas',
     display: 'Exibição',
@@ -801,6 +803,7 @@ export const enVocabularyLabels: VocabularyLabels = {
     list: 'List',
   },
   viewSettings: {
+    anyValue: 'Any',
     clearFilters: 'Clear filters',
     columns: 'Columns',
     display: 'Display',

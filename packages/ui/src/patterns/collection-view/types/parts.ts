@@ -2,7 +2,7 @@ import type { ComponentType, ReactNode } from 'react'
 
 import type {
   CollectionViewAddedActionIds,
-  CollectionViewCatalogNames,
+  CollectionViewCatalogsOf,
   CollectionViewColumnIds,
   CollectionViewIconKeys,
   CollectionViewInput,
@@ -18,17 +18,12 @@ import type {
   CollectionViewStateOf,
 } from './state'
 
+export type {
+  CollectionViewCatalogOption,
+  CollectionViewCatalogsOf,
+} from './definition'
+
 export type CollectionViewIcon = ComponentType<{ className?: string }>
-
-export interface CollectionViewCatalogOption {
-  readonly id: string
-  readonly label: string
-  readonly icon?: string
-}
-
-export type CollectionViewCatalogsOf<D> = {
-  readonly [K in CollectionViewCatalogNames<D>]?: readonly CollectionViewCatalogOption[]
-}
 
 export interface CollectionViewCellProps<D, TOptions = undefined> {
   record: CollectionViewRecordOf<D>

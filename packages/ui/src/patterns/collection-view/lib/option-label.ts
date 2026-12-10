@@ -1,8 +1,8 @@
-import type { CollectionViewInput } from '../types/definition'
 import type {
   CollectionViewCatalogOption,
   CollectionViewCatalogsOf,
-} from '../types/parts'
+  CollectionViewInput,
+} from '../types/definition'
 
 export function collectionViewOptionLabel<const D extends CollectionViewInput>(
   definition: D,

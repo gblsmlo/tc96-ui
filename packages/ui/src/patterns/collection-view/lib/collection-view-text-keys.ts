@@ -9,6 +9,7 @@ type KeyTree<T> = {
 export type CollectionViewTextKeys = KeyTree<CollectionViewTexts>
 
 export const collectionViewTextKeys: CollectionViewTextKeys = {
+  anyValue: true,
   clearFilters: true,
   clearSelection: true,
   collapseGroup: true,

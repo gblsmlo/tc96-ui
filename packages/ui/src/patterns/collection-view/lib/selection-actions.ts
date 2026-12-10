@@ -1,14 +1,12 @@
 import type {
   CollectionViewActionIds,
   CollectionViewActionInput,
+  CollectionViewCatalogOption,
+  CollectionViewCatalogsOf,
   CollectionViewInput,
   CollectionViewOptionsInput,
   CollectionViewRecordOf,
 } from '../types/definition'
-import type {
-  CollectionViewCatalogOption,
-  CollectionViewCatalogsOf,
-} from '../types/parts'
 import type { CollectionViewState, CollectionViewStateOf } from '../types/state'
 import { isAllowedBy } from './is-allowed-by'
 import { collectionViewOptionLabel } from './option-label'
