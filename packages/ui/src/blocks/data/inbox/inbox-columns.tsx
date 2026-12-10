@@ -10,10 +10,11 @@ import {
   InboxReceivedField,
 } from './inbox-fields'
 import { inboxCategoryOf } from './inbox-options'
-import type { InboxEntry } from './types'
+import type { InboxColumnId, InboxEntry } from './types'
 
 export function createInboxColumns(
   context: InboxFieldContext,
+  sizes: Partial<Record<InboxColumnId, number>> = {},
 ): DataTableColumnDef<InboxEntry>[] {
   const { labels } = context
   const column = (id: keyof typeof labels.columns) => ({
@@ -26,7 +27,7 @@ export function createInboxColumns(
     meta: { grow: true, label: labels.columns[id] },
   })
 
-  return [
+  const defaults: DataTableColumnDef<InboxEntry>[] = [
     createDataTableSelectColumn<InboxEntry>({
       getRowLabel: (entry) => labels.selectEntry(entry.title),
       selectAllLabel: labels.selectAll,
@@ -93,6 +94,12 @@ export function createInboxColumns(
       size: 120,
     },
   ]
+
+  return defaults.map((entry) => {
+    const size = entry.id ? sizes[entry.id as InboxColumnId] : undefined
+    if (size === undefined) return entry
+    return { ...entry, meta: { ...entry.meta, grow: false }, size }
+  })
 }
 
 export const inboxColumnSkeletons: Readonly<

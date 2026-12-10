@@ -1,3 +1,4 @@
+import type { Icon } from '@phosphor-icons/react'
 import type { CollectionPaginationButtonLabels } from '@tc96/ui/patterns/collection-pagination/components/collection-pagination'
 import type {
   DataCollectionLoadLabels,
@@ -132,6 +133,12 @@ export interface InboxProps extends DataCollectionLoadProps {
   category?: InboxCategory | null
   /** Extra classes merged into the root element. */
   className?: string
+  /** Width of each column, in pixels. A sized column keeps that width and stops sharing the spare width. */
+  columnSizes?: Partial<Record<InboxColumnId, number>>
+  /** Replaces the default icon of a category, in the view switcher and in the Área column. */
+  icons?: Partial<Record<InboxCategory | 'all', Icon>>
+  /** Classes of each due tone, merged over the defaults. */
+  dueToneClasses?: Partial<Record<InboxDueTone, string | undefined>>
   /** Record count of each view, shown next to the view name. */
   counts?: Partial<Record<'all' | InboxCategory, number>>
   /** Entries of the current page or window, already filtered and in display order. */

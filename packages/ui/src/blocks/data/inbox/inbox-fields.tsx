@@ -1,15 +1,19 @@
+import type { Icon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/ui/tooltip'
 import { cn } from '@tc96/utils'
 import { useId } from 'react'
-import {
-  inboxCategoryIcons,
-  inboxCategoryOf,
-  inboxDueToneClasses,
-} from './inbox-options'
-import type { InboxEntry, InboxLabels } from './types'
+import { inboxCategoryOf } from './inbox-options'
+import type {
+  InboxCategory,
+  InboxDueTone,
+  InboxEntry,
+  InboxLabels,
+} from './types'
 
 export interface InboxFieldContext {
+  dueToneClasses: Readonly<Record<InboxDueTone, string | undefined>>
+  icons: Readonly<Record<InboxCategory | 'all', Icon>>
   labels: InboxLabels
   onOpen?: (entryId: string) => void
   onReadChange?: (entryId: string, read: boolean) => void
@@ -88,7 +92,7 @@ export function InboxEntryField({ entry }: Readonly<FieldProps>) {
 /** Renders the area of a `Inbox` record, its category with the category icon. Takes prepared values; it never fetches or edits them. */
 export function InboxAreaField({ context, entry }: Readonly<FieldProps>) {
   const category = inboxCategoryOf(entry.kind)
-  const AreaIcon = inboxCategoryIcons[category]
+  const AreaIcon = context.icons[category]
   return (
     <span className="flex min-w-0 items-center gap-1.5">
       <AreaIcon aria-hidden="true" className="size-4 shrink-0" />
@@ -112,7 +116,7 @@ export function InboxDueField({ context, entry }: Readonly<FieldProps>) {
     )
   return (
     <span
-      className={cn('whitespace-nowrap', inboxDueToneClasses[due.tone])}
+      className={cn('whitespace-nowrap', context.dueToneClasses[due.tone])}
       data-tone={due.tone}
     >
       {due.label}
