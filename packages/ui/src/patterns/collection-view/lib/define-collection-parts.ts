@@ -11,5 +11,5 @@ export function defineCollectionParts<
   view: D,
   parts: CollectionViewPartsInput<NoInfer<D>, TOptions>,
 ): CollectionViewParts<D, TOptions> {
-  throw new Error('not implemented')
+  return parts as unknown as CollectionViewParts<D, TOptions>
 }

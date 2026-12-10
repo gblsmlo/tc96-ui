@@ -1,8 +1,59 @@
 import type { CollectionViewCheck } from '../types/checks'
-import type { CollectionViewInput } from '../types/definition'
+import type {
+  CollectionViewActionInput,
+  CollectionViewInput,
+} from '../types/definition'
+
+function fail(member: string, reason: string): never {
+  throw new Error(`defineCollectionView: ${member}: ${reason}`)
+}
+
+function assertUnique(member: string, ids: readonly string[]): void {
+  const seen = new Set<string>()
+  for (const id of ids) {
+    if (seen.has(id)) fail(member, `duplicate id "${id}"`)
+    seen.add(id)
+  }
+}
+
+function offersSelection(action: CollectionViewActionInput): boolean {
+  return typeof action.on === 'string'
+    ? action.on === 'selection'
+    : action.on.includes('selection')
+}
+
+function assertAction(id: string, action: CollectionViewActionInput): void {
+  if (action.max === undefined) return
+  const member = `actions.${id}.max`
+  if (!offersSelection(action)) {
+    fail(member, 'only an action offered on the selection takes a max')
+  }
+  if (!Number.isInteger(action.max) || action.max < 1) {
+    fail(member, 'must be a positive integer')
+  }
+}
 
 export function defineCollectionView<const D extends CollectionViewInput>(
   definition: D & NoInfer<CollectionViewCheck<D>>,
 ): D {
-  throw new Error('not implemented')
+  const input: CollectionViewInput = definition
+
+  const columnIds = input.columns.map((column) => column.id)
+  assertUnique('columns', columnIds)
+  if (input.selection && columnIds.includes('select')) {
+    fail(
+      'columns',
+      'the id "select" is reserved for the selection column when selection is true',
+    )
+  }
+  assertUnique('sorts', input.sorts ?? [])
+  assertUnique('views.items', input.views?.items ?? [])
+  for (const [id, action] of Object.entries(input.actions ?? {})) {
+    assertAction(id, action)
+  }
+  if (!Object.values(input.layouts).some(Boolean)) {
+    fail('layouts', 'at least one layout is required')
+  }
+
+  return definition
 }
