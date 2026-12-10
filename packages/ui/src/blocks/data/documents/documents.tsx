@@ -337,7 +337,11 @@ export function Documents({
 
   return (
     <DataCollectionFrame
-      className={cn('lg:[&_[data-slot=gallery-view]]:grid-cols-4', className)}
+      className={cn(
+        'lg:[&_[data-slot=gallery-view]]:grid-cols-4',
+        mode === 'gallery' && 'h-auto',
+        className,
+      )}
       data-block="documents"
       subheader={
         busy ? undefined : (
