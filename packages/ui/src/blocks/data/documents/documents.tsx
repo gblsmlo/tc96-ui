@@ -205,6 +205,10 @@ export function Documents({
   const share = useStableHandler(onShare)
   const remove = useStableHandler(onDelete)
 
+  const offersRowActions = Boolean(
+    onDelete || onDownload || onOpen || onPinnedChange || onRename || onShare,
+  )
+
   const context = useMemo<DocumentsFieldContext>(
     () => ({
       labels,
@@ -444,9 +448,14 @@ export function Documents({
           listHeader={
             selectable && (records.length > 0 || loading) ? (
               <DataCollectionListHeader
-                actions={records.some(
-                  (item) => documentsRowActionsOf(context, item).length > 0,
-                )}
+                actions={
+                  records.length > 0
+                    ? records.some(
+                        (item) =>
+                          documentsRowActionsOf(context, item).length > 0,
+                      )
+                    : offersRowActions
+                }
                 columns={documentsListColumns(labels)}
                 icon
                 selection={{
