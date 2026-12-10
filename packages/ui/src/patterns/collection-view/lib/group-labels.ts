@@ -42,7 +42,13 @@ export function collectionViewGroupLabels<const D extends CollectionViewInput>(
       | undefined,
   )
   const labelOf = (groupId: string) =>
-    collectionViewOptionLabel(definition, groupingId, groupId, catalogs)
+    collectionViewOptionLabel(
+      definition,
+      groupingId,
+      groupId,
+      catalogs,
+      'grouping',
+    )
 
   const idsByLabel = new Map<string, string>()
   for (const id of optionIds) {

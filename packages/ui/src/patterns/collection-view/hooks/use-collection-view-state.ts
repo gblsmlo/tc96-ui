@@ -40,8 +40,10 @@ export function useCollectionViewState<const D extends CollectionViewInput>(
     const previous = latest.current
     const next = nextCollectionViewState(definition, previous, change)
     if (next === previous) return previous
-    latest.current = next
-    if (controlled === undefined) setStored(next)
+    if (controlled === undefined) {
+      latest.current = next
+      setStored(next)
+    }
     onStateChange?.(next, change)
     return next
   }

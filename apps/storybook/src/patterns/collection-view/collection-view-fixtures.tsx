@@ -7,6 +7,7 @@ import {
 import { Badge } from '@tc96/ui/badge'
 import type { CalendarDate } from '@tc96/ui/helpers/calendar-date'
 import { formatDate } from '@tc96/ui/helpers/date'
+import { emptyValueLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   type CollectionViewCellProps,
   collectionViewType,
@@ -92,7 +93,9 @@ function OwnerCell({ record }: EntryCellProps) {
 
 function DueCell({ locale, record }: EntryCellProps) {
   return record.due === null ? (
-    <span className="text-muted-foreground">—</span>
+    <span className="text-muted-foreground">
+      {emptyValueLabels.display(propertyLabels.due)}
+    </span>
   ) : (
     <span>{formatDate(record.due, 'day', { locale })}</span>
   )

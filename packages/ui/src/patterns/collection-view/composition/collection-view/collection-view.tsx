@@ -2,13 +2,14 @@
 
 import { defaultDateLocale } from '@tc96/ui/helpers/date'
 import { cn } from '@tc96/utils'
-import { type ComponentType, type ReactNode, useCallback, useMemo } from 'react'
+import { type ComponentType, type ReactNode, useMemo } from 'react'
 import {
   CollectionFrame,
   CollectionFrameBody,
   CollectionFrameHeader,
 } from '../../../collection/composition/collection-frame'
 import { CollectionLayoutOutlet } from '../../../collection/composition/collection-layout-outlet'
+import { useLatestCallback } from '../../../collection/shared/hooks/use-latest-callback'
 import { CollectionProvider } from '../../../collection/store/collection-provider'
 import type { CollectionDefinition } from '../../../collection/types/collection'
 import { useDataTable } from '../../../data-table/use-data-table'
@@ -134,9 +135,8 @@ export function CollectionView<
     [definition, texts],
   )
 
-  const report = useCallback(
-    (action: CollectionViewAction<D>) => onAction?.(action),
-    [onAction],
+  const report = useLatestCallback((action: CollectionViewAction<D>) =>
+    onAction?.(action),
   )
 
   const keyField = definition.record.key
@@ -191,11 +191,17 @@ export function CollectionView<
     data: rows,
     enableRowSelection: definition.selection === true,
     getRowId: (record) => String(recordField(record, keyField)),
-    onRowSelectionChange: (selection) =>
+    onRowSelectionChange: (selection) => {
+      const onScreen = new Set(
+        rows.map((record) => String(recordField(record, keyField))),
+      )
       apply({
-        selectedIds: Object.keys(selection).filter((id) => selection[id]),
+        selectedIds: Object.keys(selection).filter(
+          (id) => selection[id] && onScreen.has(id),
+        ),
         type: 'select',
-      }),
+      })
+    },
     rowSelection,
   })
 
@@ -269,8 +275,6 @@ export function CollectionView<
   }
 
   const emptyMessage = filtered ? resolved.emptyFiltered : resolved.empty
-  const loadingFirst = pending && records.length === 0
-  const failed = error && !loadingFirst
   const named =
     resolved.title === undefined
       ? {}
@@ -300,7 +304,7 @@ export function CollectionView<
         {renderSlot('beforeRecords')}
       </CollectionFrameHeader>
       <CollectionFrameBody>
-        {failed ? (
+        {error ? (
           <CollectionViewError
             onRetry={() => report({ type: 'retry' })}
             texts={resolved}

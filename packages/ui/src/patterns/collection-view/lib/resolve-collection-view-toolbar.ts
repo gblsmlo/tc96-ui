@@ -9,13 +9,11 @@ import type {
   CollectionViewTexts,
   CollectionViewTextsOf,
 } from '../types/definition'
-import { resolveCollectionViewSettings } from './resolve-collection-view-settings'
 import { collectionViewSwitcherIds } from './view-switcher-bridge'
 
 export interface CollectionViewToolbarDescription {
   readonly title: string
   readonly switcher: ViewSwitcherDefinition | null
-  readonly settings: boolean
   readonly savePreference: boolean
 }
 
@@ -83,7 +81,6 @@ export function resolveCollectionViewToolbar<
       input.views === undefined
         ? null
         : switcherOf(input, input.views, resolved),
-    settings: resolveCollectionViewSettings(definition, texts) !== null,
     savePreference: input.savePreference === true,
   }
 }

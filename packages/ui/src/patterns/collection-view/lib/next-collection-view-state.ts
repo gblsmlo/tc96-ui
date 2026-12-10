@@ -262,12 +262,34 @@ function reduce(
   }
 }
 
+const changesOnScreenRecords: ReadonlySet<Change['type']> = new Set([
+  'clearFilters',
+  'filter',
+  'groupBy',
+  'page',
+  'resetSettings',
+  'savedView',
+  'search',
+  'sort',
+  'view',
+])
+
+function reduceKeepingOnePageSelection(
+  definition: CollectionViewInput,
+  state: State,
+  change: Change,
+): State {
+  const next = reduce(definition, state, change)
+  if (next === state || !changesOnScreenRecords.has(change.type)) return next
+  return next.selectedIds.length === 0 ? next : { ...next, selectedIds: [] }
+}
+
 export function nextCollectionViewState<const D extends CollectionViewInput>(
   definition: D,
   state: CollectionViewStateOf<D>,
   change: CollectionViewChangeOf<D>,
 ): CollectionViewStateOf<D> {
-  return reduce(
+  return reduceKeepingOnePageSelection(
     definition,
     state as unknown as State,
     change as unknown as Change,

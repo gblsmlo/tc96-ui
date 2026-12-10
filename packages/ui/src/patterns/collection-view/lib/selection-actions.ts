@@ -68,15 +68,18 @@ export function resolveCollectionViewSelectionActions<
   const recordsById = new Map<string, RecordFields>()
   for (const row of rows) recordsById.set(String(row[input.record.key]), row)
 
+  const onScreen = current.selectedIds.filter((selectedId) =>
+    recordsById.has(selectedId),
+  )
+
   return Object.entries(input.actions ?? {})
     .filter(([, action]) => offersSelection(action))
     .map(([id, action]) => {
-      const ids = current.selectedIds.filter((selectedId) => {
+      const ids = onScreen.filter((selectedId) => {
         const row = recordsById.get(selectedId)
         return row !== undefined && isAllowedBy(action.when, row)
       })
-      const overMax =
-        action.max !== undefined && current.selectedIds.length > action.max
+      const overMax = action.max !== undefined && onScreen.length > action.max
       return {
         id,
         label: input.labels.actions?.[id] ?? id,
@@ -94,6 +97,7 @@ export function resolveCollectionViewSelectionActions<
                   id,
                   choiceId,
                   catalogs,
+                  'action',
                 ),
               })),
       }

@@ -92,7 +92,13 @@ function filterItemsOf(
       ...item,
       options: options.map((optionId) => ({
         value: optionId,
-        label: collectionViewOptionLabel(definition, id, optionId),
+        label: collectionViewOptionLabel(
+          definition,
+          id,
+          optionId,
+          undefined,
+          'filter',
+        ),
       })),
     }
   })

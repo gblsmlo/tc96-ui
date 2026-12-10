@@ -8,18 +8,18 @@ One collection screen driven by data: the consumer hands `CollectionView` a defi
 | --- | --- |
 | `core.ts` | the React-free surface: the definition and state types, `defineCollectionView`, `extendCollectionView`, `initialCollectionViewState`, `nextCollectionViewState`, `collectionViewType` |
 | `parts.ts` | the React side of the contract: the parts types, `CollectionViewProps` and `defineCollectionParts` |
-| `types/` | `definition.ts` (with the catalog option types, `CollectionViewCatalogOption` and `CollectionViewCatalogsOf`, so `lib/` reads them without React), `state.ts`, `checks.ts` (React-free) and `parts.ts` (React types, re-exports the catalog types); `index.ts` re-exports the first three |
+| `types/` | `definition.ts` (with the catalog option types, `CollectionViewCatalogOption` and `CollectionViewCatalogsOf`, so `lib/` reads them without React), `state.ts`, `checks.ts` (React-free) and `parts.ts` (React types, re-exports the catalog types); `index.ts` re-exports all four |
 | `lib/` | pure functions: state rules, definition checks and merge, and the resolvers that turn a definition into texts, columns, toolbar, settings schema, switcher schema, selection actions and group labels, plus the two bridges between the display menu or the switcher and a state change |
 | `hooks/` | `useCollectionViewState`: the state holder, controlled or not, and the only place a state change is reported |
 | `components/` | the parts of one `CollectionView`, never public: columns, toolbar, switcher, settings, selection bar, footer and error surface |
 | `composition/collection-view/` | `CollectionView`, the one compound the consumer mounts |
 
-Import direction: `composition/` → `components/` → `hooks/` → `lib/` → `types/`. `core.ts` reaches only the React-free files of `types/` and `lib/` and `collection/types/layout.ts`; `parts.ts` reaches `types/parts.ts` and `lib/define-collection-parts.ts`. `lib/resolve-collection-view-texts.ts` imports `@tc96/ui/lib/vocabulary`, which imports Phosphor, so it is never reachable from `core.ts`. The folder imports other patterns by file path and never a block.
+Import direction: `composition/` → `components/` → `hooks/` → `lib/` → `types/`. `core.ts` reaches only the React-free files of `types/` and `lib/` and `collection/types/layout.ts`; `parts.ts` reaches `types/parts.ts` and `lib/define-collection-parts.ts`. `lib/resolve-collection-view-texts.ts` imports `@tc96/ui/lib/vocabulary`, which imports Phosphor, so it is never reachable from `core.ts`. The folder imports other patterns by file path.
 
 ## Dependents
 
-- `patterns/index.ts` re-exports `collection-view/index`; the registry ships the folder as the `collection-view` item.
-- The folder imports by file path: `collection/composition/collection-frame`, `collection/composition/collection-layout-outlet`, `collection/store/collection-provider`, `collection/types/layout` and `collection/types/collection`; `data-table/use-data-table`, `data-table/data-table-select-column` and `data-table/data-table-features`; `toolbar/components/collection-toolbar` and `collection-toolbar-heading`; `view-settings` (`components` barrel, `components/view-settings-icons`, `lib/view-settings-schema`); `view-switcher` (`components` barrel, `lib/view-switcher-schema`); `action-bar/components/action-bar`; `collection-pagination/components/collection-pagination`; `surfaces/state/composition/state-surface/state-surface`. Renaming or moving one of these breaks this folder.
+- `patterns/index.ts` re-exports `collection-view/index`.
+- The folder imports by file path: `collection/composition/collection-frame`, `collection/composition/collection-layout-outlet`, `collection/shared/hooks/use-latest-callback`, `collection/store/collection-provider`, `collection/types/layout` and `collection/types/collection`; `data-table/use-data-table`, `data-table/data-table-select-column` and `data-table/data-table-features`; `toolbar/components/collection-toolbar` and `collection-toolbar-heading`; `view-settings` (`components` barrel, `components/view-settings-icons`, `lib/view-settings-schema`); `view-switcher` (`components` barrel, `lib/view-switcher-schema`); `action-bar/components/action-bar`; `collection-pagination/components/collection-pagination`; `surfaces/state/composition/state-surface/state-surface`. Renaming or moving one of these breaks this folder.
 - `collection/types/layout.ts` (`CollectionLayout`, `CollectionDensity`) is the only file outside the folder that `core.ts` reaches. Adding an import to it breaks the React-free rule.
 - `lib/vocabulary.ts` owns every default text and the view layout names this folder shows (`collection`, `collectionCount`, `viewLayout`, `viewSettings`, `viewStatus`, `viewSwitcher`). Its `viewLayout` keys must equal `CollectionLayout`.
 
@@ -27,7 +27,8 @@ Import direction: `composition/` → `components/` → `hooks/` → `lib/` → `
 
 Reporting:
 
-- A gesture that changes the screen state reports once: `nextCollectionViewState` returns the same object when nothing changes and the hook then reports nothing; otherwise it stores the next state when uncontrolled and calls `onStateChange(next, change)` once. A controlled `state` wins over the stored one. The hook reads the latest state through a ref, so two changes in one event compose.
+- A gesture that changes the screen state reports once: `nextCollectionViewState` returns the same object when nothing changes and the hook then reports nothing; otherwise it stores the next state when uncontrolled and calls `onStateChange(next, change)` once. A controlled `state` wins over the stored one and is never replaced by a state the parent has not given back. When uncontrolled, the hook reads the latest state through a ref, so two changes in one event compose.
+- Selection is one page: `page`, `view`, `savedView`, `sort`, `filter`, `clearFilters`, `resetSettings`, `search` and `groupBy` clear `selectedIds` in the same state they return, and report only their own change. `layout`, `collapseGroup`, `visibleColumns`, `density` and `select` keep it. A gesture that changes nothing returns the same object and keeps the selection. The selection bar, `max` and the run ids count only selected ids whose record is in `records`, and a checkbox change reports only such ids.
 - A saved-view operation, the save preference action, opening a record and retry report once through `onAction` and never call `onStateChange`. Choosing a saved view is a state change (`savedView`).
 - The selection run is the one gesture on both channels, in this order: `onStateChange` with `select` and `cause: 'action'` and no ids, then `onAction({ type: 'run', ... })`. An action added by `extendCollectionView` (listed in `__added.actions`) is routed to `actions[id]({ ids, choice })` and never to `onAction`.
 - Opening a record needs `onAction`: without it no row has an open button. A record that fails `record.openWhen` renders no open button.
@@ -36,7 +37,7 @@ Rendering:
 
 - Records render in the order given: the table's own sorting, filtering and pagination are off, and its selection, column visibility and collapsed groups are controlled from the state. Grouping only wraps consecutive rows that share a group.
 - The state keeps option ids (`groupBy`, `collapsedGroupIds`); the table keys its groups by the label it shows. `lib/group-labels.ts` maps both ways, and two options with the same label share the first one's id.
-- `error` replaces the body and the footer with the error surface and keeps the toolbar and the `beforeRecords` slot. The retry button always renders: with no `onAction` the click does nothing. `error` is ignored while `pending` and there are no records yet.
+- `error` replaces the body and the footer with the error surface and keeps the toolbar and the `beforeRecords` slot. The retry button always renders: with no `onAction` the click does nothing. `error` wins over `pending` and `records`: the order is error, then skeleton rows, then the reload notice, then the empty message.
 - `pending` with records on screen reloads them in place; `pending` without records draws the table's own skeleton rows from each column's `loading` shape.
 - The footer renders the pagination only when the definition sets `pagination` and `pageCount` is passed.
 - The frame is named (`region` and the table's `aria-label`) only when `texts.title` is set.
@@ -63,18 +64,10 @@ All other `data-slot` and `data-*` attributes come from the patterns mounted ins
 
 ## Verify
 
-```bash
-bunx biome check packages/ui/src/patterns/collection-view
-bun test packages/ui/src/patterns/collection-view
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
-bun run composition:check collection-view
-cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection-view
-```
-
-The React-free rule is proved by a test that walks the imports of `core.ts`, and the no-literal rule by a test that parses every non-test source file of the folder. Interface behavior is tested as `play` functions, not as `bun test` with a DOM.
+The React-free rule is proved by a test that walks the imports of `core.ts`, and the no-literal rule by a test that parses every non-test source file of the folder. The state rules, the selection rules, the option labels and the resolvers are proved by the tests next to each file in `lib/`; interface behavior is not tested here.
 
 ## Pointers
 
-- Public API: `index.ts` and its entry in the public API baseline; the React-free names are also reachable through `core.ts`.
+- Public API: `index.ts`; the React-free names are also reachable through `core.ts`.
 - The patterns it mounts: the `AGENTS.md` of `collection`, `data-table`, `toolbar`, `view-settings`, `view-switcher`, `action-bar`, `collection-pagination` and `surfaces/state`.
 - The state and change vocabulary (the gesture table) is in `types/state.ts`; the definition shape is in `types/definition.ts`.

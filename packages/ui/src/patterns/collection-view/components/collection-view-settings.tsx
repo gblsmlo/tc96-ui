@@ -70,7 +70,13 @@ function runtimeFilterOptions<D extends CollectionViewInput>(
     options[`${collectionViewSettingsIds.filterPrefix}${filterId}`] = ids.map(
       (id) => ({
         icon: catalog?.find((option) => option.id === id)?.icon,
-        label: collectionViewOptionLabel(definition, filterId, id, catalogs),
+        label: collectionViewOptionLabel(
+          definition,
+          filterId,
+          id,
+          catalogs,
+          'filter',
+        ),
         value: id,
       }),
     )
