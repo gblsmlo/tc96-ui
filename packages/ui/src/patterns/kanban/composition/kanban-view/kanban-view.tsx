@@ -57,6 +57,8 @@ export interface KanbanViewProps<TCard = unknown>
   getKey: (card: TCard) => string | number
   /** Accessible name of a card, used by its drag handle. */
   getRecordLabel?: (card: TCard) => string
+  /** Whether a card can be dragged while `onRecordMove` is set; a card it refuses has no drag handle. Defaults to every card. */
+  getRecordCanMove?: (card: TCard) => boolean
   /** Header actions of a column; `undefined` shows none. */
   getGroupActions?: (
     column: KanbanColumnData<TCard>,
@@ -88,6 +90,7 @@ export function KanbanView<TCard>({
   renderRecord,
   getKey,
   getRecordLabel,
+  getRecordCanMove,
   getGroupActions,
   emptyGroupLabel,
   loading = false,
@@ -149,6 +152,7 @@ export function KanbanView<TCard>({
     sortableCards: cardDragEnabled,
     ...(emptyGroupLabel ? { emptyGroupLabel } : {}),
     ...(getRecordLabel ? { getRecordLabel } : {}),
+    ...(getRecordCanMove ? { getRecordCanMove } : {}),
   }
   const showHorizontalScrollbar = cardDragEnabled && isBoardDragging
   const collapsible = Boolean(onCollapsedGroupIdsChange)

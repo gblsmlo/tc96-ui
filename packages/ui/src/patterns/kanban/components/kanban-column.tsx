@@ -42,6 +42,8 @@ export interface KanbanColumnProps<TCard = unknown> {
   getCardDragId?: (card: TCard) => string
   /** Accessible name of a card. */
   getRecordLabel?: (card: TCard) => string
+  /** Whether a card drags while `sortableCards` is on. */
+  getRecordCanMove?: (card: TCard) => boolean
   /** Renders skeleton cards. */
   loading?: boolean
   /** Shape of the skeleton card. */
@@ -85,6 +87,7 @@ interface KanbanColumnCardsProps<TCard> {
   emptyGroupLabel: ReactNode
   getCardDragId?: (card: TCard) => string
   getRecordLabel: (card: TCard) => string
+  getRecordCanMove?: (card: TCard) => boolean
   getKey: (card: TCard) => string | number
   loading: boolean
   loadingAnatomy?: KanbanCardSkeletonAnatomy
@@ -99,6 +102,7 @@ function KanbanColumnCards<TCard>({
   emptyGroupLabel,
   getCardDragId,
   getRecordLabel,
+  getRecordCanMove,
   getKey,
   loading,
   loadingAnatomy,
@@ -136,7 +140,9 @@ function KanbanColumnCards<TCard>({
       index={index}
       key={getKey(card)}
       renderRecord={renderRecord}
-      {...(sortable ? { dragId: getCardDragId(card) } : {})}
+      {...(sortable && (getRecordCanMove?.(card) ?? true)
+        ? { dragId: getCardDragId(card) }
+        : {})}
     />
   ))
 }
@@ -201,6 +207,7 @@ export function KanbanColumn<TCard>({
   className,
   getCardDragId,
   getRecordLabel = (card) => String(getKey(card)),
+  getRecordCanMove,
   loading = false,
   loadingAnatomy,
   loadingCount = DEFAULT_KANBAN_LOADING_COUNT,
@@ -240,6 +247,7 @@ export function KanbanColumn<TCard>({
         column={column}
         emptyGroupLabel={emptyGroupLabel}
         getRecordLabel={getRecordLabel}
+        {...(getRecordCanMove ? { getRecordCanMove } : {})}
         getKey={getKey}
         loading={loading}
         {...(loadingAnatomy ? { loadingAnatomy } : {})}

@@ -243,6 +243,19 @@ describe('collectionViewSettingsValue', () => {
     expect(value.groupBy).toBeNull()
   })
 
+  test('reads the kanban grouping when the kanban has no grouping in the state', () => {
+    const board = {
+      ...definition,
+      layouts: { kanban: { groupBy: 'owner' } },
+    } as const satisfies CollectionViewInput
+    const value = collectionViewSettingsValue(board, {
+      ...state,
+      layout: 'kanban',
+      groupBy: null,
+    })
+    expect(value.groupBy).toBe('owner')
+  })
+
   test('round-trips: the value of a state, changed at one item, reports that item', () => {
     const value = {
       ...collectionViewSettingsValue(definition, state),

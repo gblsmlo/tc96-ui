@@ -14,6 +14,9 @@ import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../test-utils/meta-component'
 import {
+  boardParts,
+  boardView,
+  type Entry,
   entries,
   entriesParts,
   entriesView,
@@ -100,6 +103,49 @@ export const Gallery: Story = {
       defaultState={{ layout: 'gallery' }}
       definition={layoutsView}
       parts={layoutsParts}
+    />
+  ),
+}
+
+type BoardViewProps = CollectionViewProps<typeof boardView>
+
+function MovingBoard(
+  props: Omit<BoardViewProps, 'definition' | 'parts' | 'records'>,
+) {
+  const [records, setRecords] = useState<Entry[]>(entries)
+  return (
+    <CollectionView
+      catalogs={entryCatalogs}
+      {...props}
+      definition={boardView}
+      onAction={(action) => {
+        props.onAction?.(action)
+        if (action.type !== 'move' || action.to === null) return
+        const area = action.to as Entry['area']
+        setRecords((current) =>
+          current.map((entry) =>
+            entry.id === action.id ? { ...entry, area } : entry,
+          ),
+        )
+      }}
+      parts={boardParts}
+      records={records}
+    />
+  )
+}
+
+export const Kanban: Story = {
+  render: () => <MovingBoard defaultState={{ layout: 'kanban' }} />,
+}
+
+export const GroupedList: Story = {
+  render: () => (
+    <CollectionView
+      catalogs={entryCatalogs}
+      defaultState={{ groupBy: 'area', layout: 'list' }}
+      definition={boardView}
+      parts={boardParts}
+      records={entries}
     />
   ),
 }
@@ -1288,7 +1334,7 @@ export const NoHandler: Story = {
   },
 }
 
-type DrawnLayout = 'datatable' | 'gallery' | 'list'
+type DrawnLayout = 'datatable' | 'gallery' | 'kanban' | 'list'
 
 const chooseLayout = async (container: HTMLElement, layout: DrawnLayout) => {
   const menu = await openDisplay(container)
@@ -1506,5 +1552,179 @@ export const LayoutStatesRender: Story = {
     const failed = sectionOf('Gallery failed')
     await expect(within(failed).getByRole('alert')).toBeVisible()
     await expect(galleryCardsOf(failed)).toHaveLength(0)
+  },
+}
+
+const regionOf = (container: HTMLElement, name: string) =>
+  within(within(container).getByRole('region', { name }))
+
+const dragHandleName = (id: string) => `Mover card ${titleOf(id)}`
+
+const dragOverlay = () => document.querySelector('[data-dnd-overlay]')
+
+export const KanbanMove: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <MovingBoard
+      defaultState={{ layout: 'list' }}
+      onAction={onAction}
+      onStateChange={onStateChange}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    clearReports()
+    const legal = areaLabelOf('legal')
+    const finance = areaLabelOf('finance')
+
+    await chooseLayout(canvasElement, 'kanban')
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ groupBy: 'area', layout: 'kanban' }),
+      { layout: 'kanban', type: 'layout' },
+    )
+    const legalColumn = await waitFor(() => regionOf(canvasElement, legal))
+    await expect(legalColumn.getByText(titleOf('e4'))).toBeVisible()
+    await expect(
+      legalColumn.queryByRole('button', { name: dragHandleName('e4') }),
+    ).toBeNull()
+
+    clearReports()
+    legalColumn.getByRole('button', { name: dragHandleName('e1') }).focus()
+    await userEvent.keyboard('[Space]')
+    await waitFor(() => expect(dragOverlay()).not.toBeEmptyDOMElement())
+    await userEvent.keyboard('[ArrowRight]')
+    await userEvent.keyboard('[Space]')
+    await waitFor(() => expect(dragOverlay()).toBeEmptyDOMElement())
+
+    await expect(onAction).toHaveBeenCalledTimes(1)
+    await expect(onAction).toHaveBeenCalledWith({
+      groupBy: 'area',
+      id: 'e1',
+      to: 'finance',
+      type: 'move',
+    })
+    await expect(onStateChange).not.toHaveBeenCalled()
+    await waitFor(() =>
+      expect(
+        regionOf(canvasElement, finance).getByText(titleOf('e1')),
+      ).toBeVisible(),
+    )
+  },
+}
+
+export const ListRowSelection: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <CollectionView
+      catalogs={entryCatalogs}
+      defaultState={{ layout: 'list' }}
+      definition={boardView}
+      onAction={onAction}
+      onStateChange={onStateChange}
+      parts={boardParts}
+      records={entries}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    clearReports()
+    await userEvent.click(selectBoxOf(canvasElement, 'e2'))
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ selectedIds: ['e2'] }),
+      { selectedIds: ['e2'], type: 'select' },
+    )
+    await expect(onAction).not.toHaveBeenCalled()
+    await waitFor(() =>
+      expect(recordOf(listRowsOf(canvasElement), 'e2')).toHaveAttribute(
+        'data-state',
+        'selected',
+      ),
+    )
+    await expect(selectBoxOf(canvasElement, 'e2')).toBeChecked()
+
+    clearReports()
+    await userEvent.click(selectBoxOf(canvasElement, 'e2'))
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ selectedIds: [] }),
+      { selectedIds: [], type: 'select' },
+    )
+    await waitFor(() =>
+      expect(selectBoxOf(canvasElement, 'e2')).not.toBeChecked(),
+    )
+  },
+}
+
+const listGroupLabels = (container: HTMLElement) =>
+  Array.from(
+    container.querySelectorAll<HTMLElement>('[data-slot="list-group"]'),
+  ).map(
+    (group) =>
+      document.getElementById(group.getAttribute('aria-labelledby') ?? '')
+        ?.textContent,
+  )
+
+export const GroupedListCollapse: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <CollectionView
+      catalogs={entryCatalogs}
+      defaultState={{ groupBy: 'area', layout: 'list' }}
+      definition={boardView}
+      onAction={onAction}
+      onStateChange={onStateChange}
+      parts={boardParts}
+      records={entries}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    clearReports()
+    const legal = areaLabelOf('legal')
+    await waitFor(() =>
+      expect(listGroupLabels(canvasElement)).toEqual(
+        entryCatalogs.areas.map((area) => area.label),
+      ),
+    )
+    const legalGroup = regionOf(canvasElement, legal)
+    const legalEntries = entries.filter((entry) => entry.area === 'legal')
+    await expect(legalEntries.map((entry) => entry.id)).toEqual([
+      'e1',
+      'e4',
+      'e7',
+    ])
+    for (const entry of legalEntries) {
+      await expect(legalGroup.getByText(entry.title)).toBeVisible()
+    }
+    await expect(legalGroup.getAllByRole('article')).toHaveLength(
+      legalEntries.length,
+    )
+
+    const menu = await openDisplay(canvasElement)
+    await expect(
+      menu.getByRole('menuitem', {
+        name: startsWith(labels.viewSettings.groupBy),
+      }),
+    ).toBeVisible()
+    await closeMenus()
+
+    await userEvent.click(
+      within(canvasElement).getByRole('button', {
+        name: fill(labels.collection.collapseGroup, { group: legal }),
+      }),
+    )
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ collapsedGroupIds: ['legal'] }),
+      { collapsed: true, groupId: 'legal', type: 'collapseGroup' },
+    )
+    await expect(onAction).not.toHaveBeenCalled()
+    await waitFor(() =>
+      expect(within(canvasElement).queryByText(titleOf('e1'))).toBeNull(),
+    )
+    await expect(
+      within(canvasElement).getByRole('button', {
+        name: fill(labels.collection.expandGroup, { group: legal }),
+      }),
+    ).toBeVisible()
   },
 }

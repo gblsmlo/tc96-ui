@@ -15,16 +15,24 @@ import {
   collectionViewType,
   defineCollectionParts,
   defineCollectionView,
+  KanbanCard,
+  KanbanCardDescription,
+  KanbanCardHeader,
+  KanbanCardOpenTrigger,
+  KanbanCardTitle,
   ListRow,
   ListRowBody,
   ListRowField,
+  ListRowLeading,
   ListRowOpenTrigger,
+  ListRowSelect,
   ListRowTitle,
   ListRowTrailing,
 } from '@tc96/ui/patterns'
 import { Text } from '@tc96/ui/text'
 
 export interface Entry {
+  archived?: boolean
   area: 'finance' | 'legal' | 'sales'
   due: CalendarDate | null
   id: string
@@ -143,9 +151,18 @@ function EntryTitle({ record, report }: EntryRecordProps) {
 }
 
 function EntryRow(props: EntryRecordProps) {
-  const { record, selected, visibleColumns } = props
+  const { onSelectedChange, record, selected, texts, visibleColumns } = props
   return (
     <ListRow selected={selected}>
+      {onSelectedChange ? (
+        <ListRowLeading>
+          <ListRowSelect
+            aria-label={texts.selectRecord.replace('{label}', record.title)}
+            checked={selected}
+            onCheckedChange={(checked) => onSelectedChange(checked === true)}
+          />
+        </ListRowLeading>
+      ) : null}
       <ListRowBody>
         <ListRowTitle>
           <EntryTitle {...props} />
@@ -192,6 +209,52 @@ export const layoutsParts = defineCollectionParts(layoutsView, {
   records: { gallery: EntryCard, list: EntryRow },
 })
 
+export const boardView = defineCollectionView({
+  ...entriesView,
+  groupings: {
+    area: {
+      field: 'area',
+      movable: true,
+      moveWhen: { archived: false },
+      options: 'areas',
+    },
+  },
+  layouts: { datatable: true, kanban: { groupBy: 'area' }, list: true },
+})
+
+type BoardRecordProps = CollectionViewRecordProps<typeof boardView>
+
+function EntryKanbanCard({
+  record,
+  report,
+  selected,
+  texts,
+  visibleColumns,
+}: BoardRecordProps) {
+  return (
+    <KanbanCard interactive={record.openable} selected={selected}>
+      <KanbanCardHeader>
+        <KanbanCardTitle>{record.title}</KanbanCardTitle>
+        {visibleColumns.includes('owner') ? (
+          <KanbanCardDescription>{record.owner}</KanbanCardDescription>
+        ) : null}
+      </KanbanCardHeader>
+      {record.openable ? (
+        <KanbanCardOpenTrigger
+          aria-label={texts.openRecord.replace('{label}', record.title)}
+          onClick={() => report({ id: record.id, type: 'open' })}
+        />
+      ) : null}
+    </KanbanCard>
+  )
+}
+
+export const boardParts = defineCollectionParts(boardView, {
+  cells: entriesParts.cells,
+  icons: entriesParts.icons,
+  records: { kanban: EntryKanbanCard, list: EntryRow },
+})
+
 export const entries: Entry[] = [
   {
     area: 'legal',
@@ -221,6 +284,7 @@ export const entries: Entry[] = [
     title: 'Proposta para a Alfa Ltda.',
   },
   {
+    archived: true,
     area: 'legal',
     due: { day: 18, month: 12, year: 2026 },
     id: 'e4',

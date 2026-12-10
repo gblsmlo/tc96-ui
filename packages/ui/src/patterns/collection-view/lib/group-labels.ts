@@ -7,6 +7,7 @@ import type {
 import { collectionViewOptionLabel } from './option-label'
 
 export interface CollectionViewGroupLabels {
+  readonly optionIds: readonly string[]
   readonly labelOf: (groupId: string) => string
   readonly idOf: (label: string) => string | undefined
 }
@@ -56,6 +57,7 @@ export function collectionViewGroupLabels<const D extends CollectionViewInput>(
     if (!idsByLabel.has(label)) idsByLabel.set(label, id)
   }
   return {
+    optionIds,
     labelOf,
     idOf: (label) => idsByLabel.get(label),
   }
