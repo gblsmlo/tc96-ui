@@ -25,5 +25,16 @@ export interface CollectionViewColumnDescription {
 export function resolveCollectionViewColumns<
   const D extends CollectionViewInput,
 >(definition: D): readonly CollectionViewColumnDescription[] {
-  throw new Error('not implemented')
+  const input: CollectionViewInput = definition
+  return input.columns.map((column) => ({
+    id: column.id,
+    label: input.labels.columns[column.id] ?? column.id,
+    size: column.size,
+    grow: column.grow === true,
+    align: column.align,
+    headerHidden: column.headerHidden === true,
+    hideable: column.hideable === true,
+    skeleton: column.loading ?? 'text',
+    icon: column.icon,
+  }))
 }
