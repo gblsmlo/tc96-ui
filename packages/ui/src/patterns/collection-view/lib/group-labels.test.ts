@@ -50,27 +50,8 @@ describe('collectionViewGroupLabels: a catalog grouping', () => {
     expect(labels.labelOf('bia')).toBe('Bia Lima')
   })
 
-  test('maps a group label back to the group id', () => {
-    expect(labels.idOf('Ana Souza')).toBe('ana')
-    expect(labels.idOf('Bia Lima')).toBe('bia')
-  })
-
-  test('maps every option to its label and back to the same id', () => {
-    for (const option of catalogs.people) {
-      expect(labels.idOf(labels.labelOf(option.id))).toBe(option.id)
-    }
-  })
-
   test('shows the id of a group the catalog does not know', () => {
     expect(labels.labelOf('zed')).toBe('zed')
-  })
-
-  test('finds no id for a label nothing shows', () => {
-    expect(labels.idOf('Nobody')).toBeUndefined()
-  })
-
-  test('does not take an id for a label', () => {
-    expect(labels.idOf('ana')).toBeUndefined()
   })
 })
 
@@ -80,8 +61,6 @@ describe('collectionViewGroupLabels: each grouping has its own labels', () => {
     const team = collectionViewGroupLabels(definition, 'team', catalogs)
     expect(owner.labelOf('ana')).toBe('Ana Souza')
     expect(team.labelOf('ana')).toBe('Team Ana')
-    expect(team.idOf('Operations')).toBe('ops')
-    expect(owner.idOf('Operations')).toBeUndefined()
   })
 })
 
@@ -91,11 +70,6 @@ describe('collectionViewGroupLabels: a literal list grouping', () => {
   test('shows the option id as the label', () => {
     expect(labels.labelOf('gold')).toBe('gold')
     expect(labels.labelOf('silver')).toBe('silver')
-  })
-
-  test('maps the label back to the option id', () => {
-    expect(labels.idOf('gold')).toBe('gold')
-    expect(labels.idOf('bronze')).toBeUndefined()
   })
 })
 
@@ -129,7 +103,6 @@ describe('collectionViewGroupLabels: a filter and a grouping with the same id', 
     const labels = collectionViewGroupLabels(shared, 'owner', catalogs)
     expect(labels.labelOf('ana')).toBe('Ana Souza')
     expect(labels.labelOf('bia')).toBe('Bia Lima')
-    expect(labels.idOf('Ana Souza')).toBe('ana')
   })
 
   test('keeps the catalog label when labels.options names the option too', () => {

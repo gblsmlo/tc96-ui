@@ -20,6 +20,8 @@ export interface DataTableGroupCellContext<TData extends RowData> {
   count: number
   /** Group key from `getRowGroup`. */
   group: string
+  /** Name shown in the group row, from `getGroupLabel`. */
+  label: string
   /** Rows of the group on the page. */
   rows: readonly Row<DataTableFeatures, TData>[]
 }
@@ -28,17 +30,18 @@ export interface DataTableGroupRowProps<TData extends RowData> {
   collapsed: boolean
   columns: readonly Column<DataTableFeatures, TData, unknown>[]
   count: number
-  getGroupToggleLabel?: (group: string, collapsed: boolean) => string
+  getGroupToggleLabel?: (label: string, collapsed: boolean) => string
   group: string
   icon?: ReactNode
+  label: string
   labelColumnId?: string
   onToggle: (group: string, collapsed: boolean) => void
   renderGroupCell?: (context: DataTableGroupCellContext<TData>) => ReactNode
   rows: readonly Row<DataTableFeatures, TData>[]
 }
 
-const defaultGroupToggleLabel = (group: string, collapsed: boolean) =>
-  collapsed ? `Expandir ${group}` : `Recolher ${group}`
+const defaultGroupToggleLabel = (label: string, collapsed: boolean) =>
+  collapsed ? `Expandir ${label}` : `Recolher ${label}`
 
 const groupCellClassName =
   'h-10 whitespace-nowrap bg-muted/40 align-middle font-medium'
@@ -54,15 +57,16 @@ function DataTableGroupToggle({
   collapsed,
   getGroupToggleLabel = defaultGroupToggleLabel,
   group,
+  label,
   onToggle,
 }: Pick<
   DataTableGroupRowProps<RowData>,
-  'collapsed' | 'getGroupToggleLabel' | 'group' | 'onToggle'
+  'collapsed' | 'getGroupToggleLabel' | 'group' | 'label' | 'onToggle'
 > & { className?: string }) {
   return (
     <Button
       aria-expanded={!collapsed}
-      aria-label={getGroupToggleLabel(group, collapsed)}
+      aria-label={getGroupToggleLabel(label, collapsed)}
       className={className}
       data-slot="data-table-group-toggle"
       onClick={() => onToggle(group, !collapsed)}
@@ -81,10 +85,10 @@ function DataTableGroupToggle({
 
 function DataTableGroupLabel({
   count,
-  group,
   icon,
+  label,
   toggle,
-}: Pick<DataTableGroupRowProps<RowData>, 'count' | 'group' | 'icon'> & {
+}: Pick<DataTableGroupRowProps<RowData>, 'count' | 'icon' | 'label'> & {
   toggle?: ReactNode
 }) {
   return (
@@ -99,7 +103,7 @@ function DataTableGroupLabel({
         </span>
       ) : null}
       <span className="truncate" data-slot="data-table-group-label">
-        {group}
+        {label}
       </span>
       <Badge
         className="tabular-nums"
@@ -119,6 +123,7 @@ function DataTableGroupRowView<TData extends RowData>({
   getGroupToggleLabel,
   group,
   icon,
+  label,
   labelColumnId,
   onToggle,
   renderGroupCell,
@@ -131,12 +136,12 @@ function DataTableGroupRowView<TData extends RowData>({
   const toggleIndex = columns
     .slice(0, labelIndex)
     .findIndex((column) => column.id === 'select')
-  const toggleProps = { collapsed, getGroupToggleLabel, group, onToggle }
-  const label = (
+  const toggleProps = { collapsed, getGroupToggleLabel, group, label, onToggle }
+  const labelContent = (
     <DataTableGroupLabel
       count={count}
-      group={group}
       icon={icon}
+      label={label}
       toggle={
         toggleIndex < 0 ? (
           <DataTableGroupToggle className="-me-2 sm:-me-1" {...toggleProps} />
@@ -177,7 +182,7 @@ function DataTableGroupRowView<TData extends RowData>({
           colSpan={columns.length - labelIndex}
           scope="rowgroup"
         >
-          {label}
+          {labelContent}
         </th>
       </TableRow>
     )
@@ -198,7 +203,7 @@ function DataTableGroupRowView<TData extends RowData>({
               key={column.id}
               scope="rowgroup"
             >
-              {label}
+              {labelContent}
             </th>
           )
         }
@@ -214,7 +219,7 @@ function DataTableGroupRowView<TData extends RowData>({
             data-slot="data-table-group-cell"
             key={column.id}
           >
-            {renderGroupCell({ collapsed, column, count, group, rows })}
+            {renderGroupCell({ collapsed, column, count, group, label, rows })}
           </td>
         )
       })}

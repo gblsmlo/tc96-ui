@@ -46,7 +46,8 @@ export interface DataGridBodyProps<TData extends RowData> {
   loadingLabel: string
   minWidth: number
   onToggleGroup: (group: string, collapsed: boolean) => void
-  getGroupToggleLabel?: (group: string, collapsed: boolean) => string
+  getGroupLabel?: (group: string) => string
+  getGroupToggleLabel?: (label: string, collapsed: boolean) => string
   pageRowCount: number
   renderGroupCell?: (context: DataGridGroupCellContext<TData>) => ReactNode
   selection: CellSelection
@@ -78,6 +79,7 @@ export function DataGridBody<TData extends RowData>({
   onToggleGroup,
   pageRowCount,
   renderGroupCell,
+  getGroupLabel,
   getGroupToggleLabel,
   selection,
   totalSize,
@@ -162,6 +164,7 @@ export function DataGridBody<TData extends RowData>({
               count={entry.count}
               group={entry.group}
               key={entry.key}
+              label={getGroupLabel?.(entry.group) ?? entry.group}
               labelColumnId={labelColumnId}
               getGroupToggleLabel={getGroupToggleLabel}
               onToggle={onToggleGroup}

@@ -115,6 +115,7 @@ interface LooseParts<D, TOptions> {
 interface TableGroupCellContext<TRow> {
   readonly column: { readonly id: string }
   readonly group: string
+  readonly label: string
   readonly rows: readonly { readonly original: TRow }[]
 }
 
@@ -425,20 +426,12 @@ export function CollectionView<
   const grouping =
     groupBy === null ? undefined : definition.groupings?.[groupBy]
   const groupField = grouping?.field
-  const collapsedLabels = useMemo(
-    () =>
-      groupLabels === null
-        ? undefined
-        : current.collapsedGroupIds.map((id) => groupLabels.labelOf(id)),
-    [current.collapsedGroupIds, groupLabels],
-  )
   const changeCollapsedGroups = (next: readonly string[]) => {
-    if (groupLabels === null || collapsedLabels === undefined) return
-    const toggled = toggledId(collapsedLabels, next)
+    const toggled = toggledId(current.collapsedGroupIds, next)
     if (toggled === undefined) return
     apply({
       collapsed: toggled.added,
-      groupId: groupLabels.idOf(toggled.id) ?? toggled.id,
+      groupId: toggled.id,
       type: 'collapseGroup',
     })
   }
@@ -675,11 +668,11 @@ export function CollectionView<
       : ({
           column,
           group,
+          label,
           rows: groupRows,
         }: TableGroupCellContext<CollectionViewRow<D>>) => {
           if (!descriptions.some(({ id }) => id === column.id)) return null
           const groupRecords = groupRows.map((row) => row.original)
-          const first = groupRecords[0]
           return (
             <TableGroup
               {...slotProps}
@@ -694,12 +687,9 @@ export function CollectionView<
                   D,
                   TOptions
                 >['group']['groupBy'],
-                label: group,
+                label,
                 records: groupRecords,
-                value:
-                  first === undefined
-                    ? (groupLabels?.idOf(group) ?? group)
-                    : String(recordField(first, groupField)),
+                value: group,
               }}
             />
           )
@@ -755,7 +745,8 @@ export function CollectionView<
   const emptyMessage = filtered ? resolved.emptyFiltered : resolved.empty
   const tableLayout = {
     'aria-label': resolved.title,
-    collapsedGroupIds: collapsedLabels,
+    collapsedGroupIds:
+      groupLabels === null ? undefined : current.collapsedGroupIds,
     density: current.density,
     emptyMessage,
     getGroupToggleLabel,
@@ -767,8 +758,9 @@ export function CollectionView<
             return value == null ||
               !onScreenIds.has(String(recordField(record, keyField)))
               ? null
-              : groupLabels.labelOf(String(value))
+              : String(value)
           },
+    getGroupLabel: groupLabels?.labelOf,
     loadingLabel: resolved.loading,
     onCollapsedGroupIdsChange:
       groupLabels === null ? undefined : changeCollapsedGroups,

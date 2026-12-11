@@ -25,6 +25,8 @@ export interface DataGridGroupCellContext<TData extends RowData> {
   count: number
   /** Group value. */
   group: string
+  /** Name shown in the group row, from `getGroupLabel`. */
+  label: string
   /** Rows of the group on the current page, collapsed ones included. */
   rows: readonly Row<DataGridFeatures, TData>[]
 }
@@ -36,31 +38,33 @@ export interface DataGridGroupRowProps<TData extends RowData> {
   columns?: readonly DataGridColumn<TData>[]
   count: number
   group: string
+  label: string
   labelColumnId?: string
   onToggle: (group: string, collapsed: boolean) => void
-  getGroupToggleLabel?: (group: string, collapsed: boolean) => string
+  getGroupToggleLabel?: (label: string, collapsed: boolean) => string
   renderGroupCell?: (context: DataGridGroupCellContext<TData>) => ReactNode
   rows?: readonly Row<DataGridFeatures, TData>[]
 }
 
-const defaultGroupToggleLabel = (group: string, collapsed: boolean) =>
-  collapsed ? `Expandir ${group}` : `Recolher ${group}`
+const defaultGroupToggleLabel = (label: string, collapsed: boolean) =>
+  collapsed ? `Expandir ${label}` : `Recolher ${label}`
 
 function DataGridGroupLabel({
   collapsed,
   count,
   getGroupToggleLabel = defaultGroupToggleLabel,
   group,
+  label,
   onToggle,
 }: Pick<
   DataGridGroupRowProps<RowData>,
-  'collapsed' | 'count' | 'getGroupToggleLabel' | 'group' | 'onToggle'
+  'collapsed' | 'count' | 'getGroupToggleLabel' | 'group' | 'label' | 'onToggle'
 >) {
   return (
     <>
       <Button
         aria-expanded={!collapsed}
-        aria-label={getGroupToggleLabel(group, collapsed)}
+        aria-label={getGroupToggleLabel(label, collapsed)}
         onClick={() => onToggle(group, !collapsed)}
         size="icon-sm"
         variant="ghost"
@@ -72,7 +76,7 @@ function DataGridGroupLabel({
         )}
       </Button>
       <span className="truncate" data-slot="data-grid-group-label">
-        {group}
+        {label}
       </span>
       <Badge
         className="size-5 min-w-5 shrink-0 rounded-full p-0 text-xs tabular-nums sm:size-5 sm:min-w-5"
@@ -93,6 +97,7 @@ function DataGridGroupRowView<TData extends RowData>({
   count,
   getGroupToggleLabel,
   group,
+  label,
   labelColumnId,
   onToggle,
   renderGroupCell,
@@ -118,6 +123,7 @@ function DataGridGroupRowView<TData extends RowData>({
             count={count}
             getGroupToggleLabel={getGroupToggleLabel}
             group={group}
+            label={label}
             onToggle={onToggle}
           />
         </div>
@@ -158,10 +164,11 @@ function DataGridGroupRowView<TData extends RowData>({
                 count={count}
                 getGroupToggleLabel={getGroupToggleLabel}
                 group={group}
+                label={label}
                 onToggle={onToggle}
               />
             ) : (
-              renderGroupCell({ collapsed, column, count, group, rows })
+              renderGroupCell({ collapsed, column, count, group, label, rows })
             )}
           </div>
         )
