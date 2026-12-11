@@ -6,6 +6,7 @@ import {
   extendCollectionView,
 } from './core'
 import {
+  type CollectionViewCalendarRecordProps,
   type CollectionViewCell,
   type CollectionViewProps,
   defineCollectionParts,
@@ -103,6 +104,34 @@ const extendedProps: CollectionViewProps<Extended> = {
   actions: { archive: () => {} },
 }
 
+const scheduleView = defineCollectionView({
+  ...requestView,
+  layouts: { calendar: true, datatable: true },
+})
+type Schedule = typeof scheduleView
+
+const Chip: ComponentType<CollectionViewCalendarRecordProps<Schedule>> = ({
+  segment,
+}) => segment.placement
+const scheduleParts = defineCollectionParts(scheduleView, {
+  cells: requestParts.cells,
+  records: { calendar: Chip },
+})
+const scheduleProps: CollectionViewProps<Schedule> = {
+  calendar: { anchor: new Date(), getRecordSchedule: () => null, mode: 'week' },
+  definition: scheduleView,
+  parts: scheduleParts,
+  records: [],
+}
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a calendar needs the consumer's anchor, period and schedule
+const missingCalendar: CollectionViewProps<Schedule> = { definition: scheduleView, parts: scheduleParts, records: [] }
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a calendar needs its record renderer
+defineCollectionParts(scheduleView, { cells: requestParts.cells })
+
 // biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error the parts map takes cells for column ids only
 defineCollectionParts(requestView, { cells: { title: TextCell, status: TextCell, owner: TextCell, nope: TextCell } })
@@ -134,8 +163,10 @@ const unknownLabel: CollectionViewCell<View> = ({ labels }) => labels.columns.of
 export {
   extendedProps,
   LabelledCell,
+  missingCalendar,
   missingHandler,
   plainProps,
+  scheduleProps,
   unknownHandler,
   unknownLabel,
 }

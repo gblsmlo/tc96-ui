@@ -1,6 +1,6 @@
 'use client'
 
-import { defaultDateLocale } from '@tc96/ui/helpers/date'
+import { defaultDateLocale, resolveTimeZone } from '@tc96/ui/helpers/date'
 import { cn } from '@tc96/utils'
 import {
   type ComponentType,
@@ -8,12 +8,14 @@ import {
   useDeferredValue,
   useMemo,
 } from 'react'
+import type { CalendarRecordRenderContext } from '../../../calendar/types'
 import {
   CollectionFrame,
   CollectionFrameBody,
   CollectionFrameHeader,
 } from '../../../collection/composition/collection-frame'
 import {
+  type CollectionCalendarViewProps,
   type CollectionKanbanCardMove,
   CollectionLayoutOutlet,
 } from '../../../collection/composition/collection-layout-outlet'
@@ -61,6 +63,7 @@ import type {
   CollectionViewTexts,
 } from '../../types/definition'
 import type {
+  CollectionViewCalendarRecordProps,
   CollectionViewCatalogsOf,
   CollectionViewCell,
   CollectionViewIcon,
@@ -80,6 +83,9 @@ interface LooseParts<D, TOptions> {
   icons?: Readonly<Record<string, CollectionViewIcon | undefined>>
   options?: TOptions
   records?: {
+    readonly calendar?: ComponentType<
+      CollectionViewCalendarRecordProps<D, TOptions>
+    >
     readonly gallery?: CollectionViewRecordRenderer<D, TOptions>
     readonly kanban?: CollectionViewRecordRenderer<D, TOptions>
     readonly list?: CollectionViewRecordRenderer<D, TOptions>
@@ -107,7 +113,7 @@ function toggledGroup(
   return id === undefined ? undefined : { collapsed: added !== undefined, id }
 }
 
-/** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher, the display menu and the create control, the layout in `state.layout`, the row menu, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `list`, `gallery` and `kanban` layouts, the last three through `parts.records`, groups the list and the kanban by `state.groupBy`, and offers the declared ones as tabs of the display menu; a kanban drop reports one `move` action and never moves the card itself. */
+/** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher, the display menu and the create control, the layout in `state.layout`, the row menu, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `list`, `gallery`, `kanban` and `calendar` layouts, the last four through `parts.records`, groups the list and the kanban by `state.groupBy`, and offers the declared ones as tabs of the display menu; a kanban drop reports one `move` action and a calendar drop one `reschedule` event, and neither moves the record itself. */
 export function CollectionView<
   const D extends CollectionViewInput,
   TOptions = undefined,
@@ -142,8 +148,13 @@ export function CollectionView<
     records: recordParts,
     slots: partSlots,
   } = props.parts as unknown as LooseParts<D, TOptions>
-  const handlers = (props as unknown as { actions?: AddedActionHandlers })
-    .actions
+  const { actions: handlers, calendar } = props as unknown as {
+    actions?: AddedActionHandlers
+    calendar?: Omit<
+      CollectionCalendarViewProps<CollectionViewRow<D>>,
+      'renderRecord'
+    >
+  }
 
   const { apply, state } = useCollectionViewState<D>({
     defaultState,
@@ -366,6 +377,8 @@ export function CollectionView<
           },
         }
       : {}
+  const reschedules =
+    onAction !== undefined && definition.events?.reschedule !== undefined
 
   const preferences = useMemo(
     () => ({ groupBy, layout: current.layout }),
@@ -383,10 +396,14 @@ export function CollectionView<
   const renderers = useMemo(() => {
     const renderWith =
       (Part: CollectionViewRecordRenderer<D, TOptions>) =>
-      (record: CollectionViewRow<D>): ReactNode => {
+      (
+        record: CollectionViewRow<D>,
+        segment?: CalendarRecordRenderContext,
+      ): ReactNode => {
         const id = String(recordField(record, keyField))
         return (
           <Part
+            {...(segment === undefined ? {} : { segment })}
             catalogs={catalogMap}
             groupBy={groupBy}
             icons={icons}
@@ -409,7 +426,11 @@ export function CollectionView<
           />
         )
       }
+    const calendarPart = recordParts?.calendar as
+      | CollectionViewRecordRenderer<D, TOptions>
+      | undefined
     return {
+      calendar: calendarPart && renderWith(calendarPart),
       gallery: recordParts?.gallery && renderWith(recordParts.gallery),
       kanban: recordParts?.kanban && renderWith(recordParts.kanban),
       list: recordParts?.list && renderWith(recordParts.list),
@@ -597,6 +618,27 @@ export function CollectionView<
                     selectionActions: selectionBar,
                     table,
                   }}
+                  calendar={
+                    calendar && renderers.calendar
+                      ? {
+                          ...calendar,
+                          loadingLabel: resolved.loading,
+                          locale,
+                          onRecordReschedule: reschedules
+                            ? (change) => {
+                                onAction({
+                                  event: 'reschedule',
+                                  payload: change,
+                                  type: 'event',
+                                } as CollectionViewAction<D>)
+                                return false
+                              }
+                            : undefined,
+                          renderRecord: renderers.calendar,
+                          timeZone: resolveTimeZone(timeZone),
+                        }
+                      : undefined
+                  }
                   emptyMessage={emptyMessage}
                   kanban={{ emptyGroupLabel: resolved.emptyColumn, ...moves }}
                   list={{
