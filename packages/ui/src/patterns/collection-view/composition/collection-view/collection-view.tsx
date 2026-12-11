@@ -25,6 +25,7 @@ import { useLatestCallback } from '../../../collection/shared/hooks/use-latest-c
 import { CollectionProvider } from '../../../collection/store/collection-provider'
 import type { CollectionDefinition } from '../../../collection/types/collection'
 import { useDataTable } from '../../../data-table/use-data-table'
+import type { KanbanColumnData } from '../../../kanban/types'
 import {
   ListViewHeader,
   ListViewHeaderSelect,
@@ -64,6 +65,7 @@ import type {
   CollectionViewCatalogsOf,
   CollectionViewCell,
   CollectionViewIcon,
+  CollectionViewKanbanGroupProps,
   CollectionViewProps,
   CollectionViewRecordRenderer,
   CollectionViewRun,
@@ -87,6 +89,10 @@ interface LooseParts<D, TOptions> {
   slots?: {
     readonly [S in CollectionViewSlot]?: ComponentType<
       CollectionViewSlotProps<D, TOptions>
+    >
+  } & {
+    readonly kanbanGroup?: ComponentType<
+      CollectionViewKanbanGroupProps<D, TOptions>
     >
   }
 }
@@ -469,6 +475,32 @@ export function CollectionView<
     texts,
     timeZone,
   }
+  const KanbanGroup = partSlots?.kanbanGroup
+  const renderKanbanGroup =
+    KanbanGroup === undefined || groupBy === null || groupLabels === null
+      ? undefined
+      : (column: KanbanColumnData<CollectionViewRow<D>>) => {
+          const optionId = column.id.slice(groupIdPrefix.length)
+          const value =
+            optionId === 'unassigned' &&
+            !groupLabels.optionIds.includes(optionId)
+              ? null
+              : optionId
+          return (
+            <KanbanGroup
+              {...slotProps}
+              group={{
+                groupBy: groupBy as CollectionViewKanbanGroupProps<
+                  D,
+                  TOptions
+                >['group']['groupBy'],
+                label: column.title,
+                records: column.cards,
+                value,
+              }}
+            />
+          )
+        }
   const renderSlot = (name: CollectionViewSlot): ReactNode => {
     const Part = partSlots?.[name]
     const extra = slots?.[name]
@@ -598,7 +630,13 @@ export function CollectionView<
                     table,
                   }}
                   emptyMessage={emptyMessage}
-                  kanban={{ emptyGroupLabel: resolved.emptyColumn, ...moves }}
+                  kanban={{
+                    emptyGroupLabel: resolved.emptyColumn,
+                    ...moves,
+                    ...(renderKanbanGroup === undefined
+                      ? {}
+                      : { renderHeaderActions: renderKanbanGroup }),
+                  }}
                   list={{
                     collapsedGroupIds,
                     emptyGroupLabel: resolved.emptyGroup,

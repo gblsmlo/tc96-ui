@@ -128,10 +128,30 @@ defineCollectionParts(requestView, { cells: { title: TextCell, status: TextCell,
 const unknownHandler: CollectionViewProps<Extended> = { definition: extended, parts: extendedParts, records: [], actions: { archive: () => {}, nope: () => {} } }
 
 // biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error the kanban group slot needs a definition that declares the kanban
+defineCollectionParts(requestView, { cells: { title: TextCell, status: TextCell, owner: TextCell }, slots: { kanbanGroup: () => null } })
+
+const boardView = extendCollectionView(requestView, {})
+const boardParts = defineCollectionParts(
+  { ...boardView, layouts: { kanban: { groupBy: 'status' } } } as const,
+  {
+    cells: { title: TextCell, status: TextCell, owner: TextCell },
+    records: { kanban: () => null },
+    slots: {
+      kanbanGroup: ({ group }) => {
+        const groupBy: 'status' = group.groupBy
+        return groupBy
+      },
+    },
+  },
+)
+
+// biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error a cell reads the labels of the definition's own columns only
 const unknownLabel: CollectionViewCell<View> = ({ labels }) => labels.columns.office
 
 export {
+  boardParts,
   extendedProps,
   LabelledCell,
   missingHandler,

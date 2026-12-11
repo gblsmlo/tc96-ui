@@ -333,7 +333,7 @@ describe('resolveCollectionViewSettings: layout tabs', () => {
     expect(idsIn('gallery')).toContain('sort')
   })
 
-  test('offers in the kanban only the movable groupings and its own', () => {
+  test('offers in the kanban every declared grouping, movable or not', () => {
     const board = {
       ...layered,
       groupings: {
@@ -355,13 +355,13 @@ describe('resolveCollectionViewSettings: layout tabs', () => {
           .sections.flatMap((section) => section.items)
           .find((item) => item.id === 'groupBy'),
       )?.map((option) => option.value)
-    expect(groupingsIn(board, 'kanban')).toEqual(['owner', 'stage'])
+    expect(groupingsIn(board, 'kanban')).toEqual(['owner', 'stage', 'team'])
     expect(groupingsIn(board, 'list')).toEqual(['owner', 'stage', 'team'])
     const kanbanOnly = {
       ...board,
       layouts: { kanban: { groupBy: 'owner' } },
     } as const satisfies CollectionViewInput
-    expect(groupingsIn(kanbanOnly)).toEqual(['owner', 'stage'])
+    expect(groupingsIn(kanbanOnly)).toEqual(['owner', 'stage', 'team'])
   })
 
   test('gives a schema for the layout tabs alone', () => {
