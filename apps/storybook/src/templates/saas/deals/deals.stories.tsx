@@ -49,15 +49,10 @@ const previewRecords: DealsPreviewRecord[] = boardLeads.map((lead) => ({
 const meta = {
   args: {
     crm: {
-      leads: boardLeads,
-      onCreateInStage: fn(),
-      onGroupByChange: fn(),
-      onModeChange: fn(),
-      onOwnerFilterChange: fn(),
-      onStageChange: fn(),
-      onStageFilterChange: fn(),
-      onTagFilterChange: fn(),
+      onAction: fn(),
+      onStateChange: fn(),
       owners,
+      records: boardLeads,
       stageValues,
       stages,
       tags,
