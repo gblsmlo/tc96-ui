@@ -46,6 +46,7 @@ export type {
   CollectionViewWhen,
 } from './definition'
 export type {
+  CollectionViewCalendarRecordProps,
   CollectionViewCatalogOption,
   CollectionViewCatalogsOf,
   CollectionViewCell,
