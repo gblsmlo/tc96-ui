@@ -62,6 +62,7 @@ export const marketingView = defineCollectionView({
   },
   create: {},
   pagination: true,
+  pageSizes: [10, 20, 50],
   density: true,
   labels: {
     columns: columnLabels,

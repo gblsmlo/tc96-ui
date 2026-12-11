@@ -14,7 +14,6 @@ const meta = {
     onAction: fn(),
     onStateChange: fn(),
     pageCount: Math.ceil(campaigns.length / pageSize),
-    pageSize,
     records: campaigns.slice(0, pageSize),
     search: '',
     total: campaigns.length,
@@ -31,7 +30,6 @@ export function CampaignsScreen({ campaigns, search, page, state, onStateChange,
       onAction={onAction}
       onStateChange={onStateChange}
       pageCount={page.count}
-      pageSize={page.size}
       records={campaigns}
       search={search}
       state={state}
@@ -299,6 +297,24 @@ export const PageReportsOnce: Story = {
     await expect(args.onStateChange).toHaveBeenCalledWith(
       expect.objectContaining({ page: 2 }),
       { page: 2, type: 'page' },
+    )
+    await expect(args.onAction).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const PageSizeReportsOnce: Story = {
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('combobox', {
+        name: labels.collection.pageSize,
+      }),
+    )
+    await userEvent.click(await screen.findByRole('option', { name: '20' }))
+    await expect(args.onStateChange).toHaveBeenCalledTimes(1)
+    await expect(args.onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ page: 1, pageSize: 20 }),
+      { pageSize: 20, type: 'pageSize' },
     )
     await expect(args.onAction).not.toHaveBeenCalled()
   },
