@@ -57,6 +57,7 @@ describe('initialCollectionViewState: fixed values', () => {
       visibleColumns: ['title', 'status', 'owner', 'office'],
       selectedIds: [],
       page: 1,
+      density: 'medium',
     })
   })
 })
@@ -195,5 +196,16 @@ describe('initialCollectionViewState: visible columns', () => {
       'title',
       'owner',
     ])
+  })
+})
+
+describe('initialCollectionViewState: density', () => {
+  test('is medium without a default', () => {
+    expect(initialCollectionViewState(full).density).toBe('medium')
+  })
+
+  test('is the density the defaults name', () => {
+    const compact = make({ ...full, defaults: { density: 'compact' } })
+    expect(initialCollectionViewState(compact).density).toBe('compact')
   })
 })

@@ -36,6 +36,7 @@ export function initialCollectionViewState<const D extends CollectionViewInput>(
       : definition.columns.map((column) => column.id),
     selectedIds: [],
     page: 1,
+    density: defaults.density ?? 'medium',
   }
   return state as unknown as CollectionViewStateOf<D>
 }

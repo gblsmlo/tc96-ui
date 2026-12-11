@@ -14,6 +14,7 @@ export type CollectionViewVocabulary = Pick<
   VocabularyLabels,
   | 'collection'
   | 'collectionCount'
+  | 'viewDensity'
   | 'viewLayout'
   | 'viewSettings'
   | 'viewStatus'
@@ -47,6 +48,7 @@ export function collectionViewDefaultTexts(
   const {
     collection,
     collectionCount,
+    viewDensity,
     viewLayout,
     viewSettings,
     viewStatus,
@@ -59,6 +61,12 @@ export function collectionViewDefaultTexts(
     clearSelection: collection.clearSelection,
     collapseGroup: collection.collapseGroup,
     create: collection.create,
+    densities: {
+      comfortable: viewDensity.comfortable,
+      compact: viewDensity.compact,
+      medium: viewDensity.medium,
+    },
+    density: viewSettings.density,
     display: viewSettings.display,
     empty: viewStatus.empty,
     emptyColumn: viewStatus.emptyColumn,
@@ -74,6 +82,7 @@ export function collectionViewDefaultTexts(
     lastPage: collection.lastPage,
     layouts: {
       calendar: viewLayout.calendar,
+      datagrid: viewLayout.datagrid,
       datatable: viewLayout.datatable,
       gallery: viewLayout.gallery,
       kanban: viewLayout.kanban,

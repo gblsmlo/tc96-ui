@@ -32,6 +32,7 @@ import {
   FunnelIcon,
   GavelIcon,
   GridFourIcon,
+  GridNineIcon,
   HandCoinsIcon,
   HashIcon,
   InvoiceIcon,
@@ -351,6 +352,7 @@ export const viewSettingsIcons = {
   eye: EyeIcon,
   filter: FunnelIcon,
   gallery: SquaresFourIcon,
+  grid: GridNineIcon,
   group: StackIcon,
   kanban: GridFourIcon,
   list: RowsIcon,
@@ -423,6 +425,7 @@ export type ViewSettingsLabelKey =
   | 'anyValue'
   | 'clearFilters'
   | 'columns'
+  | 'density'
   | 'display'
   | 'filterCount'
   | 'filters'
@@ -494,6 +497,8 @@ export type ViewLayoutLabelKey =
   | 'kanban'
   | 'list'
 
+export type ViewDensityLabelKey = 'comfortable' | 'compact' | 'medium'
+
 export interface CountLabel {
   one: string
   other: string
@@ -513,6 +518,7 @@ export interface VocabularyLabels {
   property: Record<PropertyLabelKey, string>
   state: Record<DomainState, string>
   status: Record<StatusCategory, string>
+  viewDensity: Record<ViewDensityLabelKey, string>
   viewLayout: Record<ViewLayoutLabelKey, string>
   viewSettings: Record<ViewSettingsLabelKey, string>
   viewStatus: Record<ViewStatusLabelKey, string>
@@ -636,6 +642,11 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     'in-review': 'Em revisão',
     todo: 'A fazer',
   },
+  viewDensity: {
+    comfortable: 'Confortável',
+    compact: 'Compacta',
+    medium: 'Padrão',
+  },
   viewLayout: {
     calendar: 'Calendário',
     datagrid: 'Grade de dados',
@@ -648,6 +659,7 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     anyValue: 'Qualquer',
     clearFilters: 'Limpar filtros',
     columns: 'Colunas',
+    density: 'Altura das linhas',
     display: 'Exibição',
     filterCount: '{label} ({count})',
     filters: 'Filtrado por',
@@ -807,6 +819,11 @@ export const enVocabularyLabels: VocabularyLabels = {
     'in-review': 'In review',
     todo: 'To do',
   },
+  viewDensity: {
+    comfortable: 'Comfortable',
+    compact: 'Compact',
+    medium: 'Default',
+  },
   viewLayout: {
     calendar: 'Calendar',
     datagrid: 'Data grid',
@@ -819,6 +836,7 @@ export const enVocabularyLabels: VocabularyLabels = {
     anyValue: 'Any',
     clearFilters: 'Clear filters',
     columns: 'Columns',
+    density: 'Row height',
     display: 'Display',
     filterCount: '{label} ({count})',
     filters: 'Filtered by',

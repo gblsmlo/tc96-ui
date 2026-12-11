@@ -49,6 +49,7 @@ const state: State = {
   visibleColumns: ['title'],
   selectedIds: [],
   page: 1,
+  density: 'medium',
 }
 
 describe('collectionViewSwitcherIds', () => {

@@ -75,6 +75,10 @@ const sorted: CollectionViewStateOf<View> = nextCollectionViewState(
 const generalState: CollectionViewState = initial
 const generalChange: CollectionViewChange = { type: 'clearFilters' }
 const clearFilters: CollectionViewChangeOf<View> = { type: 'clearFilters' }
+const compact: CollectionViewChangeOf<View> = {
+  type: 'density',
+  density: 'compact',
+}
 const run: CollectionViewAction<View> = {
   type: 'run',
   action: 'markRead',
@@ -175,13 +179,23 @@ const addedRun: CollectionViewAction<Extended> = { type: 'run', action: 'archive
 // @ts-expect-error an edit takes edit fields only
 const badEdit: CollectionViewAction<View> = { type: 'edit', id: '1', field: 'title', value: 'x' }
 
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a density is compact, medium or comfortable
+const badDensity: CollectionViewChangeOf<View> = { type: 'density', density: 'huge' }
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error the state layout is a declared layout, and this view declares no data grid
+const undeclaredGrid: CollectionViewStateOf<View>['layout'] = 'datagrid'
+
 export {
   addedRun,
+  badDensity,
   badEdit,
   badRun,
   badSort,
   badState,
   clearFilters,
+  compact,
   edit,
   generalChange,
   generalState,
@@ -189,4 +203,5 @@ export {
   run,
   saved,
   sorted,
+  undeclaredGrid,
 }

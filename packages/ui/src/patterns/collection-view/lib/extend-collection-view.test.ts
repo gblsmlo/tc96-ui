@@ -275,6 +275,13 @@ describe('extendCollectionView: change', () => {
     })
   })
 
+  test('changes the default density', () => {
+    const result = extend(base, {
+      change: { defaults: { density: 'compact' } },
+    })
+    expect(result.defaults?.density).toBe('compact')
+  })
+
   test('replaces a default that is an object instead of merging it', () => {
     const result = extend(base, {
       change: { defaults: { sort: { id: 'newest', direction: 'desc' } } },

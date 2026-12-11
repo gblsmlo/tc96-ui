@@ -12,6 +12,7 @@ import type {
 } from '../types/state'
 import { kanbanGroupBy } from './kanban-group-by'
 import {
+  collectionViewDensities,
   collectionViewLayoutModes,
   collectionViewSettingsIds,
   withLayoutModes,
@@ -59,6 +60,9 @@ export function collectionViewSettingsValue<
       current.layout,
       current.groupBy,
     )
+  }
+  if (input.density) {
+    value[collectionViewSettingsIds.density] = current.density
   }
   for (const [id, filter] of Object.entries(input.filters ?? {})) {
     const list = filterValueList(current.filters[id])
@@ -167,7 +171,7 @@ function itemChange(
   next: Readonly<Record<string, unknown>>,
   itemId: string,
 ): CollectionViewChange | null {
-  const { columns, filterPrefix, groupBy, sort, sortDirection } =
+  const { columns, density, filterPrefix, groupBy, sort, sortDirection } =
     collectionViewSettingsIds
   if (itemId === sort) return sortChange(definition, next)
   if (itemId === sortDirection) {
@@ -181,6 +185,12 @@ function itemChange(
     }
   }
   if (itemId === columns) return visibleColumnsChange(definition, state, next)
+  if (itemId === density) {
+    const picked = collectionViewDensities.find(
+      (value) => value === next[density],
+    )
+    return picked === undefined ? null : { type: 'density', density: picked }
+  }
   if (itemId.startsWith(filterPrefix)) {
     return filterChange(definition, next, itemId)
   }

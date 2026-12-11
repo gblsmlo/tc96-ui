@@ -63,6 +63,7 @@ const state: State = {
   visibleColumns: ['title', 'owner'],
   selectedIds: [],
   page: 1,
+  density: 'medium',
 }
 
 const settingsValue = {
@@ -352,6 +353,46 @@ describe('the layout tabs', () => {
     )
     expect(
       change({ ...settingsValue, mode: 'gallery' }, { reason: 'mode' }),
+    ).toBeNull()
+  })
+})
+
+describe('the density', () => {
+  const dense = {
+    ...definition,
+    density: true,
+  } as const satisfies CollectionViewInput
+
+  test('the value reads the density of the state only when the menu offers it', () => {
+    expect(collectionViewSettingsValue(dense, state).density).toBe('medium')
+    expect(
+      collectionViewSettingsValue(definition, state).density,
+    ).toBeUndefined()
+  })
+
+  test('a density pick becomes one density change', () => {
+    const value = {
+      ...collectionViewSettingsValue(dense, state),
+      density: 'compact',
+    }
+    expect(
+      changeFromViewSettings(dense, state, value, {
+        reason: 'item',
+        id: 'density',
+      }),
+    ).toEqual({ type: 'density', density: 'compact' })
+  })
+
+  test('a value that is not a density reports nothing', () => {
+    const value = {
+      ...collectionViewSettingsValue(dense, state),
+      density: 'huge',
+    }
+    expect(
+      changeFromViewSettings(dense, state, value, {
+        reason: 'item',
+        id: 'density',
+      }),
     ).toBeNull()
   })
 })

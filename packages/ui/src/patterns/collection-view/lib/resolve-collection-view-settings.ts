@@ -9,6 +9,7 @@ import type {
 } from '../../view-settings/lib/view-settings-schema'
 import { defineViewSettings } from '../../view-settings/lib/view-settings-schema'
 import type {
+  CollectionViewDensity,
   CollectionViewFilterValue,
   CollectionViewInput,
   CollectionViewLayoutsInput,
@@ -21,6 +22,7 @@ import { collectionViewOptionLabel } from './option-label'
 
 export const collectionViewSettingsIds = {
   columns: 'columns',
+  density: 'density',
   groupBy: 'groupBy',
   sort: 'sort',
   sortDirection: 'sortDirection',
@@ -30,14 +32,28 @@ export const collectionViewSettingsIds = {
 type Layout = keyof CollectionViewLayoutsInput
 
 const drawnLayouts: Readonly<
-  Record<Layout, { readonly icon: string; readonly groups: boolean }>
+  Record<
+    Layout,
+    {
+      readonly icon: string
+      readonly groups: boolean
+      readonly density: boolean
+    }
+  >
 > = {
-  calendar: { groups: false, icon: 'calendar' },
-  datatable: { groups: true, icon: 'table' },
-  gallery: { groups: false, icon: 'gallery' },
-  kanban: { groups: true, icon: 'kanban' },
-  list: { groups: true, icon: 'list' },
+  calendar: { density: false, groups: false, icon: 'calendar' },
+  datagrid: { density: true, groups: true, icon: 'grid' },
+  datatable: { density: true, groups: true, icon: 'table' },
+  gallery: { density: false, groups: false, icon: 'gallery' },
+  kanban: { density: false, groups: true, icon: 'kanban' },
+  list: { density: false, groups: true, icon: 'list' },
 }
+
+export const collectionViewDensities: readonly CollectionViewDensity[] = [
+  'compact',
+  'medium',
+  'comfortable',
+]
 
 export function collectionViewLayoutModes(
   definition: CollectionViewInput,
@@ -113,6 +129,22 @@ function groupItemOf(
   }
 }
 
+function densityItemOf(
+  definition: CollectionViewInput,
+  texts: CollectionViewTexts,
+): ViewSettingsItem | null {
+  if (!definition.density) return null
+  return {
+    kind: 'single',
+    id: collectionViewSettingsIds.density,
+    label: texts.density,
+    options: collectionViewDensities.map((density) => ({
+      value: density,
+      label: texts.densities[density],
+    })),
+  }
+}
+
 function filterItemsOf(
   definition: CollectionViewInput,
   texts: CollectionViewTexts,
@@ -173,6 +205,9 @@ function defaultsOf(
   if (Object.keys(definition.groupings ?? {}).length > 0) {
     defaults[collectionViewSettingsIds.groupBy] = initial.groupBy
   }
+  if (definition.density) {
+    defaults[collectionViewSettingsIds.density] = initial.density
+  }
   for (const [id, filter] of Object.entries(definition.filters ?? {})) {
     defaults[`${collectionViewSettingsIds.filterPrefix}${id}`] = filter.multiple
       ? [...filterValueList(initial.filters[id])]
@@ -198,6 +233,7 @@ export function resolveCollectionViewSettings<
   const display = [
     ...sortItemsOf(input, resolved),
     groupItemOf(input, resolved),
+    densityItemOf(input, resolved),
   ].filter((item): item is ViewSettingsItem => item !== null)
   const filters = filterItemsOf(input, resolved)
   const fields = hideableFieldsOf(input)
@@ -223,14 +259,24 @@ export function resolveCollectionViewSettings<
     sections.push({ id: 'filters', label: resolved.filters, items: filters })
   }
 
-  const grouped = display.some(
-    (item) => item.id === collectionViewSettingsIds.groupBy,
+  const drawsItem = (layout: Layout, id: string) =>
+    (id !== collectionViewSettingsIds.groupBy || drawnLayouts[layout].groups) &&
+    (id !== collectionViewSettingsIds.density || drawnLayouts[layout].density)
+  const overrides: ViewSettingsLayoutOverrideShape[] = modes.flatMap(
+    (layout) => {
+      const hidden = display.filter((item) => !drawsItem(layout, item.id))
+      return hidden.length === 0
+        ? []
+        : [
+            {
+              layout,
+              items: Object.fromEntries(
+                hidden.map((item) => [item.id, { hidden: true }]),
+              ),
+            },
+          ]
+    },
   )
-  const overrides: ViewSettingsLayoutOverrideShape[] = grouped
-    ? modes
-        .filter((layout) => !drawnLayouts[layout].groups)
-        .map((layout) => ({ layout, items: { groupBy: { hidden: true } } }))
-    : []
   const initial = initialCollectionViewState(
     input,
   ) as unknown as CollectionViewState
