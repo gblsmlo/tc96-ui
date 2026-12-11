@@ -3,13 +3,9 @@ import type {
   RevenueRegionsAccount,
   RevenueRegionsHealth,
   RevenueRegionsPerson,
-  RevenueRegionsRowAction,
   RevenueRenewal,
   RevenueRenewalsCondition,
   RevenueRenewalsPerson,
-  RevenueRenewalsRowAction,
-  RevenueRenewalsSort,
-  RevenueRenewalsView,
 } from '@tc96/ui/blocks/data/revenue'
 
 export const owners: RevenueRenewalsPerson[] = [
@@ -175,22 +171,11 @@ export const renewals: RevenueRenewal[] = [
   },
 ]
 
-export const renewalRowActions: RevenueRenewalsRowAction[] = [
-  { id: 'open', label: 'Abrir conta' },
-  { id: 'plan', label: 'Criar plano de renovação' },
-  { destructive: true, id: 'churn', label: 'Marcar como perda' },
-]
-
-export const views: RevenueRenewalsView[] = [
+export const savedViews = [
   { id: 'all', label: 'Todas as renovações' },
   { id: 'quarter', label: 'Próximo trimestre' },
   { id: 'risk', label: 'Em risco' },
 ]
-
-export const initialSort: RevenueRenewalsSort = {
-  direction: 'asc',
-  key: 'renewal',
-}
 
 export const initialConditions: RevenueRenewalsCondition[] = [
   {
@@ -458,10 +443,4 @@ export const accounts: RevenueRegionsAccount[] = [
     1.06,
     '2026-11-02',
   ),
-]
-
-export const regionRowActions: RevenueRegionsRowAction[] = [
-  { id: 'open', label: 'Abrir conta' },
-  { id: 'plan', label: 'Planejar renovação' },
-  { destructive: true, id: 'archive', label: 'Arquivar' },
 ]
