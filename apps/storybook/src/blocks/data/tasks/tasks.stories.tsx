@@ -252,9 +252,10 @@ export const DisplayMenuGroupsTheKanban: Story = {
     await expect(
       await screen.findByRole('menuitemradio', { name: 'Prioridade' }),
     ).toBeVisible()
+    // Owner decision of 2026-12-10 (#762): the kanban offers every declared grouping, movable or not.
     await expect(
-      screen.queryByRole('menuitemradio', { name: 'Projeto' }),
-    ).toBeNull()
+      screen.getByRole('menuitemradio', { name: 'Projeto' }),
+    ).toBeVisible()
     await userEvent.click(
       await screen.findByRole('menuitemradio', { name: 'Status' }),
     )

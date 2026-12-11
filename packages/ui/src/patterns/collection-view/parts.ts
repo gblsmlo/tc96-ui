@@ -6,6 +6,7 @@ export type {
   CollectionViewCell,
   CollectionViewCellProps,
   CollectionViewIcon,
+  CollectionViewKanbanGroupProps,
   CollectionViewParts,
   CollectionViewPartsInput,
   CollectionViewProps,

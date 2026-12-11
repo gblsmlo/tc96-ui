@@ -95,23 +95,11 @@ function sortItemsOf(
   ]
 }
 
-function kanbanGroupIds(definition: CollectionViewInput): readonly string[] {
-  return Object.entries(definition.groupings ?? {})
-    .filter(
-      ([id, grouping]) =>
-        grouping.movable === true || id === definition.layouts.kanban?.groupBy,
-    )
-    .map(([id]) => id)
-}
-
 function groupItemOf(
   definition: CollectionViewInput,
   texts: CollectionViewTexts,
 ): ViewSettingsItem | null {
-  const kanbanOnly = Object.keys(definition.layouts).join() === 'kanban'
-  const groupIds = kanbanOnly
-    ? kanbanGroupIds(definition)
-    : Object.keys(definition.groupings ?? {})
+  const groupIds = Object.keys(definition.groupings ?? {})
   if (groupIds.length === 0) return null
   return {
     kind: 'single',
@@ -242,15 +230,9 @@ export function resolveCollectionViewSettings<
     (item) => item.id === collectionViewSettingsIds.groupBy,
   )
   const overrides: ViewSettingsLayoutOverrideShape[] = grouped
-    ? modes.flatMap((layout): ViewSettingsLayoutOverrideShape[] => {
-        if (!drawnLayouts[layout].groups) {
-          return [{ layout, items: { groupBy: { hidden: true } } }]
-        }
-        if (layout !== 'kanban') return []
-        return [
-          { layout, items: { groupBy: { options: kanbanGroupIds(input) } } },
-        ]
-      })
+    ? modes
+        .filter((layout) => !drawnLayouts[layout].groups)
+        .map((layout) => ({ layout, items: { groupBy: { hidden: true } } }))
     : []
   const initial = initialCollectionViewState(
     input,

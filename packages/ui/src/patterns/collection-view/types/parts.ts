@@ -6,6 +6,7 @@ import type {
   CollectionViewAddedActionIds,
   CollectionViewCatalogsOf,
   CollectionViewColumnIds,
+  CollectionViewGroupIds,
   CollectionViewIconKeys,
   CollectionViewInput,
   CollectionViewLayoutIds,
@@ -76,6 +77,17 @@ export interface CollectionViewSlotProps<D, TOptions = undefined> {
   report: (action: CollectionViewAction<D>) => void
 }
 
+export interface CollectionViewKanbanGroupProps<D, TOptions = undefined>
+  extends CollectionViewSlotProps<D, TOptions> {
+  /** The column: its grouping, its option id (`null` for the column of records without a value), its title and the records it holds. */
+  group: {
+    readonly groupBy: CollectionViewGroupIds<D>
+    readonly value: string | null
+    readonly label: string
+    readonly records: readonly CollectionViewRecordOf<D>[]
+  }
+}
+
 export type CollectionViewCell<D, TOptions = undefined> = ComponentType<
   CollectionViewCellProps<D, TOptions>
 >
@@ -102,7 +114,14 @@ export type CollectionViewPartsInput<D, TOptions = undefined> = {
     readonly [S in CollectionViewSlot]?: ComponentType<
       CollectionViewSlotProps<D, TOptions>
     >
-  }
+  } & ('kanban' extends CollectionViewLayoutIds<D>
+    ? {
+        /** Rendered once per kanban column, in its header after the column's own controls. */
+        readonly kanbanGroup?: ComponentType<
+          CollectionViewKanbanGroupProps<D, TOptions>
+        >
+      }
+    : { readonly kanbanGroup?: never })
 } & ([CollectionViewLayoutIds<D> & RendererLayout] extends [never]
   ? { readonly records?: never }
   : {
