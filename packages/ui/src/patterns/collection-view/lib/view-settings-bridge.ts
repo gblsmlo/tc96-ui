@@ -1,8 +1,8 @@
-import type { CollectionLayout } from '../../collection/types/layout'
 import type { JsonValue } from '../../view-settings/lib/view-settings-schema'
 import type {
   CollectionViewFilterValue,
   CollectionViewInput,
+  CollectionViewLayoutsInput,
 } from '../types/definition'
 import type {
   CollectionViewChange,
@@ -173,7 +173,7 @@ export function changeFromViewSettings<const D extends CollectionViewInput>(
   const current = state as unknown as CollectionViewState
   const modes: readonly string[] = collectionViewLayoutModes(input)
   const layout = modes.includes(next.mode as string)
-    ? (next.mode as CollectionLayout)
+    ? (next.mode as keyof CollectionViewLayoutsInput)
     : null
   const values =
     layout === null

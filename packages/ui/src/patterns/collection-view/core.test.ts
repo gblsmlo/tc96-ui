@@ -51,7 +51,6 @@ function requests() {
 }
 
 const sourceRoot = dirname(import.meta.path)
-const layoutFile = resolve(sourceRoot, '../collection/types/layout.ts')
 const importPattern =
   /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|import\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/g
 const forbiddenPackages = new Set([
@@ -129,11 +128,11 @@ describe('collection view core import graph', () => {
     ).toEqual([])
   })
 
-  test('outside its own folder core.ts reaches only the layout types of the collection pattern', () => {
+  test('core.ts reaches no file outside its own folder', () => {
     const outside = graph.files.filter(
       (file) => !file.startsWith(`${sourceRoot}/`),
     )
-    expect(outside).toEqual([layoutFile])
+    expect(outside).toEqual([])
   })
 })
 

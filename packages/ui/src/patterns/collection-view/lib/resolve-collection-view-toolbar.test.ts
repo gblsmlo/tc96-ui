@@ -109,6 +109,18 @@ describe('resolveCollectionViewToolbar: fixed views', () => {
     expect(fixed?.views?.map((view) => view.id)).toEqual(['mine', 'team'])
   })
 
+  test('lists only all when the definition declares no view items', () => {
+    const allOnly = {
+      ...withViews,
+      views: { all: true },
+      labels: { ...withViews.labels, views: { all: 'Everything' } },
+    } as const satisfies CollectionViewInput
+    const texts = resolveCollectionViewTexts(allOnly, 'pt-BR')
+    const toolbar = resolveCollectionViewToolbar(allOnly, texts)
+    const fixed = toolbar.switcher?.groups.find((group) => group.id === 'views')
+    expect(fixed?.views?.map((view) => view.id)).toEqual(['all'])
+  })
+
   test('has no switcher when the definition declares no views', () => {
     const texts = resolveCollectionViewTexts(minimal, 'pt-BR')
     expect(resolveCollectionViewToolbar(minimal, texts).switcher).toBeNull()

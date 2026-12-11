@@ -34,7 +34,7 @@ const full = {
   columns: [
     { id: 'title' },
     { id: 'owner', hideable: true },
-    { id: 'amount', hideable: true, hidden: true },
+    { id: 'amount', hideable: true },
   ],
   sorts: ['newest', 'oldest'],
   filters: {
@@ -46,7 +46,10 @@ const full = {
     owner: { field: 'owner', options: 'people' },
   },
   savePreference: true,
-  defaults: { sort: { id: 'newest', direction: 'desc' } },
+  defaults: {
+    sort: { id: 'newest', direction: 'desc' },
+    visibleColumns: ['title', 'owner'],
+  },
   labels: {
     columns: { title: 'Title', owner: 'Owner', amount: 'Amount' },
     sorts: { newest: 'Newest', oldest: 'Oldest' },
@@ -182,6 +185,25 @@ describe('resolveCollectionViewSettings: items', () => {
     }
   })
 
+  test('names the any-value choice per filter and falls back to texts.anyValue', () => {
+    const named = {
+      ...full,
+      filters: { ...full.filters, kind: { options: ['bug', 'task'] } },
+      labels: {
+        ...full.labels,
+        filters: { ...full.labels.filters, kind: 'Kind' },
+        anyValue: { status: 'Every status' },
+      },
+    } as const satisfies CollectionViewInput
+    const texts = resolveCollectionViewTexts(named, 'pt-BR')
+    const allLabelOf = (id: string) => {
+      const item = itemOf(named, id)
+      return item && item.kind !== 'toggle' ? item.allLabel : undefined
+    }
+    expect(allLabelOf('filter:status')).toBe('Every status')
+    expect(allLabelOf('filter:kind')).toBe(texts.anyValue)
+  })
+
   test('labels a filter item with the filter label', () => {
     expect(itemOf(full, 'filter:status')?.label).toBe('Status')
     expect(itemOf(full, 'filter:tag')?.label).toBe('Tag')
@@ -272,13 +294,8 @@ describe('resolveCollectionViewSettings: layout tabs', () => {
     expect((schema.defaults as { mode?: string }).mode).toBe('datatable')
   })
 
-  test('offers no tab for a single drawn layout or a layout it does not draw', () => {
-    const withCalendar = {
-      ...full,
-      layouts: { datatable: true, calendar: true },
-    } as const satisfies CollectionViewInput
+  test('offers no tab for a single layout', () => {
     expect(schemaOf(full).modes).toBeUndefined()
-    expect(schemaOf(withCalendar).modes).toBeUndefined()
   })
 
   test('hides the grouping in the layouts that draw no groups', () => {

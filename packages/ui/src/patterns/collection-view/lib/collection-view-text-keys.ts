@@ -29,8 +29,6 @@ export const collectionViewTextKeys: CollectionViewTextKeys = {
   groupBy: true,
   lastPage: true,
   layouts: {
-    calendar: true,
-    datagrid: true,
     datatable: true,
     gallery: true,
     kanban: true,
@@ -61,7 +59,6 @@ export const collectionViewTextKeys: CollectionViewTextKeys = {
     searchPlaceholder: true,
     update: true,
   },
-  search: true,
   selectAll: true,
   selectRecord: true,
   selectedCount: { one: true, other: true },

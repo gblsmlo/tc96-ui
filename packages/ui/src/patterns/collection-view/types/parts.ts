@@ -71,7 +71,7 @@ export type CollectionViewSlot =
   | 'toolbarEnd'
   | 'toolbarStart'
 
-type RendererLayout = 'calendar' | 'gallery' | 'kanban' | 'list'
+type RendererLayout = 'gallery' | 'kanban' | 'list'
 
 export type CollectionViewPartsInput<D, TOptions = undefined> = {
   readonly cells: {
@@ -85,7 +85,6 @@ export type CollectionViewPartsInput<D, TOptions = undefined> = {
       CollectionViewSlotProps<D, TOptions>
     >
   }
-  readonly selection?: CollectionViewCell<D, TOptions>
 } & ([CollectionViewLayoutIds<D> & RendererLayout] extends [never]
   ? { readonly records?: never }
   : {
@@ -109,7 +108,7 @@ export type CollectionViewParts<
 
 export interface CollectionViewRun {
   readonly ids: readonly string[]
-  readonly choice?: string | readonly string[]
+  readonly choice?: string
 }
 
 type AddedActionHandlers<D> = [CollectionViewAddedActionIds<D>] extends [never]

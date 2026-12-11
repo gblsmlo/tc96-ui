@@ -109,11 +109,8 @@ function expectedTexts(labels: VocabularyLabels) {
     nextPage: collection.nextPage,
     lastPage: collection.lastPage,
     toolbar: collection.toolbar,
-    search: collection.search,
     create: collection.create,
     layouts: {
-      calendar: viewLayout.calendar,
-      datagrid: viewLayout.datagrid,
       datatable: viewLayout.datatable,
       gallery: viewLayout.gallery,
       kanban: viewLayout.kanban,
@@ -146,11 +143,9 @@ describe('resolveCollectionViewTexts: no texts in the definition', () => {
     expect(resolveCollectionViewTexts(bare, 'en').title).toBeUndefined()
   })
 
-  test('takes the layout names from the vocabulary of the six layouts', () => {
+  test('names only the layouts the pattern draws', () => {
     const texts = resolveCollectionViewTexts(bare, 'en')
     expect(Object.keys(texts.layouts).sort()).toEqual([
-      'calendar',
-      'datagrid',
       'datatable',
       'gallery',
       'kanban',

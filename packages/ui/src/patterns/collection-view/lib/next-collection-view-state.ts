@@ -47,10 +47,8 @@ function sameState(a: State, b: State): boolean {
     a.layout === b.layout &&
     a.view === b.view &&
     a.savedViewId === b.savedViewId &&
-    a.search === b.search &&
     a.groupBy === b.groupBy &&
     a.page === b.page &&
-    a.density === b.density &&
     sameSort(a.sort, b.sort) &&
     sameFilters(a.filters, b.filters) &&
     sameList(a.collapsedGroupIds, b.collapsedGroupIds) &&
@@ -193,15 +191,11 @@ function reduce(
           filters: initial.filters,
           groupBy: kanbanGroupBy(definition, state.layout, initial.groupBy),
           visibleColumns: initial.visibleColumns,
-          density: initial.density,
           collapsedGroupIds: [],
         },
         true,
       )
     }
-    case 'search':
-      if (change.search === state.search) return state
-      return { ...state, search: change.search, page: 1 }
     case 'groupBy': {
       const groupBy = kanbanGroupBy(definition, state.layout, change.groupBy)
       if (groupBy === state.groupBy) return state
@@ -242,10 +236,6 @@ function reduce(
         : state.page
       return page === state.page ? state : { ...state, page }
     }
-    case 'density':
-      return change.density === state.density
-        ? state
-        : { ...state, density: change.density }
   }
 }
 
@@ -256,7 +246,6 @@ const changesOnScreenRecords: ReadonlySet<Change['type']> = new Set([
   'page',
   'resetSettings',
   'savedView',
-  'search',
   'sort',
   'view',
 ])

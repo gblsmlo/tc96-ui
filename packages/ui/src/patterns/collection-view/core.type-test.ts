@@ -1,9 +1,3 @@
-import type {
-  ViewLayoutLabelKey,
-  VocabularyLabels,
-} from '@tc96/ui/lib/vocabulary'
-import type { CollectionLayout } from '@tc96/ui/patterns/collection/types/layout'
-
 import {
   type CollectionViewAction,
   type CollectionViewChange,
@@ -118,6 +112,14 @@ defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), 
 defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title' }], sorts: ['newest'], defaults: { sort: { id: 'nope', direction: 'asc' } }, labels: { columns: { title: 'Title' }, sorts: { newest: 'Newest' } } })
 
 // biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error labels.anyValue takes filter ids only
+defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title' }], filters: { status: { options: ['open'] } }, labels: { columns: { title: 'Title' }, filters: { status: 'Status' }, anyValue: { nope: 'Any' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.labels.anyValue takes existing filter ids only
+extendCollectionView(requestView, { change: { labels: { anyValue: { nope: 'Any' } } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error change.columns takes existing column ids only
 extendCollectionView(requestView, { change: { columns: { nope: { size: 1 } } } })
 
@@ -162,17 +164,16 @@ const badSort: CollectionViewChangeOf<View> = { type: 'sort', sort: { id: 'nope'
 const badRun: CollectionViewAction<View> = { type: 'run', action: 'nope', ids: [] }
 
 // biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a bulk choice is one value
+const listChoice: CollectionViewAction<View> = { type: 'run', action: 'markRead', ids: [], choice: ['a'] }
+
+// biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error an added action never reaches onAction
 const addedRun: CollectionViewAction<Extended> = { type: 'run', action: 'archive', ids: [] }
 
 // biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error an edit takes edit fields only
 const badEdit: CollectionViewAction<View> = { type: 'edit', id: '1', field: 'title', value: 'x' }
-
-const layoutNamesCoverLayouts: Readonly<Record<CollectionLayout, string>> =
-  {} as VocabularyLabels['viewLayout']
-const layoutNamesAreLayouts: readonly CollectionLayout[] =
-  [] as ViewLayoutLabelKey[]
 
 export {
   addedRun,
@@ -184,8 +185,7 @@ export {
   edit,
   generalChange,
   generalState,
-  layoutNamesAreLayouts,
-  layoutNamesCoverLayouts,
+  listChoice,
   run,
   saved,
   sorted,

@@ -185,6 +185,25 @@ export const DisplayMenuFiltersByStatus: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const DisplayMenuNamesAnyValuePerFilter: Story = {
+  play: async ({ canvasElement }) => {
+    const menu = await openDisplayMenu(canvasElement)
+    await userEvent.click(menu.getByRole('menuitem', { name: /^Prioridade/ }))
+    await expect(
+      await screen.findByRole('menuitemradio', { name: 'Todas' }),
+    ).toBeVisible()
+    await closeMenu()
+
+    const reopened = await openDisplayMenu(canvasElement)
+    await userEvent.click(reopened.getByRole('menuitem', { name: /^Status/ }))
+    await expect(
+      await screen.findByRole('menuitemradio', { name: 'Todos' }),
+    ).toBeVisible()
+    await closeMenu()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 export const DisplayMenuToggleColumn: Story = {
   play: async ({ args, canvasElement }) => {
     await openDisplayMenu(canvasElement)

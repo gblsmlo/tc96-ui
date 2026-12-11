@@ -42,7 +42,7 @@ export const tasksView = defineCollectionView({
     label: 'title',
   },
   layouts: { list: true, kanban: { groupBy: 'status' }, datatable: true },
-  views: { all: true, items: [], saved: true },
+  views: { all: true, saved: true },
   columns: [
     { id: 'title', size: 360, loading: 'title' },
     { id: 'tags', size: 200, loading: 'badge', hideable: true, icon: 'tag' },
@@ -106,6 +106,12 @@ export const tasksView = defineCollectionView({
       kind: 'Projeto',
     },
     options: { status: statusLabels, priority: priorityLabels },
+    anyValue: {
+      status: 'Todos',
+      priority: 'Todas',
+      assignee: 'Todos',
+      kind: 'Todos',
+    },
     groupings: { priority: 'Prioridade', status: 'Status', kind: 'Projeto' },
     actions: {
       complete: 'Concluir',
@@ -123,7 +129,6 @@ export const tasksView = defineCollectionView({
     },
   },
   texts: {
-    anyValue: 'Todos',
     changeStatus: 'Status: {status}. Alterar status',
     clearDate: 'Limpar data',
     create: 'Nova tarefa',

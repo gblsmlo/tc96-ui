@@ -44,13 +44,11 @@ const state: State = {
   savedViewId: null,
   sort: null,
   filters: {},
-  search: '',
   groupBy: null,
   collapsedGroupIds: [],
   visibleColumns: ['title'],
   selectedIds: [],
   page: 1,
-  density: 'medium',
 }
 
 describe('collectionViewSwitcherIds', () => {

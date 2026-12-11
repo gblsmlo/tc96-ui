@@ -62,13 +62,11 @@ const state: CollectionViewState = {
   savedViewId: null,
   sort: null,
   filters: {},
-  search: '',
   groupBy: null,
   collapsedGroupIds: [],
   visibleColumns: ['title'],
   selectedIds: [],
   page: 1,
-  density: 'medium',
 }
 
 function sorted(ids: readonly string[] | null): string[] | null {
