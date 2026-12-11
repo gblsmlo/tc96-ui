@@ -156,6 +156,10 @@ const badSort: CollectionViewChangeOf<View> = { type: 'sort', sort: { id: 'nope'
 const badRun: CollectionViewAction<View> = { type: 'run', action: 'nope', ids: [] }
 
 // biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a bulk choice is one value
+const listChoice: CollectionViewAction<View> = { type: 'run', action: 'markRead', ids: [], choice: ['a'] }
+
+// biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error an added action never reaches onAction
 const addedRun: CollectionViewAction<Extended> = { type: 'run', action: 'archive', ids: [] }
 
@@ -173,6 +177,7 @@ export {
   edit,
   generalChange,
   generalState,
+  listChoice,
   run,
   saved,
   sorted,

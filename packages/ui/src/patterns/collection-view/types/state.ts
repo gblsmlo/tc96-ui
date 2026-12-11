@@ -103,7 +103,7 @@ export type CollectionViewAction<D> =
         CollectionViewAddedActionIds<D>
       >
       ids: readonly string[]
-      choice?: string | readonly string[]
+      choice?: string
     }
   | { type: 'create'; option?: string }
   | {

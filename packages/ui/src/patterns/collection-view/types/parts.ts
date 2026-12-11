@@ -108,7 +108,7 @@ export type CollectionViewParts<
 
 export interface CollectionViewRun {
   readonly ids: readonly string[]
-  readonly choice?: string | readonly string[]
+  readonly choice?: string
 }
 
 type AddedActionHandlers<D> = [CollectionViewAddedActionIds<D>] extends [never]
