@@ -1,133 +1,166 @@
 # Case: collection views
 
-The data blocks (`tasks`, `documents`, `projects`, `crm`, `legal`, `finance`, `inbox`, `support`, `team`, `agenda`, `inventory`, `marketing`, `revenue`) draw a whole collection: the Lista, Kanban and Tabela layouts, the toolbar, the Exibição menu, the saved views, the action bar and the pagination. A block never fetches, filters, sorts or pages: it renders the records it gets and reports each choice through a callback. Every state prop is optional; the block keeps the value itself when the prop is left out.
+The data blocks (`tasks`, `documents`, `projects`, `crm`, `legal`, `finance`, `inbox`, `support`, `team`, `agenda`, `inventory`, `marketing`, `revenue`) draw a whole collection through the `CollectionView` pattern: the layouts, the toolbar, the Exibição menu, the saved views, the selection bar and the pagination. A data domain is not a block with its own callbacks. It is a React-free definition, a parts map and a thin component ([ADR 0013](https://github.com/gblsmlo/tc96-ui/blob/main/.specs/adr/0013-data-domain-as-collection-view-definition.md)).
 
-The consumer's work is the link between those callbacks and its data, and that link is the same for every collection block. It is written once, as one shared hook, and each screen only declares what its block offers.
+`CollectionView` never fetches, filters, sorts or pages. The consumer hands it one page of records and the whole screen `state`. Each gesture reports one `onStateChange(next, change)` and at most one `onAction(action)`.
+
+The consumer's work is the link between that state and its data. It is written once, as one shared hook, and each screen only passes it the domain's definition.
 
 ## Rules
 
-- One state hook for all collection screens, in the consumer's shared layer. A feature passes it the block's own id lists (the `*Modes`, `*Sorts`, `*FilterIds`, `*GroupBys` the block's barrel exports) and its defaults; a screen never writes `useState` for mode, sort, grouping, filters, page or columns. A block whose barrel exports no id lists gets them written once in the feature, typed by the block's prop types, and the missing export is a prompt gap.
-- Filtering, sorting, grouping order and paging happen in the server query built from the hook's state. The consumer never filters or sorts the records in the browser to make up for the block.
-- One block per screen domain. A variation is a different set of props (`modes`, `filters`, `groupBys`, `sorts`), never a copy.
-- The Exibição menu of a block that takes `viewSettingsSchema` lives in `features/<feature>/components/<block>/schema-ui.ts`, built with the block's `define*ViewSettings` and only the keys that differ. It is data only: no JSX, no function. When nothing differs, the file does not exist and the block default is used.
+- One state hook for all collection screens, in the consumer's shared layer. It takes a definition (`<domain>View`, or one from `<domain>Views[context]`) and keeps the `state` that `CollectionView` reports. A screen never writes `useState` for layout, sort, grouping, filters, page or columns.
+- The start state is `initialCollectionViewState(definition)`; the hook lays the URL and the stored preference over it.
+- Filtering, sorting, grouping order and paging happen in the server query built from `state`. The consumer never filters or sorts the records in the browser to make up for the block.
+- One domain per screen. A variation is a different definition, never a copy of the block.
+- To change an installed domain, call `extendCollectionView(view, { change, remove, add })` at render time and pass the result as `definition`. Do not edit the copied `<domain>-view.ts`. `change` and `remove` take ids that exist; `add` takes a new id. A column added this way needs its field on the record and its cell in the parts map; an action added this way needs its handler in `actions`. A new toolbar control goes in `parts.slots`, and a different screen is another definition.
+- The definition has no React. A server route, a URL validator and `bun test` import it from `<domain>-view.ts` (`@tc96/ui/blocks/*-view`) without rendering.
 - Preferences ("Salvar preferência") and saved views go through one consumer service keyed by user, workspace and screen, never code per screen.
-- Selection (`selectedIds`) and collapsed groups (`collapsedGroupIds`) stay with the block unless the screen reads them outside it (a bulk action of its own, a count in the header).
-- The screen's load states (`pending`, `error`, `onRetry`, empty) follow template-assembly; this case only adds the view state.
+- Selection (`selectedIds`) and collapsed groups (`collapsedGroupIds`) are in `state`; a screen reads them from there, never from its own `useState`.
+- The screen's load states (`pending`, `error`, retry, empty) follow template-assembly; `CollectionView` takes `pending`, `error` and `filtered`, and reports `retry` through `onAction`.
 
 ## Survey (adds to Step 1)
 
-1. Which installed blocks take `viewSettingsSchema` (their barrel exports a `*ViewSettingsSchema`).
-2. The state code each screen holds today: `useState` for mode, sort, filters, page or columns, URL parsing, local filtering or sorting of the records, preference storage.
+1. Which data domains are installed, and which `<domain>-view.ts` and `<domain>-parts.tsx` each has (a domain with contexts has one definition per context, mapped in `<domain>-views.ts`).
+2. The state code each screen holds today: `useState` for layout, sort, filters, page or columns, URL parsing, local filtering or sorting of the records, preference storage.
 3. Whether a shared collection state hook already exists. Extend it; never write a second one.
 4. The list endpoint of each screen: which filter, sort and page params it accepts, and whether it returns a total.
 5. Where the consumer stores per-user preferences today, if anywhere.
+6. Which installed copies were edited by hand. A hand edit of a domain file shows as a `conflict` on the next `tc96 add`; move it to `extendCollectionView` or to the parts map.
 
 ## Where each part lives
 
 ```text
-shared/hooks/use-collection-view.ts         the hook: URL, defaults, validation, page reset, query params
+blocks/data/tasks/
+  tasks-view.ts                             the definition, React-free: tasksView (defineCollectionView)
+  tasks-parts.tsx                           the parts map: tasksParts (defineCollectionParts)
+  tasks.tsx                                 the thin component: <Tasks /> mounts CollectionView
+shared/hooks/use-collection-view-state.ts   the hook: URL, defaults, validation, page reset, query params
 shared/lib/collection-preferences.ts        the one service for "Salvar preferência" and saved views
 features/tasks/
-  api/to-tasks-task.ts                      API record -> TasksTask, pure, tested
-  hooks/use-tasks-collection.ts             calls the shared hook with the Tasks id lists; reads the list
-  components/tasks-view/schema-ui.ts        only when the Exibição menu differs from the block default
-  components/tasks-view/tasks-view.tsx      <Tasks {...view.props} tasks={records} ... />
+  api/to-tasks-task.ts                      API record -> record of the definition, pure, tested
+  hooks/use-tasks-collection.ts             calls the shared hook with tasksView; reads the list
+  components/tasks-view/tasks-screen.tsx    <Tasks state={...} onStateChange={...} records={...} />
 ```
 
 The names are examples; follow the consumer's own folders and router.
 
-## The declaration a feature writes
+## The definition a domain ships
 
-The id lists come from the block's barrel, so the hook rejects anything the block does not offer, and a new option in the block reaches every screen with no change in the consumer.
+The ids, sizes, filters, sorts, actions, labels and texts are data in `<domain>-view.ts`. The record type enters through `collectionViewType<T>()`.
 
 ```ts
 import {
-  tasksFilterIds,
-  tasksGroupBys,
-  tasksModes,
-  tasksSorts,
-} from '<blocks alias>/tasks'
+  collectionViewType,
+  defineCollectionView,
+} from '@tc96/ui/patterns/collection-view/core'
 
-export const tasksView = defineCollectionView({
-  key: 'tasks',
-  modes: tasksModes,
-  sorts: tasksSorts,
-  groupBys: tasksGroupBys,
-  filters: tasksFilterIds,
-  defaults: { mode: 'list', sort: 'updated', direction: 'desc', page: 1 },
+export const inventoryView = defineCollectionView({
+  key: 'inventory',
+  record: { type: collectionViewType<InventoryRow>(), key: 'id', label: 'name' },
+  layouts: { datatable: true },
+  columns: [
+    { id: 'product', size: 260, loading: 'title' },
+    { id: 'price', size: 150, align: 'end', loading: 'text' },
+  ],
+  filters: { status: { options: inventoryStatuses, icon: 'status' } },
+  actions: { archive: { on: 'row', tone: 'destructive' } },
+  pagination: true,
+  labels: { /* columns, filters, options, actions */ },
+  texts: { /* title, empty, retry, ... */ },
 })
 ```
 
-## What the hook returns
+The parts map holds what is React, keyed by the same ids and checked against the definition by type, so a missing or renamed cell does not compile:
 
 ```ts
-const view = useCollectionView(tasksView)
+import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
 
-view.query   // { sort: 'due', direction: 'asc', status: 'todo', page: 2 }: the list endpoint params
-view.value   // the whole value object, the one thing preferences and saved views store
-view.props   // { mode, onModeChange, sort, onSortChange, page, onPageChange, ... } named as the block's props
+export const inventoryParts = defineCollectionParts<typeof inventoryView>(
+  inventoryView,
+  { cells: { product: InventoryProductCell, price: InventoryPriceCell } },
+)
 ```
 
-The prop names follow the block's Mount table (`tc96 add <block> --prompt`). The data blocks share `mode`, `sort` and `page` with their `on*Change`. The rest differs by block: `sortDirection`, `visibleColumns` and each filter prop (`statusFilter`, `priorityFilter`, `assigneeFilter`). Map those in the feature's declaration, one entry per prop, never in the screen.
+`<Inventory>` takes `CollectionView`'s props minus `definition` and `parts`, which default to `inventoryView` and `inventoryParts`. A consumer passes its own `definition` (from `extendCollectionView`) or `parts` to change them.
+
+## What the state holds
+
+`state` is one object, and `onStateChange(next, change)` hands the whole next one:
+
+```ts
+state.layout        // a layout the definition declares
+state.sort          // { id, direction } | null
+state.filters       // { [filterId]: value }
+state.groupBy       // a grouping id | null
+state.page          // 1-based
+state.pageSize      // number | null
+state.visibleColumns
+state.selectedIds   // the current page only
+```
+
+The consumer maps it to the list endpoint params in one place, the hook. The prop names do not vary by block: there is no `statusFilter` or `onSortChange` to map one by one. Read `CollectionViewProps` in `patterns/collection-view/types/parts.ts` for the rest (`catalogs`, `counts`, `savedViews`, `pageCount`, `total`, `pending`, `error`, `filtered`).
 
 ## Behavior the hook owns
 
 | Behavior | Rule |
 | --- | --- |
 | URL | Each key is a search param; a key equal to its default is left out. |
-| Invalid value | A value outside the declared lists falls back to the default, from the URL and from a stored preference alike. |
-| Page reset | A change of filter, sort or grouping sets the page to 1. |
-| Preference | Applied as the starting value when the URL carries no view key. The URL wins over the preference. |
+| Invalid value | A layout, sort, filter or column id the definition does not declare falls back to the default, from the URL and from a stored preference alike. |
+| Page reset | `nextCollectionViewState` already sets the page to 1 and clears the selection when the view, filter, sort or grouping changes; the hook does not redo it. |
+| Preference | Applied as the starting state when the URL carries no view key. The URL wins over the preference. The pattern reports `onAction({ type: 'savePreference', state })`, and that state is what the service stores. |
 | Stored shape | `{ version, value }`; a version the screen no longer knows falls back to the default. |
-| Selection, collapsed groups | Not in the hook; the block keeps them. |
+| Selection, collapsed groups | In `state`; the pattern owns them and the hook only passes them through. |
 
 ## The feature hook
 
 ```ts
 export function useTasksCollection() {
-  const view = useCollectionView(tasksView)
+  const view = useCollectionViewState(tasksView)
   const list = useTasksList(view.query)
   return {
-    viewProps: view.props,
-    tasks: list.data?.items.map(toTasksTask) ?? [],
+    state: view.state,
+    onStateChange: view.onStateChange,
+    onAction: (action) => handleTasksAction(action, view),
+    records: list.data?.items.map(toTasksTask) ?? [],
     total: list.data?.total,
     pageCount: list.data?.pageCount,
     pending: list.isFetching,
     error: list.isError,
-    onRetry: list.refetch,
-    onSavePreference: () => savePreference(tasksView.key, view.value),
   }
 }
 ```
 
+`handleTasksAction` answers `open`, `run`, `create`, `move`, `edit`, `retry`, `savePreference` and `savedView`; the pattern reports them and never does them.
+
 ## Preferences and saved views
 
-1. `onSavePreference` takes no argument: the block hands no value to it. The hook's current value is what the service stores, with the screen key.
-2. Saved views (`savedViews`, `savedViewId`, `onSavedViewCreate`, `onSavedViewSelect`, `onSavedViewUpdate`, `onSavedViewRename`, `onSavedViewDuplicate`, `onSavedViewDelete`) use the same service and the same value shape. `savedViewModified` is true when the current value differs from the selected view's.
-3. A screen that does not offer them leaves those props out, never a no-op handler. Read the block's prop descriptions for what each missing prop hides, and confirm it in the browser.
+1. `onAction({ type: 'savePreference', state })` carries the state to store; the service keeps it with the screen key.
+2. Saved views come in as `savedViews` and `savedViewModified`; the operations come out as `onAction({ type: 'savedView', operation, savedViewId })` (`create`, `update`, `rename`, `duplicate`, `delete`), and choosing one is a `savedViewId` state change. They use the same service and the same state shape.
+3. A definition that does not set `views.saved` shows no saved views; do not pass `savedViews` to fake them.
 
 ## Anti-patterns
 
 | Seen in a screen | Instead |
 | --- | --- |
-| `const [mode, setMode] = useState('list')` and the same for sort, filters, page | the shared hook |
-| `tasks.filter((t) => t.status === statusFilter)` or `.sort(...)` over the records | the endpoint param from `view.query` |
-| A copy of the block to drop a layout or a filter | `modes`, `filters` or the screen's `schema-ui.ts` |
-| A full schema written by hand in `schema-ui.ts` | `define*ViewSettings` with only the keys that differ |
+| `const [layout, setLayout] = useState('list')` and the same for sort, filters, page | the shared hook over `state` |
+| `tasks.filter((t) => t.status === status)` or `.sort(...)` over the records | the endpoint param built from `state` |
+| A copy of the block to drop a layout, column or filter | `extendCollectionView` with `remove` |
+| Editing the installed `<domain>-view.ts` | `extendCollectionView`, or a new entry in the parts map |
+| JSX or a component inside a definition | the parts map |
+| A handler per field (`onSortChange`, `onStatusFilterChange`) | the one `onStateChange` |
 | `localStorage.setItem('tasks-view', ...)` inside a screen | the one preferences service |
-| `onSavedViewCreate={() => {}}` | leave the prop out |
 
 ## Checks (add to the checklist)
 
 C1. One collection state hook exists in the consumer's shared layer, and no screen in scope keeps a second one.
-C2. It reads and writes the view through the URL, leaving out keys equal to their default.
-C3. A value outside the block's id lists falls back to the default, from the URL and from a stored preference; a unit test proves both.
+C2. It reads and writes the state through the URL, leaving out keys equal to their default.
+C3. An id the definition does not declare falls back to the default, from the URL and from a stored preference; a unit test proves both.
 C4. A change of filter, sort or grouping resets the page; a unit test proves it.
-C5. No screen in scope has `useState` for mode, sort, grouping, filter, page or columns.
-C6. The records reach the block as the endpoint returned them: no `.filter(` or `.sort(` over them in the browser.
-C7. The list read takes its params from the hook, and the block gets `total` or `pageCount` from the response.
-C8. `schema-ui.ts` exists only when the menu differs from the block default, is built with `define*ViewSettings`, and holds data only.
-C9. API records reach the block through one pure mapper, covered by a unit test.
+C5. No screen in scope has `useState` for layout, sort, grouping, filter, page or columns.
+C6. The records reach `CollectionView` as the endpoint returned them: no `.filter(` or `.sort(` over them in the browser.
+C7. The list read takes its params from the hook, and `CollectionView` gets `total` or `pageCount` from the response.
+C8. A changed domain goes through `extendCollectionView` or the parts map; the copied `<domain>-view.ts` is unedited, and no definition imports React.
+C9. API records reach `CollectionView` through one pure mapper, covered by a unit test.
 C10. "Salvar preferência" and the saved views go through one service keyed by user, workspace and screen, storing `{ version, value }`.
 
 ## Browser checks (add to Step 5)
