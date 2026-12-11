@@ -1,35 +1,25 @@
-import {
-  definePriorityAppearance,
-  defineStatusAppearance,
-} from '@tc96/ui/lib/vocabulary'
-import type { RevenueRenewalsRisk, RevenueRenewalsStage } from './types'
+import type {
+  RevenueRenewalsRisk,
+  RevenueRenewalsSegment,
+  RevenueRenewalsStage,
+} from './types'
 
-export const revenueRenewalsStages: readonly RevenueRenewalsStage[] = [
+export const revenueRenewalsStages = [
   'preparing',
   'commercial-review',
   'legal-review',
   'signed',
-]
+] as const satisfies readonly RevenueRenewalsStage[]
 
-export const revenueRenewalsRisks: readonly RevenueRenewalsRisk[] = [
+export const revenueRenewalsRisks = [
   'critical',
   'high',
   'medium',
   'low',
-]
+] as const satisfies readonly RevenueRenewalsRisk[]
 
-export const revenueRenewalsStageAppearance =
-  defineStatusAppearance<RevenueRenewalsStage>({
-    'commercial-review': 'in-review',
-    'legal-review': 'in-review',
-    preparing: 'todo',
-    signed: 'done',
-  })
-
-export const revenueRenewalsRiskAppearance =
-  definePriorityAppearance<RevenueRenewalsRisk>({
-    critical: 'urgent',
-    high: 'high',
-    low: 'low',
-    medium: 'medium',
-  })
+export const revenueRenewalsSegments = [
+  'enterprise',
+  'mid-market',
+  'scale',
+] as const satisfies readonly RevenueRenewalsSegment[]
