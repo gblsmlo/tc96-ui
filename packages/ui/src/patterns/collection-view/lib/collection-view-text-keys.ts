@@ -9,6 +9,7 @@ type KeyTree<T> = {
 export type CollectionViewTextKeys = KeyTree<CollectionViewTexts>
 
 export const collectionViewTextKeys: CollectionViewTextKeys = {
+  actions: true,
   anyValue: true,
   clearFilters: true,
   clearSelection: true,
@@ -43,6 +44,7 @@ export const collectionViewTextKeys: CollectionViewTextKeys = {
   pageRange: true,
   pagination: true,
   previousPage: true,
+  recordActions: true,
   reset: true,
   retry: true,
   savePreference: true,

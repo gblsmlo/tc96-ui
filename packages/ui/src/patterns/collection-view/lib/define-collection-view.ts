@@ -3,6 +3,7 @@ import type {
   CollectionViewActionInput,
   CollectionViewInput,
 } from '../types/definition'
+import { collectionViewHasRowActions } from './row-actions'
 
 function fail(member: string, reason: string): never {
   throw new Error(`defineCollectionView: ${member}: ${reason}`)
@@ -44,6 +45,12 @@ export function defineCollectionView<const D extends CollectionViewInput>(
     fail(
       'columns',
       'the id "select" is reserved for the selection column when selection is true',
+    )
+  }
+  if (collectionViewHasRowActions(input) && columnIds.includes('actions')) {
+    fail(
+      'columns',
+      'the id "actions" is reserved for the row menu column when an action is offered on the row',
     )
   }
   assertUnique('sorts', input.sorts ?? [])

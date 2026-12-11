@@ -1,110 +1,53 @@
-import {
-  BrowserIcon,
-  FileTextIcon,
-  FilmSlateIcon,
-  GlobeIcon,
-  type Icon,
-  ImageSquareIcon,
-  LockSimpleIcon,
-  NotepadIcon,
-  SquaresFourIcon,
-  UsersIcon,
-  WaveformIcon,
-} from '@phosphor-icons/react'
-import {
-  type PropertyTone,
-  propertyToneClassName,
-  propertyToneColor,
-} from '@tc96/ui/lib/property-tone'
 import type {
   DocumentsAccess,
-  DocumentsGroupBy,
-  DocumentsMode,
+  DocumentsCreateOption,
   DocumentsRecord,
+  DocumentsRow,
   DocumentsSort,
   DocumentsType,
   DocumentsView,
 } from './types'
 
-export const documentsModes: readonly DocumentsMode[] = ['table', 'gallery']
-
-export const documentsViews: readonly DocumentsView[] = [
-  'all',
+export const documentsViews = [
   'notes',
   'documents',
   'links',
   'media',
-]
+] as const satisfies readonly DocumentsView[]
 
-export const documentsTypes: readonly DocumentsType[] = [
+export const documentsTypes = [
   'note',
   'document',
   'link',
   'image',
   'video',
   'audio',
-]
+] as const satisfies readonly DocumentsType[]
 
-export const documentsViewTypes: Readonly<
-  Record<DocumentsView, readonly DocumentsType[]>
-> = {
-  all: [],
+export const documentsViewTypes = {
   documents: ['document'],
   links: ['link'],
   media: ['image', 'video', 'audio'],
   notes: ['note'],
-}
+} as const satisfies Record<DocumentsView, readonly DocumentsType[]>
 
-export const documentsAccesses: readonly DocumentsAccess[] = [
+export const documentsAccesses = [
   'private',
   'shared',
   'public',
-]
+] as const satisfies readonly DocumentsAccess[]
 
-export const documentsSorts: readonly DocumentsSort[] = ['name', 'oldest']
+export const documentsSorts = [
+  'newest',
+  'name',
+  'oldest',
+] as const satisfies readonly DocumentsSort[]
 
-export const documentsGroupings: readonly DocumentsGroupBy[] = [
-  'pinned',
-  'type',
-]
-
-export const documentsTypeIcons: Record<DocumentsType, Icon> = {
-  audio: WaveformIcon,
-  document: FileTextIcon,
-  image: ImageSquareIcon,
-  link: BrowserIcon,
-  note: NotepadIcon,
-  video: FilmSlateIcon,
-}
-
-export const documentsTypeTones: Record<DocumentsType, PropertyTone> = {
-  audio: 'success',
-  document: 'info',
-  image: 'purple',
-  link: 'teal',
-  note: 'warning',
-  video: 'danger',
-}
-
-export const documentsTypeClassName = (type: DocumentsType) =>
-  propertyToneClassName[documentsTypeTones[type]]
-
-export const documentsTypeColor = (type: DocumentsType) =>
-  propertyToneColor[documentsTypeTones[type]]
-
-export const documentsViewIcons: Record<DocumentsView, Icon> = {
-  all: SquaresFourIcon,
-  documents: FileTextIcon,
-  links: BrowserIcon,
-  media: ImageSquareIcon,
-  notes: NotepadIcon,
-}
-
-export const documentsAccessIcons: Record<DocumentsAccess, Icon> = {
-  private: LockSimpleIcon,
-  public: GlobeIcon,
-  shared: UsersIcon,
-}
+export const documentsCreateOptions = [
+  'page',
+  'note',
+  'link',
+] as const satisfies readonly DocumentsCreateOption[]
 
 const mediaTypes = ['image', 'video', 'audio'] as const
 
@@ -114,4 +57,15 @@ export function documentsTypeOf(record: DocumentsRecord): DocumentsType {
     return record.kind === 'note' ? 'note' : 'document'
   const family = record.contentType.split('/')[0]
   return mediaTypes.find((type) => type === family) ?? 'document'
+}
+
+export function documentsRowOf(record: DocumentsRecord): DocumentsRow {
+  const upload = record.kind === 'file' ? (record.upload ?? null) : null
+  return {
+    ...record,
+    file: record.kind === 'file',
+    settled: upload === null,
+    type: documentsTypeOf(record),
+    uploading: upload?.status === 'uploading',
+  }
 }

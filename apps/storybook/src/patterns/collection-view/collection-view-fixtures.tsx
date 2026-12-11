@@ -5,7 +5,13 @@ import {
   TrayIcon,
 } from '@phosphor-icons/react'
 import { Badge } from '@tc96/ui/badge'
-import { Card, CardDescription, CardHeader, CardTitle } from '@tc96/ui/card'
+import {
+  Card,
+  CardAction,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@tc96/ui/card'
 import type { CalendarDate } from '@tc96/ui/helpers/calendar-date'
 import { formatDate } from '@tc96/ui/helpers/date'
 import { emptyValueLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
@@ -182,7 +188,7 @@ function EntryRow(props: EntryRecordProps) {
 }
 
 function EntryCard(props: EntryRecordProps) {
-  const { record, selected, visibleColumns } = props
+  const { record, rowMenu, selected, visibleColumns } = props
   return (
     <Card
       className={
@@ -198,6 +204,9 @@ function EntryCard(props: EntryRecordProps) {
         {visibleColumns.includes('owner') ? (
           <CardDescription>{record.owner}</CardDescription>
         ) : null}
+        {rowMenu === null ? null : (
+          <CardAction className="relative z-10">{rowMenu}</CardAction>
+        )}
       </CardHeader>
     </Card>
   )

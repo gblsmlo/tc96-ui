@@ -57,6 +57,7 @@ export interface CollectionViewGroupingInput {
 
 interface CollectionViewActionBase {
   readonly icon?: string
+  readonly tone?: 'destructive'
   readonly when?: CollectionViewWhen
   readonly choices?: CollectionViewOptionsInput
 }
@@ -97,6 +98,7 @@ export interface CollectionViewPluralText {
 }
 
 export interface CollectionViewTexts {
+  readonly actions: string
   readonly anyValue: string
   readonly clearFilters: string
   readonly clearSelection: string
@@ -124,6 +126,7 @@ export interface CollectionViewTexts {
   readonly pageRange: string
   readonly pagination: string
   readonly previousPage: string
+  readonly recordActions: string
   readonly reset: string
   readonly retry: string
   readonly savePreference: string
@@ -282,6 +285,7 @@ export interface CollectionViewCatalogOption {
   readonly id: string
   readonly label: string
   readonly icon?: string
+  readonly imageUrl?: string
 }
 
 export type CollectionViewCatalogsOf<D> = {
