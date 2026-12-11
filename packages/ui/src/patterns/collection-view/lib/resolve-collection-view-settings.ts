@@ -3,6 +3,7 @@ import type {
   ViewSettingsDefinition,
   ViewSettingsFieldDefinition,
   ViewSettingsItem,
+  ViewSettingsLayoutOverrideShape,
   ViewSettingsSchema,
   ViewSettingsSection,
 } from '../../view-settings/lib/view-settings-schema'
@@ -85,11 +86,23 @@ function sortItemOf(
   }
 }
 
+function kanbanGroupIds(definition: CollectionViewInput): readonly string[] {
+  return Object.entries(definition.groupings ?? {})
+    .filter(
+      ([id, grouping]) =>
+        grouping.movable === true || id === definition.layouts.kanban?.groupBy,
+    )
+    .map(([id]) => id)
+}
+
 function groupItemOf(
   definition: CollectionViewInput,
   texts: CollectionViewTexts,
 ): ViewSettingsItem | null {
-  const groupIds = Object.keys(definition.groupings ?? {})
+  const kanbanOnly = Object.keys(definition.layouts).join() === 'kanban'
+  const groupIds = kanbanOnly
+    ? kanbanGroupIds(definition)
+    : Object.keys(definition.groupings ?? {})
   if (groupIds.length === 0) return null
   return {
     kind: 'single',
@@ -210,10 +223,19 @@ export function resolveCollectionViewSettings<
     sections.push({ id: 'filters', label: resolved.filters, items: filters })
   }
 
-  const ungrouped = display.some(
+  const grouped = display.some(
     (item) => item.id === collectionViewSettingsIds.groupBy,
   )
-    ? modes.filter((layout) => !drawnLayouts[layout].groups)
+  const overrides: ViewSettingsLayoutOverrideShape[] = grouped
+    ? modes.flatMap((layout): ViewSettingsLayoutOverrideShape[] => {
+        if (!drawnLayouts[layout].groups) {
+          return [{ layout, items: { groupBy: { hidden: true } } }]
+        }
+        if (layout !== 'kanban') return []
+        return [
+          { layout, items: { groupBy: { options: kanbanGroupIds(input) } } },
+        ]
+      })
     : []
   const initial = initialCollectionViewState(
     input,
@@ -230,13 +252,7 @@ export function resolveCollectionViewSettings<
             label: resolved.layouts[layout],
             icon: drawnLayouts[layout].icon,
           })),
-    layouts:
-      ungrouped.length === 0
-        ? undefined
-        : ungrouped.map((layout) => ({
-            layout,
-            items: { [collectionViewSettingsIds.groupBy]: { hidden: true } },
-          })),
+    layouts: overrides.length === 0 ? undefined : overrides,
     sections,
     fields:
       fields.length > 0

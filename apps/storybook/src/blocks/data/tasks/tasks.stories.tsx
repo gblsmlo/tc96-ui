@@ -231,6 +231,12 @@ export const DisplayMenuGroupsTheKanban: Story = {
   play: async ({ args, canvasElement }) => {
     const menu = await openDisplayMenu(canvasElement)
     await userEvent.click(menu.getByRole('menuitem', { name: /^Agrupamento/ }))
+    await expect(
+      await screen.findByRole('menuitemradio', { name: 'Prioridade' }),
+    ).toBeVisible()
+    await expect(
+      screen.queryByRole('menuitemradio', { name: 'Projeto' }),
+    ).toBeNull()
     await userEvent.click(
       await screen.findByRole('menuitemradio', { name: 'Status' }),
     )
