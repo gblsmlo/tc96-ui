@@ -61,6 +61,8 @@ const baseState: State = {
   selectedIds: [],
   page: 1,
   density: 'medium',
+  expandedIds: [],
+  showSubRecords: true,
 }
 
 const records: Request[] = [

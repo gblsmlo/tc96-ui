@@ -50,11 +50,13 @@ function sameState(a: State, b: State): boolean {
     a.groupBy === b.groupBy &&
     a.page === b.page &&
     a.density === b.density &&
+    a.showSubRecords === b.showSubRecords &&
     sameSort(a.sort, b.sort) &&
     sameFilters(a.filters, b.filters) &&
     sameList(a.collapsedGroupIds, b.collapsedGroupIds) &&
     sameList(a.visibleColumns, b.visibleColumns) &&
-    sameList(a.selectedIds, b.selectedIds)
+    sameList(a.selectedIds, b.selectedIds) &&
+    sameList(a.expandedIds, b.expandedIds)
   )
 }
 
@@ -193,6 +195,7 @@ function reduce(
           groupBy: kanbanGroupBy(definition, state.layout, initial.groupBy),
           visibleColumns: initial.visibleColumns,
           density: initial.density,
+          showSubRecords: initial.showSubRecords,
           collapsedGroupIds: [],
         },
         true,
@@ -242,6 +245,20 @@ function reduce(
       return change.density === state.density
         ? state
         : { ...state, density: change.density }
+    case 'expand': {
+      const expanded = state.expandedIds.includes(change.id)
+      if (expanded === change.expanded) return state
+      return {
+        ...state,
+        expandedIds: change.expanded
+          ? [...state.expandedIds, change.id]
+          : state.expandedIds.filter((id) => id !== change.id),
+      }
+    }
+    case 'showSubRecords':
+      return change.showSubRecords === state.showSubRecords
+        ? state
+        : { ...state, showSubRecords: change.showSubRecords }
   }
 }
 

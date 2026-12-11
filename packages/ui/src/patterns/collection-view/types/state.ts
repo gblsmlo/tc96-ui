@@ -50,12 +50,17 @@ export interface CollectionViewState<
   selectedIds: readonly string[]
   page: number
   density: CollectionViewDensity
+  expandedIds: readonly string[]
+  showSubRecords: boolean
 }
 
 export type CollectionViewDefaultsOf<
   TIds extends CollectionViewIds = CollectionViewIds,
 > = Partial<
-  Omit<CollectionViewState<TIds>, 'collapsedGroupIds' | 'page' | 'selectedIds'>
+  Omit<
+    CollectionViewState<TIds>,
+    'collapsedGroupIds' | 'expandedIds' | 'page' | 'selectedIds'
+  >
 >
 
 export type CollectionViewChange<
@@ -78,6 +83,8 @@ export type CollectionViewChange<
   | { type: 'select'; selectedIds: readonly string[]; cause?: 'action' }
   | { type: 'page'; page: number }
   | { type: 'density'; density: CollectionViewDensity }
+  | { type: 'expand'; id: string; expanded: boolean }
+  | { type: 'showSubRecords'; showSubRecords: boolean }
 
 export type CollectionViewRecordAction<D> =
   | { type: 'open'; id: string }

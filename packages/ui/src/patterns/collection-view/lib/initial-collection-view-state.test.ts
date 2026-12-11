@@ -58,7 +58,18 @@ describe('initialCollectionViewState: fixed values', () => {
       selectedIds: [],
       page: 1,
       density: 'medium',
+      expandedIds: [],
+      showSubRecords: true,
     })
+  })
+
+  test('takes showSubRecords from the defaults', () => {
+    expect(
+      initialCollectionViewState({
+        ...full,
+        defaults: { showSubRecords: false },
+      }).showSubRecords,
+    ).toBe(false)
   })
 })
 

@@ -1,5 +1,6 @@
 'use client'
 
+import type { ExpandedState } from '@tanstack/react-table'
 import { defaultDateLocale, resolveTimeZone } from '@tc96/ui/helpers/date'
 import { cn } from '@tc96/utils'
 import {
@@ -129,14 +130,23 @@ const tableOptions = {
   manualSorting: true,
 }
 
-function toggledGroup(
+const recordTreeOptions = { ...tableOptions, enableSubRowSelection: false }
+
+const selectableTreeOptions = {
+  ...recordTreeOptions,
+  enableRowSelection: (row: { readonly depth: number }) => row.depth === 0,
+}
+
+const noSubRows = () => undefined
+
+function toggledId(
   before: readonly string[],
   next: readonly string[],
-): { readonly collapsed: boolean; readonly id: string } | undefined {
+): { readonly added: boolean; readonly id: string } | undefined {
   const added = next.find((id) => !before.includes(id))
   const removed = before.find((id) => !next.includes(id))
   const id = added ?? removed
-  return id === undefined ? undefined : { collapsed: added !== undefined, id }
+  return id === undefined ? undefined : { added: added !== undefined, id }
 }
 
 /** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher, the display menu and the create control, the layout in `state.layout`, the row menu, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `datagrid`, `list`, `gallery`, `kanban` and `calendar` layouts, the two tables from `parts.cells` at `state.density` and the other four through `parts.records`, groups the list and the kanban by `state.groupBy`, and offers the declared ones as tabs of the display menu; a kanban drop reports one `move` action and a calendar drop one `reschedule` event, and neither moves the record itself. A cell edit reports one `edit` action; the draft and the error it leaves are fields of the records the consumer passes back. */
@@ -341,17 +351,63 @@ export function CollectionView<
       ),
     [current.visibleColumns, descriptions],
   )
+  const subRecordsField = definition.record.subRecords?.field
+  const getSubRows = useMemo(
+    () =>
+      subRecordsField === undefined
+        ? undefined
+        : (record: CollectionViewRow<D>) => {
+            const list = recordField(record, subRecordsField)
+            return Array.isArray(list) && list.length > 0
+              ? (list as CollectionViewRow<D>[])
+              : undefined
+          },
+    [subRecordsField],
+  )
+  const expanded = useMemo(
+    () =>
+      Object.fromEntries(current.expandedIds.map((id) => [id, true as const])),
+    [current.expandedIds],
+  )
+  const changeExpanded = (next: ExpandedState) => {
+    if (next === true) return
+    const toggled = toggledId(
+      current.expandedIds,
+      Object.keys(next).filter((id) => next[id]),
+    )
+    if (toggled === undefined) return
+    apply({ expanded: toggled.added, id: toggled.id, type: 'expand' })
+  }
+  const drawsTree = subRecordsField !== undefined && current.showSubRecords
+  const treeOptions = useMemo(
+    () =>
+      subRecordsField === undefined
+        ? tableOptions
+        : {
+            ...(definition.selection
+              ? selectableTreeOptions
+              : recordTreeOptions),
+            // useTable merges new options over the previous ones, so a
+            // getSubRows that useDataTable stops passing would stay in place.
+            getSubRows: drawsTree ? getSubRows : noSubRows,
+          },
+    [definition.selection, drawsTree, getSubRows, subRecordsField],
+  )
   const { table } = useDataTable<CollectionViewRow<D>>({
     columnVisibility,
     columns,
     data: rows,
+    enableExpanding: drawsTree,
     enableRowSelection: definition.selection === true,
+    expanded,
     getRowId: (record) => String(recordField(record, keyField)),
+    getSubRows,
+    onExpandedChange: changeExpanded,
     onRowSelectionChange: (selection) =>
       select(Object.keys(selection).filter((id) => selection[id])),
     rowSelection,
     sorting,
-    tableOptions,
+    tableOptions: treeOptions,
   })
 
   const groupBy = kanbanGroupBy(definition, current.layout, current.groupBy)
@@ -374,10 +430,10 @@ export function CollectionView<
   )
   const changeCollapsedGroups = (next: readonly string[]) => {
     if (groupLabels === null || collapsedLabels === undefined) return
-    const toggled = toggledGroup(collapsedLabels, next)
+    const toggled = toggledId(collapsedLabels, next)
     if (toggled === undefined) return
     apply({
-      collapsed: toggled.collapsed,
+      collapsed: toggled.added,
       groupId: groupLabels.idOf(toggled.id) ?? toggled.id,
       type: 'collapseGroup',
     })
@@ -388,13 +444,13 @@ export function CollectionView<
     [current.collapsedGroupIds, groupIdPrefix],
   )
   const changeCollapsedGroupIds = (next: readonly string[]) => {
-    const toggled = toggledGroup(
+    const toggled = toggledId(
       current.collapsedGroupIds,
       next.map((id) => id.slice(groupIdPrefix.length)),
     )
     if (toggled === undefined) return
     apply({
-      collapsed: toggled.collapsed,
+      collapsed: toggled.added,
       groupId: toggled.id,
       type: 'collapseGroup',
     })
@@ -704,7 +760,10 @@ export function CollectionView<
         ? undefined
         : (record: CollectionViewRow<D>) => {
             const value = recordField(record, groupField)
-            return value == null ? null : groupLabels.labelOf(String(value))
+            return value == null ||
+              !onScreenIds.has(String(recordField(record, keyField)))
+              ? null
+              : groupLabels.labelOf(String(value))
           },
     loadingLabel: resolved.loading,
     onCollapsedGroupIdsChange:

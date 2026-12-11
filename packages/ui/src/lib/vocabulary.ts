@@ -436,6 +436,7 @@ export type ViewSettingsLabelKey =
   | 'reset'
   | 'savePreference'
   | 'showAllColumns'
+  | 'showSubRecords'
   | 'sortBy'
   | 'sortDescending'
 
@@ -470,8 +471,10 @@ export type CollectionLabelKey =
   | 'actions'
   | 'clearSelection'
   | 'collapseGroup'
+  | 'collapseRecord'
   | 'create'
   | 'expandGroup'
+  | 'expandRecord'
   | 'firstPage'
   | 'lastPage'
   | 'nextPage'
@@ -548,8 +551,10 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     actions: 'Ações',
     clearSelection: 'Limpar seleção',
     collapseGroup: 'Recolher {group}',
+    collapseRecord: 'Recolher {label}',
     create: 'Novo',
     expandGroup: 'Expandir {group}',
+    expandRecord: 'Expandir {label}',
     firstPage: 'Primeira página',
     lastPage: 'Última página',
     nextPage: 'Próxima página',
@@ -685,6 +690,7 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     reset: 'Redefinir',
     savePreference: 'Salvar preferência',
     showAllColumns: 'Mostrar todas',
+    showSubRecords: 'Mostrar sub-registros',
     sortBy: 'Ordenação',
     sortDescending: 'Ordem decrescente',
   },
@@ -733,8 +739,10 @@ export const enVocabularyLabels: VocabularyLabels = {
     actions: 'Actions',
     clearSelection: 'Clear selection',
     collapseGroup: 'Collapse {group}',
+    collapseRecord: 'Collapse {label}',
     create: 'New',
     expandGroup: 'Expand {group}',
+    expandRecord: 'Expand {label}',
     firstPage: 'First page',
     lastPage: 'Last page',
     nextPage: 'Next page',
@@ -870,6 +878,7 @@ export const enVocabularyLabels: VocabularyLabels = {
     reset: 'Reset',
     savePreference: 'Save preference',
     showAllColumns: 'Show all',
+    showSubRecords: 'Show sub-records',
     sortBy: 'Sorting',
     sortDescending: 'Descending order',
   },

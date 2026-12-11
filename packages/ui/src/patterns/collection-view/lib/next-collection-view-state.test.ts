@@ -86,6 +86,8 @@ const base: State = {
   selectedIds: ['r1', 'r2'],
   page: 3,
   density: 'medium',
+  expandedIds: ['r1'],
+  showSubRecords: true,
 }
 
 function stateWith(overrides: Partial<State>): State {
@@ -400,6 +402,7 @@ describe('nextCollectionViewState: reset settings', () => {
     visibleColumns: ['title'],
     page: 6,
     density: 'comfortable',
+    showSubRecords: false,
   })
 
   test('brings sort, filters, grouping, columns and density back to their initial values', () => {
@@ -411,6 +414,14 @@ describe('nextCollectionViewState: reset settings', () => {
     expect(next.groupBy).toBeNull()
     expect(next.visibleColumns).toEqual(['title', 'status', 'owner'])
     expect(next.density).toBe('medium')
+    expect(next.showSubRecords).toBe(true)
+  })
+
+  test('keeps the expanded records', () => {
+    expect(
+      nextCollectionViewState(definition, start, { type: 'resetSettings' })
+        .expandedIds,
+    ).toEqual(['r1'])
   })
 
   test('empties the collapsed groups and goes back to page 1', () => {
@@ -695,6 +706,68 @@ describe('nextCollectionViewState: density', () => {
       nextCollectionViewState(definition, base, {
         type: 'density',
         density: 'medium',
+      }),
+    ).toBe(base)
+  })
+})
+
+describe('nextCollectionViewState: expanded records', () => {
+  test('expanding a record adds its id and keeps the page, the selection and every other field', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'expand',
+        id: 'r2',
+        expanded: true,
+      }),
+    ).toEqual({ ...base, expandedIds: ['r1', 'r2'] })
+  })
+
+  test('collapsing a record removes its id', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'expand',
+        id: 'r1',
+        expanded: false,
+      }),
+    ).toEqual({ ...base, expandedIds: [] })
+  })
+
+  test('expanding an expanded record changes nothing', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'expand',
+        id: 'r1',
+        expanded: true,
+      }),
+    ).toBe(base)
+  })
+
+  test('collapsing a collapsed record changes nothing', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'expand',
+        id: 'r9',
+        expanded: false,
+      }),
+    ).toBe(base)
+  })
+})
+
+describe('nextCollectionViewState: show sub-records', () => {
+  test('hiding the sub-records keeps the page, the selection and the expanded records', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'showSubRecords',
+        showSubRecords: false,
+      }),
+    ).toEqual({ ...base, showSubRecords: false })
+  })
+
+  test('the value on screen changes nothing', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'showSubRecords',
+        showSubRecords: true,
       }),
     ).toBe(base)
   })

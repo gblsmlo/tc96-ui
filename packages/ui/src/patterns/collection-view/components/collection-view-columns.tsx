@@ -1,6 +1,7 @@
 'use client'
 
 import type { ReactNode } from 'react'
+import { DataTableExpandToggle } from '../../data-table/data-table-expand-toggle'
 import type { DataTableColumnDef } from '../../data-table/data-table-features'
 import { createDataTableRowDragColumn } from '../../data-table/data-table-row-drag-column'
 import { createDataTableSelectColumn } from '../../data-table/data-table-select-column'
@@ -26,6 +27,12 @@ export type CollectionViewRow<D> = CollectionViewRecordOf<D> & object
 export function recordField(record: unknown, field: string): unknown {
   return (record as Readonly<Record<string, unknown>>)[field]
 }
+
+const columnsWithoutRecordData: readonly string[] = [
+  'actions',
+  'drag',
+  'select',
+]
 
 export interface CreateCollectionViewColumnsOptions<
   D extends CollectionViewInput,
@@ -110,24 +117,50 @@ export function createCollectionViewColumns<
     )
   }
 
+  const toggleLabelOf = (record: CollectionViewRow<D>, expanded: boolean) =>
+    formatCollectionViewText(
+      expanded ? resolved.collapseRecord : resolved.expandRecord,
+      { label: String(recordField(record, definition.record.label)) },
+    )
+
   const columns = descriptions.map(
     (description): DataTableColumnDef<CollectionViewRow<D>> => {
       const Cell = cells[description.id]
       return {
-        cell: ({ row }) =>
-          Cell === undefined ? null : (
-            <Cell
-              catalogs={catalogs}
-              icons={icons}
-              labels={labels}
-              locale={locale}
-              options={options}
-              record={row.original}
-              report={report}
-              texts={texts}
-              timeZone={timeZone}
-            />
-          ),
+        cell: ({ column, row, table }) => {
+          const content =
+            Cell === undefined ? null : (
+              <Cell
+                catalogs={catalogs}
+                icons={icons}
+                labels={labels}
+                locale={locale}
+                options={options}
+                record={row.original}
+                report={report}
+                texts={texts}
+                timeZone={timeZone}
+              />
+            )
+          const holdsTheTree =
+            table.options.enableExpanding === true &&
+            table
+              .getVisibleLeafColumns()
+              .find(({ id }) => !columnsWithoutRecordData.includes(id))?.id ===
+              column.id
+          return holdsTheTree ? (
+            <DataTableExpandToggle
+              getLabel={(current, expanded) =>
+                toggleLabelOf(current.original, expanded)
+              }
+              row={row}
+            >
+              {content}
+            </DataTableExpandToggle>
+          ) : (
+            content
+          )
+        },
         header: headerOf(description),
         id: description.id,
         meta: {

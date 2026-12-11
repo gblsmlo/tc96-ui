@@ -37,6 +37,8 @@ export function initialCollectionViewState<const D extends CollectionViewInput>(
     selectedIds: [],
     page: 1,
     density: defaults.density ?? 'medium',
+    expandedIds: [],
+    showSubRecords: defaults.showSubRecords ?? true,
   }
   return state as unknown as CollectionViewStateOf<D>
 }

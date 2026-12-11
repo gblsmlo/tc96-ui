@@ -66,6 +66,21 @@ type KanbanGroup<D> = D extends {
 }
   ? G
   : never
+type SubRecordsField<D> = StringMember<
+  Member<Member<D, 'record'>, 'subRecords'>,
+  'field'
+>
+type RecordListFields<D> = {
+  [K in RecordFields<D>]-?: NonNullable<
+    CollectionViewRecordOf<D>[K]
+  > extends readonly CollectionViewRecordOf<D>[]
+    ? K
+    : never
+}[RecordFields<D>]
+type TableLayout = 'datagrid' | 'datatable'
+type SubRecordsRule<D, C extends boolean> = [SubRecordsField<D>] extends [never]
+  ? true
+  : C
 type Reorders<D> = D extends { readonly reorder: true } ? true : false
 type ReorderRule<D, C extends boolean> = [Reorders<D>] extends [true] ? C : true
 type WhenOf<T> = T extends { readonly when?: infer W }
@@ -139,6 +154,21 @@ export type CollectionViewCheck<D> = Rule<
   Rule<
     ReorderRule<D, Within<'datagrid' & CollectionViewLayoutIds<D>, never>>,
     'reorder draws on the datatable only; remove the datagrid layout'
+  > &
+  Rule<
+    ReorderRule<D, Within<SubRecordsField<D>, never>>,
+    'reorder cannot combine with sub-records'
+  > &
+  Rule<
+    Within<SubRecordsField<D>, RecordListFields<D>>,
+    'record.subRecords.field must name a record field that holds a list of records'
+  > &
+  Rule<
+    SubRecordsRule<
+      D,
+      [TableLayout & CollectionViewLayoutIds<D>] extends [never] ? false : true
+    >,
+    'sub-records need the datatable or the datagrid layout'
   > &
   Rule<
     Within<RecordKeys<D>, RecordFields<D>>,
@@ -355,6 +385,20 @@ export type CollectionViewExtendCheck<D, R, A> = Rule<
   Rule<
     ReorderRule<D, Within<MaybeRemoved<R, 'layouts'> & 'datatable', never>>,
     'remove.layouts: reorder draws on the datatable'
+  > &
+  Rule<
+    SubRecordsRule<
+      D,
+      [
+        Exclude<
+          TableLayout & CollectionViewLayoutIds<D>,
+          MaybeRemoved<R, 'layouts'>
+        >,
+      ] extends [never]
+        ? false
+        : true
+    >,
+    'remove.layouts: sub-records need the datatable or the datagrid layout'
   >
 
 export type CollectionViewChangeCheck<D, C> = Rule<

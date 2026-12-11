@@ -77,6 +77,7 @@ function expectedTexts(labels: VocabularyLabels) {
     noGroupValue: collection.noGroupValue,
     anyValue: viewSettings.anyValue,
     showAllColumns: viewSettings.showAllColumns,
+    showSubRecords: viewSettings.showSubRecords,
     filterCount: viewSettings.filterCount,
     viewList: viewSwitcher.trigger,
     savedViews: {
@@ -113,6 +114,8 @@ function expectedTexts(labels: VocabularyLabels) {
     actions: collection.actions,
     expandGroup: collection.expandGroup,
     collapseGroup: collection.collapseGroup,
+    expandRecord: collection.expandRecord,
+    collapseRecord: collection.collapseRecord,
     pagination: collection.pagination,
     pageRange: collection.pageRange,
     firstPage: collection.firstPage,

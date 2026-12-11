@@ -50,6 +50,8 @@ const state: State = {
   selectedIds: [],
   page: 1,
   density: 'medium',
+  expandedIds: [],
+  showSubRecords: true,
 }
 
 describe('collectionViewSwitcherIds', () => {

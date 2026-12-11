@@ -231,6 +231,54 @@ defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), 
 // @ts-expect-error remove.layouts: reorder draws on the datatable
 extendCollectionView(reordered, { remove: { layouts: ['datatable'] } })
 
+interface Task {
+  readonly id: string
+  readonly title: string
+  readonly subtasks?: readonly Task[]
+}
+
+const taskTree = defineCollectionView({
+  key: 'tasks',
+  record: {
+    type: collectionViewType<Task>(),
+    key: 'id',
+    label: 'title',
+    subRecords: { field: 'subtasks', hideable: true },
+  },
+  layouts: { datatable: true, list: true },
+  columns: [{ id: 'title' }],
+  defaults: { showSubRecords: false },
+  labels: { columns: { title: 'Title' } },
+})
+const expand: CollectionViewChangeOf<typeof taskTree> = {
+  type: 'expand',
+  id: 't1',
+  expanded: true,
+}
+const hideSubtasks: CollectionViewChangeOf<typeof taskTree> = {
+  type: 'showSubRecords',
+  showSubRecords: false,
+}
+const treeWithoutList = extendCollectionView(taskTree, {
+  remove: { layouts: ['list'] },
+})
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error record.subRecords.field must name a record field that holds a list of records
+defineCollectionView({ key: 'tasks', record: { type: collectionViewType<Task>(), key: 'id', label: 'title', subRecords: { field: 'title' } }, layouts: { datatable: true }, columns: [{ id: 'title' }], labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error sub-records need the datatable or the datagrid layout
+defineCollectionView({ key: 'tasks', record: { type: collectionViewType<Task>(), key: 'id', label: 'title', subRecords: { field: 'subtasks' } }, layouts: { list: true }, columns: [{ id: 'title' }], labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error reorder cannot combine with sub-records
+defineCollectionView({ key: 'tasks', record: { type: collectionViewType<Task>(), key: 'id', label: 'title', subRecords: { field: 'subtasks' } }, layouts: { datatable: true }, columns: [{ id: 'title' }], reorder: true, labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error remove.layouts: sub-records need the datatable or the datagrid layout
+extendCollectionView(taskTree, { remove: { layouts: ['datatable'] } })
+
 // biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error the state takes filter ids only
 const badState: CollectionViewStateOf<View> = { ...initial, filters: { nope: 'x' } }
@@ -273,15 +321,18 @@ export {
   clearFilters,
   compact,
   edit,
+  expand,
   generalChange,
   generalState,
   headerResorted,
+  hideSubtasks,
   listChoice,
   listless,
   reorder,
   run,
   saved,
   sorted,
+  treeWithoutList,
   undeclaredGrid,
   unordered,
 }

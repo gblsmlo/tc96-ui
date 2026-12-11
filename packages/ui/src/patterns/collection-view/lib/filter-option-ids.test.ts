@@ -68,6 +68,8 @@ const state: CollectionViewState = {
   selectedIds: [],
   page: 1,
   density: 'medium',
+  expandedIds: [],
+  showSubRecords: true,
 }
 
 function sorted(ids: readonly string[] | null): string[] | null {

@@ -113,6 +113,15 @@ describe('defineCollectionView: a valid definition', () => {
     expect(define(named)).toBe(named)
   })
 
+  test('accepts sub-records on a definition drawn on a table', () => {
+    const tree: CollectionViewInput = {
+      ...valid,
+      record: { ...valid.record, subRecords: { field: 'children' } },
+      layouts: { datagrid: true },
+    }
+    expect(define(tree)).toBe(tree)
+  })
+
   test('accepts a definition with only one layout and no optional member', () => {
     const minimal = {
       key: 'minimal',
@@ -246,6 +255,28 @@ describe('defineCollectionView: throws', () => {
     })
     expect(message).toMatch(
       /^defineCollectionView: reorder: .*remove the datagrid layout/,
+    )
+  })
+
+  test('on sub-records without a table layout', () => {
+    const message = messageOf({
+      ...valid,
+      record: { ...valid.record, subRecords: { field: 'children' } },
+      layouts: { list: true },
+    })
+    expect(message).toMatch(
+      /^defineCollectionView: record\.subRecords: sub-records need the datatable or the datagrid layout/,
+    )
+  })
+
+  test('on reorder with sub-records', () => {
+    const message = messageOf({
+      ...valid,
+      record: { ...valid.record, subRecords: { field: 'children' } },
+      reorder: true,
+    })
+    expect(message).toMatch(
+      /^defineCollectionView: reorder: reorder cannot combine with sub-records/,
     )
   })
 

@@ -22,6 +22,10 @@ export interface CollectionViewRecordInput {
   readonly key: string
   readonly label: string
   readonly openWhen?: CollectionViewWhen
+  readonly subRecords?: {
+    readonly field: string
+    readonly hideable?: boolean
+  }
 }
 
 export interface CollectionViewColumnInput {
@@ -111,6 +115,7 @@ export interface CollectionViewTexts {
   readonly clearFilters: string
   readonly clearSelection: string
   readonly collapseGroup: string
+  readonly collapseRecord: string
   readonly create: string
   readonly densities: { readonly [K in CollectionViewDensity]: string }
   readonly density: string
@@ -122,6 +127,7 @@ export interface CollectionViewTexts {
   readonly errorDescription: string
   readonly errorTitle: string
   readonly expandGroup: string
+  readonly expandRecord: string
   readonly filterCount: string
   readonly filters: string
   readonly firstPage: string
@@ -148,6 +154,7 @@ export interface CollectionViewTexts {
   readonly selectedCount: CollectionViewPluralText
   readonly selectionActions: string
   readonly showAllColumns: string
+  readonly showSubRecords: string
   readonly sortBy: string
   readonly sortDescending: string
   readonly title?: string
@@ -186,6 +193,7 @@ export interface CollectionViewDefaultsInput {
   readonly groupBy?: string | null
   readonly visibleColumns?: readonly string[]
   readonly density?: CollectionViewDensity
+  readonly showSubRecords?: boolean
 }
 
 export interface CollectionViewInput {

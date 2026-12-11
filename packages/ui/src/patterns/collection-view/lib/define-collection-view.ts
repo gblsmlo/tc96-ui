@@ -94,6 +94,17 @@ export function defineCollectionView<const D extends CollectionViewInput>(
       'reorder draws on the datatable only; remove the datagrid layout',
     )
   }
+  if (input.record.subRecords !== undefined) {
+    if (!input.layouts.datatable && !input.layouts.datagrid) {
+      fail(
+        'record.subRecords',
+        'sub-records need the datatable or the datagrid layout',
+      )
+    }
+    if (input.reorder) {
+      fail('reorder', 'reorder cannot combine with sub-records')
+    }
+  }
 
   return definition
 }

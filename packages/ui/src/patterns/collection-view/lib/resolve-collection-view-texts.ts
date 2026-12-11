@@ -60,6 +60,7 @@ export function collectionViewDefaultTexts(
     clearFilters: viewSettings.clearFilters,
     clearSelection: collection.clearSelection,
     collapseGroup: collection.collapseGroup,
+    collapseRecord: collection.collapseRecord,
     create: collection.create,
     densities: {
       comfortable: viewDensity.comfortable,
@@ -75,6 +76,7 @@ export function collectionViewDefaultTexts(
     errorDescription: viewStatus.errorDescription,
     errorTitle: viewStatus.errorTitle,
     expandGroup: collection.expandGroup,
+    expandRecord: collection.expandRecord,
     filterCount: viewSettings.filterCount,
     filters: viewSettings.filters,
     firstPage: collection.firstPage,
@@ -128,6 +130,7 @@ export function collectionViewDefaultTexts(
     selectedCount: { ...collectionCount.selectedCount },
     selectionActions: collection.selectionActions,
     showAllColumns: viewSettings.showAllColumns,
+    showSubRecords: viewSettings.showSubRecords,
     sortBy: viewSettings.sortBy,
     sortDescending: viewSettings.sortDescending,
     toolbar: collection.toolbar,

@@ -65,6 +65,9 @@ export function collectionViewSettingsValue<
   if (input.density) {
     value[collectionViewSettingsIds.density] = current.density
   }
+  if (input.record.subRecords?.hideable) {
+    value[collectionViewSettingsIds.subRecords] = current.showSubRecords
+  }
   for (const [id, filter] of Object.entries(input.filters ?? {})) {
     const list = filterValueList(current.filters[id])
     value[`${collectionViewSettingsIds.filterPrefix}${id}`] = filter.multiple
@@ -165,8 +168,15 @@ function itemChange(
   next: Readonly<Record<string, unknown>>,
   itemId: string,
 ): CollectionViewChange | null {
-  const { columns, density, filterPrefix, groupBy, sort, sortDirection } =
-    collectionViewSettingsIds
+  const {
+    columns,
+    density,
+    filterPrefix,
+    groupBy,
+    sort,
+    sortDirection,
+    subRecords,
+  } = collectionViewSettingsIds
   if (itemId === sort) return sortChange(definition, next)
   if (itemId === sortDirection) {
     return sortDirectionChange(definition, state, next)
@@ -184,6 +194,9 @@ function itemChange(
       (value) => value === next[density],
     )
     return picked === undefined ? null : { type: 'density', density: picked }
+  }
+  if (itemId === subRecords) {
+    return { type: 'showSubRecords', showSubRecords: next[subRecords] === true }
   }
   if (itemId.startsWith(filterPrefix)) {
     return filterChange(definition, next, itemId)

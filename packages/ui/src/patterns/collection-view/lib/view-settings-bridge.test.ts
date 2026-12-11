@@ -64,6 +64,8 @@ const state: State = {
   selectedIds: [],
   page: 1,
   density: 'medium',
+  expandedIds: [],
+  showSubRecords: true,
 }
 
 const settingsValue = {
@@ -394,5 +396,35 @@ describe('the density', () => {
         id: 'density',
       }),
     ).toBeNull()
+  })
+})
+
+describe('the sub-records toggle', () => {
+  const tree = {
+    ...definition,
+    record: {
+      ...definition.record,
+      subRecords: { field: 'children', hideable: true },
+    },
+  } as const satisfies CollectionViewInput
+
+  test('the value reads showSubRecords only when the menu offers it', () => {
+    expect(collectionViewSettingsValue(tree, state).subRecords).toBe(true)
+    expect(
+      collectionViewSettingsValue(definition, state).subRecords,
+    ).toBeUndefined()
+  })
+
+  test('turning the toggle off becomes one showSubRecords change', () => {
+    const value = {
+      ...collectionViewSettingsValue(tree, state),
+      subRecords: false,
+    }
+    expect(
+      changeFromViewSettings(tree, state, value, {
+        reason: 'item',
+        id: 'subRecords',
+      }),
+    ).toEqual({ type: 'showSubRecords', showSubRecords: false })
   })
 })
