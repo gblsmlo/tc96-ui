@@ -9,16 +9,33 @@ import {
 } from '../shared/properties/data-properties'
 import type {
   FinanceAccountOption,
-  FinanceFieldContext,
-  FinanceStageOption,
-} from './contexts/definition'
+  FinanceAccountTexts,
+} from './finance-accounts'
 import { parseFinanceAmount } from './finance-options'
 import type {
   FinanceDirection,
   FinanceOption,
+  FinancePartsOptions,
+  FinancePerson,
+  FinanceStageOption,
   FinanceTone,
   FinanceToneText,
 } from './types'
+
+/** The texts every finance cell reads, which `financeTexts` puts in each definition. */
+export interface FinanceCellTexts extends FinanceAccountTexts {
+  amountIn: string
+  amountOut: string
+  noValue: string
+}
+
+/** The part of the cell props a finance field reads; a cell passes its own props. */
+export interface FinanceCell {
+  locale: string
+  options: Pick<FinancePartsOptions, 'formatAmount'>
+  texts: FinanceCellTexts
+  timeZone?: string
+}
 
 const directionClass: Record<FinanceDirection, string | undefined> = {
   in: 'text-success-foreground',
@@ -32,44 +49,52 @@ const toneClass: Record<FinanceTone, string> = {
   warning: 'text-warning-foreground',
 }
 
-interface RecordFieldProps {
-  context: FinanceFieldContext
-  label: string
-}
-
 const amountNameOf = (
-  context: FinanceFieldContext,
+  { options, texts }: FinanceCell,
   cents: number,
   direction: FinanceDirection,
-) =>
-  context.labels.amountName(
-    context.formatAmount(Math.abs(cents)).replace(/ /g, ' '),
-    direction,
-  )
+) => {
+  const amount = options.formatAmount(Math.abs(cents)).replace(/ /g, ' ')
+  if (direction === 'in') return texts.amountIn.replace('{amount}', amount)
+  if (direction === 'out') return texts.amountOut.replace('{amount}', amount)
+  return amount
+}
+
+/** Renders the title of a `Finance` record. */
+export function FinanceTitleCell({
+  record,
+}: Readonly<{
+  /** Any record with a `title`; the cell reads nothing else. */
+  record: { title: string }
+}>) {
+  return <span className="min-w-0 truncate font-medium">{record.title}</span>
+}
 
 /** Renders the amount value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceAmountField({
+  cell,
   cents,
-  context,
   direction = 'none',
   label,
   named = false,
   onCommit,
-}: Readonly<
-  RecordFieldProps & {
-    /** Amount in integer cents. */
-    cents: number
-    /** Whether the amount is money in or money out. */
-    direction?: FinanceDirection
-    /** Whether the saved view has a name. */
-    named?: boolean
-    /** Called with the edited value when the user commits it. */
-    onCommit?: (cents: number) => void
-  }
->) {
+}: Readonly<{
+  /** The props of the cell that renders the field. */
+  cell: FinanceCell
+  /** Amount in integer cents. */
+  cents: number
+  /** Whether the amount is money in or money out. */
+  direction?: FinanceDirection
+  /** Accessible name of the element. */
+  label: string
+  /** Names the amount with its direction (Entrada de, Saída de). */
+  named?: boolean
+  /** Called with the edited value when the user commits it. */
+  onCommit?: (cents: number) => void
+}>) {
   const className = cn('font-medium tabular-nums', directionClass[direction])
-  const text = context.formatAmount(cents, direction)
-  const accessibleName = named ? amountNameOf(context, cents, direction) : null
+  const text = cell.options.formatAmount(cents, direction)
+  const accessibleName = named ? amountNameOf(cell, cents, direction) : null
 
   if (onCommit) {
     const field = (
@@ -79,7 +104,7 @@ export function FinanceAmountField({
         editing="inline"
         onCommit={(next) => {
           const parsed =
-            next === null ? null : parseFinanceAmount(next, context.locale)
+            next === null ? null : parseFinanceAmount(next, cell.locale)
           if (parsed !== null && parsed > 0 && parsed !== cents)
             onCommit(parsed)
         }}
@@ -134,27 +159,29 @@ export function FinanceAmountField({
 
 /** Renders the due value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceDueField({
-  context,
+  cell,
   label,
   onChange,
   overdue = false,
   value,
-}: Readonly<
-  RecordFieldProps & {
-    /** Called with the new value when the user changes it. */
-    onChange?: (dueOn: string) => void
-    /** Marks the value as overdue. */
-    overdue?: boolean
-    /** The current value. */
-    value: string
-  }
->) {
-  const { labels, locale, timeZone } = context
+}: Readonly<{
+  /** The props of the cell that renders the field. */
+  cell: FinanceCell
+  /** Accessible name of the element. */
+  label: string
+  /** Called with the new value when the user changes it. */
+  onChange?: (dueOn: string) => void
+  /** Marks the value as overdue. */
+  overdue?: boolean
+  /** The current value. */
+  value: string
+}>) {
+  const { locale, texts, timeZone } = cell
   if (!onChange)
     return (
       <DataDate
         ariaLabel={label}
-        fallback={labels.noValue}
+        fallback={texts.noValue}
         locale={locale}
         overdue={overdue}
         timeZone={timeZone}
@@ -166,7 +193,7 @@ export function FinanceDueField({
     <DateProperty
       ariaLabel={label}
       isOverdue={overdue}
-      labels={{ fallback: labels.noValue }}
+      labels={{ fallback: texts.noValue }}
       locale={locale}
       onValueChange={(next) => {
         if (next) onChange(next.slice(0, 10))
@@ -180,21 +207,23 @@ export function FinanceDueField({
 
 /** Renders the date value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceDateField({
-  context,
+  cell,
   label,
   value,
-}: Readonly<
-  RecordFieldProps & {
-    /** The current value. */
-    value: string | null
-  }
->) {
+}: Readonly<{
+  /** The props of the cell that renders the field. */
+  cell: FinanceCell
+  /** Accessible name of the element. */
+  label: string
+  /** The current value. */
+  value: string | null
+}>) {
   return (
     <DataDate
       ariaLabel={label}
-      fallback={context.labels.noValue}
-      locale={context.locale}
-      timeZone={context.timeZone}
+      fallback={cell.texts.noValue}
+      locale={cell.locale}
+      timeZone={cell.timeZone}
       value={value}
       variant="plain"
     />
@@ -235,39 +264,30 @@ export function FinanceTextField({
   )
 }
 
-/** Renders the stage value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
+/** Renders the lifecycle stage of a `Finance` record; it offers the options only with `onChange`. */
 export function FinanceStageField({
-  context,
-  fallbackToCanEdit = false,
   label,
+  onChange,
   options,
-  record,
   value,
 }: Readonly<{
-  /** What the block or part is showing: the context of the record. */
-  context: FinanceFieldContext
-  /** Lets the member edit when the record does not say whether it is editable. */
-  fallbackToCanEdit?: boolean
   /** Accessible name of the element. */
   label: string
+  /** Called with the chosen stage when it differs from `value`; the caller passes it only when the record may change. */
+  onChange?: (stage: string) => void
   /** Options of the control as `{ id, label }` items. */
   options: readonly FinanceStageOption[]
-  /** The record of the row. */
-  record: { canEdit?: boolean; canEditStatus?: boolean; id: string }
   /** The current value. */
   value: string | null
 }>) {
-  const { onStageChange } = context
   if (value === null) return null
-  const editable =
-    record.canEditStatus ?? (fallbackToCanEdit ? record.canEdit : false)
   return (
     <DataSelect<string>
       ariaLabel={label}
       onChange={
-        onStageChange && editable
+        onChange
           ? (next) => {
-              if (next !== value) onStageChange(record.id, next)
+              if (next !== value) onChange(next)
             }
           : undefined
       }
@@ -285,18 +305,23 @@ export function FinanceStageField({
 
 /** Renders the owner value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceOwnerField({
-  context,
   label,
   onChange,
+  owners,
+  placeholder,
   value,
-}: Readonly<
-  RecordFieldProps & {
-    /** Called with the new value when the user changes it. */
-    onChange?: (ownerId: string) => void
-    /** The current value. */
-    value: string | null
-  }
->) {
+}: Readonly<{
+  /** Accessible name of the element. */
+  label: string
+  /** Called with the new value when the user changes it. */
+  onChange?: (ownerId: string) => void
+  /** The people the field shows and offers. */
+  owners: readonly FinancePerson[]
+  /** Text shown when there is no owner. */
+  placeholder: string
+  /** The current value. */
+  value: string | null
+}>) {
   return (
     <DataOwner
       ariaLabel={label}
@@ -307,8 +332,8 @@ export function FinanceOwnerField({
             }
           : undefined
       }
-      owners={context.owners}
-      placeholder={context.labels.unassigned}
+      owners={owners}
+      placeholder={placeholder}
       value={value}
       variant="plain"
     />
@@ -317,23 +342,25 @@ export function FinanceOwnerField({
 
 /** Renders the catalog value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceCatalogField({
-  context,
+  cell,
   label,
   options,
   value,
-}: Readonly<
-  RecordFieldProps & {
-    /** Options of the control as `{ id, label }` items. */
-    options: readonly FinanceOption[]
-    /** The current value. */
-    value: string | null
-  }
->) {
+}: Readonly<{
+  /** The props of the cell that renders the field. */
+  cell: FinanceCell
+  /** Accessible name of the element. */
+  label: string
+  /** Options of the control as `{ id, label }` items. */
+  options: readonly FinanceOption[]
+  /** The current value. */
+  value: string | null
+}>) {
   const text = options.find((option) => option.id === value)?.label ?? null
   return (
     <TextProperty
       ariaLabel={label}
-      labels={{ fallback: context.labels.noValue }}
+      labels={{ fallback: cell.texts.noValue }}
       value={text}
       variant="plain"
     />
@@ -342,29 +369,31 @@ export function FinanceCatalogField({
 
 /** Renders the select value of a `Finance` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function FinanceSelectField({
+  cell,
   emptyLabel,
-  context,
   label,
   onChange,
   options,
   value,
-}: Readonly<
-  RecordFieldProps & {
-    /** Text shown when there is no value. */
-    emptyLabel: string
-    /** Called with the new value when the user changes it. */
-    onChange?: (id: string | null) => void
-    /** Options of the control as `{ id, label }` items. */
-    options: readonly FinanceAccountOption[]
-    /** The current value. */
-    value: string | null
-  }
->) {
+}: Readonly<{
+  /** The props of the cell that renders the field. */
+  cell: FinanceCell
+  /** Text shown when there is no value. */
+  emptyLabel: string
+  /** Accessible name of the element. */
+  label: string
+  /** Called with the new value when the user changes it. */
+  onChange?: (id: string | null) => void
+  /** Options of the control as `{ id, label }` items. */
+  options: readonly FinanceAccountOption[]
+  /** The current value. */
+  value: string | null
+}>) {
   return (
     <SelectProperty
       allowEmpty
       ariaLabel={label}
-      labels={{ emptyOption: emptyLabel, fallback: context.labels.noValue }}
+      labels={{ emptyOption: emptyLabel, fallback: cell.texts.noValue }}
       onValueChange={
         onChange
           ? (next) => {
