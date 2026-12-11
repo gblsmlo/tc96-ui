@@ -1,6 +1,6 @@
 # Design: Collection view (`collection-view`)
 
-- **Status:** Draft (aprovado pelo dono em 2026-12-10, na conversa)
+- **Status:** Accepted (dono, na conversa de 2026-12-10, ao fechar #761: aprovou o formato congelado em #803 e #804). Os itens `(proposed)` e as lacunas restantes continuam esperando a decisão dele, na fase que os usa (#763, #764, #770).
 - **Date:** 2026-12-10
 - **Origin:** issues #745, #746 e #747 (gblsmlo/tc96-ui). #745 pede que os 13 domínios de dados deixem de ser blocks montados à mão e passem a ser uma definição sobre uma só coleção; #746 reúne as duas decisões (este design doc e o ADR 0013); #747 pede este documento.
 - **Convenção:** uma decisão do dono, tomada na conversa de 2026-12-10 (#746), leva a marca "decisão do dono, 2026-12-10 (#746)" (ou a citação das palavras dele) e vale só pelo que a marca diz. O que não leva essa marca é proposta do arquiteto; `(proposed)` a destaca onde o texto poderia passar por decisão. O que ninguém decidiu é uma lacuna (marca GAP, com quem decide). Os nomes de código ficam em inglês.
