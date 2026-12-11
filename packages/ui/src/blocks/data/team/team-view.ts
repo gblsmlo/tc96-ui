@@ -30,11 +30,11 @@ export const teamView = defineCollectionView({
     team: { options: 'teams', icon: 'team' },
   },
   events: {
-    page: collectionViewType<number>(),
-    pageSize: collectionViewType<number>(),
     showPaused: collectionViewType<boolean>(),
   },
   density: true,
+  pagination: true,
+  pageSizes: [10, 20, 50],
   savePreference: true,
   labels: {
     columns: {
@@ -66,7 +66,6 @@ export const teamView = defineCollectionView({
     errorTitle: 'Não foi possível carregar os membros',
     loading: 'Carregando membros',
     organizeBy: 'Exibição',
-    pageSize: 'Linhas por página',
     pagination: 'Paginação da tabela',
     pausedMembers: 'Mostrar membros pausados',
     presence: { away: 'Ausente', offline: 'Offline', online: 'Online' },
@@ -85,6 +84,7 @@ export const teamView = defineCollectionView({
   },
   defaults: {
     density: 'medium',
+    pageSize: 10,
     visibleColumns: [
       'member',
       'role',

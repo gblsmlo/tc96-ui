@@ -22,10 +22,12 @@ describe('teamView', () => {
     expect(defaultDataPriorityLabels).toMatchObject(teamView.texts.priorities)
   })
 
-  it('starts on the table at the medium density without location and priority', () => {
+  it('starts on the table at the medium density, ten rows per page, without location and priority', () => {
     const state = initialCollectionViewState(teamView)
     expect(state.layout).toBe('datatable')
     expect(state.density).toBe('medium')
+    expect(state.pageSize).toBe(10)
+    expect(teamView.pageSizes).toEqual([10, 20, 50])
     expect(state.sort).toBeNull()
     expect(state.visibleColumns).toEqual([
       'member',

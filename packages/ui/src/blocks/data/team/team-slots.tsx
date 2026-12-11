@@ -1,6 +1,5 @@
 'use client'
 
-import { CollectionPagination } from '@tc96/ui/patterns/collection-pagination/components/collection-pagination'
 import type { CollectionViewSlotProps } from '@tc96/ui/patterns/collection-view/parts'
 import { Switch } from '@tc96/ui/switch'
 import { useId } from 'react'
@@ -26,45 +25,5 @@ export function TeamShowPaused({ options, report, texts }: TeamSlotProps) {
         }
       />
     </div>
-  )
-}
-
-/** The pagination with Linhas por página, drawn only when `options.pageCount` is set: a page button reports the `page` event and a size pick the `pageSize` event. The consumer moves to page 1 after a size pick. */
-export function TeamPagination({ options, report, texts }: TeamSlotProps) {
-  const { page = 1, pageCount, pageSize, pageSizeOptions, total } = options
-  if (pageCount === undefined) return null
-  const sizes =
-    pageSize === undefined
-      ? pageSizeOptions
-      : [...new Set([...pageSizeOptions, pageSize])].sort((a, b) => a - b)
-
-  return (
-    <CollectionPagination
-      buttonLabels={{
-        first: texts.firstPage,
-        last: texts.lastPage,
-        next: texts.nextPage,
-        previous: texts.previousPage,
-      }}
-      formatRange={(first, last, count) =>
-        texts.pageRange
-          .replace('{first}', String(first))
-          .replace('{last}', String(last))
-          .replace('{total}', String(count))
-      }
-      label={texts.pagination}
-      onPageChange={(next) =>
-        report({ event: 'page', payload: next, type: 'event' })
-      }
-      onPageSizeChange={(size) =>
-        report({ event: 'pageSize', payload: size, type: 'event' })
-      }
-      page={page}
-      pageCount={pageCount}
-      pageSize={pageSize}
-      pageSizeLabel={texts.pageSize}
-      pageSizeOptions={sizes}
-      total={total}
-    />
   )
 }

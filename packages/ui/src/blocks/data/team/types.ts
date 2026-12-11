@@ -42,16 +42,6 @@ export interface TeamMember {
 }
 
 export interface TeamPartsOptions {
-  /** The page on screen, from 1; 1 by default. */
-  readonly page?: number
-  /** Without it the footer draws no pagination. */
-  readonly pageCount?: number
-  /** Rows per page; with `total`, the footer shows the visible range. */
-  readonly pageSize?: number
-  /** The choices of Linhas por página; `pageSize` joins them when it is not listed. */
-  readonly pageSizeOptions: readonly number[]
   /** The state of Mostrar membros pausados; without it the toolbar has no switch. */
   readonly showPaused?: boolean
-  /** Members across every page. */
-  readonly total?: number
 }
