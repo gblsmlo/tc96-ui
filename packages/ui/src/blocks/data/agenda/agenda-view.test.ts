@@ -14,7 +14,7 @@ describe('agendaView', () => {
   })
 
   it('repeats the vocabulary property labels it cannot import', () => {
-    expect(agendaView.labels.columns.owner).toBe(propertyLabels.owner)
-    expect(agendaView.texts.kinds.deadline).toBe(propertyLabels.dueDate)
+    expect<string>(agendaView.labels.columns.owner).toBe(propertyLabels.owner)
+    expect<string>(agendaView.texts.kinds.deadline).toBe(propertyLabels.dueDate)
   })
 })
