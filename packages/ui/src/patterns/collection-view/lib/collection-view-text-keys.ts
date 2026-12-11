@@ -29,6 +29,7 @@ export const collectionViewTextKeys: CollectionViewTextKeys = {
   groupBy: true,
   lastPage: true,
   layouts: {
+    calendar: true,
     datatable: true,
     gallery: true,
     kanban: true,

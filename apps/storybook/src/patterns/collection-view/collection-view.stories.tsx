@@ -4,11 +4,16 @@ import {
   ptBRVocabularyLabels,
 } from '@tc96/ui/lib/vocabulary'
 import {
+  type CalendarDate,
+  type CalendarRecordSchedule,
+  type CalendarViewMode,
   CollectionView,
   type CollectionViewProps,
   defineCollectionParts,
   defineCollectionView,
+  fromZonedDateTime,
   initialCollectionViewState,
+  toZonedDateTime,
 } from '@tc96/ui/patterns'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
@@ -26,7 +31,10 @@ import {
   groupedEntries,
   layoutsParts,
   layoutsView,
+  type ScheduleOptions,
   savedEntryViews,
+  scheduleParts,
+  scheduleView,
 } from './collection-view-fixtures.tsx'
 
 type EntriesViewProps = CollectionViewProps<typeof entriesView>
@@ -149,6 +157,74 @@ export const GroupedList: Story = {
       records={entries}
     />
   ),
+}
+
+type ScheduleViewProps = CollectionViewProps<
+  typeof scheduleView,
+  ScheduleOptions
+>
+
+const scheduleTimeZone = 'America/Sao_Paulo'
+const decemberDay = (day: number): CalendarDate => ({
+  day,
+  month: 12,
+  year: 2026,
+})
+const dayStart = (date: CalendarDate) =>
+  fromZonedDateTime({ date, minutes: 0 }, scheduleTimeZone)
+const scheduleAnchor = fromZonedDateTime(
+  { date: decemberDay(15), minutes: 720 },
+  scheduleTimeZone,
+)
+const scheduleOf = (entry: Entry): CalendarRecordSchedule | null =>
+  entry.due === null
+    ? null
+    : { end: null, isAllDay: true, start: dayStart(entry.due) }
+
+function ReschedulingCalendar(
+  props: Omit<
+    ScheduleViewProps,
+    'calendar' | 'definition' | 'parts' | 'records'
+  >,
+) {
+  const [records, setRecords] = useState<Entry[]>(entries)
+  const [period, setPeriod] = useState<CalendarViewMode>('month')
+  return (
+    <div className="flex h-[40rem] flex-col">
+      <CollectionView
+        catalogs={entryCatalogs}
+        timeZone={scheduleTimeZone}
+        {...props}
+        calendar={{
+          anchor: scheduleAnchor,
+          getRecordSchedule: scheduleOf,
+          mode: period,
+          now: scheduleAnchor,
+        }}
+        definition={scheduleView}
+        onAction={(action) => {
+          props.onAction?.(action)
+          if (action.type !== 'event') return
+          const { recordKey, start } = action.payload
+          const due = toZonedDateTime(start, scheduleTimeZone).date
+          setRecords((current) =>
+            current.map((entry) =>
+              entry.id === recordKey ? { ...entry, due } : entry,
+            ),
+          )
+        }}
+        parts={{
+          ...scheduleParts,
+          options: { onPeriodChange: setPeriod, period },
+        }}
+        records={records}
+      />
+    </div>
+  )
+}
+
+export const Calendar: Story = {
+  render: () => <ReschedulingCalendar defaultState={{ layout: 'calendar' }} />,
 }
 
 const labels = ptBRVocabularyLabels
@@ -1515,7 +1591,7 @@ export const NoHandler: Story = {
   },
 }
 
-type DrawnLayout = 'datatable' | 'gallery' | 'kanban' | 'list'
+type DrawnLayout = 'calendar' | 'datatable' | 'gallery' | 'kanban' | 'list'
 
 const chooseLayout = async (container: HTMLElement, layout: DrawnLayout) => {
   const menu = await openDisplay(container)
@@ -1931,5 +2007,98 @@ export const GroupedListCollapse: Story = {
         name: fill(labels.collection.expandGroup, { group: legal }),
       }),
     ).toBeVisible()
+  },
+}
+
+const nextFrame = () =>
+  new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)))
+
+const centerOf = (element: Element) => {
+  const { height, left, top, width } = element.getBoundingClientRect()
+  return { clientX: left + width / 2, clientY: top + height / 2 }
+}
+
+async function dragWithPointer(from: Element, to: Element) {
+  const pointer = {
+    bubbles: true,
+    button: 0,
+    buttons: 1,
+    cancelable: true,
+    composed: true,
+    isPrimary: true,
+    pointerId: 1,
+    pointerType: 'mouse',
+  }
+  const start = centerOf(from)
+  const end = centerOf(to)
+  const steps = 12
+
+  from.dispatchEvent(new PointerEvent('pointerdown', { ...pointer, ...start }))
+  for (let step = 1; step <= steps; step += 1) {
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        ...pointer,
+        clientX: start.clientX + ((end.clientX - start.clientX) * step) / steps,
+        clientY: start.clientY + ((end.clientY - start.clientY) * step) / steps,
+      }),
+    )
+    await nextFrame()
+    await nextFrame()
+  }
+  document.dispatchEvent(
+    new PointerEvent('pointerup', { ...pointer, buttons: 0, ...end }),
+  )
+}
+
+const monthCellOf = (container: HTMLElement, day: number) => {
+  const key = `2026-12-${String(day).padStart(2, '0')}`
+  const cell = container.querySelector<HTMLElement>(
+    `[data-slot="calendar-month-grid"] [data-calendar-date="${key}"]`,
+  )
+  if (!cell) throw new globalThis.Error(`The month shows no day ${key}.`)
+  return cell
+}
+
+export const CalendarReschedule: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <ReschedulingCalendar
+      defaultState={{ layout: 'datatable' }}
+      onAction={onAction}
+      onStateChange={onStateChange}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    clearReports()
+    await chooseLayout(canvasElement, 'calendar')
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ layout: 'calendar' }),
+      { layout: 'calendar', type: 'layout' },
+    )
+    const chip = await waitFor(() =>
+      within(monthCellOf(canvasElement, 12)).getByText(titleOf('e1')),
+    )
+
+    clearReports()
+    await dragWithPointer(chip, monthCellOf(canvasElement, 16))
+
+    await waitFor(() => expect(onAction).toHaveBeenCalledTimes(1))
+    await expect(onAction).toHaveBeenCalledWith({
+      event: 'reschedule',
+      payload: expect.objectContaining({
+        isAllDay: true,
+        recordKey: 'e1',
+        sourceStart: dayStart(decemberDay(12)),
+        start: dayStart(decemberDay(16)),
+      }),
+      type: 'event',
+    })
+    await expect(onStateChange).not.toHaveBeenCalled()
+    await waitFor(() =>
+      expect(
+        within(monthCellOf(canvasElement, 16)).getByText(titleOf('e1')),
+      ).toBeVisible(),
+    )
   },
 }
