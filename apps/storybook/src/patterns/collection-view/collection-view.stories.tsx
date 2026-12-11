@@ -337,6 +337,20 @@ export const Sort: Story = {
   },
 }
 
+export const DisplaySections: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const menu = await openDisplay(canvasElement)
+    await expect(
+      menu.getByRole('group', { name: labels.viewSettings.organizeBy }),
+    ).toBeVisible()
+    await expect(
+      menu.queryByRole('group', { name: labels.viewSettings.display }),
+    ).toBeNull()
+    await closeMenus()
+  },
+}
+
 export const Filter: Story = {
   tags: ['!dev', '!autodocs'],
   args: { ...pagedArgs, defaultState: { page: 2 }, onAction, onStateChange },

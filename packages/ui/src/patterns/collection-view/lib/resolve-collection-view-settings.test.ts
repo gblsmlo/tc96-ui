@@ -248,6 +248,11 @@ describe('resolveCollectionViewSettings: columns and texts', () => {
       expect(schema.fields?.label).toBe(texts.visibleColumns)
       expect(schema.fields?.showAllLabel).toBe(texts.showAllColumns)
       expect(schema.labels?.trigger).toBe(texts.display)
+      expect(schema.sections.map((section) => section.label)).toEqual([
+        texts.organizeBy,
+        texts.filters,
+      ])
+      expect(texts.organizeBy).not.toBe(texts.display)
       expect(schema.labels?.clearFilters).toBe(texts.clearFilters)
       expect(schema.labels?.reset).toBe(texts.reset)
       expect(schema.labels?.savePreference).toBe(texts.savePreference)

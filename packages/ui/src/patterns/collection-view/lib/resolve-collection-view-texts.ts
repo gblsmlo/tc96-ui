@@ -83,6 +83,7 @@ export function collectionViewDefaultTexts(
     noGroupValue: collection.noGroupValue,
     noGrouping: viewSettings.noGrouping,
     openRecord: collection.openRecord,
+    organizeBy: viewSettings.organizeBy,
     pageRange: collection.pageRange,
     pagination: collection.pagination,
     previousPage: collection.previousPage,

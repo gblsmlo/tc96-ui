@@ -78,7 +78,7 @@ export const DisplayMenuFiltersByReadState: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Exibição' }))
     const menu = within(await screen.findByRole('menu'))
-    await expect(menu.getByText('Exibição')).toBeVisible()
+    await expect(menu.getByText('Organizado por')).toBeVisible()
     await expect(menu.getByText('Filtrado por')).toBeVisible()
     await userEvent.click(menu.getByRole('menuitem', { name: /^Leitura/ }))
     await userEvent.click(

@@ -116,6 +116,7 @@ export interface CollectionViewTexts {
   readonly noGroupValue: string
   readonly noGrouping: string
   readonly openRecord: string
+  readonly organizeBy: string
   readonly pageRange: string
   readonly pagination: string
   readonly previousPage: string

@@ -217,7 +217,11 @@ export function resolveCollectionViewSettings<
 
   const sections: ViewSettingsSection[] = []
   if (display.length > 0) {
-    sections.push({ id: 'display', label: resolved.display, items: display })
+    sections.push({
+      id: 'display',
+      label: resolved.organizeBy,
+      items: display,
+    })
   }
   if (filters.length > 0) {
     sections.push({ id: 'filters', label: resolved.filters, items: filters })
