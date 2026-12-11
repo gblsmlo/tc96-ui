@@ -54,8 +54,15 @@ const openLabelOf = ({ record, texts }: TasksCellProps) =>
 
 /** Renders a task as a list row: the select box, the status menu, the title that opens it and the visible fields, each editable in place. */
 export function TasksListRow(props: TasksRecordProps) {
-  const { onSelectedChange, record, report, selected, texts, visibleColumns } =
-    props
+  const {
+    groupBy,
+    onSelectedChange,
+    record,
+    report,
+    selected,
+    texts,
+    visibleColumns,
+  } = props
   return (
     <ListRow data-slot="tasks-row" interactive selected={selected}>
       {onSelectedChange ? (
@@ -81,7 +88,11 @@ export function TasksListRow(props: TasksRecordProps) {
                   {record.title}
                 </ListRowOpenTrigger>
               }
-              leading={<TasksStatusMenu {...props} />}
+              leading={
+                groupBy === 'status' ? undefined : (
+                  <TasksStatusMenu {...props} />
+                )
+              }
               variant="plain"
             />
           </ListRowTitle>
@@ -90,7 +101,7 @@ export function TasksListRow(props: TasksRecordProps) {
       <ListRowTrailing>
         <ListRowField always>
           {listFields
-            .filter(({ id }) => visibleColumns.includes(id))
+            .filter(({ id }) => id !== groupBy && visibleColumns.includes(id))
             .map(({ Cell, id, width }) => (
               <DataCollectionListField className={width} columnId={id} key={id}>
                 <Cell {...props} />

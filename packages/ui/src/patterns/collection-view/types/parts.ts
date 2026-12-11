@@ -46,6 +46,8 @@ export interface CollectionViewCellProps<D, TOptions = undefined> {
 
 export interface CollectionViewRecordProps<D, TOptions = undefined>
   extends CollectionViewCellProps<D, TOptions> {
+  /** The id of the grouping on screen, `null` when the records are not grouped. */
+  groupBy: string | null
   /** The menu of the actions the definition offers on the row and this record passes, the same one the table draws; `null` when there is none. */
   rowMenu: ReactNode
   selected: boolean

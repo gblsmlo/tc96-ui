@@ -388,6 +388,7 @@ export function CollectionView<
         return (
           <Part
             catalogs={catalogMap}
+            groupBy={groupBy}
             icons={icons}
             labels={labels}
             locale={locale}
@@ -417,6 +418,7 @@ export function CollectionView<
     catalogMap,
     current.visibleColumns,
     definition.selection,
+    groupBy,
     icons,
     keyField,
     labels,

@@ -127,6 +127,25 @@ export const Kanban: Story = {
   args: kanbanArgs,
 }
 
+export const ListRowOmitsTheGroupedField: Story = {
+  args: { defaultState: { groupBy: 'status', layout: 'list' } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(
+      await canvas.findByRole('button', {
+        name: `Abrir tarefa: ${firstTask.title}`,
+      }),
+    ).toBeVisible()
+    await expect(
+      canvas.queryAllByRole('button', { name: /Alterar status/ }),
+    ).toHaveLength(0)
+    await expect(
+      canvas.getAllByLabelText(/^Prioridade/).length,
+    ).toBeGreaterThan(0)
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 export const Table: Story = {
   args: tableArgs,
 }
