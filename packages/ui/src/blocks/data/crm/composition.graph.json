@@ -7,19 +7,11 @@
       "from": "@tc96/ui/blocks/data/crm"
     },
     {
-      "id": "ActionBar",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionPagination",
+      "id": "CollectionView",
       "from": "@tc96/ui/patterns"
     },
     {
       "id": "CollectionSearchField",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettingsSection",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -39,14 +31,6 @@
       "from": "@tc96/ui/icon-frame"
     },
     {
-      "id": "CollectionToolbar",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "Badge",
-      "from": "@tc96/ui/badge"
-    },
-    {
       "id": "Alert",
       "from": "@tc96/ui/alert"
     },
@@ -58,13 +42,7 @@
   "edges": [
     {
       "parent": "Crm",
-      "child": "ActionBar",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Crm",
-      "child": "CollectionPagination",
+      "child": "CollectionView",
       "slot": "children",
       "cardinality": "one"
     },
@@ -73,12 +51,6 @@
       "child": "CollectionSearchField",
       "slot": "children",
       "cardinality": "one"
-    },
-    {
-      "parent": "Crm",
-      "child": "ViewSettingsSection",
-      "slot": "children",
-      "cardinality": "many"
     },
     {
       "parent": "Crm",
@@ -101,18 +73,6 @@
     {
       "parent": "Crm",
       "child": "IconFrame",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Crm",
-      "child": "CollectionToolbar",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Crm",
-      "child": "Badge",
       "slot": "children",
       "cardinality": "many"
     },

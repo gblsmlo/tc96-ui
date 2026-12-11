@@ -15,7 +15,7 @@ import {
   type ShellBreadcrumbItem,
   type ShellNavGroup,
 } from '@tc96/ui/blocks/application/shell/app-shell-inset-sidebar'
-import { Crm, type CrmLeadsProps } from '@tc96/ui/blocks/data/crm'
+import { Crm, type CrmLeadsProps, crmLeadsView } from '@tc96/ui/blocks/data/crm'
 import { Button } from '@tc96/ui/button'
 import { PageMain, type RecordPreviewValue } from '@tc96/ui/patterns'
 import { Stack } from '@tc96/ui/stack'
@@ -33,6 +33,9 @@ const navigation: ShellNavGroup[] = [
     label: 'CRM',
   },
 ]
+
+// extendCollectionView cannot remove `create` or `selection`: the page owns "Novo negócio" and selects nothing.
+const { create: _create, selection: _selection, ...dealsView } = crmLeadsView
 
 const breadcrumbs: ShellBreadcrumbItem[] = [
   { href: '#crm', label: 'CRM' },
@@ -56,8 +59,8 @@ export interface DealsTemplateProps {
     AppShellInsetSidebarProps,
     'breadcrumbs' | 'children' | 'navigation'
   >
-  /** Props of the deals board and table, without `onCreate` and `onOpen`, which the page owns. */
-  crm: Omit<CrmLeadsProps, 'onCreate' | 'onOpen'>
+  /** Props of the deals board and table, without the context and the definition, which the page owns; an `open` action opens the quick view and never reaches `onAction`. */
+  crm: Omit<CrmLeadsProps<typeof dealsView>, 'context' | 'definition'>
   /** Props of the quick view, without the open state, the record and the expand action, which the page owns. */
   preview: Omit<
     RecordPreview1Props<TaskRecordPreviewSchema>,
@@ -118,7 +121,15 @@ export function DealsTemplate({
           </Stack>
         }
       >
-        <Crm context="leads" {...crm} onOpen={setPreviewedId} />
+        <Crm
+          context="leads"
+          {...crm}
+          definition={dealsView}
+          onAction={(action) => {
+            if (action.type === 'open') setPreviewedId(action.id)
+            else crm.onAction?.(action)
+          }}
+        />
       </PageMain>
       <RecordPreview1
         {...preview}

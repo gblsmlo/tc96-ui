@@ -2,14 +2,11 @@ import type {
   CrmContactsCompany,
   CrmContactsOption,
   CrmContactsPerson,
-  CrmContactsSavedView,
   CrmContactsVariant,
   CrmLead,
   CrmLeadsOption,
   CrmLeadsPerson,
-  CrmLeadsSavedView,
   CrmLeadsStage,
-  CrmLeadsView,
 } from '@tc96/ui/blocks/data/crm'
 
 export const tags: CrmContactsOption[] = [
@@ -256,7 +253,7 @@ export const companies: CrmContactsCompany[] = [
   },
 ]
 
-export const savedViews: CrmContactsSavedView[] = [
+export const savedViews = [
   { id: 'view-1', label: 'Clientes VIP' },
   { id: 'view-2', label: 'Arquivados recentes' },
 ]
@@ -298,7 +295,7 @@ export const leadTags: CrmLeadsOption[] = [
   { id: 'parceiro', label: 'Parceiro' },
 ]
 
-export const leadSavedViews: CrmLeadsSavedView[] = [
+export const leadSavedViews = [
   { id: 'sv-quentes', label: 'Meus leads quentes' },
   { id: 'sv-propostas', label: 'Propostas em aberto' },
 ]
@@ -490,6 +487,6 @@ export const boardLeads = leads.filter(isOnTheBoard)
 
 export const stageValues = stageValuesOf(boardLeads)
 
-export const leadCounts: Partial<Record<CrmLeadsView, number>> = {
+export const leadCounts = {
   all: leads.filter((lead) => !lead.archived).length,
 }

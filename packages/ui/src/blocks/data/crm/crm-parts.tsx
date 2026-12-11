@@ -1,0 +1,116 @@
+'use client'
+
+import {
+  ArchiveIcon,
+  ArrowsLeftRightIcon,
+  BoxArrowUpIcon,
+  CircleIcon,
+  HandshakeIcon,
+  MegaphoneIcon,
+  ShapesIcon,
+  TagIcon,
+  UserIcon,
+} from '@phosphor-icons/react'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+import {
+  CrmCompaniesListRow,
+  CrmContactsDocumentCell,
+  CrmContactsEmailCell,
+  CrmContactsNameCell,
+  CrmContactsPhoneCell,
+  CrmContactsSearch,
+  CrmContactsSectorCell,
+  CrmContactsTagsCell,
+  CrmPeopleListRow,
+} from './crm-contacts-cells'
+import { crmCompaniesView, crmPeopleView } from './crm-contacts-view'
+import {
+  CrmLeadsBoardNotice,
+  CrmLeadsColumnHeader,
+  CrmLeadsContactCell,
+  CrmLeadsDeadlineCell,
+  CrmLeadsKanbanCard,
+  CrmLeadsNextActionCell,
+  CrmLeadsOriginCell,
+  CrmLeadsOwnerCell,
+  CrmLeadsStageCell,
+  CrmLeadsTagsCell,
+  CrmLeadsTitleCell,
+  CrmLeadsValueCell,
+} from './crm-leads-cells'
+import { crmLeadsView } from './crm-leads-view'
+import type { CrmContactsPartsOptions, CrmLeadsPartsOptions } from './types'
+
+const contactIcons = {
+  archive: ArchiveIcon,
+  archived: ArchiveIcon,
+  lead: HandshakeIcon,
+  tags: TagIcon,
+  unarchive: BoxArrowUpIcon,
+} as const
+
+export const crmPeopleParts = defineCollectionParts<
+  typeof crmPeopleView,
+  CrmContactsPartsOptions
+>(crmPeopleView, {
+  cells: {
+    name: CrmContactsNameCell,
+    email: CrmContactsEmailCell,
+    phone: CrmContactsPhoneCell,
+    document: CrmContactsDocumentCell,
+    tags: CrmContactsTagsCell,
+  },
+  icons: contactIcons,
+  options: { search: '' },
+  records: { list: CrmPeopleListRow },
+  slots: { toolbarStart: CrmContactsSearch },
+})
+
+export const crmCompaniesParts = defineCollectionParts<
+  typeof crmCompaniesView,
+  CrmContactsPartsOptions
+>(crmCompaniesView, {
+  cells: {
+    name: CrmContactsNameCell,
+    phone: CrmContactsPhoneCell,
+    document: CrmContactsDocumentCell,
+    sector: CrmContactsSectorCell,
+    tags: CrmContactsTagsCell,
+  },
+  icons: { ...contactIcons, sector: ShapesIcon },
+  options: { search: '' },
+  records: { list: CrmCompaniesListRow },
+  slots: { toolbarStart: CrmContactsSearch },
+})
+
+export const crmLeadsParts = defineCollectionParts<
+  typeof crmLeadsView,
+  CrmLeadsPartsOptions
+>(crmLeadsView, {
+  cells: {
+    title: CrmLeadsTitleCell,
+    contact: CrmLeadsContactCell,
+    stage: CrmLeadsStageCell,
+    origin: CrmLeadsOriginCell,
+    owner: CrmLeadsOwnerCell,
+    value: CrmLeadsValueCell,
+    nextAction: CrmLeadsNextActionCell,
+    nextActionAt: CrmLeadsDeadlineCell,
+    tags: CrmLeadsTagsCell,
+  },
+  icons: {
+    archive: ArchiveIcon,
+    archived: ArchiveIcon,
+    move: ArrowsLeftRightIcon,
+    origin: MegaphoneIcon,
+    owner: UserIcon,
+    stage: CircleIcon,
+    tags: TagIcon,
+  },
+  options: { boardHasMore: false, currency: 'BRL', stages: [] },
+  records: { kanban: CrmLeadsKanbanCard },
+  slots: {
+    beforeRecords: CrmLeadsBoardNotice,
+    kanbanGroup: CrmLeadsColumnHeader,
+  },
+})
