@@ -88,6 +88,21 @@ export interface CollectionViewKanbanGroupProps<D, TOptions = undefined>
   }
 }
 
+export interface CollectionViewTableGroupProps<D, TOptions = undefined>
+  extends CollectionViewSlotProps<D, TOptions> {
+  /** The group row: its grouping, its option id, its title and the records on the page that hold that option. Records without a value join the group drawn before them and get no row of their own, so `value` is never `null`. */
+  group: {
+    readonly groupBy: CollectionViewGroupIds<D>
+    readonly value: string
+    readonly label: string
+    readonly records: readonly CollectionViewRecordOf<D>[]
+  }
+  /** The column whose cell of the group row this renders. */
+  column: CollectionViewColumnIds<D>
+}
+
+type TableLayout = 'datagrid' | 'datatable'
+
 export type CollectionViewCell<D, TOptions = undefined> = ComponentType<
   CollectionViewCellProps<D, TOptions>
 >
@@ -121,7 +136,17 @@ export type CollectionViewPartsInput<D, TOptions = undefined> = {
           CollectionViewKanbanGroupProps<D, TOptions>
         >
       }
-    : { readonly kanbanGroup?: never })
+    : { readonly kanbanGroup?: never }) &
+    ([CollectionViewLayoutIds<D> & TableLayout] extends [never]
+      ? { readonly tableGroup?: never }
+      : [CollectionViewGroupIds<D>] extends [never]
+        ? { readonly tableGroup?: never }
+        : {
+            /** Rendered in the group row of the table and the data grid, once per column after the one holding the group's title. */
+            readonly tableGroup?: ComponentType<
+              CollectionViewTableGroupProps<D, TOptions>
+            >
+          })
 } & ([CollectionViewLayoutIds<D> & RendererLayout] extends [never]
   ? { readonly records?: never }
   : {

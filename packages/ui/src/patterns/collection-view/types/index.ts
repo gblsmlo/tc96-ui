@@ -61,6 +61,7 @@ export type {
   CollectionViewRun,
   CollectionViewSlot,
   CollectionViewSlotProps,
+  CollectionViewTableGroupProps,
 } from './parts'
 export type {
   CollectionViewAction,

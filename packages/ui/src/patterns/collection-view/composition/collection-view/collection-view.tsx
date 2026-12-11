@@ -76,6 +76,7 @@ import type {
   CollectionViewRun,
   CollectionViewSlot,
   CollectionViewSlotProps,
+  CollectionViewTableGroupProps,
 } from '../../types/parts'
 import type {
   CollectionViewAction,
@@ -103,7 +104,16 @@ interface LooseParts<D, TOptions> {
     readonly kanbanGroup?: ComponentType<
       CollectionViewKanbanGroupProps<D, TOptions>
     >
+    readonly tableGroup?: ComponentType<
+      CollectionViewTableGroupProps<D, TOptions>
+    >
   }
+}
+
+interface TableGroupCellContext<TRow> {
+  readonly column: { readonly id: string }
+  readonly group: string
+  readonly rows: readonly { readonly original: TRow }[]
 }
 
 type AddedActionHandlers = Readonly<
@@ -554,6 +564,42 @@ export function CollectionView<
             />
           )
         }
+  const TableGroup = partSlots?.tableGroup
+  const renderTableGroupCell =
+    TableGroup === undefined || groupBy === null || groupField === undefined
+      ? undefined
+      : ({
+          column,
+          group,
+          rows: groupRows,
+        }: TableGroupCellContext<CollectionViewRow<D>>) => {
+          if (!descriptions.some(({ id }) => id === column.id)) return null
+          const groupRecords = groupRows.map((row) => row.original)
+          const first = groupRecords[0]
+          return (
+            <TableGroup
+              {...slotProps}
+              column={
+                column.id as CollectionViewTableGroupProps<
+                  D,
+                  TOptions
+                >['column']
+              }
+              group={{
+                groupBy: groupBy as CollectionViewTableGroupProps<
+                  D,
+                  TOptions
+                >['group']['groupBy'],
+                label: group,
+                records: groupRecords,
+                value:
+                  first === undefined
+                    ? (groupLabels?.idOf(group) ?? group)
+                    : String(recordField(first, groupField)),
+              }}
+            />
+          )
+        }
   const renderSlot = (name: CollectionViewSlot): ReactNode => {
     const Part = partSlots?.[name]
     const extra = slots?.[name]
@@ -619,6 +665,7 @@ export function CollectionView<
     loadingLabel: resolved.loading,
     onCollapsedGroupIdsChange:
       groupLabels === null ? undefined : changeCollapsedGroups,
+    renderGroupCell: renderTableGroupCell,
     selectionActions: selectionBar,
   }
   const named =
