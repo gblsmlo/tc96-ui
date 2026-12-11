@@ -7,51 +7,11 @@
       "from": "@tc96/ui/blocks/data/revenue"
     },
     {
-      "id": "ActionBar",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionToolbarDescription",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionToolbarHeading",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionToolbarTitle",
+      "id": "CollectionView",
       "from": "@tc96/ui/patterns"
     },
     {
       "id": "DataGridConditionFilters",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridDensitySubmenu",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridPagination",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridSortSubmenu",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataTable",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataTableColumnsSubmenu",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettings",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettingsSection",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -67,20 +27,14 @@
       "from": "@tc96/ui/icon-frame"
     },
     {
-      "id": "DataGridSearch",
-      "from": "@tc96/ui/patterns"
+      "id": "Input",
+      "from": "@tc96/ui/input"
     }
   ],
   "edges": [
     {
       "parent": "Revenue",
-      "child": "ActionBar",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Revenue",
-      "child": "CollectionToolbarHeading",
+      "child": "CollectionView",
       "slot": "children",
       "cardinality": "one"
     },
@@ -92,79 +46,25 @@
     },
     {
       "parent": "Revenue",
-      "child": "DataGridDensitySubmenu",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Revenue",
-      "child": "DataGridPagination",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Revenue",
-      "child": "DataGridSortSubmenu",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Revenue",
-      "child": "DataTable",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Revenue",
-      "child": "DataTableColumnsSubmenu",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Revenue",
-      "child": "ViewSettings",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Revenue",
       "child": "Avatar",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Revenue",
-      "child": "Button",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Revenue",
-      "child": "IconFrame",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CollectionToolbarHeading",
-      "child": "CollectionToolbarDescription",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CollectionToolbarHeading",
-      "child": "CollectionToolbarTitle",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "ViewSettings",
-      "child": "ViewSettingsSection",
       "slot": "children",
       "cardinality": "many"
     },
     {
       "parent": "Revenue",
-      "child": "DataGridSearch",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Revenue",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Revenue",
+      "child": "Input",
       "slot": "children",
       "cardinality": "one"
     }

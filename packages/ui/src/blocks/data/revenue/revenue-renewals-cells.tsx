@@ -1,18 +1,68 @@
+'use client'
+
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/ui/avatar'
 import { getInitials } from '@tc96/ui/helpers/initials'
 import { IconFrame } from '@tc96/ui/icon-frame'
-import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
-import { cn } from '@tc96/utils'
-import { DataSelect } from '../shared/properties/data-properties'
-import type { TableFormatter } from '../shared/table/format'
+import {
+  definePriorityAppearance,
+  defineStatusAppearance,
+} from '@tc96/ui/lib/vocabulary'
 import type {
-  RevenueRenewal,
+  CollectionViewCellProps,
+  CollectionViewSlotProps,
+} from '@tc96/ui/patterns/collection-view/parts'
+import {
+  type DataGridConditionFilterField,
+  DataGridConditionFilters,
+} from '@tc96/ui/patterns/data-grid/components/data-grid-condition-filters'
+import type { DataGridConditionField } from '@tc96/ui/patterns/data-grid/lib/data-grid-conditions'
+import { cn } from '@tc96/utils'
+import {
+  DataSelect,
+  dataSelectOptions,
+} from '../shared/properties/data-properties'
+import { fillRevenueText } from './revenue-format'
+import {
+  revenueRenewalsRisks,
+  revenueRenewalsSegments,
+  revenueRenewalsStages,
+} from './revenue-renewals-options'
+import type { revenueRenewalsView } from './revenue-renewals-view'
+import type {
   RevenueRenewalsHealth,
-  RevenueRenewalsLabels,
+  RevenueRenewalsPartsOptions,
   RevenueRenewalsRisk,
   RevenueRenewalsStage,
   RevenueRenewalsUrgency,
 } from './types'
+
+type RenewalsView = typeof revenueRenewalsView
+
+export type RevenueRenewalsCellProps = CollectionViewCellProps<
+  RenewalsView,
+  RevenueRenewalsPartsOptions
+>
+
+type RenewalsSlotProps = CollectionViewSlotProps<
+  RenewalsView,
+  RevenueRenewalsPartsOptions
+>
+
+export const revenueRenewalsStageAppearance =
+  defineStatusAppearance<RevenueRenewalsStage>({
+    'commercial-review': 'in-review',
+    'legal-review': 'in-review',
+    preparing: 'todo',
+    signed: 'done',
+  })
+
+export const revenueRenewalsRiskAppearance =
+  definePriorityAppearance<RevenueRenewalsRisk>({
+    critical: 'urgent',
+    high: 'high',
+    low: 'low',
+    medium: 'medium',
+  })
 
 const selectedText = 'in-data-[state=selected]:text-foreground'
 
@@ -22,17 +72,10 @@ const healthBars = {
   watchlist: 'bg-warning',
 } as const satisfies Record<RevenueRenewalsHealth, string>
 
-export const revenueRenewalsRiskRank = {
-  critical: 3,
-  high: 2,
-  low: 0,
-  medium: 1,
-} as const satisfies Record<RevenueRenewalsRisk, number>
-
-export const healthLevel = (health: number): RevenueRenewalsHealth =>
+const revenueRenewalsHealthLevel = (health: number): RevenueRenewalsHealth =>
   health < 0.55 ? 'at-risk' : health < 0.75 ? 'watchlist' : 'healthy'
 
-export const urgencyOf = (days: number): RevenueRenewalsUrgency =>
+const revenueRenewalsUrgencyOf = (days: number): RevenueRenewalsUrgency =>
   days < 0 ? 'overdue' : days <= 30 ? 'soon' : 'later'
 
 const dueTone = (days: number) =>
@@ -42,17 +85,12 @@ const dueTone = (days: number) =>
       ? 'text-warning-foreground'
       : 'text-foreground'
 
-/** Cell with the logo or initial, the name and the owner of an account. */
-export function AccountCell({
-  labels,
-  renewal,
-}: Readonly<{
-  /** Resolved texts of the block, with every key present. */
-  labels: RevenueRenewalsLabels
-  /** The renewal row the cell renders. */
-  renewal: RevenueRenewal
-}>) {
-  const { account, owner } = renewal
+/** The logo or initial, the name, the owner and the segment of the account. */
+export function RevenueRenewalsAccountCell({
+  record,
+  texts,
+}: RevenueRenewalsCellProps) {
+  const { account, owner } = record
 
   return (
     <div className="flex min-w-0 items-center gap-3">
@@ -80,75 +118,54 @@ export function AccountCell({
           </span>
           <span className="truncate">{owner.label}</span>
           <span aria-hidden="true">·</span>
-          <span className="truncate">{labels.segments[account.segment]}</span>
+          <span className="truncate">{texts.segments[account.segment]}</span>
         </span>
       </span>
     </div>
   )
 }
 
-/**
- * Cell with how long is left to the renewal, tinted by urgency, and the renewal
- * date.
- */
-export function RenewalCell({
-  formatter,
-  labels,
-  renewal,
-}: Readonly<{
-  /**
-   * Formatter for numbers, currency, percentages and dates, built from `locale`
-   * and `currency`.
-   */
-  formatter: TableFormatter
-  /** Resolved texts of the block, with every key present. */
-  labels: RevenueRenewalsLabels
-  /** The renewal row the cell renders. */
-  renewal: RevenueRenewal
-}>) {
-  const urgency = urgencyOf(renewal.dueInDays)
+/** How long is left to the renewal, tinted by urgency, over the renewal date. */
+export function RevenueRenewalsRenewalCell({
+  options,
+  record,
+  texts,
+}: RevenueRenewalsCellProps) {
+  const urgency = revenueRenewalsUrgencyOf(record.dueInDays)
 
   return (
     <span className="grid min-w-0 gap-0.5">
       <span
         className={cn(
           'truncate font-medium',
-          dueTone(renewal.dueInDays),
+          dueTone(record.dueInDays),
           selectedText,
         )}
         data-urgency={urgency}
       >
-        {labels.due(urgency, renewal.dueInDays)}
+        {fillRevenueText(texts.due[urgency], {
+          days: Math.abs(record.dueInDays),
+        })}
       </span>
       <span className="truncate text-muted-foreground tabular-nums">
-        {formatter.date(renewal.renewalDate)}
+        {options.format.date(record.renewalDate)}
       </span>
     </span>
   )
 }
 
-/** Cell with the annual recurring revenue of a renewal and its upside. */
-export function ArrCell({
-  formatter,
-  labels,
-  renewal,
-}: Readonly<{
-  /**
-   * Formatter for numbers, currency, percentages and dates, built from `locale`
-   * and `currency`.
-   */
-  formatter: TableFormatter
-  /** Resolved texts of the block, with every key present. */
-  labels: RevenueRenewalsLabels
-  /** The renewal row the cell renders. */
-  renewal: RevenueRenewal
-}>) {
-  const hasUpside = renewal.upside > 0
+/** The annual recurring revenue of the renewal over its upside. */
+export function RevenueRenewalsArrCell({
+  options,
+  record,
+  texts,
+}: RevenueRenewalsCellProps) {
+  const hasUpside = record.upside > 0
 
   return (
     <span className="grid min-w-0 gap-0.5">
       <span className="font-medium tabular-nums">
-        {formatter.money(renewal.arr)}
+        {options.format.money(record.arr)}
       </span>
       <span
         className={cn(
@@ -159,30 +176,22 @@ export function ArrCell({
         )}
         data-upside={hasUpside ? 'positive' : 'none'}
       >
-        {labels.upside(formatter.money(renewal.upside))}
+        {fillRevenueText(texts.upside, {
+          amount: options.format.money(record.upside),
+        })}
       </span>
     </span>
   )
 }
 
-/** Cell with the account health as a percentage and a bar. */
-export function HealthCell({
-  formatter,
-  health,
-  labels,
-}: Readonly<{
-  /**
-   * Formatter for numbers, currency, percentages and dates, built from `locale`
-   * and `currency`.
-   */
-  formatter: TableFormatter
-  /** Account health as a ratio from 0 to 1. */
-  health: number
-  /** Resolved texts of the block, with every key present. */
-  labels: RevenueRenewalsLabels
-}>) {
-  const level = healthLevel(health)
-  const percent = formatter.percent(health)
+/** The account health as a percentage and a bar. */
+export function RevenueRenewalsHealthCell({
+  options,
+  record,
+  texts,
+}: RevenueRenewalsCellProps) {
+  const level = revenueRenewalsHealthLevel(record.health)
+  const percent = options.format.percent(record.health)
 
   return (
     <div className="grid min-w-0 gap-1" data-health={level}>
@@ -190,61 +199,133 @@ export function HealthCell({
         <span className="block h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-muted">
           <span
             className={cn('block h-full rounded-full', healthBars[level])}
-            style={{ width: `${Math.min(Math.max(health, 0), 1) * 100}%` }}
+            style={{
+              width: `${Math.min(Math.max(record.health, 0), 1) * 100}%`,
+            }}
           />
         </span>
         <span className="text-muted-foreground tabular-nums">{percent}</span>
       </div>
       <span aria-hidden="true" className="text-muted-foreground">
-        {labels.health[level]}
+        {texts.health[level]}
       </span>
       <span className="sr-only">
-        {labels.healthScore(percent, labels.health[level])}
+        {fillRevenueText(texts.healthScore, {
+          level: texts.health[level],
+          percent,
+        })}
       </span>
     </div>
   )
 }
 
-/** Read-only select that shows the pipeline stage of a renewal. */
-export function StageCell({
+/** The pipeline stage of the renewal as a read-only status. */
+export function RevenueRenewalsStageCell({
   labels,
-  options,
-  stage,
-}: Readonly<{
-  /** Resolved texts of the block, with every key present. */
-  labels: RevenueRenewalsLabels
-  /** The options the select offers, with their labels and tones. */
-  options: readonly PropertyOption[]
-  /** Pipeline stage of the renewal. */
-  stage: RevenueRenewalsStage
-}>) {
+  record,
+  texts,
+}: RevenueRenewalsCellProps) {
   return (
     <DataSelect
       ariaLabel={labels.columns.stage}
-      options={options}
-      value={stage}
+      options={dataSelectOptions(
+        revenueRenewalsStages,
+        texts.stages,
+        revenueRenewalsStageAppearance,
+      )}
+      value={record.stage}
     />
   )
 }
 
-/** Read-only select that shows the risk level of a renewal. */
-export function RiskCell({
+/** The risk level of the renewal as a read-only priority. */
+export function RevenueRenewalsRiskCell({
   labels,
-  options,
-  risk,
-}: Readonly<{
-  /** Resolved texts of the block, with every key present. */
-  labels: RevenueRenewalsLabels
-  /** The options the select offers, with their labels and tones. */
-  options: readonly PropertyOption[]
-  /** Risk level of the renewal. */
-  risk: RevenueRenewalsRisk
-}>) {
+  record,
+  texts,
+}: RevenueRenewalsCellProps) {
   return (
     <DataSelect
       ariaLabel={labels.columns.risk}
-      options={options}
-      value={risk}
+      options={dataSelectOptions(
+        revenueRenewalsRisks,
+        texts.risks,
+        revenueRenewalsRiskAppearance,
+      )}
+      value={record.risk}
+    />
+  )
+}
+
+/** The condition chips above the table, drawn only when `options.conditions` is set: Filtros, one chip per condition and Limpar filtros, each change reporting the `conditions` event with the whole next list. */
+export function RevenueRenewalsConditions({
+  options,
+  report,
+  texts,
+}: RenewalsSlotProps) {
+  const { conditions, format, owners } = options
+  if (conditions === undefined) return null
+  const { fields: names } = texts
+  const optionsOf = (
+    ids: readonly string[],
+    labelOf: Readonly<Record<string, string>>,
+  ) => ids.map((id) => ({ label: labelOf[id] ?? id, value: id }))
+  const fields: DataGridConditionFilterField[] = [
+    { columnId: 'account', kind: 'text', label: names.account },
+    {
+      columnId: 'owner',
+      kind: 'option',
+      label: names.owner,
+      options: owners.map((owner) => ({ label: owner.label, value: owner.id })),
+    },
+    {
+      columnId: 'segment',
+      kind: 'option',
+      label: names.segment,
+      options: optionsOf(revenueRenewalsSegments, texts.segments),
+    },
+    {
+      columnId: 'stage',
+      kind: 'option',
+      label: names.stage,
+      options: optionsOf(revenueRenewalsStages, texts.stages),
+    },
+    {
+      columnId: 'risk',
+      kind: 'option',
+      label: names.risk,
+      options: optionsOf(revenueRenewalsRisks, texts.risks),
+    },
+    { columnId: 'arr', kind: 'number', label: names.arr },
+    { columnId: 'health', kind: 'number', label: names.health },
+    { columnId: 'renewal', kind: 'date', label: names.renewal },
+  ]
+  const formatValue = (field: DataGridConditionField, value: string) => {
+    if (field.columnId === 'arr') return format.money(Number(value))
+    if (field.columnId === 'renewal') return format.date(value)
+    return (
+      field.options?.find((option) => option.value === value)?.label ?? value
+    )
+  }
+  const chips = texts.conditions
+  const withField = (template: string) => (field: string) =>
+    fillRevenueText(template, { field })
+
+  return (
+    <DataGridConditionFilters
+      conditions={conditions}
+      fields={fields}
+      formatValue={formatValue}
+      labels={{
+        ...chips,
+        condition: withField(chips.condition),
+        conditionActions: withField(chips.conditionActions),
+        editValue: withField(chips.editValue),
+      }}
+      onConditionsChange={(next) =>
+        report({ event: 'conditions', payload: next, type: 'event' })
+      }
+      operatorLabels={texts.operators}
     />
   )
 }
