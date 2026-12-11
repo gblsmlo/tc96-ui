@@ -1,14 +1,23 @@
 import { ArrowRightIcon } from '@phosphor-icons/react'
 import type { PropertyIcon } from '@tc96/ui/patterns/properties/core'
 import type { SVGProps } from 'react'
-import type { FinanceAccountOption } from './contexts/definition'
 import { financeAccountTypeIcons, financeAccountTypes } from './finance-options'
 import type {
   FinanceAccount,
   FinanceAccountType,
   FinanceDirection,
-  FinanceLabels,
+  FinanceOption,
 } from './types'
+
+/** The texts the account parts read from a finance definition. */
+export interface FinanceAccountTexts {
+  accountTypes: Readonly<Record<FinanceAccountType, string>>
+  transferAccounts: string
+}
+
+export interface FinanceAccountOption extends FinanceOption {
+  icon?: PropertyIcon
+}
 
 export const financeAccountTypeOf = (
   type: string | null | undefined,
@@ -53,12 +62,12 @@ export function financeAccountsFor(
 
 export function financeAccountOptions(
   accounts: readonly FinanceAccount[],
-  labels: FinanceLabels,
+  texts: FinanceAccountTexts,
 ): FinanceAccountOption[] {
   return accounts.map((account) => {
     const type = financeAccountTypeOf(account.type)
     return {
-      icon: accountIconOf(type, labels.accountTypes[type]),
+      icon: accountIconOf(type, texts.accountTypes[type]),
       id: account.id,
       label: account.label,
     }
@@ -67,11 +76,11 @@ export function financeAccountOptions(
 
 /** Renders the account mark of a `Finance` record. Takes prepared values and never fetches. */
 export function FinanceAccountMark({
-  labels,
+  texts,
   type,
 }: Readonly<{
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: FinanceLabels
+  /** The texts of the finance definition on screen. */
+  texts: FinanceAccountTexts
   /** The type of the record. */
   type: string | null | undefined
 }>) {
@@ -79,7 +88,7 @@ export function FinanceAccountMark({
   return (
     <FinanceAccountTypeIcon
       className="size-4 shrink-0 text-muted-foreground"
-      label={labels.accountTypes[known]}
+      label={texts.accountTypes[known]}
       type={known}
     />
   )
@@ -88,20 +97,20 @@ export function FinanceAccountMark({
 /** Renders the account text part of `Finance`. Takes prepared data through props; it never fetches or persists. */
 export function FinanceAccountText({
   label,
-  labels,
+  texts,
   type,
 }: Readonly<{
   /** Accessible name of the element. */
   label: string | null
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: FinanceLabels
+  /** The texts of the finance definition on screen. */
+  texts: FinanceAccountTexts
   /** The type of the record. */
   type: string | null | undefined
 }>) {
   if (label === null || label === '') return null
   return (
     <span className="flex min-w-0 items-center gap-1.5" title={label}>
-      <FinanceAccountMark labels={labels} type={type} />
+      <FinanceAccountMark texts={texts} type={type} />
       <span className="truncate">{label}</span>
     </span>
   )
@@ -115,17 +124,19 @@ interface TransferEnd {
 /** Renders the transfer accounts part of `Finance`. Takes prepared data through props; it never fetches or persists. */
 export function FinanceTransferAccounts({
   from,
-  labels,
+  texts,
   to,
 }: Readonly<{
   /** Id of the source account. */
   from: TransferEnd
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: FinanceLabels
+  /** The texts of the finance definition on screen. */
+  texts: FinanceAccountTexts
   /** Id of the destination account. */
   to: TransferEnd
 }>) {
-  const name = labels.transferAccounts(from.label, to.label)
+  const name = texts.transferAccounts
+    .replace('{from}', from.label)
+    .replace('{to}', to.label)
   return (
     <fieldset
       aria-label={name}
@@ -133,12 +144,12 @@ export function FinanceTransferAccounts({
       title={name}
     >
       {from.type === null ? null : (
-        <FinanceAccountMark labels={labels} type={from.type} />
+        <FinanceAccountMark texts={texts} type={from.type} />
       )}
       <span className="truncate">{from.label}</span>
       <ArrowRightIcon aria-hidden="true" className="size-3.5 shrink-0" />
       {to.type === null ? null : (
-        <FinanceAccountMark labels={labels} type={to.type} />
+        <FinanceAccountMark texts={texts} type={to.type} />
       )}
       <span className="truncate">{to.label}</span>
     </fieldset>
