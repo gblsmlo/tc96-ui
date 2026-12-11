@@ -1,6 +1,6 @@
-import type {
-  InventoryProduct,
-  InventoryRowAction,
+import {
+  type InventoryProduct,
+  inventoryRowOf,
 } from '@tc96/ui/blocks/data/inventory'
 
 export const products: InventoryProduct[] = [
@@ -66,8 +66,4 @@ export const products: InventoryProduct[] = [
   },
 ]
 
-export const rowActions: InventoryRowAction[] = [
-  { id: 'edit', label: 'Editar detalhes' },
-  { id: 'duplicate', label: 'Duplicar' },
-  { destructive: true, id: 'archive', label: 'Arquivar' },
-]
+export const rows = products.map((product) => inventoryRowOf(product))

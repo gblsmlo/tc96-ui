@@ -1,88 +1,71 @@
-import { DotsThreeIcon, WarningIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
-import { DataTableCell } from '@tc96/ui/patterns/data-table/data-table-cell'
-import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
+import { WarningIcon } from '@phosphor-icons/react'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
+import { EditableInputCell } from '@tc96/ui/patterns/collection/shared/components/editable-input-cell'
+import type { CollectionViewCellProps } from '@tc96/ui/patterns/collection-view/parts'
 import { Switch } from '@tc96/ui/switch'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
-import { DataSelect } from '../shared/properties/data-properties'
+import {
+  DataSelect,
+  dataSelectOptions,
+} from '../shared/properties/data-properties'
+import { parseStock } from './edit-values'
+import { inventoryStatuses } from './inventory-options'
+import type { inventoryView } from './inventory-view'
 import type {
-  InventoryLabels,
-  InventoryProduct,
-  InventoryRowAction,
+  InventoryEditableField,
+  InventoryPartsOptions,
   InventoryStatus,
 } from './types'
 
-export interface InventoryRow extends InventoryProduct {
-  saved: InventoryProduct
-}
+/** The props every cell of `inventoryParts` receives. */
+export type InventoryCellProps = CollectionViewCellProps<
+  typeof inventoryView,
+  InventoryPartsOptions
+>
 
-type InventoryCellContext = Parameters<
-  typeof DataTableCell<InventoryRow>
->[0]['context']
+export const inventoryStatusAppearance =
+  defineStatusAppearance<InventoryStatus>({
+    active: 'in-progress',
+    archived: 'canceled',
+    draft: 'backlog',
+  })
 
-/** Renders the  part of `ProductCell`. Takes prepared data through props; it never fetches or persists. */
-export function ProductCell({
-  product,
-}: Readonly<{
-  /** The product of the row. */
-  product: InventoryRow
-}>) {
+/** The name and SKU of the product. */
+export function InventoryProductCell({ record }: InventoryCellProps) {
   return (
     <span className="grid min-w-0 gap-0.5">
-      <span className="truncate font-medium">{product.name}</span>
+      <span className="truncate font-medium">{record.name}</span>
       <span className="truncate font-mono text-muted-foreground">
-        {product.sku}
+        {record.sku}
       </span>
     </span>
   )
 }
 
-/** Renders the  part of `StatusCell`. Takes prepared data through props; it never fetches or persists. */
-export function StatusCell({
-  labels,
-  options,
-  status,
-}: Readonly<{
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: InventoryLabels
-  /** Options of the control as `{ id, label }` items. */
-  options: readonly PropertyOption[]
-  /** The status of the record. */
-  status: InventoryStatus
-}>) {
-  return (
-    <DataSelect
-      ariaLabel={labels.columns.status}
-      options={options}
-      value={status}
-    />
-  )
+/** The category of the product. */
+export function InventoryCategoryCell({ record }: InventoryCellProps) {
+  return <span className="truncate">{record.category}</span>
 }
 
-/** Renders the  part of `EditableNumberCell`. Takes prepared data through props; it never fetches or persists. */
-export function EditableNumberCell({
+function EditableNumberCell({
   adornment,
-  changed,
-  context,
-  editable,
-  labels,
-  text,
+  cell: { labels, record, report, texts },
+  field,
+  formatValue,
+  parse,
+  validate,
+  value,
 }: Readonly<{
-  /** Text shown beside the number, such as a unit. */
   adornment?: ReactNode
-  /** Marks the cell as changed from its saved value. */
-  changed: boolean
-  /** What the block or part is showing: the context of the record. */
-  context: InventoryCellContext
-  /** Lets the member change the value. */
-  editable: boolean
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: InventoryLabels
-  /** The text to show. */
-  text: string
+  cell: InventoryCellProps
+  field: InventoryEditableField
+  formatValue: (text: string) => string
+  parse: (text: string) => number | null
+  validate: (text: string) => string | undefined
+  value: string
 }>) {
+  const changed = record[field] !== record.saved[field]
   return (
     <div
       className={cn(
@@ -92,94 +75,126 @@ export function EditableNumberCell({
       data-changed={changed || undefined}
     >
       {adornment}
-      {editable ? (
-        <span className="min-w-0 flex-1">
-          <DataTableCell context={context} />
-        </span>
-      ) : (
-        <span className="px-1 tabular-nums">{text}</span>
-      )}
-      {changed ? <span className="sr-only">{labels.changed}</span> : null}
+      <span className="min-w-0 flex-1">
+        <EditableInputCell
+          alignClassName="text-end"
+          cellSelector='[data-slot="table-cell"]'
+          columnId={field}
+          meta={{
+            formatValue,
+            getCellError: () => record.errors?.[field],
+            label: labels.columns[field],
+            validate,
+          }}
+          numeric
+          onValueChange={({ value: text }) => {
+            const next = parse(text)
+            if (next !== null)
+              report({ field, id: record.id, type: 'edit', value: next })
+          }}
+          row={{ id: record.id, index: 0, original: record }}
+          slot="data-table-input-cell"
+          triggerAttribute="data-table-input-trigger"
+          value={value}
+        />
+      </span>
+      {changed ? <span className="sr-only">{texts.changed}</span> : null}
     </div>
   )
 }
 
-/** Renders the  part of `LowStockIcon`. Takes prepared data through props; it never fetches or persists. */
-export function LowStockIcon({
-  labels,
-}: Readonly<{
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: InventoryLabels
-}>) {
+/** The price, edited in place: a confirmed value reports `edit` on `price`. */
+export function InventoryPriceCell(cell: InventoryCellProps) {
+  const { format } = cell.options
+  const { texts } = cell
   return (
-    <span className="inline-flex shrink-0 items-center" data-low-stock="">
-      <WarningIcon
-        aria-hidden="true"
-        className="size-4 text-warning-foreground"
-      />
-      <span className="sr-only">{labels.lowStock}</span>
-    </span>
-  )
-}
-
-/** Renders the  part of `VisibleCell`. Takes prepared data through props; it never fetches or persists. */
-export function VisibleCell({
-  labels,
-  onVisibleChange,
-  product,
-}: Readonly<{
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: InventoryLabels
-  /** Called with the product id and the new storefront visibility when the user toggles the switch. */
-  onVisibleChange?: (productId: string, visible: boolean) => void
-  /** The product of the row. */
-  product: InventoryRow
-}>) {
-  return (
-    <Switch
-      aria-label={labels.visibleFor(product.name)}
-      checked={product.visible}
-      disabled={!onVisibleChange}
-      onCheckedChange={(checked) => onVisibleChange?.(product.id, checked)}
+    <EditableNumberCell
+      cell={cell}
+      field="price"
+      formatValue={(text) => {
+        const price = format.price.parse(text)
+        return price === null ? text : format.money(price)
+      }}
+      parse={format.price.parse}
+      validate={(text) => {
+        const price = format.price.parse(text)
+        if (price === null) return texts.priceInvalid
+        if (price < 0) return texts.priceNegative
+        return undefined
+      }}
+      value={format.price.format(cell.record.price)}
     />
   )
 }
 
-/** Renders the  part of `RowActionsCell`. Takes prepared data through props; it never fetches or persists. */
-export function RowActionsCell({
-  actions,
-  labels,
-  onRowAction,
-  product,
-}: Readonly<{
-  /** Actions rendered at the end of the row or toolbar. */
-  actions: InventoryRowAction[]
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
-  labels: InventoryLabels
-  /** Called with the action and the product when the user picks a row action. */
-  onRowAction: (actionId: string, productId: string) => void
-  /** The product of the row. */
-  product: InventoryRow
-}>) {
+/** The stock, edited in place, with the low stock warning below `options.lowStockThreshold`: a confirmed value reports `edit` on `stock`. */
+export function InventoryStockCell(cell: InventoryCellProps) {
+  const { format, lowStockThreshold } = cell.options
+  const { record, texts } = cell
   return (
-    <Menu>
-      <MenuTrigger
-        aria-label={labels.rowActionsFor(product.name)}
-        render={<Button size="icon-sm" variant="ghost" />}
-      >
-        <DotsThreeIcon aria-hidden="true" />
-      </MenuTrigger>
-      <MenuPopup align="end">
-        {actions.map((action) => (
-          <MenuItem
-            key={action.id}
-            onClick={() => onRowAction(action.id, product.id)}
-            variant={action.destructive ? 'destructive' : undefined}
-          >
-            {action.label}
-          </MenuItem>
-        ))}
-      </MenuPopup>
-    </Menu>
+    <EditableNumberCell
+      adornment={
+        record.stock < lowStockThreshold ? (
+          <span className="inline-flex shrink-0 items-center" data-low-stock="">
+            <WarningIcon
+              aria-hidden="true"
+              className="size-4 text-warning-foreground"
+            />
+            <span className="sr-only">{texts.lowStock}</span>
+          </span>
+        ) : undefined
+      }
+      cell={cell}
+      field="stock"
+      formatValue={(text) => {
+        const stock = parseStock(text)
+        return stock === null ? text : format.number(stock)
+      }}
+      parse={parseStock}
+      validate={(text) => {
+        const stock = parseStock(text)
+        if (stock === null) return texts.stockNotInteger
+        if (stock < 0) return texts.stockNegative
+        return undefined
+      }}
+      value={String(record.stock)}
+    />
+  )
+}
+
+/** The status of the product, read-only. */
+export function InventoryStatusCell({ labels, record }: InventoryCellProps) {
+  return (
+    <DataSelect
+      ariaLabel={labels.columns.status}
+      options={dataSelectOptions(
+        inventoryStatuses,
+        labels.options.status,
+        inventoryStatusAppearance,
+      )}
+      value={record.status}
+    />
+  )
+}
+
+/** The storefront visibility switch: a toggle reports `edit` on `visible`. */
+export function InventoryVisibleCell({
+  record,
+  report,
+  texts,
+}: InventoryCellProps) {
+  return (
+    <Switch
+      aria-label={texts.visibleFor.replace('{label}', record.name)}
+      checked={record.visible}
+      onCheckedChange={(visible) =>
+        report({
+          field: 'visible',
+          id: record.id,
+          type: 'edit',
+          value: visible,
+        })
+      }
+    />
   )
 }
