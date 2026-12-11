@@ -85,6 +85,8 @@ const extended = extendCollectionView(requestView, {
 type Extended = typeof extended
 
 const ExtendedCell: CollectionViewCell<Extended> = () => null
+const LabelledCell: CollectionViewCell<Extended> = ({ labels }) =>
+  labels.columns.office
 const extendedParts = defineCollectionParts(extended, {
   cells: { title: TextCell, status: TextCell, office: ExtendedCell },
 })
@@ -125,4 +127,15 @@ defineCollectionParts(requestView, { cells: { title: TextCell, status: TextCell,
 // @ts-expect-error the handlers are for the actions the extension added only
 const unknownHandler: CollectionViewProps<Extended> = { definition: extended, parts: extendedParts, records: [], actions: { archive: () => {}, nope: () => {} } }
 
-export { extendedProps, missingHandler, plainProps, unknownHandler }
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a cell reads the labels of the definition's own columns only
+const unknownLabel: CollectionViewCell<View> = ({ labels }) => labels.columns.office
+
+export {
+  extendedProps,
+  LabelledCell,
+  missingHandler,
+  plainProps,
+  unknownHandler,
+  unknownLabel,
+}

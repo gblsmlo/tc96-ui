@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 
+import type { CollectionViewLabelsOf } from './checks'
 import type {
   CollectionViewAddedActionIds,
   CollectionViewCatalogsOf,
@@ -10,6 +11,7 @@ import type {
   CollectionViewRecordOf,
   CollectionViewTextsOf,
   CollectionViewViewIds,
+  WidenText,
 } from './definition'
 import type {
   CollectionViewAction,
@@ -25,8 +27,14 @@ export type {
 
 export type CollectionViewIcon = ComponentType<{ className?: string }>
 
+type DefinitionLabels<D> = (D extends { readonly labels: infer L }
+  ? WidenText<L>
+  : unknown) &
+  CollectionViewLabelsOf<D>
+
 export interface CollectionViewCellProps<D, TOptions = undefined> {
   record: CollectionViewRecordOf<D>
+  labels: DefinitionLabels<D>
   texts: CollectionViewTextsOf<D>
   catalogs: CollectionViewCatalogsOf<D>
   icons: Readonly<Record<string, CollectionViewIcon | undefined>>
@@ -49,6 +57,7 @@ export interface CollectionViewRecordProps<D, TOptions = undefined>
 export interface CollectionViewSlotProps<D, TOptions = undefined> {
   state: CollectionViewStateOf<D>
   records: readonly CollectionViewRecordOf<D>[]
+  labels: DefinitionLabels<D>
   texts: CollectionViewTextsOf<D>
   catalogs: CollectionViewCatalogsOf<D>
   icons: Readonly<Record<string, CollectionViewIcon | undefined>>

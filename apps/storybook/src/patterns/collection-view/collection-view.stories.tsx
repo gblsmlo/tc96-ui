@@ -21,6 +21,7 @@ import {
   entriesParts,
   entriesView,
   entryCatalogs,
+  entryCells,
   entryCounts,
   groupedEntries,
   layoutsParts,
@@ -667,7 +668,7 @@ const createMenuView = defineCollectionView({
 })
 
 const createParts = {
-  cells: entriesParts.cells,
+  cells: entryCells,
   icons: entriesParts.icons,
 }
 
@@ -727,7 +728,7 @@ const sortedView = defineCollectionView({
 })
 
 const sortedParts = defineCollectionParts(sortedView, {
-  cells: entriesParts.cells,
+  cells: entryCells,
   icons: entriesParts.icons,
 })
 
@@ -760,6 +761,34 @@ export const GivenOrder: Story = {
     await closeMenus()
     await expect(onStateChange).toHaveBeenCalledTimes(1)
     await expectGivenOrder()
+  },
+}
+
+const labelledParts = defineCollectionParts(entriesView, {
+  cells: {
+    ...entriesParts.cells,
+    owner: ({ labels, record }) => (
+      <span>{`${labels.columns.owner}: ${record.owner}`}</span>
+    ),
+  },
+  icons: entriesParts.icons,
+  slots: { footer: ({ labels }) => <p>{labels.sorts.oldest}</p> },
+})
+
+export const PartsReadLabels: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { parts: labelledParts },
+  play: async ({ canvasElement }) => {
+    const rows = rowsOf(canvasElement)
+    await expect(rows).toHaveLength(entries.length)
+    for (const [index, entry] of entries.entries()) {
+      await expect(rows[index]).toHaveTextContent(
+        `${entriesView.labels.columns.owner}: ${entry.owner}`,
+      )
+    }
+    await expect(
+      within(canvasElement).getByText(entriesView.labels.sorts.oldest),
+    ).toBeVisible()
   },
 }
 

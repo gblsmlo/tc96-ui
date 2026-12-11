@@ -14,6 +14,7 @@ import type {
 import type {
   CollectionViewCatalogsOf,
   CollectionViewCell,
+  CollectionViewCellProps,
   CollectionViewIcon,
 } from '../types/parts'
 import type { CollectionViewAction } from '../types/state'
@@ -60,6 +61,10 @@ export function createCollectionViewColumns<
   CreateCollectionViewColumnsOptions<D, TOptions>
 >): DataTableColumnDef<CollectionViewRow<D>>[] {
   const resolved: CollectionViewTexts = texts
+  const labels = definition.labels as CollectionViewCellProps<
+    D,
+    TOptions
+  >['labels']
   const select = definition.selection
     ? [
         createDataTableSelectColumn<CollectionViewRow<D>>({
@@ -81,6 +86,7 @@ export function createCollectionViewColumns<
             <Cell
               catalogs={catalogs}
               icons={icons}
+              labels={labels}
               locale={locale}
               options={options}
               record={row.original}

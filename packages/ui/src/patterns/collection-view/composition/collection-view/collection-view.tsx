@@ -376,6 +376,10 @@ export function CollectionView<
     () => new Set(current.selectedIds),
     [current.selectedIds],
   )
+  const labels = definition.labels as CollectionViewSlotProps<
+    D,
+    TOptions
+  >['labels']
   const renderers = useMemo(() => {
     const renderWith =
       (Part: CollectionViewRecordRenderer<D, TOptions>) =>
@@ -385,6 +389,7 @@ export function CollectionView<
           <Part
             catalogs={catalogMap}
             icons={icons}
+            labels={labels}
             locale={locale}
             options={options as TOptions}
             record={record}
@@ -414,6 +419,7 @@ export function CollectionView<
     definition.selection,
     icons,
     keyField,
+    labels,
     locale,
     options,
     recordParts,
@@ -452,6 +458,7 @@ export function CollectionView<
   const slotProps: CollectionViewSlotProps<D, TOptions> = {
     catalogs: catalogMap,
     icons,
+    labels,
     locale,
     options: options as TOptions,
     records,

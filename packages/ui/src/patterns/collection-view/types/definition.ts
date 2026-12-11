@@ -254,7 +254,7 @@ export type CollectionViewEventsOf<D> = D extends { readonly events?: infer E }
           : never
       }
   : Record<never, never>
-type WidenText<T> = T extends string
+export type WidenText<T> = T extends string
   ? string
   : T extends object
     ? { readonly [K in keyof T]: WidenText<T[K]> }

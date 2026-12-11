@@ -99,7 +99,10 @@ export const entriesView = defineCollectionView({
   views: { all: true, items: ['unread', 'late'], saved: true },
 })
 
-type EntryCellProps = CollectionViewCellProps<typeof entriesView>
+type EntryCellProps = Pick<
+  CollectionViewCellProps<typeof entriesView>,
+  'catalogs' | 'locale' | 'record'
+>
 
 function TitleCell({ record }: EntryCellProps) {
   return <span className="truncate font-medium">{record.title}</span>
@@ -124,13 +127,15 @@ function DueCell({ locale, record }: EntryCellProps) {
   )
 }
 
+export const entryCells = {
+  area: AreaCell,
+  due: DueCell,
+  owner: OwnerCell,
+  title: TitleCell,
+}
+
 export const entriesParts = defineCollectionParts(entriesView, {
-  cells: {
-    area: AreaCell,
-    due: DueCell,
-    owner: OwnerCell,
-    title: TitleCell,
-  },
+  cells: entryCells,
   icons: {
     all: TrayIcon,
     late: ClockCountdownIcon,
