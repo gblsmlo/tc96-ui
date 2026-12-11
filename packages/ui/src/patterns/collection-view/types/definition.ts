@@ -173,7 +173,7 @@ export interface CollectionViewInput {
   readonly columns: readonly CollectionViewColumnInput[]
   readonly views?: {
     readonly all?: boolean
-    readonly items: readonly string[]
+    readonly items?: readonly string[]
     readonly saved?: boolean
   }
   readonly sorts?: readonly string[]
@@ -225,7 +225,7 @@ export type CollectionViewFilterIds<D> = KeysOf<D, 'filters'>
 export type CollectionViewGroupIds<D> = KeysOf<D, 'groupings'>
 export type CollectionViewActionIds<D> = KeysOf<D, 'actions'>
 export type CollectionViewViewIds<D> = D extends {
-  readonly views?: { readonly items: infer I }
+  readonly views?: { readonly items?: infer I }
 }
   ? IdsOfList<I>
   : never

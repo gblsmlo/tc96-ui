@@ -42,7 +42,7 @@ export const tasksView = defineCollectionView({
     label: 'title',
   },
   layouts: { list: true, kanban: { groupBy: 'status' }, datatable: true },
-  views: { all: true, items: [], saved: true },
+  views: { all: true, saved: true },
   columns: [
     { id: 'title', size: 360, loading: 'title' },
     { id: 'tags', size: 200, loading: 'badge', hideable: true, icon: 'tag' },

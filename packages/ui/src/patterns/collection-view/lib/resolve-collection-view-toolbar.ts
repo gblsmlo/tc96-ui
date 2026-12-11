@@ -32,7 +32,8 @@ function switcherOf(
 ): ViewSwitcherDefinition {
   const ids = collectionViewSwitcherIds
   const viewLabels = definition.labels.views
-  const fixedIds = views.all ? [ids.all, ...views.items] : views.items
+  const items = views.items ?? []
+  const fixedIds = views.all ? [ids.all, ...items] : items
   const fixed: ViewSwitcherGroup = {
     id: ids.fixedGroup,
     label: texts.viewList,

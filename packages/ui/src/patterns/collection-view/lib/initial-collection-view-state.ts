@@ -8,7 +8,7 @@ import type { CollectionViewState, CollectionViewStateOf } from '../types/state'
 function defaultView(definition: CollectionViewInput): string | null {
   const views = definition.views
   if (views === undefined || views.all) return null
-  return views.items[0] ?? null
+  return views.items?.[0] ?? null
 }
 
 export function initialCollectionViewState<const D extends CollectionViewInput>(
