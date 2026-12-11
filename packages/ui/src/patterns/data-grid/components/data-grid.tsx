@@ -113,11 +113,13 @@ export interface DataGridProps<TData extends RowData>
    * under their columns. The label and count go in the first navigable column.
    */
   renderGroupCell?: (context: DataGridGroupCellContext<TData>) => ReactNode
+  /** Name of a group in its row, from the key returned by `getRowGroup`. Defaults to the key. */
+  getGroupLabel?: (group: string) => string
   /**
-   * Accessible name of the group chevron. Defaults to `Expandir {group}` or
-   * `Recolher {group}`.
+   * Accessible name of the group chevron, from the group's name. Defaults to
+   * `Expandir {label}` or `Recolher {label}`.
    */
-  getGroupToggleLabel?: (group: string, collapsed: boolean) => string
+  getGroupToggleLabel?: (label: string, collapsed: boolean) => string
   /**
    * Texts of the column header menu and its trigger. Each one defaults to its
    * pt-BR text.
@@ -192,6 +194,7 @@ export function DataGrid<TData extends RowData>({
   defaultCollapsedGroupIds = NO_GROUPS,
   onCollapsedGroupIdsChange,
   renderGroupCell,
+  getGroupLabel,
   getGroupToggleLabel,
   columnMenuLabels,
   onRowMove,
@@ -440,6 +443,7 @@ export function DataGrid<TData extends RowData>({
             onToggleGroup={onToggleGroup}
             pageRowCount={model.pageRows.length}
             renderGroupCell={renderGroupCell}
+            getGroupLabel={getGroupLabel}
             getGroupToggleLabel={getGroupToggleLabel}
             selection={cellSelection.selection}
             totalSize={

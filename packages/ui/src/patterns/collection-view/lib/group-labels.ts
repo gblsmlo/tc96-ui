@@ -9,7 +9,6 @@ import { collectionViewOptionLabel } from './option-label'
 export interface CollectionViewGroupLabels {
   readonly optionIds: readonly string[]
   readonly labelOf: (groupId: string) => string
-  readonly idOf: (label: string) => string | undefined
 }
 
 function optionIdsOf(
@@ -50,15 +49,8 @@ export function collectionViewGroupLabels<const D extends CollectionViewInput>(
       catalogs,
       'grouping',
     )
-
-  const idsByLabel = new Map<string, string>()
-  for (const id of optionIds) {
-    const label = labelOf(id)
-    if (!idsByLabel.has(label)) idsByLabel.set(label, id)
-  }
   return {
     optionIds,
     labelOf,
-    idOf: (label) => idsByLabel.get(label),
   }
 }

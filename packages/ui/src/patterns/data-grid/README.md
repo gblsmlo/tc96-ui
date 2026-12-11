@@ -61,7 +61,8 @@ function Invoices({ invoices }: { invoices: Invoice[] }) {
 | `maxHeight` | viewport max height |
 | `getRowGroup` | group value per row; one group row per run of equal values |
 | `collapsedGroupIds`, `defaultCollapsedGroupIds`, `onCollapsedGroupIdsChange` | group collapse, controlled or not |
-| `renderGroupCell` | `({ group, count, collapsed, column, rows }) => ReactNode`; with it the group row renders a cell per column (label and count in the first data column) so subtotals align under their columns; `rows` are the group's rows on the page |
+| `getGroupLabel` | name of a group in its row and chevron, from its `getRowGroup` key; defaults to the key |
+| `renderGroupCell` | `({ group, label, count, collapsed, column, rows }) => ReactNode`; with it the group row renders a cell per column (label and count in the first data column) so subtotals align under their columns; `rows` are the group's rows on the page |
 | `getRowSelected` | marks extra rows as selected |
 | `onRowMove`, `rowDragAnnouncements` | drag reorder through a `createRowDragColumn` handle: `onRowMove({ rowId, fromIndex, toIndex, overRowId })` fires on drop and the consumer reorders `data`; off while grouped, sorted, loading or virtualized; `rowDragAnnouncements` carries the spoken texts |
 | `onEndReached`, `endReachedThreshold` | fires once per `data.length` when the last `endReachedThreshold` rows (default 5) are near the viewport end; works with or without `virtualize` |

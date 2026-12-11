@@ -1070,6 +1070,61 @@ export const ChevronCollapsesItsGroup: Story = {
   },
 }
 
+const regionCodes: Readonly<Record<string, string>> = {
+  América: 'am',
+  Europa: 'eu',
+  Ásia: 'as',
+}
+const regionNames: Readonly<Record<string, string>> = {
+  am: 'América',
+  eu: 'Europa',
+  as: 'Ásia',
+}
+const regionCodeOf = (account: Account) => regionCodes[account.region] ?? null
+const regionNameOf = (code: string) => regionNames[code] ?? code
+const onCodedCollapsedChange = fn()
+
+function AccountsByRegionCode() {
+  const { table } = useDataTable<Account>({
+    columns: groupsColumns,
+    data: accounts,
+    getRowId: (account) => account.id,
+  })
+
+  return (
+    <DataTable
+      aria-label="Contas por região"
+      getGroupLabel={regionNameOf}
+      getGroupToggleLabel={groupToggleLabel}
+      getRowGroup={regionCodeOf}
+      onCollapsedGroupIdsChange={onCodedCollapsedChange}
+      table={table}
+    />
+  )
+}
+
+export const GroupRowShowsTheNameOfItsKey: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <AccountsByRegionCode />,
+  play: async ({ canvasElement }) => {
+    onCodedCollapsedChange.mockClear()
+    const table = groupsTableOf(canvasElement)
+    const headers = within(table).getAllByRole('rowheader')
+    await expect(headers.map((header) => header.textContent)).toEqual([
+      'América2',
+      'Europa2',
+      'Ásia1',
+    ])
+    await userEvent.click(
+      within(table).getByRole('button', { name: 'Ocultar Europa' }),
+    )
+    await expect(onCodedCollapsedChange).toHaveBeenLastCalledWith(['eu'])
+    await expect(
+      within(table).getByRole('button', { name: 'Mostrar Europa' }),
+    ).toHaveAttribute('aria-expanded', 'false')
+  },
+}
+
 export const GroupCellsShowPerColumnSubtotals: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => <AccountsTable subtotals />,
