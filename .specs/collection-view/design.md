@@ -902,6 +902,36 @@ Decisão do dono, 2026-12-10 (#746): células, ícones e encaixes (slots) ficam 
 | Evento só do domínio | `events` na definição, reportado por uma célula, renderizador ou slot | `{ type: 'event', event, payload }` | documents (`upload`), agenda (`reschedule`, #763), support (`ruleMove`) |
 | Meta de coluna do layout | removida: seu único uso era `grow`, agora um membro da coluna | — | — |
 
+### 8.1 Rascunho e erro de uma célula editável (#770) (proposed)
+
+Uma célula editável muda um dado, e o dado é do consumidor (seção 7.1). O rascunho (o valor que a pessoa confirmou na célula e que ainda não foi salvo) e o erro da célula (a recusa do consumidor ou do servidor) são dados do consumidor e chegam à célula como **campos do registro** que ele passa em `records`, tipados por `record.type`. O pattern não guarda, não compara e não conta rascunhos. O Inventory de hoje já desenha assim (`inventory.tsx`: `products.map((product) => ({ ...product, ...drafts[product.id], saved: product }))`); o erro, hoje na prop `cellErrors`, passa a ser mais um campo:
+
+```ts
+type InventoryEditableField = 'price' | 'stock'
+
+interface InventoryRow extends InventoryProduct {
+  readonly saved: Pick<InventoryProduct, InventoryEditableField>
+  readonly errors?: { readonly [F in InventoryEditableField]?: string }
+}
+
+const inventoryView = defineCollectionView({
+  record: { type: collectionViewType<InventoryRow>(), key: 'id', label: 'name' },
+  edits: ['price', 'stock'],
+  // ...
+})
+```
+
+Um gesto, uma ação: a célula confirma o valor e reporta `report({ type: 'edit', id, field, value })`, com `field` um id de `edits` e `value` do tipo do campo no registro (`number` aqui; a célula converte o texto digitado). O consumidor guarda o rascunho e devolve `records` com o valor novo, ou devolve o registro com `errors[field]` quando recusa. Nenhuma mudança de estado: `onStateChange` não é chamado. O texto que a pessoa digita e ainda não confirmou, com a validação a cada tecla, é estado do campo dentro da célula e não sai dela. Salvar e descartar os rascunhos ficam no rodapé: `parts.slots.footer`, que reporta um `event` declarado em `events`, ou o `slots.footer` da tela quando a contagem passa da página na tela, porque o pattern recebe só uma página.
+
+| Canal | Por que sim ou não |
+| --- | --- |
+| campo do registro (escolhido) | já existe: `records` é do consumidor e cada célula já recebe `record`; tipado pelo registro e sem React; nada novo no formato |
+| estado (`state.drafts`, `state.errors`) | não: o estado é da tela, não dos dados. `savePreference` o grava, `resetSettings` o redefine e o hook o guarda quando não controlado, então o pattern passaria a guardar dados; e uma edição reportaria nos dois canais, contra a regra 1 da seção 7.2 |
+| opção do mapa de partes (`parts.options`) | não: o mapa de partes é declarado uma vez, no módulo; `options` são ajustes de apresentação, e uma opção que muda a cada edição recria as colunas da tabela inteira |
+| slot | não para a célula: um slot desenha uma vez por tela (ou por coluna do kanban), não por célula; serve ao rodapé de salvar e descartar |
+
+Estados ilegais: `edit.field` só aceita ids de `edits` e `value` só o tipo do campo, então o relato de um rascunho de campo não editável não compila; o consumidor tipa `errors` pela mesma união de `edits`, então um erro só existe para uma célula editável; e, como o pattern não guarda cópia do rascunho, não há duas fontes que possam divergir. A célula desenha o próprio editor; o campo de texto e número que as duas tabelas já usam (`collection/shared/components/editable-input-cell`) serve, com a mensagem de erro, `aria-invalid` e `data-invalid` na célula. A story `Patterns/CollectionView/DataGrid` (#770) mostra uma edição e uma edição recusada.
+
 ## 9. Mudar um domínio instalado sem editá-lo
 
 `extendCollectionView(view, { change, remove, add })` devolve uma definição nova e nunca altera a base (#751). Decisão do dono, 2026-12-10 (#746): "Os três: alterar, remover e acrescentar", com verbos separados e não um mapa único em que "id que existe altera, id novo acrescenta". Do dono também são os membros do exemplo dele: `change.columns`, `remove.columns`, `remove.filters`, `add.columns` (com `after`), `add.filters` e `add.actions`. Os outros membros são proposta do arquiteto (proposed):
