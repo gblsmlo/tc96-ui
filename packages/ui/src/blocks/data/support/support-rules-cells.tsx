@@ -1,6 +1,6 @@
 import {
+  ArrowCounterClockwiseIcon,
   ClockIcon,
-  DotsThreeIcon,
   FunnelSimpleIcon,
   LightningIcon,
   PulseIcon,
@@ -10,19 +10,29 @@ import {
   WarningIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
+import { formatAmount } from '@tc96/ui/helpers/format'
 import { IconFrame } from '@tc96/ui/icon-frame'
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
+import type {
+  CollectionViewCellProps,
+  CollectionViewSlotProps,
+} from '@tc96/ui/patterns/collection-view/parts'
 import { Switch } from '@tc96/ui/switch'
+import { ToolbarButton } from '@tc96/ui/toolbar'
 import { cn } from '@tc96/utils'
 import type { ComponentType } from 'react'
 import { DataSelect } from '../shared/properties/data-properties'
-import type { TableFormatter } from '../shared/table/format'
+import type { supportRulesView } from './support-rules-view'
 import type {
-  SupportRowAction,
-  SupportRule,
   SupportRuleIcon,
-  SupportRulesLabels,
+  SupportRuleRow,
+  SupportRulesPartsOptions,
 } from './types'
+
+/** The props every cell of `supportRulesParts` receives. */
+export type SupportRuleCellProps = CollectionViewCellProps<
+  typeof supportRulesView,
+  SupportRulesPartsOptions
+>
 
 const ruleIcons = {
   alert: WarningIcon,
@@ -35,200 +45,158 @@ const ruleIcons = {
   ComponentType<{ 'aria-hidden'?: 'true' }>
 >
 
-const tone = (rule: SupportRule) =>
+const tone = (rule: SupportRuleRow) =>
   rule.enabled ? 'text-foreground' : 'text-muted-foreground'
 
-/**
- * Cell with the position of a rule in the evaluation order; a disabled rule is
- * dimmed.
- */
-export function RankCell({
-  position,
-  rule,
-}: Readonly<{
-  /** Position of the rule in the evaluation order, starting at 1. */
-  position: number
-  /** The rule at this position; a disabled rule is dimmed. */
-  rule: SupportRule
-}>) {
+/** The position of the rule in the evaluation order; a disabled rule is dimmed. */
+export function SupportRankCell({ record }: SupportRuleCellProps) {
   return (
     <span
-      className={cn('tabular-nums', tone(rule))}
-      data-disabled={rule.enabled ? undefined : ''}
+      className={cn('tabular-nums', tone(record))}
+      data-disabled={record.enabled ? undefined : ''}
       data-slot="support-rule-rank"
     >
-      {position}
+      {record.position}
     </span>
   )
 }
 
-/** Cell with the icon, the name and the description of a rule. */
-export function RuleCell({
-  rule,
-}: Readonly<{
-  /** The rule whose name and description the cell shows. */
-  rule: SupportRule
-}>) {
-  const Icon = ruleIcons[rule.icon]
+/** The icon, the name and the description of the rule. */
+export function SupportRuleCell({ record }: SupportRuleCellProps) {
+  const Icon = ruleIcons[record.icon]
 
   return (
     <div
       className="flex min-w-0 items-center gap-3"
-      data-disabled={rule.enabled ? undefined : ''}
+      data-disabled={record.enabled ? undefined : ''}
     >
       <IconFrame shape="rounded" size="sm">
         <Icon aria-hidden="true" />
       </IconFrame>
       <span className="grid min-w-0 gap-0.5">
-        <span className={cn('truncate font-medium', tone(rule))}>
-          {rule.name}
+        <span className={cn('truncate font-medium', tone(record))}>
+          {record.name}
         </span>
         <span className="truncate text-muted-foreground">
-          {rule.description}
+          {record.description}
         </span>
       </span>
     </div>
   )
 }
 
-/** Read-only select that shows what a rule applies to. */
-export function ScopeCell({
-  ariaLabel,
-  rule,
-}: Readonly<{
-  /**
-   * Accessible name of the select, built from the column label and the rule name.
-   */
-  ariaLabel: string
-  /** The rule whose scope the select shows. */
-  rule: SupportRule
-}>) {
-  const { label, tone = 'neutral' } = rule.scope
+/** What the rule applies to, read-only; a disabled rule shows it neutral. */
+export function SupportScopeCell({ labels, record }: SupportRuleCellProps) {
+  const { label, tone: scopeTone = 'neutral' } = record.scope
 
   return (
     <DataSelect
-      ariaLabel={ariaLabel}
-      options={[{ label, tone: rule.enabled ? tone : 'neutral', value: label }]}
+      ariaLabel={labels.columns.scope}
+      options={[
+        { label, tone: record.enabled ? scopeTone : 'neutral', value: label },
+      ]}
       value={label}
     />
   )
 }
 
-/** Cell with the condition or the effect of a rule, with its icon. */
-export function ClauseCell({
-  kind,
-  rule,
+function Clause({
+  icon: Icon,
+  record,
+  text,
 }: Readonly<{
-  /** Which side of the rule the cell shows: its condition or its effect. */
-  kind: 'condition' | 'effect'
-  /** The rule whose clause the cell shows. */
-  rule: SupportRule
+  icon: ComponentType<{ 'aria-hidden': 'true'; className: string }>
+  record: SupportRuleRow
+  text: string
 }>) {
-  const Icon = kind === 'condition' ? FunnelSimpleIcon : LightningIcon
-
   return (
-    <span className={cn('flex min-w-0 items-center gap-1.5', tone(rule))}>
+    <span className={cn('flex min-w-0 items-center gap-1.5', tone(record))}>
       <Icon aria-hidden="true" className="size-4 shrink-0" />
-      <span className="truncate">{rule[kind]}</span>
+      <span className="truncate">{text}</span>
     </span>
   )
 }
 
-/** Cell with how many records the rule matched. */
-export function MatchesCell({
-  formatter,
-  labels,
-  rule,
-}: Readonly<{
-  /**
-   * Formatter for numbers, currency, percentages and dates, built from `locale`
-   * and `currency`.
-   */
-  formatter: TableFormatter
-  /** Resolved texts of the block, with every key present. */
-  labels: SupportRulesLabels
-  /** The rule whose match count the cell shows. */
-  rule: SupportRule
-}>) {
-  const matches = formatter.number(rule.matches)
+/** The condition of the rule. */
+export function SupportConditionCell({ record }: SupportRuleCellProps) {
+  return (
+    <Clause icon={FunnelSimpleIcon} record={record} text={record.condition} />
+  )
+}
+
+/** The effect of the rule. */
+export function SupportEffectCell({ record }: SupportRuleCellProps) {
+  return <Clause icon={LightningIcon} record={record} text={record.effect} />
+}
+
+/** How many tickets the rule matched in the period. */
+export function SupportMatchesCell({
+  locale,
+  record,
+  texts,
+}: SupportRuleCellProps) {
+  const matches = formatAmount(record.matches, {
+    locale,
+    maximumFractionDigits: 0,
+    minimumFractionDigits: 0,
+    style: 'decimal',
+  })
 
   return (
-    <span className={cn('flex items-center gap-1.5', tone(rule))}>
+    <span className={cn('flex items-center gap-1.5', tone(record))}>
       <PulseIcon aria-hidden="true" className="size-4 shrink-0" />
       <span aria-hidden="true" className="font-medium tabular-nums">
         {matches}
       </span>
       <span aria-hidden="true" className="text-muted-foreground">
-        {labels.period}
+        {texts.period}
       </span>
-      <span className="sr-only">{labels.matchesIn(matches)}</span>
+      <span className="sr-only">
+        {texts.matchesIn.replace('{matches}', matches)}
+      </span>
     </span>
   )
 }
 
-/**
- * Switch that turns a rule on or off; disabled while no `onEnabledChange` is
- * passed.
- */
-export function EnabledCell({
-  labels,
-  onEnabledChange,
-  rule,
-}: Readonly<{
-  /** Resolved texts of the block, with every key present. */
-  labels: SupportRulesLabels
-  /**
-   * Makes the rule switch editable; called with the rule id and the new state.
-   */
-  onEnabledChange?: (ruleId: string, enabled: boolean) => void
-  /** The rule the switch turns on or off. */
-  rule: SupportRule
-}>) {
+/** The switch that turns the rule on or off: each toggle reports an `edit` of `enabled`. */
+export function SupportEnabledCell({
+  record,
+  report,
+  texts,
+}: SupportRuleCellProps) {
   return (
     <Switch
-      aria-label={labels.enabledFor(rule.name)}
-      checked={rule.enabled}
-      disabled={!onEnabledChange}
-      onCheckedChange={(checked) => onEnabledChange?.(rule.id, checked)}
+      aria-label={texts.enabledFor.replace('{label}', record.name)}
+      checked={record.enabled}
+      onCheckedChange={(checked) =>
+        report({
+          field: 'enabled',
+          id: record.id,
+          type: 'edit',
+          value: checked,
+        })
+      }
     />
   )
 }
 
-/** Row menu trigger with the actions of a rule. */
-export function RowActionsCell({
-  actions,
-  labels,
-  onRowAction,
-  rule,
-}: Readonly<{
-  /** The items of the row menu. */
-  actions: SupportRowAction[]
-  /** Resolved texts of the block, with every key present. */
-  labels: SupportRulesLabels
-  /** Called with the chosen action id and the rule id. */
-  onRowAction: (actionId: string, ruleId: string) => void
-  /** The rule the menu acts on. */
-  rule: SupportRule
-}>) {
+/** Restaurar ordem at the end of the toolbar, drawn only when `options.orderChanged` is set and enabled only when it is `true`: reports the `resetOrder` event. */
+export function SupportRulesResetOrder({
+  options,
+  report,
+  texts,
+}: CollectionViewSlotProps<typeof supportRulesView, SupportRulesPartsOptions>) {
+  if (options.orderChanged === undefined) return null
   return (
-    <Menu>
-      <MenuTrigger
-        aria-label={labels.rowActionsFor(rule.name)}
-        render={<Button size="icon-sm" variant="ghost" />}
-      >
-        <DotsThreeIcon aria-hidden="true" />
-      </MenuTrigger>
-      <MenuPopup align="end">
-        {actions.map((action) => (
-          <MenuItem
-            key={action.id}
-            onClick={() => onRowAction(action.id, rule.id)}
-            variant={action.destructive ? 'destructive' : undefined}
-          >
-            {action.label}
-          </MenuItem>
-        ))}
-      </MenuPopup>
-    </Menu>
+    <ToolbarButton
+      disabled={!options.orderChanged}
+      onClick={() =>
+        report({ event: 'resetOrder', payload: null, type: 'event' })
+      }
+      render={<Button type="button" variant="outline" />}
+    >
+      <ArrowCounterClockwiseIcon aria-hidden="true" />
+      {texts.resetOrder}
+    </ToolbarButton>
   )
 }

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import {
-  applyDraft,
+  createInventoryFormat,
   createPriceFormat,
-  draftCount,
+  inventoryRowOf,
   parseStock,
 } from './edit-values'
 import type { InventoryProduct } from './types'
@@ -46,11 +46,20 @@ describe('parseStock', () => {
   })
 })
 
-describe('applyDraft', () => {
-  test('adds a changed value and drops one equal to the product', () => {
-    const edited = applyDraft({}, product, 'price', 30)
-    expect(edited).toEqual({ p1: { price: 30 } })
-    expect(draftCount(applyDraft(edited, product, 'stock', 10))).toBe(2)
-    expect(applyDraft(edited, product, 'price', 28)).toEqual({})
+describe('createInventoryFormat', () => {
+  test('formats money with two decimals and stock as a whole number', () => {
+    const format = createInventoryFormat('BRL', 'pt-BR')
+    expect(format.money(89.9)).toBe('R$\u00a089,90')
+    expect(format.number(1320)).toBe('1.320')
+  })
+})
+
+describe('inventoryRowOf', () => {
+  test('lays the draft over the product and keeps the stored values', () => {
+    const row = inventoryRowOf(product, { price: 30 }, { stock: 'Erro' })
+    expect(row.price).toBe(30)
+    expect(row.stock).toBe(320)
+    expect(row.saved).toEqual({ price: 28, stock: 320 })
+    expect(row.errors).toEqual({ stock: 'Erro' })
   })
 })

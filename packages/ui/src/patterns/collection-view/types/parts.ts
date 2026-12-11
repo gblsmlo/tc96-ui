@@ -10,6 +10,7 @@ import type {
   CollectionViewIconKeys,
   CollectionViewInput,
   CollectionViewLayoutIds,
+  CollectionViewPageSizes,
   CollectionViewRecordOf,
   CollectionViewTextsOf,
   CollectionViewViewIds,
@@ -190,6 +191,16 @@ type CalendarProp<D> = 'calendar' extends CollectionViewLayoutIds<D>
     }
   : { calendar?: never }
 
+type PageSizeProp<D> = [CollectionViewPageSizes<D>] extends [never]
+  ? {
+      /** With `total`, the footer shows the visible range. */
+      pageSize?: number
+    }
+  : {
+      /** The footer reads `state.pageSize`, the size chosen in its selector. */
+      pageSize?: never
+    }
+
 type AddedActionHandlers<D> = [CollectionViewAddedActionIds<D>] extends [never]
   ? { actions?: never }
   : {
@@ -234,8 +245,6 @@ export type CollectionViewProps<
   savedViewsPending?: boolean
   /** Rendered only when the definition sets `pagination`. */
   pageCount?: number
-  /** With `total`, the footer shows the visible range. */
-  pageSize?: number
   total?: number
   /** Records are loading: skeleton rows without records, the reloading overlay over records already shown. */
   pending?: boolean
@@ -251,4 +260,5 @@ export type CollectionViewProps<
   slots?: { readonly [S in CollectionViewSlot]?: ReactNode }
   className?: string
 } & AddedActionHandlers<D> &
-  CalendarProp<D>
+  CalendarProp<D> &
+  PageSizeProp<D>

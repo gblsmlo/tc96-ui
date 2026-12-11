@@ -1,17 +1,10 @@
-export { Marketing } from './marketing'
-export type {
-  MarketingCampaign,
-  MarketingChannel,
-  MarketingColumnId,
-  MarketingColumnVisibility,
-  MarketingDensity,
-  MarketingLabels,
-  MarketingLabelsOverride,
-  MarketingPeriod,
-  MarketingProps,
-  MarketingRowAction,
-  MarketingSort,
-  MarketingSortKey,
-  MarketingStatus,
-  MarketingToggleColumnId,
-} from './types'
+export { Marketing, type MarketingProps } from './marketing'
+export {
+  type MarketingCellProps,
+  marketingStatusAppearance,
+} from './marketing-cells'
+export { createMarketingFormat } from './marketing-format'
+export { marketingStatuses } from './marketing-options'
+export { marketingParts } from './marketing-parts'
+export { marketingView } from './marketing-view'
+export type * from './types'

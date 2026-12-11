@@ -9,16 +9,37 @@ import {
   UsersThreeIcon,
 } from '@phosphor-icons/react'
 import { IconFrame } from '@tc96/ui/icon-frame'
+import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
+import type { CollectionViewCellProps } from '@tc96/ui/patterns/collection-view/parts'
 import { cn } from '@tc96/utils'
 import type { ComponentType } from 'react'
-import type { TableFormatter } from '../shared/table/format'
+import {
+  DataSelect,
+  dataSelectOptions,
+} from '../shared/properties/data-properties'
+import { marketingStatuses } from './marketing-options'
+import type { marketingView } from './marketing-view'
 import { buildSparklinePath } from './sparkline'
 import type {
-  MarketingCampaign,
   MarketingChannel,
   MarketingDeltaDirection,
-  MarketingLabels,
+  MarketingPartsOptions,
+  MarketingStatus,
 } from './types'
+
+/** The props every cell of `marketingParts` receives. */
+export type MarketingCellProps = CollectionViewCellProps<
+  typeof marketingView,
+  MarketingPartsOptions
+>
+
+export const marketingStatusAppearance =
+  defineStatusAppearance<MarketingStatus>({
+    active: 'in-progress',
+    ended: 'done',
+    learning: 'in-review',
+    paused: 'todo',
+  })
 
 const channelIcons = {
   display: ImageIcon,
@@ -45,7 +66,10 @@ const deltaTones = {
 
 const sparklineBox = { height: 24, width: 72 }
 
-export const countryFlag = (code: string): string =>
+const fill = (text: string, values: Readonly<Record<string, string>>) =>
+  text.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match)
+
+const countryFlag = (code: string): string =>
   /^[A-Za-z]{2}$/.test(code)
     ? [...code.toUpperCase()]
         .map((letter) =>
@@ -54,72 +78,64 @@ export const countryFlag = (code: string): string =>
         .join('')
     : ''
 
-export const deltaDirection = (value: number): MarketingDeltaDirection =>
+const deltaDirection = (value: number): MarketingDeltaDirection =>
   value > 0 ? 'up' : value < 0 ? 'down' : 'flat'
 
-/**
- * Cell with the channel icon, the name, the country and the objective of a
- * campaign.
- */
-export function CampaignCell({
-  campaign,
-  labels,
-}: Readonly<{
-  /** The campaign row the cell renders. */
-  campaign: MarketingCampaign
-  /** Resolved texts of the block, with every key present. */
-  labels: MarketingLabels
-}>) {
-  const Icon = channelIcons[campaign.channel]
+/** The channel icon, the name, the country and the objective of the campaign. */
+export function MarketingCampaignCell({ record, texts }: MarketingCellProps) {
+  const Icon = channelIcons[record.channel]
 
   return (
     <div className="flex min-w-0 items-center gap-3">
       <IconFrame shape="rounded" size="sm">
         <Icon aria-hidden="true" />
-        <span className="sr-only">{labels.channels[campaign.channel]}</span>
+        <span className="sr-only">{texts.channels[record.channel]}</span>
       </IconFrame>
       <span className="grid min-w-0 gap-0.5">
-        <span className="truncate font-medium">{campaign.name}</span>
+        <span className="truncate font-medium">{record.name}</span>
         <span className="flex items-center gap-1.5 text-muted-foreground">
-          <span aria-hidden="true">{countryFlag(campaign.country)}</span>
-          <span>{campaign.country.toUpperCase()}</span>
+          <span aria-hidden="true">{countryFlag(record.country)}</span>
+          <span>{record.country.toUpperCase()}</span>
           <span aria-hidden="true">·</span>
-          <span className="truncate">{campaign.objective}</span>
+          <span className="truncate">{record.objective}</span>
         </span>
       </span>
     </div>
   )
 }
 
-/**
- * Change indicator: an arrow and the absolute ratio, with a screen-reader
- * description of the direction and whether it is favorable.
- */
-export function DeltaText({
+/** The status of the campaign, read-only. */
+export function MarketingStatusCell({ labels, record }: MarketingCellProps) {
+  return (
+    <DataSelect
+      ariaLabel={labels.columns.status}
+      options={dataSelectOptions(
+        marketingStatuses,
+        labels.options.status,
+        marketingStatusAppearance,
+      )}
+      value={record.status}
+    />
+  )
+}
+
+function DeltaText({
   favorableWhen,
-  formatter,
-  labels,
+  cell: { options, texts },
   value,
 }: Readonly<{
-  /**
-   * Direction of change that counts as good: `up` paints an increase as good,
-   * `down` paints a decrease as good.
-   */
   favorableWhen: 'down' | 'up'
-  /**
-   * Formatter for numbers, currency, percentages and dates, built from `locale`
-   * and `currency`.
-   */
-  formatter: TableFormatter
-  /** Resolved texts of the block, with every key present. */
-  labels: MarketingLabels
-  /** Raw ratio of change; the sign picks the arrow. */
+  cell: MarketingCellProps
   value: number
 }>) {
   const direction = deltaDirection(value)
   const Icon = deltaIcons[direction]
   const favorable = direction === favorableWhen
   const tone = direction === 'flat' ? 'flat' : favorable ? 'good' : 'bad'
+  const description =
+    direction === 'flat'
+      ? texts.delta.flat
+      : texts.delta[direction][favorable ? 'favorable' : 'unfavorable']
 
   return (
     <span
@@ -131,100 +147,83 @@ export function DeltaText({
       data-tone={tone}
     >
       <Icon aria-hidden="true" className="size-3" />
-      <span className="sr-only">{labels.delta(direction, favorable)} </span>
-      {formatter.delta(Math.abs(value)).replace(/^[+-]/, '')}
+      <span className="sr-only">{description} </span>
+      {options.format.delta(Math.abs(value)).replace(/^[+-]/, '')}
     </span>
   )
 }
 
-/** A formatted figure with its change indicator below it. */
-export function MetricWithDelta({
+function MetricWithDelta({
+  cell,
   delta,
   favorableWhen,
-  formatter,
-  labels,
   value,
 }: Readonly<{
-  /** Raw ratio of change shown under the figure. */
+  cell: MarketingCellProps
   delta: number
-  /**
-   * Direction of change that counts as good: `up` paints an increase as good,
-   * `down` paints a decrease as good.
-   */
   favorableWhen: 'down' | 'up'
-  /**
-   * Formatter for numbers, currency, percentages and dates, built from `locale`
-   * and `currency`.
-   */
-  formatter: TableFormatter
-  /** Resolved texts of the block, with every key present. */
-  labels: MarketingLabels
-  /** The formatted figure shown above the change. */
   value: string
 }>) {
   return (
     <span className="grid justify-items-end">
       <span className="tabular-nums">{value}</span>
-      <DeltaText
-        favorableWhen={favorableWhen}
-        formatter={formatter}
-        labels={labels}
-        value={delta}
-      />
+      <DeltaText cell={cell} favorableWhen={favorableWhen} value={delta} />
     </span>
   )
 }
 
-/** Cell with the spend of a campaign and its share of the budget. */
-export function SpendCell({
-  campaign,
-  formatter,
-  labels,
-}: Readonly<{
-  /** The campaign row the cell renders. */
-  campaign: MarketingCampaign
-  /**
-   * Formatter for numbers, currency, percentages and dates, built from `locale`
-   * and `currency`.
-   */
-  formatter: TableFormatter
-  /** Resolved texts of the block, with every key present. */
-  labels: MarketingLabels
-}>) {
+/** The spend and its share of the budget. */
+export function MarketingSpendCell({
+  options,
+  record,
+  texts,
+}: MarketingCellProps) {
+  const { format } = options
   return (
     <span className="grid justify-items-end">
-      <span className="tabular-nums">{formatter.money(campaign.spend)}</span>
+      <span className="tabular-nums">{format.money(record.spend)}</span>
       <span className="text-muted-foreground tabular-nums">
-        {labels.ofBudget(
-          formatter.percent(
-            campaign.budget > 0 ? campaign.spend / campaign.budget : 0,
+        {fill(texts.ofBudget, {
+          percent: format.percent(
+            record.budget > 0 ? record.spend / record.budget : 0,
           ),
-        )}
+        })}
       </span>
     </span>
   )
 }
 
-/**
- * Line chart of the campaign trend, tinted by whether it ended above where it
- * started. The drawing is hidden from assistive technology; a visually hidden
- * text gives the first and last values instead.
- */
-export function Sparkline({
-  formatter,
-  labels,
-  points,
-}: Readonly<{
-  /**
-   * Formatter for numbers, currency, percentages and dates, built from `locale`
-   * and `currency`.
-   */
-  formatter: TableFormatter
-  /** Resolved texts of the block, with every key present. */
-  labels: MarketingLabels
-  /** The values of the trend line, in time order. */
-  points: readonly number[]
-}>) {
+/** The conversions with their change; a rise reads as favorable. */
+export function MarketingConversionsCell(cell: MarketingCellProps) {
+  return (
+    <MetricWithDelta
+      cell={cell}
+      delta={cell.record.conversionsDelta}
+      favorableWhen="up"
+      value={cell.options.format.number(cell.record.conversions)}
+    />
+  )
+}
+
+/** The CPA with its change; a fall reads as favorable. */
+export function MarketingCpaCell(cell: MarketingCellProps) {
+  return (
+    <MetricWithDelta
+      cell={cell}
+      delta={cell.record.cpaDelta}
+      favorableWhen="down"
+      value={cell.options.format.money(cell.record.cpa, 2)}
+    />
+  )
+}
+
+/** The trend line, tinted by whether it ended above where it started; assistive technology reads the first and last values instead of the drawing. */
+export function MarketingTrendCell({
+  options,
+  record,
+  texts,
+}: MarketingCellProps) {
+  const points = record.trend
   const first = points[0] ?? 0
   const last = points.at(-1) ?? 0
 
@@ -251,32 +250,26 @@ export function Sparkline({
         />
       </svg>
       <span className="sr-only">
-        {labels.trendSummary(formatter.number(first), formatter.number(last))}
+        {fill(texts.trendSummary, {
+          from: options.format.number(first),
+          to: options.format.number(last),
+        })}
       </span>
     </span>
   )
 }
 
-/** Cell with the ROAS value and a bar marking its target. */
-export function RoasCell({
-  campaign,
-  formatter,
-  labels,
-}: Readonly<{
-  /** The campaign row the cell renders. */
-  campaign: MarketingCampaign
-  /**
-   * Formatter for numbers, currency, percentages and dates, built from `locale`
-   * and `currency`.
-   */
-  formatter: TableFormatter
-  /** Resolved texts of the block, with every key present. */
-  labels: MarketingLabels
-}>) {
-  const scale = Math.max(campaign.roas, campaign.roasTarget, 1) * 1.25
-  const value = `${formatter.number(campaign.roas, 1)}x`
-  const target = `${formatter.number(campaign.roasTarget, 1)}x`
-  const reached = campaign.roas >= campaign.roasTarget
+/** The ROAS and a bar marking its target. */
+export function MarketingRoasCell({
+  options,
+  record,
+  texts,
+}: MarketingCellProps) {
+  const { format } = options
+  const scale = Math.max(record.roas, record.roasTarget, 1) * 1.25
+  const value = `${format.number(record.roas, 1)}x`
+  const target = `${format.number(record.roasTarget, 1)}x`
+  const reached = record.roas >= record.roasTarget
 
   return (
     <div className="flex items-center gap-2">
@@ -290,40 +283,33 @@ export function RoasCell({
             'absolute inset-y-0 start-0 block rounded-full',
             reached ? 'bg-success' : 'bg-warning',
           )}
-          style={{ width: `${(campaign.roas / scale) * 100}%` }}
+          style={{ width: `${(record.roas / scale) * 100}%` }}
         />
         <span
           className="-inset-y-0.5 absolute block w-0.5 bg-foreground"
           style={{
-            insetInlineStart: `${(campaign.roasTarget / scale) * 100}%`,
+            insetInlineStart: `${(record.roasTarget / scale) * 100}%`,
           }}
         />
       </span>
       <span aria-hidden="true" className="text-sm tabular-nums">
         {value}
       </span>
-      <span className="sr-only">{labels.roasOfTarget(value, target)}</span>
+      <span className="sr-only">
+        {fill(texts.roasOfTarget, { target, value })}
+      </span>
     </div>
   )
 }
 
-/** Cell with the share of new buyers as a percentage and a bar. */
-export function ShareCell({
-  formatter,
-  labels,
-  ratio,
-}: Readonly<{
-  /**
-   * Formatter for numbers, currency, percentages and dates, built from `locale`
-   * and `currency`.
-   */
-  formatter: TableFormatter
-  /** Resolved texts of the block, with every key present. */
-  labels: MarketingLabels
-  /** Share from 0 to 1 drawn as the bar and written as a percentage. */
-  ratio: number
-}>) {
-  const percent = formatter.percent(ratio)
+/** The share of new buyers as a percentage and a bar. */
+export function MarketingNewBuyersCell({
+  options,
+  record,
+  texts,
+}: MarketingCellProps) {
+  const ratio = record.newBuyers
+  const percent = options.format.percent(ratio)
 
   return (
     <div className="flex items-center gap-2">
@@ -340,7 +326,7 @@ export function ShareCell({
       <span aria-hidden="true" className="text-sm tabular-nums">
         {percent}
       </span>
-      <span className="sr-only">{labels.newBuyersShare(percent)}</span>
+      <span className="sr-only">{fill(texts.newBuyersShare, { percent })}</span>
     </div>
   )
 }

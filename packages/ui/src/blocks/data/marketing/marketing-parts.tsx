@@ -1,0 +1,35 @@
+import { PulseIcon } from '@phosphor-icons/react'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+import {
+  MarketingCampaignCell,
+  MarketingConversionsCell,
+  MarketingCpaCell,
+  MarketingNewBuyersCell,
+  MarketingRoasCell,
+  MarketingSpendCell,
+  MarketingStatusCell,
+  MarketingTrendCell,
+} from './marketing-cells'
+import { createMarketingFormat } from './marketing-format'
+import { MarketingExportButton, MarketingSearch } from './marketing-slots'
+import { marketingView } from './marketing-view'
+import type { MarketingPartsOptions } from './types'
+
+export const marketingParts = defineCollectionParts<
+  typeof marketingView,
+  MarketingPartsOptions
+>(marketingView, {
+  cells: {
+    campaign: MarketingCampaignCell,
+    status: MarketingStatusCell,
+    spend: MarketingSpendCell,
+    conversions: MarketingConversionsCell,
+    trend: MarketingTrendCell,
+    cpa: MarketingCpaCell,
+    roas: MarketingRoasCell,
+    newBuyers: MarketingNewBuyersCell,
+  },
+  icons: { status: PulseIcon },
+  slots: { toolbarEnd: MarketingExportButton, toolbarStart: MarketingSearch },
+  options: { format: createMarketingFormat('BRL', 'pt-BR') },
+})

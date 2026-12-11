@@ -118,6 +118,7 @@ function expectedTexts(labels: VocabularyLabels) {
     collapseRecord: collection.collapseRecord,
     pagination: collection.pagination,
     pageRange: collection.pageRange,
+    pageSize: collection.pageSize,
     firstPage: collection.firstPage,
     previousPage: collection.previousPage,
     nextPage: collection.nextPage,

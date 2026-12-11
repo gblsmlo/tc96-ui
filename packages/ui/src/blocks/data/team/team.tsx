@@ -1,163 +1,56 @@
 'use client'
 
-import { DataGridPagination } from '@tc96/ui/patterns/data-grid/components/data-grid-pagination'
-import { DataTable } from '@tc96/ui/patterns/data-table/data-table'
-import { useDataTable } from '@tc96/ui/patterns/data-table/use-data-table'
-import {
-  CollectionToolbarHeading,
-  CollectionToolbarTitle,
-} from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
-import { useMemo } from 'react'
-import {
-  createTableFormatter,
-  defaultTableLocale,
-} from '../shared/table/format'
-import { TableFrame } from '../shared/table/table-frame'
-import { tableLoadState } from '../shared/table/table-load-state'
-import {
-  pageSizeChoices,
-  sortFromSorting,
-  sortingFromSort,
-  visibilityFromState,
-} from '../shared/table/table-state'
-import { TableToolbar } from '../shared/table/table-toolbar'
-import { resolveTeamLabels } from './labels'
-import { createTeamColumns } from './team-columns'
-import { TeamSkeleton } from './team-skeleton'
-import { TeamToolbar } from './team-toolbar'
-import type { TeamColumnVisibility, TeamMember, TeamProps } from './types'
+import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
+import type { CollectionViewInput } from '@tc96/ui/patterns/collection-view/core'
+import type {
+  CollectionViewParts,
+  CollectionViewProps,
+} from '@tc96/ui/patterns/collection-view/parts'
+import { type ReactNode, useMemo } from 'react'
+import { teamParts } from './team-parts'
+import { teamView } from './team-view'
+import type { TeamPartsOptions } from './types'
 
-export const defaultTeamColumnVisibility: TeamColumnVisibility = {
-  location: false,
-  priority: false,
+export type TeamProps<D extends CollectionViewInput = typeof teamView> = Omit<
+  CollectionViewProps<D, TeamPartsOptions>,
+  'definition' | 'parts'
+> & {
+  /** Overrides the default `teamView` definition, typically produced with `extendCollectionView`. */
+  definition?: D
+  /** Overrides the default `teamParts` map, typically produced with `defineCollectionParts`. */
+  parts?: CollectionViewParts<NoInfer<D>, TeamPartsOptions>
+  /** The state of Mostrar membros pausados; when set, the toolbar shows the switch, which reports the `showPaused` event. The block does not filter `records` by it. */
+  showPaused?: boolean
 }
 
-const defaultPageSizeOptions = [10, 20, 50]
-
-/**
- * A member table on the collection Data Table (a semantic `<table>`):
- * avatar with presence, role, team, rating, last seen,
- * activity and join date, with a toolbar that holds the heading and one
- * settings menu (sort, displayed columns, row height, filters and save) and a
- * footer with the page size. Reach for it on a team or people screen where each
- * person has a few measurable properties.
- *
- * It is a section, not a page: it renders no `main` landmark. The heading is
- * the toolbar's: the `left` slot of one `CollectionToolbar` carries
- * `labels.title` as the only `h2` and `labels.summary` (the member count after
- * the filters) as its description, and the `right` slot the `ViewSettings`,
- * whose sections are `DataGridSortSubmenu`, `DataTableColumnsSubmenu` and
- * `DataGridDensitySubmenu` and two `FilterRadioSubmenu`s.
- */
-export function Team({
-  className,
-  columnVisibility,
-  currency,
-  density = 'medium',
-  error,
-  labels: labelsProp,
-  locale = defaultTableLocale,
-  members,
-  onColumnVisibilityChange,
-  onDensityChange,
-  onRetry,
-  onSave,
-  onShowPausedChange,
-  onSortChange,
-  pageSize = 10,
-  pageSizeOptions = defaultPageSizeOptions,
-  pending,
-  showPaused = false,
-  sort,
-}: Readonly<TeamProps>) {
-  const labels = useMemo(() => resolveTeamLabels(labelsProp), [labelsProp])
-  const formatter = useMemo(
-    () => createTableFormatter({ currency, locale }),
-    [currency, locale],
+/** The team members as a Tabela built on `CollectionView` with `teamView` and `teamParts` by default: avatar with presence, role, team, rating, last seen, activity, priority, location and join date, with sort, displayed columns, row height, the Papel and Time filters and Salvar preferência in the display menu, and the pagination with Linhas por página (10, 20 or 50). Controlled: it never fetches, filters, sorts or pages; the sort, the filters, the density, the visible columns, the page and the page size are `state`, while Mostrar membros pausados is a consumer value reported as the `showPaused` event. The filter options come from `catalogs` (`teamCatalogsOf`). A row opens only when its record sets `openable`. */
+export function Team<const D extends CollectionViewInput = typeof teamView>(
+  props: TeamProps<D>,
+): ReactNode {
+  const { definition, parts, records, showPaused, ...rest } =
+    props as unknown as TeamProps<typeof teamView>
+  const base = parts ?? teamParts
+  const mountedParts = useMemo(
+    () => ({
+      ...base,
+      options: { ...base.options, showPaused },
+    }),
+    [base, showPaused],
   )
-  const columns = useMemo(
-    () => createTeamColumns({ formatter, labels, locale }),
-    [formatter, labels, locale],
+  const rows = useMemo(
+    () =>
+      records.map((record) => ({
+        ...record,
+        openable: record.openable === true,
+      })),
+    [records],
   )
-
-  const controlledSorting = useMemo(
-    () => (sort === undefined ? undefined : sortingFromSort(sort)),
-    [sort],
-  )
-  const { table } = useDataTable<TeamMember>({
-    columns,
-    data: members,
-    density,
-    onDensityChange,
-    enablePagination: true,
-    enableSorting: true,
-    getRowId: (member) => member.id,
-    pageSize,
-    sorting: controlledSorting,
-    onSortingChange: onSortChange
-      ? (sorting) => onSortChange(sortFromSorting(sorting))
-      : undefined,
-    columnVisibility: columnVisibility,
-    onColumnVisibilityChange: onColumnVisibilityChange
-      ? (visibility) =>
-          onColumnVisibilityChange(visibilityFromState(visibility))
-      : undefined,
-    tableOptions: {
-      initialState: {
-        columnVisibility: columnVisibility ?? defaultTeamColumnVisibility,
-      },
-    },
-  })
-
-  const loadState = tableLoadState({
-    error,
-    labels,
-    onRetry,
-    pending,
-    skeleton: <TeamSkeleton label={labels.loading} />,
-  })
-
   return (
-    <TableFrame
-      className={className}
-      data-block="team"
-      title={labels.title}
-      toolbar={
-        loadState ? (
-          <TableToolbar
-            aria-label={labels.toolbar}
-            left={
-              <CollectionToolbarHeading>
-                <CollectionToolbarTitle>{labels.title}</CollectionToolbarTitle>
-              </CollectionToolbarHeading>
-            }
-          />
-        ) : (
-          <TeamToolbar
-            description={labels.summary(table.getRowCount())}
-            labels={labels}
-            onSave={onSave}
-            onShowPausedChange={onShowPausedChange}
-            showPaused={showPaused}
-            table={table}
-          />
-        )
-      }
-    >
-      {loadState ?? (
-        <>
-          <DataTable
-            aria-label={labels.title}
-            emptyMessage={labels.empty}
-            table={table}
-          />
-          <DataGridPagination
-            pageSizeLabel={labels.pageSize}
-            pageSizeOptions={pageSizeChoices(pageSizeOptions, pageSize)}
-            table={table}
-          />
-        </>
-      )}
-    </TableFrame>
+    <CollectionView
+      {...rest}
+      definition={definition ?? teamView}
+      parts={mountedParts}
+      records={rows}
+    />
   )
 }
