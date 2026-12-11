@@ -32,7 +32,8 @@ export const projectsQueueView = defineCollectionView({
   },
   create: {},
   pagination: true,
-  defaults: { showSubRecords: true },
+  pageSizes: [5, 10, 20],
+  defaults: { pageSize: 5, showSubRecords: true },
   labels: {
     columns: {
       task: 'Tarefa',

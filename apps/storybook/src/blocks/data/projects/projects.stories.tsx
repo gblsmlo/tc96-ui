@@ -47,7 +47,6 @@ const meta = {
     onAction: fn(),
     onStateChange: fn(),
     pageCount: Math.ceil(queueTasks.length / pageSize),
-    pageSize,
     records: queueTasks.slice(0, pageSize),
     search: '',
     total: queueTasks.length,
@@ -58,14 +57,13 @@ const meta = {
       usage: `
 import { Projects } from '@tc96/ui/blocks/data/projects'
 
-export function QueueScreen({ tasks, pageSize, total, state, onStateChange, onAction }) {
+export function QueueScreen({ tasks, total, state, onStateChange, onAction }) {
   return (
     <Projects
       context="queue"
       onAction={onAction}
       onStateChange={onStateChange}
-      pageCount={Math.ceil(total / pageSize)}
-      pageSize={pageSize}
+      pageCount={Math.ceil(total / state.pageSize)}
       records={tasks}
       state={state}
       total={total}
@@ -258,6 +256,24 @@ export const QueuePaginationReportsThePage: Story = {
     await expect(lastChange(args.onStateChange)).toEqual({
       page: 2,
       type: 'page',
+    })
+    await expect(args.onAction).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const QueuePageSizeReportsTheChange: Story = {
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('combobox', {
+        name: 'Linhas por página',
+      }),
+    )
+    await userEvent.click(await screen.findByRole('option', { name: '10' }))
+    await expect(args.onStateChange).toHaveBeenCalledOnce()
+    await expect(lastChange(args.onStateChange)).toEqual({
+      pageSize: 10,
+      type: 'pageSize',
     })
     await expect(args.onAction).not.toHaveBeenCalled()
   },
