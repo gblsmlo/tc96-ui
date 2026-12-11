@@ -88,7 +88,7 @@ A contagem de callbacks é por `grep` de `on[A-Z]` no `types.ts` de cada domíni
 - Qualquer código: pattern, definições e CLI são das issues #749 a #780.
 - A migração dos domínios, a reescrita da referência da skill `block-write/references/collection.md` e a atualização de `AGENTS.md`, `layer-decision-map.md`, `blocks/AGENTS.md` e `tc96-ui.md` (#779).
 - O ADR 0013, que registra a emenda ao ADR 0009 (D1) para a categoria `data`.
-- Densidade, data grid e células editáveis: ficam em #770; o estado já reserva `density` (proposed).
+- Densidade, data grid e células editáveis: ficam em #770, que as trouxe (seções 8.1 e 10.4).
 - Transportar a definição do servidor para a tela ou serializá-la: a definição não importa React e roda no servidor (seção 5), mas esta entrega não define o transporte (proposed).
 - Buscar, filtrar, ordenar, paginar ou persistir dentro do pattern: o pattern continua controlado (`AGENTS.md` da raiz, "Components are controlled").
 - Dívidas D-2 a D-6 do levantamento: decisão do dono, 2026-12-10 (#746): "Resolva as dívidas durantes o fluxo de implementacao, sem nova tarefas." Elas são corrigidas dentro do fluxo desta entrega, sem issues novas, e não fazem parte deste documento. D-1 (`shared/grid` sem uso) fica em #777, onde já está.
@@ -881,6 +881,8 @@ Gestos das toolbars, dos view switchers, das barras de ações e das áreas de r
 | 28 | Soltar um cartão do kanban em outra coluna (só um registro que `groupings.moveWhen` aceita é arrastável) | tasks | nenhuma | — | `move` |
 | 29 | Mudar de página | inbox, documents, tasks | `page` | page | nenhuma |
 | 30 | Tentar novamente depois de um erro | inbox, documents, tasks | nenhuma | — | `retry` |
+| 31 | Escolher a altura das linhas (item `density` do menu de exibição, só nas abas tabela e data grid, com `density: true`) (#770) | inventory, marketing, projects, revenue, support, team | `density` | density; página, seleção e o resto mantidos | nenhuma |
+| 32 | Confirmar um valor numa célula editável (Enter ou sair do campo; Esc desfaz sem relatar) (#770) | inventory | nenhuma | — | `edit` com o campo; o rascunho e o erro voltam nos `records` (seção 8.1) |
 
 Gestos que tocam dois campos, os que o contrato cita: o #1 (view, página e filtro de tipo), o #6 (o layout mantém os filtros) e o #9 (o filtro reinicia a página). Hoje o #11 dispara um callback por filtro ativo (`inbox-toolbar.tsx:113-128`; `tasks-toolbar.tsx:368-409` chama cada `on*FilterChange` que difere); passa a ser uma mudança só. Os gestos #20 a #22 são os únicos que usam os dois canais, o estado primeiro.
 
@@ -1048,7 +1050,7 @@ Cada linha é o membro de dado de uma opção que já existia; as contagens não
 | --- | --- |
 | `record.key`, `record.label` | os 13 (`getRowId\|getKey`) |
 | `record.openWhen` | documents, finance, inbox (`getRowCanOpen\|canOpen`) |
-| `layouts` (uma opção só: quais layouts um domínio oferece) | os 13. As chaves não são opções: são os seis patterns de layout que o repositório já entrega (`CollectionLayout`, `collection/types/collection.ts:5-11`), então a regra de corte não se aplica por chave. Uso de hoje por chave: datatable 13, datagrid 6 (#770), kanban 4, list 3, gallery 1 (documents), calendar 1 (agenda). O formato congelado tem só as quatro chaves que a tela desenha, `datatable`, `list`, `gallery` e `kanban`; `calendar` e `datagrid` voltam com o PR que os desenha (seção 10.4). O que uma chave carrega (registro da lista, registro da galeria, cartão do kanban, item do calendário) vai ao mapa de partes (`parts.records`) |
+| `layouts` (uma opção só: quais layouts um domínio oferece) | os 13. As chaves não são opções: são os seis patterns de layout que o repositório já entrega (`CollectionLayout`, `collection/types/collection.ts:5-11`), então a regra de corte não se aplica por chave. Uso de hoje por chave: datatable 13, datagrid 6 (#770), kanban 4, list 3, gallery 1 (documents), calendar 1 (agenda). O formato congelado tinha só as quatro chaves que a tela desenhava, `datatable`, `list`, `gallery` e `kanban`; `calendar` voltou com #763 e `datagrid` com #770 (seção 10.4), e as seis chaves estão no formato. O que uma chave carrega (registro da lista, registro da galeria, cartão do kanban, item do calendário) vai ao mapa de partes (`parts.records`) |
 | `layouts.kanban.groupBy` (o id do agrupamento do kanban) | 4: tasks, crm, legal, projects (os domínios de kanban) |
 | `columns`, `labels.columns` | os 13 |
 | `columns.size` | os 13 (`size:`) |
@@ -1104,7 +1106,7 @@ A tabela é proposta do arquiteto, exceto as linhas em que o texto cita uma deci
 | reagendar arrastando | agenda | `parts.records.calendar` e `events.reschedule` (#763) |
 | reordenar regras arrastando | support (`onRuleMove`) | célula e `events.ruleMove` |
 | destinos permitidos por registro (`stagesForRecord`) | legal (1) | fora do formato. Decisão do dono, 2026-12-10 (#762), para #763: "Consumidor recusa, sem dica". A ação `move` chega ao consumidor, que ignora um estágio que o registro não aceita; o cartão volta à coluna, porque só `records` novos o movem; as colunas não dão dica durante o arrasto |
-| rascunhos editáveis com salvar e descartar | inventory (`drafts`) | `report({ type: 'edit' })` da célula e `parts.slots.footer` (#770) |
+| rascunhos editáveis com salvar e descartar | inventory (`drafts`) | `report({ type: 'edit' })` da célula, o rascunho e o erro como campos dos `records` (seção 8.1) e `parts.slots.footer` (#770) |
 | filtro de condições | revenue | `parts.slots.toolbarEnd` |
 | linhas de subtotal por grupo | revenue, crm (2) | no kanban, `parts.slots.kanbanGroup` (decisão do dono, 2026-12-10 (#762): o slot cobre a soma por estágio e o botão de criar no estágio do crm; seção 8); na tabela, `[GAP: renderizador do cabeçalho de grupo para subtotais na tabela (revenue) — decides: dono em #770]` |
 | classes de tom de prazo, ícone de categoria por célula | inbox (`columnSizes`, `dueToneClasses`: só inbox) | `parts.options` (mapa de tipos do domínio) e `parts.icons` |
@@ -1130,12 +1132,12 @@ Decisão do dono, 2026-12-10 (#761): o formato congela só os membros que a tela
 | --- | --- | --- |
 | `columns.sort` (ordenação pelo cabeçalho) | 7: inventory, marketing, projects, revenue, support, tasks, team | #770 |
 | `search` (o membro da definição, `state.search`, a mudança `search` e `texts.search`) | 6: crm, projects, support, inventory, marketing, revenue | #764 |
-| `density` (o membro da definição, `state.density`, a mudança `density` e `defaults.density`) | 6: inventory, marketing, projects, revenue, support, team | #770 |
 | `parts.selection` | projects (decisão do dono, 2026-12-10 (#746), tabela 10.2) | #764 |
 | `layouts.calendar` (e o seu nome em `texts.layouts`) | agenda | #763 |
-| `layouts.datagrid` (e o seu nome em `texts.layouts`) | 6 (#770) | #770 |
 
 `columns.hidden` também saiu (decisão do dono, 2026-12-10 (#761)), mas não volta: `defaults.visibleColumns` diz as colunas visíveis de início.
+
+Já voltaram: `layouts.calendar` com #763; `density` (o membro da definição, `state.density`, a mudança `density` e `defaults.density`) e `layouts.datagrid` (e o seu nome em `texts.layouts`) com #770, como o bloco da seção 5.1 os escreve. A diferença é o nome da união: o código a declara como `CollectionViewDensity` em `types/definition.ts`, com os mesmos três valores de `CollectionDensity`, porque `core.ts` não alcança arquivo fora da própria pasta (`core.test.ts`). `texts.density` (o nome do item) e `texts.densities` (o nome de cada altura) entraram com ela. `columns.sort` não voltou em #770: o pedido de #770 não o inclui, e a linha `columns.sort` da tabela continua esperando o PR que desenhar a ordenação pelo cabeçalho.
 
 ## 11. A definição do Inbox, o mapa de partes e a tela de um consumidor (R7, R14)
 
@@ -1405,7 +1407,7 @@ Os layouts são os de hoje, da tabela 2.1. Os contextos ficam dentro do seu dom�
 - A `key` existe para o estado não controlado: o estado guardado nasce da definição uma vez, na montagem (`use-collection-view-state.ts`), então, sem ela, o contexto seguinte herda as colunas visíveis do anterior e a tabela não desenha nenhuma coluna (a story `UncontrolledContextSwitch` falha assim). Ela não é a identidade da definição, porque uma definição estendida dentro da tela (seção 9.4) é um objeto novo a cada chamada.
 - Nenhum seletor de contexto entra no pattern nem no block: a página do consumidor escolhe o contexto pela prop (`matters-template.tsx:125` monta `<Legal context="matters" />`), e os templates não mudam o que mostram. O formato congelado (#803, #804) não ganha membro.
 
-**Densidade, data grid e células editáveis** ficam em #770; `density` entra no estado já. Inventory e projects-tasks, que têm células editáveis hoje, esperam por #770.
+**Densidade, data grid e células editáveis** entraram com #770: `layouts.datagrid` desenha a mesma instância de tabela do `datatable` com o data grid, `density: true` oferece a altura das linhas nas duas abas e `state.density` a guarda, e uma célula editável reporta `edit` e lê o rascunho e o erro do próprio registro (seção 8.1). O data grid não tem botão de abrir na linha: a célula abre o registro com `report({ type: 'open' })`. O menu do cabeçalho do data grid (ocultar, fixar, mover) fica desligado, porque mudaria as colunas fora do estado; uma coluna some só pelo item `columns` do menu de exibição. A story `Patterns/CollectionView/DataGrid` mostra os quatro gestos.
 
 **Toolbar, menu Exibição e barra de seleção do pattern.** Decisão do dono, 2026-12-10 (#762): CRM, Legal e Finance aceitam a toolbar, o menu Exibição e a barra de seleção do `CollectionView` no lugar dos seus: um menu Exibição só, "Redefinir", "Salvar preferência" desabilitado até uma mudança e a chave de ordem decrescente. As ordenações que trazem a direção no id (`name_asc` / `name_desc`) viram uma ordenação por campo com a direção em `state.sort`, então os ids de ordenação que o consumidor recebe mudam. O aviso que o consumidor dá (`notice`) passa pelo slot `beforeRecords`, abaixo da toolbar, e a busca que precisar ficar é desenhada por `parts.slots.toolbarStart`.
 
@@ -1464,7 +1466,7 @@ Movimentos dentro da pasta (#756): `inboxCategoryIcons` e o import de `@phosphor
 
 1. A tela do consumidor monta o componente do domínio (`<Inbox>` ou `<CollectionView definition={inboxView} parts={inboxParts}>`), passando: a definição (instalada, ou estendida com `extendCollectionView`), o mapa de partes (o instalado, ou um com entradas trocadas), `records` (a página, já filtrada, ordenada e paginada pelo servidor do consumidor), `state` (ou nada, seção 6), catálogos (`people`, `kinds`, `tags`), `counts`, totais de página, estados de carga (`pending`, `error`), `actions` (só para ações que o consumidor acrescentou), `slots` (conteúdo da tela, como o aviso de uma mutação), `locale` e `timeZone`.
 2. `CollectionView` resolve a definição e o mapa de partes: textos (modelos e plurais, padrões pt-BR com mudanças do consumidor), mapa de ícones, colunas (as células de `parts.cells` para as colunas do data-table), schema do menu de exibição (para `ViewSettingsMenu`, por `defineViewSettings`), itens do view switcher, ações de seleção e de linha (para os grupos do `ActionBar`).
-3. Ele monta, pelos patterns existentes: moldura, toolbar (view switcher à esquerda, slots do mapa de partes, menu de exibição, criar), o layout ativo (tabela agora; lista, galeria, kanban, calendário e data grid em #758, #763 e #770), a barra de seleção, o rodapé (paginação, slot `footer`) e os estados de carga, vazio e erro (tipos de `collection-view-status`).
+3. Ele monta, pelos patterns existentes: moldura, toolbar (view switcher à esquerda, slots do mapa de partes, menu de exibição, criar), o layout ativo (tabela, data grid, lista, galeria, kanban ou calendário; os quatro últimos de #758 e #763, o data grid de #770), a barra de seleção, o rodapé (paginação, slot `footer`) e os estados de carga, vazio e erro (tipos de `collection-view-status`).
 4. Um gesto vira exatamente uma `change`. Se muda o estado da tela, o componente calcula `next = nextCollectionViewState(definition, state, change)` e chama `onStateChange(next, change)` uma vez. Se pede ao consumidor que faça algo com dados, chama `onAction(action)` uma vez, ou o handler `actions[id]` quando a ação foi acrescentada pelo consumidor.
 5. O consumidor guarda `next` (estado do React, URL, preferência), busca de novo com ele e devolve `records` e `state`. O pattern nunca busca, filtra, ordena, pagina nem persiste.
 6. Recusa e falha: as regras do consumidor chegam como booleanos no registro, lidos por `when` e `openWhen` (`blocks/AGENTS.md:138-142`); uma carga que falha é `error` mais `onAction({ type: 'retry' })`; uma mutação que falha é conteúdo que o componente de domínio ou o consumidor põe no slot `footer` ou `beforeRecords` (crm, finance, inbox).
@@ -1627,7 +1629,7 @@ Fases de #745 e as seções que cada uma consome. Os números de issue são os q
 - **A semântica de `when`** ("a menos que o campo guarde o booleano oposto") é a leitura do arquiteto de `openable !== false` e `!read` de hoje; um domínio cuja regra precisa de cálculo deve acrescentar um booleano ao registro.
 - **`sorts.toggleDirection` saiu do formato e `labels.options` não é exigido pelo tipo;** a recontagem de #761 manteve os dois assim (tabela 10.2).
 - **`size` e `grow` de uma coluna:** independentes (decisão do dono, 2026-12-10 (#761)): mudar o `size` por change não desliga o `grow`, e um consumidor que quer os dois diz `{ size: 320, grow: false }`; o código já os tratava assim (`resolve-collection-view-columns.ts`).
-- **O formato congelado deixa de fora o que a tela não desenha (seção 10.4):** um domínio movido antes do PR que desenha a busca, a densidade, o calendário, o data grid ou a ordenação pelo cabeçalho perde esse gesto até lá, como o tasks perdeu a ordenação pelo cabeçalho ao ser movido.
+- **O formato congelado deixa de fora o que a tela não desenha (seção 10.4):** um domínio movido antes do PR que desenha a busca ou a ordenação pelo cabeçalho perde esse gesto até lá (o calendário voltou com #763, a densidade e o data grid com #770), como o tasks perdeu a ordenação pelo cabeçalho ao ser movido.
 - **`parts.ts` e as entradas `./patterns/*/parts` e `./blocks/*-view` de `package.json` são propostas.** Não verificado, para #754: como `tc96 init` as trata e como a reescrita de caminho instalado de `registry/src/manifest.ts:633` trata um import de subarquivo como `inbox-view`.
 - **O custo de execução (2,18 µs) é de um protótipo numa máquina** (`bun bench.ts`), não da implementação do construtor.
 - **Não abertos:** `inbox-screen.tsx:24` e `features/tasks/route/search.ts` do Lemind (citados pelo dono).
