@@ -1,32 +1,22 @@
-export { Support } from './support'
-export { defaultSupportPageSizeOptions } from './support-tickets'
-export type {
-  SupportDensity,
-  SupportPerson,
-  SupportPriority,
-  SupportProps,
-  SupportQueue,
-  SupportRequester,
-  SupportRowAction,
-  SupportRule,
-  SupportRuleColumnId,
-  SupportRuleIcon,
-  SupportRuleMove,
-  SupportRulesLabels,
-  SupportRulesLabelsOverride,
-  SupportRulesProps,
-  SupportScope,
-  SupportSla,
-  SupportSlaTone,
-  SupportStatus,
-  SupportTicket,
-  SupportTicketColumnId,
-  SupportTicketColumnVisibility,
-  SupportTicketSort,
-  SupportTicketSortKey,
-  SupportTicketsLabels,
-  SupportTicketsLabelsOverride,
-  SupportTicketsProps,
-  SupportTicketToggleColumnId,
-  SupportView,
-} from './types'
+export * from './options'
+export {
+  Support,
+  type SupportProps,
+  type SupportRulesProps,
+  type SupportTicketsProps,
+} from './support'
+export {
+  supportParts,
+  supportRulesParts,
+  supportTicketsParts,
+} from './support-parts'
+export type { SupportRuleCellProps } from './support-rules-cells'
+export { supportRulesView } from './support-rules-view'
+export {
+  type SupportTicketCellProps,
+  supportTicketsQueueAppearance,
+  supportTicketsStatusAppearance,
+} from './support-tickets-cells'
+export { supportTicketsView } from './support-tickets-view'
+export { supportViews } from './support-views'
+export type * from './types'
