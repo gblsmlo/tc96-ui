@@ -45,7 +45,7 @@ function assertColumnSort(
     fail(member, `"${column.sort}" is not a declared sort id`)
   }
   if (column.headerHidden) {
-    fail(member, 'a column with headerHidden cannot sort')
+    fail(member, 'a column with a hidden header cannot sort')
   }
 }
 

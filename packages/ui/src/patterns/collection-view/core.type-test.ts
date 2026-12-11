@@ -181,7 +181,7 @@ const headerResorted = extendCollectionView(headerSorted, {
 defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title', sort: 'title' }], sorts: ['name'], labels: { columns: { title: 'Title' }, sorts: { name: 'Name' } } })
 
 // biome-ignore format: one line, so the directive covers the whole statement
-// @ts-expect-error a column with headerHidden cannot sort
+// @ts-expect-error a column with a hidden header cannot sort
 defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title', sort: 'name', headerHidden: true }], sorts: ['name'], labels: { columns: { title: 'Title' }, sorts: { name: 'Name' } } })
 
 // biome-ignore format: one line, so the directive covers the whole statement

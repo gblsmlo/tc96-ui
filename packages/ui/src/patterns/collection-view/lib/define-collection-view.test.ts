@@ -199,7 +199,7 @@ describe('defineCollectionView: throws', () => {
       ],
     })
     expect(message).toMatch(
-      /^defineCollectionView: columns\.title\.sort.*headerHidden/,
+      /^defineCollectionView: columns\.title\.sort: a column with a hidden header cannot sort/,
     )
   })
 

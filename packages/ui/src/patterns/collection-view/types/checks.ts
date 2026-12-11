@@ -120,7 +120,7 @@ export type CollectionViewCheck<D> = Rule<
   > &
   Rule<
     Within<HiddenHeaderSorts<D>, never>,
-    'a column with headerHidden cannot sort'
+    'a column with a hidden header cannot sort'
   > &
   Rule<
     Within<FilterParents<D>, CollectionViewFilterIds<D> | 'view'>,
