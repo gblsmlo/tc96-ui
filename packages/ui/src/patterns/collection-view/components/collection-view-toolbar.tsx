@@ -1,13 +1,21 @@
 'use client'
 
+import { CaretDownIcon } from '@phosphor-icons/react'
+import { Button } from '@tc96/ui/button'
+import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
+import { ToolbarButton } from '@tc96/ui/toolbar'
 import type { ReactNode } from 'react'
+import { Action } from '../../collection/shared/components/collection-action'
 import { CollectionToolbar } from '../../toolbar/components/collection-toolbar'
 import {
   CollectionToolbarHeading,
   CollectionToolbarTitle,
 } from '../../toolbar/components/collection-toolbar-heading'
 import type { ViewSettingsSchema } from '../../view-settings/components'
-import type { CollectionViewToolbarDescription } from '../lib/resolve-collection-view-toolbar'
+import type {
+  CollectionViewToolbarCreate,
+  CollectionViewToolbarDescription,
+} from '../lib/resolve-collection-view-toolbar'
 import type {
   CollectionViewInput,
   CollectionViewTexts,
@@ -53,6 +61,41 @@ export interface CollectionViewToolbarProps<D extends CollectionViewInput> {
   onAction: (action: CollectionViewAction<D>) => void
 }
 
+function CollectionViewCreate<D extends CollectionViewInput>({
+  create,
+  onAction,
+}: Readonly<{
+  create: CollectionViewToolbarCreate
+  onAction: (action: CollectionViewAction<D>) => void
+}>) {
+  if (create.options.length === 0)
+    return (
+      <Action
+        label={create.label}
+        onClick={() => onAction({ type: 'create' })}
+      />
+    )
+
+  return (
+    <Menu>
+      <MenuTrigger render={<ToolbarButton render={<Button type="button" />} />}>
+        {create.label}
+        <CaretDownIcon aria-hidden="true" />
+      </MenuTrigger>
+      <MenuPopup align="end">
+        {create.options.map((option) => (
+          <MenuItem
+            key={option.id}
+            onClick={() => onAction({ option: option.id, type: 'create' })}
+          >
+            {option.label}
+          </MenuItem>
+        ))}
+      </MenuPopup>
+    </Menu>
+  )
+}
+
 export function CollectionViewToolbar<D extends CollectionViewInput>({
   catalogs,
   counts,
@@ -95,8 +138,12 @@ export function CollectionViewToolbar<D extends CollectionViewInput>({
     </CollectionToolbarHeading>
   )
 
+  const { create } = description
   const right =
-    start == null && end == null && settings === null ? undefined : (
+    start == null &&
+    end == null &&
+    settings === null &&
+    create === null ? undefined : (
       <>
         {start}
         {settings === null ? null : (
@@ -111,6 +158,9 @@ export function CollectionViewToolbar<D extends CollectionViewInput>({
             state={state}
             texts={texts}
           />
+        )}
+        {create === null ? null : (
+          <CollectionViewCreate create={create} onAction={onAction} />
         )}
         {end}
       </>

@@ -11,10 +11,16 @@ import type {
 } from '../types/definition'
 import { collectionViewSwitcherIds } from './view-switcher-bridge'
 
+export interface CollectionViewToolbarCreate {
+  readonly label: string
+  readonly options: readonly { readonly id: string; readonly label: string }[]
+}
+
 export interface CollectionViewToolbarDescription {
   readonly title: string
   readonly switcher: ViewSwitcherDefinition | null
   readonly savePreference: boolean
+  readonly create: CollectionViewToolbarCreate | null
 }
 
 type Views = NonNullable<CollectionViewInput['views']>
@@ -82,5 +88,15 @@ export function resolveCollectionViewToolbar<
         ? null
         : switcherOf(input, input.views, resolved),
     savePreference: input.savePreference === true,
+    create:
+      input.create === undefined
+        ? null
+        : {
+            label: resolved.create,
+            options: (input.create.options ?? []).map((id) => ({
+              id,
+              label: input.labels.create?.[id] ?? id,
+            })),
+          },
   }
 }

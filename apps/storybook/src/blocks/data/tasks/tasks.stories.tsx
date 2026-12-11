@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Tasks } from '@tc96/ui/blocks/data/tasks'
+import {
+  Tasks,
+  type TasksProps,
+  type TasksTask,
+  tasksPriorities,
+} from '@tc96/ui/blocks/data/tasks'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
+import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectBulkActionsDisabled,
@@ -9,13 +15,28 @@ import {
   reloadingA11y,
 } from '../../../test-utils/reloading.ts'
 import {
-  createOptions,
+  kinds,
+  now,
+  people,
   savedViews,
-  tasksArgs,
-  tasksLabelsPtBR,
+  tags,
+  tasksByDue,
 } from './fixtures/tasks.ts'
 
 const pageSize = 6
+
+const firstPage = tasksByDue.slice(0, pageSize)
+
+const priorityRank = (task: TasksTask) =>
+  task.priority === null
+    ? tasksPriorities.length
+    : tasksPriorities.indexOf(task.priority)
+
+// The table groups consecutive rows only, so the consumer orders the page by the grouping.
+const tableArgs = {
+  defaultState: { groupBy: 'priority', layout: 'datatable' },
+  records: [...firstPage].sort((a, b) => priorityRank(a) - priorityRank(b)),
+} satisfies Partial<TasksProps>
 
 const openDisplayMenu = async (
   canvasElement: HTMLElement,
@@ -37,23 +58,19 @@ const closeMenu = async () => {
 
 const meta = {
   args: {
-    ...tasksArgs,
-    groupBy: 'priority',
-    labels: tasksLabelsPtBR,
-    mode: 'list',
-    onCreate: fn(),
-    onPageChange: fn(),
-    onSavePreference: fn(),
-    onSavedViewSelect: fn(),
-    page: 1,
-    pageCount: Math.ceil(tasksArgs.tasks.length / pageSize),
+    catalogs: { kinds, people },
+    defaultState: { groupBy: 'priority', layout: 'list' },
+    now,
+    onAction: fn(),
+    onStateChange: fn(),
+    pageCount: Math.ceil(tasksByDue.length / pageSize),
     pageSize,
-    savedViewId: null,
+    records: firstPage,
     savedViews,
-    tasks: tasksArgs.tasks.slice(0, pageSize),
-    total: tasksArgs.tasks.length,
+    tags,
+    total: tasksByDue.length,
   },
-  component: Tasks,
+  component: metaComponent<TasksProps>(Tasks),
   decorators: [
     (Story) => (
       <div className="h-[calc(100dvh-2rem)]">
@@ -61,9 +78,37 @@ const meta = {
       </div>
     ),
   ],
-  parameters: { layout: 'padded' },
+  parameters: {
+    docs: {
+      usage: `
+import { Tasks, tasksView } from '@tc96/ui/blocks/data/tasks'
+import { extendCollectionView } from '@tc96/ui/patterns/collection-view'
+
+const view = extendCollectionView(tasksView, {
+  remove: { layouts: ['kanban'] },
+  change: { texts: { title: 'Minhas tarefas' } },
+})
+
+export function TasksScreen({ records, people, kinds, tags, state, onStateChange, onAction }) {
+  return (
+    <Tasks
+      catalogs={{ kinds, people }}
+      definition={view}
+      onAction={onAction}
+      onStateChange={onStateChange}
+      records={records}
+      state={state}
+      tags={tags}
+    />
+  )
+}
+`,
+    },
+    layout: 'padded',
+  },
+  render: (args) => <Tasks {...args} />,
   title: 'Blocks/Data/Tasks',
-} satisfies Meta<typeof Tasks>
+} satisfies Meta<TasksProps>
 
 export default meta
 
@@ -73,16 +118,21 @@ export const Default: Story = {
   name: 'List',
 }
 
+const kanbanArgs = {
+  defaultState: { groupBy: 'priority', layout: 'kanban' },
+  pageCount: undefined,
+  records: tasksByDue,
+} satisfies Partial<TasksProps>
+
 export const Kanban: Story = {
-  args: { mode: 'kanban', tasks: tasksArgs.tasks },
+  args: kanbanArgs,
 }
 
 export const Table: Story = {
-  args: { mode: 'datatable' },
+  args: tableArgs,
 }
 
 export const CreateFromMenu: Story = {
-  args: { createOptions },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
@@ -90,25 +140,28 @@ export const CreateFromMenu: Story = {
     ).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Nova tarefa' }))
-    const body = within(canvasElement.ownerDocument.body)
     await userEvent.click(
-      await body.findByRole('menuitem', { name: 'Checklist' }),
+      await screen.findByRole('menuitem', { name: 'Checklist' }),
     )
-    await expect(args.onCreate).toHaveBeenCalledWith('checklist')
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      option: 'checklist',
+      type: 'create',
+    })
   },
   tags: ['!dev', '!autodocs'],
 }
 
 export const DisplayMenuFiltersByStatus: Story = {
   play: async ({ args, canvasElement }) => {
-    const statusSpy = args.onStatusFilterChange
-    if (!statusSpy) throw new Error('The story needs onStatusFilterChange.')
     const menu = await openDisplayMenu(canvasElement)
     await userEvent.click(menu.getByRole('menuitem', { name: /^Status/ }))
     await userEvent.click(
       await screen.findByRole('menuitemradio', { name: 'A fazer' }),
     )
-    await expect(statusSpy).toHaveBeenLastCalledWith('todo')
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ filters: { status: 'todo' }, page: 1 }),
+      { filter: 'status', type: 'filter', value: 'todo' },
+    )
     await closeMenu()
     await expect(
       within(canvasElement).getByRole('button', { name: 'Visualização (1)' }),
@@ -120,7 +173,10 @@ export const DisplayMenuFiltersByStatus: Story = {
     await userEvent.click(
       await screen.findByRole('menuitem', { name: 'Limpar filtros' }),
     )
-    await expect(statusSpy).toHaveBeenLastCalledWith(null)
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ filters: {}, page: 1 }),
+      { type: 'clearFilters' },
+    )
     await closeMenu()
     await expect(
       within(canvasElement).getByRole('button', { name: 'Visualização' }),
@@ -131,41 +187,134 @@ export const DisplayMenuFiltersByStatus: Story = {
 
 export const DisplayMenuToggleColumn: Story = {
   play: async ({ args, canvasElement }) => {
-    const columnsSpy = args.onVisibleColumnsChange
-    if (!columnsSpy) throw new Error('The story needs onVisibleColumnsChange.')
     await openDisplayMenu(canvasElement)
     await userEvent.click(
       await screen.findByRole('menuitemcheckbox', { name: 'Projeto' }),
     )
-    await expect(columnsSpy).toHaveBeenCalled()
-    const next = columnsSpy.mock.lastCall?.[0] ?? []
-    await expect(next).not.toContain('kind')
-    await expect(next).toContain('priority')
+    const visibleColumns = expect.not.arrayContaining(['kind'])
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ visibleColumns }),
+      { type: 'visibleColumns', visibleColumns },
+    )
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        visibleColumns: expect.arrayContaining(['priority']),
+      }),
+      expect.anything(),
+    )
     await closeMenu()
   },
   tags: ['!dev', '!autodocs'],
 }
 
-export const DisplayMenuKanbanGroupsByPriorityOrStatus: Story = {
-  args: { mode: 'kanban', tasks: tasksArgs.tasks },
-  play: async ({ canvasElement }) => {
+export const DisplayMenuGroupsTheKanban: Story = {
+  args: kanbanArgs,
+  play: async ({ args, canvasElement }) => {
     const menu = await openDisplayMenu(canvasElement)
     await userEvent.click(menu.getByRole('menuitem', { name: /^Agrupamento/ }))
-    await screen.findByRole('menuitemradio', { name: 'Prioridade' })
-    const submenu = within(screen.getAllByRole('menu').at(-1) as HTMLElement)
-    await expect(
-      submenu.getAllByRole('menuitemradio').map((item) => item.textContent),
-    ).toEqual(['Prioridade', 'Status'])
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'Status' }),
+    )
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ groupBy: 'status', layout: 'kanban' }),
+      { groupBy: 'status', type: 'groupBy' },
+    )
     await closeMenu()
   },
   tags: ['!dev', '!autodocs'],
 }
 
-const [firstTask] = tasksArgs.tasks
+const [firstTask] = tasksByDue
+
+export const SavedViewSwitcherReportsTheChoice: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Todas as tarefas' }),
+    )
+    const views = within(await screen.findByRole('dialog'))
+    await userEvent.click(views.getByRole('button', { name: /^Atrasadas/ }))
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 1, savedViewId: 'overdue' }),
+      { savedViewId: 'overdue', type: 'savedView' },
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+
+    await userEvent.click(canvas.getByRole('button', { name: /^Atrasadas/ }))
+    const reopened = within(await screen.findByRole('dialog'))
+    await userEvent.click(
+      reopened.getByRole('button', { name: 'Todas as tarefas' }),
+    )
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ savedViewId: null, view: null }),
+      { type: 'view', view: null },
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const CellEditReportsTheField: Story = {
+  args: tableArgs,
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', {
+        name: 'Status: Concluído. Alterar status',
+      }),
+    )
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'A fazer' }),
+    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      field: 'status',
+      id: firstTask.id,
+      type: 'edit',
+      value: 'todo',
+    })
+    await expect(args.onStateChange).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const SelectionRunsStatusChoice: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: `Selecionar ${firstTask.title}` }),
+    )
+    const actions = within(
+      await canvas.findByRole('toolbar', {
+        name: 'Ações das tarefas selecionadas',
+      }),
+    )
+    await userEvent.click(actions.getByRole('button', { name: 'Status' }))
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Concluído' }),
+    )
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ selectedIds: [] }),
+      { cause: 'action', selectedIds: [], type: 'select' },
+    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      action: 'status',
+      choice: 'done',
+      ids: [firstTask.id],
+      type: 'run',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
 
 export const Reloading: Story = {
   parameters: { a11y: reloadingA11y },
-  args: { pending: true, selectedIds: [firstTask.id] },
+  args: {
+    defaultState: {
+      groupBy: 'priority',
+      layout: 'list',
+      selectedIds: [firstTask.id],
+    },
+    pending: true,
+  },
   play: async ({ canvasElement }) => {
     await expectRecordsStayWhileReloading(
       canvasElement,
@@ -182,46 +331,37 @@ export const Reloading: Story = {
 }
 
 export const PendingShowsSkeleton: Story = {
-  args: { pending: true, tasks: [], total: 0 },
+  args: { pending: true, records: [], total: 0 },
   play: async ({ canvasElement }) => {
     await expectSkeletonWhilePending(canvasElement)
   },
   tags: ['!dev', '!autodocs'],
 }
 
+const pendingArgs = { pending: true, records: [], total: 0 }
+
 export const MountsOnceInTheList: Story = {
-  args: { mode: 'list' },
-  ...mountsOnce(
-    { pending: true, tasks: [], total: 0 },
-    {
-      footer: true,
-      header: true,
-      mode: 'list',
-      recordText: firstTask.title,
-    },
-  ),
+  ...mountsOnce(pendingArgs, {
+    footer: true,
+    mode: 'list',
+    recordText: firstTask.title,
+  }),
 }
 
 export const MountsOnceInTheTable: Story = {
-  args: { mode: 'datatable' },
-  ...mountsOnce(
-    { pending: true, tasks: [], total: 0 },
-    {
-      footer: true,
-      mode: 'table',
-      recordText: firstTask.title,
-    },
-  ),
+  args: tableArgs,
+  ...mountsOnce(pendingArgs, {
+    footer: true,
+    mode: 'table',
+    recordText: firstTask.title,
+  }),
 }
 
 export const MountsOnceInTheKanban: Story = {
-  args: { mode: 'kanban', tasks: tasksArgs.tasks },
-  ...mountsOnce(
-    { pending: true, tasks: [], total: 0 },
-    {
-      footer: false,
-      mode: 'kanban',
-      recordText: firstTask.title,
-    },
-  ),
+  args: kanbanArgs,
+  ...mountsOnce(pendingArgs, {
+    footer: false,
+    mode: 'kanban',
+    recordText: firstTask.title,
+  }),
 }

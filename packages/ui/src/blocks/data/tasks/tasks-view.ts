@@ -1,0 +1,170 @@
+import {
+  collectionViewType,
+  defineCollectionView,
+} from '@tc96/ui/patterns/collection-view/core'
+import {
+  tasksCreateOptions,
+  tasksPriorities,
+  tasksPriorityChoices,
+  tasksSorts,
+  tasksStatuses,
+} from './options'
+import type { TasksTask } from './types'
+
+const statusLabels = {
+  todo: 'A fazer',
+  'in-progress': 'Em andamento',
+  done: 'Concluído',
+  canceled: 'Cancelado',
+} as const
+
+const priorityLabels = {
+  urgent: 'Urgente',
+  high: 'Alta',
+  medium: 'Média',
+  low: 'Baixa',
+  none: 'Sem prioridade',
+} as const
+
+const fieldLabels = {
+  assignees: 'Responsáveis',
+  due: 'Prazo',
+  kind: 'Projeto',
+  priority: 'Prioridade',
+  tags: 'Tags',
+} as const
+
+export const tasksView = defineCollectionView({
+  key: 'tasks',
+  record: {
+    type: collectionViewType<TasksTask>(),
+    key: 'id',
+    label: 'title',
+  },
+  layouts: { list: true, kanban: { groupBy: 'status' }, datatable: true },
+  views: { all: true, items: [], saved: true },
+  columns: [
+    { id: 'title', size: 360, loading: 'title' },
+    { id: 'tags', size: 200, loading: 'badge', hideable: true, icon: 'tag' },
+    { id: 'due', size: 150, hideable: true, icon: 'calendar' },
+    { id: 'kind', size: 190, hideable: true, icon: 'project' },
+    {
+      id: 'assignees',
+      size: 200,
+      loading: 'avatar',
+      hideable: true,
+      icon: 'user',
+    },
+    {
+      id: 'priority',
+      size: 150,
+      loading: 'badge',
+      hideable: true,
+      icon: 'priority',
+    },
+    { id: 'updated', size: 170, hideable: true, icon: 'recent' },
+  ],
+  sorts: tasksSorts,
+  filters: {
+    status: { options: tasksStatuses, icon: 'status' },
+    priority: { options: tasksPriorityChoices, icon: 'priority' },
+    assignee: { options: 'people', icon: 'user' },
+    kind: { options: 'kinds', icon: 'project' },
+  },
+  groupings: {
+    priority: { field: 'priority', options: tasksPriorities, movable: true },
+    status: { field: 'status', options: tasksStatuses, movable: true },
+    kind: { field: 'kindId', options: 'kinds' },
+  },
+  actions: {
+    complete: { on: 'selection', icon: 'complete' },
+    status: { on: 'selection', choices: tasksStatuses },
+    priority: { on: 'selection', choices: tasksPriorityChoices },
+    kind: { on: 'selection', choices: 'kinds' },
+    assignees: { on: 'selection', choices: 'people' },
+    delete: { on: 'selection', icon: 'delete', tone: 'destructive' },
+  },
+  edits: ['status', 'priority', 'assigneeIds', 'dueAt', 'kindId', 'tagIds'],
+  create: { options: tasksCreateOptions },
+  pagination: true,
+  selection: true,
+  savePreference: true,
+  defaults: { sort: { id: 'due', direction: 'asc' } },
+  labels: {
+    columns: { ...fieldLabels, title: 'Tarefa', updated: 'Atualizada' },
+    sorts: {
+      due: 'Prazo',
+      updated: 'Atualização',
+      priority: 'Prioridade',
+      title: 'Título',
+      kind: 'Projeto',
+    },
+    filters: {
+      status: 'Status',
+      priority: 'Prioridade',
+      assignee: 'Responsável',
+      kind: 'Projeto',
+    },
+    options: { status: statusLabels, priority: priorityLabels },
+    groupings: { priority: 'Prioridade', status: 'Status', kind: 'Projeto' },
+    actions: {
+      complete: 'Concluir',
+      status: 'Status',
+      priority: 'Prioridade',
+      kind: 'Projeto',
+      assignees: 'Responsáveis',
+      delete: 'Excluir',
+    },
+    views: { all: 'Todas as tarefas' },
+    create: {
+      task: 'Tarefa',
+      checklist: 'Checklist',
+      'from-template': 'A partir de um modelo',
+    },
+  },
+  texts: {
+    anyValue: 'Todos',
+    changeStatus: 'Status: {status}. Alterar status',
+    clearDate: 'Limpar data',
+    create: 'Nova tarefa',
+    display: 'Visualização',
+    empty: 'Nenhuma tarefa ainda.',
+    emptyColumn: 'Nenhuma tarefa nesta coluna.',
+    emptyFiltered: 'Nenhuma tarefa com esses filtros.',
+    errorTitle: 'Não foi possível carregar as tarefas',
+    fields: { ...fieldLabels, status: 'Status' },
+    loading: 'Carregando tarefas',
+    noDue: 'Sem prazo',
+    noKind: 'Sem projeto',
+    openRecord: 'Abrir tarefa: {label}',
+    pagination: 'Paginação de tarefas',
+    peoplePicker: {
+      add: 'Adicionar responsável',
+      count: { one: '{count} responsável', other: '{count} responsáveis' },
+      empty: 'Nenhuma pessoa encontrada.',
+      loading: 'Carregando pessoas…',
+      remove: 'Remover',
+    },
+    priorities: priorityLabels,
+    selectAll: 'Selecionar todas as tarefas',
+    selectedCount: {
+      one: '{count} tarefa selecionada',
+      other: '{count} tarefas selecionadas',
+    },
+    selectionActions: 'Ações das tarefas selecionadas',
+    showAllColumns: 'Mostrar todas as colunas',
+    statuses: statusLabels,
+    tagPicker: {
+      add: 'Adicionar tag',
+      count: { one: '{count} Tag', other: '{count} Tags' },
+      empty: 'Nenhuma tag encontrada.',
+      loading: 'Carregando tags…',
+      remove: 'Remover tag',
+    },
+    title: 'Todas as tarefas',
+    toolbar: 'Controles das tarefas',
+    unassigned: 'Sem responsável',
+    viewList: 'Visões',
+    visibleColumns: 'Colunas exibidas',
+  },
+})
