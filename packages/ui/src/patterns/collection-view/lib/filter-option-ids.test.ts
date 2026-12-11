@@ -67,6 +67,7 @@ const state: CollectionViewState = {
   visibleColumns: ['title'],
   selectedIds: [],
   page: 1,
+  density: 'medium',
 }
 
 function sorted(ids: readonly string[] | null): string[] | null {

@@ -26,6 +26,7 @@ import {
 import { useLatestCallback } from '../../../collection/shared/hooks/use-latest-callback'
 import { CollectionProvider } from '../../../collection/store/collection-provider'
 import type { CollectionDefinition } from '../../../collection/types/collection'
+import type { DataGridTable } from '../../../data-grid/lib/data-grid-features'
 import { useDataTable } from '../../../data-table/use-data-table'
 import type { KanbanColumnData } from '../../../kanban/types'
 import {
@@ -109,6 +110,8 @@ type AddedActionHandlers = Readonly<
 
 const noIcons: Readonly<Record<string, CollectionViewIcon | undefined>> = {}
 
+const withoutColumnMenu = { enableColumnPinning: false, enableHiding: false }
+
 function toggledGroup(
   before: readonly string[],
   next: readonly string[],
@@ -119,7 +122,7 @@ function toggledGroup(
   return id === undefined ? undefined : { collapsed: added !== undefined, id }
 }
 
-/** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher, the display menu and the create control, the layout in `state.layout`, the row menu, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `list`, `gallery`, `kanban` and `calendar` layouts, the last four through `parts.records`, groups the list and the kanban by `state.groupBy`, and offers the declared ones as tabs of the display menu; a kanban drop reports one `move` action and a calendar drop one `reschedule` event, and neither moves the record itself. */
+/** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher, the display menu and the create control, the layout in `state.layout`, the row menu, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `datagrid`, `list`, `gallery`, `kanban` and `calendar` layouts, the two tables from `parts.cells` at `state.density` and the other four through `parts.records`, groups the list and the kanban by `state.groupBy`, and offers the declared ones as tabs of the display menu; a kanban drop reports one `move` action and a calendar drop one `reschedule` event, and neither moves the record itself. A cell edit reports one `edit` action; the draft and the error it leaves are fields of the records the consumer passes back. */
 export function CollectionView<
   const D extends CollectionViewInput,
   TOptions = undefined,
@@ -309,6 +312,7 @@ export function CollectionView<
     onRowSelectionChange: (selection) =>
       select(Object.keys(selection).filter((id) => selection[id])),
     rowSelection,
+    tableOptions: withoutColumnMenu,
   })
 
   const groupBy = kanbanGroupBy(definition, current.layout, current.groupBy)
@@ -571,6 +575,24 @@ export function CollectionView<
   ) : undefined
 
   const emptyMessage = filtered ? resolved.emptyFiltered : resolved.empty
+  const tableLayout = {
+    'aria-label': resolved.title,
+    collapsedGroupIds: collapsedLabels,
+    density: current.density,
+    emptyMessage,
+    getGroupToggleLabel,
+    getRowGroup:
+      groupLabels === null || groupField === undefined
+        ? undefined
+        : (record: CollectionViewRow<D>) => {
+            const value = recordField(record, groupField)
+            return value == null ? null : groupLabels.labelOf(String(value))
+          },
+    loadingLabel: resolved.loading,
+    onCollapsedGroupIdsChange:
+      groupLabels === null ? undefined : changeCollapsedGroups,
+    selectionActions: selectionBar,
+  }
   const named =
     resolved.title === undefined
       ? {}
@@ -617,29 +639,20 @@ export function CollectionView<
               <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
                 <CollectionLayoutOutlet
                   collection={collection}
+                  datagrid={{
+                    ...tableLayout,
+                    table: table as unknown as DataGridTable<
+                      CollectionViewRow<D>
+                    >,
+                  }}
                   datatable={{
-                    'aria-label': resolved.title,
-                    collapsedGroupIds: collapsedLabels,
-                    emptyMessage,
-                    getGroupToggleLabel,
+                    ...tableLayout,
                     getRowCanOpen: (row) =>
                       isAllowedBy(definition.record.openWhen, row.original),
-                    getRowGroup:
-                      groupLabels === null || groupField === undefined
-                        ? undefined
-                        : (record) => {
-                            const value = recordField(record, groupField)
-                            return value == null
-                              ? null
-                              : groupLabels.labelOf(String(value))
-                          },
                     getRowOpenLabel: (row) =>
                       formatCollectionViewText(resolved.openRecord, {
                         label: String(recordField(row.original, labelField)),
                       }),
-                    loadingLabel: resolved.loading,
-                    onCollapsedGroupIdsChange:
-                      groupLabels === null ? undefined : changeCollapsedGroups,
                     onRowOpen: onAction
                       ? (row) =>
                           onAction({
@@ -647,7 +660,6 @@ export function CollectionView<
                             type: 'open',
                           })
                       : undefined,
-                    selectionActions: selectionBar,
                     table,
                   }}
                   calendar={
@@ -691,7 +703,8 @@ export function CollectionView<
                   renderKanbanRecord={renderers.kanban}
                   renderListRecord={renderers.list}
                 />
-                {drawnLayout === 'datatable' ? null : (
+                {drawnLayout === 'datatable' ||
+                drawnLayout === 'datagrid' ? null : (
                   <SelectionActions
                     selectionActions={selectionBar}
                     slot="collection-view-selection-actions"

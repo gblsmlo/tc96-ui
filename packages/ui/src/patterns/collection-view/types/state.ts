@@ -2,6 +2,7 @@ import type {
   CollectionViewActionIds,
   CollectionViewAddedActionIds,
   CollectionViewColumnIds,
+  CollectionViewDensity,
   CollectionViewEditFields,
   CollectionViewEventsOf,
   CollectionViewFilterIds,
@@ -48,6 +49,7 @@ export interface CollectionViewState<
   visibleColumns: readonly TIds['column'][]
   selectedIds: readonly string[]
   page: number
+  density: CollectionViewDensity
 }
 
 export type CollectionViewDefaultsOf<
@@ -75,6 +77,7 @@ export type CollectionViewChange<
   | { type: 'visibleColumns'; visibleColumns: readonly TIds['column'][] }
   | { type: 'select'; selectedIds: readonly string[]; cause?: 'action' }
   | { type: 'page'; page: number }
+  | { type: 'density'; density: CollectionViewDensity }
 
 export type CollectionViewRecordAction<D> =
   | { type: 'open'; id: string }

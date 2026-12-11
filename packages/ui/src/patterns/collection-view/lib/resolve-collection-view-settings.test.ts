@@ -115,6 +115,7 @@ describe('collectionViewSettingsIds', () => {
     expect(collectionViewSettingsIds.sortDirection).toBe('sortDirection')
     expect(collectionViewSettingsIds.groupBy).toBe('groupBy')
     expect(collectionViewSettingsIds.columns).toBe('columns')
+    expect(collectionViewSettingsIds.density).toBe('density')
     expect(collectionViewSettingsIds.filterPrefix).toBe('filter:')
   })
 })
@@ -388,5 +389,57 @@ describe('resolveCollectionViewSettings: layout tabs', () => {
       layouts: { datatable: true, gallery: true },
     } as const satisfies CollectionViewInput
     expect(schemaOf(tabsOnly).modes).toHaveLength(2)
+  })
+})
+
+describe('resolveCollectionViewSettings: density and the data grid', () => {
+  const dense = {
+    ...layered,
+    layouts: { ...layered.layouts, datagrid: true },
+    density: true,
+    defaults: { ...full.defaults, density: 'compact' },
+  } as const satisfies CollectionViewInput
+  const idsIn = (mode: string) =>
+    resolveViewSettingsLayout(schemaOf(dense), mode as never).sections.flatMap(
+      (section) => section.items.map((item) => item.id),
+    )
+
+  test('offers the three densities, labelled, after the grouping', () => {
+    const items = itemsOf(dense).map((item) => item.id)
+    expect(items.indexOf('density')).toBe(items.indexOf('groupBy') + 1)
+    expect(optionsOf(itemOf(dense, 'density'))).toEqual([
+      { value: 'compact', label: 'Compacta' },
+      { value: 'medium', label: 'Padrão' },
+      { value: 'comfortable', label: 'Confortável' },
+    ])
+    expect(itemOf(dense, 'density')).toMatchObject({
+      kind: 'single',
+      label: 'Altura das linhas',
+    })
+  })
+
+  test('starts at the density of the initial state', () => {
+    expect(schemaOf(dense).defaults).toMatchObject({
+      layouts: { datatable: { density: 'compact' } },
+    })
+  })
+
+  test('offers no density without density: true', () => {
+    expect(itemOf(layered, 'density')).toBeUndefined()
+  })
+
+  test('shows the density only in the layouts that draw rows of a table', () => {
+    expect(idsIn('datatable')).toContain('density')
+    expect(idsIn('datagrid')).toContain('density')
+    for (const mode of ['list', 'gallery', 'kanban', 'calendar']) {
+      expect(idsIn(mode)).not.toContain('density')
+    }
+    expect(idsIn('datagrid')).toContain('groupBy')
+  })
+
+  test('offers the data grid as a tab with its name and icon', () => {
+    expect(
+      schemaOf(dense, 'en').modes?.find((mode) => mode.value === 'datagrid'),
+    ).toEqual({ icon: 'grid', label: 'Data grid', value: 'datagrid' })
   })
 })

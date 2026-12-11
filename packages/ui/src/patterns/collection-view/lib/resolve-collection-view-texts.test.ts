@@ -54,7 +54,7 @@ function deepFreeze<T>(value: T): T {
 
 function expectedTexts(labels: VocabularyLabels) {
   const { collection, collectionCount, viewLayout, viewSettings } = labels
-  const { viewStatus, viewSwitcher } = labels
+  const { viewDensity, viewStatus, viewSwitcher } = labels
   return {
     loading: viewStatus.loadingRow,
     empty: viewStatus.empty,
@@ -112,8 +112,15 @@ function expectedTexts(labels: VocabularyLabels) {
     lastPage: collection.lastPage,
     toolbar: collection.toolbar,
     create: collection.create,
+    density: viewSettings.density,
+    densities: {
+      comfortable: viewDensity.comfortable,
+      compact: viewDensity.compact,
+      medium: viewDensity.medium,
+    },
     layouts: {
       calendar: viewLayout.calendar,
+      datagrid: viewLayout.datagrid,
       datatable: viewLayout.datatable,
       gallery: viewLayout.gallery,
       kanban: viewLayout.kanban,
@@ -150,6 +157,7 @@ describe('resolveCollectionViewTexts: no texts in the definition', () => {
     const texts = resolveCollectionViewTexts(bare, 'en')
     expect(Object.keys(texts.layouts).sort()).toEqual([
       'calendar',
+      'datagrid',
       'datatable',
       'gallery',
       'kanban',

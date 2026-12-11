@@ -49,6 +49,7 @@ function sameState(a: State, b: State): boolean {
     a.savedViewId === b.savedViewId &&
     a.groupBy === b.groupBy &&
     a.page === b.page &&
+    a.density === b.density &&
     sameSort(a.sort, b.sort) &&
     sameFilters(a.filters, b.filters) &&
     sameList(a.collapsedGroupIds, b.collapsedGroupIds) &&
@@ -191,6 +192,7 @@ function reduce(
           filters: initial.filters,
           groupBy: kanbanGroupBy(definition, state.layout, initial.groupBy),
           visibleColumns: initial.visibleColumns,
+          density: initial.density,
           collapsedGroupIds: [],
         },
         true,
@@ -236,6 +238,10 @@ function reduce(
         : state.page
       return page === state.page ? state : { ...state, page }
     }
+    case 'density':
+      return change.density === state.density
+        ? state
+        : { ...state, density: change.density }
   }
 }
 

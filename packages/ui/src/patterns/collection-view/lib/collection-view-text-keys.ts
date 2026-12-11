@@ -15,6 +15,8 @@ export const collectionViewTextKeys: CollectionViewTextKeys = {
   clearSelection: true,
   collapseGroup: true,
   create: true,
+  densities: { comfortable: true, compact: true, medium: true },
+  density: true,
   display: true,
   empty: true,
   emptyColumn: true,
@@ -30,6 +32,7 @@ export const collectionViewTextKeys: CollectionViewTextKeys = {
   lastPage: true,
   layouts: {
     calendar: true,
+    datagrid: true,
     datatable: true,
     gallery: true,
     kanban: true,

@@ -64,6 +64,7 @@ export type CollectionViewActionInput =
 
 export interface CollectionViewLayoutsInput {
   readonly calendar?: true
+  readonly datagrid?: true
   readonly datatable?: true
   readonly gallery?: true
   readonly kanban?: { readonly groupBy: string }
@@ -71,6 +72,8 @@ export interface CollectionViewLayoutsInput {
 }
 
 type CollectionViewLayout = keyof CollectionViewLayoutsInput
+
+export type CollectionViewDensity = 'comfortable' | 'compact' | 'medium'
 
 export interface CollectionViewSavedViewTexts {
   readonly create: string
@@ -98,6 +101,8 @@ export interface CollectionViewTexts {
   readonly clearSelection: string
   readonly collapseGroup: string
   readonly create: string
+  readonly densities: { readonly [K in CollectionViewDensity]: string }
+  readonly density: string
   readonly display: string
   readonly empty: string
   readonly emptyColumn: string
@@ -168,6 +173,7 @@ export interface CollectionViewDefaultsInput {
   readonly filters?: { readonly [filter: string]: CollectionViewFilterValue }
   readonly groupBy?: string | null
   readonly visibleColumns?: readonly string[]
+  readonly density?: CollectionViewDensity
 }
 
 export interface CollectionViewInput {
@@ -190,6 +196,7 @@ export interface CollectionViewInput {
   readonly pagination?: boolean
   readonly selection?: boolean
   readonly savePreference?: boolean
+  readonly density?: boolean
   readonly labels: CollectionViewLabelsInput
   readonly texts?: CollectionViewTextsInput
   readonly defaults?: CollectionViewDefaultsInput

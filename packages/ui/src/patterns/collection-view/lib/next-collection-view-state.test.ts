@@ -85,6 +85,7 @@ const base: State = {
   visibleColumns: ['title', 'owner'],
   selectedIds: ['r1', 'r2'],
   page: 3,
+  density: 'medium',
 }
 
 function stateWith(overrides: Partial<State>): State {
@@ -398,9 +399,10 @@ describe('nextCollectionViewState: reset settings', () => {
     collapsedGroupIds: ['ana', 'bia'],
     visibleColumns: ['title'],
     page: 6,
+    density: 'comfortable',
   })
 
-  test('brings sort, filters, grouping and columns back to their initial values', () => {
+  test('brings sort, filters, grouping, columns and density back to their initial values', () => {
     const next = nextCollectionViewState(definition, start, {
       type: 'resetSettings',
     })
@@ -408,6 +410,7 @@ describe('nextCollectionViewState: reset settings', () => {
     expect(next.filters).toEqual({ status: 'open' })
     expect(next.groupBy).toBeNull()
     expect(next.visibleColumns).toEqual(['title', 'status', 'owner'])
+    expect(next.density).toBe('medium')
   })
 
   test('empties the collapsed groups and goes back to page 1', () => {
@@ -673,6 +676,26 @@ describe('nextCollectionViewState: visible columns, selection and page', () => {
   test('the same page changes nothing', () => {
     expect(
       nextCollectionViewState(definition, base, { type: 'page', page: 3 }),
+    ).toBe(base)
+  })
+})
+
+describe('nextCollectionViewState: density', () => {
+  test('sets the density and keeps the page, the selection and every other field', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'density',
+        density: 'compact',
+      }),
+    ).toEqual({ ...base, density: 'compact' })
+  })
+
+  test('the density on screen changes nothing', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'density',
+        density: 'medium',
+      }),
     ).toBe(base)
   })
 })

@@ -60,6 +60,7 @@ const baseState: State = {
   visibleColumns: ['title'],
   selectedIds: [],
   page: 1,
+  density: 'medium',
 }
 
 const records: Request[] = [
