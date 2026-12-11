@@ -3502,8 +3502,10 @@
     "crmLeadsParts",
     "crmLeadsSorts",
     "crmLeadsView",
+    "crmParts",
     "crmPeopleParts",
-    "crmPeopleView"
+    "crmPeopleView",
+    "crmViews"
   ],
   "block:dashboard-7": [
     "Dashboard7",

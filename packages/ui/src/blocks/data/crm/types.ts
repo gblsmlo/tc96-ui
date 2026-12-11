@@ -93,6 +93,6 @@ export interface CrmLeadsPartsOptions {
 }
 
 export interface CrmContactsPartsOptions {
-  /** The confirmed search text the search field shows. */
-  readonly search: string
+  /** The confirmed search text the search field shows; without it the toolbar has no search field. */
+  readonly search?: string
 }

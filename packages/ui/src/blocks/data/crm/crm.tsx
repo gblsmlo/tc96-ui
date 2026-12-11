@@ -7,9 +7,10 @@ import type {
   CollectionViewProps,
 } from '@tc96/ui/patterns/collection-view/parts'
 import { type ReactNode, useMemo } from 'react'
-import { crmCompaniesView, crmPeopleView } from './crm-contacts-view'
-import { crmLeadsView } from './crm-leads-view'
-import { crmCompaniesParts, crmLeadsParts, crmPeopleParts } from './crm-parts'
+import type { crmPeopleView } from './crm-contacts-view'
+import type { crmLeadsView } from './crm-leads-view'
+import { crmParts } from './crm-parts'
+import { crmViews } from './crm-views'
 import {
   activeCrmLeadsStageOf,
   crmLeadRowOf,
@@ -26,11 +27,7 @@ import type {
   CrmLeadsStage,
 } from './types'
 
-interface CrmViews {
-  companies: typeof crmCompaniesView
-  leads: typeof crmLeadsView
-  people: typeof crmPeopleView
-}
+type CrmViews = typeof crmViews
 
 type CrmContext = keyof CrmViews
 
@@ -68,7 +65,7 @@ export type CrmContactsProps<
   CrmContactsPartsOptions,
   K extends 'people' ? CrmContactsPerson : CrmContactsCompany
 > & {
-  /** The confirmed search text the toolbar's search field shows; the field reports the `search` event. */
+  /** The confirmed search text; when set, the toolbar shows the search field, which reports the `search` event. */
   search?: string
 }
 
@@ -111,14 +108,14 @@ function CrmLeads({
   tags = noOptions,
   ...rest
 }: CrmLeadsProps) {
-  const activeDefinition = definition ?? crmLeadsView
+  const activeDefinition = definition ?? crmViews.leads
   const origins = activeDefinition.labels.options.origin
   const rows = useMemo(() => records.map(crmLeadRowOf), [records])
   const catalogs = useMemo(
     () => crmLeadsCatalogsOf({ leads: records, origins, owners, stages, tags }),
     [origins, owners, records, stages, tags],
   )
-  const base = parts ?? crmLeadsParts
+  const base = parts ?? crmParts.leads
   const showsBoardNotice =
     boardHasMore && !error && !(pending && records.length === 0)
   const mountedParts = useMemo(
@@ -157,27 +154,21 @@ function CrmLeads({
   )
 }
 
-const contactDefaults = {
-  companies: { definition: crmCompaniesView, parts: crmCompaniesParts },
-  people: { definition: crmPeopleView, parts: crmPeopleParts },
-} as const
-
 function CrmContacts({
   context,
   definition,
   parts,
-  search = '',
+  search,
   ...rest
 }: CrmContactsProps) {
-  const defaults = contactDefaults[context]
-  const base = parts ?? defaults.parts
+  const base = parts ?? crmParts[context]
   const mountedParts = useMemo(
     () => ({ ...base, options: { ...base.options, search } }),
     [base, search],
   )
   const mounted = {
     ...rest,
-    definition: definition ?? defaults.definition,
+    definition: definition ?? crmViews[context],
     parts: mountedParts,
   } as unknown as CollectionViewProps<
     typeof crmPeopleView,
@@ -188,8 +179,7 @@ function CrmContacts({
 
 /**
  * The one CRM block, built on `CollectionView` with one definition and one
- * parts map per `context`: `crmPeopleView`, `crmCompaniesView` and
- * `crmLeadsView`. Changing `context` mounts the screen anew. The Pessoas and
+ * parts map per `context`: `crmViews` and `crmParts`. Changing `context` mounts the screen anew. The Pessoas and
  * Empresas items of the contacts switcher report a `view` change through
  * `onStateChange`; the consumer answers it by switching `context`. Controlled:
  * it never fetches, filters, sorts, pages or edits records; every gesture

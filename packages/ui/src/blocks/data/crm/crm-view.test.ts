@@ -42,6 +42,7 @@ describe('crm definitions', () => {
     for (const file of [
       './crm-contacts-view.ts',
       './crm-leads-view.ts',
+      './crm-views.ts',
       './options.ts',
       './types.ts',
     ]) {

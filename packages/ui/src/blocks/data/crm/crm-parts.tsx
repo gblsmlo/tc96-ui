@@ -61,7 +61,7 @@ export const crmPeopleParts = defineCollectionParts<
     tags: CrmContactsTagsCell,
   },
   icons: contactIcons,
-  options: { search: '' },
+  options: {},
   records: { list: CrmPeopleListRow },
   slots: { toolbarStart: CrmContactsSearch },
 })
@@ -78,7 +78,7 @@ export const crmCompaniesParts = defineCollectionParts<
     tags: CrmContactsTagsCell,
   },
   icons: { ...contactIcons, sector: ShapesIcon },
-  options: { search: '' },
+  options: {},
   records: { list: CrmCompaniesListRow },
   slots: { toolbarStart: CrmContactsSearch },
 })
@@ -114,3 +114,9 @@ export const crmLeadsParts = defineCollectionParts<
     kanbanGroup: CrmLeadsColumnHeader,
   },
 })
+
+export const crmParts = {
+  companies: crmCompaniesParts,
+  leads: crmLeadsParts,
+  people: crmPeopleParts,
+} as const

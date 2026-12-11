@@ -155,7 +155,6 @@ export function CrmContactsTagsCell({
   )
 }
 
-// The list rows draw no select box, as before the move: selection stays in the table.
 function CrmContactsListRow({
   caption,
   icon: RowIcon,
@@ -164,7 +163,7 @@ function CrmContactsListRow({
   caption: readonly (string | null | undefined)[]
   icon: Icon
 }) {
-  const { record, report, texts } = props
+  const { onSelectedChange, record, report, selected, texts } = props
   return (
     <DataCollectionListRow
       caption={presentParts(caption)}
@@ -184,6 +183,15 @@ function CrmContactsListRow({
       }
       onOpen={() => report({ id: record.id, type: 'open' })}
       openLabel={texts.openRecord.replace('{label}', record.name)}
+      {...(onSelectedChange
+        ? {
+            selection: {
+              checked: selected,
+              label: texts.selectRecord.replace('{label}', record.name),
+              onCheckedChange: onSelectedChange,
+            },
+          }
+        : {})}
       title={record.name}
     />
   )
@@ -215,7 +223,7 @@ export function CrmCompaniesListRow(props: CompaniesRecordProps) {
   )
 }
 
-/** The search field of the toolbar: it shows `options.search` and reports the `search` event on submit and when emptied. */
+/** The search field of the toolbar, drawn only when `options.search` is set: it shows that text and reports the `search` event on submit and when emptied. */
 export function CrmContactsSearch({
   options,
   report,
@@ -223,6 +231,7 @@ export function CrmContactsSearch({
 }:
   | CollectionViewSlotProps<typeof crmCompaniesView, CrmContactsPartsOptions>
   | CollectionViewSlotProps<typeof crmPeopleView, CrmContactsPartsOptions>) {
+  if (options.search === undefined) return null
   return (
     <CollectionSearchField
       label={texts.search}

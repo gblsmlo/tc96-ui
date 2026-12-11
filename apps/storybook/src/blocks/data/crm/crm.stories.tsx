@@ -35,6 +35,7 @@ const meta = {
     pageSize: 20,
     records: people,
     savedViews,
+    search: '',
     total: people.length,
   },
   component: metaComponent<CrmProps>(Crm),
@@ -93,12 +94,15 @@ const leadsArgs = {
   tags: leadTags,
 } as const
 
+// The board's stage grouping would carry into the table; the consumer orders a grouped table by the grouping.
+const leadsTable = { groupBy: null, layout: 'datatable' } as const
+
 export const Leads: Story = {
   args: leadsArgs,
 }
 
 export const LeadsTable: Story = {
-  args: { ...leadsArgs, defaultState: { layout: 'datatable' } },
+  args: { ...leadsArgs, defaultState: leadsTable },
 }
 
 const [firstContact] = people
@@ -165,7 +169,7 @@ export const LeadsReloading: Story = {
   parameters: { a11y: reloadingA11y },
   args: {
     ...leadsArgs,
-    defaultState: { layout: 'datatable', selectedIds: [firstLead.id] },
+    defaultState: { ...leadsTable, selectedIds: [firstLead.id] },
     pending: true,
   },
   play: async ({ canvasElement }) => {
@@ -203,7 +207,7 @@ export const ContactsMountOnceInTheList: Story = {
 }
 
 export const LeadsMountOnceInTheTable: Story = {
-  args: { ...leadsArgs, defaultState: { layout: 'datatable' } },
+  args: { ...leadsArgs, defaultState: leadsTable },
   ...mountsOnce(pendingArgs, {
     footer: false,
     mode: 'table',
