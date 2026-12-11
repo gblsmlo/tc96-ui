@@ -1,12 +1,11 @@
 import type {
-  TeamColumnVisibility,
   TeamMember,
   TeamPerson,
   TeamRole,
-  TeamSettings,
-  TeamSort,
   TeamTeam,
+  teamView,
 } from '@tc96/ui/blocks/data/team'
+import type { CollectionViewStateOf } from '@tc96/ui/patterns/collection-view/core'
 
 const person = (id: string, label: string): TeamPerson => ({ id, label })
 
@@ -226,18 +225,41 @@ export const members: TeamMember[] = [
   },
 ]
 
-export const initialSort: TeamSort = { direction: 'asc', key: 'member' }
-
-export const defaultVisibility: TeamColumnVisibility = {
-  location: false,
-  priority: false,
-}
-
 export const pageSizeOptions = [4, 8, 12]
 
-export const factorySettings: TeamSettings = {
-  columnVisibility: defaultVisibility,
-  density: 'medium',
-  showPaused: false,
-  sort: initialSort,
+type TeamState = CollectionViewStateOf<typeof teamView>
+
+const sortValue = {
+  joined: (member) => member.joined,
+  lastSeen: (member) => member.lastSeen,
+  member: (member) => `${member.name} ${member.email}`,
+  rating: (member) => member.rating,
+  role: (member) => member.role.label,
+} satisfies Record<
+  NonNullable<TeamState['sort']>['id'],
+  (member: TeamMember) => number | string
+>
+
+/** What a server does with the state: the Papel and Time filters, then the sort. */
+export function membersFor(
+  list: readonly TeamMember[],
+  { filters, sort }: TeamState,
+): TeamMember[] {
+  const filtered = list.filter(
+    (member) =>
+      (filters.role === undefined || member.role.label === filters.role) &&
+      (filters.team === undefined || member.team.name === filters.team),
+  )
+  if (sort === null) return filtered
+  const keyOf = sortValue[sort.id]
+  const order = sort.direction === 'asc' ? 1 : -1
+  return filtered.sort((a, b) => {
+    const left = keyOf(a)
+    const right = keyOf(b)
+    const compared =
+      typeof left === 'number' && typeof right === 'number'
+        ? left - right
+        : String(left).localeCompare(String(right), 'pt-BR')
+    return compared * order
+  })
 }
