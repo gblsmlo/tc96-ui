@@ -120,12 +120,30 @@ export const Default: Story = {
 
 const kanbanArgs = {
   defaultState: { groupBy: 'priority', layout: 'kanban' },
-  pageCount: undefined,
   records: tasksByDue,
 } satisfies Partial<TasksProps>
 
 export const Kanban: Story = {
   args: kanbanArgs,
+}
+
+export const ListRowOmitsTheGroupedField: Story = {
+  args: { defaultState: { groupBy: 'status', layout: 'list' } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(
+      await canvas.findByRole('button', {
+        name: `Abrir tarefa: ${firstTask.title}`,
+      }),
+    ).toBeVisible()
+    await expect(
+      canvas.queryAllByRole('button', { name: /Alterar status/ }),
+    ).toHaveLength(0)
+    await expect(
+      canvas.getAllByLabelText(/^Prioridade/).length,
+    ).toBeGreaterThan(0)
+  },
+  tags: ['!dev', '!autodocs'],
 }
 
 export const Table: Story = {
@@ -231,6 +249,12 @@ export const DisplayMenuGroupsTheKanban: Story = {
   play: async ({ args, canvasElement }) => {
     const menu = await openDisplayMenu(canvasElement)
     await userEvent.click(menu.getByRole('menuitem', { name: /^Agrupamento/ }))
+    await expect(
+      await screen.findByRole('menuitemradio', { name: 'Prioridade' }),
+    ).toBeVisible()
+    await expect(
+      screen.queryByRole('menuitemradio', { name: 'Projeto' }),
+    ).toBeNull()
     await userEvent.click(
       await screen.findByRole('menuitemradio', { name: 'Status' }),
     )
@@ -239,6 +263,27 @@ export const DisplayMenuGroupsTheKanban: Story = {
       { groupBy: 'status', type: 'groupBy' },
     )
     await closeMenu()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const KanbanHasNoPagination: Story = {
+  args: kanbanArgs,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(
+      await canvas.findByRole('region', { name: 'Urgente' }),
+    ).toBeVisible()
+    await expect(
+      canvas.queryByRole('navigation', { name: 'Paginação de tarefas' }),
+    ).toBeNull()
+
+    const menu = await openDisplayMenu(canvasElement)
+    await userEvent.click(menu.getByRole('menuitemradio', { name: 'Lista' }))
+    await closeMenu()
+    await expect(
+      await canvas.findByRole('navigation', { name: 'Paginação de tarefas' }),
+    ).toBeVisible()
   },
   tags: ['!dev', '!autodocs'],
 }
@@ -317,6 +362,32 @@ export const SelectionRunsStatusChoice: Story = {
     await expect(args.onAction).toHaveBeenLastCalledWith({
       action: 'status',
       choice: 'done',
+      ids: [firstTask.id],
+      type: 'run',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const SelectionRunsNoProjectChoice: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: `Selecionar ${firstTask.title}` }),
+    )
+    const actions = within(
+      await canvas.findByRole('toolbar', {
+        name: 'Ações das tarefas selecionadas',
+      }),
+    )
+    await userEvent.click(actions.getByRole('button', { name: 'Projeto' }))
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Sem projeto' }),
+    )
+    await expect(args.onAction).toHaveBeenCalledTimes(1)
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      action: 'kind',
+      choice: 'none',
       ids: [firstTask.id],
       type: 'run',
     })

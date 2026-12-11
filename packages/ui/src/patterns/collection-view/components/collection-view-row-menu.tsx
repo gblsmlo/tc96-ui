@@ -2,8 +2,14 @@
 
 import { DotsThreeIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
-import type { ReactNode } from 'react'
+import {
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from '@tc96/ui/menu'
+import { Fragment, type ReactNode } from 'react'
 import type { CollectionViewRowAction } from '../lib/row-actions'
 import type { CollectionViewIcon } from '../types/parts'
 
@@ -29,18 +35,21 @@ export function CollectionViewRowMenu<D>({
         <DotsThreeIcon aria-hidden="true" />
       </MenuTrigger>
       <MenuPopup align="end">
-        {actions.map((action) => {
+        {actions.map((action, index) => {
           const Icon =
             action.icon === undefined ? undefined : icons[action.icon]
+          const separated =
+            action.tone === 'destructive' &&
+            index > 0 &&
+            actions[index - 1]?.tone !== 'destructive'
           return (
-            <MenuItem
-              key={String(action.id)}
-              onClick={() => onRun(action)}
-              variant={action.tone}
-            >
-              {Icon === undefined ? null : <Icon />}
-              {action.label}
-            </MenuItem>
+            <Fragment key={String(action.id)}>
+              {separated ? <MenuSeparator /> : null}
+              <MenuItem onClick={() => onRun(action)} variant={action.tone}>
+                {Icon === undefined ? null : <Icon />}
+                {action.label}
+              </MenuItem>
+            </Fragment>
           )
         })}
       </MenuPopup>

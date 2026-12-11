@@ -682,6 +682,7 @@ export type CollectionViewCatalogsOf<D> = { readonly [K in CollectionViewCatalog
 
 export interface CollectionViewCellProps<D, TOptions = undefined> {
   record: CollectionViewRecordOf<D>
+  labels: WidenText<D['labels']> & CollectionViewLabelsOf<D>
   texts: CollectionViewTextsOf<D>
   catalogs: CollectionViewCatalogsOf<D>
   icons: Readonly<Record<string, CollectionViewIcon | undefined>>
@@ -699,6 +700,7 @@ export interface CollectionViewRecordProps<D, TOptions = undefined> extends Coll
 export interface CollectionViewSlotProps<D, TOptions = undefined> {
   state: CollectionViewStateOf<D>
   records: readonly CollectionViewRecordOf<D>[]
+  labels: WidenText<D['labels']> & CollectionViewLabelsOf<D>
   texts: CollectionViewTextsOf<D>
   catalogs: CollectionViewCatalogsOf<D>
   icons: Readonly<Record<string, CollectionViewIcon | undefined>>
@@ -886,11 +888,11 @@ Decisão do dono, 2026-12-10 (#746): células, ícones e encaixes (slots) ficam 
 
 | Ponto | Onde | Assinatura | Domínios que precisam |
 | --- | --- | --- | --- |
-| Célula | `parts.cells[columnId]`, exigida para todo id de coluna | `ComponentType<CollectionViewCellProps<D, TOptions>>`: `{ record, texts, catalogs, icons, options, locale, timeZone?, report(CollectionViewRecordAction<D>) }` | os 13 |
+| Célula | `parts.cells[columnId]`, exigida para todo id de coluna | `ComponentType<CollectionViewCellProps<D, TOptions>>`: `{ record, labels, texts, catalogs, icons, options, locale, timeZone?, report(CollectionViewRecordAction<D>) }` | os 13 |
 | Renderizador de registro por layout | `parts.records.list`, `.gallery`, `.kanban`, `.calendar`, exigido para cada um desses layouts que a definição declara | `ComponentType<CollectionViewRecordProps<D, TOptions>>` (props da célula mais `selected` e `visibleColumns`) | tasks, agenda, crm (lista); documents (galeria); tasks, crm, legal, projects (kanban); agenda (calendário) |
 | Ação de linha e de seleção | dado na definição: `actions[id].on`, `max`, `when`, `choices` | reportada como `{ type: 'run', action, ids, choice? }` | linha: documents, finance, inventory, marketing, projects, revenue, support; seleção: crm, documents, finance, inbox, legal, projects, revenue, support, tasks |
 | Ação que o consumidor acrescenta | `extendCollectionView(..., { add: { actions } })` mais a prop `actions[id]` do componente | `(run: { ids, choice? }) => void`, exigida pelo tipo | — |
-| Controle extra da toolbar, conteúdo antes dos registros, rodapé | `parts.slots.toolbarStart`, `toolbarEnd`, `beforeRecords`, `footer`; conteúdo no nível da tela pela prop `slots` do componente (`ReactNode`) | `ComponentType<CollectionViewSlotProps<D, TOptions>>` com `{ state, records, texts, catalogs, icons, options, locale, timeZone?, report(CollectionViewAction<D>) }` | `toolbarStart`/`toolbarEnd`: documents (menu de criar, envio), agenda (navegação de período, Cancelar), finance (Exportar), revenue (condições), marketing, support (Exportar); `beforeRecords`: documents (faixa de fixados), revenue regions (resumo), crm e finance (aviso dado pelo consumidor); `footer`: inventory (salvar e descartar rascunhos, #770), inbox (linha de erro ao marcar) |
+| Controle extra da toolbar, conteúdo antes dos registros, rodapé | `parts.slots.toolbarStart`, `toolbarEnd`, `beforeRecords`, `footer`; conteúdo no nível da tela pela prop `slots` do componente (`ReactNode`) | `ComponentType<CollectionViewSlotProps<D, TOptions>>` com `{ state, records, labels, texts, catalogs, icons, options, locale, timeZone?, report(CollectionViewAction<D>) }` | `toolbarStart`/`toolbarEnd`: documents (menu de criar, envio), agenda (navegação de período, Cancelar), finance (Exportar), revenue (condições), marketing, support (Exportar); `beforeRecords`: documents (faixa de fixados), revenue regions (resumo), crm e finance (aviso dado pelo consumidor); `footer`: inventory (salvar e descartar rascunhos, #770), inbox (linha de erro ao marcar) |
 | Ícone | `parts.icons[chave]`; as chaves são os ids de view, `all` e toda string de `icon` que a definição nomeia | `ComponentType<{ className?: string }>` | inbox, crm, finance, inventory, legal, tasks |
 | Célula de seleção | `parts.selection`. Decisão do dono, 2026-12-10 (#746): "Pelo mapa de partes do Projects", ou seja, o Projects tasks troca a célula de seleção no mapa de partes para a seleção só de nível superior; a definição não ganha `canSelect` | `CollectionViewCell<D, TOptions>` | projects (tasks) |
 | Ajustes de apresentação das células | `parts.options` (Inbox `dueToneClasses`), tipados pelo `TOptions` das células; exigidos quando as células precisam deles | `TOptions` | inbox |
@@ -1609,7 +1611,7 @@ Fechadas em #761:
 ## 22. Lições do piloto do Inbox (#756)
 
 - **Linha fixa de `markError` respeita `extendCollectionView`:** `Inbox` lê `(definition ?? inboxView).texts?.markError` com fallback para `inboxView.texts.markError` e mantém qualquer `slots?.footer` passado pelo consumidor abaixo do alerta.
-- **Textos usados dentro de células ficam em `texts`:** como `CollectionViewCellProps` recebe `texts` e `icons` (e não `definition.labels`), rótulos lidos pelas células (`categories`, `origins`, `markRead`, `markUnread`, `noDue`, `noDueMark`) ficam em `inboxView.texts`, aproveitando o merge profundo de objetos aninhados em `extendCollectionView`.
+- **Textos usados dentro de células ficam em `texts`:** como `CollectionViewCellProps` recebe `texts` e `icons` (e não `definition.labels`), rótulos lidos pelas células (`categories`, `origins`, `markRead`, `markUnread`, `noDue`, `noDueMark`) ficam em `inboxView.texts`, aproveitando o merge profundo de objetos aninhados em `extendCollectionView`. Superada em #761: células, renderizadores de registro e slots recebem `labels` da definição ativa, então um rótulo que já está em `labels` não é copiado em `texts`; `texts` guarda só o que `labels` não tem.
 - **Ícones em células:** `CollectionViewIcon` é `ComponentType<{ className?: string }>`, então `InboxAreaCell` envolve o ícone em `<span aria-hidden="true">` em vez de passar `aria-hidden` diretamente ao componente de ícone.
 - **Ações em massa desabilitadas durante reload:** `CollectionView` passa `reloading={pending && records.length > 0}` para `CollectionViewSelectionBar`, preservando a regra de desabilitar ações em massa enquanto os registros recarregam no lugar.
 - **Alargamento de literais em `CollectionViewTextsOf`:** como `defineCollectionView` usa `const D`, os valores de `texts` vinham como literais (`'Inbox'`), o que impedia `extendCollectionView(..., { change: { texts } })` de aceitar outra `string`; `CollectionViewTextsOf` agora alarga folhas `string` recursivamente preservando as chaves conhecidas.

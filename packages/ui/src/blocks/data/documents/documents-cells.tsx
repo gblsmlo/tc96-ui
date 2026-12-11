@@ -25,7 +25,10 @@ import {
   propertyToneColor,
 } from '@tc96/ui/lib/property-tone'
 import type { CollectionViewTextsOf } from '@tc96/ui/patterns/collection-view/core'
-import type { CollectionViewCell } from '@tc96/ui/patterns/collection-view/parts'
+import type {
+  CollectionViewCell,
+  CollectionViewCellProps,
+} from '@tc96/ui/patterns/collection-view/parts'
 import { Progress } from '@tc96/ui/progress'
 import { cn } from '@tc96/utils'
 import {
@@ -49,6 +52,10 @@ type DocumentsCell = CollectionViewCell<
 >
 
 export type DocumentsTexts = CollectionViewTextsOf<typeof documentsView>
+
+export type DocumentsLabels = CollectionViewCellProps<
+  typeof documentsView
+>['labels']
 
 const typeIcons: Record<DocumentsType, Icon> = {
   audio: WaveformIcon,
@@ -206,18 +213,18 @@ export const DocumentsNameCell: DocumentsCell = ({ record, texts }) => (
 
 /** Renders the type of a `Documents` record, as a badge when `options.typeVariant` is `badge`. */
 export const DocumentsTypeCell: DocumentsCell = ({
+  labels,
   options,
   record,
-  texts,
 }) => {
   const TypeIcon = typeIcons[record.type]
   if (options.typeVariant === 'badge')
     return (
       <DataSelect
-        ariaLabel={texts.columns.type}
+        ariaLabel={labels.columns.type}
         options={documentsTypes.map((value) => ({
           icon: typeIcons[value],
-          label: texts.types[value],
+          label: labels.options.type[value],
           tone: typeTones[value],
           value,
         }))}
@@ -234,7 +241,7 @@ export const DocumentsTypeCell: DocumentsCell = ({
           propertyToneClassName[typeTones[record.type]],
         )}
       />
-      <span className="truncate">{texts.types[record.type]}</span>
+      <span className="truncate">{labels.options.type[record.type]}</span>
     </span>
   )
 }
@@ -256,9 +263,13 @@ export const DocumentsSizeCell: DocumentsCell = ({ record, texts }) => {
 }
 
 /** Renders the access of a `Documents` record with its icon. */
-export const DocumentsAccessCell: DocumentsCell = ({ record, texts }) => (
+export const DocumentsAccessCell: DocumentsCell = ({
+  labels,
+  record,
+  texts,
+}) => (
   <DataSelect
-    ariaLabel={texts.columns.access}
+    ariaLabel={labels.columns.access}
     options={documentsAccesses.map((access) => ({
       icon: accessIcons[access],
       label: texts.access[access],
@@ -273,11 +284,12 @@ export const DocumentsAccessCell: DocumentsCell = ({ record, texts }) => (
 /** Renders who created a `Documents` record, from the `people` catalog. */
 export const DocumentsCreatedByCell: DocumentsCell = ({
   catalogs,
+  labels,
   record,
   texts,
 }) => (
   <DataOwner
-    ariaLabel={texts.columns.createdBy}
+    ariaLabel={labels.columns.createdBy}
     owners={catalogs.people ?? []}
     placeholder={texts.noCreator}
     value={record.createdById}
@@ -287,13 +299,14 @@ export const DocumentsCreatedByCell: DocumentsCell = ({
 
 /** Renders when a `Documents` record was created. */
 export const DocumentsCreatedAtCell: DocumentsCell = ({
+  labels,
   locale,
   record,
   texts,
   timeZone,
 }) => (
   <DataDate
-    ariaLabel={texts.columns.createdAt}
+    ariaLabel={labels.columns.createdAt}
     fallback={texts.noDate}
     locale={locale}
     timeZone={timeZone}

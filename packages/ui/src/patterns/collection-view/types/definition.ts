@@ -116,6 +116,7 @@ export interface CollectionViewTexts {
   readonly noGroupValue: string
   readonly noGrouping: string
   readonly openRecord: string
+  readonly organizeBy: string
   readonly pageRange: string
   readonly pagination: string
   readonly previousPage: string
@@ -130,6 +131,7 @@ export interface CollectionViewTexts {
   readonly selectionActions: string
   readonly showAllColumns: string
   readonly sortBy: string
+  readonly sortDescending: string
   readonly title?: string
   readonly toolbar: string
   readonly viewCount: CollectionViewPluralText
@@ -252,7 +254,7 @@ export type CollectionViewEventsOf<D> = D extends { readonly events?: infer E }
           : never
       }
   : Record<never, never>
-type WidenText<T> = T extends string
+export type WidenText<T> = T extends string
   ? string
   : T extends object
     ? { readonly [K in keyof T]: WidenText<T[K]> }

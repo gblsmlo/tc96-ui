@@ -7,6 +7,7 @@ import type { CollectionViewAction } from '@tc96/ui/patterns/collection-view/cor
 import { useId } from 'react'
 import { DataCollectionCaption } from '../shared/collection/data-collection-record-parts'
 import {
+  type DocumentsLabels,
   DocumentsSharedMark,
   type DocumentsTexts,
   DocumentsTypeIcon,
@@ -21,15 +22,18 @@ export interface DocumentsPinnedProps {
   records: readonly DocumentsRecord[]
   /** Receives `open` from a title and `run` `unpin` with the one id from the unpin button. */
   report: (action: CollectionViewAction<typeof documentsView>) => void
+  /** The labels of `documentsView`, or of the definition extended from it. */
+  labels: Pick<DocumentsLabels, 'options'>
   /** The texts of `documentsView`, or of the definition extended from it. */
   texts: Pick<
     DocumentsTexts,
-    'access' | 'openRecord' | 'pinnedGroups' | 'types' | 'unpinRecord'
+    'access' | 'openRecord' | 'pinnedGroups' | 'unpinRecord'
   >
 }
 
 /** The strip of pinned `Documents` records shown above the collection, through the `beforeRecords` slot. It never pins or opens anything itself. */
 export function DocumentsPinned({
+  labels,
   records,
   report,
   texts,
@@ -83,7 +87,10 @@ export function DocumentsPinned({
                   <DocumentsSharedMark record={record} texts={texts} />
                   <span className="truncate">
                     <DataCollectionCaption
-                      parts={[texts.types[row.type], ...(size ? [size] : [])]}
+                      parts={[
+                        labels.options.type[row.type],
+                        ...(size ? [size] : []),
+                      ]}
                     />
                   </span>
                 </CardDescription>

@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 
+import type { CollectionViewLabelsOf } from './checks'
 import type {
   CollectionViewAddedActionIds,
   CollectionViewCatalogsOf,
@@ -10,6 +11,7 @@ import type {
   CollectionViewRecordOf,
   CollectionViewTextsOf,
   CollectionViewViewIds,
+  WidenText,
 } from './definition'
 import type {
   CollectionViewAction,
@@ -25,8 +27,14 @@ export type {
 
 export type CollectionViewIcon = ComponentType<{ className?: string }>
 
+type DefinitionLabels<D> = (D extends { readonly labels: infer L }
+  ? WidenText<L>
+  : unknown) &
+  CollectionViewLabelsOf<D>
+
 export interface CollectionViewCellProps<D, TOptions = undefined> {
   record: CollectionViewRecordOf<D>
+  labels: DefinitionLabels<D>
   texts: CollectionViewTextsOf<D>
   catalogs: CollectionViewCatalogsOf<D>
   icons: Readonly<Record<string, CollectionViewIcon | undefined>>
@@ -38,6 +46,8 @@ export interface CollectionViewCellProps<D, TOptions = undefined> {
 
 export interface CollectionViewRecordProps<D, TOptions = undefined>
   extends CollectionViewCellProps<D, TOptions> {
+  /** The id of the grouping on screen, `null` when the records are not grouped. */
+  groupBy: string | null
   /** The menu of the actions the definition offers on the row and this record passes, the same one the table draws; `null` when there is none. */
   rowMenu: ReactNode
   selected: boolean
@@ -49,6 +59,7 @@ export interface CollectionViewRecordProps<D, TOptions = undefined>
 export interface CollectionViewSlotProps<D, TOptions = undefined> {
   state: CollectionViewStateOf<D>
   records: readonly CollectionViewRecordOf<D>[]
+  labels: DefinitionLabels<D>
   texts: CollectionViewTextsOf<D>
   catalogs: CollectionViewCatalogsOf<D>
   icons: Readonly<Record<string, CollectionViewIcon | undefined>>

@@ -50,6 +50,8 @@ export function collectionViewSettingsValue<
   if (sorts.length > 0) {
     value[collectionViewSettingsIds.sort] =
       current.sort?.id ?? input.defaults?.sort?.id ?? sorts[0]
+    value[collectionViewSettingsIds.sortDirection] =
+      (current.sort ?? input.defaults?.sort)?.direction === 'desc'
   }
   if (Object.keys(input.groupings ?? {}).length > 0) {
     value[collectionViewSettingsIds.groupBy] = kanbanGroupBy(
@@ -116,6 +118,24 @@ function sortChange(
   }
 }
 
+function sortDirectionChange(
+  definition: CollectionViewInput,
+  state: CollectionViewState,
+  next: Readonly<Record<string, unknown>>,
+): CollectionViewChange | null {
+  const id =
+    state.sort?.id ?? definition.defaults?.sort?.id ?? definition.sorts?.[0]
+  if (id === undefined) return null
+  return {
+    type: 'sort',
+    sort: {
+      id,
+      direction:
+        next[collectionViewSettingsIds.sortDirection] === true ? 'desc' : 'asc',
+    },
+  }
+}
+
 function filterChange(
   definition: CollectionViewInput,
   next: Readonly<Record<string, unknown>>,
@@ -147,8 +167,12 @@ function itemChange(
   next: Readonly<Record<string, unknown>>,
   itemId: string,
 ): CollectionViewChange | null {
-  const { columns, filterPrefix, groupBy, sort } = collectionViewSettingsIds
+  const { columns, filterPrefix, groupBy, sort, sortDirection } =
+    collectionViewSettingsIds
   if (itemId === sort) return sortChange(definition, next)
+  if (itemId === sortDirection) {
+    return sortDirectionChange(definition, state, next)
+  }
   if (itemId === groupBy) {
     const group = next[groupBy]
     return {

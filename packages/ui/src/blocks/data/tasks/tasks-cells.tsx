@@ -60,12 +60,17 @@ function TasksStatusIcon({ status }: Readonly<{ status: TasksStatus }>) {
 }
 
 /** Renders the status of a task as an icon menu; choosing another status reports an `edit` action for `status`. */
-export const TasksStatusMenu: TasksCell = ({ record, report, texts }) => (
+export const TasksStatusMenu: TasksCell = ({
+  labels,
+  record,
+  report,
+  texts,
+}) => (
   <Menu>
     <MenuTrigger
       aria-label={texts.changeStatus.replace(
         '{status}',
-        texts.statuses[record.status],
+        labels.options.status[record.status],
       )}
       className="relative z-10 -m-2 sm:-m-1.5"
       data-slot="tasks-status"
@@ -75,7 +80,7 @@ export const TasksStatusMenu: TasksCell = ({ record, report, texts }) => (
     </MenuTrigger>
     <MenuPopup align="start">
       <MenuRadioGroup
-        aria-label={texts.fields.status}
+        aria-label={labels.filters.status}
         onValueChange={(value) => {
           const status = tasksStatuses.find((item) => item === value)
           if (status && status !== record.status)
@@ -91,7 +96,7 @@ export const TasksStatusMenu: TasksCell = ({ record, report, texts }) => (
         {tasksStatuses.map((status) => (
           <MenuRadioItem key={status} value={status}>
             <TasksStatusIcon status={status} />
-            {texts.statuses[status]}
+            {labels.options.status[status]}
           </MenuRadioItem>
         ))}
       </MenuRadioGroup>
@@ -111,6 +116,7 @@ export const TasksTitleCell: TasksCell = (props) => (
 
 /** Renders the tags of a task as a count; changing them reports an `edit` action for `tagIds`. */
 export const TasksTagsCell: TasksCell = ({
+  labels,
   options,
   record,
   report,
@@ -118,7 +124,7 @@ export const TasksTagsCell: TasksCell = ({
 }) => (
   <span className="flex min-w-0 items-center" data-slot="tasks-tags">
     <TagsProperty
-      ariaLabel={texts.fields.tags}
+      ariaLabel={labels.columns.tags}
       display="count"
       labels={{
         ...texts.tagPicker,
@@ -141,6 +147,7 @@ export const TasksTagsCell: TasksCell = ({
 
 /** Renders the due day of a task, with the overdue look; picking or clearing a day reports an `edit` action for `dueAt`. */
 export const TasksDueCell: TasksCell = ({
+  labels,
   locale,
   record,
   report,
@@ -148,7 +155,7 @@ export const TasksDueCell: TasksCell = ({
   timeZone,
 }) => (
   <DateProperty
-    ariaLabel={texts.fields.due}
+    ariaLabel={labels.columns.due}
     calendarLocale={ptBR}
     className={record.overdue ? 'text-warning-foreground' : undefined}
     isOverdue={Boolean(record.overdue)}
@@ -166,13 +173,14 @@ export const TasksDueCell: TasksCell = ({
 /** Renders the project of a task from the `kinds` catalog; choosing another reports an `edit` action for `kindId`. */
 export const TasksKindCell: TasksCell = ({
   catalogs,
+  labels,
   record,
   report,
   texts,
 }) => (
   <SelectProperty
     allowEmpty
-    ariaLabel={texts.fields.kind}
+    ariaLabel={labels.columns.kind}
     labels={{ emptyOption: texts.noKind }}
     onValueChange={(kindId) => {
       if (kindId !== record.kindId)
@@ -193,12 +201,13 @@ export const TasksKindCell: TasksCell = ({
 /** Renders the assignees of a task as an avatar stack from the `people` catalog; changing them reports an `edit` action for `assigneeIds`. */
 export const TasksAssigneesCell: TasksCell = ({
   catalogs,
+  labels,
   record,
   report,
   texts,
 }) => (
   <PeopleProperty
-    ariaLabel={texts.fields.assignees}
+    ariaLabel={labels.columns.assignees}
     display="stack"
     labels={{
       ...texts.peoplePicker,
@@ -224,11 +233,11 @@ export const TasksAssigneesCell: TasksCell = ({
 )
 
 /** Renders the priority of a task; choosing another reports an `edit` action for `priority`, `null` for none. */
-export const TasksPriorityCell: TasksCell = ({ record, report, texts }) => (
+export const TasksPriorityCell: TasksCell = ({ labels, record, report }) => (
   <SelectProperty
     allowEmpty
-    ariaLabel={texts.fields.priority}
-    labels={{ emptyOption: texts.priorities.none }}
+    ariaLabel={labels.columns.priority}
+    labels={{ emptyOption: labels.options.priority.none }}
     onValueChange={(value) => {
       const priority = tasksPriorities.find((item) => item === value) ?? null
       if (priority !== record.priority)
@@ -241,10 +250,10 @@ export const TasksPriorityCell: TasksCell = ({ record, report, texts }) => (
     }}
     options={dataSelectOptions(
       tasksPriorities,
-      texts.priorities,
+      labels.options.priority,
       dataPriorityAppearance,
     )}
-    placeholder={texts.priorities.none}
+    placeholder={labels.options.priority.none}
     value={record.priority}
     variant="plain"
   />

@@ -19,6 +19,8 @@ export type TasksProps<D extends CollectionViewInput = typeof tasksView> = Omit<
   definition?: D
   /** Overrides the default `tasksParts` map, typically produced with `defineCollectionParts`. */
   parts?: CollectionViewParts<NoInfer<D>, TasksPartsOptions>
+  /** The people and projects (`kinds`) the cells, filters and bulk actions offer. The Projeto and Responsáveis bulk actions also offer "Sem projeto" and "Sem responsável" first: a run reports `choice: 'none'`, which clears the field. */
+  catalogs?: CollectionViewProps<D, TasksPartsOptions>['catalogs']
   /** The tag catalog: the tags a task shows and the Tags picker offers. */
   tags?: readonly TasksTag[]
   /** ISO instant Atualizada measures today against; defaults to the time of the render. */
@@ -29,8 +31,21 @@ export type TasksProps<D extends CollectionViewInput = typeof tasksView> = Omit<
 export function Tasks<const D extends CollectionViewInput = typeof tasksView>(
   props: TasksProps<D>,
 ): ReactNode {
-  const { definition, now, parts, tags, ...rest } =
+  const { catalogs, definition, now, parts, tags, ...rest } =
     props as unknown as TasksProps<typeof tasksView>
+  const activeDefinition = definition ?? tasksView
+  const { noKind, unassigned } = activeDefinition.texts
+  const choiceCatalogs = useMemo(
+    () => ({
+      ...catalogs,
+      assigneeChoices: [
+        { id: 'none', label: unassigned },
+        ...(catalogs?.people ?? []),
+      ],
+      kindChoices: [{ id: 'none', label: noKind }, ...(catalogs?.kinds ?? [])],
+    }),
+    [catalogs, noKind, unassigned],
+  )
   const base = parts ?? tasksParts
   const mountedParts = useMemo(
     () => ({
@@ -41,7 +56,8 @@ export function Tasks<const D extends CollectionViewInput = typeof tasksView>(
   )
   const mounted = {
     ...rest,
-    definition: definition ?? tasksView,
+    catalogs: choiceCatalogs,
+    definition: activeDefinition,
     parts: mountedParts,
   } as unknown as CollectionViewProps<typeof tasksView, TasksPartsOptions>
   return <CollectionView {...mounted} />

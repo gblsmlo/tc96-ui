@@ -50,7 +50,7 @@ export function Documents<
     ...rest
   } = props as unknown as DocumentsProps<typeof documentsView>
   const activeDefinition = definition ?? documentsView
-  const { texts } = activeDefinition
+  const { labels, texts } = activeDefinition
   const rows = useMemo(() => records.map(documentsRowOf), [records])
   const groupCatalogs = useMemo(
     () => ({
@@ -65,6 +65,7 @@ export function Documents<
   const pinned =
     error || (pending && records.length === 0) ? null : (
       <DocumentsPinned
+        labels={labels}
         records={pinnedRecords}
         report={(action) => onAction?.(action)}
         texts={texts}

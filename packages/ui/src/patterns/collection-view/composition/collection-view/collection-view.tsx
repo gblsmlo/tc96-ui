@@ -26,6 +26,10 @@ import { CollectionProvider } from '../../../collection/store/collection-provide
 import type { CollectionDefinition } from '../../../collection/types/collection'
 import { useDataTable } from '../../../data-table/use-data-table'
 import {
+  ListViewHeader,
+  ListViewHeaderSelect,
+} from '../../../list-view/components/list-view-header'
+import {
   type CollectionViewRow,
   createCollectionViewColumns,
   recordField,
@@ -372,6 +376,10 @@ export function CollectionView<
     () => new Set(current.selectedIds),
     [current.selectedIds],
   )
+  const labels = definition.labels as CollectionViewSlotProps<
+    D,
+    TOptions
+  >['labels']
   const renderers = useMemo(() => {
     const renderWith =
       (Part: CollectionViewRecordRenderer<D, TOptions>) =>
@@ -380,7 +388,9 @@ export function CollectionView<
         return (
           <Part
             catalogs={catalogMap}
+            groupBy={groupBy}
             icons={icons}
+            labels={labels}
             locale={locale}
             options={options as TOptions}
             record={record}
@@ -408,8 +418,10 @@ export function CollectionView<
     catalogMap,
     current.visibleColumns,
     definition.selection,
+    groupBy,
     icons,
     keyField,
+    labels,
     locale,
     options,
     recordParts,
@@ -448,6 +460,7 @@ export function CollectionView<
   const slotProps: CollectionViewSlotProps<D, TOptions> = {
     catalogs: catalogMap,
     icons,
+    labels,
     locale,
     options: options as TOptions,
     records,
@@ -488,6 +501,21 @@ export function CollectionView<
           />
         )
       : undefined
+
+  const allSelected = table.getIsAllPageRowsSelected()
+  const listHeader = definition.selection ? (
+    <ListViewHeader>
+      <ListViewHeaderSelect
+        aria-label={resolved.selectAll}
+        checked={allSelected}
+        disabled={rows.length === 0}
+        indeterminate={table.getIsSomePageRowsSelected() && !allSelected}
+        onCheckedChange={(checked) =>
+          table.toggleAllPageRowsSelected(checked === true)
+        }
+      />
+    </ListViewHeader>
+  ) : undefined
 
   const emptyMessage = filtered ? resolved.emptyFiltered : resolved.empty
   const named =
@@ -575,6 +603,7 @@ export function CollectionView<
                     collapsedGroupIds,
                     emptyGroupLabel: resolved.emptyGroup,
                     getGroupToggleLabel,
+                    header: listHeader,
                     onCollapsedGroupIdsChange: changeCollapsedGroupIds,
                   }}
                   loading={pending}
@@ -594,7 +623,7 @@ export function CollectionView<
                 definition={definition}
                 onChange={apply}
                 page={current.page}
-                pageCount={pageCount}
+                pageCount={drawnLayout === 'kanban' ? undefined : pageCount}
                 pageSize={pageSize}
                 slot={renderSlot('footer')}
                 texts={texts}

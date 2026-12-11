@@ -21,6 +21,7 @@ import {
   entriesParts,
   entriesView,
   entryCatalogs,
+  entryCells,
   entryCounts,
   groupedEntries,
   layoutsParts,
@@ -337,6 +338,42 @@ export const Sort: Story = {
   },
 }
 
+export const SortDirection: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onAction, onStateChange },
+  play: async ({ canvasElement }) => {
+    clearReports()
+    const menu = await openDisplay(canvasElement)
+    const descending = menu.getByRole('menuitemcheckbox', {
+      name: labels.viewSettings.sortDescending,
+    })
+    await expect(descending).toBeChecked()
+    await userEvent.click(descending)
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ sort: { direction: 'asc', id: 'newest' } }),
+      { sort: { direction: 'asc', id: 'newest' }, type: 'sort' },
+    )
+    await expect(descending).not.toBeChecked()
+    await expect(onAction).not.toHaveBeenCalled()
+    await closeMenus()
+  },
+}
+
+export const DisplaySections: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const menu = await openDisplay(canvasElement)
+    await expect(
+      menu.getByRole('group', { name: labels.viewSettings.organizeBy }),
+    ).toBeVisible()
+    await expect(
+      menu.queryByRole('group', { name: labels.viewSettings.display }),
+    ).toBeNull()
+    await closeMenus()
+  },
+}
+
 export const Filter: Story = {
   tags: ['!dev', '!autodocs'],
   args: { ...pagedArgs, defaultState: { page: 2 }, onAction, onStateChange },
@@ -631,7 +668,7 @@ const createMenuView = defineCollectionView({
 })
 
 const createParts = {
-  cells: entriesParts.cells,
+  cells: entryCells,
   icons: entriesParts.icons,
 }
 
@@ -691,7 +728,7 @@ const sortedView = defineCollectionView({
 })
 
 const sortedParts = defineCollectionParts(sortedView, {
-  cells: entriesParts.cells,
+  cells: entryCells,
   icons: entriesParts.icons,
 })
 
@@ -724,6 +761,34 @@ export const GivenOrder: Story = {
     await closeMenus()
     await expect(onStateChange).toHaveBeenCalledTimes(1)
     await expectGivenOrder()
+  },
+}
+
+const labelledParts = defineCollectionParts(entriesView, {
+  cells: {
+    ...entriesParts.cells,
+    owner: ({ labels, record }) => (
+      <span>{`${labels.columns.owner}: ${record.owner}`}</span>
+    ),
+  },
+  icons: entriesParts.icons,
+  slots: { footer: ({ labels }) => <p>{labels.sorts.oldest}</p> },
+})
+
+export const PartsReadLabels: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { parts: labelledParts },
+  play: async ({ canvasElement }) => {
+    const rows = rowsOf(canvasElement)
+    await expect(rows).toHaveLength(entries.length)
+    for (const [index, entry] of entries.entries()) {
+      await expect(rows[index]).toHaveTextContent(
+        `${entriesView.labels.columns.owner}: ${entry.owner}`,
+      )
+    }
+    await expect(
+      within(canvasElement).getByText(entriesView.labels.sorts.oldest),
+    ).toBeVisible()
   },
 }
 
@@ -1767,6 +1832,30 @@ export const ListRowSelection: Story = {
     )
     await waitFor(() =>
       expect(selectBoxOf(canvasElement, 'e2')).not.toBeChecked(),
+    )
+
+    clearReports()
+    const allIds = entries.map((entry) => entry.id)
+    const selectAll = within(canvasElement).getByRole('checkbox', {
+      name: labels.collection.selectAll,
+    })
+    await userEvent.click(selectAll)
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ selectedIds: allIds }),
+      { selectedIds: allIds, type: 'select' },
+    )
+    await waitFor(() => expect(selectBoxOf(canvasElement, 'e8')).toBeChecked())
+    await expect(selectAll).toBeChecked()
+
+    clearReports()
+    await userEvent.click(selectAll)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ selectedIds: [] }),
+      { selectedIds: [], type: 'select' },
+    )
+    await waitFor(() =>
+      expect(selectBoxOf(canvasElement, 'e8')).not.toBeChecked(),
     )
   },
 }

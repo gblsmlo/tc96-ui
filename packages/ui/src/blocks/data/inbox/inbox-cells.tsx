@@ -68,7 +68,7 @@ export const InboxEntryCell: InboxCell = ({ record }) => (
 )
 
 /** Renders the category of an `Inbox` entry with its icon. */
-export const InboxAreaCell: InboxCell = ({ icons, record, texts }) => {
+export const InboxAreaCell: InboxCell = ({ icons, labels, record }) => {
   const category = inboxCategoryOf(record.kind)
   const AreaIcon = icons[category]
   return (
@@ -78,7 +78,7 @@ export const InboxAreaCell: InboxCell = ({ icons, record, texts }) => {
           <AreaIcon className="size-4" />
         </span>
       ) : null}
-      <span className="truncate">{texts.categories[category]}</span>
+      <span className="truncate">{labels.views[category]}</span>
     </span>
   )
 }

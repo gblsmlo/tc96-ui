@@ -111,6 +111,7 @@ function optionsOf(item: ViewSettingsItem | undefined) {
 describe('collectionViewSettingsIds', () => {
   test('reserves the ids the bridge reads', () => {
     expect(collectionViewSettingsIds.sort).toBe('sort')
+    expect(collectionViewSettingsIds.sortDirection).toBe('sortDirection')
     expect(collectionViewSettingsIds.groupBy).toBe('groupBy')
     expect(collectionViewSettingsIds.columns).toBe('columns')
     expect(collectionViewSettingsIds.filterPrefix).toBe('filter:')
@@ -129,6 +130,7 @@ describe('resolveCollectionViewSettings: items', () => {
       'filter:tag',
       'groupBy',
       'sort',
+      'sortDirection',
     ])
   })
 
@@ -223,7 +225,22 @@ describe('resolveCollectionViewSettings: items', () => {
   })
 
   test('has no groupBy or filter item when the definition declares none', () => {
-    expect(itemsOf(sortsOnly).map((item) => item.id)).toEqual(['sort'])
+    expect(itemsOf(sortsOnly).map((item) => item.id)).toEqual([
+      'sort',
+      'sortDirection',
+    ])
+  })
+
+  test('offers a descending toggle right after the sort item', () => {
+    const ids = itemsOf(full).map((item) => item.id)
+    const direction = itemOf(full, 'sortDirection')
+    expect(direction?.kind).toBe('toggle')
+    expect(direction?.label).toBe(
+      resolveCollectionViewTexts(full, 'pt-BR').sortDescending,
+    )
+    expect(ids.indexOf('sortDirection')).toBe(ids.indexOf('sort') + 1)
+    expect(schemaOf(full).defaults.sortDirection).toBe(true)
+    expect(schemaOf(sortsOnly).defaults.sortDirection).toBe(false)
   })
 })
 
@@ -248,6 +265,11 @@ describe('resolveCollectionViewSettings: columns and texts', () => {
       expect(schema.fields?.label).toBe(texts.visibleColumns)
       expect(schema.fields?.showAllLabel).toBe(texts.showAllColumns)
       expect(schema.labels?.trigger).toBe(texts.display)
+      expect(schema.sections.map((section) => section.label)).toEqual([
+        texts.organizeBy,
+        texts.filters,
+      ])
+      expect(texts.organizeBy).not.toBe(texts.display)
       expect(schema.labels?.clearFilters).toBe(texts.clearFilters)
       expect(schema.labels?.reset).toBe(texts.reset)
       expect(schema.labels?.savePreference).toBe(texts.savePreference)
@@ -309,6 +331,37 @@ describe('resolveCollectionViewSettings: layout tabs', () => {
     expect(idsIn('kanban')).toContain('groupBy')
     expect(idsIn('gallery')).not.toContain('groupBy')
     expect(idsIn('gallery')).toContain('sort')
+  })
+
+  test('offers in the kanban only the movable groupings and its own', () => {
+    const board = {
+      ...layered,
+      groupings: {
+        owner: { field: 'owner', options: 'people' },
+        stage: { field: 'stage', movable: true, options: ['new', 'won'] },
+        team: { field: 'team', options: ['a', 'b'] },
+      },
+      labels: {
+        ...layered.labels,
+        groupings: { owner: 'Owner', stage: 'Stage', team: 'Team' },
+      },
+    } as const satisfies CollectionViewInput
+    const groupingsIn = (
+      definition: CollectionViewInput,
+      mode?: 'kanban' | 'list',
+    ) =>
+      optionsOf(
+        resolveViewSettingsLayout(schemaOf(definition), mode as never)
+          .sections.flatMap((section) => section.items)
+          .find((item) => item.id === 'groupBy'),
+      )?.map((option) => option.value)
+    expect(groupingsIn(board, 'kanban')).toEqual(['owner', 'stage'])
+    expect(groupingsIn(board, 'list')).toEqual(['owner', 'stage', 'team'])
+    const kanbanOnly = {
+      ...board,
+      layouts: { kanban: { groupBy: 'owner' } },
+    } as const satisfies CollectionViewInput
+    expect(groupingsIn(kanbanOnly)).toEqual(['owner', 'stage'])
   })
 
   test('gives a schema for the layout tabs alone', () => {

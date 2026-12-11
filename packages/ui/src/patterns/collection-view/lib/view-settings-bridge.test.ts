@@ -67,6 +67,7 @@ const state: State = {
 
 const settingsValue = {
   sort: 'newest',
+  sortDirection: true,
   groupBy: 'owner',
   columns: ['owner'],
   'filter:status': 'open',
@@ -122,6 +123,35 @@ describe('changeFromViewSettings: an item', () => {
         { reason: 'item', id: 'sort' },
       ),
     ).toEqual({ type: 'sort', sort: { id: 'newest', direction: 'asc' } })
+  })
+
+  test('the direction toggle flips the direction of the current sort', () => {
+    const oldest: State = { ...state, sort: { id: 'oldest', direction: 'asc' } }
+    expect(
+      changeFromViewSettings(
+        definition,
+        oldest,
+        { ...settingsValue, sort: 'oldest', sortDirection: true },
+        { reason: 'item', id: 'sortDirection' },
+      ),
+    ).toEqual({ type: 'sort', sort: { id: 'oldest', direction: 'desc' } })
+    expect(
+      change(
+        { ...settingsValue, sortDirection: false },
+        { reason: 'item', id: 'sortDirection' },
+      ),
+    ).toEqual({ type: 'sort', sort: { id: 'newest', direction: 'asc' } })
+  })
+
+  test('the direction toggle sorts by the first sort when nothing is sorted', () => {
+    expect(
+      changeFromViewSettings(
+        withoutDefaultSort,
+        { ...state, sort: null },
+        { ...settingsValue, sortDirection: true },
+        { reason: 'item', id: 'sortDirection' },
+      ),
+    ).toEqual({ type: 'sort', sort: { id: 'newest', direction: 'desc' } })
   })
 
   test('a grouping pick becomes a groupBy change', () => {
@@ -227,6 +257,7 @@ describe('collectionViewSettingsValue', () => {
   test('reads the sort id, the grouping, the visible columns and each filter from the state', () => {
     const value = collectionViewSettingsValue(definition, state)
     expect(value.sort).toBe('newest')
+    expect(value.sortDirection).toBe(true)
     expect(value.groupBy).toBe('owner')
     expect(value.columns).toEqual(['owner'])
     expect(value['filter:status']).toBe('open')
