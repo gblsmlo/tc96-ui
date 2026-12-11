@@ -26,6 +26,10 @@ import { CollectionProvider } from '../../../collection/store/collection-provide
 import type { CollectionDefinition } from '../../../collection/types/collection'
 import { useDataTable } from '../../../data-table/use-data-table'
 import {
+  ListViewHeader,
+  ListViewHeaderSelect,
+} from '../../../list-view/components/list-view-header'
+import {
   type CollectionViewRow,
   createCollectionViewColumns,
   recordField,
@@ -489,6 +493,21 @@ export function CollectionView<
         )
       : undefined
 
+  const allSelected = table.getIsAllPageRowsSelected()
+  const listHeader = definition.selection ? (
+    <ListViewHeader>
+      <ListViewHeaderSelect
+        aria-label={resolved.selectAll}
+        checked={allSelected}
+        disabled={rows.length === 0}
+        indeterminate={table.getIsSomePageRowsSelected() && !allSelected}
+        onCheckedChange={(checked) =>
+          table.toggleAllPageRowsSelected(checked === true)
+        }
+      />
+    </ListViewHeader>
+  ) : undefined
+
   const emptyMessage = filtered ? resolved.emptyFiltered : resolved.empty
   const named =
     resolved.title === undefined
@@ -575,6 +594,7 @@ export function CollectionView<
                     collapsedGroupIds,
                     emptyGroupLabel: resolved.emptyGroup,
                     getGroupToggleLabel,
+                    header: listHeader,
                     onCollapsedGroupIdsChange: changeCollapsedGroupIds,
                   }}
                   loading={pending}

@@ -1768,6 +1768,30 @@ export const ListRowSelection: Story = {
     await waitFor(() =>
       expect(selectBoxOf(canvasElement, 'e2')).not.toBeChecked(),
     )
+
+    clearReports()
+    const allIds = entries.map((entry) => entry.id)
+    const selectAll = within(canvasElement).getByRole('checkbox', {
+      name: labels.collection.selectAll,
+    })
+    await userEvent.click(selectAll)
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ selectedIds: allIds }),
+      { selectedIds: allIds, type: 'select' },
+    )
+    await waitFor(() => expect(selectBoxOf(canvasElement, 'e8')).toBeChecked())
+    await expect(selectAll).toBeChecked()
+
+    clearReports()
+    await userEvent.click(selectAll)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ selectedIds: [] }),
+      { selectedIds: [], type: 'select' },
+    )
+    await waitFor(() =>
+      expect(selectBoxOf(canvasElement, 'e8')).not.toBeChecked(),
+    )
   },
 }
 
