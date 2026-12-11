@@ -53,6 +53,11 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   name: 'Marketing',
+  play: async ({ canvasElement }) => {
+    await within(canvasElement).findByRole('button', {
+      name: `Ações de ${campaigns[0]?.name}`,
+    })
+  },
 }
 
 export const Loading: Story = {
