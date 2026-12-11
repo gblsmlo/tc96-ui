@@ -83,6 +83,7 @@ const layered = {
     list: true,
     gallery: true,
     kanban: { groupBy: 'owner' },
+    calendar: true,
   },
 } as const satisfies CollectionViewInput
 
@@ -312,6 +313,7 @@ describe('resolveCollectionViewSettings: layout tabs', () => {
       ['list', 'List'],
       ['gallery', 'Gallery'],
       ['kanban', 'Kanban'],
+      ['calendar', 'Calendar'],
     ])
     expect((schema.defaults as { mode?: string }).mode).toBe('datatable')
   })
@@ -322,7 +324,9 @@ describe('resolveCollectionViewSettings: layout tabs', () => {
 
   test('hides the grouping in the layouts that draw no groups', () => {
     const schema = schemaOf(layered)
-    const idsIn = (mode: 'datatable' | 'gallery' | 'kanban' | 'list') =>
+    const idsIn = (
+      mode: 'calendar' | 'datatable' | 'gallery' | 'kanban' | 'list',
+    ) =>
       resolveViewSettingsLayout(schema, mode as never).sections.flatMap(
         (section) => section.items.map((item) => item.id),
       )
@@ -331,6 +335,7 @@ describe('resolveCollectionViewSettings: layout tabs', () => {
     expect(idsIn('kanban')).toContain('groupBy')
     expect(idsIn('gallery')).not.toContain('groupBy')
     expect(idsIn('gallery')).toContain('sort')
+    expect(idsIn('calendar')).not.toContain('groupBy')
   })
 
   test('offers in the kanban every declared grouping, movable or not', () => {

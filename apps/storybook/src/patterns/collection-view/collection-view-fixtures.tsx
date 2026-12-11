@@ -16,8 +16,15 @@ import type { CalendarDate } from '@tc96/ui/helpers/calendar-date'
 import { formatDate } from '@tc96/ui/helpers/date'
 import { emptyValueLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
+  CalendarEventChip,
+  CalendarEventChipOpenTrigger,
+  CalendarEventChipTitle,
+  type CalendarRecordReschedule,
+  type CalendarViewMode,
+  type CollectionViewCalendarRecordProps,
   type CollectionViewCellProps,
   type CollectionViewRecordProps,
+  type CollectionViewSlotProps,
   collectionViewType,
   defineCollectionParts,
   defineCollectionView,
@@ -36,6 +43,7 @@ import {
   ListRowTrailing,
 } from '@tc96/ui/patterns'
 import { Text } from '@tc96/ui/text'
+import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/toggle-group'
 
 export interface Entry {
   archived?: boolean
@@ -267,6 +275,71 @@ export const boardParts = defineCollectionParts(boardView, {
   cells: entriesParts.cells,
   icons: entriesParts.icons,
   records: { kanban: EntryKanbanCard, list: EntryRow },
+})
+
+export const scheduleView = defineCollectionView({
+  ...entriesView,
+  events: { reschedule: collectionViewType<CalendarRecordReschedule<Entry>>() },
+  layouts: { calendar: true, datatable: true },
+})
+
+export interface ScheduleOptions {
+  readonly onPeriodChange: (period: CalendarViewMode) => void
+  readonly period: CalendarViewMode
+}
+
+const periodLabels = { day: 'Dia', month: 'Mês', week: 'Semana' } as const
+
+function PeriodControl({
+  options,
+}: CollectionViewSlotProps<typeof scheduleView, ScheduleOptions>) {
+  return (
+    <ToggleGroup
+      aria-label="Período"
+      onValueChange={([next]) => {
+        if (next) options.onPeriodChange(next as CalendarViewMode)
+      }}
+      value={[options.period]}
+    >
+      {(['day', 'week', 'month'] as const).map((period) => (
+        <ToggleGroupItem key={period} value={period}>
+          {periodLabels[period]}
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
+  )
+}
+
+function EntryCalendarChip({
+  record,
+  report,
+  segment,
+  texts,
+}: CollectionViewCalendarRecordProps<typeof scheduleView, ScheduleOptions>) {
+  return (
+    <CalendarEventChip
+      display={segment.placement === 'time-grid' ? 'block' : 'chip'}
+    >
+      <CalendarEventChipTitle>{record.title}</CalendarEventChipTitle>
+      {record.openable ? (
+        <CalendarEventChipOpenTrigger
+          aria-label={texts.openRecord.replace('{label}', record.title)}
+          onClick={() => report({ id: record.id, type: 'open' })}
+        />
+      ) : null}
+    </CalendarEventChip>
+  )
+}
+
+export const scheduleParts = defineCollectionParts<
+  typeof scheduleView,
+  ScheduleOptions
+>(scheduleView, {
+  cells: entryCells,
+  icons: entriesParts.icons,
+  options: { onPeriodChange: () => {}, period: 'month' },
+  records: { calendar: EntryCalendarChip },
+  slots: { toolbarStart: PeriodControl },
 })
 
 export const entries: Entry[] = [

@@ -1,5 +1,6 @@
 export { defineCollectionParts } from './lib/define-collection-parts'
 export type {
+  CollectionViewCalendarRecordProps,
   CollectionViewCatalogOption,
   CollectionViewCatalogsOf,
   CollectionViewCell,

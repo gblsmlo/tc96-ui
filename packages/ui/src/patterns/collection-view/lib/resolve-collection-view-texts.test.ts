@@ -113,6 +113,7 @@ function expectedTexts(labels: VocabularyLabels) {
     toolbar: collection.toolbar,
     create: collection.create,
     layouts: {
+      calendar: viewLayout.calendar,
       datatable: viewLayout.datatable,
       gallery: viewLayout.gallery,
       kanban: viewLayout.kanban,
@@ -148,6 +149,7 @@ describe('resolveCollectionViewTexts: no texts in the definition', () => {
   test('names only the layouts the pattern draws', () => {
     const texts = resolveCollectionViewTexts(bare, 'en')
     expect(Object.keys(texts.layouts).sort()).toEqual([
+      'calendar',
       'datatable',
       'gallery',
       'kanban',

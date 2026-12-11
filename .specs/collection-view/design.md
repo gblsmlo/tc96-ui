@@ -20,7 +20,7 @@ O documento fixa:
 - a definição do Inbox, o mapa de partes e a tela de um consumidor escritos contra essa API (seção 11);
 - por domínio, os layouts e o mapa de partes de que ele precisa (seção 12).
 
-Sete pontos seguem em aberto e são do dono (seção 21): se um contexto é uma view de uma definição ou uma definição própria (#764), as dicas de destino por coluna no kanban (#763), os subtotais por grupo (#770), quais issues pertencem às fases 3, 4 e 5, se mudar o `size` de uma coluna também desliga o `grow` dela (#756), como a linha de erro do Inbox lê o texto que o consumidor muda (#756) e se `tone: destructive` e a escolha múltipla em ação em massa entram no formato (#761). Nenhum código do pattern, das definições nem do CLI é escrito por esta entrega.
+Dois pontos seguem em aberto e são do dono (seção 21): os subtotais por grupo (#770) e quais issues pertencem às fases 3, 4 e 5. Os outros fecharam: três em #761 (seção 21) e dois por decisão do dono, 2026-12-10 (#762): um contexto é uma definição própria (#764, seção 12) e o kanban não dá dica de destino por registro (#763, seção 10.2). Nenhum código do pattern, das definições nem do CLI é escrito por esta entrega.
 
 ## 2. Estado atual
 
@@ -1059,7 +1059,7 @@ Cada linha é o membro de dado de uma opção que já existia; as contagens não
 
 ### 10.2 Opções rejeitadas (menos de três domínios) e por onde passam
 
-A tabela é proposta do arquiteto, exceto as duas linhas em que o texto cita uma decisão do dono (`canSelect` por linha e "abrir uma entrada a marca como lida").
+A tabela é proposta do arquiteto, exceto as linhas em que o texto cita uma decisão do dono (`canSelect` por linha, destinos permitidos por registro, "abrir uma entrada a marca como lida" e escolha múltipla em ação em massa).
 
 | Opção | Domínios | Passa por |
 | --- | --- | --- |
@@ -1073,7 +1073,7 @@ A tabela é proposta do arquiteto, exceto as duas linhas em que o texto cita uma
 | âncora e período do calendário | agenda, finance (seletor de período) (2) | estado do consumidor e `parts.slots.toolbarStart` (#763) |
 | reagendar arrastando | agenda | `parts.records.calendar` e `events.reschedule` (#763) |
 | reordenar regras arrastando | support (`onRuleMove`) | célula e `events.ruleMove` |
-| destinos permitidos por registro (`stagesForRecord`) | legal (1) | o consumidor recusa o `move` (o cartão fica até `records` mudar, o comportamento de hoje do Legal); dicas por coluna: `[GAP: dicas de destino por coluna no soltar do kanban (stagesForRecord fica fora da definição) — decides: dono em #763]` |
+| destinos permitidos por registro (`stagesForRecord`) | legal (1) | fora do formato. Decisão do dono, 2026-12-10 (#762), para #763: "Consumidor recusa, sem dica". A ação `move` chega ao consumidor, que ignora um estágio que o registro não aceita; o cartão volta à coluna, porque só `records` novos o movem; as colunas não dão dica durante o arrasto |
 | rascunhos editáveis com salvar e descartar | inventory (`drafts`) | `report({ type: 'edit' })` da célula e `parts.slots.footer` (#770) |
 | filtro de condições | revenue | `parts.slots.toolbarEnd` |
 | linhas de subtotal por grupo | revenue, crm (2) | no kanban, `parts.slots.kanbanGroup` (decisão do dono, 2026-12-10 (#762): o slot cobre a soma por estágio e o botão de criar no estágio do crm; seção 8); na tabela, `[GAP: renderizador do cabeçalho de grupo para subtotais na tabela (revenue) — decides: dono em #770]` |
@@ -1368,7 +1368,12 @@ Os layouts são os de hoje, da tabela 2.1. Os contextos ficam dentro do seu dom�
 | team | 1 | datatable (data grid) | células de pilha de avatares e anel de progresso; salvar preferência; densidade | #770 |
 | projects | 2: queue (datatable), tasks (datatable, kanban) | datatable, kanban | queue: células, densidade; tasks: células com `edit`, agrupamento, `records.kanban`, busca, e `parts.selection` trocada para a seleção só de nível superior (decisão do dono) | #764, #763, #770 (células editáveis) |
 
-**Contextos (proposed):** um contexto é uma definição própria, porque cada contexto tem registro, colunas e filtros próprios (`LegalDefinition` e `FinanceDefinition` já existem por contexto). Um domínio com contextos exporta uma definição por contexto e uma lista delas; trocar de contexto reporta uma mudança com o estado inicial do contexto seguinte. `[GAP: um contexto é uma view de uma definição ou uma definição própria — decides: dono em #764]`
+**Contextos.** Decisão do dono, 2026-12-10 (#762), para #764: "Definição própria". Cada contexto é um `defineCollectionView` com registro, colunas e filtros próprios, e o domínio exporta uma definição por contexto e um mapa delas (`legalViews = { matters: legalMattersView, … }`). O resto desta nota é proposta do arquiteto (proposed), feita na story `Patterns/CollectionView/Contexts` (#764):
+
+- O domínio exporta também um mapa de partes por contexto (`defineCollectionParts` de cada definição). O componente do domínio recebe a prop discriminada `context`, como hoje (`legal.tsx:16`, `crm.tsx:12`, `finance.tsx:13`), e monta `CollectionView` com a definição e as partes desse contexto e com `key` igual ao contexto.
+- O consumidor guarda `{ context, state }`. Trocar de contexto é uma só atualização do consumidor, para `{ context: <seguinte>, state: initialCollectionViewState(<definição do seguinte>) }`; o pattern não reporta nada na troca, porque não reporta ao montar. O tipo dessa união é um tipo mapeado sobre o mapa de definições, escrito pelo consumidor; o pattern não exporta um auxiliar para ele, porque uma página que mostra um contexto só, como todo template de hoje, usa `CollectionViewStateOf<typeof legalMattersView>`.
+- A `key` existe para o estado não controlado: o estado guardado nasce da definição uma vez, na montagem (`use-collection-view-state.ts`), então, sem ela, o contexto seguinte herda as colunas visíveis do anterior e a tabela não desenha nenhuma coluna (a story `UncontrolledContextSwitch` falha assim). Ela não é a identidade da definição, porque uma definição estendida dentro da tela (seção 9.4) é um objeto novo a cada chamada.
+- Nenhum seletor de contexto entra no pattern nem no block: a página do consumidor escolhe o contexto pela prop (`matters-template.tsx:125` monta `<Legal context="matters" />`), e os templates não mudam o que mostram. O formato congelado (#803, #804) não ganha membro.
 
 **Densidade, data grid e células editáveis** ficam em #770; `density` entra no estado já. Inventory e projects-tasks, que têm células editáveis hoje, esperam por #770.
 
@@ -1601,16 +1606,16 @@ Fases de #745 e as seções que cada uma consome. Os números de issue são os q
 
 ## 21. Lacunas
 
-- [GAP: um contexto é uma view de uma definição ou uma definição própria — decides: dono em #764] (seção 12; proposta do arquiteto: definição própria)
-- [GAP: dicas de destino por coluna no soltar do kanban (stagesForRecord fica fora da definição) — decides: dono em #763] (seção 10.2)
 - [GAP: renderizador do cabeçalho de grupo para subtotais na tabela (revenue) — decides: dono em #770] (seção 10.2; o kanban fechou em #762)
 - [GAP: quais issues pertencem às fases 3, 4 e 5, e a ordem entre elas — decides: dono em #745, depois que #754 e #756 saírem] (seção 19)
 
-Fechadas por decisão do dono, 2026-12-10 (#762), ao mover o CRM (#766):
+Fechadas por decisão do dono, 2026-12-10 (#762):
 
-- O cabeçalho da coluna do kanban é o slot `parts.slots.kanbanGroup`, que recebe a coluna e os registros dela e pode reportar ações; ele cobre a soma por estágio e o botão de criar no estágio do crm. Os subtotais da tabela continuam em #770 (seções 8 e 10.2).
-- O kanban oferece de novo todo agrupamento declarado; um cartão só arrasta onde o agrupamento permite mover (seção 5.2).
-- A toolbar, o menu Exibição e a barra de seleção do pattern valem para CRM, Legal e Finance, com as ordenações por campo no lugar das que trazem a direção no id (seção 12).
+- Um contexto é uma definição própria: "Definição própria" (#764; seção 12).
+- O kanban não dá dica de destino por registro: "Consumidor recusa, sem dica"; `stagesForRecord` fica fora do formato (#763; seção 10.2).
+- O cabeçalho da coluna do kanban é o slot `parts.slots.kanbanGroup`, que recebe a coluna e os registros dela e pode reportar ações; ele cobre a soma por estágio e o botão de criar no estágio do crm. Os subtotais da tabela continuam em #770 (seções 8 e 10.2; ao mover o CRM, #766).
+- O kanban oferece de novo todo agrupamento declarado; um cartão só arrasta onde o agrupamento permite mover (seção 5.2; #766).
+- A toolbar, o menu Exibição e a barra de seleção do pattern valem para CRM, Legal e Finance, com as ordenações por campo no lugar das que trazem a direção no id (seção 12; #766).
 
 Fechadas em #761:
 
