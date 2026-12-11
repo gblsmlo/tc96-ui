@@ -106,6 +106,12 @@ export const tasksView = defineCollectionView({
       kind: 'Projeto',
     },
     options: { status: statusLabels, priority: priorityLabels },
+    anyValue: {
+      status: 'Todos',
+      priority: 'Todas',
+      assignee: 'Todos',
+      kind: 'Todos',
+    },
     groupings: { priority: 'Prioridade', status: 'Status', kind: 'Projeto' },
     actions: {
       complete: 'Concluir',
@@ -123,7 +129,6 @@ export const tasksView = defineCollectionView({
     },
   },
   texts: {
-    anyValue: 'Todos',
     changeStatus: 'Status: {status}. Alterar status',
     clearDate: 'Limpar data',
     create: 'Nova tarefa',

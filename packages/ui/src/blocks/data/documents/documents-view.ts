@@ -95,6 +95,7 @@ export const documentsView = defineCollectionView({
     },
     filters: { type: 'Tipo', creator: 'Criado por' },
     options: { type: typeLabels },
+    anyValue: { creator: 'Todas' },
     groupings: { pinned: 'Fixados', type: 'Tipo' },
     actions: {
       open: 'Abrir',
@@ -119,7 +120,6 @@ export const documentsView = defineCollectionView({
       public: 'Público',
       shared: 'Compartilhado',
     },
-    anyValue: 'Todas',
     columns: columnLabels,
     createOptions: {
       link: 'Weblink',

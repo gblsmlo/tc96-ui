@@ -288,7 +288,7 @@ export const DisplayMenuFiltersByKind: Story = {
   play: async ({ args, canvasElement }) => {
     await openDisplayItem(canvasElement, 'Exibição', /^Motivo/)
     await expect(
-      await screen.findByRole('menuitemradio', { name: 'Qualquer' }),
+      await screen.findByRole('menuitemradio', { name: 'Todos' }),
     ).toBeVisible()
     await userEvent.click(
       await screen.findByRole('menuitemradio', { name: 'Nova publicação' }),

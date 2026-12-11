@@ -86,6 +86,11 @@ export const inboxView = defineCollectionView({
         last30: 'Últimos 30 dias',
       },
     },
+    anyValue: {
+      read: 'Todas',
+      kind: 'Todos',
+      received: 'Qualquer data',
+    },
     actions: {
       open: 'Abrir',
       markRead: 'Marcar como lida',
