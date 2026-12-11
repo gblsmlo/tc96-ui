@@ -10,7 +10,7 @@ import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { owners, rules, tickets } from './fixtures/support.ts'
 
-const pageSize = 6
+const pageSize = 10
 
 const meta = {
   args: {
@@ -19,7 +19,6 @@ const meta = {
     onStateChange: fn(),
     owners,
     pageCount: Math.ceil(tickets.length / pageSize),
-    pageSize,
     records: tickets.slice(0, pageSize),
     search: '',
     total: tickets.length,
@@ -37,7 +36,6 @@ export function SupportQueue({ page, state, onStateChange, onAction }) {
       onAction={onAction}
       onStateChange={onStateChange}
       pageCount={page.pageCount}
-      pageSize={page.pageSize}
       records={page.tickets}
       state={state}
       total={page.total}
@@ -219,7 +217,7 @@ export const SearchReportsTheEvent: Story = {
 export const PaginationReportsThePage: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.getByText('1–6 de 11')).toBeVisible()
+    await expect(canvas.getByText('1–10 de 11')).toBeVisible()
     await userEvent.click(
       canvas.getByRole('button', { name: 'Próxima página' }),
     )
@@ -227,6 +225,24 @@ export const PaginationReportsThePage: Story = {
     await expect(args.onStateChange).toHaveBeenCalledWith(
       expect.objectContaining({ page: 2 }),
       { page: 2, type: 'page' },
+    )
+    await expect(args.onAction).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const PageSizeReportsOneChange: Story = {
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('combobox', {
+        name: 'Linhas por página',
+      }),
+    )
+    await userEvent.click(await screen.findByRole('option', { name: '20' }))
+    await expect(args.onStateChange).toHaveBeenCalledOnce()
+    await expect(args.onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ page: 1, pageSize: 20 }),
+      { pageSize: 20, type: 'pageSize' },
     )
     await expect(args.onAction).not.toHaveBeenCalled()
   },

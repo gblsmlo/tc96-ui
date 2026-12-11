@@ -34,11 +34,12 @@ describe('support definitions', () => {
     ])
   })
 
-  it('open the tickets on the table at the medium density with every column and no sort', () => {
+  it('open the tickets on the table at the medium density, ten per page, with every column and no sort', () => {
     const state = initialCollectionViewState(supportTicketsView)
     expect(state.layout).toBe('datatable')
     expect(state.density).toBe('medium')
     expect(state.sort).toBeNull()
+    expect(state.pageSize).toBe(10)
     expect(state.visibleColumns).toEqual(
       supportTicketsView.columns.map((column) => column.id),
     )

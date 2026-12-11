@@ -57,6 +57,8 @@ export const supportTicketsView = defineCollectionView({
   },
   create: {},
   pagination: true,
+  pageSizes: [10, 20, 50],
+  defaults: { pageSize: 10 },
   selection: true,
   savePreference: true,
   density: true,
