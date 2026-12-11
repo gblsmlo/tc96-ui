@@ -51,6 +51,14 @@ type ParentsOf<F> = F extends {
   ? B
   : never
 type FilterParents<D> = ParentsOf<ValuesOf<D, 'filters'>>
+type ColumnsOf<D> = D extends { readonly columns: infer C }
+  ? ElementOf<C>
+  : never
+type ColumnSorts<D> = StringMember<ColumnsOf<D>, 'sort'>
+type HiddenHeaderSorts<D> = StringMember<
+  Extract<ColumnsOf<D>, { readonly headerHidden: true }>,
+  'sort'
+>
 type KanbanGroup<D> = D extends {
   readonly layouts: {
     readonly kanban?: { readonly groupBy: infer G extends string }
@@ -105,6 +113,14 @@ export type CollectionViewCheck<D> = Rule<
   Rule<
     Within<keyof LabelsPart<D, 'anyValue'>, CollectionViewFilterIds<D>>,
     'labels.anyValue takes filter ids only'
+  > &
+  Rule<
+    Within<ColumnSorts<D>, CollectionViewSortIds<D>>,
+    'a column sort must be a declared sort id'
+  > &
+  Rule<
+    Within<HiddenHeaderSorts<D>, never>,
+    'a column with headerHidden cannot sort'
   > &
   Rule<
     Within<FilterParents<D>, CollectionViewFilterIds<D> | 'view'>,
@@ -187,8 +203,8 @@ export interface CollectionViewLabelsOf<D> {
 export interface CollectionViewChangeInput<D> {
   readonly columns?: {
     readonly [K in CollectionViewColumnIds<D>]?: Partial<
-      Omit<CollectionViewColumnInput, 'id'>
-    >
+      Omit<CollectionViewColumnInput, 'id' | 'sort'>
+    > & { readonly sort?: CollectionViewSortIds<D> }
   }
   readonly filters?: {
     readonly [K in CollectionViewFilterIds<D>]?: Partial<CollectionViewFilterInput>
@@ -245,6 +261,10 @@ type RemainingFilters<D, R> = Omit<
   Member<D, 'filters'>,
   MaybeRemoved<R, 'filters'>
 >
+type RemainingColumnSorts<D, R> = StringMember<
+  Exclude<ColumnsOf<D>, { readonly id: MaybeRemoved<R, 'columns'> }>,
+  'sort'
+>
 
 export type CollectionViewExtendCheck<D, R, A> = Rule<
   Within<CollectionViewColumnIds<D> & AddedColumns<A>, never>,
@@ -297,6 +317,18 @@ export type CollectionViewExtendCheck<D, R, A> = Rule<
       never
     >,
     'remove.filters: another filter takes its options from this one'
+  > &
+  Rule<
+    Within<MaybeRemoved<R, 'sorts'> & RemainingColumnSorts<D, R>, never>,
+    'remove.sorts: a column header sorts by this one'
+  > &
+  Rule<
+    Within<
+      StringMember<ElementOf<Member<A, 'columns'>>, 'sort'>,
+      | Exclude<CollectionViewSortIds<D>, MaybeRemoved<R, 'sorts'>>
+      | AddedList<A, 'sorts'>
+    >,
+    'add.columns sort must name a sort that stays or one added'
   > &
   Rule<
     Within<

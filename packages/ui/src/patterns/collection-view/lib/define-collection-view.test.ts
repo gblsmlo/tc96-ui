@@ -53,6 +53,14 @@ describe('defineCollectionView: a valid definition', () => {
     expect(define(valid)).toBe(valid)
   })
 
+  test('accepts a column that sorts by a declared sort', () => {
+    const sorted: CollectionViewInput = {
+      ...valid,
+      columns: [{ id: 'title', sort: 'newest' }, { id: 'status' }],
+    }
+    expect(define(sorted)).toBe(sorted)
+  })
+
   test('accepts a column named select when the table has no selection', () => {
     const noSelection: CollectionViewInput = {
       ...valid,
@@ -173,6 +181,27 @@ describe('defineCollectionView: throws', () => {
       expect(message).toMatch(/^defineCollectionView: .*open.*max/i)
     },
   )
+
+  test('on a column sort that is not a declared sort', () => {
+    const message = messageOf({
+      ...valid,
+      columns: [{ id: 'title', sort: 'title' }, { id: 'status' }],
+    })
+    expect(message).toMatch(/^defineCollectionView: columns\.title\.sort/)
+  })
+
+  test('on a column that sorts with a hidden header', () => {
+    const message = messageOf({
+      ...valid,
+      columns: [
+        { id: 'title', sort: 'newest', headerHidden: true },
+        { id: 'status' },
+      ],
+    })
+    expect(message).toMatch(
+      /^defineCollectionView: columns\.title\.sort.*headerHidden/,
+    )
+  })
 
   test('on a definition with no layout', () => {
     const message = messageOf({ ...valid, layouts: {} })

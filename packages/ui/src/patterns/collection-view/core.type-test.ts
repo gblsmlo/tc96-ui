@@ -155,6 +155,47 @@ extendCollectionView(requestView, { add: { columns: [{ id: 'office', after: 'nop
 // @ts-expect-error add.columns: this id already exists
 extendCollectionView(requestView, { add: { columns: [{ id: 'title' }], labels: { columns: { title: 'Title' } } } })
 
+const headerSorted = defineCollectionView({
+  key: 'k',
+  record: { type: collectionViewType<Request>(), key: 'id', label: 'title' },
+  layouts: { datatable: true },
+  columns: [{ id: 'title', sort: 'name' }, { id: 'owner' }],
+  sorts: ['name', 'newest'],
+  labels: {
+    columns: { title: 'Title', owner: 'Owner' },
+    sorts: { name: 'Name', newest: 'Newest' },
+  },
+})
+const headerResorted = extendCollectionView(headerSorted, {
+  change: { columns: { owner: { sort: 'name' } } },
+  remove: { sorts: ['newest'] },
+  add: {
+    sorts: ['owner'],
+    columns: [{ id: 'age', sort: 'owner' }],
+    labels: { columns: { age: 'Age' }, sorts: { owner: 'Owner' } },
+  },
+})
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a column sort must be a declared sort id
+defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title', sort: 'title' }], sorts: ['name'], labels: { columns: { title: 'Title' }, sorts: { name: 'Name' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a column with headerHidden cannot sort
+defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title', sort: 'name', headerHidden: true }], sorts: ['name'], labels: { columns: { title: 'Title' }, sorts: { name: 'Name' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error remove.sorts: a column header sorts by this one
+extendCollectionView(headerSorted, { remove: { sorts: ['name'] } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.columns sort takes sort ids only
+extendCollectionView(headerSorted, { change: { columns: { owner: { sort: 'nope' } } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error add.columns sort must name a sort that stays or one added
+extendCollectionView(headerSorted, { add: { columns: [{ id: 'age', sort: 'nope' }], labels: { columns: { age: 'Age' } } } })
+
 // biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error the state takes filter ids only
 const badState: CollectionViewStateOf<View> = { ...initial, filters: { nope: 'x' } }
@@ -199,6 +240,7 @@ export {
   edit,
   generalChange,
   generalState,
+  headerResorted,
   listChoice,
   run,
   saved,

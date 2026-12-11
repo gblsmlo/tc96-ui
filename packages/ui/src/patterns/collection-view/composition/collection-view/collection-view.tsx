@@ -46,6 +46,7 @@ import { CollectionViewToolbar } from '../../components/collection-view-toolbar'
 import { useCollectionViewState } from '../../hooks/use-collection-view-state'
 import { collectionViewGroupings } from '../../lib/collection-view-groupings'
 import { collectionViewGroupLabels } from '../../lib/group-labels'
+import { headerSortChange } from '../../lib/header-sort'
 import { isAllowedBy } from '../../lib/is-allowed-by'
 import { kanbanGroupBy } from '../../lib/kanban-group-by'
 import { resolveCollectionViewColumns } from '../../lib/resolve-collection-view-columns'
@@ -78,6 +79,7 @@ import type {
 } from '../../types/parts'
 import type {
   CollectionViewAction,
+  CollectionViewChangeOf,
   CollectionViewState,
 } from '../../types/state'
 
@@ -110,7 +112,11 @@ type AddedActionHandlers = Readonly<
 
 const noIcons: Readonly<Record<string, CollectionViewIcon | undefined>> = {}
 
-const withoutColumnMenu = { enableColumnPinning: false, enableHiding: false }
+const tableOptions = {
+  enableColumnPinning: false,
+  enableHiding: false,
+  manualSorting: true,
+}
 
 function toggledGroup(
   before: readonly string[],
@@ -242,6 +248,15 @@ export function CollectionView<
     resolved.recordActions,
     runRowAction,
   ])
+  const sortByHeader = useLatestCallback((sortId: string) =>
+    apply(
+      headerSortChange(
+        definition,
+        current.sort,
+        sortId,
+      ) as CollectionViewChangeOf<D>,
+    ),
+  )
   const columns = useMemo(
     () =>
       createCollectionViewColumns<D, TOptions>({
@@ -251,6 +266,7 @@ export function CollectionView<
         descriptions,
         icons,
         locale,
+        onHeaderSort: sortByHeader,
         options: options as TOptions,
         report,
         rowMenuOf,
@@ -267,10 +283,21 @@ export function CollectionView<
       options,
       report,
       rowMenuOf,
+      sortByHeader,
       texts,
       timeZone,
     ],
   )
+  const sorting = useMemo(() => {
+    const sort = current.sort
+    const column =
+      sort === null
+        ? undefined
+        : descriptions.find((description) => description.sort === sort.id)
+    return sort === null || column === undefined
+      ? []
+      : [{ desc: sort.direction === 'desc', id: column.id }]
+  }, [current.sort, descriptions])
 
   const onScreenIds = useMemo(
     () => new Set(rows.map((record) => String(recordField(record, keyField)))),
@@ -312,7 +339,8 @@ export function CollectionView<
     onRowSelectionChange: (selection) =>
       select(Object.keys(selection).filter((id) => selection[id])),
     rowSelection,
-    tableOptions: withoutColumnMenu,
+    sorting,
+    tableOptions,
   })
 
   const groupBy = kanbanGroupBy(definition, current.layout, current.groupBy)

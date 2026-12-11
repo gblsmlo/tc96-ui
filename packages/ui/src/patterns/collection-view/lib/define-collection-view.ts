@@ -1,6 +1,7 @@
 import type { CollectionViewCheck } from '../types/checks'
 import type {
   CollectionViewActionInput,
+  CollectionViewColumnInput,
   CollectionViewInput,
 } from '../types/definition'
 import { collectionViewHasRowActions } from './row-actions'
@@ -34,6 +35,20 @@ function assertAction(id: string, action: CollectionViewActionInput): void {
   }
 }
 
+function assertColumnSort(
+  column: CollectionViewColumnInput,
+  sorts: readonly string[],
+): void {
+  if (column.sort === undefined) return
+  const member = `columns.${column.id}.sort`
+  if (!sorts.includes(column.sort)) {
+    fail(member, `"${column.sort}" is not a declared sort id`)
+  }
+  if (column.headerHidden) {
+    fail(member, 'a column with headerHidden cannot sort')
+  }
+}
+
 export function defineCollectionView<const D extends CollectionViewInput>(
   definition: D & NoInfer<CollectionViewCheck<D>>,
 ): D {
@@ -54,6 +69,9 @@ export function defineCollectionView<const D extends CollectionViewInput>(
     )
   }
   assertUnique('sorts', input.sorts ?? [])
+  for (const column of input.columns) {
+    assertColumnSort(column, input.sorts ?? [])
+  }
   assertUnique('views.items', input.views?.items ?? [])
   for (const [id, action] of Object.entries(input.actions ?? {})) {
     assertAction(id, action)

@@ -10,6 +10,7 @@ import type {
   CollectionViewState,
   CollectionViewStateOf,
 } from '../types/state'
+import { pickedCollectionViewSort } from './header-sort'
 import { kanbanGroupBy } from './kanban-group-by'
 import {
   collectionViewDensities,
@@ -112,14 +113,7 @@ function sortChange(
 ): CollectionViewChange | null {
   const id = next[collectionViewSettingsIds.sort]
   if (typeof id !== 'string') return null
-  const defaultSort = definition.defaults?.sort
-  return {
-    type: 'sort',
-    sort: {
-      id,
-      direction: defaultSort?.id === id ? defaultSort.direction : 'asc',
-    },
-  }
+  return { type: 'sort', sort: pickedCollectionViewSort(definition, id) }
 }
 
 function sortDirectionChange(

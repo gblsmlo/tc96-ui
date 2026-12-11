@@ -18,6 +18,7 @@ import type {
   CollectionViewIcon,
 } from '../types/parts'
 import type { CollectionViewAction } from '../types/state'
+import { CollectionViewSortHeader } from './collection-view-sort-header'
 
 export type CollectionViewRow<D> = CollectionViewRecordOf<D> & object
 
@@ -40,6 +41,7 @@ export interface CreateCollectionViewColumnsOptions<
   timeZone: string | undefined
   report: (action: CollectionViewAction<D>) => void
   rowMenuOf: ((record: CollectionViewRow<D>) => ReactNode) | undefined
+  onHeaderSort: (sortId: string) => void
 }
 
 export function createCollectionViewColumns<
@@ -52,6 +54,7 @@ export function createCollectionViewColumns<
   descriptions,
   icons,
   locale,
+  onHeaderSort,
   options,
   report,
   rowMenuOf,
@@ -77,6 +80,24 @@ export function createCollectionViewColumns<
       ]
     : []
 
+  const headerOf = (
+    description: CollectionViewColumnDescription,
+  ): DataTableColumnDef<CollectionViewRow<D>>['header'] => {
+    if (description.headerHidden) {
+      return () => <span className="sr-only">{description.label}</span>
+    }
+    const { sort } = description
+    if (sort === undefined) return description.label
+    return ({ column }) => (
+      <CollectionViewSortHeader
+        align={description.align}
+        direction={column.getIsSorted()}
+        label={description.label}
+        onSort={() => onHeaderSort(sort)}
+      />
+    )
+  }
+
   const columns = descriptions.map(
     (description): DataTableColumnDef<CollectionViewRow<D>> => {
       const Cell = cells[description.id]
@@ -95,9 +116,7 @@ export function createCollectionViewColumns<
               timeZone={timeZone}
             />
           ),
-        header: description.headerHidden
-          ? () => <span className="sr-only">{description.label}</span>
-          : description.label,
+        header: headerOf(description),
         id: description.id,
         meta: {
           align: description.align,

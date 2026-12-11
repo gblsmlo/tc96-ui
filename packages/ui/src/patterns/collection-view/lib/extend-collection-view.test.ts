@@ -35,7 +35,7 @@ const base = {
     { id: 'title', size: 320, grow: true },
     { id: 'status', size: 120, loading: 'badge' },
     { id: 'owner', hideable: true },
-    { id: 'age' },
+    { id: 'age', sort: 'newest' },
   ],
   sorts: ['newest', 'oldest', 'name'],
   filters: {
@@ -188,6 +188,24 @@ describe('extendCollectionView: change', () => {
       size: 90,
       loading: 'badge',
     })
+  })
+
+  test('changes the sort of a column header', () => {
+    const view = extend(base, {
+      change: { columns: { title: { sort: 'name' } } },
+    })
+    expect(view.columns[0]).toEqual({
+      id: 'title',
+      size: 320,
+      grow: true,
+      sort: 'name',
+    })
+  })
+
+  test('throws when a changed column sort is not a sort', () => {
+    expect(
+      messageOf({ change: { columns: { title: { sort: 'title' } } } }),
+    ).toMatch(/^extendCollectionView: columns\.title\.sort/)
   })
 
   test('changing the size leaves grow alone and changing grow leaves the size alone', () => {
@@ -404,6 +422,19 @@ describe('extendCollectionView: remove', () => {
     expect(messageOf({ remove: { sorts: ['oldest'] } })).toMatch(
       /^extendCollectionView: .*oldest/,
     )
+  })
+
+  test('throws when it removes the sort a column header uses', () => {
+    expect(messageOf({ remove: { sorts: ['newest'] } })).toMatch(
+      /^extendCollectionView: remove\.sorts\.newest: a column header sorts by this one/,
+    )
+  })
+
+  test('drops a sort once the column whose header uses it goes too', () => {
+    const view = extend(base, {
+      remove: { columns: ['age'], sorts: ['newest'] },
+    })
+    expect(view.sorts).toEqual(['oldest', 'name'])
   })
 
   test('throws when it removes the grouping the kanban layout uses', () => {
