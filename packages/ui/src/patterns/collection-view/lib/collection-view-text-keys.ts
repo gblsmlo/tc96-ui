@@ -66,6 +66,7 @@ export const collectionViewTextKeys: CollectionViewTextKeys = {
   selectionActions: true,
   showAllColumns: true,
   sortBy: true,
+  sortDescending: true,
   title: true,
   toolbar: true,
   viewCount: { one: true, other: true },

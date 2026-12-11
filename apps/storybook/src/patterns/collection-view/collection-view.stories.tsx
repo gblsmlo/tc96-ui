@@ -337,6 +337,28 @@ export const Sort: Story = {
   },
 }
 
+export const SortDirection: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onAction, onStateChange },
+  play: async ({ canvasElement }) => {
+    clearReports()
+    const menu = await openDisplay(canvasElement)
+    const descending = menu.getByRole('menuitemcheckbox', {
+      name: labels.viewSettings.sortDescending,
+    })
+    await expect(descending).toBeChecked()
+    await userEvent.click(descending)
+    await expect(onStateChange).toHaveBeenCalledTimes(1)
+    await expect(onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ sort: { direction: 'asc', id: 'newest' } }),
+      { sort: { direction: 'asc', id: 'newest' }, type: 'sort' },
+    )
+    await expect(descending).not.toBeChecked()
+    await expect(onAction).not.toHaveBeenCalled()
+    await closeMenus()
+  },
+}
+
 export const DisplaySections: Story = {
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {

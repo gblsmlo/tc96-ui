@@ -434,6 +434,7 @@ export type ViewSettingsLabelKey =
   | 'savePreference'
   | 'showAllColumns'
   | 'sortBy'
+  | 'sortDescending'
 
 export type ViewStatusLabelKey =
   | 'empty'
@@ -658,6 +659,7 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     savePreference: 'Salvar preferência',
     showAllColumns: 'Mostrar todas',
     sortBy: 'Ordenação',
+    sortDescending: 'Ordem decrescente',
   },
   viewStatus: {
     empty: 'Nenhum registro para exibir.',
@@ -828,6 +830,7 @@ export const enVocabularyLabels: VocabularyLabels = {
     savePreference: 'Save preference',
     showAllColumns: 'Show all',
     sortBy: 'Sorting',
+    sortDescending: 'Descending order',
   },
   viewStatus: {
     empty: 'No records to show.',

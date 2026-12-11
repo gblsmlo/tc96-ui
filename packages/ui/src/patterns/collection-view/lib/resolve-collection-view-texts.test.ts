@@ -66,6 +66,7 @@ function expectedTexts(labels: VocabularyLabels) {
     retry: viewStatus.retry,
     display: viewSettings.display,
     sortBy: viewSettings.sortBy,
+    sortDescending: viewSettings.sortDescending,
     filters: viewSettings.filters,
     groupBy: viewSettings.groupBy,
     visibleColumns: viewSettings.columns,

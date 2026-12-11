@@ -111,6 +111,7 @@ function optionsOf(item: ViewSettingsItem | undefined) {
 describe('collectionViewSettingsIds', () => {
   test('reserves the ids the bridge reads', () => {
     expect(collectionViewSettingsIds.sort).toBe('sort')
+    expect(collectionViewSettingsIds.sortDirection).toBe('sortDirection')
     expect(collectionViewSettingsIds.groupBy).toBe('groupBy')
     expect(collectionViewSettingsIds.columns).toBe('columns')
     expect(collectionViewSettingsIds.filterPrefix).toBe('filter:')
@@ -129,6 +130,7 @@ describe('resolveCollectionViewSettings: items', () => {
       'filter:tag',
       'groupBy',
       'sort',
+      'sortDirection',
     ])
   })
 
@@ -223,7 +225,22 @@ describe('resolveCollectionViewSettings: items', () => {
   })
 
   test('has no groupBy or filter item when the definition declares none', () => {
-    expect(itemsOf(sortsOnly).map((item) => item.id)).toEqual(['sort'])
+    expect(itemsOf(sortsOnly).map((item) => item.id)).toEqual([
+      'sort',
+      'sortDirection',
+    ])
+  })
+
+  test('offers a descending toggle right after the sort item', () => {
+    const ids = itemsOf(full).map((item) => item.id)
+    const direction = itemOf(full, 'sortDirection')
+    expect(direction?.kind).toBe('toggle')
+    expect(direction?.label).toBe(
+      resolveCollectionViewTexts(full, 'pt-BR').sortDescending,
+    )
+    expect(ids.indexOf('sortDirection')).toBe(ids.indexOf('sort') + 1)
+    expect(schemaOf(full).defaults.sortDirection).toBe(true)
+    expect(schemaOf(sortsOnly).defaults.sortDirection).toBe(false)
   })
 })
 

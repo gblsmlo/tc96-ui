@@ -110,6 +110,7 @@ export function collectionViewDefaultTexts(
     selectionActions: collection.selectionActions,
     showAllColumns: viewSettings.showAllColumns,
     sortBy: viewSettings.sortBy,
+    sortDescending: viewSettings.sortDescending,
     toolbar: collection.toolbar,
     viewCount: { ...collectionCount.viewCount },
     viewList: viewSwitcher.trigger,

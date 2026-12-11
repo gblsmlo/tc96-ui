@@ -131,6 +131,7 @@ export interface CollectionViewTexts {
   readonly selectionActions: string
   readonly showAllColumns: string
   readonly sortBy: string
+  readonly sortDescending: string
   readonly title?: string
   readonly toolbar: string
   readonly viewCount: CollectionViewPluralText

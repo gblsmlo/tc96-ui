@@ -23,6 +23,7 @@ export const collectionViewSettingsIds = {
   columns: 'columns',
   groupBy: 'groupBy',
   sort: 'sort',
+  sortDirection: 'sortDirection',
   filterPrefix: 'filter:',
 } as const
 
@@ -69,21 +70,28 @@ function singleFilterValue(
   return filterValueList(value)[0] ?? null
 }
 
-function sortItemOf(
+function sortItemsOf(
   definition: CollectionViewInput,
   texts: CollectionViewTexts,
-): ViewSettingsItem | null {
+): ViewSettingsItem[] {
   const sorts = definition.sorts ?? []
-  if (sorts.length === 0) return null
-  return {
-    kind: 'single',
-    id: collectionViewSettingsIds.sort,
-    label: texts.sortBy,
-    options: sorts.map((id) => ({
-      value: id,
-      label: definition.labels.sorts?.[id] ?? id,
-    })),
-  }
+  if (sorts.length === 0) return []
+  return [
+    {
+      kind: 'single',
+      id: collectionViewSettingsIds.sort,
+      label: texts.sortBy,
+      options: sorts.map((id) => ({
+        value: id,
+        label: definition.labels.sorts?.[id] ?? id,
+      })),
+    },
+    {
+      kind: 'toggle',
+      id: collectionViewSettingsIds.sortDirection,
+      label: texts.sortDescending,
+    },
+  ]
 }
 
 function kanbanGroupIds(definition: CollectionViewInput): readonly string[] {
@@ -173,6 +181,8 @@ function defaultsOf(
   const sorts = definition.sorts ?? []
   if (sorts.length > 0) {
     defaults[collectionViewSettingsIds.sort] = initial.sort?.id ?? sorts[0]
+    defaults[collectionViewSettingsIds.sortDirection] =
+      initial.sort?.direction === 'desc'
   }
   if (Object.keys(definition.groupings ?? {}).length > 0) {
     defaults[collectionViewSettingsIds.groupBy] = initial.groupBy
@@ -200,7 +210,7 @@ export function resolveCollectionViewSettings<
   const resolved: CollectionViewTexts = texts
 
   const display = [
-    sortItemOf(input, resolved),
+    ...sortItemsOf(input, resolved),
     groupItemOf(input, resolved),
   ].filter((item): item is ViewSettingsItem => item !== null)
   const filters = filterItemsOf(input, resolved)
