@@ -1,19 +1,14 @@
 import type {
-  ProjectsQueueExpanded,
-  ProjectsQueuePerson,
-  ProjectsQueueRowAction,
-  ProjectsQueueSort,
+  ProjectsOption,
+  ProjectsPerson,
   ProjectsQueueStatus,
   ProjectsQueueTask,
   ProjectsQueueView,
   ProjectsQueueViewCounts,
   ProjectsTask,
-  ProjectsTasksOption,
-  ProjectsTasksPerson,
-  ProjectsTasksSavedView,
 } from '@tc96/ui/blocks/data/projects'
 
-const person = (id: string, label: string): ProjectsQueuePerson => ({
+const person = (id: string, label: string): ProjectsPerson => ({
   id,
   label,
 })
@@ -260,17 +255,9 @@ export const queueViewCounts: ProjectsQueueViewCounts = {
   backlog: queueTasksForView('backlog').length,
 }
 
-export const queueExpanded: ProjectsQueueExpanded = { 'task-1': true }
+export const queueExpandedIds: readonly string[] = ['task-1']
 
-export const queueSort: ProjectsQueueSort | null = null
-
-export const queueRowActions: ProjectsQueueRowAction[] = [
-  { id: 'open', label: 'Abrir' },
-  { id: 'assign', label: 'Reatribuir' },
-  { destructive: true, id: 'archive', label: 'Arquivar' },
-]
-
-export const types: ProjectsTasksOption[] = [
+export const types: ProjectsOption[] = [
   { id: 'meeting', label: 'Reunião' },
   { id: 'review', label: 'Revisão' },
   { id: 'writing', label: 'Redação' },
@@ -280,21 +267,21 @@ export const types: ProjectsTasksOption[] = [
   { id: 'other', label: 'Outro' },
 ]
 
-export const assignees: ProjectsTasksPerson[] = [
+export const assignees: ProjectsPerson[] = [
   { id: 'ana', label: 'Ana Ferraz' },
   { id: 'bruno', label: 'Bruno Lacerda' },
   { id: 'carla', label: 'Carla Mendes' },
   { id: 'diego', label: 'Diego Sato' },
 ]
 
-export const tags: ProjectsTasksOption[] = [
+export const tags: ProjectsOption[] = [
   { id: 'cliente', label: 'Cliente' },
   { id: 'interno', label: 'Interno' },
   { id: 'financeiro', label: 'Financeiro' },
   { id: 'lancamento', label: 'Lançamento' },
 ]
 
-export const savedViews: ProjectsTasksSavedView[] = [
+export const savedViews: ProjectsOption[] = [
   { id: 'view-mine', label: 'Minhas pendentes' },
   { id: 'view-week', label: 'Vencem nesta semana' },
 ]

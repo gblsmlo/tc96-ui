@@ -1,60 +1,63 @@
-import { DataCollectionKanbanCard } from '../shared/collection/data-collection-record-parts'
-import {
-  ProjectsTasksDueField,
-  type ProjectsTasksFieldContext,
-  ProjectsTasksPriorityField,
-  ProjectsTasksTagsField,
-} from './projects-tasks-fields'
-import type { ProjectsTask } from './types'
+'use client'
 
-export const renderProjectsTasksKanbanCard =
-  (context: ProjectsTasksFieldContext) => (task: ProjectsTask) => {
-    const { labels, onDueChange, onOpen, onPriorityChange, onTagsChange } =
-      context
-    return (
-      <DataCollectionKanbanCard
-        caption={task.description ? [task.description] : []}
-        fields={[
-          {
-            id: 'due',
-            interactive: Boolean(onDueChange),
-            label: labels.columns.due,
-            value: (
-              <ProjectsTasksDueField
-                context={context}
-                item={task}
-                variant="plain"
-              />
-            ),
-          },
-          {
-            id: 'priority',
-            interactive: Boolean(onPriorityChange),
-            label: labels.columns.priority,
-            value: (
-              <ProjectsTasksPriorityField
-                context={context}
-                item={task}
-                variant="plain"
-              />
-            ),
-          },
-          {
-            id: 'tags',
-            interactive: Boolean(onTagsChange),
-            label: labels.columns.tags,
-            value: (
-              <ProjectsTasksTagsField
-                context={context}
-                item={task}
-                variant="plain"
-              />
-            ),
-          },
-        ]}
-        onOpen={onOpen ? () => onOpen(task.id) : undefined}
-        openLabel={labels.openTask(task.title)}
-        title={task.title}
+import type { CollectionViewRecordProps } from '@tc96/ui/patterns/collection-view/parts'
+import {
+  KanbanCard,
+  KanbanCardBody,
+  KanbanCardDescription,
+  KanbanCardField,
+  KanbanCardFieldLabel,
+  KanbanCardFieldValue,
+  KanbanCardHeader,
+  KanbanCardOpenTrigger,
+  KanbanCardTitle,
+} from '@tc96/ui/patterns/kanban-card/components/kanban-card'
+import {
+  ProjectsTasksDueCell,
+  ProjectsTasksPriorityCell,
+  ProjectsTasksTagsCell,
+} from './projects-tasks-cells'
+import type { projectsTasksView } from './projects-tasks-view'
+import type { ProjectsTasksPartsOptions } from './types'
+
+type ProjectsTasksRecordProps = CollectionViewRecordProps<
+  typeof projectsTasksView,
+  ProjectsTasksPartsOptions
+>
+
+const cardFields = [
+  { Cell: ProjectsTasksDueCell, id: 'due' },
+  { Cell: ProjectsTasksPriorityCell, id: 'priority' },
+  { Cell: ProjectsTasksTagsCell, id: 'tags' },
+] as const
+
+/** Renders a task as a Kanban card: the title that opens it, the description and Vencimento, Prioridade and Tags, each editable in place. */
+export function ProjectsTasksKanbanCard(props: ProjectsTasksRecordProps) {
+  const { labels, record, report, texts } = props
+  return (
+    <KanbanCard interactive>
+      <KanbanCardOpenTrigger
+        aria-label={texts.openRecord.replace('{label}', record.title)}
+        onClick={() => report({ id: record.id, type: 'open' })}
       />
-    )
-  }
+      <KanbanCardHeader>
+        <KanbanCardTitle className="min-w-0 truncate">
+          {record.title}
+        </KanbanCardTitle>
+        <KanbanCardDescription className="truncate tabular-nums">
+          {record.description ? <span>{record.description}</span> : null}
+        </KanbanCardDescription>
+      </KanbanCardHeader>
+      <KanbanCardBody>
+        {cardFields.map(({ Cell, id }) => (
+          <KanbanCardField key={id}>
+            <KanbanCardFieldLabel>{labels.columns[id]}</KanbanCardFieldLabel>
+            <KanbanCardFieldValue interactive>
+              <Cell {...props} variant="plain" />
+            </KanbanCardFieldValue>
+          </KanbanCardField>
+        ))}
+      </KanbanCardBody>
+    </KanbanCard>
+  )
+}
