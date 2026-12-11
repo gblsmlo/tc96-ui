@@ -19,8 +19,8 @@ describe('inventoryView', () => {
   })
 
   it('repeats the vocabulary status label it cannot import', () => {
-    expect(inventoryView.labels.columns.status).toBe(propertyLabels.status)
-    expect(inventoryView.labels.filters.status).toBe(propertyLabels.status)
+    expect(propertyLabels.status).toBe(inventoryView.labels.columns.status)
+    expect(propertyLabels.status).toBe(inventoryView.labels.filters.status)
   })
 
   it('starts on the table at the medium density with every column', () => {
