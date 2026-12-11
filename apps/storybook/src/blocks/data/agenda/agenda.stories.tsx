@@ -4,12 +4,14 @@ import {
   Agenda,
   type AgendaEntry,
   type AgendaPeriod,
+  type AgendaProps,
   type AgendaSlot,
   agendaWindow,
 } from '@tc96/ui/blocks/data/agenda'
 import { ToastProvider, toastManager } from '@tc96/ui/toast'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
+import { metaComponent } from '../../../test-utils/meta-component.ts'
 import {
   expectNoReloadingAnnouncement,
   expectRecordsStayWhileReloading,
@@ -38,23 +40,17 @@ const { from, to } = agendaWindow(agendaAnchor, 'week', agendaTimeZone)
 const meta = {
   args: {
     anchor: agendaAnchor,
-    entries: entriesBetween(entries, from, to),
-    mode: 'calendar',
     now: agendaNow,
+    onAction: fn(),
     onAnchorChange: fn(),
-    onCancel: fn(),
-    onCreate: fn(),
-    onKindFilterChange: fn(),
-    onModeChange: fn(),
-    onOpen: fn(),
-    onOwnerFilterChange: fn(),
     onPeriodChange: fn(),
-    onReschedule: fn(() => true),
+    onStateChange: fn(),
     owners,
     period: 'week',
+    records: entriesBetween(entries, from, to),
     timeZone: agendaTimeZone,
   },
-  component: Agenda,
+  component: metaComponent<AgendaProps>(Agenda),
   decorators: [
     (Story) => (
       <div className="flex h-[40rem] flex-col">
@@ -64,7 +60,7 @@ const meta = {
   ],
   parameters: { layout: 'padded' },
   title: 'Blocks/Data/Agenda',
-} satisfies Meta<typeof Agenda>
+} satisfies Meta<AgendaProps>
 
 export default meta
 
@@ -99,31 +95,31 @@ export const Default: Story = {
         <Agenda
           {...args}
           anchor={view.anchor}
-          entries={windowEntries}
-          onAnchorChange={(anchor) =>
-            setView((current) => ({ ...current, anchor }))
-          }
-          onCancel={(entryId) => {
-            const entry = records.find(({ id }) => id === entryId)
-            if (!entry) return
-            setRecords((current) => current.filter(({ id }) => id !== entryId))
-            const toastId = toastManager.add({
-              actionProps: {
-                children: 'Desfazer',
-                onClick: () => {
-                  setRecords((current) => [...current, entry])
-                  toastManager.close(toastId)
+          onAction={async (action) => {
+            args.onAction?.(action)
+            if (action.type === 'create') setSlot('toolbar')
+            if (action.type !== 'event') return
+            if (action.event === 'createAt') setSlot(action.payload)
+            if (action.event === 'cancel') {
+              const entry = records.find(({ id }) => id === action.payload)
+              if (!entry) return
+              setRecords((current) =>
+                current.filter(({ id }) => id !== entry.id),
+              )
+              const toastId = toastManager.add({
+                actionProps: {
+                  children: 'Desfazer',
+                  onClick: () => {
+                    setRecords((current) => [...current, entry])
+                    toastManager.close(toastId)
+                  },
                 },
-              },
-              description: entry.title,
-              title: 'Compromisso cancelado',
-            })
-          }}
-          onCreate={(created) => setSlot(created ?? 'toolbar')}
-          onPeriodChange={(period) =>
-            setView((current) => ({ ...current, period }))
-          }
-          onReschedule={async (change) => {
+                description: entry.title,
+                title: 'Compromisso cancelado',
+              })
+            }
+            if (action.event !== 'reschedule') return
+            const change = action.payload
             await wait(agendaLatency.save)
             const refusal = rescheduleRefusal(records, change)
             if (refusal) {
@@ -132,28 +128,34 @@ export const Default: Story = {
                 title: 'Não foi possível reagendar',
                 type: 'error',
               })
-              return false
+              return
             }
             setRecords((current) =>
               current.map((entry) =>
-                entry.id === change.entry.id
+                entry.id === change.recordKey
                   ? {
                       ...entry,
-                      allDay: change.allDay,
-                      end: change.end,
-                      start: change.start,
+                      allDay: change.isAllDay,
+                      end: change.end ? change.end.toISOString() : null,
+                      start: change.start.toISOString(),
                     }
                   : entry,
               ),
             )
             toastManager.add({
-              description: change.entry.title,
+              description: change.record.title,
               title: 'Reagendado',
             })
-            return true
           }}
+          onAnchorChange={(anchor) =>
+            setView((current) => ({ ...current, anchor }))
+          }
+          onPeriodChange={(period) =>
+            setView((current) => ({ ...current, period }))
+          }
           pending={loaded !== view}
           period={view.period}
+          records={windowEntries}
         />
         <RecordDialog1
           key={slot === null || slot === 'toolbar' ? String(slot) : slot.start}
@@ -193,10 +195,10 @@ export const PeriodNavigation: Story = {
       <Agenda
         {...args}
         anchor={anchor}
-        entries={entriesBetween(entries, range.from, range.to)}
         onAnchorChange={setAnchor}
         onPeriodChange={setPeriod}
         period={period}
+        records={entriesBetween(entries, range.from, range.to)}
       />
     )
   },
@@ -320,7 +322,7 @@ export const WorkingWeek: Story = {
 
 export const CancelOffersUndo: Story = {
   ...Default,
-  args: { mode: 'list' },
+  args: { defaultState: { layout: 'list' } },
   name: 'Cancel offers undo',
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -360,11 +362,52 @@ export const DeadlinesHaveNoDragHandle: Story = {
   },
 }
 
+export const TableGroupsByKind: Story = {
+  name: 'Table groups by kind',
+  play: async ({ canvasElement }) => {
+    const openDisplayMenu = async () => {
+      await userEvent.click(
+        within(canvasElement).getByRole('button', { name: 'Exibição' }),
+      )
+      return within(await screen.findByRole('menu'))
+    }
+    const groups = () =>
+      Array.from(
+        canvasElement.querySelectorAll('[data-slot="data-table-group-label"]'),
+        (node) => node.textContent,
+      )
+
+    await userEvent.click(
+      (await openDisplayMenu()).getByRole('menuitemradio', { name: 'Tabela' }),
+    )
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+    await waitFor(() => expect(groups()).toHaveLength(5))
+    await userEvent.click(
+      (await openDisplayMenu()).getByRole('menuitem', {
+        name: /^Agrupamento/,
+      }),
+    )
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'Tipo' }),
+    )
+    await userEvent.keyboard('{Escape}{Escape}')
+    await waitFor(() =>
+      expect(groups()).toEqual([
+        'Compromisso',
+        'Tarefa',
+        'Vencimento',
+        'Prazo',
+      ]),
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 const [firstEntry] = entriesBetween(entries, from, to)
 
 export const ReloadingList: Story = {
   parameters: { a11y: reloadingA11y },
-  args: { mode: 'list', pending: true },
+  args: { defaultState: { layout: 'list' }, pending: true },
   play: async ({ canvasElement }) => {
     await expectRecordsStayWhileReloading(
       canvasElement,

@@ -9,15 +9,7 @@ import {
 } from '@phosphor-icons/react'
 import type { CalendarEventChipTone } from '@tc96/ui/patterns/calendar/composition/calendar-event-chip/calendar-event-chip'
 import type { DataOptionAppearance } from '../shared/properties/types'
-import type {
-  AgendaGroupBy,
-  AgendaKind,
-  AgendaModality,
-  AgendaMode,
-  AgendaPeriod,
-} from './types'
-
-export const agendaModes: readonly AgendaMode[] = ['calendar', 'list', 'table']
+import type { AgendaKind, AgendaModality, AgendaPeriod } from './types'
 
 export const agendaPeriods: readonly AgendaPeriod[] = ['day', 'week', 'month']
 
@@ -33,8 +25,6 @@ export const agendaModalities: readonly AgendaModality[] = [
   'video',
   'phone',
 ]
-
-export const agendaGroupings: readonly AgendaGroupBy[] = ['day', 'kind']
 
 export const agendaReschedulableKinds: readonly AgendaKind[] = [
   'appointment',

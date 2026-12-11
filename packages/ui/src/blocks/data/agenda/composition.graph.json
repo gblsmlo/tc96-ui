@@ -7,7 +7,7 @@
       "from": "@tc96/ui/blocks/data/agenda"
     },
     {
-      "id": "CollectionToolbar",
+      "id": "CollectionView",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -30,7 +30,7 @@
   "edges": [
     {
       "parent": "Agenda",
-      "child": "CollectionToolbar",
+      "child": "CollectionView",
       "slot": "children",
       "cardinality": "one"
     },

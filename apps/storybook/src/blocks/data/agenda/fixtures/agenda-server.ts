@@ -31,12 +31,12 @@ const overlaps = (a: AgendaEntry, start: number, end: number) => {
 
 export function rescheduleRefusal(
   records: readonly AgendaEntry[],
-  { allDay, end, entry, start }: AgendaReschedule,
+  { end, isAllDay, record: entry, start }: AgendaReschedule,
 ): string | null {
   if (entry.completed) return 'Uma tarefa concluída não pode ser reagendada.'
-  if (allDay || !entry.ownerId) return null
-  const from = Date.parse(start)
-  const to = end ? Date.parse(end) : from
+  if (isAllDay || !entry.ownerId) return null
+  const from = start.getTime()
+  const to = end ? end.getTime() : from
   const clash = records.find(
     (other) =>
       other.id !== entry.id &&

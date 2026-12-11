@@ -1,96 +1,109 @@
+'use client'
+
+import { statusLabels } from '@tc96/ui/lib/vocabulary'
 import {
   CalendarEventChip,
   CalendarEventChipOpenTrigger,
   CalendarEventChipTime,
   CalendarEventChipTitle,
 } from '@tc96/ui/patterns/calendar/composition/calendar-event-chip/calendar-event-chip'
-import type { CollectionCalendarViewProps } from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
+import type {
+  CollectionViewCalendarRecordProps,
+  CollectionViewRecordProps,
+} from '@tc96/ui/patterns/collection-view/parts'
 import { DataCollectionListRow } from '../shared/collection/data-collection-record-parts'
 import {
-  AgendaCancelButton,
-  AgendaCompletedMark,
-  type AgendaFieldContext,
-  AgendaKindField,
-  AgendaModalityField,
-  AgendaOwnerField,
-  agendaCaptionOf,
-  canCancelAgenda,
-} from './agenda-fields'
+  AgendaCancelCell,
+  type AgendaCellProps,
+  AgendaKindCell,
+  AgendaModalityCell,
+  AgendaOwnerCell,
+  agendaCanCancel,
+  agendaWhenOf,
+} from './agenda-cells'
 import { agendaChipTones } from './agenda-options'
-import type { AgendaEntry } from './types'
+import type { agendaView } from './agenda-view'
+import type { AgendaPartsOptions } from './types'
 
-type AgendaRenderContext = Parameters<
-  CollectionCalendarViewProps<AgendaEntry>['renderRecord']
->[1]
+const openLabelOf = ({ record, texts }: AgendaCellProps) =>
+  texts.openRecord.replace('{label}', record.title)
 
-export const renderAgendaListRow =
-  (context: AgendaFieldContext) => (entry: AgendaEntry) => {
-    const { labels, onOpen } = context
-    return (
-      <DataCollectionListRow
-        actions={
-          canCancelAgenda(context, entry) ? (
-            <AgendaCancelButton context={context} entry={entry} />
-          ) : undefined
-        }
-        caption={agendaCaptionOf({ context, entry })}
-        fields={
-          <>
-            <AgendaKindField context={context} entry={entry} />
-            <AgendaModalityField context={context} entry={entry} />
-            <AgendaOwnerField avatarOnly context={context} entry={entry} />
-          </>
-        }
-        mark={
-          entry.completed ? (
-            <AgendaCompletedMark context={context} entry={entry} />
-          ) : undefined
-        }
-        onOpen={onOpen ? () => onOpen(entry) : undefined}
-        openLabel={labels.openEntry(entry.title)}
-        title={entry.title}
-      />
-    )
-  }
+/** An entry as a list row: the title that opens it, when it happens, its kind, modality and owner, and Cancelar. */
+export function AgendaListRow(
+  props: CollectionViewRecordProps<typeof agendaView, AgendaPartsOptions>,
+) {
+  const { record, report } = props
+  return (
+    <DataCollectionListRow
+      actions={
+        agendaCanCancel(record) ? <AgendaCancelCell {...props} /> : undefined
+      }
+      caption={[
+        ...agendaWhenOf(props),
+        ...(record.caption ? [record.caption] : []),
+      ]}
+      fields={
+        <>
+          <AgendaKindCell {...props} />
+          <AgendaModalityCell {...props} />
+          <AgendaOwnerCell {...props} avatarOnly />
+        </>
+      }
+      mark={
+        record.completed ? (
+          <span className="shrink-0 text-muted-foreground">
+            {statusLabels.done}
+          </span>
+        ) : undefined
+      }
+      onOpen={() => report({ id: record.id, type: 'open' })}
+      openLabel={openLabelOf(props)}
+      title={record.title}
+    />
+  )
+}
 
-export const renderAgendaCalendarChip =
-  (context: AgendaFieldContext) =>
-  (entry: AgendaEntry, placement: AgendaRenderContext) => {
-    const { formatters, labels, onOpen } = context
-    const showsTime =
-      !entry.allDay && placement.placement !== 'all-day' && placement.isStart
-    const time = showsTime ? (
-      <CalendarEventChipTime dateTime={entry.start}>
-        {formatters.time(entry.start)}
+/** One piece of an entry on the calendar: a block in the time grid, a chip in the all-day strip or the month, toned by kind. */
+export function AgendaCalendarChip(
+  props: CollectionViewCalendarRecordProps<
+    typeof agendaView,
+    AgendaPartsOptions
+  >,
+) {
+  const { options, record, report, segment, texts } = props
+  const time =
+    !record.allDay && segment.placement !== 'all-day' && segment.isStart ? (
+      <CalendarEventChipTime dateTime={record.start}>
+        {options.formatters.time(record.start)}
       </CalendarEventChipTime>
     ) : null
-    const title = <CalendarEventChipTitle>{entry.title}</CalendarEventChipTitle>
+  const title = <CalendarEventChipTitle>{record.title}</CalendarEventChipTitle>
 
-    return (
-      <CalendarEventChip
-        aria-label={labels.entryName(labels.kinds[entry.kind], entry.title)}
-        completed={Boolean(entry.completed)}
-        data-kind={entry.kind}
-        display={placement.placement === 'time-grid' ? 'block' : 'chip'}
-        tone={agendaChipTones[entry.kind]}
-      >
-        {placement.placement === 'month' ? (
-          <>
-            {time}
-            {title}
-          </>
-        ) : (
-          <>
-            {title}
-            {time}
-          </>
-        )}
-        {onOpen ? (
-          <CalendarEventChipOpenTrigger
-            aria-label={labels.openEntry(entry.title)}
-            onClick={() => onOpen(entry)}
-          />
-        ) : null}
-      </CalendarEventChip>
-    )
-  }
+  return (
+    <CalendarEventChip
+      aria-label={texts.entryName
+        .replace('{kind}', texts.kinds[record.kind])
+        .replace('{label}', record.title)}
+      completed={Boolean(record.completed)}
+      data-kind={record.kind}
+      display={segment.placement === 'time-grid' ? 'block' : 'chip'}
+      tone={agendaChipTones[record.kind]}
+    >
+      {segment.placement === 'month' ? (
+        <>
+          {time}
+          {title}
+        </>
+      ) : (
+        <>
+          {title}
+          {time}
+        </>
+      )}
+      <CalendarEventChipOpenTrigger
+        aria-label={openLabelOf(props)}
+        onClick={() => report({ id: record.id, type: 'open' })}
+      />
+    </CalendarEventChip>
+  )
+}
