@@ -63,6 +63,7 @@ export type CollectionViewActionInput =
     })
 
 export interface CollectionViewLayoutsInput {
+  readonly calendar?: true
   readonly datatable?: true
   readonly gallery?: true
   readonly kanban?: { readonly groupBy: string }

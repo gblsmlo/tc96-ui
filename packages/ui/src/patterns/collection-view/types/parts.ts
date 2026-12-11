@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
-
+import type { CalendarRecordRenderContext } from '../../calendar/types'
+import type { CollectionCalendarViewProps } from '../../collection/composition/collection-layout-outlet'
 import type { CollectionViewLabelsOf } from './checks'
 import type {
   CollectionViewAddedActionIds,
@@ -56,6 +57,12 @@ export interface CollectionViewRecordProps<D, TOptions = undefined>
   visibleColumns: readonly string[]
 }
 
+export interface CollectionViewCalendarRecordProps<D, TOptions = undefined>
+  extends CollectionViewRecordProps<D, TOptions> {
+  /** The day and placement of the piece drawn: a record that spans days renders once per day. */
+  segment: CalendarRecordRenderContext
+}
+
 export interface CollectionViewSlotProps<D, TOptions = undefined> {
   state: CollectionViewStateOf<D>
   records: readonly CollectionViewRecordOf<D>[]
@@ -82,7 +89,7 @@ export type CollectionViewSlot =
   | 'toolbarEnd'
   | 'toolbarStart'
 
-type RendererLayout = 'gallery' | 'kanban' | 'list'
+type RendererLayout = 'calendar' | 'gallery' | 'kanban' | 'list'
 
 export type CollectionViewPartsInput<D, TOptions = undefined> = {
   readonly cells: {
@@ -101,7 +108,9 @@ export type CollectionViewPartsInput<D, TOptions = undefined> = {
   : {
       readonly records: {
         readonly [L in CollectionViewLayoutIds<D> &
-          RendererLayout]: CollectionViewRecordRenderer<D, TOptions>
+          RendererLayout]: L extends 'calendar'
+          ? ComponentType<CollectionViewCalendarRecordProps<D, TOptions>>
+          : CollectionViewRecordRenderer<D, TOptions>
       }
     }) &
   (undefined extends TOptions
@@ -121,6 +130,21 @@ export interface CollectionViewRun {
   readonly ids: readonly string[]
   readonly choice?: string
 }
+
+type CalendarProp<D> = 'calendar' extends CollectionViewLayoutIds<D>
+  ? {
+      /** The calendar's anchor, period and schedule, kept by the consumer like the records; the toolbar control that changes them is a slot. */
+      calendar: Omit<
+        CollectionCalendarViewProps<CollectionViewRecordOf<D>>,
+        | 'loading'
+        | 'loadingLabel'
+        | 'locale'
+        | 'onRecordReschedule'
+        | 'renderRecord'
+        | 'timeZone'
+      >
+    }
+  : { calendar?: never }
 
 type AddedActionHandlers<D> = [CollectionViewAddedActionIds<D>] extends [never]
   ? { actions?: never }
@@ -182,4 +206,5 @@ export type CollectionViewProps<
   /** Screen-level content per slot, rendered after the slot of the parts map. */
   slots?: { readonly [S in CollectionViewSlot]?: ReactNode }
   className?: string
-} & AddedActionHandlers<D>
+} & AddedActionHandlers<D> &
+  CalendarProp<D>

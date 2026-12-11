@@ -73,6 +73,7 @@ export function collectionViewDefaultTexts(
     groupBy: viewSettings.groupBy,
     lastPage: collection.lastPage,
     layouts: {
+      calendar: viewLayout.calendar,
       datatable: viewLayout.datatable,
       gallery: viewLayout.gallery,
       kanban: viewLayout.kanban,

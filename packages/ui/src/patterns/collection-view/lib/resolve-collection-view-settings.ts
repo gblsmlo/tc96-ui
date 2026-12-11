@@ -32,6 +32,7 @@ type Layout = keyof CollectionViewLayoutsInput
 const drawnLayouts: Readonly<
   Record<Layout, { readonly icon: string; readonly groups: boolean }>
 > = {
+  calendar: { groups: false, icon: 'calendar' },
   datatable: { groups: true, icon: 'table' },
   gallery: { groups: false, icon: 'gallery' },
   kanban: { groups: true, icon: 'kanban' },
