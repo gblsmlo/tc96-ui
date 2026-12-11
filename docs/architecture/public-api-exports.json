@@ -3133,23 +3133,18 @@
   ],
   "block:team": [
     "Team",
-    "TeamColumnId",
-    "TeamColumnVisibility",
-    "TeamDensity",
-    "TeamLabels",
-    "TeamLabelsOverride",
+    "TeamCellProps",
     "TeamMember",
+    "TeamPartsOptions",
     "TeamPerson",
     "TeamPresence",
     "TeamPriority",
     "TeamProps",
     "TeamRole",
-    "TeamSettings",
-    "TeamSort",
-    "TeamSortKey",
     "TeamTeam",
-    "TeamToggleColumnId",
-    "defaultTeamColumnVisibility"
+    "teamCatalogsOf",
+    "teamParts",
+    "teamView"
   ],
   "block:revenue": [
     "Revenue",
