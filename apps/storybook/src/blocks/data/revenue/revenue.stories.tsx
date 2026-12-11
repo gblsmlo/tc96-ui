@@ -89,7 +89,7 @@ export const RenewalsSortReportsOnce: Story = {
     await expect(
       screen.queryByRole('button', { name: /^Renovação/ }),
     ).toBeNull()
-    await openMenuItem('Configurações', /^Ordenar por/)
+    await openMenuItem('Configurações', /^Ordenação/)
     await userEvent.click(
       await screen.findByRole('menuitemradio', { name: 'Renovação' }),
     )
@@ -200,17 +200,35 @@ export const RenewalsNoChipsWithoutConditions: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const RenewalsCreateAndSaveView: Story = {
+export const RenewalsCreateReports: Story = {
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', { name: 'Nova transação' }),
     )
-    await expect(args.onAction).toHaveBeenLastCalledWith({ type: 'create' })
-    await openMenuItem('Configurações', /^Salvar view/)
-    await expect(args.onAction).toHaveBeenLastCalledWith(
-      expect.objectContaining({ type: 'savePreference' }),
-    )
+    await expect(args.onAction).toHaveBeenCalledOnce()
+    await expect(args.onAction).toHaveBeenCalledWith({ type: 'create' })
     await expect(args.onStateChange).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const RenewalsSaveViewReportsTheState: Story = {
+  play: async ({ args }) => {
+    await openMenuItem('Configurações', /^Altura das linhas/)
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'Compacta' }),
+    )
+    await closeMenus()
+    await userEvent.click(screen.getByRole('button', { name: 'Configurações' }))
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: /Salvar view/ }),
+    )
+    await expect(args.onAction).toHaveBeenCalledOnce()
+    await expect(args.onAction).toHaveBeenCalledWith({
+      state: expect.objectContaining({ density: 'compact' }),
+      type: 'savePreference',
+    })
+    await closeMenus()
   },
   tags: ['!dev', '!autodocs'],
 }
@@ -248,7 +266,7 @@ export const RegionsGroupRowShowsSubtotals: Story = {
     )
     await expect(
       canvasElement.querySelector('[data-subtotal="renewal"]'),
-    ).toHaveTextContent('Próxima 30/06/2026')
+    ).toHaveTextContent('Próxima 30 de jun. de 2026')
     await expect(
       canvas.getByText('Contas estratégicas dos EUA e do Canadá'),
     ).toBeVisible()
