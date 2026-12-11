@@ -9,6 +9,7 @@ import type {
 import { ViewSettingsMenu } from '../../view-settings/components'
 import type { ViewSettingsIconMap } from '../../view-settings/components/view-settings-icons'
 import { filterOptionIds } from '../lib/filter-option-ids'
+import { initialCollectionViewState } from '../lib/initial-collection-view-state'
 import { collectionViewOptionLabel } from '../lib/option-label'
 import { collectionViewSettingsIds } from '../lib/resolve-collection-view-settings'
 import { formatCollectionViewText } from '../lib/resolve-collection-view-texts'
@@ -101,6 +102,12 @@ export function CollectionViewSettings<D extends CollectionViewInput>({
     () => runtimeFilterOptions(definition, current, catalogs),
     [catalogs, current, definition],
   )
+  const defaultPageSize = useMemo(
+    () =>
+      (initialCollectionViewState(definition) as unknown as CollectionViewState)
+        .pageSize,
+    [definition],
+  )
 
   return (
     <ViewSettingsMenu
@@ -108,6 +115,7 @@ export function CollectionViewSettings<D extends CollectionViewInput>({
         formatCollectionViewText(resolved.filterCount, { count, label })
       }
       icons={icons as unknown as ViewSettingsIconMap}
+      modifiedOutside={current.pageSize !== defaultPageSize}
       onSavePreference={
         savePreference
           ? () => onAction({ state, type: 'savePreference' })

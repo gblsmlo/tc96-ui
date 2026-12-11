@@ -10,6 +10,7 @@ import type {
   CollectionViewGroupIds,
   CollectionViewLayoutIds,
   CollectionViewLayoutsInput,
+  CollectionViewPageSizes,
   CollectionViewRecordOf,
   CollectionViewSortDirection,
   CollectionViewSortIds,
@@ -22,6 +23,7 @@ export interface CollectionViewIds {
   filter: string
   group: string
   layout: keyof CollectionViewLayoutsInput
+  pageSize: number | null
   sort: string
   view: string
 }
@@ -32,6 +34,9 @@ export interface CollectionViewIdsOf<D> {
   filter: CollectionViewFilterIds<D>
   group: CollectionViewGroupIds<D>
   layout: CollectionViewLayoutIds<D>
+  pageSize: [CollectionViewPageSizes<D>] extends [never]
+    ? null
+    : CollectionViewPageSizes<D>
   sort: CollectionViewSortIds<D>
   view: CollectionViewViewIds<D>
 }
@@ -49,6 +54,7 @@ export interface CollectionViewState<
   visibleColumns: readonly TIds['column'][]
   selectedIds: readonly string[]
   page: number
+  pageSize: TIds['pageSize']
   density: CollectionViewDensity
   expandedIds: readonly string[]
   showSubRecords: boolean
@@ -82,6 +88,9 @@ export type CollectionViewChange<
   | { type: 'visibleColumns'; visibleColumns: readonly TIds['column'][] }
   | { type: 'select'; selectedIds: readonly string[]; cause?: 'action' }
   | { type: 'page'; page: number }
+  | (TIds['pageSize'] extends null
+      ? never
+      : { type: 'pageSize'; pageSize: Exclude<TIds['pageSize'], null> })
   | { type: 'density'; density: CollectionViewDensity }
   | { type: 'expand'; id: string; expanded: boolean }
   | { type: 'showSubRecords'; showSubRecords: boolean }
