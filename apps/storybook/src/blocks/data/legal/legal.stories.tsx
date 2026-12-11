@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Legal } from '@tc96/ui/blocks/data/legal'
-import { fn } from 'storybook/test'
+import { Legal, type LegalProps } from '@tc96/ui/blocks/data/legal'
+import { expect, fn, screen, userEvent, within } from 'storybook/test'
+import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectBulkActionsDisabled,
@@ -26,43 +27,31 @@ import {
 
 const meta = {
   args: {
-    clients,
+    catalogs: { clients, people: owners, phases, tags },
     context: 'matters',
     counts: matterCounts,
-    onCreate: fn(),
-    onModeChange: fn(),
-    onOpen: fn(),
-    onOwnerChange: fn(),
-    onPageChange: fn(),
-    onSavePreference: fn(),
-    onSelectedIdsChange: fn(),
-    onSortChange: fn(),
-    onStageChange: fn(),
-    onViewChange: fn(),
-    owners,
-    page: 1,
+    onAction: fn(),
+    onStateChange: fn(),
     pageCount: 1,
     pageSize: 25,
-    phases,
     records: matters,
-    tags,
     total: matters.length,
   },
-  component: Legal,
+  component: metaComponent<LegalProps>(Legal),
   parameters: { layout: 'padded' },
+  render: (args) => <Legal {...args} />,
   title: 'Blocks/Data/Legal',
-} satisfies Meta<typeof Legal>
+} satisfies Meta<LegalProps>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
-type ContextStory = StoryObj<typeof Legal>
 
 export const Default: Story = {
   name: 'Legal',
 }
 
-export const Deadlines: ContextStory = {
+export const Deadlines: Story = {
   args: {
     context: 'deadlines',
     counts: deadlineCounts,
@@ -71,7 +60,7 @@ export const Deadlines: ContextStory = {
   },
 }
 
-export const Publications: ContextStory = {
+export const Publications: Story = {
   args: {
     context: 'publications',
     records: publications,
@@ -79,7 +68,7 @@ export const Publications: ContextStory = {
   },
 }
 
-export const Monitoring: ContextStory = {
+export const Monitoring: Story = {
   args: {
     context: 'monitoring',
     counts: monitoringCounts,
@@ -88,7 +77,7 @@ export const Monitoring: ContextStory = {
   },
 }
 
-export const Contracts: ContextStory = {
+export const Contracts: Story = {
   args: {
     context: 'contracts',
     records: contracts,
@@ -96,7 +85,7 @@ export const Contracts: ContextStory = {
   },
 }
 
-export const Fees: ContextStory = {
+export const Fees: Story = {
   args: {
     context: 'fees',
     records: fees,
@@ -104,7 +93,7 @@ export const Fees: ContextStory = {
   },
 }
 
-export const Clients: ContextStory = {
+export const Clients: Story = {
   args: {
     context: 'clients',
     records: firmClients,
@@ -117,10 +106,8 @@ const [firstMatter] = matters
 export const Reloading: Story = {
   parameters: { a11y: reloadingA11y },
   args: {
-    onBulkArchive: fn(),
-    onBulkOwnerChange: fn(),
+    defaultState: { selectedIds: [firstMatter.id] },
     pending: true,
-    selectedIds: [firstMatter.id],
   },
   play: async ({ canvasElement }) => {
     await expectRecordsStayWhileReloading(
@@ -137,26 +124,38 @@ export const Reloading: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const CreatesTheKindOfTheView: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Novo processo ou caso' }),
+    )
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: /^Caso/ }),
+    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      option: 'matter',
+      type: 'create',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const pendingArgs = { pending: true, records: [], total: 0 }
+
 export const MountsOnceInTheTable: Story = {
-  args: { mode: 'table' },
-  ...mountsOnce(
-    { pending: true, records: [], total: 0 },
-    {
-      footer: true,
-      mode: 'table',
-      recordText: firstMatter.title,
-    },
-  ),
+  ...mountsOnce(pendingArgs, {
+    footer: true,
+    mode: 'table',
+    recordText: firstMatter.title,
+  }),
 }
 
 export const MountsOnceInTheKanban: Story = {
-  args: { mode: 'kanban' },
-  ...mountsOnce(
-    { pending: true, records: [], total: 0 },
-    {
-      footer: false,
-      mode: 'kanban',
-      recordText: firstMatter.title,
-    },
-  ),
+  args: { defaultState: { layout: 'kanban' } },
+  ...mountsOnce(pendingArgs, {
+    footer: false,
+    mode: 'kanban',
+    recordText: firstMatter.title,
+  }),
 }

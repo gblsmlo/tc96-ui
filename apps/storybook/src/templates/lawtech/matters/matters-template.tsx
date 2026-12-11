@@ -15,7 +15,13 @@ import {
   type ShellBreadcrumbItem,
   type ShellNavGroup,
 } from '@tc96/ui/blocks/application/shell/app-shell-inset-sidebar'
-import { Legal, type LegalMattersProps } from '@tc96/ui/blocks/data/legal'
+import {
+  Legal,
+  type LegalPhase,
+  type LegalProps,
+  legalMatterTakesPhase,
+  legalParts,
+} from '@tc96/ui/blocks/data/legal'
 import { Button } from '@tc96/ui/button'
 import { PageMain, type RecordPreviewValue } from '@tc96/ui/patterns'
 import { Stack } from '@tc96/ui/stack'
@@ -34,6 +40,14 @@ const navigation: ShellNavGroup[] = [
     label: 'Escritório',
   },
 ]
+
+type LegalMattersProps = Extract<LegalProps, { context: 'matters' }>
+
+type LegalMattersAction = Parameters<
+  NonNullable<LegalMattersProps['onAction']>
+>[0]
+
+const { slots: _novo, ...mattersParts } = legalParts.matters
 
 const breadcrumbs: ShellBreadcrumbItem[] = [
   { href: '#office', label: 'Escritório' },
@@ -57,8 +71,8 @@ export interface MattersTemplateProps {
     AppShellInsetSidebarProps,
     'breadcrumbs' | 'children' | 'navigation'
   >
-  /** Props of the matters list, without `context`, `onOpen` and `onCreate`, which the page owns. */
-  legal: Omit<LegalMattersProps, 'context' | 'onCreate' | 'onOpen'>
+  /** Props of the matters list, without `context` and `parts`, which the page owns. The page handles `open` itself and drops a Kanban move to an empty column or to a phase of the other kind; `onAction` gets every other action. */
+  legal: Omit<LegalMattersProps, 'context' | 'parts'>
   /** Props of the quick view, without the open state, the record and the expand action, which the page owns. */
   preview: Omit<
     RecordPreview1Props<MatterRecordPreviewSchema>,
@@ -100,6 +114,29 @@ export function MattersTemplate({
   const previewRecord =
     previewRecords.find((record) => record.id === previewedId) ?? null
 
+  const acceptsMove = (id: string, groupBy: string, to: string | null) => {
+    if (to === null) return false
+    if (groupBy !== 'stage') return true
+    const matter = legal.records.find((record) => record.id === id)
+    const phase = (legal.catalogs?.phases as readonly LegalPhase[]).find(
+      (option) => option.id === to,
+    )
+    return Boolean(matter && phase && legalMatterTakesPhase(matter, phase))
+  }
+
+  const handleAction = (action: LegalMattersAction) => {
+    if (action.type === 'open') {
+      setPreviewedId(action.id)
+      return
+    }
+    if (
+      action.type === 'move' &&
+      !acceptsMove(action.id, action.groupBy, action.to)
+    )
+      return
+    legal.onAction?.(action)
+  }
+
   return (
     <AppShellInsetSidebar
       {...shell}
@@ -122,7 +159,12 @@ export function MattersTemplate({
           </Stack>
         }
       >
-        <Legal {...legal} context="matters" onOpen={setPreviewedId} />
+        <Legal
+          {...legal}
+          context="matters"
+          onAction={handleAction}
+          parts={mattersParts}
+        />
       </PageMain>
       <RecordPreview1
         {...preview}

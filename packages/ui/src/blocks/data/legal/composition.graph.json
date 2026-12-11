@@ -7,15 +7,7 @@
       "from": "@tc96/ui/blocks/data/legal"
     },
     {
-      "id": "ActionBar",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionPagination",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettingsSection",
+      "id": "CollectionView",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -35,10 +27,6 @@
       "from": "@tc96/ui/badge"
     },
     {
-      "id": "Skeleton",
-      "from": "@tc96/ui/skeleton"
-    },
-    {
       "id": "Menu",
       "from": "@tc96/ui/menu"
     },
@@ -50,21 +38,9 @@
   "edges": [
     {
       "parent": "Legal",
-      "child": "ActionBar",
+      "child": "CollectionView",
       "slot": "children",
       "cardinality": "one"
-    },
-    {
-      "parent": "Legal",
-      "child": "CollectionPagination",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Legal",
-      "child": "ViewSettingsSection",
-      "slot": "children",
-      "cardinality": "many"
     },
     {
       "parent": "Legal",
@@ -87,12 +63,6 @@
     {
       "parent": "Legal",
       "child": "Badge",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Legal",
-      "child": "Skeleton",
       "slot": "children",
       "cardinality": "many"
     },

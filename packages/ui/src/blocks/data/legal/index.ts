@@ -1,85 +1,14 @@
-export { legalClientColumns } from './contexts/clients'
-export { legalContractColumns } from './contexts/contracts'
-export { legalDeadlineColumns } from './contexts/deadlines'
-export { legalFeeColumns } from './contexts/fees'
-export { legalMatterColumns } from './contexts/matters'
-export { legalMonitoringColumns } from './contexts/monitoring'
-export { legalPublicationColumns } from './contexts/publications'
-export {
-  Legal,
-  legalDefaultVisibleColumns,
-  legalViews,
-} from './legal'
+export { Legal, type LegalProps } from './legal'
 export {
   legalClientStatuses,
   legalContexts,
   legalContractStatuses,
   legalDeadlineStatuses,
   legalFeeStatuses,
-  legalModes,
+  legalMatterTakesPhase,
   legalMonitoringStates,
+  legalMonitoringTakesState,
 } from './legal-options'
-export type {
-  LegalArchived,
-  LegalArea,
-  LegalBillingModel,
-  LegalClient,
-  LegalClientColumnId,
-  LegalClientKind,
-  LegalClientSort,
-  LegalClientStatus,
-  LegalClientsProps,
-  LegalClientView,
-  LegalContact,
-  LegalContext,
-  LegalContract,
-  LegalContractColumnId,
-  LegalContractSort,
-  LegalContractStatus,
-  LegalContractsProps,
-  LegalContractType,
-  LegalContractView,
-  LegalDeadline,
-  LegalDeadlineColumnId,
-  LegalDeadlineSort,
-  LegalDeadlineStatus,
-  LegalDeadlinesProps,
-  LegalDeadlineView,
-  LegalFee,
-  LegalFeeColumnId,
-  LegalFeeSort,
-  LegalFeeStatus,
-  LegalFeesProps,
-  LegalFeeView,
-  LegalGroupBy,
-  LegalLabels,
-  LegalLabelsOverride,
-  LegalMatter,
-  LegalMatterColumnId,
-  LegalMatterKind,
-  LegalMatterSort,
-  LegalMattersProps,
-  LegalMatterView,
-  LegalMode,
-  LegalMonitoring,
-  LegalMonitoringColumnId,
-  LegalMonitoringProps,
-  LegalMonitoringSort,
-  LegalMonitoringState,
-  LegalMonitoringView,
-  LegalOption,
-  LegalPerson,
-  LegalPhase,
-  LegalPole,
-  LegalPreference,
-  LegalProps,
-  LegalPublication,
-  LegalPublicationColumnId,
-  LegalPublicationSort,
-  LegalPublicationsProps,
-  LegalPublicationView,
-  LegalSavedView,
-  LegalSituation,
-  LegalTone,
-  LegalToneText,
-} from './types'
+export { legalParts } from './legal-parts'
+export { type LegalViews, legalViews } from './legal-views'
+export type * from './types'
