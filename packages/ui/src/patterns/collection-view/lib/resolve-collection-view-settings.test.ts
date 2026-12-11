@@ -185,6 +185,25 @@ describe('resolveCollectionViewSettings: items', () => {
     }
   })
 
+  test('names the any-value choice per filter and falls back to texts.anyValue', () => {
+    const named = {
+      ...full,
+      filters: { ...full.filters, kind: { options: ['bug', 'task'] } },
+      labels: {
+        ...full.labels,
+        filters: { ...full.labels.filters, kind: 'Kind' },
+        anyValue: { status: 'Every status' },
+      },
+    } as const satisfies CollectionViewInput
+    const texts = resolveCollectionViewTexts(named, 'pt-BR')
+    const allLabelOf = (id: string) => {
+      const item = itemOf(named, id)
+      return item && item.kind !== 'toggle' ? item.allLabel : undefined
+    }
+    expect(allLabelOf('filter:status')).toBe('Every status')
+    expect(allLabelOf('filter:kind')).toBe(texts.anyValue)
+  })
+
   test('labels a filter item with the filter label', () => {
     expect(itemOf(full, 'filter:status')?.label).toBe('Status')
     expect(itemOf(full, 'filter:tag')?.label).toBe('Tag')

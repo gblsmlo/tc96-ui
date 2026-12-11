@@ -338,6 +338,16 @@ describe('extendCollectionView: remove', () => {
     expect(result.defaults?.filters).toEqual({ status: 'open' })
   })
 
+  test('drops the any-value label of a filter it removes', () => {
+    const result = extend(base, {
+      change: {
+        labels: { anyValue: { status: 'Any status', tag: 'Any tag' } },
+      },
+      remove: { filters: ['tag'] },
+    })
+    expect(result.labels.anyValue).toEqual({ status: 'Any status' })
+  })
+
   test('drops a grouping with its label', () => {
     const result = extend(base, { remove: { groupings: ['owner'] } })
     expect(Object.keys(result.groupings ?? {})).toEqual(['status'])
@@ -578,6 +588,12 @@ describe('extendCollectionView: throws on keys it does not know', () => {
   test('on a grouping label for an id that is not a grouping', () => {
     expect(
       messageOf({ change: { labels: { groupings: { nope: 'x' } } } }),
+    ).toMatch(/^extendCollectionView: .*nope/)
+  })
+
+  test('on an any-value label for an id that is not a filter', () => {
+    expect(
+      messageOf({ change: { labels: { anyValue: { nope: 'x' } } } }),
     ).toMatch(/^extendCollectionView: .*nope/)
   })
 

@@ -33,6 +33,7 @@ const changeKeys = [
 ]
 const changeLabelKeys = [
   'actions',
+  'anyValue',
   'columns',
   'create',
   'filters',
@@ -374,7 +375,12 @@ function dropRemovedLabels(labels: Plain, remove: Plain): Plain {
   ]) {
     next = dropLabelIds(next, key, listAt(`remove.${key}`, remove[key]))
   }
-  return dropLabelIds(next, 'options', listAt('remove.filters', remove.filters))
+  const filters = listAt('remove.filters', remove.filters)
+  return dropLabelIds(
+    dropLabelIds(next, 'options', filters),
+    'anyValue',
+    filters,
+  )
 }
 
 export function extendCollectionView<
@@ -433,6 +439,7 @@ export function extendCollectionView<
     ['views', labelViewIds, 'view'],
     ['groupings', groupingIds, 'grouping'],
     ['options', filterIds, 'filter'],
+    ['anyValue', filterIds, 'filter'],
   ]
   for (const [key, known, what] of labelTargets) {
     const path = `change.labels.${key}`

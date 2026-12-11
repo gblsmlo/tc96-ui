@@ -112,6 +112,14 @@ defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), 
 defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title' }], sorts: ['newest'], defaults: { sort: { id: 'nope', direction: 'asc' } }, labels: { columns: { title: 'Title' }, sorts: { newest: 'Newest' } } })
 
 // biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error labels.anyValue takes filter ids only
+defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title' }], filters: { status: { options: ['open'] } }, labels: { columns: { title: 'Title' }, filters: { status: 'Status' }, anyValue: { nope: 'Any' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.labels.anyValue takes existing filter ids only
+extendCollectionView(requestView, { change: { labels: { anyValue: { nope: 'Any' } } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error change.columns takes existing column ids only
 extendCollectionView(requestView, { change: { columns: { nope: { size: 1 } } } })
 

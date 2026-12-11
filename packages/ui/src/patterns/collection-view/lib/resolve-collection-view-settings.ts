@@ -116,7 +116,11 @@ function filterItemsOf(
     }
     const item: ViewSettingsItem = filter.multiple
       ? { ...base, kind: 'multi' }
-      : { ...base, kind: 'single', allLabel: texts.anyValue }
+      : {
+          ...base,
+          kind: 'single',
+          allLabel: definition.labels.anyValue?.[id] ?? texts.anyValue,
+        }
     const options = filter.options
     if (typeof options === 'string' || 'by' in options) return item
     return {

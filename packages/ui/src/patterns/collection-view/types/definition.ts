@@ -148,6 +148,7 @@ export interface CollectionViewLabelsInput {
   readonly sorts?: CollectionViewLabelMap
   readonly filters?: CollectionViewLabelMap
   readonly options?: { readonly [filter: string]: CollectionViewLabelMap }
+  readonly anyValue?: CollectionViewLabelMap
   readonly groupings?: CollectionViewLabelMap
   readonly actions?: CollectionViewLabelMap
   readonly views?: CollectionViewLabelMap

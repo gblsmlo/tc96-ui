@@ -103,6 +103,10 @@ export type CollectionViewCheck<D> = Rule<
     'labels.options takes filter ids only'
   > &
   Rule<
+    Within<keyof LabelsPart<D, 'anyValue'>, CollectionViewFilterIds<D>>,
+    'labels.anyValue takes filter ids only'
+  > &
+  Rule<
     Within<FilterParents<D>, CollectionViewFilterIds<D> | 'view'>,
     'a filter options.by must be view or another filter id'
   > &
@@ -177,6 +181,7 @@ export interface CollectionViewLabelsOf<D> {
   readonly options: {
     readonly [K in CollectionViewFilterIds<D>]?: CollectionViewLabelMap
   }
+  readonly anyValue: { readonly [K in CollectionViewFilterIds<D>]?: string }
 }
 
 export interface CollectionViewChangeInput<D> {
@@ -359,6 +364,13 @@ export type CollectionViewChangeCheck<D, C> = Rule<
       CollectionViewFilterIds<D>
     >,
     'change.labels.options takes existing filter ids only'
+  > &
+  Rule<
+    Within<
+      keyof Member<Member<C, 'labels'>, 'anyValue'>,
+      CollectionViewFilterIds<D>
+    >,
+    'change.labels.anyValue takes existing filter ids only'
   > &
   Rule<
     Within<keyof Member<C, 'texts'>, keyof CollectionViewTextsOf<D>>,
