@@ -1,7 +1,9 @@
 'use client'
 
 import type { ReactNode } from 'react'
+import { DataTableExpandToggle } from '../../data-table/data-table-expand-toggle'
 import type { DataTableColumnDef } from '../../data-table/data-table-features'
+import { createDataTableRowDragColumn } from '../../data-table/data-table-row-drag-column'
 import { createDataTableSelectColumn } from '../../data-table/data-table-select-column'
 import type { CollectionViewColumnDescription } from '../lib/resolve-collection-view-columns'
 import { formatCollectionViewText } from '../lib/resolve-collection-view-texts'
@@ -18,12 +20,19 @@ import type {
   CollectionViewIcon,
 } from '../types/parts'
 import type { CollectionViewAction } from '../types/state'
+import { CollectionViewSortHeader } from './collection-view-sort-header'
 
 export type CollectionViewRow<D> = CollectionViewRecordOf<D> & object
 
 export function recordField(record: unknown, field: string): unknown {
   return (record as Readonly<Record<string, unknown>>)[field]
 }
+
+const columnsWithoutRecordData: readonly string[] = [
+  'actions',
+  'drag',
+  'select',
+]
 
 export interface CreateCollectionViewColumnsOptions<
   D extends CollectionViewInput,
@@ -40,6 +49,7 @@ export interface CreateCollectionViewColumnsOptions<
   timeZone: string | undefined
   report: (action: CollectionViewAction<D>) => void
   rowMenuOf: ((record: CollectionViewRow<D>) => ReactNode) | undefined
+  onHeaderSort: (sortId: string) => void
 }
 
 export function createCollectionViewColumns<
@@ -52,6 +62,7 @@ export function createCollectionViewColumns<
   descriptions,
   icons,
   locale,
+  onHeaderSort,
   options,
   report,
   rowMenuOf,
@@ -65,6 +76,17 @@ export function createCollectionViewColumns<
     D,
     TOptions
   >['labels']
+  const drag = definition.reorder
+    ? [
+        createDataTableRowDragColumn<CollectionViewRow<D>>({
+          getHandleLabel: (record) =>
+            formatCollectionViewText(resolved.reorder.handle, {
+              label: String(recordField(record, definition.record.label)),
+            }),
+          headerLabel: resolved.reorder.column,
+        }),
+      ]
+    : []
   const select = definition.selection
     ? [
         createDataTableSelectColumn<CollectionViewRow<D>>({
@@ -77,27 +99,69 @@ export function createCollectionViewColumns<
       ]
     : []
 
+  const headerOf = (
+    description: CollectionViewColumnDescription,
+  ): DataTableColumnDef<CollectionViewRow<D>>['header'] => {
+    if (description.headerHidden) {
+      return () => <span className="sr-only">{description.label}</span>
+    }
+    const { sort } = description
+    if (sort === undefined) return description.label
+    return ({ column }) => (
+      <CollectionViewSortHeader
+        align={description.align}
+        direction={column.getIsSorted()}
+        label={description.label}
+        onSort={() => onHeaderSort(sort)}
+      />
+    )
+  }
+
+  const toggleLabelOf = (record: CollectionViewRow<D>, expanded: boolean) =>
+    formatCollectionViewText(
+      expanded ? resolved.collapseRecord : resolved.expandRecord,
+      { label: String(recordField(record, definition.record.label)) },
+    )
+
   const columns = descriptions.map(
     (description): DataTableColumnDef<CollectionViewRow<D>> => {
       const Cell = cells[description.id]
       return {
-        cell: ({ row }) =>
-          Cell === undefined ? null : (
-            <Cell
-              catalogs={catalogs}
-              icons={icons}
-              labels={labels}
-              locale={locale}
-              options={options}
-              record={row.original}
-              report={report}
-              texts={texts}
-              timeZone={timeZone}
-            />
-          ),
-        header: description.headerHidden
-          ? () => <span className="sr-only">{description.label}</span>
-          : description.label,
+        cell: ({ column, row, table }) => {
+          const content =
+            Cell === undefined ? null : (
+              <Cell
+                catalogs={catalogs}
+                icons={icons}
+                labels={labels}
+                locale={locale}
+                options={options}
+                record={row.original}
+                report={report}
+                texts={texts}
+                timeZone={timeZone}
+              />
+            )
+          const holdsTheTree =
+            table.options.enableExpanding === true &&
+            table
+              .getVisibleLeafColumns()
+              .find(({ id }) => !columnsWithoutRecordData.includes(id))?.id ===
+              column.id
+          return holdsTheTree ? (
+            <DataTableExpandToggle
+              getLabel={(current, expanded) =>
+                toggleLabelOf(current.original, expanded)
+              }
+              row={row}
+            >
+              {content}
+            </DataTableExpandToggle>
+          ) : (
+            content
+          )
+        },
+        header: headerOf(description),
         id: description.id,
         meta: {
           align: description.align,
@@ -124,5 +188,5 @@ export function createCollectionViewColumns<
           },
         ]
 
-  return [...select, ...columns, ...rowMenu]
+  return [...drag, ...select, ...columns, ...rowMenu]
 }

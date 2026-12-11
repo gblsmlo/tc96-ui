@@ -49,12 +49,15 @@ function sameState(a: State, b: State): boolean {
     a.savedViewId === b.savedViewId &&
     a.groupBy === b.groupBy &&
     a.page === b.page &&
+    a.pageSize === b.pageSize &&
     a.density === b.density &&
+    a.showSubRecords === b.showSubRecords &&
     sameSort(a.sort, b.sort) &&
     sameFilters(a.filters, b.filters) &&
     sameList(a.collapsedGroupIds, b.collapsedGroupIds) &&
     sameList(a.visibleColumns, b.visibleColumns) &&
-    sameList(a.selectedIds, b.selectedIds)
+    sameList(a.selectedIds, b.selectedIds) &&
+    sameList(a.expandedIds, b.expandedIds)
   )
 }
 
@@ -192,7 +195,9 @@ function reduce(
           filters: initial.filters,
           groupBy: kanbanGroupBy(definition, state.layout, initial.groupBy),
           visibleColumns: initial.visibleColumns,
+          pageSize: initial.pageSize,
           density: initial.density,
+          showSubRecords: initial.showSubRecords,
           collapsedGroupIds: [],
         },
         true,
@@ -238,10 +243,32 @@ function reduce(
         : state.page
       return page === state.page ? state : { ...state, page }
     }
+    case 'pageSize':
+      if (
+        change.pageSize === state.pageSize ||
+        !definition.pageSizes?.includes(change.pageSize)
+      ) {
+        return state
+      }
+      return { ...state, pageSize: change.pageSize, page: 1 }
     case 'density':
       return change.density === state.density
         ? state
         : { ...state, density: change.density }
+    case 'expand': {
+      const expanded = state.expandedIds.includes(change.id)
+      if (expanded === change.expanded) return state
+      return {
+        ...state,
+        expandedIds: change.expanded
+          ? [...state.expandedIds, change.id]
+          : state.expandedIds.filter((id) => id !== change.id),
+      }
+    }
+    case 'showSubRecords':
+      return change.showSubRecords === state.showSubRecords
+        ? state
+        : { ...state, showSubRecords: change.showSubRecords }
   }
 }
 
@@ -250,6 +277,7 @@ const changesOnScreenRecords: ReadonlySet<Change['type']> = new Set([
   'filter',
   'groupBy',
   'page',
+  'pageSize',
   'resetSettings',
   'savedView',
   'sort',

@@ -32,6 +32,7 @@ export function CollectionViewFooter<D extends CollectionViewInput>({
   total,
 }: Readonly<CollectionViewFooterProps<D>>): ReactNode {
   const resolved: CollectionViewTexts = texts
+  const pageSizes = definition.pageSizes
   const paginated = definition.pagination === true && pageCount !== undefined
   if (!paginated && slot == null) return null
 
@@ -54,9 +55,20 @@ export function CollectionViewFooter<D extends CollectionViewInput>({
           }
           label={resolved.pagination}
           onPageChange={(next) => onChange({ page: next, type: 'page' })}
+          onPageSizeChange={
+            pageSizes === undefined
+              ? undefined
+              : (size) =>
+                  onChange({
+                    pageSize: size,
+                    type: 'pageSize',
+                  } as CollectionViewChangeOf<D>)
+          }
           page={page}
           pageCount={pageCount}
           pageSize={pageSize}
+          pageSizeLabel={resolved.pageSize}
+          pageSizeOptions={pageSizes}
           total={total}
         />
       ) : null}

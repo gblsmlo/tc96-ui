@@ -53,6 +53,14 @@ describe('defineCollectionView: a valid definition', () => {
     expect(define(valid)).toBe(valid)
   })
 
+  test('accepts a column that sorts by a declared sort', () => {
+    const sorted: CollectionViewInput = {
+      ...valid,
+      columns: [{ id: 'title', sort: 'newest' }, { id: 'status' }],
+    }
+    expect(define(sorted)).toBe(sorted)
+  })
+
   test('accepts a column named select when the table has no selection', () => {
     const noSelection: CollectionViewInput = {
       ...valid,
@@ -89,6 +97,39 @@ describe('defineCollectionView: a valid definition', () => {
       },
     }
     expect(define(limited)).toBe(limited)
+  })
+
+  test('accepts reorder on a definition drawn on the datatable', () => {
+    const reordered: CollectionViewInput = { ...valid, reorder: true }
+    expect(define(reordered)).toBe(reordered)
+  })
+
+  test('accepts a column named drag when the definition does not reorder', () => {
+    const named: CollectionViewInput = {
+      ...valid,
+      columns: [{ id: 'drag' }, { id: 'title' }],
+      labels: { ...valid.labels, columns: { drag: 'Drag', title: 'Title' } },
+    }
+    expect(define(named)).toBe(named)
+  })
+
+  test('accepts sub-records on a definition drawn on a table', () => {
+    const tree: CollectionViewInput = {
+      ...valid,
+      record: { ...valid.record, subRecords: { field: 'children' } },
+      layouts: { datagrid: true },
+    }
+    expect(define(tree)).toBe(tree)
+  })
+
+  test('accepts page sizes on a paginated definition, with a default among them', () => {
+    const paged: CollectionViewInput = {
+      ...valid,
+      pagination: true,
+      pageSizes: [10, 20, 50],
+      defaults: { pageSize: 20 },
+    }
+    expect(define(paged)).toBe(paged)
   })
 
   test('accepts a definition with only one layout and no optional member', () => {
@@ -173,6 +214,121 @@ describe('defineCollectionView: throws', () => {
       expect(message).toMatch(/^defineCollectionView: .*open.*max/i)
     },
   )
+
+  test('on a column sort that is not a declared sort', () => {
+    const message = messageOf({
+      ...valid,
+      columns: [{ id: 'title', sort: 'title' }, { id: 'status' }],
+    })
+    expect(message).toMatch(/^defineCollectionView: columns\.title\.sort/)
+  })
+
+  test('on a column that sorts with a hidden header', () => {
+    const message = messageOf({
+      ...valid,
+      columns: [
+        { id: 'title', sort: 'newest', headerHidden: true },
+        { id: 'status' },
+      ],
+    })
+    expect(message).toMatch(
+      /^defineCollectionView: columns\.title\.sort: a column with a hidden header cannot sort/,
+    )
+  })
+
+  test('on a column named drag when the definition reorders', () => {
+    const message = messageOf({
+      ...valid,
+      reorder: true,
+      columns: [{ id: 'drag' }, { id: 'title' }],
+      labels: { ...valid.labels, columns: { drag: 'Drag', title: 'Title' } },
+    })
+    expect(message).toMatch(/^defineCollectionView: columns: .*"drag"/)
+  })
+
+  test('on reorder without the datatable layout', () => {
+    const message = messageOf({
+      ...valid,
+      reorder: true,
+      layouts: { list: true },
+    })
+    expect(message).toMatch(
+      /^defineCollectionView: reorder: reorder needs the datatable layout/,
+    )
+  })
+
+  test('on reorder with the datagrid layout', () => {
+    const message = messageOf({
+      ...valid,
+      reorder: true,
+      layouts: { datagrid: true, datatable: true },
+    })
+    expect(message).toMatch(
+      /^defineCollectionView: reorder: .*remove the datagrid layout/,
+    )
+  })
+
+  test('on sub-records without a table layout', () => {
+    const message = messageOf({
+      ...valid,
+      record: { ...valid.record, subRecords: { field: 'children' } },
+      layouts: { list: true },
+    })
+    expect(message).toMatch(
+      /^defineCollectionView: record\.subRecords: sub-records need the datatable or the datagrid layout/,
+    )
+  })
+
+  test('on reorder with sub-records', () => {
+    const message = messageOf({
+      ...valid,
+      record: { ...valid.record, subRecords: { field: 'children' } },
+      reorder: true,
+    })
+    expect(message).toMatch(
+      /^defineCollectionView: reorder: reorder cannot combine with sub-records/,
+    )
+  })
+
+  test('on page sizes without pagination', () => {
+    expect(messageOf({ ...valid, pageSizes: [10, 20] })).toMatch(
+      /^defineCollectionView: pageSizes: page sizes need pagination/,
+    )
+  })
+
+  test('on an empty list of page sizes', () => {
+    expect(messageOf({ ...valid, pagination: true, pageSizes: [] })).toMatch(
+      /^defineCollectionView: pageSizes: at least one page size is required/,
+    )
+  })
+
+  test.each([0, -10, 2.5])('on page size %d', (size) => {
+    expect(
+      messageOf({ ...valid, pagination: true, pageSizes: [10, size] }),
+    ).toMatch(/^defineCollectionView: pageSizes: .* is not a positive integer/)
+  })
+
+  test('on a duplicate page size', () => {
+    expect(
+      messageOf({ ...valid, pagination: true, pageSizes: [10, 20, 10] }),
+    ).toMatch(/^defineCollectionView: pageSizes: duplicate page size 10/)
+  })
+
+  test('on a default page size the definition does not offer', () => {
+    expect(
+      messageOf({
+        ...valid,
+        pagination: true,
+        pageSizes: [10, 20],
+        defaults: { pageSize: 30 },
+      }),
+    ).toMatch(
+      /^defineCollectionView: defaults\.pageSize: 30 is not one of the page sizes/,
+    )
+    expect(messageOf({ ...valid, defaults: { pageSize: 30 } })).toMatch(
+      /^defineCollectionView: defaults\.pageSize: 30 is not one of the page sizes/,
+    )
+  })
 
   test('on a definition with no layout', () => {
     const message = messageOf({ ...valid, layouts: {} })

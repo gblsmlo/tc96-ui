@@ -36,7 +36,10 @@ export function initialCollectionViewState<const D extends CollectionViewInput>(
       : definition.columns.map((column) => column.id),
     selectedIds: [],
     page: 1,
+    pageSize: defaults.pageSize ?? definition.pageSizes?.[0] ?? null,
     density: defaults.density ?? 'medium',
+    expandedIds: [],
+    showSubRecords: defaults.showSubRecords ?? true,
   }
   return state as unknown as CollectionViewStateOf<D>
 }

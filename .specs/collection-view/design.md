@@ -20,7 +20,7 @@ O documento fixa:
 - a definição do Inbox, o mapa de partes e a tela de um consumidor escritos contra essa API (seção 11);
 - por domínio, os layouts e o mapa de partes de que ele precisa (seção 12).
 
-Dois pontos seguem em aberto e são do dono (seção 21): os subtotais por grupo (#770) e quais issues pertencem às fases 3, 4 e 5. Os outros fecharam: três em #761 (seção 21) e dois por decisão do dono, 2026-12-10 (#762): um contexto é uma definição própria (#764, seção 12) e o kanban não dá dica de destino por registro (#763, seção 10.2). Nenhum código do pattern, das definições nem do CLI é escrito por esta entrega.
+Um ponto segue em aberto e é do dono (seção 21): quais issues pertencem às fases 3, 4 e 5. Os subtotais por grupo na tabela fecharam por decisão do dono, 2026-12-11 (#769): o slot `parts.slots.tableGroup` (seção 8.2). Os outros fecharam: três em #761 (seção 21) e dois por decisão do dono, 2026-12-10 (#762): um contexto é uma definição própria (#764, seção 12) e o kanban não dá dica de destino por registro (#763, seção 10.2). Nenhum código do pattern, das definições nem do CLI é escrito por esta entrega.
 
 ## 2. Estado atual
 
@@ -838,7 +838,7 @@ As regras 1 a 7, a tabela 7.3 e, na regra 8, tudo exceto o `max` são proposta d
 
 1. Um gesto chama `onStateChange(next, change)` no máximo uma vez e `onAction(action)` no máximo uma vez; quando chama os dois, o estado vem primeiro. `change` nomeia o que o usuário fez; `next` é o estado seguinte inteiro e pode diferir em mais de um campo. `run.action` exclui as ações que o consumidor acrescentou com `extendCollectionView`: essas vão ao handler `actions[id]({ ids, choice })` do componente, nunca a `onAction`. A regra vale do mesmo jeito: um gesto reporta no máximo uma ação, em um canal só.
 2. `next` é sempre `nextCollectionViewState(definition, state, change)`. O componente nunca reporta a partir de um efeito, na montagem, nem por um gesto que não muda nada (escolher a ordenação já ativa).
-3. A página volta para 1 em `view`, `savedView`, `sort`, `filter`, `clearFilters`, `resetSettings`, `search` e `groupBy` (skill `collection.md`, "Page reset"). `layout` mantém view, filtros, ordenação, busca, seleção e página ("trocar de layout mantém os filtros", #758).
+3. A página volta para 1 em `view`, `savedView`, `sort`, `filter`, `clearFilters`, `resetSettings`, `search`, `groupBy` e `pageSize` (skill `collection.md`, "Page reset"). `layout` mantém view, filtros, ordenação, busca, seleção e página ("trocar de layout mantém os filtros", #758).
 4. Um valor de filtro que as opções não oferecem mais em `next` é descartado (no `multiple`, saem os ids não oferecidos). Assim "trocar a categoria limpa o filtro de tipo" (#756; hoje `inbox.tsx:135-139`) vira regra da definição, sem código só do Inbox: as opções de tipo do Inbox são dado, `kind: { options: { by: 'view', map: inboxKindsByCategory } }`, e a regra lê `options.by` e `options.map`. Um filtro cujas opções estão vazias (catálogo ainda carregando) mantém o valor.
 5. Trocar para `kanban` sem um `groupBy` movível define `groupBy` como `layouts.kanban.groupBy`. Mudar `groupBy` esvazia `collapsedGroupIds`.
 6. **Seleção depois de uma ação de seleção: limpa.** Toda ação de seleção limpa a seleção e depois reporta: `onStateChange(next, { type: 'select', selectedIds: [], cause: 'action' })` e em seguida `onAction({ type: 'run', ... })`. É o comportamento de hoje nos três pilotos: o Inbox chama `clearSelection()` antes de `onOpen` e `onMarkRead` (`inbox-selection-actions.tsx:36,51`); Documents e Tasks embrulham cada item em `apply`, que chama `onDone()` antes do relatório (`documents-selection-actions.tsx:41-46`, `tasks-selection-actions.tsx:50-55`).
@@ -858,11 +858,11 @@ Gestos das toolbars, dos view switchers, das barras de ações e das áreas de r
 | 5 | Criar, renomear, duplicar, atualizar, excluir uma view salva | documents, tasks | nenhuma | — | `savedView` com a operação |
 | 6 | Trocar o layout (Tabela / Galeria; Lista / Kanban / Tabela) | documents, tasks | `layout` | layout; groupBy ao entrar no kanban sem um; filtros, ordenação, seleção e página mantidos | nenhuma |
 | 7 | Escolher uma ordenação em Ordenação | inbox, documents, tasks | `sort` | sort; página 1 | nenhuma |
-| 8 | Alternar a direção da ordenação ou clicar num cabeçalho ordenável | tasks | `sort` | sort; página 1 | nenhuma |
+| 8 | Alternar a direção da ordenação ou clicar num cabeçalho ordenável (uma coluna com `sort`; o clique inverte a direção da ordenação ativa ou escolhe a da coluna, seção 8.2) (#769) | tasks, marketing, projects, revenue, team | `sort` | sort; página 1 | nenhuma |
 | 9 | Escolher um valor de filtro único (Inbox Lidas, Motivo, Recebidas; Documents criador; Tasks Status, Prioridade, Responsável, Tipo) | inbox, documents, tasks | `filter` | filters[id]; página 1 | nenhuma |
 | 10 | Alternar um valor de um filtro múltiplo (Documents Tipo) | documents | `filter` (o valor é o array seguinte) | filters.type; página 1 | nenhuma |
 | 11 | Limpar filtros (motivo do menu `clear`) | inbox, documents, tasks | `clearFilters` | filters → `{}`; página 1 | nenhuma |
-| 12 | Redefinir (motivo do menu `reset`) | inbox, documents, tasks | `resetSettings` | sort, filters, groupBy, visibleColumns, density → padrões da definição; página 1 | nenhuma |
+| 12 | Redefinir (motivo do menu `reset`) | inbox, documents, tasks | `resetSettings` | sort, filters, groupBy, visibleColumns, density, pageSize → padrões da definição; página 1 | nenhuma |
 | 13 | Escolher um agrupamento em Agrupar | documents, tasks | `groupBy` | groupBy; collapsedGroupIds `[]`; página 1 | nenhuma |
 | 14 | Recolher ou expandir o cabeçalho de um grupo | documents, tasks | `collapseGroup` | collapsedGroupIds | nenhuma |
 | 15 | Alternar uma coluna em Colunas exibidas, ou Mostrar todas (motivo `showAll`) | tasks | `visibleColumns` | visibleColumns | nenhuma |
@@ -883,8 +883,12 @@ Gestos das toolbars, dos view switchers, das barras de ações e das áreas de r
 | 30 | Tentar novamente depois de um erro | inbox, documents, tasks | nenhuma | — | `retry` |
 | 31 | Escolher a altura das linhas (item `density` do menu de exibição, só nas abas tabela e data grid, com `density: true`) (#770) | inventory, marketing, projects, revenue, support, team | `density` | density; página, seleção e o resto mantidos | nenhuma |
 | 32 | Confirmar um valor numa célula editável (Enter ou sair do campo; Esc desfaz sem relatar) (#770) | inventory | nenhuma | — | `edit` com o campo; o rascunho e o erro voltam nos `records` (seção 8.1) |
+| 33 | Soltar uma linha em outra posição, pela alça ou pelo teclado (espaço, setas, espaço; Esc cancela sem relatar), com `reorder: true` (#769) | support | nenhuma | — | `reorder` com `id`, `fromIndex`, `toIndex` e `overId` (seção 8.2) |
+| 34 | Expandir ou recolher uma linha com sub-registros (#769) | projects | `expand` | expandedIds; página, seleção e o resto mantidos | nenhuma |
+| 35 | Alternar "Mostrar sub-registros" no menu de exibição (item `subRecords`, só nas abas tabela e data grid, com `subRecords.hideable`) (#769) | projects | `showSubRecords` | showSubRecords; página, seleção e expandedIds mantidos | nenhuma |
+| 36 | Escolher um tamanho em "Linhas por página" no rodapé, com `pageSizes` (#769, seção 8.3) | marketing, projects, support, team | `pageSize` | pageSize; página 1 | nenhuma |
 
-Gestos que tocam dois campos, os que o contrato cita: o #1 (view, página e filtro de tipo), o #6 (o layout mantém os filtros) e o #9 (o filtro reinicia a página). Hoje o #11 dispara um callback por filtro ativo (`inbox-toolbar.tsx:113-128`; `tasks-toolbar.tsx:368-409` chama cada `on*FilterChange` que difere); passa a ser uma mudança só. Os gestos #20 a #22 são os únicos que usam os dois canais, o estado primeiro.
+Gestos que tocam dois campos, os que o contrato cita: o #1 (view, página e filtro de tipo), o #6 (o layout mantém os filtros) e o #9 (o filtro reinicia a página). Hoje o #11 dispara um callback por filtro ativo (`inbox-toolbar.tsx:113-128`; `tasks-toolbar.tsx:368-409` chama cada `on*FilterChange` que difere); passa a ser uma mudança só. Os gestos #20 a #22 são os únicos que usam os dois canais, o estado primeiro. `resetSettings` (#12) devolve também `showSubRecords` e `pageSize` ao padrão e mantém `expandedIds`.
 
 ## 8. Pontos de extensão: o mapa de partes (R5)
 
@@ -901,7 +905,8 @@ Decisão do dono, 2026-12-10 (#746): células, ícones e encaixes (slots) ficam 
 | Ícone | `parts.icons[chave]`; as chaves são os ids de view, `all` e toda string de `icon` que a definição nomeia | `ComponentType<{ className?: string }>` | inbox, crm, finance, inventory, legal, tasks |
 | Célula de seleção | `parts.selection`. Decisão do dono, 2026-12-10 (#746): "Pelo mapa de partes do Projects", ou seja, o Projects tasks troca a célula de seleção no mapa de partes para a seleção só de nível superior; a definição não ganha `canSelect` | `CollectionViewCell<D, TOptions>` | projects (tasks) |
 | Ajustes de apresentação das células | `parts.options` (Inbox `dueToneClasses`), tipados pelo `TOptions` das células; exigidos quando as células precisam deles | `TOptions` | inbox |
-| Evento só do domínio | `events` na definição, reportado por uma célula, renderizador ou slot | `{ type: 'event', event, payload }` | documents (`upload`), agenda (`reschedule`, #763), support (`ruleMove`) |
+| Evento só do domínio | `events` na definição, reportado por uma célula, renderizador ou slot | `{ type: 'event', event, payload }` | documents (`upload`), agenda (`reschedule`, #763); o `ruleMove` do support virou a ação `reorder` (#769, seção 8.2) |
+| Linha de grupo da tabela | `parts.slots.tableGroup`. Decisão do dono, 2026-12-11 (#769): um ponto de extensão do mapa de partes, no modelo de `kanbanGroup` | `ComponentType<CollectionViewTableGroupProps<D, TOptions>>`: as props de um slot mais `group: { groupBy, value, label, records }` e `column`; desenhado uma vez por coluna da definição depois da que leva o rótulo do grupo, nas duas tabelas, e só aceito por uma definição que declara `datatable` ou `datagrid` e um agrupamento (seção 8.2) | revenue regions (subtotais por coluna) |
 | Meta de coluna do layout | removida: seu único uso era `grow`, agora um membro da coluna | — | — |
 
 ### 8.1 Rascunho e erro de uma célula editável (#770) (proposed)
@@ -933,6 +938,161 @@ Um gesto, uma ação: a célula confirma o valor e reporta `report({ type: 'edit
 | slot | não para a célula: um slot desenha uma vez por tela (ou por coluna do kanban), não por célula; serve ao rodapé de salvar e descartar |
 
 Estados ilegais: `edit.field` só aceita ids de `edits` e `value` só o tipo do campo, então o relato de um rascunho de campo não editável não compila; o consumidor tipa `errors` pela mesma união de `edits`, então um erro só existe para uma célula editável; e, como o pattern não guarda cópia do rascunho, não há duas fontes que possam divergir. A célula desenha o próprio editor; o campo de texto e número que as duas tabelas já usam (`collection/shared/components/editable-input-cell`) serve, com a mensagem de erro, `aria-invalid` e `data-invalid` na célula. A story `Patterns/CollectionView/DataGrid` (#770) mostra uma edição e uma edição recusada.
+
+### 8.2 Ordenação pelo cabeçalho, linha de grupo, reordenar e sub-registros (#769)
+
+Decisão do dono, 2026-12-11 (#769): o pattern ganha quatro coisas que Marketing, Revenue, Support, Team e Projects desenham hoje, para que cada tela fique como está: a ordenação pelo cabeçalho, um slot da linha de grupo da tabela, reordenar linhas e linhas expansíveis com sub-registros. A regra de corte (seção 10) não se aplica a elas, por essa decisão. As formas abaixo, os nomes e as regras de tipo são proposta do arquiteto (proposed); o que o dono fixou está citado em cada item.
+
+**1. Ordenação pelo cabeçalho.** Do dono: o cabeçalho de uma coluna declarada ordena, e o clique reporta a mesma mudança `sort` do menu Exibição, então só existe um estado de ordenação. `columns[i].sort` volta como o bloco da seção 5.1 o escreve:
+
+```ts
+interface CollectionViewColumnInput {
+  // ...
+  readonly sort?: string // o id de uma ordenação de `sorts`
+}
+```
+
+- O clique no cabeçalho de uma coluna com `sort` reporta `onStateChange(next, { type: 'sort', sort })`, uma vez, e nenhuma ação. Se `state.sort.id` já é a ordenação da coluna, a direção inverte; senão a direção é a que o menu Exibição reporta ao escolher a mesma ordenação: a de `defaults.sort` quando é a ordenação padrão, senão `asc` (`lib/header-sort.ts`). A mudança segue as regras da seção 7.2 (página 1, seleção limpa); o cabeçalho não limpa a ordenação, como o menu também não.
+- O cabeçalho é um botão com o rótulo da coluna e a seta da direção; a `th` da tabela e a `columnheader` do data grid levam `aria-sort` (`ascending` ou `descending`) só na coluna cuja `sort` é `state.sort.id`. A tabela não ordena: a instância roda com `manualSorting`, e o estado de ordenação do TanStack só espelha `state.sort` para o `aria-sort`.
+- Tipo: `a column sort must be a declared sort id`; `a column with a hidden header cannot sort` (um cabeçalho escondido não tem onde clicar). No `extend`: `remove.sorts: a column header sorts by this one`, `change.columns[id].sort` só aceita ids de ordenação e `add.columns[i].sort` só uma ordenação que fica ou uma acrescentada. A execução confere as mesmas regras em `defineCollectionView`.
+- Fato do código: Marketing, Revenue renewals, Team e Projects queue ordenam hoje pelo submenu Ordenação do menu Exibição (`DataGridSortSubmenu`, `marketing-toolbar.tsx:81`; `projects-queue-toolbar.tsx:156-164`); o cabeçalho do `DataTable` é texto (`data-table.tsx`, `flexRender(header.column.columnDef.header)`), e as colunas desses domínios passam `header: title(id)`. O clique no cabeçalho é novo nessas telas; a ordenação pelo menu continua.
+
+**2. Slot da linha de grupo da tabela.** Do dono: um slot da linha de grupo da tabela e do data grid, no modelo de `parts.slots.kanbanGroup`, tipado, que recebe o grupo (`groupBy`, `value`, `label`, `records`) e preenche células por coluna, para os subtotais ficarem sob as suas colunas.
+
+```ts
+interface CollectionViewTableGroupProps<D, TOptions> extends CollectionViewSlotProps<D, TOptions> {
+  group: {
+    readonly groupBy: CollectionViewGroupIds<D>
+    readonly value: string // o id da opção; a tabela não abre grupo para registros sem valor
+    readonly label: string
+    readonly records: readonly CollectionViewRecordOf<D>[] // os do grupo na página
+  }
+  column: CollectionViewColumnIds<D> // a coluna sob a qual a célula desenha
+}
+
+parts.slots.tableGroup?: ComponentType<CollectionViewTableGroupProps<D, TOptions>>
+```
+
+- Com o slot, a linha de grupo das duas tabelas tem uma célula por coluna visível (o `renderGroupCell` que `DataTable` e `DataGrid` já têm): o rótulo, a seta e a contagem ficam na primeira coluna que não é `select`, `actions` nem `drag`, e o slot desenha uma vez em cada coluna da definição depois dela; nas colunas `select`, `actions` e `drag` nada desenha. Sem o slot a linha de grupo é a de hoje, uma célula só.
+- `value` é `string`, não `string | null` como no kanban: a tabela junta um registro sem valor ao grupo aberto (`getRowGroup` devolve `null`) e não desenha linha para ele. O id é o valor do campo do agrupamento no primeiro registro do grupo (todos os registros de uma linha de grupo têm o mesmo rótulo); sem registro, a reserva é a tabela de ida e volta de `lib/group-labels.ts`. `records` são os registros do grupo na página, recolhido ou não, como as contagens; um sub-registro (item 4) não entra.
+- Tipo: o slot só é aceito por uma definição que declara `datatable` ou `datagrid` e ao menos um agrupamento; nas outras ele é `never`. Ele reporta pelo mesmo `report` de todo slot; o pattern não acrescenta nada ao estado por ele.
+
+**3. Reordenar linhas.** Do dono: reordenar é opcional e vale no layout de tabela; cada movimento reporta uma ação por `onAction`, com as posições; o pattern nunca reordena os registros, o consumidor passa o novo array; o teclado e os nomes acessíveis de hoje ficam.
+
+```ts
+interface CollectionViewInput {
+  // ...
+  readonly reorder?: boolean
+}
+
+// em CollectionViewAction<D>, só quando D declara `reorder: true`
+{ type: 'reorder'; id: string; fromIndex: number; toIndex: number; overId: string }
+```
+
+- `fromIndex` e `toIndex` são posições em `records` (a página que o consumidor passou, na ordem dada); `overId` é o registro sobre o qual a linha caiu, a referência estável. É a forma de `onRuleMove` do Support (`{ ruleId, fromIndex, toIndex, overRuleId }`) com os nomes do vocabulário de ações (`id` como em `open`, `move` e `edit`). O nome é `reorder`, não `move`: `move` já é a ação do kanban, com `groupBy` e `to` do agrupamento, e uma união com dois `move` de formas diferentes obrigaria o consumidor a estreitar duas vezes.
+- Um gesto, uma ação: soltar a linha em outra posição, pelo ponteiro ou pelo teclado (espaço pega, setas movem, espaço ou Tab soltam, Esc cancela; o sensor do `RowDragHandle` que o Support já usa), reporta uma `reorder` e nenhuma mudança de estado. Soltar no lugar, cancelar ou soltar fora não reporta nada. A linha volta: só `records` novos a movem.
+- A alça vem da coluna `drag` de `createDataTableRowDragColumn`, a primeira da tabela, com o nome `texts.reorder.handle` e o cabeçalho `texts.reorder.column`; as falas do arrasto (`instructions`, `start`, `over`, `drop`, `cancel`) são `texts.reorder.*`, com `{label}`, `{position}` e `{total}`. O vocabulário dá os padrões neutros em gênero; o Support troca por `texts` ("Regra {label} pega na posição...").
+- As alças ficam desabilitadas sem `onAction`, enquanto a tela tem uma ordenação (`state.sort` não nulo), um agrupamento (`state.groupBy`) ou carrega: a ordem na tela não é a dos dados.
+- Tipo e execução: `reorder needs the datatable layout`; `reorder draws on the datatable only; remove the datagrid layout` (a coluna `drag` seria uma coluna morta no data grid, cuja alça procura outra linha); `reorder cannot combine with sub-records` (com a árvore, as posições contam sub-registros e deixam de ser índices de `records`); o id `drag` fica reservado (só execução, como `select` e `actions`). No `extend`: `remove.layouts: reorder draws on the datatable`.
+
+**4. Linhas expansíveis com sub-registros.** Do dono: uma linha expande para mostrar os seus sub-registros abaixo dela; `expanded` é estado controlado com uma mudança por clique; o botão é o `DataTableExpandToggle`; o arquiteto decide se a chave "Mostrar subtarefas" é estado do pattern ou um slot do domínio.
+
+```ts
+interface CollectionViewRecordInput {
+  // ...
+  readonly subRecords?: {
+    readonly field: string // o campo do registro com a lista de sub-registros, do mesmo tipo
+    readonly hideable?: boolean // oferece "Mostrar sub-registros" no menu Exibição
+  }
+}
+
+interface CollectionViewState {
+  // ...
+  expandedIds: readonly string[]
+  showSubRecords: boolean
+}
+
+type CollectionViewChange =
+  // ...
+  | { type: 'expand'; id: string; expanded: boolean }
+  | { type: 'showSubRecords'; showSubRecords: boolean }
+
+interface CollectionViewDefaultsInput {
+  // ...
+  readonly showSubRecords?: boolean // padrão true
+}
+```
+
+- O clique no botão de uma linha reporta `{ type: 'expand', id, expanded }` uma vez, e nenhuma ação; a mudança guarda o id em `expandedIds` (ou o tira) e mantém o resto, a seleção e a página inclusive. `expandedIds` aceita o id de um sub-registro, que também expande. Como `collapsedGroupIds`, fica fora de `defaults` e `resetSettings` não o limpa.
+- O botão é o `DataTableExpandToggle`, desenhado pelo pattern em volta da célula da primeira coluna visível que não é `select`, `actions` nem `drag`, nas duas tabelas, com o recuo da profundidade e o nome `texts.expandRecord` ou `texts.collapseRecord` (`{label}`, o rótulo do registro). O data grid desenha o mesmo botão da tabela: os dois são iguais, menos o `data-slot`.
+- Os sub-registros vêm de `record[subRecords.field]`, nos `records` que o consumidor passa; o pattern os desenha abaixo do pai só nas tabelas. Um sub-registro não está em `records`, então, pela regra "a seleção é uma página", não é selecionável: a caixa dele fica desabilitada e selecionar o pai não o seleciona.
+- **A chave "Mostrar subtarefas" é estado do pattern** (`state.showSubRecords`, a mudança `showSubRecords`), não um slot. Razões: (1) é uma preferência de exibição da tela, como `density` e `visibleColumns`, não um dado: `savePreference` a grava e `resetSettings` a devolve ao padrão, como o Projects faz hoje com a chave no schema do menu (`projects-queue-schema-ui.ts:104-118`, `defaults.subtasks: true`); (2) a chave está hoje dentro do menu Exibição, e o menu é desenhado pelo pattern e não tem slot, então um slot a tiraria do lugar e a tela deixaria de ser a de hoje; (3) ela decide se o pattern monta a árvore (`getSubRows`), uma decisão de desenho do pattern: com ela desligada, as linhas não têm botão nem recuo, e o consumidor não precisa tirar os sub-registros dos `records` (hoje o Projects os tira, `projects-queue.tsx:112-115`). Com `subRecords.hideable: true`, o menu Exibição oferece o item `subRecords` (rótulo `texts.showSubRecords`) só nas abas `datatable` e `datagrid`, as únicas que desenham a árvore; sem `hideable` o item não aparece e o estado continua `true`, salvo `defaults.showSubRecords` ou um estado passado. A mudança mantém página e seleção.
+- Tipo: `record.subRecords.field must name a record field that holds a list of records` (o campo, sem `undefined`, é uma lista do tipo do registro). Tipo e execução: `sub-records need the datatable or the datagrid layout`; no `extend`, `remove.layouts: sub-records need the datatable or the datagrid layout`.
+- Numa tabela agrupada, um sub-registro segue o pai: `getRowGroup` devolve `null` para um registro que não está em `records`, então ele entra no grupo aberto e fica fora da contagem e dos `records` do `tableGroup`.
+- Com a árvore, o data grid tem `role="treegrid"` (fato da story `SubRecords`); a tabela continua `table`.
+- Fato do código: `useTable` do TanStack junta as opções novas sobre as anteriores (`@tanstack/react-table` 9.2.4, `useTable.js:59-62`), então o `getSubRows` que `useDataTable` deixa de passar quando a árvore desliga ficaria no lugar. O pattern passa `getSubRows` sempre por `tableOptions`, com uma função vazia quando `showSubRecords` é `false`.
+
+| Acréscimo | Definição (`types/definition.ts`) | Estado (`types/state.ts`) | Mapa de partes (`types/parts.ts`) | Relato |
+| --- | --- | --- | --- | --- |
+| ordenação pelo cabeçalho | `columns[i].sort` | — (usa `sort`) | — | `onStateChange` `sort` |
+| linha de grupo | — | — | `slots.tableGroup` | o que o slot reportar |
+| reordenar | `reorder`, `texts.reorder` | — | — | `onAction` `reorder` |
+| sub-registros | `record.subRecords`, `defaults.showSubRecords`, `texts.expandRecord`, `texts.collapseRecord`, `texts.showSubRecords` | `expandedIds`, `showSubRecords` | — | `onStateChange` `expand` e `showSubRecords` |
+
+As stories `Patterns/CollectionView/HeaderSort`, `TableGroup`, `Reorder` e `SubRecords` mostram cada gesto com o seu relato.
+
+### 8.3 Linhas por página (#769)
+
+Decisão do dono, 2026-12-11 (PR #815): o rodapé ganha o seletor "Linhas por página", com `pageSize` no estado do pattern, como a densidade entrou: o tamanho no estado, um padrão em `defaults`, as opções declaradas na definição, uma mudança `{ type: 'pageSize', pageSize }` que também volta `page` para 1, o texto do rótulo, o seletor só quando a definição declara as opções, e `savePreference` e `resetSettings` tratando o tamanho como a densidade. Team, Marketing, Support e Projects mostram o seletor hoje, pelo `DataGridPagination` de `data-grid` (`team.tsx:154-156`, `marketing.tsx:176-178`, `support-tickets.tsx:322-324`, `projects-queue.tsx:159-161`). O dono recusou tirar a página e o tamanho do estado para um slot do rodapé (PR #816). Os nomes e as regras de tipo abaixo são proposta do arquiteto (proposed).
+
+```ts
+interface CollectionViewInput {
+  // ...
+  readonly pagination?: boolean
+  readonly pageSizes?: readonly number[] // as opções do seletor; pede `pagination: true`
+}
+
+interface CollectionViewDefaultsInput {
+  // ...
+  readonly pageSize?: number // um de `pageSizes`; sem ele, o primeiro
+}
+
+type CollectionViewPageSizes<D> = D extends { readonly pageSizes?: infer S } ? ElementOf<S> & number : never
+
+interface CollectionViewIds {
+  // ...
+  pageSize: number | null
+}
+
+interface CollectionViewIdsOf<D> {
+  // ...
+  pageSize: [CollectionViewPageSizes<D>] extends [never] ? null : CollectionViewPageSizes<D>
+}
+
+interface CollectionViewState<TIds> {
+  // ...
+  pageSize: TIds['pageSize']
+}
+
+type CollectionViewChange<TIds> =
+  // ...
+  | (TIds['pageSize'] extends null ? never : { type: 'pageSize'; pageSize: Exclude<TIds['pageSize'], null> })
+
+interface CollectionViewTexts {
+  // ...
+  readonly pageSize: string // `collection.pageSize`: "Linhas por página" / "Rows per page"
+}
+```
+
+- Com `pageSizes: [10, 20, 50]`, `state.pageSize` é `10 | 20 | 50` e começa em `defaults.pageSize` ou no primeiro tamanho. Sem `pageSizes`, `state.pageSize` é `null` e a mudança `pageSize` não existe no tipo.
+- Escolher um tamanho reporta `onStateChange(next, { type: 'pageSize', pageSize })` uma vez, e nenhuma ação; `next` tem o tamanho, a página 1 e a seleção vazia (seção 7.2, "a seleção é uma página"). É o `DataGridPagination` de hoje, que também volta à primeira página (`data-grid-pagination.tsx`, `setPageIndex(0)`). O tamanho que já está na tela, ou um que a definição não oferece, não muda nada.
+- O seletor aparece só com `pageSizes`, e o rodapé só existe com `pagination: true` e `pageCount`. O rodapé é o `CollectionPagination` que o `DataGridPagination` dos quatro domínios já desenha: o rótulo e o `Select` à esquerda, o recorte e os botões à direita. Sem `pageSizes`, o rodapé fica como era.
+- O consumidor busca a página com `state.page` e `state.pageSize`. Com `pageSizes`, a prop `pageSize` do `CollectionView` é `never`, e o recorte do rodapé (`21–30 de 45`) lê `state.pageSize`; sem `pageSizes`, a prop continua sendo o tamanho do recorte.
+- `savePreference` leva `pageSize` no estado, e `resetSettings` o devolve ao padrão. O seletor fica fora do menu Exibição, e o menu só habilita "Redefinir" e "Salvar preferência" quando o próprio valor difere dos padrões (`isViewSettingsModified`). Por isso `ViewSettingsMenu` ganhou a prop opcional `modifiedOutside`, e o pattern a passa quando `state.pageSize` difere do padrão: os dois itens se habilitam como depois de uma troca de densidade.
+- Tipo: `pageSizes needs pagination`, `pageSizes needs at least one size` e `defaults.pageSize must be one of pageSizes`. No `extend`, `change.defaults.pageSize` só aceita um de `pageSizes`. A execução confere as mesmas regras em `defineCollectionView`, e também tamanhos inteiros positivos e sem repetição.
+- Fato do código: Team e Marketing juntam às opções o `pageSize` que recebem (`pageSizeChoices`, `shared/table/table-state.ts:26-31`); Support e Projects não. No pattern o tamanho é sempre um de `pageSizes`, então um domínio que aceita um tamanho fora da lista o junta a `pageSizes` na própria definição.
+
+A story `Patterns/CollectionView/PageSize` mostra a troca (uma mudança, página 1), "Salvar preferência" com o tamanho e "Redefinir" de volta ao padrão.
 
 ## 9. Mudar um domínio instalado sem editá-lo
 
@@ -1104,11 +1264,11 @@ A tabela é proposta do arquiteto, exceto as linhas em que o texto cita uma deci
 | envio de arquivo | documents | `parts.slots.toolbarEnd` e `events.upload` |
 | âncora e período do calendário | agenda, finance (seletor de período) (2) | estado do consumidor e `parts.slots.toolbarStart` (#763) |
 | reagendar arrastando | agenda | `parts.records.calendar` e `events.reschedule` (#763) |
-| reordenar regras arrastando | support (`onRuleMove`) | célula e `events.ruleMove` |
+| reordenar regras arrastando | support (`onRuleMove`) | decisão do dono, 2026-12-11 (#769): `reorder: true` e a ação `reorder` (seção 8.2) |
 | destinos permitidos por registro (`stagesForRecord`) | legal (1) | fora do formato. Decisão do dono, 2026-12-10 (#762), para #763: "Consumidor recusa, sem dica". A ação `move` chega ao consumidor, que ignora um estágio que o registro não aceita; o cartão volta à coluna, porque só `records` novos o movem; as colunas não dão dica durante o arrasto |
 | rascunhos editáveis com salvar e descartar | inventory (`drafts`) | `report({ type: 'edit' })` da célula, o rascunho e o erro como campos dos `records` (seção 8.1) e `parts.slots.footer` (#770) |
 | filtro de condições | revenue | `parts.slots.toolbarEnd` |
-| linhas de subtotal por grupo | revenue, crm (2) | no kanban, `parts.slots.kanbanGroup` (decisão do dono, 2026-12-10 (#762): o slot cobre a soma por estágio e o botão de criar no estágio do crm; seção 8); na tabela, `[GAP: renderizador do cabeçalho de grupo para subtotais na tabela (revenue) — decides: dono em #770]` |
+| linhas de subtotal por grupo | revenue, crm (2) | no kanban, `parts.slots.kanbanGroup` (decisão do dono, 2026-12-10 (#762): o slot cobre a soma por estágio e o botão de criar no estágio do crm; seção 8); na tabela, `parts.slots.tableGroup` (decisão do dono, 2026-12-11 (#769); seção 8.2) |
 | classes de tom de prazo, ícone de categoria por célula | inbox (`columnSizes`, `dueToneClasses`: só inbox) | `parts.options` (mapa de tipos do domínio) e `parts.icons` |
 | "abrir uma entrada a marca como lida" | inbox (#756) | decisão do dono, 2026-12-10 (#746), "No servidor do consumidor": o servidor do consumidor, em `open`; o texto de #756 é ajustado depois, com #756, não por esta entrega |
 | escolha múltipla em ação em massa | nenhum (a barra de seleção manda uma escolha só, `collection-view-selection-bar.tsx`) | fora do formato: `choice` é uma `string` na ação `run` e em `CollectionViewRun` (decisão do dono, 2026-12-10 (#761)); entra quando um domínio precisar. O `tone: 'destructive'` da mesma lacuna entrou (tabela 10.3) |
@@ -1130,14 +1290,14 @@ Decisão do dono, 2026-12-10 (#761): o formato congela só os membros que a tela
 
 | Membro que saiu | Quem o pede (seção 10.1 antes de #761, seção 12) | Volta com |
 | --- | --- | --- |
-| `columns.sort` (ordenação pelo cabeçalho) | 7: inventory, marketing, projects, revenue, support, tasks, team | #770 |
+| `columns.sort` (ordenação pelo cabeçalho) | 7: inventory, marketing, projects, revenue, support, tasks, team | #769 (voltou) |
 | `search` (o membro da definição, `state.search`, a mudança `search` e `texts.search`) | 6: crm, projects, support, inventory, marketing, revenue | #764 |
 | `parts.selection` | projects (decisão do dono, 2026-12-10 (#746), tabela 10.2) | #764 |
 | `layouts.calendar` (e o seu nome em `texts.layouts`) | agenda | #763 |
 
 `columns.hidden` também saiu (decisão do dono, 2026-12-10 (#761)), mas não volta: `defaults.visibleColumns` diz as colunas visíveis de início.
 
-Já voltaram: `layouts.calendar` com #763; `density` (o membro da definição, `state.density`, a mudança `density` e `defaults.density`) e `layouts.datagrid` (e o seu nome em `texts.layouts`) com #770, como o bloco da seção 5.1 os escreve. A diferença é o nome da união: o código a declara como `CollectionViewDensity` em `types/definition.ts`, com os mesmos três valores de `CollectionDensity`, porque `core.ts` não alcança arquivo fora da própria pasta (`core.test.ts`). `texts.density` (o nome do item) e `texts.densities` (o nome de cada altura) entraram com ela. `columns.sort` não voltou em #770: o pedido de #770 não o inclui, e a linha `columns.sort` da tabela continua esperando o PR que desenhar a ordenação pelo cabeçalho.
+Já voltaram: `layouts.calendar` com #763; `density` (o membro da definição, `state.density`, a mudança `density` e `defaults.density`) e `layouts.datagrid` (e o seu nome em `texts.layouts`) com #770, como o bloco da seção 5.1 os escreve. A diferença é o nome da união: o código a declara como `CollectionViewDensity` em `types/definition.ts`, com os mesmos três valores de `CollectionDensity`, porque `core.ts` não alcança arquivo fora da própria pasta (`core.test.ts`). `texts.density` (o nome do item) e `texts.densities` (o nome de cada altura) entraram com ela. `columns.sort` não voltou em #770: o pedido de #770 não o inclui. Voltou com #769, como o bloco da seção 5.1 o escreve: o id de uma ordenação de `sorts`, desenhado como o botão do cabeçalho (seção 8.2). Também com #769 entraram `pageSizes`, `defaults.pageSize`, `state.pageSize`, a mudança `pageSize` e `texts.pageSize` (seção 8.3).
 
 ## 11. A definição do Inbox, o mapa de partes e a tela de um consumidor (R7, R14)
 
@@ -1373,7 +1533,7 @@ Onde cada outro comportamento do Inbox aparece (proposed):
 | abrir | `record.openWhen`, ação `open` |
 | marcar como lida | ação `markRead` e `edit` `read` na linha |
 | seleção | `selection: true` |
-| paginação | `pagination: true`, `pageCount`, `pageSize`, `total` |
+| paginação | `pagination: true`, `pageCount`, `pageSize`, `total` (sem `pageSizes`, então sem o seletor "Linhas por página", seção 8.3) |
 | erro ao marcar | prop `markError` do componente `Inbox`, desenhada no slot `footer` |
 | estados de carga | `pending`, `error` e `retry` |
 | ícones de categoria | `parts.icons` |
@@ -1394,11 +1554,11 @@ Os layouts são os de hoje, da tabela 2.1. Os contextos ficam dentro do seu dom�
 | legal | 7: seis com datatable e kanban; publications só datatable (`legal-collection.tsx:175-180`) | datatable, kanban | definições por contexto; `records.kanban`; `move` (estágio, responsável); criar por tipo (`create.options`); ação de seleção Desarquivar (na definição); diálogo de registro companheiro (`manifest.ts:425`) aberto pelo consumidor em `open` | #764, #763 |
 | finance | 5 | datatable | definições por contexto; células com `edit` (vencimento, valor, status); ações de linha e de seleção (na definição); `slots.beforeRecords` (aviso); `slots.toolbarEnd` (Exportar); diálogo de registro companheiro (`manifest.ts:424`) | #764 |
 | inventory | 1 | datatable (hoje no data grid, `shared/table`) | células numéricas editáveis com rascunhos; `slots.footer` | #770 (células editáveis, densidade, data grid) |
-| marketing | 1 | datatable (data grid) | células de métrica, sparkline; ações de linha (na definição); `slots.toolbarEnd` (Exportar) | #770 |
-| revenue | 2: renewals, regions | datatable (data grid) | renewals: células, views salvas, `slots.toolbarEnd` (condições); regions: linhas de agrupamento, sem paginação, sem ordenação | #764, #770 |
-| support | 2: tickets, rules | datatable (data grid) | tickets: células (SLA), views salvas, busca; rules: célula e `events.ruleMove` | #764, #770 |
-| team | 1 | datatable (data grid) | células de pilha de avatares e anel de progresso; salvar preferência; densidade | #770 |
-| projects | 2: queue (datatable), tasks (datatable, kanban) | datatable, kanban | queue: células, densidade; tasks: células com `edit`, agrupamento, `records.kanban`, busca, e `parts.selection` trocada para a seleção só de nível superior (decisão do dono) | #764, #763, #770 (células editáveis) |
+| marketing | 1 | datatable (data grid) | células de métrica, sparkline; ações de linha (na definição); `slots.toolbarEnd` (Exportar); `pageSizes: [10, 20, 50]` | #770, #769 |
+| revenue | 2: renewals, regions | datatable (data grid) | renewals: células, views salvas, `slots.toolbarEnd` (condições), `columns.sort`; regions: linhas de agrupamento com `slots.tableGroup` (subtotais por coluna), sem paginação, sem ordenação | #764, #770, #769 |
+| support | 2: tickets, rules | datatable (data grid) | tickets: células (SLA), views salvas, busca, `pageSizes: [10, 20, 50]`; rules: células, `reorder: true` e `texts.reorder` com o texto "regra" | #764, #770, #769 |
+| team | 1 | datatable (data grid) | células de pilha de avatares e anel de progresso; salvar preferência; densidade; `pageSizes: [10, 20, 50]` | #770, #769 |
+| projects | 2: queue (datatable), tasks (datatable, kanban) | datatable, kanban | queue: células, densidade, `pageSizes: [5, 10, 20]`, `columns.sort`, `record.subRecords` (`field: 'subtasks'`, `hideable: true`) e `texts.expandRecord`, `collapseRecord`, `showSubRecords`; tasks: células com `edit`, agrupamento, `records.kanban`, busca, e `parts.selection` trocada para a seleção só de nível superior (decisão do dono) | #764, #763, #770 (células editáveis), #769 |
 
 **Contextos.** Decisão do dono, 2026-12-10 (#762), para #764: "Definição própria". Cada contexto é um `defineCollectionView` com registro, colunas e filtros próprios, e o domínio exporta uma definição por contexto e um mapa delas (`legalViews = { matters: legalMattersView, … }`). O resto desta nota é proposta do arquiteto (proposed), feita na story `Patterns/CollectionView/Contexts` (#764):
 
@@ -1486,9 +1646,9 @@ Todos os exports são públicos também pelo `index.ts`.
 | `nextCollectionViewState` | `core.ts` | o consumidor reproduz uma mudança no servidor ou num hook de URL; testes (#750) |
 | `collectionViewType` | `core.ts` | a definição leva o tipo do registro e dos eventos como dado |
 
-Tipos de `core.ts`: `CollectionViewType`, `CollectionViewActionScope`, `CollectionViewSortDirection`, `CollectionViewFilterValue`, `CollectionViewWhen`, `CollectionViewOptionsInput`, `CollectionViewRecordInput`, `CollectionViewColumnInput`, `CollectionViewFilterInput`, `CollectionViewGroupingInput`, `CollectionViewActionInput`, `CollectionViewLayoutsInput`, `CollectionViewSavedViewTexts`, `CollectionViewPluralText`, `CollectionViewTexts`, `CollectionViewTextsInput`, `CollectionViewLabelsInput`, `CollectionViewDefaultsInput`, `CollectionViewInput`, `CollectionViewColumnIds`, `CollectionViewSortIds`, `CollectionViewFilterIds`, `CollectionViewGroupIds`, `CollectionViewActionIds`, `CollectionViewViewIds`, `CollectionViewLayoutIds`, `CollectionViewRecordOf`, `CollectionViewEditFields`, `CollectionViewEventsOf`, `CollectionViewTextsOf`, `CollectionViewCatalogNames`, `CollectionViewIconKeys`, `CollectionViewAddedColumnIds`, `CollectionViewAddedActionIds`, `CollectionViewIds`, `CollectionViewIdsOf`, `CollectionViewState`, `CollectionViewDefaultsOf`, `CollectionViewChange`, `CollectionViewRecordAction`, `CollectionViewAction`, `CollectionViewStateOf`, `CollectionViewChangeOf`, `CollectionViewCheck`, `CollectionViewDeepPartial`, `CollectionViewLabelsOf`, `CollectionViewChangeInput`, `CollectionViewRemoveInput`, `CollectionViewAddInput`, `CollectionViewExtendCheck`, `CollectionViewChangeCheck`, `CollectionViewExtended`.
+Tipos de `core.ts`: `CollectionViewType`, `CollectionViewActionScope`, `CollectionViewSortDirection`, `CollectionViewFilterValue`, `CollectionViewWhen`, `CollectionViewOptionsInput`, `CollectionViewRecordInput`, `CollectionViewColumnInput`, `CollectionViewFilterInput`, `CollectionViewGroupingInput`, `CollectionViewActionInput`, `CollectionViewLayoutsInput`, `CollectionViewSavedViewTexts`, `CollectionViewReorderTexts` (#769), `CollectionViewPluralText`, `CollectionViewTexts`, `CollectionViewTextsInput`, `CollectionViewLabelsInput`, `CollectionViewDefaultsInput`, `CollectionViewInput`, `CollectionViewColumnIds`, `CollectionViewSortIds`, `CollectionViewFilterIds`, `CollectionViewGroupIds`, `CollectionViewActionIds`, `CollectionViewViewIds`, `CollectionViewLayoutIds`, `CollectionViewRecordOf`, `CollectionViewEditFields`, `CollectionViewEventsOf`, `CollectionViewTextsOf`, `CollectionViewCatalogNames`, `CollectionViewIconKeys`, `CollectionViewAddedColumnIds`, `CollectionViewAddedActionIds`, `CollectionViewIds`, `CollectionViewIdsOf`, `CollectionViewState`, `CollectionViewDefaultsOf`, `CollectionViewChange`, `CollectionViewRecordAction`, `CollectionViewAction`, `CollectionViewStateOf`, `CollectionViewChangeOf`, `CollectionViewCheck`, `CollectionViewDeepPartial`, `CollectionViewLabelsOf`, `CollectionViewChangeInput`, `CollectionViewRemoveInput`, `CollectionViewAddInput`, `CollectionViewExtendCheck`, `CollectionViewChangeCheck`, `CollectionViewExtended`.
 
-Tipos de `parts.ts`: `CollectionViewIcon`, `CollectionViewCatalogOption`, `CollectionViewCatalogsOf`, `CollectionViewCellProps`, `CollectionViewRecordProps`, `CollectionViewSlotProps`, `CollectionViewCell`, `CollectionViewRecordRenderer`, `CollectionViewSlot`, `CollectionViewPartsInput`, `CollectionViewParts`, `CollectionViewRun`, `CollectionViewProps`.
+Tipos de `parts.ts`: `CollectionViewIcon`, `CollectionViewCatalogOption`, `CollectionViewCatalogsOf`, `CollectionViewCellProps`, `CollectionViewRecordProps`, `CollectionViewSlotProps`, `CollectionViewTableGroupProps` (#769), `CollectionViewCell`, `CollectionViewRecordRenderer`, `CollectionViewSlot`, `CollectionViewPartsInput`, `CollectionViewParts`, `CollectionViewRun`, `CollectionViewProps`.
 
 Privado: os auxiliares das guardas (`Fail`, `Rule`, `Within`, `Exactly`, `Member`, ...) e tudo em `components/`, `hooks/` e `lib/` (os resolvedores são testados por `bun test` importando o arquivo, não pelo barrel). `CollectionViewCheck`, `CollectionViewExtendCheck` e `CollectionViewChangeCheck` são públicos porque um wrapper de domínio que repassa uma definição genérica os nomeia. `CollectionLayout` e `CollectionDensity` são reutilizados de `collection/types/layout.ts` (criado por #749, com as uniões de `collection/types/collection.ts:4-11`), não redeclarados.
 
@@ -1526,7 +1686,10 @@ Dos nomes do primeiro rascunho, só existiam `CollectionViewStatusProps`, `Colle
 | `add` com um id que já existe | erro de tipo, e erro lançado em tempo de execução |
 | coluna acrescentada sem célula no mapa de partes, ou ação acrescentada sem função em `actions` | erro de tipo |
 | `remove` de algo que outra parte usa (filtro de que outro depende, ordenação de um cabeçalho ou do `defaults.sort`, agrupamento do kanban) | erro de tipo, e erro lançado em tempo de execução |
-| ids duplicados numa definição, `max` com `on: ['row']`, remover todos os layouts | erro lançado em tempo de execução, só |
+| ids duplicados numa definição, `max` com `on: ['row']`, remover todos os layouts, uma coluna `drag` com `reorder: true` | erro lançado em tempo de execução, só |
+| `reorder` sem `datatable` ou com `datagrid` ou com `record.subRecords`; `record.subRecords` sem tabela; `columns[i].sort` que não é uma ordenação ou com `headerHidden` (#769) | erro de tipo, e erro lançado em tempo de execução |
+| `pageSizes` sem `pagination: true` ou vazio; `defaults.pageSize` fora de `pageSizes` (#769) | erro de tipo, e erro lançado em tempo de execução |
+| um tamanho de `pageSizes` que não é inteiro positivo, ou repetido | erro lançado em tempo de execução, só |
 | carga que falha | `error` mais `onAction({ type: 'retry' })` |
 | mutação que falha | conteúdo no slot `footer` ou `beforeRecords`, posto pelo componente de domínio ou pelo consumidor (no Inbox, a prop `markError`) |
 
@@ -1629,7 +1792,7 @@ Fases de #745 e as seções que cada uma consome. Os números de issue são os q
 - **A semântica de `when`** ("a menos que o campo guarde o booleano oposto") é a leitura do arquiteto de `openable !== false` e `!read` de hoje; um domínio cuja regra precisa de cálculo deve acrescentar um booleano ao registro.
 - **`sorts.toggleDirection` saiu do formato e `labels.options` não é exigido pelo tipo;** a recontagem de #761 manteve os dois assim (tabela 10.2).
 - **`size` e `grow` de uma coluna:** independentes (decisão do dono, 2026-12-10 (#761)): mudar o `size` por change não desliga o `grow`, e um consumidor que quer os dois diz `{ size: 320, grow: false }`; o código já os tratava assim (`resolve-collection-view-columns.ts`).
-- **O formato congelado deixa de fora o que a tela não desenha (seção 10.4):** um domínio movido antes do PR que desenha a busca ou a ordenação pelo cabeçalho perde esse gesto até lá (o calendário voltou com #763, a densidade e o data grid com #770), como o tasks perdeu a ordenação pelo cabeçalho ao ser movido.
+- **O formato congelado deixa de fora o que a tela não desenha (seção 10.4):** um domínio movido antes do PR que desenha a busca ou a ordenação pelo cabeçalho perde esse gesto até lá (o calendário voltou com #763, a densidade e o data grid com #770), como o tasks perdeu a ordenação pelo cabeçalho ao ser movido. A ordenação pelo cabeçalho voltou com #769.
 - **`parts.ts` e as entradas `./patterns/*/parts` e `./blocks/*-view` de `package.json` são propostas.** Não verificado, para #754: como `tc96 init` as trata e como a reescrita de caminho instalado de `registry/src/manifest.ts:633` trata um import de subarquivo como `inbox-view`.
 - **O custo de execução (2,18 µs) é de um protótipo numa máquina** (`bun bench.ts`), não da implementação do construtor.
 - **Não abertos:** `inbox-screen.tsx:24` e `features/tasks/route/search.ts` do Lemind (citados pelo dono).
@@ -1638,8 +1801,11 @@ Fases de #745 e as seções que cada uma consome. Os números de issue são os q
 
 ## 21. Lacunas
 
-- [GAP: renderizador do cabeçalho de grupo para subtotais na tabela (revenue) — decides: dono em #770] (seção 10.2; o kanban fechou em #762)
 - [GAP: quais issues pertencem às fases 3, 4 e 5, e a ordem entre elas — decides: dono em #745, depois que #754 e #756 saírem] (seção 19)
+
+Fechadas por decisão do dono, 2026-12-11 (#769):
+
+- Os subtotais por grupo na tabela passam pelo slot `parts.slots.tableGroup`, no modelo de `kanbanGroup` (seções 8, 8.2 e 10.2).
 
 Fechadas por decisão do dono, 2026-12-10 (#762):
 

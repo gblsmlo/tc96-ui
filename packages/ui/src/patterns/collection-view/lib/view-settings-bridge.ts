@@ -10,6 +10,7 @@ import type {
   CollectionViewState,
   CollectionViewStateOf,
 } from '../types/state'
+import { pickedCollectionViewSort } from './header-sort'
 import { kanbanGroupBy } from './kanban-group-by'
 import {
   collectionViewDensities,
@@ -64,6 +65,9 @@ export function collectionViewSettingsValue<
   if (input.density) {
     value[collectionViewSettingsIds.density] = current.density
   }
+  if (input.record.subRecords?.hideable) {
+    value[collectionViewSettingsIds.subRecords] = current.showSubRecords
+  }
   for (const [id, filter] of Object.entries(input.filters ?? {})) {
     const list = filterValueList(current.filters[id])
     value[`${collectionViewSettingsIds.filterPrefix}${id}`] = filter.multiple
@@ -112,14 +116,7 @@ function sortChange(
 ): CollectionViewChange | null {
   const id = next[collectionViewSettingsIds.sort]
   if (typeof id !== 'string') return null
-  const defaultSort = definition.defaults?.sort
-  return {
-    type: 'sort',
-    sort: {
-      id,
-      direction: defaultSort?.id === id ? defaultSort.direction : 'asc',
-    },
-  }
+  return { type: 'sort', sort: pickedCollectionViewSort(definition, id) }
 }
 
 function sortDirectionChange(
@@ -171,8 +168,15 @@ function itemChange(
   next: Readonly<Record<string, unknown>>,
   itemId: string,
 ): CollectionViewChange | null {
-  const { columns, density, filterPrefix, groupBy, sort, sortDirection } =
-    collectionViewSettingsIds
+  const {
+    columns,
+    density,
+    filterPrefix,
+    groupBy,
+    sort,
+    sortDirection,
+    subRecords,
+  } = collectionViewSettingsIds
   if (itemId === sort) return sortChange(definition, next)
   if (itemId === sortDirection) {
     return sortDirectionChange(definition, state, next)
@@ -190,6 +194,9 @@ function itemChange(
       (value) => value === next[density],
     )
     return picked === undefined ? null : { type: 'density', density: picked }
+  }
+  if (itemId === subRecords) {
+    return { type: 'showSubRecords', showSubRecords: next[subRecords] === true }
   }
   if (itemId.startsWith(filterPrefix)) {
     return filterChange(definition, next, itemId)

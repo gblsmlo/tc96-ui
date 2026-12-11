@@ -35,6 +35,7 @@ export type {
   CollectionViewPluralText,
   CollectionViewRecordInput,
   CollectionViewRecordOf,
+  CollectionViewReorderTexts,
   CollectionViewSavedViewTexts,
   CollectionViewSortDirection,
   CollectionViewSortIds,
@@ -61,6 +62,7 @@ export type {
   CollectionViewRun,
   CollectionViewSlot,
   CollectionViewSlotProps,
+  CollectionViewTableGroupProps,
 } from './parts'
 export type {
   CollectionViewAction,

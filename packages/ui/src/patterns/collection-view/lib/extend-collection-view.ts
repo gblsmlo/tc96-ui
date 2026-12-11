@@ -60,6 +60,7 @@ const columnPatchKeys = [
   'icon',
   'loading',
   'size',
+  'sort',
 ]
 const addedColumnKeys = ['after', 'id', ...columnPatchKeys]
 const filterPatchKeys = ['icon', 'multiple', 'options']
@@ -69,6 +70,8 @@ const defaultsKeys = [
   'filters',
   'groupBy',
   'layout',
+  'pageSize',
+  'showSubRecords',
   'sort',
   'view',
   'visibleColumns',
@@ -313,6 +316,9 @@ function assertRemovals(
   }
   const defaultSort = isRecord(defaults.sort) ? defaults.sort.id : undefined
   for (const id of removed('sorts')) {
+    if (final.columns.some((column) => column.sort === id)) {
+      fail(`remove.sorts.${id}`, 'a column header sorts by this one')
+    }
     if (defaultSort === id) {
       fail(`remove.sorts.${id}`, 'the definition defaults to this sort')
     }

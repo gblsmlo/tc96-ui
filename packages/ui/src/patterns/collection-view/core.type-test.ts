@@ -79,6 +79,23 @@ const compact: CollectionViewChangeOf<View> = {
   type: 'density',
   density: 'compact',
 }
+const unpagedSize: null = initial.pageSize
+
+const pagedView = defineCollectionView({
+  key: 'requests',
+  record: { type: collectionViewType<Request>(), key: 'id', label: 'title' },
+  layouts: { datatable: true },
+  columns: [{ id: 'title' }],
+  pagination: true,
+  pageSizes: [10, 20, 50],
+  defaults: { pageSize: 20 },
+  labels: { columns: { title: 'Title' } },
+})
+const pagedSize: 10 | 20 | 50 = initialCollectionViewState(pagedView).pageSize
+const rowsPerPage: CollectionViewChangeOf<typeof pagedView> = {
+  type: 'pageSize',
+  pageSize: 50,
+}
 const run: CollectionViewAction<View> = {
   type: 'run',
   action: 'markRead',
@@ -155,6 +172,158 @@ extendCollectionView(requestView, { add: { columns: [{ id: 'office', after: 'nop
 // @ts-expect-error add.columns: this id already exists
 extendCollectionView(requestView, { add: { columns: [{ id: 'title' }], labels: { columns: { title: 'Title' } } } })
 
+const headerSorted = defineCollectionView({
+  key: 'k',
+  record: { type: collectionViewType<Request>(), key: 'id', label: 'title' },
+  layouts: { datatable: true },
+  columns: [{ id: 'title', sort: 'name' }, { id: 'owner' }],
+  sorts: ['name', 'newest'],
+  labels: {
+    columns: { title: 'Title', owner: 'Owner' },
+    sorts: { name: 'Name', newest: 'Newest' },
+  },
+})
+const headerResorted = extendCollectionView(headerSorted, {
+  change: { columns: { owner: { sort: 'name' } } },
+  remove: { sorts: ['newest'] },
+  add: {
+    sorts: ['owner'],
+    columns: [{ id: 'age', sort: 'owner' }],
+    labels: { columns: { age: 'Age' }, sorts: { owner: 'Owner' } },
+  },
+})
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a column sort must be a declared sort id
+defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title', sort: 'title' }], sorts: ['name'], labels: { columns: { title: 'Title' }, sorts: { name: 'Name' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a column with a hidden header cannot sort
+defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title', sort: 'name', headerHidden: true }], sorts: ['name'], labels: { columns: { title: 'Title' }, sorts: { name: 'Name' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error remove.sorts: a column header sorts by this one
+extendCollectionView(headerSorted, { remove: { sorts: ['name'] } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.columns sort takes sort ids only
+extendCollectionView(headerSorted, { change: { columns: { owner: { sort: 'nope' } } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error add.columns sort must name a sort that stays or one added
+extendCollectionView(headerSorted, { add: { columns: [{ id: 'age', sort: 'nope' }], labels: { columns: { age: 'Age' } } } })
+
+const reordered = defineCollectionView({
+  key: 'k',
+  record: { type: collectionViewType<Request>(), key: 'id', label: 'title' },
+  layouts: { datatable: true, list: true },
+  columns: [{ id: 'title' }],
+  reorder: true,
+  labels: { columns: { title: 'Title' } },
+})
+const reorder: CollectionViewAction<typeof reordered> = {
+  type: 'reorder',
+  id: '1',
+  fromIndex: 0,
+  toIndex: 2,
+  overId: '3',
+}
+const listless = extendCollectionView(reordered, {
+  remove: { layouts: ['list'] },
+})
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a definition without reorder reports no reorder action
+const unordered: CollectionViewAction<typeof headerSorted> = { type: 'reorder', id: '1', fromIndex: 0, toIndex: 2, overId: '3' }
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error reorder needs the datatable layout
+defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { list: true }, columns: [{ id: 'title' }], reorder: true, labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error reorder draws on the datatable only; remove the datagrid layout
+defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datagrid: true, datatable: true }, columns: [{ id: 'title' }], reorder: true, labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error remove.layouts: reorder draws on the datatable
+extendCollectionView(reordered, { remove: { layouts: ['datatable'] } })
+
+interface Task {
+  readonly id: string
+  readonly title: string
+  readonly subtasks?: readonly Task[]
+}
+
+const taskTree = defineCollectionView({
+  key: 'tasks',
+  record: {
+    type: collectionViewType<Task>(),
+    key: 'id',
+    label: 'title',
+    subRecords: { field: 'subtasks', hideable: true },
+  },
+  layouts: { datatable: true, list: true },
+  columns: [{ id: 'title' }],
+  defaults: { showSubRecords: false },
+  labels: { columns: { title: 'Title' } },
+})
+const expand: CollectionViewChangeOf<typeof taskTree> = {
+  type: 'expand',
+  id: 't1',
+  expanded: true,
+}
+const hideSubtasks: CollectionViewChangeOf<typeof taskTree> = {
+  type: 'showSubRecords',
+  showSubRecords: false,
+}
+const treeWithoutList = extendCollectionView(taskTree, {
+  remove: { layouts: ['list'] },
+})
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error record.subRecords.field must name a record field that holds a list of records
+defineCollectionView({ key: 'tasks', record: { type: collectionViewType<Task>(), key: 'id', label: 'title', subRecords: { field: 'title' } }, layouts: { datatable: true }, columns: [{ id: 'title' }], labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error sub-records need the datatable or the datagrid layout
+defineCollectionView({ key: 'tasks', record: { type: collectionViewType<Task>(), key: 'id', label: 'title', subRecords: { field: 'subtasks' } }, layouts: { list: true }, columns: [{ id: 'title' }], labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error reorder cannot combine with sub-records
+defineCollectionView({ key: 'tasks', record: { type: collectionViewType<Task>(), key: 'id', label: 'title', subRecords: { field: 'subtasks' } }, layouts: { datatable: true }, columns: [{ id: 'title' }], reorder: true, labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error remove.layouts: sub-records need the datatable or the datagrid layout
+extendCollectionView(taskTree, { remove: { layouts: ['datatable'] } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error pageSizes needs pagination
+defineCollectionView({ key: 'requests', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title' }], pageSizes: [10, 20], labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error pageSizes needs at least one size
+defineCollectionView({ key: 'requests', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title' }], pagination: true, pageSizes: [], labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error defaults.pageSize must be one of pageSizes
+defineCollectionView({ key: 'requests', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title' }], pagination: true, pageSizes: [10, 20], defaults: { pageSize: 30 }, labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error defaults.pageSize must be one of pageSizes, and this view declares none
+defineCollectionView({ key: 'requests', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title' }], pagination: true, defaults: { pageSize: 10 }, labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.defaults.pageSize must be one of pageSizes
+extendCollectionView(pagedView, { change: { defaults: { pageSize: 30 } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a page size change takes one of the declared page sizes
+const badPageSize: CollectionViewChangeOf<typeof pagedView> = { type: 'pageSize', pageSize: 30 }
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a view without pageSizes has no page size change
+const unpagedChange: CollectionViewChangeOf<View> = { type: 'pageSize', pageSize: 10 }
+
 // biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error the state takes filter ids only
 const badState: CollectionViewStateOf<View> = { ...initial, filters: { nope: 'x' } }
@@ -191,17 +360,29 @@ export {
   addedRun,
   badDensity,
   badEdit,
+  badPageSize,
   badRun,
   badSort,
   badState,
   clearFilters,
   compact,
   edit,
+  expand,
   generalChange,
   generalState,
+  headerResorted,
+  hideSubtasks,
   listChoice,
+  listless,
+  pagedSize,
+  reorder,
+  rowsPerPage,
   run,
   saved,
   sorted,
+  treeWithoutList,
   undeclaredGrid,
+  unordered,
+  unpagedChange,
+  unpagedSize,
 }

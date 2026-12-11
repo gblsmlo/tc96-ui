@@ -134,6 +134,9 @@ const DENSITY_CLASS: Record<CollectionDensity, string> = {
   medium: '[&_tbody_td]:h-11 [&_tbody_td]:py-1',
 }
 
+const ariaSortOf = (sorted: false | 'asc' | 'desc') =>
+  sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : undefined
+
 const columnMetaOf = <TData,>(column: {
   columnDef: { meta?: unknown }
 }): DataTableColumnMeta<TData> =>
@@ -295,6 +298,7 @@ export function DataTable<TData extends RowData>({
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
                   <TableHead
+                    aria-sort={ariaSortOf(header.column.getIsSorted())}
                     className={
                       cn(
                         resizable && 'relative',

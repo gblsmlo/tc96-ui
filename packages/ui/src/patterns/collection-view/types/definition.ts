@@ -22,6 +22,10 @@ export interface CollectionViewRecordInput {
   readonly key: string
   readonly label: string
   readonly openWhen?: CollectionViewWhen
+  readonly subRecords?: {
+    readonly field: string
+    readonly hideable?: boolean
+  }
 }
 
 export interface CollectionViewColumnInput {
@@ -30,6 +34,7 @@ export interface CollectionViewColumnInput {
   readonly grow?: boolean
   readonly headerHidden?: boolean
   readonly align?: 'end' | 'start'
+  readonly sort?: string
   readonly hideable?: boolean
   readonly loading?: 'avatar' | 'badge' | 'control' | 'none' | 'text' | 'title'
   readonly icon?: string
@@ -89,6 +94,16 @@ export interface CollectionViewSavedViewTexts {
   readonly update: string
 }
 
+export interface CollectionViewReorderTexts {
+  readonly cancel: string
+  readonly column: string
+  readonly drop: string
+  readonly handle: string
+  readonly instructions: string
+  readonly over: string
+  readonly start: string
+}
+
 export interface CollectionViewPluralText {
   readonly one: string
   readonly other: string
@@ -100,6 +115,7 @@ export interface CollectionViewTexts {
   readonly clearFilters: string
   readonly clearSelection: string
   readonly collapseGroup: string
+  readonly collapseRecord: string
   readonly create: string
   readonly densities: { readonly [K in CollectionViewDensity]: string }
   readonly density: string
@@ -111,6 +127,7 @@ export interface CollectionViewTexts {
   readonly errorDescription: string
   readonly errorTitle: string
   readonly expandGroup: string
+  readonly expandRecord: string
   readonly filterCount: string
   readonly filters: string
   readonly firstPage: string
@@ -124,9 +141,11 @@ export interface CollectionViewTexts {
   readonly openRecord: string
   readonly organizeBy: string
   readonly pageRange: string
+  readonly pageSize: string
   readonly pagination: string
   readonly previousPage: string
   readonly recordActions: string
+  readonly reorder: CollectionViewReorderTexts
   readonly reset: string
   readonly retry: string
   readonly savePreference: string
@@ -136,6 +155,7 @@ export interface CollectionViewTexts {
   readonly selectedCount: CollectionViewPluralText
   readonly selectionActions: string
   readonly showAllColumns: string
+  readonly showSubRecords: string
   readonly sortBy: string
   readonly sortDescending: string
   readonly title?: string
@@ -174,6 +194,8 @@ export interface CollectionViewDefaultsInput {
   readonly groupBy?: string | null
   readonly visibleColumns?: readonly string[]
   readonly density?: CollectionViewDensity
+  readonly pageSize?: number
+  readonly showSubRecords?: boolean
 }
 
 export interface CollectionViewInput {
@@ -194,9 +216,11 @@ export interface CollectionViewInput {
   readonly events?: { readonly [name: string]: CollectionViewType<unknown> }
   readonly create?: { readonly options?: readonly string[] }
   readonly pagination?: boolean
+  readonly pageSizes?: readonly number[]
   readonly selection?: boolean
   readonly savePreference?: boolean
   readonly density?: boolean
+  readonly reorder?: boolean
   readonly labels: CollectionViewLabelsInput
   readonly texts?: CollectionViewTextsInput
   readonly defaults?: CollectionViewDefaultsInput
@@ -231,6 +255,11 @@ export type CollectionViewColumnIds<D> = D extends { readonly columns: infer C }
   : never
 export type CollectionViewSortIds<D> = D extends { readonly sorts?: infer S }
   ? IdsOfList<S>
+  : never
+export type CollectionViewPageSizes<D> = D extends {
+  readonly pageSizes?: infer S
+}
+  ? ElementOf<S> & number
   : never
 export type CollectionViewFilterIds<D> = KeysOf<D, 'filters'>
 export type CollectionViewGroupIds<D> = KeysOf<D, 'groupings'>
