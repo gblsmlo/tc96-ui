@@ -229,6 +229,7 @@ export const RowMenuOffersWhatTheRecordAllows: Story = {
     await expect(
       menu.getAllByRole('menuitem').map((item) => item.textContent),
     ).toEqual(['Abrir', 'Baixar', 'Fixar', 'Visibilidade'])
+    await expect(menu.queryByRole('separator')).toBeNull()
     await closeMenu()
   },
   tags: ['!dev', '!autodocs'],
@@ -243,9 +244,12 @@ export const DeleteIsDestructive: Story = {
     await userEvent.click(
       canvas.getByRole('button', { name: `Ações de ${target.name}` }),
     )
-    await expect(
-      await screen.findByRole('menuitem', { name: 'Excluir' }),
-    ).toHaveAttribute('data-variant', 'destructive')
+    const remove = await screen.findByRole('menuitem', { name: 'Excluir' })
+    await expect(remove).toHaveAttribute('data-variant', 'destructive')
+    await expect(remove.previousElementSibling).toHaveAttribute(
+      'role',
+      'separator',
+    )
     await closeMenu()
     await expect(
       within(
