@@ -55,7 +55,6 @@ const columnPatchKeys = [
   'align',
   'grow',
   'headerHidden',
-  'hidden',
   'hideable',
   'icon',
   'loading',

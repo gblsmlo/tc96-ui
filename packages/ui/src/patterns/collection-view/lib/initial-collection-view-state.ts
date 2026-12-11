@@ -33,9 +33,7 @@ export function initialCollectionViewState<const D extends CollectionViewInput>(
     collapsedGroupIds: [],
     visibleColumns: defaults.visibleColumns
       ? [...defaults.visibleColumns]
-      : definition.columns
-          .filter((column) => !column.hidden)
-          .map((column) => column.id),
+      : definition.columns.map((column) => column.id),
     selectedIds: [],
     page: 1,
   }

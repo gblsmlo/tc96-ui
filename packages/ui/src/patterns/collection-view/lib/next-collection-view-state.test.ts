@@ -28,7 +28,7 @@ const definition = {
     { id: 'title' },
     { id: 'status' },
     { id: 'owner', hideable: true },
-    { id: 'office', hideable: true, hidden: true },
+    { id: 'office', hideable: true },
   ],
   sorts: ['newest', 'oldest'],
   filters: {
@@ -57,6 +57,7 @@ const definition = {
   defaults: {
     sort: { id: 'newest', direction: 'desc' },
     filters: { status: 'open' },
+    visibleColumns: ['title', 'status', 'owner'],
   },
   labels: {
     columns: {

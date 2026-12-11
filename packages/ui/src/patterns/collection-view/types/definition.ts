@@ -31,7 +31,6 @@ export interface CollectionViewColumnInput {
   readonly headerHidden?: boolean
   readonly align?: 'end' | 'start'
   readonly hideable?: boolean
-  readonly hidden?: boolean
   readonly loading?: 'avatar' | 'badge' | 'control' | 'none' | 'text' | 'title'
   readonly icon?: string
 }

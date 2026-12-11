@@ -29,7 +29,7 @@ const full = make({
   columns: [
     { id: 'title' },
     { id: 'status' },
-    { id: 'owner', hideable: true, hidden: true },
+    { id: 'owner', hideable: true },
     { id: 'office', hideable: true },
   ],
   sorts: ['newest'],
@@ -54,7 +54,7 @@ describe('initialCollectionViewState: fixed values', () => {
       filters: {},
       groupBy: null,
       collapsedGroupIds: [],
-      visibleColumns: ['title', 'status', 'office'],
+      visibleColumns: ['title', 'status', 'owner', 'office'],
       selectedIds: [],
       page: 1,
     })
@@ -177,10 +177,11 @@ describe('initialCollectionViewState: kanban grouping', () => {
 })
 
 describe('initialCollectionViewState: visible columns', () => {
-  test('are every column that is not hidden, in definition order', () => {
+  test('are every column, in definition order, without a default', () => {
     expect(initialCollectionViewState(full).visibleColumns).toEqual([
       'title',
       'status',
+      'owner',
       'office',
     ])
   })

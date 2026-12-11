@@ -34,7 +34,7 @@ const full = {
   columns: [
     { id: 'title' },
     { id: 'owner', hideable: true },
-    { id: 'amount', hideable: true, hidden: true },
+    { id: 'amount', hideable: true },
   ],
   sorts: ['newest', 'oldest'],
   filters: {
@@ -46,7 +46,10 @@ const full = {
     owner: { field: 'owner', options: 'people' },
   },
   savePreference: true,
-  defaults: { sort: { id: 'newest', direction: 'desc' } },
+  defaults: {
+    sort: { id: 'newest', direction: 'desc' },
+    visibleColumns: ['title', 'owner'],
+  },
   labels: {
     columns: { title: 'Title', owner: 'Owner', amount: 'Amount' },
     sorts: { newest: 'Newest', oldest: 'Oldest' },
