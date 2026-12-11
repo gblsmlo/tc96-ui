@@ -1,11 +1,8 @@
 import type {
   SupportPerson,
-  SupportRowAction,
   SupportRule,
   SupportSla,
   SupportTicket,
-  SupportTicketSort,
-  SupportView,
 } from '@tc96/ui/blocks/data/support'
 
 const sla = {
@@ -176,20 +173,6 @@ export const owners: SupportPerson[] = [
   { id: 'bianca', label: 'Bianca Torres' },
 ]
 
-export const ticketRowActions: SupportRowAction[] = [
-  { id: 'open', label: 'Abrir chamado' },
-  { id: 'escalate', label: 'Escalonar' },
-  { destructive: true, id: 'close', label: 'Encerrar' },
-]
-
-export const views: SupportView[] = [
-  { id: 'all', label: 'Todos os chamados' },
-  { id: 'mine', label: 'Meus chamados' },
-  { id: 'urgent', label: 'Urgentes' },
-]
-
-export const initialSort: SupportTicketSort = { direction: 'asc', key: 'sla' }
-
 import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 
 export const rules: SupportRule[] = [
@@ -270,10 +253,4 @@ export const rules: SupportRule[] = [
     name: 'Pedidos de reembolso',
     scope: { label: 'Financeiro', tone: 'success' },
   },
-]
-
-export const ruleRowActions: SupportRowAction[] = [
-  { id: 'edit', label: 'Editar regra' },
-  { id: 'duplicate', label: 'Duplicar' },
-  { destructive: true, id: 'delete', label: 'Excluir' },
 ]
