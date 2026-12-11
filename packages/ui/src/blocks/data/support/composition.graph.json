@@ -11,10 +11,6 @@
       "from": "@tc96/ui/patterns"
     },
     {
-      "id": "CollectionPagination",
-      "from": "@tc96/ui/patterns"
-    },
-    {
       "id": "Avatar",
       "from": "@tc96/ui/avatar"
     },
@@ -39,12 +35,6 @@
     {
       "parent": "Support",
       "child": "CollectionView",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Support",
-      "child": "CollectionPagination",
       "slot": "children",
       "cardinality": "one"
     },

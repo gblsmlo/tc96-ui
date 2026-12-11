@@ -26,7 +26,6 @@ import {
   SupportStatusCell,
   SupportTicketCell,
   SupportTicketsExport,
-  SupportTicketsPagination,
   SupportTicketsSearch,
 } from './support-tickets-cells'
 import { supportTicketsView } from './support-tickets-view'
@@ -55,7 +54,6 @@ export const supportTicketsParts = defineCollectionParts<
   },
   options: {},
   slots: {
-    footer: SupportTicketsPagination,
     toolbarEnd: SupportTicketsExport,
     toolbarStart: SupportTicketsSearch,
   },

@@ -53,10 +53,10 @@ export const supportTicketsView = defineCollectionView({
   },
   events: {
     export: collectionViewType<null>(),
-    pageSize: collectionViewType<number>(),
     search: collectionViewType<string>(),
   },
   create: {},
+  pagination: true,
   selection: true,
   savePreference: true,
   density: true,
@@ -95,7 +95,6 @@ export const supportTicketsView = defineCollectionView({
     loading: 'Carregando chamados',
     pagination: 'Paginação da tabela',
     retry: 'Tentar novamente',
-    rowsPerPage: 'Linhas por página',
     savePreference: 'Salvar visão',
     savedViews: {
       create: 'Criar nova view',

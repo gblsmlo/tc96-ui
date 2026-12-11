@@ -1,18 +1,13 @@
 'use client'
 
 import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
-import {
-  type CollectionViewChangeOf,
-  type CollectionViewInput,
-  initialCollectionViewState,
-  nextCollectionViewState,
-} from '@tc96/ui/patterns/collection-view/core'
+import type { CollectionViewInput } from '@tc96/ui/patterns/collection-view/core'
 import type {
   CollectionViewParts,
   CollectionViewProps,
 } from '@tc96/ui/patterns/collection-view/parts'
-import { type ReactNode, useMemo, useRef, useState } from 'react'
-import { defaultSupportPageSizeOptions, supportRuleRowsOf } from './options'
+import { type ReactNode, useMemo } from 'react'
+import { supportRuleRowsOf } from './options'
 import { supportParts } from './support-parts'
 import type { supportRulesView } from './support-rules-view'
 import type { supportTicketsView } from './support-tickets-view'
@@ -65,8 +60,6 @@ export type SupportTicketsProps<
   search?: string
   /** The people Atribuir responsável offers on the selected tickets. */
   owners?: readonly SupportPerson[]
-  /** The page sizes Linhas por página offers; a pick reports the `pageSize` event. */
-  pageSizeOptions?: readonly number[]
 }
 
 export type SupportRulesProps<
@@ -89,71 +82,20 @@ export type SupportProps<
 
 const noOwners: readonly SupportPerson[] = []
 
-type TicketsChange = CollectionViewChangeOf<typeof supportTicketsView>
-
-// The pagination row is a footer slot, which reports actions only; holding the state here lets its page buttons report a `page` change.
-function useTicketsState({
-  defaultState,
-  definition,
-  onStateChange,
-  state,
-}: Pick<SupportTicketsProps, 'defaultState' | 'onStateChange' | 'state'> & {
-  definition: typeof supportTicketsView
-}) {
-  const [stored, setStored] = useState(() => ({
-    ...initialCollectionViewState(definition),
-    ...defaultState,
-  }))
-  const current = state ?? stored
-  const latest = useRef(current)
-  latest.current = current
-  const apply = (change: TicketsChange) => {
-    const previous = latest.current
-    const next = nextCollectionViewState(definition, previous, change)
-    if (next === previous) return
-    if (state === undefined) {
-      latest.current = next
-      setStored(next)
-    }
-    onStateChange?.(next, change)
-  }
-  return { apply, state: current }
-}
-
 function SupportTickets({
   catalogs,
   context,
-  defaultState,
   definition,
-  onStateChange,
   owners = noOwners,
-  pageCount,
-  pageSize,
-  pageSizeOptions = defaultSupportPageSizeOptions,
   parts,
   search,
-  state,
-  total,
   ...rest
 }: SupportTicketsProps) {
-  const activeDefinition = definition ?? supportViews.tickets
-  const held = useTicketsState({
-    defaultState,
-    definition: activeDefinition,
-    onStateChange,
-    state,
-  })
   const base = parts ?? supportParts.tickets
-  const pagination =
-    pageCount === undefined
-      ? undefined
-      : {
-          onPageChange: (page: number) => held.apply({ page, type: 'page' }),
-          pageCount,
-          pageSize: pageSize ?? pageSizeOptions[0] ?? 10,
-          pageSizeOptions,
-          total,
-        }
+  const mountedParts = useMemo(
+    () => ({ ...base, options: { ...base.options, search } }),
+    [base, search],
+  )
   const ownerOptions = useMemo(
     () => owners.map(({ id, imageUrl, label }) => ({ id, imageUrl, label })),
     [owners],
@@ -163,10 +105,8 @@ function SupportTickets({
       key={context}
       {...rest}
       catalogs={{ ...catalogs, owners: ownerOptions }}
-      definition={activeDefinition}
-      onStateChange={(_, change) => held.apply(change)}
-      parts={{ ...base, options: { ...base.options, pagination, search } }}
-      state={held.state}
+      definition={definition ?? supportViews.tickets}
+      parts={mountedParts}
     />
   )
 }

@@ -20,7 +20,6 @@ const meta = {
     owners,
     pageCount: Math.ceil(tickets.length / pageSize),
     pageSize,
-    pageSizeOptions: [6, 12, 24],
     records: tickets.slice(0, pageSize),
     search: '',
     total: tickets.length,
@@ -217,7 +216,7 @@ export const SearchReportsTheEvent: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const PaginationReportsPageAndPageSize: Story = {
+export const PaginationReportsThePage: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByText('1–6 de 11')).toBeVisible()
@@ -230,20 +229,6 @@ export const PaginationReportsPageAndPageSize: Story = {
       { page: 2, type: 'page' },
     )
     await expect(args.onAction).not.toHaveBeenCalled()
-    await userEvent.click(
-      canvas.getByRole('combobox', { name: 'Linhas por página' }),
-    )
-    await userEvent.click(await screen.findByRole('option', { name: '12' }))
-    await expect(args.onStateChange).toHaveBeenLastCalledWith(
-      expect.objectContaining({ page: 1 }),
-      { page: 1, type: 'page' },
-    )
-    await expect(args.onAction).toHaveBeenCalledOnce()
-    await expect(args.onAction).toHaveBeenCalledWith({
-      event: 'pageSize',
-      payload: 12,
-      type: 'event',
-    })
   },
   tags: ['!dev', '!autodocs'],
 }

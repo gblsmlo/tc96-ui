@@ -80,24 +80,9 @@ export interface SupportRuleRow extends SupportRule {
   readonly position: number
 }
 
-export interface SupportTicketsPagination {
-  /** The pages of the filtered tickets. */
-  readonly pageCount: number
-  /** The rows per page; Linhas por página shows it. */
-  readonly pageSize: number
-  /** The page sizes Linhas por página offers. */
-  readonly pageSizeOptions: readonly number[]
-  /** The filtered tickets across every page. */
-  readonly total?: number
-  /** Reports the page a pager button picks as a `page` state change. */
-  readonly onPageChange: (page: number) => void
-}
-
 export interface SupportTicketsPartsOptions {
   /** The search text the search field shows; without it the toolbar has no search field. */
   readonly search?: string
-  /** The pagination row below the table; without it there is none. */
-  readonly pagination?: SupportTicketsPagination
 }
 
 export interface SupportRulesPartsOptions {

@@ -10,7 +10,6 @@ import { Button } from '@tc96/ui/button'
 import { getInitials } from '@tc96/ui/helpers/initials'
 import { Input } from '@tc96/ui/input'
 import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
-import { CollectionPagination } from '@tc96/ui/patterns/collection-pagination/components/collection-pagination'
 import type {
   CollectionViewCellProps,
   CollectionViewSlotProps,
@@ -207,33 +206,5 @@ export function SupportTicketsExport({
       <DownloadSimpleIcon aria-hidden="true" />
       {texts.export}
     </ToolbarButton>
-  )
-}
-
-/** The pagination row below the table, drawn only when `options.pagination` is set: Linhas por página reports the `pageSize` event, after a `page` change back to the first page when another page is on screen; a page button reports a `page` change. */
-export function SupportTicketsPagination({
-  options: { pagination },
-  report,
-  state,
-  texts,
-}: SupportTicketsSlotProps) {
-  if (pagination === undefined) return null
-  const { onPageChange } = pagination
-  return (
-    <CollectionPagination
-      data-slot="support-pagination"
-      label={texts.pagination}
-      onPageChange={onPageChange}
-      onPageSizeChange={(size) => {
-        if (state.page !== 1) onPageChange(1)
-        report({ event: 'pageSize', payload: size, type: 'event' })
-      }}
-      page={state.page}
-      pageCount={pagination.pageCount}
-      pageSize={pagination.pageSize}
-      pageSizeLabel={texts.rowsPerPage}
-      pageSizeOptions={pagination.pageSizeOptions}
-      total={pagination.total}
-    />
   )
 }
