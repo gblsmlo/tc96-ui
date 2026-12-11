@@ -67,6 +67,7 @@ const state: CollectionViewState = {
   visibleColumns: ['title'],
   selectedIds: [],
   page: 1,
+  pageSize: null,
   density: 'medium',
   expandedIds: [],
   showSubRecords: true,

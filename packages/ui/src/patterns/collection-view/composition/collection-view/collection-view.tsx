@@ -166,7 +166,6 @@ export function CollectionView<
     onAction,
     onStateChange,
     pageCount,
-    pageSize,
     pending = false,
     records,
     savedViewModified = false,
@@ -184,8 +183,13 @@ export function CollectionView<
     records: recordParts,
     slots: partSlots,
   } = props.parts as unknown as LooseParts<D, TOptions>
-  const { actions: handlers, calendar } = props as unknown as {
+  const {
+    actions: handlers,
+    calendar,
+    pageSize,
+  } = props as unknown as {
     actions?: AddedActionHandlers
+    pageSize?: number
     calendar?: Omit<
       CollectionCalendarViewProps<CollectionViewRow<D>>,
       'renderRecord'
@@ -906,7 +910,7 @@ export function CollectionView<
                 onChange={apply}
                 page={current.page}
                 pageCount={drawnLayout === 'kanban' ? undefined : pageCount}
-                pageSize={pageSize}
+                pageSize={current.pageSize ?? pageSize}
                 slot={renderSlot('footer')}
                 texts={texts}
                 total={total}

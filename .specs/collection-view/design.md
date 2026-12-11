@@ -838,7 +838,7 @@ As regras 1 a 7, a tabela 7.3 e, na regra 8, tudo exceto o `max` são proposta d
 
 1. Um gesto chama `onStateChange(next, change)` no máximo uma vez e `onAction(action)` no máximo uma vez; quando chama os dois, o estado vem primeiro. `change` nomeia o que o usuário fez; `next` é o estado seguinte inteiro e pode diferir em mais de um campo. `run.action` exclui as ações que o consumidor acrescentou com `extendCollectionView`: essas vão ao handler `actions[id]({ ids, choice })` do componente, nunca a `onAction`. A regra vale do mesmo jeito: um gesto reporta no máximo uma ação, em um canal só.
 2. `next` é sempre `nextCollectionViewState(definition, state, change)`. O componente nunca reporta a partir de um efeito, na montagem, nem por um gesto que não muda nada (escolher a ordenação já ativa).
-3. A página volta para 1 em `view`, `savedView`, `sort`, `filter`, `clearFilters`, `resetSettings`, `search` e `groupBy` (skill `collection.md`, "Page reset"). `layout` mantém view, filtros, ordenação, busca, seleção e página ("trocar de layout mantém os filtros", #758).
+3. A página volta para 1 em `view`, `savedView`, `sort`, `filter`, `clearFilters`, `resetSettings`, `search`, `groupBy` e `pageSize` (skill `collection.md`, "Page reset"). `layout` mantém view, filtros, ordenação, busca, seleção e página ("trocar de layout mantém os filtros", #758).
 4. Um valor de filtro que as opções não oferecem mais em `next` é descartado (no `multiple`, saem os ids não oferecidos). Assim "trocar a categoria limpa o filtro de tipo" (#756; hoje `inbox.tsx:135-139`) vira regra da definição, sem código só do Inbox: as opções de tipo do Inbox são dado, `kind: { options: { by: 'view', map: inboxKindsByCategory } }`, e a regra lê `options.by` e `options.map`. Um filtro cujas opções estão vazias (catálogo ainda carregando) mantém o valor.
 5. Trocar para `kanban` sem um `groupBy` movível define `groupBy` como `layouts.kanban.groupBy`. Mudar `groupBy` esvazia `collapsedGroupIds`.
 6. **Seleção depois de uma ação de seleção: limpa.** Toda ação de seleção limpa a seleção e depois reporta: `onStateChange(next, { type: 'select', selectedIds: [], cause: 'action' })` e em seguida `onAction({ type: 'run', ... })`. É o comportamento de hoje nos três pilotos: o Inbox chama `clearSelection()` antes de `onOpen` e `onMarkRead` (`inbox-selection-actions.tsx:36,51`); Documents e Tasks embrulham cada item em `apply`, que chama `onDone()` antes do relatório (`documents-selection-actions.tsx:41-46`, `tasks-selection-actions.tsx:50-55`).
@@ -862,7 +862,7 @@ Gestos das toolbars, dos view switchers, das barras de ações e das áreas de r
 | 9 | Escolher um valor de filtro único (Inbox Lidas, Motivo, Recebidas; Documents criador; Tasks Status, Prioridade, Responsável, Tipo) | inbox, documents, tasks | `filter` | filters[id]; página 1 | nenhuma |
 | 10 | Alternar um valor de um filtro múltiplo (Documents Tipo) | documents | `filter` (o valor é o array seguinte) | filters.type; página 1 | nenhuma |
 | 11 | Limpar filtros (motivo do menu `clear`) | inbox, documents, tasks | `clearFilters` | filters → `{}`; página 1 | nenhuma |
-| 12 | Redefinir (motivo do menu `reset`) | inbox, documents, tasks | `resetSettings` | sort, filters, groupBy, visibleColumns, density → padrões da definição; página 1 | nenhuma |
+| 12 | Redefinir (motivo do menu `reset`) | inbox, documents, tasks | `resetSettings` | sort, filters, groupBy, visibleColumns, density, pageSize → padrões da definição; página 1 | nenhuma |
 | 13 | Escolher um agrupamento em Agrupar | documents, tasks | `groupBy` | groupBy; collapsedGroupIds `[]`; página 1 | nenhuma |
 | 14 | Recolher ou expandir o cabeçalho de um grupo | documents, tasks | `collapseGroup` | collapsedGroupIds | nenhuma |
 | 15 | Alternar uma coluna em Colunas exibidas, ou Mostrar todas (motivo `showAll`) | tasks | `visibleColumns` | visibleColumns | nenhuma |
@@ -886,8 +886,9 @@ Gestos das toolbars, dos view switchers, das barras de ações e das áreas de r
 | 33 | Soltar uma linha em outra posição, pela alça ou pelo teclado (espaço, setas, espaço; Esc cancela sem relatar), com `reorder: true` (#769) | support | nenhuma | — | `reorder` com `id`, `fromIndex`, `toIndex` e `overId` (seção 8.2) |
 | 34 | Expandir ou recolher uma linha com sub-registros (#769) | projects | `expand` | expandedIds; página, seleção e o resto mantidos | nenhuma |
 | 35 | Alternar "Mostrar sub-registros" no menu de exibição (item `subRecords`, só nas abas tabela e data grid, com `subRecords.hideable`) (#769) | projects | `showSubRecords` | showSubRecords; página, seleção e expandedIds mantidos | nenhuma |
+| 36 | Escolher um tamanho em "Linhas por página" no rodapé, com `pageSizes` (#769, seção 8.3) | marketing, projects, support, team | `pageSize` | pageSize; página 1 | nenhuma |
 
-Gestos que tocam dois campos, os que o contrato cita: o #1 (view, página e filtro de tipo), o #6 (o layout mantém os filtros) e o #9 (o filtro reinicia a página). Hoje o #11 dispara um callback por filtro ativo (`inbox-toolbar.tsx:113-128`; `tasks-toolbar.tsx:368-409` chama cada `on*FilterChange` que difere); passa a ser uma mudança só. Os gestos #20 a #22 são os únicos que usam os dois canais, o estado primeiro. `resetSettings` (#12) devolve também `showSubRecords` ao padrão e mantém `expandedIds`.
+Gestos que tocam dois campos, os que o contrato cita: o #1 (view, página e filtro de tipo), o #6 (o layout mantém os filtros) e o #9 (o filtro reinicia a página). Hoje o #11 dispara um callback por filtro ativo (`inbox-toolbar.tsx:113-128`; `tasks-toolbar.tsx:368-409` chama cada `on*FilterChange` que difere); passa a ser uma mudança só. Os gestos #20 a #22 são os únicos que usam os dois canais, o estado primeiro. `resetSettings` (#12) devolve também `showSubRecords` e `pageSize` ao padrão e mantém `expandedIds`.
 
 ## 8. Pontos de extensão: o mapa de partes (R5)
 
@@ -1039,6 +1040,59 @@ interface CollectionViewDefaultsInput {
 | sub-registros | `record.subRecords`, `defaults.showSubRecords`, `texts.expandRecord`, `texts.collapseRecord`, `texts.showSubRecords` | `expandedIds`, `showSubRecords` | — | `onStateChange` `expand` e `showSubRecords` |
 
 As stories `Patterns/CollectionView/HeaderSort`, `TableGroup`, `Reorder` e `SubRecords` mostram cada gesto com o seu relato.
+
+### 8.3 Linhas por página (#769)
+
+Decisão do dono, 2026-12-11 (PR #815): o rodapé ganha o seletor "Linhas por página", com `pageSize` no estado do pattern, como a densidade entrou: o tamanho no estado, um padrão em `defaults`, as opções declaradas na definição, uma mudança `{ type: 'pageSize', pageSize }` que também volta `page` para 1, o texto do rótulo, o seletor só quando a definição declara as opções, e `savePreference` e `resetSettings` tratando o tamanho como a densidade. Team, Marketing, Support e Projects mostram o seletor hoje, pelo `DataGridPagination` de `data-grid` (`team.tsx:154-156`, `marketing.tsx:176-178`, `support-tickets.tsx:322-324`, `projects-queue.tsx:159-161`). O dono recusou tirar a página e o tamanho do estado para um slot do rodapé (PR #816). Os nomes e as regras de tipo abaixo são proposta do arquiteto (proposed).
+
+```ts
+interface CollectionViewInput {
+  // ...
+  readonly pagination?: boolean
+  readonly pageSizes?: readonly number[] // as opções do seletor; pede `pagination: true`
+}
+
+interface CollectionViewDefaultsInput {
+  // ...
+  readonly pageSize?: number // um de `pageSizes`; sem ele, o primeiro
+}
+
+type CollectionViewPageSizes<D> = D extends { readonly pageSizes?: infer S } ? ElementOf<S> & number : never
+
+interface CollectionViewIds {
+  // ...
+  pageSize: number | null
+}
+
+interface CollectionViewIdsOf<D> {
+  // ...
+  pageSize: [CollectionViewPageSizes<D>] extends [never] ? null : CollectionViewPageSizes<D>
+}
+
+interface CollectionViewState<TIds> {
+  // ...
+  pageSize: TIds['pageSize']
+}
+
+type CollectionViewChange<TIds> =
+  // ...
+  | (TIds['pageSize'] extends null ? never : { type: 'pageSize'; pageSize: Exclude<TIds['pageSize'], null> })
+
+interface CollectionViewTexts {
+  // ...
+  readonly pageSize: string // `collection.pageSize`: "Linhas por página" / "Rows per page"
+}
+```
+
+- Com `pageSizes: [10, 20, 50]`, `state.pageSize` é `10 | 20 | 50` e começa em `defaults.pageSize` ou no primeiro tamanho. Sem `pageSizes`, `state.pageSize` é `null` e a mudança `pageSize` não existe no tipo.
+- Escolher um tamanho reporta `onStateChange(next, { type: 'pageSize', pageSize })` uma vez, e nenhuma ação; `next` tem o tamanho, a página 1 e a seleção vazia (seção 7.2, "a seleção é uma página"). É o `DataGridPagination` de hoje, que também volta à primeira página (`data-grid-pagination.tsx`, `setPageIndex(0)`). O tamanho que já está na tela, ou um que a definição não oferece, não muda nada.
+- O seletor aparece só com `pageSizes`, e o rodapé só existe com `pagination: true` e `pageCount`. O rodapé é o `CollectionPagination` que o `DataGridPagination` dos quatro domínios já desenha: o rótulo e o `Select` à esquerda, o recorte e os botões à direita. Sem `pageSizes`, o rodapé fica como era.
+- O consumidor busca a página com `state.page` e `state.pageSize`. Com `pageSizes`, a prop `pageSize` do `CollectionView` é `never`, e o recorte do rodapé (`21–30 de 45`) lê `state.pageSize`; sem `pageSizes`, a prop continua sendo o tamanho do recorte.
+- `savePreference` leva `pageSize` no estado, e `resetSettings` o devolve ao padrão. O seletor fica fora do menu Exibição, e o menu só habilita "Redefinir" e "Salvar preferência" quando o próprio valor difere dos padrões (`isViewSettingsModified`). Por isso `ViewSettingsMenu` ganhou a prop opcional `modifiedOutside`, e o pattern a passa quando `state.pageSize` difere do padrão: os dois itens se habilitam como depois de uma troca de densidade.
+- Tipo: `pageSizes needs pagination`, `pageSizes needs at least one size` e `defaults.pageSize must be one of pageSizes`. No `extend`, `change.defaults.pageSize` só aceita um de `pageSizes`. A execução confere as mesmas regras em `defineCollectionView`, e também tamanhos inteiros positivos e sem repetição.
+- Fato do código: Team e Marketing juntam às opções o `pageSize` que recebem (`pageSizeChoices`, `shared/table/table-state.ts:26-31`); Support e Projects não. No pattern o tamanho é sempre um de `pageSizes`, então um domínio que aceita um tamanho fora da lista o junta a `pageSizes` na própria definição.
+
+A story `Patterns/CollectionView/PageSize` mostra a troca (uma mudança, página 1), "Salvar preferência" com o tamanho e "Redefinir" de volta ao padrão.
 
 ## 9. Mudar um domínio instalado sem editá-lo
 
@@ -1243,7 +1297,7 @@ Decisão do dono, 2026-12-10 (#761): o formato congela só os membros que a tela
 
 `columns.hidden` também saiu (decisão do dono, 2026-12-10 (#761)), mas não volta: `defaults.visibleColumns` diz as colunas visíveis de início.
 
-Já voltaram: `layouts.calendar` com #763; `density` (o membro da definição, `state.density`, a mudança `density` e `defaults.density`) e `layouts.datagrid` (e o seu nome em `texts.layouts`) com #770, como o bloco da seção 5.1 os escreve. A diferença é o nome da união: o código a declara como `CollectionViewDensity` em `types/definition.ts`, com os mesmos três valores de `CollectionDensity`, porque `core.ts` não alcança arquivo fora da própria pasta (`core.test.ts`). `texts.density` (o nome do item) e `texts.densities` (o nome de cada altura) entraram com ela. `columns.sort` não voltou em #770: o pedido de #770 não o inclui. Voltou com #769, como o bloco da seção 5.1 o escreve: o id de uma ordenação de `sorts`, desenhado como o botão do cabeçalho (seção 8.2).
+Já voltaram: `layouts.calendar` com #763; `density` (o membro da definição, `state.density`, a mudança `density` e `defaults.density`) e `layouts.datagrid` (e o seu nome em `texts.layouts`) com #770, como o bloco da seção 5.1 os escreve. A diferença é o nome da união: o código a declara como `CollectionViewDensity` em `types/definition.ts`, com os mesmos três valores de `CollectionDensity`, porque `core.ts` não alcança arquivo fora da própria pasta (`core.test.ts`). `texts.density` (o nome do item) e `texts.densities` (o nome de cada altura) entraram com ela. `columns.sort` não voltou em #770: o pedido de #770 não o inclui. Voltou com #769, como o bloco da seção 5.1 o escreve: o id de uma ordenação de `sorts`, desenhado como o botão do cabeçalho (seção 8.2). Também com #769 entraram `pageSizes`, `defaults.pageSize`, `state.pageSize`, a mudança `pageSize` e `texts.pageSize` (seção 8.3).
 
 ## 11. A definição do Inbox, o mapa de partes e a tela de um consumidor (R7, R14)
 
@@ -1479,7 +1533,7 @@ Onde cada outro comportamento do Inbox aparece (proposed):
 | abrir | `record.openWhen`, ação `open` |
 | marcar como lida | ação `markRead` e `edit` `read` na linha |
 | seleção | `selection: true` |
-| paginação | `pagination: true`, `pageCount`, `pageSize`, `total` |
+| paginação | `pagination: true`, `pageCount`, `pageSize`, `total` (sem `pageSizes`, então sem o seletor "Linhas por página", seção 8.3) |
 | erro ao marcar | prop `markError` do componente `Inbox`, desenhada no slot `footer` |
 | estados de carga | `pending`, `error` e `retry` |
 | ícones de categoria | `parts.icons` |
@@ -1500,11 +1554,11 @@ Os layouts são os de hoje, da tabela 2.1. Os contextos ficam dentro do seu dom�
 | legal | 7: seis com datatable e kanban; publications só datatable (`legal-collection.tsx:175-180`) | datatable, kanban | definições por contexto; `records.kanban`; `move` (estágio, responsável); criar por tipo (`create.options`); ação de seleção Desarquivar (na definição); diálogo de registro companheiro (`manifest.ts:425`) aberto pelo consumidor em `open` | #764, #763 |
 | finance | 5 | datatable | definições por contexto; células com `edit` (vencimento, valor, status); ações de linha e de seleção (na definição); `slots.beforeRecords` (aviso); `slots.toolbarEnd` (Exportar); diálogo de registro companheiro (`manifest.ts:424`) | #764 |
 | inventory | 1 | datatable (hoje no data grid, `shared/table`) | células numéricas editáveis com rascunhos; `slots.footer` | #770 (células editáveis, densidade, data grid) |
-| marketing | 1 | datatable (data grid) | células de métrica, sparkline; ações de linha (na definição); `slots.toolbarEnd` (Exportar) | #770 |
+| marketing | 1 | datatable (data grid) | células de métrica, sparkline; ações de linha (na definição); `slots.toolbarEnd` (Exportar); `pageSizes: [10, 20, 50]` | #770, #769 |
 | revenue | 2: renewals, regions | datatable (data grid) | renewals: células, views salvas, `slots.toolbarEnd` (condições), `columns.sort`; regions: linhas de agrupamento com `slots.tableGroup` (subtotais por coluna), sem paginação, sem ordenação | #764, #770, #769 |
-| support | 2: tickets, rules | datatable (data grid) | tickets: células (SLA), views salvas, busca; rules: células, `reorder: true` e `texts.reorder` com o texto "regra" | #764, #770, #769 |
-| team | 1 | datatable (data grid) | células de pilha de avatares e anel de progresso; salvar preferência; densidade | #770 |
-| projects | 2: queue (datatable), tasks (datatable, kanban) | datatable, kanban | queue: células, densidade, `columns.sort`, `record.subRecords` (`field: 'subtasks'`, `hideable: true`) e `texts.expandRecord`, `collapseRecord`, `showSubRecords`; tasks: células com `edit`, agrupamento, `records.kanban`, busca, e `parts.selection` trocada para a seleção só de nível superior (decisão do dono) | #764, #763, #770 (células editáveis), #769 |
+| support | 2: tickets, rules | datatable (data grid) | tickets: células (SLA), views salvas, busca, `pageSizes: [10, 20, 50]`; rules: células, `reorder: true` e `texts.reorder` com o texto "regra" | #764, #770, #769 |
+| team | 1 | datatable (data grid) | células de pilha de avatares e anel de progresso; salvar preferência; densidade; `pageSizes: [10, 20, 50]` | #770, #769 |
+| projects | 2: queue (datatable), tasks (datatable, kanban) | datatable, kanban | queue: células, densidade, `pageSizes: [5, 10, 20]`, `columns.sort`, `record.subRecords` (`field: 'subtasks'`, `hideable: true`) e `texts.expandRecord`, `collapseRecord`, `showSubRecords`; tasks: células com `edit`, agrupamento, `records.kanban`, busca, e `parts.selection` trocada para a seleção só de nível superior (decisão do dono) | #764, #763, #770 (células editáveis), #769 |
 
 **Contextos.** Decisão do dono, 2026-12-10 (#762), para #764: "Definição própria". Cada contexto é um `defineCollectionView` com registro, colunas e filtros próprios, e o domínio exporta uma definição por contexto e um mapa delas (`legalViews = { matters: legalMattersView, … }`). O resto desta nota é proposta do arquiteto (proposed), feita na story `Patterns/CollectionView/Contexts` (#764):
 
@@ -1634,6 +1688,8 @@ Dos nomes do primeiro rascunho, só existiam `CollectionViewStatusProps`, `Colle
 | `remove` de algo que outra parte usa (filtro de que outro depende, ordenação de um cabeçalho ou do `defaults.sort`, agrupamento do kanban) | erro de tipo, e erro lançado em tempo de execução |
 | ids duplicados numa definição, `max` com `on: ['row']`, remover todos os layouts, uma coluna `drag` com `reorder: true` | erro lançado em tempo de execução, só |
 | `reorder` sem `datatable` ou com `datagrid` ou com `record.subRecords`; `record.subRecords` sem tabela; `columns[i].sort` que não é uma ordenação ou com `headerHidden` (#769) | erro de tipo, e erro lançado em tempo de execução |
+| `pageSizes` sem `pagination: true` ou vazio; `defaults.pageSize` fora de `pageSizes` (#769) | erro de tipo, e erro lançado em tempo de execução |
+| um tamanho de `pageSizes` que não é inteiro positivo, ou repetido | erro lançado em tempo de execução, só |
 | carga que falha | `error` mais `onAction({ type: 'retry' })` |
 | mutação que falha | conteúdo no slot `footer` ou `beforeRecords`, posto pelo componente de domínio ou pelo consumidor (no Inbox, a prop `markError`) |
 
