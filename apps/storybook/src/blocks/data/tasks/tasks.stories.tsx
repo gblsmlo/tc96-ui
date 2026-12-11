@@ -369,6 +369,32 @@ export const SelectionRunsStatusChoice: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const SelectionRunsNoProjectChoice: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: `Selecionar ${firstTask.title}` }),
+    )
+    const actions = within(
+      await canvas.findByRole('toolbar', {
+        name: 'Ações das tarefas selecionadas',
+      }),
+    )
+    await userEvent.click(actions.getByRole('button', { name: 'Projeto' }))
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Sem projeto' }),
+    )
+    await expect(args.onAction).toHaveBeenCalledTimes(1)
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      action: 'kind',
+      choice: 'none',
+      ids: [firstTask.id],
+      type: 'run',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 export const Reloading: Story = {
   parameters: { a11y: reloadingA11y },
   args: {
