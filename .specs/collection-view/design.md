@@ -120,6 +120,8 @@ A definição (`defineCollectionView`, em `core.ts`) não importa React. O mapa 
 
 ### 5.1 O formato
 
+O bloco abaixo é o formato desenhado em #747. #761 o congelou com as remoções e o acréscimo das seções 10.1 a 10.4; o código (`patterns/collection-view/types/*.ts`) é a fonte do formato congelado.
+
 Os dois blocos abaixo são o formato público de `core.ts` e de `parts.ts`; as seções 6, 7 e 9 apontam para eles e não repetem cópias parciais. O componente `CollectionView` não está nos blocos: vive em `composition/collection-view/collection-view.tsx` (seção 14.1).
 
 Compilou sem erro (`bunx tsc --noEmit --strict`, TypeScript 6.0.3 do `node_modules` do repositório) num projeto de rascunho fora do repositório, com a mesma estrutura de pastas (`packages/ui/src/patterns/...`, `packages/ui/src/blocks/data/inbox/...`, `app/`, `tests/`) e `paths` no `tsconfig.json` para `@tc96/ui/patterns/*`, `@tc96/ui/blocks/inbox` e `@tc96/ui/blocks/*`, de modo que os arquivos compilam com os mesmos especificadores de import que este documento mostra. Eram stubs, com os nomes e tipos finais mas sem corpo real: `blocks/data/inbox/types.ts`, `inbox-options.ts`, `inbox-cells.tsx` e `index.ts`; `patterns/collection-view/composition/collection-view/collection-view.tsx` (um `declare function CollectionView`); `patterns/collection/types/layout.ts` (arquivo que #749 cria; no rascunho, as duas uniões de `collection/types/collection.ts:4-11`); e `app/icons.tsx`, `app/inbox-queries.ts` e `app/viewer.ts` (`types.ts` e `inbox-options.ts` são as versões sem React para as quais este design os move: `Icon` e o import do Phosphor saem deles para `inbox-parts.tsx`); todo o resto, inclusive os quatro arquivos do Inbox da seção 11, `core.ts`, `parts.ts` e os tipos reais de `@phosphor-icons/react`, é o que compilou.
@@ -999,7 +1001,9 @@ Editar a cópia instalada continua possível (ADR 0001: o consumidor é dono dos
 
 **Regra (#747):** uma opção entra na definição só quando três ou mais domínios a repetem; qualquer outra passa por uma célula, um renderizador de registro, um slot ou um evento do mapa de partes.
 
-**Método:** presença de um token em `packages/ui/src/blocks/data/<domain>` (pastas `shared` excluídas), por `grep -rl -e "<token>" --include='*.ts' --include='*.tsx' . | sed 's|^\./||' | cut -d/ -f1 | grep -v '^shared$' | sort -u`, rodado no worktree, mais os fatos da tabela 2.1. A presença de um token é um indicador grosso: conta o domínio que cita um nome, não o que usa o comportamento. #761 recontará nos domínios já movidos.
+**Método:** presença de um token em `packages/ui/src/blocks/data/<domain>` (pastas `shared` excluídas), por `grep -rl -e "<token>" --include='*.ts' --include='*.tsx' . | sed 's|^\./||' | cut -d/ -f1 | grep -v '^shared$' | sort -u`, rodado no worktree, mais os fatos da tabela 2.1. A presença de um token é um indicador grosso: conta o domínio que cita um nome, não o que usa o comportamento.
+
+**Recontagem (#761):** nos três domínios já movidos (inbox, documents, tasks) a contagem leu o que cada definição declara e o que o pattern desenha (um arquivo que não é teste em `collection-view/{lib,components,composition}` lê o membro); um domínio planejado conta só onde a seção 10.1 ou a 12 o nomeia. O dono aceitou cada recomendação da recontagem (#761): o formato congela só o que a tela desenha (seção 10.4), `labels.anyValue` entra (10.1), `filters.options` `{ by, map }` e as decisões do dono passam pela tabela 10.3, `columns.hidden` sai e `create.options` fica.
 
 ### 10.1 Opções mantidas (cada uma com três ou mais domínios)
 
@@ -1009,21 +1013,20 @@ Cada linha é o membro de dado de uma opção que já existia; as contagens não
 | --- | --- |
 | `record.key`, `record.label` | os 13 (`getRowId\|getKey`) |
 | `record.openWhen` | documents, finance, inbox (`getRowCanOpen\|canOpen`) |
-| `layouts` (uma opção só: quais layouts um domínio oferece) | os 13. As chaves não são opções: são os seis patterns de layout que o repositório já entrega (`CollectionLayout`, `collection/types/collection.ts:5-11`), então a regra de corte não se aplica por chave. Uso de hoje por chave: datatable 13, datagrid 6 (#770), kanban 4, list 3, gallery 1 (documents), calendar 1 (agenda). O que uma chave carrega (registro da lista, registro da galeria, cartão do kanban, item do calendário) vai ao mapa de partes (`parts.records`) |
+| `layouts` (uma opção só: quais layouts um domínio oferece) | os 13. As chaves não são opções: são os seis patterns de layout que o repositório já entrega (`CollectionLayout`, `collection/types/collection.ts:5-11`), então a regra de corte não se aplica por chave. Uso de hoje por chave: datatable 13, datagrid 6 (#770), kanban 4, list 3, gallery 1 (documents), calendar 1 (agenda). O formato congelado tem só as quatro chaves que a tela desenha, `datatable`, `list`, `gallery` e `kanban`; `calendar` e `datagrid` voltam com o PR que os desenha (seção 10.4). O que uma chave carrega (registro da lista, registro da galeria, cartão do kanban, item do calendário) vai ao mapa de partes (`parts.records`) |
 | `layouts.kanban.groupBy` (o id do agrupamento do kanban) | 4: tasks, crm, legal, projects (os domínios de kanban) |
 | `columns`, `labels.columns` | os 13 |
 | `columns.size` | os 13 (`size:`) |
 | `columns.align` | 11: agenda, crm, documents, finance, inventory, legal, marketing, projects, revenue, support, tasks (`align`) |
-| `columns.sort` (ordenação pelo cabeçalho) | 7: inventory, marketing, projects, revenue, support, tasks, team (`enableSorting\|getToggleSortingHandler\|sortColumn`; o inbox só casou `enableSorting: false`, `inbox-columns.tsx:40`) |
-| `columns.hideable`, `columns.hidden` | 8 por `enableHiding` (finance, inventory, marketing, projects, revenue, support, tasks, team) e `visibleColumns` (finance, legal, tasks) |
+| `columns.hideable`, `defaults.visibleColumns` | 8 por `enableHiding` (finance, inventory, marketing, projects, revenue, support, tasks, team) e `visibleColumns` (finance, legal, tasks). `columns.hidden` dizia o mesmo que `defaults.visibleColumns` e saiu (decisão do dono, 2026-12-10 (#761)) |
 | `columns.loading` | 8: agenda, crm, documents, finance, inbox, legal, projects, tasks (`ColumnSkeletons\|LoadingAnatomy`) |
 | `columns.icon` (e as chaves de `parts.icons`) | 6: crm, finance, inbox, inventory, legal, tasks (`propertyIcons\|icons?:`) |
-| `views.items` (views declaradas) | inbox (categorias), documents (`DocumentsView`), legal (Todos, Processos, Casos; `blocks/AGENTS.md`) |
+| `views.items` (views declaradas) | inbox (categorias), documents (`DocumentsView`), legal (Todos, Processos, Casos; `blocks/AGENTS.md`). Opcional desde #761: o tasks só tem `all` e não escreve mais `items: []` |
 | `views.saved` | 8: crm, documents, finance, legal, projects, tasks (`savedViews`), e support, revenue (`blocks/AGENTS.md`, switcher em `tickets`, `renewals`) |
 | `sorts` | 11 (`onSortChange`) |
 | `filters` | 9 (`FilterChange`) |
 | `filters.multiple` | 6: agenda, crm, documents, finance, legal, projects (props de filtro tipadas como array) |
-| `filters.options` (lista, nome de catálogo ou `{ by, map }`) | inbox (tipo por categoria), legal (filtros por view), catálogos em documents, tasks, legal, finance (`people`) |
+| `filters.options` (lista ou nome de catálogo) | listas em inbox, documents e tasks; catálogos em documents, tasks, legal, finance (`people`). A forma `{ by, map }` não passa da regra e está na tabela 10.3 |
 | `groupings` | 7 (`onGroupByChange`) |
 | grupos recolhidos (estado) | 7 (`onCollapsedGroupIdsChange`) |
 | `groupings.movable` (soltar no kanban) | tasks, crm, legal, projects (domínios de kanban; `onStageChange\|onOwnerChange` em crm, finance, legal) |
@@ -1033,17 +1036,16 @@ Cada linha é o membro de dado de uma opção que já existia; as contagens não
 | `actions.when` | 8 (`canEdit\|canDelete\|canSettle\|editable\|openable`) |
 | `actions.choices` | 7: crm, finance, legal, projects, revenue, support, tasks (`choices\|submenu` nas ações de seleção) |
 | `create` | 10 (`onCreate`) |
-| `create.options`, `labels.create` | documents (`documents-create-menu.tsx:44`), legal (criar por tipo, `legal-toolbar.tsx:178`), tasks (`tasks-toolbar.tsx:171-196`) |
-| `search` | 6: crm, projects, support, inventory, marketing, revenue (um primeiro `grep` só em `types.ts` achou os três primeiros; a recontagem achou os seis) |
+| `create.options`, `labels.create` | documents (`documents-create-menu.tsx:44`), legal (criar por tipo, `legal-toolbar.tsx:178`), tasks (`tasks-toolbar.tsx:171-196`). Depois de movido, o documents desenha o próprio menu em `slots.toolbarEnd` (porque Enviar arquivo é um evento) e conta pelo comportamento; fica (decisão do dono, 2026-12-10 (#761)) |
 | `pagination` | 7 (`pageCount`) |
 | `selection` | 9 (`enableRowSelection\|canSelect`) |
 | `savePreference` | 10 (`onSavePreference\|onSave`) |
-| `density` | 6: inventory, marketing, projects, revenue, support, team (`density`; #770) |
 | `counts` do componente | crm, documents, finance, inbox, legal (`counts?:`) |
 | `filtered` do componente | 8 (`filtered?:`) |
 | `locale`, `timeZone` do componente | 9 (`timeZone`) |
 | `key` | todo domínio que guarda uma preferência ou uma URL (10 por `onSavePreference\|onSave`; skill `collection.md:51`) |
 | `views.all` (o item "todos") | inbox (Todas as categorias), documents (Todos), tasks (todas, `tasks.tsx:532`) |
+| `labels.anyValue` (o rótulo da escolha "qualquer valor" de um filtro de uma escolha, por id de filtro; sem ele, `texts.anyValue`) | 3: inbox (Leitura Todas, Motivo Todos, Recebida Qualquer data), documents (Criado por Todas), tasks (Prioridade Todas; Status, Responsável e Projeto Todos). Os três misturam nomes de filtro femininos e masculinos, então um só texto lê errado em metade deles (decisão do dono, 2026-12-10 (#761)) |
 | `filters.icon`, `groupings.field`, `groupings.options`, `actions.icon`, `labels.sorts`, `labels.filters`, `labels.options`, `labels.groupings`, `labels.actions`, `labels.views`, `texts` | membros não contados: cada um segue a opção mãe acima (`sorts`, `views`, `filters`, `groupings`, `actions`, `labels`), que já passa do corte |
 | `labels` | os 13 |
 | `defaults` | os 13 (o padrão de `useControllable` ou de estado de cada block, por exemplo `inbox.tsx:100-131`) |
@@ -1059,8 +1061,8 @@ A tabela é proposta do arquiteto, exceto as duas linhas em que o texto cita uma
 | `notice` do componente | crm, finance (2) | `parts.slots.beforeRecords` ou a prop `slots` da tela, com o conteúdo dado pelo consumidor; a linha fixa de erro ao marcar do Inbox é a prop `markError` do componente `Inbox`, renderizada no slot `footer` |
 | `columns.meta` | documents, inbox | saiu do formato: seu único conteúdo era `grow`, hoje um membro da coluna (tabela 10.3) |
 | `direction` por ordenação | — | removido do formato: a direção vive em `state.sort` e em `defaults.sort` |
-| `sorts.toggleDirection` | marketing, projects, revenue, support, tasks, team (6, contagem de antes) | saiu do formato: a direção vive em `state.sort` e um cabeçalho ordenável a alterna; recontar em #761 |
-| `canSelect` por linha (só tasks de nível superior) | projects (1) | decisão do dono, 2026-12-10 (#746), "Pelo mapa de partes do Projects": `parts.selection` do mapa de partes do Projects; a definição não ganha opção |
+| `sorts.toggleDirection` | marketing, projects, revenue, support, tasks, team (6, contagem de antes) | saiu do formato: a direção vive em `state.sort`. A recontagem de #761 o manteve fora: uma direção padrão por ordenação teria um domínio só (o tasks antigo; inbox e documents põem a ordem no id, `newest` e `oldest`) |
+| `canSelect` por linha (só tasks de nível superior) | projects (1) | decisão do dono, 2026-12-10 (#746), "Pelo mapa de partes do Projects": `parts.selection` do mapa de partes do Projects; a definição não ganha opção. `parts.selection` saiu do formato em #761 e volta com o PR que move o Projects (seção 10.4) |
 | faixa de registros fixados | documents | `parts.slots.beforeRecords` e ações `run` `pin` / `unpin` |
 | envio de arquivo | documents | `parts.slots.toolbarEnd` e `events.upload` |
 | âncora e período do calendário | agenda, finance (seletor de período) (2) | estado do consumidor e `parts.slots.toolbarStart` (#763) |
@@ -1072,15 +1074,33 @@ A tabela é proposta do arquiteto, exceto as duas linhas em que o texto cita uma
 | linhas de subtotal por grupo | revenue, crm (2) | `[GAP: renderizador do cabeçalho de grupo para subtotais (revenue, crm) — decides: dono em #770]` |
 | classes de tom de prazo, ícone de categoria por célula | inbox (`columnSizes`, `dueToneClasses`: só inbox) | `parts.options` (mapa de tipos do domínio) e `parts.icons` |
 | "abrir uma entrada a marca como lida" | inbox (#756) | decisão do dono, 2026-12-10 (#746), "No servidor do consumidor": o servidor do consumidor, em `open`; o texto de #756 é ajustado depois, com #756, não por esta entrega |
-| `tone: destructive` numa ação, escolha múltipla em ação em massa | não contados | `[GAP: tone destructive numa ação e escolha múltipla em ação em massa ficam fora do formato ou entram — decides: dono em #761]` |
+| escolha múltipla em ação em massa | nenhum (a barra de seleção manda uma escolha só, `collection-view-selection-bar.tsx`) | fora do formato: `choice` é uma `string` na ação `run` e em `CollectionViewRun` (decisão do dono, 2026-12-10 (#761)); entra quando um domínio precisar. O `tone: 'destructive'` da mesma lacuna entrou (tabela 10.3) |
 
 ### 10.3 Opções que não passam pela regra de corte
 
 | Opção | Domínios | Por que está no formato |
 | --- | --- | --- |
-| `columns.grow` | documents, inbox (2) | aparece no exemplo do dono: `{ id: 'due', grow: true }` |
+| `columns.grow` | documents, inbox (2) | aparece no exemplo do dono: `{ id: 'due', grow: true }`. `size` e `grow` são independentes: mudar o `size` de uma coluna por change não desliga o `grow` dela (decisão do dono, 2026-12-10 (#761)) |
 | `columns.headerHidden` | inbox (1) | aparece no exemplo do dono: `{ id: 'read', size: 44, headerHidden: true }` |
 | `actions.max` | inbox (1) | decisão do dono, 2026-12-10 (#746): "Limite na ação: selection { max: 1 }" |
+| `filters.options` `{ by, map }` (as opções de um filtro dependem da view ou de outro filtro) | inbox (1; legal planejado, "filtros por view", seção 10.1) | decisão do dono, 2026-12-10 (#761): tirá-lo levaria a regra "descartar o valor que as opções não oferecem" (seção 7.2) para dentro do inbox e, depois, do legal |
+| `actions.tone: 'destructive'` | documents, tasks (2) | decisão do dono, 2026-12-10 (#761); o row menu e a barra de seleção o desenham |
+| `CollectionViewCatalogOption.imageUrl` | documents, tasks (2; crm e legal planejados) | decisão do dono, 2026-12-10 (#761); as células dos dois domínios o leem para o avatar de uma pessoa do catálogo |
+
+### 10.4 Fora do formato até a tela desenhar
+
+Decisão do dono, 2026-12-10 (#761): o formato congela só os membros que a tela desenha. Os membros abaixo eram declarados e nunca desenhados; cada um volta no PR que o desenha, e um membro opcional acrescentado depois não quebra um consumidor. A issue de cada linha vem da seção 12 (proposed).
+
+| Membro que saiu | Quem o pede (seção 10.1 antes de #761, seção 12) | Volta com |
+| --- | --- | --- |
+| `columns.sort` (ordenação pelo cabeçalho) | 7: inventory, marketing, projects, revenue, support, tasks, team | #770 |
+| `search` (o membro da definição, `state.search`, a mudança `search` e `texts.search`) | 6: crm, projects, support, inventory, marketing, revenue | #764 |
+| `density` (o membro da definição, `state.density`, a mudança `density` e `defaults.density`) | 6: inventory, marketing, projects, revenue, support, team | #770 |
+| `parts.selection` | projects (decisão do dono, 2026-12-10 (#746), tabela 10.2) | #764 |
+| `layouts.calendar` (e o seu nome em `texts.layouts`) | agenda | #763 |
+| `layouts.datagrid` (e o seu nome em `texts.layouts`) | 6 (#770) | #770 |
+
+`columns.hidden` também saiu (decisão do dono, 2026-12-10 (#761)), mas não volta: `defaults.visibleColumns` diz as colunas visíveis de início.
 
 ## 11. A definição do Inbox, o mapa de partes e a tela de um consumidor (R7, R14)
 
@@ -1553,18 +1573,19 @@ Fases de #745 e as seções que cada uma consome. Os números de issue são os q
 ## 20. Onde isto pode estar errado
 
 - **Não aberto na fonte, tomado do levantamento:** contagens de linhas e arquivos da tabela 2.1; contagens de callbacks dos domínios que não são o Inbox; os campos por contexto de `LegalDefinition` e `FinanceDefinition`; os comportamentos de Agenda, CRM, Legal e Finance; a ligação dos templates; que `shared/grid` não é usado; `.specs/view-settings-schema/design.md` seção 12, `.specs/record-properties-schema/design.md`, ADR 0001, 0005 e 0010; `layer-decision-map.md:133,150,190`; os testes de instalação do CLI.
-- **A tabela de corte conta presença de token por `grep`, não comportamento:** um domínio pode citar `align` ou `enableSorting` sem usar, e um comportamento sob outro nome passa. As contagens de galeria, calendário e `canSelect` por linha apoiam-se no levantamento e em dois `grep`; a primeira contagem de `search` perdeu três domínios por olhar só `types.ts`, e a de ordenação pelo cabeçalho contava o inbox, que só tem `enableSorting: false`.
+- **A tabela de corte conta presença de token por `grep`, não comportamento:** um domínio pode citar `align` ou `enableSorting` sem usar, e um comportamento sob outro nome passa. As contagens de galeria, calendário e `canSelect` por linha apoiam-se no levantamento e em dois `grep`; a primeira contagem de `search` perdeu três domínios por olhar só `types.ts`, e a de ordenação pelo cabeçalho contava o inbox, que só tem `enableSorting: false`. A recontagem de #761 leu as definições dos três domínios movidos e o que o pattern desenha; os dez domínios ainda não movidos seguem contados por token.
 - **Stubs na compilação:** quais arquivos eram stubs está na frase da seção 5.1; #756 escreve as células reais e mantém os rótulos reais de `inbox/labels.ts`. A ligação real de `ViewSettingsMenu`, `ActionBar` e data-table não foi compilada.
 - **O tipo de `extendCollectionView` é mais estreito do que "todo id":** ele rejeita ids de primeiro nível desconhecidos (colunas, filtros, ações, `labels.columns`, `.sorts`, `.filters`, `.actions`, `.views`, `.options` por id de filtro, chaves de primeiro nível de `texts`), num literal ou numa variável. Não rejeita, num literal nem numa variável: uma chave desconhecida dentro do patch de uma coluna, filtro ou ação (`{ entry: { size: 1, sise: 2 } }`), uma chave aninhada de texto (`texts.savedViews.creat`), uma chave de rótulo de opção (`labels.options.read.unred`), chaves de `labels.groupings`, um membro com erro de digitação (`lables`) e ids desconhecidos em `defaults.filters`. Proposta (proposed): `extendCollectionView` lança em tempo de execução nesses casos; #751 decide se os fecha também no tipo.
 - **`layout.ts` não existe no repositório:** até #749 criá-lo, `core.ts` não pode ser escrito como mostrado.
-- **`Inbox` lê `inboxView.texts.markError`:** `[GAP: um consumidor que muda texts.markError por change não vê o novo texto na linha fixa de erro do Inbox, que lê inboxView.texts.markError; o Inbox lê os textos da definição que recebeu, ou o consumidor passa o próprio slots.footer — decides: dono em #756]`
+- **`Inbox` lê `inboxView.texts.markError`:** resolvido em #756: o `Inbox` lê o texto da definição que recebeu, com `inboxView.texts.markError` como reserva (seção 22); a lacuna fechou (decisão do dono, 2026-12-10 (#761)).
 - **A assinatura de implementação `InboxProps<any>` e o cast** ficam dentro de `Inbox`; a sobrecarga pública continua totalmente tipada (a tela e os testes `missingHandler` e `staleParts` compilam contra ela).
 - **O custo de checagem de tipos das guardas** nos 13 domínios e nas views estendidas não foi medido; as guardas dependem de `NoInfer` e de parâmetros de tipo `const` (TypeScript 5.4 ou mais; o repositório tem 6.0.3).
 - **Ids duplicados, `max` com `on: ['row']` e remover todos os layouts** são erros só de execução; um cast ou JavaScript puro contorna toda regra de tipo e encontra só as verificações de execução.
 - **Uma remoção condicional mantém os ids no tipo** (só remoções certas estreitam), então o tipo do estado é mais largo que o conjunto real para aquele usuário; as verificações de dependência tratam uma remoção possível como feita.
 - **A semântica de `when`** ("a menos que o campo guarde o booleano oposto") é a leitura do arquiteto de `openable !== false` e `!read` de hoje; um domínio cuja regra precisa de cálculo deve acrescentar um booleano ao registro.
-- **`sorts.toggleDirection` saiu do formato e `labels.options` não é exigido pelo tipo;** a recontagem de #761 pode trazer qualquer um de volta.
-- **`size` e `grow` de uma coluna:** `[GAP: mudar o size de uma coluna por change também desliga o grow dela, como columnSizes faz hoje (inbox-columns.tsx:99-101), ou os dois membros ficam independentes — decides: dono em #756]` Recomendação do arquiteto (proposed): independentes, porque `size` e `grow` são membros separados e um consumidor que quer os dois diz `{ size: 320, grow: false }`; o acoplamento de hoje existe porque `columnSizes` não tinha como dizer `grow`.
+- **`sorts.toggleDirection` saiu do formato e `labels.options` não é exigido pelo tipo;** a recontagem de #761 manteve os dois assim (tabela 10.2).
+- **`size` e `grow` de uma coluna:** independentes (decisão do dono, 2026-12-10 (#761)): mudar o `size` por change não desliga o `grow`, e um consumidor que quer os dois diz `{ size: 320, grow: false }`; o código já os tratava assim (`resolve-collection-view-columns.ts`).
+- **O formato congelado deixa de fora o que a tela não desenha (seção 10.4):** um domínio movido antes do PR que desenha a busca, a densidade, o calendário, o data grid ou a ordenação pelo cabeçalho perde esse gesto até lá, como o tasks perdeu a ordenação pelo cabeçalho ao ser movido.
 - **`parts.ts` e as entradas `./patterns/*/parts` e `./blocks/*-view` de `package.json` são propostas.** Não verificado, para #754: como `tc96 init` as trata e como a reescrita de caminho instalado de `registry/src/manifest.ts:633` trata um import de subarquivo como `inbox-view`.
 - **O custo de execução (2,18 µs) é de um protótipo numa máquina** (`bun bench.ts`), não da implementação do construtor.
 - **Não abertos:** `inbox-screen.tsx:24` e `features/tasks/route/search.ts` do Lemind (citados pelo dono).
@@ -1577,9 +1598,13 @@ Fases de #745 e as seções que cada uma consome. Os números de issue são os q
 - [GAP: dicas de destino por coluna no soltar do kanban (stagesForRecord fica fora da definição) — decides: dono em #763] (seção 10.2)
 - [GAP: renderizador do cabeçalho de grupo para subtotais (revenue, crm) — decides: dono em #770] (seção 10.2)
 - [GAP: quais issues pertencem às fases 3, 4 e 5, e a ordem entre elas — decides: dono em #745, depois que #754 e #756 saírem] (seção 19)
-- [GAP: mudar o size de uma coluna por change também desliga o grow dela, como columnSizes faz hoje (inbox-columns.tsx:99-101), ou os dois membros ficam independentes — decides: dono em #756] (seção 20; proposta do arquiteto: independentes)
-- [GAP: um consumidor que muda texts.markError por change não vê o novo texto na linha fixa de erro do Inbox, que lê inboxView.texts.markError; o Inbox lê os textos da definição que recebeu, ou o consumidor passa o próprio slots.footer — decides: dono em #756] (seção 20)
-- [GAP: tone destructive numa ação e escolha múltipla em ação em massa ficam fora do formato ou entram — decides: dono em #761] (seção 10.2)
+
+Fechadas em #761:
+
+- `size` e `grow` de uma coluna são independentes (decisão do dono, 2026-12-10 (#761); seções 10.3 e 20).
+- O `Inbox` lê `texts.markError` da definição que recebeu (decisão do dono, 2026-12-10 (#761); seções 20 e 22).
+- `tone: 'destructive'` numa ação entra no formato e a escolha múltipla em ação em massa fica fora: `choice` é uma `string` (decisão do dono, 2026-12-10 (#761); seções 10.2 e 10.3).
+- `CollectionViewCatalogOption.imageUrl` fica no formato (decisão do dono, 2026-12-10 (#761); seção 10.3).
 
 ## 22. Lições do piloto do Inbox (#756)
 
