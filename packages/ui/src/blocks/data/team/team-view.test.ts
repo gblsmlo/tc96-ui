@@ -18,7 +18,7 @@ describe('teamView', () => {
   })
 
   it('repeats the vocabulary priority labels it cannot import', () => {
-    expect(teamView.labels.columns.priority).toBe(propertyLabels.priority)
+    expect(propertyLabels.priority).toBe(teamView.labels.columns.priority)
     expect(defaultDataPriorityLabels).toMatchObject(teamView.texts.priorities)
   })
 
