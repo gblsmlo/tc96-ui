@@ -40,6 +40,7 @@ export type {
   CollectionViewPluralText,
   CollectionViewRecordInput,
   CollectionViewRecordOf,
+  CollectionViewReorderTexts,
   CollectionViewSavedViewTexts,
   CollectionViewSortDirection,
   CollectionViewSortIds,

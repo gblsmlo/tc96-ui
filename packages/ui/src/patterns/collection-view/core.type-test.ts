@@ -196,6 +196,41 @@ extendCollectionView(headerSorted, { change: { columns: { owner: { sort: 'nope' 
 // @ts-expect-error add.columns sort must name a sort that stays or one added
 extendCollectionView(headerSorted, { add: { columns: [{ id: 'age', sort: 'nope' }], labels: { columns: { age: 'Age' } } } })
 
+const reordered = defineCollectionView({
+  key: 'k',
+  record: { type: collectionViewType<Request>(), key: 'id', label: 'title' },
+  layouts: { datatable: true, list: true },
+  columns: [{ id: 'title' }],
+  reorder: true,
+  labels: { columns: { title: 'Title' } },
+})
+const reorder: CollectionViewAction<typeof reordered> = {
+  type: 'reorder',
+  id: '1',
+  fromIndex: 0,
+  toIndex: 2,
+  overId: '3',
+}
+const listless = extendCollectionView(reordered, {
+  remove: { layouts: ['list'] },
+})
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a definition without reorder reports no reorder action
+const unordered: CollectionViewAction<typeof headerSorted> = { type: 'reorder', id: '1', fromIndex: 0, toIndex: 2, overId: '3' }
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error reorder needs the datatable layout
+defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { list: true }, columns: [{ id: 'title' }], reorder: true, labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error reorder draws on the datatable only; remove the datagrid layout
+defineCollectionView({ key: 'k', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datagrid: true, datatable: true }, columns: [{ id: 'title' }], reorder: true, labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error remove.layouts: reorder draws on the datatable
+extendCollectionView(reordered, { remove: { layouts: ['datatable'] } })
+
 // biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error the state takes filter ids only
 const badState: CollectionViewStateOf<View> = { ...initial, filters: { nope: 'x' } }
@@ -242,8 +277,11 @@ export {
   generalState,
   headerResorted,
   listChoice,
+  listless,
+  reorder,
   run,
   saved,
   sorted,
   undeclaredGrid,
+  unordered,
 }

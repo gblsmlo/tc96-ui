@@ -99,6 +99,20 @@ describe('defineCollectionView: a valid definition', () => {
     expect(define(limited)).toBe(limited)
   })
 
+  test('accepts reorder on a definition drawn on the datatable', () => {
+    const reordered: CollectionViewInput = { ...valid, reorder: true }
+    expect(define(reordered)).toBe(reordered)
+  })
+
+  test('accepts a column named drag when the definition does not reorder', () => {
+    const named: CollectionViewInput = {
+      ...valid,
+      columns: [{ id: 'drag' }, { id: 'title' }],
+      labels: { ...valid.labels, columns: { drag: 'Drag', title: 'Title' } },
+    }
+    expect(define(named)).toBe(named)
+  })
+
   test('accepts a definition with only one layout and no optional member', () => {
     const minimal = {
       key: 'minimal',
@@ -200,6 +214,38 @@ describe('defineCollectionView: throws', () => {
     })
     expect(message).toMatch(
       /^defineCollectionView: columns\.title\.sort: a column with a hidden header cannot sort/,
+    )
+  })
+
+  test('on a column named drag when the definition reorders', () => {
+    const message = messageOf({
+      ...valid,
+      reorder: true,
+      columns: [{ id: 'drag' }, { id: 'title' }],
+      labels: { ...valid.labels, columns: { drag: 'Drag', title: 'Title' } },
+    })
+    expect(message).toMatch(/^defineCollectionView: columns: .*"drag"/)
+  })
+
+  test('on reorder without the datatable layout', () => {
+    const message = messageOf({
+      ...valid,
+      reorder: true,
+      layouts: { list: true },
+    })
+    expect(message).toMatch(
+      /^defineCollectionView: reorder: reorder needs the datatable layout/,
+    )
+  })
+
+  test('on reorder with the datagrid layout', () => {
+    const message = messageOf({
+      ...valid,
+      reorder: true,
+      layouts: { datagrid: true, datatable: true },
+    })
+    expect(message).toMatch(
+      /^defineCollectionView: reorder: .*remove the datagrid layout/,
     )
   })
 

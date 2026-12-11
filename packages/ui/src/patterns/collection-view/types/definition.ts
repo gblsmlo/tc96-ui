@@ -90,6 +90,16 @@ export interface CollectionViewSavedViewTexts {
   readonly update: string
 }
 
+export interface CollectionViewReorderTexts {
+  readonly cancel: string
+  readonly column: string
+  readonly drop: string
+  readonly handle: string
+  readonly instructions: string
+  readonly over: string
+  readonly start: string
+}
+
 export interface CollectionViewPluralText {
   readonly one: string
   readonly other: string
@@ -128,6 +138,7 @@ export interface CollectionViewTexts {
   readonly pagination: string
   readonly previousPage: string
   readonly recordActions: string
+  readonly reorder: CollectionViewReorderTexts
   readonly reset: string
   readonly retry: string
   readonly savePreference: string
@@ -198,6 +209,7 @@ export interface CollectionViewInput {
   readonly selection?: boolean
   readonly savePreference?: boolean
   readonly density?: boolean
+  readonly reorder?: boolean
   readonly labels: CollectionViewLabelsInput
   readonly texts?: CollectionViewTextsInput
   readonly defaults?: CollectionViewDefaultsInput

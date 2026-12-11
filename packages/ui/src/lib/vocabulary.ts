@@ -481,6 +481,13 @@ export type CollectionLabelKey =
   | 'pagination'
   | 'previousPage'
   | 'recordActions'
+  | 'reorderCancel'
+  | 'reorderColumn'
+  | 'reorderDrop'
+  | 'reorderHandle'
+  | 'reorderInstructions'
+  | 'reorderOver'
+  | 'reorderStart'
   | 'search'
   | 'selectAll'
   | 'selectRecord'
@@ -552,6 +559,14 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     pagination: 'Paginação',
     previousPage: 'Página anterior',
     recordActions: 'Ações de {label}',
+    reorderCancel: 'Movimento de {label} cancelado.',
+    reorderColumn: 'Reordenar',
+    reorderDrop: 'Soltou {label} na posição {position} de {total}.',
+    reorderHandle: 'Arrastar para reordenar {label}',
+    reorderInstructions:
+      'Pressione espaço para pegar o item, use as setas para mover, espaço para soltar e Esc para cancelar.',
+    reorderOver: '{label} sobre a posição {position} de {total}.',
+    reorderStart: 'Pegou {label} na posição {position} de {total}.',
     search: 'Buscar',
     selectAll: 'Selecionar todos',
     selectRecord: 'Selecionar {label}',
@@ -729,6 +744,14 @@ export const enVocabularyLabels: VocabularyLabels = {
     pagination: 'Pagination',
     previousPage: 'Previous page',
     recordActions: 'Actions for {label}',
+    reorderCancel: 'Move of {label} canceled.',
+    reorderColumn: 'Reorder',
+    reorderDrop: 'Dropped {label} at position {position} of {total}.',
+    reorderHandle: 'Drag to reorder {label}',
+    reorderInstructions:
+      'Press space to pick the item up, use the arrow keys to move it, space to drop it and Esc to cancel.',
+    reorderOver: '{label} over position {position} of {total}.',
+    reorderStart: 'Picked up {label} at position {position} of {total}.',
     search: 'Search',
     selectAll: 'Select all',
     selectRecord: 'Select {label}',

@@ -122,6 +122,15 @@ export type CollectionViewAction<D> =
     }
   | { type: 'savePreference'; state: CollectionViewStateOf<D> }
   | { type: 'retry' }
+  | (D extends { readonly reorder: true }
+      ? {
+          type: 'reorder'
+          id: string
+          fromIndex: number
+          toIndex: number
+          overId: string
+        }
+      : never)
 
 export type CollectionViewStateOf<D> = CollectionViewState<
   CollectionViewIdsOf<D>

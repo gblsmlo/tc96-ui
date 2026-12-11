@@ -27,6 +27,7 @@ import { useLatestCallback } from '../../../collection/shared/hooks/use-latest-c
 import { CollectionProvider } from '../../../collection/store/collection-provider'
 import type { CollectionDefinition } from '../../../collection/types/collection'
 import type { DataGridTable } from '../../../data-grid/lib/data-grid-features'
+import type { DataTableRowDragAnnouncements } from '../../../data-table/data-table-types'
 import { useDataTable } from '../../../data-table/use-data-table'
 import type { KanbanColumnData } from '../../../kanban/types'
 import {
@@ -428,6 +429,49 @@ export function CollectionView<
   const reschedules =
     onAction !== undefined && definition.events?.reschedule !== undefined
 
+  const reorderable =
+    definition.reorder === true &&
+    onAction !== undefined &&
+    current.sort === null &&
+    current.groupBy === null
+  const recordLabelOf = useLatestCallback((id: string) => {
+    const record = rows.find(
+      (candidate) => String(recordField(candidate, keyField)) === id,
+    )
+    return record === undefined ? id : String(recordField(record, labelField))
+  })
+  const reorderAnnouncements = useMemo<
+    DataTableRowDragAnnouncements | undefined
+  >(() => {
+    if (!definition.reorder) return undefined
+    const { reorder } = resolved
+    return {
+      end: ({ canceled, rowCount, rowId, toIndex }) =>
+        canceled
+          ? formatCollectionViewText(reorder.cancel, {
+              label: recordLabelOf(rowId),
+            })
+          : formatCollectionViewText(reorder.drop, {
+              label: recordLabelOf(rowId),
+              position: toIndex + 1,
+              total: rowCount,
+            }),
+      instructions: reorder.instructions,
+      over: ({ overIndex, rowCount, rowId }) =>
+        formatCollectionViewText(reorder.over, {
+          label: recordLabelOf(rowId),
+          position: overIndex + 1,
+          total: rowCount,
+        }),
+      start: ({ index, rowCount, rowId }) =>
+        formatCollectionViewText(reorder.start, {
+          label: recordLabelOf(rowId),
+          position: index + 1,
+          total: rowCount,
+        }),
+    }
+  }, [definition.reorder, recordLabelOf, resolved])
+
   const preferences = useMemo(
     () => ({ groupBy, layout: current.layout }),
     [current.layout, groupBy],
@@ -728,6 +772,16 @@ export function CollectionView<
                       formatCollectionViewText(resolved.openRecord, {
                         label: String(recordField(row.original, labelField)),
                       }),
+                    onRowMove: reorderable
+                      ? ({ fromIndex, overRowId, rowId, toIndex }) =>
+                          onAction?.({
+                            fromIndex,
+                            id: rowId,
+                            overId: overRowId,
+                            toIndex,
+                            type: 'reorder',
+                          } as CollectionViewAction<D>)
+                      : undefined,
                     onRowOpen: onAction
                       ? (row) =>
                           onAction({
@@ -735,6 +789,7 @@ export function CollectionView<
                             type: 'open',
                           })
                       : undefined,
+                    rowDragAnnouncements: reorderAnnouncements,
                     table,
                   }}
                   calendar={

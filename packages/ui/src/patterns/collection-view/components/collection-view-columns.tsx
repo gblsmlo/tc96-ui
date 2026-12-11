@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react'
 import type { DataTableColumnDef } from '../../data-table/data-table-features'
+import { createDataTableRowDragColumn } from '../../data-table/data-table-row-drag-column'
 import { createDataTableSelectColumn } from '../../data-table/data-table-select-column'
 import type { CollectionViewColumnDescription } from '../lib/resolve-collection-view-columns'
 import { formatCollectionViewText } from '../lib/resolve-collection-view-texts'
@@ -68,6 +69,17 @@ export function createCollectionViewColumns<
     D,
     TOptions
   >['labels']
+  const drag = definition.reorder
+    ? [
+        createDataTableRowDragColumn<CollectionViewRow<D>>({
+          getHandleLabel: (record) =>
+            formatCollectionViewText(resolved.reorder.handle, {
+              label: String(recordField(record, definition.record.label)),
+            }),
+          headerLabel: resolved.reorder.column,
+        }),
+      ]
+    : []
   const select = definition.selection
     ? [
         createDataTableSelectColumn<CollectionViewRow<D>>({
@@ -143,5 +155,5 @@ export function createCollectionViewColumns<
           },
         ]
 
-  return [...select, ...columns, ...rowMenu]
+  return [...drag, ...select, ...columns, ...rowMenu]
 }

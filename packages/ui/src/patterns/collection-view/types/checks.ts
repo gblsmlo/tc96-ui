@@ -66,6 +66,8 @@ type KanbanGroup<D> = D extends {
 }
   ? G
   : never
+type Reorders<D> = D extends { readonly reorder: true } ? true : false
+type ReorderRule<D, C extends boolean> = [Reorders<D>] extends [true] ? C : true
 type WhenOf<T> = T extends { readonly when?: infer W }
   ? unknown extends W
     ? never
@@ -129,6 +131,14 @@ export type CollectionViewCheck<D> = Rule<
   Rule<
     Within<KanbanGroup<D>, CollectionViewGroupIds<D>>,
     'layouts.kanban.groupBy must be a grouping id'
+  > &
+  Rule<
+    ReorderRule<D, Within<'datatable', CollectionViewLayoutIds<D>>>,
+    'reorder needs the datatable layout'
+  > &
+  Rule<
+    ReorderRule<D, Within<'datagrid' & CollectionViewLayoutIds<D>, never>>,
+    'reorder draws on the datatable only; remove the datagrid layout'
   > &
   Rule<
     Within<RecordKeys<D>, RecordFields<D>>,
@@ -341,6 +351,10 @@ export type CollectionViewExtendCheck<D, R, A> = Rule<
   Rule<
     Within<MaybeRemoved<R, 'groupings'> & KanbanGroup<D>, never>,
     'remove.groupings: the kanban groups by this one'
+  > &
+  Rule<
+    ReorderRule<D, Within<MaybeRemoved<R, 'layouts'> & 'datatable', never>>,
+    'remove.layouts: reorder draws on the datatable'
   >
 
 export type CollectionViewChangeCheck<D, C> = Rule<

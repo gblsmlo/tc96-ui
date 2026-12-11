@@ -68,6 +68,12 @@ export function defineCollectionView<const D extends CollectionViewInput>(
       'the id "actions" is reserved for the row menu column when an action is offered on the row',
     )
   }
+  if (input.reorder && columnIds.includes('drag')) {
+    fail(
+      'columns',
+      'the id "drag" is reserved for the reorder column when reorder is true',
+    )
+  }
   assertUnique('sorts', input.sorts ?? [])
   for (const column of input.columns) {
     assertColumnSort(column, input.sorts ?? [])
@@ -78,6 +84,15 @@ export function defineCollectionView<const D extends CollectionViewInput>(
   }
   if (!Object.values(input.layouts).some(Boolean)) {
     fail('layouts', 'at least one layout is required')
+  }
+  if (input.reorder && !input.layouts.datatable) {
+    fail('reorder', 'reorder needs the datatable layout')
+  }
+  if (input.reorder && input.layouts.datagrid) {
+    fail(
+      'reorder',
+      'reorder draws on the datatable only; remove the datagrid layout',
+    )
   }
 
   return definition
