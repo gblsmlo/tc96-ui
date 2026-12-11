@@ -64,6 +64,7 @@ export type AgendaProps<D extends CollectionViewInput = typeof agendaView> =
   }
 
 const noOwners: readonly AgendaPerson[] = []
+const noRows: readonly AgendaRecord[] = []
 
 /** Agenda window of a person or a team: appointments, tasks, due dates and deadlines as Calendário (Dia, Semana or Mês), Lista or Tabela, built on `CollectionView` with `agendaView` and `agendaParts` by default. The period and its anchor stay with the consumer; a drag reports the `reschedule` event, Cancelar the `cancel` event and a click on an empty slot the `createAt` event. Controlled: it never fetches, filters or pages `records`. */
 export function Agenda<const D extends CollectionViewInput = typeof agendaView>(
@@ -82,6 +83,7 @@ export function Agenda<const D extends CollectionViewInput = typeof agendaView>(
     onStateChange,
     owners = noOwners,
     parts,
+    pending,
     period: periodProp,
     records,
     state,
@@ -223,7 +225,8 @@ export function Agenda<const D extends CollectionViewInput = typeof agendaView>(
       onStateChange?.(next, change)
     },
     parts: mountedParts,
-    records: orderedRows,
+    pending,
+    records: pending && layout === 'calendar' ? noRows : orderedRows,
     state,
     timeZone,
   } as unknown as CollectionViewProps<typeof agendaView, AgendaPartsOptions>

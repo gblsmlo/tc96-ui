@@ -426,6 +426,11 @@ export const CalendarIgnoresReloading: Story = {
     )
     await expect(region).not.toHaveAttribute('aria-busy')
     await expect(region).not.toHaveClass('opacity-60')
+    await expect(
+      within(canvasElement).findByText(firstEntry.title, undefined, {
+        timeout: 1000,
+      }),
+    ).rejects.toThrow()
     await expectNoReloadingAnnouncement(canvasElement)
   },
   tags: ['!dev', '!autodocs'],
