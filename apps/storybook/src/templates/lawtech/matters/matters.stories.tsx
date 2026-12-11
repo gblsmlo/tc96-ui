@@ -83,23 +83,13 @@ const meta = {
       venues: legalRecordDialogVenues,
     },
     legal: {
-      clients,
+      catalogs: { clients, people: owners, phases, tags },
       counts: matterCounts,
-      onModeChange: fn(),
-      onOwnerChange: fn(),
-      onPageChange: fn(),
-      onSavePreference: fn(),
-      onSelectedIdsChange: fn(),
-      onSortChange: fn(),
-      onStageChange: fn(),
-      onViewChange: fn(),
-      owners,
-      page: 1,
+      onAction: fn(),
+      onStateChange: fn(),
       pageCount: 1,
       pageSize: 25,
-      phases,
       records: matters,
-      tags,
       total: matters.length,
     },
     onExpand: fn(),
@@ -174,4 +164,40 @@ export const Default: Story = {
       expect(within(document.body).queryByRole('dialog')).toBeNull(),
     )
   },
+}
+
+const [, lawsuit] = matters
+
+export const DropsAMoveToAPhaseOfTheOtherKind: Story = {
+  args: { legal: { ...meta.args.legal, defaultState: { layout: 'kanban' } } },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(
+      canvas.queryByRole('button', { name: 'Novo processo ou caso' }),
+    ).toBeNull()
+    const drag = async (key: 'ArrowLeft' | 'ArrowRight') => {
+      const handle = await canvas.findByRole('button', {
+        name: `Mover card ${lawsuit.title}`,
+      })
+      handle.focus()
+      await userEvent.keyboard('[Space]')
+      await userEvent.keyboard(`[${key}]`)
+      await userEvent.keyboard('[Space]')
+      await waitFor(() =>
+        expect(
+          document.querySelector('[data-dnd-overlay]'),
+        ).toBeEmptyDOMElement(),
+      )
+    }
+    await drag('ArrowLeft')
+    await expect(args.legal.onAction).not.toHaveBeenCalled()
+    await drag('ArrowRight')
+    await expect(args.legal.onAction).toHaveBeenCalledWith({
+      groupBy: 'stage',
+      id: lawsuit.id,
+      to: 'instrucao',
+      type: 'move',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
 }

@@ -1,52 +1,17 @@
-export { Crm } from './crm'
 export {
-  crmContactsModes,
-  crmContactsSorts,
-  crmContactsVariants,
-} from './crm-contacts'
+  Crm,
+  type CrmContactsProps,
+  type CrmLeadsProps,
+  type CrmProps,
+} from './crm'
+export { crmCompaniesView, crmPeopleView } from './crm-contacts-view'
+export { crmLeadsView } from './crm-leads-view'
 export {
-  crmLeadsGroupings,
-  crmLeadsModes,
-  crmLeadsOrigins,
-  crmLeadsSorts,
-} from './crm-leads'
-export type {
-  CrmContactsArchived,
-  CrmContactsCompaniesColumnId,
-  CrmContactsCompaniesLabels,
-  CrmContactsCompaniesProps,
-  CrmContactsCompany,
-  CrmContactsContact,
-  CrmContactsLabels,
-  CrmContactsLabelsOverride,
-  CrmContactsLeadStatus,
-  CrmContactsMode,
-  CrmContactsOption,
-  CrmContactsPeopleColumnId,
-  CrmContactsPeopleLabels,
-  CrmContactsPeopleProps,
-  CrmContactsPerson,
-  CrmContactsProps,
-  CrmContactsRecord,
-  CrmContactsSavedView,
-  CrmContactsSort,
-  CrmContactsVariant,
-  CrmLead,
-  CrmLeadsArchived,
-  CrmLeadsColumnId,
-  CrmLeadsFilterId,
-  CrmLeadsGroupBy,
-  CrmLeadsLabels,
-  CrmLeadsLabelsOverride,
-  CrmLeadsMode,
-  CrmLeadsOption,
-  CrmLeadsOrigin,
-  CrmLeadsPerson,
-  CrmLeadsProps,
-  CrmLeadsSavedView,
-  CrmLeadsSort,
-  CrmLeadsStage,
-  CrmLeadsStatus,
-  CrmLeadsView,
-  CrmProps,
-} from './types'
+  crmCompaniesParts,
+  crmLeadsParts,
+  crmParts,
+  crmPeopleParts,
+} from './crm-parts'
+export { crmViews } from './crm-views'
+export * from './options'
+export type * from './types'

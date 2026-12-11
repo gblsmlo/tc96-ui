@@ -22,15 +22,23 @@ import {
 } from '@tc96/ui/blocks/application/shell/app-shell-inset-sidebar'
 import type { StatsFinanceSummary } from '@tc96/ui/blocks/application/stats/finance'
 import { StatsFinance } from '@tc96/ui/blocks/application/stats/finance'
-import type {
-  FinanceAccount,
-  FinanceEntry,
-  FinanceEntryView,
-  FinancePerson,
+import {
+  Finance,
+  type FinanceAccount,
+  type FinanceEntry,
+  type FinanceEntryView,
+  type FinancePartsOptions,
+  type FinancePerson,
+  financeEntriesParts,
+  financeEntriesView,
 } from '@tc96/ui/blocks/data/finance'
-import { Finance } from '@tc96/ui/blocks/data/finance'
 import { Button } from '@tc96/ui/button'
-import { PageMain, type RecordPreviewValue } from '@tc96/ui/patterns'
+import {
+  defineCollectionParts,
+  defineCollectionView,
+  PageMain,
+  type RecordPreviewValue,
+} from '@tc96/ui/patterns'
 import { Stack } from '@tc96/ui/stack'
 import { useState } from 'react'
 
@@ -50,6 +58,27 @@ const breadcrumbs: ShellBreadcrumbItem[] = [
   { href: '#finance', label: 'Financeiro' },
   { label: 'Lançamentos' },
 ]
+
+// The page creates from its header and edits in the dialog: the list offers no create, export, selection, inline edit or saved preference.
+const entriesView = defineCollectionView({
+  ...financeEntriesView,
+  create: undefined,
+  savePreference: false,
+  selection: false,
+})
+
+const entriesParts = defineCollectionParts<
+  typeof entriesView,
+  FinancePartsOptions
+>(entriesView, { ...financeEntriesParts, slots: undefined })
+
+const readOnly = (entry: FinanceEntry): FinanceEntry => ({
+  ...entry,
+  canEdit: false,
+  canEditAmount: false,
+  canEditDue: false,
+  canEditStatus: false,
+})
 
 /** Props of `EntriesTemplate`. Every list is prepared by the app: the page never fetches, filters, sorts or saves. */
 export interface EntriesPreviewRecord {
@@ -185,15 +214,21 @@ export function EntriesTemplate({
           <StatsFinance locale="pt-BR" summary={summary} />
           <Finance
             accounts={accounts}
+            catalogs={{ owners }}
             context="entries"
             counts={counts}
-            onOpen={setPreviewId}
-            onPageChange={onPageChange}
-            owners={owners}
-            page={page}
+            defaultState={{ page }}
+            definition={entriesView}
+            onAction={(action) => {
+              if (action.type === 'open') setPreviewId(action.id)
+            }}
+            onStateChange={(next, change) => {
+              if (change.type === 'page') onPageChange(next.page)
+            }}
             pageCount={pageCount}
             pageSize={pageSize}
-            records={entries}
+            parts={entriesParts}
+            records={entries.map(readOnly)}
             total={total}
           />
         </Stack>

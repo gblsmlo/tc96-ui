@@ -1,0 +1,143 @@
+import {
+  collectionViewType,
+  defineCollectionView,
+} from '@tc96/ui/patterns/collection-view/core'
+import {
+  legalSortLabels,
+  legalStatusLabels,
+  legalTerms,
+  legalTexts,
+} from '../labels'
+import { legalMonitoringStates, legalMonitoringViews } from '../legal-options'
+import type { LegalMonitoring } from '../types'
+
+export const legalMonitoringView = defineCollectionView({
+  key: 'legal-monitoring',
+  record: {
+    type: collectionViewType<LegalMonitoring>(),
+    key: 'id',
+    label: 'title',
+  },
+  layouts: { datatable: true, kanban: { groupBy: 'stage' } },
+  views: { items: legalMonitoringViews, saved: true },
+  columns: [
+    { id: 'title', size: 320, loading: 'title' },
+    { id: 'number', size: 260, hideable: true, icon: 'number' },
+    { id: 'state', size: 170, hideable: true, icon: 'status' },
+    { id: 'lastChecked', size: 190, hideable: true, icon: 'lastChecked' },
+    {
+      id: 'clients',
+      size: 200,
+      loading: 'avatar',
+      hideable: true,
+      icon: 'client',
+    },
+    {
+      id: 'owner',
+      size: 190,
+      loading: 'avatar',
+      hideable: true,
+      icon: 'person',
+    },
+    { id: 'court', size: 140, hideable: true, icon: 'court' },
+    { id: 'retryAt', size: 190, hideable: true, icon: 'retry' },
+    { id: 'lastError', size: 300, hideable: true, icon: 'error' },
+    { id: 'lastMovement', size: 260, hideable: true, icon: 'movement' },
+    { id: 'unread', size: 120, hideable: true, icon: 'unread' },
+  ],
+  sorts: ['recent', 'lastChecked', 'title'],
+  filters: {
+    stage: { options: legalMonitoringStates, multiple: true, icon: 'status' },
+    owner: { options: 'people', icon: 'person' },
+    client: { options: 'clients', icon: 'client' },
+  },
+  groupings: {
+    stage: {
+      field: 'state',
+      options: legalMonitoringStates,
+      movable: true,
+      moveWhen: { readOnly: false },
+    },
+    owner: {
+      field: 'ownerId',
+      options: 'people',
+      movable: true,
+      moveWhen: { readOnly: false },
+    },
+  },
+  actions: {
+    stage: { on: 'selection', choices: 'stageChoices', icon: 'phase' },
+    owner: { on: 'selection', choices: 'people', icon: 'person' },
+  },
+  edits: ['state', 'ownerId'],
+  create: {},
+  pagination: true,
+  selection: true,
+  savePreference: true,
+  defaults: {
+    view: 'all',
+    sort: { id: 'recent', direction: 'asc' },
+    visibleColumns: [
+      'title',
+      'number',
+      'state',
+      'lastChecked',
+      'clients',
+      'owner',
+    ],
+  },
+  labels: {
+    columns: {
+      clients: legalTerms.client,
+      court: 'Tribunal',
+      lastChecked: 'Última verificação',
+      lastError: 'Último erro',
+      lastMovement: 'Último andamento',
+      number: 'Número',
+      owner: legalTerms.owner,
+      retryAt: 'Nova tentativa',
+      state: legalTerms.status,
+      title: legalTerms.lawsuit,
+      unread: 'Não lidos',
+    },
+    sorts: {
+      ...legalSortLabels,
+      lastChecked: 'Última verificação',
+      title: legalTerms.lawsuit,
+    },
+    filters: {
+      client: legalTerms.client,
+      owner: legalTerms.owner,
+      stage: legalTerms.status,
+    },
+    options: { stage: legalStatusLabels.monitoring },
+    anyValue: { client: 'Todos', owner: 'Todos', stage: 'Todos' },
+    groupings: { owner: legalTerms.owner, stage: legalTerms.status },
+    actions: { owner: legalTerms.owner, stage: legalTerms.status },
+    views: {
+      all: 'Todos',
+      failed: 'Com falha',
+      unread: 'Não lidos',
+    },
+  },
+  texts: {
+    ...legalTexts,
+    create: 'Monitorar processo',
+    empty: 'Nenhum processo monitorado no tribunal.',
+    emptyColumn: 'Nenhum processo neste grupo.',
+    emptyFiltered: 'Nenhum processo com esses filtros.',
+    emptyGroup: 'Nenhum processo neste grupo.',
+    errorTitle: 'Não foi possível carregar o monitoramento',
+    loading: 'Carregando monitoramento',
+    openRecord: 'Abrir processo {label}',
+    pagination: 'Paginação do monitoramento',
+    selectAll: 'Selecionar todos os processos',
+    selectionActions: 'Ações dos processos selecionados',
+    title: 'Monitoramento',
+    toolbar: 'Controles do monitoramento',
+    viewCount: {
+      one: '{label}, {count} processo',
+      other: '{label}, {count} processos',
+    },
+  },
+})

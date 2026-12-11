@@ -207,6 +207,19 @@ describe('resolveCollectionViewSettings: items', () => {
     expect(allLabelOf('filter:kind')).toBe(texts.anyValue)
   })
 
+  test('gives a multiple filter the any-value choice only when labels.anyValue names it', () => {
+    const named = {
+      ...full,
+      labels: { ...full.labels, anyValue: { tag: 'Every tag' } },
+    } as const satisfies CollectionViewInput
+    const allLabelOf = (definition: CollectionViewInput) => {
+      const item = itemOf(definition, 'filter:tag')
+      return item && item.kind !== 'toggle' ? item.allLabel : undefined
+    }
+    expect(allLabelOf(named)).toBe('Every tag')
+    expect(allLabelOf(full)).toBeUndefined()
+  })
+
   test('labels a filter item with the filter label', () => {
     expect(itemOf(full, 'filter:status')?.label).toBe('Status')
     expect(itemOf(full, 'filter:tag')?.label).toBe('Tag')
@@ -338,7 +351,7 @@ describe('resolveCollectionViewSettings: layout tabs', () => {
     expect(idsIn('calendar')).not.toContain('groupBy')
   })
 
-  test('offers in the kanban only the movable groupings and its own', () => {
+  test('offers in the kanban every declared grouping, movable or not', () => {
     const board = {
       ...layered,
       groupings: {
@@ -360,13 +373,13 @@ describe('resolveCollectionViewSettings: layout tabs', () => {
           .sections.flatMap((section) => section.items)
           .find((item) => item.id === 'groupBy'),
       )?.map((option) => option.value)
-    expect(groupingsIn(board, 'kanban')).toEqual(['owner', 'stage'])
+    expect(groupingsIn(board, 'kanban')).toEqual(['owner', 'stage', 'team'])
     expect(groupingsIn(board, 'list')).toEqual(['owner', 'stage', 'team'])
     const kanbanOnly = {
       ...board,
       layouts: { kanban: { groupBy: 'owner' } },
     } as const satisfies CollectionViewInput
-    expect(groupingsIn(kanbanOnly)).toEqual(['owner', 'stage'])
+    expect(groupingsIn(kanbanOnly)).toEqual(['owner', 'stage', 'team'])
   })
 
   test('gives a schema for the layout tabs alone', () => {

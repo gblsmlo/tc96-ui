@@ -816,6 +816,8 @@ O que a definição guarda, contra o escopo de #751: id, rótulo e regra de aber
 
 `groupings.moveWhen` é o recorte por registro de um soltar no kanban: um registro que a regra recusa não é arrastável (legal, crm e projects; seção 10.1). O destino permitido por registro (`stagesForRecord`, só legal) fica fora da definição (seção 10.2).
 
+Decisão do dono, 2026-12-10 (#762): o menu Exibição oferece no kanban todo agrupamento que a definição declara, móvel ou não, e um cartão só arrasta onde o agrupamento permite mover: num agrupamento sem `movable` nenhum cartão arrasta, e num com `movable` só o registro que `moveWhen` aceita. Desfaz o recorte de #804, que oferecia no kanban só os agrupamentos móveis. A decisão supunha que o Tasks só declarasse agrupamentos móveis, mas ele declara também Projeto (`kind`, sem `movable`): Projeto volta ao menu do kanban do Tasks, e agrupado por ele nenhum cartão arrasta.
+
 Tipagem (proposed): na definição, um id de `defaults` fora dela e um rótulo faltando ou sobrando são erro de tipo (a guarda `D & NoInfer<CollectionViewCheck<D>>` mantém a inferência de literais). Em `extendCollectionView`, um id de primeiro nível desconhecido de coluna, filtro, ação, ordenação ou view é erro de tipo, e no estado e na união de ações um id desconhecido também; um campo de edição desconhecido é erro de tipo em `CollectionViewRecordAction`. O que o tipo de `extendCollectionView` não pega está na seção 9.5.
 
 ## 6. O estado da tela e seu controle (R3) (proposed)
@@ -893,6 +895,7 @@ Decisão do dono, 2026-12-10 (#746): células, ícones e encaixes (slots) ficam 
 | Ação de linha e de seleção | dado na definição: `actions[id].on`, `max`, `when`, `choices` | reportada como `{ type: 'run', action, ids, choice? }` | linha: documents, finance, inventory, marketing, projects, revenue, support; seleção: crm, documents, finance, inbox, legal, projects, revenue, support, tasks |
 | Ação que o consumidor acrescenta | `extendCollectionView(..., { add: { actions } })` mais a prop `actions[id]` do componente | `(run: { ids, choice? }) => void`, exigida pelo tipo | — |
 | Controle extra da toolbar, conteúdo antes dos registros, rodapé | `parts.slots.toolbarStart`, `toolbarEnd`, `beforeRecords`, `footer`; conteúdo no nível da tela pela prop `slots` do componente (`ReactNode`) | `ComponentType<CollectionViewSlotProps<D, TOptions>>` com `{ state, records, labels, texts, catalogs, icons, options, locale, timeZone?, report(CollectionViewAction<D>) }` | `toolbarStart`/`toolbarEnd`: documents (menu de criar, envio), agenda (navegação de período, Cancelar), finance (Exportar), revenue (condições), marketing, support (Exportar); `beforeRecords`: documents (faixa de fixados), revenue regions (resumo), crm e finance (aviso dado pelo consumidor); `footer`: inventory (salvar e descartar rascunhos, #770), inbox (linha de erro ao marcar) |
+| Cabeçalho da coluna do kanban | `parts.slots.kanbanGroup`. Decisão do dono, 2026-12-10 (#762): um ponto de extensão do mapa de partes, não uma opção, então a regra de corte não se aplica; recebe a coluna e os registros dela e pode reportar ações, como criar no estágio da coluna | `ComponentType<CollectionViewKanbanGroupProps<D, TOptions>>`: as props de um slot mais `group: { groupBy, value, label, records }`, com `value` o id da opção da coluna (`null` na coluna dos registros sem valor); desenhado no cabeçalho de cada coluna, depois dos controles da própria coluna, e só aceito por uma definição que declara o kanban | crm (soma do estágio, Novo lead em {etapa}) |
 | Ícone | `parts.icons[chave]`; as chaves são os ids de view, `all` e toda string de `icon` que a definição nomeia | `ComponentType<{ className?: string }>` | inbox, crm, finance, inventory, legal, tasks |
 | Célula de seleção | `parts.selection`. Decisão do dono, 2026-12-10 (#746): "Pelo mapa de partes do Projects", ou seja, o Projects tasks troca a célula de seleção no mapa de partes para a seleção só de nível superior; a definição não ganha `canSelect` | `CollectionViewCell<D, TOptions>` | projects (tasks) |
 | Ajustes de apresentação das células | `parts.options` (Inbox `dueToneClasses`), tipados pelo `TOptions` das células; exigidos quando as células precisam deles | `TOptions` | inbox |
@@ -1073,7 +1076,7 @@ A tabela é proposta do arquiteto, exceto as linhas em que o texto cita uma deci
 | destinos permitidos por registro (`stagesForRecord`) | legal (1) | fora do formato. Decisão do dono, 2026-12-10 (#762), para #763: "Consumidor recusa, sem dica". A ação `move` chega ao consumidor, que ignora um estágio que o registro não aceita; o cartão volta à coluna, porque só `records` novos o movem; as colunas não dão dica durante o arrasto |
 | rascunhos editáveis com salvar e descartar | inventory (`drafts`) | `report({ type: 'edit' })` da célula e `parts.slots.footer` (#770) |
 | filtro de condições | revenue | `parts.slots.toolbarEnd` |
-| linhas de subtotal por grupo | revenue, crm (2) | `[GAP: renderizador do cabeçalho de grupo para subtotais (revenue, crm) — decides: dono em #770]` |
+| linhas de subtotal por grupo | revenue, crm (2) | no kanban, `parts.slots.kanbanGroup` (decisão do dono, 2026-12-10 (#762): o slot cobre a soma por estágio e o botão de criar no estágio do crm; seção 8); na tabela, `[GAP: renderizador do cabeçalho de grupo para subtotais na tabela (revenue) — decides: dono em #770]` |
 | classes de tom de prazo, ícone de categoria por célula | inbox (`columnSizes`, `dueToneClasses`: só inbox) | `parts.options` (mapa de tipos do domínio) e `parts.icons` |
 | "abrir uma entrada a marca como lida" | inbox (#756) | decisão do dono, 2026-12-10 (#746), "No servidor do consumidor": o servidor do consumidor, em `open`; o texto de #756 é ajustado depois, com #756, não por esta entrega |
 | escolha múltipla em ação em massa | nenhum (a barra de seleção manda uma escolha só, `collection-view-selection-bar.tsx`) | fora do formato: `choice` é uma `string` na ação `run` e em `CollectionViewRun` (decisão do dono, 2026-12-10 (#761)); entra quando um domínio precisar. O `tone: 'destructive'` da mesma lacuna entrou (tabela 10.3) |
@@ -1374,6 +1377,8 @@ Os layouts são os de hoje, da tabela 2.1. Os contextos ficam dentro do seu dom�
 
 **Densidade, data grid e células editáveis** ficam em #770; `density` entra no estado já. Inventory e projects-tasks, que têm células editáveis hoje, esperam por #770.
 
+**Toolbar, menu Exibição e barra de seleção do pattern.** Decisão do dono, 2026-12-10 (#762): CRM, Legal e Finance aceitam a toolbar, o menu Exibição e a barra de seleção do `CollectionView` no lugar dos seus: um menu Exibição só, "Redefinir", "Salvar preferência" desabilitado até uma mudança e a chave de ordem decrescente. As ordenações que trazem a direção no id (`name_asc` / `name_desc`) viram uma ordenação por campo com a direção em `state.sort`, então os ids de ordenação que o consumidor recebe mudam. O aviso que o consumidor dá (`notice`) passa pelo slot `beforeRecords`, abaixo da toolbar, e a busca que precisar ficar é desenhada por `parts.slots.toolbarStart`.
+
 ## 13. O nome da função de definição (R13)
 
 Decisão do dono, 2026-12-10 (#746): o nome é **`defineCollectionView`**. O quadro chama a função de definição por esse nome (done-when de #745; #751, #756, #759, #760). A skill publicada `packages/skills/skills/block-write/references/collection.md:43-82` já documenta, no lado do consumidor, um `defineCollectionView({ key, modes, sorts, groupBys, filters, defaults })` com `useCollectionView(view)` devolvendo `{ query, value, props }`: outro formato, com o mesmo nome. A referência da skill é reescrita em #779 para que o hook receba a definição do tc96.
@@ -1601,13 +1606,16 @@ Fases de #745 e as seções que cada uma consome. Os números de issue são os q
 
 ## 21. Lacunas
 
-- [GAP: renderizador do cabeçalho de grupo para subtotais (revenue, crm) — decides: dono em #770] (seção 10.2)
+- [GAP: renderizador do cabeçalho de grupo para subtotais na tabela (revenue) — decides: dono em #770] (seção 10.2; o kanban fechou em #762)
 - [GAP: quais issues pertencem às fases 3, 4 e 5, e a ordem entre elas — decides: dono em #745, depois que #754 e #756 saírem] (seção 19)
 
 Fechadas por decisão do dono, 2026-12-10 (#762):
 
 - Um contexto é uma definição própria: "Definição própria" (#764; seção 12).
 - O kanban não dá dica de destino por registro: "Consumidor recusa, sem dica"; `stagesForRecord` fica fora do formato (#763; seção 10.2).
+- O cabeçalho da coluna do kanban é o slot `parts.slots.kanbanGroup`, que recebe a coluna e os registros dela e pode reportar ações; ele cobre a soma por estágio e o botão de criar no estágio do crm. Os subtotais da tabela continuam em #770 (seções 8 e 10.2; ao mover o CRM, #766).
+- O kanban oferece de novo todo agrupamento declarado; um cartão só arrasta onde o agrupamento permite mover (seção 5.2; #766).
+- A toolbar, o menu Exibição e a barra de seleção do pattern valem para CRM, Legal e Finance, com as ordenações por campo no lugar das que trazem a direção no id (seção 12; #766).
 
 Fechadas em #761:
 
