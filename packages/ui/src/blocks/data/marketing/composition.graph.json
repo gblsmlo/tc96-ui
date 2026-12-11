@@ -7,110 +7,26 @@
       "from": "@tc96/ui/blocks/data/marketing"
     },
     {
-      "id": "CollectionToolbarDescription",
+      "id": "CollectionView",
       "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionToolbarHeading",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionToolbarTitle",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridDensitySubmenu",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridPagination",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridSearch",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridSortSubmenu",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataTable",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataTableColumnsSubmenu",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettings",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettingsSection",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "Button",
-      "from": "@tc96/ui/button"
     },
     {
       "id": "IconFrame",
       "from": "@tc96/ui/icon-frame"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/ui/input"
+    },
+    {
+      "id": "ToolbarButton",
+      "from": "@tc96/ui/toolbar"
     }
   ],
   "edges": [
     {
       "parent": "Marketing",
-      "child": "CollectionToolbarHeading",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Marketing",
-      "child": "DataGridDensitySubmenu",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Marketing",
-      "child": "DataGridPagination",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Marketing",
-      "child": "DataGridSearch",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Marketing",
-      "child": "DataGridSortSubmenu",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Marketing",
-      "child": "DataTable",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Marketing",
-      "child": "DataTableColumnsSubmenu",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Marketing",
-      "child": "ViewSettings",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Marketing",
-      "child": "Button",
+      "child": "CollectionView",
       "slot": "children",
       "cardinality": "one"
     },
@@ -118,25 +34,19 @@
       "parent": "Marketing",
       "child": "IconFrame",
       "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CollectionToolbarHeading",
-      "child": "CollectionToolbarDescription",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CollectionToolbarHeading",
-      "child": "CollectionToolbarTitle",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "ViewSettings",
-      "child": "ViewSettingsSection",
-      "slot": "children",
       "cardinality": "many"
+    },
+    {
+      "parent": "Marketing",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Marketing",
+      "child": "ToolbarButton",
+      "slot": "children",
+      "cardinality": "one"
     }
   ],
   "reference": "blocks-data-marketing--default"

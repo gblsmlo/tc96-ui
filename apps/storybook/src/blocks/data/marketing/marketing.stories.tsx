@@ -1,20 +1,49 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Marketing } from '@tc96/ui/blocks/data/marketing'
-import { fn } from 'storybook/test'
-import { campaigns, pageSizeOptions, period } from './fixtures/marketing.ts'
+import {
+  Marketing,
+  type MarketingProps,
+  marketingView,
+} from '@tc96/ui/blocks/data/marketing'
+import { ptBRVocabularyLabels as labels } from '@tc96/ui/lib/vocabulary'
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
+import { metaComponent } from '../../../test-utils/meta-component.ts'
+import { campaigns, pageSize } from './fixtures/marketing.ts'
 
 const meta = {
   args: {
-    campaigns,
-    onRetry: fn(),
-    pageSize: 8,
-    pageSizeOptions,
-    period,
+    onAction: fn(),
+    onStateChange: fn(),
+    pageCount: Math.ceil(campaigns.length / pageSize),
+    records: campaigns.slice(0, pageSize),
+    search: '',
+    total: campaigns.length,
   },
-  component: Marketing,
-  parameters: { layout: 'padded' },
+  component: metaComponent<MarketingProps>(Marketing),
+  parameters: {
+    docs: {
+      usage: `
+import { Marketing } from '@tc96/ui/blocks/data/marketing'
+
+export function CampaignsScreen({ campaigns, search, page, state, onStateChange, onAction }) {
+  return (
+    <Marketing
+      onAction={onAction}
+      onStateChange={onStateChange}
+      pageCount={page.count}
+      records={campaigns}
+      search={search}
+      state={state}
+      total={page.total}
+    />
+  )
+}
+`,
+    },
+    layout: 'padded',
+  },
+  render: (args) => <Marketing {...args} />,
   title: 'Blocks/Data/Marketing',
-} satisfies Meta<typeof Marketing>
+} satisfies Meta<MarketingProps>
 
 export default meta
 
@@ -22,4 +51,272 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   name: 'Marketing',
+  play: async ({ canvasElement }) => {
+    await within(canvasElement).findByRole('button', {
+      name: `Ações de ${campaigns[0]?.name}`,
+    })
+  },
+}
+
+export const Loading: Story = {
+  args: { pending: true, records: [] },
+}
+
+export const LoadError: Story = {
+  args: { error: true },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(
+      canvas.getByText(marketingView.texts.errorTitle),
+    ).toBeInTheDocument()
+    await userEvent.click(
+      canvas.getByRole('button', { name: labels.viewStatus.retry }),
+    )
+    await expect(args.onAction).toHaveBeenCalledTimes(1)
+    await expect(args.onAction).toHaveBeenCalledWith({
+      type: 'retry',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const [spring] = campaigns
+
+const startsWith = (text: string) =>
+  new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`)
+
+const tableOf = (container: HTMLElement) =>
+  within(container).getByRole('table', { name: marketingView.texts.title })
+
+const rowOf = (name: string) => {
+  const row = screen
+    .getAllByRole('row')
+    .find((candidate) => within(candidate).queryByText(name) !== null)
+  if (!row) throw new Error(`No row for ${name}`)
+  return row
+}
+
+const openDisplay = async (container: HTMLElement) => {
+  await userEvent.click(
+    within(container).getByRole('button', {
+      name: startsWith(labels.viewSettings.display),
+    }),
+  )
+  return within(await screen.findByRole('menu'))
+}
+
+const chooseInDisplay = async (
+  container: HTMLElement,
+  item: string,
+  option: string,
+) => {
+  const menu = await openDisplay(container)
+  await userEvent.click(menu.getByRole('menuitem', { name: startsWith(item) }))
+  await userEvent.click(
+    await screen.findByRole('menuitemradio', { name: startsWith(option) }),
+  )
+}
+
+const closeMenus = async () => {
+  await userEvent.keyboard('{Escape}')
+  await userEvent.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+}
+
+export const CellsDescribeTheMetrics: Story = {
+  play: async () => {
+    const row = within(rowOf(spring.name))
+    await expect(row.getByText('80% do orçamento')).toBeVisible()
+    await expect(row.getByText('ROAS 5,2x, meta 4,5x')).toBeInTheDocument()
+    await expect(row.getByText('46% de novos compradores')).toBeInTheDocument()
+    await expect(
+      row.getByText(/^Tendência de \d+ para \d+ no período$/),
+    ).toBeInTheDocument()
+    await expect(row.getByText('Alta favorável de')).toBeInTheDocument()
+    await expect(row.getByText('Queda favorável de')).toBeInTheDocument()
+    await expect(
+      rowOf(spring.name).querySelector('[data-slot="sparkline"] path'),
+    ).toHaveAttribute('d', expect.stringMatching(/^M/))
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const ToolbarReportsSearchExportAndCreate: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.type(
+      canvas.getByRole('searchbox', { name: marketingView.texts.search }),
+      'v',
+    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      event: 'search',
+      payload: 'v',
+      type: 'event',
+    })
+    await userEvent.click(
+      canvas.getByRole('button', { name: marketingView.texts.export }),
+    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      event: 'export',
+      payload: null,
+      type: 'event',
+    })
+    await userEvent.click(
+      canvas.getByRole('button', { name: marketingView.texts.create }),
+    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({ type: 'create' })
+    await expect(args.onAction).toHaveBeenCalledTimes(3)
+    await expect(args.onStateChange).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const RowMenuRunsAnAction: Story = {
+  play: async ({ args }) => {
+    await expect(
+      screen.queryByRole('button', { name: `Abrir ${spring.name}` }),
+    ).toBeNull()
+    await userEvent.click(
+      within(rowOf(spring.name)).getByRole('button', {
+        name: `Ações de ${spring.name}`,
+      }),
+    )
+    await userEvent.click(
+      await screen.findByRole('menuitem', {
+        name: marketingView.labels.actions.pause,
+      }),
+    )
+    await expect(args.onAction).toHaveBeenCalledTimes(1)
+    await expect(args.onAction).toHaveBeenCalledWith({
+      action: 'pause',
+      ids: [spring.id],
+      type: 'run',
+    })
+    await expect(args.onStateChange).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const SortReportsOnce: Story = {
+  play: async ({ args, canvasElement }) => {
+    await chooseInDisplay(
+      canvasElement,
+      labels.viewSettings.sortBy,
+      marketingView.labels.sorts.spend,
+    )
+    await closeMenus()
+    await expect(args.onStateChange).toHaveBeenCalledTimes(1)
+    await expect(args.onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ sort: { direction: 'asc', id: 'spend' } }),
+      { sort: { direction: 'asc', id: 'spend' }, type: 'sort' },
+    )
+    await expect(args.onAction).not.toHaveBeenCalled()
+    await expect(
+      tableOf(canvasElement).querySelector(
+        '[data-slot="collection-view-sort-header"]',
+      ),
+    ).toBeNull()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const StatusFilterReportsOnce: Story = {
+  play: async ({ args, canvasElement }) => {
+    await chooseInDisplay(
+      canvasElement,
+      marketingView.labels.filters.status,
+      marketingView.labels.options.status.paused,
+    )
+    await closeMenus()
+    await expect(args.onStateChange).toHaveBeenCalledTimes(1)
+    await expect(args.onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ filters: { status: 'paused' } }),
+      { filter: 'status', type: 'filter', value: 'paused' },
+    )
+    await expect(args.onAction).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const DensityReportsOnce: Story = {
+  play: async ({ args, canvasElement }) => {
+    const table = tableOf(canvasElement)
+    await expect(table).toHaveAttribute('data-density', 'medium')
+    await chooseInDisplay(
+      canvasElement,
+      labels.viewSettings.density,
+      labels.viewDensity.compact,
+    )
+    await closeMenus()
+    await expect(args.onStateChange).toHaveBeenCalledTimes(1)
+    await expect(args.onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ density: 'compact' }),
+      { density: 'compact', type: 'density' },
+    )
+    await expect(args.onAction).not.toHaveBeenCalled()
+    await waitFor(() =>
+      expect(tableOf(canvasElement)).toHaveAttribute('data-density', 'compact'),
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const HiddenColumnReportsOnce: Story = {
+  play: async ({ args, canvasElement }) => {
+    const trend = marketingView.labels.columns.trend
+    const menu = await openDisplay(canvasElement)
+    await userEvent.click(menu.getByRole('menuitemcheckbox', { name: trend }))
+    await closeMenus()
+    await expect(args.onStateChange).toHaveBeenCalledTimes(1)
+    await expect(args.onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        visibleColumns: expect.not.arrayContaining(['trend']),
+      }),
+      expect.objectContaining({ type: 'visibleColumns' }),
+    )
+    await expect(args.onAction).not.toHaveBeenCalled()
+    await waitFor(() =>
+      expect(
+        within(tableOf(canvasElement)).queryByRole('columnheader', {
+          name: trend,
+        }),
+      ).toBeNull(),
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const PageReportsOnce: Story = {
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', {
+        name: labels.collection.nextPage,
+      }),
+    )
+    await expect(args.onStateChange).toHaveBeenCalledTimes(1)
+    await expect(args.onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ page: 2 }),
+      { page: 2, type: 'page' },
+    )
+    await expect(args.onAction).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const PageSizeReportsOnce: Story = {
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('combobox', {
+        name: labels.collection.pageSize,
+      }),
+    )
+    await userEvent.click(await screen.findByRole('option', { name: '20' }))
+    await expect(args.onStateChange).toHaveBeenCalledTimes(1)
+    await expect(args.onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ page: 1, pageSize: 20 }),
+      { pageSize: 20, type: 'pageSize' },
+    )
+    await expect(args.onAction).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
 }
