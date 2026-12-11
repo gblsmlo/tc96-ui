@@ -130,7 +130,7 @@ Regras de desempate, na ordem:
 | Quem decide onde aparece | quem o usa | quem o usa | o próprio block | a story |
 | Instâncias | muitas por tela | uma ou mais, em várias telas | uma por rota ou por seção | uma |
 | Como varia | `variant`, `size` | props, slots, compound | variações numeradas (`app-shell-1..4`) | não varia |
-| Depois de instalar | o consumidor pode editar; o CLI reaproveita o arquivo dele | o consumidor usa pela API; atualiza com `--diff` | o consumidor edita livremente; é ponto de partida | não se instala |
+| Depois de instalar | o consumidor pode editar; o CLI reaproveita o arquivo dele | o consumidor usa pela API; atualiza com `--diff` | o consumidor edita livremente; é ponto de partida (em `data`, muda a definição com `extendCollectionView`, sem editar a cópia) | não se instala |
 | Contrato público | props do componente | `index.ts` no `public-api-exports.json` | `index.ts` no `public-api-exports.json` como `block:<nome>` | nenhum |
 | Pode importar | `utils` | `ui`, `helpers`, outro pattern por caminho | `ui`, `helpers`, patterns por arquivo | tudo |
 | Nunca importa | pattern, block | block | outro block | — |
@@ -147,12 +147,21 @@ Caminho: `packages/ui/src/blocks/<categoria>/<grupo>/<block>/`. Story: `Blocks/<
 | Categoria | Pasta | Escolha quando a tela serve para… | Grupos atuais e previstos | Patterns que costuma consumir |
 | --- | --- | --- | --- | --- |
 | Application | `application/` | dar moldura ou acesso ao app | `shell` (`app-shell-1..4`), `auth` (`login-1`, `signup-1`, `forgot-password-1`, `reset-password-1`, `otp-1`), `settings` (`settings-<categoria>-<n>`, em oito categorias), `stats` (`stats-1..6`), `card` (`card-1..6`), `list` (`list-1..6`), `empty-state` (`empty-state-1..6`), `timeline` (`timeline-1..4`), `dashboard` (`dashboard-1..3`), `navbar` (`navbar-1..12`), `onboarding` (`onboarding-1..3`), `rich-text-editor` (`rich-text-editor-1..5`), `flow` (`flow-1..4`), `record-dialog` (`record-dialog-1..7`, por categoria: `Agenda` 1 e 2, `Leads` 3, `Contacts` 4, `Notes` 5, `Legal` 6, `Projects` 7), `errors` | `surfaces/settings`, `surfaces/state`, `widgets`, `record-dialog` |
-| Data | `data/` | ver e editar registros de qualquer domínio | por domínio: `agenda`, `crm`, `documents`, `finance`, `inbox`, `inventory`, `legal`, `marketing`, `projects`, `revenue`, `support`, `tasks`, `team`; peças comuns em `shared/` | `collection`, `data-table`, `data-grid`, `properties` |
+| Data | `data/` | ver e editar registros de qualquer domínio | por domínio: `agenda`, `crm`, `documents`, `finance`, `inbox`, `inventory`, `legal`, `marketing`, `projects`, `revenue`, `support`, `tasks`, `team`; cada um é uma definição sobre `collection-view` (ver abaixo); só `properties/` e algumas peças de registro ficam em `shared/` | `collection-view`, `properties` |
 | Charts | `charts/` | ler métricas | `dashboard`, `report` | `widgets` |
 | Solutions | `solutions/` | uma vertical sem categoria própria (CRM, helpdesk) | `crm` (candidatos: `Templates/Contacts`, `DealBoard`, `ContactDetail`) | vários |
 | AI & Agents | `ai-agents/` | conversar com IA ou acompanhar agentes | `ai-chat` (`ai-chat-1`) | `chat/*` |
 | eCommerce | `ecommerce/` | catálogo, carrinho, checkout, pedidos | nenhum ainda | `collection`, `widgets` |
 | Marketing | `marketing/` | páginas públicas e suas seções (hero, pricing, CTA) | nenhum ainda | poucos; quase sempre só `ui` |
+
+**Um domínio de dados é uma definição, não um block montado à mão** ([ADR 0013](../../.specs/adr/0013-data-domain-as-collection-view-definition.md)). A pergunta de D1, "variação estrutural ou configuração por props?", tem aqui a segunda resposta: o domínio configura o pattern `collection-view` (`packages/ui/src/patterns/collection-view`) e não monta toolbar, colunas, ações de seleção nem view settings. Em `packages/ui/src/blocks/data/<domínio>/` moram:
+
+- `<domínio>-view.ts`: a definição, sem React, feita com `defineCollectionView` (ids, tamanhos, filtros, ordenações, ações, rótulos e textos); exporta `<domínio>View`.
+- `<domínio>-parts.tsx`: o mapa de partes, feito com `defineCollectionParts` e indexado pelos mesmos ids (células, renderizadores, ícones e encaixes); exporta `<domínio>Parts`.
+- `<domínio>.tsx`: o componente público fino, que monta `CollectionView` com os dois.
+- Um domínio com contextos tem uma definição por contexto, `<domínio>-<contexto>-view.ts`, reunidas em `<domínio>-views.ts`; `finance` e `legal` as guardam em `contexts/`.
+
+O import do consumidor não muda (`@tc96/ui/blocks/data/<domínio>`). O consumidor muda um domínio instalado com `extendCollectionView(view, { change, remove, add })`. As pastas `shared/table`, `shared/grid` e a moldura de `shared/collection` saíram: nenhum domínio as usa.
 
 Desempate de categoria, na ordem:
 
