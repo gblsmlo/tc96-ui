@@ -7,15 +7,7 @@
       "from": "@tc96/ui/blocks/data/finance"
     },
     {
-      "id": "ActionBar",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionPagination",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettingsSection",
+      "id": "CollectionView",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -31,16 +23,12 @@
       "from": "@tc96/ui/patterns"
     },
     {
+      "id": "ToolbarButton",
+      "from": "@tc96/ui/toolbar"
+    },
+    {
       "id": "Alert",
       "from": "@tc96/ui/alert"
-    },
-    {
-      "id": "Skeleton",
-      "from": "@tc96/ui/skeleton"
-    },
-    {
-      "id": "Menu",
-      "from": "@tc96/ui/menu"
     },
     {
       "id": "Button",
@@ -50,21 +38,9 @@
   "edges": [
     {
       "parent": "Finance",
-      "child": "ActionBar",
+      "child": "CollectionView",
       "slot": "children",
       "cardinality": "one"
-    },
-    {
-      "parent": "Finance",
-      "child": "CollectionPagination",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Finance",
-      "child": "ViewSettingsSection",
-      "slot": "children",
-      "cardinality": "many"
     },
     {
       "parent": "Finance",
@@ -86,19 +62,13 @@
     },
     {
       "parent": "Finance",
-      "child": "Alert",
+      "child": "ToolbarButton",
       "slot": "children",
       "cardinality": "one"
     },
     {
       "parent": "Finance",
-      "child": "Skeleton",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Finance",
-      "child": "Menu",
+      "child": "Alert",
       "slot": "children",
       "cardinality": "one"
     },
@@ -106,7 +76,7 @@
       "parent": "Finance",
       "child": "Button",
       "slot": "children",
-      "cardinality": "many"
+      "cardinality": "one"
     }
   ],
   "reference": "blocks-data-finance--default"

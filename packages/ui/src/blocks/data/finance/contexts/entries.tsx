@@ -1,4 +1,12 @@
-import { propertyIcons } from '@tc96/ui/lib/vocabulary'
+import { emptyValueLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
+import {
+  collectionViewType,
+  defineCollectionView,
+} from '@tc96/ui/patterns/collection-view/core'
+import {
+  type CollectionViewCellProps,
+  defineCollectionParts,
+} from '@tc96/ui/patterns/collection-view/parts'
 import {
   DataSelect,
   dataSelectOptions,
@@ -16,405 +24,425 @@ import {
   FinanceOwnerField,
   FinanceSelectField,
   FinanceStageField,
+  FinanceTitleCell,
 } from '../finance-fields'
 import {
   financeCategoryDirectionOf,
+  financeDefaultOptions,
   financeEntryKinds,
   financeEntryTypes,
   financeFeeTypes,
+  financeIcons,
   financeKindAppearance,
   financeKindDirection,
+  financeLabels,
   financeSituationAppearance,
   financeSituations,
+  financeStageOptions,
+  financeTexts,
 } from '../finance-options'
-import { createEntriesSelectionActions } from '../finance-selection-actions'
-import type {
-  FinanceEntry,
-  FinanceEntryColumnId,
-  FinanceEntrySort,
-  FinanceEntryView,
-} from '../types'
-import {
-  type FinanceDefinition,
-  type FinanceExtraFilter,
-  type FinanceStageOption,
-  financeField,
-  financeFixedStages,
-} from './definition'
+import { FinanceExportButton } from '../finance-slots'
+import type { FinanceEntry, FinancePartsOptions } from '../types'
 
-const field = financeField<FinanceEntry>
+const { kinds, situations } = financeLabels
 
-const stagesForEntry = (
-  item: FinanceEntry,
-  stages: readonly FinanceStageOption[],
-) =>
-  stages.filter(
-    (stage) =>
-      stage.id === item.situation ||
-      (stage.id !== 'overdue' &&
-        !(item.situation === 'overdue' && stage.id === 'open')),
-  )
-
-export const financeEntryColumns: readonly FinanceEntryColumnId[] = [
-  'title',
-  'kind',
-  'feeType',
-  'client',
-  'case',
-  'owner',
-  'account',
-  'category',
-  'due',
-  'amount',
-  'situation',
-]
-
-export const financeEntryDefinition: FinanceDefinition<
-  FinanceEntry,
-  FinanceEntryColumnId,
-  FinanceEntryView,
-  FinanceEntrySort
-> = {
-  canSelect: ({
-    onBulkDelete,
-    onBulkOwnerChange,
-    onBulkSettle,
-    onExportSelected,
-  }) =>
-    Boolean(
-      onBulkDelete || onBulkOwnerChange || onBulkSettle || onExportSelected,
-    ),
-  columns: financeEntryColumns,
-  context: 'entries',
-  defaultVisibleColumns: [
-    'title',
-    'kind',
-    'client',
-    'case',
-    'due',
-    'amount',
-    'situation',
-  ],
-  fields: {
-    account: field(
-      propertyIcons.account,
-      190,
-      (item) => item.accountId,
-      (item, context, label) => {
-        const { accounts, labels } = context
-        if (item.counterpartAccountId) {
-          const describe = (id: string | null) => {
-            const account = accounts.find((option) => option.id === id)
-            return {
-              label: account?.label ?? labels.noValue,
-              type: account ? account.type : null,
-            }
-          }
-          return (
-            <FinanceTransferAccounts
-              from={describe(item.accountId)}
-              labels={labels}
-              to={describe(item.counterpartAccountId)}
-            />
-          )
-        }
-        const { onAccountChange } = context
-        const current = accounts.find((option) => option.id === item.accountId)
-        const offered = financeAccountOptions(
-          financeAccountsFor(
-            accounts,
-            [financeKindDirection[item.kind]],
-            item.accountId,
-          ),
-          labels,
-        )
-        return (
-          <FinanceSelectField
-            context={context}
-            emptyLabel={labels.noAccount}
-            label={
-              current
-                ? labels.accountWithType(
-                    label,
-                    labels.accountTypes[financeAccountTypeOf(current.type)],
-                  )
-                : label
-            }
-            onChange={
-              onAccountChange && item.canEdit
-                ? (accountId) => onAccountChange(item.id, accountId)
-                : undefined
-            }
-            options={offered}
-            value={item.accountId}
-          />
-        )
-      },
-      { interactive: true },
-    ),
-    amount: field(
-      propertyIcons.amount,
-      150,
-      (item) => item.amountCents,
-      (item, context, label) => {
-        const { onAmountChange } = context
-        return (
-          <FinanceAmountField
-            cents={item.amountCents}
-            context={context}
-            direction={financeKindDirection[item.kind]}
-            label={label}
-            named
-            onCommit={
-              onAmountChange && (item.canEditAmount ?? item.canEdit)
-                ? (cents) => onAmountChange(item.id, cents)
-                : undefined
-            }
-          />
-        )
-      },
-      { interactive: true },
-    ),
-    case: field(
-      propertyIcons.case,
-      220,
-      (item) => item.caseId,
-      (item, context, label) => (
-        <FinanceCatalogField
-          context={context}
-          label={label}
-          options={context.cases}
-          value={item.caseId}
-        />
-      ),
-    ),
-    category: field(
-      propertyIcons.category,
-      180,
-      (item) => item.categoryId,
-      (item, context, label) => {
-        const { categories, labels, onCategoryChange } = context
-        const direction =
-          financeCategoryDirectionOf[financeKindDirection[item.kind]]
-        const offered = categories.filter(
-          (category) =>
-            category.id === item.categoryId ||
-            !category.direction ||
-            category.direction === direction,
-        )
-        return (
-          <FinanceSelectField
-            context={context}
-            emptyLabel={labels.noCategory}
-            label={label}
-            onChange={
-              onCategoryChange && item.canEdit && direction
-                ? (categoryId) => onCategoryChange(item.id, categoryId)
-                : undefined
-            }
-            options={offered}
-            value={item.categoryId}
-          />
-        )
-      },
-      { interactive: true },
-    ),
-    client: field(
-      propertyIcons.client,
-      200,
-      (item) => item.clientId,
-      (item, context, label) => (
-        <FinanceCatalogField
-          context={context}
-          label={label}
-          options={context.clients}
-          value={item.clientId}
-        />
-      ),
-    ),
-    due: field(
-      propertyIcons.due,
-      140,
-      (item) => item.dueOn,
-      (item, context, label) => {
-        const { onDueChange } = context
-        return (
-          <FinanceDueField
-            context={context}
-            label={label}
-            onChange={
-              onDueChange && (item.canEditDue ?? item.canEdit)
-                ? (dueOn) => onDueChange(item.id, dueOn)
-                : undefined
-            }
-            overdue={item.situation === 'overdue'}
-            value={item.dueOn}
-          />
-        )
-      },
-      { interactive: true },
-    ),
-    feeType: field(
-      propertyIcons.feeType,
-      170,
-      (item) => item.feeType,
-      (item, { labels }, label) =>
-        item.feeType ? (
-          <DataSelect
-            ariaLabel={label}
-            options={financeFeeTypes.map((value) => ({
-              label: labels.feeTypes[value],
-              value,
-            }))}
-            value={item.feeType}
-            variant="plain"
-          />
-        ) : null,
-    ),
-    kind: field(
-      propertyIcons.type,
-      190,
-      (item) => item.kind,
-      (item, { labels }, label) => (
-        <DataSelect
-          ariaLabel={label}
-          options={dataSelectOptions(
-            financeEntryKinds,
-            labels.kinds,
-            financeKindAppearance,
-          )}
-          value={item.kind}
-          variant="plain"
-        />
-      ),
-    ),
-    owner: field(
-      propertyIcons.person,
-      190,
-      (item) => item.ownerId,
-      (item, context, label) => {
-        const { onOwnerChange } = context
-        return (
-          <FinanceOwnerField
-            context={context}
-            label={label}
-            onChange={
-              onOwnerChange && item.canEdit
-                ? (ownerId) => onOwnerChange(item.id, ownerId)
-                : undefined
-            }
-            value={item.ownerId}
-          />
-        )
-      },
-      { interactive: true, skeleton: 'avatar' },
-    ),
-    situation: field(
-      propertyIcons.status,
-      160,
-      (item) => item.situation,
-      (item, context, label) => (
-        <FinanceStageField
-          context={context}
-          fallbackToCanEdit
-          label={label}
-          options={stagesForEntry(item, context.stages)}
-          record={item}
-          value={item.situation}
-        />
-      ),
-      { interactive: true, skeleton: 'badge' },
-    ),
+export const financeEntriesView = defineCollectionView({
+  key: 'finance-entries',
+  record: {
+    type: collectionViewType<FinanceEntry>(),
+    key: 'id',
+    label: 'title',
   },
-  filters: ({ extras, filters, labels, setFilter }) => {
-    const items: FinanceExtraFilter[] = []
-    const { accounts = [], accountsLoading = false } = extras
-    if (extras.onTypeFilterChange)
-      items.push({
-        allLabel: labels.allTypes,
-        icon: propertyIcons.type,
-        id: 'type',
-        label: labels.type,
-        onChange: (id) => setFilter('type', id),
-        options: financeEntryTypes.map((id) => ({
-          id,
-          label: labels.types[id],
-        })),
-        value: filters.type,
-      })
-    if (extras.onKindFilterChange)
-      items.push({
-        allLabel: labels.allKinds,
-        icon: propertyIcons.type,
-        id: 'kind',
-        label: labels.kind,
-        onChange: (id) => setFilter('kind', id),
-        options: financeEntryKinds.map((id) => ({
-          id,
-          label: labels.kinds[id],
-        })),
-        value: filters.kind,
-      })
-    if (extras.onFeeTypeFilterChange)
-      items.push({
-        allLabel: labels.allFeeTypes,
-        icon: propertyIcons.feeType,
-        id: 'feeType',
-        label: labels.feeType,
-        onChange: (id) => setFilter('feeType', id),
-        options: financeFeeTypes.map((id) => ({
-          id,
-          label: labels.feeTypes[id],
-        })),
-        value: filters.feeType,
-      })
-    if (
-      extras.onAccountFilterChange &&
-      (accounts.length > 0 || accountsLoading)
-    )
-      items.push({
-        allLabel: labels.allAccounts,
-        icon: propertyIcons.account,
-        id: 'account',
-        label: labels.account,
-        loading: accountsLoading,
-        onChange: (id) => setFilter('account', id),
-        options: financeAccountOptions(accounts, labels),
-        value: filters.account,
-      })
-    return items
-  },
-  case: { column: 'case', getId: (item) => item.caseId },
-  client: { column: 'client', getId: (item) => item.clientId },
-  getOwnerId: (item) => item.ownerId,
-  getStageId: (item) => item.situation,
-  kind: {
-    column: 'kind',
-    getKind: (item) => item.kind,
-    options: (labels) =>
-      financeEntryKinds.map((id) => ({ id, label: labels.kinds[id] })),
-  },
-  labels: (labels) => labels.contexts.entries,
-  selectionActions: createEntriesSelectionActions,
-  settingsColumns: [
-    'kind',
-    'feeType',
-    'situation',
-    'client',
-    'case',
-    'owner',
-    'account',
-    'category',
-    'due',
-    'amount',
+  layouts: { datatable: true },
+  views: { all: true, items: ['receivable', 'payable'], saved: true },
+  columns: [
+    { id: 'title', size: 320, loading: 'title' },
+    { id: 'kind', size: 190, hideable: true, icon: 'type' },
+    { id: 'feeType', size: 170, hideable: true, icon: 'feeType' },
+    { id: 'client', size: 200, hideable: true, icon: 'client' },
+    { id: 'case', size: 220, hideable: true, icon: 'case' },
+    {
+      id: 'owner',
+      size: 190,
+      hideable: true,
+      icon: 'person',
+      loading: 'avatar',
+    },
+    { id: 'account', size: 190, hideable: true, icon: 'account' },
+    { id: 'category', size: 180, hideable: true, icon: 'category' },
+    { id: 'due', size: 140, hideable: true, icon: 'due' },
+    { id: 'amount', size: 150, hideable: true, icon: 'amount', align: 'end' },
+    {
+      id: 'situation',
+      size: 160,
+      hideable: true,
+      icon: 'status',
+      loading: 'badge',
+    },
   ],
   sorts: ['due', 'amount', 'updated', 'client'],
-  stageColumn: 'situation',
-  stages: ({ labels }) =>
-    financeFixedStages(
-      financeSituations,
-      labels.situations,
-      financeSituationAppearance,
-    ),
-  views: ['all', 'receivable', 'payable'],
+  filters: {
+    stage: { options: financeSituations, multiple: true, icon: 'status' },
+    type: { options: financeEntryTypes, icon: 'type' },
+    kind: { options: financeEntryKinds, icon: 'type' },
+    feeType: { options: financeFeeTypes, icon: 'feeType' },
+    account: { options: 'accounts', icon: 'account' },
+    owner: { options: 'owners', icon: 'person' },
+  },
+  groupings: {
+    stage: { field: 'situation', options: financeSituations },
+    kind: { field: 'kind', options: financeEntryKinds },
+    client: { field: 'clientId', options: 'clients' },
+    case: { field: 'caseId', options: 'cases' },
+    owner: { field: 'ownerId', options: 'owners' },
+  },
+  actions: {
+    settle: {
+      on: 'selection',
+      choices: 'settleAccounts',
+      icon: 'settle',
+      when: { canSettle: true },
+    },
+    owner: {
+      on: 'selection',
+      choices: 'owners',
+      icon: 'person',
+      when: { canEdit: true },
+    },
+    exportSelected: { on: 'selection', icon: 'export' },
+    delete: { on: 'selection', icon: 'delete', tone: 'destructive' },
+  },
+  edits: [
+    'accountId',
+    'amountCents',
+    'categoryId',
+    'dueOn',
+    'ownerId',
+    'situation',
+  ],
+  events: { export: collectionViewType<null>() },
+  create: {},
+  pagination: true,
+  selection: true,
+  savePreference: true,
+  defaults: {
+    visibleColumns: [
+      'title',
+      'kind',
+      'client',
+      'case',
+      'due',
+      'amount',
+      'situation',
+    ],
+  },
+  labels: {
+    columns: {
+      account: propertyLabels.account,
+      amount: propertyLabels.amount,
+      case: propertyLabels.case,
+      category: propertyLabels.category,
+      client: propertyLabels.client,
+      due: propertyLabels.due,
+      feeType: propertyLabels.feeType,
+      kind: propertyLabels.type,
+      owner: propertyLabels.owner,
+      situation: propertyLabels.status,
+      title: 'Descrição',
+    },
+    sorts: {
+      due: propertyLabels.due,
+      amount: propertyLabels.amount,
+      updated: 'Atualização',
+      client: propertyLabels.client,
+    },
+    filters: {
+      stage: propertyLabels.status,
+      type: propertyLabels.type,
+      kind: propertyLabels.entryKind,
+      feeType: propertyLabels.feeType,
+      account: propertyLabels.account,
+      owner: propertyLabels.owner,
+    },
+    options: {
+      stage: situations,
+      type: financeLabels.types,
+      kind: kinds,
+      feeType: financeLabels.feeTypes,
+    },
+    anyValue: {
+      type: 'Todos',
+      kind: 'Todos',
+      feeType: 'Todos',
+      account: 'Todos',
+      owner: 'Todos',
+    },
+    groupings: {
+      stage: propertyLabels.status,
+      kind: propertyLabels.type,
+      client: propertyLabels.client,
+      case: propertyLabels.case,
+      owner: propertyLabels.owner,
+    },
+    actions: {
+      settle: 'Pagar',
+      owner: propertyLabels.owner,
+      exportSelected: 'Exportar',
+      delete: 'Excluir',
+    },
+    views: { all: 'Todos', receivable: 'A receber', payable: 'A pagar' },
+  },
+  texts: {
+    ...financeTexts,
+    create: 'Novo lançamento',
+    empty: 'Nenhum lançamento ainda.',
+    emptyFiltered: 'Nenhum lançamento com esses filtros.',
+    emptyGroup: 'Nenhum lançamento neste grupo.',
+    errorTitle: 'Não foi possível listar os lançamentos',
+    loading: 'Carregando lançamentos',
+    noAccount: emptyValueLabels.display(propertyLabels.account),
+    noCategory: emptyValueLabels.display(propertyLabels.category),
+    pagination: 'Paginação de lançamentos',
+    selectAll: 'Selecionar todos os lançamentos',
+    selectionActions: 'Ações dos lançamentos selecionados',
+    title: 'Lançamentos',
+    toolbar: 'Controles de lançamentos',
+    unassigned: emptyValueLabels.display(propertyLabels.owner),
+    viewCount: {
+      one: '{label}, {count} lançamento',
+      other: '{label}, {count} lançamentos',
+    },
+  },
+})
+
+type EntryCell = CollectionViewCellProps<
+  typeof financeEntriesView,
+  FinancePartsOptions
+>
+
+const stageOptions = financeStageOptions(
+  financeSituations,
+  situations,
+  financeSituationAppearance,
+)
+
+const kindOptions = dataSelectOptions(
+  financeEntryKinds,
+  kinds,
+  financeKindAppearance,
+)
+
+function AccountCell(cell: EntryCell) {
+  const { labels, options, record, report, texts } = cell
+  const label = labels.columns.account
+  const { accounts } = options
+  if (record.counterpartAccountId) {
+    const describe = (id: string | null) => {
+      const account = accounts.find((option) => option.id === id)
+      return {
+        label: account?.label ?? texts.noValue,
+        type: account ? account.type : null,
+      }
+    }
+    return (
+      <FinanceTransferAccounts
+        from={describe(record.accountId)}
+        texts={texts}
+        to={describe(record.counterpartAccountId)}
+      />
+    )
+  }
+  const current = accounts.find((option) => option.id === record.accountId)
+  return (
+    <FinanceSelectField
+      cell={cell}
+      emptyLabel={texts.noAccount}
+      label={
+        current
+          ? texts.accountWithType
+              .replace('{account}', label)
+              .replace(
+                '{type}',
+                texts.accountTypes[financeAccountTypeOf(current.type)],
+              )
+          : label
+      }
+      onChange={
+        record.canEdit
+          ? (value) =>
+              report({ field: 'accountId', id: record.id, type: 'edit', value })
+          : undefined
+      }
+      options={financeAccountOptions(
+        financeAccountsFor(
+          accounts,
+          [financeKindDirection[record.kind]],
+          record.accountId,
+        ),
+        texts,
+      )}
+      value={record.accountId}
+    />
+  )
 }
+
+function CategoryCell(cell: EntryCell) {
+  const { labels, options, record, report, texts } = cell
+  const direction =
+    financeCategoryDirectionOf[financeKindDirection[record.kind]]
+  return (
+    <FinanceSelectField
+      cell={cell}
+      emptyLabel={texts.noCategory}
+      label={labels.columns.category}
+      onChange={
+        record.canEdit && direction
+          ? (value) =>
+              report({
+                field: 'categoryId',
+                id: record.id,
+                type: 'edit',
+                value,
+              })
+          : undefined
+      }
+      options={options.categories.filter(
+        (category) =>
+          category.id === record.categoryId ||
+          !category.direction ||
+          category.direction === direction,
+      )}
+      value={record.categoryId}
+    />
+  )
+}
+
+export const financeEntriesParts = defineCollectionParts<
+  typeof financeEntriesView,
+  FinancePartsOptions
+>(financeEntriesView, {
+  cells: {
+    title: FinanceTitleCell,
+    kind: ({ labels, record }) => (
+      <DataSelect
+        ariaLabel={labels.columns.kind}
+        options={kindOptions}
+        value={record.kind}
+        variant="plain"
+      />
+    ),
+    feeType: ({ labels, record }) =>
+      record.feeType ? (
+        <DataSelect
+          ariaLabel={labels.columns.feeType}
+          options={financeFeeTypes.map((value) => ({
+            label: labels.options.feeType[value],
+            value,
+          }))}
+          value={record.feeType}
+          variant="plain"
+        />
+      ) : null,
+    client: (cell) => (
+      <FinanceCatalogField
+        cell={cell}
+        label={cell.labels.columns.client}
+        options={cell.catalogs.clients ?? []}
+        value={cell.record.clientId}
+      />
+    ),
+    case: (cell) => (
+      <FinanceCatalogField
+        cell={cell}
+        label={cell.labels.columns.case}
+        options={cell.catalogs.cases ?? []}
+        value={cell.record.caseId}
+      />
+    ),
+    owner: ({ catalogs, labels, record, report, texts }) => (
+      <FinanceOwnerField
+        label={labels.columns.owner}
+        onChange={
+          record.canEdit
+            ? (value) =>
+                report({ field: 'ownerId', id: record.id, type: 'edit', value })
+            : undefined
+        }
+        owners={catalogs.owners ?? []}
+        placeholder={texts.unassigned}
+        value={record.ownerId}
+      />
+    ),
+    account: AccountCell,
+    category: CategoryCell,
+    due: (cell) => {
+      const { labels, record, report } = cell
+      return (
+        <FinanceDueField
+          cell={cell}
+          label={labels.columns.due}
+          onChange={
+            (record.canEditDue ?? record.canEdit)
+              ? (value) =>
+                  report({ field: 'dueOn', id: record.id, type: 'edit', value })
+              : undefined
+          }
+          overdue={record.situation === 'overdue'}
+          value={record.dueOn}
+        />
+      )
+    },
+    amount: (cell) => {
+      const { labels, record, report } = cell
+      return (
+        <FinanceAmountField
+          cell={cell}
+          cents={record.amountCents}
+          direction={financeKindDirection[record.kind]}
+          label={labels.columns.amount}
+          named
+          onCommit={
+            (record.canEditAmount ?? record.canEdit)
+              ? (value) =>
+                  report({
+                    field: 'amountCents',
+                    id: record.id,
+                    type: 'edit',
+                    value,
+                  })
+              : undefined
+          }
+        />
+      )
+    },
+    situation: ({ labels, record, report }) => (
+      <FinanceStageField
+        label={labels.columns.situation}
+        onChange={
+          (record.canEditStatus ?? record.canEdit)
+            ? (stage) => {
+                const value = financeSituations.find((item) => item === stage)
+                if (value)
+                  report({
+                    field: 'situation',
+                    id: record.id,
+                    type: 'edit',
+                    value,
+                  })
+              }
+            : undefined
+        }
+        options={stageOptions.filter(
+          (stage) =>
+            stage.id === record.situation ||
+            (stage.id !== 'overdue' &&
+              !(record.situation === 'overdue' && stage.id === 'open')),
+        )}
+        value={record.situation}
+      />
+    ),
+  },
+  icons: financeIcons,
+  slots: { toolbarEnd: FinanceExportButton },
+  options: financeDefaultOptions,
+})

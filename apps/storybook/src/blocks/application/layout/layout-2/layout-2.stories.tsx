@@ -11,13 +11,11 @@ const meta = {
   args: {
     children: (
       <Crm
-        context="contacts"
-        mode="table"
-        onCreate={fn()}
-        onOpen={fn()}
+        catalogs={{ tags }}
+        context="people"
+        defaultState={{ layout: 'datatable' }}
+        onAction={fn()}
         records={people}
-        tags={tags}
-        variant="people"
       />
     ),
     top: <Stats1 stats={stats} />,

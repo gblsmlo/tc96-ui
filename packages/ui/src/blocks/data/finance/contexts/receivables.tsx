@@ -1,227 +1,210 @@
+import { emptyValueLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
-  ChatCircleIcon,
-  DotsThreeIcon,
-  InfoIcon,
-  ListNumbersIcon,
-} from '@phosphor-icons/react'
-import { Alert, AlertTitle } from '@tc96/ui/alert'
-import { Button } from '@tc96/ui/button'
-import { propertyIcons } from '@tc96/ui/lib/vocabulary'
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
+  collectionViewType,
+  defineCollectionView,
+} from '@tc96/ui/patterns/collection-view/core'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
 import {
   FinanceAmountField,
   FinanceStageField,
   FinanceTextField,
+  FinanceTitleCell,
   FinanceToneTextField,
 } from '../finance-fields'
 import {
   financeChargeAppearance,
   financeChargeStatuses,
+  financeDefaultOptions,
+  financeIcons,
+  financeLabels,
+  financeStageOptions,
+  financeTexts,
   formatFinanceDay,
 } from '../finance-options'
-import { createReceivablesSelectionActions } from '../finance-selection-actions'
+import { FinanceExportButton, FinanceTruncatedNotice } from '../finance-slots'
 import type {
   FinanceChargeStatus,
+  FinancePartsOptions,
   FinanceReceivable,
-  FinanceReceivableColumnId,
-  FinanceReceivableSort,
-  FinanceReceivableView,
+  FinanceReceivableRow,
 } from '../types'
-import {
-  type FinanceDefinition,
-  type FinanceFieldContext,
-  type FinanceStageOption,
-  financeField,
-  financeFixedStages,
-} from './definition'
 
-const field = financeField<FinanceReceivable>
+const { chargeStatuses } = financeLabels
+
+export const financeReceivableRowOf = (
+  record: FinanceReceivable,
+): FinanceReceivableRow => ({
+  ...record,
+  canIssueCharge: record.chargeAction === 'issue',
+  canReissueCharge: record.chargeAction === 'reissue',
+})
+
+export const financeReceivablesView = defineCollectionView({
+  key: 'finance-receivables',
+  record: {
+    type: collectionViewType<FinanceReceivableRow>(),
+    key: 'id',
+    label: 'title',
+  },
+  layouts: { datatable: true },
+  views: { all: true, saved: true },
+  columns: [
+    { id: 'title', size: 320, loading: 'title' },
+    { id: 'installment', size: 260, hideable: true, icon: 'installment' },
+    { id: 'amount', size: 140, hideable: true, icon: 'amount', align: 'end' },
+    { id: 'due', size: 160, hideable: true, icon: 'due' },
+    { id: 'lastContact', size: 150, hideable: true, icon: 'lastContact' },
+    {
+      id: 'charge',
+      size: 260,
+      hideable: true,
+      icon: 'charge',
+      loading: 'badge',
+    },
+  ],
+  sorts: ['due', 'amount'],
+  filters: {
+    stage: { options: financeChargeStatuses, multiple: true, icon: 'status' },
+  },
+  groupings: { stage: { field: 'charge', options: financeChargeStatuses } },
+  actions: {
+    contact: { on: 'row', when: { canContact: true } },
+    collected: { on: ['row', 'selection'], icon: 'collected' },
+    issueCharge: { on: 'row', when: { canIssueCharge: true } },
+    reissueCharge: { on: 'row', when: { canReissueCharge: true } },
+    exportSelected: { on: 'selection', icon: 'export' },
+  },
+  edits: ['charge'],
+  events: { export: collectionViewType<null>() },
+  create: {},
+  pagination: true,
+  selection: true,
+  savePreference: true,
+  labels: {
+    columns: {
+      amount: propertyLabels.amount,
+      charge: propertyLabels.charge,
+      due: propertyLabels.due,
+      installment: 'Parcela',
+      lastContact: 'Último contato',
+      title: propertyLabels.client,
+    },
+    sorts: { due: propertyLabels.due, amount: propertyLabels.amount },
+    filters: { stage: propertyLabels.charge },
+    options: { stage: chargeStatuses },
+    groupings: { stage: propertyLabels.charge },
+    actions: {
+      contact: 'Cobrar',
+      collected: 'Marcar cobrado',
+      issueCharge: 'Emitir cobrança',
+      reissueCharge: 'Reemitir cobrança',
+      exportSelected: 'Exportar',
+    },
+    views: { all: 'Todos' },
+  },
+  texts: {
+    ...financeTexts,
+    chargeFailed: 'Falha ao gerar cobrança em {day}',
+    create: 'Novo lançamento',
+    empty: 'Nenhuma parcela vencida ou a vencer nos próximos 3 dias.',
+    emptyFiltered: 'Nenhuma parcela com esses filtros.',
+    emptyGroup: 'Nenhuma parcela neste grupo.',
+    errorTitle: 'Não foi possível carregar a fila de cobrança',
+    loading: 'Carregando cobranças',
+    noCharge: emptyValueLabels.display(propertyLabels.charge),
+    pagination: 'Paginação da fila de cobrança',
+    selectAll: 'Selecionar todas as parcelas',
+    selectionActions: 'Ações das parcelas selecionadas',
+    title: propertyLabels.charge,
+    toolbar: 'Controles de cobrança',
+    truncated: 'Mostrando as 500 parcelas mais atrasadas.',
+    viewCount: {
+      one: '{label}, {count} parcela',
+      other: '{label}, {count} parcelas',
+    },
+  },
+})
 
 const providerCharges: readonly FinanceChargeStatus[] = [
   'amount_mismatch',
   'paid_after_cancel',
 ]
 
-const stagesForCharge = (
-  item: FinanceReceivable,
-  stages: readonly FinanceStageOption[],
-) =>
-  stages.filter(
-    (stage) =>
-      !providerCharges.some((charge) => charge === stage.id) ||
-      stage.id === item.charge,
-  )
+const stageOptions = financeStageOptions(
+  financeChargeStatuses,
+  chargeStatuses,
+  financeChargeAppearance,
+)
 
-export const financeReceivableColumns: readonly FinanceReceivableColumnId[] = [
-  'title',
-  'installment',
-  'amount',
-  'due',
-  'lastContact',
-  'charge',
-]
-
-function ChargeField({
-  context,
-  item,
-  label,
-}: Readonly<{
-  context: FinanceFieldContext
-  item: FinanceReceivable
-  label: string
-}>) {
-  const { labels, locale } = context
-  if (!item.charge && !item.chargeFailedOn)
-    return <span className="text-muted-foreground">{labels.noCharge}</span>
-  return (
-    <span className="flex min-w-0 flex-wrap items-center gap-2">
-      {item.charge ? (
-        <FinanceStageField
-          context={context}
-          label={label}
-          options={stagesForCharge(item, context.stages)}
-          record={item}
-          value={item.charge}
-        />
-      ) : null}
-      {item.chargeFailedOn ? (
-        <span
-          className="text-destructive-foreground"
-          data-slot="finance-charge-failed"
-        >
-          {labels.chargeFailed(formatFinanceDay(item.chargeFailedOn, locale))}
-        </span>
-      ) : null}
-    </span>
-  )
-}
-
-function RowActions({
-  context,
-  item,
-}: Readonly<{ context: FinanceFieldContext; item: FinanceReceivable }>) {
-  const { labels, onContact, onIssueCharge, onMarkCollected, onReissueCharge } =
-    context
-  return (
-    <Menu>
-      <MenuTrigger
-        aria-label={labels.rowActions(item.title)}
-        render={<Button size="icon-sm" type="button" variant="ghost" />}
-      >
-        <DotsThreeIcon aria-hidden="true" />
-      </MenuTrigger>
-      <MenuPopup align="end">
-        {onContact ? (
-          <MenuItem
-            disabled={!item.canContact}
-            onClick={() => onContact(item.id)}
-          >
-            <span className="grid">
-              <span>{labels.contact}</span>
-              {item.canContact ? null : (
-                <span className="text-muted-foreground">{labels.noPhone}</span>
+export const financeReceivablesParts = defineCollectionParts<
+  typeof financeReceivablesView,
+  FinancePartsOptions
+>(financeReceivablesView, {
+  cells: {
+    title: FinanceTitleCell,
+    installment: ({ record }) => (
+      <FinanceTextField value={record.installment} />
+    ),
+    amount: (cell) => (
+      <FinanceAmountField
+        cell={cell}
+        cents={cell.record.amountCents}
+        label={cell.labels.columns.amount}
+      />
+    ),
+    due: ({ record }) => <FinanceToneTextField value={record.due} />,
+    lastContact: ({ record }) => (
+      <FinanceTextField value={record.lastContact} />
+    ),
+    charge: ({ labels, locale, record, report, texts }) => {
+      if (!record.charge && !record.chargeFailedOn)
+        return <span className="text-muted-foreground">{texts.noCharge}</span>
+      return (
+        <span className="flex min-w-0 flex-wrap items-center gap-2">
+          <FinanceStageField
+            label={labels.columns.charge}
+            onChange={
+              record.canEditStatus
+                ? (stage) => {
+                    const value = financeChargeStatuses.find(
+                      (item) => item === stage,
+                    )
+                    if (value)
+                      report({
+                        field: 'charge',
+                        id: record.id,
+                        type: 'edit',
+                        value,
+                      })
+                  }
+                : undefined
+            }
+            options={stageOptions.filter(
+              (stage) =>
+                !providerCharges.some((charge) => charge === stage.id) ||
+                stage.id === record.charge,
+            )}
+            value={record.charge}
+          />
+          {record.chargeFailedOn ? (
+            <span
+              className="text-destructive-foreground"
+              data-slot="finance-charge-failed"
+            >
+              {texts.chargeFailed.replace(
+                '{day}',
+                formatFinanceDay(record.chargeFailedOn, locale),
               )}
             </span>
-          </MenuItem>
-        ) : null}
-        {onMarkCollected ? (
-          <MenuItem onClick={() => onMarkCollected([item.id])}>
-            {labels.markCollected}
-          </MenuItem>
-        ) : null}
-        {onIssueCharge && item.chargeAction === 'issue' ? (
-          <MenuItem onClick={() => onIssueCharge(item.id)}>
-            {labels.issueCharge}
-          </MenuItem>
-        ) : null}
-        {onReissueCharge && item.chargeAction === 'reissue' ? (
-          <MenuItem onClick={() => onReissueCharge(item.id)}>
-            {labels.reissueCharge}
-          </MenuItem>
-        ) : null}
-      </MenuPopup>
-    </Menu>
-  )
-}
-
-export const financeReceivableDefinition: FinanceDefinition<
-  FinanceReceivable,
-  FinanceReceivableColumnId,
-  FinanceReceivableView,
-  FinanceReceivableSort
-> = {
-  canSelect: ({ onExportSelected, onMarkCollected }) =>
-    Boolean(onExportSelected || onMarkCollected),
-  columns: financeReceivableColumns,
-  context: 'receivables',
-  defaultVisibleColumns: financeReceivableColumns,
-  fields: {
-    amount: field(
-      propertyIcons.amount,
-      140,
-      (item) => item.amountCents,
-      (item, context, label) => (
-        <FinanceAmountField
-          cents={item.amountCents}
-          context={context}
-          label={label}
-        />
-      ),
-    ),
-    charge: field(
-      propertyIcons.charge,
-      260,
-      (item) => item.charge,
-      (item, context, label) => (
-        <ChargeField context={context} item={item} label={label} />
-      ),
-      { interactive: true, skeleton: 'badge' },
-    ),
-    due: field(
-      propertyIcons.due,
-      160,
-      (item) => item.due.label,
-      (item) => <FinanceToneTextField value={item.due} />,
-    ),
-    installment: field(
-      ListNumbersIcon,
-      260,
-      (item) => item.installment,
-      (item) => <FinanceTextField value={item.installment} />,
-    ),
-    lastContact: field(
-      ChatCircleIcon,
-      150,
-      (item) => item.lastContact,
-      (item) => <FinanceTextField value={item.lastContact} />,
-    ),
+          ) : null}
+        </span>
+      )
+    },
   },
-  getStageId: (item) => item.charge,
-  hasRowActions: ({
-    onContact,
-    onIssueCharge,
-    onMarkCollected,
-    onReissueCharge,
-  }) =>
-    Boolean(onContact || onIssueCharge || onMarkCollected || onReissueCharge),
-  labels: (labels) => labels.contexts.receivables,
-  notice: ({ extras, labels }) =>
-    extras.truncated ? (
-      <Alert variant="info">
-        <InfoIcon aria-hidden="true" />
-        <AlertTitle>{labels.truncated}</AlertTitle>
-      </Alert>
-    ) : null,
-  rowActions: (item, context) => <RowActions context={context} item={item} />,
-  selectionActions: createReceivablesSelectionActions,
-  settingsColumns: ['installment', 'amount', 'due', 'lastContact', 'charge'],
-  sorts: ['due', 'amount'],
-  stageColumn: 'charge',
-  stages: ({ labels }) =>
-    financeFixedStages(
-      financeChargeStatuses,
-      labels.chargeStatuses,
-      financeChargeAppearance,
-    ),
-  views: ['all'],
-}
+  icons: financeIcons,
+  slots: {
+    beforeRecords: FinanceTruncatedNotice,
+    toolbarEnd: FinanceExportButton,
+  },
+  options: financeDefaultOptions,
+})

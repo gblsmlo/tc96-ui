@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Crm } from '@tc96/ui/blocks/data/crm'
-import { fn } from 'storybook/test'
+import { Crm, type CrmProps } from '@tc96/ui/blocks/data/crm'
+import { expect, fn, userEvent, within } from 'storybook/test'
+import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectBulkActionsDisabled,
@@ -25,36 +26,49 @@ import {
 
 const meta = {
   args: {
-    context: 'contacts',
+    catalogs: { tags },
+    context: 'people',
     counts,
-    onBulkArchive: fn(),
-    onBulkUnarchive: fn(),
-    onCreate: fn(),
-    onModeChange: fn(),
-    onOpen: fn(),
-    onPageChange: fn(),
-    onSavedViewSelect: fn(),
-    onSearchChange: fn(),
-    onSelectedIdsChange: fn(),
-    onSortChange: fn(),
-    onVariantChange: fn(),
-    page: 1,
+    onAction: fn(),
+    onStateChange: fn(),
     pageCount: 1,
     pageSize: 20,
     records: people,
     savedViews,
-    tags,
+    search: '',
     total: people.length,
-    variant: 'people',
   },
-  component: Crm,
-  parameters: { layout: 'padded' },
+  component: metaComponent<CrmProps>(Crm),
+  parameters: {
+    docs: {
+      usage: `
+import { Crm } from '@tc96/ui/blocks/data/crm'
+
+export function LeadsScreen({ leads, stages, owners, tags, state, onStateChange, onAction }) {
+  return (
+    <Crm
+      context="leads"
+      onAction={onAction}
+      onStateChange={onStateChange}
+      owners={owners}
+      records={leads}
+      stages={stages}
+      state={state}
+      tags={tags}
+    />
+  )
+}
+`,
+    },
+    layout: 'padded',
+  },
+  render: (args) => <Crm<undefined> {...args} />,
   title: 'Blocks/Data/CRM',
-} satisfies Meta<typeof Crm>
+} satisfies Meta<CrmProps>
 
 export default meta
 
-type Story = StoryObj<typeof Crm>
+type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   name: 'CRM',
@@ -62,51 +76,80 @@ export const Default: Story = {
 
 export const Companies: Story = {
   args: {
-    onBulkSectorChange: fn(),
+    catalogs: { sectors, tags },
+    context: 'companies',
     records: companies,
-    sectors,
     total: companies.length,
-    variant: 'companies',
   },
 }
 
 const leadsArgs = {
   context: 'leads',
   counts: leadCounts,
-  leads: boardLeads,
-  onCreate: fn(),
-  onCreateInStage: fn(),
-  onGroupByChange: fn(),
-  onModeChange: fn(),
-  onOpen: fn(),
-  onOriginFilterChange: fn(),
-  onOwnerFilterChange: fn(),
-  onSavedViewCreate: fn(),
-  onSavedViewSelect: fn(),
-  onStageChange: fn(),
-  onStageFilterChange: fn(),
-  onTagFilterChange: fn(),
   owners,
+  records: boardLeads,
   savedViews: leadSavedViews,
   stageValues,
   stages,
   tags: leadTags,
 } as const
 
+// The board's stage grouping would carry into the table; the consumer orders a grouped table by the grouping.
+const leadsTable = { groupBy: null, layout: 'datatable' } as const
+
 export const Leads: Story = {
   args: leadsArgs,
 }
 
 export const LeadsTable: Story = {
-  args: { ...leadsArgs, mode: 'table' },
+  args: { ...leadsArgs, defaultState: leadsTable },
 }
 
 const [firstContact] = people
 const [firstLead] = boardLeads
 
+export const SearchReportsTheEvent: Story = {
+  play: async ({ args, canvasElement }) => {
+    const search = within(canvasElement).getByRole('searchbox', {
+      name: 'Buscar pessoas',
+    })
+    await userEvent.type(search, 'Ana{Enter}')
+    await expect(args.onAction).toHaveBeenCalledOnce()
+    await expect(args.onAction).toHaveBeenCalledWith({
+      event: 'search',
+      payload: 'Ana',
+      type: 'event',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const LeadsColumnCreatesInStage: Story = {
+  args: leadsArgs,
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(
+      await canvas.findByRole('button', {
+        name: `Novo lead em ${stages[1].label}`,
+      }),
+    )
+    await expect(args.onAction).toHaveBeenCalledOnce()
+    await expect(args.onAction).toHaveBeenCalledWith({
+      event: 'createInStage',
+      payload: stages[1].id,
+      type: 'event',
+    })
+    await expect(args.onStateChange).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 export const ContactsReloading: Story = {
   parameters: { a11y: reloadingA11y },
-  args: { mode: 'table', pending: true, selectedIds: [firstContact.id] },
+  args: {
+    defaultState: { layout: 'datatable', selectedIds: [firstContact.id] },
+    pending: true,
+  },
   play: async ({ canvasElement }) => {
     await expectRecordsStayWhileReloading(
       canvasElement,
@@ -126,9 +169,8 @@ export const LeadsReloading: Story = {
   parameters: { a11y: reloadingA11y },
   args: {
     ...leadsArgs,
-    mode: 'table',
+    defaultState: { ...leadsTable, selectedIds: [firstLead.id] },
     pending: true,
-    selectedIds: [firstLead.id],
   },
   play: async ({ canvasElement }) => {
     await expectRecordsStayWhileReloading(
@@ -145,50 +187,39 @@ export const LeadsReloading: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+const pendingArgs = { pending: true, records: [], total: 0 }
+
 export const ContactsMountOnceInTheTable: Story = {
-  args: { mode: 'table' },
-  ...mountsOnce(
-    { pending: true, records: [], total: 0 },
-    {
-      footer: true,
-      mode: 'table',
-      recordText: firstContact.name,
-    },
-  ),
+  args: { defaultState: { layout: 'datatable' } },
+  ...mountsOnce(pendingArgs, {
+    footer: true,
+    mode: 'table',
+    recordText: firstContact.name,
+  }),
 }
 
 export const ContactsMountOnceInTheList: Story = {
-  args: { mode: 'list' },
-  ...mountsOnce(
-    { pending: true, records: [], total: 0 },
-    {
-      footer: true,
-      mode: 'list',
-      recordText: firstContact.name,
-    },
-  ),
+  ...mountsOnce(pendingArgs, {
+    footer: true,
+    mode: 'list',
+    recordText: firstContact.name,
+  }),
 }
 
 export const LeadsMountOnceInTheTable: Story = {
-  args: { ...leadsArgs, mode: 'table' },
-  ...mountsOnce(
-    { pending: true, leads: [], total: 0 },
-    {
-      footer: false,
-      mode: 'table',
-      recordText: firstLead.title,
-    },
-  ),
+  args: { ...leadsArgs, defaultState: leadsTable },
+  ...mountsOnce(pendingArgs, {
+    footer: false,
+    mode: 'table',
+    recordText: firstLead.title,
+  }),
 }
 
 export const LeadsMountOnceInTheKanban: Story = {
-  args: { ...leadsArgs, mode: 'kanban' },
-  ...mountsOnce(
-    { pending: true, leads: [], total: 0 },
-    {
-      footer: false,
-      mode: 'kanban',
-      recordText: firstLead.title,
-    },
-  ),
+  args: leadsArgs,
+  ...mountsOnce(pendingArgs, {
+    footer: false,
+    mode: 'kanban',
+    recordText: firstLead.title,
+  }),
 }
