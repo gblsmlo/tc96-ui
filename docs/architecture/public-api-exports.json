@@ -3191,16 +3191,22 @@
   "block:inventory": [
     "Inventory",
     "InventoryCellErrors",
-    "InventoryColumnId",
+    "InventoryCellProps",
     "InventoryDraft",
-    "InventoryDrafts",
     "InventoryEditableField",
-    "InventoryLabels",
-    "InventoryLabelsOverride",
+    "InventoryFormat",
+    "InventoryPartsOptions",
+    "InventoryPriceFormat",
     "InventoryProduct",
     "InventoryProps",
-    "InventoryRowAction",
-    "InventoryStatus"
+    "InventoryRow",
+    "InventoryStatus",
+    "createInventoryFormat",
+    "inventoryParts",
+    "inventoryRowOf",
+    "inventoryStatusAppearance",
+    "inventoryStatuses",
+    "inventoryView"
   ],
   "block:projects": [
     "Projects",

@@ -7,31 +7,7 @@
       "from": "@tc96/ui/blocks/data/inventory"
     },
     {
-      "id": "CollectionToolbarHeading",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataTable",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridPagination",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataTableCell",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridSearch",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettings",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettingsSection",
+      "id": "CollectionView",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -39,72 +15,36 @@
       "from": "@tc96/ui/switch"
     },
     {
-      "id": "Button",
-      "from": "@tc96/ui/button"
+      "id": "Input",
+      "from": "@tc96/ui/input"
     },
     {
-      "id": "Skeleton",
-      "from": "@tc96/ui/skeleton"
+      "id": "Button",
+      "from": "@tc96/ui/button"
     }
   ],
   "edges": [
     {
       "parent": "Inventory",
-      "child": "CollectionToolbarHeading",
+      "child": "CollectionView",
       "slot": "children",
       "cardinality": "one"
-    },
-    {
-      "parent": "Inventory",
-      "child": "DataTable",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Inventory",
-      "child": "DataGridPagination",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Inventory",
-      "child": "DataTableCell",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Inventory",
-      "child": "DataGridSearch",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Inventory",
-      "child": "ViewSettings",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Inventory",
-      "child": "ViewSettingsSection",
-      "slot": "children",
-      "cardinality": "many"
     },
     {
       "parent": "Inventory",
       "child": "Switch",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Inventory",
+      "child": "Input",
       "slot": "children",
       "cardinality": "one"
     },
     {
       "parent": "Inventory",
       "child": "Button",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Inventory",
-      "child": "Skeleton",
       "slot": "children",
       "cardinality": "many"
     }
