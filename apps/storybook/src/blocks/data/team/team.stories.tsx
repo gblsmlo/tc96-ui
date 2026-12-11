@@ -6,41 +6,29 @@ import {
   teamCatalogsOf,
   teamView,
 } from '@tc96/ui/blocks/data/team'
-import {
-  type CollectionViewChangeOf,
-  initialCollectionViewState,
-} from '@tc96/ui/patterns/collection-view/core'
+import { initialCollectionViewState } from '@tc96/ui/patterns/collection-view/core'
 import { useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
-import { members, membersFor, pageSizeOptions } from './fixtures/team.ts'
+import { members, membersFor } from './fixtures/team.ts'
 
 type TeamStoryArgs = Omit<TeamProps, 'records'> & {
   /** Every member; the story filters, sorts and pages them as a server would. */
   members: readonly TeamMember[]
 }
 
-const resetsPage = new Set<CollectionViewChangeOf<typeof teamView>['type']>([
-  'clearFilters',
-  'filter',
-  'resetSettings',
-  'sort',
-])
-
 function TeamScreen({
   members: all,
   onAction,
   onStateChange,
-  pageSize: firstPageSize = 8,
   showPaused: firstShowPaused,
   ...props
 }: TeamStoryArgs) {
   const [state, setState] = useState(() => initialCollectionViewState(teamView))
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(firstPageSize)
   const [showPaused, setShowPaused] = useState(firstShowPaused)
   const catalogs = useMemo(() => teamCatalogsOf(all), [all])
   const list = membersFor(all, state)
+  const { page, pageSize } = state
 
   return (
     <Team
@@ -48,22 +36,14 @@ function TeamScreen({
       catalogs={catalogs}
       onAction={(action) => {
         onAction?.(action)
-        if (action.type !== 'event') return
-        if (action.event === 'page') setPage(action.payload)
-        if (action.event === 'pageSize') {
-          setPageSize(action.payload)
-          setPage(1)
-        }
-        if (action.event === 'showPaused') setShowPaused(action.payload)
+        if (action.type === 'event' && action.event === 'showPaused')
+          setShowPaused(action.payload)
       }}
       onStateChange={(next, change) => {
         onStateChange?.(next, change)
         setState(next)
-        if (resetsPage.has(change.type)) setPage(1)
       }}
-      page={page}
       pageCount={Math.max(1, Math.ceil(list.length / pageSize))}
-      pageSize={pageSize}
       records={list.slice((page - 1) * pageSize, page * pageSize)}
       showPaused={showPaused}
       state={state}
@@ -77,8 +57,6 @@ const meta = {
     members,
     onAction: fn(),
     onStateChange: fn(),
-    pageSize: 8,
-    pageSizeOptions,
   },
   component: metaComponent<TeamStoryArgs>(Team),
   parameters: {
@@ -86,15 +64,13 @@ const meta = {
       usage: `
 import { Team, teamCatalogsOf } from '@tc96/ui/blocks/data/team'
 
-export function TeamScreen({ members, page, pageSize, state, onStateChange, onAction }) {
+export function TeamScreen({ members, state, onStateChange, onAction }) {
   return (
     <Team
       catalogs={teamCatalogsOf(members.all)}
       onAction={onAction}
       onStateChange={onStateChange}
-      page={page}
-      pageCount={Math.ceil(members.total / pageSize)}
-      pageSize={pageSize}
+      pageCount={Math.ceil(members.total / state.pageSize)}
       records={members.page}
       state={state}
       total={members.total}
@@ -158,13 +134,13 @@ const dataRows = (table: HTMLElement) =>
 export const ShowsTheFirstPage: Story = {
   play: async ({ args, canvasElement }) => {
     const table = await tableOf(canvasElement)
-    await expect(dataRows(table)).toHaveLength(8)
+    await expect(dataRows(table)).toHaveLength(10)
     await expect(
       within(table).queryByRole('columnheader', {
         name: teamView.labels.columns.location,
       }),
     ).toBeNull()
-    await expect(within(canvasElement).getByText('1–8 de 12')).toBeVisible()
+    await expect(within(canvasElement).getByText('1–10 de 12')).toBeVisible()
     await expect(
       within(table).queryByRole('button', { name: /^Abrir / }),
     ).toBeNull()
@@ -278,37 +254,47 @@ export const FilterReportsOnce: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const PageReportsAnEvent: Story = {
+export const PageReportsOnce: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(
       canvas.getByRole('button', { name: 'Próxima página' }),
     )
-    await expect(args.onAction).toHaveBeenCalledTimes(1)
-    await expect(args.onAction).toHaveBeenCalledWith({
-      event: 'page',
-      payload: 2,
-      type: 'event',
-    })
-    await expect(args.onStateChange).not.toHaveBeenCalled()
-    await waitFor(() => expect(canvas.getByText('9–12 de 12')).toBeVisible())
+    await expect(args.onStateChange).toHaveBeenCalledTimes(1)
+    await expect(args.onStateChange).toHaveBeenCalledWith(
+      expect.objectContaining({ page: 2, pageSize: 10 }),
+      { page: 2, type: 'page' },
+    )
+    await expect(args.onAction).not.toHaveBeenCalled()
+    await waitFor(() => expect(canvas.getByText('11–12 de 12')).toBeVisible())
   },
   tags: ['!dev', '!autodocs'],
 }
 
-export const PageSizeReportsAnEvent: Story = {
+export const PageSizeReportsOnce: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(
-      canvas.getByRole('combobox', { name: teamView.texts.pageSize }),
+      canvas.getByRole('button', { name: 'Próxima página' }),
     )
-    await userEvent.click(await screen.findByRole('option', { name: '4' }))
-    await expect(args.onAction).toHaveBeenCalledWith({
-      event: 'pageSize',
-      payload: 4,
-      type: 'event',
-    })
-    await waitFor(() => expect(canvas.getByText('1–4 de 12')).toBeVisible())
+    const size = canvas.getByRole('combobox', { name: 'Linhas por página' })
+    await expect(size).toHaveTextContent('10')
+    await userEvent.click(size)
+    const options = await screen.findAllByRole('option')
+    await expect(options.map((option) => option.textContent)).toEqual([
+      '10',
+      '20',
+      '50',
+    ])
+    await userEvent.click(await screen.findByRole('option', { name: '20' }))
+    await expect(args.onStateChange).toHaveBeenCalledTimes(2)
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 1, pageSize: 20 }),
+      { pageSize: 20, type: 'pageSize' },
+    )
+    await expect(args.onAction).not.toHaveBeenCalled()
+    await waitFor(() => expect(canvas.getByText('1–12 de 12')).toBeVisible())
+    await expect(dataRows(await tableOf(canvasElement))).toHaveLength(12)
   },
   tags: ['!dev', '!autodocs'],
 }

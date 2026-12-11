@@ -225,8 +225,6 @@ export const members: TeamMember[] = [
   },
 ]
 
-export const pageSizeOptions = [4, 8, 12]
-
 type TeamState = CollectionViewStateOf<typeof teamView>
 
 const sortValue = {
