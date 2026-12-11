@@ -47,7 +47,7 @@ Rendering:
 - The state keeps option ids (`groupBy`, `collapsedGroupIds`). The table keys its groups by the label it shows: `lib/group-labels.ts` maps both ways, and two options with the same label share the first one's id. The list keys them `<groupBy>:<option id>` (`projectCollection`) and the component strips the prefix, so the group of records without a value collapses as `unassigned`, which the table never shows. The kanban columns do not collapse.
 - `error` replaces the body and the footer with the error surface and keeps the toolbar and the `beforeRecords` slot. The retry button always renders: with no `onAction` the click does nothing. `error` wins over `pending` and `records`: the order is error, then skeleton rows, then the reload notice, then the empty message.
 - `pending` with records on screen reloads them in place; `pending` without records draws the active layout's own skeleton (the table's from each column's `loading` shape).
-- The footer renders the pagination only when the definition sets `pagination` and `pageCount` is passed.
+- The footer renders the pagination only when the definition sets `pagination`, `pageCount` is passed and the layout on screen is not the kanban: a board shows every record of its columns, so the consumer passes them all.
 - The frame is named (`region` and the table's `aria-label`) only when `texts.title` is set.
 
 Texts:

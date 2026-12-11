@@ -594,7 +594,7 @@ export function CollectionView<
                 definition={definition}
                 onChange={apply}
                 page={current.page}
-                pageCount={pageCount}
+                pageCount={drawnLayout === 'kanban' ? undefined : pageCount}
                 pageSize={pageSize}
                 slot={renderSlot('footer')}
                 texts={texts}

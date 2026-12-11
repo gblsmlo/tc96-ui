@@ -120,7 +120,6 @@ export const Default: Story = {
 
 const kanbanArgs = {
   defaultState: { groupBy: 'priority', layout: 'kanban' },
-  pageCount: undefined,
   records: tasksByDue,
 } satisfies Partial<TasksProps>
 
@@ -245,6 +244,27 @@ export const DisplayMenuGroupsTheKanban: Story = {
       { groupBy: 'status', type: 'groupBy' },
     )
     await closeMenu()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const KanbanHasNoPagination: Story = {
+  args: kanbanArgs,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(
+      await canvas.findByRole('region', { name: 'Urgente' }),
+    ).toBeVisible()
+    await expect(
+      canvas.queryByRole('navigation', { name: 'Paginação de tarefas' }),
+    ).toBeNull()
+
+    const menu = await openDisplayMenu(canvasElement)
+    await userEvent.click(menu.getByRole('menuitemradio', { name: 'Lista' }))
+    await closeMenu()
+    await expect(
+      await canvas.findByRole('navigation', { name: 'Paginação de tarefas' }),
+    ).toBeVisible()
   },
   tags: ['!dev', '!autodocs'],
 }
