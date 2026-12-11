@@ -300,6 +300,14 @@ describe('extendCollectionView: change', () => {
     expect(result.defaults?.density).toBe('compact')
   })
 
+  test('changes the default page size', () => {
+    const result = extend(
+      { ...base, pageSizes: [10, 20, 50] },
+      { change: { defaults: { pageSize: 50 } } },
+    )
+    expect(result.defaults?.pageSize).toBe(50)
+  })
+
   test('replaces a default that is an object instead of merging it', () => {
     const result = extend(base, {
       change: { defaults: { sort: { id: 'newest', direction: 'desc' } } },

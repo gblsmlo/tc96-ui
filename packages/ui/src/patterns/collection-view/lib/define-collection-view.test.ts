@@ -122,6 +122,16 @@ describe('defineCollectionView: a valid definition', () => {
     expect(define(tree)).toBe(tree)
   })
 
+  test('accepts page sizes on a paginated definition, with a default among them', () => {
+    const paged: CollectionViewInput = {
+      ...valid,
+      pagination: true,
+      pageSizes: [10, 20, 50],
+      defaults: { pageSize: 20 },
+    }
+    expect(define(paged)).toBe(paged)
+  })
+
   test('accepts a definition with only one layout and no optional member', () => {
     const minimal = {
       key: 'minimal',
@@ -277,6 +287,46 @@ describe('defineCollectionView: throws', () => {
     })
     expect(message).toMatch(
       /^defineCollectionView: reorder: reorder cannot combine with sub-records/,
+    )
+  })
+
+  test('on page sizes without pagination', () => {
+    expect(messageOf({ ...valid, pageSizes: [10, 20] })).toMatch(
+      /^defineCollectionView: pageSizes: page sizes need pagination/,
+    )
+  })
+
+  test('on an empty list of page sizes', () => {
+    expect(messageOf({ ...valid, pagination: true, pageSizes: [] })).toMatch(
+      /^defineCollectionView: pageSizes: at least one page size is required/,
+    )
+  })
+
+  test.each([0, -10, 2.5])('on page size %d', (size) => {
+    expect(
+      messageOf({ ...valid, pagination: true, pageSizes: [10, size] }),
+    ).toMatch(/^defineCollectionView: pageSizes: .* is not a positive integer/)
+  })
+
+  test('on a duplicate page size', () => {
+    expect(
+      messageOf({ ...valid, pagination: true, pageSizes: [10, 20, 10] }),
+    ).toMatch(/^defineCollectionView: pageSizes: duplicate page size 10/)
+  })
+
+  test('on a default page size the definition does not offer', () => {
+    expect(
+      messageOf({
+        ...valid,
+        pagination: true,
+        pageSizes: [10, 20],
+        defaults: { pageSize: 30 },
+      }),
+    ).toMatch(
+      /^defineCollectionView: defaults\.pageSize: 30 is not one of the page sizes/,
+    )
+    expect(messageOf({ ...valid, defaults: { pageSize: 30 } })).toMatch(
+      /^defineCollectionView: defaults\.pageSize: 30 is not one of the page sizes/,
     )
   })
 

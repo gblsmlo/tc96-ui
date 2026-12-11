@@ -63,6 +63,7 @@ const state: State = {
   visibleColumns: ['title', 'owner'],
   selectedIds: [],
   page: 1,
+  pageSize: null,
   density: 'medium',
   expandedIds: [],
   showSubRecords: true,

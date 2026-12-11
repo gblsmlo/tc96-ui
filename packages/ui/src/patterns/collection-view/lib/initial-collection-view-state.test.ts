@@ -57,6 +57,7 @@ describe('initialCollectionViewState: fixed values', () => {
       visibleColumns: ['title', 'status', 'owner', 'office'],
       selectedIds: [],
       page: 1,
+      pageSize: null,
       density: 'medium',
       expandedIds: [],
       showSubRecords: true,
@@ -70,6 +71,21 @@ describe('initialCollectionViewState: fixed values', () => {
         defaults: { showSubRecords: false },
       }).showSubRecords,
     ).toBe(false)
+  })
+})
+
+describe('initialCollectionViewState: page size', () => {
+  const paged = make({ ...full, pagination: true, pageSizes: [10, 20, 50] })
+
+  test('starts at the first page size the definition offers', () => {
+    expect(initialCollectionViewState(paged).pageSize).toBe(10)
+  })
+
+  test('takes pageSize from the defaults', () => {
+    expect(
+      initialCollectionViewState({ ...paged, defaults: { pageSize: 20 } })
+        .pageSize,
+    ).toBe(20)
   })
 })
 

@@ -11,6 +11,7 @@ import type {
   CollectionViewLabelMap,
   CollectionViewLabelsInput,
   CollectionViewLayoutIds,
+  CollectionViewPageSizes,
   CollectionViewRecordOf,
   CollectionViewSortIds,
   CollectionViewTextsOf,
@@ -81,6 +82,12 @@ type TableLayout = 'datagrid' | 'datatable'
 type SubRecordsRule<D, C extends boolean> = [SubRecordsField<D>] extends [never]
   ? true
   : C
+type PageSizesRule<D, C extends boolean> = D extends {
+  readonly pageSizes: readonly number[]
+}
+  ? C
+  : true
+type Paginates<D> = D extends { readonly pagination: true } ? true : false
 type Reorders<D> = D extends { readonly reorder: true } ? true : false
 type ReorderRule<D, C extends boolean> = [Reorders<D>] extends [true] ? C : true
 type WhenOf<T> = T extends { readonly when?: infer W }
@@ -170,6 +177,11 @@ export type CollectionViewCheck<D> = Rule<
     >,
     'sub-records need the datatable or the datagrid layout'
   > &
+  Rule<PageSizesRule<D, Paginates<D>>, 'pageSizes needs pagination'> &
+  Rule<
+    Member<D, 'pageSizes'> extends readonly [] ? false : true,
+    'pageSizes needs at least one size'
+  > &
   Rule<
     Within<RecordKeys<D>, RecordFields<D>>,
     'record.key and record.label must be record fields'
@@ -220,6 +232,10 @@ export type CollectionViewCheck<D> = Rule<
   Rule<
     Within<Present<DefaultsPart<D>, 'layout'>, CollectionViewLayoutIds<D>>,
     'defaults.layout must be a declared layout'
+  > &
+  Rule<
+    Within<Present<DefaultsPart<D>, 'pageSize'>, CollectionViewPageSizes<D>>,
+    'defaults.pageSize must be one of pageSizes'
   >
 
 export type CollectionViewDeepPartial<V> = V extends readonly unknown[]

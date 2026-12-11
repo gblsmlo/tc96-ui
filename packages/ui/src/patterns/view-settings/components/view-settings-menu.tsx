@@ -58,6 +58,8 @@ export interface ViewSettingsMenuProps<S extends AnyViewSettingsSchema> {
   icons?: ViewSettingsIconMap
   /** Items whose options are still loading, by item id. Only items without options in the schema. */
   loading?: { readonly [Id in RuntimeItemIdOf<S>]?: boolean }
+  /** A setting the consumer keeps outside the menu differs from its default: "Redefinir" and "Salvar preferência" enable as for a change in the menu. */
+  modifiedOutside?: boolean
   /** Called with the whole next value and what changed it. */
   onValueChange?: (
     next: ViewSettingsValue<S>,
@@ -126,6 +128,7 @@ export function ViewSettingsMenu<S extends AnyViewSettingsSchema>({
   formatTriggerLabel,
   icons,
   loading,
+  modifiedOutside = false,
   onSavePreference,
   onValueChange,
   options,
@@ -151,7 +154,7 @@ export function ViewSettingsMenu<S extends AnyViewSettingsSchema>({
   const { mode, values } = layoutOf(schema, record)
   const resolved = resolveViewSettingsLayout(schema, mode as ModeValueOf<S>)
   const activeFilterCount = countActiveFilters(schema, current)
-  const modified = isViewSettingsModified(schema, current)
+  const modified = modifiedOutside || isViewSettingsModified(schema, current)
   const hasFilterItems = schema.sections.some((section) =>
     section.items.some((item) => item.countsAsFilter),
   )

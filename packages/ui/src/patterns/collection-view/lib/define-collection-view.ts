@@ -49,6 +49,26 @@ function assertColumnSort(
   }
 }
 
+function assertPageSizes(input: CollectionViewInput): void {
+  const sizes = input.pageSizes
+  const defaultSize = input.defaults?.pageSize
+  if (defaultSize !== undefined && !sizes?.includes(defaultSize)) {
+    fail('defaults.pageSize', `${defaultSize} is not one of the page sizes`)
+  }
+  if (sizes === undefined) return
+  if (input.pagination !== true) fail('pageSizes', 'page sizes need pagination')
+  if (sizes.length === 0)
+    fail('pageSizes', 'at least one page size is required')
+  const seen = new Set<number>()
+  for (const size of sizes) {
+    if (!Number.isInteger(size) || size < 1) {
+      fail('pageSizes', `${size} is not a positive integer`)
+    }
+    if (seen.has(size)) fail('pageSizes', `duplicate page size ${size}`)
+    seen.add(size)
+  }
+}
+
 export function defineCollectionView<const D extends CollectionViewInput>(
   definition: D & NoInfer<CollectionViewCheck<D>>,
 ): D {
@@ -82,6 +102,7 @@ export function defineCollectionView<const D extends CollectionViewInput>(
   for (const [id, action] of Object.entries(input.actions ?? {})) {
     assertAction(id, action)
   }
+  assertPageSizes(input)
   if (!Object.values(input.layouts).some(Boolean)) {
     fail('layouts', 'at least one layout is required')
   }
