@@ -7,51 +7,7 @@
       "from": "@tc96/ui/blocks/data/support"
     },
     {
-      "id": "ActionBar",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionToolbarDescription",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionToolbarHeading",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionToolbarTitle",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridDensitySubmenu",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridPagination",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridSearch",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridSortSubmenu",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataTable",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataTableColumnsSubmenu",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettings",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettingsSection",
+      "id": "CollectionView",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -67,6 +23,10 @@
       "from": "@tc96/ui/icon-frame"
     },
     {
+      "id": "Input",
+      "from": "@tc96/ui/input"
+    },
+    {
       "id": "Switch",
       "from": "@tc96/ui/switch"
     }
@@ -74,55 +34,7 @@
   "edges": [
     {
       "parent": "Support",
-      "child": "ActionBar",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Support",
-      "child": "CollectionToolbarHeading",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Support",
-      "child": "DataGridDensitySubmenu",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Support",
-      "child": "DataGridPagination",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Support",
-      "child": "DataGridSearch",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Support",
-      "child": "DataGridSortSubmenu",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Support",
-      "child": "DataTable",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Support",
-      "child": "DataTableColumnsSubmenu",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Support",
-      "child": "ViewSettings",
+      "child": "CollectionView",
       "slot": "children",
       "cardinality": "one"
     },
@@ -130,29 +42,11 @@
       "parent": "Support",
       "child": "Avatar",
       "slot": "children",
-      "cardinality": "one"
+      "cardinality": "many"
     },
     {
       "parent": "Support",
       "child": "Button",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CollectionToolbarHeading",
-      "child": "CollectionToolbarDescription",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CollectionToolbarHeading",
-      "child": "CollectionToolbarTitle",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "ViewSettings",
-      "child": "ViewSettingsSection",
       "slot": "children",
       "cardinality": "many"
     },
@@ -160,13 +54,19 @@
       "parent": "Support",
       "child": "IconFrame",
       "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Support",
+      "child": "Input",
+      "slot": "children",
       "cardinality": "one"
     },
     {
       "parent": "Support",
       "child": "Switch",
       "slot": "children",
-      "cardinality": "one"
+      "cardinality": "many"
     }
   ],
   "reference": "blocks-data-support--default"

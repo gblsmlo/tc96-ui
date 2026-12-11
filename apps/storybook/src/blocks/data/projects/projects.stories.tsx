@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Projects } from '@tc96/ui/blocks/data/projects'
+import { Projects, type ProjectsProps } from '@tc96/ui/blocks/data/projects'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
+import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectBulkActionsDisabled,
@@ -10,8 +11,9 @@ import {
 import {
   assignees,
   pageSize,
-  queueExpanded,
+  queueExpandedIds,
   queueTasks,
+  queueViewCounts,
   savedViews,
   tags,
   tasks,
@@ -35,213 +37,180 @@ const closeMenu = async () => {
   }
 }
 
+const lastChange = (spy: unknown) =>
+  (spy as ReturnType<typeof fn>).mock.lastCall?.[1]
+
 const meta = {
   args: {
     context: 'queue',
-    expanded: queueExpanded,
-    onRetry: fn(),
-    tasks: queueTasks,
+    defaultState: { expandedIds: queueExpandedIds },
+    onAction: fn(),
+    onStateChange: fn(),
+    pageCount: Math.ceil(queueTasks.length / pageSize),
+    records: queueTasks.slice(0, pageSize),
+    search: '',
+    total: queueTasks.length,
   },
-  component: Projects,
-  parameters: { layout: 'padded' },
+  component: metaComponent<ProjectsProps>(Projects),
+  parameters: {
+    docs: {
+      usage: `
+import { Projects } from '@tc96/ui/blocks/data/projects'
+
+export function QueueScreen({ tasks, total, state, onStateChange, onAction }) {
+  return (
+    <Projects
+      context="queue"
+      onAction={onAction}
+      onStateChange={onStateChange}
+      pageCount={Math.ceil(total / state.pageSize)}
+      records={tasks}
+      state={state}
+      total={total}
+    />
+  )
+}
+`,
+    },
+    layout: 'padded',
+  },
+  render: (args) => <Projects<undefined> {...args} />,
   title: 'Blocks/Data/Projects',
-} satisfies Meta<typeof Projects>
+} satisfies Meta<ProjectsProps>
 
 export default meta
 
-type Story = StoryObj<typeof Projects>
+type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   name: 'Projects',
 }
 
+const tasksArgs = {
+  catalogs: { people: assignees, tags, types },
+  context: 'tasks',
+  defaultState: {},
+  pageCount: Math.ceil(active.length / pageSize),
+  pageSize,
+  records: active.slice(0, pageSize),
+  savedViews,
+  search: '',
+  total: active.length,
+} as const
+
 export const Tasks: Story = {
-  args: {
-    assignees,
-    context: 'tasks',
-    expanded: {},
-    labels: { create: 'Nova tarefa', title: 'Tarefas' },
-    mode: 'table',
-    onAssigneeChange: fn(),
-    onAssigneeFilterChange: fn(),
-    onBulkArchive: fn(),
-    onBulkAssigneeChange: fn(),
-    onBulkPriorityChange: fn(),
-    onBulkStatusChange: fn(),
-    onBulkTypeChange: fn(),
-    onCollapsedGroupIdsChange: fn(),
-    onCreate: fn(),
-    onDueChange: fn(),
-    onExpandedChange: fn(),
-    onGroupByChange: fn(),
-    onModeChange: fn(),
-    onOpen: fn(),
-    onPageChange: fn(),
-    onPriorityChange: fn(),
-    onRetry: fn(),
-    onSavedViewChange: fn(),
-    onSavedViewCreate: fn(),
-    onSavePreference: fn(),
-    onSearchChange: fn(),
-    onSelectedIdsChange: fn(),
-    onSortChange: fn(),
-    onStartChange: fn(),
-    onStatusChange: fn(),
-    onStatusFilterChange: fn(),
-    onTagFilterChange: fn(),
-    onTagsChange: fn(),
-    onTypeChange: fn(),
-    page: 1,
-    pageCount: Math.ceil(active.length / pageSize),
-    pageSize,
-    savedViews,
-    selectedIds: [],
-    tags,
-    tasks: active.slice(0, pageSize),
-    total: active.length,
-    types,
-  },
+  args: tasksArgs,
 }
+
+const [firstQueueTask] = queueTasks
+const collapsedQueueTask = queueTasks.find(
+  (task) => task.subtasks && !queueExpandedIds.includes(task.id),
+)
 
 export const QueueTabs: Story = {
-  args: { onViewChange: fn() },
+  args: { view: 'all', viewCounts: queueViewCounts },
   play: async ({ args, canvasElement }) => {
-    if (args.context !== 'queue') return
-    const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole('tab', { name: /Backlog/ }))
-    await expect(args.onViewChange).toHaveBeenCalledWith('backlog')
+    await userEvent.click(
+      within(canvasElement).getByRole('tab', { name: /Backlog/ }),
+    )
+    await expect(args.onAction).toHaveBeenCalledOnce()
+    await expect(args.onAction).toHaveBeenCalledWith({
+      event: 'view',
+      payload: 'backlog',
+      type: 'event',
+    })
+    await expect(args.onStateChange).not.toHaveBeenCalled()
   },
   tags: ['!dev', '!autodocs'],
 }
 
-export const TasksDisplayMenuFiltersByStatus: Story = {
-  args: { ...Tasks.args },
+export const QueueExpandReportsOnce: Story = {
   play: async ({ args, canvasElement }) => {
-    if (args.context !== 'tasks') return
-    const statusSpy = args.onStatusFilterChange
-    if (!statusSpy) throw new Error('The story needs onStatusFilterChange.')
-    const menu = await openMenu(canvasElement, 'Exibição')
-    await userEvent.click(menu.getByRole('menuitem', { name: /^Status/ }))
+    if (!collapsedQueueTask) throw new Error('The fixture needs a sub-task.')
     await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'A fazer' }),
+      within(canvasElement).getByRole('button', {
+        name: `Expandir subtarefas de ${collapsedQueueTask.title}`,
+      }),
     )
-    await expect(statusSpy).toHaveBeenLastCalledWith('todo')
-    await closeMenu()
-
-    await openMenu(canvasElement, 'Exibição (1)')
-    await userEvent.click(
-      await screen.findByRole('menuitem', { name: 'Limpar filtros' }),
-    )
-    await expect(statusSpy).toHaveBeenLastCalledWith(null)
-    await closeMenu()
-    await expect(
-      within(canvasElement).getByRole('button', { name: 'Exibição' }),
-    ).toBeVisible()
-  },
-  tags: ['!dev', '!autodocs'],
-}
-
-export const TasksDisplayMenuKanbanGrouping: Story = {
-  args: { ...Tasks.args, mode: 'kanban' },
-  play: async ({ canvasElement }) => {
-    const menu = await openMenu(canvasElement, 'Exibição')
-    await userEvent.click(menu.getByRole('menuitem', { name: /^Agrupamento/ }))
-    await screen.findByRole('menuitemradio', { name: 'Prioridade' })
-    const submenu = within(screen.getAllByRole('menu').at(-1) as HTMLElement)
-    await expect(
-      submenu.getAllByRole('menuitemradio').map((item) => item.textContent),
-    ).toEqual(['Status', 'Prioridade'])
-    await closeMenu()
+    await expect(args.onStateChange).toHaveBeenCalledOnce()
+    await expect(lastChange(args.onStateChange)).toEqual({
+      expanded: true,
+      id: collapsedQueueTask.id,
+      type: 'expand',
+    })
+    await expect(args.onAction).not.toHaveBeenCalled()
   },
   tags: ['!dev', '!autodocs'],
 }
 
 export const QueueDisplayMenuToggleSubtasks: Story = {
-  args: { onShowSubtasksChange: fn() },
   play: async ({ args, canvasElement }) => {
-    if (args.context !== 'queue') return
-    const subtasksSpy = args.onShowSubtasksChange
-    if (!subtasksSpy) throw new Error('The story needs onShowSubtasksChange.')
     await openMenu(canvasElement, 'Configurações')
     await userEvent.click(
       await screen.findByRole('menuitemcheckbox', {
         name: 'Mostrar subtarefas',
       }),
     )
-    await expect(subtasksSpy).toHaveBeenLastCalledWith(false)
+    await expect(lastChange(args.onStateChange)).toEqual({
+      showSubRecords: false,
+      type: 'showSubRecords',
+    })
     await closeMenu()
-  },
-  tags: ['!dev', '!autodocs'],
-}
-
-const [firstTask] = active
-
-export const TasksReloading: Story = {
-  parameters: { a11y: reloadingA11y },
-  args: {
-    ...Tasks.args,
-    pending: true,
-    selectedIds: [firstTask.id],
-  },
-  play: async ({ canvasElement }) => {
-    await expectRecordsStayWhileReloading(
-      canvasElement,
-      firstTask.title,
-      'Carregando tarefas',
-    )
-    await expectBulkActionsDisabled(
-      canvasElement,
-      'Ações das tarefas selecionadas',
-      'Limpar seleção',
+    await waitFor(() =>
+      expect(
+        within(canvasElement).queryByText(
+          firstQueueTask.subtasks?.[0]?.title ?? '',
+        ),
+      ).toBeNull(),
     )
   },
   tags: ['!dev', '!autodocs'],
 }
 
 export const QueueDisplayMenuFiltersByPriority: Story = {
-  play: async ({ canvasElement }) => {
+  play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
-    const rowCount = canvas.getAllByRole('row').length
     const menu = await openMenu(canvasElement, 'Configurações')
     await userEvent.click(menu.getByRole('menuitem', { name: /^Prioridade/ }))
     await userEvent.click(
       await screen.findByRole('menuitemradio', { name: 'Baixa' }),
     )
+    await expect(lastChange(args.onStateChange)).toEqual({
+      filter: 'priority',
+      type: 'filter',
+      value: 'low',
+    })
     await closeMenu()
     await expect(
       canvas.getByRole('button', { name: 'Configurações (1)' }),
     ).toBeVisible()
-    await waitFor(() =>
-      expect(canvas.getAllByRole('row').length).toBeLessThan(rowCount),
-    )
 
     await openMenu(canvasElement, 'Configurações (1)')
     await userEvent.click(
       await screen.findByRole('menuitem', { name: 'Limpar filtros' }),
     )
+    await expect(lastChange(args.onStateChange)).toEqual({
+      type: 'clearFilters',
+    })
     await closeMenu()
     await expect(
       canvas.getByRole('button', { name: 'Configurações' }),
     ).toBeVisible()
-    await waitFor(() =>
-      expect(canvas.getAllByRole('row')).toHaveLength(rowCount),
-    )
   },
   tags: ['!dev', '!autodocs'],
 }
 
 export const QueueDisplayMenuSortsAndHidesColumns: Story = {
-  args: { onSortChange: fn() },
   play: async ({ args, canvasElement }) => {
-    if (args.context !== 'queue') return
-    const sortSpy = args.onSortChange
-    if (!sortSpy) throw new Error('The story needs onSortChange.')
     const menu = await openMenu(canvasElement, 'Configurações')
     await userEvent.click(menu.getByRole('menuitem', { name: /^Ordenação/ }))
     await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'Tarefa: decrescente' }),
+      await screen.findByRole('menuitemradio', { name: 'Prioridade' }),
     )
-    await expect(sortSpy).toHaveBeenCalled()
+    await expect(lastChange(args.onStateChange)).toEqual({
+      sort: { direction: 'asc', id: 'priority' },
+      type: 'sort',
+    })
     await closeMenu()
 
     const canvas = within(canvasElement)
@@ -262,7 +231,54 @@ export const QueueDisplayMenuSortsAndHidesColumns: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const [firstQueueTask] = queueTasks
+export const QueueSearchReportsTheEvent: Story = {
+  play: async ({ args, canvasElement }) => {
+    await userEvent.type(
+      within(canvasElement).getByRole('searchbox', { name: 'Buscar tarefas' }),
+      'a',
+    )
+    await expect(args.onAction).toHaveBeenCalledWith({
+      event: 'search',
+      payload: 'a',
+      type: 'event',
+    })
+    await expect(args.onStateChange).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const QueuePaginationReportsThePage: Story = {
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', { name: 'Próxima página' }),
+    )
+    await expect(args.onStateChange).toHaveBeenCalledOnce()
+    await expect(lastChange(args.onStateChange)).toEqual({
+      page: 2,
+      type: 'page',
+    })
+    await expect(args.onAction).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const QueuePageSizeReportsTheChange: Story = {
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('combobox', {
+        name: 'Linhas por página',
+      }),
+    )
+    await userEvent.click(await screen.findByRole('option', { name: '10' }))
+    await expect(args.onStateChange).toHaveBeenCalledOnce()
+    await expect(lastChange(args.onStateChange)).toEqual({
+      pageSize: 10,
+      type: 'pageSize',
+    })
+    await expect(args.onAction).not.toHaveBeenCalled()
+  },
+  tags: ['!dev', '!autodocs'],
+}
 
 export const QueueReloading: Story = {
   parameters: { a11y: reloadingA11y },
@@ -277,26 +293,150 @@ export const QueueReloading: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+const [firstTask] = active
+
+export const TasksDisplayMenuFiltersByStatus: Story = {
+  args: tasksArgs,
+  play: async ({ args, canvasElement }) => {
+    const menu = await openMenu(canvasElement, 'Exibição')
+    await userEvent.click(menu.getByRole('menuitem', { name: /^Status/ }))
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'A fazer' }),
+    )
+    await expect(lastChange(args.onStateChange)).toEqual({
+      filter: 'status',
+      type: 'filter',
+      value: 'todo',
+    })
+    await closeMenu()
+
+    await openMenu(canvasElement, 'Exibição (1)')
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Limpar filtros' }),
+    )
+    await expect(lastChange(args.onStateChange)).toEqual({
+      type: 'clearFilters',
+    })
+    await closeMenu()
+    await expect(
+      within(canvasElement).getByRole('button', { name: 'Exibição' }),
+    ).toBeVisible()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const TasksDisplayMenuKanbanGrouping: Story = {
+  args: { ...tasksArgs, defaultState: { layout: 'kanban' } },
+  play: async ({ canvasElement }) => {
+    const menu = await openMenu(canvasElement, 'Exibição')
+    await userEvent.click(menu.getByRole('menuitem', { name: /^Agrupamento/ }))
+    await screen.findByRole('menuitemradio', { name: 'Prioridade' })
+    const submenu = within(screen.getAllByRole('menu').at(-1) as HTMLElement)
+    await expect(
+      submenu.getAllByRole('menuitemradio').map((item) => item.textContent),
+    ).toEqual(['Nenhum', 'Status', 'Prioridade', 'Responsável'])
+    await closeMenu()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const TasksSelectionRunsComplete: Story = {
+  args: tasksArgs,
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: `Selecionar ${firstTask.title}` }),
+    )
+    const bar = await canvas.findByRole('toolbar', {
+      name: 'Ações das tarefas selecionadas',
+    })
+    await userEvent.click(
+      within(bar).getByRole('button', { name: 'Concluídas' }),
+    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      action: 'complete',
+      ids: [firstTask.id],
+      type: 'run',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const TasksSubtasksAreNotSelectable: Story = {
+  args: tasksArgs,
+  play: async ({ canvasElement }) => {
+    const subtask = firstTask.subtasks?.[0]
+    if (!subtask) throw new Error('The fixture needs a sub-task.')
+    const canvas = within(canvasElement)
+    await userEvent.click(
+      canvas.getByRole('button', {
+        name: `Expandir subtarefas de ${firstTask.title}`,
+      }),
+    )
+    await expect(
+      await canvas.findByRole('checkbox', {
+        name: `Selecionar ${subtask.title}`,
+      }),
+    ).toHaveAttribute('aria-disabled', 'true')
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const TasksSearchReportsTheEvent: Story = {
+  args: tasksArgs,
+  play: async ({ args, canvasElement }) => {
+    await userEvent.type(
+      within(canvasElement).getByRole('searchbox', { name: 'Buscar tarefas' }),
+      'reunião{Enter}',
+    )
+    await expect(args.onAction).toHaveBeenCalledOnce()
+    await expect(args.onAction).toHaveBeenCalledWith({
+      event: 'search',
+      payload: 'reunião',
+      type: 'event',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const TasksReloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: {
+    ...tasksArgs,
+    defaultState: { selectedIds: [firstTask.id] },
+    pending: true,
+  },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstTask.title,
+      'Carregando tarefas',
+    )
+    await expectBulkActionsDisabled(
+      canvasElement,
+      'Ações das tarefas selecionadas',
+      'Limpar seleção',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const pendingArgs = { pending: true, records: [], total: 0 }
+
 export const TasksMountOnceInTheTable: Story = {
-  args: { ...Tasks.args, mode: 'table' },
-  ...mountsOnce(
-    { pending: true, tasks: [], total: 0 },
-    {
-      footer: true,
-      mode: 'table',
-      recordText: firstTask.title,
-    },
-  ),
+  args: tasksArgs,
+  ...mountsOnce(pendingArgs, {
+    footer: true,
+    mode: 'table',
+    recordText: firstTask.title,
+  }),
 }
 
 export const TasksMountOnceInTheKanban: Story = {
-  args: { ...Tasks.args, mode: 'kanban' },
-  ...mountsOnce(
-    { pending: true, tasks: [], total: 0 },
-    {
-      footer: false,
-      mode: 'kanban',
-      recordText: firstTask.title,
-    },
-  ),
+  args: { ...tasksArgs, defaultState: { layout: 'kanban' } },
+  ...mountsOnce(pendingArgs, {
+    footer: false,
+    mode: 'kanban',
+    recordText: firstTask.title,
+  }),
 }

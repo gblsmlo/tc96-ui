@@ -1,14 +1,12 @@
+import { formatAmount } from '@tc96/ui/helpers/format'
 import type {
+  InventoryCellErrors,
   InventoryDraft,
-  InventoryDrafts,
-  InventoryEditableField,
+  InventoryFormat,
+  InventoryPriceFormat,
   InventoryProduct,
+  InventoryRow,
 } from './types'
-
-export interface InventoryPriceFormat {
-  format: (amount: number) => string
-  parse: (text: string) => number | null
-}
 
 export function createPriceFormat(locale: string): InventoryPriceFormat {
   const decimal = new Intl.NumberFormat(locale, {
@@ -35,24 +33,41 @@ export function parseStock(text: string): number | null {
   return Number(normalized)
 }
 
-export function draftCount(drafts: InventoryDrafts): number {
-  return Object.values(drafts).reduce(
-    (total, draft) => total + Object.keys(draft).length,
-    0,
-  )
+/** The number formats the cells read from `options.format`. */
+export function createInventoryFormat(
+  currency: string,
+  locale: string,
+): InventoryFormat {
+  return {
+    money: (amount) =>
+      formatAmount(amount, {
+        currency,
+        locale,
+        maximumFractionDigits: 2,
+        minimumFractionDigits: 2,
+        style: 'currency',
+      }),
+    number: (amount) =>
+      formatAmount(amount, {
+        locale,
+        maximumFractionDigits: 0,
+        minimumFractionDigits: 0,
+        style: 'decimal',
+      }),
+    price: createPriceFormat(locale),
+  }
 }
 
-export function applyDraft(
-  drafts: InventoryDrafts,
+/** The row of a product: the draft over the stored values, the stored values as `saved`, and the errors of the refused edits. */
+export function inventoryRowOf(
   product: InventoryProduct,
-  field: InventoryEditableField,
-  value: number,
-): InventoryDrafts {
-  const { [field]: _previous, ...rest } = drafts[product.id] ?? {}
-  const draft: InventoryDraft =
-    value === product[field] ? rest : { ...rest, [field]: value }
-  const { [product.id]: _row, ...others } = drafts
-  return Object.keys(draft).length > 0
-    ? { ...others, [product.id]: draft }
-    : others
+  draft?: InventoryDraft,
+  errors?: InventoryCellErrors,
+): InventoryRow {
+  return {
+    ...product,
+    ...draft,
+    errors,
+    saved: { price: product.price, stock: product.stock },
+  }
 }
