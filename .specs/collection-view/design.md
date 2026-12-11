@@ -934,6 +934,105 @@ Um gesto, uma ação: a célula confirma o valor e reporta `report({ type: 'edit
 
 Estados ilegais: `edit.field` só aceita ids de `edits` e `value` só o tipo do campo, então o relato de um rascunho de campo não editável não compila; o consumidor tipa `errors` pela mesma união de `edits`, então um erro só existe para uma célula editável; e, como o pattern não guarda cópia do rascunho, não há duas fontes que possam divergir. A célula desenha o próprio editor; o campo de texto e número que as duas tabelas já usam (`collection/shared/components/editable-input-cell`) serve, com a mensagem de erro, `aria-invalid` e `data-invalid` na célula. A story `Patterns/CollectionView/DataGrid` (#770) mostra uma edição e uma edição recusada.
 
+### 8.2 Ordenação pelo cabeçalho, linha de grupo, reordenar e sub-registros (#769)
+
+Decisão do dono, 2026-12-11 (#769): o pattern ganha quatro coisas que Marketing, Revenue, Support, Team e Projects desenham hoje, para que cada tela fique como está: a ordenação pelo cabeçalho, um slot da linha de grupo da tabela, reordenar linhas e linhas expansíveis com sub-registros. A regra de corte (seção 10) não se aplica a elas, por essa decisão. As formas abaixo, os nomes e as regras de tipo são proposta do arquiteto (proposed); o que o dono fixou está citado em cada item.
+
+**1. Ordenação pelo cabeçalho.** Do dono: o cabeçalho de uma coluna declarada ordena, e o clique reporta a mesma mudança `sort` do menu Exibição, então só existe um estado de ordenação. `columns[i].sort` volta como o bloco da seção 5.1 o escreve:
+
+```ts
+interface CollectionViewColumnInput {
+  // ...
+  readonly sort?: string // o id de uma ordenação de `sorts`
+}
+```
+
+- O clique no cabeçalho de uma coluna com `sort` reporta `onStateChange(next, { type: 'sort', sort })`, uma vez, e nenhuma ação. Se `state.sort.id` já é a ordenação da coluna, a direção inverte; senão a direção é a que o menu Exibição reporta ao escolher a mesma ordenação: a de `defaults.sort` quando é a ordenação padrão, senão `asc` (`lib/header-sort.ts`). A mudança segue as regras da seção 7.2 (página 1, seleção limpa); o cabeçalho não limpa a ordenação, como o menu também não.
+- O cabeçalho é um botão com o rótulo da coluna e a seta da direção; a `th` da tabela e a `columnheader` do data grid levam `aria-sort` (`ascending` ou `descending`) só na coluna cuja `sort` é `state.sort.id`. A tabela não ordena: a instância roda com `manualSorting`, e o estado de ordenação do TanStack só espelha `state.sort` para o `aria-sort`.
+- Tipo: `a column sort must be a declared sort id`; `a column with headerHidden cannot sort` (um cabeçalho escondido não tem onde clicar). No `extend`: `remove.sorts: a column header sorts by this one`, `change.columns[id].sort` só aceita ids de ordenação e `add.columns[i].sort` só uma ordenação que fica ou uma acrescentada. A execução confere as mesmas regras em `defineCollectionView`.
+- Fato do código: Marketing, Revenue renewals, Team e Projects queue ordenam hoje pelo submenu Ordenação do menu Exibição (`DataGridSortSubmenu`, `marketing-toolbar.tsx:81`; `projects-queue-toolbar.tsx:156-164`); o cabeçalho do `DataTable` é texto (`data-table.tsx`, `flexRender(header.column.columnDef.header)`), e as colunas desses domínios passam `header: title(id)`. O clique no cabeçalho é novo nessas telas; a ordenação pelo menu continua.
+
+**2. Slot da linha de grupo da tabela.** Do dono: um slot da linha de grupo da tabela e do data grid, no modelo de `parts.slots.kanbanGroup`, tipado, que recebe o grupo (`groupBy`, `value`, `label`, `records`) e preenche células por coluna, para os subtotais ficarem sob as suas colunas.
+
+```ts
+interface CollectionViewTableGroupProps<D, TOptions> extends CollectionViewSlotProps<D, TOptions> {
+  group: {
+    readonly groupBy: CollectionViewGroupIds<D>
+    readonly value: string // o id da opção; a tabela não abre grupo para registros sem valor
+    readonly label: string
+    readonly records: readonly CollectionViewRecordOf<D>[] // os do grupo na página
+  }
+  column: CollectionViewColumnIds<D> // a coluna sob a qual a célula desenha
+}
+
+parts.slots.tableGroup?: ComponentType<CollectionViewTableGroupProps<D, TOptions>>
+```
+
+- Com o slot, a linha de grupo das duas tabelas tem uma célula por coluna visível (o `renderGroupCell` que `DataTable` e `DataGrid` já têm): o rótulo, a seta e a contagem ficam na primeira coluna que não é `select`, `actions` nem `drag`, e o slot desenha uma vez em cada coluna da definição depois dela; nas colunas `select`, `actions` e `drag` nada desenha. Sem o slot a linha de grupo é a de hoje, uma célula só.
+- `value` é `string`, não `string | null` como no kanban: a tabela junta um registro sem valor ao grupo aberto (`getRowGroup` devolve `null`) e não desenha linha para ele. O id vem do rótulo pela mesma tabela de ida e volta da seção sobre grupos (`lib/group-labels.ts`). `records` são os registros do grupo na página, recolhido ou não, como as contagens.
+- Tipo: o slot só é aceito por uma definição que declara `datatable` ou `datagrid` e ao menos um agrupamento; nas outras ele é `never`. Ele reporta pelo mesmo `report` de todo slot; o pattern não acrescenta nada ao estado por ele.
+
+**3. Reordenar linhas.** Do dono: reordenar é opcional e vale no layout de tabela; cada movimento reporta uma ação por `onAction`, com as posições; o pattern nunca reordena os registros, o consumidor passa o novo array; o teclado e os nomes acessíveis de hoje ficam.
+
+```ts
+interface CollectionViewInput {
+  // ...
+  readonly reorder?: boolean
+}
+
+// em CollectionViewAction<D>, só quando D declara `reorder: true`
+{ type: 'reorder'; id: string; fromIndex: number; toIndex: number; overId: string }
+```
+
+- `fromIndex` e `toIndex` são posições em `records` (a página que o consumidor passou, na ordem dada); `overId` é o registro sobre o qual a linha caiu, a referência estável. É a forma de `onRuleMove` do Support (`{ ruleId, fromIndex, toIndex, overRuleId }`) com os nomes do vocabulário de ações (`id` como em `open`, `move` e `edit`). O nome é `reorder`, não `move`: `move` já é a ação do kanban, com `groupBy` e `to` do agrupamento, e uma união com dois `move` de formas diferentes obrigaria o consumidor a estreitar duas vezes.
+- Um gesto, uma ação: soltar a linha em outra posição, pelo ponteiro ou pelo teclado (espaço pega, setas movem, espaço ou Tab soltam, Esc cancela; o sensor do `RowDragHandle` que o Support já usa), reporta uma `reorder` e nenhuma mudança de estado. Soltar no lugar, cancelar ou soltar fora não reporta nada. A linha volta: só `records` novos a movem.
+- A alça vem da coluna `drag` de `createDataTableRowDragColumn`, a primeira da tabela, com o nome `texts.reorder.handle` e o cabeçalho `texts.reorder.column`; as falas do arrasto (`instructions`, `start`, `over`, `drop`, `cancel`) são `texts.reorder.*`, com `{label}`, `{position}` e `{total}`. O vocabulário dá os padrões neutros em gênero; o Support troca por `texts` ("Regra {label} pega na posição...").
+- As alças ficam desabilitadas sem `onAction`, enquanto a tela tem uma ordenação (`state.sort` não nulo), um agrupamento (`state.groupBy`) ou carrega: a ordem na tela não é a dos dados.
+- Tipo e execução: `reorder needs the datatable layout`; `reorder draws on the datatable only; remove the datagrid layout` (a coluna `drag` seria uma coluna morta no data grid, cuja alça procura outra linha); `reorder cannot combine with record.subRecords` (com a árvore, as posições contam sub-registros e deixam de ser índices de `records`); o id `drag` fica reservado.
+
+**4. Linhas expansíveis com sub-registros.** Do dono: uma linha expande para mostrar os seus sub-registros abaixo dela; `expanded` é estado controlado com uma mudança por clique; o botão é o `DataTableExpandToggle`; o arquiteto decide se a chave "Mostrar subtarefas" é estado do pattern ou um slot do domínio.
+
+```ts
+interface CollectionViewRecordInput {
+  // ...
+  readonly subRecords?: {
+    readonly field: string // o campo do registro com a lista de sub-registros, do mesmo tipo
+    readonly hideable?: boolean // oferece "Mostrar sub-registros" no menu Exibição
+  }
+}
+
+interface CollectionViewState {
+  // ...
+  expandedIds: readonly string[]
+  showSubRecords: boolean
+}
+
+type CollectionViewChange =
+  // ...
+  | { type: 'expand'; id: string; expanded: boolean }
+  | { type: 'showSubRecords'; showSubRecords: boolean }
+
+interface CollectionViewDefaultsInput {
+  // ...
+  readonly showSubRecords?: boolean // padrão true
+}
+```
+
+- O clique no botão de uma linha reporta `{ type: 'expand', id, expanded }` uma vez, e nenhuma ação; a mudança guarda o id em `expandedIds` (ou o tira) e mantém o resto, a seleção e a página inclusive. `expandedIds` aceita o id de um sub-registro, que também expande. Como `collapsedGroupIds`, fica fora de `defaults` e `resetSettings` não o limpa.
+- O botão é o `DataTableExpandToggle`, desenhado pelo pattern em volta da célula da primeira coluna visível que não é `select`, `actions` nem `drag`, nas duas tabelas, com o recuo da profundidade e o nome `texts.expandRecord` ou `texts.collapseRecord` (`{label}`, o rótulo do registro). O data grid desenha o mesmo botão da tabela: os dois são iguais, menos o `data-slot`.
+- Os sub-registros vêm de `record[subRecords.field]`, nos `records` que o consumidor passa; o pattern os desenha abaixo do pai só nas tabelas. Um sub-registro não está em `records`, então, pela regra "a seleção é uma página", não é selecionável: a caixa dele fica desabilitada e selecionar o pai não o seleciona.
+- **A chave "Mostrar subtarefas" é estado do pattern** (`state.showSubRecords`, a mudança `showSubRecords`), não um slot. Razões: (1) é uma preferência de exibição da tela, como `density` e `visibleColumns`, não um dado: `savePreference` a grava e `resetSettings` a devolve ao padrão, como o Projects faz hoje com a chave no schema do menu (`projects-queue-schema-ui.ts:104-118`, `defaults.subtasks: true`); (2) a chave está hoje dentro do menu Exibição, e o menu é desenhado pelo pattern e não tem slot, então um slot a tiraria do lugar e a tela deixaria de ser a de hoje; (3) ela decide se o pattern monta a árvore (`getSubRows`), uma decisão de desenho do pattern: com ela desligada, as linhas não têm botão nem recuo, e o consumidor não precisa tirar os sub-registros dos `records` (hoje o Projects os tira, `projects-queue.tsx:112-115`). Com `subRecords.hideable: true`, o menu Exibição oferece o item `subRecords` (rótulo `texts.showSubRecords`) só nas abas `datatable` e `datagrid`, as únicas que desenham a árvore; sem `hideable` o item não aparece e o estado continua `true`, salvo `defaults.showSubRecords` ou um estado passado. A mudança mantém página e seleção.
+- Tipo: `record.subRecords.field must name a record field that holds a list of records` (o campo, sem `undefined`, é uma lista do tipo do registro).
+
+| Acréscimo | Definição (`types/definition.ts`) | Estado (`types/state.ts`) | Mapa de partes (`types/parts.ts`) | Relato |
+| --- | --- | --- | --- | --- |
+| ordenação pelo cabeçalho | `columns[i].sort` | — (usa `sort`) | — | `onStateChange` `sort` |
+| linha de grupo | — | — | `slots.tableGroup` | o que o slot reportar |
+| reordenar | `reorder`, `texts.reorder` | — | — | `onAction` `reorder` |
+| sub-registros | `record.subRecords`, `defaults.showSubRecords`, `texts.expandRecord`, `texts.collapseRecord`, `texts.showSubRecords` | `expandedIds`, `showSubRecords` | — | `onStateChange` `expand` e `showSubRecords` |
+
+As stories `Patterns/CollectionView/HeaderSort`, `TableGroup`, `Reorder` e `SubRecords` mostram cada gesto com o seu relato.
+
 ## 9. Mudar um domínio instalado sem editá-lo
 
 `extendCollectionView(view, { change, remove, add })` devolve uma definição nova e nunca altera a base (#751). Decisão do dono, 2026-12-10 (#746): "Os três: alterar, remover e acrescentar", com verbos separados e não um mapa único em que "id que existe altera, id novo acrescenta". Do dono também são os membros do exemplo dele: `change.columns`, `remove.columns`, `remove.filters`, `add.columns` (com `after`), `add.filters` e `add.actions`. Os outros membros são proposta do arquiteto (proposed):
