@@ -79,6 +79,23 @@ const compact: CollectionViewChangeOf<View> = {
   type: 'density',
   density: 'compact',
 }
+const unpagedSize: null = initial.pageSize
+
+const pagedView = defineCollectionView({
+  key: 'requests',
+  record: { type: collectionViewType<Request>(), key: 'id', label: 'title' },
+  layouts: { datatable: true },
+  columns: [{ id: 'title' }],
+  pagination: true,
+  pageSizes: [10, 20, 50],
+  defaults: { pageSize: 20 },
+  labels: { columns: { title: 'Title' } },
+})
+const pagedSize: 10 | 20 | 50 = initialCollectionViewState(pagedView).pageSize
+const rowsPerPage: CollectionViewChangeOf<typeof pagedView> = {
+  type: 'pageSize',
+  pageSize: 50,
+}
 const run: CollectionViewAction<View> = {
   type: 'run',
   action: 'markRead',
@@ -280,6 +297,34 @@ defineCollectionView({ key: 'tasks', record: { type: collectionViewType<Task>(),
 extendCollectionView(taskTree, { remove: { layouts: ['datatable'] } })
 
 // biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error pageSizes needs pagination
+defineCollectionView({ key: 'requests', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title' }], pageSizes: [10, 20], labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error pageSizes needs at least one size
+defineCollectionView({ key: 'requests', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title' }], pagination: true, pageSizes: [], labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error defaults.pageSize must be one of pageSizes
+defineCollectionView({ key: 'requests', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title' }], pagination: true, pageSizes: [10, 20], defaults: { pageSize: 30 }, labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error defaults.pageSize must be one of pageSizes, and this view declares none
+defineCollectionView({ key: 'requests', record: { type: collectionViewType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title' }], pagination: true, defaults: { pageSize: 10 }, labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.defaults.pageSize must be one of pageSizes
+extendCollectionView(pagedView, { change: { defaults: { pageSize: 30 } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a page size change takes one of the declared page sizes
+const badPageSize: CollectionViewChangeOf<typeof pagedView> = { type: 'pageSize', pageSize: 30 }
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error a view without pageSizes has no page size change
+const unpagedChange: CollectionViewChangeOf<View> = { type: 'pageSize', pageSize: 10 }
+
+// biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error the state takes filter ids only
 const badState: CollectionViewStateOf<View> = { ...initial, filters: { nope: 'x' } }
 
@@ -315,6 +360,7 @@ export {
   addedRun,
   badDensity,
   badEdit,
+  badPageSize,
   badRun,
   badSort,
   badState,
@@ -328,11 +374,15 @@ export {
   hideSubtasks,
   listChoice,
   listless,
+  pagedSize,
   reorder,
+  rowsPerPage,
   run,
   saved,
   sorted,
   treeWithoutList,
   undeclaredGrid,
   unordered,
+  unpagedChange,
+  unpagedSize,
 }

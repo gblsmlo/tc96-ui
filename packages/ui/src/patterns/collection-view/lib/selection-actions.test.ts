@@ -60,6 +60,7 @@ const baseState: State = {
   visibleColumns: ['title'],
   selectedIds: [],
   page: 1,
+  pageSize: null,
   density: 'medium',
   expandedIds: [],
   showSubRecords: true,

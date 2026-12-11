@@ -481,6 +481,7 @@ export type CollectionLabelKey =
   | 'noGroupValue'
   | 'openRecord'
   | 'pageRange'
+  | 'pageSize'
   | 'pagination'
   | 'previousPage'
   | 'recordActions'
@@ -561,6 +562,7 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     noGroupValue: 'Sem {grouping}',
     openRecord: 'Abrir {label}',
     pageRange: '{first}–{last} de {total}',
+    pageSize: 'Linhas por página',
     pagination: 'Paginação',
     previousPage: 'Página anterior',
     recordActions: 'Ações de {label}',
@@ -749,6 +751,7 @@ export const enVocabularyLabels: VocabularyLabels = {
     noGroupValue: 'No {grouping}',
     openRecord: 'Open {label}',
     pageRange: '{first}–{last} of {total}',
+    pageSize: 'Rows per page',
     pagination: 'Pagination',
     previousPage: 'Previous page',
     recordActions: 'Actions for {label}',
