@@ -137,7 +137,6 @@ export const tasksView = defineCollectionView({
     emptyColumn: 'Nenhuma tarefa nesta coluna.',
     emptyFiltered: 'Nenhuma tarefa com esses filtros.',
     errorTitle: 'Não foi possível carregar as tarefas',
-    fields: { ...fieldLabels, status: 'Status' },
     loading: 'Carregando tarefas',
     noDue: 'Sem prazo',
     noKind: 'Sem projeto',
@@ -150,7 +149,6 @@ export const tasksView = defineCollectionView({
       loading: 'Carregando pessoas…',
       remove: 'Remover',
     },
-    priorities: priorityLabels,
     selectAll: 'Selecionar todas as tarefas',
     selectedCount: {
       one: '{count} tarefa selecionada',
@@ -158,7 +156,6 @@ export const tasksView = defineCollectionView({
     },
     selectionActions: 'Ações das tarefas selecionadas',
     showAllColumns: 'Mostrar todas as colunas',
-    statuses: statusLabels,
     tagPicker: {
       add: 'Adicionar tag',
       count: { one: '{count} Tag', other: '{count} Tags' },

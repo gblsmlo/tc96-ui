@@ -104,12 +104,6 @@ export const inboxView = defineCollectionView({
     },
   },
   texts: {
-    categories: {
-      court: 'Jurídico',
-      deadlines: 'Agenda',
-      monitoring: 'Monitoramento',
-      tasks: 'Tarefas',
-    },
     empty: 'Nenhuma entrada na sua Inbox.',
     emptyFiltered: 'Nenhuma entrada no filtro escolhido.',
     errorTitle: 'Não foi possível carregar a Inbox',

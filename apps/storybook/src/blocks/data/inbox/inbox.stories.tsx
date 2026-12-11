@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Inbox, type InboxProps } from '@tc96/ui/blocks/data/inbox'
+import { Inbox, type InboxProps, inboxView } from '@tc96/ui/blocks/data/inbox'
+import { defineCollectionView } from '@tc96/ui/patterns/collection-view/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import {
@@ -32,10 +33,7 @@ const view = extendCollectionView(inboxView, {
   change: {
     columns: { entry: { size: 520 } },
     labels: { views: { court: 'Tribunais' } },
-    texts: {
-      categories: { court: 'Tribunais' },
-      title: 'Caixa de entrada',
-    },
+    texts: { title: 'Caixa de entrada' },
   },
 })
 
@@ -280,6 +278,37 @@ export const CategorySwitcherReportsCategory: Story = {
       { type: 'view', view: null },
     )
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const courtView = defineCollectionView({
+  ...inboxView,
+  labels: {
+    ...inboxView.labels,
+    views: { ...inboxView.labels.views, court: 'Tribunais' },
+  },
+})
+const courtEntry = items.find(
+  (entry) => entry.kind === 'publication' || entry.kind === 'movement',
+)
+
+export const RenamedCategoryReachesTheRows: Story = {
+  render: () => (
+    <Inbox
+      definition={courtView}
+      pageCount={meta.args.pageCount}
+      pageSize={pageSize}
+      records={items}
+      total={total}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    if (!courtEntry) throw new Error('The story needs a court entry.')
+    const row = within(canvasElement).getByText(courtEntry.title).closest('tr')
+    if (!row) throw new Error('The court entry has no row.')
+    await expect(row).toHaveTextContent('Tribunais')
+    await expect(row).not.toHaveTextContent('Jurídico')
   },
   tags: ['!dev', '!autodocs'],
 }

@@ -48,7 +48,6 @@ describe('inboxView', () => {
         columns: { entry: { size: 520 } },
         labels: { views: { court: 'Tribunais' } },
         texts: {
-          categories: { court: 'Tribunais' },
           markError: 'Falha ao atualizar leitura.',
           title: 'Caixa de entrada',
         },
@@ -63,8 +62,6 @@ describe('inboxView', () => {
     expect(String(extended.labels.views.court)).toBe('Tribunais')
     expect(inboxView.labels.views.court).toBe('Jurídico')
 
-    expect(String(extended.texts.categories.court)).toBe('Tribunais')
-    expect(inboxView.texts.categories.court).toBe('Jurídico')
     expect(String(extended.texts.markError)).toBe('Falha ao atualizar leitura.')
     expect(inboxView.texts.markError).toBe(
       'Não foi possível marcar a entrada. Tente de novo.',

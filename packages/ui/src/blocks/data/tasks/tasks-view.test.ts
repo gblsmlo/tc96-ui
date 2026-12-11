@@ -26,9 +26,7 @@ describe('tasksView', () => {
       tasksStatuses.map((status) => [status, statusLabels[status]]),
     )
     expect(widen(tasksView.labels.options.status)).toEqual(statuses)
-    expect(widen(tasksView.texts.statuses)).toEqual(statuses)
     expect(widen(tasksView.labels.options.priority)).toEqual(priorityLabels)
-    expect(widen(tasksView.texts.priorities)).toEqual(priorityLabels)
   })
 
   it('groups the Kanban by status when entered without a grouping', () => {

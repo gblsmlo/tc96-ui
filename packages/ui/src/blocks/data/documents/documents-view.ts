@@ -120,7 +120,6 @@ export const documentsView = defineCollectionView({
       public: 'Público',
       shared: 'Compartilhado',
     },
-    columns: columnLabels,
     createOptions: {
       link: 'Weblink',
       note: 'Nota',
@@ -148,7 +147,6 @@ export const documentsView = defineCollectionView({
     selectionActions: 'Ações dos documentos selecionados',
     title: 'Documentos',
     toolbar: 'Controles de documentos',
-    types: typeLabels,
     unpinRecord: 'Desafixar {label}',
     upload: 'Enviar arquivo',
     uploadFailed: 'O arquivo não foi enviado',

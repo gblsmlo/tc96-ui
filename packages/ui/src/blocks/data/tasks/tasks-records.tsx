@@ -104,7 +104,7 @@ export function TasksListRow(props: TasksRecordProps) {
 
 /** Renders a task as a Kanban card: the title that opens it, the project as caption and the visible fields, each editable in place. */
 export function TasksKanbanCard(props: TasksRecordProps) {
-  const { catalogs, record, report, texts, visibleColumns } = props
+  const { catalogs, labels, record, report, visibleColumns } = props
   const kind = visibleColumns.includes('kind')
     ? catalogs.kinds?.find((item) => item.id === record.kindId)
     : undefined
@@ -116,7 +116,7 @@ export function TasksKanbanCard(props: TasksRecordProps) {
         .map(({ Cell, id }) => ({
           id,
           interactive: true,
-          label: texts.fields[id],
+          label: labels.columns[id],
           value: <Cell {...props} />,
         }))}
       onOpen={() => report({ id: record.id, type: 'open' })}
