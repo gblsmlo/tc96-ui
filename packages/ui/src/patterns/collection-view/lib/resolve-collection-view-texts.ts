@@ -97,6 +97,7 @@ export function collectionViewDefaultTexts(
     openRecord: collection.openRecord,
     organizeBy: viewSettings.organizeBy,
     pageRange: collection.pageRange,
+    pageSize: collection.pageSize,
     pagination: collection.pagination,
     previousPage: collection.previousPage,
     recordActions: collection.recordActions,

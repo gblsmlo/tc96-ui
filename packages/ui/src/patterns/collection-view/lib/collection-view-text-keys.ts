@@ -47,6 +47,7 @@ export const collectionViewTextKeys: CollectionViewTextKeys = {
   openRecord: true,
   organizeBy: true,
   pageRange: true,
+  pageSize: true,
   pagination: true,
   previousPage: true,
   recordActions: true,

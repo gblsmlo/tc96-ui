@@ -70,6 +70,7 @@ const defaultsKeys = [
   'filters',
   'groupBy',
   'layout',
+  'pageSize',
   'showSubRecords',
   'sort',
   'view',
