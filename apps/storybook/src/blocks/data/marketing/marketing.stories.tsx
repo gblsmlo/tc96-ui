@@ -209,10 +209,10 @@ export const SortReportsOnce: Story = {
     )
     await expect(args.onAction).not.toHaveBeenCalled()
     await expect(
-      within(tableOf(canvasElement)).getByRole('columnheader', {
-        name: marketingView.labels.columns.spend,
-      }),
-    ).toHaveAttribute('aria-sort', 'ascending')
+      tableOf(canvasElement).querySelector(
+        '[data-slot="collection-view-sort-header"]',
+      ),
+    ).toBeNull()
   },
   tags: ['!dev', '!autodocs'],
 }
