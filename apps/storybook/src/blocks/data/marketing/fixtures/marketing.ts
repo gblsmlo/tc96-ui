@@ -1,11 +1,6 @@
 import type {
   MarketingCampaign,
   MarketingChannel,
-  MarketingColumnVisibility,
-  MarketingDensity,
-  MarketingPeriod,
-  MarketingRowAction,
-  MarketingSort,
   MarketingStatus,
 } from '@tc96/ui/blocks/data/marketing'
 
@@ -295,26 +290,4 @@ export const campaigns: MarketingCampaign[] = rows.map(
   }),
 )
 
-export const period: MarketingPeriod = { from: '2026-09-06', to: '2026-10-05' }
-
-export const initialSort: MarketingSort = { direction: 'desc', key: 'spend' }
-
-export const rowActions: MarketingRowAction[] = [
-  { id: 'open', label: 'Abrir campanha' },
-  { id: 'duplicate', label: 'Duplicar' },
-  { destructive: true, id: 'pause', label: 'Pausar' },
-]
-
-export const pageSizeOptions = [4, 8, 12]
-
-export interface MarketingViewSettings {
-  columnVisibility: MarketingColumnVisibility
-  density: MarketingDensity
-  sort: MarketingSort | null
-}
-
-export const factorySettings: MarketingViewSettings = {
-  columnVisibility: {},
-  density: 'medium',
-  sort: initialSort,
-}
+export const pageSize = 8

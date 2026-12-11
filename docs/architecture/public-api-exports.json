@@ -3272,19 +3272,18 @@
   "block:marketing": [
     "Marketing",
     "MarketingCampaign",
+    "MarketingCellProps",
     "MarketingChannel",
-    "MarketingColumnId",
-    "MarketingColumnVisibility",
-    "MarketingDensity",
-    "MarketingLabels",
-    "MarketingLabelsOverride",
-    "MarketingPeriod",
+    "MarketingDeltaDirection",
+    "MarketingFormat",
+    "MarketingPartsOptions",
     "MarketingProps",
-    "MarketingRowAction",
-    "MarketingSort",
-    "MarketingSortKey",
     "MarketingStatus",
-    "MarketingToggleColumnId"
+    "createMarketingFormat",
+    "marketingParts",
+    "marketingStatusAppearance",
+    "marketingStatuses",
+    "marketingView"
   ],
   "block:finance": [
     "Finance",

@@ -1,185 +1,70 @@
 'use client'
 
-import { DataGridPagination } from '@tc96/ui/patterns/data-grid/components/data-grid-pagination'
-import { DataTable } from '@tc96/ui/patterns/data-table/data-table'
-import { useDataTable } from '@tc96/ui/patterns/data-table/use-data-table'
-import {
-  CollectionToolbarHeading,
-  CollectionToolbarTitle,
-} from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
-import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
-import {
-  createTableFormatter,
-  defaultTableLocale,
-} from '../shared/table/format'
-import { TableFrame } from '../shared/table/table-frame'
-import { tableLoadState } from '../shared/table/table-load-state'
-import {
-  pageSizeChoices,
-  sortFromSorting,
-  sortingFromSort,
-  visibilityFromState,
-} from '../shared/table/table-state'
-import { TableToolbar } from '../shared/table/table-toolbar'
-import { resolveMarketingLabels } from './labels'
-import { createMarketingColumns } from './marketing-columns'
-import { MarketingSkeleton } from './marketing-skeleton'
-import { MarketingToolbar } from './marketing-toolbar'
+import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
+import type { CollectionViewInput } from '@tc96/ui/patterns/collection-view/core'
 import type {
-  MarketingCampaign,
-  MarketingColumnVisibility,
-  MarketingProps,
-} from './types'
+  CollectionViewParts,
+  CollectionViewProps,
+} from '@tc96/ui/patterns/collection-view/parts'
+import { type ReactNode, useMemo } from 'react'
+import { createMarketingFormat } from './marketing-format'
+import { marketingParts } from './marketing-parts'
+import { marketingView } from './marketing-view'
+import type { MarketingPartsOptions } from './types'
 
-const defaultPageSizeOptions = [10, 20, 50]
+export type MarketingProps<
+  D extends CollectionViewInput = typeof marketingView,
+> = Omit<
+  CollectionViewProps<D, MarketingPartsOptions>,
+  'definition' | 'parts'
+> & {
+  /** Overrides the default `marketingView` definition, typically produced with `extendCollectionView`. */
+  definition?: D
+  /** Overrides the default `marketingParts` map, typically produced with `defineCollectionParts`. */
+  parts?: CollectionViewParts<NoInfer<D>, MarketingPartsOptions>
+  /** ISO currency code of the amounts; `BRL` by default. */
+  currency?: string
+  /** The search text; when set, the toolbar shows the search field, which reports the `search` event on every keystroke. */
+  search?: string
+}
 
-/**
- * A campaign performance screen on the collection Data Table, a semantic
- * `<table>`: a toolbar that carries the title, the count and the period, the
- * search, one Configurações menu and the Exportar and Nova campanha buttons, and
- * a table with the spend, the conversions, an in-cell trend line, the CPA, the
- * ROAS against its target and the share of new buyers. Reach for it on an
- * analytics screen where each row carries several metrics to compare.
- *
- * It is a section, not a page: it renders no `main` landmark. Numbers arrive
- * raw and are formatted with `locale` and `currency`; the block sums nothing.
- */
-export function Marketing({
-  campaigns,
-  className,
-  columnVisibility,
-  currency,
-  density = 'medium',
-  error,
-  labels: labelsProp,
-  locale = defaultTableLocale,
-  onColumnVisibilityChange,
-  onCreate,
-  onDensityChange,
-  onExport,
-  onRetry,
-  onRowAction,
-  onSortChange,
-  pageSize = 10,
-  pageSizeOptions = defaultPageSizeOptions,
-  pending,
-  period,
-  rowActions,
-  sort,
-}: Readonly<MarketingProps>) {
-  const labels = useMemo(() => resolveMarketingLabels(labelsProp), [labelsProp])
-  const formatter = useMemo(
-    () => createTableFormatter({ currency, locale }),
+/** Campaign performance as a Tabela built on `CollectionView` with `marketingView` and `marketingParts` by default: spend against budget, conversions with their change, an in-cell trend line, the CPA, the ROAS against its target and the share of new buyers, with the search, Exportar, Nova campanha and the row menu. Controlled: it never fetches, filters, sorts, pages or sums; numbers arrive raw and are formatted with `locale` and `currency`. A row opens only when its record sets `openable`. A section, not a page. */
+export function Marketing<
+  const D extends CollectionViewInput = typeof marketingView,
+>(props: MarketingProps<D>): ReactNode {
+  const {
+    currency = 'BRL',
+    definition,
+    locale = 'pt-BR',
+    parts,
+    records,
+    search,
+    ...rest
+  } = props as unknown as MarketingProps<typeof marketingView>
+  const base = parts ?? marketingParts
+  const format = useMemo(
+    () => createMarketingFormat(currency, locale),
     [currency, locale],
   )
-  const rowActionRef = useRef(onRowAction)
-  useLayoutEffect(() => {
-    rowActionRef.current = onRowAction
-  })
-  const handleRowAction = useCallback(
-    (actionId: string, campaignId: string) =>
-      rowActionRef.current?.(actionId, campaignId),
-    [],
+  const mountedParts = useMemo(
+    () => ({ ...base, options: { ...base.options, format, search } }),
+    [base, format, search],
   )
-  const hasRowMenu = Boolean(onRowAction)
-  const columns = useMemo(
+  const rows = useMemo(
     () =>
-      createMarketingColumns({
-        formatter,
-        labels,
-        onRowAction: hasRowMenu ? handleRowAction : undefined,
-        rowActions,
-      }),
-    [formatter, handleRowAction, hasRowMenu, labels, rowActions],
+      records.map((record) => ({
+        ...record,
+        openable: record.openable === true,
+      })),
+    [records],
   )
-
-  const controlledSorting = useMemo(
-    () => (sort === undefined ? undefined : sortingFromSort(sort)),
-    [sort],
-  )
-  const { table } = useDataTable<MarketingCampaign>({
-    columns,
-    data: campaigns,
-    density,
-    onDensityChange,
-    enablePagination: true,
-    enableSorting: true,
-    getRowId: (campaign) => campaign.id,
-    pageSize,
-    sorting: controlledSorting,
-    onSortingChange: onSortChange
-      ? (sorting) => onSortChange(sortFromSorting(sorting))
-      : undefined,
-    columnVisibility: columnVisibility as MarketingColumnVisibility | undefined,
-    onColumnVisibilityChange: onColumnVisibilityChange
-      ? (visibility) =>
-          onColumnVisibilityChange(visibilityFromState(visibility))
-      : undefined,
-    tableOptions: {
-      initialState: { columnVisibility: columnVisibility ?? {} },
-    },
-  })
-
-  const loadState = tableLoadState({
-    error,
-    labels,
-    onRetry,
-    pending,
-    skeleton: <MarketingSkeleton label={labels.loading} />,
-  })
-
-  const activeInView = table
-    .getFilteredRowModel()
-    .rows.filter((row) => row.original.status === 'active').length
-  const description = labels.subtitle(
-    campaigns.length,
-    activeInView,
-    labels.period(
-      formatter.shortDate(period.from),
-      formatter.shortDate(period.to),
-    ),
-  )
-
   return (
-    <TableFrame
-      className={className}
-      data-block="marketing"
-      title={labels.title}
-      toolbar={
-        loadState ? (
-          <TableToolbar
-            aria-label={labels.toolbar}
-            left={
-              <CollectionToolbarHeading>
-                <CollectionToolbarTitle>{labels.title}</CollectionToolbarTitle>
-              </CollectionToolbarHeading>
-            }
-          />
-        ) : (
-          <MarketingToolbar
-            description={description}
-            labels={labels}
-            onCreate={onCreate}
-            onExport={onExport}
-            table={table}
-          />
-        )
-      }
-    >
-      {loadState ?? (
-        <div className="grid gap-2">
-          <DataTable
-            aria-label={labels.title}
-            emptyMessage={labels.empty}
-            table={table}
-          />
-          <DataGridPagination
-            pageSizeLabel={labels.pageSize}
-            pageSizeOptions={pageSizeChoices(pageSizeOptions, pageSize)}
-            table={table}
-          />
-        </div>
-      )}
-    </TableFrame>
+    <CollectionView
+      {...rest}
+      definition={definition ?? marketingView}
+      locale={locale}
+      parts={mountedParts}
+      records={rows}
+    />
   )
 }
