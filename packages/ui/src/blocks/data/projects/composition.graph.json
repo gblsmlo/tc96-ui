@@ -7,59 +7,7 @@
       "from": "@tc96/ui/blocks/data/projects"
     },
     {
-      "id": "CollectionToolbarDescription",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionToolbarHeading",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionToolbarTitle",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridPagination",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataGridSearch",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataTable",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "DataTableExpandToggle",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "TextProperty",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "ViewSettingsMenu",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "Badge",
-      "from": "@tc96/ui/badge"
-    },
-    {
-      "id": "Button",
-      "from": "@tc96/ui/button"
-    },
-    {
-      "id": "Tabs",
-      "from": "@tc96/ui/tabs"
-    },
-    {
-      "id": "ActionBar",
-      "from": "@tc96/ui/patterns"
-    },
-    {
-      "id": "CollectionPagination",
+      "id": "CollectionView",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -71,96 +19,38 @@
       "from": "@tc96/ui/patterns"
     },
     {
+      "id": "KanbanCard",
+      "from": "@tc96/ui/patterns"
+    },
+    {
       "id": "SelectProperty",
       "from": "@tc96/ui/patterns"
     },
     {
       "id": "TagsProperty",
       "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "TextProperty",
+      "from": "@tc96/ui/patterns"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/ui/badge"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/ui/input"
+    },
+    {
+      "id": "Tabs",
+      "from": "@tc96/ui/tabs"
     }
   ],
   "edges": [
     {
       "parent": "Projects",
-      "child": "CollectionToolbarHeading",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "DataGridPagination",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "DataGridSearch",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "DataTable",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "DataTableExpandToggle",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "TextProperty",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "ViewSettingsMenu",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "Badge",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "Button",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "Tabs",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CollectionToolbarHeading",
-      "child": "CollectionToolbarDescription",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CollectionToolbarHeading",
-      "child": "CollectionToolbarTitle",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "ActionBar",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Projects",
-      "child": "CollectionPagination",
+      "child": "CollectionView",
       "slot": "children",
       "cardinality": "one"
     },
@@ -174,17 +64,47 @@
       "parent": "Projects",
       "child": "DateProperty",
       "slot": "children",
-      "cardinality": "one"
+      "cardinality": "many"
+    },
+    {
+      "parent": "Projects",
+      "child": "KanbanCard",
+      "slot": "children",
+      "cardinality": "many"
     },
     {
       "parent": "Projects",
       "child": "SelectProperty",
       "slot": "children",
-      "cardinality": "one"
+      "cardinality": "many"
     },
     {
       "parent": "Projects",
       "child": "TagsProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Projects",
+      "child": "TextProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Projects",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Projects",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Projects",
+      "child": "Tabs",
       "slot": "children",
       "cardinality": "one"
     }
