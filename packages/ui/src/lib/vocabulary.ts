@@ -436,6 +436,7 @@ export type ViewSettingsLabelKey =
   | 'reset'
   | 'savePreference'
   | 'showAllColumns'
+  | 'showSubRecords'
   | 'sortBy'
   | 'sortDescending'
 
@@ -470,17 +471,27 @@ export type CollectionLabelKey =
   | 'actions'
   | 'clearSelection'
   | 'collapseGroup'
+  | 'collapseRecord'
   | 'create'
   | 'expandGroup'
+  | 'expandRecord'
   | 'firstPage'
   | 'lastPage'
   | 'nextPage'
   | 'noGroupValue'
   | 'openRecord'
   | 'pageRange'
+  | 'pageSize'
   | 'pagination'
   | 'previousPage'
   | 'recordActions'
+  | 'reorderCancel'
+  | 'reorderColumn'
+  | 'reorderDrop'
+  | 'reorderHandle'
+  | 'reorderInstructions'
+  | 'reorderOver'
+  | 'reorderStart'
   | 'search'
   | 'selectAll'
   | 'selectRecord'
@@ -541,17 +552,28 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     actions: 'Ações',
     clearSelection: 'Limpar seleção',
     collapseGroup: 'Recolher {group}',
+    collapseRecord: 'Recolher {label}',
     create: 'Novo',
     expandGroup: 'Expandir {group}',
+    expandRecord: 'Expandir {label}',
     firstPage: 'Primeira página',
     lastPage: 'Última página',
     nextPage: 'Próxima página',
     noGroupValue: 'Sem {grouping}',
     openRecord: 'Abrir {label}',
     pageRange: '{first}–{last} de {total}',
+    pageSize: 'Linhas por página',
     pagination: 'Paginação',
     previousPage: 'Página anterior',
     recordActions: 'Ações de {label}',
+    reorderCancel: 'Movimento de {label} cancelado.',
+    reorderColumn: 'Reordenar',
+    reorderDrop: 'Soltou {label} na posição {position} de {total}.',
+    reorderHandle: 'Arrastar para reordenar {label}',
+    reorderInstructions:
+      'Pressione espaço para pegar o item, use as setas para mover, espaço para soltar e Esc para cancelar.',
+    reorderOver: '{label} sobre a posição {position} de {total}.',
+    reorderStart: 'Pegou {label} na posição {position} de {total}.',
     search: 'Buscar',
     selectAll: 'Selecionar todos',
     selectRecord: 'Selecionar {label}',
@@ -670,6 +692,7 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     reset: 'Redefinir',
     savePreference: 'Salvar preferência',
     showAllColumns: 'Mostrar todas',
+    showSubRecords: 'Mostrar sub-registros',
     sortBy: 'Ordenação',
     sortDescending: 'Ordem decrescente',
   },
@@ -718,17 +741,28 @@ export const enVocabularyLabels: VocabularyLabels = {
     actions: 'Actions',
     clearSelection: 'Clear selection',
     collapseGroup: 'Collapse {group}',
+    collapseRecord: 'Collapse {label}',
     create: 'New',
     expandGroup: 'Expand {group}',
+    expandRecord: 'Expand {label}',
     firstPage: 'First page',
     lastPage: 'Last page',
     nextPage: 'Next page',
     noGroupValue: 'No {grouping}',
     openRecord: 'Open {label}',
     pageRange: '{first}–{last} of {total}',
+    pageSize: 'Rows per page',
     pagination: 'Pagination',
     previousPage: 'Previous page',
     recordActions: 'Actions for {label}',
+    reorderCancel: 'Move of {label} canceled.',
+    reorderColumn: 'Reorder',
+    reorderDrop: 'Dropped {label} at position {position} of {total}.',
+    reorderHandle: 'Drag to reorder {label}',
+    reorderInstructions:
+      'Press space to pick the item up, use the arrow keys to move it, space to drop it and Esc to cancel.',
+    reorderOver: '{label} over position {position} of {total}.',
+    reorderStart: 'Picked up {label} at position {position} of {total}.',
     search: 'Search',
     selectAll: 'Select all',
     selectRecord: 'Select {label}',
@@ -847,6 +881,7 @@ export const enVocabularyLabels: VocabularyLabels = {
     reset: 'Reset',
     savePreference: 'Save preference',
     showAllColumns: 'Show all',
+    showSubRecords: 'Show sub-records',
     sortBy: 'Sorting',
     sortDescending: 'Descending order',
   },

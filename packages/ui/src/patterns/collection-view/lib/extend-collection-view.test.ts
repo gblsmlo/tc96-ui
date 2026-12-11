@@ -35,7 +35,7 @@ const base = {
     { id: 'title', size: 320, grow: true },
     { id: 'status', size: 120, loading: 'badge' },
     { id: 'owner', hideable: true },
-    { id: 'age' },
+    { id: 'age', sort: 'newest' },
   ],
   sorts: ['newest', 'oldest', 'name'],
   filters: {
@@ -190,6 +190,24 @@ describe('extendCollectionView: change', () => {
     })
   })
 
+  test('changes the sort of a column header', () => {
+    const view = extend(base, {
+      change: { columns: { title: { sort: 'name' } } },
+    })
+    expect(view.columns[0]).toEqual({
+      id: 'title',
+      size: 320,
+      grow: true,
+      sort: 'name',
+    })
+  })
+
+  test('throws when a changed column sort is not a sort', () => {
+    expect(
+      messageOf({ change: { columns: { title: { sort: 'title' } } } }),
+    ).toMatch(/^extendCollectionView: columns\.title\.sort/)
+  })
+
   test('changing the size leaves grow alone and changing grow leaves the size alone', () => {
     const resized = extend(base, {
       change: { columns: { title: { size: 280 } } },
@@ -280,6 +298,14 @@ describe('extendCollectionView: change', () => {
       change: { defaults: { density: 'compact' } },
     })
     expect(result.defaults?.density).toBe('compact')
+  })
+
+  test('changes the default page size', () => {
+    const result = extend(
+      { ...base, pageSizes: [10, 20, 50] },
+      { change: { defaults: { pageSize: 50 } } },
+    )
+    expect(result.defaults?.pageSize).toBe(50)
   })
 
   test('replaces a default that is an object instead of merging it', () => {
@@ -404,6 +430,19 @@ describe('extendCollectionView: remove', () => {
     expect(messageOf({ remove: { sorts: ['oldest'] } })).toMatch(
       /^extendCollectionView: .*oldest/,
     )
+  })
+
+  test('throws when it removes the sort a column header uses', () => {
+    expect(messageOf({ remove: { sorts: ['newest'] } })).toMatch(
+      /^extendCollectionView: remove\.sorts\.newest: a column header sorts by this one/,
+    )
+  })
+
+  test('drops a sort once the column whose header uses it goes too', () => {
+    const view = extend(base, {
+      remove: { columns: ['age'], sorts: ['newest'] },
+    })
+    expect(view.sorts).toEqual(['oldest', 'name'])
   })
 
   test('throws when it removes the grouping the kanban layout uses', () => {

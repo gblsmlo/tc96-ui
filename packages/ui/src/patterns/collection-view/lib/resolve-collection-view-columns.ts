@@ -16,6 +16,7 @@ export interface CollectionViewColumnDescription {
   readonly size: number | undefined
   readonly grow: boolean
   readonly align: 'end' | 'start' | undefined
+  readonly sort: string | undefined
   readonly headerHidden: boolean
   readonly hideable: boolean
   readonly skeleton: CollectionViewSkeleton
@@ -32,6 +33,7 @@ export function resolveCollectionViewColumns<
     size: column.size,
     grow: column.grow === true,
     align: column.align,
+    sort: column.sort,
     headerHidden: column.headerHidden === true,
     hideable: column.hideable === true,
     skeleton: column.loading ?? 'text',

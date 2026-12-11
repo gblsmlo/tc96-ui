@@ -175,6 +175,52 @@ const boardParts = defineCollectionParts(
   },
 )
 
+const groupRowParts = defineCollectionParts(requestView, {
+  cells: { title: TextCell, status: TextCell, owner: TextCell },
+  slots: {
+    tableGroup: ({ column, group }) => {
+      const groupBy: 'status' = group.groupBy
+      const value: string = group.value
+      const columnId: 'owner' | 'status' | 'title' = column
+      return `${groupBy}${value}${columnId}`
+    },
+  },
+})
+
+const ungroupedView = defineCollectionView({
+  key: 'ungrouped',
+  record: { type: collectionViewType<Request>(), key: 'id', label: 'title' },
+  layouts: { datatable: true },
+  columns: [{ id: 'title' }],
+  labels: { columns: { title: 'Title' } },
+})
+
+const ungroupedParts = defineCollectionParts(ungroupedView, {
+  cells: { title: () => null },
+})
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error the table group slot needs a grouping to draw a group row
+defineCollectionParts(ungroupedView, { cells: { title: () => null }, slots: { tableGroup: () => null } })
+
+const kanbanOnlyView = defineCollectionView({
+  key: 'kanbanOnly',
+  record: { type: collectionViewType<Request>(), key: 'id', label: 'title' },
+  layouts: { kanban: { groupBy: 'status' } },
+  columns: [{ id: 'title' }],
+  groupings: { status: { field: 'status', options: ['open', 'closed'] } },
+  labels: { columns: { title: 'Title' } },
+})
+
+const kanbanOnlyParts = defineCollectionParts(kanbanOnlyView, {
+  cells: { title: () => null },
+  records: { kanban: () => null },
+})
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error the table group slot needs the datatable or the datagrid
+defineCollectionParts(kanbanOnlyView, { cells: { title: () => null }, records: { kanban: () => null }, slots: { tableGroup: () => null } })
+
 // biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error a cell reads the labels of the definition's own columns only
 const unknownLabel: CollectionViewCell<View> = ({ labels }) => labels.columns.office
@@ -182,11 +228,14 @@ const unknownLabel: CollectionViewCell<View> = ({ labels }) => labels.columns.of
 export {
   boardParts,
   extendedProps,
+  groupRowParts,
+  kanbanOnlyParts,
   LabelledCell,
   missingCalendar,
   missingHandler,
   plainProps,
   scheduleProps,
+  ungroupedParts,
   unknownHandler,
   unknownLabel,
 }

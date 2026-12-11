@@ -1,5 +1,6 @@
 'use client'
 
+import type { ExpandedState } from '@tanstack/react-table'
 import { defaultDateLocale, resolveTimeZone } from '@tc96/ui/helpers/date'
 import { cn } from '@tc96/utils'
 import {
@@ -27,6 +28,7 @@ import { useLatestCallback } from '../../../collection/shared/hooks/use-latest-c
 import { CollectionProvider } from '../../../collection/store/collection-provider'
 import type { CollectionDefinition } from '../../../collection/types/collection'
 import type { DataGridTable } from '../../../data-grid/lib/data-grid-features'
+import type { DataTableRowDragAnnouncements } from '../../../data-table/data-table-types'
 import { useDataTable } from '../../../data-table/use-data-table'
 import type { KanbanColumnData } from '../../../kanban/types'
 import {
@@ -46,6 +48,7 @@ import { CollectionViewToolbar } from '../../components/collection-view-toolbar'
 import { useCollectionViewState } from '../../hooks/use-collection-view-state'
 import { collectionViewGroupings } from '../../lib/collection-view-groupings'
 import { collectionViewGroupLabels } from '../../lib/group-labels'
+import { headerSortChange } from '../../lib/header-sort'
 import { isAllowedBy } from '../../lib/is-allowed-by'
 import { kanbanGroupBy } from '../../lib/kanban-group-by'
 import { resolveCollectionViewColumns } from '../../lib/resolve-collection-view-columns'
@@ -75,9 +78,11 @@ import type {
   CollectionViewRun,
   CollectionViewSlot,
   CollectionViewSlotProps,
+  CollectionViewTableGroupProps,
 } from '../../types/parts'
 import type {
   CollectionViewAction,
+  CollectionViewChangeOf,
   CollectionViewState,
 } from '../../types/state'
 
@@ -101,7 +106,16 @@ interface LooseParts<D, TOptions> {
     readonly kanbanGroup?: ComponentType<
       CollectionViewKanbanGroupProps<D, TOptions>
     >
+    readonly tableGroup?: ComponentType<
+      CollectionViewTableGroupProps<D, TOptions>
+    >
   }
+}
+
+interface TableGroupCellContext<TRow> {
+  readonly column: { readonly id: string }
+  readonly group: string
+  readonly rows: readonly { readonly original: TRow }[]
 }
 
 type AddedActionHandlers = Readonly<
@@ -110,16 +124,29 @@ type AddedActionHandlers = Readonly<
 
 const noIcons: Readonly<Record<string, CollectionViewIcon | undefined>> = {}
 
-const withoutColumnMenu = { enableColumnPinning: false, enableHiding: false }
+const tableOptions = {
+  enableColumnPinning: false,
+  enableHiding: false,
+  manualSorting: true,
+}
 
-function toggledGroup(
+const recordTreeOptions = { ...tableOptions, enableSubRowSelection: false }
+
+const selectableTreeOptions = {
+  ...recordTreeOptions,
+  enableRowSelection: (row: { readonly depth: number }) => row.depth === 0,
+}
+
+const noSubRows = () => undefined
+
+function toggledId(
   before: readonly string[],
   next: readonly string[],
-): { readonly collapsed: boolean; readonly id: string } | undefined {
+): { readonly added: boolean; readonly id: string } | undefined {
   const added = next.find((id) => !before.includes(id))
   const removed = before.find((id) => !next.includes(id))
   const id = added ?? removed
-  return id === undefined ? undefined : { collapsed: added !== undefined, id }
+  return id === undefined ? undefined : { added: added !== undefined, id }
 }
 
 /** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher, the display menu and the create control, the layout in `state.layout`, the row menu, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `datagrid`, `list`, `gallery`, `kanban` and `calendar` layouts, the two tables from `parts.cells` at `state.density` and the other four through `parts.records`, groups the list and the kanban by `state.groupBy`, and offers the declared ones as tabs of the display menu; a kanban drop reports one `move` action and a calendar drop one `reschedule` event, and neither moves the record itself. A cell edit reports one `edit` action; the draft and the error it leaves are fields of the records the consumer passes back. */
@@ -139,7 +166,6 @@ export function CollectionView<
     onAction,
     onStateChange,
     pageCount,
-    pageSize,
     pending = false,
     records,
     savedViewModified = false,
@@ -157,8 +183,13 @@ export function CollectionView<
     records: recordParts,
     slots: partSlots,
   } = props.parts as unknown as LooseParts<D, TOptions>
-  const { actions: handlers, calendar } = props as unknown as {
+  const {
+    actions: handlers,
+    calendar,
+    pageSize,
+  } = props as unknown as {
     actions?: AddedActionHandlers
+    pageSize?: number
     calendar?: Omit<
       CollectionCalendarViewProps<CollectionViewRow<D>>,
       'renderRecord'
@@ -242,6 +273,15 @@ export function CollectionView<
     resolved.recordActions,
     runRowAction,
   ])
+  const sortByHeader = useLatestCallback((sortId: string) =>
+    apply(
+      headerSortChange(
+        definition,
+        current.sort,
+        sortId,
+      ) as CollectionViewChangeOf<D>,
+    ),
+  )
   const columns = useMemo(
     () =>
       createCollectionViewColumns<D, TOptions>({
@@ -251,6 +291,7 @@ export function CollectionView<
         descriptions,
         icons,
         locale,
+        onHeaderSort: sortByHeader,
         options: options as TOptions,
         report,
         rowMenuOf,
@@ -267,10 +308,21 @@ export function CollectionView<
       options,
       report,
       rowMenuOf,
+      sortByHeader,
       texts,
       timeZone,
     ],
   )
+  const sorting = useMemo(() => {
+    const sort = current.sort
+    const column =
+      sort === null
+        ? undefined
+        : descriptions.find((description) => description.sort === sort.id)
+    return sort === null || column === undefined
+      ? []
+      : [{ desc: sort.direction === 'desc', id: column.id }]
+  }, [current.sort, descriptions])
 
   const onScreenIds = useMemo(
     () => new Set(rows.map((record) => String(recordField(record, keyField)))),
@@ -303,16 +355,63 @@ export function CollectionView<
       ),
     [current.visibleColumns, descriptions],
   )
+  const subRecordsField = definition.record.subRecords?.field
+  const getSubRows = useMemo(
+    () =>
+      subRecordsField === undefined
+        ? undefined
+        : (record: CollectionViewRow<D>) => {
+            const list = recordField(record, subRecordsField)
+            return Array.isArray(list) && list.length > 0
+              ? (list as CollectionViewRow<D>[])
+              : undefined
+          },
+    [subRecordsField],
+  )
+  const expanded = useMemo(
+    () =>
+      Object.fromEntries(current.expandedIds.map((id) => [id, true as const])),
+    [current.expandedIds],
+  )
+  const changeExpanded = (next: ExpandedState) => {
+    if (next === true) return
+    const toggled = toggledId(
+      current.expandedIds,
+      Object.keys(next).filter((id) => next[id]),
+    )
+    if (toggled === undefined) return
+    apply({ expanded: toggled.added, id: toggled.id, type: 'expand' })
+  }
+  const drawsTree = subRecordsField !== undefined && current.showSubRecords
+  const treeOptions = useMemo(
+    () =>
+      subRecordsField === undefined
+        ? tableOptions
+        : {
+            ...(definition.selection
+              ? selectableTreeOptions
+              : recordTreeOptions),
+            // useTable merges new options over the previous ones, so a
+            // getSubRows that useDataTable stops passing would stay in place.
+            getSubRows: drawsTree ? getSubRows : noSubRows,
+          },
+    [definition.selection, drawsTree, getSubRows, subRecordsField],
+  )
   const { table } = useDataTable<CollectionViewRow<D>>({
     columnVisibility,
     columns,
     data: rows,
+    enableExpanding: drawsTree,
     enableRowSelection: definition.selection === true,
+    expanded,
     getRowId: (record) => String(recordField(record, keyField)),
+    getSubRows,
+    onExpandedChange: changeExpanded,
     onRowSelectionChange: (selection) =>
       select(Object.keys(selection).filter((id) => selection[id])),
     rowSelection,
-    tableOptions: withoutColumnMenu,
+    sorting,
+    tableOptions: treeOptions,
   })
 
   const groupBy = kanbanGroupBy(definition, current.layout, current.groupBy)
@@ -335,10 +434,10 @@ export function CollectionView<
   )
   const changeCollapsedGroups = (next: readonly string[]) => {
     if (groupLabels === null || collapsedLabels === undefined) return
-    const toggled = toggledGroup(collapsedLabels, next)
+    const toggled = toggledId(collapsedLabels, next)
     if (toggled === undefined) return
     apply({
-      collapsed: toggled.collapsed,
+      collapsed: toggled.added,
       groupId: groupLabels.idOf(toggled.id) ?? toggled.id,
       type: 'collapseGroup',
     })
@@ -349,13 +448,13 @@ export function CollectionView<
     [current.collapsedGroupIds, groupIdPrefix],
   )
   const changeCollapsedGroupIds = (next: readonly string[]) => {
-    const toggled = toggledGroup(
+    const toggled = toggledId(
       current.collapsedGroupIds,
       next.map((id) => id.slice(groupIdPrefix.length)),
     )
     if (toggled === undefined) return
     apply({
-      collapsed: toggled.collapsed,
+      collapsed: toggled.added,
       groupId: toggled.id,
       type: 'collapseGroup',
     })
@@ -389,6 +488,49 @@ export function CollectionView<
       : {}
   const reschedules =
     onAction !== undefined && definition.events?.reschedule !== undefined
+
+  const reorderable =
+    definition.reorder === true &&
+    onAction !== undefined &&
+    current.sort === null &&
+    current.groupBy === null
+  const recordLabelOf = useLatestCallback((id: string) => {
+    const record = rows.find(
+      (candidate) => String(recordField(candidate, keyField)) === id,
+    )
+    return record === undefined ? id : String(recordField(record, labelField))
+  })
+  const reorderAnnouncements = useMemo<
+    DataTableRowDragAnnouncements | undefined
+  >(() => {
+    if (!definition.reorder) return undefined
+    const { reorder } = resolved
+    return {
+      end: ({ canceled, rowCount, rowId, toIndex }) =>
+        canceled
+          ? formatCollectionViewText(reorder.cancel, {
+              label: recordLabelOf(rowId),
+            })
+          : formatCollectionViewText(reorder.drop, {
+              label: recordLabelOf(rowId),
+              position: toIndex + 1,
+              total: rowCount,
+            }),
+      instructions: reorder.instructions,
+      over: ({ overIndex, rowCount, rowId }) =>
+        formatCollectionViewText(reorder.over, {
+          label: recordLabelOf(rowId),
+          position: overIndex + 1,
+          total: rowCount,
+        }),
+      start: ({ index, rowCount, rowId }) =>
+        formatCollectionViewText(reorder.start, {
+          label: recordLabelOf(rowId),
+          position: index + 1,
+          total: rowCount,
+        }),
+    }
+  }, [definition.reorder, recordLabelOf, resolved])
 
   const preferences = useMemo(
     () => ({ groupBy, layout: current.layout }),
@@ -526,6 +668,42 @@ export function CollectionView<
             />
           )
         }
+  const TableGroup = partSlots?.tableGroup
+  const renderTableGroupCell =
+    TableGroup === undefined || groupBy === null || groupField === undefined
+      ? undefined
+      : ({
+          column,
+          group,
+          rows: groupRows,
+        }: TableGroupCellContext<CollectionViewRow<D>>) => {
+          if (!descriptions.some(({ id }) => id === column.id)) return null
+          const groupRecords = groupRows.map((row) => row.original)
+          const first = groupRecords[0]
+          return (
+            <TableGroup
+              {...slotProps}
+              column={
+                column.id as CollectionViewTableGroupProps<
+                  D,
+                  TOptions
+                >['column']
+              }
+              group={{
+                groupBy: groupBy as CollectionViewTableGroupProps<
+                  D,
+                  TOptions
+                >['group']['groupBy'],
+                label: group,
+                records: groupRecords,
+                value:
+                  first === undefined
+                    ? (groupLabels?.idOf(group) ?? group)
+                    : String(recordField(first, groupField)),
+              }}
+            />
+          )
+        }
   const renderSlot = (name: CollectionViewSlot): ReactNode => {
     const Part = partSlots?.[name]
     const extra = slots?.[name]
@@ -586,11 +764,15 @@ export function CollectionView<
         ? undefined
         : (record: CollectionViewRow<D>) => {
             const value = recordField(record, groupField)
-            return value == null ? null : groupLabels.labelOf(String(value))
+            return value == null ||
+              !onScreenIds.has(String(recordField(record, keyField)))
+              ? null
+              : groupLabels.labelOf(String(value))
           },
     loadingLabel: resolved.loading,
     onCollapsedGroupIdsChange:
       groupLabels === null ? undefined : changeCollapsedGroups,
+    renderGroupCell: renderTableGroupCell,
     selectionActions: selectionBar,
   }
   const named =
@@ -653,6 +835,16 @@ export function CollectionView<
                       formatCollectionViewText(resolved.openRecord, {
                         label: String(recordField(row.original, labelField)),
                       }),
+                    onRowMove: reorderable
+                      ? ({ fromIndex, overRowId, rowId, toIndex }) =>
+                          onAction?.({
+                            fromIndex,
+                            id: rowId,
+                            overId: overRowId,
+                            toIndex,
+                            type: 'reorder',
+                          } as CollectionViewAction<D>)
+                      : undefined,
                     onRowOpen: onAction
                       ? (row) =>
                           onAction({
@@ -660,6 +852,7 @@ export function CollectionView<
                             type: 'open',
                           })
                       : undefined,
+                    rowDragAnnouncements: reorderAnnouncements,
                     table,
                   }}
                   calendar={
@@ -717,7 +910,7 @@ export function CollectionView<
                 onChange={apply}
                 page={current.page}
                 pageCount={drawnLayout === 'kanban' ? undefined : pageCount}
-                pageSize={pageSize}
+                pageSize={current.pageSize ?? pageSize}
                 slot={renderSlot('footer')}
                 texts={texts}
                 total={total}

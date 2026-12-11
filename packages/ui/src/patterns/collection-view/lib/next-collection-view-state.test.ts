@@ -4,7 +4,10 @@ import type {
   CollectionViewInput,
   CollectionViewType,
 } from '../types/definition'
-import type { CollectionViewStateOf } from '../types/state'
+import type {
+  CollectionViewChangeOf,
+  CollectionViewStateOf,
+} from '../types/state'
 import { nextCollectionViewState } from './next-collection-view-state'
 
 interface Request {
@@ -54,6 +57,7 @@ const definition = {
   },
   selection: true,
   pagination: true,
+  pageSizes: [10, 20, 50],
   defaults: {
     sort: { id: 'newest', direction: 'desc' },
     filters: { status: 'open' },
@@ -85,7 +89,10 @@ const base: State = {
   visibleColumns: ['title', 'owner'],
   selectedIds: ['r1', 'r2'],
   page: 3,
+  pageSize: 10,
   density: 'medium',
+  expandedIds: ['r1'],
+  showSubRecords: true,
 }
 
 function stateWith(overrides: Partial<State>): State {
@@ -399,10 +406,12 @@ describe('nextCollectionViewState: reset settings', () => {
     collapsedGroupIds: ['ana', 'bia'],
     visibleColumns: ['title'],
     page: 6,
+    pageSize: 50,
     density: 'comfortable',
+    showSubRecords: false,
   })
 
-  test('brings sort, filters, grouping, columns and density back to their initial values', () => {
+  test('brings sort, filters, grouping, columns, page size and density back to their initial values', () => {
     const next = nextCollectionViewState(definition, start, {
       type: 'resetSettings',
     })
@@ -410,7 +419,16 @@ describe('nextCollectionViewState: reset settings', () => {
     expect(next.filters).toEqual({ status: 'open' })
     expect(next.groupBy).toBeNull()
     expect(next.visibleColumns).toEqual(['title', 'status', 'owner'])
+    expect(next.pageSize).toBe(10)
     expect(next.density).toBe('medium')
+    expect(next.showSubRecords).toBe(true)
+  })
+
+  test('keeps the expanded records', () => {
+    expect(
+      nextCollectionViewState(definition, start, { type: 'resetSettings' })
+        .expandedIds,
+    ).toEqual(['r1'])
   })
 
   test('empties the collapsed groups and goes back to page 1', () => {
@@ -680,6 +698,34 @@ describe('nextCollectionViewState: visible columns, selection and page', () => {
   })
 })
 
+describe('nextCollectionViewState: page size', () => {
+  test('sets the page size and goes back to page 1', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'pageSize',
+        pageSize: 20,
+      }),
+    ).toEqual({ ...base, pageSize: 20, page: 1, selectedIds: [] })
+  })
+
+  test('the size on screen changes nothing', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'pageSize',
+        pageSize: 10,
+      }),
+    ).toBe(base)
+  })
+
+  test('a size the definition does not offer changes nothing', () => {
+    const unoffered = {
+      type: 'pageSize',
+      pageSize: 30,
+    } as unknown as CollectionViewChangeOf<typeof definition>
+    expect(nextCollectionViewState(definition, base, unoffered)).toBe(base)
+  })
+})
+
 describe('nextCollectionViewState: density', () => {
   test('sets the density and keeps the page, the selection and every other field', () => {
     expect(
@@ -695,6 +741,68 @@ describe('nextCollectionViewState: density', () => {
       nextCollectionViewState(definition, base, {
         type: 'density',
         density: 'medium',
+      }),
+    ).toBe(base)
+  })
+})
+
+describe('nextCollectionViewState: expanded records', () => {
+  test('expanding a record adds its id and keeps the page, the selection and every other field', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'expand',
+        id: 'r2',
+        expanded: true,
+      }),
+    ).toEqual({ ...base, expandedIds: ['r1', 'r2'] })
+  })
+
+  test('collapsing a record removes its id', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'expand',
+        id: 'r1',
+        expanded: false,
+      }),
+    ).toEqual({ ...base, expandedIds: [] })
+  })
+
+  test('expanding an expanded record changes nothing', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'expand',
+        id: 'r1',
+        expanded: true,
+      }),
+    ).toBe(base)
+  })
+
+  test('collapsing a collapsed record changes nothing', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'expand',
+        id: 'r9',
+        expanded: false,
+      }),
+    ).toBe(base)
+  })
+})
+
+describe('nextCollectionViewState: show sub-records', () => {
+  test('hiding the sub-records keeps the page, the selection and the expanded records', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'showSubRecords',
+        showSubRecords: false,
+      }),
+    ).toEqual({ ...base, showSubRecords: false })
+  })
+
+  test('the value on screen changes nothing', () => {
+    expect(
+      nextCollectionViewState(definition, base, {
+        type: 'showSubRecords',
+        showSubRecords: true,
       }),
     ).toBe(base)
   })
@@ -728,6 +836,7 @@ describe('nextCollectionViewState: purity', () => {
 describe('nextCollectionViewState: selection is one page', () => {
   const clearing = [
     ['page', { type: 'page', page: 7 }],
+    ['pageSize', { type: 'pageSize', pageSize: 50 }],
     ['view', { type: 'view', view: 'team' }],
     ['savedView', { type: 'savedView', savedViewId: 'saved-2' }],
     ['sort', { type: 'sort', sort: { id: 'newest', direction: 'asc' } }],
@@ -768,6 +877,7 @@ describe('nextCollectionViewState: selection is one page', () => {
 
   test.each([
     ['page', { type: 'page', page: 3 }],
+    ['pageSize', { type: 'pageSize', pageSize: 10 }],
     ['sort', { type: 'sort', sort: { id: 'oldest', direction: 'asc' } }],
     ['filter', { type: 'filter', filter: 'status', value: 'closed' }],
     ['groupBy', { type: 'groupBy', groupBy: 'owner' }],

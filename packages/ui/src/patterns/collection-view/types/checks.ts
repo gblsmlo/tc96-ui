@@ -11,6 +11,7 @@ import type {
   CollectionViewLabelMap,
   CollectionViewLabelsInput,
   CollectionViewLayoutIds,
+  CollectionViewPageSizes,
   CollectionViewRecordOf,
   CollectionViewSortIds,
   CollectionViewTextsOf,
@@ -51,6 +52,14 @@ type ParentsOf<F> = F extends {
   ? B
   : never
 type FilterParents<D> = ParentsOf<ValuesOf<D, 'filters'>>
+type ColumnsOf<D> = D extends { readonly columns: infer C }
+  ? ElementOf<C>
+  : never
+type ColumnSorts<D> = StringMember<ColumnsOf<D>, 'sort'>
+type HiddenHeaderSorts<D> = StringMember<
+  Extract<ColumnsOf<D>, { readonly headerHidden: true }>,
+  'sort'
+>
 type KanbanGroup<D> = D extends {
   readonly layouts: {
     readonly kanban?: { readonly groupBy: infer G extends string }
@@ -58,6 +67,29 @@ type KanbanGroup<D> = D extends {
 }
   ? G
   : never
+type SubRecordsField<D> = StringMember<
+  Member<Member<D, 'record'>, 'subRecords'>,
+  'field'
+>
+type RecordListFields<D> = {
+  [K in RecordFields<D>]-?: NonNullable<
+    CollectionViewRecordOf<D>[K]
+  > extends readonly CollectionViewRecordOf<D>[]
+    ? K
+    : never
+}[RecordFields<D>]
+type TableLayout = 'datagrid' | 'datatable'
+type SubRecordsRule<D, C extends boolean> = [SubRecordsField<D>] extends [never]
+  ? true
+  : C
+type PageSizesRule<D, C extends boolean> = D extends {
+  readonly pageSizes: readonly number[]
+}
+  ? C
+  : true
+type Paginates<D> = D extends { readonly pagination: true } ? true : false
+type Reorders<D> = D extends { readonly reorder: true } ? true : false
+type ReorderRule<D, C extends boolean> = [Reorders<D>] extends [true] ? C : true
 type WhenOf<T> = T extends { readonly when?: infer W }
   ? unknown extends W
     ? never
@@ -107,12 +139,48 @@ export type CollectionViewCheck<D> = Rule<
     'labels.anyValue takes filter ids only'
   > &
   Rule<
+    Within<ColumnSorts<D>, CollectionViewSortIds<D>>,
+    'a column sort must be a declared sort id'
+  > &
+  Rule<
+    Within<HiddenHeaderSorts<D>, never>,
+    'a column with a hidden header cannot sort'
+  > &
+  Rule<
     Within<FilterParents<D>, CollectionViewFilterIds<D> | 'view'>,
     'a filter options.by must be view or another filter id'
   > &
   Rule<
     Within<KanbanGroup<D>, CollectionViewGroupIds<D>>,
     'layouts.kanban.groupBy must be a grouping id'
+  > &
+  Rule<
+    ReorderRule<D, Within<'datatable', CollectionViewLayoutIds<D>>>,
+    'reorder needs the datatable layout'
+  > &
+  Rule<
+    ReorderRule<D, Within<'datagrid' & CollectionViewLayoutIds<D>, never>>,
+    'reorder draws on the datatable only; remove the datagrid layout'
+  > &
+  Rule<
+    ReorderRule<D, Within<SubRecordsField<D>, never>>,
+    'reorder cannot combine with sub-records'
+  > &
+  Rule<
+    Within<SubRecordsField<D>, RecordListFields<D>>,
+    'record.subRecords.field must name a record field that holds a list of records'
+  > &
+  Rule<
+    SubRecordsRule<
+      D,
+      [TableLayout & CollectionViewLayoutIds<D>] extends [never] ? false : true
+    >,
+    'sub-records need the datatable or the datagrid layout'
+  > &
+  Rule<PageSizesRule<D, Paginates<D>>, 'pageSizes needs pagination'> &
+  Rule<
+    Member<D, 'pageSizes'> extends readonly [] ? false : true,
+    'pageSizes needs at least one size'
   > &
   Rule<
     Within<RecordKeys<D>, RecordFields<D>>,
@@ -164,6 +232,10 @@ export type CollectionViewCheck<D> = Rule<
   Rule<
     Within<Present<DefaultsPart<D>, 'layout'>, CollectionViewLayoutIds<D>>,
     'defaults.layout must be a declared layout'
+  > &
+  Rule<
+    Within<Present<DefaultsPart<D>, 'pageSize'>, CollectionViewPageSizes<D>>,
+    'defaults.pageSize must be one of pageSizes'
   >
 
 export type CollectionViewDeepPartial<V> = V extends readonly unknown[]
@@ -187,8 +259,8 @@ export interface CollectionViewLabelsOf<D> {
 export interface CollectionViewChangeInput<D> {
   readonly columns?: {
     readonly [K in CollectionViewColumnIds<D>]?: Partial<
-      Omit<CollectionViewColumnInput, 'id'>
-    >
+      Omit<CollectionViewColumnInput, 'id' | 'sort'>
+    > & { readonly sort?: CollectionViewSortIds<D> }
   }
   readonly filters?: {
     readonly [K in CollectionViewFilterIds<D>]?: Partial<CollectionViewFilterInput>
@@ -245,6 +317,10 @@ type RemainingFilters<D, R> = Omit<
   Member<D, 'filters'>,
   MaybeRemoved<R, 'filters'>
 >
+type RemainingColumnSorts<D, R> = StringMember<
+  Exclude<ColumnsOf<D>, { readonly id: MaybeRemoved<R, 'columns'> }>,
+  'sort'
+>
 
 export type CollectionViewExtendCheck<D, R, A> = Rule<
   Within<CollectionViewColumnIds<D> & AddedColumns<A>, never>,
@@ -299,6 +375,18 @@ export type CollectionViewExtendCheck<D, R, A> = Rule<
     'remove.filters: another filter takes its options from this one'
   > &
   Rule<
+    Within<MaybeRemoved<R, 'sorts'> & RemainingColumnSorts<D, R>, never>,
+    'remove.sorts: a column header sorts by this one'
+  > &
+  Rule<
+    Within<
+      StringMember<ElementOf<Member<A, 'columns'>>, 'sort'>,
+      | Exclude<CollectionViewSortIds<D>, MaybeRemoved<R, 'sorts'>>
+      | AddedList<A, 'sorts'>
+    >,
+    'add.columns sort must name a sort that stays or one added'
+  > &
+  Rule<
     Within<
       MaybeRemoved<R, 'sorts'> &
         StringMember<Member<DefaultsPart<D>, 'sort'>, 'id'>,
@@ -309,6 +397,24 @@ export type CollectionViewExtendCheck<D, R, A> = Rule<
   Rule<
     Within<MaybeRemoved<R, 'groupings'> & KanbanGroup<D>, never>,
     'remove.groupings: the kanban groups by this one'
+  > &
+  Rule<
+    ReorderRule<D, Within<MaybeRemoved<R, 'layouts'> & 'datatable', never>>,
+    'remove.layouts: reorder draws on the datatable'
+  > &
+  Rule<
+    SubRecordsRule<
+      D,
+      [
+        Exclude<
+          TableLayout & CollectionViewLayoutIds<D>,
+          MaybeRemoved<R, 'layouts'>
+        >,
+      ] extends [never]
+        ? false
+        : true
+    >,
+    'remove.layouts: sub-records need the datatable or the datagrid layout'
   >
 
 export type CollectionViewChangeCheck<D, C> = Rule<

@@ -116,6 +116,7 @@ describe('collectionViewSettingsIds', () => {
     expect(collectionViewSettingsIds.groupBy).toBe('groupBy')
     expect(collectionViewSettingsIds.columns).toBe('columns')
     expect(collectionViewSettingsIds.density).toBe('density')
+    expect(collectionViewSettingsIds.subRecords).toBe('subRecords')
     expect(collectionViewSettingsIds.filterPrefix).toBe('filter:')
   })
 })
@@ -441,5 +442,48 @@ describe('resolveCollectionViewSettings: density and the data grid', () => {
     expect(
       schemaOf(dense, 'en').modes?.find((mode) => mode.value === 'datagrid'),
     ).toEqual({ icon: 'grid', label: 'Data grid', value: 'datagrid' })
+  })
+})
+
+describe('resolveCollectionViewSettings: sub-records', () => {
+  const tree = {
+    ...layered,
+    layouts: { ...layered.layouts, datagrid: true },
+    record: { ...record, subRecords: { field: 'children', hideable: true } },
+    defaults: { ...full.defaults, showSubRecords: false },
+  } as const satisfies CollectionViewInput
+  const idsIn = (mode: string) =>
+    resolveViewSettingsLayout(schemaOf(tree), mode as never).sections.flatMap(
+      (section) => section.items.map((item) => item.id),
+    )
+
+  test('offers one labelled toggle when the sub-records are hideable', () => {
+    expect(itemOf(tree, 'subRecords')).toEqual({
+      kind: 'toggle',
+      id: 'subRecords',
+      label: 'Mostrar sub-registros',
+    })
+  })
+
+  test('starts at the showSubRecords of the initial state', () => {
+    expect(schemaOf(tree).defaults).toMatchObject({
+      layouts: { datatable: { subRecords: false } },
+    })
+  })
+
+  test('offers no toggle when the sub-records are not hideable', () => {
+    const fixed = {
+      ...tree,
+      record: { ...record, subRecords: { field: 'children' } },
+    } as const satisfies CollectionViewInput
+    expect(itemOf(fixed, 'subRecords')).toBeUndefined()
+  })
+
+  test('shows the toggle only in the layouts that draw the tree', () => {
+    expect(idsIn('datatable')).toContain('subRecords')
+    expect(idsIn('datagrid')).toContain('subRecords')
+    for (const mode of ['list', 'gallery', 'kanban', 'calendar']) {
+      expect(idsIn(mode)).not.toContain('subRecords')
+    }
   })
 })

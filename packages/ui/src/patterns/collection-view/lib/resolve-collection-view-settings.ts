@@ -26,6 +26,7 @@ export const collectionViewSettingsIds = {
   groupBy: 'groupBy',
   sort: 'sort',
   sortDirection: 'sortDirection',
+  subRecords: 'subRecords',
   filterPrefix: 'filter:',
 } as const
 
@@ -38,15 +39,26 @@ const drawnLayouts: Readonly<
       readonly icon: string
       readonly groups: boolean
       readonly density: boolean
+      readonly subRecords: boolean
     }
   >
 > = {
-  calendar: { density: false, groups: false, icon: 'calendar' },
-  datagrid: { density: true, groups: true, icon: 'grid' },
-  datatable: { density: true, groups: true, icon: 'table' },
-  gallery: { density: false, groups: false, icon: 'gallery' },
-  kanban: { density: false, groups: true, icon: 'kanban' },
-  list: { density: false, groups: true, icon: 'list' },
+  calendar: {
+    density: false,
+    groups: false,
+    icon: 'calendar',
+    subRecords: false,
+  },
+  datagrid: { density: true, groups: true, icon: 'grid', subRecords: true },
+  datatable: { density: true, groups: true, icon: 'table', subRecords: true },
+  gallery: {
+    density: false,
+    groups: false,
+    icon: 'gallery',
+    subRecords: false,
+  },
+  kanban: { density: false, groups: true, icon: 'kanban', subRecords: false },
+  list: { density: false, groups: true, icon: 'list', subRecords: false },
 }
 
 export const collectionViewDensities: readonly CollectionViewDensity[] = [
@@ -145,6 +157,18 @@ function densityItemOf(
   }
 }
 
+function subRecordsItemOf(
+  definition: CollectionViewInput,
+  texts: CollectionViewTexts,
+): ViewSettingsItem | null {
+  if (!definition.record.subRecords?.hideable) return null
+  return {
+    kind: 'toggle',
+    id: collectionViewSettingsIds.subRecords,
+    label: texts.showSubRecords,
+  }
+}
+
 function filterItemsOf(
   definition: CollectionViewInput,
   texts: CollectionViewTexts,
@@ -208,6 +232,9 @@ function defaultsOf(
   if (definition.density) {
     defaults[collectionViewSettingsIds.density] = initial.density
   }
+  if (definition.record.subRecords?.hideable) {
+    defaults[collectionViewSettingsIds.subRecords] = initial.showSubRecords
+  }
   for (const [id, filter] of Object.entries(definition.filters ?? {})) {
     defaults[`${collectionViewSettingsIds.filterPrefix}${id}`] = filter.multiple
       ? [...filterValueList(initial.filters[id])]
@@ -234,6 +261,7 @@ export function resolveCollectionViewSettings<
     ...sortItemsOf(input, resolved),
     groupItemOf(input, resolved),
     densityItemOf(input, resolved),
+    subRecordsItemOf(input, resolved),
   ].filter((item): item is ViewSettingsItem => item !== null)
   const filters = filterItemsOf(input, resolved)
   const fields = hideableFieldsOf(input)
@@ -261,7 +289,10 @@ export function resolveCollectionViewSettings<
 
   const drawsItem = (layout: Layout, id: string) =>
     (id !== collectionViewSettingsIds.groupBy || drawnLayouts[layout].groups) &&
-    (id !== collectionViewSettingsIds.density || drawnLayouts[layout].density)
+    (id !== collectionViewSettingsIds.density ||
+      drawnLayouts[layout].density) &&
+    (id !== collectionViewSettingsIds.subRecords ||
+      drawnLayouts[layout].subRecords)
   const overrides: ViewSettingsLayoutOverrideShape[] = modes.flatMap(
     (layout) => {
       const hidden = display.filter((item) => !drawsItem(layout, item.id))
