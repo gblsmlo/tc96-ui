@@ -10,7 +10,7 @@ import {
   fromZonedDateTime,
   toZonedDateTime,
 } from '@tc96/ui/helpers/zoned-date-time'
-import type { AgendaEntry, AgendaPeriod, AgendaWindow } from './types'
+import type { AgendaFormatters, AgendaPeriod, AgendaWindow } from './types'
 
 export function agendaTodayKey(now: Date, timeZone: string): string {
   return calendarDateKey(toZonedDateTime(now, timeZone).date)
@@ -60,14 +60,6 @@ export function shiftAgendaAnchor(
     month: ((month + 11) % 12) + 1,
     year: anchor.year + Math.floor((month - 1) / 12),
   }
-}
-
-export interface AgendaFormatters {
-  dayKeyOf: (instant: string) => string
-  dayLabel: (date: CalendarDate) => string
-  periodTitle: (anchor: CalendarDate, period: AgendaPeriod) => string
-  time: (instant: string) => string
-  when: (entry: AgendaEntry, allDayLabel: string) => string[]
 }
 
 export function createAgendaFormatters(

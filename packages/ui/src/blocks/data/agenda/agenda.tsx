@@ -9,93 +9,100 @@ import {
   fromZonedDateTime,
   toZonedDateTime,
 } from '@tc96/ui/helpers/zoned-date-time'
-import type { CollectionCalendarViewProps } from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
-import { useDataTable } from '@tc96/ui/patterns/data-table/use-data-table'
-import { useMemo, useState } from 'react'
+import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
 import {
-  DataCollection,
-  type DataCollectionDefinition,
-} from '../shared/collection/data-collection'
-import { DataCollectionFrame } from '../shared/collection/data-collection-frame'
-import {
-  dataCollectionErrorState,
-  isDataCollectionReloading,
-} from '../shared/collection/data-collection-load-state'
+  type CollectionViewInput,
+  initialCollectionViewState,
+} from '@tc96/ui/patterns/collection-view/core'
+import type {
+  CollectionViewParts,
+  CollectionViewProps,
+} from '@tc96/ui/patterns/collection-view/parts'
+import { type ReactNode, useMemo, useState } from 'react'
 import {
   defaultDataCollectionLocale,
   defaultDataCollectionTimeZone,
 } from '../shared/collection/labels'
-import {
-  useControllable,
-  useStableHandler,
-} from '../shared/collection/use-controllable'
-import {
-  agendaRange,
-  createAgendaFormatters,
-  shiftAgendaAnchor,
-} from './agenda-calendar'
-import { createAgendaColumns } from './agenda-columns'
-import { type AgendaFieldContext, createAgendaOptions } from './agenda-fields'
-import { agendaLoadingAnatomy } from './agenda-loading'
+import { useControllable } from '../shared/collection/use-controllable'
+import { agendaRange, createAgendaFormatters } from './agenda-calendar'
 import { agendaKinds, agendaReschedulableKinds } from './agenda-options'
-import { renderAgendaCalendarChip, renderAgendaListRow } from './agenda-records'
-import { AgendaToolbar } from './agenda-toolbar'
-import { resolveAgendaLabels } from './labels'
+import { agendaParts } from './agenda-parts'
+import { agendaView } from './agenda-view'
 import type {
   AgendaEntry,
-  AgendaGroupBy,
-  AgendaMode,
+  AgendaPartsOptions,
   AgendaPeriod,
-  AgendaProps,
+  AgendaPerson,
+  AgendaRecord,
 } from './types'
 
-export {
-  agendaKinds,
-  agendaModalities,
-  agendaModes,
-  agendaPeriods,
-} from './agenda-options'
+export type AgendaProps<D extends CollectionViewInput = typeof agendaView> =
+  Omit<
+    CollectionViewProps<D, AgendaPartsOptions>,
+    'calendar' | 'definition' | 'parts' | 'records'
+  > & {
+    /** Overrides the default `agendaView` definition, typically produced with `extendCollectionView`. */
+    definition?: D
+    /** Overrides the default `agendaParts` map; `Agenda` always sets its `options`. */
+    parts?: CollectionViewParts<NoInfer<D>, AgendaPartsOptions>
+    /** Entries of the window of `anchor` and `period` (`agendaWindow` gives its bounds), already filtered and in display order. */
+    records: readonly AgendaEntry[]
+    /** Anchor day of the window as `YYYY-MM-DD`; the block keeps it locally when absent. */
+    anchor?: string
+    /** Called with the new anchor day, `YYYY-MM-DD`, when the person moves through periods. */
+    onAnchorChange?: (anchor: string) => void
+    /** The period on screen; the block keeps it locally when absent. */
+    period?: AgendaPeriod
+    /** Called with the new period when the person changes it. */
+    onPeriodChange?: (period: AgendaPeriod) => void
+    /** Instant treated as now, as an ISO string; defaults to the mount time. */
+    now?: string
+    /** Owner catalog for the Responsável cells. */
+    owners?: readonly AgendaPerson[]
+    /** First day of the week: `0` Sunday, `1` Monday. */
+    weekStartsOn?: 0 | 1
+  }
 
-const noOwners: NonNullable<AgendaProps['owners']> = []
-const noEntries: AgendaEntry[] = []
+const noOwners: readonly AgendaPerson[] = []
+const noRows: readonly AgendaRecord[] = []
 
-/** Agenda window of a person or a team: appointments, tasks, due dates and deadlines on the collection calendar (Dia, Semana or Mês) or as a Lista or a Tabela, with period navigation, filters, drag to reschedule and create on an empty slot. Composes the collection toolbar, the calendar event chip and the shared data collection. Controlled: it never fetches, filters or pages `entries`; the app reads the window of the anchor and period (`agendaWindow` gives its bounds) and passes the result. */
-export function Agenda({
-  anchor: anchorProp,
-  className,
-  collapsedGroupIds,
-  entries,
-  error,
-  filtered = false,
-  groupBy: groupByProp,
-  labels: labelsProp,
-  locale = defaultDataCollectionLocale,
-  mode: modeProp,
-  now,
-  onAnchorChange,
-  onCancel,
-  onCollapsedGroupIdsChange,
-  onCreate,
-  onGroupByChange,
-  onModeChange,
-  onOpen,
-  onPeriodChange,
-  onReschedule,
-  onRetry,
-  owners = noOwners,
-  pending,
-  period: periodProp,
-  timeZone = defaultDataCollectionTimeZone,
-  weekStartsOn = 1,
-}: Readonly<AgendaProps>) {
-  const labels = useMemo(() => resolveAgendaLabels(labelsProp), [labelsProp])
+/** Agenda window of a person or a team: appointments, tasks, due dates and deadlines as Calendário (Dia, Semana or Mês), Lista or Tabela, built on `CollectionView` with `agendaView` and `agendaParts` by default. The period and its anchor stay with the consumer; a drag reports the `reschedule` event, Cancelar the `cancel` event and a click on an empty slot the `createAt` event. Controlled: it never fetches, filters or pages `records`. */
+export function Agenda<const D extends CollectionViewInput = typeof agendaView>(
+  props: AgendaProps<D>,
+): ReactNode {
+  const {
+    anchor: anchorProp,
+    catalogs,
+    defaultState,
+    definition,
+    locale = defaultDataCollectionLocale,
+    now,
+    onAction,
+    onAnchorChange,
+    onPeriodChange,
+    onStateChange,
+    owners = noOwners,
+    parts,
+    pending,
+    period: periodProp,
+    records,
+    state,
+    timeZone = defaultDataCollectionTimeZone,
+    weekStartsOn = 1,
+    ...rest
+  } = props as unknown as AgendaProps<typeof agendaView>
+  const activeDefinition = definition ?? agendaView
+  const { texts } = activeDefinition
+  const [shownState, setShownState] = useState(() => ({
+    ...initialCollectionViewState(activeDefinition),
+    ...defaultState,
+  }))
+  const { groupBy, layout } = state ?? shownState
   const [mountedAt] = useState(() => new Date())
   const today = useMemo(
     () => toZonedDateTime(now ? new Date(now) : mountedAt, timeZone).date,
     [mountedAt, now, timeZone],
   )
-  const todayKey = calendarDateKey(today)
-  const [mode] = useControllable<AgendaMode>(modeProp, 'calendar', onModeChange)
   const [period, setPeriod] = useControllable<AgendaPeriod>(
     periodProp,
     'week',
@@ -103,19 +110,10 @@ export function Agenda({
   )
   const [anchor, setAnchor] = useControllable(
     anchorProp,
-    todayKey,
+    calendarDateKey(today),
     onAnchorChange,
   )
-  const [groupBy] = useControllable<AgendaGroupBy | null>(
-    groupByProp,
-    'day',
-    onGroupByChange,
-  )
-  const openEntry = useStableHandler(onOpen)
-  const cancelEntry = useStableHandler(onCancel)
-  const create = useStableHandler(onCreate)
-
-  const anchorDate = useMemo<CalendarDate>(
+  const anchorDate = useMemo(
     () => parseCalendarDateKey(anchor) ?? today,
     [anchor, today],
   )
@@ -123,122 +121,79 @@ export function Agenda({
     () => createAgendaFormatters(locale, timeZone, weekStartsOn),
     [locale, timeZone, weekStartsOn],
   )
-  const firstDayKey = useMemo(
+  const firstDayKey = calendarDateKey(
+    agendaRange(anchorDate, period, weekStartsOn)[0] ?? anchorDate,
+  )
+
+  const rows = useMemo<AgendaRecord[]>(
     () =>
-      calendarDateKey(
-        agendaRange(anchorDate, period, weekStartsOn)[0] ?? anchorDate,
-      ),
-    [anchorDate, period, weekStartsOn],
-  )
-  const goTo = (date: CalendarDate) => setAnchor(calendarDateKey(date))
-
-  const context = useMemo<AgendaFieldContext>(
-    () => ({
-      ...createAgendaOptions(labels),
-      formatters,
-      labels,
-      onCancel: cancelEntry,
-      onOpen: openEntry,
-      owners,
-    }),
-    [cancelEntry, formatters, labels, openEntry, owners],
-  )
-
-  const isReloading =
-    mode !== 'calendar' && isDataCollectionReloading(pending, entries.length)
-  const records = pending && !isReloading ? noEntries : entries
-
-  const collection = useMemo<DataCollectionDefinition<AgendaEntry>>(() => {
-    const dayOf = (entry: AgendaEntry) => {
-      const key = formatters.dayKeyOf(entry.start)
-      return key < firstDayKey ? firstDayKey : key
-    }
-    const dayKeys = [...new Set(records.map(dayOf))].sort()
-    const kinds = agendaKinds.filter((kind) =>
-      records.some((entry) => entry.kind === kind),
-    )
-    return {
-      getKey: (entry) => entry.id,
-      getLabel: (entry) => entry.title,
-      groupings: [
-        {
-          getGroupId: dayOf,
-          id: 'day',
-          label: labels.groupings.day,
-          options: dayKeys.map((key) => {
-            const date = parseCalendarDateKey(key) ?? anchorDate
-            return { id: key, label: formatters.dayLabel(date) }
-          }),
-        },
-        {
-          getGroupId: (entry) => entry.kind,
-          id: 'kind',
-          label: labels.groupings.kind,
-          options: kinds.map((kind) => ({
-            id: kind,
-            label: labels.kinds[kind],
-          })),
-        },
-      ],
-      records,
-    }
-  }, [anchorDate, firstDayKey, formatters, labels, records])
-
-  const tableRecords = useMemo(() => {
-    const dimension =
-      mode === 'table'
-        ? collection.groupings.find(({ id }) => id === groupBy)
-        : undefined
-    if (!dimension) return records
-    const rank = new Map(
-      dimension.options.map((option, index) => [option.id, index]),
-    )
-    const rankOf = (entry: AgendaEntry) =>
-      rank.get(dimension.getGroupId(entry) ?? '') ?? rank.size
-    return [...records].sort((a, b) => rankOf(a) - rankOf(b))
-  }, [collection, groupBy, mode, records])
-
-  const columns = useMemo(() => createAgendaColumns(context), [context])
-  const { table } = useDataTable<AgendaEntry>({
-    columns,
-    data: tableRecords,
-    getRowId: (entry) => entry.id,
-  })
-
-  const calendar = useMemo<CollectionCalendarViewProps<AgendaEntry>>(
-    () => ({
-      anchor: fromZonedDateTime({ date: anchorDate, minutes: 720 }, timeZone),
-      canRescheduleRecord: (entry) =>
-        agendaReschedulableKinds.includes(entry.kind),
-      getRecordSchedule: (entry) => ({
-        end: entry.end ? new Date(entry.end) : null,
-        isAllDay: entry.allDay,
-        start: new Date(entry.start),
+      records.map((entry) => {
+        const day = formatters.dayKeyOf(entry.start)
+        return { ...entry, day: day < firstDayKey ? firstDayKey : day }
       }),
-      loading: Boolean(pending),
-      loadingLabel: labels.loading,
-      locale,
-      mode: period,
-      now: now ? new Date(now) : undefined,
-      onRecordReschedule: onReschedule
-        ? (change) => {
-            if (!agendaReschedulableKinds.includes(change.record.kind))
-              return false
-            return onReschedule({
-              allDay: change.isAllDay,
-              end: change.end ? change.end.toISOString() : null,
-              entry: change.record,
-              start: change.start.toISOString(),
-            })
-          }
-        : undefined,
-      onDaySelect: (date) => {
-        setPeriod('day')
-        setAnchor(calendarDateKey(date))
+    [firstDayKey, formatters, records],
+  )
+  const groupCatalogs = useMemo(
+    () => ({
+      ...catalogs,
+      days: [...new Set(rows.map(({ day }) => day))].sort().map((id) => ({
+        id,
+        label: formatters.dayLabel(parseCalendarDateKey(id) ?? anchorDate),
+      })),
+      kinds: agendaKinds
+        .filter((kind) => rows.some((row) => row.kind === kind))
+        .map((id) => ({ id, label: texts.kinds[id] })),
+    }),
+    [anchorDate, catalogs, formatters, rows, texts],
+  )
+  const orderedRows = useMemo(() => {
+    if (layout !== 'datatable' || groupBy === null) return rows
+    const options = groupBy === 'day' ? groupCatalogs.days : groupCatalogs.kinds
+    const rank = new Map(options.map(({ id }, index) => [id, index]))
+    const rankOf = (row: AgendaRecord) => rank.get(row[groupBy]) ?? rank.size
+    return [...rows].sort((a, b) => rankOf(a) - rankOf(b))
+  }, [groupBy, groupCatalogs, layout, rows])
+
+  const base = parts ?? agendaParts
+  const mountedParts = useMemo(
+    () => ({
+      ...base,
+      options: {
+        anchor: anchorDate,
+        formatters,
+        onAnchorChange: (date: CalendarDate) =>
+          setAnchor(calendarDateKey(date)),
+        onPeriodChange: setPeriod,
+        owners,
+        period,
+        today,
       },
-      onSlotSelect: create
-        ? (slot) =>
-            create({
+    }),
+    [anchorDate, base, formatters, owners, period, setAnchor, setPeriod, today],
+  )
+  const calendar: CollectionViewProps<
+    typeof agendaView,
+    AgendaPartsOptions
+  >['calendar'] = {
+    anchor: fromZonedDateTime({ date: anchorDate, minutes: 720 }, timeZone),
+    canRescheduleRecord: (entry) =>
+      agendaReschedulableKinds.includes(entry.kind),
+    getRecordSchedule: (entry) => ({
+      end: entry.end ? new Date(entry.end) : null,
+      isAllDay: entry.allDay,
+      start: new Date(entry.start),
+    }),
+    mode: period,
+    now: now ? new Date(now) : undefined,
+    onDaySelect: (date) => {
+      setPeriod('day')
+      setAnchor(calendarDateKey(date))
+    },
+    onSlotSelect: onAction
+      ? (slot) =>
+          onAction({
+            event: 'createAt',
+            payload: {
               end: fromZonedDateTime(
                 { date: slot.day, minutes: slot.endMinutes },
                 timeZone,
@@ -247,81 +202,33 @@ export function Agenda({
                 { date: slot.day, minutes: slot.startMinutes },
                 timeZone,
               ).toISOString(),
-            })
-        : undefined,
-      renderRecord: renderAgendaCalendarChip(context),
-      timeZone,
-      weekStartsOn,
-    }),
-    [
-      anchorDate,
-      context,
-      create,
-      labels.loading,
-      locale,
-      now,
-      onReschedule,
-      pending,
-      period,
-      setAnchor,
-      setPeriod,
-      timeZone,
-      weekStartsOn,
-    ],
-  )
+            },
+            type: 'event',
+          })
+      : undefined,
+    weekStartsOn,
+  }
 
-  const loading = Boolean(pending && !isReloading && mode !== 'calendar')
-
-  const loadState = dataCollectionErrorState({
-    error: error && !loading,
-    labels,
-    onRetry,
-  })
-
-  return (
-    <DataCollectionFrame
-      className={className}
-      data-block="agenda"
-      height={mode === 'calendar' ? 'fill' : 'content'}
-      title={labels.title}
-      toolbar={
-        <AgendaToolbar
-          labels={labels}
-          onCreate={create ? () => create() : undefined}
-          onNext={() => goTo(shiftAgendaAnchor(anchorDate, period, 1))}
-          onPeriodChange={setPeriod}
-          onPrevious={() => goTo(shiftAgendaAnchor(anchorDate, period, -1))}
-          onToday={() => setAnchor(todayKey)}
-          period={period}
-          periodTitle={formatters.periodTitle(anchorDate, period)}
-        />
-      }
-    >
-      {loadState ?? (
-        <DataCollection<AgendaEntry>
-          loading={pending}
-          loadingAnatomy={agendaLoadingAnatomy}
-          loadingLabel={labels.loading}
-          calendar={calendar}
-          collapsedGroupIds={collapsedGroupIds}
-          collection={collection}
-          emptyGroupMessage={labels.emptyGroup}
-          emptyMessage={filtered ? labels.noResult : labels.empty}
-          getGroupToggleLabel={labels.groupToggle}
-          getRowOpenLabel={(entry) => labels.openEntry(entry.title)}
-          groupBy={records.length > 0 ? groupBy : null}
-          label={labels.title}
-          mode={mode}
-          onCollapsedGroupIdsChange={
-            onCollapsedGroupIdsChange
-              ? (groupIds) => onCollapsedGroupIdsChange([...groupIds])
-              : undefined
-          }
-          onOpen={openEntry}
-          renderListRecord={renderAgendaListRow(context)}
-          table={table}
-        />
-      )}
-    </DataCollectionFrame>
-  )
+  const mounted = {
+    ...rest,
+    calendar,
+    catalogs: groupCatalogs,
+    defaultState,
+    definition: activeDefinition,
+    locale,
+    onAction,
+    onStateChange: (
+      next: typeof shownState,
+      change: Parameters<NonNullable<typeof onStateChange>>[1],
+    ) => {
+      setShownState(next)
+      onStateChange?.(next, change)
+    },
+    parts: mountedParts,
+    pending,
+    records: pending && layout === 'calendar' ? noRows : orderedRows,
+    state,
+    timeZone,
+  } as unknown as CollectionViewProps<typeof agendaView, AgendaPartsOptions>
+  return <CollectionView {...mounted} />
 }
