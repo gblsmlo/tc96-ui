@@ -207,6 +207,19 @@ describe('resolveCollectionViewSettings: items', () => {
     expect(allLabelOf('filter:kind')).toBe(texts.anyValue)
   })
 
+  test('gives a multiple filter the any-value choice only when labels.anyValue names it', () => {
+    const named = {
+      ...full,
+      labels: { ...full.labels, anyValue: { tag: 'Every tag' } },
+    } as const satisfies CollectionViewInput
+    const allLabelOf = (definition: CollectionViewInput) => {
+      const item = itemOf(definition, 'filter:tag')
+      return item && item.kind !== 'toggle' ? item.allLabel : undefined
+    }
+    expect(allLabelOf(named)).toBe('Every tag')
+    expect(allLabelOf(full)).toBeUndefined()
+  })
+
   test('labels a filter item with the filter label', () => {
     expect(itemOf(full, 'filter:status')?.label).toBe('Status')
     expect(itemOf(full, 'filter:tag')?.label).toBe('Tag')

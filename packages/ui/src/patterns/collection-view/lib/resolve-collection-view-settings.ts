@@ -124,13 +124,10 @@ function filterItemsOf(
       icon: filter.icon,
       countsAsFilter: true,
     }
+    const anyValue = definition.labels.anyValue?.[id]
     const item: ViewSettingsItem = filter.multiple
-      ? { ...base, kind: 'multi' }
-      : {
-          ...base,
-          kind: 'single',
-          allLabel: definition.labels.anyValue?.[id] ?? texts.anyValue,
-        }
+      ? { ...base, kind: 'multi', ...(anyValue && { allLabel: anyValue }) }
+      : { ...base, kind: 'single', allLabel: anyValue ?? texts.anyValue }
     const options = filter.options
     if (typeof options === 'string' || 'by' in options) return item
     return {

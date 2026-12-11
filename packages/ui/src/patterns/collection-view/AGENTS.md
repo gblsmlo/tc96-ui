@@ -60,7 +60,7 @@ Texts:
 
 - Every default text comes from `@tc96/ui/lib/vocabulary` through `resolveCollectionViewTexts(definition, locale)` (`pt-BR` unless the locale starts with `en`); `definition.texts` deep-merges over it. No default text is written as a literal or a JSX text node in a non-test file of this folder.
 - The `sortDirection` switch follows the shown sort: turning it on reports a `sort` change with the current sort id (else the default, else the first sort) and `desc`, off reports `asc`. Picking another sort still reports the default direction for the default sort and `asc` for any other: the format has no per-sort direction (owner, #761).
-- The any-value choice of a single filter in the display menu is `labels.anyValue[<filter id>]`, else `texts.anyValue`: filter names mix genders, so one shared text reads wrong on half of them.
+- The any-value choice of a single filter in the display menu is `labels.anyValue[<filter id>]`, else `texts.anyValue`: filter names mix genders, so one shared text reads wrong on half of them. A multiple filter shows the choice only when `labels.anyValue[<filter id>]` names it.
 - `CollectionView` passes every text prop explicitly to the pattern it mounts, so the pt-BR defaults those patterns keep for themselves never show here. A new mounted pattern with a text prop needs a vocabulary key and an explicit pass. Two kanban texts have no prop and stay pt-BR in every locale: the drag handle name (`Mover card {label}`) and the column picker label below `md` (`Coluna`).
 
 Identifiers:
