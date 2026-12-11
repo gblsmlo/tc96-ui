@@ -1,7 +1,7 @@
-import type { CollectionLayout } from '../../collection/types/layout'
 import type {
   CollectionViewDefaultsInput,
   CollectionViewInput,
+  CollectionViewLayoutsInput,
 } from '../types/definition'
 import type { CollectionViewState, CollectionViewStateOf } from '../types/state'
 
@@ -16,7 +16,8 @@ export function initialCollectionViewState<const D extends CollectionViewInput>(
 ): CollectionViewStateOf<D> {
   const defaults: CollectionViewDefaultsInput = definition.defaults ?? {}
   const layout =
-    defaults.layout ?? (Object.keys(definition.layouts)[0] as CollectionLayout)
+    defaults.layout ??
+    (Object.keys(definition.layouts)[0] as keyof CollectionViewLayoutsInput)
   const kanban = definition.layouts.kanban
   const groupBy =
     defaults.groupBy ??
@@ -28,7 +29,6 @@ export function initialCollectionViewState<const D extends CollectionViewInput>(
     savedViewId: null,
     sort: defaults.sort ? { ...defaults.sort } : null,
     filters: { ...defaults.filters },
-    search: '',
     groupBy,
     collapsedGroupIds: [],
     visibleColumns: defaults.visibleColumns
@@ -38,7 +38,6 @@ export function initialCollectionViewState<const D extends CollectionViewInput>(
           .map((column) => column.id),
     selectedIds: [],
     page: 1,
-    density: defaults.density ?? 'medium',
   }
   return state as unknown as CollectionViewStateOf<D>
 }

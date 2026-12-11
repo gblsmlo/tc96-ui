@@ -272,13 +272,8 @@ describe('resolveCollectionViewSettings: layout tabs', () => {
     expect((schema.defaults as { mode?: string }).mode).toBe('datatable')
   })
 
-  test('offers no tab for a single drawn layout or a layout it does not draw', () => {
-    const withCalendar = {
-      ...full,
-      layouts: { datatable: true, calendar: true },
-    } as const satisfies CollectionViewInput
+  test('offers no tab for a single layout', () => {
     expect(schemaOf(full).modes).toBeUndefined()
-    expect(schemaOf(withCalendar).modes).toBeUndefined()
   })
 
   test('hides the grouping in the layouts that draw no groups', () => {

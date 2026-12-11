@@ -1,9 +1,3 @@
-import type {
-  ViewLayoutLabelKey,
-  VocabularyLabels,
-} from '@tc96/ui/lib/vocabulary'
-import type { CollectionLayout } from '@tc96/ui/patterns/collection/types/layout'
-
 import {
   type CollectionViewAction,
   type CollectionViewChange,
@@ -169,11 +163,6 @@ const addedRun: CollectionViewAction<Extended> = { type: 'run', action: 'archive
 // @ts-expect-error an edit takes edit fields only
 const badEdit: CollectionViewAction<View> = { type: 'edit', id: '1', field: 'title', value: 'x' }
 
-const layoutNamesCoverLayouts: Readonly<Record<CollectionLayout, string>> =
-  {} as VocabularyLabels['viewLayout']
-const layoutNamesAreLayouts: readonly CollectionLayout[] =
-  [] as ViewLayoutLabelKey[]
-
 export {
   addedRun,
   badEdit,
@@ -184,8 +173,6 @@ export {
   edit,
   generalChange,
   generalState,
-  layoutNamesAreLayouts,
-  layoutNamesCoverLayouts,
   run,
   saved,
   sorted,

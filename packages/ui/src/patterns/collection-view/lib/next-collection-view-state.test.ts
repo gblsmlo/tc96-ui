@@ -57,7 +57,6 @@ const definition = {
   defaults: {
     sort: { id: 'newest', direction: 'desc' },
     filters: { status: 'open' },
-    density: 'compact',
   },
   labels: {
     columns: {
@@ -80,13 +79,11 @@ const base: State = {
   savedViewId: 'saved-1',
   sort: { id: 'oldest', direction: 'asc' },
   filters: { status: 'closed' },
-  search: 'acme',
   groupBy: 'owner',
   collapsedGroupIds: ['ana'],
   visibleColumns: ['title', 'owner'],
   selectedIds: ['r1', 'r2'],
   page: 3,
-  density: 'comfortable',
 }
 
 function stateWith(overrides: Partial<State>): State {
@@ -179,7 +176,7 @@ describe('nextCollectionViewState: gestures that change two fields', () => {
     ).toBe(start)
   })
 
-  test('a view change keeps layout, sort, search, grouping and columns and clears the selection', () => {
+  test('a view change keeps layout, sort, grouping and columns and clears the selection', () => {
     const next = nextCollectionViewState(definition, base, {
       type: 'view',
       view: 'team',
@@ -376,7 +373,7 @@ describe('nextCollectionViewState: clear filters', () => {
     expect(next.page).toBe(1)
   })
 
-  test('clear filters keeps view, saved view, sort, search and grouping and clears the selection', () => {
+  test('clear filters keeps view, saved view, sort and grouping and clears the selection', () => {
     const next = nextCollectionViewState(definition, base, {
       type: 'clearFilters',
     })
@@ -399,11 +396,10 @@ describe('nextCollectionViewState: reset settings', () => {
     groupBy: 'owner',
     collapsedGroupIds: ['ana', 'bia'],
     visibleColumns: ['title'],
-    density: 'comfortable',
     page: 6,
   })
 
-  test('brings sort, filters, grouping, columns and density back to their initial values', () => {
+  test('brings sort, filters, grouping and columns back to their initial values', () => {
     const next = nextCollectionViewState(definition, start, {
       type: 'resetSettings',
     })
@@ -411,7 +407,6 @@ describe('nextCollectionViewState: reset settings', () => {
     expect(next.filters).toEqual({ status: 'open' })
     expect(next.groupBy).toBeNull()
     expect(next.visibleColumns).toEqual(['title', 'status', 'owner'])
-    expect(next.density).toBe('compact')
   })
 
   test('empties the collapsed groups and goes back to page 1', () => {
@@ -422,13 +417,12 @@ describe('nextCollectionViewState: reset settings', () => {
     expect(next.page).toBe(1)
   })
 
-  test('keeps view, saved view, search and layout', () => {
+  test('keeps view, saved view and layout', () => {
     const next = nextCollectionViewState(definition, start, {
       type: 'resetSettings',
     })
     expect(next.view).toBe(start.view)
     expect(next.savedViewId).toBe(start.savedViewId)
-    expect(next.search).toBe(start.search)
     expect(next.layout).toBe('list')
   })
 
@@ -446,7 +440,6 @@ describe('nextCollectionViewState: reset settings', () => {
       groupBy: null,
       collapsedGroupIds: [],
       visibleColumns: ['title', 'status', 'owner'],
-      density: 'compact',
       page: 1,
     })
     expect(
@@ -456,7 +449,7 @@ describe('nextCollectionViewState: reset settings', () => {
 })
 
 describe('nextCollectionViewState: layout', () => {
-  test('sets the layout and keeps view, filters, sort, search, selection and page', () => {
+  test('sets the layout and keeps view, filters, sort, selection and page', () => {
     const next = nextCollectionViewState(definition, base, {
       type: 'layout',
       layout: 'list',
@@ -530,7 +523,7 @@ describe('nextCollectionViewState: layout', () => {
   })
 })
 
-describe('nextCollectionViewState: sort and search', () => {
+describe('nextCollectionViewState: sort', () => {
   test('a sort change sets the sort and resets the page', () => {
     const next = nextCollectionViewState(definition, base, {
       type: 'sort',
@@ -554,25 +547,6 @@ describe('nextCollectionViewState: sort and search', () => {
       nextCollectionViewState(definition, start, {
         type: 'sort',
         sort: { id: 'oldest', direction: 'asc' },
-      }),
-    ).toBe(start)
-  })
-
-  test('a search change sets the text and resets the page', () => {
-    const next = nextCollectionViewState(definition, base, {
-      type: 'search',
-      search: 'globex',
-    })
-    expect(next.search).toBe('globex')
-    expect(next.page).toBe(1)
-  })
-
-  test('the same search on page 1 changes nothing', () => {
-    const start = stateWith({ page: 1 })
-    expect(
-      nextCollectionViewState(definition, start, {
-        type: 'search',
-        search: 'acme',
       }),
     ).toBe(start)
   })
@@ -627,7 +601,7 @@ describe('nextCollectionViewState: collapsed groups', () => {
   })
 })
 
-describe('nextCollectionViewState: visible columns, selection, page and density', () => {
+describe('nextCollectionViewState: visible columns, selection and page', () => {
   test('visible columns keep known ids only, once each, in definition order', () => {
     const next = nextCollectionViewState(definition, base, {
       type: 'visibleColumns',
@@ -700,23 +674,6 @@ describe('nextCollectionViewState: visible columns, selection, page and density'
       nextCollectionViewState(definition, base, { type: 'page', page: 3 }),
     ).toBe(base)
   })
-
-  test('a density change sets the density and keeps the page', () => {
-    const next = nextCollectionViewState(definition, base, {
-      type: 'density',
-      density: 'compact',
-    })
-    expect(next).toEqual({ ...base, density: 'compact' })
-  })
-
-  test('the same density changes nothing', () => {
-    expect(
-      nextCollectionViewState(definition, base, {
-        type: 'density',
-        density: 'comfortable',
-      }),
-    ).toBe(base)
-  })
 })
 
 describe('nextCollectionViewState: purity', () => {
@@ -753,7 +710,6 @@ describe('nextCollectionViewState: selection is one page', () => {
     ['filter', { type: 'filter', filter: 'status', value: 'open' }],
     ['clearFilters', { type: 'clearFilters' }],
     ['resetSettings', { type: 'resetSettings' }],
-    ['search', { type: 'search', search: 'globex' }],
     ['groupBy', { type: 'groupBy', groupBy: 'status' }],
   ] as const
 
@@ -764,7 +720,6 @@ describe('nextCollectionViewState: selection is one page', () => {
       { type: 'collapseGroup', groupId: 'bia', collapsed: true },
     ],
     ['visibleColumns', { type: 'visibleColumns', visibleColumns: ['title'] }],
-    ['density', { type: 'density', density: 'compact' }],
   ] as const
 
   test.each(clearing)('%s clears the selected ids', (_name, change) => {
@@ -791,7 +746,6 @@ describe('nextCollectionViewState: selection is one page', () => {
     ['page', { type: 'page', page: 3 }],
     ['sort', { type: 'sort', sort: { id: 'oldest', direction: 'asc' } }],
     ['filter', { type: 'filter', filter: 'status', value: 'closed' }],
-    ['search', { type: 'search', search: 'acme' }],
     ['groupBy', { type: 'groupBy', groupBy: 'owner' }],
   ] as const)(
     'a %s gesture that changes nothing keeps the selection and returns the same object',
@@ -817,7 +771,6 @@ describe('nextCollectionViewState: selection is one page', () => {
       groupBy: null,
       collapsedGroupIds: [],
       visibleColumns: ['title', 'status', 'owner'],
-      density: 'compact',
       page: 1,
     })
     expect(

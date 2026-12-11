@@ -51,9 +51,6 @@ type ParentsOf<F> = F extends {
   ? B
   : never
 type FilterParents<D> = ParentsOf<ValuesOf<D, 'filters'>>
-type ColumnSorts<D> = D extends { readonly columns: infer C }
-  ? StringMember<ElementOf<C>, 'sort'>
-  : never
 type KanbanGroup<D> = D extends {
   readonly layouts: {
     readonly kanban?: { readonly groupBy: infer G extends string }
@@ -104,10 +101,6 @@ export type CollectionViewCheck<D> = Rule<
   Rule<
     Within<keyof LabelsPart<D, 'options'>, CollectionViewFilterIds<D>>,
     'labels.options takes filter ids only'
-  > &
-  Rule<
-    Within<ColumnSorts<D>, CollectionViewSortIds<D>>,
-    'a column sort must be a declared sort id'
   > &
   Rule<
     Within<FilterParents<D>, CollectionViewFilterIds<D> | 'view'>,
@@ -247,12 +240,6 @@ type RemainingFilters<D, R> = Omit<
   Member<D, 'filters'>,
   MaybeRemoved<R, 'filters'>
 >
-type RemainingColumnSorts<D, R> = D extends { readonly columns: infer C }
-  ? StringMember<
-      Exclude<ElementOf<C>, { readonly id: MaybeRemoved<R, 'columns'> }>,
-      'sort'
-    >
-  : never
 
 export type CollectionViewExtendCheck<D, R, A> = Rule<
   Within<CollectionViewColumnIds<D> & AddedColumns<A>, never>,
@@ -305,10 +292,6 @@ export type CollectionViewExtendCheck<D, R, A> = Rule<
       never
     >,
     'remove.filters: another filter takes its options from this one'
-  > &
-  Rule<
-    Within<MaybeRemoved<R, 'sorts'> & RemainingColumnSorts<D, R>, never>,
-    'remove.sorts: a column header sorts by this one'
   > &
   Rule<
     Within<

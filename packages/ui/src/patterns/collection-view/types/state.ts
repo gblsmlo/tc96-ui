@@ -1,8 +1,4 @@
 import type {
-  CollectionDensity,
-  CollectionLayout,
-} from '../../collection/types/layout'
-import type {
   CollectionViewActionIds,
   CollectionViewAddedActionIds,
   CollectionViewColumnIds,
@@ -12,6 +8,7 @@ import type {
   CollectionViewFilterValue,
   CollectionViewGroupIds,
   CollectionViewLayoutIds,
+  CollectionViewLayoutsInput,
   CollectionViewRecordOf,
   CollectionViewSortDirection,
   CollectionViewSortIds,
@@ -23,7 +20,7 @@ export interface CollectionViewIds {
   column: string
   filter: string
   group: string
-  layout: CollectionLayout
+  layout: keyof CollectionViewLayoutsInput
   sort: string
   view: string
 }
@@ -46,13 +43,11 @@ export interface CollectionViewState<
   savedViewId: string | null
   sort: { id: TIds['sort']; direction: CollectionViewSortDirection } | null
   filters: { readonly [K in TIds['filter']]?: CollectionViewFilterValue }
-  search: string
   groupBy: TIds['group'] | null
   collapsedGroupIds: readonly string[]
   visibleColumns: readonly TIds['column'][]
   selectedIds: readonly string[]
   page: number
-  density: CollectionDensity
 }
 
 export type CollectionViewDefaultsOf<
@@ -75,13 +70,11 @@ export type CollectionViewChange<
     }
   | { type: 'clearFilters' }
   | { type: 'resetSettings' }
-  | { type: 'search'; search: string }
   | { type: 'groupBy'; groupBy: TIds['group'] | null }
   | { type: 'collapseGroup'; groupId: string; collapsed: boolean }
   | { type: 'visibleColumns'; visibleColumns: readonly TIds['column'][] }
   | { type: 'select'; selectedIds: readonly string[]; cause?: 'action' }
   | { type: 'page'; page: number }
-  | { type: 'density'; density: CollectionDensity }
 
 export type CollectionViewRecordAction<D> =
   | { type: 'open'; id: string }

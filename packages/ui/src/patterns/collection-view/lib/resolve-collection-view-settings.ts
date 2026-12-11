@@ -1,4 +1,3 @@
-import type { CollectionLayout } from '../../collection/types/layout'
 import type {
   JsonValue,
   ViewSettingsDefinition,
@@ -11,6 +10,7 @@ import { defineViewSettings } from '../../view-settings/lib/view-settings-schema
 import type {
   CollectionViewFilterValue,
   CollectionViewInput,
+  CollectionViewLayoutsInput,
   CollectionViewTexts,
   CollectionViewTextsOf,
 } from '../types/definition'
@@ -25,13 +25,10 @@ export const collectionViewSettingsIds = {
   filterPrefix: 'filter:',
 } as const
 
-const drawnLayouts: Partial<
-  Readonly<
-    Record<
-      CollectionLayout,
-      { readonly icon: string; readonly groups: boolean }
-    >
-  >
+type Layout = keyof CollectionViewLayoutsInput
+
+const drawnLayouts: Readonly<
+  Record<Layout, { readonly icon: string; readonly groups: boolean }>
 > = {
   datatable: { groups: true, icon: 'table' },
   gallery: { groups: false, icon: 'gallery' },
@@ -41,21 +38,19 @@ const drawnLayouts: Partial<
 
 export function collectionViewLayoutModes(
   definition: CollectionViewInput,
-): readonly CollectionLayout[] {
-  const drawn = (Object.keys(definition.layouts) as CollectionLayout[]).filter(
-    (layout) => Object.hasOwn(drawnLayouts, layout),
-  )
-  return drawn.length > 1 ? drawn : []
+): readonly Layout[] {
+  const declared = Object.keys(definition.layouts) as Layout[]
+  return declared.length > 1 ? declared : []
 }
 
 export function withLayoutModes(
-  modes: readonly CollectionLayout[],
-  layout: CollectionLayout,
+  modes: readonly Layout[],
+  layout: Layout,
   value: Record<string, JsonValue>,
 ): Record<string, JsonValue> {
   if (modes.length === 0) return value
   return {
-    mode: modes.includes(layout) ? layout : (modes[0] as CollectionLayout),
+    mode: modes.includes(layout) ? layout : (modes[0] as Layout),
     layouts: Object.fromEntries(modes.map((mode) => [mode, value])),
   }
 }
@@ -214,7 +209,7 @@ export function resolveCollectionViewSettings<
   const ungrouped = display.some(
     (item) => item.id === collectionViewSettingsIds.groupBy,
   )
-    ? modes.filter((layout) => drawnLayouts[layout]?.groups === false)
+    ? modes.filter((layout) => !drawnLayouts[layout].groups)
     : []
   const initial = initialCollectionViewState(
     input,
@@ -229,7 +224,7 @@ export function resolveCollectionViewSettings<
         : modes.map((layout) => ({
             value: layout,
             label: resolved.layouts[layout],
-            icon: drawnLayouts[layout]?.icon,
+            icon: drawnLayouts[layout].icon,
           })),
     layouts:
       ungrouped.length === 0

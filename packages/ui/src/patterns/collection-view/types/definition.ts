@@ -1,8 +1,3 @@
-import type {
-  CollectionDensity,
-  CollectionLayout,
-} from '../../collection/types/layout'
-
 declare const collectionViewTypeMark: unique symbol
 
 export interface CollectionViewType<T> {
@@ -35,7 +30,6 @@ export interface CollectionViewColumnInput {
   readonly grow?: boolean
   readonly headerHidden?: boolean
   readonly align?: 'end' | 'start'
-  readonly sort?: string
   readonly hideable?: boolean
   readonly hidden?: boolean
   readonly loading?: 'avatar' | 'badge' | 'control' | 'none' | 'text' | 'title'
@@ -70,13 +64,13 @@ export type CollectionViewActionInput =
     })
 
 export interface CollectionViewLayoutsInput {
-  readonly calendar?: true
-  readonly datagrid?: true
   readonly datatable?: true
   readonly gallery?: true
   readonly kanban?: { readonly groupBy: string }
   readonly list?: true
 }
+
+type CollectionViewLayout = keyof CollectionViewLayoutsInput
 
 export interface CollectionViewSavedViewTexts {
   readonly create: string
@@ -117,7 +111,7 @@ export interface CollectionViewTexts {
   readonly firstPage: string
   readonly groupBy: string
   readonly lastPage: string
-  readonly layouts: { readonly [L in CollectionLayout]: string }
+  readonly layouts: { readonly [L in CollectionViewLayout]: string }
   readonly loading: string
   readonly nextPage: string
   readonly noGroupValue: string
@@ -131,7 +125,6 @@ export interface CollectionViewTexts {
   readonly retry: string
   readonly savePreference: string
   readonly savedViews: CollectionViewSavedViewTexts
-  readonly search: string
   readonly selectAll: string
   readonly selectRecord: string
   readonly selectedCount: CollectionViewPluralText
@@ -163,7 +156,7 @@ export interface CollectionViewLabelsInput {
 }
 
 export interface CollectionViewDefaultsInput {
-  readonly layout?: CollectionLayout
+  readonly layout?: CollectionViewLayout
   readonly view?: string | null
   readonly sort?: {
     readonly id: string
@@ -172,7 +165,6 @@ export interface CollectionViewDefaultsInput {
   readonly filters?: { readonly [filter: string]: CollectionViewFilterValue }
   readonly groupBy?: string | null
   readonly visibleColumns?: readonly string[]
-  readonly density?: CollectionDensity
 }
 
 export interface CollectionViewInput {
@@ -192,11 +184,9 @@ export interface CollectionViewInput {
   readonly edits?: readonly string[]
   readonly events?: { readonly [name: string]: CollectionViewType<unknown> }
   readonly create?: { readonly options?: readonly string[] }
-  readonly search?: boolean
   readonly pagination?: boolean
   readonly selection?: boolean
   readonly savePreference?: boolean
-  readonly density?: boolean
   readonly labels: CollectionViewLabelsInput
   readonly texts?: CollectionViewTextsInput
   readonly defaults?: CollectionViewDefaultsInput
@@ -241,7 +231,7 @@ export type CollectionViewViewIds<D> = D extends {
   ? IdsOfList<I>
   : never
 export type CollectionViewLayoutIds<D> = D extends { readonly layouts: infer L }
-  ? keyof L & CollectionLayout
+  ? keyof L & CollectionViewLayout
   : never
 export type CollectionViewRecordOf<D> = D extends {
   readonly record: { readonly type: CollectionViewType<infer R> }

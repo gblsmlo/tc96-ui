@@ -103,7 +103,7 @@ function toggledGroup(
   return id === undefined ? undefined : { collapsed: added !== undefined, id }
 }
 
-/** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher, the display menu and the create control, the layout in `state.layout`, the row menu, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `list`, `gallery` and `kanban` layouts, the last three through `parts.records`, groups the list and the kanban by `state.groupBy`, and offers the declared ones as tabs of the display menu; a kanban drop reports one `move` action and never moves the card itself. A state on `calendar` or `datagrid` throws in this version. */
+/** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher, the display menu and the create control, the layout in `state.layout`, the row menu, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `list`, `gallery` and `kanban` layouts, the last three through `parts.records`, groups the list and the kanban by `state.groupBy`, and offers the declared ones as tabs of the display menu; a kanban drop reports one `move` action and never moves the card itself. */
 export function CollectionView<
   const D extends CollectionViewInput,
   TOptions = undefined,

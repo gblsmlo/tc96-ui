@@ -58,13 +58,11 @@ const state: State = {
   savedViewId: null,
   sort: { id: 'newest', direction: 'desc' },
   filters: { status: 'open', tag: ['ui'] },
-  search: '',
   groupBy: 'owner',
   collapsedGroupIds: [],
   visibleColumns: ['title', 'owner'],
   selectedIds: [],
   page: 1,
-  density: 'medium',
 }
 
 const settingsValue = {

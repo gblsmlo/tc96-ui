@@ -35,7 +35,7 @@ const base = {
     { id: 'title', size: 320, grow: true },
     { id: 'status', size: 120, loading: 'badge' },
     { id: 'owner', hideable: true },
-    { id: 'age', sort: 'newest' },
+    { id: 'age' },
   ],
   sorts: ['newest', 'oldest', 'name'],
   filters: {
@@ -68,7 +68,6 @@ const base = {
     sort: { id: 'oldest', direction: 'asc' },
     filters: { status: 'open', tag: 'ui' },
     visibleColumns: ['title', 'owner'],
-    density: 'compact',
   },
   labels: {
     columns: { title: 'Title', status: 'Status', owner: 'Owner', age: 'Age' },
@@ -124,7 +123,7 @@ describe('extendCollectionView: never mutates the original', () => {
           options: { status: { open: 'On' } },
         },
         texts: { retry: 'Retry', savedViews: { rename: 'Rename it' } },
-        defaults: { density: 'comfortable' },
+        defaults: { view: 'team' },
       },
       remove: {
         columns: ['owner'],
@@ -268,11 +267,11 @@ describe('extendCollectionView: change', () => {
 
   test('shallow-merges defaults and keeps the ones it does not name', () => {
     const result = extend(base, {
-      change: { defaults: { density: 'comfortable' } },
+      change: { defaults: { view: 'team' } },
     })
     expect(result.defaults).toEqual({
       ...base.defaults,
-      density: 'comfortable',
+      view: 'team',
     })
   })
 
@@ -381,12 +380,6 @@ describe('extendCollectionView: remove', () => {
   test('throws when it removes the filter another filter takes its options from', () => {
     expect(messageOf({ remove: { filters: ['kind'] } })).toMatch(
       /^extendCollectionView: .*kind/,
-    )
-  })
-
-  test('throws when it removes the sort a column header uses', () => {
-    expect(messageOf({ remove: { sorts: ['newest'] } })).toMatch(
-      /^extendCollectionView: .*newest/,
     )
   })
 

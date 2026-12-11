@@ -52,13 +52,11 @@ describe('initialCollectionViewState: fixed values', () => {
       savedViewId: null,
       sort: null,
       filters: {},
-      search: '',
       groupBy: null,
       collapsedGroupIds: [],
       visibleColumns: ['title', 'status', 'office'],
       selectedIds: [],
       page: 1,
-      density: 'medium',
     })
   })
 })
@@ -112,7 +110,7 @@ describe('initialCollectionViewState: view', () => {
   })
 })
 
-describe('initialCollectionViewState: sort, filters, grouping and density', () => {
+describe('initialCollectionViewState: sort, filters and grouping', () => {
   const withDefaults = make({
     ...full,
     filters: { status: { options: ['open', 'closed'] } },
@@ -130,7 +128,6 @@ describe('initialCollectionViewState: sort, filters, grouping and density', () =
       sort: { id: 'newest', direction: 'desc' },
       filters: { status: 'open' },
       groupBy: 'status',
-      density: 'compact',
     },
   })
 
@@ -139,15 +136,13 @@ describe('initialCollectionViewState: sort, filters, grouping and density', () =
     expect(state.sort).toEqual({ id: 'newest', direction: 'desc' })
     expect(state.filters).toEqual({ status: 'open' })
     expect(state.groupBy).toBe('status')
-    expect(state.density).toBe('compact')
   })
 
-  test('fall back to no sort, no filters, no grouping and medium density', () => {
+  test('fall back to no sort, no filters and no grouping', () => {
     const state = initialCollectionViewState(full)
     expect(state.sort).toBeNull()
     expect(state.filters).toEqual({})
     expect(state.groupBy).toBeNull()
-    expect(state.density).toBe('medium')
   })
 })
 
