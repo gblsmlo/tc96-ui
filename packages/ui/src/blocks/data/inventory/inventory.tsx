@@ -1,212 +1,89 @@
 'use client'
 
-import { DataGridPagination } from '@tc96/ui/patterns/data-grid/components/data-grid-pagination'
-import { DataTable } from '@tc96/ui/patterns/data-table/data-table'
-import {
-  type UseDataTableOptions,
-  useDataTable,
-} from '@tc96/ui/patterns/data-table/use-data-table'
-import {
-  CollectionToolbarDescription,
-  CollectionToolbarHeading,
-  CollectionToolbarTitle,
-} from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
-import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
-import {
-  createTableFormatter,
-  defaultTableCurrency,
-  defaultTableLocale,
-} from '../shared/table/format'
-import { TableFrame } from '../shared/table/table-frame'
-import { tableLoadState } from '../shared/table/table-load-state'
-import { TableToolbar } from '../shared/table/table-toolbar'
-import {
-  applyDraft,
-  createPriceFormat,
-  draftCount,
-  parseStock,
-} from './edit-values'
-import type { InventoryRow } from './inventory-cells'
-import { createInventoryColumns } from './inventory-columns'
-import { InventoryFooter } from './inventory-footer'
-import { InventorySkeleton } from './inventory-skeleton'
-import { InventoryToolbar } from './inventory-toolbar'
-import { resolveInventoryLabels } from './labels'
+import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
+import type { CollectionViewInput } from '@tc96/ui/patterns/collection-view/core'
 import type {
-  InventoryDrafts,
-  InventoryEditableField,
-  InventoryProps,
-} from './types'
+  CollectionViewParts,
+  CollectionViewProps,
+} from '@tc96/ui/patterns/collection-view/parts'
+import { type ReactNode, useMemo } from 'react'
+import { createInventoryFormat } from './edit-values'
+import { inventoryParts } from './inventory-parts'
+import { inventoryView } from './inventory-view'
+import type { InventoryPartsOptions } from './types'
 
-type CellValueChange = Parameters<
-  NonNullable<UseDataTableOptions<InventoryRow>['onCellValueChange']>
->[0]
+export type InventoryProps<
+  D extends CollectionViewInput = typeof inventoryView,
+> = Omit<
+  CollectionViewProps<D, InventoryPartsOptions>,
+  'definition' | 'parts'
+> & {
+  /** Overrides the default `inventoryView` definition, typically produced with `extendCollectionView`. */
+  definition?: D
+  /** Overrides the default `inventoryParts` map, typically produced with `defineCollectionParts`. */
+  parts?: CollectionViewParts<NoInfer<D>, InventoryPartsOptions>
+  /** ISO currency code of the prices; `BRL` by default. */
+  currency?: string
+  /** Stock below this number shows the low stock warning; 10 by default. */
+  lowStockThreshold?: number
+  /** A save is in flight: Salvar alterações shows its pending state and Descartar is disabled. */
+  saving?: boolean
+  /** The search text; when set, the toolbar shows the search field, which reports the `search` event on every keystroke. */
+  search?: string
+  /** Unsaved edits across every page; when set, the save bar shows below the table and reports the `save` and `discard` events. */
+  unsavedCount?: number
+}
 
-const noDrafts: InventoryDrafts = {}
-
-/** The product inventory on the collection Data Table (a semantic table with pagination). Editable price and stock with validation per cell, low stock warning, status, visibility switch, row menu and a save bar. A section, not a page. Controlled: the app owns the unsaved edits as `drafts`; it never saves, fetches or filters `products`. */
-export function Inventory({
-  cellErrors,
-  className,
-  currency = defaultTableCurrency,
-  drafts = noDrafts,
-  error,
-  labels: labelsProp,
-  locale = defaultTableLocale,
-  lowStockThreshold = 10,
-  onAdd,
-  onDiscard,
-  onDraftsChange,
-  onRetry,
-  onRowAction,
-  onSave,
-  onVisibleChange,
-  pageSize = 10,
-  pending,
-  products,
-  rowActions,
-  saving = false,
-}: Readonly<InventoryProps>) {
-  const labels = useMemo(() => resolveInventoryLabels(labelsProp), [labelsProp])
-  const formatter = useMemo(
-    () => createTableFormatter({ currency, locale }),
+/** The product inventory as a Tabela built on `CollectionView` with `inventoryView` and `inventoryParts` by default: price and stock edited in place with validation per cell, the low stock warning, status, the visibility switch, the row menu and the save bar. Controlled: it never fetches, filters, sorts, pages or saves; each confirmed cell reports `edit`, and the draft and the error come back as `price`, `stock`, `saved` and `errors` of the records. A row opens only when its record sets `openable`. */
+export function Inventory<
+  const D extends CollectionViewInput = typeof inventoryView,
+>(props: InventoryProps<D>): ReactNode {
+  const {
+    currency = 'BRL',
+    definition,
+    locale = 'pt-BR',
+    lowStockThreshold,
+    parts,
+    records,
+    saving = false,
+    search,
+    unsavedCount,
+    ...rest
+  } = props as unknown as InventoryProps<typeof inventoryView>
+  const base = parts ?? inventoryParts
+  const format = useMemo(
+    () => createInventoryFormat(currency, locale),
     [currency, locale],
   )
-  const priceFormat = useMemo(() => createPriceFormat(locale), [locale])
-  const handlersRef = useRef({ onRowAction, onVisibleChange })
-  useLayoutEffect(() => {
-    handlersRef.current = { onRowAction, onVisibleChange }
-  })
-  const handleRowAction = useCallback(
-    (actionId: string, productId: string) =>
-      handlersRef.current.onRowAction?.(actionId, productId),
-    [],
+  const mountedParts = useMemo(
+    () => ({
+      ...base,
+      options: {
+        ...base.options,
+        format,
+        lowStockThreshold: lowStockThreshold ?? base.options.lowStockThreshold,
+        saving,
+        search,
+        unsavedCount,
+      },
+    }),
+    [base, format, lowStockThreshold, saving, search, unsavedCount],
   )
-  const handleVisibleChange = useCallback(
-    (productId: string, visible: boolean) =>
-      handlersRef.current.onVisibleChange?.(productId, visible),
-    [],
-  )
-  const hasRowMenu = Boolean(onRowAction)
-  const hasVisibleChange = Boolean(onVisibleChange)
-  const editable = Boolean(onDraftsChange)
-
-  const columns = useMemo(
+  const rows = useMemo(
     () =>
-      createInventoryColumns({
-        cellErrors,
-        editable,
-        formatter,
-        labels,
-        lowStockThreshold,
-        onRowAction: hasRowMenu ? handleRowAction : undefined,
-        onVisibleChange: hasVisibleChange ? handleVisibleChange : undefined,
-        priceFormat,
-        rowActions,
-      }),
-    [
-      cellErrors,
-      editable,
-      formatter,
-      handleRowAction,
-      handleVisibleChange,
-      hasRowMenu,
-      hasVisibleChange,
-      labels,
-      lowStockThreshold,
-      priceFormat,
-      rowActions,
-    ],
-  )
-
-  const rows = useMemo<InventoryRow[]>(
-    () =>
-      products.map((product) => ({
-        ...product,
-        ...drafts[product.id],
-        saved: product,
+      records.map((record) => ({
+        ...record,
+        openable: record.openable === true,
       })),
-    [drafts, products],
+    [records],
   )
-
-  const handleCellValueChange = ({
-    columnId,
-    rowId,
-    value,
-  }: CellValueChange) => {
-    const product = products.find((item) => item.id === rowId)
-    if (!(product && onDraftsChange)) return
-    const field = columnId as InventoryEditableField
-    const parsed =
-      field === 'price' ? priceFormat.parse(value) : parseStock(value)
-    if (parsed === null) return
-    onDraftsChange(applyDraft(drafts, product, field, parsed))
-  }
-
-  const { table } = useDataTable<InventoryRow>({
-    columns,
-    data: rows,
-    density: 'medium',
-    enablePagination: true,
-    getRowId: (product) => product.id,
-    onCellValueChange: editable ? handleCellValueChange : undefined,
-    pageSize,
-    tableOptions: { autoResetPageIndex: false },
-  })
-
-  const loadState = tableLoadState({
-    error,
-    labels,
-    onRetry,
-    pending,
-    skeleton: <InventorySkeleton label={labels.loading} />,
-  })
-
-  const count = draftCount(drafts)
-  const hasFooter = editable && Boolean(onSave || onDiscard)
-
   return (
-    <TableFrame
-      className={className}
-      data-block="inventory"
-      title={labels.title}
-      toolbar={
-        loadState ? (
-          <TableToolbar
-            aria-label={labels.toolbar}
-            left={
-              <CollectionToolbarHeading>
-                <CollectionToolbarTitle>{labels.title}</CollectionToolbarTitle>
-                <CollectionToolbarDescription>
-                  {labels.description}
-                </CollectionToolbarDescription>
-              </CollectionToolbarHeading>
-            }
-          />
-        ) : (
-          <InventoryToolbar labels={labels} onAdd={onAdd} table={table} />
-        )
-      }
-    >
-      {loadState ?? (
-        <>
-          <DataTable
-            aria-label={labels.title}
-            emptyMessage={labels.empty}
-            table={table}
-          />
-          <DataGridPagination table={table} />
-          {hasFooter ? (
-            <InventoryFooter
-              count={count}
-              labels={labels}
-              onDiscard={onDiscard}
-              onSave={onSave ? () => onSave(drafts) : undefined}
-              saving={saving}
-            />
-          ) : null}
-        </>
-      )}
-    </TableFrame>
+    <CollectionView
+      {...rest}
+      definition={definition ?? inventoryView}
+      locale={locale}
+      parts={mountedParts}
+      records={rows}
+    />
   )
 }
