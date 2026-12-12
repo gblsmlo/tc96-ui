@@ -1,6 +1,7 @@
 import type {
   CollectionActionIds,
   CollectionActionInput,
+  CollectionActionState,
   CollectionCatalogOption,
   CollectionCatalogsOf,
   CollectionDefinition,
@@ -8,6 +9,7 @@ import type {
   CollectionRecordOf,
 } from '../types/definition'
 import type { CollectionState, CollectionStateOf } from '../types/state'
+import { disabledFields } from './action-state'
 import { isAllowedBy } from './is-allowed-by'
 import { collectionOptionLabel } from './option-label'
 
@@ -18,6 +20,7 @@ export interface CollectionSelectionAction<D> {
   readonly tone: 'destructive' | undefined
   readonly added: boolean
   readonly disabled: boolean
+  readonly disabledReason?: string
   readonly ids: readonly string[]
   readonly choices:
     | readonly { readonly id: string; readonly label: string }[]
@@ -52,6 +55,10 @@ export function resolveCollectionSelectionActions<
   state: CollectionStateOf<D>,
   records: readonly CollectionRecordOf<D>[],
   catalogs?: CollectionCatalogsOf<D>,
+  stateOf?: (
+    action: string,
+    records: readonly RecordFields[],
+  ) => CollectionActionState | undefined,
 ): readonly CollectionSelectionAction<D>[] {
   const input: CollectionDefinition = definition
   const current = state as unknown as CollectionState
@@ -77,13 +84,18 @@ export function resolveCollectionSelectionActions<
         return row !== undefined && isAllowedBy(action.when, row)
       })
       const overMax = action.max !== undefined && onScreen.length > action.max
+      const blocked = stateOf?.(
+        id,
+        ids.map((selectedId) => recordsById.get(selectedId) as RecordFields),
+      )
       return {
         id,
         label: input.labels.actions?.[id] ?? id,
         icon: action.icon,
         tone: action.tone,
         added: added?.includes(id) ?? false,
-        disabled: overMax || ids.length === 0,
+        ...disabledFields(blocked),
+        disabled: overMax || ids.length === 0 || blocked !== undefined,
         ids,
         choices:
           action.choices === undefined

@@ -355,8 +355,75 @@ const badDensity: CollectionChangeOf<View> = { type: 'density', density: 'huge' 
 // @ts-expect-error the state layout is a declared layout, and this view declares no data grid
 const undeclaredGrid: CollectionStateOf<View>['layout'] = 'datagrid'
 
+const creatableView = defineCollection({
+  key: 'creatable',
+  record: { type: collectionType<Request>(), key: 'id', label: 'title' },
+  layouts: { datatable: true },
+  columns: [{ id: 'title' }],
+  create: { options: ['task', 'checklist'] },
+  labels: {
+    columns: { title: 'Title' },
+    create: { task: 'Task', checklist: 'Checklist' },
+  },
+})
+
+extendCollection(creatableView, { change: { create: { options: ['task'] } } })
+
+extendCollection(creatableView, { change: { create: { options: [] } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.create.options takes the option ids the definition offers
+extendCollection(creatableView, { change: { create: { options: ['nope'] } } })
+
+const gatedView = defineCollection({
+  key: 'gated',
+  record: { type: collectionType<Request>(), key: 'id', label: 'title' },
+  layouts: { datatable: true },
+  columns: [{ id: 'title' }],
+  views: { saved: true, items: ['mine'] },
+  sorts: ['newest'],
+  create: {},
+  selection: true,
+  savePreference: true,
+  labels: {
+    columns: { title: 'Title' },
+    sorts: { newest: 'Newest' },
+    views: { mine: 'Mine' },
+  },
+})
+
+const readOnlyView = extendCollection(gatedView, {
+  change: { sortDirection: false, groupLayouts: ['datatable'] },
+  remove: {
+    create: true,
+    savePreference: true,
+    savedViews: true,
+    selection: true,
+  },
+})
+
+// @ts-expect-error removing create drops it from the extended definition
+const droppedCreate: typeof readOnlyView.create = {}
+
+// @ts-expect-error removing the selection drops it from the extended definition
+const droppedSelection: typeof readOnlyView.selection = true
+
+// @ts-expect-error removing the saved views drops views.saved
+const droppedSaved: typeof readOnlyView.views.saved = true
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error remove.create takes true only
+extendCollection(gatedView, { remove: { create: false } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.groupLayouts takes the declared layouts only
+extendCollection(gatedView, { change: { groupLayouts: ['kanban'] } })
+
 export {
   addedRun,
+  droppedCreate,
+  droppedSaved,
+  droppedSelection,
   badDensity,
   badEdit,
   badPageSize,

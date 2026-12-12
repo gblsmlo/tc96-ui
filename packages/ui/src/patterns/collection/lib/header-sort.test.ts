@@ -82,3 +82,14 @@ describe('headerSortChange', () => {
     })
   })
 })
+
+describe('headerSortChange: named orders only', () => {
+  const named = { ...definition, sortDirection: false } as const
+
+  test('keeps the direction of the sort instead of flipping it', () => {
+    expect(headerSortChange(named, initial.sort, 'spend')).toEqual({
+      type: 'sort',
+      sort: { id: 'spend', direction: 'desc' },
+    })
+  })
+})

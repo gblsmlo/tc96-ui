@@ -132,3 +132,41 @@ describe('collectionHasRowActions', () => {
     ).toBe(false)
   })
 })
+
+describe('resolveCollectionRowActions: disabled with a reason', () => {
+  const record = { id: 'f1', name: 'One', pinned: false } satisfies File
+
+  test('keeps a blocked action in the menu with its reason', () => {
+    const offered = resolveCollectionRowActions(
+      definition,
+      record,
+      undefined,
+      (id) =>
+        id === 'open' ? { disabled: true, reason: 'No permission' } : undefined,
+    )
+    expect(offered.find((action) => action.id === 'open')).toMatchObject({
+      disabled: true,
+      disabledReason: 'No permission',
+    })
+    expect(offered.map((action) => action.id)).toEqual([
+      'open',
+      'pin',
+      'move',
+      'delete',
+    ])
+    expect(
+      offered.find((action) => action.id === 'pin')?.disabled,
+    ).toBeUndefined()
+  })
+
+  test('disables without a reason', () => {
+    const [first] = resolveCollectionRowActions(
+      definition,
+      record,
+      undefined,
+      () => ({ disabled: true }),
+    )
+    expect(first?.disabled).toBe(true)
+    expect(first).not.toHaveProperty('disabledReason')
+  })
+})

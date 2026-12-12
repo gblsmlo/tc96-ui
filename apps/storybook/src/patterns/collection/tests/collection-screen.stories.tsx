@@ -2088,3 +2088,95 @@ export const CalendarReschedule: Story = {
     )
   },
 }
+
+const pendingCreateParts = defineCollectionParts(plainCreateView, {
+  ...createParts,
+  slots: {
+    toolbarEnd: ({ pending }) => (
+      <button disabled={pending} type="button">
+        Exportar
+      </button>
+    ),
+  },
+})
+
+export const CreatePending: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { pending: true },
+  render: (args) => (
+    <Collection
+      {...args}
+      definition={plainCreateView}
+      parts={pendingCreateParts}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(
+      canvas.getByRole('button', { name: labels.collection.create }),
+    ).toHaveAttribute('aria-disabled', 'true')
+    await expect(
+      canvas.getByRole('button', { name: 'Exportar' }),
+    ).toBeDisabled()
+  },
+}
+
+export const CatalogLoading: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { catalogs: {}, catalogsLoading: { areas: true } },
+  play: async ({ canvasElement }) => {
+    const menu = await openDisplay(canvasElement)
+    await userEvent.click(
+      menu.getByRole('menuitem', {
+        name: startsWith(entriesView.labels.filters.area),
+      }),
+    )
+    await waitFor(() =>
+      expect(
+        document.querySelectorAll(
+          '[role="menu"][aria-busy="true"] [data-slot="skeleton"]',
+        ),
+      ).toHaveLength(3),
+    )
+    await closeMenus()
+  },
+}
+
+const blockedReason = 'Sem permissão'
+
+export const ActionDisabledReason: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    actionState: ({ action }) =>
+      action === 'markRead'
+        ? { disabled: true, reason: blockedReason }
+        : undefined,
+    onAction,
+    onStateChange,
+  },
+  play: async ({ canvasElement }) => {
+    clearReports()
+    const trigger = rowMenuOf(canvasElement, 'e1')
+    if (!trigger) throw new globalThis.Error('Entry e1 has no row menu.')
+    await userEvent.click(trigger)
+    const item = await screen.findByRole('menuitem', {
+      name: startsWith(entriesView.labels.actions.markRead),
+    })
+    await expect(item).toHaveAttribute('aria-disabled', 'true')
+    await expect(within(item).getByText(blockedReason)).toBeVisible()
+    await expect(onAction).not.toHaveBeenCalled()
+    await closeMenus()
+
+    await userEvent.click(selectBoxOf(canvasElement, 'e1'))
+    const bar = within(
+      await within(canvasElement).findByRole('toolbar', {
+        name: labels.collection.selectionActions,
+      }),
+    )
+    const button = bar.getByRole('button', {
+      name: entriesView.labels.actions.markRead,
+    })
+    await expect(button).toBeDisabled()
+    await expect(button).toHaveAttribute('title', blockedReason)
+  },
+}

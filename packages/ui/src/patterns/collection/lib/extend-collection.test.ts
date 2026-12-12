@@ -333,6 +333,63 @@ describe('extendCollection: change', () => {
   })
 })
 
+describe('extendCollection: change.create', () => {
+  const withCreate = {
+    ...base,
+    create: { options: ['task', 'checklist', 'template'] },
+    labels: {
+      ...base.labels,
+      create: { task: 'Task', checklist: 'Checklist', template: 'Template' },
+    },
+  } as unknown as CollectionDefinition
+
+  test('keeps the listed options, in the given order, and drops the labels of the others', () => {
+    const next = extend(withCreate, {
+      change: { create: { options: ['task'] } },
+    })
+    expect(next.create).toEqual({ options: ['task'] })
+    expect(next.labels.create).toEqual({ task: 'Task' })
+  })
+
+  test('an empty list keeps the create control without options', () => {
+    const next = extend(withCreate, { change: { create: { options: [] } } })
+    expect(next.create).toEqual({ options: [] })
+    expect(next.labels.create).toEqual({})
+  })
+
+  test('relabels a kept option in the same call', () => {
+    const next = extend(withCreate, {
+      change: {
+        create: { options: ['task'] },
+        labels: { create: { task: 'New task' } },
+      },
+    })
+    expect(next.labels.create).toEqual({ task: 'New task' })
+  })
+
+  test('leaves create alone when the extension does not name it', () => {
+    expect(extend(withCreate, { change: {} }).create).toEqual(withCreate.create)
+  })
+
+  test('throws on an option the definition does not offer', () => {
+    expect(() =>
+      extend(withCreate, { change: { create: { options: ['nope'] } } }),
+    ).toThrow('change.create.options.nope: unknown create option id')
+  })
+
+  test('throws when the definition has no create', () => {
+    expect(() => extend(base, { change: { create: { options: [] } } })).toThrow(
+      'change.create: the definition has no create',
+    )
+  })
+
+  test('throws on a key other than options', () => {
+    expect(() =>
+      extend(withCreate, { change: { create: { label: 'x' } } }),
+    ).toThrow('change.create.label: unknown key')
+  })
+})
+
 describe('extendCollection: remove', () => {
   test('drops a column and its label', () => {
     const result = extend(base, { remove: { columns: ['owner'] } })
@@ -408,6 +465,23 @@ describe('extendCollection: remove', () => {
   test('drops a layout', () => {
     const result = extend(base, { remove: { layouts: ['list'] } })
     expect(Object.keys(result.layouts)).toEqual(['datatable', 'kanban'])
+  })
+
+  test('puts the layouts in the order it lists, the others after', () => {
+    const result = extend(base, { change: { layouts: ['list', 'datatable'] } })
+    expect(Object.keys(result.layouts)).toEqual(['list', 'datatable', 'kanban'])
+  })
+
+  test('throws when the layout order names a removed or unknown layout', () => {
+    expect(
+      messageOf({
+        change: { layouts: ['list'] },
+        remove: { layouts: ['list'] },
+      }),
+    ).toMatch(/^extendCollection: .*list/)
+    expect(messageOf({ change: { layouts: ['nope'] } })).toMatch(
+      /^extendCollection: .*nope/,
+    )
   })
 
   test('throws when it removes the view the defaults name', () => {
@@ -683,5 +757,190 @@ describe('extendCollection: throws on keys it does not know', () => {
 
   test('with an Error, not another kind of value', () => {
     expect(() => extend(base, { change: { nope: {} } })).toThrow(Error)
+  })
+})
+
+const gated = {
+  ...base,
+  create: { options: ['note', 'task'] },
+  savePreference: true,
+  labels: {
+    ...base.labels,
+    create: { note: 'New note', task: 'New task' },
+  },
+} as const satisfies CollectionDefinition
+
+function extendGated(extension: Extension): CollectionDefinition {
+  return extend(gated, extension)
+}
+
+describe('extendCollection: per-permission definitions', () => {
+  test('removes the saved views group and keeps the fixed views', () => {
+    const result = extendGated({ remove: { savedViews: true } })
+    expect(result.views).toEqual({
+      all: true,
+      items: ['mine', 'team', 'late'],
+    })
+  })
+
+  test('removes the save preference entry', () => {
+    const result = extendGated({ remove: { savePreference: true } })
+    expect('savePreference' in result).toBe(false)
+  })
+
+  test('removes the create control with its labels', () => {
+    const result = extendGated({ remove: { create: true } })
+    expect('create' in result).toBe(false)
+    expect(result.labels.create).toBeUndefined()
+  })
+
+  test('turns the selection off', () => {
+    const result = extendGated({ remove: { selection: true } })
+    expect(result.selection).toBeUndefined()
+    expect(result.actions?.markRead).toBeDefined()
+  })
+
+  test('drops fixed views per role', () => {
+    const result = extendGated({ remove: { views: ['team', 'late'] } })
+    expect(result.views?.items).toEqual(['mine'])
+  })
+
+  test('leaves the original untouched', () => {
+    const frozen = deepFreeze(structuredClone(gated)) as CollectionDefinition
+    expect(() =>
+      extend(frozen, {
+        remove: {
+          create: true,
+          savePreference: true,
+          savedViews: true,
+          selection: true,
+        },
+      }),
+    ).not.toThrow()
+  })
+
+  test('throws on a removal the definition does not have', () => {
+    expect(messageOf({ remove: { create: true } })).toMatch(
+      /^extendCollection: remove\.create: the definition has no create/,
+    )
+    expect(messageOf({ remove: { savePreference: true } })).toMatch(
+      /^extendCollection: remove\.savePreference/,
+    )
+    expect(
+      extendMessage(
+        { ...base, views: { items: ['mine'] } },
+        { remove: { savedViews: true } },
+      ),
+    ).toMatch(/^extendCollection: remove\.savedViews: the definition has no/)
+  })
+
+  test('throws when a flag is not true', () => {
+    expect(extendMessage(gated, { remove: { create: false } })).toMatch(
+      /^extendCollection: remove\.create: must be true/,
+    )
+  })
+
+  test('throws when it changes the create control it removes', () => {
+    expect(
+      extendMessage(gated, {
+        change: { create: { options: ['note'] } },
+        remove: { create: true },
+      }),
+    ).toMatch(/^extendCollection: change\.create/)
+  })
+})
+
+function extendMessage(view: CollectionDefinition, extension: Extension) {
+  try {
+    extend(view, extension)
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error)
+  }
+  return ''
+}
+
+describe('extendCollection: sort direction and group layouts', () => {
+  test('hides the sort direction switch', () => {
+    expect(
+      extend(base, { change: { sortDirection: false } }).sortDirection,
+    ).toBe(false)
+  })
+
+  test('keeps the switch when the definition does not say', () => {
+    expect(extend(base, {}).sortDirection).toBeUndefined()
+  })
+
+  test('throws when the definition has no sorts', () => {
+    const { sorts: _sorts, ...unsorted } = base
+    expect(
+      extendMessage(
+        { ...unsorted, columns: [{ id: 'title' }] } as CollectionDefinition,
+        { change: { sortDirection: false } },
+      ),
+    ).toMatch(/^extendCollection: change\.sortDirection/)
+  })
+
+  test('limits the group-by menu to the layouts that group', () => {
+    const result = extend(base, {
+      change: { groupLayouts: ['list', 'kanban'] },
+    })
+    expect(result.groupLayouts).toEqual(['list', 'kanban'])
+  })
+
+  test('throws on a group layout the definition does not declare', () => {
+    expect(messageOf({ change: { groupLayouts: ['gallery'] } })).toMatch(
+      /^extendCollection: change\.groupLayouts\.gallery: unknown layout id/,
+    )
+  })
+})
+
+describe('extendCollection: option labels of a removed filter', () => {
+  const withTier = {
+    ...base,
+    columns: [...base.columns, { id: 'tier' }],
+    filters: { ...base.filters, tier: { options: ['gold', 'silver'] } },
+    labels: {
+      ...base.labels,
+      columns: { ...base.labels.columns, tier: 'Tier' },
+      filters: { ...base.labels.filters, tier: 'Tier' },
+      options: {
+        ...base.labels.options,
+        tier: { gold: 'Gold', silver: 'Silver' },
+      },
+    },
+  } as const satisfies CollectionDefinition
+
+  test('keeps the option labels a column of the same id still reads', () => {
+    const result = extend(withTier, { remove: { filters: ['tier'] } })
+    expect(result.labels.options?.tier).toEqual({
+      gold: 'Gold',
+      silver: 'Silver',
+    })
+    expect(result.labels.filters?.tier).toBeUndefined()
+  })
+
+  test('keeps the option labels a grouping or an action of the same id reads', () => {
+    const grouped = {
+      ...withTier,
+      columns: withTier.columns.filter((column) => column.id !== 'tier'),
+      groupings: {
+        ...withTier.groupings,
+        tier: { field: 'tier', options: ['gold', 'silver'] },
+      },
+      labels: {
+        ...withTier.labels,
+        columns: base.labels.columns,
+        groupings: { ...base.labels.groupings, tier: 'Tier' },
+      },
+    } as unknown as CollectionDefinition
+    const result = extend(grouped, { remove: { filters: ['tier'] } })
+    expect(result.labels.options?.tier).toBeDefined()
+  })
+
+  test('still drops them when nothing else carries that id', () => {
+    const result = extend(withTier, {
+      remove: { columns: ['tier'], filters: ['tier'] },
+    })
+    expect(result.labels.options?.tier).toBeUndefined()
   })
 })

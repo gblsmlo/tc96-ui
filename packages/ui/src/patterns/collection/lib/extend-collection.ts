@@ -26,9 +26,13 @@ const extensionKeys = ['add', 'change', 'remove']
 const changeKeys = [
   'actions',
   'columns',
+  'create',
   'defaults',
   'filters',
+  'groupLayouts',
   'labels',
+  'layouts',
+  'sortDirection',
   'texts',
 ]
 const changeLabelKeys = [
@@ -51,6 +55,7 @@ const removeKeys = [
   'sorts',
   'views',
 ]
+const removeFlagKeys = ['create', 'savePreference', 'savedViews', 'selection']
 const addKeys = ['actions', 'columns', 'filters', 'labels', 'sorts', 'views']
 const columnPatchKeys = [
   'align',
@@ -76,6 +81,19 @@ const defaultsKeys = [
   'view',
   'visibleColumns',
 ]
+
+function flagAt(
+  remove: Plain,
+  key: string,
+  present: boolean,
+  reason: string,
+): boolean {
+  const value = remove[key]
+  if (value === undefined) return false
+  if (value !== true) fail(`remove.${key}`, 'must be true')
+  if (!present) fail(`remove.${key}`, reason)
+  return true
+}
 
 function fail(path: string, reason: string): never {
   throw new Error(`extendCollection: ${path}: ${reason}`)
@@ -203,7 +221,7 @@ function patchById<T extends object>(
   for (const [id, patch] of Object.entries(patches)) {
     const fields = recordAt(`${path}.${id}`, patch)
     assertKeys(`${path}.${id}`, fields, allowed)
-    next[id] = { ...current[id], ...fields }
+    next[id] = { ...current[id], ...fields } as T
   }
   return next
 }
@@ -348,6 +366,40 @@ function assertRemovals(
   }
 }
 
+function createOptionsOf(
+  base: CollectionDefinition,
+  change: Plain,
+): readonly string[] | undefined {
+  assertKeys('change.create', change, ['options'])
+  if (change.options === undefined) return undefined
+  if (base.create === undefined) {
+    fail('change.create', 'the definition has no create')
+  }
+  const options = listAt('change.create.options', change.options)
+  assertKnownIds(
+    'change.create.options',
+    options,
+    new Set(base.create.options ?? []),
+    'create option',
+  )
+  return options
+}
+
+function orderLayouts(
+  layouts: Plain,
+  order: readonly string[],
+  base: CollectionDefinition,
+): Plain {
+  const known = new Set(Object.keys(base.layouts))
+  assertKnownIds('change.layouts', order, known, 'layout')
+  for (const id of order) {
+    if (!(id in layouts)) fail(`change.layouts.${id}`, 'this layout is removed')
+  }
+  const first = order.map((id) => [id, layouts[id]] as const)
+  const rest = Object.entries(layouts).filter(([id]) => !order.includes(id))
+  return Object.fromEntries([...first, ...rest])
+}
+
 function dropRemovedDefaults(defaults: Plain, remove: Plain): Plain {
   let next = defaults
   const filters = listAt('remove.filters', remove.filters)
@@ -370,7 +422,11 @@ function dropRemovedDefaults(defaults: Plain, remove: Plain): Plain {
   return next
 }
 
-function dropRemovedLabels(labels: Plain, remove: Plain): Plain {
+function dropRemovedLabels(
+  labels: Plain,
+  remove: Plain,
+  stillNamed: ReadonlySet<string>,
+): Plain {
   let next = labels
   for (const key of [
     'columns',
@@ -384,7 +440,11 @@ function dropRemovedLabels(labels: Plain, remove: Plain): Plain {
   }
   const filters = listAt('remove.filters', remove.filters)
   return dropLabelIds(
-    dropLabelIds(next, 'options', filters),
+    dropLabelIds(
+      next,
+      'options',
+      filters.filter((id) => !stillNamed.has(id)),
+    ),
     'anyValue',
     filters,
   )
@@ -410,7 +470,7 @@ export function extendCollection<
   const remove = recordAt('remove', input.remove)
   const add = recordAt('add', input.add)
   assertKeys('change', change, changeKeys)
-  assertKeys('remove', remove, removeKeys)
+  assertKeys('remove', remove, [...removeKeys, ...removeFlagKeys])
   assertKeys('add', add, addKeys)
 
   const changeLabels = recordAt('change.labels', change.labels)
@@ -509,6 +569,11 @@ export function extendCollection<
   const addLabels = recordAt('add.labels', add.labels)
   assertKeys('add.labels', addLabels, changeLabelKeys)
 
+  const createOptions = createOptionsOf(
+    base,
+    recordAt('change.create', change.create),
+  )
+
   const defaultsBefore: Plain = { ...plain(base.defaults), ...changeDefaults }
 
   const removedColumns = listAt('remove.columns', remove.columns)
@@ -546,12 +611,74 @@ export function extendCollection<
     'filter',
   )
 
+  const groupingsAfter = omitKeys(base.groupings ?? {}, removedGroupings)
+  const stillNamed = new Set([
+    ...columns.map((column) => column.id),
+    ...Object.keys(groupingsAfter),
+    ...Object.keys(actions),
+  ])
+  const dropSavedViews = flagAt(
+    remove,
+    'savedViews',
+    base.views?.saved === true,
+    'the definition has no saved views',
+  )
+  const dropSavePreference = flagAt(
+    remove,
+    'savePreference',
+    base.savePreference === true,
+    'the definition does not set savePreference',
+  )
+  const dropCreate = flagAt(
+    remove,
+    'create',
+    base.create !== undefined,
+    'the definition has no create',
+  )
+  const dropSelection = flagAt(
+    remove,
+    'selection',
+    base.selection === true,
+    'the definition does not set selection',
+  )
+  if (dropCreate && change.create !== undefined) {
+    fail('change.create', 'the create control is removed')
+  }
+  if (change.sortDirection !== undefined) {
+    if (typeof change.sortDirection !== 'boolean') {
+      fail('change.sortDirection', 'must be a boolean')
+    }
+    if (base.sorts === undefined && addSorts.length === 0) {
+      fail('change.sortDirection', 'the definition has no sorts')
+    }
+  }
+  const groupLayouts =
+    change.groupLayouts === undefined
+      ? undefined
+      : listAt('change.groupLayouts', change.groupLayouts)
+  if (groupLayouts !== undefined) {
+    assertKnownIds(
+      'change.groupLayouts',
+      groupLayouts,
+      new Set(Object.keys(base.layouts)),
+      'layout',
+    )
+  }
+
   const result: Plain = {
     ...base,
     columns,
-    layouts: omitKeys(plain(base.layouts), removedLayouts),
+    layouts: orderLayouts(
+      omitKeys(plain(base.layouts), removedLayouts),
+      listAt('change.layouts', change.layouts),
+      base,
+    ),
     labels: deepMerge(
-      dropRemovedLabels(deepMerge(base.labels, changeLabels) as Plain, remove),
+      dropRemovedLabels(
+        deepMerge(base.labels, changeLabels) as Plain,
+        remove,
+        stillNamed,
+      ),
       addLabels,
     ),
   }
@@ -568,7 +695,14 @@ export function extendCollection<
     result.actions = actions
   }
   if (base.groupings !== undefined) {
-    result.groupings = omitKeys(base.groupings, removedGroupings)
+    result.groupings = groupingsAfter
+  }
+  if (change.sortDirection !== undefined) {
+    result.sortDirection = change.sortDirection
+  }
+  if (groupLayouts !== undefined) result.groupLayouts = groupLayouts
+  if (dropCreate) {
+    result.labels = omitKeys(plain(result.labels), ['create'])
   }
   if (base.views !== undefined || addViews.length > 0) {
     result.views = {
@@ -577,6 +711,18 @@ export function extendCollection<
         ...(base.views?.items ?? []).filter((id) => !removedViews.includes(id)),
         ...addViews,
       ],
+    }
+  }
+  if (createOptions !== undefined) {
+    result.create = { ...base.create, options: createOptions }
+    const create = plain(result.labels).create
+    if (isRecord(create)) {
+      result.labels = {
+        ...plain(result.labels),
+        create: Object.fromEntries(
+          Object.entries(create).filter(([id]) => createOptions.includes(id)),
+        ),
+      }
     }
   }
   if (base.defaults !== undefined || change.defaults !== undefined) {
@@ -608,8 +754,18 @@ export function extendCollection<
     }
   }
 
+  if (dropSavedViews && isRecord(result.views)) {
+    result.views = omitKeys(result.views, ['saved'])
+  }
+  const dropped = [
+    ...(dropSavePreference ? ['savePreference'] : []),
+    ...(dropSelection ? ['selection'] : []),
+    ...(dropCreate ? ['create'] : []),
+  ]
+  const final = omitKeys(result, dropped)
+
   try {
-    defineCollection(result as never)
+    defineCollection(final as never)
   } catch (error) {
     if (error instanceof Error) {
       throw new Error(
@@ -619,5 +775,5 @@ export function extendCollection<
     throw error
   }
 
-  return result as unknown as CollectionExtended<D, R, A>
+  return final as unknown as CollectionExtended<D, R, A>
 }

@@ -99,22 +99,47 @@ function singleFilterValue(
   return filterValueList(value)[0] ?? null
 }
 
+export function offersSortDirection(definition: CollectionDefinition): boolean {
+  return definition.sortDirection !== false
+}
+
+export function groupsOnLayout(
+  definition: CollectionDefinition,
+  layout: Layout,
+): boolean {
+  return (
+    drawnLayouts[layout].groups &&
+    (definition.groupLayouts?.includes(layout) ?? true)
+  )
+}
+
+export function offersGroupBy(definition: CollectionDefinition): boolean {
+  return (
+    Object.keys(definition.groupings ?? {}).length > 0 &&
+    (Object.keys(definition.layouts) as Layout[]).some((layout) =>
+      groupsOnLayout(definition, layout),
+    )
+  )
+}
+
 function sortItemsOf(
   definition: CollectionDefinition,
   texts: CollectionTexts,
 ): ViewSettingsItem[] {
   const sorts = definition.sorts ?? []
   if (sorts.length === 0) return []
+  const sortBy: ViewSettingsItem = {
+    kind: 'single',
+    id: collectionSettingsIds.sort,
+    label: texts.sortBy,
+    options: sorts.map((id) => ({
+      value: id,
+      label: definition.labels.sorts?.[id] ?? id,
+    })),
+  }
+  if (!offersSortDirection(definition)) return [sortBy]
   return [
-    {
-      kind: 'single',
-      id: collectionSettingsIds.sort,
-      label: texts.sortBy,
-      options: sorts.map((id) => ({
-        value: id,
-        label: definition.labels.sorts?.[id] ?? id,
-      })),
-    },
+    sortBy,
     {
       kind: 'toggle',
       id: collectionSettingsIds.sortDirection,
@@ -127,8 +152,8 @@ function groupItemOf(
   definition: CollectionDefinition,
   texts: CollectionTexts,
 ): ViewSettingsItem | null {
+  if (!offersGroupBy(definition)) return null
   const groupIds = Object.keys(definition.groupings ?? {})
-  if (groupIds.length === 0) return null
   return {
     kind: 'single',
     id: collectionSettingsIds.groupBy,
@@ -222,11 +247,13 @@ function defaultsOf(
   const defaults: Record<string, JsonValue> = {}
   const sorts = definition.sorts ?? []
   if (sorts.length > 0) {
-    defaults[collectionSettingsIds.sort] = initial.sort?.id ?? sorts[0]
-    defaults[collectionSettingsIds.sortDirection] =
-      initial.sort?.direction === 'desc'
+    defaults[collectionSettingsIds.sort] = initial.sort?.id ?? sorts[0] ?? ''
+    if (offersSortDirection(definition)) {
+      defaults[collectionSettingsIds.sortDirection] =
+        initial.sort?.direction === 'desc'
+    }
   }
-  if (Object.keys(definition.groupings ?? {}).length > 0) {
+  if (offersGroupBy(definition)) {
     defaults[collectionSettingsIds.groupBy] = initial.groupBy
   }
   if (definition.density) {
@@ -286,7 +313,7 @@ export function resolveCollectionSettings<const D extends CollectionDefinition>(
   }
 
   const drawsItem = (layout: Layout, id: string) =>
-    (id !== collectionSettingsIds.groupBy || drawnLayouts[layout].groups) &&
+    (id !== collectionSettingsIds.groupBy || groupsOnLayout(input, layout)) &&
     (id !== collectionSettingsIds.density || drawnLayouts[layout].density) &&
     (id !== collectionSettingsIds.subRecords || drawnLayouts[layout].subRecords)
   const overrides: ViewSettingsLayoutOverrideShape[] = modes.flatMap(

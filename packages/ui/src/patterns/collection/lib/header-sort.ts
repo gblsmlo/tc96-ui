@@ -29,7 +29,7 @@ export function headerSortChange(
   return {
     type: 'sort',
     sort:
-      current?.id === id
+      current?.id === id && definition.sortDirection !== false
         ? { id, direction: flipped[current.direction] }
         : pickedCollectionSort(definition, id),
   }

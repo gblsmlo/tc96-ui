@@ -17,6 +17,7 @@ import type {
 } from '../lib/resolve-collection-toolbar'
 import { Action } from '../shared/components/collection-action'
 import type {
+  CollectionCatalogsLoadingOf,
   CollectionDefinition,
   CollectionTexts,
   CollectionTextsOf,
@@ -39,6 +40,8 @@ export interface CollectionHeaderToolbarProps<D extends CollectionDefinition> {
   texts: CollectionTextsOf<D>
   icons: Readonly<Record<string, CollectionIcon | undefined>>
   catalogs: CollectionCatalogsOf<D>
+  catalogsLoading: CollectionCatalogsLoadingOf<D> | undefined
+  pending: boolean
   counts: { readonly [K in CollectionViewIds<D> | 'all']?: number } | undefined
   savedViews:
     | readonly {
@@ -48,6 +51,7 @@ export interface CollectionHeaderToolbarProps<D extends CollectionDefinition> {
       }[]
     | undefined
   savedViewModified: boolean
+  savedViewsLoading: boolean
   savedViewsPending: boolean
   locale: string
   start: ReactNode
@@ -58,22 +62,40 @@ export interface CollectionHeaderToolbarProps<D extends CollectionDefinition> {
 
 function CollectionCreate<D extends CollectionDefinition>({
   create,
+  disabled,
   onAction,
 }: Readonly<{
   create: CollectionHeaderToolbarCreate
+  disabled: boolean
   onAction: (action: CollectionAction<D>) => void
 }>) {
-  if (create.options.length === 0)
+  const [only] = create.options
+  if (create.options.length < 2)
     return (
       <Action
+        disabled={disabled}
         label={create.label}
-        onClick={() => onAction({ type: 'create' })}
+        onClick={() =>
+          onAction(
+            only === undefined
+              ? { type: 'create' }
+              : { option: only.id, type: 'create' },
+          )
+        }
       />
     )
 
   return (
     <Menu>
-      <MenuTrigger render={<ToolbarButton render={<Button type="button" />} />}>
+      <MenuTrigger
+        disabled={disabled}
+        render={
+          <ToolbarButton
+            disabled={disabled}
+            render={<Button disabled={disabled} type="button" />}
+          />
+        }
+      >
         {create.label}
         <CaretDownIcon aria-hidden="true" />
       </MenuTrigger>
@@ -93,6 +115,7 @@ function CollectionCreate<D extends CollectionDefinition>({
 
 export function CollectionHeaderToolbar<D extends CollectionDefinition>({
   catalogs,
+  catalogsLoading,
   counts,
   definition,
   description,
@@ -101,8 +124,10 @@ export function CollectionHeaderToolbar<D extends CollectionDefinition>({
   locale,
   onAction,
   onChange,
+  pending,
   savedViewModified,
   savedViews,
+  savedViewsLoading,
   savedViewsPending,
   settings,
   start,
@@ -121,6 +146,7 @@ export function CollectionHeaderToolbar<D extends CollectionDefinition>({
       modified={savedViewModified}
       onAction={onAction}
       onChange={onChange}
+      loading={savedViewsLoading}
       pending={savedViewsPending}
       savedViews={savedViews}
       schema={switcher}
@@ -144,6 +170,7 @@ export function CollectionHeaderToolbar<D extends CollectionDefinition>({
         {settings === null ? null : (
           <CollectionSettings
             catalogs={catalogs}
+            catalogsLoading={catalogsLoading}
             definition={definition}
             icons={icons}
             onAction={onAction}
@@ -155,7 +182,11 @@ export function CollectionHeaderToolbar<D extends CollectionDefinition>({
           />
         )}
         {create === null ? null : (
-          <CollectionCreate create={create} onAction={onAction} />
+          <CollectionCreate
+            create={create}
+            disabled={pending}
+            onAction={onAction}
+          />
         )}
         {end}
       </>
