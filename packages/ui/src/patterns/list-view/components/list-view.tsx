@@ -5,22 +5,22 @@ import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import { ScrollArea } from '@tc96/ui/scroll-area'
 import { Separator } from '@tc96/ui/separator'
 import { Fragment, type ReactNode, useMemo, useRef, useState } from 'react'
-import { useLoadingRowCount } from '../../collection/shared/hooks/use-loading-row-count'
+import { useLoadingRowCount } from '../../layout-shared/hooks/use-loading-row-count'
 import {
   scrollbarInsetStyle,
   useScrollbarInsets,
-} from '../../collection/shared/hooks/use-scrollbar-insets'
-import { projectCollection } from '../../collection/shared/lib/project-collection'
+} from '../../layout-shared/hooks/use-scrollbar-insets'
+import { projectCollection } from '../../layout-shared/lib/project-collection'
 import {
   DEFAULT_LOADING_ROWS,
   skeletonKeys,
-} from '../../collection/shared/lib/skeleton-keys'
+} from '../../layout-shared/lib/skeleton-keys'
 import type {
-  CollectionDefinition,
   CollectionGroup,
   CollectionGroupingId,
-} from '../../collection/types/collection'
-import type { CollectionViewStatusProps } from '../../collection/types/view-status'
+  CollectionRecords,
+} from '../../layout-shared/types/collection-records'
+import type { CollectionViewStatusProps } from '../../layout-shared/types/view-status'
 import { ListGroup, type ListGroupActions } from './list-group'
 import { ListRowHeadingLevelContext } from './list-row'
 import {
@@ -47,7 +47,7 @@ export interface ListViewColumn
 export interface ListViewProps<TRecord>
   extends CollectionViewStatusProps<ListRowSkeletonAnatomy> {
   /** The collection definition with its records and groupings. */
-  collection: CollectionDefinition<TRecord>
+  collection: CollectionRecords<TRecord>
   /**
    * Groups already prepared by the consumer, instead of those projected from
    * `collection`.

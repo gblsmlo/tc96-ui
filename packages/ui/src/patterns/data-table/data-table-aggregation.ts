@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
-import type { ColumnWidthMeta } from '../collection/shared/lib/column-width'
-import type { EditableCellMeta } from '../collection/shared/lib/editable-cell'
-import type { CellSkeletonShape } from '../collection/types/cell-skeleton'
+import type { ColumnWidthMeta } from '../layout-shared/lib/column-width'
+import type { EditableCellMeta } from '../layout-shared/lib/editable-cell'
+import type { CellSkeletonShape } from '../layout-shared/types/cell-skeleton'
 import type { DataTableAlign } from './data-table-types'
 
 /** Footer calculation of a column: row count or sum of its numeric values. */

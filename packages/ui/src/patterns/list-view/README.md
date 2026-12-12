@@ -1,6 +1,6 @@
 # List View
 
-`ListView` renders a collection as a flat list or as collapsible groups. The component is controlled: the consumer passes a `CollectionDefinition` (or prepared `groups`) and a `renderRecord` function, and nothing is fetched, filtered, sorted or persisted inside the view. Group collapse is the only state it owns, and it can be controlled with `collapsedGroupIds`. Selection and keyboard navigation are not part of the view: they belong to the items the consumer renders.
+`ListView` renders a collection as a flat list or as collapsible groups. The component is controlled: the consumer passes a `CollectionRecords` (or prepared `groups`) and a `renderRecord` function, and nothing is fetched, filtered, sorted or persisted inside the view. Group collapse is the only state it owns, and it can be controlled with `collapsedGroupIds`. Selection and keyboard navigation are not part of the view: they belong to the items the consumer renders.
 
 ## Renderer contract
 

@@ -1,10 +1,15 @@
 import type {
   CollectionViewActionIds,
   CollectionViewActionInput,
+  CollectionViewCatalogOption,
+  CollectionViewCatalogsOf,
   CollectionViewInput,
+  CollectionViewOptionsInput,
   CollectionViewRecordOf,
 } from '../types/definition'
 import { isAllowedBy } from './is-allowed-by'
+import { collectionViewOptionLabel } from './option-label'
+import { choiceIdsOf } from './selection-actions'
 
 export interface CollectionViewRowAction<D> {
   readonly id: CollectionViewActionIds<D>
@@ -12,6 +17,24 @@ export interface CollectionViewRowAction<D> {
   readonly icon: string | undefined
   readonly tone: 'destructive' | undefined
   readonly added: boolean
+  readonly choices:
+    | readonly { readonly id: string; readonly label: string }[]
+    | null
+}
+
+type CatalogOptions =
+  | Readonly<Record<string, readonly CollectionViewCatalogOption[] | undefined>>
+  | undefined
+
+function rowChoiceIdsOf(
+  choices: CollectionViewOptionsInput,
+  record: Readonly<Record<string, unknown>>,
+  catalogs: CatalogOptions,
+): readonly string[] {
+  if (typeof choices !== 'string' && 'by' in choices) {
+    return choices.map[String(record[choices.by])] ?? []
+  }
+  return choiceIdsOf(choices, catalogs)
 }
 
 function drawnOnRow(action: CollectionViewActionInput): boolean {
@@ -19,7 +42,7 @@ function drawnOnRow(action: CollectionViewActionInput): boolean {
     typeof action.on === 'string'
       ? action.on === 'row'
       : action.on.includes('row')
-  return onRow && action.choices === undefined
+  return onRow
 }
 
 export function collectionViewHasRowActions(
@@ -33,6 +56,7 @@ export function resolveCollectionViewRowActions<
 >(
   definition: D,
   record: CollectionViewRecordOf<D>,
+  catalogs?: CollectionViewCatalogsOf<D>,
 ): readonly CollectionViewRowAction<D>[] {
   const input: CollectionViewInput = definition
   const added = (input as { __added?: { actions?: readonly string[] } }).__added
@@ -48,5 +72,22 @@ export function resolveCollectionViewRowActions<
       icon: action.icon,
       tone: action.tone,
       added: added?.includes(id) ?? false,
+      choices:
+        action.choices === undefined
+          ? null
+          : rowChoiceIdsOf(
+              action.choices,
+              record as Readonly<Record<string, unknown>>,
+              catalogs as CatalogOptions,
+            ).map((choiceId) => ({
+              id: choiceId,
+              label: collectionViewOptionLabel(
+                definition,
+                id,
+                choiceId,
+                catalogs,
+                'action',
+              ),
+            })),
     })) as unknown as readonly CollectionViewRowAction<D>[]
 }

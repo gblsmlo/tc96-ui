@@ -1,0 +1,46 @@
+# layout-shared
+
+Not a pattern: the code two or more collection layouts (`calendar`, `data-grid`, `data-table`, `gallery`, `kanban`, `list-view`) share, so a layout used alone never imports `collection` (`.specs/collection/design.md`, section 6). It has no barrel and no registry item: the registry ships each file with the items whose files import it. `collection` re-exports its public names (`CollectionRecords`, `CollectionGroup`, `projectCollection`, the view status and cell skeleton types).
+
+## Map
+
+| Folder | Holds |
+| --- | --- |
+| `components/` | the table parts, each taking its `data-slot` and row selector as props: `SelectionActions`, `RowReorderProvider` with `RowDragHandle` (dnd-kit), `EditableInputCell`, `CellSkeleton` |
+| `hooks/` | the React state both table views share: `useScrollbarInsets`, `useControllableTableState`, `useLatestCallback`, `useCollapsedGroups`, `useEndReached`, `useLoadingRowCount` and the `useRowReorder` context |
+| `lib/` | React-free: `projectCollection`, `skeleton-keys`, `interactive-descendants`, and the table rules `group-runs`, `end-reached`, `row-reorder`, `column-width`, `editable-cell` and `format-value` |
+| `types/` | `collection-records.ts` (records, grouping, group, option), `density.ts`, `cell-skeleton.ts`, `view-status.ts` |
+
+Import direction: `components/` → `hooks/` → `lib/` → `types/`. Nothing here imports a layout or `collection`; `selection-actions.tsx` imports the `ActionBarContext` type from `action-bar/components/action-bar.tsx`, which makes the registry ship `action-bar/` with the items that import it.
+
+## Dependents
+
+- The six layouts and `collection` import these files by path; `collection-view` imports `use-latest-callback`, `selection-actions` and `project-collection`.
+- Blocks and stories import `components/editable-input-cell` through `@tc96/ui/patterns/layout-shared/components/editable-input-cell`.
+- `scripts/bench-views.ts` (run by `release:check` as `bench:views`) imports `lib/project-collection.ts` by path, and `scripts/scopes.json` watches `lib/group-runs.ts` for the `collection` scope.
+
+## Invariants
+
+- A file lives here only when two or more layouts, or a layout and `collection`, use it. Code one layout uses stays in that layout.
+- `useScrollbarInsets` starts the vertical scrollbar below the sticky header and ends it above the sticky footer, through `--scrollbar-inset-start` and `--scrollbar-inset-end`, because the Base UI `ScrollArea` fixes `top` and `bottom` inline but not the margin.
+- `interactiveControls` is `interactive-descendants` without `[tabindex]`, so `ListRow` tells a control from a focusable property.
+- `projectCollection` throws for `groupBy === null` and for an undeclared dimension.
+
+## Styling
+
+No CSS and no override exception. The `data-slot` of each table part comes from the layout that renders it.
+
+## Verify
+
+```bash
+bunx biome check packages/ui/src/patterns/layout-shared
+bun test ./packages/ui/src/patterns/layout-shared/
+bun run typecheck && bun run boundaries:check
+```
+
+A change here also runs the bun tests and plays of each layout that imports the changed file; their commands are in each layout's `AGENTS.md`.
+
+## Pointers
+
+- `.specs/collection/design.md`: why this folder exists and what moves next.
+- `collection/AGENTS.md`: the pattern that mounts the layouts.

@@ -11,10 +11,7 @@ import {
   SelectValue,
 } from '@tc96/ui/select'
 import { cn } from '@tc96/utils'
-import {
-  formatDate,
-  toStringValue,
-} from '../../collection/shared/lib/format-value'
+import { formatDate, toStringValue } from '../../layout-shared/lib/format-value'
 import { CELL_ALIGN } from '../lib/constants'
 import type { DataGridFeatures } from '../lib/data-grid-features'
 import type { DataGridColumnMeta, DataGridSelectOption } from '../types'

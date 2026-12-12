@@ -14,7 +14,7 @@
     "watch": {
       "story": "apps/storybook/src/patterns/collection/collection.stories.tsx",
       "source": "packages/ui/src/patterns/collection/composition/collection-frame.tsx",
-      "lib": "packages/ui/src/patterns/collection/shared/lib/group-runs.ts"
+      "lib": "packages/ui/src/patterns/layout-shared/lib/group-runs.ts"
     }
   },
   "editable": {

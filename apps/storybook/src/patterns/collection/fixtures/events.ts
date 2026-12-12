@@ -1,6 +1,6 @@
 import type {
   CalendarEventChipTone,
-  CollectionDefinition,
+  CollectionRecords,
 } from '@tc96/ui/patterns'
 
 export type EventKind =
@@ -164,7 +164,7 @@ export const initialEvents: CalendarEvent[] = [
 
 export const createEventCollection = (
   records: readonly CalendarEvent[],
-): CollectionDefinition<CalendarEvent> => ({
+): CollectionRecords<CalendarEvent> => ({
   getKey: (event) => event.id,
   getLabel: (event) => event.title,
   groupings: [],

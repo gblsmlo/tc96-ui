@@ -2,7 +2,6 @@ import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
-import { skeletonKeys } from '../../collection/shared/lib/skeleton-keys'
 import {
   KanbanCard,
   KanbanCardAction,
@@ -14,6 +13,7 @@ import {
   type KanbanCardProps,
   KanbanCardTitle,
 } from '../../kanban-card/components/kanban-card'
+import { skeletonKeys } from '../../layout-shared/lib/skeleton-keys'
 
 /** The parts of the card the skeleton mirrors. */
 export interface KanbanCardSkeletonAnatomy {

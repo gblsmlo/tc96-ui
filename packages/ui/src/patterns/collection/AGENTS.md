@@ -46,7 +46,7 @@ Decisions: `docs/architecture/tc96-ui.md`, sections "Collection layouts: benchma
 
 ### Layout
 
-Imports only go down. A layout pattern may import `shared/` and `types/` back by file path. It does not import `composition/` or `store/`.
+Imports only go down. No layout imports this folder: the code the layouts share lives in `layout-shared/` (`.specs/collection/design.md`, section 6), and this folder imports it by file path.
 
 `index.ts` is the public barrel. `packages/ui/src/patterns/index.ts` re-exports it and each layout barrel, plus `KanbanView as Kanban` from `kanban/index`.
 
@@ -55,7 +55,7 @@ Imports only go down. A layout pattern may import `shared/` and `types/` back by
 
 `composition/` is the screen the consumer mounts: `CollectionLayoutOutlet` (picks the layout, projects groups, adapts kanban moves to `onRecordChange`) and `CollectionFrame` (header, body and footer).
 
-- Has imports of `store/`, `shared/lib/`, `shared/hooks/use-delayed-busy`, `types/` and the six layout patterns by file path.
+- Has imports of `store/`, `shared/hooks/use-delayed-busy`, `types/`, `layout-shared/` and the six layout patterns by file path.
 - Does not hold a rule that belongs to one layout. Does not fetch, sort, persist or ship CSS.
 
 `store/` is the preferences: `CollectionProvider` and `useCollectionPreferences`.
@@ -63,25 +63,18 @@ Imports only go down. A layout pattern may import `shared/` and `types/` back by
 - Has the `{ layout, groupBy }` state and imports of `types/`.
 - Does not import `composition/`, `shared/` or a layout. Does not fetch or persist.
 
-`types/` is the contracts shared across the pattern: definition, grouping, group, preferences, record change.
+`types/` is the contracts shared across the pattern: preferences and record change. The record, grouping, group and density types live in `layout-shared/types/` and are re-exported here; `CollectionDefinition` is a deprecated alias of `CollectionRecords` until the collection definition takes the name.
 
 - Has a type used by more than one folder.
 - Does not have React, runtime code, or a type used by one file. That type stays next to the file.
 
-`shared/components/` is the UI used by more than one layout. Toolbar pieces: search, filter submenus (radio and checkbox), sort submenu, presets, `Action`. Table parts, each taking its `data-slot` and row selector as props: `SelectionActions`, `RowReorderProvider` with `RowDragHandle` (dnd-kit), `EditableInputCell`.
+`shared/components/` is the toolbar pieces only this pattern and the blocks use: search, filter submenus (radio and checkbox), sort submenu, presets, `Action`.
 
-- Has a component at least two layouts render.
-- Does not import `composition/` or `store/`. `selection-actions.tsx` may import the `ActionBarContext` type from `action-bar/components/action-bar.tsx`, which makes the registry ship `action-bar/` with `collection`. `collection-presets-menu.tsx` imports `toolbar/components/collection-toolbar-menu-trigger`. Nothing else here imports `toolbar/` at runtime, so `itemAreas` in `packages/registry/src/manifest.ts` makes the `collection` item ship it. Stories compose `ViewSettings` from `view-settings/`. Pagination stays in `collection-pagination/`; `data-grid/components/data-grid-pagination.tsx` imports it by path.
+- Does not import `composition/` or `store/`. `collection-presets-menu.tsx` imports `collection-toolbar/components/collection-toolbar-menu-trigger`. Nothing else here imports the toolbar at runtime, so `itemAreas` in `packages/registry/src/manifest.ts` makes the `collection` item ship it. Pagination stays in `collection-pagination/`.
 
-`shared/hooks/` is the React state both table views share: `useScrollbarInsets` (the vertical scrollbar starts below the sticky header and ends above the sticky footer), `useControllableTableState`, `useLatestCallback`, `useCollapsedGroups`, `useEndReached` and the `useRowReorder` context. `useDelayedBusy` is the one hook `composition/` calls (`CollectionLayoutReloading`): it turns true only after its input has been true for 300 ms and, once true, stays true for at least 300 ms, with its timers in an effect, so it is `false` on the first render and survives Strict Mode.
+`shared/hooks/` holds only `useDelayedBusy`, the one hook `composition/` calls (`CollectionLayoutReloading`): it turns true only after its input has been true for 300 ms and, once true, stays true for at least 300 ms, with its timers in an effect, so it is `false` on the first render and survives Strict Mode.
 
-- Has a hook at least two layouts call.
-- Does not render UI. Does not import `composition/` or `store/`.
-
-`shared/lib/` is React-free. `projectCollection` is the one function that turns a collection plus a grouping into groups. Also `skeleton-keys`, `interactive-descendants` (the `ListRow` slots and the `DataTable` row keep controls clickable above a stretched trigger), `interactiveControls` (the same list without `[tabindex]`, so `ListRow` tells a control from a focusable property), and the table rules `group-runs`, `end-reached`, `row-reorder` (`RowMove`, `RowDragAnnouncements`), `editable-cell` and `format-value`.
-
-- Has a pure function at least two layouts share.
-- Does not import React, a component, `composition/` or `store/`. `scripts/bench-views.ts` (run by `release:check` as `bench:views`) imports `project-collection.ts` by path, so moving it breaks the bench.
+The table parts, the hooks and the pure functions the layouts share, `projectCollection` among them, are in `layout-shared/AGENTS.md`.
 
 `test/` is the JSDOM setup a bun test imports (`test/dom.ts`, `test/jsdom.d.ts`). Each pattern owns its copy.
 
@@ -93,7 +86,7 @@ Imports only go down. A layout pattern may import `shared/` and `types/` back by
 - Has code that runs without rendering.
 - Does not ship through the barrel.
 
-The six layouts import `shared/` and `types/` by file path, so moving a shared file breaks them. `scripts/bench/<layout>.bench.ts` import each `<layout>/index`. The folder name `collection` is hardcoded in `packages/registry/src/manifest.ts` (which also maps the `view` alias to it), `packages/registry/src/cli.ts`, `scripts/test-patterns.ts`, `scripts/test-consumer-ssr.ts` and `scripts/test-consumer-registry.ts`.
+The six layouts import `layout-shared/`, never this folder. `scripts/bench/<layout>.bench.ts` import each `<layout>/index`. The folder name `collection` is hardcoded in `packages/registry/src/manifest.ts` (which also maps the `view` alias to it), `packages/registry/src/cli.ts`, `scripts/test-patterns.ts`, `scripts/test-consumer-ssr.ts` and `scripts/test-consumer-registry.ts`.
 
 ### Variants
 
@@ -107,7 +100,7 @@ The pattern ships no CSS. Layout classes only.
 
 | Attribute | Where | Read by |
 | --- | --- | --- |
-| `data-slot="collection-frame"`, `data-height`, `data-slot="collection-frame-header\|body\|footer\|overlay"` | the `CollectionFrame` parts | consumers and tests; not styled |
+| `data-slot="collection"`, `data-height`, `data-slot="collection-header\|body\|footer\|overlay"` | the `CollectionFrame` parts | consumers and tests; not styled |
 | `data-layout` | the view settings mode tab | consumers |
 | `data-reloading` | the `collection-layout-reloading` wrapper while the delayed dim is shown | tests wait on it for the dim; not styled |
 
@@ -153,7 +146,7 @@ Toolbar:
 - `FilterCheckboxSubmenu` keeps its clear item while loading. The clear item renders only with `clearLabel`, is checked while `value` is empty and does not call `onValueChange` when nothing is checked. Groups are `MenuGroup` with `MenuGroupLabel`, so each is a `role="group"` named by its label.
 - `SortRadioSubmenu` is a separate component, not a `FilterRadioSubmenu` prop, because its value is never empty: no sentinel, a required `value` and an `onValueChange` that never receives `''`.
 
-Moving a file under `shared/` or `types/`, re-exporting a layout from `collection/index`, or renaming the `collection` folder breaks the layouts, the benches or the registry. See Layout.
+Moving a file under `layout-shared/`, re-exporting a layout from `collection/index`, or renaming the `collection` folder breaks the layouts, the benches or the registry. See Layout.
 
 ## Comandos
 

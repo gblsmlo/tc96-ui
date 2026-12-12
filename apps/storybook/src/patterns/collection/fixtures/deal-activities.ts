@@ -1,6 +1,6 @@
 import type {
   CalendarEventChipTone,
-  CollectionDefinition,
+  CollectionRecords,
 } from '@tc96/ui/patterns'
 import { type Deal, initialDeals, isOpenStage } from './deals'
 
@@ -177,7 +177,7 @@ export const initialActivities: DealActivity[] = [
 
 export const createActivityCollection = (
   records: readonly DealActivity[],
-): CollectionDefinition<DealActivity> => ({
+): CollectionRecords<DealActivity> => ({
   getKey: (activity) => activity.id,
   getLabel: (activity) => activity.title,
   groupings: [],

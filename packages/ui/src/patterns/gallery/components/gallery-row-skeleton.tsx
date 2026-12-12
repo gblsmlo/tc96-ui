@@ -4,8 +4,8 @@ import { Separator } from '@tc96/ui/separator'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
-import { skeletonKeys } from '../../collection/shared/lib/skeleton-keys'
-import type { CollectionDensity } from '../../collection/types/collection'
+import { skeletonKeys } from '../../layout-shared/lib/skeleton-keys'
+import type { CollectionDensity } from '../../layout-shared/types/density'
 
 export type { CollectionDensity }
 

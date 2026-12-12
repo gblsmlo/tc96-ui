@@ -176,7 +176,7 @@ export function CollectionPagination({
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center justify-between gap-2 p-2',
+        'flex flex-wrap items-center justify-between gap-2 py-2',
         className,
       )}
       aria-busy={loading || undefined}

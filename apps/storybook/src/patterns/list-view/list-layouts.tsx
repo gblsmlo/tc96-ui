@@ -2,7 +2,7 @@ import { DotsThreeIcon, FileTextIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import {
-  type CollectionDefinition,
+  type CollectionRecords,
   DateProperty,
   ListRow,
   ListRowAction,
@@ -315,7 +315,7 @@ interface DocumentRecord {
   id: string
 }
 
-const documentCollection: CollectionDefinition<DocumentRecord> = {
+const documentCollection: CollectionRecords<DocumentRecord> = {
   getKey: (record) => record.id,
   getLabel: (record) => record.id,
   groupings: [],

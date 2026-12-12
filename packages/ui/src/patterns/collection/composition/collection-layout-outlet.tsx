@@ -15,16 +15,16 @@ import type { DataTableProps } from '../../data-table/data-table'
 import type { GalleryViewProps } from '../../gallery/components/gallery-view'
 import type { KanbanViewProps } from '../../kanban/composition/kanban-view/kanban-view'
 import type { KanbanCardMove, KanbanColumnData } from '../../kanban/types'
+import { projectCollection } from '../../layout-shared/lib/project-collection'
+import type { CollectionViewStatusProps } from '../../layout-shared/types/view-status'
 import type { ListViewProps } from '../../list-view/components/list-view'
-import { projectCollection } from '../shared/lib/project-collection'
 import { useCollectionLoadingLabel } from '../store/collection-loading-label'
 import { useCollectionPreferences } from '../store/collection-provider'
 import type {
-  CollectionDefinition,
   CollectionGroup,
   CollectionRecordChange,
+  CollectionRecords,
 } from '../types/collection'
-import type { CollectionViewStatusProps } from '../types/view-status'
 import { CollectionLayoutFallback } from './collection-layout-fallback'
 import {
   CollectionLayoutPendingMarker,
@@ -115,7 +115,7 @@ export type CollectionListViewProps<TRecord> = Omit<
 export interface CollectionLayoutOutletProps<TRecord extends RowData>
   extends Pick<CollectionViewStatusProps<never>, 'emptyMessage' | 'loading'> {
   /** The prepared records and groupings the active layout renders. */
-  collection: CollectionDefinition<TRecord>
+  collection: CollectionRecords<TRecord>
   /** Groups already projected by the consumer; when omitted they come from the active grouping. */
   groups?: readonly CollectionGroup<TRecord>[]
   /** Obrigatória quando o layout é `calendar`: agenda, modo e fuso são do consumer. */

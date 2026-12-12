@@ -1,4 +1,5 @@
-export type CollectionDensity = 'compact' | 'medium' | 'comfortable'
+export type { CollectionDensity } from '../../layout-shared/types/density'
+
 export type CollectionLayout =
   | 'calendar'
   | 'datagrid'

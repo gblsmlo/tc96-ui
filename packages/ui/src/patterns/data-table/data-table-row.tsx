@@ -4,7 +4,7 @@ import { flexRender, type Row, type RowData } from '@tanstack/react-table'
 import { TableCell, TableRow } from '@tc96/ui/table'
 import { cn } from '@tc96/utils'
 import { memo } from 'react'
-import { interactiveDescendants } from '../collection/shared/lib/interactive-descendants'
+import { interactiveDescendants } from '../layout-shared/lib/interactive-descendants'
 import { columnAlignClass } from './data-table-align'
 import type { DataTableFeatures, DataTableTable } from './data-table-features'
 

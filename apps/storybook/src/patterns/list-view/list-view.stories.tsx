@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  type CollectionDefinition,
+  type CollectionRecords,
   ListGroup,
   ListRow,
   ListRowAction,
@@ -43,7 +43,7 @@ interface AnatomyRecord {
   id: string
 }
 
-const anatomyCollection: CollectionDefinition<AnatomyRecord> = {
+const anatomyCollection: CollectionRecords<AnatomyRecord> = {
   getKey: (record) => record.id,
   getLabel: (record) => record.id,
   groupings: [

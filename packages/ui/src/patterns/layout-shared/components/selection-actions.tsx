@@ -1,7 +1,7 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import type { ActionBarContext } from '../../../action-bar/components/action-bar'
+import type { ActionBarContext } from '../../action-bar/components/action-bar'
 
 export type SelectionActionsProp<TData> =
   | ReactNode

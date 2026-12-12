@@ -1,4 +1,14 @@
-export type { CellSkeletonKind, CellSkeletonShape } from './cell-skeleton'
+export type {
+  CellSkeletonKind,
+  CellSkeletonShape,
+} from '../../layout-shared/types/cell-skeleton'
+export type {
+  CollectionViewEmptyProps,
+  CollectionViewEndReachedProps,
+  CollectionViewLoadingProps,
+  CollectionViewSkeletonProps,
+  CollectionViewStatusProps,
+} from '../../layout-shared/types/view-status'
 export type {
   CollectionDefinition,
   CollectionDensity,
@@ -11,11 +21,5 @@ export type {
   CollectionPreferencesChangeDetails,
   CollectionPreferencesChangeReason,
   CollectionRecordChange,
+  CollectionRecords,
 } from './collection'
-export type {
-  CollectionViewEmptyProps,
-  CollectionViewEndReachedProps,
-  CollectionViewLoadingProps,
-  CollectionViewSkeletonProps,
-  CollectionViewStatusProps,
-} from './view-status'

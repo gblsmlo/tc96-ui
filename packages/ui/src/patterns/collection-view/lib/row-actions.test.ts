@@ -54,11 +54,13 @@ describe('resolveCollectionViewRowActions', () => {
     expect(ids({ id: 'f1', name: 'One', pinned: false })).toEqual([
       'open',
       'pin',
+      'move',
       'delete',
     ])
     expect(ids({ id: 'f2', name: 'Two', pinned: true })).toEqual([
       'open',
       'unpin',
+      'move',
       'delete',
     ])
   })
@@ -66,13 +68,26 @@ describe('resolveCollectionViewRowActions', () => {
   test('leaves out an action whose when the record fails', () => {
     expect(
       ids({ id: 'f3', name: 'Three', pinned: true, canDelete: false }),
-    ).toEqual(['open', 'unpin'])
+    ).toEqual(['open', 'unpin', 'move'])
   })
 
-  test('never offers a selection-only action or one with choices', () => {
-    const offered = ids({ id: 'f1', name: 'One', pinned: false })
-    expect(offered).not.toContain('archive')
-    expect(offered).not.toContain('move')
+  test('never offers a selection-only action', () => {
+    expect(ids({ id: 'f1', name: 'One', pinned: false })).not.toContain(
+      'archive',
+    )
+  })
+
+  test('carries the choices of an action, labeled, and none for the others', () => {
+    const offered = resolveCollectionViewRowActions(definition, {
+      id: 'f1',
+      name: 'One',
+      pinned: false,
+    })
+    expect(offered.find((action) => action.id === 'move')?.choices).toEqual([
+      { id: 'inbox', label: 'inbox' },
+      { id: 'trash', label: 'trash' },
+    ])
+    expect(offered.find((action) => action.id === 'open')?.choices).toBeNull()
   })
 
   test('carries the tone of an action and none for the others', () => {
@@ -81,7 +96,7 @@ describe('resolveCollectionViewRowActions', () => {
       name: 'One',
       pinned: false,
     }).map((action) => action.tone)
-    expect(tones).toEqual([undefined, undefined, 'destructive'])
+    expect(tones).toEqual([undefined, undefined, undefined, 'destructive'])
   })
 
   test('carries the label, the icon key and whether the extension added it', () => {
@@ -95,12 +110,13 @@ describe('resolveCollectionViewRowActions', () => {
       icon: 'open',
       tone: undefined,
       added: true,
+      choices: null,
     })
   })
 })
 
 describe('collectionViewHasRowActions', () => {
-  test('is true only when an action without choices is offered on the row', () => {
+  test('is true when an action is offered on the row, with choices or not', () => {
     expect(collectionViewHasRowActions(definition)).toBe(true)
     expect(
       collectionViewHasRowActions({
@@ -109,6 +125,12 @@ describe('collectionViewHasRowActions', () => {
           archive: { on: 'selection' },
           move: { on: 'row', choices: ['inbox'] },
         },
+      }),
+    ).toBe(true)
+    expect(
+      collectionViewHasRowActions({
+        ...definition,
+        actions: { archive: { on: 'selection' } },
       }),
     ).toBe(false)
   })

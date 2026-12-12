@@ -3,7 +3,7 @@ import { type ComponentType, type ReactNode, useEffect, useState } from 'react'
 import { expect, waitFor, within } from 'storybook/test'
 
 const collectionSelector =
-  '[data-slot="data-collection"], [data-slot="collection-view-body"]'
+  '[data-slot="data-collection"], [data-slot="collection-content"]'
 const busySelector = 'output[aria-busy="true"]'
 
 const layoutHeaderSelector = {
@@ -101,7 +101,7 @@ export async function expectMountsOnce(
         return node
       })
     : null
-  const frame = canvasElement.querySelector('[data-slot="collection-frame"]')
+  const frame = canvasElement.querySelector('[data-slot="collection"]')
 
   await waitFor(() =>
     expect(collection.querySelectorAll(busySelector).length).toBeGreaterThan(0),
@@ -127,9 +127,9 @@ export async function expectMountsOnce(
     expect(collection.querySelectorAll(busySelector)).toHaveLength(0),
   )
   await expect(canvasElement.querySelector(collectionSelector)).toBe(collection)
-  await expect(
-    canvasElement.querySelector('[data-slot="collection-frame"]'),
-  ).toBe(frame)
+  await expect(canvasElement.querySelector('[data-slot="collection"]')).toBe(
+    frame,
+  )
   if (headerSelector)
     await expect(nodeOf(collection, headerSelector)).toBe(header)
   await expect(columnSpansOf(collection, layoutColumnSelector[mode])).toEqual(

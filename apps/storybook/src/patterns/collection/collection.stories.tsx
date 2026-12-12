@@ -15,7 +15,6 @@ import { MenuItem } from '@tc96/ui/menu'
 import {
   Action,
   type CollectionDataTableViewProps,
-  type CollectionDefinition,
   CollectionFrame,
   CollectionFrameBody,
   CollectionFrameFooter,
@@ -32,8 +31,10 @@ import {
   type CollectionPreferencesChangeDetails,
   CollectionProvider,
   type CollectionRecordChange,
+  type CollectionRecords,
   CollectionSearchField,
   CollectionToolbar,
+  CollectionView,
   DataGridPagination,
   FilterCheckboxSubmenu,
   type FilterCheckboxSubmenuProps,
@@ -72,6 +73,7 @@ import {
   renderItemKanbanCard,
   renderItemRow,
 } from './fixtures/default-collection'
+import { EntriesCollection } from './fixtures/entries'
 
 interface Item {
   id: string
@@ -303,7 +305,7 @@ const meta = {
     toolbar: true,
   },
   argTypes: collectionControlArgTypes,
-  component: metaComponent(CollectionProvider),
+  component: metaComponent(CollectionView),
   parameters: { layout: 'fullscreen' },
   render: (args) => <ItemCollection key={args.layout} {...args} />,
   subcomponents: {
@@ -327,16 +329,68 @@ export default meta
 
 type Story = StoryObj<CollectionStoryArgs>
 
+const entriesCanvas: Story = {
+  decorators: [
+    (Story) => (
+      <div className="mx-auto w-full max-w-[1440px]">
+        <Story />
+      </div>
+    ),
+  ],
+  parameters: {
+    controls: { disable: true },
+    docs: { source: { inlineLimit: 700 } },
+    layout: 'padded',
+  },
+}
+
 export const Default: Story = {
-  parameters: { docs: { source: { inlineLimit: 240 } } },
+  ...entriesCanvas,
+  render: () => <EntriesCollection />,
 }
 
 export const Loading: Story = {
-  args: { loading: true },
+  ...entriesCanvas,
+  render: () => <EntriesCollection pending />,
 }
 
 export const Empty: Story = {
   args: { empty: true },
+  decorators: entriesCanvas.decorators,
+}
+
+// biome-ignore lint/suspicious/noShadowRestrictedNames: the export name is the story id `patterns-collection--error`
+export const Error: Story = {
+  ...entriesCanvas,
+  render: () => <EntriesCollection error />,
+}
+
+export const RowMenuMovesAndDeletes: Story = {
+  ...entriesCanvas,
+  tags: ['!dev', '!autodocs'],
+  render: () => <EntriesCollection />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const title = 'Intimação do processo 0012'
+    const menuOf = () =>
+      canvas.findByRole('button', { name: `Ações de ${title}` })
+    await userEvent.click(await menuOf())
+    for (const name of ['Abrir', 'Editar', 'Mover para', 'Excluir'])
+      await expect(await screen.findByRole('menuitem', { name })).toBeVisible()
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Mover para' }))
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Comercial' }),
+    )
+    await waitFor(() => {
+      const row = canvas.getByText(title).closest('tr')
+      expect(row && within(row).getByText('Comercial')).toBeVisible()
+    })
+    await userEvent.click(await menuOf())
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Excluir' }),
+    )
+    await waitFor(() => expect(canvas.queryByText(title)).toBeNull())
+  },
 }
 
 const anatomyCollection = {
@@ -350,11 +404,11 @@ const anatomyCollection = {
 }
 
 const frameSlots = [
-  'collection-frame',
-  'collection-frame-header',
-  'collection-frame-body',
-  'collection-frame-footer',
-  'collection-frame-overlay',
+  'collection',
+  'collection-header',
+  'collection-body',
+  'collection-footer',
+  'collection-overlay',
   'collection-pagination',
   'collection-pagination-page',
   'list-view',
@@ -428,7 +482,7 @@ export const Anatomy: Story = {
       ).not.toBeNull()
     }
     await expect(
-      canvasElement.querySelector('[data-slot="collection-frame"]'),
+      canvasElement.querySelector('[data-slot="collection"]'),
     ).toHaveAttribute('data-height', 'fill')
     await expect(
       canvas.getByRole('searchbox', { name: 'CollectionSearchField' }),
@@ -499,8 +553,8 @@ export const OverlayFloatsAboveTheFooter: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => <Frame />,
   play: async ({ canvasElement }) => {
-    const footer = layoutRoot(canvasElement, 'collection-frame-footer')
-    const overlay = layoutRoot(canvasElement, 'collection-frame-overlay')
+    const footer = layoutRoot(canvasElement, 'collection-footer')
+    const overlay = layoutRoot(canvasElement, 'collection-overlay')
     const footerBox = footer.getBoundingClientRect()
     const overlayBox = overlay.getBoundingClientRect()
 
@@ -649,7 +703,8 @@ export const ModeTabsSwitchTheLayout: Story = {
     for (const [index, [nextLabel, nextSlot]] of layoutSlots.entries()) {
       if (index === 0) continue
       const [currentLabel, currentSlot] = layoutSlots[index - 1] ?? []
-      if (!(currentLabel && currentSlot)) throw new Error('no previous layout')
+      if (!(currentLabel && currentSlot))
+        throw new globalThis.Error('no previous layout')
 
       await userEvent.click(
         within(canvasElement).getByRole('button', { name: 'Exibição' }),
@@ -669,7 +724,7 @@ export const ModeTabsSwitchTheLayout: Story = {
 
 const layoutRoot = (canvasElement: HTMLElement, slot: string) => {
   const root = canvasElement.querySelector(`[data-slot="${slot}"]`)
-  if (!root) throw new Error(`Missing [data-slot="${slot}"]`)
+  if (!root) throw new globalThis.Error(`Missing [data-slot="${slot}"]`)
   return root
 }
 
@@ -1148,7 +1203,7 @@ export const KanbanOnMoveCardWins: Story = {
   },
 }
 
-const preparedSource: CollectionDefinition<Item> = {
+const preparedSource: CollectionRecords<Item> = {
   getKey: (record) => record.id,
   getLabel: (record) => record.title,
   groupings: [],

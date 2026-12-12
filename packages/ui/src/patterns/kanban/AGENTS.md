@@ -11,6 +11,7 @@ A board of columns of cards, usable alone or mounted by `CollectionLayoutOutlet`
 | `hooks/` | drag and drop, horizontal drag-scroll, the active column |
 | `lib/` | the React-free drag helpers and the board class names (`board-layout.ts`) |
 | `types.ts` | the column, actions, move and color option contracts |
+| `test/` | the JSDOM setup of the server-render test, the kanban's own copy since it stopped importing `collection` (2026-12-11) |
 
 Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`; `components/kanban-card-skeleton.tsx` imports `kanban-card/components/kanban-card` by path. It never imports another layout.
 

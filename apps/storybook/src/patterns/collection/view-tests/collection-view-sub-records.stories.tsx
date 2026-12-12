@@ -92,8 +92,8 @@ function Tasks(props: Omit<TasksProps, 'definition' | 'parts' | 'records'>) {
 const meta = {
   component: Tasks,
   parameters: { layout: 'padded' },
-  tags: ['!autodocs'],
-  title: 'Patterns/CollectionView/SubRecords',
+  tags: ['!dev', '!autodocs'],
+  title: 'Patterns/Collection/Tests/SubRecords',
 } satisfies Meta<typeof Tasks>
 
 export default meta

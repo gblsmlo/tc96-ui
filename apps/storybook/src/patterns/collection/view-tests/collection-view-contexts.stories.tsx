@@ -241,8 +241,8 @@ function UncontrolledLibraryPage() {
 
 const meta = {
   parameters: { layout: 'padded' },
-  tags: ['!autodocs'],
-  title: 'Patterns/CollectionView/Contexts',
+  tags: ['!dev', '!autodocs'],
+  title: 'Patterns/Collection/Tests/Contexts',
 } satisfies Meta
 
 export default meta

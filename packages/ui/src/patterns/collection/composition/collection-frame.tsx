@@ -38,7 +38,7 @@ export function CollectionFrame({
       <div
         className={cn('flex min-h-0 min-w-0 flex-1 flex-col gap-3', className)}
         data-height={height}
-        data-slot="collection-frame"
+        data-slot="collection"
         {...props}
       />
     </CollectionFrameHeightContext.Provider>
@@ -53,7 +53,7 @@ export function CollectionFrameHeader({
   return (
     <div
       className={cn('flex min-w-0 shrink-0 flex-col gap-2', className)}
-      data-slot="collection-frame-header"
+      data-slot="collection-header"
       {...props}
     />
   )
@@ -73,7 +73,7 @@ export function CollectionFrameBody({
         height === 'fill' && 'flex-1',
         className,
       )}
-      data-slot="collection-frame-body"
+      data-slot="collection-body"
       {...props}
     />
   )
@@ -93,7 +93,7 @@ export function CollectionFrameFooter({
         height === 'content' && 'sticky bottom-0 z-10 bg-background',
         className,
       )}
-      data-slot="collection-frame-footer"
+      data-slot="collection-footer"
       {...props}
     />
   )
@@ -111,7 +111,7 @@ export function CollectionFrameOverlay({
         'pointer-events-none absolute inset-x-0 bottom-full z-20 mb-3 flex justify-center px-3',
         className,
       )}
-      data-slot="collection-frame-overlay"
+      data-slot="collection-overlay"
       {...props}
     >
       <div className="pointer-events-auto max-w-full">{children}</div>

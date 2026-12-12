@@ -1,9 +1,9 @@
 'use client'
 
 import { TableCell, TableRow } from '@tc96/ui/table'
-import { CellSkeleton } from '../collection/shared/components/cell-skeleton'
-import { skeletonKeys } from '../collection/shared/lib/skeleton-keys'
-import type { CellSkeletonShape } from '../collection/types/cell-skeleton'
+import { CellSkeleton } from '../layout-shared/components/cell-skeleton'
+import { skeletonKeys } from '../layout-shared/lib/skeleton-keys'
+import type { CellSkeletonShape } from '../layout-shared/types/cell-skeleton'
 import { columnAlignClass } from './data-table-align'
 
 /** Shape of a skeleton row while the table loads, so it keeps the height of a loaded row. */

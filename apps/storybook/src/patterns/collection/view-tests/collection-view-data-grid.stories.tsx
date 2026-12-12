@@ -8,7 +8,7 @@ import {
   defineCollectionParts,
   defineCollectionView,
 } from '@tc96/ui/patterns'
-import { EditableInputCell } from '@tc96/ui/patterns/collection/shared/components/editable-input-cell'
+import { EditableInputCell } from '@tc96/ui/patterns/layout-shared/components/editable-input-cell'
 import { useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 
@@ -214,8 +214,8 @@ function Products(
 const meta = {
   component: Products,
   parameters: { layout: 'padded' },
-  tags: ['!autodocs'],
-  title: 'Patterns/CollectionView/DataGrid',
+  tags: ['!dev', '!autodocs'],
+  title: 'Patterns/Collection/Tests/DataGrid',
 } satisfies Meta<typeof Products>
 
 export default meta

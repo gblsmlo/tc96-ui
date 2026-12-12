@@ -17,7 +17,7 @@ import {
 } from '@tc96/ui/patterns'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
-import { metaComponent } from '../../test-utils/meta-component'
+import { metaComponent } from '../../../test-utils/meta-component'
 import {
   boardParts,
   boardView,
@@ -52,16 +52,13 @@ const meta = {
   component: metaComponent<EntriesViewProps>(CollectionView),
   parameters: { docs: { source: { inlineLimit: 300 } }, layout: 'padded' },
   render: (args) => <CollectionView {...args} />,
-  title: 'Patterns/CollectionView',
+  tags: ['!dev', '!autodocs'],
+  title: 'Patterns/Collection/Tests/View',
 } satisfies Meta<EntriesViewProps>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
-  args: { pageCount: 3, pageSize: 8, total: 24 },
-}
 
 export const Loading: Story = {
   args: { pending: true, records: [] },

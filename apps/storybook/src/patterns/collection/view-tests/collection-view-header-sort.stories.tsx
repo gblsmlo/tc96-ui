@@ -107,8 +107,8 @@ function Campaigns(
 const meta = {
   component: Campaigns,
   parameters: { layout: 'padded' },
-  tags: ['!autodocs'],
-  title: 'Patterns/CollectionView/HeaderSort',
+  tags: ['!dev', '!autodocs'],
+  title: 'Patterns/Collection/Tests/HeaderSort',
 } satisfies Meta<typeof Campaigns>
 
 export default meta

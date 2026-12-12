@@ -23,21 +23,21 @@ import {
 import {
   SelectionActions,
   type SelectionActionsProp,
-} from '../collection/shared/components/selection-actions'
-import { useCollapsedGroups } from '../collection/shared/hooks/use-collapsed-groups'
-import { useEndReached } from '../collection/shared/hooks/use-end-reached'
-import { useLatestCallback } from '../collection/shared/hooks/use-latest-callback'
+} from '../layout-shared/components/selection-actions'
+import { useCollapsedGroups } from '../layout-shared/hooks/use-collapsed-groups'
+import { useEndReached } from '../layout-shared/hooks/use-end-reached'
+import { useLatestCallback } from '../layout-shared/hooks/use-latest-callback'
 import {
   scrollbarInsetStyle,
   useScrollbarInsets,
-} from '../collection/shared/hooks/use-scrollbar-insets'
-import { DEFAULT_END_REACHED_THRESHOLD } from '../collection/shared/lib/end-reached'
-import { isRowReorderActive } from '../collection/shared/lib/row-reorder'
-import { DEFAULT_LOADING_ROWS } from '../collection/shared/lib/skeleton-keys'
+} from '../layout-shared/hooks/use-scrollbar-insets'
+import { DEFAULT_END_REACHED_THRESHOLD } from '../layout-shared/lib/end-reached'
+import { isRowReorderActive } from '../layout-shared/lib/row-reorder'
+import { DEFAULT_LOADING_ROWS } from '../layout-shared/lib/skeleton-keys'
 import type {
   CollectionViewEndReachedProps,
   CollectionViewStatusProps,
-} from '../collection/types/view-status'
+} from '../layout-shared/types/view-status'
 import {
   aggregate,
   type DataTableAggregation,

@@ -61,7 +61,7 @@ packages/ui/src/patterns/[<family>/]<pattern>/
   shared/        components and helpers used by more than one layout or display (collection/shared/components/, shared/lib/)
   display/       independently usable renderers of one pattern (properties)
   hooks/         React hooks (record-dialog/hooks/use-settled-action.ts, kanban/hooks/)
-  lib/           pure functions and class variants (collection/shared/lib/project-collection.ts, kanban/lib/drag-and-drop.ts)
+  lib/           pure functions and class variants (layout-shared/lib/project-collection.ts, kanban/lib/drag-and-drop.ts)
   store/         context, provider and shared state (editable/store/, collection/store/)
   types/         contracts shared across the pattern, with types/index.ts as the barrel; a type used by one file stays next to it
   test/dom.ts    the JSDOM setup of a bun test that cannot run in a browser (collection, wizard); each pattern owns its copy

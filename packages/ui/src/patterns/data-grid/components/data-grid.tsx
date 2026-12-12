@@ -5,19 +5,19 @@
 import type { RowData } from '@tanstack/react-table'
 import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import { type ReactNode, useMemo, useRef } from 'react'
-import { useCollapsedGroups } from '../../collection/shared/hooks/use-collapsed-groups'
-import { useLatestCallback } from '../../collection/shared/hooks/use-latest-callback'
-import { useLoadingRowCount } from '../../collection/shared/hooks/use-loading-row-count'
+import { useCollapsedGroups } from '../../layout-shared/hooks/use-collapsed-groups'
+import { useLatestCallback } from '../../layout-shared/hooks/use-latest-callback'
+import { useLoadingRowCount } from '../../layout-shared/hooks/use-loading-row-count'
 import {
   scrollbarInsetStyle,
   useScrollbarInsets,
-} from '../../collection/shared/hooks/use-scrollbar-insets'
-import { DEFAULT_END_REACHED_THRESHOLD } from '../../collection/shared/lib/end-reached'
-import { isRowReorderActive } from '../../collection/shared/lib/row-reorder'
+} from '../../layout-shared/hooks/use-scrollbar-insets'
+import { DEFAULT_END_REACHED_THRESHOLD } from '../../layout-shared/lib/end-reached'
+import { isRowReorderActive } from '../../layout-shared/lib/row-reorder'
 import type {
   CollectionViewEndReachedProps,
   CollectionViewStatusProps,
-} from '../../collection/types/view-status'
+} from '../../layout-shared/types/view-status'
 import { useColumnLayouts } from '../hooks/use-column-layouts'
 import { useDataGridCellEvents } from '../hooks/use-data-grid-cell-events'
 import { useDataGridCellSelection } from '../hooks/use-data-grid-cell-selection'

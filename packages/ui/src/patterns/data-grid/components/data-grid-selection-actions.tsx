@@ -4,7 +4,7 @@ import type { RowData } from '@tanstack/react-table'
 import {
   SelectionActions,
   type SelectionActionsProp,
-} from '../../collection/shared/components/selection-actions'
+} from '../../layout-shared/components/selection-actions'
 import type { DataGridTable } from '../lib/data-grid-features'
 
 export type DataGridSelectionActionsProp<TData extends RowData> =

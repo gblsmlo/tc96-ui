@@ -8,7 +8,7 @@ import {
 } from '@tc96/ui/lib/vocabulary'
 import type {
   CalendarEventChipTone,
-  CollectionDefinition,
+  CollectionRecords,
 } from '@tc96/ui/patterns'
 
 export type TaskStatus = Extract<
@@ -237,7 +237,7 @@ export const STATUS_TONE: Record<TaskStatus, CalendarEventChipTone> = {
   todo: 'primary',
 }
 
-export const groupings: CollectionDefinition<Task>['groupings'] = [
+export const groupings: CollectionRecords<Task>['groupings'] = [
   {
     getGroupId: (task) => task.status,
     id: 'status',
@@ -274,7 +274,7 @@ export const groupings: CollectionDefinition<Task>['groupings'] = [
 
 export const createCollection = (
   records: readonly Task[],
-): CollectionDefinition<Task> => ({
+): CollectionRecords<Task> => ({
   getKey: (task) => task.id,
   getLabel: (task) => task.title,
   groupings,

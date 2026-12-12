@@ -3,7 +3,7 @@
 'use client'
 
 import { cn } from '@tc96/utils'
-import { CellSkeleton } from '../../collection/shared/components/cell-skeleton'
+import { CellSkeleton } from '../../layout-shared/components/cell-skeleton'
 import type { ColumnLayouts } from '../lib/column-layout'
 import {
   CELL_ALIGN,

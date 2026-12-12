@@ -9,7 +9,7 @@ A flat or grouped list of one collection, usable alone or mounted by `Collection
 | `components/` | `ListView`, `ListGroup`, the `ListRow` parts with `ListRowSelect`, the `ListViewHeader` parts with `ListViewHeaderSelect`, the row skeleton and the memoized item |
 | `index.ts` | the barrel |
 
-Import direction: `components/` → `collection/shared/lib/project-collection.ts`, `interactive-descendants.ts`, `skeleton-keys.ts`, `collection/shared/hooks/use-loading-row-count.ts` and `collection/types/`. It never imports another layout. The folder is `list-view/` because `list/` is the List pattern.
+Import direction: `components/` → `layout-shared/lib/project-collection.ts`, `interactive-descendants.ts`, `skeleton-keys.ts`, `layout-shared/hooks/use-loading-row-count.ts` and `layout-shared/types/`. It never imports another layout. The folder is `list-view/` because `list/` is the List pattern.
 
 ## Dependents
 

@@ -9,7 +9,7 @@ A grid of cards for one collection, usable alone or mounted by `CollectionLayout
 | `components/` | `GalleryView`, the memoized item and the card skeleton |
 | `index.ts` | the barrel |
 
-Import direction: `components/` → `collection/shared/lib/skeleton-keys.ts` and `collection/types/`. It never imports another layout.
+Import direction: `components/` → `layout-shared/lib/skeleton-keys.ts` and `layout-shared/types/`. It never imports another layout.
 
 ## Dependents
 

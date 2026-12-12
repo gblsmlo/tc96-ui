@@ -3,11 +3,11 @@ import { ScrollArea } from '@tc96/ui/scroll-area'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 import { useLayoutEffect, useMemo, useRef } from 'react'
-import { useCollapsedGroups } from '../../../collection/shared/hooks/use-collapsed-groups'
+import { useCollapsedGroups } from '../../../layout-shared/hooks/use-collapsed-groups'
 import type {
   CollectionViewLoadingProps,
   CollectionViewSkeletonProps,
-} from '../../../collection/types/view-status'
+} from '../../../layout-shared/types/view-status'
 import type { KanbanCardSkeletonAnatomy } from '../../components/kanban-card-skeleton'
 import { KanbanColumn } from '../../components/kanban-column'
 import { KanbanColumnSelector } from '../../components/kanban-column-selector'

@@ -1,3 +1,4 @@
+export { projectCollection } from '../../layout-shared/lib/project-collection'
 export type { ActionProps } from './components/collection-action'
 export { Action } from './components/collection-action'
 export type {
@@ -16,4 +17,3 @@ export type { CollectionSearchFieldProps } from './components/collection-search-
 export { CollectionSearchField } from './components/collection-search-field'
 export type { SortRadioSubmenuProps } from './components/collection-sort-submenu'
 export { SortRadioSubmenu } from './components/collection-sort-submenu'
-export { projectCollection } from './lib/project-collection'

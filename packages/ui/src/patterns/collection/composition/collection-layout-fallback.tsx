@@ -89,16 +89,19 @@ import {
   KANBAN_VIEW_CLASS,
 } from '../../kanban/lib/board-layout'
 import type { KanbanColumnData } from '../../kanban/types'
+import { projectCollection } from '../../layout-shared/lib/project-collection'
+import {
+  DEFAULT_LOADING_ROWS,
+  skeletonKeys,
+} from '../../layout-shared/lib/skeleton-keys'
 import { ListRowSkeleton } from '../../list-view/components/list-row-skeleton'
 import type { ListViewProps } from '../../list-view/components/list-view'
-import { projectCollection } from '../shared/lib/project-collection'
-import { DEFAULT_LOADING_ROWS, skeletonKeys } from '../shared/lib/skeleton-keys'
 import { useCollectionLoadingLabel } from '../store/collection-loading-label'
 import { useCollectionPreferences } from '../store/collection-provider'
 import type {
-  CollectionDefinition,
   CollectionGroup,
   CollectionGroupingId,
+  CollectionRecords,
 } from '../types/collection'
 import {
   createKanbanColumns,
@@ -155,7 +158,7 @@ type FallbackCalendarProps<TRecord> = Pick<
 
 interface CollectionLayoutFallbackProps<TRecord extends RowData> {
   calendar?: FallbackCalendarProps<TRecord>
-  collection?: CollectionDefinition<TRecord>
+  collection?: CollectionRecords<TRecord>
   datagrid?: FallbackDataGridProps<TRecord>
   datatable?: Pick<
     DataTableProps<TRecord>,
@@ -386,7 +389,7 @@ function DataGridFallback<TRecord extends RowData>({
 }
 
 function fallbackKanbanColumns<TRecord>(
-  collection: CollectionDefinition<TRecord> | undefined,
+  collection: CollectionRecords<TRecord> | undefined,
   groups: readonly CollectionGroup<TRecord>[] | undefined,
   groupBy: CollectionGroupingId | null,
   getColumnState: KanbanColumnStateGetter<TRecord> | undefined,
