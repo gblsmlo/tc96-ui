@@ -275,6 +275,24 @@ const headerTexts = (canvasElement: HTMLElement) =>
     .queryAllByRole('columnheader')
     .map((header) => header.textContent?.trim())
 
+const expectExtendedSort = async (canvasElement: HTMLElement) => {
+  await expect(await rowTitles(canvasElement)).toEqual(
+    titlesBy({ id: 'amount', direction: 'desc' }),
+  )
+  await expect(headerTexts(canvasElement)).not.toContain('Caso ou processo')
+  await expect(headerTexts(canvasElement)).toContain('Valor')
+
+  const menu = await openDisplayMenu(canvasElement)
+  await expect(sortTrigger(menu)).toHaveAccessibleName('Ordenação Valor')
+  await expect(
+    menu.getByRole('menuitemcheckbox', { name: 'Ordem decrescente' }),
+  ).toBeChecked()
+  await expect(
+    filteredBy(menu).getByRole('menuitem', { name: 'Cliente Todos' }),
+  ).toBeVisible()
+  return menu
+}
+
 export const ExtendedDefinition: Story = {
   argTypes: { context: { control: false } },
   args: {
@@ -308,20 +326,15 @@ export const ExtendedDefinition: Story = {
     )
   },
   play: async ({ canvasElement }) => {
-    await expect(await rowTitles(canvasElement)).toEqual(
-      titlesBy({ id: 'amount', direction: 'desc' }),
-    )
-    await expect(headerTexts(canvasElement)).not.toContain('Caso ou processo')
-    await expect(headerTexts(canvasElement)).toContain('Valor')
+    await expectExtendedSort(canvasElement)
+    await closeMenus()
+  },
+}
 
-    const menu = await openDisplayMenu(canvasElement)
-    await expect(sortTrigger(menu)).toHaveAccessibleName('Ordenação Valor')
-    await expect(
-      menu.getByRole('menuitemcheckbox', { name: 'Ordem decrescente' }),
-    ).toBeChecked()
-    await expect(
-      filteredBy(menu).getByRole('menuitem', { name: 'Cliente Todos' }),
-    ).toBeVisible()
+export const ExtendedDefinitionReorders: Story = {
+  ...ExtendedDefinition,
+  play: async ({ canvasElement }) => {
+    const menu = await expectExtendedSort(canvasElement)
     await userEvent.click(
       menu.getByRole('menuitemcheckbox', { name: 'Ordem decrescente' }),
     )
@@ -344,6 +357,7 @@ export const ExtendedDefinition: Story = {
       ),
     )
   },
+  tags: ['!dev', '!autodocs'],
 }
 
 const extendedPerContext: Record<
