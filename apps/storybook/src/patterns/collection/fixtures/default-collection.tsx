@@ -13,7 +13,6 @@ import {
 import {
   CalendarEventChip,
   CalendarEventChipTitle,
-  type CollectionCalendarViewProps,
   type CollectionLayout,
   type CollectionRecords,
   type DataGridColumnDef,
@@ -28,6 +27,7 @@ import {
   ListRowTitle,
   type ViewSettingsMode,
 } from '@tc96/ui/patterns'
+import type { CollectionCalendarViewProps } from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
 
 export const itemStatusOptions = createStatusOptions([
   'todo',

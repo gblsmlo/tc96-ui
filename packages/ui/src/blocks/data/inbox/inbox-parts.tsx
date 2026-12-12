@@ -8,9 +8,9 @@ import {
   TrayIcon,
 } from '@phosphor-icons/react'
 import {
-  type CollectionViewIcon,
+  type CollectionIcon,
   defineCollectionParts,
-} from '@tc96/ui/patterns/collection-view/parts'
+} from '@tc96/ui/patterns/collection/parts'
 import {
   InboxAreaCell,
   InboxDueCell,
@@ -20,8 +20,8 @@ import {
   InboxReasonCell,
   InboxReceivedCell,
 } from './inbox-cells'
+import { inboxDefinition } from './inbox-definition'
 import { inboxDueToneClasses } from './inbox-options'
-import { inboxView } from './inbox-view'
 import type { InboxCategory, InboxPartsOptions } from './types'
 
 export const inboxCategoryIcons = {
@@ -30,12 +30,12 @@ export const inboxCategoryIcons = {
   deadlines: CalendarDotsIcon,
   monitoring: PulseIcon,
   tasks: ListChecksIcon,
-} as const satisfies Record<InboxCategory | 'all', CollectionViewIcon>
+} as const satisfies Record<InboxCategory | 'all', CollectionIcon>
 
 export const inboxParts = defineCollectionParts<
-  typeof inboxView,
+  typeof inboxDefinition,
   InboxPartsOptions
->(inboxView, {
+>(inboxDefinition, {
   cells: {
     read: InboxReadCell,
     entry: InboxEntryCell,

@@ -11,7 +11,6 @@ for (const path of [
   'checklist',
   'collection',
   'collection-toolbar',
-  'collection-view',
   'data-grid',
   'data-table',
   'editable',

@@ -10,15 +10,15 @@ import {
 } from '@phosphor-icons/react'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
-import type { CollectionViewCellProps } from '@tc96/ui/patterns/collection-view/parts'
+import type { CollectionCellProps } from '@tc96/ui/patterns/collection/parts'
 import { cn } from '@tc96/utils'
 import type { ComponentType } from 'react'
 import {
   DataSelect,
   dataSelectOptions,
 } from '../shared/properties/data-properties'
+import type { marketingDefinition } from './marketing-definition'
 import { marketingStatuses } from './marketing-options'
-import type { marketingView } from './marketing-view'
 import { buildSparklinePath } from './sparkline'
 import type {
   MarketingChannel,
@@ -28,8 +28,8 @@ import type {
 } from './types'
 
 /** The props every cell of `marketingParts` receives. */
-export type MarketingCellProps = CollectionViewCellProps<
-  typeof marketingView,
+export type MarketingCellProps = CollectionCellProps<
+  typeof marketingDefinition,
   MarketingPartsOptions
 >
 

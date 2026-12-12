@@ -8,34 +8,37 @@ import {
 } from '@phosphor-icons/react'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import { propertyIcons } from '@tc96/ui/lib/vocabulary'
-import { CollectionSearchField } from '@tc96/ui/patterns/collection/shared/components/collection-search-field'
 import type {
-  CollectionViewCellProps,
-  CollectionViewRecordProps,
-  CollectionViewSlotProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionCellProps,
+  CollectionRecordProps,
+  CollectionSlotProps,
+} from '@tc96/ui/patterns/collection/parts'
+import { CollectionSearchField } from '@tc96/ui/patterns/collection/shared/components/collection-search-field'
 import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
 import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
 import { DataCollectionListRow } from '../shared/collection/data-collection-record-parts'
-import type { crmCompaniesView, crmPeopleView } from './crm-contacts-view'
+import type {
+  crmCompaniesDefinition,
+  crmPeopleDefinition,
+} from './crm-contacts-definition'
 import type { CrmContactsPartsOptions } from './types'
 
-type PeopleCellProps = CollectionViewCellProps<
-  typeof crmPeopleView,
+type PeopleCellProps = CollectionCellProps<
+  typeof crmPeopleDefinition,
   CrmContactsPartsOptions
 >
-type CompaniesCellProps = CollectionViewCellProps<
-  typeof crmCompaniesView,
+type CompaniesCellProps = CollectionCellProps<
+  typeof crmCompaniesDefinition,
   CrmContactsPartsOptions
 >
 type ContactCellProps = CompaniesCellProps | PeopleCellProps
-type PeopleRecordProps = CollectionViewRecordProps<
-  typeof crmPeopleView,
+type PeopleRecordProps = CollectionRecordProps<
+  typeof crmPeopleDefinition,
   CrmContactsPartsOptions
 >
-type CompaniesRecordProps = CollectionViewRecordProps<
-  typeof crmCompaniesView,
+type CompaniesRecordProps = CollectionRecordProps<
+  typeof crmCompaniesDefinition,
   CrmContactsPartsOptions
 >
 
@@ -229,8 +232,8 @@ export function CrmContactsSearch({
   report,
   texts,
 }:
-  | CollectionViewSlotProps<typeof crmCompaniesView, CrmContactsPartsOptions>
-  | CollectionViewSlotProps<typeof crmPeopleView, CrmContactsPartsOptions>) {
+  | CollectionSlotProps<typeof crmCompaniesDefinition, CrmContactsPartsOptions>
+  | CollectionSlotProps<typeof crmPeopleDefinition, CrmContactsPartsOptions>) {
   if (options.search === undefined) return null
   return (
     <CollectionSearchField

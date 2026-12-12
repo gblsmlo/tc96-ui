@@ -1,5 +1,4 @@
 import {
-  Action,
   CollectionSearchField,
   CollectionToolbar,
   CollectionToolbarDescription,
@@ -7,6 +6,7 @@ import {
   type CollectionToolbarProps,
   CollectionToolbarTitle,
 } from '@tc96/ui/patterns'
+import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
 import { useState } from 'react'
 import { Slot } from '../../test-utils/anatomy-slot'
 import type { CollectionToolbarControls } from './collection-toolbar-controls.ts'

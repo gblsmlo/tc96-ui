@@ -8,9 +8,9 @@ import {
   CalendarEventChipTitle,
 } from '@tc96/ui/patterns/calendar/composition/calendar-event-chip/calendar-event-chip'
 import type {
-  CollectionViewCalendarRecordProps,
-  CollectionViewRecordProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionCalendarRecordProps,
+  CollectionRecordProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { DataCollectionListRow } from '../shared/collection/data-collection-record-parts'
 import {
   AgendaCancelCell,
@@ -21,8 +21,8 @@ import {
   agendaCanCancel,
   agendaWhenOf,
 } from './agenda-cells'
+import type { agendaDefinition } from './agenda-definition'
 import { agendaChipTones } from './agenda-options'
-import type { agendaView } from './agenda-view'
 import type { AgendaPartsOptions } from './types'
 
 const openLabelOf = ({ record, texts }: AgendaCellProps) =>
@@ -30,7 +30,7 @@ const openLabelOf = ({ record, texts }: AgendaCellProps) =>
 
 /** An entry as a list row: the title that opens it, when it happens, its kind, modality and owner, and Cancelar. */
 export function AgendaListRow(
-  props: CollectionViewRecordProps<typeof agendaView, AgendaPartsOptions>,
+  props: CollectionRecordProps<typeof agendaDefinition, AgendaPartsOptions>,
 ) {
   const { record, report } = props
   return (
@@ -65,8 +65,8 @@ export function AgendaListRow(
 
 /** One piece of an entry on the calendar: a block in the time grid, a chip in the all-day strip or the month, toned by kind. */
 export function AgendaCalendarChip(
-  props: CollectionViewCalendarRecordProps<
-    typeof agendaView,
+  props: CollectionCalendarRecordProps<
+    typeof agendaDefinition,
     AgendaPartsOptions
   >,
 ) {

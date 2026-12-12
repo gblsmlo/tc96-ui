@@ -47,14 +47,13 @@ export type {
   KanbanColumnOption,
 } from '../kanban/types'
 export { projectCollection } from '../layout-shared/lib/project-collection'
+export * from './core-definition'
 export type {
-  CollectionDefinition,
   CollectionGroup,
   CollectionGroupingDimension,
   CollectionGroupingId,
   CollectionLayout,
   CollectionOption,
-  CollectionPreferences,
   CollectionRecordChange,
   CollectionRecords,
 } from './types/collection'

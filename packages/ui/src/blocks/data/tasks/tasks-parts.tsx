@@ -1,7 +1,7 @@
 'use client'
 
 import { CheckCircleIcon, TrashIcon } from '@phosphor-icons/react'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
 import {
   TasksAssigneesCell,
   TasksDueCell,
@@ -11,14 +11,14 @@ import {
   TasksTitleCell,
   TasksUpdatedCell,
 } from './tasks-cells'
+import { tasksDefinition } from './tasks-definition'
 import { TasksKanbanCard, TasksListRow } from './tasks-records'
-import { tasksView } from './tasks-view'
 import type { TasksPartsOptions } from './types'
 
 export const tasksParts = defineCollectionParts<
-  typeof tasksView,
+  typeof tasksDefinition,
   TasksPartsOptions
->(tasksView, {
+>(tasksDefinition, {
   cells: {
     title: TasksTitleCell,
     tags: TasksTagsCell,

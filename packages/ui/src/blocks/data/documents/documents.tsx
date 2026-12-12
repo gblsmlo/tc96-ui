@@ -1,29 +1,29 @@
 'use client'
 
-import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
-import type { CollectionViewInput } from '@tc96/ui/patterns/collection-view/core'
+import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
+import type { CollectionDefinition } from '@tc96/ui/patterns/collection/core'
 import type {
-  CollectionViewParts,
-  CollectionViewProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionParts,
+  CollectionProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { cn } from '@tc96/utils'
 import { type ReactNode, useMemo } from 'react'
+import { documentsDefinition } from './documents-definition'
 import { documentsRowOf } from './documents-options'
 import { documentsParts } from './documents-parts'
 import { DocumentsPinned } from './documents-pinned'
-import { documentsView } from './documents-view'
 import type { DocumentsPartsOptions, DocumentsRecord } from './types'
 
 export type DocumentsProps<
-  D extends CollectionViewInput = typeof documentsView,
+  D extends CollectionDefinition = typeof documentsDefinition,
 > = Omit<
-  CollectionViewProps<D, DocumentsPartsOptions>,
+  CollectionProps<D, DocumentsPartsOptions>,
   'definition' | 'parts' | 'records'
 > & {
-  /** Overrides the default `documentsView` definition, typically produced with `extendCollectionView`. */
+  /** Overrides the default `documentsDefinition` definition, typically produced with `extendCollection`. */
   definition?: D
   /** Overrides the default `documentsParts` map, typically produced with `defineCollectionParts`. */
-  parts?: CollectionViewParts<NoInfer<D>, DocumentsPartsOptions>
+  parts?: CollectionParts<NoInfer<D>, DocumentsPartsOptions>
   /** The page to show, already filtered, sorted and paginated; the block adds the fields `documentsRowOf` derives before rendering. */
   records: readonly DocumentsRecord[]
   /** The pinned records of the strip above the collection, whatever the page shows; the strip hides while the first load runs and after an error. */
@@ -32,9 +32,9 @@ export type DocumentsProps<
 
 const noRecords: readonly DocumentsRecord[] = []
 
-/** Notes, pages, weblinks and files built on `CollectionView`, using `documentsView` and `documentsParts` by default, with the strip of `pinnedRecords` above the records. Controlled: it never uploads, filters, sorts or pages records; every gesture reaches `onStateChange` or `onAction`. */
+/** Notes, pages, weblinks and files built on `Collection`, using `documentsDefinition` and `documentsParts` by default, with the strip of `pinnedRecords` above the records. Controlled: it never uploads, filters, sorts or pages records; every gesture reaches `onStateChange` or `onAction`. */
 export function Documents<
-  const D extends CollectionViewInput = typeof documentsView,
+  const D extends CollectionDefinition = typeof documentsDefinition,
 >(props: DocumentsProps<D>): ReactNode {
   const {
     catalogs,
@@ -48,8 +48,8 @@ export function Documents<
     records,
     slots,
     ...rest
-  } = props as unknown as DocumentsProps<typeof documentsView>
-  const activeDefinition = definition ?? documentsView
+  } = props as unknown as DocumentsProps<typeof documentsDefinition>
+  const activeDefinition = definition ?? documentsDefinition
   const { labels, texts } = activeDefinition
   const rows = useMemo(() => records.map(documentsRowOf), [records])
   const groupCatalogs = useMemo(
@@ -90,9 +90,9 @@ export function Documents<
         </>
       ),
     },
-  } as unknown as CollectionViewProps<
-    typeof documentsView,
+  } as unknown as CollectionProps<
+    typeof documentsDefinition,
     DocumentsPartsOptions
   >
-  return <CollectionView {...mounted} />
+  return <Collection {...mounted} />
 }

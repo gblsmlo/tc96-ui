@@ -1,18 +1,18 @@
 'use client'
 
-import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
-import type { CollectionViewInput } from '@tc96/ui/patterns/collection-view/core'
+import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
+import type { CollectionDefinition } from '@tc96/ui/patterns/collection/core'
 import type {
-  CollectionViewParts,
-  CollectionViewProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionParts,
+  CollectionProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { type ReactNode, useMemo } from 'react'
 import { sortByRegion } from './region-summary'
 import { createRevenueFormat } from './revenue-format'
 import { revenueParts } from './revenue-parts'
-import type { revenueRegionsView } from './revenue-regions-view'
+import type { revenueRegionsDefinition } from './revenue-regions-definition'
+import type { revenueRenewalsDefinition } from './revenue-renewals-definition'
 import { revenueRenewalsStages } from './revenue-renewals-options'
-import type { revenueRenewalsView } from './revenue-renewals-view'
 import { revenueViews } from './revenue-views'
 import type {
   RevenueRegion,
@@ -30,25 +30,25 @@ type RevenueViews = typeof revenueViews
 type RevenueContext = keyof RevenueViews
 
 type RevenueDefinitionOf<
-  D extends CollectionViewInput | undefined,
+  D extends CollectionDefinition | undefined,
   K extends RevenueContext,
-> = D extends CollectionViewInput ? D : RevenueViews[K]
+> = D extends CollectionDefinition ? D : RevenueViews[K]
 
 type RevenueContextProps<
   K extends RevenueContext,
-  D extends CollectionViewInput,
+  D extends CollectionDefinition,
   TOptions,
   TRecord,
 > = Omit<
-  CollectionViewProps<D, TOptions>,
+  CollectionProps<D, TOptions>,
   'catalogs' | 'definition' | 'parts' | 'records'
 > & {
   /** The screen: `renewals` is the renewals review with condition chips, saved views and bulk actions on the selected renewals; `regions` is the revenue book grouped by region with each region's subtotals on its group row. */
   context: K
-  /** Overrides the context's definition, typically produced with `extendCollectionView`. */
+  /** Overrides the context's definition, typically produced with `extendCollection`. */
   definition?: D
   /** Overrides the context's parts map, typically produced with `defineCollectionParts`. */
-  parts?: CollectionViewParts<NoInfer<D>, TOptions>
+  parts?: CollectionParts<NoInfer<D>, TOptions>
   /** The page to show, already filtered, sorted and paginated. A row opens (reports `open`) only when its record sets `openable`. */
   records: readonly TRecord[]
   /** ISO currency code of the amounts; `BRL` by default. */
@@ -56,7 +56,7 @@ type RevenueContextProps<
 }
 
 export type RevenueRenewalsProps<
-  D extends CollectionViewInput = typeof revenueRenewalsView,
+  D extends CollectionDefinition = typeof revenueRenewalsDefinition,
 > = RevenueContextProps<
   'renewals',
   D,
@@ -70,7 +70,7 @@ export type RevenueRenewalsProps<
 }
 
 export type RevenueRegionsProps<
-  D extends CollectionViewInput = typeof revenueRegionsView,
+  D extends CollectionDefinition = typeof revenueRegionsDefinition,
 > = RevenueContextProps<
   'regions',
   D,
@@ -84,7 +84,7 @@ export type RevenueRegionsProps<
 }
 
 export type RevenueProps<
-  D extends CollectionViewInput | undefined = undefined,
+  D extends CollectionDefinition | undefined = undefined,
 > =
   | RevenueRegionsProps<RevenueDefinitionOf<D, 'regions'>>
   | RevenueRenewalsProps<RevenueDefinitionOf<D, 'renewals'>>
@@ -154,7 +154,7 @@ function RevenueRenewals({
     [base, conditions, currency, locale, owners, showsConditions],
   )
   return (
-    <CollectionView
+    <Collection
       key={context}
       {...rest}
       catalogs={catalogs}
@@ -211,7 +211,7 @@ function RevenueRegions({
     [base, collapsible, currency, exportable, locale, regions, search],
   )
   return (
-    <CollectionView
+    <Collection
       key={context}
       {...rest}
       catalogs={catalogs}
@@ -226,7 +226,7 @@ function RevenueRegions({
 }
 
 /**
- * The one revenue block, built on `CollectionView` with one definition and one
+ * The one revenue block, built on `Collection` with one definition and one
  * parts map per `context` (`revenueViews` and `revenueParts`); changing
  * `context` mounts the screen anew. `renewals` is the renewals review: condition
  * chips, saved views, sort, density, columns and Atribuir responsável or Mover
@@ -238,7 +238,7 @@ function RevenueRegions({
  * tudo with `onAction` and `state`.
  */
 export function Revenue<
-  const D extends CollectionViewInput | undefined = undefined,
+  const D extends CollectionDefinition | undefined = undefined,
 >(props: RevenueProps<D>): ReactNode {
   const loose = props as unknown as RevenueProps
   switch (loose.context) {

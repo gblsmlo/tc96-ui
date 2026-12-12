@@ -11,9 +11,9 @@ import { getInitials } from '@tc96/ui/helpers/initials'
 import { Input } from '@tc96/ui/input'
 import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type {
-  CollectionViewCellProps,
-  CollectionViewSlotProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionCellProps,
+  CollectionSlotProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import { cn } from '@tc96/utils'
 import {
@@ -27,7 +27,7 @@ import {
 } from '../shared/properties/data-properties'
 import type { DataOptionAppearance } from '../shared/properties/types'
 import { supportTicketsQueues, supportTicketsStatuses } from './options'
-import type { supportTicketsView } from './support-tickets-view'
+import type { supportTicketsDefinition } from './support-tickets-definition'
 import type {
   SupportQueue,
   SupportSlaTone,
@@ -36,13 +36,13 @@ import type {
 } from './types'
 
 /** The props every cell of `supportTicketsParts` receives. */
-export type SupportTicketCellProps = CollectionViewCellProps<
-  typeof supportTicketsView,
+export type SupportTicketCellProps = CollectionCellProps<
+  typeof supportTicketsDefinition,
   SupportTicketsPartsOptions
 >
 
-type SupportTicketsSlotProps = CollectionViewSlotProps<
-  typeof supportTicketsView,
+type SupportTicketsSlotProps = CollectionSlotProps<
+  typeof supportTicketsDefinition,
   SupportTicketsPartsOptions
 >
 

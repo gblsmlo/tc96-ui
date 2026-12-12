@@ -75,7 +75,7 @@ export interface SupportRule {
   readonly openable?: boolean
 }
 
-/** A rule as `supportRulesView` lists it: `position` is its place in the evaluation order, starting at 1. */
+/** A rule as `supportRulesDefinition` lists it: `position` is its place in the evaluation order, starting at 1. */
 export interface SupportRuleRow extends SupportRule {
   readonly position: number
 }

@@ -13,9 +13,6 @@ export type {
 } from '../../layout-shared/types/collection-records'
 export type { CollectionDensity, CollectionLayout } from './layout'
 
-/** @deprecated Renamed to `CollectionRecords`; the name `CollectionDefinition` passes to the collection definition (`.specs/collection/design.md`, section 4). */
-export type CollectionDefinition<TRecord = unknown> = CollectionRecords<TRecord>
-
 export interface CollectionPreferences {
   /** `null` é a coleção sem agrupamento, que a Lista e o DataGrid sabem renderizar. */
   groupBy: CollectionGroupingId | null

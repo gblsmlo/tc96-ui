@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from '@tc96/ui/card'
 import { IconFrame } from '@tc96/ui/icon-frame'
-import type { CollectionViewRecordRenderer } from '@tc96/ui/patterns/collection-view/parts'
+import type { CollectionRecordRenderer } from '@tc96/ui/patterns/collection/parts'
 import { DataCollectionCaption } from '../shared/collection/data-collection-record-parts'
 import {
   DocumentsCreatedByCell,
@@ -19,7 +19,7 @@ import {
   DocumentsUploadState,
   documentsUploadOf,
 } from './documents-cells'
-import type { documentsView } from './documents-view'
+import type { documentsDefinition } from './documents-definition'
 import type { DocumentsPartsOptions, DocumentsRecord } from './types'
 
 const detailOf = (record: DocumentsRecord): string | null | undefined => {
@@ -29,8 +29,8 @@ const detailOf = (record: DocumentsRecord): string | null | undefined => {
 }
 
 /** Renders a `Documents` record as a gallery card: preview, title that opens it, row menu, caption and creator or upload state. */
-export const DocumentsCard: CollectionViewRecordRenderer<
-  typeof documentsView,
+export const DocumentsCard: CollectionRecordRenderer<
+  typeof documentsDefinition,
   DocumentsPartsOptions
 > = (props) => {
   const { record, report, rowMenu, texts } = props

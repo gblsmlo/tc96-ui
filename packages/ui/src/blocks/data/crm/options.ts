@@ -82,7 +82,7 @@ export interface CrmLeadsCatalogInput {
   readonly tags: readonly CrmLeadsOption[]
 }
 
-/** The catalogs `crmLeadsView` names. The filters and the bulk actions offer the active stages and every owner; the board draws a column per active stage, per inactive stage that still holds a lead, and per owner or origin that holds one. */
+/** The catalogs `crmLeadsDefinition` names. The filters and the bulk actions offer the active stages and every owner; the board draws a column per active stage, per inactive stage that still holds a lead, and per owner or origin that holds one. */
 export function crmLeadsCatalogsOf({
   leads,
   origins,

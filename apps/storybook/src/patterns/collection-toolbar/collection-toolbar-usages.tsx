@@ -29,7 +29,6 @@ import {
   MenuTrigger,
 } from '@tc96/ui/menu'
 import {
-  Action,
   addCalendarDays,
   type CalendarDate,
   type CalendarViewMode,
@@ -46,6 +45,7 @@ import {
   ViewSettingsSection,
   ViewSettingsSubmenu,
 } from '@tc96/ui/patterns'
+import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
 import { Text } from '@tc96/ui/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/toggle-group'
 import { ToolbarButton } from '@tc96/ui/toolbar'

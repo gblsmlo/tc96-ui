@@ -10,7 +10,7 @@ export {
   projectsQueueParts,
   projectsTasksParts,
 } from './projects-parts'
-export { projectsQueueView } from './projects-queue-view'
-export { projectsTasksView } from './projects-tasks-view'
+export { projectsQueueDefinition } from './projects-queue-definition'
+export { projectsTasksDefinition } from './projects-tasks-definition'
 export { projectsViews } from './projects-views'
 export type * from './types'

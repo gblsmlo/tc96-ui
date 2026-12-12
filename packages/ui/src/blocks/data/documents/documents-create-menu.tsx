@@ -15,11 +15,11 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from '@tc96/ui/menu'
-import type { CollectionViewSlotProps } from '@tc96/ui/patterns/collection-view/parts'
+import type { CollectionSlotProps } from '@tc96/ui/patterns/collection/parts'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import { useRef } from 'react'
+import type { documentsDefinition } from './documents-definition'
 import { documentsCreateOptions } from './documents-options'
-import type { documentsView } from './documents-view'
 import type { DocumentsCreateOption, DocumentsPartsOptions } from './types'
 
 const createIcons = {
@@ -34,7 +34,7 @@ export function DocumentsCreateMenu({
   report,
   texts,
 }: Readonly<
-  CollectionViewSlotProps<typeof documentsView, DocumentsPartsOptions>
+  CollectionSlotProps<typeof documentsDefinition, DocumentsPartsOptions>
 >) {
   const input = useRef<HTMLInputElement>(null)
 

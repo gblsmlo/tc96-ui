@@ -24,11 +24,11 @@ import {
   propertyToneClassName,
   propertyToneColor,
 } from '@tc96/ui/lib/property-tone'
-import type { CollectionViewTextsOf } from '@tc96/ui/patterns/collection-view/core'
+import type { CollectionTextsOf } from '@tc96/ui/patterns/collection/core'
 import type {
-  CollectionViewCell,
-  CollectionViewCellProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionCell,
+  CollectionCellProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { Progress } from '@tc96/ui/progress'
 import { cn } from '@tc96/utils'
 import {
@@ -36,8 +36,8 @@ import {
   DataOwner,
   DataSelect,
 } from '../shared/properties/data-properties'
+import type { documentsDefinition } from './documents-definition'
 import { documentsAccesses, documentsTypes } from './documents-options'
-import type { documentsView } from './documents-view'
 import type {
   DocumentsAccess,
   DocumentsPartsOptions,
@@ -46,15 +46,15 @@ import type {
   DocumentsUpload,
 } from './types'
 
-type DocumentsCell = CollectionViewCell<
-  typeof documentsView,
+type DocumentsCell = CollectionCell<
+  typeof documentsDefinition,
   DocumentsPartsOptions
 >
 
-export type DocumentsTexts = CollectionViewTextsOf<typeof documentsView>
+export type DocumentsTexts = CollectionTextsOf<typeof documentsDefinition>
 
-export type DocumentsLabels = CollectionViewCellProps<
-  typeof documentsView
+export type DocumentsLabels = CollectionCellProps<
+  typeof documentsDefinition
 >['labels']
 
 const typeIcons: Record<DocumentsType, Icon> = {

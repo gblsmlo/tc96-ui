@@ -1,6 +1,4 @@
 export { projectCollection } from '../../layout-shared/lib/project-collection'
-export type { ActionProps } from './components/collection-action'
-export { Action } from './components/collection-action'
 export type {
   FilterCheckboxGroup,
   FilterCheckboxOption,

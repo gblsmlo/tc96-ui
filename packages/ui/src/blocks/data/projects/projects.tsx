@@ -1,14 +1,14 @@
 'use client'
 
-import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
+import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
 import {
-  type CollectionViewInput,
-  initialCollectionViewState,
-} from '@tc96/ui/patterns/collection-view/core'
+  type CollectionDefinition,
+  initialCollectionState,
+} from '@tc96/ui/patterns/collection/core'
 import type {
-  CollectionViewParts,
-  CollectionViewProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionParts,
+  CollectionProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { type ReactNode, useMemo, useState } from 'react'
 import {
   projectsNoChoice,
@@ -16,8 +16,8 @@ import {
   projectsTasksRowOf,
 } from './options'
 import { projectsParts } from './projects-parts'
-import type { projectsQueueView } from './projects-queue-view'
-import type { projectsTasksView } from './projects-tasks-view'
+import type { projectsQueueDefinition } from './projects-queue-definition'
+import type { projectsTasksDefinition } from './projects-tasks-definition'
 import { projectsViews } from './projects-views'
 import type {
   ProjectsQueuePartsOptions,
@@ -34,31 +34,28 @@ type ProjectsViews = typeof projectsViews
 type ProjectsContext = keyof ProjectsViews
 
 type ProjectsDefinitionOf<
-  D extends CollectionViewInput | undefined,
+  D extends CollectionDefinition | undefined,
   K extends ProjectsContext,
-> = D extends CollectionViewInput ? D : ProjectsViews[K]
+> = D extends CollectionDefinition ? D : ProjectsViews[K]
 
 type ProjectsContextProps<
   K extends ProjectsContext,
-  D extends CollectionViewInput,
+  D extends CollectionDefinition,
   TOptions,
   TRecord,
-> = Omit<
-  CollectionViewProps<D, TOptions>,
-  'definition' | 'parts' | 'records'
-> & {
+> = Omit<CollectionProps<D, TOptions>, 'definition' | 'parts' | 'records'> & {
   /** The screen: `queue` is the task queue whose tasks expand into sub-tasks, `tasks` is the team's task collection as a Tabela or a Kanban. */
   context: K
-  /** Overrides the context's definition, typically produced with `extendCollectionView`. */
+  /** Overrides the context's definition, typically produced with `extendCollection`. */
   definition?: D
   /** Overrides the context's parts map, typically produced with `defineCollectionParts`. */
-  parts?: CollectionViewParts<NoInfer<D>, TOptions>
+  parts?: CollectionParts<NoInfer<D>, TOptions>
   /** The page to show, already filtered, sorted and paginated. */
   records: readonly TRecord[]
 }
 
 export type ProjectsQueueProps<
-  D extends CollectionViewInput = typeof projectsQueueView,
+  D extends CollectionDefinition = typeof projectsQueueDefinition,
 > = ProjectsContextProps<
   'queue',
   D,
@@ -74,7 +71,7 @@ export type ProjectsQueueProps<
 }
 
 export type ProjectsTasksProps<
-  D extends CollectionViewInput = typeof projectsTasksView,
+  D extends CollectionDefinition = typeof projectsTasksDefinition,
 > = ProjectsContextProps<
   'tasks',
   D,
@@ -86,18 +83,18 @@ export type ProjectsTasksProps<
 }
 
 export type ProjectsProps<
-  D extends CollectionViewInput | undefined = undefined,
+  D extends CollectionDefinition | undefined = undefined,
 > =
   | ProjectsQueueProps<ProjectsDefinitionOf<D, 'queue'>>
   | ProjectsTasksProps<ProjectsDefinitionOf<D, 'tasks'>>
 
-type QueueMounted = CollectionViewProps<
-  typeof projectsQueueView,
+type QueueMounted = CollectionProps<
+  typeof projectsQueueDefinition,
   ProjectsQueuePartsOptions
 >
 
-type TasksMounted = CollectionViewProps<
-  typeof projectsTasksView,
+type TasksMounted = CollectionProps<
+  typeof projectsTasksDefinition,
   ProjectsTasksPartsOptions
 >
 
@@ -143,7 +140,7 @@ function ProjectsQueue({
     parts: mountedParts,
     records,
   } as unknown as QueueMounted
-  return <CollectionView key={context} {...mounted} />
+  return <Collection key={context} {...mounted} />
 }
 
 function ProjectsTasks({
@@ -162,7 +159,7 @@ function ProjectsTasks({
   const activeDefinition = definition ?? projectsViews.tasks
   const { priorities, unassigned } = activeDefinition.texts
   const [shownState, setShownState] = useState(() => ({
-    ...initialCollectionViewState(activeDefinition),
+    ...initialCollectionState(activeDefinition),
     ...defaultState,
   }))
   const { groupBy, layout } = state ?? shownState
@@ -227,11 +224,11 @@ function ProjectsTasks({
     records: orderedRows,
     state,
   } as unknown as TasksMounted
-  return <CollectionView key={context} {...mounted} />
+  return <Collection key={context} {...mounted} />
 }
 
 /**
- * The one projects block, built on `CollectionView` with one definition and
+ * The one projects block, built on `Collection` with one definition and
  * one parts map per `context`: `projectsViews` and `projectsParts`. `queue`
  * lists tasks that expand into their sub-tasks, with the Mostrar subtarefas
  * switch, the search and the Todas, Ativas and Backlog tabs, the last two
@@ -242,7 +239,7 @@ function ProjectsTasks({
  * every gesture reaches `onStateChange` or `onAction`.
  */
 export function Projects<
-  const D extends CollectionViewInput | undefined = undefined,
+  const D extends CollectionDefinition | undefined = undefined,
 >(props: ProjectsProps<D>): ReactNode {
   const loose = props as unknown as ProjectsProps
   switch (loose.context) {

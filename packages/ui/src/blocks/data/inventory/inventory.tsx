@@ -1,27 +1,24 @@
 'use client'
 
-import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
-import type { CollectionViewInput } from '@tc96/ui/patterns/collection-view/core'
+import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
+import type { CollectionDefinition } from '@tc96/ui/patterns/collection/core'
 import type {
-  CollectionViewParts,
-  CollectionViewProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionParts,
+  CollectionProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { type ReactNode, useMemo } from 'react'
 import { createInventoryFormat } from './edit-values'
+import { inventoryDefinition } from './inventory-definition'
 import { inventoryParts } from './inventory-parts'
-import { inventoryView } from './inventory-view'
 import type { InventoryPartsOptions } from './types'
 
 export type InventoryProps<
-  D extends CollectionViewInput = typeof inventoryView,
-> = Omit<
-  CollectionViewProps<D, InventoryPartsOptions>,
-  'definition' | 'parts'
-> & {
-  /** Overrides the default `inventoryView` definition, typically produced with `extendCollectionView`. */
+  D extends CollectionDefinition = typeof inventoryDefinition,
+> = Omit<CollectionProps<D, InventoryPartsOptions>, 'definition' | 'parts'> & {
+  /** Overrides the default `inventoryDefinition` definition, typically produced with `extendCollection`. */
   definition?: D
   /** Overrides the default `inventoryParts` map, typically produced with `defineCollectionParts`. */
-  parts?: CollectionViewParts<NoInfer<D>, InventoryPartsOptions>
+  parts?: CollectionParts<NoInfer<D>, InventoryPartsOptions>
   /** ISO currency code of the prices; `BRL` by default. */
   currency?: string
   /** Stock below this number shows the low stock warning; 10 by default. */
@@ -34,9 +31,9 @@ export type InventoryProps<
   unsavedCount?: number
 }
 
-/** The product inventory as a Tabela built on `CollectionView` with `inventoryView` and `inventoryParts` by default: price and stock edited in place with validation per cell, the low stock warning, status, the visibility switch, the row menu and the save bar. Controlled: it never fetches, filters, sorts, pages or saves; each confirmed cell reports `edit`, and the draft and the error come back as `price`, `stock`, `saved` and `errors` of the records. A row opens only when its record sets `openable`. */
+/** The product inventory as a Tabela built on `Collection` with `inventoryDefinition` and `inventoryParts` by default: price and stock edited in place with validation per cell, the low stock warning, status, the visibility switch, the row menu and the save bar. Controlled: it never fetches, filters, sorts, pages or saves; each confirmed cell reports `edit`, and the draft and the error come back as `price`, `stock`, `saved` and `errors` of the records. A row opens only when its record sets `openable`. */
 export function Inventory<
-  const D extends CollectionViewInput = typeof inventoryView,
+  const D extends CollectionDefinition = typeof inventoryDefinition,
 >(props: InventoryProps<D>): ReactNode {
   const {
     currency = 'BRL',
@@ -49,7 +46,7 @@ export function Inventory<
     search,
     unsavedCount,
     ...rest
-  } = props as unknown as InventoryProps<typeof inventoryView>
+  } = props as unknown as InventoryProps<typeof inventoryDefinition>
   const base = parts ?? inventoryParts
   const format = useMemo(
     () => createInventoryFormat(currency, locale),
@@ -78,9 +75,9 @@ export function Inventory<
     [records],
   )
   return (
-    <CollectionView
+    <Collection
       {...rest}
-      definition={definition ?? inventoryView}
+      definition={definition ?? inventoryDefinition}
       locale={locale}
       parts={mountedParts}
       records={rows}

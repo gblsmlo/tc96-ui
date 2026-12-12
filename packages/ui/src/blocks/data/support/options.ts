@@ -28,7 +28,7 @@ export const supportTicketsSorts = [
   'status',
 ] as const satisfies readonly SupportTicketSort[]
 
-/** The rows `supportRulesView` lists: each rule with its place in the evaluation order. */
+/** The rows `supportRulesDefinition` lists: each rule with its place in the evaluation order. */
 export function supportRuleRowsOf(
   rules: readonly SupportRule[],
 ): SupportRuleRow[] {

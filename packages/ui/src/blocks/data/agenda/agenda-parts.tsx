@@ -4,9 +4,9 @@ import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { toZonedDateTime } from '@tc96/ui/helpers/zoned-date-time'
 import {
-  type CollectionViewSlotProps,
+  type CollectionSlotProps,
   defineCollectionParts,
-} from '@tc96/ui/patterns/collection-view/parts'
+} from '@tc96/ui/patterns/collection/parts'
 import { Text } from '@tc96/ui/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/toggle-group'
 import { ToolbarButton } from '@tc96/ui/toolbar'
@@ -24,9 +24,9 @@ import {
   AgendaTitleCell,
   AgendaWhenCell,
 } from './agenda-cells'
+import { agendaDefinition } from './agenda-definition'
 import { agendaPeriods } from './agenda-options'
 import { AgendaCalendarChip, AgendaListRow } from './agenda-records'
-import { agendaView } from './agenda-view'
 import type { AgendaPartsOptions, AgendaPeriod } from './types'
 
 const isPeriod = (value: string): value is AgendaPeriod =>
@@ -36,7 +36,7 @@ const isPeriod = (value: string): value is AgendaPeriod =>
 export function AgendaPeriodNav({
   options,
   texts,
-}: CollectionViewSlotProps<typeof agendaView, AgendaPartsOptions>) {
+}: CollectionSlotProps<typeof agendaDefinition, AgendaPartsOptions>) {
   const { anchor, formatters, onAnchorChange, onPeriodChange, period, today } =
     options
   return (
@@ -103,9 +103,9 @@ export function AgendaPeriodNav({
 const today = toZonedDateTime(new Date(), defaultDataCollectionTimeZone).date
 
 export const agendaParts = defineCollectionParts<
-  typeof agendaView,
+  typeof agendaDefinition,
   AgendaPartsOptions
->(agendaView, {
+>(agendaDefinition, {
   cells: {
     title: AgendaTitleCell,
     kind: AgendaKindCell,

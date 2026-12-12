@@ -1,15 +1,15 @@
 import {
-  collectionViewType,
-  defineCollectionView,
-} from '@tc96/ui/patterns/collection-view/core'
+  collectionType,
+  defineCollection,
+} from '@tc96/ui/patterns/collection/core'
 import { legalSortLabels, legalTerms, legalTexts } from '../labels'
 import { legalPublicationViews } from '../legal-options'
 import type { LegalPublication } from '../types'
 
-export const legalPublicationsView = defineCollectionView({
+export const legalPublicationsDefinition = defineCollection({
   key: 'legal-publications',
   record: {
-    type: collectionViewType<LegalPublication>(),
+    type: collectionType<LegalPublication>(),
     key: 'id',
     label: 'title',
   },

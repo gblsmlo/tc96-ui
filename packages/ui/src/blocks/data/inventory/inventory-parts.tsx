@@ -1,5 +1,5 @@
 import { propertyIcons } from '@tc96/ui/lib/vocabulary'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
 import { createInventoryFormat } from './edit-values'
 import {
   InventoryCategoryCell,
@@ -9,14 +9,14 @@ import {
   InventoryStockCell,
   InventoryVisibleCell,
 } from './inventory-cells'
+import { inventoryDefinition } from './inventory-definition'
 import { InventorySaveBar, InventorySearch } from './inventory-slots'
-import { inventoryView } from './inventory-view'
 import type { InventoryPartsOptions } from './types'
 
 export const inventoryParts = defineCollectionParts<
-  typeof inventoryView,
+  typeof inventoryDefinition,
   InventoryPartsOptions
->(inventoryView, {
+>(inventoryDefinition, {
   cells: {
     product: InventoryProductCell,
     category: InventoryCategoryCell,

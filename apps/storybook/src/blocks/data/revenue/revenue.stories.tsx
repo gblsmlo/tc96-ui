@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Revenue,
   type RevenueProps,
-  revenueRegionsView,
+  revenueRegionsDefinition,
 } from '@tc96/ui/blocks/data/revenue'
-import { initialCollectionViewState } from '@tc96/ui/patterns/collection-view/core'
+import { initialCollectionState } from '@tc96/ui/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { accounts, regions, renewals, savedViews } from './fixtures/revenue.ts'
@@ -298,7 +298,7 @@ export const RegionsCollapseReportsOnce: Story = {
 export const RegionsCollapseAllReportsTheEvent: Story = {
   args: {
     ...regionArgs,
-    state: initialCollectionViewState(revenueRegionsView),
+    state: initialCollectionState(revenueRegionsDefinition),
   },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(

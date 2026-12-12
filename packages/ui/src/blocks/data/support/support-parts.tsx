@@ -6,7 +6,7 @@ import {
   StackIcon,
   UserPlusIcon,
 } from '@phosphor-icons/react'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
 import {
   SupportConditionCell,
   SupportEffectCell,
@@ -17,7 +17,7 @@ import {
   SupportRulesResetOrder,
   SupportScopeCell,
 } from './support-rules-cells'
-import { supportRulesView } from './support-rules-view'
+import { supportRulesDefinition } from './support-rules-definition'
 import {
   SupportPriorityCell,
   SupportQueueCell,
@@ -28,16 +28,16 @@ import {
   SupportTicketsExport,
   SupportTicketsSearch,
 } from './support-tickets-cells'
-import { supportTicketsView } from './support-tickets-view'
+import { supportTicketsDefinition } from './support-tickets-definition'
 import type {
   SupportRulesPartsOptions,
   SupportTicketsPartsOptions,
 } from './types'
 
 export const supportTicketsParts = defineCollectionParts<
-  typeof supportTicketsView,
+  typeof supportTicketsDefinition,
   SupportTicketsPartsOptions
->(supportTicketsView, {
+>(supportTicketsDefinition, {
   cells: {
     ticket: SupportTicketCell,
     requester: SupportRequesterCell,
@@ -60,9 +60,9 @@ export const supportTicketsParts = defineCollectionParts<
 })
 
 export const supportRulesParts = defineCollectionParts<
-  typeof supportRulesView,
+  typeof supportRulesDefinition,
   SupportRulesPartsOptions
->(supportRulesView, {
+>(supportRulesDefinition, {
   cells: {
     rank: SupportRankCell,
     rule: SupportRuleCell,

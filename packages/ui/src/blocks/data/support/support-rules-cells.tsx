@@ -13,15 +13,15 @@ import { Button } from '@tc96/ui/button'
 import { formatAmount } from '@tc96/ui/helpers/format'
 import { IconFrame } from '@tc96/ui/icon-frame'
 import type {
-  CollectionViewCellProps,
-  CollectionViewSlotProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionCellProps,
+  CollectionSlotProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { Switch } from '@tc96/ui/switch'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import { cn } from '@tc96/utils'
 import type { ComponentType } from 'react'
 import { DataSelect } from '../shared/properties/data-properties'
-import type { supportRulesView } from './support-rules-view'
+import type { supportRulesDefinition } from './support-rules-definition'
 import type {
   SupportRuleIcon,
   SupportRuleRow,
@@ -29,8 +29,8 @@ import type {
 } from './types'
 
 /** The props every cell of `supportRulesParts` receives. */
-export type SupportRuleCellProps = CollectionViewCellProps<
-  typeof supportRulesView,
+export type SupportRuleCellProps = CollectionCellProps<
+  typeof supportRulesDefinition,
   SupportRulesPartsOptions
 >
 
@@ -185,7 +185,10 @@ export function SupportRulesResetOrder({
   options,
   report,
   texts,
-}: CollectionViewSlotProps<typeof supportRulesView, SupportRulesPartsOptions>) {
+}: CollectionSlotProps<
+  typeof supportRulesDefinition,
+  SupportRulesPartsOptions
+>) {
   if (options.orderChanged === undefined) return null
   return (
     <ToolbarButton

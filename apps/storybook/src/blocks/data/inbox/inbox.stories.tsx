@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Inbox, type InboxProps, inboxView } from '@tc96/ui/blocks/data/inbox'
-import { defineCollectionView } from '@tc96/ui/patterns/collection-view/core'
+import {
+  Inbox,
+  type InboxProps,
+  inboxDefinition,
+} from '@tc96/ui/blocks/data/inbox'
+import { defineCollection } from '@tc96/ui/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import {
@@ -26,10 +30,10 @@ const meta = {
     docs: {
       usage: `
 import { ScalesIcon } from '@phosphor-icons/react'
-import { Inbox, inboxParts, inboxView } from '@tc96/ui/blocks/data/inbox'
-import { extendCollectionView, defineCollectionParts } from '@tc96/ui/patterns/collection-view'
+import { Inbox, inboxParts, inboxDefinition } from '@tc96/ui/blocks/data/inbox'
+import { extendCollection, defineCollectionParts } from '@tc96/ui/patterns/collection/index'
 
-const view = extendCollectionView(inboxView, {
+const view = extendCollection(inboxDefinition, {
   change: {
     columns: { entry: { size: 520 } },
     labels: { views: { court: 'Tribunais' } },
@@ -282,11 +286,11 @@ export const CategorySwitcherReportsCategory: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const courtView = defineCollectionView({
-  ...inboxView,
+const courtView = defineCollection({
+  ...inboxDefinition,
   labels: {
-    ...inboxView.labels,
-    views: { ...inboxView.labels.views, court: 'Tribunais' },
+    ...inboxDefinition.labels,
+    views: { ...inboxDefinition.labels.views, court: 'Tribunais' },
   },
 })
 const courtEntry = items.find(

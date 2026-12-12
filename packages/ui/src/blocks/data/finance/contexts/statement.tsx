@@ -1,9 +1,9 @@
 import { accountRoleLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
-  collectionViewType,
-  defineCollectionView,
-} from '@tc96/ui/patterns/collection-view/core'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+  collectionType,
+  defineCollection,
+} from '@tc96/ui/patterns/collection/core'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
 import { FinanceAccountText } from '../finance-accounts'
 import {
   FinanceAmountField,
@@ -29,10 +29,10 @@ export const financeStatementRowOf = (
   line: FinanceStatementLine,
 ): FinanceStatementRow => ({ ...line, canOpen: line.entryId !== null })
 
-export const financeStatementView = defineCollectionView({
+export const financeStatementDefinition = defineCollection({
   key: 'finance-statement',
   record: {
-    type: collectionViewType<FinanceStatementRow>(),
+    type: collectionType<FinanceStatementRow>(),
     key: 'id',
     label: 'title',
     openWhen: { canOpen: true },
@@ -59,7 +59,7 @@ export const financeStatementView = defineCollectionView({
     account: { options: 'accounts', icon: 'account' },
     period: { options: 'periods', icon: 'date' },
   },
-  events: { export: collectionViewType<null>() },
+  events: { export: collectionType<null>() },
   pagination: true,
   savePreference: true,
   defaults: {
@@ -104,9 +104,9 @@ export const financeStatementView = defineCollectionView({
 })
 
 export const financeStatementParts = defineCollectionParts<
-  typeof financeStatementView,
+  typeof financeStatementDefinition,
   FinancePartsOptions
->(financeStatementView, {
+>(financeStatementDefinition, {
   cells: {
     title: FinanceTitleCell,
     day: (cell) => (

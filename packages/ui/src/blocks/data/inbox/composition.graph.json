@@ -7,7 +7,7 @@
       "from": "@tc96/ui/blocks/data/inbox"
     },
     {
-      "id": "CollectionView",
+      "id": "Collection",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -22,7 +22,7 @@
   "edges": [
     {
       "parent": "Inbox",
-      "child": "CollectionView",
+      "child": "Collection",
       "slot": "children",
       "cardinality": "one"
     },

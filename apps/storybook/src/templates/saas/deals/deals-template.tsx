@@ -15,7 +15,11 @@ import {
   type ShellBreadcrumbItem,
   type ShellNavGroup,
 } from '@tc96/ui/blocks/application/shell/app-shell-inset-sidebar'
-import { Crm, type CrmLeadsProps, crmLeadsView } from '@tc96/ui/blocks/data/crm'
+import {
+  Crm,
+  type CrmLeadsProps,
+  crmLeadsDefinition,
+} from '@tc96/ui/blocks/data/crm'
 import { Button } from '@tc96/ui/button'
 import { PageMain, type RecordPreviewValue } from '@tc96/ui/patterns'
 import { Stack } from '@tc96/ui/stack'
@@ -34,8 +38,12 @@ const navigation: ShellNavGroup[] = [
   },
 ]
 
-// extendCollectionView cannot remove `create` or `selection`: the page owns "Novo negócio" and selects nothing.
-const { create: _create, selection: _selection, ...dealsView } = crmLeadsView
+// extendCollection cannot remove `create` or `selection`: the page owns "Novo negócio" and selects nothing.
+const {
+  create: _create,
+  selection: _selection,
+  ...dealsView
+} = crmLeadsDefinition
 
 const breadcrumbs: ShellBreadcrumbItem[] = [
   { href: '#crm', label: 'CRM' },

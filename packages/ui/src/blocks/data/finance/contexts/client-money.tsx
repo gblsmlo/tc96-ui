@@ -1,9 +1,9 @@
 import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
-  collectionViewType,
-  defineCollectionView,
-} from '@tc96/ui/patterns/collection-view/core'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+  collectionType,
+  defineCollection,
+} from '@tc96/ui/patterns/collection/core'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
 import { FinanceAmountField, FinanceTitleCell } from '../finance-fields'
 import {
   financeDefaultOptions,
@@ -13,10 +13,10 @@ import {
 import { FinanceExportButton } from '../finance-slots'
 import type { FinanceClientBalance, FinancePartsOptions } from '../types'
 
-export const financeClientMoneyView = defineCollectionView({
+export const financeClientMoneyDefinition = defineCollection({
   key: 'finance-client-money',
   record: {
-    type: collectionViewType<FinanceClientBalance>(),
+    type: collectionType<FinanceClientBalance>(),
     key: 'id',
     label: 'title',
   },
@@ -33,7 +33,7 @@ export const financeClientMoneyView = defineCollectionView({
     },
   ],
   sorts: ['title', 'balance'],
-  events: { export: collectionViewType<null>() },
+  events: { export: collectionType<null>() },
   pagination: true,
   savePreference: true,
   labels: {
@@ -59,9 +59,9 @@ export const financeClientMoneyView = defineCollectionView({
 })
 
 export const financeClientMoneyParts = defineCollectionParts<
-  typeof financeClientMoneyView,
+  typeof financeClientMoneyDefinition,
   FinancePartsOptions
->(financeClientMoneyView, {
+>(financeClientMoneyDefinition, {
   cells: {
     title: FinanceTitleCell,
     balance: (cell) => (

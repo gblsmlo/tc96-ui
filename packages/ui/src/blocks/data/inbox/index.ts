@@ -1,4 +1,5 @@
 export { Inbox, type InboxProps } from './inbox'
+export { inboxDefinition } from './inbox-definition'
 export {
   inboxCategories,
   inboxDueToneClasses,
@@ -7,7 +8,6 @@ export {
   inboxSorts,
 } from './inbox-options'
 export { inboxCategoryIcons, inboxParts } from './inbox-parts'
-export { inboxView } from './inbox-view'
 export type {
   InboxActionId,
   InboxCategory,

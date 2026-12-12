@@ -161,12 +161,12 @@ Junto com a pasta muda `scripts/bench-views.ts`, que importa `project-collection
 
 ### 7.2 Desenho
 
-- **P1. Peça pura.** `CollectionPagination` não importa nada de `collection`. O estado "ocupado" chega só pela prop `loading`. Ela continua sem guardar página: recebe `page`, `pageCount`, `pageSize` e `total`, e avisa `onPageChange` e `onPageSizeChange`. O nome fica igual, para não quebrar quem a importa.
+- **P1. Sem componente próprio.** Decisão do dono, 2026-12-12: `CollectionPagination` sai, porque só repetia o `Pagination` de `ui`. O rodapé de `Collection` monta a barra direto com `Pagination`, `Button` e `Select` de `ui`, e mantém os botões Primeira e Última, o texto `first–last de total`, o seletor de itens por página e o estado ocupado. A conta da página e do intervalo fica em `layout-shared/lib/page-range.ts`.
 - **P2. `Collection` decide.** O rodapé de `Collection` monta a paginação quando três condições valem: a definição tem `pagination: true`, o consumidor passa `pageCount` e o layout na tela não é o kanban. Ele passa `loading` com o valor que hoje vem de `useCollectionBusy`: o código do layout carregando, ou `pending`.
 - **P3. Estado.** `page` e `pageSize` ficam no estado de `Collection`, como hoje em `collection-view`. As mudanças `page` e `pageSize` limpam a seleção (regra atual). `Collection` não busca: o consumidor recebe a mudança e traz a próxima página.
-- **P4. Layout sozinho.** Um layout usado sem `Collection` monta `CollectionPagination` por conta própria e passa `loading`. `DataGridPagination` continua sendo o atalho da `DataGrid`.
+- **P4. Layout sozinho.** Um layout usado sem `Collection` monta o `Pagination` de `ui`. `DataGridPagination` continua sendo o atalho da `DataGrid`, também montado com as peças de `ui`, e recebe o estado ocupado só pela prop `loading`.
 - **P5. Sem barra dupla.** Dentro de `Collection` só existe a barra do rodapé. A `DataGrid` não desenha a própria barra, porque `Collection` não liga `enablePagination`. A galeria não tem barra própria. Os dois fatos estão na seção 3, e nenhum layout precisa de opção nova.
-- **P6. Guia.** O `AGENTS.md` da paginação perde "under the Gallery layout" e a menção ao `CollectionProvider`.
+- **P6. Guia.** A pasta `collection-pagination/`, seu `AGENTS.md` e a página `Patterns/CollectionPagination` saem; os guias de `collection-view`, `data-grid` e `layout-shared` descrevem a barra.
 
 ## 8. Contrato que não muda
 
@@ -179,10 +179,20 @@ Cada fase é um PR que deixa o repositório verde.
 | Fase | O que muda | Quebra o consumidor? |
 | --- | --- | --- |
 | 1. Layouts fora | Cria `layout-shared`, move o código e os tipos da seção 6 e aponta os layouts, `collection` e `collection-view` para ela. O `CollectionDefinition` de hoje vira `CollectionRecords`, com `CollectionDefinition` como apelido marcado `@deprecated` | Não |
-| 2. Paginação pura | P1 e P6; `collection` e `collection-view` passam `loading` | Não |
+| 2. Paginação com `ui` | P1, P4 e P6; `CollectionPagination` sai | Sim: quem importa `CollectionPagination` passa a usar o `Pagination` de `ui` ou `DataGridPagination` |
 | 3. `collection-view` desce para `collection` | Move `core.ts`, `parts.ts`, `lib/`, `hooks/`, `components/` e o compound, com os nomes da seção 4. `CollectionDefinition` deixa de ser apelido e passa a nomear a definição. `collection-view/index.ts` reexporta os nomes antigos como apelidos `@deprecated` | Sim, para quem usa o `CollectionDefinition` antigo: ele passa a se chamar `CollectionRecords` |
 | 4. Consumidores | Os 13 domínios (com a troca da seção 4.4), o template `agenda`, os outros templates, as stories e o skill `block-write` passam a usar `Collection` e `defineCollection` | Muda o import dentro do repositório |
 | 5. Remoção | Apaga `collection-view` e os apelidos. Os internos da seção 5 saem do barrel. Saem também o item `collection-view` do registry e a entrada dele na API pública. As stories passam de `Patterns/CollectionView` para `Patterns/Collection` | Sim, com nota de versão |
+
+### 9.1 Estado em 2026-12-12
+
+As cinco fases foram aplicadas no worktree `collection-ssot`, ainda sem commit e num só diff: os apelidos `@deprecated` das fases 1 e 3 não chegaram a existir, porque a fase 5 os remove. Diferenças em relação ao desenho acima:
+
+- `composition/collection-frame.tsx`, `collection-layout-outlet.tsx` e os demais arquivos do frame e do outlet ficaram onde estavam, sem as subpastas `frame/` e `outlet/` da seção 5; `shared/` também ficou com o nome antigo.
+- `core.ts` continua sendo a entrada sem React de `@tc96/ui/patterns/collection/core` e reexporta `core-definition.ts`, que guarda a definição e o estado. O barrel exporta só `core-definition.ts`, porque os tipos e funções de calendário, data grid e kanban de `core.ts` já saem pelos barrels dos layouts e colidiriam no barrel raiz.
+- `CollectionViewToolbar` virou `CollectionHeaderToolbar` (interno), porque `CollectionToolbar` já é o componente de `collection-toolbar`.
+- As stories que testam as peças internas (frame, outlet, provider, `Action`) importam pelo caminho do arquivo. `package.json` ganhou `./patterns/collection/types/*` e trocou `./blocks/*-view` por `./blocks/*-definition`.
+- O template `agenda` monta o block `Agenda`.
 
 ## 10. ADR
 

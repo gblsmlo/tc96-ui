@@ -81,10 +81,10 @@ const meta = {
   parameters: {
     docs: {
       usage: `
-import { Tasks, tasksView } from '@tc96/ui/blocks/data/tasks'
-import { extendCollectionView } from '@tc96/ui/patterns/collection-view'
+import { Tasks, tasksDefinition } from '@tc96/ui/blocks/data/tasks'
+import { extendCollection } from '@tc96/ui/patterns/collection/index'
 
-const view = extendCollectionView(tasksView, {
+const view = extendCollection(tasksDefinition, {
   remove: { layouts: ['kanban'] },
   change: { texts: { title: 'Minhas tarefas' } },
 })

@@ -209,7 +209,10 @@ export function DataGrid<TData extends RowData>({
   const scrollAreaRef = useRef<HTMLDivElement>(null)
   const showsPagination = showPagination ?? !table.options.manualPagination
   const footerContent =
-    footer ?? (showsPagination ? <DataGridPagination table={table} /> : null)
+    footer ??
+    (showsPagination ? (
+      <DataGridPagination loading={loading} table={table} />
+    ) : null)
   const density = resolveDensity(table, densityProp)
   const leafColumns = table.getVisibleLeafColumns()
   const columnSizing = resolveColumnSizing(

@@ -1,132 +1,103 @@
 # Collection
 
-## Overview
+One collection screen driven by data: the consumer hands `Collection` a definition (what the screen offers), a parts map (cells, icons, slots) and one page of records, and the pattern mounts the frame, the toolbar with the view switcher, the display menu and the create control, the layout in `state.layout`, the selection bar, the pagination and the loading, empty and error states from the frame, the outlet and the six layout patterns. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `datagrid`, `list`, `gallery`, `kanban` and `calendar` layouts, the only six a definition can declare. The format holds only what the screen draws (owner, #761): search and `parts.selection` return with the PR that draws each (`.specs/collection-view/design.md` §10.4); `calendar` came back with #763, `density` and `datagrid` with #770, and header sort with #769, beside the table group slot, row reorder, sub-records (§8.2) and the rows per page selector (§8.3).
 
-Collection is the screen of one set of records: a toolbar, the layout the user picked, and a footer. The consumer brings the records already prepared. The provider remembers the active layout and grouping. The frame stacks those three areas. The outlet mounts the layout. The pattern never fetches, sorts, persists or ships CSS. Its state is the preferences (layout and grouping), kept by the provider when `preferences` is not passed and only reported when it is passed, plus the busy state (`CollectionBusyProvider`: layout code pending and records loading).
 
-The six layouts (`calendar`, `data-grid`, `data-table`, `gallery`, `kanban`, `list-view`) are patterns of their own, each with its own `AGENTS.md`. This file holds only what the collection adds around them.
+`Collection` is the one way to mount a collection screen (`.specs/collection/design.md`, ADR 0014, since 2026-12-12): the former `collection-view` pattern moved here and its names lost the `View` prefix. The frame, the outlet, the provider and `Action` are internal. The six layouts (`calendar`, `data-grid`, `data-table`, `gallery`, `kanban`, `list-view`) stay patterns of their own, usable without `Collection`, and never import this folder.
 
-Decisions: `docs/architecture/tc96-ui.md`, sections "Collection layouts: benchmark por layout" and "Collection: `CollectionFrame` separa toolbar, coleção e rodapé". Accessibility: `docs/accessibility.md`, sections "Regras" and "Boas práticas".
+## Map
 
-## How Can I use
+| Folder | Holds |
+| --- | --- |
+| `core-definition.ts` | the definition and state types, `defineCollection`, `extendCollection`, `initialCollectionState`, `nextCollectionState`, `collectionType`; the barrel exports it |
+| `core.ts` | the React-free entry (`@tc96/ui/patterns/collection/core`): `core-definition.ts` plus the calendar, data-grid and kanban types and helpers and `projectCollection`, which stay out of the barrel because the layout barrels already export them |
+| `parts.ts` | the React side of the contract: the parts types, `CollectionProps` and `defineCollectionParts` |
+| `types/` | `collection.ts` and `layout.ts` (preferences, record change, the layout list; re-export the record types of `layout-shared/types/`), `definition.ts` (with the catalog option types, `CollectionCatalogOption` and `CollectionCatalogsOf`, so `lib/` reads them without React), `state.ts`, `checks.ts` (React-free) and `parts.ts` (React types, re-exports the catalog types); `index.ts` re-exports them |
+| `lib/` | pure functions: state rules, definition checks and merge, and the resolvers that turn a definition into texts, columns, toolbar, settings schema, switcher schema, selection actions, row actions, group labels and the groupings the list and the kanban project, plus the two bridges between the display menu or the switcher and a state change |
+| `hooks/` | `useCollectionState`: the state holder, controlled or not, and the only place a state change is reported |
+| `components/` | the parts of one `Collection`, never public: columns, toolbar, switcher, settings, selection bar, row menu, footer and error surface |
+| `composition/collection/` | `Collection`, the one compound the consumer mounts |
+| `composition/` (files) | internal: `CollectionFrame` and its parts (header, body, footer, overlay), `CollectionLayoutOutlet` (picks the layout, projects groups, adapts kanban moves), its `Suspense` fallback and `CollectionLayoutReloading` |
+| `store/` | internal: `CollectionProvider` (`{ layout, groupBy }`), `useCollectionPreferences` and the busy state (`useCollectionBusy`) |
+| `shared/components/` | the toolbar pieces: search field, filter submenus (radio and checkbox), sort submenu, presets menu, and the internal `Action` |
+| `shared/hooks/` | `useDelayedBusy`, the 300 ms dim of `CollectionLayoutReloading` |
+| `test/` | the JSDOM setup of the bun tests that render (`test/dom.ts`) |
 
-```tsx
-<CollectionProvider
-  collection={collection}
-  defaultPreferences={{ groupBy: null, layout: 'list' }}
->
-  <CollectionFrame height="fill">
-    <CollectionFrameHeader>
-      <CollectionToolbar left={search} right={settings} />
-    </CollectionFrameHeader>
-    <CollectionFrameBody aria-label="Tarefas">
-      <CollectionLayoutOutlet
-        collection={collection}
-        renderListRecord={renderRow}
-      />
-    </CollectionFrameBody>
-    <CollectionFrameFooter>
-      <CollectionPagination
-        label="Paginação de tarefas"
-        onPageChange={setPage}
-        page={page}
-        pageCount={pageCount}
-        pageSize={pageSize}
-        total={total}
-      />
-      <CollectionFrameOverlay>{selectionActions}</CollectionFrameOverlay>
-    </CollectionFrameFooter>
-  </CollectionFrame>
-</CollectionProvider>
-```
+Import direction: `composition/` → `components/` → `hooks/` → `lib/` → `types/`. `core.ts` reaches only React-free files; `parts.ts` reaches `types/parts.ts` and `lib/define-collection-parts.ts`. `lib/resolve-collection-texts.ts` imports `@tc96/ui/lib/vocabulary`, which imports Phosphor, so it is never reachable from `core.ts`. The folder imports other patterns by file path.
 
-`collection`, `search`, `settings`, `renderRow`, the page values and `selectionActions` belong to the consumer. `height="fill"` takes the free height of the parent and scrolls the body. `height="content"` grows with the records and keeps the footer in view. Pass the `render*Record` function, or the `datagrid`, `datatable`, `calendar`, `gallery` or `kanban` block, for each layout the screen offers. Header, toolbar and footer are optional.
+No layout imports this folder: the code the layouts share lives in `layout-shared/`, which this folder imports by file path.
 
-## Arquitetura
+## Dependents
 
-### Layout
+- `patterns/index.ts` re-exports `collection/index`, which exports `Collection`, `core.ts`, `parts.ts`, the toolbar pieces of `shared/` (not `Action`) and the record types. The data domains in `blocks/data/` import `composition/collection/collection`, `core` and `parts` by file path (`package.json` exposes `core` and `parts`, and `types/*` for the stories).
+- The folder imports by file path: `calendar/types`; `layout-shared/` (`components/selection-actions`, `hooks/use-latest-callback`, `lib/project-collection`, `lib/page-range`, the record and status types); `data-table/use-data-table`, `data-table/data-table-select-column`, `data-table/data-table-row-drag-column`, `data-table/data-table-expand-toggle`, `data-table/data-table-types` (a type only) and `data-table/data-table-features`; `data-grid/lib/data-grid-features` (a type only); `kanban/types`; `list-view/components/list-view-header`; `toolbar/components/collection-toolbar` and `collection-toolbar-heading`; `view-settings` (`components` barrel, `components/view-settings-icons`, `lib/view-settings-schema`); `view-switcher` (`components` barrel, `lib/view-switcher-schema`); `action-bar/components/action-bar`; `surfaces/state/composition/state-surface/state-surface`. Renaming or moving one of these breaks this folder.
+- `lib/vocabulary.ts` owns every default text and the view layout names this folder shows (`collection`, `collectionCount`, `viewDensity`, `viewLayout`, `viewSettings`, `viewStatus`, `viewSwitcher`). Its `viewLayout` must name `datatable`, `datagrid`, `list`, `gallery`, `kanban` and `calendar`, its `viewDensity` the three densities, its `viewSettings` the `density` item, and its `viewSettingsIcons` must hold `table`, `grid`, `list`, `gallery`, `kanban` and `calendar`, the icons of the layout tabs.
+- `data-table/` and `data-grid/` draw the two tables through the outlet from one `useDataTable` instance, cast to `DataGridTable` for the grid: both build the same runtime features. A feature added to one hook and not the other breaks the grid.
+- `calendar/` draws the calendar through the outlet; the `calendar` prop is its `CalendarView` props minus what the pattern sets (`renderRecord`, `onRecordReschedule`, `loading`, `loadingLabel`, `locale`, `timeZone`).
+- `data-table/data-table.tsx` sets `aria-sort` on a header from the column's TanStack sort state; the pattern mirrors `state.sort` there with `manualSorting`, so the table never sorts. The `drag` column, its keyboard sensor and the announcements are the data table's (`onRowMove`, `rowDragAnnouncements`); the data grid's `role="treegrid"` with sub-records is the grid's.
+- `kanban/` draws the cards; `getRecordCanMove` on `KanbanView` is what keeps a record `moveWhen` refuses from dragging. Removing it makes every card draggable.
 
-Imports only go down. No layout imports this folder: the code the layouts share lives in `layout-shared/` (`.specs/collection/design.md`, section 6), and this folder imports it by file path.
+- The stories of the frame, the outlet and the provider import them by file path (`@tc96/ui/patterns/collection/composition/collection-frame`, `collection-layout-outlet`, `store/collection-provider`, `types/collection`), as do the `Patterns/CollectionToolbar` and chats panel stories for `Action` (`shared/components/collection-action`).
+- `collection-presets-menu.tsx` imports `collection-toolbar/components/collection-toolbar-menu-trigger`; `itemAreas` in `packages/registry/src/manifest.ts` makes the `collection` item ship the toolbar folder. The folder name `collection` is hardcoded in `packages/registry/src/manifest.ts` (which also maps the `view` alias to it), `packages/registry/src/cli.ts`, `scripts/test-patterns.ts`, `scripts/test-consumer-ssr.ts` and `scripts/test-consumer-registry.ts`. `scripts/bench/<layout>.bench.ts` import each `<layout>/index`.
 
-`index.ts` is the public barrel. `packages/ui/src/patterns/index.ts` re-exports it and each layout barrel, plus `KanbanView as Kanban` from `kanban/index`.
+## Invariants
 
-- Has the re-exports meant to be public.
-- Does not re-export the six layouts. Does not reach `core.ts`.
+Reporting:
 
-`composition/` is the screen the consumer mounts: `CollectionLayoutOutlet` (picks the layout, projects groups, adapts kanban moves to `onRecordChange`) and `CollectionFrame` (header, body and footer).
+- A gesture that changes the screen state reports once: `nextCollectionState` returns the same object when nothing changes and the hook then reports nothing; otherwise it stores the next state when uncontrolled and calls `onStateChange(next, change)` once. A controlled `state` wins over the stored one and is never replaced by a state the parent has not given back. When uncontrolled, the hook reads the latest state through a ref, so two changes in one event compose.
+- When uncontrolled, the stored state is built from the definition once, on mount; a new `definition` keeps it. A domain with contexts (one definition per context, `.specs/collection-view/design.md` §12) keys `Collection` by the context, so a switch mounts it fresh: without the key the next context keeps the previous visible columns and its table draws none (`Patterns/Collection/Tests/Contexts`, `UncontrolledContextSwitch`).
+- Selection is one page: `page`, `pageSize`, `view`, `savedView`, `sort`, `filter`, `clearFilters`, `resetSettings` and `groupBy` clear `selectedIds` in the same state they return, and report only their own change. `layout`, `density`, `collapseGroup`, `expand`, `showSubRecords`, `visibleColumns` and `select` keep it. A gesture that changes nothing returns the same object and keeps the selection. The selection bar, `max` and the run ids count only selected ids whose record is in `records`, and a checkbox change reports only such ids.
+- A saved-view operation, the save preference action, opening a record and retry report once through `onAction` and never call `onStateChange`. Choosing a saved view is a state change (`savedView`).
+- The toolbar draws a create control only when the definition sets `create`, after the display menu and before the `toolbarEnd` slot: a button named `texts.create` that reports `{ type: 'create' }`, or, with `create.options`, a menu of the options labeled by `labels.create` whose items report `create` with the option. Like retry, it renders without `onAction`.
+- The selection run is the one gesture on both channels, in this order: `onStateChange` with `select` and `cause: 'action'` and no ids, then `onAction({ type: 'run', ... })`. An action added by `extendCollection` (listed in `__added.actions`) is routed to `actions[id]({ ids, choice })` and never to `onAction`.
+- A row menu item reports only `onAction({ type: 'run', action, ids: [id] })`, with `choice` when picked from a submenu (or the added action's handler) and changes no state, the selection included. The menu lists, in definition order, the actions whose `on` includes `row` and whose `when` the record passes; an action with `choices` opens a submenu of its choices (the record's own list for a `by` map), each labeled like the selection bar's (2026-12-12). A separator comes before a `destructive` action that follows another tone. A record that passes none gets no menu.
+- Opening a record needs `onAction`: without it no table row has an open button. A record that fails `record.openWhen` renders no open button in the table. The data grid has no open button: a cell opens its record by reporting `open` through `report`. A list, gallery, kanban or calendar renderer draws its own open trigger and reports `open` through `report`; it is not told whether `onAction` is passed or whether the record passes `openWhen`, so it checks the record's own fields.
+- The layout tabs of the display menu are the declared layouts, shown only from two; picking one reports one `layout` change, which keeps view, filters, sort, search, selection and page. The grouping item is hidden in the gallery and the calendar tabs, which draw no groups; the state keeps `groupBy`, so the tables, the list and the kanban regroup when they come back.
+- With `density: true`, the display menu offers the `density` item (`compact`, `medium`, `comfortable`) in the `datatable` and `datagrid` tabs only, the two layouts that draw rows at a height. A pick reports one `density` change, which keeps page, selection and everything else; `resetSettings` brings back `defaults.density` (else `medium`). Without `density: true` the state still holds a density and both tables draw at it.
+- The kanban always has a grouping. When entering it, resetting in it or choosing no grouping in it would leave the state with none, `layouts.kanban.groupBy` takes its place (`lib/kanban-group-by.ts`); a state given with the kanban and no grouping draws that grouping and shows it in the display menu. Any grouping may be the kanban's: `layouts.kanban.groupBy` is only the fallback. The display menu offers in the kanban every declared grouping, movable or not (owner, #762); a card drags only in a grouping with `movable`.
+- Dropping a kanban card in another column reports one `move` action (`id`, the column's grouping as `groupBy`, the column's option id as `to`, `null` for the column of records without a value) and no state change; a drop in its own column reports nothing. The card always returns to its column: only new `records` move it, so a consumer that refuses the move does nothing. A card drags only with `onAction`, in a grouping with `movable`, when the record passes the grouping's `moveWhen`; any other card has no drag handle.
+- A cell edit reports one `{ type: 'edit', id, field, value }` action and no state change, for a `field` in `edits`. The draft it leaves and the error a refused value gets are fields of the records the consumer passes back (`.specs/collection-view/design.md` §8.1): the pattern stores, compares and counts no draft, and the cell reads both from its record. Save and discard of the drafts are a slot or an `event`, never a state change.
+- A column with `sort` (a declared sort id) draws its header as a button (`collection-sort-header`). A click reports one `sort` change and no action: it flips the direction when `state.sort.id` is the column's sort, otherwise it picks the sort as the display menu does (`lib/header-sort.ts`). It never clears the sort. The header of the column whose sort is `state.sort.id` carries `aria-sort` in both tables.
+- `parts.slots.tableGroup` renders in the group row of both tables, once per definition column after the one holding the group label; `select`, `actions` and `drag` get nothing. It gets the slot props plus `column` and `group`: the grouping, the option id (the grouping field of the group's first record), the label and the group's records on the page, sub-records left out. Without the slot the group row is one cell. The type accepts it only with a table layout and a grouping.
+- With `reorder: true` (the datatable only, never with the data grid or sub-records) the table starts with the `drag` column. A drop or a keyboard move to another position reports one `{ type: 'reorder', id, fromIndex, toIndex, overId }` action, indexes in `records`, and no state change; a cancel or a drop in place reports nothing, and the row always returns: only new `records` move it. The handles are disabled without `onAction`, while `state.sort` or `state.groupBy` is set and while loading. Texts are `texts.reorder.*`.
+- With `record.subRecords`, the tables draw `record[subRecords.field]` under its parent while `state.showSubRecords` is true. The first visible definition column wraps its cell in `DataTableExpandToggle`; a toggle reports one `{ type: 'expand', id, expanded }` change that keeps page and selection. `expandedIds` sits outside `defaults` and `resetSettings` keeps it. A sub-record is not in `records`: its checkbox is disabled, selecting the parent does not select it, and in a grouped table it joins its parent's group without counting. With `subRecords.hideable` the display menu offers `subRecords` in the two table tabs; a toggle reports one `showSubRecords` change, and `resetSettings` brings back `defaults.showSubRecords` (else `true`). `getSubRows` always goes through `tableOptions`, because `useTable` merges options and would keep a dropped one.
+- With `pageSizes` (it needs `pagination: true`), the footer shows the "Linhas por página" selector (`texts.pageSize`) with those sizes; a pick reports one `{ type: 'pageSize', pageSize }` change with page 1 and no action, and a size already on screen or not offered reports nothing. `state.pageSize` starts at `defaults.pageSize`, else the first size, and is `null` without `pageSizes`; with them the `pageSize` prop is `never` and the range reads the state. `resetSettings` brings the default size back and `savePreference` carries it in the state; the selector sits outside the display menu, so the pattern passes `modifiedOutside` to `ViewSettingsMenu` while the size differs from its default, which enables "Redefinir" and "Salvar preferência" as a density change does.
+- `parts.slots.kanbanGroup` renders once per kanban column, in the column header after the column's own controls (`renderHeaderActions` of `KanbanView`), with the slot props plus `group`: the grouping, the option id (`null` for the column of records without a value, whose column id ends in `unassigned`), the column title and the records the column holds. It reports through the same `report` as every slot; the pattern adds nothing for it to the state.
+- The calendar's anchor, period and schedule are consumer state passed in the `calendar` prop, which a definition with `layouts.calendar` requires; the control that changes them is a slot (`parts.slots.toolbarStart`, reading `parts.options`), never a state change. Dropping or resizing an entry reports one `{ type: 'event', event: 'reschedule', payload }` action whose payload is the calendar's `CalendarRecordReschedule` (the record, its key, the old and the new window), and no state change. Like a kanban card, the entry always returns: only new `records` move it. An entry drags only with `onAction` and `events.reschedule` declared, and when the `calendar` prop's `canRescheduleRecord` accepts it.
+- With `selection`, the list draws a select-all row above its records, the list counterpart of the table's header checkbox: it goes through the same table instance, so it reports the same one `select` change with every record on screen, or none.
+- Cells, record renderers and slots get `labels`, the active definition's labels, beside `texts`: a label already in `labels` is read there, never copied into `texts`. Its type keeps the definition's label keys with `string` leaves, like `texts`, so a cell shared by definitions whose label keys differ types its props as a `Pick` of what it reads.
+- A record renderer gets `onSelectedChange` only when the definition sets `selection`. It reports one `select` change with the next selected ids, through the same on-screen filter as the table checkbox, and reports nothing when the record is already in that state.
 
-- Has imports of `store/`, `shared/hooks/use-delayed-busy`, `types/`, `layout-shared/` and the six layout patterns by file path.
-- Does not hold a rule that belongs to one layout. Does not fetch, sort, persist or ship CSS.
+Rendering:
 
-`store/` is the preferences: `CollectionProvider` and `useCollectionPreferences`.
+- Records render in the order given: the table's own sorting, filtering and pagination are off, and its selection, column visibility and collapsed groups are controlled from the state. The table groups only consecutive rows that share a group. The list and the kanban group whole groups: `lib/collection-groupings.ts` turns the definition's groupings into `collection.groupings`, and the outlet's `projectCollection` draws the list groups and the kanban columns from them, in option order, every option shown even when empty, the records without a value last under `texts.noGroupValue`. Every grouping is passed, not only the active one, because the outlet reads a deferred `groupBy`.
+- With at least one action drawn on the row, the table ends with the `actions` column holding each record's row menu.
+- The data grid and the data table are one table instance (`useDataTable`) drawn by two components: same columns, cells, visibility, selection, groups and selection bar, at `state.density`. Column hiding and pinning are off on that instance, so the grid draws no header menu: its hide, pin and move would change the columns outside the state, and its texts have no vocabulary keys. Column visibility changes only through the display menu's `columns` item.
+- The list, the gallery, the kanban and the calendar render each record through `parts.records.<layout>`, with the props of a cell plus `selected`, `visibleColumns`, `rowMenu` (the same menu element the table draws, `null` without one, so a renderer only places it) and, with `selection`, `onSelectedChange`; the calendar's renderer also gets `segment` (the day and placement of the piece drawn, once per day for an entry that spans days). The selection bar floats over all four, from the same table instance (the two tables draw it themselves), so a selection kept from the table can be run or cleared. It follows the layout on screen (a deferred `state.layout`), not the state, so it never shows beside the table's own bar while the next layout's code loads.
+- The state keeps option ids (`groupBy`, `collapsedGroupIds`). The table keys its groups by the label it shows: `lib/group-labels.ts` maps both ways, and two options with the same label share the first one's id. The list keys them `<groupBy>:<option id>` (`projectCollection`) and the component strips the prefix, so the group of records without a value collapses as `unassigned`, which the table never shows. The kanban columns do not collapse.
+- `error` replaces the body and the footer with the error surface and keeps the toolbar and the `beforeRecords` slot. The retry button always renders: with no `onAction` the click does nothing. `error` wins over `pending` and `records`: the order is error, then skeleton rows, then the reload notice, then the empty message.
+- `pending` with records on screen reloads them in place; `pending` without records draws the active layout's own skeleton (the table's from each column's `loading` shape).
+- The footer renders the pagination only when the definition sets `pagination`, `pageCount` is passed and the layout on screen is not the kanban: a board shows every record of its columns, so the consumer passes them all. The footer builds the page bar from the COSS `Pagination`, `Button` and `Select` parts (`components/collection-footer.tsx`, since 2026-12-12) and keeps the `collection-pagination`, `collection-pagination-page` and `collection-pagination-page-size` slots; it is busy (`aria-busy`, every control disabled) while `useCollectionBusy` is true.
+- The frame is named (`region` and the table's `aria-label`) only when `texts.title` is set.
 
-- Has the `{ layout, groupBy }` state and imports of `types/`.
-- Does not import `composition/`, `shared/` or a layout. Does not fetch or persist.
+Texts:
 
-`types/` is the contracts shared across the pattern: preferences and record change. The record, grouping, group and density types live in `layout-shared/types/` and are re-exported here; `CollectionDefinition` is a deprecated alias of `CollectionRecords` until the collection definition takes the name.
+- Every default text comes from `@tc96/ui/lib/vocabulary` through `resolveCollectionTexts(definition, locale)` (`pt-BR` unless the locale starts with `en`); `definition.texts` deep-merges over it. No default text is written as a literal or a JSX text node in a non-test file of this folder outside `shared/` and `store/`, which keep the toolbar pieces' own pt-BR defaults (`Buscar`) from before the merge.
+- The `sortDirection` switch follows the shown sort: turning it on reports a `sort` change with the current sort id (else the default, else the first sort) and `desc`, off reports `asc`. Picking another sort still reports the default direction for the default sort and `asc` for any other: the format has no per-sort direction (owner, #761).
+- The any-value choice of a single filter in the display menu is `labels.anyValue[<filter id>]`, else `texts.anyValue`: filter names mix genders, so one shared text reads wrong on half of them. A multiple filter shows the choice only when `labels.anyValue[<filter id>]` names it.
+- `Collection` passes every text prop explicitly to the pattern it mounts, so the pt-BR defaults those patterns keep for themselves never show here. A new mounted pattern with a text prop needs a vocabulary key and an explicit pass. Two kanban texts have no prop and stay pt-BR in every locale: the drag handle name (`Mover card {label}`) and the column picker label below `md` (`Coluna`).
 
-- Has a type used by more than one folder.
-- Does not have React, runtime code, or a type used by one file. That type stays next to the file.
+Identifiers:
 
-`shared/components/` is the toolbar pieces only this pattern and the blocks use: search, filter submenus (radio and checkbox), sort submenu, presets, `Action`.
+- View settings items are `sort`, `sortDirection`, `groupBy`, `density`, `subRecords`, `columns` and `filter:<id>`, so a filter id never clashes with the others. The switcher has the fixed group `views` and, only with `views.saved`, the group `saved` whose view ids carry the prefix `saved:`.
+- The column id `select` is reserved for the selection column when the definition sets `selection`, `actions` for the row menu column when an action is drawn on the row, and `drag` for the reorder column when the definition sets `reorder`.
 
-- Does not import `composition/` or `store/`. `collection-presets-menu.tsx` imports `collection-toolbar/components/collection-toolbar-menu-trigger`. Nothing else here imports the toolbar at runtime, so `itemAreas` in `packages/registry/src/manifest.ts` makes the `collection` item ship it. Pagination stays in `collection-pagination/`.
+Frame:
 
-`shared/hooks/` holds only `useDelayedBusy`, the one hook `composition/` calls (`CollectionLayoutReloading`): it turns true only after its input has been true for 300 ms and, once true, stays true for at least 300 ms, with its timers in an effect, so it is `false` on the first render and survives Strict Mode.
-
-The table parts, the hooks and the pure functions the layouts share, `projectCollection` among them, are in `layout-shared/AGENTS.md`.
-
-`test/` is the JSDOM setup a bun test imports (`test/dom.ts`, `test/jsdom.d.ts`). Each pattern owns its copy.
-
-- Has the DOM setup.
-- Does not have assertions or components.
-
-`core.ts` is the React-free surface for this workspace: collection, calendar, data-grid and kanban types, kanban drag helpers, date helpers.
-
-- Has code that runs without rendering.
-- Does not ship through the barrel.
-
-The six layouts import `layout-shared/`, never this folder. `scripts/bench/<layout>.bench.ts` import each `<layout>/index`. The folder name `collection` is hardcoded in `packages/registry/src/manifest.ts` (which also maps the `view` alias to it), `packages/registry/src/cli.ts`, `scripts/test-patterns.ts`, `scripts/test-consumer-ssr.ts` and `scripts/test-consumer-registry.ts`.
-
-### Variants
-
-`height` is the only variant of the frame: `"fill"` (default) and `"content"`. The body and the footer read it from context, not from a Tailwind group, so a nested frame keeps its own height.
-
-The six layouts are not variants of this folder. In the stories, `layout` is a control of the Playground and of Variants. No story of the root is named after a layout, and the root has no Layouts page, because each layout is a node of its own.
-
-## Styling
-
-The pattern ships no CSS. Layout classes only.
-
-| Attribute | Where | Read by |
-| --- | --- | --- |
-| `data-slot="collection"`, `data-height`, `data-slot="collection-header\|body\|footer\|overlay"` | the `CollectionFrame` parts | consumers and tests; not styled |
-| `data-layout` | the view settings mode tab | consumers |
-| `data-reloading` | the `collection-layout-reloading` wrapper while the delayed dim is shown | tests wait on it for the dim; not styled |
-
-Each layout lists its own attributes in its `AGENTS.md`.
-
-Hover-only affordances pair `group-hover` with `group-focus-within` and `pointer-coarse:opacity-100`, because `hover:` does not fire on touch in v4.
-
-## Usabilidade
-
-`height="fill"` bounds the frame (`min-h-0 flex-1`) and scrolls the body. It holds only inside a flex column of bounded height. Anywhere else the frame grows like `"content"`. A layout that scrolls itself (Data Table, Data Grid, `ListView`) is `min-h-0 flex-1`, so inside a `fill` body only its rows move. The body keeps `overflow-auto` for content placed beside the layout. `height="content"`, the default, sizes the body to the records: a short list keeps its pagination under the last record instead of at the bottom of the page, and inside a bounded flex column the body scrolls once the records overflow (`min-h-0 overflow-auto`, no `flex-1`), so the collection owns the scroll without a scrolling parent. The footer is `sticky bottom-0`. `"fill"` stretches the body to the free height, which pins the footer to the bottom of the frame.
-
-`CollectionFrameOverlay` sits inside `CollectionFrameFooter` (`absolute bottom-full`). Inside the scrolling body an absolute child would scroll with the records. It centers on the frame, not the viewport, like `DataGridSelectionActions`.
-
-`CollectionSearchField` commits on submit and when emptied, never per keystroke. A `FilterRadioSubmenu` or `FilterCheckboxSubmenu` with `loading` keeps its standing option (the "all" option, or the clear item when `clearLabel` is set) and replaces only `options` with `aria-hidden` skeleton rows. `aria-busy` is on the submenu popup: a `role="menu"` cannot own a `status`, so the rows carry no role of their own.
-
-## Testing
-
-The stories in `apps/storybook/src/patterns/collection/` follow the six component pages of `Get Started/Component Docs`. The root node `Patterns/Collection` sits in the folder itself: `api-reference.mdx` with its hidden `api-reference.stories.tsx` (`Anatomy`), `playground`, `variants` and `behavior` `.stories.tsx`, over the task screen of `collection-layouts.tsx`. The root documents the provider, the frame, the outlet (prepared groups included), the toolbar parts (search field, view settings, filter submenu, `Action`, `PresetsMenu`) and `CollectionPagination`. `Behavior` holds their `play` functions. The `Pagination*` stories render `CollectionPagination` alone with the page in `useState`. `Usages` is the six files of `usages/`, which share the title `Patterns/Collection/Usages` with one story each, so each screen keeps its named `render` and its helpers in one file. Stories run axe with `test: 'error'`.
-
-The one bun test here that cannot run in a browser checks that the outlet throws on a missing required prop. A change to the outlet also runs the plays of each layout it mounts. Those commands are in each layout's `AGENTS.md`.
-
-Fixtures in `fixtures/` are per usage: Tasks reads `tasks.ts`, Pipeline `deals.ts`, Contacts `contacts.ts`, Documents `documents.ts` and Calendar `deal-activities.ts` over `deals.ts`. The root node reads `tasks.ts` through `fixtures/collection-tasks.ts`, and the layout nodes read these fixtures too. `tasks.ts` also exports the people, time zone and clock every fixture imports, and the record-dialog stories import `contacts.ts`, so editing either reaches beyond one usage.
-
-The toolbar with the view switcher lives in the root node's task screen and in the Tasks, Pipeline and Contacts usages (`usages/<usage>.stories.tsx`). Each usage file writes its screen in the meta's named `render`, so the Code panel shows the composition. `fixtures/contacts-usage.tsx` and `fixtures/pipeline-usage.tsx` copy the Contacts and Pipeline screens for `apps/storybook/src/templates/contacts.stories.tsx` and `deal-board.stories.tsx`, so a change to one goes to the other. Every usage mounts its toolbar, layout and footer in `CollectionFrame` (`fill`) under an `h-dvh` page. The Calendar usage and `fixtures/calendar-workspace.tsx` (the `Usages` and `Behavior` of the Calendar layout node) carry `fixtures/calendar-toolbar.tsx`: period, range and filters, no view switcher.
-
-## Rules e Guardrails
+- `height` is the frame's only variant: `"fill"` (default) and `"content"`. The body and the footer read it from context, not from a Tailwind group, so a nested frame keeps its own height.
+- `height="fill"` bounds the frame (`min-h-0 flex-1`) and scrolls the body. It holds only inside a flex column of bounded height. Anywhere else the frame grows like `"content"`. A layout that scrolls itself (Data Table, Data Grid, `ListView`) is `min-h-0 flex-1`, so inside a `fill` body only its rows move. The body keeps `overflow-auto` for content placed beside the layout. `height="content"`, the default, sizes the body to the records: a short list keeps its pagination under the last record instead of at the bottom of the page, and inside a bounded flex column the body scrolls once the records overflow (`min-h-0 overflow-auto`, no `flex-1`), so the collection owns the scroll without a scrolling parent. The footer is `sticky bottom-0`. `"fill"` stretches the body to the free height, which pins the footer to the bottom of the frame.
+- `CollectionFrameOverlay` sits inside `CollectionFrameFooter` (`absolute bottom-full`). Inside the scrolling body an absolute child would scroll with the records. It centers on the frame, not the viewport, like `DataGridSelectionActions`.
+- `CollectionSearchField` commits on submit and when emptied, never per keystroke. A `FilterRadioSubmenu` or `FilterCheckboxSubmenu` with `loading` keeps its standing option (the "all" option, or the clear item when `clearLabel` is set) and replaces only `options` with `aria-hidden` skeleton rows. `aria-busy` is on the submenu popup: a `role="menu"` cannot own a `status`, so the rows carry no role of their own.
 
 Outlet:
 
@@ -136,8 +107,8 @@ Outlet:
 - `kanban.onRecordMove` receives the group of each side, so a handler never parses column ids. A column with no matching group rejects the move. Without it, drag is enabled by `onRecordChange` plus `setGroupId` on the active dimension, and a reorder inside one group returns false, because the collection order is the consumer's. `kanban.onRecordMove` wins when both are passed.
 - `kanban.getColumnState(group)` is the only way a Kanban column mounted by the outlet gets a `color`. Collapse goes through `kanban.collapsedGroupIds` and `onCollapsedGroupIdsChange`, which the outlet passes through. The column `id` is the group `id`, so the settings callbacks report the group.
 - The `Suspense` fallback is never `null` (LOAD-R7): by default `CollectionLayoutFallback` draws the active layout's skeleton from the layout props (`datatable.table` headers with skeleton rows, `ListRowSkeleton`, `GalleryRowSkeleton`; the Kanban columns of the active grouping, the Data Grid header and rows, and the calendar's time or month grid with its seeded skeleton cards, through the frames those layouts share with their views, see their `AGENTS.md`), so the area is never empty while the layout's code loads; `fallback` replaces it. `loading` reaches the layout as soon as it mounts, so the layout's own rows are the loading state and the layout code loads while the data is read.
-- A consumer passes `loading` alone (LOAD-R7): with no records the layout draws its own skeleton (10 rows for the table and the list, 2 cards per Kanban column, set inside the patterns); with records already on screen the outlet keeps them in `data-slot="collection-layout-reloading"` and one polite live region says the label (the block's `loadingLabel`, else the definition's `loadingLabel`, else `viewStatusLabels.loadingRow`), while the layout itself gets `loading={false}`. `aria-busy`, `inert`, `pointer-events-none` and the live region follow `loading` in the same commit, so no row action fires and assistive technology hears it at once; only the dim (`opacity-60`, with `data-reloading` on the wrapper) waits 300 ms and then lasts at least 300 ms (`useDelayedBusy`), so a quick refetch never makes the rows dip and a shown dim never blinks. The calendar skips the reload rule and keeps its own items while `loading` (calendar `AGENTS.md`). `isCollectionReloading` and `CollectionLayoutReloading` are exported. `CollectionProvider` also tracks `useCollectionBusy()`: true while the layout's code loads (the fallback is mounted) or while `loading` is set; `CollectionPagination` reads it, so a footer inside the provider is disabled and `aria-busy` until the rows are on screen and never moves.
-- The collection names its own loading (LOAD-R7): `CollectionDefinition.loadingLabel` reaches the skeletons of every layout, the `Suspense` fallback and the reload live region, so a consumer declares the words in the definition and passes only `loading`. A `loadingLabel` set in a block wins; with neither, the generic labels apply.
+- A consumer passes `loading` alone (LOAD-R7): with no records the layout draws its own skeleton (10 rows for the table and the list, 2 cards per Kanban column, set inside the patterns); with records already on screen the outlet keeps them in `data-slot="collection-layout-reloading"` and one polite live region says the label (the block's `loadingLabel`, else the definition's `loadingLabel`, else `viewStatusLabels.loadingRow`), while the layout itself gets `loading={false}`. `aria-busy`, `inert`, `pointer-events-none` and the live region follow `loading` in the same commit, so no row action fires and assistive technology hears it at once; only the dim (`opacity-60`, with `data-reloading` on the wrapper) waits 300 ms and then lasts at least 300 ms (`useDelayedBusy`), so a quick refetch never makes the rows dip and a shown dim never blinks. The calendar skips the reload rule and keeps its own items while `loading` (calendar `AGENTS.md`). `isCollectionReloading` and `CollectionLayoutReloading` are internal since 2026-12-12. `CollectionProvider` also tracks `useCollectionBusy()`: true while the layout's code loads (the fallback is mounted) or while `loading` is set; the footer of `Collection` reads it, so its page bar is disabled and `aria-busy` until the rows are on screen and never moves.
+- The collection names its own loading (LOAD-R7): `CollectionRecords.loadingLabel` reaches the skeletons of every layout, the `Suspense` fallback and the reload live region, so a consumer declares the words in the definition and passes only `loading`. A `loadingLabel` set in a block wins; with neither, the generic labels apply.
 - The outlet adds no rule to a layout. It passes the consumer's block through, sets only what the collection owns (`collection`, `grouping`, `columns`, `getKey`, `getRecordLabel`, the record renderer) and `loading` as a fallback, and a value set in the block wins, `false` included. A layout rule belongs to that layout's `AGENTS.md`.
 
 Toolbar:
@@ -146,15 +117,47 @@ Toolbar:
 - `FilterCheckboxSubmenu` keeps its clear item while loading. The clear item renders only with `clearLabel`, is checked while `value` is empty and does not call `onValueChange` when nothing is checked. Groups are `MenuGroup` with `MenuGroupLabel`, so each is a `role="group"` named by its label.
 - `SortRadioSubmenu` is a separate component, not a `FilterRadioSubmenu` prop, because its value is never empty: no sentinel, a required `value` and an `onValueChange` that never receives `''`.
 
-Moving a file under `layout-shared/`, re-exporting a layout from `collection/index`, or renaming the `collection` folder breaks the layouts, the benches or the registry. See Layout.
+Moving a file under `layout-shared/`, re-exporting a layout from `collection/index`, or renaming the `collection` folder breaks the layouts, the benches or the registry.
 
-## Comandos
+## Styling
+
+No COSS style is overridden here, so the folder has no override exception. The pattern sets layout classes only: the frame is `h-full gap-4`, the body a flex column, and the layout sits in a `relative` flex column that positions the selection bar of the list, the gallery, the kanban and the calendar. Cells, record renderers and slots are the consumer's.
+
+| Attribute | Where |
+| --- | --- |
+| `data-slot="collection"`, `data-height`, `data-slot="collection-header\|body\|footer\|overlay"` | the `CollectionFrame` parts |
+| `data-slot="collection-pagination\|collection-pagination-page\|collection-pagination-page-size"` | the page bar of the footer |
+| `data-reloading` | the `collection-layout-reloading` wrapper while the delayed dim is shown; tests wait on it |
+| `data-layout` | the view settings mode tab |
+| `data-slot="collection-content"` | the wrapper of the layout and the footer, shown unless `error` |
+| `data-slot="collection-selection-actions"` | the selection bar floating over the bottom of the list, the gallery, the kanban or the calendar, while records are selected |
+| `data-slot="collection-sort-header"`, `data-sorted` | the header button of a column with `sort`; `data-sorted` is `asc` or `desc` on the sorted one |
+
+All other `data-slot` and `data-*` attributes come from the patterns mounted inside.
+
+Hover-only affordances pair `group-hover` with `group-focus-within` and `pointer-coarse:opacity-100`, because `hover:` does not fire on touch in v4.
+
+## Verify
+
+The React-free rule is proved by a test that walks the imports of `core-definition.ts`, and the no-literal rule by a test that parses every non-test source file of the folder. The state rules, the selection rules, the option labels and the resolvers are proved by the tests next to each file in `lib/`; interface behavior is played in Storybook. The bun tests of `composition/` that render (the outlet throws on a missing required prop, the footer stays busy while the layout loads) run in JSDOM.
 
 ```bash
-bun run test:scope collection          # biome, bun test, boundaries, overrides and the plays of src/patterns/collection/ (62s)
-bun run test:scope collection --deps   # adds the plays of the six layouts the outlet mounts (4 min)
+bun run test:scope collection          # biome, bun test, boundaries, overrides and the plays of src/patterns/collection/
+bun run test:scope collection --deps   # adds the plays of the six layouts the outlet mounts
 bun test --isolate packages/ui/src/patterns/collection
 bunx biome check packages/ui/src/patterns/collection
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection
 ```
+
+## Pointers
+
+- Public API: `index.ts`; the React-free names are also reachable through `core.ts`.
+- The patterns it mounts: the `AGENTS.md` of `layout-shared`, `data-table`, `toolbar`, `view-settings`, `view-switcher`, `action-bar` and `surfaces/state`.
+- The state and change vocabulary (the gesture table) is in `types/state.ts`; the definition shape is in `types/definition.ts`.
+- The data grid, the density, a hidden column and an in-place edit, each with its one report, are played in `Patterns/Collection/Tests/DataGrid` (`apps/storybook/src/patterns/collection/tests/collection-data-grid.stories.tsx`).
+- Header sort, the table group slot, row reorder and sub-records are played in `Patterns/Collection/Tests/HeaderSort`, `TableGroup`, `Reorder` and `SubRecords` (`tests/collection-header-sort`, `-table-group`, `-reorder` and `-sub-records.stories.tsx`).
+- The rows per page selector, its one change and "Salvar preferência" and "Redefinir" with a page size are played in `Patterns/Collection/Tests/PageSize` (`tests/collection-page-size.stories.tsx`).
+- Every story here is test-only (hidden from the sidebar and the `Doc` page) since 2026-12-12: the screen is shown in `Patterns/Collection` and `Patterns/Collection/Layouts`, from `apps/storybook/src/patterns/collection/fixtures/entries.tsx`.
+- The frame, the outlet and the toolbar pieces are played in `Patterns/Collection` (`collection.stories.tsx`, test-only stories); the Tasks, Pipeline, Contacts, Documents and Calendar fixtures in `fixtures/` feed those stories and `templates/contacts.stories.tsx` and `deal-board.stories.tsx`.
+- Decisions: `.specs/collection/design.md`, ADR 0014; `docs/architecture/tc96-ui.md`, "Collection layouts: benchmark por layout" and "Collection: `CollectionFrame` separa toolbar, coleção e rodapé"; accessibility in `docs/accessibility.md`.

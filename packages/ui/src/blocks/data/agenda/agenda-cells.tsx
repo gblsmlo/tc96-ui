@@ -3,7 +3,7 @@
 import { XCircleIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { statusLabels } from '@tc96/ui/lib/vocabulary'
-import type { CollectionViewCellProps } from '@tc96/ui/patterns/collection-view/parts'
+import type { CollectionCellProps } from '@tc96/ui/patterns/collection/parts'
 import {
   DataCollectionCaption,
   DataCollectionTitleCell,
@@ -13,13 +13,13 @@ import {
   DataSelect,
   dataSelectOptions,
 } from '../shared/properties/data-properties'
+import type { agendaDefinition } from './agenda-definition'
 import {
   agendaKindAppearance,
   agendaKinds,
   agendaModalities,
   agendaModalityAppearance,
 } from './agenda-options'
-import type { agendaView } from './agenda-view'
 import type {
   AgendaEntry,
   AgendaKind,
@@ -27,8 +27,8 @@ import type {
   AgendaPartsOptions,
 } from './types'
 
-export type AgendaCellProps = CollectionViewCellProps<
-  typeof agendaView,
+export type AgendaCellProps = CollectionCellProps<
+  typeof agendaDefinition,
   AgendaPartsOptions
 >
 

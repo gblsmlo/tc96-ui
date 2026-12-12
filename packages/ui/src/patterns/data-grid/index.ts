@@ -25,6 +25,7 @@ export type { DataGridFilterMenuProps } from './components/data-grid-filter-menu
 export { DataGridFilterMenu } from './components/data-grid-filter-menu'
 export type { DataGridGroupCellContext } from './components/data-grid-group-row'
 export type {
+  DataGridPaginationButtonLabels,
   DataGridPaginationProps,
   PaginatedTable,
 } from './components/data-grid-pagination'

@@ -50,7 +50,7 @@ export interface RevenueRenewal {
   upside: number
 }
 
-/** A renewal as `revenueRenewalsView` lists it: `name` repeats the account name, the label of the row. */
+/** A renewal as `revenueRenewalsDefinition` lists it: `name` repeats the account name, the label of the row. */
 export interface RevenueRenewalsRow extends RevenueRenewal {
   readonly name: string
 }

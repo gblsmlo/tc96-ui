@@ -5,7 +5,7 @@ import {
   HeartbeatIcon,
   UserPlusIcon,
 } from '@phosphor-icons/react'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
 import { createRevenueFormat } from './revenue-format'
 import {
   RevenueRegionsAccountCell,
@@ -18,7 +18,7 @@ import {
   RevenueRegionsSearch,
   RevenueRegionsToolbarActions,
 } from './revenue-regions-cells'
-import { revenueRegionsView } from './revenue-regions-view'
+import { revenueRegionsDefinition } from './revenue-regions-definition'
 import {
   RevenueRenewalsAccountCell,
   RevenueRenewalsArrCell,
@@ -28,7 +28,7 @@ import {
   RevenueRenewalsRiskCell,
   RevenueRenewalsStageCell,
 } from './revenue-renewals-cells'
-import { revenueRenewalsView } from './revenue-renewals-view'
+import { revenueRenewalsDefinition } from './revenue-renewals-definition'
 import type {
   RevenueRegionsPartsOptions,
   RevenueRenewalsPartsOptions,
@@ -37,9 +37,9 @@ import type {
 const format = createRevenueFormat('BRL', 'pt-BR')
 
 export const revenueRenewalsParts = defineCollectionParts<
-  typeof revenueRenewalsView,
+  typeof revenueRenewalsDefinition,
   RevenueRenewalsPartsOptions
->(revenueRenewalsView, {
+>(revenueRenewalsDefinition, {
   cells: {
     account: RevenueRenewalsAccountCell,
     renewal: RevenueRenewalsRenewalCell,
@@ -54,9 +54,9 @@ export const revenueRenewalsParts = defineCollectionParts<
 })
 
 export const revenueRegionsParts = defineCollectionParts<
-  typeof revenueRegionsView,
+  typeof revenueRegionsDefinition,
   RevenueRegionsPartsOptions
->(revenueRegionsView, {
+>(revenueRegionsDefinition, {
   cells: {
     account: RevenueRegionsAccountCell,
     owner: RevenueRegionsOwnerCell,

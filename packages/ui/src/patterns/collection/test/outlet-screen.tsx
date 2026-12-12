@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
-import { CollectionPagination } from '../../collection-pagination/components/collection-pagination'
 import { CollectionLayoutOutlet } from '../composition/collection-layout-outlet'
+import { useCollectionBusy } from '../store/collection-busy'
 import { CollectionProvider } from '../store/collection-provider'
 
 export interface Item {
@@ -24,6 +24,15 @@ const makeCollection = (items: Item[], loadingLabel?: string) => ({
   ...(loadingLabel ? { loadingLabel } : {}),
   records: items,
 })
+
+function BusyFooter(): ReactElement {
+  const busy = useCollectionBusy()
+  return (
+    <div aria-busy={busy || undefined} data-slot="collection-pagination">
+      <button aria-label="Próxima página" disabled={busy} type="button" />
+    </div>
+  )
+}
 
 export function Screen({
   items,
@@ -51,12 +60,7 @@ export function Screen({
         renderKanbanRecord={(record: Item) => record.title}
         renderListRecord={(record: Item) => record.title}
       />
-      <CollectionPagination
-        label="Paginação"
-        onPageChange={() => undefined}
-        page={1}
-        pageCount={3}
-      />
+      <BusyFooter />
     </CollectionProvider>
   )
 }

@@ -1,5 +1,5 @@
 export * from './options'
 export { Tasks, type TasksProps } from './tasks'
+export { tasksDefinition } from './tasks-definition'
 export { tasksParts } from './tasks-parts'
-export { tasksView } from './tasks-view'
 export type * from './types'

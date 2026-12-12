@@ -23,7 +23,6 @@ import {
 } from '@tc96/ui/composer'
 import { useMediaQuery } from '@tc96/ui/hooks/use-media-query'
 import {
-  Action,
   ChatsPanel,
   ChatsPanelItem,
   ChatsPanelList,
@@ -41,6 +40,7 @@ import {
   ViewSettings,
   ViewSettingsSection,
 } from '@tc96/ui/patterns'
+import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import { useId, useState } from 'react'
 import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'

@@ -77,7 +77,7 @@ export interface ProjectsTask {
   type: string
 }
 
-/** A task as `projectsTasksView` lists it: the Prioridade and Responsável groupings read `priorityGroup` and `assigneeGroup`, which hold `none` for a task without one. `projectsTasksRowOf` builds it. */
+/** A task as `projectsTasksDefinition` lists it: the Prioridade and Responsável groupings read `priorityGroup` and `assigneeGroup`, which hold `none` for a task without one. `projectsTasksRowOf` builds it. */
 export interface ProjectsTasksRow extends Omit<ProjectsTask, 'subtasks'> {
   readonly assigneeGroup: string
   readonly priorityGroup: ProjectsPriorityChoice

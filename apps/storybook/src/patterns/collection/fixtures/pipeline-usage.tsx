@@ -18,10 +18,6 @@ import {
   MenuSubTrigger,
 } from '@tc96/ui/menu'
 import {
-  Action,
-  CollectionFrame,
-  CollectionFrameBody,
-  CollectionFrameHeader,
   CollectionToolbar,
   KanbanCard,
   KanbanCardBody,
@@ -41,6 +37,12 @@ import {
   ViewSettings,
   ViewSettingsSection,
 } from '@tc96/ui/patterns'
+import {
+  CollectionFrame,
+  CollectionFrameBody,
+  CollectionFrameHeader,
+} from '@tc96/ui/patterns/collection/composition/collection-frame'
+import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
 import { useCallback, useMemo, useState } from 'react'
 import {
   createDealCollection,
