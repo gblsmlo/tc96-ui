@@ -45,6 +45,11 @@
     "reason": "labels.ts feeds the React-free Legal definitions and @tc96/ui/lib/vocabulary imports Phosphor, so the property and status labels are repeated; legal-view.test.ts fails when they differ from the vocabulary."
   },
   {
+    "file": "packages/ui/src/blocks/data/finance/finance-labels.ts",
+    "match": "from the vocabulary",
+    "reason": "finance-labels.ts feeds the React-free finance definitions and @tc96/ui/lib/vocabulary imports Phosphor, so the property, empty and state labels are repeated; finance-definition.test.ts fails when they differ from the vocabulary."
+  },
+  {
     "file": "packages/ui/src/blocks/data/tasks/tasks-definition.ts",
     "match": "status and priority labels come from the vocabulary",
     "reason": "tasksDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the status and priority labels are repeated; tasks-definition.test.ts fails when they differ from statusLabels and priorityLabels."

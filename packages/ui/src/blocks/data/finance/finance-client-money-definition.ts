@@ -1,17 +1,9 @@
-import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   collectionType,
   defineCollection,
 } from '@tc96/ui/patterns/collection/core'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
-import { FinanceAmountField, FinanceTitleCell } from '../finance-fields'
-import {
-  financeDefaultOptions,
-  financeIcons,
-  financeTexts,
-} from '../finance-options'
-import { FinanceExportButton } from '../finance-slots'
-import type { FinanceClientBalance, FinancePartsOptions } from '../types'
+import { financeTerms, financeTexts } from './finance-labels'
+import type { FinanceClientBalance } from './types'
 
 export const financeClientMoneyDefinition = defineCollection({
   key: 'finance-client-money',
@@ -37,8 +29,8 @@ export const financeClientMoneyDefinition = defineCollection({
   pagination: true,
   savePreference: true,
   labels: {
-    columns: { balance: propertyLabels.balance, title: propertyLabels.client },
-    sorts: { title: propertyLabels.client, balance: propertyLabels.balance },
+    columns: { balance: financeTerms.balance, title: financeTerms.client },
+    sorts: { title: financeTerms.client, balance: financeTerms.balance },
     views: { all: 'Todos' },
   },
   texts: {
@@ -56,23 +48,4 @@ export const financeClientMoneyDefinition = defineCollection({
       other: '{label}, {count} clientes',
     },
   },
-})
-
-export const financeClientMoneyParts = defineCollectionParts<
-  typeof financeClientMoneyDefinition,
-  FinancePartsOptions
->(financeClientMoneyDefinition, {
-  cells: {
-    title: FinanceTitleCell,
-    balance: (cell) => (
-      <FinanceAmountField
-        cell={cell}
-        cents={cell.record.balanceCents}
-        label={cell.labels.columns.balance}
-      />
-    ),
-  },
-  icons: financeIcons,
-  slots: { toolbarEnd: FinanceExportButton },
-  options: financeDefaultOptions,
 })

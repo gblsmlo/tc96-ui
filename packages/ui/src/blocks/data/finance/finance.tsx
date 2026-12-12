@@ -12,33 +12,15 @@ import type {
   CollectionProps,
 } from '@tc96/ui/patterns/collection/parts'
 import { type ReactNode, useMemo, useState } from 'react'
-import {
-  financeClientMoneyDefinition,
-  financeClientMoneyParts,
-} from './contexts/client-money'
-import {
-  financeEntriesDefinition,
-  financeEntriesParts,
-} from './contexts/entries'
-import {
-  financePaymentsDefinition,
-  financePaymentsParts,
-} from './contexts/payments'
-import {
-  financeReceivableRowOf,
-  financeReceivablesDefinition,
-  financeReceivablesParts,
-} from './contexts/receivables'
-import {
-  financeStatementDefinition,
-  financeStatementParts,
-  financeStatementRowOf,
-} from './contexts/statement'
 import { financeAccountsFor, financeAccountTypeOf } from './finance-accounts'
 import {
   createFinanceAmountFormatter,
   financeKindDirection,
 } from './finance-options'
+import { financeParts } from './finance-parts'
+import { financeReceivableRowOf } from './finance-receivables-definition'
+import { financeStatementRowOf } from './finance-statement-definition'
+import { financeViews } from './finance-views'
 import type {
   FinanceAccount,
   FinanceCategory,
@@ -50,24 +32,6 @@ import type {
   FinanceReceivable,
   FinanceStatementLine,
 } from './types'
-
-/** One definition per context: `Finance` mounts `financeViews[context]` unless `definition` overrides it. */
-export const financeViews = {
-  clientMoney: financeClientMoneyDefinition,
-  entries: financeEntriesDefinition,
-  payments: financePaymentsDefinition,
-  receivables: financeReceivablesDefinition,
-  statement: financeStatementDefinition,
-} as const satisfies Record<FinanceContext, CollectionDefinition>
-
-/** The parts map of each context in `financeViews`. */
-export const financeParts = {
-  clientMoney: financeClientMoneyParts,
-  entries: financeEntriesParts,
-  payments: financePaymentsParts,
-  receivables: financeReceivablesParts,
-  statement: financeStatementParts,
-} as const
 
 type FinanceViews = typeof financeViews
 
@@ -113,7 +77,7 @@ export type FinanceProps = {
 }[FinanceContext]
 
 type MountedProps = CollectionProps<
-  typeof financeEntriesDefinition,
+  FinanceViews['entries'],
   FinancePartsOptions
 >
 
