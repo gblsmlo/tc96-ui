@@ -924,12 +924,18 @@ interface Account {
 }
 
 const accounts: Account[] = [
-  { arr: 120, id: 'a1', name: 'Acme', region: 'América' },
-  { arr: 80, id: 'a2', name: 'Globex', region: 'América' },
-  { arr: 60, id: 'a3', name: 'Initech', region: 'Europa' },
-  { arr: 40, id: 'a4', name: 'Umbrella', region: 'Europa' },
-  { arr: 30, id: 'a5', name: 'Hooli', region: 'Ásia' },
+  { arr: 120, id: 'a1', name: 'Acme', region: 'americas' },
+  { arr: 80, id: 'a2', name: 'Globex', region: 'americas' },
+  { arr: 60, id: 'a3', name: 'Initech', region: 'europe' },
+  { arr: 40, id: 'a4', name: 'Umbrella', region: 'europe' },
+  { arr: 30, id: 'a5', name: 'Hooli', region: 'asia' },
 ]
+
+const regionLabels: Record<string, string> = {
+  americas: 'América',
+  asia: 'Ásia',
+  europe: 'Europa',
+}
 
 const groupsColumns: DataTableColumnDef<Account>[] = [
   { accessorKey: 'name', header: 'Conta', meta: { label: 'Conta' } },
@@ -941,6 +947,8 @@ const groupsColumns: DataTableColumnDef<Account>[] = [
 ]
 
 const regionOf = (account: Account) => account.region
+
+const regionLabel = (region: string) => regionLabels[region] ?? region
 
 const renderSubtotal = ({
   column,
@@ -969,6 +977,7 @@ function AccountsTable({
   return (
     <DataTable
       aria-label="Contas por região"
+      getGroupLabel={regionLabel}
       getGroupToggleLabel={groupToggleLabel}
       getRowGroup={regionOf}
       table={table}
@@ -977,7 +986,7 @@ function AccountsTable({
   )
 }
 
-const regions = ['América', 'Europa', 'Ásia']
+const regions = ['americas', 'europe', 'asia']
 
 function CollapseAllAccounts() {
   const [collapsed, setCollapsed] = useState<readonly string[]>([])
@@ -1001,6 +1010,7 @@ function CollapseAllAccounts() {
       <DataTable
         aria-label="Contas por região"
         collapsedGroupIds={collapsed}
+        getGroupLabel={regionLabel}
         getRowGroup={regionOf}
         onCollapsedGroupIdsChange={(next) => {
           onCollapsedChange(next)
@@ -1024,6 +1034,10 @@ const accountNames = (table: HTMLElement) =>
     (row) => row.querySelector('td')?.textContent,
   )
 
+export const GroupRows: Story = {
+  render: () => <AccountsTable />,
+}
+
 export const EachRunOpensAGroupBody: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => <AccountsTable />,
@@ -1044,6 +1058,24 @@ export const EachRunOpensAGroupBody: Story = {
     await expect(
       within(bodies[1] as HTMLElement).getByText('Initech'),
     ).toBeVisible()
+    const textStart = (element: Element) => {
+      const box = element.getBoundingClientRect()
+      const pad = Number.parseFloat(
+        getComputedStyle(element).paddingInlineStart,
+      )
+      return Math.round(box.left + pad)
+    }
+    const groupTitle = table.querySelector(
+      '[data-slot="data-table-group-label"]',
+    )
+    const columnHeader = within(table).getAllByRole('columnheader')[0]
+    const childCell = table.querySelector('tbody tr[data-slot="table-row"] td')
+    if (!(groupTitle && columnHeader && childCell)) {
+      throw new Error('The group title or the first cell is missing.')
+    }
+    const titleStart = textStart(groupTitle)
+    await expect(textStart(columnHeader)).toBe(titleStart)
+    await expect(textStart(childCell)).toBe(titleStart)
   },
 }
 
@@ -1108,8 +1140,8 @@ export const CollapseAllUsesTheControlledList: Story = {
       within(table).getByRole('button', { name: 'Expandir Ásia' }),
     )
     await expect(onCollapsedChange).toHaveBeenLastCalledWith([
-      'América',
-      'Europa',
+      'americas',
+      'europe',
     ])
     await waitFor(() => expect(accountNames(table)).toEqual(['Hooli']))
   },

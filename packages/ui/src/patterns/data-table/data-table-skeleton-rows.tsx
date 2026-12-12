@@ -1,10 +1,12 @@
 'use client'
 
 import { TableCell, TableRow } from '@tc96/ui/table'
+import { cn } from '@tc96/utils'
 import { CellSkeleton } from '../layout-shared/components/cell-skeleton'
 import { skeletonKeys } from '../layout-shared/lib/skeleton-keys'
 import type { CellSkeletonShape } from '../layout-shared/types/cell-skeleton'
 import { columnAlignClass } from './data-table-align'
+import { GROUP_LABEL_INSET_CLASS } from './data-table-col-group'
 
 /** Shape of a skeleton row while the table loads, so it keeps the height of a loaded row. */
 export interface DataTableRowSkeletonAnatomy {
@@ -23,6 +25,7 @@ interface SkeletonColumn {
 export interface DataTableSkeletonRowsProps {
   anatomy: DataTableRowSkeletonAnatomy
   columns: readonly SkeletonColumn[]
+  insetColumnId?: string
   label: string
   loadingMore?: boolean
   rowCount: number
@@ -46,6 +49,7 @@ const shapeOf = (
 export function DataTableSkeletonRows({
   anatomy,
   columns,
+  insetColumnId,
   label,
   loadingMore = false,
   rowCount,
@@ -68,7 +72,12 @@ export function DataTableSkeletonRows({
     >
       {columns.map((column, index) => (
         <TableCell
-          className={columnAlignClass(column)}
+          className={
+            cn(
+              columnAlignClass(column),
+              column.id === insetColumnId && GROUP_LABEL_INSET_CLASS,
+            ) || undefined
+          }
           key={`${rowKey}-${column.id}`}
         >
           {index === 0 ? (

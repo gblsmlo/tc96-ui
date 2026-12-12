@@ -55,6 +55,8 @@ import { DataTableBody } from './data-table-body'
 import {
   DataTableColGroup,
   FIXED_TABLE_CLASS,
+  GROUP_LABEL_INSET_CLASS,
+  groupLabelInsetColumnId,
   tableMinWidthOf,
 } from './data-table-col-group'
 import type { DataTableFeatures, DataTableTable } from './data-table-features'
@@ -107,6 +109,8 @@ export interface DataTableProps<TData extends RowData>
   selectionActions?: DataTableSelectionActionsProp<TData>
   /** Group key of a row. Consecutive rows with the same key render under one group row; `null` joins the open group. */
   getRowGroup?: (row: TData) => string | null
+  /** Visible name of a group. Receives the key from `getRowGroup`. Defaults to the key. Collapsed ids stay the key. */
+  getGroupLabel?: (group: string) => string
   /** Controlled ids of the collapsed groups. */
   collapsedGroupIds?: readonly string[]
   /** Initially collapsed group ids when `collapsedGroupIds` is not controlled. */
@@ -115,7 +119,7 @@ export interface DataTableProps<TData extends RowData>
   onCollapsedGroupIdsChange?: (groupIds: readonly string[]) => void
   /** Renders the content of a group row's cell per visible column; without it the label spans every column. */
   renderGroupCell?: (context: DataTableGroupCellContext<TData>) => ReactNode
-  /** Accessible name of a group's toggle button. Defaults to `Expandir`/`Recolher` plus the group. */
+  /** Accessible name of a group's toggle. Receives the visible name. Defaults to `Expandir` or `Recolher` plus that name. */
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
   /** Icon shown before a group's label, from the group returned by `getRowGroup`. */
   getGroupIcon?: (group: string) => ReactNode
@@ -161,6 +165,7 @@ export function DataTable<TData extends RowData>({
   density: densityProp,
   selectionActions,
   getRowGroup,
+  getGroupLabel,
   collapsedGroupIds: controlledCollapsedGroupIds,
   defaultCollapsedGroupIds = NO_GROUPS,
   onCollapsedGroupIdsChange,
@@ -217,6 +222,9 @@ export function DataTable<TData extends RowData>({
     onChange: onCollapsedGroupIdsChange,
   })
   const onToggleGroup = useLatestCallback(setGroupCollapsed)
+  const groupInsetColumnId = getRowGroup
+    ? groupLabelInsetColumnId(visibleColumns)
+    : undefined
   const reorderActive = isRowReorderActive({
     enabled: Boolean(onRowMove),
     grouped: Boolean(getRowGroup),
@@ -303,6 +311,8 @@ export function DataTable<TData extends RowData>({
                       cn(
                         resizable && 'relative',
                         columnAlignClass(header.column),
+                        header.column.id === groupInsetColumnId &&
+                          GROUP_LABEL_INSET_CLASS,
                       ) || undefined
                     }
                     key={header.id}
@@ -330,6 +340,7 @@ export function DataTable<TData extends RowData>({
                 label={loadingLabel}
                 anatomy={loadingAnatomy}
                 columns={visibleColumns}
+                insetColumnId={groupInsetColumnId}
                 rowCount={loadingCount}
                 scope="loading"
               />
@@ -338,9 +349,11 @@ export function DataTable<TData extends RowData>({
             <DataTableBody
               collapsedGroupIds={collapsedGroupIds}
               getGroupIcon={getGroupIcon}
+              getGroupLabel={getGroupLabel}
               getGroupToggleLabel={getGroupToggleLabel}
               getRowCanOpen={getRowCanOpen}
               getRowGroup={getRowGroup}
+              insetColumnId={groupInsetColumnId}
               getRowOpenLabel={getRowOpenLabel}
               loadingMore={
                 loadingMoreCount > 0 ? (
@@ -348,6 +361,7 @@ export function DataTable<TData extends RowData>({
                     label={loadingLabel}
                     anatomy={loadingAnatomy}
                     columns={visibleColumns}
+                    insetColumnId={groupInsetColumnId}
                     loadingMore
                     rowCount={loadingMoreCount}
                     scope="loading-more"
