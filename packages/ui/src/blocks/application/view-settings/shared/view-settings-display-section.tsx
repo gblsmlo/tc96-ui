@@ -4,7 +4,7 @@ import { RowsIcon, SortAscendingIcon } from '@phosphor-icons/react'
 import {
   ViewSettingsSection,
   ViewSettingsSubmenu,
-} from '@tc96/ui/patterns/view-settings/components'
+} from '@tc96/ui/patterns/collection-toolbar/view-settings/components'
 import type { ReactNode } from 'react'
 import type {
   ViewSettingsBlockLabels,

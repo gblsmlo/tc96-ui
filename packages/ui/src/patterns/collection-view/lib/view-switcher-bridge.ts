@@ -1,4 +1,4 @@
-import type { ViewSwitcherActionName } from '../../view-switcher/lib/view-switcher-schema'
+import type { ViewSwitcherActionName } from '../../collection-toolbar/view-switcher/lib/view-switcher-schema'
 import type { CollectionViewInput } from '../types/definition'
 import type {
   CollectionViewAction,

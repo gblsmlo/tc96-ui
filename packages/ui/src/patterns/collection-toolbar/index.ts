@@ -19,3 +19,5 @@ export {
   CollectionToolbarHeading,
   CollectionToolbarTitle,
 } from './components/collection-toolbar-heading'
+export * from './view-settings/index'
+export * from './view-switcher/index'

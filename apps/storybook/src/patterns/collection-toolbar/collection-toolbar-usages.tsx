@@ -1,18 +1,23 @@
 import {
+  ArrowsDownUpIcon,
   CalendarDotsIcon,
   CalendarIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
   ClockCounterClockwiseIcon,
   FunnelSimpleIcon,
   KanbanIcon,
   ListBulletsIcon,
   type Icon as PhosphorIcon,
   RowsIcon,
+  ShapesIcon,
   SortAscendingIcon,
   StackIcon,
   UserIcon,
 } from '@phosphor-icons/react'
 import { Badge } from '@tc96/ui/badge'
 import { Button } from '@tc96/ui/button'
+import { formatDate, formatDateRange } from '@tc96/ui/helpers/date'
 import { propertyIcons, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   Menu,
@@ -25,15 +30,23 @@ import {
 } from '@tc96/ui/menu'
 import {
   Action,
+  addCalendarDays,
+  type CalendarDate,
+  type CalendarViewMode,
   CollectionSearchField,
   CollectionToolbar,
   CollectionToolbarGroup,
   CollectionToolbarHeading,
   CollectionToolbarTitle,
+  calendarRange,
+  FilterRadioSubmenu,
+  toZonedDateTime,
+  ViewSettings,
   type ViewSettingsOption,
   ViewSettingsSection,
   ViewSettingsSubmenu,
 } from '@tc96/ui/patterns'
+import { Text } from '@tc96/ui/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/toggle-group'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import { type ReactNode, useState } from 'react'
@@ -44,7 +57,9 @@ import {
   type TaskAssignee,
   type TaskPriority,
   type TaskStatus,
-} from '../view-settings/view-settings-data.tsx'
+} from './view-settings/view-settings-data.tsx'
+
+const ignore = () => undefined
 
 type TaskView = 'board' | 'list' | 'timeline'
 
@@ -273,6 +288,183 @@ export function ViewMenusToolbar() {
           <Action label="Nova tarefa" onClick={() => undefined} />
         </>
       }
+    />
+  )
+}
+
+export function SearchFieldToolbar() {
+  const [search, setSearch] = useState('')
+  const [sort, setSort] = useState('name_asc')
+  const [type, setType] = useState('')
+  const activeFilterCount = [search, type].filter(Boolean).length
+
+  return (
+    <CollectionToolbar
+      right={
+        <>
+          <ViewSettings
+            activeFilterCount={activeFilterCount}
+            onClearFilters={() => {
+              setSearch('')
+              setType('')
+            }}
+          >
+            <ViewSettingsSection label="Organizado por">
+              <FilterRadioSubmenu
+                clearLabel="Nome (A–Z)"
+                icon={ArrowsDownUpIcon}
+                label="Ordenação"
+                onValueChange={(value) => setSort(value || 'name_asc')}
+                options={[
+                  ['name_desc', 'Nome (Z–A)'],
+                  ['created_desc', 'Mais recentes'],
+                ]}
+                value={sort === 'name_asc' ? '' : sort}
+              />
+            </ViewSettingsSection>
+            <MenuSeparator />
+            <ViewSettingsSection label="Filtrado por">
+              <FilterRadioSubmenu
+                icon={ShapesIcon}
+                label="Tipo"
+                onValueChange={setType}
+                options={[
+                  ['person', 'Pessoa'],
+                  ['organization', 'Organização'],
+                ]}
+                value={type}
+              />
+            </ViewSettingsSection>
+          </ViewSettings>
+          <Action label="Novo contato" onClick={ignore} />
+        </>
+      }
+      left={
+        <CollectionSearchField
+          label="Buscar contatos"
+          onCommit={setSearch}
+          placeholder="Nome, e-mail ou telefone"
+          value={search}
+        />
+      }
+    />
+  )
+}
+
+const APPOINTMENT_LOCALE = 'pt-BR'
+const APPOINTMENT_TIME_ZONE = 'America/Sao_Paulo'
+const APPOINTMENT_WEEK_STARTS_ON = 1
+
+const appointmentRangeModes: readonly {
+  label: string
+  value: CalendarViewMode
+}[] = [
+  { label: 'Dia', value: 'day' },
+  { label: 'Semana', value: 'week' },
+  { label: 'Mês', value: 'month' },
+]
+
+const isAppointmentRangeMode = (value: string): value is CalendarViewMode =>
+  appointmentRangeModes.some((mode) => mode.value === value)
+
+const shiftAppointmentDate = (
+  date: CalendarDate,
+  mode: CalendarViewMode,
+  step: -1 | 1,
+): CalendarDate => {
+  if (mode === 'day') return addCalendarDays(date, step)
+  if (mode === 'week') return addCalendarDays(date, step * 7)
+  return addCalendarDays({ ...date, day: 1, month: date.month + step }, 0)
+}
+
+export const appointmentToday = (): CalendarDate =>
+  toZonedDateTime(new Date(), APPOINTMENT_TIME_ZONE).date
+
+export const formatAppointmentPeriod = (
+  date: CalendarDate,
+  mode: CalendarViewMode,
+) => {
+  const locale = { locale: APPOINTMENT_LOCALE }
+  if (mode === 'day') return formatDate(date, 'day', locale)
+  if (mode === 'month') return formatDate(date, 'monthLong', locale)
+  const range = calendarRange(date, 'week', APPOINTMENT_WEEK_STARTS_ON)
+  const first = range[0] ?? date
+  const last = range[range.length - 1] ?? date
+  return formatDateRange(
+    first,
+    last,
+    first.year === last.year ? 'day' : 'date',
+    locale,
+  )
+}
+
+export function AppointmentsToolbar() {
+  const [anchor, setAnchor] = useState(appointmentToday)
+  const [mode, setMode] = useState<CalendarViewMode>('week')
+
+  return (
+    <CollectionToolbar
+      aria-label="Controles da agenda"
+      center={
+        <ToggleGroup
+          aria-label="Período"
+          onValueChange={(next) => {
+            const [value] = next as string[]
+            if (value && isAppointmentRangeMode(value)) setMode(value)
+          }}
+          value={[mode]}
+        >
+          {appointmentRangeModes.map((option) => (
+            <ToggleGroupItem
+              key={option.value}
+              render={
+                <Button
+                  size="sm"
+                  variant={option.value === mode ? 'secondary' : 'ghost'}
+                />
+              }
+              value={option.value}
+            >
+              {option.label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      }
+      left={
+        <div className="flex min-w-0 items-center gap-2">
+          <ToolbarButton
+            onClick={() => setAnchor(appointmentToday())}
+            render={<Button variant="secondary" />}
+          >
+            Hoje
+          </ToolbarButton>
+          <ToolbarButton
+            aria-label="Período anterior"
+            onClick={() => setAnchor(shiftAppointmentDate(anchor, mode, -1))}
+            render={<Button size="icon-sm" variant="ghost" />}
+          >
+            <CaretLeftIcon aria-hidden="true" />
+          </ToolbarButton>
+          <ToolbarButton
+            aria-label="Próximo período"
+            onClick={() => setAnchor(shiftAppointmentDate(anchor, mode, 1))}
+            render={<Button size="icon-sm" variant="ghost" />}
+          >
+            <CaretRightIcon aria-hidden="true" />
+          </ToolbarButton>
+          <Text
+            aria-live="polite"
+            className="min-w-0 first-letter:uppercase"
+            render={<p />}
+            size="sm"
+            truncate
+            weight="medium"
+          >
+            {formatAppointmentPeriod(anchor, mode)}
+          </Text>
+        </div>
+      }
+      right={<Action label="Novo compromisso" onClick={ignore} />}
     />
   )
 }

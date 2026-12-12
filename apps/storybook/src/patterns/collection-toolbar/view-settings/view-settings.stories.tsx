@@ -17,8 +17,7 @@ import {
 } from '@tc96/ui/patterns'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
-import { Slot } from '../../test-utils/anatomy-slot'
-import { metaComponent } from '../../test-utils/meta-component'
+import { metaComponent } from '../../../test-utils/meta-component'
 import { ViewSettingsCanvas } from './view-settings-canvas.tsx'
 import {
   type ViewSettingsControls,
@@ -27,7 +26,6 @@ import {
 } from './view-settings-controls.ts'
 import { spreadsheetModes, viewModes } from './view-settings-data.tsx'
 import {
-  InlineModeTabsLayout,
   PropertySubmenusLayout,
   StackedModeTabsLayout,
 } from './view-settings-layouts.tsx'
@@ -50,7 +48,8 @@ const meta = {
     ViewSettingsShowAllFields,
     ViewSettingsSubmenu,
   },
-  title: 'Patterns/ViewSettings',
+  tags: ['!autodocs'],
+  title: 'Patterns/CollectionToolbar/ViewSettings',
 } satisfies Meta<ViewSettingsControls>
 
 export default meta
@@ -78,28 +77,12 @@ export const Default: Story = {
   },
 }
 
-export const InlineModeTabs: Story = {
-  parameters: describe(
-    'The same menu with up to three layout tabs in one row, each with its icon beside the label. For a collection shown in two or three layouts.',
-  ),
-  render: () => <InlineModeTabsLayout {...viewSettingsControlArgs} />,
-  play: openMenu,
-}
-
 export const StackedModeTabs: Story = {
   parameters: describe(
     'The same menu with four or more layout tabs, each with its icon above the label, in a wider menu. For a collection shown in four layouts or more.',
   ),
   render: () => <StackedModeTabsLayout {...viewSettingsControlArgs} />,
   play: openMenu,
-}
-
-export const Anatomy: Story = {
-  render: () => (
-    <ViewSettings onClearFilters={() => undefined}>
-      <Slot name="children" />
-    </ViewSettings>
-  ),
 }
 
 const onClearFilters = fn()

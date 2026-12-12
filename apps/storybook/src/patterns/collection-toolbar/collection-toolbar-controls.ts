@@ -8,9 +8,9 @@ import {
   rightContents,
   type ToolbarModeName,
   toolbarModeNames,
-} from './toolbar-variants.ts'
+} from './collection-toolbar-variants.ts'
 
-export interface ToolbarControls {
+export interface CollectionToolbarControls {
   ariaLabel: string
   center: CenterContent
   description: string
@@ -20,7 +20,7 @@ export interface ToolbarControls {
   title: string
 }
 
-export const toolbarControlArgs: ToolbarControls = {
+export const collectionToolbarControlArgs: CollectionToolbarControls = {
   ariaLabel: 'Controles da coleção',
   center: 'none',
   description: 'Acompanhe e organize o trabalho da equipe.',
@@ -32,7 +32,9 @@ export const toolbarControlArgs: ToolbarControls = {
 
 const whenHeading = { arg: 'left', eq: 'heading' } as const
 
-export const toolbarControlArgTypes: Partial<ArgTypes<ToolbarControls>> = {
+export const collectionToolbarControlArgTypes: Partial<
+  ArgTypes<CollectionToolbarControls>
+> = {
   ariaLabel: {
     control: 'text',
     description: 'The `aria-label` of `CollectionToolbar`.',

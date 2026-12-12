@@ -5,7 +5,7 @@ import {
   ViewSwitcher,
   type ViewSwitcherDefinition,
   type ViewSwitcherIconMap,
-} from '../../view-switcher/components'
+} from '../../collection-toolbar/view-switcher/components'
 import {
   formatCollectionViewText,
   pluralCollectionViewText,

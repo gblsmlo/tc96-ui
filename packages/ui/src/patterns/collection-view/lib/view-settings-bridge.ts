@@ -1,4 +1,4 @@
-import type { JsonValue } from '../../view-settings/lib/view-settings-schema'
+import type { JsonValue } from '../../collection-toolbar/view-settings/lib/view-settings-schema'
 import type {
   CollectionViewFilterValue,
   CollectionViewInput,

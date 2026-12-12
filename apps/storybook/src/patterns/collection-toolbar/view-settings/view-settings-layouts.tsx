@@ -76,10 +76,6 @@ export function PropertySubmenusLayout({
   )
 }
 
-export const InlineModeTabsLayout = (
-  controls: Readonly<ViewSettingsControls>,
-) => <PropertySubmenusLayout {...controls} modes={viewModes} />
-
 export const StackedModeTabsLayout = (
   controls: Readonly<ViewSettingsControls>,
 ) => <PropertySubmenusLayout {...controls} modes={agendaModes} />

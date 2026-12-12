@@ -5,9 +5,9 @@ import type {
   ViewSettingsSchema,
   ViewSettingsSchemaOption,
   ViewSettingsValue,
-} from '../../view-settings/components'
-import { ViewSettingsMenu } from '../../view-settings/components'
-import type { ViewSettingsIconMap } from '../../view-settings/components/view-settings-icons'
+} from '../../collection-toolbar/view-settings/components'
+import { ViewSettingsMenu } from '../../collection-toolbar/view-settings/components'
+import type { ViewSettingsIconMap } from '../../collection-toolbar/view-settings/components/view-settings-icons'
 import { filterOptionIds } from '../lib/filter-option-ids'
 import { initialCollectionViewState } from '../lib/initial-collection-view-state'
 import { collectionViewOptionLabel } from '../lib/option-label'

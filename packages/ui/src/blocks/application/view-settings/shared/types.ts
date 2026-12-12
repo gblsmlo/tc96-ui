@@ -4,7 +4,7 @@ import type {
   ViewSettingsFilterValues,
   ViewSettingsMode,
   ViewSettingsOption,
-} from '@tc96/ui/patterns/view-settings/components'
+} from '@tc96/ui/patterns/collection-toolbar/view-settings/components'
 import type { ReactNode } from 'react'
 
 export type ViewSettingsDensity = 'comfortable' | 'compact'
@@ -13,7 +13,7 @@ export type {
   ViewSettingsFilter,
   ViewSettingsFilterOption,
   ViewSettingsFilterValues,
-} from '@tc96/ui/patterns/view-settings/components'
+} from '@tc96/ui/patterns/collection-toolbar/view-settings/components'
 
 export interface ViewSettingsBlockLabels {
   clear: string
