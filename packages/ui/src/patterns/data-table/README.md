@@ -16,7 +16,7 @@ A semantic `<table>` on COSS `Table` and TanStack Table v9. Unlike `DataGrid`, i
 
 ## Group rows
 
-`getRowGroup(row)` opens a group at every run of equal consecutive values on the page; each run is its own `tbody`, opened by a row whose label cell is a `th scope="rowgroup"` with a chevron, the group and its count. `renderGroupCell({ group, count, collapsed, column, rows })` gives the group row one cell per column for subtotals. Collapse is uncontrolled (`defaultCollapsedGroupIds`) or controlled (`collapsedGroupIds`, `onCollapsedGroupIdsChange`); pass every id to collapse all. `getGroupToggleLabel(group, collapsed)` names the chevron.
+`getRowGroup(row)` opens a group at every run of equal consecutive values on the page; each run is its own `tbody`, opened by a row whose label cell is a `th scope="rowgroup"` with a chevron, the group name and its count. `getGroupLabel(group)` is that name; without it the key is the name. Collapse ids stay the key. `renderGroupCell({ group, count, collapsed, column, rows })` gives the group row one cell per column for subtotals and receives the key. Collapse is uncontrolled (`defaultCollapsedGroupIds`) or controlled (`collapsedGroupIds`, `onCollapsedGroupIdsChange`); pass every id to collapse all. `getGroupToggleLabel` receives the visible name and names the chevron.
 
 ## Row reorder
 

@@ -10,6 +10,24 @@ export const NON_LABEL_COLUMN_IDS: readonly string[] = [
   'drag',
 ]
 
+/** Start padding that lines a label column up with the group title. The chevron in that cell holds the title at 36px. */
+export const GROUP_LABEL_INSET_CLASS = 'ps-9'
+
+/** Column whose header and cells share the group title's start. Absent when a select column holds the chevron. */
+export function groupLabelInsetColumnId(
+  columns: readonly { id: string }[],
+): string | undefined {
+  const index = columns.findIndex(
+    (column) => !NON_LABEL_COLUMN_IDS.includes(column.id),
+  )
+  if (index < 0) return undefined
+  const selectBefore = columns
+    .slice(0, index)
+    .some((column) => column.id === 'select')
+  if (selectBefore) return undefined
+  return columns[index]?.id
+}
+
 export const FIXED_TABLE_CLASS =
   'table-fixed [&_td]:overflow-hidden [&_td]:text-ellipsis [&_th]:overflow-hidden'
 
