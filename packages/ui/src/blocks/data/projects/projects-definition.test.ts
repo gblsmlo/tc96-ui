@@ -60,6 +60,45 @@ describe('projects views', () => {
       expect(columns.priority).toBe(propertyLabels.priority)
       expect(columns.status).toBe(propertyLabels.status)
     }
+    const queue = projectsQueueDefinition.labels
+    expect<string[]>([
+      queue.sorts.status,
+      queue.sorts.priority,
+      queue.filters.priority,
+      projectsQueueDefinition.texts.views.backlog,
+    ]).toEqual([
+      propertyLabels.status,
+      propertyLabels.priority,
+      propertyLabels.priority,
+      statusLabels.backlog,
+    ])
+    const { actions, columns, filters, groupings, sorts } =
+      projectsTasksDefinition.labels
+    expect<string[]>([
+      columns.type,
+      columns.due,
+      columns.tags,
+      sorts.due,
+      sorts.priority,
+      filters.status,
+      filters.tags,
+      groupings.status,
+      groupings.priority,
+      actions.priority,
+      actions.type,
+    ]).toEqual([
+      propertyLabels.type,
+      propertyLabels.due,
+      propertyLabels.tags,
+      propertyLabels.due,
+      propertyLabels.priority,
+      propertyLabels.status,
+      propertyLabels.tags,
+      propertyLabels.status,
+      propertyLabels.priority,
+      propertyLabels.priority,
+      propertyLabels.type,
+    ])
   })
 
   it('shows the queue sub-tasks until the switch turns them off', () => {

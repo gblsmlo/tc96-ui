@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { propertyLabels } from '@tc96/ui/lib/vocabulary'
+import { propertyLabels, stateLabels } from '@tc96/ui/lib/vocabulary'
 import { initialCollectionState } from '@tc96/ui/patterns/collection/core'
 import { inventoryDefinition } from './inventory-definition'
 
@@ -25,6 +25,14 @@ describe('inventoryDefinition', () => {
     expect(propertyLabels.status).toBe(
       inventoryDefinition.labels.filters.status,
     )
+    expect(propertyLabels.category).toBe(
+      inventoryDefinition.labels.columns.category,
+    )
+    const { active, draft } = inventoryDefinition.labels.options.status
+    expect<string[]>([active, draft]).toEqual([
+      stateLabels.active,
+      stateLabels.draft,
+    ])
   })
 
   it('starts on the table at the medium density with every column', () => {

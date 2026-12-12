@@ -3,7 +3,6 @@ import {
   priorityAppearance,
   priorityLabels,
   priorityLevels,
-  priorityRank,
 } from '@tc96/ui/lib/vocabulary'
 import type { DataOptionAppearance } from './types'
 
@@ -17,8 +16,6 @@ export const dataPriorityAppearance: Record<
   DataPriority,
   DataOptionAppearance
 > = priorityAppearance
-
-export const dataPriorityRank: Record<DataPriority, number> = priorityRank
 
 export const defaultDataPriorityLabels: Record<DataPriority, string> =
   priorityLabels

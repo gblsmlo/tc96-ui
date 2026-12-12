@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 
 export function useControllable<TValue>(
   controlled: TValue | undefined,
@@ -15,15 +15,4 @@ export function useControllable<TValue>(
     [onChange],
   )
   return [value, setValue]
-}
-
-export function useStableHandler<TArgs extends unknown[]>(
-  handler: ((...args: TArgs) => void) | undefined,
-): ((...args: TArgs) => void) | undefined {
-  const ref = useRef(handler)
-  useLayoutEffect(() => {
-    ref.current = handler
-  })
-  const stable = useCallback((...args: TArgs) => ref.current?.(...args), [])
-  return handler ? stable : undefined
 }

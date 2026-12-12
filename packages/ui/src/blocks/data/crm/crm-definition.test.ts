@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { propertyLabels } from '@tc96/ui/lib/vocabulary'
+import { propertyLabels, stateLabels } from '@tc96/ui/lib/vocabulary'
 import {
   initialCollectionState,
   nextCollectionState,
@@ -73,6 +73,10 @@ describe('crm definitions', () => {
     expect(widen(crmCompaniesDefinition.labels.columns.tags)).toBe(
       propertyLabels.tags,
     )
+    for (const contacts of [crmPeopleDefinition, crmCompaniesDefinition]) {
+      expect(widen(contacts.labels.filters.tags)).toBe(propertyLabels.tags)
+      expect(widen(contacts.labels.options.lead.open)).toBe(stateLabels.open)
+    }
   })
 
   it('opens the leads on the board by stage and groups it by stage when entered without a grouping', () => {

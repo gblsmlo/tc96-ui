@@ -1,7 +1,8 @@
 import { ArrowRightIcon } from '@phosphor-icons/react'
 import type { PropertyIcon } from '@tc96/ui/patterns/properties/core'
 import type { SVGProps } from 'react'
-import { financeAccountTypeIcons, financeAccountTypes } from './finance-options'
+import { financeAccountTypeIcons } from './finance-appearance'
+import { financeAccountTypes } from './finance-options'
 import type {
   FinanceAccount,
   FinanceAccountType,

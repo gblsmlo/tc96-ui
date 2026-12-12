@@ -35,6 +35,20 @@ describe('revenue views', () => {
     expect<string>(revenueRenewalsDefinition.texts.fields.stage).toBe(
       propertyLabels.stage,
     )
+    const renewals = revenueRenewalsDefinition.labels
+    expect<string[]>([
+      revenueRegionsDefinition.labels.columns.account,
+      renewals.columns.account,
+      renewals.sorts.account,
+      renewals.sorts.stage,
+      revenueRenewalsDefinition.texts.fields.account,
+    ]).toEqual([
+      propertyLabels.account,
+      propertyLabels.account,
+      propertyLabels.account,
+      propertyLabels.stage,
+      propertyLabels.account,
+    ])
   })
 
   it('start the regions on the table grouped by region at the medium density', () => {

@@ -185,6 +185,7 @@ These rules are enforced by scripts, all part of `bun run check`:
 | `bun run overrides:check` | a class overrides a ui component's style without a registered exception |
 | `bun run vocabulary:check` | a status, priority or property label, tone or icon is declared outside the vocabulary |
 | `bun run dates:check` | a date is formatted outside `helpers/date` |
+| `bun run domains:check` | a data domain declares its collection outside its React-free definition, its parts and definition disagree on an id, or its block mounts a layout instead of `Collection` or ignores a consumer's `definition` |
 | `bun run docs:check` | an exported component or public prop lacks JSDoc |
 | `bun run composition:check` | a pattern's or block's `composition.graph.json` does not match its code and stories |
 | `bun run public-api:check` | the exports differ from the recorded baseline |

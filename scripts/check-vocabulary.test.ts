@@ -95,6 +95,11 @@ test('an exception drops only the matching file and rule', () => {
   ).toEqual([found[1]])
 })
 
+const inFinance = 'packages/ui/src/blocks/data/finance/finance-x.tsx'
+const inSibling = 'packages/ui/src/blocks/data/finance-extra/finance-x.tsx'
+const rulesIn = (file: string, source: string) =>
+  findInSource(file, source).map(({ rule }) => rule)
+
 const adopted = 'packages/ui/src/blocks/data/finance/labels.ts'
 
 const adoptedRules = (source: string) =>
@@ -118,13 +123,39 @@ test('a label option fails in an adopted block', () => {
   ).toEqual(["the property label 'Conta' comes from the vocabulary"])
 })
 
-test('the same property label outside the adopted blocks passes', () => {
+test('a property label literal fails in every data domain', () => {
+  for (const file of [
+    'packages/ui/src/blocks/data/inbox/inbox-definition.ts',
+    'packages/ui/src/blocks/data/documents/documents-definition.ts',
+    'packages/ui/src/blocks/data/revenue/labels.ts',
+  ])
+    expect(rulesIn(file, "const columns = { due: 'Vencimento' }")).toEqual([
+      "the property label 'Vencimento' comes from the vocabulary",
+    ])
   expect(
-    findInSource(
-      'packages/ui/src/blocks/data/revenue/labels.ts',
-      "const columns = { account: 'Conta' }",
+    rulesIn(
+      'packages/ui/src/blocks/data/inbox/inbox.tsx',
+      "const probe = { label: 'Outra conta' }",
+    ),
+  ).toEqual(["'Outra conta' is not a vocabulary term"])
+  expect(
+    rulesIn(
+      'packages/ui/src/blocks/data/documents/documents.tsx',
+      "const probe = { label: 'Tipo' }",
+    ),
+  ).toEqual(["the property label 'Tipo' comes from the vocabulary"])
+})
+
+test('a column label under another key passes outside finance and legal', () => {
+  expect(
+    rulesIn(
+      'packages/ui/src/blocks/data/inbox/inbox-definition.ts',
+      "const origins = { deadline: 'Prazo', header: 'Vencimento' }",
     ),
   ).toEqual([])
+})
+
+test('the same property label outside the data domains passes', () => {
   expect(
     findInSource(
       'apps/storybook/src/patterns/data-grid/data.ts',
@@ -183,11 +214,6 @@ test('a vocabulary reference passes in an adopted block', () => {
   ).toEqual([])
 })
 
-const inFinance = 'packages/ui/src/blocks/data/finance/finance-x.tsx'
-const inSibling = 'packages/ui/src/blocks/data/finance-extra/finance-x.tsx'
-const rulesIn = (file: string, source: string) =>
-  findInSource(file, source).map(({ rule }) => rule)
-
 test('Pagador and Situação are not vocabulary terms in the scoped folders', () => {
   expect(rulesIn(inFinance, "const a = { label: 'Pagador' }")).toEqual([
     "'Pagador' is not a vocabulary term",
@@ -224,5 +250,10 @@ test('the same icon import is free outside the scoped folders', () => {
   expect(
     rulesIn(inSibling, "import { BankIcon } from '@phosphor-icons/react'"),
   ).toEqual([])
-  expect(rulesIn(inSibling, "const a = { label: 'Pagador' }")).toEqual([])
+})
+
+test('Pagador is not a vocabulary term in any data domain', () => {
+  expect(rulesIn(inSibling, "const a = { label: 'Pagador' }")).toEqual([
+    "'Pagador' is not a vocabulary term",
+  ])
 })

@@ -31,7 +31,7 @@ import {
   defineCollectionParts,
 } from '@tc96/ui/patterns/collection/parts'
 import { ToolbarButton } from '@tc96/ui/toolbar'
-import { DataCollectionToolbarButton } from '../shared/collection/data-collection-toolbar'
+import { DataCollectionToolbarButton } from '../shared/collection/data-collection-toolbar-button'
 import {
   LegalAmountField,
   LegalClientsCell,
