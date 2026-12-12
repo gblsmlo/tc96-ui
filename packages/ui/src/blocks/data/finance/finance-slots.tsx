@@ -27,7 +27,7 @@ export function FinanceExportButton({
       render={<Button type="button" variant="outline" />}
     >
       <DownloadSimpleIcon aria-hidden="true" />
-      {texts.export}
+      <span className="max-sm:sr-only">{texts.export}</span>
     </ToolbarButton>
   )
 }

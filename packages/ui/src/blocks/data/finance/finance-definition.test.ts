@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import { readFileSync } from 'node:fs'
-import { basename, dirname } from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
 import {
   accountRoleLabels,
   accountTypeLabels,
@@ -38,6 +38,32 @@ const scanners = {
 
 const renderingModule = /^(react|react-dom)(\/|$)|^@phosphor-icons\//
 
+const packageNameOf = (specifier: string) =>
+  specifier
+    .split('/')
+    .slice(0, specifier.startsWith('@') ? 2 : 1)
+    .join('/')
+
+function isBuiltOnReact(specifier: string, importer: string): boolean {
+  if (/^(node|bun):/.test(specifier)) return false
+  const name = packageNameOf(specifier)
+  let directory = dirname(Bun.resolveSync(specifier, dirname(importer)))
+  while (directory !== dirname(directory)) {
+    const manifestPath = join(directory, 'package.json')
+    if (existsSync(manifestPath)) {
+      const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+      if (manifest.name === name)
+        return [manifest.dependencies, manifest.peerDependencies].some(
+          (dependencies) =>
+            dependencies !== undefined &&
+            ('react' in dependencies || 'react-dom' in dependencies),
+        )
+    }
+    directory = dirname(directory)
+  }
+  return false
+}
+
 function renderingCodeReachedFrom(entry: string): string[] {
   const seen = new Set<string>()
   const found: string[] = []
@@ -55,6 +81,10 @@ function renderingCodeReachedFrom(entry: string): string[] {
         found.push(`${path.join(' → ')} imports ${specifier}`)
       } else if (specifier.startsWith('.') || specifier.startsWith('@tc96/')) {
         visit(Bun.resolveSync(specifier, dirname(file)), path)
+      } else if (isBuiltOnReact(specifier, file)) {
+        found.push(
+          `${path.join(' → ')} imports ${specifier}, a package built on React`,
+        )
       }
     }
   }

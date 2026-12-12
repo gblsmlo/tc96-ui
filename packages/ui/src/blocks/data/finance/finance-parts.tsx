@@ -424,6 +424,7 @@ export const financePaymentsParts = defineCollectionParts<
     ),
     method: ({ labels, record }) => {
       const Icon = financePaymentMethodIcons[record.method]
+      if (!Icon) return null
       return (
         <span className="flex min-w-0 items-center gap-2">
           <Icon aria-hidden="true" className="size-4 shrink-0" />

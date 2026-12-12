@@ -3,5 +3,10 @@
     "file": "apps/storybook/src/primitives/date-picker",
     "rule": "legacy-format",
     "reason": "Composition-only node (Popover + Calendar + InputGroup); no DatePicker component exists for the single-file format; the owner decided on 2026-12-01 that it becomes a pattern; see .specs/docs-assembly/tasks/0002-agents-md-internal-scope.md."
+  },
+  {
+    "file": "apps/storybook/src/patterns/collection-toolbar/layouts",
+    "rule": "legacy-format",
+    "reason": "Patterns/CollectionToolbar/Layouts is the nested !autodocs page that gathers the filled toolbar layouts, as decided when the toolbar, view switcher and view settings were joined (eddf369d, #825); its stories keep their ids until the owner folds them into collection-toolbar.stories.tsx."
   }
 ]
