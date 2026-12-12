@@ -1,5 +1,5 @@
 import type { RowData } from '@tanstack/react-table'
-import { isGrowColumn } from '../../collection/shared/lib/column-width'
+import { isGrowColumn } from '../../layout-shared/lib/column-width'
 import { type ColumnSizing, NO_COLUMN_SIZING } from './column-layout'
 import { NON_NAVIGABLE_COLUMN_IDS } from './constants'
 import type { DataGridColumn } from './data-grid-features'

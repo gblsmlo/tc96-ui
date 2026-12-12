@@ -1,7 +1,7 @@
 'use client'
 
 import type { RowData } from '@tanstack/react-table'
-import { RowDragHandle } from '../../collection/shared/components/row-drag-handle'
+import { RowDragHandle } from '../../layout-shared/components/row-drag-handle'
 import type { DataGridColumnDef } from '../lib/data-grid-features'
 
 const ROW_DRAG_TYPE = 'data-grid-row'

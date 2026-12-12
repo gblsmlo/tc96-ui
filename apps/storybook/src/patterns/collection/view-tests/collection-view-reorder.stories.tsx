@@ -11,7 +11,7 @@ import {
 } from '@tc96/ui/patterns'
 import { useState } from 'react'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
-import { sleep } from '../../test-utils/sleep'
+import { sleep } from '../../../test-utils/sleep'
 
 interface Rule {
   readonly id: string
@@ -93,8 +93,8 @@ function Rules(props: Omit<RulesProps, 'definition' | 'parts' | 'records'>) {
 const meta = {
   component: Rules,
   parameters: { layout: 'padded' },
-  tags: ['!autodocs'],
-  title: 'Patterns/CollectionView/Reorder',
+  tags: ['!dev', '!autodocs'],
+  title: 'Patterns/Collection/Tests/Reorder',
 } satisfies Meta<typeof Rules>
 
 export default meta

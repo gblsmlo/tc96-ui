@@ -1,9 +1,9 @@
 import type {
-  CollectionDefinition,
   CollectionGroup,
   CollectionGroupingId,
   CollectionOption,
-} from '../../types/collection'
+  CollectionRecords,
+} from '../types/collection-records'
 
 const DEFAULT_UNASSIGNED_LABEL = 'Sem valor'
 
@@ -26,7 +26,7 @@ function createGroup<TRecord>(
 }
 
 export function projectCollection<TRecord>(
-  collection: CollectionDefinition<TRecord>,
+  collection: CollectionRecords<TRecord>,
   groupBy: CollectionGroupingId | null,
 ): readonly CollectionGroup<TRecord>[] {
   // Ausência de agrupamento não é uma projeção vazia: é a view que renderiza a

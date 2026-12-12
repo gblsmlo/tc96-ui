@@ -95,8 +95,8 @@ function OwnerBoard(
 const meta = {
   component: OwnerBoard,
   parameters: { layout: 'padded' },
-  tags: ['!autodocs'],
-  title: 'Patterns/CollectionView/Kanban',
+  tags: ['!dev', '!autodocs'],
+  title: 'Patterns/Collection/Tests/Kanban',
 } satisfies Meta<typeof OwnerBoard>
 
 export default meta

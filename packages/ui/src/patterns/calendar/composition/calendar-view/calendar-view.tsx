@@ -5,8 +5,8 @@ import { calendarDateKey, calendarRange } from '@tc96/ui/helpers/calendar-date'
 import { toZonedDateTime } from '@tc96/ui/helpers/zoned-date-time'
 import type { ReactNode } from 'react'
 import { useLayoutEffect, useMemo, useRef } from 'react'
-import type { CollectionDefinition } from '../../../collection/types/collection'
-import type { CollectionViewLoadingProps } from '../../../collection/types/view-status'
+import type { CollectionRecords } from '../../../layout-shared/types/collection-records'
+import type { CollectionViewLoadingProps } from '../../../layout-shared/types/view-status'
 import { CalendarMonthGrid } from '../../components/calendar-month-grid'
 import { CalendarResizeHandle } from '../../components/calendar-resize-handle'
 import { CalendarSegmentContent } from '../../components/calendar-segment-content'
@@ -51,7 +51,7 @@ export interface CalendarViewProps<TRecord = unknown>
   /** Whether a record can be moved or resized. A record it rejects gets no drag handle and no resize edges. Defaults to every record while `onRecordReschedule` is set. */
   canRescheduleRecord?: (record: TRecord) => boolean
   /** Só `getKey`, `getLabel` e `items` são lidos — data não é dimensão de agrupamento estática. */
-  collection: CollectionDefinition<TRecord>
+  collection: CollectionRecords<TRecord>
   /** Nome acessível do arraste ("Mover {label}"). Default: `collection.getLabel`. */
   getRecordLabel?: (record: TRecord) => string
   /** `null` = item sem lugar no calendário; a view não o renderiza. */

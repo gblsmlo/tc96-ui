@@ -4,9 +4,9 @@ import { Empty, EmptyDescription } from '@tc96/ui/empty'
 import { viewStatusLabels } from '@tc96/ui/lib/vocabulary'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
-import { skeletonKeys } from '../../collection/shared/lib/skeleton-keys'
-import type { CollectionDefinition } from '../../collection/types/collection'
-import type { CollectionViewStatusProps } from '../../collection/types/view-status'
+import { skeletonKeys } from '../../layout-shared/lib/skeleton-keys'
+import type { CollectionRecords } from '../../layout-shared/types/collection-records'
+import type { CollectionViewStatusProps } from '../../layout-shared/types/view-status'
 import {
   GalleryRowSkeleton,
   type GalleryRowSkeletonAnatomy,
@@ -27,7 +27,7 @@ const pageRowsClassName = {
 export interface GalleryViewProps<TRecord>
   extends CollectionViewStatusProps<GalleryRowSkeletonAnatomy> {
   /** Records to show, flat and in source order; only `getKey` and `records` are read. */
-  collection: CollectionDefinition<TRecord>
+  collection: CollectionRecords<TRecord>
   /** Size of the page the consumer passes. Reserves the height of a full page and sets the skeleton count while loading; it does not paginate. */
   pageSize?: GalleryPageSize
   /** Renders the card of one record. */

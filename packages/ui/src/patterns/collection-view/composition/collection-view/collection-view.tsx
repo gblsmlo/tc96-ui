@@ -20,17 +20,17 @@ import {
   type CollectionKanbanCardMove,
   CollectionLayoutOutlet,
 } from '../../../collection/composition/collection-layout-outlet'
-import {
-  SelectionActions,
-  type SelectionActionsProp,
-} from '../../../collection/shared/components/selection-actions'
-import { useLatestCallback } from '../../../collection/shared/hooks/use-latest-callback'
 import { CollectionProvider } from '../../../collection/store/collection-provider'
-import type { CollectionDefinition } from '../../../collection/types/collection'
+import type { CollectionRecords } from '../../../collection/types/collection'
 import type { DataGridTable } from '../../../data-grid/lib/data-grid-features'
 import type { DataTableRowDragAnnouncements } from '../../../data-table/data-table-types'
 import { useDataTable } from '../../../data-table/use-data-table'
 import type { KanbanColumnData } from '../../../kanban/types'
+import {
+  SelectionActions,
+  type SelectionActionsProp,
+} from '../../../layout-shared/components/selection-actions'
+import { useLatestCallback } from '../../../layout-shared/hooks/use-latest-callback'
 import {
   ListViewHeader,
   ListViewHeaderSelect,
@@ -236,13 +236,16 @@ export function CollectionView<
   const rows = useMemo(() => [...records] as CollectionViewRow<D>[], [records])
 
   const runRowAction = useLatestCallback(
-    (action: CollectionViewRowAction<D>, id: string) => {
+    (action: CollectionViewRowAction<D>, id: string, choice?: string) => {
       if (action.added) {
-        handlers?.[String(action.id)]?.({ ids: [id] })
+        handlers?.[String(action.id)]?.(
+          choice === undefined ? { ids: [id] } : { choice, ids: [id] },
+        )
         return
       }
       report({
         action: action.id,
+        ...(choice === undefined ? {} : { choice }),
         ids: [id],
         type: 'run',
       } as unknown as CollectionViewAction<D>)
@@ -251,7 +254,11 @@ export function CollectionView<
   const rowMenuOf = useMemo(() => {
     if (!collectionViewHasRowActions(definition)) return undefined
     return (record: CollectionViewRow<D>): ReactNode => {
-      const actions = resolveCollectionViewRowActions(definition, record)
+      const actions = resolveCollectionViewRowActions(
+        definition,
+        record,
+        catalogs,
+      )
       if (actions.length === 0) return null
       const id = String(recordField(record, keyField))
       return (
@@ -261,11 +268,12 @@ export function CollectionView<
           label={formatCollectionViewText(resolved.recordActions, {
             label: String(recordField(record, labelField)),
           })}
-          onRun={(action) => runRowAction(action, id)}
+          onRun={(action, choice) => runRowAction(action, id, choice)}
         />
       )
     }
   }, [
+    catalogs,
     definition,
     icons,
     keyField,
@@ -605,7 +613,7 @@ export function CollectionView<
     texts,
     timeZone,
   ])
-  const collection = useMemo<CollectionDefinition<CollectionViewRow<D>>>(
+  const collection = useMemo<CollectionRecords<CollectionViewRow<D>>>(
     () => ({
       getKey: (record) => String(recordField(record, keyField)),
       getLabel: (record) => String(recordField(record, labelField)),
@@ -812,7 +820,7 @@ export function CollectionView<
         ) : (
           <div
             className="flex min-h-0 min-w-0 flex-1 flex-col gap-3"
-            data-slot="collection-view-body"
+            data-slot="collection-content"
           >
             <CollectionProvider
               collection={collection}

@@ -1,8 +1,8 @@
 'use client'
 
 import type { CellContext, RowData } from '@tanstack/react-table'
-import { EditableInputCell } from '../collection/shared/components/editable-input-cell'
-import { toStringValue } from '../collection/shared/lib/format-value'
+import { EditableInputCell } from '../layout-shared/components/editable-input-cell'
+import { toStringValue } from '../layout-shared/lib/format-value'
 import type { DataTableColumnMeta } from './data-table-aggregation'
 import type { DataTableFeatures } from './data-table-features'
 import type { DataTableTableMeta } from './data-table-types'

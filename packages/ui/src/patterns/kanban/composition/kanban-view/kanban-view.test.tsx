@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-await import('../../../collection/test/dom')
+await import('../../test/dom')
 
 class MockResizeObserver {
   disconnect() {}

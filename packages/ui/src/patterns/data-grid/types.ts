@@ -1,9 +1,9 @@
-import type { ColumnWidthMeta } from '../collection/shared/lib/column-width'
+import type { ColumnWidthMeta } from '../layout-shared/lib/column-width'
 import type {
   RowDragAnnouncements,
   RowMove,
-} from '../collection/shared/lib/row-reorder'
-import type { CellSkeletonShape } from '../collection/types/cell-skeleton'
+} from '../layout-shared/lib/row-reorder'
+import type { CellSkeletonShape } from '../layout-shared/types/cell-skeleton'
 
 /**
  * How `DataGridCell` renders a column. `custom` leaves the cell to the column
@@ -51,7 +51,7 @@ export type DataGridColumnType = (typeof DATA_GRID_COLUMN_TYPES)[number]
 /** Horizontal alignment of a cell: `start`, `center` or `end`. */
 export type DataGridAlign = 'start' | 'center' | 'end'
 
-export type { CollectionDensity } from '../collection/types/collection'
+export type { CollectionDensity } from '../layout-shared/types/density'
 
 /** A choice of a `select` or `badge` column. */
 export interface DataGridSelectOption {

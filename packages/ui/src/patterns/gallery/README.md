@@ -1,6 +1,6 @@
 # Gallery View
 
-`GalleryView` renders a collection as a responsive grid. The component is controlled: the consumer passes a `CollectionDefinition` and a `renderRecord` function, and nothing is fetched, filtered, grouped, sorted or persisted inside the view. Card anatomy, interaction and selection belong to the consumer renderer.
+`GalleryView` renders a collection as a responsive grid. The component is controlled: the consumer passes a `CollectionRecords` and a `renderRecord` function, and nothing is fetched, filtered, grouped, sorted or persisted inside the view. Card anatomy, interaction and selection belong to the consumer renderer.
 
 ## Renderer contract
 

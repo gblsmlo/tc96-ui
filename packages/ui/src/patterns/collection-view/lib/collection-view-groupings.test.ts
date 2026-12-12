@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { projectCollection } from '../../collection/shared/lib/project-collection'
+import { projectCollection } from '../../layout-shared/lib/project-collection'
 import type {
   CollectionViewInput,
   CollectionViewType,

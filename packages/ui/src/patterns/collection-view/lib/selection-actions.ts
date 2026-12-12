@@ -32,7 +32,7 @@ function offersSelection(action: CollectionViewActionInput): boolean {
     : action.on.includes('selection')
 }
 
-function choiceIdsOf(
+export function choiceIdsOf(
   choices: CollectionViewOptionsInput,
   catalogs:
     | Readonly<

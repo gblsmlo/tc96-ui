@@ -6,7 +6,7 @@ import {
   useMemo,
   useRef,
 } from 'react'
-import { useLatestCallback } from '../../collection/shared/hooks/use-latest-callback'
+import { useLatestCallback } from '../../layout-shared/hooks/use-latest-callback'
 import type { CellIdentity, CellRegistry } from '../lib/cell-registry'
 import {
   PENDING_SELECT_CLICK_WINDOW_MS,

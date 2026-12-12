@@ -150,8 +150,8 @@ function Accounts(
 const meta = {
   component: Accounts,
   parameters: { layout: 'padded' },
-  tags: ['!autodocs'],
-  title: 'Patterns/CollectionView/TableGroup',
+  tags: ['!dev', '!autodocs'],
+  title: 'Patterns/Collection/Tests/TableGroup',
 } satisfies Meta<typeof Accounts>
 
 export default meta

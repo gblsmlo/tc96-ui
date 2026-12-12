@@ -2,5 +2,5 @@
   "pattern": "collection-view",
   "nodes": [{ "id": "CollectionView", "from": "@tc96/ui/patterns" }],
   "edges": [],
-  "reference": "patterns-collectionview--default"
+  "reference": "patterns-collection--default"
 }

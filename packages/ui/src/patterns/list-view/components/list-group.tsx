@@ -11,8 +11,8 @@ import { Separator } from '@tc96/ui/separator'
 import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import { Fragment, type ReactNode, useId } from 'react'
-import { DEFAULT_LOADING_ROWS } from '../../collection/shared/lib/skeleton-keys'
-import type { CollectionGroup } from '../../collection/types/collection'
+import { DEFAULT_LOADING_ROWS } from '../../layout-shared/lib/skeleton-keys'
+import type { CollectionGroup } from '../../layout-shared/types/collection-records'
 import {
   ListRowSkeleton,
   type ListRowSkeletonAnatomy,

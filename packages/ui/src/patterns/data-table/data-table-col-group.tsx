@@ -2,7 +2,7 @@ import {
   isGrowColumn,
   minWidthOf,
   type WidthColumn,
-} from '../collection/shared/lib/column-width'
+} from '../layout-shared/lib/column-width'
 
 export const NON_LABEL_COLUMN_IDS: readonly string[] = [
   'select',

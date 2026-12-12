@@ -11,8 +11,8 @@ import {
 import {
   interactiveControls,
   interactiveDescendants,
-} from '../../collection/shared/lib/interactive-descendants'
-import type { CollectionDensity } from '../../collection/types/collection'
+} from '../../layout-shared/lib/interactive-descendants'
+import type { CollectionDensity } from '../../layout-shared/types/density'
 
 export const ListRowHeadingLevelContext = createContext<2 | 3>(3)
 

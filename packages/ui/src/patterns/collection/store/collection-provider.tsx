@@ -9,10 +9,10 @@ import {
 } from 'react'
 
 import type {
-  CollectionDefinition,
   CollectionPreferences,
   CollectionPreferencesChangeDetails,
   CollectionPreferencesChangeReason,
+  CollectionRecords,
 } from '../types/collection'
 import { CollectionBusyProvider } from './collection-busy'
 import { CollectionLoadingLabelContext } from './collection-loading-label'
@@ -30,7 +30,7 @@ export interface CollectionProviderProps<TRecord> {
     | ReactNode
     | ((context: CollectionProviderValue<TRecord>) => ReactNode)
   /** The prepared records, grouping options and key and label getters. */
-  collection: CollectionDefinition<TRecord>
+  collection: CollectionRecords<TRecord>
   /** Initial layout and grouping when the preferences are uncontrolled. */
   defaultPreferences?: Partial<CollectionPreferences>
   /** Called with the next preferences and the reason for the change. */
@@ -43,7 +43,7 @@ export interface CollectionProviderProps<TRecord> {
 }
 
 export interface CollectionProviderValue<TRecord> {
-  collection: CollectionDefinition<TRecord>
+  collection: CollectionRecords<TRecord>
   preferences: CollectionPreferences
   setPreferences: (
     preferences:

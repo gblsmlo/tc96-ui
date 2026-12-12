@@ -3,13 +3,13 @@
 import type { Row, RowData } from '@tanstack/react-table'
 import { TableBody } from '@tc96/ui/table'
 import { type ReactNode, useMemo } from 'react'
-import { RowReorderProvider } from '../collection/shared/components/row-reorder-provider'
-import { useLatestCallback } from '../collection/shared/hooks/use-latest-callback'
+import { RowReorderProvider } from '../layout-shared/components/row-reorder-provider'
+import { useLatestCallback } from '../layout-shared/hooks/use-latest-callback'
 import {
   collectGroupRows,
   countGroupRows,
   splitGroupSections,
-} from '../collection/shared/lib/group-runs'
+} from '../layout-shared/lib/group-runs'
 import { NON_LABEL_COLUMN_IDS } from './data-table-col-group'
 import type { DataTableFeatures, DataTableTable } from './data-table-features'
 import {

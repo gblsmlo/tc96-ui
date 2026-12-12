@@ -46,7 +46,7 @@ export type {
   KanbanColumnData,
   KanbanColumnOption,
 } from '../kanban/types'
-export { projectCollection } from './shared/lib/project-collection'
+export { projectCollection } from '../layout-shared/lib/project-collection'
 export type {
   CollectionDefinition,
   CollectionGroup,
@@ -56,4 +56,5 @@ export type {
   CollectionOption,
   CollectionPreferences,
   CollectionRecordChange,
+  CollectionRecords,
 } from './types/collection'

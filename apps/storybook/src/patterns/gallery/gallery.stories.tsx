@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  type CollectionDefinition,
+  type CollectionRecords,
   GalleryRowSkeleton,
   GalleryView,
 } from '@tc96/ui/patterns'
@@ -266,7 +266,7 @@ interface AnatomyRecord {
   id: string
 }
 
-const anatomyCollection: CollectionDefinition<AnatomyRecord> = {
+const anatomyCollection: CollectionRecords<AnatomyRecord> = {
   getKey: (record) => record.id,
   getLabel: (record) => record.id,
   groupings: [],

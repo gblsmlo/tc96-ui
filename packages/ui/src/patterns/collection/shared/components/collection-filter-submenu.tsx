@@ -13,7 +13,7 @@ import {
 } from '@tc96/ui/menu'
 import { Skeleton } from '@tc96/ui/skeleton'
 import type { ReactElement } from 'react'
-import { skeletonKeys } from '../lib/skeleton-keys'
+import { skeletonKeys } from '../../../layout-shared/lib/skeleton-keys'
 
 /**
  * `MenuRadioGroup` não representa ausência de escolha: `value=''` deixa o grupo

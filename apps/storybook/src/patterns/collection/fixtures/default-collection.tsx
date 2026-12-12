@@ -14,8 +14,8 @@ import {
   CalendarEventChip,
   CalendarEventChipTitle,
   type CollectionCalendarViewProps,
-  type CollectionDefinition,
   type CollectionLayout,
+  type CollectionRecords,
   type DataGridColumnDef,
   type DataTableColumnDef,
   KanbanCard,
@@ -117,7 +117,7 @@ export const statusLabelOf = (status: ItemStatus) =>
 
 export const createItemCollection = (
   records: readonly CollectionItem[],
-): CollectionDefinition<CollectionItem> => ({
+): CollectionRecords<CollectionItem> => ({
   getKey: (item) => item.id,
   getLabel: (item) => item.title,
   groupings: [

@@ -1,6 +1,6 @@
 import type { RowData } from '@tanstack/react-table'
 import type { CSSProperties } from 'react'
-import { GROW_COLUMN_MIN_WIDTH } from '../../collection/shared/lib/column-width'
+import { GROW_COLUMN_MIN_WIDTH } from '../../layout-shared/lib/column-width'
 import type { DataGridColumn } from './data-grid-features'
 
 export interface ColumnLayout {

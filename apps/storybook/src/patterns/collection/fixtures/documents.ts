@@ -4,7 +4,7 @@ import {
   NotebookIcon,
 } from '@phosphor-icons/react'
 import { formatRelativeTime } from '@tc96/ui/helpers/date'
-import type { CollectionDefinition } from '@tc96/ui/patterns'
+import type { CollectionRecords } from '@tc96/ui/patterns'
 import { NOW, peopleById } from './tasks'
 
 export type DocumentKind = 'note' | 'document' | 'bookmark'
@@ -196,7 +196,7 @@ export const ownerName = (document: DocumentRecord) =>
 
 export const createDocumentCollection = (
   records: readonly DocumentRecord[],
-): CollectionDefinition<DocumentRecord> => ({
+): CollectionRecords<DocumentRecord> => ({
   getKey: (document) => document.id,
   getLabel: (document) => document.title,
   groupings: [],

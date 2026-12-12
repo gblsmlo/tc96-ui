@@ -4,7 +4,7 @@ import {
   type StatusCategory,
   statusAppearance,
 } from '@tc96/ui/lib/vocabulary'
-import type { CollectionDefinition } from '@tc96/ui/patterns'
+import type { CollectionRecords } from '@tc96/ui/patterns'
 
 export type DealStage =
   | 'lead'
@@ -166,7 +166,7 @@ export const initialDeals: Deal[] = [
   },
 ]
 
-export const dealGroupings: CollectionDefinition<Deal>['groupings'] = [
+export const dealGroupings: CollectionRecords<Deal>['groupings'] = [
   {
     getGroupId: (deal) => deal.stage,
     id: 'stage',
@@ -182,7 +182,7 @@ export const dealGroupings: CollectionDefinition<Deal>['groupings'] = [
 
 export const createDealCollection = (
   records: readonly Deal[],
-): CollectionDefinition<Deal> => ({
+): CollectionRecords<Deal> => ({
   getKey: (deal) => deal.id,
   getLabel: (deal) => deal.company,
   groupings: dealGroupings,

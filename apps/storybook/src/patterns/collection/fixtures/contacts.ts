@@ -3,7 +3,7 @@ import {
   defineStatusAppearance,
   propertyLabels,
 } from '@tc96/ui/lib/vocabulary'
-import type { CollectionDefinition, PropertyOption } from '@tc96/ui/patterns'
+import type { CollectionRecords, PropertyOption } from '@tc96/ui/patterns'
 
 export type ContactStage =
   | 'none'
@@ -234,7 +234,7 @@ export const initialContacts: Contact[] = [
   },
 ]
 
-export const contactGroupings: CollectionDefinition<Contact>['groupings'] = [
+export const contactGroupings: CollectionRecords<Contact>['groupings'] = [
   {
     getGroupId: (contact) => contact.stage,
     id: 'stage',
@@ -252,7 +252,7 @@ export const contactGroupings: CollectionDefinition<Contact>['groupings'] = [
 
 export const createContactCollection = (
   records: readonly Contact[],
-): CollectionDefinition<Contact> => ({
+): CollectionRecords<Contact> => ({
   getKey: (contact) => contact.id,
   getLabel: (contact) => contact.name,
   groupings: contactGroupings,

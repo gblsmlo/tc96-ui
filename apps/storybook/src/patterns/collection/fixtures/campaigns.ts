@@ -12,7 +12,7 @@ import {
   propertyLabels,
   statusLabels,
 } from '@tc96/ui/lib/vocabulary'
-import type { CollectionDefinition, PropertyOption } from '@tc96/ui/patterns'
+import type { CollectionRecords, PropertyOption } from '@tc96/ui/patterns'
 
 export type CampaignObjective =
   | 'awareness'
@@ -339,7 +339,7 @@ export const initialCampaigns: Campaign[] = [
   },
 ]
 
-export const campaignGroupings: CollectionDefinition<Campaign>['groupings'] = [
+export const campaignGroupings: CollectionRecords<Campaign>['groupings'] = [
   {
     getGroupId: (campaign) => campaign.status,
     id: 'status',
@@ -370,7 +370,7 @@ export const campaignGroupings: CollectionDefinition<Campaign>['groupings'] = [
 
 export const createCampaignCollection = (
   records: readonly Campaign[],
-): CollectionDefinition<Campaign> => ({
+): CollectionRecords<Campaign> => ({
   getKey: (campaign) => campaign.id,
   getLabel: (campaign) => campaign.name,
   groupings: campaignGroupings,

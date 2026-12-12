@@ -97,8 +97,8 @@ function Members({
 const meta = {
   component: Members,
   parameters: { layout: 'padded' },
-  tags: ['!autodocs'],
-  title: 'Patterns/CollectionView/PageSize',
+  tags: ['!dev', '!autodocs'],
+  title: 'Patterns/Collection/Tests/PageSize',
 } satisfies Meta<typeof Members>
 
 export default meta

@@ -13,7 +13,7 @@ A day, week or month calendar of one collection, usable alone or mounted by `Col
 | `lib/` | layout, slot, drag and resize math and the seeded skeleton arrangement (`calendar-skeleton.ts`), each with its test; the labels, hour labels, defaults and root class shared with the fallback (`calendar-frame.ts`) |
 | `types.ts` | the schedule, slot, placement and reschedule contracts |
 
-Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts` and `collection/types/`; the date helpers come from `@tc96/ui/helpers`. It never imports another layout.
+Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts` and `layout-shared/types/`; the date helpers come from `@tc96/ui/helpers`. It never imports another layout.
 
 ## Dependents
 

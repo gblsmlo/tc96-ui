@@ -1,7 +1,7 @@
 import { Skeleton } from '@tc96/ui/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
-import type { CellSkeletonShape } from '../../types/cell-skeleton'
+import type { CellSkeletonShape } from '../types/cell-skeleton'
 
 /** The placeholder a table or grid cell shows while its row loads, at the height of the loaded content. */
 export function CellSkeleton({

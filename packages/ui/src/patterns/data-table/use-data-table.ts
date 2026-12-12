@@ -16,8 +16,8 @@ import {
   useTable,
 } from '@tanstack/react-table'
 import { createElement, useMemo } from 'react'
-import { useControllableTableState } from '../collection/shared/hooks/use-controllable-table-state'
-import { useLatestCallback } from '../collection/shared/hooks/use-latest-callback'
+import { useControllableTableState } from '../layout-shared/hooks/use-controllable-table-state'
+import { useLatestCallback } from '../layout-shared/hooks/use-latest-callback'
 import { DataTableCell } from './data-table-cell'
 import {
   type DataTableColumnDef,

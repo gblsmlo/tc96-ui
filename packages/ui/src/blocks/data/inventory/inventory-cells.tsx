@@ -1,7 +1,7 @@
 import { WarningIcon } from '@phosphor-icons/react'
 import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
-import { EditableInputCell } from '@tc96/ui/patterns/collection/shared/components/editable-input-cell'
 import type { CollectionViewCellProps } from '@tc96/ui/patterns/collection-view/parts'
+import { EditableInputCell } from '@tc96/ui/patterns/layout-shared/components/editable-input-cell'
 import { Switch } from '@tc96/ui/switch'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'

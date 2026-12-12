@@ -7,6 +7,9 @@ import {
   MenuItem,
   MenuPopup,
   MenuSeparator,
+  MenuSub,
+  MenuSubPopup,
+  MenuSubTrigger,
   MenuTrigger,
 } from '@tc96/ui/menu'
 import { Fragment, type ReactNode } from 'react'
@@ -17,7 +20,7 @@ export interface CollectionViewRowMenuProps<D> {
   actions: readonly CollectionViewRowAction<D>[]
   icons: Readonly<Record<string, CollectionViewIcon | undefined>>
   label: string
-  onRun: (action: CollectionViewRowAction<D>) => void
+  onRun: (action: CollectionViewRowAction<D>, choice?: string) => void
 }
 
 export function CollectionViewRowMenu<D>({
@@ -45,10 +48,29 @@ export function CollectionViewRowMenu<D>({
           return (
             <Fragment key={String(action.id)}>
               {separated ? <MenuSeparator /> : null}
-              <MenuItem onClick={() => onRun(action)} variant={action.tone}>
-                {Icon === undefined ? null : <Icon />}
-                {action.label}
-              </MenuItem>
+              {action.choices === null ? (
+                <MenuItem onClick={() => onRun(action)} variant={action.tone}>
+                  {Icon === undefined ? null : <Icon />}
+                  {action.label}
+                </MenuItem>
+              ) : (
+                <MenuSub>
+                  <MenuSubTrigger>
+                    {Icon === undefined ? null : <Icon />}
+                    {action.label}
+                  </MenuSubTrigger>
+                  <MenuSubPopup>
+                    {action.choices.map((choice) => (
+                      <MenuItem
+                        key={choice.id}
+                        onClick={() => onRun(action, choice.id)}
+                      >
+                        {choice.label}
+                      </MenuItem>
+                    ))}
+                  </MenuSubPopup>
+                </MenuSub>
+              )}
             </Fragment>
           )
         })}
