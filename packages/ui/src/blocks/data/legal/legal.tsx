@@ -2,6 +2,7 @@
 
 import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
 import {
+  type CollectionDefinition,
   type CollectionState,
   initialCollectionState,
 } from '@tc96/ui/patterns/collection/core'
@@ -27,17 +28,19 @@ import type {
   LegalPhase,
 } from './types'
 
-type LegalContextProps<K extends LegalContext> = {
+type LegalContextProps<
+  K extends LegalContext,
+  D extends CollectionDefinition = LegalViews[K],
+> = {
   /** What the block lists: `matters`, `deadlines`, `publications`, `monitoring`, `contracts`, `fees` or `clients`. Changing it remounts the collection with the next context's initial state. */
   context: K
-  /** Overrides the context's parts map from `legalParts`, for example without the `toolbarEnd` slot that draws Novo in `matters`. */
-  parts?: CollectionParts<LegalViews[K], LegalPartsOptions>
+  /** Overrides `legalViews[context]`, typically produced with `extendCollection`; the first state, the kind names of `matters` and the stage names of `monitoring` come from it. */
+  definition?: D
+  /** Overrides the context's parts map from `legalParts`, for example without the `toolbarEnd` slot that draws Novo in `matters`; typically produced with `defineCollectionParts` against `definition`. */
+  parts?: CollectionParts<NoInfer<D>, LegalPartsOptions>
   /** ISO currency code of the amounts, `BRL` by default. */
   currency?: string
-} & Omit<
-  CollectionProps<LegalViews[K], LegalPartsOptions>,
-  'definition' | 'parts'
->
+} & Omit<CollectionProps<D, LegalPartsOptions>, 'definition' | 'parts'>
 
 export type LegalProps = {
   [K in LegalContext]: LegalContextProps<K>
@@ -47,8 +50,18 @@ type Catalogs = Readonly<
   Record<string, readonly CollectionCatalogOption[] | undefined>
 >
 
+interface LegalDefinitionWords {
+  readonly labels: {
+    readonly options?: Readonly<
+      Record<string, Readonly<Record<string, string>> | undefined>
+    >
+  }
+  readonly texts?: { readonly kinds?: Readonly<Record<string, string>> }
+}
+
 function contextCatalogs(
   context: LegalContext,
+  definition: LegalDefinitionWords,
   catalogs: Catalogs | undefined,
   view: string | null,
   selected: readonly object[],
@@ -60,10 +73,10 @@ function contextCatalogs(
         ? all.filter((phase) => legalMatterTakesPhase({ kind: view }, phase))
         : all
     const matters = selected as readonly LegalMatter[]
-    const { kinds } = legalViews.matters.texts
+    const kinds = definition.texts?.kinds ?? {}
     return {
       ...catalogs,
-      kinds: legalMatterKinds.map((id) => ({ id, label: kinds[id] })),
+      kinds: legalMatterKinds.map((id) => ({ id, label: kinds[id] ?? id })),
       phases,
       stageChoices: phases.filter((phase) =>
         matters.every((matter) => legalMatterTakesPhase(matter, phase)),
@@ -72,33 +85,46 @@ function contextCatalogs(
   }
   if (context === 'monitoring') {
     const monitorings = selected as readonly LegalMonitoring[]
-    const labels = legalViews.monitoring.labels.options.stage
+    const labels = definition.labels.options?.stage ?? {}
     return {
       ...catalogs,
       stageChoices: legalMonitoringStates
         .filter((state) =>
           monitorings.every((item) => legalMonitoringTakesState(item, state)),
         )
-        .map((id) => ({ id, label: labels[id] })),
+        .map((id) => ({ id, label: labels[id] ?? id })),
     }
   }
   return catalogs
 }
 
-/** The one collection block of the legal domain, built on `Collection` with the definition of `legalViews[context]` and the parts of `legalParts[context]`: every context renders as a Tabela, and every one but `publications` also as a Kanban grouped by its stage. In `matters` the phases follow the view, and the Fase bulk action, like Situação in `monitoring`, offers only the stages every selected record takes. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records. */
-export function Legal(props: LegalProps): ReactNode {
+/** The one collection block of the legal domain, built on `Collection` with the definition of `legalViews[context]` (or the `definition` the consumer passes, typically from `extendCollection`) and the parts of `legalParts[context]`: every context renders as a Tabela, and every one but `publications` also as a Kanban grouped by its stage. In `matters` the phases follow the view, and the Fase bulk action, like Situação in `monitoring`, offers only the stages every selected record takes. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records. */
+export function Legal(props: LegalProps): ReactNode
+/** `Legal` with a `definition` override, typically from `extendCollection`: `parts` and `catalogs` are typed against it. */
+export function Legal<
+  K extends LegalContext,
+  const D extends CollectionDefinition,
+>(
+  props: LegalContextProps<K, D> & {
+    /** Replaces `legalViews[context]`. */
+    definition: D
+  },
+): ReactNode
+/** Mirrors the state it reads (the view and the selection for the stage choices) and mounts `Collection` with the context's definition and parts. */
+export function Legal(props: object): ReactNode {
   const {
     catalogs,
     context,
     currency = 'BRL',
     defaultState,
+    definition: override,
     onStateChange,
     parts,
     records,
     state,
     ...rest
-  } = props as unknown as LegalContextProps<LegalContext>
-  const definition = legalViews[context]
+  } = props as LegalContextProps<LegalContext, CollectionDefinition>
+  const definition: CollectionDefinition = override ?? legalViews[context]
   const [seen, setSeen] = useState<{
     context: LegalContext
     state: CollectionState
@@ -119,8 +145,15 @@ export function Legal(props: LegalProps): ReactNode {
     [records, shown.selectedIds],
   )
   const mountedCatalogs = useMemo(
-    () => contextCatalogs(context, catalogs as Catalogs, shown.view, selected),
-    [catalogs, context, selected, shown.view],
+    () =>
+      contextCatalogs(
+        context,
+        definition as LegalDefinitionWords,
+        catalogs as Catalogs,
+        shown.view,
+        selected,
+      ),
+    [catalogs, context, definition, selected, shown.view],
   )
   const base = parts ?? legalParts[context]
   const mountedParts = useMemo(

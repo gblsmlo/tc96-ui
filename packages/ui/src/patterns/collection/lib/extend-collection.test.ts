@@ -280,6 +280,11 @@ describe('extendCollection: change', () => {
     })
   })
 
+  test('keeps every text when the extension changes none', () => {
+    const result = extend(base, { remove: { columns: ['owner'] } })
+    expect(result.texts).toEqual(base.texts)
+  })
+
   test('shallow-merges defaults and keeps the ones it does not name', () => {
     const result = extend(base, {
       change: { defaults: { view: 'team' } },

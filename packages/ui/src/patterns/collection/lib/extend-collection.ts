@@ -583,7 +583,7 @@ export function extendCollection<
     result.defaults = dropRemovedDefaults(defaultsBefore, remove)
   }
   if (base.texts !== undefined || change.texts !== undefined) {
-    result.texts = deepMerge(base.texts, change.texts)
+    result.texts = deepMerge(base.texts, change.texts ?? {})
   }
 
   const previous = plain(base).__added as AddedIds | undefined

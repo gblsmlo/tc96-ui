@@ -3,8 +3,10 @@ import {
   Tasks,
   type TasksProps,
   type TasksTask,
+  tasksDefinition,
   tasksPriorities,
 } from '@tc96/ui/blocks/data/tasks'
+import { extendCollection } from '@tc96/ui/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
@@ -455,4 +457,40 @@ export const MountsOnceInTheKanban: Story = {
     mode: 'kanban',
     recordText: firstTask.title,
   }),
+}
+
+const withUnknownColumn = extendCollection(tasksDefinition, {
+  add: { columns: [{ id: 'extra' }], labels: { columns: { extra: 'Extra' } } },
+})
+
+const cellsUnder = (canvasElement: HTMLElement, header: string) => {
+  const canvas = within(canvasElement)
+  const index = canvas
+    .getAllByRole('columnheader')
+    .findIndex((cell) => cell.textContent?.trim() === header)
+  return canvas
+    .getAllByRole('row')
+    .slice(1)
+    .map((row) => row.children[index])
+}
+
+export const UnknownColumnDrawsNothing: Story = {
+  args: {
+    defaultState: { layout: 'datatable' },
+    definition: withUnknownColumn,
+  } as never,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(await canvas.findByText(firstPage[0].title)).toBeVisible()
+    const headers = canvas
+      .getAllByRole('columnheader')
+      .map((header) => header.textContent?.trim())
+    await expect(headers).toContain('Extra')
+    const extra = cellsUnder(canvasElement, 'Extra')
+    await expect(extra).toHaveLength(firstPage.length)
+    for (const cell of extra) await expect(cell).toHaveTextContent(/^$/)
+    const titles = cellsUnder(canvasElement, 'Tarefa')
+    await expect(titles[0]).toHaveTextContent(firstPage[0].title)
+  },
+  tags: ['!dev', '!autodocs'],
 }
