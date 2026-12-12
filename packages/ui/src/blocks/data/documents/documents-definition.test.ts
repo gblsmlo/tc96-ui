@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
+import { propertyLabels } from '@tc96/ui/lib/vocabulary'
 import { initialCollectionState } from '@tc96/ui/patterns/collection/core'
 import { documentsDefinition } from './documents-definition'
 import { documentsRowOf } from './documents-options'
@@ -34,8 +35,25 @@ describe('documentsDefinition', () => {
       'types.ts',
     ]) {
       const source = readFileSync(new URL(`./${name}`, import.meta.url), 'utf8')
-      expect(source).not.toMatch(/from ['"](react|@phosphor-icons\/react)['"]/)
+      expect(source).not.toMatch(
+        /from ['"](react|@phosphor-icons\/react|@tc96\/ui\/lib\/vocabulary)['"]/,
+      )
     }
+  })
+
+  it('repeats the vocabulary type and creation date labels it cannot import', () => {
+    const { columns, filters, groupings } = documentsDefinition.labels
+    expect<string[]>([
+      columns.type,
+      filters.type,
+      groupings.type,
+      columns.createdAt,
+    ]).toEqual([
+      propertyLabels.type,
+      propertyLabels.type,
+      propertyLabels.type,
+      propertyLabels.createdAt,
+    ])
   })
 
   it('starts on the table, newest first, with every column', () => {

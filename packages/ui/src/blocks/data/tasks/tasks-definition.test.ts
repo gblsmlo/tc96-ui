@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { priorityLabels, statusLabels } from '@tc96/ui/lib/vocabulary'
+import {
+  priorityLabels,
+  propertyLabels,
+  statusLabels,
+} from '@tc96/ui/lib/vocabulary'
 import {
   initialCollectionState,
   nextCollectionState,
@@ -33,6 +37,29 @@ describe('tasksDefinition', () => {
     expect(widen(tasksDefinition.labels.options.priority)).toEqual(
       priorityLabels,
     )
+    const { actions, columns, filters, groupings, sorts } =
+      tasksDefinition.labels
+    expect<string[]>([
+      columns.priority,
+      columns.tags,
+      sorts.priority,
+      filters.status,
+      filters.priority,
+      groupings.status,
+      groupings.priority,
+      actions.status,
+      actions.priority,
+    ]).toEqual([
+      propertyLabels.priority,
+      propertyLabels.tags,
+      propertyLabels.priority,
+      propertyLabels.status,
+      propertyLabels.priority,
+      propertyLabels.status,
+      propertyLabels.priority,
+      propertyLabels.status,
+      propertyLabels.priority,
+    ])
   })
 
   it('groups the Kanban by status when entered without a grouping', () => {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
+import { emptyValueLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
   extendCollection,
   initialCollectionState,
@@ -16,8 +17,17 @@ describe('inboxDefinition', () => {
     ]
     for (const file of files) {
       const source = readFileSync(file, 'utf8')
-      expect(source).not.toMatch(/from ['"](react|@phosphor-icons\/react)['"]/)
+      expect(source).not.toMatch(
+        /from ['"](react|@phosphor-icons\/react|@tc96\/ui\/lib\/vocabulary)['"]/,
+      )
     }
+  })
+
+  it('repeats the vocabulary due labels it cannot import', () => {
+    expect<string>(inboxDefinition.labels.columns.due).toBe(propertyLabels.due)
+    expect<string>(inboxDefinition.texts.noDue).toBe(
+      emptyValueLabels.display(propertyLabels.due),
+    )
   })
 
   it('clears the kind filter when switching to a category that does not offer it', () => {

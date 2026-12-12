@@ -180,9 +180,7 @@ const strictScope: Scope = {
 const strictRoots = [
   'packages/ui/src/blocks/application/record-group/',
   'packages/ui/src/blocks/application/stats/finance/',
-  'packages/ui/src/blocks/data/finance/',
-  'packages/ui/src/blocks/data/legal/',
-  'packages/ui/src/blocks/data/shared/',
+  'packages/ui/src/blocks/data/',
   'apps/storybook/src/blocks/application/stats/finance/',
   'apps/storybook/src/blocks/data/finance/',
   'apps/storybook/src/blocks/data/legal/',

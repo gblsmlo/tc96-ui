@@ -14,7 +14,7 @@ const account = (
   id,
   name: id,
   nrr,
-  owner: { id: 'o', label: 'Owner' },
+  owner: { id: 'o', label: 'Ana Lima' },
   regionId,
   renewal,
 })

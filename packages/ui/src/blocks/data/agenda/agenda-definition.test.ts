@@ -20,5 +20,6 @@ describe('agendaDefinition', () => {
     expect<string>(agendaDefinition.texts.kinds.deadline).toBe(
       propertyLabels.dueDate,
     )
+    expect<string>(agendaDefinition.texts.kinds.due).toBe(propertyLabels.due)
   })
 })
