@@ -136,6 +136,7 @@ function assemblyOf(
   const code = storyReference(
     `apps/storybook/src/patterns/${folder}`,
     own.reference,
+    'apps/storybook/src/patterns',
   )
   if (code === undefined)
     throw new Error(`${name}: reference story ${own.reference} not found`)
