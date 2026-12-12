@@ -18,7 +18,6 @@ import {
 } from '@tc96/ui/patterns/collection/core'
 import { useEffect, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
-import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectBulkActionsDisabled,
@@ -45,7 +44,7 @@ const meta = {
     records: entries.slice(0, 10),
     total: entries.length,
   },
-  component: metaComponent<FinanceProps>(Finance),
+  component: Finance,
   parameters: { layout: 'padded' },
   render: (args) => <Finance {...args} />,
   title: 'Blocks/Data/Finance',
