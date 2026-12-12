@@ -1,3 +1,8 @@
+export type {
+  UseCollectionStateMirrorOptions,
+  UseCollectionStateMirrorReturn,
+} from './hooks/use-collection-state-mirror'
+export { useCollectionStateMirror } from './hooks/use-collection-state-mirror'
 export { defineCollectionParts } from './lib/define-collection-parts'
 export type {
   CollectionCalendarRecordProps,

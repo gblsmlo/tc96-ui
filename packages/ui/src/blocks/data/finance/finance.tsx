@@ -1,17 +1,16 @@
 'use client'
 
 import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
-import {
-  type CollectionAction,
-  type CollectionDefinition,
-  type CollectionState,
-  initialCollectionState,
-} from '@tc96/ui/patterns/collection/core'
 import type {
-  CollectionParts,
-  CollectionProps,
+  CollectionAction,
+  CollectionDefinition,
+} from '@tc96/ui/patterns/collection/core'
+import {
+  type CollectionParts,
+  type CollectionProps,
+  useCollectionStateMirror,
 } from '@tc96/ui/patterns/collection/parts'
-import { type ReactNode, useMemo, useState } from 'react'
+import { type ReactNode, useMemo } from 'react'
 import {
   financeClientMoneyDefinition,
   financeClientMoneyParts,
@@ -164,16 +163,15 @@ export function Finance(props: object): ReactNode {
     ...rest
   } = props as FinanceContextProps<FinanceContext, CollectionDefinition>
   const view: CollectionDefinition = definition ?? financeViews[context]
-  const initialState = (): CollectionState => ({
-    ...initialCollectionState(view),
-    ...rest.defaultState,
-  })
-  const [shown, setShown] = useState(() => ({
-    context,
-    state: initialState(),
-  }))
-  const { groupBy, selectedIds } =
-    rest.state ?? (shown.context === context ? shown.state : initialState())
+  const { onStateChange: mirrorStateChange, state: shown } =
+    useCollectionStateMirror({
+      defaultState: rest.defaultState,
+      definition: view,
+      onStateChange,
+      resetKey: context,
+      state: rest.state,
+    })
+  const { selectedIds } = shown
   const busy = Boolean(rest.error || (rest.pending && records.length === 0))
   const base = parts ?? financeParts[context]
   const formatAmount = useMemo(
@@ -224,34 +222,10 @@ export function Finance(props: object): ReactNode {
       ),
     }
   }, [accounts, catalogs, records, selectedIds])
-  // The table groups only consecutive rows: they come in the grouping's option order, as the list and the kanban draw them.
-  const rows = useMemo(() => {
-    const own = rowsOf[context](
-      records as readonly never[],
-    ) as readonly Readonly<Record<string, unknown>>[]
-    const grouping = groupBy === null ? undefined : view.groupings?.[groupBy]
-    if (grouping === undefined) return own
-    const { field, options } = grouping
-    const ids = Array.isArray(options)
-      ? options
-      : typeof options === 'string'
-        ? (
-            (
-              mountedCatalogs as Readonly<
-                Record<string, readonly { id: string }[]>
-              >
-            )[options] ?? none
-          ).map(({ id }) => id)
-        : []
-    const rank = new Map(ids.map((id, index) => [id, index]))
-    const rankOf = (row: Readonly<Record<string, unknown>>) => {
-      const value = row[field]
-      return value == null
-        ? rank.size + 1
-        : (rank.get(String(value)) ?? rank.size)
-    }
-    return [...own].sort((a, b) => rankOf(a) - rankOf(b))
-  }, [context, groupBy, mountedCatalogs, records, view])
+  const rows = useMemo(
+    () => rowsOf[context](records as readonly never[]),
+    [context, records],
+  )
 
   const mounted = {
     ...rest,
@@ -273,12 +247,7 @@ export function Finance(props: object): ReactNode {
             : action,
         )
       }),
-    onStateChange: (
-      ...[next, change]: Parameters<NonNullable<typeof onStateChange>>
-    ) => {
-      setShown({ context, state: next })
-      onStateChange?.(next, change)
-    },
+    onStateChange: mirrorStateChange,
     parts: mountedParts,
     records: rows,
   } as unknown as MountedProps

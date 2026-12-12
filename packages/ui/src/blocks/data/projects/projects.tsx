@@ -1,15 +1,12 @@
 'use client'
 
 import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
-import {
-  type CollectionDefinition,
-  initialCollectionState,
-} from '@tc96/ui/patterns/collection/core'
+import type { CollectionDefinition } from '@tc96/ui/patterns/collection/core'
 import type {
   CollectionParts,
   CollectionProps,
 } from '@tc96/ui/patterns/collection/parts'
-import { type ReactNode, useMemo, useState } from 'react'
+import { type ReactNode, useMemo } from 'react'
 import {
   projectsNoChoice,
   projectsPriorityChoices,
@@ -26,7 +23,6 @@ import type {
   ProjectsQueueViewCounts,
   ProjectsTask,
   ProjectsTasksPartsOptions,
-  ProjectsTasksRow,
 } from './types'
 
 type ProjectsViews = typeof projectsViews
@@ -158,11 +154,6 @@ function ProjectsTasks({
 }: ProjectsTasksProps) {
   const activeDefinition = definition ?? projectsViews.tasks
   const { priorities, unassigned } = activeDefinition.texts
-  const [shownState, setShownState] = useState(() => ({
-    ...initialCollectionState(activeDefinition),
-    ...defaultState,
-  }))
-  const { groupBy, layout } = state ?? shownState
   const rows = useMemo(() => records.map(projectsTasksRowOf), [records])
   const mountedCatalogs = useMemo(
     () => ({
@@ -178,21 +169,6 @@ function ProjectsTasks({
     }),
     [catalogs, priorities, unassigned],
   )
-  const orderedRows = useMemo(() => {
-    const grouping =
-      groupBy === null ? undefined : activeDefinition.groupings[groupBy]
-    if (layout !== 'datatable' || grouping === undefined) return rows
-    const options =
-      typeof grouping.options === 'string'
-        ? mountedCatalogs[grouping.options].map(({ id }) => id)
-        : grouping.options
-    const rank = new Map<string, number>(
-      options.map((id, index) => [id, index]),
-    )
-    const rankOf = (row: ProjectsTasksRow) =>
-      rank.get(row[grouping.field]) ?? rank.size
-    return [...rows].sort((a, b) => rankOf(a) - rankOf(b))
-  }, [activeDefinition, groupBy, layout, mountedCatalogs, rows])
   const base = parts ?? projectsParts.tasks
   const mountedParts = useMemo(
     () => ({ ...base, options: { ...base.options, search } }),
@@ -213,15 +189,9 @@ function ProjectsTasks({
           onAction(action)
         }
       : undefined,
-    onStateChange: (
-      next: typeof shownState,
-      change: Parameters<NonNullable<TasksMounted['onStateChange']>>[1],
-    ) => {
-      setShownState(next)
-      onStateChange?.(next, change)
-    },
+    onStateChange,
     parts: mountedParts,
-    records: orderedRows,
+    records: rows,
     state,
   } as unknown as TasksMounted
   return <Collection key={context} {...mounted} />

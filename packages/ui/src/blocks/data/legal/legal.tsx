@@ -2,15 +2,12 @@
 
 import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
 import {
-  type CollectionState,
-  initialCollectionState,
-} from '@tc96/ui/patterns/collection/core'
-import type {
-  CollectionCatalogOption,
-  CollectionParts,
-  CollectionProps,
+  type CollectionCatalogOption,
+  type CollectionParts,
+  type CollectionProps,
+  useCollectionStateMirror,
 } from '@tc96/ui/patterns/collection/parts'
-import { type ReactNode, useMemo, useState } from 'react'
+import { type ReactNode, useMemo } from 'react'
 import {
   legalMatterKinds,
   legalMatterTakesPhase,
@@ -99,18 +96,14 @@ export function Legal(props: LegalProps): ReactNode {
     ...rest
   } = props as unknown as LegalContextProps<LegalContext>
   const definition = legalViews[context]
-  const [seen, setSeen] = useState<{
-    context: LegalContext
-    state: CollectionState
-  }>()
-  const shown: CollectionState =
-    (state as CollectionState | undefined) ??
-    (seen?.context === context
-      ? seen.state
-      : {
-          ...(initialCollectionState(definition) as CollectionState),
-          ...(defaultState as Partial<CollectionState>),
-        })
+  const { onStateChange: mirrorStateChange, state: shown } =
+    useCollectionStateMirror({
+      defaultState,
+      definition,
+      onStateChange,
+      resetKey: context,
+      state,
+    })
   const selected = useMemo(
     () =>
       (records as readonly { id: string }[]).filter((record) =>
@@ -138,10 +131,7 @@ export function Legal(props: LegalProps): ReactNode {
     catalogs: mountedCatalogs,
     defaultState,
     definition,
-    onStateChange: (next: CollectionState, change: never) => {
-      setSeen({ context, state: next })
-      onStateChange?.(next as never, change)
-    },
+    onStateChange: mirrorStateChange,
     parts: mountedParts,
     records,
     state,

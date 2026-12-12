@@ -31,7 +31,6 @@ import {
   defineCollectionParts,
 } from '@tc96/ui/patterns/collection/parts'
 import { ToolbarButton } from '@tc96/ui/toolbar'
-import { DataCollectionToolbarButton } from '../shared/collection/data-collection-toolbar'
 import {
   LegalAmountField,
   LegalClientsCell,
@@ -188,12 +187,12 @@ function LegalMattersCreate({
   const { view } = state
   if (view === 'lawsuit' || view === 'matter')
     return (
-      <DataCollectionToolbarButton
+      <ToolbarButton
         onClick={() => report({ option: view, type: 'create' })}
-        variant="default"
+        render={<Button type="button" variant="default" />}
       >
         {texts.createKinds[view]}
-      </DataCollectionToolbarButton>
+      </ToolbarButton>
     )
   return (
     <Menu>

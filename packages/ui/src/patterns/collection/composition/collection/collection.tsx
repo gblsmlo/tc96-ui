@@ -39,6 +39,7 @@ import { collectionGroupLabels } from '../../lib/group-labels'
 import { headerSortChange } from '../../lib/header-sort'
 import { isAllowedBy } from '../../lib/is-allowed-by'
 import { kanbanGroupBy } from '../../lib/kanban-group-by'
+import { orderByGroup } from '../../lib/order-by-group'
 import { resolveCollectionColumns } from '../../lib/resolve-collection-columns'
 import { resolveCollectionSettings } from '../../lib/resolve-collection-settings'
 import {
@@ -231,7 +232,27 @@ export function Collection<
 
   const keyField = definition.record.key
   const labelField = definition.record.label
-  const rows = useMemo(() => [...records] as CollectionRow<D>[], [records])
+  const groupBy = kanbanGroupBy(definition, current.layout, current.groupBy)
+  const groupLabels = useMemo(
+    () =>
+      groupBy === null
+        ? null
+        : collectionGroupLabels(definition, groupBy, catalogMap),
+    [catalogMap, groupBy, definition],
+  )
+  const tableGroupField =
+    current.layout === 'datatable' && groupBy !== null
+      ? definition.groupings?.[groupBy]?.field
+      : undefined
+  const rows = useMemo(
+    () =>
+      orderByGroup(
+        records as readonly CollectionRow<D>[],
+        tableGroupField,
+        groupLabels?.optionIds,
+      ),
+    [groupLabels, records, tableGroupField],
+  )
 
   const runRowAction = useLatestCallback(
     (action: CollectionRowAction<D>, id: string, choice?: string) => {
@@ -416,14 +437,6 @@ export function Collection<
     tableOptions: treeOptions,
   })
 
-  const groupBy = kanbanGroupBy(definition, current.layout, current.groupBy)
-  const groupLabels = useMemo(
-    () =>
-      groupBy === null
-        ? null
-        : collectionGroupLabels(definition, groupBy, catalogMap),
-    [catalogMap, groupBy, definition],
-  )
   const grouping =
     groupBy === null ? undefined : definition.groupings?.[groupBy]
   const groupField = grouping?.field

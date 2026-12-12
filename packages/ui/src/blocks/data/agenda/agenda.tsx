@@ -10,13 +10,11 @@ import {
   toZonedDateTime,
 } from '@tc96/ui/helpers/zoned-date-time'
 import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
+import type { CollectionDefinition } from '@tc96/ui/patterns/collection/core'
 import {
-  type CollectionDefinition,
-  initialCollectionState,
-} from '@tc96/ui/patterns/collection/core'
-import type {
-  CollectionParts,
-  CollectionProps,
+  type CollectionParts,
+  type CollectionProps,
+  useCollectionStateMirror,
 } from '@tc96/ui/patterns/collection/parts'
 import { type ReactNode, useMemo, useState } from 'react'
 import {
@@ -94,11 +92,14 @@ export function Agenda<
   } = props as unknown as AgendaProps<typeof agendaDefinition>
   const activeDefinition = definition ?? agendaDefinition
   const { texts } = activeDefinition
-  const [shownState, setShownState] = useState(() => ({
-    ...initialCollectionState(activeDefinition),
-    ...defaultState,
-  }))
-  const { groupBy, layout } = state ?? shownState
+  const { onStateChange: mirrorStateChange, state: shownState } =
+    useCollectionStateMirror({
+      defaultState,
+      definition: activeDefinition,
+      onStateChange,
+      state,
+    })
+  const { layout } = shownState
   const [mountedAt] = useState(() => new Date())
   const today = useMemo(
     () => toZonedDateTime(now ? new Date(now) : mountedAt, timeZone).date,
@@ -147,14 +148,6 @@ export function Agenda<
     }),
     [anchorDate, catalogs, formatters, rows, texts],
   )
-  const orderedRows = useMemo(() => {
-    if (layout !== 'datatable' || groupBy === null) return rows
-    const options = groupBy === 'day' ? groupCatalogs.days : groupCatalogs.kinds
-    const rank = new Map(options.map(({ id }, index) => [id, index]))
-    const rankOf = (row: AgendaRecord) => rank.get(row[groupBy]) ?? rank.size
-    return [...rows].sort((a, b) => rankOf(a) - rankOf(b))
-  }, [groupBy, groupCatalogs, layout, rows])
-
   const base = parts ?? agendaParts
   const mountedParts = useMemo(
     () => ({
@@ -218,16 +211,10 @@ export function Agenda<
     definition: activeDefinition,
     locale,
     onAction,
-    onStateChange: (
-      next: typeof shownState,
-      change: Parameters<NonNullable<typeof onStateChange>>[1],
-    ) => {
-      setShownState(next)
-      onStateChange?.(next, change)
-    },
+    onStateChange: mirrorStateChange,
     parts: mountedParts,
     pending,
-    records: pending && layout === 'calendar' ? noRows : orderedRows,
+    records: pending && layout === 'calendar' ? noRows : rows,
     state,
     timeZone,
   } as unknown as CollectionProps<typeof agendaDefinition, AgendaPartsOptions>
