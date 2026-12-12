@@ -10,8 +10,7 @@ import {
   ViewSwitcherSearch,
 } from '@tc96/ui/patterns'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
-import { IconSlot, Slot } from '../../test-utils/anatomy-slot'
-import { metaComponent } from '../../test-utils/meta-component'
+import { metaComponent } from '../../../test-utils/meta-component'
 import { ViewSwitcherCanvas } from './view-switcher-canvas.tsx'
 import {
   type ViewSwitcherControls,
@@ -38,7 +37,8 @@ const meta = {
     ViewSwitcherMenu,
     ViewSwitcherSearch,
   },
-  title: 'Patterns/ViewSwitcher',
+  tags: ['!autodocs'],
+  title: 'Patterns/CollectionToolbar/ViewSwitcher',
 } satisfies Meta<ViewSwitcherControls>
 
 export default meta
@@ -85,14 +85,6 @@ export const FixedAndSaved: Story = {
       }),
     ).toBeVisible()
   },
-}
-
-export const Anatomy: Story = {
-  render: () => (
-    <ViewSwitcherMenu icon={<IconSlot />} label="ViewSwitcherMenu">
-      <Slot name="children" />
-    </ViewSwitcherMenu>
-  ),
 }
 
 const onChange = fn()
