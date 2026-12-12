@@ -30,11 +30,6 @@
     "reason": "The column color is the user's pick from the swatch palette of the column settings (Cinza, Vermelho), which the swatch plays assert, not the status tone."
   },
   {
-    "file": "packages/ui/src/blocks/data/shared/collection/data-collection-toolbar.tsx",
-    "match": "CalendarDotsIcon",
-    "reason": "Icon of the Calendar view mode, not the Data property."
-  },
-  {
     "file": "packages/ui/src/blocks/data/legal/labels.ts",
     "match": "'Situação' is not a vocabulary term",
     "reason": "Label of the Situação filter of Legal matters (active, archived), a filter of its own and not the lifecycle Status."

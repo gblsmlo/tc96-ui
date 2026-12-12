@@ -156,12 +156,12 @@ Caminho: `packages/ui/src/blocks/<categoria>/<grupo>/<block>/`. Story: `Blocks/<
 
 **Um domínio de dados é uma definição, não um block montado à mão** ([ADR 0013](../../.specs/adr/0013-data-domain-as-collection-view-definition.md)). A pergunta de D1, "variação estrutural ou configuração por props?", tem aqui a segunda resposta: o domínio configura o pattern `collection` (`packages/ui/src/patterns/collection`; era `collection-view` até o [ADR 0014](../../.specs/adr/0014-collection-as-single-source.md), 2026-12-12) e não monta toolbar, colunas, ações de seleção nem view settings. Em `packages/ui/src/blocks/data/<domínio>/` moram:
 
-- `<domínio>-view.ts`: a definição, sem React, feita com `defineCollection` (ids, tamanhos, filtros, ordenações, ações, rótulos e textos); exporta `<domínio>View`.
+- `<domínio>-definition.ts`: a definição, sem React, feita com `defineCollection` (ids, tamanhos, filtros, ordenações, ações, rótulos e textos); exporta `<domínio>Definition`.
 - `<domínio>-parts.tsx`: o mapa de partes, feito com `defineCollectionParts` e indexado pelos mesmos ids (células, renderizadores, ícones e encaixes); exporta `<domínio>Parts`.
 - `<domínio>.tsx`: o componente público fino, que monta `Collection` com os dois.
-- Um domínio com contextos tem uma definição por contexto, `<domínio>-<contexto>-view.ts`, reunidas em `<domínio>-views.ts`; `finance` e `legal` as guardam em `contexts/`.
+- Um domínio com contextos tem uma definição por contexto, `<domínio>-<contexto>-definition.ts`, reunidas em `<domínio>-views.ts`; só `legal` as guarda em `contexts/`.
 
-O import do consumidor não muda (`@tc96/ui/blocks/data/<domínio>`). O consumidor muda um domínio instalado com `extendCollection(view, { change, remove, add })`. As pastas `shared/table`, `shared/grid` e a moldura de `shared/collection` saíram: nenhum domínio as usa.
+Os nomes de arquivo e de extensão foram decididos em `.specs/collection/design.md`. O import do consumidor não muda (`@tc96/ui/blocks/data/<domínio>`). O consumidor muda um domínio instalado com `extendCollection(<domínio>Definition, { change, remove, add })` e passa o resultado na prop `definition` do componente. As pastas `shared/table`, `shared/grid`, a moldura e a toolbar antiga de `shared/collection` saíram: nenhum domínio as usa.
 
 Desempate de categoria, na ordem:
 
