@@ -1,6 +1,6 @@
 # 0013. Domínio de dados como definição sobre a collection view
 
-- **Status:** Accepted (2026-12-11, com a migração dos domínios e #779)
+- **Status:** Accepted (2026-12-11, com a migração dos domínios e #779). D1 e D6 superseded por [ADR 0014](0014-collection-as-single-source.md) em 2026-12-11
 - **Date:** 2026-12-10
 - **Origin:** issues #745, #746, #748 (gblsmlo/tc96-ui)
 - **Supersedes:** none
