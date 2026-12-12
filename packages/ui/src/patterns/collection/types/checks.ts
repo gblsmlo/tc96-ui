@@ -42,6 +42,7 @@ type LabelsPart<D, K extends string> = Member<Member<D, 'labels'>, K>
 type DefaultsPart<D> = Member<D, 'defaults'>
 type FieldsOf<T> = T extends unknown ? keyof T & string : never
 type RecordFields<D> = keyof CollectionRecordOf<D> & string
+type CollectionCreateIds<D> = IdsOfList<Member<Member<D, 'create'>, 'options'>>
 type Present<T, K extends string> = T extends { readonly [P in K]: infer V }
   ? V
   : never
@@ -268,6 +269,12 @@ export interface CollectionChangeInput<D> {
   readonly labels?: CollectionDeepPartial<CollectionLabelsOf<D>>
   readonly texts?: CollectionDeepPartial<CollectionTextsOf<D>>
   readonly defaults?: CollectionDefaultsOf<CollectionIdsOf<D>>
+  readonly create?: {
+    readonly options?: readonly CollectionCreateIds<D>[]
+  }
+  readonly layouts?: readonly CollectionLayoutIds<D>[]
+  readonly sortDirection?: boolean
+  readonly groupLayouts?: readonly CollectionLayoutIds<D>[]
 }
 
 export interface CollectionRemoveInput<D> {
@@ -278,6 +285,10 @@ export interface CollectionRemoveInput<D> {
   readonly actions?: readonly CollectionActionIds<D>[]
   readonly views?: readonly CollectionViewIds<D>[]
   readonly layouts?: readonly CollectionLayoutIds<D>[]
+  readonly savedViews?: true
+  readonly savePreference?: true
+  readonly create?: true
+  readonly selection?: true
 }
 
 export interface CollectionAddInput {
@@ -480,6 +491,13 @@ export type CollectionChangeCheck<D, C> = Rule<
 type Without<T, K extends PropertyKey> = {
   readonly [P in Exclude<keyof T, K>]: T[P]
 }
+type Flagged<R, K extends string> = R extends { readonly [P in K]: true }
+  ? K
+  : never
+type DefinitionFlags<R> =
+  | Flagged<R, 'create'>
+  | Flagged<R, 'savePreference'>
+  | Flagged<R, 'selection'>
 
 export type CollectionExtended<D, R, A> = Without<
   D,
@@ -491,6 +509,7 @@ export type CollectionExtended<D, R, A> = Without<
   | 'sorts'
   | 'views'
   | '__added'
+  | DefinitionFlags<R>
 > & {
   readonly columns: readonly (
     | Exclude<
@@ -524,7 +543,10 @@ export type CollectionExtended<D, R, A> = Without<
     Member<D, 'layouts'>,
     SurelyRemoved<R, 'layouts', CollectionLayoutIds<D>>
   >
-  readonly views: Without<Member<D, 'views'>, 'items'> & {
+  readonly views: Without<
+    Member<D, 'views'>,
+    'items' | ([Flagged<R, 'savedViews'>] extends [never] ? never : 'saved')
+  > & {
     readonly items: readonly (
       | Exclude<
           CollectionViewIds<D>,

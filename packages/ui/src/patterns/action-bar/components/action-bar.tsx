@@ -26,6 +26,8 @@ export interface ActionBarContext<TData = unknown> {
 export interface ActionBarItem<TData = unknown> {
   /** Disables the action. */
   disabled?: boolean
+  /** Why the action is disabled: the button title and its accessible description, and a line under the label of a submenu row. */
+  disabledReason?: string
   /** Icon shown before the label. */
   icon?: ReactNode
   /** Stable key; the label is used when missing. */
@@ -107,6 +109,10 @@ function buttonAppearance(
   return { variant: 'ghost' }
 }
 
+function disabledReasonOf(action: ActionBarItem<never>): string | undefined {
+  return action.disabled ? action.disabledReason : undefined
+}
+
 function ActionItem<TData>({
   action,
   context,
@@ -132,8 +138,10 @@ function ActionItem<TData>({
           disabled={action.disabled}
           render={
             <Button
+              aria-description={disabledReasonOf(action)}
               aria-label={action.label}
               disabled={action.disabled}
+              title={disabledReasonOf(action)}
               size="sm"
               {...buttonAppearance(action.variant)}
             />
@@ -159,7 +167,14 @@ function ActionItem<TData>({
                     }
                   >
                     {item.icon}
-                    <span>{item.label}</span>
+                    <span className="flex min-w-0 flex-col">
+                      {item.label}
+                      {disabledReasonOf(item) === undefined ? null : (
+                        <span className="text-muted-foreground text-xs">
+                          {item.disabledReason}
+                        </span>
+                      )}
+                    </span>
                     {item.shortcut ? (
                       <kbd className="ms-auto text-xs">{item.shortcut}</kbd>
                     ) : null}
@@ -175,11 +190,12 @@ function ActionItem<TData>({
 
   return (
     <Button
+      aria-description={disabledReasonOf(action)}
       aria-label={action.label}
       disabled={action.disabled}
       onClick={() => action.onSelect?.(context)}
       size="sm"
-      title={action.label}
+      title={disabledReasonOf(action) ?? action.label}
       {...buttonAppearance(action.variant)}
     >
       {content}

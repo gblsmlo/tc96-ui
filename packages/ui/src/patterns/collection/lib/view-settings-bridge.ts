@@ -16,6 +16,8 @@ import {
   collectionDensities,
   collectionLayoutModes,
   collectionSettingsIds,
+  offersGroupBy,
+  offersSortDirection,
   withLayoutModes,
 } from './resolve-collection-settings'
 
@@ -51,11 +53,13 @@ export function collectionSettingsValue<const D extends CollectionDefinition>(
   const sorts = input.sorts ?? []
   if (sorts.length > 0) {
     value[collectionSettingsIds.sort] =
-      current.sort?.id ?? input.defaults?.sort?.id ?? sorts[0]
-    value[collectionSettingsIds.sortDirection] =
-      (current.sort ?? input.defaults?.sort)?.direction === 'desc'
+      current.sort?.id ?? input.defaults?.sort?.id ?? sorts[0] ?? ''
+    if (offersSortDirection(input)) {
+      value[collectionSettingsIds.sortDirection] =
+        (current.sort ?? input.defaults?.sort)?.direction === 'desc'
+    }
   }
-  if (Object.keys(input.groupings ?? {}).length > 0) {
+  if (offersGroupBy(input)) {
     value[collectionSettingsIds.groupBy] = kanbanGroupBy(
       input,
       current.layout,

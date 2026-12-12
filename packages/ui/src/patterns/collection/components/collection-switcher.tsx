@@ -45,6 +45,7 @@ export interface CollectionSwitcherProps<D extends CollectionDefinition> {
         readonly icon?: string
       }[]
     | undefined
+  loading: boolean
   modified: boolean
   pending: boolean
   onChange: (change: CollectionChangeOf<D>) => void
@@ -55,6 +56,7 @@ export function CollectionSwitcher<D extends CollectionDefinition>({
   counts,
   definition,
   icons,
+  loading,
   locale,
   modified,
   onAction,
@@ -91,6 +93,7 @@ export function CollectionSwitcher<D extends CollectionDefinition>({
         )
       }
       icons={iconMap}
+      loading={saved && loading ? { [ids.savedGroup]: true } : undefined}
       locale={locale}
       modified={modified}
       onAction={
