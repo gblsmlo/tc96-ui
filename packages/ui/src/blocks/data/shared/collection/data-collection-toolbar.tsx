@@ -9,17 +9,17 @@ import {
 } from '@phosphor-icons/react'
 import { Button, type ButtonProps } from '@tc96/ui/button'
 import { FilterRadioSubmenu } from '@tc96/ui/patterns/collection/shared/components/collection-filter-submenu'
-import { CollectionToolbar } from '@tc96/ui/patterns/toolbar/components/collection-toolbar'
+import { CollectionToolbar } from '@tc96/ui/patterns/collection-toolbar/components/collection-toolbar'
 import {
   CollectionToolbarDescription,
   CollectionToolbarHeading,
   CollectionToolbarTitle,
-} from '@tc96/ui/patterns/toolbar/components/collection-toolbar-heading'
+} from '@tc96/ui/patterns/collection-toolbar/components/collection-toolbar-heading'
 import {
   ViewSettings,
   type ViewSettingsMode,
   ViewSettingsSection,
-} from '@tc96/ui/patterns/view-settings/components'
+} from '@tc96/ui/patterns/collection-toolbar/view-settings/components'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import type { ReactNode } from 'react'
 import type {

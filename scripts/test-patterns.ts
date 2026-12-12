@@ -10,6 +10,7 @@ for (const path of [
   'checkbox-card',
   'checklist',
   'collection',
+  'collection-toolbar',
   'collection-view',
   'data-grid',
   'data-table',
@@ -31,7 +32,6 @@ for (const path of [
   'status-list',
   'surfaces/settings',
   'surfaces/state',
-  'toolbar',
   'widgets',
   'wizard',
 ]) {

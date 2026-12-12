@@ -1,15 +1,15 @@
 import type { useRender } from '@base-ui/react/use-render'
 import type { DayPickerLocale } from '@daypicker/react'
 import type { ReactElement, ReactNode } from 'react'
+import type {
+  ViewSettingsFilter,
+  ViewSettingsFilterValues,
+} from '../collection-toolbar/view-settings/components/view-settings-filter-section'
+import type { ViewSettingsOption } from '../collection-toolbar/view-settings/components/view-settings-submenu'
 import type { RecordPropertyDisplayLabels } from '../properties/composition/record-property-value/record-property-value'
 import type { PersonPropertyOption } from '../properties/display/person/person-option-content'
 import type { PropertyIcon } from '../properties/shared/property-catalog'
 import type { SchedulePropertyLabels } from '../properties/shared/property-labels'
-import type {
-  ViewSettingsFilter,
-  ViewSettingsFilterValues,
-} from '../view-settings/components/view-settings-filter-section'
-import type { ViewSettingsOption } from '../view-settings/components/view-settings-submenu'
 import type {
   RecordGroupDefinition,
   RecordGroupFieldIdOf,

@@ -4,7 +4,7 @@ import { MenuSeparator } from '@tc96/ui/menu'
 import {
   ViewSettings,
   ViewSettingsFilterSection,
-} from '@tc96/ui/patterns/view-settings/components'
+} from '@tc96/ui/patterns/collection-toolbar/view-settings/components'
 import { countActiveFilters, resolveViewSettingsLabels } from '../shared/labels'
 import { ViewSettingsDisplaySection } from '../shared/view-settings-display-section'
 import type { ViewSettings3Props } from './types'

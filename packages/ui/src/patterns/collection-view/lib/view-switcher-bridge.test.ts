@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { ViewSwitcherActionName } from '../../view-switcher/lib/view-switcher-schema'
+import type { ViewSwitcherActionName } from '../../collection-toolbar/view-switcher/lib/view-switcher-schema'
 import type {
   CollectionViewInput,
   CollectionViewType,

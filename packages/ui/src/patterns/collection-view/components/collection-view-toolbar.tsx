@@ -6,12 +6,12 @@ import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import type { ReactNode } from 'react'
 import { Action } from '../../collection/shared/components/collection-action'
-import { CollectionToolbar } from '../../toolbar/components/collection-toolbar'
+import { CollectionToolbar } from '../../collection-toolbar/components/collection-toolbar'
 import {
   CollectionToolbarHeading,
   CollectionToolbarTitle,
-} from '../../toolbar/components/collection-toolbar-heading'
-import type { ViewSettingsSchema } from '../../view-settings/components'
+} from '../../collection-toolbar/components/collection-toolbar-heading'
+import type { ViewSettingsSchema } from '../../collection-toolbar/view-settings/components'
 import type {
   CollectionViewToolbarCreate,
   CollectionViewToolbarDescription,

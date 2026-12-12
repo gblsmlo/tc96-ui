@@ -3,7 +3,7 @@ import {
   type ViewSwitcherDefinition,
   type ViewSwitcherGroup,
   viewSwitcherActionNames,
-} from '../../view-switcher/lib/view-switcher-schema'
+} from '../../collection-toolbar/view-switcher/lib/view-switcher-schema'
 import type {
   CollectionViewInput,
   CollectionViewTexts,

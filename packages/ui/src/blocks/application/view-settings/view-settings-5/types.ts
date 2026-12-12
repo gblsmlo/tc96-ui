@@ -2,7 +2,7 @@ import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 import type {
   ViewSettingsMode,
   ViewSettingsOption,
-} from '@tc96/ui/patterns/view-settings/components'
+} from '@tc96/ui/patterns/collection-toolbar/view-settings/components'
 
 export interface ViewSettings5Filter {
   icon: PhosphorIcon

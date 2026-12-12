@@ -1,6 +1,6 @@
 # ViewSwitcher
 
-Not a pattern: the control that picks the saved view of a collection, usually placed in the `left` slot of a `CollectionToolbar`. `ViewSwitcher` builds the whole popover from a schema and the selected view id; the parts it composes (`ViewSwitcherMenu`, `ViewSwitcherSearch`, `ViewSwitcherItems`, `ViewSwitcherItem`, `ViewSwitcherCreate`) stay public for a switcher that does not follow the schema's shape. The root barrel `packages/ui/src/patterns/index.ts` re-exports `index.ts`, so the registry treats this folder as an area that ships only with the items whose files import it. The package keeps no state of its own beyond the popover's `open` and the search text: `ViewSwitcher` is controlled by `value` (or uncontrolled from `defaultValue`), and the consumer stores the selection and the views and handles `onValueChange`, `onAction` and `onCreate`.
+Not a pattern: the control that picks the saved view of a collection, usually placed in the `left` slot of a `CollectionToolbar`. `ViewSwitcher` builds the whole popover from a schema and the selected view id; the parts it composes (`ViewSwitcherMenu`, `ViewSwitcherSearch`, `ViewSwitcherItems`, `ViewSwitcherItem`, `ViewSwitcherCreate`) stay public for a switcher that does not follow the schema's shape. Part of the `collection-toolbar` package: `../index.ts` re-exports this folder's `index.ts`, and the root barrel `packages/ui/src/patterns/index.ts` re-exports the package, which the registry treats as one area that ships only with the items whose files import it. The package keeps no state of its own beyond the popover's `open` and the search text: `ViewSwitcher` is controlled by `value` (or uncontrolled from `defaultValue`), and the consumer stores the selection and the views and handles `onValueChange`, `onAction` and `onCreate`.
 
 ## Map
 
@@ -15,8 +15,8 @@ Import direction: `components/` → `lib/`, `@tc96/ui/<component>`, `@tc96/ui/li
 
 ## Dependents
 
-- Blocks import `@tc96/ui/patterns/view-switcher/components` (the `components/index.ts` barrel, mapped in `packages/ui/package.json` `exports`), never a component file. The collection, table and data grid switchers (`blocks/data/shared/collection/`, `table/`, `grid/`) render `ViewSwitcher` from their own `*-view-switcher-schema-ui.ts`; the collection one uses groups with and without static views, a group outside the search, the update item, builds each group's `actions` from the handlers the block receives and turns its text functions into `{label}` templates by calling them with `'{label}'`. Stories import through `@tc96/ui/patterns`.
-- The `collection` registry item ships this folder through `itemAreas` in `packages/registry/src/manifest.ts`.
+- Blocks import `@tc96/ui/patterns/collection-toolbar/view-switcher/components` (the `components/index.ts` barrel, mapped in `packages/ui/package.json` `exports`), never a component file. The collection, table and data grid switchers (`blocks/data/shared/collection/`, `table/`, `grid/`) render `ViewSwitcher` from their own `*-view-switcher-schema-ui.ts`; the collection one uses groups with and without static views, a group outside the search, the update item, builds each group's `actions` from the handlers the block receives and turns its text functions into `{label}` templates by calling them with `'{label}'`. Stories import through `@tc96/ui/patterns`.
+- The `collection` registry item ships this folder with the `collection-toolbar` area, through `itemAreas` in `packages/registry/src/manifest.ts`.
 
 ## Invariants
 
@@ -47,16 +47,16 @@ Import direction: `components/` → `lib/`, `@tc96/ui/<component>`, `@tc96/ui/li
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/view-switcher
-bun test packages/ui/src/patterns/view-switcher
+bunx biome check packages/ui/src/patterns/collection-toolbar/view-switcher
+bun test packages/ui/src/patterns/collection-toolbar/view-switcher
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
-cd apps/storybook && bunx vitest run --project=storybook src/patterns/view-switcher
+cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection-toolbar/view-switcher
 ```
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/view-switcher/view-switcher.stories.tsx` (`Patterns/ViewSwitcher`), one story per guarantee and one per non-default trigger `variant`; the plays render `ViewSwitcher` from a schema, and the parts by hand only for what the schema cannot express (`loadingItemCount`, a part's own defaults). The plays check button variants by class name, because `:hover` does not respond to synthetic events. `view-switcher-schema-ui.ts` holds the schema as a consumer writes it, and `view-switcher-layouts.tsx` holds `ComposedViewSwitcher`, the stateful composition on that schema and `useViewSwitcherState` that `Default`, `FavoritesAbove` and the `CollectionToolbar` stories share, and `FixedAndSavedLayout`, a static group outside the search over a saved group with every action. `ViewSwitcherCanvas` puts the story in the `left` slot of a `CollectionToolbar`.
+Interface tests are `play` functions in `apps/storybook/src/patterns/collection-toolbar/view-switcher/view-switcher.stories.tsx` (`Patterns/CollectionToolbar/ViewSwitcher`), one story per guarantee and one per non-default trigger `variant`; the plays render `ViewSwitcher` from a schema, and the parts by hand only for what the schema cannot express (`loadingItemCount`, a part's own defaults). The plays check button variants by class name, because `:hover` does not respond to synthetic events. `view-switcher-schema-ui.ts` holds the schema as a consumer writes it, and `view-switcher-layouts.tsx` holds `ComposedViewSwitcher`, the stateful composition on that schema and `useViewSwitcherState` that `Default`, `FavoritesAbove` and the `CollectionToolbar` stories share, and `FixedAndSavedLayout`, a static group outside the search over a saved group with every action. `ViewSwitcherCanvas` puts the story in the `left` slot of a `CollectionToolbar`.
 
 ## Pointers
 
 - Public API: `index.ts` and the `parttens` entry of `docs/architecture/public-api-exports.json`.
-- The model it follows: `packages/ui/src/patterns/view-settings/AGENTS.md` (`ViewSettingsMenu` from a schema).
-- The frame it sits in: `packages/ui/src/patterns/toolbar/AGENTS.md`.
+- The model it follows: `packages/ui/src/patterns/collection-toolbar/view-settings/AGENTS.md` (`ViewSettingsMenu` from a schema).
+- The frame it sits in: `packages/ui/src/patterns/collection-toolbar/AGENTS.md`.

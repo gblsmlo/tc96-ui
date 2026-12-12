@@ -6,8 +6,8 @@ import type {
   ViewSettingsLayoutOverrideShape,
   ViewSettingsSchema,
   ViewSettingsSection,
-} from '../../view-settings/lib/view-settings-schema'
-import { defineViewSettings } from '../../view-settings/lib/view-settings-schema'
+} from '../../collection-toolbar/view-settings/lib/view-settings-schema'
+import { defineViewSettings } from '../../collection-toolbar/view-settings/lib/view-settings-schema'
 import type {
   CollectionViewDensity,
   CollectionViewFilterValue,

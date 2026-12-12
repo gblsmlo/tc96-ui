@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   resolveViewSettingsLayout,
   type ViewSettingsItem,
-} from '../../view-settings/lib/view-settings-schema'
+} from '../../collection-toolbar/view-settings/lib/view-settings-schema'
 import type {
   CollectionViewInput,
   CollectionViewType,

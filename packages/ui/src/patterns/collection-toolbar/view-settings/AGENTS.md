@@ -1,6 +1,6 @@
 # ViewSettings
 
-Not a pattern: the display settings of a collection in one menu (`ViewSettings`, `ViewSettingsSection`) and the parts that organize its fields (`ViewSettingsSubmenu`, `ViewSettingsFieldSection`, `ViewSettingsShowAllFields`), usually placed in the `right` slot of a `CollectionToolbar`. The root barrel `packages/ui/src/patterns/index.ts` re-exports `index.ts`, so the registry treats this folder as an area that ships only with the items whose files import it. The package keeps no state of its own: `ViewSettingsMenu` is controlled by `value` (or uncontrolled from `defaultValue`), and the consumer stores the value and handles the callbacks.
+Not a pattern: the display settings of a collection in one menu (`ViewSettings`, `ViewSettingsSection`) and the parts that organize its fields (`ViewSettingsSubmenu`, `ViewSettingsFieldSection`, `ViewSettingsShowAllFields`), usually placed in the `right` slot of a `CollectionToolbar`. Part of the `collection-toolbar` package: `../index.ts` re-exports this folder's `index.ts`, and the root barrel `packages/ui/src/patterns/index.ts` re-exports the package, which the registry treats as one area that ships only with the items whose files import it. The package keeps no state of its own: `ViewSettingsMenu` is controlled by `value` (or uncontrolled from `defaultValue`), and the consumer stores the value and handles the callbacks.
 
 ## Map
 
@@ -11,14 +11,14 @@ Not a pattern: the display settings of a collection in one menu (`ViewSettings`,
 | `hooks/` | `use-view-settings-state.ts`: `useViewSettingsState`, the value in React state |
 | `index.ts` | re-exports `components/index.ts` |
 
-Import direction: `components/` → `lib/`, `@tc96/ui/<component>`, `@tc96/ui/lib/vocabulary`, `@tc96/utils`, `@phosphor-icons/react`, React and `../../toolbar/components/collection-toolbar-menu-trigger`. It never imports a pattern.
+Import direction: `components/` → `lib/`, `@tc96/ui/<component>`, `@tc96/ui/lib/vocabulary`, `@tc96/utils`, `@phosphor-icons/react`, React and `../../components/collection-toolbar-menu-trigger`. It never imports a pattern.
 
 ## Dependents
 
-- Blocks import `@tc96/ui/patterns/view-settings/components` (the `components/index.ts` barrel, mapped in `packages/ui/package.json` `exports`), never a component file; `Tasks` puts its view settings in one `ViewSettings` with `ViewSettingsSubmenu` and `ViewSettingsFieldSection`, `ViewSettings5` builds its toolbar on `ViewSettingsMenuButton` and `ViewSettingsRadioMenu`, and `ViewSettings1` to `ViewSettings4` on `ViewSettingsFilterSection`.
+- Blocks import `@tc96/ui/patterns/collection-toolbar/view-settings/components` (the `components/index.ts` barrel, mapped in `packages/ui/package.json` `exports`), never a component file; `Tasks` puts its view settings in one `ViewSettings` with `ViewSettingsSubmenu` and `ViewSettingsFieldSection`, `ViewSettings5` builds its toolbar on `ViewSettingsMenuButton` and `ViewSettingsRadioMenu`, and `ViewSettings1` to `ViewSettings4` on `ViewSettingsFilterSection`.
 - `record-group/composition/record-group-filter/record-group-filter.tsx` renders `ViewSettingsFilterSection` and `ViewSettingsSubmenu` by file path (not through the barrel), and `record-group/core.ts` types its props from them, so `RecordGroupFilter` is the same popover as `ViewSettings`; renaming or moving either file, or changing `ViewSettingsFilter`, `ViewSettingsFilterValues` or `ViewSettingsOption`, breaks the record group filter, the checklist filter and the record group blocks. The `record-group` registry item ships both files and `view-settings.tsx`, which `ViewSettingsFilterSection` imports for its section.
 - The `collection` entry of `docs/architecture/public-api-exports.json` no longer lists `ViewSettings*`; the root `parttens` entry does.
-- The `collection` registry item ships this folder through `itemAreas` in `packages/registry/src/manifest.ts`.
+- The `collection` registry item ships this folder with the `collection-toolbar` area, through `itemAreas` in `packages/registry/src/manifest.ts`.
 
 ## Invariants
 
@@ -41,7 +41,7 @@ Import direction: `components/` → `lib/`, `@tc96/ui/<component>`, `@tc96/ui/li
 
 | Attribute | Where | Styled by |
 | --- | --- | --- |
-| `data-slot="view-settings-mode-tab"`, `data-layout="inline\|stacked"` | each layout tab | the component, and the plays in `apps/storybook/src/patterns/view-settings/view-settings.stories.tsx` |
+| `data-slot="view-settings-mode-tab"`, `data-layout="inline\|stacked"` | each layout tab | the component, and the plays in `apps/storybook/src/patterns/collection-toolbar/view-settings/view-settings.stories.tsx` |
 | `data-checked` | the active tab (Base UI) | the component: `background` with a shadow, `input` in dark |
 | `data-slot="view-settings-current-value"` | the current value in a `ViewSettingsSubmenu` trigger | the component: `muted-foreground`, end-aligned |
 | `data-slot="view-settings-field-count"`, `data-field` | the count in a field section label, each field row | the plays |
@@ -52,16 +52,16 @@ Import direction: `components/` → `lib/`, `@tc96/ui/<component>`, `@tc96/ui/li
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/view-settings
+bunx biome check packages/ui/src/patterns/collection-toolbar/view-settings
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
-cd apps/storybook && bunx vitest run --project=storybook src/patterns/view-settings
+cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection-toolbar/view-settings
 ```
 
 `ViewSettingsFilterSection` and `ViewSettingsSubmenu` keep path and exports (the record group imports them by path); `ViewSettingsSubmenu` gained an optional `loading`.
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/view-settings/view-settings.stories.tsx` (`Patterns/ViewSettings`). `view-settings-layouts.tsx` holds `PropertySubmenusLayout`, the one full menu every display story renders (tabs, Organizado por, Filtrado por, one Exibir group with every field and its switch, footer; `Default` is this menu), also used by the `CollectionToolbar` stories. `view-settings-data.tsx` holds the modes, filters and fields. `ViewSettingsCanvas` puts the story in the `right` slot of a `CollectionToolbar`. `FilterRadioSubmenu`, an item for the sections, stays in `collection/shared/` and on the `Patterns/Collection` pages.
+Interface tests are `play` functions in `apps/storybook/src/patterns/collection-toolbar/view-settings/view-settings.stories.tsx` (`Patterns/CollectionToolbar/ViewSettings`). `view-settings-layouts.tsx` holds `PropertySubmenusLayout`, the one full menu every display story renders (tabs, Organizado por, Filtrado por, one Exibir group with every field and its switch, footer; `Default` is this menu), also used by the `CollectionToolbar` stories. `view-settings-data.tsx` holds the modes, filters and fields. `ViewSettingsCanvas` puts the story in the `right` slot of a `CollectionToolbar`. `FilterRadioSubmenu`, an item for the sections, stays in `collection/shared/` and on the `Patterns/Collection` pages.
 
 ## Pointers
 
 - Public API: `index.ts` and the `parttens` entry of `docs/architecture/public-api-exports.json`.
-- The frame it sits in: `packages/ui/src/patterns/toolbar/AGENTS.md`.
+- The frame it sits in: `packages/ui/src/patterns/collection-toolbar/AGENTS.md`.

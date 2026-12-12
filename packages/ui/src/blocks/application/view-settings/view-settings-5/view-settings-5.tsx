@@ -12,7 +12,7 @@ import {
   ViewSettingsRadioMenu,
   ViewSettingsSection,
   ViewSettingsSubmenu,
-} from '@tc96/ui/patterns/view-settings/components'
+} from '@tc96/ui/patterns/collection-toolbar/view-settings/components'
 import { defaultViewSettings5Labels } from './labels'
 import type { ViewSettings5Props } from './types'
 
