@@ -1,7 +1,7 @@
-import { revenueRegionsView } from './revenue-regions-view'
-import { revenueRenewalsView } from './revenue-renewals-view'
+import { revenueRegionsDefinition } from './revenue-regions-definition'
+import { revenueRenewalsDefinition } from './revenue-renewals-definition'
 
 export const revenueViews = {
-  regions: revenueRegionsView,
-  renewals: revenueRenewalsView,
+  regions: revenueRegionsDefinition,
+  renewals: revenueRenewalsDefinition,
 } as const

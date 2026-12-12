@@ -140,13 +140,13 @@ export interface FinancePayment extends FinanceRecordBase {
   status: FinancePaymentStatus
 }
 
-/** A receivable as `financeReceivablesView` lists it: the row actions read the two booleans `Finance` derives from `chargeAction`. */
+/** A receivable as `financeReceivablesDefinition` lists it: the row actions read the two booleans `Finance` derives from `chargeAction`. */
 export interface FinanceReceivableRow extends FinanceReceivable {
   canIssueCharge: boolean
   canReissueCharge: boolean
 }
 
-/** A statement line as `financeStatementView` lists it: only a line with an `entryId` opens. */
+/** A statement line as `financeStatementDefinition` lists it: only a line with an `entryId` opens. */
 export interface FinanceStatementRow extends FinanceStatementLine {
   canOpen: boolean
 }

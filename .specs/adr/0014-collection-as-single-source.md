@@ -27,7 +27,7 @@ Vamos manter `collection` como o único pattern que monta uma coleção de regis
 | D6 (substitui 0013 D6). O pattern | `packages/ui/src/patterns/collection/`. `core.ts` sem React e `parts.ts` com os tipos React |
 | D8. Layouts | `calendar`, `data-grid`, `data-table`, `gallery`, `kanban` e `list-view` importam `layout-shared/`, nunca `collection` |
 | D9. Nomes centrais | `CollectionDefinition` é a definição da tela; os registros que um layout recebe passam a `CollectionRecords`. `CollectionAction` é o relato de `onAction`. `CollectionLayout` é a lista dos seis layouts, e `CollectionLayoutIds<D>` é o subconjunto declarado |
-| D10. Paginação | `CollectionPagination` não importa `collection` e recebe o estado ocupado só por `loading`; só `Collection` decide quando ela aparece |
+| D10. Paginação | Revisto pelo dono em 2026-12-12, antes do merge: não há componente próprio de paginação. O rodapé de `Collection` e `DataGridPagination` montam o `Pagination` de `ui`; só `Collection` decide quando a barra aparece |
 
 ## Alternatives
 
@@ -52,6 +52,6 @@ Vamos manter `collection` como o único pattern que monta uma coleção de regis
 | Invariante | Tipo | Como verificar |
 | --- | --- | --- |
 | INV-1. Nenhum layout importa `collection` | static | `grep -rnE "['\"](\.\./)+collection/" packages/ui/src/patterns/{calendar,data-grid,data-table,gallery,kanban,list-view,layout-shared}` não acha nada |
-| INV-2. `CollectionPagination` não importa `collection` | static | o mesmo `grep` em `packages/ui/src/patterns/collection-pagination` (a partir da fase 2) |
+| INV-2. Não existe `CollectionPagination` | static | `grep -rn CollectionPagination packages/ui/src` vazio (a partir da fase 2) |
 | INV-3. `collection-view` não existe | static | `ls packages/ui/src/patterns/collection-view` falha (a partir da fase 5) |
 | INV-4. A API pública bate com a linha de base | static | `bun run public-api:check` |

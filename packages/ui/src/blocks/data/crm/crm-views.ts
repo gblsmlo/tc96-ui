@@ -1,8 +1,11 @@
-import { crmCompaniesView, crmPeopleView } from './crm-contacts-view'
-import { crmLeadsView } from './crm-leads-view'
+import {
+  crmCompaniesDefinition,
+  crmPeopleDefinition,
+} from './crm-contacts-definition'
+import { crmLeadsDefinition } from './crm-leads-definition'
 
 export const crmViews = {
-  companies: crmCompaniesView,
-  leads: crmLeadsView,
-  people: crmPeopleView,
+  companies: crmCompaniesDefinition,
+  leads: crmLeadsDefinition,
+  people: crmPeopleDefinition,
 } as const

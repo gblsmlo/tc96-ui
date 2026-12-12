@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { MenuItem } from '@tc96/ui/menu'
 import {
-  Action,
   CollectionToolbar,
   CollectionToolbarDescription,
   CollectionToolbarGroup,
@@ -24,6 +23,7 @@ import {
   ViewSwitcherMenu,
   ViewSwitcherSearch,
 } from '@tc96/ui/patterns'
+import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { CollectionToolbarCanvas } from './collection-toolbar-canvas.tsx'

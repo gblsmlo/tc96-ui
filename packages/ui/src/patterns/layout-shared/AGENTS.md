@@ -8,14 +8,14 @@ Not a pattern: the code two or more collection layouts (`calendar`, `data-grid`,
 | --- | --- |
 | `components/` | the table parts, each taking its `data-slot` and row selector as props: `SelectionActions`, `RowReorderProvider` with `RowDragHandle` (dnd-kit), `EditableInputCell`, `CellSkeleton` |
 | `hooks/` | the React state both table views share: `useScrollbarInsets`, `useControllableTableState`, `useLatestCallback`, `useCollapsedGroups`, `useEndReached`, `useLoadingRowCount` and the `useRowReorder` context |
-| `lib/` | React-free: `projectCollection`, `skeleton-keys`, `interactive-descendants`, and the table rules `group-runs`, `end-reached`, `row-reorder`, `column-width`, `editable-cell` and `format-value` |
+| `lib/` | React-free: `projectCollection`, `skeleton-keys`, `interactive-descendants`, and the table rules `group-runs`, `end-reached`, `row-reorder`, `column-width`, `editable-cell` and `format-value`, and `page-range` (the page clamp and the `first–last de total` numbers of the page bars) |
 | `types/` | `collection-records.ts` (records, grouping, group, option), `density.ts`, `cell-skeleton.ts`, `view-status.ts` |
 
 Import direction: `components/` → `hooks/` → `lib/` → `types/`. Nothing here imports a layout or `collection`; `selection-actions.tsx` imports the `ActionBarContext` type from `action-bar/components/action-bar.tsx`, which makes the registry ship `action-bar/` with the items that import it.
 
 ## Dependents
 
-- The six layouts and `collection` import these files by path; `collection-view` imports `use-latest-callback`, `selection-actions` and `project-collection`.
+- The six layouts and `collection` import these files by path.
 - Blocks and stories import `components/editable-input-cell` through `@tc96/ui/patterns/layout-shared/components/editable-input-cell`.
 - `scripts/bench-views.ts` (run by `release:check` as `bench:views`) imports `lib/project-collection.ts` by path, and `scripts/scopes.json` watches `lib/group-runs.ts` for the `collection` scope.
 

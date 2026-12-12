@@ -6,12 +6,12 @@ import {
   calendarDateKey,
 } from '@tc96/ui/helpers/calendar-date'
 import { statusAppearance } from '@tc96/ui/lib/vocabulary'
-import { CollectionSearchField } from '@tc96/ui/patterns/collection/shared/components/collection-search-field'
 import type {
-  CollectionViewCell,
-  CollectionViewCellProps,
-  CollectionViewSlotProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionCell,
+  CollectionCellProps,
+  CollectionSlotProps,
+} from '@tc96/ui/patterns/collection/parts'
+import { CollectionSearchField } from '@tc96/ui/patterns/collection/shared/components/collection-search-field'
 import { DateProperty } from '@tc96/ui/patterns/properties/display/date/date-property'
 import { SelectProperty } from '@tc96/ui/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
@@ -24,19 +24,19 @@ import {
 } from '../shared/properties/data-properties'
 import type { DataPropertyVariant } from '../shared/properties/types'
 import { projectsPriorities, projectsTasksStatuses } from './options'
-import type { projectsTasksView } from './projects-tasks-view'
+import type { projectsTasksDefinition } from './projects-tasks-definition'
 import type { ProjectsTasksPartsOptions } from './types'
 
-export type ProjectsTasksCellProps = CollectionViewCellProps<
-  typeof projectsTasksView,
+export type ProjectsTasksCellProps = CollectionCellProps<
+  typeof projectsTasksDefinition,
   ProjectsTasksPartsOptions
 > & {
   /** `plain` on a Kanban card; the table draws the badge. */
   variant?: DataPropertyVariant
 }
 
-type ProjectsTasksCell = CollectionViewCell<
-  typeof projectsTasksView,
+type ProjectsTasksCell = CollectionCell<
+  typeof projectsTasksDefinition,
   ProjectsTasksPartsOptions
 >
 
@@ -285,8 +285,8 @@ export function ProjectsTasksSearch({
   options,
   report,
   texts,
-}: CollectionViewSlotProps<
-  typeof projectsTasksView,
+}: CollectionSlotProps<
+  typeof projectsTasksDefinition,
   ProjectsTasksPartsOptions
 >) {
   if (options.search === undefined) return null

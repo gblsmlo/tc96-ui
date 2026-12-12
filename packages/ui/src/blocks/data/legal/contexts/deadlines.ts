@@ -1,7 +1,7 @@
 import {
-  collectionViewType,
-  defineCollectionView,
-} from '@tc96/ui/patterns/collection-view/core'
+  collectionType,
+  defineCollection,
+} from '@tc96/ui/patterns/collection/core'
 import {
   legalSortLabels,
   legalStatusLabels,
@@ -11,10 +11,10 @@ import {
 import { legalDeadlineStatuses, legalDeadlineViews } from '../legal-options'
 import type { LegalDeadline } from '../types'
 
-export const legalDeadlinesView = defineCollectionView({
+export const legalDeadlinesDefinition = defineCollection({
   key: 'legal-deadlines',
   record: {
-    type: collectionViewType<LegalDeadline>(),
+    type: collectionType<LegalDeadline>(),
     key: 'id',
     label: 'title',
   },

@@ -14,7 +14,6 @@ import {
   MenuSubTrigger,
 } from '@tc96/ui/menu'
 import {
-  Action,
   addCalendarDays,
   type CalendarDate,
   type CalendarViewMode,
@@ -24,6 +23,7 @@ import {
   ViewSettings,
   ViewSettingsSection,
 } from '@tc96/ui/patterns'
+import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/toggle-group'
 import type { ReactNode } from 'react'
 import { TIME_ZONE } from './tasks'

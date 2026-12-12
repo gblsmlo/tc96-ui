@@ -14,18 +14,18 @@ export {
   type RevenueRegionsCellProps,
   revenueRegionsHealthAppearance,
 } from './revenue-regions-cells'
+export { revenueRegionsDefinition } from './revenue-regions-definition'
 export { revenueRegionsHealthOrder } from './revenue-regions-options'
-export { revenueRegionsView } from './revenue-regions-view'
 export {
   type RevenueRenewalsCellProps,
   revenueRenewalsRiskAppearance,
   revenueRenewalsStageAppearance,
 } from './revenue-renewals-cells'
+export { revenueRenewalsDefinition } from './revenue-renewals-definition'
 export {
   revenueRenewalsRisks,
   revenueRenewalsSegments,
   revenueRenewalsStages,
 } from './revenue-renewals-options'
-export { revenueRenewalsView } from './revenue-renewals-view'
 export { revenueViews } from './revenue-views'
 export type * from './types'

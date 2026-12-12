@@ -1,9 +1,9 @@
 import { emptyValueLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
-  collectionViewType,
-  defineCollectionView,
-} from '@tc96/ui/patterns/collection-view/core'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+  collectionType,
+  defineCollection,
+} from '@tc96/ui/patterns/collection/core'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
 import {
   FinanceAmountField,
   FinanceStageField,
@@ -39,10 +39,10 @@ export const financeReceivableRowOf = (
   canReissueCharge: record.chargeAction === 'reissue',
 })
 
-export const financeReceivablesView = defineCollectionView({
+export const financeReceivablesDefinition = defineCollection({
   key: 'finance-receivables',
   record: {
-    type: collectionViewType<FinanceReceivableRow>(),
+    type: collectionType<FinanceReceivableRow>(),
     key: 'id',
     label: 'title',
   },
@@ -75,7 +75,7 @@ export const financeReceivablesView = defineCollectionView({
     exportSelected: { on: 'selection', icon: 'export' },
   },
   edits: ['charge'],
-  events: { export: collectionViewType<null>() },
+  events: { export: collectionType<null>() },
   create: {},
   pagination: true,
   selection: true,
@@ -137,9 +137,9 @@ const stageOptions = financeStageOptions(
 )
 
 export const financeReceivablesParts = defineCollectionParts<
-  typeof financeReceivablesView,
+  typeof financeReceivablesDefinition,
   FinancePartsOptions
->(financeReceivablesView, {
+>(financeReceivablesDefinition, {
   cells: {
     title: FinanceTitleCell,
     installment: ({ record }) => (

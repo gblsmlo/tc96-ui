@@ -3,9 +3,9 @@ import type {
   TeamPerson,
   TeamRole,
   TeamTeam,
-  teamView,
+  teamDefinition,
 } from '@tc96/ui/blocks/data/team'
-import type { CollectionViewStateOf } from '@tc96/ui/patterns/collection-view/core'
+import type { CollectionStateOf } from '@tc96/ui/patterns/collection/core'
 
 const person = (id: string, label: string): TeamPerson => ({ id, label })
 
@@ -225,7 +225,7 @@ export const members: TeamMember[] = [
   },
 ]
 
-type TeamState = CollectionViewStateOf<typeof teamView>
+type TeamState = CollectionStateOf<typeof teamDefinition>
 
 const sortValue = {
   joined: (member) => member.joined,

@@ -21,7 +21,7 @@ export type InventoryCellErrors = {
   readonly [F in InventoryEditableField]?: string
 }
 
-/** A product as `inventoryView` lists it: `price` and `stock` hold the unsaved draft when there is one, `saved` the stored values the cells compare against, `errors` the message a refused value gets. */
+/** A product as `inventoryDefinition` lists it: `price` and `stock` hold the unsaved draft when there is one, `saved` the stored values the cells compare against, `errors` the message a refused value gets. */
 export interface InventoryRow extends InventoryProduct {
   readonly errors?: InventoryCellErrors
   /** The row opens the product (reports `open`) only when `true`. */

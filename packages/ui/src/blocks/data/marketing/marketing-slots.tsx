@@ -1,13 +1,13 @@
 import { DownloadSimpleIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { Input } from '@tc96/ui/input'
-import type { CollectionViewSlotProps } from '@tc96/ui/patterns/collection-view/parts'
+import type { CollectionSlotProps } from '@tc96/ui/patterns/collection/parts'
 import { ToolbarButton } from '@tc96/ui/toolbar'
-import type { marketingView } from './marketing-view'
+import type { marketingDefinition } from './marketing-definition'
 import type { MarketingPartsOptions } from './types'
 
-type MarketingSlotProps = CollectionViewSlotProps<
-  typeof marketingView,
+type MarketingSlotProps = CollectionSlotProps<
+  typeof marketingDefinition,
   MarketingPartsOptions
 >
 

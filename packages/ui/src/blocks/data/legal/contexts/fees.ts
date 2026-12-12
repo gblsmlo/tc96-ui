@@ -1,7 +1,7 @@
 import {
-  collectionViewType,
-  defineCollectionView,
-} from '@tc96/ui/patterns/collection-view/core'
+  collectionType,
+  defineCollection,
+} from '@tc96/ui/patterns/collection/core'
 import {
   legalSortLabels,
   legalStatusLabels,
@@ -11,10 +11,10 @@ import {
 import { legalFeeStatuses } from '../legal-options'
 import type { LegalFee } from '../types'
 
-export const legalFeesView = defineCollectionView({
+export const legalFeesDefinition = defineCollection({
   key: 'legal-fees',
   record: {
-    type: collectionViewType<LegalFee>(),
+    type: collectionType<LegalFee>(),
     key: 'id',
     label: 'title',
   },

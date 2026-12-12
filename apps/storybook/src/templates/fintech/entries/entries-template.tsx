@@ -29,13 +29,13 @@ import {
   type FinanceEntryView,
   type FinancePartsOptions,
   type FinancePerson,
+  financeEntriesDefinition,
   financeEntriesParts,
-  financeEntriesView,
 } from '@tc96/ui/blocks/data/finance'
 import { Button } from '@tc96/ui/button'
 import {
+  defineCollection,
   defineCollectionParts,
-  defineCollectionView,
   PageMain,
   type RecordPreviewValue,
 } from '@tc96/ui/patterns'
@@ -60,8 +60,8 @@ const breadcrumbs: ShellBreadcrumbItem[] = [
 ]
 
 // The page creates from its header and edits in the dialog: the list offers no create, export, selection, inline edit or saved preference.
-const entriesView = defineCollectionView({
-  ...financeEntriesView,
+const entriesView = defineCollection({
+  ...financeEntriesDefinition,
   create: undefined,
   savePreference: false,
   selection: false,

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Marketing,
   type MarketingProps,
-  marketingView,
+  marketingDefinition,
 } from '@tc96/ui/blocks/data/marketing'
 import { ptBRVocabularyLabels as labels } from '@tc96/ui/lib/vocabulary'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
@@ -67,7 +67,7 @@ export const LoadError: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
-      canvas.getByText(marketingView.texts.errorTitle),
+      canvas.getByText(marketingDefinition.texts.errorTitle),
     ).toBeInTheDocument()
     await userEvent.click(
       canvas.getByRole('button', { name: labels.viewStatus.retry }),
@@ -86,7 +86,9 @@ const startsWith = (text: string) =>
   new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`)
 
 const tableOf = (container: HTMLElement) =>
-  within(container).getByRole('table', { name: marketingView.texts.title })
+  within(container).getByRole('table', {
+    name: marketingDefinition.texts.title,
+  })
 
 const rowOf = (name: string) => {
   const row = screen
@@ -145,7 +147,7 @@ export const ToolbarReportsSearchExportAndCreate: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.type(
-      canvas.getByRole('searchbox', { name: marketingView.texts.search }),
+      canvas.getByRole('searchbox', { name: marketingDefinition.texts.search }),
       'v',
     )
     await expect(args.onAction).toHaveBeenLastCalledWith({
@@ -154,7 +156,7 @@ export const ToolbarReportsSearchExportAndCreate: Story = {
       type: 'event',
     })
     await userEvent.click(
-      canvas.getByRole('button', { name: marketingView.texts.export }),
+      canvas.getByRole('button', { name: marketingDefinition.texts.export }),
     )
     await expect(args.onAction).toHaveBeenLastCalledWith({
       event: 'export',
@@ -162,7 +164,7 @@ export const ToolbarReportsSearchExportAndCreate: Story = {
       type: 'event',
     })
     await userEvent.click(
-      canvas.getByRole('button', { name: marketingView.texts.create }),
+      canvas.getByRole('button', { name: marketingDefinition.texts.create }),
     )
     await expect(args.onAction).toHaveBeenLastCalledWith({ type: 'create' })
     await expect(args.onAction).toHaveBeenCalledTimes(3)
@@ -183,7 +185,7 @@ export const RowMenuRunsAnAction: Story = {
     )
     await userEvent.click(
       await screen.findByRole('menuitem', {
-        name: marketingView.labels.actions.pause,
+        name: marketingDefinition.labels.actions.pause,
       }),
     )
     await expect(args.onAction).toHaveBeenCalledTimes(1)
@@ -202,7 +204,7 @@ export const SortReportsOnce: Story = {
     await chooseInDisplay(
       canvasElement,
       labels.viewSettings.sortBy,
-      marketingView.labels.sorts.spend,
+      marketingDefinition.labels.sorts.spend,
     )
     await closeMenus()
     await expect(args.onStateChange).toHaveBeenCalledTimes(1)
@@ -213,7 +215,7 @@ export const SortReportsOnce: Story = {
     await expect(args.onAction).not.toHaveBeenCalled()
     await expect(
       tableOf(canvasElement).querySelector(
-        '[data-slot="collection-view-sort-header"]',
+        '[data-slot="collection-sort-header"]',
       ),
     ).toBeNull()
   },
@@ -224,8 +226,8 @@ export const StatusFilterReportsOnce: Story = {
   play: async ({ args, canvasElement }) => {
     await chooseInDisplay(
       canvasElement,
-      marketingView.labels.filters.status,
-      marketingView.labels.options.status.paused,
+      marketingDefinition.labels.filters.status,
+      marketingDefinition.labels.options.status.paused,
     )
     await closeMenus()
     await expect(args.onStateChange).toHaveBeenCalledTimes(1)
@@ -263,7 +265,7 @@ export const DensityReportsOnce: Story = {
 
 export const HiddenColumnReportsOnce: Story = {
   play: async ({ args, canvasElement }) => {
-    const trend = marketingView.labels.columns.trend
+    const trend = marketingDefinition.labels.columns.trend
     const menu = await openDisplay(canvasElement)
     await userEvent.click(menu.getByRole('menuitemcheckbox', { name: trend }))
     await closeMenus()

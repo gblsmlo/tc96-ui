@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@tc96/ui/avatar'
 import { formatDate, parseDayOrInstant } from '@tc96/ui/helpers/date'
 import { formatAmount } from '@tc96/ui/helpers/format'
 import { getInitials } from '@tc96/ui/helpers/initials'
-import type { CollectionViewCellProps } from '@tc96/ui/patterns/collection-view/parts'
+import type { CollectionCellProps } from '@tc96/ui/patterns/collection/parts'
 import { AvatarStack } from '@tc96/ui/patterns/widgets/shared/avatar-stack'
 import { ProgressRing } from '@tc96/ui/patterns/widgets/shared/progress-ring'
 import { cn } from '@tc96/utils'
@@ -16,12 +16,12 @@ import {
   DataSelect,
   dataSelectOptions,
 } from '../shared/properties/data-properties'
-import type { teamView } from './team-view'
+import type { teamDefinition } from './team-definition'
 import type { TeamPartsOptions, TeamPresence } from './types'
 
 /** The props every cell of `teamParts` receives. */
-export type TeamCellProps = CollectionViewCellProps<
-  typeof teamView,
+export type TeamCellProps = CollectionCellProps<
+  typeof teamDefinition,
   TeamPartsOptions
 >
 

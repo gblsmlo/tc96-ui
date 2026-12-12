@@ -13,35 +13,19 @@ import {
 } from '@tc96/ui/lib/vocabulary'
 import { MenuItem } from '@tc96/ui/menu'
 import {
-  Action,
-  type CollectionDataTableViewProps,
-  CollectionFrame,
-  CollectionFrameBody,
-  CollectionFrameFooter,
-  CollectionFrameHeader,
-  type CollectionFrameHeight,
-  CollectionFrameOverlay,
+  Collection,
   type CollectionGroup,
-  type CollectionKanbanCardMove,
-  type CollectionKanbanColumnState,
   type CollectionLayout,
-  CollectionLayoutOutlet,
-  CollectionPagination,
-  type CollectionPreferences,
-  type CollectionPreferencesChangeDetails,
-  CollectionProvider,
   type CollectionRecordChange,
   type CollectionRecords,
   CollectionSearchField,
   CollectionToolbar,
-  CollectionView,
   DataGridPagination,
   FilterCheckboxSubmenu,
   type FilterCheckboxSubmenuProps,
   FilterRadioSubmenu,
   PresetsMenu,
   SortRadioSubmenu,
-  useCollectionPreferences,
   useDataGrid,
   useDataTable,
   ViewSettings,
@@ -52,6 +36,29 @@ import {
   ViewSwitcherItems,
   ViewSwitcherMenu,
 } from '@tc96/ui/patterns'
+import {
+  CollectionFrame,
+  CollectionFrameBody,
+  CollectionFrameFooter,
+  CollectionFrameHeader,
+  type CollectionFrameHeight,
+  CollectionFrameOverlay,
+} from '@tc96/ui/patterns/collection/composition/collection-frame'
+import {
+  type CollectionDataTableViewProps,
+  type CollectionKanbanCardMove,
+  type CollectionKanbanColumnState,
+  CollectionLayoutOutlet,
+} from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
+import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
+import {
+  CollectionProvider,
+  useCollectionPreferences,
+} from '@tc96/ui/patterns/collection/store/collection-provider'
+import type {
+  CollectionPreferences,
+  CollectionPreferencesChangeDetails,
+} from '@tc96/ui/patterns/collection/types/collection'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'
@@ -74,6 +81,7 @@ import {
   renderItemRow,
 } from './fixtures/default-collection'
 import { EntriesCollection } from './fixtures/entries'
+import { RecordsPager } from './fixtures/records-pager'
 
 interface Item {
   id: string
@@ -276,13 +284,11 @@ function ItemCollection({
           ) : null}
           {pagesRecords ? (
             <CollectionFrameFooter>
-              <CollectionPagination
+              <RecordsPager
                 label="Paginação dos itens"
                 onPageChange={setPage}
                 page={page}
                 pageCount={Math.max(1, Math.ceil(records.length / PAGE_SIZE))}
-                pageSize={PAGE_SIZE}
-                total={records.length}
               />
             </CollectionFrameFooter>
           ) : null}
@@ -305,7 +311,7 @@ const meta = {
     toolbar: true,
   },
   argTypes: collectionControlArgTypes,
-  component: metaComponent(CollectionView),
+  component: metaComponent(Collection),
   parameters: { layout: 'fullscreen' },
   render: (args) => <ItemCollection key={args.layout} {...args} />,
   subcomponents: {
@@ -409,8 +415,6 @@ const frameSlots = [
   'collection-body',
   'collection-footer',
   'collection-overlay',
-  'collection-pagination',
-  'collection-pagination-page',
   'list-view',
 ]
 
@@ -456,13 +460,11 @@ export const Anatomy: Story = {
             />
           </CollectionFrameBody>
           <CollectionFrameFooter>
-            <CollectionPagination
-              label="CollectionPagination"
+            <RecordsPager
+              label="Pagination"
               onPageChange={() => undefined}
               page={2}
               pageCount={3}
-              pageSize={25}
-              total={57}
             />
             <CollectionFrameOverlay>
               <Slot name="CollectionFrameOverlay" />
@@ -490,7 +492,7 @@ export const Anatomy: Story = {
     await expect(canvas.getByRole('button', { name: 'Exibição' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Action' })).toBeVisible()
     await expect(
-      canvas.getByRole('navigation', { name: 'CollectionPagination' }),
+      canvas.getByRole('navigation', { name: 'Pagination' }),
     ).toBeVisible()
     await expect(canvas.getAllByText('renderListRecord')).toHaveLength(2)
   },

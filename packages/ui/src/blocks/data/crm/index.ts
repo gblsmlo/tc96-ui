@@ -4,8 +4,11 @@ export {
   type CrmLeadsProps,
   type CrmProps,
 } from './crm'
-export { crmCompaniesView, crmPeopleView } from './crm-contacts-view'
-export { crmLeadsView } from './crm-leads-view'
+export {
+  crmCompaniesDefinition,
+  crmPeopleDefinition,
+} from './crm-contacts-definition'
+export { crmLeadsDefinition } from './crm-leads-definition'
 export {
   crmCompaniesParts,
   crmLeadsParts,

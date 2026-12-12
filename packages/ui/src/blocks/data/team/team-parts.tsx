@@ -1,5 +1,5 @@
 import { IdentificationBadgeIcon, UsersThreeIcon } from '@phosphor-icons/react'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
 import {
   TeamActivityCell,
   TeamJoinedCell,
@@ -11,14 +11,14 @@ import {
   TeamRoleCell,
   TeamTeamCell,
 } from './team-cells'
+import { teamDefinition } from './team-definition'
 import { TeamShowPaused } from './team-slots'
-import { teamView } from './team-view'
 import type { TeamPartsOptions } from './types'
 
 export const teamParts = defineCollectionParts<
-  typeof teamView,
+  typeof teamDefinition,
   TeamPartsOptions
->(teamView, {
+>(teamDefinition, {
   cells: {
     member: TeamMemberCell,
     role: TeamRoleCell,

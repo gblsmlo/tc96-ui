@@ -17,7 +17,7 @@ Import direction: `components/` → `@tc96/ui/<component>`, `@tc96/utils` and Re
 
 - `blocks/data/shared/collection/data-collection-toolbar.tsx` imports `components/collection-toolbar` and `components/collection-toolbar-heading` by path; stories import through `@tc96/ui/patterns`.
 - `collection/shared/components/collection-presets-menu.tsx` imports `components/collection-toolbar-menu-trigger` by path.
-- `collection-view/components/` and `collection-view/lib/` import the frame, `view-switcher/` and `view-settings/` by path; `record-group/` and `activity/` import `view-settings/` by path (see `view-settings/AGENTS.md`). Since the area is the whole package, an item that imports one file of `view-settings/` also receives the package barrel and, through it, `view-switcher/`.
+- `collection/components/` and `collection/lib/` import the frame, `view-switcher/` and `view-settings/` by path; `record-group/` and `activity/` import `view-settings/` by path (see `view-settings/AGENTS.md`). Since the area is the whole package, an item that imports one file of `view-settings/` also receives the package barrel and, through it, `view-switcher/`.
 - The `collection` registry item ships the package through `itemAreas` in `packages/registry/src/manifest.ts`, and `build-registry.ts` fails when an area the aggregate exports ships with no item.
 
 ## Invariants

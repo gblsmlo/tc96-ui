@@ -1,19 +1,19 @@
-import { legalClientsView } from './contexts/clients'
-import { legalContractsView } from './contexts/contracts'
-import { legalDeadlinesView } from './contexts/deadlines'
-import { legalFeesView } from './contexts/fees'
-import { legalMattersView } from './contexts/matters'
-import { legalMonitoringView } from './contexts/monitoring'
-import { legalPublicationsView } from './contexts/publications'
+import { legalClientsDefinition } from './contexts/clients'
+import { legalContractsDefinition } from './contexts/contracts'
+import { legalDeadlinesDefinition } from './contexts/deadlines'
+import { legalFeesDefinition } from './contexts/fees'
+import { legalMattersDefinition } from './contexts/matters'
+import { legalMonitoringDefinition } from './contexts/monitoring'
+import { legalPublicationsDefinition } from './contexts/publications'
 
 export const legalViews = {
-  clients: legalClientsView,
-  contracts: legalContractsView,
-  deadlines: legalDeadlinesView,
-  fees: legalFeesView,
-  matters: legalMattersView,
-  monitoring: legalMonitoringView,
-  publications: legalPublicationsView,
+  clients: legalClientsDefinition,
+  contracts: legalContractsDefinition,
+  deadlines: legalDeadlinesDefinition,
+  fees: legalFeesDefinition,
+  matters: legalMattersDefinition,
+  monitoring: legalMonitoringDefinition,
+  publications: legalPublicationsDefinition,
 }
 
 export type LegalViews = typeof legalViews

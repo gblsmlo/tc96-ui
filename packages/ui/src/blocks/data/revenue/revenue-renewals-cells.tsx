@@ -8,9 +8,9 @@ import {
   defineStatusAppearance,
 } from '@tc96/ui/lib/vocabulary'
 import type {
-  CollectionViewCellProps,
-  CollectionViewSlotProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionCellProps,
+  CollectionSlotProps,
+} from '@tc96/ui/patterns/collection/parts'
 import {
   type DataGridConditionFilterField,
   DataGridConditionFilters,
@@ -22,12 +22,12 @@ import {
   dataSelectOptions,
 } from '../shared/properties/data-properties'
 import { fillRevenueText } from './revenue-format'
+import type { revenueRenewalsDefinition } from './revenue-renewals-definition'
 import {
   revenueRenewalsRisks,
   revenueRenewalsSegments,
   revenueRenewalsStages,
 } from './revenue-renewals-options'
-import type { revenueRenewalsView } from './revenue-renewals-view'
 import type {
   RevenueRenewalsHealth,
   RevenueRenewalsPartsOptions,
@@ -36,14 +36,14 @@ import type {
   RevenueRenewalsUrgency,
 } from './types'
 
-type RenewalsView = typeof revenueRenewalsView
+type RenewalsView = typeof revenueRenewalsDefinition
 
-export type RevenueRenewalsCellProps = CollectionViewCellProps<
+export type RevenueRenewalsCellProps = CollectionCellProps<
   RenewalsView,
   RevenueRenewalsPartsOptions
 >
 
-type RenewalsSlotProps = CollectionViewSlotProps<
+type RenewalsSlotProps = CollectionSlotProps<
   RenewalsView,
   RevenueRenewalsPartsOptions
 >

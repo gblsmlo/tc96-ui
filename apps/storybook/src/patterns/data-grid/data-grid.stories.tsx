@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  CollectionPagination,
   createRowDragColumn,
   createSelectColumn,
   DataGrid,
@@ -18,6 +17,7 @@ import {
   DataGridSearch,
   DataGridSelectionSummary,
   DataGridSortSubmenu,
+  type PaginatedTable,
   useDataGrid,
 } from '@tc96/ui/patterns'
 import { metaComponent } from '../../test-utils/meta-component'
@@ -1496,40 +1496,34 @@ export const PageSizeSelectorResizesThePage: Story = {
   },
 }
 
+const pagedTable = (withPageSize: boolean): PaginatedTable => ({
+  getPageCount: () => 3,
+  getRowCount: () => 12,
+  setPageIndex: noop,
+  ...(withPageSize ? { setPageSize: noop } : {}),
+  store: { state: { pagination: { pageIndex: 0, pageSize: 5 } } },
+})
+
 export const PageSizeSelectorNeedsOptionsAndCallback: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <div className="flex flex-col gap-4">
-      <CollectionPagination
+      <DataGridPagination
         label="Só opções"
-        onPageChange={noop}
-        page={1}
-        pageCount={3}
-        pageSize={5}
         pageSizeLabel="Linhas por página"
         pageSizeOptions={[5, 10]}
-        total={12}
+        table={pagedTable(false)}
       />
-      <CollectionPagination
+      <DataGridPagination
         label="Só retorno"
-        onPageChange={noop}
-        onPageSizeChange={noop}
-        page={1}
-        pageCount={3}
-        pageSize={5}
         pageSizeLabel="Linhas por página"
-        total={12}
+        table={pagedTable(true)}
       />
-      <CollectionPagination
+      <DataGridPagination
         label="Completa"
-        onPageChange={noop}
-        onPageSizeChange={noop}
-        page={1}
-        pageCount={3}
-        pageSize={5}
         pageSizeLabel="Linhas por página"
         pageSizeOptions={[5, 10]}
-        total={12}
+        table={pagedTable(true)}
       />
     </div>
   ),
@@ -1538,11 +1532,39 @@ export const PageSizeSelectorNeedsOptionsAndCallback: Story = {
     await expect(canvas.getAllByRole('combobox')).toHaveLength(1)
     const complete = canvas
       .getByRole('navigation', { name: 'Completa' })
-      .closest<HTMLElement>('[data-slot="collection-pagination"]')
+      .closest<HTMLElement>('[data-slot="data-grid-pagination"]')
     if (!complete) throw new Error('The pagination root is missing.')
     await expect(
       within(complete).getByRole('combobox', { name: 'Linhas por página' }),
     ).toBeVisible()
+    await expect(within(complete).getByText('1–5 de 12')).toBeVisible()
+    await expect(
+      within(complete).getByRole('button', { name: 'Primeira página' }),
+    ).toBeDisabled()
+    await expect(
+      within(complete).getByRole('button', { name: 'Última página' }),
+    ).toBeEnabled()
+  },
+}
+
+export const LoadingDisablesThePagination: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <DataGridPagination
+      label="Carregando"
+      loading
+      pageSizeLabel="Linhas por página"
+      pageSizeOptions={[5, 10]}
+      table={pagedTable(true)}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(
+      canvasElement.querySelector('[data-slot="data-grid-pagination"]'),
+    ).toHaveAttribute('aria-busy', 'true')
+    for (const button of canvas.getAllByRole('button'))
+      await expect(button).toBeDisabled()
   },
 }
 

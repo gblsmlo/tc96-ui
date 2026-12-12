@@ -1,16 +1,16 @@
 'use client'
 
-import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
-import type { CollectionViewInput } from '@tc96/ui/patterns/collection-view/core'
+import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
+import type { CollectionDefinition } from '@tc96/ui/patterns/collection/core'
 import type {
-  CollectionViewParts,
-  CollectionViewProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionParts,
+  CollectionProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { type ReactNode, useMemo } from 'react'
 import { supportRuleRowsOf } from './options'
 import { supportParts } from './support-parts'
-import type { supportRulesView } from './support-rules-view'
-import type { supportTicketsView } from './support-tickets-view'
+import type { supportRulesDefinition } from './support-rules-definition'
+import type { supportTicketsDefinition } from './support-tickets-definition'
 import { supportViews } from './support-views'
 import type {
   SupportPerson,
@@ -25,31 +25,28 @@ type SupportViews = typeof supportViews
 type SupportContext = keyof SupportViews
 
 type SupportDefinitionOf<
-  D extends CollectionViewInput | undefined,
+  D extends CollectionDefinition | undefined,
   K extends SupportContext,
-> = D extends CollectionViewInput ? D : SupportViews[K]
+> = D extends CollectionDefinition ? D : SupportViews[K]
 
 type SupportContextProps<
   K extends SupportContext,
-  D extends CollectionViewInput,
+  D extends CollectionDefinition,
   TOptions,
   TRecord,
-> = Omit<
-  CollectionViewProps<D, TOptions>,
-  'definition' | 'parts' | 'records'
-> & {
+> = Omit<CollectionProps<D, TOptions>, 'definition' | 'parts' | 'records'> & {
   /** The screen: `tickets` is the ticket queue, `rules` the routing rules in evaluation order. */
   context: K
-  /** Overrides the context's definition, typically produced with `extendCollectionView`. */
+  /** Overrides the context's definition, typically produced with `extendCollection`. */
   definition?: D
   /** Overrides the context's parts map, typically produced with `defineCollectionParts`. */
-  parts?: CollectionViewParts<NoInfer<D>, TOptions>
+  parts?: CollectionParts<NoInfer<D>, TOptions>
   /** The page to show, already filtered, sorted and paginated. */
   records: readonly TRecord[]
 }
 
 export type SupportTicketsProps<
-  D extends CollectionViewInput = typeof supportTicketsView,
+  D extends CollectionDefinition = typeof supportTicketsDefinition,
 > = SupportContextProps<
   'tickets',
   D,
@@ -63,7 +60,7 @@ export type SupportTicketsProps<
 }
 
 export type SupportRulesProps<
-  D extends CollectionViewInput = typeof supportRulesView,
+  D extends CollectionDefinition = typeof supportRulesDefinition,
 > = Omit<
   SupportContextProps<'rules', D, SupportRulesPartsOptions, SupportRule>,
   'records'
@@ -75,7 +72,7 @@ export type SupportRulesProps<
 }
 
 export type SupportProps<
-  D extends CollectionViewInput | undefined = undefined,
+  D extends CollectionDefinition | undefined = undefined,
 > =
   | SupportTicketsProps<SupportDefinitionOf<D, 'tickets'>>
   | SupportRulesProps<SupportDefinitionOf<D, 'rules'>>
@@ -101,7 +98,7 @@ function SupportTickets({
     [owners],
   )
   return (
-    <CollectionView
+    <Collection
       key={context}
       {...rest}
       catalogs={{ ...catalogs, owners: ownerOptions }}
@@ -126,7 +123,7 @@ function SupportRules({
     [base, orderChanged],
   )
   return (
-    <CollectionView
+    <Collection
       key={context}
       {...rest}
       definition={definition ?? supportViews.rules}
@@ -137,7 +134,7 @@ function SupportRules({
 }
 
 /**
- * The one support block, built on `CollectionView` with one definition and one
+ * The one support block, built on `Collection` with one definition and one
  * parts map per `context`: `supportViews` and `supportParts`. `tickets` is the
  * ticket queue with its SLA, filters, saved views and selection actions;
  * `rules` the routing rules in evaluation order, reordered by drag or keyboard.
@@ -147,7 +144,7 @@ function SupportRules({
  * `openable`.
  */
 export function Support<
-  const D extends CollectionViewInput | undefined = undefined,
+  const D extends CollectionDefinition | undefined = undefined,
 >(props: SupportProps<D>): ReactNode {
   const loose = props as unknown as SupportProps
   switch (loose.context) {

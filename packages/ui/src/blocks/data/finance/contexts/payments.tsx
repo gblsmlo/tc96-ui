@@ -1,9 +1,9 @@
 import { paymentMethodLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
-  collectionViewType,
-  defineCollectionView,
-} from '@tc96/ui/patterns/collection-view/core'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+  collectionType,
+  defineCollection,
+} from '@tc96/ui/patterns/collection/core'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
 import {
   FinanceAmountField,
   FinanceDateField,
@@ -27,10 +27,10 @@ import type { FinancePartsOptions, FinancePayment } from '../types'
 
 const { paymentStatuses } = financeLabels
 
-export const financePaymentsView = defineCollectionView({
+export const financePaymentsDefinition = defineCollection({
   key: 'finance-payments',
   record: {
-    type: collectionViewType<FinancePayment>(),
+    type: collectionType<FinancePayment>(),
     key: 'id',
     label: 'title',
   },
@@ -62,7 +62,7 @@ export const financePaymentsView = defineCollectionView({
     exportSelected: { on: 'selection', icon: 'export' },
   },
   edits: ['status'],
-  events: { export: collectionViewType<null>() },
+  events: { export: collectionType<null>() },
   pagination: true,
   selection: true,
   savePreference: true,
@@ -117,9 +117,9 @@ const stageOptions = financeStageOptions(
 )
 
 export const financePaymentsParts = defineCollectionParts<
-  typeof financePaymentsView,
+  typeof financePaymentsDefinition,
   FinancePartsOptions
->(financePaymentsView, {
+>(financePaymentsDefinition, {
   cells: {
     title: FinanceTitleCell,
     client: ({ record }) => <FinanceTextField value={record.client} />,

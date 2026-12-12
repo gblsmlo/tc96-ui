@@ -11,5 +11,5 @@ test('publishes one collection-owned toolbar API', () => {
   // catálogo não pode reoferecer o arranjo antigo.
   expect(Reflect.has(parttens, 'FilterMenu')).toBe(false)
   expect(Reflect.has(parttens, 'SettingsMenu')).toBe(false)
-  expect(typeof parttens.Action).toBe('function')
+  expect(Reflect.has(parttens, 'Action')).toBe(false)
 })

@@ -1,6 +1,6 @@
 export { Team, type TeamProps } from './team'
 export { teamCatalogsOf } from './team-catalogs'
 export type { TeamCellProps } from './team-cells'
+export { teamDefinition } from './team-definition'
 export { teamParts } from './team-parts'
-export { teamView } from './team-view'
 export type * from './types'

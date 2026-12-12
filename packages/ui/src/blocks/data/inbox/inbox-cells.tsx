@@ -1,16 +1,16 @@
 'use client'
 
 import { Button } from '@tc96/ui/button'
-import type { CollectionViewRecordAction } from '@tc96/ui/patterns/collection-view/core'
-import type { CollectionViewCell } from '@tc96/ui/patterns/collection-view/parts'
+import type { CollectionRecordAction } from '@tc96/ui/patterns/collection/core'
+import type { CollectionCell } from '@tc96/ui/patterns/collection/parts'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/ui/tooltip'
 import { cn } from '@tc96/utils'
 import { useId } from 'react'
+import type { inboxDefinition } from './inbox-definition'
 import { inboxCategoryOf } from './inbox-options'
-import type { inboxView } from './inbox-view'
 import type { InboxEntry, InboxPartsOptions } from './types'
 
-type InboxCell = CollectionViewCell<typeof inboxView, InboxPartsOptions>
+type InboxCell = CollectionCell<typeof inboxDefinition, InboxPartsOptions>
 
 function ReadDot({ read }: Readonly<{ read: boolean }>) {
   return (
@@ -143,7 +143,7 @@ function InboxReceivedHint({
   className: string
   hint: string
   record: InboxEntry
-  report: (action: CollectionViewRecordAction<typeof inboxView>) => void
+  report: (action: CollectionRecordAction<typeof inboxDefinition>) => void
 }>) {
   const hintId = useId()
   return (

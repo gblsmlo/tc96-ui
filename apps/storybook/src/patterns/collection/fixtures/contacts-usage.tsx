@@ -19,30 +19,34 @@ import {
   MenuSubTrigger,
 } from '@tc96/ui/menu'
 import {
-  Action,
   ActionBar,
   type ActionBarGroup,
-  CollectionFrame,
-  CollectionFrameBody,
-  CollectionFrameFooter,
-  CollectionFrameHeader,
-  CollectionFrameOverlay,
   type CollectionLayout,
-  CollectionLayoutOutlet,
-  type CollectionPreferences,
-  CollectionProvider,
   CollectionToolbar,
   DataGridColumnsSubmenu,
   DataGridDensitySubmenu,
   DataGridPagination,
   DataGridSortSubmenu,
-  useCollectionPreferences,
   useDataGrid,
   useDataTable,
   ViewSettings,
   type ViewSettingsMode,
   ViewSettingsSection,
 } from '@tc96/ui/patterns'
+import {
+  CollectionFrame,
+  CollectionFrameBody,
+  CollectionFrameFooter,
+  CollectionFrameHeader,
+  CollectionFrameOverlay,
+} from '@tc96/ui/patterns/collection/composition/collection-frame'
+import { CollectionLayoutOutlet } from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
+import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
+import {
+  CollectionProvider,
+  useCollectionPreferences,
+} from '@tc96/ui/patterns/collection/store/collection-provider'
+import type { CollectionPreferences } from '@tc96/ui/patterns/collection/types/collection'
 import { type ReactElement, useCallback, useMemo, useState } from 'react'
 import {
   createContactGridColumns,

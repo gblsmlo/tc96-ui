@@ -3,7 +3,7 @@
 import { PushPinSlashIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { Card, CardDescription, CardTitle } from '@tc96/ui/card'
-import type { CollectionViewAction } from '@tc96/ui/patterns/collection-view/core'
+import type { CollectionAction } from '@tc96/ui/patterns/collection/core'
 import { useId } from 'react'
 import { DataCollectionCaption } from '../shared/collection/data-collection-record-parts'
 import {
@@ -13,18 +13,18 @@ import {
   DocumentsTypeIcon,
   documentsSizeOf,
 } from './documents-cells'
+import type { documentsDefinition } from './documents-definition'
 import { documentsRowOf } from './documents-options'
-import type { documentsView } from './documents-view'
 import type { DocumentsRecord } from './types'
 
 export interface DocumentsPinnedProps {
   /** The pinned records, in display order; the strip renders nothing without one. */
   records: readonly DocumentsRecord[]
   /** Receives `open` from a title and `run` `unpin` with the one id from the unpin button. */
-  report: (action: CollectionViewAction<typeof documentsView>) => void
-  /** The labels of `documentsView`, or of the definition extended from it. */
+  report: (action: CollectionAction<typeof documentsDefinition>) => void
+  /** The labels of `documentsDefinition`, or of the definition extended from it. */
   labels: Pick<DocumentsLabels, 'options'>
-  /** The texts of `documentsView`, or of the definition extended from it. */
+  /** The texts of `documentsDefinition`, or of the definition extended from it. */
   texts: Pick<
     DocumentsTexts,
     'access' | 'openRecord' | 'pinnedGroups' | 'unpinRecord'

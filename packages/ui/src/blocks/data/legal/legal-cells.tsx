@@ -2,7 +2,7 @@
 
 import { Badge } from '@tc96/ui/badge'
 import { createAmountFormatter } from '@tc96/ui/helpers/format'
-import type { CollectionViewCatalogOption } from '@tc96/ui/patterns/collection-view/parts'
+import type { CollectionCatalogOption } from '@tc96/ui/patterns/collection/parts'
 import type { PropertyOption } from '@tc96/ui/patterns/properties/core'
 import { PeopleProperty } from '@tc96/ui/patterns/properties/display/people/people-property'
 import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
@@ -37,7 +37,7 @@ const interactiveColumns = new Set([
   'tags',
 ])
 
-type Catalog = readonly CollectionViewCatalogOption[]
+type Catalog = readonly CollectionCatalogOption[]
 
 export interface LegalStageOption<T extends string = string> {
   icon?: PropertyOption['icon']

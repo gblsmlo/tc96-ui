@@ -9,11 +9,13 @@ import {
   type CalendarRecordReschedule,
   CalendarView,
   type CalendarViewMode,
+  toZonedDateTime,
+} from '@tc96/ui/patterns'
+import {
   CollectionFrame,
   CollectionFrameBody,
   CollectionFrameHeader,
-  toZonedDateTime,
-} from '@tc96/ui/patterns'
+} from '@tc96/ui/patterns/collection/composition/collection-frame'
 import { useCallback, useMemo, useState } from 'react'
 import {
   CALENDAR_LOCALE,

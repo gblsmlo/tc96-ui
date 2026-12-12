@@ -1,12 +1,12 @@
 import { CheckCircleIcon, PencilSimpleIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/ui/button'
 import { Input } from '@tc96/ui/input'
-import type { CollectionViewSlotProps } from '@tc96/ui/patterns/collection-view/parts'
-import type { inventoryView } from './inventory-view'
+import type { CollectionSlotProps } from '@tc96/ui/patterns/collection/parts'
+import type { inventoryDefinition } from './inventory-definition'
 import type { InventoryPartsOptions } from './types'
 
-type InventorySlotProps = CollectionViewSlotProps<
-  typeof inventoryView,
+type InventorySlotProps = CollectionSlotProps<
+  typeof inventoryDefinition,
   InventoryPartsOptions
 >
 

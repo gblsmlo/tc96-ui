@@ -1,6 +1,6 @@
 'use client'
 
-import type { CollectionViewRecordProps } from '@tc96/ui/patterns/collection-view/parts'
+import type { CollectionRecordProps } from '@tc96/ui/patterns/collection/parts'
 import {
   ListRow,
   ListRowBody,
@@ -26,11 +26,11 @@ import {
   TasksStatusMenu,
   TasksTagsCell,
 } from './tasks-cells'
-import type { tasksView } from './tasks-view'
+import type { tasksDefinition } from './tasks-definition'
 import type { TasksPartsOptions } from './types'
 
-type TasksRecordProps = CollectionViewRecordProps<
-  typeof tasksView,
+type TasksRecordProps = CollectionRecordProps<
+  typeof tasksDefinition,
   TasksPartsOptions
 >
 

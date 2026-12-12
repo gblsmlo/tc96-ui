@@ -1,12 +1,15 @@
 'use client'
 
-import type { CollectionViewSlotProps } from '@tc96/ui/patterns/collection-view/parts'
+import type { CollectionSlotProps } from '@tc96/ui/patterns/collection/parts'
 import { Switch } from '@tc96/ui/switch'
 import { useId } from 'react'
-import type { teamView } from './team-view'
+import type { teamDefinition } from './team-definition'
 import type { TeamPartsOptions } from './types'
 
-type TeamSlotProps = CollectionViewSlotProps<typeof teamView, TeamPartsOptions>
+type TeamSlotProps = CollectionSlotProps<
+  typeof teamDefinition,
+  TeamPartsOptions
+>
 
 /** Mostrar membros pausados, drawn only when `options.showPaused` is set: a switch that reports the `showPaused` event with the next value. */
 export function TeamShowPaused({ options, report, texts }: TeamSlotProps) {

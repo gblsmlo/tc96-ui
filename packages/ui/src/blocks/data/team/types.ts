@@ -21,7 +21,7 @@ export interface TeamTeam {
   name: string
 }
 
-/** A member as `teamView` lists it. */
+/** A member as `teamDefinition` lists it. */
 export interface TeamMember {
   activity: number
   email: string

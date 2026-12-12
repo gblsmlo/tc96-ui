@@ -26,10 +26,10 @@ import { Button } from '@tc96/ui/button'
 import { defineStatusAppearance, propertyIcons } from '@tc96/ui/lib/vocabulary'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
 import {
-  type CollectionViewPartsInput,
-  type CollectionViewSlotProps,
+  type CollectionPartsInput,
+  type CollectionSlotProps,
   defineCollectionParts,
-} from '@tc96/ui/patterns/collection-view/parts'
+} from '@tc96/ui/patterns/collection/parts'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import { DataCollectionToolbarButton } from '../shared/collection/data-collection-toolbar'
 import {
@@ -96,7 +96,7 @@ const legalIcons = {
 
 const defaultOptions: LegalPartsOptions = { currency: 'BRL', phases: [] }
 
-type CellsOf<D> = CollectionViewPartsInput<D, LegalPartsOptions>['cells']
+type CellsOf<D> = CollectionPartsInput<D, LegalPartsOptions>['cells']
 
 const deadlineAppearance = defineStatusAppearance({
   cancelled: 'canceled',
@@ -184,7 +184,7 @@ function LegalMattersCreate({
   report,
   state,
   texts,
-}: CollectionViewSlotProps<typeof legalViews.matters, LegalPartsOptions>) {
+}: CollectionSlotProps<typeof legalViews.matters, LegalPartsOptions>) {
   const { view } = state
   if (view === 'lawsuit' || view === 'matter')
     return (

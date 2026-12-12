@@ -11,12 +11,12 @@ export {
   supportTicketsParts,
 } from './support-parts'
 export type { SupportRuleCellProps } from './support-rules-cells'
-export { supportRulesView } from './support-rules-view'
+export { supportRulesDefinition } from './support-rules-definition'
 export {
   type SupportTicketCellProps,
   supportTicketsQueueAppearance,
   supportTicketsStatusAppearance,
 } from './support-tickets-cells'
-export { supportTicketsView } from './support-tickets-view'
+export { supportTicketsDefinition } from './support-tickets-definition'
 export { supportViews } from './support-views'
 export type * from './types'

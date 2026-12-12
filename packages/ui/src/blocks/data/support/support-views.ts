@@ -1,7 +1,7 @@
-import { supportRulesView } from './support-rules-view'
-import { supportTicketsView } from './support-tickets-view'
+import { supportRulesDefinition } from './support-rules-definition'
+import { supportTicketsDefinition } from './support-tickets-definition'
 
 export const supportViews = {
-  rules: supportRulesView,
-  tickets: supportTicketsView,
+  rules: supportRulesDefinition,
+  tickets: supportTicketsDefinition,
 } as const

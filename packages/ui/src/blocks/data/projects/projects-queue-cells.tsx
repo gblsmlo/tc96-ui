@@ -5,9 +5,9 @@ import { Badge } from '@tc96/ui/badge'
 import { Input } from '@tc96/ui/input'
 import { statusAppearance } from '@tc96/ui/lib/vocabulary'
 import type {
-  CollectionViewCell,
-  CollectionViewSlotProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionCell,
+  CollectionSlotProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
 import { Tabs, TabsList, TabsTab } from '@tc96/ui/tabs'
 import { cn } from '@tc96/utils'
@@ -22,16 +22,16 @@ import {
   projectsQueueStatuses,
   projectsQueueViews,
 } from './options'
-import type { projectsQueueView } from './projects-queue-view'
+import type { projectsQueueDefinition } from './projects-queue-definition'
 import type { ProjectsQueuePartsOptions } from './types'
 
-type ProjectsQueueCell = CollectionViewCell<
-  typeof projectsQueueView,
+type ProjectsQueueCell = CollectionCell<
+  typeof projectsQueueDefinition,
   ProjectsQueuePartsOptions
 >
 
-type ProjectsQueueSlotProps = CollectionViewSlotProps<
-  typeof projectsQueueView,
+type ProjectsQueueSlotProps = CollectionSlotProps<
+  typeof projectsQueueDefinition,
   ProjectsQueuePartsOptions
 >
 

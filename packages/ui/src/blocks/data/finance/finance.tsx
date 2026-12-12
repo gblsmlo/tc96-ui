@@ -1,32 +1,38 @@
 'use client'
 
-import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
+import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
 import {
-  type CollectionViewAction,
-  type CollectionViewInput,
-  type CollectionViewState,
-  initialCollectionViewState,
-} from '@tc96/ui/patterns/collection-view/core'
+  type CollectionAction,
+  type CollectionDefinition,
+  type CollectionState,
+  initialCollectionState,
+} from '@tc96/ui/patterns/collection/core'
 import type {
-  CollectionViewParts,
-  CollectionViewProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionParts,
+  CollectionProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { type ReactNode, useMemo, useState } from 'react'
 import {
+  financeClientMoneyDefinition,
   financeClientMoneyParts,
-  financeClientMoneyView,
 } from './contexts/client-money'
-import { financeEntriesParts, financeEntriesView } from './contexts/entries'
-import { financePaymentsParts, financePaymentsView } from './contexts/payments'
+import {
+  financeEntriesDefinition,
+  financeEntriesParts,
+} from './contexts/entries'
+import {
+  financePaymentsDefinition,
+  financePaymentsParts,
+} from './contexts/payments'
 import {
   financeReceivableRowOf,
+  financeReceivablesDefinition,
   financeReceivablesParts,
-  financeReceivablesView,
 } from './contexts/receivables'
 import {
+  financeStatementDefinition,
   financeStatementParts,
   financeStatementRowOf,
-  financeStatementView,
 } from './contexts/statement'
 import { financeAccountsFor, financeAccountTypeOf } from './finance-accounts'
 import {
@@ -47,12 +53,12 @@ import type {
 
 /** One definition per context: `Finance` mounts `financeViews[context]` unless `definition` overrides it. */
 export const financeViews = {
-  clientMoney: financeClientMoneyView,
-  entries: financeEntriesView,
-  payments: financePaymentsView,
-  receivables: financeReceivablesView,
-  statement: financeStatementView,
-} as const satisfies Record<FinanceContext, CollectionViewInput>
+  clientMoney: financeClientMoneyDefinition,
+  entries: financeEntriesDefinition,
+  payments: financePaymentsDefinition,
+  receivables: financeReceivablesDefinition,
+  statement: financeStatementDefinition,
+} as const satisfies Record<FinanceContext, CollectionDefinition>
 
 /** The parts map of each context in `financeViews`. */
 export const financeParts = {
@@ -75,17 +81,17 @@ interface FinanceRecords {
 
 export type FinanceContextProps<
   K extends FinanceContext,
-  D extends CollectionViewInput = FinanceViews[K],
+  D extends CollectionDefinition = FinanceViews[K],
 > = Omit<
-  CollectionViewProps<D, FinancePartsOptions>,
+  CollectionProps<D, FinancePartsOptions>,
   'definition' | 'parts' | 'records'
 > & {
   /** What the block lists; each context mounts its own definition and parts, and a switch mounts the collection fresh. */
   context: K
-  /** Overrides `financeViews[context]`, typically produced with `extendCollectionView`. */
+  /** Overrides `financeViews[context]`, typically produced with `extendCollection`. */
   definition?: D
   /** Overrides `financeParts[context]`, typically produced with `defineCollectionParts`. */
-  parts?: CollectionViewParts<NoInfer<D>, FinancePartsOptions>
+  parts?: CollectionParts<NoInfer<D>, FinancePartsOptions>
   /** The page to show, already filtered, sorted and paginated; `receivables` and `statement` add the booleans their actions and open button read. */
   records: readonly FinanceRecords[K][]
   /** The accounts of the account cells, the Conta filter and the Pagar choices; a `credit_card` account is not offered to pay a selection that holds an inflow. */
@@ -106,8 +112,8 @@ export type FinanceProps = {
   [K in FinanceContext]: FinanceContextProps<K>
 }[FinanceContext]
 
-type MountedProps = CollectionViewProps<
-  typeof financeEntriesView,
+type MountedProps = CollectionProps<
+  typeof financeEntriesDefinition,
   FinancePartsOptions
 >
 
@@ -126,19 +132,19 @@ const rowsOf: Record<
     (records as readonly FinanceStatementLine[]).map(financeStatementRowOf),
 }
 
-/** The collection of the finance domain: `context` picks `entries`, `receivables`, `statement`, `clientMoney` or `payments`, each a table built on `CollectionView` with its definition from `financeViews` and its parts from `financeParts`. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`, Exportar as the `export` event, and opening a statement line reports its `entryId`. Amounts are integer cents. */
+/** The collection of the finance domain: `context` picks `entries`, `receivables`, `statement`, `clientMoney` or `payments`, each a table built on `Collection` with its definition from `financeViews` and its parts from `financeParts`. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`, Exportar as the `export` event, and opening a statement line reports its `entryId`. Amounts are integer cents. */
 export function Finance(props: FinanceProps): ReactNode
-/** `Finance` with a `definition` override, typically from `extendCollectionView`: `parts` and `catalogs` are typed against it. */
+/** `Finance` with a `definition` override, typically from `extendCollection`: `parts` and `catalogs` are typed against it. */
 export function Finance<
   K extends FinanceContext,
-  const D extends CollectionViewInput,
+  const D extends CollectionDefinition,
 >(
   props: FinanceContextProps<K, D> & {
     /** Replaces `financeViews[context]`. */
     definition: D
   },
 ): ReactNode
-/** Maps the context's records to rows, mirrors the state it reads (the selection for Pagar, the grouping for the row order) and mounts `CollectionView`. */
+/** Maps the context's records to rows, mirrors the state it reads (the selection for Pagar, the grouping for the row order) and mounts `Collection`. */
 export function Finance(props: object): ReactNode {
   const {
     accounts = none,
@@ -156,10 +162,10 @@ export function Finance(props: object): ReactNode {
     records,
     truncated = false,
     ...rest
-  } = props as FinanceContextProps<FinanceContext, CollectionViewInput>
-  const view: CollectionViewInput = definition ?? financeViews[context]
-  const initialState = (): CollectionViewState => ({
-    ...initialCollectionViewState(view),
+  } = props as FinanceContextProps<FinanceContext, CollectionDefinition>
+  const view: CollectionDefinition = definition ?? financeViews[context]
+  const initialState = (): CollectionState => ({
+    ...initialCollectionState(view),
     ...rest.defaultState,
   })
   const [shown, setShown] = useState(() => ({
@@ -254,7 +260,7 @@ export function Finance(props: object): ReactNode {
     locale,
     onAction:
       onAction &&
-      ((action: CollectionViewAction<CollectionViewInput>) => {
+      ((action: CollectionAction<CollectionDefinition>) => {
         const line =
           context === 'statement' && action.type === 'open'
             ? (records as readonly FinanceStatementLine[]).find(
@@ -276,5 +282,5 @@ export function Finance(props: object): ReactNode {
     parts: mountedParts,
     records: rows,
   } as unknown as MountedProps
-  return <CollectionView key={context} {...mounted} />
+  return <Collection key={context} {...mounted} />
 }

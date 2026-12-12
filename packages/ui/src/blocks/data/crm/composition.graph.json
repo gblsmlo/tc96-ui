@@ -7,7 +7,7 @@
       "from": "@tc96/ui/blocks/data/crm"
     },
     {
-      "id": "CollectionView",
+      "id": "Collection",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -42,7 +42,7 @@
   "edges": [
     {
       "parent": "Crm",
-      "child": "CollectionView",
+      "child": "Collection",
       "slot": "children",
       "cardinality": "one"
     },

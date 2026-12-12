@@ -16,9 +16,9 @@ import {
   UsersIcon,
 } from '@phosphor-icons/react'
 import {
-  type CollectionViewIcon,
+  type CollectionIcon,
   defineCollectionParts,
-} from '@tc96/ui/patterns/collection-view/parts'
+} from '@tc96/ui/patterns/collection/parts'
 import { DocumentsCard } from './documents-card'
 import {
   DocumentsAccessCell,
@@ -29,7 +29,7 @@ import {
   DocumentsTypeCell,
 } from './documents-cells'
 import { DocumentsCreateMenu } from './documents-create-menu'
-import { documentsView } from './documents-view'
+import { documentsDefinition } from './documents-definition'
 import type {
   DocumentsActionId,
   DocumentsPartsOptions,
@@ -53,13 +53,13 @@ export const documentsIcons = {
   unpin: PushPinSlashIcon,
 } as const satisfies Record<
   DocumentsActionId | DocumentsView | 'all' | 'creator' | 'type',
-  CollectionViewIcon
+  CollectionIcon
 >
 
 export const documentsParts = defineCollectionParts<
-  typeof documentsView,
+  typeof documentsDefinition,
   DocumentsPartsOptions
->(documentsView, {
+>(documentsDefinition, {
   cells: {
     name: DocumentsNameCell,
     type: DocumentsTypeCell,

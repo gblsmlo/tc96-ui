@@ -1,5 +1,5 @@
 import { PulseIcon } from '@phosphor-icons/react'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
 import {
   MarketingCampaignCell,
   MarketingConversionsCell,
@@ -10,15 +10,15 @@ import {
   MarketingStatusCell,
   MarketingTrendCell,
 } from './marketing-cells'
+import { marketingDefinition } from './marketing-definition'
 import { createMarketingFormat } from './marketing-format'
 import { MarketingExportButton, MarketingSearch } from './marketing-slots'
-import { marketingView } from './marketing-view'
 import type { MarketingPartsOptions } from './types'
 
 export const marketingParts = defineCollectionParts<
-  typeof marketingView,
+  typeof marketingDefinition,
   MarketingPartsOptions
->(marketingView, {
+>(marketingDefinition, {
   cells: {
     campaign: MarketingCampaignCell,
     status: MarketingStatusCell,

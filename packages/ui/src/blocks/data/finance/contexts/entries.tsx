@@ -1,12 +1,12 @@
 import { emptyValueLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
 import {
-  collectionViewType,
-  defineCollectionView,
-} from '@tc96/ui/patterns/collection-view/core'
+  collectionType,
+  defineCollection,
+} from '@tc96/ui/patterns/collection/core'
 import {
-  type CollectionViewCellProps,
+  type CollectionCellProps,
   defineCollectionParts,
-} from '@tc96/ui/patterns/collection-view/parts'
+} from '@tc96/ui/patterns/collection/parts'
 import {
   DataSelect,
   dataSelectOptions,
@@ -46,10 +46,10 @@ import type { FinanceEntry, FinancePartsOptions } from '../types'
 
 const { kinds, situations } = financeLabels
 
-export const financeEntriesView = defineCollectionView({
+export const financeEntriesDefinition = defineCollection({
   key: 'finance-entries',
   record: {
-    type: collectionViewType<FinanceEntry>(),
+    type: collectionType<FinanceEntry>(),
     key: 'id',
     label: 'title',
   },
@@ -120,7 +120,7 @@ export const financeEntriesView = defineCollectionView({
     'ownerId',
     'situation',
   ],
-  events: { export: collectionViewType<null>() },
+  events: { export: collectionType<null>() },
   create: {},
   pagination: true,
   selection: true,
@@ -215,8 +215,8 @@ export const financeEntriesView = defineCollectionView({
   },
 })
 
-type EntryCell = CollectionViewCellProps<
-  typeof financeEntriesView,
+type EntryCell = CollectionCellProps<
+  typeof financeEntriesDefinition,
   FinancePartsOptions
 >
 
@@ -318,9 +318,9 @@ function CategoryCell(cell: EntryCell) {
 }
 
 export const financeEntriesParts = defineCollectionParts<
-  typeof financeEntriesView,
+  typeof financeEntriesDefinition,
   FinancePartsOptions
->(financeEntriesView, {
+>(financeEntriesDefinition, {
   cells: {
     title: FinanceTitleCell,
     kind: ({ labels, record }) => (

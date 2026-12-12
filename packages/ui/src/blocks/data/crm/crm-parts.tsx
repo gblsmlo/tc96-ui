@@ -11,7 +11,7 @@ import {
   TagIcon,
   UserIcon,
 } from '@phosphor-icons/react'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
 import {
   CrmCompaniesListRow,
   CrmContactsDocumentCell,
@@ -23,7 +23,10 @@ import {
   CrmContactsTagsCell,
   CrmPeopleListRow,
 } from './crm-contacts-cells'
-import { crmCompaniesView, crmPeopleView } from './crm-contacts-view'
+import {
+  crmCompaniesDefinition,
+  crmPeopleDefinition,
+} from './crm-contacts-definition'
 import {
   CrmLeadsBoardNotice,
   CrmLeadsColumnHeader,
@@ -38,7 +41,7 @@ import {
   CrmLeadsTitleCell,
   CrmLeadsValueCell,
 } from './crm-leads-cells'
-import { crmLeadsView } from './crm-leads-view'
+import { crmLeadsDefinition } from './crm-leads-definition'
 import type { CrmContactsPartsOptions, CrmLeadsPartsOptions } from './types'
 
 const contactIcons = {
@@ -50,9 +53,9 @@ const contactIcons = {
 } as const
 
 export const crmPeopleParts = defineCollectionParts<
-  typeof crmPeopleView,
+  typeof crmPeopleDefinition,
   CrmContactsPartsOptions
->(crmPeopleView, {
+>(crmPeopleDefinition, {
   cells: {
     name: CrmContactsNameCell,
     email: CrmContactsEmailCell,
@@ -67,9 +70,9 @@ export const crmPeopleParts = defineCollectionParts<
 })
 
 export const crmCompaniesParts = defineCollectionParts<
-  typeof crmCompaniesView,
+  typeof crmCompaniesDefinition,
   CrmContactsPartsOptions
->(crmCompaniesView, {
+>(crmCompaniesDefinition, {
   cells: {
     name: CrmContactsNameCell,
     phone: CrmContactsPhoneCell,
@@ -84,9 +87,9 @@ export const crmCompaniesParts = defineCollectionParts<
 })
 
 export const crmLeadsParts = defineCollectionParts<
-  typeof crmLeadsView,
+  typeof crmLeadsDefinition,
   CrmLeadsPartsOptions
->(crmLeadsView, {
+>(crmLeadsDefinition, {
   cells: {
     title: CrmLeadsTitleCell,
     contact: CrmLeadsContactCell,

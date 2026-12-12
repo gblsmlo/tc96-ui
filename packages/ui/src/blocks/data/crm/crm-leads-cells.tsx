@@ -6,11 +6,11 @@ import { Button } from '@tc96/ui/button'
 import { createAmountFormatter } from '@tc96/ui/helpers/format'
 import { statusAppearance } from '@tc96/ui/lib/vocabulary'
 import type {
-  CollectionViewCellProps,
-  CollectionViewKanbanGroupProps,
-  CollectionViewRecordProps,
-  CollectionViewSlotProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionCellProps,
+  CollectionKanbanGroupProps,
+  CollectionRecordProps,
+  CollectionSlotProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { TagsProperty } from '@tc96/ui/patterns/properties/display/tags/tags-property'
 import { TextProperty } from '@tc96/ui/patterns/properties/display/text/text-property'
 import {
@@ -22,7 +22,7 @@ import {
   DataOwner,
   DataSelect,
 } from '../shared/properties/data-properties'
-import type { crmLeadsView } from './crm-leads-view'
+import type { crmLeadsDefinition } from './crm-leads-definition'
 import {
   activeCrmLeadsStageOf,
   canEditCrmLead,
@@ -30,8 +30,8 @@ import {
 } from './options'
 import type { CrmLeadsOrigin, CrmLeadsPartsOptions } from './types'
 
-type CrmLeadsCellProps = CollectionViewCellProps<
-  typeof crmLeadsView,
+type CrmLeadsCellProps = CollectionCellProps<
+  typeof crmLeadsDefinition,
   CrmLeadsPartsOptions
 >
 
@@ -249,7 +249,7 @@ export function CrmLeadsTagsCell({
 
 /** Renders a lead as a kanban card: the contact as caption, the next action, its date, the value and the tags when set, and the owner's avatar. */
 export function CrmLeadsKanbanCard(
-  props: CollectionViewRecordProps<typeof crmLeadsView, CrmLeadsPartsOptions>,
+  props: CollectionRecordProps<typeof crmLeadsDefinition, CrmLeadsPartsOptions>,
 ) {
   const { labels, record, report, texts } = props
   const fields: DataCollectionKanbanField[] = [
@@ -298,7 +298,10 @@ export function CrmLeadsColumnHeader({
   options,
   report,
   texts,
-}: CollectionViewKanbanGroupProps<typeof crmLeadsView, CrmLeadsPartsOptions>) {
+}: CollectionKanbanGroupProps<
+  typeof crmLeadsDefinition,
+  CrmLeadsPartsOptions
+>) {
   const byStage = group.groupBy === 'stage'
   const stage = byStage
     ? activeCrmLeadsStageOf(options.stages, group.value)
@@ -338,7 +341,7 @@ export function CrmLeadsBoardNotice({
   options,
   state,
   texts,
-}: CollectionViewSlotProps<typeof crmLeadsView, CrmLeadsPartsOptions>) {
+}: CollectionSlotProps<typeof crmLeadsDefinition, CrmLeadsPartsOptions>) {
   if (state.layout !== 'kanban' || !options.boardHasMore) return null
   return (
     <Alert role="status" variant="info">

@@ -19,17 +19,17 @@ import {
   type CalendarRecordReschedule,
   type CalendarRecordSchedule,
   type CalendarViewMode,
-  CollectionView,
-  type CollectionViewCalendarRecordProps,
-  type CollectionViewCellProps,
-  type CollectionViewRecordProps,
-  type CollectionViewSlotProps,
-  type CollectionViewStateOf,
-  collectionViewType,
+  Collection,
+  type CollectionCalendarRecordProps,
+  type CollectionCellProps,
+  type CollectionRecordProps,
+  type CollectionSlotProps,
+  type CollectionStateOf,
+  collectionType,
+  defineCollection,
   defineCollectionParts,
-  defineCollectionView,
   fromZonedDateTime,
-  initialCollectionViewState,
+  initialCollectionState,
   KanbanCard,
   KanbanCardDescription,
   KanbanCardHeader,
@@ -63,7 +63,7 @@ export interface Entry {
   title: string
 }
 
-export const entriesCollection = defineCollectionView({
+export const entriesCollection = defineCollection({
   actions: {
     open: { icon: 'open', on: 'row', when: { openable: true } },
     edit: { icon: 'edit', on: 'row', when: { archived: false } },
@@ -83,7 +83,7 @@ export const entriesCollection = defineCollectionView({
     { hideable: true, id: 'due', size: 140 },
   ],
   defaults: { sort: { direction: 'asc', id: 'due' } },
-  events: { reschedule: collectionViewType<CalendarRecordReschedule<Entry>>() },
+  events: { reschedule: collectionType<CalendarRecordReschedule<Entry>>() },
   filters: {
     area: { multiple: true, options: 'areas' },
     owner: { multiple: true, options: 'owners' },
@@ -133,7 +133,7 @@ export const entriesCollection = defineCollectionView({
     label: 'title',
     openWhen: { openable: true },
     subRecords: { field: 'subtasks', hideable: true },
-    type: collectionViewType<Entry>(),
+    type: collectionType<Entry>(),
   },
   selection: true,
   sorts: ['due', 'title'],
@@ -146,7 +146,7 @@ export const entriesCollection = defineCollectionView({
   views: { all: true, items: ['unread', 'late'] },
 })
 
-type EntriesState = CollectionViewStateOf<typeof entriesCollection>
+type EntriesState = CollectionStateOf<typeof entriesCollection>
 
 export interface EntriesOptions {
   readonly layout: EntriesState['layout']
@@ -155,7 +155,7 @@ export interface EntriesOptions {
 }
 
 type EntryCellProps = Pick<
-  CollectionViewCellProps<typeof entriesCollection, EntriesOptions>,
+  CollectionCellProps<typeof entriesCollection, EntriesOptions>,
   'catalogs' | 'locale' | 'record'
 >
 
@@ -182,7 +182,7 @@ function DueCell({ locale, record }: EntryCellProps) {
   )
 }
 
-type EntryRecordProps = CollectionViewRecordProps<
+type EntryRecordProps = CollectionRecordProps<
   typeof entriesCollection,
   EntriesOptions
 >
@@ -264,10 +264,7 @@ function EntryCalendarChip({
   report,
   segment,
   texts,
-}: CollectionViewCalendarRecordProps<
-  typeof entriesCollection,
-  EntriesOptions
->) {
+}: CollectionCalendarRecordProps<typeof entriesCollection, EntriesOptions>) {
   return (
     <CalendarEventChip
       display={segment.placement === 'time-grid' ? 'block' : 'chip'}
@@ -287,7 +284,7 @@ const periodLabels = { day: 'Dia', month: 'Mês', week: 'Semana' } as const
 
 function PeriodControl({
   options,
-}: CollectionViewSlotProps<typeof entriesCollection, EntriesOptions>) {
+}: CollectionSlotProps<typeof entriesCollection, EntriesOptions>) {
   if (options.layout !== 'calendar') return null
   return (
     <ToggleGroup
@@ -493,7 +490,7 @@ export function EntriesCollection({
   pending = false,
 }: EntriesCollectionProps): ReactNode {
   const [state, setState] = useState<EntriesState>(() => ({
-    ...initialCollectionViewState(entriesCollection),
+    ...initialCollectionState(entriesCollection),
     layout,
   }))
   const [period, setPeriod] = useState<CalendarViewMode>('month')
@@ -514,7 +511,7 @@ export function EntriesCollection({
 
   return (
     <div className="flex h-[48rem] flex-col">
-      <CollectionView
+      <Collection
         calendar={{
           anchor: calendarAnchor,
           getRecordSchedule: scheduleOf,

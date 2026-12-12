@@ -1,18 +1,24 @@
 export {
+  financeClientMoneyDefinition,
   financeClientMoneyParts,
-  financeClientMoneyView,
 } from './contexts/client-money'
-export { financeEntriesParts, financeEntriesView } from './contexts/entries'
-export { financePaymentsParts, financePaymentsView } from './contexts/payments'
+export {
+  financeEntriesDefinition,
+  financeEntriesParts,
+} from './contexts/entries'
+export {
+  financePaymentsDefinition,
+  financePaymentsParts,
+} from './contexts/payments'
 export {
   financeReceivableRowOf,
+  financeReceivablesDefinition,
   financeReceivablesParts,
-  financeReceivablesView,
 } from './contexts/receivables'
 export {
+  financeStatementDefinition,
   financeStatementParts,
   financeStatementRowOf,
-  financeStatementView,
 } from './contexts/statement'
 export {
   Finance,

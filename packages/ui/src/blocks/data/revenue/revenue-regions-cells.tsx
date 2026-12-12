@@ -14,10 +14,10 @@ import { IconFrame } from '@tc96/ui/icon-frame'
 import { Input } from '@tc96/ui/input'
 import { defineStatusAppearance } from '@tc96/ui/lib/vocabulary'
 import type {
-  CollectionViewCellProps,
-  CollectionViewSlotProps,
-  CollectionViewTableGroupProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionCellProps,
+  CollectionSlotProps,
+  CollectionTableGroupProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { ToolbarButton } from '@tc96/ui/toolbar'
 import { cn } from '@tc96/utils'
 import {
@@ -27,22 +27,22 @@ import {
 } from '../shared/properties/data-properties'
 import { summarizeRegion } from './region-summary'
 import { fillRevenueText } from './revenue-format'
+import type { revenueRegionsDefinition } from './revenue-regions-definition'
 import { revenueRegionsHealthOrder } from './revenue-regions-options'
-import type { revenueRegionsView } from './revenue-regions-view'
 import type {
   RevenueFormat,
   RevenueRegionsHealth,
   RevenueRegionsPartsOptions,
 } from './types'
 
-type RegionsView = typeof revenueRegionsView
+type RegionsView = typeof revenueRegionsDefinition
 
-export type RevenueRegionsCellProps = CollectionViewCellProps<
+export type RevenueRegionsCellProps = CollectionCellProps<
   RegionsView,
   RevenueRegionsPartsOptions
 >
 
-type RegionsSlotProps = CollectionViewSlotProps<
+type RegionsSlotProps = CollectionSlotProps<
   RegionsView,
   RevenueRegionsPartsOptions
 >
@@ -200,7 +200,7 @@ export function RevenueRegionsGroupCell({
   group,
   options,
   texts,
-}: CollectionViewTableGroupProps<RegionsView, RevenueRegionsPartsOptions>) {
+}: CollectionTableGroupProps<RegionsView, RevenueRegionsPartsOptions>) {
   if (column === 'owner')
     return (
       <span className="truncate font-normal text-muted-foreground">

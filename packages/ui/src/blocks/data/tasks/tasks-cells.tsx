@@ -19,11 +19,11 @@ import {
   MenuRadioItem,
   MenuTrigger,
 } from '@tc96/ui/menu'
-import type { CollectionViewPluralText } from '@tc96/ui/patterns/collection-view/core'
+import type { CollectionPluralText } from '@tc96/ui/patterns/collection/core'
 import type {
-  CollectionViewCell,
-  CollectionViewCellProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionCell,
+  CollectionCellProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { DateProperty } from '@tc96/ui/patterns/properties/display/date/date-property'
 import { IconLabelProperty } from '@tc96/ui/patterns/properties/display/icon-label/icon-label-property'
 import { PeopleProperty } from '@tc96/ui/patterns/properties/display/people/people-property'
@@ -33,15 +33,15 @@ import { PropertyMetaIcon } from '@tc96/ui/property-meta'
 import { dataPriorityAppearance } from '../shared/properties/data-priority'
 import { dataSelectOptions } from '../shared/properties/data-properties'
 import { tasksPriorities, tasksStatuses } from './options'
-import type { tasksView } from './tasks-view'
+import type { tasksDefinition } from './tasks-definition'
 import type { TasksPartsOptions, TasksStatus } from './types'
 
-export type TasksCellProps = CollectionViewCellProps<
-  typeof tasksView,
+export type TasksCellProps = CollectionCellProps<
+  typeof tasksDefinition,
   TasksPartsOptions
 >
 
-type TasksCell = CollectionViewCell<typeof tasksView, TasksPartsOptions>
+type TasksCell = CollectionCell<typeof tasksDefinition, TasksPartsOptions>
 
 const serializeDay = (date: Date) => calendarDateKey(calendarDateFromDate(date))
 
@@ -52,7 +52,7 @@ const dateDisplayOf = (value: string | null, timeZone: string | undefined) =>
     ? { timeZone: 'UTC', value: `${value}T12:00:00.000Z` }
     : { timeZone, value }
 
-const countText = (text: CollectionViewPluralText, count: number) =>
+const countText = (text: CollectionPluralText, count: number) =>
   (count === 1 ? text.one : text.other).replace('{count}', String(count))
 
 function TasksStatusIcon({ status }: Readonly<{ status: TasksStatus }>) {

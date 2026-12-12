@@ -22,7 +22,7 @@ import {
   statusLabels,
   type VocabularyAppearance,
 } from '@tc96/ui/lib/vocabulary'
-import type { CollectionViewIcon } from '@tc96/ui/patterns/collection-view/parts'
+import type { CollectionIcon } from '@tc96/ui/patterns/collection/parts'
 import type { DataOptionAppearance } from '../shared/properties/types'
 import type {
   FinanceAccountType,
@@ -309,7 +309,7 @@ export const financeIcons = {
   settle: CheckCircleIcon,
   status: propertyIcons.status,
   type: propertyIcons.type,
-} as const satisfies Record<string, CollectionViewIcon>
+} as const satisfies Record<string, CollectionIcon>
 
 /** The parts options before `Finance` lays its props over them: BRL in pt-BR, no catalog and no notice. */
 export const financeDefaultOptions: FinancePartsOptions = {

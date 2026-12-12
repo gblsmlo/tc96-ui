@@ -4,9 +4,9 @@ import {
   type TeamMember,
   type TeamProps,
   teamCatalogsOf,
-  teamView,
+  teamDefinition,
 } from '@tc96/ui/blocks/data/team'
-import { initialCollectionViewState } from '@tc96/ui/patterns/collection-view/core'
+import { initialCollectionState } from '@tc96/ui/patterns/collection/core'
 import { useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -24,7 +24,9 @@ function TeamScreen({
   showPaused: firstShowPaused,
   ...props
 }: TeamStoryArgs) {
-  const [state, setState] = useState(() => initialCollectionViewState(teamView))
+  const [state, setState] = useState(() =>
+    initialCollectionState(teamDefinition),
+  )
   const [showPaused, setShowPaused] = useState(firstShowPaused)
   const catalogs = useMemo(() => teamCatalogsOf(all), [all])
   const list = membersFor(all, state)
@@ -98,13 +100,13 @@ const startsWith = (text: string) =>
 
 const tableOf = (container: HTMLElement) =>
   waitFor(() =>
-    within(container).getByRole('table', { name: teamView.texts.title }),
+    within(container).getByRole('table', { name: teamDefinition.texts.title }),
   )
 
 const openDisplay = async (container: HTMLElement) => {
   await userEvent.click(
     within(container).getByRole('button', {
-      name: startsWith(teamView.texts.display),
+      name: startsWith(teamDefinition.texts.display),
     }),
   )
   return within(await screen.findByRole('menu'))
@@ -137,7 +139,7 @@ export const ShowsTheFirstPage: Story = {
     await expect(dataRows(table)).toHaveLength(10)
     await expect(
       within(table).queryByRole('columnheader', {
-        name: teamView.labels.columns.location,
+        name: teamDefinition.labels.columns.location,
       }),
     ).toBeNull()
     await expect(within(canvasElement).getByText('1–10 de 12')).toBeVisible()
@@ -146,7 +148,7 @@ export const ShowsTheFirstPage: Story = {
     ).toBeNull()
     await expect(
       within(canvasElement).queryByRole('switch', {
-        name: teamView.texts.pausedMembers,
+        name: teamDefinition.texts.pausedMembers,
       }),
     ).toBeNull()
     await expect(args.onStateChange).not.toHaveBeenCalled()
@@ -160,7 +162,7 @@ export const SortReportsOnce: Story = {
     await chooseInDisplay(
       canvasElement,
       'Ordenação',
-      teamView.labels.sorts.rating,
+      teamDefinition.labels.sorts.rating,
     )
     await closeMenus()
     await expect(args.onStateChange).toHaveBeenCalledTimes(1)
@@ -195,12 +197,12 @@ export const HiddenColumnReportsOnce: Story = {
     const menu = await openDisplay(canvasElement)
     await expect(
       menu.queryByRole('menuitemcheckbox', {
-        name: teamView.labels.columns.member,
+        name: teamDefinition.labels.columns.member,
       }),
     ).toBeNull()
     await userEvent.click(
       menu.getByRole('menuitemcheckbox', {
-        name: teamView.labels.columns.role,
+        name: teamDefinition.labels.columns.role,
       }),
     )
     await closeMenus()
@@ -221,7 +223,7 @@ export const HiddenColumnReportsOnce: Story = {
     await waitFor(() =>
       expect(
         within(table).queryByRole('columnheader', {
-          name: teamView.labels.columns.role,
+          name: teamDefinition.labels.columns.role,
         }),
       ).toBeNull(),
     )
@@ -233,7 +235,7 @@ export const FilterReportsOnce: Story = {
   play: async ({ args, canvasElement }) => {
     await chooseInDisplay(
       canvasElement,
-      teamView.labels.filters.role,
+      teamDefinition.labels.filters.role,
       'Administrador',
     )
     await closeMenus()
@@ -303,7 +305,7 @@ export const ShowPausedReportsAnEvent: Story = {
   args: { showPaused: false },
   play: async ({ args, canvasElement }) => {
     const toggle = within(canvasElement).getByRole('switch', {
-      name: teamView.texts.pausedMembers,
+      name: teamDefinition.texts.pausedMembers,
     })
     await expect(toggle).not.toBeChecked()
     await userEvent.click(toggle)
@@ -360,7 +362,7 @@ export const PendingShowsSkeletonRows: Story = {
   play: async ({ canvasElement }) => {
     await expect(
       await within(canvasElement).findByRole('heading', {
-        name: teamView.texts.title,
+        name: teamDefinition.texts.title,
       }),
     ).toBeVisible()
   },
@@ -371,7 +373,7 @@ export const EmptyShowsTheMessage: Story = {
   args: { members: [] },
   play: async ({ canvasElement }) => {
     await expect(
-      await within(canvasElement).findByText(teamView.texts.empty),
+      await within(canvasElement).findByText(teamDefinition.texts.empty),
     ).toBeVisible()
   },
   tags: ['!dev', '!autodocs'],

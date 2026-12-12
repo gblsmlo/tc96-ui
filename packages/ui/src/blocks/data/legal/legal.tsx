@@ -1,15 +1,15 @@
 'use client'
 
-import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
+import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
 import {
-  type CollectionViewState,
-  initialCollectionViewState,
-} from '@tc96/ui/patterns/collection-view/core'
+  type CollectionState,
+  initialCollectionState,
+} from '@tc96/ui/patterns/collection/core'
 import type {
-  CollectionViewCatalogOption,
-  CollectionViewParts,
-  CollectionViewProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionCatalogOption,
+  CollectionParts,
+  CollectionProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { type ReactNode, useMemo, useState } from 'react'
 import {
   legalMatterKinds,
@@ -31,11 +31,11 @@ type LegalContextProps<K extends LegalContext> = {
   /** What the block lists: `matters`, `deadlines`, `publications`, `monitoring`, `contracts`, `fees` or `clients`. Changing it remounts the collection with the next context's initial state. */
   context: K
   /** Overrides the context's parts map from `legalParts`, for example without the `toolbarEnd` slot that draws Novo in `matters`. */
-  parts?: CollectionViewParts<LegalViews[K], LegalPartsOptions>
+  parts?: CollectionParts<LegalViews[K], LegalPartsOptions>
   /** ISO currency code of the amounts, `BRL` by default. */
   currency?: string
 } & Omit<
-  CollectionViewProps<LegalViews[K], LegalPartsOptions>,
+  CollectionProps<LegalViews[K], LegalPartsOptions>,
   'definition' | 'parts'
 >
 
@@ -44,7 +44,7 @@ export type LegalProps = {
 }[LegalContext]
 
 type Catalogs = Readonly<
-  Record<string, readonly CollectionViewCatalogOption[] | undefined>
+  Record<string, readonly CollectionCatalogOption[] | undefined>
 >
 
 function contextCatalogs(
@@ -85,7 +85,7 @@ function contextCatalogs(
   return catalogs
 }
 
-/** The one collection block of the legal domain, built on `CollectionView` with the definition of `legalViews[context]` and the parts of `legalParts[context]`: every context renders as a Tabela, and every one but `publications` also as a Kanban grouped by its stage. In `matters` the phases follow the view, and the Fase bulk action, like Situação in `monitoring`, offers only the stages every selected record takes. Controlled like `CollectionView`: it never fetches, filters, sorts, pages or edits records. */
+/** The one collection block of the legal domain, built on `Collection` with the definition of `legalViews[context]` and the parts of `legalParts[context]`: every context renders as a Tabela, and every one but `publications` also as a Kanban grouped by its stage. In `matters` the phases follow the view, and the Fase bulk action, like Situação in `monitoring`, offers only the stages every selected record takes. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records. */
 export function Legal(props: LegalProps): ReactNode {
   const {
     catalogs,
@@ -101,15 +101,15 @@ export function Legal(props: LegalProps): ReactNode {
   const definition = legalViews[context]
   const [seen, setSeen] = useState<{
     context: LegalContext
-    state: CollectionViewState
+    state: CollectionState
   }>()
-  const shown: CollectionViewState =
-    (state as CollectionViewState | undefined) ??
+  const shown: CollectionState =
+    (state as CollectionState | undefined) ??
     (seen?.context === context
       ? seen.state
       : {
-          ...(initialCollectionViewState(definition) as CollectionViewState),
-          ...(defaultState as Partial<CollectionViewState>),
+          ...(initialCollectionState(definition) as CollectionState),
+          ...(defaultState as Partial<CollectionState>),
         })
   const selected = useMemo(
     () =>
@@ -138,13 +138,13 @@ export function Legal(props: LegalProps): ReactNode {
     catalogs: mountedCatalogs,
     defaultState,
     definition,
-    onStateChange: (next: CollectionViewState, change: never) => {
+    onStateChange: (next: CollectionState, change: never) => {
       setSeen({ context, state: next })
       onStateChange?.(next as never, change)
     },
     parts: mountedParts,
     records,
     state,
-  } as unknown as CollectionViewProps<LegalViews['matters'], LegalPartsOptions>
-  return <CollectionView key={context} {...mounted} />
+  } as unknown as CollectionProps<LegalViews['matters'], LegalPartsOptions>
+  return <Collection key={context} {...mounted} />
 }

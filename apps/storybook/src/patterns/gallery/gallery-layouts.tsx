@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@tc96/ui/card'
-import { CollectionPagination, GalleryView } from '@tc96/ui/patterns'
+import { GalleryView } from '@tc96/ui/patterns'
 import { Separator } from '@tc96/ui/separator'
 import { Text } from '@tc96/ui/text'
 import { useEffect, useState } from 'react'
@@ -25,6 +25,7 @@ import {
   createDocumentCollection,
   initialDocuments,
 } from '../collection/fixtures/documents'
+import { RecordsPager } from '../collection/fixtures/records-pager'
 import type { GalleryControls } from './gallery-controls.ts'
 import { documentCardAnatomy } from './gallery-data.ts'
 
@@ -216,13 +217,11 @@ export function DocumentsGallery({
         renderRecord={renderDocumentCard(actions)}
       />
       {loading ? null : (
-        <CollectionPagination
+        <RecordsPager
           label="Paginação de documentos"
           onPageChange={setPage}
           page={page}
           pageCount={pageCount}
-          pageSize={DOCUMENTS_PAGE_SIZE}
-          total={initialDocuments.length}
         />
       )}
     </div>

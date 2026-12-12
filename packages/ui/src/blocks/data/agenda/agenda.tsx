@@ -9,15 +9,15 @@ import {
   fromZonedDateTime,
   toZonedDateTime,
 } from '@tc96/ui/helpers/zoned-date-time'
-import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
+import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
 import {
-  type CollectionViewInput,
-  initialCollectionViewState,
-} from '@tc96/ui/patterns/collection-view/core'
+  type CollectionDefinition,
+  initialCollectionState,
+} from '@tc96/ui/patterns/collection/core'
 import type {
-  CollectionViewParts,
-  CollectionViewProps,
-} from '@tc96/ui/patterns/collection-view/parts'
+  CollectionParts,
+  CollectionProps,
+} from '@tc96/ui/patterns/collection/parts'
 import { type ReactNode, useMemo, useState } from 'react'
 import {
   defaultDataCollectionLocale,
@@ -25,9 +25,9 @@ import {
 } from '../shared/collection/labels'
 import { useControllable } from '../shared/collection/use-controllable'
 import { agendaRange, createAgendaFormatters } from './agenda-calendar'
+import { agendaDefinition } from './agenda-definition'
 import { agendaKinds, agendaReschedulableKinds } from './agenda-options'
 import { agendaParts } from './agenda-parts'
-import { agendaView } from './agenda-view'
 import type {
   AgendaEntry,
   AgendaPartsOptions,
@@ -36,40 +36,41 @@ import type {
   AgendaRecord,
 } from './types'
 
-export type AgendaProps<D extends CollectionViewInput = typeof agendaView> =
-  Omit<
-    CollectionViewProps<D, AgendaPartsOptions>,
-    'calendar' | 'definition' | 'parts' | 'records'
-  > & {
-    /** Overrides the default `agendaView` definition, typically produced with `extendCollectionView`. */
-    definition?: D
-    /** Overrides the default `agendaParts` map; `Agenda` always sets its `options`. */
-    parts?: CollectionViewParts<NoInfer<D>, AgendaPartsOptions>
-    /** Entries of the window of `anchor` and `period` (`agendaWindow` gives its bounds), already filtered and in display order. */
-    records: readonly AgendaEntry[]
-    /** Anchor day of the window as `YYYY-MM-DD`; the block keeps it locally when absent. */
-    anchor?: string
-    /** Called with the new anchor day, `YYYY-MM-DD`, when the person moves through periods. */
-    onAnchorChange?: (anchor: string) => void
-    /** The period on screen; the block keeps it locally when absent. */
-    period?: AgendaPeriod
-    /** Called with the new period when the person changes it. */
-    onPeriodChange?: (period: AgendaPeriod) => void
-    /** Instant treated as now, as an ISO string; defaults to the mount time. */
-    now?: string
-    /** Owner catalog for the Responsável cells. */
-    owners?: readonly AgendaPerson[]
-    /** First day of the week: `0` Sunday, `1` Monday. */
-    weekStartsOn?: 0 | 1
-  }
+export type AgendaProps<
+  D extends CollectionDefinition = typeof agendaDefinition,
+> = Omit<
+  CollectionProps<D, AgendaPartsOptions>,
+  'calendar' | 'definition' | 'parts' | 'records'
+> & {
+  /** Overrides the default `agendaDefinition` definition, typically produced with `extendCollection`. */
+  definition?: D
+  /** Overrides the default `agendaParts` map; `Agenda` always sets its `options`. */
+  parts?: CollectionParts<NoInfer<D>, AgendaPartsOptions>
+  /** Entries of the window of `anchor` and `period` (`agendaWindow` gives its bounds), already filtered and in display order. */
+  records: readonly AgendaEntry[]
+  /** Anchor day of the window as `YYYY-MM-DD`; the block keeps it locally when absent. */
+  anchor?: string
+  /** Called with the new anchor day, `YYYY-MM-DD`, when the person moves through periods. */
+  onAnchorChange?: (anchor: string) => void
+  /** The period on screen; the block keeps it locally when absent. */
+  period?: AgendaPeriod
+  /** Called with the new period when the person changes it. */
+  onPeriodChange?: (period: AgendaPeriod) => void
+  /** Instant treated as now, as an ISO string; defaults to the mount time. */
+  now?: string
+  /** Owner catalog for the Responsável cells. */
+  owners?: readonly AgendaPerson[]
+  /** First day of the week: `0` Sunday, `1` Monday. */
+  weekStartsOn?: 0 | 1
+}
 
 const noOwners: readonly AgendaPerson[] = []
 const noRows: readonly AgendaRecord[] = []
 
-/** Agenda window of a person or a team: appointments, tasks, due dates and deadlines as Calendário (Dia, Semana or Mês), Lista or Tabela, built on `CollectionView` with `agendaView` and `agendaParts` by default. The period and its anchor stay with the consumer; a drag reports the `reschedule` event, Cancelar the `cancel` event and a click on an empty slot the `createAt` event. Controlled: it never fetches, filters or pages `records`. */
-export function Agenda<const D extends CollectionViewInput = typeof agendaView>(
-  props: AgendaProps<D>,
-): ReactNode {
+/** Agenda window of a person or a team: appointments, tasks, due dates and deadlines as Calendário (Dia, Semana or Mês), Lista or Tabela, built on `Collection` with `agendaDefinition` and `agendaParts` by default. The period and its anchor stay with the consumer; a drag reports the `reschedule` event, Cancelar the `cancel` event and a click on an empty slot the `createAt` event. Controlled: it never fetches, filters or pages `records`. */
+export function Agenda<
+  const D extends CollectionDefinition = typeof agendaDefinition,
+>(props: AgendaProps<D>): ReactNode {
   const {
     anchor: anchorProp,
     catalogs,
@@ -90,11 +91,11 @@ export function Agenda<const D extends CollectionViewInput = typeof agendaView>(
     timeZone = defaultDataCollectionTimeZone,
     weekStartsOn = 1,
     ...rest
-  } = props as unknown as AgendaProps<typeof agendaView>
-  const activeDefinition = definition ?? agendaView
+  } = props as unknown as AgendaProps<typeof agendaDefinition>
+  const activeDefinition = definition ?? agendaDefinition
   const { texts } = activeDefinition
   const [shownState, setShownState] = useState(() => ({
-    ...initialCollectionViewState(activeDefinition),
+    ...initialCollectionState(activeDefinition),
     ...defaultState,
   }))
   const { groupBy, layout } = state ?? shownState
@@ -171,8 +172,8 @@ export function Agenda<const D extends CollectionViewInput = typeof agendaView>(
     }),
     [anchorDate, base, formatters, owners, period, setAnchor, setPeriod, today],
   )
-  const calendar: CollectionViewProps<
-    typeof agendaView,
+  const calendar: CollectionProps<
+    typeof agendaDefinition,
     AgendaPartsOptions
   >['calendar'] = {
     anchor: fromZonedDateTime({ date: anchorDate, minutes: 720 }, timeZone),
@@ -229,6 +230,6 @@ export function Agenda<const D extends CollectionViewInput = typeof agendaView>(
     records: pending && layout === 'calendar' ? noRows : orderedRows,
     state,
     timeZone,
-  } as unknown as CollectionViewProps<typeof agendaView, AgendaPartsOptions>
-  return <CollectionView {...mounted} />
+  } as unknown as CollectionProps<typeof agendaDefinition, AgendaPartsOptions>
+  return <Collection {...mounted} />
 }

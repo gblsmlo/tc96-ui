@@ -1,7 +1,7 @@
 'use client'
 
 import { ArchiveIcon, CheckCircleIcon } from '@phosphor-icons/react'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
 import {
   ProjectsQueueAssigneeCell,
   ProjectsQueuePriorityCell,
@@ -11,7 +11,7 @@ import {
   ProjectsQueueTabs,
   ProjectsQueueTaskCell,
 } from './projects-queue-cells'
-import { projectsQueueView } from './projects-queue-view'
+import { projectsQueueDefinition } from './projects-queue-definition'
 import {
   ProjectsTasksAssigneeCell,
   ProjectsTasksDueCell,
@@ -23,17 +23,17 @@ import {
   ProjectsTasksTitleCell,
   ProjectsTasksTypeCell,
 } from './projects-tasks-cells'
+import { projectsTasksDefinition } from './projects-tasks-definition'
 import { ProjectsTasksKanbanCard } from './projects-tasks-records'
-import { projectsTasksView } from './projects-tasks-view'
 import type {
   ProjectsQueuePartsOptions,
   ProjectsTasksPartsOptions,
 } from './types'
 
 export const projectsQueueParts = defineCollectionParts<
-  typeof projectsQueueView,
+  typeof projectsQueueDefinition,
   ProjectsQueuePartsOptions
->(projectsQueueView, {
+>(projectsQueueDefinition, {
   cells: {
     task: ProjectsQueueTaskCell,
     status: ProjectsQueueStatusCell,
@@ -49,9 +49,9 @@ export const projectsQueueParts = defineCollectionParts<
 })
 
 export const projectsTasksParts = defineCollectionParts<
-  typeof projectsTasksView,
+  typeof projectsTasksDefinition,
   ProjectsTasksPartsOptions
->(projectsTasksView, {
+>(projectsTasksDefinition, {
   cells: {
     title: ProjectsTasksTitleCell,
     type: ProjectsTasksTypeCell,

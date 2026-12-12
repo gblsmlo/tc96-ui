@@ -7,7 +7,7 @@
       "from": "@tc96/ui/blocks/data/tasks"
     },
     {
-      "id": "CollectionView",
+      "id": "Collection",
       "from": "@tc96/ui/patterns"
     },
     {
@@ -42,7 +42,7 @@
   "edges": [
     {
       "parent": "Tasks",
-      "child": "CollectionView",
+      "child": "Collection",
       "slot": "children",
       "cardinality": "one"
     },

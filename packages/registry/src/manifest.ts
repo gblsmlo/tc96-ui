@@ -4,7 +4,6 @@ import ts from 'typescript'
 export const patternNames = [
   'activity',
   'collection',
-  'collection-view',
   'properties',
   'editable',
   'checklist',
@@ -34,7 +33,6 @@ export type PatternName = (typeof patternNames)[number]
 export const patternSources: Record<PatternName, string> = {
   activity: 'activity',
   collection: 'collection',
-  'collection-view': 'collection-view',
   properties: 'properties',
   editable: 'editable',
   checklist: 'checklist',
@@ -414,7 +412,7 @@ export const blockSources: Record<BlockName, string> = {
 export type ItemName = PatternName | BlockName
 /** Areas under packages/ui/src/patterns that ship with an item no file of it imports. */
 export const itemAreas: Partial<Record<ItemName, string[]>> = {
-  collection: ['collection-pagination', 'collection-toolbar'],
+  collection: ['collection-toolbar'],
 }
 /** Items installed together with an item, because a block may not import another block. */
 export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {

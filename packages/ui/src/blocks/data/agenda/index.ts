@@ -1,6 +1,6 @@
 export { Agenda, type AgendaProps } from './agenda'
 export { agendaWindow } from './agenda-calendar'
+export { agendaDefinition } from './agenda-definition'
 export { agendaKinds, agendaModalities, agendaPeriods } from './agenda-options'
 export { agendaParts } from './agenda-parts'
-export { agendaView } from './agenda-view'
 export type * from './types'

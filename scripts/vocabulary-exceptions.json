@@ -45,23 +45,23 @@
     "reason": "labels.ts feeds the React-free Legal definitions and @tc96/ui/lib/vocabulary imports Phosphor, so the property and status labels are repeated; legal-view.test.ts fails when they differ from the vocabulary."
   },
   {
-    "file": "packages/ui/src/blocks/data/tasks/tasks-view.ts",
+    "file": "packages/ui/src/blocks/data/tasks/tasks-definition.ts",
     "match": "status and priority labels come from the vocabulary",
-    "reason": "tasksView is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the status and priority labels are repeated; tasks-view.test.ts fails when they differ from statusLabels and priorityLabels."
+    "reason": "tasksDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the status and priority labels are repeated; tasks-definition.test.ts fails when they differ from statusLabels and priorityLabels."
   },
   {
-    "file": "packages/ui/src/blocks/data/projects/projects-queue-view.ts",
+    "file": "packages/ui/src/blocks/data/projects/projects-queue-definition.ts",
     "match": "from the vocabulary",
-    "reason": "projectsQueueView is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the status and priority labels are repeated; projects-view.test.ts fails when they differ from statusLabels and priorityLabels."
+    "reason": "projectsQueueDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the status and priority labels are repeated; projects-view.test.ts fails when they differ from statusLabels and priorityLabels."
   },
   {
-    "file": "packages/ui/src/blocks/data/projects/projects-tasks-view.ts",
+    "file": "packages/ui/src/blocks/data/projects/projects-tasks-definition.ts",
     "match": "status and priority labels come from the vocabulary",
-    "reason": "projectsTasksView is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the status and priority labels are repeated; projects-view.test.ts fails when they differ from statusLabels and priorityLabels."
+    "reason": "projectsTasksDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the status and priority labels are repeated; projects-view.test.ts fails when they differ from statusLabels and priorityLabels."
   },
   {
-    "file": "packages/ui/src/blocks/data/team/team-view.ts",
+    "file": "packages/ui/src/blocks/data/team/team-definition.ts",
     "match": "status and priority labels come from the vocabulary",
-    "reason": "teamView is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the priority labels are repeated; team-view.test.ts fails when they differ from propertyLabels and defaultDataPriorityLabels."
+    "reason": "teamDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the priority labels are repeated; team-definition.test.ts fails when they differ from propertyLabels and defaultDataPriorityLabels."
   }
 ]

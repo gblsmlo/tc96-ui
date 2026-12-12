@@ -1,7 +1,7 @@
-import { projectsQueueView } from './projects-queue-view'
-import { projectsTasksView } from './projects-tasks-view'
+import { projectsQueueDefinition } from './projects-queue-definition'
+import { projectsTasksDefinition } from './projects-tasks-definition'
 
 export const projectsViews = {
-  queue: projectsQueueView,
-  tasks: projectsTasksView,
+  queue: projectsQueueDefinition,
+  tasks: projectsTasksDefinition,
 } as const

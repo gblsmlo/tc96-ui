@@ -1,6 +1,6 @@
 'use client'
 
-import type { CollectionViewRecordProps } from '@tc96/ui/patterns/collection-view/parts'
+import type { CollectionRecordProps } from '@tc96/ui/patterns/collection/parts'
 import {
   KanbanCard,
   KanbanCardBody,
@@ -17,11 +17,11 @@ import {
   ProjectsTasksPriorityCell,
   ProjectsTasksTagsCell,
 } from './projects-tasks-cells'
-import type { projectsTasksView } from './projects-tasks-view'
+import type { projectsTasksDefinition } from './projects-tasks-definition'
 import type { ProjectsTasksPartsOptions } from './types'
 
-type ProjectsTasksRecordProps = CollectionViewRecordProps<
-  typeof projectsTasksView,
+type ProjectsTasksRecordProps = CollectionRecordProps<
+  typeof projectsTasksDefinition,
   ProjectsTasksPartsOptions
 >
 
