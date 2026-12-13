@@ -85,16 +85,19 @@ const config: StorybookConfig = {
       }
       if (b.title.startsWith(`${a.title}/`)) return -1
       if (a.title.startsWith(`${b.title}/`)) return 1
-      const sections = [
-        'API Reference',
-        'Playground',
-        'Variants',
-        'Stories',
-        'Layouts',
-        'Behavior',
-        'States',
-        'Usages',
-      ]
+      const sections =
+        rootA === 'Patterns'
+          ? ['Default', 'States', 'Variants', 'Sizes', 'Layouts', 'Behavior']
+          : [
+              'API Reference',
+              'Playground',
+              'Variants',
+              'Stories',
+              'Layouts',
+              'Behavior',
+              'States',
+              'Usages',
+            ]
       const partsA = a.title.split('/')
       const partsB = b.title.split('/')
       let depth = 0
@@ -103,6 +106,8 @@ const config: StorybookConfig = {
       if (depth >= 2) {
         const segmentA = partsA[depth] ?? ''
         const segmentB = partsB[depth] ?? ''
+        if (segmentA === 'Doc') return -1
+        if (segmentB === 'Doc') return 1
         if (segmentA === partsA[1]) return -1
         if (segmentB === partsB[1]) return 1
         const sectionA = sections.indexOf(segmentA)

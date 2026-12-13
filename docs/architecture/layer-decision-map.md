@@ -50,7 +50,7 @@ Templates/               páginas inteiras, montadas sobre um AppShell e Pattern
 | --- | --- | --- |
 | Foundations | `Foundations/Grid` | Um MDX com os valores dos tokens |
 | Primitives | `Primitives/Alert` | Um arquivo de stories por componente, com a página de docs gerada |
-| Patterns | `Patterns/RecordDialog` | Um arquivo de stories por componente, com a página de docs gerada. O miolo da página é a story `Main` de `Patterns/Page`; a casca é um `AppShell*` |
+| Patterns | `Patterns/DataTable` | Páginas sob o nó, em [`pattern-stories.md`](pattern-stories.md). O miolo da página é a story `Main` de `Patterns/Page`; a casca é um `AppShell*` |
 | Blocks | `Blocks/<Bloco>` | Uma story por variação, com o código à mostra |
 | Templates | `Templates/<Página>` | Uma story por página, montada sobre um `AppShell*` e `Patterns/Page/Main` |
 
@@ -60,7 +60,7 @@ Templates/               páginas inteiras, montadas sobre um AppShell e Pattern
 - Um componente importado e configurado por props vai para `Patterns`; uma peça copiada e editada vai para `Blocks`.
 - A ordem tem uma única fonte, o `storySort` em `apps/storybook/.storybook/preview.ts`: `Introduction`, `Foundations`, `Primitives`, `Patterns`, `Blocks`, `Templates`.
 
-As raízes `Get Started`, `Theme` e `UI` foram renomeadas para `Introduction`, `Foundations` e `Primitives` em 2026-11-30, junto com as pastas em `apps/storybook/src/` e os ids das stories (`ui-button--…` passou a `primitives-button--…`). Desde 2026-12-01, todo componente de `Primitives` e `Patterns` é documentado num arquivo de stories, com a página de docs gerada pelo autodocs a partir das stories e do JSDoc do componente. Já seguem esse modelo `Primitives/Accordion`, `Alert`, `AlertDialog`, `Autocomplete`, `Avatar`, `Badge`, `Button`, `Input` e `Patterns/RecordDialog`; os outros mantêm as páginas antigas até serem movidos.
+As raízes `Get Started`, `Theme` e `UI` foram renomeadas para `Introduction`, `Foundations` e `Primitives` em 2026-11-30, junto com as pastas em `apps/storybook/src/` e os ids das stories (`ui-button--…` passou a `primitives-button--…`). Desde 2026-12-01, todo componente de `Primitives` e todo bloco é documentado num arquivo de stories, com a página de docs gerada pelo autodocs a partir das stories e do JSDoc do componente. Já seguem esse modelo `Primitives/Accordion`, `Alert`, `AlertDialog`, `Autocomplete`, `Avatar`, `Badge`, `Button`, `Input` e `Patterns/RecordDialog`. Desde 2026-12-12 um pattern segue as páginas de [`pattern-stories.md`](pattern-stories.md); o `DataTable` é o primeiro, e os outros patterns continuam num arquivo só até serem movidos.
 
 ## Mapa mental
 

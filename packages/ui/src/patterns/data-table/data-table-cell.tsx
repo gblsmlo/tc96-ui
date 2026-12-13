@@ -13,12 +13,15 @@ const ALIGN_CLASS = {
   start: 'text-start',
 } as const
 
+interface DataTableCellProps<TData extends RowData> {
+  /** Cell context the column's `cell` render receives. */
+  context: CellContext<DataTableFeatures, TData, unknown>
+}
+
 /** Default cell of a table with `onCellValueChange`. Renders an editable input for columns with `meta.editable`, plain text otherwise; render it inside a custom `cell` to keep that column editable. */
 export function DataTableCell<TData extends RowData>({
   context,
-}: {
-  context: CellContext<DataTableFeatures, TData, unknown>
-}) {
+}: DataTableCellProps<TData>) {
   const { column, getValue, row, table } = context
   const meta = (column.columnDef.meta ?? {}) as DataTableColumnMeta<TData>
   const onValueChange = (table.options.meta as DataTableTableMeta | undefined)

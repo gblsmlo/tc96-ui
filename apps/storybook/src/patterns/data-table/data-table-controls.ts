@@ -1,5 +1,11 @@
-import type { ArgTypes } from '@storybook/react-vite'
+import type { ArgTypes, Meta } from '@storybook/react-vite'
 import type { CollectionDensity } from '@tc96/ui/patterns'
+
+type DataTableComponent = typeof import('@tc96/ui/patterns').DataTable
+
+export type DataTableStoryMeta<TArgs> = Omit<Meta<TArgs>, 'component'> & {
+  component: DataTableComponent
+}
 
 export const dataTableDensities: CollectionDensity[] = [
   'compact',
@@ -34,11 +40,11 @@ export const dataTableControlArgs: DataTableControls = {
   description: false,
   empty: false,
   emptyMessage: 'Nenhum item para exibir.',
-  footer: true,
+  footer: false,
   loading: false,
   loadingCell: 'text',
   loadingLines: 1,
-  pagination: true,
+  pagination: false,
   resizable: false,
   rowClick: true,
   selectedRow: false,
