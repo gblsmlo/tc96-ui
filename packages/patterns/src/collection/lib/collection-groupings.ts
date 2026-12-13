@@ -1,8 +1,10 @@
+import { createElement } from 'react'
 import type { CollectionGroupingDimension } from '../types/collection'
 import type {
   CollectionCatalogsOf,
   CollectionDefinition,
 } from '../types/definition'
+import type { CollectionIcon } from '../types/parts'
 import { collectionGroupLabels } from './group-labels'
 import { formatCollectionText } from './resolve-collection-texts'
 
@@ -14,6 +16,7 @@ export function collectionGroupings<
   catalogs: CollectionCatalogsOf<D> | undefined,
   noGroupValue: string,
   locale: string,
+  icons: Readonly<Record<string, CollectionIcon | undefined>> = {},
 ): CollectionGroupingDimension<TRecord>[] {
   const input: CollectionDefinition = definition
   return Object.entries(input.groupings ?? {}).map(([id, { field }]) => {
@@ -26,10 +29,17 @@ export function collectionGroupings<
       },
       id,
       label,
-      options: labels.optionIds.map((optionId) => ({
-        id: optionId,
-        label: labels.labelOf(optionId),
-      })),
+      options: labels.optionIds.map((optionId) => {
+        const iconKey = labels.iconOf(optionId)
+        const Icon = iconKey === undefined ? undefined : icons[iconKey]
+        return {
+          ...(Icon === undefined
+            ? {}
+            : { icon: createElement(Icon, { 'aria-hidden': true } as never) }),
+          id: optionId,
+          label: labels.labelOf(optionId),
+        }
+      }),
       unassignedLabel: formatCollectionText(noGroupValue, {
         grouping: label.toLocaleLowerCase(locale),
       }),

@@ -9,6 +9,7 @@ import { collectionOptionLabel } from './option-label'
 export interface CollectionGroupLabels {
   readonly optionIds: readonly string[]
   readonly labelOf: (groupId: string) => string
+  readonly iconOf: (groupId: string) => string | undefined
   readonly idOf: (label: string) => string | undefined
 }
 
@@ -41,6 +42,19 @@ export function collectionGroupLabels<const D extends CollectionDefinition>(
   const labelOf = (groupId: string) =>
     collectionOptionLabel(definition, groupingId, groupId, catalogs, 'grouping')
 
+  const catalogOptions =
+    typeof input.groupings?.[groupingId]?.options === 'string'
+      ? (
+          catalogs as
+            | Readonly<
+                Record<string, readonly CollectionCatalogOption[] | undefined>
+              >
+            | undefined
+        )?.[input.groupings[groupingId].options as string]
+      : undefined
+  const iconOf = (groupId: string) =>
+    catalogOptions?.find((option) => option.id === groupId)?.icon
+
   const idsByLabel = new Map<string, string>()
   for (const id of optionIds) {
     const label = labelOf(id)
@@ -49,6 +63,7 @@ export function collectionGroupLabels<const D extends CollectionDefinition>(
   return {
     optionIds,
     labelOf,
+    iconOf,
     idOf: (label) => idsByLabel.get(label),
   }
 }

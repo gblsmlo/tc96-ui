@@ -629,6 +629,7 @@ export function Collection<
         catalogMap,
         resolved.noGroupValue,
         locale,
+        icons,
       ),
       loadingLabel: resolved.loading,
       records: rows,
@@ -636,6 +637,7 @@ export function Collection<
     [
       catalogMap,
       definition,
+      icons,
       keyField,
       labelField,
       locale,
@@ -772,6 +774,14 @@ export function Collection<
     collapsedGroupIds: collapsedLabels,
     density: current.density,
     emptyMessage,
+    getGroupIcon:
+      groupLabels === null
+        ? undefined
+        : (label: string) => {
+            const iconKey = groupLabels.iconOf(groupLabels.idOf(label) ?? label)
+            const Icon = iconKey === undefined ? undefined : icons[iconKey]
+            return Icon === undefined ? undefined : <Icon aria-hidden="true" />
+          },
     getGroupToggleLabel,
     getRowGroup:
       groupLabels === null || groupField === undefined
