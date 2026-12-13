@@ -35,6 +35,8 @@ export interface CollectionRecordInput {
 export interface CollectionColumnInput {
   readonly id: string
   readonly size?: number
+  /** Width in pixels of the column in the List header and rows; the List draws its column header only when a column sets it. */
+  readonly listSize?: number
   readonly grow?: boolean
   readonly headerHidden?: boolean
   readonly align?: 'end' | 'start'

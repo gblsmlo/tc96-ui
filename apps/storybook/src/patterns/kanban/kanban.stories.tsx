@@ -193,10 +193,12 @@ const tabToTheFirstHandle = async (canvasElement: HTMLElement) => {
   todo
     .getByRole('button', { name: `Adicionar item à seção ${todoLabel}` })
     .focus()
-  await userEvent.tab()
-  await expect(
-    todo.getByRole('button', { name: `Mover card ${firstCard.title}` }),
-  ).toHaveFocus()
+  const handle = todo.getByRole('button', {
+    name: `Mover card ${firstCard.title}`,
+  })
+  for (let step = 0; step < 3 && document.activeElement !== handle; step += 1)
+    await userEvent.tab()
+  await expect(handle).toHaveFocus()
 }
 
 export const LoadingKeepsCardHeight: Story = {

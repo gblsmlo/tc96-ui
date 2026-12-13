@@ -96,6 +96,7 @@ import {
 } from '../../layout-shared/lib/skeleton-keys'
 import { ListRowSkeleton } from '../../list-view/components/list-row-skeleton'
 import type { ListViewProps } from '../../list-view/components/list-view'
+import { ListViewColumnsHeader } from '../../list-view/components/list-view-header'
 import { useCollectionLoadingLabel } from '../store/collection-loading-label'
 import { useCollectionPreferences } from '../store/collection-provider'
 import type {
@@ -172,7 +173,12 @@ interface CollectionLayoutFallbackProps<TRecord extends RowData> {
   kanban?: FallbackKanbanProps<TRecord>
   list?: Pick<
     ListViewProps<TRecord>,
-    'header' | 'loadingAnatomy' | 'loadingCount' | 'loadingLabel'
+    | 'columns'
+    | 'header'
+    | 'loadingAnatomy'
+    | 'loadingCount'
+    | 'loadingLabel'
+    | 'selection'
   >
 }
 
@@ -303,7 +309,16 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
       data-layout={layout}
       data-slot="collection-layout-fallback"
     >
-      {list?.header ? <div className="border-b">{list.header}</div> : null}
+      {list?.header ? (
+        <div className="border-b">{list.header}</div>
+      ) : list?.columns?.length ? (
+        <div className="border-b">
+          <ListViewColumnsHeader
+            columns={list.columns}
+            selection={list.selection}
+          />
+        </div>
+      ) : null}
       <div className="flex flex-col gap-1 p-1">
         <div className="flex flex-col gap-0.5">
           {skeletonKeys(

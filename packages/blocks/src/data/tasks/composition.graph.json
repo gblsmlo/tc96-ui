@@ -29,14 +29,6 @@
     {
       "id": "TagsProperty",
       "from": "@tc96/patterns"
-    },
-    {
-      "id": "Menu",
-      "from": "@tc96/primitives/menu"
-    },
-    {
-      "id": "Button",
-      "from": "@tc96/primitives/button"
     }
   ],
   "edges": [
@@ -73,18 +65,6 @@
     {
       "parent": "Tasks",
       "child": "TagsProperty",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Tasks",
-      "child": "Menu",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Tasks",
-      "child": "Button",
       "slot": "children",
       "cardinality": "many"
     }

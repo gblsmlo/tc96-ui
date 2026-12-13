@@ -21,7 +21,10 @@ export interface CollectionFrameProps extends ComponentProps<'div'> {
 
 export type CollectionFrameHeaderProps = ComponentProps<'div'>
 
-export type CollectionFrameBodyProps = ComponentProps<'section'>
+export interface CollectionFrameBodyProps extends ComponentProps<'section'> {
+  /** Whether the body scrolls. Pass `false` for a layout that scrolls itself, such as the kanban, whose columns hold the vertical scroll. Defaults to `true`. */
+  scroll?: boolean
+}
 
 export type CollectionFrameFooterProps = ComponentProps<'div'>
 
@@ -62,6 +65,7 @@ export function CollectionFrameHeader({
 /** Area that holds the active layout. Name it with `aria-label`. */
 export function CollectionFrameBody({
   className,
+  scroll = true,
   ...props
 }: Readonly<CollectionFrameBodyProps>): ReactElement {
   const height = useContext(CollectionFrameHeightContext)
@@ -69,7 +73,8 @@ export function CollectionFrameBody({
   return (
     <section
       className={cn(
-        'flex min-h-0 min-w-0 flex-col gap-2 overflow-auto',
+        'flex min-h-0 min-w-0 flex-col gap-2',
+        scroll ? 'overflow-auto' : 'overflow-hidden',
         height === 'fill' && 'flex-1',
         className,
       )}

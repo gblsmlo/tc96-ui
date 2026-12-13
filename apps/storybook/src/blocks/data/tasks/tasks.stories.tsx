@@ -25,7 +25,7 @@ import {
   tasksByDue,
 } from './fixtures/tasks.ts'
 
-const pageSize = 6
+const pageSize = 20
 
 const firstPage = tasksByDue.slice(0, pageSize)
 
@@ -61,7 +61,7 @@ const closeMenu = async () => {
 const meta = {
   args: {
     catalogs: { kinds, people },
-    defaultState: { groupBy: 'priority', layout: 'list' },
+    defaultState: { groupBy: null, layout: 'list' },
     now,
     onAction: fn(),
     onStateChange: fn(),
@@ -120,6 +120,23 @@ export const Default: Story = {
   name: 'List',
 }
 
+export const EmptyGroupsStartClosed: Story = {
+  args: {
+    defaultState: { groupBy: 'priority', layout: 'list' },
+    records: firstPage.filter((task) => task.priority !== 'low'),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(
+      await canvas.findByRole('button', { name: 'Recolher Urgente' }),
+    ).toBeVisible()
+    await expect(
+      canvas.getByRole('button', { name: 'Expandir Baixa' }),
+    ).toHaveAttribute('aria-expanded', 'false')
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 const kanbanArgs = {
   defaultState: { groupBy: 'priority', layout: 'kanban' },
   records: tasksByDue,
@@ -139,7 +156,7 @@ export const ListRowOmitsTheGroupedField: Story = {
       }),
     ).toBeVisible()
     await expect(
-      canvas.queryAllByRole('button', { name: /Alterar status/ }),
+      canvas.queryAllByRole('combobox', { name: /^Status/ }),
     ).toHaveLength(0)
     await expect(
       canvas.getAllByLabelText(/^Prioridade/).length,
@@ -228,9 +245,9 @@ export const DisplayMenuToggleColumn: Story = {
   play: async ({ args, canvasElement }) => {
     await openDisplayMenu(canvasElement)
     await userEvent.click(
-      await screen.findByRole('menuitemcheckbox', { name: 'Projeto' }),
+      await screen.findByRole('menuitemcheckbox', { name: 'Responsáveis' }),
     )
-    const visibleColumns = expect.not.arrayContaining(['kind'])
+    const visibleColumns = expect.not.arrayContaining(['assignees'])
     await expect(args.onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ visibleColumns }),
       { type: 'visibleColumns', visibleColumns },
@@ -324,13 +341,12 @@ export const SavedViewSwitcherReportsTheChoice: Story = {
 export const CellEditReportsTheField: Story = {
   args: tableArgs,
   play: async ({ args, canvasElement }) => {
+    const trigger = within(canvasElement).getAllByRole('combobox', {
+      name: 'Status: Concluído',
+    })[0]
+    await userEvent.click(trigger)
     await userEvent.click(
-      within(canvasElement).getByRole('button', {
-        name: 'Status: Concluído. Alterar status',
-      }),
-    )
-    await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'A fazer' }),
+      await screen.findByRole('option', { name: 'A fazer' }),
     )
     await expect(args.onAction).toHaveBeenLastCalledWith({
       field: 'status',
@@ -476,7 +492,10 @@ const cellsUnder = (canvasElement: HTMLElement, header: string) => {
 
 export const UnknownColumnDrawsNothing: Story = {
   args: {
-    defaultState: { layout: 'datatable' },
+    defaultState: {
+      layout: 'datatable',
+      visibleColumns: withUnknownColumn.columns.map(({ id }) => id),
+    },
     definition: withUnknownColumn,
   } as never,
   play: async ({ canvasElement }) => {

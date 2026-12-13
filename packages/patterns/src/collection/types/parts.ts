@@ -58,6 +58,8 @@ export interface CollectionRecordProps<D, TOptions = undefined>
   /** The menu of the actions the definition offers on the row and this record passes, the same one the table draws; `null` when there is none. */
   rowMenu: ReactNode
   selected: boolean
+  /** The width in pixels of each column that sets `listSize`, the width of its header cell: a list row gives the field of that column the same width. */
+  listSizes: Readonly<Record<string, number>>
   /** Set only when the definition sets `selection`: reports one `select` change with the next selected ids. */
   onSelectedChange?: (selected: boolean) => void
   visibleColumns: readonly string[]

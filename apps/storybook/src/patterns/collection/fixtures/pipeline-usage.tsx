@@ -10,14 +10,6 @@ import {
 import { formatDate } from '@tc96/core/helpers/date'
 import { formatAmount } from '@tc96/core/helpers/format'
 import {
-  MenuCheckboxItem,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuSub,
-  MenuSubPopup,
-  MenuSubTrigger,
-} from '@tc96/primitives/menu'
-import {
   CollectionToolbar,
   KanbanCard,
   KanbanCardBody,
@@ -43,6 +35,14 @@ import {
   CollectionFrameHeader,
 } from '@tc96/patterns/collection/composition/collection-frame'
 import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
+import {
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuSub,
+  MenuSubPopup,
+  MenuSubTrigger,
+} from '@tc96/primitives/menu'
 import { useCallback, useMemo, useState } from 'react'
 import {
   createDealCollection,
@@ -324,7 +324,10 @@ export function PipelineUsage({
           />
         </CollectionFrameHeader>
 
-        <CollectionFrameBody aria-label="Visualização da coleção">
+        <CollectionFrameBody
+          aria-label="Visualização da coleção"
+          scroll={false}
+        >
           <KanbanView
             columns={columns}
             emptyGroupLabel="Nenhum negócio nesta etapa."

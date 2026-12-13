@@ -14,6 +14,7 @@ export interface CollectionColumnDescription {
   readonly id: string
   readonly label: string
   readonly size: number | undefined
+  readonly listSize: number | undefined
   readonly grow: boolean
   readonly align: 'end' | 'start' | undefined
   readonly sort: string | undefined
@@ -31,6 +32,7 @@ export function resolveCollectionColumns<const D extends CollectionDefinition>(
     id: column.id,
     label: input.labels.columns[column.id] ?? column.id,
     size: column.size,
+    listSize: column.listSize,
     grow: column.grow === true,
     align: column.align,
     sort: column.sort,

@@ -7,7 +7,10 @@ import {
   TrashIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
-import { propertyIcons, viewSettingsIcons } from '@tc96/primitives/lib/vocabulary'
+import {
+  propertyIcons,
+  viewSettingsIcons,
+} from '@tc96/primitives/lib/vocabulary'
 import { MenuItem, MenuSeparator } from '@tc96/primitives/menu'
 import { PopoverClose } from '@tc96/primitives/popover'
 import { Separator } from '@tc96/primitives/separator'
@@ -260,7 +263,7 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
       ) : null}
       {groups.map((group, index) => (
         <Fragment key={group.id}>
-          {index > 0 ? <Separator /> : null}
+          {index > 0 && group.separated ? <Separator /> : null}
           <ViewSwitcherItems label={group.label} loading={group.loading}>
             {group.showLabel ? (
               <p

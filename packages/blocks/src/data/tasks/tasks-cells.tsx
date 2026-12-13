@@ -1,7 +1,6 @@
 'use client'
 
 import { ptBR } from '@daypicker/react/locale'
-import { Button } from '@tc96/primitives/button'
 import {
   calendarDateFromDate,
   calendarDateKey,
@@ -11,14 +10,6 @@ import {
   formatDate,
   resolveTimeZone,
 } from '@tc96/core/helpers/date'
-import { propertyIcons, statusAppearance } from '@tc96/primitives/lib/vocabulary'
-import {
-  Menu,
-  MenuPopup,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuTrigger,
-} from '@tc96/primitives/menu'
 import type { CollectionPluralText } from '@tc96/patterns/collection/core'
 import type {
   CollectionCell,
@@ -29,12 +20,15 @@ import { IconLabelProperty } from '@tc96/patterns/properties/display/icon-label/
 import { PeopleProperty } from '@tc96/patterns/properties/display/people/people-property'
 import { SelectProperty } from '@tc96/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/patterns/properties/display/tags/tags-property'
-import { PropertyMetaIcon } from '@tc96/primitives/property-meta'
+import {
+  propertyIcons,
+  statusAppearance,
+} from '@tc96/primitives/lib/vocabulary'
 import { dataPriorityAppearance } from '../shared/properties/data-priority'
 import { dataSelectOptions } from '../shared/properties/data-properties'
 import { tasksPriorities, tasksStatuses } from './options'
 import type { tasksDefinition } from './tasks-definition'
-import type { TasksPartsOptions, TasksStatus } from './types'
+import type { TasksPartsOptions } from './types'
 
 export type TasksCellProps = CollectionCellProps<
   typeof tasksDefinition,
@@ -55,61 +49,30 @@ const dateDisplayOf = (value: string | null, timeZone: string | undefined) =>
 const countText = (text: CollectionPluralText, count: number) =>
   (count === 1 ? text.one : text.other).replace('{count}', String(count))
 
-function TasksStatusIcon({ status }: Readonly<{ status: TasksStatus }>) {
-  return <PropertyMetaIcon className="size-4" meta={statusAppearance[status]} />
-}
-
-/** Renders the status of a task as an icon menu; choosing another status reports an `edit` action for `status`. */
-export const TasksStatusMenu: TasksCell = ({
-  labels,
-  record,
-  report,
-  texts,
-}) => (
-  <Menu>
-    <MenuTrigger
-      aria-label={texts.changeStatus.replace(
-        '{status}',
-        labels.options.status[record.status],
-      )}
-      className="relative z-10 -m-2 sm:-m-1.5"
-      data-slot="tasks-status"
-      render={<Button size="icon-sm" type="button" variant="ghost" />}
-    >
-      <TasksStatusIcon status={record.status} />
-    </MenuTrigger>
-    <MenuPopup align="start">
-      <MenuRadioGroup
-        aria-label={labels.filters.status}
-        onValueChange={(value) => {
-          const status = tasksStatuses.find((item) => item === value)
-          if (status && status !== record.status)
-            report({
-              field: 'status',
-              id: record.id,
-              type: 'edit',
-              value: status,
-            })
-        }}
-        value={record.status}
-      >
-        {tasksStatuses.map((status) => (
-          <MenuRadioItem key={status} value={status}>
-            <TasksStatusIcon status={status} />
-            {labels.options.status[status]}
-          </MenuRadioItem>
-        ))}
-      </MenuRadioGroup>
-    </MenuPopup>
-  </Menu>
+/** Renders the status of a task; choosing another reports an `edit` action for `status`. */
+export const TasksStatusCell: TasksCell = ({ labels, record, report }) => (
+  <SelectProperty
+    ariaLabel={labels.columns.status}
+    onValueChange={(value) => {
+      const status = tasksStatuses.find((item) => item === value)
+      if (status && status !== record.status)
+        report({ field: 'status', id: record.id, type: 'edit', value: status })
+    }}
+    options={dataSelectOptions(
+      tasksStatuses,
+      labels.options.status,
+      statusAppearance,
+    )}
+    value={record.status}
+    variant="plain"
+  />
 )
 
-/** Renders the title of a task after its status menu. */
+/** Renders the title of a task. */
 export const TasksTitleCell: TasksCell = (props) => (
   <IconLabelProperty
-    className="gap-2 font-medium text-foreground"
+    className="font-medium text-foreground"
     label={props.record.title}
-    leading={<TasksStatusMenu {...props} />}
     variant="plain"
   />
 )

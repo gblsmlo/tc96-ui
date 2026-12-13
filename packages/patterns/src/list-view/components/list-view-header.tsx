@@ -168,3 +168,34 @@ export function listViewIconStart({
     (mediaSize - CHECKBOX_SIZE) / 2
   )
 }
+
+/** A header column: the cell props plus an `id` and a `label`. */
+export interface ListViewColumn
+  extends Omit<ListViewHeaderCellProps, 'children'> {
+  id: string
+  label: ReactNode
+}
+
+/** The header row of `ListView` built from `columns`, with the optional selection checkbox before the first one. The first column without `className` takes `min-w-80 flex-1`. */
+export function ListViewColumnsHeader({
+  columns,
+  selection,
+}: Readonly<{
+  columns: readonly ListViewColumn[]
+  selection?: ListViewHeaderSelectProps
+}>): ReactElement {
+  return (
+    <ListViewHeader>
+      {selection ? <ListViewHeaderSelect {...selection} /> : null}
+      {columns.map(({ id, label, className, ...cell }, index) => (
+        <ListViewHeaderCell
+          className={className ?? (index === 0 ? 'min-w-80 flex-1' : undefined)}
+          key={id}
+          {...cell}
+        >
+          {label}
+        </ListViewHeaderCell>
+      ))}
+    </ListViewHeader>
+  )
+}

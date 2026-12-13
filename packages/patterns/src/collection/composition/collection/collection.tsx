@@ -10,6 +10,10 @@ import {
   useMemo,
 } from 'react'
 import type { CalendarRecordRenderContext } from '../../../calendar/types'
+import {
+  resolveViewSettingsIcon,
+  type ViewSettingsIconMap,
+} from '../../../collection-toolbar/view-settings/components/view-settings-icons'
 import type { DataGridTable } from '../../../data-grid/lib/data-grid-features'
 import type { DataTableRowDragAnnouncements } from '../../../data-table/data-table-types'
 import { useDataTable } from '../../../data-table/use-data-table'
@@ -19,10 +23,8 @@ import {
   type SelectionActionsProp,
 } from '../../../layout-shared/components/selection-actions'
 import { useLatestCallback } from '../../../layout-shared/hooks/use-latest-callback'
-import {
-  ListViewHeader,
-  ListViewHeaderSelect,
-} from '../../../list-view/components/list-view-header'
+import { projectCollection } from '../../../layout-shared/lib/project-collection'
+import type { ListViewColumn } from '../../../list-view/components/list-view'
 import {
   type CollectionRow,
   createCollectionColumns,
@@ -467,7 +469,7 @@ export function Collection<
   )
   const changeCollapsedGroupIds = (next: readonly string[]) => {
     const toggled = toggledId(
-      current.collapsedGroupIds,
+      listCollapsedGroupIds.map((id) => id.slice(groupIdPrefix.length)),
       next.map((id) => id.slice(groupIdPrefix.length)),
     )
     if (toggled === undefined) return
@@ -560,6 +562,15 @@ export function Collection<
     [current.selectedIds],
   )
   const labels = definition.labels as CollectionSlotProps<D, TOptions>['labels']
+  const listSizes = useMemo(
+    () =>
+      Object.fromEntries(
+        descriptions.flatMap(({ id, listSize }) =>
+          listSize === undefined ? [] : [[id, listSize]],
+        ),
+      ),
+    [descriptions],
+  )
   const renderers = useMemo(() => {
     const renderWith =
       (Part: CollectionRecordRenderer<D, TOptions>) =>
@@ -580,6 +591,7 @@ export function Collection<
             record={record}
             report={report}
             rowMenu={rowMenuOf?.(record) ?? null}
+            listSizes={listSizes}
             selected={selectedIds.has(id)}
             {...(definition.selection
               ? {
@@ -610,6 +622,7 @@ export function Collection<
     icons,
     keyField,
     labels,
+    listSizes,
     locale,
     options,
     recordParts,
@@ -646,6 +659,20 @@ export function Collection<
       rows,
     ],
   )
+
+  const listCollapsedGroupIds = useMemo(() => {
+    if (
+      pending ||
+      current.layout !== 'list' ||
+      groupBy === null ||
+      !collection.groupings.some(({ id }) => id === groupBy)
+    )
+      return collapsedGroupIds
+    const empty = projectCollection(collection, groupBy)
+      .filter(({ count }) => count === 0)
+      .map(({ id }) => id)
+    return [...new Set([...collapsedGroupIds, ...empty])]
+  }, [collapsedGroupIds, collection, current.layout, groupBy, pending])
 
   const slotProps: CollectionSlotProps<D, TOptions> = {
     pending,
@@ -754,19 +781,56 @@ export function Collection<
       : undefined
 
   const allSelected = table.getIsAllPageRowsSelected()
-  const listHeader = definition.selection ? (
-    <ListViewHeader>
-      <ListViewHeaderSelect
-        aria-label={resolved.selectAll}
-        checked={allSelected}
-        disabled={rows.length === 0}
-        indeterminate={table.getIsSomePageRowsSelected() && !allSelected}
-        onCheckedChange={(checked) =>
-          table.toggleAllPageRowsSelected(checked === true)
-        }
-      />
-    </ListViewHeader>
-  ) : undefined
+  const selectable = Boolean(definition.selection)
+  const listSelection = definition.selection
+    ? {
+        'aria-label': resolved.selectAll,
+        checked: allSelected,
+        disabled: rows.length === 0,
+        indeterminate: table.getIsSomePageRowsSelected() && !allSelected,
+        onCheckedChange: (checked: boolean) =>
+          table.toggleAllPageRowsSelected(checked === true),
+      }
+    : undefined
+  const listColumns: readonly ListViewColumn[] | undefined = descriptions.some(
+    ({ listSize }) => listSize !== undefined,
+  )
+    ? descriptions
+        .filter(
+          ({ id, listSize }, index) =>
+            index === 0 ||
+            (listSize !== undefined &&
+              id !== groupBy &&
+              (current.visibleColumns as readonly string[]).includes(id)),
+        )
+        .map(({ icon, id, label, listSize }, index) => {
+          const Icon = resolveViewSettingsIcon(
+            icon,
+            icons as unknown as ViewSettingsIconMap,
+          )
+          return {
+            always: true,
+            id,
+            label:
+              Icon === undefined ? (
+                label
+              ) : (
+                <span className="inline-flex items-center gap-1.5">
+                  <Icon aria-hidden="true" className="size-4 shrink-0" />
+                  {label}
+                </span>
+              ),
+            ...(index === 0
+              ? {}
+              : {
+                  style: {
+                    marginInlineStart: index > 1 ? 4 : undefined,
+                    width: listSize,
+                  },
+                }),
+          }
+        })
+    : undefined
 
   const emptyMessage = filtered ? resolved.emptyFiltered : resolved.empty
   const tableLayout = {
@@ -830,7 +894,7 @@ export function Collection<
         />
         {renderSlot('beforeRecords')}
       </CollectionFrameHeader>
-      <CollectionFrameBody>
+      <CollectionFrameBody scroll={drawnLayout !== 'kanban'}>
         {error ? (
           <CollectionError
             onRetry={() => report({ type: 'retry' })}
@@ -910,10 +974,28 @@ export function Collection<
                       : { renderHeaderActions: renderKanbanGroup }),
                   }}
                   list={{
-                    collapsedGroupIds,
+                    collapsedGroupIds: listCollapsedGroupIds,
                     emptyGroupLabel: resolved.emptyGroup,
                     getGroupToggleLabel,
-                    header: listHeader,
+                    columns: listColumns,
+                    ...(listColumns === undefined
+                      ? {}
+                      : {
+                          loadingAnatomy: {
+                            action: false,
+                            fields: listColumns.flatMap(({ style }) =>
+                              typeof style?.width === 'number'
+                                ? [style.width]
+                                : [],
+                            ),
+                            lines: 1 as const,
+                            media: selectable
+                              ? ('checkbox' as const)
+                              : ('none' as const),
+                            pills: 0,
+                          },
+                        }),
+                    selection: listSelection,
                     onCollapsedGroupIdsChange: changeCollapsedGroupIds,
                   }}
                   loading={pending}

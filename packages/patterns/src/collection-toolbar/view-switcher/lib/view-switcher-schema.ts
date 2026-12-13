@@ -19,6 +19,8 @@ export interface ViewSwitcherGroup {
   readonly id: string
   readonly label: string
   readonly showLabel?: boolean
+  /** Draws a divider before the group when it follows another; defaults to `true`. */
+  readonly separated?: boolean
   readonly searchable?: boolean
   readonly views?: readonly ViewSwitcherSchemaView[]
   readonly actions?: readonly ViewSwitcherActionName[]
@@ -110,6 +112,7 @@ export interface ResolvedViewSwitcherGroup {
   readonly id: string
   readonly label: string
   readonly loading: boolean
+  readonly separated: boolean
   readonly showLabel: boolean
   readonly views: readonly ViewSwitcherSchemaView[]
 }
@@ -281,6 +284,7 @@ export function resolveViewSwitcherGroups(
         id: group.id,
         label: group.label,
         loading,
+        separated: group.separated !== false,
         showLabel: group.showLabel === true,
         views,
       },

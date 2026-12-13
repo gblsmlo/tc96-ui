@@ -23,8 +23,9 @@ import {
   TasksDueCell,
   TasksKindCell,
   TasksPriorityCell,
-  TasksStatusMenu,
+  TasksStatusCell,
   TasksTagsCell,
+  TasksUpdatedCell,
 } from './tasks-cells'
 import type { tasksDefinition } from './tasks-definition'
 import type { TasksPartsOptions } from './types'
@@ -35,11 +36,13 @@ type TasksRecordProps = CollectionRecordProps<
 >
 
 const listFields = [
-  { Cell: TasksKindCell, id: 'kind', width: 'w-32' },
-  { Cell: TasksPriorityCell, id: 'priority', width: 'w-28' },
-  { Cell: TasksDueCell, id: 'due', width: 'w-32' },
-  { Cell: TasksTagsCell, id: 'tags', width: 'w-24' },
-  { Cell: TasksAssigneesCell, id: 'assignees', width: 'w-40' },
+  { Cell: TasksStatusCell, id: 'status' },
+  { Cell: TasksPriorityCell, id: 'priority' },
+  { Cell: TasksDueCell, id: 'due' },
+  { Cell: TasksAssigneesCell, id: 'assignees' },
+  { Cell: TasksKindCell, id: 'kind' },
+  { Cell: TasksTagsCell, id: 'tags' },
+  { Cell: TasksUpdatedCell, id: 'updated' },
 ] as const
 
 const cardFields = [
@@ -56,6 +59,7 @@ const openLabelOf = ({ record, texts }: TasksCellProps) =>
 export function TasksListRow(props: TasksRecordProps) {
   const {
     groupBy,
+    listSizes,
     onSelectedChange,
     record,
     report,
@@ -87,11 +91,6 @@ export function TasksListRow(props: TasksRecordProps) {
                   {record.title}
                 </ListRowOpenTrigger>
               }
-              leading={
-                groupBy === 'status' ? undefined : (
-                  <TasksStatusMenu {...props} />
-                )
-              }
               variant="plain"
             />
           </ListRowTitle>
@@ -101,8 +100,12 @@ export function TasksListRow(props: TasksRecordProps) {
         <ListRowField always>
           {listFields
             .filter(({ id }) => id !== groupBy && visibleColumns.includes(id))
-            .map(({ Cell, id, width }) => (
-              <DataCollectionListField className={width} columnId={id} key={id}>
+            .map(({ Cell, id }) => (
+              <DataCollectionListField
+                columnId={id}
+                key={id}
+                width={listSizes[id]}
+              >
                 <Cell {...props} />
               </DataCollectionListField>
             ))}
