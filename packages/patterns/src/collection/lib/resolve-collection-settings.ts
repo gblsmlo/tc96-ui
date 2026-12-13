@@ -57,8 +57,8 @@ const drawnLayouts: Readonly<
     icon: 'gallery',
     subRecords: false,
   },
-  kanban: { density: false, groups: true, icon: 'kanban', subRecords: false },
-  list: { density: false, groups: true, icon: 'list', subRecords: false },
+  kanban: { density: false, groups: true, icon: 'kanban', subRecords: true },
+  list: { density: false, groups: true, icon: 'list', subRecords: true },
 }
 
 export const collectionDensities: readonly CollectionDensity[] = [

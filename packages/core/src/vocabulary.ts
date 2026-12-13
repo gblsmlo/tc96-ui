@@ -405,14 +405,19 @@ export type ViewSwitcherLabelKey =
 
 export type CollectionLabelKey =
   | 'actions'
+  | 'addSubRecord'
+  | 'cancel'
   | 'clearSelection'
+  | 'close'
   | 'collapseGroup'
   | 'collapseRecord'
   | 'create'
+  | 'createSubRecord'
   | 'expandGroup'
   | 'expandRecord'
   | 'firstPage'
   | 'lastPage'
+  | 'newSubRecord'
   | 'nextPage'
   | 'noGroupValue'
   | 'openRecord'
@@ -432,7 +437,11 @@ export type CollectionLabelKey =
   | 'selectAll'
   | 'selectRecord'
   | 'selectionActions'
+  | 'subRecordDescription'
+  | 'subRecordTitle'
+  | 'subRecordsOf'
   | 'toolbar'
+  | 'viewSubRecords'
 
 export type CollectionCountLabelKey = 'selectedCount' | 'viewCount'
 
@@ -486,14 +495,19 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
   },
   collection: {
     actions: 'Ações',
+    addSubRecord: 'Adicionar sub-registro',
+    cancel: 'Cancelar',
     clearSelection: 'Limpar seleção',
+    close: 'Fechar',
     collapseGroup: 'Recolher {group}',
     collapseRecord: 'Recolher {label}',
     create: 'Novo',
+    createSubRecord: 'Criar sub-registro',
     expandGroup: 'Expandir {group}',
     expandRecord: 'Expandir {label}',
     firstPage: 'Primeira página',
     lastPage: 'Última página',
+    newSubRecord: 'Novo sub-registro',
     nextPage: 'Próxima página',
     noGroupValue: 'Sem {grouping}',
     openRecord: 'Abrir {label}',
@@ -514,7 +528,11 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     selectAll: 'Selecionar todos',
     selectRecord: 'Selecionar {label}',
     selectionActions: 'Ações dos itens selecionados',
+    subRecordDescription: 'Adicionar descrição…',
+    subRecordTitle: 'Título do sub-registro',
+    subRecordsOf: 'Sub-registros de {label}',
     toolbar: 'Controles da coleção',
+    viewSubRecords: 'Ver sub-registros',
   },
   collectionCount: {
     selectedCount: {
@@ -676,14 +694,19 @@ export const enVocabularyLabels: VocabularyLabels = {
   },
   collection: {
     actions: 'Actions',
+    addSubRecord: 'Add sub-record',
+    cancel: 'Cancel',
     clearSelection: 'Clear selection',
+    close: 'Close',
     collapseGroup: 'Collapse {group}',
     collapseRecord: 'Collapse {label}',
     create: 'New',
+    createSubRecord: 'Create sub-record',
     expandGroup: 'Expand {group}',
     expandRecord: 'Expand {label}',
     firstPage: 'First page',
     lastPage: 'Last page',
+    newSubRecord: 'New sub-record',
     nextPage: 'Next page',
     noGroupValue: 'No {grouping}',
     openRecord: 'Open {label}',
@@ -704,7 +727,11 @@ export const enVocabularyLabels: VocabularyLabels = {
     selectAll: 'Select all',
     selectRecord: 'Select {label}',
     selectionActions: 'Selected items actions',
+    subRecordDescription: 'Add description…',
+    subRecordTitle: 'Sub-record title',
+    subRecordsOf: 'Sub-records of {label}',
     toolbar: 'Collection controls',
+    viewSubRecords: 'View sub-records',
   },
   collectionCount: {
     selectedCount: {

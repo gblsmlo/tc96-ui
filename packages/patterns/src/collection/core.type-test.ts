@@ -261,7 +261,7 @@ const taskTree = defineCollection({
     label: 'title',
     subRecords: { field: 'subtasks', hideable: true },
   },
-  layouts: { datatable: true, list: true },
+  layouts: { datatable: true, gallery: true, list: true },
   columns: [{ id: 'title' }],
   defaults: { showSubRecords: false },
   labels: { columns: { title: 'Title' } },
@@ -278,22 +278,83 @@ const hideSubtasks: CollectionChangeOf<typeof taskTree> = {
 const treeWithoutList = extendCollection(taskTree, {
   remove: { layouts: ['list'] },
 })
+interface DoneTask {
+  readonly done: boolean
+  readonly id: string
+  readonly subtasks?: readonly DoneTask[]
+  readonly title: string
+}
+
+const completableTree = defineCollection({
+  key: 'tasks',
+  record: {
+    type: collectionType<DoneTask>(),
+    key: 'id',
+    label: 'title',
+    subRecords: {
+      field: 'subtasks',
+      completed: 'done',
+      create: { fields: [{ id: 'title' }] },
+    },
+  },
+  layouts: { kanban: { groupBy: 'title' } },
+  groupings: { title: { field: 'title', options: ['a'] } },
+  columns: [{ id: 'title' }],
+  labels: { columns: { title: 'Title' } },
+})
+const completeSubtask: CollectionAction<typeof completableTree> = {
+  type: 'edit',
+  id: 't1-1',
+  field: 'done',
+  value: true,
+}
+const createSubtask: CollectionAction<typeof completableTree> = {
+  type: 'createSubRecord',
+  parentId: 't1',
+  title: 'Revisar',
+  values: { done: false },
+}
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error createSubRecord exists only with record.subRecords
+const createWithoutTree: CollectionAction<View> = { type: 'createSubRecord', parentId: 't1', title: 'Revisar' }
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error record.subRecords.create.fields takes column ids only
+defineCollection({ key: 'tasks', record: { type: collectionType<Task>(), key: 'id', label: 'title', subRecords: { field: 'subtasks', create: { fields: [{ id: 'owner' }] } } }, layouts: { datatable: true }, columns: [{ id: 'title' }], labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error record.subRecords.completed must name a boolean record field
+defineCollection({ key: 'tasks', record: { type: collectionType<Task>(), key: 'id', label: 'title', subRecords: { field: 'subtasks', completed: 'title' } }, layouts: { datatable: true }, columns: [{ id: 'title' }], labels: { columns: { title: 'Title' } } })
+
+const kanbanTree = defineCollection({
+  key: 'tasks',
+  record: {
+    type: collectionType<Task>(),
+    key: 'id',
+    label: 'title',
+    subRecords: { field: 'subtasks' },
+  },
+  layouts: { kanban: { groupBy: 'title' } },
+  groupings: { title: { field: 'title', options: ['a'] } },
+  columns: [{ id: 'title' }],
+  labels: { columns: { title: 'Title' } },
+})
 
 // biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error record.subRecords.field must name a record field that holds a list of records
 defineCollection({ key: 'tasks', record: { type: collectionType<Task>(), key: 'id', label: 'title', subRecords: { field: 'title' } }, layouts: { datatable: true }, columns: [{ id: 'title' }], labels: { columns: { title: 'Title' } } })
 
 // biome-ignore format: one line, so the directive covers the whole statement
-// @ts-expect-error sub-records need the datatable or the datagrid layout
-defineCollection({ key: 'tasks', record: { type: collectionType<Task>(), key: 'id', label: 'title', subRecords: { field: 'subtasks' } }, layouts: { list: true }, columns: [{ id: 'title' }], labels: { columns: { title: 'Title' } } })
+// @ts-expect-error sub-records need the datatable, datagrid, list or kanban layout
+defineCollection({ key: 'tasks', record: { type: collectionType<Task>(), key: 'id', label: 'title', subRecords: { field: 'subtasks' } }, layouts: { gallery: true }, columns: [{ id: 'title' }], labels: { columns: { title: 'Title' } } })
 
 // biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error reorder cannot combine with sub-records
 defineCollection({ key: 'tasks', record: { type: collectionType<Task>(), key: 'id', label: 'title', subRecords: { field: 'subtasks' } }, layouts: { datatable: true }, columns: [{ id: 'title' }], reorder: true, labels: { columns: { title: 'Title' } } })
 
 // biome-ignore format: one line, so the directive covers the whole statement
-// @ts-expect-error remove.layouts: sub-records need the datatable or the datagrid layout
-extendCollection(taskTree, { remove: { layouts: ['datatable'] } })
+// @ts-expect-error remove.layouts: sub-records need the datatable, datagrid, list or kanban layout
+extendCollection(taskTree, { remove: { layouts: ['datatable', 'list'] } })
 
 // biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error pageSizes needs pagination
@@ -439,6 +500,10 @@ export {
   headerResorted,
   hideSubtasks,
   listChoice,
+  completeSubtask,
+  createSubtask,
+  createWithoutTree,
+  kanbanTree,
   listless,
   pagedSize,
   reorder,

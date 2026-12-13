@@ -1,11 +1,21 @@
 'use client'
 
 import { Empty, EmptyDescription } from '@tc96/primitives/empty'
-import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
+import {
+  ptBRVocabularyLabels,
+  viewStatusLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { Separator } from '@tc96/primitives/separator'
 import { cn } from '@tc96/utils'
-import { Fragment, type ReactNode, useMemo, useRef, useState } from 'react'
+import {
+  Fragment,
+  type ReactNode,
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { useLoadingRowCount } from '../../layout-shared/hooks/use-loading-row-count'
 import {
   scrollbarInsetStyle,
@@ -36,7 +46,11 @@ import {
   listViewIconStart,
   listViewLabelStart,
 } from './list-view-header'
-import { ListViewItem } from './list-view-item'
+import {
+  ListViewItem,
+  type ListViewTree,
+  ListViewTreeContext,
+} from './list-view-item'
 
 export type { ListViewColumn }
 
@@ -85,7 +99,23 @@ export interface ListViewProps<TRecord>
   renderGroupTitle?: (group: CollectionGroup<TRecord>) => ReactNode
   /** Returns the row of a record, usually built from the `ListRow` parts. */
   renderRecord: (record: TRecord) => ReactNode
+  /**
+   * The sub-records of a record, drawn through `renderRecord` right under it
+   * while it is expanded, at any depth. A row shows its toggle only where it
+   * places `ListRowExpandToggle`. Sub-records are not counted in the group.
+   */
+  getSubRecords?: (record: TRecord) => readonly TRecord[] | undefined
+  /** Controlled keys of the expanded records. */
+  expandedIds?: readonly string[]
+  /** Initial expanded records when uncontrolled; every record starts collapsed by default. */
+  defaultExpandedIds?: readonly string[]
+  /** Called with the next expanded keys when a toggle is pressed. */
+  onExpandedIdsChange?: (ids: readonly string[]) => void
+  /** Accessible name of the expand toggle. Defaults to the pt-BR `Expandir {label}` and `Recolher {label}` with the record label. */
+  getExpandToggleLabel?: (record: TRecord, expanded: boolean) => string
 }
+
+const { collapseRecord, expandRecord } = ptBRVocabularyLabels.collection
 
 /**
  * A flat or grouped list of one collection. Controlled: the consumer passes
@@ -113,6 +143,11 @@ export function ListView<TRecord>({
   renderGroupTitle,
   renderRecord,
   selection,
+  getSubRecords,
+  expandedIds: controlledExpandedIds,
+  defaultExpandedIds = [],
+  onExpandedIdsChange,
+  getExpandToggleLabel,
 }: ListViewProps<TRecord>) {
   const flatLoadingCount = useLoadingRowCount({
     explicit: loadingCount,
@@ -165,6 +200,45 @@ export function ListView<TRecord>({
     )
   }
 
+  const [ownExpandedIds, setOwnExpandedIds] = useState(defaultExpandedIds)
+  const expandedIds = controlledExpandedIds ?? ownExpandedIds
+  const setExpanded = useCallback(
+    (id: string, expanded: boolean) => {
+      const next = expanded
+        ? [...expandedIds.filter((expandedId) => expandedId !== id), id]
+        : expandedIds.filter((expandedId) => expandedId !== id)
+      if (controlledExpandedIds === undefined) setOwnExpandedIds(next)
+      onExpandedIdsChange?.(next)
+    },
+    [controlledExpandedIds, expandedIds, onExpandedIdsChange],
+  )
+  const { getKey, getLabel } = collection
+  const tree = useMemo<ListViewTree | null>(
+    () =>
+      getSubRecords === undefined
+        ? null
+        : {
+            expandedIds: new Set(expandedIds),
+            getKey: getKey as ListViewTree['getKey'],
+            getSubRecords: getSubRecords as ListViewTree['getSubRecords'],
+            getToggleLabel: (record, expanded) =>
+              getExpandToggleLabel?.(record as TRecord, expanded) ??
+              (expanded ? collapseRecord : expandRecord).replace(
+                '{label}',
+                getLabel(record as TRecord),
+              ),
+            setExpanded,
+          },
+    [
+      expandedIds,
+      getExpandToggleLabel,
+      getKey,
+      getLabel,
+      getSubRecords,
+      setExpanded,
+    ],
+  )
+
   const header =
     headerProp ??
     (columns?.length ? (
@@ -211,70 +285,80 @@ export function ListView<TRecord>({
           {header}
         </div>
       ) : null}
-      <div className="flex flex-col gap-1 p-1" data-slot="list-view-body">
-        {grouping === null && preparedGroups === undefined ? (
-          <ListRowHeadingLevelContext.Provider value={2}>
-            <div className="flex flex-col gap-0.5" data-slot="list-view-items">
-              {loading ? (
-                skeletonKeys('loading', flatLoadingCount).map((skeletonKey) => (
-                  <ListRowSkeleton
-                    key={skeletonKey}
-                    {...loadingAnatomy}
-                    {...(loadingLabel ? { label: loadingLabel } : {})}
-                  />
-                ))
-              ) : collection.records.length ? (
-                collection.records.map((record, position) => (
-                  <Fragment key={collection.getKey(record)}>
-                    {separated && position > 0 ? (
-                      <Separator className="bg-border/40" />
-                    ) : null}
-                    <ListViewItem record={record} renderRecord={renderRecord} />
-                  </Fragment>
-                ))
-              ) : (
-                <Empty>
-                  <EmptyDescription>{emptyMessage}</EmptyDescription>
-                </Empty>
-              )}
-            </div>
-          </ListRowHeadingLevelContext.Provider>
-        ) : (
-          groups.map((group) => {
-            const actions = getGroupActions?.(group)
+      <ListViewTreeContext.Provider value={tree}>
+        <div className="flex flex-col gap-1 p-1" data-slot="list-view-body">
+          {grouping === null && preparedGroups === undefined ? (
+            <ListRowHeadingLevelContext.Provider value={2}>
+              <div
+                className="flex flex-col gap-0.5"
+                data-slot="list-view-items"
+              >
+                {loading ? (
+                  skeletonKeys('loading', flatLoadingCount).map(
+                    (skeletonKey) => (
+                      <ListRowSkeleton
+                        key={skeletonKey}
+                        {...loadingAnatomy}
+                        {...(loadingLabel ? { label: loadingLabel } : {})}
+                      />
+                    ),
+                  )
+                ) : collection.records.length ? (
+                  collection.records.map((record, position) => (
+                    <Fragment key={collection.getKey(record)}>
+                      {separated && position > 0 ? (
+                        <Separator className="bg-border/40" />
+                      ) : null}
+                      <ListViewItem
+                        record={record}
+                        renderRecord={renderRecord}
+                      />
+                    </Fragment>
+                  ))
+                ) : (
+                  <Empty>
+                    <EmptyDescription>{emptyMessage}</EmptyDescription>
+                  </Empty>
+                )}
+              </div>
+            </ListRowHeadingLevelContext.Provider>
+          ) : (
+            groups.map((group) => {
+              const actions = getGroupActions?.(group)
 
-            return (
-              <ListGroup
-                collapsed={isCollapsed(group)}
-                separated={separated}
-                emptyGroupLabel={
-                  typeof emptyGroupLabel === 'function'
-                    ? emptyGroupLabel(group)
-                    : emptyGroupLabel
-                }
-                {...(getGroupToggleLabel ? { getGroupToggleLabel } : {})}
-                getKey={collection.getKey}
-                stickyBelowHeader={Boolean(header)}
-                {...(titleStart === undefined ? {} : { titleStart })}
-                {...(chevronInset === undefined ? {} : { chevronInset })}
-                {...(iconStart === undefined ? {} : { iconStart })}
-                group={group}
-                key={group.id}
-                loading={loading}
-                {...(loadingAnatomy ? { loadingAnatomy } : {})}
-                loadingCount={loadingCount ?? DEFAULT_LOADING_ROWS}
-                onCollapsedChange={(collapsed) =>
-                  setGroupCollapsed(group.id, collapsed)
-                }
-                {...(renderGroupTitle ? { renderGroupTitle } : {})}
-                renderRecord={renderRecord}
-                {...(loadingLabel ? { loadingLabel } : {})}
-                {...(actions ? { actions } : {})}
-              />
-            )
-          })
-        )}
-      </div>
+              return (
+                <ListGroup
+                  collapsed={isCollapsed(group)}
+                  separated={separated}
+                  emptyGroupLabel={
+                    typeof emptyGroupLabel === 'function'
+                      ? emptyGroupLabel(group)
+                      : emptyGroupLabel
+                  }
+                  {...(getGroupToggleLabel ? { getGroupToggleLabel } : {})}
+                  getKey={collection.getKey}
+                  stickyBelowHeader={Boolean(header)}
+                  {...(titleStart === undefined ? {} : { titleStart })}
+                  {...(chevronInset === undefined ? {} : { chevronInset })}
+                  {...(iconStart === undefined ? {} : { iconStart })}
+                  group={group}
+                  key={group.id}
+                  loading={loading}
+                  {...(loadingAnatomy ? { loadingAnatomy } : {})}
+                  loadingCount={loadingCount ?? DEFAULT_LOADING_ROWS}
+                  onCollapsedChange={(collapsed) =>
+                    setGroupCollapsed(group.id, collapsed)
+                  }
+                  {...(renderGroupTitle ? { renderGroupTitle } : {})}
+                  renderRecord={renderRecord}
+                  {...(loadingLabel ? { loadingLabel } : {})}
+                  {...(actions ? { actions } : {})}
+                />
+              )
+            })
+          )}
+        </div>
+      </ListViewTreeContext.Provider>
     </ScrollArea>
   )
 }

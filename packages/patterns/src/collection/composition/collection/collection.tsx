@@ -37,6 +37,7 @@ import {
 import { CollectionError } from '../../components/collection-error'
 import { CollectionFooter } from '../../components/collection-footer'
 import { CollectionKanbanFields } from '../../components/collection-kanban-fields'
+import { CollectionKanbanSubRecords } from '../../components/collection-kanban-sub-records'
 import {
   CollectionListFields,
   collectionListColumns,
@@ -431,6 +432,33 @@ export function Collection<
     apply({ expanded: toggled.added, id: toggled.id, type: 'expand' })
   }
   const drawsTree = subRecordsField !== undefined && current.showSubRecords
+  const subRecordsOf = drawsTree ? getSubRows : undefined
+  const createFields = useMemo(
+    () =>
+      (definition.record.subRecords?.create?.fields ?? []).map((field) => ({
+        id: field.id,
+        label:
+          descriptions.find((column) => column.id === field.id)?.label ??
+          field.id,
+      })),
+    [definition, descriptions],
+  )
+  const completedField = definition.record.subRecords?.completed
+  const toggleLabelOf = useLatestCallback(
+    (record: CollectionRow<D>, expanded: boolean) =>
+      formatCollectionText(
+        expanded ? resolved.collapseRecord : resolved.expandRecord,
+        { label: String(recordField(record, labelField)) },
+      ),
+  )
+  const expandRecord = useLatestCallback((id: string, expanded: boolean) =>
+    apply({ expanded, id, type: 'expand' }),
+  )
+  const changeExpandedIds = (next: readonly string[]) => {
+    const toggled = toggledId(current.expandedIds, next)
+    if (toggled === undefined) return
+    expandRecord(toggled.id, toggled.added)
+  }
   const treeOptions = useMemo(
     () =>
       subRecordsField === undefined
@@ -628,6 +656,81 @@ export function Collection<
         />
       ),
     }
+    const kanbanSubRecordsOf = (record: CollectionRow<D>, id: string) => {
+      const subRecords = subRecordsOf?.(record) ?? []
+      const parentLabel = String(recordField(record, labelField))
+      const draftOf = (values: Readonly<Record<string, unknown>>) =>
+        ({
+          ...record,
+          ...(subRecordsField === undefined ? {} : { [subRecordsField]: [] }),
+          ...values,
+        }) as CollectionRow<D>
+      const inheritedValues = Object.fromEntries(
+        createFields
+          .filter((field) => field.id in record)
+          .map((field) => [field.id, recordField(record, field.id)]),
+      )
+      return (
+        <CollectionKanbanSubRecords
+          countsCompleted={completedField !== undefined}
+          createFields={createFields}
+          items={subRecords.map((subRecord) => ({
+            completed:
+              completedField !== undefined &&
+              recordField(subRecord, completedField) === true,
+            id: String(recordField(subRecord, keyField)),
+            title: String(recordField(subRecord, labelField)),
+          }))}
+          label={formatCollectionText(resolved.subRecordsOf, {
+            label: parentLabel,
+          })}
+          onCompletedChange={
+            completedField === undefined
+              ? undefined
+              : (subId, completed) =>
+                  report({
+                    field: completedField,
+                    id: subId,
+                    type: 'edit',
+                    value: completed,
+                  } as CollectionAction<D>)
+          }
+          onCreate={({ description, title, values }) =>
+            report({
+              ...(description === undefined ? {} : { description }),
+              parentId: id,
+              title,
+              type: 'createSubRecord',
+              values: { ...inheritedValues, ...values },
+            } as CollectionAction<D>)
+          }
+          onOpen={(subId) => report({ id: subId, type: 'open' })}
+          onQuickCreate={(title, completed) =>
+            report({
+              completed,
+              parentId: id,
+              title,
+              type: 'createSubRecord',
+            } as CollectionAction<D>)
+          }
+          parentLabel={parentLabel}
+          renderField={(fieldId, values, onChange) => {
+            const Cell = cells[fieldId]
+            return Cell === undefined ? null : (
+              <Cell
+                {...cellProps}
+                record={draftOf(values)}
+                report={(action) => {
+                  if (action.type === 'edit')
+                    onChange(action.field, action.value)
+                }}
+              />
+            )
+          }}
+          texts={resolved}
+        />
+      )
+    }
     const renderWith =
       (
         Part: CollectionRecordRenderer<D, TOptions>,
@@ -654,7 +757,11 @@ export function Collection<
             record={record}
             report={report}
             rowMenu={rowMenu}
+            selectable={onScreenIds.has(id)}
             selected={selectedIds.has(id)}
+            {...(fieldsLayout === 'kanban' && subRecordsOf !== undefined
+              ? { subRecords: kanbanSubRecordsOf(record, id) }
+              : {})}
             {...(definition.selection
               ? {
                   onSelectedChange: (selected: boolean) =>
@@ -679,13 +786,17 @@ export function Collection<
   }, [
     catalogMap,
     cells,
+    completedField,
+    createFields,
     current.visibleColumns,
     definition.selection,
     groupBy,
     icons,
     keyField,
+    labelField,
     labels,
     locale,
+    onScreenIds,
     options,
     recordParts,
     report,
@@ -694,6 +805,9 @@ export function Collection<
     selectedIds,
     shownKanbanFields,
     shownListFields,
+    subRecordsField,
+    subRecordsOf,
+    resolved,
     texts,
     timeZone,
   ])
@@ -1054,6 +1168,14 @@ export function Collection<
                       ? {}
                       : { selection: listSelection }),
                     onCollapsedGroupIdsChange: changeCollapsedGroupIds,
+                    ...(subRecordsOf === undefined
+                      ? {}
+                      : {
+                          expandedIds: current.expandedIds,
+                          getExpandToggleLabel: toggleLabelOf,
+                          getSubRecords: subRecordsOf,
+                          onExpandedIdsChange: changeExpandedIds,
+                        }),
                   }}
                   loading={pending}
                   renderGalleryRecord={renderers.gallery}

@@ -18,6 +18,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/` → `core.t
 
 - Every block under `packages/ui/src/blocks/application/record-dialog/` (`record-dialog-1` to `-5`, `-7` and `legal/`) and `blocks/application/settings/catalog/settings-catalog-4` import `composition/record-dialog/*.tsx` by file path, not through the barrel. The Legal block also imports `hooks/use-record-draft.ts` by file path. Renaming or moving these files breaks the blocks and their registry items.
 - `packages/patterns/src/index.ts` re-exports `record-dialog/index`.
+- `collection/components/collection-kanban-sub-records.tsx` imports `composition/record-dialog/record-dialog.tsx`, `record-dialog-headline.tsx` and `record-dialog-shells.tsx` by file path (the kanban sub-record dialogs); the `collection` registry item ships them through that import.
 - Stories that mount the blocks outside this pattern: `collection/usages/contacts.stories.tsx` and `collection/fixtures/contacts-usage.tsx` (`RecordDialog4`) and `collection/usages/calendar.stories.tsx` (`RecordDialog1`).
 
 ## Invariants

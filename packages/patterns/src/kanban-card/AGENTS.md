@@ -17,6 +17,7 @@ Imported by path, not through `index.ts`, so moving `components/kanban-card.tsx`
 
 - `kanban/components/kanban-card-skeleton.tsx`, which makes the `collection` registry item ship this folder.
 - `packages/ui/src/blocks/data/shared/collection/data-collection-record-parts.tsx`.
+- `collection/components/collection-kanban-fields.tsx` and `collection-kanban-sub-records.tsx` (the sub-records count is a `KanbanCardControl` holding a `KanbanCardActionButton` menu trigger).
 - `scripts/override-exceptions.json` keys 14 `Card` entries by the path of `components/kanban-card.tsx`.
 
 ## Invariants

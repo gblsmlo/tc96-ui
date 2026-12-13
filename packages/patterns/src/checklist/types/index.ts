@@ -44,6 +44,8 @@ export interface ChecklistProps
   showAddAction?: boolean
   /** Locale of due-date labels. */
   locale?: string
+  /** Placeholder of the draft row. Defaults to `Adicionar uma nova etapa`. */
+  newItemPlaceholder?: string
   /** Controlled text of the draft row. */
   newItemTitle: string
   /** Called with the trimmed title when the draft is submitted; `completed` is true when the draft checkbox was checked. */

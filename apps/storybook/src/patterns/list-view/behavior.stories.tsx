@@ -33,6 +33,7 @@ import {
   ComposedList,
   DocumentRow,
   SortableHeaderList,
+  SubTaskList,
   TasksList,
 } from './list-view-layouts.tsx'
 import { PlaygroundList } from './list-view-playground.tsx'
@@ -67,6 +68,7 @@ const ignore = () => undefined
 interface ListStoryArgs extends ListControls {
   onRecordAdd: (groupId: string) => void
   onCollapsedGroupIdsChange: (groupIds: readonly string[]) => void
+  onExpandedIdsChange: (ids: readonly string[]) => void
   onMenu: () => void
   onOpen: () => void
   onOpenTask: (task: Task) => void
@@ -80,6 +82,7 @@ const meta = {
     emptyMessage: 'Nenhuma tarefa para exibir.',
     onRecordAdd: fn(),
     onCollapsedGroupIdsChange: fn(),
+    onExpandedIdsChange: fn(),
     onMenu: fn(),
     onOpen: fn(),
     onOpenTask: fn(),
@@ -88,6 +91,7 @@ const meta = {
   decorators: [ListCanvas],
   render: ({
     onCollapsedGroupIdsChange,
+    onExpandedIdsChange,
     onMenu,
     onOpen,
     onOpenTask,
@@ -379,6 +383,40 @@ export const ReportsTheCollapsedGroups: Story = {
     await expect(args.onCollapsedGroupIdsChange).toHaveBeenLastCalledWith([
       'status:todo',
     ])
+  },
+}
+
+export const SubRowsExpandAndCollapse: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: ({ onExpandedIdsChange }) => (
+    <SubTaskList onExpandedIdsChange={onExpandedIdsChange} />
+  ),
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.queryByText('Revisar textos')).toBeNull()
+    await expect(
+      canvas.queryByRole('button', { name: 'Expandir Fechar o orçamento' }),
+    ).toBeNull()
+
+    const toggle = canvas.getByRole('button', {
+      name: 'Expandir Lançar o site',
+    })
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await userEvent.click(toggle)
+    await expect(args.onExpandedIdsChange).toHaveBeenLastCalledWith(['t1'])
+    await expect(
+      canvas.getByRole('button', { name: 'Recolher Lançar o site' }),
+    ).toHaveAttribute('aria-expanded', 'true')
+    const subRow = (await canvas.findByText('Revisar textos')).closest(
+      '[data-slot="list-row"]',
+    )
+    await expect(subRow).toHaveAttribute('data-depth', '1')
+
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Recolher Lançar o site' }),
+    )
+    await expect(args.onExpandedIdsChange).toHaveBeenLastCalledWith([])
+    await waitFor(() => expect(canvas.queryByText('Revisar textos')).toBeNull())
   },
 }
 

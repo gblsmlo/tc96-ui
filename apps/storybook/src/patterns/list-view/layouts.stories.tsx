@@ -5,6 +5,7 @@ import {
   ComposedList,
   HeaderList,
   SingleLineList,
+  SubTaskList,
 } from './list-view-layouts.tsx'
 import { PlaygroundList } from './list-view-playground.tsx'
 
@@ -59,6 +60,10 @@ export const SingleLineRows: Story = {
 
 export const WithHeader: Story = {
   render: () => <HeaderList />,
+}
+
+export const WithSubRows: Story = {
+  render: () => <SubTaskList defaultExpandedIds={['t1']} />,
 }
 
 export const GroupedBy: Story = {

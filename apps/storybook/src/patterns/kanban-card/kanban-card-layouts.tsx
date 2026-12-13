@@ -1,10 +1,14 @@
 import {
   CalendarBlankIcon,
   FileTextIcon,
+  ListChecksIcon,
   RadioButtonIcon,
 } from '@phosphor-icons/react'
 import {
+  Checklist,
+  type ChecklistItem,
   KanbanCard,
+  KanbanCardActionButton,
   KanbanCardBody,
   KanbanCardControl,
   KanbanCardDescription,
@@ -14,7 +18,19 @@ import {
   KanbanCardSkeleton,
   KanbanCardTitle,
   PersonProperty,
+  RecordDialog,
+  RecordDialogHeadline,
+  RecordDialogRowShell,
+  RecordGroupRow,
 } from '@tc96/patterns'
+import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
+import {
+  Select,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from '@tc96/primitives/select'
 import { useState } from 'react'
 import {
   type Deal,
@@ -167,4 +183,147 @@ export function TaskCardExample() {
   if (!task) return null
 
   return renderTaskKanbanCard(updateTask)(task)
+}
+
+const subTasks: readonly ChecklistItem[] = [
+  { completed: true, id: 's1', title: 'Revisar textos' },
+  { completed: false, id: 's2', title: 'Publicar páginas' },
+  { completed: false, id: 's3', title: 'Avisar o time de vendas' },
+]
+
+const subTaskAssignees = ['Ana Lima', 'Marina Costa', 'Rui Matos']
+
+export interface SubTaskDraft {
+  readonly assignee: string
+  readonly title: string
+}
+
+export function SubTasksCardExample({
+  onCreateSubTask = ignore,
+  onOpen = ignore,
+  onSubTaskChange = ignore,
+}: Readonly<{
+  onCreateSubTask?: (subTask: SubTaskDraft) => void
+  onOpen?: () => void
+  onSubTaskChange?: (id: string, completed: boolean) => void
+}>) {
+  const [dialog, setDialog] = useState<'create' | 'view' | null>(null)
+  const [itemDraft, setItemDraft] = useState('')
+  const [title, setTitle] = useState('')
+  const [assignee, setAssignee] = useState('Ana Lima')
+  const done = subTasks.filter((subTask) => subTask.completed).length
+  const close = () => {
+    setDialog(null)
+    setItemDraft('')
+    setTitle('')
+    setAssignee('Ana Lima')
+  }
+
+  return (
+    <KanbanCard interactive>
+      <KanbanCardOpenTrigger
+        aria-label="Abrir tarefa Lançar o site"
+        onClick={onOpen}
+      />
+      <KanbanCardHeader>
+        <KanbanCardTitle>Lançar o site</KanbanCardTitle>
+        <KanbanCardDescription>
+          Publicar a nova versão com as páginas revisadas.
+        </KanbanCardDescription>
+      </KanbanCardHeader>
+      <KanbanCardFooter>
+        <KanbanCardControl>
+          <Menu>
+            <MenuTrigger
+              render={
+                <KanbanCardActionButton aria-label="Subtarefas de Lançar o site" />
+              }
+            >
+              <ListChecksIcon aria-hidden="true" className="size-3.5" />
+              <span className="tabular-nums">
+                {done}/{subTasks.length}
+              </span>
+            </MenuTrigger>
+            <MenuPopup align="start">
+              <MenuItem onClick={() => setDialog('create')}>
+                Criar subtarefa
+              </MenuItem>
+              <MenuItem onClick={() => setDialog('view')}>
+                Ver subtarefas
+              </MenuItem>
+            </MenuPopup>
+          </Menu>
+          <RecordDialog
+            onOpenChange={(open) => {
+              if (!open) close()
+            }}
+            onSubmit={() => true}
+            open={dialog === 'view'}
+            submitLabel="Fechar"
+            title="Lançar o site"
+          >
+            <Checklist
+              ariaLabel="Subtarefas de Lançar o site"
+              items={subTasks}
+              newItemPlaceholder="Adicionar subtarefa"
+              newItemTitle={itemDraft}
+              onCreate={() => setItemDraft('')}
+              onItemCompletionChange={onSubTaskChange}
+              onItemMove={ignore}
+              onItemRename={ignore}
+              onNewItemTitleChange={setItemDraft}
+              variant="plain"
+            />
+          </RecordDialog>
+          <RecordDialog
+            cancelLabel="Cancelar"
+            onOpenChange={(open) => {
+              if (!open) close()
+            }}
+            onSubmit={() => {
+              onCreateSubTask({ assignee, title: title.trim() })
+              return true
+            }}
+            open={dialog === 'create'}
+            stretchBody
+            submitDisabled={title.trim() === ''}
+            submitLabel="Criar subtarefa"
+            title="Nova subtarefa"
+            titleAncestor="Lançar o site"
+          >
+            <RecordDialogHeadline
+              descriptionLabel="Descrição"
+              descriptionMinHeight
+              descriptionPlaceholder="Adicionar descrição…"
+              onTitleChange={setTitle}
+              title={title}
+              titleLabel="Título da subtarefa"
+              titlePlaceholder="Título da subtarefa"
+            />
+            <RecordDialogRowShell>
+              <RecordGroupRow label="Responsável">
+                <Select
+                  onValueChange={(value) => {
+                    if (value !== null) setAssignee(value)
+                  }}
+                  value={assignee}
+                >
+                  <SelectTrigger aria-label="Responsável" size="sm">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectPopup>
+                    {subTaskAssignees.map((name) => (
+                      <SelectItem key={name} value={name}>
+                        {name}
+                      </SelectItem>
+                    ))}
+                  </SelectPopup>
+                </Select>
+              </RecordGroupRow>
+            </RecordDialogRowShell>
+          </RecordDialog>
+        </KanbanCardControl>
+      </KanbanCardFooter>
+    </KanbanCard>
+  )
 }

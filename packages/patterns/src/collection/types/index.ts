@@ -67,6 +67,7 @@ export type {
   CollectionSavedViewTexts,
   CollectionSortDirection,
   CollectionSortIds,
+  CollectionSubRecordsCompletedField,
   CollectionTexts,
   CollectionTextsInput,
   CollectionTextsOf,

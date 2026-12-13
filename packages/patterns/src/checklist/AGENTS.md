@@ -17,6 +17,7 @@ Import direction: `composition/` → `components/`, `lib/`, `types/`; `component
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `checklist/index`.
+- `collection/components/collection-kanban-sub-records.tsx` imports `composition/checklist/checklist.tsx` and `types/index.ts` by path for the sub-records dialog, so the `collection` registry item ships this folder.
 - `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `checklist`. Renaming the folder breaks the registry and the pattern test run.
 - The stories import through `@tc96/patterns`, not by file path.
 - `record-group/composition/record-group/record-group.tsx`, `record-group-action/record-group-action.tsx`, `record-group-filter/record-group-filter.tsx` and `record-group/core.ts` are imported by path; moving or renaming any of them breaks the checklist.
@@ -38,7 +39,7 @@ Metadata:
 
 Columns:
 
-- The `ol` declares five columns (checkbox, title, author, due date, delete) and every `li`, draft `form`, row and metadata span is a `grid-cols-subgrid` of it, so author, date and delete line up across rows whatever the title length; the date and the delete button take an explicit `col-start`, so a row without an author keeps its date in the date column. A dragged `li` sits in the top layer with `data-dnd-dragging` and has no grid parent, so `checklistItemVariants` restates the five columns there. `PersonProperty` and the date take `max-w-none`: inside an `auto` track, their `max-w-full` together with the `plain` negative start margin truncated the text.
+- The `ol` declares five columns (checkbox, title, author, due date, delete) and every `li`, draft row wrapper, row and metadata span is a `grid-cols-subgrid` of it, so author, date and delete line up across rows whatever the title length; the date and the delete button take an explicit `col-start`, so a row without an author keeps its date in the date column. A dragged `li` sits in the top layer with `data-dnd-dragging` and has no grid parent, so `checklistItemVariants` restates the five columns there. `PersonProperty` and the date take `max-w-none`: inside an `auto` track, their `max-w-full` together with the `plain` negative start margin truncated the text.
 
 Ordering:
 
@@ -47,7 +48,7 @@ Ordering:
 
 Creating:
 
-- Enter submits the draft `form`; checking the draft checkbox creates the item already completed. The title is trimmed, and an empty or whitespace title is ignored.
+- Enter in the draft input creates the item; the draft row is not a `form`, so the checklist can sit inside a consumer's form (`RecordDialog`) without nesting one. Checking the draft checkbox creates the item already completed. The title is trimmed, and an empty or whitespace title is ignored.
 - `creating` disables the draft input and checkbox while the consumer persists. With no items the draft checkbox is replaced by a plus icon, so it cannot create a completed item.
 
 Variant:

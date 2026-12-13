@@ -18,6 +18,7 @@ export interface ChecklistBodyProps {
   frame: ChecklistFrame
   items: readonly ChecklistItem[]
   locale: string
+  newItemPlaceholder?: string
   newItemTitle: string
   onCreate: ChecklistProps['onCreate']
   onDraftEscape?: () => void
@@ -42,6 +43,7 @@ export function ChecklistBody({
   frame,
   items,
   locale,
+  newItemPlaceholder,
   newItemTitle,
   onCreate,
   onDraftEscape,
@@ -113,6 +115,7 @@ export function ChecklistBody({
           onEscape={onDraftEscape}
           onLeave={onDraftLeave}
           onTitleChange={onNewItemTitleChange}
+          placeholder={newItemPlaceholder}
           title={newItemTitle}
         />
       </ChecklistList>

@@ -60,7 +60,11 @@ export interface CollectionRecordProps<D, TOptions = undefined>
   rowMenu: ReactNode
   /** List and kanban only: the fields of `layouts.list` or `layouts.kanban` (else every column after the title) that are visible and not the grouping, each the column's cell. In the list, each at its width, then the row menu when the definition offers row actions, placed alone in `ListRowTrailing` so they line up under the header columns; in the kanban, each a `KanbanCardField` with its label, placed in `KanbanCardBody`. */
   fields?: ReactNode
+  /** Kanban only, with `record.subRecords` while `state.showSubRecords`: the sub-records count (`done/total` with `record.subRecords.completed`) as a `KanbanCardControl` whose menu reports `createSubRecord` or opens a dialog with their checklist; placed in `KanbanCardFooter`. */
+  subRecords?: ReactNode
   selected: boolean
+  /** `false` for a sub-record, which is not in `records` and cannot be selected: the renderer draws its checkbox disabled. */
+  selectable: boolean
   /** Set only when the definition sets `selection`: reports one `select` change with the next selected ids. */
   onSelectedChange?: (selected: boolean) => void
   visibleColumns: readonly string[]
