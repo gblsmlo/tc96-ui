@@ -5,9 +5,21 @@ import template from './api-reference.template.txt?raw'
 
 # Component Docs
 
-**Since 2026-12-01 a component or a block is documented in one `<component>.stories.tsx` with the generated `Doc` page**: the stories by `args`, the default state first, the parts in `subcomponents`, and the prop descriptions in the JSDoc of the component. The JSDoc is required on the component and on every public prop it declares, and it is the only source of a description: never repeat one in `argTypes`, an MDX table or `parameters.docs.api`; a prop passed through from Base UI keeps Base UI's description. `Primitives/Accordion`, `Alert`, `AlertDialog`, `Autocomplete`, `Avatar`, `Badge`, `Button`, `Input` and `Patterns/RecordDialog` follow it.
+**Since 2026-12-01 a primitive or a block is documented in one `<component>.stories.tsx` with the generated `Doc` page**: the stories by `args`, the default state first, the parts in `subcomponents`, and the prop descriptions in the JSDoc of the component. The JSDoc is required on the component and on every public prop it declares, and it is the only source of a description: never repeat one in `argTypes`, an MDX table or `parameters.docs.api`; a prop passed through from Base UI keeps Base UI's description. `Primitives/Accordion`, `Alert`, `AlertDialog`, `Autocomplete`, `Avatar`, `Badge`, `Button`, `Input` and `Patterns/RecordDialog` follow it.
 
-The pages below are not a format to write, for a component or a block: the reader is an AI agent, which reads the generated page, not hand-written MDX. Every component under `Primitives`, every pattern under `Patterns` and every block under `Blocks` moved to the single story file on 2026-12-01 and 2026-12-02. Only `date-picker` keeps the pages: it has no component of its own, and the owner decided it becomes a pattern. The pages below stay documented until it moves.
+**Since 2026-12-12 a pattern uses pages under its node**, in this order. `Doc` is the generated page and replaces the hand-written API Reference. `Variants` exists only when the pattern has variants, and `Layouts` only when it has more than one arrangement. `Patterns/DataTable` is the first; the other patterns stay on one story file until they move. Each page except `Doc` sets `tags: ['!autodocs']`.
+
+| Page | Question it answers | File |
+| --- | --- | --- |
+| `Doc` | What can I import, pass and style? | generated from `<pattern>.tsx` |
+| `Default` | What does it look like as it ships? | `<pattern>.tsx` |
+| `States` | Which states change what is on screen? | `states.stories.tsx` |
+| `Variants` | Which looks does it take? | `variants.stories.tsx`, only when it has variants |
+| `Sizes` | Which sizes does it take? | `sizes.stories.tsx` |
+| `Layouts` | Which arrangements of the parts does it take? | `<pattern>-layouts.tsx`, only when there is more than one |
+| `Behavior` | What does it guarantee? | `<pattern>-behavior.tsx`, tests with `play` |
+
+The five pages below are not a format to write. They stay documented for `date-picker`, which has no component of its own and becomes a pattern. Primitives and blocks moved to the single story file on 2026-12-01 and 2026-12-02.
 
 A node not yet moved keeps five pages under it in the sidebar, in this order (decided 2026-11-30, replacing the six pages with `Variants`). Each page answers one question, so a reader goes straight to the one they need and a test never hides inside a demo.
 

@@ -6,9 +6,13 @@ import {
   DataTable,
   type DataTableColumnDef,
   DataTableColumnsSubmenu,
+  DataTableDescription,
+  type DataTableGroupCellContext,
   type DataTableProps,
   type DataTableRowSkeletonAnatomy,
   type DataTableTable,
+  DataTableTitle,
+  DataTableTitleCell,
   useDataTable,
   ViewSettings,
   ViewSettingsSection,
@@ -61,15 +65,26 @@ const selectColumn: DataTableColumnDef<CollectionItem> = {
 }
 
 const itemColumns = ({
+  description,
   footer,
   selection,
-}: Readonly<{ footer: boolean; selection: boolean }>) => {
+}: Readonly<{
+  description: boolean
+  footer: boolean
+  selection: boolean
+}>) => {
   const columns: DataTableColumnDef<CollectionItem>[] = [
     {
       accessorKey: 'title',
-      cell: ({ row }) => (
-        <span className="font-medium">{row.original.title}</span>
-      ),
+      cell: ({ row }) =>
+        description ? (
+          <DataTableTitleCell>
+            <DataTableTitle>{row.original.title}</DataTableTitle>
+            <DataTableDescription>{row.original.owner}</DataTableDescription>
+          </DataTableTitleCell>
+        ) : (
+          <span className="font-medium">{row.original.title}</span>
+        ),
       header: 'Item',
       meta: footer
         ? { aggregations: ['count'], label: 'Item' }
@@ -131,6 +146,7 @@ interface ItemsTableProps extends DataTableControls {
 function ItemsTable({
   bordered,
   density,
+  description,
   empty,
   emptyMessage,
   footer,
@@ -145,8 +161,8 @@ function ItemsTable({
   selection,
 }: Readonly<ItemsTableProps>): ReactElement {
   const columns = useMemo(
-    () => itemColumns({ footer, selection }),
-    [footer, selection],
+    () => itemColumns({ description, footer, selection }),
+    [description, footer, selection],
   )
   const { table } = useDataTable<CollectionItem>({
     columns,
@@ -247,5 +263,75 @@ export function TasksTable({
       />
       {loading ? null : <DataGridPagination table={table} />}
     </div>
+  )
+}
+
+export interface Account {
+  arr: number
+  id: string
+  name: string
+  region: string
+}
+
+export const accounts: Account[] = [
+  { arr: 120, id: 'a1', name: 'Acme', region: 'americas' },
+  { arr: 80, id: 'a2', name: 'Globex', region: 'americas' },
+  { arr: 60, id: 'a3', name: 'Initech', region: 'europe' },
+  { arr: 40, id: 'a4', name: 'Umbrella', region: 'europe' },
+  { arr: 30, id: 'a5', name: 'Hooli', region: 'asia' },
+]
+
+const regionLabels: Record<string, string> = {
+  americas: 'América',
+  asia: 'Ásia',
+  europe: 'Europa',
+}
+
+export const groupsColumns: DataTableColumnDef<Account>[] = [
+  { accessorKey: 'name', header: 'Conta', meta: { label: 'Conta' } },
+  {
+    accessorKey: 'arr',
+    header: 'ARR',
+    meta: { align: 'end', label: 'ARR' },
+  },
+]
+
+export const accountRegions = ['americas', 'europe', 'asia'] as const
+
+export const regionOf = (account: Account) => account.region
+
+export const regionLabel = (region: string) => regionLabels[region] ?? region
+
+const renderSubtotal = ({
+  column,
+  rows,
+}: DataTableGroupCellContext<Account>) =>
+  column.id === 'arr' ? (
+    <span data-testid="subtotal">
+      {rows.reduce((total, row) => total + row.original.arr, 0)}
+    </span>
+  ) : null
+
+const groupToggleLabel = (group: string, collapsed: boolean) =>
+  collapsed ? `Mostrar ${group}` : `Ocultar ${group}`
+
+export function AccountsTable({
+  subtotals = false,
+}: Readonly<{ subtotals?: boolean }>) {
+  const { table } = useDataTable<Account>({
+    columns: groupsColumns,
+    data: accounts,
+    getRowId: (account) => account.id,
+  })
+
+  return (
+    <DataTable
+      aria-label="Contas por região"
+      getGroupLabel={regionLabel}
+      getGroupToggleLabel={groupToggleLabel}
+      getRowGroup={regionOf}
+      table={table}
+      {...(subtotals ? { renderGroupCell: renderSubtotal } : {})}
+    />
   )
 }

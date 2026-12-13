@@ -87,7 +87,7 @@ export interface DataTableProps<TData extends RowData>
     CollectionViewEndReachedProps {
   /** Table instance returned by `useDataTable`. */
   table: DataTableTable<TData>
-  /** Moldura do DataGrid, para as duas views lerem como a mesma superfície. */
+  /** Draws the frame around the table, the same frame DataGrid uses. */
   bordered?: boolean
   /** Controlled footer aggregation per column id. Columns declare their options in `meta.aggregations`. */
   aggregations?: DataTableAggregations
