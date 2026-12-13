@@ -1,17 +1,26 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import type { CollectionLayoutOutlet as OutletComponent } from './collection-layout-outlet'
 
 await import('../test/dom')
 
 const { cleanup, render, waitFor } = await import('@testing-library/react')
 const { Screen, nextButton, records } = await import('../test/outlet-screen')
+const { importFreshOutlet } = await import('../test/fresh-outlet')
 
+let FreshOutlet: typeof OutletComponent
+
+beforeEach(async () => {
+  FreshOutlet = (await importFreshOutlet()).CollectionLayoutOutlet
+})
 afterEach(cleanup)
 
 describe('CollectionLayoutOutlet footer while the layout code loads', () => {
   test.each(['list'] as const)(
     'keeps the %s footer busy, disabled and in place until the layout is on screen',
     async (layout) => {
-      const view = render(<Screen items={records} layout={layout} />)
+      const view = render(
+        <Screen items={records} layout={layout} Outlet={FreshOutlet} />,
+      )
       const footer = view.container.querySelector(
         '[data-slot="collection-pagination"]',
       )

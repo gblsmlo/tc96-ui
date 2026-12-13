@@ -35,8 +35,6 @@ export interface CollectionRecordInput {
 export interface CollectionColumnInput {
   readonly id: string
   readonly size?: number
-  /** Width in pixels of the column in the List header and rows; the List draws its column header only when a column sets it. */
-  readonly listSize?: number
   readonly grow?: boolean
   readonly headerHidden?: boolean
   readonly align?: 'end' | 'start'
@@ -73,13 +71,32 @@ export type CollectionActionInput =
       readonly max?: number
     })
 
+export interface CollectionListFieldInput {
+  readonly id: string
+  readonly width?: string
+}
+
+export interface CollectionListLayoutInput {
+  readonly fields: readonly CollectionListFieldInput[]
+}
+
+export interface CollectionKanbanFieldInput {
+  readonly id: string
+  readonly interactive?: boolean
+}
+
+export interface CollectionKanbanLayoutInput {
+  readonly groupBy: string
+  readonly fields?: readonly CollectionKanbanFieldInput[]
+}
+
 export interface CollectionLayoutsInput {
   readonly calendar?: true
   readonly datagrid?: true
   readonly datatable?: true
   readonly gallery?: true
-  readonly kanban?: { readonly groupBy: string }
-  readonly list?: true
+  readonly kanban?: CollectionKanbanLayoutInput
+  readonly list?: true | CollectionListLayoutInput
 }
 
 export interface CollectionSavedViewTexts {

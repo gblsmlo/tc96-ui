@@ -24,7 +24,11 @@ import {
 } from '../../../layout-shared/components/selection-actions'
 import { useLatestCallback } from '../../../layout-shared/hooks/use-latest-callback'
 import { projectCollection } from '../../../layout-shared/lib/project-collection'
-import type { ListViewColumn } from '../../../list-view/components/list-view'
+import {
+  ListViewHeader,
+  ListViewHeaderSelect,
+  type ListViewHeaderSelectProps,
+} from '../../../list-view/components/list-view-header'
 import {
   type CollectionRow,
   createCollectionColumns,
@@ -32,6 +36,11 @@ import {
 } from '../../components/collection-columns'
 import { CollectionError } from '../../components/collection-error'
 import { CollectionFooter } from '../../components/collection-footer'
+import { CollectionKanbanFields } from '../../components/collection-kanban-fields'
+import {
+  CollectionListFields,
+  collectionListColumns,
+} from '../../components/collection-list-fields'
 import { CollectionRowMenu } from '../../components/collection-row-menu'
 import { CollectionSelectionBar } from '../../components/collection-selection-bar'
 import { CollectionHeaderToolbar } from '../../components/collection-toolbar'
@@ -48,6 +57,11 @@ import {
   resolveCollectionTexts,
 } from '../../lib/resolve-collection-texts'
 import { resolveCollectionToolbar } from '../../lib/resolve-collection-toolbar'
+import {
+  resolveKanbanFields,
+  resolveListFields,
+  visibleListFields,
+} from '../../lib/resolve-layout-fields'
 import {
   type CollectionRowAction,
   collectionHasRowActions,
@@ -88,9 +102,17 @@ import {
   CollectionLayoutOutlet,
 } from '../collection-layout-outlet'
 
+interface LooseListHeader {
+  readonly selection?: Pick<
+    ListViewHeaderSelectProps,
+    'inset' | 'mediaSize' | 'overlay'
+  >
+}
+
 interface LooseParts<D, TOptions> {
   cells: Readonly<Record<string, CollectionCell<D, TOptions> | undefined>>
   icons?: Readonly<Record<string, CollectionIcon | undefined>>
+  listHeader?: LooseListHeader | ((groupBy: string | null) => LooseListHeader)
   options?: TOptions
   records?: {
     readonly calendar?: ComponentType<
@@ -182,6 +204,7 @@ export function Collection<
   const {
     cells,
     icons: partIcons,
+    listHeader: listHeaderPart,
     options,
     records: recordParts,
     slots: partSlots,
@@ -219,6 +242,11 @@ export function Collection<
   const resolved: CollectionTexts = texts
   const descriptions = useMemo(
     () => resolveCollectionColumns(definition),
+    [definition],
+  )
+  const listFields = useMemo(() => resolveListFields(definition), [definition])
+  const kanbanFields = useMemo(
+    () => resolveKanbanFields(definition),
     [definition],
   )
   const toolbar = useMemo(
@@ -562,26 +590,61 @@ export function Collection<
     [current.selectedIds],
   )
   const labels = definition.labels as CollectionSlotProps<D, TOptions>['labels']
-  const listSizes = useMemo(
-    () =>
-      Object.fromEntries(
-        descriptions.flatMap(({ id, listSize }) =>
-          listSize === undefined ? [] : [[id, listSize]],
-        ),
-      ),
-    [descriptions],
+  const shownListFields = useMemo(
+    () => visibleListFields(listFields.fields, current.visibleColumns, groupBy),
+    [current.visibleColumns, groupBy, listFields],
+  )
+  const shownKanbanFields = useMemo(
+    () => visibleListFields(kanbanFields, current.visibleColumns, groupBy),
+    [current.visibleColumns, groupBy, kanbanFields],
   )
   const renderers = useMemo(() => {
+    const cellProps = {
+      catalogs: catalogMap,
+      icons,
+      labels,
+      locale,
+      options: options as TOptions,
+      report,
+      texts,
+      timeZone,
+    }
+    const cellOf = (record: CollectionRow<D>) => (id: string) => {
+      const Cell = cells[id]
+      return Cell === undefined ? null : <Cell {...cellProps} record={record} />
+    }
+    const fieldsOf = {
+      kanban: (record: CollectionRow<D>) => (
+        <CollectionKanbanFields
+          fields={shownKanbanFields}
+          renderCell={cellOf(record)}
+        />
+      ),
+      list: (record: CollectionRow<D>, rowMenu: ReactNode) => (
+        <CollectionListFields
+          fields={shownListFields}
+          renderCell={cellOf(record)}
+          rowMenu={rowMenuOf === undefined ? undefined : rowMenu}
+        />
+      ),
+    }
     const renderWith =
-      (Part: CollectionRecordRenderer<D, TOptions>) =>
+      (
+        Part: CollectionRecordRenderer<D, TOptions>,
+        fieldsLayout?: keyof typeof fieldsOf,
+      ) =>
       (
         record: CollectionRow<D>,
         segment?: CalendarRecordRenderContext,
       ): ReactNode => {
         const id = String(recordField(record, keyField))
+        const rowMenu = rowMenuOf?.(record) ?? null
         return (
           <Part
             {...(segment === undefined ? {} : { segment })}
+            {...(fieldsLayout === undefined
+              ? {}
+              : { fields: fieldsOf[fieldsLayout](record, rowMenu) })}
             catalogs={catalogMap}
             groupBy={groupBy}
             icons={icons}
@@ -590,8 +653,7 @@ export function Collection<
             options={options as TOptions}
             record={record}
             report={report}
-            rowMenu={rowMenuOf?.(record) ?? null}
-            listSizes={listSizes}
+            rowMenu={rowMenu}
             selected={selectedIds.has(id)}
             {...(definition.selection
               ? {
@@ -611,18 +673,18 @@ export function Collection<
     return {
       calendar: calendarPart && renderWith(calendarPart),
       gallery: recordParts?.gallery && renderWith(recordParts.gallery),
-      kanban: recordParts?.kanban && renderWith(recordParts.kanban),
-      list: recordParts?.list && renderWith(recordParts.list),
+      kanban: recordParts?.kanban && renderWith(recordParts.kanban, 'kanban'),
+      list: recordParts?.list && renderWith(recordParts.list, 'list'),
     }
   }, [
     catalogMap,
+    cells,
     current.visibleColumns,
     definition.selection,
     groupBy,
     icons,
     keyField,
     labels,
-    listSizes,
     locale,
     options,
     recordParts,
@@ -630,6 +692,8 @@ export function Collection<
     rowMenuOf,
     selectRecord,
     selectedIds,
+    shownKanbanFields,
+    shownListFields,
     texts,
     timeZone,
   ])
@@ -781,56 +845,47 @@ export function Collection<
       : undefined
 
   const allSelected = table.getIsAllPageRowsSelected()
+  const listHeaderOf =
+    typeof listHeaderPart === 'function'
+      ? listHeaderPart(groupBy)
+      : listHeaderPart
   const selectable = Boolean(definition.selection)
-  const listSelection = definition.selection
-    ? {
-        'aria-label': resolved.selectAll,
-        checked: allSelected,
-        disabled: rows.length === 0,
-        indeterminate: table.getIsSomePageRowsSelected() && !allSelected,
-        onCheckedChange: (checked: boolean) =>
-          table.toggleAllPageRowsSelected(checked === true),
-      }
-    : undefined
-  const listColumns: readonly ListViewColumn[] | undefined = descriptions.some(
-    ({ listSize }) => listSize !== undefined,
-  )
-    ? descriptions
-        .filter(
-          ({ id, listSize }, index) =>
-            index === 0 ||
-            (listSize !== undefined &&
-              id !== groupBy &&
-              (current.visibleColumns as readonly string[]).includes(id)),
-        )
-        .map(({ icon, id, label, listSize }, index) => {
-          const Icon = resolveViewSettingsIcon(
-            icon,
-            icons as unknown as ViewSettingsIconMap,
-          )
-          return {
-            always: true,
-            id,
-            label:
-              Icon === undefined ? (
-                label
-              ) : (
-                <span className="inline-flex items-center gap-1.5">
-                  <Icon aria-hidden="true" className="size-4 shrink-0" />
-                  {label}
-                </span>
-              ),
-            ...(index === 0
-              ? {}
-              : {
-                  style: {
-                    marginInlineStart: index > 1 ? 4 : undefined,
-                    width: listSize,
-                  },
-                }),
-          }
+  const listSelection: ListViewHeaderSelectProps | undefined =
+    definition.selection
+      ? {
+          ...listHeaderOf?.selection,
+          'aria-label': resolved.selectAll,
+          checked: allSelected,
+          disabled: rows.length === 0,
+          indeterminate: table.getIsSomePageRowsSelected() && !allSelected,
+          onCheckedChange: (checked) =>
+            table.toggleAllPageRowsSelected(checked === true),
+        }
+      : undefined
+  const listColumns =
+    listFields.declared && listFields.title !== undefined
+      ? collectionListColumns({
+          actionsLabel: resolved.actions,
+          fields: shownListFields,
+          iconOf: (id) => {
+            const Icon = resolveViewSettingsIcon(
+              descriptions.find((description) => description.id === id)?.icon,
+              icons as unknown as ViewSettingsIconMap,
+            )
+            return Icon === undefined ? undefined : (
+              <Icon aria-hidden="true" className="size-4 shrink-0" />
+            )
+          },
+          rowActions: rowMenuOf !== undefined,
+          title: listFields.title,
         })
-    : undefined
+      : undefined
+  const listHeader =
+    listColumns === undefined && listSelection ? (
+      <ListViewHeader>
+        <ListViewHeaderSelect {...listSelection} />
+      </ListViewHeader>
+    ) : undefined
 
   const emptyMessage = filtered ? resolved.emptyFiltered : resolved.empty
   const tableLayout = {
@@ -977,17 +1032,17 @@ export function Collection<
                     collapsedGroupIds: listCollapsedGroupIds,
                     emptyGroupLabel: resolved.emptyGroup,
                     getGroupToggleLabel,
-                    columns: listColumns,
+                    ...(listHeader === undefined ? {} : { header: listHeader }),
                     ...(listColumns === undefined
                       ? {}
                       : {
+                          columns: listColumns,
                           loadingAnatomy: {
                             action: false,
-                            fields: listColumns.flatMap(({ style }) =>
-                              typeof style?.width === 'number'
-                                ? [style.width]
-                                : [],
-                            ),
+                            fields: shownListFields.map(({ size, width }) => ({
+                              className: width,
+                              width: width === undefined ? size : undefined,
+                            })),
                             lines: 1 as const,
                             media: selectable
                               ? ('checkbox' as const)
@@ -995,7 +1050,9 @@ export function Collection<
                             pills: 0,
                           },
                         }),
-                    selection: listSelection,
+                    ...(listColumns === undefined || listSelection === undefined
+                      ? {}
+                      : { selection: listSelection }),
                     onCollapsedGroupIdsChange: changeCollapsedGroupIds,
                   }}
                   loading={pending}

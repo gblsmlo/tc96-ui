@@ -42,14 +42,35 @@ export const tasksDefinition = defineCollection({
     key: 'id',
     label: 'title',
   },
-  layouts: { list: true, datatable: true, kanban: { groupBy: 'status' } },
+  layouts: {
+    list: {
+      fields: [
+        { id: 'status', width: 'w-36' },
+        { id: 'priority', width: 'w-28' },
+        { id: 'due', width: 'w-32' },
+        { id: 'assignees', width: 'w-40' },
+        { id: 'kind', width: 'w-32' },
+        { id: 'tags', width: 'w-24' },
+        { id: 'updated', width: 'w-28' },
+      ],
+    },
+    datatable: true,
+    kanban: {
+      groupBy: 'status',
+      fields: [
+        { id: 'due', interactive: true },
+        { id: 'priority', interactive: true },
+        { id: 'assignees', interactive: true },
+        { id: 'tags', interactive: true },
+      ],
+    },
+  },
   views: { all: true, saved: true },
   columns: [
     { id: 'title', size: 360, loading: 'title' },
     {
       id: 'status',
       size: 160,
-      listSize: 150,
       loading: 'badge',
       hideable: true,
       icon: 'status',
@@ -57,7 +78,6 @@ export const tasksDefinition = defineCollection({
     {
       id: 'priority',
       size: 150,
-      listSize: 130,
       loading: 'badge',
       hideable: true,
       icon: 'priority',
@@ -65,14 +85,12 @@ export const tasksDefinition = defineCollection({
     {
       id: 'due',
       size: 150,
-      listSize: 130,
       hideable: true,
       icon: 'calendar',
     },
     {
       id: 'assignees',
       size: 200,
-      listSize: 160,
       loading: 'avatar',
       hideable: true,
       icon: 'user',
@@ -80,14 +98,12 @@ export const tasksDefinition = defineCollection({
     {
       id: 'kind',
       size: 190,
-      listSize: 150,
       hideable: true,
       icon: 'project',
     },
     {
       id: 'tags',
       size: 200,
-      listSize: 100,
       loading: 'badge',
       hideable: true,
       icon: 'tag',
@@ -95,7 +111,6 @@ export const tasksDefinition = defineCollection({
     {
       id: 'updated',
       size: 170,
-      listSize: 120,
       hideable: true,
       icon: 'recent',
     },

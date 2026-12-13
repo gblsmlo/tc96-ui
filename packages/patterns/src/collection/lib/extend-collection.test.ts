@@ -944,3 +944,145 @@ describe('extendCollection: option labels of a removed filter', () => {
     expect(result.labels.options?.tier).toBeUndefined()
   })
 })
+
+describe('extendCollection: change.list', () => {
+  const listed = {
+    ...base,
+    layouts: {
+      ...base.layouts,
+      list: { fields: [{ id: 'status', width: 'w-28' }, { id: 'owner' }] },
+    },
+  } as const satisfies CollectionDefinition
+
+  test('replaces the list fields with the order the app declares', () => {
+    const view = extend(listed, {
+      change: { list: { fields: [{ id: 'owner' }, { id: 'age' }] } },
+    })
+    expect(view.layouts.list).toEqual({
+      fields: [{ id: 'owner' }, { id: 'age' }],
+    })
+  })
+
+  test('turns list: true into declared fields', () => {
+    const view = extend(base, {
+      change: { list: { fields: [{ id: 'age', width: 'w-20' }] } },
+    })
+    expect(view.layouts.list).toEqual({
+      fields: [{ id: 'age', width: 'w-20' }],
+    })
+  })
+
+  test('keeps the layout order of change.layouts', () => {
+    const view = extend(listed, {
+      change: { layouts: ['list'], list: { fields: [{ id: 'owner' }] } },
+    })
+    expect(Object.keys(view.layouts)[0]).toBe('list')
+  })
+
+  test('takes a column added by the same extension', () => {
+    const view = extend(listed, {
+      add: {
+        columns: [{ id: 'due', after: 'title' }],
+        labels: { columns: { due: 'Due' } },
+      },
+      change: { list: { fields: [{ id: 'due' }, { id: 'status' }] } },
+    })
+    expect(view.layouts.list).toEqual({
+      fields: [{ id: 'due' }, { id: 'status' }],
+    })
+  })
+
+  test('drops a removed column from the list fields', () => {
+    const view = extend(listed, { remove: { columns: ['owner'] } })
+    expect(view.layouts.list).toEqual({
+      fields: [{ id: 'status', width: 'w-28' }],
+    })
+  })
+
+  test('throws on an id that is not a column', () => {
+    expect(() =>
+      extend(listed, { change: { list: { fields: [{ id: 'nope' }] } } }),
+    ).toThrow(
+      'extendCollection: layouts.list.fields: "nope" is not a column id',
+    )
+  })
+
+  test('throws when the list layout is removed', () => {
+    expect(() =>
+      extend(listed, {
+        change: { list: { fields: [{ id: 'owner' }] } },
+        remove: { layouts: ['list'] },
+      }),
+    ).toThrow(
+      'extendCollection: change.list: the definition has no list layout',
+    )
+  })
+
+  test('throws on a key it does not know', () => {
+    expect(() => extend(listed, { change: { list: { order: [] } } })).toThrow(
+      'extendCollection: change.list',
+    )
+  })
+})
+
+describe('extendCollection: change.kanban', () => {
+  test('sets the card fields and keeps the kanban grouping', () => {
+    const view = extend(base, {
+      change: {
+        kanban: { fields: [{ id: 'owner' }, { id: 'age', interactive: true }] },
+      },
+    })
+    expect(view.layouts.kanban).toEqual({
+      groupBy: 'status',
+      fields: [{ id: 'owner' }, { id: 'age', interactive: true }],
+    })
+  })
+
+  test('takes a column added by the same extension', () => {
+    const view = extend(base, {
+      add: {
+        columns: [{ id: 'due', after: 'title' }],
+        labels: { columns: { due: 'Due' } },
+      },
+      change: { kanban: { fields: [{ id: 'due' }] } },
+    })
+    expect(view.layouts.kanban).toEqual({
+      groupBy: 'status',
+      fields: [{ id: 'due' }],
+    })
+  })
+
+  test('drops a removed column from the card fields', () => {
+    const board = {
+      ...base,
+      layouts: {
+        ...base.layouts,
+        kanban: { groupBy: 'status', fields: [{ id: 'owner' }, { id: 'age' }] },
+      },
+    } as const satisfies CollectionDefinition
+    const view = extend(board, { remove: { columns: ['owner'] } })
+    expect(view.layouts.kanban).toEqual({
+      groupBy: 'status',
+      fields: [{ id: 'age' }],
+    })
+  })
+
+  test('throws on an id that is not a column', () => {
+    expect(() =>
+      extend(base, { change: { kanban: { fields: [{ id: 'nope' }] } } }),
+    ).toThrow(
+      'extendCollection: layouts.kanban.fields: "nope" is not a column id',
+    )
+  })
+
+  test('throws when the kanban layout is removed', () => {
+    expect(() =>
+      extend(base, {
+        change: { kanban: { fields: [{ id: 'owner' }] } },
+        remove: { layouts: ['kanban'] },
+      }),
+    ).toThrow(
+      'extendCollection: change.kanban: the definition has no kanban layout',
+    )
+  })
+})

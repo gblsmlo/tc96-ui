@@ -49,6 +49,34 @@ function assertColumnSort(
   }
 }
 
+function assertFieldIds(
+  member: string,
+  fields: readonly { readonly id: string }[] | undefined,
+  columnIds: readonly string[],
+): void {
+  if (fields === undefined) return
+  const ids = fields.map((field) => field.id)
+  assertUnique(member, ids)
+  for (const id of ids) {
+    if (!columnIds.includes(id)) fail(member, `"${id}" is not a column id`)
+  }
+}
+
+function assertListFields(
+  input: CollectionDefinition,
+  columnIds: readonly string[],
+): void {
+  const list = input.layouts.list
+  if (list !== undefined && list !== true) {
+    assertFieldIds('layouts.list.fields', list.fields, columnIds)
+  }
+  assertFieldIds(
+    'layouts.kanban.fields',
+    input.layouts.kanban?.fields,
+    columnIds,
+  )
+}
+
 function assertPageSizes(input: CollectionDefinition): void {
   const sizes = input.pageSizes
   const defaultSize = input.defaults?.pageSize
@@ -103,6 +131,7 @@ export function defineCollection<const D extends CollectionDefinition>(
     assertAction(id, action)
   }
   assertPageSizes(input)
+  assertListFields(input, columnIds)
   if (!Object.values(input.layouts).some(Boolean)) {
     fail('layouts', 'at least one layout is required')
   }

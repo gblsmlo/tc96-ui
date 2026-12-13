@@ -24,8 +24,8 @@ export interface ListRowSkeletonAnatomy {
   media?: ListRowSkeletonMedia
   /** Number of field placeholders. */
   pills?: number
-  /** Widths in pixels of the column fields, the widths of the header cells; when set they replace `pills` and draw in the row's field area. */
-  fields?: readonly number[]
+  /** Width of each column field, a class or pixels, the width of its header cell; when set they replace `pills` and draw in the row's field area. */
+  fields?: readonly { readonly className?: string; readonly width?: number }[]
 }
 
 /** Props of `ListRowSkeleton`. */
@@ -74,12 +74,12 @@ export function ListRowSkeleton({
         </ListRowBody>
         {fields === undefined ? null : (
           <ListRowTrailing aria-hidden="true">
-            <ListRowField always>
+            <ListRowField always columns>
               {skeletonKeys('field', fields.length).map((key, position) => (
                 <span
-                  className="flex"
+                  className={cn('flex shrink-0', fields[position]?.className)}
                   key={key}
-                  style={{ width: fields[position] }}
+                  style={{ width: fields[position]?.width }}
                 >
                   <Skeleton className="h-5 w-3/4 rounded-full" />
                 </span>

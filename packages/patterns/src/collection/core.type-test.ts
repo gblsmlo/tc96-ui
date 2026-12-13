@@ -452,3 +452,55 @@ export {
   unpagedChange,
   unpagedSize,
 }
+
+const listed = defineCollection({
+  key: 'k',
+  record: { type: collectionType<Request>(), key: 'id', label: 'title' },
+  layouts: { list: { fields: [{ id: 'owner', width: 'w-32' }] } },
+  columns: [{ id: 'title' }, { id: 'owner' }],
+  labels: { columns: { title: 'Title', owner: 'Owner' } },
+})
+extendCollection(listed, { change: { list: { fields: [{ id: 'owner' }] } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error layouts.list.fields takes column ids only
+defineCollection({ key: 'k', record: { type: collectionType<Request>(), key: 'id', label: 'title' }, layouts: { list: { fields: [{ id: 'nope' }] } }, columns: [{ id: 'title' }], labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.list.fields takes the column ids that stay or are added
+extendCollection(listed, { change: { list: { fields: [{ id: 'nope' }] } } })
+
+extendCollection(listed, {
+  add: { columns: [{ id: 'age' }], labels: { columns: { age: 'Age' } } },
+  change: { list: { fields: [{ id: 'age' }, { id: 'owner' }] } },
+})
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.list.fields takes the column ids that stay or are added
+extendCollection(listed, { change: { list: { fields: [{ id: 'owner' }] } }, remove: { columns: ['owner'] } })
+
+const boarded = defineCollection({
+  key: 'k',
+  record: { type: collectionType<Request>(), key: 'id', label: 'title' },
+  layouts: {
+    kanban: { groupBy: 'owner', fields: [{ id: 'owner', interactive: true }] },
+  },
+  columns: [{ id: 'title' }, { id: 'owner' }],
+  groupings: { owner: { field: 'owner', options: ['a'] } },
+  labels: {
+    columns: { title: 'Title', owner: 'Owner' },
+    groupings: { owner: 'Owner' },
+  },
+})
+extendCollection(boarded, {
+  add: { columns: [{ id: 'age' }], labels: { columns: { age: 'Age' } } },
+  change: { kanban: { fields: [{ id: 'age' }] } },
+})
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error layouts.kanban.fields takes column ids only
+defineCollection({ key: 'k', record: { type: collectionType<Request>(), key: 'id', label: 'title' }, layouts: { kanban: { groupBy: 'owner', fields: [{ id: 'nope' }] } }, columns: [{ id: 'title' }], groupings: { owner: { field: 'owner', options: ['a'] } }, labels: { columns: { title: 'Title' }, groupings: { owner: 'Owner' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.kanban.fields takes the column ids that stay or are added
+extendCollection(boarded, { change: { kanban: { fields: [{ id: 'nope' }] } } })

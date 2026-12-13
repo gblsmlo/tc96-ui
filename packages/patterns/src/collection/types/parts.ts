@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 import type { CalendarRecordRenderContext } from '../../calendar/types'
+import type { ListViewHeaderSelectProps } from '../../list-view/components/list-view-header'
 import type { CollectionCalendarViewProps } from '../composition/collection-layout-outlet'
 import type { CollectionLabelsOf } from './checks'
 import type {
@@ -57,9 +58,9 @@ export interface CollectionRecordProps<D, TOptions = undefined>
   groupBy: string | null
   /** The menu of the actions the definition offers on the row and this record passes, the same one the table draws; `null` when there is none. */
   rowMenu: ReactNode
+  /** List and kanban only: the fields of `layouts.list` or `layouts.kanban` (else every column after the title) that are visible and not the grouping, each the column's cell. In the list, each at its width, then the row menu when the definition offers row actions, placed alone in `ListRowTrailing` so they line up under the header columns; in the kanban, each a `KanbanCardField` with its label, placed in `KanbanCardBody`. */
+  fields?: ReactNode
   selected: boolean
-  /** The width in pixels of each column that sets `listSize`, the width of its header cell: a list row gives the field of that column the same width. */
-  listSizes: Readonly<Record<string, number>>
   /** Set only when the definition sets `selection`: reports one `select` change with the next selected ids. */
   onSelectedChange?: (selected: boolean) => void
   visibleColumns: readonly string[]
@@ -126,6 +127,14 @@ export type CollectionSlot =
 
 type RendererLayout = 'calendar' | 'gallery' | 'kanban' | 'list'
 
+export interface CollectionListHeader {
+  /** Lines the select-all checkbox and the title up with the row's own checkbox and leading media. */
+  readonly selection?: Pick<
+    ListViewHeaderSelectProps,
+    'inset' | 'mediaSize' | 'overlay'
+  >
+}
+
 export type CollectionPartsInput<D, TOptions = undefined> = {
   readonly cells: {
     readonly [K in CollectionColumnIds<D>]: CollectionCell<D, TOptions>
@@ -165,6 +174,16 @@ export type CollectionPartsInput<D, TOptions = undefined> = {
           : CollectionRecordRenderer<D, TOptions>
       }
     }) &
+  ('list' extends CollectionLayoutIds<D>
+    ? {
+        /**
+         * Where the list header places its select-all checkbox, or a function of the active grouping that returns it. The column titles come from `layouts.list.fields`.
+         */
+        readonly listHeader?:
+          | CollectionListHeader
+          | ((groupBy: CollectionGroupIds<D> | null) => CollectionListHeader)
+      }
+    : { readonly listHeader?: never }) &
   (undefined extends TOptions
     ? { readonly options?: TOptions }
     : { readonly options: TOptions })

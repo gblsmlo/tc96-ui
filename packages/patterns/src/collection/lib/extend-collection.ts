@@ -31,7 +31,9 @@ const changeKeys = [
   'filters',
   'groupLayouts',
   'labels',
+  'kanban',
   'layouts',
+  'list',
   'sortDirection',
   'texts',
 ]
@@ -400,6 +402,40 @@ function orderLayouts(
   return Object.fromEntries([...first, ...rest])
 }
 
+function layoutFields(
+  layouts: Plain,
+  layout: 'kanban' | 'list',
+  changeLayout: unknown,
+  removedColumns: readonly string[],
+): Plain {
+  const path = `change.${layout}`
+  const changed = recordAt(path, changeLayout)
+  assertKeys(path, changed, ['fields'])
+  if (!(layout in layouts)) {
+    if (changeLayout !== undefined) {
+      fail(path, `the definition has no ${layout} layout`)
+    }
+    return layouts
+  }
+  const current = layouts[layout]
+  const fields =
+    changed.fields === undefined
+      ? isRecord(current) && current.fields !== undefined
+        ? arrayAt(`layouts.${layout}.fields`, current.fields)
+        : undefined
+      : arrayAt(`${path}.fields`, changed.fields)
+  if (fields === undefined) return layouts
+  return {
+    ...layouts,
+    [layout]: {
+      ...(isRecord(current) ? current : {}),
+      fields: fields.filter(
+        (field) => !removedColumns.includes(plain(field).id as string),
+      ),
+    },
+  }
+}
+
 function dropRemovedDefaults(defaults: Plain, remove: Plain): Plain {
   let next = defaults
   const filters = listAt('remove.filters', remove.filters)
@@ -461,7 +497,9 @@ export function extendCollection<
     readonly change?: C
     readonly remove?: R
     readonly add?: A
-  } & NoInfer<CollectionExtendCheck<D, R, A> & CollectionChangeCheck<D, C>>,
+  } & NoInfer<
+    CollectionExtendCheck<D, R, A> & CollectionChangeCheck<D, C, R, A>
+  >,
 ): CollectionExtended<D, R, A> {
   const base: CollectionDefinition = view
   const input = plain(extension)
@@ -668,10 +706,20 @@ export function extendCollection<
   const result: Plain = {
     ...base,
     columns,
-    layouts: orderLayouts(
-      omitKeys(plain(base.layouts), removedLayouts),
-      listAt('change.layouts', change.layouts),
-      base,
+    layouts: layoutFields(
+      layoutFields(
+        orderLayouts(
+          omitKeys(plain(base.layouts), removedLayouts),
+          listAt('change.layouts', change.layouts),
+          base,
+        ),
+        'list',
+        change.list,
+        removedColumns,
+      ),
+      'kanban',
+      change.kanban,
+      removedColumns,
     ),
     labels: deepMerge(
       dropRemovedLabels(

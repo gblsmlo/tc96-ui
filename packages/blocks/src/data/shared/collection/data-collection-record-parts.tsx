@@ -193,7 +193,9 @@ export interface DataCollectionKanbanCardProps {
   /** Secondary text under the title. */
   caption: readonly string[]
   /** Fields shown on the row or card, in order. */
-  fields: readonly DataCollectionKanbanField[]
+  fields?: readonly DataCollectionKanbanField[]
+  /** Fields already drawn as `KanbanCardField`s, such as the `fields` a collection renderer receives; placed in the body after `fields`. */
+  children?: ReactNode
   /** Content rendered at the bottom. */
   footer?: ReactNode
   /** Called with the record the user opens; rows and titles open only when set. */
@@ -207,7 +209,8 @@ export interface DataCollectionKanbanCardProps {
 /** Renders the kanban card part of `DataCollection`. Takes prepared data through props; it never fetches or persists. */
 export function DataCollectionKanbanCard({
   caption,
-  fields,
+  children,
+  fields = [],
   footer,
   onOpen,
   openLabel,
@@ -233,6 +236,7 @@ export function DataCollectionKanbanCard({
             </KanbanCardFieldValue>
           </KanbanCardField>
         ))}
+        {children}
       </KanbanCardBody>
       {footer ? <KanbanCardFooter>{footer}</KanbanCardFooter> : null}
     </KanbanCard>

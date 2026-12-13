@@ -1,11 +1,17 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import type { CollectionLayoutOutlet as OutletComponent } from './collection-layout-outlet'
 
 await import('../test/dom')
 
 const { cleanup, render } = await import('@testing-library/react')
 const { CollectionProvider } = await import('../store/collection-provider')
-const { CollectionLayoutOutlet } = await import('./collection-layout-outlet')
+const { importFreshOutlet } = await import('../test/fresh-outlet')
 
+let CollectionLayoutOutlet: typeof OutletComponent
+
+beforeEach(async () => {
+  CollectionLayoutOutlet = (await importFreshOutlet()).CollectionLayoutOutlet
+})
 afterEach(cleanup)
 
 const collection = {

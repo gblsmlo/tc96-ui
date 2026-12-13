@@ -5,7 +5,7 @@ await import('../test/dom')
 const { act, cleanup, render, renderHook, waitFor } = await import(
   '@testing-library/react'
 )
-const { Screen, nextButton, records } = await import('../test/outlet-screen')
+const { Screen, records } = await import('../test/outlet-screen')
 const { useDelayedBusy } = await import('../shared/hooks/use-delayed-busy')
 
 afterEach(cleanup)

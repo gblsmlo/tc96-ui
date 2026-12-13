@@ -32,7 +32,6 @@ import {
 import {
   type ListViewColumn,
   ListViewColumnsHeader,
-  ListViewHeaderSelect,
   type ListViewHeaderSelectProps,
   listViewIconStart,
   listViewLabelStart,
