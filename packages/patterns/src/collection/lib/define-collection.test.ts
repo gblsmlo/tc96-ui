@@ -364,3 +364,46 @@ describe('defineCollection: layouts.list.fields', () => {
     ).toBe('defineCollection: layouts.list.fields: duplicate id "status"')
   })
 })
+
+describe('defineCollection: layouts.kanban.fields', () => {
+  const kanban = {
+    ...valid,
+    groupings: { status: { field: 'status', options: ['open'] } },
+  }
+
+  test('accepts fields that name columns', () => {
+    const board: CollectionDefinition = {
+      ...kanban,
+      layouts: {
+        kanban: {
+          groupBy: 'status',
+          fields: [{ id: 'status', interactive: true }],
+        },
+      },
+    }
+    expect(define(board)).toBe(board)
+  })
+
+  test('fails on an id that is not a column', () => {
+    expect(
+      messageOf({
+        ...kanban,
+        layouts: { kanban: { groupBy: 'status', fields: [{ id: 'due' }] } },
+      }),
+    ).toBe('defineCollection: layouts.kanban.fields: "due" is not a column id')
+  })
+
+  test('fails on a repeated id', () => {
+    expect(
+      messageOf({
+        ...kanban,
+        layouts: {
+          kanban: {
+            groupBy: 'status',
+            fields: [{ id: 'status' }, { id: 'status' }],
+          },
+        },
+      }),
+    ).toBe('defineCollection: layouts.kanban.fields: duplicate id "status"')
+  })
+})

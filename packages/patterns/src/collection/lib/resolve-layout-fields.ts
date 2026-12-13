@@ -42,11 +42,35 @@ export function resolveListFields(
   }
 }
 
-export function visibleListFields(
-  fields: readonly CollectionListField[],
+export interface CollectionKanbanField {
+  readonly id: string
+  readonly label: string
+  readonly interactive: boolean
+}
+
+export function resolveKanbanFields(
+  definition: CollectionDefinition,
+): readonly CollectionKanbanField[] {
+  const { columns, labels, layouts, record } = definition
+  const titleColumn =
+    columns.find((column) => column.id === record.label) ?? columns[0]
+  const entries =
+    layouts.kanban?.fields ??
+    columns
+      .filter((column) => column.id !== titleColumn?.id)
+      .map((column) => ({ id: column.id }))
+  return entries.map((field) => ({
+    id: field.id,
+    interactive: 'interactive' in field && field.interactive === true,
+    label: labels.columns[field.id] ?? field.id,
+  }))
+}
+
+export function visibleListFields<F extends { readonly id: string }>(
+  fields: readonly F[],
   visibleColumns: readonly string[],
   groupBy: string | null,
-): readonly CollectionListField[] {
+): readonly F[] {
   return fields.filter(
     ({ id }) => id !== groupBy && visibleColumns.includes(id),
   )
