@@ -356,6 +356,49 @@ defineCollection({ key: 'tasks', record: { type: collectionType<Task>(), key: 'i
 // @ts-expect-error remove.layouts: sub-records need the datatable, datagrid, list or kanban layout
 extendCollection(taskTree, { remove: { layouts: ['datatable', 'list'] } })
 
+const flatDoneTasks = defineCollection({
+  key: 'tasks',
+  record: { type: collectionType<DoneTask>(), key: 'id', label: 'title' },
+  layouts: { datatable: true, kanban: { groupBy: 'title' } },
+  groupings: { title: { field: 'title', options: ['a'] } },
+  columns: [{ id: 'title' }],
+  labels: { columns: { title: 'Title' } },
+})
+const addedTree = extendCollection(flatDoneTasks, {
+  add: {
+    subRecords: {
+      field: 'subtasks',
+      completed: 'done',
+      create: { fields: [{ id: 'title' }] },
+    },
+  },
+})
+const createAddedSubtask: CollectionAction<typeof addedTree> = {
+  type: 'createSubRecord',
+  parentId: 't1',
+  title: 'Revisar',
+  values: { done: false },
+}
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error createSubRecord exists only with record.subRecords
+const createWithoutAddedTree: CollectionAction<typeof flatDoneTasks> = { type: 'createSubRecord', parentId: 't1', title: 'Revisar' }
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error add.subRecords: the definition already has sub-records
+extendCollection(taskTree, { add: { subRecords: { field: 'subtasks' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error add.subRecords.field must name a record field that holds a list of records
+extendCollection(flatDoneTasks, { add: { subRecords: { field: 'title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error add.subRecords.completed must name a boolean record field
+extendCollection(flatDoneTasks, { add: { subRecords: { field: 'subtasks', completed: 'title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error add.subRecords.create.fields takes column ids that stay
+extendCollection(flatDoneTasks, { add: { subRecords: { field: 'subtasks', create: { fields: [{ id: 'owner' }] } } } })
+
 // biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error pageSizes needs pagination
 defineCollection({ key: 'requests', record: { type: collectionType<Request>(), key: 'id', label: 'title' }, layouts: { datatable: true }, columns: [{ id: 'title' }], pageSizes: [10, 20], labels: { columns: { title: 'Title' } } })
@@ -502,6 +545,8 @@ export {
   listChoice,
   completeSubtask,
   createSubtask,
+  createAddedSubtask,
+  createWithoutAddedTree,
   createWithoutTree,
   kanbanTree,
   listless,

@@ -25,6 +25,13 @@ import {
   tags,
   tasksByDue,
 } from './fixtures/tasks.ts'
+import { TasksScreen } from './fixtures/tasks-screen.tsx'
+import {
+  tasks2,
+  tasks2Kinds,
+  tasks2People,
+  tasks2Tags,
+} from './fixtures/tasks2.ts'
 
 const pageSize = 20
 
@@ -118,7 +125,193 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  name: 'List',
+  args: { records: tasksByDue },
+  name: 'Tasks1',
+  render: (args) => <TasksScreen {...args} />,
+}
+
+const tasks2Definition = extendCollection(tasksDefinition, {
+  add: {
+    subRecords: {
+      field: 'subtasks',
+      hideable: true,
+      completed: 'completed',
+      create: {
+        fields: [{ id: 'status' }, { id: 'priority' }, { id: 'assignees' }],
+      },
+    },
+  },
+})
+
+const [firstTree] = tasks2.filter((task) => task.subtasks?.length)
+
+export const Tasks2: Story = {
+  args: {
+    catalogs: { kinds: tasks2Kinds, people: tasks2People },
+    defaultState: { groupBy: null, layout: 'datatable' },
+    records: tasks2,
+    savedViews: [],
+    tags: tasks2Tags,
+  },
+  render: (args) => (
+    <TasksScreen
+      {...args}
+      defaultState={{
+        ...args.defaultState,
+        expandedIds: firstTree ? [firstTree.id] : [],
+      }}
+      definition={tasks2Definition}
+    />
+  ),
+}
+
+const tasks2Args = Tasks2.args
+
+const renderTasks2 = (args: Parameters<NonNullable<Story['render']>>[0]) => (
+  <TasksScreen {...args} definition={tasks2Definition} />
+)
+
+const treeTitle = firstTree?.title ?? ''
+
+const cardOf = (canvasElement: HTMLElement, title: string) => {
+  const card = within(canvasElement)
+    .getAllByRole('article')
+    .find((candidate) => within(candidate).queryByText(title) !== null)
+  if (card === undefined) throw new Error(`no card for ${title}`)
+  return card
+}
+
+const subtasksCount = (canvasElement: HTMLElement) =>
+  within(cardOf(canvasElement, treeTitle)).getByRole('button', {
+    name: tasks2Definition.texts.subRecordsOf.replace('{label}', treeTitle),
+  })
+
+export const Tasks2ListExpandsSubtasks: Story = {
+  args: { ...tasks2Args, defaultState: { groupBy: null, layout: 'list' } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const [firstSubtask] = firstTree?.subtasks ?? []
+    const toggle = await canvas.findByRole('button', {
+      name: `Expandir subtarefas de ${treeTitle}`,
+    })
+    await expect(canvas.queryByText(firstSubtask?.title ?? '')).toBeNull()
+    await userEvent.click(toggle)
+    await expect(
+      await canvas.findByText(firstSubtask?.title ?? ''),
+    ).toBeVisible()
+    await userEvent.click(
+      canvas.getByRole('button', {
+        name: `Recolher subtarefas de ${treeTitle}`,
+      }),
+    )
+    await waitFor(() =>
+      expect(canvas.queryByText(firstSubtask?.title ?? '')).toBeNull(),
+    )
+  },
+  render: renderTasks2,
+  tags: ['!dev', '!autodocs'],
+}
+
+export const Tasks2KanbanCreatesAndChecksSubtask: Story = {
+  args: { ...tasks2Args, defaultState: { groupBy: null, layout: 'kanban' } },
+  play: async ({ canvasElement }) => {
+    const total = firstTree?.subtasks?.length ?? 0
+    const done =
+      firstTree?.subtasks?.filter((task) => task.status === 'done').length ?? 0
+    await waitFor(() =>
+      expect(subtasksCount(canvasElement)).toHaveTextContent(
+        `${done}/${total}`,
+      ),
+    )
+
+    await userEvent.click(subtasksCount(canvasElement))
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Criar subtarefa' }),
+    )
+    const create = within(
+      await screen.findByRole('dialog', { name: 'Nova subtarefa' }),
+    )
+    await userEvent.type(
+      create.getByRole('textbox', { name: 'Título da subtarefa' }),
+      'Revisar o contrato de licença',
+    )
+    await userEvent.click(
+      create.getByRole('button', { name: 'Criar subtarefa' }),
+    )
+    await waitFor(() =>
+      expect(subtasksCount(canvasElement)).toHaveTextContent(
+        `${done}/${total + 1}`,
+      ),
+    )
+
+    await userEvent.click(subtasksCount(canvasElement))
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Ver subtarefas' }),
+    )
+    const view = within(await screen.findByRole('dialog', { name: treeTitle }))
+    await userEvent.click(
+      await view.findByRole('checkbox', {
+        name: 'Revisar o contrato de licença',
+      }),
+    )
+    await userEvent.click(view.getByRole('button', { name: 'Fechar' }))
+    await waitFor(() =>
+      expect(subtasksCount(canvasElement)).toHaveTextContent(
+        `${done + 1}/${total + 1}`,
+      ),
+    )
+  },
+  render: renderTasks2,
+  tags: ['!dev', '!autodocs'],
+}
+
+const statusNames = (canvasElement: HTMLElement) =>
+  within(canvasElement)
+    .queryAllByRole('combobox', { name: /^Status: / })
+    .map((field) => field.getAttribute('aria-label'))
+
+export const Tasks1FilterChangesTheRows: Story = {
+  args: { defaultState: { groupBy: null, layout: 'datatable' } },
+  play: async ({ canvasElement }) => {
+    await within(canvasElement).findAllByRole('combobox', {
+      name: /^Status: /,
+    })
+    await expect(new Set(statusNames(canvasElement)).size).toBeGreaterThan(1)
+    const menu = await openDisplayMenu(canvasElement)
+    await userEvent.click(menu.getByRole('menuitem', { name: /^Status/ }))
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'A fazer' }),
+    )
+    await closeMenu()
+    await waitFor(() =>
+      expect(new Set(statusNames(canvasElement))).toEqual(
+        new Set(['Status: A fazer']),
+      ),
+    )
+  },
+  render: (args) => <TasksScreen {...args} records={tasksByDue} />,
+  tags: ['!dev', '!autodocs'],
+}
+
+export const Tasks1EditChangesTheCell: Story = {
+  args: { defaultState: { groupBy: null, layout: 'datatable' } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const done = await canvas.findAllByRole('combobox', {
+      name: 'Status: Concluído',
+    })
+    await userEvent.click(done[0])
+    await userEvent.click(
+      await screen.findByRole('option', { name: 'A fazer' }),
+    )
+    await waitFor(() =>
+      expect(
+        canvas.queryAllByRole('combobox', { name: 'Status: Concluído' }),
+      ).toHaveLength(done.length - 1),
+    )
+  },
+  render: (args) => <TasksScreen {...args} records={tasksByDue} />,
+  tags: ['!dev', '!autodocs'],
 }
 
 export const EmptyGroupsStartClosed: Story = {
@@ -145,6 +338,7 @@ const kanbanArgs = {
 
 export const Kanban: Story = {
   args: kanbanArgs,
+  tags: ['!dev', '!autodocs'],
 }
 
 export const ListRowOmitsTheGroupedField: Story = {
@@ -243,6 +437,7 @@ export const ListHeaderKeepsTheFieldsOfTheStatusGrouping: Story = {
 
 export const Table: Story = {
   args: tableArgs,
+  tags: ['!dev', '!autodocs'],
 }
 
 export const CreateFromMenu: Story = {
@@ -531,6 +726,7 @@ export const MountsOnceInTheList: Story = {
     mode: 'list',
     recordText: firstTask.title,
   }),
+  tags: ['!dev', '!autodocs'],
 }
 
 export const MountsOnceInTheTable: Story = {
@@ -540,6 +736,7 @@ export const MountsOnceInTheTable: Story = {
     mode: 'table',
     recordText: firstTask.title,
   }),
+  tags: ['!dev', '!autodocs'],
 }
 
 export const MountsOnceInTheKanban: Story = {
@@ -549,6 +746,7 @@ export const MountsOnceInTheKanban: Story = {
     mode: 'kanban',
     recordText: firstTask.title,
   }),
+  tags: ['!dev', '!autodocs'],
 }
 
 const withUnknownColumn = extendCollection(tasksDefinition, {

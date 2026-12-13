@@ -33,9 +33,17 @@ export interface TasksTask {
   priority: TasksPriority | null
   kindId: string | null
   status: TasksStatus
+  /** Drawn only by a definition that declares `record.subRecords` on `subtasks`, as Tasks2 does. */
+  subtasks?: TasksTask[]
   tagIds: string[]
   title: string
   updatedAt: string
+}
+
+/** A task as `tasksDefinition` lists it: `completed` mirrors the Concluído status, so the sub-task count and checklist read it. `tasksRowOf` builds it. */
+export interface TasksRow extends TasksTask {
+  readonly completed: boolean
+  subtasks?: TasksRow[]
 }
 
 export interface TasksPartsOptions {

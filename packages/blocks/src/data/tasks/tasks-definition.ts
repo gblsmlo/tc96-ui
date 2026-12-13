@@ -9,7 +9,7 @@ import {
   tasksSorts,
   tasksStatuses,
 } from './options'
-import type { TasksTask } from './types'
+import type { TasksRow } from './types'
 
 const statusLabels = {
   todo: 'A fazer',
@@ -38,7 +38,7 @@ const fieldLabels = {
 export const tasksDefinition = defineCollection({
   key: 'tasks',
   record: {
-    type: collectionType<TasksTask>(),
+    type: collectionType<TasksRow>(),
     key: 'id',
     label: 'title',
   },
@@ -183,14 +183,19 @@ export const tasksDefinition = defineCollection({
     },
   },
   texts: {
+    addSubRecord: 'Adicionar subtarefa',
     clearDate: 'Limpar data',
+    collapseRecord: 'Recolher subtarefas de {label}',
     create: 'Nova tarefa',
+    createSubRecord: 'Criar subtarefa',
     display: 'Visualização',
     empty: 'Nenhuma tarefa ainda.',
     emptyColumn: 'Nenhuma tarefa nesta coluna.',
     emptyFiltered: 'Nenhuma tarefa com esses filtros.',
     errorTitle: 'Não foi possível carregar as tarefas',
+    expandRecord: 'Expandir subtarefas de {label}',
     loading: 'Carregando tarefas',
+    newSubRecord: 'Nova subtarefa',
     noDue: 'Sem prazo',
     noKind: 'Sem projeto',
     openRecord: 'Abrir tarefa: {label}',
@@ -209,6 +214,10 @@ export const tasksDefinition = defineCollection({
     },
     selectionActions: 'Ações das tarefas selecionadas',
     showAllColumns: 'Mostrar todas as colunas',
+    showSubRecords: 'Mostrar subtarefas',
+    subRecordDescription: 'Adicionar descrição…',
+    subRecordTitle: 'Título da subtarefa',
+    subRecordsOf: 'Subtarefas de {label}',
     tagPicker: {
       add: 'Adicionar tag',
       count: { one: '{count} Tag', other: '{count} Tags' },
@@ -220,6 +229,7 @@ export const tasksDefinition = defineCollection({
     toolbar: 'Controles das tarefas',
     unassigned: 'Sem responsável',
     viewList: 'Visões',
+    viewSubRecords: 'Ver subtarefas',
     visibleColumns: 'Colunas exibidas',
   },
 })
