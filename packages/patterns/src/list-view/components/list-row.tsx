@@ -38,6 +38,8 @@ export type ListRowDescriptionProps = ComponentPropsWithoutRef<'span'>
 export interface ListRowFieldProps extends ComponentPropsWithoutRef<'div'> {
   /** Shows the field below `lg`. */
   always?: boolean
+  /** Spaces its children like the `ListViewHeaderCell`s, so each one sits under its header column. */
+  columns?: boolean
 }
 export type ListRowFooterProps = ComponentPropsWithoutRef<'footer'>
 export type ListRowHeaderProps = ComponentPropsWithoutRef<'header'>
@@ -316,12 +318,14 @@ export function ListRowTrailing({
 export function ListRowField({
   always = false,
   className,
+  columns = false,
   ...props
 }: ListRowFieldProps): ReactElement {
   return (
     <PlainArea
       className={cn(
-        'shrink-0 items-center gap-4 *:leading-none',
+        'shrink-0 items-center *:leading-none',
+        columns ? 'gap-3' : 'gap-4',
         always ? 'flex' : 'hidden lg:flex',
         className,
       )}

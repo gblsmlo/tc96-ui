@@ -22,6 +22,7 @@ import { useLatestCallback } from '../../../layout-shared/hooks/use-latest-callb
 import {
   ListViewHeader,
   ListViewHeaderSelect,
+  type ListViewHeaderSelectProps,
 } from '../../../list-view/components/list-view-header'
 import {
   type CollectionRow,
@@ -86,9 +87,21 @@ import {
   CollectionLayoutOutlet,
 } from '../collection-layout-outlet'
 
+interface LooseListHeader {
+  readonly columns: readonly {
+    readonly className?: string
+    readonly id: string
+  }[]
+  readonly selection?: Pick<
+    ListViewHeaderSelectProps,
+    'inset' | 'mediaSize' | 'overlay'
+  >
+}
+
 interface LooseParts<D, TOptions> {
   cells: Readonly<Record<string, CollectionCell<D, TOptions> | undefined>>
   icons?: Readonly<Record<string, CollectionIcon | undefined>>
+  listHeader?: LooseListHeader | ((groupBy: string | null) => LooseListHeader)
   options?: TOptions
   records?: {
     readonly calendar?: ComponentType<
@@ -180,6 +193,7 @@ export function Collection<
   const {
     cells,
     icons: partIcons,
+    listHeader: listHeaderPart,
     options,
     records: recordParts,
     slots: partSlots,
@@ -754,19 +768,43 @@ export function Collection<
       : undefined
 
   const allSelected = table.getIsAllPageRowsSelected()
-  const listHeader = definition.selection ? (
-    <ListViewHeader>
-      <ListViewHeaderSelect
-        aria-label={resolved.selectAll}
-        checked={allSelected}
-        disabled={rows.length === 0}
-        indeterminate={table.getIsSomePageRowsSelected() && !allSelected}
-        onCheckedChange={(checked) =>
-          table.toggleAllPageRowsSelected(checked === true)
+  const listHeaderOf =
+    typeof listHeaderPart === 'function'
+      ? listHeaderPart(groupBy)
+      : listHeaderPart
+  const listSelection: ListViewHeaderSelectProps | undefined =
+    definition.selection
+      ? {
+          ...listHeaderOf?.selection,
+          'aria-label': resolved.selectAll,
+          checked: allSelected,
+          disabled: rows.length === 0,
+          indeterminate: table.getIsSomePageRowsSelected() && !allSelected,
+          onCheckedChange: (checked) =>
+            table.toggleAllPageRowsSelected(checked === true),
         }
-      />
-    </ListViewHeader>
-  ) : undefined
+      : undefined
+  const columnLabels = definition.labels?.columns as
+    | Readonly<Record<string, string | undefined>>
+    | undefined
+  const listColumns = listHeaderOf?.columns
+    .filter(
+      ({ id }) =>
+        id !== groupBy &&
+        (current.visibleColumns as readonly string[]).includes(id),
+    )
+    .map(({ className, id }) => ({
+      always: true,
+      ...(className === undefined ? {} : { className }),
+      id,
+      label: columnLabels?.[id] ?? id,
+    }))
+  const listHeader =
+    listColumns === undefined && listSelection ? (
+      <ListViewHeader>
+        <ListViewHeaderSelect {...listSelection} />
+      </ListViewHeader>
+    ) : undefined
 
   const emptyMessage = filtered ? resolved.emptyFiltered : resolved.empty
   const tableLayout = {
@@ -913,7 +951,13 @@ export function Collection<
                     collapsedGroupIds,
                     emptyGroupLabel: resolved.emptyGroup,
                     getGroupToggleLabel,
-                    header: listHeader,
+                    ...(listHeader === undefined ? {} : { header: listHeader }),
+                    ...(listColumns === undefined
+                      ? {}
+                      : { columns: listColumns }),
+                    ...(listColumns === undefined || listSelection === undefined
+                      ? {}
+                      : { selection: listSelection }),
                     onCollapsedGroupIdsChange: changeCollapsedGroupIds,
                   }}
                   loading={pending}

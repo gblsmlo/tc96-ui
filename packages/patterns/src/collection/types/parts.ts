@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 import type { CalendarRecordRenderContext } from '../../calendar/types'
+import type { ListViewHeaderSelectProps } from '../../list-view/components/list-view-header'
 import type { CollectionCalendarViewProps } from '../composition/collection-layout-outlet'
 import type { CollectionLabelsOf } from './checks'
 import type {
@@ -124,6 +125,22 @@ export type CollectionSlot =
 
 type RendererLayout = 'calendar' | 'gallery' | 'kanban' | 'list'
 
+export interface CollectionListHeaderColumn<D> {
+  readonly id: CollectionColumnIds<D>
+  /** Width class shared with the row field of the column. The first column without one takes the free width. */
+  readonly className?: string
+}
+
+export interface CollectionListHeader<D> {
+  /** In the order the row draws its fields, the title first. */
+  readonly columns: readonly CollectionListHeaderColumn<D>[]
+  /** Lines the select-all checkbox up with the row's own checkbox and leading media. */
+  readonly selection?: Pick<
+    ListViewHeaderSelectProps,
+    'inset' | 'mediaSize' | 'overlay'
+  >
+}
+
 export type CollectionPartsInput<D, TOptions = undefined> = {
   readonly cells: {
     readonly [K in CollectionColumnIds<D>]: CollectionCell<D, TOptions>
@@ -163,6 +180,16 @@ export type CollectionPartsInput<D, TOptions = undefined> = {
           : CollectionRecordRenderer<D, TOptions>
       }
     }) &
+  ('list' extends CollectionLayoutIds<D>
+    ? {
+        /**
+         * Column titles above the list, labeled by `labels.columns`, or a function of the active grouping that returns them. A column is drawn while it is visible and is not the active grouping, the same fields a list row drops.
+         */
+        readonly listHeader?:
+          | CollectionListHeader<D>
+          | ((groupBy: CollectionGroupIds<D> | null) => CollectionListHeader<D>)
+      }
+    : { readonly listHeader?: never }) &
   (undefined extends TOptions
     ? { readonly options?: TOptions }
     : { readonly options: TOptions })

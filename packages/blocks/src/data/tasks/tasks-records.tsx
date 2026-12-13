@@ -42,6 +42,16 @@ const listFields = [
   { Cell: TasksAssigneesCell, id: 'assignees', width: 'w-40' },
 ] as const
 
+const STATUS_MENU_SIZE = 16
+
+export const tasksListHeader = (groupBy: string | null) => ({
+  columns: [
+    { id: 'title' as const },
+    ...listFields.map(({ id, width }) => ({ className: width, id })),
+  ],
+  selection: groupBy === 'status' ? {} : { mediaSize: STATUS_MENU_SIZE },
+})
+
 const cardFields = [
   { Cell: TasksDueCell, id: 'due' },
   { Cell: TasksPriorityCell, id: 'priority' },
@@ -65,13 +75,16 @@ export function TasksListRow(props: TasksRecordProps) {
   } = props
   return (
     <ListRow data-slot="tasks-row" interactive selected={selected}>
-      {onSelectedChange ? (
+      {onSelectedChange || groupBy !== 'status' ? (
         <ListRowLeading>
-          <ListRowSelect
-            aria-label={texts.selectRecord.replace('{label}', record.title)}
-            checked={selected}
-            onCheckedChange={(checked) => onSelectedChange(checked === true)}
-          />
+          {onSelectedChange ? (
+            <ListRowSelect
+              aria-label={texts.selectRecord.replace('{label}', record.title)}
+              checked={selected}
+              onCheckedChange={(checked) => onSelectedChange(checked === true)}
+            />
+          ) : null}
+          {groupBy === 'status' ? null : <TasksStatusMenu {...props} />}
         </ListRowLeading>
       ) : null}
       <ListRowBody>
@@ -87,18 +100,13 @@ export function TasksListRow(props: TasksRecordProps) {
                   {record.title}
                 </ListRowOpenTrigger>
               }
-              leading={
-                groupBy === 'status' ? undefined : (
-                  <TasksStatusMenu {...props} />
-                )
-              }
               variant="plain"
             />
           </ListRowTitle>
         </ListRowHeader>
       </ListRowBody>
       <ListRowTrailing>
-        <ListRowField always>
+        <ListRowField always columns>
           {listFields
             .filter(({ id }) => id !== groupBy && visibleColumns.includes(id))
             .map(({ Cell, id, width }) => (
