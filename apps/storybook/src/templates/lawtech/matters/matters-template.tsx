@@ -23,7 +23,7 @@ import {
   legalParts,
 } from '@tc96/blocks/data/legal'
 import { Button } from '@tc96/primitives/button'
-import { PageMain, type RecordPreviewValue } from '@tc96/patterns'
+import { PageFrame, type RecordPreviewValue } from '@tc96/patterns'
 import { Stack } from '@tc96/primitives/stack'
 import { Text } from '@tc96/primitives/text'
 import { useState } from 'react'
@@ -96,7 +96,7 @@ export interface MattersTemplateProps {
 }
 
 /**
- * The matters page of a law office: `AppShellInsetSidebar` with the office navigation (Processos active) and a `PageMain` whose header holds the page title and a
+ * The matters page of a law office: `AppShellInsetSidebar` with the office navigation (Processos active) and a `PageFrame` whose header holds the page title and a
  * "Novo processo" action, and whose content is the `Legal` block in the `matters` context. Activating a row opens
  * `RecordPreview1` with its matter schema (Propriedades, Partes, Informações do processo, Honorários, Documentos, Registro) for that matter; the header action opens `LegalRecordDialog`. The page keeps only UI state (the
  * previewed matter and the dialog); every list, option and handler comes through props.
@@ -144,7 +144,7 @@ export function MattersTemplate({
       navigation={navigation}
       scrollArea={false}
     >
-      <PageMain
+      <PageFrame
         header={
           <Stack align="center" className="justify-between" direction="row">
             <h1>
@@ -165,7 +165,7 @@ export function MattersTemplate({
           onAction={handleAction}
           parts={mattersParts}
         />
-      </PageMain>
+      </PageFrame>
       <RecordPreview1
         {...preview}
         description={previewRecord?.description}

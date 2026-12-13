@@ -36,7 +36,7 @@ import { Button } from '@tc96/primitives/button'
 import {
   defineCollection,
   defineCollectionParts,
-  PageMain,
+  PageFrame,
   type RecordPreviewValue,
 } from '@tc96/patterns'
 import { Stack } from '@tc96/primitives/stack'
@@ -157,7 +157,7 @@ export interface EntriesTemplateProps {
 }
 
 /**
- * The entries page of a finance app (Lançamentos): `AppShellInsetSidebar` with the finance navigation and a `PageMain` whose header holds the title and the
+ * The entries page of a finance app (Lançamentos): `AppShellInsetSidebar` with the finance navigation and a `PageFrame` whose header holds the title and the
  * "Novo lançamento" action, and whose content is the summary cards and the entries list. Mounts `StatsFinance`,
  * `Finance` with the `entries` context, `RecordPreview1` with its finance schema and `FinanceRecordDialog`. The primary action opens the dialog and
  * activating a row opens the preview of that entry; the page keeps only that UI state.
@@ -199,7 +199,7 @@ export function EntriesTemplate({
       navigation={navigation}
       scrollArea={false}
     >
-      <PageMain
+      <PageFrame
         header={
           <Stack align="center" direction="row" justify="between">
             <h1 className="font-semibold text-lg">Lançamentos</h1>
@@ -232,7 +232,7 @@ export function EntriesTemplate({
             total={total}
           />
         </Stack>
-      </PageMain>
+      </PageFrame>
       <RecordPreview1
         {...preview}
         description={previewRecord?.description}

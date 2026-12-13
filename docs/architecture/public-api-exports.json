@@ -815,8 +815,8 @@
     "ScatterChartProps"
   ],
   "page": [
-    "PageMain",
-    "PageMainProps"
+    "PageFrame",
+    "PageFrameProps"
   ],
   "patterns": [
     "Achievement",
@@ -1400,8 +1400,8 @@
     "MetricWidget",
     "MetricWidgetProps",
     "ModeValueOf",
-    "PageMain",
-    "PageMainProps",
+    "PageFrame",
+    "PageFrameProps",
     "PaginatedTable",
     "PeopleProperty",
     "PeoplePropertyLabels",

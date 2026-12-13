@@ -21,7 +21,7 @@ import {
   crmLeadsDefinition,
 } from '@tc96/blocks/data/crm'
 import { Button } from '@tc96/primitives/button'
-import { PageMain, type RecordPreviewValue } from '@tc96/patterns'
+import { PageFrame, type RecordPreviewValue } from '@tc96/patterns'
 import { Stack } from '@tc96/primitives/stack'
 import { Text } from '@tc96/primitives/text'
 import { useState } from 'react'
@@ -89,7 +89,7 @@ export interface DealsTemplateProps {
 }
 
 /**
- * The deals page of a sales team: `AppShellInsetSidebar` with the CRM navigation (Negócios active) and a `PageMain` whose header holds the page title and a
+ * The deals page of a sales team: `AppShellInsetSidebar` with the CRM navigation (Negócios active) and a `PageFrame` whose header holds the page title and a
  * "Novo negócio" action, and whose content is the `Crm` block in its `leads` context (a board with one column per stage, or a table).
  * Activating a deal opens `RecordPreview1` with its task schema (Propriedades, Agenda, Registro) for it; the header action opens `RecordDialog3`. The page keeps only UI state
  * (the previewed deal and the dialog); every list, option and handler comes through props.
@@ -114,7 +114,7 @@ export function DealsTemplate({
       navigation={navigation}
       scrollArea={false}
     >
-      <PageMain
+      <PageFrame
         header={
           <Stack align="center" className="justify-between" direction="row">
             <h1>
@@ -138,7 +138,7 @@ export function DealsTemplate({
             else crm.onAction?.(action)
           }}
         />
-      </PageMain>
+      </PageFrame>
       <RecordPreview1
         {...preview}
         description={previewRecord?.description}

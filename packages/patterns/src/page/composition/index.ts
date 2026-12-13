@@ -1,1 +1,1 @@
-export * from './page-main/index'
+export * from './page-frame/index'
