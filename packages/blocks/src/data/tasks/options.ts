@@ -2,8 +2,10 @@ import type {
   TasksCreateOption,
   TasksPriority,
   TasksPriorityChoice,
+  TasksRow,
   TasksSort,
   TasksStatus,
+  TasksTask,
 } from './types'
 
 export const tasksStatuses = [
@@ -38,3 +40,12 @@ export const tasksCreateOptions = [
   'checklist',
   'from-template',
 ] as const satisfies readonly TasksCreateOption[]
+
+export function tasksRowOf(task: TasksTask): TasksRow {
+  const { subtasks, ...fields } = task
+  return {
+    ...fields,
+    completed: task.status === 'done',
+    ...(subtasks ? { subtasks: subtasks.map(tasksRowOf) } : {}),
+  }
+}

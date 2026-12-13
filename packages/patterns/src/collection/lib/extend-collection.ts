@@ -58,7 +58,15 @@ const removeKeys = [
   'views',
 ]
 const removeFlagKeys = ['create', 'savePreference', 'savedViews', 'selection']
-const addKeys = ['actions', 'columns', 'filters', 'labels', 'sorts', 'views']
+const addKeys = [
+  'actions',
+  'columns',
+  'filters',
+  'labels',
+  'sorts',
+  'subRecords',
+  'views',
+]
 const columnPatchKeys = [
   'align',
   'grow',
@@ -799,6 +807,16 @@ export function extendCollection<
         ),
         ...Object.keys(addActions),
       ],
+    }
+  }
+
+  if (add.subRecords !== undefined) {
+    if (base.record.subRecords !== undefined) {
+      fail('add.subRecords', 'the definition already has sub-records')
+    }
+    result.record = {
+      ...base.record,
+      subRecords: recordAt('add.subRecords', add.subRecords),
     }
   }
 

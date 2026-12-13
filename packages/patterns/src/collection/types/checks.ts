@@ -14,6 +14,7 @@ import type {
   CollectionLayoutIds,
   CollectionListFieldInput,
   CollectionPageSizes,
+  CollectionRecordInput,
   CollectionRecordOf,
   CollectionSortIds,
   CollectionTextsOf,
@@ -361,6 +362,7 @@ export interface CollectionAddInput {
   readonly actions?: { readonly [id: string]: CollectionActionInput }
   readonly views?: readonly string[]
   readonly labels?: Partial<CollectionLabelsInput>
+  readonly subRecords?: NonNullable<CollectionRecordInput['subRecords']>
 }
 
 type MaybeRemoved<R, K extends string> = IdsOfList<Member<R, K>>
@@ -381,6 +383,15 @@ type AddedColumns<A> = Member<A, 'columns'> extends infer C
   : never
 type AddedList<A, K extends string> = IdsOfList<Member<A, K>>
 type AddedKeys<A, K extends string> = keyof Member<A, K> & string
+type AddedSubRecordsField<A> = StringMember<Member<A, 'subRecords'>, 'field'>
+type AddedSubRecordsCompleted<A> = StringMember<
+  Member<A, 'subRecords'>,
+  'completed'
+>
+type AddedSubRecordCreateFieldIds<A> = StringMember<
+  ElementOf<Member<Member<Member<A, 'subRecords'>, 'create'>, 'fields'>>,
+  'id'
+>
 
 type RemainingFilters<D, R> = Omit<
   Member<D, 'filters'>,
@@ -410,6 +421,30 @@ export type CollectionExtendCheck<D, R, A> = Rule<
   Rule<
     Within<CollectionViewIds<D> & AddedList<A, 'views'>, never>,
     'add.views: this id already exists'
+  > &
+  Rule<
+    [AddedSubRecordsField<A>] extends [never]
+      ? true
+      : [SubRecordsField<D>] extends [never]
+        ? true
+        : false,
+    'add.subRecords: the definition already has sub-records'
+  > &
+  Rule<
+    Within<AddedSubRecordsField<A>, RecordListFields<D>>,
+    'add.subRecords.field must name a record field that holds a list of records'
+  > &
+  Rule<
+    Within<AddedSubRecordsCompleted<A>, RecordBooleanFields<D>>,
+    'add.subRecords.completed must name a boolean record field'
+  > &
+  Rule<
+    Within<
+      AddedSubRecordCreateFieldIds<A>,
+      | Exclude<CollectionColumnIds<D>, MaybeRemoved<R, 'columns'>>
+      | AddedColumns<A>
+    >,
+    'add.subRecords.create.fields takes column ids that stay'
   > &
   Rule<
     Within<
@@ -649,4 +684,6 @@ export type CollectionExtended<D, R, A> = Without<
     readonly columns: CollectionAddedColumnIds<D> | AddedColumns<A>
     readonly actions: CollectionAddedActionIds<D> | AddedKeys<A, 'actions'>
   }
-}
+} & (A extends { readonly subRecords: infer S }
+    ? { readonly record: Member<D, 'record'> & { readonly subRecords: S } }
+    : unknown)

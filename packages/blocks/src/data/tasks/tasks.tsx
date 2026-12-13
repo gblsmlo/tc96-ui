@@ -7,13 +7,17 @@ import type {
   CollectionProps,
 } from '@tc96/patterns/collection/parts'
 import { type ReactNode, useMemo } from 'react'
+import { tasksRowOf } from './options'
 import { tasksDefinition } from './tasks-definition'
 import { tasksParts } from './tasks-parts'
-import type { TasksPartsOptions, TasksTag } from './types'
+import type { TasksPartsOptions, TasksTag, TasksTask } from './types'
 
 export type TasksProps<
   D extends CollectionDefinition = typeof tasksDefinition,
-> = Omit<CollectionProps<D, TasksPartsOptions>, 'definition' | 'parts'> & {
+> = Omit<
+  CollectionProps<D, TasksPartsOptions>,
+  'definition' | 'parts' | 'records'
+> & {
   /** Overrides the default `tasksDefinition` definition, typically produced with `extendCollection`. */
   definition?: D
   /** Overrides the default `tasksParts` map, typically produced with `defineCollectionParts`. */
@@ -24,13 +28,15 @@ export type TasksProps<
   tags?: readonly TasksTag[]
   /** ISO instant Atualizada measures today against; defaults to the time of the render. */
   now?: string
+  /** The page to show. A sub-task checklist toggle reaches `onAction` as an `edit` of `status`, `done` when checked and `todo` when cleared. */
+  records: readonly TasksTask[]
 }
 
-/** The tasks as Lista, Kanban or Tabela, built on `Collection` with `tasksDefinition` and `tasksParts` by default; `tags` and `now` reach the cells through the parts options. Controlled: it never fetches, filters, sorts, pages or edits tasks. */
+/** The tasks as Lista, Kanban or Tabela, built on `Collection` with `tasksDefinition` and `tasksParts` by default; `tags` and `now` reach the cells through the parts options. With a definition extended by `add.subRecords` on `subtasks` (Tasks2), a task shows its sub-tasks. Controlled: it never fetches, filters, sorts, pages or edits tasks. */
 export function Tasks<
   const D extends CollectionDefinition = typeof tasksDefinition,
 >(props: TasksProps<D>): ReactNode {
-  const { catalogs, definition, now, parts, tags, ...rest } =
+  const { catalogs, definition, now, onAction, parts, records, tags, ...rest } =
     props as unknown as TasksProps<typeof tasksDefinition>
   const activeDefinition = definition ?? tasksDefinition
   const { noKind, unassigned } = activeDefinition.texts
@@ -53,11 +59,33 @@ export function Tasks<
     }),
     [base, now, tags],
   )
+  const rows = useMemo(() => records.map(tasksRowOf), [records])
   const mounted = {
     ...rest,
     catalogs: choiceCatalogs,
     definition: activeDefinition,
+    onAction: onAction
+      ? (action: Parameters<typeof onAction>[0]) => {
+          const edit = action as {
+            field?: string
+            id?: string
+            type: string
+            value?: unknown
+          }
+          onAction(
+            edit.type === 'edit' && edit.field === 'completed'
+              ? ({
+                  type: 'edit',
+                  id: edit.id,
+                  field: 'status',
+                  value: edit.value ? 'done' : 'todo',
+                } as typeof action)
+              : action,
+          )
+        }
+      : undefined,
     parts: mountedParts,
+    records: rows,
   } as unknown as CollectionProps<typeof tasksDefinition, TasksPartsOptions>
   return <Collection {...mounted} />
 }

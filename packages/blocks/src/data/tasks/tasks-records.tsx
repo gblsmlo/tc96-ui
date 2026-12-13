@@ -4,6 +4,7 @@ import type { CollectionRecordProps } from '@tc96/patterns/collection/parts'
 import {
   ListRow,
   ListRowBody,
+  ListRowExpandToggle,
   ListRowHeader,
   ListRowLeading,
   ListRowOpenTrigger,
@@ -25,9 +26,17 @@ type TasksRecordProps = CollectionRecordProps<
 const openLabelOf = ({ record, texts }: TasksCellProps) =>
   texts.openRecord.replace('{label}', record.title)
 
-/** Renders a task as a list row: the select box, the title that opens it and the `fields` the collection draws from `layouts.list`, each editable in place. */
+/** Renders a task as a list row: the select box, the sub-task toggle when the definition has sub-tasks, the title that opens it and the `fields` the collection draws from `layouts.list`, each editable in place. */
 export function TasksListRow(props: TasksRecordProps) {
-  const { fields, onSelectedChange, record, report, selected, texts } = props
+  const {
+    fields,
+    onSelectedChange,
+    record,
+    report,
+    selectable,
+    selected,
+    texts,
+  } = props
   return (
     <ListRow data-slot="tasks-row" interactive selected={selected}>
       {onSelectedChange ? (
@@ -35,10 +44,12 @@ export function TasksListRow(props: TasksRecordProps) {
           <ListRowSelect
             aria-label={texts.selectRecord.replace('{label}', record.title)}
             checked={selected}
+            disabled={!selectable}
             onCheckedChange={(checked) => onSelectedChange(checked === true)}
           />
         </ListRowLeading>
       ) : null}
+      <ListRowExpandToggle />
       <ListRowBody>
         <ListRowHeader>
           <ListRowTitle>
@@ -62,15 +73,16 @@ export function TasksListRow(props: TasksRecordProps) {
   )
 }
 
-/** Renders a task as a Kanban card: the title that opens it, the project as caption and the `fields` the collection draws from `layouts.kanban`, each editable in place. */
+/** Renders a task as a Kanban card: the title that opens it, the project as caption, the `fields` the collection draws from `layouts.kanban`, each editable in place, and the sub-task count in the footer when the definition has sub-tasks. */
 export function TasksKanbanCard(props: TasksRecordProps) {
-  const { catalogs, fields, record, report, visibleColumns } = props
+  const { catalogs, fields, record, report, subRecords, visibleColumns } = props
   const kind = visibleColumns.includes('kind')
     ? catalogs.kinds?.find((item) => item.id === record.kindId)
     : undefined
   return (
     <DataCollectionKanbanCard
       caption={kind ? [kind.label] : []}
+      footer={subRecords}
       onOpen={() => report({ id: record.id, type: 'open' })}
       openLabel={openLabelOf(props)}
       title={record.title}

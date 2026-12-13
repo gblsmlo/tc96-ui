@@ -1086,3 +1086,38 @@ describe('extendCollection: change.kanban', () => {
     )
   })
 })
+
+describe('extendCollection: add.subRecords', () => {
+  const subRecords = {
+    field: 'subtasks',
+    completed: 'done',
+    create: { fields: [{ id: 'status' }, { id: 'owner' }] },
+  }
+
+  test('adds the sub-records to the record and keeps the rest of it', () => {
+    const extended = extend(base, { add: { subRecords } })
+    expect(extended.record).toEqual({ ...base.record, subRecords })
+    expect(base.record).not.toHaveProperty('subRecords')
+  })
+
+  test('throws when the definition already has sub-records', () => {
+    const tree = extend(base, { add: { subRecords: { field: 'subtasks' } } })
+    expect(() =>
+      extend(tree, { add: { subRecords: { field: 'children' } } }),
+    ).toThrow(/add\.subRecords.*already has sub-records/)
+  })
+
+  test('throws when a create field is not a column that stays', () => {
+    expect(
+      messageOf({
+        add: {
+          subRecords: {
+            field: 'subtasks',
+            create: { fields: [{ id: 'age' }] },
+          },
+        },
+        remove: { columns: ['age'] },
+      }),
+    ).toMatch(/^extendCollection:.*record\.subRecords\.create\.fields/)
+  })
+})
