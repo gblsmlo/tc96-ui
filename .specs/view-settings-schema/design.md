@@ -24,7 +24,7 @@
 
 ## 1. Resumo
 
-O `ViewSettingsMenu` (`@tc96/ui/patterns`) passa a ser montado por um schema e um único valor, em vez de props que misturam definição, valor atual e handler. O consumidor escreve o schema num `schema-ui.ts` com `defineViewSettings`: só textos, ids, nomes de ícone, opções e sobrescritas por layout. Opções que dependem de dados do servidor (pessoas, tags) e o estado de carregamento entram por props do menu. O consumidor guarda o valor onde quiser (ou usa o hook `useViewSettingsState`) e recebe `onValueChange` com o valor inteiro. O pacote calcula a contagem de filtros, o "Limpar filtros", o "Redefinir" e o estado desabilitado do "Salvar preferência" (proposed).
+O `ViewSettingsMenu` (`@tc96/patterns`) passa a ser montado por um schema e um único valor, em vez de props que misturam definição, valor atual e handler. O consumidor escreve o schema num `schema-ui.ts` com `defineViewSettings`: só textos, ids, nomes de ícone, opções e sobrescritas por layout. Opções que dependem de dados do servidor (pessoas, tags) e o estado de carregamento entram por props do menu. O consumidor guarda o valor onde quiser (ou usa o hook `useViewSettingsState`) e recebe `onValueChange` com o valor inteiro. O pacote calcula a contagem de filtros, o "Limpar filtros", o "Redefinir" e o estado desabilitado do "Salvar preferência" (proposed).
 
 A API atual do `ViewSettingsMenu` ainda não foi publicada (não foi mesclada nem lançada), então ela pode ser substituída sem quebrar consumidores.
 
@@ -76,8 +76,8 @@ A API atual do `ViewSettingsMenu` ainda não foi publicada (não foi mesclada ne
 | `ViewSettingsFieldSection`, `ViewSettingsShowAllFields` | idem | `AGENTS.md` da pasta (`Map` e `Invariants`) |
 | `ViewSettingsOption`, `ViewSettingsFilter`, `ViewSettingsFilterValues` (tipos) | idem | `AGENTS.md` da pasta (`Dependents`) |
 | `MenuCheckboxItem variant="switch"` | componente `menu` do `@tc96/ui` | uso atual em `data/projects/projects-queue-toolbar.tsx:95-104` |
-| `propertyIcons`, `statusAppearance`, `priorityAppearance` (resolvem os nomes de ícone e as aparências do schema) | `@tc96/ui/lib/vocabulary` | `packages/ui/src/lib/vocabulary.ts`; regra de vocabulário no `AGENTS.md` da raiz |
-| `PropertyMetaIcon` (desenha a aparência de uma opção) | `@tc96/ui/property-meta` | uso atual em `apps/storybook/src/patterns/view-settings/view-settings-data.tsx` |
+| `propertyIcons`, `statusAppearance`, `priorityAppearance` (resolvem os nomes de ícone e as aparências do schema) | `@tc96/primitives/lib/vocabulary` | `packages/ui/src/lib/vocabulary.ts`; regra de vocabulário no `AGENTS.md` da raiz |
+| `PropertyMetaIcon` (desenha a aparência de uma opção) | `@tc96/primitives/property-meta` | uso atual em `apps/storybook/src/patterns/view-settings/view-settings-data.tsx` |
 | `CollectionToolbar` (o gatilho do menu só renderiza dentro dele) | `patterns/toolbar` | `packages/ui/src/patterns/toolbar/AGENTS.md` |
 
 ## 5. O que fornece
@@ -377,7 +377,7 @@ Todos `(proposed)`, exceto os já listados na seção 2 como existentes.
 - O schema é dado, as props são código e dado de tempo de execução. O schema só cita ícones por nome.
 - O contrato (tipos, `defineViewSettings`, funções puras, componente e hook) fica em `packages/ui`; o schema de cada tela fica no consumidor, num `schema-ui.ts` da pasta do componente.
 - As sobrescritas por layout ficam no próprio schema (`layouts`), não em código do consumidor.
-- Os nomes de ícone e as aparências se resolvem pelo vocabulário (`@tc96/ui/lib/vocabulary`).
+- Os nomes de ícone e as aparências se resolvem pelo vocabulário (`@tc96/primitives/lib/vocabulary`).
 - As migrações de valores salvos são código do consumidor, passadas a `restoreViewSettings`.
 - `ViewSettings` com filhos escritos à mão fica para o menu fora desse formato.
 - `view-settings-filter-section.tsx` e `view-settings-submenu.tsx` mantêm caminho e tipos exportados, porque o `record-group` os importa por caminho.

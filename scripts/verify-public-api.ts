@@ -1,3 +1,4 @@
+import { realpathSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import ts from 'typescript'
@@ -36,7 +37,10 @@ const sourceProgram = ts.createProgram(parsed.fileNames, parsed.options)
 const checker = sourceProgram.getTypeChecker()
 const snapshot: Record<string, string[]> = {}
 for (const [name, file] of Object.entries(modules)) {
-  const source = sourceProgram.getSourceFile(resolve(file))
+  const path = resolve(file)
+  const source =
+    sourceProgram.getSourceFile(path) ??
+    sourceProgram.getSourceFile(realpathSync(path))
   const symbol = source && checker.getSymbolAtLocation(source)
   if (!symbol) throw new Error(`No public module: ${file}`)
   const exported = checker

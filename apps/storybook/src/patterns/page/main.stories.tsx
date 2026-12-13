@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { PageMain } from '@tc96/ui/patterns'
-import { Stack } from '@tc96/ui/stack'
+import { PageMain } from '@tc96/patterns'
+import { Stack } from '@tc96/primitives/stack'
 import type { ReactNode } from 'react'
 import { expect } from 'storybook/test'
 

@@ -1,8 +1,8 @@
 import { EnvelopeSimpleIcon, TrashIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
-import { Field, FieldLabel } from '@tc96/ui/field'
-import { Input } from '@tc96/ui/input'
+import { Button } from '@tc96/primitives/button'
+import { Field, FieldLabel } from '@tc96/primitives/field'
+import { Input } from '@tc96/primitives/input'
 import {
   FlowInspector,
   FlowInspectorDetails,
@@ -12,15 +12,15 @@ import {
   type FlowInspectorTab,
   type FlowLogEntry,
   type FlowLogFilter,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import {
   Select,
   SelectItem,
   SelectPopup,
   SelectTrigger,
   SelectValue,
-} from '@tc96/ui/select'
-import { Textarea } from '@tc96/ui/textarea'
+} from '@tc96/primitives/select'
+import { Textarea } from '@tc96/primitives/textarea'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { inspectorControlArgs } from './inspector-controls.ts'

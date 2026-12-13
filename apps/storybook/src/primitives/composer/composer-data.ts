@@ -1,4 +1,4 @@
-import type { ComposerTrigger, ComposerValue } from '@tc96/ui/composer'
+import type { ComposerTrigger, ComposerValue } from '@tc96/primitives/composer'
 
 export const people: ComposerTrigger = {
   character: '@',

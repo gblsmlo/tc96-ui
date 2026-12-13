@@ -1,10 +1,10 @@
-import type { AgendaRecordPropertiesProps } from '@tc96/ui/blocks/application/record-properties/agenda'
-import type { ContactsRecordPropertiesProps } from '@tc96/ui/blocks/application/record-properties/contacts'
-import type { LeadsRecordPropertiesProps } from '@tc96/ui/blocks/application/record-properties/leads'
-import type { LegalRecordPropertiesProps } from '@tc96/ui/blocks/application/record-properties/legal'
-import type { NotesRecordPropertiesProps } from '@tc96/ui/blocks/application/record-properties/notes'
-import type { ProjectsRecordPropertiesProps } from '@tc96/ui/blocks/application/record-properties/projects'
-import type { PersonPropertyOption } from '@tc96/ui/patterns/properties/display/person/person-property'
+import type { AgendaRecordPropertiesProps } from '@tc96/blocks/application/record-properties/agenda'
+import type { ContactsRecordPropertiesProps } from '@tc96/blocks/application/record-properties/contacts'
+import type { LeadsRecordPropertiesProps } from '@tc96/blocks/application/record-properties/leads'
+import type { LegalRecordPropertiesProps } from '@tc96/blocks/application/record-properties/legal'
+import type { NotesRecordPropertiesProps } from '@tc96/blocks/application/record-properties/notes'
+import type { ProjectsRecordPropertiesProps } from '@tc96/blocks/application/record-properties/projects'
+import type { PersonPropertyOption } from '@tc96/patterns/properties/display/person/person-property'
 
 const people: readonly PersonPropertyOption[] = [
   { fallback: 'AS', label: 'Ana Souza', value: 'ana' },

@@ -3,7 +3,7 @@ import type {
   SupportRule,
   SupportSla,
   SupportTicket,
-} from '@tc96/ui/blocks/data/support'
+} from '@tc96/blocks/data/support'
 
 const sla = {
   breached: (minutes: number): SupportSla => ({
@@ -173,7 +173,7 @@ export const owners: SupportPerson[] = [
   { id: 'bianca', label: 'Bianca Torres' },
 ]
 
-import { propertyLabels } from '@tc96/ui/lib/vocabulary'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 
 export const rules: SupportRule[] = [
   {

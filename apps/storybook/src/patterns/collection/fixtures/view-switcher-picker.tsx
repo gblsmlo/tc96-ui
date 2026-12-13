@@ -5,15 +5,15 @@ import {
   StarIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
-import { MenuItem, MenuSeparator } from '@tc96/ui/menu'
+import { MenuItem, MenuSeparator } from '@tc96/primitives/menu'
 import {
   ViewSwitcherCreate,
   ViewSwitcherItem,
   ViewSwitcherItems,
   ViewSwitcherMenu,
   ViewSwitcherSearch,
-} from '@tc96/ui/patterns'
-import { Separator } from '@tc96/ui/separator'
+} from '@tc96/patterns'
+import { Separator } from '@tc96/primitives/separator'
 import { type ReactNode, useState } from 'react'
 
 export interface ViewSwitcherOption {

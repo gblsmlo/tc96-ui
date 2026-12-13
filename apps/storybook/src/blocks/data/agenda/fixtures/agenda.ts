@@ -1,4 +1,4 @@
-import type { AgendaEntry, AgendaPerson } from '@tc96/ui/blocks/data/agenda'
+import type { AgendaEntry, AgendaPerson } from '@tc96/blocks/data/agenda'
 
 export const agendaAnchor = '2026-11-25'
 export const agendaNow = '2026-11-25T13:00:00.000Z'

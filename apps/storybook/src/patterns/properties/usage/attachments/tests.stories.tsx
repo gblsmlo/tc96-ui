@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import type { AttachmentType } from '@tc96/ui/patterns'
-import { AttachmentProperty, AttachmentsProperty } from '@tc96/ui/patterns'
+import type { AttachmentType } from '@tc96/patterns'
+import { AttachmentProperty, AttachmentsProperty } from '@tc96/patterns'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import { AttachmentsCanvas } from './attachments-canvas.tsx'

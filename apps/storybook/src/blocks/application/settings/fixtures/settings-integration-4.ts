@@ -1,4 +1,4 @@
-import type { SettingsIntegration4Section } from '@tc96/ui/blocks/application/settings/integration/settings-integration-4'
+import type { SettingsIntegration4Section } from '@tc96/blocks/application/settings/integration/settings-integration-4'
 import googleCalendarLogo from '@thesvg/icons/google-calendar'
 import googleDriveLogo from '@thesvg/icons/google-drive'
 import notionLogo from '@thesvg/icons/notion'

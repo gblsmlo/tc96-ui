@@ -1,5 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
-import type { CollectionDensity, GalleryPageSize } from '@tc96/ui/patterns'
+import type { CollectionDensity, GalleryPageSize } from '@tc96/patterns'
 import { galleryPageSizes } from './gallery-data.ts'
 
 export interface GalleryControls {

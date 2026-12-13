@@ -1,7 +1,7 @@
 import type {
   SettingsPreference2Options,
   SettingsPreference2Values,
-} from '@tc96/ui/blocks/application/settings/preference/settings-preference-2'
+} from '@tc96/blocks/application/settings/preference/settings-preference-2'
 
 export interface SettingsPreference2Data {
   options: SettingsPreference2Options

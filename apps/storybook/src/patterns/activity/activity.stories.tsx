@@ -7,9 +7,9 @@ import {
   PaperclipIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
-import { Button } from '@tc96/ui/button'
-import { Checkbox } from '@tc96/ui/checkbox'
+import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
+import { Button } from '@tc96/primitives/button'
+import { Checkbox } from '@tc96/primitives/checkbox'
 import {
   Activity,
   ActivityComment,
@@ -30,8 +30,8 @@ import {
   type ActivityValue,
   defaultActivityValue,
   defineActivity,
-} from '@tc96/ui/patterns'
-import { Textarea } from '@tc96/ui/textarea'
+} from '@tc96/patterns'
+import { Textarea } from '@tc96/primitives/textarea'
 import { type ReactNode, useRef, useState } from 'react'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 

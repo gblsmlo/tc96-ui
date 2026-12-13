@@ -5,7 +5,7 @@ import {
   AssistantPanel,
   type AssistantSuggestion,
   AssistantSuggestions,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useEffect, useRef, useState } from 'react'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../../test-utils/anatomy-slot'

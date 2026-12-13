@@ -1,5 +1,5 @@
-import type { SettingsCatalog3Rule } from '@tc96/ui/blocks/application/settings/catalog/settings-catalog-3'
-import { propertyLabels } from '@tc96/ui/lib/vocabulary'
+import type { SettingsCatalog3Rule } from '@tc96/blocks/application/settings/catalog/settings-catalog-3'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 
 export const rules: SettingsCatalog3Rule[] = [
   {

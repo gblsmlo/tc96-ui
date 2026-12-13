@@ -11,7 +11,7 @@ import type {
   LegalOption,
   LegalPhase,
   LegalPublication,
-} from '@tc96/ui/blocks/data/legal'
+} from '@tc96/blocks/data/legal'
 
 import type { LegalSavedViewRecord } from './saved-views.ts'
 

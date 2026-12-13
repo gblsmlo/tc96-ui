@@ -5,7 +5,7 @@ import {
   iconFrameShapes,
   iconFrameSizes,
   iconFrameVariantNames,
-} from '@tc96/ui/icon-frame'
+} from '@tc96/primitives/icon-frame'
 import { expect, within } from 'storybook/test'
 
 const meta = {

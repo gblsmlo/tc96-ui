@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { TasksRecordDialog } from '@tc96/ui/blocks/application/record-dialog/tasks'
+import { TasksRecordDialog } from '@tc96/blocks/application/record-dialog/tasks'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
   tasksRecordDialogPeople,

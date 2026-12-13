@@ -1,7 +1,7 @@
 import type {
   CalendarEventChipTone,
   CollectionRecords,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 
 export type EventKind =
   | 'meeting'

@@ -18,7 +18,7 @@ import {
   CommandPanel,
   CommandSeparator,
   CommandShortcut,
-} from '@tc96/ui/command'
+} from '@tc96/primitives/command'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { commandControlArgs } from './command-data.ts'
 import {

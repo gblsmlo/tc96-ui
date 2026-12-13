@@ -1,4 +1,4 @@
-import type { DataGridSelectOption } from '@tc96/ui/patterns'
+import type { DataGridSelectOption } from '@tc96/patterns'
 import {
   type CollectionItem,
   collectionItems,

@@ -6,22 +6,22 @@ import type {
   FinanceRecordDialogLabels,
   FinanceRecordDialogOption,
   FinanceRecordDialogPerson,
-} from '@tc96/ui/blocks/application/record-dialog/finance'
-import { FinanceRecordDialog } from '@tc96/ui/blocks/application/record-dialog/finance'
+} from '@tc96/blocks/application/record-dialog/finance'
+import { FinanceRecordDialog } from '@tc96/blocks/application/record-dialog/finance'
 import {
   type FinanceRecordPreviewSchema,
   financeRecordPreviewSchema,
   RecordPreview1,
   type RecordPreview1Props,
-} from '@tc96/ui/blocks/application/record-preview/record-preview-1'
+} from '@tc96/blocks/application/record-preview/record-preview-1'
 import {
   AppShellInsetSidebar,
   type AppShellInsetSidebarProps,
   type ShellBreadcrumbItem,
   type ShellNavGroup,
-} from '@tc96/ui/blocks/application/shell/app-shell-inset-sidebar'
-import type { StatsFinanceSummary } from '@tc96/ui/blocks/application/stats/finance'
-import { StatsFinance } from '@tc96/ui/blocks/application/stats/finance'
+} from '@tc96/blocks/application/shell/app-shell-inset-sidebar'
+import type { StatsFinanceSummary } from '@tc96/blocks/application/stats/finance'
+import { StatsFinance } from '@tc96/blocks/application/stats/finance'
 import {
   Finance,
   type FinanceAccount,
@@ -31,15 +31,15 @@ import {
   type FinancePerson,
   financeEntriesDefinition,
   financeEntriesParts,
-} from '@tc96/ui/blocks/data/finance'
-import { Button } from '@tc96/ui/button'
+} from '@tc96/blocks/data/finance'
+import { Button } from '@tc96/primitives/button'
 import {
   defineCollection,
   defineCollectionParts,
   PageMain,
   type RecordPreviewValue,
-} from '@tc96/ui/patterns'
-import { Stack } from '@tc96/ui/stack'
+} from '@tc96/patterns'
+import { Stack } from '@tc96/primitives/stack'
 import { useState } from 'react'
 
 const navigation: ShellNavGroup[] = [

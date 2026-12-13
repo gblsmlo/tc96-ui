@@ -1,7 +1,7 @@
 import type {
   Flow3Connection,
   Flow3Step,
-} from '@tc96/ui/blocks/application/flow/flow-3'
+} from '@tc96/blocks/application/flow/flow-3'
 
 export const steps: Flow3Step[] = [
   {

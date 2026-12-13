@@ -1,0 +1,24 @@
+{
+  "name": "@tc96/patterns",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*/core": "./src/*/core.ts",
+    "./*/parts": "./src/*/parts.ts",
+    "./data-grid/hooks/*": "./src/data-grid/hooks/*.ts",
+    "./data-grid/lib/create-select-column": "./src/data-grid/lib/create-select-column.tsx",
+    "./data-grid/lib/*": "./src/data-grid/lib/*.ts",
+    "./data-grid/types": "./src/data-grid/types.ts",
+    "./data-table/data-table-aggregation": "./src/data-table/data-table-aggregation.ts",
+    "./data-table/data-table-features": "./src/data-table/data-table-features.ts",
+    "./data-table/data-table-types": "./src/data-table/data-table-types.ts",
+    "./data-table/use-data-table": "./src/data-table/use-data-table.ts",
+    "./collection/types/*": "./src/collection/types/*.ts",
+    "./rich-text-editor": "./src/rich-text-editor/index.ts",
+    "./collection-toolbar/view-settings/components": "./src/collection-toolbar/view-settings/components/index.ts",
+    "./collection-toolbar/view-switcher/components": "./src/collection-toolbar/view-switcher/components/index.ts",
+    "./record-dialog/hooks/*": "./src/record-dialog/hooks/*.ts",
+    "./*": "./src/*.tsx"
+  }
+}

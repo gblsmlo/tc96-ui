@@ -1,4 +1,4 @@
-import type { RichTextValue } from '@tc96/ui/patterns/rich-text-editor'
+import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
 
 export const launchBriefTitle = 'Briefing de lançamento: app de agendamento'
 

@@ -1,4 +1,4 @@
-import { PeopleProperty, type PeoplePropertyProps } from '@tc96/ui/patterns'
+import { PeopleProperty, type PeoplePropertyProps } from '@tc96/patterns'
 import { useState } from 'react'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import type { PeopleControls } from './people-controls.ts'

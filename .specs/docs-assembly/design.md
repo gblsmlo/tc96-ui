@@ -60,8 +60,8 @@ Cada pattern declara que parte entra em qual. Formato (proposed): um arquivo `co
 {
   "pattern": "records/preview",
   "nodes": [
-    { "id": "RecordPreview", "from": "@tc96/ui/patterns" },
-    { "id": "RecordGroup", "from": "@tc96/ui/patterns" }
+    { "id": "RecordPreview", "from": "@tc96/patterns" },
+    { "id": "RecordGroup", "from": "@tc96/patterns" }
   ],
   "edges": [
     { "parent": "RecordPreview", "child": "RecordGroup", "slot": "children", "cardinality": "many" }
@@ -70,7 +70,7 @@ Cada pattern declara que parte entra em qual. Formato (proposed): um arquivo `co
 }
 ```
 
-- `nodes`: exports do `index.ts` do pattern ou de `@tc96/ui/<component>`.
+- `nodes`: exports do `index.ts` do pattern ou de `@tc96/primitives/<component>`.
 - `edges`: `parent` aceita `child` em `slot` (`children` ou o nome de uma prop), com `cardinality` `one` ou `many`; uma aresta `provider` diz que `child` exige `parent` acima dele (proposed).
 - `reference`: id da story que mostra a montagem completa.
 
@@ -114,7 +114,7 @@ Um prompt por componente, pattern, block ou template, gerado das superfícies de
 <one sentence: what the result renders; from the component JSDoc>
 
 ## Target
-Layout tc96-mono. Imports: @tc96/ui/<component>, @tc96/ui/patterns, @tc96/utils (cn).
+Layout tc96-mono. Imports: @tc96/primitives/<component>, @tc96/patterns, @tc96/utils (cn).
 <aliases read from the consumer's components.json when present>
 
 ## Parts
@@ -126,8 +126,8 @@ Layout tc96-mono. Imports: @tc96/ui/<component>, @tc96/ui/patterns, @tc96/utils 
 ## Rules
 - Controlled: data comes through props; no fetch, filter, sort or persistence.
 - No CSS, tokens or theme; layout classes only, merged with cn.
-- Status, priority and property icons, tones and labels from @tc96/ui/lib/vocabulary.
-- Dates through @tc96/ui/helpers/date; never Intl.DateTimeFormat.
+- Status, priority and property icons, tones and labels from @tc96/primitives/lib/vocabulary.
+- Dates through @tc96/core/helpers/date; never Intl.DateTimeFormat.
 - Imports go down: blocks -> patterns -> ui -> utils.
 
 ## Reference

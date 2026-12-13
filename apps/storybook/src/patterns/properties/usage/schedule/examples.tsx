@@ -1,5 +1,5 @@
 import { ptBR } from '@daypicker/react/locale'
-import { emptyScheduleValue, ScheduleProperty } from '@tc96/ui/patterns'
+import { emptyScheduleValue, ScheduleProperty } from '@tc96/patterns'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import { scheduleToday } from './schedule-data.ts'
 import { StatefulSchedule } from './schedule-layouts.tsx'

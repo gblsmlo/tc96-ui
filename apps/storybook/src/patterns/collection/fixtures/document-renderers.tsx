@@ -5,7 +5,7 @@ import {
   PushPinIcon,
   PushPinSlashIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Card,
   CardAction,
@@ -13,15 +13,15 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@tc96/ui/card'
-import { IconFrame } from '@tc96/ui/icon-frame'
+} from '@tc96/primitives/card'
+import { IconFrame } from '@tc96/primitives/icon-frame'
 import {
   Menu,
   MenuItem,
   MenuPopup,
   MenuSeparator,
   MenuTrigger,
-} from '@tc96/ui/menu'
+} from '@tc96/primitives/menu'
 import {
   DateProperty,
   ListRow,
@@ -34,9 +34,9 @@ import {
   ListRowTrailing,
   PersonProperty,
   type PersonPropertyOption,
-} from '@tc96/ui/patterns'
-import { Separator } from '@tc96/ui/separator'
-import { Text } from '@tc96/ui/text'
+} from '@tc96/patterns'
+import { Separator } from '@tc96/primitives/separator'
+import { Text } from '@tc96/primitives/text'
 import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
 import {
   type DocumentRecord,

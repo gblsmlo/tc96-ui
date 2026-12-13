@@ -1,7 +1,7 @@
 import { ImageIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { IconFrame } from '@tc96/ui/icon-frame'
-import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
+import { Button } from '@tc96/primitives/button'
+import { IconFrame } from '@tc96/primitives/icon-frame'
+import { enVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   RecordPreviewBody,
   RecordPreviewCover,
@@ -10,7 +10,7 @@ import {
   RecordPreviewRegister,
   type RecordPreviewStatus,
   type RecordPreviewStatusLabels,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useState } from 'react'
 
 export type RecordPreviewPart = 'cover' | 'decisions' | 'frame' | 'register'

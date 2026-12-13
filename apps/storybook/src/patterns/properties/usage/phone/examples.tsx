@@ -1,4 +1,4 @@
-import { PhoneProperty } from '@tc96/ui/patterns'
+import { PhoneProperty } from '@tc96/patterns'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import { PrimaryNumberPhone, StatefulPhone } from './phone-layouts.tsx'
 

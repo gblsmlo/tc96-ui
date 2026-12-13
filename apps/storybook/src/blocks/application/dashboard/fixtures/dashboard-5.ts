@@ -6,7 +6,7 @@ import type {
   Dashboard5Metrics,
   Dashboard5Publication,
   Dashboard5Queue,
-} from '@tc96/ui/blocks/application/dashboard/dashboard-5'
+} from '@tc96/blocks/application/dashboard/dashboard-5'
 
 export const dashboard5TimeZone = 'America/Sao_Paulo'
 

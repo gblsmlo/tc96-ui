@@ -13,7 +13,7 @@
 
 ## T2. Componente e hook
 
-- Mapa de ícones da moldura em `@tc96/ui/lib/vocabulary` e a resolução de nome e de `appearance`.
+- Mapa de ícones da moldura em `@tc96/primitives/lib/vocabulary` e a resolução de nome e de `appearance`.
 - `ViewSettingsMenu` novo (design §5.3) sobre `ViewSettings`, `ViewSettingsSubmenu`, o submenu de múltipla escolha e o grupo de campos; `useViewSettingsState` (§5.4). Remove `defineViewSettingsSubmenu` e a API antiga.
 - Exports em `components/index.ts`, JSDoc em todo export e prop pública, `public-api-exports.json` regenerado, `AGENTS.md` da pasta (`Map`, `Invariants`).
 - Pronto quando: Biome, `typecheck`, `docs:check`, `boundaries:check`, `public-api:check`, `vocabulary:check` passam.

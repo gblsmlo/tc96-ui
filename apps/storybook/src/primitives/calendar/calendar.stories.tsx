@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Calendar } from '@tc96/ui/calendar'
-import { addDays } from '@tc96/ui/helpers/date'
+import { Calendar } from '@tc96/primitives/calendar'
+import { addDays } from '@tc96/core/helpers/date'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import { PickerCanvas } from './calendar-frame.tsx'
 import {

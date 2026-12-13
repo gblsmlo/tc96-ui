@@ -1,7 +1,7 @@
 import {
   defineViewSwitcher,
   type ViewSwitcherActionName,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 
 export interface ContactsViewSwitcherOptions {
   canDelete: boolean

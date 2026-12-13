@@ -10,7 +10,7 @@ import {
 import type {
   SettingsCatalog4Phase,
   SettingsCatalog4Stage,
-} from '@tc96/ui/blocks/application/settings/catalog/settings-catalog-4'
+} from '@tc96/blocks/application/settings/catalog/settings-catalog-4'
 
 export const phases: SettingsCatalog4Phase[] = [
   { id: 'aberto', label: 'Em aberto' },

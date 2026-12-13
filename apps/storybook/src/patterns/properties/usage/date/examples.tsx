@@ -1,5 +1,5 @@
 import { ptBR } from '@daypicker/react/locale'
-import { DateProperty } from '@tc96/ui/patterns'
+import { DateProperty } from '@tc96/patterns'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import { DateAndTimeBadge, StatefulDate } from './date-layouts.tsx'
 

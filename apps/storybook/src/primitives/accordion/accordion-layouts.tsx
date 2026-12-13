@@ -4,8 +4,8 @@ import {
   AccordionPanel,
   type AccordionPrimitive,
   AccordionTrigger,
-} from '@tc96/ui/accordion'
-import { Button } from '@tc96/ui/button'
+} from '@tc96/primitives/accordion'
+import { Button } from '@tc96/primitives/button'
 import type { AccordionControls } from './accordion-controls.ts'
 import {
   type AccordionItemValue,

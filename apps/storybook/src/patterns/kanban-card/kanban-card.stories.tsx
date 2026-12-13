@@ -13,7 +13,7 @@ import {
   KanbanCardHeader,
   KanbanCardOpenTrigger,
   KanbanCardTitle,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'
 import { initialDeals } from '../collection/fixtures/deals'

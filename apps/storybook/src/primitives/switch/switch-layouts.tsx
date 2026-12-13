@@ -1,6 +1,6 @@
-import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/ui/field'
-import { Label } from '@tc96/ui/label'
-import { Switch } from '@tc96/ui/switch'
+import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/primitives/field'
+import { Label } from '@tc96/primitives/label'
+import { Switch } from '@tc96/primitives/switch'
 import { useId } from 'react'
 import { type SwitchSizeName, switchSizeClasses } from './switch-variants.ts'
 

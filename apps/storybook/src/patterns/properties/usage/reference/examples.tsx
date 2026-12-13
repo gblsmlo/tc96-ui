@@ -1,4 +1,4 @@
-import { ReferenceProperty } from '@tc96/ui/patterns'
+import { ReferenceProperty } from '@tc96/patterns'
 
 export const DealRelations = () => (
   <dl className="grid grid-cols-[8rem_1fr] items-center gap-x-4 gap-y-3 text-sm">

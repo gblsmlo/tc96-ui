@@ -3,7 +3,7 @@ import {
   CalendarDotsIcon,
   CalendarIcon,
 } from '@phosphor-icons/react'
-import type { SegmentedControlSize } from '@tc96/ui/segmented-control'
+import type { SegmentedControlSize } from '@tc96/primitives/segmented-control'
 
 export const segmentedControlSizeNames = [
   'sm',

@@ -6,7 +6,7 @@ import {
   TagIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
-import { RecordDialog4 } from '@tc96/ui/blocks/application/record-dialog/record-dialog-4'
+import { RecordDialog4 } from '@tc96/blocks/application/record-dialog/record-dialog-4'
 import {
   MenuCheckboxItem,
   MenuGroup,
@@ -17,7 +17,7 @@ import {
   MenuSub,
   MenuSubPopup,
   MenuSubTrigger,
-} from '@tc96/ui/menu'
+} from '@tc96/primitives/menu'
 import {
   ActionBar,
   type ActionBarGroup,
@@ -32,21 +32,21 @@ import {
   ViewSettings,
   type ViewSettingsMode,
   ViewSettingsSection,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import {
   CollectionFrame,
   CollectionFrameBody,
   CollectionFrameFooter,
   CollectionFrameHeader,
   CollectionFrameOverlay,
-} from '@tc96/ui/patterns/collection/composition/collection-frame'
-import { CollectionLayoutOutlet } from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
-import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
+} from '@tc96/patterns/collection/composition/collection-frame'
+import { CollectionLayoutOutlet } from '@tc96/patterns/collection/composition/collection-layout-outlet'
+import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
 import {
   CollectionProvider,
   useCollectionPreferences,
-} from '@tc96/ui/patterns/collection/store/collection-provider'
-import type { CollectionPreferences } from '@tc96/ui/patterns/collection/types/collection'
+} from '@tc96/patterns/collection/store/collection-provider'
+import type { CollectionPreferences } from '@tc96/patterns/collection/types/collection'
 import { type ReactElement, useCallback, useMemo, useState } from 'react'
 import {
   createContactGridColumns,

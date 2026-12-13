@@ -1,0 +1,8 @@
+{
+  "name": "@tc96/blocks",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  }
+}

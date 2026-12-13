@@ -1,5 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
-import type { ChatsPanelVariant } from '@tc96/ui/patterns'
+import type { ChatsPanelVariant } from '@tc96/patterns'
 import {
   type ChatsPanelContentName,
   type ChatsPanelItemElementName,

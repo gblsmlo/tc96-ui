@@ -2,7 +2,7 @@ import type {
   Navbar11Section,
   Navbar11Source,
   Navbar11User,
-} from '@tc96/ui/blocks/application/navbar/navbar-11'
+} from '@tc96/blocks/application/navbar/navbar-11'
 
 export const sections: Navbar11Section[] = [
   { id: 'patterns', label: 'Padrões' },

@@ -5,8 +5,8 @@ import {
   type TeamProps,
   teamCatalogsOf,
   teamDefinition,
-} from '@tc96/ui/blocks/data/team'
-import { initialCollectionState } from '@tc96/ui/patterns/collection/core'
+} from '@tc96/blocks/data/team'
+import { initialCollectionState } from '@tc96/patterns/collection/core'
 import { useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -64,7 +64,7 @@ const meta = {
   parameters: {
     docs: {
       usage: `
-import { Team, teamCatalogsOf } from '@tc96/ui/blocks/data/team'
+import { Team, teamCatalogsOf } from '@tc96/blocks/data/team'
 
 export function TeamScreen({ members, state, onStateChange, onAction }) {
   return (

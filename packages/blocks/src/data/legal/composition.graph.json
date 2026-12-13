@@ -1,0 +1,83 @@
+{
+  "block": "data/legal",
+  "domains": ["lawtech"],
+  "nodes": [
+    {
+      "id": "Legal",
+      "from": "@tc96/blocks/data/legal"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "TextProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "PeopleProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "TagsProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/primitives/menu"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Legal",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Legal",
+      "child": "TextProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Legal",
+      "child": "PeopleProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Legal",
+      "child": "TagsProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Legal",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Legal",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Legal",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-legal--default"
+}

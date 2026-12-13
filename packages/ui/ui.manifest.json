@@ -150,10 +150,6 @@
       "origin": "coss",
       "paths": ["lib/composer-editor.ts"]
     },
-    "composer-query": {
-      "origin": "coss",
-      "paths": ["lib/composer-query.ts"]
-    },
     "context-menu": {
       "origin": "coss",
       "cssVars": {
@@ -294,10 +290,6 @@
     },
     "property-meta": {
       "origin": "own"
-    },
-    "property-tone": {
-      "origin": "own",
-      "paths": ["lib/property-tone.ts"]
     },
     "vocabulary": {
       "origin": "own",
@@ -459,7 +451,7 @@
     },
     "use-composer-editor": {
       "origin": "coss",
-      "paths": ["hooks/use-composer-editor.ts"]
+      "paths": ["lib/use-composer-editor.ts"]
     },
     "use-copy-to-clipboard": {
       "origin": "coss",

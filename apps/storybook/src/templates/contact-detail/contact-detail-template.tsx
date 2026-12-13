@@ -9,10 +9,10 @@ import {
   RadioButtonIcon,
   TagIcon,
 } from '@phosphor-icons/react'
-import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
-import { Button } from '@tc96/ui/button'
-import { formatDate, parseDayOrInstant } from '@tc96/ui/helpers/date'
-import { getInitials } from '@tc96/ui/helpers/initials'
+import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
+import { Button } from '@tc96/primitives/button'
+import { formatDate, parseDayOrInstant } from '@tc96/core/helpers/date'
+import { getInitials } from '@tc96/core/helpers/initials'
 import {
   type ActivityActionEntry,
   ActivityFeedWidget,
@@ -27,8 +27,8 @@ import {
   TagsProperty,
   TextProperty,
   type WidgetTone,
-} from '@tc96/ui/patterns'
-import { Text } from '@tc96/ui/text'
+} from '@tc96/patterns'
+import { Text } from '@tc96/primitives/text'
 import {
   type Contact,
   stageOptions as contactStageOptions,

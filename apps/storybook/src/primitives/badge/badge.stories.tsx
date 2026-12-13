@@ -1,6 +1,6 @@
 import { CheckIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Badge } from '@tc96/ui/badge'
+import { Badge } from '@tc96/primitives/badge'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import type { BadgeVariantName } from './badge-variants.ts'
 

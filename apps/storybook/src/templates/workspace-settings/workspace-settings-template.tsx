@@ -1,26 +1,26 @@
-import { Button } from '@tc96/ui/button'
-import { Input } from '@tc96/ui/input'
+import { Button } from '@tc96/primitives/button'
+import { Input } from '@tc96/primitives/input'
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from '@tc96/ui/input-group'
+} from '@tc96/primitives/input-group'
 import {
   SettingsRow,
   SettingsSection,
   SettingsSectionDescription,
   SettingsSectionHeader,
   SettingsSectionTitle,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import {
   Select,
   SelectItem,
   SelectPopup,
   SelectTrigger,
   SelectValue,
-} from '@tc96/ui/select'
-import { Switch } from '@tc96/ui/switch'
+} from '@tc96/primitives/select'
+import { Switch } from '@tc96/primitives/switch'
 import { useState } from 'react'
 
 interface SettingOption {

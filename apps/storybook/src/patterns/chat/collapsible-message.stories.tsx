@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ChatBubble } from '@tc96/ui/chat/chat-bubble'
-import { ChatCollapsibleMessage } from '@tc96/ui/chat/chat-collapsible-message'
-import { ChatMessageText } from '@tc96/ui/chat/chat-message-text'
+import { ChatBubble } from '@tc96/primitives/chat/chat-bubble'
+import { ChatCollapsibleMessage } from '@tc96/primitives/chat/chat-collapsible-message'
+import { ChatMessageText } from '@tc96/primitives/chat/chat-message-text'
 import { expect, fn, userEvent } from 'storybook/test'
 
 const longText = [

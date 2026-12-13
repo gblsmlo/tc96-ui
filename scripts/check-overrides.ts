@@ -121,7 +121,11 @@ function resolvedStyledElement(
   file: string,
   styled: Record<string, string[]>,
 ) {
-  if (specifier.startsWith('@tc96/ui/')) return undefined
+  if (
+    specifier.startsWith('@tc96/ui/') ||
+    specifier.startsWith('@tc96/primitives/')
+  )
+    return undefined
   const resolved = ts.resolveModuleName(
     specifier,
     file,
@@ -148,7 +152,9 @@ async function cossBindings(
       !ts.isStringLiteral(statement.moduleSpecifier)
     )
       continue
-    const item = statement.moduleSpecifier.text.match(/^@tc96\/ui\/(.+)$/)?.[1]
+    const item = statement.moduleSpecifier.text.match(
+      /^@tc96\/(?:ui|primitives)\/(.+)$/,
+    )?.[1]
     const bindings = statement.importClause?.namedBindings
     const element = resolvedStyledElement(
       statement.moduleSpecifier.text,

@@ -1,7 +1,7 @@
 import type {
   SettingsRolePermission1Capability,
   SettingsRolePermission1Role,
-} from '@tc96/ui/blocks/application/settings/role-permission/settings-role-permission-1'
+} from '@tc96/blocks/application/settings/role-permission/settings-role-permission-1'
 
 export const roles: SettingsRolePermission1Role[] = [
   { label: 'Administrador', value: 'admin' },

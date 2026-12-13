@@ -104,9 +104,9 @@ A contagem de callbacks é por `grep` de `on[A-Z]` no `types.ts` de cada domíni
 | `toolbar`, `view-settings`, `view-switcher`, `action-bar`, `collection-pagination` | satélites | cada pasta |
 | `surfaces/state` e os tipos de `collection-view-status` | patterns | `.specs/collection-view-status/design.md` |
 | `defineViewSettings`, `ViewSettingsMenu` | pattern `view-settings` | `.specs/view-settings-schema/design.md` |
-| `propertyIcons`, `stateLabels` e demais vocabulário | `@tc96/ui/lib/vocabulary` | `packages/ui/src/lib/vocabulary.ts` |
-| Formatação de data | `@tc96/ui/helpers/date` | `AGENTS.md` da raiz, regra de datas |
-| Componentes COSS e `Text`, `IconFrame` | `@tc96/ui/<component>` | `packages/ui/src/components` |
+| `propertyIcons`, `stateLabels` e demais vocabulário | `@tc96/primitives/lib/vocabulary` | `packages/ui/src/lib/vocabulary.ts` |
+| Formatação de data | `@tc96/core/helpers/date` | `AGENTS.md` da raiz, regra de datas |
+| Componentes COSS e `Text`, `IconFrame` | `@tc96/primitives/<component>` | `packages/ui/src/components` |
 
 Arestas novas (proposed): `blocks/data/<d>` importa `patterns/collection-view` por arquivo (ADR 0005 D3); `patterns/collection-view` importa os patterns da tabela acima por caminho. Um pattern importar outro pattern é permitido: o mesmo nível de camada passa em `scripts/check-boundaries.ts:113-114`, a matriz "Pode importar" do mapa de camadas diz o mesmo (`docs/architecture/layer-decision-map.md:135`) e a entrada `core` resolve por `packages/ui/package.json:18` (`./patterns/*/core`). Nenhum pattern importa um block (`bun run boundaries:check`).
 
@@ -124,7 +124,7 @@ O bloco abaixo é o formato desenhado em #747. #761 o congelou com as remoções
 
 Os dois blocos abaixo são o formato público de `core.ts` e de `parts.ts`; as seções 6, 7 e 9 apontam para eles e não repetem cópias parciais. O componente `CollectionView` não está nos blocos: vive em `composition/collection-view/collection-view.tsx` (seção 14.1).
 
-Compilou sem erro (`bunx tsc --noEmit --strict`, TypeScript 6.0.3 do `node_modules` do repositório) num projeto de rascunho fora do repositório, com a mesma estrutura de pastas (`packages/ui/src/patterns/...`, `packages/ui/src/blocks/data/inbox/...`, `app/`, `tests/`) e `paths` no `tsconfig.json` para `@tc96/ui/patterns/*`, `@tc96/ui/blocks/inbox` e `@tc96/ui/blocks/*`, de modo que os arquivos compilam com os mesmos especificadores de import que este documento mostra. Eram stubs, com os nomes e tipos finais mas sem corpo real: `blocks/data/inbox/types.ts`, `inbox-options.ts`, `inbox-cells.tsx` e `index.ts`; `patterns/collection-view/composition/collection-view/collection-view.tsx` (um `declare function CollectionView`); `patterns/collection/types/layout.ts` (arquivo que #749 cria; no rascunho, as duas uniões de `collection/types/collection.ts:4-11`); e `app/icons.tsx`, `app/inbox-queries.ts` e `app/viewer.ts` (`types.ts` e `inbox-options.ts` são as versões sem React para as quais este design os move: `Icon` e o import do Phosphor saem deles para `inbox-parts.tsx`); todo o resto, inclusive os quatro arquivos do Inbox da seção 11, `core.ts`, `parts.ts` e os tipos reais de `@phosphor-icons/react`, é o que compilou.
+Compilou sem erro (`bunx tsc --noEmit --strict`, TypeScript 6.0.3 do `node_modules` do repositório) num projeto de rascunho fora do repositório, com a mesma estrutura de pastas (`packages/ui/src/patterns/...`, `packages/ui/src/blocks/data/inbox/...`, `app/`, `tests/`) e `paths` no `tsconfig.json` para `@tc96/patterns/*`, `@tc96/blocks/inbox` e `@tc96/blocks/*`, de modo que os arquivos compilam com os mesmos especificadores de import que este documento mostra. Eram stubs, com os nomes e tipos finais mas sem corpo real: `blocks/data/inbox/types.ts`, `inbox-options.ts`, `inbox-cells.tsx` e `index.ts`; `patterns/collection-view/composition/collection-view/collection-view.tsx` (um `declare function CollectionView`); `patterns/collection/types/layout.ts` (arquivo que #749 cria; no rascunho, as duas uniões de `collection/types/collection.ts:4-11`); e `app/icons.tsx`, `app/inbox-queries.ts` e `app/viewer.ts` (`types.ts` e `inbox-options.ts` são as versões sem React para as quais este design os move: `Icon` e o import do Phosphor saem deles para `inbox-parts.tsx`); todo o resto, inclusive os quatro arquivos do Inbox da seção 11, `core.ts`, `parts.ts` e os tipos reais de `@phosphor-icons/react`, é o que compilou.
 
 ```text
 $ bunx tsc --noEmit --strict; echo "exit $?"
@@ -1312,7 +1312,7 @@ As colunas do exemplo são as que o Inbox tem hoje em `inbox-columns.tsx:30-96`:
 `packages/ui/src/blocks/data/inbox/inbox-view.ts`, sem React:
 
 ```ts
-import { collectionViewType, defineCollectionView } from '@tc96/ui/patterns/collection-view/core'
+import { collectionViewType, defineCollectionView } from '@tc96/patterns/collection-view/core'
 import { inboxCategories, inboxKindsByCategory } from './inbox-options'
 import type { InboxEntry } from './types'
 
@@ -1365,7 +1365,7 @@ Os textos de rótulo acima são provisórios, para o exemplo; #756 os toma de `i
 
 ```tsx
 import { CalendarDotsIcon, GavelIcon, ListChecksIcon, PulseIcon, TrayIcon } from '@phosphor-icons/react'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+import { defineCollectionParts } from '@tc96/patterns/collection-view/parts'
 import {
   InboxAreaCell,
   InboxDueCell,
@@ -1399,9 +1399,9 @@ Cada célula de `inbox-cells.tsx` é tipada `CollectionViewCell<typeof inboxView
 
 ```tsx
 import type { ReactNode } from 'react'
-import type { CollectionViewInput } from '@tc96/ui/patterns/collection-view/core'
-import { CollectionView } from '@tc96/ui/patterns/collection-view/composition/collection-view/collection-view'
-import type { CollectionViewParts, CollectionViewProps } from '@tc96/ui/patterns/collection-view/parts'
+import type { CollectionViewInput } from '@tc96/patterns/collection-view/core'
+import { CollectionView } from '@tc96/patterns/collection-view/composition/collection-view/collection-view'
+import type { CollectionViewParts, CollectionViewProps } from '@tc96/patterns/collection-view/parts'
 import { inboxParts } from './inbox-parts'
 import { inboxView } from './inbox-view'
 import type { InboxPartsOptions } from './types'
@@ -1435,14 +1435,14 @@ export function Inbox({ definition, markError, parts, slots, ...props }: InboxPr
 A tela de um consumidor (parecida com a do Lemind; `Inbox` mantém o caminho de import; a categoria "monitoramento" sai para quem não pode abrir falhas, `lemind/apps/admin/src/features/inbox/components/inbox-screen.tsx:24`, citado pelo dono, não aberto aqui). Arquivo `app/inbox-screen.tsx` no projeto de rascunho:
 
 ```tsx
-import { Inbox, inboxParts, inboxView } from '@tc96/ui/blocks/inbox'
+import { Inbox, inboxParts, inboxView } from '@tc96/blocks/inbox'
 import {
   type CollectionViewAction,
   type CollectionViewStateOf,
   extendCollectionView,
   initialCollectionViewState,
-} from '@tc96/ui/patterns/collection-view/core'
-import { defineCollectionParts } from '@tc96/ui/patterns/collection-view/parts'
+} from '@tc96/patterns/collection-view/core'
+import { defineCollectionParts } from '@tc96/patterns/collection-view/parts'
 import { useMemo, useState } from 'react'
 import { CourtIcon } from './icons'
 import { useInboxMutations, useInboxPage } from './inbox-queries'
@@ -1658,7 +1658,7 @@ Decisão do dono, 2026-12-10 (#746): "Exportar o mapa de partes". Cada pasta de 
 
 O resto do que cada pasta de domínio exporta é proposta (proposed, #756): a definição (`inboxView`, de `inbox-view.ts`, sem React), o componente (`Inbox`) e o tipo das props (`InboxProps`), `InboxPartsOptions`, os tipos de registro e de rótulos (`InboxEntry`, `InboxLabels`, ...) e os catálogos que o consumidor mapeia para os valores do servidor (`inboxCategories`, `inboxKinds`, `inboxKindsByCategory`, `inboxSorts`).
 
-Importar a definição sem React de fora da tela (proposed, #754 e #756): o barrel `@tc96/ui/blocks/inbox` também exporta `Inbox` e `inboxParts`, então um servidor ou validador de URL que quer só os dados importa o arquivo da definição. `package.json:32` mapeia `./blocks/*` só para `*/index.ts`, então #754 acrescenta `"./blocks/*-view": "./src/blocks/*-view.ts"` (no repositório, `@tc96/ui/blocks/data/inbox/inbox-view`) e a entrada equivalente no que `tc96 init` escreve (instalado, `@tc96/ui/blocks/inbox/inbox-view`).
+Importar a definição sem React de fora da tela (proposed, #754 e #756): o barrel `@tc96/blocks/inbox` também exporta `Inbox` e `inboxParts`, então um servidor ou validador de URL que quer só os dados importa o arquivo da definição. `package.json:32` mapeia `./blocks/*` só para `*/index.ts`, então #754 acrescenta `"./blocks/*-view": "./src/blocks/*-view.ts"` (no repositório, `@tc96/blocks/data/inbox/inbox-view`) e a entrada equivalente no que `tc96 init` escreve (instalado, `@tc96/blocks/inbox/inbox-view`).
 
 Verificação de nome: nenhum dos nomes novos está tomado.
 
@@ -1700,10 +1700,10 @@ Dos nomes do primeiro rascunho, só existiam `CollectionViewStatusProps`, `Colle
 
 | | Repositório | Instalado (configuração padrão tc96-mono) |
 | --- | --- | --- |
-| Domínio | `@tc96/ui/blocks/data/inbox` (`packages/ui/package.json:32` `"./blocks/*"`) | `<blocks alias>/inbox`, padrão `@tc96/ui/blocks/inbox` (`registry/src/manifest.ts:633` `withoutBlockCategory`, `:695`) |
-| Pattern | `@tc96/ui/patterns` (barrel), `@tc96/ui/patterns/collection-view/core` e `@tc96/ui/patterns/collection-view/parts` (`package.json` `"./patterns/*/core"` e a entrada nova `"./patterns/*/parts"`) | `<patterns alias>`, `<patterns alias>/collection-view/core` e `<patterns alias>/collection-view/parts` |
+| Domínio | `@tc96/blocks/data/inbox` (`packages/ui/package.json:32` `"./blocks/*"`) | `<blocks alias>/inbox`, padrão `@tc96/blocks/inbox` (`registry/src/manifest.ts:633` `withoutBlockCategory`, `:695`) |
+| Pattern | `@tc96/patterns` (barrel), `@tc96/patterns/collection-view/core` e `@tc96/patterns/collection-view/parts` (`package.json` `"./patterns/*/core"` e a entrada nova `"./patterns/*/parts"`) | `<patterns alias>`, `<patterns alias>/collection-view/core` e `<patterns alias>/collection-view/parts` |
 
-- **O import do consumidor muda? Não (proposed).** O domínio mantém a pasta, o nome do item no registry e o alias; `import { Inbox } from '@tc96/ui/blocks/inbox'` continua resolvendo. O item do registry ganha `collection-view` como dependência, e `vocabulary:check` continua cobrindo as pastas de domínio porque elas não se movem.
+- **O import do consumidor muda? Não (proposed).** O domínio mantém a pasta, o nome do item no registry e o alias; `import { Inbox } from '@tc96/blocks/inbox'` continua resolvendo. O item do registry ganha `collection-view` como dependência, e `vocabulary:check` continua cobrindo as pastas de domínio porque elas não se movem.
 - **As props de `Inbox`.** Decisão do dono, 2026-12-10 (#746): "Trocar de uma vez". As props antigas saem numa versão só, sem período deprecated; o Lemind migra junto com essa versão (consequência, #756). As props novas (proposed): `definition?`, `parts?`, `state`, `defaultState`, `onStateChange`, `onAction`, `actions` (só para ações acrescentadas), `catalogs`, `counts`, as props de página e de carga, `markError`. Saem: `categories` (decisão do dono: "Pelo remove do extend"), `columnSizes`, `icons`, `dueToneClasses`, `viewSettingsSchema`, `defineInboxViewSettings`, `inboxViewSettingsSchema` e os pares valor/callback por campo. O Lemind monta `Inbox` com `columnSizes`, `icons` e `dueToneClasses` (adicionadas no commit `29b597c7`, #744) e com `viewSettingsSchema`, `defineInboxViewSettings` e `inboxViewSettingsSchema` (adicionados no commit `18c52698`, 2026-12-06). Essa quebra pertence a #756, não a esta entrega.
 - **"Abrir uma entrada a marca como lida":** decisão do dono, 2026-12-10 (#746), "No servidor do consumidor". O pattern reporta `open`; o servidor do consumidor marca a entrada como lida. O texto de #756 é ajustado depois, com #756, não por esta entrega.
 - **Um domínio deixa de ser block na categoria `data` (proposed).** Um item de `data` é uma definição de dados sobre o pattern `collection-view` (configuração por props, portanto não é block pelo critério do próprio D1), mais um mapa de partes com as células e os renderizadores do domínio e um componente público fino que monta `CollectionView`. Não tem variações numeradas e não carrega toolbar, colunas, ações de seleção nem montagem do menu de exibição. "Block" mantém o significado de D1 nas demais categorias (auth, shell, card).

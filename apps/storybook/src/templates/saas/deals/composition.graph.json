@@ -8,23 +8,23 @@
     },
     {
       "id": "AppShellInsetSidebar",
-      "from": "@tc96/ui/blocks/application/shell/app-shell-inset-sidebar"
+      "from": "@tc96/blocks/application/shell/app-shell-inset-sidebar"
     },
     {
       "id": "PageMain",
-      "from": "@tc96/ui/patterns"
+      "from": "@tc96/patterns"
     },
     {
       "id": "Crm",
-      "from": "@tc96/ui/blocks/data/crm"
+      "from": "@tc96/blocks/data/crm"
     },
     {
       "id": "RecordPreview1",
-      "from": "@tc96/ui/blocks/application/record-preview/record-preview-1"
+      "from": "@tc96/blocks/application/record-preview/record-preview-1"
     },
     {
       "id": "RecordDialog3",
-      "from": "@tc96/ui/blocks/application/record-dialog/record-dialog-3"
+      "from": "@tc96/blocks/application/record-dialog/record-dialog-3"
     }
   ],
   "edges": [

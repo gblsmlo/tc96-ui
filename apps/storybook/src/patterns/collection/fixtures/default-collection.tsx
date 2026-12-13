@@ -5,11 +5,11 @@ import {
   RowsIcon,
   TableIcon,
 } from '@phosphor-icons/react'
-import { Card, CardDescription, CardHeader, CardTitle } from '@tc96/ui/card'
+import { Card, CardDescription, CardHeader, CardTitle } from '@tc96/primitives/card'
 import {
   createPriorityOptions,
   createStatusOptions,
-} from '@tc96/ui/lib/vocabulary'
+} from '@tc96/primitives/lib/vocabulary'
 import {
   CalendarEventChip,
   CalendarEventChipTitle,
@@ -26,8 +26,8 @@ import {
   ListRowDescription,
   ListRowTitle,
   type ViewSettingsMode,
-} from '@tc96/ui/patterns'
-import type { CollectionCalendarViewProps } from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
+} from '@tc96/patterns'
+import type { CollectionCalendarViewProps } from '@tc96/patterns/collection/composition/collection-layout-outlet'
 
 export const itemStatusOptions = createStatusOptions([
   'todo',

@@ -12,9 +12,9 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@tc96/ui/card'
-import { IconFrame } from '@tc96/ui/icon-frame'
-import { propertyIcons } from '@tc96/ui/lib/vocabulary'
+} from '@tc96/primitives/card'
+import { IconFrame } from '@tc96/primitives/icon-frame'
+import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import {
   CalendarEventChip,
   CalendarEventChipOpenTrigger,
@@ -37,8 +37,8 @@ import {
   ListRowOpenTrigger,
   ListRowTitle,
   ListRowTrailing,
-} from '@tc96/ui/patterns'
-import { Text } from '@tc96/ui/text'
+} from '@tc96/patterns'
+import { Text } from '@tc96/primitives/text'
 import { useCallback, useState } from 'react'
 import { DescriptionSegments } from './description-segments'
 import { CardCountMenu, CardField, CardMenu } from './kanban-card-parts'

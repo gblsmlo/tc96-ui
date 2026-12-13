@@ -3,7 +3,7 @@ import {
   ScheduleProperty,
   type SchedulePropertyProps,
   type ScheduleValue,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import type { ScheduleControls } from './schedule-controls.ts'

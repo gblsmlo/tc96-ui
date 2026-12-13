@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   RecordGroup,
   RecordGroupItem,
   type RecordStatus,
   RecordStatusItem,
   RecordStatusList,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useEffect, useState } from 'react'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'

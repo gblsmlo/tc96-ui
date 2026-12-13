@@ -1,10 +1,10 @@
 import { BuildingIcon, PlusIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { Card } from '@tc96/ui/card'
-import { formatAmount } from '@tc96/ui/helpers/format'
-import { AvatarStack, GalleryView, IconFrame } from '@tc96/ui/patterns'
-import { Separator } from '@tc96/ui/separator'
-import { Text } from '@tc96/ui/text'
+import { Button } from '@tc96/primitives/button'
+import { Card } from '@tc96/primitives/card'
+import { formatAmount } from '@tc96/core/helpers/format'
+import { AvatarStack, GalleryView, IconFrame } from '@tc96/patterns'
+import { Separator } from '@tc96/primitives/separator'
+import { Text } from '@tc96/primitives/text'
 import {
   type Contact,
   initialContacts,

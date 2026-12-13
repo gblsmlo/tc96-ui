@@ -10,7 +10,7 @@ import {
   KanbanColumnSelector,
   KanbanColumnSettings,
   KanbanView,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'
 import { metaComponent } from '../../test-utils/meta-component'

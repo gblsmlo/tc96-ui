@@ -130,8 +130,8 @@ async function main() {
     )
     console.log(
       result.exportsAdded.length
-        ? `Added to packages/ui/package.json exports: ${result.exportsAdded.join(', ')}.`
-        : 'packages/ui/package.json already exports every layer.',
+        ? `Added exports: ${result.exportsAdded.join(', ')}.`
+        : 'The four packages already export every layer.',
     )
     return
   }

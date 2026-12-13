@@ -18,7 +18,7 @@
 
 ## Decision
 
-Os patterns importam `Card` de `@tc96/ui/card` e não há mais `packages/elements/src/card-surface.tsx`. O raio e o realce passam a ser uma regra do tema do consumidor, no `styles.css` do exemplo.
+Os patterns importam `Card` de `@tc96/primitives/card` e não há mais `packages/elements/src/card-surface.tsx`. O raio e o realce passam a ser uma regra do tema do consumidor, no `styles.css` do exemplo.
 
 **Axis that decided it:** boundary
 

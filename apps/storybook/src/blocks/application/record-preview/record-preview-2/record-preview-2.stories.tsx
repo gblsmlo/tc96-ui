@@ -3,7 +3,7 @@ import {
   matterRecordPreviewSchema,
   RecordPreview2,
   taskRecordPreviewSchema,
-} from '@tc96/ui/blocks/application/record-preview/record-preview-2'
+} from '@tc96/blocks/application/record-preview/record-preview-2'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import {
   matterGroups,

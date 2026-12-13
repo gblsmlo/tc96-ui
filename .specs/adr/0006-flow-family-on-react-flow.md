@@ -20,7 +20,7 @@
 | O React Flow exige a folha `@xyflow/react/dist/base.css` para posicionar nós, arestas e viewport; sem ela o canvas não renderiza | documentação do React Flow 12 ("Theming", "base.css is required") |
 | O COSS publica `tabs`, `context-menu`, `progress` e `alert`, que não estão no lock; não publica `item`, `icon-tile`, `button-group`, `resizable` nem `sonner` | `curl https://coss.com/ui/r/<item>.json` em 2026-10-23; `packages/ui/coss.lock.json` |
 | O COSS `chat/*` e `composer` já estão sincronizados e só stories os usam | `packages/ui/src/chat/`, `packages/ui/src/composer.tsx`; `apps/storybook/src/ui/chat/` |
-| `IconFrame` (`@tc96/elements`) faz o papel do `icon-tile` do ReUI; `Group` (`@tc96/ui/group`) faz o do `button-group` | `packages/elements/src/icon-frame.tsx`; `packages/ui/src/group.tsx` |
+| `IconFrame` (`@tc96/elements`) faz o papel do `icon-tile` do ReUI; `Group` (`@tc96/primitives/group`) faz o do `button-group` | `packages/elements/src/icon-frame.tsx`; `packages/ui/src/group.tsx` |
 | Uma família existe quando dois ou mais patterns dividem um domínio; o item do registry mapeia nome para pasta em `patternSources` | `AGENTS.md` (raiz), "Pattern families"; `packages/registry/src/manifest.ts` |
 | Um pattern já importa outro por caminho relativo (`checklist` importa `properties/display/...`) | `packages/parttens/src/checklist/components/checklist-metadata.tsx:4` |
 | Templates instaláveis vivem em `packages/templates/src/<categoria>/<grupo>/<template>/`, importam pattern por arquivo (`@tc96/parttens/<caminho>`, exports `./*` → `./src/*.tsx`) e nunca pelo barrel | ADR 0005 D1, D3; `packages/parttens/package.json` |

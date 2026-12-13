@@ -1,6 +1,6 @@
 # 0012. Status passam por intents semânticos: ícone, tom, weight e label saem de uma fonte única
 
-- **Status:** Superseded (dono, na conversa de 2026-12-01) por [`ui-vocabulary`](../ui-vocabulary/design.md). Antes: Draft, com a proposta 2 de três escolhida pelo dono em 2026-11-28. O vocabulário entregue em `packages/ui/src/lib/vocabulary.ts` (`@tc96/ui/lib/vocabulary`) resolve o mesmo problema com sete categorias de status, estados de domínio que apontam para uma categoria e `bun run vocabulary:check`; os intents, a pasta `property-meta/` e o `meta:check` deste texto não serão feitos, e as lacunas abaixo não pedem mais decisão.
+- **Status:** Superseded (dono, na conversa de 2026-12-01) por [`ui-vocabulary`](../ui-vocabulary/design.md). Antes: Draft, com a proposta 2 de três escolhida pelo dono em 2026-11-28. O vocabulário entregue em `packages/ui/src/lib/vocabulary.ts` (`@tc96/primitives/lib/vocabulary`) resolve o mesmo problema com sete categorias de status, estados de domínio que apontam para uma categoria e `bun run vocabulary:check`; os intents, a pasta `property-meta/` e o `meta:check` deste texto não serão feitos, e as lacunas abaixo não pedem mais decisão.
 - **Date:** 2026-11-28
 - **Origin:** pedido do dono em 2026-11-28: auditar os componentes que não usam os ícones do catálogo e apresentar "3 propostas definitivas para centralizar e resolver divergências de icons com objetivo de padronizar icon, tone, weight, label independente do component consumer"; o dono escolheu a proposta de estados semânticos em duas camadas
 - **Supersedes:** none
@@ -26,7 +26,7 @@
 
 ## Decision
 
-Vamos descrever todo status por um intent semântico de um conjunto fechado em `@tc96/ui/property-meta`. O intent fixa o ícone, o tom e o weight. Cada vocabulário (workflow, execução e cada status de domínio) só associa seus valores a um intent e a um label padrão, e não escolhe ícone.
+Vamos descrever todo status por um intent semântico de um conjunto fechado em `@tc96/primitives/property-meta`. O intent fixa o ícone, o tom e o weight. Cada vocabulário (workflow, execução e cada status de domínio) só associa seus valores a um intent e a um label padrão, e não escolhe ícone.
 
 **Axis that decided it:** boundary
 
@@ -40,7 +40,7 @@ Vamos descrever todo status por um intent semântico de um conjunto fechado em `
 | D6. Label | O vocabulário guarda o label padrão em inglês. O bloco faz override parcial por `labels`, e as stories passam pt-BR. Os blocos deixam de declarar labels padrão de status e prioridade (`defaultRecordPreview{n}CatalogLabels.status`, `defaultDataPriorityLabels`, `projects-{n}/labels.ts`) e passam a usar os do vocabulário |
 | D7. Ícone do campo | O ícone do rótulo do campo vem de `propertyDisplayIcons` (`properties/core`), nunca de um import direto de Phosphor no bloco |
 | D8. Tom fora dos vocabulários | Todo tom de status vem de `propertyToneClassName`; `status-list` e `flow` deixam de escrever `text-*-foreground` à mão |
-| D9. Estrutura | `packages/ui/src/components/property-meta.tsx` vira a pasta `property-meta/`, como `menu/` e `badge/`: `index.ts` (o mesmo especificador `@tc96/ui/property-meta`), `intents.ts`, `vocabulary.ts`, `workflow-status.ts`, `execution-state.ts`, `priority.ts`, `AGENTS.md`, `TOKENS.md` e `ACCESSIBILITY.md` |
+| D9. Estrutura | `packages/ui/src/components/property-meta.tsx` vira a pasta `property-meta/`, como `menu/` e `badge/`: `index.ts` (o mesmo especificador `@tc96/primitives/property-meta`), `intents.ts`, `vocabulary.ts`, `workflow-status.ts`, `execution-state.ts`, `priority.ts`, `AGENTS.md`, `TOKENS.md` e `ACCESSIBILITY.md` |
 | D10. Garantia | `bun run meta:check` (`scripts/check-meta.ts`, dentro de `bun run check`) falha quando um arquivo de `blocks/` ou `patterns/` fora de `property-meta/` declara uma entrada com `icon` e `tone` cuja chave ou `value` é um valor de algum vocabulário de status, ou quando um `*-options.ts` de bloco importa um ícone para um status. As exceções ficam em `scripts/meta-exceptions.json`, com motivo, como em `overrides:check` |
 | D11. Storybook | O nó `UI/PropertyMeta` mostra cada intent, cada vocabulário pronto e cada escala, no padrão de seis páginas; o axe mede o contraste de cada tom nos dois temas |
 | D12. Migração | Fase 1, workflow e prioridade: record-dialog 5 e 7, projects 1 a 3, `data-priority.ts`, as fixtures `patterns/collection/fixtures/tasks.ts` e `patterns/records/dialog/project-record.ts`, `ui/select/usages.stories.tsx` e os ícones de campo de D7. Fase 2, execução: `status-list`, `flow/canvas`, `flow/inspector` e legal-8. Fase 3, domínio, um domínio por PR: finance 1 a 4, inventory 1 e 2, legal 1 a 4 e 9, marketing 1 e 2, support 1 e 2, revenue 1 a 4 e record-dialog 4 |

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Container } from '@tc96/ui/container'
+import { Container } from '@tc96/primitives/container'
 import { expect } from 'storybook/test'
 
 const sizes = ['sm', 'md', 'lg', 'xl', 'full'] as const

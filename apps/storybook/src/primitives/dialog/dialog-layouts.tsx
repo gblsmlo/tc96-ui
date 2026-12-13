@@ -1,4 +1,4 @@
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Dialog,
   DialogClose,
@@ -10,7 +10,7 @@ import {
   DialogPopup,
   DialogTitle,
   DialogTrigger,
-} from '@tc96/ui/dialog'
+} from '@tc96/primitives/dialog'
 import { type ComponentProps, useState } from 'react'
 
 export interface DialogControls {

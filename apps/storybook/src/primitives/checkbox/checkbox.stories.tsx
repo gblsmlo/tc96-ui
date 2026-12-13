@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
-import { Checkbox } from '@tc96/ui/checkbox'
-import { Form } from '@tc96/ui/form'
-import { Label } from '@tc96/ui/label'
+import { Button } from '@tc96/primitives/button'
+import { Checkbox } from '@tc96/primitives/checkbox'
+import { Form } from '@tc96/primitives/form'
+import { Label } from '@tc96/primitives/label'
 import type { FormEvent } from 'react'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import {

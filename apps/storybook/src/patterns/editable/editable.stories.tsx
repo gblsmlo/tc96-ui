@@ -10,7 +10,7 @@ import {
   EditableSubmit,
   EditableToolbar,
   EditableTrigger,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { EditableCanvas } from './editable-canvas.tsx'
 import { editableControlArgs } from './editable-controls.ts'

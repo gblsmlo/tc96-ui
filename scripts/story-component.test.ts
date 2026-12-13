@@ -10,8 +10,8 @@ import {
 } from './story-component'
 
 const stories = `import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Badge } from '@tc96/ui/badge'
-import { Button } from '@tc96/ui/button'
+import { Badge } from '@tc96/primitives/badge'
+import { Button } from '@tc96/primitives/button'
 import { StarIcon } from '@phosphor-icons/react'
 import { fn } from 'storybook/test'
 
@@ -68,7 +68,7 @@ export const UsesMeta: Story = {
 test('turns args into props on the meta component', () => {
   expect(
     storyComponent(stories, 'Default'),
-  ).toBe(`import { Button } from '@tc96/ui/button'
+  ).toBe(`import { Button } from '@tc96/primitives/button'
 
 export default function Default() {
 return <Button onClick={() => {}} size="sm" disabled variant="outline">Continue</Button>
@@ -112,7 +112,7 @@ test('falls back to the story module when the render needs meta', () => {
 
 test('formats each snippet with Biome', () => {
   const [code] = formatTsx([storyComponent(stories, 'Default') as string])
-  expect(code).toBe(`import { Button } from '@tc96/ui/button'
+  expect(code).toBe(`import { Button } from '@tc96/primitives/button'
 
 export default function Default() {
   return (
@@ -148,7 +148,7 @@ test('inlines small relative fixtures with their own imports', () => {
   const component = fixtureStory(
     {
       'data.ts': "export const label = 'Save'\nexport const unused = 1\n",
-      'demo.tsx': `import { Button } from '@tc96/ui/button'
+      'demo.tsx': `import { Button } from '@tc96/primitives/button'
 import { label } from './data'
 
 export function Demo() {
@@ -160,7 +160,7 @@ export function Demo() {
   )
   const code = component('Default') as string
 
-  expect(code).toBe(`import { Button } from '@tc96/ui/button'
+  expect(code).toBe(`import { Button } from '@tc96/primitives/button'
 
 const label = 'Save'
 
@@ -205,7 +205,7 @@ test('inlines a long fixture when the story raises the limit', () => {
 test('keeps the relative import when an inlined name collides', () => {
   const component = fixtureStory(
     {
-      'demo.tsx': `import { Button } from '@tc96/ui/button'
+      'demo.tsx': `import { Button } from '@tc96/primitives/button'
 
 const Text = Button
 
@@ -217,7 +217,7 @@ export function Demo() {
     demoStory
       .replace(
         "import { Demo } from './demo'",
-        "import { Text } from '@tc96/ui/text'\nimport { Demo } from './demo'",
+        "import { Text } from '@tc96/primitives/text'\nimport { Demo } from './demo'",
       )
       .replace('<Demo />', '<><Text /><Demo /></>'),
   )
@@ -226,7 +226,7 @@ export function Demo() {
 })
 
 const slots = `import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Group, Row } from '@tc96/ui/patterns'
+import { Group, Row } from '@tc96/patterns'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 

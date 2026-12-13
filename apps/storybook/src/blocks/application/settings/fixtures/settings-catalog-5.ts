@@ -1,9 +1,9 @@
 import type {
   SettingsCatalog5Group,
   SettingsCatalog5Status,
-} from '@tc96/ui/blocks/application/settings/catalog/settings-catalog-5'
-import { propertyToneClassName } from '@tc96/ui/lib/property-tone'
-import { type StatusCategory, statusAppearance } from '@tc96/ui/lib/vocabulary'
+} from '@tc96/blocks/application/settings/catalog/settings-catalog-5'
+import { propertyToneClassName } from '@tc96/core/property-tone'
+import { type StatusCategory, statusAppearance } from '@tc96/primitives/lib/vocabulary'
 
 export interface SettingsCatalog5Wire {
   id: string

@@ -4,8 +4,8 @@ import {
   AlertAction,
   AlertDescription,
   AlertTitle,
-} from '@tc96/ui/alert'
-import { Button } from '@tc96/ui/button'
+} from '@tc96/primitives/alert'
+import { Button } from '@tc96/primitives/button'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { AlertCanvas } from './alert-frame.tsx'
 import { type AlertVariantName, alertStatusIcons } from './alert-variants.ts'

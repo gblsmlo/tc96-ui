@@ -58,6 +58,37 @@ const uiSourcePath = (path: string) =>
   /^(hooks|lib)\//.test(path)
     ? `packages/ui/src/${path}`
     : `packages/ui/src/components/${path}`
+const coreHelpers = resolve('packages/core/src/helpers')
+const patternsRoot = resolve('packages/patterns/src')
+const blocksRoot = resolve('packages/blocks/src')
+function distributedPath(resolvedFile: string): string | undefined {
+  const under = (root: string) => {
+    const rel = relative(root, resolvedFile).replaceAll('\\', '/')
+    if (!rel || rel.startsWith('..')) return undefined
+    return rel
+  }
+  const helpers = under(coreHelpers)
+  if (helpers) return `helpers/${helpers}`
+  const coreFile = under(resolve('packages/core/src'))
+  if (coreFile && !coreFile.includes('/')) return `core/${coreFile}`
+  const patterns = under(patternsRoot)
+  if (patterns) return `patterns/${patterns}`
+  const blocks = under(blocksRoot)
+  if (blocks) return `blocks/${blocks}`
+  const viaUi = under(uiSource)
+  if (viaUi && /^(patterns|helpers|blocks)\//.test(viaUi)) return viaUi
+  return undefined
+}
+function materialize(file: string): { file: string; content: string } {
+  const content = readFileSync(file, 'utf8')
+  const match = content.match(/^export \* from '(@tc96\/core\/[^']+)'\s*$/)
+  if (!match) return { file, content }
+  const resolved = ts.resolveModuleName(match[1], file, parsed.options, ts.sys)
+    .resolvedModule?.resolvedFileName
+  if (!resolved)
+    throw new Error(`Unresolved local dependency ${file}: ${match[1]}`)
+  return { file: resolved, content: readFileSync(resolved, 'utf8') }
+}
 interface UiManifestEntry {
   paths?: string[]
   cssVars?: unknown
@@ -173,7 +204,7 @@ for (const [name, entry] of entries) {
   // ships once the item carries every file it re-exports.
   const coveredFolderBarrel = () =>
     [...seen]
-      .filter((file) => relative(uiSource, file).startsWith('patterns/'))
+      .filter((file) => distributedPath(file)?.startsWith('patterns/'))
       .map((file) => join(dirname(file), 'index.ts'))
       .find(
         (barrel) =>
@@ -195,10 +226,16 @@ for (const [name, entry] of entries) {
     const file = pending.pop() ?? usedAreaBarrel() ?? coveredFolderBarrel()
     if (!file) break
     if (seen.has(file)) continue
+    const ship = materialize(file)
+    if (ship.file !== file && seen.has(ship.file)) continue
     seen.add(file)
-    const content = await readFile(file, 'utf8')
+    seen.add(ship.file)
+    const shipped = distributedPath(ship.file)
+    if (!shipped)
+      throw new Error(`Unresolved local dependency ${file}: ${ship.file}`)
+    const content = ship.content
     sources.push({
-      path: relative(uiSource, file).replaceAll('\\', '/'),
+      path: shipped,
       type: 'registry:file',
       content,
     })
@@ -206,7 +243,11 @@ for (const [name, entry] of entries) {
       const specifier = imported.fileName
       const module = uiModule(specifier)
       if (module) components.add(uiDependency(uiOwner(module, file)))
-      if (consumerOwned(specifier)) continue
+      if (consumerOwned(specifier)) {
+        if (module === 'lib/vocabulary')
+          pending.push(resolve('packages/core/src/vocabulary.ts'))
+        continue
+      }
       if (specifier.startsWith('.') || specifier.startsWith('@tc96/')) {
         const result = ts.resolveModuleName(
           specifier,
@@ -214,12 +255,7 @@ for (const [name, entry] of entries) {
           parsed.options,
           ts.sys,
         ).resolvedModule
-        if (
-          !result ||
-          !/^(patterns|helpers|blocks)\//.test(
-            relative(uiSource, result.resolvedFileName),
-          )
-        )
+        if (!result || !distributedPath(result.resolvedFileName))
           throw new Error(`Unresolved local dependency ${file}: ${specifier}`)
         pending.push(result.resolvedFileName)
       } else {
@@ -282,7 +318,7 @@ for (const [name, entry] of Object.entries(uiManifest.items)) {
   const related = new Set<string>()
   const files = []
   for (const path of uiPaths(name)) {
-    const content = await readFile(uiSourcePath(path), 'utf8')
+    const content = materialize(uiSourcePath(path)).content
     files.push({ path: `registry/default/ui/${path}`, content })
     for (const { fileName } of ts.preProcessFile(content).importedFiles) {
       if (fileName === '@tc96/utils') continue
@@ -294,6 +330,7 @@ for (const [name, entry] of Object.entries(uiManifest.items)) {
       } else if (module) {
         const owner = uiOwner(module, path)
         if (owner !== name) related.add(uiDependency(owner))
+      } else if (fileName.startsWith('@tc96/')) {
       } else {
         const pkg = fileName.startsWith('@')
           ? fileName.split('/').slice(0, 2).join('/')

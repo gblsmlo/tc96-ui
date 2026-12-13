@@ -1,5 +1,5 @@
-import { Checkbox } from '@tc96/ui/checkbox'
-import { propertyLabels } from '@tc96/ui/lib/vocabulary'
+import { Checkbox } from '@tc96/primitives/checkbox'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   DataGridPagination,
   DataTable,
@@ -9,7 +9,7 @@ import {
   DataTableTitle,
   DataTableTitleCell,
   useDataTable,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { type ReactElement, useCallback, useMemo } from 'react'
 import { DescriptionSegments } from '../collection/fixtures/description-segments'
 import {

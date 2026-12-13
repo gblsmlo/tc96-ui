@@ -1,4 +1,4 @@
-import { SelectProperty } from '@tc96/ui/patterns'
+import { SelectProperty } from '@tc96/patterns'
 import {
   activityOptions,
   frequencyOptions,

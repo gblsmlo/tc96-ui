@@ -2,8 +2,8 @@ import {
   createPriorityOptions,
   createStatusOptions,
   enVocabularyLabels,
-} from '@tc96/ui/lib/vocabulary'
-import type { PropertyOption } from '@tc96/ui/patterns'
+} from '@tc96/primitives/lib/vocabulary'
+import type { PropertyOption } from '@tc96/patterns'
 import { z } from 'zod'
 
 export const statusOptions: PropertyOption[] = createStatusOptions(

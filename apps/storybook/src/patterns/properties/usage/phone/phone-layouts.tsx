@@ -1,4 +1,4 @@
-import { PhoneProperty, type PhonePropertyProps } from '@tc96/ui/patterns'
+import { PhoneProperty, type PhonePropertyProps } from '@tc96/patterns'
 import { useState } from 'react'
 import {
   ptBRPhoneCountries,

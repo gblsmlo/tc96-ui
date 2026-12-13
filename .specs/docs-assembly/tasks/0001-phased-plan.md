@@ -90,7 +90,7 @@ Gate: o teste acima passa no CI; `verify:public-api` atualizado.
 - Cada block ganha grafo de composição e prompt de montagem, como os patterns da Fase 2.
 - Classificar cada block por domínio (LawTech, FinTech, SaaS) e marcar o que é exemplo de montagem de um pattern.
 - Cada block exemplo cita o grafo do pattern que ele monta.
-- A aparência de status segue `ui-vocabulary` (`@tc96/ui/lib/vocabulary`), que substituiu o ADR 0012 (dono, 2026-12-01).
+- A aparência de status segue `ui-vocabulary` (`@tc96/primitives/lib/vocabulary`), que substituiu o ADR 0012 (dono, 2026-12-01).
 
 Gate: nenhum block nas páginas antigas (a checagem de formato da Fase 1 cobre `Blocks`); todo block passa `composition:check`; todo block exemplo passa `vocabulary:check` e `dates:check` sem exceção nova; cada um tem prompt de montagem gerado.
 

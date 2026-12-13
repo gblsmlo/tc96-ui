@@ -12,7 +12,7 @@
 
 ## 1. Resumo
 
-`packages/ui/src/helpers/date.ts` (`@tc96/ui/helpers/date`) passa a ser a fonte única de como uma data aparece: uma lista fechada de formatos nomeados (`dateFormats`), uma função `formatDate(valor, formato, opções)` e as variantes de intervalo e de tempo relativo. Patterns, blocks e stories escolhem um formato pelo nome e nunca montam um `Intl.DateTimeFormat` nem um `Intl.RelativeTimeFormat`. `bun run dates:check` impede que um formatador volte a ser criado fora de `helpers/`.
+`packages/ui/src/helpers/date.ts` (`@tc96/core/helpers/date`) passa a ser a fonte única de como uma data aparece: uma lista fechada de formatos nomeados (`dateFormats`), uma função `formatDate(valor, formato, opções)` e as variantes de intervalo e de tempo relativo. Patterns, blocks e stories escolhem um formato pelo nome e nunca montam um `Intl.DateTimeFormat` nem um `Intl.RelativeTimeFormat`. `bun run dates:check` impede que um formatador volte a ser criado fora de `helpers/`.
 
 O arquivo fica em `helpers/` porque não tem React, como `format.ts` para valores monetários (proposed).
 

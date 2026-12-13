@@ -1,4 +1,4 @@
-import { emptyScheduleValue, type ScheduleValue } from '@tc96/ui/patterns'
+import { emptyScheduleValue, type ScheduleValue } from '@tc96/patterns'
 
 export const scheduleToday = new Date(2026, 9, 7)
 

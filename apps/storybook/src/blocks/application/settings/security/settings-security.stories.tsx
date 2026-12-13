@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SettingsSecurity1 } from '@tc96/ui/blocks/application/settings/security/settings-security-1'
+import { SettingsSecurity1 } from '@tc96/blocks/application/settings/security/settings-security-1'
 import { fn } from 'storybook/test'
 import { privacyControls } from '../fixtures/settings-security-1.ts'
 

@@ -79,7 +79,7 @@ npx @tc96/cli add collection properties
 **4. Import from your own package.**
 
 ```tsx
-import { CollectionLayoutOutlet, TextProperty } from '@tc96/ui/patterns'
+import { CollectionLayoutOutlet, TextProperty } from '@tc96/patterns'
 ```
 
 If the repository blocks `npx`, use `bunx @tc96/cli ...` or `pnpm dlx @tc96/cli ...`. The [CLI guide](https://github.com/gblsmlo/tc96-ui/blob/main/docs/cli.md) has every option.
@@ -102,7 +102,7 @@ npx @tc96/cli add login-1
 ```
 
 ```tsx
-import { Login1 } from '@tc96/ui/blocks/auth/login-1'
+import { Login1 } from '@tc96/blocks/auth/login-1'
 ```
 
 A theme is a separate install, and a project has one:
@@ -174,7 +174,7 @@ Three rules shape every piece:
 
 - **Controlled.** Data comes in through props and events go out through callbacks. No fetching, filtering, sorting or persistence inside a pattern or block.
 - **No CSS, tokens or theme.** Only layout classes on top of the ui components. A pattern never restates the radius, border or shadow of a component, and never wraps one to change how it looks; the component is changed in `packages/ui`.
-- **One vocabulary.** Status and priority icons, tones and labels come from `@tc96/ui/lib/vocabulary`, and every date a user sees is written by `@tc96/ui/helpers/date`.
+- **One vocabulary.** Status and priority icons, tones and labels come from `@tc96/primitives/lib/vocabulary`, and every date a user sees is written by `@tc96/core/helpers/date`.
 
 These rules are enforced by scripts, all part of `bun run check`:
 

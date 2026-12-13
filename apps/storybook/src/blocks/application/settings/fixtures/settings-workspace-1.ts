@@ -1,4 +1,4 @@
-import type { SettingsWorkspace1TimeZone } from '@tc96/ui/blocks/application/settings/workspace/settings-workspace-1'
+import type { SettingsWorkspace1TimeZone } from '@tc96/blocks/application/settings/workspace/settings-workspace-1'
 
 export interface SettingsWorkspace1Workspace {
   initials: string

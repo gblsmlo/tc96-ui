@@ -15,7 +15,7 @@ import type {
   FlowStep,
   FlowStepStats,
   FlowStepType,
-} from '@tc96/ui/blocks/application/flow/flow-1'
+} from '@tc96/blocks/application/flow/flow-1'
 import type { ReactNode } from 'react'
 
 export const leadRoutingStepTypes: FlowStepType[] = [

@@ -1,7 +1,7 @@
 import type {
   Navbar10Service,
   Navbar10User,
-} from '@tc96/ui/blocks/application/navbar/navbar-10'
+} from '@tc96/blocks/application/navbar/navbar-10'
 
 export const services: Navbar10Service[] = [
   { id: 'models', label: 'Modelos' },

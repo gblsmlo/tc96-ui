@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Projects, type ProjectsProps } from '@tc96/ui/blocks/data/projects'
+import { Projects, type ProjectsProps } from '@tc96/blocks/data/projects'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
@@ -55,7 +55,7 @@ const meta = {
   parameters: {
     docs: {
       usage: `
-import { Projects } from '@tc96/ui/blocks/data/projects'
+import { Projects } from '@tc96/blocks/data/projects'
 
 export function QueueScreen({ tasks, total, state, onStateChange, onAction }) {
   return (

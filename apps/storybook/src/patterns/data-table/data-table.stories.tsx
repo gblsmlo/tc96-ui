@@ -7,7 +7,7 @@ import {
   DataTableExpandToggle,
   DataTableTitle,
   DataTableTitleCell,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { DataTableCanvas } from './data-table-canvas.tsx'
 import {
   type DataTableControls,

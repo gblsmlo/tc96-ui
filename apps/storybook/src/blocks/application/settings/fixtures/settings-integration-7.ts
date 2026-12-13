@@ -1,4 +1,4 @@
-import type { SettingsIntegration7App } from '@tc96/ui/blocks/application/settings/integration/settings-integration-7'
+import type { SettingsIntegration7App } from '@tc96/blocks/application/settings/integration/settings-integration-7'
 import cursorLogo from '@thesvg/icons/cursor'
 import googleLogo from '@thesvg/icons/google'
 import resendLogo from '@thesvg/icons/resend'

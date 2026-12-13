@@ -1,6 +1,6 @@
-import { Checkbox } from '@tc96/ui/checkbox'
-import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/ui/field'
-import { Label } from '@tc96/ui/label'
+import { Checkbox } from '@tc96/primitives/checkbox'
+import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/primitives/field'
+import { Label } from '@tc96/primitives/label'
 import { useId } from 'react'
 
 export interface CheckboxControls {

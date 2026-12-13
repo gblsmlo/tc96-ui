@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Navbar1 } from '@tc96/ui/blocks/application/navbar/navbar-1'
-import { RichTextEditor5 } from '@tc96/ui/blocks/application/rich-text-editor/rich-text-editor-5'
+import { Navbar1 } from '@tc96/blocks/application/navbar/navbar-1'
+import { RichTextEditor5 } from '@tc96/blocks/application/rich-text-editor/rich-text-editor-5'
 import { fn } from 'storybook/test'
 import {
   rolloutAuthor,

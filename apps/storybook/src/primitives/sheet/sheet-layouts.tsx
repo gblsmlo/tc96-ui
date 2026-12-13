@@ -1,5 +1,5 @@
-import { Button } from '@tc96/ui/button'
-import type { SheetSide, SheetVariant } from '@tc96/ui/sheet'
+import { Button } from '@tc96/primitives/button'
+import type { SheetSide, SheetVariant } from '@tc96/primitives/sheet'
 import {
   Sheet,
   SheetClose,
@@ -11,7 +11,7 @@ import {
   SheetPrimitive,
   SheetTitle,
   SheetTrigger,
-} from '@tc96/ui/sheet'
+} from '@tc96/primitives/sheet'
 import { type ComponentProps, useState } from 'react'
 
 export interface SheetControls {

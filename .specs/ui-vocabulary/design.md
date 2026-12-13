@@ -8,7 +8,7 @@
 
 ## 1. Resumo
 
-`packages/ui/src/lib/vocabulary.ts` (`@tc96/ui/lib/vocabulary`) é a fonte única de quatro coisas: a aparência (ícone, tom, peso) de cada categoria de status e de cada nível de prioridade, o ícone de cada tipo de propriedade, os rótulos padrão (status, prioridade, propriedades, seções de Exibição) em `pt-BR` e `en`, e os construtores de opções. Patterns, blocks e stories leem dele. Um status de domínio (Protocolado, Pago, Resolvido, uma etapa de CRM) não declara ícone nem tom: aponta para uma categoria e herda os dois. `PropertyMetaIcon` (`@tc96/ui/property-meta`) continua sendo quem desenha uma entrada.
+`packages/ui/src/lib/vocabulary.ts` (`@tc96/primitives/lib/vocabulary`) é a fonte única de quatro coisas: a aparência (ícone, tom, peso) de cada categoria de status e de cada nível de prioridade, o ícone de cada tipo de propriedade, os rótulos padrão (status, prioridade, propriedades, seções de Exibição) em `pt-BR` e `en`, e os construtores de opções. Patterns, blocks e stories leem dele. Um status de domínio (Protocolado, Pago, Resolvido, uma etapa de CRM) não declara ícone nem tom: aponta para uma categoria e herda os dois. `PropertyMetaIcon` (`@tc96/primitives/property-meta`) continua sendo quem desenha uma entrada.
 
 O vocabulário é um arquivo só (proposed): o consumidor edita um arquivo, e o `./lib/*` das exportações do pacote já o alcança, sem entrada nova em `package.json` nem em `init.ts`.
 
@@ -111,7 +111,7 @@ export type PriorityLevel = Registered<'priorityLevel', DefaultPriorityLevel>
 ```
 
 ```ts
-declare module '@tc96/ui/lib/vocabulary' {
+declare module '@tc96/primitives/lib/vocabulary' {
   interface VocabularyRegister {
     statusCategory: Exclude<DefaultStatusCategory, 'blocked'> | 'triage'
   }

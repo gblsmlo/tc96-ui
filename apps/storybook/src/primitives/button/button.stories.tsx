@@ -1,6 +1,6 @@
 import { ArrowRightIcon, PlusIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import { expect, fn } from 'storybook/test'
 
 const variants = [

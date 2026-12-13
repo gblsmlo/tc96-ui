@@ -106,7 +106,7 @@ Só o que todo bloco precisa: `renderAnchor` em `ui`, a troca nos dois grupos ex
 
 - [x] T12 [AC-3.2, AC-3.4] Criar `renderAnchor` como item próprio de `ui` (`origin: "own"`), com o tipo `RenderLink` (nome do arquivo e do export propostos) — `packages/ui/src/render-anchor.tsx` (proposed); `packages/ui/ui.manifest.json`
   - Depende de: none
-  - Pronto quando: o arquivo exporta `renderAnchor` e `RenderLink` com o `biome-ignore` de `render-link.tsx` preservado; o item está em `ui.manifest.json` com `origin: "own"`. O import `@tc96/ui/render-anchor` funciona pela regra existente `"./*": "./src/*.tsx"`, sem mudar `packages/ui/package.json`. Quem roda: sessão principal, `bun run check:coss && bun run typecheck && bunx biome check packages/ui/src/render-anchor.tsx` exit 0.
+  - Pronto quando: o arquivo exporta `renderAnchor` e `RenderLink` com o `biome-ignore` de `render-link.tsx` preservado; o item está em `ui.manifest.json` com `origin: "own"`. O import `@tc96/primitives/render-anchor` funciona pela regra existente `"./*": "./src/*.tsx"`, sem mudar `packages/ui/package.json`. Quem roda: sessão principal, `bun run check:coss && bun run typecheck && bunx biome check packages/ui/src/render-anchor.tsx` exit 0.
   - Feito no PR #441.
 - [x] T13 [P] [AC-3.4] Trocar os dois `render-link.tsx` locais pelo `renderAnchor` de `ui`; manter `ShellRenderLink` e `FlowRenderLink` como aliases do grupo — `packages/blocks/src/application/shell/shared/render-link.tsx`, `packages/blocks/src/ai-agents/flow/shared/render-link.tsx` e os tipos de cada `shared/`
   - Depende de: T12

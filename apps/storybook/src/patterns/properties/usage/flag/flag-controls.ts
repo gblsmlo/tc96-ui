@@ -1,5 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
-import type { PropertyVariant } from '@tc96/ui/patterns'
+import type { PropertyVariant } from '@tc96/patterns'
 
 export const flagVariants = ['badge', 'plain'] as const
 

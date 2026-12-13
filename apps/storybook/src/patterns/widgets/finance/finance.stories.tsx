@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   AssetList,
   AssetListItem,
@@ -15,7 +15,7 @@ import {
   TransactionList,
   TransactionListItem,
   TransactionsWidget,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component'
 import { FinanceCanvas, FinanceDashboardCanvas } from './finance-canvas.tsx'

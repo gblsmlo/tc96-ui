@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
-import { Popover, PopoverPopup, PopoverTrigger } from '@tc96/ui/popover'
+import { Button } from '@tc96/primitives/button'
+import { Popover, PopoverPopup, PopoverTrigger } from '@tc96/primitives/popover'
 import { IconSlot, Slot } from '../../test-utils/anatomy-slot'
 import { DatePickerCanvas } from './date-picker-frame.tsx'
 import { popupLabels } from './date-picker-layouts.tsx'

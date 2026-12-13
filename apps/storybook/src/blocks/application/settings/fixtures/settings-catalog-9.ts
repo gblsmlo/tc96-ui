@@ -1,4 +1,4 @@
-import type { SettingsCatalog9Category } from '@tc96/ui/blocks/application/settings/catalog/settings-catalog-9'
+import type { SettingsCatalog9Category } from '@tc96/blocks/application/settings/catalog/settings-catalog-9'
 
 export const settingsCatalog9Categories: SettingsCatalog9Category[] = [
   {

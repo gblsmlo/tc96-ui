@@ -1,5 +1,5 @@
 import { ArrowsOutSimpleIcon, GitBranchIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   PersonProperty,
   RecordDialog,
@@ -13,7 +13,7 @@ import {
   RichTextEditor,
   SelectProperty,
   TextProperty,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { type ReactNode, useState } from 'react'
 import { sleep } from '../../test-utils/sleep'
 import { ptBRPropertyLabels } from '../properties/properties-labels.ts'

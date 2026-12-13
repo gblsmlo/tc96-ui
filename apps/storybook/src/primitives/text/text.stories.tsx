@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Text, textSizes } from '@tc96/ui/text'
+import { Text, textSizes } from '@tc96/primitives/text'
 import { expect, within } from 'storybook/test'
 import {
   textFamilyNames,

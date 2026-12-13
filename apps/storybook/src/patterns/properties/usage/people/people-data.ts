@@ -1,4 +1,4 @@
-import type { PersonPropertyOption } from '@tc96/ui/patterns'
+import type { PersonPropertyOption } from '@tc96/patterns'
 
 export const peopleOptions: PersonPropertyOption[] = [
   { label: 'Bruno Lima', supportingLabel: 'Vendas', value: 'person-1' },

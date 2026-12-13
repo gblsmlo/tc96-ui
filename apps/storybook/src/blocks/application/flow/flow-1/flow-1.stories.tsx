@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Flow1 } from '@tc96/ui/blocks/application/flow/flow-1'
+import { Flow1 } from '@tc96/blocks/application/flow/flow-1'
 import { fn } from 'storybook/test'
 import { withAppShell } from '../../../../templates/fixtures/app-shell'
 import {

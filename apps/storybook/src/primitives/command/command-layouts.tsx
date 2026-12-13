@@ -3,7 +3,7 @@ import {
   ArrowElbowDownLeftIcon,
   ArrowUpIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Command,
   CommandCollection,
@@ -21,8 +21,8 @@ import {
   CommandPanel,
   CommandSeparator,
   CommandShortcut,
-} from '@tc96/ui/command'
-import { Kbd, KbdGroup } from '@tc96/ui/kbd'
+} from '@tc96/primitives/command'
+import { Kbd, KbdGroup } from '@tc96/primitives/kbd'
 import { Fragment, type ReactNode, useEffect, useState } from 'react'
 import {
   type CommandControls,

@@ -1,6 +1,6 @@
 import { ArrowElbowDownLeftIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { Kbd, KbdGroup } from '@tc96/ui/kbd'
+import { Button } from '@tc96/primitives/button'
+import { Kbd, KbdGroup } from '@tc96/primitives/kbd'
 
 interface ComposedKbdProps {
   icon?: boolean

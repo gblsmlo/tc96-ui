@@ -3,7 +3,7 @@ import {
   PaperPlaneRightIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
-import { propertyLabels } from '@tc96/ui/lib/vocabulary'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   ActionBar,
   type CollectionDensity,
@@ -12,7 +12,7 @@ import {
   type DataGridCellValueChange,
   type DataGridColumnDef,
   useDataGrid,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { type ReactElement, useCallback, useMemo, useState } from 'react'
 import { createDataGridColumns } from '../collection/fixtures/task-fields'
 import { useTasks } from '../collection/fixtures/task-renderers'

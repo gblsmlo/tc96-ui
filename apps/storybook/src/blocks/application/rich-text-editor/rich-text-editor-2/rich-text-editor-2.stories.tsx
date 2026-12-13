@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Navbar1 } from '@tc96/ui/blocks/application/navbar/navbar-1'
-import { RichTextEditor2 } from '@tc96/ui/blocks/application/rich-text-editor/rich-text-editor-2'
+import { Navbar1 } from '@tc96/blocks/application/navbar/navbar-1'
+import { RichTextEditor2 } from '@tc96/blocks/application/rich-text-editor/rich-text-editor-2'
 import { fn } from 'storybook/test'
 import {
   breadcrumbs,

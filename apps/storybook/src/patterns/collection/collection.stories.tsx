@@ -5,13 +5,13 @@ import {
   SignpostIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   propertyIcons,
   propertyLabels,
   statusLabels,
-} from '@tc96/ui/lib/vocabulary'
-import { MenuItem } from '@tc96/ui/menu'
+} from '@tc96/primitives/lib/vocabulary'
+import { MenuItem } from '@tc96/primitives/menu'
 import {
   Collection,
   type CollectionGroup,
@@ -35,7 +35,7 @@ import {
   ViewSwitcherItem,
   ViewSwitcherItems,
   ViewSwitcherMenu,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import {
   CollectionFrame,
   CollectionFrameBody,
@@ -43,22 +43,22 @@ import {
   CollectionFrameHeader,
   type CollectionFrameHeight,
   CollectionFrameOverlay,
-} from '@tc96/ui/patterns/collection/composition/collection-frame'
+} from '@tc96/patterns/collection/composition/collection-frame'
 import {
   type CollectionDataTableViewProps,
   type CollectionKanbanCardMove,
   type CollectionKanbanColumnState,
   CollectionLayoutOutlet,
-} from '@tc96/ui/patterns/collection/composition/collection-layout-outlet'
-import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
+} from '@tc96/patterns/collection/composition/collection-layout-outlet'
+import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
 import {
   CollectionProvider,
   useCollectionPreferences,
-} from '@tc96/ui/patterns/collection/store/collection-provider'
+} from '@tc96/patterns/collection/store/collection-provider'
 import type {
   CollectionPreferences,
   CollectionPreferencesChangeDetails,
-} from '@tc96/ui/patterns/collection/types/collection'
+} from '@tc96/patterns/collection/types/collection'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'

@@ -4,7 +4,7 @@ import type {
   FinanceRecordDialogCategoryOption,
   FinanceRecordDialogOption,
   FinanceRecordDialogPerson,
-} from '@tc96/ui/blocks/application/record-dialog/finance'
+} from '@tc96/blocks/application/record-dialog/finance'
 
 export const lawtechAccounts: readonly FinanceRecordDialogAccount[] = [
   { id: 'itau', isDefault: true, label: 'Itaú PJ', type: 'bank' },

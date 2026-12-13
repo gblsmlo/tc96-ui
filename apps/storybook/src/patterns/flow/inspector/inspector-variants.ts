@@ -1,4 +1,4 @@
-import type { FlowInspectorTab, FlowRunStatus } from '@tc96/ui/patterns'
+import type { FlowInspectorTab, FlowRunStatus } from '@tc96/patterns'
 
 export const inspectorTabNames = [
   'build',

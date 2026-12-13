@@ -2,7 +2,7 @@ import {
   type KanbanCardMove,
   type KanbanColumnData,
   KanbanView,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useEffect, useState } from 'react'
 import { sleep } from '../../test-utils/sleep'
 import {

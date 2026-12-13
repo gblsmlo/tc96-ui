@@ -1,0 +1,22 @@
+{
+  "pattern": "page",
+  "nodes": [
+    {
+      "id": "PageMain",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Stack",
+      "from": "@tc96/primitives/stack"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "PageMain",
+      "child": "Stack",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-page-main--header-content-footer"
+}

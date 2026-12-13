@@ -1,4 +1,4 @@
-import type { SettingsIntegration1Endpoint } from '@tc96/ui/blocks/application/settings/integration/settings-integration-1'
+import type { SettingsIntegration1Endpoint } from '@tc96/blocks/application/settings/integration/settings-integration-1'
 
 export const endpoints: SettingsIntegration1Endpoint[] = [
   {

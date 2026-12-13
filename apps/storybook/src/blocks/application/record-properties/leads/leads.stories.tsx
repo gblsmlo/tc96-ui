@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { LeadsRecordProperties } from '@tc96/ui/blocks/application/record-properties/leads'
+import { LeadsRecordProperties } from '@tc96/blocks/application/record-properties/leads'
 import { fn } from 'storybook/test'
 import { leadsRecordProperties } from '../fixtures/domains.ts'
 

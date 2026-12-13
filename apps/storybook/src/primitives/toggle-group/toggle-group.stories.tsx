@@ -3,7 +3,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   ToggleGroupSeparator,
-} from '@tc96/ui/toggle-group'
+} from '@tc96/primitives/toggle-group'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import {
   ComposedToggleGroup,

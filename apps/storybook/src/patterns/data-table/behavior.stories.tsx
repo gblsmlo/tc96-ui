@@ -26,7 +26,7 @@ import {
   useDataTable,
   ViewSettings,
   ViewSettingsSection,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { DataTableCanvas } from './data-table-canvas.tsx'
 import {
   type DataTableControls,
@@ -36,7 +36,7 @@ import {
 import { PlaygroundDataTable } from './data-table-playground.tsx'
 import '@storybook/react-vite'
 import type { SortingState } from '@tanstack/react-table'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'

@@ -1,6 +1,6 @@
 import { DotsThreeIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { IconFrame } from '@tc96/ui/icon-frame'
+import { Button } from '@tc96/primitives/button'
+import { IconFrame } from '@tc96/primitives/icon-frame'
 import {
   ListRow,
   ListRowAction,
@@ -14,7 +14,7 @@ import {
   ListRowTrailing,
   ListView,
   type ListViewColumn,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useState } from 'react'
 import { DescriptionSegments } from '../collection/fixtures/description-segments'
 import {

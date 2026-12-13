@@ -4,8 +4,8 @@ import {
   FlowCanvasControls,
   FlowCanvasMinimap,
   FlowShortcutsPopover,
-} from '@tc96/ui/patterns'
-import { Toggle } from '@tc96/ui/toggle'
+} from '@tc96/patterns'
+import { Toggle } from '@tc96/primitives/toggle'
 import { useState } from 'react'
 import type { CanvasControls } from './canvas-controls.ts'
 import { sampleSelectedStepId, sampleSteps } from './canvas-data.ts'

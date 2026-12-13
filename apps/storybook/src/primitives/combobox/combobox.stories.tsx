@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Combobox,
   ComboboxChip,
@@ -19,7 +19,7 @@ import {
   ComboboxStatus,
   ComboboxTrigger,
   ComboboxValue,
-} from '@tc96/ui/combobox'
+} from '@tc96/primitives/combobox'
 import type { FormEvent } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { ComboboxCanvas } from './combobox-frame.tsx'

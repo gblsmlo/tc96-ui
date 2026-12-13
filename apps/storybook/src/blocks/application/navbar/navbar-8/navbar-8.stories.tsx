@@ -5,9 +5,9 @@ import {
   UserIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Navbar8 } from '@tc96/ui/blocks/application/navbar/navbar-8'
-import { IconFrame } from '@tc96/ui/icon-frame'
-import { MenuItem } from '@tc96/ui/menu'
+import { Navbar8 } from '@tc96/blocks/application/navbar/navbar-8'
+import { IconFrame } from '@tc96/primitives/icon-frame'
+import { MenuItem } from '@tc96/primitives/menu'
 import { fn } from 'storybook/test'
 import { categories, notifications, user } from '../fixtures/navbar-8.ts'
 

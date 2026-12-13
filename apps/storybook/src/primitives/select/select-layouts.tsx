@@ -1,5 +1,5 @@
 import { MagnifyingGlassIcon, PuzzlePieceIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Combobox,
   ComboboxEmpty,
@@ -9,9 +9,9 @@ import {
   ComboboxPopup,
   ComboboxTrigger,
   ComboboxValue,
-} from '@tc96/ui/combobox'
-import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/ui/field'
-import { Form } from '@tc96/ui/form'
+} from '@tc96/primitives/combobox'
+import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/primitives/field'
+import { Form } from '@tc96/primitives/form'
 import {
   Select,
   SelectButton,
@@ -23,7 +23,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from '@tc96/ui/select'
+} from '@tc96/primitives/select'
 import { type FormEvent, Fragment } from 'react'
 import {
   type SelectControls,

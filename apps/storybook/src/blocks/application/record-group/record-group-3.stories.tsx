@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   metricsRecordGroupSchema,
   RecordGroup3,
-} from '@tc96/ui/blocks/application/record-group/record-group-3'
+} from '@tc96/blocks/application/record-group/record-group-3'
 import {
   recordGroupArgs,
   recordGroupArgTypes,

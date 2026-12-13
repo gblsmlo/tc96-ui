@@ -15,7 +15,7 @@ import {
   type FlowStepType,
   groupStepTypes,
   parseStepTransfer,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { agentStepTypes } from './fixtures/agent'
 import { failedRun, notRunRun } from './fixtures/runs'

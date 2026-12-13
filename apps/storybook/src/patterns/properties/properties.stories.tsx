@@ -5,7 +5,7 @@ import {
   propertyIcons,
   propertyLabels,
   statusLabels,
-} from '@tc96/ui/lib/vocabulary'
+} from '@tc96/primitives/lib/vocabulary'
 import {
   AssignedProperty,
   AssignedPropertyBadge,
@@ -32,8 +32,8 @@ import {
   SelectProperty,
   TagsProperty,
   TextProperty,
-} from '@tc96/ui/patterns'
-import { defineRecordProperties } from '@tc96/ui/patterns/properties/core'
+} from '@tc96/patterns'
+import { defineRecordProperties } from '@tc96/patterns/properties/core'
 import { useEffect, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { isIcon } from '../../test-utils/is-icon'

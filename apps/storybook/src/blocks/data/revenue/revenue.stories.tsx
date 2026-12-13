@@ -3,8 +3,8 @@ import {
   Revenue,
   type RevenueProps,
   revenueRegionsDefinition,
-} from '@tc96/ui/blocks/data/revenue'
-import { initialCollectionState } from '@tc96/ui/patterns/collection/core'
+} from '@tc96/blocks/data/revenue'
+import { initialCollectionState } from '@tc96/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { accounts, regions, renewals, savedViews } from './fixtures/revenue.ts'
@@ -26,7 +26,7 @@ const meta = {
   parameters: {
     docs: {
       usage: `
-import { Revenue } from '@tc96/ui/blocks/data/revenue'
+import { Revenue } from '@tc96/blocks/data/revenue'
 
 export function RegionsScreen({ accounts, regions, state, onStateChange, onAction }) {
   return (

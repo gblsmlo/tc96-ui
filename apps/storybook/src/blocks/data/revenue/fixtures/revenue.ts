@@ -6,7 +6,7 @@ import type {
   RevenueRenewal,
   RevenueRenewalsCondition,
   RevenueRenewalsPerson,
-} from '@tc96/ui/blocks/data/revenue'
+} from '@tc96/blocks/data/revenue'
 
 export const owners: RevenueRenewalsPerson[] = [
   { id: 'maya', label: 'Maya Pereira' },

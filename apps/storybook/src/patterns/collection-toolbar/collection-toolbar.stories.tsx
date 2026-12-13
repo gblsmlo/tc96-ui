@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { MenuItem } from '@tc96/ui/menu'
+import { MenuItem } from '@tc96/primitives/menu'
 import {
   CollectionToolbar,
   CollectionToolbarDescription,
@@ -22,9 +22,9 @@ import {
   ViewSwitcherItems,
   ViewSwitcherMenu,
   ViewSwitcherSearch,
-} from '@tc96/ui/patterns'
-import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
-import { ToolbarButton } from '@tc96/ui/toolbar'
+} from '@tc96/patterns'
+import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
+import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { CollectionToolbarCanvas } from './collection-toolbar-canvas.tsx'
 import {

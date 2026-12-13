@@ -5,7 +5,7 @@ import {
   matterRecordPreviewSchema,
   RecordPreview1,
   taskRecordPreviewSchema,
-} from '@tc96/ui/blocks/application/record-preview/record-preview-1'
+} from '@tc96/blocks/application/record-preview/record-preview-1'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
   detailsPreviewValue,

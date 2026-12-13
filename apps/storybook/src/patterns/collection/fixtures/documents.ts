@@ -3,8 +3,8 @@ import {
   FileTextIcon,
   NotebookIcon,
 } from '@phosphor-icons/react'
-import { formatRelativeTime } from '@tc96/ui/helpers/date'
-import type { CollectionRecords } from '@tc96/ui/patterns'
+import { formatRelativeTime } from '@tc96/core/helpers/date'
+import type { CollectionRecords } from '@tc96/patterns'
 import { NOW, peopleById } from './tasks'
 
 export type DocumentKind = 'note' | 'document' | 'bookmark'

@@ -12,7 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogViewport,
-} from '@tc96/ui/dialog'
+} from '@tc96/primitives/dialog'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
   ComposedDialog,

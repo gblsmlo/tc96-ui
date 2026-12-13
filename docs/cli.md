@@ -30,7 +30,7 @@ Prepares a monorepo with the tc96-mono layout, once, at its root.
 npx @tc96/cli init
 ```
 
-It writes `components.json` with every layer in `packages/ui/src` and adds the exports that `packages/ui/package.json` lacks. It keeps a `components.json` that already exists.
+It writes `components.json` for `@tc96/core`, `@tc96/primitives`, `@tc96/patterns` and `@tc96/blocks`, creates any of those packages that are missing, and adds the exports each `package.json` lacks. It keeps a `components.json` that already exists.
 
 ### add
 
@@ -74,7 +74,7 @@ npx @tc96/cli add --theme claude
 - **Files.** A file that does not exist is created and an identical one is left alone. For a file of yours that differs, an interactive terminal asks file by file; outside a terminal the CLI stops and asks for `--yes` (keep yours) or `--overwrite` (replace).
 - **Components.** Missing `ui` components are installed from the CLI's own package, which carries the whole registry. It makes no request to an external registry. A component you already have is reused, customizations included.
 - **Aliases.** Imports are rewritten to the aliases in your root `components.json`. Each alias resolves through the root `tsconfig` `paths` or through the `exports` of the workspace package that owns it. A destination outside the workspace is refused before anything is written.
-- **Dependencies.** The npm packages an item needs are added to the workspace package that holds the `patterns` path (`packages/ui/package.json` in the default layout), with the package manager your repository already uses: bun, pnpm, yarn or npm.
+- **Dependencies.** The npm packages an item needs are added to the workspace package that holds the `patterns` path (`packages/patterns/package.json` in the default layout), with the package manager your repository already uses: bun, pnpm, yarn or npm.
 - **Type check.** Before copying, the CLI type-checks the items against your `ui` components. If they do not fit, it prints the diagnostics and exits with code 1, in a `--dry-run` too. Fix them, or pass `--force`.
 - **Assembly guide.** Every installed pattern receives an `ASSEMBLY.md` in its folder: which part goes inside which, and a working reference.
 - **Theme tokens.** Installing a pattern or a block never writes to your CSS. Only `add --theme` does, and it asks first.

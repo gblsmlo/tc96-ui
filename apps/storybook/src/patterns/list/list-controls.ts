@@ -1,4 +1,4 @@
-import type { ListVariant } from '@tc96/ui/patterns'
+import type { ListVariant } from '@tc96/patterns'
 
 export const listElements = ['div', 'a', 'button'] as const
 

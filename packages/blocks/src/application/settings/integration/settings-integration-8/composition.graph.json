@@ -1,0 +1,73 @@
+{
+  "block": "application/settings/integration/settings-integration-8",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsIntegration8",
+      "from": "@tc96/blocks/application/settings/integration/settings-integration-8"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/primitives/switch"
+    },
+    {
+      "id": "DataGrid",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "DataGridPagination",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsIntegration8",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsIntegration8",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsIntegration8",
+      "child": "Switch",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsIntegration8",
+      "child": "DataGrid",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "DataGrid",
+      "child": "DataGridPagination",
+      "slot": "footer",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsIntegration8",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-settings-integration--api-integrations"
+}

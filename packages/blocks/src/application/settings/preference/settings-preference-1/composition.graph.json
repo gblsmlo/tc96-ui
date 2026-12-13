@@ -1,0 +1,43 @@
+{
+  "block": "application/settings/preference/settings-preference-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsPreference1",
+      "from": "@tc96/blocks/application/settings/preference/settings-preference-1"
+    },
+    {
+      "id": "SettingsFields",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsPreference1",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsFields",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-settings-preference--interface"
+}

@@ -3,7 +3,7 @@ import {
   PreviewCard,
   PreviewCardPopup,
   PreviewCardTrigger,
-} from '@tc96/ui/preview-card'
+} from '@tc96/primitives/preview-card'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
   ComposedPreviewCard,

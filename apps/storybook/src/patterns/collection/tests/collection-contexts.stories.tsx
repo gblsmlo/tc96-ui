@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ptBRVocabularyLabels } from '@tc96/ui/lib/vocabulary'
+import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   Collection,
   type CollectionCellProps,
@@ -9,12 +9,12 @@ import {
   defineCollection,
   defineCollectionParts,
   initialCollectionState,
-} from '@tc96/ui/patterns'
-import { RadioGroupPrimitive, RadioPrimitive } from '@tc96/ui/radio-group'
+} from '@tc96/patterns'
+import { RadioGroupPrimitive, RadioPrimitive } from '@tc96/primitives/radio-group'
 import {
   SegmentedControl,
   SegmentedControlItem,
-} from '@tc96/ui/segmented-control'
+} from '@tc96/primitives/segmented-control'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 

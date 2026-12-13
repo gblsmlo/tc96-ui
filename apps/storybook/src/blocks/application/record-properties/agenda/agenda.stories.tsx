@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { AgendaRecordProperties } from '@tc96/ui/blocks/application/record-properties/agenda'
+import { AgendaRecordProperties } from '@tc96/blocks/application/record-properties/agenda'
 import { fn } from 'storybook/test'
 import { agendaRecordProperties } from '../fixtures/domains.ts'
 

@@ -9,15 +9,15 @@ import {
   type AlertDialogPrimitive,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@tc96/ui/alert-dialog'
-import { Button } from '@tc96/ui/button'
+} from '@tc96/primitives/alert-dialog'
+import { Button } from '@tc96/primitives/button'
 import {
   Dialog,
   DialogDescription,
   DialogHeader,
   DialogPopup,
   DialogTitle,
-} from '@tc96/ui/dialog'
+} from '@tc96/primitives/dialog'
 import { useState } from 'react'
 import {
   type AlertDialogControls,

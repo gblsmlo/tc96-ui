@@ -7,7 +7,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from '@tc96/ui/empty'
+} from '@tc96/primitives/empty'
 import { expect, isInaccessible, userEvent, within } from 'storybook/test'
 import { EmptyCanvas } from './empty-frame.tsx'
 import {

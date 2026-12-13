@@ -1,7 +1,8 @@
-import { existsSync } from 'node:fs'
+import { existsSync, realpathSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import ts from 'typescript'
+import { isDirectoryEntry } from './files'
 
 export interface DocsViolation {
   file: string
@@ -45,11 +46,21 @@ export function isLegacyFile(name: string) {
 export async function findLegacyFormat(roots: readonly string[]) {
   const found: DocsViolation[] = []
   const pending = roots.filter((root) => existsSync(root))
+  const seen = new Set<string>()
   while (pending.length) {
     const directory = pending.pop() as string
+    let real: string
+    try {
+      real = realpathSync(directory)
+    } catch {
+      continue
+    }
+    if (seen.has(real)) continue
+    seen.add(real)
     const entries = await readdir(directory, { withFileTypes: true })
     for (const entry of entries) {
-      if (entry.isDirectory()) pending.push(join(directory, entry.name))
+      const path = join(directory, entry.name)
+      if (isDirectoryEntry(entry, path)) pending.push(path)
       if (entry.isFile() && isLegacyFile(entry.name))
         found.push({
           file: directory,
@@ -269,12 +280,24 @@ export function findPropsWithoutJsDoc(file: string, source: string) {
   return found
 }
 
-async function blockSourceFiles(directory: string): Promise<string[]> {
+async function blockSourceFiles(
+  directory: string,
+  seen = new Set<string>(),
+): Promise<string[]> {
   if (!existsSync(directory)) return []
+  let real: string
+  try {
+    real = realpathSync(directory)
+  } catch {
+    return []
+  }
+  if (seen.has(real)) return []
+  seen.add(real)
   const files: string[] = []
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name)
-    if (entry.isDirectory()) files.push(...(await blockSourceFiles(path)))
+    if (isDirectoryEntry(entry, path))
+      files.push(...(await blockSourceFiles(path, seen)))
     else if (/\.tsx?$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name))
       files.push(path)
   }

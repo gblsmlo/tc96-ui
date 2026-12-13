@@ -6,16 +6,16 @@ import type {
   leadRecordGroupSchema,
   propertiesRecordGroupSchema,
   scheduleRecordGroupSchema,
-} from '@tc96/ui/blocks/application/record-group/record-group-1'
+} from '@tc96/blocks/application/record-group/record-group-1'
 import type {
   activityRecordGroupSchema,
   automationRecordGroupSchema,
   documentsRecordGroupSchema,
   financeRecordGroupSchema as financeListSchema,
   leadRecordGroupSchema as leadListSchema,
-} from '@tc96/ui/blocks/application/record-group/record-group-2'
-import type { metricsRecordGroupSchema } from '@tc96/ui/blocks/application/record-group/record-group-3'
-import type { RecordGroupValue } from '@tc96/ui/patterns'
+} from '@tc96/blocks/application/record-group/record-group-2'
+import type { metricsRecordGroupSchema } from '@tc96/blocks/application/record-group/record-group-3'
+import type { RecordGroupValue } from '@tc96/patterns'
 
 export const owners = [
   { fallback: 'GM', label: 'Gabriel Melo', value: 'gabriel' },

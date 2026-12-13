@@ -5,7 +5,7 @@ import {
   type InventoryDraft,
   type InventoryProps,
   inventoryRowOf,
-} from '@tc96/ui/blocks/data/inventory'
+} from '@tc96/blocks/data/inventory'
 import { useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -28,7 +28,7 @@ const meta = {
   parameters: {
     docs: {
       usage: `
-import { Inventory, inventoryRowOf } from '@tc96/ui/blocks/data/inventory'
+import { Inventory, inventoryRowOf } from '@tc96/blocks/data/inventory'
 
 export function InventoryScreen({ products, drafts, errors, state, onStateChange, onAction }) {
   return (

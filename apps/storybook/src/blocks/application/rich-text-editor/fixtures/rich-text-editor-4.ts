@@ -1,8 +1,8 @@
 import type {
   LocalRoomStep,
   RichTextEditor4User,
-} from '@tc96/ui/blocks/application/rich-text-editor/rich-text-editor-4'
-import type { RichTextValue } from '@tc96/ui/patterns/rich-text-editor'
+} from '@tc96/blocks/application/rich-text-editor/rich-text-editor-4'
+import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
 
 export const localUser: RichTextEditor4User = {
   color: 'primary',

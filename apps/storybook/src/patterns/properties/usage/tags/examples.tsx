@@ -1,4 +1,4 @@
-import { TagsProperty } from '@tc96/ui/patterns'
+import { TagsProperty } from '@tc96/patterns'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import {
   placementOptions,

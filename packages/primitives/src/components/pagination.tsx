@@ -1,0 +1,135 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
+import { CaretLeftIcon, CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react";
+import type * as React from "react";
+import { cn } from "@tc96/utils";
+import { type Button, buttonVariants } from "@tc96/primitives/button";
+
+/** The `nav` landmark of a page selector, labelled "pagination" by default, centered in its container. */
+export function Pagination({
+  className,
+  ...props
+}: React.ComponentProps<"nav">): React.ReactElement {
+  return (
+    <nav
+      aria-label="pagination"
+      className={cn("mx-auto flex w-full justify-center", className)}
+      data-slot="pagination"
+      {...props}
+    />
+  );
+}
+
+/** The list that holds the page items in a row. */
+export function PaginationContent({
+  className,
+  ...props
+}: React.ComponentProps<"ul">): React.ReactElement {
+  return (
+    <ul
+      className={cn("flex flex-row items-center gap-1", className)}
+      data-slot="pagination-content"
+      {...props}
+    />
+  );
+}
+
+/** One entry of the list: a `PaginationLink`, `PaginationPrevious`, `PaginationNext` or `PaginationEllipsis`. */
+export function PaginationItem({
+  ...props
+}: React.ComponentProps<"li">): React.ReactElement {
+  return <li data-slot="pagination-item" {...props} />;
+}
+
+export type PaginationLinkProps = {
+  /** Marks the link as the current page: outline style, `aria-current="page"` and `data-active`. */
+  isActive?: boolean;
+  /** Button size of the link. Icon-sized by default, so a page number is a square. */
+  size?: React.ComponentProps<typeof Button>["size"];
+} & useRender.ComponentProps<"a">;
+
+/** A page link styled as a button: `outline` when active, `ghost` otherwise. An `a` by default; use `render` to swap the element. Sets `aria-current="page"` and `data-active` when `isActive`. */
+export function PaginationLink({
+  className,
+  isActive,
+  size = "icon",
+  render,
+  ...props
+}: PaginationLinkProps): React.ReactElement {
+  const defaultProps = {
+    "aria-current": isActive ? ("page" as const) : undefined,
+    className: render
+      ? className
+      : cn(
+          buttonVariants({
+            size,
+            variant: isActive ? "outline" : "ghost",
+          }),
+          className,
+        ),
+    "data-active": isActive,
+    "data-slot": "pagination-link",
+  };
+
+  return useRender({
+    defaultTagName: "a",
+    props: mergeProps<"a">(defaultProps, props),
+    render,
+  });
+}
+
+/** The link to the previous page. Below the `sm` breakpoint it shows only the icon; its accessible name stays "Go to previous page". */
+export function PaginationPrevious({
+  className,
+  ...props
+}: React.ComponentProps<typeof PaginationLink>): React.ReactElement {
+  return (
+    <PaginationLink
+      aria-label="Go to previous page"
+      className={cn("max-sm:aspect-square max-sm:p-0", className)}
+      size="default"
+      {...props}
+    >
+      <CaretLeftIcon aria-hidden="true" className="sm:-ms-1" />
+      <span className="max-sm:hidden">Previous</span>
+    </PaginationLink>
+  );
+}
+
+/** The link to the next page. Below the `sm` breakpoint it shows only the icon; its accessible name stays "Go to next page". */
+export function PaginationNext({
+  className,
+  ...props
+}: React.ComponentProps<typeof PaginationLink>): React.ReactElement {
+  return (
+    <PaginationLink
+      aria-label="Go to next page"
+      className={cn("max-sm:aspect-square max-sm:p-0", className)}
+      size="default"
+      {...props}
+    >
+      <span className="max-sm:hidden">Next</span>
+      <CaretRightIcon aria-hidden="true" className="sm:-me-1" />
+    </PaginationLink>
+  );
+}
+
+/** A placeholder for skipped pages, hidden from assistive technology. */
+export function PaginationEllipsis({
+  className,
+  ...props
+}: React.ComponentProps<"span">): React.ReactElement {
+  return (
+    <span
+      aria-hidden
+      className={cn("flex min-w-7 justify-center", className)}
+      data-slot="pagination-ellipsis"
+      {...props}
+    >
+      <DotsThreeIcon aria-hidden="true" className="size-5 sm:size-4" />
+      <span className="sr-only">More pages</span>
+    </span>
+  );
+}

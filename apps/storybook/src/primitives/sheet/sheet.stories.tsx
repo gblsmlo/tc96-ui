@@ -12,7 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
   SheetViewport,
-} from '@tc96/ui/sheet'
+} from '@tc96/primitives/sheet'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
   ComposedSheet,

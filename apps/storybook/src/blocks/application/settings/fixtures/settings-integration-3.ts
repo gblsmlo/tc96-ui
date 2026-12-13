@@ -1,4 +1,4 @@
-import type { SettingsIntegration3Key } from '@tc96/ui/blocks/application/settings/integration/settings-integration-3'
+import type { SettingsIntegration3Key } from '@tc96/blocks/application/settings/integration/settings-integration-3'
 
 export const settingsIntegration3Keys: SettingsIntegration3Key[] = [
   {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { LegalRecordDialog } from '@tc96/ui/blocks/application/record-dialog/legal'
+import { LegalRecordDialog } from '@tc96/blocks/application/record-dialog/legal'
 import { fn } from 'storybook/test'
 import {
   legalRecordDialogActions,

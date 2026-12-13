@@ -8,7 +8,7 @@ import {
   RocketIcon,
   TagIcon,
 } from '@phosphor-icons/react'
-import type { WizardStep } from '@tc96/ui/patterns'
+import type { WizardStep } from '@tc96/patterns'
 
 export const dealSteps = [
   {

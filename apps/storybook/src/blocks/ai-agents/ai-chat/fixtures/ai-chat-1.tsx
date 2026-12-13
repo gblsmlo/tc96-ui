@@ -15,7 +15,7 @@ import type {
   AiChat1Starter,
   AiChat1Thread,
   AiChat1Usage,
-} from '@tc96/ui/blocks/ai-agents/ai-chat/ai-chat-1'
+} from '@tc96/blocks/ai-agents/ai-chat/ai-chat-1'
 
 export const copilotThreads: AiChat1Thread[] = [
   { id: 'launch-plan', pinned: true, title: 'Plano de lançamento do Q1' },

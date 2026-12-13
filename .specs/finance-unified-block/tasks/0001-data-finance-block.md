@@ -33,10 +33,10 @@ inputs: ../design.md (sections 2 to 6), approved by the owner on 2026-11-30
   - **Scope (create, all under `packages/ui/src/blocks/data/finance/`):** `index.ts`, `finance.tsx`, `finance-collection.tsx`, `finance-toolbar.tsx`, `finance-fields.tsx`, `finance-filter-submenu.tsx`, `finance-options.ts`, `finance-selection-actions.tsx`, `finance-skeleton.tsx`, `labels.ts`, `types.ts`, `contexts/definition.ts`.
   - **Steps (in order):**
     1. `types.ts`: copy the shape of `legal/types.ts`, rename `Legal*` to `Finance*`, then apply `design.md` sections 4.3 to 6 (no `mode`, `FinanceGroupBy = 'kind' | 'owner' | 'stage'`, `FinancePreference` without `mode`, `FinanceRecordBase { id; title; readOnly? }`, one record, column id, view and sort union per context, `FinanceProps` as the union of five).
-    2. `finance-options.ts`: contexts list, kind/direction maps, appearances through `defineStatusAppearance` from `@tc96/ui/lib/vocabulary` (situation, charge status, payment status), `pickFinance`, groupings.
+    2. `finance-options.ts`: contexts list, kind/direction maps, appearances through `defineStatusAppearance` from `@tc96/primitives/lib/vocabulary` (situation, charge status, payment status), `pickFinance`, groupings.
     3. `labels.ts`: `defaultFinanceLabels`, `resolveFinanceLabels`, `labels.contexts.<context>`; pt-BR texts from `design.md` 4.4 and 5; `export: 'Exportar'`, `contexts.statement.export: 'Exportar mês'`.
     4. `contexts/definition.ts`: `FinanceDefinition`, `FinanceField`, `FinanceFieldContext`, `financeField`, `financeFixedStages`.
-    5. `finance-fields.tsx`: `FinanceAmountField` (sign by direction, `data-slot="finance-amount"`, `data-direction`, accessible name from `labels.amountName`, inline edit with `TextProperty editing="inline"` and a copied `parseFinanceAmount`), `FinanceDueField` (`DateProperty` with a `YYYY-MM-DD` value, read-only through `DataDate`), text, people, owner and stage fields (copy `legal-fields.tsx`). Dates only through `@tc96/ui/helpers/date`.
+    5. `finance-fields.tsx`: `FinanceAmountField` (sign by direction, `data-slot="finance-amount"`, `data-direction`, accessible name from `labels.amountName`, inline edit with `TextProperty editing="inline"` and a copied `parseFinanceAmount`), `FinanceDueField` (`DateProperty` with a `YYYY-MM-DD` value, read-only through `DataDate`), text, people, owner and stage fields (copy `legal-fields.tsx`). Dates only through `@tc96/core/helpers/date`.
     6. `finance-filter-submenu.tsx`: copy `legal-filter-submenu.tsx` renamed.
     7. `finance-skeleton.tsx`: copy `legal-skeleton.tsx`.
     8. `finance-selection-actions.tsx`: `createEntriesSelectionActions` (Quitar com submenu de contas, Atribuir a, Exportar), `createReceivablesSelectionActions`, `createPaymentsSelectionActions` (Estornar, Sinalizar, Exportar); each item calls its callback with the selected ids and then `onDone`.
@@ -100,7 +100,7 @@ inputs: ../design.md (sections 2 to 6), approved by the owner on 2026-11-30
   - **Depends on:** T2, T3, T4
   - **Scope:** `index.ts` only.
   - **Steps:** export `Finance`, `financeContexts`, `financeViews`, `financeDefaultVisibleColumns`, the column lists, the status and kind constants, and every public type (`FinanceProps`, one `Finance<Context>Props`, records, column, view and sort unions, `FinancePreference`, `FinanceLabels`, `FinanceLabelsOverride`).
-  - **Acceptance:** nothing in `contexts/*` or `finance-*.tsx` is exported unless listed in `design.md` 3.2; the stories (0002) import only from `@tc96/ui/blocks/data/finance`.
+  - **Acceptance:** nothing in `contexts/*` or `finance-*.tsx` is exported unless listed in `design.md` 3.2; the stories (0002) import only from `@tc96/blocks/data/finance`.
   - **Evidence:** `bun run typecheck` exit 0.
 
 - [ ] **T6 · Delete the numbered blocks [ENGINEERING]**

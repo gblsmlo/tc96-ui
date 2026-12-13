@@ -1,4 +1,4 @@
-import type { SettingsCatalog8Account } from '@tc96/ui/blocks/application/settings/catalog/settings-catalog-8'
+import type { SettingsCatalog8Account } from '@tc96/blocks/application/settings/catalog/settings-catalog-8'
 
 export const settingsCatalog8Accounts: SettingsCatalog8Account[] = [
   {

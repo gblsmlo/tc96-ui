@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SettingsPreference1 } from '@tc96/ui/blocks/application/settings/preference/settings-preference-1'
-import { SettingsPreference2 } from '@tc96/ui/blocks/application/settings/preference/settings-preference-2'
-import { SettingsPreference3 } from '@tc96/ui/blocks/application/settings/preference/settings-preference-3'
+import { SettingsPreference1 } from '@tc96/blocks/application/settings/preference/settings-preference-1'
+import { SettingsPreference2 } from '@tc96/blocks/application/settings/preference/settings-preference-2'
+import { SettingsPreference3 } from '@tc96/blocks/application/settings/preference/settings-preference-3'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import {
   settingsPreference1Options,

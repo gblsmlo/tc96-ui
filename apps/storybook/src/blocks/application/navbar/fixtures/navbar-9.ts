@@ -1,7 +1,7 @@
 import type {
   Navbar9Branch,
   Navbar9PathItem,
-} from '@tc96/ui/blocks/application/navbar/navbar-9'
+} from '@tc96/blocks/application/navbar/navbar-9'
 
 export const path: Navbar9PathItem[] = [
   { href: '/organizacoes/oficina-aberta', id: 'org', label: 'oficina-aberta' },

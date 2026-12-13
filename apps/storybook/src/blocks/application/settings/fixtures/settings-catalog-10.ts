@@ -1,4 +1,4 @@
-import type { SettingsCatalog10CostCenter } from '@tc96/ui/blocks/application/settings/catalog/settings-catalog-10'
+import type { SettingsCatalog10CostCenter } from '@tc96/blocks/application/settings/catalog/settings-catalog-10'
 
 export const settingsCatalog10CostCenters: SettingsCatalog10CostCenter[] = [
   {

@@ -1,10 +1,10 @@
-import { propertyToneColor } from '@tc96/ui/lib/property-tone'
+import { propertyToneColor } from '@tc96/core/property-tone'
 import {
   propertyLabels,
   type StatusCategory,
   statusAppearance,
-} from '@tc96/ui/lib/vocabulary'
-import type { CollectionRecords } from '@tc96/ui/patterns'
+} from '@tc96/primitives/lib/vocabulary'
+import type { CollectionRecords } from '@tc96/patterns'
 
 export type DealStage =
   | 'lead'

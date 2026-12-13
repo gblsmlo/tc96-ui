@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { LegalRecordProperties } from '@tc96/ui/blocks/application/record-properties/legal'
+import { LegalRecordProperties } from '@tc96/blocks/application/record-properties/legal'
 import { fn } from 'storybook/test'
 import { legalRecordProperties } from '../fixtures/domains.ts'
 

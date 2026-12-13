@@ -1,4 +1,4 @@
-import type { SettingsCatalog1Tag } from '@tc96/ui/blocks/application/settings/catalog/settings-catalog-1'
+import type { SettingsCatalog1Tag } from '@tc96/blocks/application/settings/catalog/settings-catalog-1'
 
 export const tags: SettingsCatalog1Tag[] = [
   {

@@ -4,7 +4,7 @@ import {
   ViewSettingsMenu,
   type ViewSettingsMode,
   type ViewSettingsSchemaOption,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import type { ViewSettingsControls } from './view-settings-controls.ts'
 import {
   agendaModes,

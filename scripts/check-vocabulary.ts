@@ -1,3 +1,4 @@
+import { realpathSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import ts from 'typescript'
@@ -10,7 +11,7 @@ import {
   paymentMethodIcons,
   propertyIcons,
   ptBRVocabularyLabels,
-} from '../packages/ui/src/lib/vocabulary'
+} from '../packages/primitives/src/lib/vocabulary'
 import { files } from './files'
 
 export interface VocabularyViolation {
@@ -25,8 +26,14 @@ export interface VocabularyException {
   reason: string
 }
 
-const roots = ['packages/ui/src', 'apps/storybook/src']
-const vocabularyFile = 'packages/ui/src/lib/vocabulary.ts'
+const roots = [
+  'packages/primitives/src',
+  'packages/patterns/src',
+  'packages/blocks/src',
+  'packages/core/src/helpers',
+  'apps/storybook/src',
+]
+const vocabularyFile = 'packages/primitives/src/lib/vocabulary.ts'
 const exceptionsPath = 'scripts/vocabulary-exceptions.json'
 
 export const reservedIcons = [
@@ -70,11 +77,11 @@ export const vocabularyIconConcepts = new Map<string, string>(
 )
 
 const vocabularyIconRoots = [
-  'packages/ui/src/blocks/application/record-group/',
-  'packages/ui/src/blocks/application/stats/finance/',
-  'packages/ui/src/blocks/data/finance/',
-  'packages/ui/src/blocks/data/legal/',
-  'packages/ui/src/blocks/data/shared/',
+  'packages/blocks/src/application/record-group/',
+  'packages/blocks/src/application/stats/finance/',
+  'packages/blocks/src/data/finance/',
+  'packages/blocks/src/data/legal/',
+  'packages/blocks/src/data/shared/',
 ]
 
 const stateAliases = ['no_action', 'settled', 'paid_after_cancel']
@@ -110,7 +117,7 @@ export const bannedTexts = [
   'Situação',
 ]
 
-const columnLabelScope = /packages\/ui\/src\/blocks\/data\/(?:finance|legal)\//
+const columnLabelScope = /packages\/blocks\/src\/data\/(?:finance|legal)\//
 
 const baseStatusKeys = [
   'backlog',
@@ -178,9 +185,9 @@ const strictScope: Scope = {
 }
 
 const strictRoots = [
-  'packages/ui/src/blocks/application/record-group/',
-  'packages/ui/src/blocks/application/stats/finance/',
-  'packages/ui/src/blocks/data/',
+  'packages/blocks/src/application/record-group/',
+  'packages/blocks/src/application/stats/finance/',
+  'packages/blocks/src/data/',
   'apps/storybook/src/blocks/application/stats/finance/',
   'apps/storybook/src/blocks/data/finance/',
   'apps/storybook/src/blocks/data/legal/',
@@ -339,7 +346,7 @@ export function findInSource(file: string, source: string) {
         report(node, `${imported} is the vocabulary icon of ${concept}`)
     }
     if (ts.isIdentifier(node) && removedNames.includes(node.text))
-      report(node, `${node.text} moved to @tc96/ui/lib/vocabulary`)
+      report(node, `${node.text} moved to @tc96/primitives/lib/vocabulary`)
     if (ts.isObjectLiteralExpression(node)) {
       const tone =
         literalProperty(node, 'tone') ?? literalProperty(node, 'color')
@@ -407,6 +414,14 @@ export function findInSource(file: string, source: string) {
   return found
 }
 
+function canonical(file: string) {
+  try {
+    return realpathSync(file)
+  } catch {
+    return resolve(file)
+  }
+}
+
 export function withoutExceptions(
   found: readonly VocabularyViolation[],
   exceptions: readonly VocabularyException[],
@@ -415,7 +430,7 @@ export function withoutExceptions(
     ({ file, rule }) =>
       !exceptions.some(
         (exception) =>
-          resolve(exception.file) === resolve(file) &&
+          canonical(exception.file) === canonical(file) &&
           rule.includes(exception.match),
       ),
   )

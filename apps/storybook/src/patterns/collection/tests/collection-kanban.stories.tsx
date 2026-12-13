@@ -1,7 +1,7 @@
 import { PlusIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
-import { ptBRVocabularyLabels } from '@tc96/ui/lib/vocabulary'
+import { Button } from '@tc96/primitives/button'
+import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   Collection,
   type CollectionKanbanGroupProps,
@@ -9,7 +9,7 @@ import {
   collectionType,
   defineCollection,
   defineCollectionParts,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import {

@@ -8,7 +8,7 @@ import {
   propertiesRecordGroupSchema,
   RecordGroup1,
   scheduleRecordGroupSchema,
-} from '@tc96/ui/blocks/application/record-group/record-group-1'
+} from '@tc96/blocks/application/record-group/record-group-1'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
   recordGroupArgs,

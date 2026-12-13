@@ -1,8 +1,8 @@
 import { PlusIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
-import { Group, GroupSeparator, GroupText } from '@tc96/ui/group'
-import { Input } from '@tc96/ui/input'
+import { Button } from '@tc96/primitives/button'
+import { Group, GroupSeparator, GroupText } from '@tc96/primitives/group'
+import { Input } from '@tc96/primitives/input'
 import { Fragment } from 'react'
 import { expect, fn, userEvent, within } from 'storybook/test'
 

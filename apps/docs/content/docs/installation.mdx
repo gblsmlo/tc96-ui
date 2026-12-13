@@ -27,25 +27,23 @@ Escolha o caminho que corresponde ao seu ponto de partida:
 
 ### Estrutura
 
-O padrão é o layout do tc96-mono: o pacote `@tc96/ui` guarda todas as
-camadas e o `@tc96/utils` guarda o `cn`. Os pacotes resolvem pelos `exports`,
-sem `paths` no `tsconfig`.
+O padrão é o layout do tc96-mono: `@tc96/core`, `@tc96/primitives`,
+`@tc96/patterns` e `@tc96/blocks`, e o `@tc96/utils` guarda o `cn`. Os pacotes
+resolvem pelos `exports`, sem `paths` no `tsconfig`.
 
 ```text
 packages/
-  ui/                  @tc96/ui
-    src/
-      components/      componentes COSS e os do tc96 que o COSS não tem (Text, IconFrame)
-      hooks/           hooks dos componentes
-      lib/             módulos dos componentes
-      helpers/         funções sem React
-      patterns/        patterns do tc96
-      blocks/          blocks do tc96
-      styles/globals.css
-    package.json
+  core/                @tc96/core
+    src/helpers/       funções sem React
+  primitives/          @tc96/primitives
+    src/components/    componentes COSS e os do tc96 que o COSS não tem (Text, IconFrame)
+    src/hooks/         hooks dos componentes
+    src/lib/           módulos dos componentes
+  patterns/            @tc96/patterns
+  blocks/              @tc96/blocks
   utils/               @tc96/utils, exporta cn
 apps/
-  web/                 importa de @tc96/ui
+  web/
 components.json
 package.json
 ```
@@ -58,39 +56,34 @@ Rode uma vez na raiz do monorepo:
 npx @tc96/cli init
 ```
 
-O `init` grava o `components.json` com esse layout e acrescenta ao
-`packages/ui/package.json` os `exports` de camada que faltam. Um
-`components.json` que já existe é mantido.
+O `init` grava o `components.json` com esse layout, cria o pacote que faltar
+entre core, primitives, patterns e blocks, e acrescenta os `exports` que cada
+`package.json` não tem. Um `components.json` que já existe é mantido.
 
 ```json title="components.json"
 {
   "aliases": {
-    "components": "@tc96/ui",
-    "ui": "@tc96/ui",
+    "components": "@tc96/primitives",
+    "ui": "@tc96/primitives",
     "utils": "@tc96/utils",
-    "lib": "@tc96/ui/lib",
-    "hooks": "@tc96/ui/hooks",
-    "helpers": "@tc96/ui/helpers",
-    "patterns": "@tc96/ui/patterns",
-    "blocks": "@tc96/ui/blocks"
+    "lib": "@tc96/primitives/lib",
+    "hooks": "@tc96/primitives/hooks",
+    "helpers": "@tc96/core/helpers",
+    "patterns": "@tc96/patterns",
+    "blocks": "@tc96/blocks"
   }
 }
 ```
 
-Trecho do `packages/ui/package.json` depois do `init`:
+Trecho do `packages/primitives/package.json` depois do `init`:
 
-```json title="packages/ui/package.json"
+```json title="packages/primitives/package.json"
 {
-  "name": "@tc96/ui",
+  "name": "@tc96/primitives",
   "exports": {
     "./*": "./src/components/*.tsx",
     "./hooks/*": "./src/hooks/*.ts",
-    "./lib/*": "./src/lib/*.ts",
-    "./helpers/*": "./src/helpers/*.ts",
-    "./patterns": "./src/patterns/index.ts",
-    "./patterns/*/core": "./src/patterns/*/core.ts",
-    "./patterns/*": "./src/patterns/*.tsx",
-    "./blocks/*": "./src/blocks/*/index.ts"
+    "./lib/*": "./src/lib/*.ts"
   }
 }
 ```
@@ -113,9 +106,9 @@ A lista de itens e todas as opções estão na [referência do CLI](./cli).
 ### Importar
 
 ```tsx
-import { Button } from '@tc96/ui/button'
-import { CollectionLayoutOutlet, TextProperty } from '@tc96/ui/patterns'
-import { Login1 } from '@tc96/ui/blocks/auth/login-1'
+import { Button } from '@tc96/primitives/button'
+import { CollectionLayoutOutlet, TextProperty } from '@tc96/patterns'
+import { Login1 } from '@tc96/blocks/auth/login-1'
 import { cn } from '@tc96/utils'
 ```
 

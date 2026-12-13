@@ -12,8 +12,8 @@ import {
   AutocompleteSeparator,
   AutocompleteStatus,
   useAutocompleteFilter,
-} from '@tc96/ui/autocomplete'
-import { Field, FieldDescription, FieldLabel } from '@tc96/ui/field'
+} from '@tc96/primitives/autocomplete'
+import { Field, FieldDescription, FieldLabel } from '@tc96/primitives/field'
 import { type ComponentProps, Fragment, useState } from 'react'
 import {
   type AutocompleteControls,

@@ -4,7 +4,7 @@ import {
   anchoredToastManager,
   ToastProvider,
   toastManager,
-} from '@tc96/ui/toast'
+} from '@tc96/primitives/toast'
 import {
   expect,
   fn,

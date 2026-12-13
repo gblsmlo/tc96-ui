@@ -1,7 +1,7 @@
 import type {
   TasksRecordDialogOption,
   TasksRecordDialogPerson,
-} from '@tc96/ui/blocks/application/record-dialog/tasks'
+} from '@tc96/blocks/application/record-dialog/tasks'
 
 export const tasksRecordDialogPeople: readonly TasksRecordDialogPerson[] = [
   { fallback: 'AS', label: 'Ana Souza', value: 'ana' },

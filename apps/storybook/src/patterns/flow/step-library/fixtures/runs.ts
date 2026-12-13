@@ -1,4 +1,4 @@
-import type { FlowRunSummary } from '@tc96/ui/patterns'
+import type { FlowRunSummary } from '@tc96/patterns'
 
 export const failedRun: FlowRunSummary = {
   completed: 2,

@@ -19,6 +19,7 @@ export interface CossAliases {
   utils: string
   hooks?: string
   lib?: string
+  helpers?: string
 }
 
 /** Directories the ui, hooks and lib files of an item are written to. */
@@ -31,10 +32,20 @@ export interface CossDirectories {
 /** The only change allowed on top of COSS: its registry aliases become ours; the repo's own aliases become the given ones. */
 export function normalizeImports(
   content: string,
-  aliases: CossAliases = { ui: '@tc96/ui', utils: '@tc96/utils' },
+  aliases: CossAliases = {
+    ui: '@tc96/primitives',
+    utils: '@tc96/utils',
+    hooks: '@tc96/primitives/hooks',
+    lib: '@tc96/primitives/lib',
+    helpers: '@tc96/core/helpers',
+  },
 ) {
   const hooks = aliases.hooks ?? `${aliases.ui}/hooks`
   const lib = aliases.lib ?? `${aliases.ui}/lib`
+  const helpers = aliases.helpers ?? `${aliases.ui}/helpers`
+  const corePackage = helpers.endsWith('/helpers')
+    ? helpers.slice(0, -'/helpers'.length)
+    : helpers
   return content
     .replace(
       /(["'])@\/(?:registry\/default\/)?lib\/utils\1/g,
@@ -47,9 +58,14 @@ export function normalizeImports(
       `$1${aliases.ui}/$2$1`,
     )
     .replace(/(["'])@tc96\/utils\1/g, `$1${aliases.utils}$1`)
-    .replace(/(["'])@tc96\/ui\/hooks\//g, `$1${hooks}/`)
-    .replace(/(["'])@tc96\/ui\/lib\//g, `$1${lib}/`)
-    .replace(/(["'])@tc96\/ui\//g, `$1${aliases.ui}/`)
+    .replace(/(["'])@tc96\/(?:ui|primitives|core)\/helpers\//g, `$1${helpers}/`)
+    .replace(
+      /(["'])@tc96\/core\/(property-tone|composer-query|vocabulary)\1/g,
+      `$1${corePackage}/$2$1`,
+    )
+    .replace(/(["'])@tc96\/(?:ui|primitives)\/hooks\//g, `$1${hooks}/`)
+    .replace(/(["'])@tc96\/(?:ui|primitives)\/lib\//g, `$1${lib}/`)
+    .replace(/(["'])@tc96\/(?:ui|primitives)\//g, `$1${aliases.ui}/`)
 }
 
 /**

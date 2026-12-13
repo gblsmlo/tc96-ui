@@ -1,12 +1,12 @@
 import {
   richTextElementTypes,
   richTextHasNodeId,
-} from '@tc96/ui/helpers/rich-text'
+} from '@tc96/core/helpers/rich-text'
 import {
   RICH_TEXT_ELEMENTS,
   type RichTextMark,
   type RichTextValue,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import {
   expect,
   type fn,

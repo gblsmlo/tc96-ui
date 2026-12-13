@@ -1,4 +1,4 @@
-import type { CollectionDensity } from '@tc96/ui/patterns'
+import type { CollectionDensity } from '@tc96/patterns'
 
 export type ListSelection = 'none' | 'checkbox' | 'icon'
 

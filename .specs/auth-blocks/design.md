@@ -36,16 +36,16 @@ Cinco blocks de acesso, uma variação cada (proposta mantida pelo dono em 2026-
 
 | O quê | De quem | Onde a forma está definida |
 | --- | --- | --- |
-| `Form` (envolve o `Form` do Base UI) | `@tc96/ui/form` | `packages/ui/src/form.tsx` |
-| `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldControl` | `@tc96/ui/field` | `packages/ui/src/field.tsx` |
-| `OTPField`, `OTPFieldInput`, `OTPFieldSeparator` | `@tc96/ui/otp-field` | `packages/ui/src/otp-field.tsx` |
-| `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardPanel`, `CardFooter` | `@tc96/ui/card` | `packages/ui/src/card.tsx` |
-| `Separator` | `@tc96/ui/separator` | importado por `otp-field.tsx` |
-| `Input` (envolve o `Input` do Base UI; `InputGroup`, `InputGroupAddon` e `InputGroupInput` ficam em `input-group.tsx`) | `@tc96/ui/input`, `@tc96/ui/input-group` | `packages/ui/src/input.tsx`, `packages/ui/src/input-group.tsx` |
-| `Button` (`variant`, `size`, `loading`, `render`; o `type` padrão é `button`, então o envio leva `type="submit"`; `loading` desabilita e mostra o `Spinner`) | `@tc96/ui/button` | `packages/ui/src/button.tsx` |
-| `Alert`, `AlertTitle`, `AlertDescription` (`variant="error"`; renderiza `role="alert"` e repassa `ref` e `tabIndex`) | `@tc96/ui/alert` | `packages/ui/src/alert/alert.tsx` |
-| `Checkbox` (a caixa "lembrar de mim"; `Checkbox.Root` do Base UI: `checked`, `defaultChecked`, `onCheckedChange`, `name`; não traz rótulo, então vai dentro de `FieldLabel` de um `Field`, como em `FieldCheckbox` de `apps/storybook/src/ui/checkbox/checkbox-layouts.tsx`) | `@tc96/ui/checkbox` | `packages/ui/src/checkbox.tsx` |
-| `renderAnchor` | `@tc96/ui` (`@tc96/ui/render-anchor`, pelo padrão `@tc96/ui/<componente>`) | `packages/ui/src/render-anchor.tsx`, criado por esta entrega; o nome do arquivo e do export é proposto (proposed) |
+| `Form` (envolve o `Form` do Base UI) | `@tc96/primitives/form` | `packages/ui/src/form.tsx` |
+| `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldControl` | `@tc96/primitives/field` | `packages/ui/src/field.tsx` |
+| `OTPField`, `OTPFieldInput`, `OTPFieldSeparator` | `@tc96/primitives/otp-field` | `packages/ui/src/otp-field.tsx` |
+| `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardPanel`, `CardFooter` | `@tc96/primitives/card` | `packages/ui/src/card.tsx` |
+| `Separator` | `@tc96/primitives/separator` | importado por `otp-field.tsx` |
+| `Input` (envolve o `Input` do Base UI; `InputGroup`, `InputGroupAddon` e `InputGroupInput` ficam em `input-group.tsx`) | `@tc96/primitives/input`, `@tc96/primitives/input-group` | `packages/ui/src/input.tsx`, `packages/ui/src/input-group.tsx` |
+| `Button` (`variant`, `size`, `loading`, `render`; o `type` padrão é `button`, então o envio leva `type="submit"`; `loading` desabilita e mostra o `Spinner`) | `@tc96/primitives/button` | `packages/ui/src/button.tsx` |
+| `Alert`, `AlertTitle`, `AlertDescription` (`variant="error"`; renderiza `role="alert"` e repassa `ref` e `tabIndex`) | `@tc96/primitives/alert` | `packages/ui/src/alert/alert.tsx` |
+| `Checkbox` (a caixa "lembrar de mim"; `Checkbox.Root` do Base UI: `checked`, `defaultChecked`, `onCheckedChange`, `name`; não traz rótulo, então vai dentro de `FieldLabel` de um `Field`, como em `FieldCheckbox` de `apps/storybook/src/ui/checkbox/checkbox-layouts.tsx`) | `@tc96/primitives/checkbox` | `packages/ui/src/checkbox.tsx` |
+| `renderAnchor` | `@tc96/ui` (`@tc96/primitives/render-anchor`, pelo padrão `@tc96/primitives/<componente>`) | `packages/ui/src/render-anchor.tsx`, criado por esta entrega; o nome do arquivo e do export é proposto (proposed) |
 | `cn` | `@tc96/utils` | `packages/ui/src/field.tsx` importa de `@tc96/utils` |
 | Patterns | nenhum | o mapa de decisão prevê que os blocks de auth não usam pattern (`docs/architecture/layer-decision-map.md`, "Como o tc96 aplica", 1) |
 | Pasta do grupo | `application/auth/shared/` | criada por esta entrega |
@@ -60,7 +60,7 @@ Todas as formas desta seção são (proposed), exceto o que o dono decidiu: cont
 
 ```ts
 import type { ReactNode } from 'react'
-import type { RenderLink } from '@tc96/ui/render-anchor'
+import type { RenderLink } from '@tc96/primitives/render-anchor'
 
 export type AuthRenderLink = RenderLink
 
@@ -411,7 +411,7 @@ Todos (proposed).
 
 Erros que o block não produz: ele não classifica falhas de rede, credenciais inválidas nem token expirado; o consumidor traduz isso em `error` e `fieldErrors`. O único erro de campo que o block produz é o da confirmação que não bate.
 
-**Validação (decidida pelo implementador da fundação, por delegação do dono, 2026-11-22; T9).** Os blocks usam o `Form` do COSS (`@tc96/ui/form`, o `Form` do Base UI): ele define `noValidate`, valida as restrições nativas no envio, bloqueia o envio e foca o primeiro controle inválido. A prop `errors` é indexada pelo `name` do `Field`, marca `aria-invalid`, mostra o `FieldError` e limpa quando o campo é editado; o block a monta com `useMemo(() => toFormErrors(fieldErrors), [fieldErrors])`, para o objeto só mudar quando `fieldErrors` mudar. O block liga `ref={formRef}`, `onFormSubmit={(values) => ...}` (que ignora o envio com `pending`) e `aria-busy={pending}`. O hook `useFocusFirstInvalid({ formRef, alertRef, error, fieldErrors })` cobre só o que o `Form` não cobre: o `Alert` e os erros de campo que chegam sem um envio. O contrato do dono não muda. As mensagens das restrições nativas (`required`, `type="email"`, `minLength`) são o `validationMessage` do navegador, já localizado; o dono as mantém por ora, e não há rótulo para elas em `labels`.
+**Validação (decidida pelo implementador da fundação, por delegação do dono, 2026-11-22; T9).** Os blocks usam o `Form` do COSS (`@tc96/primitives/form`, o `Form` do Base UI): ele define `noValidate`, valida as restrições nativas no envio, bloqueia o envio e foca o primeiro controle inválido. A prop `errors` é indexada pelo `name` do `Field`, marca `aria-invalid`, mostra o `FieldError` e limpa quando o campo é editado; o block a monta com `useMemo(() => toFormErrors(fieldErrors), [fieldErrors])`, para o objeto só mudar quando `fieldErrors` mudar. O block liga `ref={formRef}`, `onFormSubmit={(values) => ...}` (que ignora o envio com `pending`) e `aria-busy={pending}`. O hook `useFocusFirstInvalid({ formRef, alertRef, error, fieldErrors })` cobre só o que o `Form` não cobre: o `Alert` e os erros de campo que chegam sem um envio. O contrato do dono não muda. As mensagens das restrições nativas (`required`, `type="email"`, `minLength`) são o `validationMessage` do navegador, já localizado; o dono as mantém por ora, e não há rótulo para elas em `labels`.
 
 ## 6. Fatos do código
 

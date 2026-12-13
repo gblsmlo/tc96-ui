@@ -1,5 +1,5 @@
-import { CheckboxGroup } from '@tc96/ui/checkbox-group'
-import { CheckboxCard } from '@tc96/ui/patterns'
+import { CheckboxGroup } from '@tc96/primitives/checkbox-group'
+import { CheckboxCard } from '@tc96/patterns'
 import type { CheckboxCardControls } from './checkbox-card-controls.ts'
 
 interface ComposedCheckboxCardProps extends CheckboxCardControls {

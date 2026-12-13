@@ -1,5 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
-import type { WidgetTone } from '@tc96/ui/patterns'
+import type { WidgetTone } from '@tc96/patterns'
 
 export const financeWidgetNames = [
   'market-share',

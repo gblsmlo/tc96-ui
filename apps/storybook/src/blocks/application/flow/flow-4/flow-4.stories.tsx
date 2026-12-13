@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Flow4 } from '@tc96/ui/blocks/application/flow/flow-4'
+import { Flow4 } from '@tc96/blocks/application/flow/flow-4'
 import { fn } from 'storybook/test'
 import { links, nodes } from '../fixtures/flow-4.ts'
 

@@ -3,7 +3,7 @@ import {
   type AgendaEntry,
   type AgendaPeriod,
   agendaWindow,
-} from '@tc96/ui/blocks/data/agenda'
+} from '@tc96/blocks/data/agenda'
 import { useState } from 'react'
 import {
   agendaAnchor,

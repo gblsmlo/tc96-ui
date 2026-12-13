@@ -4,8 +4,8 @@ import {
   ShapesIcon,
   UserIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { enVocabularyLabels } from '@tc96/ui/lib/vocabulary'
+import { Button } from '@tc96/primitives/button'
+import { enVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   DateProperty,
   RecordGroup,
@@ -13,7 +13,7 @@ import {
   RecordGroupRow,
   RecordGroupView,
   TextProperty,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useState } from 'react'
 import { ptBRPropertyLabels } from '../properties/properties-labels.ts'
 import type { RecordGroupControls } from './record-group-controls.ts'

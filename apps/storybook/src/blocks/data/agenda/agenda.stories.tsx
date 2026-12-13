@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordDialog1 } from '@tc96/ui/blocks/application/record-dialog/record-dialog-1'
+import { RecordDialog1 } from '@tc96/blocks/application/record-dialog/record-dialog-1'
 import {
   Agenda,
   type AgendaEntry,
@@ -7,8 +7,8 @@ import {
   type AgendaProps,
   type AgendaSlot,
   agendaWindow,
-} from '@tc96/ui/blocks/data/agenda'
-import { ToastProvider, toastManager } from '@tc96/ui/toast'
+} from '@tc96/blocks/data/agenda'
+import { ToastProvider, toastManager } from '@tc96/primitives/toast'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'

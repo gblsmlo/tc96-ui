@@ -6,7 +6,7 @@ import {
   FrameHeader,
   FramePanel,
   FrameTitle,
-} from '@tc96/ui/frame'
+} from '@tc96/primitives/frame'
 import { expect, within } from 'storybook/test'
 import { FrameCanvas } from './frame-frame.tsx'
 

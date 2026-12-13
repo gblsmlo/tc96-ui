@@ -6,7 +6,7 @@ import {
   type TabsListProps,
   TabsPanel,
   TabsTab,
-} from '@tc96/ui/tabs'
+} from '@tc96/primitives/tabs'
 import type { ComponentProps } from 'react'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
-import { ChatStatusBar } from '@tc96/ui/chat/chat-states'
-import { Spinner } from '@tc96/ui/spinner'
+import { Button } from '@tc96/primitives/button'
+import { ChatStatusBar } from '@tc96/primitives/chat/chat-states'
+import { Spinner } from '@tc96/primitives/spinner'
 import { expect, fn, userEvent } from 'storybook/test'
 
 const onReconnect = fn()

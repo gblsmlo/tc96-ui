@@ -15,12 +15,12 @@ import {
   TrashIcon,
   UsersIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { Checkbox } from '@tc96/ui/checkbox'
-import { CheckboxGroup } from '@tc96/ui/checkbox-group'
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/ui/menu'
-import { List, type ListVariant } from '@tc96/ui/patterns'
-import { Radio, RadioGroup } from '@tc96/ui/radio-group'
+import { Button } from '@tc96/primitives/button'
+import { Checkbox } from '@tc96/primitives/checkbox'
+import { CheckboxGroup } from '@tc96/primitives/checkbox-group'
+import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
+import { List, type ListVariant } from '@tc96/patterns'
+import { Radio, RadioGroup } from '@tc96/primitives/radio-group'
 import type { ListControls } from './list-controls.ts'
 
 export interface ListActionsProps {

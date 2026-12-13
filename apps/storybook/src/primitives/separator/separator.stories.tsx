@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Separator } from '@tc96/ui/separator'
+import { Separator } from '@tc96/primitives/separator'
 import { expect, within } from 'storybook/test'
 
 const rowOf = (separator: HTMLElement) => {

@@ -5,8 +5,8 @@ import {
   type TasksTask,
   tasksDefinition,
   tasksPriorities,
-} from '@tc96/ui/blocks/data/tasks'
-import { extendCollection } from '@tc96/ui/patterns/collection/core'
+} from '@tc96/blocks/data/tasks'
+import { extendCollection } from '@tc96/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
@@ -83,8 +83,8 @@ const meta = {
   parameters: {
     docs: {
       usage: `
-import { Tasks, tasksDefinition } from '@tc96/ui/blocks/data/tasks'
-import { extendCollection } from '@tc96/ui/patterns/collection/index'
+import { Tasks, tasksDefinition } from '@tc96/blocks/data/tasks'
+import { extendCollection } from '@tc96/patterns/collection/index'
 
 const view = extendCollection(tasksDefinition, {
   remove: { layouts: ['kanban'] },

@@ -1,15 +1,15 @@
-import { formatDate } from '@tc96/ui/helpers/date'
+import { formatDate } from '@tc96/core/helpers/date'
 import {
   createPriorityOptions,
   createStatusOptions,
   type PriorityLevel,
   propertyLabels,
   type StatusCategory,
-} from '@tc96/ui/lib/vocabulary'
+} from '@tc96/primitives/lib/vocabulary'
 import type {
   CalendarEventChipTone,
   CollectionRecords,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 
 export type TaskStatus = Extract<
   StatusCategory,

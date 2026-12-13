@@ -1,15 +1,15 @@
 import { DotsThreeIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Card,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@tc96/ui/card'
-import { GalleryView } from '@tc96/ui/patterns'
-import { Separator } from '@tc96/ui/separator'
-import { Text } from '@tc96/ui/text'
+} from '@tc96/primitives/card'
+import { GalleryView } from '@tc96/patterns'
+import { Separator } from '@tc96/primitives/separator'
+import { Text } from '@tc96/primitives/text'
 import { useEffect, useState } from 'react'
 import { sleep } from '../../test-utils/sleep'
 import {

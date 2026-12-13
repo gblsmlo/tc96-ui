@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Toggle } from '@tc96/ui/toggle'
+import { Toggle } from '@tc96/primitives/toggle'
 import {
   expect,
   fn,

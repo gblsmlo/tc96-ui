@@ -1,7 +1,7 @@
 import type {
   SettingsAccount1Field,
   SettingsAccount1Props,
-} from '@tc96/ui/blocks/application/settings/account/settings-account-1'
+} from '@tc96/blocks/application/settings/account/settings-account-1'
 
 export const settingsAccount1Fields: SettingsAccount1Field[] = [
   {

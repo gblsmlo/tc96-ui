@@ -1,4 +1,4 @@
-import type { SettingsAccount4Props } from '@tc96/ui/blocks/application/settings/account/settings-account-4'
+import type { SettingsAccount4Props } from '@tc96/blocks/application/settings/account/settings-account-4'
 
 export const settingsAccount4General: Pick<
   SettingsAccount4Props,

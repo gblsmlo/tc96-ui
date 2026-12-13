@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Badge } from '@tc96/ui/badge'
+import { Badge } from '@tc96/primitives/badge'
 import {
   AreaMetricWidget,
   MetricWidget,
   TrendIndicator,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { expect, within } from 'storybook/test'
 import { metaComponent } from '../../test-utils/meta-component'
 import { initialCampaigns } from '../collection/fixtures/campaigns'

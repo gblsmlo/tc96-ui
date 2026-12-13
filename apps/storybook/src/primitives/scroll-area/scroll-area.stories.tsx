@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ScrollArea, ScrollBar } from '@tc96/ui/scroll-area'
+import { ScrollArea, ScrollBar } from '@tc96/primitives/scroll-area'
 import type { ComponentProps } from 'react'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 

@@ -1,8 +1,8 @@
 # TC96 Storybook
 
 Catálogo visual interno para desenvolver e testar os patterns sobre os pacotes do
-workspace. As stories importam os patterns de `@tc96/ui/patterns` e os componentes de
-UI por subpath, como `@tc96/ui/button`. `packages/ui` é código do repositório, de origem COSS,
+workspace. As stories importam os patterns de `@tc96/patterns` e os componentes de
+UI por subpath, como `@tc96/primitives/button`. `packages/ui` é código do repositório, de origem COSS,
 listado em `packages/ui/ui.manifest.json`. Utilitários sem interface, MDX e documentação conceitual pertencem ao
 app Fumadocs em `apps/docs`.
 

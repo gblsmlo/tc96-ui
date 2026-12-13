@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordDialog5 } from '@tc96/ui/blocks/application/record-dialog/record-dialog-5'
+import { RecordDialog5 } from '@tc96/blocks/application/record-dialog/record-dialog-5'
 import { fn } from 'storybook/test'
 import { recordDialog5People } from '../../fixtures/record-dialog-5.ts'
 

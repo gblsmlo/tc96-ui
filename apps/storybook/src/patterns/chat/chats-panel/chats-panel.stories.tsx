@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { MenuRadioGroup, MenuRadioItem } from '@tc96/ui/menu'
+import { MenuRadioGroup, MenuRadioItem } from '@tc96/primitives/menu'
 import {
   ChatsPanel,
   ChatsPanelItem,
@@ -10,7 +10,7 @@ import {
   chatsPanelSkeletonWidths,
   ViewSettings,
   ViewSettingsSection,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { expect, fn, isInaccessible, userEvent, within } from 'storybook/test'
 import { Slot } from '../../../test-utils/anatomy-slot'
 import {

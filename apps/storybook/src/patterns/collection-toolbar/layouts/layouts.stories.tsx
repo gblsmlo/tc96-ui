@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { CollectionToolbar } from '@tc96/ui/patterns'
+import { CollectionToolbar } from '@tc96/patterns'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import { CollectionToolbarCanvas } from '../collection-toolbar-canvas.tsx'
 import { collectionToolbarControlArgs } from '../collection-toolbar-controls.ts'

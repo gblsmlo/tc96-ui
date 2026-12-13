@@ -1,0 +1,53 @@
+{
+  "block": "data/inventory",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Inventory",
+      "from": "@tc96/blocks/data/inventory"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/primitives/switch"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/primitives/input"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Inventory",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Inventory",
+      "child": "Switch",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Inventory",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Inventory",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-inventory--default"
+}

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SettingsWorkspace1 } from '@tc96/ui/blocks/application/settings/workspace/settings-workspace-1'
-import { SettingsWorkspace2 } from '@tc96/ui/blocks/application/settings/workspace/settings-workspace-2'
+import { SettingsWorkspace1 } from '@tc96/blocks/application/settings/workspace/settings-workspace-1'
+import { SettingsWorkspace2 } from '@tc96/blocks/application/settings/workspace/settings-workspace-2'
 import { fn } from 'storybook/test'
 import { timeZones, workspace } from '../fixtures/settings-workspace-1.ts'
 import { roles, seats, team } from '../fixtures/settings-workspace-2.ts'

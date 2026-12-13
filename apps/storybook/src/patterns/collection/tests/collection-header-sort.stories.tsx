@@ -8,7 +8,7 @@ import {
   defineCollection,
   defineCollectionParts,
   initialCollectionState,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useMemo, useState } from 'react'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 

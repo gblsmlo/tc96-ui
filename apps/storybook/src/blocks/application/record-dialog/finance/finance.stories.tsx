@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   FinanceRecordDialog,
   financeRecordDialogLabelsPtBr,
-} from '@tc96/ui/blocks/application/record-dialog/finance'
+} from '@tc96/blocks/application/record-dialog/finance'
 import { fn } from 'storybook/test'
 import {
   fintechAccounts,

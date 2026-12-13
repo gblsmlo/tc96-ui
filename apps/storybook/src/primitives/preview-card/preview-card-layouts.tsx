@@ -1,11 +1,11 @@
-import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
-import { Button } from '@tc96/ui/button'
+import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
+import { Button } from '@tc96/primitives/button'
 import {
   PreviewCard,
   PreviewCardPopup,
   PreviewCardPrimitive,
   PreviewCardTrigger,
-} from '@tc96/ui/preview-card'
+} from '@tc96/primitives/preview-card'
 import { type ComponentProps, useState } from 'react'
 
 interface PreviewCardControls {

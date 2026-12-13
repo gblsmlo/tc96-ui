@@ -1,0 +1,10 @@
+{
+  "name": "@tc96/primitives",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/components/*.tsx",
+    "./hooks/*": "./src/hooks/*.ts",
+    "./lib/*": "./src/lib/*.ts"
+  }
+}

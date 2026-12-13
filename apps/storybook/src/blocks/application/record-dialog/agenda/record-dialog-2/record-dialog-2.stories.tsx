@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordDialog2 } from '@tc96/ui/blocks/application/record-dialog/record-dialog-2'
+import { RecordDialog2 } from '@tc96/blocks/application/record-dialog/record-dialog-2'
 import { fn } from 'storybook/test'
 import {
   recordDialog2People,

@@ -1,4 +1,4 @@
-import type { OnboardingStep } from '@tc96/ui/blocks/application/onboarding/onboarding-1'
+import type { OnboardingStep } from '@tc96/blocks/application/onboarding/onboarding-1'
 
 export const simpleSteps: OnboardingStep[] = [
   {

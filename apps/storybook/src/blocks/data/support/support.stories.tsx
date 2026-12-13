@@ -4,7 +4,7 @@ import {
   type SupportProps,
   type SupportRule,
   type SupportRulesProps,
-} from '@tc96/ui/blocks/data/support'
+} from '@tc96/blocks/data/support'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -27,7 +27,7 @@ const meta = {
   parameters: {
     docs: {
       usage: `
-import { Support } from '@tc96/ui/blocks/data/support'
+import { Support } from '@tc96/blocks/data/support'
 
 export function SupportQueue({ page, state, onStateChange, onAction }) {
   return (

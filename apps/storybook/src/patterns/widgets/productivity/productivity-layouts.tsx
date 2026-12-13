@@ -5,14 +5,14 @@ import {
   PlusIcon,
   VideoCameraIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   AgendaWidget,
   ProjectCardWidget,
   TaskProgressWidget,
   UpcomingEventWidget,
   WorldClockWidget,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { type ReactElement, useState } from 'react'
 import type {
   ProductivityControls,

@@ -1,7 +1,7 @@
 import type { ArgTypes, Meta } from '@storybook/react-vite'
-import type { CollectionDensity } from '@tc96/ui/patterns'
+import type { CollectionDensity } from '@tc96/patterns'
 
-type DataTableComponent = typeof import('@tc96/ui/patterns').DataTable
+type DataTableComponent = typeof import('@tc96/patterns').DataTable
 
 export type DataTableStoryMeta<TArgs> = Omit<Meta<TArgs>, 'component'> & {
   component: DataTableComponent

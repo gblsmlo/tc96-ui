@@ -4,8 +4,8 @@ import type {
   TeamRole,
   TeamTeam,
   teamDefinition,
-} from '@tc96/ui/blocks/data/team'
-import type { CollectionStateOf } from '@tc96/ui/patterns/collection/core'
+} from '@tc96/blocks/data/team'
+import type { CollectionStateOf } from '@tc96/patterns/collection/core'
 
 const person = (id: string, label: string): TeamPerson => ({ id, label })
 

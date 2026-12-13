@@ -8,7 +8,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   ViewSettings5,
   type ViewSettings5Filter,
-} from '@tc96/ui/blocks/application/view-settings/view-settings-5'
+} from '@tc96/blocks/application/view-settings/view-settings-5'
 import {
   type PriorityLevel,
   priorityAppearance,
@@ -17,8 +17,8 @@ import {
   type StatusCategory,
   statusAppearance,
   statusLabels,
-} from '@tc96/ui/lib/vocabulary'
-import { PropertyMetaIcon } from '@tc96/ui/property-meta'
+} from '@tc96/primitives/lib/vocabulary'
+import { PropertyMetaIcon } from '@tc96/primitives/property-meta'
 import { fn } from 'storybook/test'
 import {
   boardModes,

@@ -16,7 +16,7 @@ import {
   MenuSubPopup,
   MenuSubTrigger,
   MenuTrigger,
-} from '@tc96/ui/menu'
+} from '@tc96/primitives/menu'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
   ComposedMenu,

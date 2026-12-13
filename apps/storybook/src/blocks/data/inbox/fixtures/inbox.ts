@@ -6,7 +6,7 @@ import {
   type InboxReceivedFilter,
   type InboxSort,
   inboxKindsByCategory,
-} from '@tc96/ui/blocks/data/inbox'
+} from '@tc96/blocks/data/inbox'
 
 export interface InboxFixtureEntry extends InboxEntry {
   minutesAgo: number

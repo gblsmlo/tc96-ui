@@ -1,10 +1,11 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import ts from 'typescript'
 import {
   propertyIcons,
   viewSettingsIcons,
 } from '../packages/ui/src/lib/vocabulary'
+import { isDirectoryEntry } from './files'
 
 export const domainRules = [
   'separate-definition',
@@ -107,13 +108,20 @@ function isFile(path: string) {
   }
 }
 
-function walk(directory: string): string[] {
+function walk(directory: string, seen = new Set<string>()): string[] {
+  let real: string
+  try {
+    real = realpathSync(directory)
+  } catch {
+    return []
+  }
+  if (seen.has(real)) return []
+  seen.add(real)
   return readdirSync(directory, { withFileTypes: true })
-    .flatMap((entry) =>
-      entry.isDirectory()
-        ? walk(join(directory, entry.name))
-        : [join(directory, entry.name)],
-    )
+    .flatMap((entry) => {
+      const path = join(directory, entry.name)
+      return isDirectoryEntry(entry, path) ? walk(path, seen) : [path]
+    })
     .sort()
 }
 
@@ -130,8 +138,8 @@ function withExtension(base: string) {
 function resolveModule(from: string, specifier: string, uiRoot: string) {
   if (specifier.startsWith('.'))
     return withExtension(resolve(dirname(from), specifier))
-  if (specifier.startsWith('@tc96/ui/')) {
-    const rest = specifier.slice('@tc96/ui/'.length)
+  if (specifier.startsWith('@tc96/primitives/')) {
+    const rest = specifier.slice('@tc96/primitives/'.length)
     return (
       withExtension(join(uiRoot, 'components', rest)) ??
       withExtension(join(uiRoot, rest))
@@ -865,7 +873,7 @@ class DomainScan {
         if (
           binding &&
           !binding.typeOnly &&
-          binding.specifier.startsWith('@tc96/ui/') &&
+          binding.specifier.startsWith('@tc96/primitives/') &&
           layoutComponents.has(binding.imported)
         )
           this.fail(
@@ -1013,7 +1021,11 @@ function isValueReference(node: ts.Identifier) {
 
 export function findDomains(dataRoot: string): Domain[] {
   return readdirSync(dataRoot, { withFileTypes: true })
-    .filter((item) => item.isDirectory() && item.name !== 'shared')
+    .filter(
+      (item) =>
+        isDirectoryEntry(item, join(dataRoot, item.name)) &&
+        item.name !== 'shared',
+    )
     .map((item) => item.name)
     .sort()
     .map((name) => {

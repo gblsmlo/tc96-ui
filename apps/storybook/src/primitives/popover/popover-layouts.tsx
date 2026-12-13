@@ -1,7 +1,7 @@
 import { InfoIcon, XIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { Field, FieldLabel } from '@tc96/ui/field'
-import { Input } from '@tc96/ui/input'
+import { Button } from '@tc96/primitives/button'
+import { Field, FieldLabel } from '@tc96/primitives/field'
+import { Input } from '@tc96/primitives/input'
 import {
   Popover,
   PopoverClose,
@@ -11,7 +11,7 @@ import {
   type PopoverPrimitive,
   PopoverTitle,
   PopoverTrigger,
-} from '@tc96/ui/popover'
+} from '@tc96/primitives/popover'
 import { useRef, useState } from 'react'
 
 interface PopoverControls {

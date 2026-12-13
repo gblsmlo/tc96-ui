@@ -1,11 +1,11 @@
-import { RadioGroupPrimitive, RadioPrimitive } from '@tc96/ui/radio-group'
+import { RadioGroupPrimitive, RadioPrimitive } from '@tc96/primitives/radio-group'
 import {
   SegmentedControl,
   SegmentedControlItem,
   type SegmentedControlSize,
-} from '@tc96/ui/segmented-control'
-import { TogglePrimitive } from '@tc96/ui/toggle'
-import { ToggleGroupPrimitive } from '@tc96/ui/toggle-group'
+} from '@tc96/primitives/segmented-control'
+import { TogglePrimitive } from '@tc96/primitives/toggle'
+import { ToggleGroupPrimitive } from '@tc96/primitives/toggle-group'
 import type { ComponentProps, ReactElement } from 'react'
 import {
   disabledRange,

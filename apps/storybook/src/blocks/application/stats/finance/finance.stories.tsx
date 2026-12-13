@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { StatsFinance } from '@tc96/ui/blocks/application/stats/finance'
+import { StatsFinance } from '@tc96/blocks/application/stats/finance'
 import { fn } from 'storybook/test'
 import { oneAccountSummary } from './stats-finance-data.ts'
 

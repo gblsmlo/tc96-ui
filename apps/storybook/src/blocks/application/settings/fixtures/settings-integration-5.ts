@@ -1,4 +1,4 @@
-import type { SettingsIntegration5App } from '@tc96/ui/blocks/application/settings/integration/settings-integration-5'
+import type { SettingsIntegration5App } from '@tc96/blocks/application/settings/integration/settings-integration-5'
 import linearLogo from '@thesvg/icons/linear'
 import slackLogo from '@thesvg/icons/slack'
 import stripeLogo from '@thesvg/icons/stripe'

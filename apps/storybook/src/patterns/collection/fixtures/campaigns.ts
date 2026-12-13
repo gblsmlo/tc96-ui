@@ -11,8 +11,8 @@ import {
   defineStatusAppearance,
   propertyLabels,
   statusLabels,
-} from '@tc96/ui/lib/vocabulary'
-import type { CollectionRecords, PropertyOption } from '@tc96/ui/patterns'
+} from '@tc96/primitives/lib/vocabulary'
+import type { CollectionRecords, PropertyOption } from '@tc96/patterns'
 
 export type CampaignObjective =
   | 'awareness'

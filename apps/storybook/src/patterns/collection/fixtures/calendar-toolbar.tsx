@@ -3,8 +3,8 @@ import {
   CaretRightIcon,
   type Icon as PhosphorIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { formatDate, formatDateRange } from '@tc96/ui/helpers/date'
+import { Button } from '@tc96/primitives/button'
+import { formatDate, formatDateRange } from '@tc96/core/helpers/date'
 import {
   MenuCheckboxItem,
   MenuGroup,
@@ -12,7 +12,7 @@ import {
   MenuSub,
   MenuSubPopup,
   MenuSubTrigger,
-} from '@tc96/ui/menu'
+} from '@tc96/primitives/menu'
 import {
   addCalendarDays,
   type CalendarDate,
@@ -22,9 +22,9 @@ import {
   fromZonedDateTime,
   ViewSettings,
   ViewSettingsSection,
-} from '@tc96/ui/patterns'
-import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
-import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/toggle-group'
+} from '@tc96/patterns'
+import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
+import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import type { ReactNode } from 'react'
 import { TIME_ZONE } from './tasks'
 

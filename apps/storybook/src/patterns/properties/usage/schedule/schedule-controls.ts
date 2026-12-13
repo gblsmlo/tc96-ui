@@ -3,7 +3,7 @@ import type {
   PropertyVariant,
   ScheduleFooterLayout,
   ScheduleTimeControl,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import { type ScheduleValueName, scheduleValueNames } from './schedule-data.ts'
 

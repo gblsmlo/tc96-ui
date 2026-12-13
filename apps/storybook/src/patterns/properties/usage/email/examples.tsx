@@ -1,4 +1,4 @@
-import { EmailProperty } from '@tc96/ui/patterns'
+import { EmailProperty } from '@tc96/patterns'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import { StatefulEmail } from './email-layouts.tsx'
 

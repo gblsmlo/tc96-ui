@@ -1,4 +1,4 @@
-import { PeopleProperty } from '@tc96/ui/patterns'
+import { PeopleProperty } from '@tc96/patterns'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import { teamOptions } from './people-data.ts'
 import { StatefulPeople } from './people-layouts.tsx'

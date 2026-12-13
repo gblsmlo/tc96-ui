@@ -1,5 +1,5 @@
 import type { Decorator } from '@storybook/react-vite'
-import { CollectionToolbar } from '@tc96/ui/patterns'
+import { CollectionToolbar } from '@tc96/patterns'
 
 export const ViewSwitcherCanvas: Decorator = (Story) => (
   <div className="w-full max-w-6xl p-6">

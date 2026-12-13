@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
-import { Badge } from '@tc96/ui/badge'
-import { Button } from '@tc96/ui/button'
+import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
+import { Badge } from '@tc96/primitives/badge'
+import { Button } from '@tc96/primitives/button'
 import {
   type ChatMemberEntry,
   ChatMemberSection,
-} from '@tc96/ui/chat/chat-members'
+} from '@tc96/primitives/chat/chat-members'
 import { expect, fn, userEvent, within } from 'storybook/test'
 
 const onRemove = fn((_name: string) => {})

@@ -1,5 +1,5 @@
 import type { StoryObj } from '@storybook/react-vite'
-import { DataTable } from '@tc96/ui/patterns'
+import { DataTable } from '@tc96/patterns'
 import { DataTableCanvas } from './data-table-canvas.tsx'
 import {
   type DataTableControls,

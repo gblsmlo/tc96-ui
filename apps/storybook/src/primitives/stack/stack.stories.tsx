@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Stack } from '@tc96/ui/stack'
+import { Stack } from '@tc96/primitives/stack'
 import type { ReactNode } from 'react'
 import { expect, within } from 'storybook/test'
 

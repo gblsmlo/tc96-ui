@@ -5,7 +5,7 @@ import {
   IconFrame,
   type MarketShareSegment,
   type PipelineStage,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 
 export type PipelinePeriod = 'month' | 'quarter'
 

@@ -1,5 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
-import type { EditableTextSize } from '@tc96/ui/patterns'
+import type { EditableTextSize } from '@tc96/patterns'
 
 export const editableTextSizes = [
   'sm',

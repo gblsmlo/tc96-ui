@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Toolbar,
   ToolbarButton,
@@ -7,7 +7,7 @@ import {
   ToolbarInput,
   ToolbarLink,
   ToolbarSeparator,
-} from '@tc96/ui/toolbar'
+} from '@tc96/primitives/toolbar'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { ComposedToolbar } from './toolbar-layouts.tsx'
 

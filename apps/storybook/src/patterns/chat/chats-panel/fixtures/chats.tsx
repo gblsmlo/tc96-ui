@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@tc96/ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import type { IconModule } from '@thesvg/icons'
 import instagram from '@thesvg/icons/instagram'
 import messenger from '@thesvg/icons/messenger'

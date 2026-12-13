@@ -1,12 +1,12 @@
 import { CheckIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from '@tc96/ui/input-group'
-import { Spinner } from '@tc96/ui/spinner'
+} from '@tc96/primitives/input-group'
+import { Spinner } from '@tc96/primitives/spinner'
 import { expect, within } from 'storybook/test'
 
 const meta = {

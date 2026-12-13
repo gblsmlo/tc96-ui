@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Navbar1 } from '@tc96/ui/blocks/application/navbar/navbar-1'
-import { MenuItem, MenuSeparator } from '@tc96/ui/menu'
+import { Navbar1 } from '@tc96/blocks/application/navbar/navbar-1'
+import { MenuItem, MenuSeparator } from '@tc96/primitives/menu'
 import { fn } from 'storybook/test'
 import { breadcrumbs, collaborators } from '../fixtures/navbar-1.ts'
 

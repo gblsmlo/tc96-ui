@@ -44,7 +44,7 @@ test('rewrites only the registry aliases to the workspace packages', () => {
   expect(normalizeImports(upstream)).toBe(`"use client";
 
 import { cn } from "@tc96/utils";
-import { Spinner } from "@tc96/ui/spinner";
+import { Spinner } from "@tc96/primitives/spinner";
 `)
   expect(normalizeImports('import { cn } from "@/lib/utils";')).toBe(
     'import { cn } from "@tc96/utils";',

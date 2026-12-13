@@ -21,7 +21,7 @@
     "themes:build": "bun packages/themes/scripts/build-themes.ts",
     "themes:check": "bun packages/themes/scripts/build-themes.ts --check",
     "typecheck": "tsc --noEmit",
-    "test:helpers": "bun test --isolate packages/ui/src/helpers",
+    "test:helpers": "bun test --isolate packages/core/src/helpers",
     "test:patterns": "bun scripts/test-patterns.ts",
     "test:scope": "bun scripts/test-scope.ts",
     "test:registry": "bun test --isolate packages/registry/src",

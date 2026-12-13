@@ -5,8 +5,8 @@ import {
   ShieldSlashIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
-import { ChatEmptyState } from '@tc96/ui/chat/chat-states'
+import { Button } from '@tc96/primitives/button'
+import { ChatEmptyState } from '@tc96/primitives/chat/chat-states'
 import { expect, fn, userEvent } from 'storybook/test'
 
 const onAction = fn()

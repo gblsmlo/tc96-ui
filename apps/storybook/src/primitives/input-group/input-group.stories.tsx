@@ -1,14 +1,14 @@
 import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
-import { Field, FieldDescription, FieldLabel } from '@tc96/ui/field'
+import { Button } from '@tc96/primitives/button'
+import { Field, FieldDescription, FieldLabel } from '@tc96/primitives/field'
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
   InputGroupTextarea,
-} from '@tc96/ui/input-group'
+} from '@tc96/primitives/input-group'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 
 type AddonAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start'

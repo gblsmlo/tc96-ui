@@ -1,0 +1,23 @@
+{
+  "block": "application/record-preview/record-preview-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordPreview1",
+      "from": "@tc96/blocks/application/record-preview/record-preview-1"
+    },
+    {
+      "id": "RecordPreviewView",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordPreview1",
+      "child": "RecordPreviewView",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-preview-recordpreview1--task"
+}

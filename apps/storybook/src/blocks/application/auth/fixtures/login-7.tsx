@@ -1,5 +1,5 @@
-import type { Login7FooterLink } from '@tc96/ui/blocks/application/auth/login-7'
-import { propertyLabels } from '@tc96/ui/lib/vocabulary'
+import type { Login7FooterLink } from '@tc96/blocks/application/auth/login-7'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 
 export const footerLinks: Login7FooterLink[] = [
   { href: '/privacy', label: 'Privacidade' },

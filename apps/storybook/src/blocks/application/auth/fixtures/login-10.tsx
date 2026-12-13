@@ -1,9 +1,9 @@
 import { StarIcon } from '@phosphor-icons/react'
-import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
+import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
 import type {
   Login10FooterLink,
   Login10Testimonial,
-} from '@tc96/ui/blocks/application/auth/login-10'
+} from '@tc96/blocks/application/auth/login-10'
 
 export const login10Testimonials: Login10Testimonial[] = [
   {

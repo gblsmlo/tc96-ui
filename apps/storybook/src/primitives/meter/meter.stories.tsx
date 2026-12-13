@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Meter,
   MeterIndicator,
@@ -7,7 +7,7 @@ import {
   type MeterPrimitive,
   MeterTrack,
   MeterValue,
-} from '@tc96/ui/meter'
+} from '@tc96/primitives/meter'
 import { useState } from 'react'
 import {
   expect,

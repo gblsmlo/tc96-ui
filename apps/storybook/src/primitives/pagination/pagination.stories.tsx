@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Pagination,
   PaginationContent,
@@ -8,7 +8,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from '@tc96/ui/pagination'
+} from '@tc96/primitives/pagination'
 import { expect, fn, isInaccessible, userEvent, within } from 'storybook/test'
 
 const pages = [1, 2, 3] as const
