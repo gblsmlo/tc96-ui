@@ -7,14 +7,14 @@
       "from": "@tc96/blocks/application/single-shell/single-shell-1"
     },
     {
-      "id": "PageMain",
+      "id": "PageFrame",
       "from": "@tc96/patterns"
     }
   ],
   "edges": [
     {
       "parent": "SingleShell1",
-      "child": "PageMain",
+      "child": "PageFrame",
       "slot": "children",
       "cardinality": "one"
     }

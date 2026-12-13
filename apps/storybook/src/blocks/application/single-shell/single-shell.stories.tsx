@@ -106,7 +106,7 @@ export const CompleteChecklistWithoutHorizontalScroll: Story = {
   },
   play: async ({ canvasElement }) => {
     const viewport = canvasElement.querySelector(
-      '[data-slot="page-main-content"] [data-slot="scroll-area-viewport"]',
+      '[data-slot="page-frame-content"] [data-slot="scroll-area-viewport"]',
     ) as HTMLElement
     const title = canvasElement.querySelector('h1') as HTMLElement
     const row = await waitFor(() => {

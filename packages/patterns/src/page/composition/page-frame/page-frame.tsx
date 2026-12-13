@@ -1,12 +1,18 @@
+import {
+  type ContainerProps,
+  containerVariants,
+} from '@tc96/primitives/container'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
 
-export interface PageMainProps {
+export interface PageFrameProps {
   /** The page content, in the region that takes the remaining space and scrolls when it overflows. */
   children?: ReactNode
   /** Classes merged on the root. */
   className?: string
+  /** Keeps the header, content, side panel and footer inside a centered container of this maximum width. Without it the frame fills its parent. */
+  container?: ContainerProps['size']
   /** Content of a `header` above the content; nothing renders when it is empty. */
   header?: ReactNode
   /**
@@ -48,15 +54,16 @@ function rowTemplate(hasHeader: boolean, hasFooter: boolean): string {
  * It is at least as tall as its parent, so the footer sits at the bottom of the screen even when the content is short.
  * It renders no `main`, because the shell's inset already is the page's main landmark; with only `children` it is the bare content region.
  */
-export function PageMain({
+export function PageFrame({
   children,
   className,
+  container,
   footer,
   header,
   headerSpan = 'full',
   sidebar,
   sidebarSide = 'right',
-}: Readonly<PageMainProps>): ReactElement {
+}: Readonly<PageFrameProps>): ReactElement {
   const hasHeader = Boolean(header)
   const hasFooter = Boolean(footer)
   const hasSidebar = Boolean(sidebar)
@@ -73,9 +80,10 @@ export function PageMain({
         'grid min-h-full min-w-0 flex-1 gap-4',
         rowTemplate(hasHeader, hasFooter),
         hasSidebar ? columnTemplates[sidebarSide] : columnTemplates.none,
+        container && containerVariants({ padded: false, size: container }),
         className,
       )}
-      data-slot="page-main"
+      data-slot="page-frame"
     >
       {hasHeader ? (
         <header
@@ -83,7 +91,7 @@ export function PageMain({
             'row-start-1 min-w-0',
             headerSpan === 'content' ? contentColumn : 'col-span-full',
           )}
-          data-slot="page-main-header"
+          data-slot="page-frame-header"
         >
           {header}
         </header>
@@ -94,7 +102,7 @@ export function PageMain({
           contentRow,
           contentColumn,
         )}
-        data-slot="page-main-content"
+        data-slot="page-frame-content"
       >
         <ScrollArea
           className={scrollAreaClassName}
@@ -110,7 +118,7 @@ export function PageMain({
             sidebarRows,
             sidebarColumn,
           )}
-          data-slot="page-main-sidebar"
+          data-slot="page-frame-sidebar"
         >
           <ScrollArea
             className={scrollAreaClassName}
@@ -123,7 +131,7 @@ export function PageMain({
       {hasFooter ? (
         <footer
           className="col-span-full row-start-[-2] min-w-0"
-          data-slot="page-main-footer"
+          data-slot="page-frame-footer"
         >
           {footer}
         </footer>

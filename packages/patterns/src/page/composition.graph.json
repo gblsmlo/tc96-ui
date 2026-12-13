@@ -2,7 +2,7 @@
   "pattern": "page",
   "nodes": [
     {
-      "id": "PageMain",
+      "id": "PageFrame",
       "from": "@tc96/patterns"
     },
     {
@@ -12,11 +12,11 @@
   ],
   "edges": [
     {
-      "parent": "PageMain",
+      "parent": "PageFrame",
       "child": "Stack",
       "slot": "children",
       "cardinality": "one"
     }
   ],
-  "reference": "patterns-page-main--header-content-footer"
+  "reference": "patterns-pageframe--header-content-footer"
 }

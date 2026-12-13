@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { PageMain } from '@tc96/patterns'
+import { PageFrame } from '@tc96/patterns'
 import { Stack } from '@tc96/primitives/stack'
 import type { ReactNode } from 'react'
 import { expect } from 'storybook/test'
 
 const sides = ['left', 'right'] as const
 const headerSpans = ['full', 'content'] as const
+const containers = ['sm', 'md', 'lg', 'xl', 'full'] as const
 
 function Placeholder({
   children,
@@ -38,17 +39,29 @@ const sidebar = (
   </Stack>
 )
 
-const content = (
-  <Stack align="start">
-    <Placeholder className="w-full">Main content</Placeholder>
-  </Stack>
-)
+const inCanvas = () => window.parent === window.top
+
+function MainContent() {
+  return inCanvas() ? (
+    <Stack align="center" className="h-full justify-center">
+      <Placeholder className="flex min-h-full min-w-full items-center justify-center">
+        Main content
+      </Placeholder>
+    </Stack>
+  ) : (
+    <Stack align="start">
+      <Placeholder className="w-full">Main content</Placeholder>
+    </Stack>
+  )
+}
+
+const content = <MainContent />
 
 const regionOutlines = [
-  '*:data-[slot=page-main-header]:rounded-md *:data-[slot=page-main-header]:border *:data-[slot=page-main-header]:border-dashed *:data-[slot=page-main-header]:border-muted-foreground/40 *:data-[slot=page-main-header]:p-2',
-  '*:data-[slot=page-main-content]:rounded-md *:data-[slot=page-main-content]:border *:data-[slot=page-main-content]:border-dashed *:data-[slot=page-main-content]:border-muted-foreground/40 *:data-[slot=page-main-content]:p-2',
-  '*:data-[slot=page-main-sidebar]:rounded-md *:data-[slot=page-main-sidebar]:border *:data-[slot=page-main-sidebar]:border-dashed *:data-[slot=page-main-sidebar]:border-muted-foreground/40 *:data-[slot=page-main-sidebar]:p-2',
-  '*:data-[slot=page-main-footer]:rounded-md *:data-[slot=page-main-footer]:border *:data-[slot=page-main-footer]:border-dashed *:data-[slot=page-main-footer]:border-muted-foreground/40 *:data-[slot=page-main-footer]:p-2',
+  '*:data-[slot=page-frame-header]:rounded-md *:data-[slot=page-frame-header]:border *:data-[slot=page-frame-header]:border-dashed *:data-[slot=page-frame-header]:border-muted-foreground/40 *:data-[slot=page-frame-header]:p-2',
+  '*:data-[slot=page-frame-content]:rounded-md *:data-[slot=page-frame-content]:border *:data-[slot=page-frame-content]:border-dashed *:data-[slot=page-frame-content]:border-muted-foreground/40 *:data-[slot=page-frame-content]:p-2',
+  '*:data-[slot=page-frame-sidebar]:rounded-md *:data-[slot=page-frame-sidebar]:border *:data-[slot=page-frame-sidebar]:border-dashed *:data-[slot=page-frame-sidebar]:border-muted-foreground/40 *:data-[slot=page-frame-sidebar]:p-2',
+  '*:data-[slot=page-frame-footer]:rounded-md *:data-[slot=page-frame-footer]:border *:data-[slot=page-frame-footer]:border-dashed *:data-[slot=page-frame-footer]:border-muted-foreground/40 *:data-[slot=page-frame-footer]:p-2',
 ].join(' ')
 
 const rows = Array.from({ length: 40 }, (_, index) => index + 1)
@@ -64,13 +77,16 @@ const longContent = (
 )
 
 const meta = {
-  title: 'Patterns/Page/Main',
-  component: PageMain,
+  title: 'Patterns/PageFrame',
+  component: PageFrame,
   args: {
     children: content,
-    className: regionOutlines,
+    className: inCanvas()
+      ? `${regionOutlines} [&_[data-slot=scroll-area-content]]:h-full`
+      : regionOutlines,
   },
   argTypes: {
+    container: { control: 'radio', options: containers },
     headerSpan: { control: 'select', options: headerSpans },
     sidebarSide: { control: 'select', options: sides },
     children: { control: false },
@@ -86,7 +102,7 @@ const meta = {
     ),
   ],
   parameters: {
-    controls: { include: ['headerSpan', 'sidebarSide'] },
+    controls: { include: ['container', 'headerSpan', 'sidebarSide'] },
     docs: {
       description: {
         component:
@@ -96,7 +112,7 @@ const meta = {
     },
     layout: 'fullscreen',
   },
-} satisfies Meta<typeof PageMain>
+} satisfies Meta<typeof PageFrame>
 
 export default meta
 
@@ -105,14 +121,14 @@ type Story = StoryObj<typeof meta>
 const region = (root: HTMLElement, slot: string) =>
   root.querySelector<HTMLElement>(`[data-slot="${slot}"]`)
 
-export const Empty: Story = {
+export const Default: Story = {
   play: async ({ canvasElement }) => {
-    await expect(region(canvasElement, 'page-main-header')).toBeNull()
-    await expect(region(canvasElement, 'page-main-footer')).toBeNull()
-    await expect(region(canvasElement, 'page-main-sidebar')).toBeNull()
+    await expect(region(canvasElement, 'page-frame-header')).toBeNull()
+    await expect(region(canvasElement, 'page-frame-footer')).toBeNull()
+    await expect(region(canvasElement, 'page-frame-sidebar')).toBeNull()
 
-    const root = region(canvasElement, 'page-main') as HTMLElement
-    const body = region(canvasElement, 'page-main-content') as HTMLElement
+    const root = region(canvasElement, 'page-frame') as HTMLElement
+    const body = region(canvasElement, 'page-frame-content') as HTMLElement
 
     await expect(body.getBoundingClientRect().height).toBe(
       root.getBoundingClientRect().height,
@@ -123,9 +139,9 @@ export const Empty: Story = {
 export const HeaderContentFooter: Story = {
   args: { footer, header },
   play: async ({ canvasElement }) => {
-    const top = region(canvasElement, 'page-main-header') as HTMLElement
-    const body = region(canvasElement, 'page-main-content') as HTMLElement
-    const bottom = region(canvasElement, 'page-main-footer') as HTMLElement
+    const top = region(canvasElement, 'page-frame-header') as HTMLElement
+    const body = region(canvasElement, 'page-frame-content') as HTMLElement
+    const bottom = region(canvasElement, 'page-frame-footer') as HTMLElement
 
     await expect(top.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       body.getBoundingClientRect().top,
@@ -133,7 +149,7 @@ export const HeaderContentFooter: Story = {
     await expect(body.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       bottom.getBoundingClientRect().top,
     )
-    await expect(region(canvasElement, 'page-main-sidebar')).toBeNull()
+    await expect(region(canvasElement, 'page-frame-sidebar')).toBeNull()
   },
 }
 
@@ -151,8 +167,8 @@ export const FillsParentHeight: Story = {
     const parent = canvasElement.querySelector(
       '[data-testid="block-parent"]',
     ) as HTMLElement
-    const root = region(canvasElement, 'page-main') as HTMLElement
-    const bottom = region(canvasElement, 'page-main-footer') as HTMLElement
+    const root = region(canvasElement, 'page-frame') as HTMLElement
+    const bottom = region(canvasElement, 'page-frame-footer') as HTMLElement
 
     await expect(root.getBoundingClientRect().height).toBe(
       parent.getBoundingClientRect().height,
@@ -166,8 +182,8 @@ export const FillsParentHeight: Story = {
 export const WithSidebar: Story = {
   args: { footer, header, sidebar },
   play: async ({ canvasElement }) => {
-    const body = region(canvasElement, 'page-main-content') as HTMLElement
-    const panel = region(canvasElement, 'page-main-sidebar') as HTMLElement
+    const body = region(canvasElement, 'page-frame-content') as HTMLElement
+    const panel = region(canvasElement, 'page-frame-sidebar') as HTMLElement
 
     await expect(body.getBoundingClientRect().right).toBeLessThanOrEqual(
       panel.getBoundingClientRect().left,
@@ -179,8 +195,8 @@ export const WithSidebar: Story = {
 export const SidebarOnTheLeft: Story = {
   args: { footer, header, sidebar, sidebarSide: 'left' },
   play: async ({ canvasElement }) => {
-    const body = region(canvasElement, 'page-main-content') as HTMLElement
-    const panel = region(canvasElement, 'page-main-sidebar') as HTMLElement
+    const body = region(canvasElement, 'page-frame-content') as HTMLElement
+    const panel = region(canvasElement, 'page-frame-sidebar') as HTMLElement
 
     await expect(panel.getBoundingClientRect().right).toBeLessThanOrEqual(
       body.getBoundingClientRect().left,
@@ -191,11 +207,11 @@ export const SidebarOnTheLeft: Story = {
 export const HeaderOverContent: Story = {
   args: { footer, header, headerSpan: 'content', sidebar },
   play: async ({ canvasElement }) => {
-    const root = region(canvasElement, 'page-main') as HTMLElement
-    const top = region(canvasElement, 'page-main-header') as HTMLElement
-    const body = region(canvasElement, 'page-main-content') as HTMLElement
-    const panel = region(canvasElement, 'page-main-sidebar') as HTMLElement
-    const bottom = region(canvasElement, 'page-main-footer') as HTMLElement
+    const root = region(canvasElement, 'page-frame') as HTMLElement
+    const top = region(canvasElement, 'page-frame-header') as HTMLElement
+    const body = region(canvasElement, 'page-frame-content') as HTMLElement
+    const panel = region(canvasElement, 'page-frame-sidebar') as HTMLElement
+    const bottom = region(canvasElement, 'page-frame-footer') as HTMLElement
 
     await expect(panel.getBoundingClientRect().top).toBe(
       top.getBoundingClientRect().top,
@@ -221,16 +237,44 @@ export const HeaderOverContent: Story = {
 export const LongContent: Story = {
   args: { children: longContent, footer, header },
   play: async ({ canvasElement }) => {
-    const root = region(canvasElement, 'page-main') as HTMLElement
+    const root = region(canvasElement, 'page-frame') as HTMLElement
     const viewport = region(
       canvasElement,
       'scroll-area-viewport',
     ) as HTMLElement
-    const bottom = region(canvasElement, 'page-main-footer') as HTMLElement
+    const bottom = region(canvasElement, 'page-frame-footer') as HTMLElement
 
     await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight)
     await expect(bottom.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       root.getBoundingClientRect().bottom,
     )
+  },
+}
+
+export const Contained: Story = {
+  args: { container: 'md', footer, header },
+  parameters: { viewport: { defaultViewport: 'desktop' } },
+  play: async ({ canvasElement }) => {
+    const root = region(canvasElement, 'page-frame') as HTMLElement
+    const parent = root.parentElement as HTMLElement
+    const rect = root.getBoundingClientRect()
+    const parentRect = parent.getBoundingClientRect()
+
+    await expect(rect.width).toBeLessThanOrEqual(768)
+    await expect(rect.left - parentRect.left).toBeCloseTo(
+      parentRect.right - rect.right,
+      0,
+    )
+    for (const slot of [
+      'page-frame-header',
+      'page-frame-content',
+      'page-frame-footer',
+    ]) {
+      const box = (
+        region(canvasElement, slot) as HTMLElement
+      ).getBoundingClientRect()
+      await expect(box.left).toBeGreaterThanOrEqual(rect.left)
+      await expect(box.right).toBeLessThanOrEqual(rect.right)
+    }
   },
 }

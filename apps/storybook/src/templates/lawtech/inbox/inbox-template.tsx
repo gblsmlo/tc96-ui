@@ -21,7 +21,7 @@ import { Inbox, type InboxProps } from '@tc96/blocks/data/inbox'
 import { Grid } from '@tc96/primitives/grid'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { IconFrame } from '@tc96/primitives/icon-frame'
-import { MetricWidget, PageMain } from '@tc96/patterns'
+import { MetricWidget, PageFrame } from '@tc96/patterns'
 import { trendDirection } from '@tc96/patterns/widgets/shared/trend-indicator'
 import type { ReactNode } from 'react'
 
@@ -159,7 +159,7 @@ export interface InboxTemplateProps {
 
 /**
  * The inbox page of a law office: `AppShellInsetSidebar` with the office navigation (Caixa de entrada active) and the
- * breadcrumb, which names the page (the `h1` is for screen readers only), then a `PageMain` whose header holds four compact `MetricWidget` indicator cards, each with its icon in an `IconFrame` and a trend `Badge` where a rise is bad (red) and a fall is good (green), and whose content is the `Inbox` block, the only part that scrolls. The page keeps no state; the
+ * breadcrumb, which names the page (the `h1` is for screen readers only), then a `PageFrame` whose header holds four compact `MetricWidget` indicator cards, each with its icon in an `IconFrame` and a trend `Badge` where a rise is bad (red) and a fall is good (green), and whose content is the `Inbox` block, the only part that scrolls. The page keeps no state; the
  * workspace, the person, every entry, indicator and handler come through props.
  */
 export function InboxTemplate({
@@ -175,7 +175,7 @@ export function InboxTemplate({
       navigation={navigation}
       scrollArea={false}
     >
-      <PageMain
+      <PageFrame
         header={
           <>
             <h1 className="sr-only">Caixa de entrada</h1>
@@ -216,7 +216,7 @@ export function InboxTemplate({
         }
       >
         <Inbox {...inbox} />
-      </PageMain>
+      </PageFrame>
     </AppShellInsetSidebar>
   )
 }

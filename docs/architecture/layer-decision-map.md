@@ -33,7 +33,7 @@ Patterns/
   Page/                  Main
   <outros patterns>/
 Blocks/                  partes de página com conteúdo realista, para copiar
-Templates/               páginas inteiras, montadas sobre um AppShell e Patterns/Page/Main
+Templates/               páginas inteiras, montadas sobre um AppShell e Patterns/PageFrame
 ```
 
 | Ordem | Raiz | Critério de entrada | Pode usar |
@@ -43,7 +43,7 @@ Templates/               páginas inteiras, montadas sobre um AppShell e Pattern
 | 3 | `Primitives` | Uma peça única, construída sobre a Base UI ou de layout, sem nenhum domínio do produto: `Button`, `Input`, `Box`, `Stack`, `Slot`, `Grid`, `Container` | Foundations |
 | 4 | `Patterns` | Junta dois ou mais primitivos, é importado como componente (tem API e props) e serve a mais de um caso. O miolo da página fica no grupo `Patterns/Page` | Primitives |
 | 5 | `Blocks` | Uma parte de página com conteúdo realista, copiada e adaptada, não importada | Primitives, Patterns |
-| 6 | `Templates` | Uma página inteira pronta para copiar, montada sobre um `AppShell*` e `Patterns/Page/Main` | todas as anteriores |
+| 6 | `Templates` | Uma página inteira pronta para copiar, montada sobre um `AppShell*` e `Patterns/PageFrame` | todas as anteriores |
 
 ### Como cada raiz é documentada
 
@@ -53,7 +53,7 @@ Templates/               páginas inteiras, montadas sobre um AppShell e Pattern
 | Primitives | `Primitives/Alert` | Um arquivo de stories por componente, com a página de docs gerada |
 | Patterns | `Patterns/DataTable` | Páginas sob o nó, em [`pattern-stories.md`](pattern-stories.md). O miolo da página é a story `Main` de `Patterns/Page`; a casca é um `AppShell*` |
 | Blocks | `Blocks/<Bloco>` | Uma story por variação, com o código à mostra |
-| Templates | `Templates/<Página>` | Uma story por página, montada sobre um `AppShell*` e `Patterns/Page/Main` |
+| Templates | `Templates/<Página>` | Uma story por página, montada sobre um `AppShell*` e `Patterns/PageFrame` |
 
 ### Regras que fecham a estrutura
 

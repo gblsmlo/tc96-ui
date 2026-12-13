@@ -1,4 +1,4 @@
-import { PageMain } from '@tc96/patterns/page/composition/page-main/page-main'
+import { PageFrame } from '@tc96/patterns/page/composition/page-frame/page-frame'
 import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
 
@@ -21,7 +21,7 @@ export interface SingleShell1Props {
   sidebarSide?: 'left' | 'right'
 }
 
-/** Page of one record inside an app shell: the header with the title and record properties, the body below it and the record groups in a sidebar. A centered container takes 80% of the shell content area, between 72rem and 90rem, so the side space grows with the screen and with a collapsed shell sidebar; the body stays at most `max-w-2xl` wide so its lines stay readable; 72rem is the 42rem body plus the 24rem sidebar, the gap and the padding. Composes `PageMain`; the page scrolls in the app shell, which runs with `padded={false}` and its default scroll area, so the body never scrolls on its own. */
+/** Page of one record inside an app shell: the header with the title and record properties, the body below it and the record groups in a sidebar. A centered container takes 80% of the shell content area, between 72rem and 90rem, so the side space grows with the screen and with a collapsed shell sidebar; the body stays at most `max-w-2xl` wide so its lines stay readable; 72rem is the 42rem body plus the 24rem sidebar, the gap and the padding. Composes `PageFrame`; the page scrolls in the app shell, which runs with `padded={false}` and its default scroll area, so the body never scrolls on its own. */
 export function SingleShell1({
   children,
   className,
@@ -39,7 +39,7 @@ export function SingleShell1({
       )}
       data-slot="single-shell"
     >
-      <PageMain
+      <PageFrame
         footer={footer}
         header={<div className="flex flex-col gap-4">{header}</div>}
         headerSpan={headerSpan}
@@ -49,7 +49,7 @@ export function SingleShell1({
         sidebarSide={sidebarSide}
       >
         <div className="flex max-w-2xl flex-col gap-4">{children}</div>
-      </PageMain>
+      </PageFrame>
     </div>
   )
 }

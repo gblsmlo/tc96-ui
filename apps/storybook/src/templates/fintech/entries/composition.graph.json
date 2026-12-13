@@ -11,7 +11,7 @@
       "from": "@tc96/blocks/application/shell/app-shell-inset-sidebar"
     },
     {
-      "id": "PageMain",
+      "id": "PageFrame",
       "from": "@tc96/patterns"
     },
     {
@@ -40,18 +40,18 @@
     },
     {
       "parent": "AppShellInsetSidebar",
-      "child": "PageMain",
+      "child": "PageFrame",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "PageMain",
+      "parent": "PageFrame",
       "child": "StatsFinance",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "PageMain",
+      "parent": "PageFrame",
       "child": "Finance",
       "slot": "children",
       "cardinality": "one"

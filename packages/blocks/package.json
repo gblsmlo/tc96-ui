@@ -4,5 +4,30 @@
   "type": "module",
   "exports": {
     "./*": "./src/*"
+  },
+  "dependencies": {
+    "@daypicker/react": "10.0.2",
+    "@phosphor-icons/react": "2.1.10",
+    "@platejs/basic-nodes": "53.0.0",
+    "@platejs/comment": "53.0.0",
+    "@platejs/slash-command": "53.0.0",
+    "@platejs/suggestion": "53.2.3",
+    "@platejs/yjs": "53.5.6",
+    "@tanstack/charts": "1.5.0",
+    "@tanstack/react-form": "1.33.5",
+    "@tanstack/react-table": "9.2.4",
+    "@tc96/core": "workspace:*",
+    "@tc96/patterns": "workspace:*",
+    "@tc96/primitives": "workspace:*",
+    "@tc96/utils": "workspace:*",
+    "class-variance-authority": "0.7.1",
+    "platejs": "53.3.14",
+    "recharts": "3.10.1",
+    "y-protocols": "1.0.7",
+    "yjs": "13.6.33"
+  },
+  "peerDependencies": {
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
   }
 }
