@@ -20,9 +20,11 @@ import { IconLabelProperty } from '@tc96/patterns/properties/display/icon-label/
 import { PeopleProperty } from '@tc96/patterns/properties/display/people/people-property'
 import { SelectProperty } from '@tc96/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/patterns/properties/display/tags/tags-property'
+import { Button } from '@tc96/primitives/button'
 import {
   propertyIcons,
   statusAppearance,
+  statusColor,
 } from '@tc96/primitives/lib/vocabulary'
 import { dataPriorityAppearance } from '../shared/properties/data-priority'
 import { dataSelectOptions } from '../shared/properties/data-properties'
@@ -68,11 +70,47 @@ export const TasksStatusCell: TasksCell = ({ labels, record, report }) => (
   />
 )
 
-/** Renders the title of a task. */
+/** The circle before a task's title: empty until the task is done, then the Concluído icon. Pressing it reports an `edit` of `status`, `done` or back to `todo`. */
+export function TasksCompleteToggle({
+  labels,
+  record,
+  report,
+}: Pick<TasksCellProps, 'labels' | 'record' | 'report'>) {
+  const done = record.status === 'done'
+  const { icon: Icon } = statusAppearance[done ? 'done' : 'todo']
+  return (
+    <Button
+      aria-label={`${labels.actions.complete}: ${record.title}`}
+      aria-pressed={done}
+      data-slot="tasks-complete-toggle"
+      onClick={() =>
+        report({
+          field: 'status',
+          id: record.id,
+          type: 'edit',
+          value: done ? 'todo' : 'done',
+        })
+      }
+      size="icon-xs"
+      variant="ghost"
+    >
+      <Icon
+        aria-hidden
+        style={{ color: statusColor(done ? 'done' : 'todo') }}
+        weight={done ? 'fill' : 'regular'}
+      />
+    </Button>
+  )
+}
+
+/** Renders the title of a task, after the complete toggle when the parts options set `completable`. */
 export const TasksTitleCell: TasksCell = (props) => (
   <IconLabelProperty
     className="font-medium text-foreground"
     label={props.record.title}
+    leading={
+      props.options.completable ? <TasksCompleteToggle {...props} /> : null
+    }
     variant="plain"
   />
 )

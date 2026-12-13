@@ -26,6 +26,8 @@ export type TasksProps<
   catalogs?: CollectionProps<D, TasksPartsOptions>['catalogs']
   /** The tag catalog: the tags a task shows and the Tags picker offers. */
   tags?: readonly TasksTag[]
+  /** Draws a toggle before each title that reports an `edit` of `status`: `done`, or `todo` when the task is already done. Tasks2 sets it. */
+  completable?: boolean
   /** ISO instant Atualizada measures today against; defaults to the time of the render. */
   now?: string
   /** The page to show. A sub-task checklist toggle reaches `onAction` as an `edit` of `status`, `done` when checked and `todo` when cleared. */
@@ -36,8 +38,17 @@ export type TasksProps<
 export function Tasks<
   const D extends CollectionDefinition = typeof tasksDefinition,
 >(props: TasksProps<D>): ReactNode {
-  const { catalogs, definition, now, onAction, parts, records, tags, ...rest } =
-    props as unknown as TasksProps<typeof tasksDefinition>
+  const {
+    catalogs,
+    completable,
+    definition,
+    now,
+    onAction,
+    parts,
+    records,
+    tags,
+    ...rest
+  } = props as unknown as TasksProps<typeof tasksDefinition>
   const activeDefinition = definition ?? tasksDefinition
   const { noKind, unassigned } = activeDefinition.texts
   const choiceCatalogs = useMemo(
@@ -55,9 +66,14 @@ export function Tasks<
   const mountedParts = useMemo(
     () => ({
       ...base,
-      options: { ...base.options, now, tags: tags ?? base.options.tags },
+      options: {
+        ...base.options,
+        completable,
+        now,
+        tags: tags ?? base.options.tags,
+      },
     }),
-    [base, now, tags],
+    [base, completable, now, tags],
   )
   const rows = useMemo(() => records.map(tasksRowOf), [records])
   const mounted = {

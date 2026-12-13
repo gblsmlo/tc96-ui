@@ -99,6 +99,21 @@ const view = extendCollection(tasksDefinition, {
   change: { texts: { title: 'Minhas tarefas' } },
 })
 
+// Tasks2: the same block with sub-tasks. A task lists them in \`subtasks\`;
+// checking one in "Ver subtarefas" reaches onAction as an edit of \`status\`.
+const withSubtasks = extendCollection(tasksDefinition, {
+  add: {
+    subRecords: {
+      field: 'subtasks',
+      hideable: true,
+      completed: 'completed',
+      create: {
+        fields: [{ id: 'status' }, { id: 'priority' }, { id: 'assignees' }],
+      },
+    },
+  },
+})
+
 export function TasksScreen({ records, people, kinds, tags, state, onStateChange, onAction }) {
   return (
     <Tasks
@@ -148,6 +163,7 @@ const [firstTree] = tasks2.filter((task) => task.subtasks?.length)
 export const Tasks2: Story = {
   args: {
     catalogs: { kinds: tasks2Kinds, people: tasks2People },
+    completable: true,
     defaultState: { groupBy: null, layout: 'datatable' },
     records: tasks2,
     savedViews: [],
@@ -185,6 +201,177 @@ const subtasksCount = (canvasElement: HTMLElement) =>
   within(cardOf(canvasElement, treeTitle)).getByRole('button', {
     name: tasks2Definition.texts.subRecordsOf.replace('{label}', treeTitle),
   })
+
+const [firstSubtask] = firstTree?.subtasks ?? []
+const subtaskTitle = firstSubtask?.title ?? ''
+
+const rowOf = (canvasElement: HTMLElement, title: string) => {
+  const row = within(canvasElement).getByText(title).closest('tr')
+  if (row === null) throw new Error(`no row for ${title}`)
+  return row
+}
+
+const tableArgs2 = {
+  ...tasks2Args,
+  defaultState: { groupBy: null, layout: 'datatable' },
+} satisfies Partial<TasksProps>
+
+export const Tasks2TableExpandsSubtasks: Story = {
+  args: tableArgs2,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(
+      await canvas.findByRole('button', {
+        name: `Expandir subtarefas de ${treeTitle}`,
+      }),
+    )
+    await expect(await canvas.findByText(subtaskTitle)).toBeVisible()
+    await expect(
+      within(rowOf(canvasElement, subtaskTitle)).getByRole('checkbox'),
+    ).toHaveAttribute('aria-disabled', 'true')
+    await expect(
+      within(rowOf(canvasElement, treeTitle)).getByRole('checkbox'),
+    ).not.toHaveAttribute('aria-disabled')
+    await userEvent.click(
+      canvas.getByRole('button', {
+        name: `Recolher subtarefas de ${treeTitle}`,
+      }),
+    )
+    await waitFor(() => expect(canvas.queryByText(subtaskTitle)).toBeNull())
+  },
+  render: renderTasks2,
+  tags: ['!dev', '!autodocs'],
+}
+
+export const Tasks2FilterChangesTheRows: Story = {
+  args: tableArgs2,
+  play: async ({ canvasElement }) => {
+    await within(canvasElement).findAllByRole('combobox', {
+      name: /^Status: /,
+    })
+    await expect(new Set(statusNames(canvasElement)).size).toBeGreaterThan(1)
+    const menu = await openDisplayMenu(canvasElement)
+    await userEvent.click(menu.getByRole('menuitem', { name: /^Status/ }))
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'A fazer' }),
+    )
+    await closeMenu()
+    await waitFor(() =>
+      expect(new Set(statusNames(canvasElement))).toEqual(
+        new Set(['Status: A fazer']),
+      ),
+    )
+  },
+  render: renderTasks2,
+  tags: ['!dev', '!autodocs'],
+}
+
+export const Tasks2EditsSubtaskPriority: Story = {
+  args: tableArgs2,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(
+      await canvas.findByRole('button', {
+        name: `Expandir subtarefas de ${treeTitle}`,
+      }),
+    )
+    await canvas.findByText(subtaskTitle)
+    const priority = within(rowOf(canvasElement, subtaskTitle)).getByRole(
+      'combobox',
+      { name: /^Prioridade: / },
+    )
+    await expect(priority).toHaveAccessibleName('Prioridade: Urgente')
+    await userEvent.click(priority)
+    await userEvent.click(await screen.findByRole('option', { name: 'Baixa' }))
+    await waitFor(() =>
+      expect(
+        within(rowOf(canvasElement, subtaskTitle)).getByRole('combobox', {
+          name: /^Prioridade: /,
+        }),
+      ).toHaveAccessibleName('Prioridade: Baixa'),
+    )
+  },
+  render: renderTasks2,
+  tags: ['!dev', '!autodocs'],
+}
+
+export const Tasks2CompletesFromTheTitle: Story = {
+  args: tableArgs2,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await canvas.findByText(treeTitle)
+    const statusOf = () =>
+      within(rowOf(canvasElement, treeTitle)).getByRole('combobox', {
+        name: /^Status: /,
+      })
+    const toggle = within(rowOf(canvasElement, treeTitle)).getByRole('button', {
+      name: `Concluir: ${treeTitle}`,
+    })
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    await userEvent.click(toggle)
+    await waitFor(() =>
+      expect(statusOf()).toHaveAccessibleName('Status: Concluído'),
+    )
+    const pressed = within(rowOf(canvasElement, treeTitle)).getByRole(
+      'button',
+      { name: `Concluir: ${treeTitle}` },
+    )
+    await expect(pressed).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(pressed)
+    await waitFor(() =>
+      expect(statusOf()).toHaveAccessibleName('Status: A fazer'),
+    )
+  },
+  render: renderTasks2,
+  tags: ['!dev', '!autodocs'],
+}
+
+export const Tasks2KanbanCompletesFromTheTitle: Story = {
+  args: { ...tasks2Args, defaultState: { groupBy: null, layout: 'kanban' } },
+  play: async ({ canvasElement }) => {
+    const columnOf = (name: string) =>
+      within(canvasElement).getByRole('region', {
+        name: new RegExp(`^${name}`),
+      })
+    await waitFor(() => cardOf(canvasElement, treeTitle))
+    await expect(
+      within(columnOf('Em andamento')).getByText(treeTitle),
+    ).toBeVisible()
+    await userEvent.click(
+      within(cardOf(canvasElement, treeTitle)).getByRole('button', {
+        name: `Concluir: ${treeTitle}`,
+      }),
+    )
+    await waitFor(() =>
+      expect(within(columnOf('Concluído')).getByText(treeTitle)).toBeVisible(),
+    )
+  },
+  render: renderTasks2,
+  tags: ['!dev', '!autodocs'],
+}
+
+export const Tasks2CompletesTheSelection: Story = {
+  args: tableArgs2,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await canvas.findByText(treeTitle)
+    await userEvent.click(
+      within(rowOf(canvasElement, treeTitle)).getByRole('checkbox'),
+    )
+    await userEvent.click(
+      await canvas.findByRole('button', { name: 'Concluir' }),
+    )
+    await waitFor(() =>
+      expect(
+        within(rowOf(canvasElement, treeTitle)).getByRole('combobox', {
+          name: /^Status: /,
+        }),
+      ).toHaveAccessibleName('Status: Concluído'),
+    )
+  },
+  render: renderTasks2,
+  tags: ['!dev', '!autodocs'],
+}
 
 export const Tasks2ListExpandsSubtasks: Story = {
   args: { ...tasks2Args, defaultState: { groupBy: null, layout: 'list' } },

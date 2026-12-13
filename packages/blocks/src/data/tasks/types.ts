@@ -47,6 +47,8 @@ export interface TasksRow extends TasksTask {
 }
 
 export interface TasksPartsOptions {
+  /** Draws a toggle before each title that marks the task Concluído, or A fazer again when it is done. */
+  readonly completable?: boolean
   /** ISO instant Atualizada measures today against; without it, the time of the render. */
   readonly now?: string
   /** The tag catalog: the tags a task shows and the Tags picker offers. */

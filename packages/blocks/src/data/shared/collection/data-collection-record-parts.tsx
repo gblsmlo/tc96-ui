@@ -1,6 +1,7 @@
 import {
   KanbanCard,
   KanbanCardBody,
+  KanbanCardControl,
   KanbanCardDescription,
   KanbanCardField,
   KanbanCardFieldLabel,
@@ -198,6 +199,8 @@ export interface DataCollectionKanbanCardProps {
   children?: ReactNode
   /** Content rendered at the bottom. */
   footer?: ReactNode
+  /** A control drawn before the title, above the open trigger. */
+  leading?: ReactNode
   /** Called with the record the user opens; rows and titles open only when set. */
   onOpen?: () => void
   /** The open label of the component. */
@@ -212,6 +215,7 @@ export function DataCollectionKanbanCard({
   children,
   fields = [],
   footer,
+  leading,
   onOpen,
   openLabel,
   title,
@@ -222,7 +226,18 @@ export function DataCollectionKanbanCard({
         <KanbanCardOpenTrigger aria-label={openLabel} onClick={onOpen} />
       ) : null}
       <KanbanCardHeader>
-        <KanbanCardTitle className="min-w-0 truncate">{title}</KanbanCardTitle>
+        {leading ? (
+          <span className="flex min-w-0 items-center gap-1.5">
+            <KanbanCardControl>{leading}</KanbanCardControl>
+            <KanbanCardTitle className="min-w-0 truncate">
+              {title}
+            </KanbanCardTitle>
+          </span>
+        ) : (
+          <KanbanCardTitle className="min-w-0 truncate">
+            {title}
+          </KanbanCardTitle>
+        )}
         <KanbanCardDescription className="truncate tabular-nums">
           <DataCollectionCaption parts={caption} />
         </KanbanCardDescription>
