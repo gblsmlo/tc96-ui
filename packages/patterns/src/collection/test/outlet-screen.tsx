@@ -39,11 +39,13 @@ export function Screen({
   layout = 'list',
   loading,
   loadingLabel,
+  Outlet = CollectionLayoutOutlet,
 }: Readonly<{
   items: Item[]
   layout?: 'kanban' | 'list'
   loading?: boolean
   loadingLabel?: string
+  Outlet?: typeof CollectionLayoutOutlet
 }>): ReactElement {
   const collection = makeCollection(items, loadingLabel)
   return (
@@ -54,7 +56,7 @@ export function Screen({
         layout,
       }}
     >
-      <CollectionLayoutOutlet
+      <Outlet
         collection={collection}
         loading={loading}
         renderKanbanRecord={(record: Item) => record.title}
