@@ -292,7 +292,9 @@ export interface CollectionChangeInput<D> {
   }
   readonly labels?: CollectionDeepPartial<CollectionLabelsOf<D>>
   readonly texts?: CollectionDeepPartial<CollectionTextsOf<D>>
-  readonly defaults?: CollectionDefaultsOf<CollectionIdsOf<D>>
+  readonly defaults?: CollectionDefaultsOf<
+    Omit<CollectionIdsOf<D>, 'column'> & { column: string }
+  >
   readonly create?: {
     readonly options?: readonly CollectionCreateIds<D>[]
   }
@@ -479,6 +481,14 @@ export type CollectionChangeCheck<D, C, R = unknown, A = unknown> = Rule<
       | AddedColumns<A>
     >,
     'change.kanban.fields takes the column ids that stay or are added'
+  > &
+  Rule<
+    Within<
+      IdsOfList<Member<Member<C, 'defaults'>, 'visibleColumns'>>,
+      | Exclude<CollectionColumnIds<D>, MaybeRemoved<R, 'columns'>>
+      | AddedColumns<A>
+    >,
+    'change.defaults.visibleColumns takes the column ids that stay or are added'
   > &
   Rule<
     Within<keyof Member<C, 'filters'>, CollectionFilterIds<D>>,

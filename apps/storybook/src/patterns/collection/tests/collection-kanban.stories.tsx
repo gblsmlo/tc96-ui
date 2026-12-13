@@ -62,7 +62,9 @@ function EntryGroupCreate({
 }
 
 const ownerBoardParts = defineCollectionParts(ownerBoardView, {
-  ...boardParts,
+  cells: boardParts.cells,
+  icons: boardParts.icons,
+  records: boardParts.records,
   slots: { kanbanGroup: EntryGroupCreate },
 })
 
