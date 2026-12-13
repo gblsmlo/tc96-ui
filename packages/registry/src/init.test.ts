@@ -89,6 +89,39 @@ test('keeps an edited components.json and runs again without changes', async () 
   expect(await readJson(root, 'components.json')).toEqual(custom)
 })
 
+test('moves a single-package consumer off @tc96/ui onto the four packages', async () => {
+  const root = await monorepo()
+  await writeFile(
+    join(root, 'components.json'),
+    JSON.stringify({
+      aliases: {
+        ui: '@tc96/ui',
+        utils: '@acme/utils',
+        patterns: '@tc96/ui/patterns',
+        blocks: '@tc96/ui/blocks',
+      },
+    }),
+  )
+  const result = await init(root)
+  expect(result.components).toBe('kept')
+  expect(result.exportsAdded).toContain('./collection/types/*')
+  expect(result.exportsAdded).toContain('./*/parts')
+  expect(result.warnings[0]).toContain('pointed ui at @tc96/ui')
+  const components = await readJson(root, 'components.json')
+  expect(components.aliases).toMatchObject({
+    ui: '@tc96/primitives',
+    utils: '@acme/utils',
+    helpers: '@tc96/core/helpers',
+    patterns: '@tc96/patterns',
+    blocks: '@tc96/blocks',
+  })
+  const patterns = await readJson(root, 'packages/patterns/package.json')
+  expect(patterns.exports['./*/parts']).toBe('./src/*/parts.ts')
+  expect(patterns.exports['./collection/types/*']).toBe(
+    './src/collection/types/*.ts',
+  )
+})
+
 test('leaves the packages alone when components.json points elsewhere', async () => {
   const root = await monorepo()
   await writeFile(

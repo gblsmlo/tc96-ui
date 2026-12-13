@@ -125,6 +125,18 @@
         "vitest": "^4.1.10",
       },
     },
+    "packages/blocks": {
+      "name": "@tc96/blocks",
+    },
+    "packages/core": {
+      "name": "@tc96/core",
+    },
+    "packages/patterns": {
+      "name": "@tc96/patterns",
+    },
+    "packages/primitives": {
+      "name": "@tc96/primitives",
+    },
     "packages/registry": {
       "name": "@tc96/registry",
       "dependencies": {
@@ -699,9 +711,17 @@
 
     "@tanstack/virtual-core": ["@tanstack/virtual-core@3.17.0", "", {}, "sha512-gOxY/hFkPh/XQYhnThBHzkbkX3Ed+z/iushyz+R+JAr213aXxUDgQoTgTdrDpBSRsjFM73P/KfUyWmaF9WHMkQ=="],
 
+    "@tc96/blocks": ["@tc96/blocks@workspace:packages/blocks"],
+
+    "@tc96/core": ["@tc96/core@workspace:packages/core"],
+
     "@tc96/docs": ["@tc96/docs@workspace:apps/docs"],
 
     "@tc96/example": ["@tc96/example@workspace:apps/example"],
+
+    "@tc96/patterns": ["@tc96/patterns@workspace:packages/patterns"],
+
+    "@tc96/primitives": ["@tc96/primitives@workspace:packages/primitives"],
 
     "@tc96/registry": ["@tc96/registry@workspace:packages/registry"],
 

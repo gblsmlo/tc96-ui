@@ -35,8 +35,8 @@ export const packageLayouts = {
     name: '@tc96/patterns',
     exports: {
       '.': './src/index.ts',
-      './*': './src/*.tsx',
       './*/core': './src/*/core.ts',
+      './*/parts': './src/*/parts.ts',
       './data-grid/hooks/*': './src/data-grid/hooks/*.ts',
       './data-grid/lib/create-select-column':
         './src/data-grid/lib/create-select-column.tsx',
@@ -48,7 +48,14 @@ export const packageLayouts = {
         './src/data-table/data-table-features.ts',
       './data-table/data-table-types': './src/data-table/data-table-types.ts',
       './data-table/use-data-table': './src/data-table/use-data-table.ts',
+      './collection/types/*': './src/collection/types/*.ts',
+      './rich-text-editor': './src/rich-text-editor/index.ts',
+      './collection-toolbar/view-settings/components':
+        './src/collection-toolbar/view-settings/components/index.ts',
+      './collection-toolbar/view-switcher/components':
+        './src/collection-toolbar/view-switcher/components/index.ts',
       './record-dialog/hooks/*': './src/record-dialog/hooks/*.ts',
+      './*': './src/*.tsx',
     },
   },
   blocks: {
@@ -162,10 +169,14 @@ export async function init(root: string): Promise<InitResult> {
     ? undefined
     : JSON.parse(readFileSync(componentsPath, 'utf8'))?.aliases?.ui
   const warnings: string[] = []
+  const primitivesName = packageName(root, packageLayouts.primitives.directory)
+  const legacyUi =
+    configuredUi === '@tc96/ui' && configuredUi !== primitivesName
   if (
     !created &&
+    !legacyUi &&
     configuredUi !== packageLayouts.primitives.name &&
-    configuredUi !== packageName(root, packageLayouts.primitives.directory)
+    configuredUi !== primitivesName
   ) {
     warnings.push(
       `components.json points ui to ${configuredUi}, not to ${packageLayouts.primitives.directory} (${packageLayouts.primitives.name}); its exports were left alone. Make each alias resolve through tsconfig paths or package exports.`,
@@ -197,11 +208,38 @@ export async function init(root: string): Promise<InitResult> {
       packageName(root, packageLayouts.blocks.directory) ??
       packageLayouts.blocks.name,
   }
-  if (created)
-    await writeFile(
-      componentsPath,
-      `${JSON.stringify(defaultComponents(root, names), null, 2)}\n`,
-    )
+  if (created || legacyUi) {
+    const defaults = defaultComponents(root, names)
+    if (created)
+      await writeFile(componentsPath, `${JSON.stringify(defaults, null, 2)}\n`)
+    else {
+      const current = JSON.parse(readFileSync(componentsPath, 'utf8'))
+      await writeFile(
+        componentsPath,
+        `${JSON.stringify(
+          {
+            ...current,
+            aliases: {
+              ...defaults.aliases,
+              ...current.aliases,
+              ui: defaults.aliases.ui,
+              components: defaults.aliases.components,
+              lib: defaults.aliases.lib,
+              hooks: defaults.aliases.hooks,
+              helpers: defaults.aliases.helpers,
+              patterns: defaults.aliases.patterns,
+              blocks: defaults.aliases.blocks,
+            },
+          },
+          null,
+          2,
+        )}\n`,
+      )
+      warnings.push(
+        'components.json pointed ui at @tc96/ui; aliases now point at core, primitives, patterns and blocks.',
+      )
+    }
+  }
   const listed = new Set(
     workspacePackages(root).map(({ directory }) => directory),
   )

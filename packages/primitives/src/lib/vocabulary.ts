@@ -80,27 +80,61 @@ import {
   accountTypeIconName,
   activityIconName,
   attachmentTypeAppearanceData,
+  type VocabularyRegister as CoreVocabularyRegister,
+  type DefaultDomainState,
+  type DefaultPriorityLevel,
+  type DefaultStatusCategory,
   type Direction,
-  type DomainState,
   directionAppearanceData,
-  domainStateCategory,
+  domainStateCategory as domainStateCategoryData,
   type PaymentMethod,
-  type PriorityLevel,
   type PropertyIconKey,
   paymentMethodIconName,
   priorityAppearanceData,
-  priorityLabels,
+  priorityLabels as priorityLabelData,
+  priorityRank as priorityRankData,
   propertyIconName,
   type ReferencePropertyKind,
   referenceKindIconName,
-  type StatusCategory,
+  stateLabels as stateLabelData,
   statusAppearanceData,
-  statusLabels,
+  statusLabels as statusLabelData,
   type ViewSettingsIconKey,
   type VocabularyIconName,
   viewSettingsIconName,
 } from '@tc96/core/vocabulary'
 import type { ComponentType, SVGProps } from 'react'
+
+export interface VocabularyRegister extends CoreVocabularyRegister {}
+
+export type Registered<
+  TKey extends string,
+  TDefault extends string,
+> = VocabularyRegister extends Record<TKey, infer TValue extends string>
+  ? TValue
+  : TDefault
+
+export type StatusCategory = Registered<'statusCategory', DefaultStatusCategory>
+export type DomainState = Registered<'domainState', DefaultDomainState>
+export type PriorityLevel = Registered<'priorityLevel', DefaultPriorityLevel>
+
+export const domainStateCategory = domainStateCategoryData satisfies Record<
+  DomainState,
+  StatusCategory
+>
+export const priorityLabels = priorityLabelData satisfies Record<
+  PriorityLevel,
+  string
+>
+export const priorityRank = priorityRankData satisfies Record<
+  PriorityLevel,
+  number
+>
+export const stateLabels = stateLabelData satisfies Record<DomainState, string>
+export const statusLabels = statusLabelData satisfies Record<
+  StatusCategory,
+  string
+>
 
 export type { PropertyTone }
 export type {
@@ -115,14 +149,10 @@ export type {
   DefaultPriorityLevel,
   DefaultStatusCategory,
   Direction,
-  DomainState,
   PaymentMethod,
-  PriorityLevel,
   PropertyIconKey,
   PropertyLabelKey,
   ReferencePropertyKind,
-  Registered,
-  StatusCategory,
   ViewDensityLabelKey,
   ViewLayoutLabelKey,
   ViewSettingsIconKey,
@@ -130,25 +160,19 @@ export type {
   ViewStatusLabelKey,
   ViewSwitcherLabelKey,
   VocabularyLabels,
-  VocabularyRegister,
 } from '@tc96/core/vocabulary'
 export {
   accountRoleLabels,
   accountTypeLabels,
   accountTypes,
-  domainStateCategory,
   domainStates,
   emptyValueLabels,
   enVocabularyLabels,
   paymentMethodLabels,
-  priorityLabels,
   priorityLevels,
-  priorityRank,
   propertyLabels,
   ptBRVocabularyLabels,
-  stateLabels,
   statusCategories,
-  statusLabels,
   viewSettingsLabels,
   viewStatusLabels,
 } from '@tc96/core/vocabulary'
