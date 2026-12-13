@@ -148,8 +148,8 @@ The React-free rule is proved by a test that walks the imports of `core-definiti
 ```bash
 bun run test:scope collection          # biome, bun test, boundaries, overrides and the plays of src/patterns/collection/
 bun run test:scope collection --deps   # adds the plays of the six layouts the outlet mounts
-bun test --isolate packages/ui/src/patterns/collection
-bunx biome check packages/ui/src/patterns/collection
+bun test --isolate packages/patterns/src/collection
+bunx biome check packages/patterns/src/collection
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection
 ```

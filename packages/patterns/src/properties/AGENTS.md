@@ -23,8 +23,8 @@ Import direction: `composition/` → `display/`, `shared/`; `display/<property>/
 - `checklist` imports by file path, not through the barrel: `display/date/date-property.tsx`, `display/person/person-property.tsx` (`PersonProperty`, `PersonPropertyOption`) and `display/editable-text/editable-text.tsx` (`EditableText`, `EditableTextSize`). Renaming or moving these breaks `checklist`. The path is deliberate: an import through the barrel would make the `checklist` registry item ship every file of `properties`.
 - `record-group` imports `shared/property-catalog.ts` (`PropertyIcon`) by file path, as a type, from its `core.ts`. Renaming or moving it breaks `record-group`.
 - `packages/ui/src/blocks/data/` imports `PropertyOption` from `@tc96/patterns/properties/core` and the displays by file path (`display/select/select-property.tsx`, `display/person/person-property.tsx`, `display/date/date-property.tsx`).
-- `packages/ui/src/patterns/record-properties/` imports `composition/record-property-value/record-property-value.tsx`, `display/person/person-property.tsx` and `core` by file path; the `blocks/application/record-properties/<domain>/` blocks import the schema contract from `core`.
-- `packages/ui/src/patterns/index.ts` re-exports `properties/index`.
+- `packages/patterns/src/record-properties/` imports `composition/record-property-value/record-property-value.tsx`, `display/person/person-property.tsx` and `core` by file path; the `blocks/application/record-properties/<domain>/` blocks import the schema contract from `core`.
+- `packages/patterns/src/index.ts` re-exports `properties/index`.
 
 ## Invariants
 
@@ -126,8 +126,8 @@ bun run test:scope properties/display/<display>                  # one display a
 bun run test:scope properties/display/<display> --scenario=watch # reruns on each edit (date: 12 s story, 21 s source)
 bun run test:scope properties                                    # every node, 38 story files
 bun run test:scope properties --deps                             # adds checklist, 44 story files
-bun test --isolate packages/ui/src/patterns/properties
-bunx biome check packages/ui/src/patterns/properties
+bun test --isolate packages/patterns/src/properties
+bunx biome check packages/patterns/src/properties
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/properties
 ```

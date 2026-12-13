@@ -1,6 +1,6 @@
 # CollectionToolbar
 
-Not a pattern: the collection toolbar package. The root holds the frame (`CollectionToolbar`, `CollectionToolbarGroup`) with `left`, `center` and `right` slots and a `mode`, the heading parts for the `left` slot (`CollectionToolbarHeading`, `CollectionToolbarTitle`, `CollectionToolbarDescription`), and the internal menu trigger that the controls in its slots share; the two controls that fill the slots live in `view-switcher/` and `view-settings/`, each with its own `AGENTS.md`. The root barrel `packages/ui/src/patterns/index.ts` re-exports `index.ts`, which re-exports both subfolders, so the registry treats the whole package as one area that ships only with the items whose files import it. The frame keeps no state: the consumer passes `mode` and the slots.
+Not a pattern: the collection toolbar package. The root holds the frame (`CollectionToolbar`, `CollectionToolbarGroup`) with `left`, `center` and `right` slots and a `mode`, the heading parts for the `left` slot (`CollectionToolbarHeading`, `CollectionToolbarTitle`, `CollectionToolbarDescription`), and the internal menu trigger that the controls in its slots share; the two controls that fill the slots live in `view-switcher/` and `view-settings/`, each with its own `AGENTS.md`. The root barrel `packages/patterns/src/index.ts` re-exports `index.ts`, which re-exports both subfolders, so the registry treats the whole package as one area that ships only with the items whose files import it. The frame keeps no state: the consumer passes `mode` and the slots.
 
 ## Map
 
@@ -42,8 +42,8 @@ Import direction: `components/` → `@tc96/primitives/<component>`, `@tc96/utils
 ## Verify
 
 ```bash
-bun test --isolate packages/ui/src/patterns/collection-toolbar
-bunx biome check packages/ui/src/patterns/collection-toolbar apps/storybook/src/patterns/collection-toolbar
+bun test --isolate packages/patterns/src/collection-toolbar
+bunx biome check packages/patterns/src/collection-toolbar apps/storybook/src/patterns/collection-toolbar
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection-toolbar
 ```

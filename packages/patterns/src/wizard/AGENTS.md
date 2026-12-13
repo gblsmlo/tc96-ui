@@ -14,11 +14,11 @@ A controlled multi-step flow after the Multi Step 2 block of shadcn studio: `Wiz
 | `test/dom.ts` | the JSDOM setup `wizard-footer.test.tsx` imports; this pattern's own copy |
 | `core.ts` | React-free surface: the prop types, `wizardStepStatuses`, `wizardStepStatus` and `adjacentWizardStep`, with `core.test.ts` |
 
-Import direction: `composition/` → `components/`, `lib/`, `store/`, `core.ts`; `components/` → `lib/`, `core.ts` and `@tc96/primitives/icon-frame`. The step helpers live in `core.ts`, not `lib/`, because `lib/steps.ts` importing the types from `core.ts` while `core.ts` re-exported it was a cycle for `boundaries:check`. No import into another pattern or into `packages/ui/src/patterns/shared`.
+Import direction: `composition/` → `components/`, `lib/`, `store/`, `core.ts`; `components/` → `lib/`, `core.ts` and `@tc96/primitives/icon-frame`. The step helpers live in `core.ts`, not `lib/`, because `lib/steps.ts` importing the types from `core.ts` while `core.ts` re-exported it was a cycle for `boundaries:check`. No import into another pattern or into `packages/patterns/src/shared`.
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `wizard/index`.
+- `packages/patterns/src/index.ts` re-exports `wizard/index`.
 - `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `wizard` for the registry item `wizard`; `packages/registry/src/manifest.test.ts` asserts the built item ships the folder plus `elements/src/icon-frame.tsx` and depends on `@coss/button` and `@coss/card`. Renaming the folder breaks the registry and the pattern test run.
 
 ## Invariants
@@ -56,8 +56,8 @@ Moves:
 ## Verify
 
 ```bash
-bun test --isolate packages/ui/src/patterns/wizard
-bunx biome check packages/ui/src/patterns/wizard
+bun test --isolate packages/patterns/src/wizard
+bunx biome check packages/patterns/src/wizard
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 bun test packages/registry
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/wizard

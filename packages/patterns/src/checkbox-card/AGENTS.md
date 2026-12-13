@@ -14,7 +14,7 @@ Import direction: `composition/` → `lib/`, `core.ts`. No import into another p
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `checkbox-card/index`.
+- `packages/patterns/src/index.ts` re-exports `checkbox-card/index`.
 - `packages/registry/src/manifest.ts` (`patternNames`, `patternSources`) and `scripts/test-patterns.ts` list the folder `checkbox-card` for the registry item `checkbox-card`.
 
 ## Invariants
@@ -33,7 +33,7 @@ Import direction: `composition/` → `lib/`, `core.ts`. No import into another p
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/checkbox-card apps/storybook/src/patterns/checkbox-card
+bunx biome check packages/patterns/src/checkbox-card apps/storybook/src/patterns/checkbox-card
 bun run typecheck && bun run storybook:typecheck
 bun run ui-registry:check && bun run boundaries:check && bun run overrides:check && bun run docs:check && bun run composition:check checkbox-card && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/checkbox-card

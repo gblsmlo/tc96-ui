@@ -17,7 +17,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/` → `core.t
 ## Dependents
 
 - Every block under `packages/ui/src/blocks/application/record-dialog/` (`record-dialog-1` to `-5`, `-7` and `legal/`) and `blocks/application/settings/catalog/settings-catalog-4` import `composition/record-dialog/*.tsx` by file path, not through the barrel. The Legal block also imports `hooks/use-record-draft.ts` by file path. Renaming or moving these files breaks the blocks and their registry items.
-- `packages/ui/src/patterns/index.ts` re-exports `record-dialog/index`.
+- `packages/patterns/src/index.ts` re-exports `record-dialog/index`.
 - Stories that mount the blocks outside this pattern: `collection/usages/contacts.stories.tsx` and `collection/fixtures/contacts-usage.tsx` (`RecordDialog4`) and `collection/usages/calendar.stories.tsx` (`RecordDialog1`).
 
 ## Invariants
@@ -90,7 +90,7 @@ Override exceptions, registered in `scripts/override-exceptions.json`:
 
 ```bash
 bun run test:scope record-dialog
-bunx biome check packages/ui/src/patterns/record-dialog
+bunx biome check packages/patterns/src/record-dialog
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-dialog
 cd apps/storybook && bunx vitest run --project=storybook-dark src/patterns/record-dialog

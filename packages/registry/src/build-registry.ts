@@ -115,7 +115,7 @@ const uiOwner = (module: string, importer: string) => {
 // The aggregate re-exports the pattern barrels and shared areas such as
 // shared/. An area's barrel ships with every pattern that uses the area, so
 // the consumer's generated barrel can export it.
-const aggregate = await readFile('packages/ui/src/patterns/index.ts', 'utf8')
+const aggregate = await readFile('packages/patterns/src/index.ts', 'utf8')
 const areas = ts
   .preProcessFile(aggregate)
   .importedFiles.map(({ fileName }) => fileName.match(/^\.\/([^/]+)\/index$/))
@@ -129,7 +129,7 @@ const areas = ts
 const entries: [ItemName, string][] = [
   ...patternNames.map((name): [ItemName, string] => [
     name,
-    `packages/ui/src/patterns/${patternSources[name]}/index.ts`,
+    `packages/patterns/src/${patternSources[name]}/index.ts`,
   ]),
   ...blockNames.map((name): [ItemName, string] => [
     name,
@@ -144,7 +144,7 @@ for (const area of Object.values(itemAreas).flat())
 const shippedAreas = new Set<string>()
 const patternFolders = [...new Set(Object.values(patternSources))]
 const graphOf = (folder: string): CompositionGraph | undefined => {
-  const path = `packages/ui/src/patterns/${folder}/composition.graph.json`
+  const path = `packages/patterns/src/${folder}/composition.graph.json`
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : undefined
 }
 // The consumer receives the reference as its own code, so a relative import
@@ -186,7 +186,7 @@ for (const [name, entry] of entries) {
   const pending = [
     resolve(entry),
     ...(itemAreas[name] ?? []).map((area) =>
-      resolve(`packages/ui/src/patterns/${area}/index.ts`),
+      resolve(`packages/patterns/src/${area}/index.ts`),
     ),
   ]
   const seen = new Set<string>()
@@ -198,7 +198,7 @@ for (const [name, entry] of entries) {
       .filter((area) =>
         sources.some(({ path }) => path.startsWith(`patterns/${area}/`)),
       )
-      .map((area) => resolve(`packages/ui/src/patterns/${area}/index.ts`))
+      .map((area) => resolve(`packages/patterns/src/${area}/index.ts`))
       .find((barrel) => !seen.has(barrel))
   // A consumer keeps a folder barrel from an earlier install, so the barrel
   // ships once the item carries every file it re-exports.

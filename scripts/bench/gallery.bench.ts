@@ -13,7 +13,7 @@ import {
 
 const { createElement, useState } = await import('react')
 const { GalleryView } = await import(
-  '../../packages/ui/src/patterns/gallery/index'
+  '../../packages/patterns/src/gallery/index'
 )
 
 interface DocumentRecord {

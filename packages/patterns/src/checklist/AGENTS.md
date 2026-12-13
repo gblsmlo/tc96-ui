@@ -16,7 +16,7 @@ Import direction: `composition/` → `components/`, `lib/`, `types/`; `component
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `checklist/index`.
+- `packages/patterns/src/index.ts` re-exports `checklist/index`.
 - `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `checklist`. Renaming the folder breaks the registry and the pattern test run.
 - The stories import through `@tc96/patterns`, not by file path.
 - `record-group/composition/record-group/record-group.tsx`, `record-group-action/record-group-action.tsx`, `record-group-filter/record-group-filter.tsx` and `record-group/core.ts` are imported by path; moving or renaming any of them breaks the checklist.
@@ -94,9 +94,9 @@ State lives in `data-*` attributes and is styled by their variants, never by a p
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/checklist
+bunx biome check packages/patterns/src/checklist
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
-bun test packages/ui/src/patterns/checklist
+bun test packages/patterns/src/checklist
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/checklist
 ```
 

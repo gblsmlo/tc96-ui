@@ -17,7 +17,7 @@ Import direction: `composition/` → `core.ts` → `lib/`; `composition/settings
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `surfaces/settings/index`.
+- `packages/patterns/src/index.ts` re-exports `surfaces/settings/index`.
 - `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `surfaces/settings` for the registry item `settings`; `packages/registry/src/manifest.test.ts` builds the item and asserts it ships `elements/src/text.tsx`. Renaming the folder breaks the registry and the pattern test run.
 
 ## Invariants
@@ -67,9 +67,9 @@ Import direction: `composition/` → `core.ts` → `lib/`; `composition/settings
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/surfaces/settings
+bunx biome check packages/patterns/src/surfaces/settings
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
-bun test packages/ui/src/patterns/surfaces/settings packages/registry
+bun test packages/patterns/src/surfaces/settings packages/registry
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/surfaces/settings
 ```
 

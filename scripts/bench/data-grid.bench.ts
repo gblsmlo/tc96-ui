@@ -8,13 +8,13 @@ import {
 } from './bench-harness'
 
 const { DataGrid, DataGridCell, useDataGrid } = await import(
-  '../../packages/ui/src/patterns/data-grid'
+  '../../packages/patterns/src/data-grid'
 )
 
 type GridColumn =
-  import('../../packages/ui/src/patterns/data-grid').DataGridColumnDef<Row>
+  import('../../packages/patterns/src/data-grid').DataGridColumnDef<Row>
 type GridTable =
-  import('../../packages/ui/src/patterns/data-grid').DataGridTable<Row>
+  import('../../packages/patterns/src/data-grid').DataGridTable<Row>
 
 type Row = Record<string, string | number> & { id: string; region: string }
 

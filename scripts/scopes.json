@@ -13,8 +13,8 @@
     ],
     "watch": {
       "story": "apps/storybook/src/patterns/collection/collection.stories.tsx",
-      "source": "packages/ui/src/patterns/collection/composition/collection-frame.tsx",
-      "lib": "packages/ui/src/patterns/layout-shared/lib/group-runs.ts"
+      "source": "packages/patterns/src/collection/composition/collection-frame.tsx",
+      "lib": "packages/patterns/src/layout-shared/lib/group-runs.ts"
     }
   },
   "editable": {
@@ -26,117 +26,117 @@
   "properties/display/attachments": {
     "stories": ["src/patterns/properties/usage/attachments/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/attachments",
+      "packages/patterns/src/properties/display/attachments",
       "apps/storybook/src/patterns/properties/usage/attachments"
     ]
   },
   "properties/display/date": {
     "stories": ["src/patterns/properties/usage/date/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/date",
+      "packages/patterns/src/properties/display/date",
       "apps/storybook/src/patterns/properties/usage/date"
     ],
     "watch": {
       "story": "apps/storybook/src/patterns/properties/usage/date/tests.stories.tsx",
-      "source": "packages/ui/src/patterns/properties/display/date/date-property.tsx",
-      "lib": "packages/ui/src/patterns/properties/display/date/date-value.ts"
+      "source": "packages/patterns/src/properties/display/date/date-property.tsx",
+      "lib": "packages/patterns/src/properties/display/date/date-value.ts"
     }
   },
   "properties/display/date-range": {
     "stories": ["src/patterns/properties/usage/date-range/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/date-range",
+      "packages/patterns/src/properties/display/date-range",
       "apps/storybook/src/patterns/properties/usage/date-range"
     ]
   },
   "properties/display/editable-text": {
     "stories": ["src/patterns/properties/usage/editable-text/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/editable-text",
+      "packages/patterns/src/properties/display/editable-text",
       "apps/storybook/src/patterns/properties/usage/editable-text"
     ]
   },
   "properties/display/email": {
     "stories": ["src/patterns/properties/usage/email/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/email",
+      "packages/patterns/src/properties/display/email",
       "apps/storybook/src/patterns/properties/usage/email"
     ]
   },
   "properties/display/flag": {
     "stories": ["src/patterns/properties/usage/flag/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/flag",
+      "packages/patterns/src/properties/display/flag",
       "apps/storybook/src/patterns/properties/usage/flag"
     ]
   },
   "properties/display/icon-label": {
     "stories": ["src/patterns/properties/usage/icon-label/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/icon-label",
+      "packages/patterns/src/properties/display/icon-label",
       "apps/storybook/src/patterns/properties/usage/icon-label"
     ]
   },
   "properties/display/people": {
     "stories": ["src/patterns/properties/usage/people/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/people",
+      "packages/patterns/src/properties/display/people",
       "apps/storybook/src/patterns/properties/usage/people"
     ]
   },
   "properties/display/person": {
     "stories": ["src/patterns/properties/usage/person/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/person",
+      "packages/patterns/src/properties/display/person",
       "apps/storybook/src/patterns/properties/usage/person"
     ]
   },
   "properties/display/phone": {
     "stories": ["src/patterns/properties/usage/phone/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/phone",
+      "packages/patterns/src/properties/display/phone",
       "apps/storybook/src/patterns/properties/usage/phone"
     ]
   },
   "properties/display/phone-input": {
     "stories": ["src/patterns/properties/usage/phone-input/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/phone-input",
+      "packages/patterns/src/properties/display/phone-input",
       "apps/storybook/src/patterns/properties/usage/phone-input"
     ]
   },
   "properties/display/reference": {
     "stories": ["src/patterns/properties/usage/reference/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/reference",
+      "packages/patterns/src/properties/display/reference",
       "apps/storybook/src/patterns/properties/usage/reference"
     ]
   },
   "properties/display/schedule": {
     "stories": ["src/patterns/properties/usage/schedule/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/schedule",
+      "packages/patterns/src/properties/display/schedule",
       "apps/storybook/src/patterns/properties/usage/schedule"
     ]
   },
   "properties/display/select": {
     "stories": ["src/patterns/properties/usage/select/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/select",
+      "packages/patterns/src/properties/display/select",
       "apps/storybook/src/patterns/properties/usage/select"
     ]
   },
   "properties/display/tags": {
     "stories": ["src/patterns/properties/usage/tags/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/tags",
+      "packages/patterns/src/properties/display/tags",
       "apps/storybook/src/patterns/properties/usage/tags"
     ]
   },
   "properties/display/text": {
     "stories": ["src/patterns/properties/usage/text/"],
     "biome": [
-      "packages/ui/src/patterns/properties/display/text",
+      "packages/patterns/src/properties/display/text",
       "apps/storybook/src/patterns/properties/usage/text"
     ]
   }

@@ -13,7 +13,7 @@ Import direction: `components/` → `layout-shared/lib/skeleton-keys.ts` and `la
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `index.ts`; `collection/composition/collection-layout-outlet.tsx` imports the view by file path and mounts it, so the `collection` registry item ships this folder.
+- `packages/patterns/src/index.ts` re-exports `index.ts`; `collection/composition/collection-layout-outlet.tsx` imports the view by file path and mounts it, so the `collection` registry item ships this folder.
 - `scripts/bench/gallery.bench.ts` imports `index.ts`.
 
 ## Invariants
@@ -35,7 +35,7 @@ Import direction: `components/` → `layout-shared/lib/skeleton-keys.ts` and `la
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/gallery
+bunx biome check packages/patterns/src/gallery
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/gallery
 bun scripts/bench/gallery.bench.ts --compare scripts/bench/results/gallery.base.json --gate
@@ -50,4 +50,4 @@ Run the bench when rendering changed: `--gate` exits 1 when a render counter ros
 - Public API: `index.ts` and the `patterns` entry of `docs/architecture/public-api-exports.json`.
 - Section "Gallery: grid controlado para registros" of the architecture doc.
 - Decisions: `docs/architecture/tc96-ui.md`; accessibility: `docs/accessibility.md`, sections "Regras" and "Boas práticas".
-- The collection outlet that mounts this layout, and the shared code it imports: `packages/ui/src/patterns/collection/AGENTS.md`.
+- The collection outlet that mounts this layout, and the shared code it imports: `packages/patterns/src/collection/AGENTS.md`.

@@ -20,7 +20,7 @@ COSS has no text element. `Text` started in the removed `packages/elements` laye
 
 ## Dependents
 
-- `packages/ui/src/patterns`: `checklist` (header, item card), `collection` (kanban card), `surfaces/settings` (row, section header, collapsed), `toolbar` (collection toolbar).
+- `packages/patterns/src`: `checklist` (header, item card), `collection` (kanban card), `surfaces/settings` (row, section header, collapsed), `toolbar` (collection toolbar).
 - Storybook fixtures and templates under `apps/storybook/src` (collection renderers, settings usages, contact detail, companies).
 
 ## Invariants

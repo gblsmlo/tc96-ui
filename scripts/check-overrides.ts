@@ -25,7 +25,7 @@ export interface OverrideException {
 
 export const styledElements: Record<string, string[]> = {}
 
-const roots = ['packages/ui/src/patterns', 'packages/ui/src/blocks']
+const roots = ['packages/patterns/src', 'packages/ui/src/blocks']
 const exceptionsPath = 'scripts/override-exceptions.json'
 
 const neutral =

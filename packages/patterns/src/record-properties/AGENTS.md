@@ -15,7 +15,7 @@ Import direction: `composition/` → `hooks/`, `lib/` and `core.ts`. The pattern
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `record-properties/index`; `packages/registry/src/manifest.ts` maps the item `record-properties` to this folder and `scripts/test-patterns.ts` lists it.
+- `packages/patterns/src/index.ts` re-exports `record-properties/index`; `packages/registry/src/manifest.ts` maps the item `record-properties` to this folder and `scripts/test-patterns.ts` lists it.
 - The six domain blocks (`packages/ui/src/blocks/application/record-properties/<domain>/<domain>-record-properties.tsx`) import `composition/record-properties/record-properties` by file path and the types from `core`.
 - `apps/storybook/src/blocks/application/layout/fixtures/single-page.tsx` mounts it in the `Single Shell` story.
 
@@ -40,11 +40,11 @@ Import direction: `composition/` → `hooks/`, `lib/` and `core.ts`. The pattern
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/record-properties apps/storybook/src/patterns/record-properties
+bunx biome check packages/patterns/src/record-properties apps/storybook/src/patterns/record-properties
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-properties
 ```
 
 ## Pointers
 
-- Schema contract: `.specs/record-properties-schema/design.md` and `packages/ui/src/patterns/properties/AGENTS.md`.
-- Row alignment: `packages/ui/src/patterns/record-group/AGENTS.md`.
+- Schema contract: `.specs/record-properties-schema/design.md` and `packages/patterns/src/properties/AGENTS.md`.
+- Row alignment: `packages/patterns/src/record-group/AGENTS.md`.

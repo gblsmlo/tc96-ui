@@ -14,7 +14,7 @@ Import direction: `composition/state-guard/` â†’ `composition/state-surface/` â†
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `surfaces/state/index`.
+- `packages/patterns/src/index.ts` re-exports `surfaces/state/index`.
 - `record-preview/composition/record-preview/record-preview.tsx` imports `StateSurface` by file path for the error and not found states; renaming `composition/state-surface/state-surface.tsx` breaks it. Adoption in `collection` and `record-dialog` is a later unit. A pattern that imports it by file path receives the files without the barrel.
 
 ## Invariants
@@ -38,8 +38,8 @@ Import direction: `composition/state-guard/` â†’ `composition/state-surface/` â†
 ## Verify
 
 ```bash
-bun test --isolate packages/ui/src/patterns/surfaces/state
-bunx biome check packages/ui/src/patterns/surfaces/state
+bun test --isolate packages/patterns/src/surfaces/state
+bunx biome check packages/patterns/src/surfaces/state
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/surfaces/state
 ```

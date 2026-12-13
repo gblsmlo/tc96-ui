@@ -21,7 +21,7 @@ Import direction: `rich-text-editor.tsx` → every other file except `editor-tit
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `rich-text-editor/index`. Storybook, including `apps/storybook/src/test-utils/usage-kit.tsx`, imports through `@tc96/patterns`; no code outside the folder imports one of its files by path.
+- `packages/patterns/src/index.ts` re-exports `rich-text-editor/index`. Storybook, including `apps/storybook/src/test-utils/usage-kit.tsx`, imports through `@tc96/patterns`; no code outside the folder imports one of its files by path.
 - The folder name is listed in `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts`. Renaming it needs both updated.
 - `packages/registry/src/build-registry.ts` turns every external import into a registry dependency versioned from `packages/ui/package.json`, and throws `Missing dependency version` when the entry is absent. A new `@platejs/*` or `react-dnd` import needs its entry there.
 - The registry pins `platejs`, but its `@platejs/core` range floats, so npm in a consumer resolves a newer core and `slate-react` than `bun.lock` (53.3.18 and 0.145.1 against 53.3.14 and 0.126.4 on 2026-10-21). Type Plate callbacks from the prop that receives them (`renderPlaceholder` takes `PlateContentProps['renderPlaceholder']`), not from the `slate-react` type Plate re-exports: `RenderPlaceholderProps` gained a required `'aria-hidden'` that Plate's own type for the `PlateContent` prop does not declare, and `bun run test:consumer:registry` is the only check that sees the newer types.
@@ -91,8 +91,8 @@ Copy: default labels are pt-BR props; the date block writes the `date` format of
 ## Verify
 
 ```bash
-bun test --isolate packages/ui/src/patterns/rich-text-editor
-bunx biome check packages/ui/src/patterns/rich-text-editor
+bun test --isolate packages/patterns/src/rich-text-editor
+bunx biome check packages/patterns/src/rich-text-editor
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/rich-text-editor
 ```

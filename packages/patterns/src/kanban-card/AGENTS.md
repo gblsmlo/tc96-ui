@@ -1,6 +1,6 @@
 # KanbanCard
 
-Not a pattern: the structural card a consumer returns from `renderRecord` of `KanbanView`, or renders on its own. The root barrel `packages/ui/src/patterns/index.ts` re-exports `index.ts`, so the registry treats this folder as an area that ships only with the items whose files import it. The card has no content props and keeps no state: the consumer fills each slot and passes `display`, `interactive`, `selected` and `dimmed`.
+Not a pattern: the structural card a consumer returns from `renderRecord` of `KanbanView`, or renders on its own. The root barrel `packages/patterns/src/index.ts` re-exports `index.ts`, so the registry treats this folder as an area that ships only with the items whose files import it. The card has no content props and keeps no state: the consumer fills each slot and passes `display`, `interactive`, `selected` and `dimmed`.
 
 ## Map
 
@@ -36,7 +36,7 @@ Imported by path, not through `index.ts`, so moving `components/kanban-card.tsx`
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/kanban-card
+bunx biome check packages/patterns/src/kanban-card
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/kanban-card src/patterns/kanban
 ```

@@ -1,7 +1,7 @@
 // bench-harness v1 adapter for KanbanView.
 //
 // Drag scenarios use dnd-kit's keyboard sensor outside act(), on cases without the profiler,
-// and do not count the dragged card (see packages/ui/src/patterns/kanban/README.md).
+// and do not count the dragged card (see packages/patterns/src/kanban/README.md).
 //
 //   bun scripts/bench/kanban.bench.ts --json scripts/bench/results/kanban.base.json
 //   bun scripts/bench/kanban.bench.ts --compare scripts/bench/results/kanban.base.json --gate
@@ -26,9 +26,7 @@ import {
 const { flushSync } = await import('react-dom')
 const { createRoot } = await import('react-dom/client')
 type Root = ReturnType<typeof createRoot>
-const { KanbanView } = await import(
-  '../../packages/ui/src/patterns/kanban/index'
-)
+const { KanbanView } = await import('../../packages/patterns/src/kanban/index')
 
 interface Card {
   id: string

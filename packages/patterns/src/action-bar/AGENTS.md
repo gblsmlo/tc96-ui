@@ -1,6 +1,6 @@
 # ActionBar
 
-Not a pattern: the controlled bar a consumer shows over selected records, with the selection count, groups of actions, submenus in a popover and a clear button. The root barrel `packages/ui/src/patterns/index.ts` re-exports `index.ts`, so the registry treats this folder as an area that ships only with the items whose files import it. It keeps no selection state: the consumer passes `selectedCount`, `selectedRows` and `actions` and handles `onSelect` and `onClearSelection`. The one state it owns is the position the person dragged it to, kept only when the consumer passes `storageKey`.
+Not a pattern: the controlled bar a consumer shows over selected records, with the selection count, groups of actions, submenus in a popover and a clear button. The root barrel `packages/patterns/src/index.ts` re-exports `index.ts`, so the registry treats this folder as an area that ships only with the items whose files import it. It keeps no selection state: the consumer passes `selectedCount`, `selectedRows` and `actions` and handles `onSelect` and `onClearSelection`. The one state it owns is the position the person dragged it to, kept only when the consumer passes `storageKey`.
 
 ## Map
 
@@ -28,7 +28,7 @@ Imported by path, not through `index.ts`, so moving `components/action-bar.tsx` 
 - `notice` adds an `output` (implicit `role="status"`) above the bar and wraps both in a column `div`; without it (or with an empty string) the toolbar stays the root, as before, and `className` always lands on the toolbar. The notice sits outside the toolbar so a long text wraps instead of widening the bar.
 - Floating placement belongs to the caller: `DataGridSelectionActions` and `CollectionFrameOverlay` position the bar, the bar itself does not. A moved bar is shifted from that place with the CSS `translate` on its root (the notice column when there is one, so both move together), never repositioned.
 - Moving is opt-in: without `storageKey` the grip stays a decorative icon and the root carries no `style`. With it, the grip is a ghost `Button` named `moveLabel`; a drag or the arrow keys (8px, Shift 40px) move the bar, Home or a double click put it back. The offset is clamped so the bar stays inside the viewport, again on window resize and when a saved offset is read.
-- The offset is saved in `localStorage` under `storageKey` as `{"x":…,"y":…}` in whole pixels at the end of each drag or key press, and the key is removed when the bar is back at rest. It is read in a layout effect after mount, so a server render and the first client render match. A missing, unreadable or blocked storage leaves the bar at rest. This is the one persistence inside `packages/ui/src/patterns`, an exception the owner chose on 2026-12-03 over a controlled prop with a separate hook; the consumer chooses the key, and two bars with the same key read the same saved position when they mount.
+- The offset is saved in `localStorage` under `storageKey` as `{"x":…,"y":…}` in whole pixels at the end of each drag or key press, and the key is removed when the bar is back at rest. It is read in a layout effect after mount, so a server render and the first client render match. A missing, unreadable or blocked storage leaves the bar at rest. This is the one persistence inside `packages/patterns/src`, an exception the owner chose on 2026-12-03 over a controlled prop with a separate hook; the consumer chooses the key, and two bars with the same key read the same saved position when they mount.
 
 ## Styling
 
@@ -39,8 +39,8 @@ Imported by path, not through `index.ts`, so moving `components/action-bar.tsx` 
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/action-bar
-bun test packages/ui/src/patterns/action-bar
+bunx biome check packages/patterns/src/action-bar
+bun test packages/patterns/src/action-bar
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/action-bar
 ```

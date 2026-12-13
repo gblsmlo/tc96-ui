@@ -14,7 +14,7 @@ Import direction: `composition/` → `lib/`, `core.ts`. No import into another p
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `list/index`.
+- `packages/patterns/src/index.ts` re-exports `list/index`.
 - `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `list` for the registry item `list`.
 
 ## Invariants
@@ -39,7 +39,7 @@ Import direction: `composition/` → `lib/`, `core.ts`. No import into another p
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/list apps/storybook/src/patterns/list
+bunx biome check packages/patterns/src/list apps/storybook/src/patterns/list
 bun run typecheck && bun run storybook:typecheck
 bun run ui-registry:check && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run src/patterns/list

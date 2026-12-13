@@ -16,7 +16,7 @@ Import direction: `composition/` → `store/`; `store/` imports only `react`; `t
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `editable/index`.
+- `packages/patterns/src/index.ts` re-exports `editable/index`.
 - `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `editable` for the registry item `editable`. Renaming the folder requires updating both.
 - The registry starts at `index.ts` and ships every file it reaches through imports: today `index.ts`, `composition/editable/index.ts`, `editable.tsx` and `store/editable-store.ts`. A new file ships only if one of these imports it.
 - `properties/display/editable-text/editable-text.tsx` imports `Editable` and `EditableField` through `index.ts`, so the `properties` registry item (and every item that reaches `EditableText`, such as `checklist`) ships the four files above. Changing the display session changes `EditableText`, `TextProperty`, `EmailProperty` and the `checklist` title.
@@ -85,7 +85,7 @@ State lives in `data-*` attributes and is styled by their variants, never by a p
 ```bash
 bun run test:scope editable          # biome, checks and the plays of src/patterns/editable/
 bun run test:scope editable --deps   # adds properties and checklist, which render EditableField
-bunx biome check packages/ui/src/patterns/editable
+bunx biome check packages/patterns/src/editable
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/editable
 ```

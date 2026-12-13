@@ -17,7 +17,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `store/`, `lib/`, 
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `activity/index`; `packages/registry/src/manifest.ts` (`patternNames`, `patternSources`) and `scripts/test-patterns.ts` list the folder `activity`.
+- `packages/patterns/src/index.ts` re-exports `activity/index`; `packages/registry/src/manifest.ts` (`patternNames`, `patternSources`) and `scripts/test-patterns.ts` list the folder `activity`.
 - `widgets/crm/activity-feed-widget.tsx` and `contact-widget.tsx` (through `widgets/crm/widget-activity-entries.tsx`) import `components/activity-entry-item.tsx`, `hooks/use-activity-now.ts`, `composition/activity-group/`, `lib/activity-schema.ts` and `core.ts` by file path, and the `widgets` registry item ships them. `ActivityTimeline` and the widgets' `Activity` type left the catalog in favor of this pattern on 2026-12-06 (owner).
 - `record-group` and `view-settings` files imported by path (see Map): renaming `recordGroupShellClassName`, `RecordStatusBadge`, `ViewSettingsFilterSection` or `ViewSettingsSubmenu` breaks this pattern.
 - `scripts/override-exceptions.json` has the `Card` with `bg-muted/72` of `composition/activity/activity.tsx`.
@@ -58,9 +58,9 @@ Import direction: `composition/` → `components/`, `hooks/`, `store/`, `lib/`, 
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/activity apps/storybook/src/patterns/activity
+bunx biome check packages/patterns/src/activity apps/storybook/src/patterns/activity
 bun run typecheck && bun run storybook:typecheck
-bun test packages/ui/src/patterns/activity
+bun test packages/patterns/src/activity
 bun run boundaries:check && bun run overrides:check && bun run vocabulary:check && bun run dates:check && bun run docs:check && bun run composition:check activity
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/activity
 ```

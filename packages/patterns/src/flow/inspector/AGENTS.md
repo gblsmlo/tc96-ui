@@ -19,7 +19,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `store/`, 
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `flow/inspector/index`.
+- `packages/patterns/src/index.ts` re-exports `flow/inspector/index`.
 - `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list `flow/inspector` for the item `flow-inspector`. The T5 templates (`flow-1`, `flow-2`) mount `FlowInspector` with their own `shared/step-form.tsx` as `build`.
 
 ## Invariants
@@ -57,8 +57,8 @@ Renderers:
 ## Verify
 
 ```bash
-bun test --isolate packages/ui/src/patterns/flow/inspector/core.test.ts
-bunx biome check packages/ui/src/patterns/flow/inspector
+bun test --isolate packages/patterns/src/flow/inspector/core.test.ts
+bunx biome check packages/patterns/src/flow/inspector
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/flow/inspector
 ```
