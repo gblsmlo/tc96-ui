@@ -92,17 +92,19 @@ function DataTableGroupLabel({
   return (
     <div className="flex min-w-0 items-center gap-2">
       {toggle}
-      {icon ? (
-        <span
-          className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4"
-          data-slot="data-table-group-icon"
-        >
-          {icon}
+      <div className="flex min-w-0 items-center gap-2">
+        {icon ? (
+          <span
+            className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4"
+            data-slot="data-table-group-icon"
+          >
+            {icon}
+          </span>
+        ) : null}
+        <span className="truncate" data-slot="data-table-group-label">
+          {label}
         </span>
-      ) : null}
-      <span className="truncate" data-slot="data-table-group-label">
-        {label}
-      </span>
+      </div>
       <Badge
         className="tabular-nums"
         data-slot="data-table-group-count"

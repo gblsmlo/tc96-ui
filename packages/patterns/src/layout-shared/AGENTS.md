@@ -6,9 +6,9 @@ Not a pattern: the code two or more collection layouts (`calendar`, `data-grid`,
 
 | Folder | Holds |
 | --- | --- |
-| `components/` | the table parts, each taking its `data-slot` and row selector as props: `SelectionActions`, `RowReorderProvider` with `RowDragHandle` (dnd-kit), `EditableInputCell`, `CellSkeleton` |
+| `components/` | the table parts, each taking its `data-slot` and row selector as props: `SelectionActions`, `RowReorderProvider` with `RowDragHandle` (dnd-kit), `EditableInputCell`, `CellSkeleton`, and the header parts of the two row views, `CollectionSortHeader` (the sort button) and `CollectionHeaderSelect` (the select-all checkbox), which `DataTable` and `ListView` both render |
 | `hooks/` | the React state both table views share: `useScrollbarInsets`, `useControllableTableState`, `useLatestCallback`, `useCollapsedGroups`, `useEndReached`, `useLoadingRowCount` and the `useRowReorder` context |
-| `lib/` | React-free: `projectCollection`, `skeleton-keys`, `interactive-descendants`, and the table rules `group-runs`, `end-reached`, `row-reorder`, `column-width`, `editable-cell` and `format-value`, and `page-range` (the page clamp and the `first–last de total` numbers of the page bars) |
+| `lib/` | React-free: `projectCollection`, `skeleton-keys`, `interactive-descendants`, and the table rules `group-runs`, `end-reached`, `row-reorder`, `collection-header` (the header surface classes of the table and the list), `column-width`, `editable-cell` and `format-value`, and `page-range` (the page clamp and the `first–last de total` numbers of the page bars) |
 | `types/` | `collection-records.ts` (records, grouping, group, option), `density.ts`, `cell-skeleton.ts`, `view-status.ts` |
 
 Import direction: `components/` → `hooks/` → `lib/` → `types/`. Nothing here imports a layout or `collection`; `selection-actions.tsx` imports the `ActionBarContext` type from `action-bar/components/action-bar.tsx`, which makes the registry ship `action-bar/` with the items that import it.

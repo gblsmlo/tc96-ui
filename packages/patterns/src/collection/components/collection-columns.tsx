@@ -5,6 +5,7 @@ import { DataTableExpandToggle } from '../../data-table/data-table-expand-toggle
 import type { DataTableColumnDef } from '../../data-table/data-table-features'
 import { createDataTableRowDragColumn } from '../../data-table/data-table-row-drag-column'
 import { createDataTableSelectColumn } from '../../data-table/data-table-select-column'
+import { CollectionSortHeader } from '../../layout-shared/components/collection-sort-header'
 import type { CollectionColumnDescription } from '../lib/resolve-collection-columns'
 import { formatCollectionText } from '../lib/resolve-collection-texts'
 import type {
@@ -20,7 +21,6 @@ import type {
   CollectionIcon,
 } from '../types/parts'
 import type { CollectionAction } from '../types/state'
-import { CollectionSortHeader } from './collection-sort-header'
 
 export type CollectionRow<D> = CollectionRecordOf<D> & object
 

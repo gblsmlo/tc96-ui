@@ -47,6 +47,12 @@ export interface ListGroupProps<TRecord> {
   renderRecord: (record: TRecord) => ReactNode
   /** Replaces the group title. */
   renderGroupTitle?: (group: CollectionGroup<TRecord>) => ReactNode
+  /** Pixels the collapse button moves toward the title, to stay on the axis of a row checkbox that is centered over wider leading media. */
+  chevronInset?: number
+  /** Distance in pixels from the start of the group header to where the group icon starts, when rows keep leading media: the icon then sits on the media column and the title on `titleStart`. */
+  iconStart?: number
+  /** Distance in pixels from the start of the group header to where its icon or title starts, to line it up with the first column of the list header. */
+  titleStart?: number
   /** Sticks the group header below the column header row. */
   stickyBelowHeader?: boolean
   /** Stable key of a record. */
@@ -61,6 +67,10 @@ export interface ListGroupProps<TRecord> {
   loadingLabel?: string
 }
 
+const GROUP_TITLE_START = 32
+const GROUP_ICON_SIZE = 16
+const GROUP_GAP = 8
+
 const defaultGroupToggleLabel = (group: string, collapsed: boolean) =>
   `${collapsed ? 'Expand' : 'Collapse'} ${group}`
 
@@ -70,6 +80,7 @@ const defaultGroupToggleLabel = (group: string, collapsed: boolean) =>
  */
 export function ListGroup<TRecord>({
   actions,
+  chevronInset = 0,
   collapsed,
   separated = false,
   emptyGroupLabel,
@@ -84,10 +95,19 @@ export function ListGroup<TRecord>({
   renderGroupTitle,
   renderRecord,
   stickyBelowHeader = false,
+  iconStart,
+  titleStart,
 }: ListGroupProps<TRecord>) {
   const instanceId = useId()
   const titleId = `list-group-title-${instanceId}`
   const groupLabel = typeof group.label === 'string' ? group.label : group.id
+  const hasIcon = !renderGroupTitle && group.icon !== undefined
+  const wrapperStart =
+    hasIcon && iconStart !== undefined
+      ? iconStart - GROUP_TITLE_START - chevronInset
+      : titleStart === undefined
+        ? undefined
+        : titleStart - GROUP_TITLE_START - chevronInset
   const loadingItems = Array.from({ length: loadingCount }, (_, position) => ({
     id: `${group.id}-loading-${position + 1}`,
   }))
@@ -115,6 +135,11 @@ export function ListGroup<TRecord>({
                 <Button
                   aria-label={getGroupToggleLabel(groupLabel, collapsed)}
                   className="-me-2 sm:-me-1"
+                  style={
+                    chevronInset
+                      ? { marginInlineStart: chevronInset }
+                      : undefined
+                  }
                   size="icon-sm"
                   variant="ghost"
                 />
@@ -126,17 +151,37 @@ export function ListGroup<TRecord>({
                 <CaretDownIcon aria-hidden="true" />
               )}
             </CollapsibleTrigger>
-            {renderGroupTitle ? null : (
-              <span
-                className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4"
-                data-slot="list-group-icon"
+            <div
+              className="flex min-w-0 items-center gap-2"
+              style={
+                wrapperStart === undefined
+                  ? undefined
+                  : { paddingInlineStart: Math.max(wrapperStart, 0) }
+              }
+            >
+              {hasIcon ? (
+                <span
+                  className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4"
+                  data-slot="list-group-icon"
+                >
+                  {group.icon}
+                </span>
+              ) : null}
+              <h2
+                className="truncate font-medium text-sm"
+                id={titleId}
+                style={
+                  hasIcon && iconStart !== undefined && titleStart !== undefined
+                    ? {
+                        marginInlineStart:
+                          titleStart - iconStart - GROUP_ICON_SIZE - GROUP_GAP,
+                      }
+                    : undefined
+                }
               >
-                {group.icon}
-              </span>
-            )}
-            <h2 className="truncate font-medium text-sm" id={titleId}>
-              {renderGroupTitle?.(group) ?? group.label}
-            </h2>
+                {renderGroupTitle?.(group) ?? group.label}
+              </h2>
+            </div>
             <Badge
               className="shrink-0 tabular-nums"
               data-slot="list-group-count"
