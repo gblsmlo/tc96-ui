@@ -12,7 +12,7 @@ import {
   TasksUpdatedCell,
 } from './tasks-cells'
 import { tasksDefinition } from './tasks-definition'
-import { TasksKanbanCard, TasksListRow } from './tasks-records'
+import { TasksKanbanCard, TasksListRow, tasksListHeader } from './tasks-records'
 import type { TasksPartsOptions } from './types'
 
 export const tasksParts = defineCollectionParts<
@@ -29,6 +29,7 @@ export const tasksParts = defineCollectionParts<
     updated: TasksUpdatedCell,
   },
   icons: { complete: CheckCircleIcon, delete: TrashIcon },
+  listHeader: tasksListHeader,
   options: { tags: [] },
   records: { kanban: TasksKanbanCard, list: TasksListRow },
 })

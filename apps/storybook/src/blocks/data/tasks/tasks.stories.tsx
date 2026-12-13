@@ -148,6 +148,83 @@ export const ListRowOmitsTheGroupedField: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+const headerLabels = (canvasElement: HTMLElement) =>
+  [
+    ...canvasElement.querySelectorAll('[data-slot="list-view-header-cell"]'),
+  ].map((cell) => cell.textContent)
+
+const leftOf = (element: Element | null) =>
+  Math.round(element?.getBoundingClientRect().left ?? Number.NaN)
+
+export const ListHeaderLinesUpWithTheRows: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const title = await canvas.findByRole('button', {
+      name: `Abrir tarefa: ${firstTask.title}`,
+    })
+    await expect(headerLabels(canvasElement)).toEqual([
+      'Tarefa',
+      'Projeto',
+      'Prazo',
+      'Tags',
+      'Responsáveis',
+    ])
+    const header = canvasElement.querySelector(
+      '[data-slot="list-view-header-row"]',
+    )
+    await expect(
+      leftOf(
+        canvas.getByRole('checkbox', { name: 'Selecionar todas as tarefas' }),
+      ),
+    ).toBe(
+      leftOf(
+        canvas.getByRole('checkbox', {
+          name: `Selecionar ${firstTask.title}`,
+        }),
+      ),
+    )
+    await expect(
+      leftOf(
+        header?.querySelector('[data-slot="list-view-header-cell"]') ?? null,
+      ),
+    ).toBe(leftOf(title))
+    const row = title.closest('[data-slot="tasks-row"]')
+    for (const id of ['kind', 'due', 'tags', 'assignees']) {
+      const field = row?.querySelector(`[data-column-id="${id}"]`) ?? null
+      const cell = [
+        ...(header?.querySelectorAll('[data-slot="list-view-header-cell"]') ??
+          []),
+      ][['title', 'kind', 'due', 'tags', 'assignees'].indexOf(id)]
+      await expect(leftOf(cell ?? null)).toBe(leftOf(field))
+    }
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const ListHeaderKeepsTheFieldsOfTheStatusGrouping: Story = {
+  args: { defaultState: { groupBy: 'status', layout: 'list' } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const title = await canvas.findByRole('button', {
+      name: `Abrir tarefa: ${firstTask.title}`,
+    })
+    await expect(headerLabels(canvasElement)).toEqual([
+      'Tarefa',
+      'Projeto',
+      'Prioridade',
+      'Prazo',
+      'Tags',
+      'Responsáveis',
+    ])
+    await expect(
+      leftOf(
+        canvasElement.querySelector('[data-slot="list-view-header-cell"]'),
+      ),
+    ).toBe(leftOf(title))
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 export const Table: Story = {
   args: tableArgs,
 }
