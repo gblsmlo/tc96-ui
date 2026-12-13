@@ -3,7 +3,11 @@ import type { CalendarRecordRenderContext } from '../../calendar/types'
 import type { CollectionCalendarViewProps } from '../composition/collection-layout-outlet'
 import type { CollectionLabelsOf } from './checks'
 import type {
+  CollectionActionIds,
+  CollectionActionScope,
+  CollectionActionState,
   CollectionAddedActionIds,
+  CollectionCatalogsLoadingOf,
   CollectionCatalogsOf,
   CollectionColumnIds,
   CollectionDefinition,
@@ -66,6 +70,8 @@ export interface CollectionCalendarRecordProps<D, TOptions = undefined>
 }
 
 export interface CollectionSlotProps<D, TOptions = undefined> {
+  /** The records are loading, the value of the `pending` prop of `Collection`: a slot that holds a control disables it while it is true. */
+  pending: boolean
   state: CollectionStateOf<D>
   records: readonly CollectionRecordOf<D>[]
   labels: DefinitionLabels<D>
@@ -124,7 +130,7 @@ export type CollectionPartsInput<D, TOptions = undefined> = {
   }
   readonly icons?: {
     readonly [K in CollectionIconKeys<D>]?: CollectionIcon
-  }
+  } & { readonly [savedViewIcon: string]: CollectionIcon | undefined }
   readonly slots?: {
     readonly [S in CollectionSlot]?: ComponentType<
       CollectionSlotProps<D, TOptions>
@@ -231,6 +237,14 @@ export type CollectionProps<
   onAction?: (action: CollectionAction<D>) => void
   /** Options of the filters, groupings and choices whose `options` name a catalog. */
   catalogs?: CollectionCatalogsOf<D>
+  /** A catalog is still loading: the submenu of each filter whose `options` name it shows skeleton rows after the options already given. */
+  catalogsLoading?: CollectionCatalogsLoadingOf<D>
+  /** Called for each row action of a record and each selection action of the selected records; return `{ disabled: true, reason }` to keep the action in its menu disabled, with the reason under its label, instead of hiding it. Return `undefined` to leave it enabled. */
+  actionState?(input: {
+    readonly action: CollectionActionIds<D>
+    readonly scope: CollectionActionScope
+    readonly records: readonly CollectionRecordOf<D>[]
+  }): CollectionActionState | undefined
   counts?: { readonly [K in CollectionViewIds<D> | 'all']?: number }
   /** The saved views of the `saved` group, shown only when the definition sets `views.saved`; `icon` is a key of `parts.icons`. */
   savedViews?: readonly {
@@ -242,10 +256,12 @@ export type CollectionProps<
   savedViewModified?: boolean
   /** A saved view change is in flight: duplicate and update stay disabled. */
   savedViewsPending?: boolean
+  /** The saved views are still loading: the saved group of the switcher shows skeleton rows after the views already given. */
+  savedViewsLoading?: boolean
   /** Rendered only when the definition sets `pagination`. */
   pageCount?: number
   total?: number
-  /** Records are loading: skeleton rows without records, the reloading overlay over records already shown. */
+  /** Records are loading: skeleton rows without records, the reloading overlay over records already shown; the create control is disabled and every slot receives it. */
   pending?: boolean
   /** The load failed: the pattern's own error surface, with its default texts and a retry button reporting `onAction({ type: 'retry' })`, replaces the table and the footer, whatever `pending` and `records` hold; the toolbar stays. Clear it when a retry starts. */
   error?: boolean

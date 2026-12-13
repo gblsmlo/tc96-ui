@@ -271,3 +271,28 @@ describe('resolveCollectionSelectionActions: purity', () => {
     ).not.toThrow()
   })
 })
+
+describe('resolveCollectionSelectionActions: disabled with a reason', () => {
+  test('disables the action the caller blocks and keeps its reason', () => {
+    const seen: string[][] = []
+    const offered = resolveCollectionSelectionActions(
+      definition,
+      { ...baseState, selectedIds: ['r1', 'r2'] },
+      records,
+      catalogs,
+      (id, rows) => {
+        if (id !== 'archive') return undefined
+        seen.push(rows.map((row) => String(row.id)))
+        return { disabled: true, reason: 'No permission' }
+      },
+    )
+    const archive = offered.find((action) => action.id === 'archive')
+    expect(archive?.disabled).toBe(true)
+    expect(archive?.disabledReason).toBe('No permission')
+    expect(seen).toEqual([['r1', 'r2']])
+    expect(offered.find((action) => action.id === 'markRead')?.disabled).toBe(
+      false,
+    )
+    expect(offered.map((action) => action.id)).toContain('archive')
+  })
+})

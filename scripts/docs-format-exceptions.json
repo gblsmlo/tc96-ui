@@ -8,5 +8,10 @@
     "file": "apps/storybook/src/patterns/collection-toolbar/layouts",
     "rule": "legacy-format",
     "reason": "Patterns/CollectionToolbar/Layouts is the nested !autodocs page that gathers the filled toolbar layouts, as decided when the toolbar, view switcher and view settings were joined (eddf369d, #825); its stories keep their ids until the owner folds them into collection-toolbar.stories.tsx."
+  },
+  {
+    "file": "apps/storybook/src/patterns/data-table",
+    "rule": "legacy-format",
+    "reason": "Patterns/DataTable/Behavior and Patterns/DataTable/Layouts are nested !autodocs pages that #831 left under the retired filenames; they keep their story ids until the owner folds them into data-table.stories.tsx."
   }
 ]

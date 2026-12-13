@@ -18,6 +18,7 @@ import {
   collectionSettingsValue,
 } from '../lib/view-settings-bridge'
 import type {
+  CollectionCatalogsLoadingOf,
   CollectionDefinition,
   CollectionTexts,
   CollectionTextsOf,
@@ -48,6 +49,7 @@ export interface CollectionSettingsProps<D extends CollectionDefinition> {
   texts: CollectionTextsOf<D>
   icons: Readonly<Record<string, CollectionIcon | undefined>>
   catalogs: CollectionCatalogsOf<D> | undefined
+  catalogsLoading: CollectionCatalogsLoadingOf<D> | undefined
   savePreference: boolean
   onChange: (change: CollectionChangeOf<D>) => void
   onAction: (action: CollectionAction<D>) => void
@@ -85,8 +87,27 @@ function runtimeFilterOptions<D extends CollectionDefinition>(
   return options
 }
 
+function loadingFilters<D extends CollectionDefinition>(
+  definition: D,
+  catalogsLoading: CollectionCatalogsLoadingOf<D> | undefined,
+): Record<string, boolean> | undefined {
+  if (catalogsLoading === undefined) return undefined
+  const loading = catalogsLoading as Readonly<Record<string, boolean>>
+  const items: Record<string, boolean> = {}
+  for (const [filterId, filter] of Object.entries(definition.filters ?? {})) {
+    if (
+      typeof filter.options === 'string' &&
+      loading[filter.options] === true
+    ) {
+      items[`${collectionSettingsIds.filterPrefix}${filterId}`] = true
+    }
+  }
+  return Object.keys(items).length === 0 ? undefined : items
+}
+
 export function CollectionSettings<D extends CollectionDefinition>({
   catalogs,
+  catalogsLoading,
   definition,
   icons,
   onAction,
@@ -115,6 +136,7 @@ export function CollectionSettings<D extends CollectionDefinition>({
         formatCollectionText(resolved.filterCount, { count, label })
       }
       icons={icons as unknown as ViewSettingsIconMap}
+      loading={loadingFilters(definition, catalogsLoading)}
       modifiedOutside={current.pageSize !== defaultPageSize}
       onSavePreference={
         savePreference

@@ -14,6 +14,7 @@ import {
   resolveCollectionSelectionActions,
 } from '../lib/selection-actions'
 import type {
+  CollectionActionStateOf,
   CollectionDefinition,
   CollectionRecordOf,
   CollectionTexts,
@@ -32,6 +33,7 @@ import type {
 
 export interface CollectionSelectionBarProps<D extends CollectionDefinition> {
   definition: D
+  actionState?: CollectionActionStateOf<D> | undefined
   state: CollectionStateOf<D>
   records: readonly CollectionRecordOf<D>[]
   catalogs: CollectionCatalogsOf<D>
@@ -49,6 +51,7 @@ export interface CollectionSelectionBarProps<D extends CollectionDefinition> {
 }
 
 export function CollectionSelectionBar<D extends CollectionDefinition>({
+  actionState,
   catalogs,
   definition,
   handlers,
@@ -66,8 +69,21 @@ export function CollectionSelectionBar<D extends CollectionDefinition>({
   const resolved: CollectionTexts = texts
   const offered = useMemo(
     () =>
-      resolveCollectionSelectionActions(definition, state, records, catalogs),
-    [catalogs, definition, records, state],
+      resolveCollectionSelectionActions(
+        definition,
+        state,
+        records,
+        catalogs,
+        actionState === undefined
+          ? undefined
+          : (action, rows) =>
+              actionState({
+                action: action as never,
+                records: rows as unknown as readonly CollectionRecordOf<D>[],
+                scope: 'selection',
+              }),
+      ),
+    [actionState, catalogs, definition, records, state],
   )
 
   const run = (action: CollectionSelectionAction<D>, choice?: string) => {
@@ -94,6 +110,7 @@ export function CollectionSelectionBar<D extends CollectionDefinition>({
     {
       items: offered.map((action) => ({
         disabled: reloading || action.disabled,
+        disabledReason: action.disabledReason,
         icon: iconOf(action.icon),
         id: String(action.id),
         label: action.label,

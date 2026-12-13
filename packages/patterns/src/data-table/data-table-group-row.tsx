@@ -30,6 +30,7 @@ export interface DataTableGroupRowProps<TData extends RowData> {
   count: number
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
   group: string
+  label: string
   icon?: ReactNode
   labelColumnId?: string
   onToggle: (group: string, collapsed: boolean) => void
@@ -54,15 +55,16 @@ function DataTableGroupToggle({
   collapsed,
   getGroupToggleLabel = defaultGroupToggleLabel,
   group,
+  label,
   onToggle,
 }: Pick<
   DataTableGroupRowProps<RowData>,
-  'collapsed' | 'getGroupToggleLabel' | 'group' | 'onToggle'
+  'collapsed' | 'getGroupToggleLabel' | 'group' | 'label' | 'onToggle'
 > & { className?: string }) {
   return (
     <Button
       aria-expanded={!collapsed}
-      aria-label={getGroupToggleLabel(group, collapsed)}
+      aria-label={getGroupToggleLabel(label, collapsed)}
       className={className}
       data-slot="data-table-group-toggle"
       onClick={() => onToggle(group, !collapsed)}
@@ -81,10 +83,10 @@ function DataTableGroupToggle({
 
 function DataTableGroupLabel({
   count,
-  group,
   icon,
+  label,
   toggle,
-}: Pick<DataTableGroupRowProps<RowData>, 'count' | 'group' | 'icon'> & {
+}: Pick<DataTableGroupRowProps<RowData>, 'count' | 'icon' | 'label'> & {
   toggle?: ReactNode
 }) {
   return (
@@ -99,7 +101,7 @@ function DataTableGroupLabel({
         </span>
       ) : null}
       <span className="truncate" data-slot="data-table-group-label">
-        {group}
+        {label}
       </span>
       <Badge
         className="tabular-nums"
@@ -119,6 +121,7 @@ function DataTableGroupRowView<TData extends RowData>({
   getGroupToggleLabel,
   group,
   icon,
+  label,
   labelColumnId,
   onToggle,
   renderGroupCell,
@@ -131,12 +134,18 @@ function DataTableGroupRowView<TData extends RowData>({
   const toggleIndex = columns
     .slice(0, labelIndex)
     .findIndex((column) => column.id === 'select')
-  const toggleProps = { collapsed, getGroupToggleLabel, group, onToggle }
-  const label = (
+  const toggleProps = {
+    collapsed,
+    getGroupToggleLabel,
+    group,
+    label,
+    onToggle,
+  }
+  const labelCell = (
     <DataTableGroupLabel
       count={count}
-      group={group}
       icon={icon}
+      label={label}
       toggle={
         toggleIndex < 0 ? (
           <DataTableGroupToggle className="-me-2 sm:-me-1" {...toggleProps} />
@@ -177,7 +186,7 @@ function DataTableGroupRowView<TData extends RowData>({
           colSpan={columns.length - labelIndex}
           scope="rowgroup"
         >
-          {label}
+          {labelCell}
         </th>
       </TableRow>
     )
@@ -198,7 +207,7 @@ function DataTableGroupRowView<TData extends RowData>({
               key={column.id}
               scope="rowgroup"
             >
-              {label}
+              {labelCell}
             </th>
           )
         }

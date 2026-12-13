@@ -153,7 +153,9 @@ export function Collection<
   TOptions = undefined,
 >(props: CollectionProps<D, TOptions>): ReactNode {
   const {
+    actionState,
     catalogs,
+    catalogsLoading,
     className,
     counts,
     defaultState,
@@ -168,6 +170,7 @@ export function Collection<
     records,
     savedViewModified = false,
     savedViews,
+    savedViewsLoading = false,
     savedViewsPending = false,
     slots,
     state: controlledState,
@@ -252,7 +255,19 @@ export function Collection<
   const rowMenuOf = useMemo(() => {
     if (!collectionHasRowActions(definition)) return undefined
     return (record: CollectionRow<D>): ReactNode => {
-      const actions = resolveCollectionRowActions(definition, record, catalogs)
+      const actions = resolveCollectionRowActions(
+        definition,
+        record,
+        catalogs,
+        actionState === undefined
+          ? undefined
+          : (action) =>
+              actionState({
+                action: action as never,
+                records: [record],
+                scope: 'row',
+              }),
+      )
       if (actions.length === 0) return null
       const id = String(recordField(record, keyField))
       return (
@@ -267,6 +282,7 @@ export function Collection<
       )
     }
   }, [
+    actionState,
     catalogs,
     definition,
     icons,
@@ -630,6 +646,7 @@ export function Collection<
   )
 
   const slotProps: CollectionSlotProps<D, TOptions> = {
+    pending,
     catalogs: catalogMap,
     icons,
     labels,
@@ -716,6 +733,7 @@ export function Collection<
     definition.selection
       ? ({ clearSelection, selectedRows }) => (
           <CollectionSelectionBar
+            actionState={actionState}
             catalogs={catalogMap}
             definition={definition}
             handlers={handlers}
@@ -781,6 +799,8 @@ export function Collection<
       <CollectionFrameHeader className="gap-4">
         <CollectionHeaderToolbar
           catalogs={catalogMap}
+          catalogsLoading={catalogsLoading}
+          pending={pending}
           counts={counts}
           definition={definition}
           description={toolbar}
@@ -791,6 +811,7 @@ export function Collection<
           onChange={apply}
           savedViewModified={savedViewModified}
           savedViews={savedViews}
+          savedViewsLoading={savedViewsLoading}
           savedViewsPending={savedViewsPending}
           settings={settings}
           start={renderSlot('toolbarStart')}

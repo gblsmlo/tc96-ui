@@ -1,12 +1,14 @@
 import type {
   CollectionActionIds,
   CollectionActionInput,
+  CollectionActionState,
   CollectionCatalogOption,
   CollectionCatalogsOf,
   CollectionDefinition,
   CollectionOptionsInput,
   CollectionRecordOf,
 } from '../types/definition'
+import { disabledFields } from './action-state'
 import { isAllowedBy } from './is-allowed-by'
 import { collectionOptionLabel } from './option-label'
 import { choiceIdsOf } from './selection-actions'
@@ -17,6 +19,8 @@ export interface CollectionRowAction<D> {
   readonly icon: string | undefined
   readonly tone: 'destructive' | undefined
   readonly added: boolean
+  readonly disabled?: true
+  readonly disabledReason?: string
   readonly choices:
     | readonly { readonly id: string; readonly label: string }[]
     | null
@@ -57,6 +61,7 @@ export function resolveCollectionRowActions<
   definition: D,
   record: CollectionRecordOf<D>,
   catalogs?: CollectionCatalogsOf<D>,
+  stateOf?: (action: string) => CollectionActionState | undefined,
 ): readonly CollectionRowAction<D>[] {
   const input: CollectionDefinition = definition
   const added = (input as { __added?: { actions?: readonly string[] } }).__added
@@ -72,6 +77,7 @@ export function resolveCollectionRowActions<
       icon: action.icon,
       tone: action.tone,
       added: added?.includes(id) ?? false,
+      ...disabledFields(stateOf?.(id)),
       choices:
         action.choices === undefined
           ? null

@@ -27,8 +27,10 @@ type TableRowOf<TData extends RowData> = Row<DataTableFeatures, TData>
 export interface DataTableBodyProps<TData extends RowData> {
   collapsedGroupIds: readonly string[]
   getGroupIcon?: (group: string) => ReactNode
+  getGroupLabel?: (group: string) => string
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
   getRowGroup?: (row: TData) => string | null
+  insetColumnId?: string
   getRowCanOpen?: (row: TableRowOf<TData>) => boolean
   getRowOpenLabel?: (row: TableRowOf<TData>) => string
   loadingMore: ReactNode
@@ -50,10 +52,12 @@ const NO_ROW_GROUPS: ReadonlyMap<string, string | null> = new Map()
 export function DataTableBody<TData extends RowData>({
   collapsedGroupIds,
   getGroupIcon,
+  getGroupLabel,
   getGroupToggleLabel,
   getRowCanOpen,
   getRowGroup,
   getRowOpenLabel,
+  insetColumnId,
   loadingMore,
   meta,
   onRowOpen,
@@ -99,6 +103,7 @@ export function DataTableBody<TData extends RowData>({
         openLabel={
           opens ? (getRowOpenLabel?.(row) ?? defaultRowOpenLabel) : undefined
         }
+        insetColumnId={insetColumnId}
         reorderable={reorderActive}
         row={row}
         selected={row.getIsSelected()}
@@ -149,6 +154,7 @@ export function DataTableBody<TData extends RowData>({
             getGroupToggleLabel={getGroupToggleLabel}
             group={group}
             icon={getGroupIcon?.(group)}
+            label={getGroupLabel?.(group) ?? group}
             labelColumnId={labelColumnId}
             onToggle={onToggleGroup}
             renderGroupCell={renderGroupCell}

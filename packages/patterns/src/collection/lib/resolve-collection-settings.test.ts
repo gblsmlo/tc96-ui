@@ -486,3 +486,66 @@ describe('resolveCollectionSettings: sub-records', () => {
     }
   })
 })
+
+describe('resolveCollectionSettings: sort direction', () => {
+  const namedOrders = {
+    ...full,
+    sortDirection: false,
+  } as const satisfies CollectionDefinition
+
+  test('hides the descending toggle when the definition says false', () => {
+    const ids = itemsOf(namedOrders).map((item) => item.id)
+    expect(ids).toContain('sort')
+    expect(ids).not.toContain('sortDirection')
+    expect(schemaOf(namedOrders).defaults).not.toHaveProperty('sortDirection')
+  })
+
+  test('keeps the toggle by default', () => {
+    expect(itemOf(full, 'sortDirection')?.kind).toBe('toggle')
+  })
+
+  test('leaves the direction out of the value of the menu', () => {
+    const state = initialCollectionState(namedOrders)
+    expect(collectionSettingsValue(namedOrders, state)).not.toHaveProperty(
+      'sortDirection',
+    )
+    expect(collectionSettingsValue(namedOrders, state)).toHaveProperty('sort')
+  })
+})
+
+describe('resolveCollectionSettings: group layouts', () => {
+  const idsIn = (
+    definition: CollectionDefinition,
+    mode: 'datatable' | 'kanban' | 'list',
+  ) =>
+    resolveViewSettingsLayout(
+      schemaOf(definition),
+      mode as never,
+    ).sections.flatMap((section) => section.items.map((item) => item.id))
+
+  test('offers the group-by menu only on the layouts the definition lists', () => {
+    const onlyBoards = {
+      ...layered,
+      groupLayouts: ['list', 'kanban'],
+    } as const satisfies CollectionDefinition
+    expect(idsIn(onlyBoards, 'datatable')).not.toContain('groupBy')
+    expect(idsIn(onlyBoards, 'list')).toContain('groupBy')
+    expect(idsIn(onlyBoards, 'kanban')).toContain('groupBy')
+  })
+
+  test('offers it on every drawing layout by default', () => {
+    expect(idsIn(layered, 'datatable')).toContain('groupBy')
+  })
+
+  test('has no group-by item when the only layout does not group', () => {
+    const table = {
+      ...full,
+      groupLayouts: ['list'],
+    } as const satisfies CollectionDefinition
+    expect(itemOf(table, 'groupBy')).toBeUndefined()
+    expect(schemaOf(table).defaults).not.toHaveProperty('groupBy')
+    expect(
+      collectionSettingsValue(table, initialCollectionState(table)),
+    ).not.toHaveProperty('groupBy')
+  })
+})

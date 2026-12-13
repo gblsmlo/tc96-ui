@@ -209,8 +209,10 @@ export interface CollectionDefinition {
     readonly saved?: boolean
   }
   readonly sorts?: readonly string[]
+  readonly sortDirection?: boolean
   readonly filters?: { readonly [id: string]: CollectionFilterInput }
   readonly groupings?: { readonly [id: string]: CollectionGroupingInput }
+  readonly groupLayouts?: readonly CollectionLayout[]
   readonly actions?: { readonly [id: string]: CollectionActionInput }
   readonly edits?: readonly string[]
   readonly events?: { readonly [name: string]: CollectionType<unknown> }
@@ -317,6 +319,21 @@ export interface CollectionCatalogOption {
 
 export type CollectionCatalogsOf<D> = {
   readonly [K in CollectionCatalogNames<D>]?: readonly CollectionCatalogOption[]
+}
+
+export interface CollectionActionState {
+  readonly disabled: true
+  readonly reason?: string
+}
+
+export type CollectionActionStateOf<D> = (input: {
+  readonly action: CollectionActionIds<D>
+  readonly scope: CollectionActionScope
+  readonly records: readonly CollectionRecordOf<D>[]
+}) => CollectionActionState | undefined
+
+export type CollectionCatalogsLoadingOf<D> = {
+  readonly [K in CollectionCatalogNames<D>]?: boolean
 }
 
 export type CollectionIconKeys<D> =

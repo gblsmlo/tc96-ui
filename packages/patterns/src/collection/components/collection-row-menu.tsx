@@ -49,13 +49,24 @@ export function CollectionRowMenu<D>({
             <Fragment key={String(action.id)}>
               {separated ? <MenuSeparator /> : null}
               {action.choices === null ? (
-                <MenuItem onClick={() => onRun(action)} variant={action.tone}>
+                <MenuItem
+                  disabled={action.disabled}
+                  onClick={() => onRun(action)}
+                  variant={action.tone}
+                >
                   {Icon === undefined ? null : <Icon />}
-                  {action.label}
+                  <span className="flex min-w-0 flex-col">
+                    {action.label}
+                    {action.disabledReason === undefined ? null : (
+                      <span className="text-muted-foreground text-xs">
+                        {action.disabledReason}
+                      </span>
+                    )}
+                  </span>
                 </MenuItem>
               ) : (
                 <MenuSub>
-                  <MenuSubTrigger>
+                  <MenuSubTrigger disabled={action.disabled}>
                     {Icon === undefined ? null : <Icon />}
                     {action.label}
                   </MenuSubTrigger>
