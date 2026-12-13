@@ -82,7 +82,7 @@ export function ListRowSkeleton({
                 ))}
               </div>
             ) : null}
-            {action ? <Skeleton className="size-7 rounded-md" /> : null}
+            {action ? <Skeleton className="-me-1.5 size-7 rounded-md" /> : null}
           </ListRowTrailing>
         ) : null}
       </ListRow>

@@ -339,7 +339,7 @@ export function ListRowAction({
   return (
     <div
       className={cn(
-        'relative z-10 flex shrink-0 items-center gap-1',
+        'relative z-10 -me-1.5 flex shrink-0 items-center gap-1',
         className,
       )}
       data-slot="list-row-action"

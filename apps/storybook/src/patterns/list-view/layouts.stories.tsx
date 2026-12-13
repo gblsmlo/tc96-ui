@@ -61,8 +61,8 @@ export const WithHeader: Story = {
   render: () => <HeaderList />,
 }
 
-export const Flat: Story = {
-  render: () => <ComposedList {...listControlArgs} grouped={false} />,
+export const GroupedBy: Story = {
+  render: () => <ComposedList {...listControlArgs} grouped />,
 }
 
 export const CheckboxBeforeIcon: Story = {
