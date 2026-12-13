@@ -66,11 +66,10 @@ export function TasksListRow(props: TasksRecordProps) {
   return (
     <ListRow data-slot="tasks-row" interactive selected={selected}>
       {onSelectedChange ? (
-        <ListRowLeading className="-me-0.5 w-4">
+        <ListRowLeading>
           <ListRowSelect
             aria-label={texts.selectRecord.replace('{label}', record.title)}
             checked={selected}
-            className="me-0"
             onCheckedChange={(checked) => onSelectedChange(checked === true)}
           />
         </ListRowLeading>

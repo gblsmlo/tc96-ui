@@ -63,8 +63,6 @@ export function DataCollectionTitleCell({
   )
 }
 
-const listSelectWidth = '-me-0.5 w-4'
-
 /** One trailing field of a `DataCollection` list row, at the width of its header column. */
 export function DataCollectionListField({
   children,
@@ -141,19 +139,20 @@ export function DataCollectionListRow({
 
   return (
     <ListRow interactive={Boolean(onOpen)} selected={selection?.checked}>
-      {selection ? (
-        <ListRowLeading className={listSelectWidth}>
-          <ListRowSelect
-            aria-label={selection.label}
-            checked={selection.checked}
-            className="me-0"
-            onCheckedChange={(checked) =>
-              selection.onCheckedChange(checked === true)
-            }
-          />
+      {selection || icon ? (
+        <ListRowLeading>
+          {selection ? (
+            <ListRowSelect
+              aria-label={selection.label}
+              checked={selection.checked}
+              onCheckedChange={(checked) =>
+                selection.onCheckedChange(checked === true)
+              }
+            />
+          ) : null}
+          {icon}
         </ListRowLeading>
       ) : null}
-      {icon ? <ListRowLeading className="-me-1">{icon}</ListRowLeading> : null}
       <ListRowBody>
         {mark ? (
           <ListRowHeader>
@@ -164,7 +163,7 @@ export function DataCollectionListRow({
           heading
         )}
         {caption?.length ? (
-          <ListRowDescription className="tabular-nums">
+          <ListRowDescription>
             <DataCollectionCaption parts={caption} />
           </ListRowDescription>
         ) : null}
@@ -172,9 +171,7 @@ export function DataCollectionListRow({
       {fields || actions ? (
         <ListRowTrailing>
           {fields ? <ListRowField always>{fields}</ListRowField> : null}
-          {actions ? (
-            <ListRowAction className="gap-1">{actions}</ListRowAction>
-          ) : null}
+          {actions ? <ListRowAction>{actions}</ListRowAction> : null}
         </ListRowTrailing>
       ) : null}
     </ListRow>

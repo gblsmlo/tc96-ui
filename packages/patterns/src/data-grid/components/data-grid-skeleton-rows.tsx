@@ -4,6 +4,7 @@
 
 import { cn } from '@tc96/utils'
 import { CellSkeleton } from '../../layout-shared/components/cell-skeleton'
+import { CELL_INSET_CLASS } from '../../layout-shared/lib/layout-metrics'
 import type { ColumnLayouts } from '../lib/column-layout'
 import {
   CELL_ALIGN,
@@ -81,6 +82,7 @@ export function DataGridSkeletonRows({
             aria-colindex={columnIndex + 1}
             className={cn(
               'flex items-center border-e last:border-e-0 data-[pinned]:bg-background',
+              CELL_INSET_CLASS,
               CELL_DENSITY[density],
               CELL_ALIGN[meta?.align ?? 'start'],
             )}

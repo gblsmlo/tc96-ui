@@ -6,8 +6,6 @@ import {
   IdentificationCardIcon,
   UserIcon,
 } from '@phosphor-icons/react'
-import { IconFrame } from '@tc96/primitives/icon-frame'
-import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import type {
   CollectionCellProps,
   CollectionRecordProps,
@@ -17,7 +15,12 @@ import { CollectionSearchField } from '@tc96/patterns/collection/shared/componen
 import { SelectProperty } from '@tc96/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/patterns/properties/display/tags/tags-property'
 import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
-import { DataCollectionListRow } from '../shared/collection/data-collection-record-parts'
+import { IconFrame } from '@tc96/primitives/icon-frame'
+import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
+import {
+  DataCollectionListField,
+  DataCollectionListRow,
+} from '../shared/collection/data-collection-record-parts'
 import type {
   crmCompaniesDefinition,
   crmPeopleDefinition,
@@ -172,8 +175,12 @@ function CrmContactsListRow({
       caption={presentParts(caption)}
       fields={
         <>
-          <CrmContactsPhoneCell {...props} />
-          <CrmContactsTagsCell {...props} />
+          <DataCollectionListField className="w-40" columnId="phone">
+            <CrmContactsPhoneCell {...props} />
+          </DataCollectionListField>
+          <DataCollectionListField className="w-20" columnId="tags">
+            <CrmContactsTagsCell {...props} />
+          </DataCollectionListField>
         </>
       }
       icon={

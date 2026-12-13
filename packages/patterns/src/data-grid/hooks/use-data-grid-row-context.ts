@@ -16,6 +16,7 @@ export interface DataGridRowContextValue {
   meta: DataGridTableMeta | undefined
   density: CollectionDensity
   interactions: CellInteractions
+  labelColumnId: string | undefined
   rowReorder: boolean
   rowSelectable: boolean
 }

@@ -18,6 +18,13 @@ import {
 } from '@tc96/patterns'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'
+import {
+  centerYOf,
+  gapBetween,
+  heightOf,
+  startOf,
+  textStartOf,
+} from '../../test-utils/edges'
 import { initialTasks, type Task } from '../collection/fixtures/tasks'
 import { ListCanvas } from './list-view-canvas.tsx'
 import { type ListControls, listControlArgs } from './list-view-controls.ts'
@@ -815,5 +822,50 @@ export const HeaderCellSortsAndFlipsDirection: Story = {
     await expect(
       canvas.getByRole('button', { name: 'Ordenar por Criado em' }),
     ).toBeInTheDocument()
+  },
+}
+
+export const HeaderAndGroupLineUpWithTheRows: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <PlaygroundList {...listControlArgs} header selection="icon" />,
+  play: async ({ canvasElement }) => {
+    const header = canvasElement.querySelector<HTMLElement>(
+      '[data-slot="list-view-header-row"]',
+    )
+    const group = canvasElement.querySelector<HTMLElement>(
+      '[data-slot="list-group-header"]',
+    )
+    const row = canvasElement.querySelector<HTMLElement>(
+      '[data-slot="list-group-items"] [data-slot="list-row"]',
+    )
+    const title = row?.querySelector('[data-slot="list-row-title"]')
+    const field = row?.querySelector('[data-slot="list-row-field"]')
+    const groupIcon = group?.querySelector('[data-slot="list-group-icon"]')
+    if (!(header && group && row && title && field && groupIcon))
+      throw new Error('The list did not render its header, group and row.')
+    const [titleHeader, statusHeader] = [
+      ...header.querySelectorAll('[data-slot="list-view-header-cell"]'),
+    ]
+    const status = field.firstElementChild
+    if (!(titleHeader && statusHeader && status))
+      throw new Error('The header cells or the status field are missing.')
+
+    await expect(heightOf(group)).toBe(40)
+    await expect(
+      gapBetween(textStartOf(titleHeader), textStartOf(title)),
+    ).toBeLessThanOrEqual(1)
+    await expect(
+      gapBetween(textStartOf(statusHeader), startOf(status)),
+    ).toBeLessThanOrEqual(1)
+    await expect(
+      gapBetween(startOf(groupIcon), textStartOf(title)),
+    ).toBeLessThanOrEqual(1)
+    for (const surface of field.querySelectorAll(
+      '[data-slot="property-surface"]',
+    )) {
+      await expect(
+        gapBetween(centerYOf(surface), centerYOf(row)),
+      ).toBeLessThanOrEqual(1)
+    }
   },
 }

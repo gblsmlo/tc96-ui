@@ -317,6 +317,7 @@ export function DataGrid<TData extends RowData>({
       density,
       enableRowSelection,
       interactions,
+      labelColumnId: leafColumns[firstNavigableColumn]?.id,
       meta,
       rowReorder: reorderActive,
       rowSelectable,
@@ -325,6 +326,7 @@ export function DataGrid<TData extends RowData>({
       columnLayouts,
       density,
       enableRowSelection,
+      firstNavigableColumn,
       interactions,
       leafColumns,
       meta,
@@ -401,6 +403,9 @@ export function DataGrid<TData extends RowData>({
     >
       <DataGridHeaderRows
         columnLayouts={columnLayouts}
+        expandInsetColumnId={
+          expandable ? leafColumns[firstNavigableColumn]?.id : undefined
+        }
         sizing={columnSizing}
         renderHeader={(header) => (
           <DataGridColumnHeader

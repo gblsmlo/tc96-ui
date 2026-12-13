@@ -1,3 +1,4 @@
+import { BAR_ROW_HEIGHT_PX } from '../../layout-shared/lib/layout-metrics'
 import type { CollectionDensity, DataGridAlign } from '../types'
 
 export const HEADER_ALIGN: Record<DataGridAlign, string> = {
@@ -19,9 +20,9 @@ export const ROW_DENSITY: Record<CollectionDensity, string> = {
 }
 
 export const CELL_DENSITY: Record<CollectionDensity, string> = {
-  comfortable: 'px-3 py-3',
-  compact: 'px-2 py-1.5',
-  medium: 'px-2.5 py-2',
+  comfortable: 'py-3',
+  compact: 'py-1.5',
+  medium: 'py-2',
 }
 
 export const ROW_HEIGHT: Record<CollectionDensity, number> = {
@@ -31,7 +32,7 @@ export const ROW_HEIGHT: Record<CollectionDensity, number> = {
 }
 
 export const DEFAULT_MAX_HEIGHT_PX = 600
-export const FALLBACK_HEADER_HEIGHT_PX = 36
+export const FALLBACK_HEADER_HEIGHT_PX = BAR_ROW_HEIGHT_PX
 export const BOTTOM_BAR_HEIGHT_PX = 36
 
 export const DRAG_SCROLL_THRESHOLD_PX = 8

@@ -113,7 +113,7 @@ export function EditableInputCell({
             meta,
           )}
           className={cn(
-            'block w-full min-w-0 cursor-text truncate rounded-sm px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            '-mx-1 block w-[calc(100%+--spacing(2))] min-w-0 cursor-text truncate rounded-sm px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring',
             numeric && 'tabular-nums',
             alignClassName,
           )}
