@@ -32,6 +32,7 @@ const changeKeys = [
   'groupLayouts',
   'labels',
   'layouts',
+  'list',
   'sortDirection',
   'texts',
 ]
@@ -400,6 +401,36 @@ function orderLayouts(
   return Object.fromEntries([...first, ...rest])
 }
 
+function listLayout(
+  layouts: Plain,
+  changeList: unknown,
+  removedColumns: readonly string[],
+): Plain {
+  const changed = recordAt('change.list', changeList)
+  assertKeys('change.list', changed, ['fields'])
+  if (!('list' in layouts)) {
+    if (changeList !== undefined) {
+      fail('change.list', 'the definition has no list layout')
+    }
+    return layouts
+  }
+  const fields =
+    changed.fields === undefined
+      ? isRecord(layouts.list)
+        ? arrayAt('layouts.list.fields', layouts.list.fields)
+        : undefined
+      : arrayAt('change.list.fields', changed.fields)
+  if (fields === undefined) return layouts
+  return {
+    ...layouts,
+    list: {
+      fields: fields.filter(
+        (field) => !removedColumns.includes(plain(field).id as string),
+      ),
+    },
+  }
+}
+
 function dropRemovedDefaults(defaults: Plain, remove: Plain): Plain {
   let next = defaults
   const filters = listAt('remove.filters', remove.filters)
@@ -461,7 +492,7 @@ export function extendCollection<
     readonly change?: C
     readonly remove?: R
     readonly add?: A
-  } & NoInfer<CollectionExtendCheck<D, R, A> & CollectionChangeCheck<D, C>>,
+  } & NoInfer<CollectionExtendCheck<D, R, A> & CollectionChangeCheck<D, C, R, A>>,
 ): CollectionExtended<D, R, A> {
   const base: CollectionDefinition = view
   const input = plain(extension)
@@ -668,10 +699,14 @@ export function extendCollection<
   const result: Plain = {
     ...base,
     columns,
-    layouts: orderLayouts(
-      omitKeys(plain(base.layouts), removedLayouts),
-      listAt('change.layouts', change.layouts),
-      base,
+    layouts: listLayout(
+      orderLayouts(
+        omitKeys(plain(base.layouts), removedLayouts),
+        listAt('change.layouts', change.layouts),
+        base,
+      ),
+      change.list,
+      removedColumns,
     ),
     labels: deepMerge(
       dropRemovedLabels(

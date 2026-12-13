@@ -336,3 +336,31 @@ describe('defineCollection: throws', () => {
     expect(() => define({ ...valid, layouts: {} })).toThrow(Error)
   })
 })
+
+describe('defineCollection: layouts.list.fields', () => {
+  test('accepts fields that name columns', () => {
+    const listed: CollectionDefinition = {
+      ...valid,
+      layouts: { list: { fields: [{ id: 'status', width: 'w-28' }] } },
+    }
+    expect(define(listed)).toBe(listed)
+  })
+
+  test('fails on an id that is not a column', () => {
+    expect(
+      messageOf({
+        ...valid,
+        layouts: { list: { fields: [{ id: 'due' }] } },
+      }),
+    ).toBe('defineCollection: layouts.list.fields: "due" is not a column id')
+  })
+
+  test('fails on a repeated id', () => {
+    expect(
+      messageOf({
+        ...valid,
+        layouts: { list: { fields: [{ id: 'status' }, { id: 'status' }] } },
+      }),
+    ).toBe('defineCollection: layouts.list.fields: duplicate id "status"')
+  })
+})

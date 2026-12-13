@@ -4,6 +4,7 @@ import {
   type TasksProps,
   type TasksTask,
   tasksDefinition,
+  tasksParts,
   tasksPriorities,
 } from '@tc96/blocks/data/tasks'
 import { extendCollection } from '@tc96/patterns/collection/core'
@@ -568,6 +569,179 @@ export const UnknownColumnDrawsNothing: Story = {
     for (const cell of extra) await expect(cell).toHaveTextContent(/^$/)
     const titles = cellsUnder(canvasElement, 'Tarefa')
     await expect(titles[0]).toHaveTextContent(firstPage[0].title)
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const appListFields = [
+  { id: 'priority', width: 'w-28' },
+  { id: 'due', width: 'w-32' },
+  { id: 'kind', width: 'w-32' },
+  { id: 'tags', width: 'w-24' },
+  { id: 'assignees', width: 'w-40' },
+] as const
+
+const appListOrder = extendCollection(tasksDefinition, {
+  change: {
+    defaults: {
+      visibleColumns: ['title', 'priority', 'due', 'kind', 'assignees'],
+    },
+    list: { fields: appListFields },
+  },
+})
+
+const headerColumnIds = (canvasElement: HTMLElement) =>
+  [
+    ...canvasElement.querySelectorAll(
+      '[data-slot="list-view-header-row"] [data-column-id]',
+    ),
+  ].map((cell) => cell.getAttribute('data-column-id'))
+
+const rowsOf = (canvasElement: HTMLElement) => [
+  ...canvasElement.querySelectorAll('[data-slot="tasks-row"]'),
+]
+
+const expectRowsUnderTheHeader = async (
+  canvasElement: HTMLElement,
+  fieldIds: readonly string[],
+) => {
+  const header = canvasElement.querySelector(
+    '[data-slot="list-view-header-row"]',
+  )
+  for (const row of rowsOf(canvasElement)) {
+    await expect(
+      [...row.querySelectorAll('[data-column-id]')].map((field) =>
+        field.getAttribute('data-column-id'),
+      ),
+    ).toEqual(fieldIds)
+    for (const id of fieldIds) {
+      await expect(leftOf(row.querySelector(`[data-column-id="${id}"]`))).toBe(
+        leftOf(header?.querySelector(`[data-column-id="${id}"]`) ?? null),
+      )
+    }
+  }
+}
+
+export const ListFieldsFollowTheDefinition: Story = {
+  args: {
+    defaultState: { groupBy: null, layout: 'list' },
+    definition: appListOrder,
+  } as never,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(await canvas.findByText(firstPage[0].title)).toBeVisible()
+    await expect(headerLabels(canvasElement)).toEqual([
+      'Tarefa',
+      'Prioridade',
+      'Prazo',
+      'Projeto',
+      'Responsáveis',
+    ])
+    await expect(headerColumnIds(canvasElement)).toEqual([
+      'title',
+      'priority',
+      'due',
+      'kind',
+      'assignees',
+    ])
+    await expect(rowsOf(canvasElement)).toHaveLength(firstPage.length)
+    await expectRowsUnderTheHeader(canvasElement, [
+      'priority',
+      'due',
+      'kind',
+      'assignees',
+    ])
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const withRowMenu = extendCollection(appListOrder, {
+  change: {
+    actions: { delete: { on: ['row', 'selection'], when: { overdue: false } } },
+  },
+})
+
+export const ListRowMenuKeepsTheFieldsAligned: Story = {
+  args: {
+    defaultState: { groupBy: null, layout: 'list' },
+    definition: withRowMenu,
+  } as never,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(await canvas.findByText(firstPage[0].title)).toBeVisible()
+    await expect(headerColumnIds(canvasElement)).toEqual([
+      'title',
+      'priority',
+      'due',
+      'kind',
+      'assignees',
+      'actions',
+    ])
+    const menus = canvas.getAllByRole('button', { name: /^Ações de / })
+    const overdue = firstPage.filter((task) => task.overdue === true).length
+    await expect(overdue).toBeGreaterThan(0)
+    await expect(menus).toHaveLength(firstPage.length - overdue)
+    await expectRowsUnderTheHeader(canvasElement, [
+      'priority',
+      'due',
+      'kind',
+      'assignees',
+      'actions',
+    ])
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const withAddedColumn = extendCollection(tasksDefinition, {
+  add: {
+    columns: [{ after: 'title', hideable: true, id: 'status', size: 120 }],
+    labels: { columns: { status: 'Situação' } },
+  },
+  change: {
+    defaults: {
+      visibleColumns: ['title', 'status', 'priority', 'due', 'kind'],
+    },
+    list: {
+      fields: [{ id: 'status' }, ...appListFields],
+    },
+  },
+})
+
+const partsWithStatus = {
+  ...tasksParts,
+  cells: {
+    ...tasksParts.cells,
+    status: ({ record }: { record: TasksTask }) => (
+      <span data-testid="status-cell">{record.status}</span>
+    ),
+  },
+}
+
+export const ListFieldsTakeAnAddedColumn: Story = {
+  args: {
+    defaultState: { groupBy: null, layout: 'list' },
+    definition: withAddedColumn,
+    parts: partsWithStatus,
+  } as never,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(await canvas.findByText(firstPage[0].title)).toBeVisible()
+    await expect(headerLabels(canvasElement)).toEqual([
+      'Tarefa',
+      'Situação',
+      'Prioridade',
+      'Prazo',
+      'Projeto',
+    ])
+    await expect(canvas.getAllByTestId('status-cell')[0]).toHaveTextContent(
+      firstPage[0].status,
+    )
+    await expectRowsUnderTheHeader(canvasElement, [
+      'status',
+      'priority',
+      'due',
+      'kind',
+    ])
   },
   tags: ['!dev', '!autodocs'],
 }

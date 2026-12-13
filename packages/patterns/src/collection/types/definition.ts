@@ -71,13 +71,22 @@ export type CollectionActionInput =
       readonly max?: number
     })
 
+export interface CollectionListFieldInput {
+  readonly id: string
+  readonly width?: string
+}
+
+export interface CollectionListLayoutInput {
+  readonly fields: readonly CollectionListFieldInput[]
+}
+
 export interface CollectionLayoutsInput {
   readonly calendar?: true
   readonly datagrid?: true
   readonly datatable?: true
   readonly gallery?: true
   readonly kanban?: { readonly groupBy: string }
-  readonly list?: true
+  readonly list?: true | CollectionListLayoutInput
 }
 
 export interface CollectionSavedViewTexts {

@@ -49,6 +49,21 @@ function assertColumnSort(
   }
 }
 
+function assertListFields(
+  input: CollectionDefinition,
+  columnIds: readonly string[],
+): void {
+  const list = input.layouts.list
+  if (list === undefined || list === true) return
+  const ids = list.fields.map((field) => field.id)
+  assertUnique('layouts.list.fields', ids)
+  for (const id of ids) {
+    if (!columnIds.includes(id)) {
+      fail('layouts.list.fields', `"${id}" is not a column id`)
+    }
+  }
+}
+
 function assertPageSizes(input: CollectionDefinition): void {
   const sizes = input.pageSizes
   const defaultSize = input.defaults?.pageSize
@@ -103,6 +118,7 @@ export function defineCollection<const D extends CollectionDefinition>(
     assertAction(id, action)
   }
   assertPageSizes(input)
+  assertListFields(input, columnIds)
   if (!Object.values(input.layouts).some(Boolean)) {
     fail('layouts', 'at least one layout is required')
   }
