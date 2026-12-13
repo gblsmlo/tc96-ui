@@ -265,14 +265,30 @@ describe('defineCollection: throws', () => {
     )
   })
 
-  test('on sub-records without a table layout', () => {
+  test('on sub-records without a layout that draws them', () => {
     const message = messageOf({
       ...valid,
       record: { ...valid.record, subRecords: { field: 'children' } },
-      layouts: { list: true },
+      layouts: { gallery: true },
     })
     expect(message).toMatch(
-      /^defineCollection: record\.subRecords: sub-records need the datatable or the datagrid layout/,
+      /^defineCollection: record\.subRecords: sub-records need the datatable, datagrid, list or kanban layout/,
+    )
+  })
+
+  test('on a sub-record create field that is not a column', () => {
+    const message = messageOf({
+      ...valid,
+      record: {
+        ...valid.record,
+        subRecords: {
+          field: 'children',
+          create: { fields: [{ id: 'owner' }] },
+        },
+      },
+    })
+    expect(message).toMatch(
+      /^defineCollection: record\.subRecords\.create\.fields: "owner" is not a column id/,
     )
   })
 

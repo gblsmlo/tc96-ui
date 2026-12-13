@@ -14,6 +14,7 @@ import type {
   CollectionRecordOf,
   CollectionSortDirection,
   CollectionSortIds,
+  CollectionSubRecordsCompletedField,
   CollectionViewIds,
 } from './definition'
 
@@ -93,13 +94,13 @@ export type CollectionChange<TIds extends CollectionIds = CollectionIds> =
 export type CollectionRecordAction<D> =
   | { type: 'open'; id: string }
   | {
-      [K in CollectionEditFields<D>]: {
+      [K in CollectionEditFields<D> | CollectionSubRecordsCompletedField<D>]: {
         type: 'edit'
         id: string
         field: K
         value: CollectionRecordOf<D>[K]
       }
-    }[CollectionEditFields<D>]
+    }[CollectionEditFields<D> | CollectionSubRecordsCompletedField<D>]
   | {
       [K in keyof CollectionEventsOf<D> & string]: {
         type: 'event'
@@ -117,6 +118,16 @@ export type CollectionAction<D> =
       choice?: string
     }
   | { type: 'create'; option?: string }
+  | (D extends { readonly record: { readonly subRecords: object } }
+      ? {
+          type: 'createSubRecord'
+          parentId: string
+          title: string
+          description?: string
+          completed?: boolean
+          values?: Partial<CollectionRecordOf<D>>
+        }
+      : never)
   | {
       type: 'move'
       id: string

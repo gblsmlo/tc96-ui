@@ -313,11 +313,10 @@ export const Subtasks: Story = {
 
 const disabledState = 'data-disabled'
 
-const submitDraft = (canvasElement: HTMLElement) =>
-  within(canvasElement)
-    .getByRole('textbox', { name: 'Novo item' })
-    .closest('form')
-    ?.requestSubmit()
+const submitDraft = async (canvasElement: HTMLElement) => {
+  within(canvasElement).getByRole('textbox', { name: 'Novo item' }).focus()
+  await userEvent.keyboard('{Enter}')
+}
 
 export const DelegatesChangesToConsumer: Story = {
   tags: ['!dev', '!autodocs'],
@@ -346,7 +345,7 @@ export const DelegatesChangesToConsumer: Story = {
     await userEvent.click(
       canvas.getByRole('button', { name: 'Excluir Primeira etapa' }),
     )
-    submitDraft(canvasElement)
+    await submitDraft(canvasElement)
 
     await expect(args.onItemCompletionChange).toHaveBeenCalledOnce()
     await expect(args.onItemCompletionChange).toHaveBeenLastCalledWith(
@@ -633,7 +632,7 @@ export const IgnoresBlankDraft: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
 
-    submitDraft(canvasElement)
+    await submitDraft(canvasElement)
 
     await expect(args.onCreate).not.toHaveBeenCalled()
     await expect(
@@ -653,7 +652,7 @@ export const CreatingDisablesDraft: Story = {
     await expect(
       canvas.getByRole('checkbox', { name: 'Concluir novo item' }),
     ).toHaveAttribute(disabledState)
-    submitDraft(canvasElement)
+    await submitDraft(canvasElement)
     await expect(args.onCreate).not.toHaveBeenCalled()
   },
 }
@@ -922,7 +921,7 @@ export const CompleteWithoutAddActionKeepsDraftRow: Story = {
       canvasElement.querySelector('[data-slot="record-group-actions"] button'),
     ).toBeNull()
 
-    submitDraft(canvasElement)
+    await submitDraft(canvasElement)
     await expect(args.onCreate).toHaveBeenCalledOnce()
     await expect(args.onCreate).toHaveBeenLastCalledWith('Nova etapa', false)
   },

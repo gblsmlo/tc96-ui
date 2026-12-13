@@ -75,6 +75,11 @@ function assertListFields(
     input.layouts.kanban?.fields,
     columnIds,
   )
+  assertFieldIds(
+    'record.subRecords.create.fields',
+    input.record.subRecords?.create?.fields,
+    columnIds,
+  )
 }
 
 function assertPageSizes(input: CollectionDefinition): void {
@@ -145,10 +150,15 @@ export function defineCollection<const D extends CollectionDefinition>(
     )
   }
   if (input.record.subRecords !== undefined) {
-    if (!input.layouts.datatable && !input.layouts.datagrid) {
+    if (
+      !input.layouts.datatable &&
+      !input.layouts.datagrid &&
+      !input.layouts.list &&
+      !input.layouts.kanban
+    ) {
       fail(
         'record.subRecords',
-        'sub-records need the datatable or the datagrid layout',
+        'sub-records need the datatable, datagrid, list or kanban layout',
       )
     }
     if (input.reorder) {

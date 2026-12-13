@@ -56,12 +56,16 @@ export function collectionDefaultTexts(
   } = labels
   return {
     actions: collection.actions,
+    addSubRecord: collection.addSubRecord,
     anyValue: viewSettings.anyValue,
+    cancel: collection.cancel,
     clearFilters: viewSettings.clearFilters,
     clearSelection: collection.clearSelection,
+    close: collection.close,
     collapseGroup: collection.collapseGroup,
     collapseRecord: collection.collapseRecord,
     create: collection.create,
+    createSubRecord: collection.createSubRecord,
     densities: {
       comfortable: viewDensity.comfortable,
       compact: viewDensity.compact,
@@ -91,6 +95,7 @@ export function collectionDefaultTexts(
       list: viewLayout.list,
     },
     loading: viewStatus.loadingRow,
+    newSubRecord: collection.newSubRecord,
     nextPage: collection.nextPage,
     noGroupValue: collection.noGroupValue,
     noGrouping: viewSettings.noGrouping,
@@ -134,8 +139,12 @@ export function collectionDefaultTexts(
     showSubRecords: viewSettings.showSubRecords,
     sortBy: viewSettings.sortBy,
     sortDescending: viewSettings.sortDescending,
+    subRecordDescription: collection.subRecordDescription,
+    subRecordTitle: collection.subRecordTitle,
+    subRecordsOf: collection.subRecordsOf,
     toolbar: collection.toolbar,
     viewCount: { ...collectionCount.viewCount },
+    viewSubRecords: collection.viewSubRecords,
     viewList: viewSwitcher.trigger,
     visibleColumns: viewSettings.columns,
   }

@@ -95,7 +95,28 @@ type RecordListFields<D> = {
     ? K
     : never
 }[RecordFields<D>]
+type SubRecordsCompleted<D> = StringMember<
+  Member<Member<D, 'record'>, 'subRecords'>,
+  'completed'
+>
+type SubRecordCreateFieldIds<D> = StringMember<
+  ElementOf<
+    Member<
+      Member<Member<Member<D, 'record'>, 'subRecords'>, 'create'>,
+      'fields'
+    >
+  >,
+  'id'
+>
+type RecordBooleanFields<D> = {
+  [K in RecordFields<D>]-?: NonNullable<
+    CollectionRecordOf<D>[K]
+  > extends boolean
+    ? K
+    : never
+}[RecordFields<D>]
 type TableLayout = 'datagrid' | 'datatable'
+type SubRecordLayout = TableLayout | 'kanban' | 'list'
 type SubRecordsRule<D, C extends boolean> = [SubRecordsField<D>] extends [never]
   ? true
   : C
@@ -196,11 +217,19 @@ export type CollectionCheck<D> = Rule<
     'record.subRecords.field must name a record field that holds a list of records'
   > &
   Rule<
+    Within<SubRecordsCompleted<D>, RecordBooleanFields<D>>,
+    'record.subRecords.completed must name a boolean record field'
+  > &
+  Rule<
+    Within<SubRecordCreateFieldIds<D>, CollectionColumnIds<D>>,
+    'record.subRecords.create.fields takes column ids only'
+  > &
+  Rule<
     SubRecordsRule<
       D,
-      [TableLayout & CollectionLayoutIds<D>] extends [never] ? false : true
+      [SubRecordLayout & CollectionLayoutIds<D>] extends [never] ? false : true
     >,
-    'sub-records need the datatable or the datagrid layout'
+    'sub-records need the datatable, datagrid, list or kanban layout'
   > &
   Rule<PageSizesRule<D, Paginates<D>>, 'pageSizes needs pagination'> &
   Rule<
@@ -445,14 +474,14 @@ export type CollectionExtendCheck<D, R, A> = Rule<
       D,
       [
         Exclude<
-          TableLayout & CollectionLayoutIds<D>,
+          SubRecordLayout & CollectionLayoutIds<D>,
           MaybeRemoved<R, 'layouts'>
         >,
       ] extends [never]
         ? false
         : true
     >,
-    'remove.layouts: sub-records need the datatable or the datagrid layout'
+    'remove.layouts: sub-records need the datatable, datagrid, list or kanban layout'
   >
 
 type ChangedFieldIds<C, L extends string> = StringMember<

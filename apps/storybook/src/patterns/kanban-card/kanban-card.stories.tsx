@@ -25,18 +25,29 @@ import {
 import {
   ComposedKanbanCard,
   DealCardExample,
+  type SubTaskDraft,
+  SubTasksCardExample,
   TaskCardExample,
 } from './kanban-card-layouts.tsx'
 
 interface KanbanCardStoryArgs extends KanbanCardControls {
+  onCreateSubTask: (subTask: SubTaskDraft) => void
   onOpen: () => void
+  onSubTaskChange: (id: string, completed: boolean) => void
 }
 
 const meta = {
-  args: { ...kanbanCardControlArgs, onOpen: fn() },
+  args: {
+    ...kanbanCardControlArgs,
+    onCreateSubTask: fn(),
+    onOpen: fn(),
+    onSubTaskChange: fn(),
+  },
   component: KanbanCard,
   decorators: [KanbanCardCanvas],
-  render: ({ onOpen, ...controls }) => <ComposedKanbanCard {...controls} />,
+  render: ({ onCreateSubTask, onOpen, onSubTaskChange, ...controls }) => (
+    <ComposedKanbanCard {...controls} />
+  ),
   subcomponents: {
     KanbanCardAction,
     KanbanCardActionButton,
@@ -103,6 +114,16 @@ export const Deal: Story = {
 
 export const Task: Story = {
   render: () => <TaskCardExample />,
+}
+
+export const WithSubTasks: Story = {
+  render: ({ onCreateSubTask, onOpen, onSubTaskChange }) => (
+    <SubTasksCardExample
+      onCreateSubTask={onCreateSubTask}
+      onOpen={onOpen}
+      onSubTaskChange={onSubTaskChange}
+    />
+  ),
 }
 
 export const Anatomy: Story = {
@@ -224,6 +245,78 @@ export const ControlsKeepTheirClick: Story = {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(body.queryByRole('menu')).toBeNull())
 
+    await expect(args.onOpen).not.toHaveBeenCalled()
+  },
+}
+
+export const SubTasksMenuAndChecklist: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: ({ onCreateSubTask, onOpen, onSubTaskChange }) => (
+    <SubTasksCardExample
+      onCreateSubTask={onCreateSubTask}
+      onOpen={onOpen}
+      onSubTaskChange={onSubTaskChange}
+    />
+  ),
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const body = within(canvasElement.ownerDocument.body)
+    const count = canvas.getByRole('button', {
+      name: 'Subtarefas de Lançar o site',
+    })
+
+    await expect(count).toHaveTextContent('1/3')
+    await expect(canvas.queryByText('Revisar textos')).toBeNull()
+
+    await userEvent.click(count)
+    await expect(await body.findAllByRole('menuitem')).toHaveLength(2)
+    await userEvent.click(
+      body.getByRole('menuitem', { name: 'Criar subtarefa' }),
+    )
+    const create = within(await body.findByRole('dialog'))
+    await userEvent.type(
+      create.getByRole('textbox', { name: 'Título da subtarefa' }),
+      'Testar formulário',
+    )
+    await userEvent.click(create.getByRole('button', { name: 'Cancelar' }))
+    await waitFor(() => expect(body.queryByRole('dialog')).toBeNull())
+    await expect(args.onCreateSubTask).not.toHaveBeenCalled()
+
+    await userEvent.click(count)
+    await userEvent.click(
+      await body.findByRole('menuitem', { name: 'Criar subtarefa' }),
+    )
+    const retry = within(await body.findByRole('dialog'))
+    await userEvent.type(
+      retry.getByRole('textbox', { name: 'Título da subtarefa' }),
+      'Testar formulário',
+    )
+    await userEvent.click(
+      retry.getByRole('button', { name: 'Criar subtarefa' }),
+    )
+    await expect(args.onCreateSubTask).toHaveBeenCalledOnce()
+    await expect(args.onCreateSubTask).toHaveBeenCalledWith({
+      assignee: 'Ana Lima',
+      title: 'Testar formulário',
+    })
+    await waitFor(() => expect(body.queryByRole('dialog')).toBeNull())
+
+    await userEvent.click(count)
+    await userEvent.click(
+      await body.findByRole('menuitem', { name: 'Ver subtarefas' }),
+    )
+    const dialog = within(
+      await body.findByRole('dialog', { name: 'Lançar o site' }),
+    )
+    await waitFor(() =>
+      expect(dialog.getByPlaceholderText('Adicionar subtarefa')).toBeVisible(),
+    )
+    await userEvent.click(
+      dialog.getByRole('checkbox', { name: 'Publicar páginas' }),
+    )
+    await expect(args.onSubTaskChange).toHaveBeenCalledWith('s2', true)
+    await userEvent.click(dialog.getByRole('button', { name: 'Fechar' }))
+    await waitFor(() => expect(body.queryByRole('dialog')).toBeNull())
     await expect(args.onOpen).not.toHaveBeenCalled()
   },
 }

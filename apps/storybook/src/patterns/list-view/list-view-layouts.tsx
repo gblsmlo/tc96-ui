@@ -7,6 +7,7 @@ import {
   ListRowBody,
   ListRowContent,
   ListRowDescription,
+  ListRowExpandToggle,
   ListRowField,
   ListRowFooter,
   ListRowHeader,
@@ -448,6 +449,78 @@ export const SortableHeaderList = ({
               20 nov.
             </Text>
           </ListRowField>
+        </ListRow>
+      )}
+    />
+  )
+}
+
+interface SubTask {
+  assignee: string
+  id: string
+  subtasks?: readonly SubTask[]
+  title: string
+}
+
+const subTaskRecords: readonly SubTask[] = [
+  {
+    assignee: 'Ana Lima',
+    id: 't1',
+    subtasks: [
+      { assignee: 'Rui Matos', id: 't1-1', title: 'Revisar textos' },
+      { assignee: 'Ana Lima', id: 't1-2', title: 'Publicar páginas' },
+    ],
+    title: 'Lançar o site',
+  },
+  { assignee: 'Paulo Reis', id: 't2', title: 'Fechar o orçamento' },
+  {
+    assignee: 'Marina Costa',
+    id: 't3',
+    subtasks: [
+      { assignee: 'Marina Costa', id: 't3-1', title: 'Listar fornecedores' },
+    ],
+    title: 'Trocar o fornecedor',
+  },
+]
+
+const subTaskCollection: CollectionRecords<SubTask> = {
+  getKey: (record) => record.id,
+  getLabel: (record) => record.title,
+  groupings: [],
+  records: subTaskRecords,
+}
+
+export function SubTaskList({
+  defaultExpandedIds,
+  onExpandedIdsChange,
+}: Readonly<{
+  defaultExpandedIds?: readonly string[]
+  onExpandedIdsChange?: (ids: readonly string[]) => void
+}>) {
+  return (
+    <ListView<SubTask>
+      collection={subTaskCollection}
+      {...(defaultExpandedIds ? { defaultExpandedIds } : {})}
+      getSubRecords={(record) => record.subtasks}
+      grouping={null}
+      {...(onExpandedIdsChange ? { onExpandedIdsChange } : {})}
+      renderRecord={(record) => (
+        <ListRow>
+          <ListRowExpandToggle />
+          <ListRowBody>
+            <ListRowTitle>
+              <ListRowOpenTrigger onClick={ignore}>
+                {record.title}
+              </ListRowOpenTrigger>
+            </ListRowTitle>
+          </ListRowBody>
+          <ListRowTrailing>
+            <ListRowField always>
+              <Text foreground="muted" size="sm">
+                {record.assignee}
+              </Text>
+            </ListRowField>
+          </ListRowTrailing>
         </ListRow>
       )}
     />

@@ -481,7 +481,9 @@ describe('resolveCollectionSettings: sub-records', () => {
   test('shows the toggle only in the layouts that draw the tree', () => {
     expect(idsIn('datatable')).toContain('subRecords')
     expect(idsIn('datagrid')).toContain('subRecords')
-    for (const mode of ['list', 'gallery', 'kanban', 'calendar']) {
+    expect(idsIn('list')).toContain('subRecords')
+    expect(idsIn('kanban')).toContain('subRecords')
+    for (const mode of ['gallery', 'calendar']) {
       expect(idsIn(mode)).not.toContain('subRecords')
     }
   })

@@ -29,6 +29,8 @@ export interface CollectionRecordInput {
   readonly subRecords?: {
     readonly field: string
     readonly hideable?: boolean
+    readonly completed?: string
+    readonly create?: { readonly fields: readonly { readonly id: string }[] }
   }
 }
 
@@ -130,12 +132,16 @@ export interface CollectionPluralText {
 
 export interface CollectionTexts {
   readonly actions: string
+  readonly addSubRecord: string
   readonly anyValue: string
+  readonly cancel: string
   readonly clearFilters: string
   readonly clearSelection: string
+  readonly close: string
   readonly collapseGroup: string
   readonly collapseRecord: string
   readonly create: string
+  readonly createSubRecord: string
   readonly densities: { readonly [K in CollectionDensity]: string }
   readonly density: string
   readonly display: string
@@ -154,6 +160,7 @@ export interface CollectionTexts {
   readonly lastPage: string
   readonly layouts: { readonly [L in CollectionLayout]: string }
   readonly loading: string
+  readonly newSubRecord: string
   readonly nextPage: string
   readonly noGroupValue: string
   readonly noGrouping: string
@@ -177,10 +184,14 @@ export interface CollectionTexts {
   readonly showSubRecords: string
   readonly sortBy: string
   readonly sortDescending: string
+  readonly subRecordDescription: string
+  readonly subRecordTitle: string
+  readonly subRecordsOf: string
   readonly title?: string
   readonly toolbar: string
   readonly viewCount: CollectionPluralText
   readonly viewList: string
+  readonly viewSubRecords: string
   readonly visibleColumns: string
 }
 
@@ -300,6 +311,11 @@ export type CollectionRecordOf<D> = D extends {
   : never
 export type CollectionEditFields<D> = D extends { readonly edits?: infer E }
   ? IdsOfList<E> & keyof CollectionRecordOf<D> & string
+  : never
+export type CollectionSubRecordsCompletedField<D> = D extends {
+  readonly record: { readonly subRecords: { readonly completed: infer F } }
+}
+  ? F & keyof CollectionRecordOf<D> & string
   : never
 export type CollectionEventsOf<D> = D extends { readonly events?: infer E }
   ? unknown extends E

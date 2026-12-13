@@ -1,12 +1,12 @@
 # ListView
 
-A flat or grouped list of one collection, usable alone or mounted by `CollectionLayoutOutlet`. The consumer passes the collection, the grouping and `renderRecord`, usually built from the `ListRow` parts. Its only state is the uncontrolled group collapse.
+A flat or grouped list of one collection, usable alone or mounted by `CollectionLayoutOutlet`. The consumer passes the collection, the grouping and `renderRecord`, usually built from the `ListRow` parts. Its only state is the uncontrolled group collapse and the uncontrolled expanded records.
 
 ## Map
 
 | Folder | Holds |
 | --- | --- |
-| `components/` | `ListView`, `ListGroup`, the `ListRow` parts with `ListRowSelect`, the `ListViewHeader` parts with `ListViewHeaderSelect`, the row skeleton and the memoized item |
+| `components/` | `ListView`, `ListGroup`, the `ListRow` parts with `ListRowSelect` and `ListRowExpandToggle`, the `ListViewHeader` parts with `ListViewHeaderSelect`, the row skeleton and the memoized item with its sub-rows (`list-view-item.tsx`) |
 | `index.ts` | the barrel |
 
 Import direction: `components/` → `layout-shared/lib/project-collection.ts`, `interactive-descendants.ts`, `skeleton-keys.ts`, `layout-shared/hooks/use-loading-row-count.ts` and `layout-shared/types/`. It never imports another layout. The folder is `list-view/` because `list/` is the List pattern.
@@ -33,6 +33,8 @@ Import direction: `components/` → `layout-shared/lib/project-collection.ts`, `
 - `ListView` is `min-h-0 flex-1` and scrolls itself through the `ScrollArea` of `@tc96/primitives/scroll-area`, fading only its bottom edge through `viewportProps`, because its group headers stick to the top opaque, at `z-20` above the row fields' `z-10`, and a top fade would wash them out. Its vertical scrollbar starts below the sticky `list-view-header` through the shared `useScrollbarInsets`, as in the Data Table, so only the rows region shows a scrollbar.
 - The consumer's renderer runs in a memoized leaf below the stateful component: it re-runs only when its identity or inputs change, so a renderer that reads other state with a stable identity goes stale.
 
+- With `getSubRecords`, `ListView` provides a tree context and `ListViewItem` draws each expanded record's sub-records right after it, through the same `renderRecord`, at any depth; `ListRow` sets `data-depth` from it. A row shows its toggle only where the consumer places `ListRowExpandToggle`, which renders nothing outside that context, the caret button (`aria-expanded`, named by `getExpandToggleLabel`, else the pt-BR `collection.expandRecord` and `collapseRecord` of the vocabulary with the record label) for a record with sub-records, and an empty `size-7 sm:size-6` space for one without, so titles line up; it indents 20px per depth, like `DataTableExpandToggle`, and sits 4px before the next part (`-me-2`). Expansion is controlled by `expandedIds` with `onExpandedIdsChange`, or uncontrolled from `defaultExpandedIds` (every record collapsed). Sub-records are not projected, so a group never counts them, and selection stays the consumer's: `Collection` draws a sub-row checkbox disabled.
+
 - `ListRow` `density` is the shared `CollectionDensity`, with the row heights of the tables: `compact` (36px), `medium` (44px, the default), `comfortable` (56px).
 
 ## Styling
@@ -41,6 +43,8 @@ Import direction: `components/` → `layout-shared/lib/project-collection.ts`, `
 | --- | --- | --- |
 | `data-slot="list-row-select\|list-row-select-media"`, `data-reveal` | `ListRowSelect`, its media and the wrapper that swaps the media for the checkbox | consumers and tests; the swap reads `group/list-row` and `group/list-row-select` |
 | `data-collection-grouping`, `data-interactive` | `ListView`, `ListRow` | consumers |
+| `data-depth` | `ListRow` inside a list with `getSubRecords`, and the `list-row-expand` wrapper | consumers and tests |
+| `data-slot="list-row-expand\|list-row-expand-toggle"` | `ListRowExpandToggle` and its caret button | consumers and tests; the expand contract in `Patterns/ListView/Behavior` (`SubRowsExpandAndCollapse`) |
 | `data-state="selected"`, `data-density` | `ListRow` | consumers |
 | `data-media="avatar\|icon\|none"`, `data-lines`, `data-pills` | the `output` of `ListRowSkeleton`, from `loadingAnatomy` | tests, to check the loading row follows the row anatomy; not styled |
 | `data-slot="list-view-header\|list-view-header-row\|list-view-header-cell\|list-view-header-select"` | the sticky header wrapper, `ListViewHeader`, `ListViewHeaderCell` and the cell of `ListViewHeaderSelect` | consumers and tests |

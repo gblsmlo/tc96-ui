@@ -1,3 +1,5 @@
+import { CaretDownIcon, CaretRightIcon } from '@phosphor-icons/react'
+import { Button } from '@tc96/primitives/button'
 import { Checkbox } from '@tc96/primitives/checkbox'
 import { cn } from '@tc96/utils'
 import {
@@ -15,6 +17,18 @@ import {
 import type { CollectionDensity } from '../../layout-shared/types/density'
 
 export const ListRowHeadingLevelContext = createContext<2 | 3>(3)
+
+export interface ListRowTree {
+  readonly depth: number
+  readonly expandable: boolean
+  readonly expanded: boolean
+  readonly label: string
+  readonly onExpandedChange: (expanded: boolean) => void
+}
+
+export const ListRowTreeContext = createContext<ListRowTree | null>(null)
+
+const EXPAND_INDENT_PX = 20
 
 export type { CollectionDensity }
 
@@ -34,6 +48,7 @@ export type ListRowActionProps = ComponentPropsWithoutRef<'div'>
 export type ListRowBodyProps = ComponentPropsWithoutRef<'div'>
 export type ListRowContentProps = ComponentPropsWithoutRef<'div'>
 export type ListRowDescriptionProps = ComponentPropsWithoutRef<'span'>
+export type ListRowExpandToggleProps = ComponentPropsWithoutRef<'span'>
 /** Props of `ListRowField`. */
 export interface ListRowFieldProps extends ComponentPropsWithoutRef<'div'> {
   /** Shows the field below `lg`. */
@@ -115,6 +130,8 @@ export function ListRow({
   selected = false,
   ...props
 }: ListRowProps): ReactElement {
+  const tree = useContext(ListRowTreeContext)
+
   return (
     <article
       className={cn(
@@ -125,6 +142,7 @@ export function ListRow({
         className,
       )}
       data-density={density}
+      data-depth={tree?.depth}
       data-interactive={interactive ? '' : undefined}
       data-slot="list-row"
       data-state={selected ? 'selected' : undefined}
@@ -169,6 +187,55 @@ export function ListRowSelect({
       <span className="col-start-1 row-start-1 flex opacity-0 transition-opacity group-focus-within/list-row:opacity-100 group-hover/list-row:opacity-100 group-has-[[data-checked]]/list-row-select:opacity-100 pointer-coarse:opacity-100">
         <Checkbox {...props} />
       </span>
+    </span>
+  )
+}
+
+/**
+ * The caret that expands and collapses the row's sub-rows, indented 20px per
+ * depth. It renders only inside a `ListView` with `getSubRecords`; a row with
+ * no sub-rows keeps an empty space of the same size, so every title lines up.
+ */
+export function ListRowExpandToggle({
+  className,
+  style,
+  ...props
+}: ListRowExpandToggleProps): ReactElement | null {
+  const tree = useContext(ListRowTreeContext)
+
+  if (tree === null) return null
+
+  return (
+    <span
+      className={cn(
+        'pointer-events-none relative z-10 -me-2 flex shrink-0 items-center',
+        className,
+      )}
+      data-depth={tree.depth}
+      data-slot="list-row-expand"
+      style={{ paddingInlineStart: tree.depth * EXPAND_INDENT_PX, ...style }}
+      {...props}
+    >
+      {tree.expandable ? (
+        <Button
+          aria-expanded={tree.expanded}
+          aria-label={tree.label}
+          className="pointer-events-auto"
+          data-slot="list-row-expand-toggle"
+          onClick={() => tree.onExpandedChange(!tree.expanded)}
+          size="icon-xs"
+          type="button"
+          variant="ghost"
+        >
+          {tree.expanded ? (
+            <CaretDownIcon aria-hidden="true" />
+          ) : (
+            <CaretRightIcon aria-hidden="true" />
+          )}
+        </Button>
+      ) : (
+        <span aria-hidden="true" className="size-7 shrink-0 sm:size-6" />
+      )}
     </span>
   )
 }

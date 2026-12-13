@@ -24,6 +24,7 @@ export function ChecklistDraftRow({
   onEscape,
   onLeave,
   onTitleChange,
+  placeholder = 'Adicionar uma nova etapa',
   title,
 }: Readonly<{
   callToAction: boolean
@@ -35,6 +36,7 @@ export function ChecklistDraftRow({
   onEscape?: () => void
   onLeave?: () => void
   onTitleChange: ChecklistProps['onNewItemTitleChange']
+  placeholder?: string
   title: string
 }>): ReactElement {
   const normalizedTitle = title.trim()
@@ -48,13 +50,7 @@ export function ChecklistDraftRow({
       className={checklistItemVariants({ variant })}
       data-slot="checklist-draft-item"
     >
-      <form
-        className="col-span-full grid grid-cols-subgrid"
-        onSubmit={(event) => {
-          event.preventDefault()
-          create(false)
-        }}
-      >
+      <div className="col-span-full grid grid-cols-subgrid">
         <ChecklistItemCard
           action={null}
           density={density}
@@ -93,18 +89,22 @@ export function ChecklistDraftRow({
               }}
               onChange={(event) => onTitleChange(event.target.value)}
               onKeyDown={(event) => {
+                if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+                  event.preventDefault()
+                  create(false)
+                }
                 if (event.key === 'Escape' && normalizedTitle.length === 0) {
                   onEscape?.()
                 }
               }}
-              placeholder="Adicionar uma nova etapa"
+              placeholder={placeholder}
               ref={inputRef}
               type="text"
               value={title}
             />
           }
         />
-      </form>
+      </div>
     </li>
   )
 }
