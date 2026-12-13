@@ -31,6 +31,7 @@ import {
 } from '../../components/collection-columns'
 import { CollectionError } from '../../components/collection-error'
 import { CollectionFooter } from '../../components/collection-footer'
+import { CollectionKanbanFields } from '../../components/collection-kanban-fields'
 import {
   CollectionListFields,
   collectionListColumns,
@@ -52,9 +53,10 @@ import {
 } from '../../lib/resolve-collection-texts'
 import { resolveCollectionToolbar } from '../../lib/resolve-collection-toolbar'
 import {
+  resolveKanbanFields,
   resolveListFields,
   visibleListFields,
-} from '../../lib/resolve-list-fields'
+} from '../../lib/resolve-layout-fields'
 import {
   type CollectionRowAction,
   collectionHasRowActions,
@@ -238,6 +240,10 @@ export function Collection<
     [definition],
   )
   const listFields = useMemo(() => resolveListFields(definition), [definition])
+  const kanbanFields = useMemo(
+    () => resolveKanbanFields(definition),
+    [definition],
+  )
   const toolbar = useMemo(
     () => resolveCollectionToolbar(definition, texts),
     [definition, texts],
@@ -583,6 +589,10 @@ export function Collection<
     () => visibleListFields(listFields.fields, current.visibleColumns, groupBy),
     [current.visibleColumns, groupBy, listFields],
   )
+  const shownKanbanFields = useMemo(
+    () => visibleListFields(kanbanFields, current.visibleColumns, groupBy),
+    [current.visibleColumns, groupBy, kanbanFields],
+  )
   const renderers = useMemo(() => {
     const cellProps = {
       catalogs: catalogMap,
@@ -594,20 +604,30 @@ export function Collection<
       texts,
       timeZone,
     }
-    const fieldsOf = (record: CollectionRow<D>, rowMenu: ReactNode) => (
-      <CollectionListFields
-        fields={shownListFields}
-        renderCell={(id) => {
-          const Cell = cells[id]
-          return Cell === undefined ? null : (
-            <Cell {...cellProps} record={record} />
-          )
-        }}
-        rowMenu={rowMenuOf === undefined ? undefined : rowMenu}
-      />
-    )
+    const cellOf = (record: CollectionRow<D>) => (id: string) => {
+      const Cell = cells[id]
+      return Cell === undefined ? null : <Cell {...cellProps} record={record} />
+    }
+    const fieldsOf = {
+      kanban: (record: CollectionRow<D>) => (
+        <CollectionKanbanFields
+          fields={shownKanbanFields}
+          renderCell={cellOf(record)}
+        />
+      ),
+      list: (record: CollectionRow<D>, rowMenu: ReactNode) => (
+        <CollectionListFields
+          fields={shownListFields}
+          renderCell={cellOf(record)}
+          rowMenu={rowMenuOf === undefined ? undefined : rowMenu}
+        />
+      ),
+    }
     const renderWith =
-      (Part: CollectionRecordRenderer<D, TOptions>, withFields = false) =>
+      (
+        Part: CollectionRecordRenderer<D, TOptions>,
+        fieldsLayout?: keyof typeof fieldsOf,
+      ) =>
       (
         record: CollectionRow<D>,
         segment?: CalendarRecordRenderContext,
@@ -617,7 +637,9 @@ export function Collection<
         return (
           <Part
             {...(segment === undefined ? {} : { segment })}
-            {...(withFields ? { fields: fieldsOf(record, rowMenu) } : {})}
+            {...(fieldsLayout === undefined
+              ? {}
+              : { fields: fieldsOf[fieldsLayout](record, rowMenu) })}
             catalogs={catalogMap}
             groupBy={groupBy}
             icons={icons}
@@ -646,8 +668,8 @@ export function Collection<
     return {
       calendar: calendarPart && renderWith(calendarPart),
       gallery: recordParts?.gallery && renderWith(recordParts.gallery),
-      kanban: recordParts?.kanban && renderWith(recordParts.kanban),
-      list: recordParts?.list && renderWith(recordParts.list, true),
+      kanban: recordParts?.kanban && renderWith(recordParts.kanban, 'kanban'),
+      list: recordParts?.list && renderWith(recordParts.list, 'list'),
     }
   }, [
     catalogMap,
@@ -665,6 +687,7 @@ export function Collection<
     rowMenuOf,
     selectRecord,
     selectedIds,
+    shownKanbanFields,
     shownListFields,
     texts,
     timeZone,

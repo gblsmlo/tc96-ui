@@ -49,19 +49,32 @@ function assertColumnSort(
   }
 }
 
+function assertFieldIds(
+  member: string,
+  fields: readonly { readonly id: string }[] | undefined,
+  columnIds: readonly string[],
+): void {
+  if (fields === undefined) return
+  const ids = fields.map((field) => field.id)
+  assertUnique(member, ids)
+  for (const id of ids) {
+    if (!columnIds.includes(id)) fail(member, `"${id}" is not a column id`)
+  }
+}
+
 function assertListFields(
   input: CollectionDefinition,
   columnIds: readonly string[],
 ): void {
   const list = input.layouts.list
-  if (list === undefined || list === true) return
-  const ids = list.fields.map((field) => field.id)
-  assertUnique('layouts.list.fields', ids)
-  for (const id of ids) {
-    if (!columnIds.includes(id)) {
-      fail('layouts.list.fields', `"${id}" is not a column id`)
-    }
+  if (list !== undefined && list !== true) {
+    assertFieldIds('layouts.list.fields', list.fields, columnIds)
   }
+  assertFieldIds(
+    'layouts.kanban.fields',
+    input.layouts.kanban?.fields,
+    columnIds,
+  )
 }
 
 function assertPageSizes(input: CollectionDefinition): void {

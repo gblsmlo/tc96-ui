@@ -8,6 +8,7 @@ import type {
   CollectionFilterIds,
   CollectionFilterInput,
   CollectionGroupIds,
+  CollectionKanbanFieldInput,
   CollectionLabelMap,
   CollectionLabelsInput,
   CollectionLayoutIds,
@@ -72,6 +73,13 @@ type KanbanGroup<D> = D extends {
 type ListFieldIds<D> = D extends {
   readonly layouts: {
     readonly list?: { readonly fields: infer F }
+  }
+}
+  ? StringMember<ElementOf<F>, 'id'>
+  : never
+type KanbanFieldIds<D> = D extends {
+  readonly layouts: {
+    readonly kanban?: { readonly fields?: infer F }
   }
 }
   ? StringMember<ElementOf<F>, 'id'>
@@ -166,6 +174,10 @@ export type CollectionCheck<D> = Rule<
   Rule<
     Within<ListFieldIds<D>, CollectionColumnIds<D>>,
     'layouts.list.fields takes column ids only'
+  > &
+  Rule<
+    Within<KanbanFieldIds<D>, CollectionColumnIds<D>>,
+    'layouts.kanban.fields takes column ids only'
   > &
   Rule<
     ReorderRule<D, Within<'datatable', CollectionLayoutIds<D>>>,
@@ -287,6 +299,9 @@ export interface CollectionChangeInput<D> {
   readonly layouts?: readonly CollectionLayoutIds<D>[]
   readonly list?: {
     readonly fields: readonly CollectionListFieldInput[]
+  }
+  readonly kanban?: {
+    readonly fields: readonly CollectionKanbanFieldInput[]
   }
   readonly sortDirection?: boolean
   readonly groupLayouts?: readonly CollectionLayoutIds<D>[]
@@ -440,8 +455,8 @@ export type CollectionExtendCheck<D, R, A> = Rule<
     'remove.layouts: sub-records need the datatable or the datagrid layout'
   >
 
-type ChangedListFieldIds<C> = StringMember<
-  ElementOf<Member<Member<C, 'list'>, 'fields'>>,
+type ChangedFieldIds<C, L extends string> = StringMember<
+  ElementOf<Member<Member<C, L>, 'fields'>>,
   'id'
 >
 
@@ -451,11 +466,19 @@ export type CollectionChangeCheck<D, C, R = unknown, A = unknown> = Rule<
 > &
   Rule<
     Within<
-      ChangedListFieldIds<C>,
+      ChangedFieldIds<C, 'list'>,
       | Exclude<CollectionColumnIds<D>, MaybeRemoved<R, 'columns'>>
       | AddedColumns<A>
     >,
     'change.list.fields takes the column ids that stay or are added'
+  > &
+  Rule<
+    Within<
+      ChangedFieldIds<C, 'kanban'>,
+      | Exclude<CollectionColumnIds<D>, MaybeRemoved<R, 'columns'>>
+      | AddedColumns<A>
+    >,
+    'change.kanban.fields takes the column ids that stay or are added'
   > &
   Rule<
     Within<keyof Member<C, 'filters'>, CollectionFilterIds<D>>,

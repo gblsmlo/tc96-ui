@@ -58,7 +58,7 @@ export interface CollectionRecordProps<D, TOptions = undefined>
   groupBy: string | null
   /** The menu of the actions the definition offers on the row and this record passes, the same one the table draws; `null` when there is none. */
   rowMenu: ReactNode
-  /** List only: the fields of `layouts.list` (or every column after the title) that are visible and not the grouping, each the column's cell at its width, then the row menu when the definition offers row actions; placed alone in `ListRowTrailing`, they line up under the header columns. */
+  /** List and kanban only: the fields of `layouts.list` or `layouts.kanban` (else every column after the title) that are visible and not the grouping, each the column's cell. In the list, each at its width, then the row menu when the definition offers row actions, placed alone in `ListRowTrailing` so they line up under the header columns; in the kanban, each a `KanbanCardField` with its label, placed in `KanbanCardBody`. */
   fields?: ReactNode
   selected: boolean
   /** Set only when the definition sets `selection`: reports one `select` change with the next selected ids. */
