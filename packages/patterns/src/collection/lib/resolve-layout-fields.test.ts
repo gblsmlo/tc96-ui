@@ -1,7 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
 import type { CollectionDefinition, CollectionType } from '../types/definition'
-import { resolveListFields, visibleListFields } from './resolve-list-fields'
+import {
+  resolveKanbanFields,
+  resolveListFields,
+  visibleListFields,
+} from './resolve-layout-fields'
 
 const base = {
   key: 'tasks',
@@ -80,5 +84,37 @@ describe('visibleListFields', () => {
         ({ id }) => id,
       ),
     ).toEqual(['kind', 'due'])
+  })
+})
+
+describe('resolveKanbanFields', () => {
+  test('without fields takes every column after the title, not interactive', () => {
+    expect(
+      resolveKanbanFields({
+        ...base,
+        layouts: { kanban: { groupBy: 'status' } },
+      }).map(({ id, interactive }) => [id, interactive]),
+    ).toEqual([
+      ['kind', false],
+      ['priority', false],
+      ['due', false],
+    ])
+  })
+
+  test('declared fields keep their order, label and interactive flag', () => {
+    expect(
+      resolveKanbanFields({
+        ...base,
+        layouts: {
+          kanban: {
+            groupBy: 'status',
+            fields: [{ id: 'due', interactive: true }, { id: 'kind' }],
+          },
+        },
+      }),
+    ).toEqual([
+      { id: 'due', interactive: true, label: 'Prazo' },
+      { id: 'kind', interactive: false, label: 'Projeto' },
+    ])
   })
 })

@@ -745,3 +745,94 @@ export const ListFieldsTakeAnAddedColumn: Story = {
   },
   tags: ['!dev', '!autodocs'],
 }
+
+const cardFieldIds = (card: Element) =>
+  [...card.querySelectorAll('[data-slot="kanban-card-field"]')].map((field) =>
+    field.getAttribute('data-column-id'),
+  )
+
+const cardsOf = async (canvasElement: HTMLElement) => {
+  await waitFor(() =>
+    expect(
+      canvasElement.querySelectorAll('[data-pattern="kanban-card"]').length,
+    ).toBeGreaterThan(0),
+  )
+  return [...canvasElement.querySelectorAll('[data-pattern="kanban-card"]')]
+}
+
+const appCardOrder = extendCollection(tasksDefinition, {
+  change: {
+    defaults: {
+      visibleColumns: ['title', 'priority', 'due', 'kind', 'assignees'],
+    },
+    kanban: {
+      fields: [
+        { id: 'priority', interactive: true },
+        { id: 'due', interactive: true },
+        { id: 'tags', interactive: true },
+        { id: 'assignees', interactive: true },
+      ],
+    },
+  },
+})
+
+export const KanbanFieldsFollowTheDefinition: Story = {
+  args: {
+    defaultState: { groupBy: 'status', layout: 'kanban' },
+    definition: appCardOrder,
+    records: tasksByDue,
+  } as never,
+  play: async ({ canvasElement }) => {
+    const cards = await cardsOf(canvasElement)
+    for (const card of cards) {
+      await expect(cardFieldIds(card)).toEqual(['priority', 'due', 'assignees'])
+    }
+    const labels = [
+      ...cards[0].querySelectorAll('[data-slot="kanban-card-field"]'),
+    ].map((field) => field.firstElementChild?.textContent)
+    await expect(labels).toEqual(['Prioridade', 'Prazo', 'Responsáveis'])
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const KanbanCardOmitsTheGroupedField: Story = {
+  args: kanbanArgs,
+  play: async ({ canvasElement }) => {
+    const cards = await cardsOf(canvasElement)
+    for (const card of cards) {
+      await expect(cardFieldIds(card)).not.toContain('priority')
+      await expect(cardFieldIds(card)).toContain('due')
+    }
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const withAddedCardColumn = extendCollection(tasksDefinition, {
+  add: {
+    columns: [{ after: 'title', hideable: true, id: 'status', size: 120 }],
+    labels: { columns: { status: 'Situação' } },
+  },
+  change: {
+    defaults: { visibleColumns: ['title', 'status', 'due'] },
+    kanban: { fields: [{ id: 'status' }, { id: 'due', interactive: true }] },
+  },
+})
+
+export const KanbanFieldsTakeAnAddedColumn: Story = {
+  args: {
+    defaultState: { groupBy: 'priority', layout: 'kanban' },
+    definition: withAddedCardColumn,
+    parts: partsWithStatus,
+    records: tasksByDue,
+  } as never,
+  play: async ({ canvasElement }) => {
+    const cards = await cardsOf(canvasElement)
+    for (const card of cards) {
+      await expect(cardFieldIds(card)).toEqual(['status', 'due'])
+    }
+    await expect(
+      within(cards[0]).getByTestId('status-cell').textContent,
+    ).toMatch(/^(todo|in-progress|done|canceled)$/)
+  },
+  tags: ['!dev', '!autodocs'],
+}

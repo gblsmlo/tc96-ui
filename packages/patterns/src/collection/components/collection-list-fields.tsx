@@ -2,7 +2,7 @@ import { cn } from '@tc96/utils'
 import type { CSSProperties, ReactNode } from 'react'
 import { ListRowField } from '../../list-view/components/list-row'
 import type { ListViewColumn } from '../../list-view/components/list-view'
-import type { CollectionListField } from '../lib/resolve-list-fields'
+import type { CollectionListField } from '../lib/resolve-layout-fields'
 
 const rowMenuWidth = 'w-8 sm:w-7'
 

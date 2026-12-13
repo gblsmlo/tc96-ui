@@ -80,12 +80,22 @@ export interface CollectionListLayoutInput {
   readonly fields: readonly CollectionListFieldInput[]
 }
 
+export interface CollectionKanbanFieldInput {
+  readonly id: string
+  readonly interactive?: boolean
+}
+
+export interface CollectionKanbanLayoutInput {
+  readonly groupBy: string
+  readonly fields?: readonly CollectionKanbanFieldInput[]
+}
+
 export interface CollectionLayoutsInput {
   readonly calendar?: true
   readonly datagrid?: true
   readonly datatable?: true
   readonly gallery?: true
-  readonly kanban?: { readonly groupBy: string }
+  readonly kanban?: CollectionKanbanLayoutInput
   readonly list?: true | CollectionListLayoutInput
 }
 

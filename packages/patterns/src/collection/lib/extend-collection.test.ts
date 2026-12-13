@@ -1024,3 +1024,65 @@ describe('extendCollection: change.list', () => {
     )
   })
 })
+
+describe('extendCollection: change.kanban', () => {
+  test('sets the card fields and keeps the kanban grouping', () => {
+    const view = extend(base, {
+      change: {
+        kanban: { fields: [{ id: 'owner' }, { id: 'age', interactive: true }] },
+      },
+    })
+    expect(view.layouts.kanban).toEqual({
+      groupBy: 'status',
+      fields: [{ id: 'owner' }, { id: 'age', interactive: true }],
+    })
+  })
+
+  test('takes a column added by the same extension', () => {
+    const view = extend(base, {
+      add: {
+        columns: [{ id: 'due', after: 'title' }],
+        labels: { columns: { due: 'Due' } },
+      },
+      change: { kanban: { fields: [{ id: 'due' }] } },
+    })
+    expect(view.layouts.kanban).toEqual({
+      groupBy: 'status',
+      fields: [{ id: 'due' }],
+    })
+  })
+
+  test('drops a removed column from the card fields', () => {
+    const board = {
+      ...base,
+      layouts: {
+        ...base.layouts,
+        kanban: { groupBy: 'status', fields: [{ id: 'owner' }, { id: 'age' }] },
+      },
+    } as const satisfies CollectionDefinition
+    const view = extend(board, { remove: { columns: ['owner'] } })
+    expect(view.layouts.kanban).toEqual({
+      groupBy: 'status',
+      fields: [{ id: 'age' }],
+    })
+  })
+
+  test('throws on an id that is not a column', () => {
+    expect(() =>
+      extend(base, { change: { kanban: { fields: [{ id: 'nope' }] } } }),
+    ).toThrow(
+      'extendCollection: layouts.kanban.fields: "nope" is not a column id',
+    )
+  })
+
+  test('throws when the kanban layout is removed', () => {
+    expect(() =>
+      extend(base, {
+        change: { kanban: { fields: [{ id: 'owner' }] } },
+        remove: { layouts: ['kanban'] },
+      }),
+    ).toThrow(
+      'extendCollection: change.kanban: the definition has no kanban layout',
+    )
+  })
+})
