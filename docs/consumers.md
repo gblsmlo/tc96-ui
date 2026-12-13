@@ -67,7 +67,7 @@ Imports only go down: blocks → patterns → primitives → core → utils. `co
 To install a layer in another package or folder, change its alias. The alias must resolve in one of two ways:
 
 - through the `exports` of the workspace package that owns it: `"./patterns/*": "./src/patterns/*.tsx"`
-- through the root `tsconfig` `paths`: `"@acme/ui/patterns/*": ["./packages/ui/src/patterns/*"]`
+- through the root `tsconfig` `paths`: `"@acme/ui/patterns/*": ["./packages/patterns/src/*"]`
 
 When an alias is missing:
 

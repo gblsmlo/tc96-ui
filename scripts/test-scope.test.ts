@@ -55,10 +55,10 @@ describe('scopes.json', () => {
 describe('derived scopes', () => {
   it('derives a pattern folder that scopes.json does not list', () => {
     expect(resolveScope(scopes, 'record-dialog')).toEqual({
-      bun: ['packages/ui/src/patterns/record-dialog'],
+      bun: ['packages/patterns/src/record-dialog'],
       stories: ['src/patterns/record-dialog/'],
       biome: [
-        'packages/ui/src/patterns/record-dialog',
+        'packages/patterns/src/record-dialog',
         'apps/storybook/src/patterns/record-dialog',
       ],
       dependents: [],
@@ -70,7 +70,7 @@ describe('derived scopes', () => {
       'src/blocks/data/crm/',
     ])
     expect(resolveScope(scopes, 'properties/display/date').bun).toEqual([
-      'packages/ui/src/patterns/properties/display/date',
+      'packages/patterns/src/properties/display/date',
     ])
     expect(resolveScope(scopes, 'properties/display/date').stories).toEqual([
       'src/patterns/properties/usage/date/',
@@ -82,8 +82,8 @@ describe('derived scopes', () => {
   })
 
   it('tells whether a scope has bun tests', () => {
-    expect(hasBunTests(['packages/ui/src/patterns/collection'])).toBe(true)
-    expect(hasBunTests(['packages/ui/src/patterns/stats'])).toBe(false)
+    expect(hasBunTests(['packages/patterns/src/collection'])).toBe(true)
+    expect(hasBunTests(['packages/patterns/src/stats'])).toBe(false)
   })
 })
 

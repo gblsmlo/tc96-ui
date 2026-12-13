@@ -44,7 +44,7 @@ export function ListViewHeader({
   return (
     <div
       className={cn(
-        'flex h-[calc(--spacing(10)-1px)] min-w-0 items-center gap-3 whitespace-nowrap px-2.5 font-medium text-muted-foreground text-sm leading-none',
+        'flex h-[calc(--spacing(10)-1px)] min-w-0 items-center gap-3 whitespace-nowrap px-2 font-medium text-muted-foreground text-sm leading-none',
         className,
       )}
       data-slot="list-view-header-row"
@@ -145,8 +145,8 @@ export function listViewLabelStart({
     overlay && mediaSize !== undefined
       ? mediaSize
       : CHECKBOX_SIZE +
-        SELECT_GAP +
-        (mediaSize === undefined ? 0 : MEDIA_GAP + mediaSize)
+      SELECT_GAP +
+      (mediaSize === undefined ? 0 : MEDIA_GAP + mediaSize)
   return ROW_INSET + (overlay ? 0 : inset) + select + CELL_GAP
 }
 

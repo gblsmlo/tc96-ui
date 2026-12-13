@@ -16,7 +16,7 @@ Import direction: the files import each other and `layout-shared/` (`use-scrollb
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `index.ts`; `collection/composition/collection-layout-outlet.tsx` imports the view by file path and mounts it, so the `collection` registry item ships this folder.
+- `packages/patterns/src/index.ts` re-exports `index.ts`; `collection/composition/collection-layout-outlet.tsx` imports the view by file path and mounts it, so the `collection` registry item ships this folder.
 - `scripts/bench/data-table.bench.ts` imports `index.ts`.
 - The table blocks import `use-data-table`, `data-table-features`, `data-table-select-column` and `data-table` by path (`packages/ui/src/blocks/AGENTS.md`).
 - `scripts/override-exceptions.json` keys two `TableHeader` entries by `data-table.tsx` and one `TableRow` entry by `data-table-row.tsx`.
@@ -72,7 +72,7 @@ Import direction: the files import each other and `layout-shared/` (`use-scrollb
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/data-table
+bunx biome check packages/patterns/src/data-table
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/data-table
 bun scripts/bench/data-table.bench.ts --compare scripts/bench/results/data-table.base.json --gate
@@ -87,4 +87,4 @@ Run the bench when rendering changed: `--gate` exits 1 when a render counter ros
 - Public API: `index.ts` and the `patterns` entry of `docs/architecture/public-api-exports.json`.
 - Section "Data Table: `onRowOpen` com um gatilho esticado na linha" of the architecture doc.
 - Decisions: `docs/architecture/tc96-ui.md`; story pages: `docs/architecture/pattern-stories.md`; accessibility: `docs/accessibility.md`, sections "Regras" and "Boas práticas".
-- The collection outlet that mounts this layout, and the shared code it imports: `packages/ui/src/patterns/collection/AGENTS.md`.
+- The collection outlet that mounts this layout, and the shared code it imports: `packages/patterns/src/collection/AGENTS.md`.

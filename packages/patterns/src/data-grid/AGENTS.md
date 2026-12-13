@@ -144,8 +144,8 @@ ARIA and layout:
 ## Verify
 
 ```bash
-bun test --isolate packages/ui/src/patterns/data-grid
-bunx biome check packages/ui/src/patterns/data-grid
+bun test --isolate packages/patterns/src/data-grid
+bunx biome check packages/patterns/src/data-grid
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/data-grid/ src/patterns/collection/usages/tasks.stories.tsx src/patterns/collection/usages/contacts.stories.tsx
 bun scripts/bench/data-grid.bench.ts --compare scripts/bench/results/data-grid.base.json --gate

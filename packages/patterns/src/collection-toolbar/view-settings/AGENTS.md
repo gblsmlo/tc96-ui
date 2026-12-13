@@ -1,6 +1,6 @@
 # ViewSettings
 
-Not a pattern: the display settings of a collection in one menu (`ViewSettings`, `ViewSettingsSection`) and the parts that organize its fields (`ViewSettingsSubmenu`, `ViewSettingsFieldSection`, `ViewSettingsShowAllFields`), usually placed in the `right` slot of a `CollectionToolbar`. Part of the `collection-toolbar` package: `../index.ts` re-exports this folder's `index.ts`, and the root barrel `packages/ui/src/patterns/index.ts` re-exports the package, which the registry treats as one area that ships only with the items whose files import it. The package keeps no state of its own: `ViewSettingsMenu` is controlled by `value` (or uncontrolled from `defaultValue`), and the consumer stores the value and handles the callbacks.
+Not a pattern: the display settings of a collection in one menu (`ViewSettings`, `ViewSettingsSection`) and the parts that organize its fields (`ViewSettingsSubmenu`, `ViewSettingsFieldSection`, `ViewSettingsShowAllFields`), usually placed in the `right` slot of a `CollectionToolbar`. Part of the `collection-toolbar` package: `../index.ts` re-exports this folder's `index.ts`, and the root barrel `packages/patterns/src/index.ts` re-exports the package, which the registry treats as one area that ships only with the items whose files import it. The package keeps no state of its own: `ViewSettingsMenu` is controlled by `value` (or uncontrolled from `defaultValue`), and the consumer stores the value and handles the callbacks.
 
 ## Map
 
@@ -52,7 +52,7 @@ Import direction: `components/` → `lib/`, `@tc96/primitives/<component>`, `@tc
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/collection-toolbar/view-settings
+bunx biome check packages/patterns/src/collection-toolbar/view-settings
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection-toolbar/view-settings
 ```
@@ -64,4 +64,4 @@ Interface tests are `play` functions in `apps/storybook/src/patterns/collection-
 ## Pointers
 
 - Public API: `index.ts` and the `parttens` entry of `docs/architecture/public-api-exports.json`.
-- The frame it sits in: `packages/ui/src/patterns/collection-toolbar/AGENTS.md`.
+- The frame it sits in: `packages/patterns/src/collection-toolbar/AGENTS.md`.

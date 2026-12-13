@@ -20,7 +20,7 @@ COSS has no icon frame. `IconFrame` started in the removed `packages/elements` l
 
 ## Dependents
 
-- `packages/ui/src/patterns`: `flow` (canvas step icon, inspector header, step library item, run card), `surfaces/state` (`StateSurface`), `widgets` (finance, gamification, and `widgets/shared/index.ts`, which re-exports `IconFrame` and its types from the widgets barrel), `wizard` (step item).
+- `packages/patterns/src`: `flow` (canvas step icon, inspector header, step library item, run card), `surfaces/state` (`StateSurface`), `widgets` (finance, gamification, and `widgets/shared/index.ts`, which re-exports `IconFrame` and its types from the widgets barrel), `wizard` (step item).
 - `packages/ui/src/blocks/application/shell/shared/workspace-switcher.tsx`.
 - `iconFrameStyle` is imported alone by `apps/storybook/src/patterns/collection/fixtures/documents-usage.tsx`.
 

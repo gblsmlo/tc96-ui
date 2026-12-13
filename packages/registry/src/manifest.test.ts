@@ -542,7 +542,7 @@ test('resolves the core entry of a pattern from a block import', () => {
     ts.sys,
   ).resolvedModule
   expect(resolved?.resolvedFileName).toBe(
-    join(root, 'packages/ui/src/patterns/flow/canvas/core.ts'),
+    join(root, 'packages/patterns/src/flow/canvas/core.ts'),
   )
 })
 

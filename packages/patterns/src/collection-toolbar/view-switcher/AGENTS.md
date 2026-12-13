@@ -1,6 +1,6 @@
 # ViewSwitcher
 
-Not a pattern: the control that picks the saved view of a collection, usually placed in the `left` slot of a `CollectionToolbar`. `ViewSwitcher` builds the whole popover from a schema and the selected view id; the parts it composes (`ViewSwitcherMenu`, `ViewSwitcherSearch`, `ViewSwitcherItems`, `ViewSwitcherItem`, `ViewSwitcherCreate`) stay public for a switcher that does not follow the schema's shape. Part of the `collection-toolbar` package: `../index.ts` re-exports this folder's `index.ts`, and the root barrel `packages/ui/src/patterns/index.ts` re-exports the package, which the registry treats as one area that ships only with the items whose files import it. The package keeps no state of its own beyond the popover's `open` and the search text: `ViewSwitcher` is controlled by `value` (or uncontrolled from `defaultValue`), and the consumer stores the selection and the views and handles `onValueChange`, `onAction` and `onCreate`.
+Not a pattern: the control that picks the saved view of a collection, usually placed in the `left` slot of a `CollectionToolbar`. `ViewSwitcher` builds the whole popover from a schema and the selected view id; the parts it composes (`ViewSwitcherMenu`, `ViewSwitcherSearch`, `ViewSwitcherItems`, `ViewSwitcherItem`, `ViewSwitcherCreate`) stay public for a switcher that does not follow the schema's shape. Part of the `collection-toolbar` package: `../index.ts` re-exports this folder's `index.ts`, and the root barrel `packages/patterns/src/index.ts` re-exports the package, which the registry treats as one area that ships only with the items whose files import it. The package keeps no state of its own beyond the popover's `open` and the search text: `ViewSwitcher` is controlled by `value` (or uncontrolled from `defaultValue`), and the consumer stores the selection and the views and handles `onValueChange`, `onAction` and `onCreate`.
 
 ## Map
 
@@ -47,8 +47,8 @@ Import direction: `components/` → `lib/`, `@tc96/primitives/<component>`, `@tc
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/collection-toolbar/view-switcher
-bun test packages/ui/src/patterns/collection-toolbar/view-switcher
+bunx biome check packages/patterns/src/collection-toolbar/view-switcher
+bun test packages/patterns/src/collection-toolbar/view-switcher
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection-toolbar/view-switcher
 ```
@@ -58,5 +58,5 @@ Interface tests are `play` functions in `apps/storybook/src/patterns/collection-
 ## Pointers
 
 - Public API: `index.ts` and the `parttens` entry of `docs/architecture/public-api-exports.json`.
-- The model it follows: `packages/ui/src/patterns/collection-toolbar/view-settings/AGENTS.md` (`ViewSettingsMenu` from a schema).
-- The frame it sits in: `packages/ui/src/patterns/collection-toolbar/AGENTS.md`.
+- The model it follows: `packages/patterns/src/collection-toolbar/view-settings/AGENTS.md` (`ViewSettingsMenu` from a schema).
+- The frame it sits in: `packages/patterns/src/collection-toolbar/AGENTS.md`.

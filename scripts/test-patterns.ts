@@ -35,14 +35,14 @@ for (const path of [
   'wizard',
 ]) {
   if (
-    !(await files(`packages/ui/src/patterns/${path}`)).some((file) =>
+    !(await files(`packages/patterns/src/${path}`)).some((file) =>
       /\.test\.(ts|tsx)$/.test(file),
     )
   )
     continue
   const result = spawnSync(
     process.execPath,
-    ['test', '--isolate', `packages/ui/src/patterns/${path}`],
+    ['test', '--isolate', `packages/patterns/src/${path}`],
     { stdio: 'inherit' },
   )
   if (result.status !== 0) process.exit(result.status ?? 1)

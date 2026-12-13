@@ -22,7 +22,7 @@ The parts come from COSS and are owned by this repo (ADR 0008): every change to 
 
 ## Dependents
 
-- `packages/ui/src/patterns/flow/inspector/composition/flow-inspector/flow-inspector.tsx`: the `unconnected` warning, which sets `[&>svg]:text-warning-foreground` itself so its icon passes without the theme rule.
+- `packages/patterns/src/flow/inspector/composition/flow-inspector/flow-inspector.tsx`: the `unconnected` warning, which sets `[&>svg]:text-warning-foreground` itself so its icon passes without the theme rule.
 - `alert-dialog.tsx` is a separate COSS item (a modal dialog); an edit here does not reach it.
 
 ## Invariants

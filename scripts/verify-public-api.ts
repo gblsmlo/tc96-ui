@@ -16,10 +16,10 @@ const modules: Record<string, string> = {
   ...Object.fromEntries(
     patternNames.map((name) => [
       name,
-      `packages/ui/src/patterns/${patternSources[name]}/index.ts`,
+      `packages/patterns/src/${patternSources[name]}/index.ts`,
     ]),
   ),
-  patterns: 'packages/ui/src/patterns/index.ts',
+  patterns: 'packages/patterns/src/index.ts',
   ...Object.fromEntries(
     blockNames.map((name) => [
       `block:${name}`,

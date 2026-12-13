@@ -20,7 +20,7 @@ Import direction: `composition/` → `components/`, `lib/`, `types/`, `core.ts`;
 ## Dependents
 
 - `packages/registry/src/manifest.ts` lists the folder for the item `flow-step-library`. The item ships `flow/canvas/core.ts` by import, so `d3-hierarchy` comes with it, but no React Flow.
-- `packages/ui/src/patterns/index.ts` re-exports `flow/step-library/index`.
+- `packages/patterns/src/index.ts` re-exports `flow/step-library/index`.
 - `flow/canvas/core.ts` is the contract of the family. A change there (a new step field, a new transfer shape) changes this pattern and the templates; `parseStepTransfer` is what the canvas drop reads, so keep the two in step.
 - The templates (T5) import `FlowStepLibrary` and `FlowRunCard` by file path, not through the barrel.
 
@@ -50,8 +50,8 @@ Import direction: `composition/` → `components/`, `lib/`, `types/`, `core.ts`;
 ## Verify
 
 ```bash
-bun test --isolate packages/ui/src/patterns/flow/step-library/core.test.ts
-bunx biome check packages/ui/src/patterns/flow/step-library apps/storybook/src/patterns/flow/step-library
+bun test --isolate packages/patterns/src/flow/step-library/core.test.ts
+bunx biome check packages/patterns/src/flow/step-library apps/storybook/src/patterns/flow/step-library
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/flow/step-library
 bun run build:registry
 ```

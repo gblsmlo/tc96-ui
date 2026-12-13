@@ -12,7 +12,7 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `page/index`.
+- `packages/patterns/src/index.ts` re-exports `page/index`.
 - `patternSources` in `packages/registry/src/manifest.ts` maps the item `page` to this folder.
 - `packages/ui/src/blocks/application/single-shell/single-shell-1/single-shell-1.tsx` imports `composition/page-frame/page-frame` by file path; renaming that file breaks the block.
 - Templates mount `PageFrame` as the child of `AppShellInsetSidebar` with `scrollArea={false}` (`apps/storybook/src/templates/{lawtech/inbox,lawtech/matters,saas/deals,fintech/entries}`). `PageWithSidebar` and `PageWithoutSidebar` were removed on 2026-12-04 (owner): a page shell with its own sidebar overlapped what the app shell does.
@@ -32,7 +32,7 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/page apps/storybook/src/patterns/page
+bunx biome check packages/patterns/src/page apps/storybook/src/patterns/page
 bun run typecheck && bun run storybook:typecheck
 bun run ui-registry:check && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 bun run test:registry

@@ -43,7 +43,7 @@ interface Composition {
   reference: string
 }
 
-const patternsDirectory = 'packages/ui/src/patterns'
+const patternsDirectory = 'packages/patterns/src'
 const componentsDirectory = 'packages/ui/src/components'
 const storiesRoot = 'apps/storybook/src'
 const storiesPatternsDirectory = 'apps/storybook/src/patterns'

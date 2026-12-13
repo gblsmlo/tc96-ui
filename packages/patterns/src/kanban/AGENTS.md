@@ -17,7 +17,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `index.ts`; `collection/composition/collection-layout-outlet.tsx` imports the view by file path and mounts it, so the `collection` registry item ships this folder.
+- `packages/patterns/src/index.ts` re-exports `index.ts`; `collection/composition/collection-layout-outlet.tsx` imports the view by file path and mounts it, so the `collection` registry item ships this folder.
 - `collection/composition/collection-layout-fallback.tsx` imports `components/kanban-column-frame.tsx`, `components/kanban-column-selector.tsx` and `lib/board-layout.ts` by path, to draw the loading board before the view's code loads.
 - `scripts/bench/kanban.bench.ts` imports `index.ts`.
 - `kanban-card/` holds the card and its own `AGENTS.md`.
@@ -52,8 +52,8 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`
 ## Verify
 
 ```bash
-bun test --isolate packages/ui/src/patterns/kanban
-bunx biome check packages/ui/src/patterns/kanban
+bun test --isolate packages/patterns/src/kanban
+bunx biome check packages/patterns/src/kanban
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/kanban
 bun scripts/bench/kanban.bench.ts --compare scripts/bench/results/kanban.base.json --gate
@@ -68,4 +68,4 @@ Run the bench when rendering changed: `--gate` exits 1 when a render counter ros
 - Public API: `index.ts` and the `patterns` entry of `docs/architecture/public-api-exports.json`.
 - Section "Kanban: os dois layouts continuam renderizados" of the architecture doc.
 - Decisions: `docs/architecture/tc96-ui.md`; accessibility: `docs/accessibility.md`, sections "Regras" and "Boas práticas".
-- The collection outlet that mounts this layout, and the shared code it imports: `packages/ui/src/patterns/collection/AGENTS.md`.
+- The collection outlet that mounts this layout, and the shared code it imports: `packages/patterns/src/collection/AGENTS.md`.

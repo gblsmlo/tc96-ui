@@ -14,7 +14,7 @@ Import direction: `scatter-chart.tsx` → `lib/`. Nothing outside this folder is
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `charts/index`; the stories import from `@tc96/patterns`.
+- `packages/patterns/src/index.ts` re-exports `charts/index`; the stories import from `@tc96/patterns`.
 - `packages/registry/src/manifest.ts` (`patternNames`, `patternSources`) and `scripts/test-patterns.ts` list `charts`.
 
 ## Invariants
@@ -35,8 +35,8 @@ Import direction: `scatter-chart.tsx` → `lib/`. Nothing outside this folder is
 ## Verify
 
 ```bash
-bun test packages/ui/src/patterns/charts
-bunx biome check packages/ui/src/patterns/charts apps/storybook/src/patterns/charts
+bun test packages/patterns/src/charts
+bunx biome check packages/patterns/src/charts apps/storybook/src/patterns/charts
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/charts
 ```

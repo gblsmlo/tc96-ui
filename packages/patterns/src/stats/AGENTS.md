@@ -13,7 +13,7 @@ Import direction: both files import `Amount`, `WidgetShell` and (`MetricWidget` 
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `stats/index`; the stories import from `@tc96/patterns`.
+- `packages/patterns/src/index.ts` re-exports `stats/index`; the stories import from `@tc96/patterns`.
 - `packages/ui/src/blocks/application/stats/stats-7/stats-7.tsx` and `packages/ui/src/blocks/application/dashboard/dashboard-4/dashboard-4.tsx` import `@tc96/patterns/stats/area-metric-widget` by path.
 - `packages/registry/src/manifest.ts` (`patternNames`, `patternSources`) and `scripts/test-patterns.ts` list `stats`.
 
@@ -41,7 +41,7 @@ Import direction: both files import `Amount`, `WidgetShell` and (`MetricWidget` 
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/stats apps/storybook/src/patterns/stats
+bunx biome check packages/patterns/src/stats apps/storybook/src/patterns/stats
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/stats
 ```
@@ -51,4 +51,4 @@ Interface tests are `play` functions in `apps/storybook/src/patterns/stats/` (`P
 ## Pointers
 
 - Public API: `index.ts` and the `stats` entry of `docs/architecture/public-api-exports.json`.
-- Decisions: `docs/architecture/tc96-ui.md`, section "Patterns: Stats na raiz"; the shared parts are in `packages/ui/src/patterns/widgets/AGENTS.md`.
+- Decisions: `docs/architecture/tc96-ui.md`, section "Patterns: Stats na raiz"; the shared parts are in `packages/patterns/src/widgets/AGENTS.md`.

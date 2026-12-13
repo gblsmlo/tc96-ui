@@ -29,7 +29,7 @@ export const patternNames = [
   'page',
 ] as const
 export type PatternName = (typeof patternNames)[number]
-/** Folder under packages/ui/src/patterns, kept as the path in the consumer. */
+/** Folder under packages/patterns/src, kept as the path in the consumer. */
 export const patternSources: Record<PatternName, string> = {
   activity: 'activity',
   collection: 'collection',
@@ -410,7 +410,7 @@ export const blockSources: Record<BlockName, string> = {
   'single-shell-1': 'application/single-shell/single-shell-1',
 }
 export type ItemName = PatternName | BlockName
-/** Areas under packages/ui/src/patterns that ship with an item no file of it imports. */
+/** Areas under packages/patterns/src that ship with an item no file of it imports. */
 export const itemAreas: Partial<Record<ItemName, string[]>> = {
   collection: ['collection-toolbar'],
 }

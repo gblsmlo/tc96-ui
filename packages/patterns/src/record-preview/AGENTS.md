@@ -22,7 +22,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/` and `core.t
 
 ## Dependents
 
-- `packages/ui/src/patterns/index.ts` re-exports `record-preview/index`.
+- `packages/patterns/src/index.ts` re-exports `record-preview/index`.
 - `packages/registry/src/manifest.ts` maps the registry item `record-preview` to the folder `record-preview` in `patternSources`, and `scripts/test-patterns.ts` lists that folder.
 - The blocks `RecordPreview1`, `RecordPreview2` and `RecordPreview3` import `composition/record-preview-view/record-preview-view` by file path and the view props, the `RecordPreviewGroupsDefinition` and `RecordPreviewTabsDefinition` types and `defineRecordPreview` from `core.ts`.
 - `RecordPreview3` imports `composition/record-preview-cover/record-preview-cover` by file path and mounts `RecordPreviewCover` in the `cover` slot of its schemas. No block mounts `RecordPreviewFrame`, `RecordPreviewRegister` or `RecordPreviewDecisions` since the former `RecordPreview3` to `RecordPreview11` were removed (owner, 2026-12-06); they stay public for a consumer that composes a preview by hand. `hooks/use-record-preview-timestamp` stays internal to `RecordPreviewRegister`. The pattern replaced the former detail sheet pattern; see the break note in `docs/architecture/tc96-ui.md`.
@@ -70,9 +70,9 @@ Schema:
 ## Verify
 
 ```bash
-bunx biome check packages/ui/src/patterns/record-preview
+bunx biome check packages/patterns/src/record-preview
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
-bun test packages/ui/src/patterns/record-preview
+bun test packages/patterns/src/record-preview
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-preview
 ```
 

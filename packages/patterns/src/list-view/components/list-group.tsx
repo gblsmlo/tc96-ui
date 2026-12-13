@@ -124,7 +124,7 @@ export function ListGroup<TRecord>({
       >
         <div
           className={cn(
-            'sticky z-20 flex min-h-10 items-center justify-between rounded-lg bg-card pe-1.5',
+            'sticky z-20 flex min-h-10 items-center justify-between rounded-lg bg-card px-2',
             stickyBelowHeader ? 'top-9' : 'top-0',
           )}
           data-slot="list-group-header"
@@ -152,7 +152,7 @@ export function ListGroup<TRecord>({
               )}
             </CollapsibleTrigger>
             <div
-              className="flex min-w-0 items-center gap-2"
+              className="flex min-w-0 items-center gap-2 pl-2"
               style={
                 wrapperStart === undefined
                   ? undefined
@@ -173,9 +173,9 @@ export function ListGroup<TRecord>({
                 style={
                   hasIcon && iconStart !== undefined && titleStart !== undefined
                     ? {
-                        marginInlineStart:
-                          titleStart - iconStart - GROUP_ICON_SIZE - GROUP_GAP,
-                      }
+                      marginInlineStart:
+                        titleStart - iconStart - GROUP_ICON_SIZE - GROUP_GAP,
+                    }
                     : undefined
                 }
               >
