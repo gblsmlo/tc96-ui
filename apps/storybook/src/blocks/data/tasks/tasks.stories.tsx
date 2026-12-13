@@ -763,7 +763,7 @@ export const ListFieldsTakeAnAddedColumn: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const cardFieldIds = (card: Element) =>
+const cardFieldIds = (card: HTMLElement) =>
   [...card.querySelectorAll('[data-slot="kanban-card-field"]')].map((field) =>
     field.getAttribute('data-column-id'),
   )
@@ -774,7 +774,11 @@ const cardsOf = async (canvasElement: HTMLElement) => {
       canvasElement.querySelectorAll('[data-pattern="kanban-card"]').length,
     ).toBeGreaterThan(0),
   )
-  return [...canvasElement.querySelectorAll('[data-pattern="kanban-card"]')]
+  return [
+    ...canvasElement.querySelectorAll<HTMLElement>(
+      '[data-pattern="kanban-card"]',
+    ),
+  ]
 }
 
 const appCardOrder = extendCollection(tasksDefinition, {

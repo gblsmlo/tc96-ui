@@ -569,3 +569,16 @@ defineCollection({ key: 'k', record: { type: collectionType<Request>(), key: 'id
 // biome-ignore format: one line, so the directive covers the whole statement
 // @ts-expect-error change.kanban.fields takes the column ids that stay or are added
 extendCollection(boarded, { change: { kanban: { fields: [{ id: 'nope' }] } } })
+
+extendCollection(listed, {
+  add: { columns: [{ id: 'age' }], labels: { columns: { age: 'Age' } } },
+  change: { defaults: { visibleColumns: ['age', 'owner'] } },
+})
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.defaults.visibleColumns takes the column ids that stay or are added
+extendCollection(listed, { change: { defaults: { visibleColumns: ['nope'] } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.defaults.visibleColumns takes the column ids that stay or are added
+extendCollection(listed, { change: { defaults: { visibleColumns: ['owner'] } }, remove: { columns: ['owner'] } })
