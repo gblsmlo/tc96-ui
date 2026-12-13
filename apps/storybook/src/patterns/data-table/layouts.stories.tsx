@@ -45,3 +45,9 @@ export const ColumnResizing: Story = {
 export const GroupRows: Story = {
   render: () => <AccountsTable />,
 }
+
+export const GroupIcon: StoryObj<{ groupIcon: boolean }> = {
+  args: { groupIcon: true },
+  parameters: { controls: { disable: false, include: ['groupIcon'] } },
+  render: ({ groupIcon }) => <AccountsTable groupIcon={groupIcon} />,
+}

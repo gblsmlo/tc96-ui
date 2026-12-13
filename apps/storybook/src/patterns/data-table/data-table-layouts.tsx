@@ -1,5 +1,8 @@
-import { Checkbox } from '@tc96/primitives/checkbox'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
+import {
+  GlobeHemisphereEastIcon,
+  GlobeHemisphereWestIcon,
+  GlobeIcon,
+} from '@phosphor-icons/react'
 import {
   CollectionToolbar,
   DataGridPagination,
@@ -17,6 +20,8 @@ import {
   ViewSettings,
   ViewSettingsSection,
 } from '@tc96/patterns'
+import { Checkbox } from '@tc96/primitives/checkbox'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { type ReactElement, useCallback, useMemo } from 'react'
 import {
   type CollectionItem,
@@ -315,9 +320,18 @@ const renderSubtotal = ({
 const groupToggleLabel = (group: string, collapsed: boolean) =>
   collapsed ? `Mostrar ${group}` : `Ocultar ${group}`
 
+const regionIcons: Record<string, ReactElement> = {
+  americas: <GlobeHemisphereWestIcon aria-hidden="true" />,
+  asia: <GlobeHemisphereEastIcon aria-hidden="true" />,
+  europe: <GlobeIcon aria-hidden="true" />,
+}
+
+const regionIcon = (region: string) => regionIcons[region]
+
 export function AccountsTable({
+  groupIcon = false,
   subtotals = false,
-}: Readonly<{ subtotals?: boolean }>) {
+}: Readonly<{ groupIcon?: boolean; subtotals?: boolean }>) {
   const { table } = useDataTable<Account>({
     columns: groupsColumns,
     data: accounts,
@@ -328,6 +342,7 @@ export function AccountsTable({
     <DataTable
       aria-label="Contas por região"
       getGroupLabel={regionLabel}
+      {...(groupIcon ? { getGroupIcon: regionIcon } : {})}
       getGroupToggleLabel={groupToggleLabel}
       getRowGroup={regionOf}
       table={table}

@@ -1,6 +1,4 @@
 import { DotsThreeIcon, FileTextIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
-import { IconFrame } from '@tc96/primitives/icon-frame'
 import {
   type CollectionRecords,
   DateProperty,
@@ -22,12 +20,13 @@ import {
   ListViewHeaderCell,
   type ListViewSortDirection,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
+import { IconFrame } from '@tc96/primitives/icon-frame'
 import { Text } from '@tc96/primitives/text'
 import { useState } from 'react'
 import {
   type CollectionItem,
   collectionItems,
-  createItemCollection,
 } from '../collection/fixtures/default-collection'
 import {
   renderTaskListRow,
@@ -39,7 +38,8 @@ import {
   type Task,
 } from '../collection/fixtures/tasks'
 import { ptBRPropertyLabels } from '../properties/properties-labels.ts'
-import type { ListControls, ListSelection } from './list-controls.ts'
+import type { ListControls, ListSelection } from './list-view-controls.ts'
+import { createItemListCollection } from './list-view-data.tsx'
 
 const ignore = () => undefined
 
@@ -152,6 +152,7 @@ export const ComposedList = ({
   emptyGroupLabel,
   emptyMessage,
   field,
+  groupIcon,
   grouped,
   interactive,
   leading,
@@ -175,7 +176,7 @@ export const ComposedList = ({
   return (
     <ListView<CollectionItem>
       collapseEmptyGroups={collapseEmptyGroups}
-      collection={createItemCollection(empty ? [] : listItems)}
+      collection={createItemListCollection(empty ? [] : listItems, groupIcon)}
       emptyGroupLabel={emptyGroupLabel}
       emptyMessage={emptyMessage}
       getGroupActions={() => (addAction ? { onRecordAdd } : undefined)}
@@ -210,7 +211,7 @@ export const ComposedList = ({
 
 export const SingleLineList = () => (
   <ListView<CollectionItem>
-    collection={createItemCollection(listItems)}
+    collection={createItemListCollection(listItems)}
     grouping="status"
     renderRecord={(record) => (
       <ListRow>
@@ -230,7 +231,7 @@ export const SingleLineList = () => (
 
 export const HeaderList = () => (
   <ListView<CollectionItem>
-    collection={createItemCollection(listItems)}
+    collection={createItemListCollection(listItems)}
     grouping="status"
     header={
       <ListViewHeader>
@@ -417,7 +418,7 @@ export const SortableHeaderList = ({
 
   return (
     <ListView<CollectionItem>
-      collection={createItemCollection(listItems)}
+      collection={createItemListCollection(listItems)}
       grouping={null}
       header={
         <ListViewHeader>

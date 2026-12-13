@@ -1,6 +1,4 @@
-import { DotsThreeIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
-import { IconFrame } from '@tc96/primitives/icon-frame'
+import { DotsThreeIcon, StarIcon } from '@phosphor-icons/react'
 import {
   ListRow,
   ListRowAction,
@@ -15,6 +13,9 @@ import {
   ListView,
   type ListViewColumn,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
+import { IconFrame } from '@tc96/primitives/icon-frame'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { useState } from 'react'
 import { DescriptionSegments } from '../collection/fixtures/description-segments'
 import {
@@ -26,17 +27,59 @@ import {
 } from '../collection/fixtures/task-fields'
 import { useTasks } from '../collection/fixtures/task-renderers'
 import {
-  createCollection,
   initialTasks,
   statusOptions,
   type Task,
 } from '../collection/fixtures/tasks'
-import type { ListControls } from './list-controls.ts'
+import type { ListControls } from './list-view-controls.ts'
+import { createTaskCollection } from './list-view-data.tsx'
 
 const ignore = () => undefined
 
-const headerColumns: readonly ListViewColumn[] = [
+const SELECT_INSET = 10
+
+const fieldWidths = {
+  due: 'w-[100px]',
+  priority: 'w-[90px]',
+  status: 'w-[130px]',
+} as const
+
+const headerColumnsOf = ({
+  action,
+  field,
+}: Readonly<{
+  action: boolean
+  field: boolean
+}>): readonly ListViewColumn[] => [
   { always: true, id: 'title', label: 'Tarefa' },
+  ...(field
+    ? [
+        {
+          always: true,
+          className: fieldWidths.status,
+          id: 'status',
+          label: propertyLabels.status,
+        },
+        {
+          always: true,
+          className: fieldWidths.priority,
+          id: 'priority',
+          label: propertyLabels.priority,
+        },
+        {
+          always: true,
+          className: fieldWidths.due,
+          id: 'due',
+          label: propertyLabels.dueDate,
+        },
+        {
+          always: true,
+          className: action ? 'w-[58px]' : 'w-6',
+          id: 'trailing',
+          label: '',
+        },
+      ]
+    : []),
 ]
 
 type RowControls = Pick<
@@ -45,6 +88,7 @@ type RowControls = Pick<
   | 'density'
   | 'description'
   | 'field'
+  | 'iconButton'
   | 'interactive'
   | 'leading'
   | 'selection'
@@ -56,6 +100,8 @@ function TaskListRow({
   density,
   description,
   field,
+  fieldColumns,
+  iconButton,
   interactive,
   leading,
   onChange,
@@ -66,6 +112,7 @@ function TaskListRow({
   trigger,
 }: Readonly<
   RowControls & {
+    fieldColumns: boolean
     onChange: UpdateTask
     onSelectedChange: (selected: boolean) => void
     selected: boolean
@@ -88,15 +135,33 @@ function TaskListRow({
   }
 
   return (
-    <ListRow density={density} interactive={interactive} selected={selected}>
+    <ListRow
+      className={
+        fieldColumns && selection !== 'none' && !(selection === 'icon' && icon)
+          ? 'ps-4'
+          : undefined
+      }
+      density={density}
+      interactive={interactive}
+      selected={selected}
+    >
       {selection === 'icon' && icon ? (
         <ListRowLeading>
           <ListRowSelect {...selectProps}>{icon}</ListRowSelect>
         </ListRowLeading>
-      ) : selection === 'checkbox' || icon ? (
-        <ListRowLeading>
+      ) : selection === 'checkbox' || icon || iconButton ? (
+        <ListRowLeading className={iconButton ? '-me-2' : undefined}>
           {selection === 'none' ? null : <ListRowSelect {...selectProps} />}
           {icon}
+          {iconButton ? (
+            <Button
+              aria-label={`Favoritar ${task.title}`}
+              size="icon-sm"
+              variant="ghost"
+            >
+              <StarIcon aria-hidden="true" />
+            </Button>
+          ) : null}
         </ListRowLeading>
       ) : null}
       <ListRowBody>
@@ -118,10 +183,20 @@ function TaskListRow({
       {field || action ? (
         <ListRowTrailing>
           {field ? (
-            <ListRowField always>
-              <StatusField onChange={onChange} task={task} variant="plain" />
-              <PriorityField onChange={onChange} task={task} variant="plain" />
-              <DueField onChange={onChange} task={task} variant="plain" />
+            <ListRowField always className={fieldColumns ? 'gap-3' : undefined}>
+              <div className={fieldColumns ? fieldWidths.status : undefined}>
+                <StatusField onChange={onChange} task={task} variant="plain" />
+              </div>
+              <div className={fieldColumns ? fieldWidths.priority : undefined}>
+                <PriorityField
+                  onChange={onChange}
+                  task={task}
+                  variant="plain"
+                />
+              </div>
+              <div className={fieldColumns ? fieldWidths.due : undefined}>
+                <DueField onChange={onChange} task={task} variant="plain" />
+              </div>
               <AssigneeField
                 display="avatar"
                 onChange={onChange}
@@ -161,8 +236,10 @@ export const PlaygroundList = ({
   emptyGroupLabel,
   emptyMessage,
   field,
+  groupIcon,
   grouped,
   header,
+  iconButton,
   interactive,
   leading,
   loading,
@@ -190,10 +267,19 @@ export const PlaygroundList = ({
   return (
     <ListView<Task>
       collapseEmptyGroups={collapseEmptyGroups}
-      columns={header ? headerColumns : undefined}
+      columns={header ? headerColumnsOf({ action, field }) : undefined}
       selection={
         header && selection !== 'none'
           ? {
+              ...(selection === 'icon' && leading
+                ? {}
+                : { inset: SELECT_INSET }),
+              ...(leading && !iconButton
+                ? {
+                    mediaSize: 36,
+                    overlay: selection === 'icon',
+                  }
+                : {}),
               'aria-label': 'Selecionar todas as tarefas',
               checked: allSelected,
               indeterminate: selectedIds.size > 0 && !allSelected,
@@ -204,7 +290,7 @@ export const PlaygroundList = ({
             }
           : undefined
       }
-      collection={createCollection(records)}
+      collection={createTaskCollection(records, groupIcon)}
       emptyGroupLabel={emptyGroupLabel}
       emptyMessage={emptyMessage}
       getGroupActions={() => (addAction ? { onRecordAdd } : undefined)}
@@ -223,6 +309,8 @@ export const PlaygroundList = ({
           density={density}
           description={description}
           field={field}
+          fieldColumns={header}
+          iconButton={iconButton}
           interactive={interactive}
           leading={leading}
           onChange={updateTask}

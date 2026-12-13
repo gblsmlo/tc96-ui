@@ -31,6 +31,7 @@ import {
   scrollbarInsetStyle,
   useScrollbarInsets,
 } from '../layout-shared/hooks/use-scrollbar-insets'
+import { collectionHeaderTableSurfaceClass } from '../layout-shared/lib/collection-header'
 import { DEFAULT_END_REACHED_THRESHOLD } from '../layout-shared/lib/end-reached'
 import { isRowReorderActive } from '../layout-shared/lib/row-reorder'
 import { DEFAULT_LOADING_ROWS } from '../layout-shared/lib/skeleton-keys'
@@ -54,9 +55,11 @@ import { columnAlignClass } from './data-table-align'
 import { DataTableBody } from './data-table-body'
 import {
   DataTableColGroup,
+  EXPAND_SLOT_INSET_CLASS,
   FIXED_TABLE_CLASS,
   GROUP_LABEL_INSET_CLASS,
   groupLabelInsetColumnId,
+  NON_LABEL_COLUMN_IDS,
   tableMinWidthOf,
 } from './data-table-col-group'
 import type { DataTableFeatures, DataTableTable } from './data-table-features'
@@ -225,6 +228,12 @@ export function DataTable<TData extends RowData>({
   const groupInsetColumnId = getRowGroup
     ? groupLabelInsetColumnId(visibleColumns)
     : undefined
+  const expandInsetColumnId =
+    table.options.enableExpanding === true
+      ? visibleColumns.find(
+          (column) => !NON_LABEL_COLUMN_IDS.includes(column.id),
+        )?.id
+      : undefined
   const reorderActive = isRowReorderActive({
     enabled: Boolean(onRowMove),
     grouped: Boolean(getRowGroup),
@@ -301,7 +310,12 @@ export function DataTable<TData extends RowData>({
             columns={visibleColumns}
             resizedColumnIds={resizedColumnIds}
           />
-          <TableHeader className="sticky top-0 z-10 not-in-data-[variant=card]:bg-[color-mix(in_srgb,var(--card),var(--color-black)_2%)] dark:not-in-data-[variant=card]:bg-[color-mix(in_srgb,var(--card),var(--color-white)_2%)]">
+          <TableHeader
+            className={cn(
+              'sticky top-0 z-10',
+              collectionHeaderTableSurfaceClass,
+            )}
+          >
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
@@ -313,6 +327,8 @@ export function DataTable<TData extends RowData>({
                         columnAlignClass(header.column),
                         header.column.id === groupInsetColumnId &&
                           GROUP_LABEL_INSET_CLASS,
+                        header.column.id === expandInsetColumnId &&
+                          EXPAND_SLOT_INSET_CLASS,
                       ) || undefined
                     }
                     key={header.id}

@@ -12,8 +12,10 @@ export interface ListControls {
   emptyGroupLabel: string
   emptyMessage: string
   field: boolean
+  groupIcon: boolean
   grouped: boolean
   header: boolean
+  iconButton: boolean
   interactive: boolean
   leading: boolean
   loading: boolean
@@ -32,8 +34,10 @@ export const listControlArgs: ListControls = {
   emptyGroupLabel: 'Nenhum registro neste grupo.',
   emptyMessage: 'Nenhum registro para exibir.',
   field: true,
+  groupIcon: true,
   grouped: true,
   header: false,
+  iconButton: false,
   interactive: true,
   leading: true,
   loading: false,

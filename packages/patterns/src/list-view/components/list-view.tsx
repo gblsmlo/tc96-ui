@@ -4,12 +4,14 @@ import { Empty, EmptyDescription } from '@tc96/primitives/empty'
 import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { Separator } from '@tc96/primitives/separator'
+import { cn } from '@tc96/utils'
 import { Fragment, type ReactNode, useMemo, useRef, useState } from 'react'
 import { useLoadingRowCount } from '../../layout-shared/hooks/use-loading-row-count'
 import {
   scrollbarInsetStyle,
   useScrollbarInsets,
 } from '../../layout-shared/hooks/use-scrollbar-insets'
+import { collectionHeaderSurfaceClass } from '../../layout-shared/lib/collection-header'
 import { projectCollection } from '../../layout-shared/lib/project-collection'
 import {
   DEFAULT_LOADING_ROWS,
@@ -33,6 +35,8 @@ import {
   type ListViewHeaderCellProps,
   ListViewHeaderSelect,
   type ListViewHeaderSelectProps,
+  listViewIconStart,
+  listViewLabelStart,
 } from './list-view-header'
 import { ListViewItem } from './list-view-item'
 
@@ -187,6 +191,22 @@ export function ListView<TRecord>({
       </ListViewHeader>
     ) : null)
 
+  const titleStart =
+    headerProp === undefined && columns?.length && selection
+      ? listViewLabelStart(selection)
+      : undefined
+
+  const iconStart =
+    headerProp === undefined && columns?.length && selection
+      ? listViewIconStart(selection)
+      : undefined
+  const chevronInset =
+    headerProp === undefined && columns?.length && selection
+      ? selection.overlay && selection.mediaSize !== undefined
+        ? (selection.mediaSize - 16) / 2
+        : selection.inset
+      : undefined
+
   const scrollAreaRef = useRef<HTMLDivElement>(null)
   useScrollbarInsets(scrollAreaRef, '[data-slot="list-view-header"]', '', false)
 
@@ -205,7 +225,7 @@ export function ListView<TRecord>({
     >
       {header ? (
         <div
-          className="sticky top-0 z-30 border-b bg-[color-mix(in_srgb,var(--card),var(--color-black)_2%)] dark:bg-[color-mix(in_srgb,var(--card),var(--color-white)_2%)]"
+          className={cn('sticky top-0 z-30', collectionHeaderSurfaceClass)}
           data-slot="list-view-header"
         >
           {header}
@@ -255,6 +275,9 @@ export function ListView<TRecord>({
                 {...(getGroupToggleLabel ? { getGroupToggleLabel } : {})}
                 getKey={collection.getKey}
                 stickyBelowHeader={Boolean(header)}
+                {...(titleStart === undefined ? {} : { titleStart })}
+                {...(chevronInset === undefined ? {} : { chevronInset })}
+                {...(iconStart === undefined ? {} : { iconStart })}
                 group={group}
                 key={group.id}
                 loading={loading}

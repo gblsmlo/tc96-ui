@@ -6,11 +6,13 @@ import {
   CaretUpIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
+import type { ReactNode } from 'react'
 
 export interface CollectionSortHeaderProps {
-  align: 'end' | 'start' | undefined
+  align?: 'end' | 'start' | undefined
+  ariaLabel?: string
   direction: 'asc' | 'desc' | false
-  label: string
+  label: ReactNode
   onSort: () => void
 }
 
@@ -21,6 +23,7 @@ const directionIcons = {
 
 export function CollectionSortHeader({
   align,
+  ariaLabel,
   direction,
   label,
   onSort,
@@ -28,6 +31,7 @@ export function CollectionSortHeader({
   const Icon = direction ? directionIcons[direction] : CaretUpDownIcon
   return (
     <Button
+      aria-label={ariaLabel}
       className={
         align === 'end'
           ? '-me-[calc(--spacing(2)-1px)]'

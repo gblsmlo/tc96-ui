@@ -3,6 +3,7 @@
 import type { RowData } from '@tanstack/react-table'
 import { Checkbox } from '@tc96/primitives/checkbox'
 import { Skeleton } from '@tc96/primitives/skeleton'
+import { CollectionHeaderSelect } from '../layout-shared/components/collection-header-select'
 import type { DataTableColumnDef } from './data-table-features'
 
 /** Options of `createDataTableSelectColumn`. */
@@ -32,7 +33,7 @@ export function createDataTableSelectColumn<TData extends RowData>(
     enableResizing: false,
     meta: { skeleton: checkboxSkeleton },
     header: ({ table }) => (
-      <Checkbox
+      <CollectionHeaderSelect
         aria-label={options.selectAllLabel ?? 'Selecionar todos os registros'}
         checked={table.getIsAllPageRowsSelected()}
         indeterminate={

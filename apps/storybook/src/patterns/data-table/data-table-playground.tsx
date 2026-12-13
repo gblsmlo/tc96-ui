@@ -83,8 +83,8 @@ const taskColumns = ({
       ),
       header: 'Tarefa',
       meta: footer
-        ? { aggregations: ['count'], label: 'Tarefa' }
-        : { label: 'Tarefa' },
+        ? { aggregations: ['count'], grow: true, label: 'Tarefa' }
+        : { grow: true, label: 'Tarefa' },
       minSize: 200,
       size: 320,
     },
