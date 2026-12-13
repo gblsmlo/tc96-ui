@@ -45,3 +45,13 @@ export const listControlArgs: ListControls = {
   separated: false,
   trigger: true,
 }
+
+export const defaultListArgs: ListControls = {
+  ...listControlArgs,
+  description: false,
+  emptyGroupLabel: 'Nenhuma tarefa neste grupo.',
+  emptyMessage: 'Nenhuma tarefa para exibir.',
+  grouped: false,
+  leading: false,
+  selection: 'none',
+}

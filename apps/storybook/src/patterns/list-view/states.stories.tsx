@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ListCanvas } from './list-view-canvas.tsx'
-import { type ListControls, listControlArgs } from './list-view-controls.ts'
+import {
+  defaultListArgs,
+  type ListControls,
+  listControlArgs,
+} from './list-view-controls.ts'
 import { PlaygroundList } from './list-view-playground.tsx'
 
 const taskArgs: ListControls = {
@@ -21,7 +25,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Loading: Story = {
-  render: () => <PlaygroundList {...taskArgs} loading />,
+  render: () => <PlaygroundList {...defaultListArgs} loading />,
 }
 
 export const Empty: Story = {
