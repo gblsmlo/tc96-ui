@@ -114,7 +114,7 @@ export function DataGridCell<TData extends RowData>({
       }
 
       return (
-        <span className={cn('block truncate px-1', align)}>
+        <span className={cn('block truncate', align)}>
           {selectedOption?.label ?? toStringValue(value)}
         </span>
       )
@@ -122,7 +122,7 @@ export function DataGridCell<TData extends RowData>({
 
     case 'date': {
       return (
-        <span className={cn('block truncate px-1', align)}>
+        <span className={cn('block truncate', align)}>
           {formatDate(value, {
             locale: meta.locale,
             timeZone: meta.timeZone,
@@ -134,7 +134,7 @@ export function DataGridCell<TData extends RowData>({
     case 'badge': {
       if (value === null || value === undefined || value === '') {
         return (
-          <span className="px-1 text-muted-foreground/72">
+          <span className="text-muted-foreground/72">
             {meta.placeholder ?? ''}
           </span>
         )
@@ -152,7 +152,7 @@ export function DataGridCell<TData extends RowData>({
     case 'number': {
       if (canEdit) return <DataGridInputCell context={context} numeric />
       return (
-        <span className={cn('block truncate px-1 tabular-nums', align)}>
+        <span className={cn('block truncate tabular-nums', align)}>
           {toStringValue(value)}
         </span>
       )
@@ -163,7 +163,7 @@ export function DataGridCell<TData extends RowData>({
         return <DataGridInputCell context={context} numeric={false} />
       }
       return (
-        <span className={cn('block truncate px-1', align)}>
+        <span className={cn('block truncate', align)}>
           {toStringValue(value)}
         </span>
       )

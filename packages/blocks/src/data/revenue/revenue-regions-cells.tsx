@@ -7,17 +7,17 @@ import {
   TrendDownIcon,
   TrendUpIcon,
 } from '@phosphor-icons/react'
-import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
-import { Button } from '@tc96/primitives/button'
 import { getInitials } from '@tc96/core/helpers/initials'
-import { IconFrame } from '@tc96/primitives/icon-frame'
-import { Input } from '@tc96/primitives/input'
-import { defineStatusAppearance } from '@tc96/primitives/lib/vocabulary'
 import type {
   CollectionCellProps,
   CollectionSlotProps,
   CollectionTableGroupProps,
 } from '@tc96/patterns/collection/parts'
+import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
+import { Button } from '@tc96/primitives/button'
+import { IconFrame } from '@tc96/primitives/icon-frame'
+import { Input } from '@tc96/primitives/input'
+import { defineStatusAppearance } from '@tc96/primitives/lib/vocabulary'
 import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { cn } from '@tc96/utils'
 import {
@@ -99,10 +99,10 @@ export function RevenueRegionsNrr({
   )
 }
 
-/** The account tile and name, indented under its region row. */
+/** The account tile and name. */
 export function RevenueRegionsAccountCell({ record }: RevenueRegionsCellProps) {
   return (
-    <span className="flex min-w-0 items-center gap-3 ps-6">
+    <span className="flex min-w-0 items-center gap-3">
       <IconFrame
         className="font-semibold"
         color={tileColor(record.id)}

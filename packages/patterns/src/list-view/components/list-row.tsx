@@ -116,7 +116,7 @@ export function ListRow({
   return (
     <article
       className={cn(
-        'group/list-row relative flex min-h-9 min-w-0 items-center gap-3 overflow-hidden rounded-lg pl-3.5',
+        'group/list-row relative flex min-h-9 min-w-0 items-center gap-3 overflow-hidden rounded-lg px-1.5',
         listRowDensity[density],
         interactive && 'hover:bg-muted/50',
         selected && 'bg-muted hover:bg-muted',
@@ -255,7 +255,7 @@ export function ListRowDescription({
   return (
     <span
       className={cn(
-        'min-w-0 truncate text-muted-foreground text-sm',
+        'min-w-0 truncate text-muted-foreground text-sm tabular-nums',
         className,
       )}
       data-slot="list-row-description"
@@ -321,7 +321,7 @@ export function ListRowField({
   return (
     <PlainArea
       className={cn(
-        'shrink-0 items-center gap-4',
+        'shrink-0 items-center gap-4 *:leading-none',
         always ? 'flex' : 'hidden lg:flex',
         className,
       )}
@@ -338,7 +338,10 @@ export function ListRowAction({
 }: ListRowActionProps): ReactElement {
   return (
     <div
-      className={cn('relative z-10 flex shrink-0 items-center', className)}
+      className={cn(
+        'relative z-10 flex shrink-0 items-center gap-1',
+        className,
+      )}
       data-slot="list-row-action"
       {...props}
     />

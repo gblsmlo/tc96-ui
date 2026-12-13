@@ -2,11 +2,12 @@
 
 import { CaretDownIcon, CaretRightIcon } from '@phosphor-icons/react'
 import type { Column, Row, RowData } from '@tanstack/react-table'
-import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import { TableRow } from '@tc96/primitives/table'
 import { cn } from '@tc96/utils'
 import { memo, type ReactNode } from 'react'
+import { CollectionGroupLabel } from '../layout-shared/components/collection-group-label'
+import { CELL_INSET_CLASS } from '../layout-shared/lib/layout-metrics'
 import type { DataTableColumnMeta } from './data-table-aggregation'
 import type { DataTableFeatures } from './data-table-features'
 
@@ -90,29 +91,13 @@ function DataTableGroupLabel({
   toggle?: ReactNode
 }) {
   return (
-    <div className="flex min-w-0 items-center gap-2">
-      {toggle}
-      <div className="flex min-w-0 items-center gap-2">
-        {icon ? (
-          <span
-            className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4"
-            data-slot="data-table-group-icon"
-          >
-            {icon}
-          </span>
-        ) : null}
-        <span className="truncate" data-slot="data-table-group-label">
-          {label}
-        </span>
-      </div>
-      <Badge
-        className="tabular-nums"
-        data-slot="data-table-group-count"
-        variant="secondary"
-      >
-        {count}
-      </Badge>
-    </div>
+    <CollectionGroupLabel
+      count={count}
+      icon={icon}
+      label={label}
+      slot="data-table-group"
+      toggle={toggle}
+    />
   )
 }
 
@@ -158,13 +143,13 @@ function DataTableGroupRowView<TData extends RowData>({
   const labelCellClassName = cn(
     groupCellClassName,
     'text-start',
-    toggleIndex < 0 ? 'ps-1 pe-2.5' : 'px-2.5',
+    toggleIndex < 0 ? 'ps-1 pe-2.5' : CELL_INSET_CLASS,
   )
   const leadingCells = columns.slice(0, labelIndex).map((column, index) => (
     <td
       className={cn(
         groupCellClassName,
-        index === toggleIndex ? 'ps-1 pe-0' : 'px-2.5',
+        index === toggleIndex ? 'ps-1 pe-0' : CELL_INSET_CLASS,
       )}
       data-column-id={column.id}
       data-slot="data-table-group-cell"
@@ -220,7 +205,7 @@ function DataTableGroupRowView<TData extends RowData>({
           ]
         return (
           <td
-            className={cn(groupCellClassName, 'px-2.5', align)}
+            className={cn(groupCellClassName, CELL_INSET_CLASS, align)}
             data-column-id={column.id}
             data-slot="data-table-group-cell"
             key={column.id}

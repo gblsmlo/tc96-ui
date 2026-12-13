@@ -39,6 +39,7 @@ function DataGridRowView<TData extends RowData>({
     columnLayouts,
     density,
     interactions,
+    labelColumnId,
     meta,
     rowReorder,
     rowSelectable,
@@ -90,6 +91,7 @@ function DataGridRowView<TData extends RowData>({
             interactions={interactions}
             isFocused={isFocused}
             isSelected={selectedColumnIds?.has(cell.column.id) ?? false}
+            isTitle={cell.column.id === labelColumnId}
             key={cell.id}
             layout={columnLayouts.get(cell.column.id)}
             rowExpanded={expanded}

@@ -40,6 +40,8 @@ export const tableMinWidthOf = (
   resizedColumnIds: readonly string[] = [],
 ) => minWidthOf(columns, (column) => isGrowColumn(column, resizedColumnIds))
 
+const isFixedColumnId = (id: string) => NON_LABEL_COLUMN_IDS.includes(id)
+
 export function DataTableColGroup({
   columns,
   resizedColumnIds = [],
@@ -47,6 +49,17 @@ export function DataTableColGroup({
   columns: readonly WidthColumn[]
   resizedColumnIds?: readonly string[]
 }>) {
+  const hasGrowColumn = columns.some((column) =>
+    isGrowColumn(column, resizedColumnIds),
+  )
+  const spreads = (column: WidthColumn) =>
+    !hasGrowColumn &&
+    !isFixedColumnId(column.id) &&
+    !resizedColumnIds.includes(column.id)
+  const spreadTotal = columns
+    .filter(spreads)
+    .reduce((total, column) => total + column.getSize(), 0)
+
   return (
     <colgroup>
       {columns.map((column) => (
@@ -55,7 +68,9 @@ export function DataTableColGroup({
           style={
             isGrowColumn(column, resizedColumnIds)
               ? undefined
-              : { width: column.getSize() }
+              : spreads(column) && spreadTotal > 0
+                ? { width: `${(column.getSize() / spreadTotal) * 100}%` }
+                : { width: column.getSize() }
           }
         />
       ))}

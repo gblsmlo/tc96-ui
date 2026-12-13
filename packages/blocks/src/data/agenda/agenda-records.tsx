@@ -1,6 +1,5 @@
 'use client'
 
-import { statusLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   CalendarEventChip,
   CalendarEventChipOpenTrigger,
@@ -11,7 +10,11 @@ import type {
   CollectionCalendarRecordProps,
   CollectionRecordProps,
 } from '@tc96/patterns/collection/parts'
-import { DataCollectionListRow } from '../shared/collection/data-collection-record-parts'
+import { statusLabels } from '@tc96/primitives/lib/vocabulary'
+import {
+  DataCollectionListField,
+  DataCollectionListRow,
+} from '../shared/collection/data-collection-record-parts'
 import {
   AgendaCancelCell,
   type AgendaCellProps,
@@ -44,9 +47,15 @@ export function AgendaListRow(
       ]}
       fields={
         <>
-          <AgendaKindCell {...props} />
-          <AgendaModalityCell {...props} />
-          <AgendaOwnerCell {...props} avatarOnly />
+          <DataCollectionListField className="w-28" columnId="kind">
+            <AgendaKindCell {...props} />
+          </DataCollectionListField>
+          <DataCollectionListField className="w-32" columnId="modality">
+            <AgendaModalityCell {...props} />
+          </DataCollectionListField>
+          <DataCollectionListField className="w-6" columnId="owner">
+            <AgendaOwnerCell {...props} avatarOnly />
+          </DataCollectionListField>
         </>
       }
       mark={

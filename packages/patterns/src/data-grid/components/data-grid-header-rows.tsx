@@ -3,7 +3,9 @@
 'use client'
 
 import type { RowData } from '@tanstack/react-table'
+import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
+import { BAR_ROW_HEIGHT_CLASS } from '../../layout-shared/lib/layout-metrics'
 import {
   type ColumnLayouts,
   type ColumnSizing,
@@ -12,8 +14,12 @@ import {
 } from '../lib/column-layout'
 import type { DataGridHeader, DataGridTable } from '../lib/data-grid-features'
 
+const EXPAND_SLOT_INSET_CLASS =
+  'ps-[calc(--spacing(1.5)+--spacing(8))] sm:ps-[calc(--spacing(1.5)+--spacing(7))]'
+
 export interface DataGridHeaderRowsProps<TData extends RowData> {
   columnLayouts: ColumnLayouts
+  expandInsetColumnId?: string
   sizing: ColumnSizing
   renderHeader: (header: DataGridHeader<TData>) => ReactNode
   table: DataGridTable<TData>
@@ -21,6 +27,7 @@ export interface DataGridHeaderRowsProps<TData extends RowData> {
 
 export function DataGridHeaderRows<TData extends RowData>({
   columnLayouts,
+  expandInsetColumnId,
   renderHeader,
   sizing,
   table,
@@ -61,7 +68,12 @@ export function DataGridHeaderRows<TData extends RowData>({
                         ? 'none'
                         : undefined
                 }
-                className="relative flex min-h-9 items-center border-e px-1.5 text-muted-foreground last:border-e-0 data-[pinned]:bg-[color-mix(in_srgb,var(--card),var(--color-black)_2%)] dark:data-[pinned]:bg-[color-mix(in_srgb,var(--card),var(--color-white)_2%)]"
+                className={cn(
+                  'relative flex items-center border-e px-1.5 text-muted-foreground last:border-e-0 data-[pinned]:bg-[color-mix(in_srgb,var(--card),var(--color-black)_2%)] dark:data-[pinned]:bg-[color-mix(in_srgb,var(--card),var(--color-white)_2%)]',
+                  BAR_ROW_HEIGHT_CLASS,
+                  header.column.id === expandInsetColumnId &&
+                    EXPAND_SLOT_INSET_CLASS,
+                )}
                 data-column-id={header.column.id}
                 data-pinned={layout?.pinned || undefined}
                 data-slot="data-grid-header-cell"

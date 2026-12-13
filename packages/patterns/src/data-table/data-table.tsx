@@ -136,9 +136,12 @@ const NO_GROUPS: readonly string[] = []
 const FALLBACK_ROW_HEIGHT_PX = 40
 
 const DENSITY_CLASS: Record<CollectionDensity, string> = {
-  comfortable: '[&_tbody_td]:h-14 [&_tbody_td]:py-1.5',
-  compact: '[&_tbody_td]:h-9 [&_tbody_td]:py-0',
-  medium: '[&_tbody_td]:h-11 [&_tbody_td]:py-1',
+  comfortable:
+    '[&_tbody_tr:not([data-slot=data-table-group-row])>td]:h-14 [&_tbody_tr:not([data-slot=data-table-group-row])>td]:py-1.5',
+  compact:
+    '[&_tbody_tr:not([data-slot=data-table-group-row])>td]:h-9 [&_tbody_tr:not([data-slot=data-table-group-row])>td]:py-0',
+  medium:
+    '[&_tbody_tr:not([data-slot=data-table-group-row])>td]:h-11 [&_tbody_tr:not([data-slot=data-table-group-row])>td]:py-1',
 }
 
 const ariaSortOf = (sorted: false | 'asc' | 'desc') =>

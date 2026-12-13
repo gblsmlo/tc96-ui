@@ -38,6 +38,13 @@ import { Button } from '@tc96/primitives/button'
 import { useCallback, useEffect, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'
+import {
+  centerXOf,
+  gapBetween,
+  heightOf,
+  startOf,
+  textStartOf,
+} from '../../test-utils/edges'
 import { sleep } from '../../test-utils/sleep'
 import { initialTasks } from '../collection/fixtures/tasks'
 import {
@@ -1040,7 +1047,11 @@ export const GroupLabelAndCountSitInTheFirstDataColumn: Story = {
     await expect(
       first.querySelector('[data-slot="data-grid-group-count"]'),
     ).toHaveTextContent('3')
-    await expect(cellOf(row, 'select')).toBeEmptyDOMElement()
+    await expect(
+      within(cellOf(row, 'select')).getByRole('button', {
+        name: 'Recolher Américas',
+      }),
+    ).toHaveAttribute('aria-expanded', 'true')
   },
 }
 
@@ -2049,5 +2060,50 @@ export const Anatomy: Story = {
         canvasElement.querySelector(`[data-slot="${slot}"]`),
       ).not.toBeNull()
     }
+  },
+}
+
+export const GroupAndHeaderLineUpWithTheTitleColumn: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <ComposedDataGrid {...dataGridControlArgs} grouped />,
+  play: async ({ canvasElement }) => {
+    const grid = within(canvasElement).getByRole('grid')
+    const header = within(grid).getAllByRole('columnheader')[1]
+    const groupRow = grid.querySelector<HTMLElement>(
+      '[data-slot="data-grid-group-row"]',
+    )
+    const row = grid.querySelector<HTMLElement>('[data-slot="data-grid-row"]')
+    const titleCell = row?.querySelectorAll('[data-slot="data-grid-cell"]')[1]
+    const label = groupRow?.querySelector('[data-slot="data-grid-group-label"]')
+    const toggle = groupRow?.querySelector('button')
+    const typeIcon = header?.querySelector(
+      '[data-slot="data-grid-column-type-icon"]',
+    )
+    const checkbox = row?.querySelector('[role="checkbox"]')
+    if (
+      !(
+        header &&
+        groupRow &&
+        titleCell &&
+        label &&
+        toggle &&
+        typeIcon &&
+        checkbox
+      )
+    )
+      throw new Error('The grouped grid did not render its parts.')
+
+    await expect(heightOf(header)).toBe(40)
+    await expect(heightOf(groupRow)).toBe(40)
+    await expect(
+      gapBetween(startOf(typeIcon), textStartOf(titleCell)),
+    ).toBeLessThanOrEqual(1)
+    await expect(
+      gapBetween(startOf(label), textStartOf(titleCell)),
+    ).toBeLessThanOrEqual(1)
+    await expect(
+      gapBetween(centerXOf(toggle), centerXOf(checkbox)),
+    ).toBeLessThanOrEqual(1)
+    await expect(getComputedStyle(titleCell).fontWeight).toBe('500')
   },
 }

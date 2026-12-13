@@ -40,6 +40,12 @@ import { Button } from '@tc96/primitives/button'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'
+import {
+  gapBetween,
+  heightOf,
+  startOf,
+  textStartOf,
+} from '../../test-utils/edges'
 import { sleep } from '../../test-utils/sleep'
 import { initialTasks, type Task } from '../collection/fixtures/tasks'
 import {
@@ -1646,5 +1652,33 @@ export const Anatomy: Story = {
         canvasElement.querySelector(`[data-slot="${slot}"]`),
       ).not.toBeNull()
     }
+  },
+}
+
+export const GroupIconAndHeaderLineUpWithTheTitleColumn: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <AccountsTable groupIcon />,
+  play: async ({ canvasElement }) => {
+    const table = within(canvasElement).getByRole('table', {
+      name: 'Contas por região',
+    })
+    const header = within(table).getByRole('columnheader', { name: 'Conta' })
+    const groupRow = table.querySelector<HTMLElement>(
+      '[data-slot="data-table-group-row"]',
+    )
+    const icon = groupRow?.querySelector('[data-slot="data-table-group-icon"]')
+    const firstCell = table.querySelector(
+      'tbody tr:not([data-slot="data-table-group-row"]) td',
+    )
+    if (!(groupRow && icon && firstCell))
+      throw new Error('The grouped table did not render its group row.')
+
+    await expect(heightOf(groupRow)).toBe(40)
+    await expect(
+      gapBetween(textStartOf(header), textStartOf(firstCell)),
+    ).toBeLessThanOrEqual(1)
+    await expect(
+      gapBetween(startOf(icon), textStartOf(firstCell)),
+    ).toBeLessThanOrEqual(1)
   },
 }

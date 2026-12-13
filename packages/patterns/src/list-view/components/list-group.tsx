@@ -1,5 +1,4 @@
 import { CaretDownIcon, CaretRightIcon, PlusIcon } from '@phosphor-icons/react'
-import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import {
   Collapsible,
@@ -11,6 +10,8 @@ import { Separator } from '@tc96/primitives/separator'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
 import { Fragment, type ReactNode, useId } from 'react'
+import { CollectionGroupLabel } from '../../layout-shared/components/collection-group-label'
+import { BAR_ROW_HEIGHT_CLASS } from '../../layout-shared/lib/layout-metrics'
 import { DEFAULT_LOADING_ROWS } from '../../layout-shared/lib/skeleton-keys'
 import type { CollectionGroup } from '../../layout-shared/types/collection-records'
 import {
@@ -124,76 +125,62 @@ export function ListGroup<TRecord>({
       >
         <div
           className={cn(
-            'sticky z-20 flex min-h-10 items-center justify-between rounded-lg bg-card px-2',
+            'sticky z-20 flex items-center justify-between rounded-lg bg-card pe-1.5',
+            BAR_ROW_HEIGHT_CLASS,
             stickyBelowHeader ? 'top-9' : 'top-0',
           )}
           data-slot="list-group-header"
         >
-          <div className="flex min-w-0 items-center gap-2">
-            <CollapsibleTrigger
-              render={
-                <Button
-                  aria-label={getGroupToggleLabel(groupLabel, collapsed)}
-                  className="-me-2 sm:-me-1"
-                  style={
-                    chevronInset
-                      ? { marginInlineStart: chevronInset }
-                      : undefined
-                  }
-                  size="icon-sm"
-                  variant="ghost"
-                />
-              }
-            >
-              {collapsed ? (
-                <CaretRightIcon aria-hidden="true" />
-              ) : (
-                <CaretDownIcon aria-hidden="true" />
-              )}
-            </CollapsibleTrigger>
-            <div
-              className="flex min-w-0 items-center gap-2 pl-2"
-              style={
-                wrapperStart === undefined
-                  ? undefined
-                  : { paddingInlineStart: Math.max(wrapperStart, 0) }
-              }
-            >
-              {hasIcon ? (
-                <span
-                  className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4"
-                  data-slot="list-group-icon"
-                >
-                  {group.icon}
-                </span>
-              ) : null}
-              <h2
-                className="truncate font-medium text-sm"
-                id={titleId}
-                style={
-                  hasIcon && iconStart !== undefined && titleStart !== undefined
-                    ? {
-                      marginInlineStart:
-                        titleStart - iconStart - GROUP_ICON_SIZE - GROUP_GAP,
-                    }
-                    : undefined
-                }
-              >
-                {renderGroupTitle?.(group) ?? group.label}
-              </h2>
-            </div>
-            <Badge
-              className="shrink-0 tabular-nums"
-              data-slot="list-group-count"
-              variant="secondary"
-            >
-              {loading ? (
+          <CollectionGroupLabel
+            bodyStyle={
+              wrapperStart === undefined
+                ? undefined
+                : { paddingInlineStart: Math.max(wrapperStart, 0) }
+            }
+            count={
+              loading ? (
                 <Skeleton aria-hidden="true" className="h-4 w-3" />
               ) : (
                 group.count
-              )}
-            </Badge>
-          </div>
+              )
+            }
+            icon={hasIcon ? group.icon : undefined}
+            label={renderGroupTitle?.(group) ?? group.label}
+            labelAs="h2"
+            labelId={titleId}
+            labelStyle={
+              hasIcon && iconStart !== undefined && titleStart !== undefined
+                ? {
+                    marginInlineStart:
+                      titleStart - iconStart - GROUP_ICON_SIZE - GROUP_GAP,
+                  }
+                : undefined
+            }
+            slot="list-group"
+            toggle={
+              <CollapsibleTrigger
+                render={
+                  <Button
+                    aria-label={getGroupToggleLabel(groupLabel, collapsed)}
+                    className="-me-2 sm:-me-1"
+                    style={
+                      chevronInset
+                        ? { marginInlineStart: chevronInset }
+                        : undefined
+                    }
+                    size="icon-sm"
+                    variant="ghost"
+                  />
+                }
+              >
+                {collapsed ? (
+                  <CaretRightIcon aria-hidden="true" />
+                ) : (
+                  <CaretDownIcon aria-hidden="true" />
+                )}
+              </CollapsibleTrigger>
+            }
+          />
           {actions?.onRecordAdd ? (
             <Button
               aria-label={actions.addLabel ?? `Add item to ${groupLabel}`}
