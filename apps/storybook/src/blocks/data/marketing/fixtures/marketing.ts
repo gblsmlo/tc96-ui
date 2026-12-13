@@ -2,7 +2,7 @@ import type {
   MarketingCampaign,
   MarketingChannel,
   MarketingStatus,
-} from '@tc96/ui/blocks/data/marketing'
+} from '@tc96/blocks/data/marketing'
 
 const trendOf = (seed: number, slope: number) =>
   Array.from({ length: 14 }, (_, index) =>

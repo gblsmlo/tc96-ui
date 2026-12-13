@@ -59,7 +59,7 @@ inputs: ../design.md (section 9.2); tasks/0004 (the dialog contexts and the two 
     - Layouts: Adicionar opens "Nova despesa", "Registrar alvará" and "Novo lançamento" respectively, and Cancelar closes it.
   - **Acceptance:**
     - The stories of blocks 1 to 3 are not edited unless the owner answers G9 otherwise.
-    - No story imports a block from another block's folder except through `@tc96/ui/blocks/...` public paths (stories may compose blocks; blocks may not).
+    - No story imports a block from another block's folder except through `@tc96/blocks/...` public paths (stories may compose blocks; blocks may not).
   - **Evidence:**
 
     | Command | Expected reading |

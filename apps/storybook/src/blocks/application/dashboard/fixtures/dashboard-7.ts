@@ -9,7 +9,7 @@ import type {
   Dashboard7Entry,
   Dashboard7Indicators,
   Dashboard7Receivables,
-} from '@tc96/ui/blocks/application/dashboard/dashboard-7'
+} from '@tc96/blocks/application/dashboard/dashboard-7'
 
 export const financePeriodOptions = [
   { label: 'Este ano', value: 'year' },

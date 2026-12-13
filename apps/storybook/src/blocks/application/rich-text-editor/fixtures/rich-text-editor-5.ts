@@ -1,9 +1,9 @@
 import type {
   RichTextEditor5PlanEvent,
   RichTextEditor5Planner,
-} from '@tc96/ui/blocks/application/rich-text-editor/rich-text-editor-5'
-import { formatDate } from '@tc96/ui/helpers/date'
-import type { RichTextValue } from '@tc96/ui/patterns/rich-text-editor'
+} from '@tc96/blocks/application/rich-text-editor/rich-text-editor-5'
+import { formatDate } from '@tc96/core/helpers/date'
+import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
 
 export const rolloutAuthor = { id: 'ana', name: 'Ana Souza' }
 

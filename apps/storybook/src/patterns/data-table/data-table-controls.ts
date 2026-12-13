@@ -1,5 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
-import type { CollectionDensity } from '@tc96/ui/patterns'
+import type { CollectionDensity } from '@tc96/patterns'
 
 export const dataTableDensities: CollectionDensity[] = [
   'compact',

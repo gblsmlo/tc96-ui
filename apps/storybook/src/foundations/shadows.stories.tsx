@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Card, CardHeader, CardTitle } from '@tc96/ui/card'
+import { Card, CardHeader, CardTitle } from '@tc96/primitives/card'
 import type { CSSProperties } from 'react'
 import { expect, within } from 'storybook/test'
 import { resolvedStyle, Shape, ShapeGrid } from './theme-shapes.tsx'

@@ -6,7 +6,7 @@ import type {
   ProjectsQueueView,
   ProjectsQueueViewCounts,
   ProjectsTask,
-} from '@tc96/ui/blocks/data/projects'
+} from '@tc96/blocks/data/projects'
 
 const person = (id: string, label: string): ProjectsPerson => ({
   id,

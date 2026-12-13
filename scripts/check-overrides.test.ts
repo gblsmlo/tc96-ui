@@ -75,7 +75,7 @@ test('checks styled COSS components, following local and imported constants', as
   expect(
     await overrides({
       'src/shared.ts': "export const pill = 'h-6 rounded-full'\n",
-      'src/a.tsx': `import { Button } from '@tc96/ui/button'
+      'src/a.tsx': `import { Button } from '@tc96/primitives/button'
 import { pill } from './shared'
 const muted = 'text-muted-foreground'
 export const A = () => <>
@@ -91,7 +91,7 @@ export const A = () => <>
 test('ignores unstyled COSS parts and the own markup of the pattern', async () => {
   expect(
     await overrides({
-      'src/a.tsx': `import { MenuTrigger } from '@tc96/ui/menu'
+      'src/a.tsx': `import { MenuTrigger } from '@tc96/primitives/menu'
 export const A = () => <>
   <MenuTrigger className="rounded-sm hover:bg-accent" />
   <div className="rounded-full bg-muted" />
@@ -104,7 +104,7 @@ export const A = () => <>
 test('flags the style of another COSS component', async () => {
   expect(
     await overrides({
-      'src/a.tsx': `import { Button, buttonVariants } from '@tc96/ui/button'
+      'src/a.tsx': `import { Button, buttonVariants } from '@tc96/primitives/button'
 export const A = () => <Button className={buttonVariants()} />
 `,
     }),

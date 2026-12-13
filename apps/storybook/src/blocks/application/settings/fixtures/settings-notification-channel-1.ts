@@ -2,7 +2,7 @@ import type {
   SettingsNotificationChannel1Category,
   SettingsNotificationChannel1Channel,
   SettingsNotificationChannel1Matrix,
-} from '@tc96/ui/blocks/application/settings/notification-channel/settings-notification-channel-1'
+} from '@tc96/blocks/application/settings/notification-channel/settings-notification-channel-1'
 
 export const settingsNotificationChannel1Channels: SettingsNotificationChannel1Channel[] =
   [

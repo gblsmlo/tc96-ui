@@ -1,4 +1,4 @@
-import { defineRecordGroup, type RecordGroupValue } from '@tc96/ui/patterns'
+import { defineRecordGroup, type RecordGroupValue } from '@tc96/patterns'
 
 export const fieldsSchema = defineRecordGroup({
   display: 'fields',

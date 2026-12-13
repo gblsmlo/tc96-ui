@@ -14,9 +14,9 @@ import {
   statusAppearance,
   statusCategories,
   statusLabels,
-} from '@tc96/ui/lib/vocabulary'
-import type { ViewSettingsMode, ViewSettingsOption } from '@tc96/ui/patterns'
-import { PropertyMetaIcon } from '@tc96/ui/property-meta'
+} from '@tc96/primitives/lib/vocabulary'
+import type { ViewSettingsMode, ViewSettingsOption } from '@tc96/patterns'
+import { PropertyMetaIcon } from '@tc96/primitives/property-meta'
 
 export type ViewLayout = 'datagrid' | 'kanban' | 'list'
 

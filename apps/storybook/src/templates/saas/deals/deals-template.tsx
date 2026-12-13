@@ -2,28 +2,28 @@ import { PlusIcon } from '@phosphor-icons/react'
 import {
   RecordDialog3,
   type RecordDialog3Props,
-} from '@tc96/ui/blocks/application/record-dialog/record-dialog-3'
+} from '@tc96/blocks/application/record-dialog/record-dialog-3'
 import {
   RecordPreview1,
   type RecordPreview1Props,
   type TaskRecordPreviewSchema,
   taskRecordPreviewSchema,
-} from '@tc96/ui/blocks/application/record-preview/record-preview-1'
+} from '@tc96/blocks/application/record-preview/record-preview-1'
 import {
   AppShellInsetSidebar,
   type AppShellInsetSidebarProps,
   type ShellBreadcrumbItem,
   type ShellNavGroup,
-} from '@tc96/ui/blocks/application/shell/app-shell-inset-sidebar'
+} from '@tc96/blocks/application/shell/app-shell-inset-sidebar'
 import {
   Crm,
   type CrmLeadsProps,
   crmLeadsDefinition,
-} from '@tc96/ui/blocks/data/crm'
-import { Button } from '@tc96/ui/button'
-import { PageMain, type RecordPreviewValue } from '@tc96/ui/patterns'
-import { Stack } from '@tc96/ui/stack'
-import { Text } from '@tc96/ui/text'
+} from '@tc96/blocks/data/crm'
+import { Button } from '@tc96/primitives/button'
+import { PageMain, type RecordPreviewValue } from '@tc96/patterns'
+import { Stack } from '@tc96/primitives/stack'
+import { Text } from '@tc96/primitives/text'
 import { useState } from 'react'
 
 const navigation: ShellNavGroup[] = [

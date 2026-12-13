@@ -1,4 +1,4 @@
-import type { PropertyOption } from '@tc96/ui/patterns'
+import type { PropertyOption } from '@tc96/patterns'
 
 export const tagOptions: PropertyOption[] = [
   { label: 'Documentos', value: 'documents' },

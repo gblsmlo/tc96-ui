@@ -10,19 +10,19 @@ import {
   UsersIcon,
   WarningOctagonIcon,
 } from '@phosphor-icons/react'
-import { Badge } from '@tc96/ui/badge'
+import { Badge } from '@tc96/primitives/badge'
 import {
   AppShellInsetSidebar,
   type AppShellInsetSidebarProps,
   type ShellBreadcrumbItem,
   type ShellNavGroup,
-} from '@tc96/ui/blocks/application/shell/app-shell-inset-sidebar'
-import { Inbox, type InboxProps } from '@tc96/ui/blocks/data/inbox'
-import { Grid } from '@tc96/ui/grid'
-import { formatAmount } from '@tc96/ui/helpers/format'
-import { IconFrame } from '@tc96/ui/icon-frame'
-import { MetricWidget, PageMain } from '@tc96/ui/patterns'
-import { trendDirection } from '@tc96/ui/patterns/widgets/shared/trend-indicator'
+} from '@tc96/blocks/application/shell/app-shell-inset-sidebar'
+import { Inbox, type InboxProps } from '@tc96/blocks/data/inbox'
+import { Grid } from '@tc96/primitives/grid'
+import { formatAmount } from '@tc96/core/helpers/format'
+import { IconFrame } from '@tc96/primitives/icon-frame'
+import { MetricWidget, PageMain } from '@tc96/patterns'
+import { trendDirection } from '@tc96/patterns/widgets/shared/trend-indicator'
 import type { ReactNode } from 'react'
 
 const navigation: ShellNavGroup[] = [

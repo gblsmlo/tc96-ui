@@ -19,7 +19,7 @@ import type { Decorator } from '@storybook/react-vite'
 import type {
   ViewSettingsFilter,
   ViewSettingsFilterValues,
-} from '@tc96/ui/blocks/application/view-settings/view-settings-1'
+} from '@tc96/blocks/application/view-settings/view-settings-1'
 import {
   priorityAppearance,
   priorityLabels,
@@ -27,9 +27,9 @@ import {
   propertyLabels,
   statusAppearance,
   statusLabels,
-} from '@tc96/ui/lib/vocabulary'
-import { CollectionToolbar } from '@tc96/ui/patterns'
-import { type PropertyMeta, PropertyMetaIcon } from '@tc96/ui/property-meta'
+} from '@tc96/primitives/lib/vocabulary'
+import { CollectionToolbar } from '@tc96/patterns'
+import { type PropertyMeta, PropertyMetaIcon } from '@tc96/primitives/property-meta'
 
 const options = (...labels: string[]) =>
   labels.map((label) => ({ label, value: label }))

@@ -15,12 +15,12 @@ import {
   AlertDialogPopup,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@tc96/ui/alert-dialog'
-import { Button } from '@tc96/ui/button'
-import { Checkbox } from '@tc96/ui/checkbox'
-import { Field, FieldError, FieldLabel } from '@tc96/ui/field'
-import { Input } from '@tc96/ui/input'
-import { Kbd } from '@tc96/ui/kbd'
+} from '@tc96/primitives/alert-dialog'
+import { Button } from '@tc96/primitives/button'
+import { Checkbox } from '@tc96/primitives/checkbox'
+import { Field, FieldError, FieldLabel } from '@tc96/primitives/field'
+import { Input } from '@tc96/primitives/input'
+import { Kbd } from '@tc96/primitives/kbd'
 import {
   RecordGroup,
   RecordGroupAction,
@@ -29,15 +29,15 @@ import {
   WizardFooter,
   WizardNext,
   WizardPrevious,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import {
   Select,
   SelectItem,
   SelectPopup,
   SelectTrigger,
   SelectValue,
-} from '@tc96/ui/select'
-import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/toggle-group'
+} from '@tc96/primitives/select'
+import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import {
   type FormEvent,
   type KeyboardEvent,

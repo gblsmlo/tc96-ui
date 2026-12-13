@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ChatTypingIndicator } from '@tc96/ui/chat/chat-typing-indicator'
+import { ChatTypingIndicator } from '@tc96/primitives/chat/chat-typing-indicator'
 import { expect, waitFor } from 'storybook/test'
 
 const meta = {

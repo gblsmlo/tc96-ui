@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ChatDatePill } from '@tc96/ui/chat/chat-date-pill'
-import { ChatUnreadDivider } from '@tc96/ui/chat/chat-unread-divider'
+import { ChatDatePill } from '@tc96/primitives/chat/chat-date-pill'
+import { ChatUnreadDivider } from '@tc96/primitives/chat/chat-unread-divider'
 import { expect } from 'storybook/test'
 
 const meta = {

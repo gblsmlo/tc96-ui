@@ -1,4 +1,4 @@
-import type { FinancePerson } from '@tc96/ui/blocks/data/finance'
+import type { FinancePerson } from '@tc96/blocks/data/finance'
 
 export const financeOwners: FinancePerson[] = [
   { id: 'beatriz', label: 'Beatriz Nogueira' },

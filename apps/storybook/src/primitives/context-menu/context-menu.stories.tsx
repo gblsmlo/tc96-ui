@@ -16,7 +16,7 @@ import {
   ContextMenuSubPopup,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from '@tc96/ui/context-menu'
+} from '@tc96/primitives/context-menu'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
   ComposedContextMenu,

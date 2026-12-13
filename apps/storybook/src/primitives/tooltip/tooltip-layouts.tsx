@@ -4,8 +4,8 @@ import {
   TextAlignLeftIcon,
   TextAlignRightIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { Kbd } from '@tc96/ui/kbd'
+import { Button } from '@tc96/primitives/button'
+import { Kbd } from '@tc96/primitives/kbd'
 import {
   Tooltip,
   TooltipCreateHandle,
@@ -13,7 +13,7 @@ import {
   type TooltipPrimitive,
   TooltipProvider,
   TooltipTrigger,
-} from '@tc96/ui/tooltip'
+} from '@tc96/primitives/tooltip'
 import { useState } from 'react'
 
 interface TooltipControls {

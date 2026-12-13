@@ -10,7 +10,7 @@ import {
 import type {
   Navbar12Cta,
   Navbar12Item,
-} from '@tc96/ui/blocks/application/navbar/navbar-12'
+} from '@tc96/blocks/application/navbar/navbar-12'
 
 export const name = 'Aurora'
 

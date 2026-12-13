@@ -4,16 +4,16 @@ import {
   type RecordDialog1Type,
   type RecordDialog1Values,
   recordDialog1SlotFromCalendar,
-} from '@tc96/ui/blocks/application/record-dialog/record-dialog-1'
+} from '@tc96/blocks/application/record-dialog/record-dialog-1'
 import type {
   AgendaEntry,
   AgendaModality,
   AgendaPerson,
   AgendaReschedule,
   AgendaSlot,
-} from '@tc96/ui/blocks/data/agenda'
-import { parseCalendarDateKey } from '@tc96/ui/helpers/calendar-date'
-import { toZonedDateTime } from '@tc96/ui/helpers/zoned-date-time'
+} from '@tc96/blocks/data/agenda'
+import { parseCalendarDateKey } from '@tc96/core/helpers/calendar-date'
+import { toZonedDateTime } from '@tc96/core/helpers/zoned-date-time'
 
 export const agendaLatency = { load: 400, save: 500 }
 

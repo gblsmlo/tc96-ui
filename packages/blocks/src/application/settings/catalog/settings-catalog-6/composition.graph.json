@@ -1,0 +1,103 @@
+{
+  "block": "application/settings/catalog/settings-catalog-6",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "SettingsCatalog6",
+      "from": "@tc96/blocks/application/settings/catalog/settings-catalog-6"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "SettingsCollapsed",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/primitives/switch"
+    },
+    {
+      "id": "SettingsFields",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsSectionHeader",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsCollapsed",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsCollapsed",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsCatalog6",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Switch",
+      "slot": "endSlot",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "IconFrame",
+      "slot": "startSlot",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsFields",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-settings-catalog--next-actions"
+}

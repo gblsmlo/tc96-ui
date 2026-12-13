@@ -1,10 +1,10 @@
 # 0010. O tc96 instala no layout do tc96-mono, pelo CLI `@tc96/cli`
 
-- **Status:** Draft (decisão do dono na conversa de 2026-11-24; o texto espera a revisão dele)
+- **Status:** Draft (decisão do dono na conversa de 2026-11-24; o texto espera a revisão dele). O pacote único descrito aqui foi substituído pelo ADR-0015; o nome do CLI continua.
 - **Date:** 2026-11-24
 - **Origin:** pedido do dono em 2026-11-24: o repositório passa de tc96-parttens para tc96-ui, a UI fica no pacote `@tc96/ui` dos repositórios consumidores, com o tc96-mono como referência de estrutura e padrão, e o CLI cria o `components.json` para que o destino possa mudar
 - **Supersedes:** none
-- **Amends:** [ADR 0007](0007-single-ui-package.md): o pacote único continua, agora com o nome `@tc96/ui`, as camadas em `src/{components,hooks,lib,helpers,patterns,blocks}` e o `cn` no `@tc96/utils`
+- **Amends:** [ADR 0007](0007-single-ui-package.md): o nome do pacote passou a `@tc96/ui` e o CLI a `@tc96/cli`. O pacote único em si foi substituído pelo ADR 0015.
 
 ## Context
 
@@ -19,7 +19,7 @@
 
 ## Decision
 
-Vamos instalar no layout do tc96-mono por padrão e publicar o CLI como `@tc96/cli` (comando `tc96`). `tc96 init` grava o `components.json` desse layout quando ele falta e acrescenta ao `packages/ui/package.json` os `exports` de camada ausentes; `tc96 add` resolve cada alias pelo `tsconfig` ou, sem entrada, pelos `exports` do pacote do workspace. O repo passa a ter o mesmo layout e os mesmos imports que o consumidor recebe.
+Vamos publicar o CLI como `@tc96/cli` (comando `tc96`). `tc96 init` grava o `components.json` quando ele falta. `tc96 add` resolve cada alias pelo `tsconfig` ou, sem entrada, pelos `exports` do pacote do workspace. O pacote único com as camadas dentro de `packages/ui` foi substituído pelo ADR 0015: o init cria core, primitives, patterns e blocks, e o repo usa os mesmos imports que o consumidor recebe.
 
 **Axis that decided it:** boundary
 
@@ -31,8 +31,8 @@ Vamos instalar no layout do tc96-mono por padrão e publicar o CLI como `@tc96/c
 
 ## Consequences
 
-- Os imports do repo são `@tc96/ui/<componente>`, `@tc96/ui/hooks/*`, `@tc96/ui/lib/*`, `@tc96/ui/helpers/*`, `@tc96/ui/patterns` e `@tc96/ui/blocks/*`, iguais aos do consumidor.
-- Os caminhos dos itens do registry passam a ser relativos a `packages/ui/src` (`patterns/...`), e a chave do agregado na baseline da API pública passa de `parttens` para `patterns`.
+- Os imports do repo são `@tc96/primitives/<componente>`, `@tc96/primitives/hooks/*`, `@tc96/primitives/lib/*`, `@tc96/core/helpers/*`, `@tc96/patterns` e `@tc96/blocks/*`, iguais aos do consumidor.
+- O registry continua lendo o fonte por `packages/ui/src`, agora symlinks para os quatro pacotes, e a chave do agregado na baseline da API pública passa de `parttens` para `patterns`.
 - O CLI ganha os aliases `hooks` e `lib`; sem eles, hooks e lib continuam dentro do diretório de `ui`, como antes.
 - Um componente de pasta instalado pelo CLI ganha um export próprio no pacote, porque `./*` só alcança `*.tsx`.
 - O `@tc96/parttens` no npm fica na 0.26.0 e precisa de `npm deprecate` apontando para `@tc96/cli`.

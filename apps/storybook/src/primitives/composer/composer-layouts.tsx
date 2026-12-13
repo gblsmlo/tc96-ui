@@ -5,7 +5,7 @@ import {
   UserIcon,
   UsersThreeIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Composer,
   ComposerActionGroup,
@@ -26,7 +26,7 @@ import {
   type ComposerTrigger,
   type ComposerValue,
   useComposerContext,
-} from '@tc96/ui/composer'
+} from '@tc96/primitives/composer'
 import { sampleTriggers, textDraft } from './composer-data.ts'
 
 export type ComposerInputName = 'contenteditable' | 'textarea'

@@ -3,8 +3,8 @@ import {
   Inbox,
   type InboxProps,
   inboxDefinition,
-} from '@tc96/ui/blocks/data/inbox'
-import { defineCollection } from '@tc96/ui/patterns/collection/core'
+} from '@tc96/blocks/data/inbox'
+import { defineCollection } from '@tc96/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import {
@@ -30,8 +30,8 @@ const meta = {
     docs: {
       usage: `
 import { ScalesIcon } from '@phosphor-icons/react'
-import { Inbox, inboxParts, inboxDefinition } from '@tc96/ui/blocks/data/inbox'
-import { extendCollection, defineCollectionParts } from '@tc96/ui/patterns/collection/index'
+import { Inbox, inboxParts, inboxDefinition } from '@tc96/blocks/data/inbox'
+import { extendCollection, defineCollectionParts } from '@tc96/patterns/collection/index'
 
 const view = extendCollection(inboxDefinition, {
   change: {

@@ -6,7 +6,7 @@ import {
   financeRecordGroupSchema,
   leadRecordGroupSchema,
   RecordGroup2,
-} from '@tc96/ui/blocks/application/record-group/record-group-2'
+} from '@tc96/blocks/application/record-group/record-group-2'
 import { fn } from 'storybook/test'
 import {
   recordGroupArgs,

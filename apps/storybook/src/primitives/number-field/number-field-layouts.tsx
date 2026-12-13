@@ -1,7 +1,7 @@
-import { Button } from '@tc96/ui/button'
-import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/ui/field'
-import { Form } from '@tc96/ui/form'
-import { Label } from '@tc96/ui/label'
+import { Button } from '@tc96/primitives/button'
+import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/primitives/field'
+import { Form } from '@tc96/primitives/form'
+import { Label } from '@tc96/primitives/label'
 import {
   NumberField,
   NumberFieldDecrement,
@@ -9,7 +9,7 @@ import {
   NumberFieldIncrement,
   NumberFieldInput,
   NumberFieldScrubArea,
-} from '@tc96/ui/number-field'
+} from '@tc96/primitives/number-field'
 import { type ComponentProps, useId } from 'react'
 import type { NumberFieldSizeName } from './number-field-variants.ts'
 

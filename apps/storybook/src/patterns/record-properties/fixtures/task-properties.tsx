@@ -2,12 +2,12 @@ import {
   priorityLabels,
   propertyLabels,
   statusLabels,
-} from '@tc96/ui/lib/vocabulary'
+} from '@tc96/primitives/lib/vocabulary'
 import {
   defineRecordProperties,
   type RecordPropertiesValue,
-} from '@tc96/ui/patterns/properties/core'
-import type { PersonPropertyOption } from '@tc96/ui/patterns/properties/display/person/person-property'
+} from '@tc96/patterns/properties/core'
+import type { PersonPropertyOption } from '@tc96/patterns/properties/display/person/person-property'
 import { useEffect, useState } from 'react'
 
 export const taskPropertiesSchema = defineRecordProperties({

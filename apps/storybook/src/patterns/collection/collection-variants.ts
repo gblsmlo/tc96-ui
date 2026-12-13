@@ -1,5 +1,5 @@
-import type { CollectionLayout } from '@tc96/ui/patterns'
-import type { CollectionFrameHeight } from '@tc96/ui/patterns/collection/composition/collection-frame'
+import type { CollectionLayout } from '@tc96/patterns'
+import type { CollectionFrameHeight } from '@tc96/patterns/collection/composition/collection-frame'
 
 export const collectionLayouts = [
   'datatable',

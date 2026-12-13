@@ -1,4 +1,4 @@
-import type { ViewSwitcherMenuProps } from '@tc96/ui/patterns'
+import type { ViewSwitcherMenuProps } from '@tc96/patterns'
 
 export type SwitcherVariantName = NonNullable<ViewSwitcherMenuProps['variant']>
 

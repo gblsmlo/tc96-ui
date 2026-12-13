@@ -1,4 +1,4 @@
-import { TagsProperty, type TagsPropertyProps } from '@tc96/ui/patterns'
+import { TagsProperty, type TagsPropertyProps } from '@tc96/patterns'
 import { useState } from 'react'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import type { TagsControls } from './tags-controls.ts'

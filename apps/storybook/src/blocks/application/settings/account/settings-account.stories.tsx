@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SettingsAccount1 } from '@tc96/ui/blocks/application/settings/account/settings-account-1'
-import { SettingsAccount2 } from '@tc96/ui/blocks/application/settings/account/settings-account-2'
-import { SettingsAccount3 } from '@tc96/ui/blocks/application/settings/account/settings-account-3'
-import { SettingsAccount4 } from '@tc96/ui/blocks/application/settings/account/settings-account-4'
+import { SettingsAccount1 } from '@tc96/blocks/application/settings/account/settings-account-1'
+import { SettingsAccount2 } from '@tc96/blocks/application/settings/account/settings-account-2'
+import { SettingsAccount3 } from '@tc96/blocks/application/settings/account/settings-account-3'
+import { SettingsAccount4 } from '@tc96/blocks/application/settings/account/settings-account-4'
 import { fn } from 'storybook/test'
 import { settingsAccount1Profile } from '../fixtures/settings-account-1.ts'
 import {

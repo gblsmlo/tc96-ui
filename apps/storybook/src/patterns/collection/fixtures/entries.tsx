@@ -8,10 +8,10 @@ import {
   TrashIcon,
   TrayIcon,
 } from '@phosphor-icons/react'
-import { Badge } from '@tc96/ui/badge'
-import type { CalendarDate } from '@tc96/ui/helpers/calendar-date'
-import { formatDate } from '@tc96/ui/helpers/date'
-import { emptyValueLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
+import { Badge } from '@tc96/primitives/badge'
+import type { CalendarDate } from '@tc96/core/helpers/calendar-date'
+import { formatDate } from '@tc96/core/helpers/date'
+import { emptyValueLabels, propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   CalendarEventChip,
   CalendarEventChipOpenTrigger,
@@ -44,9 +44,9 @@ import {
   ListRowTitle,
   ListRowTrailing,
   toZonedDateTime,
-} from '@tc96/ui/patterns'
-import { Text } from '@tc96/ui/text'
-import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/toggle-group'
+} from '@tc96/patterns'
+import { Text } from '@tc96/primitives/text'
+import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import { type ReactNode, useState } from 'react'
 
 type Area = 'finance' | 'legal' | 'sales'

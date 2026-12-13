@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
-import { Checkbox } from '@tc96/ui/checkbox'
-import { CheckboxGroup } from '@tc96/ui/checkbox-group'
-import { Form } from '@tc96/ui/form'
+import { Button } from '@tc96/primitives/button'
+import { Checkbox } from '@tc96/primitives/checkbox'
+import { CheckboxGroup } from '@tc96/primitives/checkbox-group'
+import { Form } from '@tc96/primitives/form'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import {
   ComposedCheckboxGroup,

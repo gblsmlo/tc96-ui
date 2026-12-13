@@ -8,22 +8,24 @@ import { files } from './files'
 const allowed: Record<string, string[]> = {
   utils: [],
   helpers: [],
-  ui: ['utils'],
-  patterns: ['ui', 'utils', 'helpers'],
-  blocks: ['patterns', 'ui', 'utils', 'helpers'],
+  core: [],
+  ui: ['utils', 'core'],
+  patterns: ['ui', 'utils', 'helpers', 'core'],
+  blocks: ['patterns', 'ui', 'utils', 'helpers', 'core'],
   themes: [],
   registry: ['themes'],
 }
 const layerRoots: Record<string, string[]> = {
   utils: ['packages/utils/src'],
-  helpers: ['packages/ui/src/helpers'],
+  helpers: ['packages/core/src/helpers'],
+  core: ['packages/core/src'],
   ui: [
-    'packages/ui/src/components',
-    'packages/ui/src/hooks',
-    'packages/ui/src/lib',
+    'packages/primitives/src/components',
+    'packages/primitives/src/hooks',
+    'packages/primitives/src/lib',
   ],
-  patterns: ['packages/ui/src/patterns'],
-  blocks: ['packages/ui/src/blocks'],
+  patterns: ['packages/patterns/src'],
+  blocks: ['packages/blocks/src'],
   themes: ['packages/themes/src', 'packages/themes/scripts'],
   registry: ['packages/registry/src'],
 }
@@ -36,6 +38,11 @@ function layerOfSpecifier(specifier: string) {
   const [, scope, rest = ''] =
     specifier.match(/^@tc96\/([^/]+)(?:\/(.*))?$/) ?? []
   if (!scope) return undefined
+  if (scope === 'core')
+    return rest.split('/')[0] === 'helpers' ? 'helpers' : 'core'
+  if (scope === 'primitives') return 'ui'
+  if (scope === 'patterns') return 'patterns'
+  if (scope === 'blocks') return 'blocks'
   if (scope !== 'ui') return scope
   const segment = rest.split('/')[0]
   return segment === 'patterns' || segment === 'blocks' || segment === 'helpers'
@@ -53,11 +60,11 @@ const flatBlockCategories = new Set(['auth'])
 function isSingleBlockGroup(category: string, group: string) {
   return (
     group !== 'shared' &&
-    existsSync(`packages/ui/src/blocks/${category}/${group}/index.ts`)
+    existsSync(`packages/blocks/src/${category}/${group}/index.ts`)
   )
 }
 function blockFolder(file: string) {
-  const prefix = 'packages/ui/src/blocks/'
+  const prefix = 'packages/blocks/src/'
   if (!file.startsWith(prefix)) return undefined
   const segments = file.slice(prefix.length).split('/')
   if (
@@ -72,7 +79,7 @@ function blockFolder(file: string) {
 }
 function categorySharedOf(file: string) {
   const [category, folder] = file
-    .slice('packages/ui/src/blocks/'.length)
+    .slice('packages/blocks/src/'.length)
     .split('/')
   return folder === 'shared' && !flatBlockCategories.has(category)
     ? category
@@ -95,6 +102,7 @@ for (const [owner, roots] of Object.entries(layerRoots)) {
   ).flat()
   for (const file of owned) {
     if (!/\.(ts|tsx)$/.test(file) || file.endsWith('.d.ts')) continue
+    if (layerOfFile(file) !== owner) continue
     const source = await readFile(file, 'utf8')
     const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true)
     const imports = ast.statements.flatMap((statement) => {
@@ -115,12 +123,14 @@ for (const [owner, roots] of Object.entries(layerRoots)) {
       if (crosses(dependency))
         violations.push(`${file}: ${owner} cannot depend on ${dependency}`)
       if (dependency === 'ui') {
-        const module = specifier.match(/^@tc96\/ui\/(.+)$/)?.[1]
+        const module =
+          specifier.match(/^@tc96\/ui\/(.+)$/)?.[1] ??
+          specifier.match(/^@tc96\/primitives\/(.+)$/)?.[1]
         if (!module || !cossModules.has(module))
           violations.push(`${file}: ${specifier} is not in the ui manifest`)
       }
       if (
-        (owner === 'utils' || owner === 'helpers') &&
+        (owner === 'utils' || owner === 'helpers' || owner === 'core') &&
         /^(react|@base-ui)/.test(specifier)
       ) {
         violations.push(`${file}: ${owner} cannot depend on React or UI`)
@@ -153,7 +163,9 @@ for (const [owner, roots] of Object.entries(layerRoots)) {
     }
     graph.set(file, edges)
     if (owner === 'patterns' && file.includes('/components/ui/')) {
-      violations.push(`${file}: UI must live in packages/ui/src/components`)
+      violations.push(
+        `${file}: UI must live in packages/primitives/src/components`,
+      )
     }
   }
 }

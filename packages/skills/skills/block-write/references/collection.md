@@ -13,7 +13,7 @@ The consumer's work is the link between that state and its data. It is written o
 - Filtering, sorting, grouping order and paging happen in the server query built from `state`. The consumer never filters or sorts the records in the browser to make up for the block.
 - One domain per screen. A variation is a different definition, never a copy of the block.
 - To change an installed domain, call `extendCollection(view, { change, remove, add })` at render time and pass the result as `definition`. Do not edit the copied `<domain>-definition.ts`. `change` and `remove` take ids that exist; `add` takes a new id. A column added this way needs its field on the record and its cell in the parts map; an action added this way needs its handler in `actions`. A new toolbar control goes in `parts.slots`, and a different screen is another definition.
-- The definition has no React. A server route, a URL validator and `bun test` import it from `<domain>-definition.ts` (`@tc96/ui/blocks/*-definition`) without rendering.
+- The definition has no React. A server route, a URL validator and `bun test` import it from `<domain>-definition.ts` (`@tc96/blocks/*-definition`) without rendering.
 - Preferences ("Salvar preferência") and saved views go through one consumer service keyed by user, workspace and screen, never code per screen.
 - Selection (`selectedIds`) and collapsed groups (`collapsedGroupIds`) are in `state`; a screen reads them from there, never from its own `useState`.
 - The screen's load states (`pending`, `error`, retry, empty) follow template-assembly; `Collection` takes `pending`, `error` and `filtered`, and reports `retry` through `onAction`.
@@ -52,7 +52,7 @@ The ids, sizes, filters, sorts, actions, labels and texts are data in `<domain>-
 import {
   collectionType,
   defineCollection,
-} from '@tc96/ui/patterns/collection/core'
+} from '@tc96/patterns/collection/core'
 
 export const inventoryDefinition = defineCollection({
   key: 'inventory',
@@ -73,7 +73,7 @@ export const inventoryDefinition = defineCollection({
 The parts map holds what is React, keyed by the same ids and checked against the definition by type, so a missing or renamed cell does not compile:
 
 ```ts
-import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
+import { defineCollectionParts } from '@tc96/patterns/collection/parts'
 
 export const inventoryParts = defineCollectionParts<typeof inventoryDefinition>(
   inventoryDefinition,

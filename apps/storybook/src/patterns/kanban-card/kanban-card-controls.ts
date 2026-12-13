@@ -1,4 +1,4 @@
-import type { KanbanCardDisplay } from '@tc96/ui/patterns'
+import type { KanbanCardDisplay } from '@tc96/patterns'
 
 export interface KanbanCardControls {
   description: boolean

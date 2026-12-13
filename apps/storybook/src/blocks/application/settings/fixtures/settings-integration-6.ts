@@ -1,4 +1,4 @@
-import type { SettingsIntegration6App } from '@tc96/ui/blocks/application/settings/integration/settings-integration-6'
+import type { SettingsIntegration6App } from '@tc96/blocks/application/settings/integration/settings-integration-6'
 import googleLogo from '@thesvg/icons/google'
 import linearLogo from '@thesvg/icons/linear'
 import notionLogo from '@thesvg/icons/notion'

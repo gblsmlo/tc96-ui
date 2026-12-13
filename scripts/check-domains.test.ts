@@ -11,7 +11,7 @@ import {
 
 const uiRoot = 'packages/ui/src'
 
-const definition = `import { defineCollection } from '@tc96/ui/patterns/collection/core'
+const definition = `import { defineCollection } from '@tc96/patterns/collection/core'
 
 export const sampleDefinition = defineCollection({
   key: 'sample',
@@ -22,7 +22,7 @@ export const sampleDefinition = defineCollection({
 } as never)
 `
 
-const parts = `import { defineCollectionParts } from '@tc96/ui/patterns/collection/parts'
+const parts = `import { defineCollectionParts } from '@tc96/patterns/collection/parts'
 import { sampleDefinition } from './sample-definition'
 
 const Cell = () => null
@@ -34,7 +34,7 @@ export const sampleParts = defineCollectionParts(sampleDefinition, {
 } as never)
 `
 
-const mount = `import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
+const mount = `import { Collection } from '@tc96/patterns/collection/composition/collection/collection'
 import { sampleDefinition } from './sample-definition'
 import { sampleParts } from './sample-parts'
 
@@ -91,8 +91,8 @@ test('a conforming domain passes and shared is not a domain', async () => {
 
 test('separate-definition: a collection declared in the mount fails', async () => {
   const report = await sample({
-    'sample.tsx': `import { Collection } from '@tc96/ui/patterns/collection/composition/collection/collection'
-import { defineCollection } from '@tc96/ui/patterns/collection/core'
+    'sample.tsx': `import { Collection } from '@tc96/patterns/collection/composition/collection/collection'
+import { defineCollection } from '@tc96/patterns/collection/core'
 
 const sampleDefinition = defineCollection({ key: 'sample', columns: [] } as never)
 
@@ -124,7 +124,7 @@ export const sampleViews = { main: sampleDefinition, other: sampleOther } as con
 test('react-free-definition: a definition that imports a component fails', async () => {
   const report = await sample({
     ...conforming,
-    'sample-definition.ts': `import { Badge } from '@tc96/ui/badge'\n${definition}\nexport const badge = Badge\n`,
+    'sample-definition.ts': `import { Badge } from '@tc96/primitives/badge'\n${definition}\nexport const badge = Badge\n`,
   })
   expectFailure(report, 'react-free-definition')
 })
@@ -214,7 +214,7 @@ test('declares-in-block: extendCollection in a block file fails, reading groupin
   const report = await sample({
     ...conforming,
     'sample.tsx': `${replace(mount, 'definition ?? sampleDefinition', 'definition ?? extended')}
-import { extendCollection } from '@tc96/ui/patterns/collection/core'
+import { extendCollection } from '@tc96/patterns/collection/core'
 const extended = extendCollection(sampleDefinition, { add: { columns: [] } } as never)
 export const grouping = (view: { groupings?: object }) => ({ groupings: view.groupings })
 `,
@@ -225,7 +225,7 @@ export const grouping = (view: { groupings?: object }) => ({ groupings: view.gro
 test('mounts-collection: a layout mounted directly fails', async () => {
   const report = await sample({
     ...conforming,
-    'sample-cells.tsx': `import { DataTable } from '@tc96/ui/patterns/data-table'\n/** <DataTable> in a comment is not a mount. */\nexport const Table = () => <DataTable {...({} as never)} />\n`,
+    'sample-cells.tsx': `import { DataTable } from '@tc96/patterns/data-table'\n/** <DataTable> in a comment is not a mount. */\nexport const Table = () => <DataTable {...({} as never)} />\n`,
   })
   expectFailure(report, 'mounts-collection')
   expect(report.failures).toHaveLength(1)

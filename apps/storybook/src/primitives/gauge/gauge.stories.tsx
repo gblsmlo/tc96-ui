@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Gauge, GaugeRing, GaugeStack, gaugeTones } from '@tc96/ui/gauge'
+import { Gauge, GaugeRing, GaugeStack, gaugeTones } from '@tc96/primitives/gauge'
 import { expect, within } from 'storybook/test'
 
 const meta = {

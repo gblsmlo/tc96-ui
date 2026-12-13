@@ -1,6 +1,6 @@
 import { PlusIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { PeopleProperty, type PersonPropertyOption } from '@tc96/ui/patterns'
+import { PeopleProperty, type PersonPropertyOption } from '@tc96/patterns'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { isIcon } from '../../../../test-utils/is-icon'

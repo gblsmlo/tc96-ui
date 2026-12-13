@@ -1,0 +1,73 @@
+{
+  "block": "data/support",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Support",
+      "from": "@tc96/blocks/data/support"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/primitives/input"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/primitives/switch"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Support",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Support",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Support",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Support",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support",
+      "child": "Switch",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-support--default"
+}

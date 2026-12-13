@@ -1,37 +1,65 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { workspacePackages } from './workspace'
 
-const uiPackage = 'packages/ui'
 const utilsPackage = 'packages/utils'
-const stylesheet = 'packages/ui/src/styles/globals.css'
+const stylesheetCandidates = [
+  'packages/primitives/src/styles/globals.css',
+  'packages/ui/src/styles/globals.css',
+]
 
-/** The exports the ui package needs so each layer resolves without tsconfig paths. */
-export const layerExports: Record<string, string> = {
-  './*': './src/components/*.tsx',
-  './hooks/*': './src/hooks/*.ts',
-  './lib/*': './src/lib/*.ts',
-  './helpers/*': './src/helpers/*.ts',
-  './patterns': './src/patterns/index.ts',
-  './patterns/*/core': './src/patterns/*/core.ts',
-  './patterns/data-grid/hooks/*': './src/patterns/data-grid/hooks/*.ts',
-  './patterns/data-grid/lib/create-select-column':
-    './src/patterns/data-grid/lib/create-select-column.tsx',
-  './patterns/data-grid/lib/*': './src/patterns/data-grid/lib/*.ts',
-  './patterns/data-grid/types': './src/patterns/data-grid/types.ts',
-  './patterns/data-table/data-table-aggregation':
-    './src/patterns/data-table/data-table-aggregation.ts',
-  './patterns/data-table/data-table-features':
-    './src/patterns/data-table/data-table-features.ts',
-  './patterns/data-table/data-table-types':
-    './src/patterns/data-table/data-table-types.ts',
-  './patterns/data-table/use-data-table':
-    './src/patterns/data-table/use-data-table.ts',
-  './patterns/record-dialog/hooks/*': './src/patterns/record-dialog/hooks/*.ts',
-  './patterns/*': './src/patterns/*.tsx',
-  './blocks/*': './src/blocks/*/index.ts',
-}
+/** Exports init writes on each package of the four-package layout. */
+export const packageLayouts = {
+  core: {
+    directory: 'packages/core',
+    name: '@tc96/core',
+    exports: {
+      './helpers/*': './src/helpers/*.ts',
+      './property-tone': './src/property-tone.ts',
+      './composer-query': './src/composer-query.ts',
+      './vocabulary': './src/vocabulary.ts',
+    },
+  },
+  primitives: {
+    directory: 'packages/primitives',
+    name: '@tc96/primitives',
+    exports: {
+      './*': './src/components/*.tsx',
+      './hooks/*': './src/hooks/*.ts',
+      './lib/*': './src/lib/*.ts',
+    },
+  },
+  patterns: {
+    directory: 'packages/patterns',
+    name: '@tc96/patterns',
+    exports: {
+      '.': './src/index.ts',
+      './*': './src/*.tsx',
+      './*/core': './src/*/core.ts',
+      './data-grid/hooks/*': './src/data-grid/hooks/*.ts',
+      './data-grid/lib/create-select-column':
+        './src/data-grid/lib/create-select-column.tsx',
+      './data-grid/lib/*': './src/data-grid/lib/*.ts',
+      './data-grid/types': './src/data-grid/types.ts',
+      './data-table/data-table-aggregation':
+        './src/data-table/data-table-aggregation.ts',
+      './data-table/data-table-features':
+        './src/data-table/data-table-features.ts',
+      './data-table/data-table-types': './src/data-table/data-table-types.ts',
+      './data-table/use-data-table': './src/data-table/use-data-table.ts',
+      './record-dialog/hooks/*': './src/record-dialog/hooks/*.ts',
+    },
+  },
+  blocks: {
+    directory: 'packages/blocks',
+    name: '@tc96/blocks',
+    exports: {
+      './*': './src/*/index.ts',
+      './*-definition': './src/*-definition.ts',
+    },
+  },
+} as const
 
 function packageName(root: string, directory: string) {
   const path = join(root, directory, 'package.json')
@@ -40,7 +68,53 @@ function packageName(root: string, directory: string) {
   return typeof name === 'string' ? name : undefined
 }
 
-export function defaultComponents(root: string, ui: string, utils: string) {
+async function ensurePackage(
+  root: string,
+  directory: string,
+  name: string,
+  exports: Record<string, string>,
+) {
+  const manifestPath = join(root, directory, 'package.json')
+  if (!existsSync(manifestPath)) {
+    await mkdir(join(root, directory), { recursive: true })
+    await writeFile(
+      manifestPath,
+      `${JSON.stringify({ name, private: true, type: 'module', exports }, null, 2)}\n`,
+    )
+    return Object.keys(exports)
+  }
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+  const current: Record<string, unknown> =
+    manifest.exports && typeof manifest.exports === 'object'
+      ? manifest.exports
+      : {}
+  const added: string[] = []
+  for (const [key, target] of Object.entries(exports))
+    if (!(key in current)) {
+      current[key] = target
+      added.push(key)
+    }
+  if (added.length)
+    await writeFile(
+      manifestPath,
+      `${JSON.stringify({ ...manifest, exports: current }, null, 2)}\n`,
+    )
+  return added
+}
+
+export function defaultComponents(
+  root: string,
+  names: {
+    primitives: string
+    utils: string
+    core: string
+    patterns: string
+    blocks: string
+  },
+) {
+  const stylesheet = stylesheetCandidates.find((path) =>
+    existsSync(join(root, path)),
+  )
   return {
     $schema: 'https://ui.shadcn.com/schema.json',
     style: 'new-york',
@@ -48,19 +122,19 @@ export function defaultComponents(root: string, ui: string, utils: string) {
     tsx: true,
     tailwind: {
       config: '',
-      css: existsSync(join(root, stylesheet)) ? stylesheet : '',
+      css: stylesheet ?? '',
       baseColor: 'neutral',
       cssVariables: true,
     },
     aliases: {
-      components: ui,
-      ui,
-      utils,
-      lib: `${ui}/lib`,
-      hooks: `${ui}/hooks`,
-      helpers: `${ui}/helpers`,
-      patterns: `${ui}/patterns`,
-      blocks: `${ui}/blocks`,
+      components: names.primitives,
+      ui: names.primitives,
+      utils: names.utils,
+      lib: `${names.primitives}/lib`,
+      hooks: `${names.primitives}/hooks`,
+      helpers: `${names.core}/helpers`,
+      patterns: names.patterns,
+      blocks: names.blocks,
     },
   }
 }
@@ -72,57 +146,69 @@ export interface InitResult {
 }
 
 /**
- * Prepares a tc96 monorepo: writes components.json with the tc96-mono layout
- * (every layer in packages/ui, cn in packages/utils) when it is missing, and
- * adds the layer exports the ui package lacks.
+ * Prepares a tc96 monorepo: writes components.json for the four packages
+ * (core, primitives, patterns, blocks) and utils when it is missing, creating
+ * any of the four that are absent, and adds the exports each package lacks.
  */
 export async function init(root: string): Promise<InitResult> {
-  const ui = packageName(root, uiPackage)
   const utils = packageName(root, utilsPackage)
-  const missing = [
-    !ui && `${uiPackage}/package.json`,
-    !utils && `${utilsPackage}/package.json`,
-  ].filter(Boolean)
-  if (missing.length)
+  if (!utils)
     throw new Error(
-      `tc96 init expects the tc96-mono layout and cannot find ${missing.join(' and ')}. Create the ${uiPackage} package (@tc96/ui) and the ${utilsPackage} package (@tc96/utils, exporting cn), or write components.json yourself to install elsewhere.`,
+      `tc96 init expects the tc96-mono layout and cannot find ${utilsPackage}/package.json. Create the ${utilsPackage} package (@tc96/utils, exporting cn), or write components.json yourself to install elsewhere.`,
     )
-  const warnings: string[] = []
   const componentsPath = join(root, 'components.json')
   const created = !existsSync(componentsPath)
+  const configuredUi = created
+    ? undefined
+    : JSON.parse(readFileSync(componentsPath, 'utf8'))?.aliases?.ui
+  const warnings: string[] = []
+  if (
+    !created &&
+    configuredUi !== packageLayouts.primitives.name &&
+    configuredUi !== packageName(root, packageLayouts.primitives.directory)
+  ) {
+    warnings.push(
+      `components.json points ui to ${configuredUi}, not to ${packageLayouts.primitives.directory} (${packageLayouts.primitives.name}); its exports were left alone. Make each alias resolve through tsconfig paths or package exports.`,
+    )
+    return { components: 'kept', exportsAdded: [], warnings }
+  }
+  const exportsAdded: string[] = []
+  for (const layout of Object.values(packageLayouts))
+    exportsAdded.push(
+      ...(await ensurePackage(
+        root,
+        layout.directory,
+        layout.name,
+        layout.exports,
+      )),
+    )
+  const names = {
+    primitives:
+      packageName(root, packageLayouts.primitives.directory) ??
+      packageLayouts.primitives.name,
+    utils,
+    core:
+      packageName(root, packageLayouts.core.directory) ??
+      packageLayouts.core.name,
+    patterns:
+      packageName(root, packageLayouts.patterns.directory) ??
+      packageLayouts.patterns.name,
+    blocks:
+      packageName(root, packageLayouts.blocks.directory) ??
+      packageLayouts.blocks.name,
+  }
   if (created)
     await writeFile(
       componentsPath,
-      `${JSON.stringify(defaultComponents(root, ui as string, utils as string), null, 2)}\n`,
-    )
-  const configuredUi = JSON.parse(readFileSync(componentsPath, 'utf8'))?.aliases
-    ?.ui
-  const exportsAdded: string[] = []
-  if (configuredUi === ui) {
-    const manifestPath = join(root, uiPackage, 'package.json')
-    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
-    const exports: Record<string, unknown> =
-      manifest.exports && typeof manifest.exports === 'object'
-        ? manifest.exports
-        : {}
-    for (const [key, target] of Object.entries(layerExports))
-      if (!(key in exports)) {
-        exports[key] = target
-        exportsAdded.push(key)
-      }
-    if (exportsAdded.length)
-      await writeFile(
-        manifestPath,
-        `${JSON.stringify({ ...manifest, exports }, null, 2)}\n`,
-      )
-  } else
-    warnings.push(
-      `components.json points ui to ${configuredUi}, not to ${uiPackage} (${ui}); its exports were left alone. Make each alias resolve through tsconfig paths or package exports.`,
+      `${JSON.stringify(defaultComponents(root, names), null, 2)}\n`,
     )
   const listed = new Set(
     workspacePackages(root).map(({ directory }) => directory),
   )
-  for (const directory of [uiPackage, utilsPackage])
+  for (const directory of [
+    utilsPackage,
+    ...Object.values(packageLayouts).map(({ directory }) => directory),
+  ])
     if (!listed.has(directory))
       warnings.push(
         `${directory} is not in the root package.json workspaces; add it so the aliases resolve.`,

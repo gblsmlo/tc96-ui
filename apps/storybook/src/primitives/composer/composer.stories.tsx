@@ -12,7 +12,7 @@ import {
   ComposerToken,
   type ComposerValue,
   getComposerText,
-} from '@tc96/ui/composer'
+} from '@tc96/primitives/composer'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test'
 import { loadingPeople, textDraft } from './composer-data.ts'

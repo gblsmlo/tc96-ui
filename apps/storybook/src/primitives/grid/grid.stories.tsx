@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Grid } from '@tc96/ui/grid'
+import { Grid } from '@tc96/primitives/grid'
 import type { ReactNode } from 'react'
 import { expect, within } from 'storybook/test'
 

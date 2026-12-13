@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ViewSettings1 } from '@tc96/ui/blocks/application/view-settings/view-settings-1'
+import { ViewSettings1 } from '@tc96/blocks/application/view-settings/view-settings-1'
 import { fn } from 'storybook/test'
 import {
   noFilterValues,

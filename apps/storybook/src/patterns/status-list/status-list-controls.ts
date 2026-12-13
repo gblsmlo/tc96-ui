@@ -1,5 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
-import { type RecordStatus, recordStatuses } from '@tc96/ui/patterns'
+import { type RecordStatus, recordStatuses } from '@tc96/patterns'
 
 export interface RecordStatusListControls {
   action: boolean

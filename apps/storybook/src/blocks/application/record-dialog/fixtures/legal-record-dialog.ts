@@ -4,7 +4,7 @@ import type {
   LegalRecordDialogOabResult,
   LegalRecordDialogOption,
   LegalRecordDialogPerson,
-} from '@tc96/ui/blocks/application/record-dialog/legal'
+} from '@tc96/blocks/application/record-dialog/legal'
 
 export const legalRecordDialogValidNumber = '1002345-39.2025.8.26.0100'
 

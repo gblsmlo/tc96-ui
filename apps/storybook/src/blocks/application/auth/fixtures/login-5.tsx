@@ -1,5 +1,5 @@
 import { FingerprintIcon, KeyIcon } from '@phosphor-icons/react'
-import type { Login5Method } from '@tc96/ui/blocks/application/auth/login-5'
+import type { Login5Method } from '@tc96/blocks/application/auth/login-5'
 
 export const loginMethods: Login5Method[] = [
   {

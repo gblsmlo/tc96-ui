@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-} from '@tc96/ui/accordion'
+} from '@tc96/primitives/accordion'
 import {
   expect,
   fn,

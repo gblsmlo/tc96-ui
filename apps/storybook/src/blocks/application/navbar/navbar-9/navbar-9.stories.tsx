@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Navbar9 } from '@tc96/ui/blocks/application/navbar/navbar-9'
+import { Navbar9 } from '@tc96/blocks/application/navbar/navbar-9'
 import { fn } from 'storybook/test'
 import { branches, path } from '../fixtures/navbar-9.ts'
 

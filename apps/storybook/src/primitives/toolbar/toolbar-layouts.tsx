@@ -6,9 +6,9 @@ import {
   TextItalicIcon,
   TextUnderlineIcon,
 } from '@phosphor-icons/react'
-import { Button, buttonVariants } from '@tc96/ui/button'
-import { Input } from '@tc96/ui/input'
-import { Toggle } from '@tc96/ui/toggle'
+import { Button, buttonVariants } from '@tc96/primitives/button'
+import { Input } from '@tc96/primitives/input'
+import { Toggle } from '@tc96/primitives/toggle'
 import {
   Toolbar,
   ToolbarButton,
@@ -16,7 +16,7 @@ import {
   ToolbarInput,
   ToolbarLink,
   ToolbarSeparator,
-} from '@tc96/ui/toolbar'
+} from '@tc96/primitives/toolbar'
 import type { ReactNode } from 'react'
 
 interface ToolbarItem {

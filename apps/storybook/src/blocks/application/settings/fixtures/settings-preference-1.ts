@@ -1,7 +1,7 @@
 import type {
   SettingsPreference1Options,
   SettingsPreference1Values,
-} from '@tc96/ui/blocks/application/settings/preference/settings-preference-1'
+} from '@tc96/blocks/application/settings/preference/settings-preference-1'
 
 export const settingsPreference1Options: SettingsPreference1Options = {
   displayNames: [

@@ -1,4 +1,4 @@
-import type { FlowConnection, FlowStep, FlowStepType } from '@tc96/ui/patterns'
+import type { FlowConnection, FlowStep, FlowStepType } from '@tc96/patterns'
 import { useState } from 'react'
 
 export function useFlowState(

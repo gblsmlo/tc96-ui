@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ChatLoadingState } from '@tc96/ui/chat/chat-states'
+import { ChatLoadingState } from '@tc96/primitives/chat/chat-states'
 import { expect } from 'storybook/test'
 
 const meta = {

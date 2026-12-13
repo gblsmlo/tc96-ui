@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Kbd, KbdGroup } from '@tc96/ui/kbd'
+import { Kbd, KbdGroup } from '@tc96/primitives/kbd'
 import { expect, within } from 'storybook/test'
 import { ComposedKbd, SaveButton } from './kbd-layouts.tsx'
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ChatDeliveryIndicator } from '@tc96/ui/chat/chat-delivery-indicator'
-import { ChatMessageFooter } from '@tc96/ui/chat/chat-message-layout'
+import { ChatDeliveryIndicator } from '@tc96/primitives/chat/chat-delivery-indicator'
+import { ChatMessageFooter } from '@tc96/primitives/chat/chat-message-layout'
 import { expect } from 'storybook/test'
 
 const meta = {

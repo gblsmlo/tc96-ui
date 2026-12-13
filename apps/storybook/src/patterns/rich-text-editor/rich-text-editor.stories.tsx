@@ -1,10 +1,10 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   richTextElementTypes,
   richTextHasNodeId,
   richTextStats,
-} from '@tc96/ui/helpers/rich-text'
+} from '@tc96/core/helpers/rich-text'
 import {
   addTableRow,
   defaultMaxListDepth,
@@ -22,8 +22,8 @@ import {
   type RichTextValue,
   toggleTableHeaderRow,
   useRichTextEditor,
-} from '@tc96/ui/patterns'
-import { ToolbarGroup, ToolbarSeparator } from '@tc96/ui/toolbar'
+} from '@tc96/patterns'
+import { ToolbarGroup, ToolbarSeparator } from '@tc96/primitives/toolbar'
 import { RangeApi } from 'platejs'
 import { useEditorSelector } from 'platejs/react'
 import { useRef } from 'react'

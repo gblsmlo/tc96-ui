@@ -531,41 +531,86 @@ export interface RegistryItem {
   prompt?: PromptSource
   $schema?: string
 }
-/** The tc96-mono layout: one @tc96/ui package holding every layer, and @tc96/utils. */
+/** The tc96-mono layout: core, primitives, patterns and blocks, plus @tc96/utils. */
 export const defaultConfig: InstallConfig = {
   aliases: {
-    ui: '@tc96/ui',
+    ui: '@tc96/primitives',
     utils: '@tc96/utils',
-    hooks: '@tc96/ui/hooks',
-    lib: '@tc96/ui/lib',
-    helpers: '@tc96/ui/helpers',
-    patterns: '@tc96/ui/patterns',
-    blocks: '@tc96/ui/blocks',
+    hooks: '@tc96/primitives/hooks',
+    lib: '@tc96/primitives/lib',
+    helpers: '@tc96/core/helpers',
+    patterns: '@tc96/patterns',
+    blocks: '@tc96/blocks',
   },
   paths: {
-    ui: 'packages/ui/src/components',
-    hooks: 'packages/ui/src/hooks',
-    lib: 'packages/ui/src/lib',
-    helpers: 'packages/ui/src/helpers',
-    patterns: 'packages/ui/src/patterns',
-    blocks: 'packages/ui/src/blocks',
+    ui: 'packages/primitives/src/components',
+    hooks: 'packages/primitives/src/hooks',
+    lib: 'packages/primitives/src/lib',
+    helpers: 'packages/core/src/helpers',
+    patterns: 'packages/patterns/src',
+    blocks: 'packages/blocks/src',
   },
 }
-/** Registry file paths start with one of these folders of packages/ui/src. */
-export const distributedLayers = ['patterns', 'helpers', 'blocks'] as const
+/** Registry file paths start with one of these folders. `core` is a module next to helpers. */
+export const distributedLayers = [
+  'patterns',
+  'helpers',
+  'blocks',
+  'core',
+] as const
 type DistributedLayer = (typeof distributedLayers)[number]
 const isDistributedLayer = (value: string): value is DistributedLayer =>
   distributedLayers.includes(value as DistributedLayer)
 /** The alias an @tc96 import of the repo maps to, and the rest of the specifier. */
+const coreModules = new Set(['property-tone', 'composer-query', 'vocabulary'])
+/** Directory a core module is installed into: the parent of a helpers path that ends in /helpers. */
+export function coreInstallPath(helpersPath: string) {
+  return helpersPath.endsWith('/helpers')
+    ? helpersPath.slice(0, -'/helpers'.length)
+    : helpersPath
+}
+/** Package specifier for a core module, derived from the helpers alias. */
+export function coreModuleSpecifier(name: string, helpersAlias: string) {
+  const pkg = helpersAlias.endsWith('/helpers')
+    ? helpersAlias.slice(0, -'/helpers'.length)
+    : helpersAlias
+  return `${pkg}/${name}`
+}
 export function repoImportAlias(
   specifier: string,
 ): { alias: keyof Aliases; rest: string } | undefined {
   if (specifier === '@tc96/utils' || specifier.startsWith('@tc96/utils/'))
     return { alias: 'utils', rest: specifier.slice('@tc96/utils'.length) }
+  if (specifier === '@tc96/patterns' || specifier.startsWith('@tc96/patterns/'))
+    return { alias: 'patterns', rest: specifier.slice('@tc96/patterns'.length) }
+  if (specifier.startsWith('@tc96/blocks/'))
+    return { alias: 'blocks', rest: specifier.slice('@tc96/blocks'.length) }
+  if (
+    specifier === '@tc96/core/helpers' ||
+    specifier.startsWith('@tc96/core/helpers/')
+  )
+    return {
+      alias: 'helpers',
+      rest: specifier.slice('@tc96/core/helpers'.length),
+    }
+  const primitive = specifier.match(/^@tc96\/primitives(\/.*)?$/)
+  if (primitive) {
+    const body = primitive[1] ?? ''
+    const [, layer = '', tail = ''] = body.match(/^\/([^/]+)(\/.*)?$/) ?? []
+    if (layer === 'hooks' || layer === 'lib')
+      return { alias: layer, rest: tail }
+    return { alias: 'ui', rest: body }
+  }
   const rest = specifier.match(/^@tc96\/ui(\/.*)$/)?.[1]
   if (!rest) return undefined
   const [, layer = '', tail = ''] = rest.match(/^\/([^/]+)(\/.*)?$/) ?? []
-  if (isDistributedLayer(layer) || layer === 'hooks' || layer === 'lib')
+  if (
+    layer === 'hooks' ||
+    layer === 'lib' ||
+    layer === 'patterns' ||
+    layer === 'helpers' ||
+    layer === 'blocks'
+  )
     return { alias: layer, rest: tail }
   return { alias: 'ui', rest }
 }
@@ -636,6 +681,7 @@ export function prepareItem(
     patterns: config.paths.patterns,
     helpers: config.paths.helpers,
     blocks: config.paths.blocks,
+    core: coreInstallPath(config.paths.helpers),
   }
   return {
     ...item,
@@ -683,12 +729,20 @@ export function rewriteRepoSpecifier(
   specifier: string,
   config: InstallConfig,
 ): string {
+  const coreModule = specifier.match(/^@tc96\/core\/([^/]+)$/)?.[1]
+  if (coreModule && coreModules.has(coreModule))
+    return coreModuleSpecifier(coreModule, config.aliases.helpers)
   const match = repoImportAlias(specifier)
   if (!match) return specifier
   return (
     config.aliases[match.alias] +
     (match.alias === 'blocks' ? withoutBlockCategory(match.rest) : match.rest)
   )
+}
+function isRepoSpecifier(specifier: string) {
+  if (repoImportAlias(specifier)) return true
+  const coreModule = specifier.match(/^@tc96\/core\/([^/]+)$/)?.[1]
+  return !!coreModule && coreModules.has(coreModule)
 }
 /** Rewrites every @tc96 import and export specifier of a module to the consumer's aliases. */
 export function rewriteRepoImports(
@@ -703,7 +757,7 @@ export function rewriteRepoImports(
       (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
       node.moduleSpecifier &&
       ts.isStringLiteral(node.moduleSpecifier) &&
-      repoImportAlias(node.moduleSpecifier.text)
+      isRepoSpecifier(node.moduleSpecifier.text)
     )
       edits.push({
         start: node.moduleSpecifier.getStart(ast) + 1,

@@ -8,27 +8,27 @@
     },
     {
       "id": "AppShellInsetSidebar",
-      "from": "@tc96/ui/blocks/application/shell/app-shell-inset-sidebar"
+      "from": "@tc96/blocks/application/shell/app-shell-inset-sidebar"
     },
     {
       "id": "PageMain",
-      "from": "@tc96/ui/patterns"
+      "from": "@tc96/patterns"
     },
     {
       "id": "StatsFinance",
-      "from": "@tc96/ui/blocks/application/stats/finance"
+      "from": "@tc96/blocks/application/stats/finance"
     },
     {
       "id": "Finance",
-      "from": "@tc96/ui/blocks/data/finance"
+      "from": "@tc96/blocks/data/finance"
     },
     {
       "id": "RecordPreview1",
-      "from": "@tc96/ui/blocks/application/record-preview/record-preview-1"
+      "from": "@tc96/blocks/application/record-preview/record-preview-1"
     },
     {
       "id": "FinanceRecordDialog",
-      "from": "@tc96/ui/blocks/application/record-dialog/finance"
+      "from": "@tc96/blocks/application/record-dialog/finance"
     }
   ],
   "edges": [

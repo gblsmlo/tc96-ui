@@ -15,10 +15,10 @@ import {
   StackIcon,
   UserIcon,
 } from '@phosphor-icons/react'
-import { Badge } from '@tc96/ui/badge'
-import { Button } from '@tc96/ui/button'
-import { formatDate, formatDateRange } from '@tc96/ui/helpers/date'
-import { propertyIcons, propertyLabels } from '@tc96/ui/lib/vocabulary'
+import { Badge } from '@tc96/primitives/badge'
+import { Button } from '@tc96/primitives/button'
+import { formatDate, formatDateRange } from '@tc96/core/helpers/date'
+import { propertyIcons, propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   Menu,
   MenuItem,
@@ -27,7 +27,7 @@ import {
   MenuRadioItem,
   MenuSeparator,
   MenuTrigger,
-} from '@tc96/ui/menu'
+} from '@tc96/primitives/menu'
 import {
   addCalendarDays,
   type CalendarDate,
@@ -44,11 +44,11 @@ import {
   type ViewSettingsOption,
   ViewSettingsSection,
   ViewSettingsSubmenu,
-} from '@tc96/ui/patterns'
-import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
-import { Text } from '@tc96/ui/text'
-import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/toggle-group'
-import { ToolbarButton } from '@tc96/ui/toolbar'
+} from '@tc96/patterns'
+import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
+import { Text } from '@tc96/primitives/text'
+import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
+import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { type ReactNode, useState } from 'react'
 import {
   assigneeOptions,

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { AiChat1 } from '@tc96/ui/blocks/ai-agents/ai-chat/ai-chat-1'
+import { AiChat1 } from '@tc96/blocks/ai-agents/ai-chat/ai-chat-1'
 import { fn } from 'storybook/test'
 import {
   copilotAttachActions,

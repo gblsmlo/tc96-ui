@@ -3,8 +3,8 @@ import type {
   Navbar6FilterOption,
   Navbar6Person,
   Navbar6SortOption,
-} from '@tc96/ui/blocks/application/navbar/navbar-6'
-import { propertyLabels } from '@tc96/ui/lib/vocabulary'
+} from '@tc96/blocks/application/navbar/navbar-6'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 
 export const breadcrumb: Navbar6Crumb[] = [
   { href: '/projetos', id: 'projects', label: 'Projetos' },

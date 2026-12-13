@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
-import { ChatDeliveryIndicator } from '@tc96/ui/chat/chat-delivery-indicator'
-import { ChatMessage } from '@tc96/ui/chat/chat-message'
-import { ChatMessageText } from '@tc96/ui/chat/chat-message-text'
+import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
+import { ChatDeliveryIndicator } from '@tc96/primitives/chat/chat-delivery-indicator'
+import { ChatMessage } from '@tc96/primitives/chat/chat-message'
+import { ChatMessageText } from '@tc96/primitives/chat/chat-message-text'
 import { expect } from 'storybook/test'
 import type { UsageDocsParameters } from '../../../.storybook/docs-page.tsx'
 

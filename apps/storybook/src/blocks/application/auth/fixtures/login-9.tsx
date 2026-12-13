@@ -1,4 +1,4 @@
-import type { Login9Testimonial } from '@tc96/ui/blocks/application/auth/login-9'
+import type { Login9Testimonial } from '@tc96/blocks/application/auth/login-9'
 
 export const login9Testimonial: Login9Testimonial = {
   author: {

@@ -8,7 +8,7 @@ import {
   CalendarItemSkeleton,
   CalendarView,
   type CalendarViewMode,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useEffect, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../test-utils/meta-component'

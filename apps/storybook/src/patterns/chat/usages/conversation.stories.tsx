@@ -1,15 +1,15 @@
 import { ArrowUpIcon, ChatsIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
-import { Button } from '@tc96/ui/button'
-import { ChatConversation } from '@tc96/ui/chat/chat-conversation'
-import { ChatMessage } from '@tc96/ui/chat/chat-message'
+import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
+import { Button } from '@tc96/primitives/button'
+import { ChatConversation } from '@tc96/primitives/chat/chat-conversation'
+import { ChatMessage } from '@tc96/primitives/chat/chat-message'
 import {
   ChatEmptyState,
   ChatLoadingState,
   ChatStatusBar,
-} from '@tc96/ui/chat/chat-states'
-import { useChatScroll } from '@tc96/ui/chat/hooks/use-chat-scroll'
+} from '@tc96/primitives/chat/chat-states'
+import { useChatScroll } from '@tc96/primitives/chat/hooks/use-chat-scroll'
 import {
   Composer,
   ComposerActionGroup,
@@ -18,8 +18,8 @@ import {
   ComposerSubmit,
   type ComposerValue,
   getComposerText,
-} from '@tc96/ui/composer'
-import { useMediaQuery } from '@tc96/ui/hooks/use-media-query'
+} from '@tc96/primitives/composer'
+import { useMediaQuery } from '@tc96/primitives/hooks/use-media-query'
 import { useId, useState } from 'react'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 

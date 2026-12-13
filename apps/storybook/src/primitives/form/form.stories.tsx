@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Dialog,
   DialogClose,
@@ -10,10 +10,10 @@ import {
   DialogPopup,
   DialogTitle,
   DialogTrigger,
-} from '@tc96/ui/dialog'
-import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/ui/field'
-import { Form, type FormPrimitive } from '@tc96/ui/form'
-import { Input } from '@tc96/ui/input'
+} from '@tc96/primitives/dialog'
+import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/primitives/field'
+import { Form, type FormPrimitive } from '@tc96/primitives/form'
+import { Input } from '@tc96/primitives/input'
 import { type ComponentProps, useRef, useState } from 'react'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { z } from 'zod'

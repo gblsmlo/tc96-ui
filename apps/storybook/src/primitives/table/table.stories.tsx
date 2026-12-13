@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { CardFrame } from '@tc96/ui/card'
-import { Checkbox } from '@tc96/ui/checkbox'
+import { CardFrame } from '@tc96/primitives/card'
+import { Checkbox } from '@tc96/primitives/checkbox'
 import {
   Table,
   TableBody,
@@ -11,7 +11,7 @@ import {
   TableHeader,
   type TableProps,
   TableRow,
-} from '@tc96/ui/table'
+} from '@tc96/primitives/table'
 import { expect, within } from 'storybook/test'
 
 const caption = 'Projects this quarter.'

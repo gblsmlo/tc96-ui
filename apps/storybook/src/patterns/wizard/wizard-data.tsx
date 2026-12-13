@@ -1,5 +1,5 @@
-import { propertyLabels } from '@tc96/ui/lib/vocabulary'
-import type { WizardStep } from '@tc96/ui/patterns'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
+import type { WizardStep } from '@tc96/patterns'
 
 export const behaviorSteps: WizardStep[] = [
   {

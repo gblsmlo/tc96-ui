@@ -116,7 +116,7 @@ O tipo está partido em pedaços (proposed) para que um layout estenda só o que
 
 ## 6. Valores padrão (ficam por layout)
 
-Os textos vêm de `viewStatusLabels` em `@tc96/ui/lib/vocabulary` (`packages/ui/src/lib/vocabulary.ts`), com as versões `pt-BR` e `en` em `ptBRVocabularyLabels.viewStatus` e `enVocabularyLabels.viewStatus`. O consumidor muda um texto editando a sua cópia do vocabulário, ou passa outro valor pela prop.
+Os textos vêm de `viewStatusLabels` em `@tc96/primitives/lib/vocabulary` (`packages/ui/src/lib/vocabulary.ts`), com as versões `pt-BR` e `en` em `ptBRVocabularyLabels.viewStatus` e `enVocabularyLabels.viewStatus`. O consumidor muda um texto editando a sua cópia do vocabulário, ou passa outro valor pela prop.
 
 | Layout | `loadingCount` | `loadingLabel` | `emptyMessage` | Vazio de grupo ou coluna |
 | --- | --- | --- | --- | --- |

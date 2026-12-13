@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Field, FieldError, FieldLabel } from '@tc96/ui/field'
-import { Input } from '@tc96/ui/input'
+import { Field, FieldError, FieldLabel } from '@tc96/primitives/field'
+import { Input } from '@tc96/primitives/input'
 import { expect } from 'storybook/test'
 
 const sizes = ['sm', 'default', 'lg'] as const

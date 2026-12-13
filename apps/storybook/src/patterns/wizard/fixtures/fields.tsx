@@ -1,29 +1,29 @@
 import { ptBR } from '@daypicker/react/locale'
 import { CalendarBlankIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { Calendar } from '@tc96/ui/calendar'
-import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/ui/field'
+import { Button } from '@tc96/primitives/button'
+import { Calendar } from '@tc96/primitives/calendar'
+import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/primitives/field'
 import {
   calendarDateFromDate,
   calendarDateKey,
   calendarDateToDate,
   parseCalendarDateKey,
-} from '@tc96/ui/helpers/calendar-date'
-import { formatDate } from '@tc96/ui/helpers/date'
+} from '@tc96/core/helpers/calendar-date'
+import { formatDate } from '@tc96/core/helpers/date'
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from '@tc96/ui/input-group'
-import { Popover, PopoverPopup, PopoverTrigger } from '@tc96/ui/popover'
+} from '@tc96/primitives/input-group'
+import { Popover, PopoverPopup, PopoverTrigger } from '@tc96/primitives/popover'
 import {
   Select,
   SelectItem,
   SelectPopup,
   SelectTrigger,
   SelectValue,
-} from '@tc96/ui/select'
+} from '@tc96/primitives/select'
 import { type ReactNode, type Ref, useId, useState } from 'react'
 
 export interface SelectOption {

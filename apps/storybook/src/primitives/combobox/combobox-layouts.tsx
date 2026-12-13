@@ -1,5 +1,5 @@
 import { CaretUpDownIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Combobox,
   ComboboxChip,
@@ -16,8 +16,8 @@ import {
   ComboboxSeparator,
   ComboboxTrigger,
   ComboboxValue,
-} from '@tc96/ui/combobox'
-import { Field, FieldDescription, FieldLabel } from '@tc96/ui/field'
+} from '@tc96/primitives/combobox'
+import { Field, FieldDescription, FieldLabel } from '@tc96/primitives/field'
 import { Fragment } from 'react'
 import {
   type ComboboxControls,

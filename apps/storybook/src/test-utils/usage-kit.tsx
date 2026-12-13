@@ -1,4 +1,4 @@
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   EditorTitle,
   type EditorTitleHandle,
@@ -7,7 +7,7 @@ import {
   type RichTextImage,
   type RichTextMention,
   type RichTextValue,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useCallback, useRef, useState } from 'react'
 
 export interface StoredDocument {

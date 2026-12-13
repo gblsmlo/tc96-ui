@@ -1,5 +1,5 @@
 import { ClockIcon, StackIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   AchievementsWidget,
   LevelWidget,
@@ -7,7 +7,7 @@ import {
   ProgressHud,
   QuestsWidget,
   StreakWidget,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import type { ReactElement } from 'react'
 import type { GamificationControls } from './gamification-controls.ts'
 import {

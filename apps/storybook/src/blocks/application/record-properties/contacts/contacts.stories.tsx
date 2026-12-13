@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ContactsRecordProperties } from '@tc96/ui/blocks/application/record-properties/contacts'
+import { ContactsRecordProperties } from '@tc96/blocks/application/record-properties/contacts'
 import { fn } from 'storybook/test'
 import { contactsRecordProperties } from '../fixtures/domains.ts'
 

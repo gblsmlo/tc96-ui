@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SettingsNotificationChannel1 } from '@tc96/ui/blocks/application/settings/notification-channel/settings-notification-channel-1'
+import { SettingsNotificationChannel1 } from '@tc96/blocks/application/settings/notification-channel/settings-notification-channel-1'
 import { fn } from 'storybook/test'
 import {
   settingsNotificationChannel1Categories,

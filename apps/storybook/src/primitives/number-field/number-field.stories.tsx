@@ -6,7 +6,7 @@ import {
   NumberFieldIncrement,
   NumberFieldInput,
   NumberFieldScrubArea,
-} from '@tc96/ui/number-field'
+} from '@tc96/primitives/number-field'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { NumberFieldCanvas } from './number-field-frame.tsx'
 import {

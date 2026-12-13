@@ -1,4 +1,4 @@
-import { SelectProperty, type SelectPropertyProps } from '@tc96/ui/patterns'
+import { SelectProperty, type SelectPropertyProps } from '@tc96/patterns'
 import { useState } from 'react'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import type { SelectControls } from './select-controls.ts'

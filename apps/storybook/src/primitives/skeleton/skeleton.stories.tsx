@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Skeleton } from '@tc96/ui/skeleton'
+import { Skeleton } from '@tc96/primitives/skeleton'
 import { expect } from 'storybook/test'
 
 const meta = {

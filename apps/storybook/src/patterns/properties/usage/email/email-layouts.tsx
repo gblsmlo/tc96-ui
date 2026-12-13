@@ -1,4 +1,4 @@
-import { EmailProperty, type EmailPropertyProps } from '@tc96/ui/patterns'
+import { EmailProperty, type EmailPropertyProps } from '@tc96/patterns'
 import { useState } from 'react'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import type { EmailControls } from './email-controls.ts'

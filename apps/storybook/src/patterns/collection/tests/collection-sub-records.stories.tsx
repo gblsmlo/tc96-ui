@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ptBRVocabularyLabels } from '@tc96/ui/lib/vocabulary'
+import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   Collection,
   type CollectionCellProps,
@@ -7,7 +7,7 @@ import {
   collectionType,
   defineCollection,
   defineCollectionParts,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 
 interface Task {

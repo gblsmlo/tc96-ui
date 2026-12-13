@@ -3,7 +3,7 @@ import type {
   SettingsWorkspace2Member,
   SettingsWorkspace2Role,
   SettingsWorkspace2Seats,
-} from '@tc96/ui/blocks/application/settings/workspace/settings-workspace-2'
+} from '@tc96/blocks/application/settings/workspace/settings-workspace-2'
 
 export interface SettingsWorkspace2Team {
   invitations: SettingsWorkspace2Invitation[]

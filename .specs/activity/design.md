@@ -43,7 +43,7 @@ O consumidor escreve o schema com `defineActivity` (textos, conectores, estados,
 - Um feed de registro montado só com um `schema-ui.ts`, as entradas e um valor, sem componente próprio de linha no consumidor.
 - O schema é só dados (compatível com JSON), como o do View Settings.
 - Os três tipos de entrada (`action`, `comment`, `connector`) dividem a mesma linha e o mesmo alinhamento.
-- Toda data visível passa por `@tc96/ui/helpers/date`; todo tom de estado vem do vocabulário.
+- Toda data visível passa por `@tc96/core/helpers/date`; todo tom de estado vem do vocabulário.
 - `ActivityTimeline` deixa de existir e os dois widgets passam a desenhar o feed com as partes de `Activity`.
 
 ### Não objetivos
@@ -57,10 +57,10 @@ O consumidor escreve o schema com `defineActivity` (textos, conectores, estados,
 
 | De | O quê |
 | --- | --- |
-| `@tc96/ui/card`, `badge`, `avatar`, `icon-frame`, `button`, `menu`, `text` | a moldura, o estado, os leadings, as ações e o popover |
-| `@tc96/ui/lib/vocabulary` | `statusAppearance`, `statusTextColor`, `statusLabels`/`enVocabularyLabels.status` e os ícones dos atores |
-| `@tc96/ui/helpers/date` | `dayOffsetInTimeZone`, `formatRelativeDay`, `formatRelativeTime`, `formatDate` |
-| `@tc96/ui/helpers/initials` | as iniciais do avatar |
+| `@tc96/primitives/card`, `badge`, `avatar`, `icon-frame`, `button`, `menu`, `text` | a moldura, o estado, os leadings, as ações e o popover |
+| `@tc96/primitives/lib/vocabulary` | `statusAppearance`, `statusTextColor`, `statusLabels`/`enVocabularyLabels.status` e os ícones dos atores |
+| `@tc96/core/helpers/date` | `dayOffsetInTimeZone`, `formatRelativeDay`, `formatRelativeTime`, `formatDate` |
+| `@tc96/core/helpers/initials` | as iniciais do avatar |
 | `view-settings/components/view-settings-filter-section.tsx` e `view-settings-submenu.tsx`, por caminho | as partes do popover, como o `record-group` faz |
 | `record-group/composition/record-status-badge/`, por caminho | o badge de estado com fundo a 8% e texto a 90% (proposed: reusar em vez de um `Badge` próprio) |
 | `record-group/lib/variants.ts` (`recordGroupShellClassName`), por caminho | a classe do painel `card` (proposed: importar a constante em vez de repetir a string) |
@@ -112,7 +112,7 @@ const schema = defineActivity({
 ```
 
 - `category` aceita uma `StatusCategory` ou um `DomainState` (`failed` aponta para `blocked`), como `defineStatusAppearance`; o tom e o ícone saem de `statusAppearance`, nunca do schema. `label` é opcional: sem ele, o rótulo é o da categoria no vocabulário, no `locale` do componente.
-- `icon` é um nome resolvido primeiro pela prop `icons` e depois por um mapa novo `activityIcons` em `@tc96/ui/lib/vocabulary` (`automation`, `calendar`, `comment`, `email`, `webhook`, `whatsapp`), nomes genéricos, sem marca (proposed). Um nome desconhecido não desenha ícone, como no View Settings.
+- `icon` é um nome resolvido primeiro pela prop `icons` e depois por um mapa novo `activityIcons` em `@tc96/primitives/lib/vocabulary` (`automation`, `calendar`, `comment`, `email`, `webhook`, `whatsapp`), nomes genéricos, sem marca (proposed). Um nome desconhecido não desenha ícone, como no View Settings.
 - `filters` é uma lista fechada de três ids (`kind`, `actor`, `connector`); cada um aparece só se estiver no schema. As opções de `kind` saem de `labels.kind`; as de `connector`, de `connectors`; as de `actor` vêm em tempo de execução pela prop `people` (as pessoas do registro), porque derivá-las das entradas filtradas apagaria opções.
 - `sort` é opcional; sem ele, o submenu de ordenação não aparece.
 - `comment.variant` é o padrão do `ActivityFeed`; cada `ActivityComment` aceita a própria prop.
@@ -202,7 +202,7 @@ Leadings: avatar de pessoa `Avatar` de 32px; sistema e conector `IconFrame` `sm`
 
 - O pattern não filtra, não ordena e não busca: `groupActivitiesByDay` só agrupa na ordem recebida.
 - Todo tom vem de `statusAppearance` via a categoria do estado; `bun run vocabulary:check` não ganha exceção.
-- Toda data passa por `@tc96/ui/helpers/date`; `bun run dates:check` não ganha exceção.
+- Toda data passa por `@tc96/core/helpers/date`; `bun run dates:check` não ganha exceção.
 - A variante do comentário é independente da do feed; em `card`, as ações da linha vão para o cabeçalho do card e o trailing da linha fica vazio.
 - Uma entrada `connector` sempre desenha `ActivityConnectorStatus`; uma `action` nunca.
 - `ActivityTime` sem `now` usa `new Date()` no render (proposed); as stories e os testes passam `now`.
@@ -238,4 +238,4 @@ O desenho segue os artboards do canvas: `Main` (feed `plain` com dois dias, come
 1. [GAP: o vocabulário não tem categoria de tom `info`. O canvas pinta "Recebido" de azul. Proposta: `received` aponta para `done` (verde-azulado) e nenhum código muda no vocabulário; a alternativa é criar a categoria `info` (ou um estado de domínio `received` em uma categoria nova) em `packages/ui/src/lib/vocabulary.ts`, o que afeta todo menu de status — decides: dono]
 2. [GAP: idioma dos rótulos padrão. Proposta: o schema exige `labels.title`, `labels.filter` e `labels.empty` e não há texto padrão no pattern (regra do `RecordGroupFilter`); só os rótulos de estado caem no vocabulário — decides: dono]
 3. [GAP: nome do componente composto: `ActivityFeed` (proposta) convive com o widget `ActivityFeedWidget`; a alternativa é `ActivityView` — decides: dono]
-4. [GAP: ícones dos conectores. Proposta: `activityIcons` em `@tc96/ui/lib/vocabulary` com nomes genéricos (`email`, `calendar`, `whatsapp`, `webhook`, `automation`, `comment`) sobre ícones do Phosphor; logos de marca, se o consumidor quiser, vão pela prop `icons` — decides: dono]
+4. [GAP: ícones dos conectores. Proposta: `activityIcons` em `@tc96/primitives/lib/vocabulary` com nomes genéricos (`email`, `calendar`, `whatsapp`, `webhook`, `automation`, `comment`) sobre ícones do Phosphor; logos de marca, se o consumidor quiser, vão pela prop `icons` — decides: dono]

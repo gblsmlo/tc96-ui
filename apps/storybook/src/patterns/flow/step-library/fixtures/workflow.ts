@@ -1,4 +1,4 @@
-import type { FlowStepType } from '@tc96/ui/patterns'
+import type { FlowStepType } from '@tc96/patterns'
 
 export const workflowStepTypes: FlowStepType[] = [
   {

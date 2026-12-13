@@ -8,15 +8,15 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@tc96/ui/breadcrumb'
-import { Button } from '@tc96/ui/button'
+} from '@tc96/primitives/breadcrumb'
+import { Button } from '@tc96/primitives/button'
 import {
   Menu,
   MenuItem,
   MenuLinkItem,
   MenuPopup,
   MenuTrigger,
-} from '@tc96/ui/menu'
+} from '@tc96/primitives/menu'
 import { Fragment } from 'react'
 import { expect, fn, isInaccessible, userEvent, within } from 'storybook/test'
 import { isIcon } from '../../test-utils/is-icon'

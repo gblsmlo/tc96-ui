@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ptBRVocabularyLabels } from '@tc96/ui/lib/vocabulary'
+import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   Collection,
   type CollectionCellProps,
@@ -7,8 +7,8 @@ import {
   collectionType,
   defineCollection,
   defineCollectionParts,
-} from '@tc96/ui/patterns'
-import { EditableInputCell } from '@tc96/ui/patterns/layout-shared/components/editable-input-cell'
+} from '@tc96/patterns'
+import { EditableInputCell } from '@tc96/patterns/layout-shared/components/editable-input-cell'
 import { useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 

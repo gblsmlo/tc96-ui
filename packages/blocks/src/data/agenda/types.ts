@@ -1,0 +1,68 @@
+import type { CalendarDate } from '@tc96/core/helpers/calendar-date'
+import type { CollectionCalendarViewProps } from '@tc96/patterns/collection/composition/collection-layout-outlet'
+import type { DataCollectionPerson } from '../shared/collection/types'
+
+export type AgendaPeriod = 'day' | 'month' | 'week'
+
+export type AgendaKind = 'appointment' | 'deadline' | 'due' | 'task'
+
+export type AgendaModality = 'in-person' | 'phone' | 'video'
+
+export type AgendaPerson = DataCollectionPerson
+
+export interface AgendaEntry {
+  allDay: boolean
+  caption?: string | null
+  completed?: boolean
+  end: string | null
+  id: string
+  kind: AgendaKind
+  location?: string | null
+  modality?: AgendaModality | null
+  ownerId?: string | null
+  start: string
+  title: string
+}
+
+/** An entry as the collection draws it: `day` is the key (`YYYY-MM-DD`) of the day the list and the table group it under, never before the first day of the period. */
+export interface AgendaRecord extends AgendaEntry {
+  day: string
+}
+
+/** The empty time-grid slot a click asks to create in, reported as the `createAt` event. */
+export interface AgendaSlot {
+  end: string
+  start: string
+}
+
+/** The payload of the `reschedule` event: the record, its old window and the new one. */
+export type AgendaReschedule = Parameters<
+  NonNullable<CollectionCalendarViewProps<AgendaRecord>['onRecordReschedule']>
+>[0]
+
+export interface AgendaFormatters {
+  dayKeyOf: (instant: string) => string
+  dayLabel: (date: CalendarDate) => string
+  periodTitle: (anchor: CalendarDate, period: AgendaPeriod) => string
+  time: (instant: string) => string
+  when: (entry: AgendaEntry, allDayLabel: string) => string[]
+}
+
+export interface AgendaWindow {
+  from: string
+  to: string
+}
+
+export interface AgendaPartsOptions {
+  /** The day the period is anchored on. */
+  readonly anchor: CalendarDate
+  readonly formatters: AgendaFormatters
+  /** Called with the day the period moves to. */
+  readonly onAnchorChange: (anchor: CalendarDate) => void
+  /** Called with the period the person picks. */
+  readonly onPeriodChange: (period: AgendaPeriod) => void
+  /** The owner catalog of the Responsável cells; the cells render nothing without it. */
+  readonly owners: readonly AgendaPerson[]
+  readonly period: AgendaPeriod
+  readonly today: CalendarDate
+}

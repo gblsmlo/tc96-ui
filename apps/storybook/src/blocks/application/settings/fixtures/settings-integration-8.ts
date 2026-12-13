@@ -1,4 +1,4 @@
-import type { SettingsIntegration8Item } from '@tc96/ui/blocks/application/settings/integration/settings-integration-8'
+import type { SettingsIntegration8Item } from '@tc96/blocks/application/settings/integration/settings-integration-8'
 import asana from '@thesvg/icons/asana'
 import datadog from '@thesvg/icons/datadog'
 import discord from '@thesvg/icons/discord'

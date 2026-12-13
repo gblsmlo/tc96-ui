@@ -6,7 +6,7 @@ import {
   PopoverPopup,
   PopoverTitle,
   PopoverTrigger,
-} from '@tc96/ui/popover'
+} from '@tc96/primitives/popover'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { PopoverRoom } from './popover-frame.tsx'
 import {

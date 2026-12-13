@@ -6,13 +6,13 @@ const rules = (source: string) =>
 
 test('a date formatter built outside the helpers fails', () => {
   expect(rules("const time = new Intl.DateTimeFormat('en-US')")).toEqual([
-    'Intl.DateTimeFormat is built only in formatDate from @tc96/ui/helpers/date',
+    'Intl.DateTimeFormat is built only in formatDate from @tc96/core/helpers/date',
   ])
 })
 
 test('a relative time formatter built outside the helpers fails', () => {
   expect(rules("const ago = new Intl.RelativeTimeFormat('en-US')")).toEqual([
-    'Intl.RelativeTimeFormat is built only in formatDate from @tc96/ui/helpers/date',
+    'Intl.RelativeTimeFormat is built only in formatDate from @tc96/core/helpers/date',
   ])
 })
 
@@ -23,15 +23,15 @@ test('a formatter called without new fails too', () => {
 test('the locale date and time methods fail', () => {
   expect(rules('date.toLocaleDateString(); date.toLocaleTimeString()')).toEqual(
     [
-      'toLocaleDateString is replaced by formatDate from @tc96/ui/helpers/date',
-      'toLocaleTimeString is replaced by formatDate from @tc96/ui/helpers/date',
+      'toLocaleDateString is replaced by formatDate from @tc96/core/helpers/date',
+      'toLocaleTimeString is replaced by formatDate from @tc96/core/helpers/date',
     ],
   )
 })
 
 test('a removed helper name fails', () => {
   expect(rules('formatShortDate(date, locale)')).toEqual([
-    'formatShortDate is replaced by formatDate from @tc96/ui/helpers/date',
+    'formatShortDate is replaced by formatDate from @tc96/core/helpers/date',
   ])
 })
 

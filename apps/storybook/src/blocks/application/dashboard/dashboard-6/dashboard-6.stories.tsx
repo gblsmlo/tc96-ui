@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Dashboard6 } from '@tc96/ui/blocks/application/dashboard/dashboard-6'
+import { Dashboard6 } from '@tc96/blocks/application/dashboard/dashboard-6'
 import { fn } from 'storybook/test'
 import {
   crmPeriodOptions,

@@ -4,7 +4,7 @@ import {
   type InboxCategory,
   type InboxKind,
   inboxKindsByCategory,
-} from '@tc96/ui/blocks/data/inbox'
+} from '@tc96/blocks/data/inbox'
 import { expect, fn, within } from 'storybook/test'
 import {
   entries,

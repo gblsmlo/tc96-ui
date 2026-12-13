@@ -12,7 +12,7 @@ test('a reserved status icon outside the vocabulary fails', () => {
 
 test('a removed catalog name fails', () => {
   expect(rules('const icon = propertyDisplayIcons.status')).toEqual([
-    'propertyDisplayIcons moved to @tc96/ui/lib/vocabulary',
+    'propertyDisplayIcons moved to @tc96/primitives/lib/vocabulary',
   ])
 })
 
@@ -95,12 +95,12 @@ test('an exception drops only the matching file and rule', () => {
   ).toEqual([found[1]])
 })
 
-const inFinance = 'packages/ui/src/blocks/data/finance/finance-x.tsx'
-const inSibling = 'packages/ui/src/blocks/data/finance-extra/finance-x.tsx'
+const inFinance = 'packages/blocks/src/data/finance/finance-x.tsx'
+const inSibling = 'packages/blocks/src/data/finance-extra/finance-x.tsx'
 const rulesIn = (file: string, source: string) =>
   findInSource(file, source).map(({ rule }) => rule)
 
-const adopted = 'packages/ui/src/blocks/data/finance/labels.ts'
+const adopted = 'packages/blocks/src/data/finance/labels.ts'
 
 const adoptedRules = (source: string) =>
   findInSource(adopted, source).map(({ rule }) => rule)
@@ -125,22 +125,22 @@ test('a label option fails in an adopted block', () => {
 
 test('a property label literal fails in every data domain', () => {
   for (const file of [
-    'packages/ui/src/blocks/data/inbox/inbox-definition.ts',
-    'packages/ui/src/blocks/data/documents/documents-definition.ts',
-    'packages/ui/src/blocks/data/revenue/labels.ts',
+    'packages/blocks/src/data/inbox/inbox-definition.ts',
+    'packages/blocks/src/data/documents/documents-definition.ts',
+    'packages/blocks/src/data/revenue/labels.ts',
   ])
     expect(rulesIn(file, "const columns = { due: 'Vencimento' }")).toEqual([
       "the property label 'Vencimento' comes from the vocabulary",
     ])
   expect(
     rulesIn(
-      'packages/ui/src/blocks/data/inbox/inbox.tsx',
+      'packages/blocks/src/data/inbox/inbox.tsx',
       "const probe = { label: 'Outra conta' }",
     ),
   ).toEqual(["'Outra conta' is not a vocabulary term"])
   expect(
     rulesIn(
-      'packages/ui/src/blocks/data/documents/documents.tsx',
+      'packages/blocks/src/data/documents/documents.tsx',
       "const probe = { label: 'Tipo' }",
     ),
   ).toEqual(["the property label 'Tipo' comes from the vocabulary"])
@@ -149,7 +149,7 @@ test('a property label literal fails in every data domain', () => {
 test('a column label under another key passes outside finance and legal', () => {
   expect(
     rulesIn(
-      'packages/ui/src/blocks/data/inbox/inbox-definition.ts',
+      'packages/blocks/src/data/inbox/inbox-definition.ts',
       "const origins = { deadline: 'Prazo', header: 'Vencimento' }",
     ),
   ).toEqual([])
@@ -167,7 +167,7 @@ test('the same property label outside the data domains passes', () => {
 test('free text next to a property name in another key outside finance and legal passes', () => {
   expect(
     findInSource(
-      'packages/ui/src/blocks/data/shared/labels.ts',
+      'packages/blocks/src/data/shared/labels.ts',
       "const client = { name: 'Cliente' }",
     ),
   ).toEqual([])

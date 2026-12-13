@@ -14,7 +14,7 @@ import {
   KanbanCardSkeleton,
   KanbanCardTitle,
   PersonProperty,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useState } from 'react'
 import {
   type Deal,

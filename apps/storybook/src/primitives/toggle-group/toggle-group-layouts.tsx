@@ -12,8 +12,8 @@ import {
   ToggleGroupItem,
   type ToggleGroupProps,
   ToggleGroupSeparator,
-} from '@tc96/ui/toggle-group'
-import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/ui/tooltip'
+} from '@tc96/primitives/toggle-group'
+import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/primitives/tooltip'
 import { Fragment, useState } from 'react'
 import { alignments, disabledAlignment } from './toggle-group-variants.ts'
 

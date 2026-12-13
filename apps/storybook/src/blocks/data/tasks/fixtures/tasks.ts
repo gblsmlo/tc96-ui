@@ -3,7 +3,7 @@ import type {
   TasksPerson,
   TasksTag,
   TasksTask,
-} from '@tc96/ui/blocks/data/tasks'
+} from '@tc96/blocks/data/tasks'
 
 export const savedViews = [
   { id: 'mine', label: 'Minhas tarefas' },

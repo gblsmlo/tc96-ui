@@ -1,5 +1,5 @@
-import type { RichTextEditor2Person } from '@tc96/ui/blocks/application/rich-text-editor/rich-text-editor-2'
-import type { RichTextValue } from '@tc96/ui/patterns/rich-text-editor'
+import type { RichTextEditor2Person } from '@tc96/blocks/application/rich-text-editor/rich-text-editor-2'
+import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
 
 export const people: RichTextEditor2Person[] = [
   { id: 'ana', name: 'Ana Souza', role: 'Líder de plantão' },

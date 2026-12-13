@@ -3,7 +3,7 @@ import {
   type CollectionRecords,
   GalleryRowSkeleton,
   GalleryView,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../test-utils/meta-component'
 import type { DocumentActions } from '../collection/fixtures/document-renderers'
@@ -15,7 +15,7 @@ import {
 } from './gallery-controls.ts'
 import { ComposedGallery, DocumentsGallery } from './gallery-layouts.tsx'
 import '@storybook/react-vite'
-import { Card } from '@tc96/ui/card'
+import { Card } from '@tc96/primitives/card'
 import { Slot } from '../../test-utils/anatomy-slot'
 import {
   type DocumentRecord,

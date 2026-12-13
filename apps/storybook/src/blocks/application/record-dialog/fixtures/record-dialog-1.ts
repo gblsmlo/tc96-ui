@@ -1,7 +1,7 @@
 import type {
   RecordDialog1Person,
   RecordDialog1Slot,
-} from '@tc96/ui/blocks/application/record-dialog/record-dialog-1'
+} from '@tc96/blocks/application/record-dialog/record-dialog-1'
 
 export const recordDialog1People: readonly RecordDialog1Person[] = [
   { fallback: 'AS', label: 'Ana Souza', value: 'ana' },

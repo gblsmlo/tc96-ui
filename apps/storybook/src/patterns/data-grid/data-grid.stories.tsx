@@ -19,7 +19,7 @@ import {
   DataGridSortSubmenu,
   type PaginatedTable,
   useDataGrid,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { metaComponent } from '../../test-utils/meta-component'
 import { DataGridCanvas } from './data-grid-canvas.tsx'
 import {
@@ -34,7 +34,7 @@ import {
   TasksGrid,
 } from './data-grid-layouts.tsx'
 import '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import { useCallback, useEffect, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'

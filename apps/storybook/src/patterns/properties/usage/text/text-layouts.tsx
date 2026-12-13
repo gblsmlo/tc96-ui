@@ -1,5 +1,5 @@
 import { ShapesIcon } from '@phosphor-icons/react'
-import { TextProperty, type TextPropertyProps } from '@tc96/ui/patterns'
+import { TextProperty, type TextPropertyProps } from '@tc96/patterns'
 import { useState } from 'react'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import type { TextControls } from './text-controls.ts'

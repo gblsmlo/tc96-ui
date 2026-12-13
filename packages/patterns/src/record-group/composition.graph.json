@@ -1,0 +1,108 @@
+{
+  "pattern": "record-group",
+  "nodes": [
+    {
+      "id": "RecordGroupView",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupRow",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupItem",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupLink",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupSubgroup",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupMetrics",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupMetric",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupDivider",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordStatusBadge",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupLink",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupSubgroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupMetrics",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupDivider",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupSubgroup",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupMetrics",
+      "child": "RecordGroupMetric",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupItem",
+      "child": "RecordStatusBadge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupLink",
+      "child": "RecordStatusBadge",
+      "slot": "meta",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-recordgroup--list"
+}

@@ -1,7 +1,7 @@
 import type {
   GalleryPageSize,
   GalleryRowSkeletonAnatomy,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 
 export const documentCardAnatomy: GalleryRowSkeletonAnatomy = {
   action: true,

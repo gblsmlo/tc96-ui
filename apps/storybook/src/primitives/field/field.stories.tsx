@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
-import { Checkbox } from '@tc96/ui/checkbox'
+import { Button } from '@tc96/primitives/button'
+import { Checkbox } from '@tc96/primitives/checkbox'
 import {
   Field,
   FieldControl,
@@ -9,11 +9,11 @@ import {
   FieldItem,
   FieldLabel,
   FieldValidity,
-} from '@tc96/ui/field'
-import { Form } from '@tc96/ui/form'
-import { Input } from '@tc96/ui/input'
-import { Radio, RadioGroup } from '@tc96/ui/radio-group'
-import { Textarea } from '@tc96/ui/textarea'
+} from '@tc96/primitives/field'
+import { Form } from '@tc96/primitives/form'
+import { Input } from '@tc96/primitives/input'
+import { Radio, RadioGroup } from '@tc96/primitives/radio-group'
+import { Textarea } from '@tc96/primitives/textarea'
 import { type ComponentProps, type FormEvent, useState } from 'react'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 

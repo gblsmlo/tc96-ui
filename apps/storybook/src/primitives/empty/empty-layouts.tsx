@@ -1,5 +1,5 @@
 import { TrayIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Empty,
   EmptyContent,
@@ -7,8 +7,8 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from '@tc96/ui/empty'
-import { Input } from '@tc96/ui/input'
+} from '@tc96/primitives/empty'
+import { Input } from '@tc96/primitives/input'
 
 interface ComposedEmptyProps {
   actions?: boolean

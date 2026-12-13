@@ -7,8 +7,8 @@ import {
   RadioButtonIcon,
   UsersIcon,
 } from '@phosphor-icons/react'
-import { formatDate } from '@tc96/ui/helpers/date'
-import { formatAmount } from '@tc96/ui/helpers/format'
+import { formatDate } from '@tc96/core/helpers/date'
+import { formatAmount } from '@tc96/core/helpers/format'
 import {
   MenuCheckboxItem,
   MenuGroup,
@@ -16,7 +16,7 @@ import {
   MenuSub,
   MenuSubPopup,
   MenuSubTrigger,
-} from '@tc96/ui/menu'
+} from '@tc96/primitives/menu'
 import {
   CollectionToolbar,
   KanbanCard,
@@ -36,13 +36,13 @@ import {
   SelectProperty,
   ViewSettings,
   ViewSettingsSection,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import {
   CollectionFrame,
   CollectionFrameBody,
   CollectionFrameHeader,
-} from '@tc96/ui/patterns/collection/composition/collection-frame'
-import { Action } from '@tc96/ui/patterns/collection/shared/components/collection-action'
+} from '@tc96/patterns/collection/composition/collection-frame'
+import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
 import { useCallback, useMemo, useState } from 'react'
 import {
   createDealCollection,

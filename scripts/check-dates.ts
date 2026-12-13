@@ -16,7 +16,7 @@ export interface DateException {
 }
 
 const roots = ['packages/ui/src', 'apps/storybook/src']
-const helpersDirectory = 'packages/ui/src/helpers'
+const helpersDirectory = 'packages/core/src/helpers'
 const exceptionsPath = 'scripts/date-exceptions.json'
 
 export const formatterConstructors = ['DateTimeFormat', 'RelativeTimeFormat']
@@ -33,7 +33,7 @@ export const removedNames = [
   'formatWeekdayAndDay',
 ]
 
-const replacement = 'formatDate from @tc96/ui/helpers/date'
+const replacement = 'formatDate from @tc96/core/helpers/date'
 
 export function findInSource(file: string, source: string) {
   const sourceFile = ts.createSourceFile(

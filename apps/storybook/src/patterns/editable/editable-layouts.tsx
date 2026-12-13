@@ -11,7 +11,7 @@ import {
   EditableSubmit,
   EditableToolbar,
   EditableTrigger,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import type { EditableControls } from './editable-controls.ts'
 
 type RootProps = Omit<

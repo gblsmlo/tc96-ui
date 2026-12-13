@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ScatterChart, type ScatterChartProps } from '@tc96/ui/patterns'
+import { ScatterChart, type ScatterChartProps } from '@tc96/patterns'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import {
   AccountScatterWithDetail,

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Navbar12 } from '@tc96/ui/blocks/application/navbar/navbar-12'
+import { Navbar12 } from '@tc96/blocks/application/navbar/navbar-12'
 import { cta, items, logo, name } from '../fixtures/navbar-12.tsx'
 
 const meta = {

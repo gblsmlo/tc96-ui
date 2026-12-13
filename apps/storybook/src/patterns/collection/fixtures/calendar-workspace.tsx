@@ -10,12 +10,12 @@ import {
   CalendarView,
   type CalendarViewMode,
   toZonedDateTime,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import {
   CollectionFrame,
   CollectionFrameBody,
   CollectionFrameHeader,
-} from '@tc96/ui/patterns/collection/composition/collection-frame'
+} from '@tc96/patterns/collection/composition/collection-frame'
 import { useCallback, useMemo, useState } from 'react'
 import {
   CALENDAR_LOCALE,

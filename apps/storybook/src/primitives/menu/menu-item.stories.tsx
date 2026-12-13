@@ -8,7 +8,7 @@ import {
   TrashSimpleIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Menu,
   MenuCheckboxItem,
@@ -24,7 +24,7 @@ import {
   MenuSubPopup,
   MenuSubTrigger,
   MenuTrigger,
-} from '@tc96/ui/menu'
+} from '@tc96/primitives/menu'
 import type { ReactNode } from 'react'
 import { expect, screen, within } from 'storybook/test'
 

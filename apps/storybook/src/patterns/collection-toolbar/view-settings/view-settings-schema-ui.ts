@@ -3,8 +3,8 @@ import {
   propertyLabels,
   statusLabels,
   viewSettingsLabels,
-} from '@tc96/ui/lib/vocabulary'
-import { defineViewSettings } from '@tc96/ui/patterns'
+} from '@tc96/primitives/lib/vocabulary'
+import { defineViewSettings } from '@tc96/patterns'
 
 const organizeSection = {
   id: 'organize',

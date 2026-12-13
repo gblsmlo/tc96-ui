@@ -3,7 +3,7 @@ import {
   documentDetailsRecordPreviewSchema,
   documentRecordPreviewSchema,
   RecordPreview3,
-} from '@tc96/ui/blocks/application/record-preview/record-preview-3'
+} from '@tc96/blocks/application/record-preview/record-preview-3'
 import { expect, within } from 'storybook/test'
 import {
   documentDetailsValue,

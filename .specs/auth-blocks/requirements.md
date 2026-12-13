@@ -309,7 +309,7 @@ Como consumidor, quero que a página de redefinição mostre o tempo que falta p
 
 ## 8. Restrições
 
-- Segue o contrato dos patterns e as regras do `AGENTS.md`: sem comentários no código, Biome, `cn` de `@tc96/utils`, COSS por `@tc96/ui/<componente>`, sem override de borda, raio ou sombra num componente COSS sem exceção registrada em `scripts/override-exceptions.json`.
+- Segue o contrato dos patterns e as regras do `AGENTS.md`: sem comentários no código, Biome, `cn` de `@tc96/utils`, COSS por `@tc96/primitives/<componente>`, sem override de borda, raio ou sombra num componente COSS sem exceção registrada em `scripts/override-exceptions.json`.
 - Um block só importa a própria pasta e o `shared/` do grupo ([layer-decision-map](../../docs/architecture/layer-decision-map.md)); o `renderAnchor` vem de `ui`.
 - O item novo de `ui` entra em `packages/ui/ui.manifest.json` (`bun run check:coss` confere).
 - A mesma entrega altera dois grupos que já existem, `application/shell` e `ai-agents/flow`, para trocar o `render-link.tsx` local pelo `renderAnchor` de `ui`.

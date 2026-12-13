@@ -3,7 +3,7 @@ import {
   AppShellCollapsibleSidebar,
   type ShellBreadcrumbItem,
   type ShellNavGroup,
-} from '@tc96/ui/blocks/application/shell/app-shell-collapsible-sidebar'
+} from '@tc96/blocks/application/shell/app-shell-collapsible-sidebar'
 import { type ReactNode, useState } from 'react'
 import {
   shellNavigation,

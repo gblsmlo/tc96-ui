@@ -8,14 +8,14 @@ import {
   financeKindDirection,
   financeSituations,
   financeViews,
-} from '@tc96/ui/blocks/data/finance'
-import { propertyLabels } from '@tc96/ui/lib/vocabulary'
+} from '@tc96/blocks/data/finance'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   type CollectionDefinition,
   type CollectionState,
   extendCollection,
   initialCollectionState,
-} from '@tc96/ui/patterns/collection/core'
+} from '@tc96/patterns/collection/core'
 import { useEffect, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'

@@ -1,0 +1,123 @@
+{
+  "block": "application/stats/stats-2",
+  "domains": ["saas", "fintech"],
+  "nodes": [
+    {
+      "id": "Stats2",
+      "from": "@tc96/blocks/application/stats/stats-2"
+    },
+    {
+      "id": "WidgetShell",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "CardHeader",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "CardTitle",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "CardDescription",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "CardAction",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "CardPanel",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "Meter",
+      "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "MeterLabel",
+      "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "MeterValue",
+      "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "Amount",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Stats2",
+      "child": "WidgetShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetShell",
+      "child": "CardHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetShell",
+      "child": "CardPanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardHeader",
+      "child": "CardTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardHeader",
+      "child": "CardDescription",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardHeader",
+      "child": "CardAction",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardAction",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardPanel",
+      "child": "Meter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Meter",
+      "child": "MeterLabel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Meter",
+      "child": "MeterValue",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardPanel",
+      "child": "Amount",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-stats-stats2--default"
+}

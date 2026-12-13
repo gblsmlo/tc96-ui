@@ -1,19 +1,19 @@
 import type { DateRange } from '@daypicker/react'
 import { CalendarBlankIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { Calendar } from '@tc96/ui/calendar'
+import { Button } from '@tc96/primitives/button'
+import { Calendar } from '@tc96/primitives/calendar'
 import {
   addDays,
   formatDate,
   isValidDate,
   parseDateValue,
-} from '@tc96/ui/helpers/date'
+} from '@tc96/core/helpers/date'
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from '@tc96/ui/input-group'
-import { Popover, PopoverPopup, PopoverTrigger } from '@tc96/ui/popover'
+} from '@tc96/primitives/input-group'
+import { Popover, PopoverPopup, PopoverTrigger } from '@tc96/primitives/popover'
 import {
   type ChangeEvent,
   type ComponentProps,

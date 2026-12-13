@@ -370,23 +370,23 @@ function decomposition(composition: Composition) {
   const patterns = patternGraphs()
   const lines: string[] = []
   for (const node of composition.nodes.slice(1)) {
-    const graph = node.from.startsWith('@tc96/ui/blocks/')
+    const graph = node.from.startsWith('@tc96/blocks/')
       ? graphOf(
           join(
             uiSource,
             'blocks',
-            node.from.slice('@tc96/ui/blocks/'.length),
+            node.from.slice('@tc96/blocks/'.length),
             'composition.graph.json',
           ),
         )
-      : node.from === '@tc96/ui/patterns'
+      : node.from === '@tc96/patterns'
         ? (patterns.find((graph) => graph.nodes[0]?.id === node.id) ??
           patterns.find((graph) =>
             graph.nodes.some((part) => part.id === node.id),
           ))
         : undefined
     if (!graph) continue
-    const kind = node.from.startsWith('@tc96/ui/blocks/') ? 'block' : 'pattern'
+    const kind = node.from.startsWith('@tc96/blocks/') ? 'block' : 'pattern'
     lines.push(
       '',
       `### ${node.id} (${kind} ${(graph as { block?: string }).block ?? graph.pattern})`,
@@ -472,8 +472,8 @@ function ownBlockImports(code: string, folder: string, exported: Set<string>) {
       .filter(Boolean)
     return imported.every((name) => exported.has(name))
       ? whole.replace(
-          `'@tc96/ui/blocks/${from}'`,
-          `'@tc96/ui/blocks/${folder}'`,
+          `'@tc96/blocks/${from}'`,
+          `'@tc96/blocks/${folder}'`,
         )
       : whole
   })
@@ -650,7 +650,7 @@ export async function collectPrompt(
         })
       : []
   const isSharedPart = (node: CompositionNode) =>
-    node.from.startsWith('@tc96/ui/blocks/')
+    node.from.startsWith('@tc96/blocks/')
   const sharedParts = composition.nodes
     .slice(1)
     .filter(isSharedPart)

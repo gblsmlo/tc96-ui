@@ -10,7 +10,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from '@tc96/ui/select'
+} from '@tc96/primitives/select'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { esperarIndicadorADireita } from '../../test-utils/property-surface'
 import { SelectCanvas } from './select-frame.tsx'

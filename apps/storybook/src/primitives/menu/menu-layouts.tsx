@@ -15,7 +15,7 @@ import {
   TrashSimpleIcon,
   UsersIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Dialog,
   DialogClose,
@@ -24,7 +24,7 @@ import {
   DialogHeader,
   DialogPopup,
   DialogTitle,
-} from '@tc96/ui/dialog'
+} from '@tc96/primitives/dialog'
 import {
   Menu,
   MenuCheckboxItem,
@@ -41,7 +41,7 @@ import {
   MenuSubPopup,
   MenuSubTrigger,
   MenuTrigger,
-} from '@tc96/ui/menu'
+} from '@tc96/primitives/menu'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 
 interface MenuControls {

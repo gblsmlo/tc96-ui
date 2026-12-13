@@ -1,6 +1,6 @@
 import { FileTextIcon, PaperclipIcon } from '@phosphor-icons/react'
-import { Avatar, AvatarFallback } from '@tc96/ui/avatar'
-import { Button } from '@tc96/ui/button'
+import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
+import { Button } from '@tc96/primitives/button'
 import {
   type ActivityCommentEntry,
   ActivityComposer,
@@ -15,9 +15,9 @@ import {
   RecordGroup,
   RecordGroupLink,
   RecordProperties,
-} from '@tc96/ui/patterns'
-import { Text } from '@tc96/ui/text'
-import { Textarea } from '@tc96/ui/textarea'
+} from '@tc96/patterns'
+import { Text } from '@tc96/primitives/text'
+import { Textarea } from '@tc96/primitives/textarea'
 import { useRef, useState } from 'react'
 import {
   taskDisplayLabels,

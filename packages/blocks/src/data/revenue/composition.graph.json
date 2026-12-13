@@ -1,0 +1,73 @@
+{
+  "block": "data/revenue",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "Revenue",
+      "from": "@tc96/blocks/data/revenue"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "DataGridConditionFilters",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/primitives/input"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Revenue",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue",
+      "child": "DataGridConditionFilters",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Revenue",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Revenue",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Revenue",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-revenue--default"
+}

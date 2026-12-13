@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Checklist, type ChecklistItem } from '@tc96/ui/patterns'
+import { Checklist, type ChecklistItem } from '@tc96/patterns'
 import { useState } from 'react'
 import {
   expect,

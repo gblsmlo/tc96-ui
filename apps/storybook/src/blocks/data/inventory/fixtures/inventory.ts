@@ -1,7 +1,7 @@
 import {
   type InventoryProduct,
   inventoryRowOf,
-} from '@tc96/ui/blocks/data/inventory'
+} from '@tc96/blocks/data/inventory'
 
 export const products: InventoryProduct[] = [
   {

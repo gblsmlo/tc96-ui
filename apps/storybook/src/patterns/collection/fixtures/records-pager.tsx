@@ -5,12 +5,12 @@ import {
   CaretRightIcon,
   type Icon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Pagination,
   PaginationContent,
   PaginationItem,
-} from '@tc96/ui/pagination'
+} from '@tc96/primitives/pagination'
 
 export interface RecordsPagerProps {
   readonly label: string

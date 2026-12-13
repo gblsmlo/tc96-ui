@@ -26,7 +26,7 @@ Uma página inteira que compõe patterns é um template. Templates existem só c
 | --- | --- |
 | D1. Lugar | `apps/storybook/src/templates/`, uma pasta por template, com fixtures próprias |
 | D2. Título | `Templates/<Nome>` na sidebar, ao lado de `UI/` e `Patterns/` |
-| D3. Composição | O template importa patterns pelo barrel `@tc96/parttens` e componentes COSS por `@tc96/ui/<component>`; não cria componente que outro template reutilize. Um bloco que mais de um template precisa vira pattern |
+| D3. Composição | O template importa patterns pelo barrel `@tc96/parttens` e componentes COSS por `@tc96/primitives/<component>`; não cria componente que outro template reutilize. Um bloco que mais de um template precisa vira pattern |
 | D4. Cópia | O consumidor leva um template com `bun run story:source <id>` ou pelo painel Code, como qualquer story |
 | D5. Registry | `patternSources` em `packages/registry/src/manifest.ts` não ganha entrada de template; `docs/architecture/public-api-exports.json` não muda |
 

@@ -4,17 +4,17 @@ import {
   EnvelopeSimpleIcon,
   TrayIcon,
 } from '@phosphor-icons/react'
-import { Badge } from '@tc96/ui/badge'
+import { Badge } from '@tc96/primitives/badge'
 import {
   Card,
   CardAction,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@tc96/ui/card'
-import type { CalendarDate } from '@tc96/ui/helpers/calendar-date'
-import { formatDate } from '@tc96/ui/helpers/date'
-import { emptyValueLabels, propertyLabels } from '@tc96/ui/lib/vocabulary'
+} from '@tc96/primitives/card'
+import type { CalendarDate } from '@tc96/core/helpers/calendar-date'
+import { formatDate } from '@tc96/core/helpers/date'
+import { emptyValueLabels, propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   CalendarEventChip,
   CalendarEventChipOpenTrigger,
@@ -41,9 +41,9 @@ import {
   ListRowSelect,
   ListRowTitle,
   ListRowTrailing,
-} from '@tc96/ui/patterns'
-import { Text } from '@tc96/ui/text'
-import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/toggle-group'
+} from '@tc96/patterns'
+import { Text } from '@tc96/primitives/text'
+import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 
 export interface Entry {
   archived?: boolean

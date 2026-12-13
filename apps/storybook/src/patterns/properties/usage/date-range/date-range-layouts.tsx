@@ -3,7 +3,7 @@ import {
   type DateRange,
   DateRangeProperty,
   type DateRangePropertyProps,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useState } from 'react'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import type { DateRangeControls } from './date-range-controls.ts'

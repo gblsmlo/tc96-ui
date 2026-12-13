@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { PhoneInput } from '@tc96/ui/patterns/properties/display/phone-input/phone-input'
+import { PhoneInput } from '@tc96/patterns/properties/display/phone-input/phone-input'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import * as examples from './examples.tsx'

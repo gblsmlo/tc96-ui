@@ -5,7 +5,7 @@ import {
   type ViewSwitcherActionDetails,
   type ViewSwitcherIconMap,
   type ViewSwitcherSchemaView,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useMemo, useState } from 'react'
 import type { ViewSwitcherControls } from './view-switcher-controls.ts'
 import { type SavedView, savedViews, ViewIcon } from './view-switcher-data.tsx'

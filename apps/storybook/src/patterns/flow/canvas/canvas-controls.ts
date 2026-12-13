@@ -1,4 +1,4 @@
-import type { FlowDirection } from '@tc96/ui/patterns'
+import type { FlowDirection } from '@tc96/patterns'
 import type { CanvasRunName } from './canvas-variants.ts'
 
 export interface CanvasControls {

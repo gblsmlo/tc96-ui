@@ -1,4 +1,4 @@
-import type { FlowInspectorTab, FlowRunStatus } from '@tc96/ui/patterns'
+import type { FlowInspectorTab, FlowRunStatus } from '@tc96/patterns'
 import type { InspectorLogSetName } from './inspector-variants.ts'
 
 export interface InspectorControls {

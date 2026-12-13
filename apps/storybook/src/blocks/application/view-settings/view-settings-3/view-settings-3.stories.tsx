@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ViewSettings3 } from '@tc96/ui/blocks/application/view-settings/view-settings-3'
+import { ViewSettings3 } from '@tc96/blocks/application/view-settings/view-settings-3'
 import { fn } from 'storybook/test'
 import {
   boardModes,

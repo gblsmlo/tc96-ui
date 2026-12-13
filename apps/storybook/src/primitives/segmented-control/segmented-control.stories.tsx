@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
-import { RadioGroupPrimitive, RadioPrimitive } from '@tc96/ui/radio-group'
+import { Button } from '@tc96/primitives/button'
+import { RadioGroupPrimitive, RadioPrimitive } from '@tc96/primitives/radio-group'
 import {
   SegmentedControl,
   SegmentedControlItem,
-} from '@tc96/ui/segmented-control'
+} from '@tc96/primitives/segmented-control'
 import {
   expect,
   fn,

@@ -1,5 +1,5 @@
 import type { ArgTypes, Decorator } from '@storybook/react-vite'
-import type { RecordGroupFilterValues } from '@tc96/ui/patterns'
+import type { RecordGroupFilterValues } from '@tc96/patterns'
 import { type ComponentType, type ReactElement, useState } from 'react'
 import { fn } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'

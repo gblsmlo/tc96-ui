@@ -1,4 +1,4 @@
-import { defineRecordGroup, defineRecordPreview } from '@tc96/ui/patterns'
+import { defineRecordGroup, defineRecordPreview } from '@tc96/patterns'
 
 const details = defineRecordGroup({
   display: 'fields',

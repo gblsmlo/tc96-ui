@@ -1,6 +1,6 @@
 import { DotsThreeIcon, FileTextIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
-import { IconFrame } from '@tc96/ui/icon-frame'
+import { Button } from '@tc96/primitives/button'
+import { IconFrame } from '@tc96/primitives/icon-frame'
 import {
   type CollectionRecords,
   DateProperty,
@@ -21,8 +21,8 @@ import {
   ListViewHeader,
   ListViewHeaderCell,
   type ListViewSortDirection,
-} from '@tc96/ui/patterns'
-import { Text } from '@tc96/ui/text'
+} from '@tc96/patterns'
+import { Text } from '@tc96/primitives/text'
 import { useState } from 'react'
 import {
   type CollectionItem,

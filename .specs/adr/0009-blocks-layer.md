@@ -24,7 +24,7 @@
 
 ## Decision
 
-Vamos acrescentar a camada `blocks` acima de `patterns`, em `packages/ui/src/blocks` (importada como `@tc96/ui/blocks/*`), organizada em categorias. Os templates instaláveis passam a ser blocks, e o nome "template" fica reservado às telas que só existem no Storybook.
+Vamos acrescentar a camada `blocks` acima de `patterns`, em `packages/ui/src/blocks` (importada como `@tc96/blocks/*`), organizada em categorias. Os templates instaláveis passam a ser blocks, e o nome "template" fica reservado às telas que só existem no Storybook.
 
 **Axis that decided it:** boundary
 
@@ -34,7 +34,7 @@ Vamos acrescentar a camada `blocks` acima de `patterns`, em `packages/ui/src/blo
 | D2. Direção | `blocks` → `parttens` → `ui` → `utils` (`helpers` sem React; `elements` saiu e Text e IconFrame estão em `ui`). Pattern nunca importa block; block nunca importa outro block. Peças de um grupo ficam em `<categoria>/<grupo>/shared/`; uma peça de que blocks de grupos diferentes precisam desce para pattern, ou para `ui` se não tiver domínio. Block importa pattern por arquivo, não pelo barrel (ADR 0005 D3), e pode usar só `ui`. Block segue o contrato dos patterns: controlado, sem fetch, sessão, cookie, provider de auth ou tema |
 | D3. Categorias e caminho | `packages/ui/src/blocks/<categoria>/<grupo>/<block>/`, com as categorias `application`, `data`, `charts`, `solutions`, `ai-agents`, `ecommerce` e `marketing`. Story `Blocks/<Categoria>/<Grupo>/<Nome>`, com os nomes de exibição Application, Data, Charts, Solutions, AI & Agents, eCommerce e Marketing. O nome do item no registry não leva a categoria e é único (`login-1`). Desempate: domínio explícito vence o genérico; Solutions só recebe vertical sem categoria própria; entre Data e Charts decide o conteúdo dominante (registros ou métricas); Application fica com moldura e acesso |
 | D4. Migração | `app-shell-1..4` ficam em `application/shell/`. `workflow-editor` e `agent-builder` saem de `application/flow/` e vão para `ai-agents/flow/`. Os blocks de auth previstos ficam em `application/auth/` (`login-1`, `signup-1`, `forgot-password-1`, `reset-password-1`, `otp-1`), com spec própria antes da implementação |
-| D5. Pacote | `packages/templates` (`@tc96/templates`) deixa de existir; os blocks vivem em `packages/ui/src/blocks`, importados como `@tc96/ui/blocks/*` (ADR 0010, `:34`; corrigido em 2026-12-10, gh-746: o pacote separado `packages/blocks` existiu e foi movido para `packages/ui/src/blocks` no commit 0ef05d48). O especificador `tc96/blocks` existiu no 0.1.0 e foi removido (`docs/architecture/public-api-baseline.md:3`); o nome volta com outro sentido |
+| D5. Pacote | `packages/templates` (`@tc96/templates`) deixa de existir; os blocks vivem em `packages/ui/src/blocks`, importados como `@tc96/blocks/*` (ADR 0010, `:34`; corrigido em 2026-12-10, gh-746: o pacote separado `packages/blocks` existiu e foi movido para `packages/ui/src/blocks` no commit 0ef05d48). O especificador `tc96/blocks` existiu no 0.1.0 e foi removido (`docs/architecture/public-api-baseline.md:3`); o nome volta com outro sentido |
 | D6. Storybook | A raiz `Application` vira `Blocks`; `Templates/Doc` vira `Blocks/Doc`; a raiz `Templates` fica só com as telas do Storybook (ADR 0004) |
 | D7. API pública | Cada block entra em `docs/architecture/public-api-exports.json` como `block:<nome>` (antes `template:<nome>`) |
 | D8. Vocabulário | "template" deixa de nomear algo instalável. "bloco" não é usado nos docs para uma peça de pattern. "pattern" no tc96 é componente composto reutilizável, não a orientação de design do GOV.UK |
@@ -65,7 +65,7 @@ O mapa de decisão, com a matriz e a árvore para escolher a camada e a categori
 | Invariante | Tipo | Como verificar |
 | --- | --- | --- |
 | Não existem `packages/templates` nem `packages/blocks`; os blocks estão em `packages/ui/src/blocks` | (proposed) static | `ls packages/` na revisão e no `boundaries:check` |
-| `boundaries:check` recusa um arquivo de `parttens` que importa `@tc96/ui/blocks/*` | static | `bun run boundaries:check`, com `blocks` na tabela de `scripts/check-boundaries.ts` |
+| `boundaries:check` recusa um arquivo de `parttens` que importa `@tc96/blocks/*` | static | `bun run boundaries:check`, com `blocks` na tabela de `scripts/check-boundaries.ts` |
 | Um block só importa a própria pasta e o `shared/` do seu grupo; nenhum block importa outro block | static | `bun run boundaries:check`; casos em `scripts/check-boundaries.test.ts` |
 | Todo título de story de block começa com `Blocks/` | (proposed) static | `grep -rn "title:"` nas stories de block |
 | Cada pasta de block é `<categoria>/<grupo>/<block>`, com categoria da lista de D3 | (proposed) unit | teste que lista `packages/ui/src/blocks` e confere profundidade e categoria |

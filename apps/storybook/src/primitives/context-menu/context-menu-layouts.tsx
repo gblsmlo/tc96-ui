@@ -22,7 +22,7 @@ import {
   ContextMenuSubPopup,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from '@tc96/ui/context-menu'
+} from '@tc96/primitives/context-menu'
 import { type ComponentProps, useEffect, useRef } from 'react'
 
 interface ContextMenuControls {

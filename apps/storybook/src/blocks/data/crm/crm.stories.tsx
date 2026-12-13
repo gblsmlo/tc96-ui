@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Crm, type CrmProps } from '@tc96/ui/blocks/data/crm'
+import { Crm, type CrmProps } from '@tc96/blocks/data/crm'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
@@ -42,7 +42,7 @@ const meta = {
   parameters: {
     docs: {
       usage: `
-import { Crm } from '@tc96/ui/blocks/data/crm'
+import { Crm } from '@tc96/blocks/data/crm'
 
 export function LeadsScreen({ leads, stages, owners, tags, state, onStateChange, onAction }) {
   return (

@@ -1,8 +1,9 @@
-import { existsSync } from 'node:fs'
+import { existsSync, realpathSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import ts from 'typescript'
 import { blockSources, patternSources } from '../packages/registry/src/manifest'
+import { isDirectoryEntry } from './files'
 
 export interface CompositionViolation {
   pattern: string
@@ -47,8 +48,8 @@ const componentsDirectory = 'packages/ui/src/components'
 const storiesRoot = 'apps/storybook/src'
 const storiesPatternsDirectory = 'apps/storybook/src/patterns'
 const exceptionsPath = 'scripts/composition-exceptions.json'
-const patternsAlias = '@tc96/ui/patterns'
-const aliasPrefix = '@tc96/ui/'
+const patternsAlias = '@tc96/patterns'
+const aliasPrefix = '@tc96/primitives/'
 
 export function withoutExceptions(
   found: readonly CompositionViolation[],
@@ -210,14 +211,26 @@ export function readStoryEntries(
   return ids
 }
 
-async function walk(directory: string, accept: (name: string) => boolean) {
+async function walk(
+  directory: string,
+  accept: (name: string) => boolean,
+  seen = new Set<string>(),
+) {
   if (!existsSync(directory)) return []
+  let real: string
+  try {
+    real = realpathSync(directory)
+  } catch {
+    return []
+  }
+  if (seen.has(real)) return []
+  seen.add(real)
   const found: string[] = []
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name)
-    if (entry.isDirectory()) {
+    if (isDirectoryEntry(entry, path)) {
       if (entry.name !== 'node_modules')
-        found.push(...(await walk(path, accept)))
+        found.push(...(await walk(path, accept, seen)))
     } else if (accept(entry.name)) found.push(path)
   }
   return found
@@ -584,7 +597,7 @@ export async function checkComposition() {
 }
 
 const blocksDirectory = 'packages/ui/src/blocks'
-const blocksAlias = '@tc96/ui/blocks/'
+const blocksAlias = '@tc96/blocks/'
 export const blockDomains = ['lawtech', 'fintech', 'saas', 'shared'] as const
 
 export function findBlockShapeProblems(block: string, value: unknown) {

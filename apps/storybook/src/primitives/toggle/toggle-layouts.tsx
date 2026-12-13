@@ -1,5 +1,5 @@
 import { TextBIcon } from '@phosphor-icons/react'
-import { Toggle, type ToggleProps } from '@tc96/ui/toggle'
+import { Toggle, type ToggleProps } from '@tc96/primitives/toggle'
 
 type ComposedToggleProps = Omit<ToggleProps, 'children'> & {
   icon?: boolean

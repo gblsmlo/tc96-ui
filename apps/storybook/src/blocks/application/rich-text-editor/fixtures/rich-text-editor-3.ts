@@ -1,5 +1,5 @@
-import { formatDate } from '@tc96/ui/helpers/date'
-import type { RichTextValue } from '@tc96/ui/patterns/rich-text-editor'
+import { formatDate } from '@tc96/core/helpers/date'
+import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
 
 export const redlineAuthor = { id: 'ana', name: 'Ana Souza' }
 

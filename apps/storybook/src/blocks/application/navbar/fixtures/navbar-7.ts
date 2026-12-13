@@ -3,7 +3,7 @@ import type {
   Navbar7Range,
   Navbar7RefreshOption,
   Navbar7SearchItem,
-} from '@tc96/ui/blocks/application/navbar/navbar-7'
+} from '@tc96/blocks/application/navbar/navbar-7'
 
 export const breadcrumb: Navbar7Crumb[] = [
   { href: '/analises', id: 'analytics', label: 'Análises' },

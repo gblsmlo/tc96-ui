@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
-import { Form } from '@tc96/ui/form'
-import { Radio, RadioGroup } from '@tc96/ui/radio-group'
+import { Button } from '@tc96/primitives/button'
+import { Form } from '@tc96/primitives/form'
+import { Radio, RadioGroup } from '@tc96/primitives/radio-group'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import {
   CardRadioGroup,

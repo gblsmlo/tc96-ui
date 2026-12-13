@@ -3,7 +3,7 @@ import {
   PencilLineIcon,
   XIcon,
 } from '@phosphor-icons/react'
-import { IconLabelProperty } from '@tc96/ui/patterns'
+import { IconLabelProperty } from '@tc96/patterns'
 
 export function RecordDates() {
   return (

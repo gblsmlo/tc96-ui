@@ -2,7 +2,7 @@ import type {
   Dashboard6LossReason,
   Dashboard6Stage,
   Dashboard6Summary,
-} from '@tc96/ui/blocks/application/dashboard/dashboard-6'
+} from '@tc96/blocks/application/dashboard/dashboard-6'
 
 export const crmPeriodOptions = [
   { label: 'Este mês', value: 'month' },

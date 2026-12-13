@@ -1,4 +1,4 @@
-import type { SettingsAccount3Invoice } from '@tc96/ui/blocks/application/settings/account/settings-account-3'
+import type { SettingsAccount3Invoice } from '@tc96/blocks/application/settings/account/settings-account-3'
 
 export const settingsAccount3Invoices: SettingsAccount3Invoice[] = [
   { amount: 189.9, date: '15 nov 2026', id: 'inv-2026-11', status: 'paid' },

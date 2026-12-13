@@ -121,7 +121,7 @@ packages/ui/src/blocks/data/finance/
   contexts/entries.tsx  receivables.tsx  statement.tsx  client-money.tsx  payments.tsx
 ```
 
-Os nomes seguem o Legal um a um: `Finance`, `FinanceProps`, `FinanceContext`, `financeContexts`, `financeViews`, `financeDefaultVisibleColumns`, `FinanceDefinition`, `FinanceLabels`, `FinanceLabelsOverride`, `FinancePreference`, `labels.contexts.<context>`, `resolveFinanceLabels`, `defaultFinanceLabels`. Datas por `@tc96/ui/helpers/date` (`DataDate` do `data/shared/properties`, como `legal-fields.tsx:132-154`); status por `defineStatusAppearance` de `@tc96/ui/lib/vocabulary` (como `legal-options.ts:77-87`).
+Os nomes seguem o Legal um a um: `Finance`, `FinanceProps`, `FinanceContext`, `financeContexts`, `financeViews`, `financeDefaultVisibleColumns`, `FinanceDefinition`, `FinanceLabels`, `FinanceLabelsOverride`, `FinancePreference`, `labels.contexts.<context>`, `resolveFinanceLabels`, `defaultFinanceLabels`. Datas por `@tc96/core/helpers/date` (`DataDate` do `data/shared/properties`, como `legal-fields.tsx:132-154`); status por `defineStatusAppearance` de `@tc96/primitives/lib/vocabulary` (como `legal-options.ts:77-87`).
 
 ### 4.2 Diferenças em relação ao Legal
 

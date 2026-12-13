@@ -4,7 +4,7 @@ import {
   MapPinIcon,
   PhoneIcon,
 } from '@phosphor-icons/react'
-import { TextProperty } from '@tc96/ui/patterns'
+import { TextProperty } from '@tc96/patterns'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import { StatefulText } from './text-layouts.tsx'
 

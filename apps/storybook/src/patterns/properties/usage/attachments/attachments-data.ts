@@ -1,4 +1,4 @@
-import type { AttachmentType } from '@tc96/ui/patterns'
+import type { AttachmentType } from '@tc96/patterns'
 
 export interface AttachmentItem {
   href: string

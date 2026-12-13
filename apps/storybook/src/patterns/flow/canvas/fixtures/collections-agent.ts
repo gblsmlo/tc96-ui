@@ -4,7 +4,7 @@ import {
   type FlowStepType,
   flowStepNodeSize,
   tidyTree,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 
 export const collectionsStepTypes: FlowStepType[] = [
   {

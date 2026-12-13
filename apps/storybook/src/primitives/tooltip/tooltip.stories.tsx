@@ -4,7 +4,7 @@ import {
   TooltipPopup,
   TooltipProvider,
   TooltipTrigger,
-} from '@tc96/ui/tooltip'
+} from '@tc96/primitives/tooltip'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { TooltipFrame } from './tooltip-frame.tsx'
 import {

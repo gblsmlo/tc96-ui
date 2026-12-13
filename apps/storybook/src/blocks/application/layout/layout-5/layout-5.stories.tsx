@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Layout5 } from '@tc96/ui/blocks/application/layout/layout-5'
+import { Layout5 } from '@tc96/blocks/application/layout/layout-5'
 import { withAppShell } from '../../../../templates/fixtures/app-shell'
 import {
   TaskBody,

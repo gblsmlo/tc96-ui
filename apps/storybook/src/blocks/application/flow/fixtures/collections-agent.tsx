@@ -5,8 +5,8 @@ import type {
   FlowStep,
   FlowStepStats,
   FlowStepType,
-} from '@tc96/ui/blocks/application/flow/flow-2'
-import { flowStepNodeSize, tidyTree } from '@tc96/ui/patterns/flow/canvas/core'
+} from '@tc96/blocks/application/flow/flow-2'
+import { flowStepNodeSize, tidyTree } from '@tc96/patterns/flow/canvas/core'
 import type { IconModule } from '@thesvg/icons'
 import anthropic from '@thesvg/icons/anthropic'
 import clickup from '@thesvg/icons/clickup'

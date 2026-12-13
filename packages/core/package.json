@@ -1,0 +1,11 @@
+{
+  "name": "@tc96/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./helpers/*": "./src/helpers/*.ts",
+    "./property-tone": "./src/property-tone.ts",
+    "./composer-query": "./src/composer-query.ts",
+    "./vocabulary": "./src/vocabulary.ts"
+  }
+}

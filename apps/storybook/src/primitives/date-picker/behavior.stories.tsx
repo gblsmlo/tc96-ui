@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { addDays, formatDate } from '@tc96/ui/helpers/date'
+import { addDays, formatDate } from '@tc96/core/helpers/date'
 import {
   expect,
   fireEvent,

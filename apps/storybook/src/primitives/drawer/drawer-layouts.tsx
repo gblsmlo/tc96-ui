@@ -6,7 +6,7 @@ import {
   ShareNetworkIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Drawer,
   DrawerClose,
@@ -29,7 +29,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
   type DrawerVariant,
-} from '@tc96/ui/drawer'
+} from '@tc96/primitives/drawer'
 import { type ComponentProps, useState } from 'react'
 
 export interface DrawerControls {

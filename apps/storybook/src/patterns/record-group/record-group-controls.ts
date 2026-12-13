@@ -1,7 +1,7 @@
 import type {
   RecordGroupActionsAlign,
   RecordGroupVariant,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 
 export const recordGroupVariants: readonly RecordGroupVariant[] = [
   'plain',

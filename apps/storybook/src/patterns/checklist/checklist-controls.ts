@@ -1,4 +1,4 @@
-import type { ChecklistDensity, ChecklistVariant } from '@tc96/ui/patterns'
+import type { ChecklistDensity, ChecklistVariant } from '@tc96/patterns'
 
 export interface ChecklistControls {
   addLabel: string

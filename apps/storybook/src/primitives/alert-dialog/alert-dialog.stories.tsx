@@ -8,7 +8,7 @@ import {
   AlertDialogPopup,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@tc96/ui/alert-dialog'
+} from '@tc96/primitives/alert-dialog'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { alertDialogControlArgs } from './alert-dialog-controls.ts'
 import {

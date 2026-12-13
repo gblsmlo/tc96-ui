@@ -1,4 +1,4 @@
-import { defaultMaxListDepth } from '@tc96/ui/patterns'
+import { defaultMaxListDepth } from '@tc96/patterns'
 
 export const richTextLabelPresets = ['default', 'english'] as const
 

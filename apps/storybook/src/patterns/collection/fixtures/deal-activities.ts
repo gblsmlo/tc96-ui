@@ -1,7 +1,7 @@
 import type {
   CalendarEventChipTone,
   CollectionRecords,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { type Deal, initialDeals, isOpenStage } from './deals'
 
 export type ActivityKind = 'call' | 'meeting' | 'demo' | 'proposal' | 'closing'

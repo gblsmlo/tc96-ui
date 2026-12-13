@@ -1,4 +1,4 @@
-import type { RecordDialogBodyWidth, RecordDialogSize } from '@tc96/ui/patterns'
+import type { RecordDialogBodyWidth, RecordDialogSize } from '@tc96/patterns'
 
 export const recordDialogSizes: readonly RecordDialogSize[] = [
   'small',

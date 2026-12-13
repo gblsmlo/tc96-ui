@@ -2,7 +2,7 @@ import type {
   Navbar8Category,
   Navbar8Notification,
   Navbar8User,
-} from '@tc96/ui/blocks/application/navbar/navbar-8'
+} from '@tc96/blocks/application/navbar/navbar-8'
 
 export const categories: Navbar8Category[] = [
   { id: 'all', label: 'Todos' },

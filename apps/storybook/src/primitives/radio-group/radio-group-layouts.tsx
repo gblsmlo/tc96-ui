@@ -4,10 +4,10 @@ import {
   FieldError,
   FieldItem,
   FieldLabel,
-} from '@tc96/ui/field'
-import { Fieldset, FieldsetLegend } from '@tc96/ui/fieldset'
-import { Label } from '@tc96/ui/label'
-import { Radio, RadioGroup } from '@tc96/ui/radio-group'
+} from '@tc96/primitives/field'
+import { Fieldset, FieldsetLegend } from '@tc96/primitives/fieldset'
+import { Label } from '@tc96/primitives/label'
+import { Radio, RadioGroup } from '@tc96/primitives/radio-group'
 import { useId } from 'react'
 import {
   disabledFramework,

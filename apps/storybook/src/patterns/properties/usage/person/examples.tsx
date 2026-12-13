@@ -1,4 +1,4 @@
-import { PersonProperty, PersonPropertyBadge } from '@tc96/ui/patterns'
+import { PersonProperty, PersonPropertyBadge } from '@tc96/patterns'
 import { lawFirmOptions, personOptions } from './person-data.ts'
 import { StatefulPerson } from './person-layouts.tsx'
 

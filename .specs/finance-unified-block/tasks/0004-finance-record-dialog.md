@@ -44,7 +44,7 @@ inputs: ../design.md (sections 8, 7.1 to 7.3 for PR 2); owner answers to G1, G5,
   - **Acceptance:**
     - The existing matters stories and the `onSave` shape of `matters` are unchanged: `bun run typecheck` and `bun run storybook:typecheck` pass with `finance-record-dialog-layouts.tsx` untouched.
     - `grep -rn "financeRecordDialogContexts" packages/ui/src/blocks/application/record-dialog/finance` only matches the context map and `contexts/matters.ts`.
-    - The block imports no other block; dates go through `@tc96/ui/helpers/date` only.
+    - The block imports no other block; dates go through `@tc96/core/helpers/date` only.
   - **Evidence:** `bunx biome check packages/ui/src/blocks/application/record-dialog/finance` exit 0.
   - **Out of this Task:** the three new contexts (T2 to T4).
 

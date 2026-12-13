@@ -1,4 +1,4 @@
-import type { SettingsIntegration2App } from '@tc96/ui/blocks/application/settings/integration/settings-integration-2'
+import type { SettingsIntegration2App } from '@tc96/blocks/application/settings/integration/settings-integration-2'
 import googleLogo from '@thesvg/icons/google'
 import slackLogo from '@thesvg/icons/slack'
 import stripeLogo from '@thesvg/icons/stripe'

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Navbar1 } from '@tc96/ui/blocks/application/navbar/navbar-1'
+import { Navbar1 } from '@tc96/blocks/application/navbar/navbar-1'
 import {
   createLocalRoom,
   RichTextEditor4,
-} from '@tc96/ui/blocks/application/rich-text-editor/rich-text-editor-4'
-import { ToastProvider } from '@tc96/ui/toast'
+} from '@tc96/blocks/application/rich-text-editor/rich-text-editor-4'
+import { ToastProvider } from '@tc96/primitives/toast'
 import { fn } from 'storybook/test'
 import {
   localUser,

@@ -1,4 +1,4 @@
-import { formatDate } from '@tc96/ui/helpers/date'
+import { formatDate } from '@tc96/core/helpers/date'
 import {
   CalendarEventChip,
   CalendarEventChipOpenTrigger,
@@ -8,7 +8,7 @@ import {
   type CalendarRecordReschedule,
   CalendarView,
   type CalendarViewProps,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import { itemSchedule } from '../collection/fixtures/default-collection'
 import type { CalendarControls } from './calendar-controls.ts'

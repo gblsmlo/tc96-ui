@@ -1,5 +1,5 @@
-import { enVocabularyLabels, statusLabels } from '@tc96/ui/lib/vocabulary'
-import type { AgendaEvent, ProjectSubtask } from '@tc96/ui/patterns'
+import { enVocabularyLabels, statusLabels } from '@tc96/primitives/lib/vocabulary'
+import type { AgendaEvent, ProjectSubtask } from '@tc96/patterns'
 
 export type ProgressPeriod = 'month' | 'quarter'
 

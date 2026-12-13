@@ -1,4 +1,4 @@
-import type { SettingsCatalog7Reason } from '@tc96/ui/blocks/application/settings/catalog/settings-catalog-7'
+import type { SettingsCatalog7Reason } from '@tc96/blocks/application/settings/catalog/settings-catalog-7'
 
 export interface SettingsCatalog7Data {
   allowCustomReason: boolean

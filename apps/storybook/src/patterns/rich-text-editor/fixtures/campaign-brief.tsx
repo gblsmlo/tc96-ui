@@ -11,7 +11,7 @@ import {
   TargetIcon,
   UserCheckIcon,
 } from '@phosphor-icons/react'
-import { richTextToPlainText } from '@tc96/ui/helpers/rich-text'
+import { richTextToPlainText } from '@tc96/core/helpers/rich-text'
 import {
   EditableText,
   EditorTitle,
@@ -23,7 +23,7 @@ import {
   type RichTextEditorHandle,
   type RichTextValue,
   SelectProperty,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useRef, useState } from 'react'
 import { readStored, writeStored } from '../../../test-utils/usage-kit'
 import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'

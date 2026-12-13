@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { statusLabels } from '@tc96/ui/lib/vocabulary'
-import { RecordProperties } from '@tc96/ui/patterns'
+import { statusLabels } from '@tc96/primitives/lib/vocabulary'
+import { RecordProperties } from '@tc96/patterns'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
   taskDisplayLabels,

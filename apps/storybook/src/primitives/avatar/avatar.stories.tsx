@@ -5,7 +5,7 @@ import {
   AvatarGroup,
   AvatarGroupCount,
   AvatarImage,
-} from '@tc96/ui/avatar'
+} from '@tc96/primitives/avatar'
 import {
   expect,
   fn,

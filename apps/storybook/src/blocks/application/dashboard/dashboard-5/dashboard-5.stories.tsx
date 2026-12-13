@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Dashboard5 } from '@tc96/ui/blocks/application/dashboard/dashboard-5'
+import { Dashboard5 } from '@tc96/blocks/application/dashboard/dashboard-5'
 import { fn } from 'storybook/test'
 import {
   appointments,

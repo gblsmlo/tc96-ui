@@ -11,8 +11,8 @@ import {
   AutocompletePopup,
   AutocompleteStatus,
   AutocompleteTrigger,
-} from '@tc96/ui/autocomplete'
-import { Button } from '@tc96/ui/button'
+} from '@tc96/primitives/autocomplete'
+import { Button } from '@tc96/primitives/button'
 import type { FormEvent } from 'react'
 import {
   expect,

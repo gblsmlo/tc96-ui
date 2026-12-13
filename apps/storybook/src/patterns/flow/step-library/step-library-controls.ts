@@ -1,4 +1,4 @@
-import { defaultFlowStepLibraryLabels } from '@tc96/ui/patterns'
+import { defaultFlowStepLibraryLabels } from '@tc96/patterns'
 import type { StepLibraryRunName } from './step-library-variants.ts'
 
 export interface StepLibraryControls {

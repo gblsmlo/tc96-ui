@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { statusLabels } from '@tc96/ui/lib/vocabulary'
-import { MenuItem } from '@tc96/ui/menu'
+import { statusLabels } from '@tc96/primitives/lib/vocabulary'
+import { MenuItem } from '@tc96/primitives/menu'
 import {
   CollectionToolbar,
   defaultViewSettingsValue,
@@ -14,7 +14,7 @@ import {
   ViewSettingsSection,
   ViewSettingsShowAllFields,
   ViewSettingsSubmenu,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component'

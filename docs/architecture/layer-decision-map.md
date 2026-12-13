@@ -15,9 +15,10 @@ blocks  →  patterns  →  ui  →  utils          helpers: sem React; patterns
 
 | Camada | Pacote | Alias no consumidor | Item do registry | Raiz do Storybook |
 | --- | --- | --- | --- | --- |
-| `ui` | `@tc96/ui` | `ui` | `registry:ui` | `Primitives` |
-| `patterns` | `@tc96/ui/patterns` | `patterns` | `registry:block` (só transporte) | `Patterns` |
-| `blocks` | `@tc96/ui/blocks` | `blocks` | `registry:block` | `Blocks` |
+| `core` | `@tc96/core` | `helpers` | nenhum | nenhum |
+| `primitives` | `@tc96/primitives` | `ui` | `registry:ui` | `Primitives` |
+| `patterns` | `@tc96/patterns` | `patterns` | `registry:block` (só transporte) | `Patterns` |
+| `blocks` | `@tc96/blocks` | `blocks` | `registry:block` | `Blocks` |
 | templates | nenhum (só Storybook, ADR 0004) | nenhum | nenhum | `Templates` |
 
 ## Barra lateral do Storybook
@@ -161,7 +162,7 @@ Caminho: `packages/ui/src/blocks/<categoria>/<grupo>/<block>/`. Story: `Blocks/<
 - `<domínio>.tsx`: o componente público fino, que monta `Collection` com os dois.
 - Um domínio com contextos tem uma definição por contexto, `<domínio>-<contexto>-definition.ts`, reunidas em `<domínio>-views.ts`; só `legal` as guarda em `contexts/`.
 
-Os nomes de arquivo e de extensão foram decididos em `.specs/collection/design.md`. O import do consumidor não muda (`@tc96/ui/blocks/data/<domínio>`). O consumidor muda um domínio instalado com `extendCollection(<domínio>Definition, { change, remove, add })` e passa o resultado na prop `definition` do componente. As pastas `shared/table`, `shared/grid`, a moldura e a toolbar antiga de `shared/collection` saíram: nenhum domínio as usa.
+Os nomes de arquivo e de extensão foram decididos em `.specs/collection/design.md`. O import do consumidor não muda (`@tc96/blocks/data/<domínio>`). O consumidor muda um domínio instalado com `extendCollection(<domínio>Definition, { change, remove, add })` e passa o resultado na prop `definition` do componente. As pastas `shared/table`, `shared/grid`, a moldura e a toolbar antiga de `shared/collection` saíram: nenhum domínio as usa.
 
 Desempate de categoria, na ordem:
 

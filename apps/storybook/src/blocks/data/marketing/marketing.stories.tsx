@@ -3,8 +3,8 @@ import {
   Marketing,
   type MarketingProps,
   marketingDefinition,
-} from '@tc96/ui/blocks/data/marketing'
-import { ptBRVocabularyLabels as labels } from '@tc96/ui/lib/vocabulary'
+} from '@tc96/blocks/data/marketing'
+import { ptBRVocabularyLabels as labels } from '@tc96/primitives/lib/vocabulary'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { campaigns, pageSize } from './fixtures/marketing.ts'
@@ -22,7 +22,7 @@ const meta = {
   parameters: {
     docs: {
       usage: `
-import { Marketing } from '@tc96/ui/blocks/data/marketing'
+import { Marketing } from '@tc96/blocks/data/marketing'
 
 export function CampaignsScreen({ campaigns, search, page, state, onStateChange, onAction }) {
   return (

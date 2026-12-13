@@ -1,9 +1,9 @@
-import { propertyLabels, viewSettingsLabels } from '@tc96/ui/lib/vocabulary'
+import { propertyLabels, viewSettingsLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   Checklist,
   type ChecklistItem,
   type ChecklistProps,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useState } from 'react'
 import type { ChecklistControls } from './checklist-controls.ts'
 import { authorOptions, sampleItems } from './checklist-data.ts'

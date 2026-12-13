@@ -8,7 +8,7 @@ import {
   ViewSwitcherItems,
   ViewSwitcherMenu,
   ViewSwitcherSearch,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component'
 import { ViewSwitcherCanvas } from './view-switcher-canvas.tsx'

@@ -1,12 +1,12 @@
-import { Button } from '@tc96/ui/button'
-import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/ui/field'
-import { Form } from '@tc96/ui/form'
+import { Button } from '@tc96/primitives/button'
+import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/primitives/field'
+import { Form } from '@tc96/primitives/form'
 import {
   OTPField,
   OTPFieldInput,
   type OTPFieldProps,
   OTPFieldSeparator,
-} from '@tc96/ui/otp-field'
+} from '@tc96/primitives/otp-field'
 import { useState } from 'react'
 import { otpFieldLength, slotLabel } from './otp-field-variants.ts'
 

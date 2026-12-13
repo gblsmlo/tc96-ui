@@ -990,7 +990,8 @@ test('builds the flow blocks from application/flow, the flow patterns, the assis
           path.startsWith('blocks/application/flow/') ||
           path.startsWith('patterns/flow/') ||
           path.startsWith('patterns/chat/assistant/') ||
-          path.startsWith('helpers/'),
+          path.startsWith('helpers/') ||
+          path.startsWith('core/'),
       ),
     ).toBe(true)
     expect(paths.some((path) => /\.test\.(ts|tsx)$/.test(path))).toBe(false)
@@ -1007,7 +1008,8 @@ test('builds flow-3 with the flow canvas and flow-4 with the flow core only', ()
     path.startsWith('blocks/application/flow/') ||
     path.startsWith('patterns/flow/canvas/') ||
     path.startsWith('patterns/surfaces/state/') ||
-    path.startsWith('helpers/')
+    path.startsWith('helpers/') ||
+    path.startsWith('core/')
 
   const monitor = read('flow-3')
   const monitorPaths = monitor.files.map((file) => file.path)

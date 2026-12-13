@@ -24,7 +24,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
   DrawerViewport,
-} from '@tc96/ui/drawer'
+} from '@tc96/primitives/drawer'
 import {
   expect,
   fn,

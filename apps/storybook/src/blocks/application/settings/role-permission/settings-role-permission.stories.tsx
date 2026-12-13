@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SettingsRolePermission1 } from '@tc96/ui/blocks/application/settings/role-permission/settings-role-permission-1'
+import { SettingsRolePermission1 } from '@tc96/blocks/application/settings/role-permission/settings-role-permission-1'
 import { fn } from 'storybook/test'
 import { capabilities, roles } from '../fixtures/settings-role-permission-1.ts'
 

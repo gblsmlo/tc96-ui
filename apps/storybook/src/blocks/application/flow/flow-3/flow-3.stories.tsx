@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Flow3 } from '@tc96/ui/blocks/application/flow/flow-3'
+import { Flow3 } from '@tc96/blocks/application/flow/flow-3'
 import { fn } from 'storybook/test'
 import { connections, steps } from '../fixtures/flow-3.ts'
 

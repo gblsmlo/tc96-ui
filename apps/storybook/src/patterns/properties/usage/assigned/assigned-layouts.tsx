@@ -1,4 +1,4 @@
-import { AssignedProperty } from '@tc96/ui/patterns'
+import { AssignedProperty } from '@tc96/patterns'
 import { useState } from 'react'
 import { type AssignedControls, assignees } from './assigned-controls'
 

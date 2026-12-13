@@ -1,5 +1,5 @@
-import { Button } from '@tc96/ui/button'
-import { StateGuard } from '@tc96/ui/patterns'
+import { Button } from '@tc96/primitives/button'
+import { StateGuard } from '@tc96/patterns'
 import { useState } from 'react'
 
 type RegionState = 'data' | 'empty' | 'error' | 'loading'

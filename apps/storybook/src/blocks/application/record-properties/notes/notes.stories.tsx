@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { NotesRecordProperties } from '@tc96/ui/blocks/application/record-properties/notes'
+import { NotesRecordProperties } from '@tc96/blocks/application/record-properties/notes'
 import { fn } from 'storybook/test'
 import { notesRecordProperties } from '../fixtures/domains.ts'
 

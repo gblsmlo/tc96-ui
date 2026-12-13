@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ChatReplyReference } from '@tc96/ui/chat/chat-reply-reference'
+import { ChatReplyReference } from '@tc96/primitives/chat/chat-reply-reference'
 import { expect, fn, userEvent } from 'storybook/test'
 
 const meta = {

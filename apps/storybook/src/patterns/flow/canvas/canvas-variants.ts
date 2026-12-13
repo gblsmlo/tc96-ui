@@ -1,4 +1,4 @@
-import type { FlowDirection } from '@tc96/ui/patterns'
+import type { FlowDirection } from '@tc96/patterns'
 
 export const canvasDirectionNames = [
   'horizontal',

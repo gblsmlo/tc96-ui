@@ -4,7 +4,7 @@ import {
   type FlowStep,
   flowStepNodeSize,
   tidyTree,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import type { CanvasRunName } from './canvas-variants.ts'
 import {
   leadRoutingConnections,

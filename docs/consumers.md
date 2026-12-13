@@ -21,38 +21,41 @@ For the commands and their options, see [CLI](./cli.md).
 
 ## Layout
 
-The default is the tc96-mono layout: one `@tc96/ui` workspace package holds every layer, and `@tc96/utils` holds `cn`. Packages resolve through their `exports`, with no `tsconfig` `paths`. `tc96 init` prepares it.
+The default is the tc96-mono layout: `@tc96/core`, `@tc96/primitives`, `@tc96/patterns` and `@tc96/blocks`, and `@tc96/utils` holds `cn`. Packages resolve through their `exports`, with no `tsconfig` `paths`. `tc96 init` creates the four packages when they are missing and prepares the aliases.
 
 ```text
 components.json        written by tc96 init
 packages/
-  ui/                  @tc96/ui
-    src/
-      components/      ui components                 @tc96/ui/<component>
-      hooks/ lib/      their hooks and modules       @tc96/ui/hooks/*, @tc96/ui/lib/*
-      helpers/         React-free functions          @tc96/ui/helpers/*
-      patterns/        patterns                      @tc96/ui/patterns
-      blocks/          blocks                        @tc96/ui/blocks/<group>/<block>
+  core/                @tc96/core
+    src/helpers/       React-free functions          @tc96/core/helpers/*
+    src/property-tone.ts
+    src/composer-query.ts
+  primitives/          @tc96/primitives
+    src/components/    ui components                 @tc96/primitives/<component>
+    src/hooks/         hooks of those components     @tc96/primitives/hooks/*
+    src/lib/           modules of those components   @tc96/primitives/lib/*
+  patterns/            @tc96/patterns
+  blocks/              @tc96/blocks/<group>/<block>
   utils/               @tc96/utils, exports cn
 apps/
   web/                 routes and pages
 ```
 
-Imports only go down a layer: a block may import patterns, a pattern may import `ui` and `utils`, and `helpers` has no React.
+Imports only go down: blocks → patterns → primitives → core → utils. `core` has no React.
 
 ## components.json
 
 ```json
 {
   "aliases": {
-    "components": "@tc96/ui",
-    "ui": "@tc96/ui",
+    "components": "@tc96/primitives",
+    "ui": "@tc96/primitives",
     "utils": "@tc96/utils",
-    "lib": "@tc96/ui/lib",
-    "hooks": "@tc96/ui/hooks",
-    "helpers": "@tc96/ui/helpers",
-    "patterns": "@tc96/ui/patterns",
-    "blocks": "@tc96/ui/blocks"
+    "lib": "@tc96/primitives/lib",
+    "hooks": "@tc96/primitives/hooks",
+    "helpers": "@tc96/core/helpers",
+    "patterns": "@tc96/patterns",
+    "blocks": "@tc96/blocks"
   }
 }
 ```
@@ -85,7 +88,7 @@ When an alias is missing:
 23 patterns, all imported from the `patterns` alias:
 
 ```tsx
-import { CollectionLayoutOutlet, TextProperty } from '@tc96/ui/patterns'
+import { CollectionLayoutOutlet, TextProperty } from '@tc96/patterns'
 ```
 
 | Pattern | What you get |
@@ -123,8 +126,8 @@ npx @tc96/cli add login-1 app-shell-collapsible-sidebar
 ```
 
 ```tsx
-import { Login1 } from '@tc96/ui/blocks/auth/login-1'
-import { AppShellCollapsibleSidebar } from '@tc96/ui/blocks/shell/app-shell-collapsible-sidebar'
+import { Login1 } from '@tc96/blocks/auth/login-1'
+import { AppShellCollapsibleSidebar } from '@tc96/blocks/shell/app-shell-collapsible-sidebar'
 ```
 
 | Group | Items | Count |
@@ -164,7 +167,7 @@ The numbers are those of the current version; `tc96 --help` lists the items of t
 **Auth pages** are whole pages: mount one on the route.
 
 ```tsx
-import { Login1 } from '@tc96/ui/blocks/auth/login-1'
+import { Login1 } from '@tc96/blocks/auth/login-1'
 ```
 
 You pass `pending`, `error` and `fieldErrors` and receive `onSubmit(values)` after the native constraints pass. They never fetch, keep a session or import an auth provider; a link only appears when you pass its `href`.

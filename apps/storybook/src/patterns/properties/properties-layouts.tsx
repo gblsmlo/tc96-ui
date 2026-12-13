@@ -2,14 +2,14 @@ import {
   enVocabularyLabels,
   propertyIcons,
   propertyLabels,
-} from '@tc96/ui/lib/vocabulary'
+} from '@tc96/primitives/lib/vocabulary'
 import {
   DateProperty,
   PersonProperty,
   PropertyCollection,
   SelectProperty,
   TagsProperty,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useState } from 'react'
 import type { PropertiesControls } from './properties-controls'
 import {

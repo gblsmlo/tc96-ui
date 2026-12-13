@@ -1,13 +1,13 @@
 import { FloppyDiskIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   AnchoredToastProvider,
   anchoredToastManager,
   type ToastPosition,
   ToastProvider,
   toastManager,
-} from '@tc96/ui/toast'
-import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/ui/tooltip'
+} from '@tc96/primitives/toast'
+import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/primitives/tooltip'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 
 export const toastTypeNames = [

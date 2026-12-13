@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/ui/button'
+import { Button } from '@tc96/primitives/button'
 import {
   Card,
   CardAction,
@@ -15,7 +15,7 @@ import {
   CardHeader,
   CardPanel,
   CardTitle,
-} from '@tc96/ui/card'
+} from '@tc96/primitives/card'
 import type { ComponentProps, ReactNode } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 

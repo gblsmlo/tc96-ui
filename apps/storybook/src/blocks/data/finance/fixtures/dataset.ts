@@ -2,7 +2,7 @@ import type {
   StatsFinanceAccountStatus,
   StatsFinanceAllAccountsSummary,
   StatsFinanceOneAccountSummary,
-} from '@tc96/ui/blocks/application/stats/finance'
+} from '@tc96/blocks/application/stats/finance'
 import type {
   FinanceAccount,
   FinanceCategory,
@@ -14,7 +14,7 @@ import type {
   FinancePerson,
   FinanceReceivable,
   FinanceStatementLine,
-} from '@tc96/ui/blocks/data/finance'
+} from '@tc96/blocks/data/finance'
 import type { FinanceSavedViewRecord } from './saved-views.ts'
 
 export interface FinanceEntriesSavedViewConfig {

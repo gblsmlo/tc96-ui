@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { CheckboxGroup } from '@tc96/ui/checkbox-group'
-import { CheckboxCard } from '@tc96/ui/patterns'
+import { CheckboxGroup } from '@tc96/primitives/checkbox-group'
+import { CheckboxCard } from '@tc96/patterns'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'
 import { CheckboxCardCanvas } from './checkbox-card-canvas.tsx'

@@ -1,4 +1,4 @@
-import type { SettingsCatalog6Stage } from '@tc96/ui/blocks/application/settings/catalog/settings-catalog-6'
+import type { SettingsCatalog6Stage } from '@tc96/blocks/application/settings/catalog/settings-catalog-6'
 
 export interface SettingsCatalog6Data {
   blockStageChanges: boolean

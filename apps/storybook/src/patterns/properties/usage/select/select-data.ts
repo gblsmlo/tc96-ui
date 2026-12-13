@@ -6,7 +6,7 @@ import {
   RadioButtonIcon,
   UsersIcon,
 } from '@phosphor-icons/react'
-import type { PropertyOption, SelectPropertyGroup } from '@tc96/ui/patterns'
+import type { PropertyOption, SelectPropertyGroup } from '@tc96/patterns'
 
 export const activityOptions: PropertyOption[] = [
   { icon: UsersIcon, label: 'Reunião', tone: 'info', value: 'meeting' },

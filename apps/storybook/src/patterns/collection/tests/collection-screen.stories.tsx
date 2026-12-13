@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   enVocabularyLabels,
   ptBRVocabularyLabels,
-} from '@tc96/ui/lib/vocabulary'
+} from '@tc96/primitives/lib/vocabulary'
 import {
   type CalendarDate,
   type CalendarRecordSchedule,
@@ -14,7 +14,7 @@ import {
   fromZonedDateTime,
   initialCollectionState,
   toZonedDateTime,
-} from '@tc96/ui/patterns'
+} from '@tc96/patterns'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component'

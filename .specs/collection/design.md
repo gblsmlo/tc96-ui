@@ -170,7 +170,7 @@ Junto com a pasta muda `scripts/bench-views.ts`, que importa `project-collection
 
 ## 8. Contrato que não muda
 
-A forma da definição, do mapa de partes, do estado, das mudanças e da tabela de gestos, e os verbos `change`, `remove` e `add` de `.specs/collection-view/design.md` continuam iguais. Mudam só o pattern onde moram e os nomes (seção 4). Os textos padrão continuam em `@tc96/ui/lib/vocabulary`.
+A forma da definição, do mapa de partes, do estado, das mudanças e da tabela de gestos, e os verbos `change`, `remove` e `add` de `.specs/collection-view/design.md` continuam iguais. Mudam só o pattern onde moram e os nomes (seção 4). Os textos padrão continuam em `@tc96/primitives/lib/vocabulary`.
 
 ## 9. Migração
 
@@ -189,7 +189,7 @@ Cada fase é um PR que deixa o repositório verde.
 As cinco fases foram aplicadas no worktree `collection-ssot`, ainda sem commit e num só diff: os apelidos `@deprecated` das fases 1 e 3 não chegaram a existir, porque a fase 5 os remove. Diferenças em relação ao desenho acima:
 
 - `composition/collection-frame.tsx`, `collection-layout-outlet.tsx` e os demais arquivos do frame e do outlet ficaram onde estavam, sem as subpastas `frame/` e `outlet/` da seção 5; `shared/` também ficou com o nome antigo.
-- `core.ts` continua sendo a entrada sem React de `@tc96/ui/patterns/collection/core` e reexporta `core-definition.ts`, que guarda a definição e o estado. O barrel exporta só `core-definition.ts`, porque os tipos e funções de calendário, data grid e kanban de `core.ts` já saem pelos barrels dos layouts e colidiriam no barrel raiz.
+- `core.ts` continua sendo a entrada sem React de `@tc96/patterns/collection/core` e reexporta `core-definition.ts`, que guarda a definição e o estado. O barrel exporta só `core-definition.ts`, porque os tipos e funções de calendário, data grid e kanban de `core.ts` já saem pelos barrels dos layouts e colidiriam no barrel raiz.
 - `CollectionViewToolbar` virou `CollectionHeaderToolbar` (interno), porque `CollectionToolbar` já é o componente de `collection-toolbar`.
 - As stories que testam as peças internas (frame, outlet, provider, `Action`) importam pelo caminho do arquivo. `package.json` ganhou `./patterns/collection/types/*` e trocou `./blocks/*-view` por `./blocks/*-definition`.
 - O template `agenda` monta o block `Agenda`.

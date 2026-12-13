@@ -1,4 +1,4 @@
-import type { ChecklistItem } from '@tc96/ui/patterns'
+import type { ChecklistItem } from '@tc96/patterns'
 
 export const authorOptions = [
   { fallback: 'GM', label: 'Gabriel Melo', value: 'gabriel' },

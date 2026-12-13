@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ResetPassword1 } from '@tc96/ui/blocks/application/auth/reset-password-1'
-import { ResetPassword2 } from '@tc96/ui/blocks/application/auth/reset-password-2'
-import { ResetPassword6 } from '@tc96/ui/blocks/application/auth/reset-password-6'
+import { ResetPassword1 } from '@tc96/blocks/application/auth/reset-password-1'
+import { ResetPassword2 } from '@tc96/blocks/application/auth/reset-password-2'
+import { ResetPassword6 } from '@tc96/blocks/application/auth/reset-password-6'
 import { fn } from 'storybook/test'
 import { authLogo, gradientMedia } from './fixtures/auth-data'
 

@@ -1,7 +1,7 @@
 import type {
   SettingsAccount2Plan,
   SettingsAccount2Usage,
-} from '@tc96/ui/blocks/application/settings/account/settings-account-2'
+} from '@tc96/blocks/application/settings/account/settings-account-2'
 
 export const settingsAccount2Plan: SettingsAccount2Plan = {
   name: 'Profissional',

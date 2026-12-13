@@ -1,11 +1,11 @@
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
-import { Field, FieldLabel } from '@tc96/ui/field'
+import { Field, FieldLabel } from '@tc96/primitives/field'
 import {
   NumberField,
   NumberFieldGroup,
   NumberFieldInput,
-} from '@tc96/ui/number-field'
-import { Slider, SliderValue } from '@tc96/ui/slider'
+} from '@tc96/primitives/number-field'
+import { Slider, SliderValue } from '@tc96/primitives/slider'
 import { type ComponentProps, useId, useState } from 'react'
 import {
   rangeDefaultValue,

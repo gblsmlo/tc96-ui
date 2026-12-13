@@ -57,7 +57,7 @@ O leitor da documentação é um agente de IA: quem consome o tc96-ui não copia
 
 **US-3. Grafo de composição por pattern.** Como agente montador, quero saber quais partes de um pattern entram em quais, para não montar uma hierarquia inválida.
 
-- AC-3.1 — Dado um pattern, quando leio seu grafo, então cada nó é um export do `index.ts` do pattern ou de `@tc96/ui/<component>`, e cada aresta diz que parte entra em qual.
+- AC-3.1 — Dado um pattern, quando leio seu grafo, então cada nó é um export do `index.ts` do pattern ou de `@tc96/primitives/<component>`, e cada aresta diz que parte entra em qual.
 - AC-3.2 — Dado o grafo de um pattern, quando roda a checagem da Fase 2, então ela falha se um nó não existe ou se uma aresta não aparece em nenhuma story do pattern (proposed).
 
 **US-4. Instalação com referência.** Como consumidor, quero que `tc96 add record-dialog` entregue as dependências e a referência de montagem, para saber como RecordGroup entra em RecordPreview sem ler o repo do tc96-ui.

@@ -1,4 +1,4 @@
-import type { SettingsSecurity1Control } from '@tc96/ui/blocks/application/settings/security/settings-security-1'
+import type { SettingsSecurity1Control } from '@tc96/blocks/application/settings/security/settings-security-1'
 
 export const privacyControls: SettingsSecurity1Control[] = [
   {

@@ -1,0 +1,93 @@
+{
+  "block": "data/tasks",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Tasks",
+      "from": "@tc96/blocks/data/tasks"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ListRow",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "DateProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "PeopleProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SelectProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "TagsProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/primitives/menu"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Tasks",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Tasks",
+      "child": "ListRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Tasks",
+      "child": "DateProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Tasks",
+      "child": "PeopleProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Tasks",
+      "child": "SelectProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Tasks",
+      "child": "TagsProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Tasks",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Tasks",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-tasks--default"
+}

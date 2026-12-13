@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Documents, type DocumentsProps } from '@tc96/ui/blocks/data/documents'
+import { Documents, type DocumentsProps } from '@tc96/blocks/data/documents'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import {

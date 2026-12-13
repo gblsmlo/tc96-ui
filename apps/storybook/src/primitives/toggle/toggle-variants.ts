@@ -1,4 +1,4 @@
-import type { Toggle } from '@tc96/ui/toggle'
+import type { Toggle } from '@tc96/primitives/toggle'
 import type { ComponentProps } from 'react'
 
 type ToggleProps = ComponentProps<typeof Toggle>

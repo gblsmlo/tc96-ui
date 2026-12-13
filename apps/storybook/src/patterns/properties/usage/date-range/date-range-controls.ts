@@ -1,5 +1,5 @@
 import type { ArgTypes } from '@storybook/react-vite'
-import type { PropertyVariant } from '@tc96/ui/patterns'
+import type { PropertyVariant } from '@tc96/patterns'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 
 export const dateRangeEnds = ['both', 'from', 'until', 'none'] as const

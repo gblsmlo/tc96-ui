@@ -32,23 +32,23 @@ import type {
   ShellSettings,
   ShellUser,
   ShellWorkspace,
-} from '@tc96/ui/blocks/application/shell/app-shell-collapsible-sidebar'
+} from '@tc96/blocks/application/shell/app-shell-collapsible-sidebar'
 import type {
   ShellNotification,
   ShellProject,
   ShellUsage,
-} from '@tc96/ui/blocks/application/shell/app-shell-inset-sidebar'
-import type { ShellSection } from '@tc96/ui/blocks/application/shell/app-shell-section-rail'
-import { Button } from '@tc96/ui/button'
-import { Input } from '@tc96/ui/input'
+} from '@tc96/blocks/application/shell/app-shell-inset-sidebar'
+import type { ShellSection } from '@tc96/blocks/application/shell/app-shell-section-rail'
+import { Button } from '@tc96/primitives/button'
+import { Input } from '@tc96/primitives/input'
 import {
   SettingsRow,
   SettingsSection,
   SettingsSectionDescription,
   SettingsSectionHeader,
   SettingsSectionTitle,
-} from '@tc96/ui/patterns'
-import { Switch } from '@tc96/ui/switch'
+} from '@tc96/patterns'
+import { Switch } from '@tc96/primitives/switch'
 import type { ReactElement } from 'react'
 
 const noop = () => {}
