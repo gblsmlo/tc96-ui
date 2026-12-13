@@ -41,7 +41,7 @@ export const tags: TasksTag[] = [
   { id: 'offsite', label: 'Offsite', tone: 'teal' },
 ]
 
-export const tasks: TasksTask[] = [
+const baseTasks: TasksTask[] = [
   {
     assigneeIds: ['ana'],
     creatorId: 'bruno',
@@ -153,6 +153,75 @@ export const tasks: TasksTask[] = [
     updatedAt: '2026-11-19T15:30:00.000Z',
   },
 ]
+
+const extraTitles = [
+  'Revisar o contrato de fornecedores',
+  'Atualizar a página de preços',
+  'Preparar a demonstração para o cliente',
+  'Migrar as automações antigas',
+  'Escrever o relatório mensal de uso',
+  'Ajustar as permissões da equipe de suporte',
+  'Planejar a campanha de retomada',
+  'Documentar o fluxo de cobrança',
+  'Revisar os textos do onboarding',
+  'Medir o tempo de resposta da API',
+  'Agendar a retrospectiva do trimestre',
+  'Organizar os anexos dos clientes',
+  'Corrigir o filtro de datas da agenda',
+  'Definir as metas do próximo ciclo',
+  'Testar o fluxo de recuperação de senha',
+  'Fechar as pendências do lançamento',
+  'Atualizar o glossário do produto',
+  'Revisar os acessos da plataforma',
+  'Criar o modelo de proposta comercial',
+  'Validar as notificações por e-mail',
+  'Consolidar o feedback do beta',
+  'Limpar tarefas antigas do quadro',
+  'Preparar a pauta da reunião geral',
+  'Revisar as métricas de retenção',
+  'Configurar os alertas de infraestrutura',
+  'Responder os chamados em aberto',
+  'Atualizar o material de vendas',
+  'Revisar o plano de contingência',
+  'Alinhar prioridades com a diretoria',
+  'Publicar as notas de versão',
+] as const
+
+const extraStatuses = [
+  'todo',
+  'in-progress',
+  'done',
+  'todo',
+  'canceled',
+] as const
+const extraPriorities = ['urgent', 'high', 'medium', 'low'] as const
+const extraKinds = ['launch', 'platform', 'website', 'offsite'] as const
+const extraPeople = ['ana', 'bruno', 'carla', 'diego'] as const
+const extraTags = [
+  'launch',
+  'customer',
+  'bug',
+  'billing',
+  'copy',
+  'review',
+  'design',
+  'infra',
+] as const
+
+const extraTasks: TasksTask[] = extraTitles.map((title, index) => ({
+  assigneeIds: index % 5 === 4 ? [] : [extraPeople[index % extraPeople.length]],
+  creatorId: extraPeople[(index + 1) % extraPeople.length],
+  dueAt: `2026-12-${String(6 + (index % 24)).padStart(2, '0')}`,
+  id: `task-${320 + index}`,
+  kindId: extraKinds[index % extraKinds.length],
+  priority: extraPriorities[index % extraPriorities.length],
+  status: extraStatuses[index % extraStatuses.length],
+  tagIds: index % 3 === 0 ? [] : [extraTags[index % extraTags.length]],
+  title,
+  updatedAt: `2026-11-${String(10 + (index % 15)).padStart(2, '0')}T12:00:00.000Z`,
+}))
+
+export const tasks: TasksTask[] = [...baseTasks, ...extraTasks]
 
 export const tasksByDue = [...tasks].sort((a, b) =>
   (a.dueAt ?? '9999').localeCompare(b.dueAt ?? '9999'),

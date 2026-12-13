@@ -79,7 +79,12 @@ export function PropertySelectShell<
       >
         {renderValue(value)}
       </SelectPrimitive.Trigger>
-      <SelectPopup {...dropdownPlacement}>{children}</SelectPopup>
+      <SelectPopup
+        {...dropdownPlacement}
+        listProps={{ 'aria-label': ariaLabel }}
+      >
+        {children}
+      </SelectPopup>
     </Select>
   )
 }

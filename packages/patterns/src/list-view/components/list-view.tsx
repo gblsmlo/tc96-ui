@@ -30,22 +30,15 @@ import {
   type ListRowSkeletonAnatomy,
 } from './list-row-skeleton'
 import {
-  ListViewHeader,
-  ListViewHeaderCell,
-  type ListViewHeaderCellProps,
-  ListViewHeaderSelect,
+  type ListViewColumn,
+  ListViewColumnsHeader,
   type ListViewHeaderSelectProps,
   listViewIconStart,
   listViewLabelStart,
 } from './list-view-header'
 import { ListViewItem } from './list-view-item'
 
-/** A header column: the cell props plus an `id` and a `label`. */
-export interface ListViewColumn
-  extends Omit<ListViewHeaderCellProps, 'children'> {
-  id: string
-  label: ReactNode
-}
+export type { ListViewColumn }
 
 /** Props of `ListView`. */
 export interface ListViewProps<TRecord>
@@ -175,20 +168,7 @@ export function ListView<TRecord>({
   const header =
     headerProp ??
     (columns?.length ? (
-      <ListViewHeader>
-        {selection ? <ListViewHeaderSelect {...selection} /> : null}
-        {columns.map(({ id, label, className, ...cell }, index) => (
-          <ListViewHeaderCell
-            className={
-              className ?? (index === 0 ? 'min-w-80 flex-1' : undefined)
-            }
-            key={id}
-            {...cell}
-          >
-            {label}
-          </ListViewHeaderCell>
-        ))}
-      </ListViewHeader>
+      <ListViewColumnsHeader columns={columns} selection={selection} />
     ) : null)
 
   const titleStart =

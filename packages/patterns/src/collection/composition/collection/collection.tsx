@@ -10,6 +10,10 @@ import {
   useMemo,
 } from 'react'
 import type { CalendarRecordRenderContext } from '../../../calendar/types'
+import {
+  resolveViewSettingsIcon,
+  type ViewSettingsIconMap,
+} from '../../../collection-toolbar/view-settings/components/view-settings-icons'
 import type { DataGridTable } from '../../../data-grid/lib/data-grid-features'
 import type { DataTableRowDragAnnouncements } from '../../../data-table/data-table-types'
 import { useDataTable } from '../../../data-table/use-data-table'
@@ -19,6 +23,7 @@ import {
   type SelectionActionsProp,
 } from '../../../layout-shared/components/selection-actions'
 import { useLatestCallback } from '../../../layout-shared/hooks/use-latest-callback'
+import { projectCollection } from '../../../layout-shared/lib/project-collection'
 import {
   ListViewHeader,
   ListViewHeaderSelect,
@@ -492,7 +497,7 @@ export function Collection<
   )
   const changeCollapsedGroupIds = (next: readonly string[]) => {
     const toggled = toggledId(
-      current.collapsedGroupIds,
+      listCollapsedGroupIds.map((id) => id.slice(groupIdPrefix.length)),
       next.map((id) => id.slice(groupIdPrefix.length)),
     )
     if (toggled === undefined) return
@@ -719,6 +724,20 @@ export function Collection<
     ],
   )
 
+  const listCollapsedGroupIds = useMemo(() => {
+    if (
+      pending ||
+      current.layout !== 'list' ||
+      groupBy === null ||
+      !collection.groupings.some(({ id }) => id === groupBy)
+    )
+      return collapsedGroupIds
+    const empty = projectCollection(collection, groupBy)
+      .filter(({ count }) => count === 0)
+      .map(({ id }) => id)
+    return [...new Set([...collapsedGroupIds, ...empty])]
+  }, [collapsedGroupIds, collection, current.layout, groupBy, pending])
+
   const slotProps: CollectionSlotProps<D, TOptions> = {
     pending,
     catalogs: catalogMap,
@@ -830,6 +849,7 @@ export function Collection<
     typeof listHeaderPart === 'function'
       ? listHeaderPart(groupBy)
       : listHeaderPart
+  const selectable = Boolean(definition.selection)
   const listSelection: ListViewHeaderSelectProps | undefined =
     definition.selection
       ? {
@@ -847,6 +867,15 @@ export function Collection<
       ? collectionListColumns({
           actionsLabel: resolved.actions,
           fields: shownListFields,
+          iconOf: (id) => {
+            const Icon = resolveViewSettingsIcon(
+              descriptions.find((description) => description.id === id)?.icon,
+              icons as unknown as ViewSettingsIconMap,
+            )
+            return Icon === undefined ? undefined : (
+              <Icon aria-hidden="true" className="size-4 shrink-0" />
+            )
+          },
           rowActions: rowMenuOf !== undefined,
           title: listFields.title,
         })
@@ -920,7 +949,7 @@ export function Collection<
         />
         {renderSlot('beforeRecords')}
       </CollectionFrameHeader>
-      <CollectionFrameBody>
+      <CollectionFrameBody scroll={drawnLayout !== 'kanban'}>
         {error ? (
           <CollectionError
             onRetry={() => report({ type: 'retry' })}
@@ -1000,13 +1029,27 @@ export function Collection<
                       : { renderHeaderActions: renderKanbanGroup }),
                   }}
                   list={{
-                    collapsedGroupIds,
+                    collapsedGroupIds: listCollapsedGroupIds,
                     emptyGroupLabel: resolved.emptyGroup,
                     getGroupToggleLabel,
                     ...(listHeader === undefined ? {} : { header: listHeader }),
                     ...(listColumns === undefined
                       ? {}
-                      : { columns: listColumns }),
+                      : {
+                          columns: listColumns,
+                          loadingAnatomy: {
+                            action: false,
+                            fields: shownListFields.map(({ size, width }) => ({
+                              className: width,
+                              width: width === undefined ? size : undefined,
+                            })),
+                            lines: 1 as const,
+                            media: selectable
+                              ? ('checkbox' as const)
+                              : ('none' as const),
+                            pills: 0,
+                          },
+                        }),
                     ...(listColumns === undefined || listSelection === undefined
                       ? {}
                       : { selection: listSelection }),

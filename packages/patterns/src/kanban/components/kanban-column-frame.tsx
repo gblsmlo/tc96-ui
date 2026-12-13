@@ -209,7 +209,7 @@ export function KanbanColumnFrame<TCard>({
       data-collapsed={column.collapsed ? 'true' : undefined}
       data-slot="kanban-column"
       className={cn(
-        'flex max-h-full min-h-0 min-w-0 max-w-full flex-col rounded-lg border border-border bg-card text-card-foreground shadow-none',
+        'flex h-full max-h-full min-h-0 min-w-0 max-w-full flex-col rounded-lg border border-border bg-card text-card-foreground shadow-none',
         column.collapsed && 'w-12',
         className,
       )}

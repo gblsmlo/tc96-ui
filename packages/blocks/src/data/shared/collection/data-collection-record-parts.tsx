@@ -68,6 +68,7 @@ export function DataCollectionListField({
   children,
   className,
   columnId,
+  width,
 }: Readonly<{
   /** The field to show. */
   children?: ReactNode
@@ -75,11 +76,14 @@ export function DataCollectionListField({
   className?: string
   /** Id of the column the field belongs to. */
   columnId: string
+  /** Width in pixels of the header cell of the column. */
+  width?: number
 }>) {
   return (
     <span
       className={cn('flex min-w-0 shrink-0', className)}
       data-column-id={columnId}
+      style={width === undefined ? undefined : { width }}
     >
       {children}
     </span>

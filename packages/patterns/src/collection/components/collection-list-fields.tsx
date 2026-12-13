@@ -6,6 +6,17 @@ import type { CollectionListField } from '../lib/resolve-layout-fields'
 
 const rowMenuWidth = 'w-8 sm:w-7'
 
+function withIcon(icon: ReactNode, label: string): ReactNode {
+  return icon === undefined || icon === null ? (
+    label
+  ) : (
+    <span className="inline-flex items-center gap-1.5">
+      {icon}
+      {label}
+    </span>
+  )
+}
+
 function widthStyle(field: CollectionListField): CSSProperties | undefined {
   return field.width === undefined && field.size !== undefined
     ? { width: field.size }
@@ -49,11 +60,13 @@ export function CollectionListFields({
 export function collectionListColumns({
   actionsLabel,
   fields,
+  iconOf,
   rowActions,
   title,
 }: Readonly<{
   actionsLabel: string
   fields: readonly CollectionListField[]
+  iconOf?: (id: string) => ReactNode
   rowActions: boolean
   title: { readonly id: string; readonly label: string }
 }>): ListViewColumn[] {
@@ -72,9 +85,14 @@ export function collectionListColumns({
       ...(style === undefined ? {} : { style }),
     }) as ListViewColumn
   return [
-    column(title.id, title.label),
+    column(title.id, withIcon(iconOf?.(title.id), title.label)),
     ...fields.map((field) =>
-      column(field.id, field.label, field.width, widthStyle(field)),
+      column(
+        field.id,
+        withIcon(iconOf?.(field.id), field.label),
+        field.width,
+        widthStyle(field),
+      ),
     ),
     ...(rowActions
       ? [

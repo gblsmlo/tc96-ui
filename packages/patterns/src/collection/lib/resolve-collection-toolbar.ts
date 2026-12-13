@@ -47,6 +47,7 @@ function switcherOf(
   const saved: ViewSwitcherGroup = {
     id: ids.savedGroup,
     label: texts.savedViews.savedViews,
+    separated: false,
     actions: viewSwitcherActionNames,
   }
   const labels = {

@@ -13,7 +13,7 @@ import {
 } from '@tc96/patterns/list-view/components/list-row'
 import { IconLabelProperty } from '@tc96/patterns/properties/display/icon-label/icon-label-property'
 import { DataCollectionKanbanCard } from '../shared/collection/data-collection-record-parts'
-import { type TasksCellProps, TasksStatusMenu } from './tasks-cells'
+import type { TasksCellProps } from './tasks-cells'
 import type { tasksDefinition } from './tasks-definition'
 import type { TasksPartsOptions } from './types'
 
@@ -22,31 +22,21 @@ type TasksRecordProps = CollectionRecordProps<
   TasksPartsOptions
 >
 
-const STATUS_MENU_SIZE = 16
-
-export const tasksListHeader = (groupBy: string | null) => ({
-  selection: groupBy === 'status' ? {} : { mediaSize: STATUS_MENU_SIZE },
-})
-
 const openLabelOf = ({ record, texts }: TasksCellProps) =>
   texts.openRecord.replace('{label}', record.title)
 
-/** Renders a task as a list row: the select box, the status menu, the title that opens it and the `fields` the collection draws from `layouts.list`, each editable in place. */
+/** Renders a task as a list row: the select box, the title that opens it and the `fields` the collection draws from `layouts.list`, each editable in place. */
 export function TasksListRow(props: TasksRecordProps) {
-  const { fields, groupBy, onSelectedChange, record, report, selected, texts } =
-    props
+  const { fields, onSelectedChange, record, report, selected, texts } = props
   return (
     <ListRow data-slot="tasks-row" interactive selected={selected}>
-      {onSelectedChange || groupBy !== 'status' ? (
+      {onSelectedChange ? (
         <ListRowLeading>
-          {onSelectedChange ? (
-            <ListRowSelect
-              aria-label={texts.selectRecord.replace('{label}', record.title)}
-              checked={selected}
-              onCheckedChange={(checked) => onSelectedChange(checked === true)}
-            />
-          ) : null}
-          {groupBy === 'status' ? null : <TasksStatusMenu {...props} />}
+          <ListRowSelect
+            aria-label={texts.selectRecord.replace('{label}', record.title)}
+            checked={selected}
+            onCheckedChange={(checked) => onSelectedChange(checked === true)}
+          />
         </ListRowLeading>
       ) : null}
       <ListRowBody>

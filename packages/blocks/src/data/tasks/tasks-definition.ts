@@ -29,6 +29,7 @@ const priorityLabels = {
 const fieldLabels = {
   assignees: 'Responsáveis',
   due: 'Prazo',
+  status: 'Status',
   kind: 'Projeto',
   priority: 'Prioridade',
   tags: 'Tags',
@@ -44,13 +45,16 @@ export const tasksDefinition = defineCollection({
   layouts: {
     list: {
       fields: [
-        { id: 'kind', width: 'w-32' },
+        { id: 'status', width: 'w-36' },
         { id: 'priority', width: 'w-28' },
         { id: 'due', width: 'w-32' },
-        { id: 'tags', width: 'w-24' },
         { id: 'assignees', width: 'w-40' },
+        { id: 'kind', width: 'w-32' },
+        { id: 'tags', width: 'w-24' },
+        { id: 'updated', width: 'w-28' },
       ],
     },
+    datatable: true,
     kanban: {
       groupBy: 'status',
       fields: [
@@ -60,20 +64,16 @@ export const tasksDefinition = defineCollection({
         { id: 'tags', interactive: true },
       ],
     },
-    datatable: true,
   },
   views: { all: true, saved: true },
   columns: [
     { id: 'title', size: 360, loading: 'title' },
-    { id: 'tags', size: 200, loading: 'badge', hideable: true, icon: 'tag' },
-    { id: 'due', size: 150, hideable: true, icon: 'calendar' },
-    { id: 'kind', size: 190, hideable: true, icon: 'project' },
     {
-      id: 'assignees',
-      size: 200,
-      loading: 'avatar',
+      id: 'status',
+      size: 160,
+      loading: 'badge',
       hideable: true,
-      icon: 'user',
+      icon: 'status',
     },
     {
       id: 'priority',
@@ -82,7 +82,38 @@ export const tasksDefinition = defineCollection({
       hideable: true,
       icon: 'priority',
     },
-    { id: 'updated', size: 170, hideable: true, icon: 'recent' },
+    {
+      id: 'due',
+      size: 150,
+      hideable: true,
+      icon: 'calendar',
+    },
+    {
+      id: 'assignees',
+      size: 200,
+      loading: 'avatar',
+      hideable: true,
+      icon: 'user',
+    },
+    {
+      id: 'kind',
+      size: 190,
+      hideable: true,
+      icon: 'project',
+    },
+    {
+      id: 'tags',
+      size: 200,
+      loading: 'badge',
+      hideable: true,
+      icon: 'tag',
+    },
+    {
+      id: 'updated',
+      size: 170,
+      hideable: true,
+      icon: 'recent',
+    },
   ],
   sorts: tasksSorts,
   filters: {
@@ -109,7 +140,10 @@ export const tasksDefinition = defineCollection({
   pagination: true,
   selection: true,
   savePreference: true,
-  defaults: { sort: { id: 'due', direction: 'asc' } },
+  defaults: {
+    sort: { id: 'due', direction: 'asc' },
+    visibleColumns: ['title', 'status', 'priority', 'due', 'assignees'],
+  },
   labels: {
     columns: { ...fieldLabels, title: 'Tarefa', updated: 'Atualizada' },
     sorts: {
@@ -149,7 +183,6 @@ export const tasksDefinition = defineCollection({
     },
   },
   texts: {
-    changeStatus: 'Status: {status}. Alterar status',
     clearDate: 'Limpar data',
     create: 'Nova tarefa',
     display: 'Visualização',

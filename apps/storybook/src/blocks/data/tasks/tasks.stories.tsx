@@ -26,7 +26,7 @@ import {
   tasksByDue,
 } from './fixtures/tasks.ts'
 
-const pageSize = 6
+const pageSize = 20
 
 const firstPage = tasksByDue.slice(0, pageSize)
 
@@ -62,7 +62,7 @@ const closeMenu = async () => {
 const meta = {
   args: {
     catalogs: { kinds, people },
-    defaultState: { groupBy: 'priority', layout: 'list' },
+    defaultState: { groupBy: null, layout: 'list' },
     now,
     onAction: fn(),
     onStateChange: fn(),
@@ -121,6 +121,23 @@ export const Default: Story = {
   name: 'List',
 }
 
+export const EmptyGroupsStartClosed: Story = {
+  args: {
+    defaultState: { groupBy: 'priority', layout: 'list' },
+    records: firstPage.filter((task) => task.priority !== 'low'),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(
+      await canvas.findByRole('button', { name: 'Recolher Urgente' }),
+    ).toBeVisible()
+    await expect(
+      canvas.getByRole('button', { name: 'Expandir Baixa' }),
+    ).toHaveAttribute('aria-expanded', 'false')
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 const kanbanArgs = {
   defaultState: { groupBy: 'priority', layout: 'kanban' },
   records: tasksByDue,
@@ -140,7 +157,7 @@ export const ListRowOmitsTheGroupedField: Story = {
       }),
     ).toBeVisible()
     await expect(
-      canvas.queryAllByRole('button', { name: /Alterar status/ }),
+      canvas.queryAllByRole('combobox', { name: /^Status/ }),
     ).toHaveLength(0)
     await expect(
       canvas.getAllByLabelText(/^Prioridade/).length,
@@ -165,9 +182,9 @@ export const ListHeaderLinesUpWithTheRows: Story = {
     })
     await expect(headerLabels(canvasElement)).toEqual([
       'Tarefa',
-      'Projeto',
+      'Status',
+      'Prioridade',
       'Prazo',
-      'Tags',
       'Responsáveis',
     ])
     const header = canvasElement.querySelector(
@@ -190,12 +207,12 @@ export const ListHeaderLinesUpWithTheRows: Story = {
       ),
     ).toBe(leftOf(title))
     const row = title.closest('[data-slot="tasks-row"]')
-    for (const id of ['kind', 'due', 'tags', 'assignees']) {
+    for (const id of ['status', 'priority', 'due', 'assignees']) {
       const field = row?.querySelector(`[data-column-id="${id}"]`) ?? null
       const cell = [
         ...(header?.querySelectorAll('[data-slot="list-view-header-cell"]') ??
           []),
-      ][['title', 'kind', 'due', 'tags', 'assignees'].indexOf(id)]
+      ][['title', 'status', 'priority', 'due', 'assignees'].indexOf(id)]
       await expect(leftOf(cell ?? null)).toBe(leftOf(field))
     }
   },
@@ -211,10 +228,8 @@ export const ListHeaderKeepsTheFieldsOfTheStatusGrouping: Story = {
     })
     await expect(headerLabels(canvasElement)).toEqual([
       'Tarefa',
-      'Projeto',
       'Prioridade',
       'Prazo',
-      'Tags',
       'Responsáveis',
     ])
     await expect(
@@ -306,9 +321,9 @@ export const DisplayMenuToggleColumn: Story = {
   play: async ({ args, canvasElement }) => {
     await openDisplayMenu(canvasElement)
     await userEvent.click(
-      await screen.findByRole('menuitemcheckbox', { name: 'Projeto' }),
+      await screen.findByRole('menuitemcheckbox', { name: 'Responsáveis' }),
     )
-    const visibleColumns = expect.not.arrayContaining(['kind'])
+    const visibleColumns = expect.not.arrayContaining(['assignees'])
     await expect(args.onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ visibleColumns }),
       { type: 'visibleColumns', visibleColumns },
@@ -402,13 +417,12 @@ export const SavedViewSwitcherReportsTheChoice: Story = {
 export const CellEditReportsTheField: Story = {
   args: tableArgs,
   play: async ({ args, canvasElement }) => {
+    const trigger = within(canvasElement).getAllByRole('combobox', {
+      name: 'Status: Concluído',
+    })[0]
+    await userEvent.click(trigger)
     await userEvent.click(
-      within(canvasElement).getByRole('button', {
-        name: 'Status: Concluído. Alterar status',
-      }),
-    )
-    await userEvent.click(
-      await screen.findByRole('menuitemradio', { name: 'A fazer' }),
+      await screen.findByRole('option', { name: 'A fazer' }),
     )
     await expect(args.onAction).toHaveBeenLastCalledWith({
       field: 'status',
@@ -554,7 +568,10 @@ const cellsUnder = (canvasElement: HTMLElement, header: string) => {
 
 export const UnknownColumnDrawsNothing: Story = {
   args: {
-    defaultState: { layout: 'datatable' },
+    defaultState: {
+      layout: 'datatable',
+      visibleColumns: withUnknownColumn.columns.map(({ id }) => id),
+    },
     definition: withUnknownColumn,
   } as never,
   play: async ({ canvasElement }) => {
@@ -694,15 +711,15 @@ export const ListRowMenuKeepsTheFieldsAligned: Story = {
 
 const withAddedColumn = extendCollection(tasksDefinition, {
   add: {
-    columns: [{ after: 'title', hideable: true, id: 'status', size: 120 }],
-    labels: { columns: { status: 'Situação' } },
+    columns: [{ after: 'title', hideable: true, id: 'situation', size: 120 }],
+    labels: { columns: { situation: 'Situação' } },
   },
   change: {
     defaults: {
-      visibleColumns: ['title', 'status', 'priority', 'due', 'kind'],
+      visibleColumns: ['title', 'situation', 'priority', 'due', 'kind'],
     },
     list: {
-      fields: [{ id: 'status' }, ...appListFields],
+      fields: [{ id: 'situation' }, ...appListFields],
     },
   },
 })
@@ -711,7 +728,7 @@ const partsWithStatus = {
   ...tasksParts,
   cells: {
     ...tasksParts.cells,
-    status: ({ record }: { record: TasksTask }) => (
+    situation: ({ record }: { record: TasksTask }) => (
       <span data-testid="status-cell">{record.status}</span>
     ),
   },
@@ -737,7 +754,7 @@ export const ListFieldsTakeAnAddedColumn: Story = {
       firstPage[0].status,
     )
     await expectRowsUnderTheHeader(canvasElement, [
-      'status',
+      'situation',
       'priority',
       'due',
       'kind',
@@ -809,12 +826,12 @@ export const KanbanCardOmitsTheGroupedField: Story = {
 
 const withAddedCardColumn = extendCollection(tasksDefinition, {
   add: {
-    columns: [{ after: 'title', hideable: true, id: 'status', size: 120 }],
-    labels: { columns: { status: 'Situação' } },
+    columns: [{ after: 'title', hideable: true, id: 'situation', size: 120 }],
+    labels: { columns: { situation: 'Situação' } },
   },
   change: {
-    defaults: { visibleColumns: ['title', 'status', 'due'] },
-    kanban: { fields: [{ id: 'status' }, { id: 'due', interactive: true }] },
+    defaults: { visibleColumns: ['title', 'situation', 'due'] },
+    kanban: { fields: [{ id: 'situation' }, { id: 'due', interactive: true }] },
   },
 })
 
@@ -828,7 +845,7 @@ export const KanbanFieldsTakeAnAddedColumn: Story = {
   play: async ({ canvasElement }) => {
     const cards = await cardsOf(canvasElement)
     for (const card of cards) {
-      await expect(cardFieldIds(card)).toEqual(['status', 'due'])
+      await expect(cardFieldIds(card)).toEqual(['situation', 'due'])
     }
     await expect(
       within(cards[0]).getByTestId('status-cell').textContent,
