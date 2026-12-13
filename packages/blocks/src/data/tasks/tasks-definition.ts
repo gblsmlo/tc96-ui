@@ -41,7 +41,19 @@ export const tasksDefinition = defineCollection({
     key: 'id',
     label: 'title',
   },
-  layouts: { list: true, kanban: { groupBy: 'status' }, datatable: true },
+  layouts: {
+    list: {
+      fields: [
+        { id: 'kind', width: 'w-32' },
+        { id: 'priority', width: 'w-28' },
+        { id: 'due', width: 'w-32' },
+        { id: 'tags', width: 'w-24' },
+        { id: 'assignees', width: 'w-40' },
+      ],
+    },
+    kanban: { groupBy: 'status' },
+    datatable: true,
+  },
   views: { all: true, saved: true },
   columns: [
     { id: 'title', size: 360, loading: 'title' },

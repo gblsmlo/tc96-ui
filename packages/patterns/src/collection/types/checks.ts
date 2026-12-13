@@ -11,6 +11,7 @@ import type {
   CollectionLabelMap,
   CollectionLabelsInput,
   CollectionLayoutIds,
+  CollectionListFieldInput,
   CollectionPageSizes,
   CollectionRecordOf,
   CollectionSortIds,
@@ -67,6 +68,13 @@ type KanbanGroup<D> = D extends {
   }
 }
   ? G
+  : never
+type ListFieldIds<D> = D extends {
+  readonly layouts: {
+    readonly list?: { readonly fields: infer F }
+  }
+}
+  ? StringMember<ElementOf<F>, 'id'>
   : never
 type SubRecordsField<D> = StringMember<
   Member<Member<D, 'record'>, 'subRecords'>,
@@ -154,6 +162,10 @@ export type CollectionCheck<D> = Rule<
   Rule<
     Within<KanbanGroup<D>, CollectionGroupIds<D>>,
     'layouts.kanban.groupBy must be a grouping id'
+  > &
+  Rule<
+    Within<ListFieldIds<D>, CollectionColumnIds<D>>,
+    'layouts.list.fields takes column ids only'
   > &
   Rule<
     ReorderRule<D, Within<'datatable', CollectionLayoutIds<D>>>,
@@ -273,6 +285,9 @@ export interface CollectionChangeInput<D> {
     readonly options?: readonly CollectionCreateIds<D>[]
   }
   readonly layouts?: readonly CollectionLayoutIds<D>[]
+  readonly list?: {
+    readonly fields: readonly CollectionListFieldInput[]
+  }
   readonly sortDirection?: boolean
   readonly groupLayouts?: readonly CollectionLayoutIds<D>[]
 }
@@ -425,10 +440,23 @@ export type CollectionExtendCheck<D, R, A> = Rule<
     'remove.layouts: sub-records need the datatable or the datagrid layout'
   >
 
-export type CollectionChangeCheck<D, C> = Rule<
+type ChangedListFieldIds<C> = StringMember<
+  ElementOf<Member<Member<C, 'list'>, 'fields'>>,
+  'id'
+>
+
+export type CollectionChangeCheck<D, C, R = unknown, A = unknown> = Rule<
   Within<keyof Member<C, 'columns'>, CollectionColumnIds<D>>,
   'change.columns takes existing column ids only'
 > &
+  Rule<
+    Within<
+      ChangedListFieldIds<C>,
+      | Exclude<CollectionColumnIds<D>, MaybeRemoved<R, 'columns'>>
+      | AddedColumns<A>
+    >,
+    'change.list.fields takes the column ids that stay or are added'
+  > &
   Rule<
     Within<keyof Member<C, 'filters'>, CollectionFilterIds<D>>,
     'change.filters takes existing filter ids only'

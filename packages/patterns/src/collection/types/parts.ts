@@ -58,6 +58,8 @@ export interface CollectionRecordProps<D, TOptions = undefined>
   groupBy: string | null
   /** The menu of the actions the definition offers on the row and this record passes, the same one the table draws; `null` when there is none. */
   rowMenu: ReactNode
+  /** List only: the fields of `layouts.list` (or every column after the title) that are visible and not the grouping, each the column's cell at its width, then the row menu when the definition offers row actions; placed alone in `ListRowTrailing`, they line up under the header columns. */
+  fields?: ReactNode
   selected: boolean
   /** Set only when the definition sets `selection`: reports one `select` change with the next selected ids. */
   onSelectedChange?: (selected: boolean) => void
@@ -125,16 +127,8 @@ export type CollectionSlot =
 
 type RendererLayout = 'calendar' | 'gallery' | 'kanban' | 'list'
 
-export interface CollectionListHeaderColumn<D> {
-  readonly id: CollectionColumnIds<D>
-  /** Width class shared with the row field of the column. The first column without one takes the free width. */
-  readonly className?: string
-}
-
-export interface CollectionListHeader<D> {
-  /** In the order the row draws its fields, the title first. */
-  readonly columns: readonly CollectionListHeaderColumn<D>[]
-  /** Lines the select-all checkbox up with the row's own checkbox and leading media. */
+export interface CollectionListHeader {
+  /** Lines the select-all checkbox and the title up with the row's own checkbox and leading media. */
   readonly selection?: Pick<
     ListViewHeaderSelectProps,
     'inset' | 'mediaSize' | 'overlay'
@@ -183,11 +177,11 @@ export type CollectionPartsInput<D, TOptions = undefined> = {
   ('list' extends CollectionLayoutIds<D>
     ? {
         /**
-         * Column titles above the list, labeled by `labels.columns`, or a function of the active grouping that returns them. A column is drawn while it is visible and is not the active grouping, the same fields a list row drops.
+         * Where the list header places its select-all checkbox, or a function of the active grouping that returns it. The column titles come from `layouts.list.fields`.
          */
         readonly listHeader?:
-          | CollectionListHeader<D>
-          | ((groupBy: CollectionGroupIds<D> | null) => CollectionListHeader<D>)
+          | CollectionListHeader
+          | ((groupBy: CollectionGroupIds<D> | null) => CollectionListHeader)
       }
     : { readonly listHeader?: never }) &
   (undefined extends TOptions

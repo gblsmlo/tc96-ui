@@ -4,7 +4,6 @@ import type { CollectionRecordProps } from '@tc96/patterns/collection/parts'
 import {
   ListRow,
   ListRowBody,
-  ListRowField,
   ListRowHeader,
   ListRowLeading,
   ListRowOpenTrigger,
@@ -13,15 +12,11 @@ import {
   ListRowTrailing,
 } from '@tc96/patterns/list-view/components/list-row'
 import { IconLabelProperty } from '@tc96/patterns/properties/display/icon-label/icon-label-property'
-import {
-  DataCollectionKanbanCard,
-  DataCollectionListField,
-} from '../shared/collection/data-collection-record-parts'
+import { DataCollectionKanbanCard } from '../shared/collection/data-collection-record-parts'
 import {
   TasksAssigneesCell,
   type TasksCellProps,
   TasksDueCell,
-  TasksKindCell,
   TasksPriorityCell,
   TasksStatusMenu,
   TasksTagsCell,
@@ -34,21 +29,9 @@ type TasksRecordProps = CollectionRecordProps<
   TasksPartsOptions
 >
 
-const listFields = [
-  { Cell: TasksKindCell, id: 'kind', width: 'w-32' },
-  { Cell: TasksPriorityCell, id: 'priority', width: 'w-28' },
-  { Cell: TasksDueCell, id: 'due', width: 'w-32' },
-  { Cell: TasksTagsCell, id: 'tags', width: 'w-24' },
-  { Cell: TasksAssigneesCell, id: 'assignees', width: 'w-40' },
-] as const
-
 const STATUS_MENU_SIZE = 16
 
 export const tasksListHeader = (groupBy: string | null) => ({
-  columns: [
-    { id: 'title' as const },
-    ...listFields.map(({ id, width }) => ({ className: width, id })),
-  ],
   selection: groupBy === 'status' ? {} : { mediaSize: STATUS_MENU_SIZE },
 })
 
@@ -62,17 +45,10 @@ const cardFields = [
 const openLabelOf = ({ record, texts }: TasksCellProps) =>
   texts.openRecord.replace('{label}', record.title)
 
-/** Renders a task as a list row: the select box, the status menu, the title that opens it and the visible fields, each editable in place. */
+/** Renders a task as a list row: the select box, the status menu, the title that opens it and the `fields` the collection draws from `layouts.list`, each editable in place. */
 export function TasksListRow(props: TasksRecordProps) {
-  const {
-    groupBy,
-    onSelectedChange,
-    record,
-    report,
-    selected,
-    texts,
-    visibleColumns,
-  } = props
+  const { fields, groupBy, onSelectedChange, record, report, selected, texts } =
+    props
   return (
     <ListRow data-slot="tasks-row" interactive selected={selected}>
       {onSelectedChange || groupBy !== 'status' ? (
@@ -105,17 +81,7 @@ export function TasksListRow(props: TasksRecordProps) {
           </ListRowTitle>
         </ListRowHeader>
       </ListRowBody>
-      <ListRowTrailing>
-        <ListRowField always columns>
-          {listFields
-            .filter(({ id }) => id !== groupBy && visibleColumns.includes(id))
-            .map(({ Cell, id, width }) => (
-              <DataCollectionListField className={width} columnId={id} key={id}>
-                <Cell {...props} />
-              </DataCollectionListField>
-            ))}
-        </ListRowField>
-      </ListRowTrailing>
+      <ListRowTrailing>{fields}</ListRowTrailing>
     </ListRow>
   )
 }

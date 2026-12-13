@@ -55,6 +55,8 @@ export type {
   CollectionLabelsInput,
   CollectionLayoutIds,
   CollectionLayoutsInput,
+  CollectionListFieldInput,
+  CollectionListLayoutInput,
   CollectionOptionsInput,
   CollectionPluralText,
   CollectionRecordInput,

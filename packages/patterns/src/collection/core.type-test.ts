@@ -452,3 +452,29 @@ export {
   unpagedChange,
   unpagedSize,
 }
+
+const listed = defineCollection({
+  key: 'k',
+  record: { type: collectionType<Request>(), key: 'id', label: 'title' },
+  layouts: { list: { fields: [{ id: 'owner', width: 'w-32' }] } },
+  columns: [{ id: 'title' }, { id: 'owner' }],
+  labels: { columns: { title: 'Title', owner: 'Owner' } },
+})
+extendCollection(listed, { change: { list: { fields: [{ id: 'owner' }] } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error layouts.list.fields takes column ids only
+defineCollection({ key: 'k', record: { type: collectionType<Request>(), key: 'id', label: 'title' }, layouts: { list: { fields: [{ id: 'nope' }] } }, columns: [{ id: 'title' }], labels: { columns: { title: 'Title' } } })
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.list.fields takes the column ids that stay or are added
+extendCollection(listed, { change: { list: { fields: [{ id: 'nope' }] } } })
+
+extendCollection(listed, {
+  add: { columns: [{ id: 'age' }], labels: { columns: { age: 'Age' } } },
+  change: { list: { fields: [{ id: 'age' }, { id: 'owner' }] } },
+})
+
+// biome-ignore format: one line, so the directive covers the whole statement
+// @ts-expect-error change.list.fields takes the column ids that stay or are added
+extendCollection(listed, { change: { list: { fields: [{ id: 'owner' }] } }, remove: { columns: ['owner'] } })

@@ -31,6 +31,10 @@ import {
 } from '../../components/collection-columns'
 import { CollectionError } from '../../components/collection-error'
 import { CollectionFooter } from '../../components/collection-footer'
+import {
+  CollectionListFields,
+  collectionListColumns,
+} from '../../components/collection-list-fields'
 import { CollectionRowMenu } from '../../components/collection-row-menu'
 import { CollectionSelectionBar } from '../../components/collection-selection-bar'
 import { CollectionHeaderToolbar } from '../../components/collection-toolbar'
@@ -47,6 +51,10 @@ import {
   resolveCollectionTexts,
 } from '../../lib/resolve-collection-texts'
 import { resolveCollectionToolbar } from '../../lib/resolve-collection-toolbar'
+import {
+  resolveListFields,
+  visibleListFields,
+} from '../../lib/resolve-list-fields'
 import {
   type CollectionRowAction,
   collectionHasRowActions,
@@ -88,10 +96,6 @@ import {
 } from '../collection-layout-outlet'
 
 interface LooseListHeader {
-  readonly columns: readonly {
-    readonly className?: string
-    readonly id: string
-  }[]
   readonly selection?: Pick<
     ListViewHeaderSelectProps,
     'inset' | 'mediaSize' | 'overlay'
@@ -233,6 +237,7 @@ export function Collection<
     () => resolveCollectionColumns(definition),
     [definition],
   )
+  const listFields = useMemo(() => resolveListFields(definition), [definition])
   const toolbar = useMemo(
     () => resolveCollectionToolbar(definition, texts),
     [definition, texts],
@@ -574,17 +579,45 @@ export function Collection<
     [current.selectedIds],
   )
   const labels = definition.labels as CollectionSlotProps<D, TOptions>['labels']
+  const shownListFields = useMemo(
+    () => visibleListFields(listFields.fields, current.visibleColumns, groupBy),
+    [current.visibleColumns, groupBy, listFields],
+  )
   const renderers = useMemo(() => {
+    const cellProps = {
+      catalogs: catalogMap,
+      icons,
+      labels,
+      locale,
+      options: options as TOptions,
+      report,
+      texts,
+      timeZone,
+    }
+    const fieldsOf = (record: CollectionRow<D>, rowMenu: ReactNode) => (
+      <CollectionListFields
+        fields={shownListFields}
+        renderCell={(id) => {
+          const Cell = cells[id]
+          return Cell === undefined ? null : (
+            <Cell {...cellProps} record={record} />
+          )
+        }}
+        rowMenu={rowMenuOf === undefined ? undefined : rowMenu}
+      />
+    )
     const renderWith =
-      (Part: CollectionRecordRenderer<D, TOptions>) =>
+      (Part: CollectionRecordRenderer<D, TOptions>, withFields = false) =>
       (
         record: CollectionRow<D>,
         segment?: CalendarRecordRenderContext,
       ): ReactNode => {
         const id = String(recordField(record, keyField))
+        const rowMenu = rowMenuOf?.(record) ?? null
         return (
           <Part
             {...(segment === undefined ? {} : { segment })}
+            {...(withFields ? { fields: fieldsOf(record, rowMenu) } : {})}
             catalogs={catalogMap}
             groupBy={groupBy}
             icons={icons}
@@ -593,7 +626,7 @@ export function Collection<
             options={options as TOptions}
             record={record}
             report={report}
-            rowMenu={rowMenuOf?.(record) ?? null}
+            rowMenu={rowMenu}
             selected={selectedIds.has(id)}
             {...(definition.selection
               ? {
@@ -614,10 +647,11 @@ export function Collection<
       calendar: calendarPart && renderWith(calendarPart),
       gallery: recordParts?.gallery && renderWith(recordParts.gallery),
       kanban: recordParts?.kanban && renderWith(recordParts.kanban),
-      list: recordParts?.list && renderWith(recordParts.list),
+      list: recordParts?.list && renderWith(recordParts.list, true),
     }
   }, [
     catalogMap,
+    cells,
     current.visibleColumns,
     definition.selection,
     groupBy,
@@ -631,6 +665,7 @@ export function Collection<
     rowMenuOf,
     selectRecord,
     selectedIds,
+    shownListFields,
     texts,
     timeZone,
   ])
@@ -784,21 +819,15 @@ export function Collection<
             table.toggleAllPageRowsSelected(checked === true),
         }
       : undefined
-  const columnLabels = definition.labels?.columns as
-    | Readonly<Record<string, string | undefined>>
-    | undefined
-  const listColumns = listHeaderOf?.columns
-    .filter(
-      ({ id }) =>
-        id !== groupBy &&
-        (current.visibleColumns as readonly string[]).includes(id),
-    )
-    .map(({ className, id }) => ({
-      always: true,
-      ...(className === undefined ? {} : { className }),
-      id,
-      label: columnLabels?.[id] ?? id,
-    }))
+  const listColumns =
+    listFields.declared && listFields.title !== undefined
+      ? collectionListColumns({
+          actionsLabel: resolved.actions,
+          fields: shownListFields,
+          rowActions: rowMenuOf !== undefined,
+          title: listFields.title,
+        })
+      : undefined
   const listHeader =
     listColumns === undefined && listSelection ? (
       <ListViewHeader>
