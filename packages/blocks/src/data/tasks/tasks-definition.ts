@@ -51,7 +51,15 @@ export const tasksDefinition = defineCollection({
         { id: 'assignees', width: 'w-40' },
       ],
     },
-    kanban: { groupBy: 'status' },
+    kanban: {
+      groupBy: 'status',
+      fields: [
+        { id: 'due', interactive: true },
+        { id: 'priority', interactive: true },
+        { id: 'assignees', interactive: true },
+        { id: 'tags', interactive: true },
+      ],
+    },
     datatable: true,
   },
   views: { all: true, saved: true },

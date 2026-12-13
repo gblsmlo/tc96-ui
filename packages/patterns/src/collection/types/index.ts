@@ -52,6 +52,8 @@ export type {
   CollectionGroupIds,
   CollectionGroupingInput,
   CollectionIconKeys,
+  CollectionKanbanFieldInput,
+  CollectionKanbanLayoutInput,
   CollectionLabelsInput,
   CollectionLayoutIds,
   CollectionLayoutsInput,
