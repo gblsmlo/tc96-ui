@@ -15,7 +15,7 @@ Import direction: `components/` → `lib/`, `@tc96/primitives/<component>`, `@tc
 
 ## Dependents
 
-- Blocks import `@tc96/patterns/collection-toolbar/view-settings/components` (the `components/index.ts` barrel, mapped in `packages/ui/package.json` `exports`), never a component file; `Tasks` puts its view settings in one `ViewSettings` with `ViewSettingsSubmenu` and `ViewSettingsFieldSection`, `ViewSettings5` builds its toolbar on `ViewSettingsMenuButton` and `ViewSettingsRadioMenu`, and `ViewSettings1` to `ViewSettings4` on `ViewSettingsFilterSection`.
+- Blocks import `@tc96/patterns/collection-toolbar/view-settings/components` (the `components/index.ts` barrel, mapped in `packages/ui/package.json` `exports`), never a component file; which blocks, and how, is in `packages/blocks/src/AGENTS.md`, Dependents.
 - `record-group/composition/record-group-filter/record-group-filter.tsx` renders `ViewSettingsFilterSection` and `ViewSettingsSubmenu` by file path (not through the barrel), and `record-group/core.ts` types its props from them, so `RecordGroupFilter` is the same popover as `ViewSettings`; renaming or moving either file, or changing `ViewSettingsFilter`, `ViewSettingsFilterValues` or `ViewSettingsOption`, breaks the record group filter, the checklist filter and the record group blocks. The `record-group` registry item ships both files and `view-settings.tsx`, which `ViewSettingsFilterSection` imports for its section.
 - The `collection` entry of `docs/architecture/public-api-exports.json` no longer lists `ViewSettings*`; the root `parttens` entry does.
 - The `collection` registry item ships this folder with the `collection-toolbar` area, through `itemAreas` in `packages/registry/src/manifest.ts`.

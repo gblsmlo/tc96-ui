@@ -24,7 +24,7 @@ The parts come from COSS on top of Base UI `Menu` and are owned by this repo (AD
 
 - `packages/ui/src/components/chat/chat-message-actions.tsx`.
 - `packages/patterns/src`: `collection` (data-grid and data-table submenus, filter submenu), `properties/composition/property-collection.tsx`, `action-bar`, `toolbar`, `flow/canvas`.
-- `packages/ui/src/blocks`: the shell user menu and workspace switcher, the workflow editor and agent builder.
+- Blocks use this component; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
 - `context-menu.tsx` is a separate COSS item with its own copies of the item classes; an edit here does not reach it.
 
 ## Invariants

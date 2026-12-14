@@ -1,6 +1,6 @@
 # Record properties pattern
 
-`RecordProperties` lists the label and value rows of one record from a schema built with `defineRecordProperties` (`properties`): each row is a `RecordGroupRow` whose value is the display of the property's `kind` (`RecordPropertyValue`) or the consumer's `render` for that id. It is controlled: the consumer passes `value` and receives the whole next value through `onValueChange`; the pattern never fetches or persists. It became a pattern on 2026-12-06 at the owner's request, replacing the blocks `RecordProperties1` to `RecordProperties3`; the blocks under `blocks/application/record-properties/<domain>/` now only pass a domain schema to it.
+`RecordProperties` lists the label and value rows of one record from a schema built with `defineRecordProperties` (`properties`): each row is a `RecordGroupRow` whose value is the display of the property's `kind` (`RecordPropertyValue`) or the consumer's `render` for that id. It is controlled: the consumer passes `value` and receives the whole next value through `onValueChange`; the pattern never fetches or persists. It became a pattern on 2026-12-06 at the owner's request, replacing the blocks that held it; the domain blocks now only pass a domain schema to it.
 
 ## Map
 
@@ -16,8 +16,8 @@ Import direction: `composition/` → `hooks/`, `lib/` and `core.ts`. The pattern
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `record-properties/index`; `packages/registry/src/manifest.ts` maps the item `record-properties` to this folder and `scripts/test-patterns.ts` lists it.
-- The six domain blocks (`packages/ui/src/blocks/application/record-properties/<domain>/<domain>-record-properties.tsx`) import `composition/record-properties/record-properties` by file path and the types from `core`.
-- `apps/storybook/src/blocks/application/layout/fixtures/single-page.tsx` mounts it in the `Single Shell` story.
+- Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
+- `apps/storybook/src/blocks/application/layout/fixtures/single-page.tsx` mounts it for the stories of the blocks that use a single page.
 
 ## Invariants
 

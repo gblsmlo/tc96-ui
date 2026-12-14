@@ -28,7 +28,7 @@ Import direction: `rich-text-editor.tsx` → every other file except `editor-tit
 
 ## Invariants
 
-Block base (blocks compose this pattern; see `packages/ui/src/blocks/application/rich-text-editor/`):
+Block base (blocks compose this pattern):
 
 - `RichTextEditor` owns its Plate editor unless `editor` is passed; then `defaultValue`, `maxListDepth`, `features` and the `mentions` and `draggableBlocks` that decide which plugins exist are read only by `useRichTextEditor`. The component still reads `mentions` (the `@` menu list) and `draggableBlocks` (Escape selects a block), so pass those two to both.
 - `features` is the opt-in surface: `h1` (the `h1` element, `#` makes `h1`, pasted `H1` stays `h1`; off by default because `h1` belongs to `EditorTitle`), `align` (`align` on `p`, `h1`, `h2`, `h3`, `blockquote` through `setAlignment`), `plugins` (appended last, for suggestion, comment and Yjs) and `skipInitialization` (required with Yjs: the plugin's `init` seeds the document).

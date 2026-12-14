@@ -70,4 +70,4 @@ The stories are in `apps/storybook/src/patterns/activity/activity.stories.tsx` (
 ## Pointers
 
 - Public API: `index.ts` and the `activity` entry of `docs/architecture/public-api-exports.json`.
-- Spec: `.specs/activity/design.md`. The sentence format comes from `blocks/application/record-group/activity/record-group-activity-1`; the popover from `record-group/AGENTS.md`.
+- Spec: `.specs/activity/design.md`. The popover comes from `record-group/AGENTS.md`.

@@ -24,8 +24,8 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/` and `core.t
 
 - `packages/patterns/src/index.ts` re-exports `record-preview/index`.
 - `packages/registry/src/manifest.ts` maps the registry item `record-preview` to the folder `record-preview` in `patternSources`, and `scripts/test-patterns.ts` lists that folder.
-- The blocks `RecordPreview1`, `RecordPreview2` and `RecordPreview3` import `composition/record-preview-view/record-preview-view` by file path and the view props, the `RecordPreviewGroupsDefinition` and `RecordPreviewTabsDefinition` types and `defineRecordPreview` from `core.ts`.
-- `RecordPreview3` imports `composition/record-preview-cover/record-preview-cover` by file path and mounts `RecordPreviewCover` in the `cover` slot of its schemas. No block mounts `RecordPreviewFrame`, `RecordPreviewRegister` or `RecordPreviewDecisions` since the former `RecordPreview3` to `RecordPreview11` were removed (owner, 2026-12-06); they stay public for a consumer that composes a preview by hand. `hooks/use-record-preview-timestamp` stays internal to `RecordPreviewRegister`. The pattern replaced the former detail sheet pattern; see the break note in `docs/architecture/tc96-ui.md`.
+- Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
+- No block mounts `RecordPreviewFrame`, `RecordPreviewRegister` or `RecordPreviewDecisions` since the former blocks that did were removed (owner, 2026-12-06); they stay public for a consumer that composes a preview by hand. `hooks/use-record-preview-timestamp` stays internal to `RecordPreviewRegister`. The pattern replaced the former detail sheet pattern; see the break note in `docs/architecture/tc96-ui.md`.
 
 ## Invariants
 
@@ -76,7 +76,7 @@ bun test packages/patterns/src/record-preview
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-preview
 ```
 
-The stories are in `apps/storybook/src/patterns/record-preview/preview.stories.tsx` (`Patterns/RecordPreview`, no `Usages`: previews with real content are the blocks `RecordPreview1` to `RecordPreview3`, `Blocks/Application/Record Preview`; `Groups` and `Tabs` render `RecordPreviewView` from `record-preview-schema-ui.ts`), and run axe with `test: 'error'`. `Default` is the composed sheet; `ErrorRetry` and `NotFound` each have a `play`; there is no `Loading` story, the loading is `RecordGroup`'s (`FrameLoading` proves the frame delegates to it). `Frame`, `Cover`, `Register` and `Decisions` show one part each, built by `record-preview-parts.tsx`. Interface tests are the `play` functions of the test-only stories in the same file (`RecordPreview`, the header actions, `RecordPreviewBody` and the parts); `lib/record-preview-schema.test.ts` is the only bun test.
+The stories are in `apps/storybook/src/patterns/record-preview/preview.stories.tsx` (`Patterns/RecordPreview`, no `Usages`: previews with real content are blocks, catalog in `packages/blocks/src/AGENTS.md`; `Groups` and `Tabs` render `RecordPreviewView` from `record-preview-schema-ui.ts`), and run axe with `test: 'error'`. `Default` is the composed sheet; `ErrorRetry` and `NotFound` each have a `play`; there is no `Loading` story, the loading is `RecordGroup`'s (`FrameLoading` proves the frame delegates to it). `Frame`, `Cover`, `Register` and `Decisions` show one part each, built by `record-preview-parts.tsx`. Interface tests are the `play` functions of the test-only stories in the same file (`RecordPreview`, the header actions, `RecordPreviewBody` and the parts); `lib/record-preview-schema.test.ts` is the only bun test.
 
 ## Pointers
 
