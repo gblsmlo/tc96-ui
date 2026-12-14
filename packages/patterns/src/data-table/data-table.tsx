@@ -112,6 +112,8 @@ export interface DataTableProps<TData extends RowData>
   selectionActions?: DataTableSelectionActionsProp<TData>
   /** Group key of a row. Consecutive rows with the same key render under one group row; `null` joins the open group. */
   getRowGroup?: (row: TData) => string | null
+  /** Rows for which it returns `true` render first, in a body that stays under the header while the other rows scroll. Row reorder is off while it is passed. */
+  getRowSticky?: (row: TData) => boolean
   /** Visible name of a group. Receives the key from `getRowGroup`. Defaults to the key. Collapsed ids stay the key. */
   getGroupLabel?: (group: string) => string
   /** Controlled ids of the collapsed groups. */
@@ -171,6 +173,7 @@ export function DataTable<TData extends RowData>({
   density: densityProp,
   selectionActions,
   getRowGroup,
+  getRowSticky,
   getGroupLabel,
   collapsedGroupIds: controlledCollapsedGroupIds,
   defaultCollapsedGroupIds = NO_GROUPS,
@@ -238,7 +241,7 @@ export function DataTable<TData extends RowData>({
         )?.id
       : undefined
   const reorderActive = isRowReorderActive({
-    enabled: Boolean(onRowMove),
+    enabled: Boolean(onRowMove) && !getRowSticky,
     grouped: Boolean(getRowGroup),
     loading: loading,
     sorted: table.store.state.sorting.length > 0,
@@ -372,6 +375,7 @@ export function DataTable<TData extends RowData>({
               getGroupToggleLabel={getGroupToggleLabel}
               getRowCanOpen={getRowCanOpen}
               getRowGroup={getRowGroup}
+              getRowSticky={getRowSticky}
               insetColumnId={groupInsetColumnId}
               getRowOpenLabel={getRowOpenLabel}
               loadingMore={

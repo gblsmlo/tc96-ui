@@ -85,7 +85,12 @@
     "reason": "crmLeadsDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Etapa, Responsável and Tags labels are repeated; crm-definition.test.ts fails when they differ from propertyLabels."
   },
   {
-    "file": "packages/ui/src/blocks/data/documents/documents-definition.ts",
+    "file": "packages/ui/src/blocks/data/document-1/documents-definition.ts",
+    "match": "the property label",
+    "reason": "documentsDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Tipo and Criado em labels are repeated; documents-definition.test.ts fails when they differ from propertyLabels."
+  },
+  {
+    "file": "packages/ui/src/blocks/data/document-2/documents-definition.ts",
     "match": "the property label",
     "reason": "documentsDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Tipo and Criado em labels are repeated; documents-definition.test.ts fails when they differ from propertyLabels."
   },

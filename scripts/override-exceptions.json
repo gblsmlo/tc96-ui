@@ -48,6 +48,18 @@
     "reason": "Ao reordenar, o dnd-kit leva a linha arrastada para a camada de topo, sobre as outras linhas; o `TableRow` do COSS é transparente e deixaria o conteúdo de baixo aparecer através dela. `bg-background` é o fundo do tema, o mesmo das linhas em repouso, e só vale enquanto `onRowMove` está ativo e a linha carrega `data-dnd-dragging`."
   },
   {
+    "file": "packages/patterns/src/data-table/data-table-body.tsx",
+    "component": "TableBody",
+    "className": "bg-background",
+    "reason": "As linhas fixas (`getRowSticky`) ficam num `tbody` sticky sob o cabeçalho, e as outras linhas rolam por baixo dele; o `TableBody` do COSS é transparente e deixaria essas linhas aparecerem através dele. `bg-background` é o fundo do tema, o mesmo das linhas em repouso."
+  },
+  {
+    "file": "packages/patterns/src/data-table/data-table-body.tsx",
+    "component": "TableBody",
+    "className": "[&_tr:last-child]:border-b",
+    "reason": "O `TableBody` do COSS tira a borda da última linha (`[&_tr:last-child]:border-0`); no `tbody` das linhas fixas essa borda é a única divisa entre elas e as linhas que rolam por baixo."
+  },
+  {
     "file": "packages/patterns/src/kanban-card/components/kanban-card.tsx",
     "component": "Card",
     "className": "hover:bg-card/60",

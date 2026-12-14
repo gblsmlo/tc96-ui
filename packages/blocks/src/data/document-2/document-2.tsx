@@ -14,7 +14,7 @@ import { documentsParts } from './documents-parts'
 import { DocumentsPinned } from './documents-pinned'
 import type { DocumentsPartsOptions, DocumentsRecord } from './types'
 
-export type DocumentsProps<
+export type Document2Props<
   D extends CollectionDefinition = typeof documentsDefinition,
 > = Omit<
   CollectionProps<D, DocumentsPartsOptions>,
@@ -32,10 +32,10 @@ export type DocumentsProps<
 
 const noRecords: readonly DocumentsRecord[] = []
 
-/** Notes, pages, weblinks and files built on `Collection`, using `documentsDefinition` and `documentsParts` by default, with the strip of `pinnedRecords` above the records. Controlled: it never uploads, filters, sorts or pages records; every gesture reaches `onStateChange` or `onAction`. */
-export function Documents<
+/** Notes, pages, weblinks and files as a Galeria built on `Collection`, using `documentsDefinition` and `documentsParts` by default, with the strip of `pinnedRecords` above the cards and no other layout to switch to. Controlled: it never uploads, filters, sorts or pages records; every gesture reaches `onStateChange` or `onAction`. */
+export function Document2<
   const D extends CollectionDefinition = typeof documentsDefinition,
->(props: DocumentsProps<D>): ReactNode {
+>(props: Document2Props<D>): ReactNode {
   const {
     catalogs,
     className,
@@ -48,7 +48,7 @@ export function Documents<
     records,
     slots,
     ...rest
-  } = props as unknown as DocumentsProps<typeof documentsDefinition>
+  } = props as unknown as Document2Props<typeof documentsDefinition>
   const activeDefinition = definition ?? documentsDefinition
   const { labels, texts } = activeDefinition
   const rows = useMemo(() => records.map(documentsRowOf), [records])

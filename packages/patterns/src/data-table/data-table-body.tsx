@@ -30,6 +30,7 @@ export interface DataTableBodyProps<TData extends RowData> {
   getGroupLabel?: (group: string) => string
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
   getRowGroup?: (row: TData) => string | null
+  getRowSticky?: (row: TData) => boolean
   insetColumnId?: string
   getRowCanOpen?: (row: TableRowOf<TData>) => boolean
   getRowOpenLabel?: (row: TableRowOf<TData>) => string
@@ -47,6 +48,20 @@ export interface DataTableBodyProps<TData extends RowData> {
 }
 
 const defaultRowOpenLabel = 'Abrir registro'
+const STICKY_BODY_CLASS =
+  'sticky top-(--scrollbar-inset-start) z-[9] bg-background [&_tr:last-child]:border-b'
+
+function splitStickyRows<TData extends RowData>(
+  rows: readonly TableRowOf<TData>[],
+  getRowSticky: ((row: TData) => boolean) | undefined,
+) {
+  if (!getRowSticky) return { rows, stickyRows: [] }
+  const stickyRows: TableRowOf<TData>[] = []
+  const rest: TableRowOf<TData>[] = []
+  for (const row of rows)
+    (getRowSticky(row.original) ? stickyRows : rest).push(row)
+  return { rows: rest, stickyRows }
+}
 const NO_ROW_GROUPS: ReadonlyMap<string, string | null> = new Map()
 
 export function DataTableBody<TData extends RowData>({
@@ -57,6 +72,7 @@ export function DataTableBody<TData extends RowData>({
   getRowCanOpen,
   getRowGroup,
   getRowOpenLabel,
+  getRowSticky,
   insetColumnId,
   loadingMore,
   meta,
@@ -66,10 +82,14 @@ export function DataTableBody<TData extends RowData>({
   renderGroupCell,
   reorderActive,
   rowDragAnnouncements,
-  rows,
+  rows: allRows,
   table,
   visibleColumns,
 }: DataTableBodyProps<TData>) {
+  const { rows, stickyRows } = useMemo(
+    () => splitStickyRows(allRows, getRowSticky),
+    [allRows, getRowSticky],
+  )
   const groupByRowId = useMemo(
     () =>
       getRowGroup
@@ -112,6 +132,16 @@ export function DataTableBody<TData extends RowData>({
     )
   }
 
+  const stickyBody =
+    stickyRows.length > 0 ? (
+      <TableBody
+        className={STICKY_BODY_CLASS}
+        data-slot="data-table-sticky-rows"
+      >
+        {stickyRows.map(renderRow)}
+      </TableBody>
+    ) : null
+
   if (!getRowGroup) {
     return (
       <RowReorderProvider
@@ -122,6 +152,7 @@ export function DataTableBody<TData extends RowData>({
         onRowMove={onRowMove}
         rowIds={rowIds}
       >
+        {stickyBody}
         <TableBody>
           {rows.map(renderRow)}
           {loadingMore}
@@ -140,7 +171,7 @@ export function DataTableBody<TData extends RowData>({
   )?.id
   const sections = splitGroupSections(rows, groupByRowId)
 
-  return sections.map((section, index) => {
+  const sectionBodies = sections.map((section, index) => {
     const { group } = section
     const isCollapsed = group !== null && collapsed.has(group)
     const isLast = index === sections.length - 1
@@ -166,4 +197,10 @@ export function DataTableBody<TData extends RowData>({
       </TableBody>
     )
   })
+  return (
+    <>
+      {stickyBody}
+      {sectionBodies}
+    </>
+  )
 }

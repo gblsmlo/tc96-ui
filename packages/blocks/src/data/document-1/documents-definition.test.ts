@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { initialCollectionState } from '@tc96/patterns/collection/core'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { documentsDefinition } from './documents-definition'
 import { documentsRowOf } from './documents-options'
 import type { DocumentsRecord, DocumentsUpload } from './types'
@@ -63,6 +63,15 @@ describe('documentsDefinition', () => {
     expect(state.visibleColumns).toEqual(
       documentsDefinition.columns.map((column) => column.id),
     )
+  })
+
+  it('keeps pinned records under the table header', () => {
+    expect(documentsDefinition.record.stickyWhen).toEqual({ pinned: true })
+  })
+
+  it('runs every action from the selection bar, so the table has no row menu column', () => {
+    for (const action of Object.values(documentsDefinition.actions))
+      expect(action.on).toBe('selection')
   })
 })
 

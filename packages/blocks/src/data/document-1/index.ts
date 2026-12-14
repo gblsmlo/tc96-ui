@@ -1,4 +1,4 @@
-export { Documents, type DocumentsProps } from './documents'
+export { Document1, type Document1Props } from './document-1'
 export { documentsDefinition } from './documents-definition'
 export {
   documentsCreateOptions,

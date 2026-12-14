@@ -28,12 +28,13 @@ const columnLabels = {
 } as const
 
 export const documentsDefinition = defineCollection({
-  key: 'documents',
+  key: 'document-1',
   record: {
     type: collectionType<DocumentsRow>(),
     key: 'id',
     label: 'name',
     openWhen: { settled: true },
+    stickyWhen: { pinned: true },
   },
   layouts: { datatable: true, gallery: true },
   views: { all: true, items: documentsViews, saved: true },
@@ -55,27 +56,36 @@ export const documentsDefinition = defineCollection({
     type: { field: 'type', options: documentsTypes },
   },
   actions: {
-    open: { on: 'row', icon: 'open', when: { settled: true } },
+    open: {
+      on: 'selection',
+      max: 1,
+      icon: 'open',
+      when: { settled: true },
+    },
     rename: {
-      on: ['row', 'selection'],
+      on: 'selection',
       max: 1,
       icon: 'rename',
       when: { settled: true, canEdit: true },
     },
     download: {
-      on: ['row', 'selection'],
+      on: 'selection',
       icon: 'download',
       when: { file: true, settled: true },
     },
     pin: {
-      on: ['row', 'selection'],
+      on: 'selection',
       icon: 'pin',
       when: { settled: true, pinned: false },
     },
-    unpin: { on: 'row', icon: 'unpin', when: { settled: true, pinned: true } },
-    share: { on: 'row', icon: 'share', when: { settled: true } },
+    unpin: {
+      on: 'selection',
+      icon: 'unpin',
+      when: { settled: true, pinned: true },
+    },
+    share: { on: 'selection', icon: 'share', when: { settled: true } },
     delete: {
-      on: ['row', 'selection'],
+      on: 'selection',
       icon: 'delete',
       tone: 'destructive',
       when: { uploading: false, canDelete: true },
