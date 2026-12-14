@@ -51,6 +51,8 @@ export interface RecordPropertyValueProps {
   locale?: string
   options?: readonly PersonPropertyOption[]
   readOnly?: boolean
+  /** Draws the property's own `icon` inside the value of a select or date, for a layout with no icon beside the label. */
+  showIcon?: boolean
   timeZone?: string
   variant?: PropertyVariant
   onValueChange?: (value: RecordPropertyRawValue) => void
@@ -120,6 +122,7 @@ export function RecordPropertyValue({
   options: runtimeOptions,
   property,
   readOnly = false,
+  showIcon = false,
   timeZone,
   value,
   variant,
@@ -127,12 +130,14 @@ export function RecordPropertyValue({
   const change =
     readOnly || property.readOnly || !onValueChange ? undefined : onValueChange
   const ariaLabel = property.label
+  const icon = showIcon ? resolveIcon(property.icon, icons) : undefined
 
   if (property.kind === 'date') {
     return (
       <DateProperty
         allowClear={property.allowClear}
         ariaLabel={ariaLabel}
+        icon={icon}
         labels={{
           ...labels?.date,
           ...(property.placeholder ? { fallback: property.placeholder } : {}),
@@ -174,6 +179,7 @@ export function RecordPropertyValue({
         <SelectProperty
           allowEmpty={property.allowEmpty}
           ariaLabel={ariaLabel}
+          icon={icon}
           labels={labels?.select}
           onValueChange={change}
           options={options}

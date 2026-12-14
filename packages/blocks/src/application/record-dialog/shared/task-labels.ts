@@ -1,6 +1,6 @@
 import type { RecordPropertyDisplayLabels } from '@tc96/patterns/properties/composition/record-property-value/record-property-value'
 
-export const recordDialogTask1DisplayLabels = {
+export const recordDialogTaskDisplayLabels = {
   date: { clear: 'Limpar data' },
   people: {
     add: 'Adicionar responsável',
@@ -20,10 +20,10 @@ export const recordDialogTask1DisplayLabels = {
   },
 } satisfies RecordPropertyDisplayLabels
 
-export function resolveRecordDialogTask1DisplayLabels(
+export function resolveRecordDialogTaskDisplayLabels(
   labels?: RecordPropertyDisplayLabels,
 ): RecordPropertyDisplayLabels {
-  const base = recordDialogTask1DisplayLabels
+  const base = recordDialogTaskDisplayLabels
   return {
     date: { ...base.date, ...labels?.date },
     people: { ...base.people, ...labels?.people },

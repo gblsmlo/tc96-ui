@@ -140,7 +140,7 @@ export interface RecordDialogFormProps<
   displayLabels?: RecordPropertyDisplayLabels
   /** Adds icons for option icon names the vocabulary's `propertyIcons` lacks. */
   icons?: RecordPropertyIconMap
-  /** Sets the body: `inline` puts the values side by side under the headline, `row` gives each property a labeled row with its icon. Defaults to `inline`. */
+  /** Sets the body: `inline` puts the values side by side under the headline, `row` gives each property a labeled row. Either way the property icon sits inside the value, never beside the label. Defaults to `inline`. */
   layout?: RecordDialogFormLayout
   /** BCP 47 locale of the dates. */
   locale?: string

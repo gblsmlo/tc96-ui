@@ -3667,8 +3667,17 @@
     "RecordDialogTask1Props",
     "RecordDialogTask1Values",
     "TasksRecordDialogSchema",
-    "recordDialogTask1DisplayLabels",
-    "resolveRecordDialogTask1DisplayLabels",
+    "recordDialogTaskDisplayLabels",
+    "resolveRecordDialogTaskDisplayLabels",
+    "tasksRecordDialogSchema"
+  ],
+  "block:record-dialog-task-2": [
+    "RecordDialogTask2",
+    "RecordDialogTask2Props",
+    "RecordDialogTask2Values",
+    "TasksRecordDialogSchema",
+    "recordDialogTaskDisplayLabels",
+    "resolveRecordDialogTaskDisplayLabels",
     "tasksRecordDialogSchema"
   ],
   "block:record-group-1": [

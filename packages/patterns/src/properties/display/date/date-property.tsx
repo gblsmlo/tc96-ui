@@ -1,12 +1,12 @@
 'use client'
 
 import type { DayPickerLocale } from '@daypicker/react'
-import { Calendar } from '@tc96/primitives/calendar'
 import {
   defaultDateTimeZone,
   formatDate,
   parseDayOrInstant,
 } from '@tc96/core/helpers/date'
+import { Calendar } from '@tc96/primitives/calendar'
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import { cn } from '@tc96/utils'
 import { useState } from 'react'
@@ -17,6 +17,7 @@ import {
 } from '../../shared/property-calendar-popover'
 import type {
   PropertyChangeContext,
+  PropertyIcon,
   PropertyPopoverDropdownPlacement,
 } from '../../shared/property-catalog'
 import {
@@ -53,6 +54,8 @@ export interface DatePropertyProps {
   disabled?: boolean
   displayLabel?: string
   dropdownPlacement?: PropertyPopoverDropdownPlacement
+  /** Replaces the calendar icon, as a due date shows `propertyIcons.due`. */
+  icon?: PropertyIcon
   isOverdue?: boolean
   labels?: Partial<DatePropertyLabels>
   locale?: string
@@ -85,6 +88,7 @@ export function DateProperty({
   disabled = false,
   displayLabel,
   dropdownPlacement,
+  icon,
   isOverdue = false,
   labels: labelOverrides,
   locale = 'en-US',
@@ -146,7 +150,7 @@ export function DateProperty({
       }
       disabled={disabled}
       dropdownPlacement={dropdownPlacement}
-      icon={propertyIcons.date}
+      icon={icon ?? propertyIcons.date}
       label={label}
       onOpenChange={setOpen}
       open={open}

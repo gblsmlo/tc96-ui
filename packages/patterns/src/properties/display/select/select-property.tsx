@@ -2,12 +2,17 @@ import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 
 ;('use client')
 
-import { SelectGroup, SelectGroupLabel, SelectItem } from '@tc96/primitives/select'
+import {
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+} from '@tc96/primitives/select'
 import { cn } from '@tc96/utils'
 import { useState } from 'react'
 import { emitChange, isEditable } from '../../shared/lib/property-change'
 import {
   type PropertyChangeContext,
+  type PropertyIcon,
   type PropertyOption,
   type PropertySelectDropdownPlacement,
   propertyToneClassName,
@@ -39,6 +44,8 @@ interface SelectPropertyBaseProps {
   className?: string
   disabled?: boolean
   dropdownPlacement?: PropertySelectDropdownPlacement
+  /** Shown before the value when the chosen option has no icon of its own, or nothing is chosen. */
+  icon?: PropertyIcon
   labels?: Partial<SelectPropertyLabels>
   placeholder?: string
   readOnly?: boolean
@@ -60,6 +67,7 @@ export function SelectProperty({
   disabled = false,
   dropdownPlacement,
   groups,
+  icon,
   labels: labelOverrides,
   onValueChange,
   options,
@@ -126,6 +134,7 @@ export function SelectProperty({
       variant={variant}
       renderValue={() => (
         <SelectPropertyContent
+          fallbackIcon={icon}
           label={currentLabel}
           option={selectedOption ?? (explicitEmpty ? emptyOption : undefined)}
         />
@@ -169,10 +178,15 @@ export function SelectProperty({
 }
 
 function SelectPropertyContent({
+  fallbackIcon,
   label,
   option,
-}: Readonly<{ label: string; option?: PropertyOption }>) {
-  const Icon = option?.icon
+}: Readonly<{
+  fallbackIcon?: PropertyIcon
+  label: string
+  option?: PropertyOption
+}>) {
+  const Icon = option?.icon ?? fallbackIcon
 
   return (
     <span className="flex min-w-0 items-center gap-1.5">

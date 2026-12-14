@@ -10,7 +10,7 @@ import {
   waitFor,
   within,
 } from 'storybook/test'
-import { recordDialogTask1Options } from '../fixtures/record-dialog-task-1.ts'
+import { recordDialogTaskOptions } from '../fixtures/record-dialog-task.ts'
 
 const meta = {
   args: {
@@ -19,7 +19,7 @@ const meta = {
     onOpenChange: fn(),
     onVisibleChange: fn(),
     open: true,
-    options: recordDialogTask1Options,
+    options: recordDialogTaskOptions,
   },
   component: RecordDialogTask1,
   parameters: { layout: 'padded' },
@@ -249,7 +249,7 @@ export const RejectedCreateShowsItsMessage: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const EachPropertySitsInALabeledRow: Story = {
+export const EachRowShowsItsIconInTheValueNotTheLabel: Story = {
   play: async ({ canvasElement }) => {
     const dialog = await findDialog(canvasElement)
     for (const label of [
@@ -257,7 +257,16 @@ export const EachPropertySitsInALabeledRow: Story = {
       propertyLabels.assignees,
       propertyLabels.priority,
     ]) {
-      await expect(within(dialog).getByText(label)).toBeVisible()
+      const row = within(dialog)
+        .getByText(label)
+        .closest<HTMLElement>('[data-slot="record-group-row"]')
+      await expect(row).not.toBeNull()
+      await expect(
+        row?.querySelector('[data-slot="record-group-row-label"] svg'),
+      ).toBeNull()
+      await expect(
+        row?.querySelector('[data-slot="record-group-row-value"] svg'),
+      ).not.toBeNull()
     }
   },
   tags: ['!dev', '!autodocs'],

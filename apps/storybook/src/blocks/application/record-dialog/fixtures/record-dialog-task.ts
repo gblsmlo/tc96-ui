@@ -1,6 +1,6 @@
 import type { RecordDialogTask1Props } from '@tc96/blocks/application/record-dialog/record-dialog-task-1'
 
-export const recordDialogTask1Options = {
+export const recordDialogTaskOptions = {
   assigneeIds: [
     { fallback: 'MP', label: 'Marina Peres', value: 'marina' },
     { fallback: 'JR', label: 'Jonas Ribeiro', value: 'jonas' },
