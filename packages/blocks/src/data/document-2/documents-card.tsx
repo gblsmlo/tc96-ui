@@ -1,6 +1,7 @@
 'use client'
 
 import { PushPinIcon } from '@phosphor-icons/react'
+import type { CollectionRecordRenderer } from '@tc96/patterns/collection/parts'
 import {
   Card,
   CardAction,
@@ -10,7 +11,6 @@ import {
   CardTitle,
 } from '@tc96/primitives/card'
 import { IconFrame } from '@tc96/primitives/icon-frame'
-import type { CollectionRecordRenderer } from '@tc96/patterns/collection/parts'
 import { DataCollectionCaption } from '../shared/collection/data-collection-record-parts'
 import {
   DocumentsCreatedByCell,
@@ -28,7 +28,7 @@ const detailOf = (record: DocumentsRecord): string | null | undefined => {
   return record.excerpt
 }
 
-/** Renders a `Documents` record as a gallery card: preview, title that opens it, row menu, caption and creator or upload state. */
+/** Renders a `Document2` record as a gallery card: preview, title that opens it, row menu, caption and creator or upload state. */
 export const DocumentsCard: CollectionRecordRenderer<
   typeof documentsDefinition,
   DocumentsPartsOptions

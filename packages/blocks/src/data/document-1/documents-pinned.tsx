@@ -1,9 +1,10 @@
 'use client'
 
 import { PushPinSlashIcon } from '@phosphor-icons/react'
+import type { CollectionAction } from '@tc96/patterns/collection/core'
+import type { CollectionSlotProps } from '@tc96/patterns/collection/parts'
 import { Button } from '@tc96/primitives/button'
 import { Card, CardDescription, CardTitle } from '@tc96/primitives/card'
-import type { CollectionAction } from '@tc96/patterns/collection/core'
 import { useId } from 'react'
 import { DataCollectionCaption } from '../shared/collection/data-collection-record-parts'
 import {
@@ -15,7 +16,7 @@ import {
 } from './documents-cells'
 import type { documentsDefinition } from './documents-definition'
 import { documentsRowOf } from './documents-options'
-import type { DocumentsRecord } from './types'
+import type { DocumentsPartsOptions, DocumentsRecord } from './types'
 
 export interface DocumentsPinnedProps {
   /** The pinned records, in display order; the strip renders nothing without one. */
@@ -31,7 +32,7 @@ export interface DocumentsPinnedProps {
   >
 }
 
-/** The strip of pinned `Documents` records shown above the collection, through the `beforeRecords` slot. It never pins or opens anything itself. */
+/** The strip of pinned `Document1` records shown above the cards. It never pins or opens anything itself. */
 export function DocumentsPinned({
   labels,
   records,
@@ -112,5 +113,29 @@ export function DocumentsPinned({
         })}
       </ul>
     </section>
+  )
+}
+
+const noRecords: readonly DocumentsRecord[] = []
+
+/** The `beforeRecords` slot of `documentsParts`: the pinned strip from `options.pinnedRecords`, only in the Galeria layout and never during the first load; in the Tabela the pinned rows stay under the header instead. */
+export function DocumentsPinnedSlot({
+  labels,
+  options,
+  pending,
+  records,
+  report,
+  state,
+  texts,
+}: CollectionSlotProps<typeof documentsDefinition, DocumentsPartsOptions>) {
+  if (state.layout !== 'gallery' || (pending && records.length === 0))
+    return null
+  return (
+    <DocumentsPinned
+      labels={labels}
+      records={options.pinnedRecords ?? noRecords}
+      report={report}
+      texts={texts}
+    />
   )
 }

@@ -1,10 +1,10 @@
 {
-  "block": "data/documents",
+  "block": "data/document-1",
   "domains": ["shared"],
   "nodes": [
     {
-      "id": "Documents",
-      "from": "@tc96/blocks/data/documents"
+      "id": "Document1",
+      "from": "@tc96/blocks/data/document-1"
     },
     {
       "id": "Collection",
@@ -33,41 +33,41 @@
   ],
   "edges": [
     {
-      "parent": "Documents",
+      "parent": "Document1",
       "child": "Collection",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Documents",
+      "parent": "Document1",
       "child": "Progress",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Documents",
+      "parent": "Document1",
       "child": "IconFrame",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Documents",
+      "parent": "Document1",
       "child": "Card",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Documents",
+      "parent": "Document1",
       "child": "Button",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Documents",
+      "parent": "Document1",
       "child": "Menu",
       "slot": "children",
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-data-documents--default"
+  "reference": "blocks-data-documents-document1--default"
 }

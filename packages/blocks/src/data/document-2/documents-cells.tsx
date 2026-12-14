@@ -15,11 +15,6 @@ import {
   WaveformIcon,
 } from '@phosphor-icons/react'
 import {
-  IconFrame,
-  type IconFrameSize,
-  iconFrameStyle,
-} from '@tc96/primitives/icon-frame'
-import {
   type PropertyTone,
   propertyToneClassName,
   propertyToneColor,
@@ -29,6 +24,11 @@ import type {
   CollectionCell,
   CollectionCellProps,
 } from '@tc96/patterns/collection/parts'
+import {
+  IconFrame,
+  type IconFrameSize,
+  iconFrameStyle,
+} from '@tc96/primitives/icon-frame'
 import { Progress } from '@tc96/primitives/progress'
 import { cn } from '@tc96/utils'
 import {
@@ -89,7 +89,7 @@ export const documentsUploadOf = (
 export const documentsSizeOf = (record: DocumentsRecord) =>
   record.kind === 'file' ? record.size : null
 
-/** Renders the type icon of a `Documents` record: a 16px glyph without `size`, a framed icon with it. */
+/** Renders the type icon of a `Document2` record: a 16px glyph without `size`, a framed icon with it. */
 export function DocumentsTypeIcon({
   size,
   type,
@@ -117,7 +117,7 @@ export function DocumentsTypeIcon({
   )
 }
 
-/** Renders the shared mark of a `Documents` record, only while it is shared. */
+/** Renders the shared mark of a `Document2` record, only while it is shared. */
 export function DocumentsSharedMark({
   record,
   texts,
@@ -141,7 +141,7 @@ export function DocumentsSharedMark({
   )
 }
 
-/** Renders the upload progress or failure of a `Documents` file, nothing once it settled. */
+/** Renders the upload progress or failure of a `Document2` file, nothing once it settled. */
 export function DocumentsUploadState({
   record,
   texts,
@@ -189,7 +189,7 @@ export function DocumentsUploadState({
   )
 }
 
-/** Renders the name of a `Documents` record with its pinned mark and upload state. */
+/** Renders the name of a `Document2` record with its pinned mark and upload state. */
 export const DocumentsNameCell: DocumentsCell = ({ record, texts }) => (
   <span className="flex min-w-56 max-w-96 items-center gap-2">
     <span className="grid min-w-0 gap-1">
@@ -211,7 +211,7 @@ export const DocumentsNameCell: DocumentsCell = ({ record, texts }) => (
   </span>
 )
 
-/** Renders the type of a `Documents` record, as a badge when `options.typeVariant` is `badge`. */
+/** Renders the type of a `Document2` record, as a badge when `options.typeVariant` is `badge`. */
 export const DocumentsTypeCell: DocumentsCell = ({
   labels,
   options,
@@ -246,7 +246,7 @@ export const DocumentsTypeCell: DocumentsCell = ({
   )
 }
 
-/** Renders the size of a `Documents` file, or the empty mark. */
+/** Renders the size of a `Document2` file, or the empty mark. */
 export const DocumentsSizeCell: DocumentsCell = ({ record, texts }) => {
   const size = documentsSizeOf(record)
   return (
@@ -262,7 +262,7 @@ export const DocumentsSizeCell: DocumentsCell = ({ record, texts }) => {
   )
 }
 
-/** Renders the access of a `Documents` record with its icon. */
+/** Renders the access of a `Document2` record with its icon. */
 export const DocumentsAccessCell: DocumentsCell = ({
   labels,
   record,
@@ -281,7 +281,7 @@ export const DocumentsAccessCell: DocumentsCell = ({
   />
 )
 
-/** Renders who created a `Documents` record, from the `people` catalog. */
+/** Renders who created a `Document2` record, from the `people` catalog. */
 export const DocumentsCreatedByCell: DocumentsCell = ({
   catalogs,
   labels,
@@ -297,7 +297,7 @@ export const DocumentsCreatedByCell: DocumentsCell = ({
   />
 )
 
-/** Renders when a `Documents` record was created. */
+/** Renders when a `Document2` record was created. */
 export const DocumentsCreatedAtCell: DocumentsCell = ({
   labels,
   locale,

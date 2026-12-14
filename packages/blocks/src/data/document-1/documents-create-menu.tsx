@@ -7,6 +7,7 @@ import {
   NotePencilIcon,
   UploadSimpleIcon,
 } from '@phosphor-icons/react'
+import type { CollectionSlotProps } from '@tc96/patterns/collection/parts'
 import { Button } from '@tc96/primitives/button'
 import {
   Menu,
@@ -15,7 +16,6 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from '@tc96/primitives/menu'
-import type { CollectionSlotProps } from '@tc96/patterns/collection/parts'
 import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { useRef } from 'react'
 import type { documentsDefinition } from './documents-definition'
@@ -28,7 +28,7 @@ const createIcons = {
   page: FileTextIcon,
 } as const satisfies Record<DocumentsCreateOption, unknown>
 
-/** The Novo menu of `Documents`, through the `toolbarEnd` slot: each create option reports `create` with it, and Enviar arquivo reports the picked files as the `upload` event. It never creates or uploads anything. */
+/** The Novo menu of `Document1`, through the `toolbarEnd` slot: each create option reports `create` with it, and Enviar arquivo reports the picked files as the `upload` event. It never creates or uploads anything. */
 export function DocumentsCreateMenu({
   options,
   report,
