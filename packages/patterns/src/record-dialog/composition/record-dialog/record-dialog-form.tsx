@@ -1,6 +1,7 @@
 'use client'
 
 import { DotsThreeIcon } from '@phosphor-icons/react'
+import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import {
   Menu,
   MenuCheckboxItem,
@@ -14,12 +15,15 @@ import {
 } from '../../../properties/composition/record-property-value/record-property-value'
 import type { PersonPropertyOption } from '../../../properties/display/person/person-property'
 import type { RecordPropertyIdOf } from '../../../properties/lib/record-properties-schema'
+import type { PropertyIcon } from '../../../properties/shared/property-catalog'
 import { PropertySurface } from '../../../properties/shared/property-surface'
+import { RecordGroupRow } from '../../../record-group/composition/record-group-row/record-group-row'
 import type { RecordDialogFormProps } from '../../core'
 import { useRecordDraft } from '../../hooks/use-record-draft'
 import {
   defaultRecordDialogValue,
   type RecordDialogDefinition,
+  type RecordDialogProperty,
   type RecordDialogValue,
   recordDialogMenuProperties,
   toggleRecordDialogProperty,
@@ -28,7 +32,10 @@ import {
 import { RecordDialog } from './record-dialog'
 import { RecordDialogCreateMore } from './record-dialog-create-more'
 import { RecordDialogHeadline } from './record-dialog-headline'
-import { RecordDialogInlineShell } from './record-dialog-shells'
+import {
+  RecordDialogInlineShell,
+  RecordDialogRowShell,
+} from './record-dialog-shells'
 
 type RuntimeOptions = Readonly<
   Record<string, readonly PersonPropertyOption[] | undefined>
@@ -39,6 +46,16 @@ type Draft = Record<string, RecordPropertyRawValue> & {
   title: string
 }
 
+function iconOf(
+  name: string | undefined,
+  icons: RecordDialogFormProps['icons'],
+): PropertyIcon | undefined {
+  if (!name) return undefined
+  return Object.hasOwn(propertyIcons, name)
+    ? propertyIcons[name as keyof typeof propertyIcons]
+    : icons?.[name]
+}
+
 function draftOf<S extends RecordDialogDefinition>(
   schema: S,
   defaultValues: Partial<RecordDialogValue<S>> | undefined,
@@ -46,7 +63,7 @@ function draftOf<S extends RecordDialogDefinition>(
   return { ...defaultRecordDialogValue(schema), ...defaultValues } as Draft
 }
 
-/** The create dialog of a record, built from a `defineRecordDialog` schema on `RecordDialog` and its inline shell: the title and description headline, the properties shown first (`defaults`, or `defaultVisible`) as `RecordPropertyValue` displays, a menu that adds or removes the others, and the create-more switch when the schema asks for it. A required title left empty shows `texts.titleRequired` on submit. It never saves and never fetches: `onCreate` receives the values, and a rejection shows its message in the dialog. */
+/** The create dialog of a record, built from a `defineRecordDialog` schema on `RecordDialog`, in its inline shell (values side by side) or its row shell (one labeled row per property, with the property icon): the title and description headline, the properties shown first (`defaults`, or `defaultVisible`) as `RecordPropertyValue` displays, a menu that adds or removes the others, and the create-more switch when the schema asks for it. A required title left empty shows `texts.titleRequired` on submit. It never saves and never fetches: `onCreate` receives the values, and a rejection shows its message in the dialog. */
 export function RecordDialogForm<S extends RecordDialogDefinition>({
   actions,
   className,
@@ -54,6 +71,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   defaultVisible,
   displayLabels,
   icons,
+  layout = 'inline',
   locale,
   onCreate,
   onOpenChange,
@@ -104,6 +122,72 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   }
 
   const shown = visibleRecordDialogProperties(schema, visible)
+
+  const headlineNode = (
+    <div className="grid gap-1">
+      <RecordDialogHeadline
+        description={draft.description}
+        descriptionLabel={headline.description?.label}
+        descriptionMinHeight
+        descriptionPlaceholder={headline.description?.placeholder}
+        onDescriptionChange={(description) => update({ description })}
+        onTitleChange={(title) => {
+          setTitleError(false)
+          update({ title })
+        }}
+        title={draft.title}
+        titleLabel={headline.title.label}
+        titlePlaceholder={headline.title.placeholder}
+      />
+      {titleError && texts.titleRequired ? (
+        <p className="text-destructive-foreground text-sm" role="alert">
+          {texts.titleRequired}
+        </p>
+      ) : null}
+    </div>
+  )
+
+  const propertyValue = (property: RecordDialogProperty) => (
+    <RecordPropertyValue
+      icons={icons}
+      labels={displayLabels}
+      locale={locale}
+      onValueChange={(value) => update({ [property.id]: value })}
+      options={(options as RuntimeOptions | undefined)?.[property.id]}
+      property={property}
+      timeZone={timeZone}
+      value={draft[property.id] ?? null}
+      variant={variant}
+    />
+  )
+
+  const menu = (
+    <Menu>
+      <MenuTrigger
+        render={
+          <PropertySurface
+            aria-label={texts.moreProperties}
+            muted
+            render={<button type="button" />}
+          />
+        }
+      >
+        <DotsThreeIcon aria-hidden />
+      </MenuTrigger>
+      <MenuPopup align="start">
+        {recordDialogMenuProperties(schema, visible).map((property) => (
+          <MenuCheckboxItem
+            checked={visible.includes(property.id)}
+            closeOnClick={false}
+            key={property.id}
+            onCheckedChange={(checked) => toggle(property.id, checked)}
+          >
+            {property.label}
+          </MenuCheckboxItem>
+        ))}
+      </MenuPopup>
+    </Menu>
+  )
 
   return (
     <RecordDialog
@@ -157,72 +241,32 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
       title={texts.title}
       titleAncestor={titleAncestor}
     >
-      <RecordDialogInlineShell
-        headline={
-          <div className="grid gap-1">
-            <RecordDialogHeadline
-              description={draft.description}
-              descriptionLabel={headline.description?.label}
-              descriptionMinHeight
-              descriptionPlaceholder={headline.description?.placeholder}
-              onDescriptionChange={(description) => update({ description })}
-              onTitleChange={(title) => {
-                setTitleError(false)
-                update({ title })
-              }}
-              title={draft.title}
-              titleLabel={headline.title.label}
-              titlePlaceholder={headline.title.placeholder}
-            />
-            {titleError && texts.titleRequired ? (
-              <p className="text-destructive-foreground text-sm" role="alert">
-                {texts.titleRequired}
-              </p>
-            ) : null}
-          </div>
-        }
-      >
-        {shown.map((property) => (
-          <div className="contents" key={property.id}>
-            <RecordPropertyValue
-              icons={icons}
-              labels={displayLabels}
-              locale={locale}
-              onValueChange={(value) => update({ [property.id]: value })}
-              options={(options as RuntimeOptions | undefined)?.[property.id]}
-              property={property}
-              timeZone={timeZone}
-              value={draft[property.id] ?? null}
-              variant={variant}
-            />
-          </div>
-        ))}
-        <Menu>
-          <MenuTrigger
-            render={
-              <PropertySurface
-                aria-label={texts.moreProperties}
-                muted
-                render={<button type="button" />}
-              />
-            }
-          >
-            <DotsThreeIcon aria-hidden />
-          </MenuTrigger>
-          <MenuPopup align="start">
-            {recordDialogMenuProperties(schema, visible).map((property) => (
-              <MenuCheckboxItem
-                checked={visible.includes(property.id)}
-                closeOnClick={false}
+      {layout === 'row' ? (
+        <RecordDialogRowShell headline={headlineNode}>
+          {shown.map((property) => {
+            const Icon = iconOf(property.icon, icons)
+            return (
+              <RecordGroupRow
                 key={property.id}
-                onCheckedChange={(checked) => toggle(property.id, checked)}
+                label={property.label}
+                leading={Icon ? <Icon aria-hidden="true" /> : undefined}
               >
-                {property.label}
-              </MenuCheckboxItem>
-            ))}
-          </MenuPopup>
-        </Menu>
-      </RecordDialogInlineShell>
+                {propertyValue(property)}
+              </RecordGroupRow>
+            )
+          })}
+          <div className="flex">{menu}</div>
+        </RecordDialogRowShell>
+      ) : (
+        <RecordDialogInlineShell headline={headlineNode}>
+          {shown.map((property) => (
+            <div className="contents" key={property.id}>
+              {propertyValue(property)}
+            </div>
+          ))}
+          {menu}
+        </RecordDialogInlineShell>
+      )}
     </RecordDialog>
   )
 }

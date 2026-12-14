@@ -3,6 +3,7 @@ export type {
   RecordDialogBarShellProps,
   RecordDialogBodyWidth,
   RecordDialogCreateMoreProps,
+  RecordDialogFormLayout,
   RecordDialogFormProps,
   RecordDialogHeadlineProps,
   RecordDialogInlineShellProps,

@@ -333,10 +333,7 @@
     "ChecklistProps",
     "ChecklistVariant"
   ],
-  "checkbox-card": [
-    "CheckboxCard",
-    "CheckboxCardProps"
-  ],
+  "checkbox-card": ["CheckboxCard", "CheckboxCardProps"],
   "record-dialog": [
     "RecordDialog",
     "RecordDialogBarShell",
@@ -344,17 +341,34 @@
     "RecordDialogBodyWidth",
     "RecordDialogCreateMore",
     "RecordDialogCreateMoreProps",
+    "RecordDialogDefinition",
+    "RecordDialogForm",
+    "RecordDialogFormLayout",
+    "RecordDialogFormProps",
     "RecordDialogHeadline",
+    "RecordDialogHeadlineFields",
     "RecordDialogHeadlineProps",
+    "RecordDialogHeadlineValue",
     "RecordDialogInlineShell",
     "RecordDialogInlineShellProps",
+    "RecordDialogProperty",
     "RecordDialogProps",
     "RecordDialogRowShell",
     "RecordDialogRowShellProps",
+    "RecordDialogSchema",
     "RecordDialogSettlement",
     "RecordDialogSize",
+    "RecordDialogTextField",
+    "RecordDialogTexts",
+    "RecordDialogTitleField",
+    "RecordDialogValue",
     "RecordDraft",
-    "useRecordDraft"
+    "defaultRecordDialogValue",
+    "defineRecordDialog",
+    "recordDialogMenuProperties",
+    "toggleRecordDialogProperty",
+    "useRecordDraft",
+    "visibleRecordDialogProperties"
   ],
   "record-preview": [
     "RecordPreview",
@@ -811,21 +825,9 @@
     "assistantDefaultLabels",
     "assistantDefaultPlaceholder"
   ],
-  "list": [
-    "List",
-    "ListProps",
-    "ListVariant",
-    "listVariants"
-  ],
-  "charts": [
-    "RadiusRange",
-    "ScatterChart",
-    "ScatterChartProps"
-  ],
-  "page": [
-    "PageFrame",
-    "PageFrameProps"
-  ],
+  "list": ["List", "ListProps", "ListVariant", "listVariants"],
+  "charts": ["RadiusRange", "ScatterChart", "ScatterChartProps"],
+  "page": ["PageFrame", "PageFrameProps"],
   "patterns": [
     "Achievement",
     "AchievementsWidget",
@@ -1483,15 +1485,27 @@
     "RecordDialogBodyWidth",
     "RecordDialogCreateMore",
     "RecordDialogCreateMoreProps",
+    "RecordDialogDefinition",
+    "RecordDialogForm",
+    "RecordDialogFormLayout",
+    "RecordDialogFormProps",
     "RecordDialogHeadline",
+    "RecordDialogHeadlineFields",
     "RecordDialogHeadlineProps",
+    "RecordDialogHeadlineValue",
     "RecordDialogInlineShell",
     "RecordDialogInlineShellProps",
+    "RecordDialogProperty",
     "RecordDialogProps",
     "RecordDialogRowShell",
     "RecordDialogRowShellProps",
+    "RecordDialogSchema",
     "RecordDialogSettlement",
     "RecordDialogSize",
+    "RecordDialogTextField",
+    "RecordDialogTexts",
+    "RecordDialogTitleField",
+    "RecordDialogValue",
     "RecordDraft",
     "RecordGroup",
     "RecordGroupAction",
@@ -1874,6 +1888,7 @@
     "defaultFlowStepLibraryLabels",
     "defaultMaxListDepth",
     "defaultPropertyLabels",
+    "defaultRecordDialogValue",
     "defaultRecordGroupViewLabels",
     "defaultRecordPreviewViewLabels",
     "defaultRecordPropertiesLabels",
@@ -1887,6 +1902,7 @@
     "defineActivity",
     "defineCollection",
     "defineCollectionParts",
+    "defineRecordDialog",
     "defineRecordGroup",
     "defineRecordPreview",
     "defineRecordProperties",
@@ -1935,6 +1951,7 @@
     "propertyBadgeClassName",
     "propertyToneClassName",
     "readActivityFilters",
+    "recordDialogMenuProperties",
     "recordStatuses",
     "removeTable",
     "removeTableColumn",
@@ -1961,6 +1978,7 @@
     "startOfWeek",
     "tidyTree",
     "toZonedDateTime",
+    "toggleRecordDialogProperty",
     "toggleTableHeaderRow",
     "transactionKind",
     "useActiveColumnId",
@@ -1971,6 +1989,7 @@
     "useViewSettingsState",
     "useViewSwitcherState",
     "viewSwitcherActionNames",
+    "visibleRecordDialogProperties",
     "whatsappHref",
     "wizardStepStatus",
     "wizardStepStatuses"
@@ -2405,17 +2424,8 @@
     "Stats1Stat",
     "Stats1ValueKind"
   ],
-  "block:stats-2": [
-    "Stats2",
-    "Stats2Labels",
-    "Stats2Props"
-  ],
-  "block:stats-3": [
-    "Stats3",
-    "Stats3Item",
-    "Stats3Labels",
-    "Stats3Props"
-  ],
+  "block:stats-2": ["Stats2", "Stats2Labels", "Stats2Props"],
+  "block:stats-3": ["Stats3", "Stats3Item", "Stats3Labels", "Stats3Props"],
   "block:stats-4": [
     "Stats4",
     "Stats4Labels",
@@ -2463,12 +2473,7 @@
     "Card1Labels",
     "Card1Props"
   ],
-  "block:card-2": [
-    "Card2",
-    "Card2Integration",
-    "Card2Labels",
-    "Card2Props"
-  ],
+  "block:card-2": ["Card2", "Card2Integration", "Card2Labels", "Card2Props"],
   "block:card-3": [
     "Card3",
     "Card3Labels",
@@ -2476,18 +2481,8 @@
     "Card3Props",
     "Card3Stat"
   ],
-  "block:card-4": [
-    "Card4",
-    "Card4Labels",
-    "Card4Meeting",
-    "Card4Props"
-  ],
-  "block:card-5": [
-    "Card5",
-    "Card5Labels",
-    "Card5Props",
-    "Card5Shortcut"
-  ],
+  "block:card-4": ["Card4", "Card4Labels", "Card4Meeting", "Card4Props"],
+  "block:card-5": ["Card5", "Card5Labels", "Card5Props", "Card5Shortcut"],
   "block:card-6": [
     "Card6",
     "Card6Job",
@@ -2539,18 +2534,8 @@
     "List3Props",
     "List3Transaction"
   ],
-  "block:list-4": [
-    "List4",
-    "List4Integration",
-    "List4Labels",
-    "List4Props"
-  ],
-  "block:list-5": [
-    "List5",
-    "List5Labels",
-    "List5Module",
-    "List5Props"
-  ],
+  "block:list-4": ["List4", "List4Integration", "List4Labels", "List4Props"],
+  "block:list-5": ["List5", "List5Labels", "List5Module", "List5Props"],
   "block:list-6": [
     "List6",
     "List6Labels",
@@ -2622,11 +2607,7 @@
     "Timeline4Labels",
     "Timeline4Props"
   ],
-  "block:navbar-1": [
-    "Navbar1",
-    "Navbar1Labels",
-    "Navbar1Props"
-  ],
+  "block:navbar-1": ["Navbar1", "Navbar1Labels", "Navbar1Props"],
   "block:navbar-2": [
     "Navbar2",
     "Navbar2Environment",
@@ -2644,11 +2625,7 @@
     "Navbar3User",
     "Navbar3UserAction"
   ],
-  "block:navbar-4": [
-    "Navbar4",
-    "Navbar4Labels",
-    "Navbar4Props"
-  ],
+  "block:navbar-4": ["Navbar4", "Navbar4Labels", "Navbar4Props"],
   "block:navbar-5": [
     "Navbar5",
     "Navbar5Action",
@@ -3207,6 +3184,7 @@
     "TasksPriority",
     "TasksPriorityChoice",
     "TasksProps",
+    "TasksRow",
     "TasksSort",
     "TasksStatus",
     "TasksTag",
@@ -3216,6 +3194,7 @@
     "tasksParts",
     "tasksPriorities",
     "tasksPriorityChoices",
+    "tasksRowOf",
     "tasksSorts",
     "tasksStatuses"
   ],
@@ -3683,21 +3662,14 @@
     "createRecordDialog7PriorityOptions",
     "createRecordDialog7StatusOptions"
   ],
-  "block:record-dialog-tasks": [
-    "TasksRecordDialog",
-    "TasksRecordDialogLabels",
-    "TasksRecordDialogOption",
-    "TasksRecordDialogPerson",
-    "TasksRecordDialogPropertyId",
-    "TasksRecordDialogProps",
-    "TasksRecordDialogValues",
-    "createTasksRecordDialogPriorityOptions",
-    "createTasksRecordDialogStatusOptions",
-    "createTasksRecordDialogVisibilityOptions",
-    "defaultTasksRecordDialogLabels",
-    "defaultTasksRecordDialogProperties",
-    "resolveTasksRecordDialogLabels",
-    "tasksRecordDialogProperties"
+  "block:record-dialog-task-1": [
+    "RecordDialogTask1",
+    "RecordDialogTask1Props",
+    "RecordDialogTask1Values",
+    "TasksRecordDialogSchema",
+    "recordDialogTask1DisplayLabels",
+    "resolveRecordDialogTask1DisplayLabels",
+    "tasksRecordDialogSchema"
   ],
   "block:record-group-1": [
     "DetailsRecordGroupSchema",
@@ -3845,28 +3817,10 @@
     "ViewSettings5Labels",
     "ViewSettings5Props"
   ],
-  "block:layout-1": [
-    "Layout1",
-    "Layout1Props"
-  ],
-  "block:layout-2": [
-    "Layout2",
-    "Layout2Props"
-  ],
-  "block:layout-3": [
-    "Layout3",
-    "Layout3Props"
-  ],
-  "block:layout-4": [
-    "Layout4",
-    "Layout4Props"
-  ],
-  "block:layout-5": [
-    "Layout5",
-    "Layout5Props"
-  ],
-  "block:single-shell-1": [
-    "SingleShell1",
-    "SingleShell1Props"
-  ]
+  "block:layout-1": ["Layout1", "Layout1Props"],
+  "block:layout-2": ["Layout2", "Layout2Props"],
+  "block:layout-3": ["Layout3", "Layout3Props"],
+  "block:layout-4": ["Layout4", "Layout4Props"],
+  "block:layout-5": ["Layout5", "Layout5Props"],
+  "block:single-shell-1": ["SingleShell1", "SingleShell1Props"]
 }

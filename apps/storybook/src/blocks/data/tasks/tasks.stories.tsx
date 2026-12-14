@@ -1358,3 +1358,51 @@ export const KanbanFieldsTakeAnAddedColumn: Story = {
   },
   tags: ['!dev', '!autodocs'],
 }
+
+const createFromTheDialog = async (canvasElement: HTMLElement) => {
+  const canvas = within(canvasElement)
+  await userEvent.click(
+    await canvas.findByRole('button', { name: 'Nova tarefa' }),
+  )
+  await userEvent.click(await screen.findByRole('menuitem', { name: 'Tarefa' }))
+  const dialog = await screen.findByRole('dialog', { name: /Nova tarefa/ })
+  await userEvent.type(
+    within(dialog).getByRole('textbox', { name: 'Título da tarefa' }),
+    'Revisar o contrato de licença',
+  )
+  await userEvent.click(
+    within(dialog).getByRole('button', { name: /Criar tarefa/ }),
+  )
+  await waitFor(() =>
+    expect(screen.queryByRole('dialog', { name: /Nova tarefa/ })).toBeNull(),
+  )
+}
+
+export const Tasks1CreatesFromTheDialog: Story = {
+  args: { records: tasksByDue },
+  play: async ({ args, canvasElement }) => {
+    await createFromTheDialog(canvasElement)
+    await expect(args.onAction).toHaveBeenCalledWith({
+      option: 'task',
+      type: 'create',
+    })
+  },
+  render: (args) => <TasksScreen {...args} />,
+  tags: ['!dev', '!autodocs'],
+}
+
+export const Tasks2CreatesFromTheDialog: Story = {
+  args: tasks2Args,
+  play: async ({ args, canvasElement }) => {
+    await createFromTheDialog(canvasElement)
+    await expect(
+      await within(canvasElement).findByText('Revisar o contrato de licença'),
+    ).toBeVisible()
+    await expect(args.onAction).toHaveBeenCalledWith({
+      option: 'task',
+      type: 'create',
+    })
+  },
+  render: renderTasks2,
+  tags: ['!dev', '!autodocs'],
+}

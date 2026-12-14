@@ -123,6 +123,8 @@ export interface RecordDialogCreateMoreProps {
   onCheckedChange: (checked: boolean) => void
 }
 
+export type RecordDialogFormLayout = 'inline' | 'row'
+
 export interface RecordDialogFormProps<
   S extends RecordDialogDefinition = RecordDialogDefinition,
 > {
@@ -138,6 +140,8 @@ export interface RecordDialogFormProps<
   displayLabels?: RecordPropertyDisplayLabels
   /** Adds icons for option icon names the vocabulary's `propertyIcons` lacks. */
   icons?: RecordPropertyIconMap
+  /** Sets the body: `inline` puts the values side by side under the headline, `row` gives each property a labeled row with its icon. Defaults to `inline`. */
+  layout?: RecordDialogFormLayout
   /** BCP 47 locale of the dates. */
   locale?: string
   /** Called with the values when the user submits a valid title; a rejection shows its message in the dialog and keeps the values. */
