@@ -55,7 +55,9 @@ export interface CollectionHeaderToolbarProps<D extends CollectionDefinition> {
   savedViewsPending: boolean
   locale: string
   start: ReactNode
+  center: ReactNode
   end: ReactNode
+  leading: ReactNode
   onChange: (change: CollectionChangeOf<D>) => void
   onAction: (action: CollectionAction<D>) => void
 }
@@ -116,11 +118,13 @@ function CollectionCreate<D extends CollectionDefinition>({
 export function CollectionHeaderToolbar<D extends CollectionDefinition>({
   catalogs,
   catalogsLoading,
+  center,
   counts,
   definition,
   description,
   end,
   icons,
+  leading,
   locale,
   onAction,
   onChange,
@@ -137,7 +141,7 @@ export function CollectionHeaderToolbar<D extends CollectionDefinition>({
   const resolved: CollectionTexts = texts
   const { switcher } = description
 
-  const left = switcher ? (
+  const heading = switcher ? (
     <CollectionSwitcher
       counts={counts}
       definition={definition}
@@ -158,6 +162,14 @@ export function CollectionHeaderToolbar<D extends CollectionDefinition>({
       <CollectionToolbarTitle>{description.title}</CollectionToolbarTitle>
     </CollectionToolbarHeading>
   )
+
+  const left =
+    heading === undefined && leading == null ? undefined : (
+      <>
+        {heading}
+        {leading}
+      </>
+    )
 
   const { create } = description
   const right =
@@ -195,6 +207,7 @@ export function CollectionHeaderToolbar<D extends CollectionDefinition>({
   return (
     <CollectionToolbar
       aria-label={resolved.toolbar}
+      center={center}
       left={left}
       right={right}
     />

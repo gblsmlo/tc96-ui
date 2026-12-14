@@ -1,0 +1,244 @@
+'use client'
+
+import {
+  type CalendarDate,
+  calendarDateKey,
+  parseCalendarDateKey,
+} from '@tc96/core/helpers/calendar-date'
+import {
+  fromZonedDateTime,
+  toZonedDateTime,
+} from '@tc96/core/helpers/zoned-date-time'
+import { Collection } from '@tc96/patterns/collection/composition/collection/collection'
+import {
+  type CollectionDefinition,
+  initialCollectionState,
+} from '@tc96/patterns/collection/core'
+import type {
+  CollectionParts,
+  CollectionProps,
+} from '@tc96/patterns/collection/parts'
+import { type ReactNode, useMemo, useState } from 'react'
+import {
+  defaultDataCollectionLocale,
+  defaultDataCollectionTimeZone,
+} from '../../shared/collection/labels'
+import { useControllable } from '../../shared/collection/use-controllable'
+import { calendarDefinition } from '../calendar-definition'
+import { calendarParts } from '../calendar-parts'
+import {
+  calendarKinds,
+  calendarReschedulableKinds,
+} from '../lib/calendar-options'
+import {
+  calendarPeriodRange,
+  createCalendarFormatters,
+} from '../lib/calendar-range'
+import type {
+  CalendarEntry,
+  CalendarPartsOptions,
+  CalendarPeriod,
+  CalendarPerson,
+  CalendarRecord,
+} from '../types'
+
+export type Calendar1Props<
+  D extends CollectionDefinition = typeof calendarDefinition,
+> = Omit<
+  CollectionProps<D, CalendarPartsOptions>,
+  'calendar' | 'definition' | 'parts' | 'records'
+> & {
+  /** Overrides the default `calendarDefinition` definition, typically produced with `extendCollection`. */
+  definition?: D
+  /** Overrides the default `calendarParts` map; `Calendar` always sets its `options`. */
+  parts?: CollectionParts<NoInfer<D>, CalendarPartsOptions>
+  /** Entries of the window of `anchor` and `period` (`calendarWindow` gives its bounds), already filtered and in display order. */
+  records: readonly CalendarEntry[]
+  /** Anchor day of the window as `YYYY-MM-DD`; the block keeps it locally when absent. */
+  anchor?: string
+  /** Called with the new anchor day, `YYYY-MM-DD`, when the person moves through periods. */
+  onAnchorChange?: (anchor: string) => void
+  /** The period on screen; the block keeps it locally when absent. */
+  period?: CalendarPeriod
+  /** Called with the new period when the person changes it. */
+  onPeriodChange?: (period: CalendarPeriod) => void
+  /** Instant treated as now, as an ISO string; defaults to the mount time. */
+  now?: string
+  /** Owner catalog for the Responsável cells. */
+  owners?: readonly CalendarPerson[]
+  /** First day of the week: `0` Sunday, `1` Monday. */
+  weekStartsOn?: 0 | 1
+}
+
+const noOwners: readonly CalendarPerson[] = []
+const noRows: readonly CalendarRecord[] = []
+
+/** Calendar window of a person or a team: appointments, tasks, due dates and deadlines as Calendário (Dia, Semana or Mês), Lista or Tabela, built on `Collection` with `calendarDefinition` and `calendarParts` by default. The period and its anchor stay with the consumer; a drag reports the `reschedule` event, Cancelar the `cancel` event and a click on an empty slot the `createAt` event. Controlled: it never fetches, filters or pages `records`. */
+export function Calendar1<
+  const D extends CollectionDefinition = typeof calendarDefinition,
+>(props: Calendar1Props<D>): ReactNode {
+  const {
+    anchor: anchorProp,
+    catalogs,
+    defaultState,
+    definition,
+    locale = defaultDataCollectionLocale,
+    now,
+    onAction,
+    onAnchorChange,
+    onPeriodChange,
+    onStateChange,
+    owners = noOwners,
+    parts,
+    pending,
+    period: periodProp,
+    records,
+    state,
+    timeZone = defaultDataCollectionTimeZone,
+    weekStartsOn = 1,
+    ...rest
+  } = props as unknown as Calendar1Props<typeof calendarDefinition>
+  const activeDefinition = definition ?? calendarDefinition
+  const { texts } = activeDefinition
+  const [shownState, setShownState] = useState(() => ({
+    ...initialCollectionState(activeDefinition),
+    ...defaultState,
+  }))
+  const { groupBy, layout } = state ?? shownState
+  const [mountedAt] = useState(() => new Date())
+  const today = useMemo(
+    () => toZonedDateTime(now ? new Date(now) : mountedAt, timeZone).date,
+    [mountedAt, now, timeZone],
+  )
+  const [period, setPeriod] = useControllable<CalendarPeriod>(
+    periodProp,
+    'week',
+    onPeriodChange,
+  )
+  const [anchor, setAnchor] = useControllable(
+    anchorProp,
+    calendarDateKey(today),
+    onAnchorChange,
+  )
+  const anchorDate = useMemo(
+    () => parseCalendarDateKey(anchor) ?? today,
+    [anchor, today],
+  )
+  const formatters = useMemo(
+    () => createCalendarFormatters(locale, timeZone, weekStartsOn),
+    [locale, timeZone, weekStartsOn],
+  )
+  const firstDayKey = calendarDateKey(
+    calendarPeriodRange(anchorDate, period, weekStartsOn)[0] ?? anchorDate,
+  )
+
+  const rows = useMemo<CalendarRecord[]>(
+    () =>
+      records.map((entry) => {
+        const day = formatters.dayKeyOf(entry.start)
+        return { ...entry, day: day < firstDayKey ? firstDayKey : day }
+      }),
+    [firstDayKey, formatters, records],
+  )
+  const groupCatalogs = useMemo(
+    () => ({
+      ...catalogs,
+      days: [...new Set(rows.map(({ day }) => day))].sort().map((id) => ({
+        id,
+        label: formatters.dayLabel(parseCalendarDateKey(id) ?? anchorDate),
+      })),
+      kinds: calendarKinds
+        .filter((kind) => rows.some((row) => row.kind === kind))
+        .map((id) => ({ id, label: texts.kinds[id] })),
+    }),
+    [anchorDate, catalogs, formatters, rows, texts],
+  )
+  const orderedRows = useMemo(() => {
+    if (layout !== 'datatable' || groupBy === null) return rows
+    const options = groupBy === 'day' ? groupCatalogs.days : groupCatalogs.kinds
+    const rank = new Map(options.map(({ id }, index) => [id, index]))
+    const rankOf = (row: CalendarRecord) => rank.get(row[groupBy]) ?? rank.size
+    return [...rows].sort((a, b) => rankOf(a) - rankOf(b))
+  }, [groupBy, groupCatalogs, layout, rows])
+
+  const base = parts ?? calendarParts
+  const mountedParts = useMemo(
+    () => ({
+      ...base,
+      options: {
+        anchor: anchorDate,
+        formatters,
+        onAnchorChange: (date: CalendarDate) =>
+          setAnchor(calendarDateKey(date)),
+        onPeriodChange: setPeriod,
+        owners,
+        period,
+        today,
+      },
+    }),
+    [anchorDate, base, formatters, owners, period, setAnchor, setPeriod, today],
+  )
+  const calendar: CollectionProps<
+    typeof calendarDefinition,
+    CalendarPartsOptions
+  >['calendar'] = {
+    anchor: fromZonedDateTime({ date: anchorDate, minutes: 720 }, timeZone),
+    canRescheduleRecord: (entry) =>
+      calendarReschedulableKinds.includes(entry.kind),
+    getRecordSchedule: (entry) => ({
+      end: entry.end ? new Date(entry.end) : null,
+      isAllDay: entry.allDay,
+      start: new Date(entry.start),
+    }),
+    mode: period,
+    now: now ? new Date(now) : undefined,
+    onDaySelect: (date) => {
+      setPeriod('day')
+      setAnchor(calendarDateKey(date))
+    },
+    onSlotSelect: onAction
+      ? (slot) =>
+          onAction({
+            event: 'createAt',
+            payload: {
+              end: fromZonedDateTime(
+                { date: slot.day, minutes: slot.endMinutes },
+                timeZone,
+              ).toISOString(),
+              start: fromZonedDateTime(
+                { date: slot.day, minutes: slot.startMinutes },
+                timeZone,
+              ).toISOString(),
+            },
+            type: 'event',
+          })
+      : undefined,
+    weekStartsOn,
+  }
+
+  const mounted = {
+    ...rest,
+    calendar,
+    catalogs: groupCatalogs,
+    defaultState,
+    definition: activeDefinition,
+    locale,
+    onAction,
+    onStateChange: (
+      next: typeof shownState,
+      change: Parameters<NonNullable<typeof onStateChange>>[1],
+    ) => {
+      setShownState(next)
+      onStateChange?.(next, change)
+    },
+    parts: mountedParts,
+    pending,
+    records: pending && layout === 'calendar' ? noRows : orderedRows,
+    state,
+    timeZone,
+  } as unknown as CollectionProps<
+    typeof calendarDefinition,
+    CalendarPartsOptions
+  >
+  return <Collection {...mounted} />
+}

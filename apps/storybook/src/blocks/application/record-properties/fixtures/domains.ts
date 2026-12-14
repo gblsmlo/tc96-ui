@@ -1,4 +1,4 @@
-import type { AgendaRecordPropertiesProps } from '@tc96/blocks/application/record-properties/agenda'
+import type { CalendarRecordPropertiesProps } from '@tc96/blocks/application/record-properties/calendar'
 import type { ContactsRecordPropertiesProps } from '@tc96/blocks/application/record-properties/contacts'
 import type { LeadsRecordPropertiesProps } from '@tc96/blocks/application/record-properties/leads'
 import type { LegalRecordPropertiesProps } from '@tc96/blocks/application/record-properties/legal'
@@ -18,7 +18,7 @@ const tags: readonly PersonPropertyOption[] = [
   { label: 'Urgente', value: 'urgent' },
 ]
 
-export const agendaRecordProperties = {
+export const calendarRecordProperties = {
   ariaLabel: 'Propriedades do compromisso',
   options: { attendees: people, owner: people },
   value: {
@@ -29,7 +29,7 @@ export const agendaRecordProperties = {
     modality: 'in-person',
     owner: 'ana',
   },
-} satisfies AgendaRecordPropertiesProps
+} satisfies CalendarRecordPropertiesProps
 
 export const contactsRecordProperties = {
   ariaLabel: 'Propriedades do contato',

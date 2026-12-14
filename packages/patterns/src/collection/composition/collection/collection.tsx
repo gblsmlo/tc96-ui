@@ -1080,12 +1080,14 @@ export function Collection<
         <CollectionHeaderToolbar
           catalogs={catalogMap}
           catalogsLoading={catalogsLoading}
+          center={renderSlot('toolbarCenter')}
           pending={pending}
           counts={counts}
           definition={definition}
           description={toolbar}
           end={renderSlot('toolbarEnd')}
           icons={icons}
+          leading={renderSlot('toolbarLeft')}
           locale={locale}
           onAction={report}
           onChange={apply}
