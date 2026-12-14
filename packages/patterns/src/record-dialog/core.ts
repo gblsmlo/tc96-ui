@@ -108,3 +108,20 @@ export interface RecordDialogCreateMoreProps {
   /** Called when the switch or its label is clicked, with the new state. */
   onCheckedChange: (checked: boolean) => void
 }
+
+export {
+  defaultRecordDialogValue,
+  defineRecordDialog,
+  type RecordDialogDefinition,
+  type RecordDialogHeadline,
+  type RecordDialogHeadlineValue,
+  type RecordDialogProperty,
+  type RecordDialogSchema,
+  type RecordDialogTextField,
+  type RecordDialogTexts,
+  type RecordDialogTitleField,
+  type RecordDialogValue,
+  recordDialogMenuProperties,
+  toggleRecordDialogProperty,
+  visibleRecordDialogProperties,
+} from './lib/record-dialog-schema'
