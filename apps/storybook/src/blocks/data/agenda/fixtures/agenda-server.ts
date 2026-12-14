@@ -1,10 +1,9 @@
 import {
-  type RecordDialog1Person,
-  type RecordDialog1Slot,
-  type RecordDialog1Type,
-  type RecordDialog1Values,
-  recordDialog1SlotFromCalendar,
-} from '@tc96/blocks/application/record-dialog/record-dialog-1'
+  type RecordDialogAgenda1Slot,
+  type RecordDialogAgenda1Values,
+  type RecordDialogAgendaPerson,
+  recordDialogAgendaSlotFromCalendar,
+} from '@tc96/blocks/application/record-dialog/record-dialog-agenda-1'
 import type {
   AgendaEntry,
   AgendaModality,
@@ -53,11 +52,11 @@ export function dialogSlotOf(
   slot: AgendaSlot | undefined,
   anchor: string,
   timeZone: string,
-): RecordDialog1Slot {
+): RecordDialogAgenda1Slot {
   if (!slot) {
     const day = parseCalendarDateKey(anchor)
     if (!day) throw new RangeError(`Invalid calendar date: ${anchor}`)
-    return recordDialog1SlotFromCalendar({
+    return recordDialogAgendaSlotFromCalendar({
       day,
       endMinutes: 600,
       startMinutes: 540,
@@ -65,7 +64,7 @@ export function dialogSlotOf(
   }
   const start = toZonedDateTime(new Date(slot.start), timeZone)
   const end = toZonedDateTime(new Date(slot.end), timeZone)
-  return recordDialog1SlotFromCalendar({
+  return recordDialogAgendaSlotFromCalendar({
     day: start.date,
     endMinutes: end.minutes,
     startMinutes: start.minutes,
@@ -74,7 +73,7 @@ export function dialogSlotOf(
 
 export const dialogPeopleOf = (
   owners: readonly AgendaPerson[],
-): RecordDialog1Person[] =>
+): RecordDialogAgendaPerson[] =>
   owners.map(({ id, label }) => ({
     fallback: label
       .split(' ')
@@ -85,7 +84,10 @@ export const dialogPeopleOf = (
     value: id,
   }))
 
-const modalityByType: Record<RecordDialog1Type, AgendaModality> = {
+const modalityByType: Record<
+  RecordDialogAgenda1Values['eventType'],
+  AgendaModality
+> = {
   call: 'phone',
   meeting: 'in-person',
   video: 'video',
@@ -93,15 +95,15 @@ const modalityByType: Record<RecordDialog1Type, AgendaModality> = {
 
 export const entryFromDialog = (
   id: string,
-  values: RecordDialog1Values,
+  values: RecordDialogAgenda1Values,
 ): AgendaEntry => ({
   allDay: values.allDay,
   end: values.end,
   id,
   kind: 'appointment',
   location: values.location || null,
-  modality: modalityByType[values.type],
-  ownerId: values.guests[0] ?? null,
+  modality: modalityByType[values.eventType],
+  ownerId: values.guestIds[0] ?? null,
   start: values.start,
   title: values.title,
 })

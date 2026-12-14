@@ -11,6 +11,7 @@ import type {
 import type { PropertyVariant } from '../properties/shared/property-surface'
 import type {
   RecordDialogDefinition,
+  RecordDialogTexts,
   RecordDialogValue,
 } from './lib/record-dialog-schema'
 
@@ -53,7 +54,7 @@ export interface RecordDialogProps {
   stretchBody?: boolean
   /** When true, disables the submit button and Mod+Enter. */
   submitDisabled?: boolean
-  /** When true, Cmd+Enter or Ctrl+Enter inside the form submits it, and the submit button shows the key hint. */
+  /** When true, the default, Cmd+Enter or Ctrl+Enter inside the form submits it, and the submit button shows the key hint. */
   submitOnModEnter?: boolean
   /** Sets the text of the submit button. */
   submitLabel: string
@@ -123,13 +124,17 @@ export interface RecordDialogCreateMoreProps {
   onCheckedChange: (checked: boolean) => void
 }
 
-export type RecordDialogFormLayout = 'inline' | 'row'
+export type RecordDialogFormLayout = 'inline' | 'row' | 'bar'
 
 export interface RecordDialogFormProps<
   S extends RecordDialogDefinition = RecordDialogDefinition,
 > {
   /** Renders consumer shortcuts at the top end of the popup, such as an open-as-page button. */
   actions?: ReactNode
+  /** Sets the width of the form: the whole panel, or a centered 672px column, which shows at `"large"` size. */
+  bodyWidth?: RecordDialogBodyWidth
+  /** Sets content the schema does not describe, such as a rich text brief or a rename input: under the property bar in `bar`, under the headline otherwise (in `inline`, above the values, which sit at the foot of the body), and the whole body when the schema has neither headline nor properties. Its values stay with the consumer. */
+  children?: ReactNode
   /** Adds classes to the popup. */
   className?: string
   /** Sets the values the form starts with, and returns to after a create with create-more on. */
@@ -140,7 +145,7 @@ export interface RecordDialogFormProps<
   displayLabels?: RecordPropertyDisplayLabels
   /** Adds icons for option icon names the vocabulary's `propertyIcons` lacks. */
   icons?: RecordPropertyIconMap
-  /** Sets the body: `inline` puts the values side by side under the headline, `row` gives each property a labeled row. Either way the property icon sits inside the value, never beside the label. Defaults to `inline`. */
+  /** Sets the body: `inline` puts the values side by side under the headline, `row` gives each property a labeled row, `bar` puts the values in a bar between the headline and `children`. The property icon sits inside the value, never beside the label. Defaults to `inline`. */
   layout?: RecordDialogFormLayout
   /** BCP 47 locale of the dates. */
   locale?: string
@@ -160,11 +165,19 @@ export interface RecordDialogFormProps<
   >
   /** Sets the schema written with `defineRecordDialog`. */
   schema: S
+  /** Controls the width of the popup: 448px, 672px or 896px, with a 544px minimum height for `"large"`. */
+  size?: RecordDialogSize
+  /** When false, Cmd+Enter or Ctrl+Enter no longer submits and the submit button drops the key hint. */
+  submitOnModEnter?: boolean
   /** Sets the IANA time zone of the dates. */
   timeZone?: string
+  /** Replaces texts of the schema from runtime data, such as the title and submit label of an edit; the rest stay the schema's. */
+  texts?: Partial<RecordDialogTexts>
+  /** Sets the title from runtime data, such as the current name of the record being renamed; without it, the schema's `texts.title`. */
+  title?: string
   /** Sets a muted ancestor before the title, as `ancestor › title`. */
   titleAncestor?: string
-  /** Sets the look of the property values; defaults to `plain`. */
+  /** Sets the look of the property values; without it, the schema's `variant`, else `badge`. */
   variant?: PropertyVariant
 }
 

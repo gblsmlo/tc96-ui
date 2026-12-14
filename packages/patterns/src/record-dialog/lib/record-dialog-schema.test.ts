@@ -65,6 +65,29 @@ describe('defineRecordDialog', () => {
     )
   })
 
+  test('throws on properties without the menu label', () => {
+    expect(() =>
+      defineRecordDialog({
+        ...schema,
+        texts: { submit: 'Create task', title: 'New task' },
+      }),
+    ).toThrow('properties need texts.moreProperties')
+  })
+
+  test('accepts a body-only dialog with no headline and no properties', () => {
+    const rename = defineRecordDialog({
+      key: 'rename-document',
+      properties: [],
+      defaults: [],
+      texts: {
+        description: 'Choose the new name.',
+        submit: 'Rename',
+        title: 'Rename document',
+      },
+    })
+    expect('headline' in rename).toBe(false)
+  })
+
   test('throws on a repeated property id', () => {
     expect(() =>
       defineRecordDialog({
@@ -145,6 +168,17 @@ describe('defaultRecordDialogValue', () => {
       tagIds: [],
       title: '',
     })
+  })
+
+  test('leaves the headline out when the schema has none', () => {
+    const rename = defineRecordDialog({
+      key: 'rename-document',
+      properties: [],
+      defaults: [],
+      texts: { submit: 'Rename', title: 'Rename document' },
+    })
+    const value: RecordDialogValue<typeof rename> = {}
+    expect(defaultRecordDialogValue(rename)).toEqual(value)
   })
 
   test('types the value from the schema', () => {

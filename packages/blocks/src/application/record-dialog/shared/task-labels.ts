@@ -1,23 +1,17 @@
 import type { RecordPropertyDisplayLabels } from '@tc96/patterns/properties/composition/record-property-value/record-property-value'
+import { ptBRPropertyLabels } from '@tc96/patterns/properties/core'
 
 export const recordDialogTaskDisplayLabels = {
-  date: { clear: 'Limpar data' },
+  date: ptBRPropertyLabels.date,
   people: {
+    ...ptBRPropertyLabels.people,
     add: 'Adicionar responsável',
     count: (count: number) =>
       `${count} ${count === 1 ? 'responsável' : 'responsáveis'}`,
-    empty: 'Nenhuma pessoa encontrada.',
-    loading: 'Carregando pessoas…',
-    remove: 'Remover',
   },
-  select: { emptyOption: 'Nenhum' },
-  tags: {
-    add: 'Adicionar tag',
-    count: (count: number) => `${count} ${count === 1 ? 'tag' : 'tags'}`,
-    empty: 'Nenhuma tag encontrada.',
-    loading: 'Carregando tags…',
-    remove: 'Remover tag',
-  },
+  select: ptBRPropertyLabels.select,
+  tags: ptBRPropertyLabels.tags,
+  text: ptBRPropertyLabels.text,
 } satisfies RecordPropertyDisplayLabels
 
 export function resolveRecordDialogTaskDisplayLabels(
@@ -29,6 +23,6 @@ export function resolveRecordDialogTaskDisplayLabels(
     people: { ...base.people, ...labels?.people },
     select: { ...base.select, ...labels?.select },
     tags: { ...base.tags, ...labels?.tags },
-    text: labels?.text,
+    text: { ...base.text, ...labels?.text },
   }
 }

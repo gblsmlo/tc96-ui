@@ -2,11 +2,11 @@ import type {
   RecordDialogFormProps,
   RecordDialogValue,
 } from '@tc96/patterns/record-dialog/core'
-import type { TasksRecordDialogSchema } from './task-schema-ui'
+import type { TaskRecordDialogSchema } from './task-schema-ui'
 
 export type RecordDialogTaskProps = Omit<
-  RecordDialogFormProps<TasksRecordDialogSchema>,
+  RecordDialogFormProps<TaskRecordDialogSchema>,
   'icons' | 'layout' | 'schema' | 'variant'
 >
 
-export type RecordDialogTaskValues = RecordDialogValue<TasksRecordDialogSchema>
+export type RecordDialogTaskValues = RecordDialogValue<TaskRecordDialogSchema>

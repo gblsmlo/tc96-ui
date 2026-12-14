@@ -31,6 +31,7 @@ import { RecordDialog } from './record-dialog'
 import { RecordDialogCreateMore } from './record-dialog-create-more'
 import { RecordDialogHeadline } from './record-dialog-headline'
 import {
+  RecordDialogBarShell,
   RecordDialogInlineShell,
   RecordDialogRowShell,
 } from './record-dialog-shells'
@@ -51,9 +52,11 @@ function draftOf<S extends RecordDialogDefinition>(
   return { ...defaultRecordDialogValue(schema), ...defaultValues } as Draft
 }
 
-/** The create dialog of a record, built from a `defineRecordDialog` schema on `RecordDialog`, in its inline shell (values side by side) or its row shell (one labeled row per property, its icon drawn inside the value): the title and description headline, the properties shown first (`defaults`, or `defaultVisible`) as `RecordPropertyValue` displays, a menu that adds or removes the others, and the create-more switch when the schema asks for it. A required title left empty shows `texts.titleRequired` on submit. It never saves and never fetches: `onCreate` receives the values, and a rejection shows its message in the dialog. */
+/** The dialog of a record, built from a `defineRecordDialog` schema on `RecordDialog`, in its inline shell (values side by side at the foot of the body, under the headline and `children`), its row shell (one labeled row per property, its icon drawn inside the value) or its bar shell (values in a bar over `children`): the title and description headline when the schema has one, the properties shown first (`defaults`, or `defaultVisible`) as `RecordPropertyValue` displays, a menu that adds or removes the others, and the create-more switch when the schema asks for it. A schema with neither headline nor properties renders `children` alone, such as a rename input under `texts.description`. A required title left empty shows `texts.titleRequired` on submit. It never saves and never fetches: `onCreate` receives the values, and a rejection shows its message in the dialog. */
 export function RecordDialogForm<S extends RecordDialogDefinition>({
   actions,
+  bodyWidth,
+  children,
   className,
   defaultValues,
   defaultVisible,
@@ -67,11 +70,16 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   open,
   options,
   schema,
+  size,
+  submitOnModEnter = true,
+  texts: textsProp,
   timeZone,
+  title,
   titleAncestor,
-  variant = 'plain',
+  variant = schema.variant ?? 'badge',
 }: Readonly<RecordDialogFormProps<S>>) {
-  const { headline, texts } = schema
+  const { headline } = schema
+  const texts = { ...schema.texts, ...textsProp }
   const {
     draft,
     latest,
@@ -87,6 +95,16 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
       (property) => property.id,
     ),
   )
+  const visibleKey = defaultVisible?.join('\n')
+  const [seenVisibleKey, setSeenVisibleKey] = useState(visibleKey)
+  if (seenVisibleKey !== visibleKey) {
+    setSeenVisibleKey(visibleKey)
+    setVisible(
+      visibleRecordDialogProperties(schema, defaultVisible).map(
+        (property) => property.id,
+      ),
+    )
+  }
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [titleError, setTitleError] = useState(false)
   const [createMore, setCreateMore] = useState(false)
@@ -111,7 +129,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
 
   const shown = visibleRecordDialogProperties(schema, visible)
 
-  const headlineNode = (
+  const headlineNode = headline ? (
     <div className="grid gap-1">
       <RecordDialogHeadline
         description={draft.description}
@@ -133,7 +151,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         </p>
       ) : null}
     </div>
-  )
+  ) : undefined
 
   const propertyValue = (property: RecordDialogProperty) => (
     <RecordPropertyValue
@@ -143,6 +161,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
       onValueChange={(value) => update({ [property.id]: value })}
       options={(options as RuntimeOptions | undefined)?.[property.id]}
       property={property}
+      showEmptyLabel
       showIcon
       timeZone={timeZone}
       value={draft[property.id] ?? null}
@@ -150,7 +169,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     />
   )
 
-  const menu = (
+  const menu = texts.moreProperties ? (
     <Menu>
       <MenuTrigger
         render={
@@ -176,23 +195,77 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         ))}
       </MenuPopup>
     </Menu>
-  )
+  ) : null
+
+  const lead =
+    headlineNode || children ? (
+      <>
+        {headlineNode}
+        {children}
+      </>
+    ) : undefined
+
+  const values = shown.map((property) => (
+    <div className="contents" key={property.id}>
+      {propertyValue(property)}
+    </div>
+  ))
+
+  const createMoreSwitch =
+    schema.createMore && texts.createMore ? (
+      <RecordDialogCreateMore
+        checked={createMore}
+        label={texts.createMore}
+        onCheckedChange={setCreateMore}
+      />
+    ) : undefined
+
+  const body = (() => {
+    if (schema.properties.length === 0) return lead
+    if (layout === 'bar') {
+      return (
+        <RecordDialogBarShell
+          bar={
+            <>
+              {values}
+              {menu}
+            </>
+          }
+          headline={headlineNode}
+        >
+          {children}
+        </RecordDialogBarShell>
+      )
+    }
+    if (layout === 'row') {
+      return (
+        <RecordDialogRowShell headline={lead}>
+          {shown.map((property) => (
+            <RecordGroupRow key={property.id} label={property.label}>
+              {propertyValue(property)}
+            </RecordGroupRow>
+          ))}
+          <div className="flex">{menu}</div>
+        </RecordDialogRowShell>
+      )
+    }
+    return (
+      <RecordDialogInlineShell headline={lead}>
+        {values}
+        {menu}
+      </RecordDialogInlineShell>
+    )
+  })()
 
   return (
     <RecordDialog
       actions={actions}
+      bodyWidth={bodyWidth}
       cancelLabel={texts.cancel}
       className={className}
+      description={texts.description}
       errorMessage={errorMessage}
-      footerStart={
-        schema.createMore && texts.createMore ? (
-          <RecordDialogCreateMore
-            checked={createMore}
-            label={texts.createMore}
-            onCheckedChange={setCreateMore}
-          />
-        ) : undefined
-      }
+      footerStart={createMoreSwitch}
       keepOpenOnSuccess={createMore}
       onOpenChange={(next) => {
         onOpenChange(next)
@@ -200,12 +273,14 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
       }}
       onSubmit={async () => {
         setErrorMessage(null)
-        const values = {
-          ...latest.current,
-          description: latest.current.description.trim(),
-          title: latest.current.title.trim(),
-        }
-        if (headline.title.required && values.title === '') {
+        const values = headline
+          ? {
+              ...latest.current,
+              description: latest.current.description.trim(),
+              title: latest.current.title.trim(),
+            }
+          : latest.current
+        if (headline?.title.required && values.title === '') {
           setTitleError(true)
           return false
         }
@@ -223,32 +298,15 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         return true
       }}
       open={open}
+      size={size}
       stretchBody
       submitLabel={texts.submit}
-      submitOnModEnter
+      submitOnModEnter={submitOnModEnter}
       submittingLabel={texts.submitting}
-      title={texts.title}
+      title={title ?? texts.title}
       titleAncestor={titleAncestor}
     >
-      {layout === 'row' ? (
-        <RecordDialogRowShell headline={headlineNode}>
-          {shown.map((property) => (
-            <RecordGroupRow key={property.id} label={property.label}>
-              {propertyValue(property)}
-            </RecordGroupRow>
-          ))}
-          <div className="flex">{menu}</div>
-        </RecordDialogRowShell>
-      ) : (
-        <RecordDialogInlineShell headline={headlineNode}>
-          {shown.map((property) => (
-            <div className="contents" key={property.id}>
-              {propertyValue(property)}
-            </div>
-          ))}
-          {menu}
-        </RecordDialogInlineShell>
-      )}
+      {body}
     </RecordDialog>
   )
 }

@@ -51,7 +51,7 @@ export const financeStatementDefinition = defineCollection({
       balance: financeTerms.balance,
       category: financeTerms.category,
       counterpartAccount: financeTerms.counterpartAccount,
-      day: 'Data',
+      day: financeTerms.date,
       kind: financeTerms.type,
       reason: 'Motivo',
       title: 'Descrição',

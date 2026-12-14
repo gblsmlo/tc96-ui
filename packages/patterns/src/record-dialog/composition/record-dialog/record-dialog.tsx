@@ -54,7 +54,7 @@ export function RecordDialog({
   stretchBody,
   submitDisabled = false,
   submitLabel,
-  submitOnModEnter = false,
+  submitOnModEnter = true,
   submittingLabel,
   title,
   titleAncestor,

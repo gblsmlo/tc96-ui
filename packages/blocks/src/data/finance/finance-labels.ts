@@ -19,6 +19,7 @@ export const financeTerms = {
   charge: 'Cobrança',
   client: 'Cliente',
   counterpartAccount: 'Conta de contrapartida',
+  date: 'Data',
   due: 'Vencimento',
   entryKind: 'Tipo de lançamento',
   feeType: 'Tipo de honorário',

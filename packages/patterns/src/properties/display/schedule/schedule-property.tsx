@@ -7,7 +7,10 @@ import { Popover, PopoverTrigger } from '@tc96/primitives/popover'
 import { cn } from '@tc96/utils'
 import { useState } from 'react'
 import type { PropertyCalendarProps } from '../../shared/property-calendar-popover'
-import type { PropertyOption } from '../../shared/property-catalog'
+import type {
+  PropertyIcon,
+  PropertyOption,
+} from '../../shared/property-catalog'
 import {
   defaultPropertyLabels,
   resolvePropertyLabels,
@@ -44,6 +47,8 @@ export interface SchedulePropertyProps {
   displayLabel?: string
   dropdownPlacement?: SchedulePropertyDropdownPlacement
   footerLayout?: ScheduleFooterLayout
+  /** Replaces the default schedule icon drawn inside the value. */
+  icon?: PropertyIcon
   labels?: Partial<SchedulePropertyLabels>
   locale?: string
   readOnly?: boolean
@@ -59,10 +64,11 @@ export interface SchedulePropertyProps {
 }
 
 function ScheduleSurfaceContent({
+  icon,
   label,
   repeats,
-}: Readonly<{ label: string; repeats: boolean }>) {
-  const ScheduleIcon = propertyIcons.schedule
+}: Readonly<{ icon?: PropertyIcon; label: string; repeats: boolean }>) {
+  const ScheduleIcon = icon ?? propertyIcons.schedule
 
   return (
     <>
@@ -82,6 +88,7 @@ export function ScheduleProperty({
   displayLabel,
   dropdownPlacement,
   footerLayout,
+  icon,
   labels: labelOverrides,
   locale = 'en-US',
   onOpenChange,
@@ -127,7 +134,11 @@ export function ScheduleProperty({
         muted={!value.from}
         variant={variant}
       >
-        <ScheduleSurfaceContent label={label} repeats={Boolean(repeatLabel)} />
+        <ScheduleSurfaceContent
+          icon={icon}
+          label={label}
+          repeats={Boolean(repeatLabel)}
+        />
       </PropertySurface>
     )
   }
@@ -145,7 +156,11 @@ export function ScheduleProperty({
           />
         }
       >
-        <ScheduleSurfaceContent label={label} repeats={Boolean(repeatLabel)} />
+        <ScheduleSurfaceContent
+          icon={icon}
+          label={label}
+          repeats={Boolean(repeatLabel)}
+        />
       </PopoverTrigger>
       <SchedulePopupFrame ariaLabel={ariaLabel} placement={dropdownPlacement}>
         <SchedulePopup

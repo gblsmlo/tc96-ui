@@ -6,6 +6,7 @@ import {
   type RecordProperty,
   selectRecordProperties,
 } from '../../properties/lib/record-properties-schema'
+import type { PropertyVariant } from '../../properties/shared/property-surface'
 
 type WithVocabularyIcon<P> = P extends RecordProperty
   ? Omit<P, 'icon'> & { readonly icon?: PropertyIconKey }
@@ -30,7 +31,8 @@ export interface RecordDialogHeadlineFields {
 export interface RecordDialogTexts {
   readonly title: string
   readonly submit: string
-  readonly moreProperties: string
+  readonly description?: string
+  readonly moreProperties?: string
   readonly submitting?: string
   readonly cancel?: string
   readonly createMore?: string
@@ -40,11 +42,12 @@ export interface RecordDialogTexts {
 
 export interface RecordDialogDefinition {
   readonly key: string
-  readonly headline: RecordDialogHeadlineFields
+  readonly headline?: RecordDialogHeadlineFields
   readonly properties: readonly RecordDialogProperty[]
   readonly defaults: readonly string[]
   readonly createMore?: boolean
   readonly texts: RecordDialogTexts
+  readonly variant?: PropertyVariant
 }
 
 declare const recordDialogSchemaBrand: unique symbol
@@ -58,7 +61,13 @@ export interface RecordDialogHeadlineValue {
   readonly description: string
 }
 
-export type RecordDialogValue<D> = RecordDialogHeadlineValue &
+type RecordDialogHeadlineValueOf<D> = D extends {
+  readonly headline: RecordDialogHeadlineFields
+}
+  ? RecordDialogHeadlineValue
+  : Record<never, never>
+
+export type RecordDialogValue<D> = RecordDialogHeadlineValueOf<D> &
   RecordPropertiesValue<D>
 
 const headlineFields = ['title', 'description'] as const
@@ -71,6 +80,9 @@ function validate(schema: RecordDialogDefinition) {
   if (schema.key === '') fail('empty key')
   if (schema.createMore && !schema.texts.createMore) {
     fail('createMore needs texts.createMore')
+  }
+  if (schema.properties.length > 0 && !schema.texts.moreProperties) {
+    fail('properties need texts.moreProperties')
   }
   for (const property of schema.properties) {
     if ((headlineFields as readonly string[]).includes(property.id)) {
@@ -108,8 +120,7 @@ export function defaultRecordDialogValue<D extends RecordDialogDefinition>(
 ): RecordDialogValue<D> {
   return {
     ...defaultRecordPropertiesValue({ properties: schema.properties }),
-    description: '',
-    title: '',
+    ...(schema.headline ? { description: '', title: '' } : {}),
   } as RecordDialogValue<D>
 }
 

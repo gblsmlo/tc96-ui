@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { emptyScheduleValue } from '../display/schedule/schedule-value'
 import {
   defaultRecordPropertiesValue,
   defineRecordProperties,
@@ -26,6 +27,7 @@ const schema = defineRecordProperties({
     { id: 'tags', kind: 'tags', label: 'Tags' },
     { id: 'dueDate', kind: 'date', label: 'Due date' },
     { id: 'code', kind: 'text', label: 'Code' },
+    { id: 'when', kind: 'schedule', label: 'When' },
   ],
 })
 
@@ -80,7 +82,15 @@ describe('defaultRecordPropertiesValue', () => {
       owner: null,
       status: null,
       tags: [],
+      when: emptyScheduleValue,
     })
+  })
+
+  test('gives each schedule its own copy of the empty value', () => {
+    const first = defaultRecordPropertiesValue(schema)
+    const second = defaultRecordPropertiesValue(schema)
+    expect(first.when).not.toBe(second.when)
+    expect(first.when).toEqual(emptyScheduleValue)
   })
 
   test('types the value from the schema', () => {
@@ -90,6 +100,7 @@ describe('defaultRecordPropertiesValue', () => {
       owner: 'ana',
       status: 'closed',
       tags: ['client'],
+      when: { ...emptyScheduleValue, allDay: false, startTime: '09:00' },
     }
     const invalid: RecordPropertiesValue<typeof schema> = {
       ...value,
@@ -108,6 +119,7 @@ describe('selectRecordProperties', () => {
       'tags',
       'dueDate',
       'code',
+      'when',
     ])
   })
 

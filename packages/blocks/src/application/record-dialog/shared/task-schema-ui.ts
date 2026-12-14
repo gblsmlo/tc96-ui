@@ -13,7 +13,7 @@ const priorities = ['urgent', 'high', 'medium', 'low'] as const
 
 const visibilities = ['workspace', 'restricted'] as const
 
-export const tasksRecordDialogSchema = defineRecordDialog({
+export const taskRecordDialogSchema = defineRecordDialog({
   key: 'tasks',
   headline: {
     title: {
@@ -57,7 +57,6 @@ export const tasksRecordDialogSchema = defineRecordDialog({
         label: priorityLabels[value],
         value,
       })),
-      placeholder: priorityLabels.none,
     },
     {
       allowClear: true,
@@ -65,7 +64,6 @@ export const tasksRecordDialogSchema = defineRecordDialog({
       id: 'dueAt',
       kind: 'date',
       label: propertyLabels.dueDate,
-      placeholder: emptyValueLabels.display(propertyLabels.dueDate),
     },
     {
       allowEmpty: true,
@@ -73,7 +71,6 @@ export const tasksRecordDialogSchema = defineRecordDialog({
       id: 'kindId',
       kind: 'select',
       label: propertyLabels.project,
-      placeholder: emptyValueLabels.display(propertyLabels.project),
     },
     {
       icon: 'tags',
@@ -107,4 +104,4 @@ export const tasksRecordDialogSchema = defineRecordDialog({
   },
 })
 
-export type TasksRecordDialogSchema = typeof tasksRecordDialogSchema
+export type TaskRecordDialogSchema = typeof taskRecordDialogSchema

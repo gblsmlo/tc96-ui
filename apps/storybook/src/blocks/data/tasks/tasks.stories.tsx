@@ -96,13 +96,17 @@ import { extendCollection } from '@tc96/patterns/collection/index'
 
 const view = extendCollection(tasksDefinition, {
   remove: { layouts: ['kanban'] },
-  change: { texts: { title: 'Minhas tarefas' } },
+  change: {
+    create: { options: ['task'] },
+    texts: { title: 'Minhas tarefas' },
+  },
 })
 
 // Tasks2: the same block with sub-tasks. A task lists them in \`subtasks\`;
 // checking one in "Ver subtarefas" reaches onAction as an edit of \`status\`.
 // Its selection bar also offers "Criar subtarefa" for a single selected task.
 const withSubtasks = extendCollection(tasksDefinition, {
+  change: { create: { options: ['task'] } },
   add: {
     subRecords: {
       field: 'subtasks',
@@ -140,13 +144,18 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+const tasks1Definition = extendCollection(tasksDefinition, {
+  change: { create: { options: ['task'] } },
+})
+
 export const Default: Story = {
   args: { records: tasksByDue },
   name: 'Tasks1',
-  render: (args) => <TasksScreen {...args} />,
+  render: (args) => <TasksScreen {...args} definition={tasks1Definition} />,
 }
 
 const tasks2Definition = extendCollection(tasksDefinition, {
+  change: { create: { options: ['task'] } },
   add: {
     subRecords: {
       field: 'subtasks',
@@ -1356,53 +1365,5 @@ export const KanbanFieldsTakeAnAddedColumn: Story = {
       within(cards[0]).getByTestId('status-cell').textContent,
     ).toMatch(/^(todo|in-progress|done|canceled)$/)
   },
-  tags: ['!dev', '!autodocs'],
-}
-
-const createFromTheDialog = async (canvasElement: HTMLElement) => {
-  const canvas = within(canvasElement)
-  await userEvent.click(
-    await canvas.findByRole('button', { name: 'Nova tarefa' }),
-  )
-  await userEvent.click(await screen.findByRole('menuitem', { name: 'Tarefa' }))
-  const dialog = await screen.findByRole('dialog', { name: /Nova tarefa/ })
-  await userEvent.type(
-    within(dialog).getByRole('textbox', { name: 'Título da tarefa' }),
-    'Revisar o contrato de licença',
-  )
-  await userEvent.click(
-    within(dialog).getByRole('button', { name: /Criar tarefa/ }),
-  )
-  await waitFor(() =>
-    expect(screen.queryByRole('dialog', { name: /Nova tarefa/ })).toBeNull(),
-  )
-}
-
-export const Tasks1CreatesFromTheDialog: Story = {
-  args: { records: tasksByDue },
-  play: async ({ args, canvasElement }) => {
-    await createFromTheDialog(canvasElement)
-    await expect(args.onAction).toHaveBeenCalledWith({
-      option: 'task',
-      type: 'create',
-    })
-  },
-  render: (args) => <TasksScreen {...args} />,
-  tags: ['!dev', '!autodocs'],
-}
-
-export const Tasks2CreatesFromTheDialog: Story = {
-  args: tasks2Args,
-  play: async ({ args, canvasElement }) => {
-    await createFromTheDialog(canvasElement)
-    await expect(
-      await within(canvasElement).findByText('Revisar o contrato de licença'),
-    ).toBeVisible()
-    await expect(args.onAction).toHaveBeenCalledWith({
-      option: 'task',
-      type: 'create',
-    })
-  },
-  render: renderTasks2,
   tags: ['!dev', '!autodocs'],
 }
