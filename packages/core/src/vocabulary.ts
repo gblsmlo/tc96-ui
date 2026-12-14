@@ -413,10 +413,12 @@ export type CollectionLabelKey =
   | 'collapseRecord'
   | 'create'
   | 'createSubRecord'
+  | 'createSubRecordOne'
   | 'expandGroup'
   | 'expandRecord'
   | 'firstPage'
   | 'lastPage'
+  | 'moreActions'
   | 'newSubRecord'
   | 'nextPage'
   | 'noGroupValue'
@@ -503,10 +505,12 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     collapseRecord: 'Recolher {label}',
     create: 'Novo',
     createSubRecord: 'Criar sub-registro',
+    createSubRecordOne: 'Selecione um só registro',
     expandGroup: 'Expandir {group}',
     expandRecord: 'Expandir {label}',
     firstPage: 'Primeira página',
     lastPage: 'Última página',
+    moreActions: 'Mais ações',
     newSubRecord: 'Novo sub-registro',
     nextPage: 'Próxima página',
     noGroupValue: 'Sem {grouping}',
@@ -702,10 +706,12 @@ export const enVocabularyLabels: VocabularyLabels = {
     collapseRecord: 'Collapse {label}',
     create: 'New',
     createSubRecord: 'Create sub-record',
+    createSubRecordOne: 'Select a single record',
     expandGroup: 'Expand {group}',
     expandRecord: 'Expand {label}',
     firstPage: 'First page',
     lastPage: 'Last page',
+    moreActions: 'More actions',
     newSubRecord: 'New sub-record',
     nextPage: 'Next page',
     noGroupValue: 'No {grouping}',

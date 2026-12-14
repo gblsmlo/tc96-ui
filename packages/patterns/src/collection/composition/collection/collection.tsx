@@ -8,6 +8,7 @@ import {
   type ReactNode,
   useDeferredValue,
   useMemo,
+  useState,
 } from 'react'
 import type { CalendarRecordRenderContext } from '../../../calendar/types'
 import {
@@ -44,6 +45,11 @@ import {
 } from '../../components/collection-list-fields'
 import { CollectionRowMenu } from '../../components/collection-row-menu'
 import { CollectionSelectionBar } from '../../components/collection-selection-bar'
+import {
+  CollectionSubRecordCreateDialog,
+  type CollectionSubRecordDraft,
+  type CollectionSubRecordFieldRenderer,
+} from '../../components/collection-sub-record-create-dialog'
 import { CollectionHeaderToolbar } from '../../components/collection-toolbar'
 import { useCollectionState } from '../../hooks/use-collection-state'
 import { collectionGroupings } from '../../lib/collection-groupings'
@@ -626,8 +632,8 @@ export function Collection<
     () => visibleListFields(kanbanFields, current.visibleColumns, groupBy),
     [current.visibleColumns, groupBy, kanbanFields],
   )
-  const renderers = useMemo(() => {
-    const cellProps = {
+  const cellProps = useMemo(
+    () => ({
       catalogs: catalogMap,
       icons,
       labels,
@@ -636,7 +642,60 @@ export function Collection<
       report,
       texts,
       timeZone,
+    }),
+    [catalogMap, icons, labels, locale, options, report, texts, timeZone],
+  )
+  const [subRecordParent, setSubRecordParent] =
+    useState<CollectionRow<D> | null>(null)
+  const subRecordCreationOf = useLatestCallback((record: CollectionRow<D>) => {
+    const id = String(recordField(record, keyField))
+    const draftOf = (values: Readonly<Record<string, unknown>>) =>
+      ({
+        ...record,
+        ...(subRecordsField === undefined ? {} : { [subRecordsField]: [] }),
+        ...values,
+      }) as CollectionRow<D>
+    const inheritedValues = Object.fromEntries(
+      createFields
+        .filter((field) => field.id in record)
+        .map((field) => [field.id, recordField(record, field.id)]),
+    )
+    const onCreate = ({
+      description,
+      title,
+      values,
+    }: CollectionSubRecordDraft) =>
+      report({
+        ...(description === undefined ? {} : { description }),
+        parentId: id,
+        title,
+        type: 'createSubRecord',
+        values: { ...inheritedValues, ...values },
+      } as CollectionAction<D>)
+    const renderField: CollectionSubRecordFieldRenderer = (
+      fieldId,
+      values,
+      onChange,
+    ) => {
+      const Cell = cells[fieldId]
+      return Cell === undefined ? null : (
+        <Cell
+          {...cellProps}
+          record={draftOf(values)}
+          report={(action) => {
+            if (action.type === 'edit') onChange(action.field, action.value)
+          }}
+        />
+      )
     }
+    return {
+      id,
+      onCreate,
+      parentLabel: String(recordField(record, labelField)),
+      renderField,
+    }
+  })
+  const renderers = useMemo(() => {
     const cellOf = (record: CollectionRow<D>) => (id: string) => {
       const Cell = cells[id]
       return Cell === undefined ? null : <Cell {...cellProps} record={record} />
@@ -658,18 +717,7 @@ export function Collection<
     }
     const kanbanSubRecordsOf = (record: CollectionRow<D>, id: string) => {
       const subRecords = subRecordsOf?.(record) ?? []
-      const parentLabel = String(recordField(record, labelField))
-      const draftOf = (values: Readonly<Record<string, unknown>>) =>
-        ({
-          ...record,
-          ...(subRecordsField === undefined ? {} : { [subRecordsField]: [] }),
-          ...values,
-        }) as CollectionRow<D>
-      const inheritedValues = Object.fromEntries(
-        createFields
-          .filter((field) => field.id in record)
-          .map((field) => [field.id, recordField(record, field.id)]),
-      )
+      const { onCreate, parentLabel, renderField } = subRecordCreationOf(record)
       return (
         <CollectionKanbanSubRecords
           countsCompleted={completedField !== undefined}
@@ -695,15 +743,7 @@ export function Collection<
                     value: completed,
                   } as CollectionAction<D>)
           }
-          onCreate={({ description, title, values }) =>
-            report({
-              ...(description === undefined ? {} : { description }),
-              parentId: id,
-              title,
-              type: 'createSubRecord',
-              values: { ...inheritedValues, ...values },
-            } as CollectionAction<D>)
-          }
+          onCreate={onCreate}
           onOpen={(subId) => report({ id: subId, type: 'open' })}
           onQuickCreate={(title, completed) =>
             report({
@@ -714,19 +754,7 @@ export function Collection<
             } as CollectionAction<D>)
           }
           parentLabel={parentLabel}
-          renderField={(fieldId, values, onChange) => {
-            const Cell = cells[fieldId]
-            return Cell === undefined ? null : (
-              <Cell
-                {...cellProps}
-                record={draftOf(values)}
-                report={(action) => {
-                  if (action.type === 'edit')
-                    onChange(action.field, action.value)
-                }}
-              />
-            )
-          }}
+          renderField={renderField}
           texts={resolved}
         />
       )
@@ -805,11 +833,12 @@ export function Collection<
     selectedIds,
     shownKanbanFields,
     shownListFields,
-    subRecordsField,
     subRecordsOf,
     resolved,
     texts,
     timeZone,
+    cellProps,
+    subRecordCreationOf,
   ])
   const collection = useMemo<CollectionRecords<CollectionRow<D>>>(
     () => ({
@@ -949,6 +978,11 @@ export function Collection<
             onAction={report}
             onChange={apply}
             onClearSelection={clearSelection}
+            onCreateSubRecord={
+              definition.record.subRecords?.create === undefined
+                ? undefined
+                : (record) => setSubRecordParent(record as CollectionRow<D>)
+            }
             records={records}
             reloading={pending && records.length > 0}
             selectedRows={selectedRows}
@@ -1036,6 +1070,9 @@ export function Collection<
     resolved.title === undefined
       ? {}
       : { 'aria-label': resolved.title, role: 'region' }
+
+  const subRecordCreation =
+    subRecordParent === null ? null : subRecordCreationOf(subRecordParent)
 
   return (
     <CollectionFrame className={cn('h-full gap-4', className)} {...named}>
@@ -1205,6 +1242,22 @@ export function Collection<
           </div>
         )}
       </CollectionFrameBody>
+      {subRecordCreation === null ? null : (
+        <CollectionSubRecordCreateDialog
+          createFields={createFields}
+          onCreate={(draft) => {
+            subRecordCreation.onCreate(draft)
+            apply({ cause: 'action', selectedIds: [], type: 'select' })
+          }}
+          onOpenChange={(open) => {
+            if (!open) setSubRecordParent(null)
+          }}
+          open
+          parentLabel={subRecordCreation.parentLabel}
+          renderField={subRecordCreation.renderField}
+          texts={resolved}
+        />
+      )}
     </CollectionFrame>
   )
 }

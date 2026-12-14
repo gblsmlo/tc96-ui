@@ -66,6 +66,7 @@ export function collectionDefaultTexts(
     collapseRecord: collection.collapseRecord,
     create: collection.create,
     createSubRecord: collection.createSubRecord,
+    createSubRecordOne: collection.createSubRecordOne,
     densities: {
       comfortable: viewDensity.comfortable,
       compact: viewDensity.compact,
@@ -95,6 +96,7 @@ export function collectionDefaultTexts(
       list: viewLayout.list,
     },
     loading: viewStatus.loadingRow,
+    moreActions: collection.moreActions,
     newSubRecord: collection.newSubRecord,
     nextPage: collection.nextPage,
     noGroupValue: collection.noGroupValue,

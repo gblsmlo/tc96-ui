@@ -2,6 +2,7 @@
 
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
+import { Button } from '@tc96/primitives/button'
 import {
   Card,
   CardAction,
@@ -133,6 +134,7 @@ export type KanbanCardOpenTriggerProps = ComponentPropsWithoutRef<'button'>
 export type KanbanCardTitleProps = ComponentProps<typeof CardTitle>
 
 const KanbanCardDisplayContext = createContext<KanbanCardDisplay>('full')
+const KanbanCardFooterContext = createContext(false)
 
 /**
  * The structural card of the board: an `article` with slots and no content
@@ -232,11 +234,44 @@ export function KanbanCardAction({
   )
 }
 
-/** Button for the action slot; its clicks never open the card. */
+/**
+ * Button for the action slot; its clicks never open the card. Inside
+ * `KanbanCardFooter` it is the secondary `Button`.
+ */
 export function KanbanCardActionButton({
   className,
   render,
   size = 'default',
+  ...props
+}: KanbanCardActionButtonProps): ReactElement {
+  const inFooter = useContext(KanbanCardFooterContext)
+  if (inFooter) {
+    return (
+      <Button
+        className={className}
+        data-kanban-card-action=""
+        data-slot="kanban-card-action-button"
+        render={render}
+        size={size === 'icon' ? 'icon-xs' : 'xs'}
+        variant="secondary"
+        {...props}
+      />
+    )
+  }
+  return (
+    <HeaderActionButton
+      className={className}
+      render={render}
+      size={size}
+      {...props}
+    />
+  )
+}
+
+function HeaderActionButton({
+  className,
+  render,
+  size,
   ...props
 }: KanbanCardActionButtonProps): ReactElement {
   const defaultProps = {
@@ -360,7 +395,7 @@ export function KanbanCardControl({
 
 /**
  * Bottom row for counts, controls and the assignee; hidden in the `minimal`
- * display.
+ * display. A `KanbanCardActionButton` inside it is the secondary `Button`.
  */
 export function KanbanCardFooter({
   className,
@@ -369,10 +404,12 @@ export function KanbanCardFooter({
   const display = useContext(KanbanCardDisplayContext)
 
   return (
-    <CardFooter
-      className={cn(kanbanCardFooterVariants(), className)}
-      {...props}
-      hidden={display === 'minimal' || props.hidden}
-    />
+    <KanbanCardFooterContext.Provider value>
+      <CardFooter
+        className={cn(kanbanCardFooterVariants(), className)}
+        {...props}
+        hidden={display === 'minimal' || props.hidden}
+      />
+    </KanbanCardFooterContext.Provider>
   )
 }

@@ -129,6 +129,8 @@ function expectedTexts(labels: VocabularyLabels) {
     subRecordDescription: collection.subRecordDescription,
     subRecordTitle: collection.subRecordTitle,
     createSubRecord: collection.createSubRecord,
+    createSubRecordOne: collection.createSubRecordOne,
+    moreActions: collection.moreActions,
     subRecordsOf: collection.subRecordsOf,
     viewSubRecords: collection.viewSubRecords,
     density: viewSettings.density,

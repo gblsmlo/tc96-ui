@@ -14,7 +14,7 @@ import {
 } from '@tc96/patterns/list-view/components/list-row'
 import { IconLabelProperty } from '@tc96/patterns/properties/display/icon-label/icon-label-property'
 import { DataCollectionKanbanCard } from '../shared/collection/data-collection-record-parts'
-import type { TasksCellProps } from './tasks-cells'
+import { type TasksCellProps, TasksCompleteToggle } from './tasks-cells'
 import type { tasksDefinition } from './tasks-definition'
 import type { TasksPartsOptions } from './types'
 
@@ -31,6 +31,7 @@ export function TasksListRow(props: TasksRecordProps) {
   const {
     fields,
     onSelectedChange,
+    options,
     record,
     report,
     selectable,
@@ -55,6 +56,9 @@ export function TasksListRow(props: TasksRecordProps) {
           <ListRowTitle>
             <IconLabelProperty
               className="gap-2 font-medium text-foreground"
+              leading={
+                options.completable ? <TasksCompleteToggle {...props} /> : null
+              }
               label={
                 <ListRowOpenTrigger
                   aria-label={openLabelOf(props)}
@@ -75,7 +79,15 @@ export function TasksListRow(props: TasksRecordProps) {
 
 /** Renders a task as a Kanban card: the title that opens it, the project as caption, the `fields` the collection draws from `layouts.kanban`, each editable in place, and the sub-task count in the footer when the definition has sub-tasks. */
 export function TasksKanbanCard(props: TasksRecordProps) {
-  const { catalogs, fields, record, report, subRecords, visibleColumns } = props
+  const {
+    catalogs,
+    fields,
+    options,
+    record,
+    report,
+    subRecords,
+    visibleColumns,
+  } = props
   const kind = visibleColumns.includes('kind')
     ? catalogs.kinds?.find((item) => item.id === record.kindId)
     : undefined
@@ -83,6 +95,9 @@ export function TasksKanbanCard(props: TasksRecordProps) {
     <DataCollectionKanbanCard
       caption={kind ? [kind.label] : []}
       footer={subRecords}
+      leading={
+        options.completable ? <TasksCompleteToggle {...props} /> : undefined
+      }
       onOpen={() => report({ id: record.id, type: 'open' })}
       openLabel={openLabelOf(props)}
       title={record.title}

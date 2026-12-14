@@ -17,6 +17,7 @@ export interface CollectionSelectionAction<D> {
   readonly id: CollectionActionIds<D>
   readonly label: string
   readonly icon: string | undefined
+  readonly menu: 'more' | undefined
   readonly tone: 'destructive' | undefined
   readonly added: boolean
   readonly disabled: boolean
@@ -92,6 +93,7 @@ export function resolveCollectionSelectionActions<
         id,
         label: input.labels.actions?.[id] ?? id,
         icon: action.icon,
+        menu: action.menu,
         tone: action.tone,
         added: added?.includes(id) ?? false,
         ...disabledFields(blocked),

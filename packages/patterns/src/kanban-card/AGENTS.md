@@ -9,7 +9,7 @@ Not a pattern: the structural card a consumer returns from `renderRecord` of `Ka
 | `components/` | `kanban-card.tsx`, the card, its slots, `kanbanCardVariants` and their types |
 | `index.ts` | the barrel |
 
-Import direction: `components/` → `@tc96/primitives/card`, `@tc96/primitives/text`, `@tc96/utils`, Base UI, `class-variance-authority` and React only. It never imports a pattern.
+Import direction: `components/` → `@tc96/primitives/button`, `@tc96/primitives/card`, `@tc96/primitives/text`, `@tc96/utils`, Base UI, `class-variance-authority` and React only. It never imports a pattern.
 
 ## Dependents
 
@@ -26,6 +26,7 @@ Imported by path, not through `index.ts`, so moving `components/kanban-card.tsx`
 - `KanbanCardHeader` holds `KanbanCardTitle`, `KanbanCardDescription` and `KanbanCardAction`; `KanbanCardBody` is a two-column grid whose label column takes the widest `KanbanCardFieldLabel`, 8px before the values, one `KanbanCardField` per row; the label is at most 24px tall and never wraps (the value column gives way), so beside a value of several lines it stays on the first one and never paints over the next row; `KanbanCardFooter` sits 12px below the body.
 - In `minimal` the description, body and footer hide, so a consumer that wants the assignee there puts it in the header.
 - `KanbanCardOpenTrigger` is stretched over the card; `KanbanCardAction`, `KanbanCardActionButton`, `KanbanCardControl` and `KanbanCardFieldValue interactive` set `data-kanban-card-action` and sit above it with `z-10`, so their clicks never open the card.
+- A `KanbanCardActionButton` inside `KanbanCardFooter` is the COSS `Button` with `variant="secondary"` (`xs`, or `icon-xs` for `size="icon"`), so every footer trigger, such as the sub-records count, looks the same in every consumer (owner, 2026-12-13); in the header it stays the quiet action button.
 - Drag, the drag handle and the skeleton belong to `kanban/`: the card knows nothing about the board.
 
 ## Styling

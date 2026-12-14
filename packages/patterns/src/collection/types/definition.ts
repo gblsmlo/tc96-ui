@@ -61,6 +61,7 @@ export interface CollectionGroupingInput {
 
 interface CollectionActionBase {
   readonly icon?: string
+  readonly menu?: 'more'
   readonly tone?: 'destructive'
   readonly when?: CollectionWhen
   readonly choices?: CollectionOptionsInput
@@ -142,6 +143,7 @@ export interface CollectionTexts {
   readonly collapseRecord: string
   readonly create: string
   readonly createSubRecord: string
+  readonly createSubRecordOne: string
   readonly densities: { readonly [K in CollectionDensity]: string }
   readonly density: string
   readonly display: string
@@ -160,6 +162,7 @@ export interface CollectionTexts {
   readonly lastPage: string
   readonly layouts: { readonly [L in CollectionLayout]: string }
   readonly loading: string
+  readonly moreActions: string
   readonly newSubRecord: string
   readonly nextPage: string
   readonly noGroupValue: string
