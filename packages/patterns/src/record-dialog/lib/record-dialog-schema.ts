@@ -22,7 +22,7 @@ export interface RecordDialogTitleField extends RecordDialogTextField {
   readonly required?: boolean
 }
 
-export interface RecordDialogHeadline {
+export interface RecordDialogHeadlineFields {
   readonly title: RecordDialogTitleField
   readonly description?: RecordDialogTextField
 }
@@ -40,7 +40,7 @@ export interface RecordDialogTexts {
 
 export interface RecordDialogDefinition {
   readonly key: string
-  readonly headline: RecordDialogHeadline
+  readonly headline: RecordDialogHeadlineFields
   readonly properties: readonly RecordDialogProperty[]
   readonly defaults: readonly string[]
   readonly createMore?: boolean
@@ -69,6 +69,9 @@ function fail(message: string): never {
 
 function validate(schema: RecordDialogDefinition) {
   if (schema.key === '') fail('empty key')
+  if (schema.createMore && !schema.texts.createMore) {
+    fail('createMore needs texts.createMore')
+  }
   for (const property of schema.properties) {
     if ((headlineFields as readonly string[]).includes(property.id)) {
       fail(`"${property.id}" is a headline field`)

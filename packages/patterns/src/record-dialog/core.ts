@@ -1,4 +1,18 @@
 import type { FormEvent, ReactNode } from 'react'
+import type {
+  RecordPropertyDisplayLabels,
+  RecordPropertyIconMap,
+} from '../properties/composition/record-property-value/record-property-value'
+import type { PersonPropertyOption } from '../properties/display/person/person-property'
+import type {
+  RecordPropertyIdOf,
+  RecordPropertyRuntimeIdOf,
+} from '../properties/lib/record-properties-schema'
+import type { PropertyVariant } from '../properties/shared/property-surface'
+import type {
+  RecordDialogDefinition,
+  RecordDialogValue,
+} from './lib/record-dialog-schema'
 
 export type RecordDialogSettlement = boolean | Promise<boolean>
 
@@ -109,11 +123,52 @@ export interface RecordDialogCreateMoreProps {
   onCheckedChange: (checked: boolean) => void
 }
 
+export interface RecordDialogFormProps<
+  S extends RecordDialogDefinition = RecordDialogDefinition,
+> {
+  /** Renders consumer shortcuts at the top end of the popup, such as an open-as-page button. */
+  actions?: ReactNode
+  /** Adds classes to the popup. */
+  className?: string
+  /** Sets the values the form starts with, and returns to after a create with create-more on. */
+  defaultValues?: Partial<RecordDialogValue<S>>
+  /** Sets the properties shown when the dialog first opens, in this order; without it, the schema's `defaults`. Ids the schema lacks are skipped. */
+  defaultVisible?: readonly string[]
+  /** Sets the texts of the displays, by display. */
+  displayLabels?: RecordPropertyDisplayLabels
+  /** Adds icons for option icon names the vocabulary's `propertyIcons` lacks. */
+  icons?: RecordPropertyIconMap
+  /** BCP 47 locale of the dates. */
+  locale?: string
+  /** Called with the values when the user submits a valid title; a rejection shows its message in the dialog and keeps the values. */
+  onCreate: (values: RecordDialogValue<S>) => void | Promise<void>
+  /** Called with `false` when the dialog asks to close. */
+  onOpenChange: (open: boolean) => void
+  /** Called with the shown property ids when the user adds or removes one, so the app can store the choice. */
+  onVisibleChange?: (visible: readonly RecordPropertyIdOf<S>[]) => void
+  /** Controls whether the dialog is open. */
+  open: boolean
+  /** Sets the options that come from the server, by property id; they win over the options of the schema. */
+  options?: Readonly<
+    Partial<
+      Record<RecordPropertyRuntimeIdOf<S>, readonly PersonPropertyOption[]>
+    >
+  >
+  /** Sets the schema written with `defineRecordDialog`. */
+  schema: S
+  /** Sets the IANA time zone of the dates. */
+  timeZone?: string
+  /** Sets a muted ancestor before the title, as `ancestor › title`. */
+  titleAncestor?: string
+  /** Sets the look of the property values; defaults to `plain`. */
+  variant?: PropertyVariant
+}
+
 export {
   defaultRecordDialogValue,
   defineRecordDialog,
   type RecordDialogDefinition,
-  type RecordDialogHeadline,
+  type RecordDialogHeadlineFields,
   type RecordDialogHeadlineValue,
   type RecordDialogProperty,
   type RecordDialogSchema,

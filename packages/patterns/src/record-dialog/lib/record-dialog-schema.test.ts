@@ -59,6 +59,12 @@ describe('defineRecordDialog', () => {
     )
   })
 
+  test('throws on create-more without its label', () => {
+    expect(() => defineRecordDialog({ ...schema, createMore: true })).toThrow(
+      'createMore needs texts.createMore',
+    )
+  })
+
   test('throws on a repeated property id', () => {
     expect(() =>
       defineRecordDialog({
