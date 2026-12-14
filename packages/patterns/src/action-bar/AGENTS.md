@@ -23,7 +23,7 @@ Imported by path, not through `index.ts`, so moving `components/action-bar.tsx` 
 
 - Renders nothing while `selectedCount` is below 1.
 - Its texts default to pt-BR and come from props: `label` (the toolbar name), `formatSelection(count)` (the count text, never joined from words in the bar) and `clearSelectionLabel`.
-- An item with `submenu` opens a non-modal `Menu` above the bar (`side="top"`) and never calls its own `onSelect`; each submenu item calls its `onSelect` with the same `{ selectedCount, selectedRows }` context.
+- An item with `submenu` opens a non-modal `Menu` above the bar (`side="top"`) and never calls its own `onSelect`; each submenu item calls its `onSelect` with the same `{ selectedCount, selectedRows }` context. A submenu item with its own `submenu` is a COSS `MenuSub` (`MenuSubTrigger` and `MenuSubPopup`) opening to the side, at any depth, and never calls its own `onSelect` either (the `Mais ações` of `Blocks/Data/Tasks`, owner, 2026-12-13).
 - The bar is `role="toolbar"` named "Ações dos itens selecionados"; the clear button exists only with `onClearSelection`, named "Limpar seleção".
 - `notice` adds an `output` (implicit `role="status"`) above the bar and wraps both in a column `div`; without it (or with an empty string) the toolbar stays the root, as before, and `className` always lands on the toolbar. The notice sits outside the toolbar so a long text wraps instead of widening the bar.
 - Floating placement belongs to the caller: `DataGridSelectionActions` and `CollectionFrameOverlay` position the bar, the bar itself does not. A moved bar is shifted from that place with the CSS `translate` on its root (the notice column when there is one, so both move together), never repositioned.

@@ -946,3 +946,53 @@ export const StaysInsideTheScreen: Story = {
     )
   },
 }
+
+export const NestedSubmenuItemCallsOnSelect: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: ({ onAction }) => (
+    <ActionBar<DraftRow>
+      actions={[
+        {
+          items: [
+            {
+              label: 'Mais ações',
+              submenu: [
+                {
+                  items: [
+                    {
+                      label: 'Prioridade',
+                      submenu: [
+                        {
+                          items: [
+                            {
+                              label: 'Alta',
+                              onSelect: (context) => onAction('high', context),
+                            },
+                            { label: 'Baixa' },
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ]}
+      selectedCount={2}
+    />
+  ),
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', { name: 'Mais ações' }),
+    )
+    const more = within(await screen.findByRole('menu'))
+    await userEvent.click(more.getByRole('menuitem', { name: 'Prioridade' }))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Alta' }))
+    await expect(args.onAction).toHaveBeenCalledWith(
+      'high',
+      expect.objectContaining({ selectedCount: 2 }),
+    )
+  },
+}

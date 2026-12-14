@@ -101,6 +101,7 @@ const view = extendCollection(tasksDefinition, {
 
 // Tasks2: the same block with sub-tasks. A task lists them in \`subtasks\`;
 // checking one in "Ver subtarefas" reaches onAction as an edit of \`status\`.
+// Its selection bar also offers "Criar subtarefa" for a single selected task.
 const withSubtasks = extendCollection(tasksDefinition, {
   add: {
     subRecords: {
@@ -368,6 +369,86 @@ export const Tasks2CompletesTheSelection: Story = {
         }),
       ).toHaveAccessibleName('Status: Concluído'),
     )
+  },
+  render: renderTasks2,
+  tags: ['!dev', '!autodocs'],
+}
+
+export const Tasks2SetsPriorityFromMoreActions: Story = {
+  args: tableArgs2,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await canvas.findByText(treeTitle)
+    await userEvent.click(
+      within(rowOf(canvasElement, treeTitle)).getByRole('checkbox'),
+    )
+    const bar = within(
+      await canvas.findByRole('toolbar', {
+        name: 'Ações das tarefas selecionadas',
+      }),
+    )
+    await expect(bar.queryByRole('button', { name: 'Prioridade' })).toBeNull()
+    await userEvent.click(bar.getByRole('button', { name: 'Mais ações' }))
+    const more = within(await screen.findByRole('menu'))
+    for (const name of ['Status', 'Prioridade', 'Projeto', 'Responsáveis'])
+      await expect(more.getByRole('menuitem', { name })).toBeVisible()
+    await userEvent.click(more.getByRole('menuitem', { name: 'Prioridade' }))
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Baixa' }),
+    )
+    await waitFor(() =>
+      expect(
+        within(rowOf(canvasElement, treeTitle)).getByRole('combobox', {
+          name: /^Prioridade: /,
+        }),
+      ).toHaveAccessibleName('Prioridade: Baixa'),
+    )
+  },
+  render: renderTasks2,
+  tags: ['!dev', '!autodocs'],
+}
+
+export const Tasks2CreatesSubtaskFromTheBar: Story = {
+  args: tableArgs2,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await canvas.findByText(treeTitle)
+    const [secondTitle] = tasks2
+      .filter((task) => task.title !== treeTitle)
+      .map((task) => task.title)
+    await userEvent.click(
+      within(rowOf(canvasElement, treeTitle)).getByRole('checkbox'),
+    )
+    await userEvent.click(
+      within(rowOf(canvasElement, secondTitle ?? '')).getByRole('checkbox'),
+    )
+    const create = await canvas.findByRole('button', {
+      name: 'Criar subtarefa',
+    })
+    await expect(create).toBeDisabled()
+    await userEvent.click(
+      within(rowOf(canvasElement, secondTitle ?? '')).getByRole('checkbox'),
+    )
+    await waitFor(() => expect(create).toBeEnabled())
+    await userEvent.click(create)
+    const dialog = within(
+      await screen.findByRole('dialog', { name: 'Nova subtarefa' }),
+    )
+    await userEvent.type(
+      dialog.getByRole('textbox', { name: 'Título da subtarefa' }),
+      'Revisar o contrato de licença',
+    )
+    await userEvent.click(
+      dialog.getByRole('button', { name: 'Criar subtarefa' }),
+    )
+    await userEvent.click(
+      await canvas.findByRole('button', {
+        name: `Expandir subtarefas de ${treeTitle}`,
+      }),
+    )
+    await expect(
+      await canvas.findByText('Revisar o contrato de licença'),
+    ).toBeVisible()
   },
   render: renderTasks2,
   tags: ['!dev', '!autodocs'],
@@ -828,7 +909,12 @@ export const SelectionRunsStatusChoice: Story = {
         name: 'Ações das tarefas selecionadas',
       }),
     )
-    await userEvent.click(actions.getByRole('button', { name: 'Status' }))
+    await userEvent.click(actions.getByRole('button', { name: 'Mais ações' }))
+    await userEvent.click(
+      within(await screen.findByRole('menu')).getByRole('menuitem', {
+        name: 'Status',
+      }),
+    )
     await userEvent.click(
       await screen.findByRole('menuitem', { name: 'Concluído' }),
     )
@@ -846,6 +932,31 @@ export const SelectionRunsStatusChoice: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const SelectionGroupsFieldActions: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: `Selecionar ${firstTask.title}` }),
+    )
+    const toolbar = await canvas.findByRole('toolbar', {
+      name: 'Ações das tarefas selecionadas',
+    })
+    const bar = within(toolbar)
+    for (const name of ['Status', 'Prioridade', 'Projeto', 'Responsáveis'])
+      await expect(bar.queryByRole('button', { name })).toBeNull()
+    await expect(
+      bar.queryByRole('button', { name: 'Criar subtarefa' }),
+    ).toBeNull()
+    const divider = toolbar.querySelector('hr[aria-orientation="vertical"]')
+    await expect(divider?.nextElementSibling).toHaveAccessibleName('Excluir')
+    await userEvent.click(bar.getByRole('button', { name: 'Mais ações' }))
+    const more = within(await screen.findByRole('menu'))
+    for (const name of ['Status', 'Prioridade', 'Projeto', 'Responsáveis'])
+      await expect(more.getByRole('menuitem', { name })).toBeVisible()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 export const SelectionRunsNoProjectChoice: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
@@ -857,7 +968,12 @@ export const SelectionRunsNoProjectChoice: Story = {
         name: 'Ações das tarefas selecionadas',
       }),
     )
-    await userEvent.click(actions.getByRole('button', { name: 'Projeto' }))
+    await userEvent.click(actions.getByRole('button', { name: 'Mais ações' }))
+    await userEvent.click(
+      within(await screen.findByRole('menu')).getByRole('menuitem', {
+        name: 'Projeto',
+      }),
+    )
     await userEvent.click(
       await screen.findByRole('menuitem', { name: 'Sem projeto' }),
     )

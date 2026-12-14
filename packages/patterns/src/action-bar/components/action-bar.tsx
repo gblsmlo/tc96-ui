@@ -9,6 +9,9 @@ import {
   MenuItem,
   MenuPopup,
   MenuSeparator,
+  MenuSub,
+  MenuSubPopup,
+  MenuSubTrigger,
   MenuTrigger,
 } from '@tc96/primitives/menu'
 import { cn } from '@tc96/utils'
@@ -38,7 +41,7 @@ export interface ActionBarItem<TData = unknown> {
   onSelect?: (context: ActionBarContext<TData>) => void
   /** Keyboard hint shown in a submenu row. */
   shortcut?: string
-  /** Turns the action into a menu of grouped actions. */
+  /** Turns the action into a menu of grouped actions; inside a submenu, an item with its own `submenu` opens a nested one to the side. */
   submenu?: ActionBarGroup<TData>[]
   /** Look of the action. */
   variant?: 'default' | 'primary' | 'destructive'
@@ -113,6 +116,68 @@ function disabledReasonOf(action: ActionBarItem<never>): string | undefined {
   return action.disabled ? action.disabledReason : undefined
 }
 
+function SubmenuItem<TData>({
+  context,
+  item,
+}: Readonly<{
+  context: ActionBarContext<TData>
+  item: ActionBarItem<TData>
+}>): ReactNode {
+  if (item.submenu) {
+    return (
+      <MenuSub>
+        <MenuSubTrigger disabled={item.disabled}>
+          {item.icon}
+          <span>{item.label}</span>
+        </MenuSubTrigger>
+        <MenuSubPopup>
+          <SubmenuGroups context={context} groups={item.submenu} />
+        </MenuSubPopup>
+      </MenuSub>
+    )
+  }
+  return (
+    <MenuItem
+      disabled={item.disabled}
+      onClick={() => item.onSelect?.(context)}
+      variant={item.variant === 'destructive' ? 'destructive' : 'default'}
+    >
+      {item.icon}
+      <span className="flex min-w-0 flex-col">
+        {item.label}
+        {disabledReasonOf(item) === undefined ? null : (
+          <span className="text-muted-foreground text-xs">
+            {item.disabledReason}
+          </span>
+        )}
+      </span>
+      {item.shortcut ? (
+        <kbd className="ms-auto text-xs">{item.shortcut}</kbd>
+      ) : null}
+    </MenuItem>
+  )
+}
+
+function SubmenuGroups<TData>({
+  context,
+  groups,
+}: Readonly<{
+  context: ActionBarContext<TData>
+  groups: readonly ActionBarGroup<TData>[]
+}>): ReactNode {
+  return groups.map((group, groupIndex) => (
+    <Fragment key={groupKey(group)}>
+      {groupIndex > 0 ? <MenuSeparator /> : null}
+      <MenuGroup>
+        {group.label ? <MenuGroupLabel>{group.label}</MenuGroupLabel> : null}
+        {group.items.map((item) => (
+          <SubmenuItem context={context} item={item} key={actionKey(item)} />
+        ))}
+      </MenuGroup>
+    </Fragment>
+  ))
+}
+
 function ActionItem<TData>({
   action,
   context,
@@ -150,39 +215,7 @@ function ActionItem<TData>({
           {content}
         </MenuTrigger>
         <MenuPopup align="center" side="top" sideOffset={8}>
-          {action.submenu.map((group, groupIndex) => (
-            <Fragment key={groupKey(group)}>
-              {groupIndex > 0 ? <MenuSeparator /> : null}
-              <MenuGroup>
-                {group.label ? (
-                  <MenuGroupLabel>{group.label}</MenuGroupLabel>
-                ) : null}
-                {group.items.map((item) => (
-                  <MenuItem
-                    disabled={item.disabled}
-                    key={actionKey(item)}
-                    onClick={() => item.onSelect?.(context)}
-                    variant={
-                      item.variant === 'destructive' ? 'destructive' : 'default'
-                    }
-                  >
-                    {item.icon}
-                    <span className="flex min-w-0 flex-col">
-                      {item.label}
-                      {disabledReasonOf(item) === undefined ? null : (
-                        <span className="text-muted-foreground text-xs">
-                          {item.disabledReason}
-                        </span>
-                      )}
-                    </span>
-                    {item.shortcut ? (
-                      <kbd className="ms-auto text-xs">{item.shortcut}</kbd>
-                    ) : null}
-                  </MenuItem>
-                ))}
-              </MenuGroup>
-            </Fragment>
-          ))}
+          <SubmenuGroups context={context} groups={action.submenu} />
         </MenuPopup>
       </Menu>
     )

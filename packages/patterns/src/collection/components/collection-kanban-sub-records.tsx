@@ -10,29 +10,18 @@ import {
   KanbanCardControl,
 } from '../../kanban-card/components/kanban-card'
 import { RecordDialog } from '../../record-dialog/composition/record-dialog/record-dialog'
-import { RecordDialogHeadline } from '../../record-dialog/composition/record-dialog/record-dialog-headline'
-import { RecordDialogRowShell } from '../../record-dialog/composition/record-dialog/record-dialog-shells'
-import { RecordGroupRow } from '../../record-group/composition/record-group-row/record-group-row'
+import {
+  CollectionSubRecordCreateDialog,
+  type CollectionSubRecordCreateTexts,
+  type CollectionSubRecordDraft,
+  type CollectionSubRecordField,
+  type CollectionSubRecordFieldRenderer,
+} from './collection-sub-record-create-dialog'
 
-export interface CollectionSubRecordDraft {
-  readonly description?: string
-  readonly title: string
-  readonly values: Readonly<Record<string, unknown>>
-}
-
-export interface CollectionSubRecordField {
-  readonly id: string
-  readonly label: string
-}
-
-export interface CollectionKanbanSubRecordsTexts {
+export interface CollectionKanbanSubRecordsTexts
+  extends CollectionSubRecordCreateTexts {
   readonly addSubRecord: string
-  readonly cancel: string
   readonly close: string
-  readonly createSubRecord: string
-  readonly newSubRecord: string
-  readonly subRecordDescription: string
-  readonly subRecordTitle: string
   readonly viewSubRecords: string
 }
 
@@ -60,29 +49,17 @@ export function CollectionKanbanSubRecords({
   onOpen: (id: string) => void
   onQuickCreate: (title: string, completed: boolean) => void
   parentLabel: string
-  renderField: (
-    id: string,
-    values: Readonly<Record<string, unknown>>,
-    onChange: (field: string, value: unknown) => void,
-  ) => ReactNode
+  renderField: CollectionSubRecordFieldRenderer
   texts: CollectionKanbanSubRecordsTexts
 }>): ReactNode {
   const [dialog, setDialog] = useState<'create' | 'view' | null>(null)
   const [itemDraft, setItemDraft] = useState('')
-  const [title, setTitle] = useState('')
-  const [description, setDescription] = useState('')
-  const [values, setValues] = useState<Readonly<Record<string, unknown>>>({})
   const done = items.filter((item) => item.completed).length
 
   const close = () => {
     setDialog(null)
     setItemDraft('')
-    setTitle('')
-    setDescription('')
-    setValues({})
   }
-  const changeValue = (field: string, value: unknown) =>
-    setValues((current) => ({ ...current, [field]: value }))
 
   return (
     <KanbanCardControl data-slot="collection-kanban-sub-records">
@@ -129,48 +106,17 @@ export function CollectionKanbanSubRecords({
           variant="plain"
         />
       </RecordDialog>
-      <RecordDialog
-        cancelLabel={texts.cancel}
+      <CollectionSubRecordCreateDialog
+        createFields={createFields}
+        onCreate={onCreate}
         onOpenChange={(open) => {
           if (!open) close()
         }}
-        onSubmit={() => {
-          const trimmed = description.trim()
-          onCreate({
-            ...(trimmed === '' ? {} : { description: trimmed }),
-            title: title.trim(),
-            values,
-          })
-          return true
-        }}
         open={dialog === 'create'}
-        stretchBody
-        submitDisabled={title.trim() === ''}
-        submitLabel={texts.createSubRecord}
-        title={texts.newSubRecord}
-        titleAncestor={parentLabel}
-      >
-        <RecordDialogHeadline
-          description={description}
-          descriptionLabel={texts.subRecordDescription}
-          descriptionMinHeight
-          descriptionPlaceholder={texts.subRecordDescription}
-          onDescriptionChange={setDescription}
-          onTitleChange={setTitle}
-          title={title}
-          titleLabel={texts.subRecordTitle}
-          titlePlaceholder={texts.subRecordTitle}
-        />
-        {createFields.length > 0 ? (
-          <RecordDialogRowShell>
-            {createFields.map((field) => (
-              <RecordGroupRow key={field.id} label={field.label}>
-                {renderField(field.id, values, changeValue)}
-              </RecordGroupRow>
-            ))}
-          </RecordDialogRowShell>
-        ) : null}
-      </RecordDialog>
+        parentLabel={parentLabel}
+        renderField={renderField}
+        texts={texts}
+      />
     </KanbanCardControl>
   )
 }
