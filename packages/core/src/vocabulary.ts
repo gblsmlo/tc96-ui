@@ -49,6 +49,7 @@ export const vocabularyIconNames = [
   'HashIcon',
   'InvoiceIcon',
   'LinkIcon',
+  'LockSimpleIcon',
   'MapPinIcon',
   'MinusIcon',
   'MoneyIcon',
@@ -271,14 +272,21 @@ export const propertyIconName = {
   phase: 'SignpostIcon',
   phone: 'PhoneIcon',
   priority: 'CellSignalHighIcon',
+  project: 'CubeIcon',
   schedule: 'CalendarBlankIcon',
   status: 'RadioButtonIcon',
   tags: 'TagIcon',
   type: 'ShapesIcon',
   video: 'VideoCameraIcon',
+  visibility: 'EyeIcon',
 } as const satisfies Record<string, VocabularyIconName>
 
 export type PropertyIconKey = keyof typeof propertyIconName
+
+export const visibilityIconName = {
+  restricted: 'LockSimpleIcon',
+  workspace: 'UsersIcon',
+} as const satisfies Record<Visibility, VocabularyIconName>
 
 export const viewSettingsIconName = {
   archive: 'ArchiveIcon',
@@ -332,6 +340,7 @@ export const attachmentTypeAppearanceData = {
 export type PropertyLabelKey =
   | 'account'
   | 'amount'
+  | 'assignees'
   | 'balance'
   | 'case'
   | 'category'
@@ -350,12 +359,17 @@ export type PropertyLabelKey =
   | 'owner'
   | 'phase'
   | 'priority'
+  | 'project'
   | 'stage'
+  | 'start'
   | 'status'
   | 'tags'
   | 'type'
+  | 'visibility'
 
 export type AccountRole = 'counterpart' | 'destination' | 'origin'
+
+export type Visibility = 'restricted' | 'workspace'
 
 export type ViewSettingsLabelKey =
   | 'anyValue'
@@ -481,6 +495,7 @@ export interface VocabularyLabels {
   viewSettings: Record<ViewSettingsLabelKey, string>
   viewStatus: Record<ViewStatusLabelKey, string>
   viewSwitcher: Record<ViewSwitcherLabelKey, string>
+  visibility: Record<Visibility, string>
 }
 
 export const ptBRVocabularyLabels: VocabularyLabels = {
@@ -564,6 +579,7 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
   property: {
     account: 'Conta',
     amount: 'Valor',
+    assignees: 'Responsáveis',
     balance: 'Saldo',
     case: 'Caso ou processo',
     category: 'Categoria',
@@ -582,10 +598,13 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     owner: 'Responsável',
     phase: 'Fase',
     priority: 'Prioridade',
+    project: 'Projeto',
     stage: 'Etapa',
+    start: 'Início',
     status: 'Status',
     tags: 'Tags',
     type: 'Tipo',
+    visibility: 'Visibilidade',
   },
   state: {
     active: 'Ativo',
@@ -682,6 +701,10 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     trigger: 'Visualizações',
     update: 'Atualizar {label}',
   },
+  visibility: {
+    restricted: 'Restrita',
+    workspace: 'Criador e responsável',
+  },
 }
 
 export const enVocabularyLabels: VocabularyLabels = {
@@ -764,6 +787,7 @@ export const enVocabularyLabels: VocabularyLabels = {
   property: {
     account: 'Account',
     amount: 'Amount',
+    assignees: 'Assignees',
     balance: 'Balance',
     case: 'Case or lawsuit',
     category: 'Category',
@@ -782,10 +806,13 @@ export const enVocabularyLabels: VocabularyLabels = {
     owner: 'Owner',
     phase: 'Phase',
     priority: 'Priority',
+    project: 'Project',
     stage: 'Stage',
+    start: 'Start',
     status: 'Status',
     tags: 'Tags',
     type: 'Type',
+    visibility: 'Visibility',
   },
   state: {
     active: 'Active',
@@ -882,6 +909,10 @@ export const enVocabularyLabels: VocabularyLabels = {
     trigger: 'Views',
     update: 'Update {label}',
   },
+  visibility: {
+    restricted: 'Restricted',
+    workspace: 'Creator and assignee',
+  },
 }
 
 export const statusLabels = ptBRVocabularyLabels.status
@@ -903,3 +934,5 @@ export const emptyValueLabels = ptBRVocabularyLabels.emptyValue
 export const viewSettingsLabels = ptBRVocabularyLabels.viewSettings
 
 export const viewStatusLabels = ptBRVocabularyLabels.viewStatus
+
+export const visibilityLabels = ptBRVocabularyLabels.visibility
