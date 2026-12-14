@@ -1,4 +1,5 @@
 import { calendarDateKey } from '@tc96/core/helpers/calendar-date'
+import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
 import type { ReactNode, Ref } from 'react'
 import type { CalendarDate } from '../types'
@@ -26,7 +27,7 @@ export function CalendarMonthGridFrame({
 
   return (
     <div
-      className="grid min-w-0 overflow-hidden rounded-lg border border-border/80 bg-border/70"
+      className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border/80 bg-border/70"
       data-slot="calendar-month-grid"
     >
       <h2 className="sr-only">{gridLabel}</h2>
@@ -41,14 +42,21 @@ export function CalendarMonthGridFrame({
         ))}
       </div>
 
-      {weeks.map((week) => (
+      <ScrollArea className="min-h-0 flex-1" fill>
         <div
-          className="grid grid-cols-7 gap-px pt-px"
-          key={calendarDateKey(week[0] as CalendarDate)}
+          className="grid min-h-full"
+          style={{ gridTemplateRows: `repeat(${weeks.length}, 1fr)` }}
         >
-          {week.map(renderDay)}
+          {weeks.map((week) => (
+            <div
+              className="grid grid-cols-7 gap-px pt-px"
+              key={calendarDateKey(week[0] as CalendarDate)}
+            >
+              {week.map(renderDay)}
+            </div>
+          ))}
         </div>
-      ))}
+      </ScrollArea>
     </div>
   )
 }
