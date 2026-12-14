@@ -96,13 +96,17 @@ import { extendCollection } from '@tc96/patterns/collection/index'
 
 const view = extendCollection(tasksDefinition, {
   remove: { layouts: ['kanban'] },
-  change: { texts: { title: 'Minhas tarefas' } },
+  change: {
+    create: { options: ['task'] },
+    texts: { title: 'Minhas tarefas' },
+  },
 })
 
 // Tasks2: the same block with sub-tasks. A task lists them in \`subtasks\`;
 // checking one in "Ver subtarefas" reaches onAction as an edit of \`status\`.
 // Its selection bar also offers "Criar subtarefa" for a single selected task.
 const withSubtasks = extendCollection(tasksDefinition, {
+  change: { create: { options: ['task'] } },
   add: {
     subRecords: {
       field: 'subtasks',
@@ -140,13 +144,18 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+const tasks1Definition = extendCollection(tasksDefinition, {
+  change: { create: { options: ['task'] } },
+})
+
 export const Default: Story = {
   args: { records: tasksByDue },
   name: 'Tasks1',
-  render: (args) => <TasksScreen {...args} />,
+  render: (args) => <TasksScreen {...args} definition={tasks1Definition} />,
 }
 
 const tasks2Definition = extendCollection(tasksDefinition, {
+  change: { create: { options: ['task'] } },
   add: {
     subRecords: {
       field: 'subtasks',

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
+import type { CollectionDefinition } from '@tc96/patterns/collection/core'
 import {
   accountRoleLabels,
   accountTypeLabels,
@@ -10,7 +11,6 @@ import {
   stateLabels,
   statusLabels,
 } from '@tc96/primitives/lib/vocabulary'
-import type { CollectionDefinition } from '@tc96/patterns/collection/core'
 import {
   financeAccountTypeLabels,
   financePaymentMethodLabels,
@@ -143,6 +143,7 @@ describe('finance definitions', () => {
       charge: propertyLabels.charge,
       client: propertyLabels.client,
       counterpartAccount: accountRoleLabels.counterpart(propertyLabels.account),
+      date: propertyLabels.schedule,
       due: propertyLabels.due,
       entryKind: propertyLabels.entryKind,
       feeType: propertyLabels.feeType,

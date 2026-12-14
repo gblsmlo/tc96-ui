@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordDialog1 } from '@tc96/blocks/application/record-dialog/record-dialog-1'
+import { RecordDialogAgenda1 } from '@tc96/blocks/application/record-dialog/record-dialog-agenda-1'
 import {
   Agenda,
   type AgendaEntry,
@@ -157,9 +157,8 @@ export const Default: Story = {
           period={view.period}
           records={windowEntries}
         />
-        <RecordDialog1
+        <RecordDialogAgenda1
           key={slot === null || slot === 'toolbar' ? String(slot) : slot.start}
-          labels={{ titleAncestor: 'Agenda' }}
           onCreate={async (values) => {
             await wait(agendaLatency.save)
             const entry = entryFromDialog(`novo-${nextId.current++}`, values)
@@ -286,10 +285,10 @@ export const WorkingWeek: Story = {
           canvas.getByRole('button', { name: 'Novo compromisso' }),
         )
         const dialog = await screen.findByRole('dialog', {
-          name: 'Nova reunião',
+          name: /Novo evento/,
         })
         await userEvent.type(
-          within(dialog).getByRole('textbox', { name: 'Título' }),
+          within(dialog).getByRole('textbox', { name: 'Título do evento' }),
           'Kickoff com a Vértice',
         )
         await userEvent.click(

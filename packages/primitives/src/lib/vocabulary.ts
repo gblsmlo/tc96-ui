@@ -38,6 +38,7 @@ import {
   type IconWeight,
   InvoiceIcon,
   LinkIcon,
+  LockSimpleIcon,
   MapPinIcon,
   MinusIcon,
   MoneyIcon,
@@ -100,8 +101,10 @@ import {
   statusAppearanceData,
   statusLabels as statusLabelData,
   type ViewSettingsIconKey,
+  type Visibility,
   type VocabularyIconName,
   viewSettingsIconName,
+  visibilityIconName,
 } from '@tc96/core/vocabulary'
 import type { ComponentType, SVGProps } from 'react'
 
@@ -149,6 +152,9 @@ export type {
   DefaultPriorityLevel,
   DefaultStatusCategory,
   Direction,
+  EventAvailability,
+  EventCalendar,
+  EventType,
   PaymentMethod,
   PropertyIconKey,
   PropertyLabelKey,
@@ -159,6 +165,7 @@ export type {
   ViewSettingsLabelKey,
   ViewStatusLabelKey,
   ViewSwitcherLabelKey,
+  Visibility,
   VocabularyLabels,
 } from '@tc96/core/vocabulary'
 export {
@@ -168,6 +175,9 @@ export {
   domainStates,
   emptyValueLabels,
   enVocabularyLabels,
+  eventAvailabilityLabels,
+  eventCalendarLabels,
+  eventTypeLabels,
   paymentMethodLabels,
   priorityLevels,
   propertyLabels,
@@ -175,6 +185,7 @@ export {
   statusCategories,
   viewSettingsLabels,
   viewStatusLabels,
+  visibilityLabels,
 } from '@tc96/core/vocabulary'
 
 export type VocabularyIcon = ComponentType<
@@ -226,6 +237,7 @@ const vocabularyIcons = {
   HashIcon,
   InvoiceIcon,
   LinkIcon,
+  LockSimpleIcon,
   MapPinIcon,
   MinusIcon,
   MoneyIcon,
@@ -307,6 +319,11 @@ export const directionAppearance = {
   },
 } as const satisfies Record<Direction, VocabularyAppearance>
 
+export const visibilityIcons = {
+  restricted: vocabularyIcons[visibilityIconName.restricted],
+  workspace: vocabularyIcons[visibilityIconName.workspace],
+} as const satisfies Record<Visibility, VocabularyIcon>
+
 export const paymentMethodIcons = {
   boleto: vocabularyIcons[paymentMethodIconName.boleto],
   card: vocabularyIcons[paymentMethodIconName.card],
@@ -372,11 +389,13 @@ export const propertyIcons = {
   phase: vocabularyIcons[propertyIconName.phase],
   phone: vocabularyIcons[propertyIconName.phone],
   priority: vocabularyIcons[propertyIconName.priority],
+  project: vocabularyIcons[propertyIconName.project],
   schedule: vocabularyIcons[propertyIconName.schedule],
   status: vocabularyIcons[propertyIconName.status],
   tags: vocabularyIcons[propertyIconName.tags],
   type: vocabularyIcons[propertyIconName.type],
   video: vocabularyIcons[propertyIconName.video],
+  visibility: vocabularyIcons[propertyIconName.visibility],
 } as const satisfies Record<PropertyIconKey, VocabularyIcon>
 
 export const viewSettingsIcons = {

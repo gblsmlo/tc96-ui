@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  emptyValueLabels,
   priorityAppearance,
   propertyIcons,
   statusAppearance,
@@ -10,6 +11,11 @@ import { DateProperty } from '../../display/date/date-property'
 import { PeopleProperty } from '../../display/people/people-property'
 import type { PersonPropertyOption } from '../../display/person/person-option-content'
 import { PersonProperty } from '../../display/person/person-property'
+import { ScheduleProperty } from '../../display/schedule/schedule-property'
+import {
+  emptyScheduleValue,
+  type ScheduleValue,
+} from '../../display/schedule/schedule-value'
 import { SelectProperty } from '../../display/select/select-property'
 import { TagsProperty } from '../../display/tags/tags-property'
 import { TextProperty } from '../../display/text/text-property'
@@ -23,6 +29,7 @@ import type { PropertyIcon } from '../../shared/property-catalog'
 import type {
   DatePropertyLabels,
   PeoplePropertyLabels,
+  SchedulePropertyLabels,
   SelectPropertyLabels,
   TagsPropertyLabels,
   TextPropertyLabels,
@@ -33,11 +40,16 @@ export type RecordPropertyIconMap = Readonly<
   Record<RecordPropertyIconName, PropertyIcon>
 >
 
-export type RecordPropertyRawValue = string | null | readonly string[]
+export type RecordPropertyRawValue =
+  | string
+  | null
+  | readonly string[]
+  | ScheduleValue
 
 export interface RecordPropertyDisplayLabels {
   date?: Partial<DatePropertyLabels>
   people?: Partial<PeoplePropertyLabels>
+  schedule?: Partial<SchedulePropertyLabels>
   select?: Partial<SelectPropertyLabels>
   tags?: Partial<TagsPropertyLabels>
   text?: Partial<TextPropertyLabels>
@@ -51,6 +63,10 @@ export interface RecordPropertyValueProps {
   locale?: string
   options?: readonly PersonPropertyOption[]
   readOnly?: boolean
+  /** Names the empty value after the property, as the vocabulary's `emptyValueLabels` writes it ("Sem status"), when the property sets no `placeholder`. */
+  showEmptyLabel?: boolean
+  /** Draws the property's own `icon` inside the value of a select or date, for a layout with no icon beside the label. */
+  showIcon?: boolean
   timeZone?: string
   variant?: PropertyVariant
   onValueChange?: (value: RecordPropertyRawValue) => void
@@ -112,6 +128,12 @@ function asList(value: RecordPropertyRawValue): readonly string[] {
   return Array.isArray(value) ? value : []
 }
 
+function asSchedule(value: RecordPropertyRawValue): ScheduleValue {
+  return value !== null && typeof value === 'object' && 'allDay' in value
+    ? value
+    : emptyScheduleValue
+}
+
 export function RecordPropertyValue({
   icons,
   labels,
@@ -120,6 +142,8 @@ export function RecordPropertyValue({
   options: runtimeOptions,
   property,
   readOnly = false,
+  showEmptyLabel = false,
+  showIcon = false,
   timeZone,
   value,
   variant,
@@ -127,21 +151,44 @@ export function RecordPropertyValue({
   const change =
     readOnly || property.readOnly || !onValueChange ? undefined : onValueChange
   const ariaLabel = property.label
+  const icon = showIcon ? resolveIcon(property.icon, icons) : undefined
+  const placeholder =
+    property.placeholder ??
+    (showEmptyLabel ? emptyValueLabels.display(property.label) : undefined)
 
   if (property.kind === 'date') {
     return (
       <DateProperty
         allowClear={property.allowClear}
         ariaLabel={ariaLabel}
+        icon={icon}
         labels={{
           ...labels?.date,
-          ...(property.placeholder ? { fallback: property.placeholder } : {}),
+          ...(placeholder ? { fallback: placeholder } : {}),
         }}
         locale={locale}
         onValueChange={change}
         readOnly={!change}
         timeZone={timeZone}
         value={asString(value)}
+        variant={variant}
+      />
+    )
+  }
+
+  if (property.kind === 'schedule') {
+    return (
+      <ScheduleProperty
+        ariaLabel={ariaLabel}
+        icon={icon}
+        labels={{
+          ...labels?.schedule,
+          ...(placeholder ? { fallback: placeholder } : {}),
+        }}
+        locale={locale}
+        onValueChange={change}
+        readOnly={!change}
+        value={asSchedule(value)}
         variant={variant}
       />
     )
@@ -154,7 +201,7 @@ export function RecordPropertyValue({
         copyable={property.copyable}
         labels={{
           ...labels?.text,
-          ...(property.placeholder ? { fallback: property.placeholder } : {}),
+          ...(placeholder ? { fallback: placeholder } : {}),
         }}
         onCommit={change}
         value={asString(value)}
@@ -174,10 +221,11 @@ export function RecordPropertyValue({
         <SelectProperty
           allowEmpty={property.allowEmpty}
           ariaLabel={ariaLabel}
+          icon={icon}
           labels={labels?.select}
           onValueChange={change}
           options={options}
-          placeholder={property.placeholder}
+          placeholder={placeholder}
           readOnly={!change}
           value={asString(value)}
           variant={variant}
@@ -191,7 +239,7 @@ export function RecordPropertyValue({
           dropdownPlacement={{ align: 'start' }}
           onValueChange={change}
           options={options}
-          placeholder={property.placeholder}
+          placeholder={placeholder}
           readOnly={!change}
           value={asString(value)}
           variant={variant}
@@ -205,7 +253,7 @@ export function RecordPropertyValue({
           labels={labels?.people}
           onValueChange={change}
           options={options}
-          placeholder={property.placeholder}
+          placeholder={placeholder}
           readOnly={!change}
           value={asList(value)}
           variant={variant}
@@ -219,7 +267,7 @@ export function RecordPropertyValue({
           labels={labels?.tags}
           onValueChange={change}
           options={options}
-          placeholder={property.placeholder}
+          placeholder={placeholder}
           readOnly={!change}
           value={asList(value)}
           variant={variant}

@@ -6,6 +6,10 @@
       "from": "@tc96/patterns"
     },
     {
+      "id": "RecordDialogForm",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "RecordDialogHeadline",
       "from": "@tc96/patterns"
     },

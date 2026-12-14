@@ -205,7 +205,9 @@ function FieldValue({
       icons={icons}
       labels={labels}
       locale={props.locale}
-      onValueChange={onChange}
+      onValueChange={
+        onChange as ((value: RecordPropertyRawValue) => void) | undefined
+      }
       options={
         (props.options as Readonly<Record<string, never>> | undefined)?.[
           field.id

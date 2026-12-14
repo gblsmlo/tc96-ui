@@ -18,7 +18,7 @@ Import direction: the files import each other and `layout-shared/` (`use-scrollb
 
 - `packages/patterns/src/index.ts` re-exports `index.ts`; `collection/composition/collection-layout-outlet.tsx` imports the view by file path and mounts it, so the `collection` registry item ships this folder.
 - `scripts/bench/data-table.bench.ts` imports `index.ts`.
-- The table blocks import `use-data-table`, `data-table-features`, `data-table-select-column` and `data-table` by path (`packages/ui/src/blocks/AGENTS.md`).
+- Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
 - `scripts/override-exceptions.json` keys two `TableHeader` entries by `data-table.tsx` and one `TableRow` entry by `data-table-row.tsx`.
 - `apps/storybook/src/patterns/data-table/behavior.stories.tsx` holds the plays, titled `Patterns/DataTable/Behavior`; the table-blocks ones import `conditionLabels` and `operatorLabels` from `apps/storybook/src/patterns/data-grid/data-grid-table-blocks.tsx`. `Anatomy` and `ReleaseTasks` stay `!dev`.
 

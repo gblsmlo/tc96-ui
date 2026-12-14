@@ -1,0 +1,255 @@
+import { describe, expect, test } from 'bun:test'
+import { statusLabels } from '@tc96/core/vocabulary'
+import {
+  defaultRecordDialogValue,
+  defineRecordDialog,
+  type RecordDialogValue,
+  recordDialogMenuProperties,
+  toggleRecordDialogProperty,
+  visibleRecordDialogProperties,
+} from './record-dialog-schema'
+
+const schema = defineRecordDialog({
+  key: 'tasks',
+  headline: {
+    title: { label: 'Task title', placeholder: 'Task title', required: true },
+    description: { label: 'Task description', placeholder: 'Add a note…' },
+  },
+  properties: [
+    {
+      icon: 'status',
+      id: 'status',
+      kind: 'select',
+      label: 'Status',
+      options: [
+        {
+          appearance: { kind: 'status', value: 'todo' },
+          label: statusLabels.todo,
+          value: 'todo',
+        },
+        {
+          appearance: { kind: 'status', value: 'done' },
+          label: statusLabels.done,
+          value: 'done',
+        },
+      ],
+    },
+    { icon: 'person', id: 'assigneeIds', kind: 'people', label: 'Assignees' },
+    { icon: 'priority', id: 'priority', kind: 'select', label: 'Priority' },
+    { icon: 'due', id: 'dueAt', kind: 'date', label: 'Due date' },
+    { icon: 'tags', id: 'tagIds', kind: 'tags', label: 'Tags' },
+  ],
+  defaults: ['status', 'assigneeIds', 'priority'],
+  texts: {
+    moreProperties: 'More properties',
+    submit: 'Create task',
+    title: 'New task',
+    titleRequired: 'Give the task a title.',
+  },
+})
+
+describe('defineRecordDialog', () => {
+  test('returns the schema unchanged and survives a JSON round trip', () => {
+    expect(JSON.parse(JSON.stringify(schema))).toEqual(schema)
+  })
+
+  test('throws on an empty key', () => {
+    expect(() => defineRecordDialog({ ...schema, key: '' })).toThrow(
+      'empty key',
+    )
+  })
+
+  test('throws on create-more without its label', () => {
+    expect(() => defineRecordDialog({ ...schema, createMore: true })).toThrow(
+      'createMore needs texts.createMore',
+    )
+  })
+
+  test('throws on properties without the menu label', () => {
+    expect(() =>
+      defineRecordDialog({
+        ...schema,
+        texts: { submit: 'Create task', title: 'New task' },
+      }),
+    ).toThrow('properties need texts.moreProperties')
+  })
+
+  test('accepts a body-only dialog with no headline and no properties', () => {
+    const rename = defineRecordDialog({
+      key: 'rename-document',
+      properties: [],
+      defaults: [],
+      texts: {
+        description: 'Choose the new name.',
+        submit: 'Rename',
+        title: 'Rename document',
+      },
+    })
+    expect('headline' in rename).toBe(false)
+  })
+
+  test('throws on a repeated property id', () => {
+    expect(() =>
+      defineRecordDialog({
+        ...schema,
+        properties: [
+          { id: 'a', kind: 'text', label: 'A' },
+          { id: 'a', kind: 'date', label: 'A' },
+        ],
+        defaults: [],
+      }),
+    ).toThrow('duplicate id "a"')
+  })
+
+  test('throws on a repeated option value', () => {
+    expect(() =>
+      defineRecordDialog({
+        ...schema,
+        properties: [
+          {
+            id: 'kind',
+            kind: 'select',
+            label: 'Kind',
+            options: [
+              { label: 'A', value: 'a' },
+              { label: 'B', value: 'a' },
+            ],
+          },
+        ],
+        defaults: [],
+      }),
+    ).toThrow('duplicate option "a" in "kind"')
+  })
+
+  test('throws on a property named like a headline field', () => {
+    for (const id of ['title', 'description']) {
+      expect(() =>
+        defineRecordDialog({
+          ...schema,
+          properties: [{ id, kind: 'text', label: 'X' }],
+          defaults: [],
+        }),
+      ).toThrow(`"${id}" is a headline field`)
+    }
+  })
+
+  test('throws on a default that is not a property', () => {
+    expect(() =>
+      defineRecordDialog({ ...schema, defaults: ['status', 'missing'] }),
+    ).toThrow('default "missing" is not a property')
+  })
+
+  test('throws on a repeated default', () => {
+    expect(() =>
+      defineRecordDialog({ ...schema, defaults: ['status', 'status'] }),
+    ).toThrow('duplicate default "status"')
+  })
+
+  test('accepts only vocabulary icon names on a property', () => {
+    defineRecordDialog({
+      ...schema,
+      properties: [
+        // @ts-expect-error an icon outside propertyIcons is a type error
+        { icon: 'calendar', id: 'dueAt', kind: 'date', label: 'Due' },
+      ],
+      defaults: [],
+    })
+  })
+})
+
+describe('defaultRecordDialogValue', () => {
+  test('starts with an empty headline, lists for tags and people, null for the rest', () => {
+    expect(defaultRecordDialogValue(schema)).toEqual({
+      assigneeIds: [],
+      description: '',
+      dueAt: null,
+      priority: null,
+      status: null,
+      tagIds: [],
+      title: '',
+    })
+  })
+
+  test('leaves the headline out when the schema has none', () => {
+    const rename = defineRecordDialog({
+      key: 'rename-document',
+      properties: [],
+      defaults: [],
+      texts: { submit: 'Rename', title: 'Rename document' },
+    })
+    const value: RecordDialogValue<typeof rename> = {}
+    expect(defaultRecordDialogValue(rename)).toEqual(value)
+  })
+
+  test('types the value from the schema', () => {
+    const value: RecordDialogValue<typeof schema> = {
+      assigneeIds: ['ana'],
+      description: '',
+      dueAt: null,
+      priority: 'high',
+      status: 'done',
+      tagIds: [],
+      title: 'Ship it',
+    }
+    const invalid: RecordDialogValue<typeof schema> = {
+      ...value,
+      // @ts-expect-error an option outside the schema is a type error
+      status: 'other',
+    }
+    expect(String(invalid.status)).toBe('other')
+  })
+})
+
+describe('visibleRecordDialogProperties', () => {
+  test('shows the defaults, in their order, without a stored choice', () => {
+    expect(visibleRecordDialogProperties(schema).map((p) => p.id)).toEqual([
+      'status',
+      'assigneeIds',
+      'priority',
+    ])
+  })
+
+  test('follows a stored choice and skips ids the schema no longer has', () => {
+    expect(
+      visibleRecordDialogProperties(schema, [
+        'dueAt',
+        'assignee',
+        'status',
+      ]).map((p) => p.id),
+    ).toEqual(['dueAt', 'status'])
+  })
+})
+
+describe('toggleRecordDialogProperty', () => {
+  test('adds a property at the end', () => {
+    expect(
+      toggleRecordDialogProperty(['status', 'priority'], 'tagIds', true),
+    ).toEqual(['status', 'priority', 'tagIds'])
+  })
+
+  test('removes a property and keeps the rest in order', () => {
+    expect(
+      toggleRecordDialogProperty(
+        ['status', 'priority', 'dueAt'],
+        'priority',
+        false,
+      ),
+    ).toEqual(['status', 'dueAt'])
+  })
+
+  test('never repeats a property already shown', () => {
+    expect(toggleRecordDialogProperty(['status'], 'status', true)).toEqual([
+      'status',
+    ])
+  })
+})
+
+describe('recordDialogMenuProperties', () => {
+  test('lists the shown properties first, then the others in schema order', () => {
+    expect(
+      recordDialogMenuProperties(schema, ['priority', 'status']).map(
+        (p) => p.id,
+      ),
+    ).toEqual(['priority', 'status', 'assigneeIds', 'dueAt', 'tagIds'])
+  })
+})

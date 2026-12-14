@@ -1,12 +1,6 @@
 import { PaperclipIcon, TagIcon, UserPlusIcon } from '@phosphor-icons/react'
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import {
-  enVocabularyLabels,
-  propertyIcons,
-  propertyLabels,
-  statusLabels,
-} from '@tc96/primitives/lib/vocabulary'
-import {
   AssignedProperty,
   AssignedPropertyBadge,
   AttachmentProperty,
@@ -25,6 +19,7 @@ import {
   PropertyCollection,
   type PropertyCollectionItem,
   PropertySurface,
+  ptBRPropertyLabels,
   type RecordPropertyRawValue,
   RecordPropertyValue,
   ReferenceProperty,
@@ -34,6 +29,12 @@ import {
   TextProperty,
 } from '@tc96/patterns'
 import { defineRecordProperties } from '@tc96/patterns/properties/core'
+import {
+  enVocabularyLabels,
+  propertyIcons,
+  propertyLabels,
+  statusLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { useEffect, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { isIcon } from '../../test-utils/is-icon'
@@ -44,7 +45,6 @@ import {
   propertiesControlArgTypes,
 } from './properties-controls'
 import { people, priorityOptions, statusOptions } from './properties-data'
-import { ptBRPropertyLabels } from './properties-labels.ts'
 import { ComposedProperties, PlainPropertyColumn } from './properties-layouts'
 import {
   type AssignedControls,

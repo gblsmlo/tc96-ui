@@ -1,4 +1,8 @@
 import {
+  RecordDialogTask1,
+  type RecordDialogTask1Values,
+} from '@tc96/blocks/application/record-dialog/record-dialog-task-1'
+import {
   Tasks,
   type TasksProps,
   type TasksTask,
@@ -9,7 +13,7 @@ import {
   type CollectionDefinition,
   initialCollectionState,
 } from '@tc96/patterns/collection/core'
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 
 type State = ReturnType<typeof initialCollectionState<typeof tasksDefinition>>
 
@@ -137,6 +141,19 @@ const subtaskOf = (parent: TasksTask, action: Action): TasksTask => {
   }
 }
 
+const taskOf = (id: string, values: RecordDialogTask1Values): TasksTask => ({
+  assigneeIds: [...values.assigneeIds],
+  creatorId: null,
+  dueAt: values.dueAt,
+  id,
+  kindId: values.kindId,
+  priority: values.priority,
+  status: values.status ?? 'todo',
+  tagIds: [...values.tagIds],
+  title: values.title,
+  updatedAt: new Date().toISOString(),
+})
+
 function apply(records: readonly TasksTask[], action: Action): TasksTask[] {
   const id = action.id ?? ''
   switch (action.type) {
@@ -205,6 +222,8 @@ export function TasksScreen({
   ...rest
 }: TasksScreenProps) {
   const [records, setRecords] = useState(initialRecords)
+  const [creating, setCreating] = useState(false)
+  const nextId = useRef(1)
   const [state, setState] = useState<State>(() => ({
     ...initialCollectionState((definition ?? tasksDefinition) as never),
     ...defaultState,
@@ -214,21 +233,51 @@ export function TasksScreen({
     [records, state, rest.pageSize],
   )
   return (
-    <Tasks
-      {...rest}
-      defaultState={defaultState}
-      definition={definition as typeof tasksDefinition | undefined}
-      onAction={(action) => {
-        setRecords((current) => apply(current, action as Action))
-        onAction?.(action)
-      }}
-      onStateChange={(next, change) => {
-        setState(next as State)
-        onStateChange?.(next, change)
-      }}
-      pageCount={shown.pageCount}
-      records={shown.page}
-      total={shown.total}
-    />
+    <>
+      <Tasks
+        {...rest}
+        defaultState={defaultState}
+        definition={definition as typeof tasksDefinition | undefined}
+        onAction={(action) => {
+          const { option, type } = action as Action & { option?: string }
+          if (type === 'create' && (option === undefined || option === 'task'))
+            setCreating(true)
+          setRecords((current) => apply(current, action as Action))
+          onAction?.(action)
+        }}
+        onStateChange={(next, change) => {
+          setState(next as State)
+          onStateChange?.(next, change)
+        }}
+        pageCount={shown.pageCount}
+        records={shown.page}
+        total={shown.total}
+      />
+      <RecordDialogTask1
+        defaultValues={{ status: 'todo', visibility: 'workspace' }}
+        onCreate={(values) => {
+          const id = `nova-${nextId.current++}`
+          setRecords((current) => [taskOf(id, values), ...current])
+        }}
+        onOpenChange={setCreating}
+        open={creating}
+        options={{
+          assigneeIds: (rest.catalogs?.people ?? []).map((person) => ({
+            imageUrl: person.imageUrl,
+            label: person.label,
+            value: person.id,
+          })),
+          kindId: (rest.catalogs?.kinds ?? []).map((kind) => ({
+            label: kind.label,
+            value: kind.id,
+          })),
+          tagIds: (rest.tags ?? []).map((tag) => ({
+            label: tag.label,
+            tone: tag.tone,
+            value: tag.id,
+          })),
+        }}
+      />
+    </>
   )
 }

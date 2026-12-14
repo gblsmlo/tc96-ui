@@ -1,6 +1,6 @@
 # Stats pattern
 
-One number per card: `MetricWidget` (label, value, trend, a header slot and `children` for whatever sharpens the number) and `AreaMetricWidget` (the same card with an area chart under the value). The consumer passes the value already aggregated and formatted through `format`; the pattern never fetches, sums or stores anything and keeps no state. A row or grid of cards is a block (`Blocks/Application/Stats`, `Blocks/Application/Dashboard`), never this pattern.
+One number per card: `MetricWidget` (label, value, trend, a header slot and `children` for whatever sharpens the number) and `AreaMetricWidget` (the same card with an area chart under the value). The consumer passes the value already aggregated and formatted through `format`; the pattern never fetches, sums or stores anything and keeps no state. A row or grid of cards is a block, never this pattern.
 
 ## Map
 
@@ -14,7 +14,7 @@ Import direction: both files import `Amount`, `WidgetShell` and (`MetricWidget` 
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `stats/index`; the stories import from `@tc96/patterns`.
-- `packages/ui/src/blocks/application/stats/stats-7/stats-7.tsx` and `packages/ui/src/blocks/application/dashboard/dashboard-4/dashboard-4.tsx` import `@tc96/patterns/stats/area-metric-widget` by path.
+- Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
 - `packages/registry/src/manifest.ts` (`patternNames`, `patternSources`) and `scripts/test-patterns.ts` list `stats`.
 
 ## Invariants

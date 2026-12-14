@@ -1,330 +1,124 @@
-import { ArrowsOutSimpleIcon, GitBranchIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
 import {
-  PersonProperty,
-  RecordDialog,
-  RecordDialogBarShell,
-  RecordDialogCreateMore,
-  RecordDialogHeadline,
-  RecordDialogInlineShell,
-  type RecordDialogProps,
-  RecordDialogRowShell,
-  RecordGroupRow,
+  type RecordDialogDefinition,
+  RecordDialogForm,
+  type RecordDialogFormProps,
   RichTextEditor,
-  SelectProperty,
-  TextProperty,
 } from '@tc96/patterns'
-import { type ReactNode, useState } from 'react'
+import { Button } from '@tc96/primitives/button'
+import { Field, FieldLabel } from '@tc96/primitives/field'
+import { Input } from '@tc96/primitives/input'
+import { useState } from 'react'
 import { sleep } from '../../test-utils/sleep'
-import { ptBRPropertyLabels } from '../properties/properties-labels.ts'
-import { people, priorityOptions, statusOptions } from './project-record'
-import type { RecordDialogControls } from './record-dialog-controls.ts'
+import {
+  projectBriefRecordDialogSchema,
+  projectDetailsRecordDialogSchema,
+  projectRecordDialogSchema,
+  renameDocumentRecordDialogSchema,
+} from './project-record'
 
-export interface ComposedRecordDialogProps extends RecordDialogControls {
-  children?: ReactNode
-  defaultOpen?: boolean
-  descriptionMinHeight?: boolean
-  keepOpenOnSuccess?: boolean
-  onCreateMoreChange?: (checked: boolean) => void
-  onOpenAsPage?: () => void
-  onOpenChange?: (open: boolean) => void
-  onSubmit?: RecordDialogProps['onSubmit']
-  onTitleChange?: (title: string) => void
-  open?: boolean
+export type SchemaRecordDialogProps<S extends RecordDialogDefinition> = Omit<
+  RecordDialogFormProps<S>,
+  'onCreate' | 'onOpenChange' | 'open'
+> & {
+  onCreate?: RecordDialogFormProps<S>['onCreate']
+  trigger?: string
 }
 
-export const ProjectPropertyBar = () => {
-  const [lead, setLead] = useState<string | null>(null)
-  const [priority, setPriority] = useState('none')
-  const [status, setStatus] = useState('todo')
-
-  return (
-    <>
-      <SelectProperty
-        ariaLabel="Status"
-        onValueChange={(value) => setStatus(value ?? 'todo')}
-        options={statusOptions}
-        value={status}
-        variant="plain"
-      />
-      <SelectProperty
-        ariaLabel="Priority"
-        onValueChange={(value) => setPriority(value ?? 'none')}
-        options={priorityOptions}
-        value={priority}
-        variant="plain"
-      />
-      <PersonProperty
-        ariaLabel="Lead"
-        onValueChange={setLead}
-        options={people}
-        placeholder="Lead"
-        value={lead}
-        variant="plain"
-      />
-    </>
-  )
-}
-
-export const useRecordDialogDraft = () => {
-  const [open, setOpen] = useState(true)
-  const [title, setTitle] = useState('')
-  const [keepOpen, setKeepOpen] = useState(false)
-
-  const save = async () => {
-    await sleep(1000)
-    if (keepOpen) setTitle('')
-    return true
-  }
-
-  const onOpenChange = (next: boolean) => {
-    setOpen(next)
-    if (!next) setTitle('')
-  }
-
-  return {
-    keepOpen,
-    onOpenChange,
-    open,
-    save,
-    setKeepOpen,
-    setOpen,
-    setTitle,
-    title,
-  }
-}
-
-export const ComposedRecordDialog = ({
-  actions,
-  bodyWidth,
-  cancelLabel,
-  children,
-  createMore,
-  defaultOpen = true,
-  description,
-  descriptionMinHeight,
-  errorMessage,
-  headline,
-  headlineDescription,
-  keepOpenOnSuccess,
-  onCreateMoreChange,
-  onOpenAsPage,
-  onOpenChange,
-  onSubmit,
-  onTitleChange,
-  open: controlledOpen,
-  properties,
-  size,
-  stretchBody,
-  submitDisabled,
-  submitLabel,
-  submitOnModEnter,
-  submittingLabel,
-  title,
-  titleAncestor,
+export function SchemaRecordDialog<S extends RecordDialogDefinition>({
+  onCreate,
   trigger,
-}: Readonly<ComposedRecordDialogProps>) => {
-  const [open, setOpen] = useState(defaultOpen)
-  const [recordTitle, setRecordTitle] = useState('')
-  const [keepOpen, setKeepOpen] = useState(false)
-
-  const save = async () => {
-    await sleep(1000)
-    if (keepOpen) setRecordTitle('')
-    return true
-  }
-
-  const headlineField = headline ? (
-    <RecordDialogHeadline
-      descriptionLabel={headlineDescription ? 'Description' : undefined}
-      descriptionMinHeight={descriptionMinHeight}
-      descriptionPlaceholder="Add description..."
-      onTitleChange={(next) => {
-        setRecordTitle(next)
-        onTitleChange?.(next)
-      }}
-      title={recordTitle}
-      titleLabel="Project title"
-      titlePlaceholder="Project title"
-    />
-  ) : null
-  const body =
-    headlineField || children ? (
-      <>
-        {headlineField}
-        {children}
-      </>
-    ) : null
+  ...props
+}: Readonly<SchemaRecordDialogProps<S>>) {
+  const [open, setOpen] = useState(true)
 
   return (
     <>
       <Button onClick={() => setOpen(true)} variant="outline">
-        {trigger}
+        {trigger ?? props.schema.texts.title}
       </Button>
-      <RecordDialog
-        actions={
-          actions ? (
-            <Button
-              aria-label="Open as page"
-              onClick={onOpenAsPage}
-              size="icon"
-              variant="ghost"
-            >
-              <ArrowsOutSimpleIcon aria-hidden />
-            </Button>
-          ) : undefined
-        }
-        bodyWidth={bodyWidth}
-        cancelLabel={cancelLabel || undefined}
-        description={description || undefined}
-        errorMessage={errorMessage || undefined}
-        footerStart={
-          createMore ? (
-            <RecordDialogCreateMore
-              checked={keepOpen}
-              label="Create more"
-              onCheckedChange={(checked) => {
-                setKeepOpen(checked)
-                onCreateMoreChange?.(checked)
-              }}
-            />
-          ) : undefined
-        }
-        keepOpenOnSuccess={keepOpenOnSuccess ?? (createMore && keepOpen)}
-        onOpenChange={(next) => {
-          setOpen(next)
-          if (!next) setRecordTitle('')
-          onOpenChange?.(next)
-        }}
-        onSubmit={onSubmit ?? save}
-        open={controlledOpen ?? open}
-        properties={properties ? <ProjectPropertyBar /> : undefined}
-        size={size}
-        stretchBody={stretchBody}
-        submitDisabled={submitDisabled}
-        submitLabel={submitLabel}
-        submitOnModEnter={submitOnModEnter}
-        submittingLabel={submittingLabel || undefined}
-        title={title}
-        titleAncestor={titleAncestor || undefined}
-      >
-        {body}
-      </RecordDialog>
+      <RecordDialogForm
+        {...props}
+        onCreate={onCreate ?? (() => sleep(1000))}
+        onOpenChange={setOpen}
+        open={open}
+      />
     </>
   )
 }
 
-export interface ProjectDraft {
-  lead: string | null
-  priority: string
-  repository: string | null
-  status: string
-  title: string
-}
-
-interface FormationProps {
-  onChange?: (patch: Partial<ProjectDraft>) => void
-}
-
-export const useProjectProperties = (onChange?: FormationProps['onChange']) => {
-  const [draft, setDraft] = useState<ProjectDraft>({
-    lead: null,
-    priority: 'none',
-    repository: null,
-    status: 'todo',
-    title: '',
-  })
-
-  const update = (patch: Partial<ProjectDraft>) => {
-    setDraft((current) => ({ ...current, ...patch }))
-    onChange?.(patch)
-  }
-
-  const status = (
-    <SelectProperty
-      ariaLabel="Status"
-      onValueChange={(value) => update({ status: value ?? 'todo' })}
-      options={statusOptions}
-      value={draft.status}
-    />
-  )
-  const priority = (
-    <SelectProperty
-      ariaLabel="Priority"
-      onValueChange={(value) => update({ priority: value ?? 'none' })}
-      options={priorityOptions}
-      value={draft.priority}
-    />
-  )
-  const lead = (
-    <PersonProperty
-      ariaLabel="Lead"
-      onValueChange={(value) => update({ lead: value })}
-      options={people}
-      placeholder="Lead"
-      value={draft.lead}
-    />
-  )
-  const repository = (
-    <TextProperty
-      ariaLabel="Repository"
-      editing="inline"
-      icon={GitBranchIcon}
-      onCommit={(value) => update({ repository: value })}
-      value={draft.repository}
-      labels={{ ...ptBRPropertyLabels.text, fallback: 'Add repository' }}
-    />
-  )
-
-  return { lead, priority, repository, status }
-}
-
-export const InlinePropertiesFormation = ({
-  onChange,
-}: Readonly<FormationProps>) => {
-  const { lead, priority, status } = useProjectProperties(onChange)
-
-  return (
-    <RecordDialogInlineShell>
-      {status}
-      {priority}
-      {lead}
-    </RecordDialogInlineShell>
-  )
-}
-
-export const RowPropertiesFormation = ({
-  onChange,
-}: Readonly<FormationProps>) => {
-  const { lead, priority, repository, status } = useProjectProperties(onChange)
-
-  return (
-    <RecordDialogRowShell>
-      <RecordGroupRow label="Status">{status}</RecordGroupRow>
-      <RecordGroupRow label="Priority">{priority}</RecordGroupRow>
-      <RecordGroupRow label="Lead">{lead}</RecordGroupRow>
-      <RecordGroupRow label="Repository">{repository}</RecordGroupRow>
-    </RecordDialogRowShell>
-  )
-}
-
-export const PropertyBarOverBodyFormation = () => (
-  <RecordDialogBarShell bar={<ProjectPropertyBar />}>
-    <RichTextEditor aria-label="Project brief" placeholder="Write the brief" />
-  </RecordDialogBarShell>
+export const InlinePropertiesDialog = () => (
+  <SchemaRecordDialog
+    layout="inline"
+    schema={projectRecordDialogSchema}
+    titleAncestor="Projects"
+  />
 )
 
-export const DescriptionOverBodyFormation = ({
-  onChange,
-}: Readonly<FormationProps>) => {
-  const { lead, priority, repository, status } = useProjectProperties(onChange)
+export const RowPropertiesDialog = () => (
+  <SchemaRecordDialog
+    defaultVisible={['status', 'priority', 'leadId', 'repository']}
+    layout="row"
+    schema={projectRecordDialogSchema}
+    titleAncestor="Projects"
+  />
+)
+
+export const PropertyBarOverBodyDialog = () => (
+  <SchemaRecordDialog
+    bodyWidth="readable"
+    layout="bar"
+    schema={projectBriefRecordDialogSchema}
+    size="large"
+    titleAncestor="Projects"
+  >
+    <RichTextEditor aria-label="Project brief" placeholder="Write the brief" />
+  </SchemaRecordDialog>
+)
+
+export const ReadableDialog = () => (
+  <SchemaRecordDialog
+    bodyWidth="readable"
+    layout="inline"
+    schema={projectBriefRecordDialogSchema}
+    size="large"
+    titleAncestor="Projects"
+  >
+    <RichTextEditor aria-label="Project brief" placeholder="Write the brief" />
+  </SchemaRecordDialog>
+)
+
+export const DescriptionOverBodyDialog = () => (
+  <SchemaRecordDialog
+    layout="row"
+    schema={projectDetailsRecordDialogSchema}
+    titleAncestor="Projects"
+  />
+)
+
+const currentDocumentName = 'Service agreement.pdf'
+
+export const RenameDocumentDialog = ({
+  breadcrumb = false,
+}: Readonly<{ breadcrumb?: boolean }>) => {
+  const [name, setName] = useState(currentDocumentName)
 
   return (
-    <div>
-      <RecordGroupRow label="Status">{status}</RecordGroupRow>
-      <RecordGroupRow label="Priority">{priority}</RecordGroupRow>
-      <RecordGroupRow label="Lead">{lead}</RecordGroupRow>
-      <RecordGroupRow label="Repository">{repository}</RecordGroupRow>
-    </div>
+    <SchemaRecordDialog
+      onCreate={() => sleep(1000)}
+      schema={renameDocumentRecordDialogSchema}
+      size="small"
+      title={breadcrumb ? currentDocumentName : undefined}
+      titleAncestor={breadcrumb ? 'Documents' : undefined}
+      trigger="Rename document"
+    >
+      <Field>
+        <FieldLabel>Name</FieldLabel>
+        <Input
+          name="name"
+          onChange={(event) => setName(event.target.value)}
+          value={name}
+        />
+      </Field>
+    </SchemaRecordDialog>
   )
 }

@@ -16,10 +16,9 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/` → `core.t
 
 ## Dependents
 
-- Every block under `packages/ui/src/blocks/application/record-dialog/` (`record-dialog-1` to `-5`, `-7` and `legal/`) and `blocks/application/settings/catalog/settings-catalog-4` import `composition/record-dialog/*.tsx` by file path, not through the barrel. The Legal block also imports `hooks/use-record-draft.ts` by file path. Renaming or moving these files breaks the blocks and their registry items.
+- Blocks import `composition/record-dialog/*.tsx` and `hooks/use-record-draft.ts` by file path, not through the barrel; which ones is in the Dependents of `packages/blocks/src/AGENTS.md`. Renaming or moving these files breaks them and their registry items.
 - `packages/patterns/src/index.ts` re-exports `record-dialog/index`.
 - `collection/components/collection-kanban-sub-records.tsx` imports `composition/record-dialog/record-dialog.tsx`, `record-dialog-headline.tsx` and `record-dialog-shells.tsx` by file path (the kanban sub-record dialogs); the `collection` registry item ships them through that import.
-- Stories that mount the blocks outside this pattern: `collection/usages/contacts.stories.tsx` and `collection/fixtures/contacts-usage.tsx` (`RecordDialog4`) and `collection/usages/calendar.stories.tsx` (`RecordDialog1`).
 
 ## Invariants
 
@@ -55,11 +54,11 @@ Parts:
 
 - `RecordDialogHeadline` always autofocuses the title, with no prop to turn it off, because the Base UI `Dialog` focuses the first tabbable field on open anyway. `DialogShell` records the focused element before the dialog opens and passes it as `finalFocus`, so focus returns to the opener on close even though the title takes focus first. The title is controlled so the consumer can drive `submitDisabled`; an uncontrolled description is cleared by `form.reset()`.
 - `RecordDialogCreateMore` only renders the switch; the consumer passes its state to `keepOpenOnSuccess` and resets its fields after a save.
-- `useRecordDraft` writes `latest` inside `update`, so a Mod+Enter submit in the same event as a blur commit reads the committed value. `reset()` puts back the first draft; `reset(next)` puts back `next`, which the Legal block uses to return to the values of the record being edited, recomputed from its props.
+- `useRecordDraft` writes `latest` inside `update`, so a Mod+Enter submit in the same event as a blur commit reads the committed value. `reset()` puts back the first draft; `reset(next)` puts back `next`, which a block uses to return to the values of the record being edited, recomputed from its props.
 
 Scope:
 
-- Every create case is a block under `Blocks/Application/Record Dialog/<Category>`, so the pattern has no `Usages` page. `RecordDialog5` also edits an existing note (its `note` prop) and the Legal block edits an existing case: editing is a use of the same dialog, with values passed in by the consumer.
+- Every create or edit case is a block (catalog in `packages/blocks/src/AGENTS.md`), so the pattern has no `Usages` page. Editing is a use of the same dialog: `RecordDialogForm` takes the record's values in `defaultValues` and the edit's title and submit label in `texts`, which replaces the schema's.
 
 ## Styling
 
@@ -87,6 +86,10 @@ Override exceptions, registered in `scripts/override-exceptions.json`:
 - The title `Input` and description `Textarea` of `RecordDialogHeadline` (the textarea classes live in `lib/variants.ts`, which the check follows): `placeholder:text-muted-foreground/60`, back to `muted-foreground` on focus. The fields are `unstyled`, so the placeholder is the only sign of an empty field and recedes until focus.
 - The key hint `Kbd` in `record-dialog.tsx`: `bg-primary-foreground/16 text-primary-foreground`, because the COSS `Kbd` pair is meant for `background` and `muted` and measured 2.69:1 (light) and 3.00:1 (dark) on the `primary` submit. Ratios in `docs/accessibility.md`, Registros de contraste (`RecordDialog`).
 
+## Record dialog blocks
+
+How a block builds on `RecordDialogForm` (schema first, generic kinds, badges, stories without `play`) is in `packages/blocks/src/AGENTS.md`, Guardrails.
+
 ## Verify
 
 ```bash
@@ -97,10 +100,10 @@ cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-dia
 cd apps/storybook && bunx vitest run --project=storybook-dark src/patterns/record-dialog
 ```
 
-Run both theme projects, one at a time: contrast differs per theme, and the key hint failed only in `storybook-dark`. The pattern has no bun tests; its interface tests are the `play` functions of `Patterns/RecordDialog`, which render only the formations of `record-dialog-layouts.tsx`, and every story runs axe with `test: 'error'`. A change to a file a block imports by path also needs the block stories under `Blocks/Application/Record Dialog`.
+Run both theme projects, one at a time: contrast differs per theme, and the key hint failed only in `storybook-dark`. The bun tests cover the schema (`lib/record-dialog-schema.test.ts`); the interface tests are the `play` functions of `Patterns/RecordDialog/Behavior`, hand-composed in `record-dialog-playground.tsx` or drawn from a schema in `record-dialog-layouts.tsx`, and every story runs axe with `test: 'error'`. A change to a file a block imports by path also needs the stories of those blocks (`packages/blocks/src/AGENTS.md`, Dependents).
 
 ## Pointers
 
 - Public API: `index.ts` and the `record-dialog` entry of `docs/architecture/public-api-exports.json`; props, defaults and their JSDoc are in `core.ts`, shown on the generated `Doc` page.
-- Docs: `Patterns/RecordDialog`, one story file (`apps/storybook/src/patterns/record-dialog/record-dialog.stories.tsx`) with the generated `Doc` page; stories that only test carry `'!dev'`.
+- Docs: `Patterns/RecordDialog` follows `docs/architecture/pattern-stories.md`: `record-dialog.stories.tsx` (Doc), `default`, `states`, `sizes`, `layouts` and `behavior.stories.tsx`; every layout is drawn by `RecordDialogForm` from a `defineRecordDialog` schema.
 - Accessibility: `docs/accessibility.md`, Registros de contraste (`RecordDialog`).

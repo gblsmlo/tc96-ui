@@ -1,0 +1,23 @@
+{
+  "block": "application/record-dialog/record-dialog-task-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RecordDialogTask1",
+      "from": "@tc96/blocks/application/record-dialog/record-dialog-task-1"
+    },
+    {
+      "id": "RecordDialogForm",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialogTask1",
+      "child": "RecordDialogForm",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-dialog-tasks-recorddialogtask1--default"
+}

@@ -18,5 +18,10 @@
     "file": "apps/storybook/src/patterns/list-view",
     "rule": "legacy-format",
     "reason": "Patterns/ListView/Behavior and Patterns/ListView/Layouts are nested !autodocs pages that follow Patterns/DataTable (docs/architecture/pattern-stories.md); they keep the filenames behavior.stories.tsx and layouts.stories.tsx until the owner folds them into list-view.stories.tsx."
+  },
+  {
+    "file": "apps/storybook/src/patterns/record-dialog",
+    "rule": "legacy-format",
+    "reason": "Patterns/RecordDialog/Behavior and Patterns/RecordDialog/Layouts are nested !autodocs pages that follow Patterns/DataTable (docs/architecture/pattern-stories.md); they keep the filenames behavior.stories.tsx and layouts.stories.tsx until the owner folds them into record-dialog.stories.tsx."
   }
 ]

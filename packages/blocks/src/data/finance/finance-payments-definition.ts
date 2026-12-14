@@ -59,13 +59,13 @@ export const financePaymentsDefinition = defineCollection({
     columns: {
       amount: financeTerms.amount,
       client: financeTerms.client,
-      date: 'Data',
+      date: financeTerms.date,
       method: financeTerms.method,
       status: financeTerms.status,
       title: 'Pagamento',
     },
     sorts: {
-      date: 'Data',
+      date: financeTerms.date,
       amount: financeTerms.amount,
       client: financeTerms.client,
     },

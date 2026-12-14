@@ -49,6 +49,7 @@ export const vocabularyIconNames = [
   'HashIcon',
   'InvoiceIcon',
   'LinkIcon',
+  'LockSimpleIcon',
   'MapPinIcon',
   'MinusIcon',
   'MoneyIcon',
@@ -271,14 +272,21 @@ export const propertyIconName = {
   phase: 'SignpostIcon',
   phone: 'PhoneIcon',
   priority: 'CellSignalHighIcon',
+  project: 'CubeIcon',
   schedule: 'CalendarBlankIcon',
   status: 'RadioButtonIcon',
   tags: 'TagIcon',
   type: 'ShapesIcon',
   video: 'VideoCameraIcon',
+  visibility: 'EyeIcon',
 } as const satisfies Record<string, VocabularyIconName>
 
 export type PropertyIconKey = keyof typeof propertyIconName
+
+export const visibilityIconName = {
+  restricted: 'LockSimpleIcon',
+  workspace: 'UsersIcon',
+} as const satisfies Record<Visibility, VocabularyIconName>
 
 export const viewSettingsIconName = {
   archive: 'ArchiveIcon',
@@ -332,7 +340,10 @@ export const attachmentTypeAppearanceData = {
 export type PropertyLabelKey =
   | 'account'
   | 'amount'
+  | 'assignees'
+  | 'availability'
   | 'balance'
+  | 'calendar'
   | 'case'
   | 'category'
   | 'charge'
@@ -344,18 +355,33 @@ export type PropertyLabelKey =
   | 'dueDate'
   | 'entryKind'
   | 'feeType'
+  | 'guests'
   | 'lawsuit'
+  | 'location'
   | 'matter'
   | 'method'
+  | 'notes'
   | 'owner'
   | 'phase'
   | 'priority'
+  | 'project'
+  | 'schedule'
   | 'stage'
+  | 'start'
   | 'status'
   | 'tags'
   | 'type'
+  | 'visibility'
 
 export type AccountRole = 'counterpart' | 'destination' | 'origin'
+
+export type Visibility = 'restricted' | 'workspace'
+
+export type EventType = 'call' | 'meeting' | 'video'
+
+export type EventAvailability = 'busy' | 'free'
+
+export type EventCalendar = 'appointments' | 'personal' | 'sales'
 
 export type ViewSettingsLabelKey =
   | 'anyValue'
@@ -471,6 +497,9 @@ export interface VocabularyLabels {
     display: (property: string) => string
     placeholder: (property: string) => string
   }
+  eventAvailability: Record<EventAvailability, string>
+  eventCalendar: Record<EventCalendar, string>
+  eventType: Record<EventType, string>
   paymentMethod: Record<PaymentMethod, string>
   priority: Record<PriorityLevel, string>
   property: Record<PropertyLabelKey, string>
@@ -481,6 +510,7 @@ export interface VocabularyLabels {
   viewSettings: Record<ViewSettingsLabelKey, string>
   viewStatus: Record<ViewStatusLabelKey, string>
   viewSwitcher: Record<ViewSwitcherLabelKey, string>
+  visibility: Record<Visibility, string>
 }
 
 export const ptBRVocabularyLabels: VocabularyLabels = {
@@ -553,6 +583,13 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     placeholder: (property) =>
       `Escolher ${property.toLocaleLowerCase('pt-BR')}`,
   },
+  eventAvailability: { busy: 'Ocupado', free: 'Livre' },
+  eventCalendar: {
+    appointments: 'Atendimentos',
+    personal: 'Pessoal',
+    sales: 'Comercial',
+  },
+  eventType: { call: 'Ligação', meeting: 'Reunião', video: 'Videochamada' },
   paymentMethod: { boleto: 'Boleto', card: 'Cartão', pix: 'Pix' },
   priority: {
     high: 'Alta',
@@ -564,7 +601,10 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
   property: {
     account: 'Conta',
     amount: 'Valor',
+    assignees: 'Responsáveis',
+    availability: 'Disponibilidade',
     balance: 'Saldo',
+    calendar: 'Agenda',
     case: 'Caso ou processo',
     category: 'Categoria',
     charge: 'Cobrança',
@@ -576,16 +616,23 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     dueDate: 'Prazo',
     entryKind: 'Tipo de lançamento',
     feeType: 'Tipo de honorário',
+    guests: 'Convidados',
     lawsuit: 'Processo',
+    location: 'Local',
     matter: 'Caso',
     method: 'Forma de pagamento',
+    notes: 'Notas',
     owner: 'Responsável',
     phase: 'Fase',
     priority: 'Prioridade',
+    project: 'Projeto',
+    schedule: 'Data',
     stage: 'Etapa',
+    start: 'Início',
     status: 'Status',
     tags: 'Tags',
     type: 'Tipo',
+    visibility: 'Visibilidade',
   },
   state: {
     active: 'Ativo',
@@ -682,6 +729,10 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     trigger: 'Visualizações',
     update: 'Atualizar {label}',
   },
+  visibility: {
+    restricted: 'Restrita',
+    workspace: 'Criador e responsável',
+  },
 }
 
 export const enVocabularyLabels: VocabularyLabels = {
@@ -753,6 +804,13 @@ export const enVocabularyLabels: VocabularyLabels = {
     display: (property) => `No ${property.toLocaleLowerCase('en')}`,
     placeholder: (property) => `Choose ${property.toLocaleLowerCase('en')}`,
   },
+  eventAvailability: { busy: 'Busy', free: 'Free' },
+  eventCalendar: {
+    appointments: 'Appointments',
+    personal: 'Personal',
+    sales: 'Sales',
+  },
+  eventType: { call: 'Call', meeting: 'Meeting', video: 'Video call' },
   paymentMethod: { boleto: 'Boleto', card: 'Card', pix: 'Pix' },
   priority: {
     high: 'High',
@@ -764,7 +822,10 @@ export const enVocabularyLabels: VocabularyLabels = {
   property: {
     account: 'Account',
     amount: 'Amount',
+    assignees: 'Assignees',
+    availability: 'Availability',
     balance: 'Balance',
+    calendar: 'Calendar',
     case: 'Case or lawsuit',
     category: 'Category',
     charge: 'Charge',
@@ -776,16 +837,23 @@ export const enVocabularyLabels: VocabularyLabels = {
     dueDate: 'Due date',
     entryKind: 'Entry type',
     feeType: 'Fee type',
+    guests: 'Guests',
     lawsuit: 'Lawsuit',
+    location: 'Location',
     matter: 'Matter',
     method: 'Payment method',
+    notes: 'Notes',
     owner: 'Owner',
     phase: 'Phase',
     priority: 'Priority',
+    project: 'Project',
+    schedule: 'Date',
     stage: 'Stage',
+    start: 'Start',
     status: 'Status',
     tags: 'Tags',
     type: 'Type',
+    visibility: 'Visibility',
   },
   state: {
     active: 'Active',
@@ -882,6 +950,10 @@ export const enVocabularyLabels: VocabularyLabels = {
     trigger: 'Views',
     update: 'Update {label}',
   },
+  visibility: {
+    restricted: 'Restricted',
+    workspace: 'Creator and assignee',
+  },
 }
 
 export const statusLabels = ptBRVocabularyLabels.status
@@ -903,3 +975,11 @@ export const emptyValueLabels = ptBRVocabularyLabels.emptyValue
 export const viewSettingsLabels = ptBRVocabularyLabels.viewSettings
 
 export const viewStatusLabels = ptBRVocabularyLabels.viewStatus
+
+export const visibilityLabels = ptBRVocabularyLabels.visibility
+
+export const eventTypeLabels = ptBRVocabularyLabels.eventType
+
+export const eventAvailabilityLabels = ptBRVocabularyLabels.eventAvailability
+
+export const eventCalendarLabels = ptBRVocabularyLabels.eventCalendar

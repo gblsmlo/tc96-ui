@@ -15,7 +15,7 @@ Import direction: `components/` → `lib/`, `@tc96/primitives/<component>`, `@tc
 
 ## Dependents
 
-- Blocks import `@tc96/patterns/collection-toolbar/view-switcher/components` (the `components/index.ts` barrel, mapped in `packages/ui/package.json` `exports`), never a component file. The collection, table and data grid switchers (`blocks/data/shared/collection/`, `table/`, `grid/`) render `ViewSwitcher` from their own `*-view-switcher-schema-ui.ts`; the collection one uses groups with and without static views, a group outside the search, the update item, builds each group's `actions` from the handlers the block receives and turns its text functions into `{label}` templates by calling them with `'{label}'`. Stories import through `@tc96/patterns`.
+- Blocks import `@tc96/patterns/collection-toolbar/view-switcher/components` (the `components/index.ts` barrel, mapped in `packages/ui/package.json` `exports`), never a component file.
 - The `collection` registry item ships this folder with the `collection-toolbar` area, through `itemAreas` in `packages/registry/src/manifest.ts`.
 
 ## Invariants

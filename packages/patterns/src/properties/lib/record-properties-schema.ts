@@ -1,3 +1,8 @@
+import {
+  emptyScheduleValue,
+  type ScheduleValue,
+} from '../display/schedule/schedule-value'
+
 export type RecordPropertyIconName = string
 
 export interface RecordPropertyAppearance {
@@ -57,10 +62,15 @@ export interface RecordTextProperty extends RecordPropertyBase {
   readonly copyable?: boolean
 }
 
+export interface RecordScheduleProperty extends RecordPropertyBase {
+  readonly kind: 'schedule'
+}
+
 export type RecordProperty =
   | RecordDateProperty
   | RecordPeopleProperty
   | RecordPersonProperty
+  | RecordScheduleProperty
   | RecordSelectProperty
   | RecordTagsProperty
   | RecordTextProperty
@@ -99,9 +109,11 @@ export type RecordPropertyValueOf<P> = P extends {
   readonly kind: 'people' | 'tags'
 }
   ? readonly RecordPropertyOptionValueOf<P>[]
-  : P extends { readonly kind: 'person' | 'select' }
-    ? RecordPropertyOptionValueOf<P> | null
-    : string | null
+  : P extends { readonly kind: 'schedule' }
+    ? ScheduleValue
+    : P extends { readonly kind: 'person' | 'select' }
+      ? RecordPropertyOptionValueOf<P> | null
+      : string | null
 
 export type RecordPropertiesValue<D> = {
   readonly [P in RecordPropertiesOf<D> as P extends {
@@ -158,13 +170,19 @@ export function isRecordPropertyList(
   return property.kind === 'people' || property.kind === 'tags'
 }
 
+function defaultRecordPropertyValue(property: RecordProperty) {
+  if (isRecordPropertyList(property)) return []
+  if (property.kind === 'schedule') return { ...emptyScheduleValue }
+  return null
+}
+
 export function defaultRecordPropertiesValue<
   S extends RecordPropertiesDefinition,
 >(schema: S): RecordPropertiesValue<S> {
   return Object.fromEntries(
     schema.properties.map((property) => [
       property.id,
-      isRecordPropertyList(property) ? [] : null,
+      defaultRecordPropertyValue(property),
     ]),
   ) as RecordPropertiesValue<S>
 }

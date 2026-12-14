@@ -25,7 +25,7 @@ export const recordPropertiesDisplayLabelsPtBr = {
     remove: 'Remover tag',
   },
   text: { copy: 'Copiar', fallback: 'Não informado' },
-} satisfies Required<RecordPropertyDisplayLabels>
+} satisfies Required<Omit<RecordPropertyDisplayLabels, 'schedule'>>
 
 export function resolveRecordPropertiesDisplayLabelsPtBr(
   labels?: RecordPropertyDisplayLabels,
