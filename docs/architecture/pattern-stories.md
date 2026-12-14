@@ -1,6 +1,6 @@
 # Pattern story structure
 
-`DataTable` is the first pattern on this model. The generated `Doc` page replaces the hand-written API Reference. The other patterns stay on one story file until they move.
+`DataTable` is the first pattern on this model, followed by `Calendar` and `Gallery`. The generated `Doc` page replaces the hand-written API Reference. The other patterns stay on one story file until they move.
 
 The sidebar order is `Doc`, `Default`, `States`, `Variants`, `Sizes`, `Layouts`, `Behavior`. The source is the `Patterns` list in `storySorts` (`apps/storybook/.storybook/main.ts`).
 
@@ -57,3 +57,4 @@ They sit in the same folder and create no page.
 
 - 2026-12-12. Decided by the owner.
 - 2026-12-12. `Default` is `<pattern>.tsx` only. `<pattern>-layouts.tsx` and `<pattern>-behavior.tsx` are separate. `Behavior` holds the tests with `play`.
+- 2026-12-14. `Gallery` moved to this model, with a shared `gallery-meta.tsx` as `Calendar` has. Block stories carry no `play`: the guarantees of a block built on `Collection` are tested in the pattern (`Patterns/Collection/Tests/PinnedRecords`, `Patterns/Gallery/Behavior`).

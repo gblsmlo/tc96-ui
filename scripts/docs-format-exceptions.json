@@ -15,6 +15,11 @@
     "reason": "Patterns/Calendar/Behavior and Patterns/Calendar/Layouts are nested !autodocs pages that follow Patterns/DataTable (docs/architecture/pattern-stories.md); they keep the filenames behavior.stories.tsx and layouts.stories.tsx until the owner folds them into calendar.stories.tsx."
   },
   {
+    "file": "apps/storybook/src/patterns/gallery",
+    "rule": "legacy-format",
+    "reason": "Patterns/Gallery/Behavior and Patterns/Gallery/Layouts are nested !autodocs pages that follow Patterns/DataTable and Patterns/Calendar (docs/architecture/pattern-stories.md, owner request of 2026-12-14); they keep the filenames behavior.stories.tsx and layouts.stories.tsx until the owner folds them into gallery.stories.tsx."
+  },
+  {
     "file": "apps/storybook/src/patterns/data-table",
     "rule": "legacy-format",
     "reason": "Patterns/DataTable/Behavior and Patterns/DataTable/Layouts are nested !autodocs pages that #831 left under the retired filenames; they keep their story ids until the owner folds them into data-table.stories.tsx."
