@@ -141,6 +141,11 @@ type WhenFields<D> =
         ? never
         : FieldsOf<NonNullable<W>>
       : never)
+  | (D extends { readonly record: { readonly stickyWhen?: infer W } }
+      ? unknown extends W
+        ? never
+        : FieldsOf<NonNullable<W>>
+      : never)
 type RecordKeys<D> =
   | StringMember<Member<D, 'record'>, 'key'>
   | StringMember<Member<D, 'record'>, 'label'>

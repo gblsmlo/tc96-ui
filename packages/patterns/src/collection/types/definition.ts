@@ -26,6 +26,8 @@ export interface CollectionRecordInput {
   readonly key: string
   readonly label: string
   readonly openWhen?: CollectionWhen
+  /** Records that pass stay under the table header while the other rows scroll; drawn by the `datatable` layout only. */
+  readonly stickyWhen?: CollectionWhen
   readonly subRecords?: {
     readonly field: string
     readonly hideable?: boolean

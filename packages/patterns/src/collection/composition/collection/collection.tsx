@@ -271,6 +271,7 @@ export function Collection<
 
   const keyField = definition.record.key
   const labelField = definition.record.label
+  const stickyWhen = definition.record.stickyWhen
   const rows = useMemo(() => [...records] as CollectionRow<D>[], [records])
 
   const runRowAction = useLatestCallback(
@@ -1128,6 +1129,9 @@ export function Collection<
                     ...tableLayout,
                     getRowCanOpen: (row) =>
                       isAllowedBy(definition.record.openWhen, row.original),
+                    getRowSticky: stickyWhen
+                      ? (record) => isAllowedBy(stickyWhen, record)
+                      : undefined,
                     getRowOpenLabel: (row) =>
                       formatCollectionText(resolved.openRecord, {
                         label: String(recordField(row.original, labelField)),
