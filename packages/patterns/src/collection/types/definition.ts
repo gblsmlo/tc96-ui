@@ -246,6 +246,7 @@ export interface CollectionDefinition {
   readonly filters?: { readonly [id: string]: CollectionFilterInput }
   readonly groupings?: { readonly [id: string]: CollectionGroupingInput }
   readonly groupLayouts?: readonly CollectionLayout[]
+  readonly filterLayouts?: readonly CollectionLayout[]
   readonly actions?: { readonly [id: string]: CollectionActionInput }
   readonly edits?: readonly string[]
   readonly events?: { readonly [name: string]: CollectionType<unknown> }

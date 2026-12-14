@@ -38,6 +38,7 @@ const drawnLayouts: Readonly<
     {
       readonly icon: string
       readonly groups: boolean
+      readonly sorts: boolean
       readonly density: boolean
       readonly subRecords: boolean
     }
@@ -47,18 +48,44 @@ const drawnLayouts: Readonly<
     density: false,
     groups: false,
     icon: 'calendar',
+    sorts: false,
     subRecords: false,
   },
-  datagrid: { density: true, groups: true, icon: 'grid', subRecords: true },
-  datatable: { density: true, groups: true, icon: 'table', subRecords: true },
+  datagrid: {
+    density: true,
+    groups: true,
+    icon: 'grid',
+    sorts: true,
+    subRecords: true,
+  },
+  datatable: {
+    density: true,
+    groups: true,
+    icon: 'table',
+    sorts: true,
+    subRecords: true,
+  },
   gallery: {
     density: false,
     groups: false,
     icon: 'gallery',
+    sorts: true,
     subRecords: false,
   },
-  kanban: { density: false, groups: true, icon: 'kanban', subRecords: true },
-  list: { density: false, groups: true, icon: 'list', subRecords: true },
+  kanban: {
+    density: false,
+    groups: true,
+    icon: 'kanban',
+    sorts: true,
+    subRecords: true,
+  },
+  list: {
+    density: false,
+    groups: true,
+    icon: 'list',
+    sorts: true,
+    subRecords: true,
+  },
 }
 
 export const collectionDensities: readonly CollectionDensity[] = [
@@ -111,6 +138,13 @@ export function groupsOnLayout(
     drawnLayouts[layout].groups &&
     (definition.groupLayouts?.includes(layout) ?? true)
   )
+}
+
+export function filtersOnLayout(
+  definition: CollectionDefinition,
+  layout: Layout,
+): boolean {
+  return definition.filterLayouts?.includes(layout) ?? true
 }
 
 export function offersGroupBy(definition: CollectionDefinition): boolean {
@@ -312,23 +346,41 @@ export function resolveCollectionSettings<const D extends CollectionDefinition>(
     sections.push({ id: 'filters', label: resolved.filters, items: filters })
   }
 
+  const sortIds: readonly string[] = [
+    collectionSettingsIds.sort,
+    collectionSettingsIds.sortDirection,
+  ]
   const drawsItem = (layout: Layout, id: string) =>
     (id !== collectionSettingsIds.groupBy || groupsOnLayout(input, layout)) &&
+    (!sortIds.includes(id) || drawnLayouts[layout].sorts) &&
     (id !== collectionSettingsIds.density || drawnLayouts[layout].density) &&
     (id !== collectionSettingsIds.subRecords || drawnLayouts[layout].subRecords)
   const overrides: ViewSettingsLayoutOverrideShape[] = modes.flatMap(
     (layout) => {
       const hidden = display.filter((item) => !drawsItem(layout, item.id))
-      return hidden.length === 0
-        ? []
-        : [
-            {
-              layout,
-              items: Object.fromEntries(
-                hidden.map((item) => [item.id, { hidden: true }]),
-              ),
-            },
-          ]
+      const shownSections = sections.filter((section) =>
+        section.id === 'display'
+          ? hidden.length < display.length
+          : section.id !== 'filters' || filtersOnLayout(input, layout),
+      )
+      if (hidden.length === 0 && shownSections.length === sections.length) {
+        return []
+      }
+      return [
+        {
+          layout,
+          ...(shownSections.length < sections.length
+            ? { sections: shownSections.map((section) => section.id) }
+            : {}),
+          ...(hidden.length > 0
+            ? {
+                items: Object.fromEntries(
+                  hidden.map((item) => [item.id, { hidden: true }]),
+                ),
+              }
+            : {}),
+        },
+      ]
     },
   )
   const initial = initialCollectionState(input) as unknown as CollectionState
