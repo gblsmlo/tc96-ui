@@ -4,17 +4,8 @@ import {
   EnvelopeSimpleIcon,
   TrayIcon,
 } from '@phosphor-icons/react'
-import { Badge } from '@tc96/primitives/badge'
-import {
-  Card,
-  CardAction,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@tc96/primitives/card'
 import type { CalendarDate } from '@tc96/core/helpers/calendar-date'
 import { formatDate } from '@tc96/core/helpers/date'
-import { emptyValueLabels, propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   CalendarEventChip,
   CalendarEventChipOpenTrigger,
@@ -42,6 +33,18 @@ import {
   ListRowTitle,
   ListRowTrailing,
 } from '@tc96/patterns'
+import { Badge } from '@tc96/primitives/badge'
+import {
+  Card,
+  CardAction,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@tc96/primitives/card'
+import {
+  emptyValueLabels,
+  propertyLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { Text } from '@tc96/primitives/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 
@@ -310,6 +313,16 @@ function PeriodControl({
   )
 }
 
+function PeriodTitle({
+  options,
+}: CollectionSlotProps<typeof scheduleView, ScheduleOptions>) {
+  return (
+    <Text aria-live="polite" size="sm" weight="medium">
+      {periodLabels[options.period]}
+    </Text>
+  )
+}
+
 function EntryCalendarChip({
   record,
   report,
@@ -339,7 +352,7 @@ export const scheduleParts = defineCollectionParts<
   icons: entriesParts.icons,
   options: { onPeriodChange: () => {}, period: 'month' },
   records: { calendar: EntryCalendarChip },
-  slots: { toolbarStart: PeriodControl },
+  slots: { toolbarCenter: PeriodControl, toolbarLeft: PeriodTitle },
 })
 
 export const entries: Entry[] = [

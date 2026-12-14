@@ -191,8 +191,8 @@ export const blockNames = [
   'dashboard-6',
   'dashboard-5',
   'documents',
-  'agenda',
-  'record-dialog-agenda-1',
+  'calendar-1',
+  'record-dialog-calendar-1',
   'record-dialog-3',
   'record-dialog-4',
   'record-dialog-note-1',
@@ -207,7 +207,7 @@ export const blockNames = [
   'record-preview-1',
   'record-preview-2',
   'record-preview-3',
-  'record-properties-agenda',
+  'record-properties-calendar',
   'record-properties-contacts',
   'record-properties-leads',
   'record-properties-legal',
@@ -375,8 +375,9 @@ export const blockSources: Record<BlockName, string> = {
   'dashboard-6': 'application/dashboard/dashboard-6',
   'dashboard-5': 'application/dashboard/dashboard-5',
   documents: 'data/documents',
-  agenda: 'data/agenda',
-  'record-dialog-agenda-1': 'application/record-dialog/record-dialog-agenda-1',
+  'calendar-1': 'data/calendar-1',
+  'record-dialog-calendar-1':
+    'application/record-dialog/record-dialog-calendar-1',
   'record-dialog-3': 'application/record-dialog/record-dialog-3',
   'record-dialog-4': 'application/record-dialog/record-dialog-4',
   'record-dialog-note-1': 'application/record-dialog/record-dialog-note-1',
@@ -391,7 +392,7 @@ export const blockSources: Record<BlockName, string> = {
   'record-preview-1': 'application/record-preview/record-preview-1',
   'record-preview-2': 'application/record-preview/record-preview-2',
   'record-preview-3': 'application/record-preview/record-preview-3',
-  'record-properties-agenda': 'application/record-properties/agenda',
+  'record-properties-calendar': 'application/record-properties/calendar',
   'record-properties-contacts': 'application/record-properties/contacts',
   'record-properties-leads': 'application/record-properties/leads',
   'record-properties-legal': 'application/record-properties/legal',
@@ -416,6 +417,7 @@ export const itemAreas: Partial<Record<ItemName, string[]>> = {
 }
 /** Items installed together with an item, because a block may not import another block. */
 export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
+  'calendar-1': ['record-dialog-calendar-1'],
   finance: ['record-dialog-finance'],
   legal: ['record-dialog-legal'],
   tasks: ['record-dialog-task-1'],

@@ -65,9 +65,9 @@
     "reason": "teamDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the priority labels are repeated; team-definition.test.ts fails when they differ from propertyLabels and defaultDataPriorityLabels."
   },
   {
-    "file": "packages/ui/src/blocks/data/agenda/agenda-definition.ts",
+    "file": "packages/ui/src/blocks/data/calendar-1/calendar-definition.ts",
     "match": "the property label",
-    "reason": "agendaDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Responsável and Vencimento labels are repeated; agenda-definition.test.ts fails when they differ from propertyLabels."
+    "reason": "calendarDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Responsável and Vencimento labels are repeated; calendar-definition.test.ts fails when they differ from propertyLabels."
   },
   {
     "file": "packages/ui/src/blocks/data/crm/crm-contacts-definition.ts",

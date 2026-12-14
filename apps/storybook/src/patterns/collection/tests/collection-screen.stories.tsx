@@ -1,9 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  enVocabularyLabels,
-  ptBRVocabularyLabels,
-} from '@tc96/primitives/lib/vocabulary'
-import {
   type CalendarDate,
   type CalendarRecordSchedule,
   type CalendarViewMode,
@@ -15,6 +11,10 @@ import {
   initialCollectionState,
   toZonedDateTime,
 } from '@tc96/patterns'
+import {
+  enVocabularyLabels,
+  ptBRVocabularyLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component'
@@ -219,6 +219,36 @@ function ReschedulingCalendar(
 
 export const Calendar: Story = {
   render: () => <ReschedulingCalendar defaultState={{ layout: 'calendar' }} />,
+}
+
+export const CalendarToolbarSlots: Story = {
+  render: () => <ReschedulingCalendar defaultState={{ layout: 'calendar' }} />,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const groups = Array.from(
+      canvasElement.querySelector('[role="toolbar"]')?.children ?? [],
+    ) as HTMLElement[]
+    await expect(groups).toHaveLength(3)
+    const [left, center, right] = groups as [
+      HTMLElement,
+      HTMLElement,
+      HTMLElement,
+    ]
+
+    await expect(left).toHaveTextContent('Mês')
+    await expect(within(left).queryByRole('group')).toBeNull()
+    await expect(
+      within(center).getByRole('group', { name: 'Período' }),
+    ).toBeInTheDocument()
+    await expect(
+      within(right).getByRole('button', { name: 'Exibição' }),
+    ).toBeInTheDocument()
+
+    await userEvent.click(
+      within(center).getByRole('button', { name: 'Semana' }),
+    )
+    await expect(left).toHaveTextContent('Semana')
+  },
 }
 
 const labels = ptBRVocabularyLabels

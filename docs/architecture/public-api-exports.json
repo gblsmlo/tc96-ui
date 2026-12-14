@@ -3482,40 +3482,40 @@
     "documentsViewTypes",
     "documentsViews"
   ],
-  "block:agenda": [
-    "Agenda",
-    "AgendaEntry",
-    "AgendaFormatters",
-    "AgendaKind",
-    "AgendaModality",
-    "AgendaPartsOptions",
-    "AgendaPeriod",
-    "AgendaPerson",
-    "AgendaProps",
-    "AgendaRecord",
-    "AgendaReschedule",
-    "AgendaSlot",
-    "AgendaWindow",
-    "agendaDefinition",
-    "agendaKinds",
-    "agendaModalities",
-    "agendaParts",
-    "agendaPeriods",
-    "agendaWindow"
+  "block:calendar-1": [
+    "Calendar1",
+    "Calendar1Props",
+    "CalendarEntry",
+    "CalendarFormatters",
+    "CalendarKind",
+    "CalendarModality",
+    "CalendarPartsOptions",
+    "CalendarPeriod",
+    "CalendarPerson",
+    "CalendarRecord",
+    "CalendarReschedule",
+    "CalendarSlot",
+    "CalendarWindow",
+    "calendarDefinition",
+    "calendarKinds",
+    "calendarModalities",
+    "calendarParts",
+    "calendarPeriods",
+    "calendarWindow"
   ],
-  "block:record-dialog-agenda-1": [
-    "AgendaRecordDialogSchema",
-    "RECORD_DIALOG_AGENDA_TIME_ZONE",
-    "RecordDialogAgenda1",
-    "RecordDialogAgenda1Props",
-    "RecordDialogAgenda1Slot",
-    "RecordDialogAgenda1Values",
-    "RecordDialogAgendaPerson",
-    "agendaRecordDialogSchema",
-    "defaultRecordDialogAgendaSlot",
-    "recordDialogAgendaDisplayLabels",
-    "recordDialogAgendaSlotFromCalendar",
-    "resolveRecordDialogAgendaDisplayLabels"
+  "block:record-dialog-calendar-1": [
+    "CalendarRecordDialogSchema",
+    "RECORD_DIALOG_CALENDAR_TIME_ZONE",
+    "RecordDialogCalendar1",
+    "RecordDialogCalendar1Props",
+    "RecordDialogCalendar1Slot",
+    "RecordDialogCalendar1Values",
+    "RecordDialogCalendarPerson",
+    "calendarRecordDialogSchema",
+    "defaultRecordDialogCalendarSlot",
+    "recordDialogCalendarDisplayLabels",
+    "recordDialogCalendarSlotFromCalendar",
+    "resolveRecordDialogCalendarDisplayLabels"
   ],
   "block:record-dialog-3": [
     "RecordDialog3",
@@ -3731,11 +3731,11 @@
     "documentDetailsRecordPreviewSchema",
     "documentRecordPreviewSchema"
   ],
-  "block:record-properties-agenda": [
-    "AgendaRecordProperties",
-    "AgendaRecordPropertiesProps",
-    "AgendaRecordPropertiesSchema",
-    "agendaRecordPropertiesSchema"
+  "block:record-properties-calendar": [
+    "CalendarRecordProperties",
+    "CalendarRecordPropertiesProps",
+    "CalendarRecordPropertiesSchema",
+    "calendarRecordPropertiesSchema"
   ],
   "block:record-properties-contacts": [
     "ContactsRecordProperties",

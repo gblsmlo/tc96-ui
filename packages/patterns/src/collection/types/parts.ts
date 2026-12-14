@@ -126,6 +126,8 @@ export type CollectionRecordRenderer<D, TOptions = undefined> = ComponentType<
 export type CollectionSlot =
   | 'beforeRecords'
   | 'footer'
+  | 'toolbarCenter'
+  | 'toolbarLeft'
   | 'toolbarEnd'
   | 'toolbarStart'
 
