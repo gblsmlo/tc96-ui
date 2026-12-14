@@ -1,5 +1,6 @@
 'use client'
 
+import { ArrowSquareOutIcon, XCircleIcon } from '@phosphor-icons/react'
 import { toZonedDateTime } from '@tc96/core/helpers/zoned-date-time'
 import { defineCollectionParts } from '@tc96/patterns/collection/parts'
 import {
@@ -8,7 +9,6 @@ import {
 } from '../shared/collection/labels'
 import { calendarDefinition } from './calendar-definition'
 import {
-  CalendarCancelCell,
   CalendarKindCell,
   CalendarLocationCell,
   CalendarModalityCell,
@@ -37,8 +37,8 @@ export const calendarParts = defineCollectionParts<
     modality: CalendarModalityCell,
     location: CalendarLocationCell,
     owner: CalendarOwnerCell,
-    actions: CalendarCancelCell,
   },
+  icons: { cancel: XCircleIcon, open: ArrowSquareOutIcon },
   // `Calendar` replaces these with its own; they only let the map stand alone.
   options: {
     anchor: today,

@@ -18,6 +18,7 @@ export const entries: CalendarEntry[] = [
   {
     allDay: false,
     end: '2026-11-18T17:00:00.000Z',
+    calendar: 'personal',
     id: 'tarefa-organizar-arquivo',
     kind: 'task',
     ownerId: 'thiago',
@@ -28,6 +29,7 @@ export const entries: CalendarEntry[] = [
     allDay: false,
     caption: 'Moinho Santa Clara Ltda.',
     end: '2026-11-23T13:00:00.000Z',
+    calendar: 'sales',
     id: 'reuniao-alinhamento',
     kind: 'appointment',
     modality: 'video',
@@ -39,6 +41,7 @@ export const entries: CalendarEntry[] = [
     allDay: false,
     completed: true,
     end: '2026-11-23T17:30:00.000Z',
+    calendar: 'personal',
     id: 'tarefa-revisar-contrato',
     kind: 'task',
     ownerId: 'rafael',
@@ -48,6 +51,7 @@ export const entries: CalendarEntry[] = [
   {
     allDay: false,
     end: '2026-11-24T19:30:00.000Z',
+    calendar: 'appointments',
     id: 'visita-jundiai',
     kind: 'appointment',
     location: 'Av. Antônio Frederico Ozanam, 1200 – Jundiaí',
@@ -59,6 +63,7 @@ export const entries: CalendarEntry[] = [
   {
     allDay: false,
     end: '2026-11-25T12:30:00.000Z',
+    calendar: 'personal',
     id: 'tarefa-pauta',
     kind: 'task',
     ownerId: 'camila',
@@ -68,6 +73,7 @@ export const entries: CalendarEntry[] = [
   {
     allDay: false,
     end: '2026-11-25T14:30:00.000Z',
+    calendar: 'personal',
     id: 'ligacao-contador',
     kind: 'appointment',
     modality: 'phone',
@@ -79,6 +85,7 @@ export const entries: CalendarEntry[] = [
     allDay: false,
     caption: 'TransVale Logística S.A.',
     end: '2026-11-25T19:00:00.000Z',
+    calendar: 'sales',
     id: 'proposta-transvale',
     kind: 'appointment',
     modality: 'video',
@@ -89,6 +96,7 @@ export const entries: CalendarEntry[] = [
   {
     allDay: false,
     end: null,
+    calendar: 'personal',
     id: 'vencimento-relatorio-horas',
     kind: 'due',
     ownerId: 'beatriz',
@@ -98,6 +106,7 @@ export const entries: CalendarEntry[] = [
   {
     allDay: true,
     end: '2026-11-27T03:00:00.000Z',
+    calendar: 'appointments',
     id: 'treinamento-atendimento',
     kind: 'appointment',
     location: 'Sala 3',
@@ -110,6 +119,7 @@ export const entries: CalendarEntry[] = [
     allDay: true,
     caption: 'Clínica Vida Plena',
     end: '2026-11-27T03:00:00.000Z',
+    calendar: 'personal',
     id: 'prazo-declaracao-anual',
     kind: 'deadline',
     ownerId: 'camila',
@@ -119,6 +129,7 @@ export const entries: CalendarEntry[] = [
   {
     allDay: false,
     end: '2026-11-27T15:00:00.000Z',
+    calendar: 'personal',
     id: 'tarefa-planilha-custos',
     kind: 'task',
     ownerId: 'thiago',
@@ -128,6 +139,7 @@ export const entries: CalendarEntry[] = [
   {
     allDay: false,
     end: '2026-11-27T17:00:00.000Z',
+    calendar: 'sales',
     id: 'almoco-parceiros',
     kind: 'appointment',
     location: 'Restaurante Figueira',
@@ -139,6 +151,7 @@ export const entries: CalendarEntry[] = [
   {
     allDay: false,
     end: null,
+    calendar: 'personal',
     id: 'vencimento-fatura-ti',
     kind: 'due',
     ownerId: 'thiago',
@@ -148,6 +161,7 @@ export const entries: CalendarEntry[] = [
   {
     allDay: true,
     end: '2026-11-28T03:00:00.000Z',
+    calendar: 'personal',
     id: 'prazo-alvara',
     kind: 'deadline',
     start: '2026-11-27T03:00:00.000Z',
@@ -156,6 +170,7 @@ export const entries: CalendarEntry[] = [
   {
     allDay: false,
     end: '2026-12-01T14:00:00.000Z',
+    calendar: 'appointments',
     id: 'planejamento-2027',
     kind: 'appointment',
     modality: 'video',

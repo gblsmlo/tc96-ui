@@ -46,6 +46,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`
 
 - Variants live in `calendarEventChipVariants`; every class is a complete string. A condition emits one class through a ternary.
 - The positioned wrapper of each time-grid item (`calendar-day-column.tsx`) is the size container `calendar-item`, which the chip's `block` variant queries: the time follows the title, and below two lines of height (2.625rem) both share one wrapping row whose second line falls outside the block, so a short item always shows its title and shows the time only when it fits.
+- Every mode fills the height its parent gives it, so switching day, week and month never changes the frame. The weekday header of the month, like the time grid's headers, sits outside its `ScrollArea` and stays put; the weeks share the rest in equal `1fr` rows and scroll only when the busiest week no longer fits. The month's scrollbar overlays the cells (no `scrollbarGutter`) because the header has no gutter of its own and would fall out of line with the columns.
 - Colors only from theme tokens; the time-grid hour lines read `var(--border)`.
 - Hover-only affordances pair `group-hover` with `group-focus-within` and `pointer-coarse:opacity-100`, because `hover:` does not fire on touch in v4.
 - The chip draws `has-focus-visible:ring-2` on the `article` because the open trigger removes the native outline.

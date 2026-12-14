@@ -352,6 +352,17 @@ describe('resolveCollectionSettings: layout tabs', () => {
     expect(idsIn('calendar')).not.toContain('groupBy')
   })
 
+  test('hides the sort in the calendar, which places records by time', () => {
+    const idsIn = (mode: 'calendar' | 'list') =>
+      resolveViewSettingsLayout(
+        schemaOf(layered),
+        mode as never,
+      ).sections.flatMap((section) => section.items.map((item) => item.id))
+    expect(idsIn('list')).toContain('sort')
+    expect(idsIn('calendar')).not.toContain('sort')
+    expect(idsIn('calendar')).not.toContain('sortDirection')
+  })
+
   test('offers in the kanban every declared grouping, movable or not', () => {
     const board = {
       ...layered,
@@ -533,6 +544,22 @@ describe('resolveCollectionSettings: group layouts', () => {
     expect(idsIn(onlyBoards, 'datatable')).not.toContain('groupBy')
     expect(idsIn(onlyBoards, 'list')).toContain('groupBy')
     expect(idsIn(onlyBoards, 'kanban')).toContain('groupBy')
+  })
+
+  test('offers the filters only on the layouts the definition lists', () => {
+    const sectionsIn = (definition: CollectionDefinition, mode: string) =>
+      resolveViewSettingsLayout(
+        schemaOf(definition),
+        mode as never,
+      ).sections.map((section) => section.id)
+    const onlyTables = {
+      ...layered,
+      filterLayouts: ['datatable', 'list'],
+    } as const satisfies CollectionDefinition
+    expect(sectionsIn(onlyTables, 'datatable')).toContain('filters')
+    expect(sectionsIn(onlyTables, 'list')).toContain('filters')
+    expect(sectionsIn(onlyTables, 'calendar')).not.toContain('filters')
+    expect(sectionsIn(layered, 'calendar')).toContain('filters')
   })
 
   test('offers it on every drawing layout by default', () => {

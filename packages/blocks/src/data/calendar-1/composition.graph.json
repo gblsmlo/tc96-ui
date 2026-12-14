@@ -15,6 +15,10 @@
       "from": "@tc96/patterns"
     },
     {
+      "id": "ListRow",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "ToggleGroup",
       "from": "@tc96/primitives/toggle-group"
     },
@@ -37,6 +41,12 @@
     {
       "parent": "Calendar1",
       "child": "CalendarEventChip",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Calendar1",
+      "child": "ListRow",
       "slot": "children",
       "cardinality": "many"
     },

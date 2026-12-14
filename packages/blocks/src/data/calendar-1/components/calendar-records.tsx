@@ -10,67 +10,66 @@ import type {
   CollectionCalendarRecordProps,
   CollectionRecordProps,
 } from '@tc96/patterns/collection/parts'
-import { statusLabels } from '@tc96/primitives/lib/vocabulary'
 import {
-  DataCollectionListField,
-  DataCollectionListRow,
-} from '../../shared/collection/data-collection-record-parts'
+  ListRow,
+  ListRowBody,
+  ListRowDescription,
+  ListRowHeader,
+  ListRowLeading,
+  ListRowOpenTrigger,
+  ListRowSelect,
+  ListRowTitle,
+  ListRowTrailing,
+} from '@tc96/patterns/list-view/components/list-row'
+import { statusLabels } from '@tc96/primitives/lib/vocabulary'
+import { DataCollectionCaption } from '../../shared/collection/data-collection-record-parts'
 import type { calendarDefinition } from '../calendar-definition'
 import { calendarChipTones } from '../lib/calendar-options'
 import type { CalendarPartsOptions } from '../types'
-import {
-  CalendarCancelCell,
-  type CalendarCellProps,
-  CalendarKindCell,
-  CalendarModalityCell,
-  CalendarOwnerCell,
-  calendarCanCancel,
-  calendarWhenOf,
-} from './calendar-cells'
+import type { CalendarCellProps } from './calendar-cells'
 
 const openLabelOf = ({ record, texts }: CalendarCellProps) =>
   texts.openRecord.replace('{label}', record.title)
 
-/** An entry as a list row: the title that opens it, when it happens, its kind, modality and owner, and Cancelar. */
+/** An entry as a list row: the select box when the definition has `selection`, the title that opens it, its caption and, once done, Concluído under it, and the `fields` the collection draws from `layouts.list`. */
 export function CalendarListRow(
   props: CollectionRecordProps<typeof calendarDefinition, CalendarPartsOptions>,
 ) {
-  const { record, report } = props
+  const { fields, onSelectedChange, record, report, selected, texts } = props
+  const caption = [
+    ...(record.caption ? [record.caption] : []),
+    ...(record.completed ? [statusLabels.done] : []),
+  ]
   return (
-    <DataCollectionListRow
-      actions={
-        calendarCanCancel(record) ? (
-          <CalendarCancelCell {...props} />
-        ) : undefined
-      }
-      caption={[
-        ...calendarWhenOf(props),
-        ...(record.caption ? [record.caption] : []),
-      ]}
-      fields={
-        <>
-          <DataCollectionListField className="w-28" columnId="kind">
-            <CalendarKindCell {...props} />
-          </DataCollectionListField>
-          <DataCollectionListField className="w-32" columnId="modality">
-            <CalendarModalityCell {...props} />
-          </DataCollectionListField>
-          <DataCollectionListField className="w-6" columnId="owner">
-            <CalendarOwnerCell {...props} avatarOnly />
-          </DataCollectionListField>
-        </>
-      }
-      mark={
-        record.completed ? (
-          <span className="shrink-0 text-muted-foreground">
-            {statusLabels.done}
-          </span>
-        ) : undefined
-      }
-      onOpen={() => report({ id: record.id, type: 'open' })}
-      openLabel={openLabelOf(props)}
-      title={record.title}
-    />
+    <ListRow interactive selected={selected}>
+      {onSelectedChange ? (
+        <ListRowLeading>
+          <ListRowSelect
+            aria-label={texts.selectRecord.replace('{label}', record.title)}
+            checked={selected}
+            onCheckedChange={(checked) => onSelectedChange(checked === true)}
+          />
+        </ListRowLeading>
+      ) : null}
+      <ListRowBody>
+        <ListRowHeader>
+          <ListRowTitle>
+            <ListRowOpenTrigger
+              aria-label={openLabelOf(props)}
+              onClick={() => report({ id: record.id, type: 'open' })}
+            >
+              {record.title}
+            </ListRowOpenTrigger>
+          </ListRowTitle>
+        </ListRowHeader>
+        {caption.length > 0 ? (
+          <ListRowDescription>
+            <DataCollectionCaption parts={caption} />
+          </ListRowDescription>
+        ) : null}
+      </ListRowBody>
+      <ListRowTrailing>{fields}</ListRowTrailing>
+    </ListRow>
   )
 }
 

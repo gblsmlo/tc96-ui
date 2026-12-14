@@ -4,7 +4,7 @@ export const CalendarCanvas: Decorator = (Story, { parameters }) =>
   parameters.calendarCanvas === false ? (
     <Story />
   ) : (
-    <div className="flex h-[44rem] w-[calc(100vw-2rem)] max-w-[1280px] flex-col">
+    <div className="flex h-[min(calc(100dvh-2rem),67.5rem)] min-h-[36rem] w-[calc(100vw-2rem)] max-w-[1280px] flex-col">
       <Story />
     </div>
   )

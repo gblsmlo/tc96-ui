@@ -1,13 +1,11 @@
 'use client'
 
-import { XCircleIcon } from '@phosphor-icons/react'
 import type { CollectionCellProps } from '@tc96/patterns/collection/parts'
-import { Button } from '@tc96/primitives/button'
-import { statusLabels } from '@tc96/primitives/lib/vocabulary'
-import {
-  DataCollectionCaption,
-  DataCollectionTitleCell,
-} from '../../shared/collection/data-collection-record-parts'
+import { ScheduleProperty } from '@tc96/patterns/properties/display/schedule/schedule-property'
+import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
+import { emptyValueLabels, statusLabels } from '@tc96/primitives/lib/vocabulary'
+import { DataCollectionTitleCell } from '../../shared/collection/data-collection-record-parts'
+import { defaultDataCollectionTimeZone } from '../../shared/collection/labels'
 import {
   DataOwner,
   DataSelect,
@@ -20,8 +18,8 @@ import {
   calendarModalities,
   calendarModalityAppearance,
 } from '../lib/calendar-options'
+import { calendarScheduleOf } from '../lib/calendar-range'
 import type {
-  CalendarEntry,
   CalendarKind,
   CalendarModality,
   CalendarPartsOptions,
@@ -31,12 +29,6 @@ export type CalendarCellProps = CollectionCellProps<
   typeof calendarDefinition,
   CalendarPartsOptions
 >
-
-export const calendarWhenOf = ({ options, record, texts }: CalendarCellProps) =>
-  options.formatters.when(record, texts.allDay)
-
-export const calendarCanCancel = (entry: CalendarEntry) =>
-  entry.kind === 'appointment' && !entry.completed
 
 /** The title with the entry's caption and, once done, Concluído under it. */
 export function CalendarTitleCell({ record }: CalendarCellProps) {
@@ -62,16 +54,29 @@ export function CalendarKindCell({ labels, record, texts }: CalendarCellProps) {
         calendarKindAppearance,
       )}
       value={record.kind}
+      variant="plain"
     />
   )
 }
 
-/** When the entry happens, in the time zone of the screen. */
-export function CalendarWhenCell(props: CalendarCellProps) {
+/** When the entry happens, as a read-only `ScheduleProperty` in the time zone of the screen. */
+export function CalendarWhenCell({
+  labels,
+  locale,
+  record,
+  timeZone,
+}: CalendarCellProps) {
   return (
-    <span className="whitespace-nowrap tabular-nums">
-      <DataCollectionCaption parts={calendarWhenOf(props)} />
-    </span>
+    <ScheduleProperty
+      ariaLabel={labels.columns.when}
+      locale={locale}
+      readOnly
+      value={calendarScheduleOf(
+        record,
+        timeZone ?? defaultDataCollectionTimeZone,
+      )}
+      variant="plain"
+    />
   )
 }
 
@@ -91,13 +96,21 @@ export function CalendarModalityCell({
         calendarModalityAppearance,
       )}
       value={record.modality}
+      variant="plain"
     />
   )
 }
 
-/** Where the entry happens, cut to one line. */
-export function CalendarLocationCell({ record }: CalendarCellProps) {
-  return <span className="block max-w-56 truncate">{record.location}</span>
+/** Where the entry happens, as a read-only `TextProperty`; Sem local without one. */
+export function CalendarLocationCell({ labels, record }: CalendarCellProps) {
+  return (
+    <TextProperty
+      ariaLabel={labels.columns.location}
+      labels={{ fallback: emptyValueLabels.display(labels.columns.location) }}
+      value={record.location ?? null}
+      variant="plain"
+    />
+  )
 }
 
 /** The owner of the entry from `options.owners`; nothing while the catalog is empty. */
@@ -119,30 +132,7 @@ export function CalendarOwnerCell({
       owners={options.owners}
       placeholder={texts.unassigned}
       value={record.ownerId ?? null}
+      variant="plain"
     />
-  )
-}
-
-/** Cancelar on an appointment not yet done; reports the `cancel` event with the entry id. */
-export function CalendarCancelCell({
-  record,
-  report,
-  texts,
-}: CalendarCellProps) {
-  if (!calendarCanCancel(record)) return null
-  return (
-    <Button
-      aria-label={texts.cancelEntry.replace('{label}', record.title)}
-      onClick={(event) => {
-        event.stopPropagation()
-        report({ event: 'cancel', payload: record.id, type: 'event' })
-      }}
-      size="sm"
-      type="button"
-      variant="ghost"
-    >
-      <XCircleIcon aria-hidden="true" />
-      {texts.cancel}
-    </Button>
   )
 }

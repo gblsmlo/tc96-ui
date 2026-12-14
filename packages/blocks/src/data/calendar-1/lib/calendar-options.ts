@@ -9,7 +9,12 @@ import {
 } from '@phosphor-icons/react'
 import type { CalendarEventChipTone } from '@tc96/patterns/calendar/composition/calendar-event-chip/calendar-event-chip'
 import type { DataOptionAppearance } from '../../shared/properties/types'
-import type { CalendarKind, CalendarModality, CalendarPeriod } from '../types'
+import type {
+  CalendarEntry,
+  CalendarKind,
+  CalendarModality,
+  CalendarPeriod,
+} from '../types'
 
 export const calendarPeriods: readonly CalendarPeriod[] = [
   'day',
@@ -54,3 +59,6 @@ export const calendarChipTones = {
   due: 'warning',
   task: 'primary',
 } as const satisfies Record<CalendarKind, NonNullable<CalendarEventChipTone>>
+
+export const calendarCanCancel = (entry: CalendarEntry) =>
+  entry.kind === 'appointment' && !entry.completed

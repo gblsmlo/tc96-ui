@@ -52,6 +52,8 @@ export interface RecordDialogCalendarProps
   onCreate: (values: RecordDialogCalendarValues) => void | Promise<void>
   /** People offered by the guests picker. */
   people: readonly RecordDialogCalendarPerson[]
+  /** Values the form opens with, such as the entry being edited; they win over the defaults and over `slot`, and are read when the dialog opens. */
+  draft?: Partial<RecordDialogCalendarFormValues>
   /** The day (an ISO instant) and the `HH:mm` window that prefill the date; read when the dialog opens. */
   slot?: RecordDialogCalendarSlot
 }

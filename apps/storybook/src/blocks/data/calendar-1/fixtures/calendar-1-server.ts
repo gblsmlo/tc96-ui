@@ -1,15 +1,19 @@
 import {
+  type RecordDialogCalendar1Props,
   type RecordDialogCalendar1Slot,
   type RecordDialogCalendar1Values,
   type RecordDialogCalendarPerson,
   recordDialogCalendarSlotFromCalendar,
 } from '@tc96/blocks/application/record-dialog/record-dialog-calendar-1'
-import type {
-  CalendarEntry,
-  CalendarModality,
-  CalendarPerson,
-  CalendarReschedule,
-  CalendarSlot,
+import {
+  type Calendar1Props,
+  type CalendarEntry,
+  type CalendarModality,
+  type CalendarPerson,
+  type CalendarReschedule,
+  type CalendarSlot,
+  calendarKinds,
+  calendarModalities,
 } from '@tc96/blocks/data/calendar-1'
 import { parseCalendarDateKey } from '@tc96/core/helpers/calendar-date'
 import { toZonedDateTime } from '@tc96/core/helpers/zoned-date-time'
@@ -98,6 +102,7 @@ export const entryFromDialog = (
   values: RecordDialogCalendar1Values,
 ): CalendarEntry => ({
   allDay: values.allDay,
+  calendar: values.calendar,
   end: values.end,
   id,
   kind: 'appointment',
@@ -107,3 +112,91 @@ export const entryFromDialog = (
   start: values.start,
   title: values.title,
 })
+
+const typeByModality: Record<
+  CalendarModality,
+  RecordDialogCalendar1Values['eventType']
+> = {
+  'in-person': 'meeting',
+  phone: 'call',
+  video: 'video',
+}
+
+export const dialogDraftOf = (
+  entry: CalendarEntry,
+): NonNullable<RecordDialogCalendar1Props['draft']> => ({
+  calendar: entry.calendar ?? 'personal',
+  eventType: entry.modality ? typeByModality[entry.modality] : 'meeting',
+  guestIds: entry.ownerId ? [entry.ownerId] : [],
+  location: entry.location ?? '',
+  title: entry.title,
+})
+
+export const entrySlotOf = (entry: CalendarEntry): CalendarSlot => ({
+  end:
+    entry.end ??
+    new Date(Date.parse(entry.start) + 60 * 60 * 1000).toISOString(),
+  start: entry.start,
+})
+
+export const entryEditedBy = (
+  entry: CalendarEntry,
+  values: RecordDialogCalendar1Values,
+): CalendarEntry => ({
+  ...entry,
+  ...entryFromDialog(entry.id, values),
+  caption: entry.caption,
+  completed: entry.completed,
+  kind: entry.kind,
+})
+
+type CalendarState = Parameters<NonNullable<Calendar1Props['onStateChange']>>[0]
+
+export type CalendarArrangement = Pick<
+  CalendarState,
+  'filters' | 'layout' | 'sort'
+>
+
+const optionRank = (options: readonly string[], value?: string | null) => {
+  const index = value ? options.indexOf(value) : -1
+  return index === -1 ? options.length : index
+}
+
+const compareBy: Record<
+  string,
+  (a: CalendarEntry, b: CalendarEntry) => number
+> = {
+  kind: (a, b) =>
+    optionRank(calendarKinds, a.kind) - optionRank(calendarKinds, b.kind),
+  modality: (a, b) =>
+    optionRank(calendarModalities, a.modality) -
+    optionRank(calendarModalities, b.modality),
+  title: (a, b) => a.title.localeCompare(b.title, 'pt-BR'),
+  when: byStart,
+}
+
+const matches = (
+  value: string | readonly string[] | undefined,
+  candidate: string,
+) => {
+  if (value === undefined || value.length === 0) return true
+  return (typeof value === 'string' ? [value] : value).includes(candidate)
+}
+
+export function arrangeEntries(
+  entries: readonly CalendarEntry[],
+  { filters, layout, sort }: CalendarArrangement,
+): CalendarEntry[] {
+  if (layout === 'calendar') return [...entries].sort(byStart)
+  const filtered = entries.filter(
+    (entry) =>
+      matches(filters.kind, entry.kind) &&
+      matches(filters.modality, entry.modality ?? 'none') &&
+      matches(filters.owner, entry.ownerId ?? 'none') &&
+      matches(filters.calendar, entry.calendar ?? 'none'),
+  )
+  const compare = sort ? compareBy[sort.id] : undefined
+  if (!sort || !compare) return filtered.sort(byStart)
+  const direction = sort.direction === 'asc' ? 1 : -1
+  return filtered.sort((a, b) => compare(a, b) * direction || byStart(a, b))
+}
