@@ -21,7 +21,8 @@ import {
   owners,
 } from './fixtures/calendar-1.ts'
 import {
-  byStart,
+  arrangeEntries,
+  type CalendarArrangement,
   calendarLatency,
   dialogDraftOf,
   dialogPeopleOf,
@@ -75,6 +76,11 @@ export const Default: Story = {
     const [loaded, setLoaded] = useState(view)
     const [slot, setSlot] = useState<CalendarSlot | 'toolbar' | null>(null)
     const [editing, setEditing] = useState<CalendarEntry | null>(null)
+    const [arrangement, setArrangement] = useState<CalendarArrangement>({
+      filters: {},
+      layout: 'calendar',
+      sort: { direction: 'asc', id: 'when' },
+    })
     const nextId = useRef(1)
     const people = useMemo(() => dialogPeopleOf(owners), [])
 
@@ -85,8 +91,9 @@ export const Default: Story = {
     }, [loaded, view])
 
     const range = calendarWindow(loaded.anchor, loaded.period, calendarTimeZone)
-    const windowEntries = entriesBetween(records, range.from, range.to).sort(
-      byStart,
+    const windowEntries = arrangeEntries(
+      entriesBetween(records, range.from, range.to),
+      arrangement,
     )
 
     return (
@@ -94,6 +101,14 @@ export const Default: Story = {
         <Calendar1
           {...args}
           anchor={view.anchor}
+          onStateChange={(next, change) => {
+            args.onStateChange?.(next, change)
+            setArrangement({
+              filters: next.filters,
+              layout: next.layout,
+              sort: next.sort,
+            })
+          }}
           onAction={async (action) => {
             args.onAction?.(action)
             if (action.type === 'create') setSlot('toolbar')

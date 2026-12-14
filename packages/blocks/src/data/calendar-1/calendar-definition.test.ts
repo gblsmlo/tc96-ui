@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import {
+  eventCalendarLabels,
   propertyIcons,
   propertyLabels,
   viewSettingsIcons,
@@ -28,6 +29,9 @@ describe('calendarDefinition', () => {
     expect<string>(calendarDefinition.labels.groupings.calendar).toBe(
       propertyLabels.calendar,
     )
+    expect<Record<string, string>>(
+      calendarDefinition.labels.options.calendar,
+    ).toEqual(eventCalendarLabels)
   })
 
   it('names only icons the vocabulary resolves', () => {

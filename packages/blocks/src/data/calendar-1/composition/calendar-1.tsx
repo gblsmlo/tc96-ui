@@ -176,6 +176,7 @@ export function Calendar1<
       owners: owners
         .filter(({ id }) => rows.some((row) => row.ownerId === id))
         .map(({ id, label }) => ({ id, label })),
+      people: owners.map(({ id, label }) => ({ id, label })),
       calendars: eventCalendars
         .filter((calendar) => rows.some((row) => row.calendar === calendar))
         .map((id) => ({ id, label: eventCalendarLabels[id] })),

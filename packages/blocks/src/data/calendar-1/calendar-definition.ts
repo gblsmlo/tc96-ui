@@ -4,6 +4,25 @@ import {
 } from '@tc96/patterns/collection/core'
 import type { CalendarRecord, CalendarReschedule, CalendarSlot } from './types'
 
+const kindLabels = {
+  appointment: 'Compromisso',
+  deadline: 'Prazo',
+  due: 'Vencimento',
+  task: 'Tarefa',
+} as const
+
+const modalityLabels = {
+  'in-person': 'Presencial',
+  phone: 'Telefone',
+  video: 'Videochamada',
+} as const
+
+const calendarLabels = {
+  appointments: 'Atendimentos',
+  personal: 'Pessoal',
+  sales: 'Comercial',
+} as const
+
 export const calendarDefinition = defineCollection({
   key: 'calendar',
   record: {
@@ -56,6 +75,17 @@ export const calendarDefinition = defineCollection({
       icon: 'user',
     },
   ],
+  sorts: ['when', 'title', 'modality', 'kind'],
+  filters: {
+    kind: { options: ['appointment', 'deadline', 'due', 'task'], icon: 'type' },
+    modality: { options: ['in-person', 'phone', 'video'], icon: 'meeting' },
+    owner: { options: 'people', icon: 'user' },
+    calendar: {
+      options: ['appointments', 'personal', 'sales'],
+      icon: 'calendar',
+    },
+  },
+  filterLayouts: ['list', 'datatable'],
   groupings: {
     day: { field: 'day', options: 'days' },
     kind: { field: 'kind', options: 'kinds' },
@@ -81,6 +111,7 @@ export const calendarDefinition = defineCollection({
   savePreference: true,
   defaults: {
     groupBy: 'day',
+    sort: { id: 'when', direction: 'asc' },
     visibleColumns: ['title', 'modality', 'when', 'location'],
   },
   labels: {
@@ -91,6 +122,29 @@ export const calendarDefinition = defineCollection({
       location: 'Local',
       kind: 'Tipo',
       owner: 'Responsável',
+    },
+    sorts: {
+      when: 'Quando',
+      title: 'Título',
+      modality: 'Modalidade',
+      kind: 'Tipo',
+    },
+    filters: {
+      kind: 'Tipo',
+      modality: 'Modalidade',
+      owner: 'Responsável',
+      calendar: 'Agenda',
+    },
+    options: {
+      kind: kindLabels,
+      modality: modalityLabels,
+      calendar: calendarLabels,
+    },
+    anyValue: {
+      kind: 'Todos',
+      modality: 'Todas',
+      owner: 'Todos',
+      calendar: 'Todas',
     },
     actions: { open: 'Abrir', cancel: 'Cancelar' },
     groupings: {
@@ -110,18 +164,9 @@ export const calendarDefinition = defineCollection({
     emptyGroup: 'Nada neste grupo.',
     entryName: '{kind}: {label}',
     errorTitle: 'Não foi possível carregar a agenda',
-    kinds: {
-      appointment: 'Compromisso',
-      deadline: 'Prazo',
-      due: 'Vencimento',
-      task: 'Tarefa',
-    },
+    kinds: kindLabels,
     loading: 'Carregando compromissos',
-    modalities: {
-      'in-person': 'Presencial',
-      phone: 'Telefone',
-      video: 'Videochamada',
-    },
+    modalities: modalityLabels,
     next: 'Próximo período',
     openRecord: 'Abrir detalhes: {label}',
     period: 'Período',
