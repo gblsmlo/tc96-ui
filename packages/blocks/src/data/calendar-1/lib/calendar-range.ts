@@ -10,7 +10,9 @@ import {
   fromZonedDateTime,
   toZonedDateTime,
 } from '@tc96/core/helpers/zoned-date-time'
+import type { ScheduleValue } from '@tc96/patterns/properties/display/schedule/schedule-value'
 import type {
+  CalendarEntry,
   CalendarFormatters,
   CalendarPeriod,
   CalendarWindow,
@@ -109,5 +111,26 @@ export function createCalendarFormatters(
           : formatDate(start, 'dayTime', zoned),
       ]
     },
+  }
+}
+
+const clockOf = (minutes: number) =>
+  `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`
+
+/** The entry as the value of a `ScheduleProperty`: its first day and, unless it is all day, its start and end time in `timeZone`. */
+export function calendarScheduleOf(
+  entry: CalendarEntry,
+  timeZone: string,
+): ScheduleValue {
+  const start = toZonedDateTime(new Date(entry.start), timeZone)
+  const end = entry.end ? toZonedDateTime(new Date(entry.end), timeZone) : null
+  return {
+    allDay: entry.allDay,
+    endTime: entry.allDay || !end ? '' : clockOf(end.minutes),
+    frequency: null,
+    from: new Date(start.date.year, start.date.month - 1, start.date.day),
+    reminders: [],
+    startTime: entry.allDay ? '' : clockOf(start.minutes),
+    until: null,
   }
 }

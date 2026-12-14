@@ -18,6 +18,10 @@ import type {
   CollectionParts,
   CollectionProps,
 } from '@tc96/patterns/collection/parts'
+import {
+  type EventCalendar,
+  eventCalendarLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { type ReactNode, useMemo, useState } from 'react'
 import {
   defaultDataCollectionLocale,
@@ -27,7 +31,9 @@ import { useControllable } from '../../shared/collection/use-controllable'
 import { calendarDefinition } from '../calendar-definition'
 import { calendarParts } from '../calendar-parts'
 import {
+  calendarCanCancel,
   calendarKinds,
+  calendarModalities,
   calendarReschedulableKinds,
 } from '../lib/calendar-options'
 import {
@@ -71,9 +77,19 @@ export type Calendar1Props<
 }
 
 const noOwners: readonly CalendarPerson[] = []
+
+const calendarGroupings = {
+  day: { catalog: 'days', field: 'day' },
+  kind: { catalog: 'kinds', field: 'kind' },
+  modality: { catalog: 'modalities', field: 'modality' },
+  owner: { catalog: 'owners', field: 'ownerId' },
+  calendar: { catalog: 'calendars', field: 'calendar' },
+} as const
+
+const eventCalendars = Object.keys(eventCalendarLabels) as EventCalendar[]
 const noRows: readonly CalendarRecord[] = []
 
-/** Calendar window of a person or a team: appointments, tasks, due dates and deadlines as Calendário (Dia, Semana or Mês), Lista or Tabela, built on `Collection` with `calendarDefinition` and `calendarParts` by default. The period and its anchor stay with the consumer; a drag reports the `reschedule` event, Cancelar the `cancel` event and a click on an empty slot the `createAt` event. Controlled: it never fetches, filters or pages `records`. */
+/** Calendar window of a person or a team: appointments, tasks, due dates and deadlines as Calendário (Dia, Semana or Mês), Lista or Tabela, built on `Collection` with `calendarDefinition` and `calendarParts` by default. The period and its anchor stay with the consumer; a drag reports the `reschedule` event, in the selection bar of Lista and Tabela Abrir runs the `open` action on one selected entry and Cancelar the `cancel` action on the selected appointments not yet done, and a click on an empty slot the `createAt` event. Controlled: it never fetches, filters or pages `records`. */
 export function Calendar1<
   const D extends CollectionDefinition = typeof calendarDefinition,
 >(props: Calendar1Props<D>): ReactNode {
@@ -136,7 +152,11 @@ export function Calendar1<
     () =>
       records.map((entry) => {
         const day = formatters.dayKeyOf(entry.start)
-        return { ...entry, day: day < firstDayKey ? firstDayKey : day }
+        return {
+          ...entry,
+          cancelable: calendarCanCancel(entry),
+          day: day < firstDayKey ? firstDayKey : day,
+        }
       }),
     [firstDayKey, formatters, records],
   )
@@ -150,14 +170,26 @@ export function Calendar1<
       kinds: calendarKinds
         .filter((kind) => rows.some((row) => row.kind === kind))
         .map((id) => ({ id, label: texts.kinds[id] })),
+      modalities: calendarModalities
+        .filter((modality) => rows.some((row) => row.modality === modality))
+        .map((id) => ({ id, label: texts.modalities[id] })),
+      owners: owners
+        .filter(({ id }) => rows.some((row) => row.ownerId === id))
+        .map(({ id, label }) => ({ id, label })),
+      calendars: eventCalendars
+        .filter((calendar) => rows.some((row) => row.calendar === calendar))
+        .map((id) => ({ id, label: eventCalendarLabels[id] })),
     }),
-    [anchorDate, catalogs, formatters, rows, texts],
+    [anchorDate, catalogs, formatters, owners, rows, texts],
   )
   const orderedRows = useMemo(() => {
     if (layout !== 'datatable' || groupBy === null) return rows
-    const options = groupBy === 'day' ? groupCatalogs.days : groupCatalogs.kinds
-    const rank = new Map(options.map(({ id }, index) => [id, index]))
-    const rankOf = (row: CalendarRecord) => rank.get(row[groupBy]) ?? rank.size
+    const grouping = calendarGroupings[groupBy]
+    const rank = new Map(
+      groupCatalogs[grouping.catalog].map(({ id }, index) => [id, index]),
+    )
+    const rankOf = (row: CalendarRecord) =>
+      rank.get(row[grouping.field] ?? '') ?? rank.size
     return [...rows].sort((a, b) => rankOf(a) - rankOf(b))
   }, [groupBy, groupCatalogs, layout, rows])
 

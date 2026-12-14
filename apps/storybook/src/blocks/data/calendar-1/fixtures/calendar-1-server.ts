@@ -1,4 +1,5 @@
 import {
+  type RecordDialogCalendar1Props,
   type RecordDialogCalendar1Slot,
   type RecordDialogCalendar1Values,
   type RecordDialogCalendarPerson,
@@ -98,6 +99,7 @@ export const entryFromDialog = (
   values: RecordDialogCalendar1Values,
 ): CalendarEntry => ({
   allDay: values.allDay,
+  calendar: values.calendar,
   end: values.end,
   id,
   kind: 'appointment',
@@ -106,4 +108,41 @@ export const entryFromDialog = (
   ownerId: values.guestIds[0] ?? null,
   start: values.start,
   title: values.title,
+})
+
+const typeByModality: Record<
+  CalendarModality,
+  RecordDialogCalendar1Values['eventType']
+> = {
+  'in-person': 'meeting',
+  phone: 'call',
+  video: 'video',
+}
+
+export const dialogDraftOf = (
+  entry: CalendarEntry,
+): NonNullable<RecordDialogCalendar1Props['draft']> => ({
+  calendar: entry.calendar ?? 'personal',
+  eventType: entry.modality ? typeByModality[entry.modality] : 'meeting',
+  guestIds: entry.ownerId ? [entry.ownerId] : [],
+  location: entry.location ?? '',
+  title: entry.title,
+})
+
+export const entrySlotOf = (entry: CalendarEntry): CalendarSlot => ({
+  end:
+    entry.end ??
+    new Date(Date.parse(entry.start) + 60 * 60 * 1000).toISOString(),
+  start: entry.start,
+})
+
+export const entryEditedBy = (
+  entry: CalendarEntry,
+  values: RecordDialogCalendar1Values,
+): CalendarEntry => ({
+  ...entry,
+  ...entryFromDialog(entry.id, values),
+  caption: entry.caption,
+  completed: entry.completed,
+  kind: entry.kind,
 })

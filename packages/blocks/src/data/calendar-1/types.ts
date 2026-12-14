@@ -1,4 +1,5 @@
 import type { CalendarDate } from '@tc96/core/helpers/calendar-date'
+import type { EventCalendar } from '@tc96/core/vocabulary'
 import type { CollectionCalendarViewProps } from '@tc96/patterns/collection/composition/collection-layout-outlet'
 import type { DataCollectionPerson } from '../shared/collection/types'
 
@@ -12,6 +13,8 @@ export type CalendarPerson = DataCollectionPerson
 
 export interface CalendarEntry {
   allDay: boolean
+  /** The calendar the entry belongs to: Pessoal, Atendimentos or Vendas. */
+  calendar?: EventCalendar | null
   caption?: string | null
   completed?: boolean
   end: string | null
@@ -26,6 +29,8 @@ export interface CalendarEntry {
 
 /** An entry as the collection draws it: `day` is the key (`YYYY-MM-DD`) of the day the list and the table group it under, never before the first day of the period. */
 export interface CalendarRecord extends CalendarEntry {
+  /** An appointment not yet done: the only entry Cancelar acts on. */
+  cancelable: boolean
   day: string
 }
 

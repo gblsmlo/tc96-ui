@@ -16,9 +16,10 @@ import {
 import { calendarRecordDialogSchema } from '../shared/calendar-schema-ui'
 import type { RecordDialogCalendarProps } from '../shared/calendar-types'
 
-/** The create dialog of a calendar event with one labeled row per property: `RecordDialogForm` in its row layout, drawn from `calendarRecordDialogSchema` (`shared/calendar-schema-ui.ts`, the file to edit), each value a `badge` with the property icon inside it. Date (day, time window, repeat and reminders), Tipo, Local and Convidados show first; the menu adds Agenda and Disponibilidade. Labels and icons come from the vocabulary; texts are pt-BR. It never saves and never fetches: `onCreate` receives the values with the day and time window already turned into ISO `start` and `end`, and a missing time or an end before the start shows its message in the dialog instead of calling it. */
+/** The create dialog of a calendar event with one labeled row per property: `RecordDialogForm` in its row layout, drawn from `calendarRecordDialogSchema` (`shared/calendar-schema-ui.ts`, the file to edit), each value a `badge` with the property icon inside it. Date (day, time window, repeat and reminders), Tipo, Local and Convidados show first; the menu adds Agenda and Disponibilidade. Labels and icons come from the vocabulary; texts are pt-BR. For an edit, `draft` fills the form with the entry and `texts` renames the title and hides Criar outro (`createMore: ''`). It never saves and never fetches: `onCreate` receives the values with the day and time window already turned into ISO `start` and `end`, and a missing time or an end before the start shows its message in the dialog instead of calling it. */
 export function RecordDialogCalendar1({
   displayLabels,
+  draft,
   locale = 'pt-BR',
   onCreate,
   people,
@@ -27,7 +28,7 @@ export function RecordDialogCalendar1({
   titleAncestor = 'Agenda',
   ...props
 }: Readonly<RecordDialogCalendarProps>) {
-  const defaultValues = useMemo(
+  const defaults = useMemo(
     () => ({
       availability: 'busy' as const,
       calendar: 'personal' as const,
@@ -40,7 +41,7 @@ export function RecordDialogCalendar1({
   return (
     <RecordDialogForm
       {...props}
-      defaultValues={defaultValues}
+      defaultValues={{ ...defaults, ...draft }}
       displayLabels={resolveRecordDialogCalendarDisplayLabels(displayLabels)}
       layout="row"
       locale={locale}
@@ -61,11 +62,11 @@ export function RecordDialogCalendar1({
         }
         await onCreate({
           allDay: schedule.allDay,
-          availability: values.availability ?? defaultValues.availability,
-          calendar: values.calendar ?? defaultValues.calendar,
+          availability: values.availability ?? defaults.availability,
+          calendar: values.calendar ?? defaults.calendar,
           description: values.description,
           end: window.end,
-          eventType: values.eventType ?? defaultValues.eventType,
+          eventType: values.eventType ?? defaults.eventType,
           frequency: schedule.frequency,
           guestIds: values.guestIds,
           location: (values.location ?? '').trim(),

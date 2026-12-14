@@ -23,9 +23,12 @@ import {
 import {
   byStart,
   calendarLatency,
+  dialogDraftOf,
   dialogPeopleOf,
   dialogSlotOf,
+  entryEditedBy,
   entryFromDialog,
+  entrySlotOf,
   rescheduleRefusal,
   wait,
 } from './fixtures/calendar-1-server.ts'
@@ -71,6 +74,7 @@ export const Default: Story = {
     })
     const [loaded, setLoaded] = useState(view)
     const [slot, setSlot] = useState<CalendarSlot | 'toolbar' | null>(null)
+    const [editing, setEditing] = useState<CalendarEntry | null>(null)
     const nextId = useRef(1)
     const people = useMemo(() => dialogPeopleOf(owners), [])
 
@@ -93,26 +97,34 @@ export const Default: Story = {
           onAction={async (action) => {
             args.onAction?.(action)
             if (action.type === 'create') setSlot('toolbar')
-            if (action.type !== 'event') return
-            if (action.event === 'createAt') setSlot(action.payload)
-            if (action.event === 'cancel') {
-              const entry = records.find(({ id }) => id === action.payload)
-              if (!entry) return
-              setRecords((current) =>
-                current.filter(({ id }) => id !== entry.id),
-              )
+            if (action.type === 'run' && action.action === 'open') {
+              const entry = records.find(({ id }) => id === action.ids?.[0])
+              if (entry) setEditing(entry)
+              return
+            }
+            if (action.type === 'run' && action.action === 'cancel') {
+              const ids = new Set(action.ids)
+              const canceled = records.filter(({ id }) => ids.has(id))
+              if (canceled.length === 0) return
+              setRecords((current) => current.filter(({ id }) => !ids.has(id)))
               const toastId = toastManager.add({
                 actionProps: {
                   children: 'Desfazer',
                   onClick: () => {
-                    setRecords((current) => [...current, entry])
+                    setRecords((current) => [...current, ...canceled])
                     toastManager.close(toastId)
                   },
                 },
-                description: entry.title,
-                title: 'Compromisso cancelado',
+                description: canceled.map(({ title }) => title).join(', '),
+                title:
+                  canceled.length === 1
+                    ? 'Compromisso cancelado'
+                    : `${canceled.length} compromissos cancelados`,
               })
+              return
             }
+            if (action.type !== 'event') return
+            if (action.event === 'createAt') setSlot(action.payload)
             if (action.event !== 'reschedule') return
             const change = action.payload
             await wait(calendarLatency.save)
@@ -173,6 +185,34 @@ export const Default: Story = {
             view.anchor,
             calendarTimeZone,
           )}
+          timeZone={calendarTimeZone}
+        />
+        <RecordDialogCalendar1
+          draft={editing ? dialogDraftOf(editing) : undefined}
+          key={editing?.id ?? 'closed'}
+          onCreate={async (values) => {
+            if (!editing) return
+            await wait(calendarLatency.save)
+            const entry = entryEditedBy(editing, values)
+            setRecords((current) =>
+              current.map((item) => (item.id === entry.id ? entry : item)),
+            )
+            toastManager.add({
+              description: entry.title,
+              title: 'Compromisso atualizado',
+            })
+          }}
+          onOpenChange={(open) => {
+            if (!open) setEditing(null)
+          }}
+          open={editing !== null}
+          people={people}
+          slot={dialogSlotOf(
+            editing ? entrySlotOf(editing) : undefined,
+            view.anchor,
+            calendarTimeZone,
+          )}
+          texts={{ createMore: '', title: 'Editar compromisso' }}
           timeZone={calendarTimeZone}
         />
       </ToastProvider>
@@ -322,7 +362,10 @@ export const CancelOffersUndo: Story = {
     const canvas = within(canvasElement)
     const title = 'Ligação com o contador'
     await userEvent.click(
-      await canvas.findByRole('button', { name: `Cancelar ${title}` }),
+      await canvas.findByRole('checkbox', { name: new RegExp(title) }),
+    )
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Cancelar' }),
     )
     await waitFor(() => expect(canvas.queryByText(title)).toBeNull())
     await expect(

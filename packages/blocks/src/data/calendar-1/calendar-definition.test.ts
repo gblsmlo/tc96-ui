@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
+import {
+  propertyIcons,
+  propertyLabels,
+  viewSettingsIcons,
+} from '@tc96/primitives/lib/vocabulary'
 import { calendarDefinition } from './calendar-definition'
 
 describe('calendarDefinition', () => {
@@ -21,5 +25,15 @@ describe('calendarDefinition', () => {
       propertyLabels.dueDate,
     )
     expect<string>(calendarDefinition.texts.kinds.due).toBe(propertyLabels.due)
+    expect<string>(calendarDefinition.labels.groupings.calendar).toBe(
+      propertyLabels.calendar,
+    )
+  })
+
+  it('names only icons the vocabulary resolves', () => {
+    const known = Object.keys({ ...propertyIcons, ...viewSettingsIcons })
+    for (const column of calendarDefinition.columns) {
+      if ('icon' in column) expect(known).toContain(column.icon)
+    }
   })
 })
