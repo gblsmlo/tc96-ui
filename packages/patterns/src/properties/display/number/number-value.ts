@@ -1,3 +1,5 @@
+import { formatAmount } from '@tc96/core/helpers/format'
+
 function separatorsOf(locale: string | undefined) {
   const parts = new Intl.NumberFormat(locale).formatToParts(1234567.5)
   return {
@@ -28,4 +30,8 @@ export function parseNumberPropertyValue(
   const fraction = (match[2] ?? '').padEnd(fractionDigits, '0')
   const value = Number(`${integer}${fraction}`)
   return Number.isSafeInteger(value) ? value : Number.NaN
+}
+
+export function moneyPlaceholder(currency: string, locale?: string): string {
+  return formatAmount(0, { currency, locale })
 }

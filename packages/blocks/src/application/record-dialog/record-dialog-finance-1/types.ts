@@ -13,15 +13,15 @@ import type {
 
 export type RecordDialogFinance1Props<
   S extends RecordDialogDefinition = FinanceEntryRecordDialogSchema,
-> = Omit<FinanceRecordDialogBaseProps<S>, 'validate'> & {
-  /** Accounts with their type: a credit card is never offered where money comes in (a receita, the origin of a transfer), and the default account, never a card, starts selected. */
+> = FinanceRecordDialogBaseProps<S> & {
+  /** Accounts with their type: a credit card is never offered where money comes in (a receita), and the default account, never a card, starts selected. */
   accounts: readonly FinanceRecordDialogAccount[]
   /** Categories with their direction: a receita offers the income ones, a despesa the expense ones, and a single match starts selected. */
   categories: readonly FinanceRecordDialogCategoryOption[]
   /** The product: `lawtech` adds Contrato, Tipo de honorário, Caso ou processo and Centro de custo; with `type` it picks the schema. */
   category: FinanceRecordDialogEntryCategory
-  /** The entry the dialog creates: a receita, a despesa or a transferência between two accounts. */
-  type: FinanceRecordDialogEntryType
+  /** The entry the dialog creates: a receita or a despesa. */
+  type: Exclude<FinanceRecordDialogEntryType, 'transfer'>
 }
 
 export type RecordDialogFinance1Values<

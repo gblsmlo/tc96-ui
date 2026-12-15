@@ -2,6 +2,21 @@ import { financeRecordDialogMessages } from './finance-labels'
 
 type FinanceRecordValues = Readonly<Record<string, unknown>>
 
+type FinanceRecordRule<V> = (
+  values: V,
+) => Readonly<Partial<Record<string, string>>> | null | undefined
+
+export function withFinanceRule<V>(
+  rule: FinanceRecordRule<V> | undefined,
+  consumer: FinanceRecordRule<V> | undefined,
+): FinanceRecordRule<V> | undefined {
+  if (!rule || !consumer) return rule ?? consumer
+  return (values) => {
+    const messages = { ...rule(values), ...consumer(values) }
+    return Object.keys(messages).length > 0 ? messages : null
+  }
+}
+
 const isFilled = (value: unknown) =>
   value !== null &&
   value !== undefined &&

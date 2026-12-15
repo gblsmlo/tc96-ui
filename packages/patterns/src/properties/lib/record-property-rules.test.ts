@@ -44,6 +44,8 @@ describe('record property rules', () => {
   test('switches the label with its condition', () => {
     expect(recordPropertyLabel(dueOn, { installments: 1 })).toBe('Due')
     expect(recordPropertyLabel(dueOn, { installments: 3 })).toBe('First due')
+    expect(recordPropertyLabel(dueOn, { installments: '1' })).toBe('Due')
+    expect(recordPropertyLabel(dueOn, { installments: '3' })).toBe('First due')
   })
 
   test('reports required, range, pattern, invalid and future values', () => {

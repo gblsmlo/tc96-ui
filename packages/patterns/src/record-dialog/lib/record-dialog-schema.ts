@@ -21,11 +21,21 @@ export interface RecordDialogTextField {
 }
 
 export interface RecordDialogTitleField extends RecordDialogTextField {
+  readonly kind?: 'text'
+  readonly required?: boolean
+}
+
+export interface RecordDialogMoneyTitleField extends RecordDialogTextField {
+  readonly kind: 'money'
+  readonly id: string
+  readonly currency?: string
+  readonly min?: number
+  readonly max?: number
   readonly required?: boolean
 }
 
 export interface RecordDialogHeadlineFields {
-  readonly title: RecordDialogTitleField
+  readonly title: RecordDialogMoneyTitleField | RecordDialogTitleField
   readonly description?: RecordDialogTextField
 }
 
@@ -72,16 +82,29 @@ export type RecordDialogSchema<
   D extends RecordDialogDefinition = RecordDialogDefinition,
 > = D & { readonly [recordDialogSchemaBrand]?: true }
 
-export interface RecordDialogHeadlineValue {
+export type RecordDialogHeadlineValue = {
   readonly title: string
   readonly description: string
 }
 
-type RecordDialogHeadlineValueOf<D> = D extends {
-  readonly headline: RecordDialogHeadlineFields
+type RecordDialogDescriptionValueOf<D> = D extends {
+  readonly headline: { readonly description: RecordDialogTextField }
 }
-  ? RecordDialogHeadlineValue
+  ? { readonly description: string }
   : Record<never, never>
+
+type RecordDialogHeadlineValueOf<D> = D extends {
+  readonly headline: {
+    readonly title: {
+      readonly kind: 'money'
+      readonly id: infer Id extends string
+    }
+  }
+}
+  ? { readonly [K in Id]: number | null } & RecordDialogDescriptionValueOf<D>
+  : D extends { readonly headline: RecordDialogHeadlineFields }
+    ? RecordDialogHeadlineValue
+    : Record<never, never>
 
 export type RecordDialogValue<D> = RecordDialogHeadlineValueOf<D> &
   RecordPropertiesValue<D>
@@ -143,9 +166,20 @@ function validate(schema: RecordDialogDefinition) {
     fail('properties outside defaults need texts.moreProperties')
   }
   if (schema.groups) validateGroups(schema, schema.groups)
+  const title = schema.headline?.title
+  const amountId = title?.kind === 'money' ? title.id : null
+  if (
+    amountId !== null &&
+    (headlineFields as readonly string[]).includes(amountId)
+  ) {
+    fail(`the money title "${amountId}" is a headline field`)
+  }
   for (const property of schema.properties) {
     if ((headlineFields as readonly string[]).includes(property.id)) {
       fail(`"${property.id}" is a headline field`)
+    }
+    if (property.id === amountId) {
+      fail(`"${property.id}" is the money title`)
     }
   }
   try {
@@ -179,8 +213,35 @@ export function defaultRecordDialogValue<D extends RecordDialogDefinition>(
 ): RecordDialogValue<D> {
   return {
     ...defaultRecordPropertiesValue({ properties: schema.properties }),
-    ...(schema.headline ? { description: '', title: '' } : {}),
+    ...(schema.headline ? headlineDefaults(schema.headline) : {}),
   } as RecordDialogValue<D>
+}
+
+function headlineDefaults(
+  headline: RecordDialogHeadlineFields,
+): Record<string, string | null> {
+  if (headline.title.kind !== 'money') return { description: '', title: '' }
+  return {
+    [headline.title.id]: null,
+    ...(headline.description ? { description: '' } : {}),
+  }
+}
+
+export function recordDialogTitleProperty(
+  headline: RecordDialogHeadlineFields | undefined,
+): RecordDialogProperty | null {
+  const title = headline?.title
+  if (title?.kind !== 'money') return null
+  return {
+    currency: title.currency,
+    id: title.id,
+    kind: 'money',
+    label: title.label,
+    max: title.max,
+    min: title.min,
+    placeholder: title.placeholder,
+    required: title.required,
+  }
 }
 
 export function visibleRecordDialogProperties(

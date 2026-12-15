@@ -11,14 +11,15 @@ import { financeClientMoneyRecordDialogSchemas } from './finance-client-money-sc
 import {
   financeEntryRecordDialogSchemas,
   financeLawtechIncomeRecordDialogSchema,
-  financeTransferRecordDialogSchema,
 } from './finance-entries-schema-ui'
 import { financePaymentRecordDialogSchemas } from './finance-payments-schema-ui'
 import {
   validateFinanceIncomeAnchor,
   validateFinanceTransfer,
+  withFinanceRule,
 } from './finance-rules'
 import { financeStatementAdjustmentRecordDialogSchema } from './finance-statement-adjustments-schema-ui'
+import { financeTransferRecordDialogSchema } from './finance-transfers-schema-ui'
 
 const schemas: readonly RecordDialogDefinition[] = [
   ...Object.values(financeEntryRecordDialogSchemas.lawtech),
@@ -28,6 +29,7 @@ const schemas: readonly RecordDialogDefinition[] = [
   ...Object.values(financeClientMoneyRecordDialogSchemas),
   ...Object.values(financePaymentRecordDialogSchemas),
   financeStatementAdjustmentRecordDialogSchema,
+  financeTransferRecordDialogSchema,
 ]
 
 const today = '2026-11-30'
@@ -67,24 +69,24 @@ describe('finance schemas', () => {
     }
   })
 
-  it('refuses an amount of zero and more than 120 installments', () => {
+  it('refuses an amount of zero and picks Parcelas from À vista to 120x', () => {
     const schema = financeLawtechIncomeRecordDialogSchema
-    const issues = recordPropertyIssues(schema.properties, {
-      amountCents: 0,
-      installments: 121,
-    })
-    expect(issues.amountCents).toBe('range')
-    expect(issues.installments).toBe('range')
     expect(
-      recordPropertyIssues(schema.properties, { installments: 120 })
-        .installments,
-    ).toBeUndefined()
+      recordPropertyIssues(schema.properties, { amountCents: 0 }).amountCents,
+    ).toBe('range')
+    const installments = propertyOf(schema, 'installments')
+    expect(installments.kind).toBe('select')
+    const options =
+      'options' in installments ? (installments.options ?? []) : []
+    expect(options[0]).toEqual({ label: 'À vista', value: '1' })
+    expect(options[1]).toEqual({ label: '2x', value: '2' })
+    expect(options.at(-1)).toEqual({ label: '120x', value: '120' })
   })
 
   it('names the due date 1º vencimento above one installment', () => {
     const dueOn = propertyOf(financeLawtechIncomeRecordDialogSchema, 'dueOn')
-    expect(recordPropertyLabel(dueOn, { installments: 1 })).toBe('Vencimento')
-    expect(recordPropertyLabel(dueOn, { installments: 2 })).toBe(
+    expect(recordPropertyLabel(dueOn, { installments: '1' })).toBe('Vencimento')
+    expect(recordPropertyLabel(dueOn, { installments: '2' })).toBe(
       '1º vencimento',
     )
   })
@@ -167,5 +169,76 @@ describe('validateFinanceIncomeAnchor', () => {
     expect(
       validateFinanceIncomeAnchor({ caseId: 'k1', contractId: null }),
     ).toBeNull()
+  })
+})
+
+describe('financeTransferRecordDialogSchema', () => {
+  it('puts Valor in the title as amountCents, then Data, Conta de origem, Conta de destino and Categoria', () => {
+    expect(financeTransferRecordDialogSchema.headline?.title).toMatchObject({
+      id: 'amountCents',
+      kind: 'money',
+      label: 'Valor',
+      min: 1,
+      required: true,
+    })
+    expect(
+      financeTransferRecordDialogSchema.properties.map((property) => [
+        property.id,
+        property.label,
+      ]),
+    ).toEqual([
+      ['dueOn', 'Data'],
+      ['accountId', 'Conta de origem'],
+      ['counterpartAccountId', 'Conta de destino'],
+      ['categoryId', 'Categoria'],
+    ])
+  })
+})
+
+describe('withFinanceRule', () => {
+  it('runs the consumer rule beside the block rule', () => {
+    const merged = withFinanceRule(validateFinanceTransfer, (values) =>
+      values.accountId === 'caixa' ? { accountId: 'Sem caixa.' } : null,
+    )
+    expect(
+      merged?.({ accountId: 'caixa', counterpartAccountId: 'caixa' }),
+    ).toEqual({
+      accountId: 'Sem caixa.',
+      counterpartAccountId: 'Escolha contas diferentes.',
+    })
+    expect(merged?.({ accountId: 'a', counterpartAccountId: 'b' })).toBeNull()
+    expect(withFinanceRule(undefined, undefined)).toBeUndefined()
+  })
+})
+
+describe('financeStatementAdjustmentRecordDialogSchema', () => {
+  it('starts with Valor, names the direction Tipo and picks Motivo from a list', () => {
+    const rows = financeStatementAdjustmentRecordDialogSchema.properties.map(
+      (property) => [property.id, property.label, property.kind],
+    )
+    expect(rows.slice(0, 5)).toEqual([
+      ['amountCents', 'Valor', 'money'],
+      ['accountId', 'Conta', 'select'],
+      ['day', 'Data', 'date'],
+      ['direction', 'Tipo', 'select'],
+      ['reason', 'Motivo', 'select'],
+    ])
+    expect(
+      financeStatementAdjustmentRecordDialogSchema.groups?.[0]?.properties,
+    ).toEqual(['amountCents', 'accountId', 'day', 'direction', 'reason'])
+    const reason = financeStatementAdjustmentRecordDialogSchema.properties.find(
+      (property) => property.id === 'reason',
+    )
+    expect(
+      reason && 'options' in reason
+        ? reason.options?.map(({ label }) => label)
+        : [],
+    ).toEqual([
+      'Tarifa bancária',
+      'Juros e rendimentos',
+      'Estorno',
+      'Correção de lançamento',
+      'Outro',
+    ])
   })
 })

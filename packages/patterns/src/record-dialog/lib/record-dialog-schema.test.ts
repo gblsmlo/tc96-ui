@@ -1,10 +1,11 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, expectTypeOf, test } from 'bun:test'
 import { statusLabels } from '@tc96/core/vocabulary'
 import {
   defaultRecordDialogValue,
   defineRecordDialog,
   type RecordDialogValue,
   recordDialogMenuProperties,
+  recordDialogTitleProperty,
   toggleRecordDialogProperty,
   visibleRecordDialogProperties,
 } from './record-dialog-schema'
@@ -369,5 +370,72 @@ describe('defineRecordDialog discard texts', () => {
     ).toThrow(
       'defineRecordDialog: a discard confirmation needs discardTitle, discardConfirm and discardCancel',
     )
+  })
+})
+
+describe('money title', () => {
+  const transfer = defineRecordDialog({
+    key: 'transfer',
+    headline: {
+      title: {
+        currency: 'BRL',
+        id: 'amountCents',
+        kind: 'money',
+        label: 'Amount',
+        min: 1,
+        required: true,
+      },
+    },
+    properties: [{ id: 'day', kind: 'date', label: 'Day' }],
+    defaults: ['day'],
+    texts: { submit: 'Save', title: 'New' },
+  })
+
+  test('starts with no amount under its id and no title or description', () => {
+    expect(defaultRecordDialogValue(transfer)).toEqual({
+      amountCents: null,
+      day: null,
+    })
+    expectTypeOf<
+      RecordDialogValue<typeof transfer>['amountCents']
+    >().toEqualTypeOf<number | null>()
+    expectTypeOf<RecordDialogValue<typeof transfer>>().not.toHaveProperty(
+      'title',
+    )
+  })
+
+  test('describes the title as a money property under its id', () => {
+    expect(recordDialogTitleProperty(transfer.headline)).toEqual({
+      currency: 'BRL',
+      id: 'amountCents',
+      kind: 'money',
+      label: 'Amount',
+      max: undefined,
+      min: 1,
+      placeholder: undefined,
+      required: true,
+    })
+    expect(recordDialogTitleProperty({ title: { label: 'Title' } })).toBeNull()
+  })
+
+  test('throws when the amount id is a property or a headline field', () => {
+    const base = {
+      key: 'transfer',
+      properties: [{ id: 'day', kind: 'date', label: 'Day' }],
+      defaults: ['day'],
+      texts: { submit: 'Save', title: 'New' },
+    } as const
+    expect(() =>
+      defineRecordDialog({
+        ...base,
+        headline: { title: { id: 'day', kind: 'money', label: 'Amount' } },
+      }),
+    ).toThrow('"day" is the money title')
+    expect(() =>
+      defineRecordDialog({
+        ...base,
+        headline: { title: { id: 'title', kind: 'money', label: 'Amount' } },
+      }),
+    ).toThrow('the money title "title" is a headline field')
   })
 })

@@ -1,19 +1,35 @@
 import { defineRecordDialog } from '@tc96/patterns/record-dialog/core'
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
+  financeRecordDialogAdjustmentReasonLabels,
   financeRecordDialogChoose,
   financeRecordDialogCommonTexts,
   financeRecordDialogDirectionLabels,
   financeRecordDialogFieldLabels,
-  financeRecordDialogPlaceholders,
   financeRecordDialogSteps,
 } from './finance-labels'
 
 const directions = ['in', 'out'] as const
 
+const reasons = [
+  'bank_fee',
+  'interest',
+  'reversal',
+  'correction',
+  'other',
+] as const
+
 export const financeStatementAdjustmentRecordDialogSchema = defineRecordDialog({
   key: 'finance-statement-adjustment',
   properties: [
+    {
+      currency: 'BRL',
+      id: 'amountCents',
+      kind: 'money',
+      label: propertyLabels.amount,
+      min: 1,
+      required: true,
+    },
     {
       id: 'accountId',
       kind: 'select',
@@ -35,30 +51,25 @@ export const financeStatementAdjustmentRecordDialogSchema = defineRecordDialog({
     {
       id: 'direction',
       kind: 'select',
-      label: financeRecordDialogFieldLabels.direction,
+      label: propertyLabels.type,
       options: directions.map((value) => ({
         label: financeRecordDialogDirectionLabels[value],
         value,
       })),
-      placeholder: financeRecordDialogChoose(
-        financeRecordDialogFieldLabels.direction,
-      ),
-      required: true,
-    },
-    {
-      currency: 'BRL',
-      id: 'amountCents',
-      kind: 'money',
-      label: propertyLabels.amount,
-      min: 1,
-      placeholder: financeRecordDialogPlaceholders.amount,
+      placeholder: financeRecordDialogChoose(propertyLabels.type),
       required: true,
     },
     {
       id: 'reason',
-      kind: 'text',
+      kind: 'select',
       label: financeRecordDialogFieldLabels.reason,
-      placeholder: financeRecordDialogPlaceholders.reason,
+      options: reasons.map((value) => ({
+        label: financeRecordDialogAdjustmentReasonLabels[value],
+        value,
+      })),
+      placeholder: financeRecordDialogChoose(
+        financeRecordDialogFieldLabels.reason,
+      ),
       required: true,
     },
     {
@@ -79,10 +90,10 @@ export const financeStatementAdjustmentRecordDialogSchema = defineRecordDialog({
     },
   ],
   defaults: [
+    'amountCents',
     'accountId',
     'day',
     'direction',
-    'amountCents',
     'reason',
     'entryId',
     'categoryId',
@@ -91,7 +102,7 @@ export const financeStatementAdjustmentRecordDialogSchema = defineRecordDialog({
     {
       id: 'adjustment',
       label: financeRecordDialogSteps.adjustment,
-      properties: ['accountId', 'day', 'direction', 'amountCents', 'reason'],
+      properties: ['amountCents', 'accountId', 'day', 'direction', 'reason'],
     },
     {
       id: 'links',

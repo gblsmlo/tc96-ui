@@ -23,6 +23,7 @@ export {
   type RecordDialogGroup,
   type RecordDialogHeadlineFields,
   type RecordDialogHeadlineValue,
+  type RecordDialogMoneyTitleField,
   type RecordDialogProperty,
   type RecordDialogPropertyPatch,
   type RecordDialogSchema,
@@ -33,6 +34,7 @@ export {
   recordDialogMenuProperties,
   recordDialogStepProperties,
   recordDialogSteps,
+  recordDialogTitleProperty,
   toggleRecordDialogProperty,
   visibleRecordDialogProperties,
 } from './core'

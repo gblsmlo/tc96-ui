@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import { accountTypeIcons } from '@tc96/primitives/lib/vocabulary'
 import {
+  accountMarkOptions,
   accountOptions,
   accountsForRole,
   categoryOptions,
@@ -66,5 +68,19 @@ describe('categoryOptions', () => {
       categoryOptions(categories, 'expense').map(({ value }) => value),
     ).toEqual(['rent', 'other'])
     expect(categoryOptions(categories, null)).toHaveLength(3)
+  })
+})
+
+describe('accountMarkOptions', () => {
+  it('marks each account with its type icon or its logo and hides a card as origin', () => {
+    const marked = [
+      { id: 'itau', imageUrl: '/itau.svg', label: 'Itaú PJ', type: 'bank' },
+      { id: 'cartao', label: 'Cartão corporativo', type: 'credit_card' },
+    ] as const
+    const origin = accountMarkOptions(marked, 'origin')
+    expect(origin.map(({ value }) => value)).toEqual(['itau'])
+    expect(origin[0]).toMatchObject({ imageUrl: '/itau.svg', label: 'Itaú PJ' })
+    const destination = accountMarkOptions(marked, 'destination')
+    expect(destination[1]?.icon).toBe(accountTypeIcons.credit_card)
   })
 })

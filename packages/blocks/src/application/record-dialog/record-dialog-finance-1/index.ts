@@ -9,13 +9,9 @@ export {
   financeLawtechIncomeRecordDialogSchema,
   financeSaasExpenseRecordDialogSchema,
   financeSaasIncomeRecordDialogSchema,
-  financeTransferRecordDialogSchema,
   maxFinanceRecordInstallments,
 } from '../shared/finance-entries-schema-ui'
-export {
-  validateFinanceIncomeAnchor,
-  validateFinanceTransfer,
-} from '../shared/finance-rules'
+export { validateFinanceIncomeAnchor } from '../shared/finance-rules'
 export type {
   FinanceRecordDialogAccount,
   FinanceRecordDialogCategoryOption,

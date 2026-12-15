@@ -80,12 +80,16 @@ export interface RecordDialogHeadlineProps {
   descriptionPlaceholder?: string
   /** Called on every change of the description. */
   onDescriptionChange?: (description: string) => void
+  /** Called when the title field loses focus, such as to format an amount the user typed. */
+  onTitleBlur?: () => void
   /** Called on every change of the title. */
   onTitleChange: (title: string) => void
   /** Sets the value of the title field. */
   title: string
   /** Sets the hidden label of the title field. */
   titleLabel: string
+  /** Sets the on-screen keyboard of the title field; `decimal` for an amount. */
+  titleInputMode?: 'decimal' | 'text'
   /** Sets the `name` of the title field. */
   titleName?: string
   /** Sets the placeholder of the title field. */
@@ -207,6 +211,7 @@ export {
   type RecordDialogGroup,
   type RecordDialogHeadlineFields,
   type RecordDialogHeadlineValue,
+  type RecordDialogMoneyTitleField,
   type RecordDialogProperty,
   type RecordDialogSchema,
   type RecordDialogTextField,
@@ -216,6 +221,7 @@ export {
   recordDialogMenuProperties,
   recordDialogStepProperties,
   recordDialogSteps,
+  recordDialogTitleProperty,
   toggleRecordDialogProperty,
   visibleRecordDialogProperties,
 } from './lib/record-dialog-schema'

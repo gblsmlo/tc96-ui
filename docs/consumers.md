@@ -147,7 +147,7 @@ import { AppShellCollapsibleSidebar } from '@tc96/blocks/shell/app-shell-collaps
 | Flow editor | `flow-1` to `flow-4` | 4 |
 | Rich text editor | `rich-text-editor-1` to `rich-text-editor-5` | 5 |
 | View settings | `view-settings-1` to `view-settings-5` | 5 |
-| Record dialog | `record-dialog-task-1`, `record-dialog-task-2`, `record-dialog-calendar-1`, `record-dialog-document-1`, `record-dialog-document-2`, `record-dialog-document-3`, `record-dialog-3`, `record-dialog-4`, `record-dialog-7`, `record-dialog-legal`, `record-dialog-finance-1` to `record-dialog-finance-6` | 16 |
+| Record dialog | `record-dialog-task-1`, `record-dialog-task-2`, `record-dialog-calendar-1`, `record-dialog-document-1`, `record-dialog-document-2`, `record-dialog-document-3`, `record-dialog-3`, `record-dialog-4`, `record-dialog-7`, `record-dialog-legal`, `record-dialog-finance-1` to `record-dialog-finance-7` | 17 |
 | Record group | `record-group-1` (fields), `record-group-2` (list), `record-group-3` (metrics), each with one schema per category | 3 |
 | Record preview | `record-preview-1` (groups), `record-preview-2` (tabs), `record-preview-3` (documents, with a cover), each with one schema per variation | 3 |
 | Record properties | One block per domain: `record-properties-calendar`, `-contacts`, `-leads`, `-legal`, `-notes`, `-projects` | 6 |

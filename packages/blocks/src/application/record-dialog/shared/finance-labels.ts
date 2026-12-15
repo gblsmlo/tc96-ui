@@ -8,6 +8,7 @@ import {
   stateLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import type {
+  FinanceRecordDialogAdjustmentReason,
   FinanceRecordDialogFeeType,
   FinanceRecordDialogPaymentStatusChoice,
   FinanceRecordDialogStatementDirection,
@@ -17,7 +18,6 @@ export const financeRecordDialogFieldLabels = {
   alvaraNumber: 'Número do alvará',
   date: 'Data',
   destinationAccount: accountRoleLabels.destination(propertyLabels.account),
-  direction: 'Sentido',
   entry: 'Lançamento',
   firstDue: '1º vencimento',
   installments: 'Parcelas',
@@ -34,16 +34,16 @@ export const financeRecordDialogFieldLabels = {
 } as const
 
 export const financeRecordDialogPlaceholders = {
-  amount: 'Informar valor',
-  installments: 'Informar parcelas',
   lastFour: 'Informar final',
   number: 'Adicionar número',
-  reason: 'Informar motivo',
   client: 'Informar cliente',
 } as const
 
 export const financeRecordDialogChoose = (label: string) =>
   emptyValueLabels.placeholder(label)
+
+export const financeRecordDialogInstallmentLabel = (count: number) =>
+  count === 1 ? 'À vista' : `${count}x`
 
 export const financeRecordDialogFeeTypeLabels: Record<
   FinanceRecordDialogFeeType,
@@ -58,6 +58,17 @@ export const financeRecordDialogDirectionLabels: Record<
   FinanceRecordDialogStatementDirection,
   string
 > = { in: 'Entrada', out: 'Saída' }
+
+export const financeRecordDialogAdjustmentReasonLabels: Record<
+  FinanceRecordDialogAdjustmentReason,
+  string
+> = {
+  bank_fee: 'Tarifa bancária',
+  correction: 'Correção de lançamento',
+  interest: 'Juros e rendimentos',
+  other: 'Outro',
+  reversal: 'Estorno',
+}
 
 export const financeRecordDialogPaymentStatusLabels: Record<
   FinanceRecordDialogPaymentStatusChoice,
@@ -92,8 +103,8 @@ export const financeRecordDialogCommonTexts = {
 } as const satisfies Partial<RecordDialogTexts>
 
 export const financeRecordDialogMessages = {
+  amount: 'Informe o valor da transferência.',
   anchor: 'Vincule um contrato ou um caso ou processo.',
-  installmentsRange: 'Informe um valor maior que zero e até 120 parcelas.',
   reimbursableLocked: 'Vincule um contrato ao caso para reembolsar.',
   sameAccount: 'Escolha contas diferentes.',
 } as const
