@@ -1,13 +1,11 @@
 import { PlusIcon } from '@phosphor-icons/react'
-import type {
-  FinanceRecordDialogAccount,
-  FinanceRecordDialogCategoryOption,
-  FinanceRecordDialogEntryValues,
-  FinanceRecordDialogLabels,
-  FinanceRecordDialogOption,
-  FinanceRecordDialogPerson,
-} from '@tc96/blocks/application/record-dialog/finance'
-import { FinanceRecordDialog } from '@tc96/blocks/application/record-dialog/finance'
+import {
+  type FinanceRecordDialogAccount,
+  type FinanceRecordDialogCategoryOption,
+  type FinanceRecordDialogPerson,
+  RecordDialogFinance1,
+  type RecordDialogFinance1Values,
+} from '@tc96/blocks/application/record-dialog/record-dialog-finance-1'
 import {
   type FinanceRecordPreviewSchema,
   financeRecordPreviewSchema,
@@ -106,11 +104,9 @@ export interface EntriesTemplateProps {
   /** Categories the new entry dialog offers. */
   dialogCategories: readonly FinanceRecordDialogCategoryOption[]
   /** Clients the new entry dialog offers. */
-  dialogClients: readonly FinanceRecordDialogOption[]
+  dialogClients: readonly FinanceRecordDialogPerson[]
   /** Id of the signed-in person, preselected as the owner in the dialog. */
   dialogCurrentUserId?: string
-  /** Texts of the new entry dialog. */
-  dialogLabels?: Partial<FinanceRecordDialogLabels>
   /** People who can own the entry in the dialog. */
   dialogOwners: readonly FinanceRecordDialogPerson[]
   /** Props of the app shell, without the navigation, the breadcrumb and the content, which the page owns. */
@@ -119,7 +115,7 @@ export interface EntriesTemplateProps {
     'breadcrumbs' | 'children' | 'navigation'
   >
   /** Called with the values when the user saves the new entry. */
-  onEntrySave: (values: FinanceRecordDialogEntryValues) => void
+  onEntrySave: (values: RecordDialogFinance1Values) => void
   /** Called with the new page when the user changes it. */
   onPageChange: (page: number) => void
   /** Called with the id of the previewed entry when the user chooses Quitar in the more menu, which lists it only for a record with `canSettle`. */
@@ -159,7 +155,7 @@ export interface EntriesTemplateProps {
 /**
  * The entries page of a finance app (Lançamentos): `AppShellInsetSidebar` with the finance navigation and a `PageFrame` whose header holds the title and the
  * "Novo lançamento" action, and whose content is the summary cards and the entries list. Mounts `StatsFinance`,
- * `Finance1`, `RecordPreview1` with its finance schema and `FinanceRecordDialog`. The primary action opens the dialog and
+ * `Finance1`, `RecordPreview1` with its finance schema and `RecordDialogFinance1`. The primary action opens the dialog and
  * activating a row opens the preview of that entry; the page keeps only that UI state.
  */
 export function EntriesTemplate({
@@ -169,7 +165,6 @@ export function EntriesTemplate({
   dialogCategories,
   dialogClients,
   dialogCurrentUserId,
-  dialogLabels,
   dialogOwners,
   entries,
   onEntrySave,
@@ -248,24 +243,20 @@ export function EntriesTemplate({
         title={previewRecord?.title}
         value={previewRecord ? previewRecord.value : null}
       />
-      <FinanceRecordDialog
+      <RecordDialogFinance1
         accounts={dialogAccounts}
         categories={dialogCategories}
         category="saas"
-        clients={dialogClients}
-        context="entries"
-        currentUserId={dialogCurrentUserId}
-        kind="income"
-        labels={dialogLabels}
+        defaultValues={
+          dialogCurrentUserId ? { ownerId: dialogCurrentUserId } : undefined
+        }
+        onCreate={onEntrySave}
         onOpenChange={setDialogOpen}
-        onSave={(values) => {
-          onEntrySave(values)
-          setDialogOpen(false)
-        }}
         open={dialogOpen}
-        owners={dialogOwners}
+        options={{ clientId: dialogClients, ownerId: dialogOwners }}
         timeZone={timeZone}
         today={today}
+        type="income"
       />
     </AppShellInsetSidebar>
   )

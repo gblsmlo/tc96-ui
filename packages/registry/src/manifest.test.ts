@@ -96,8 +96,16 @@ test('accepts blocks next to patterns', () => {
 test('installs the legal record dialog with the legal block', () => {
   expect(selectItems(['legal'])).toEqual(['legal', 'record-dialog-legal'])
 })
-test('installs the finance record dialog with the finance block', () => {
-  expect(selectItems(['finance'])).toEqual(['finance', 'record-dialog-finance'])
+test('installs the finance record dialogs with the finance block', () => {
+  expect(selectItems(['finance'])).toEqual([
+    'finance',
+    'record-dialog-finance-1',
+    'record-dialog-finance-2',
+    'record-dialog-finance-3',
+    'record-dialog-finance-4',
+    'record-dialog-finance-5',
+    'record-dialog-finance-6',
+  ])
 })
 test('installs the tasks record dialog with the tasks block', () => {
   expect(selectItems(['tasks'])).toEqual(['tasks', 'record-dialog-task-1'])
@@ -107,7 +115,12 @@ test('installs each domain block with its own record dialog', () => {
     'legal',
     'record-dialog-legal',
     'finance',
-    'record-dialog-finance',
+    'record-dialog-finance-1',
+    'record-dialog-finance-2',
+    'record-dialog-finance-3',
+    'record-dialog-finance-4',
+    'record-dialog-finance-5',
+    'record-dialog-finance-6',
   ])
 })
 test('lists a companion once when it is also named', () => {

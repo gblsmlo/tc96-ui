@@ -1,9 +1,9 @@
 import type {
   FinanceRecordDialogAccount,
   FinanceRecordDialogCategoryOption,
-  FinanceRecordDialogOption,
   FinanceRecordDialogPerson,
-} from '@tc96/blocks/application/record-dialog/finance'
+} from '@tc96/blocks/application/record-dialog/record-dialog-finance-1'
+import type { PropertyOption } from '@tc96/patterns'
 
 export const saasAccounts: readonly FinanceRecordDialogAccount[] = [
   { id: 'itau', isDefault: true, label: 'Itaú PJ', type: 'bank' },
@@ -20,12 +20,12 @@ export const saasCategories: readonly FinanceRecordDialogCategoryOption[] = [
   { direction: 'expense', id: 'marketing', label: 'Marketing' },
 ]
 
-export const saasClients: readonly FinanceRecordDialogOption[] = [
-  { id: 'atlas', label: 'Atlas Logística Ltda.' },
-  { id: 'nimbus', label: 'Nimbus Educação' },
-  { id: 'trilha', label: 'Trilha Saúde Digital' },
-  { id: 'orbita', label: 'Órbita Varejo S.A.' },
-  { id: 'pixel', label: 'Studio Pixel' },
+export const saasClients: readonly PropertyOption[] = [
+  { label: 'Atlas Logística Ltda.', value: 'atlas' },
+  { label: 'Nimbus Educação', value: 'nimbus' },
+  { label: 'Trilha Saúde Digital', value: 'trilha' },
+  { label: 'Órbita Varejo S.A.', value: 'orbita' },
+  { label: 'Studio Pixel', value: 'pixel' },
 ]
 
 export const saasOwners: readonly FinanceRecordDialogPerson[] = [

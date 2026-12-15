@@ -26,7 +26,9 @@ export const financePaymentsDefinition = defineCollection({
   layouts: { datatable: true },
   views: { all: true, saved: true },
   columns: [
-    { id: 'title', size: 320, loading: 'title' },
+    { id: 'id', size: 120, loading: 'text' },
+    { id: 'date', size: 140, hideable: true, icon: 'date' },
+    { id: 'title', size: 280, loading: 'title' },
     { id: 'client', size: 220, hideable: true, icon: 'client' },
     {
       id: 'status',
@@ -37,7 +39,6 @@ export const financePaymentsDefinition = defineCollection({
     },
     { id: 'method', size: 180, hideable: true, icon: 'method' },
     { id: 'amount', size: 150, hideable: true, icon: 'amount' },
-    { id: 'date', size: 140, hideable: true, icon: 'date' },
   ],
   sorts: ['date', 'amount', 'client'],
   filters: {
@@ -52,6 +53,7 @@ export const financePaymentsDefinition = defineCollection({
   },
   edits: ['status'],
   events: { export: collectionType<null>() },
+  create: {},
   pagination: true,
   pageSizes: [10, 20, 50],
   selection: true,
@@ -62,6 +64,7 @@ export const financePaymentsDefinition = defineCollection({
       amount: financeTerms.amount,
       client: financeTerms.client,
       date: financeTerms.date,
+      id: financeTerms.id,
       method: financeTerms.method,
       status: financeTerms.status,
       title: 'Pagamento',
@@ -83,6 +86,7 @@ export const financePaymentsDefinition = defineCollection({
     views: { all: 'Todos' },
   },
   texts: {
+    create: 'Novo pagamento',
     ...financeTexts,
     empty: 'Nenhum pagamento para exibir.',
     emptyFiltered: 'Nenhum pagamento com esses filtros.',

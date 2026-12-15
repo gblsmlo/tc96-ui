@@ -1,0 +1,23 @@
+{
+  "block": "application/record-dialog/record-dialog-finance-5",
+  "domains": ["fintech", "saas"],
+  "nodes": [
+    {
+      "id": "RecordDialogFinance5",
+      "from": "@tc96/blocks/application/record-dialog/record-dialog-finance-5"
+    },
+    {
+      "id": "RecordDialogForm",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialogFinance5",
+      "child": "RecordDialogForm",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-dialog-finance-recorddialogfinance5--default"
+}

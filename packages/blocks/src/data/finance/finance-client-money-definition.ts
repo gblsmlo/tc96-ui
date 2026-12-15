@@ -25,6 +25,7 @@ export const financeClientMoneyDefinition = defineCollection({
   ],
   sorts: ['title', 'balance'],
   events: { export: collectionType<null>() },
+  create: {},
   pagination: true,
   pageSizes: [10, 20, 50],
   savePreference: true,
@@ -35,6 +36,7 @@ export const financeClientMoneyDefinition = defineCollection({
     views: { all: 'Todos' },
   },
   texts: {
+    create: 'Nova movimentação',
     ...financeTexts,
     empty: 'Nenhum valor de clientes em custódia.',
     emptyFiltered: 'Nenhum valor de clientes com esses filtros.',

@@ -2,7 +2,7 @@ import {
   type CollectionState,
   initialCollectionState,
 } from '@tc96/patterns/collection/core'
-import { type ComponentType, useMemo, useState } from 'react'
+import { type ComponentType, type ReactNode, useMemo, useState } from 'react'
 
 interface Edit {
   readonly field?: string
@@ -13,6 +13,7 @@ interface Edit {
 
 export interface FinanceScreenProps {
   readonly block: unknown
+  readonly create?: (dialog: FinanceCreateDialog) => ReactNode
   readonly defaultState?: unknown
   readonly definition: Parameters<typeof initialCollectionState>[0]
   readonly onAction?: unknown
@@ -23,8 +24,21 @@ export interface FinanceScreenProps {
 
 type Handler = ((...args: unknown[]) => void) | undefined
 
+type FinanceScreenRecord = { readonly id: string }
+
+export interface FinanceCreateDialog {
+  readonly open: boolean
+  readonly onOpenChange: (open: boolean) => void
+  readonly change: (
+    update: (
+      records: readonly FinanceScreenRecord[],
+    ) => readonly FinanceScreenRecord[],
+  ) => void
+}
+
 export function FinanceScreen({
   block,
+  create,
   defaultState,
   definition,
   onAction,
@@ -34,8 +48,9 @@ export function FinanceScreen({
 }: FinanceScreenProps) {
   const Block = block as ComponentType<Record<string, unknown>>
   const [records, setRecords] = useState(
-    initialRecords as readonly { readonly id: string }[],
+    initialRecords as readonly FinanceScreenRecord[],
   )
+  const [creating, setCreating] = useState(false)
   const [state, setState] = useState<CollectionState>(() => ({
     ...initialCollectionState(definition),
     ...(defaultState as Partial<CollectionState> | undefined),
@@ -50,6 +65,7 @@ export function FinanceScreen({
     ...rest,
     defaultState,
     onAction: (action: Edit) => {
+      if (action.type === 'create' && create) setCreating(true)
       if (action.type === 'edit' && action.field && action.id) {
         const { field, id, value } = action
         setRecords((current) =>
@@ -69,5 +85,14 @@ export function FinanceScreen({
     records: shown,
     total: records.length,
   }
-  return <Block {...props} />
+  return (
+    <>
+      <Block {...props} />
+      {create?.({
+        change: setRecords,
+        onOpenChange: setCreating,
+        open: creating,
+      })}
+    </>
+  )
 }

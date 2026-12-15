@@ -27,8 +27,8 @@
       "from": "@tc96/blocks/application/record-preview/record-preview-1"
     },
     {
-      "id": "FinanceRecordDialog",
-      "from": "@tc96/blocks/application/record-dialog/finance"
+      "id": "RecordDialogFinance1",
+      "from": "@tc96/blocks/application/record-dialog/record-dialog-finance-1"
     }
   ],
   "edges": [
@@ -64,7 +64,7 @@
     },
     {
       "parent": "AppShellInsetSidebar",
-      "child": "FinanceRecordDialog",
+      "child": "RecordDialogFinance1",
       "slot": "children",
       "cardinality": "one"
     }

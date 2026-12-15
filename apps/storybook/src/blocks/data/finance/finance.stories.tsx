@@ -19,6 +19,13 @@ import {
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { entryCountsOf } from './fixtures/dataset.ts'
+import {
+  createFinanceAdjustment,
+  createFinanceClientMoney,
+  createFinanceEntry,
+  createFinancePayment,
+  createFinanceReceivable,
+} from './fixtures/finance-create.tsx'
 import { FinanceScreen } from './fixtures/finance-screen.tsx'
 import { fintechDataset } from './fixtures/fintech.ts'
 import { lawtechDataset } from './fixtures/lawtech.ts'
@@ -41,6 +48,7 @@ const meta = {
     <FinanceScreen
       {...args}
       block={Finance1Block as never}
+      create={createFinanceEntry(lawtechDataset)}
       definition={financeEntriesDefinition}
     />
   ),
@@ -66,6 +74,7 @@ export const Finance2: Story = {
     <FinanceScreen
       {...args}
       block={Finance2Block as never}
+      create={createFinanceReceivable(lawtechDataset)}
       definition={financeReceivablesDefinition}
     />
   ),
@@ -84,6 +93,7 @@ export const Finance3: Story = {
     <FinanceScreen
       {...args}
       block={Finance3Block as never}
+      create={createFinanceAdjustment(fintechDataset)}
       definition={financeStatementDefinition}
     />
   ),
@@ -96,6 +106,7 @@ export const Finance4: Story = {
     <FinanceScreen
       {...args}
       block={Finance4Block as never}
+      create={createFinancePayment()}
       definition={financePaymentsDefinition}
     />
   ),
@@ -108,6 +119,7 @@ export const Finance5: Story = {
     <FinanceScreen
       {...args}
       block={Finance5Block as never}
+      create={createFinanceClientMoney(lawtechDataset)}
       definition={financeClientMoneyDefinition}
     />
   ),

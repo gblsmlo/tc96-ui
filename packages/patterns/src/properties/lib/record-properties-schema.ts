@@ -20,12 +20,25 @@ export interface RecordPropertySchemaOption<V extends string = string> {
   readonly supportingLabel?: string
 }
 
+export type RecordPropertyCondition =
+  | { readonly property: string; readonly filled: true }
+  | { readonly property: string; readonly equals: boolean | string }
+  | { readonly property: string; readonly above: number }
+
+export interface RecordPropertyConditionalLabel {
+  readonly when: RecordPropertyCondition
+  readonly label: string
+}
+
 interface RecordPropertyBase {
   readonly id: string
   readonly label: string
   readonly icon?: RecordPropertyIconName
   readonly placeholder?: string
   readonly readOnly?: boolean
+  readonly required?: boolean
+  readonly visibleWhen?: RecordPropertyCondition
+  readonly labelWhen?: RecordPropertyConditionalLabel
 }
 
 interface RecordPropertyWithOptions extends RecordPropertyBase {
@@ -55,11 +68,36 @@ export interface RecordTagsProperty extends RecordPropertyWithOptions {
 export interface RecordDateProperty extends RecordPropertyBase {
   readonly kind: 'date'
   readonly allowClear?: boolean
+  readonly calendarDay?: boolean
+  readonly notAfterToday?: boolean
 }
 
 export interface RecordTextProperty extends RecordPropertyBase {
   readonly kind: 'text'
   readonly copyable?: boolean
+  readonly pattern?: string
+}
+
+export interface RecordMoneyProperty extends RecordPropertyBase {
+  readonly kind: 'money'
+  readonly currency?: string
+  readonly min?: number
+  readonly max?: number
+}
+
+export interface RecordNumberProperty extends RecordPropertyBase {
+  readonly kind: 'number'
+  readonly min?: number
+  readonly max?: number
+}
+
+export interface RecordToggleProperty extends RecordPropertyBase {
+  readonly kind: 'toggle'
+}
+
+export interface RecordFilesProperty extends RecordPropertyBase {
+  readonly kind: 'files'
+  readonly accept?: string
 }
 
 export interface RecordScheduleProperty extends RecordPropertyBase {
@@ -68,12 +106,16 @@ export interface RecordScheduleProperty extends RecordPropertyBase {
 
 export type RecordProperty =
   | RecordDateProperty
+  | RecordFilesProperty
+  | RecordMoneyProperty
+  | RecordNumberProperty
   | RecordPeopleProperty
   | RecordPersonProperty
   | RecordScheduleProperty
   | RecordSelectProperty
   | RecordTagsProperty
   | RecordTextProperty
+  | RecordToggleProperty
 
 export type RecordPropertyKind = RecordProperty['kind']
 
@@ -113,7 +155,13 @@ export type RecordPropertyValueOf<P> = P extends {
     ? ScheduleValue
     : P extends { readonly kind: 'person' | 'select' }
       ? RecordPropertyOptionValueOf<P> | null
-      : string | null
+      : P extends { readonly kind: 'money' | 'number' }
+        ? number | null
+        : P extends { readonly kind: 'toggle' }
+          ? boolean
+          : P extends { readonly kind: 'files' }
+            ? readonly File[]
+            : string | null
 
 export type RecordPropertiesValue<D> = {
   readonly [P in RecordPropertiesOf<D> as P extends {
@@ -140,12 +188,35 @@ function fail(message: string): never {
   throw new Error(`defineRecordProperties: ${message}`)
 }
 
+function conditionsOf(property: RecordProperty) {
+  return [property.visibleWhen, property.labelWhen?.when].filter(
+    (condition): condition is RecordPropertyCondition => Boolean(condition),
+  )
+}
+
 function validate(schema: RecordPropertiesDefinition) {
   const seen = new Set<string>()
+  const ids = new Set(schema.properties.map((property) => property.id))
   for (const property of schema.properties) {
     if (property.id === '') fail('a property has an empty id')
     if (seen.has(property.id)) fail(`duplicate id "${property.id}"`)
     seen.add(property.id)
+    for (const condition of conditionsOf(property)) {
+      if (condition.property === property.id || !ids.has(condition.property)) {
+        fail(
+          `"${property.id}" depends on "${condition.property}", which is not another property`,
+        )
+      }
+    }
+    if (
+      'min' in property &&
+      'max' in property &&
+      property.min !== undefined &&
+      property.max !== undefined &&
+      property.min > property.max
+    ) {
+      fail(`"${property.id}" has min above max`)
+    }
     if (!('options' in property) || !property.options) continue
     const values = new Set<string>()
     for (const option of property.options) {
@@ -171,8 +242,9 @@ export function isRecordPropertyList(
 }
 
 function defaultRecordPropertyValue(property: RecordProperty) {
-  if (isRecordPropertyList(property)) return []
+  if (isRecordPropertyList(property) || property.kind === 'files') return []
   if (property.kind === 'schedule') return { ...emptyScheduleValue }
+  if (property.kind === 'toggle') return false
   return null
 }
 

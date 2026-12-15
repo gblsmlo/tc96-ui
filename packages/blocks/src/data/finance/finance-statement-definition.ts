@@ -40,6 +40,7 @@ export const financeStatementDefinition = defineCollection({
   },
   edits: ['categoryId'],
   events: { export: collectionType<null>() },
+  create: {},
   pagination: true,
   pageSizes: [10, 20, 50],
   savePreference: true,
@@ -63,6 +64,7 @@ export const financeStatementDefinition = defineCollection({
     views: { all: 'Todos' },
   },
   texts: {
+    create: 'Novo ajuste',
     ...financeTexts,
     empty: 'Nenhuma movimentação neste período.',
     emptyFiltered: 'Nenhuma movimentação com esses filtros.',

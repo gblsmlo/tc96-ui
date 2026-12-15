@@ -1,6 +1,7 @@
 import {
   defineRecordDialog,
   type RecordDialogDefinition,
+  type RecordDialogGroup,
   type RecordDialogHeadlineFields,
   type RecordDialogProperty,
   type RecordDialogSchema,
@@ -22,6 +23,7 @@ export interface RecordDialogExtension<
   readonly add?: { readonly properties?: A }
   readonly change?: {
     readonly defaults?: readonly string[]
+    readonly groups?: readonly RecordDialogGroup[]
     readonly headline?: Partial<RecordDialogHeadlineFields>
     readonly properties?: { readonly [id: string]: RecordDialogPropertyPatch }
     readonly texts?: Partial<RecordDialogTexts>
@@ -58,6 +60,29 @@ export type RecordDialogExtended<
     }
 >
 
+function groupsAfter(
+  groups: readonly RecordDialogGroup[] | undefined,
+  removed: ReadonlySet<string>,
+  added: readonly RecordDialogProperty[] | undefined,
+): readonly RecordDialogGroup[] | undefined {
+  if (!groups) return undefined
+  const kept = groups
+    .map((group) => ({
+      ...group,
+      properties: group.properties.filter((id) => !removed.has(id)),
+    }))
+    .filter((group) => group.properties.length > 0)
+  const last = kept.at(-1)
+  if (!last || !added?.length) return kept
+  return [
+    ...kept.slice(0, -1),
+    {
+      ...last,
+      properties: [...last.properties, ...added.map((property) => property.id)],
+    },
+  ]
+}
+
 export function extendRecordDialog<
   const D extends RecordDialogDefinition,
   const A extends readonly RecordDialogProperty[] = readonly [],
@@ -92,9 +117,12 @@ export function extendRecordDialog<
     schema.headline && change?.headline
       ? { ...schema.headline, ...change.headline }
       : schema.headline
+  const groups =
+    change?.groups ?? groupsAfter(schema.groups, removed, add?.properties)
   return defineRecordDialog({
     ...schema,
     ...(headline ? { headline } : {}),
+    ...(groups ? { groups } : {}),
     defaults:
       change?.defaults ?? schema.defaults.filter((id) => !removed.has(id)),
     properties,
