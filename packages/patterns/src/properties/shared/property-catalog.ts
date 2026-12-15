@@ -1,6 +1,6 @@
 import type { IconWeight } from '@phosphor-icons/react'
-import type { ComboboxPopup } from '@tc96/primitives/combobox'
 import type { PropertyTone } from '@tc96/core/property-tone'
+import type { ComboboxPopup } from '@tc96/primitives/combobox'
 import type { PopoverPopup } from '@tc96/primitives/popover'
 import type { SelectPopup } from '@tc96/primitives/select'
 import type { ComponentProps, ComponentType, SVGProps } from 'react'
@@ -18,6 +18,8 @@ export interface PropertyOption<TValue extends string = string> {
   value: TValue
   label: string
   icon?: PropertyIcon
+  /** A small image drawn in place of `icon`, such as a bank or card logo. */
+  imageUrl?: string
   tone?: PropertyTone
   weight?: IconWeight
 }

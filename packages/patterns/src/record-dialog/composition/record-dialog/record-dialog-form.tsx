@@ -1,6 +1,7 @@
 'use client'
 
 import { DotsThreeIcon } from '@phosphor-icons/react'
+import { formatAmount } from '@tc96/core/helpers/format'
 import {
   AlertDialog,
   AlertDialogClose,
@@ -22,6 +23,10 @@ import {
   type RecordPropertyRawValue,
   RecordPropertyValue,
 } from '../../../properties/composition/record-property-value/record-property-value'
+import {
+  moneyPlaceholder,
+  parseNumberPropertyValue,
+} from '../../../properties/display/number/number-value'
 import type { PersonPropertyOption } from '../../../properties/display/person/person-property'
 import type { RecordPropertyIdOf } from '../../../properties/lib/record-properties-schema'
 import {
@@ -44,6 +49,7 @@ import {
   recordDialogMenuProperties,
   recordDialogStepProperties,
   recordDialogSteps,
+  recordDialogTitleProperty,
   toggleRecordDialogProperty,
   visibleRecordDialogProperties,
 } from '../../lib/record-dialog-schema'
@@ -60,10 +66,10 @@ type RuntimeOptions = Readonly<
   Record<string, readonly PersonPropertyOption[] | undefined>
 >
 
-type Draft = Record<string, RecordPropertyRawValue> & {
-  description: string
-  title: string
-}
+type Draft = Record<string, RecordPropertyRawValue>
+
+const trimmed = (value: RecordPropertyRawValue | undefined) =>
+  typeof value === 'string' ? value.trim() : value
 
 function valuesOf(schema: RecordDialogDefinition, draft: Draft): Draft {
   const empty = defaultRecordDialogValue(schema) as Draft
@@ -74,21 +80,24 @@ function valuesOf(schema: RecordDialogDefinition, draft: Draft): Draft {
     }
   }
   if (!schema.headline) return values
-  return {
-    ...values,
-    description: draft.description.trim(),
-    title: draft.title.trim(),
-  }
+  if ('description' in draft)
+    values.description = trimmed(draft.description) ?? ''
+  if (schema.headline.title.kind !== 'money')
+    values.title = trimmed(draft.title) ?? ''
+  return values
 }
 
 function draftOf<S extends RecordDialogDefinition>(
   schema: S,
   defaultValues: Partial<RecordDialogValue<S>> | undefined,
 ): Draft {
-  return { ...defaultRecordDialogValue(schema), ...defaultValues } as Draft
+  return {
+    ...defaultRecordDialogValue(schema),
+    ...defaultValues,
+  } as unknown as Draft
 }
 
-/** The dialog of a record, built from a `defineRecordDialog` schema on `RecordDialog`, in its inline shell (values side by side at the foot of the body, under the headline and `children`), its row shell (one labeled row per property, its icon drawn inside the value) or its bar shell (values in a bar over `children`): the title and description headline when the schema has one, the properties shown first (`defaults`, or `defaultVisible`) as `RecordPropertyValue` displays, a menu that adds or removes the others, and the create-more switch when the schema asks for it. A schema with neither headline nor properties renders `children` alone, such as a rename input under `texts.description`. A required title left empty shows `texts.titleRequired` on submit. With `texts.discardTitle`, closing after a change (or while `dirty`) asks first in a COSS `AlertDialog` whose confirm button is destructive. It never saves and never fetches: `onCreate` receives the values, and a rejection shows its message in the dialog. */
+/** The dialog of a record, built from a `defineRecordDialog` schema on `RecordDialog`, in its inline shell (values side by side at the foot of the body, under the headline and `children`), its row shell (one labeled row per property, its icon drawn inside the value) or its bar shell (values in a bar over `children`): the title and description headline when the schema has one, the properties shown first (`defaults`, or `defaultVisible`) as `RecordPropertyValue` displays, a menu that adds or removes the others, and the create-more switch when the schema asks for it. A schema with neither headline nor properties renders `children` alone, such as a rename input under `texts.description`. A required title left empty shows `texts.titleRequired` on submit. A money title (`headline.title.kind: 'money'`) takes an amount, shows it in `currency` once it loses focus, checks `min` and `max` on submit and reaches `onCreate` under its `id` (such as `amountCents`) in cents, with no `title`; without a placeholder it shows zero in `currency` (`R$ 0,00`). With `texts.discardTitle`, closing after a change (or while `dirty`) asks first in a COSS `AlertDialog` whose confirm button is destructive. It never saves and never fetches: `onCreate` receives the values, and a rejection shows its message in the dialog. */
 export function RecordDialogForm<S extends RecordDialogDefinition>({
   actions,
   bodyWidth,
@@ -119,6 +128,11 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   variant = schema.variant ?? 'badge',
 }: Readonly<RecordDialogFormProps<S>>) {
   const { headline } = schema
+  const moneyTitle = recordDialogTitleProperty(headline)
+  const titleCurrency =
+    moneyTitle?.kind === 'money' ? (moneyTitle.currency ?? 'BRL') : 'BRL'
+  const titleKey = moneyTitle?.id ?? 'title'
+  const [typedTitle, setTypedTitle] = useState<string | null>(null)
   const steps = recordDialogSteps(schema)
   const [step, setStep] = useState(0)
   const [attempted, setAttempted] = useState(false)
@@ -149,7 +163,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     )
   }
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
-  const [titleError, setTitleError] = useState(false)
+  const [titleError, setTitleError] = useState<string | null>(null)
   const [createMore, setCreateMore] = useState(false)
   const [confirmingDiscard, setConfirmingDiscard] = useState(false)
   const saved = useRef(false)
@@ -160,13 +174,15 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     saved.current = false
     setStep(0)
     setAttempted(false)
+    setTypedTitle(null)
     resetDraft(draftOf(seed.current.schema, seed.current.defaultValues))
   }, [open, seedKey, resetDraft])
 
   const reset = () => {
     resetDraft(draftOf(schema, defaultValues))
     setErrorMessage(null)
-    setTitleError(false)
+    setTitleError(null)
+    setTypedTitle(null)
     setStep(0)
     setAttempted(false)
   }
@@ -233,25 +249,72 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     reset()
   }
 
+  const parseTitle = (text: string) =>
+    parseNumberPropertyValue(text, { fractionDigits: 2, locale })
+
+  const formatTitle = (cents: number) =>
+    formatAmount(cents / 100, { currency: titleCurrency, locale })
+
+  const shownTitle = (() => {
+    const value = draft[titleKey]
+    if (!moneyTitle) return typeof value === 'string' ? value : ''
+    if (typedTitle !== null) return typedTitle
+    return typeof value === 'number' && !Number.isNaN(value)
+      ? formatTitle(value)
+      : ''
+  })()
+
+  const titleIssueOf = (
+    value: RecordPropertyRawValue | undefined,
+  ): string | null => {
+    if (moneyTitle) {
+      const issue = recordPropertyIssue(moneyTitle, value ?? null, { today })
+      if (issue === null) return null
+      return issue === 'required'
+        ? (texts.titleRequired ?? texts.issues?.required ?? issue)
+        : (texts.issues?.[issue] ?? issue)
+    }
+    return headline?.title.required && value === ''
+      ? (texts.titleRequired ?? '')
+      : null
+  }
+
   const headlineNode = headline ? (
     <div className="grid gap-1">
       <RecordDialogHeadline
-        description={draft.description}
+        description={
+          typeof draft.description === 'string' ? draft.description : ''
+        }
         descriptionLabel={headline.description?.label}
         descriptionMinHeight
         descriptionPlaceholder={headline.description?.placeholder}
         onDescriptionChange={(description) => update({ description })}
+        onTitleBlur={
+          moneyTitle
+            ? () => {
+                if (typedTitle === null) return
+                const parsed = parseTitle(typedTitle)
+                if (!Number.isNaN(parsed)) setTypedTitle(null)
+              }
+            : undefined
+        }
         onTitleChange={(title) => {
-          setTitleError(false)
-          update({ title })
+          setTitleError(null)
+          if (!moneyTitle) return update({ title })
+          setTypedTitle(title)
+          update({ [titleKey]: parseTitle(title) })
         }}
-        title={draft.title}
+        title={shownTitle}
+        titleInputMode={moneyTitle ? 'decimal' : undefined}
         titleLabel={headline.title.label}
-        titlePlaceholder={headline.title.placeholder}
+        titlePlaceholder={
+          headline.title.placeholder ??
+          (moneyTitle ? moneyPlaceholder(titleCurrency, locale) : undefined)
+        }
       />
-      {titleError && texts.titleRequired ? (
+      {titleError ? (
         <p className="text-destructive-foreground text-sm" role="alert">
-          {texts.titleRequired}
+          {titleError}
         </p>
       ) : null}
     </div>
@@ -411,7 +474,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     if (layout === 'row') {
       return (
         <RecordDialogRowShell headline={lead}>
-          {shown.map(row)}
+          <RecordGroup collapsible={false}>{shown.map(row)}</RecordGroup>
           {menu ? <div className="flex">{menu}</div> : null}
         </RecordDialogRowShell>
       )
@@ -462,8 +525,9 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         onSubmit={async () => {
           setErrorMessage(null)
           const values = currentValues() as unknown as Draft
-          if (headline?.title.required && values.title === '') {
-            setTitleError(true)
+          const titleIssue = headline ? titleIssueOf(values[titleKey]) : null
+          if (titleIssue !== null) {
+            setTitleError(titleIssue)
             return false
           }
           if (Object.keys(issuesOf(shown, latest.current)).length > 0) {

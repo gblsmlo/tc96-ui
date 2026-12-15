@@ -17,7 +17,6 @@ export const financeAlvaraRecordDialogSchema = defineRecordDialog({
       kind: 'money',
       label: propertyLabels.amount,
       min: 1,
-      placeholder: financeRecordDialogPlaceholders.amount,
       required: true,
     },
     {
@@ -47,7 +46,6 @@ export const financeAlvaraRecordDialogSchema = defineRecordDialog({
       id: 'sucumbenciaCents',
       kind: 'money',
       label: financeRecordDialogFieldLabels.sucumbencia,
-      placeholder: financeRecordDialogPlaceholders.amount,
     },
     {
       allowEmpty: true,

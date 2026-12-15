@@ -378,6 +378,7 @@
     "RecordDialogHeadlineValue",
     "RecordDialogInlineShell",
     "RecordDialogInlineShellProps",
+    "RecordDialogMoneyTitleField",
     "RecordDialogProperty",
     "RecordDialogPropertyPatch",
     "RecordDialogProps",
@@ -398,6 +399,7 @@
     "recordDialogMenuProperties",
     "recordDialogStepProperties",
     "recordDialogSteps",
+    "recordDialogTitleProperty",
     "toggleRecordDialogProperty",
     "useRecordDraft",
     "visibleRecordDialogProperties"
@@ -1537,6 +1539,7 @@
     "RecordDialogHeadlineValue",
     "RecordDialogInlineShell",
     "RecordDialogInlineShellProps",
+    "RecordDialogMoneyTitleField",
     "RecordDialogProperty",
     "RecordDialogPropertyPatch",
     "RecordDialogProps",
@@ -2016,6 +2019,7 @@
     "recordDialogMenuProperties",
     "recordDialogStepProperties",
     "recordDialogSteps",
+    "recordDialogTitleProperty",
     "recordPropertyIssue",
     "recordPropertyIssues",
     "recordPropertyLabel",
@@ -3730,11 +3734,9 @@
     "financeLawtechIncomeRecordDialogSchema",
     "financeSaasExpenseRecordDialogSchema",
     "financeSaasIncomeRecordDialogSchema",
-    "financeTransferRecordDialogSchema",
     "maxFinanceRecordInstallments",
     "toPropertyOptions",
-    "validateFinanceIncomeAnchor",
-    "validateFinanceTransfer"
+    "validateFinanceIncomeAnchor"
   ],
   "block:record-dialog-finance-2": [
     "FinanceCaseExpenseRecordDialogSchema",
@@ -3781,14 +3783,27 @@
   ],
   "block:record-dialog-finance-6": [
     "FinanceRecordDialogAccount",
+    "FinanceRecordDialogAdjustmentReason",
     "FinanceRecordDialogStatementDirection",
     "FinanceStatementAdjustmentRecordDialogSchema",
     "RecordDialogFinance6",
     "RecordDialogFinance6Props",
     "RecordDialogFinance6Values",
+    "financeRecordDialogAdjustmentReasonLabels",
     "financeStatementAdjustmentRecordDialogSchema",
     "signedStatementAmount",
     "splitStatementAmount"
+  ],
+  "block:record-dialog-finance-7": [
+    "FinanceRecordDialogAccount",
+    "FinanceTransferRecordDialogSchema",
+    "RecordDialogFinance7",
+    "RecordDialogFinance7Props",
+    "RecordDialogFinance7Values",
+    "accountMarkOptions",
+    "entryKindOf",
+    "financeTransferRecordDialogSchema",
+    "validateFinanceTransfer"
   ],
   "block:record-dialog-7": [
     "RecordDialog7",

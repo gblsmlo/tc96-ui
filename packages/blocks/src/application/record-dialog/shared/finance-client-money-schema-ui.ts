@@ -4,7 +4,6 @@ import {
   financeRecordDialogChoose,
   financeRecordDialogCommonTexts,
   financeRecordDialogFieldLabels,
-  financeRecordDialogPlaceholders,
   financeRecordDialogSteps,
 } from './finance-labels'
 
@@ -26,7 +25,6 @@ const amount = {
   kind: 'money',
   label: propertyLabels.amount,
   min: 1,
-  placeholder: financeRecordDialogPlaceholders.amount,
   required: true,
 } as const
 

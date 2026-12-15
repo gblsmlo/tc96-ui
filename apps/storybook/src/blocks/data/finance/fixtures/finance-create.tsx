@@ -1,7 +1,10 @@
 import { RecordDialogFinance1 } from '@tc96/blocks/application/record-dialog/record-dialog-finance-1'
 import { RecordDialogFinance4 } from '@tc96/blocks/application/record-dialog/record-dialog-finance-4'
 import { RecordDialogFinance5 } from '@tc96/blocks/application/record-dialog/record-dialog-finance-5'
-import { RecordDialogFinance6 } from '@tc96/blocks/application/record-dialog/record-dialog-finance-6'
+import {
+  financeRecordDialogAdjustmentReasonLabels,
+  RecordDialogFinance6,
+} from '@tc96/blocks/application/record-dialog/record-dialog-finance-6'
 import type {
   FinanceClientBalance,
   FinanceEntry,
@@ -101,8 +104,7 @@ export function createFinanceReceivable(dataset: FinanceDataset) {
   const render = entryDialog(dataset)
   return (dialog: FinanceCreateDialog) =>
     render(dialog, (values) => {
-      const installments =
-        typeof values.installments === 'number' ? values.installments : 1
+      const installments = Number(values.installments) || 1
       const receivable: FinanceReceivable = {
         amountCents: cents(values.amountCents),
         canContact: true,
@@ -132,6 +134,9 @@ export function createFinanceAdjustment(dataset: FinanceDataset) {
             values.direction === 'out'
               ? -Math.abs(cents(values.amountCents))
               : Math.abs(cents(values.amountCents))
+          const reason = values.reason
+            ? financeRecordDialogAdjustmentReasonLabels[values.reason]
+            : null
           dialog.change((records) => {
             const lines = records as readonly FinanceStatementLine[]
             const line: FinanceStatementLine = {
@@ -144,8 +149,8 @@ export function createFinanceAdjustment(dataset: FinanceDataset) {
               entryId: text(values.entryId),
               id: nextId('ajuste'),
               kind: amountCents > 0 ? 'transfer_in' : 'transfer_out',
-              reason: text(values.reason),
-              title: text(values.reason) ?? 'Ajuste de extrato',
+              reason,
+              title: reason ?? 'Ajuste de extrato',
             }
             return [...lines, line]
           })

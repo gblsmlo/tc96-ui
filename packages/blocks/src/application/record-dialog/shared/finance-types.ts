@@ -14,6 +14,8 @@ export interface FinanceRecordDialogOption {
 }
 
 export interface FinanceRecordDialogAccount extends FinanceRecordDialogOption {
+  /** A bank or card logo, shown in place of the type icon where a dialog draws account marks (`RecordDialogFinance7`). */
+  imageUrl?: string
   isDefault?: boolean
   type?: AccountType
 }
@@ -48,6 +50,13 @@ export type FinanceRecordDialogPaymentCategory = 'fintech' | 'saas'
 export type FinanceRecordDialogPaymentStatusChoice = 'pending' | 'settled'
 
 export type FinanceRecordDialogStatementDirection = 'in' | 'out'
+
+export type FinanceRecordDialogAdjustmentReason =
+  | 'bank_fee'
+  | 'correction'
+  | 'interest'
+  | 'other'
+  | 'reversal'
 
 export interface FinanceRecordDialogAlvaraPreviewInput {
   accountId: string | null

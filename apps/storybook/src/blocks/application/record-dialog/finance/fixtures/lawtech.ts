@@ -135,3 +135,17 @@ export const lawtechAlvaraDivisionFor = (
       : null,
   }
 }
+
+const digitalAccountMark = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" rx="4" fill="#7c3aed"/><path d="M4 11V5h3.2a2 2 0 0 1 0 4H5.6M8.4 9 11 11" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
+)}`
+
+export const lawtechTransferAccounts: readonly FinanceRecordDialogAccount[] = [
+  ...lawtechAccounts,
+  {
+    id: 'conta-digital',
+    imageUrl: digitalAccountMark,
+    label: 'Conta digital',
+    type: 'bank',
+  },
+]

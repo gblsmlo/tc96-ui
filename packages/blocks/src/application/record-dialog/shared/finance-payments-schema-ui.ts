@@ -23,7 +23,6 @@ const shared = [
     kind: 'money',
     label: propertyLabels.amount,
     min: 1,
-    placeholder: financeRecordDialogPlaceholders.amount,
     required: true,
   },
   {

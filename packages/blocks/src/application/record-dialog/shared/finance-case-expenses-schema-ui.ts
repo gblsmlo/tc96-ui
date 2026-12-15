@@ -4,7 +4,6 @@ import {
   financeRecordDialogChoose,
   financeRecordDialogCommonTexts,
   financeRecordDialogFieldLabels,
-  financeRecordDialogPlaceholders,
   financeRecordDialogSteps,
 } from './finance-labels'
 
@@ -24,7 +23,6 @@ export const financeCaseExpenseRecordDialogSchema = defineRecordDialog({
       kind: 'money',
       label: propertyLabels.amount,
       min: 1,
-      placeholder: financeRecordDialogPlaceholders.amount,
       required: true,
     },
     {

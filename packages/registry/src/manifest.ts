@@ -206,6 +206,7 @@ export const blockNames = [
   'record-dialog-finance-4',
   'record-dialog-finance-5',
   'record-dialog-finance-6',
+  'record-dialog-finance-7',
   'record-dialog-7',
   'record-dialog-task-1',
   'record-dialog-task-2',
@@ -408,6 +409,8 @@ export const blockSources: Record<BlockName, string> = {
     'application/record-dialog/record-dialog-finance-5',
   'record-dialog-finance-6':
     'application/record-dialog/record-dialog-finance-6',
+  'record-dialog-finance-7':
+    'application/record-dialog/record-dialog-finance-7',
   'record-dialog-7': 'application/record-dialog/record-dialog-7',
   'record-dialog-task-1': 'application/record-dialog/record-dialog-task-1',
   'record-dialog-task-2': 'application/record-dialog/record-dialog-task-2',
@@ -450,6 +453,7 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
     'record-dialog-finance-4',
     'record-dialog-finance-5',
     'record-dialog-finance-6',
+    'record-dialog-finance-7',
   ],
   legal: ['record-dialog-legal'],
   tasks: ['record-dialog-task-1'],

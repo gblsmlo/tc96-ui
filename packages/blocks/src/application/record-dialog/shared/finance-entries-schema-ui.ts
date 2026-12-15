@@ -5,8 +5,7 @@ import {
   financeRecordDialogCommonTexts,
   financeRecordDialogFeeTypeLabels,
   financeRecordDialogFieldLabels,
-  financeRecordDialogMessages,
-  financeRecordDialogPlaceholders,
+  financeRecordDialogInstallmentLabel,
   financeRecordDialogSteps,
 } from './finance-labels'
 
@@ -20,7 +19,6 @@ const amount = {
   kind: 'money',
   label: propertyLabels.amount,
   min: 1,
-  placeholder: financeRecordDialogPlaceholders.amount,
   required: true,
 } as const
 
@@ -37,13 +35,38 @@ const dueOn = {
   required: true,
 } as const
 
+const installmentCounts = [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  18,
+  24,
+  36,
+  48,
+  60,
+  maxFinanceRecordInstallments,
+] as const
+
 const installments = {
   id: 'installments',
-  kind: 'number',
+  kind: 'select',
   label: financeRecordDialogFieldLabels.installments,
-  max: maxFinanceRecordInstallments,
-  min: 1,
-  placeholder: financeRecordDialogPlaceholders.installments,
+  options: installmentCounts.map((count) => ({
+    label: financeRecordDialogInstallmentLabel(count),
+    value: String(count),
+  })),
+  placeholder: financeRecordDialogChoose(
+    financeRecordDialogFieldLabels.installments,
+  ),
   required: true,
 } as const
 
@@ -104,10 +127,6 @@ const valuesStep = {
 
 const entryTexts = {
   ...financeRecordDialogCommonTexts,
-  issues: {
-    ...financeRecordDialogCommonTexts.issues,
-    range: financeRecordDialogMessages.installmentsRange,
-  },
   submitting: 'Criando…',
   title: 'Novo lançamento',
   titleRequired: 'Dê uma descrição ao lançamento.',
@@ -259,59 +278,14 @@ export const financeSaasExpenseRecordDialogSchema = defineRecordDialog({
   texts: { ...entryTexts, submit: 'Criar despesa' },
 })
 
-export const financeTransferRecordDialogSchema = defineRecordDialog({
-  key: 'finance-entry-transfer',
-  properties: [
-    {
-      id: 'accountId',
-      kind: 'select',
-      label: financeRecordDialogFieldLabels.originAccount,
-      placeholder: financeRecordDialogChoose(
-        financeRecordDialogFieldLabels.originAccount,
-      ),
-      required: true,
-    },
-    {
-      id: 'counterpartAccountId',
-      kind: 'select',
-      label: financeRecordDialogFieldLabels.destinationAccount,
-      placeholder: financeRecordDialogChoose(
-        financeRecordDialogFieldLabels.destinationAccount,
-      ),
-      required: true,
-    },
-    {
-      calendarDay: true,
-      id: 'dueOn',
-      kind: 'date',
-      label: financeRecordDialogFieldLabels.date,
-      notAfterToday: true,
-      placeholder: financeRecordDialogChoose(
-        financeRecordDialogFieldLabels.date,
-      ),
-      required: true,
-    },
-    amount,
-  ],
-  defaults: ['accountId', 'counterpartAccountId', 'dueOn', 'amountCents'],
-  texts: {
-    ...financeRecordDialogCommonTexts,
-    submit: 'Transferir',
-    submitting: 'Transferindo…',
-    title: 'Nova transferência',
-  },
-})
-
 export const financeEntryRecordDialogSchemas = {
   lawtech: {
     expense: financeLawtechExpenseRecordDialogSchema,
     income: financeLawtechIncomeRecordDialogSchema,
-    transfer: financeTransferRecordDialogSchema,
   },
   saas: {
     expense: financeSaasExpenseRecordDialogSchema,
     income: financeSaasIncomeRecordDialogSchema,
-    transfer: financeTransferRecordDialogSchema,
   },
 } as const
 
@@ -320,4 +294,3 @@ export type FinanceEntryRecordDialogSchema =
   | typeof financeLawtechIncomeRecordDialogSchema
   | typeof financeSaasExpenseRecordDialogSchema
   | typeof financeSaasIncomeRecordDialogSchema
-  | typeof financeTransferRecordDialogSchema

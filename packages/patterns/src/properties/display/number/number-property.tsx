@@ -5,7 +5,7 @@ import { useState } from 'react'
 import type { TextPropertyLabels } from '../../shared/property-labels'
 import type { PropertyVariant } from '../../shared/property-surface'
 import { TextProperty } from '../text/text-property'
-import { parseNumberPropertyValue } from './number-value'
+import { moneyPlaceholder, parseNumberPropertyValue } from './number-value'
 
 export interface NumberPropertyProps {
   value: number | null
@@ -17,7 +17,7 @@ export interface NumberPropertyProps {
   onValueChange?: (value: number | null) => void
 }
 
-/** An inline number field: a whole number, or an amount in minor units (cents) when `currency` is set. Text that is not a number is kept as typed and reported as `NaN`, so the form can show its issue. */
+/** An inline number field: a whole number, or an amount in minor units (cents) when `currency` is set, which shows zero in that currency (`R$ 0,00`) while empty unless `labels.fallback` says otherwise. Text that is not a number is kept as typed and reported as `NaN`, so the form can show its issue. */
 export function NumberProperty({
   ariaLabel,
   currency,
@@ -44,7 +44,11 @@ export function NumberProperty({
     <TextProperty
       ariaLabel={ariaLabel}
       editing="inline"
-      labels={labels}
+      labels={
+        currency
+          ? { fallback: moneyPlaceholder(currency, locale), ...labels }
+          : labels
+      }
       onCommit={
         onValueChange
           ? (next) => {

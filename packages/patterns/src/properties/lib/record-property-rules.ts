@@ -32,7 +32,9 @@ export function matchesRecordPropertyCondition(
   const value = values[condition.property]
   if ('filled' in condition) return isRecordPropertyFilled(value)
   if ('equals' in condition) return value === condition.equals
-  return typeof value === 'number' && value > condition.above
+  const count =
+    typeof value === 'string' && value !== '' ? Number(value) : value
+  return typeof count === 'number' && count > condition.above
 }
 
 export function isRecordPropertyVisible(

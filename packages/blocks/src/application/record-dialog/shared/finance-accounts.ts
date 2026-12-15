@@ -1,5 +1,8 @@
 import type { PropertyOption } from '@tc96/patterns/properties/core'
-import { accountTypeLabels } from '@tc96/primitives/lib/vocabulary'
+import {
+  accountTypeIcons,
+  accountTypeLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import type {
   FinanceRecordDialogAccount,
   FinanceRecordDialogCategoryOption,
@@ -36,6 +39,20 @@ export function accountOptions(
     label: type ? `${label} · ${accountTypeLabels[type]}` : label,
     value: id,
   }))
+}
+
+export function accountMarkOptions(
+  accounts: readonly FinanceRecordDialogAccount[],
+  role: FinanceRecordAccountRole,
+): readonly PropertyOption[] {
+  return accountsForRole(accounts, role).map(
+    ({ id, imageUrl, label, type }) => ({
+      icon: accountTypeIcons[type ?? 'other'],
+      imageUrl,
+      label,
+      value: id,
+    }),
+  )
 }
 
 export const defaultAccountId = (

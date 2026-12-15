@@ -105,6 +105,7 @@ test('installs the finance record dialogs with the finance block', () => {
     'record-dialog-finance-4',
     'record-dialog-finance-5',
     'record-dialog-finance-6',
+    'record-dialog-finance-7',
   ])
 })
 test('installs the tasks record dialog with the tasks block', () => {
@@ -121,6 +122,7 @@ test('installs each domain block with its own record dialog', () => {
     'record-dialog-finance-4',
     'record-dialog-finance-5',
     'record-dialog-finance-6',
+    'record-dialog-finance-7',
   ])
 })
 test('lists a companion once when it is also named', () => {

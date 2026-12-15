@@ -69,7 +69,11 @@ export function financeRecordDialogSeed(
 ): Record<string, unknown> {
   const seed: Record<string, unknown> = {}
   if (schema.headline) {
-    for (const id of ['title', 'description'])
+    const { title } = schema.headline
+    for (const id of [
+      title.kind === 'money' ? title.id : 'title',
+      'description',
+    ])
       if (values[id] !== undefined) seed[id] = values[id]
   }
   for (const property of schema.properties) {

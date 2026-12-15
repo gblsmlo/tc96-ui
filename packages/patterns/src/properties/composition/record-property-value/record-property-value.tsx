@@ -152,6 +152,14 @@ function asFiles(value: RecordPropertyRawValue): readonly File[] {
     : []
 }
 
+function moneyLabelsOf(
+  text: Partial<TextPropertyLabels> | undefined,
+  placeholder: string | undefined,
+): Partial<TextPropertyLabels> {
+  const { fallback: _fallback, ...rest } = text ?? {}
+  return placeholder ? { ...rest, fallback: placeholder } : rest
+}
+
 function asNumber(value: RecordPropertyRawValue): number | null {
   return typeof value === 'number' ? value : null
 }
@@ -229,10 +237,14 @@ export function RecordPropertyValue({
         currency={
           property.kind === 'money' ? (property.currency ?? 'BRL') : undefined
         }
-        labels={{
-          ...labels?.text,
-          ...(placeholder ? { fallback: placeholder } : {}),
-        }}
+        labels={
+          property.kind === 'money'
+            ? moneyLabelsOf(labels?.text, property.placeholder)
+            : {
+                ...labels?.text,
+                ...(placeholder ? { fallback: placeholder } : {}),
+              }
+        }
         locale={locale}
         onValueChange={change}
         value={asNumber(value)}

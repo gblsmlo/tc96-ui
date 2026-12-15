@@ -190,7 +190,14 @@ function SelectPropertyContent({
 
   return (
     <span className="flex min-w-0 items-center gap-1.5">
-      {Icon ? (
+      {option?.imageUrl ? (
+        <img
+          alt=""
+          className="size-4 shrink-0 rounded-sm object-contain"
+          data-slot="property-image"
+          src={option.imageUrl}
+        />
+      ) : Icon ? (
         <Icon
           aria-hidden
           className={cn(
