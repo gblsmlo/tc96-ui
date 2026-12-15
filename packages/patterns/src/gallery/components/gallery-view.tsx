@@ -2,6 +2,7 @@
 
 import { Empty, EmptyDescription } from '@tc96/primitives/empty'
 import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
+import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 import { skeletonKeys } from '../../layout-shared/lib/skeleton-keys'
@@ -46,40 +47,49 @@ export function GalleryView<TRecord>({
   renderRecord,
 }: GalleryViewProps<TRecord>) {
   return (
-    <div
-      aria-busy={loading ? 'true' : undefined}
-      className={cn(
-        'grid min-w-0 grid-cols-1 items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3',
-        pageSize && (loading || collection.records.length > 0)
-          ? pageRowsClassName[pageSize]
-          : undefined,
-      )}
-      data-page-size={pageSize}
-      data-slot="gallery-view"
+    <ScrollArea
+      className="min-w-0 flex-1"
+      data-slot="gallery-view-scroll-area"
+      viewportProps={{
+        className:
+          'mask-b-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-end)))] [--fade-size:1.5rem]',
+      }}
     >
-      {loading ? (
-        skeletonKeys('gallery-loading', pageSize ?? loadingCount).map(
-          (skeletonKey) => (
-            <GalleryRowSkeleton
-              key={skeletonKey}
-              {...loadingAnatomy}
-              {...(loadingLabel ? { label: loadingLabel } : {})}
+      <div
+        aria-busy={loading ? 'true' : undefined}
+        className={cn(
+          'grid min-w-0 grid-cols-1 items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3',
+          pageSize && (loading || collection.records.length > 0)
+            ? pageRowsClassName[pageSize]
+            : undefined,
+        )}
+        data-page-size={pageSize}
+        data-slot="gallery-view"
+      >
+        {loading ? (
+          skeletonKeys('gallery-loading', pageSize ?? loadingCount).map(
+            (skeletonKey) => (
+              <GalleryRowSkeleton
+                key={skeletonKey}
+                {...loadingAnatomy}
+                {...(loadingLabel ? { label: loadingLabel } : {})}
+              />
+            ),
+          )
+        ) : collection.records.length ? (
+          collection.records.map((record) => (
+            <GalleryViewItem
+              record={record}
+              key={collection.getKey(record)}
+              renderRecord={renderRecord}
             />
-          ),
-        )
-      ) : collection.records.length ? (
-        collection.records.map((record) => (
-          <GalleryViewItem
-            record={record}
-            key={collection.getKey(record)}
-            renderRecord={renderRecord}
-          />
-        ))
-      ) : (
-        <Empty className="col-span-full">
-          <EmptyDescription>{emptyMessage}</EmptyDescription>
-        </Empty>
-      )}
-    </div>
+          ))
+        ) : (
+          <Empty className="col-span-full">
+            <EmptyDescription>{emptyMessage}</EmptyDescription>
+          </Empty>
+        )}
+      </div>
+    </ScrollArea>
   )
 }
