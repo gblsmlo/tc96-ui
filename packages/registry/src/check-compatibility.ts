@@ -173,9 +173,11 @@ export async function checkCompatibility(
     ...loaded.options,
     noEmit: true,
     skipLibCheck: true,
-    // Before installing, anything unavailable becomes any; the implicit any
-    // that follows is not a consumer incompatibility.
-    ...(installed ? {} : { noImplicitAny: false }),
+    // A pending package resolves to any, and the implicit any that follows is
+    // not a consumer incompatibility. With nothing pending the consumer's own
+    // setting stays: turning it off changes inference and reports errors
+    // (new Map of pairs, TS2769) that the consumer's tsc never shows.
+    ...(pending.length ? { noImplicitAny: false } : {}),
   }
   const virtual = new Map<string, string>()
   const existingFiles: string[] = []

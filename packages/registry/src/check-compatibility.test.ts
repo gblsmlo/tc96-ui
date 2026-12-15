@@ -203,7 +203,7 @@ test('follows a tsconfig extends that names a workspace package', async () => {
   await write(
     root,
     'node_modules/react/jsx-runtime.d.ts',
-    'export function jsx(type: string, props: object): unknown\nexport function jsxs(type: string, props: object): unknown\n',
+    'export function jsx(type: string, props: object): unknown\nexport function jsxs(type: string, props: object): unknown\nexport namespace JSX {\n  interface IntrinsicElements {\n    [name: string]: object\n  }\n}\n',
   )
   await write(
     root,
@@ -240,4 +240,14 @@ test('follows a tsconfig extends that names a workspace package', async () => {
   })
   expect(report.diagnostics).toEqual([])
   expect(report.status).toBe('compatible')
+})
+
+test('with nothing pending, the check keeps the consumer noImplicitAny', async () => {
+  const root = await consumer({})
+  const report = await checkCompatibility(
+    root,
+    patternItem('export const echo = (value) => value\n'),
+  )
+  expect(report.status).toBe('incompatible')
+  expect(report.diagnostics.join('\n')).toContain('TS7006')
 })

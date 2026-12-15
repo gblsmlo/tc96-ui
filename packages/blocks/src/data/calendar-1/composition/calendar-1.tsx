@@ -186,7 +186,7 @@ export function Calendar1<
   const orderedRows = useMemo(() => {
     if (layout !== 'datatable' || groupBy === null) return rows
     const grouping = calendarGroupings[groupBy]
-    const rank = new Map(
+    const rank = new Map<string, number>(
       groupCatalogs[grouping.catalog].map(({ id }, index) => [id, index]),
     )
     const rankOf = (row: CalendarRecord) =>
