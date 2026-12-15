@@ -618,6 +618,12 @@ export type CollectionChangeCheck<D, C, R = unknown, A = unknown> = Rule<
     'change.texts takes existing text keys only'
   >
 
+declare const collectionBaseMark: unique symbol
+
+export type CollectionBaseOf<D> = typeof collectionBaseMark extends keyof D
+  ? NonNullable<D[typeof collectionBaseMark]>
+  : never
+
 type Without<T, K extends PropertyKey> = {
   readonly [P in Exclude<keyof T, K>]: T[P]
 }
@@ -639,8 +645,10 @@ export type CollectionExtended<D, R, A> = Without<
   | 'sorts'
   | 'views'
   | '__added'
+  | typeof collectionBaseMark
   | DefinitionFlags<R>
 > & {
+  readonly [collectionBaseMark]?: D | CollectionBaseOf<D>
   readonly columns: readonly (
     | Exclude<
         ElementOf<Member<D, 'columns'>>,
