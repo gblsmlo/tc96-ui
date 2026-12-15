@@ -48,7 +48,7 @@ const meta = {
     onOpenChange: fn(),
     onUrlChange: fn(),
     open: true,
-    titleAncestor: 'Helena Duarte',
+    titleAncestor: 'Acme',
   },
   component: RecordDialogDocument3,
   parameters: { layout: 'padded' },

@@ -9,7 +9,7 @@ const meta = {
     onOpenChange: fn(),
     open: true,
     options: recordDialogDocumentNoteOptions,
-    titleAncestor: 'Helena Duarte',
+    titleAncestor: 'Acme',
   },
   component: RecordDialogDocument1,
   parameters: { layout: 'padded' },

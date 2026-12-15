@@ -7,7 +7,7 @@ const meta = {
     onSave: fn(),
     onOpenChange: fn(),
     open: true,
-    titleAncestor: 'Helena Duarte',
+    titleAncestor: 'Acme',
   },
   component: RecordDialogDocument2,
   parameters: { layout: 'padded' },
