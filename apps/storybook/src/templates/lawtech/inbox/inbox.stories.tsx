@@ -38,7 +38,6 @@ const meta = {
       onAction: fn(),
       onStateChange: fn(),
       pageCount: Math.ceil(total / pageSize),
-      pageSize,
       records: items,
       total,
     },

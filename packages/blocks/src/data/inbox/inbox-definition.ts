@@ -42,8 +42,12 @@ export const inboxDefinition = defineCollection({
   },
   edits: ['read'],
   pagination: true,
+  pageSizes: [6, 12, 24],
   selection: true,
-  defaults: { sort: { id: 'newest', direction: 'desc' } },
+  defaults: {
+    pageSize: 6,
+    sort: { id: 'newest', direction: 'desc' },
+  },
   labels: {
     columns: {
       read: 'Leitura',

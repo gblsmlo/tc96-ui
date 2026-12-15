@@ -93,9 +93,13 @@ export const documentsDefinition = defineCollection({
   },
   events: { upload: collectionType<readonly File[]>() },
   pagination: true,
+  pageSizes: [12, 24, 48],
   selection: true,
   savePreference: true,
-  defaults: { sort: { id: 'newest', direction: 'desc' } },
+  defaults: {
+    pageSize: 12,
+    sort: { id: 'newest', direction: 'desc' },
+  },
   labels: {
     columns: columnLabels,
     sorts: {

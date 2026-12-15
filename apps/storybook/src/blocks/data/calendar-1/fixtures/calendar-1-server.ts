@@ -155,7 +155,8 @@ type CalendarState = Parameters<NonNullable<Calendar1Props['onStateChange']>>[0]
 export type CalendarArrangement = Pick<
   CalendarState,
   'filters' | 'layout' | 'sort'
->
+> &
+  Partial<Pick<CalendarState, 'page' | 'pageSize'>>
 
 const optionRank = (options: readonly string[], value?: string | null) => {
   const index = value ? options.indexOf(value) : -1
@@ -185,7 +186,11 @@ const matches = (
 
 export function arrangeEntries(
   entries: readonly CalendarEntry[],
-  { filters, layout, sort }: CalendarArrangement,
+  {
+    filters,
+    layout,
+    sort,
+  }: Pick<CalendarArrangement, 'filters' | 'layout' | 'sort'>,
 ): CalendarEntry[] {
   if (layout === 'calendar') return [...entries].sort(byStart)
   const filtered = entries.filter(
@@ -199,4 +204,35 @@ export function arrangeEntries(
   if (!sort || !compare) return filtered.sort(byStart)
   const direction = sort.direction === 'asc' ? 1 : -1
   return filtered.sort((a, b) => compare(a, b) * direction || byStart(a, b))
+}
+
+export function pageOfEntries(
+  entries: readonly CalendarEntry[],
+  {
+    layout,
+    page,
+    pageSize,
+  }: Pick<CalendarArrangement, 'layout' | 'page' | 'pageSize'>,
+): {
+  pageCount: number
+  pageSize: number
+  records: CalendarEntry[]
+  total: number
+} {
+  const size = pageSize ?? 10
+  const pageCount = Math.max(1, Math.ceil(entries.length / size))
+  if (layout === 'calendar')
+    return {
+      pageCount,
+      pageSize: size,
+      records: [...entries],
+      total: entries.length,
+    }
+  const current = Math.min(Math.max(page ?? 1, 1), pageCount)
+  return {
+    pageCount,
+    pageSize: size,
+    records: entries.slice((current - 1) * size, current * size),
+    total: entries.length,
+  }
 }

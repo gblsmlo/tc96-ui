@@ -21,7 +21,6 @@ const meta = {
     onAction: fn(),
     onStateChange: fn(),
     pageCount: Math.ceil(total / pageSize),
-    pageSize,
     records: items,
     total,
   },
@@ -302,7 +301,6 @@ export const RenamedCategoryReachesTheRows: Story = {
     <Inbox
       definition={courtView}
       pageCount={meta.args.pageCount}
-      pageSize={pageSize}
       records={items}
       total={total}
     />
