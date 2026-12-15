@@ -3,7 +3,7 @@
   "domains": ["fintech"],
   "nodes": [
     {
-      "id": "Finance",
+      "id": "Finance1",
       "from": "@tc96/blocks/data/finance"
     },
     {
@@ -37,47 +37,47 @@
   ],
   "edges": [
     {
-      "parent": "Finance",
+      "parent": "Finance1",
       "child": "Collection",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Finance",
+      "parent": "Finance1",
       "child": "TextProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Finance",
+      "parent": "Finance1",
       "child": "DateProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Finance",
+      "parent": "Finance1",
       "child": "SelectProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Finance",
+      "parent": "Finance1",
       "child": "ToolbarButton",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Finance",
+      "parent": "Finance1",
       "child": "Alert",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Finance",
+      "parent": "Finance1",
       "child": "Button",
       "slot": "children",
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-data-finance--default"
+  "reference": "blocks-data-finance--finance-1"
 }

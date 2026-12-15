@@ -23,7 +23,7 @@ import {
 import type { StatsFinanceSummary } from '@tc96/blocks/application/stats/finance'
 import { StatsFinance } from '@tc96/blocks/application/stats/finance'
 import {
-  Finance,
+  Finance1,
   type FinanceAccount,
   type FinanceEntry,
   type FinanceEntryView,
@@ -32,13 +32,13 @@ import {
   financeEntriesDefinition,
   financeEntriesParts,
 } from '@tc96/blocks/data/finance'
-import { Button } from '@tc96/primitives/button'
 import {
   defineCollection,
   defineCollectionParts,
   PageFrame,
   type RecordPreviewValue,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { Stack } from '@tc96/primitives/stack'
 import { useState } from 'react'
 
@@ -129,7 +129,7 @@ export interface EntriesTemplateProps {
   /** Current page of the entries list, starting at 1. */
   page: number
   /** Entries per page. */
-  pageSize: number
+  pageSize: 10 | 20 | 50
   /** People who can own an entry in the list filters and cells. */
   owners: FinancePerson[]
   /** Props of the entry preview, without the open state, the record, the schema and the more menu, which the page owns. */
@@ -159,7 +159,7 @@ export interface EntriesTemplateProps {
 /**
  * The entries page of a finance app (Lançamentos): `AppShellInsetSidebar` with the finance navigation and a `PageFrame` whose header holds the title and the
  * "Novo lançamento" action, and whose content is the summary cards and the entries list. Mounts `StatsFinance`,
- * `Finance` with the `entries` context, `RecordPreview1` with its finance schema and `FinanceRecordDialog`. The primary action opens the dialog and
+ * `Finance1`, `RecordPreview1` with its finance schema and `FinanceRecordDialog`. The primary action opens the dialog and
  * activating a row opens the preview of that entry; the page keeps only that UI state.
  */
 export function EntriesTemplate({
@@ -212,12 +212,11 @@ export function EntriesTemplate({
       >
         <Stack gap="4">
           <StatsFinance locale="pt-BR" summary={summary} />
-          <Finance
+          <Finance1
             accounts={accounts}
             catalogs={{ owners }}
-            context="entries"
             counts={counts}
-            defaultState={{ page }}
+            defaultState={{ page, pageSize }}
             definition={entriesView}
             onAction={(action) => {
               if (action.type === 'open') setPreviewId(action.id)
@@ -226,7 +225,6 @@ export function EntriesTemplate({
               if (change.type === 'page') onPageChange(next.page)
             }}
             pageCount={pageCount}
-            pageSize={pageSize}
             parts={entriesParts}
             records={entries.map(readOnly)}
             total={total}

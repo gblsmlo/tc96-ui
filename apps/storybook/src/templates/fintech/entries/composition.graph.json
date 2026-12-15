@@ -19,7 +19,7 @@
       "from": "@tc96/blocks/application/stats/finance"
     },
     {
-      "id": "Finance",
+      "id": "Finance1",
       "from": "@tc96/blocks/data/finance"
     },
     {
@@ -52,7 +52,7 @@
     },
     {
       "parent": "PageFrame",
-      "child": "Finance",
+      "child": "Finance1",
       "slot": "children",
       "cardinality": "one"
     },
