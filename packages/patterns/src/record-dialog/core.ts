@@ -141,6 +141,8 @@ export interface RecordDialogFormProps<
   defaultValues?: Partial<RecordDialogValue<S>>
   /** Sets the properties shown when the dialog first opens, in this order; without it, the schema's `defaults`. Ids the schema lacks are skipped. */
   defaultVisible?: readonly string[]
+  /** Marks `children` as changed, so closing asks for the discard confirmation of `texts.discardTitle` even when the schema values are untouched. */
+  dirty?: boolean
   /** Sets the texts of the displays, by display. */
   displayLabels?: RecordPropertyDisplayLabels
   /** Adds icons for option icon names the vocabulary's `propertyIcons` lacks. */
@@ -181,6 +183,12 @@ export interface RecordDialogFormProps<
   variant?: PropertyVariant
 }
 
+export {
+  extendRecordDialog,
+  type RecordDialogExtended,
+  type RecordDialogExtension,
+  type RecordDialogPropertyPatch,
+} from './lib/extend-record-dialog'
 export {
   defaultRecordDialogValue,
   defineRecordDialog,

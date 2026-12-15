@@ -253,3 +253,37 @@ describe('recordDialogMenuProperties', () => {
     ).toEqual(['priority', 'status', 'assigneeIds', 'dueAt', 'tagIds'])
   })
 })
+
+describe('defineRecordDialog discard texts', () => {
+  const base = {
+    key: 'notes',
+    properties: [],
+    defaults: [],
+    texts: { submit: 'Save', title: 'New note' },
+  } as const
+
+  test('accepts the title, the confirm and the cancel together', () => {
+    expect(() =>
+      defineRecordDialog({
+        ...base,
+        texts: {
+          ...base.texts,
+          discardCancel: 'Keep editing',
+          discardConfirm: 'Discard',
+          discardTitle: 'Discard the note?',
+        },
+      }),
+    ).not.toThrow()
+  })
+
+  test('refuses a discard confirmation with a text missing', () => {
+    expect(() =>
+      defineRecordDialog({
+        ...base,
+        texts: { ...base.texts, discardTitle: 'Discard the note?' },
+      }),
+    ).toThrow(
+      'defineRecordDialog: a discard confirmation needs discardTitle, discardConfirm and discardCancel',
+    )
+  })
+})

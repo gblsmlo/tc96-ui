@@ -55,6 +55,7 @@ export function RecordDialogDocument3({
   return (
     <RecordDialogForm
       {...props}
+      dirty={url !== defaultUrl || name !== ''}
       onCreate={() => {
         if (!valid) {
           setInvalid(true)

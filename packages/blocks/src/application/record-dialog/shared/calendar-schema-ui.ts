@@ -86,6 +86,10 @@ export const calendarRecordDialogSchema = defineRecordDialog({
   defaults: ['schedule', 'eventType', 'location', 'guestIds'],
   createMore: true,
   texts: {
+    discardCancel: 'Continuar editando',
+    discardConfirm: 'Descartar',
+    discardDescription: 'O que você escreveu será perdido.',
+    discardTitle: 'Descartar o evento?',
     cancel: 'Cancelar',
     createMore: 'Criar outro',
     moreProperties: 'Mais propriedades',

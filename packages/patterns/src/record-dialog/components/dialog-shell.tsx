@@ -28,7 +28,8 @@ const STRETCH_MIN_HEIGHT: Record<RecordDialogSize, string | undefined> = {
   large: 'sm:min-h-136',
 }
 
-const TITLE_CLASS = 'font-medium font-sans text-foreground text-sm'
+const TITLE_CLASS =
+  'min-w-0 truncate font-medium font-sans text-foreground text-sm'
 
 interface DialogShellProps {
   actions?: ReactNode
@@ -59,10 +60,10 @@ function TitleTrail({
 
   return (
     <div
-      className="flex flex-wrap items-center gap-1.5 text-sm"
+      className="flex min-w-0 items-center gap-1.5 text-sm"
       data-slot="dialog-title-trail"
     >
-      <span className="text-muted-foreground">{ancestor}</span>
+      <span className="shrink-0 text-muted-foreground">{ancestor}</span>
       <CaretRightIcon
         aria-hidden="true"
         className="size-4 shrink-0 text-muted-foreground"
@@ -149,7 +150,7 @@ export function DialogShell({
         <DialogHeader>
           <div
             className={cn(
-              'flex flex-col gap-2',
+              'flex min-w-0 flex-col gap-2',
               readable && recordDialogReadableColumn,
             )}
             data-slot="dialog-heading"

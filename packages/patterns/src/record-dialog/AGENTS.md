@@ -57,6 +57,12 @@ Parts:
 - `RecordDialogCreateMore` only renders the switch; the consumer passes its state to `keepOpenOnSuccess` and resets its fields after a save.
 - `useRecordDraft` writes `latest` inside `update`, so a Mod+Enter submit in the same event as a blur commit reads the committed value. `reset()` puts back the first draft; `reset(next)` puts back `next`, which a block uses to return to the values of the record being edited, recomputed from its props.
 
+Discard and extension:
+
+- `RecordDialogForm` asks before closing only when the schema's texts carry `discardTitle`, `discardConfirm` and `discardCancel` (`defineRecordDialog` refuses one without the others, since labels have no defaults). It compares the draft with the values it opened with; a body in `children` reports its own change through `dirty`. A successful submit closes without asking.
+- A consumer adds, changes or removes properties of a block's schema with `extendRecordDialog` and passes the result to the block's `schema` prop, never by editing the installed copy; `change` never changes a property's `kind`, because the value type follows it.
+- The title in the header trail and the headline title field truncate with an ellipsis instead of wrapping, so a long name keeps the header on one line.
+
 Scope:
 
 - Every create or edit case is a block (catalog in `packages/blocks/src/AGENTS.md`), so the pattern has no `Usages` page. Editing is a use of the same dialog: `RecordDialogForm` takes the record's values in `defaultValues` and the edit's title and submit label in `texts`, which replaces the schema's.

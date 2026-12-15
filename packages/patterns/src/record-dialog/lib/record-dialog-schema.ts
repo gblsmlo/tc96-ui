@@ -38,6 +38,10 @@ export interface RecordDialogTexts {
   readonly createMore?: string
   readonly titleRequired?: string
   readonly saveFailed?: string
+  readonly discardTitle?: string
+  readonly discardDescription?: string
+  readonly discardConfirm?: string
+  readonly discardCancel?: string
 }
 
 export interface RecordDialogDefinition {
@@ -80,6 +84,15 @@ function validate(schema: RecordDialogDefinition) {
   if (schema.key === '') fail('empty key')
   if (schema.createMore && !schema.texts.createMore) {
     fail('createMore needs texts.createMore')
+  }
+  const { discardCancel, discardConfirm, discardTitle } = schema.texts
+  if (
+    (discardTitle || discardConfirm || discardCancel) &&
+    !(discardTitle && discardConfirm && discardCancel)
+  ) {
+    fail(
+      'a discard confirmation needs discardTitle, discardConfirm and discardCancel',
+    )
   }
   if (schema.properties.length > 0 && !schema.texts.moreProperties) {
     fail('properties need texts.moreProperties')

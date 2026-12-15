@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
+  extendRecordDialog,
   RecordDialog,
   RecordDialogBarShell,
   RecordDialogHeadline,
@@ -10,7 +11,11 @@ import {
   RecordGroupRow,
   useRecordDraft,
 } from '@tc96/patterns'
-import { propertyLabels, statusLabels } from '@tc96/primitives/lib/vocabulary'
+import {
+  enVocabularyLabels,
+  propertyLabels,
+  statusLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { type FormEvent, useEffect, useState } from 'react'
 import {
   expect,
@@ -1737,5 +1742,79 @@ export const TextsReplaceTheSchemaTextsForAnEdit: Story = {
         expect.objectContaining({ status: 'done', title: 'Kickoff' }),
       ),
     )
+  },
+}
+
+const discardRecordDialogSchema = extendRecordDialog(
+  projectRecordDialogSchema,
+  {
+    change: {
+      texts: {
+        discardCancel: 'Keep editing',
+        discardConfirm: 'Discard',
+        discardDescription: 'What you wrote will be lost.',
+        discardTitle: 'Discard the project?',
+      },
+    },
+  },
+)
+
+const cancelProject = (dialog: HTMLElement) =>
+  userEvent.click(
+    within(dialog).getByRole('button', {
+      name: enVocabularyLabels.collection.cancel,
+    }),
+  )
+
+export const AsksBeforeDiscardingAChange: Story = {
+  tags: ['!dev', '!autodocs'],
+  beforeEach: resetSchemaSpies,
+  render: () => <ProjectRowsDialog schema={discardRecordDialogSchema} />,
+  play: async ({ canvasElement }) => {
+    const dialog = await findProjectDialog(canvasElement)
+    await userEvent.type(projectTitle(dialog), 'Kickoff')
+    await cancelProject(dialog)
+
+    const confirm = await screen.findByRole('alertdialog', {
+      name: 'Discard the project?',
+    })
+    await userEvent.click(
+      within(confirm).getByRole('button', { name: 'Keep editing' }),
+    )
+    await waitFor(() =>
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument(),
+    )
+    await expect(projectTitle(dialog)).toHaveValue('Kickoff')
+
+    await cancelProject(dialog)
+    await userEvent.click(
+      within(
+        await screen.findByRole('alertdialog', {
+          name: 'Discard the project?',
+        }),
+      ).getByRole('button', { name: 'Discard' }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.queryByRole('dialog', { name: 'New project' }),
+      ).not.toBeInTheDocument(),
+    )
+    await expect(schemaOnCreate).not.toHaveBeenCalled()
+  },
+}
+
+export const ClosesWithoutAskingWhenUntouched: Story = {
+  tags: ['!dev', '!autodocs'],
+  beforeEach: resetSchemaSpies,
+  render: () => <ProjectRowsDialog schema={discardRecordDialogSchema} />,
+  play: async ({ canvasElement }) => {
+    await cancelProject(await findProjectDialog(canvasElement))
+
+    await waitFor(() =>
+      expect(
+        screen.queryByRole('dialog', { name: 'New project' }),
+      ).not.toBeInTheDocument(),
+    )
+    await expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
   },
 }

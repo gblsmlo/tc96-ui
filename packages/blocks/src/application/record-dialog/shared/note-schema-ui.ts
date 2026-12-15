@@ -51,6 +51,10 @@ export const noteRecordDialogSchema = defineRecordDialog({
   ],
   defaults: ['status', 'priority', 'responsible'],
   texts: {
+    discardCancel: 'Continuar editando',
+    discardConfirm: 'Descartar',
+    discardDescription: 'O que você escreveu será perdido.',
+    discardTitle: 'Descartar a nota?',
     cancel: 'Cancelar',
     moreProperties: 'Mais propriedades',
     saveFailed: 'Não foi possível salvar a nota.',

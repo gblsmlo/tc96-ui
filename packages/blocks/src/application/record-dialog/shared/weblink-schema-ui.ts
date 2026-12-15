@@ -5,6 +5,10 @@ export const weblinkRecordDialogSchema = defineRecordDialog({
   properties: [],
   defaults: [],
   texts: {
+    discardCancel: 'Continuar editando',
+    discardConfirm: 'Descartar',
+    discardDescription: 'O que você escreveu será perdido.',
+    discardTitle: 'Descartar o weblink?',
     cancel: 'Cancelar',
     description: 'Cole o endereço de uma página para guardá-la nos documentos.',
     saveFailed: 'Não foi possível salvar o weblink.',

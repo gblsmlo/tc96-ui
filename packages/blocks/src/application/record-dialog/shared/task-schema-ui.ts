@@ -93,6 +93,10 @@ export const taskRecordDialogSchema = defineRecordDialog({
   defaults: ['status', 'assigneeIds', 'priority'],
   createMore: true,
   texts: {
+    discardCancel: 'Continuar editando',
+    discardConfirm: 'Descartar',
+    discardDescription: 'O que você escreveu será perdido.',
+    discardTitle: 'Descartar a tarefa?',
     cancel: 'Cancelar',
     createMore: 'Criar mais',
     moreProperties: 'Mais propriedades',

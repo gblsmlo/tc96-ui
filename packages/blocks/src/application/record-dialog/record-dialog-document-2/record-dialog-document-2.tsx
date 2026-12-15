@@ -9,11 +9,12 @@ import { useMemo, useState } from 'react'
 import {
   recordDialogDocumentBody,
   recordDialogDocumentEditTexts,
+  recordDialogDocumentUntitled,
 } from '../shared/document-labels'
 import { documentRecordDialogSchema } from '../shared/document-schema-ui'
 import type { RecordDialogDocumentProps } from '../shared/document-types'
 
-/** The create and edit dialog of a document page: `RecordDialogForm` in the same readable layout as `RecordDialogDocument1`, drawn from `documentRecordDialogSchema` (`shared/document-schema-ui.ts`), with the title and the rich text body and no property values under it. With `document` it edits that page (its title and body filled in, Editar documento, Salvar documento, and a copy link button when `onCopyLink` is passed); without it, it creates one. `onSave` receives the title and the body. Texts are pt-BR. It never saves and never fetches. */
+/** The create and edit dialog of a document page: `RecordDialogForm` in the same readable layout as `RecordDialogDocument1`, drawn from `documentRecordDialogSchema` (`shared/document-schema-ui.ts`), with the title and the rich text body and no property values under it. With `document` it edits that page (its title and body filled in, Editar documento, Salvar documento, and a copy link button when `onCopyLink` is passed); without it, it creates one. `onSave` receives the title, `Sem título` when left empty, and the body. Texts are pt-BR. It never saves and never fetches. */
 export function RecordDialogDocument2({
   document = null,
   onCopyLink,
@@ -25,9 +26,11 @@ export function RecordDialogDocument2({
   const [shownDocument, setShownDocument] = useState(document)
   const [body, setBody] = useState<RichTextValue>(document?.body ?? [])
   const [editorKey, setEditorKey] = useState(0)
+  const [bodyEdited, setBodyEdited] = useState(false)
 
   const resetBody = () => {
     setBody(document?.body ?? [])
+    setBodyEdited(false)
     setEditorKey((key) => key + 1)
   }
 
@@ -58,8 +61,11 @@ export function RecordDialogDocument2({
       }
       bodyWidth="readable"
       defaultValues={defaultValues}
+      dirty={bodyEdited}
       layout="inline"
-      onCreate={(values) => onSave({ body, title: values.title })}
+      onCreate={(values) =>
+        onSave({ body, title: values.title || recordDialogDocumentUntitled })
+      }
       onOpenChange={(open) => {
         onOpenChange(open)
         if (!open) resetBody()
@@ -80,7 +86,10 @@ export function RecordDialogDocument2({
         aria-label={recordDialogDocumentBody.label}
         defaultValue={body.length > 0 ? body : undefined}
         key={editorKey}
-        onValueChange={setBody}
+        onValueChange={(value) => {
+          setBody(value)
+          setBodyEdited(true)
+        }}
         placeholder={recordDialogDocumentBody.placeholder}
       />
     </RecordDialogForm>
