@@ -1238,7 +1238,11 @@ export function Collection<
                 definition={definition}
                 onChange={apply}
                 page={current.page}
-                pageCount={drawnLayout === 'kanban' ? undefined : pageCount}
+                pageCount={
+                  drawnLayout === 'kanban' || drawnLayout === 'calendar'
+                    ? undefined
+                    : pageCount
+                }
                 pageSize={current.pageSize ?? pageSize}
                 slot={renderSlot('footer')}
                 texts={texts}
