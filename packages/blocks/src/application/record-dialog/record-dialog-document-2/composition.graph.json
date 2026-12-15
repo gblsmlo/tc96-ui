@@ -1,10 +1,10 @@
 {
-  "block": "application/record-dialog/record-dialog-note-1",
+  "block": "application/record-dialog/record-dialog-document-2",
   "domains": ["saas"],
   "nodes": [
     {
-      "id": "RecordDialogNote1",
-      "from": "@tc96/blocks/application/record-dialog/record-dialog-note-1"
+      "id": "RecordDialogDocument2",
+      "from": "@tc96/blocks/application/record-dialog/record-dialog-document-2"
     },
     {
       "id": "RecordDialogForm",
@@ -17,7 +17,7 @@
   ],
   "edges": [
     {
-      "parent": "RecordDialogNote1",
+      "parent": "RecordDialogDocument2",
       "child": "RecordDialogForm",
       "slot": "children",
       "cardinality": "one"
@@ -29,5 +29,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-record-dialog-notes-recorddialognote1--default"
+  "reference": "blocks-application-record-dialog-documents-recorddialogdocument2--default"
 }

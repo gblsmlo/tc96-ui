@@ -19,7 +19,7 @@ import {
 } from '../shared/note-values'
 
 /** The create and edit dialog of a note: `RecordDialogForm` in its inline layout, drawn from `noteRecordDialogSchema` (`shared/note-schema-ui.ts`, the file to edit): the title, the rich text body, and the values as `badge`s side by side at the foot of the body. Status, Prioridade and Responsável show first. With `note` it edits that note (its values and body filled in, Editar nota, Salvar nota, and a copy link button when `onCopyLink` is passed); without it, it creates one. The body is not part of the schema: `onSave` receives it as `body` next to the other values. Labels and icons come from the vocabulary; texts are pt-BR. It never saves and never fetches. */
-export function RecordDialogNote1({
+export function RecordDialogDocument1({
   displayLabels,
   locale = 'pt-BR',
   note = null,

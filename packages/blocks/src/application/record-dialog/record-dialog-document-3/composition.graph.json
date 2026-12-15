@@ -1,0 +1,53 @@
+{
+  "block": "application/record-dialog/record-dialog-document-3",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RecordDialogDocument3",
+      "from": "@tc96/blocks/application/record-dialog/record-dialog-document-3"
+    },
+    {
+      "id": "RecordDialogForm",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Field",
+      "from": "@tc96/primitives/field"
+    },
+    {
+      "id": "FieldLabel",
+      "from": "@tc96/primitives/field"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/primitives/input"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialogDocument3",
+      "child": "RecordDialogForm",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialogForm",
+      "child": "Field",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Field",
+      "child": "FieldLabel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Field",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-dialog-documents-recorddialogdocument3--default"
+}

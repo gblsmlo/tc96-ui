@@ -3577,15 +3577,38 @@
     "createRecordDialog4StageOptions",
     "defaultRecordDialog4TagOptions"
   ],
-  "block:record-dialog-note-1": [
+  "block:record-dialog-document-1": [
     "NoteRecordDialogSchema",
-    "RecordDialogNote1",
-    "RecordDialogNote1Props",
-    "RecordDialogNote1Values",
+    "RecordDialogDocument1",
+    "RecordDialogDocument1Props",
+    "RecordDialogDocument1Values",
     "noteRecordDialogSchema",
     "recordDialogNoteDisplayLabels",
     "recordDialogNoteEditTexts",
     "resolveRecordDialogNoteDisplayLabels"
+  ],
+  "block:record-dialog-document-2": [
+    "DocumentRecordDialogSchema",
+    "RecordDialogDocument2",
+    "RecordDialogDocument2Document",
+    "RecordDialogDocument2Props",
+    "RecordDialogDocument2Values",
+    "documentRecordDialogSchema",
+    "recordDialogDocumentBody",
+    "recordDialogDocumentEditTexts"
+  ],
+  "block:record-dialog-document-3": [
+    "RecordDialogDocument3",
+    "RecordDialogDocument3Preview",
+    "RecordDialogDocument3PreviewState",
+    "RecordDialogDocument3Props",
+    "RecordDialogDocument3Values",
+    "WeblinkRecordDialogSchema",
+    "isWeblinkUrl",
+    "normalizeWeblinkUrl",
+    "recordDialogWeblinkFields",
+    "weblinkNameOf",
+    "weblinkRecordDialogSchema"
   ],
   "block:record-dialog-legal": [
     "LegalRecordDialog",
