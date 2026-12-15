@@ -221,7 +221,8 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     ) : undefined
 
   const body = (() => {
-    if (schema.properties.length === 0) return lead
+    if (schema.properties.length === 0)
+      return headlineNode ? <RecordDialogInlineShell headline={lead} /> : lead
     if (layout === 'bar') {
       return (
         <RecordDialogBarShell
