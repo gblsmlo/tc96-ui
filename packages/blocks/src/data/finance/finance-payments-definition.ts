@@ -28,7 +28,6 @@ export const financePaymentsDefinition = defineCollection({
   columns: [
     { id: 'title', size: 320, loading: 'title' },
     { id: 'client', size: 220, hideable: true, icon: 'client' },
-    { id: 'amount', size: 150, hideable: true, icon: 'amount', align: 'end' },
     {
       id: 'status',
       size: 150,
@@ -37,6 +36,7 @@ export const financePaymentsDefinition = defineCollection({
       loading: 'badge',
     },
     { id: 'method', size: 180, hideable: true, icon: 'method' },
+    { id: 'amount', size: 150, hideable: true, icon: 'amount' },
     { id: 'date', size: 140, hideable: true, icon: 'date' },
   ],
   sorts: ['date', 'amount', 'client'],
@@ -53,8 +53,10 @@ export const financePaymentsDefinition = defineCollection({
   edits: ['status'],
   events: { export: collectionType<null>() },
   pagination: true,
+  pageSizes: [10, 20, 50],
   selection: true,
   savePreference: true,
+  defaults: { pageSize: 20 },
   labels: {
     columns: {
       amount: financeTerms.amount,

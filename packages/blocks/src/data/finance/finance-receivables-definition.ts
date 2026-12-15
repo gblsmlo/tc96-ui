@@ -27,8 +27,8 @@ export const financeReceivablesDefinition = defineCollection({
   views: { all: true, saved: true },
   columns: [
     { id: 'title', size: 320, loading: 'title' },
-    { id: 'installment', size: 260, hideable: true, icon: 'installment' },
-    { id: 'amount', size: 140, hideable: true, icon: 'amount', align: 'end' },
+    { id: 'service', size: 240, hideable: true, icon: 'service' },
+    { id: 'installment', size: 120, hideable: true, icon: 'installment' },
     { id: 'due', size: 160, hideable: true, icon: 'due' },
     { id: 'lastContact', size: 150, hideable: true, icon: 'lastContact' },
     {
@@ -38,6 +38,7 @@ export const financeReceivablesDefinition = defineCollection({
       icon: 'charge',
       loading: 'badge',
     },
+    { id: 'amount', size: 140, hideable: true, icon: 'amount' },
   ],
   sorts: ['due', 'amount'],
   filters: {
@@ -55,8 +56,10 @@ export const financeReceivablesDefinition = defineCollection({
   events: { export: collectionType<null>() },
   create: {},
   pagination: true,
+  pageSizes: [10, 20, 50],
   selection: true,
   savePreference: true,
+  defaults: { pageSize: 20 },
   labels: {
     columns: {
       amount: financeTerms.amount,
@@ -64,6 +67,7 @@ export const financeReceivablesDefinition = defineCollection({
       due: financeTerms.due,
       installment: 'Parcela',
       lastContact: 'Último contato',
+      service: 'Serviço',
       title: financeTerms.client,
     },
     sorts: { due: financeTerms.due, amount: financeTerms.amount },
@@ -86,6 +90,7 @@ export const financeReceivablesDefinition = defineCollection({
     empty: 'Nenhuma parcela vencida ou a vencer nos próximos 3 dias.',
     emptyFiltered: 'Nenhuma parcela com esses filtros.',
     emptyGroup: 'Nenhuma parcela neste grupo.',
+    installmentOf: '{number} de {count}',
     errorTitle: 'Não foi possível carregar a fila de cobrança',
     loading: 'Carregando cobranças',
     noCharge: financeTerms.noCharge,

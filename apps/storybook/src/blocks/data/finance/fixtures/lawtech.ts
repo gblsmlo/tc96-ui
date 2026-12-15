@@ -376,8 +376,9 @@ const receivables: FinanceReceivable[] = [
     chargeFailedOn: null,
     due: { label: '20 dias em atraso', tone: 'danger' },
     id: 'parcela-101',
-    installment: 'Honorários contratuais · 3 de 12',
+    installment: { count: 12, number: 3 },
     lastContact: '18/11/2026',
+    service: 'Honorários contratuais',
     title: 'Moinho Santa Clara Ltda.',
   },
   {
@@ -389,8 +390,9 @@ const receivables: FinanceReceivable[] = [
     chargeFailedOn: null,
     due: { label: 'Vence em 15 dias', tone: 'neutral' },
     id: 'parcela-114',
-    installment: 'Honorários contratuais · 1 de 6',
+    installment: { count: 6, number: 1 },
     lastContact: 'Nunca cobrado',
+    service: 'Honorários contratuais',
     title: 'Clínica Vida Plena',
   },
   {
@@ -401,8 +403,9 @@ const receivables: FinanceReceivable[] = [
     chargeFailedOn: '2026-11-19',
     due: { label: '12 dias em atraso', tone: 'danger' },
     id: 'parcela-106',
-    installment: 'Reembolso de diligência',
+    installment: null,
     lastContact: 'Nunca cobrado',
+    service: 'Reembolso de diligência',
     title: 'TransVale Logística S.A.',
   },
   {
@@ -414,8 +417,9 @@ const receivables: FinanceReceivable[] = [
     chargeFailedOn: null,
     due: { label: 'Vence hoje', tone: 'warning' },
     id: 'parcela-112',
-    installment: 'Parecer tributário · 2 de 3',
+    installment: { count: 3, number: 2 },
     lastContact: '20/11/2026',
+    service: 'Parecer tributário',
     title: 'Orion Tecnologia Ltda.',
   },
   {
@@ -426,8 +430,9 @@ const receivables: FinanceReceivable[] = [
     chargeFailedOn: null,
     due: { label: 'Vence em 3 dias', tone: 'neutral' },
     id: 'parcela-115',
-    installment: 'Honorários mensais · 11 de 12',
+    installment: { count: 12, number: 11 },
     lastContact: '01/11/2026',
+    service: 'Honorários mensais',
     title: 'Padaria Pão Dourado',
   },
   {
@@ -438,8 +443,9 @@ const receivables: FinanceReceivable[] = [
     chargeFailedOn: null,
     due: { label: '30 dias em atraso', tone: 'danger' },
     id: 'parcela-116',
-    installment: 'Acordo extrajudicial · 4 de 10',
+    installment: { count: 10, number: 4 },
     lastContact: '05/11/2026',
+    service: 'Acordo extrajudicial',
     title: 'Construtora Horizonte',
   },
   {
@@ -450,8 +456,9 @@ const receivables: FinanceReceivable[] = [
     chargeFailedOn: null,
     due: { label: '5 dias em atraso', tone: 'danger' },
     id: 'parcela-117',
-    installment: 'Honorários iniciais · 1 de 2',
+    installment: { count: 2, number: 1 },
     lastContact: '21/11/2026',
+    service: 'Honorários iniciais',
     title: 'Helena Prado',
   },
   {
@@ -462,8 +469,9 @@ const receivables: FinanceReceivable[] = [
     chargeFailedOn: null,
     due: { label: 'Vence hoje', tone: 'warning' },
     id: 'parcela-118',
-    installment: 'Honorários mensais · 8 de 12',
+    installment: { count: 12, number: 8 },
     lastContact: '25/10/2026',
+    service: 'Honorários mensais',
     title: 'Escola Pequeno Saber',
   },
   {
@@ -474,8 +482,9 @@ const receivables: FinanceReceivable[] = [
     chargeFailedOn: null,
     due: { label: 'Vence em 2 dias', tone: 'warning' },
     id: 'parcela-119',
-    installment: 'Honorários mensais · 2 de 12',
+    installment: { count: 12, number: 2 },
     lastContact: '24/11/2026',
+    service: 'Honorários mensais',
     title: 'Farmácia Bem Viver',
   },
 ]
@@ -485,7 +494,7 @@ const openingBalanceCents = 1843000
 const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   {
     amountCents: openingBalanceCents,
-    category: null,
+    categoryId: null,
     counterpartAccount: null,
     day: '2026-11-01',
     entryId: null,
@@ -496,7 +505,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: -12000,
-    category: null,
+    categoryId: null,
     counterpartAccount: null,
     day: '2026-11-03',
     entryId: null,
@@ -507,7 +516,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: 980000,
-    category: 'Honorários',
+    categoryId: 'honorarios',
     counterpartAccount: null,
     day: '2026-11-05',
     entryId: 'lanc-103',
@@ -518,7 +527,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: -59900,
-    category: 'Software',
+    categoryId: 'software',
     counterpartAccount: null,
     day: '2026-11-06',
     entryId: 'lanc-111',
@@ -529,7 +538,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: 59900,
-    category: 'Software',
+    categoryId: 'software',
     counterpartAccount: null,
     day: '2026-11-07',
     entryId: 'lanc-111',
@@ -540,7 +549,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: -300000,
-    category: null,
+    categoryId: null,
     counterpartAccount: 'Caixa do escritório',
     counterpartAccountType: 'cash',
     day: '2026-11-12',
@@ -552,7 +561,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: -125000,
-    category: 'Custas processuais',
+    categoryId: 'custas',
     counterpartAccount: null,
     day: '2026-11-14',
     entryId: 'lanc-120',
@@ -563,7 +572,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: 1500000,
-    category: null,
+    categoryId: null,
     counterpartAccount: null,
     day: '2026-11-17',
     entryId: 'lanc-104',
@@ -574,7 +583,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: 200000,
-    category: null,
+    categoryId: null,
     counterpartAccount: 'Banco do Brasil',
     counterpartAccountType: 'bank',
     day: '2026-11-18',
@@ -586,7 +595,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: -680000,
-    category: 'Aluguel',
+    categoryId: 'aluguel',
     counterpartAccount: null,
     day: '2026-11-20',
     entryId: 'lanc-122',
@@ -597,7 +606,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: 88000,
-    category: 'Honorários',
+    categoryId: 'honorarios',
     counterpartAccount: null,
     day: '2026-11-22',
     entryId: 'lanc-123',
@@ -608,7 +617,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: -45000,
-    category: 'Custas processuais',
+    categoryId: 'custas',
     counterpartAccount: null,
     day: '2026-11-24',
     entryId: 'lanc-124',
@@ -619,7 +628,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: -420000,
-    category: null,
+    categoryId: null,
     counterpartAccount: 'Cartão corporativo',
     counterpartAccountType: 'credit_card',
     day: '2026-11-26',

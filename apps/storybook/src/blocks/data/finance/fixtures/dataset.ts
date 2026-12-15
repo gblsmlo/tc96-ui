@@ -93,7 +93,11 @@ export function statementOf({
   const lines: FinanceStatementLine[] = movements.map((line) => {
     running =
       line.kind === 'opening' ? line.amountCents : running + line.amountCents
-    return { ...line, balanceCents: running }
+    return {
+      ...line,
+      balanceCents: running,
+      canEdit: line.kind !== 'opening',
+    }
   })
   const opening = lines.find((line) => line.kind === 'opening')
   const moves = lines.filter((line) => line.kind !== 'opening')

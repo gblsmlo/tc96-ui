@@ -163,6 +163,42 @@ function CategoryCell(cell: EntryCell) {
   )
 }
 
+type StatementCell = CollectionCellProps<
+  typeof financeStatementDefinition,
+  FinancePartsOptions
+>
+
+function StatementCategoryCell(cell: StatementCell) {
+  const { labels, options, record, report, texts } = cell
+  const direction =
+    financeCategoryDirectionOf[financeSignDirection(record.amountCents)]
+  return (
+    <FinanceSelectField
+      cell={cell}
+      emptyLabel={texts.noCategory}
+      label={labels.columns.category}
+      onChange={
+        record.canEdit && direction
+          ? (value) =>
+              report({
+                field: 'categoryId',
+                id: record.id,
+                type: 'edit',
+                value,
+              })
+          : undefined
+      }
+      options={options.categories.filter(
+        (category) =>
+          category.id === record.categoryId ||
+          !category.direction ||
+          category.direction === direction,
+      )}
+      value={record.categoryId}
+    />
+  )
+}
+
 export const financeEntriesParts = defineCollectionParts<
   typeof financeEntriesDefinition,
   FinancePartsOptions
@@ -310,8 +346,16 @@ export const financeReceivablesParts = defineCollectionParts<
 >(financeReceivablesDefinition, {
   cells: {
     title: FinanceTitleCell,
-    installment: ({ record }) => (
-      <FinanceTextField value={record.installment} />
+    service: ({ record }) => <FinanceTextField value={record.service} />,
+    installment: ({ record, texts }) => (
+      <FinanceTextField
+        value={
+          record.installment &&
+          texts.installmentOf
+            .replace('{number}', String(record.installment.number))
+            .replace('{count}', String(record.installment.count))
+        }
+      />
     ),
     amount: (cell) => (
       <FinanceAmountField
@@ -479,7 +523,7 @@ export const financeStatementParts = defineCollectionParts<
         type={record.counterpartAccountType}
       />
     ),
-    category: ({ record }) => <FinanceTextField value={record.category} />,
+    category: StatementCategoryCell,
     reason: ({ record }) => <FinanceTextField value={record.reason} />,
     amount: (cell) => (
       <FinanceAmountField
