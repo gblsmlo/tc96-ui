@@ -69,5 +69,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-data-documents-document1--default"
+  "reference": "blocks-data-documents--document-1"
 }
