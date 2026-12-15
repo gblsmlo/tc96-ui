@@ -7,10 +7,13 @@ import {
 import { Card } from '@tc96/primitives/card'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'
+import { renderDocumentCard } from '../collection/fixtures/document-renderers'
 import {
+  createDocumentCollection,
   type DocumentRecord,
   initialDocuments,
 } from '../collection/fixtures/documents'
+import { RecordsPager } from '../collection/fixtures/records-pager'
 import { galleryControlArgs } from './gallery-controls.ts'
 import { LOAD_DELAY } from './gallery-data.ts'
 import { ComposedGallery, DocumentsGallery } from './gallery-layouts.tsx'
@@ -204,6 +207,43 @@ export const Documents: Story = {
     await expect(
       canvas.getByRole('navigation', { name: 'Paginação de documentos' }),
     ).toBeVisible()
+  },
+}
+
+export const ScrollsInsideBoundedParent: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: (args) => (
+    <div className="flex h-96 flex-col gap-3">
+      <GalleryView
+        collection={createDocumentCollection(pageOne)}
+        pageSize={9}
+        renderRecord={renderDocumentCard(args)}
+      />
+      <RecordsPager
+        label="Paginação de documentos"
+        onPageChange={() => undefined}
+        page={1}
+        pageCount={2}
+      />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const scrollArea = canvasElement.querySelector<HTMLElement>(
+      '[data-slot="gallery-view-scroll-area"]',
+    )
+    const viewport = scrollArea?.querySelector<HTMLElement>(
+      '[data-slot="scroll-area-viewport"]',
+    )
+    if (!scrollArea || !viewport)
+      throw new Error('The story did not render the gallery scroll area.')
+    const pager = within(canvasElement).getByRole('navigation', {
+      name: 'Paginação de documentos',
+    })
+
+    await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight)
+    await expect(pager.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      scrollArea.getBoundingClientRect().bottom,
+    )
   },
 }
 

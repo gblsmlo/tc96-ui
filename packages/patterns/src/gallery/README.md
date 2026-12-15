@@ -25,11 +25,13 @@ Cases: 100 and 1000 items in source order. Data is seeded (seed 96). The bench i
 
 | Case | Scenario | Items | Commits | Wall median (ms) | Profiler median (ms) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| gallery 100 | mount | 100 | 1 | 4.5 | 3.5 |
-| gallery 100 | parent re-render | 0 | 1 | 0.8 | 0.1 |
-| gallery 1000 | mount | 1000 | 1 | 9.0 | 7.5 |
-| gallery 1000 | parent re-render | 0 | 1 | 2.3 | 0.5 |
+| gallery 100 | mount | 100 | 2 | 3.1 | 2.3 |
+| gallery 100 | parent re-render | 0 | 1 | 0.4 | 0.2 |
+| gallery 1000 | mount | 1000 | 2 | 7.2 | 5.7 |
+| gallery 1000 | parent re-render | 0 | 1 | 1.0 | 0.4 |
 
-Environment: 2026-10-12, Bun 1.4.2, JSDOM 26.1.0 with no layout, React 19.1.1 development build, Apple M4 x10, seed 96, 5 iterations per interaction with 1 warmup and 3 fresh-container mount iterations. The committed baseline is `scripts/bench/results/gallery.base.json`. Render counts gate; times are a report and differences below 10% are noise.
+Mount takes two commits since the grid sits in a `ScrollArea`: the Base UI scroll area measures its overflow after the first commit and sets state, which commits again without running `renderRecord` (`items` stays at the record count).
+
+Environment: 2026-12-14, Bun 1.5.0, JSDOM 26.1.0 with no layout, React 19.1.1 development build, Apple M4 x10, seed 96, 5 iterations per interaction with 1 warmup and 3 fresh-container mount iterations. The committed baseline is `scripts/bench/results/gallery.base.json`. Render counts gate; times are a report and differences below 10% are noise.
 
 Reading the table: mounting calls `renderRecord` once per item, while a parent re-render with unchanged inputs calls it zero times at either scale.
