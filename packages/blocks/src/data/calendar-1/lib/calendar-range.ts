@@ -10,7 +10,7 @@ import {
   fromZonedDateTime,
   toZonedDateTime,
 } from '@tc96/core/helpers/zoned-date-time'
-import type { ScheduleValue } from '@tc96/patterns/properties/display/schedule/schedule-value'
+import type { ScheduleValue } from '@tc96/patterns/properties/core'
 import type {
   CalendarEntry,
   CalendarFormatters,

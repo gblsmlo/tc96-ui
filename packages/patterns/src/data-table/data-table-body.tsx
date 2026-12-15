@@ -93,12 +93,14 @@ export function DataTableBody<TData extends RowData>({
   const groupByRowId = useMemo(
     () =>
       getRowGroup
-        ? new Map(rows.map((row) => [row.id, getRowGroup(row.original)]))
+        ? new Map<string, string | null>(
+            rows.map((row) => [row.id, getRowGroup(row.original)]),
+          )
         : NO_ROW_GROUPS,
     [getRowGroup, rows],
   )
   const indexByRowId = useMemo(
-    () => new Map(rows.map((row, index) => [row.id, index])),
+    () => new Map<string, number>(rows.map((row, index) => [row.id, index])),
     [rows],
   )
   const rowIds = useMemo(() => rows.map((row) => row.id), [rows])

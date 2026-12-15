@@ -21,9 +21,13 @@ export function RecordDialogInlineShell({
       data-slot="record-dialog-inline-shell"
     >
       {headline}
-      <div className={recordDialogInlineShellVariants({ part: 'properties' })}>
-        {children}
-      </div>
+      {children ? (
+        <div
+          className={recordDialogInlineShellVariants({ part: 'properties' })}
+        >
+          {children}
+        </div>
+      ) : null}
     </div>
   )
 }

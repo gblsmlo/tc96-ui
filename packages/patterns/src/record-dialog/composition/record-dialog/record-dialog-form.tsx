@@ -2,6 +2,16 @@
 
 import { DotsThreeIcon } from '@phosphor-icons/react'
 import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogPopup,
+  AlertDialogTitle,
+} from '@tc96/primitives/alert-dialog'
+import { Button } from '@tc96/primitives/button'
+import {
   Menu,
   MenuCheckboxItem,
   MenuPopup,
@@ -52,7 +62,7 @@ function draftOf<S extends RecordDialogDefinition>(
   return { ...defaultRecordDialogValue(schema), ...defaultValues } as Draft
 }
 
-/** The dialog of a record, built from a `defineRecordDialog` schema on `RecordDialog`, in its inline shell (values side by side at the foot of the body, under the headline and `children`), its row shell (one labeled row per property, its icon drawn inside the value) or its bar shell (values in a bar over `children`): the title and description headline when the schema has one, the properties shown first (`defaults`, or `defaultVisible`) as `RecordPropertyValue` displays, a menu that adds or removes the others, and the create-more switch when the schema asks for it. A schema with neither headline nor properties renders `children` alone, such as a rename input under `texts.description`. A required title left empty shows `texts.titleRequired` on submit. It never saves and never fetches: `onCreate` receives the values, and a rejection shows its message in the dialog. */
+/** The dialog of a record, built from a `defineRecordDialog` schema on `RecordDialog`, in its inline shell (values side by side at the foot of the body, under the headline and `children`), its row shell (one labeled row per property, its icon drawn inside the value) or its bar shell (values in a bar over `children`): the title and description headline when the schema has one, the properties shown first (`defaults`, or `defaultVisible`) as `RecordPropertyValue` displays, a menu that adds or removes the others, and the create-more switch when the schema asks for it. A schema with neither headline nor properties renders `children` alone, such as a rename input under `texts.description`. A required title left empty shows `texts.titleRequired` on submit. With `texts.discardTitle`, closing after a change (or while `dirty`) asks first in a COSS `AlertDialog` whose confirm button is destructive. It never saves and never fetches: `onCreate` receives the values, and a rejection shows its message in the dialog. */
 export function RecordDialogForm<S extends RecordDialogDefinition>({
   actions,
   bodyWidth,
@@ -60,6 +70,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   className,
   defaultValues,
   defaultVisible,
+  dirty = false,
   displayLabels,
   icons,
   layout = 'inline',
@@ -108,10 +119,13 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [titleError, setTitleError] = useState(false)
   const [createMore, setCreateMore] = useState(false)
+  const [confirmingDiscard, setConfirmingDiscard] = useState(false)
+  const saved = useRef(false)
 
   useEffect(() => {
     seededKey.current = seedKey
     if (!open) return
+    saved.current = false
     resetDraft(draftOf(seed.current.schema, seed.current.defaultValues))
   }, [open, seedKey, resetDraft])
 
@@ -128,6 +142,15 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   }
 
   const shown = visibleRecordDialogProperties(schema, visible)
+
+  const changed =
+    dirty ||
+    JSON.stringify(draft) !== JSON.stringify(draftOf(schema, defaultValues))
+
+  const close = () => {
+    onOpenChange(false)
+    reset()
+  }
 
   const headlineNode = headline ? (
     <div className="grid gap-1">
@@ -221,7 +244,8 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     ) : undefined
 
   const body = (() => {
-    if (schema.properties.length === 0) return lead
+    if (schema.properties.length === 0)
+      return headlineNode ? <RecordDialogInlineShell headline={lead} /> : lead
     if (layout === 'bar') {
       return (
         <RecordDialogBarShell
@@ -258,55 +282,90 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   })()
 
   return (
-    <RecordDialog
-      actions={actions}
-      bodyWidth={bodyWidth}
-      cancelLabel={texts.cancel}
-      className={className}
-      description={texts.description}
-      errorMessage={errorMessage}
-      footerStart={createMoreSwitch}
-      keepOpenOnSuccess={createMore}
-      onOpenChange={(next) => {
-        onOpenChange(next)
-        if (!next) reset()
-      }}
-      onSubmit={async () => {
-        setErrorMessage(null)
-        const values = headline
-          ? {
-              ...latest.current,
-              description: latest.current.description.trim(),
-              title: latest.current.title.trim(),
-            }
-          : latest.current
-        if (headline?.title.required && values.title === '') {
-          setTitleError(true)
-          return false
-        }
-        try {
-          await onCreate(values as unknown as RecordDialogValue<S>)
-        } catch (error) {
-          setErrorMessage(
-            error instanceof Error && error.message
-              ? error.message
-              : (texts.saveFailed ?? null),
-          )
-          return false
-        }
-        if (createMore) reset()
-        return true
-      }}
-      open={open}
-      size={size}
-      stretchBody
-      submitLabel={texts.submit}
-      submitOnModEnter={submitOnModEnter}
-      submittingLabel={texts.submitting}
-      title={title ?? texts.title}
-      titleAncestor={titleAncestor}
-    >
-      {body}
-    </RecordDialog>
+    <>
+      <RecordDialog
+        actions={actions}
+        bodyWidth={bodyWidth}
+        cancelLabel={texts.cancel}
+        className={className}
+        description={texts.description}
+        errorMessage={errorMessage}
+        footerStart={createMoreSwitch}
+        keepOpenOnSuccess={createMore}
+        onOpenChange={(next) => {
+          if (next) return onOpenChange(next)
+          if (texts.discardTitle && changed && !saved.current) {
+            setConfirmingDiscard(true)
+            return
+          }
+          close()
+        }}
+        onSubmit={async () => {
+          setErrorMessage(null)
+          const values = headline
+            ? {
+                ...latest.current,
+                description: latest.current.description.trim(),
+                title: latest.current.title.trim(),
+              }
+            : latest.current
+          if (headline?.title.required && values.title === '') {
+            setTitleError(true)
+            return false
+          }
+          try {
+            await onCreate(values as unknown as RecordDialogValue<S>)
+          } catch (error) {
+            setErrorMessage(
+              error instanceof Error && error.message
+                ? error.message
+                : (texts.saveFailed ?? null),
+            )
+            return false
+          }
+          if (createMore) reset()
+          else saved.current = true
+          return true
+        }}
+        open={open}
+        size={size}
+        stretchBody
+        submitLabel={texts.submit}
+        submitOnModEnter={submitOnModEnter}
+        submittingLabel={texts.submitting}
+        title={title ?? texts.title}
+        titleAncestor={titleAncestor}
+      >
+        {body}
+      </RecordDialog>
+      {texts.discardTitle ? (
+        <AlertDialog
+          onOpenChange={setConfirmingDiscard}
+          open={confirmingDiscard}
+        >
+          <AlertDialogPopup>
+            <AlertDialogHeader>
+              <AlertDialogTitle>{texts.discardTitle}</AlertDialogTitle>
+              {texts.discardDescription ? (
+                <AlertDialogDescription>
+                  {texts.discardDescription}
+                </AlertDialogDescription>
+              ) : null}
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogClose render={<Button size="sm" variant="ghost" />}>
+                {texts.discardCancel}
+              </AlertDialogClose>
+              <AlertDialogClose
+                onClick={close}
+                render={<Button size="sm" variant="destructive" />}
+              >
+                {texts.discardConfirm}
+              </AlertDialogClose>
+            </AlertDialogFooter>
+          </AlertDialogPopup>
+        </AlertDialog>
+      ) : null}
+    </>
   )
 }

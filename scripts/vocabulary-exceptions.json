@@ -95,7 +95,7 @@
     "reason": "documentsDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Tipo and Criado em labels are repeated; documents-definition.test.ts fails when they differ from propertyLabels."
   },
   {
-    "file": "packages/ui/src/blocks/data/inbox/inbox-definition.ts",
+    "file": "packages/ui/src/blocks/data/inbox-1/inbox-definition.ts",
     "match": "the property label",
     "reason": "inboxDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Vencimento and Sem vencimento labels are repeated; inbox-definition.test.ts fails when they differ from propertyLabels and emptyValueLabels."
   },

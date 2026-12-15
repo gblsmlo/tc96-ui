@@ -2,7 +2,7 @@ import type { ComponentType, ReactNode } from 'react'
 import type { CalendarRecordRenderContext } from '../../calendar/types'
 import type { ListViewHeaderSelectProps } from '../../list-view/components/list-view-header'
 import type { CollectionCalendarViewProps } from '../composition/collection-layout-outlet'
-import type { CollectionLabelsOf } from './checks'
+import type { CollectionBaseOf, CollectionLabelsOf } from './checks'
 import type {
   CollectionActionIds,
   CollectionActionScope,
@@ -141,43 +141,89 @@ export interface CollectionListHeader {
   >
 }
 
+type BaseCell<D, K, TOptions> = CollectionBaseOf<D> extends infer B
+  ? B extends unknown
+    ? K extends CollectionColumnIds<B>
+      ? CollectionCell<B, TOptions>
+      : never
+    : never
+  : never
+
+type BaseRecord<D, L, TOptions> = CollectionBaseOf<D> extends infer B
+  ? B extends unknown
+    ? L extends CollectionLayoutIds<B>
+      ? L extends 'calendar'
+        ? ComponentType<CollectionCalendarRecordProps<B, TOptions>>
+        : CollectionRecordRenderer<B, TOptions>
+      : never
+    : never
+  : never
+
+type BaseComponent<
+  D,
+  P extends 'kanbanGroup' | 'slot' | 'tableGroup',
+  TOptions,
+> = CollectionBaseOf<D> extends infer B
+  ? B extends unknown
+    ? ComponentType<
+        P extends 'kanbanGroup'
+          ? CollectionKanbanGroupProps<B, TOptions>
+          : P extends 'tableGroup'
+            ? CollectionTableGroupProps<B, TOptions>
+            : CollectionSlotProps<B, TOptions>
+      >
+    : never
+  : never
+
+type BaseRecords<D, TOptions> = [CollectionBaseOf<D>] extends [never]
+  ? never
+  : { readonly [L in RendererLayout]?: BaseRecord<D, L, TOptions> }
+
+type BaseListHeader<D> = [CollectionBaseOf<D>] extends [never]
+  ? never
+  : CollectionListHeader | ((groupBy: never) => CollectionListHeader)
+
 export type CollectionPartsInput<D, TOptions = undefined> = {
   readonly cells: {
-    readonly [K in CollectionColumnIds<D>]: CollectionCell<D, TOptions>
+    readonly [K in CollectionColumnIds<D>]:
+      | CollectionCell<D, TOptions>
+      | BaseCell<D, K, TOptions>
   }
   readonly icons?: {
     readonly [K in CollectionIconKeys<D>]?: CollectionIcon
   } & { readonly [savedViewIcon: string]: CollectionIcon | undefined }
   readonly slots?: {
-    readonly [S in CollectionSlot]?: ComponentType<
-      CollectionSlotProps<D, TOptions>
-    >
+    readonly [S in CollectionSlot]?:
+      | ComponentType<CollectionSlotProps<D, TOptions>>
+      | BaseComponent<D, 'slot', TOptions>
   } & ('kanban' extends CollectionLayoutIds<D>
     ? {
         /** Rendered once per kanban column, in its header after the column's own controls. */
-        readonly kanbanGroup?: ComponentType<
-          CollectionKanbanGroupProps<D, TOptions>
-        >
+        readonly kanbanGroup?:
+          | ComponentType<CollectionKanbanGroupProps<D, TOptions>>
+          | BaseComponent<D, 'kanbanGroup', TOptions>
       }
-    : { readonly kanbanGroup?: never }) &
+    : { readonly kanbanGroup?: BaseComponent<D, 'kanbanGroup', TOptions> }) &
     ([CollectionLayoutIds<D> & TableLayout] extends [never]
-      ? { readonly tableGroup?: never }
+      ? { readonly tableGroup?: BaseComponent<D, 'tableGroup', TOptions> }
       : [CollectionGroupIds<D>] extends [never]
-        ? { readonly tableGroup?: never }
+        ? { readonly tableGroup?: BaseComponent<D, 'tableGroup', TOptions> }
         : {
             /** Rendered in the group row of the table and the data grid, once per column after the one holding the group's title. */
-            readonly tableGroup?: ComponentType<
-              CollectionTableGroupProps<D, TOptions>
-            >
+            readonly tableGroup?:
+              | ComponentType<CollectionTableGroupProps<D, TOptions>>
+              | BaseComponent<D, 'tableGroup', TOptions>
           })
 } & ([CollectionLayoutIds<D> & RendererLayout] extends [never]
-  ? { readonly records?: never }
+  ? { readonly records?: BaseRecords<D, TOptions> }
   : {
       readonly records: {
         readonly [L in CollectionLayoutIds<D> &
           RendererLayout]: L extends 'calendar'
-          ? ComponentType<CollectionCalendarRecordProps<D, TOptions>>
-          : CollectionRecordRenderer<D, TOptions>
+          ?
+              | ComponentType<CollectionCalendarRecordProps<D, TOptions>>
+              | BaseRecord<D, L, TOptions>
+          : CollectionRecordRenderer<D, TOptions> | BaseRecord<D, L, TOptions>
       }
     }) &
   ('list' extends CollectionLayoutIds<D>
@@ -189,7 +235,7 @@ export type CollectionPartsInput<D, TOptions = undefined> = {
           | CollectionListHeader
           | ((groupBy: CollectionGroupIds<D> | null) => CollectionListHeader)
       }
-    : { readonly listHeader?: never }) &
+    : { readonly listHeader?: BaseListHeader<D> }) &
   (undefined extends TOptions
     ? { readonly options?: TOptions }
     : { readonly options: TOptions })

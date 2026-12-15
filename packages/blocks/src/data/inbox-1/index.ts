@@ -1,4 +1,4 @@
-export { Inbox, type InboxProps } from './inbox'
+export { Inbox1, type Inbox1Props } from './inbox-1'
 export { inboxDefinition } from './inbox-definition'
 export {
   inboxCategories,

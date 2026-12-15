@@ -39,6 +39,7 @@ Layout:
 - `bodyWidth="readable"` centers the form in a 672px column, not the panel, so the panel keeps scrolling at the popup's width. It is a prop, not a wrapper of one body, so every body in a `large` popup reuses it. The header's title group and property bar take the same column, so the trail and the form start at one left edge.
 - The `properties` bar is in the header, not in `children`, so it stays in view while the panel scrolls; it is outside the form, so its values live in consumer state (or `useRecordDraft`) and are read in `onSubmit`. It sits 8px under the heading (the header's own gap), the same distance as the bar of `RecordDialogBarShell` under the headline. Use it when the title is the dialog title. With an editable `RecordDialogHeadline` the bar goes in `RecordDialogBarShell` instead; `Inline` pins chips and `Row` pins one row per property to the bottom of a stretched body.
 - The shells put `headline` first and pin the properties, rows or bar after it; without `headline` (the `Layouts` formations, where `ComposedRecordDialog` renders it) the inline and row shells add `pt-3`.
+- A schema with a headline and no properties still renders `RecordDialogInlineShell`, so the gap under the title is the one a dialog with values has; the inline shell drops its values row when it has no `children`.
 - The footer is `sm:items-center` so `footerStart` content lines up with the buttons. Below `sm` the footer stacks in reverse and `footerStart` takes `order-last`, so the create-more switch sits above the submit it changes.
 - With `submitOnModEnter` the submit trims its end padding so the key hint sits as far from the button's end as from its top and bottom.
 - Below `sm` the popup is full width whatever the size.
@@ -55,6 +56,12 @@ Parts:
 - `RecordDialogHeadline` always autofocuses the title, with no prop to turn it off, because the Base UI `Dialog` focuses the first tabbable field on open anyway. `DialogShell` records the focused element before the dialog opens and passes it as `finalFocus`, so focus returns to the opener on close even though the title takes focus first. The title is controlled so the consumer can drive `submitDisabled`; an uncontrolled description is cleared by `form.reset()`.
 - `RecordDialogCreateMore` only renders the switch; the consumer passes its state to `keepOpenOnSuccess` and resets its fields after a save.
 - `useRecordDraft` writes `latest` inside `update`, so a Mod+Enter submit in the same event as a blur commit reads the committed value. `reset()` puts back the first draft; `reset(next)` puts back `next`, which a block uses to return to the values of the record being edited, recomputed from its props.
+
+Discard and extension:
+
+- `RecordDialogForm` asks before closing only when the schema's texts carry `discardTitle`, `discardConfirm` and `discardCancel` (`defineRecordDialog` refuses one without the others, since labels have no defaults). It compares the draft with the values it opened with; a body in `children` reports its own change through `dirty`. A successful submit closes without asking.
+- A consumer adds, changes or removes properties of a block's schema with `extendRecordDialog` and passes the result to the block's `schema` prop, never by editing the installed copy; `change` never changes a property's `kind`, because the value type follows it.
+- The title in the header trail and the headline title field truncate with an ellipsis instead of wrapping, so a long name keeps the header on one line.
 
 Scope:
 

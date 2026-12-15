@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  Inbox,
-  type InboxProps,
+  Inbox1,
+  type Inbox1Props,
   inboxDefinition,
-} from '@tc96/blocks/data/inbox'
+} from '@tc96/blocks/data/inbox-1'
 import { defineCollection } from '@tc96/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -24,12 +24,12 @@ const meta = {
     records: items,
     total,
   },
-  component: metaComponent<InboxProps>(Inbox),
+  component: metaComponent<Inbox1Props>(Inbox1),
   parameters: {
     docs: {
       usage: `
 import { ScalesIcon } from '@phosphor-icons/react'
-import { Inbox, inboxParts, inboxDefinition } from '@tc96/blocks/data/inbox'
+import { Inbox1, inboxParts, inboxDefinition } from '@tc96/blocks/data/inbox-1'
 import { extendCollection, defineCollectionParts } from '@tc96/patterns/collection/index'
 
 const view = extendCollection(inboxDefinition, {
@@ -46,15 +46,15 @@ const parts = defineCollectionParts(view, {
 })
 
 export function InboxScreen({ records }) {
-  return <Inbox definition={view} parts={parts} records={records} />
+  return <Inbox1 definition={view} parts={parts} records={records} />
 }
 `,
     },
     layout: 'padded',
   },
-  render: (args) => <Inbox {...args} />,
+  render: (args) => <Inbox1 {...args} />,
   title: 'Blocks/Data/Inbox',
-} satisfies Meta<InboxProps>
+} satisfies Meta<Inbox1Props>
 
 export default meta
 
@@ -298,7 +298,7 @@ const courtEntry = items.find(
 
 export const RenamedCategoryReachesTheRows: Story = {
   render: () => (
-    <Inbox
+    <Inbox1
       definition={courtView}
       pageCount={meta.args.pageCount}
       records={items}

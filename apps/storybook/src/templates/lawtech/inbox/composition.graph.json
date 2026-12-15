@@ -31,8 +31,8 @@
       "from": "@tc96/primitives/badge"
     },
     {
-      "id": "Inbox",
-      "from": "@tc96/blocks/data/inbox"
+      "id": "Inbox1",
+      "from": "@tc96/blocks/data/inbox-1"
     }
   ],
   "edges": [
@@ -74,7 +74,7 @@
     },
     {
       "parent": "PageFrame",
-      "child": "Inbox",
+      "child": "Inbox1",
       "slot": "children",
       "cardinality": "one"
     }
