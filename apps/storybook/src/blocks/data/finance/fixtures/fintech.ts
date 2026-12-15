@@ -1,5 +1,6 @@
 import type {
   FinanceAccount,
+  FinanceCategory,
   FinanceEntry,
   FinancePayment,
   FinancePerson,
@@ -153,10 +154,21 @@ const payments: FinancePayment[] = [
   },
 ]
 
+const categories: FinanceCategory[] = [
+  { direction: 'income', id: 'recebimentos-pix', label: 'Recebimentos Pix' },
+  {
+    direction: 'income',
+    id: 'recebimentos-cartao',
+    label: 'Recebimentos de cartão',
+  },
+  { direction: 'expense', id: 'tarifas', label: 'Tarifas' },
+  { direction: 'expense', id: 'estornos', label: 'Estornos' },
+]
+
 const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   {
     amountCents: 2875000,
-    category: null,
+    categoryId: null,
     counterpartAccount: null,
     day: '2026-11-01',
     entryId: null,
@@ -167,7 +179,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: 1436500,
-    category: 'Recebimentos Pix',
+    categoryId: 'recebimentos-pix',
     counterpartAccount: null,
     day: '2026-11-08',
     entryId: null,
@@ -178,7 +190,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: 2210300,
-    category: 'Recebimentos de cartão',
+    categoryId: 'recebimentos-cartao',
     counterpartAccount: null,
     day: '2026-11-12',
     entryId: null,
@@ -189,7 +201,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: -84320,
-    category: 'Tarifas',
+    categoryId: 'tarifas',
     counterpartAccount: null,
     day: '2026-11-12',
     entryId: null,
@@ -200,7 +212,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: -1500000,
-    category: null,
+    categoryId: null,
     counterpartAccount: 'Reserva de chargeback',
     counterpartAccountType: 'other',
     day: '2026-11-20',
@@ -212,7 +224,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: -2000000,
-    category: null,
+    categoryId: null,
     counterpartAccount: 'Conta de pagamentos',
     counterpartAccountType: 'bank',
     day: '2026-11-25',
@@ -224,7 +236,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: -6490,
-    category: 'Recebimentos de cartão',
+    categoryId: 'recebimentos-cartao',
     counterpartAccount: null,
     day: '2026-11-28',
     entryId: null,
@@ -235,7 +247,7 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
   },
   {
     amountCents: -600000,
-    category: null,
+    categoryId: null,
     counterpartAccount: 'Cartão corporativo',
     counterpartAccountType: 'credit_card',
     day: '2026-11-28',
@@ -263,7 +275,7 @@ const statement = statementOf({
 export const fintechDataset: FinanceDataset = {
   accounts,
   cases: [],
-  categories: [],
+  categories,
   clientBalances: [],
   clients: [],
   entries,

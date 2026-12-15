@@ -1,5 +1,5 @@
-import type { AccountType } from '@tc96/primitives/lib/vocabulary'
 import type { PropertyOption } from '@tc96/patterns/properties/core'
+import type { AccountType } from '@tc96/primitives/lib/vocabulary'
 import type { DataCollectionPerson } from '../shared/collection/types'
 
 export type FinanceContext =
@@ -91,6 +91,11 @@ export type FinanceChargeStatus =
 
 export type FinanceChargeAction = 'issue' | 'reissue'
 
+export interface FinanceInstallment {
+  count: number
+  number: number
+}
+
 export interface FinanceReceivable extends FinanceRecordBase {
   amountCents: number
   canContact: boolean
@@ -99,8 +104,9 @@ export interface FinanceReceivable extends FinanceRecordBase {
   chargeAction: FinanceChargeAction | null
   chargeFailedOn: string | null
   due: FinanceToneText
-  installment: string
+  installment: FinanceInstallment | null
   lastContact: string
+  service: string
 }
 
 export type FinanceStatementLineKind =
@@ -113,7 +119,8 @@ export type FinanceStatementLineKind =
 export interface FinanceStatementLine extends FinanceRecordBase {
   amountCents: number
   balanceCents: number
-  category: string | null
+  canEdit?: boolean
+  categoryId: string | null
   counterpartAccount: string | null
   counterpartAccountType?: FinanceAccountType | null
   day: string

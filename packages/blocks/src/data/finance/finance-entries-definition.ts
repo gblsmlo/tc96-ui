@@ -38,7 +38,6 @@ export const financeEntriesDefinition = defineCollection({
     { id: 'account', size: 190, hideable: true, icon: 'account' },
     { id: 'category', size: 180, hideable: true, icon: 'category' },
     { id: 'due', size: 140, hideable: true, icon: 'due' },
-    { id: 'amount', size: 150, hideable: true, icon: 'amount', align: 'end' },
     {
       id: 'situation',
       size: 160,
@@ -46,6 +45,7 @@ export const financeEntriesDefinition = defineCollection({
       icon: 'status',
       loading: 'badge',
     },
+    { id: 'amount', size: 150, hideable: true, icon: 'amount' },
   ],
   sorts: ['due', 'amount', 'updated', 'client'],
   filters: {
@@ -90,17 +90,19 @@ export const financeEntriesDefinition = defineCollection({
   events: { export: collectionType<null>() },
   create: {},
   pagination: true,
+  pageSizes: [10, 20, 50],
   selection: true,
   savePreference: true,
   defaults: {
+    pageSize: 20,
     visibleColumns: [
       'title',
       'kind',
       'client',
       'case',
       'due',
-      'amount',
       'situation',
+      'amount',
     ],
   },
   labels: {

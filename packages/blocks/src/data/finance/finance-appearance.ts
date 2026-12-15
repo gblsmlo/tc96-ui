@@ -1,5 +1,6 @@
 import {
   ArrowUUpLeftIcon,
+  BriefcaseIcon,
   ChatCircleIcon,
   CheckCircleIcon,
   DownloadSimpleIcon,
@@ -8,6 +9,7 @@ import {
   NotePencilIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
+import type { CollectionIcon } from '@tc96/patterns/collection/parts'
 import {
   accountTypeIcons,
   defineStatusAppearance,
@@ -16,7 +18,6 @@ import {
   propertyIcons,
   type VocabularyAppearance,
 } from '@tc96/primitives/lib/vocabulary'
-import type { CollectionIcon } from '@tc96/patterns/collection/parts'
 import type { DataOptionAppearance } from '../shared/properties/types'
 import {
   createFinanceAmountFormatter,
@@ -111,6 +112,7 @@ export const financeIcons = {
   person: propertyIcons.person,
   reason: NotePencilIcon,
   refund: ArrowUUpLeftIcon,
+  service: BriefcaseIcon,
   settle: CheckCircleIcon,
   status: propertyIcons.status,
   type: propertyIcons.type,
