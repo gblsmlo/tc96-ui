@@ -676,7 +676,7 @@ const payments: FinancePayment[] = [
     method: 'pix',
     occurredAt: '2026-11-25T14:32:00.000Z',
     status: 'settled',
-    title: 'Pix dos honorários de novembro',
+    title: 'Honorários de novembro',
   },
   {
     amountCents: 250000,
@@ -687,7 +687,7 @@ const payments: FinancePayment[] = [
     method: 'boleto',
     occurredAt: '2026-11-26T10:05:00.000Z',
     status: 'pending',
-    title: 'Boleto da primeira parcela',
+    title: 'Primeira parcela do contrato',
   },
   {
     amountCents: 125000,
@@ -698,7 +698,7 @@ const payments: FinancePayment[] = [
     method: 'card',
     occurredAt: '2026-11-24T16:48:00.000Z',
     status: 'failed',
-    title: 'Cartão das custas de distribuição',
+    title: 'Custas de distribuição',
   },
   {
     amountCents: 98000,
@@ -708,7 +708,7 @@ const payments: FinancePayment[] = [
     method: 'card',
     occurredAt: '2026-11-23T09:12:00.000Z',
     status: 'refunded',
-    title: 'Cartão da consulta de inventário',
+    title: 'Consulta de inventário',
   },
   {
     amountCents: 600000,
@@ -718,7 +718,7 @@ const payments: FinancePayment[] = [
     method: 'boleto',
     occurredAt: '2026-11-20T13:40:00.000Z',
     status: 'settled',
-    title: 'Boleto da consultoria societária',
+    title: 'Consultoria societária',
   },
   {
     amountCents: 75000,
@@ -728,7 +728,7 @@ const payments: FinancePayment[] = [
     method: 'pix',
     occurredAt: '2026-11-27T08:20:00.000Z',
     status: 'pending',
-    title: 'Pix dos honorários mensais',
+    title: 'Honorários mensais',
   },
   {
     amountCents: 330000,
@@ -738,7 +738,7 @@ const payments: FinancePayment[] = [
     method: 'card',
     occurredAt: '2026-11-19T17:55:00.000Z',
     status: 'settled',
-    title: 'Cartão do acordo extrajudicial',
+    title: 'Acordo extrajudicial',
   },
   {
     amountCents: 88000,
@@ -748,7 +748,7 @@ const payments: FinancePayment[] = [
     method: 'pix',
     occurredAt: '2026-11-22T11:03:00.000Z',
     status: 'settled',
-    title: 'Pix da mensalidade da farmácia',
+    title: 'Mensalidade da farmácia',
   },
 ]
 

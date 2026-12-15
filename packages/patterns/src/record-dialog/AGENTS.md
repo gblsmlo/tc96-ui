@@ -63,6 +63,14 @@ Discard and extension:
 - A consumer adds, changes or removes properties of a block's schema with `extendRecordDialog` and passes the result to the block's `schema` prop, never by editing the installed copy; `change` never changes a property's `kind`, because the value type follows it.
 - The title in the header trail and the headline title field truncate with an ellipsis instead of wrapping, so a long name keeps the header on one line.
 
+Steps and rules:
+
+- `groups` turns the row body into steps, one group each, with the group label as the heading; `texts.stepCount` ("1 de 2") is the `footerStatus` of `RecordDialog`, at the far start of the footer, so the step stays in view at the same place on every step. Every property sits in exactly one group, so no property can be hidden behind a step nobody reaches, and a grouped schema has no more-properties menu. The submit reads `texts.next` until the last step; `texts.previous` is a ghost button in the footer start. Advancing and saving go through the form's own submit, so Mod+Enter and the settle rules stay the same; a blocked step returns `false`, which keeps the values and refocuses the button.
+- A step advances only when its shown properties have no issue (the property rules plus the consumer's `validate`). The save checks every step again and jumps to the first with an issue, because a value of an earlier step can change after it was left. A `required` issue and a `validate` message show only after an attempt to advance or save, so a fresh step is not already red; a format issue (range, pattern, future) shows while typing.
+- The last group may list no properties: that step shows only `children`, for a preview or a review that follows the values of the steps before it, such as a division of an amount. `children` brings its own heading there, since the group heading would repeat it.
+- A property hidden by `visibleWhen` leaves the values with its empty default, so a choice that hid it never sends a stale value. `children` renders under the last step only, and as a function it gets those same values.
+- A finance or any other domain with more than 5 rows on one screen splits them into groups of at most 5; the blocks test that rule next to their schemas.
+
 Scope:
 
 - Every create or edit case is a block (catalog in `packages/blocks/src/AGENTS.md`), so the pattern has no `Usages` page. Editing is a use of the same dialog: `RecordDialogForm` takes the record's values in `defaultValues` and the edit's title and submit label in `texts`, which replaces the schema's.
@@ -82,6 +90,7 @@ Scope:
 | `data-slot=dialog-heading` | the title and description group | always |
 | `data-slot=dialog-title-trail` | the ancestor and title | only with `titleAncestor` |
 | `data-slot=dialog-properties` | the header property bar | only with `properties` |
+| `data-slot=dialog-footer-status` | the `footerStatus` wrapper, pushed to the start of the footer | only with `footerStatus` |
 | `data-slot=dialog-footer-start` | the `footerStart` wrapper | only with `footerStart` |
 | `data-slot=dialog-error` | the error line | only with `errorMessage` |
 

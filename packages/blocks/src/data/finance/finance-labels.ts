@@ -23,6 +23,7 @@ export const financeTerms = {
   due: 'Vencimento',
   entryKind: 'Tipo de lançamento',
   feeType: 'Tipo de honorário',
+  id: 'ID',
   method: 'Forma de pagamento',
   noAccount: 'Sem conta',
   noCategory: 'Sem categoria',

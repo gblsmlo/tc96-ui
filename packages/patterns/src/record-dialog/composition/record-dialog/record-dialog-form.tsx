@@ -24,16 +24,26 @@ import {
 } from '../../../properties/composition/record-property-value/record-property-value'
 import type { PersonPropertyOption } from '../../../properties/display/person/person-property'
 import type { RecordPropertyIdOf } from '../../../properties/lib/record-properties-schema'
+import {
+  isRecordPropertyVisible,
+  type RecordPropertyIssue,
+  recordPropertyIssue,
+  recordPropertyLabel,
+} from '../../../properties/lib/record-property-rules'
 import { PropertySurface } from '../../../properties/shared/property-surface'
+import { RecordGroup } from '../../../record-group/composition/record-group/record-group'
 import { RecordGroupRow } from '../../../record-group/composition/record-group-row/record-group-row'
 import type { RecordDialogFormProps } from '../../core'
 import { useRecordDraft } from '../../hooks/use-record-draft'
 import {
   defaultRecordDialogValue,
+  formatRecordDialogStepCount,
   type RecordDialogDefinition,
   type RecordDialogProperty,
   type RecordDialogValue,
   recordDialogMenuProperties,
+  recordDialogStepProperties,
+  recordDialogSteps,
   toggleRecordDialogProperty,
   visibleRecordDialogProperties,
 } from '../../lib/record-dialog-schema'
@@ -53,6 +63,22 @@ type RuntimeOptions = Readonly<
 type Draft = Record<string, RecordPropertyRawValue> & {
   description: string
   title: string
+}
+
+function valuesOf(schema: RecordDialogDefinition, draft: Draft): Draft {
+  const empty = defaultRecordDialogValue(schema) as Draft
+  const values: Draft = { ...draft }
+  for (const property of schema.properties) {
+    if (!isRecordPropertyVisible(property, draft)) {
+      values[property.id] = empty[property.id] ?? null
+    }
+  }
+  if (!schema.headline) return values
+  return {
+    ...values,
+    description: draft.description.trim(),
+    title: draft.title.trim(),
+  }
 }
 
 function draftOf<S extends RecordDialogDefinition>(
@@ -82,14 +108,20 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   options,
   schema,
   size,
+  submitDisabled,
   submitOnModEnter = true,
   texts: textsProp,
   timeZone,
   title,
   titleAncestor,
+  today,
+  validate,
   variant = schema.variant ?? 'badge',
 }: Readonly<RecordDialogFormProps<S>>) {
   const { headline } = schema
+  const steps = recordDialogSteps(schema)
+  const [step, setStep] = useState(0)
+  const [attempted, setAttempted] = useState(false)
   const texts = { ...schema.texts, ...textsProp }
   const {
     draft,
@@ -126,6 +158,8 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     seededKey.current = seedKey
     if (!open) return
     saved.current = false
+    setStep(0)
+    setAttempted(false)
     resetDraft(draftOf(seed.current.schema, seed.current.defaultValues))
   }, [open, seedKey, resetDraft])
 
@@ -133,6 +167,34 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     resetDraft(draftOf(schema, defaultValues))
     setErrorMessage(null)
     setTitleError(false)
+    setStep(0)
+    setAttempted(false)
+  }
+
+  const currentValues = () =>
+    valuesOf(schema, latest.current) as unknown as RecordDialogValue<S>
+
+  const issuesOf = (
+    properties: readonly RecordDialogProperty[],
+    values: Draft,
+  ): Readonly<Record<string, string>> => {
+    const messages: Record<string, string> = {}
+    const crossed = (validate?.(
+      valuesOf(schema, values) as unknown as RecordDialogValue<S>,
+    ) ?? {}) as Readonly<Record<string, string | undefined>>
+    for (const property of properties) {
+      if (!isRecordPropertyVisible(property, values)) continue
+      const issue: RecordPropertyIssue | null = recordPropertyIssue(
+        property,
+        values[property.id],
+        { today },
+      )
+      const message = issue
+        ? (texts.issues?.[issue] ?? issue)
+        : crossed[property.id]
+      if (message) messages[property.id] = message
+    }
+    return messages
   }
 
   const toggle = (id: string, shown: boolean) => {
@@ -141,7 +203,26 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     onVisibleChange?.(next as readonly RecordPropertyIdOf<S>[])
   }
 
-  const shown = visibleRecordDialogProperties(schema, visible)
+  const grouped = steps.length > 0
+  const currentGroup = steps[Math.min(step, steps.length - 1)]
+  const lastStep = !grouped || step >= steps.length - 1
+  const shown = (
+    currentGroup
+      ? recordDialogStepProperties(schema, currentGroup)
+      : visibleRecordDialogProperties(schema, visible)
+  ).filter((property) => isRecordPropertyVisible(property, draft))
+  const draftIssues = issuesOf(shown, draft)
+  const shownIssues = Object.fromEntries(
+    Object.entries(draftIssues).filter(([id]) => {
+      if (attempted) return true
+      const issue = recordPropertyIssue(
+        shown.find((property) => property.id === id) as RecordDialogProperty,
+        draft[id],
+        { today },
+      )
+      return issue !== null && issue !== 'required'
+    }),
+  )
 
   const changed =
     dirty ||
@@ -178,6 +259,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
 
   const propertyValue = (property: RecordDialogProperty) => (
     <RecordPropertyValue
+      today={today}
       icons={icons}
       labels={displayLabels}
       locale={locale}
@@ -192,41 +274,75 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     />
   )
 
-  const menu = texts.moreProperties ? (
-    <Menu>
-      <MenuTrigger
-        render={
-          <PropertySurface
-            aria-label={texts.moreProperties}
-            muted
-            render={<button type="button" />}
-          />
-        }
-      >
-        <DotsThreeIcon aria-hidden />
-      </MenuTrigger>
-      <MenuPopup align="start">
-        {recordDialogMenuProperties(schema, visible).map((property) => (
-          <MenuCheckboxItem
-            checked={visible.includes(property.id)}
-            closeOnClick={false}
-            key={property.id}
-            onCheckedChange={(checked) => toggle(property.id, checked)}
-          >
-            {property.label}
-          </MenuCheckboxItem>
-        ))}
-      </MenuPopup>
-    </Menu>
-  ) : null
+  const menu =
+    texts.moreProperties &&
+    !grouped &&
+    schema.properties.length > schema.defaults.length ? (
+      <Menu>
+        <MenuTrigger
+          render={
+            <PropertySurface
+              aria-label={texts.moreProperties}
+              muted
+              render={<button type="button" />}
+            />
+          }
+        >
+          <DotsThreeIcon aria-hidden />
+        </MenuTrigger>
+        <MenuPopup align="start">
+          {recordDialogMenuProperties(schema, visible).map((property) => (
+            <MenuCheckboxItem
+              checked={visible.includes(property.id)}
+              closeOnClick={false}
+              key={property.id}
+              onCheckedChange={(checked) => toggle(property.id, checked)}
+            >
+              {property.label}
+            </MenuCheckboxItem>
+          ))}
+        </MenuPopup>
+      </Menu>
+    ) : null
 
+  const extra =
+    typeof children === 'function'
+      ? children(valuesOf(schema, draft) as unknown as RecordDialogValue<S>)
+      : children
   const lead =
-    headlineNode || children ? (
+    headlineNode || (extra && !grouped) ? (
       <>
         {headlineNode}
-        {children}
+        {grouped ? null : extra}
       </>
     ) : undefined
+
+  const row = (property: RecordDialogProperty) => {
+    const message = shownIssues[property.id]
+    const messageId = `${schema.key}-${property.id}-issue`
+    return (
+      <RecordGroupRow
+        key={property.id}
+        label={recordPropertyLabel(property, draft)}
+      >
+        <div
+          aria-describedby={message ? messageId : undefined}
+          className="flex min-w-0 flex-col items-start gap-1"
+        >
+          {propertyValue(property)}
+          {message ? (
+            <p
+              className="text-destructive-foreground text-sm"
+              id={messageId}
+              role="alert"
+            >
+              {message}
+            </p>
+          ) : null}
+        </div>
+      </RecordGroupRow>
+    )
+  }
 
   const values = shown.map((property) => (
     <div className="contents" key={property.id}>
@@ -234,8 +350,23 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     </div>
   ))
 
+  const previousButton =
+    grouped && step > 0 && texts.previous ? (
+      <Button
+        onClick={() => {
+          setAttempted(false)
+          setStep(step - 1)
+        }}
+        size="sm"
+        type="button"
+        variant="ghost"
+      >
+        {texts.previous}
+      </Button>
+    ) : undefined
+
   const createMoreSwitch =
-    schema.createMore && texts.createMore ? (
+    lastStep && schema.createMore && texts.createMore ? (
       <RecordDialogCreateMore
         checked={createMore}
         label={texts.createMore}
@@ -257,19 +388,31 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
           }
           headline={headlineNode}
         >
-          {children}
+          {extra}
         </RecordDialogBarShell>
+      )
+    }
+    if (currentGroup) {
+      return (
+        <RecordDialogRowShell headline={lead}>
+          {currentGroup.properties.length > 0 ? (
+            <RecordGroup
+              collapsible={false}
+              key={currentGroup.id}
+              title={currentGroup.label}
+            >
+              {shown.map(row)}
+            </RecordGroup>
+          ) : null}
+          {lastStep ? extra : null}
+        </RecordDialogRowShell>
       )
     }
     if (layout === 'row') {
       return (
         <RecordDialogRowShell headline={lead}>
-          {shown.map((property) => (
-            <RecordGroupRow key={property.id} label={property.label}>
-              {propertyValue(property)}
-            </RecordGroupRow>
-          ))}
-          <div className="flex">{menu}</div>
+          {shown.map(row)}
+          {menu ? <div className="flex">{menu}</div> : null}
         </RecordDialogRowShell>
       )
     }
@@ -290,7 +433,23 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         className={className}
         description={texts.description}
         errorMessage={errorMessage}
-        footerStart={createMoreSwitch}
+        footerStart={
+          previousButton || createMoreSwitch ? (
+            <>
+              {previousButton}
+              {createMoreSwitch}
+            </>
+          ) : undefined
+        }
+        footerStatus={
+          texts.stepCount && steps.length > 1
+            ? formatRecordDialogStepCount(
+                texts.stepCount,
+                step + 1,
+                steps.length,
+              )
+            : undefined
+        }
         keepOpenOnSuccess={createMore}
         onOpenChange={(next) => {
           if (next) return onOpenChange(next)
@@ -302,15 +461,32 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         }}
         onSubmit={async () => {
           setErrorMessage(null)
-          const values = headline
-            ? {
-                ...latest.current,
-                description: latest.current.description.trim(),
-                title: latest.current.title.trim(),
-              }
-            : latest.current
+          const values = currentValues() as unknown as Draft
           if (headline?.title.required && values.title === '') {
             setTitleError(true)
+            return false
+          }
+          if (Object.keys(issuesOf(shown, latest.current)).length > 0) {
+            setAttempted(true)
+            return false
+          }
+          if (!lastStep) {
+            setAttempted(false)
+            setStep(step + 1)
+            return false
+          }
+          const pending = steps.findIndex(
+            (group) =>
+              Object.keys(
+                issuesOf(
+                  recordDialogStepProperties(schema, group),
+                  latest.current,
+                ),
+              ).length > 0,
+          )
+          if (pending !== -1) {
+            setStep(pending)
+            setAttempted(true)
             return false
           }
           try {
@@ -330,7 +506,14 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         open={open}
         size={size}
         stretchBody
-        submitLabel={texts.submit}
+        submitDisabled={
+          lastStep && submitDisabled
+            ? submitDisabled(
+                valuesOf(schema, draft) as unknown as RecordDialogValue<S>,
+              )
+            : undefined
+        }
+        submitLabel={lastStep ? texts.submit : (texts.next ?? texts.submit)}
         submitOnModEnter={submitOnModEnter}
         submittingLabel={texts.submitting}
         title={title ?? texts.title}

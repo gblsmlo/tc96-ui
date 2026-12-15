@@ -65,13 +65,97 @@ describe('defineRecordDialog', () => {
     )
   })
 
-  test('throws on properties without the menu label', () => {
+  test('throws on properties outside defaults without the menu label', () => {
     expect(() =>
       defineRecordDialog({
         ...schema,
         texts: { submit: 'Create task', title: 'New task' },
       }),
-    ).toThrow('properties need texts.moreProperties')
+    ).toThrow('properties outside defaults need texts.moreProperties')
+  })
+
+  test('needs no menu label when every property is a default', () => {
+    expect(() =>
+      defineRecordDialog({
+        ...schema,
+        defaults: schema.properties.map((property) => property.id),
+        texts: { submit: 'Create task', title: 'New task' },
+      }),
+    ).not.toThrow()
+  })
+
+  test('places every property in exactly one group', () => {
+    const steps = {
+      ...schema,
+      texts: { ...schema.texts, next: 'Next', previous: 'Back' },
+    }
+    expect(() =>
+      defineRecordDialog({
+        ...steps,
+        groups: [
+          { id: 'main', label: 'Main', properties: ['status', 'assigneeIds'] },
+          {
+            id: 'more',
+            label: 'More',
+            properties: ['priority', 'dueAt', 'tagIds'],
+          },
+        ],
+      }),
+    ).not.toThrow()
+    expect(() =>
+      defineRecordDialog({
+        ...steps,
+        groups: [{ id: 'main', label: 'Main', properties: ['status'] }],
+      }),
+    ).toThrow('"assigneeIds" is in no group')
+    expect(() =>
+      defineRecordDialog({
+        ...steps,
+        groups: [
+          {
+            id: 'main',
+            label: 'Main',
+            properties: ['status', 'assigneeIds', 'priority', 'dueAt'],
+          },
+          { id: 'more', label: 'More', properties: ['tagIds', 'status'] },
+        ],
+      }),
+    ).toThrow('"status" is in more than one group')
+  })
+
+  test('accepts an empty group only as the last step', () => {
+    const steps = {
+      ...schema,
+      texts: { ...schema.texts, next: 'Next', previous: 'Back' },
+    }
+    const all = {
+      id: 'main',
+      label: 'Main',
+      properties: ['status', 'assigneeIds', 'priority', 'dueAt', 'tagIds'],
+    }
+    const review = { id: 'review', label: 'Review', properties: [] }
+    expect(() =>
+      defineRecordDialog({ ...steps, groups: [all, review] }),
+    ).not.toThrow()
+    expect(() =>
+      defineRecordDialog({ ...steps, groups: [review, all] }),
+    ).toThrow('group "review" is empty and not the last')
+  })
+
+  test('throws on steps without the next and previous labels', () => {
+    expect(() =>
+      defineRecordDialog({
+        ...schema,
+        groups: [
+          { id: 'main', label: 'Main', properties: ['status', 'assigneeIds'] },
+          {
+            id: 'more',
+            label: 'More',
+            properties: ['priority', 'dueAt', 'tagIds'],
+          },
+        ],
+      }),
+    ).toThrow('groups need texts.next and texts.previous')
   })
 
   test('accepts a body-only dialog with no headline and no properties', () => {

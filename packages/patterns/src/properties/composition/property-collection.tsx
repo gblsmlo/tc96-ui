@@ -1,7 +1,12 @@
 'use client'
 
 import { DotsThreeIcon, WarningCircleIcon } from '@phosphor-icons/react'
-import { Menu, MenuCheckboxItem, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuPopup,
+  MenuTrigger,
+} from '@tc96/primitives/menu'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
 import type React from 'react'

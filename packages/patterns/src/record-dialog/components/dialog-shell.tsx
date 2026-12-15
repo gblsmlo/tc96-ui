@@ -41,6 +41,7 @@ interface DialogShellProps {
   errorMessage?: ReactNode
   footer?: ReactNode
   footerStart?: ReactNode
+  footerStatus?: ReactNode
   formHost?: ReactNode
   onOpenChange: (open: boolean) => void
   open: boolean
@@ -83,6 +84,7 @@ export function DialogShell({
   errorMessage,
   footer,
   footerStart,
+  footerStatus,
   formHost,
   onOpenChange,
   open,
@@ -121,6 +123,14 @@ export function DialogShell({
 
   const footerContent = footer ? (
     <>
+      {footerStatus ? (
+        <div
+          className="text-muted-foreground text-sm max-sm:order-last sm:me-auto"
+          data-slot="dialog-footer-status"
+        >
+          {footerStatus}
+        </div>
+      ) : null}
       {footerStart ? (
         <div
           className="flex items-center gap-2 max-sm:order-last sm:me-2"

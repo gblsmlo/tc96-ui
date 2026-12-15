@@ -432,6 +432,7 @@ export const financePaymentsParts = defineCollectionParts<
   FinancePartsOptions
 >(financePaymentsDefinition, {
   cells: {
+    id: ({ record }) => <FinanceTextField value={record.id} />,
     title: FinanceTitleCell,
     client: ({ record }) => <FinanceTextField value={record.client} />,
     amount: (cell) => (

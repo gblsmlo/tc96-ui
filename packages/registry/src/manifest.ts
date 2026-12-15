@@ -200,7 +200,12 @@ export const blockNames = [
   'record-dialog-document-2',
   'record-dialog-document-3',
   'record-dialog-legal',
-  'record-dialog-finance',
+  'record-dialog-finance-1',
+  'record-dialog-finance-2',
+  'record-dialog-finance-3',
+  'record-dialog-finance-4',
+  'record-dialog-finance-5',
+  'record-dialog-finance-6',
   'record-dialog-7',
   'record-dialog-task-1',
   'record-dialog-task-2',
@@ -391,7 +396,18 @@ export const blockSources: Record<BlockName, string> = {
   'record-dialog-document-3':
     'application/record-dialog/record-dialog-document-3',
   'record-dialog-legal': 'application/record-dialog/legal',
-  'record-dialog-finance': 'application/record-dialog/finance',
+  'record-dialog-finance-1':
+    'application/record-dialog/record-dialog-finance-1',
+  'record-dialog-finance-2':
+    'application/record-dialog/record-dialog-finance-2',
+  'record-dialog-finance-3':
+    'application/record-dialog/record-dialog-finance-3',
+  'record-dialog-finance-4':
+    'application/record-dialog/record-dialog-finance-4',
+  'record-dialog-finance-5':
+    'application/record-dialog/record-dialog-finance-5',
+  'record-dialog-finance-6':
+    'application/record-dialog/record-dialog-finance-6',
   'record-dialog-7': 'application/record-dialog/record-dialog-7',
   'record-dialog-task-1': 'application/record-dialog/record-dialog-task-1',
   'record-dialog-task-2': 'application/record-dialog/record-dialog-task-2',
@@ -427,7 +443,14 @@ export const itemAreas: Partial<Record<ItemName, string[]>> = {
 /** Items installed together with an item, because a block may not import another block. */
 export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'calendar-1': ['record-dialog-calendar-1'],
-  finance: ['record-dialog-finance'],
+  finance: [
+    'record-dialog-finance-1',
+    'record-dialog-finance-2',
+    'record-dialog-finance-3',
+    'record-dialog-finance-4',
+    'record-dialog-finance-5',
+    'record-dialog-finance-6',
+  ],
   legal: ['record-dialog-legal'],
   tasks: ['record-dialog-task-1'],
 }

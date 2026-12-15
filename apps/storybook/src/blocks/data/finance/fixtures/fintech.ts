@@ -89,7 +89,7 @@ const payments: FinancePayment[] = [
     method: 'card',
     occurredAt: '2026-11-29T17:45:00.000Z',
     status: 'failed',
-    title: 'Pedido #58207 · cartão recusado',
+    title: 'Pedido #58207 · Plano Essencial',
   },
   {
     amountCents: 89000,
@@ -110,7 +110,7 @@ const payments: FinancePayment[] = [
     method: 'card',
     occurredAt: '2026-11-28T22:51:00.000Z',
     status: 'refunded',
-    title: 'Pedido #58166 · devolução',
+    title: 'Pedido #58166 · Plano Pro',
   },
   {
     amountCents: 31200,
@@ -140,7 +140,7 @@ const payments: FinancePayment[] = [
     method: 'pix',
     occurredAt: '2026-11-27T18:36:00.000Z',
     status: 'pending',
-    title: 'Pedido #58121 · aguardando Pix',
+    title: 'Pedido #58121 · Loja Vila Verde',
   },
   {
     amountCents: 27400,
@@ -150,7 +150,7 @@ const payments: FinancePayment[] = [
     method: 'card',
     occurredAt: '2026-11-27T12:05:00.000Z',
     status: 'settled',
-    title: 'Pedido #58110 · 3x sem juros',
+    title: 'Pedido #58110 · Plano Clínicas',
   },
 ]
 

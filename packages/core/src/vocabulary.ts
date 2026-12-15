@@ -356,6 +356,7 @@ export type PropertyLabelKey =
   | 'entryKind'
   | 'feeType'
   | 'guests'
+  | 'id'
   | 'lawsuit'
   | 'location'
   | 'matter'
@@ -617,6 +618,7 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     entryKind: 'Tipo de lançamento',
     feeType: 'Tipo de honorário',
     guests: 'Convidados',
+    id: 'ID',
     lawsuit: 'Processo',
     location: 'Local',
     matter: 'Caso',
@@ -838,6 +840,7 @@ export const enVocabularyLabels: VocabularyLabels = {
     entryKind: 'Entry type',
     feeType: 'Fee type',
     guests: 'Guests',
+    id: 'ID',
     lawsuit: 'Lawsuit',
     location: 'Location',
     matter: 'Matter',

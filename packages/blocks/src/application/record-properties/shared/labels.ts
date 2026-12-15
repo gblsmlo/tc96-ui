@@ -9,6 +9,10 @@ export const recordPropertiesLabelsPtBr: RecordPropertiesLabels = {
 
 export const recordPropertiesDisplayLabelsPtBr = {
   date: { clear: 'Limpar data', fallback: 'Sem data' },
+  files: {
+    add: 'Anexar arquivo',
+    remove: (name: string) => `Remover ${name}`,
+  },
   people: {
     add: 'Adicionar pessoa',
     count: (count: number) => `${count} ${count === 1 ? 'pessoa' : 'pessoas'}`,
@@ -33,6 +37,7 @@ export function resolveRecordPropertiesDisplayLabelsPtBr(
   const base = recordPropertiesDisplayLabelsPtBr
   return {
     date: { ...base.date, ...labels?.date },
+    files: { ...base.files, ...labels?.files },
     people: { ...base.people, ...labels?.people },
     select: { ...base.select, ...labels?.select },
     tags: { ...base.tags, ...labels?.tags },

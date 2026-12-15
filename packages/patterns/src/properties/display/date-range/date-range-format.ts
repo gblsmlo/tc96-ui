@@ -1,6 +1,10 @@
 import type { DateRange } from '@daypicker/react'
 import { calendarDateFromDate } from '@tc96/core/helpers/calendar-date'
-import { formatDate, formatDateRange, isValidDate } from '@tc96/core/helpers/date'
+import {
+  formatDate,
+  formatDateRange,
+  isValidDate,
+} from '@tc96/core/helpers/date'
 import {
   type DateRangePropertyLabels,
   defaultPropertyLabels,

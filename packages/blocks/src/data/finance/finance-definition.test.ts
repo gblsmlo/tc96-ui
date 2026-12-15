@@ -147,6 +147,7 @@ describe('finance definitions', () => {
       due: propertyLabels.due,
       entryKind: propertyLabels.entryKind,
       feeType: propertyLabels.feeType,
+      id: propertyLabels.id,
       method: propertyLabels.method,
       noAccount: emptyValueLabels.display(propertyLabels.account),
       noCategory: emptyValueLabels.display(propertyLabels.category),

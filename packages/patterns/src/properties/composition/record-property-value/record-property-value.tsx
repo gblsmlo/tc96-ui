@@ -1,6 +1,12 @@
 'use client'
 
 import {
+  calendarDateFromDate,
+  calendarDateKey,
+  calendarDateToDate,
+  parseCalendarDateKey,
+} from '@tc96/core/helpers/calendar-date'
+import {
   emptyValueLabels,
   priorityAppearance,
   propertyIcons,
@@ -8,6 +14,8 @@ import {
   type VocabularyAppearance,
 } from '@tc96/primitives/lib/vocabulary'
 import { DateProperty } from '../../display/date/date-property'
+import { FilesProperty } from '../../display/files/files-property'
+import { NumberProperty } from '../../display/number/number-property'
 import { PeopleProperty } from '../../display/people/people-property'
 import type { PersonPropertyOption } from '../../display/person/person-option-content'
 import { PersonProperty } from '../../display/person/person-property'
@@ -19,6 +27,7 @@ import {
 import { SelectProperty } from '../../display/select/select-property'
 import { TagsProperty } from '../../display/tags/tags-property'
 import { TextProperty } from '../../display/text/text-property'
+import { ToggleProperty } from '../../display/toggle/toggle-property'
 import type {
   RecordProperty,
   RecordPropertyAppearance,
@@ -28,6 +37,7 @@ import type {
 import type { PropertyIcon } from '../../shared/property-catalog'
 import type {
   DatePropertyLabels,
+  FilesPropertyLabels,
   PeoplePropertyLabels,
   SchedulePropertyLabels,
   SelectPropertyLabels,
@@ -41,13 +51,17 @@ export type RecordPropertyIconMap = Readonly<
 >
 
 export type RecordPropertyRawValue =
+  | boolean
+  | number
   | string
   | null
+  | readonly File[]
   | readonly string[]
   | ScheduleValue
 
 export interface RecordPropertyDisplayLabels {
   date?: Partial<DatePropertyLabels>
+  files?: Partial<FilesPropertyLabels>
   people?: Partial<PeoplePropertyLabels>
   schedule?: Partial<SchedulePropertyLabels>
   select?: Partial<SelectPropertyLabels>
@@ -68,6 +82,8 @@ export interface RecordPropertyValueProps {
   /** Draws the property's own `icon` inside the value of a select or date, for a layout with no icon beside the label. */
   showIcon?: boolean
   timeZone?: string
+  /** The calendar day (`2026-06-19`) a `notAfterToday` date stops at; without it the calendar has no limit. */
+  today?: string
   variant?: PropertyVariant
   onValueChange?: (value: RecordPropertyRawValue) => void
 }
@@ -125,7 +141,30 @@ function asString(value: RecordPropertyRawValue): string | null {
 }
 
 function asList(value: RecordPropertyRawValue): readonly string[] {
-  return Array.isArray(value) ? value : []
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string')
+    : []
+}
+
+function asFiles(value: RecordPropertyRawValue): readonly File[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is File => typeof item === 'object')
+    : []
+}
+
+function asNumber(value: RecordPropertyRawValue): number | null {
+  return typeof value === 'number' ? value : null
+}
+
+const calendarDayPattern = /^\d{4}-\d{2}-\d{2}$/
+
+function serializeCalendarDay(date: Date) {
+  return calendarDateKey(calendarDateFromDate(date))
+}
+
+function calendarDayLimit(today: string | undefined) {
+  const day = today ? parseCalendarDateKey(today.slice(0, 10)) : null
+  return day ? calendarDateToDate(day) : null
 }
 
 function asSchedule(value: RecordPropertyRawValue): ScheduleValue {
@@ -145,6 +184,7 @@ export function RecordPropertyValue({
   showEmptyLabel = false,
   showIcon = false,
   timeZone,
+  today,
   value,
   variant,
 }: Readonly<RecordPropertyValueProps>) {
@@ -157,10 +197,15 @@ export function RecordPropertyValue({
     (showEmptyLabel ? emptyValueLabels.display(property.label) : undefined)
 
   if (property.kind === 'date') {
+    const day = asString(value)
+    const shownAsDay =
+      property.calendarDay && day !== null && calendarDayPattern.test(day)
+    const limit = property.notAfterToday ? calendarDayLimit(today) : null
     return (
       <DateProperty
         allowClear={property.allowClear}
         ariaLabel={ariaLabel}
+        calendarProps={limit ? { disabled: { after: limit } } : undefined}
         icon={icon}
         labels={{
           ...labels?.date,
@@ -169,9 +214,51 @@ export function RecordPropertyValue({
         locale={locale}
         onValueChange={change}
         readOnly={!change}
-        timeZone={timeZone}
-        value={asString(value)}
+        serializeDate={property.calendarDay ? serializeCalendarDay : undefined}
+        timeZone={shownAsDay ? 'UTC' : timeZone}
+        value={shownAsDay ? `${day}T12:00:00.000Z` : day}
         variant={variant}
+      />
+    )
+  }
+
+  if (property.kind === 'money' || property.kind === 'number') {
+    return (
+      <NumberProperty
+        ariaLabel={ariaLabel}
+        currency={
+          property.kind === 'money' ? (property.currency ?? 'BRL') : undefined
+        }
+        labels={{
+          ...labels?.text,
+          ...(placeholder ? { fallback: placeholder } : {}),
+        }}
+        locale={locale}
+        onValueChange={change}
+        value={asNumber(value)}
+        variant={variant}
+      />
+    )
+  }
+
+  if (property.kind === 'toggle') {
+    return (
+      <ToggleProperty
+        ariaLabel={ariaLabel}
+        onValueChange={change}
+        value={value === true}
+      />
+    )
+  }
+
+  if (property.kind === 'files') {
+    return (
+      <FilesProperty
+        accept={property.accept}
+        ariaLabel={ariaLabel}
+        labels={labels?.files}
+        onValueChange={change}
+        value={asFiles(value)}
       />
     )
   }

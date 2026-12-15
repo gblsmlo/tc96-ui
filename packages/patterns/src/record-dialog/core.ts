@@ -38,6 +38,8 @@ export interface RecordDialogProps {
   errorMessage?: ReactNode
   /** Renders content before the footer buttons, such as `RecordDialogCreateMore`. */
   footerStart?: ReactNode
+  /** Renders muted text at the start of the footer, away from the buttons, such as the current step of a multi-step form. */
+  footerStatus?: ReactNode
   /** When true, an accepted save resets the form and focuses its first field instead of closing. */
   keepOpenOnSuccess?: boolean
   /** Called with `false` when the dialog asks to close, an accepted save included unless `keepOpenOnSuccess`. */
@@ -133,8 +135,8 @@ export interface RecordDialogFormProps<
   actions?: ReactNode
   /** Sets the width of the form: the whole panel, or a centered 672px column, which shows at `"large"` size. */
   bodyWidth?: RecordDialogBodyWidth
-  /** Sets content the schema does not describe, such as a rich text brief or a rename input: under the property bar in `bar`, under the headline otherwise (in `inline`, above the values, which sit at the foot of the body), and the whole body when the schema has neither headline nor properties. Its values stay with the consumer. */
-  children?: ReactNode
+  /** Sets content the schema does not describe, such as a rich text brief or a rename input: under the property bar in `bar`, under the headline otherwise (in `inline`, above the values, which sit at the foot of the body), and the whole body when the schema has neither headline nor properties. With `groups` it renders under the last step only. A function receives the current values, for content that follows them, such as a preview. Its own values stay with the consumer. */
+  children?: ReactNode | ((values: RecordDialogValue<S>) => ReactNode)
   /** Adds classes to the popup. */
   className?: string
   /** Sets the values the form starts with, and returns to after a create with create-more on. */
@@ -169,12 +171,20 @@ export interface RecordDialogFormProps<
   schema: S
   /** Controls the width of the popup: 448px, 672px or 896px, with a 544px minimum height for `"large"`. */
   size?: RecordDialogSize
+  /** Disables the submit from the current values, for a rule the schema cannot describe, such as an amount that is not fully divided yet. */
+  submitDisabled?: (values: RecordDialogValue<S>) => boolean
   /** When false, Cmd+Enter or Ctrl+Enter no longer submits and the submit button drops the key hint. */
   submitOnModEnter?: boolean
   /** Sets the IANA time zone of the dates. */
   timeZone?: string
   /** Replaces texts of the schema from runtime data, such as the title and submit label of an edit; the rest stay the schema's. */
   texts?: Partial<RecordDialogTexts>
+  /** The calendar day (`2026-06-19`) that a `notAfterToday` date property stops at, and that its issue compares with. */
+  today?: string
+  /** Rules across properties, such as two accounts that must differ: a message by property id. A step with a message on one of its shown properties neither advances nor submits, and the message shows under that property. */
+  validate?: (
+    values: RecordDialogValue<S>,
+  ) => Readonly<Partial<Record<RecordPropertyIdOf<S>, string>>> | null
   /** Sets the title from runtime data, such as the current name of the record being renamed; without it, the schema's `texts.title`. */
   title?: string
   /** Sets a muted ancestor before the title, as `ancestor › title`. */
@@ -192,7 +202,9 @@ export {
 export {
   defaultRecordDialogValue,
   defineRecordDialog,
+  formatRecordDialogStepCount,
   type RecordDialogDefinition,
+  type RecordDialogGroup,
   type RecordDialogHeadlineFields,
   type RecordDialogHeadlineValue,
   type RecordDialogProperty,
@@ -202,6 +214,8 @@ export {
   type RecordDialogTitleField,
   type RecordDialogValue,
   recordDialogMenuProperties,
+  recordDialogStepProperties,
+  recordDialogSteps,
   toggleRecordDialogProperty,
   visibleRecordDialogProperties,
 } from './lib/record-dialog-schema'

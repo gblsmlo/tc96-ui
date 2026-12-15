@@ -103,6 +103,11 @@ export interface AttachmentPropertyLabels {
   remove: string
 }
 
+export interface FilesPropertyLabels {
+  add: string
+  remove: (name: string) => string
+}
+
 export interface PropertyCollectionLabels {
   error: string
   loading: string
@@ -116,6 +121,7 @@ export interface PropertyLabels {
   date: DatePropertyLabels
   dateRange: DateRangePropertyLabels
   email: EmailPropertyLabels
+  files: FilesPropertyLabels
   people: PeoplePropertyLabels
   phone: PhonePropertyLabels
   phoneInput: PhoneInputLabels
@@ -134,6 +140,7 @@ const phoneInputLabels: PhoneInputLabels = {
 
 export const defaultPropertyLabels: PropertyLabels = {
   attachment: { remove: 'Remove attachment' },
+  files: { add: 'Attach file', remove: (name) => `Remove ${name}` },
   collection: {
     error: "Couldn't load the properties.",
     loading: 'Loading properties…',
@@ -264,6 +271,7 @@ const ptBRPhoneInputLabels = {
 
 export const ptBRPropertyLabels = {
   attachment: { remove: 'Remover anexo' },
+  files: { add: 'Anexar arquivo', remove: (name: string) => `Remover ${name}` },
   collection: {
     error: 'Não foi possível carregar as propriedades.',
     loading: 'Carregando propriedades…',

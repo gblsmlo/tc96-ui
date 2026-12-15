@@ -1,6 +1,5 @@
 import { BankIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { financeRecordDialogLabelsPtBr } from '@tc96/blocks/application/record-dialog/finance'
 import { stateLabels, statusLabels } from '@tc96/primitives/lib/vocabulary'
 import { expect, fn, waitFor, within } from 'storybook/test'
 import {
@@ -73,7 +72,6 @@ const meta = {
     dialogCategories: saasCategories,
     dialogClients: saasClients,
     dialogCurrentUserId: saasCurrentUserId,
-    dialogLabels: financeRecordDialogLabelsPtBr,
     dialogOwners: saasOwners,
     entries: pageEntries,
     onEntrySave: fn(),
