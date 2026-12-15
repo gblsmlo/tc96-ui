@@ -1,8 +1,8 @@
 'use client'
 
-import { Button } from '@tc96/primitives/button'
 import type { CollectionRecordAction } from '@tc96/patterns/collection/core'
 import type { CollectionCell } from '@tc96/patterns/collection/parts'
+import { Button } from '@tc96/primitives/button'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/primitives/tooltip'
 import { cn } from '@tc96/utils'
 import { useId } from 'react'

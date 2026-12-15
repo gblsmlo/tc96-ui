@@ -4,13 +4,13 @@ import {
   type InboxCategory,
   type InboxKind,
   inboxKindsByCategory,
-} from '@tc96/blocks/data/inbox'
+} from '@tc96/blocks/data/inbox-1'
 import { expect, fn, within } from 'storybook/test'
 import {
   entries,
   pageSize,
   readInbox,
-} from '../../../blocks/data/inbox/fixtures/inbox.ts'
+} from '../../../blocks/data/inbox-1/fixtures/inbox.ts'
 import { InboxTemplate } from './inbox-template'
 
 const { items, total } = readInbox(entries)

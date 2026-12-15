@@ -152,7 +152,7 @@ import { AppShellCollapsibleSidebar } from '@tc96/blocks/shell/app-shell-collaps
 | Record preview | `record-preview-1` (groups), `record-preview-2` (tabs), `record-preview-3` (documents, with a cover), each with one schema per variation | 3 |
 | Record properties | One block per domain: `record-properties-calendar`, `-contacts`, `-leads`, `-legal`, `-notes`, `-projects` | 6 |
 | AI chat | `ai-chat-1` | 1 |
-| Data | One block per domain: `calendar-1`, `crm`, `documents`, `finance`, `inbox`, `inventory`, `legal`, `marketing`, `projects`, `revenue`, `support`, `tasks`, `team` | 13 |
+| Data | One block per domain: `calendar-1`, `crm`, `documents`, `finance`, `inbox-1`, `inventory`, `legal`, `marketing`, `projects`, `revenue`, `support`, `tasks`, `team` | 13 |
 
 The numbers are those of the current version; `tc96 --help` lists the items of the one you run.
 

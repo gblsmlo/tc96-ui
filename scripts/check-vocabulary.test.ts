@@ -125,7 +125,7 @@ test('a label option fails in an adopted block', () => {
 
 test('a property label literal fails in every data domain', () => {
   for (const file of [
-    'packages/blocks/src/data/inbox/inbox-definition.ts',
+    'packages/blocks/src/data/inbox-1/inbox-definition.ts',
     'packages/blocks/src/data/document-1/documents-definition.ts',
     'packages/blocks/src/data/revenue/labels.ts',
   ])
@@ -134,7 +134,7 @@ test('a property label literal fails in every data domain', () => {
     ])
   expect(
     rulesIn(
-      'packages/blocks/src/data/inbox/inbox.tsx',
+      'packages/blocks/src/data/inbox-1/inbox-1.tsx',
       "const probe = { label: 'Outra conta' }",
     ),
   ).toEqual(["'Outra conta' is not a vocabulary term"])
@@ -149,7 +149,7 @@ test('a property label literal fails in every data domain', () => {
 test('a column label under another key passes outside finance and legal', () => {
   expect(
     rulesIn(
-      'packages/blocks/src/data/inbox/inbox-definition.ts',
+      'packages/blocks/src/data/inbox-1/inbox-definition.ts',
       "const origins = { deadline: 'Prazo', header: 'Vencimento' }",
     ),
   ).toEqual([])

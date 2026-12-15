@@ -1,10 +1,10 @@
 {
-  "block": "data/inbox",
+  "block": "data/inbox-1",
   "domains": ["shared"],
   "nodes": [
     {
-      "id": "Inbox",
-      "from": "@tc96/blocks/data/inbox"
+      "id": "Inbox1",
+      "from": "@tc96/blocks/data/inbox-1"
     },
     {
       "id": "Collection",
@@ -21,19 +21,19 @@
   ],
   "edges": [
     {
-      "parent": "Inbox",
+      "parent": "Inbox1",
       "child": "Collection",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Inbox",
+      "parent": "Inbox1",
       "child": "Tooltip",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Inbox",
+      "parent": "Inbox1",
       "child": "Button",
       "slot": "children",
       "cardinality": "many"

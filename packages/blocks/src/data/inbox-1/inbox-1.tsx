@@ -11,7 +11,7 @@ import { inboxDefinition } from './inbox-definition'
 import { inboxParts } from './inbox-parts'
 import type { InboxPartsOptions } from './types'
 
-export type InboxProps<
+export type Inbox1Props<
   D extends CollectionDefinition = typeof inboxDefinition,
 > = Omit<CollectionProps<D, InboxPartsOptions>, 'definition' | 'parts'> & {
   /** Overrides the default `inboxDefinition` definition, typically produced with `extendCollection`. */
@@ -23,11 +23,11 @@ export type InboxProps<
 }
 
 /** A notification inbox built on `Collection`, using `inboxDefinition` and `inboxParts` by default and showing the mark-as-read error notice in the footer when `markError` is set. Controlled: it never fetches, filters or marks entries. */
-export function Inbox<
+export function Inbox1<
   const D extends CollectionDefinition = typeof inboxDefinition,
->(props: InboxProps<D>): ReactNode {
+>(props: Inbox1Props<D>): ReactNode {
   const { definition, markError, parts, slots, ...rest } =
-    props as unknown as InboxProps<typeof inboxDefinition>
+    props as unknown as Inbox1Props<typeof inboxDefinition>
   const activeDefinition = definition ?? inboxDefinition
   const markErrorText =
     typeof activeDefinition.texts?.markError === 'string'

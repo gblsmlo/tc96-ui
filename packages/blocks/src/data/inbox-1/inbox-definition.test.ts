@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { emptyValueLabels, propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   extendCollection,
   initialCollectionState,
   nextCollectionState,
 } from '@tc96/patterns/collection/core'
+import {
+  emptyValueLabels,
+  propertyLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { inboxDefinition } from './inbox-definition'
 
 describe('inboxDefinition', () => {
