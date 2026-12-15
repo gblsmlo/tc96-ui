@@ -107,9 +107,12 @@ export const calendarDefinition = defineCollection({
     reschedule: collectionType<CalendarReschedule>(),
   },
   create: {},
+  pagination: true,
+  pageSizes: [10, 20, 50],
   selection: true,
   savePreference: true,
   defaults: {
+    pageSize: 10,
     groupBy: 'day',
     sort: { id: 'when', direction: 'asc' },
     visibleColumns: ['title', 'modality', 'when', 'location'],

@@ -138,9 +138,11 @@ export const tasksDefinition = defineCollection({
   edits: ['status', 'priority', 'assigneeIds', 'dueAt', 'kindId', 'tagIds'],
   create: { options: tasksCreateOptions },
   pagination: true,
+  pageSizes: [10, 20, 50],
   selection: true,
   savePreference: true,
   defaults: {
+    pageSize: 20,
     sort: { id: 'due', direction: 'asc' },
     visibleColumns: ['title', 'status', 'priority', 'due', 'assignees'],
   },

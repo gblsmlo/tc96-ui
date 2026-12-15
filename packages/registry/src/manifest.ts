@@ -415,7 +415,7 @@ export const blockSources: Record<BlockName, string> = {
 export type ItemName = PatternName | BlockName
 /** Areas under packages/patterns/src that ship with an item no file of it imports. */
 export const itemAreas: Partial<Record<ItemName, string[]>> = {
-  collection: ['collection-toolbar'],
+  collection: ['collection-toolbar', 'collection-pagination'],
 }
 /** Items installed together with an item, because a block may not import another block. */
 export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {

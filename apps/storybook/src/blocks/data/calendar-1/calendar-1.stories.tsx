@@ -30,6 +30,7 @@ import {
   entryEditedBy,
   entryFromDialog,
   entrySlotOf,
+  pageOfEntries,
   rescheduleRefusal,
   wait,
 } from './fixtures/calendar-1-server.ts'
@@ -91,10 +92,11 @@ export const Default: Story = {
     }, [loaded, view])
 
     const range = calendarWindow(loaded.anchor, loaded.period, calendarTimeZone)
-    const windowEntries = arrangeEntries(
+    const arranged = arrangeEntries(
       entriesBetween(records, range.from, range.to),
       arrangement,
     )
+    const paged = pageOfEntries(arranged, arrangement)
 
     return (
       <ToastProvider position="bottom-center">
@@ -106,6 +108,8 @@ export const Default: Story = {
             setArrangement({
               filters: next.filters,
               layout: next.layout,
+              page: next.page,
+              pageSize: next.pageSize,
               sort: next.sort,
             })
           }}
@@ -177,7 +181,9 @@ export const Default: Story = {
           }
           pending={loaded !== view}
           period={view.period}
-          records={windowEntries}
+          pageCount={paged.pageCount}
+          records={paged.records}
+          total={paged.total}
         />
         <RecordDialogCalendar1
           key={slot === null || slot === 'toolbar' ? String(slot) : slot.start}

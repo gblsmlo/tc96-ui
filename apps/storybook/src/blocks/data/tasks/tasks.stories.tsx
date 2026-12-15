@@ -74,7 +74,6 @@ const meta = {
     onAction: fn(),
     onStateChange: fn(),
     pageCount: Math.ceil(tasksByDue.length / pageSize),
-    pageSize,
     records: firstPage,
     savedViews,
     tags,

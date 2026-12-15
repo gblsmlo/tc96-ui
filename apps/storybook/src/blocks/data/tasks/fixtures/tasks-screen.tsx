@@ -69,10 +69,10 @@ const matches = (
 function project(
   records: readonly TasksTask[],
   state: State,
-  pageSizeProp: number | undefined,
+  fallbackPageSize: number | undefined,
 ) {
   const { filters, groupBy, layout, page, sort } = state
-  const pageSize = state.pageSize ?? pageSizeProp ?? null
+  const pageSize = state.pageSize ?? fallbackPageSize ?? null
   const filtered = records.filter(
     (task) =>
       matches(filters.status, [task.status]) &&
@@ -224,10 +224,13 @@ export function TasksScreen({
   const [records, setRecords] = useState(initialRecords)
   const [creating, setCreating] = useState(false)
   const nextId = useRef(1)
-  const [state, setState] = useState<State>(() => ({
-    ...initialCollectionState((definition ?? tasksDefinition) as never),
-    ...defaultState,
-  }))
+  const [state, setState] = useState<State>(
+    () =>
+      ({
+        ...initialCollectionState((definition ?? tasksDefinition) as never),
+        ...defaultState,
+      }) as State,
+  )
   const shown = useMemo(
     () => project(records, state, rest.pageSize),
     [records, state, rest.pageSize],

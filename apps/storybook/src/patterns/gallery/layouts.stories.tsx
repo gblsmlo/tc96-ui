@@ -1,4 +1,5 @@
 import type { StoryObj } from '@storybook/react-vite'
+import { FixedGalleryCanvas } from './gallery-canvas.tsx'
 import { galleryControlArgs } from './gallery-controls.ts'
 import { ComposedGallery } from './gallery-layouts.tsx'
 import {
@@ -9,6 +10,7 @@ import {
 
 const meta = {
   ...galleryMeta,
+  decorators: [FixedGalleryCanvas],
   tags: ['!autodocs'],
   title: 'Patterns/Gallery/Layouts',
 } satisfies GalleryStoryMeta
