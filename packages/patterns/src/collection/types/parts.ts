@@ -175,6 +175,14 @@ type BaseComponent<
     : never
   : never
 
+type BaseRecords<D, TOptions> = [CollectionBaseOf<D>] extends [never]
+  ? never
+  : { readonly [L in RendererLayout]?: BaseRecord<D, L, TOptions> }
+
+type BaseListHeader<D> = [CollectionBaseOf<D>] extends [never]
+  ? never
+  : CollectionListHeader | ((groupBy: never) => CollectionListHeader)
+
 export type CollectionPartsInput<D, TOptions = undefined> = {
   readonly cells: {
     readonly [K in CollectionColumnIds<D>]:
@@ -195,11 +203,11 @@ export type CollectionPartsInput<D, TOptions = undefined> = {
           | ComponentType<CollectionKanbanGroupProps<D, TOptions>>
           | BaseComponent<D, 'kanbanGroup', TOptions>
       }
-    : { readonly kanbanGroup?: never }) &
+    : { readonly kanbanGroup?: BaseComponent<D, 'kanbanGroup', TOptions> }) &
     ([CollectionLayoutIds<D> & TableLayout] extends [never]
-      ? { readonly tableGroup?: never }
+      ? { readonly tableGroup?: BaseComponent<D, 'tableGroup', TOptions> }
       : [CollectionGroupIds<D>] extends [never]
-        ? { readonly tableGroup?: never }
+        ? { readonly tableGroup?: BaseComponent<D, 'tableGroup', TOptions> }
         : {
             /** Rendered in the group row of the table and the data grid, once per column after the one holding the group's title. */
             readonly tableGroup?:
@@ -207,7 +215,7 @@ export type CollectionPartsInput<D, TOptions = undefined> = {
               | BaseComponent<D, 'tableGroup', TOptions>
           })
 } & ([CollectionLayoutIds<D> & RendererLayout] extends [never]
-  ? { readonly records?: never }
+  ? { readonly records?: BaseRecords<D, TOptions> }
   : {
       readonly records: {
         readonly [L in CollectionLayoutIds<D> &
@@ -227,7 +235,7 @@ export type CollectionPartsInput<D, TOptions = undefined> = {
           | CollectionListHeader
           | ((groupBy: CollectionGroupIds<D> | null) => CollectionListHeader)
       }
-    : { readonly listHeader?: never }) &
+    : { readonly listHeader?: BaseListHeader<D> }) &
   (undefined extends TOptions
     ? { readonly options?: TOptions }
     : { readonly options: TOptions })

@@ -57,6 +57,12 @@ describe('defineCollectionParts', () => {
     expect(Object.keys(parts.cells)).toEqual(['status', 'title', 'due'])
   })
 
+  test('takes the parts of the base when the extension removes the layouts they serve', () => {
+    const tableOnly = extendCollection(base, { remove: { layouts: ['list'] } })
+    const parts: object = defineCollectionParts(tableOnly, baseParts)
+    expect(parts).toBe(baseParts)
+  })
+
   test('still asks for a cell for every added column', () => {
     // @ts-expect-error: the base parts have no cell for the added column due
     const parts = defineCollectionParts(added, baseParts)
