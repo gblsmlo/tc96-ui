@@ -59,9 +59,9 @@ Templates/               páginas inteiras, montadas sobre um AppShell e Pattern
 
 - Cada raiz usa só as que vêm antes dela.
 - Um componente importado e configurado por props vai para `Patterns`; uma peça copiada e editada vai para `Blocks`.
-- A ordem tem uma única fonte, o `storySort` em `apps/storybook/.storybook/preview.ts`: `Introduction`, `Foundations`, `Primitives`, `Patterns`, `Blocks`, `Templates`.
+- A ordem da barra lateral fica só em `storySorts`, em `apps/storybook/.storybook/main.ts`; a documentação não a repete.
 
-As raízes `Get Started`, `Theme` e `UI` foram renomeadas para `Introduction`, `Foundations` e `Primitives` em 2026-11-30, junto com as pastas em `apps/storybook/src/` e os ids das stories (`ui-button--…` passou a `primitives-button--…`). Desde 2026-12-01, todo componente de `Primitives` e todo bloco é documentado num arquivo de stories, com a página de docs gerada pelo autodocs a partir das stories e do JSDoc do componente. Já seguem esse modelo `Primitives/Accordion`, `Alert`, `AlertDialog`, `Autocomplete`, `Avatar`, `Badge`, `Button`, `Input` e `Patterns/RecordDialog`. Desde 2026-12-12 um pattern segue as páginas de [`pattern-stories.md`](pattern-stories.md); o `DataTable` é o primeiro, e os outros patterns continuam num arquivo só até serem movidos.
+As raízes `Get Started`, `Theme` e `UI` foram renomeadas para `Introduction`, `Foundations` e `Primitives` em 2026-11-30, junto com as pastas em `apps/storybook/src/` e os ids das stories (`ui-button--…` passou a `primitives-button--…`). Desde 2026-12-01, todo componente de `Primitives` e todo bloco é documentado num arquivo de stories, com a página de docs gerada pelo autodocs a partir das stories e do JSDoc do componente. `Primitives/Accordion` e `Patterns/RecordDialog` seguem esse modelo; desde 2026-12-16 os demais primitivos movidos mantêm a raiz só com `Default` e um arquivo por grupo, como diz `AGENTS.md`. Desde 2026-12-12 um pattern segue as páginas de [`pattern-stories.md`](pattern-stories.md); o `DataTable` é o primeiro, e os outros patterns continuam num arquivo só até serem movidos.
 
 ## Mapa mental
 

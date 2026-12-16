@@ -91,11 +91,13 @@ const config: StorybookConfig = {
           : [
               'API Reference',
               'Playground',
-              'Variants',
               'Stories',
               'Layouts',
-              'Behavior',
+              'Variants',
+              'Sizes',
               'States',
+              'Behaviors',
+              'Behavior',
               'Usages',
             ]
       const partsA = a.title.split('/')

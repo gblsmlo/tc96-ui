@@ -2,7 +2,7 @@
 
 `DataTable` is the first pattern on this model, followed by `Calendar` and `Gallery`. The generated `Doc` page replaces the hand-written API Reference. The other patterns stay on one story file until they move.
 
-The sidebar order is `Doc`, `Default`, `States`, `Variants`, `Sizes`, `Layouts`, `Behavior`. The source is the `Patterns` list in `storySorts` (`apps/storybook/.storybook/main.ts`).
+The sidebar order lives only in `storySorts` in `apps/storybook/.storybook/main.ts`.
 
 ## Folders
 

@@ -5,9 +5,9 @@ import template from './api-reference.template.txt?raw'
 
 # Component Docs
 
-**Since 2026-12-01 a primitive or a block is documented in one `<component>.stories.tsx` with the generated `Doc` page**: the stories by `args`, the default state first, the parts in `subcomponents`, and the prop descriptions in the JSDoc of the component. The JSDoc is required on the component and on every public prop it declares, and it is the only source of a description: never repeat one in `argTypes`, an MDX table or `parameters.docs.api`; a prop passed through from Base UI keeps Base UI's description. `Primitives/Accordion`, `Alert`, `AlertDialog`, `Autocomplete`, `Avatar`, `Badge`, `Button`, `Input` and `Patterns/RecordDialog` follow it.
+**Since 2026-12-01 a primitive or a block is documented in one `<component>.stories.tsx` with the generated `Doc` page**: the stories by `args`, the default state first, the parts in `subcomponents`, and the prop descriptions in the JSDoc of the component. The JSDoc is required on the component and on every public prop it declares, and it is the only source of a description: never repeat one in `argTypes`, an MDX table or `parameters.docs.api`; a prop passed through from Base UI keeps Base UI's description. Since 2026-12-16 a primitive keeps that root file with `Default` alone and puts its other stories in group files beside it (`layouts`, `variants`, `sizes`, `states`, `behaviors.stories.tsx`, each titled `Primitives/<Component>/<Group>` with `tags: ['!autodocs']`); `Alert`, `AlertDialog`, `Autocomplete`, `Avatar`, `AvatarGroup`, `Badge`, `Breadcrumb`, `Button`, `Calendar`, `Card`, `CardFrame`, `Checkbox`, `Input`, `Form` and `Field` follow it. `Primitives/Accordion` and `Patterns/RecordDialog` stay on the single file.
 
-**Since 2026-12-12 a pattern uses pages under its node**, in this order. `Doc` is the generated page and replaces the hand-written API Reference. `Variants` exists only when the pattern has variants, and `Layouts` only when it has more than one arrangement. `Patterns/DataTable` is the first; the other patterns stay on one story file until they move. Each page except `Doc` sets `tags: ['!autodocs']`.
+**Since 2026-12-12 a pattern uses pages under its node**; their sidebar order lives only in `storySorts` (`.storybook/main.ts`). `Doc` is the generated page and replaces the hand-written API Reference. `Variants` exists only when the pattern has variants, and `Layouts` only when it has more than one arrangement. `Patterns/DataTable` is the first; the other patterns stay on one story file until they move. Each page except `Doc` sets `tags: ['!autodocs']`.
 
 | Page | Question it answers | File |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ import template from './api-reference.template.txt?raw'
 
 The five pages below are not a format to write. They stay documented for `date-picker`, which has no component of its own and becomes a pattern. Primitives and blocks moved to the single story file on 2026-12-01 and 2026-12-02.
 
-A node not yet moved keeps five pages under it in the sidebar, in this order (decided 2026-11-30, replacing the six pages with `Variants`). Each page answers one question, so a reader goes straight to the one they need and a test never hides inside a demo.
+A node not yet moved keeps five pages under it in the sidebar (decided 2026-11-30, replacing the six pages with `Variants`). Each page answers one question, so a reader goes straight to the one they need and a test never hides inside a demo.
 
 | Page | Question it answers | File | Changes between its stories |
 | --- | --- | --- | --- |
