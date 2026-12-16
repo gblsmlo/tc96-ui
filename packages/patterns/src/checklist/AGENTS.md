@@ -100,10 +100,10 @@ State lives in `data-*` attributes and is styled by their variants, never by a p
 bunx biome check packages/patterns/src/checklist
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 bun test packages/patterns/src/checklist
-cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/checklist
+cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/checklist/ src/patterns/checklist-group/
 ```
 
-The stories are `checklist.stories.tsx` (`Patterns/Checklist`, the root with the `Doc` page, which lists `ChecklistGroup` as a subcomponent) and `checklist-group.stories.tsx` (`Patterns/Checklist/ChecklistGroup`, `!autodocs`) in `apps/storybook/src/patterns/checklist/`; interface tests are the `play` functions of the stories tagged `!dev`. All run axe with `test: 'error'`. The only bun test is `lib/filter.test.ts`, for `checklistFilterNarrows`.
+Each component has its own story folder: `apps/storybook/src/patterns/checklist/` (`Patterns/Checklist`) and `apps/storybook/src/patterns/checklist-group/` (`Patterns/ChecklistGroup`). The root file of each holds `Default` and the `Doc` page; `layouts`, `variants`, `sizes`, `states` and `behaviors` are `!autodocs` group files, and the shared data is in `checklist/checklist-fixtures.tsx`. Interface tests are the `play` functions of the `Behaviors` stories. All run axe with `test: 'error'`. The only bun test is `lib/filter.test.ts`, for `checklistFilterNarrows`.
 
 ## Pointers
 
