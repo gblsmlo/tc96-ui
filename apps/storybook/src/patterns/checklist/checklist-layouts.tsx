@@ -1,11 +1,20 @@
-import { propertyLabels, viewSettingsLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   Checklist,
+  type ChecklistBaseProps,
+  ChecklistGroup,
+  type ChecklistGroupProps,
   type ChecklistItem,
   type ChecklistProps,
 } from '@tc96/patterns'
+import {
+  propertyLabels,
+  viewSettingsLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { useState } from 'react'
-import type { ChecklistControls } from './checklist-controls.ts'
+import type {
+  ChecklistControls,
+  ChecklistGroupControls,
+} from './checklist-controls.ts'
 import { authorOptions, sampleItems } from './checklist-data.ts'
 
 type ConsumerHandledProps =
@@ -20,8 +29,7 @@ type ConsumerHandledProps =
   | 'onItemRename'
   | 'onNewItemTitleChange'
 
-interface StatefulChecklistProps
-  extends Omit<ChecklistProps, ConsumerHandledProps> {
+interface StatefulItemsOptions {
   deletable?: boolean
   initialItems: readonly ChecklistItem[]
   visibleItems?: (items: readonly ChecklistItem[]) => readonly ChecklistItem[]
@@ -38,12 +46,14 @@ const moveItem = (
   return [...rest.slice(0, targetIndex), moving, ...rest.slice(targetIndex)]
 }
 
-export const StatefulChecklist = ({
+const useStatefulItems = ({
   deletable = true,
   initialItems,
   visibleItems,
-  ...props
-}: Readonly<StatefulChecklistProps>) => {
+}: Readonly<StatefulItemsOptions>): Pick<
+  ChecklistBaseProps,
+  ConsumerHandledProps
+> => {
   const [items, setItems] = useState(initialItems)
   const [newItemTitle, setNewItemTitle] = useState('')
   const update = (id: string, change: Partial<ChecklistItem>) =>
@@ -51,35 +61,56 @@ export const StatefulChecklist = ({
       current.map((item) => (item.id === id ? { ...item, ...change } : item)),
     )
 
-  return (
-    <Checklist
-      {...props}
-      items={visibleItems ? visibleItems(items) : items}
-      newItemTitle={newItemTitle}
-      onCreate={(title, completed) => {
-        setItems((current) => [
-          ...current,
-          { completed, id: `item-${current.length + 1}`, title },
-        ])
-        setNewItemTitle('')
-      }}
-      onItemAuthorChange={(id, authorId) => update(id, { authorId })}
-      onItemCompletionChange={(id, completed) => update(id, { completed })}
-      onItemDelete={
-        deletable
-          ? (id) =>
-              setItems((current) => current.filter((item) => item.id !== id))
-          : undefined
-      }
-      onItemDueDateChange={(id, dueDate) => update(id, { dueDate })}
-      onItemMove={(id, targetIndex) =>
-        setItems((current) => moveItem(current, id, targetIndex))
-      }
-      onItemRename={(id, title) => update(id, { title })}
-      onNewItemTitleChange={setNewItemTitle}
-    />
-  )
+  return {
+    items: visibleItems ? visibleItems(items) : items,
+    newItemTitle,
+    onCreate: (title, completed) => {
+      setItems((current) => [
+        ...current,
+        { completed, id: `item-${current.length + 1}`, title },
+      ])
+      setNewItemTitle('')
+    },
+    onItemAuthorChange: (id, authorId) => update(id, { authorId }),
+    onItemCompletionChange: (id, completed) => update(id, { completed }),
+    onItemDelete: deletable
+      ? (id) => setItems((current) => current.filter((item) => item.id !== id))
+      : undefined,
+    onItemDueDateChange: (id, dueDate) => update(id, { dueDate }),
+    onItemMove: (id, targetIndex) =>
+      setItems((current) => moveItem(current, id, targetIndex)),
+    onItemRename: (id, title) => update(id, { title }),
+    onNewItemTitleChange: setNewItemTitle,
+  }
 }
+
+export const StatefulChecklist = ({
+  deletable,
+  initialItems,
+  visibleItems,
+  ...props
+}: Readonly<
+  StatefulItemsOptions & Omit<ChecklistProps, ConsumerHandledProps>
+>) => (
+  <Checklist
+    {...props}
+    {...useStatefulItems({ deletable, initialItems, visibleItems })}
+  />
+)
+
+export const StatefulChecklistGroup = ({
+  deletable,
+  initialItems,
+  visibleItems,
+  ...props
+}: Readonly<
+  StatefulItemsOptions & Omit<ChecklistGroupProps, ConsumerHandledProps>
+>) => (
+  <ChecklistGroup
+    {...props}
+    {...useStatefulItems({ deletable, initialItems, visibleItems })}
+  />
+)
 
 const openItem = () => undefined
 
@@ -97,10 +128,10 @@ const statusFilters = [
 
 export const useStatusFilter = (label: string) => {
   const [filterValues, setFilterValues] = useState<
-    NonNullable<ChecklistProps['filter']>['filterValues']
+    NonNullable<ChecklistGroupProps['filter']>['filterValues']
   >({})
   const status = filterValues?.status ?? []
-  const filter: ChecklistProps['filter'] = {
+  const filter: ChecklistGroupProps['filter'] = {
     clearLabel: viewSettingsLabels.clearFilters,
     filterLabel: 'Filtros',
     filters: statusFilters,
@@ -118,7 +149,6 @@ export const useStatusFilter = (label: string) => {
 }
 
 export const ComposedChecklist = ({
-  addLabel,
   author,
   creating,
   deleteButton,
@@ -126,22 +156,57 @@ export const ComposedChecklist = ({
   dueDate,
   empty,
   feedback,
-  filter,
   openable,
   readOnly,
   title,
   variant,
-}: Readonly<ChecklistControls>) => {
+}: Readonly<ChecklistControls>) => (
+  <StatefulChecklist
+    ariaLabel={title || 'Etapas'}
+    authorOptions={authorOptions}
+    creating={creating}
+    deletable={deleteButton}
+    density={density}
+    feedback={
+      feedback ? (
+        <p className="text-muted-foreground text-sm">{feedback}</p>
+      ) : undefined
+    }
+    initialItems={empty ? [] : sampleItems({ author, dueDate })}
+    key={[author, dueDate, empty].join()}
+    onItemClick={openable ? openItem : undefined}
+    readOnly={readOnly}
+    title={title || null}
+    variant={variant}
+  />
+)
+
+export const ComposedChecklistGroup = ({
+  addLabel,
+  author,
+  creating,
+  deleteButton,
+  density,
+  dueDate,
+  empty,
+  emptyState,
+  feedback,
+  filter,
+  openable,
+  readOnly,
+  title,
+}: Readonly<ChecklistGroupControls>) => {
   const status = useStatusFilter('Filtrar etapas')
 
   return (
-    <StatefulChecklist
+    <StatefulChecklistGroup
       addLabel={addLabel}
       ariaLabel={title || 'Etapas'}
       authorOptions={authorOptions}
       creating={creating}
       deletable={deleteButton}
       density={density}
+      emptyState={emptyState}
       filter={filter ? status.filter : undefined}
       feedback={
         feedback ? (
@@ -153,7 +218,6 @@ export const ComposedChecklist = ({
       onItemClick={openable ? openItem : undefined}
       readOnly={readOnly}
       title={title || null}
-      variant={variant}
       visibleItems={filter ? status.visibleItems : undefined}
     />
   )

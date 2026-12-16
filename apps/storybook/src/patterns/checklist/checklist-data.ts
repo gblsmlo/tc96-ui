@@ -1,4 +1,4 @@
-import type { ChecklistItem } from '@tc96/patterns'
+import type { ChecklistBaseProps, ChecklistItem } from '@tc96/patterns'
 
 export const authorOptions = [
   { fallback: 'GM', label: 'Gabriel Melo', value: 'gabriel' },
@@ -21,6 +21,20 @@ export const behaviorItems: ChecklistItem[] = [
   { completed: false, id: 'first', title: 'Primeira etapa' },
   { completed: true, id: 'second', title: 'Segunda etapa' },
 ]
+
+const ignore = () => undefined
+
+export const checklistMetaArgs = {
+  ariaLabel: 'Checklist',
+  items: behaviorItems,
+  newItemTitle: '',
+  onCreate: ignore,
+  onItemCompletionChange: ignore,
+  onItemMove: ignore,
+  onItemRename: ignore,
+  onNewItemTitleChange: ignore,
+  title: 'Etapas',
+} satisfies Partial<ChecklistBaseProps>
 
 interface SampleItemOptions {
   author: boolean

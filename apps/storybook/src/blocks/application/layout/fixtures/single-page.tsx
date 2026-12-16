@@ -1,6 +1,4 @@
 import { FileTextIcon, PaperclipIcon } from '@phosphor-icons/react'
-import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
-import { Button } from '@tc96/primitives/button'
 import {
   type ActivityCommentEntry,
   ActivityComposer,
@@ -9,6 +7,7 @@ import {
   ActivityFeed,
   type ActivityValue,
   Checklist,
+  ChecklistGroup,
   type ChecklistItem,
   defaultActivityValue,
   defineActivity,
@@ -16,6 +15,8 @@ import {
   RecordGroupLink,
   RecordProperties,
 } from '@tc96/patterns'
+import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
+import { Button } from '@tc96/primitives/button'
 import { Text } from '@tc96/primitives/text'
 import { Textarea } from '@tc96/primitives/textarea'
 import { useRef, useState } from 'react'
@@ -135,13 +136,13 @@ function useTaskSteps() {
 
 export function TaskSubtasks() {
   return (
-    <Checklist
+    <ChecklistGroup
       {...useTaskSteps()}
       addLabel="Adicionar subtarefas"
       ariaLabel="Subtarefas"
+      emptyState="add-button"
       locale="pt-BR"
       title="Subtarefas"
-      variant="trigger"
     />
   )
 }
@@ -167,7 +168,6 @@ export function TaskChecklist() {
   return (
     <Checklist
       {...useTaskSteps()}
-      addLabel="Adicionar subtarefas"
       ariaLabel="Subtarefas"
       locale="pt-BR"
       title="Subtarefas"

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Checklist, type ChecklistItem } from '@tc96/patterns'
+import { Checklist, ChecklistGroup, type ChecklistItem } from '@tc96/patterns'
 import { useState } from 'react'
 import {
   expect,
@@ -18,32 +18,18 @@ import {
 import {
   authorOptions,
   behaviorItems,
-  dealTasks,
+  checklistMetaArgs,
   dueDateFromToday,
-  subtaskItems,
 } from './checklist-data.ts'
-import {
-  ComposedChecklist,
-  StatefulChecklist,
-  useStatusFilter,
-} from './checklist-layouts.tsx'
+import { ComposedChecklist } from './checklist-layouts.tsx'
 
 const ignore = () => undefined
 
 const meta = {
-  args: {
-    ariaLabel: 'Checklist',
-    items: behaviorItems,
-    newItemTitle: '',
-    onCreate: ignore,
-    onItemCompletionChange: ignore,
-    onItemMove: ignore,
-    onItemRename: ignore,
-    onNewItemTitleChange: ignore,
-    title: 'Etapas',
-  },
+  args: checklistMetaArgs,
   component: Checklist,
   decorators: [ChecklistCanvas],
+  subcomponents: { ChecklistGroup },
   title: 'Patterns/Checklist',
 } satisfies Meta<typeof Checklist>
 
@@ -57,7 +43,6 @@ const composed =
     <ComposedChecklist
       {...checklistControlArgs}
       {...extra}
-      addLabel={args.addLabel ?? checklistControlArgs.addLabel}
       creating={args.creating ?? false}
       density={args.density ?? checklistControlArgs.density}
       readOnly={args.readOnly ?? false}
@@ -118,7 +103,6 @@ export const Default: Story = {
 
     return (
       <Checklist
-        addLabel={'Adicionar etapas'}
         ariaLabel="Etapas"
         authorOptions={defaultAuthors}
         creating={false}
@@ -153,8 +137,8 @@ export const Default: Story = {
         onItemRename={(id, renamed) => update(id, { title: renamed })}
         onNewItemTitleChange={setNewItemTitle}
         readOnly={false}
-        title={null}
-        variant={'complete'}
+        title={'Etapas'}
+        variant={'card'}
       />
     )
   },
@@ -170,145 +154,9 @@ export const Plain: Story = {
   render: composed(),
 }
 
-export const OnlyTrigger: Story = {
-  args: {
-    addLabel: 'Adicionar subtarefas',
-    title: 'Subtarefas',
-    variant: 'trigger',
-  },
-  render: composed({ empty: true }),
-}
-
-export const DensitySm: Story = {
-  args: { density: 'sm', variant: 'complete' },
-  name: 'Density sm',
-  render: composed(),
-}
-
-export const ReadOnly: Story = {
-  args: { readOnly: true, variant: 'complete' },
-  render: composed(),
-}
-
-export const Empty: Story = {
-  args: { variant: 'complete' },
-  render: composed({ empty: true }),
-}
-
 export const WithoutTitle: Story = {
   args: { title: null, variant: 'card' },
   render: composed(),
-}
-
-export const WithoutMetadata: Story = {
-  args: { variant: 'complete' },
-  render: composed({ author: false, dueDate: false }),
-}
-
-export const WithFeedback: Story = {
-  args: { variant: 'complete' },
-  render: composed({
-    feedback: 'Não foi possível salvar a última alteração.',
-  }),
-}
-
-export const TitlesAsButtons: Story = {
-  args: { variant: 'complete' },
-  render: composed({ openable: true }),
-}
-
-const DealTasksChecklist = ({ readOnly = false }: { readOnly?: boolean }) => {
-  const status = useStatusFilter('Filtrar tasks')
-
-  return (
-    <StatefulChecklist
-      addLabel="Adicionar task"
-      ariaLabel="Tasks"
-      authorOptions={authorOptions}
-      density={readOnly ? 'md' : 'sm'}
-      filter={status.filter}
-      initialItems={dealTasks()}
-      onItemClick={() => undefined}
-      readOnly={readOnly}
-      timeZone="UTC"
-      title="Tasks"
-      variant="complete"
-      visibleItems={status.visibleItems}
-    />
-  )
-}
-
-export const DealTasks: Story = {
-  tags: ['!dev', '!autodocs'],
-  render: () => <DealTasksChecklist />,
-  play: async ({ canvasElement }) => {
-    const tasks = within(
-      within(canvasElement).getByRole('region', { name: /^Tasks/ }),
-    )
-    await expect(
-      tasks.getByRole('button', { name: 'Abrir Ligar amanhã' }),
-    ).toBeVisible()
-    await expect(tasks.getByText('0/3')).toBeVisible()
-    await expect(
-      tasks.getByRole('button', { name: 'Filtrar tasks' }),
-    ).toBeVisible()
-    await expect(
-      tasks.getByRole('button', { name: 'Adicionar task' }),
-    ).toBeEnabled()
-  },
-}
-
-export const ReadOnlyTasks: Story = {
-  tags: ['!dev', '!autodocs'],
-  render: () => <DealTasksChecklist readOnly />,
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(canvas.getAllByRole('checkbox')).toHaveLength(3)
-    await expect(canvas.getAllByText('Today')).toHaveLength(2)
-    await expect(
-      canvas.getByRole('button', { name: 'Filtrar tasks' }),
-    ).toBeEnabled()
-    await expect(
-      canvas.getByRole('button', { name: 'Adicionar task' }),
-    ).toBeDisabled()
-  },
-}
-
-const SubtasksChecklist = () => {
-  const status = useStatusFilter('Filtrar subtarefas')
-
-  return (
-    <StatefulChecklist
-      addLabel="Adicionar subtarefas"
-      ariaLabel="Subtarefas"
-      authorOptions={authorOptions}
-      filter={status.filter}
-      initialItems={subtaskItems}
-      title="Subtarefas"
-      variant="complete"
-      visibleItems={status.visibleItems}
-    />
-  )
-}
-
-export const Subtasks: Story = {
-  tags: ['!dev', '!autodocs'],
-  render: () => <SubtasksChecklist />,
-  play: async ({ canvasElement }) => {
-    const group = within(
-      within(canvasElement).getByRole('region', { name: /^Subtarefas/ }),
-    )
-    await expect(group.getByText('2/6')).toBeVisible()
-    await expect(
-      group.getByRole('checkbox', { name: 'Criar o endpoint de validação' }),
-    ).toBeChecked()
-    await expect(
-      group.getByRole('button', { name: 'Filtrar subtarefas' }),
-    ).toBeVisible()
-    await expect(
-      group.getByRole('button', { name: 'Adicionar subtarefas' }),
-    ).toBeVisible()
-  },
 }
 
 const disabledState = 'data-disabled'
@@ -821,198 +669,5 @@ export const PlainPutsHandleOutsideRowStart: Story = {
       row.getBoundingClientRect().left,
     )
     await expect(handle.className.split(' ')).not.toContain('invisible')
-  },
-}
-
-const triggerSelector = '[data-slot="checklist-trigger"]'
-
-export const TriggerShowsOnlyTheAddButton: Story = {
-  tags: ['!dev', '!autodocs'],
-  args: { items: [], variant: 'trigger' },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const trigger = canvas.getByRole('button', { name: 'Adicionar etapas' })
-
-    await expect(canvas.getAllByRole('button')).toHaveLength(1)
-    await expect(canvas.queryByRole('region')).toBeNull()
-    await expect(canvas.queryByRole('list')).toBeNull()
-    await expect(canvas.queryByRole('textbox')).toBeNull()
-
-    await userEvent.click(trigger)
-    await expect(canvas.getByRole('region', { name: 'Etapas' })).toBeVisible()
-    const input = canvas.getByRole('textbox', { name: 'Novo item' })
-    await waitFor(() => expect(input).toHaveFocus())
-    await expect(canvasElement.querySelector(triggerSelector)).toBeNull()
-
-    await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(canvas.queryByRole('region')).toBeNull())
-    await expect(canvas.queryByRole('textbox')).toBeNull()
-    await expect(canvas.getAllByRole('button')).toHaveLength(1)
-    await waitFor(() =>
-      expect(
-        canvas.getByRole('button', { name: 'Adicionar etapas' }),
-      ).toHaveFocus(),
-    )
-  },
-}
-
-export const TriggerWithItemsRendersTheGroup: Story = {
-  tags: ['!dev', '!autodocs'],
-  args: { variant: 'trigger' },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-
-    const region = canvas.getByRole('region', { name: /^Etapas/ })
-    const heading = within(region).getByRole('heading', { level: 2 })
-
-    await expect(region).toBeVisible()
-    await expect(
-      canvas.getAllByRole('checkbox', { name: /etapa$/ }),
-    ).toHaveLength(2)
-    await expect(canvasElement.querySelector(triggerSelector)).toBeNull()
-    await expect(
-      canvasElement.querySelector('[data-slot="checklist"]')?.tagName,
-    ).toBe('DIV')
-    await expect(within(heading).getByText('1/2')).toBeVisible()
-    await expect(
-      within(heading).getByText('1 de 2 concluídos'),
-    ).toBeInTheDocument()
-  },
-}
-
-export const CompleteAddActionOpensAndFocusesDraft: Story = {
-  tags: ['!dev', '!autodocs'],
-  args: { variant: 'complete' },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const heading = canvas.getByRole('heading', { level: 2 })
-    const toggle = within(heading).getByRole('button')
-
-    await userEvent.click(toggle)
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    await waitFor(() =>
-      expect(canvas.queryByRole('textbox', { name: 'Novo item' })).toBeNull(),
-    )
-
-    await userEvent.click(
-      canvas.getByRole('button', { name: 'Adicionar etapas' }),
-    )
-    const input = await canvas.findByRole('textbox', { name: 'Novo item' })
-    await waitFor(() => expect(input).toHaveFocus())
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-  },
-}
-
-export const CompleteWithoutAddActionKeepsDraftRow: Story = {
-  tags: ['!dev', '!autodocs'],
-  args: {
-    newItemTitle: 'Nova etapa',
-    onCreate: fn(),
-    showAddAction: false,
-    variant: 'complete',
-  },
-  play: async ({ args, canvasElement }) => {
-    const canvas = within(canvasElement)
-
-    await expect(
-      canvas.queryByRole('button', { name: 'Adicionar etapas' }),
-    ).toBeNull()
-    await expect(
-      canvasElement.querySelector('[data-slot="record-group-actions"] button'),
-    ).toBeNull()
-
-    await submitDraft(canvasElement)
-    await expect(args.onCreate).toHaveBeenCalledOnce()
-    await expect(args.onCreate).toHaveBeenLastCalledWith('Nova etapa', false)
-  },
-}
-
-const statusFilters = [
-  {
-    allLabel: 'Todas',
-    id: 'status',
-    label: 'Status',
-    options: [
-      { label: 'Abertas', value: 'open' },
-      { label: 'Concluídas', value: 'done' },
-    ],
-  },
-]
-
-export const CompleteFilterSitsBesideAdd: Story = {
-  tags: ['!dev', '!autodocs'],
-  args: {
-    filter: {
-      filterLabel: 'Filtros',
-      filters: statusFilters,
-      filterValues: {},
-      label: 'Filtrar etapas',
-      onFilterValuesChange: fn(),
-    },
-    variant: 'complete',
-  },
-  play: async ({ args, canvasElement }) => {
-    const canvas = within(canvasElement)
-    const filter = canvas.getByRole('button', { name: 'Filtrar etapas' })
-    const add = canvas.getByRole('button', { name: 'Adicionar etapas' })
-
-    await expect(filter.nextElementSibling).toBe(add)
-    await expect(
-      filter.closest('[data-slot="record-group-actions"]'),
-    ).not.toBeNull()
-
-    await userEvent.click(filter)
-    const menu = await screen.findByRole('menu')
-    await waitFor(() => expect(menu).toBeVisible())
-    await userEvent.click(
-      within(menu).getByRole('menuitem', { name: 'Status' }),
-    )
-    await userEvent.click(
-      await screen.findByRole('menuitemcheckbox', { name: 'Concluídas' }),
-    )
-    await expect(args.filter?.onFilterValuesChange).toHaveBeenLastCalledWith({
-      status: ['done'],
-    })
-    await userEvent.keyboard('{Escape}{Escape}')
-    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
-  },
-}
-
-export const TriggerStaysGroupedWhileFilterNarrows: Story = {
-  tags: ['!dev', '!autodocs'],
-  args: {
-    filter: {
-      filterLabel: 'Filtros',
-      filters: statusFilters,
-      filterValues: { status: ['open'] },
-      label: 'Filtrar etapas',
-      onFilterValuesChange: ignore,
-    },
-    items: [],
-    variant: 'trigger',
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-
-    await expect(canvas.getByRole('region', { name: 'Etapas' })).toBeVisible()
-    await expect(
-      canvas.getByRole('button', { name: 'Filtrar etapas (1)' }),
-    ).toBeVisible()
-    await expect(
-      canvasElement.querySelector('[data-slot="checklist-trigger"]'),
-    ).toBeNull()
-  },
-}
-
-export const ReadOnlyTriggerIsDisabled: Story = {
-  tags: ['!dev', '!autodocs'],
-  args: { items: [], readOnly: true, variant: 'trigger' },
-  play: async ({ canvasElement }) => {
-    const trigger = within(canvasElement).getByRole('button', {
-      name: 'Adicionar etapas',
-    })
-
-    await expect(trigger).toBeDisabled()
-    await expect(trigger).toHaveAttribute('data-slot', 'checklist-trigger')
   },
 }
