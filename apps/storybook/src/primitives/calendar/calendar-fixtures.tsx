@@ -1,5 +1,12 @@
 import type { DateRange, DropdownProps } from '@daypicker/react'
 import { CalendarBlankIcon } from '@phosphor-icons/react'
+import type { Decorator } from '@storybook/react-vite'
+import {
+  addDays,
+  addMonths,
+  addYears,
+  formatDate,
+} from '@tc96/core/helpers/date'
 import { Button } from '@tc96/primitives/button'
 import { Calendar } from '@tc96/primitives/calendar'
 import {
@@ -11,97 +18,81 @@ import {
   ComboboxPopup,
 } from '@tc96/primitives/combobox'
 import { Field, FieldLabel } from '@tc96/primitives/field'
-import { addDays, addMonths, addYears, formatDate } from '@tc96/core/helpers/date'
 import { Popover, PopoverPopup, PopoverTrigger } from '@tc96/primitives/popover'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { Toggle } from '@tc96/primitives/toggle'
 import { ToggleGroup } from '@tc96/primitives/toggle-group'
-import { type ChangeEvent, useId, useState } from 'react'
+import { type ChangeEvent, type ComponentProps, useId, useState } from 'react'
 
-export const calendarModes = ['single', 'multiple', 'range'] as const
+type CalendarProps = ComponentProps<typeof Calendar>
 
-export type CalendarMode = (typeof calendarModes)[number]
+export const PickerCanvas: Decorator = (Story) => (
+  <div className="w-72">
+    <Story />
+  </div>
+)
 
-export const calendarCaptionLayouts = [
-  'label',
-  'dropdown',
-  'dropdown-months',
-  'dropdown-years',
-] as const
-
-export type CalendarCaptionLayout = (typeof calendarCaptionLayouts)[number]
-
-export interface CalendarControls {
-  captionLayout: CalendarCaptionLayout
-  mode: CalendarMode
-  roundedDays: boolean
-  showOutsideDays: boolean
-}
-
-export const calendarControlArgs: CalendarControls = {
-  captionLayout: 'label',
-  mode: 'single',
-  roundedDays: true,
-  showOutsideDays: true,
-}
-
-const roundedDayButtons = { day_button: 'rounded-full' }
+export const calendarToday = new Date(2026, 5, 19)
 
 const locale = 'en-US'
 
-type CalendarLook = Omit<CalendarControls, 'mode'>
+type CalendarLook = Pick<
+  CalendarProps,
+  | 'captionLayout'
+  | 'disabled'
+  | 'numberOfMonths'
+  | 'showOutsideDays'
+  | 'showWeekNumber'
+>
 
-const lookProps = ({
-  captionLayout,
-  roundedDays,
-  showOutsideDays,
-}: CalendarLook) => ({
-  captionLayout,
-  classNames: roundedDays ? roundedDayButtons : undefined,
-  showOutsideDays,
-})
+type ComposedCalendarProps = CalendarLook & Pick<CalendarProps, 'mode'>
 
 const SingleCalendar = (look: Readonly<CalendarLook>) => {
-  const [date, setDate] = useState<Date | undefined>(new Date())
+  const [date, setDate] = useState<Date | undefined>(calendarToday)
   return (
     <Calendar
-      {...lookProps(look)}
+      {...look}
+      defaultMonth={calendarToday}
       mode="single"
       onSelect={setDate}
       selected={date}
+      today={calendarToday}
     />
   )
 }
 
 const MultipleCalendar = (look: Readonly<CalendarLook>) => {
-  const today = new Date()
-  const [date, setDate] = useState<Date[] | undefined>([
-    addDays(today, -17),
-    addDays(today, 2),
-    addDays(today, 6),
-    addDays(today, 8),
+  const [dates, setDates] = useState<Date[] | undefined>([
+    addDays(calendarToday, -4),
+    addDays(calendarToday, 2),
+    addDays(calendarToday, 6),
+    addDays(calendarToday, 8),
   ])
   return (
     <Calendar
-      {...lookProps(look)}
+      {...look}
+      defaultMonth={calendarToday}
       mode="multiple"
-      onSelect={setDate}
-      selected={date}
+      onSelect={setDates}
+      selected={dates}
+      today={calendarToday}
     />
   )
 }
 
 const RangeCalendar = (look: Readonly<CalendarLook>) => {
   const [range, setRange] = useState<DateRange | undefined>({
-    from: new Date(),
-    to: addDays(new Date(), 7),
+    from: calendarToday,
+    to: addDays(calendarToday, 7),
   })
   return (
     <Calendar
-      {...lookProps(look)}
+      {...look}
+      defaultMonth={calendarToday}
       mode="range"
       onSelect={setRange}
       selected={range}
+      today={calendarToday}
     />
   )
 }
@@ -109,14 +100,14 @@ const RangeCalendar = (look: Readonly<CalendarLook>) => {
 export const ComposedCalendar = ({
   mode,
   ...look
-}: Readonly<CalendarControls>) => {
+}: Readonly<ComposedCalendarProps>) => {
   if (mode === 'multiple') return <MultipleCalendar {...look} />
   if (mode === 'range') return <RangeCalendar {...look} />
   return <SingleCalendar {...look} />
 }
 
 export const PresetsCalendar = () => {
-  const today = new Date()
+  const today = calendarToday
   const presets = [
     { date: today, label: 'Today' },
     { date: addDays(today, -1), label: 'Yesterday' },
@@ -149,7 +140,6 @@ export const PresetsCalendar = () => {
       </div>
       <Calendar
         className="max-sm:pb-3 sm:ps-5"
-        classNames={roundedDayButtons}
         disabled={[{ after: today }]}
         mode="single"
         month={month}
@@ -158,15 +148,20 @@ export const PresetsCalendar = () => {
           if (newDate) setDate(newDate)
         }}
         selected={date}
+        today={today}
       />
     </div>
   )
 }
 
-export const PopoverRangeCalendar = () => {
+export const PopoverRangeCalendar = ({
+  defaultOpen,
+}: {
+  defaultOpen?: boolean
+}) => {
   const [date, setDate] = useState<DateRange | undefined>()
   return (
-    <Popover>
+    <Popover defaultOpen={defaultOpen}>
       <PopoverTrigger
         render={<Button className="w-full justify-start" variant="outline" />}
       >
@@ -184,13 +179,13 @@ export const PopoverRangeCalendar = () => {
           <span>Pick a date range</span>
         )}
       </PopoverTrigger>
-      <PopoverPopup>
+      <PopoverPopup aria-label="Choose a date range">
         <Calendar
-          classNames={roundedDayButtons}
-          defaultMonth={date?.from}
+          defaultMonth={date?.from ?? calendarToday}
           mode="range"
           onSelect={setDate}
           selected={date}
+          today={calendarToday}
         />
       </PopoverPopup>
     </Popover>
@@ -219,7 +214,7 @@ const timeSlots = [
 ]
 
 export const AppointmentPicker = () => {
-  const today = new Date()
+  const today = calendarToday
   const [date, setDate] = useState<Date>(today)
   const [time, setTime] = useState<string | null>(null)
 
@@ -227,7 +222,7 @@ export const AppointmentPicker = () => {
     <div className="flex max-sm:flex-col">
       <Calendar
         className="max-sm:pb-3 sm:pe-5"
-        classNames={roundedDayButtons}
+        defaultMonth={today}
         disabled={[{ before: today }]}
         mode="single"
         onSelect={(newDate) => {
@@ -237,6 +232,7 @@ export const AppointmentPicker = () => {
           }
         }}
         selected={date}
+        today={today}
       />
       <div className="relative w-full max-sm:h-48 sm:w-40">
         <div className="absolute inset-0 max-sm:border-t">
@@ -333,14 +329,14 @@ const CalendarDropdown = ({
   )
 }
 
-export const FieldDatePicker = () => {
+export const FieldDatePicker = ({ defaultOpen }: { defaultOpen?: boolean }) => {
   const [date, setDate] = useState<Date | undefined>()
   const id = useId()
 
   return (
     <Field>
       <FieldLabel htmlFor={id}>Start date</FieldLabel>
-      <Popover>
+      <Popover defaultOpen={defaultOpen}>
         <PopoverTrigger
           id={id}
           render={<Button className="w-full justify-start" variant="outline" />}
@@ -348,17 +344,17 @@ export const FieldDatePicker = () => {
           <CalendarBlankIcon aria-hidden="true" />
           {date ? formatDate(date, 'dateLong', { locale }) : 'Pick a date'}
         </PopoverTrigger>
-        <PopoverPopup>
+        <PopoverPopup aria-label="Choose a start date">
           <Calendar
             captionLayout="dropdown"
-            classNames={roundedDayButtons}
             components={{ Dropdown: CalendarDropdown }}
-            defaultMonth={date}
-            endMonth={new Date()}
+            defaultMonth={date ?? calendarToday}
+            endMonth={calendarToday}
             mode="single"
             onSelect={setDate}
             selected={date}
             startMonth={new Date(1900, 0)}
+            today={calendarToday}
           />
         </PopoverPopup>
       </Popover>

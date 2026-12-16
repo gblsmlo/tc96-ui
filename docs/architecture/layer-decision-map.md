@@ -49,7 +49,7 @@ Templates/               páginas inteiras, montadas sobre um AppShell e Pattern
 
 - Cada raiz usa só as que vêm antes dela.
 - Um componente importado e configurado por props vai para `Patterns`; uma peça copiada e editada vai para `Blocks`.
-- A ordem tem uma única fonte, o `storySort` em `apps/storybook/.storybook/preview.ts`: `Introduction`, `Foundations`, `Primitives`, `Patterns`, `Blocks`, `Templates`.
+- A ordem da barra lateral fica só em `storySorts`, em `apps/storybook/.storybook/main.ts`; a documentação não a repete.
 
 ## Mapa mental
 
