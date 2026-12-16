@@ -11,7 +11,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@tc96/primitives/dialog'
-import { type ComponentProps, useState } from 'react'
+import { Input } from '@tc96/primitives/input'
+import { Label } from '@tc96/primitives/label'
+import { type ComponentProps, useId, useState } from 'react'
+import { fn } from 'storybook/test'
 
 export interface DialogControls {
   actionLabel: string
@@ -39,10 +42,27 @@ export const dialogControlArgs: DialogControls = {
   trigger: 'Open dialog',
 }
 
+export type DialogArgs = Pick<
+  ComponentProps<typeof Dialog>,
+  'defaultOpen' | 'onOpenChange'
+>
+
+export const dialogArgs = { defaultOpen: false, onOpenChange: fn() }
+
+export const mobile = { viewport: { isRotated: false, value: 'mobile2' } }
+
+export const openOnDocsPage = {
+  docs: { story: { height: '420px', inline: false } },
+}
+
 interface ComposedDialogProps extends DialogControls {
   defaultOpen?: boolean
   onAction?: () => void
   onOpenChange?: ComponentProps<typeof Dialog>['onOpenChange']
+  rootProps?: Pick<
+    ComponentProps<typeof Dialog>,
+    'disablePointerDismissal' | 'modal'
+  >
 }
 
 export const ComposedDialog = ({
@@ -56,11 +76,12 @@ export const ComposedDialog = ({
   footerVariant,
   onAction,
   onOpenChange,
+  rootProps,
   showCloseButton,
   title,
   trigger,
 }: Readonly<ComposedDialogProps>) => (
-  <Dialog defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
+  <Dialog defaultOpen={defaultOpen} onOpenChange={onOpenChange} {...rootProps}>
     <DialogTrigger render={<Button variant="outline" />}>
       {trigger}
     </DialogTrigger>
@@ -89,6 +110,14 @@ export const ComposedDialog = ({
       ) : null}
     </DialogPopup>
   </Dialog>
+)
+
+export const renderDialog = ({ defaultOpen, onOpenChange }: DialogArgs) => (
+  <ComposedDialog
+    {...dialogControlArgs}
+    defaultOpen={defaultOpen}
+    onOpenChange={onOpenChange}
+  />
 )
 
 const sections = Array.from({ length: 30 }, (_, index) => index + 1)
@@ -184,3 +213,43 @@ export const NestedDialog = ({
     </DialogPopup>
   </Dialog>
 )
+
+interface FieldInPanelDialogProps {
+  defaultOpen?: boolean
+  onOpenChange?: ComponentProps<typeof Dialog>['onOpenChange']
+}
+
+export const fieldLabel = 'Project name'
+
+export const FieldInPanelDialog = ({
+  defaultOpen = true,
+  onOpenChange,
+}: Readonly<FieldInPanelDialogProps>) => {
+  const fieldId = useId()
+
+  return (
+    <Dialog defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
+      <DialogTrigger render={<Button variant="outline" />}>
+        {dialogControlArgs.trigger}
+      </DialogTrigger>
+      <DialogPopup>
+        <DialogHeader>
+          <DialogTitle>{dialogControlArgs.title}</DialogTitle>
+          <DialogDescription>{dialogControlArgs.description}</DialogDescription>
+        </DialogHeader>
+        <DialogPanel>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor={fieldId}>{fieldLabel}</Label>
+            <Input id={fieldId} />
+          </div>
+        </DialogPanel>
+        <DialogFooter>
+          <DialogClose render={<Button variant="ghost" />}>
+            {dialogControlArgs.cancelLabel}
+          </DialogClose>
+          <Button>{dialogControlArgs.actionLabel}</Button>
+        </DialogFooter>
+      </DialogPopup>
+    </Dialog>
+  )
+}

@@ -1,7 +1,13 @@
 import { Checkbox } from '@tc96/primitives/checkbox'
-import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/primitives/field'
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from '@tc96/primitives/field'
 import { Label } from '@tc96/primitives/label'
 import { useId } from 'react'
+import { onCheckedChange } from './checkbox-fixtures.tsx'
 
 export interface CheckboxControls {
   checked: boolean
@@ -62,6 +68,23 @@ export const ComposedCheckbox = ({
     </div>
   )
 }
+
+export const DescribedCheckbox = () => (
+  <ComposedCheckbox
+    {...checkboxControlArgs}
+    description="Describe what checking the box does."
+    onCheckedChange={onCheckedChange}
+  />
+)
+
+export const InvalidCheckbox = () => (
+  <ComposedCheckbox
+    {...checkboxControlArgs}
+    description="Check the box to continue."
+    invalid
+    onCheckedChange={onCheckedChange}
+  />
+)
 
 export const AriaLabelCheckbox = () => <Checkbox aria-label="Select item" />
 

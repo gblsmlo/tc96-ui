@@ -316,7 +316,7 @@ Contraste no plano de trás: título 13,30:1 (claro) e 18,11:1 (escuro), descri�
 
 Iniciais: As iniciais medem 12,19:1 no claro e 13,69:1 no escuro sobre o fallback.
 
-`AvatarGroupCount`: o `+N` em `text-muted-foreground` sobre o `bg-border` do fallback, com 12px, mede 4,58:1 no claro e 4,54:1 no escuro (medido em 2026-11-20 no grupo com contador, hoje a story `Primitives/Avatar/Group Count`, tema `Twincan`, sobre a página). Passa de 4,5:1 por pouco: sobre outra superfície, medir de novo. O axe das stories de `Primitives/Avatar` passa nos dois temas.
+`AvatarGroupCount`: o `+N` em `text-muted-foreground` sobre o `bg-border` do fallback, com 12px, mede 4,58:1 no claro e 4,54:1 no escuro (medido em 2026-11-20 no grupo com contador, hoje a story `Primitives/Avatar/AvatarGroup/Layouts` → `Count At The End`, tema `Twincan`, sobre a página). Passa de 4,5:1 por pouco: sobre outra superfície, medir de novo. O axe das stories de `Primitives/Avatar` passa nos dois temas.
 
 ### Gallery
 
