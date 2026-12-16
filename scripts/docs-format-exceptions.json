@@ -33,5 +33,15 @@
     "file": "apps/storybook/src/patterns/record-dialog",
     "rule": "legacy-format",
     "reason": "Patterns/RecordDialog/Behavior and Patterns/RecordDialog/Layouts are nested !autodocs pages that follow Patterns/DataTable (docs/architecture/pattern-stories.md); they keep the filenames behavior.stories.tsx and layouts.stories.tsx until the owner folds them into record-dialog.stories.tsx."
+  },
+  {
+    "file": "apps/storybook/src/patterns/checklist",
+    "rule": "legacy-format",
+    "reason": "Patterns/Checklist/Layouts and Patterns/Checklist/Variants are nested !autodocs group pages written by the storybook-audit skill on PR #864 (owner choice of 2026-12-16), with Default alone in checklist.stories.tsx."
+  },
+  {
+    "file": "apps/storybook/src/patterns/checklist-group",
+    "rule": "legacy-format",
+    "reason": "Patterns/ChecklistGroup/Layouts is a nested !autodocs group page written by the storybook-audit skill on PR #864 (owner choice of 2026-12-16), with Default alone in checklist-group.stories.tsx."
   }
 ]
