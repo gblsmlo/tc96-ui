@@ -352,7 +352,10 @@
   ],
   "checklist": [
     "Checklist",
+    "ChecklistBaseProps",
     "ChecklistDensity",
+    "ChecklistGroup",
+    "ChecklistGroupProps",
     "ChecklistItem",
     "ChecklistProps",
     "ChecklistVariant"
@@ -1023,7 +1026,10 @@
     "CheckboxCard",
     "CheckboxCardProps",
     "Checklist",
+    "ChecklistBaseProps",
     "ChecklistDensity",
+    "ChecklistGroup",
+    "ChecklistGroupProps",
     "ChecklistItem",
     "ChecklistProps",
     "ChecklistVariant",

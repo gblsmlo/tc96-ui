@@ -19,14 +19,9 @@ export interface ChecklistItem {
   title: string
 }
 
-/** Props of `Checklist`. */
-export interface ChecklistProps
-  extends Omit<ComponentPropsWithoutRef<'section'>, 'title'> {
-  /** Content placed in the group header, before the filter and the add button. Shown by `trigger` and `complete`. */
-  actions?: ReactNode
-  /** Text of the trigger button and label of the `+` action. */
-  addLabel?: string
-  /** Accessible name of the checklist, also used as the group title when `title` is empty. */
+/** Props shared by `Checklist` and `ChecklistGroup`. */
+export interface ChecklistBaseProps {
+  /** Accessible name of the checklist; `ChecklistGroup` also shows it as the group title when `title` is empty. */
   ariaLabel: string
   /** People an item author can be picked from. */
   authorOptions?: readonly PersonPropertyOption[]
@@ -36,12 +31,8 @@ export interface ChecklistProps
   density?: ChecklistDensity
   /** Content after the list, such as an error message. */
   feedback?: ReactNode
-  /** Filter rendered in the group header beside the add button. It filters nothing: the consumer filters `items`. */
-  filter?: RecordGroupFilterProps
   /** Items to show, in display order. */
   items: readonly ChecklistItem[]
-  /** Renders the `+` action in the group header of `trigger` and `complete`; the draft row still creates items when it is `false`. Defaults to `true`. */
-  showAddAction?: boolean
   /** Locale of due-date labels. */
   locale?: string
   /** Placeholder of the draft row. Defaults to `Adicionar uma nova etapa`. */
@@ -68,10 +59,32 @@ export interface ChecklistProps
   onNewItemTitleChange: (title: string) => void
   /** Disables checkboxes and removes the draft row and drag handles. */
   readOnly?: boolean
-  /** Title shown in the header with the progress count. Without it there is no header. */
+  /** Title shown with the progress count. Without it `Checklist` renders no header and `ChecklistGroup` takes `ariaLabel` as the group title. */
   title?: ReactNode
   /** Time zone used to compare due dates with today. */
   timeZone?: string
-  /** `card` frames the list, `plain` leaves the frame to a parent, `trigger` shows only an add button until there are items and `complete` renders the list in a collapsible `RecordGroup` with a count. */
+}
+
+/** Props of `Checklist`. */
+export interface ChecklistProps
+  extends ChecklistBaseProps,
+    Omit<ComponentPropsWithoutRef<'section'>, 'title'> {
+  /** `card` frames the list and `plain` leaves the frame to a parent. */
   variant?: ChecklistVariant
+}
+
+/** Props of `ChecklistGroup`. */
+export interface ChecklistGroupProps
+  extends ChecklistBaseProps,
+    Omit<ComponentPropsWithoutRef<'div'>, 'title'> {
+  /** Content placed in the group header, before the filter and the add button. */
+  actions?: ReactNode
+  /** Text of the add button of `emptyState="add-button"` and label of the `+` action. */
+  addLabel?: string
+  /** What an empty list shows: `draft` renders the group with its draft row; `add-button` shows only an add button, which opens the group with the draft focused, until there are items or the filter narrows them. */
+  emptyState?: 'draft' | 'add-button'
+  /** Filter rendered in the group header beside the add button. It filters nothing: the consumer filters `items`. */
+  filter?: RecordGroupFilterProps
+  /** Renders the `+` action in the group header; the draft row still creates items when it is `false`. Defaults to `true`. */
+  showAddAction?: boolean
 }
