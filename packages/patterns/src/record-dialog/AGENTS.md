@@ -123,6 +123,6 @@ Run both theme projects, one at a time: contrast differs per theme, and the key 
 
 ## Pointers
 
-- Public API: `index.ts` and the `record-dialog` entry of `docs/architecture/public-api-exports.json`; props, defaults and their JSDoc are in `core.ts`, shown on the generated `Doc` page.
-- Docs: `Patterns/RecordDialog` follows `docs/architecture/pattern-stories.md`: `record-dialog.stories.tsx` (Doc), `default`, `states`, `sizes`, `layouts` and `behavior.stories.tsx`; every layout is drawn by `RecordDialogForm` from a `defineRecordDialog` schema.
+- Public API: `index.ts` and the `record-dialog` entry of `docs/architecture/public-api-exports.json`; props and defaults are in `core.ts`.
+- Stories: every layout of `Patterns/RecordDialog` is drawn by `RecordDialogForm` from a `defineRecordDialog` schema.
 - Accessibility: `docs/accessibility.md`, Registros de contraste (`RecordDialog`).

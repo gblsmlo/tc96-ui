@@ -82,11 +82,11 @@ bun scripts/bench/data-table.bench.ts --compare scripts/bench/results/data-table
 
 Run the bench when rendering changed: `--gate` exits 1 when a render counter rose or a scenario disappeared; timing only warns. Regenerate the baseline with `--json` on an idle machine and update `README.md` in the same change.
 
-`Patterns/DataTable` follows `docs/architecture/pattern-stories.md`. The plays read `collection/fixtures/tasks.ts`.
+The `Patterns/DataTable` plays read `collection/fixtures/tasks.ts`.
 
 ## Pointers
 
 - Public API: `index.ts` and the `patterns` entry of `docs/architecture/public-api-exports.json`.
 - Section "Data Table: `onRowOpen` com um gatilho esticado na linha" of the architecture doc.
-- Decisions: `docs/architecture/tc96-ui.md`; story pages: `docs/architecture/pattern-stories.md`; accessibility: `docs/accessibility.md`, sections "Regras" and "Boas práticas".
+- Decisions: `docs/architecture/tc96-ui.md`; accessibility: `docs/accessibility.md`, sections "Regras" and "Boas práticas".
 - The collection outlet that mounts this layout, and the shared code it imports: `packages/patterns/src/collection/AGENTS.md`.

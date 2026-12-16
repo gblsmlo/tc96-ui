@@ -2,7 +2,7 @@
 
 An alert is a callout in the flow of the page that tells the user something they should act on or know now: a failed payment, a trial about to end, a new version to reload, a step that nothing reaches. It holds an optional status icon, a title, a description of one or more paragraphs and optional actions. It is announced when it appears (`role="alert"`), so it is rendered when the message happens, not as static copy on load.
 
-The parts come from COSS and are owned by this repo (ADR 0008): every change to how a part looks starts in `TOKENS.md`, the blueprint, and is then copied into `alert.tsx`; a pattern never recreates or wraps a part to restyle it (decision of 2026-11-19). The Storybook node `UI/Alert` documents it in six pages: `API Reference` (MDX: import, anatomy and the contract of each part), `Playground` (title, description, variant, icon and actions as controls), `Stories` (one story per variant on the icon, title and description base, with the variant fixed and the texts, icon and actions as controls), `Behavior` (one `play` per guarantee), `Usages` (real messages) and `Layouts` (the base without an icon or description, with actions, with paragraphs); `Get Started/Component Docs` sets that structure.
+The parts come from COSS and are owned by this repo (ADR 0008): every change to how a part looks starts in `TOKENS.md`, the blueprint, and is then copied into `alert.tsx`; a pattern never recreates or wraps a part to restyle it (decision of 2026-11-19).
 
 ## Map
 
@@ -56,5 +56,5 @@ An edit of a class the flow inspector relies on runs `src/patterns/flow` as well
 
 - `ACCESSIBILITY.md` (this folder): the alert's accessibility decisions and measures.
 - `TOKENS.md` (this folder): the blueprint of every part.
-- Stories: `apps/storybook/src/primitives/alert/alert.stories.tsx`, with the generated `Doc` page; the prop and part descriptions are the JSDoc in `alert.tsx`.
+- Stories: `apps/storybook/src/primitives/alert/alert.stories.tsx`, with the generated `Doc` page.
 - Decision and history: `docs/architecture/tc96-ui.md` (`Alert em pasta própria em packages/ui`), `.specs/adr/0008-ui-owned-source.md`.

@@ -61,7 +61,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `store/`, `lib/`, 
 bunx biome check packages/patterns/src/activity apps/storybook/src/patterns/activity
 bun run typecheck && bun run storybook:typecheck
 bun test packages/patterns/src/activity
-bun run boundaries:check && bun run overrides:check && bun run vocabulary:check && bun run dates:check && bun run docs:check && bun run composition:check activity
+bun run boundaries:check && bun run overrides:check && bun run vocabulary:check && bun run dates:check && bun run composition:check activity
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/activity
 ```
 
