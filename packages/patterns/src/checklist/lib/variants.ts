@@ -85,16 +85,16 @@ export const CHECKLIST_TITLE_SIZE = {
   sm: 'sm',
 } as const satisfies Record<ChecklistDensity, EditableTextSize>
 
-export const checklistVariants = cva('min-w-0 space-y-2', {
+export const CHECKLIST_ROOT_CLASSNAME = 'min-w-0 space-y-2'
+
+export const checklistVariants = cva(CHECKLIST_ROOT_CLASSNAME, {
   defaultVariants: {
     variant: 'card',
   },
   variants: {
     variant: {
       card: 'pt-2 pb-4',
-      complete: null,
       plain: null,
-      trigger: null,
     },
   },
 })

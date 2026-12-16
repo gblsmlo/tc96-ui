@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SingleShell1 } from '@tc96/blocks/application/single-shell/single-shell-1'
-import { Checklist, type ChecklistItem } from '@tc96/patterns'
+import { ChecklistGroup, type ChecklistItem } from '@tc96/patterns'
 import { Separator } from '@tc96/primitives/separator'
 import { useState } from 'react'
 import { expect, waitFor } from 'storybook/test'
@@ -73,7 +73,7 @@ function CompleteChecklist() {
   const [newItemTitle, setNewItemTitle] = useState('')
 
   return (
-    <Checklist
+    <ChecklistGroup
       ariaLabel="Subtarefas"
       items={items}
       locale="pt-BR"
@@ -90,7 +90,6 @@ function CompleteChecklist() {
       onItemRename={() => undefined}
       onNewItemTitleChange={setNewItemTitle}
       title="Subtarefas"
-      variant="complete"
     />
   )
 }

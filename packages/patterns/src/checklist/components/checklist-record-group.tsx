@@ -16,7 +16,7 @@ import type { RecordGroupFilterProps } from '../../record-group/core'
 import { ChecklistBody, type ChecklistBodyProps } from './checklist-body'
 import { ChecklistCount } from './checklist-count'
 
-export function ChecklistGroup({
+export function ChecklistRecordGroup({
   actions,
   addLabel,
   autoFocusDraft = false,
