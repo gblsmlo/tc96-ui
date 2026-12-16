@@ -65,7 +65,7 @@ bun scripts/bench/calendar.bench.ts --compare scripts/bench/results/calendar.bas
 
 Run the bench when rendering changed: `--gate` exits 1 when a render counter rose or a scenario disappeared; timing only warns. Regenerate the baseline with `--json` on an idle machine and update `README.md` in the same change.
 
-`Patterns/Calendar` follows `docs/architecture/pattern-stories.md`: `calendar.stories.tsx` is the root and `Doc`, and `default`, `states`, `layouts` and `behavior` `.stories.tsx` are the `Default`, `States`, `Layouts` and `Behavior` pages (the tests with `play`); `calendar-meta.tsx` is their shared meta. The `Behavior` stories read `events.ts` through `collection/fixtures/calendar-workspace.tsx` and `collection/fixtures/calendar-view-harness.tsx`, with the toolbar of `collection/fixtures/calendar-toolbar.tsx`.
+The `Patterns/Calendar/Behavior` stories read `events.ts` through `collection/fixtures/calendar-workspace.tsx` and `collection/fixtures/calendar-view-harness.tsx`, with the toolbar of `collection/fixtures/calendar-toolbar.tsx`.
 
 ## Pointers
 

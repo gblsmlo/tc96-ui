@@ -14,8 +14,6 @@ Import direction: `<domain>/` → `shared/`, `types/`, and files of the same dom
 
 The pattern has no bun tests and no `test/dom.ts`; its interface tests are Storybook plays (see Verify). The folder is not split into `composition/` and `components/`; grouping by domain is the layout.
 
-Six files still carry JSDoc in Portuguese (`shared/amount.tsx`, `shared/trend-indicator.tsx`, `finance/asset-list.tsx`, `finance/market-share-widget.tsx`, `finance/risk-score-widget.tsx`, `types/index.ts`); rewrite it in English when you next touch them, keeping it only on exported components and their props.
-
 ## Dependents
 
 - `crm/activity-feed-widget.tsx` and `crm/contact-widget.tsx` draw their rows with `ActivityEntryItem` of `activity/`: renaming or moving `activity/components/activity-entry-item.tsx`, `activity/hooks/use-activity-now.ts` or `ActivityGroup` breaks them. `ActivityTimeline` and the widgets' `Activity` type left the catalog on 2026-12-06 (owner); both widgets take `entries: readonly ActivityEntry[]` plus `now`, `locale`, `timeZone` and an optional `schema` for connector entries.

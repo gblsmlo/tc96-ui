@@ -186,7 +186,6 @@ These rules are enforced by scripts, all part of `bun run check`:
 | `bun run vocabulary:check` | a status, priority or property label, tone or icon is declared outside the vocabulary |
 | `bun run dates:check` | a date is formatted outside `helpers/date` |
 | `bun run domains:check` | a data domain declares its collection outside its React-free definition, its parts and definition disagree on an id, or its block mounts a layout instead of `Collection` or ignores a consumer's `definition` |
-| `bun run docs:check` | an exported component or public prop lacks JSDoc |
 | `bun run composition:check` | a pattern's or block's `composition.graph.json` does not match its code and stories |
 | `bun run public-api:check` | the exports differ from the recorded baseline |
 | `bun run themes:check` | the generated preset CSS is stale |
@@ -233,7 +232,7 @@ bun run test:scope record-dialog
 1. Look for an existing [issue](https://github.com/gblsmlo/tc96-ui/issues) or open one that describes the change.
 2. Branch from `main` (`feat/...`, `fix/...`, `refactor/...`).
 3. Read the `AGENTS.md` of the pattern or block group you are about to change; it lists the behavior that is intentional.
-4. Follow the conventions: Biome formatting (2 spaces, single quotes, no semicolons), no inline comments in pattern or component code, JSDoc in English on every exported component and public prop.
+4. Follow the conventions: Biome formatting (2 spaces, single quotes, no semicolons), no inline comments in pattern or component code.
 5. A new or changed export changes the public API baseline. Regenerate it with `bun scripts/verify-public-api.ts --record` and say so in the pull request.
 6. Run `bun run check` before opening the pull request.
 7. Use a [Conventional Commits](https://www.conventionalcommits.org) title (`feat(collection): ...`), fill the pull request template and close the issue with one `Closes #N` line per issue.

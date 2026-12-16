@@ -2,7 +2,7 @@
 
 Text is the typographic element of the workspace: a label, a description, a heading or a truncated cell, set by props on the theme's type scale instead of loose `text-*` and `font-*` classes. It is a `span` by default and becomes a heading, a paragraph or a label through `render`, so the element carries the semantics and the props carry the look.
 
-COSS has no text element. `Text` started in the removed `packages/elements` layer and moved here on 2026-11-22 as a repo-owned ui component (`origin: "own"` in `ui.manifest.json`, ADR 0008), built on the Base UI `useRender` hook like `Badge`. Every change to how it looks starts in `TOKENS.md`, the blueprint, and is then copied into `text.tsx`. The Storybook node `UI/Text` documents it in six pages: `API Reference`, `Playground`, `Stories`, `Behavior`, `Usages` and `Layouts`; `Get Started/Component Docs` sets that structure.
+COSS has no text element. `Text` started in the removed `packages/elements` layer and moved here on 2026-11-22 as a repo-owned ui component (`origin: "own"` in `ui.manifest.json`, ADR 0008), built on the Base UI `useRender` hook like `Badge`. Every change to how it looks starts in `TOKENS.md`, the blueprint, and is then copied into `text.tsx`.
 
 ## Map
 
