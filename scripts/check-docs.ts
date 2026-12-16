@@ -1,6 +1,6 @@
 import { existsSync, realpathSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
-import { join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import ts from 'typescript'
 import { isDirectoryEntry } from './files'
 
@@ -39,7 +39,30 @@ export const legacyFiles = [
   'api-reference.stories.tsx',
 ]
 
-export function isLegacyFile(name: string) {
+export const primitiveGroupFiles = [
+  'variants.stories.tsx',
+  'sizes.stories.tsx',
+  'states.stories.tsx',
+  'layouts.stories.tsx',
+  'behaviors.stories.tsx',
+]
+
+const isPrimitiveWithRoot = (directory: string, names: readonly string[]) => {
+  const parent = basename(dirname(resolve(directory)))
+  const folder = basename(directory)
+  return parent === 'primitives' && names.includes(`${folder}.stories.tsx`)
+}
+
+export function isLegacyFile(
+  name: string,
+  directory = '',
+  names: readonly string[] = [],
+) {
+  if (
+    primitiveGroupFiles.includes(name) &&
+    isPrimitiveWithRoot(directory, names)
+  )
+    return false
   return legacyFiles.includes(name)
 }
 
@@ -58,10 +81,11 @@ export async function findLegacyFormat(roots: readonly string[]) {
     if (seen.has(real)) continue
     seen.add(real)
     const entries = await readdir(directory, { withFileTypes: true })
+    const names = entries.map((entry) => entry.name)
     for (const entry of entries) {
       const path = join(directory, entry.name)
       if (isDirectoryEntry(entry, path)) pending.push(path)
-      if (entry.isFile() && isLegacyFile(entry.name))
+      if (entry.isFile() && isLegacyFile(entry.name, directory, names))
         found.push({
           file: directory,
           line: 0,
