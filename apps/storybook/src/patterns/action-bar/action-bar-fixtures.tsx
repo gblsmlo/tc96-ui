@@ -211,8 +211,8 @@ export const actionsWithNestedSubmenu: ActionBarGroup<DraftRow>[] = [
                 submenu: [
                   {
                     items: [
-                      { id: 'high', label: 'Alta' },
-                      { id: 'low', label: 'Baixa' },
+                      { id: 'priority-high', label: 'Alta' },
+                      { id: 'priority-low', label: 'Baixa' },
                     ],
                   },
                 ],

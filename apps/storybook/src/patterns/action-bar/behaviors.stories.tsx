@@ -263,7 +263,7 @@ export const NestedSubmenuItemCallsOnSelect: Story = {
     await waitFor(() => expect(high).toBeVisible())
     await userEvent.click(high)
     await expect(args.onAction).toHaveBeenCalledWith(
-      'high',
+      'priority-high',
       expect.objectContaining({ selectedCount: 1 }),
     )
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
