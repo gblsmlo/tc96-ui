@@ -56,7 +56,7 @@ Select:
 
 Editing:
 
-- `EditableText` is an adapter over `Editable` + `EditableField`: the focus session, the dirty check, Enter, Escape propagation, `emptyValue` and the read-only `span` are the display session documented in `editable/AGENTS.md`. What stays here is the contract of `properties`: `value: string | null` becomes the draft, and the submitted draft is trimmed, `''` commits `null`, `revertWhenEmpty` puts the confirmed value back, and a draft equal to the confirmed value commits nothing.
+- `EditableText` is an adapter over `Editable` + `EditableField`: the focus session, the dirty check, Enter, Escape propagation, `emptyValue` and the read-only `span` belong to `Editable`. What stays here is the contract of `properties`: `value: string | null` becomes the draft, and the submitted draft is trimmed, `''` commits `null`, `revertWhenEmpty` puts the confirmed value back, and a draft equal to the confirmed value commits nothing.
 - A new `value` replaces the draft only while not editing: `EditableText` controls `editing` and adjusts the draft during render when the confirmed value changes, with no Effect. A committed draft stays on screen until the consumer's `value` changes, so an asynchronous save does not flash the old value.
 - The `Editable` root renders as a `span` with `contents`, so no box enters the inline layouts of `TextProperty`, `EmailProperty` and `checklist`.
 - Email and phone popups copy drafts from `value` on open, so a `value` change while open does not overwrite typing. Enter saves and stops propagation, because the Base UI popup closes on Enter. The form sets `noValidate`: the browser bubble would block submit before the pattern's pt-BR message.
