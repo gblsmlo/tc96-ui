@@ -8,7 +8,7 @@
     },
     {
       "id": "Composer",
-      "from": "@tc96/primitives/composer"
+      "from": "@tc96/patterns"
     },
     {
       "id": "ChatConversation",

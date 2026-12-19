@@ -7,9 +7,7 @@ import {
   BellIcon,
   MagnifyingGlassIcon,
 } from '@phosphor-icons/react'
-import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
-import { Badge } from '@tc96/primitives/badge'
-import { Button } from '@tc96/primitives/button'
+import { getInitials } from '@tc96/core/helpers/initials'
 import {
   Command,
   CommandCollection,
@@ -24,8 +22,10 @@ import {
   CommandItem,
   CommandList,
   CommandPanel,
-} from '@tc96/primitives/command'
-import { getInitials } from '@tc96/core/helpers/initials'
+} from '@tc96/patterns/command/command'
+import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
+import { Badge } from '@tc96/primitives/badge'
+import { Button } from '@tc96/primitives/button'
 import { Kbd, KbdGroup } from '@tc96/primitives/kbd'
 import {
   Menu,

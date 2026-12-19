@@ -6,7 +6,6 @@ import {
   ArrowUpIcon,
   MagnifyingGlassIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
 import {
   Command,
   CommandCollection,
@@ -21,7 +20,8 @@ import {
   CommandItem,
   CommandList,
   CommandPanel,
-} from '@tc96/primitives/command'
+} from '@tc96/patterns/command/command'
+import { Button } from '@tc96/primitives/button'
 import { Kbd, KbdGroup } from '@tc96/primitives/kbd'
 import { type ReactElement, useEffect, useMemo, useState } from 'react'
 import type { Navbar7Labels, Navbar7SearchItem } from './types'

@@ -93,7 +93,6 @@ expectExports(
 const shellComponents = [
   'autocomplete.tsx',
   'breadcrumb.tsx',
-  'command.tsx',
   'hooks/use-media-query.ts',
   'sidebar.tsx',
 ].map((path) => join(consumer.ui, path))

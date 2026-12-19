@@ -1,7 +1,6 @@
 'use client'
 
 import { ArrowUpIcon, PaperclipIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
 import {
   Composer,
   ComposerActionGroup,
@@ -10,7 +9,8 @@ import {
   ComposerSubmit,
   type ComposerValue,
   getComposerText,
-} from '@tc96/primitives/composer'
+} from '@tc96/patterns/composer/composer'
+import { Button } from '@tc96/primitives/button'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/primitives/tooltip'
 import { type ReactElement, useState } from 'react'
 import { assistantDefaultPlaceholder, assistantDraftText } from '../../core'

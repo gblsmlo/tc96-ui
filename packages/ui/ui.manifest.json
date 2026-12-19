@@ -132,12 +132,6 @@
     "combobox": {
       "origin": "coss"
     },
-    "command": {
-      "origin": "coss"
-    },
-    "composer": {
-      "origin": "coss"
-    },
     "composer-clipboard": {
       "origin": "coss",
       "paths": ["lib/composer-clipboard.ts"]
