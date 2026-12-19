@@ -1,11 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Collection } from '@tc96/patterns'
 import { metaComponent } from '../../test-utils/meta-component'
-import { CollectionCanvas, EntriesCollection } from './collection-fixtures'
+import { EntriesCollection } from './fixtures/entries'
 
 const meta = {
   component: metaComponent(Collection),
-  decorators: [CollectionCanvas],
+  decorators: [
+    (Story) => (
+      <div className="mx-auto w-full max-w-[1440px]">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: {
     controls: { disable: true },
     docs: { source: { inlineLimit: 700 } },
