@@ -1,7 +1,4 @@
-import type {
-  CalendarEventChipTone,
-  CollectionRecords,
-} from '@tc96/patterns'
+import type { CollectionRecords, EventChipTone } from '@tc96/patterns'
 import { type Deal, initialDeals, isOpenStage } from './deals'
 
 export type ActivityKind = 'call' | 'meeting' | 'demo' | 'proposal' | 'closing'
@@ -25,13 +22,13 @@ export const activityKindOptions = [
   { label: 'Fechamento previsto', tone: 'destructive', value: 'closing' },
 ] as const satisfies readonly {
   label: string
-  tone: CalendarEventChipTone
+  tone: EventChipTone
   value: ActivityKind
 }[]
 
 export const ACTIVITY_TONE = Object.fromEntries(
   activityKindOptions.map((option) => [option.value, option.tone]),
-) as Record<ActivityKind, CalendarEventChipTone>
+) as Record<ActivityKind, EventChipTone>
 
 const dealsById = new Map(initialDeals.map((deal) => [deal.id, deal]))
 

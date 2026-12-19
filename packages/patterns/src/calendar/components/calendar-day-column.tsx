@@ -41,7 +41,7 @@ export interface CalendarDayColumnProps<TRecord> {
   nowMinutes: number | null
   /** Called when the bare column is clicked; without it the column has no click handler. */
   onSlotSelect?: (slot: CalendarSlot) => void
-  /** Renders one segment, usually a `CalendarEventChip` with `display="block"`. */
+  /** Renders one segment, usually a `EventChip` with `display="block"`. */
   renderSegment: (segment: CalendarItemSegment<TRecord>) => ReactNode
   /** Timed segments of the day. */
   segments: readonly CalendarItemSegment<TRecord>[]

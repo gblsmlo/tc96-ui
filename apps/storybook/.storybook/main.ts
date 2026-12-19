@@ -32,9 +32,13 @@ const config: StorybookConfig = {
   // react-docgen does not follow imported types, so components that take Base UI
   // props would get an empty table. Base UI's own JSDoc is kept; React's DOM
   // attributes are dropped. The docgen documents only files that are in both its
-  // tsconfig and its `include` globs; `packages/ui` is outside this app, so each
-  // lists it (the glob by absolute path, since one with `..` matches nothing).
+  // tsconfig and its `include` globs; `packages/ui` and `packages/patterns` are
+  // outside this app, so each lists them (the glob by absolute path, since one
+  // with `..` matches nothing).
   typescript: {
+    docgenTsconfig: fileURLToPath(
+      new URL('./tsconfig.docgen.json', import.meta.url),
+    ),
     reactDocgen: 'react-docgen-typescript',
     reactDocgenTypescriptOptions: {
       shouldExtractLiteralValuesFromEnum: true,
@@ -45,6 +49,7 @@ const config: StorybookConfig = {
       include: [
         '**/*.tsx',
         `${fileURLToPath(new URL('../../../packages/ui/src', import.meta.url))}/**/*.tsx`,
+        `${fileURLToPath(new URL('../../../packages/patterns/src', import.meta.url))}/**/*.tsx`,
       ],
       propFilter: (prop) => {
         const file = prop.parent?.fileName

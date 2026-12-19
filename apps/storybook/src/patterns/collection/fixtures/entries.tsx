@@ -11,9 +11,6 @@ import {
 import type { CalendarDate } from '@tc96/core/helpers/calendar-date'
 import { formatDate } from '@tc96/core/helpers/date'
 import {
-  CalendarEventChip,
-  CalendarEventChipOpenTrigger,
-  CalendarEventChipTitle,
   type CalendarRecordReschedule,
   type CalendarRecordSchedule,
   type CalendarViewMode,
@@ -26,6 +23,9 @@ import {
   collectionType,
   defineCollection,
   defineCollectionParts,
+  EventChip,
+  EventChipOpenTrigger,
+  EventChipTitle,
   fromZonedDateTime,
   initialCollectionState,
   KanbanCard,
@@ -269,17 +269,15 @@ function EntryCalendarChip({
   texts,
 }: CollectionCalendarRecordProps<typeof entriesCollection, EntriesOptions>) {
   return (
-    <CalendarEventChip
-      display={segment.placement === 'time-grid' ? 'block' : 'chip'}
-    >
-      <CalendarEventChipTitle>{record.title}</CalendarEventChipTitle>
+    <EventChip display={segment.placement === 'time-grid' ? 'block' : 'chip'}>
+      <EventChipTitle>{record.title}</EventChipTitle>
       {record.openable ? (
-        <CalendarEventChipOpenTrigger
+        <EventChipOpenTrigger
           aria-label={texts.openRecord.replace('{label}', record.title)}
           onClick={() => report({ id: record.id, type: 'open' })}
         />
       ) : null}
-    </CalendarEventChip>
+    </EventChip>
   )
 }
 

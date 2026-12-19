@@ -5,18 +5,13 @@ import {
   RowsIcon,
   TableIcon,
 } from '@phosphor-icons/react'
-import { Card, CardDescription, CardHeader, CardTitle } from '@tc96/primitives/card'
 import {
-  createPriorityOptions,
-  createStatusOptions,
-} from '@tc96/primitives/lib/vocabulary'
-import {
-  CalendarEventChip,
-  CalendarEventChipTitle,
   type CollectionLayout,
   type CollectionRecords,
   type DataGridColumnDef,
   type DataTableColumnDef,
+  EventChip,
+  EventChipTitle,
   KanbanCard,
   KanbanCardDescription,
   KanbanCardHeader,
@@ -28,6 +23,16 @@ import {
   type ViewSettingsMode,
 } from '@tc96/patterns'
 import type { CollectionCalendarViewProps } from '@tc96/patterns/collection/composition/collection-layout-outlet'
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@tc96/primitives/card'
+import {
+  createPriorityOptions,
+  createStatusOptions,
+} from '@tc96/primitives/lib/vocabulary'
 
 export const itemStatusOptions = createStatusOptions([
   'todo',
@@ -201,9 +206,9 @@ export const itemCalendar: CollectionCalendarViewProps<CollectionItem> = {
   getRecordSchedule: itemSchedule,
   mode: 'month',
   renderRecord: (item) => (
-    <CalendarEventChip>
-      <CalendarEventChipTitle>{item.title}</CalendarEventChipTitle>
-    </CalendarEventChip>
+    <EventChip>
+      <EventChipTitle>{item.title}</EventChipTitle>
+    </EventChip>
   ),
   timeZone: 'UTC',
 }

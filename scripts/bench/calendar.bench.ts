@@ -22,8 +22,9 @@ import {
   seededRandom,
 } from './bench-harness'
 
-const { CalendarEventChip, CalendarEventChipTitle, CalendarView } =
-  await import('../../packages/patterns/src/calendar')
+const { EventChip, EventChipTitle, CalendarView } = await import(
+  '../../packages/patterns/src/calendar'
+)
 
 type Reschedule =
   import('../../packages/patterns/src/calendar').CalendarRecordReschedule<Item>
@@ -208,9 +209,9 @@ const getRecordSchedule = (record: Item): Schedule => ({
 
 const renderChip = (record: Item) =>
   createElement(
-    CalendarEventChip,
+    EventChip,
     null,
-    createElement(CalendarEventChipTitle, null, record.title),
+    createElement(EventChipTitle, null, record.title),
   )
 
 const renderOtherItems = countRenders<[Item, RenderContext], ReactElement>(

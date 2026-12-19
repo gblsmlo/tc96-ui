@@ -1,7 +1,4 @@
-import type {
-  CalendarEventChipTone,
-  CollectionRecords,
-} from '@tc96/patterns'
+import type { CollectionRecords, EventChipTone } from '@tc96/patterns'
 
 export type EventKind =
   | 'meeting'
@@ -28,13 +25,13 @@ export const kindOptions = [
   { label: 'Ausência', tone: 'warning', value: 'out-of-office' },
 ] as const satisfies readonly {
   label: string
-  tone: CalendarEventChipTone
+  tone: EventChipTone
   value: EventKind
 }[]
 
 export const KIND_TONE = Object.fromEntries(
   kindOptions.map((option) => [option.value, option.tone]),
-) as Record<EventKind, CalendarEventChipTone>
+) as Record<EventKind, EventChipTone>
 
 const daily = (id: string, day: number): CalendarEvent => ({
   end: `2026-10-${day}T12:45:00.000Z`,

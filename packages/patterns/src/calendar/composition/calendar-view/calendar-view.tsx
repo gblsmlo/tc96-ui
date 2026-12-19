@@ -1,7 +1,10 @@
 'use client'
 
 import { DragDropProvider, DragOverlay } from '@dnd-kit/react'
-import { calendarDateKey, calendarRange } from '@tc96/core/helpers/calendar-date'
+import {
+  calendarDateKey,
+  calendarRange,
+} from '@tc96/core/helpers/calendar-date'
 import { toZonedDateTime } from '@tc96/core/helpers/zoned-date-time'
 import type { ReactNode } from 'react'
 import { useLayoutEffect, useMemo, useRef } from 'react'
@@ -74,7 +77,7 @@ export interface CalendarViewProps<TRecord = unknown>
   onDaySelect?: (date: CalendarDate) => void
   /** Incremento do arraste no time grid, em minutos. */
   snapMinutes?: number
-  /** Renders one segment of a record, usually a `CalendarEventChip`. Receives the placement and the segment's time range. */
+  /** Renders one segment of a record, usually a `EventChip`. Receives the placement and the segment's time range. */
   renderRecord: (
     record: TRecord,
     context: CalendarRecordRenderContext,

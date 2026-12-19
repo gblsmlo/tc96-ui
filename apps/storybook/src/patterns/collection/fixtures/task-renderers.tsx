@@ -7,21 +7,12 @@ import {
   ListChecksIcon,
 } from '@phosphor-icons/react'
 import {
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@tc96/primitives/card'
-import { IconFrame } from '@tc96/primitives/icon-frame'
-import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
-import {
-  CalendarEventChip,
-  CalendarEventChipOpenTrigger,
-  CalendarEventChipTime,
-  CalendarEventChipTitle,
   type CalendarRecordRenderContext,
   type CollectionDensity,
+  EventChip,
+  EventChipOpenTrigger,
+  EventChipTime,
+  EventChipTitle,
   KanbanCard,
   KanbanCardBody,
   KanbanCardControl,
@@ -38,6 +29,15 @@ import {
   ListRowTitle,
   ListRowTrailing,
 } from '@tc96/patterns'
+import {
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@tc96/primitives/card'
+import { IconFrame } from '@tc96/primitives/icon-frame'
+import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import { Text } from '@tc96/primitives/text'
 import { useCallback, useState } from 'react'
 import { DescriptionSegments } from './description-segments'
@@ -249,7 +249,7 @@ export const createTaskCalendarProps = (updateTask: UpdateTask) => ({
   renderRecord: (task: Task, context: CalendarRecordRenderContext) => {
     const inTimeGrid = context.placement === 'time-grid'
     return (
-      <CalendarEventChip
+      <EventChip
         completed={task.status === 'done'}
         display={inTimeGrid ? 'block' : 'chip'}
         tone={
@@ -259,17 +259,15 @@ export const createTaskCalendarProps = (updateTask: UpdateTask) => ({
         }
       >
         {inTimeGrid ? (
-          <CalendarEventChipTime>
-            {formatMinutes(context.startMinutes)}
-          </CalendarEventChipTime>
+          <EventChipTime>{formatMinutes(context.startMinutes)}</EventChipTime>
         ) : task.isAllDay ? null : (
-          <CalendarEventChipTime>
+          <EventChipTime>
             {timeFormatter.format(new Date(task.start))}
-          </CalendarEventChipTime>
+          </EventChipTime>
         )}
-        <CalendarEventChipTitle>{task.title}</CalendarEventChipTitle>
-        <CalendarEventChipOpenTrigger aria-label={`Abrir ${task.title}`} />
-      </CalendarEventChip>
+        <EventChipTitle>{task.title}</EventChipTitle>
+        <EventChipOpenTrigger aria-label={`Abrir ${task.title}`} />
+      </EventChip>
     )
   },
   timeZone: TIME_ZONE,

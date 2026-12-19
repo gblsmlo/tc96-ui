@@ -1,9 +1,9 @@
 import {
-  CalendarEventChip,
-  CalendarEventChipTitle,
   CalendarView,
   type CalendarViewMode,
   type CalendarViewProps,
+  EventChip,
+  EventChipTitle,
 } from '@tc96/patterns'
 import type { ReactNode } from 'react'
 import { useSyncExternalStore } from 'react'
@@ -34,9 +34,9 @@ export const scheduleOf = (record: CalendarTestRecord) => ({
 })
 
 export const renderChip = (record: CalendarTestRecord): ReactNode => (
-  <CalendarEventChip>
-    <CalendarEventChipTitle>{record.title}</CalendarEventChipTitle>
-  </CalendarEventChip>
+  <EventChip>
+    <EventChipTitle>{record.title}</EventChipTitle>
+  </EventChip>
 )
 
 export interface CalendarViewHarnessProps {
