@@ -8,10 +8,8 @@ import {
   TrashIcon,
   TrayIcon,
 } from '@phosphor-icons/react'
-import { Badge } from '@tc96/primitives/badge'
 import type { CalendarDate } from '@tc96/core/helpers/calendar-date'
 import { formatDate } from '@tc96/core/helpers/date'
-import { emptyValueLabels, propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   CalendarEventChip,
   CalendarEventChipOpenTrigger,
@@ -45,6 +43,11 @@ import {
   ListRowTrailing,
   toZonedDateTime,
 } from '@tc96/patterns'
+import { Badge } from '@tc96/primitives/badge'
+import {
+  emptyValueLabels,
+  propertyLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { Text } from '@tc96/primitives/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import { type ReactNode, useState } from 'react'
@@ -479,13 +482,17 @@ const scheduleOf = (entry: Entry): CalendarRecordSchedule | null =>
     : { end: null, isAllDay: true, start: dayStart(entry.due) }
 
 export interface EntriesCollectionProps {
+  readonly empty?: boolean
   readonly error?: boolean
+  readonly filtered?: boolean
   readonly layout?: EntriesState['layout']
   readonly pending?: boolean
 }
 
 export function EntriesCollection({
+  empty = false,
   error = false,
+  filtered = false,
   layout = 'datatable',
   pending = false,
 }: EntriesCollectionProps): ReactNode {
@@ -498,9 +505,11 @@ export function EntriesCollection({
     {},
   )
   const [removed, setRemoved] = useState<readonly string[]>([])
-  const shown = visibleEntries(state)
-    .filter((entry) => !removed.includes(entry.id))
-    .map((entry) => ({ ...entry, ...moved[entry.id] }))
+  const shown = empty
+    ? []
+    : visibleEntries(state)
+        .filter((entry) => !removed.includes(entry.id))
+        .map((entry) => ({ ...entry, ...moved[entry.id] }))
   const paged = state.layout === 'kanban' || state.layout === 'calendar'
   const pageSize = state.pageSize ?? 10
   const pageCount = Math.max(1, Math.ceil(shown.length / pageSize))
@@ -522,6 +531,7 @@ export function EntriesCollection({
         counts={entryCounts}
         definition={entriesCollection}
         error={error}
+        filtered={filtered}
         onAction={(action) => {
           if (action.type === 'run' && action.action === 'delete') {
             setRemoved((current) => [...current, ...action.ids])
