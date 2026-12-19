@@ -1,11 +1,11 @@
 'use client'
 
 import {
-  CalendarEventChip,
-  CalendarEventChipOpenTrigger,
-  CalendarEventChipTime,
-  CalendarEventChipTitle,
-} from '@tc96/patterns/calendar/composition/calendar-event-chip/calendar-event-chip'
+  EventChip,
+  EventChipOpenTrigger,
+  EventChipTime,
+  EventChipTitle,
+} from '@tc96/patterns/calendar/composition/event-chip/event-chip'
 import type {
   CollectionCalendarRecordProps,
   CollectionRecordProps,
@@ -83,14 +83,14 @@ export function CalendarChip(
   const { options, record, report, segment, texts } = props
   const time =
     !record.allDay && segment.placement !== 'all-day' && segment.isStart ? (
-      <CalendarEventChipTime dateTime={record.start}>
+      <EventChipTime dateTime={record.start}>
         {options.formatters.time(record.start)}
-      </CalendarEventChipTime>
+      </EventChipTime>
     ) : null
-  const title = <CalendarEventChipTitle>{record.title}</CalendarEventChipTitle>
+  const title = <EventChipTitle>{record.title}</EventChipTitle>
 
   return (
-    <CalendarEventChip
+    <EventChip
       aria-label={texts.entryName
         .replace('{kind}', texts.kinds[record.kind])
         .replace('{label}', record.title)}
@@ -110,10 +110,10 @@ export function CalendarChip(
           {time}
         </>
       )}
-      <CalendarEventChipOpenTrigger
+      <EventChipOpenTrigger
         aria-label={openLabelOf(props)}
         onClick={() => report({ id: record.id, type: 'open' })}
       />
-    </CalendarEventChip>
+    </EventChip>
   )
 }

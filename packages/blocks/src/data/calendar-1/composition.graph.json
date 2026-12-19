@@ -11,7 +11,7 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "CalendarEventChip",
+      "id": "EventChip",
       "from": "@tc96/patterns"
     },
     {
@@ -40,7 +40,7 @@
     },
     {
       "parent": "Calendar1",
-      "child": "CalendarEventChip",
+      "child": "EventChip",
       "slot": "children",
       "cardinality": "many"
     },

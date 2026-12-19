@@ -37,7 +37,7 @@ export interface CalendarMonthGridProps<TRecord> {
   onDaySelect?: (date: CalendarDate) => void
   /** Days to render, whole weeks of seven. */
   range: readonly CalendarDate[]
-  /** Renders one segment, usually a `CalendarEventChip`. */
+  /** Renders one segment, usually a `EventChip`. */
   renderSegment: (segment: CalendarItemSegment<TRecord>) => ReactNode
   /** Segments grouped by day key (`calendarDateKey`). */
   segmentsByDay: ReadonlyMap<string, CalendarItemSegment<TRecord>[]>

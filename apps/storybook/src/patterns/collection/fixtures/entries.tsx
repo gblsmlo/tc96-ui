@@ -8,14 +8,9 @@ import {
   TrashIcon,
   TrayIcon,
 } from '@phosphor-icons/react'
-import { Badge } from '@tc96/primitives/badge'
 import type { CalendarDate } from '@tc96/core/helpers/calendar-date'
 import { formatDate } from '@tc96/core/helpers/date'
-import { emptyValueLabels, propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
-  CalendarEventChip,
-  CalendarEventChipOpenTrigger,
-  CalendarEventChipTitle,
   type CalendarRecordReschedule,
   type CalendarRecordSchedule,
   type CalendarViewMode,
@@ -28,6 +23,9 @@ import {
   collectionType,
   defineCollection,
   defineCollectionParts,
+  EventChip,
+  EventChipOpenTrigger,
+  EventChipTitle,
   fromZonedDateTime,
   initialCollectionState,
   KanbanCard,
@@ -45,6 +43,11 @@ import {
   ListRowTrailing,
   toZonedDateTime,
 } from '@tc96/patterns'
+import { Badge } from '@tc96/primitives/badge'
+import {
+  emptyValueLabels,
+  propertyLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { Text } from '@tc96/primitives/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import { type ReactNode, useState } from 'react'
@@ -266,17 +269,15 @@ function EntryCalendarChip({
   texts,
 }: CollectionCalendarRecordProps<typeof entriesCollection, EntriesOptions>) {
   return (
-    <CalendarEventChip
-      display={segment.placement === 'time-grid' ? 'block' : 'chip'}
-    >
-      <CalendarEventChipTitle>{record.title}</CalendarEventChipTitle>
+    <EventChip display={segment.placement === 'time-grid' ? 'block' : 'chip'}>
+      <EventChipTitle>{record.title}</EventChipTitle>
       {record.openable ? (
-        <CalendarEventChipOpenTrigger
+        <EventChipOpenTrigger
           aria-label={texts.openRecord.replace('{label}', record.title)}
           onClick={() => report({ id: record.id, type: 'open' })}
         />
       ) : null}
-    </CalendarEventChip>
+    </EventChip>
   )
 }
 

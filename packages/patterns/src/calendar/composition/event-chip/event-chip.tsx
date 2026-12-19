@@ -7,14 +7,12 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import type { ComponentPropsWithoutRef, ReactElement } from 'react'
 
 /** Visual tone of the chip: `primary`, `success`, `warning` or `destructive`. */
-export type CalendarEventChipTone = VariantProps<
-  typeof calendarEventChipVariants
->['tone']
+export type EventChipTone = VariantProps<typeof eventChipVariants>['tone']
 /** Chip layout: `chip` (single row) or `block` (fills its container). */
-export type CalendarEventChipDisplay = 'block' | 'chip'
+export type EventChipDisplay = 'block' | 'chip'
 
-/** Class variants of `CalendarEventChip` for `completed`, `display` and `tone`. */
-export const calendarEventChipVariants = cva(
+/** Class variants of `EventChip` for `completed`, `display` and `tone`. */
+export const eventChipVariants = cva(
   'relative isolate flex min-w-0 select-none overflow-hidden rounded-md border-s-2 text-start text-xs leading-4 has-focus-visible:ring-2 has-focus-visible:ring-primary [&_[data-calendar-item-action]]:relative [&_[data-calendar-item-action]]:z-10',
   {
     defaultVariants: {
@@ -47,39 +45,34 @@ export const calendarEventChipVariants = cva(
   },
 )
 
-/** Props of `CalendarEventChip`. Also accepts `render` and the props of an `article`. */
-export interface CalendarEventChipProps
-  extends useRender.ComponentProps<'article'> {
+/** Props of `EventChip`. Also accepts `render` and the props of an `article`. */
+export interface EventChipProps extends useRender.ComponentProps<'article'> {
   /** Distinção visual de item concluído (`TASK-044`). */
   completed?: boolean
   /** `chip` é a linha única do mês e da faixa all-day; `block` preenche o segmento do time grid. */
-  display?: CalendarEventChipDisplay
+  display?: EventChipDisplay
   /** Vocabulário visual neutro — o consumidor mapeia o domínio para um tom. */
-  tone?: CalendarEventChipTone
+  tone?: EventChipTone
 }
 
-/** Props of `CalendarEventChipTime`: those of a `time`. */
-export type CalendarEventChipTimeProps = ComponentPropsWithoutRef<'time'>
-/** Props of `CalendarEventChipTitle`: those of a `span`. */
-export type CalendarEventChipTitleProps = ComponentPropsWithoutRef<'span'>
-/** Props of `CalendarEventChipOpenTrigger`: those of a `button`. */
-export type CalendarEventChipOpenTriggerProps =
-  ComponentPropsWithoutRef<'button'>
+/** Props of `EventChipTime`: those of a `time`. */
+export type EventChipTimeProps = ComponentPropsWithoutRef<'time'>
+/** Props of `EventChipTitle`: those of a `span`. */
+export type EventChipTitleProps = ComponentPropsWithoutRef<'span'>
+/** Props of `EventChipOpenTrigger`: those of a `button`. */
+export type EventChipOpenTriggerProps = ComponentPropsWithoutRef<'button'>
 
 /** Calendar item as a compact `article`, with a tone stripe and a completed state. Compose it with the Time, Title and OpenTrigger parts. */
-export function CalendarEventChip({
+export function EventChip({
   className,
   completed = false,
   display = 'chip',
   render,
   tone = 'primary',
   ...props
-}: CalendarEventChipProps): ReactElement {
+}: EventChipProps): ReactElement {
   const defaultProps = {
-    className: cn(
-      calendarEventChipVariants({ completed, display, tone }),
-      className,
-    ),
+    className: cn(eventChipVariants({ completed, display, tone }), className),
     'data-completed': completed ? '' : undefined,
     'data-display': display,
     'data-slot': 'calendar-event-chip',
@@ -94,10 +87,10 @@ export function CalendarEventChip({
 }
 
 /** Start time of the chip; keeps its width and is dimmed. */
-export function CalendarEventChipTime({
+export function EventChipTime({
   className,
   ...props
-}: CalendarEventChipTimeProps): ReactElement {
+}: EventChipTimeProps): ReactElement {
   return (
     <time
       className={cn(
@@ -111,10 +104,10 @@ export function CalendarEventChipTime({
 }
 
 /** Title of the chip; truncates and takes the remaining width. */
-export function CalendarEventChipTitle({
+export function EventChipTitle({
   className,
   ...props
-}: CalendarEventChipTitleProps): ReactElement {
+}: EventChipTitleProps): ReactElement {
   return (
     <span
       className={cn('min-w-0 flex-1 truncate font-medium', className)}
@@ -131,10 +124,10 @@ export function CalendarEventChipTitle({
  * marcado com `data-calendar-item-action`, que o eleva acima deste gatilho — o
  * mesmo desenho do KanbanCard. O arraste fica numa alça fora do chip.
  */
-export function CalendarEventChipOpenTrigger({
+export function EventChipOpenTrigger({
   className,
   ...props
-}: CalendarEventChipOpenTriggerProps): ReactElement {
+}: EventChipOpenTriggerProps): ReactElement {
   return (
     <button
       className={cn(

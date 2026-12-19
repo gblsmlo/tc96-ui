@@ -7,7 +7,7 @@ import {
   PhoneIcon,
   VideoCameraIcon,
 } from '@phosphor-icons/react'
-import type { CalendarEventChipTone } from '@tc96/patterns/calendar/composition/calendar-event-chip/calendar-event-chip'
+import type { EventChipTone } from '@tc96/patterns/calendar/composition/event-chip/event-chip'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type {
   CalendarEntry,
@@ -58,7 +58,7 @@ export const calendarChipTones = {
   deadline: 'destructive',
   due: 'warning',
   task: 'primary',
-} as const satisfies Record<CalendarKind, NonNullable<CalendarEventChipTone>>
+} as const satisfies Record<CalendarKind, NonNullable<EventChipTone>>
 
 export const calendarCanCancel = (entry: CalendarEntry) =>
   entry.kind === 'appointment' && !entry.completed

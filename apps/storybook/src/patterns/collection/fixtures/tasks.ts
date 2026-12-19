@@ -1,4 +1,5 @@
 import { formatDate } from '@tc96/core/helpers/date'
+import type { CollectionRecords, EventChipTone } from '@tc96/patterns'
 import {
   createPriorityOptions,
   createStatusOptions,
@@ -6,10 +7,6 @@ import {
   propertyLabels,
   type StatusCategory,
 } from '@tc96/primitives/lib/vocabulary'
-import type {
-  CalendarEventChipTone,
-  CollectionRecords,
-} from '@tc96/patterns'
 
 export type TaskStatus = Extract<
   StatusCategory,
@@ -229,7 +226,7 @@ export const initialTasks: Task[] = [
   },
 ]
 
-export const STATUS_TONE: Record<TaskStatus, CalendarEventChipTone> = {
+export const STATUS_TONE: Record<TaskStatus, EventChipTone> = {
   backlog: 'primary',
   done: 'success',
   'in-progress': 'primary',

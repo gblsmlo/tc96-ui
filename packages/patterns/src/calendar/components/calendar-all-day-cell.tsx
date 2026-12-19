@@ -17,7 +17,7 @@ export interface CalendarAllDayCellProps<TRecord> {
   date: CalendarDate
   /** Whether all-day items can be dropped on the cell. */
   dropEnabled: boolean
-  /** Renders one segment, usually a `CalendarEventChip`. */
+  /** Renders one segment, usually a `EventChip`. */
   renderSegment: (segment: CalendarItemSegment<TRecord>) => ReactNode
   /** Segments of the day to stack in the cell. */
   segments: readonly CalendarItemSegment<TRecord>[]

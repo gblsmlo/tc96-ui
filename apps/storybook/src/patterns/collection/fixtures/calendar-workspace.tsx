@@ -1,14 +1,14 @@
 import { TagIcon, UsersIcon } from '@phosphor-icons/react'
 import {
   type CalendarDate,
-  CalendarEventChip,
-  CalendarEventChipOpenTrigger,
-  CalendarEventChipTime,
-  CalendarEventChipTitle,
   type CalendarRecordRenderContext,
   type CalendarRecordReschedule,
   CalendarView,
   type CalendarViewMode,
+  EventChip,
+  EventChipOpenTrigger,
+  EventChipTime,
+  EventChipTitle,
   toZonedDateTime,
 } from '@tc96/patterns'
 import {
@@ -59,22 +59,20 @@ const renderEvent = (
 ) => {
   const inTimeGrid = context.placement === 'time-grid'
   return (
-    <CalendarEventChip
+    <EventChip
       display={inTimeGrid ? 'block' : 'chip'}
       tone={KIND_TONE[event.kind]}
     >
       {inTimeGrid ? (
-        <CalendarEventChipTime>
-          {formatMinutes(context.startMinutes)}
-        </CalendarEventChipTime>
+        <EventChipTime>{formatMinutes(context.startMinutes)}</EventChipTime>
       ) : event.isAllDay ? null : (
-        <CalendarEventChipTime>
+        <EventChipTime>
           {timeFormatter.format(new Date(event.start))}
-        </CalendarEventChipTime>
+        </EventChipTime>
       )}
-      <CalendarEventChipTitle>{event.title}</CalendarEventChipTitle>
-      <CalendarEventChipOpenTrigger aria-label={`Abrir ${event.title}`} />
-    </CalendarEventChip>
+      <EventChipTitle>{event.title}</EventChipTitle>
+      <EventChipOpenTrigger aria-label={`Abrir ${event.title}`} />
+    </EventChip>
   )
 }
 
