@@ -15,14 +15,6 @@ import {
   UserCircleIcon,
   XIcon,
 } from '@phosphor-icons/react'
-import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
-import { Badge } from '@tc96/primitives/badge'
-import { Button } from '@tc96/primitives/button'
-import { ChatConversation } from '@tc96/primitives/chat/chat-conversation'
-import { ChatMessage } from '@tc96/primitives/chat/chat-message'
-import { ChatEmptyState } from '@tc96/primitives/chat/chat-states'
-import { ChatTypingIndicator } from '@tc96/primitives/chat/chat-typing-indicator'
-import { useChatScroll } from '@tc96/primitives/chat/hooks/use-chat-scroll'
 import {
   Composer,
   ComposerActionGroup,
@@ -36,7 +28,15 @@ import {
   type ComposerValue,
   getComposerText,
   useComposerContext,
-} from '@tc96/primitives/composer'
+} from '@tc96/patterns/composer/composer'
+import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
+import { Badge } from '@tc96/primitives/badge'
+import { Button } from '@tc96/primitives/button'
+import { ChatConversation } from '@tc96/primitives/chat/chat-conversation'
+import { ChatMessage } from '@tc96/primitives/chat/chat-message'
+import { ChatEmptyState } from '@tc96/primitives/chat/chat-states'
+import { ChatTypingIndicator } from '@tc96/primitives/chat/chat-typing-indicator'
+import { useChatScroll } from '@tc96/primitives/chat/hooks/use-chat-scroll'
 import { cn } from '@tc96/utils'
 import {
   type ReactElement,

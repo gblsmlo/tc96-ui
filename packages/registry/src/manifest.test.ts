@@ -471,11 +471,19 @@ test('builds the chat-assistant item with the COSS chat and composer dependencie
     '@ui/button',
     '@ui/card',
     '@ui/chat',
-    '@ui/composer',
+    '@ui/composer-editor',
+    '@ui/scroll-area',
     '@ui/tooltip',
   ])
   expect(paths).toContain('patterns/chat/assistant/index.ts')
-  expect(paths.every((path) => path.startsWith('patterns/chat/'))).toBe(true)
+  expect(paths).toContain('patterns/composer/index.ts')
+  expect(
+    paths.every(
+      (path) =>
+        path.startsWith('patterns/chat/') ||
+        path.startsWith('patterns/composer/'),
+    ),
+  ).toBe(true)
   expect(paths.some((path) => /\.test\.(ts|tsx)$/.test(path))).toBe(false)
 })
 
@@ -1005,6 +1013,7 @@ test('builds the flow blocks from application/flow, the flow patterns, the assis
           path.startsWith('blocks/application/flow/') ||
           path.startsWith('patterns/flow/') ||
           path.startsWith('patterns/chat/assistant/') ||
+          path.startsWith('patterns/composer/') ||
           path.startsWith('helpers/') ||
           path.startsWith('core/'),
       ),
@@ -1059,15 +1068,17 @@ test('builds ai-chat-1 on the COSS chat and composer with the state surface only
   )
   const paths = item.files.map((file) => file.path)
   expect(paths).toContain('blocks/ai-agents/ai-chat/ai-chat-1/index.ts')
+  expect(paths).toContain('patterns/composer/index.ts')
   expect(
     paths.every(
       (path) =>
         path.startsWith('blocks/ai-agents/ai-chat/ai-chat-1/') ||
+        path.startsWith('patterns/composer/') ||
         path.startsWith('patterns/surfaces/state/'),
     ),
   ).toBe(true)
   expect(item.registryDependencies).toEqual(
-    expect.arrayContaining(['@ui/chat', '@ui/composer']),
+    expect.arrayContaining(['@ui/chat', '@ui/composer-editor']),
   )
 })
 

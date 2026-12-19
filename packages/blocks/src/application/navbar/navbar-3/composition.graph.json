@@ -8,11 +8,11 @@
     },
     {
       "id": "CommandDialog",
-      "from": "@tc96/primitives/command"
+      "from": "@tc96/patterns"
     },
     {
       "id": "CommandDialogTrigger",
-      "from": "@tc96/primitives/command"
+      "from": "@tc96/patterns"
     },
     {
       "id": "Button",
@@ -28,47 +28,47 @@
     },
     {
       "id": "CommandDialogPopup",
-      "from": "@tc96/primitives/command"
+      "from": "@tc96/patterns"
     },
     {
       "id": "Command",
-      "from": "@tc96/primitives/command"
+      "from": "@tc96/patterns"
     },
     {
       "id": "CommandInput",
-      "from": "@tc96/primitives/command"
+      "from": "@tc96/patterns"
     },
     {
       "id": "CommandPanel",
-      "from": "@tc96/primitives/command"
+      "from": "@tc96/patterns"
     },
     {
       "id": "CommandEmpty",
-      "from": "@tc96/primitives/command"
+      "from": "@tc96/patterns"
     },
     {
       "id": "CommandList",
-      "from": "@tc96/primitives/command"
+      "from": "@tc96/patterns"
     },
     {
       "id": "CommandGroup",
-      "from": "@tc96/primitives/command"
+      "from": "@tc96/patterns"
     },
     {
       "id": "CommandGroupLabel",
-      "from": "@tc96/primitives/command"
+      "from": "@tc96/patterns"
     },
     {
       "id": "CommandCollection",
-      "from": "@tc96/primitives/command"
+      "from": "@tc96/patterns"
     },
     {
       "id": "CommandItem",
-      "from": "@tc96/primitives/command"
+      "from": "@tc96/patterns"
     },
     {
       "id": "CommandFooter",
-      "from": "@tc96/primitives/command"
+      "from": "@tc96/patterns"
     },
     {
       "id": "Popover",

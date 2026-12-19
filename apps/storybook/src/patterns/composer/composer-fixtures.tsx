@@ -5,7 +5,7 @@ import {
   UserIcon,
   UsersThreeIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
+import type { Decorator } from '@storybook/react-vite'
 import {
   Composer,
   ComposerActionGroup,
@@ -26,25 +26,78 @@ import {
   type ComposerTrigger,
   type ComposerValue,
   useComposerContext,
-} from '@tc96/primitives/composer'
-import { sampleTriggers, textDraft } from './composer-data.ts'
+} from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
+import { useState } from 'react'
+
+export const people: ComposerTrigger = {
+  character: '@',
+  items: [
+    { id: 'sam', kind: 'person', label: 'Sam Rivera' },
+    { id: 'jordan', kind: 'person', label: 'Jordan Lee' },
+    { id: 'design', kind: 'team', label: 'Design team' },
+  ],
+}
+
+export const actions: ComposerTrigger = {
+  character: '/',
+  items: [
+    { id: 'summarize', label: 'Summarize', type: 'action' },
+    { id: 'translate', label: 'Translate', type: 'action' },
+  ],
+}
+
+export const loadingPeople: ComposerTrigger = {
+  character: '@',
+  filter: null,
+  items: [],
+  status: 'loading',
+}
+
+export const sampleTriggers: readonly ComposerTrigger[] = [people, actions]
+
+export const textDraft = (text: string): ComposerValue => [
+  { text, type: 'text' },
+]
+
+export const mentionDraft: ComposerValue = [
+  { text: 'Ping ', type: 'text' },
+  {
+    id: 'sam',
+    kind: 'person',
+    label: 'Sam Rivera',
+    trigger: '@',
+    type: 'mention',
+  },
+]
+
+export const longDraft = Array.from(
+  { length: 12 },
+  (_, index) => `Line ${index + 1} of a draft that outgrows the input.`,
+).join('\n')
 
 export type ComposerInputName = 'contenteditable' | 'textarea'
 
-export interface ComposerControls {
+export interface ComposerStoryArgs {
+  allowEmpty?: boolean
   defaultText: string
+  defaultValue?: ComposerValue
   disabled: boolean
   input: ComposerInputName
   layout: ComposerLayout
   leading: boolean
+  onAction?: (item: ComposerItemValue, query: ComposerQuery) => void
+  onSubmit?: (value: ComposerValue) => void
   placeholder: string
   readOnly: boolean
   submitDisabled: boolean
+  submitOnEnter?: ComposerProps['submitOnEnter']
   suggestions: boolean
   tokenVariant: ComposerTokenVariant
+  triggers?: readonly ComposerTrigger[]
 }
 
-export const composerControlArgs: ComposerControls = {
+export const composerArgs: ComposerStoryArgs = {
   defaultText: '',
   disabled: false,
   input: 'contenteditable',
@@ -57,11 +110,17 @@ export const composerControlArgs: ComposerControls = {
   tokenVariant: 'default',
 }
 
-interface ComposerCallbacks {
-  onAction?: (item: ComposerItemValue, query: ComposerQuery) => void
-  onSubmit?: (value: ComposerValue) => void
-  triggers?: readonly ComposerTrigger[]
-}
+export const ComposerCanvas: Decorator = (Story) => (
+  <div className="w-96 max-w-full">
+    <Story />
+  </div>
+)
+
+export const SuggestionsCanvas: Decorator = (Story) => (
+  <div className="pt-48">
+    <Story />
+  </div>
+)
 
 export const SendButton = () => (
   <ComposerSubmit
@@ -135,14 +194,10 @@ export const renderChipToken = (token: ComposerTokenPart) => (
   />
 )
 
-interface ComposerBehavior {
-  allowEmpty?: boolean
-  submitOnEnter?: ComposerProps['submitOnEnter']
-}
-
 export const ComposedComposer = ({
   allowEmpty,
   defaultText,
+  defaultValue,
   disabled,
   input,
   layout,
@@ -156,12 +211,14 @@ export const ComposedComposer = ({
   suggestions,
   tokenVariant,
   triggers = sampleTriggers,
-}: Readonly<ComposerControls & ComposerCallbacks & ComposerBehavior>) => (
+}: Readonly<ComposerStoryArgs>) => (
   <Composer
     allowEmpty={allowEmpty}
-    defaultValue={defaultText ? textDraft(defaultText) : undefined}
+    defaultValue={
+      defaultValue ?? (defaultText ? textDraft(defaultText) : undefined)
+    }
     disabled={disabled}
-    key={`${input}:${defaultText}`}
+    key={`${input}:${defaultText}:${defaultValue ? 'value' : ''}`}
     layout={layout}
     onAction={onAction}
     onSubmit={onSubmit}
@@ -209,3 +266,35 @@ export const CustomControlComposer = () => (
     </ComposerActions>
   </Composer>
 )
+
+export const ControlledComposer = () => {
+  const [value, setValue] = useState<ComposerValue>([])
+  return (
+    <div className="flex flex-col gap-2">
+      <Composer
+        onSubmit={() => setValue([])}
+        onValueChange={setValue}
+        value={value}
+      >
+        <ComposerInput aria-label="Message" placeholder="Write a message…" />
+        <ComposerActions>
+          <ComposerActionGroup>
+            <AttachButton />
+          </ComposerActionGroup>
+          <ComposerActionGroup align="end">
+            <SendButton />
+          </ComposerActionGroup>
+        </ComposerActions>
+      </Composer>
+      <output className="text-muted-foreground text-xs">
+        {value.reduce(
+          (count, part) =>
+            count +
+            (part.type === 'text' ? part.text.length : part.label.length),
+          0,
+        )}{' '}
+        characters
+      </output>
+    </div>
+  )
+}

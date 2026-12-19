@@ -3,7 +3,6 @@ import {
   ArrowElbowDownLeftIcon,
   ArrowUpIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
 import {
   Command,
   CommandCollection,
@@ -21,28 +20,85 @@ import {
   CommandPanel,
   CommandSeparator,
   CommandShortcut,
-} from '@tc96/primitives/command'
+} from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { Kbd, KbdGroup } from '@tc96/primitives/kbd'
 import { Fragment, type ReactNode, useEffect, useState } from 'react'
-import {
-  type CommandControls,
-  type CommandEntry,
-  type CommandEntryGroup,
-  commandControlArgs,
-  commandEntries,
-  commandGroups,
-  disabledCommandValue,
-} from './command-data.ts'
 
-type CommandContentProps = Omit<CommandControls, 'dialog' | 'trigger'> & {
-  onRun?: (value: string) => void
+export interface CommandEntry {
+  label: string
+  shortcut?: string
+  value: string
 }
 
-interface ComposedCommandProps extends CommandControls {
-  defaultOpen?: boolean
+export interface CommandEntryGroup {
+  items: CommandEntry[]
+  value: string
+}
+
+export const commandGroups: CommandEntryGroup[] = [
+  {
+    items: [
+      { label: 'Calendar', value: 'calendar' },
+      { label: 'Search emoji', value: 'search-emoji' },
+      { label: 'Calculator', value: 'calculator' },
+    ],
+    value: 'Suggestions',
+  },
+  {
+    items: [
+      { label: 'Profile', shortcut: '⌘P', value: 'profile' },
+      { label: 'Billing', shortcut: '⌘B', value: 'billing' },
+      { label: 'Keyboard shortcuts', shortcut: '⌘/', value: 'shortcuts' },
+    ],
+    value: 'Settings',
+  },
+]
+
+export const commandEntries: CommandEntry[] = commandGroups.flatMap(
+  (group) => group.items,
+)
+
+export const disabledCommandValue = 'billing'
+
+export interface CommandStoryArgs {
+  defaultOpen: boolean
+  dialog: boolean
+  disabledItem: boolean
+  empty: string
+  footer: boolean
+  groups: boolean
+  label: string
   onOpenChange?: (open: boolean) => void
   onRun?: (value: string) => void
+  panel: boolean
+  placeholder: string
+  query: string
+  separators: boolean
+  shortcuts: boolean
+  trigger: string
 }
+
+export const commandArgs: CommandStoryArgs = {
+  defaultOpen: true,
+  dialog: true,
+  disabledItem: false,
+  empty: 'No results found.',
+  footer: true,
+  groups: true,
+  label: 'Command palette',
+  panel: true,
+  placeholder: 'Search for apps and commands…',
+  query: '',
+  separators: true,
+  shortcuts: true,
+  trigger: 'Open command palette',
+}
+
+type CommandContentProps = Omit<
+  CommandStoryArgs,
+  'defaultOpen' | 'dialog' | 'onOpenChange' | 'trigger'
+>
 
 export const CommandFooterHints = () => (
   <CommandFooter>
@@ -137,7 +193,7 @@ export const ComposedCommand = ({
   onOpenChange,
   trigger,
   ...content
-}: Readonly<ComposedCommandProps>) => {
+}: Readonly<CommandStoryArgs>) => {
   if (!dialog) {
     return (
       <div className="w-96 max-w-full">
@@ -158,9 +214,27 @@ export const ComposedCommand = ({
   )
 }
 
+export const InlineCommand = ({
+  disabledItem = false,
+  onRun,
+  shortcuts = true,
+}: {
+  disabledItem?: boolean
+  onRun?: (value: string) => void
+  shortcuts?: boolean
+}) => (
+  <ComposedCommand
+    {...commandArgs}
+    dialog={false}
+    disabledItem={disabledItem}
+    onRun={onRun}
+    shortcuts={shortcuts}
+  />
+)
+
 export const DetachedTriggerCommand = () => {
   const [handle] = useState(() => CommandCreateHandle())
-  const { trigger, ...content } = commandControlArgs
+  const { trigger, ...content } = commandArgs
 
   return (
     <div className="flex flex-col items-center gap-3">
@@ -191,11 +265,11 @@ interface ShortcutCommandProps {
 
 export const ShortcutCommand = ({
   defaultOpen = false,
-  empty = commandControlArgs.empty,
+  empty = commandArgs.empty,
   groups = commandGroups,
-  label = commandControlArgs.label,
+  label = commandArgs.label,
   onRun,
-  placeholder = commandControlArgs.placeholder,
+  placeholder = commandArgs.placeholder,
   trigger = 'Search',
 }: Readonly<ShortcutCommandProps>) => {
   const [open, setOpen] = useState(defaultOpen)

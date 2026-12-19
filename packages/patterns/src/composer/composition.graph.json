@@ -1,0 +1,60 @@
+{
+  "pattern": "composer",
+  "nodes": [
+    { "id": "Composer", "from": "@tc96/patterns" },
+    { "id": "ComposerInput", "from": "@tc96/patterns" },
+    { "id": "ComposerActions", "from": "@tc96/patterns" },
+    { "id": "ComposerActionGroup", "from": "@tc96/patterns" },
+    { "id": "ComposerSubmit", "from": "@tc96/patterns" },
+    { "id": "ComposerPopup", "from": "@tc96/patterns" },
+    { "id": "ComposerList", "from": "@tc96/patterns" },
+    { "id": "ComposerItem", "from": "@tc96/patterns" },
+    { "id": "ComposerToken", "from": "@tc96/patterns" },
+    { "id": "ComposerStatus", "from": "@tc96/patterns" }
+  ],
+  "edges": [
+    {
+      "parent": "Composer",
+      "child": "ComposerInput",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Composer",
+      "child": "ComposerActions",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ComposerActions",
+      "child": "ComposerActionGroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ComposerActionGroup",
+      "child": "ComposerSubmit",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Composer",
+      "child": "ComposerPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ComposerPopup",
+      "child": "ComposerList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ComposerList",
+      "child": "ComposerItem",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "patterns-composer--default"
+}

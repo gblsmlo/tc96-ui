@@ -1,0 +1,89 @@
+{
+  "pattern": "command",
+  "nodes": [
+    { "id": "Command", "from": "@tc96/patterns" },
+    { "id": "CommandDialog", "from": "@tc96/patterns" },
+    { "id": "CommandDialogTrigger", "from": "@tc96/patterns" },
+    { "id": "CommandDialogPopup", "from": "@tc96/patterns" },
+    { "id": "CommandInput", "from": "@tc96/patterns" },
+    { "id": "CommandPanel", "from": "@tc96/patterns" },
+    { "id": "CommandList", "from": "@tc96/patterns" },
+    { "id": "CommandEmpty", "from": "@tc96/patterns" },
+    { "id": "CommandGroup", "from": "@tc96/patterns" },
+    { "id": "CommandGroupLabel", "from": "@tc96/patterns" },
+    { "id": "CommandCollection", "from": "@tc96/patterns" },
+    { "id": "CommandItem", "from": "@tc96/patterns" },
+    { "id": "CommandSeparator", "from": "@tc96/patterns" },
+    { "id": "CommandShortcut", "from": "@tc96/patterns" },
+    { "id": "CommandFooter", "from": "@tc96/patterns" }
+  ],
+  "edges": [
+    {
+      "parent": "CommandDialog",
+      "child": "CommandDialogTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandDialog",
+      "child": "CommandDialogPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandDialogPopup",
+      "child": "Command",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Command",
+      "child": "CommandInput",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Command",
+      "child": "CommandPanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandPanel",
+      "child": "CommandList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandList",
+      "child": "CommandGroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CommandGroup",
+      "child": "CommandGroupLabel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandGroup",
+      "child": "CommandCollection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandItem",
+      "child": "CommandShortcut",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Command",
+      "child": "CommandFooter",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-command--default"
+}

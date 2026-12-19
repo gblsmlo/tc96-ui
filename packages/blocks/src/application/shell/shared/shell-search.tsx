@@ -19,7 +19,7 @@ import {
   CommandItem,
   CommandList,
   CommandPanel,
-} from '@tc96/primitives/command'
+} from '@tc96/patterns/command/command'
 import { Kbd, KbdGroup } from '@tc96/primitives/kbd'
 import {
   type ReactElement,

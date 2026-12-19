@@ -5,23 +5,6 @@ import {
   MegaphoneIcon,
   PhoneIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
-import { ChatConversation } from '@tc96/primitives/chat/chat-conversation'
-import { ChatDatePill } from '@tc96/primitives/chat/chat-date-pill'
-import { ChatDeliveryIndicator } from '@tc96/primitives/chat/chat-delivery-indicator'
-import { ChatMessage } from '@tc96/primitives/chat/chat-message'
-import { ChatEmptyState, ChatStatusBar } from '@tc96/primitives/chat/chat-states'
-import { useChatScroll } from '@tc96/primitives/chat/hooks/use-chat-scroll'
-import {
-  Composer,
-  ComposerActionGroup,
-  ComposerActions,
-  ComposerInput,
-  ComposerSubmit,
-  type ComposerValue,
-  getComposerText,
-} from '@tc96/primitives/composer'
-import { useMediaQuery } from '@tc96/primitives/hooks/use-media-query'
 import {
   ChatsPanel,
   ChatsPanelItem,
@@ -30,7 +13,14 @@ import {
   CollectionToolbarDescription,
   CollectionToolbarHeading,
   CollectionToolbarTitle,
+  Composer,
+  ComposerActionGroup,
+  ComposerActions,
+  ComposerInput,
+  ComposerSubmit,
+  type ComposerValue,
   FilterRadioSubmenu,
+  getComposerText,
   PersonProperty,
   RecordGroup,
   RecordGroupRow,
@@ -41,6 +31,17 @@ import {
   ViewSettingsSection,
 } from '@tc96/patterns'
 import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
+import { Button } from '@tc96/primitives/button'
+import { ChatConversation } from '@tc96/primitives/chat/chat-conversation'
+import { ChatDatePill } from '@tc96/primitives/chat/chat-date-pill'
+import { ChatDeliveryIndicator } from '@tc96/primitives/chat/chat-delivery-indicator'
+import { ChatMessage } from '@tc96/primitives/chat/chat-message'
+import {
+  ChatEmptyState,
+  ChatStatusBar,
+} from '@tc96/primitives/chat/chat-states'
+import { useChatScroll } from '@tc96/primitives/chat/hooks/use-chat-scroll'
+import { useMediaQuery } from '@tc96/primitives/hooks/use-media-query'
 import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { useId, useState } from 'react'
 import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'

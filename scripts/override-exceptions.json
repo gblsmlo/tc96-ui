@@ -180,16 +180,10 @@
     "reason": "No escuro, `bg-muted` (branco a 4%) fica mais claro que o `bg-card` e o card do conteúdo parecia afundado (1,05:1 mais escuro); o token `sidebar` do tema é mais escuro que o fundo, e o card do conteúdo volta a ficar à frente, 1,19:1 mais claro."
   },
   {
-    "file": "packages/patterns/src/chat/assistant/composition/assistant-composer/assistant-composer.tsx",
-    "component": "ComposerInput",
-    "className": "placeholder:text-muted-foreground",
-    "reason": "O placeholder do ComposerInput usa `muted-foreground` a 72% sobre o fundo do compositor e mede 3,15:1 no escuro e 3,08:1 no claro; o texto de orientação do assistente precisa de 4,5:1, e `placeholder:text-muted-foreground` com opacidade total mede 4,71:1 no escuro e 5,48:1 no claro sobre o fundo do compositor, sem mudar nenhum valor de token."
-  },
-  {
-    "file": "packages/ui/src/blocks/application/rich-text-editor/rich-text-editor-5/assistant-chat.tsx",
-    "component": "ComposerInput",
-    "className": "data-empty:before:text-muted-foreground",
-    "reason": "O placeholder do ComposerInput sem textarea é o `::before` com `muted-foreground` a 72%, que mede 3,15:1 no escuro e 3,08:1 no claro sobre o fundo do compositor; o pedido ao assistente precisa de 4,5:1, e o token inteiro mede 4,71:1 no escuro e 5,48:1 no claro, como no `AssistantComposer`, sem mudar nenhum valor de token."
+    "file": "packages/patterns/src/composer/composer.tsx",
+    "component": "ScrollArea",
+    "className": "rounded-t-[inherit]",
+    "reason": "A área de rolagem do campo herda o raio superior do compositor para o fade e a barra ficarem dentro da moldura arredondada; o raio é o do próprio compositor, não um valor novo."
   },
   {
     "file": "packages/ui/src/blocks/application/rich-text-editor/rich-text-editor-5/rich-text-editor-5.tsx",

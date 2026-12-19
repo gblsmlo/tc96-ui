@@ -1,14 +1,14 @@
 'use client'
 
 import { DotsThreeVerticalIcon, FunnelSimpleIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
 import {
   Command,
   CommandEmpty,
   CommandInput,
   CommandItem,
   CommandList,
-} from '@tc96/primitives/command'
+} from '@tc96/patterns/command/command'
+import { Button } from '@tc96/primitives/button'
 import { Group, GroupText } from '@tc96/primitives/group'
 import {
   Menu,

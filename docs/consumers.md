@@ -85,7 +85,7 @@ When an alias is missing:
 
 ## Patterns
 
-23 patterns, all imported from the `patterns` alias:
+25 patterns, all imported from the `patterns` alias:
 
 ```tsx
 import { CollectionLayoutOutlet, TextProperty } from '@tc96/patterns'
@@ -98,6 +98,8 @@ import { CollectionLayoutOutlet, TextProperty } from '@tc96/patterns'
 | `editable` | Inline editing: a value that turns into its field in place |
 | `checklist` | Items the user creates, completes, renames, reorders and deletes, with progress |
 | `checkbox-card` | A bordered card that holds a checkbox, a title and a description; the whole card toggles it |
+| `command` | A command palette: a searchable list of actions, optionally in a dialog, with groups, shortcuts and a footer of keyboard hints |
+| `composer` | A message field with a send action, optional mentions and slash commands, and a suggestions popup |
 | `record-dialog` | The dialog that creates and edits a record. Your handler returns `boolean` or `Promise<boolean>` and the dialog closes or stays open accordingly |
 | `record-preview` | A sheet on the right that previews a record, with its header actions and an optional footer |
 | `record-group` | A collapsible group of label and value rows, with optional header actions and footer |
