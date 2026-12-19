@@ -113,6 +113,28 @@ const scheduleParts = defineCollectionParts(scheduleView, {
   cells: requestParts.cells,
   records: { calendar: Chip },
 })
+
+const labelledBoardView = defineCollection({
+  ...requestView,
+  groupings: {
+    ...requestView.groupings,
+    owner: { field: 'owner', options: ['Ada', 'Lin'] },
+  },
+  labels: {
+    ...requestView.labels,
+    groupings: { owner: 'Owner', status: 'Status' },
+  },
+  layouts: { datatable: true, kanban: { groupBy: 'status' } },
+})
+const labelledBoardParts = defineCollectionParts(labelledBoardView, {
+  cells: requestParts.cells,
+  records: { kanban: () => null },
+})
+const labelledBoardProps: CollectionProps<typeof labelledBoardView> = {
+  definition: labelledBoardView,
+  parts: labelledBoardParts,
+  records: [],
+}
 const scheduleProps: CollectionProps<Schedule> = {
   calendar: { anchor: new Date(), getRecordSchedule: () => null, mode: 'week' },
   definition: scheduleView,
@@ -232,6 +254,7 @@ export {
   groupRowParts,
   kanbanOnlyParts,
   LabelledCell,
+  labelledBoardProps,
   missingCalendar,
   missingHandler,
   plainProps,

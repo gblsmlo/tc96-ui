@@ -28,6 +28,8 @@ import type {
   CollectionStateOf,
 } from './state'
 
+type CollectionRender<P> = (props: P) => ReactNode | Promise<ReactNode>
+
 export type {
   CollectionCatalogOption,
   CollectionCatalogsOf,
@@ -117,12 +119,13 @@ export interface CollectionTableGroupProps<D, TOptions = undefined>
 
 type TableLayout = 'datagrid' | 'datatable'
 
-export type CollectionCell<D, TOptions = undefined> = ComponentType<
+export type CollectionCell<D, TOptions = undefined> = CollectionRender<
   CollectionCellProps<D, TOptions>
 >
-export type CollectionRecordRenderer<D, TOptions = undefined> = ComponentType<
-  CollectionRecordProps<D, TOptions>
->
+export type CollectionRecordRenderer<
+  D,
+  TOptions = undefined,
+> = CollectionRender<CollectionRecordProps<D, TOptions>>
 export type CollectionSlot =
   | 'beforeRecords'
   | 'footer'
@@ -153,7 +156,7 @@ type BaseRecord<D, L, TOptions> = CollectionBaseOf<D> extends infer B
   ? B extends unknown
     ? L extends CollectionLayoutIds<B>
       ? L extends 'calendar'
-        ? ComponentType<CollectionCalendarRecordProps<B, TOptions>>
+        ? CollectionRender<CollectionCalendarRecordProps<B, TOptions>>
         : CollectionRecordRenderer<B, TOptions>
       : never
     : never
@@ -165,7 +168,7 @@ type BaseComponent<
   TOptions,
 > = CollectionBaseOf<D> extends infer B
   ? B extends unknown
-    ? ComponentType<
+    ? CollectionRender<
         P extends 'kanbanGroup'
           ? CollectionKanbanGroupProps<B, TOptions>
           : P extends 'tableGroup'
@@ -194,13 +197,13 @@ export type CollectionPartsInput<D, TOptions = undefined> = {
   } & { readonly [savedViewIcon: string]: CollectionIcon | undefined }
   readonly slots?: {
     readonly [S in CollectionSlot]?:
-      | ComponentType<CollectionSlotProps<D, TOptions>>
+      | CollectionRender<CollectionSlotProps<D, TOptions>>
       | BaseComponent<D, 'slot', TOptions>
   } & ('kanban' extends CollectionLayoutIds<D>
     ? {
         /** Rendered once per kanban column, in its header after the column's own controls. */
         readonly kanbanGroup?:
-          | ComponentType<CollectionKanbanGroupProps<D, TOptions>>
+          | CollectionRender<CollectionKanbanGroupProps<D, TOptions>>
           | BaseComponent<D, 'kanbanGroup', TOptions>
       }
     : { readonly kanbanGroup?: BaseComponent<D, 'kanbanGroup', TOptions> }) &
@@ -211,7 +214,7 @@ export type CollectionPartsInput<D, TOptions = undefined> = {
         : {
             /** Rendered in the group row of the table and the data grid, once per column after the one holding the group's title. */
             readonly tableGroup?:
-              | ComponentType<CollectionTableGroupProps<D, TOptions>>
+              | CollectionRender<CollectionTableGroupProps<D, TOptions>>
               | BaseComponent<D, 'tableGroup', TOptions>
           })
 } & ([CollectionLayoutIds<D> & RendererLayout] extends [never]
@@ -221,7 +224,7 @@ export type CollectionPartsInput<D, TOptions = undefined> = {
         readonly [L in CollectionLayoutIds<D> &
           RendererLayout]: L extends 'calendar'
           ?
-              | ComponentType<CollectionCalendarRecordProps<D, TOptions>>
+              | CollectionRender<CollectionCalendarRecordProps<D, TOptions>>
               | BaseRecord<D, L, TOptions>
           : CollectionRecordRenderer<D, TOptions> | BaseRecord<D, L, TOptions>
       }

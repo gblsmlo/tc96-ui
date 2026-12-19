@@ -3,13 +3,7 @@
 import type { ExpandedState } from '@tanstack/react-table'
 import { defaultDateLocale, resolveTimeZone } from '@tc96/core/helpers/date'
 import { cn } from '@tc96/utils'
-import {
-  type ComponentType,
-  type ReactNode,
-  useDeferredValue,
-  useMemo,
-  useState,
-} from 'react'
+import { type ReactNode, useDeferredValue, useMemo, useState } from 'react'
 import type { CalendarRecordRenderContext } from '../../../calendar/types'
 import {
   resolveViewSettingsIcon,
@@ -122,22 +116,24 @@ interface LooseParts<D, TOptions> {
   listHeader?: LooseListHeader | ((groupBy: string | null) => LooseListHeader)
   options?: TOptions
   records?: {
-    readonly calendar?: ComponentType<
-      CollectionCalendarRecordProps<D, TOptions>
-    >
+    readonly calendar?: (
+      props: CollectionCalendarRecordProps<D, TOptions>,
+    ) => ReactNode | Promise<ReactNode>
     readonly gallery?: CollectionRecordRenderer<D, TOptions>
     readonly kanban?: CollectionRecordRenderer<D, TOptions>
     readonly list?: CollectionRecordRenderer<D, TOptions>
   }
   slots?: {
-    readonly [S in CollectionSlot]?: ComponentType<
-      CollectionSlotProps<D, TOptions>
-    >
+    readonly [S in CollectionSlot]?: (
+      props: CollectionSlotProps<D, TOptions>,
+    ) => ReactNode | Promise<ReactNode>
   } & {
-    readonly kanbanGroup?: ComponentType<
-      CollectionKanbanGroupProps<D, TOptions>
-    >
-    readonly tableGroup?: ComponentType<CollectionTableGroupProps<D, TOptions>>
+    readonly kanbanGroup?: (
+      props: CollectionKanbanGroupProps<D, TOptions>,
+    ) => ReactNode | Promise<ReactNode>
+    readonly tableGroup?: (
+      props: CollectionTableGroupProps<D, TOptions>,
+    ) => ReactNode | Promise<ReactNode>
   }
 }
 
