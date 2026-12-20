@@ -10,6 +10,7 @@ import {
 import { spreadsheetModes } from './view-settings-data.tsx'
 import {
   PropertySubmenusLayout,
+  SectionSubmenusLayout,
   StackedModeTabsLayout,
 } from './view-settings-layouts.tsx'
 
@@ -94,6 +95,71 @@ export const FourModes: Story = {
     for (const tab of tabs) {
       await expect(tab).toHaveAttribute('data-layout', 'stacked')
     }
+    await closeMenu()
+  },
+}
+
+/** Filtrado por, Exibição and Organizado por are items; each opens a submenu of its options. */
+export const SectionSubmenus: Story = {
+  render: () => (
+    <CollectionToolbar
+      right={<SectionSubmenusLayout {...viewSettingsControlArgs} />}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', { name: 'Exibição' }),
+    )
+    const menu = within(await screen.findByRole('menu'))
+    await expect(
+      menu.getByRole('menuitem', { name: 'Filtrado por' }),
+    ).toBeVisible()
+    await expect(menu.getByRole('menuitem', { name: 'Exibição' })).toBeVisible()
+    await expect(
+      menu.getByRole('menuitem', { name: 'Organizado por' }),
+    ).toBeVisible()
+    await expect(menu.queryByRole('menuitem', { name: /^Status/ })).toBeNull()
+    await expect(
+      menu.queryByRole('menuitem', { name: /^Densidade/ }),
+    ).toBeNull()
+    await expect(
+      menu.queryByRole('menuitem', { name: /^Ordenação/ }),
+    ).toBeNull()
+
+    await userEvent.click(menu.getByRole('menuitem', { name: 'Filtrado por' }))
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: /^Status/ }),
+    )
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'A fazer' }),
+    )
+    await waitFor(() =>
+      expect(
+        within(canvasElement).getByRole('button', { name: 'Exibição (1)' }),
+      ).toBeVisible(),
+    )
+
+    await userEvent.keyboard('{Escape}')
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Exibição' }),
+    )
+    await expect(
+      await screen.findByRole('menuitem', { name: /^Densidade/ }),
+    ).toBeVisible()
+
+    await userEvent.keyboard('{Escape}')
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Organizado por' }),
+    )
+    await expect(
+      await screen.findByRole('menuitem', { name: /^Ordenação/ }),
+    ).toBeVisible()
+    await expect(
+      screen.getByRole('menuitem', { name: /^Agrupamento/ }),
+    ).toBeVisible()
+
+    await userEvent.keyboard('{Escape}')
+    await userEvent.keyboard('{Escape}')
     await closeMenu()
   },
 }
