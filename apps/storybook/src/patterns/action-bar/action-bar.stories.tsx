@@ -12,6 +12,7 @@ import {
 const meta = {
   args: {
     ...actionBarArgs,
+    movable: false,
     onAction: fn(),
     onClearSelection: fn(),
   },

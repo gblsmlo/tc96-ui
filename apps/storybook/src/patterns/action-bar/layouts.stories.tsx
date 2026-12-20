@@ -13,7 +13,6 @@ import {
   actionsWithShortcuts,
   ComposedActionBar,
   mixedNotice,
-  NarrowActionBar,
   positionKey,
 } from './action-bar-fixtures'
 
@@ -59,9 +58,9 @@ export const NoticeAboveTheBar: Story = {
   args: { notice: mixedNotice },
 }
 
-/** Turns the grip into a move handle. */
+/** Shows the move handle. */
 export const MoveHandle: Story = {
-  args: { storageKey: positionKey },
+  args: { movable: true, storageKey: positionKey },
   beforeEach: () => {
     window.localStorage.removeItem(positionKey)
     return () => window.localStorage.removeItem(positionKey)
@@ -76,10 +75,4 @@ export const NestedSubmenu: Story = {
 /** Shows group titles only inside the submenu. */
 export const GroupLabelsInTheSubmenu: Story = {
   args: { actions: actionsWithGroupLabels },
-}
-
-/** Wraps a long notice without widening the bar. */
-export const WrappingNotice: Story = {
-  args: { notice: mixedNotice },
-  render: (args) => <NarrowActionBar {...args} />,
 }
