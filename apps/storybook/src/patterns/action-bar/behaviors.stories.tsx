@@ -426,8 +426,24 @@ export const WrapsTheNoticeWithoutWideningTheBar: Story = {
   },
 }
 
+export const MovesTheBarWhenMovableWithoutAStorageKey: Story = {
+  args: { movable: true },
+  beforeEach: forgetPosition,
+  play: async ({ canvas, userEvent }) => {
+    const toolbar = canvas.getByRole('toolbar')
+    const handle = canvas.getByRole('button', { name: 'Mover barra de ações' })
+    const before = toolbar.getBoundingClientRect()
+    await dragBy(handle, -30, -20, userEvent)
+    await waitFor(() =>
+      expect(toolbar.getBoundingClientRect().left).toBe(before.left - 30),
+    )
+    await expect(toolbar.getBoundingClientRect().top).toBe(before.top - 20)
+    await expect(savedPosition()).toBeNull()
+  },
+}
+
 export const MovesTheBarOnDrag: Story = {
-  args: { storageKey: positionKey },
+  args: { movable: true, storageKey: positionKey },
   beforeEach: forgetPosition,
   play: async ({ canvas, userEvent }) => {
     const toolbar = canvas.getByRole('toolbar')
@@ -443,7 +459,7 @@ export const MovesTheBarOnDrag: Story = {
 }
 
 export const MovesTheBarWithArrowKeys: Story = {
-  args: { storageKey: positionKey },
+  args: { movable: true, storageKey: positionKey },
   beforeEach: forgetPosition,
   play: async ({ canvas, userEvent }) => {
     const toolbar = canvas.getByRole('toolbar')
@@ -459,7 +475,7 @@ export const MovesTheBarWithArrowKeys: Story = {
 }
 
 export const ResetsTheBarOnHome: Story = {
-  args: { storageKey: positionKey },
+  args: { movable: true, storageKey: positionKey },
   beforeEach: forgetPosition,
   play: async ({ canvas, userEvent }) => {
     const toolbar = canvas.getByRole('toolbar')
@@ -476,7 +492,7 @@ export const ResetsTheBarOnHome: Story = {
 }
 
 export const RestoresTheSavedPosition: Story = {
-  args: { notice: mixedNotice, storageKey: positionKey },
+  args: { movable: true, notice: mixedNotice, storageKey: positionKey },
   beforeEach: () => {
     window.localStorage.setItem(positionKey, '{"x":-24,"y":-12}')
     return () => window.localStorage.removeItem(positionKey)
@@ -488,7 +504,7 @@ export const RestoresTheSavedPosition: Story = {
 }
 
 export const ResetsTheBarOnDoubleClick: Story = {
-  args: { storageKey: positionKey },
+  args: { movable: true, storageKey: positionKey },
   beforeEach: () => {
     window.localStorage.setItem(positionKey, '{"x":-24,"y":-12}')
     return () => window.localStorage.removeItem(positionKey)
@@ -505,7 +521,7 @@ export const ResetsTheBarOnDoubleClick: Story = {
 }
 
 export const KeepsTheBarInsideTheScreen: Story = {
-  args: { storageKey: positionKey },
+  args: { movable: true, storageKey: positionKey },
   beforeEach: forgetPosition,
   play: async ({ canvas, userEvent }) => {
     const toolbar = canvas.getByRole('toolbar')

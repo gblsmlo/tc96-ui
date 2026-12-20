@@ -53,6 +53,7 @@ function writeOffset(storageKey: string, offset: ActionBarOffset) {
 }
 
 export function useMovableOffset<TRoot extends HTMLElement>(
+  movable: boolean,
   storageKey: string | undefined,
   visible: boolean,
 ) {
@@ -61,7 +62,7 @@ export function useMovableOffset<TRoot extends HTMLElement>(
   const stopDragRef = useRef<(() => void) | null>(null)
   const [offset, setOffset] = useState(restingOffset)
   const [dragging, setDragging] = useState(false)
-  const enabled = Boolean(storageKey) && visible
+  const enabled = movable && visible
 
   useIsomorphicLayoutEffect(() => {
     renderedRef.current = offset
@@ -84,13 +85,17 @@ export function useMovableOffset<TRoot extends HTMLElement>(
   const commit = useCallback(
     (next: ActionBarOffset) => {
       setOffset(next)
-      if (storageKey) writeOffset(storageKey, next)
+      if (movable && storageKey) writeOffset(storageKey, next)
     },
-    [storageKey],
+    [movable, storageKey],
   )
 
   useIsomorphicLayoutEffect(() => {
-    if (!(enabled && storageKey)) return
+    if (!enabled) {
+      setOffset(restingOffset)
+      return
+    }
+    if (!storageKey) return
     setOffset(fit(readOffset(storageKey) ?? restingOffset))
   }, [enabled, fit, storageKey])
 

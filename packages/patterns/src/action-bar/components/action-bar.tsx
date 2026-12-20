@@ -2,6 +2,7 @@
 
 import { DotsSixVerticalIcon, XIcon } from '@phosphor-icons/react'
 import { Button, type ButtonProps } from '@tc96/primitives/button'
+import { Kbd } from '@tc96/primitives/kbd'
 import {
   Menu,
   MenuGroup,
@@ -67,7 +68,13 @@ export interface ActionBarProps<TData = unknown> {
   formatSelection?: (count: number) => string
   /** Accessible name of the toolbar. */
   label?: string
-  /** Accessible name of the move handle, shown only with `storageKey`. */
+  /**
+   * Shows the move handle: dragging it or pressing the arrow keys (Shift for
+   * bigger steps) moves the bar within the screen. Home or a double click
+   * returns the bar to where the caller placed it.
+   */
+  movable?: boolean
+  /** Accessible name of the move handle, shown only with `movable`. */
   moveLabel?: string
   /** Message shown above the bar. */
   notice?: string
@@ -78,11 +85,9 @@ export interface ActionBarProps<TData = unknown> {
   /** The selected records, passed to every action. */
   selectedRows?: readonly TData[]
   /**
-   * localStorage key that turns the grip into a move handle: dragging it or
-   * pressing the arrow keys (Shift for bigger steps) moves the bar within the
-   * screen, and the position is saved under this key and restored on the next
-   * render. Home or a double click returns the bar to where the caller placed
-   * it and removes the key.
+   * localStorage key that saves the moved offset while `movable` is set. The
+   * position is restored on the next render, and the key is removed when the
+   * bar is back at rest.
    */
   storageKey?: string
 }
@@ -151,9 +156,7 @@ function SubmenuItem<TData>({
           </span>
         )}
       </span>
-      {item.shortcut ? (
-        <kbd className="ms-auto text-xs">{item.shortcut}</kbd>
-      ) : null}
+      {item.shortcut ? <Kbd className="ms-auto">{item.shortcut}</Kbd> : null}
     </MenuItem>
   )
 }
@@ -190,7 +193,7 @@ function ActionItem<TData>({
       {action.icon}
       <span>{action.label}</span>
       {action.shortcut ? (
-        <kbd className="ms-auto text-xs">{action.shortcut}</kbd>
+        <Kbd className="ms-auto">{action.shortcut}</Kbd>
       ) : null}
     </>
   )
@@ -243,6 +246,7 @@ export function ActionBar<TData = unknown>({
   clearSelectionLabel = 'Limpar seleção',
   formatSelection = selectionLabel,
   label = 'Ações dos itens selecionados',
+  movable = false,
   moveLabel = 'Mover barra de ações',
   notice,
   onClearSelection,
@@ -252,7 +256,7 @@ export function ActionBar<TData = unknown>({
 }: Readonly<ActionBarProps<TData>>): ReactNode {
   const visible = selectedCount >= 1
   const { dragging, handleProps, offset, rootRef } =
-    useMovableOffset<HTMLDivElement>(storageKey, visible)
+    useMovableOffset<HTMLDivElement>(movable, storageKey, visible)
 
   if (!visible) return null
 
@@ -280,7 +284,7 @@ export function ActionBar<TData = unknown>({
       data-slot="action-bar"
       role="toolbar"
     >
-      {storageKey ? (
+      {movable ? (
         <Button
           {...handleProps}
           aria-label={moveLabel}
@@ -298,12 +302,7 @@ export function ActionBar<TData = unknown>({
             className="text-muted-foreground"
           />
         </Button>
-      ) : (
-        <DotsSixVerticalIcon
-          aria-hidden="true"
-          className="size-4 shrink-0 text-muted-foreground"
-        />
-      )}
+      ) : null}
       <span className="shrink-0 whitespace-nowrap px-1 font-medium text-sm">
         {formatSelection(selectedCount)}
       </span>
