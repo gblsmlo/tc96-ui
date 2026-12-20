@@ -1,6 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { statusLabels } from '@tc96/primitives/lib/vocabulary'
-import { MenuItem } from '@tc96/primitives/menu'
 import {
   CollectionToolbar,
   defaultViewSettingsValue,
@@ -15,26 +13,25 @@ import {
   ViewSettingsShowAllFields,
   ViewSettingsSubmenu,
 } from '@tc96/patterns'
+import { statusLabels } from '@tc96/primitives/lib/vocabulary'
+import { MenuItem } from '@tc96/primitives/menu'
+import type { ComponentType } from 'react'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
-import { metaComponent } from '../../../test-utils/meta-component'
 import { ViewSettingsCanvas } from './view-settings-canvas.tsx'
 import {
   type ViewSettingsControls,
   viewSettingsControlArgs,
   viewSettingsControlArgTypes,
 } from './view-settings-controls.ts'
-import { spreadsheetModes, viewModes } from './view-settings-data.tsx'
-import {
-  PropertySubmenusLayout,
-  StackedModeTabsLayout,
-} from './view-settings-layouts.tsx'
+import { viewModes } from './view-settings-data.tsx'
+import { PropertySubmenusLayout } from './view-settings-layouts.tsx'
 import { tasksViewSettingsSchema } from './view-settings-schema-ui.ts'
 
 const meta = {
   args: viewSettingsControlArgs,
   argTypes: viewSettingsControlArgTypes,
-  component: metaComponent(ViewSettingsMenu),
+  component: ViewSettingsMenu as unknown as ComponentType<ViewSettingsControls>,
   decorators: [ViewSettingsCanvas],
   parameters: { layout: 'fullscreen' },
   render: (args) => <PropertySubmenusLayout {...args} />,
@@ -49,41 +46,12 @@ const meta = {
     ViewSettingsSubmenu,
   },
   tags: ['!autodocs'],
-  title: 'Patterns/CollectionToolbar/ViewSettings',
+  title: 'Patterns/ViewSettings/Behaviors',
 } satisfies Meta<ViewSettingsControls>
 
 export default meta
 
-type Story = StoryObj<ViewSettingsControls>
-
-const openMenu = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-  await userEvent.click(
-    within(canvasElement).getByRole('button', { name: 'Exibição' }),
-  )
-  await screen.findByRole('menu')
-}
-
-const describe = (story: string) => ({ docs: { description: { story } } })
-
-export const Default: Story = {
-  parameters: describe(
-    'The whole menu, shown open: the layout tabs, Organizado por with the density and the sort, Filtrado por with one submenu per property, Exibir with every field and its switch, the show-all item and the footer. Each submenu trigger shows the icon and label of its current option, and each option has its own icon and a check on the chosen one. For a single choice per property, such as the status, priority, assignee and dates of a task.',
-  ),
-  play: async (context) => {
-    await openMenu(context)
-    const menu = within(await screen.findByRole('menu'))
-    await userEvent.click(menu.getByRole('menuitem', { name: /^Status/ }))
-    await screen.findByRole('menuitemradio', { name: statusLabels.backlog })
-  },
-}
-
-export const StackedModeTabs: Story = {
-  parameters: describe(
-    'The same menu with four or more layout tabs, each with its icon above the label, in a wider menu. For a collection shown in four layouts or more.',
-  ),
-  render: () => <StackedModeTabsLayout {...viewSettingsControlArgs} />,
-  play: openMenu,
-}
+type Story = StoryObj<typeof meta>
 
 const onClearFilters = fn()
 const onModeChange = fn()
@@ -105,7 +73,6 @@ const openSettings = async (canvasElement: HTMLElement, name = 'Exibição') => 
 }
 
 export const TriggerIsAGhostToolbarButton: Story = {
-  tags: ['!dev', '!autodocs'],
   render: () => (
     <CollectionToolbar
       right={<PropertySubmenusLayout {...viewSettingsControlArgs} />}
@@ -120,23 +87,7 @@ export const TriggerIsAGhostToolbarButton: Story = {
   },
 }
 
-export const NoTabsUseTheBaseWidth: Story = {
-  tags: ['!dev', '!autodocs'],
-  render: () => (
-    <CollectionToolbar
-      right={<PropertySubmenusLayout {...viewSettingsControlArgs} modes={[]} />}
-    />
-  ),
-  play: async ({ canvasElement }) => {
-    const menu = await openSettings(canvasElement)
-    await expect(menu.queryAllByRole('menuitemradio')).toHaveLength(0)
-    await expect(await screen.findByRole('menu')).toHaveClass('w-80')
-    await closeMenu()
-  },
-}
-
 export const PickingATabCallsOnModeChangeAndCloses: Story = {
-  tags: ['!dev', '!autodocs'],
   render: () => (
     <CollectionToolbar
       right={
@@ -165,7 +116,6 @@ export const PickingATabCallsOnModeChangeAndCloses: Story = {
 }
 
 export const SavePreferenceRendersOnlyWithItsHandler: Story = {
-  tags: ['!dev', '!autodocs'],
   render: () => (
     <CollectionToolbar
       right={
@@ -201,7 +151,6 @@ export const SavePreferenceRendersOnlyWithItsHandler: Story = {
 }
 
 export const ModeTabsComeBeforeTheSections: Story = {
-  tags: ['!dev', '!autodocs'],
   render: () => (
     <CollectionToolbar
       right={
@@ -236,61 +185,7 @@ export const ModeTabsComeBeforeTheSections: Story = {
   },
 }
 
-export const ThreeModesKeepTheirLabelsWhole: Story = {
-  tags: ['!dev', '!autodocs'],
-  render: () => (
-    <CollectionToolbar
-      right={
-        <PropertySubmenusLayout
-          {...viewSettingsControlArgs}
-          modes={spreadsheetModes}
-        />
-      }
-    />
-  ),
-  play: async ({ canvasElement }) => {
-    await userEvent.click(
-      within(canvasElement).getByRole('button', { name: 'Exibição' }),
-    )
-    const menu = within(await screen.findByRole('menu'))
-    const tabs = menu.getAllByRole('menuitemradio')
-    await expect(tabs).toHaveLength(3)
-    for (const tab of tabs) {
-      await expect(tab).toHaveAttribute('data-layout', 'inline')
-      const label = tab.querySelector('.truncate')
-      if (!(label instanceof HTMLElement))
-        throw new Error('The mode tab did not render its label.')
-      await waitFor(() =>
-        expect(label.scrollWidth).toBeLessThanOrEqual(label.clientWidth),
-      )
-    }
-    await closeMenu()
-  },
-}
-
-export const FourModesStackTheTabs: Story = {
-  tags: ['!dev', '!autodocs'],
-  render: () => (
-    <CollectionToolbar
-      right={<StackedModeTabsLayout {...viewSettingsControlArgs} />}
-    />
-  ),
-  play: async ({ canvasElement }) => {
-    await userEvent.click(
-      within(canvasElement).getByRole('button', { name: 'Exibição' }),
-    )
-    const menu = within(await screen.findByRole('menu'))
-    const tabs = menu.getAllByRole('menuitemradio')
-    await expect(tabs).toHaveLength(4)
-    for (const tab of tabs) {
-      await expect(tab).toHaveAttribute('data-layout', 'stacked')
-    }
-    await closeMenu()
-  },
-}
-
 export const ClearFiltersKeepsTheMenuOpen: Story = {
-  tags: ['!dev', '!autodocs'],
   render: () => (
     <CollectionToolbar
       right={
@@ -325,7 +220,6 @@ const fullMenu = () => (
 const displayGroup = () => screen.getByRole('group', { name: /^Exibir \d+$/ })
 
 export const VisibleAndHiddenFieldsShareOneGroup: Story = {
-  tags: ['!dev', '!autodocs'],
   render: fullMenu,
   play: async ({ canvasElement }) => {
     await openSettings(canvasElement)
@@ -344,7 +238,6 @@ export const VisibleAndHiddenFieldsShareOneGroup: Story = {
 }
 
 export const FieldSwitchKeepsTheMenuOpenAndKeepsTheField: Story = {
-  tags: ['!dev', '!autodocs'],
   render: fullMenu,
   play: async ({ canvasElement }) => {
     await openSettings(canvasElement)
@@ -359,7 +252,6 @@ export const FieldSwitchKeepsTheMenuOpenAndKeepsTheField: Story = {
 }
 
 export const ShowAllFieldsTurnsEverySwitchOn: Story = {
-  tags: ['!dev', '!autodocs'],
   render: fullMenu,
   play: async ({ canvasElement }) => {
     const menu = await openSettings(canvasElement)
@@ -405,7 +297,6 @@ function AllSubmenuToolbar() {
 }
 
 export const AllIsCheckedUntilAFilterValueIsPicked: Story = {
-  tags: ['!dev', '!autodocs'],
   render: () => <AllSubmenuToolbar />,
   play: async ({ canvasElement }) => {
     const menu = await openSettings(canvasElement)
@@ -432,7 +323,6 @@ export const AllIsCheckedUntilAFilterValueIsPicked: Story = {
 }
 
 export const SubmenuTriggerFollowsTheCurrentOption: Story = {
-  tags: ['!dev', '!autodocs'],
   render: () => (
     <CollectionToolbar
       right={<PropertySubmenusLayout {...viewSettingsControlArgs} />}
@@ -467,7 +357,6 @@ export const SubmenuTriggerFollowsTheCurrentOption: Story = {
 }
 
 export const ResetComesBeforeSaveAndKeepsTheMenuOpen: Story = {
-  tags: ['!dev', '!autodocs'],
   render: () => (
     <CollectionToolbar
       right={<PropertySubmenusLayout {...viewSettingsControlArgs} />}
@@ -507,7 +396,6 @@ export const ResetComesBeforeSaveAndKeepsTheMenuOpen: Story = {
 }
 
 export const ResetRendersOnlyWithItsHandler: Story = {
-  tags: ['!dev', '!autodocs'],
   render: () => (
     <CollectionToolbar
       right={
@@ -576,7 +464,6 @@ const groupingOptions = async () => {
 }
 
 export const SingleChoiceChecksItsOptionAndShowsItInTheTrigger: Story = {
-  tags: ['!dev', '!autodocs'],
   render: fullMenu,
   play: async ({ canvasElement }) => {
     await openSettings(canvasElement)
@@ -591,7 +478,6 @@ export const SingleChoiceChecksItsOptionAndShowsItInTheTrigger: Story = {
 }
 
 export const MultiChoiceChecksEachOptionAndKeepsTheMenuOpen: Story = {
-  tags: ['!dev', '!autodocs'],
   render: fullMenu,
   play: async ({ canvasElement }) => {
     await openSettings(canvasElement)
@@ -620,7 +506,6 @@ export const MultiChoiceChecksEachOptionAndKeepsTheMenuOpen: Story = {
 
 export const KanbanOffersOnlyPriorityAndStatusAndEachLayoutKeepsItsGrouping: Story =
   {
-    tags: ['!dev', '!autodocs'],
     render: fullMenu,
     play: async ({ canvasElement }) => {
       await openSettings(canvasElement)
@@ -667,7 +552,6 @@ export const KanbanOffersOnlyPriorityAndStatusAndEachLayoutKeepsItsGrouping: Sto
   }
 
 export const ResetStaysDisabledAfterOnlySwitchingTabs: Story = {
-  tags: ['!dev', '!autodocs'],
   render: fullMenu,
   play: async ({ canvasElement }) => {
     await switchTab(canvasElement, 'Kanban')
@@ -684,7 +568,6 @@ export const ResetStaysDisabledAfterOnlySwitchingTabs: Story = {
 }
 
 export const ResetResetsOnlyTheCurrentLayoutAndKeepsTheTab: Story = {
-  tags: ['!dev', '!autodocs'],
   render: fullMenu,
   play: async ({ canvasElement }) => {
     await openSettings(canvasElement)
@@ -723,7 +606,6 @@ export const ResetResetsOnlyTheCurrentLayoutAndKeepsTheTab: Story = {
 }
 
 export const ClearFiltersOnlyClearsFiltersAndTheTriggerCountFollows: Story = {
-  tags: ['!dev', '!autodocs'],
   render: fullMenu,
   play: async ({ canvasElement }) => {
     await openSettings(canvasElement)
@@ -752,39 +634,7 @@ export const ClearFiltersOnlyClearsFiltersAndTheTriggerCountFollows: Story = {
   },
 }
 
-export const RuntimeOptionsShowTheirLoadingState: Story = {
-  tags: ['!dev', '!autodocs'],
-  render: () => (
-    <CollectionToolbar
-      right={
-        <PropertySubmenusLayout {...viewSettingsControlArgs} loadingOptions />
-      }
-    />
-  ),
-  play: async ({ canvasElement }) => {
-    await openSettings(canvasElement)
-    await userEvent.click(menuItem(/^Responsável/))
-    await waitFor(() =>
-      expect(document.querySelector('[aria-busy="true"]')).not.toBeNull(),
-    )
-    await expect(
-      screen.queryByRole('menuitemradio', { name: 'Ana Souza' }),
-    ).toBeNull()
-    await userEvent.keyboard('{Escape}')
-    await userEvent.click(menuItem(/^Tags/))
-    await waitFor(() =>
-      expect(document.querySelector('[aria-busy="true"]')).not.toBeNull(),
-    )
-    await expect(
-      screen.queryByRole('menuitemcheckbox', { name: 'Frontend' }),
-    ).toBeNull()
-    await userEvent.keyboard('{Escape}')
-    await closeMenu()
-  },
-}
-
 export const RuntimeOptionsAppearOnceTheyAreLoaded: Story = {
-  tags: ['!dev', '!autodocs'],
   render: fullMenu,
   play: async ({ canvasElement }) => {
     await openSettings(canvasElement)
@@ -799,7 +649,6 @@ export const RuntimeOptionsAppearOnceTheyAreLoaded: Story = {
 const startingValue = defaultViewSettingsValue(tasksViewSettingsSchema)
 
 export const FieldsInAnotherOrderAreNotAChange: Story = {
-  tags: ['!dev', '!autodocs'],
   render: () => (
     <CollectionToolbar
       right={

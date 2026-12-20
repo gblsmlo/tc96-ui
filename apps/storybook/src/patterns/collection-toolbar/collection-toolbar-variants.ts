@@ -1,5 +1,5 @@
-import type { ButtonProps } from '@tc96/primitives/button'
 import type { CollectionToolbarMode } from '@tc96/patterns'
+import type { ButtonProps } from '@tc96/primitives/button'
 
 export const toolbarModeNames = [
   'default',

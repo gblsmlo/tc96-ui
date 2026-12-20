@@ -6,6 +6,7 @@ import {
   UserCircleIcon,
   UserIcon,
 } from '@phosphor-icons/react'
+import type { ViewSettingsMode, ViewSettingsOption } from '@tc96/patterns'
 import {
   type PriorityLevel,
   priorityAppearance,
@@ -15,7 +16,6 @@ import {
   statusCategories,
   statusLabels,
 } from '@tc96/primitives/lib/vocabulary'
-import type { ViewSettingsMode, ViewSettingsOption } from '@tc96/patterns'
 import { PropertyMetaIcon } from '@tc96/primitives/property-meta'
 
 export type ViewLayout = 'datagrid' | 'kanban' | 'list'

@@ -9,15 +9,15 @@ import {
 import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
 import { useState } from 'react'
 import { Slot } from '../../test-utils/anatomy-slot'
-import type { CollectionToolbarControls } from './collection-toolbar-controls.ts'
-import { viewSettingsControlArgs } from './view-settings/view-settings-controls.ts'
-import { viewModes } from './view-settings/view-settings-data.tsx'
-import { PropertySubmenusLayout } from './view-settings/view-settings-layouts.tsx'
-import { viewSwitcherControlArgs } from './view-switcher/view-switcher-controls.ts'
+import { viewSettingsControlArgs } from '../view-settings/view-settings-controls.ts'
+import { viewModes } from '../view-settings/view-settings-data.tsx'
+import { PropertySubmenusLayout } from '../view-settings/view-settings-layouts.tsx'
+import { viewSwitcherControlArgs } from '../view-switcher/view-switcher-controls.ts'
 import {
   ComposedViewSwitcher,
   type ComposedViewSwitcherProps,
-} from './view-switcher/view-switcher-layouts.tsx'
+} from '../view-switcher/view-switcher-layouts.tsx'
+import type { CollectionToolbarControls } from './collection-toolbar-controls.ts'
 
 const ignore = () => undefined
 

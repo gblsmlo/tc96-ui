@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CollectionToolbar } from '@tc96/patterns'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
-import { CollectionToolbarCanvas } from '../collection-toolbar-canvas.tsx'
-import { collectionToolbarControlArgs } from '../collection-toolbar-controls.ts'
-import { ComposedToolbar } from '../collection-toolbar-layouts.tsx'
+import { CollectionToolbarCanvas } from './collection-toolbar-canvas.tsx'
+import { collectionToolbarControlArgs } from './collection-toolbar-controls.ts'
+import { ComposedToolbar } from './collection-toolbar-layouts.tsx'
 import {
   AppointmentsToolbar,
   appointmentToday,
   formatAppointmentPeriod,
   SearchFieldToolbar,
   ViewMenusToolbar,
-} from '../collection-toolbar-usages.tsx'
+} from './collection-toolbar-usages.tsx'
 
 const meta = {
   component: CollectionToolbar,
@@ -24,15 +24,11 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-const describe = (story: string) => ({ docs: { description: { story } } })
-
 const toolbarIn = (canvasElement: HTMLElement, name = 'Controles da coleção') =>
   within(within(canvasElement).getByRole('toolbar', { name }))
 
+/** A task list that shows each view menu on its own. */
 export const WithViewMenu: Story = {
-  parameters: describe(
-    `A task list that shows each view menu on its own: the title in \`left\`; in \`right\` the search first, then the filter with one submenu per property (status, priority, assignee, each option with its icon) and its count, the list, board and timeline switch, the sort and the grouping menus, and the action last.`,
-  ),
   render: () => <ViewMenusToolbar />,
   play: async ({ canvasElement }) => {
     const toolbar = toolbarIn(canvasElement, 'Controles das tarefas')
@@ -70,10 +66,8 @@ export const WithViewMenu: Story = {
   },
 }
 
+/** A contact list searched by name. */
 export const WithSearch: Story = {
-  parameters: describe(
-    `A contact list searched by name: the search field in \`left\`, the sort and type filter and the action in \`right\`.`,
-  ),
   render: () => <SearchFieldToolbar />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -87,10 +81,8 @@ export const WithSearch: Story = {
   },
 }
 
+/** The header of a task list with no saved views. */
 export const WithHeading: Story = {
-  parameters: describe(
-    `The header of a task list with no saved views: a heading with its description in \`left\`, the settings and the action in \`right\`.`,
-  ),
   render: () => (
     <ComposedToolbar
       {...collectionToolbarControlArgs}
@@ -112,10 +104,8 @@ export const WithHeading: Story = {
   },
 }
 
+/** The period controls of an agenda. */
 export const WithMenusNavigations: Story = {
-  parameters: describe(
-    `The period controls of an agenda: today, the previous and next period and the current range in \`left\`, the day, week and month switch in \`center\`, and the creation action in \`right\`.`,
-  ),
   render: () => <AppointmentsToolbar />,
   play: async ({ canvasElement }) => {
     const toolbar = toolbarIn(canvasElement, 'Controles da agenda')

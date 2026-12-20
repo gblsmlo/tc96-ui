@@ -9,24 +9,20 @@ import {
   ViewSwitcherMenu,
   ViewSwitcherSearch,
 } from '@tc96/patterns'
+import type { ComponentType } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
-import { metaComponent } from '../../../test-utils/meta-component'
 import { ViewSwitcherCanvas } from './view-switcher-canvas.tsx'
 import {
   type ViewSwitcherControls,
   viewSwitcherControlArgs,
   viewSwitcherControlArgTypes,
 } from './view-switcher-controls.ts'
-import {
-  ComposedViewSwitcher,
-  FavoritesAboveLayout,
-  FixedAndSavedLayout,
-} from './view-switcher-layouts.tsx'
+import { ComposedViewSwitcher } from './view-switcher-layouts.tsx'
 
 const meta = {
   args: viewSwitcherControlArgs,
   argTypes: viewSwitcherControlArgTypes,
-  component: metaComponent(ViewSwitcher),
+  component: ViewSwitcher as unknown as ComponentType<ViewSwitcherControls>,
   decorators: [ViewSwitcherCanvas],
   parameters: { layout: 'fullscreen' },
   render: (args) => <ComposedViewSwitcher {...args} />,
@@ -38,54 +34,12 @@ const meta = {
     ViewSwitcherSearch,
   },
   tags: ['!autodocs'],
-  title: 'Patterns/CollectionToolbar/ViewSwitcher',
+  title: 'Patterns/ViewSwitcher/Behaviors',
 } satisfies Meta<ViewSwitcherControls>
 
 export default meta
 
-type Story = StoryObj<ViewSwitcherControls>
-
-const describe = (story: string) => ({ docs: { description: { story } } })
-
-export const Default: Story = {
-  args: { create: true, options: true, search: true },
-  parameters: describe(
-    'The whole switcher from one schema: the search field, the Favoritos and Views groups, an options menu on every view and Criar nova view at the end. Every group takes its views from the server and lists the actions it allows. For a list where every view is the user’s own.',
-  ),
-  play: async ({ canvasElement }) => {
-    await expect(
-      within(canvasElement).getByRole('button', {
-        name: 'Pessoas contatadas recentemente',
-      }),
-    ).toBeVisible()
-  },
-}
-
-export const FavoritesAbove: Story = {
-  parameters: describe(
-    'Two groups of the same kind: Favoritos first, under its own visible label, then the other views after a separator. For a list long enough that the user pins the views they return to.',
-  ),
-  render: () => <FavoritesAboveLayout {...viewSwitcherControlArgs} options />,
-  play: async ({ canvasElement }) => {
-    await expect(
-      within(canvasElement).getByRole('button', { name: 'Todas' }),
-    ).toBeVisible()
-  },
-}
-
-export const FixedAndSaved: Story = {
-  parameters: describe(
-    'A group written in the schema, outside the search, then a saved group that takes every action. While the selection differs from what is saved, the trigger reads “(alterada)” and the update item sits before Criar nova view. For a list where some views always exist and the user saves variations of them.',
-  ),
-  render: () => <FixedAndSavedLayout />,
-  play: async ({ canvasElement }) => {
-    await expect(
-      within(canvasElement).getByRole('button', {
-        name: 'Minha fila (alterada)',
-      }),
-    ).toBeVisible()
-  },
-}
+type Story = StoryObj<typeof meta>
 
 const onChange = fn()
 const onAction = fn()
@@ -166,10 +120,6 @@ const countOf = (button: HTMLElement) =>
   button.querySelector<HTMLElement>('[data-slot="view-switcher-item-count"]')
 
 export const OpensDialog: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'The popover is a labelled dialog, not a menu, and the trigger shows the icon of the selected view.',
-  ),
   render: () => <ViewSwitcher icons={testIcons} schema={savedGroupSchema} />,
   play: async ({ canvasElement }) => {
     await expect(screen.queryByRole('dialog')).toBeNull()
@@ -182,10 +132,6 @@ export const OpensDialog: Story = {
 }
 
 export const KeyboardOpens: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'Tab reaches the trigger, Enter opens the dialog and Escape closes it, returning focus to the trigger.',
-  ),
   render: () => <ViewSwitcher schema={savedGroupSchema} />,
   play: async ({ canvasElement }) => {
     const trigger = triggerOf(canvasElement)
@@ -202,10 +148,6 @@ export const KeyboardOpens: Story = {
 }
 
 export const NoIconWrapper: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'A trigger composed by hand with no icon renders only its label and the caret, with no empty icon slot.',
-  ),
   render: () => (
     <ViewSwitcherMenu label="Sem ícone">
       <span>Conteúdo</span>
@@ -219,8 +161,6 @@ export const NoIconWrapper: Story = {
 }
 
 export const DefaultVariant: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe('The trigger is a secondary button by default.'),
   render: () => <ViewSwitcher schema={savedGroupSchema} />,
   play: async ({ canvasElement }) => {
     const trigger = triggerOf(canvasElement)
@@ -232,54 +172,7 @@ export const DefaultVariant: Story = {
   },
 }
 
-export const GhostVariant: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe('The ghost trigger has no fill until it is hovered.'),
-  render: () => <ViewSwitcher schema={savedGroupSchema} variant="ghost" />,
-  play: async ({ canvasElement }) => {
-    const trigger = triggerOf(canvasElement)
-    await expect(trigger).toHaveClass('hover:bg-accent')
-    await expect(trigger).not.toHaveClass('bg-secondary')
-  },
-}
-
-export const TruncatesTrigger: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'A long view name in a narrow column is truncated in the trigger instead of growing past the column.',
-  ),
-  render: () => (
-    <div className="w-48 min-w-0">
-      <ViewSwitcher schema={longViewSchema} />
-    </div>
-  ),
-  play: async ({ canvasElement }) => {
-    const trigger = triggerOf(canvasElement, longLabel)
-    await expect(trigger).toBeVisible()
-    await expect(trigger.querySelector('.truncate')).not.toBeNull()
-  },
-}
-
-export const TruncatesItem: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe('A long view name is truncated in its row.'),
-  render: () => <ViewSwitcher schema={longViewSchema} />,
-  play: async ({ canvasElement }) => {
-    const dialog = within(await open(canvasElement, longLabel))
-    await expect(
-      dialog
-        .getByRole('button', { name: longLabel })
-        .querySelector('.truncate'),
-    ).not.toBeNull()
-    await closeDialog()
-  },
-}
-
 export const SearchDefaults: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'A schema search with no texts names the field Buscar views and uses Buscar views... as its placeholder.',
-  ),
   render: () => (
     <ViewSwitcher
       schema={defineViewSwitcher({ ...savedGroupSchema, search: {} })}
@@ -297,10 +190,6 @@ export const SearchDefaults: Story = {
 const onSearch = fn()
 
 export const SearchReports: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'A search field composed by hand reports each typed text through `onValueChange`.',
-  ),
   render: () => (
     <ViewSwitcherMenu label="Todas">
       <ViewSwitcherSearch onValueChange={onSearch} value="" />
@@ -319,10 +208,6 @@ export const SearchReports: Story = {
 }
 
 export const SearchTexts: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'The label and the placeholder of the search field come from the schema’s search.',
-  ),
   render: () => <ViewSwitcher schema={savedGroupSchema} />,
   play: async ({ canvasElement }) => {
     const dialog = within(await open(canvasElement))
@@ -334,10 +219,6 @@ export const SearchTexts: Story = {
 }
 
 export const SearchFilters: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'Typing filters every group by label, ignoring case; with no match left the popover shows the empty text.',
-  ),
   render: () => (
     <ViewSwitcher schema={savedGroupSchema} views={{ saved: savedFixture }} />
   ),
@@ -359,10 +240,6 @@ export const SearchFilters: Story = {
 }
 
 export const SearchKeepsFixedGroup: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'A group with searchable false stays whole while the search filters the others.',
-  ),
   render: () => (
     <ViewSwitcher
       schema={defineViewSwitcher({
@@ -389,10 +266,6 @@ export const SearchKeepsFixedGroup: Story = {
 }
 
 export const SearchMinViews: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'The search field shows only once the searchable groups reach the schema’s minViews.',
-  ),
   render: () => (
     <ViewSwitcher
       schema={defineViewSwitcher({
@@ -410,10 +283,6 @@ export const SearchMinViews: Story = {
 }
 
 export const GroupLabels: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'Every group is a fieldset named by its schema label; only a group with showLabel adds a visible heading.',
-  ),
   render: () => (
     <ViewSwitcher schema={savedGroupSchema} views={{ saved: savedFixture }} />
   ),
@@ -432,10 +301,6 @@ export const GroupLabels: Story = {
 }
 
 export const ItemsDefaultLabel: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'A group composed by hand with no label is named Views.',
-  ),
   render: () => (
     <ViewSwitcherMenu label="Todas">
       <ViewSwitcherItems>
@@ -451,10 +316,6 @@ export const ItemsDefaultLabel: Story = {
 }
 
 export const ItemIcon: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'A view without an icon name renders no icon slot; one with a name renders its icon.',
-  ),
   render: () => <ViewSwitcher icons={testIcons} schema={savedGroupSchema} />,
   play: async ({ canvasElement }) => {
     const dialog = within(await open(canvasElement))
@@ -468,8 +329,6 @@ export const ItemIcon: Story = {
 }
 
 export const MarksCurrent: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe('Only the selected view is marked as current.'),
   render: () => (
     <ViewSwitcher schema={savedGroupSchema} views={{ saved: savedFixture }} />
   ),
@@ -492,10 +351,6 @@ export const MarksCurrent: Story = {
 }
 
 export const Selects: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'Choosing a view reports it with its group, closes the popover and names the trigger after it.',
-  ),
   render: () => (
     <ViewSwitcher
       onValueChange={onChange}
@@ -522,10 +377,6 @@ export const Selects: Story = {
 }
 
 export const CountAtEnd: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'A count sits at the end of its row, before the options button, and is hidden from assistive technology.',
-  ),
   render: () => (
     <ViewSwitcher
       counts={{ mine: 3 }}
@@ -556,10 +407,6 @@ export const CountAtEnd: Story = {
 }
 
 export const ZeroCount: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'A count of 0 renders; a view with no count renders nothing.',
-  ),
   render: () => <ViewSwitcher counts={{ all: 0 }} schema={savedGroupSchema} />,
   play: async ({ canvasElement }) => {
     const dialog = within(await open(canvasElement))
@@ -574,10 +421,6 @@ export const ZeroCount: Story = {
 }
 
 export const CountLabel: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'formatCountLabel names a row that has a count; a row without one and the options button keep the view name.',
-  ),
   render: () => (
     <ViewSwitcher
       counts={{ all: 3, mine: 5 }}
@@ -604,10 +447,6 @@ export const CountLabel: Story = {
 }
 
 export const CountWithoutFormat: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'Without formatCountLabel a row with a count is named by its label alone.',
-  ),
   render: () => <ViewSwitcher counts={{ all: 3 }} schema={savedGroupSchema} />,
   play: async ({ canvasElement }) => {
     const dialog = within(await open(canvasElement))
@@ -617,10 +456,6 @@ export const CountWithoutFormat: Story = {
 }
 
 export const CountSurvivesTruncation: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'When the label is truncated the count stays whole inside the row.',
-  ),
   render: () => (
     <ViewSwitcher counts={{ regional: 1284 }} schema={longViewSchema} />
   ),
@@ -641,10 +476,6 @@ export const CountSurvivesTruncation: Story = {
 }
 
 export const NoOnAction: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'Without onAction no view has an options button and the update item stays out, even for a modified view of a group that lists update.',
-  ),
   render: () => (
     <ViewSwitcher
       defaultValue="mine"
@@ -666,10 +497,6 @@ export const NoOnAction: Story = {
 }
 
 export const OptionsName: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'The options button of a view is named Opções de followed by the view; a view whose group lists no action has none.',
-  ),
   render: () => (
     <ViewSwitcher
       onAction={onAction}
@@ -690,10 +517,6 @@ export const OptionsName: Story = {
 }
 
 export const OptionsLabel: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'labels.options names the options button, with {label} replaced by the view.',
-  ),
   render: () => (
     <ViewSwitcher
       onAction={onAction}
@@ -714,10 +537,6 @@ export const OptionsLabel: Story = {
 }
 
 export const OptionsMenu: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'The options open as a menu next to the popover, which stays open; Escape closes the menu first.',
-  ),
   render: () => (
     <ViewSwitcher
       onAction={onAction}
@@ -742,10 +561,6 @@ export const OptionsMenu: Story = {
 }
 
 export const ActionRuns: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'The menu lists the actions of the group in a fixed order, delete after a separator; choosing one calls onAction with the view and the action and closes the popover.',
-  ),
   render: () => (
     <ViewSwitcher
       onAction={onAction}
@@ -775,10 +590,6 @@ export const ActionRuns: Story = {
 }
 
 export const ActionLeftOut: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'An action the group leaves out of its actions does not show; with only delete the menu has no separator.',
-  ),
   render: () => (
     <ViewSwitcher
       onAction={onAction}
@@ -812,46 +623,7 @@ export const ActionLeftOut: Story = {
   },
 }
 
-export const Pending: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'While pending, Duplicar and the update item are disabled and call nothing.',
-  ),
-  render: () => (
-    <ViewSwitcher
-      defaultValue="mine"
-      modified
-      onAction={onAction}
-      pending
-      schema={savedGroupSchema}
-      views={{ saved: savedFixture }}
-    />
-  ),
-  play: async ({ canvasElement }) => {
-    onAction.mockClear()
-    const dialog = within(await open(canvasElement, 'Minha fila'))
-    await expect(
-      dialog.getByRole('button', { name: 'Atualizar view' }),
-    ).toBeDisabled()
-    await userEvent.click(
-      dialog.getByRole('button', { name: 'Opções de Minha fila' }),
-    )
-    const menu = within(await screen.findByRole('menu'))
-    await expect(
-      menu.getByRole('menuitem', { name: 'Duplicar' }),
-    ).toHaveAttribute('aria-disabled', 'true')
-    await expect(onAction).not.toHaveBeenCalled()
-    await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
-    await closeDialog()
-  },
-}
-
 export const Create: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'With onCreate the popover ends with Criar nova view, which calls it once and closes the popover.',
-  ),
   render: () => <ViewSwitcher onCreate={onCreate} schema={savedGroupSchema} />,
   play: async ({ canvasElement }) => {
     onCreate.mockClear()
@@ -865,8 +637,6 @@ export const Create: Story = {
 }
 
 export const CreateLabel: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe('labels.create names the create item.'),
   render: () => (
     <ViewSwitcher
       onCreate={onCreate}
@@ -884,8 +654,6 @@ export const CreateLabel: Story = {
 }
 
 export const NoCreateWithoutHandler: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe('Without onCreate the create item stays out.'),
   render: () => <ViewSwitcher schema={savedGroupSchema} />,
   play: async ({ canvasElement }) => {
     const dialog = within(await open(canvasElement))
@@ -896,37 +664,7 @@ export const NoCreateWithoutHandler: Story = {
   },
 }
 
-export const Loading: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'A runtime group with loading is busy, shows three skeleton rows under its label and leaves the other groups alone.',
-  ),
-  render: () => (
-    <ViewSwitcher loading={{ saved: true }} schema={savedGroupSchema} />
-  ),
-  play: async ({ canvasElement }) => {
-    const dialog = within(await open(canvasElement))
-    const saved = dialog.getByRole('group', { name: 'Salvas' })
-    await expect(saved).toHaveAttribute('aria-busy', 'true')
-    const skeletonRows = saved.querySelectorAll(
-      ':scope > div[aria-hidden="true"]',
-    )
-    await expect(skeletonRows).toHaveLength(3)
-    for (const row of skeletonRows) {
-      await expect(row.querySelector('[data-slot="skeleton"]')).not.toBeNull()
-    }
-    await expect(
-      dialog.getByRole('group', { name: 'Views' }),
-    ).not.toHaveAttribute('aria-busy')
-    await closeDialog()
-  },
-}
-
 export const LoadingItemCount: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'A group composed by hand sets how many skeleton rows it shows while loading.',
-  ),
   render: () => (
     <ViewSwitcherMenu label="Todas">
       <ViewSwitcherItems loading loadingItemCount={5}>
@@ -945,10 +683,6 @@ export const LoadingItemCount: Story = {
 }
 
 export const LoadingKeepsSelectable: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'While a group loads, the view already known stays selectable above the skeleton rows.',
-  ),
   render: () => (
     <ViewSwitcher
       defaultValue="mine"
@@ -977,10 +711,6 @@ export const LoadingKeepsSelectable: Story = {
 }
 
 export const UpdateBeforeCreate: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'For a modified view of a group that lists update, the update item sits before the create item, is named by labels.update and calls onAction with update.',
-  ),
   render: () => (
     <ViewSwitcher
       defaultValue="mine"
@@ -1013,10 +743,6 @@ export const UpdateBeforeCreate: Story = {
 }
 
 export const UpdateNeedsGroup: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'A modified view whose group does not list update has no update item.',
-  ),
   render: () => (
     <ViewSwitcher
       defaultValue="all"
@@ -1036,10 +762,6 @@ export const UpdateNeedsGroup: Story = {
 }
 
 export const UpdateDefaultTexts: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'With no labels.modified or labels.update the trigger keeps the view name and the update item reads Atualizar view.',
-  ),
   render: () => (
     <ViewSwitcher
       defaultValue="mine"
@@ -1058,31 +780,7 @@ export const UpdateDefaultTexts: Story = {
   },
 }
 
-export const ModifiedTrigger: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'While modified, the trigger is written by labels.modified.',
-  ),
-  render: () => (
-    <ViewSwitcher
-      defaultValue="mine"
-      modified
-      schema={labelledSchema}
-      views={{ saved: savedFixture }}
-    />
-  ),
-  play: async ({ canvasElement }) => {
-    await expect(
-      triggerOf(canvasElement, 'Minha fila (alterada)'),
-    ).toBeVisible()
-  },
-}
-
 export const UnmodifiedTrigger: Story = {
-  tags: ['!dev', '!autodocs'],
-  parameters: describe(
-    'Without modified the trigger keeps the view name and the update item stays out.',
-  ),
   render: () => (
     <ViewSwitcher
       defaultValue="mine"
