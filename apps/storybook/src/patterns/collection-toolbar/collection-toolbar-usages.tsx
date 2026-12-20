@@ -15,19 +15,7 @@ import {
   StackIcon,
   UserIcon,
 } from '@phosphor-icons/react'
-import { Badge } from '@tc96/primitives/badge'
-import { Button } from '@tc96/primitives/button'
 import { formatDate, formatDateRange } from '@tc96/core/helpers/date'
-import { propertyIcons, propertyLabels } from '@tc96/primitives/lib/vocabulary'
-import {
-  Menu,
-  MenuItem,
-  MenuPopup,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuSeparator,
-  MenuTrigger,
-} from '@tc96/primitives/menu'
 import {
   addCalendarDays,
   type CalendarDate,
@@ -46,6 +34,18 @@ import {
   ViewSettingsSubmenu,
 } from '@tc96/patterns'
 import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
+import { Badge } from '@tc96/primitives/badge'
+import { Button } from '@tc96/primitives/button'
+import { propertyIcons, propertyLabels } from '@tc96/primitives/lib/vocabulary'
+import {
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+} from '@tc96/primitives/menu'
 import { Text } from '@tc96/primitives/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import { ToolbarButton } from '@tc96/primitives/toolbar'
@@ -57,7 +57,7 @@ import {
   type TaskAssignee,
   type TaskPriority,
   type TaskStatus,
-} from './view-settings/view-settings-data.tsx'
+} from '../view-settings/view-settings-data.tsx'
 
 const ignore = () => undefined
 

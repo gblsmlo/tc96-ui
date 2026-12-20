@@ -1,10 +1,10 @@
+import { defineViewSettings } from '@tc96/patterns'
 import {
   priorityLabels,
   propertyLabels,
   statusLabels,
   viewSettingsLabels,
 } from '@tc96/primitives/lib/vocabulary'
-import { defineViewSettings } from '@tc96/patterns'
 
 const organizeSection = {
   id: 'organize',

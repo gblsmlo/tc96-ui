@@ -11,9 +11,5 @@ export const viewSettingsControlArgs: ViewSettingsControls = {
 export const viewSettingsControlArgTypes: Partial<
   ArgTypes<ViewSettingsControls>
 > = {
-  savePreference: {
-    control: 'boolean',
-    description:
-      'Passes `onSavePreference`, which adds the save item to the footer; it stays disabled until a setting changes.',
-  },
+  savePreference: { control: 'boolean' },
 }
