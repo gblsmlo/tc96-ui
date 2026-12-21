@@ -64,7 +64,7 @@
     "ui:pack:check": "bun scripts/pack-check.ts ui",
     "ci:staged": "bun fmt --staged --no-error-on-unmatched-pattern && bun lint --no-script --staged --fix --no-error-on-unmatched-pattern",
     "ci:static": "bun run ui-registry:check && bun run boundaries:check && bun run overrides:check && bun run vocabulary:check && bun run dates:check && bun run domains:check && bun run skills:check && bun run composition:check && bun run themes:check && bun run core:check && bun run typecheck",
-    "ci:affected": "echo 'ci:affected skipped: no workspace has a unit test script and the only test script (apps/storybook) runs browser tests. CI runs the tests; locally use bun run test:scope <pattern>.'",
+    "ci:affected": "echo 'ci:affected skipped: workspace test scripts run whole packages and apps/storybook runs browser tests. CI runs the tests; locally use bun run test:scope <pattern>.'",
     "prepare": "git config core.hooksPath .githooks && lefthook install --force || true"
   },
   "devDependencies": {

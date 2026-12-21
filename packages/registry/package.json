@@ -8,5 +8,9 @@
   "dependencies": {
     "@tc96/themes": "workspace:*",
     "typescript": "6.0.3"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "bun run --cwd ../.. test:registry"
   }
 }
