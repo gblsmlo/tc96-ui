@@ -42,7 +42,7 @@ COSS has no icon frame. `IconFrame` started in the removed `packages/elements` l
 
 ```bash
 bun run typecheck && bun run storybook:typecheck
-bun run ui-registry:check && bun run lint && bun run overrides:check
+bun run ui-registry:check && bun run lint
 bun test scripts/ui-tokens.test.ts
 cd apps/storybook && bunx vitest run --project=storybook src/ui/icon-frame
 ```

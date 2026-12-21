@@ -134,7 +134,7 @@ Moving a file under `layout-shared/`, re-exporting a layout from `collection/ind
 
 ## Styling
 
-No COSS style is overridden here, so the folder has no override exception. The pattern sets layout classes only: the frame is `h-full gap-4`, the body a flex column, and the layout sits in a `relative` flex column that positions the selection bar of the list, the gallery, the kanban and the calendar. Cells, record renderers and slots are the consumer's.
+No COSS style is overridden here. The pattern sets layout classes only: the frame is `h-full gap-4`, the body a flex column, and the layout sits in a `relative` flex column that positions the selection bar of the list, the gallery, the kanban and the calendar. Cells, record renderers and slots are the consumer's.
 
 | Attribute | Where |
 | --- | --- |
@@ -160,7 +160,7 @@ bun run test:scope collection          # format, lint, bun test, overrides and t
 bun run test:scope collection --deps   # adds the plays of the six layouts the outlet mounts
 bun test --isolate packages/patterns/src/collection
 bun fmt --check packages/patterns/src/collection && bun lint --no-script packages/patterns/src/collection
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection
 ```
 

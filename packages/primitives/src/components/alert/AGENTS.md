@@ -38,14 +38,14 @@ The parts come from COSS and are owned by this repo (ADR 0008): every change to 
 
 - `data-slot`: `alert`, `alert-title`, `alert-description`, `alert-action`. `AlertTitle`, `AlertDescription` and `AlertAction` place themselves against `svg` and `[data-slot=alert-*]` siblings, so a replacement element keeps the slot.
 - `alertVariants` is not exported.
-- A pattern that changes the radius, border or shadow of an `Alert` needs an entry in `scripts/override-exceptions.json`.
+- A pattern that changes the radius, border or shadow of an `Alert` is an override, reviewed by hand.
 - Contrast is fixed in the theme, never in `alert.tsx`; the rule and its ratios are in `ACCESSIBILITY.md`.
 
 ## Verify
 
 ```bash
 bun run typecheck && bun run storybook:typecheck
-bun run ui-registry:check && bun run lint && bun run overrides:check
+bun run ui-registry:check && bun run lint
 bun test scripts/ui-tokens.test.ts   # TOKENS.md against the class strings
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/primitives/alert
 ```

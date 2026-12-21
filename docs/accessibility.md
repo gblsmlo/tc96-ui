@@ -22,7 +22,7 @@ A validação de acessibilidade é das camadas 4 a 7. Nenhum script local de gat
 - Contraste mínimo da WCAG 2.2: texto 4,5:1 (1.4.3); ícone, anel de foco e componente de interface 3:1 (1.4.11). Borda decorativa, que não identifica componente nem é objeto gráfico, não tem limite.
 - Todo par vale no claro e no escuro, no preset `Default` do tema do exemplo.
 - Contraste se corrige sem mudar valor de token: os valores de `:root` e `.dark` do tema ficam como estão, e `packages/ui` não é editado por contraste. Um par que falha é um elemento sobre uma superfície para a qual seus tokens não foram feitos, então a correção fica onde ele encontra a superfície:
-  - Num ponto: o elemento usa o foreground da superfície onde está, com opacidade quando precisa de tom (`bg-primary-foreground/16 text-primary-foreground` na dica do `RecordDialog`). Num componente do COSS isso é sobrescrita e entra em `scripts/override-exceptions.json`.
+  - Num ponto: o elemento usa o foreground da superfície onde está, com opacidade quando precisa de tom (`bg-primary-foreground/16 text-primary-foreground` na dica do `RecordDialog`). Num componente do COSS isso é sobrescrita.
   - Global, quando um componente do COSS falha onde quer que apareça: uma regra no `styles.css` do exemplo restrita ao `data-slot` do componente (`[data-slot="switch"] { --input: var(--switch-track); }`), registrada como nota para o consumidor.
 - Nada só no hover: toda affordance que aparece no hover também aparece no foco (`group-focus-within`, `focus-visible`) e em `pointer-coarse`, porque `hover:` não dispara em toque.
 - Cor só de token semântico; cor crua (`bg-yellow-*`, `#c65c50`, `text-amber-500`) ignora o tema do consumidor.
@@ -157,7 +157,7 @@ O texto de erro, de alerta e do `Badge` usa `destructive-foreground`, acima de 4
 
 ### `RecordDialog`
 
-Com `submitOnModEnter`, o botão de enviar mostra um `Kbd` (`⌘ ↵` ou `Ctrl ↵`) sobre `bg-primary`. O `Kbd` do COSS pinta `bg-muted text-muted-foreground`, par feito para `background` e `muted`; sobre `primary` a dica usa `bg-primary-foreground/16 text-primary-foreground` (`record-dialog-submit-hint`, com exceção em `scripts/override-exceptions.json`). Medido com o botão em foco na antiga story `Failed Submit`; hoje o axe confere a dica em `Patterns/RecordDialog`, `ModEnter`, nos dois temas; o hover é `bg-primary/90` sobre `popover`:
+Com `submitOnModEnter`, o botão de enviar mostra um `Kbd` (`⌘ ↵` ou `Ctrl ↵`) sobre `bg-primary`. O `Kbd` do COSS pinta `bg-muted text-muted-foreground`, par feito para `background` e `muted`; sobre `primary` a dica usa `bg-primary-foreground/16 text-primary-foreground` (`record-dialog-submit-hint`). Medido com o botão em foco na antiga story `Failed Submit`; hoje o axe confere a dica em `Patterns/RecordDialog`, `ModEnter`, nos dois temas; o hover é `bg-primary/90` sobre `popover`:
 
 | Par | Com o par do COSS | Atual |
 | --- | --- | --- |
@@ -256,7 +256,7 @@ O placeholder de uma propriedade vazia (`data-empty="true"`, como "Não informad
 
 ### Abas do `RecordPreviewView`
 
-As abas do `RecordPreviewView` passaram a ser um `SegmentedControl` (dono, 2026-12-06). O texto das abas inativas, `text-muted-foreground/96` do COSS sobre o `bg-muted` do controle dentro do sheet, media 4,31:1 no escuro (`#8f8985` sobre `#292725`, axe em `Blocks/Application/Record Preview/RecordPreview2`, story `Task`, texto de 14 px), abaixo de 4,5:1. Seguindo a decisão do placeholder acima, as abas usam `text-foreground` (exceção em `scripts/override-exceptions.json`); o axe passa nos dois temas. A aba ativa continua marcada pelo indicador `background`/`input`.
+As abas do `RecordPreviewView` passaram a ser um `SegmentedControl` (dono, 2026-12-06). O texto das abas inativas, `text-muted-foreground/96` do COSS sobre o `bg-muted` do controle dentro do sheet, media 4,31:1 no escuro (`#8f8985` sobre `#292725`, axe em `Blocks/Application/Record Preview/RecordPreview2`, story `Task`, texto de 14 px), abaixo de 4,5:1. Seguindo a decisão do placeholder acima, as abas usam `text-foreground`; o axe passa nos dois temas. A aba ativa continua marcada pelo indicador `background`/`input`.
 
 ### `PropertySurface` `plain` interativa
 
@@ -324,11 +324,11 @@ Story de documentos: Medido sobre `bg-card`, `foreground` fica em 15,20:1 no cla
 
 ### App Shells
 
-Contraste (medido em 2026-10-21, `AppShell1/Default`): item ativo 13,3:1 (claro) e 16,03:1 (escuro); item comum, rótulo de grupo e contador 4,58:1 e 18,11:1; página atual do breadcrumb 14,52:1 e 16,03:1; link do breadcrumb 5,48:1 e 5,34:1. As iniciais do avatar no menu da conta herdavam o `sidebar-foreground` sobre o `bg-border` do fallback e mediam 3,83:1 no claro; o `AvatarFallback` recebe `text-foreground`, o par que ele tem no resto do app, e passa a 12,15:1 e 16,22:1. Desde 2026-11-22 o `AvatarFallback` vem de `@tc96/primitives/avatar`, e a exceção está em `scripts/override-exceptions.json` (o mesmo vale para `person-option-content.tsx`). O quadro do logo do workspace usa `bg-sidebar-primary text-sidebar-primary-foreground`, o par do sidebar, porque o `bg-muted` do `IconFrame` sumia sobre o `bg-sidebar` no escuro.
+Contraste (medido em 2026-10-21, `AppShell1/Default`): item ativo 13,3:1 (claro) e 16,03:1 (escuro); item comum, rótulo de grupo e contador 4,58:1 e 18,11:1; página atual do breadcrumb 14,52:1 e 16,03:1; link do breadcrumb 5,48:1 e 5,34:1. As iniciais do avatar no menu da conta herdavam o `sidebar-foreground` sobre o `bg-border` do fallback e mediam 3,83:1 no claro; o `AvatarFallback` recebe `text-foreground`, o par que ele tem no resto do app, e passa a 12,15:1 e 16,22:1. Desde 2026-11-22 o `AvatarFallback` vem de `@tc96/primitives/avatar` (o mesmo vale para `person-option-content.tsx`). O quadro do logo do workspace usa `bg-sidebar-primary text-sidebar-primary-foreground`, o par do sidebar, porque o `bg-muted` do `IconFrame` sumia sobre o `bg-sidebar` no escuro.
 
 Nível de settings: contraste medido em 2026-11-02 (`AppShell1/Settings`, tema `Twincan`): texto e ícone de "Voltar ao app" sobre `sidebar` 4,58:1 (claro) e 18,11:1 (escuro), o mesmo par do item comum.
 
-Badge no subitem: O badge do COSS troca de cor pelo `peer-*/menu-button`, que não alcança um filho do botão, e ficava em `sidebar-foreground` sobre o `sidebar-accent` do subitem ativo: 4,22:1 no claro (16,04:1 no escuro). Com `text-current`, registrado em `scripts/override-exceptions.json`, o badge herda a cor do botão, como o de primeiro nível: 13,33:1 (claro) e 16,04:1 (escuro) no ativo, e 4,6:1 e 18,11:1 no subitem comum (medido em `AppShell1/SubItemBadge`, tema `Default`).
+Badge no subitem: O badge do COSS troca de cor pelo `peer-*/menu-button`, que não alcança um filho do botão, e ficava em `sidebar-foreground` sobre o `sidebar-accent` do subitem ativo: 4,22:1 no claro (16,04:1 no escuro). Com `text-current`, o badge herda a cor do botão, como o de primeiro nível: 13,33:1 (claro) e 16,04:1 (escuro) no ativo, e 4,6:1 e 18,11:1 no subitem comum (medido em `AppShell1/SubItemBadge`, tema `Default`).
 
 ### Flow Inspector, `Alert` e `Toast` do COSS
 
@@ -349,7 +349,7 @@ Contraste (medido em 2026-10-23, tema `Default`, cores do Tailwind 4.3.3 em sRGB
 | Ícone do `Alert` `warning` com `--warning`, antes | 1,99:1 | 7,66:1 |
 | Ícone do `Alert` `warning` com `--warning-foreground`, depois | 4,70:1 | 9,58:1 |
 
-O ícone do `Alert` `warning` do COSS usa `--warning`, que no claro não chega a 3:1; o inspector aplica `[&>svg]:text-warning-foreground` no `Alert`. `overrides:check` só acompanha borda, raio e sombra, e rejeitou uma exceção de cor como sem uso, então a classe não entra em `scripts/override-exceptions.json`. Nenhum valor de token mudou, e o axe das oito stories passa no claro e no escuro.
+O ícone do `Alert` `warning` do COSS usa `--warning`, que no claro não chega a 3:1; o inspector aplica `[&>svg]:text-warning-foreground` no `Alert`. Nenhum valor de token mudou, e o axe das oito stories passa no claro e no escuro.
 
 As decisões e as medidas do `Alert` em `Primitives/Alert`, com a regra do `styles.css` do exemplo que redefine `--success` como `--success-foreground` e `--warning` como `--warning-foreground` em `[data-slot="alert"]`, ficam em `packages/primitives/src/components/alert/ACCESSIBILITY.md`. Nota para o consumidor: sem essa regra no tema dele, os ícones de `success` e `warning` voltam a reprovar no claro, e por isso o inspector mantém a própria classe.
 
@@ -417,7 +417,7 @@ Auditoria de contraste (2026-10-23, medida no Storybook com o tema `Twincan`; te
 | placeholder do compositor antes (`muted-foreground/72`, COSS) | 3,08 | 3,15 |
 | placeholder do compositor depois (`placeholder:text-muted-foreground`) | 5,48 | 4,71 |
 
-O placeholder é o único par que falhava: o texto de orientação do compositor precisa de 4,5:1, e o ajuste entrou onde o elemento encontra a superfície, como exceção registrada, sem tocar `packages/ui`. O axe passa nos dois temas (`bunx vitest run --project=storybook --project=storybook-dark src/patterns/chat/assistant`). A posição flutuante sobre um canvas real só se prova no viewport (T5).
+O placeholder é o único par que falhava: o texto de orientação do compositor precisa de 4,5:1, e o ajuste entrou onde o elemento encontra a superfície, como sobrescrita, sem tocar `packages/ui`. O axe passa nos dois temas (`bunx vitest run --project=storybook --project=storybook-dark src/patterns/chat/assistant`). A posição flutuante sobre um canvas real só se prova no viewport (T5).
 
 ### Texto em `muted-foreground/72` (SegmentedControl, Tabs, Calendar, SelectButton, CommandShortcut)
 

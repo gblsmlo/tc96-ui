@@ -33,14 +33,13 @@ Import direction: `composition/state-guard/` â†’ `composition/state-surface/` â†
 | `data-slot="state-guard-loading"` | the loading block of `StateGuard` |
 
 - `error` and `permission` pass `color` from `STATE_SURFACE_ICON_COLORS` (`var(--destructive)`), so `IconFrame` sets the icon color and a 6% tint inline and no bg class is added. The other kinds pass no `color` and use `bg-muted/60` through `className` with the default `text-foreground`. Do not add a bg class to the colored kinds: the inline background wins.
-- No class overrides a COSS border, radius or typography; `scripts/override-exceptions.json` has no entry for this pattern.
 
 ## Verify
 
 ```bash
 bun test --isolate packages/patterns/src/surfaces/state
 bun fmt --check packages/patterns/src/surfaces/state && bun lint --no-script packages/patterns/src/surfaces/state
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/surfaces/state
 ```
 

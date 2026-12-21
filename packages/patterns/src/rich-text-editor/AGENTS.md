@@ -86,14 +86,13 @@ Copy: default labels are pt-BR props; the date block writes the `date` format of
 - The drag handle wrapper is `opacity-0` and shows with `group-hover/block:opacity-100`, `focus-within:opacity-100` and `pointer-coarse:opacity-100`, because `hover:` does not fire on touch.
 - `renderPlaceholder` overrides Slate's inline `opacity: 0.333` with `opacity: 1`, so the placeholder renders at `text-muted-foreground`: composited, it measured 1.60:1 (light) and 1.69:1 (dark) on the dialog popup, and 5.73:1 and 5.07:1 after. The ratios are in `docs/accessibility.md`, under Registros de contraste (`RichTextEditor`); the `Default` story of `Stories` and `PlaceholderKeepsFullOpacity` of `Behavior` leave the editor empty so axe checks the pair.
 - The caret is the focus indicator: the editable and the title field carry `outline-none`, and the title's `h1` draws no focus background, removed by the owner on 2026-10-09.
-- `scripts/override-exceptions.json` has no entry for this pattern.
 
 ## Verify
 
 ```bash
 bun test --isolate packages/patterns/src/rich-text-editor
 bun fmt --check packages/patterns/src/rich-text-editor && bun lint --no-script packages/patterns/src/rich-text-editor
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/rich-text-editor
 ```
 

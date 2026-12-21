@@ -35,7 +35,7 @@ Import direction: `composition/` → `hooks/`, `lib/` and `core.ts`. The pattern
 | `data-variant` | the root, `plain` or `badge` |
 | `data-slot="record-properties-pending"` | the skeleton `output` of a loading value |
 
-- The descendant selectors on `record-group-row-label` override a pattern class, not a COSS one, so `scripts/override-exceptions.json` has no entry.
+- The descendant selectors on `record-group-row-label` override a pattern class, not a COSS one.
 
 ## Verify
 

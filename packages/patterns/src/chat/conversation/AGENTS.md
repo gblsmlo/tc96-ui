@@ -19,12 +19,12 @@ Import direction: the parts import each other by relative path and the COSS prim
 - `packages/patterns/src/index.ts` re-exports `chat/conversation/index`, so `@tc96/patterns`, `@tc96/ui/web/patterns` and `@tc96/ui/web` export every part.
 - `chat/assistant` and the blocks `ai-chat-1` and `rich-text-editor-5` import the parts by file path; their registry items ship the files they reach.
 - `packages/registry/src/manifest.ts` lists the folder for the registry item `chat-conversation`; `manifest.test.ts` asserts what it ships.
-- `scripts/override-exceptions.json` documents the COSS `rounded-full` controls and the `bg-popover` empty-state media of these files.
+- These files override COSS with `rounded-full` controls and `bg-popover` empty-state media.
 
 ## Verify
 
 ```bash
-bun run typecheck && bun run lint && bun run overrides:check && bun run composition:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 bun test --isolate packages/registry/src
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/chat/conversation
 ```

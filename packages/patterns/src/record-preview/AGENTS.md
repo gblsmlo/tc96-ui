@@ -64,14 +64,14 @@ Schema:
 | `data-slot="record-preview-decisions"` | the `RecordPreviewDecisions` `fieldset`; the consumer can replace it |
 
 - `data-slot` names on the popup, panel, footer and title are left to COSS (`sheet-popup`, `sheet-panel`, `sheet-footer`, `sheet-title`).
-- The tab items take `text-foreground` over the COSS `text-muted-foreground/96`, registered in `scripts/override-exceptions.json` (4.31:1 in dark inside the sheet). No other class overrides COSS.
+- The tab items take `text-foreground` over the COSS `text-muted-foreground/96` (4.31:1 in dark inside the sheet). No other class overrides COSS.
 - Colors come from theme tokens. Measured contrast is in `docs/accessibility.md`.
 
 ## Verify
 
 ```bash
 bun fmt --check packages/patterns/src/record-preview && bun lint --no-script packages/patterns/src/record-preview
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 bun test packages/patterns/src/record-preview
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-preview
 ```

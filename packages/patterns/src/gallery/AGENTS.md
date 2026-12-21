@@ -38,7 +38,7 @@ Import direction: `components/` → `layout-shared/lib/skeleton-keys.ts` and `la
 
 ```bash
 bun fmt --check packages/patterns/src/gallery && bun lint --no-script packages/patterns/src/gallery
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/gallery
 bun scripts/bench/gallery.bench.ts --compare scripts/bench/results/gallery.base.json --gate
 ```

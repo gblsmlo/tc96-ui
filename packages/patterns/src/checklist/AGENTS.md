@@ -92,13 +92,12 @@ State lives in `data-*` attributes and is styled by their variants, never by a p
 - Design axes are `cva` variants in `lib/variants.ts`: `density` on the row, the checkbox hit area and the draft input; `variant` on the section padding (`ChecklistGroup` takes only the shared root classes, `CHECKLIST_ROOT_CLASSNAME`), the plain list layout (`flex flex-col gap-0.5`; the card frame is `Card`), the item radius and the drag handle placement; `status` on the due date. Every class is a complete string, so the Tailwind scanner always sees it.
 - `cn` appears only on the root (the `section` of `Checklist` or the `div` of `ChecklistGroup`), where the consumer's `className` enters.
 - Colors only from theme tokens (`text-destructive-foreground`, `text-warning-foreground`, `text-muted-foreground`, `bg-primary`, `bg-muted`); `Card` supplies `bg-card` and the frame; no palette colors.
-- `scripts/override-exceptions.json` has no entry for this pattern.
 
 ## Verify
 
 ```bash
 bun fmt --check packages/patterns/src/checklist && bun lint --no-script packages/patterns/src/checklist
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 bun test packages/patterns/src/checklist
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/checklist/ src/patterns/checklist-group/
 ```

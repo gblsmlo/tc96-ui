@@ -29,7 +29,7 @@ Import direction: `components/` → `hooks/` → `lib/` → `types/`. Nothing he
 
 ## Styling
 
-No CSS and no override exception. The `data-slot` of each table part comes from the layout that renders it.
+No CSS. The `data-slot` of each table part comes from the layout that renders it.
 
 ## Verify
 
