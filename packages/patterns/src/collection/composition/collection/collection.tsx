@@ -4,7 +4,7 @@ import type { ExpandedState } from '@tanstack/react-table'
 import { defaultDateLocale, resolveTimeZone } from '@tc96/core/helpers/date'
 import { cn } from '@tc96/utils'
 import { type ReactNode, useDeferredValue, useMemo, useState } from 'react'
-import type { CalendarRecordRenderContext } from '../../../calendar/types'
+import type { CalendarRecordRenderContext } from '../../../calendar-view/types'
 import {
   resolveViewSettingsIcon,
   type ViewSettingsIconMap,

@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from 'react'
-import type { CalendarRecordRenderContext } from '../../calendar/types'
+import type { CalendarRecordRenderContext } from '../../calendar-view/types'
 import type { ListViewHeaderSelectProps } from '../../list-view/components/list-view-header'
 import type { CollectionCalendarViewProps } from '../composition/collection-layout-outlet'
 import type { CollectionBaseOf, CollectionLabelsOf } from './checks'

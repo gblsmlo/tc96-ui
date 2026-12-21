@@ -23,15 +23,15 @@ import {
 } from './bench-harness'
 
 const { EventChip, EventChipTitle, CalendarView } = await import(
-  '../../packages/patterns/src/calendar'
+  '../../packages/patterns/src/calendar-view'
 )
 
 type Reschedule =
-  import('../../packages/patterns/src/calendar').CalendarRecordReschedule<Item>
+  import('../../packages/patterns/src/calendar-view').CalendarRecordReschedule<Item>
 type Schedule =
-  import('../../packages/patterns/src/calendar').CalendarRecordSchedule
+  import('../../packages/patterns/src/calendar-view').CalendarRecordSchedule
 type RenderContext =
-  import('../../packages/patterns/src/calendar').CalendarRecordRenderContext
+  import('../../packages/patterns/src/calendar-view').CalendarRecordRenderContext
 
 type Mode = 'month' | 'week'
 

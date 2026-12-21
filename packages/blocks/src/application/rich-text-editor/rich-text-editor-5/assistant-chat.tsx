@@ -15,6 +15,11 @@ import {
   UserCircleIcon,
   XIcon,
 } from '@phosphor-icons/react'
+import { ChatConversation } from '@tc96/patterns/chat/conversation/chat-conversation'
+import { ChatMessage } from '@tc96/patterns/chat/conversation/chat-message'
+import { ChatEmptyState } from '@tc96/patterns/chat/conversation/chat-states'
+import { ChatTypingIndicator } from '@tc96/patterns/chat/conversation/chat-typing-indicator'
+import { useChatScroll } from '@tc96/patterns/chat/conversation/hooks/use-chat-scroll'
 import {
   Composer,
   ComposerActionGroup,
@@ -32,11 +37,6 @@ import {
 import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
-import { ChatConversation } from '@tc96/primitives/chat/chat-conversation'
-import { ChatMessage } from '@tc96/primitives/chat/chat-message'
-import { ChatEmptyState } from '@tc96/primitives/chat/chat-states'
-import { ChatTypingIndicator } from '@tc96/primitives/chat/chat-typing-indicator'
-import { useChatScroll } from '@tc96/primitives/chat/hooks/use-chat-scroll'
 import { cn } from '@tc96/utils'
 import {
   type ReactElement,

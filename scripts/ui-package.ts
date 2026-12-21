@@ -23,7 +23,7 @@ export const cssEntries = {
 
 /**
  * One web primitive per ui manifest item, named after it. An item made of
- * several modules without an index (chat) ships one entry per module.
+ * several modules without an index ships one entry per module.
  */
 export function primitiveEntries(): Record<string, string> {
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as UiManifest
@@ -59,11 +59,30 @@ export function patternEntries(): Record<string, string> {
   return entries
 }
 
+/** The import specifier of a primitive entry's source, as the workspace resolves it. */
+export function primitiveSpecifier(source: string) {
+  const path = source
+    .replace(/^packages\/primitives\/src\/(components\/)?/, '')
+    .replace(/(\/index)?\.tsx?$/, '')
+  return `@tc96/primitives/${path}`
+}
+
+export const webBarrelPath = `${uiPackageRoot}/src/web/index.ts`
+
+/** What the `web` entry re-exports: every web primitive and the patterns aggregate. */
+export function webBarrelModules() {
+  return [
+    '@tc96/patterns',
+    ...Object.values(primitiveEntries()).map(primitiveSpecifier).sort(),
+  ]
+}
+
 /** Every JS entry of the package: output path without extension to its source. */
 export function uiEntries(): Record<string, string> {
   return {
     'tokens/index': `${uiPackageRoot}/src/tokens/index.ts`,
     'core/index': `${uiPackageRoot}/src/core/index.ts`,
+    'web/index': webBarrelPath,
     ...primitiveEntries(),
     ...patternEntries(),
   }

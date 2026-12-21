@@ -106,6 +106,7 @@ Feito em 2026-12-21, por delegação do dono (D10, D12 e D13 no ADR):
 - INV-4: `bun run test:consumer:package`, no job `package` do `tooling.yml`; `bun run ui:pack:check` confere a lista do tarball; `public-api:check` confere as chaves de `exports` contra `docs/architecture/ui-package-exports.json` (o job `static` roda `ui:build` antes).
 - INV-1 e INV-3 cobrem `packages/ui/src/core` (`boundaries:check`, camadas `package-core` e `package-tokens`; `core:check`).
 - Falta do gate: a primeira publicação, que depende do `bun run ui:version` e de disparar o `publish-ui.yml`.
+- Em 2026-12-21, decisão do dono (D14 no ADR): entrada agregada `@tc96/ui/web` (`packages/ui/src/web/index.ts`, sem nome repetido entre módulos, conferido no `ui:build` e em `scripts/ui-barrel.test.ts`; `test:consumer:package` mede o tree-shaking); o Chat do COSS passou de `packages/primitives/src/components/chat` para o pattern `packages/patterns/src/chat/conversation` (item `chat-conversation` do registry, no lugar do item de ui `chat`); o pattern `calendar` passou a `calendar-view`.
 
 ### Fase 4 — Consumidores e CLI no modelo de pacote
 

@@ -5,7 +5,7 @@ import {
   EventChipOpenTrigger,
   EventChipTime,
   EventChipTitle,
-} from '@tc96/patterns/calendar/composition/event-chip/event-chip'
+} from '@tc96/patterns/calendar-view/composition/event-chip/event-chip'
 import type {
   CollectionCalendarRecordProps,
   CollectionRecordProps,

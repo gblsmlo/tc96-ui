@@ -9,8 +9,6 @@
     "./icon-frame": "./src/components/icon-frame/index.ts",
     "./menu": "./src/components/menu/index.ts",
     "./text": "./src/components/text/index.ts",
-    "./chat/hooks/*": "./src/components/chat/hooks/*.ts",
-    "./chat/lib/*": "./src/components/chat/lib/*.ts",
     "./*": "./src/components/*.tsx",
     "./hooks/*": "./src/hooks/*.ts",
     "./lib/*": "./src/lib/*.ts"
@@ -20,8 +18,7 @@
     "@phosphor-icons/react": "2.1.10",
     "@tc96/core": "workspace:*",
     "@tc96/utils": "workspace:*",
-    "class-variance-authority": "0.7.1",
-    "motion": "14.0.0"
+    "class-variance-authority": "0.7.1"
   },
   "peerDependencies": {
     "@base-ui/react": "1.8.0",

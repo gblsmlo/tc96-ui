@@ -14,8 +14,8 @@ import {
   ViewSettings,
   ViewSettingsSection,
 } from '@tc96/patterns'
+import { ChatEmptyState } from '@tc96/patterns/chat/conversation/chat-states'
 import { Button } from '@tc96/primitives/button'
-import { ChatEmptyState } from '@tc96/primitives/chat/chat-states'
 import {
   MenuRadioGroup,
   MenuRadioItem,

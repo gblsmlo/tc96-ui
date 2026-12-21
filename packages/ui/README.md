@@ -15,8 +15,9 @@ Every import names its platform; there is no root entry.
 | `@tc96/ui/tokens` | `tokens` (every preset keyed by name), `presetTokens`, `defaultPresetName` |
 | `@tc96/ui/tokens.css` | every preset as CSS variables; the default preset also on `:root` and `.dark` |
 | `@tc96/ui/core` | prop contracts, vocabulary and date, number and text helpers; no DOM, no React |
-| `@tc96/ui/web/primitives/<name>` | one primitive, such as `button`, `dialog` or `chat/chat-bubble` |
-| `@tc96/ui/web/patterns` | every pattern; `@tc96/ui/web/patterns/<name>` imports one |
+| `@tc96/ui/web` | every web primitive and every pattern, such as `import { Button, CalendarView } from '@tc96/ui/web'`; bundlers keep only what the app imports |
+| `@tc96/ui/web/primitives/<name>` | one primitive, such as `button` or `dialog` |
+| `@tc96/ui/web/patterns` | every pattern; `@tc96/ui/web/patterns/<name>` imports one, such as `calendar-view` or `chat/conversation` |
 | `@tc96/ui/web/styles.css` | precompiled CSS for apps without Tailwind, with the default preset |
 | `@tc96/ui/web/theme.css` | for apps that run Tailwind v4: theme, variants and the package sources |
 

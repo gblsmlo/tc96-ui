@@ -9,7 +9,7 @@ import {
   useDeferredValue,
   useMemo,
 } from 'react'
-import type { CalendarViewProps } from '../../calendar/composition/calendar-view/calendar-view'
+import type { CalendarViewProps } from '../../calendar-view/composition/calendar-view/calendar-view'
 import type { DataGridProps } from '../../data-grid/components/data-grid'
 import type { DataTableProps } from '../../data-table/data-table'
 import type { GalleryViewProps } from '../../gallery/components/gallery-view'
@@ -42,7 +42,7 @@ function lazyLayout<TComponent>(load: () => Promise<TComponent>): TComponent {
 }
 
 const CalendarView = lazyLayout(() =>
-  import('../../calendar/composition/calendar-view/calendar-view').then(
+  import('../../calendar-view/composition/calendar-view/calendar-view').then(
     (module) => module.CalendarView,
   ),
 )

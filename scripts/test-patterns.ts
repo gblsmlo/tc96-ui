@@ -3,9 +3,10 @@ import { files } from './files'
 
 for (const path of [
   'activity',
-  'calendar',
+  'calendar-view',
   'chat/assistant',
   'chat/chats-panel',
+  'chat/conversation',
   'charts',
   'checkbox-card',
   'checklist',

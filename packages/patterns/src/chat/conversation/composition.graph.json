@@ -1,0 +1,19 @@
+{
+  "pattern": "chat/conversation",
+  "nodes": [
+    { "id": "ChatConversation", "from": "@tc96/patterns" },
+    { "id": "ChatMessage", "from": "@tc96/patterns" },
+    { "id": "ChatEmptyState", "from": "@tc96/patterns" },
+    { "id": "ChatLoadingState", "from": "@tc96/patterns" },
+    { "id": "ChatStatusBar", "from": "@tc96/patterns" }
+  ],
+  "edges": [
+    {
+      "parent": "ChatConversation",
+      "child": "ChatMessage",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "patterns-chat-conversation-usages-conversation--default"
+}

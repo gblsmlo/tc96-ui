@@ -12,15 +12,15 @@
     },
     {
       "id": "ChatConversation",
-      "from": "@tc96/primitives/chat/chat-conversation"
+      "from": "@tc96/patterns"
     },
     {
       "id": "ChatMessage",
-      "from": "@tc96/primitives/chat/chat-message"
+      "from": "@tc96/patterns"
     },
     {
       "id": "ChatTypingIndicator",
-      "from": "@tc96/primitives/chat/chat-typing-indicator"
+      "from": "@tc96/patterns"
     },
     {
       "id": "StateSurface",

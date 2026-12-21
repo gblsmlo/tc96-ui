@@ -2,8 +2,8 @@ import {
   ArrowCounterClockwiseIcon,
   WarningCircleIcon,
 } from '@phosphor-icons/react'
+import { ChatMessage } from '@tc96/patterns/chat/conversation/chat-message'
 import { Button } from '@tc96/primitives/button'
-import { ChatMessage } from '@tc96/primitives/chat/chat-message'
 import type { ReactElement } from 'react'
 import type { AssistantMessage } from '../core'
 import { useAssistantLabels } from '../store/assistant-context'

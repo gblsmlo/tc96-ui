@@ -22,7 +22,7 @@ The parts come from COSS on top of Base UI `Menu` and are owned by this repo (AD
 
 ## Dependents
 
-- `packages/primitives/src/components/chat/chat-message-actions.tsx`.
+- `packages/patterns/src/chat/conversation/chat-message-actions.tsx`.
 - `packages/patterns/src`: `collection` (data-grid and data-table submenus, filter submenu), `properties/composition/property-collection.tsx`, `action-bar`, `toolbar`, `flow/canvas`.
 - Blocks use this component; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
 - `context-menu.tsx` is a separate COSS item with its own copies of the item classes; an edit here does not reach it.
