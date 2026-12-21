@@ -23,7 +23,10 @@ import {
   WarningCircleIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
-import { defineStatusAppearance, propertyIcons } from '@tc96/primitives/lib/vocabulary'
+import {
+  defineStatusAppearance,
+  propertyIcons,
+} from '@tc96/primitives/lib/vocabulary'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
 import {
   type CollectionPartsInput,

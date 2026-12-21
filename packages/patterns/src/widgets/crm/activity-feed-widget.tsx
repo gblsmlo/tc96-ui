@@ -8,8 +8,10 @@ import { WidgetShell } from '../shared/widget-shell'
 import { WidgetActivityEntries } from './widget-activity-entries'
 
 /** Props of `ActivityFeedWidget`. */
-export interface ActivityFeedWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface ActivityFeedWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
   /** Collapse settings of the list. */

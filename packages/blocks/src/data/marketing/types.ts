@@ -1,9 +1,5 @@
 export type MarketingChannel =
-  | 'display'
-  | 'email'
-  | 'search'
-  | 'social'
-  | 'video'
+  'display' | 'email' | 'search' | 'social' | 'video'
 
 export type MarketingStatus = 'active' | 'ended' | 'learning' | 'paused'
 

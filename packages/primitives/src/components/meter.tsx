@@ -1,8 +1,8 @@
-"use client";
+'use client'
 
-import { Meter as MeterPrimitive } from "@base-ui/react/meter";
-import type React from "react";
-import { cn } from "@tc96/utils";
+import { Meter as MeterPrimitive } from '@base-ui/react/meter'
+import type React from 'react'
+import { cn } from '@tc96/utils'
 
 /**
  * A graphical display of a value within a known range, as a `div` with `role="meter"`.
@@ -16,7 +16,7 @@ export function Meter({
 }: MeterPrimitive.Root.Props): React.ReactElement {
   return (
     <MeterPrimitive.Root
-      className={cn("flex w-full flex-col gap-2", className)}
+      className={cn('flex w-full flex-col gap-2', className)}
       {...props}
     >
       {children ? (
@@ -27,7 +27,7 @@ export function Meter({
         </MeterTrack>
       )}
     </MeterPrimitive.Root>
-  );
+  )
 }
 
 /** The visible name of the meter, in `font-medium`. Wires `aria-labelledby` on the meter. */
@@ -37,11 +37,11 @@ export function MeterLabel({
 }: MeterPrimitive.Label.Props): React.ReactElement {
   return (
     <MeterPrimitive.Label
-      className={cn("font-medium text-foreground text-sm", className)}
+      className={cn('font-medium text-foreground text-sm', className)}
       data-slot="meter-label"
       {...props}
     />
-  );
+  )
 }
 
 /** The full-range bar, 8px high with `bg-input`; holds the `MeterIndicator`. */
@@ -51,11 +51,11 @@ export function MeterTrack({
 }: MeterPrimitive.Track.Props): React.ReactElement {
   return (
     <MeterPrimitive.Track
-      className={cn("block h-2 w-full overflow-hidden bg-input", className)}
+      className={cn('block h-2 w-full overflow-hidden bg-input', className)}
       data-slot="meter-track"
       {...props}
     />
-  );
+  )
 }
 
 /** The filled part of the track, as wide as the share of the range, in `bg-primary`. */
@@ -65,11 +65,11 @@ export function MeterIndicator({
 }: MeterPrimitive.Indicator.Props): React.ReactElement {
   return (
     <MeterPrimitive.Indicator
-      className={cn("bg-primary transition-all duration-500", className)}
+      className={cn('bg-primary transition-all duration-500', className)}
       data-slot="meter-indicator"
       {...props}
     />
-  );
+  )
 }
 
 /** The formatted value in `tabular-nums`. Hidden from assistive technology: the meter announces `aria-valuetext` instead. */
@@ -79,11 +79,11 @@ export function MeterValue({
 }: MeterPrimitive.Value.Props): React.ReactElement {
   return (
     <MeterPrimitive.Value
-      className={cn("text-foreground text-sm tabular-nums", className)}
+      className={cn('text-foreground text-sm tabular-nums', className)}
       data-slot="meter-value"
       {...props}
     />
-  );
+  )
 }
 
-export { MeterPrimitive };
+export { MeterPrimitive }

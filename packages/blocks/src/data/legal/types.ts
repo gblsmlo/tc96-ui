@@ -94,11 +94,7 @@ export type LegalDeadlineView =
   | 'week'
 
 export type LegalContractType =
-  | 'fees'
-  | 'lease'
-  | 'nda'
-  | 'partnership'
-  | 'services'
+  'fees' | 'lease' | 'nda' | 'partnership' | 'services'
 
 export type LegalContractStatus = 'draft' | 'expired' | 'review' | 'signed'
 
@@ -118,10 +114,7 @@ export type LegalContractView = 'all'
 export type LegalClientKind = 'company' | 'person'
 
 export type LegalClientStatus =
-  | 'active'
-  | 'defaulting'
-  | 'inactive'
-  | 'prospect'
+  'active' | 'defaulting' | 'inactive' | 'prospect'
 
 export interface LegalContact {
   email: string
@@ -155,11 +148,7 @@ export type LegalPublicationView = 'all' | 'linked' | 'unlinked'
 export type LegalFeeStatus = 'active' | 'closed'
 
 export type LegalBillingModel =
-  | 'contingency'
-  | 'fixed'
-  | 'hourly'
-  | 'other'
-  | 'subscription'
+  'contingency' | 'fixed' | 'hourly' | 'other' | 'subscription'
 
 export interface LegalFee extends LegalRecordBase {
   amountCents: number | null

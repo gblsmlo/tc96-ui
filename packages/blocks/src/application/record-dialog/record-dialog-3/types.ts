@@ -4,18 +4,10 @@ import type { PersonPropertyOption } from '@tc96/patterns/properties/display/per
 export type RecordDialog3Stage = 'new' | 'contacted' | 'qualified'
 
 export type RecordDialog3Source =
-  | 'referral'
-  | 'website'
-  | 'ads'
-  | 'event'
-  | 'outbound'
+  'referral' | 'website' | 'ads' | 'event' | 'outbound'
 
 export type RecordDialog3NextAction =
-  | 'call'
-  | 'email'
-  | 'meeting'
-  | 'proposal'
-  | 'follow-up'
+  'call' | 'email' | 'meeting' | 'proposal' | 'follow-up'
 
 export type RecordDialog3Person = PersonPropertyOption
 

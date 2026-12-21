@@ -21,20 +21,19 @@ import { LegalRecordOabTable } from './legal-record-oab-table'
 import type { LegalRecordDialogLabels, LegalRecordDialogProps } from './types'
 import { legalRecordDialogVariants } from './variants'
 
-interface LegalRecordOabProps
-  extends Pick<
-    LegalRecordDialogProps,
-    | 'className'
-    | 'lawyers'
-    | 'locale'
-    | 'oab'
-    | 'oabLimit'
-    | 'onImport'
-    | 'onOpenChange'
-    | 'onSearch'
-    | 'open'
-    | 'timeZone'
-  > {
+interface LegalRecordOabProps extends Pick<
+  LegalRecordDialogProps,
+  | 'className'
+  | 'lawyers'
+  | 'locale'
+  | 'oab'
+  | 'oabLimit'
+  | 'onImport'
+  | 'onOpenChange'
+  | 'onSearch'
+  | 'open'
+  | 'timeZone'
+> {
   labels: LegalRecordDialogLabels
   onBack?: () => void
 }

@@ -1,4 +1,1 @@
-export {
-  PhoneProperty,
-  type PhonePropertyProps,
-} from './phone-property'
+export { PhoneProperty, type PhonePropertyProps } from './phone-property'

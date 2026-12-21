@@ -27,8 +27,7 @@ function haveSamePreferences(
 export interface CollectionProviderProps<TRecord> {
   /** Content, or a function that receives the collection and the preferences. */
   children:
-    | ReactNode
-    | ((context: CollectionProviderValue<TRecord>) => ReactNode)
+    ReactNode | ((context: CollectionProviderValue<TRecord>) => ReactNode)
   /** The prepared records, grouping options and key and label getters. */
   collection: CollectionRecords<TRecord>
   /** Initial layout and grouping when the preferences are uncontrolled. */

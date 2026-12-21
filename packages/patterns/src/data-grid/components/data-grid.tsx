@@ -1,4 +1,4 @@
-// biome-ignore-all lint/a11y/useSemanticElements: a virtualizable spreadsheet uses the WAI-ARIA grid pattern instead of table layout elements
+/* oxlint-disable jsx-a11y/prefer-tag-over-role -- a virtualizable spreadsheet uses the WAI-ARIA grid pattern instead of table layout elements */
 
 'use client'
 
@@ -67,7 +67,8 @@ import type { DataGridRowSkeletonAnatomy } from './data-grid-skeleton-rows'
  * handles events.
  */
 export interface DataGridProps<TData extends RowData>
-  extends CollectionViewStatusProps<DataGridRowSkeletonAnatomy>,
+  extends
+    CollectionViewStatusProps<DataGridRowSkeletonAnatomy>,
     CollectionViewEndReachedProps {
   /** Table instance from `useDataGrid` that the grid renders. */
   table: DataGridTable<TData>

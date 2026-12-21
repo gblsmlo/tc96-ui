@@ -144,7 +144,7 @@ Everything from here on is about working in this repository. The copy of this fi
 
 ### Setup
 
-You need [Bun](https://bun.sh) 1.4.2 (the version in `packageManager`) and Node 22.12 or newer; `mise.toml` and `.node-version` pin the Node the maintainers use.
+You need [Bun](https://bun.sh) 1.5.0 (the version in `packageManager`) and Node 22.12 or newer; `mise.toml` and `.node-version` pin the Node the maintainers use.
 
 ```bash
 git clone https://github.com/gblsmlo/tc96-ui.git
@@ -221,11 +221,13 @@ Further reading, mostly in Portuguese:
 ```bash
 bun run storybook             # Storybook dev server
 bun run typecheck             # tsc on the packages
-bun run lint:ci               # Biome on scripts and registry
+bun run lint:ci               # bun lint on scripts and registry
 bun run storybook:typecheck   # tsc on the stories
-bun run storybook:lint        # Biome on the stories
+bun run storybook:lint        # bun lint on the stories
+bun run lint                  # lint:ci and storybook:lint
+bun run format:check          # bun fmt --check
 bun run test                  # bun tests: helpers, boundaries, patterns, blocks, themes, registry
-bun run test:scope <pattern>  # one pattern: Biome, bun tests, checks and its stories' plays
+bun run test:scope <pattern>  # one pattern: format, lint, bun tests, checks and its stories' plays
 bun run storybook:test        # every story's play in a browser, with axe
 bun run build                 # the registry and the CLI, into dist/
 bun run ui:build              # the @tc96/ui package, into dist/ui
@@ -253,7 +255,7 @@ bun run test:scope record-dialog
 1. Look for an existing [issue](https://github.com/gblsmlo/tc96-ui/issues) or open one that describes the change.
 2. Branch from `main` (`feat/...`, `fix/...`, `refactor/...`).
 3. Read the `AGENTS.md` of the pattern or block group you are about to change; it lists the behavior that is intentional.
-4. Follow the conventions: Biome formatting (2 spaces, single quotes, no semicolons), no inline comments in pattern or component code.
+4. Follow the conventions: bun fmt formatting (2 spaces, single quotes, no semicolons), no inline comments in pattern or component code.
 5. A new or changed export changes the public API baseline. Regenerate it with `bun scripts/verify-public-api.ts --record` and say so in the pull request.
 6. Run `bun run check` before opening the pull request.
 7. Use a [Conventional Commits](https://www.conventionalcommits.org) title (`feat(collection): ...`), fill the pull request template and close the issue with one `Closes #N` line per issue.

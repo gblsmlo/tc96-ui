@@ -1,46 +1,46 @@
-"use client";
+'use client'
 
-import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
-import type React from "react";
-import { cn } from "@tc96/utils";
+import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip'
+import type React from 'react'
+import { cn } from '@tc96/utils'
 
 /** Creates a handle that links `TooltipTrigger`s placed outside `Tooltip` to it, optionally carrying a payload per trigger so one popup serves many triggers. */
 export const TooltipCreateHandle: typeof TooltipPrimitive.createHandle =
-  TooltipPrimitive.createHandle;
+  TooltipPrimitive.createHandle
 
 /** Groups tooltips so that, once one has opened, the next opens at once instead of waiting for `delay`. Also sets the default `delay`. */
 export const TooltipProvider: typeof TooltipPrimitive.Provider =
-  TooltipPrimitive.Provider;
+  TooltipPrimitive.Provider
 
 /** Root of a tooltip. Holds the open state and renders nothing itself. */
-export const Tooltip: typeof TooltipPrimitive.Root = TooltipPrimitive.Root;
+export const Tooltip: typeof TooltipPrimitive.Root = TooltipPrimitive.Root
 
 /** Element that opens the tooltip on hover or keyboard focus, after `delay` for hover and at once for focus. The popup is a visual hint: it is not linked to the trigger with `aria-describedby`, so give an icon-only trigger an `aria-label`. */
 export function TooltipTrigger(
   props: TooltipPrimitive.Trigger.Props,
 ): React.ReactElement {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
+  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
 export interface TooltipPopupProps extends TooltipPrimitive.Popup.Props {
   /** Alignment of the popup against the trigger along the side's edge. */
-  align?: TooltipPrimitive.Positioner.Props["align"];
+  align?: TooltipPrimitive.Positioner.Props['align']
   /** Side of the trigger the popup opens on. */
-  side?: TooltipPrimitive.Positioner.Props["side"];
+  side?: TooltipPrimitive.Positioner.Props['side']
   /** Gap in pixels between the trigger and the popup. */
-  sideOffset?: TooltipPrimitive.Positioner.Props["sideOffset"];
+  sideOffset?: TooltipPrimitive.Positioner.Props['sideOffset']
   /** Element or ref to position against instead of the trigger. */
-  anchor?: TooltipPrimitive.Positioner.Props["anchor"];
+  anchor?: TooltipPrimitive.Positioner.Props['anchor']
   /** Props for the portal that holds the popup, such as `container`. */
-  portalProps?: TooltipPrimitive.Portal.Props;
+  portalProps?: TooltipPrimitive.Portal.Props
 }
 
 /** The small bubble with its portal and positioner: `text-xs`, balanced wrapping, placed above the trigger by default. Keep the content to short text. */
 export function TooltipPopup({
   className,
-  align = "center",
+  align = 'center',
   sideOffset = 4,
-  side = "top",
+  side = 'top',
   anchor,
   children,
   portalProps,
@@ -58,7 +58,7 @@ export function TooltipPopup({
       >
         <TooltipPrimitive.Popup
           className={cn(
-            "relative flex h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) text-balance rounded-md border bg-popover not-dark:bg-clip-padding text-popover-foreground text-xs shadow-(shadow:--popover-shadow) transition-[width,height,scale,opacity] before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-md)-1px)] before:shadow-[0_1px_--theme(--color-black/4%)] data-ending-style:scale-98 data-starting-style:scale-98 data-ending-style:opacity-0 data-starting-style:opacity-0 data-instant:duration-0 dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
+            'relative flex h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) text-balance rounded-md border bg-popover not-dark:bg-clip-padding text-popover-foreground text-xs shadow-(shadow:--popover-shadow) transition-[width,height,scale,opacity] before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-md)-1px)] before:shadow-[0_1px_--theme(--color-black/4%)] data-ending-style:scale-98 data-starting-style:scale-98 data-ending-style:opacity-0 data-starting-style:opacity-0 data-instant:duration-0 dark:before:shadow-[0_-1px_--theme(--color-white/6%)]',
             className,
           )}
           data-slot="tooltip-popup"
@@ -73,7 +73,7 @@ export function TooltipPopup({
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>
     </TooltipPrimitive.Portal>
-  );
+  )
 }
 
-export { TooltipPrimitive, TooltipPopup as TooltipContent };
+export { TooltipPrimitive, TooltipPopup as TooltipContent }

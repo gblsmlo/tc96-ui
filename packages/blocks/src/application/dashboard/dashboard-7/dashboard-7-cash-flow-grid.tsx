@@ -52,7 +52,7 @@ export function Dashboard7CashFlowGrid({
     <Table
       aria-label={labels.gridTitle}
       render={
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: the months overflow sideways, so the scroll container must take keyboard focus
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the months overflow sideways, so the scroll container must take keyboard focus
         <section aria-label={labels.gridScroll} tabIndex={0} />
       }
     >

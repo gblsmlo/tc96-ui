@@ -15,8 +15,9 @@ import {
 } from '../../shared/property-labels'
 import type { PropertyVariant } from '../../shared/property-surface'
 
-export interface AssignedPropertyActionContext<TValue extends string = string>
-  extends PropertyChangeContext<TValue | null> {
+export interface AssignedPropertyActionContext<
+  TValue extends string = string,
+> extends PropertyChangeContext<TValue | null> {
   option: PersonPropertyOption<TValue>
 }
 

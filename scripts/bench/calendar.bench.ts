@@ -22,9 +22,8 @@ import {
   seededRandom,
 } from './bench-harness'
 
-const { EventChip, EventChipTitle, CalendarView } = await import(
-  '../../packages/patterns/src/calendar-view'
-)
+const { EventChip, EventChipTitle, CalendarView } =
+  await import('../../packages/patterns/src/calendar-view')
 
 type Reschedule =
   import('../../packages/patterns/src/calendar-view').CalendarRecordReschedule<Item>

@@ -4,8 +4,10 @@ export interface ForgotPassword2Values {
   email: string
 }
 
-export interface ForgotPassword2Labels
-  extends Pick<AuthCommonLabels, 'email' | 'errorTitle'> {
+export interface ForgotPassword2Labels extends Pick<
+  AuthCommonLabels,
+  'email' | 'errorTitle'
+> {
   description: string
   sentDescription: (destination?: string) => string
   sentTitle: string

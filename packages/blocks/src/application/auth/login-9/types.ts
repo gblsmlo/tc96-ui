@@ -23,15 +23,14 @@ export interface Login9Testimonial {
   rating?: number
 }
 
-export interface Login9Labels
-  extends Pick<
-    AuthCommonLabels,
-    | 'email'
-    | 'errorTitle'
-    | 'providerContinue'
-    | 'providersGroup'
-    | 'providersSeparator'
-  > {
+export interface Login9Labels extends Pick<
+  AuthCommonLabels,
+  | 'email'
+  | 'errorTitle'
+  | 'providerContinue'
+  | 'providersGroup'
+  | 'providersSeparator'
+> {
   asideLabel: string
   description: string
   emailHint: string

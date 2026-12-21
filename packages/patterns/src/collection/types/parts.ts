@@ -54,8 +54,10 @@ export interface CollectionCellProps<D, TOptions = undefined> {
   report: (action: CollectionRecordAction<D>) => void
 }
 
-export interface CollectionRecordProps<D, TOptions = undefined>
-  extends CollectionCellProps<D, TOptions> {
+export interface CollectionRecordProps<
+  D,
+  TOptions = undefined,
+> extends CollectionCellProps<D, TOptions> {
   /** The id of the grouping on screen, `null` when the records are not grouped. */
   groupBy: string | null
   /** The menu of the actions the definition offers on the row and this record passes, the same one the table draws; `null` when there is none. */
@@ -72,8 +74,10 @@ export interface CollectionRecordProps<D, TOptions = undefined>
   visibleColumns: readonly string[]
 }
 
-export interface CollectionCalendarRecordProps<D, TOptions = undefined>
-  extends CollectionRecordProps<D, TOptions> {
+export interface CollectionCalendarRecordProps<
+  D,
+  TOptions = undefined,
+> extends CollectionRecordProps<D, TOptions> {
   /** The day and placement of the piece drawn: a record that spans days renders once per day. */
   segment: CalendarRecordRenderContext
 }
@@ -93,8 +97,10 @@ export interface CollectionSlotProps<D, TOptions = undefined> {
   report: (action: CollectionAction<D>) => void
 }
 
-export interface CollectionKanbanGroupProps<D, TOptions = undefined>
-  extends CollectionSlotProps<D, TOptions> {
+export interface CollectionKanbanGroupProps<
+  D,
+  TOptions = undefined,
+> extends CollectionSlotProps<D, TOptions> {
   /** The column: its grouping, its option id (`null` for the column of records without a value), its title and the records it holds. */
   group: {
     readonly groupBy: CollectionGroupIds<D>
@@ -104,8 +110,10 @@ export interface CollectionKanbanGroupProps<D, TOptions = undefined>
   }
 }
 
-export interface CollectionTableGroupProps<D, TOptions = undefined>
-  extends CollectionSlotProps<D, TOptions> {
+export interface CollectionTableGroupProps<
+  D,
+  TOptions = undefined,
+> extends CollectionSlotProps<D, TOptions> {
   /** The group row: its grouping, its option id, its title and the records on the page that hold that option. Records without a value join the group drawn before them and get no row of their own, so `value` is never `null`. */
   group: {
     readonly groupBy: CollectionGroupIds<D>
@@ -144,39 +152,42 @@ export interface CollectionListHeader {
   >
 }
 
-type BaseCell<D, K, TOptions> = CollectionBaseOf<D> extends infer B
-  ? B extends unknown
-    ? K extends CollectionColumnIds<B>
-      ? CollectionCell<B, TOptions>
+type BaseCell<D, K, TOptions> =
+  CollectionBaseOf<D> extends infer B
+    ? B extends unknown
+      ? K extends CollectionColumnIds<B>
+        ? CollectionCell<B, TOptions>
+        : never
       : never
     : never
-  : never
 
-type BaseRecord<D, L, TOptions> = CollectionBaseOf<D> extends infer B
-  ? B extends unknown
-    ? L extends CollectionLayoutIds<B>
-      ? L extends 'calendar'
-        ? CollectionRender<CollectionCalendarRecordProps<B, TOptions>>
-        : CollectionRecordRenderer<B, TOptions>
+type BaseRecord<D, L, TOptions> =
+  CollectionBaseOf<D> extends infer B
+    ? B extends unknown
+      ? L extends CollectionLayoutIds<B>
+        ? L extends 'calendar'
+          ? CollectionRender<CollectionCalendarRecordProps<B, TOptions>>
+          : CollectionRecordRenderer<B, TOptions>
+        : never
       : never
     : never
-  : never
 
 type BaseComponent<
   D,
   P extends 'kanbanGroup' | 'slot' | 'tableGroup',
   TOptions,
-> = CollectionBaseOf<D> extends infer B
-  ? B extends unknown
-    ? CollectionRender<
-        P extends 'kanbanGroup'
-          ? CollectionKanbanGroupProps<B, TOptions>
-          : P extends 'tableGroup'
-            ? CollectionTableGroupProps<B, TOptions>
-            : CollectionSlotProps<B, TOptions>
-      >
+> =
+  CollectionBaseOf<D> extends infer B
+    ? B extends unknown
+      ? CollectionRender<
+          P extends 'kanbanGroup'
+            ? CollectionKanbanGroupProps<B, TOptions>
+            : P extends 'tableGroup'
+              ? CollectionTableGroupProps<B, TOptions>
+              : CollectionSlotProps<B, TOptions>
+        >
+      : never
     : never
-  : never
 
 type BaseRecords<D, TOptions> = [CollectionBaseOf<D>] extends [never]
   ? never
@@ -189,8 +200,7 @@ type BaseListHeader<D> = [CollectionBaseOf<D>] extends [never]
 export type CollectionPartsInput<D, TOptions = undefined> = {
   readonly cells: {
     readonly [K in CollectionColumnIds<D>]:
-      | CollectionCell<D, TOptions>
-      | BaseCell<D, K, TOptions>
+      CollectionCell<D, TOptions> | BaseCell<D, K, TOptions>
   }
   readonly icons?: {
     readonly [K in CollectionIconKeys<D>]?: CollectionIcon
@@ -221,11 +231,11 @@ export type CollectionPartsInput<D, TOptions = undefined> = {
   ? { readonly records?: BaseRecords<D, TOptions> }
   : {
       readonly records: {
-        readonly [L in CollectionLayoutIds<D> &
-          RendererLayout]: L extends 'calendar'
-          ?
-              | CollectionRender<CollectionCalendarRecordProps<D, TOptions>>
-              | BaseRecord<D, L, TOptions>
+        readonly [
+          L in CollectionLayoutIds<D> & RendererLayout
+        ]: L extends 'calendar'
+          ? | CollectionRender<CollectionCalendarRecordProps<D, TOptions>>
+            | BaseRecord<D, L, TOptions>
           : CollectionRecordRenderer<D, TOptions> | BaseRecord<D, L, TOptions>
       }
     }) &
@@ -257,20 +267,21 @@ export interface CollectionRun {
   readonly choice?: string
 }
 
-type CalendarProp<D> = 'calendar' extends CollectionLayoutIds<D>
-  ? {
-      /** The calendar's anchor, period and schedule, kept by the consumer like the records; the toolbar control that changes them is a slot. */
-      calendar: Omit<
-        CollectionCalendarViewProps<CollectionRecordOf<D>>,
-        | 'loading'
-        | 'loadingLabel'
-        | 'locale'
-        | 'onRecordReschedule'
-        | 'renderRecord'
-        | 'timeZone'
-      >
-    }
-  : { calendar?: never }
+type CalendarProp<D> =
+  'calendar' extends CollectionLayoutIds<D>
+    ? {
+        /** The calendar's anchor, period and schedule, kept by the consumer like the records; the toolbar control that changes them is a slot. */
+        calendar: Omit<
+          CollectionCalendarViewProps<CollectionRecordOf<D>>,
+          | 'loading'
+          | 'loadingLabel'
+          | 'locale'
+          | 'onRecordReschedule'
+          | 'renderRecord'
+          | 'timeZone'
+        >
+      }
+    : { calendar?: never }
 
 type PageSizeProp<D> = [CollectionPageSizes<D>] extends [never]
   ? {

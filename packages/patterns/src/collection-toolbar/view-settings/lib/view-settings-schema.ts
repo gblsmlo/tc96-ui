@@ -46,9 +46,7 @@ export interface ViewSettingsToggleItem extends ViewSettingsItemBase {
 }
 
 export type ViewSettingsItem =
-  | ViewSettingsSingleItem
-  | ViewSettingsMultiItem
-  | ViewSettingsToggleItem
+  ViewSettingsSingleItem | ViewSettingsMultiItem | ViewSettingsToggleItem
 
 export interface ViewSettingsSection {
   readonly id: string
@@ -118,11 +116,12 @@ export type ItemsOf<D> = D extends {
   ? I
   : never
 
-export type ItemIdOf<D> = ItemsOf<D> extends infer I
-  ? I extends { readonly id: infer Id }
-    ? Id
+export type ItemIdOf<D> =
+  ItemsOf<D> extends infer I
+    ? I extends { readonly id: infer Id }
+      ? Id
+      : never
     : never
-  : never
 
 export type FieldIdOf<D> = D extends {
   readonly fields: { readonly fields: readonly { readonly id: infer F }[] }
@@ -146,13 +145,14 @@ export type OptionValueOfItem<D, Id> = OptionValueOf<
   Extract<ItemsOf<D>, { readonly id: Id }>
 >
 
-export type RuntimeItemIdOf<D> = ItemsOf<D> extends infer I
-  ? I extends { readonly kind: 'single' | 'multi'; readonly id: infer Id }
-    ? I extends { readonly options: readonly unknown[] }
-      ? never
-      : Id
+export type RuntimeItemIdOf<D> =
+  ItemsOf<D> extends infer I
+    ? I extends { readonly kind: 'single' | 'multi'; readonly id: infer Id }
+      ? I extends { readonly options: readonly unknown[] }
+        ? never
+        : Id
+      : never
     : never
-  : never
 
 export type ViewSettingsItemValue<I> = I extends { readonly kind: 'toggle' }
   ? boolean
@@ -165,11 +165,13 @@ export type ViewSettingsItemValue<I> = I extends { readonly kind: 'toggle' }
       : never
 
 export type ViewSettingsLayoutValue<D> = {
-  readonly [I in ItemsOf<D> as I extends {
-    readonly id: infer Id extends string
-  }
-    ? Id
-    : never]: ViewSettingsItemValue<I>
+  readonly [
+    I in ItemsOf<D> as I extends {
+      readonly id: infer Id extends string
+    }
+      ? Id
+      : never
+  ]: ViewSettingsItemValue<I>
 } & {
   readonly [K in FieldsGroupIdOf<D>]: readonly FieldIdOf<D>[]
 }

@@ -58,8 +58,10 @@ export interface PaginatedTable {
 }
 
 /** Props of `DataGridPagination`; other props go to the root `div`. */
-export interface DataGridPaginationProps
-  extends Omit<React.ComponentProps<'div'>, 'children'> {
+export interface DataGridPaginationProps extends Omit<
+  React.ComponentProps<'div'>,
+  'children'
+> {
   /** Accessible names of the page buttons; each one missing keeps its pt-BR default. */
   buttonLabels?: Partial<DataGridPaginationButtonLabels>
   /** Formats the visible range text; receives `0, 0, 0` for an empty table. Defaults to `first–last de total`. */

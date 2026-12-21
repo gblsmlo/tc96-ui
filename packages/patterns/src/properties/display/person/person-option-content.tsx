@@ -16,8 +16,9 @@ const personAvatarSizeClassNames: Record<PersonAvatarSize, string | undefined> =
     xl: '[--avatar-size:--spacing(12)]',
   }
 
-export interface PersonPropertyOption<TValue extends string = string>
-  extends PropertyOption<TValue> {
+export interface PersonPropertyOption<
+  TValue extends string = string,
+> extends PropertyOption<TValue> {
   fallback?: string
   supportingLabel?: string
 }

@@ -1,8 +1,6 @@
 {
   "block": "application/record-dialog/legal",
-  "domains": [
-    "lawtech"
-  ],
+  "domains": ["lawtech"],
   "nodes": [
     {
       "id": "LegalRecordDialog",

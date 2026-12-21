@@ -5,8 +5,10 @@ import { cn } from '@tc96/utils'
 import type { PropertyIcon } from './property-catalog'
 import { PropertySurface, type PropertySurfaceProps } from './property-surface'
 
-export interface PropertyAddTriggerProps
-  extends Omit<PropertySurfaceProps, 'children' | 'render'> {
+export interface PropertyAddTriggerProps extends Omit<
+  PropertySurfaceProps,
+  'children' | 'render'
+> {
   addLabel: string
   hasValue: boolean
   placeholder: string

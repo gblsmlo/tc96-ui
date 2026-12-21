@@ -78,7 +78,7 @@ function KanbanColumnHeader<TCard>({
     actions?.settingsLabel ?? `Configurar seção ${column.title}`
   const settingsPopover = Boolean(
     (actions?.onColorChange && actions.colorOptions?.length) ||
-      onCollapsedChange,
+    onCollapsedChange,
   )
 
   return (

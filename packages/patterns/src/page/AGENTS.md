@@ -32,7 +32,7 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 ## Verify
 
 ```bash
-bunx biome check packages/patterns/src/page apps/storybook/src/patterns/page
+bun fmt --check packages/patterns/src/page apps/storybook/src/patterns/page && bun lint --no-script packages/patterns/src/page apps/storybook/src/patterns/page
 bun run typecheck && bun run storybook:typecheck
 bun run ui-registry:check && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 bun run test:registry

@@ -56,8 +56,7 @@ export interface Dashboard1ReasonSummaryItem {
  * to override the pt-BR defaults.
  */
 export interface Dashboard1Labels
-  extends DashboardHeaderLabels,
-    DashboardTableLabels {
+  extends DashboardHeaderLabels, DashboardTableLabels {
   capacityLabel: string
   capacitySummary: (items: Dashboard1CapacitySummaryItem[]) => string
   capacityTitle: string
@@ -87,8 +86,7 @@ export interface Dashboard1Labels
 }
 
 export interface Dashboard1Props
-  extends DashboardFormatProps,
-    DashboardHeaderProps {
+  extends DashboardFormatProps, DashboardHeaderProps {
   /** Capacity and usage per hub, drawn as paired bars. */
   capacity: Dashboard1CapacityPoint[]
   /** Extra classes merged onto the root element. */

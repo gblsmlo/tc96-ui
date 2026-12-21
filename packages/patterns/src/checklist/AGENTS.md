@@ -97,7 +97,7 @@ State lives in `data-*` attributes and is styled by their variants, never by a p
 ## Verify
 
 ```bash
-bunx biome check packages/patterns/src/checklist
+bun fmt --check packages/patterns/src/checklist && bun lint --no-script packages/patterns/src/checklist
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 bun test packages/patterns/src/checklist
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/checklist/ src/patterns/checklist-group/

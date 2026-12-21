@@ -28,8 +28,10 @@ export interface ProgressFooterScore {
 }
 
 /** Props of `ProgressFooter`. */
-export interface ProgressFooterProps
-  extends Omit<ComponentProps<'div'>, 'children'> {
+export interface ProgressFooterProps extends Omit<
+  ComponentProps<'div'>,
+  'children'
+> {
   /** Pills shown beside the ring. */
   metrics: readonly ProgressFooterMetric[]
   /** Score drawn in the ring. */

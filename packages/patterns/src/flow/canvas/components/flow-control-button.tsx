@@ -2,8 +2,10 @@ import { Button, type ButtonProps } from '@tc96/primitives/button'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/primitives/tooltip'
 import type { ReactElement } from 'react'
 
-export interface FlowControlButtonProps
-  extends Omit<ButtonProps, 'aria-label' | 'render'> {
+export interface FlowControlButtonProps extends Omit<
+  ButtonProps,
+  'aria-label' | 'render'
+> {
   label: string
   tooltip?: string
 }

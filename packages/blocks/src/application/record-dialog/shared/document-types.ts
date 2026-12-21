@@ -11,28 +11,27 @@ export interface RecordDialogDocument extends RecordDialogDocumentValues {
   id: string
 }
 
-export interface RecordDialogDocumentProps
-  extends Omit<
-    RecordDialogFormProps<DocumentRecordDialogSchema>,
-    | 'actions'
-    | 'bodyWidth'
-    | 'children'
-    | 'defaultValues'
-    | 'defaultVisible'
-    | 'displayLabels'
-    | 'icons'
-    | 'layout'
-    | 'locale'
-    | 'onCreate'
-    | 'onVisibleChange'
-    | 'options'
-    | 'schema'
-    | 'size'
-    | 'texts'
-    | 'timeZone'
-    | 'title'
-    | 'variant'
-  > {
+export interface RecordDialogDocumentProps extends Omit<
+  RecordDialogFormProps<DocumentRecordDialogSchema>,
+  | 'actions'
+  | 'bodyWidth'
+  | 'children'
+  | 'defaultValues'
+  | 'defaultVisible'
+  | 'displayLabels'
+  | 'icons'
+  | 'layout'
+  | 'locale'
+  | 'onCreate'
+  | 'onVisibleChange'
+  | 'options'
+  | 'schema'
+  | 'size'
+  | 'texts'
+  | 'timeZone'
+  | 'title'
+  | 'variant'
+> {
   /** The document to edit; without it, the dialog creates one. */
   document?: RecordDialogDocument | null
   /** Called with the document id by the copy link button, which shows only while editing and when this is passed. */

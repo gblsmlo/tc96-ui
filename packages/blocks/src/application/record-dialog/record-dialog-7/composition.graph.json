@@ -1,8 +1,6 @@
 {
   "block": "application/record-dialog/record-dialog-7",
-  "domains": [
-    "saas"
-  ],
+  "domains": ["saas"],
   "nodes": [
     {
       "id": "RecordDialog7",

@@ -383,9 +383,10 @@ type SurelyRemoved<R, K extends string, TIds> = {
     ? I
     : never
 }[TIds & string]
-type AddedColumns<A> = Member<A, 'columns'> extends infer C
-  ? StringMember<ElementOf<C>, 'id'>
-  : never
+type AddedColumns<A> =
+  Member<A, 'columns'> extends infer C
+    ? StringMember<ElementOf<C>, 'id'>
+    : never
 type AddedList<A, K extends string> = IdsOfList<Member<A, K>>
 type AddedKeys<A, K extends string> = keyof Member<A, K> & string
 type AddedSubRecordsField<A> = StringMember<Member<A, 'subRecords'>, 'field'>
@@ -631,9 +632,7 @@ type Flagged<R, K extends string> = R extends { readonly [P in K]: true }
   ? K
   : never
 type DefinitionFlags<R> =
-  | Flagged<R, 'create'>
-  | Flagged<R, 'savePreference'>
-  | Flagged<R, 'selection'>
+  Flagged<R, 'create'> | Flagged<R, 'savePreference'> | Flagged<R, 'selection'>
 
 export type CollectionExtended<D, R, A> = Without<
   D,

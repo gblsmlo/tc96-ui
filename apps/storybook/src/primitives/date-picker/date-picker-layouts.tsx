@@ -39,8 +39,7 @@ interface DatePickerCallbacks {
 }
 
 interface ComposedDatePickerProps
-  extends DatePickerControls,
-    DatePickerCallbacks {
+  extends DatePickerControls, DatePickerCallbacks {
   closeOnSelect?: boolean
 }
 

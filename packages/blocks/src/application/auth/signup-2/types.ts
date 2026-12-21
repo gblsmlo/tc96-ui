@@ -12,7 +12,8 @@ export interface Signup2Values {
 }
 
 export interface Signup2Labels
-  extends Pick<
+  extends
+    Pick<
       AuthCommonLabels,
       'email' | 'errorTitle' | 'hidePassword' | 'password' | 'showPassword'
     >,

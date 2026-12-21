@@ -7,11 +7,7 @@ import type {
 } from '../types'
 
 export type LegalRecordDialogControl =
-  | 'text'
-  | 'select'
-  | 'creatable'
-  | 'person'
-  | 'toggle'
+  'text' | 'select' | 'creatable' | 'person' | 'toggle'
 
 export interface LegalRecordDialogRow {
   catalog?: keyof LegalRecordDialogCatalogs

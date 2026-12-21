@@ -22,11 +22,10 @@ import type {
 } from './types'
 import { legalRecordDialogVariants } from './variants'
 
-interface LegalRecordFormProps
-  extends Pick<
-    LegalRecordDialogProps,
-    'className' | 'lookup' | 'onOpenChange' | 'onSave' | 'open' | 'values'
-  > {
+interface LegalRecordFormProps extends Pick<
+  LegalRecordDialogProps,
+  'className' | 'lookup' | 'onOpenChange' | 'onSave' | 'open' | 'values'
+> {
   catalogs: LegalRecordDialogCatalogs
   currentUserId?: string
   definition: LegalRecordDialogFormDefinition

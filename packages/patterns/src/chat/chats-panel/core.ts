@@ -26,8 +26,10 @@ export interface ChatsPanelProps {
 /** Props of `ChatsPanelList`: those of a `ul`. */
 export type ChatsPanelListProps = ComponentProps<'ul'>
 
-export interface ChatsPanelItemProps
-  extends Omit<useRender.ComponentProps<'button'>, 'children' | 'name'> {
+export interface ChatsPanelItemProps extends Omit<
+  useRender.ComponentProps<'button'>,
+  'children' | 'name'
+> {
   /** The avatar; hidden from assistive technology. */
   avatar: ReactNode
   /** Brand mark of the channel, an `@thesvg/icons` module drawn as an image. */

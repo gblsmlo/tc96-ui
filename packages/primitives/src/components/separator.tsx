@@ -1,6 +1,6 @@
-import { Separator as SeparatorPrimitive } from "@base-ui/react/separator";
-import type React from "react";
-import { cn } from "@tc96/utils";
+import { Separator as SeparatorPrimitive } from '@base-ui/react/separator'
+import type React from 'react'
+import { cn } from '@tc96/utils'
 
 /**
  * A 1px line that divides content, rendered with `role="separator"` and `aria-orientation`.
@@ -9,7 +9,7 @@ import { cn } from "@tc96/utils";
  */
 export function Separator({
   className,
-  orientation = "horizontal",
+  orientation = 'horizontal',
   ...props
 }: SeparatorPrimitive.Props): React.ReactElement {
   return (
@@ -22,7 +22,7 @@ export function Separator({
       orientation={orientation}
       {...props}
     />
-  );
+  )
 }
 
-export { SeparatorPrimitive };
+export { SeparatorPrimitive }

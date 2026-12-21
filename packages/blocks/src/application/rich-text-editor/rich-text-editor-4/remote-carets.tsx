@@ -46,8 +46,7 @@ export function useRemotePeople(
         if (clientId === awareness.clientID || !data || data.id === selfId)
           return
         const presence = state.presence as
-          | { status?: RichTextEditor4Status }
-          | undefined
+          { status?: RichTextEditor4Status } | undefined
         next.set(data.id, {
           clientId,
           color: data.color,

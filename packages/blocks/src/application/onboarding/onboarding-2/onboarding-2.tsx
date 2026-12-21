@@ -1,6 +1,11 @@
 'use client'
 
-import { Card, CardContent, CardDescription, CardHeader } from '@tc96/primitives/card'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+} from '@tc96/primitives/card'
 import {
   Progress,
   ProgressIndicator,

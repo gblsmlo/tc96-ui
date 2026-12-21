@@ -24,8 +24,7 @@ export interface CollectionSelectionAction<D> {
   readonly disabledReason?: string
   readonly ids: readonly string[]
   readonly choices:
-    | readonly { readonly id: string; readonly label: string }[]
-    | null
+    readonly { readonly id: string; readonly label: string }[] | null
 }
 
 type RecordFields = Readonly<Record<string, unknown>>

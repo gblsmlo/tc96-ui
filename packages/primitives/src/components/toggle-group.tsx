@@ -1,30 +1,29 @@
-"use client";
+'use client'
 
-import type { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
-import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";
-import type { VariantProps } from "class-variance-authority";
-import * as React from "react";
-import { cn } from "@tc96/utils";
-import { Separator } from "@tc96/primitives/separator";
+import type { Toggle as TogglePrimitive } from '@base-ui/react/toggle'
+import { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group'
+import type { VariantProps } from 'class-variance-authority'
+import * as React from 'react'
+import { cn } from '@tc96/utils'
+import { Separator } from '@tc96/primitives/separator'
 import {
   Toggle as ToggleComponent,
   type toggleVariants,
-} from "@tc96/primitives/toggle";
+} from '@tc96/primitives/toggle'
 
 export const ToggleGroupContext: React.Context<
   VariantProps<typeof toggleVariants>
 > = React.createContext<VariantProps<typeof toggleVariants>>({
-  size: "default",
-  variant: "default",
-});
+  size: 'default',
+  variant: 'default',
+})
 
 export interface ToggleGroupProps
-  extends ToggleGroupPrimitive.Props,
-    VariantProps<typeof toggleVariants> {
+  extends ToggleGroupPrimitive.Props, VariantProps<typeof toggleVariants> {
   /** Visual style given to every item: `default` leaves a 2px gap, `outline` joins the items into one bordered strip. */
-  variant?: "default" | "outline";
+  variant?: 'default' | 'outline'
   /** Size given to every item. */
-  size?: "default" | "lg" | "sm";
+  size?: 'default' | 'lg' | 'sm'
 }
 
 /**
@@ -32,24 +31,24 @@ export interface ToggleGroupProps
  */
 export function ToggleGroup({
   className,
-  variant = "default",
-  size = "default",
-  orientation = "horizontal",
+  variant = 'default',
+  size = 'default',
+  orientation = 'horizontal',
   children,
   ...props
 }: ToggleGroupProps): React.ReactElement {
   return (
     <ToggleGroupPrimitive
       className={cn(
-        "flex w-fit *:focus-visible:z-10 dark:*:[[data-slot=separator]:has(+[data-slot=toggle]:hover)]:before:bg-input/64 dark:*:[[data-slot=separator]:has(+[data-slot=toggle][data-pressed])]:before:bg-input dark:*:[[data-slot=toggle]:hover+[data-slot=separator]]:before:bg-input/64 dark:*:[[data-slot=toggle][data-pressed]+[data-slot=separator]]:before:bg-input",
-        orientation === "horizontal"
-          ? "*:pointer-coarse:after:min-w-auto"
-          : "*:pointer-coarse:after:min-h-auto",
-        variant === "default"
-          ? "gap-0.5"
-          : orientation === "horizontal"
-            ? "*:not-first:rounded-s-none *:not-last:rounded-e-none *:not-first:border-s-0 *:not-last:border-e-0 *:not-first:not-data-[slot=separator]:before:-start-[0.5px] *:not-last:not-data-[slot=separator]:before:-end-[0.5px] *:not-first:before:rounded-s-none *:not-last:before:rounded-e-none"
-            : "flex-col *:not-first:rounded-t-none *:not-last:rounded-b-none *:not-first:border-t-0 *:not-last:border-b-0 *:not-first:not-data-[slot=separator]:before:-top-[0.5px] *:not-last:not-data-[slot=separator]:before:-bottom-[0.5px] *:not-first:before:rounded-t-none *:not-last:before:rounded-b-none *:data-[slot=toggle]:not-last:before:hidden dark:*:last:before:hidden dark:*:first:before:block",
+        'flex w-fit *:focus-visible:z-10 dark:*:[[data-slot=separator]:has(+[data-slot=toggle]:hover)]:before:bg-input/64 dark:*:[[data-slot=separator]:has(+[data-slot=toggle][data-pressed])]:before:bg-input dark:*:[[data-slot=toggle]:hover+[data-slot=separator]]:before:bg-input/64 dark:*:[[data-slot=toggle][data-pressed]+[data-slot=separator]]:before:bg-input',
+        orientation === 'horizontal'
+          ? '*:pointer-coarse:after:min-w-auto'
+          : '*:pointer-coarse:after:min-h-auto',
+        variant === 'default'
+          ? 'gap-0.5'
+          : orientation === 'horizontal'
+            ? '*:not-first:rounded-s-none *:not-last:rounded-e-none *:not-first:border-s-0 *:not-last:border-e-0 *:not-first:not-data-[slot=separator]:before:-start-[0.5px] *:not-last:not-data-[slot=separator]:before:-end-[0.5px] *:not-first:before:rounded-s-none *:not-last:before:rounded-e-none'
+            : 'flex-col *:not-first:rounded-t-none *:not-last:rounded-b-none *:not-first:border-t-0 *:not-last:border-b-0 *:not-first:not-data-[slot=separator]:before:-top-[0.5px] *:not-last:not-data-[slot=separator]:before:-bottom-[0.5px] *:not-first:before:rounded-t-none *:not-last:before:rounded-b-none *:data-[slot=toggle]:not-last:before:hidden dark:*:last:before:hidden dark:*:first:before:block',
         className,
       )}
       data-size={size}
@@ -62,16 +61,15 @@ export function ToggleGroup({
         {children}
       </ToggleGroupContext.Provider>
     </ToggleGroupPrimitive>
-  );
+  )
 }
 
 export interface ToggleGroupItemProps
-  extends TogglePrimitive.Props,
-    VariantProps<typeof toggleVariants> {
+  extends TogglePrimitive.Props, VariantProps<typeof toggleVariants> {
   /** Visual style; the value set on the group wins. */
-  variant?: "default" | "outline";
+  variant?: 'default' | 'outline'
   /** Size; the value set on the group wins. */
-  size?: "default" | "lg" | "sm";
+  size?: 'default' | 'lg' | 'sm'
 }
 
 /**
@@ -84,10 +82,10 @@ export function ToggleGroupItem({
   size,
   ...props
 }: ToggleGroupItemProps): React.ReactElement {
-  const context = React.useContext(ToggleGroupContext);
+  const context = React.useContext(ToggleGroupContext)
 
-  const resolvedVariant = context.variant || variant;
-  const resolvedSize = context.size || size;
+  const resolvedVariant = context.variant || variant
+  const resolvedSize = context.size || size
 
   return (
     <ToggleComponent
@@ -100,7 +98,7 @@ export function ToggleGroupItem({
     >
       {children}
     </ToggleComponent>
-  );
+  )
 }
 
 /**
@@ -108,19 +106,19 @@ export function ToggleGroupItem({
  */
 export function ToggleGroupSeparator({
   className,
-  orientation = "vertical",
+  orientation = 'vertical',
   ...props
 }: React.ComponentProps<typeof Separator>): React.ReactElement {
   return (
     <Separator
       className={cn(
-        "pointer-events-none relative bg-input before:absolute before:inset-0 dark:before:bg-input/32",
+        'pointer-events-none relative bg-input before:absolute before:inset-0 dark:before:bg-input/32',
         className,
       )}
       orientation={orientation}
       {...props}
     />
-  );
+  )
 }
 
-export { ToggleGroupPrimitive };
+export { ToggleGroupPrimitive }

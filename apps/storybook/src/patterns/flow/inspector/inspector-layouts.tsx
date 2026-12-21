@@ -21,8 +21,10 @@ import {
 
 type ConsumerHandledProps = 'onClose' | 'onTabChange' | 'open' | 'tab'
 
-interface StatefulInspectorProps
-  extends Omit<FlowInspectorProps, ConsumerHandledProps> {
+interface StatefulInspectorProps extends Omit<
+  FlowInspectorProps,
+  ConsumerHandledProps
+> {
   initialOpen?: boolean
   initialTab?: FlowInspectorTab
   onClose?: () => void

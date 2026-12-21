@@ -1,8 +1,7 @@
 import type { z } from 'zod'
 
 export type EntryParseResult =
-  | { success: true; value: string }
-  | { success: false; message: string }
+  { success: true; value: string } | { success: false; message: string }
 
 export type EntryParser = (raw: string) => EntryParseResult
 

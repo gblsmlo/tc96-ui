@@ -26,8 +26,7 @@ export interface DataTableAggregationLabels {
 
 /** Typed `meta` of a DataTable column; use it with `satisfies` on the column definition. */
 export interface DataTableColumnMeta<TData>
-  extends EditableCellMeta,
-    ColumnWidthMeta {
+  extends EditableCellMeta, ColumnWidthMeta {
   /** Aggregations offered in the footer menu of this column; replaces its `footer`. */
   aggregations?: readonly DataTableAggregation[]
   /** Aligns the header and every body cell of the column. Without it no class is added. */

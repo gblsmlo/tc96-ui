@@ -6,7 +6,7 @@ import path from 'node:path'
 export interface Scope {
   bun: string[]
   stories: string[]
-  biome: string[]
+  lint: string[]
   dependents: string[]
   watch?: { story?: string; source?: string; lib?: string }
 }
@@ -54,7 +54,7 @@ export function resolveScope(
   return {
     bun: [source],
     stories: hasStories ? [`src/${folder}/`] : [],
-    biome: hasStories ? [source, stories] : [source],
+    lint: hasStories ? [source, stories] : [source],
     dependents: [],
     ...declared,
   }
@@ -206,8 +206,8 @@ function vitestRun(
   )
 }
 
-function biomeCount(output: string): Counts {
-  return { files: Number(output.match(/Checked (\d+) files?/)?.[1] ?? 0) }
+function lintCount(output: string): Counts {
+  return { files: Number(output.match(/(?:Linted|in) (\d+) files?/)?.[1] ?? 0) }
 }
 
 async function declared(
@@ -219,8 +219,9 @@ async function declared(
   const id = deps ? 'declared+deps' : 'declared'
   const stories = storyDirs(scopes, name, deps)
   return [
-    await step(id, 'biome', ['bunx', 'biome', 'check', ...scope.biome], {
-      parse: biomeCount,
+    await step(id, 'format', ['bun', 'fmt', '--check', ...scope.lint]),
+    await step(id, 'lint', ['bun', 'lint', '--no-script', ...scope.lint], {
+      parse: lintCount,
     }),
     hasBunTests(scope.bun)
       ? await step(id, 'bun test', ['bun', 'test', '--isolate', ...scope.bun], {

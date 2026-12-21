@@ -101,8 +101,7 @@ export interface AiChat1AnswerProps {
   onCopy?: ((text: string, messageId: string) => void) | undefined
   /** Called with the id of the answer and the rating when the user rates it. */
   onFeedback?:
-    | ((messageId: string, feedback: AiChat1Feedback | null) => void)
-    | undefined
+    ((messageId: string, feedback: AiChat1Feedback | null) => void) | undefined
   /** Called with the id of the answer the user regenerates. */
   onRegenerate?: ((messageId: string) => void) | undefined
   /** The last answer is still growing. */

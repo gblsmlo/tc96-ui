@@ -16,11 +16,12 @@ export interface DataGridSearchTable {
 }
 
 /** Props of `DataGridSearch`; other props go to the `Input`. */
-export interface DataGridSearchProps<_TData extends RowData = RowData>
-  extends Omit<
-    React.ComponentProps<typeof Input>,
-    'onChange' | 'value' | 'type'
-  > {
+export interface DataGridSearchProps<
+  _TData extends RowData = RowData,
+> extends Omit<
+  React.ComponentProps<typeof Input>,
+  'onChange' | 'value' | 'type'
+> {
   /** Table whose global filter the input controls. */
   table: DataGridSearchTable
 }

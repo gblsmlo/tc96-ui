@@ -35,8 +35,10 @@ export interface ContactTag {
 }
 
 /** Props of `ContactWidget`. */
-export interface ContactWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface ContactWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /** Control shown beside the contact, such as a menu. */
   action?: ReactNode
   /** Title of the activity section. Defaults to `Atividade recente`. */

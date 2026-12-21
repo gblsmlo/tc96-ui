@@ -11,10 +11,8 @@ export interface ResetPassword2Values {
 }
 
 export interface ResetPassword2Labels
-  extends Pick<
-      AuthCommonLabels,
-      'errorTitle' | 'hidePassword' | 'showPassword'
-    >,
+  extends
+    Pick<AuthCommonLabels, 'errorTitle' | 'hidePassword' | 'showPassword'>,
     AuthNewPasswordLabels {
   backToLogin: string
   description: string
@@ -29,8 +27,7 @@ export interface ResetPassword2Labels
   title: string
 }
 
-export interface ResetPassword2Props
-  extends AuthBaseProps<ResetPassword2Labels> {
+export interface ResetPassword2Props extends AuthBaseProps<ResetPassword2Labels> {
   /**
    * Seconds left before the reset link expires; 0 shows the expired state and
    * without it no timer is shown.

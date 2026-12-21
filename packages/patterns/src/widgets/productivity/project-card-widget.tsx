@@ -35,8 +35,10 @@ export interface ProjectTag {
 }
 
 /** Props of `ProjectCardWidget`. */
-export interface ProjectCardWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface ProjectCardWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
   /** Text under the title. */

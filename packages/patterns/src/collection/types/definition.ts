@@ -265,9 +265,8 @@ export interface CollectionDefinition {
 }
 
 export type ElementOf<T> = T extends readonly (infer E)[] ? E : never
-export type IdsOfList<T> = ElementOf<T> extends infer I extends string
-  ? I
-  : never
+export type IdsOfList<T> =
+  ElementOf<T> extends infer I extends string ? I : never
 export type KeysOf<D, K extends string> = D extends {
   readonly [P in K]?: infer M
 }

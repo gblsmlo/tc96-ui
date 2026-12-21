@@ -89,8 +89,7 @@ export function readThreads(
   getComments(doc).forEach((thread, id) => {
     const messages = thread.get('messages')
     const resolvedBy = thread.get('resolvedBy') as
-      | RichTextEditor4User
-      | undefined
+      RichTextEditor4User | undefined
     threads.push({
       anchored: anchored(id),
       createdAt: Number(thread.get('createdAt') ?? 0),

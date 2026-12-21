@@ -1,4 +1,4 @@
-// biome-ignore-all lint/a11y/useSemanticElements: the WAI-ARIA grid pattern is used instead of table layout elements so the body can be virtualized
+/* oxlint-disable jsx-a11y/prefer-tag-over-role -- the WAI-ARIA grid pattern is used instead of table layout elements so the body can be virtualized */
 
 'use client'
 

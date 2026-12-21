@@ -40,7 +40,7 @@ Import direction: `composition/` → `hooks/`, `lib/` and `core.ts`. The pattern
 ## Verify
 
 ```bash
-bunx biome check packages/patterns/src/record-properties apps/storybook/src/patterns/record-properties
+bun fmt --check packages/patterns/src/record-properties apps/storybook/src/patterns/record-properties && bun lint --no-script packages/patterns/src/record-properties apps/storybook/src/patterns/record-properties
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-properties
 ```
 

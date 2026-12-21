@@ -60,8 +60,10 @@ export type ListRowFooterProps = ComponentPropsWithoutRef<'footer'>
 export type ListRowHeaderProps = ComponentPropsWithoutRef<'header'>
 export type ListRowLeadingProps = ComponentPropsWithoutRef<'div'>
 /** Props of `ListRowSelect`. */
-export interface ListRowSelectProps
-  extends Omit<ComponentPropsWithoutRef<typeof Checkbox>, 'children'> {
+export interface ListRowSelectProps extends Omit<
+  ComponentPropsWithoutRef<typeof Checkbox>,
+  'children'
+> {
   /**
    * Media that the checkbox replaces on hover, focus, checked and touch;
    * without it the checkbox is plain.
@@ -100,7 +102,7 @@ function PlainArea({
   ...props
 }: ComponentPropsWithoutRef<'div'>): ReactElement {
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: a mouse-only mirror of the stretched title trigger, which is the keyboard path
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a mouse-only mirror of the stretched title trigger, which is the keyboard path
     <div
       className={cn(
         'pointer-events-none relative z-10',

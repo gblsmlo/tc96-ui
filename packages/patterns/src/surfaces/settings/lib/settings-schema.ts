@@ -32,9 +32,7 @@ export interface SettingsSlotField {
 }
 
 export type SettingsValueField =
-  | SettingsSwitchField
-  | SettingsInputField
-  | SettingsSelectField
+  SettingsSwitchField | SettingsInputField | SettingsSelectField
 
 export type SettingsField = SettingsValueField | SettingsSlotField
 
@@ -48,22 +46,24 @@ type FieldsOf<D> = D extends { readonly fields: readonly (infer F)[] }
   ? F
   : never
 
-export type SettingsFieldIdOf<D> = FieldsOf<D> extends infer F
-  ? F extends { readonly control: 'slot' }
-    ? never
-    : F extends { readonly id: infer Id extends string }
+export type SettingsFieldIdOf<D> =
+  FieldsOf<D> extends infer F
+    ? F extends { readonly control: 'slot' }
+      ? never
+      : F extends { readonly id: infer Id extends string }
+        ? Id
+        : never
+    : never
+
+export type SettingsSlotIdOf<D> =
+  FieldsOf<D> extends infer F
+    ? F extends {
+        readonly control: 'slot'
+        readonly id: infer Id extends string
+      }
       ? Id
       : never
-  : never
-
-export type SettingsSlotIdOf<D> = FieldsOf<D> extends infer F
-  ? F extends {
-      readonly control: 'slot'
-      readonly id: infer Id extends string
-    }
-    ? Id
     : never
-  : never
 
 export type SettingsFieldValue<F> = F extends { readonly control: 'switch' }
   ? boolean
@@ -77,11 +77,13 @@ export type SettingsFieldValue<F> = F extends { readonly control: 'switch' }
       : never
 
 export type SettingsValue<D> = {
-  readonly [F in FieldsOf<D> as F extends { readonly control: 'slot' }
-    ? never
-    : F extends { readonly id: infer Id extends string }
-      ? Id
-      : never]: SettingsFieldValue<F>
+  readonly [
+    F in FieldsOf<D> as F extends { readonly control: 'slot' }
+      ? never
+      : F extends { readonly id: infer Id extends string }
+        ? Id
+        : never
+  ]: SettingsFieldValue<F>
 }
 
 export type SettingsSchema<D extends SettingsDefinition = SettingsDefinition> =

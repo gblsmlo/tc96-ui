@@ -7,9 +7,8 @@ import {
   seededRandom,
 } from './bench-harness'
 
-const { DataTable, useDataTable } = await import(
-  '../../packages/patterns/src/data-table'
-)
+const { DataTable, useDataTable } =
+  await import('../../packages/patterns/src/data-table')
 
 type TableColumn =
   import('../../packages/patterns/src/data-table').DataTableColumnDef<Row>

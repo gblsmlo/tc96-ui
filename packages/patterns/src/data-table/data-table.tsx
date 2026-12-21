@@ -85,7 +85,8 @@ export type DataTableSelectionActionsProp<TData extends RowData> =
 
 /** Props of `DataTable`. Also accepts the props of the root `table` element, except `children`. */
 export interface DataTableProps<TData extends RowData>
-  extends Omit<ComponentProps<'table'>, 'children'>,
+  extends
+    Omit<ComponentProps<'table'>, 'children'>,
     CollectionViewStatusProps<DataTableRowSkeletonAnatomy>,
     CollectionViewEndReachedProps {
   /** Table instance returned by `useDataTable`. */

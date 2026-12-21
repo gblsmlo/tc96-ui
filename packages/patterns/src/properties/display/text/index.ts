@@ -1,4 +1,1 @@
-export {
-  TextProperty,
-  type TextPropertyProps,
-} from './text-property'
+export { TextProperty, type TextPropertyProps } from './text-property'

@@ -5,7 +5,10 @@ import {
   statusAppearance,
   viewSettingsIcons,
 } from '@tc96/primitives/lib/vocabulary'
-import { type PropertyMeta, PropertyMetaIcon } from '@tc96/primitives/property-meta'
+import {
+  type PropertyMeta,
+  PropertyMetaIcon,
+} from '@tc96/primitives/property-meta'
 import type { ReactNode } from 'react'
 import type {
   ViewSettingsAppearance,

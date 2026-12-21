@@ -136,7 +136,7 @@ Import direction: a block folder → its group's `shared/`, its category's `shar
 - `shared/` files are not re-exported by a block `index.ts`; only types are. Renaming a `shared/` file changes the files every installed shell carries.
 - A data block takes `pending`, `error` and `onRetry`: `pending` renders its internal `<block>-skeleton.tsx` (`aria-busy="true"`, named by `labels.loading`) in place of the content and keeps the section header; `error` renders the error `StateSurface` with `labels.errorTitle` and `labels.errorDescription`, and a `labels.retry` button only with `onRetry`. `pending` wins over `error`, which wins over the empty state; a data domain is the exception: `Collection` draws its loading, empty and error states (`patterns/collection/AGENTS.md`); in a settings block with several sections, only the first stays and holds the state (`settings/shared/settings-load-state.tsx`).
 - Every visible or accessible text is a key of the block's labels type (`ShellLabels`, `AuthCommonLabels` and each auth block's own `*Labels`) with a pt-BR default in the group's `shared/labels.ts` or the block's `labels.ts`; `labels` is partial and merged over the defaults.
-- Links render through `renderLink(href)` as the Base UI `render` element of `SidebarMenuButton`, `SidebarMenuSubButton` and `BreadcrumbLink`; the default `renderAnchor` comes from `@tc96/primitives/render-anchor` (`packages/primitives/src/components/render-anchor.tsx`, an `own` item shared by every group), which carries the `biome-ignore` because the text arrives through the render prop.
+- Links render through `renderLink(href)` as the Base UI `render` element of `SidebarMenuButton`, `SidebarMenuSubButton` and `BreadcrumbLink`; the default `renderAnchor` comes from `@tc96/primitives/render-anchor` (`packages/primitives/src/components/render-anchor.tsx`, an `own` item shared by every group), which carries the `oxlint-disable-next-line` because the text arrives through the render prop.
 - Active items set both `isActive` (COSS `data-active`) and `aria-current="page"`. A branch with sub items starts open when it or a child is active. A leaf with `actions` shows the actions menu and drops its `badge`, because both sit at the right edge.
 - `ShellSearch` owns its open state and the ⌘K / Ctrl+K listener on `document`; picking a route closes the dialog, then calls `onNavigate(href)`.
 - `AppShellSectionRail` nests two `Sidebar collapsible="none"` (rail and section panel) inside one `Sidebar collapsible="icon"`, with `--sidebar-width` set to the icon width plus `16rem`; collapsing clips the panel and picking a section calls `setOpen(true)`. The workspace switcher and the account menu run `compact` in the rail, with their tooltips always shown.
@@ -214,13 +214,13 @@ Mistakes already made in this package; each line says what to do instead.
 - A new block updates, in the same change: `composition.graph.json`, `packages/registry/src/manifest.ts` and `manifest.test.ts`, `docs/consumers.md`, and `docs/architecture/public-api-exports.json` (`bun scripts/verify-public-api.ts --record`).
 - The story named in `composition.graph.json` `reference` must be self-contained, with no import of a local file (`./…`), or `build-registry.ts` fails. Every graph edge must also appear nested literally in some story of the folder, or `composition:check` fails.
 - A play on a sorted or paged list asserts a new record only where it is visible (Tasks1 sorts by due date and pages; the new task is not on page one).
-- Biome: lint only the files you changed (`git diff --name-only | xargs bunx biome check --write`). On a whole folder it rewrites files nobody touched. Never name a story or a function `Error` or `valueOf` (`noShadowRestrictedNames`).
+- Format and lint only the files you changed (`git diff --name-only | xargs bun fmt`). On a whole folder it rewrites files nobody touched. Never name a story or a function `Error` or `valueOf` (`no-shadow-restricted-names`).
 - The Bash tool runs zsh, which does not split an unquoted `$files`: pass lists through `xargs`.
 
 ## Verify
 
 ```bash
-bunx biome check packages/blocks/src apps/storybook/src/blocks apps/storybook/src/templates
+bun fmt --check packages/blocks/src apps/storybook/src/blocks apps/storybook/src/templates && bun lint --no-script packages/blocks/src apps/storybook/src/blocks apps/storybook/src/templates
 bun run typecheck && bun run storybook:typecheck
 bun run boundaries:check && bun run overrides:check && bun run public-api:check
 bun test --isolate packages/registry/src

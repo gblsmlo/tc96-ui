@@ -20,20 +20,19 @@ export interface RecordDialogNote extends RecordDialogNoteValues {
   id: string
 }
 
-export interface RecordDialogNoteProps
-  extends Omit<
-    RecordDialogFormProps<NoteRecordDialogSchema>,
-    | 'actions'
-    | 'children'
-    | 'defaultValues'
-    | 'icons'
-    | 'layout'
-    | 'onCreate'
-    | 'schema'
-    | 'texts'
-    | 'title'
-    | 'variant'
-  > {
+export interface RecordDialogNoteProps extends Omit<
+  RecordDialogFormProps<NoteRecordDialogSchema>,
+  | 'actions'
+  | 'children'
+  | 'defaultValues'
+  | 'icons'
+  | 'layout'
+  | 'onCreate'
+  | 'schema'
+  | 'texts'
+  | 'title'
+  | 'variant'
+> {
   /** The note to edit; without it, the dialog creates one. */
   note?: RecordDialogNote | null
   /** Called with the note id by the copy link button, which shows only while editing and when this is passed. */

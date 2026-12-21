@@ -1,12 +1,7 @@
 export type DocumentsKind = 'file' | 'link' | 'note' | 'page'
 
 export type DocumentsType =
-  | 'audio'
-  | 'document'
-  | 'image'
-  | 'link'
-  | 'note'
-  | 'video'
+  'audio' | 'document' | 'image' | 'link' | 'note' | 'video'
 
 export type DocumentsView = 'documents' | 'links' | 'media' | 'notes'
 
@@ -56,9 +51,7 @@ export interface DocumentsWrittenRecord extends DocumentsRecordBase {
 }
 
 export type DocumentsRecord =
-  | DocumentsFileRecord
-  | DocumentsLinkRecord
-  | DocumentsWrittenRecord
+  DocumentsFileRecord | DocumentsLinkRecord | DocumentsWrittenRecord
 
 /** The fields `documentsRowOf` derives from a record, because a definition groups by a record field and its `when` reads boolean fields only. */
 export interface DocumentsRowFields {
@@ -71,21 +64,10 @@ export interface DocumentsRowFields {
 export type DocumentsRow = DocumentsRecord & DocumentsRowFields
 
 export type DocumentsColumnId =
-  | 'access'
-  | 'createdAt'
-  | 'createdBy'
-  | 'name'
-  | 'size'
-  | 'type'
+  'access' | 'createdAt' | 'createdBy' | 'name' | 'size' | 'type'
 
 export type DocumentsActionId =
-  | 'delete'
-  | 'download'
-  | 'open'
-  | 'pin'
-  | 'rename'
-  | 'share'
-  | 'unpin'
+  'delete' | 'download' | 'open' | 'pin' | 'rename' | 'share' | 'unpin'
 
 export interface DocumentsPartsOptions {
   /** How the Tipo column renders: `plain` shows the icon and the label in the type tone, `badge` shows a badge. */

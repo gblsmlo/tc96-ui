@@ -6,8 +6,10 @@ import { Area, AreaChart, ResponsiveContainer, YAxis } from 'recharts'
 import { Amount } from '../widgets/shared/amount'
 import { WidgetShell } from '../widgets/shared/widget-shell'
 
-export interface AreaMetricWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface AreaMetricWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /** Muted line above the value, such as the source and the period. */
   caption?: ReactNode
   /** Stroke and gradient color of the chart. Defaults to `var(--chart-1)`. */

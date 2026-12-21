@@ -1,6 +1,9 @@
 import { Badge } from '@tc96/primitives/badge'
 import { CardPanel } from '@tc96/primitives/card'
-import { type AmountFormatOptions, formatAmount } from '@tc96/core/helpers/format'
+import {
+  type AmountFormatOptions,
+  formatAmount,
+} from '@tc96/core/helpers/format'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
@@ -69,8 +72,10 @@ export function DealList({
 }
 
 /** Props of `DealListItem`. */
-export interface DealListItemProps
-  extends Omit<ComponentProps<'li'>, 'children' | 'title'> {
+export interface DealListItemProps extends Omit<
+  ComponentProps<'li'>,
+  'children' | 'title'
+> {
   /** Expected close date or similar note, already formatted. */
   closeLabel?: ReactNode
   /** Company the deal is with. */
@@ -151,8 +156,10 @@ export function DealListItem({
 }
 
 /** Props of `DealsWidget`. */
-export interface DealsWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface DealsWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
   /** Deals in display order. */

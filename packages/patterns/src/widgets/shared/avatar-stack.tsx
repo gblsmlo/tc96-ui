@@ -31,8 +31,10 @@ const overflowClassNames: Record<AvatarStackSize, string> = {
 }
 
 /** Props of `AvatarStack`. */
-export interface AvatarStackProps
-  extends Omit<ComponentProps<'ul'>, 'children'> {
+export interface AvatarStackProps extends Omit<
+  ComponentProps<'ul'>,
+  'children'
+> {
   /** Accessible name of the list. Defaults to `Pessoas`. */
   'aria-label'?: string
   /** How many avatars are shown before the `+N` chip. Defaults to 3. */

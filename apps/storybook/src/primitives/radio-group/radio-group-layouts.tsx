@@ -34,8 +34,10 @@ export const radioGroupControlArgs: RadioGroupControls = {
   label: 'Framework',
 }
 
-interface ComposedRadioGroupProps
-  extends Omit<RadioGroupControls, 'defaultValue'> {
+interface ComposedRadioGroupProps extends Omit<
+  RadioGroupControls,
+  'defaultValue'
+> {
   defaultValue: string
   name?: string
   onValueChange?: (value: string) => void

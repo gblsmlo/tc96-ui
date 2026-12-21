@@ -135,11 +135,12 @@ export type RecordPropertiesOf<D> = D extends {
   ? P
   : never
 
-export type RecordPropertyIdOf<D> = RecordPropertiesOf<D> extends infer P
-  ? P extends { readonly id: infer Id extends string }
-    ? Id
+export type RecordPropertyIdOf<D> =
+  RecordPropertiesOf<D> extends infer P
+    ? P extends { readonly id: infer Id extends string }
+      ? Id
+      : never
     : never
-  : never
 
 export type RecordPropertyOptionValueOf<P> = P extends {
   readonly options: readonly { readonly value: infer V }[]
@@ -164,21 +165,24 @@ export type RecordPropertyValueOf<P> = P extends {
             : string | null
 
 export type RecordPropertiesValue<D> = {
-  readonly [P in RecordPropertiesOf<D> as P extends {
-    readonly id: infer Id extends string
-  }
-    ? Id
-    : never]: RecordPropertyValueOf<P>
-}
-
-export type RecordPropertyRuntimeIdOf<D> = RecordPropertiesOf<D> extends infer P
-  ? P extends {
-      readonly kind: 'people' | 'person' | 'select' | 'tags'
+  readonly [
+    P in RecordPropertiesOf<D> as P extends {
       readonly id: infer Id extends string
     }
-    ? Id
+      ? Id
+      : never
+  ]: RecordPropertyValueOf<P>
+}
+
+export type RecordPropertyRuntimeIdOf<D> =
+  RecordPropertiesOf<D> extends infer P
+    ? P extends {
+        readonly kind: 'people' | 'person' | 'select' | 'tags'
+        readonly id: infer Id extends string
+      }
+      ? Id
+      : never
     : never
-  : never
 
 export interface RecordPropertiesChangeDetails<Id extends string = string> {
   readonly id: Id

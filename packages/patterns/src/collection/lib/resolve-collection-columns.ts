@@ -3,12 +3,7 @@ import type { CollectionDefinition } from '../types/definition'
 export const collectionRenderedLayouts = ['datatable'] as const
 
 export type CollectionSkeleton =
-  | 'avatar'
-  | 'badge'
-  | 'control'
-  | 'none'
-  | 'text'
-  | 'title'
+  'avatar' | 'badge' | 'control' | 'none' | 'text' | 'title'
 
 export interface CollectionColumnDescription {
   readonly id: string

@@ -67,7 +67,7 @@ Import direction: `composition/` → `core.ts` → `lib/`; `composition/settings
 ## Verify
 
 ```bash
-bunx biome check packages/patterns/src/surfaces/settings
+bun fmt --check packages/patterns/src/surfaces/settings && bun lint --no-script packages/patterns/src/surfaces/settings
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 bun test packages/patterns/src/surfaces/settings packages/registry
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/surfaces/settings

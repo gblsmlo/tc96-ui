@@ -16,8 +16,7 @@ interface StatsFinanceSummaryBase {
   to: string
 }
 
-export interface StatsFinanceAllAccountsSummary
-  extends StatsFinanceSummaryBase {
+export interface StatsFinanceAllAccountsSummary extends StatsFinanceSummaryBase {
   account?: never
   scope: 'all'
   status?: never
@@ -30,8 +29,7 @@ export interface StatsFinanceOneAccountSummary extends StatsFinanceSummaryBase {
 }
 
 export type StatsFinanceSummary =
-  | StatsFinanceAllAccountsSummary
-  | StatsFinanceOneAccountSummary
+  StatsFinanceAllAccountsSummary | StatsFinanceOneAccountSummary
 
 export interface StatsFinanceLabels extends StatsLoadLabels {
   accountBalanceOn: (account: string, day: string) => string
@@ -51,10 +49,9 @@ export interface StatsFinanceLabels extends StatsLoadLabels {
   versus: (period: string) => string
 }
 
-export interface StatsFinanceLabelsOverride
-  extends Partial<
-    Omit<StatsFinanceLabels, 'accountStatusDescriptions' | 'accountStatuses'>
-  > {
+export interface StatsFinanceLabelsOverride extends Partial<
+  Omit<StatsFinanceLabels, 'accountStatusDescriptions' | 'accountStatuses'>
+> {
   accountStatusDescriptions?: Partial<
     StatsFinanceLabels['accountStatusDescriptions']
   >

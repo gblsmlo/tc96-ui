@@ -1,11 +1,7 @@
 import type { SettingsLoadLabels, SettingsLoadProps } from '../../shared/types'
 /** The kind of a next action; each has a label. */
 export type SettingsCatalog6ActionType =
-  | 'call'
-  | 'email'
-  | 'meeting'
-  | 'proposal'
-  | 'follow-up'
+  'call' | 'email' | 'meeting' | 'proposal' | 'follow-up'
 
 /** An action a lead must take before leaving a stage. */
 export interface SettingsCatalog6NextAction {

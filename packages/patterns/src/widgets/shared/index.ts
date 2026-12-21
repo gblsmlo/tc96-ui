@@ -11,10 +11,7 @@ export type { AmountProps } from './amount'
 export { Amount } from './amount'
 export type { AvatarStackPerson, AvatarStackProps } from './avatar-stack'
 export { AvatarStack } from './avatar-stack'
-export type {
-  ExpandableListProps,
-  WidgetExpandProps,
-} from './expandable-list'
+export type { ExpandableListProps, WidgetExpandProps } from './expandable-list'
 export {
   defaultExpandMaxHeight,
   defaultVisibleCount,

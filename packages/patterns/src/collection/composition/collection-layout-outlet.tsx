@@ -86,19 +86,19 @@ export type CollectionGalleryViewProps<TRecord> = Omit<
   'collection' | 'renderRecord'
 >
 
-export interface CollectionKanbanCardMove<TRecord>
-  extends KanbanCardMove<TRecord> {
+export interface CollectionKanbanCardMove<
+  TRecord,
+> extends KanbanCardMove<TRecord> {
   sourceGroup: CollectionGroup<TRecord>
   targetGroup: CollectionGroup<TRecord>
 }
 
 export type CollectionKanbanColumnState = Pick<KanbanColumnData, 'color'>
 
-export interface CollectionKanbanViewProps<TRecord>
-  extends Omit<
-    KanbanViewProps<TRecord>,
-    'columns' | 'getKey' | 'onRecordMove' | 'renderRecord'
-  > {
+export interface CollectionKanbanViewProps<TRecord> extends Omit<
+  KanbanViewProps<TRecord>,
+  'columns' | 'getKey' | 'onRecordMove' | 'renderRecord'
+> {
   getColumnState?: (
     group: CollectionGroup<TRecord>,
   ) => CollectionKanbanColumnState | undefined
@@ -112,8 +112,9 @@ export type CollectionListViewProps<TRecord> = Omit<
   'collection' | 'grouping' | 'renderRecord'
 >
 
-export interface CollectionLayoutOutletProps<TRecord extends RowData>
-  extends Pick<CollectionViewStatusProps<never>, 'emptyMessage' | 'loading'> {
+export interface CollectionLayoutOutletProps<
+  TRecord extends RowData,
+> extends Pick<CollectionViewStatusProps<never>, 'emptyMessage' | 'loading'> {
   /** The prepared records and groupings the active layout renders. */
   collection: CollectionRecords<TRecord>
   /** Groups already projected by the consumer; when omitted they come from the active grouping. */
@@ -246,8 +247,8 @@ function CollectionLayout<TRecord extends RowData>({
   )
   const canWriteGroup = Boolean(
     onRecordChange &&
-      collection.groupings.find(({ id }) => id === preferences.groupBy)
-        ?.setGroupId,
+    collection.groupings.find(({ id }) => id === preferences.groupBy)
+      ?.setGroupId,
   )
   const onRecordMove = useCallback(
     (move: KanbanCardMove<TRecord>) => {

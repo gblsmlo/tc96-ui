@@ -12,11 +12,7 @@ export type InboxKind =
   | 'task-due'
 
 export type InboxOrigin =
-  | 'deadline'
-  | 'monitoring'
-  | 'movement'
-  | 'publication'
-  | 'task'
+  'deadline' | 'monitoring' | 'movement' | 'publication' | 'task'
 
 export type InboxSort = 'newest' | 'oldest' | 'unread'
 
@@ -45,13 +41,7 @@ export interface InboxEntry {
 }
 
 export type InboxColumnId =
-  | 'area'
-  | 'due'
-  | 'entry'
-  | 'origin'
-  | 'read'
-  | 'reason'
-  | 'received'
+  'area' | 'due' | 'entry' | 'origin' | 'read' | 'reason' | 'received'
 
 export type InboxActionId = 'markRead' | 'open'
 

@@ -8,8 +8,10 @@ export interface ForgotPasswordValues {
   email: string
 }
 
-export interface ForgotPasswordLabels
-  extends Pick<AuthCommonLabels, 'email' | 'errorTitle'> {
+export interface ForgotPasswordLabels extends Pick<
+  AuthCommonLabels,
+  'email' | 'errorTitle'
+> {
   backToLogin: string
   description: string
   didNotReceive: string
@@ -21,8 +23,7 @@ export interface ForgotPasswordLabels
   title: string
 }
 
-export interface ForgotPasswordProps
-  extends AuthBaseProps<ForgotPasswordLabels> {
+export interface ForgotPasswordProps extends AuthBaseProps<ForgotPasswordLabels> {
   /**
    * E-mail the link or code was sent to, named in the description; without it
    * the text is generic.

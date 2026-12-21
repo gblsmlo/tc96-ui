@@ -1,5 +1,8 @@
 import { CardPanel } from '@tc96/primitives/card'
-import { type AmountFormatOptions, formatAmount } from '@tc96/core/helpers/format'
+import {
+  type AmountFormatOptions,
+  formatAmount,
+} from '@tc96/core/helpers/format'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
 import { clampRatio, ProgressRing } from '../shared/progress-ring'
@@ -9,8 +12,10 @@ import type { XpProgress } from './types'
 import { XpMeter } from './xp-meter'
 
 /** Props of `LevelWidget`. */
-export interface LevelWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface LevelWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
   /** Intl formatting options for the XP numbers. Defaults to a whole number. */

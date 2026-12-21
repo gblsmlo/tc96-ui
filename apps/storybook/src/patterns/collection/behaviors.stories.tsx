@@ -3023,17 +3023,15 @@ function DataGridProducts(
   const [errors, setErrors] = useState<Readonly<Record<string, string>>>({})
   const records = useMemo(
     () =>
-      DataGridProductRows.map(
-        (product): DataGridProductRow => ({
-          ...product,
-          errors:
-            errors[product.id] === undefined
-              ? undefined
-              : { stock: errors[product.id] },
-          saved: { stock: product.stock },
-          stock: drafts[product.id] ?? product.stock,
-        }),
-      ),
+      DataGridProductRows.map((product): DataGridProductRow => ({
+        ...product,
+        errors:
+          errors[product.id] === undefined
+            ? undefined
+            : { stock: errors[product.id] },
+        saved: { stock: product.stock },
+        stock: drafts[product.id] ?? product.stock,
+      })),
     [drafts, errors],
   )
   return (
@@ -5693,11 +5691,7 @@ export const NoHandler: Story = {
 }
 
 type ScreenDrawnLayout =
-  | 'calendar'
-  | 'datatable'
-  | 'gallery'
-  | 'kanban'
-  | 'list'
+  'calendar' | 'datatable' | 'gallery' | 'kanban' | 'list'
 
 const ScreenChooseLayout = async (
   container: HTMLElement,

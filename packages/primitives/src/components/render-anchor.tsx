@@ -1,8 +1,8 @@
-import type { ReactElement } from "react";
+import type { ReactElement } from 'react'
 
-export type RenderLink = (href: string) => ReactElement;
+export type RenderLink = (href: string) => ReactElement
 
 export const renderAnchor: RenderLink = (href) => (
-  // biome-ignore lint/a11y/useAnchorContent: the render prop merges the link text into this element
+  // oxlint-disable-next-line jsx-a11y/anchor-has-content -- the render prop merges the link text into this element
   <a href={href} />
-);
+)

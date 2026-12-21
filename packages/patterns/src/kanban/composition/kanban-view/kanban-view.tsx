@@ -31,7 +31,8 @@ import type {
 
 /** Props of `KanbanView`. */
 export interface KanbanViewProps<TCard = unknown>
-  extends CollectionViewLoadingProps,
+  extends
+    CollectionViewLoadingProps,
     CollectionViewSkeletonProps<KanbanCardSkeletonAnatomy> {
   /**
    * Columns with their cards; hidden columns stay in the data but are not

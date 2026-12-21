@@ -36,7 +36,7 @@ Import direction: `scatter-chart.tsx` → `lib/`. Nothing outside this folder is
 
 ```bash
 bun test packages/patterns/src/charts
-bunx biome check packages/patterns/src/charts apps/storybook/src/patterns/charts
+bun fmt --check packages/patterns/src/charts apps/storybook/src/patterns/charts && bun lint --no-script packages/patterns/src/charts apps/storybook/src/patterns/charts
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/charts
 ```

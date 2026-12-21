@@ -20,7 +20,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.2
+          bun-version: 1.5.0
 
       - uses: actions/setup-node@v4
         with:
@@ -40,6 +40,7 @@ jobs:
       - run: bun run composition:check
       - run: bun run core:check
       - run: bun run typecheck
+      - run: bun run format:check
       - run: bun run lint:ci
       - run: bun run storybook:typecheck
       - run: bun run storybook:lint
@@ -55,7 +56,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.2
+          bun-version: 1.5.0
 
       - uses: actions/setup-node@v4
         with:
@@ -81,7 +82,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.2
+          bun-version: 1.5.0
 
       - uses: actions/setup-node@v4
         with:

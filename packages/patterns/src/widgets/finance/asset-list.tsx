@@ -19,8 +19,10 @@ export function AssetList({
 }
 
 /** Props of `AssetListItem`. */
-export interface AssetListItemProps
-  extends Omit<ComponentProps<'li'>, 'title' | 'value'> {
+export interface AssetListItemProps extends Omit<
+  ComponentProps<'li'>,
+  'title' | 'value'
+> {
   /** Leading icon or logo of the asset. */
   icon?: ReactNode
   /** Secondary information on the end side, such as the 24h change. */

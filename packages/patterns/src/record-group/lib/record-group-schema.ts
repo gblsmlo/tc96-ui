@@ -1,11 +1,7 @@
 export type RecordGroupIconName = string
 
 export type RecordGroupTone =
-  | 'danger'
-  | 'info'
-  | 'neutral'
-  | 'success'
-  | 'warning'
+  'danger' | 'info' | 'neutral' | 'success' | 'warning'
 
 export interface RecordGroupAppearance {
   readonly kind: 'priority' | 'status'
@@ -143,8 +139,7 @@ interface RecordGroupDefinitionBase {
   readonly labels?: RecordGroupSchemaLabels
   readonly add?: {
     readonly items?: readonly (
-      | RecordGroupAddItemDefinition
-      | RecordGroupAddSeparatorDefinition
+      RecordGroupAddItemDefinition | RecordGroupAddSeparatorDefinition
     )[]
   }
   readonly filters?: readonly RecordGroupFilterDefinition[]
@@ -163,8 +158,7 @@ export interface RecordGroupListDefinition extends RecordGroupDefinitionBase {
   readonly actions?: readonly RecordGroupItemActionDefinition[]
 }
 
-export interface RecordGroupMetricsDefinition
-  extends RecordGroupDefinitionBase {
+export interface RecordGroupMetricsDefinition extends RecordGroupDefinitionBase {
   readonly display: 'metrics'
   readonly columns?: 1 | 2
   readonly metrics: readonly RecordGroupMetricDefinition[]
@@ -237,26 +231,31 @@ type MetricsOf<D> = D extends { readonly metrics: readonly (infer M)[] }
   ? M
   : never
 
-export type RecordGroupFieldIdOf<D> = FieldsOf<D> extends infer F
-  ? F extends { readonly id: infer Id extends string }
-    ? Id
+export type RecordGroupFieldIdOf<D> =
+  FieldsOf<D> extends infer F
+    ? F extends { readonly id: infer Id extends string }
+      ? Id
+      : never
     : never
-  : never
 
 export type RecordGroupFieldsValue<D> = {
-  readonly [F in FieldsOf<D> as F extends {
-    readonly id: infer Id extends string
-  }
-    ? Id
-    : never]?: RecordGroupFieldValueOf<F>
+  readonly [
+    F in FieldsOf<D> as F extends {
+      readonly id: infer Id extends string
+    }
+      ? Id
+      : never
+  ]?: RecordGroupFieldValueOf<F>
 }
 
 export type RecordGroupMetricsValue<D> = {
-  readonly [M in MetricsOf<D> as M extends {
-    readonly id: infer Id extends string
-  }
-    ? Id
-    : never]?: RecordGroupMetricValue
+  readonly [
+    M in MetricsOf<D> as M extends {
+      readonly id: infer Id extends string
+    }
+      ? Id
+      : never
+  ]?: RecordGroupMetricValue
 }
 
 export type RecordGroupValue<D> = D extends { readonly display: 'fields' }

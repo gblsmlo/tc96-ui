@@ -109,8 +109,7 @@ export interface KanbanCardProps extends useRender.ComponentProps<'article'> {
 
 export type KanbanCardActionProps = ComponentProps<typeof CardAction>
 /** Props of `KanbanCardActionButton`. */
-export interface KanbanCardActionButtonProps
-  extends useRender.ComponentProps<'button'> {
+export interface KanbanCardActionButtonProps extends useRender.ComponentProps<'button'> {
   /** `icon` for a square icon button. */
   size?: 'default' | 'icon'
 }
@@ -119,8 +118,7 @@ export type KanbanCardControlProps = ComponentPropsWithoutRef<'span'>
 export type KanbanCardFieldProps = ComponentPropsWithoutRef<'div'>
 export type KanbanCardFieldLabelProps = ComponentProps<typeof Text>
 /** Props of `KanbanCardFieldValue`. */
-export interface KanbanCardFieldValueProps
-  extends ComponentPropsWithoutRef<'div'> {
+export interface KanbanCardFieldValueProps extends ComponentPropsWithoutRef<'div'> {
   /**
    * Raises the value above the open trigger so its clicks never open the
    * card.

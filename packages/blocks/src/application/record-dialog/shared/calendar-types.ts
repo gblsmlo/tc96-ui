@@ -37,17 +37,16 @@ export interface RecordDialogCalendarValues {
   until: string | null
 }
 
-export interface RecordDialogCalendarProps
-  extends Omit<
-    RecordDialogFormProps<CalendarRecordDialogSchema>,
-    | 'defaultValues'
-    | 'icons'
-    | 'layout'
-    | 'onCreate'
-    | 'options'
-    | 'schema'
-    | 'variant'
-  > {
+export interface RecordDialogCalendarProps extends Omit<
+  RecordDialogFormProps<CalendarRecordDialogSchema>,
+  | 'defaultValues'
+  | 'icons'
+  | 'layout'
+  | 'onCreate'
+  | 'options'
+  | 'schema'
+  | 'variant'
+> {
   /** Called with the values when the user submits; the app saves them. A rejection shows its message in the dialog. */
   onCreate: (values: RecordDialogCalendarValues) => void | Promise<void>
   /** People offered by the guests picker. */

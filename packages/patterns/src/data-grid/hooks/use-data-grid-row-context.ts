@@ -5,9 +5,7 @@ import type { CollectionDensity } from '../types'
 import type { CellInteractions } from './use-data-grid-cell-events'
 
 export type DataGridRowSelectionOption =
-  | boolean
-  | ((row: never) => boolean)
-  | undefined
+  boolean | ((row: never) => boolean) | undefined
 
 export interface DataGridRowContextValue {
   columnLayouts: ColumnLayouts

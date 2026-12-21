@@ -23,8 +23,7 @@ export interface RowBodyEntry<TData extends RowData> {
 }
 
 export type BodyEntry<TData extends RowData> =
-  | GroupBodyEntry<TData>
-  | RowBodyEntry<TData>
+  GroupBodyEntry<TData> | RowBodyEntry<TData>
 
 interface BodyEntriesInput<TData extends RowData> {
   collapsedGroups: ReadonlySet<string>

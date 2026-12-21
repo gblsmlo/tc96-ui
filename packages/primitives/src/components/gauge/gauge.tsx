@@ -1,94 +1,96 @@
-"use client";
+'use client'
 
-import { Meter as MeterPrimitive } from "@base-ui/react/meter";
-import { cn } from "@tc96/utils";
-import { cva } from "class-variance-authority";
-import type * as React from "react";
+import { Meter as MeterPrimitive } from '@base-ui/react/meter'
+import { cn } from '@tc96/utils'
+import { cva } from 'class-variance-authority'
+import type * as React from 'react'
 
-export const gaugeVariantNames = ["bar", "segmented", "ring"] as const;
-export type GaugeVariant = (typeof gaugeVariantNames)[number];
-export const gaugeSizes = ["sm", "default", "lg"] as const;
-export type GaugeSize = (typeof gaugeSizes)[number];
+export const gaugeVariantNames = ['bar', 'segmented', 'ring'] as const
+export type GaugeVariant = (typeof gaugeVariantNames)[number]
+export const gaugeSizes = ['sm', 'default', 'lg'] as const
+export type GaugeSize = (typeof gaugeSizes)[number]
 export const gaugeTones = [
-  "primary",
-  "foreground",
-  "success",
-  "warning",
-  "destructive",
-  "info",
-] as const;
-export type GaugeTone = (typeof gaugeTones)[number];
+  'primary',
+  'foreground',
+  'success',
+  'warning',
+  'destructive',
+  'info',
+] as const
+export type GaugeTone = (typeof gaugeTones)[number]
 
-export const gaugeVariants = cva("", {
-  defaultVariants: { variant: "bar" },
+export const gaugeVariants = cva('', {
+  defaultVariants: { variant: 'bar' },
   variants: {
     variant: {
-      bar: "block w-full",
-      segmented: "block w-full",
-      ring: "relative inline-flex shrink-0",
+      bar: 'block w-full',
+      segmented: 'block w-full',
+      ring: 'relative inline-flex shrink-0',
     },
   },
-});
+})
 
-const gaugeTrackVariants = cva("block w-full overflow-hidden rounded-full", {
-  defaultVariants: { size: "default" },
+const gaugeTrackVariants = cva('block w-full overflow-hidden rounded-full', {
+  defaultVariants: { size: 'default' },
   variants: {
     size: {
-      sm: "h-1",
-      default: "h-2",
-      lg: "h-3",
+      sm: 'h-1',
+      default: 'h-2',
+      lg: 'h-3',
     },
   },
-});
+})
 
-const gaugeRingSizeVariants = cva("", {
-  defaultVariants: { size: "default" },
+const gaugeRingSizeVariants = cva('', {
+  defaultVariants: { size: 'default' },
   variants: {
     size: {
-      sm: "size-10",
-      default: "size-14",
-      lg: "size-20",
+      sm: 'size-10',
+      default: 'size-14',
+      lg: 'size-20',
     },
   },
-});
+})
 
-const gaugeFillVariants = cva("", {
-  defaultVariants: { tone: "primary" },
+const gaugeFillVariants = cva('', {
+  defaultVariants: { tone: 'primary' },
   variants: {
     tone: {
-      primary: "bg-primary",
-      foreground: "bg-foreground",
-      success: "bg-success",
-      warning: "bg-warning",
-      destructive: "bg-destructive",
-      info: "bg-info",
+      primary: 'bg-primary',
+      foreground: 'bg-foreground',
+      success: 'bg-success',
+      warning: 'bg-warning',
+      destructive: 'bg-destructive',
+      info: 'bg-info',
     },
   },
-});
+})
 
-const gaugeStrokeVariants = cva("", {
-  defaultVariants: { tone: "primary" },
+const gaugeStrokeVariants = cva('', {
+  defaultVariants: { tone: 'primary' },
   variants: {
     tone: {
-      primary: "stroke-primary",
-      foreground: "stroke-foreground",
-      success: "stroke-success",
-      warning: "stroke-warning",
-      destructive: "stroke-destructive",
-      info: "stroke-info",
+      primary: 'stroke-primary',
+      foreground: 'stroke-foreground',
+      success: 'stroke-success',
+      warning: 'stroke-warning',
+      destructive: 'stroke-destructive',
+      info: 'stroke-info',
     },
   },
-});
+})
 
-const RING_RADIUS = 42;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+const RING_RADIUS = 42
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
 
 export function gaugeRatio(value: number, min: number, max: number): number {
-  return max > min ? Math.min(Math.max((value - min) / (max - min), 0), 1) : 0;
+  return max > min ? Math.min(Math.max((value - min) / (max - min), 0), 1) : 0
 }
 
 export function filledSegments(ratio: number, segments: number): number {
-  return segments > 0 ? Math.round(Math.min(Math.max(ratio, 0), 1) * segments) : 0;
+  return segments > 0
+    ? Math.round(Math.min(Math.max(ratio, 0), 1) * segments)
+    : 0
 }
 
 function GaugeRingGraphic({
@@ -99,12 +101,12 @@ function GaugeRingGraphic({
   strokeWidth,
   tone,
 }: {
-  children?: React.ReactNode;
-  color?: string;
-  empty: boolean;
-  ratio: number;
-  strokeWidth: number;
-  tone: GaugeTone;
+  children?: React.ReactNode
+  color?: string
+  empty: boolean
+  ratio: number
+  strokeWidth: number
+  tone: GaugeTone
 }): React.ReactElement {
   return (
     <>
@@ -114,18 +116,18 @@ function GaugeRingGraphic({
         viewBox="0 0 100 100"
       >
         <circle
-          className={empty ? "stroke-input" : "stroke-muted"}
+          className={empty ? 'stroke-input' : 'stroke-muted'}
           cx="50"
           cy="50"
           fill="none"
           r={RING_RADIUS}
-          strokeDasharray={empty ? "6 10" : undefined}
+          strokeDasharray={empty ? '6 10' : undefined}
           strokeWidth={strokeWidth}
         />
         {empty ? null : (
           <circle
             className={cn(
-              "transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none",
+              'transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none',
               gaugeStrokeVariants({ tone }),
             )}
             cx="50"
@@ -134,7 +136,9 @@ function GaugeRingGraphic({
             fill="none"
             r={RING_RADIUS}
             strokeDasharray={RING_CIRCUMFERENCE}
-            strokeDashoffset={RING_CIRCUMFERENCE * (1 - Math.min(Math.max(ratio, 0), 1))}
+            strokeDashoffset={
+              RING_CIRCUMFERENCE * (1 - Math.min(Math.max(ratio, 0), 1))
+            }
             style={color ? { stroke: color } : undefined}
             strokeLinecap="round"
             strokeWidth={strokeWidth}
@@ -147,25 +151,27 @@ function GaugeRingGraphic({
         </span>
       ) : null}
     </>
-  );
+  )
 }
 
-export interface GaugeRingProps
-  extends Omit<React.ComponentProps<"div">, "children" | "color"> {
+export interface GaugeRingProps extends Omit<
+  React.ComponentProps<'div'>,
+  'children' | 'color'
+> {
   /** Content centered inside the ring, such as the formatted value. */
-  children?: React.ReactNode;
+  children?: React.ReactNode
   /** CSS color of the arc. Wins over `tone`; `data-tone` still reports `tone`. */
-  color?: string;
+  color?: string
   /** Draws a dashed empty track with no arc and sets `data-empty="true"`. Not the same as a ratio of zero. */
-  empty?: boolean;
+  empty?: boolean
   /** Share of the ring that is filled, from `0` to `1`; values outside are clamped. */
-  ratio: number;
+  ratio: number
   /** Diameter of the ring. */
-  size?: GaugeSize;
+  size?: GaugeSize
   /** Stroke width in viewBox units (the ring is drawn in a 100 by 100 box). */
-  strokeWidth?: number;
+  strokeWidth?: number
   /** Color token of the arc. */
-  tone?: GaugeTone;
+  tone?: GaugeTone
 }
 
 /**
@@ -178,20 +184,20 @@ export function GaugeRing({
   color,
   empty = false,
   ratio,
-  size = "default",
+  size = 'default',
   strokeWidth = 10,
-  tone = "primary",
+  tone = 'primary',
   ...props
 }: GaugeRingProps): React.ReactElement {
   return (
     <div
       aria-hidden="true"
       className={cn(
-        gaugeVariants({ variant: "ring" }),
+        gaugeVariants({ variant: 'ring' }),
         gaugeRingSizeVariants({ size }),
         className,
       )}
-      data-empty={empty ? "true" : undefined}
+      data-empty={empty ? 'true' : undefined}
       data-size={size}
       data-slot="gauge-ring"
       data-tone={tone}
@@ -207,29 +213,31 @@ export function GaugeRing({
         {children}
       </GaugeRingGraphic>
     </div>
-  );
+  )
 }
 
-export interface GaugeProps
-  extends Omit<MeterPrimitive.Root.Props, "children" | "className"> {
+export interface GaugeProps extends Omit<
+  MeterPrimitive.Root.Props,
+  'children' | 'className'
+> {
   /** Content centered inside the ring; used only when `variant` is `"ring"`. */
-  children?: React.ReactNode;
+  children?: React.ReactNode
   /** Classes added to the meter root, after the variant and size classes. */
-  className?: string;
+  className?: string
   /** CSS color of the fill (indicator, filled segments or ring arc). Wins over `tone`; `data-tone` still reports `tone`. */
-  color?: string;
+  color?: string
   /** Drops the fill and sets `data-empty="true"`, for a value that does not exist yet. Not the same as `value` zero. */
-  empty?: boolean;
+  empty?: boolean
   /** Number of segments when `variant` is `"segmented"`; `Math.round(ratio * segments)` of them are filled. */
-  segments?: number;
+  segments?: number
   /** Bar and segment thickness, or ring diameter. */
-  size?: GaugeSize;
+  size?: GaugeSize
   /** Ring stroke width in viewBox units; used only when `variant` is `"ring"`. */
-  strokeWidth?: number;
+  strokeWidth?: number
   /** Color token of the fill. */
-  tone?: GaugeTone;
+  tone?: GaugeTone
   /** Shape of the gauge: a continuous bar, a row of segments or a ring. */
-  variant?: GaugeVariant;
+  variant?: GaugeVariant
 }
 
 /**
@@ -244,25 +252,25 @@ export function Gauge({
   max = 100,
   min = 0,
   segments = 10,
-  size = "default",
+  size = 'default',
   strokeWidth = 10,
-  tone = "primary",
+  tone = 'primary',
   value,
-  variant = "bar",
+  variant = 'bar',
   ...props
 }: GaugeProps): React.ReactElement {
-  const fillStyle = color ? { backgroundColor: color } : undefined;
-  const ratio = empty ? 0 : gaugeRatio(value, min, max);
-  const filled = filledSegments(ratio, segments);
+  const fillStyle = color ? { backgroundColor: color } : undefined
+  const ratio = empty ? 0 : gaugeRatio(value, min, max)
+  const filled = filledSegments(ratio, segments)
 
   return (
     <MeterPrimitive.Root
       className={cn(
         gaugeVariants({ variant }),
-        variant === "ring" ? gaugeRingSizeVariants({ size }) : undefined,
+        variant === 'ring' ? gaugeRingSizeVariants({ size }) : undefined,
         className,
       )}
-      data-empty={empty ? "true" : undefined}
+      data-empty={empty ? 'true' : undefined}
       data-size={size}
       data-slot="gauge"
       data-tone={tone}
@@ -272,15 +280,15 @@ export function Gauge({
       value={Math.min(Math.max(value, min), max)}
       {...props}
     >
-      {variant === "bar" ? (
+      {variant === 'bar' ? (
         <MeterPrimitive.Track
-          className={cn(gaugeTrackVariants({ size }), "bg-muted")}
+          className={cn(gaugeTrackVariants({ size }), 'bg-muted')}
           data-slot="gauge-track"
         >
           {empty ? null : (
             <MeterPrimitive.Indicator
               className={cn(
-                "block h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none",
+                'block h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none',
                 gaugeFillVariants({ tone }),
               )}
               data-slot="gauge-indicator"
@@ -289,19 +297,22 @@ export function Gauge({
           )}
         </MeterPrimitive.Track>
       ) : null}
-      {variant === "segmented" ? (
+      {variant === 'segmented' ? (
         <MeterPrimitive.Track
-          className={cn(gaugeTrackVariants({ size }), "flex gap-0.5 rounded-none")}
+          className={cn(
+            gaugeTrackVariants({ size }),
+            'flex gap-0.5 rounded-none',
+          )}
           data-slot="gauge-track"
         >
           {Array.from({ length: segments }, (_, segment) => (
             <span
               aria-hidden="true"
               className={cn(
-                "flex-1 rounded-full",
-                segment < filled ? gaugeFillVariants({ tone }) : "bg-muted",
+                'flex-1 rounded-full',
+                segment < filled ? gaugeFillVariants({ tone }) : 'bg-muted',
               )}
-              data-filled={segment < filled ? "true" : "false"}
+              data-filled={segment < filled ? 'true' : 'false'}
               style={segment < filled ? fillStyle : undefined}
               data-slot="gauge-segment"
               key={segment}
@@ -309,7 +320,7 @@ export function Gauge({
           ))}
         </MeterPrimitive.Track>
       ) : null}
-      {variant === "ring" ? (
+      {variant === 'ring' ? (
         <GaugeRingGraphic
           color={color}
           empty={empty}
@@ -321,26 +332,28 @@ export function Gauge({
         </GaugeRingGraphic>
       ) : null}
     </MeterPrimitive.Root>
-  );
+  )
 }
 
 export interface GaugeStackPart {
   /** CSS color of the part; defaults to the `--chart-1` to `--chart-5` tokens in order. */
-  color?: string;
+  color?: string
   /** Stable key of the part. */
-  id: string;
+  id: string
   /** Accessible text of the part, already formatted by the consumer, read by screen readers only. */
-  label: React.ReactNode;
+  label: React.ReactNode
   /** Weight of the part; each part grows in proportion to it, and a negative value counts as zero. */
-  value: number;
+  value: number
 }
 
-export interface GaugeStackProps
-  extends Omit<React.ComponentProps<"ul">, "children"> {
+export interface GaugeStackProps extends Omit<
+  React.ComponentProps<'ul'>,
+  'children'
+> {
   /** The parts of the total, in order. */
-  parts: readonly GaugeStackPart[];
+  parts: readonly GaugeStackPart[]
   /** Bar thickness. */
-  size?: GaugeSize;
+  size?: GaugeSize
 }
 
 /**
@@ -350,12 +363,12 @@ export interface GaugeStackProps
 export function GaugeStack({
   className,
   parts,
-  size = "default",
+  size = 'default',
   ...props
 }: GaugeStackProps): React.ReactElement {
   return (
     <ul
-      className={cn(gaugeTrackVariants({ size }), "flex gap-0.5", className)}
+      className={cn(gaugeTrackVariants({ size }), 'flex gap-0.5', className)}
       data-size={size}
       data-slot="gauge-stack"
       {...props}
@@ -375,5 +388,5 @@ export function GaugeStack({
         </li>
       ))}
     </ul>
-  );
+  )
 }

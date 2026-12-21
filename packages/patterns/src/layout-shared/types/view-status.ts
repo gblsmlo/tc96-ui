@@ -15,7 +15,8 @@ export interface CollectionViewEmptyProps {
 }
 
 export interface CollectionViewStatusProps<TAnatomy>
-  extends CollectionViewLoadingProps,
+  extends
+    CollectionViewLoadingProps,
     CollectionViewSkeletonProps<TAnatomy>,
     CollectionViewEmptyProps {}
 

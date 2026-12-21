@@ -14,7 +14,8 @@ const halfHourMs = 30 * 60 * 1000
 
 /** Props of `UpcomingEventWidget`. */
 export interface UpcomingEventWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'onCopy' | 'title'>,
+  extends
+    Omit<ComponentProps<'div'>, 'children' | 'onCopy' | 'title'>,
     DateFormatOptions {
   /** Accessible name of the copy button. Defaults to `Copiar link`. */
   copyLabel?: string

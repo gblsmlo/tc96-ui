@@ -78,8 +78,7 @@ export interface PhoneInputLabels {
 }
 
 export interface PhonePropertyLabels
-  extends PropertyEntryListLabels,
-    PhoneInputLabels {
+  extends PropertyEntryListLabels, PhoneInputLabels {
   required: string
 }
 

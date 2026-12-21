@@ -1,4 +1,7 @@
-import { emptyValueLabels, priorityLabels } from '@tc96/primitives/lib/vocabulary'
+import {
+  emptyValueLabels,
+  priorityLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
 
 const empty = emptyValueLabels.display

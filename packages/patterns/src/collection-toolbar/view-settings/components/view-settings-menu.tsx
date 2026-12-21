@@ -34,11 +34,7 @@ import { ViewSettingsShowAllFields } from './view-settings-show-all-fields'
 import { ViewSettingsSubmenu } from './view-settings-submenu'
 
 export type ViewSettingsChangeReason =
-  | 'clear'
-  | 'item'
-  | 'mode'
-  | 'reset'
-  | 'showAll'
+  'clear' | 'item' | 'mode' | 'reset' | 'showAll'
 
 export interface ViewSettingsChangeDetails {
   /** Item id for `item`, `mode` for `mode`, the fields group id for `showAll` and field toggles; absent for `clear` and `reset`. */
@@ -162,8 +158,7 @@ export function ViewSettingsMenu<S extends AnyViewSettingsSchema>({
     | Readonly<Record<string, readonly ViewSettingsSchemaOption[] | undefined>>
     | undefined
   const runtimeLoading = loading as
-    | Readonly<Record<string, boolean | undefined>>
-    | undefined
+    Readonly<Record<string, boolean | undefined>> | undefined
 
   const latestRecord = () => toValueRecord(latest.current)
   const setItem = (id: string, next: JsonValue) => {

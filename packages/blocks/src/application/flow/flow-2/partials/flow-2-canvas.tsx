@@ -8,11 +8,10 @@ import { FlowToolButton } from '../../shared/flow-tool-button'
 import type { FlowPageLabels } from '../../shared/types'
 import { flow2Labels } from './flow-2-labels'
 
-export interface Flow2CanvasProps
-  extends Omit<
-    ComponentProps<typeof FlowCanvas>,
-    'children' | 'direction' | 'labels'
-  > {
+export interface Flow2CanvasProps extends Omit<
+  ComponentProps<typeof FlowCanvas>,
+  'children' | 'direction' | 'labels'
+> {
   /** Page labels; defaults to the agent labels. */
   labels?: FlowPageLabels
   /** Disables the Organizar árvore button. */

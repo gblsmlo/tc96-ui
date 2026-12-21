@@ -1,0 +1,27 @@
+[fmt]
+printWidth = 80
+tabWidth = 2
+semi = false
+singleQuote = true
+trailingComma = "all"
+arrowParens = "always"
+ignorePatterns = [
+  "**/*.md",
+  "**/*.mdx",
+  "**/*.yml",
+  "**/*.yaml",
+  "**/*.html",
+  "**/*.toml",
+  "apps/storybook/public/mockServiceWorker.js",
+]
+
+[lint]
+
+[lint.rules]
+"react/exhaustive-deps" = "warn"
+"react/no-array-index-key" = "warn"
+"typescript/no-empty-object-type" = "warn"
+"jsx-a11y/click-events-have-key-events" = "error"
+"jsx-a11y/label-has-associated-control" = "error"
+"jsx-a11y/no-noninteractive-tabindex" = "error"
+"jsx-a11y/no-static-element-interactions" = "warn"

@@ -11,10 +11,8 @@ export interface ResetPasswordValues {
 }
 
 export interface ResetPasswordLabels
-  extends Pick<
-      AuthCommonLabels,
-      'errorTitle' | 'hidePassword' | 'showPassword'
-    >,
+  extends
+    Pick<AuthCommonLabels, 'errorTitle' | 'hidePassword' | 'showPassword'>,
     AuthNewPasswordLabels {
   backToLogin: string
   description: string

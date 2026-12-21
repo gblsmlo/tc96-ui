@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "./themes/presets.css";
+@import 'tailwindcss';
+@import './themes/presets.css';
 
 @source "../../../../../packages/*/src/**/*.{ts,tsx}";
 
@@ -178,34 +178,34 @@
   }
 }
 
-[data-slot="switch"] {
+[data-slot='switch'] {
   --input: var(--switch-track);
 }
 
-[role^="menuitem"][data-slot^="menu-"]:focus-visible,
-[role^="menuitem"][data-slot^="context-menu-"]:focus-visible {
+[role^='menuitem'][data-slot^='menu-']:focus-visible,
+[role^='menuitem'][data-slot^='context-menu-']:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: -2px;
 }
 
-[data-slot="menu-shortcut"],
-[data-slot="context-menu-shortcut"] {
+[data-slot='menu-shortcut'],
+[data-slot='context-menu-shortcut'] {
   color: var(--muted-foreground);
 }
 
-[data-slot="alert"],
-[data-slot="toast-icon"] {
+[data-slot='alert'],
+[data-slot='toast-icon'] {
   --success: var(--success-foreground);
   --warning: var(--warning-foreground);
 }
 
 @layer utilities {
-  [data-slot="card"] {
+  [data-slot='card'] {
     --card-surface-radius: var(--card-radius, var(--radius-lg));
     border-radius: var(--card-surface-radius);
   }
 
-  [data-slot="card"]::before {
+  [data-slot='card']::before {
     border-radius: calc(var(--card-surface-radius) - 1px);
   }
 }

@@ -71,7 +71,7 @@ export function ChatLoadingState({
   children?: ReactNode
 }): ReactElement {
   return (
-    // biome-ignore lint/a11y/useSemanticElements: COSS Chat markup, kept as published; an <output> would change the element consumers style and query
+    // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- COSS Chat markup, kept as published; an <output> would change the element consumers style and query
     <div role="status" className="flex flex-col gap-5 py-4">
       <span className="sr-only">{label}</span>
       {LOADING_ROWS.map(({ side, id }) => (
@@ -120,7 +120,7 @@ export function ChatStatusBar({
   action?: ReactNode
 }): ReactElement {
   return (
-    // biome-ignore lint/a11y/useSemanticElements: COSS Chat markup, kept as published; an <output> would change the element consumers style and query
+    // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- COSS Chat markup, kept as published; an <output> would change the element consumers style and query
     <div
       role="status"
       className="flex shrink-0 items-center justify-between gap-3 border-border/60 border-y bg-muted/72 px-5 py-2.5"

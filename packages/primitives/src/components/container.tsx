@@ -1,38 +1,38 @@
-"use client";
+'use client'
 
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
-import { cn } from "@tc96/utils";
-import { cva, type VariantProps } from "class-variance-authority";
-import type * as React from "react";
+import { mergeProps } from '@base-ui/react/merge-props'
+import { useRender } from '@base-ui/react/use-render'
+import { cn } from '@tc96/utils'
+import { cva, type VariantProps } from 'class-variance-authority'
+import type * as React from 'react'
 
-export const containerVariants = cva("mx-auto w-full", {
+export const containerVariants = cva('mx-auto w-full', {
   defaultVariants: {
     padded: true,
-    size: "lg",
+    size: 'lg',
   },
   variants: {
     padded: {
-      false: "",
-      true: "px-4 sm:px-6",
+      false: '',
+      true: 'px-4 sm:px-6',
     },
     size: {
-      full: "max-w-full",
-      lg: "max-w-screen-lg",
-      md: "max-w-screen-md",
-      sm: "max-w-screen-sm",
-      xl: "max-w-screen-xl",
+      full: 'max-w-full',
+      lg: 'max-w-screen-lg',
+      md: 'max-w-screen-md',
+      sm: 'max-w-screen-sm',
+      xl: 'max-w-screen-xl',
     },
   },
-});
+})
 
-type ContainerVariantProps = VariantProps<typeof containerVariants>;
+type ContainerVariantProps = VariantProps<typeof containerVariants>
 
-export interface ContainerProps extends useRender.ComponentProps<"div"> {
+export interface ContainerProps extends useRender.ComponentProps<'div'> {
   /** Adds horizontal padding (`px-4`, `px-6` from `sm`). Defaults to `true`. */
-  padded?: ContainerVariantProps["padded"];
+  padded?: ContainerVariantProps['padded']
   /** Maximum width: `sm`, `md`, `lg` and `xl` map to the Tailwind `screen` widths, `full` removes the limit. Defaults to `lg`. */
-  size?: ContainerVariantProps["size"];
+  size?: ContainerVariantProps['size']
 }
 
 /** A horizontally centered block with a maximum width, for the content of a page. Renders a `div`; `render` swaps the element. */
@@ -45,12 +45,12 @@ export function Container({
 }: ContainerProps): React.ReactElement {
   const defaultProps = {
     className: cn(containerVariants({ padded, size }), className),
-    "data-slot": "container",
-  };
+    'data-slot': 'container',
+  }
 
   return useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(defaultProps, props),
+    defaultTagName: 'div',
+    props: mergeProps<'div'>(defaultProps, props),
     render,
-  });
+  })
 }

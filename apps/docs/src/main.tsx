@@ -4,7 +4,9 @@ function App() {
   return (
     <main>
       <h1>TC96</h1>
-      <p>A documentação é escrita em Fumadocs MDX em <code>content/docs</code>.</p>
+      <p>
+        A documentação é escrita em Fumadocs MDX em <code>content/docs</code>.
+      </p>
     </main>
   )
 }

@@ -1,5 +1,8 @@
 import { CardPanel } from '@tc96/primitives/card'
-import { type AmountFormatOptions, formatAmount } from '@tc96/core/helpers/format'
+import {
+  type AmountFormatOptions,
+  formatAmount,
+} from '@tc96/core/helpers/format'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
 import { Amount } from '../shared/amount'
@@ -27,8 +30,10 @@ export interface InvoiceStatus {
 }
 
 /** Props of `InvoiceStatusWidget`. */
-export interface InvoiceStatusWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface InvoiceStatusWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
   /**

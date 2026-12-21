@@ -730,7 +730,7 @@ export const ChoosePlan: Story = {
           icon={<plan.icon aria-hidden="true" />}
           key={plan.id}
           render={(props) => (
-            // biome-ignore lint/a11y/noLabelWithoutControl: the Radio in actions is the control
+            // oxlint-disable-next-line jsx-a11y/label-has-associated-control -- the Radio in actions is the control
             <label {...props} />
           )}
           title={plan.title}
@@ -792,7 +792,7 @@ export const NotificationChannels: Story = {
           icon={<channel.icon aria-hidden="true" />}
           key={channel.id}
           render={(props) => (
-            // biome-ignore lint/a11y/noLabelWithoutControl: the Checkbox in actions is the control
+            // oxlint-disable-next-line jsx-a11y/label-has-associated-control -- the Checkbox in actions is the control
             <label {...props} />
           )}
           title={channel.title}

@@ -156,10 +156,10 @@ Hover-only affordances pair `group-hover` with `group-focus-within` and `pointer
 The React-free rule is proved by a test that walks the imports of `core-definition.ts`, and the no-literal rule by a test that parses every non-test source file of the folder. The state rules, the selection rules, the option labels and the resolvers are proved by the tests next to each file in `lib/`; interface behavior is played in Storybook. The bun tests of `composition/` that render (the outlet throws on a missing required prop, the footer stays busy while the layout loads) run in JSDOM.
 
 ```bash
-bun run test:scope collection          # biome, bun test, boundaries, overrides and the plays of src/patterns/collection/
+bun run test:scope collection          # format, lint, bun test, boundaries, overrides and the plays of src/patterns/collection/
 bun run test:scope collection --deps   # adds the plays of the six layouts the outlet mounts
 bun test --isolate packages/patterns/src/collection
-bunx biome check packages/patterns/src/collection
+bun fmt --check packages/patterns/src/collection && bun lint --no-script packages/patterns/src/collection
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection
 ```

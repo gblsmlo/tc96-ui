@@ -59,8 +59,7 @@ export interface Dashboard2MixSummaryItem {
  * to override the pt-BR defaults.
  */
 export interface Dashboard2Labels
-  extends DashboardHeaderLabels,
-    DashboardTableLabels {
+  extends DashboardHeaderLabels, DashboardTableLabels {
   columnActions: string
   columnCustomer: string
   columnOrder: string
@@ -89,8 +88,7 @@ export interface Dashboard2Labels
 }
 
 export interface Dashboard2Props
-  extends DashboardFormatProps,
-    DashboardHeaderProps {
+  extends DashboardFormatProps, DashboardHeaderProps {
   /** Revenue share per sales channel. */
   channels: Dashboard2Channel[]
   /** Extra classes merged onto the root element. */

@@ -6,9 +6,8 @@ const { cleanup, render, waitFor } = await import('@testing-library/react')
 const { viewStatusLabels } = await import('@tc96/primitives/lib/vocabulary')
 const { Screen, records } = await import('../test/outlet-screen')
 const { CollectionProvider } = await import('../store/collection-provider')
-const { CollectionLayoutFallback } = await import(
-  './collection-layout-fallback'
-)
+const { CollectionLayoutFallback } =
+  await import('./collection-layout-fallback')
 const { CollectionLayoutOutlet } = await import('./collection-layout-outlet')
 
 afterEach(cleanup)

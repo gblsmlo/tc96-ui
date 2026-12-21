@@ -181,8 +181,7 @@ function ServerProps(): ReactElement {
   }
 
   const docsParameters = preparedMeta.parameters?.docs as
-    | { extractArgTypes?: (component: unknown) => StrictArgTypes }
-    | undefined
+    { extractArgTypes?: (component: unknown) => StrictArgTypes } | undefined
   const mainRows = mergeServiceArgTypes({
     payload: docgen.data,
     storyId: preparedMeta.id,

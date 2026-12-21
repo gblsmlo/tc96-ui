@@ -59,7 +59,6 @@ export function ChatReplyPreview({
   const [isPresent, safeToRemove] = usePresence()
   const own = side === 'outgoing'
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Remeasure the source on exit after the viewport or keyboard may have moved.
   useLayoutEffect(() => {
     const anchor = anchorRef.current
     const bubble = bubbleRef.current
@@ -166,7 +165,7 @@ export function ChatReplyPreview({
                 }}
                 transition={{ duration: reduceMotion ? 0 : 0.18 }}
               >
-                {/* biome-ignore lint/a11y/useSemanticElements: COSS Chat markup, kept as published; an <output> would change the element consumers style and query */}
+                {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- COSS Chat markup, kept as published; an <output> would change the element consumers style and query */}
                 <span role="status" className="min-w-0 truncate">
                   {isPresent ? replyLabel : author}
                 </span>

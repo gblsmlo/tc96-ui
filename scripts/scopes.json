@@ -25,14 +25,14 @@
   },
   "properties/display/attachments": {
     "stories": ["src/patterns/properties/usage/attachments/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/attachments",
       "apps/storybook/src/patterns/properties/usage/attachments"
     ]
   },
   "properties/display/date": {
     "stories": ["src/patterns/properties/usage/date/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/date",
       "apps/storybook/src/patterns/properties/usage/date"
     ],
@@ -44,98 +44,98 @@
   },
   "properties/display/date-range": {
     "stories": ["src/patterns/properties/usage/date-range/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/date-range",
       "apps/storybook/src/patterns/properties/usage/date-range"
     ]
   },
   "properties/display/editable-text": {
     "stories": ["src/patterns/properties/usage/editable-text/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/editable-text",
       "apps/storybook/src/patterns/properties/usage/editable-text"
     ]
   },
   "properties/display/email": {
     "stories": ["src/patterns/properties/usage/email/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/email",
       "apps/storybook/src/patterns/properties/usage/email"
     ]
   },
   "properties/display/flag": {
     "stories": ["src/patterns/properties/usage/flag/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/flag",
       "apps/storybook/src/patterns/properties/usage/flag"
     ]
   },
   "properties/display/icon-label": {
     "stories": ["src/patterns/properties/usage/icon-label/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/icon-label",
       "apps/storybook/src/patterns/properties/usage/icon-label"
     ]
   },
   "properties/display/people": {
     "stories": ["src/patterns/properties/usage/people/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/people",
       "apps/storybook/src/patterns/properties/usage/people"
     ]
   },
   "properties/display/person": {
     "stories": ["src/patterns/properties/usage/person/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/person",
       "apps/storybook/src/patterns/properties/usage/person"
     ]
   },
   "properties/display/phone": {
     "stories": ["src/patterns/properties/usage/phone/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/phone",
       "apps/storybook/src/patterns/properties/usage/phone"
     ]
   },
   "properties/display/phone-input": {
     "stories": ["src/patterns/properties/usage/phone-input/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/phone-input",
       "apps/storybook/src/patterns/properties/usage/phone-input"
     ]
   },
   "properties/display/reference": {
     "stories": ["src/patterns/properties/usage/reference/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/reference",
       "apps/storybook/src/patterns/properties/usage/reference"
     ]
   },
   "properties/display/schedule": {
     "stories": ["src/patterns/properties/usage/schedule/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/schedule",
       "apps/storybook/src/patterns/properties/usage/schedule"
     ]
   },
   "properties/display/select": {
     "stories": ["src/patterns/properties/usage/select/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/select",
       "apps/storybook/src/patterns/properties/usage/select"
     ]
   },
   "properties/display/tags": {
     "stories": ["src/patterns/properties/usage/tags/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/tags",
       "apps/storybook/src/patterns/properties/usage/tags"
     ]
   },
   "properties/display/text": {
     "stories": ["src/patterns/properties/usage/text/"],
-    "biome": [
+    "lint": [
       "packages/patterns/src/properties/display/text",
       "apps/storybook/src/patterns/properties/usage/text"
     ]

@@ -30,8 +30,9 @@ import {
 
 export type { PersonPropertyOption }
 
-export interface PersonPropertyActionContext<TValue extends string = string>
-  extends PropertyChangeContext<TValue | null> {
+export interface PersonPropertyActionContext<
+  TValue extends string = string,
+> extends PropertyChangeContext<TValue | null> {
   option: PersonPropertyOption<TValue>
 }
 

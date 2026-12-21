@@ -12,8 +12,10 @@ import { WidgetShell } from '../shared/widget-shell'
 import type { Achievement } from './types'
 
 /** Props of `AchievementsWidget`. */
-export interface AchievementsWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface AchievementsWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /** Achievements in display order. */
   achievements: readonly Achievement[]
   /** Control shown at the end of the header; replaces the unlocked count. */

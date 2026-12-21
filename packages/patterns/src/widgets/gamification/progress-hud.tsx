@@ -1,5 +1,8 @@
 import { FireIcon, TrophyIcon } from '@phosphor-icons/react'
-import { type AmountFormatOptions, formatAmount } from '@tc96/core/helpers/format'
+import {
+  type AmountFormatOptions,
+  formatAmount,
+} from '@tc96/core/helpers/format'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { MetricPill } from '../shared/metric-pill'
@@ -8,8 +11,10 @@ import type { XpProgress } from './types'
 import { XpMeter } from './xp-meter'
 
 /** Props of `ProgressHud`. */
-export interface ProgressHudProps
-  extends Omit<ComponentProps<'section'>, 'children'> {
+export interface ProgressHudProps extends Omit<
+  ComponentProps<'section'>,
+  'children'
+> {
   /** Achievement count; the pill is hidden when omitted. */
   achievements?: { total: number; unlocked: number }
   /**

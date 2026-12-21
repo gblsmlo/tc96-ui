@@ -70,7 +70,8 @@ export interface CalendarItemOptions {
 }
 
 export interface StatefulCalendarProps
-  extends Omit<CalendarViewProps<CalendarSample>, ConsumerHandledProps>,
+  extends
+    Omit<CalendarViewProps<CalendarSample>, ConsumerHandledProps>,
     CalendarItemOptions {
   initialRecords: readonly CalendarSample[]
   onRecordReschedule?: (

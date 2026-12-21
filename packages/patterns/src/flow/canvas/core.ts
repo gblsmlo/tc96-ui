@@ -2,12 +2,7 @@ import { hierarchy, tree } from 'd3-hierarchy'
 
 export type FlowDirection = 'horizontal' | 'vertical'
 export type FlowRunStatus =
-  | 'idle'
-  | 'running'
-  | 'success'
-  | 'failed'
-  | 'skipped'
-  | 'not-run'
+  'idle' | 'running' | 'success' | 'failed' | 'skipped' | 'not-run'
 export type FlowStepKind = 'trigger' | 'action' | 'condition'
 
 export interface FlowStepType {
@@ -54,12 +49,7 @@ export interface FlowRunSummary {
 }
 
 export type FlowStepAction =
-  | 'add-after'
-  | 'add-branch'
-  | 'view'
-  | 'edit'
-  | 'duplicate'
-  | 'delete'
+  'add-after' | 'add-branch' | 'view' | 'edit' | 'duplicate' | 'delete'
 
 export interface TidyTreeOptions {
   direction: FlowDirection

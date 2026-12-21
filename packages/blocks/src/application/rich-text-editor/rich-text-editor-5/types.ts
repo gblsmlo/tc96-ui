@@ -11,18 +11,10 @@ export type RichTextEditor5Author = SuggestionAuthor
 export type RichTextEditor5Change = SuggestionChange
 
 export type RichTextEditor5Task =
-  | 'checklist'
-  | 'owners'
-  | 'questions'
-  | 'spelling'
-  | 'summary'
-  | 'tighten'
+  'checklist' | 'owners' | 'questions' | 'spelling' | 'summary' | 'tighten'
 
 export type RichTextEditor5StepKind =
-  | 'editing'
-  | 'planning'
-  | 'reading'
-  | 'reviewing'
+  'editing' | 'planning' | 'reading' | 'reviewing'
 
 export interface RichTextEditor5Step {
   id: string

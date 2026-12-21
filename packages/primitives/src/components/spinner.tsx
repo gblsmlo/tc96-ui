@@ -1,6 +1,6 @@
-import { CircleNotchIcon } from "@phosphor-icons/react";
-import type React from "react";
-import { cn } from "@tc96/utils";
+import { CircleNotchIcon } from '@phosphor-icons/react'
+import type React from 'react'
+import { cn } from '@tc96/utils'
 
 /**
  * A turning Phosphor `CircleNotchIcon` (`svg`) with `role="status"` and `aria-label="Loading"`, for work that has started and has no known end. It spins while mounted, takes the text color of where it sits and is 24px unless a parent sizes `svg` children or `className` carries a `size-*` class.
@@ -14,10 +14,10 @@ export function Spinner({
   return (
     <CircleNotchIcon
       aria-label="Loading"
-      className={cn("animate-spin", className)}
+      className={cn('animate-spin', className)}
       role="status"
       size={24}
       {...props}
     />
-  );
+  )
 }

@@ -20,8 +20,7 @@ export interface RecordPreviewSlotSection {
 }
 
 export type RecordPreviewSection =
-  | RecordPreviewGroupSection
-  | RecordPreviewSlotSection
+  RecordPreviewGroupSection | RecordPreviewSlotSection
 
 export interface RecordPreviewTabDefinition {
   readonly id: string
@@ -48,21 +47,18 @@ interface RecordPreviewDefinitionBase {
   readonly labels?: RecordPreviewSchemaLabels
 }
 
-export interface RecordPreviewGroupsDefinition
-  extends RecordPreviewDefinitionBase {
+export interface RecordPreviewGroupsDefinition extends RecordPreviewDefinitionBase {
   readonly display: 'groups'
   readonly sections: readonly RecordPreviewSection[]
 }
 
-export interface RecordPreviewTabsDefinition
-  extends RecordPreviewDefinitionBase {
+export interface RecordPreviewTabsDefinition extends RecordPreviewDefinitionBase {
   readonly display: 'tabs'
   readonly tabs: readonly RecordPreviewTabDefinition[]
 }
 
 export type RecordPreviewDefinition =
-  | RecordPreviewGroupsDefinition
-  | RecordPreviewTabsDefinition
+  RecordPreviewGroupsDefinition | RecordPreviewTabsDefinition
 
 export type RecordPreviewDisplay = RecordPreviewDefinition['display']
 
@@ -97,12 +93,12 @@ export type RecordPreviewSlotIdOf<D> = IdOf<
 
 export type RecordPreviewTabIdOf<D> = IdOf<TabsOf<D>>
 
-export type RecordPreviewGroupOf<D, Id> = Extract<
-  GroupSectionOf<D>,
-  { readonly id: Id }
-> extends { readonly group: infer G }
-  ? G
-  : never
+export type RecordPreviewGroupOf<D, Id> =
+  Extract<GroupSectionOf<D>, { readonly id: Id }> extends {
+    readonly group: infer G
+  }
+    ? G
+    : never
 
 export type RecordPreviewValue<D> = {
   readonly [S in GroupSectionOf<D> as IdOf<S>]?: S extends {

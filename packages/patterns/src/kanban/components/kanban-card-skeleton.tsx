@@ -31,7 +31,8 @@ export interface KanbanCardSkeletonAnatomy {
 
 /** Props of `KanbanCardSkeleton`. */
 export interface KanbanCardSkeletonProps
-  extends KanbanCardSkeletonAnatomy,
+  extends
+    KanbanCardSkeletonAnatomy,
     Omit<
       KanbanCardProps,
       'aria-busy' | 'aria-label' | 'children' | 'role' | 'title'

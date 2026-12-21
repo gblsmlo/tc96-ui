@@ -1,11 +1,6 @@
 /** Badge tone a timeline entry may show. */
 export type TimelineTone =
-  | 'error'
-  | 'info'
-  | 'outline'
-  | 'secondary'
-  | 'success'
-  | 'warning'
+  'error' | 'info' | 'outline' | 'secondary' | 'success' | 'warning'
 
 /** A status badge of a timeline entry. */
 export interface TimelineBadgeData {

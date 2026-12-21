@@ -46,8 +46,7 @@ type RootProps = Omit<
 >
 
 export interface ComposedEditableProps
-  extends Partial<EditableControls>,
-    RootProps {
+  extends Partial<EditableControls>, RootProps {
   fieldProps?: EditableFieldProps
 }
 

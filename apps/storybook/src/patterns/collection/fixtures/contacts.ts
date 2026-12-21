@@ -6,20 +6,12 @@ import {
 } from '@tc96/primitives/lib/vocabulary'
 
 export type ContactStage =
-  | 'none'
-  | 'lead'
-  | 'qualified'
-  | 'customer'
-  | 'inactive'
+  'none' | 'lead' | 'qualified' | 'customer' | 'inactive'
 
 export type ContactDocumentType = 'cpf' | 'cnpj'
 
 export type ContactTag =
-  | 'decision-maker'
-  | 'referral'
-  | 'event'
-  | 'newsletter'
-  | 'vip'
+  'decision-maker' | 'referral' | 'event' | 'newsletter' | 'vip'
 
 export interface Contact {
   company: string

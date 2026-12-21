@@ -1,7 +1,10 @@
 'use client'
 
 import { CardPanel } from '@tc96/primitives/card'
-import { type AmountFormatOptions, formatAmount } from '@tc96/core/helpers/format'
+import {
+  type AmountFormatOptions,
+  formatAmount,
+} from '@tc96/core/helpers/format'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis } from 'recharts'
@@ -21,8 +24,9 @@ export interface TaskProgressPoint {
 }
 
 /** Props of `TaskProgressWidget`. */
-export interface TaskProgressWidgetProps<TPeriod extends string = string>
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface TaskProgressWidgetProps<
+  TPeriod extends string = string,
+> extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
   /**
    * Change as a ratio (`0.0044`); the trend badge is hidden when omitted.
    * Shown in the header, or in the card body when `periods` has items.

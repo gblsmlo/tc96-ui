@@ -1,10 +1,5 @@
 export type CardBadgeTone =
-  | 'error'
-  | 'info'
-  | 'outline'
-  | 'secondary'
-  | 'success'
-  | 'warning'
+  'error' | 'info' | 'outline' | 'secondary' | 'success' | 'warning'
 
 export interface CardBadgeData {
   label: string

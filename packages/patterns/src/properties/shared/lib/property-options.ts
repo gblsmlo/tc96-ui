@@ -4,8 +4,7 @@ export interface OptionLike {
 }
 
 export type ResolvedOption<TOption extends OptionLike> =
-  | TOption
-  | { label: TOption['value']; value: TOption['value'] }
+  TOption | { label: TOption['value']; value: TOption['value'] }
 
 export function resolveOption<TOption extends OptionLike>(
   options: readonly TOption[],

@@ -55,8 +55,9 @@ import {
 export type { ListViewColumn }
 
 /** Props of `ListView`. */
-export interface ListViewProps<TRecord>
-  extends CollectionViewStatusProps<ListRowSkeletonAnatomy> {
+export interface ListViewProps<
+  TRecord,
+> extends CollectionViewStatusProps<ListRowSkeletonAnatomy> {
   /** The collection definition with its records and groupings. */
   collection: CollectionRecords<TRecord>
   /**

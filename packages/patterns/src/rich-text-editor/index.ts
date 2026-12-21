@@ -38,10 +38,7 @@ export {
   useRichTextEditor,
 } from './rich-text-editor'
 export type { SlashMenuBlock, SlashMenuOption } from './slash-menu'
-export {
-  filterSlashMenuOptions,
-  slashMenuOptions,
-} from './slash-menu'
+export { filterSlashMenuOptions, slashMenuOptions } from './slash-menu'
 export {
   addTableColumn,
   addTableRow,

@@ -1,12 +1,7 @@
 import type { RenderLink } from '@tc96/primitives/render-anchor'
 
 export type DashboardTone =
-  | 'error'
-  | 'info'
-  | 'outline'
-  | 'secondary'
-  | 'success'
-  | 'warning'
+  'error' | 'info' | 'outline' | 'secondary' | 'success' | 'warning'
 
 export interface DashboardBadgeData {
   label: string

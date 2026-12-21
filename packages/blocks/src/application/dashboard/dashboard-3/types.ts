@@ -47,8 +47,7 @@ export interface Dashboard3ForecastSummaryItem {
  * to override the pt-BR defaults.
  */
 export interface Dashboard3Labels
-  extends DashboardHeaderLabels,
-    DashboardTableLabels {
+  extends DashboardHeaderLabels, DashboardTableLabels {
   action: string
   actionFor: (action: string, title: string) => string
   columnCoverage: string
@@ -77,8 +76,7 @@ export interface Dashboard3Labels
 }
 
 export interface Dashboard3Props
-  extends DashboardFormatProps,
-    DashboardHeaderProps {
+  extends DashboardFormatProps, DashboardHeaderProps {
   /** Extra classes merged onto the root element. */
   className?: string
   /** Members listed with their coverage. */

@@ -10,13 +10,7 @@ import type { CellSkeletonShape } from '../layout-shared/types/cell-skeleton'
  * `cell` renderer.
  */
 export type DataGridCellVariant =
-  | 'text'
-  | 'number'
-  | 'select'
-  | 'checkbox'
-  | 'date'
-  | 'badge'
-  | 'custom'
+  'text' | 'number' | 'select' | 'checkbox' | 'date' | 'badge' | 'custom'
 
 /** Column types whose icon the header shows. */
 export const DATA_GRID_COLUMN_TYPES = [

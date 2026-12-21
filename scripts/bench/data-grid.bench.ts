@@ -7,9 +7,8 @@ import {
   seededRandom,
 } from './bench-harness'
 
-const { DataGrid, DataGridCell, useDataGrid } = await import(
-  '../../packages/patterns/src/data-grid'
-)
+const { DataGrid, DataGridCell, useDataGrid } =
+  await import('../../packages/patterns/src/data-grid')
 
 type GridColumn =
   import('../../packages/patterns/src/data-grid').DataGridColumnDef<Row>

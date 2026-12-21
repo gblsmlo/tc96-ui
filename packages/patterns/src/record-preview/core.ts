@@ -165,8 +165,10 @@ export type RecordPreviewFrameProps = RecordPreviewFrameBaseProps &
       }
   )
 
-export interface RecordPreviewCoverProps
-  extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
+export interface RecordPreviewCoverProps extends Omit<
+  ComponentPropsWithoutRef<'div'>,
+  'children'
+> {
   /** Sets the text alternative of the image. */
   alt: string
   /** Renders in a fixed 112px box when there is no `src`. */
@@ -175,8 +177,10 @@ export interface RecordPreviewCoverProps
   src?: string | null
 }
 
-export interface RecordPreviewDecisionsProps
-  extends Omit<ComponentPropsWithoutRef<'fieldset'>, 'aria-label'> {
+export interface RecordPreviewDecisionsProps extends Omit<
+  ComponentPropsWithoutRef<'fieldset'>,
+  'aria-label'
+> {
   /** Names the group of decisions. */
   label: string
 }

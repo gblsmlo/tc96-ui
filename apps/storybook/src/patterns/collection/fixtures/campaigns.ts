@@ -15,25 +15,13 @@ import {
 } from '@tc96/primitives/lib/vocabulary'
 
 export type CampaignObjective =
-  | 'awareness'
-  | 'traffic'
-  | 'engagement'
-  | 'leads'
-  | 'app-promotion'
-  | 'sales'
+  'awareness' | 'traffic' | 'engagement' | 'leads' | 'app-promotion' | 'sales'
 
 export type CampaignStatus =
-  | 'active'
-  | 'in-review'
-  | 'paused'
-  | 'draft'
-  | 'completed'
+  'active' | 'in-review' | 'paused' | 'draft' | 'completed'
 
 export type CampaignPlacement =
-  | 'facebook'
-  | 'instagram'
-  | 'messenger'
-  | 'audience-network'
+  'facebook' | 'instagram' | 'messenger' | 'audience-network'
 
 export type CampaignBudgetType = 'daily' | 'lifetime'
 

@@ -12,10 +12,8 @@ export interface ResetPassword6Values {
 }
 
 export interface ResetPassword6Labels
-  extends Pick<
-      AuthCommonLabels,
-      'errorTitle' | 'hidePassword' | 'showPassword'
-    >,
+  extends
+    Pick<AuthCommonLabels, 'errorTitle' | 'hidePassword' | 'showPassword'>,
     AuthNewPasswordLabels {
   backToLogin: string
   description: string
@@ -25,8 +23,7 @@ export interface ResetPassword6Labels
   title: string
 }
 
-export interface ResetPassword6Props
-  extends AuthBaseProps<ResetPassword6Labels> {
+export interface ResetPassword6Props extends AuthBaseProps<ResetPassword6Labels> {
   /**
    * Error message per field, matched to the field by name; each one shows under
    * its field and the first invalid control takes focus.

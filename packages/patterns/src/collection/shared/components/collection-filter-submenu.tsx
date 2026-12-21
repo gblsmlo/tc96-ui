@@ -126,8 +126,7 @@ export interface FilterCheckboxSubmenuProps<TValue extends string = string> {
   onValueChange: (value: TValue[]) => void
   /** Choices as `[value, label]` pairs, or labeled groups of them. */
   options: readonly (
-    | FilterCheckboxOption<TValue>
-    | FilterCheckboxGroup<TValue>
+    FilterCheckboxOption<TValue> | FilterCheckboxGroup<TValue>
   )[]
   /** Checked values. */
   value?: readonly TValue[]

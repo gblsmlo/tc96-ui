@@ -25,8 +25,9 @@ const pageRowsClassName = {
 } as const satisfies Record<GalleryPageSize, string>
 
 /** Props of `GalleryView`. */
-export interface GalleryViewProps<TRecord>
-  extends CollectionViewStatusProps<GalleryRowSkeletonAnatomy> {
+export interface GalleryViewProps<
+  TRecord,
+> extends CollectionViewStatusProps<GalleryRowSkeletonAnatomy> {
   /** Records to show, flat and in source order; only `getKey` and `records` are read. */
   collection: CollectionRecords<TRecord>
   /** Size of the page the consumer passes. Reserves the height of a full page and sets the skeleton count while loading; it does not paginate. */

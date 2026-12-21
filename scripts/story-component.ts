@@ -30,7 +30,6 @@ type Module = ReturnType<typeof indexStatements> & {
 }
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const biome = resolve(root, 'node_modules/.bin/biome')
 const separator = '// @@story-component@@'
 const identifier = /^[A-Za-z_$][\w$]*$/
 const jsxAttribute = /^[A-Za-z_$][\w$-]*$/
@@ -809,7 +808,7 @@ export function formatTsx(sources: string[]): (string | undefined)[] {
 }
 
 function format(code: string) {
-  const result = spawnSync(biome, ['format', '--stdin-file-path=story.tsx'], {
+  const result = spawnSync('bun', ['fmt', '--stdin-filepath=story.tsx'], {
     cwd: root,
     encoding: 'utf8',
     input: code,

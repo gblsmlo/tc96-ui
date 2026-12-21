@@ -262,7 +262,7 @@ export const SingleChoiceRowsFormation = ({
         icon={<channel.icon aria-hidden="true" />}
         key={channel.id}
         render={(props) => (
-          // biome-ignore lint/a11y/noLabelWithoutControl: the Radio in actions is the control
+          // oxlint-disable-next-line jsx-a11y/label-has-associated-control -- the Radio in actions is the control
           <label {...props} />
         )}
         title={channel.title}
@@ -316,7 +316,7 @@ export const MultipleChoiceRowsFormation = ({
         icon={<channel.icon aria-hidden="true" />}
         key={channel.id}
         render={(props) => (
-          // biome-ignore lint/a11y/noLabelWithoutControl: the Checkbox in actions is the control
+          // oxlint-disable-next-line jsx-a11y/label-has-associated-control -- the Checkbox in actions is the control
           <label {...props} />
         )}
         title={channel.title}

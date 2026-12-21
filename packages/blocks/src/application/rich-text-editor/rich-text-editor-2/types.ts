@@ -2,15 +2,7 @@ import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
 import type { ReactNode } from 'react'
 
 export type RichTextEditor2BlockKind =
-  | 'blockquote'
-  | 'callout'
-  | 'code'
-  | 'h2'
-  | 'h3'
-  | 'ol'
-  | 'p'
-  | 'todo'
-  | 'ul'
+  'blockquote' | 'callout' | 'code' | 'h2' | 'h3' | 'ol' | 'p' | 'todo' | 'ul'
 
 export interface RichTextEditor2Person {
   id: string

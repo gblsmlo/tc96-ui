@@ -15,8 +15,10 @@ import { WidgetShell } from '../shared/widget-shell'
 import type { Quest } from './types'
 
 /** Props of `QuestsWidget`. */
-export interface QuestsWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface QuestsWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /** Control shown at the end of the header; replaces `description`. */
   action?: ReactNode
   /** Summary shown at the end of the header, such as the done count. */

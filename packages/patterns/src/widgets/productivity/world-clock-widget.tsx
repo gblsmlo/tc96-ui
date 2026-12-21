@@ -21,7 +21,8 @@ export interface WorldClock {
 
 /** Props of `WorldClockWidget`. */
 export interface WorldClockWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'>,
+  extends
+    Omit<ComponentProps<'div'>, 'children' | 'title'>,
     Omit<TimeOfDayOptions, 'timeZone'> {
   /** Clocks in display order. */
   clocks: readonly WorldClock[]

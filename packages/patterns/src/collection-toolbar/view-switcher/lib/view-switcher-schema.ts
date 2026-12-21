@@ -67,27 +67,30 @@ type GroupsOf<S> = S extends { readonly groups: readonly (infer G)[] }
   ? G
   : never
 
-export type GroupIdOf<S> = GroupsOf<S> extends infer G
-  ? G extends { readonly id: infer Id extends string }
-    ? Id
+export type GroupIdOf<S> =
+  GroupsOf<S> extends infer G
+    ? G extends { readonly id: infer Id extends string }
+      ? Id
+      : never
     : never
-  : never
 
-export type RuntimeGroupIdOf<S> = GroupsOf<S> extends infer G
-  ? G extends { readonly id: infer Id extends string }
-    ? G extends { readonly views: readonly unknown[] }
-      ? never
-      : Id
+export type RuntimeGroupIdOf<S> =
+  GroupsOf<S> extends infer G
+    ? G extends { readonly id: infer Id extends string }
+      ? G extends { readonly views: readonly unknown[] }
+        ? never
+        : Id
+      : never
     : never
-  : never
 
-type StaticViewIdOf<S> = GroupsOf<S> extends infer G
-  ? G extends {
-      readonly views: readonly { readonly id: infer V extends string }[]
-    }
-    ? V
+type StaticViewIdOf<S> =
+  GroupsOf<S> extends infer G
+    ? G extends {
+        readonly views: readonly { readonly id: infer V extends string }[]
+      }
+      ? V
+      : never
     : never
-  : never
 
 export type ViewIdOf<S> = [RuntimeGroupIdOf<S>] extends [never]
   ? StaticViewIdOf<S>
