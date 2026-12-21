@@ -6,7 +6,7 @@
 
 - `src/schema/`: the token methodology. Colors per mode in groups (primary, secondary, accent, base, card, popover, muted, destructive, border-input, chart, sidebar, status), with one shadow token in card, popover, border-input, sidebar and chart; typography and other.
 - `src/presets/`: one file per preset; `index.ts` sets the order of the toolbar and of the generated CSS, with `twincan`, the tc96 theme, as the base.
-- `src/registry/`: preset to CSS (`css.ts`), the `@theme inline` block (`tailwind.ts`), the installable item (`themes.ts`).
+- `src/registry/`: preset to CSS (`css.ts`), the `@theme inline` block (`tailwind.ts`), the installable item (`themes.ts`), the same tokens as a plain object with the CSS values and fallbacks (`tokens.ts`, `presetTokens`).
 - `src/fonts/`: font stacks and Google Fonts links. `src/apply/`: DOM helpers for Storybook and theme pickers, exported from `@tc96/themes` like every other folder.
 - `scripts/build-themes.ts`: writes `apps/example/packages/ui/src/themes/presets.css`.
 
