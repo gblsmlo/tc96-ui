@@ -39,7 +39,7 @@ UI library in a Bun monorepo: `@tc96/ui` (tokens, core and web entries) and the 
 - The PR title is a Conventional Commits header.
 
 ## Not applicable here
-This repo is cut by UI layer (primitives → patterns → blocks, `docs/architecture/layer-decision-map.md`), not by business capability, and has no server. These installed docs stay unchanged but do not govern it ([decision 0001](docs/decisions/0001-harness-docs-scope-for-a-ui-library.md)):
+This repo is cut by UI layer (primitives → patterns → blocks, `docs/architecture/layer-decision-map.md`), not by business capability, and has no server. These installed docs stay unchanged but do not govern it ([decision 0001](docs/decisions/0001-harness-docs-scope-for-a-ui-library.md) and [decision 0002](docs/decisions/0002-no-bdd-and-no-capability-layer.md) (no BDD, no capability layer)):
 - `docs/DATA.md`: server-side stores; there is no database.
 - `docs/STORAGE.md`: client storage registry; the library keeps none.
 - `docs/OPERATIONS.md`: environments, deploy and rollback of a running app; this repo publishes npm packages.

@@ -12,3 +12,4 @@ never edited after it is accepted; a later one supersedes it.
 | # | Decision | Status | Date |
 |---|---|---|---|
 | [0001](0001-harness-docs-scope-for-a-ui-library.md) | The harness docs written for a business monorepo stay installed but do not govern this UI library | accepted | 2026-12-21 |
+| [0002](0002-no-bdd-and-no-capability-layer.md) | This repo does not adopt BDD or a business capability layer | accepted | 2026-12-21 |
