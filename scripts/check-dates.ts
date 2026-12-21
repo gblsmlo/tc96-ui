@@ -15,7 +15,11 @@ export interface DateException {
   reason: string
 }
 
-const roots = ['packages/ui/src', 'apps/storybook/src']
+const roots = [
+  'packages/primitives/src',
+  'packages/blocks/src',
+  'apps/storybook/src',
+]
 const helpersDirectory = 'packages/core/src/helpers'
 const exceptionsPath = 'scripts/date-exceptions.json'
 

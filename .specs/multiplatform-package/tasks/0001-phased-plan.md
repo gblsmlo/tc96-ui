@@ -13,10 +13,10 @@ inputs: .specs/adr/0016-multiplatform-package.md (Accepted); docs/architecture/t
 
 | Arquivo | Situação |
 | --- | --- |
-| `.specs/adr/0016-multiplatform-package.md` | Accepted (2026-12-21); D1 a D11 e uma pergunta em aberto (npm público, fase 3); nome e conteúdo de `core` decididos na fase 2 (D11) |
+| `.specs/adr/0016-multiplatform-package.md` | Accepted (2026-12-21); D1 a D13, sem pergunta em aberto; nome e conteúdo de `core` decididos na fase 2 (D11), build (D12) e npm público (D13) na fase 3 |
 | `docs/architecture/tc96-ui.md` | decisão "sem biblioteca npm" (`:275`) e a linha da tabela de decisões (`:446`) |
 | `README.md` | apresenta o tc96 como código copiado, não dependência (`:24`, `:36`) |
-| `packages/ui/package.json` | o nome `@tc96/ui` já é de um pacote privado: a casca de symlinks e o `ui.manifest.json` |
+| `packages/ui/package.json` | até 2026-12-21, a casca de symlinks e o `ui.manifest.json`; desde a fase 3, o pacote publicado `@tc96/ui` |
 
 Sete fases, de 0 a 6. Uma fase só começa quando o gate das fases de que ela depende passou. A divisão das variantes dos primitivos em arquivo próprio fica fora deste plano, por decisão do dono (2026-12-20). Gates e dependências além da Fase 0 são (proposed).
 
@@ -95,6 +95,17 @@ Feito em 2026-12-21, por delegação do dono (D11 no ADR): a entrada continua `@
 - `public-api:check` passa a conferir também as entradas publicadas.
 
 Gate: a primeira versão publicada instala e compila num app fora do monorepo; INV-1, INV-3 e INV-4 do ADR passam.
+
+Feito em 2026-12-21, por delegação do dono (D10, D12 e D13 no ADR):
+
+- A casca `packages/ui` saiu e o manifesto está em `packages/primitives/ui.manifest.json`; `build-registry.ts`, `scripts/coss.ts` (`ui-registry:check`, `sync:coss`), os checks de `scripts/`, `tsconfig.base.json`, `biome.json`, o Storybook e os documentos leem os pacotes reais. `test:blocks` roda `packages/blocks/src`. Os prompts dos blocks no registry mudaram: com os diretórios reais, `assembly-prompt.ts` acha as declarações que os symlinks escondiam.
+- `packages/ui` é o pacote `@tc96/ui`: `src/tokens` e `src/core` reexportam `@tc96/themes` e as partes sem DOM de `@tc96/core`; as entradas `web/primitives/<item>` e `web/patterns[/<pasta>]` vêm do manifesto e do agregado (`scripts/ui-package.ts`).
+- `bun run ui:build` gera `dist/ui` com tsdown (D12), `tokens.css`, `web/styles.css` e `web/theme.css` pelo Tailwind 4.3.3, e o `package.json` publicado.
+- changesets (`.changeset/config.json`, só `@tc96/ui` versionado) com o changeset da primeira versão; `bun run ui:version` grava `0.1.0`.
+- `publish-ui.yml`, só por `workflow_dispatch`: build, `test:consumer:package`, `ui:pack:check`, `public-api:check` e `npm publish --provenance` de `dist/ui`.
+- INV-4: `bun run test:consumer:package`, no job `package` do `tooling.yml`; `bun run ui:pack:check` confere a lista do tarball; `public-api:check` confere as chaves de `exports` contra `docs/architecture/ui-package-exports.json` (o job `static` roda `ui:build` antes).
+- INV-1 e INV-3 cobrem `packages/ui/src/core` (`boundaries:check`, camadas `package-core` e `package-tokens`; `core:check`).
+- Falta do gate: a primeira publicação, que depende do `bun run ui:version` e de disparar o `publish-ui.yml`.
 
 ### Fase 4 — Consumidores e CLI no modelo de pacote
 

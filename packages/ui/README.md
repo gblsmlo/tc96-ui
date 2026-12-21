@@ -1,0 +1,43 @@
+# @tc96/ui
+
+The tc96 design system as a package: design tokens, a DOM-free core and the web primitives and patterns, built on [Base UI](https://base-ui.com) and Tailwind CSS v4.
+
+```bash
+npm install @tc96/ui react react-dom @base-ui/react
+```
+
+## Entries
+
+Every import names its platform; there is no root entry.
+
+| Import | What it holds |
+| --- | --- |
+| `@tc96/ui/tokens` | `tokens` (every preset keyed by name), `presetTokens`, `defaultPresetName` |
+| `@tc96/ui/tokens.css` | every preset as CSS variables; the default preset also on `:root` and `.dark` |
+| `@tc96/ui/core` | prop contracts, vocabulary and date, number and text helpers; no DOM, no React |
+| `@tc96/ui/web/primitives/<name>` | one primitive, such as `button`, `dialog` or `chat/chat-bubble` |
+| `@tc96/ui/web/patterns` | every pattern; `@tc96/ui/web/patterns/<name>` imports one |
+| `@tc96/ui/web/styles.css` | precompiled CSS for apps without Tailwind, with the default preset |
+| `@tc96/ui/web/theme.css` | for apps that run Tailwind v4: theme, variants and the package sources |
+
+## Styles
+
+Without Tailwind:
+
+```ts
+import '@tc96/ui/web/styles.css'
+```
+
+With Tailwind v4, in the app's stylesheet:
+
+```css
+@import "tailwindcss";
+@import "@tc96/ui/web/theme.css";
+@import "@tc96/ui/tokens.css";
+```
+
+Pick a preset with `data-theme-preset="<name>"` on any element; `.dark` switches to dark mode.
+
+## License
+
+MIT

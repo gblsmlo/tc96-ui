@@ -2,7 +2,8 @@
   "extends": "../tsconfig.json",
   "include": [
     "../src",
-    "../../../packages/ui/src",
-    "../../../packages/patterns/src"
+    "../../../packages/primitives/src",
+    "../../../packages/patterns/src",
+    "../../../packages/blocks/src"
   ]
 }

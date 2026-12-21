@@ -19,9 +19,9 @@ let root = ''
 async function workspace(sources: Record<string, string>) {
   root = await mkdtemp(join(tmpdir(), 'tc96-boundaries-'))
   await writeFile(join(root, 'tsconfig.json'), '{}')
-  await mkdir(join(root, 'packages/ui'), { recursive: true })
+  await mkdir(join(root, 'packages/primitives'), { recursive: true })
   await writeFile(
-    join(root, 'packages/ui/ui.manifest.json'),
+    join(root, 'packages/primitives/ui.manifest.json'),
     JSON.stringify({ items: { button: {} } }),
   )
   for (const owner of owners)
@@ -319,12 +319,49 @@ test('rejects a ui import that is not in the ui manifest', async () => {
   )
 })
 
-test('rejects the removed ui barrel', async () => {
+test('rejects a workspace package importing the published @tc96/ui', async () => {
   const result = await workspace({
-    'packages/patterns/src/a.ts': "import { Button } from '@tc96/ui'\n",
+    'packages/patterns/src/a.ts':
+      "import { Button } from '@tc96/ui/web/primitives/button'\n",
   })
   expect(result.status).not.toBe(0)
-  expect(result.stderr).toContain('@tc96/ui is not in the ui manifest')
+  expect(result.stderr).toContain('patterns cannot depend on @tc96/ui')
+})
+
+test('lets the package core entry re-export DOM-free core modules', async () => {
+  const result = await workspace({
+    'packages/ui/src/core/index.ts':
+      "export * from '@tc96/core/vocabulary'\nexport * from '@tc96/core/helpers/date'\n",
+  })
+  expect(result.status).toBe(0)
+})
+
+test('rejects the package core entry depending on React, the DOM or web', async () => {
+  const result = await workspace({
+    'packages/ui/src/core/index.ts': [
+      "export * from 'react'",
+      "export * from '@tc96/core/helpers/clipboard'",
+      "export * from '@tc96/primitives/button'",
+      '',
+    ].join('\n'),
+  })
+  expect(result.status).not.toBe(0)
+  for (const message of [
+    'package-core cannot depend on React or UI',
+    'package-core cannot depend on the DOM',
+    'package-core cannot depend on ui',
+  ])
+    expect(result.stderr).toContain(message)
+})
+
+test('rejects the package tokens entry depending on anything but themes', async () => {
+  const result = await workspace({
+    'packages/ui/src/tokens/index.ts':
+      "export * from '@tc96/themes'\nexport * from '@tc96/core/vocabulary'\n",
+  })
+  expect(result.status).not.toBe(0)
+  expect(result.stderr).toContain('package-tokens cannot depend on core')
+  expect(result.stderr).not.toContain('package-tokens cannot depend on themes')
 })
 
 test('keeps @xyflow/react inside the flow canvas pattern', () => {

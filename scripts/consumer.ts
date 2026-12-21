@@ -65,7 +65,7 @@ export interface Consumer {
   patterns: string
 }
 
-// Copies apps/example and installs packages/ui into it with imports rewritten to the
+// Copies apps/example and installs packages/primitives into it with imports rewritten to the
 // consumer's aliases. The consumer then customizes its button with a marker class.
 export async function createConsumer(name: string): Promise<Consumer> {
   requirePrerequisites()

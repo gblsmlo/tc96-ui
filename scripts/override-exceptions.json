@@ -186,7 +186,7 @@
     "reason": "A área de rolagem do campo herda o raio superior do compositor para o fade e a barra ficarem dentro da moldura arredondada; o raio é o do próprio compositor, não um valor novo."
   },
   {
-    "file": "packages/ui/src/blocks/application/rich-text-editor/rich-text-editor-5/rich-text-editor-5.tsx",
+    "file": "packages/blocks/src/application/rich-text-editor/rich-text-editor-5/rich-text-editor-5.tsx",
     "component": "Button",
     "className": "shadow-(shadow:--popover-shadow)",
     "reason": "O botão do assistente recolhido flutua sobre o texto do plano no canto inferior, como o cartão que ele reabre; sem a mesma sombra do cartão (o token `--popover-shadow` do tema) ele se confunde com o texto por baixo."
@@ -240,7 +240,7 @@
     "reason": "No foco, o placeholder do campo sem borda do `RecordDialogHeadline` volta ao `muted-foreground` inteiro, o par que o tema garante para `background`, porque é ali que a pessoa lê a orientação do campo."
   },
   {
-    "file": "packages/ui/src/blocks/application/shell/shared/shell-nav.tsx",
+    "file": "packages/blocks/src/application/shell/shared/shell-nav.tsx",
     "component": "SidebarMenuBadge",
     "className": "text-current",
     "reason": "O badge do subitem fica dentro do `SidebarMenuSubButton`, onde o `peer-*/menu-button` do COSS não alcança, e mantinha o `sidebar-foreground` sobre o `sidebar-accent` do subitem ativo ou com hover: 4,22:1 no claro. `text-current` herda a cor do botão, o mesmo par do badge de primeiro nível: 13,33:1 (claro) e 16,04:1 (escuro) no ativo."
@@ -270,55 +270,55 @@
     "reason": "O `PersonAvatar` sem foto contorna o fallback `bg-border` do COSS com `border-input`, como os registros só de avatar, para o círculo não sumir sobre `card` e `popover`; o fundo do fallback fica o do COSS. Antes passava sem registro porque o `AvatarFallback` vinha reexportado de `@tc96/elements/avatar`, removido em 2026-11-22."
   },
   {
-    "file": "packages/ui/src/blocks/application/shell/shared/user-menu.tsx",
+    "file": "packages/blocks/src/application/shell/shared/user-menu.tsx",
     "component": "AvatarFallback",
     "className": "text-foreground",
     "reason": "O fallback do avatar do usuário fica sobre `bg-border` e herdava o `sidebar-foreground` esmaecido da sidebar: 3,83:1 no claro. `text-foreground` é o token do tema. Antes passava sem registro porque o `AvatarFallback` vinha reexportado de `@tc96/elements/avatar`, removido em 2026-11-22."
   },
   {
-    "file": "packages/ui/src/blocks/application/settings/account/settings-account-1/settings-account-1.tsx",
+    "file": "packages/blocks/src/application/settings/account/settings-account-1/settings-account-1.tsx",
     "component": "Avatar",
     "className": "focus-visible:ring-2",
     "reason": "O avatar de upload é renderizado como `button` para trocar a foto, e o `Avatar` do COSS não tem estado de foco: o anel com o token `ring` é o foco visível do botão, como nos demais controles do COSS."
   },
   {
-    "file": "packages/ui/src/blocks/application/settings/account/settings-account-1/settings-account-1.tsx",
+    "file": "packages/blocks/src/application/settings/account/settings-account-1/settings-account-1.tsx",
     "component": "Avatar",
     "className": "focus-visible:ring-ring",
     "reason": "O avatar de upload é renderizado como `button` para trocar a foto, e o `Avatar` do COSS não tem estado de foco: o anel com o token `ring` é o foco visível do botão, como nos demais controles do COSS."
   },
   {
-    "file": "packages/ui/src/blocks/application/settings/account/settings-account-1/settings-account-1.tsx",
+    "file": "packages/blocks/src/application/settings/account/settings-account-1/settings-account-1.tsx",
     "component": "Avatar",
     "className": "focus-visible:ring-offset-1",
     "reason": "O avatar de upload é renderizado como `button` para trocar a foto, e o `Avatar` do COSS não tem estado de foco: o anel com o token `ring` é o foco visível do botão, como nos demais controles do COSS."
   },
   {
-    "file": "packages/ui/src/blocks/application/settings/account/settings-account-1/settings-account-1.tsx",
+    "file": "packages/blocks/src/application/settings/account/settings-account-1/settings-account-1.tsx",
     "component": "Avatar",
     "className": "focus-visible:ring-offset-background",
     "reason": "O avatar de upload é renderizado como `button` para trocar a foto, e o `Avatar` do COSS não tem estado de foco: o anel com o token `ring` é o foco visível do botão, como nos demais controles do COSS."
   },
   {
-    "file": "packages/ui/src/blocks/application/settings/workspace/settings-workspace-1/settings-workspace-1.tsx",
+    "file": "packages/blocks/src/application/settings/workspace/settings-workspace-1/settings-workspace-1.tsx",
     "component": "Avatar",
     "className": "focus-visible:ring-2",
     "reason": "O avatar de upload é renderizado como `button` para trocar a foto, e o `Avatar` do COSS não tem estado de foco: o anel com o token `ring` é o foco visível do botão, como nos demais controles do COSS."
   },
   {
-    "file": "packages/ui/src/blocks/application/settings/workspace/settings-workspace-1/settings-workspace-1.tsx",
+    "file": "packages/blocks/src/application/settings/workspace/settings-workspace-1/settings-workspace-1.tsx",
     "component": "Avatar",
     "className": "focus-visible:ring-ring",
     "reason": "O avatar de upload é renderizado como `button` para trocar a foto, e o `Avatar` do COSS não tem estado de foco: o anel com o token `ring` é o foco visível do botão, como nos demais controles do COSS."
   },
   {
-    "file": "packages/ui/src/blocks/application/settings/workspace/settings-workspace-1/settings-workspace-1.tsx",
+    "file": "packages/blocks/src/application/settings/workspace/settings-workspace-1/settings-workspace-1.tsx",
     "component": "Avatar",
     "className": "focus-visible:ring-offset-1",
     "reason": "O avatar de upload é renderizado como `button` para trocar a foto, e o `Avatar` do COSS não tem estado de foco: o anel com o token `ring` é o foco visível do botão, como nos demais controles do COSS."
   },
   {
-    "file": "packages/ui/src/blocks/application/settings/workspace/settings-workspace-1/settings-workspace-1.tsx",
+    "file": "packages/blocks/src/application/settings/workspace/settings-workspace-1/settings-workspace-1.tsx",
     "component": "Avatar",
     "className": "focus-visible:ring-offset-background",
     "reason": "O avatar de upload é renderizado como `button` para trocar a foto, e o `Avatar` do COSS não tem estado de foco: o anel com o token `ring` é o foco visível do botão, como nos demais controles do COSS."
@@ -390,7 +390,7 @@
     "reason": "A superfície da List (borda em `border/80`, raio, fundo `card/40` e sombra) fica na raiz do `ScrollArea` para que a barra de rolagem e o fade fiquem dentro dela; é a mesma superfície do `div` com `overflow-auto` que ela substituiu."
   },
   {
-    "file": "packages/ui/src/blocks/data/inbox-1/inbox-cells.tsx",
+    "file": "packages/blocks/src/data/inbox-1/inbox-cells.tsx",
     "component": "Button",
     "className": "rounded-full",
     "reason": "O alternador de leitura da Inbox é um botão `ghost` `icon-xs` redondo em volta do ponto de lida/não lida, como no lemind (`features/inbox/components/inbox-read-toggle.tsx`); o COSS não tem botão de ícone redondo, e o raio `rounded-md` do `icon-xs` desenharia um quadrado em volta de um círculo no hover e no foco."

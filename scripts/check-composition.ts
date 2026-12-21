@@ -44,7 +44,7 @@ interface Composition {
 }
 
 const patternsDirectory = 'packages/patterns/src'
-const componentsDirectory = 'packages/ui/src/components'
+const componentsDirectory = 'packages/primitives/src/components'
 const storiesRoot = 'apps/storybook/src'
 const storiesPatternsDirectory = 'apps/storybook/src/patterns'
 const exceptionsPath = 'scripts/composition-exceptions.json'
@@ -596,7 +596,7 @@ export async function checkComposition() {
   return violations
 }
 
-const blocksDirectory = 'packages/ui/src/blocks'
+const blocksDirectory = 'packages/blocks/src'
 const blocksAlias = '@tc96/blocks/'
 export const blockDomains = ['lawtech', 'fintech', 'saas', 'shared'] as const
 
@@ -680,7 +680,7 @@ export async function checkBlockCompositions(storyIds: ReadonlySet<string>) {
           id: node.id,
           message: file
             ? `${node.id} is not exported by ${file}`
-            : `${node.id} comes from ${node.from}, which resolves to no module under packages/ui/src`,
+            : `${node.id} comes from ${node.from}, which resolves to no module under packages/blocks/src or packages/primitives/src/components`,
         })
     }
     const [root] = graph.nodes

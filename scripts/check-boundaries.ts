@@ -14,6 +14,8 @@ const allowed: Record<string, string[]> = {
   blocks: ['patterns', 'ui', 'utils', 'helpers', 'core'],
   themes: [],
   registry: ['themes'],
+  'package-tokens': ['themes'],
+  'package-core': ['core', 'helpers', 'themes'],
 }
 const layerRoots: Record<string, string[]> = {
   utils: ['packages/utils/src'],
@@ -28,7 +30,22 @@ const layerRoots: Record<string, string[]> = {
   blocks: ['packages/blocks/src'],
   themes: ['packages/themes/src', 'packages/themes/scripts'],
   registry: ['packages/registry/src'],
+  'package-tokens': ['packages/ui/src/tokens'],
+  'package-core': ['packages/ui/src/core'],
 }
+const reactFree = new Set([
+  'utils',
+  'helpers',
+  'core',
+  'package-tokens',
+  'package-core',
+])
+// The core entry must compile without the DOM (INV-3): these @tc96/core
+// modules read navigator or carry Tailwind classes.
+const domModules = new Set([
+  '@tc96/core/helpers/clipboard',
+  '@tc96/core/property-tone',
+])
 const reactNative = /^(react-native|@react-native\/|@rn-primitives\/)/
 function layerOfFile(file: string) {
   return Object.entries(layerRoots).find(([, roots]) =>
@@ -44,11 +61,8 @@ function layerOfSpecifier(specifier: string) {
   if (scope === 'primitives') return 'ui'
   if (scope === 'patterns') return 'patterns'
   if (scope === 'blocks') return 'blocks'
-  if (scope !== 'ui') return scope
-  const segment = rest.split('/')[0]
-  return segment === 'patterns' || segment === 'blocks' || segment === 'helpers'
-    ? segment
-    : 'ui'
+  if (scope === 'ui') return '@tc96/ui'
+  return scope
 }
 const cossModules = new Set(
   Object.entries((await readManifest()).items).flatMap(([name, item]) =>
@@ -124,13 +138,13 @@ for (const [owner, roots] of Object.entries(layerRoots)) {
       if (crosses(dependency))
         violations.push(`${file}: ${owner} cannot depend on ${dependency}`)
       if (dependency === 'ui') {
-        const module =
-          specifier.match(/^@tc96\/ui\/(.+)$/)?.[1] ??
-          specifier.match(/^@tc96\/primitives\/(.+)$/)?.[1]
+        const module = specifier.match(/^@tc96\/primitives\/(.+)$/)?.[1]
         if (!module || !cossModules.has(module))
           violations.push(`${file}: ${specifier} is not in the ui manifest`)
       }
-      if (owner === 'utils' || owner === 'helpers' || owner === 'core') {
+      if (owner === 'package-core' && domModules.has(specifier))
+        violations.push(`${file}: ${owner} cannot depend on the DOM`)
+      if (reactFree.has(owner)) {
         if (reactNative.test(specifier))
           violations.push(`${file}: ${owner} cannot depend on React Native`)
         else if (/^(react|@base-ui)/.test(specifier))

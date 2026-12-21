@@ -1,0 +1,86 @@
+import { readFileSync } from 'node:fs'
+import ts from 'typescript'
+import { manifestPath, type UiManifest, uiSourcePath } from './coss'
+
+export const uiPackageRoot = 'packages/ui'
+export const uiDist = 'dist/ui'
+export const exportsSnapshotPath = 'docs/architecture/ui-package-exports.json'
+
+/** The workspace packages @tc96/ui bundles; the published tarball never names them. */
+export const bundledPackages = [
+  'core',
+  'utils',
+  'primitives',
+  'patterns',
+  'themes',
+] as const
+
+export const cssEntries = {
+  './tokens.css': './tokens.css',
+  './web/styles.css': './web/styles.css',
+  './web/theme.css': './web/theme.css',
+} as const
+
+/**
+ * One web primitive per ui manifest item, named after it. An item made of
+ * several modules without an index (chat) ships one entry per module.
+ */
+export function primitiveEntries(): Record<string, string> {
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as UiManifest
+  const entries: Record<string, string> = {}
+  for (const [name, item] of Object.entries(manifest.items)) {
+    const modules = (item.paths ?? [`${name}.tsx`]).filter((path) =>
+      /\.tsx?$/.test(path),
+    )
+    const index = modules.find((path) => path.endsWith('/index.ts'))
+    if (index || modules.length === 1)
+      entries[`web/primitives/${name}`] = uiSourcePath(
+        index ?? modules[0] ?? '',
+      )
+    else
+      for (const path of modules)
+        entries[`web/primitives/${path.replace(/\.tsx?$/, '')}`] =
+          uiSourcePath(path)
+  }
+  return entries
+}
+
+/** The patterns aggregate and every barrel it re-exports. */
+export function patternEntries(): Record<string, string> {
+  const aggregate = 'packages/patterns/src/index.ts'
+  const entries: Record<string, string> = { 'web/patterns/index': aggregate }
+  for (const { fileName } of ts.preProcessFile(readFileSync(aggregate, 'utf8'))
+    .importedFiles) {
+    const folder = fileName.match(/^\.\/(.+)\/index$/)?.[1]
+    if (folder)
+      entries[`web/patterns/${folder}`] =
+        `packages/patterns/src/${folder}/index.ts`
+  }
+  return entries
+}
+
+/** Every JS entry of the package: output path without extension to its source. */
+export function uiEntries(): Record<string, string> {
+  return {
+    'tokens/index': `${uiPackageRoot}/src/tokens/index.ts`,
+    'core/index': `${uiPackageRoot}/src/core/index.ts`,
+    ...primitiveEntries(),
+    ...patternEntries(),
+  }
+}
+
+/** The subpath a consumer imports for an entry: `tokens/index` is `./tokens`. */
+export function subpathOf(entry: string) {
+  return `./${entry.replace(/\/index$/, '')}`
+}
+
+export function packageExports() {
+  const exports: Record<string, string | { types: string; default: string }> =
+    {}
+  for (const entry of Object.keys(uiEntries()).sort())
+    exports[subpathOf(entry)] = {
+      types: `./${entry}.d.ts`,
+      default: `./${entry}.js`,
+    }
+  return { ...exports, ...cssEntries, './package.json': './package.json' }
+}

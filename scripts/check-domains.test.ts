@@ -9,7 +9,7 @@ import {
   readExceptions,
 } from './check-domains'
 
-const uiRoot = 'packages/ui/src'
+const uiRoot = 'packages/primitives/src'
 
 const definition = `import { defineCollection } from '@tc96/patterns/collection/core'
 

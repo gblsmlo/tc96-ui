@@ -4,7 +4,7 @@ import ts from 'typescript'
 import {
   propertyIcons,
   viewSettingsIcons,
-} from '../packages/ui/src/lib/vocabulary'
+} from '../packages/primitives/src/lib/vocabulary'
 import { isDirectoryEntry } from './files'
 
 export const domainRules = [
@@ -43,8 +43,8 @@ export interface DomainReport {
   failures: DomainFailure[]
 }
 
-const dataRootPath = 'packages/ui/src/blocks/data'
-const uiRootPath = 'packages/ui/src'
+const dataRootPath = 'packages/blocks/src/data'
+const uiRootPath = 'packages/primitives/src'
 const exceptionsPath = 'scripts/domain-exceptions.json'
 
 const declaredKeys = new Set([
@@ -493,7 +493,7 @@ function statementChain(
   if (renderingPackage.test(specifier)) return [specifier]
   const target = resolveModule(file, specifier, uiRoot)
   if (!target)
-    return specifier.startsWith('@tc96/ui')
+    return specifier.startsWith('@tc96/primitives')
       ? [`${specifier} (unresolved)`]
       : null
   if (target.endsWith('.tsx')) return [specifier]

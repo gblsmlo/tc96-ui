@@ -13,7 +13,7 @@ import {
   uiSourcePath,
 } from './coss'
 
-// Copies new COSS items into packages/ui, changing only the registry import
+// Copies new COSS items into packages/primitives, changing only the registry import
 // aliases, and records them in the manifest. Items already in the manifest are
 // owned by this repo and are never overwritten; COSS utils is @tc96/utils.
 const manifest = await readManifest()
@@ -23,7 +23,7 @@ if (!requested.length)
 const owned = requested.filter((name) => name in manifest.items)
 if (owned.length)
   throw new Error(
-    `Already in packages/ui, edit them directly: ${owned.join(', ')}`,
+    `Already in packages/primitives, edit them directly: ${owned.join(', ')}`,
   )
 
 const fetched = await resolveItems(

@@ -4,7 +4,7 @@
     "lib": ["ES2023"],
     "types": []
   },
-  "include": ["src"],
+  "include": ["src", "../ui/src/core"],
   "exclude": [
     "src/**/*.test.ts",
     "src/helpers/clipboard.ts",

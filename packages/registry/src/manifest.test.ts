@@ -514,7 +514,7 @@ test('lists every block folder in blockSources', () => {
     '*/*/index.ts',
   ]
     .flatMap((pattern) => [
-      ...new Bun.Glob(pattern).scanSync(join(root, 'packages/ui/src/blocks')),
+      ...new Bun.Glob(pattern).scanSync(join(root, 'packages/blocks/src')),
     ])
     .map((path) => path.replace(/\/index\.ts$/, ''))
     .filter((path) => !path.endsWith('/shared'))
@@ -559,8 +559,8 @@ test('resolves the core entry of a pattern from a block import', () => {
     root,
   )
   const resolved = ts.resolveModuleName(
-    '@tc96/ui/patterns/flow/canvas/core',
-    join(root, 'packages/ui/src/blocks/application/flow/shared/types.ts'),
+    '@tc96/patterns/flow/canvas/core',
+    join(root, 'packages/blocks/src/application/flow/shared/types.ts'),
     parsed.options,
     ts.sys,
   ).resolvedModule

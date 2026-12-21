@@ -39,9 +39,11 @@ const storybookProject = (
   },
 })
 
-const workspaceSources = ['packages/ui/src', 'packages/utils/src'].map(
-  (folder) => path.resolve(dirname, '../..', folder),
-)
+const workspaceSources = [
+  'packages/primitives/src',
+  'packages/blocks/src',
+  'packages/utils/src',
+].map((folder) => path.resolve(dirname, '../..', folder))
 
 export default mergeConfig(
   viteConfig,

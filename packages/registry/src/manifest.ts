@@ -239,7 +239,7 @@ export const blockNames = [
   'single-shell-1',
 ] as const
 export type BlockName = (typeof blockNames)[number]
-/** Folder under packages/ui/src/blocks; the consumer receives it without the category. */
+/** Folder under packages/blocks/src; the consumer receives it without the category. */
 export const blockSources: Record<BlockName, string> = {
   'app-shell-collapsible-sidebar':
     'application/shell/app-shell-collapsible-sidebar',

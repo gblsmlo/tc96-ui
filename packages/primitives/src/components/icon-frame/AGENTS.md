@@ -13,9 +13,9 @@ COSS has no icon frame. `IconFrame` started in the removed `packages/elements` l
 
 ## Architecture
 
-- Layer: `packages/ui`, the bottom of `templates` → `parttens` → `ui` → `utils`. `icon-frame.tsx` imports only Base UI (`useRender`, `mergeProps`), `class-variance-authority` and `cn` from `@tc96/utils`.
-- Resolution: `packages/ui/package.json` exports `./icon-frame` as `./src/components/icon-frame/index.ts`, ahead of the `./*` pattern.
-- Manifest: the `icon-frame` item of `packages/ui/ui.manifest.json` lists the five files of this folder with `origin: "own"`; `sync:coss` never touches it.
+- Layer: `packages/primitives`, the bottom of `templates` → `parttens` → `ui` → `utils`. `icon-frame.tsx` imports only Base UI (`useRender`, `mergeProps`), `class-variance-authority` and `cn` from `@tc96/utils`.
+- Resolution: `packages/primitives/package.json` exports `./icon-frame` as `./src/components/icon-frame/index.ts`, ahead of the `./*` pattern.
+- Manifest: the `icon-frame` item of `packages/primitives/ui.manifest.json` lists the five files of this folder with `origin: "own"`; `sync:coss` never touches it.
 - Consumer: the registry item `ui/icon-frame.json` ships the five files to `<ui alias>/icon-frame/`, installed through the `@ui/icon-frame` registry dependency of every pattern that imports it.
 
 ## Dependents
