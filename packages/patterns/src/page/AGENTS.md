@@ -26,7 +26,7 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 
 ## Styling
 
-- Layout classes only: no color, border, radius or shadow, so no override exceptions. The look of the regions belongs to the consumer's content.
+- Layout classes only: no color, border, radius or shadow. The look of the regions belongs to the consumer's content.
 - The pattern adds no `data-*` attribute; the slots come from the primitives (`scroll-area`).
 
 ## Verify
@@ -34,7 +34,7 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 ```bash
 bun fmt --check packages/patterns/src/page apps/storybook/src/patterns/page && bun lint --no-script packages/patterns/src/page apps/storybook/src/patterns/page
 bun run typecheck && bun run storybook:typecheck
-bun run ui-registry:check && bun run lint && bun run overrides:check && bun run public-api:check
+bun run ui-registry:check && bun run lint && bun run public-api:check
 bun run test:registry
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/page
 ```

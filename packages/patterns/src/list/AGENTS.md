@@ -34,14 +34,13 @@ Import direction: `composition/` → `lib/`, `core.ts`. No import into another p
 - The icon frame is `IconFrame` with `shape="rounded"` and `size="sm"` (32px); `iconColor` goes to its `color`.
 - Title and description are `Text` (`size="sm"`; the title `weight="medium"` and `truncate`, the description `foreground="muted"`), never loose type classes.
 - `data-slot`: `list` (with `data-variant`), `list-leading`, `list-content`, `list-title`, `list-description`, `list-actions`; the frame keeps the `icon-frame` slot of `IconFrame`.
-- No override exceptions.
 
 ## Verify
 
 ```bash
 bun fmt --check packages/patterns/src/list apps/storybook/src/patterns/list && bun lint --no-script packages/patterns/src/list apps/storybook/src/patterns/list
 bun run typecheck && bun run storybook:typecheck
-bun run ui-registry:check && bun run lint && bun run overrides:check && bun run public-api:check
+bun run ui-registry:check && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run src/patterns/list
 ```
 

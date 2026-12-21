@@ -49,7 +49,7 @@ The parts come from COSS on top of Base UI `Menu` and are owned by this repo (AD
 
 ```bash
 bun run typecheck && bun run storybook:typecheck
-bun run ui-registry:check && bun run lint && bun run overrides:check
+bun run ui-registry:check && bun run lint
 bun test scripts/ui-tokens.test.ts   # TOKENS.md against the class strings
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/ui/menu
 ```

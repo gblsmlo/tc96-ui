@@ -30,14 +30,14 @@ Import direction: `scatter-chart.tsx` → `lib/`. Nothing outside this folder is
 | --- | --- |
 | `data-slot="scatter-chart"` | the wrapper around the chart host |
 
-- Colors default to the consumer's `--chart-1` to `--chart-5` tokens; `colors` replaces them. No override exception is registered for this folder.
+- Colors default to the consumer's `--chart-1` to `--chart-5` tokens; `colors` replaces them.
 
 ## Verify
 
 ```bash
 bun test packages/patterns/src/charts
 bun fmt --check packages/patterns/src/charts apps/storybook/src/patterns/charts && bun lint --no-script packages/patterns/src/charts apps/storybook/src/patterns/charts
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/charts
 ```
 

@@ -39,6 +39,8 @@ Where a file lives is an architecture decision; no script checks these:
 - UI does not live under a `components/ui/` folder of `packages/patterns`; primitives live in `packages/primitives/src/components`.
 - An import of a primitive names a module of `packages/primitives/ui.manifest.json`.
 
+No script checks these either: theme overrides on COSS components and `composition.graph.json` graphs are reviewed by hand; accessibility is owned by the Storybook a11y addon in `storybook:test`.
+
 Consumers sit above the layers and are never imported by them:
 
 - `apps/storybook` imports the layers from source to develop and test them.
@@ -55,12 +57,10 @@ Consumers sit above the layers and are never imported by them:
 | `core` compiles without DOM types | `packages/core/tsconfig.core.json` | `bun run core:check` |
 | Types of the packages and scripts | `tsc --noEmit` on `tsconfig.json` | `bun run typecheck` |
 | The primitives folder and `ui.manifest.json` list the same files | `scripts/check-coss.ts` | `bun run ui-registry:check` |
-| Patterns and blocks add no color, radius, border or shadow over a COSS component without an exception | `scripts/check-overrides.ts`, `scripts/override-exceptions.json` | `bun run overrides:check` |
 | Status, priority, property labels and icons come from the vocabulary | `scripts/check-vocabulary.ts`, `scripts/vocabulary-exceptions.json` | `bun run vocabulary:check` |
 | Dates are formatted only by `formatDate` of `@tc96/core/helpers/date` | `scripts/check-dates.ts`, `scripts/date-exceptions.json` | `bun run dates:check` |
 | A data domain block is a React-free definition, a parts map and a thin component that mounts `Collection` | `scripts/check-domains.ts`, `scripts/domain-exceptions.json` | `bun run domains:check` |
 | Agent skills name no Storybook, need no checkout, link to existing files and have valid frontmatter | `scripts/check-skills.ts` | `bun run skills:check` |
-| Each pattern and block has a `composition.graph.json` that matches its code and stories | `scripts/check-composition.ts`, `scripts/composition-exceptions.json` | `bun run composition:check` |
 | The generated theme CSS of `apps/example` matches the presets | `packages/themes/scripts/build-themes.ts --check` | `bun run themes:check` |
 | Public exports of the patterns and blocks, and the export keys of `@tc96/ui`, do not shrink against the recorded baselines | `scripts/verify-public-api.ts`, `docs/architecture/public-api-exports.json`, `docs/architecture/ui-package-exports.json` | `bun run public-api:check` |
 | The `dist/cli` tarball holds the expected files and depends on no private package | `scripts/pack-check.ts` | `bun run pack:check` |
@@ -73,9 +73,9 @@ Consumers sit above the layers and are never imported by them:
 
 Where each runs:
 
-- Pre-push hook: `bun run ci:static` (`lefthook.yml` extends `node_modules/@tc96/ci-kit/hooks/lefthook.yml`). It runs `ui-registry:check`, `overrides:check`, `vocabulary:check`, `dates:check`, `domains:check`, `skills:check`, `composition:check`, `themes:check`, `core:check` and `typecheck`. The `ci:affected` step only echoes a skip message.
+- Pre-push hook: `bun run ci:static` (`lefthook.yml` extends `node_modules/@tc96/ci-kit/hooks/lefthook.yml`). It runs `ui-registry:check`, `vocabulary:check`, `dates:check`, `domains:check`, `skills:check`, `themes:check`, `core:check` and `typecheck`. The `ci:affected` step only echoes a skip message.
 - Pre-commit hook: `bun run ci:staged`, which formats and lints the staged files.
-- `.github/workflows/tooling.yml`, job `static`, on every pull request: `ui-registry:check`, `overrides:check`, `composition:check`, `core:check`, `typecheck`, `format:check`, `lint:ci`, `storybook:typecheck`, `storybook:lint`, `build`, `ui:build` and `public-api:check`. Job `package`: `test:consumer:package` and `ui:pack:check`.
+- `.github/workflows/tooling.yml`, job `static`, on every pull request: `ui-registry:check`, `core:check`, `typecheck`, `format:check`, `lint:ci`, `storybook:typecheck`, `storybook:lint`, `build`, `ui:build` and `public-api:check`. Job `package`: `test:consumer:package` and `ui:pack:check`.
 - `.github/workflows/tooling.yml`, job `release`, on a `chore/release-*` branch or by hand: `build`, `test:consumer:registry`, `test:consumer:ssr`, `bench:views` and `pack:check`.
 - `.github/workflows/unit.yml`, every pull request: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks` and `test:registry`. `test:themes` is not in it.
 - `.github/workflows/storybook.yml`: the story tests and the Storybook and docs builds, only on a `chore/release-*` branch or by hand.

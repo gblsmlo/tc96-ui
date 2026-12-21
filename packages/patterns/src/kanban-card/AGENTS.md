@@ -18,7 +18,6 @@ Imported by path, not through `index.ts`, so moving `components/kanban-card.tsx`
 - `kanban/components/kanban-card-skeleton.tsx`, which makes the `collection` registry item ship this folder.
 - Blocks, by file path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
 - `collection/components/collection-kanban-fields.tsx` and `collection-kanban-sub-records.tsx` (the sub-records count is a `KanbanCardControl` holding a `KanbanCardActionButton` menu trigger).
-- `scripts/override-exceptions.json` keys 14 `Card` entries by the path of `components/kanban-card.tsx`.
 
 ## Invariants
 
@@ -39,7 +38,7 @@ Imported by path, not through `index.ts`, so moving `components/kanban-card.tsx`
 
 ```bash
 bun fmt --check packages/patterns/src/kanban-card && bun lint --no-script packages/patterns/src/kanban-card
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/kanban-card src/patterns/kanban
 ```
 

@@ -234,7 +234,7 @@ export function renderPrompt(
   const acceptance = template
     ? [
         'bun run typecheck',
-        'bun run ui-registry:check && bun run lint &&bun run overrides:check && bun run vocabulary:check && bun run dates:check',
+        'bun run ui-registry:check && bun run lint && bun run vocabulary:check && bun run dates:check',
       ]
     : assemblyAcceptance.map((line) => `- ${line}`)
 

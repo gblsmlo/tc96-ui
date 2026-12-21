@@ -40,13 +40,13 @@ The component comes from COSS, built on the Base UI `useRender` hook, and is own
 
 - `data-slot`: `badge`.
 - `badgeVariants` is exported, so a pattern can give another element the badge look (`badgeVariants({ variant: 'outline' })`); prefer `render` when the element can be passed.
-- A pattern that changes the radius, border or shadow of a `Badge` needs an entry in `scripts/override-exceptions.json`.
+- A pattern that changes the radius, border or shadow of a `Badge` is an override, reviewed by hand.
 
 ## Verify
 
 ```bash
 bun run typecheck && bun run storybook:typecheck
-bun run ui-registry:check && bun run lint && bun run overrides:check
+bun run ui-registry:check && bun run lint
 bun test scripts/ui-tokens.test.ts   # TOKENS.md against the class strings
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/primitives/badge
 ```

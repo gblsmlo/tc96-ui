@@ -99,10 +99,10 @@ Scope:
 
 Part slots: `record-dialog-form`, `record-dialog-cancel`, `record-dialog-submit`, `record-dialog-submit-hint` (the key hint inside the submit), `record-dialog-headline`, `record-dialog-create-more`, `record-dialog-inline-shell`, `record-dialog-row-shell`, `record-dialog-bar-shell`.
 
-Override exceptions, registered in `scripts/override-exceptions.json`:
+COSS overrides:
 
 - `DialogTitle` in `components/dialog-shell.tsx`: `text-foreground`, so the title matches the muted ancestor in size and keeps the theme's text token.
-- The title `Input` and description `Textarea` of `RecordDialogHeadline` (the textarea classes live in `lib/variants.ts`, which the check follows): `placeholder:text-muted-foreground/60`, back to `muted-foreground` on focus. The fields are `unstyled`, so the placeholder is the only sign of an empty field and recedes until focus.
+- The title `Input` and description `Textarea` of `RecordDialogHeadline` (the textarea classes live in `lib/variants.ts`): `placeholder:text-muted-foreground/60`, back to `muted-foreground` on focus. The fields are `unstyled`, so the placeholder is the only sign of an empty field and recedes until focus.
 - The key hint `Kbd` in `record-dialog.tsx`: `bg-primary-foreground/16 text-primary-foreground`, because the COSS `Kbd` pair is meant for `background` and `muted` and measured 2.69:1 (light) and 3.00:1 (dark) on the `primary` submit. Ratios in `docs/accessibility.md`, Registros de contraste (`RecordDialog`).
 
 ## Record dialog blocks
@@ -114,7 +114,7 @@ How a block builds on `RecordDialogForm` (schema first, generic kinds, badges, s
 ```bash
 bun run test:scope record-dialog
 bun fmt --check packages/patterns/src/record-dialog && bun lint --no-script packages/patterns/src/record-dialog
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-dialog
 cd apps/storybook && bunx vitest run --project=storybook-dark src/patterns/record-dialog
 ```

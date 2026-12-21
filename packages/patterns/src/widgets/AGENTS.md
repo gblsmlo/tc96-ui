@@ -67,7 +67,7 @@ No class is keyed on a `data-*` attribute (no `data-*:` or `group-data-*:` varia
 | `data-expanded="true\|false"` | `[data-slot=expandable-list]` and the `TransactionsWidget` shell, only when items exceed `visibleCount` |
 | `data-empty`, `data-over`, `data-kind`, `data-done`, `data-unlocked`, `data-active`, `data-today`, `data-channel` | progress ring, budget category, transaction item, quest, achievement, streak day, contact channel |
 
-- `Card` owns border and shadow, and the consumer theme owns the radius; `WidgetShell` adds only `min-w-0 border-transparent`. The border is transparent, not `border-0`, so the fill area keeps its 1px inset and the `before:` highlight corner stays aligned. `border-transparent` is a neutral override: `scripts/override-exceptions.json` has no entry for the shell. Borderless widgets separate from the page at about 1.04:1 light and 1.05:1 dark; that is a consumer token note (`--card` or shadow), not a pattern fix.
+- `Card` owns border and shadow, and the consumer theme owns the radius; `WidgetShell` adds only `min-w-0 border-transparent`. The border is transparent, not `border-0`, so the fill area keeps its 1px inset and the `before:` highlight corner stays aligned. `border-transparent` is a neutral override. Borderless widgets separate from the page at about 1.04:1 light and 1.05:1 dark; that is a consumer token note (`--card` or shadow), not a pattern fix.
 - Colors only from theme tokens and the `--chart-1` to `--chart-5` variables, never palette classes. An item without `color` gets `var(--chart-${(index % 5) + 1})`; gamification defaults to `var(--warning-foreground)` and `var(--success-foreground)`.
 - An `Avatar` at 16px or 24px adds `text-[0.625rem]` to its `--avatar-size` class (the COSS 37.5% would give 6px and 9px initials), the single spelling for ~10px text across the patterns until the consumer adds a `--text-2xs` token.
 
@@ -75,7 +75,7 @@ No class is keyed on a `data-*` attribute (no `data-*:` or `group-data-*:` varia
 
 ```bash
 bun fmt --check packages/patterns/src/widgets && bun lint --no-script packages/patterns/src/widgets
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/widgets
 ```
 

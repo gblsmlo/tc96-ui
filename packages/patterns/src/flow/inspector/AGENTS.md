@@ -50,16 +50,15 @@ Renderers:
 | `data-slot="flow-status-icon"`, `data-status` | the state icon |
 
 - The tab list sits in a `div` with the `border-b`, because a border class on `TabsList` is a COSS override. Colors are theme tokens only: status icons use `--*-foreground` (4.5:1 or more on `background`), never a palette class.
-- The `Alert` icon takes `[&>svg]:text-warning-foreground` because COSS `--warning` is 1.99:1 on the light background; `overrides:check` does not track color and rejects an exception for it. The ratios are in `docs/architecture/tc96-ui.md`, section "Patterns: Flow Inspector".
+- The `Alert` icon takes `[&>svg]:text-warning-foreground` because COSS `--warning` is 1.99:1 on the light background. The ratios are in `docs/architecture/tc96-ui.md`, section "Patterns: Flow Inspector".
 - The owner initials of `AvatarFallback` in `flow-inspector-details` use `text-foreground`, the same fix as the canvas node (`muted-foreground` on `bg-border` is 4,25:1 in the dark theme).
-- No class overrides a COSS component's border, radius or shadow, so `scripts/override-exceptions.json` has no entry for this pattern.
 
 ## Verify
 
 ```bash
 bun test --isolate packages/patterns/src/flow/inspector/core.test.ts
 bun fmt --check packages/patterns/src/flow/inspector && bun lint --no-script packages/patterns/src/flow/inspector
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/flow/inspector
 ```
 

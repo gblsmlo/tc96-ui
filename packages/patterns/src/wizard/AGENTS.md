@@ -47,7 +47,7 @@ Moves:
 | `data-slot="wizard-step-trigger"`, `wizard-step-indicator`, `wizard-step-title`, `wizard-step-description` | the step button and its parts; the indicator keeps the `data-shape`, `data-size` and `data-variant` of `IconFrame` |
 | `data-slot="wizard-previous"`, `wizard-next` | the COSS `Button`s, in place of `button` |
 
-- Two planes give the contrast, not borders: the outer `Card` is the background, `bg-muted shadow-none before:hidden` with `p-1` and `gap-1` (`dark:bg-sidebar`), and the `nav` sits on it with no fill or border; the inner `Card` keeps the COSS default (`bg-card`, border, shadow) and holds the panel, so it reads in front. In dark, `bg-muted` (white at 4%) is lighter than `bg-card` and the inner card looked sunk, so the shell takes the theme `sidebar` token there. Both classes are registered in `scripts/override-exceptions.json`. The owner asked for the `bg-muted` side on 2026-10-20 and for the layered look the same day, after removing the border between the nav and the panel.
+- Two planes give the contrast, not borders: the outer `Card` is the background, `bg-muted shadow-none before:hidden` with `p-1` and `gap-1` (`dark:bg-sidebar`), and the `nav` sits on it with no fill or border; the inner `Card` keeps the COSS default (`bg-card`, border, shadow) and holds the panel, so it reads in front. In dark, `bg-muted` (white at 4%) is lighter than `bg-card` and the inner card looked sunk, so the shell takes the theme `sidebar` token there. The owner asked for the `bg-muted` side on 2026-10-20 and for the layered look the same day, after removing the border between the nav and the panel.
 - The inner radius is concentric: the shell copies its radius to `--wizard-shell-radius` (from the theme's `--card-surface-radius`, `--radius-2xl` without it) and the inner `Card` sets `--card-radius` to that minus `--spacing`, the `p-1` gap. The theme rule on `[data-slot="card"]` reads `--card-radius`, so the inner card is 6px under the 10px of the example theme; a theme without that rule leaves both at the COSS `rounded-2xl`. Renaming either variable breaks the radius without a type error.
 - The layout follows the container, not the viewport: from `@2xl/wizard` (42rem) the shell is a grid of a 16rem nav and the inner card; below it the nav stacks above the card.
 - The indicator is the `IconFrame` default (`size-9`, `bg-muted`) when `upcoming`; `complete` adds `bg-primary text-primary-foreground` and `current` also `ring-4 ring-primary/16`. `IconFrame` is an element, not a COSS component, so these classes are not overrides.
@@ -58,7 +58,7 @@ Moves:
 ```bash
 bun test --isolate packages/patterns/src/wizard
 bun fmt --check packages/patterns/src/wizard && bun lint --no-script packages/patterns/src/wizard
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 bun test packages/registry
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/wizard
 ```

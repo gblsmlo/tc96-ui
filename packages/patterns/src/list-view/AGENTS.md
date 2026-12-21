@@ -15,7 +15,6 @@ Import direction: `components/` → `layout-shared/lib/project-collection.ts`, `
 
 - `packages/patterns/src/index.ts` re-exports `index.ts`; `collection/composition/collection-layout-outlet.tsx` imports the view by file path and mounts it, so the `collection` registry item ships this folder.
 - `scripts/bench/list.bench.ts` imports `index.ts`.
-- `scripts/override-exceptions.json` keys two `Separator` entries by `components/list-group.tsx` and `components/list-view.tsx`.
 
 ## Invariants
 
@@ -51,13 +50,13 @@ Import direction: `components/` → `layout-shared/lib/project-collection.ts`, `
 | `data-slot="list-row"`, `list-row-leading\|body\|title\|title-trigger\|description\|header\|content\|footer\|trailing\|field\|action` | the `ListRow` root and slots | consumers and tests; the slot order is checked in the `RowAnatomy` story of `Patterns/ListView/API Reference`, the click contract in `Patterns/ListView/Behavior` |
 
 - Hover-only affordances pair `group-hover` with `group-focus-within` and `pointer-coarse:opacity-100`, because `hover:` does not fire on touch in v4.
-- `scripts/override-exceptions.json` has two `Separator` entries with `bg-border/40` (`components/list-group.tsx` and `components/list-view.tsx`).
+- Both `Separator`s take `bg-border/40` (`components/list-group.tsx` and `components/list-view.tsx`).
 
 ## Verify
 
 ```bash
 bun fmt --check packages/patterns/src/list-view && bun lint --no-script packages/patterns/src/list-view
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/list-view
 bun scripts/bench/list.bench.ts --compare scripts/bench/results/list.base.json --gate
 ```

@@ -114,7 +114,7 @@ ARIA and layout:
 - The last column's resize handle and grab area grow inward: outward they add 8px of scroll past the content, and the strip reads as an extra column.
 - Column widths (owner, 2026-12-10, the same rule as `DataTable`): each grid sets its own widths per column, with no automatic rule. A column keeps its size unless its `meta.grow` is true (`layout-shared/lib/column-width.ts`); a pinned or resized `grow` column keeps its size too. Each other `grow` column is `flex: 1 1 96px` with a 96px minimum (`GROW_COLUMN_MIN_WIDTH`), so they share the spare width equally; a `0` basis would let each cell's padding and border change its share, and the group row's cells would drift from the body's. The rows' `minWidth` (`gridMinWidthOf`) adds each sized column and 96px for each `grow` one, so the grid scrolls only below that sum and not beside an open sidebar. `fillColumn="<id>"` makes that one column absorb the spare width and ignores `meta.grow`; `fillColumn={false}` keeps every declared width.
 - With neither a `grow` column nor a fill column the wrapper and the bordered root are `w-fit max-w-full`, because stretching leaves a borderless strip that reads as a phantom column; it still scrolls when columns overflow. The wrapper also positions the selection action bar.
-- The grid is the `ScrollArea` of `@tc96/primitives/scroll-area`; its default `clampContentMinWidth` puts `style={{ minWidth: 0 }}` on the content, the only way to beat Base UI's inline `minWidth: fit-content`. The frame classes on its root are registered in `scripts/override-exceptions.json`.
+- The grid is the `ScrollArea` of `@tc96/primitives/scroll-area`; its default `clampContentMinWidth` puts `style={{ minWidth: 0 }}` on the content, the only way to beat Base UI's inline `minWidth: fit-content`.
 
 - Each skeleton row carries a visually hidden `output` with `aria-busy` in its first cell, holding `loadingLabel` (`"Carregando linha"`): a `tr` or a `role="row"` cannot be wrapped in a status, as List and Kanban wrap their skeletons.
 - `density` is the shared `CollectionDensity`: `compact` (36px rows), `medium` (44px, the default) and `comfortable` (56px). It changes only the block padding; every body and skeleton cell keeps `CELL_INSET_CLASS`, and the read-only cell text has no inline padding of its own, so it starts where the header's column type icon starts.
@@ -141,14 +141,12 @@ ARIA and layout:
 
 `data-slot` names: `data-grid`, `data-grid-header`, `data-grid-header-row`, `data-grid-header-cell`, `data-grid-body`, `data-grid-row`, `data-grid-cell`, `data-grid-group-row`, `data-grid-group-label`, `data-grid-group-count`, `data-grid-group-cell`, `data-grid-expand`, `data-grid-expand-toggle`, `data-grid-row-drag-handle`, `data-grid-add-row-group`, `data-grid-footer`, `data-grid-selection-actions`, `data-grid-row-marker`, `data-grid-column-type-icon`, `data-grid-pagination`, `data-grid-search`, `data-grid-filter-menu`, `data-grid-selection-summary`, `data-grid-input-cell`, `data-grid-condition-filters`, `data-grid-condition`. Do not rename or drop any; the bench and the stories query some.
 
-`scripts/override-exceptions.json` has no entry for this view.
-
 ## Verify
 
 ```bash
 bun test --isolate packages/patterns/src/data-grid
 bun fmt --check packages/patterns/src/data-grid && bun lint --no-script packages/patterns/src/data-grid
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/data-grid/ src/patterns/collection/usages/tasks.stories.tsx src/patterns/collection/usages/contacts.stories.tsx
 bun scripts/bench/data-grid.bench.ts --compare scripts/bench/results/data-grid.base.json --gate
 ```

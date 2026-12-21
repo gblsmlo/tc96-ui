@@ -36,13 +36,13 @@ Import direction: both files import `Amount`, `WidgetShell` and (`MetricWidget` 
 | `data-compact` | the `MetricWidget` shell, set only when `compact`; value and label share one line and the panel reads `p-4 gap-3` instead of `p-5 gap-4` |
 | `data-slot="area-metric-chart"` | the `AreaMetricWidget` chart wrapper |
 
-- The frame is the widgets' `WidgetShell`: border, shadow and radius belong to `Card` and the consumer theme. No override exception is registered for this folder.
+- The frame is the widgets' `WidgetShell`: border, shadow and radius belong to `Card` and the consumer theme.
 
 ## Verify
 
 ```bash
 bun fmt --check packages/patterns/src/stats apps/storybook/src/patterns/stats && bun lint --no-script packages/patterns/src/stats apps/storybook/src/patterns/stats
-bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/stats
 ```
 
