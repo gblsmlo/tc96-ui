@@ -2,31 +2,28 @@
 
 Prompts to paste into a coding agent. Each one makes the agent preview before it writes, keep the files you own and stop when something does not match.
 
-- [Patterns](#patterns)
+- [Package components and patterns](#package-components-and-patterns)
 - [Blocks](#blocks)
 - [A theme](#a-theme)
 - [Why the prompts are written this way](#why-the-prompts-are-written-this-way)
 
-See [CLI](./cli.md) for every option and [Consumers](./consumers.md) for the item names.
+See [CLI](./cli.md) for every option and [Consumers](./consumers.md) for the block names.
 
-## Patterns
+## Package components and patterns
 
-Replace the pattern names.
+The ui components and the patterns come from the npm package `@tc96/ui`; the CLI does not install them. Replace the item names.
 
 ````text
-Install the tc96 patterns `collection` and `properties` in this project.
+Use the tc96 pattern `Collection` and the component `Button` in this project.
 
-1. Find the root `components.json`. If it is missing and the repo has `packages/utils` (`@tc96/utils`), run `npx @tc96/cli init` and show me what it wrote. Otherwise stop and ask me; do not run `shadcn init --force`, which rewrites it.
-2. Check that each alias in `components.json` resolves, through the exports of the workspace package that owns it or through the root `tsconfig.json` `paths`. If something is missing, show me the change and wait for my approval before editing.
-3. Preview first, from any directory inside the repo (the CLI searches upward for `components.json`; use `--cwd` to override):
-   npx @tc96/cli add collection properties --dry-run
-   Read the output. If it lists files that already exist or a destination I did not expect, such as a legacy folder with the same name, stop and ask me. If it stops with "do not type-check against your components", report the diagnostics and wait; do not add `--force`.
-4. Install:
-   npx @tc96/cli add collection properties --yes
-   `--yes` keeps every file I own that differs. Never pass `--overwrite`. If the repo blocks npx, use `bunx` or `pnpm dlx`.
-5. Read the `ASSEMBLY.md` in each installed pattern folder before mounting it: it says which part goes inside which and shows a working reference.
-6. Do not edit the `ui` components. Import from the `patterns` alias (`import { CollectionLayoutOutlet } from '@tc96/patterns'`).
-7. Run the typecheck and lint scripts of the workspace that received the files, and report what was installed, where, and any errors.
+1. Add the package to the app or workspace package that uses them:
+   bun add @tc96/ui
+   Use the package manager the repo already uses. `react`, `react-dom` and `@base-ui/react` are peer dependencies: confirm they are installed.
+2. Import from the package, never from a copy: `import { Button, Collection } from '@tc96/ui/web'`, or from a subpath (`@tc96/ui/web/primitives/button`, `@tc96/ui/web/patterns/collection`).
+3. If the app stylesheet does not import the package CSS yet, add it and show me the change. With Tailwind v4: `@import "@tc96/ui/web/theme.css";` and `@import "@tc96/ui/tokens.css";` after `@import "tailwindcss";`. Without Tailwind: `import '@tc96/ui/web/styles.css'`.
+4. Do not run `tc96 add collection` or `tc96 add button`: the CLI refuses them. Do not copy or edit package files; wrap the component in my app when it needs a change.
+5. If the repo has older copies of these components from `tc96 add`, stop and point me to docs/migrate-to-package.md.
+6. Run the typecheck and lint scripts of the workspace that changed, and report what was added and any errors.
 ````
 
 ## Blocks
@@ -36,14 +33,14 @@ Replace the block name and the route.
 ````text
 Install the tc96 block `login-1` in this project and mount it on the `/login` route.
 
-1. Find the root `components.json` and check that the `blocks` alias resolves, through the exports of the workspace package that owns it or through the root `tsconfig.json` `paths`. If it does not, show me the change and wait for my approval.
+1. Find the root `components.json`. If it is missing and the repo has `packages/utils` (`@tc96/utils`), run `npx @tc96/cli init` and show me what it wrote. Check that the `blocks` alias resolves, through the exports of the workspace package that owns it or through the root `tsconfig.json` `paths`. If it does not, show me the change and wait for my approval.
 2. Preview first:
    npx @tc96/cli add login-1 --dry-run
    If it lists files that already exist or a destination I did not expect, stop and ask me. If it stops with "do not type-check against your components", report the diagnostics and wait; do not add `--force`.
 3. Install:
    npx @tc96/cli add login-1 --yes
    Never pass `--overwrite`.
-4. Import the block from its own folder (`import { Login1 } from '@tc96/blocks/auth/login-1'`).
+4. Import the block from its own folder (`import { Login1 } from '@tc96/blocks/auth/login-1'`). The CLI rewrites the block's ui and patterns imports to `@tc96/ui/web` and adds `@tc96/ui` to the package that holds the blocks; run the package manager's install if it did not.
 5. The block is controlled. Pass the data and state through its props and handle its callbacks in my app; do not add fetching, persistence or a session inside the block. Read its props type before wiring it.
 6. A block is mine to edit: change its texts through `labels` first, and edit the file only when a prop does not cover the change.
 7. If the block is a flow editor (`flow-1` to `flow-4`), add `@import '@xyflow/react/dist/base.css';` to my global CSS once.
@@ -71,4 +68,4 @@ Install the tc96 theme `claude` in this project.
 - **Preview first.** `--dry-run` writes nothing and runs the same type check as the install, so problems show up before any file changes.
 - **`--yes`, never `--overwrite`.** An agent has no interactive terminal, and without a flag the CLI stops when a file of yours differs. `--yes` keeps yours; `--overwrite` would replace your customizations.
 - **No `--force`.** A failed type check means the items do not fit your components. The fix is a decision of yours, not the agent's.
-- **`ASSEMBLY.md` before mounting.** It is the guide the CLI writes for agents: the parts of a pattern, their nesting and a reference that works.
+- **The assembly prompt before mounting a block.** `tc96 add <block> --prompt` prints what the block mounts and which props carry your logic.

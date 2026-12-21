@@ -30,7 +30,7 @@ export type {
   TrendIndicatorLabels,
   TrendIndicatorProps,
 } from './trend-indicator'
-export { TrendIndicator } from './trend-indicator'
+export { TrendIndicator, trendDirection } from './trend-indicator'
 export type { WidgetPeriodToggleProps } from './widget-period-toggle'
 export { WidgetPeriodToggle } from './widget-period-toggle'
 export type { WidgetShellProps } from './widget-shell'

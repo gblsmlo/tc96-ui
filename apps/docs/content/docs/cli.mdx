@@ -1,12 +1,13 @@
 ---
 title: CLI
-description: Use o CLI do tc96 para instalar componentes, patterns, blocks e temas no seu monorepo.
+description: Use o CLI do tc96 para instalar blocks e temas no seu monorepo.
 ---
 
 # tc96
 
-Use o CLI do tc96 para instalar componentes, patterns, blocks e temas no seu
-monorepo.
+Use o CLI do tc96 para instalar blocks e temas no seu monorepo. Os componentes
+de `ui` e os patterns não passam pelo CLI: eles são o pacote `@tc96/ui`
+(`bun add @tc96/ui`).
 
 O pacote é `@tc96/cli` e o comando é `tc96`. Os exemplos usam `npx`; `bunx` e
 `pnpm dlx` funcionam da mesma forma.
@@ -14,15 +15,17 @@ O pacote é `@tc96/cli` e o comando é `tc96`. Os exemplos usam `npx`; `bunx` e
 ## init
 
 Use o `init` para configurar um monorepo no layout do tc96-mono. Ele grava o
-`components.json` quando ele falta e acrescenta ao
-`packages/ui/package.json` os `exports` de camada que faltam.
+`components.json` quando ele falta, com `ui`, `components` e `patterns`
+apontando para `@tc96/ui/web`, e acrescenta aos pacotes `packages/core` e
+`packages/blocks` os `exports` de camada que faltam.
 
 ```sh
 npx @tc96/cli init
 ```
 
-O `init` exige `packages/ui` (`@tc96/ui`) e `packages/utils`
-(`@tc96/utils`, que exporta `cn`). Para instalar em outro lugar, escreva o
+O `init` cria `packages/core` (`@tc96/core`) e `packages/blocks`
+(`@tc96/blocks`) quando faltam, exige `packages/utils` (`@tc96/utils`, que
+exporta `cn`) e sugere `bun add @tc96/ui`. Para instalar em outro lugar, escreva o
 `components.json` você mesmo; veja [Projeto existente](./installation#projeto-existente).
 
 **Opções**
@@ -39,28 +42,37 @@ Options:
 
 ## add
 
-Use o `add` para instalar patterns e blocks, com os componentes de `ui` e as
-dependências npm que faltam.
+Use o `add` para instalar blocks, com os helpers e as dependências npm que
+faltam. Um pattern ou componente de `ui` é recusado com código de saída 1 e uma
+mensagem que aponta o pacote:
+
+```text
+checklist is a pattern published in @tc96/ui; tc96 add installs only blocks and themes.
+Add the package: bun add @tc96/ui
+Then import it: import { Checklist } from '@tc96/ui/web' (or from '@tc96/ui/web/patterns/checklist').
+```
 
 ```sh
 npx @tc96/cli add [item...]
 ```
 
 O CLI procura o `components.json` a partir de `--cwd` e sobe até achar o
-primeiro. Antes de gravar, confere se os patterns compilam contra os seus
-componentes e para se não compilarem. Arquivos existentes que diferem são
+primeiro. Antes de gravar, confere se os blocks compilam e para se não
+compilarem. Os imports de `ui` e patterns do block são reescritos para
+`@tc96/ui/web`, e `@tc96/ui` entra nas dependências do pacote que contém os
+blocks. Arquivos existentes que diferem são
 preservados: num terminal, o CLI pergunta antes de sobrescrever cada um; com
 `--yes` (ou `--preserve-existing`), preserva sem perguntar; com `--overwrite`,
 substitui sem perguntar; sem terminal e sem uma das duas, o CLI para antes de
 gravar e lista os arquivos que diferem.
 
 ```sh
-npx @tc96/cli add collection properties
+npx @tc96/cli add login-1 app-shell-collapsible-sidebar
 ```
 
 ```sh
-npx @tc96/cli add record-dialog --dry-run
-npx @tc96/cli add record-dialog --diff
+npx @tc96/cli add login-1 --dry-run
+npx @tc96/cli add login-1 --diff
 ```
 
 **Opções**
@@ -68,10 +80,10 @@ npx @tc96/cli add record-dialog --diff
 ```text
 Usage: tc96 add [options] [items...]
 
-installs patterns and blocks as source, with the ui components and npm dependencies they need
+installs blocks as source, with the helpers and npm dependencies they need
 
 Arguments:
-  items           the patterns and blocks to install
+  items           the blocks to install
 
 Options:
   --cwd <path>    the working directory. defaults to the current directory.
@@ -80,7 +92,7 @@ Options:
   --diff          print the changes to existing files without writing them.
   --yes           preserve existing files that differ without asking.
   --overwrite     replace existing files that differ without asking.
-  --force         install even when the patterns do not type-check against your components.
+  --force         install even when the blocks do not type-check.
   --theme <name>  also install a theme. see add --theme.
   -h, --help      display help for command
 ```
@@ -89,13 +101,11 @@ Options:
 
 | Tipo | Itens |
 | --- | --- |
-| Patterns | `collection` `properties` `editable` `checklist` `checkbox-card` `record-dialog` `record-preview` `record-group` `record-status-list` `widgets` `stats` `rich-text-editor` `state-surface` `settings` `chats-panel` `wizard` `flow-canvas` `flow-step-library` `flow-inspector` `chat-assistant` `list` `charts` `page` |
 | Blocks | 184 blocks por família, como `app-shell-collapsible-sidebar`, `login-1`, `signup-1`, `otp-1`, `flow-1`; `npx @tc96/cli --help` lista todos |
 
-Depois de instalar patterns, o CLI regrava o `index.ts` do diretório de
-`patterns`, que exporta todos os instalados. Se você já tinha um `index.ts` seu
-nesse diretório, o CLI não mexe nele e avisa para exportar os patterns por conta
-própria.
+Os blocks ainda importam helpers (`@tc96/core/helpers/*`) e o `cn` de
+`@tc96/utils`; o CLI copia os helpers que o block usa. O CLI não grava mais o
+`index.ts` de patterns nem os arquivos `ASSEMBLY.md`.
 
 ## add --theme
 
@@ -109,7 +119,7 @@ O CLI grava `themes/<nome>.css` ao lado do stylesheet que o `components.json`
 indica em `tailwind.css`, importa o arquivo depois do `tailwindcss` com as
 fontes web do tema e remove o tema que ele substitui. Antes de mudar o seu CSS,
 ele pergunta, a menos que você passe `--yes`. A opção combina com itens:
-`npx @tc96/cli add --theme twincan collection` instala os dois.
+`npx @tc96/cli add --theme twincan login-1` instala os dois.
 
 **Opções**
 
@@ -136,3 +146,9 @@ Options:
 `perpetuity` `quantum-rose` `retro-arcade` `sage-garden` `slate` `soft-pop`
 `solar-dusk` `starry-night` `stone` `sunset-horizon` `supabase` `t3-chat`
 `tangerine` `twincan` `twitter` `vercel` `vintage-paper` `violet-bloom` `zinc`
+
+## Atualizar
+
+- Componentes de `ui` e patterns: suba a versão do `@tc96/ui`.
+- Blocks: compare os arquivos instalados com a versão atual por
+  `npx @tc96/cli add <block> --diff`.

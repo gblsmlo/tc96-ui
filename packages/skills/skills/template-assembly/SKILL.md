@@ -1,6 +1,6 @@
 ---
 name: template-assembly
-description: Use when a whole screen built from tc96-ui blocks must be assembled in a consumer monorepo, with its data, states and layers — "assemble the finance template", "build the clients screen from the data blocks", "wire this page to our API", "where do the fetch, the hook and the block mapping go", "the screen flashes empty while it reloads", "add loading and error to this screen". Prints the assembly prompt and composition graph (`tc96 add <template-or-block> --prompt`), maps each node of the graph to one layer and one file (route, feature api, hook, page, block component, schema-ui), installs missing blocks through block-write, writes the layers bottom-up, passes one `pending` state for every read, error with retry and empty to the block as props instead of building a loading or empty component, then proves each state with the consumer's own tests and gates. Not for installing or porting a single block (block-write), changing a block or the tc96-ui library, installing a theme, or designing a backend API.
+description: Use when a whole screen built from tc96-ui blocks must be assembled in a consumer monorepo, with its data, states and layers — "assemble the finance template", "build the clients screen from the data blocks", "wire this page to our API", "where do the fetch, the hook and the block mapping go", "the screen flashes empty while it reloads", "add loading and error to this screen". Prints the assembly prompt and composition graph (`tc96 add <template-or-block> --prompt`), maps each node of the graph to one layer and one file (route, feature api, hook, page, block component, schema-ui), installs missing blocks through block-write, writes the layers bottom-up, passes one `pending` state for every read, error with retry and empty to the block as props instead of building a loading or empty component, then proves each state with the consumer's own tests and gates. Not for installing or porting a single block (block-write), changing a block or the tc96-ui library, installing a theme, or designing a backend API. Ui components and patterns come from `@tc96/ui`; `tc96 add` refuses them.
 tags:
   - skill
   - tc96-ui
@@ -26,12 +26,12 @@ The layer table, folder tree and code examples are in [references/layers.md](ref
 
 ## Rules
 
-- The tc96 UI copied into the consumer's ui package (components, patterns, blocks) owns every visual decision, loading included: skeleton, rows kept dimmed while a newer read runs, disabled bulk actions, the busy announcement in its own live region, empty and error surfaces. The consumer supplies data and passes the state as props.
+- The tc96 UI (components and patterns from `@tc96/ui`, blocks copied into the consumer's blocks package) owns every visual decision, loading included: skeleton, rows kept dimmed while a newer read runs, disabled bulk actions, the busy announcement in its own live region, empty and error surfaces. The consumer supplies data and passes the state as props.
 - The consumer never writes a loading, skeleton, empty or error component, a status or live region of its own for loading, or its own copy of a block part.
 - The page calls hooks and never the api layer: writes, preview reads and pagination live in hooks. A `role="alert"` for a failed action and the first-use empty page are the only markup of its own the page may add.
 - The screen's hook returns `error` for a block that takes `error` and `onRetry`; it never reuses a hook that throws to the route (`throwOnError`). A screen built from patterns that take no `error` shows its read error at the route's error boundary with the tc96 `StateSurface`.
 - A copied block is never edited. A capability the block lacks is reported with the block name and what is missing; the screen keeps the closest thing the block offers.
-- Imports go down only: route, page, block component, hook, api. The ui package never imports an app.
+- Imports go down only: route, page, block component, hook, api. The blocks package and `@tc96/ui` never import an app.
 - Use the consumer's own data library, router and conventions. The examples use TanStack Query and Router because the reference consumer does; they are examples, not requirements.
 - Work in a git worktree of the consumer. Do not commit unless asked. Temporary files go in the temporary folder your instructions name.
 
@@ -83,7 +83,7 @@ A test never reaches into the block's markup beyond what a user sees (roles, tex
 
 ## Step 6: Gates and report
 
-Run, scoped to what changed and each with a timeout: the consumer's typecheck, its lint and format check, the tests of the screen, its boundary checks. Grep the screen for an own skeleton, spinner or empty component, and for any edit under the copied ui package (`git status` shows only added files there).
+Run, scoped to what changed and each with a timeout: the consumer's typecheck, its lint and format check, the tests of the screen, its boundary checks. Grep the screen for an own skeleton, spinner or empty component, and for any edit under the installed blocks folder (`git status` shows only added files there) and for any copy of a `@tc96/ui` component.
 
 Report:
 

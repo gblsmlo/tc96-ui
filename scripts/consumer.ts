@@ -3,15 +3,13 @@ import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { dirname, join, relative, resolve } from 'node:path'
+import { join, relative, resolve } from 'node:path'
 import ts from 'typescript'
 import { readAliases, resolveAliasPath } from '../packages/registry/src/config'
-import { manifestPaths, readManifest, uiSourcePath } from './coss'
 import { files } from './files'
+import { uiDist } from './ui-package'
 
 export const npmCache = resolve('.test-output/npm-cache')
-/** Added to the consumer's button.tsx; it only renders if the patterns use it. */
-export const buttonMarker = 'acme-consumer-button'
 
 export function run(command: string[], cwd = process.cwd(), capture = false) {
   const executable = command[0]
@@ -57,16 +55,37 @@ function requirePrerequisites() {
     )
 }
 
-export interface Consumer {
-  root: string
-  /** Directory of the consumer's COSS components, relative to root. */
-  ui: string
-  /** Directory the patterns alias resolves to, relative to root. */
-  patterns: string
+/** Builds dist/ui and packs it the way npm publish would. */
+export async function packUi() {
+  run(['bun', 'scripts/build-ui.ts'])
+  const destination = resolve('.test-output/tarballs')
+  await mkdir(destination, { recursive: true })
+  const name = run(
+    ['bun', 'pm', 'pack', '--quiet', '--destination', destination],
+    resolve(uiDist),
+    true,
+  )
+    .trim()
+    .split('\n')
+    .at(-1)
+    ?.split('/')
+    .at(-1)
+  const tarball = join(destination, name ?? '')
+  if (!name || !existsSync(tarball))
+    throw new Error(`bun pm pack wrote no tarball in ${destination}`)
+  return tarball
 }
 
-// Copies apps/example and installs packages/primitives into it with imports rewritten to the
-// consumer's aliases. The consumer then customizes its button with a marker class.
+export interface Consumer {
+  root: string
+  /** Directory the blocks alias resolves to, relative to root. */
+  blocks: string
+  /** Directory the helpers alias resolves to, relative to root. */
+  helpers: string
+}
+
+// Copies apps/example and installs the packed @tc96/ui and @tc96/cli into it,
+// as an app outside the monorepo gets them from npm.
 export async function createConsumer(name: string): Promise<Consumer> {
   requirePrerequisites()
   const root = join(tmpdir(), 'tc96-consumers', name)
@@ -80,34 +99,30 @@ export async function createConsumer(name: string): Promise<Consumer> {
   )
   const config = ts.readConfigFile(join(root, 'tsconfig.json'), ts.sys.readFile)
   const { options } = ts.parseJsonConfigFileContent(config.config, ts.sys, root)
-  const ui = resolveAliasPath(root, aliases.ui, options)
-  const patterns = resolveAliasPath(root, aliases.patterns, options)
-  const uiManifest = await readManifest()
-  for (const [item, entry] of Object.entries(uiManifest.items))
-    for (const path of manifestPaths(item, entry)) {
-      let content = (await readFile(uiSourcePath(path), 'utf8'))
-        .replace(/(["'])@tc96\/ui\//g, `$1${aliases.ui}/`)
-        .replace(/(["'])@tc96\/utils\1/g, `$1${aliases.utils}$1`)
-      if (item === 'button') {
-        const customized = content.replace(
-          'cva(\n  "',
-          `cva(\n  "${buttonMarker} `,
-        )
-        if (customized === content)
-          throw new Error('Cannot find the button base classes to customize')
-        content = customized
-      }
-      await mkdir(dirname(join(root, ui, path)), { recursive: true })
-      await writeFile(join(root, ui, path), content)
-    }
+  const blocks = resolveAliasPath(root, aliases.blocks, options)
+  const helpers = resolveAliasPath(root, aliases.helpers, options)
+  const ui = await packUi()
+  const published = JSON.parse(
+    await readFile(join(uiDist, 'package.json'), 'utf8'),
+  )
+  const optional = Object.keys(published.peerDependenciesMeta ?? {})
   const manifest = JSON.parse(
     await readFile(join(root, 'package.json'), 'utf8'),
   )
   manifest.name = `tc96-${name}`
-  manifest.dependencies['@tc96/cli'] = `file:${await pack(resolve('dist/cli'))}`
+  manifest.dependencies = {
+    ...Object.fromEntries(
+      Object.entries(published.peerDependencies).filter(
+        ([peer]) => !optional.includes(peer),
+      ),
+    ),
+    ...manifest.dependencies,
+    '@tc96/ui': `file:${ui}`,
+    '@tc96/cli': `file:${await pack(resolve('dist/cli'))}`,
+  }
   await json(join(root, 'package.json'), manifest)
   run(['npm', 'install', '--no-audit', '--no-fund'], root)
-  return { root, ui, patterns }
+  return { root, blocks, helpers }
 }
 
 /** Content hash of every file under a consumer directory. */
@@ -120,37 +135,65 @@ export async function snapshot(root: string, directory: string) {
   return result
 }
 
+/** Runs the packed CLI with the given arguments in the consumer. */
+export function cli(consumer: Consumer, args: string[]) {
+  return spawnSync(
+    'node',
+    [
+      join(consumer.root, 'node_modules/@tc96/cli/cli.js'),
+      ...args,
+      '--cwd',
+      consumer.root,
+    ],
+    {
+      cwd: consumer.root,
+      env: { ...process.env, CI: 'true', npm_config_cache: npmCache },
+      encoding: 'utf8',
+    },
+  )
+}
+
 /**
- * Runs the packed CLI, then checks what a consumer install must guarantee.
- * Returns the installed pattern file count and the COSS files it added.
+ * Installs blocks with the packed CLI, then checks what a consumer install
+ * must guarantee: the consumer's own ui folder is untouched, the installed
+ * files import ui and patterns only from @tc96/ui/web, and everything
+ * type-checks against the packed package. Returns the installed files.
  */
-export async function installPatterns(consumer: Consumer, patterns: string[]) {
-  const before = await snapshot(consumer.root, consumer.ui)
+export async function installBlocks(consumer: Consumer, blocks: string[]) {
+  const before = await snapshot(consumer.root, 'packages/ui')
   run(
     [
       'node',
       join(consumer.root, 'node_modules/@tc96/cli/cli.js'),
       'add',
-      ...patterns,
+      ...blocks,
       '--cwd',
       consumer.root,
       '--yes',
     ],
     consumer.root,
   )
-  const after = await snapshot(consumer.root, consumer.ui)
-  for (const [file, hash] of Object.entries(before))
-    if (after[file] !== hash)
-      throw new Error(`The CLI changed ${file} in the consumer UI`)
-  const installed = await files(join(consumer.root, consumer.patterns))
-  for (const file of installed)
-    if ((await readFile(file, 'utf8')).includes('@tc96/'))
-      throw new Error(`${relative(consumer.root, file)} still imports @tc96/*`)
-  run([join(consumer.root, 'node_modules/.bin/tsc'), '--noEmit'], consumer.root)
-  return {
-    files: installed.length,
-    addedUi: Object.keys(after).filter((file) => !(file in before)),
+  const after = await snapshot(consumer.root, 'packages/ui')
+  if (JSON.stringify(after) !== JSON.stringify(before))
+    throw new Error('The CLI changed the consumer packages/ui')
+  const installed = (
+    await Promise.all(
+      [consumer.blocks, consumer.helpers]
+        .map((directory) => join(consumer.root, directory))
+        .filter((directory) => existsSync(directory))
+        .map((directory) => files(directory)),
+    )
+  ).flat()
+  for (const file of installed) {
+    const content = await readFile(file, 'utf8')
+    const leaked = content.match(/['"](@tc96\/(?!ui\/web['"])[^'"]*)['"]/)
+    if (leaked)
+      throw new Error(
+        `${relative(consumer.root, file)} still imports ${leaked[1]}`,
+      )
   }
+  run([join(consumer.root, 'node_modules/.bin/tsc'), '--noEmit'], consumer.root)
+  return installed
 }
 
 export async function saveReport(name: string, value: unknown) {

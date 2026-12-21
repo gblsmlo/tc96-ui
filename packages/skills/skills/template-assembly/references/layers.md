@@ -7,12 +7,12 @@ Each layer has one responsibility. A layer imports only from the layers below it
 | Layer | Folder | Owns | Never |
 | --- | --- | --- | --- |
 | Route | `routes/.../<screen>.tsx` | URL search params, loader dependencies, prefetch, mounting the page, the error boundary | markup beyond mounting the page; calling the HTTP client |
-| Page | `features/<f>/pages/` | The shell and the page main area from the ui package, which blocks go where, the first-use empty page | fetching; importing the api layer; mapping data |
+| Page | `features/<f>/pages/` | The shell and the page main area from the tc96 blocks, which blocks go where, the first-use empty page | fetching; importing the api layer; mapping data |
 | Block component | `features/<f>/components/<block>/<block>.tsx` | Maps domain data and callbacks to the block's props, and passes the states | fetching; its own loading, empty or error markup |
 | Schema | `features/<f>/components/<block>/schema-ui.ts` | The block's view settings schema, as data | JSX; logic |
 | Hook | `features/<f>/hooks/` | Runs the queries, returns data with `pending`, `error` and catalog loading flags | JSX |
 | Api | `features/<f>/api/` | The HTTP call, the wire to domain mapping, query options with their key | React; JSX |
-| tc96 UI | the consumer's ui package | Blocks, then patterns, then ui components, then utils: every visual decision | importing from `apps/*`; being edited by the consumer |
+| tc96 UI | `@tc96/ui` and the consumer's blocks package | Blocks, then patterns, then ui components, then utils: every visual decision | importing from `apps/*`; being edited by the consumer |
 
 ## Dependency diagram
 
@@ -20,10 +20,10 @@ Each layer has one responsibility. A layer imports only from the layers below it
 route
   |  mounts
   v
-page ------------------------> ui package: shell, page main area, blocks
+page ------------------------> tc96 UI: shell, page main area, blocks
   |  uses hook, mounts block components
   v
-hook   block component ------> ui package: block props, default schema
+hook   block component ------> tc96 UI: block props, default schema
   |         ^  uses schema-ui
   v         |
 api         schema-ui
@@ -31,7 +31,7 @@ api         schema-ui
   v
 HTTP / RPC client
 
-ui package: blocks -> patterns -> ui components -> utils   (imports nothing from apps)
+tc96 UI: blocks -> patterns -> ui components -> utils   (imports nothing from apps)
 ```
 
 The page calls the hook and passes data down to block components; a block component receives props and never calls the hook. The page never imports the api layer: the writes (create, rename, mark), the reads behind a preview and the pagination are hooks the page calls. The page may add a `role="alert"` for a failed action and the first-use empty page, and nothing else of its own.
@@ -53,7 +53,7 @@ apps/<app>/src/
       clients-table/
         clients-table.tsx            domain data -> block props, states
         schema-ui.ts                 view settings schema, data only
-packages/ui/src/                     tc96 copy: blocks, patterns, components, utils
+packages/blocks/src/                 tc96 copy: blocks (ui and patterns come from @tc96/ui)
 ```
 
 ## Examples
@@ -130,7 +130,7 @@ export function ClientsTable({ state, onOpen }: ClientsTableProps) {
 ```ts
 // features/clients/components/clients-table/schema-ui.ts
 import { defaultViewSettingsSchema } from '<blocks alias>/data/clients'
-import { defineViewSettings } from '<patterns alias>/view-settings'
+import { defineViewSettings } from '@tc96/ui/web'
 
 export const viewSettingsSchema = defineViewSettings({
   ...defaultViewSettingsSchema,

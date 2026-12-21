@@ -2,29 +2,13 @@ import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
-import { json, run, saveReport } from './consumer'
+import { join } from 'node:path'
+import { json, packUi, run, saveReport } from './consumer'
 import { uiDist } from './ui-package'
 
 // INV-4 of ADR 0016: the packed @tc96/ui installs, typechecks and bundles in
 // an app outside the monorepo, importing every kind of entry.
-run(['bun', 'scripts/build-ui.ts'])
-const tarballs = resolve('.test-output/tarballs')
-await mkdir(tarballs, { recursive: true })
-const tarball = join(
-  tarballs,
-  run(
-    ['bun', 'pm', 'pack', '--quiet', '--destination', tarballs],
-    resolve(uiDist),
-    true,
-  )
-    .trim()
-    .split('\n')
-    .at(-1)
-    ?.split('/')
-    .at(-1) ?? '',
-)
-if (!existsSync(tarball)) throw new Error(`bun pm pack wrote no ${tarball}`)
+const tarball = await packUi()
 
 const published = JSON.parse(
   await readFile(join(uiDist, 'package.json'), 'utf8'),

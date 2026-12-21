@@ -31,6 +31,11 @@ export function pendingDependencies(root: string, item: RegistryItem) {
 }
 
 const unavailable = new Set([2307, 2688, 2882, 6053, 7016])
+// The implicit-any errors (TS7005 to TS7034) a pending package typed as any
+// causes in the code that uses it.
+const implicitAny = new Set([
+  7005, 7006, 7008, 7010, 7011, 7018, 7019, 7022, 7023, 7024, 7031, 7034,
+])
 const duplicatedTypes = (diagnostic: ts.Diagnostic) =>
   ts
     .flattenDiagnosticMessageText(diagnostic.messageText, ' ')
@@ -173,12 +178,16 @@ export async function checkCompatibility(
     ...loaded.options,
     noEmit: true,
     skipLibCheck: true,
-    // A pending package resolves to any, and the implicit any that follows is
-    // not a consumer incompatibility. With nothing pending the consumer's own
-    // setting stays: turning it off changes inference and reports errors
-    // (new Map of pairs, TS2769) that the consumer's tsc never shows.
-    ...(pending.length ? { noImplicitAny: false } : {}),
   }
+  // A pending package resolves to any, and the implicit any that follows is
+  // not a consumer incompatibility, so it waits for the check after
+  // installation. noImplicitAny stays as the consumer set it: turning it off
+  // changes inference and reports errors (new Map of pairs, TS2769) that the
+  // consumer's tsc never shows.
+  const waits = (diagnostic: ts.Diagnostic) =>
+    unavailable.has(diagnostic.code) ||
+    duplicatedTypes(diagnostic) ||
+    (pending.length > 0 && implicitAny.has(diagnostic.code))
   const virtual = new Map<string, string>()
   const existingFiles: string[] = []
   for (const file of item.files) {
@@ -209,10 +218,7 @@ export async function checkCompatibility(
   const diagnostics = ts
     .getPreEmitDiagnostics(program)
     .filter((diagnostic) => !known.has(describe(diagnostic)))
-  const incompatible = diagnostics.some(
-    (diagnostic) =>
-      !unavailable.has(diagnostic.code) && !duplicatedTypes(diagnostic),
-  )
+  const incompatible = diagnostics.some((diagnostic) => !waits(diagnostic))
   const pendingLines = pending.map(
     ({ name, declared, installed: found }) =>
       `${declared ? `${name}@${declared}` : name} is not installed yet${found ? ` (found ${found})` : ''}; its types are checked after installation.`,
@@ -225,12 +231,7 @@ export async function checkCompatibility(
         : 'compatible',
     diagnostics: [...pendingLines, ...diagnostics.map(describe)],
     pending: pendingLines,
-    deferred: diagnostics
-      .filter(
-        (diagnostic) =>
-          unavailable.has(diagnostic.code) || duplicatedTypes(diagnostic),
-      )
-      .map(describe),
+    deferred: diagnostics.filter(waits).map(describe),
     existingFiles,
   }
 }

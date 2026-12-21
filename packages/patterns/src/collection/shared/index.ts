@@ -1,3 +1,4 @@
+export { EditableInputCell } from '../../layout-shared/components/editable-input-cell'
 export { projectCollection } from '../../layout-shared/lib/project-collection'
 export type {
   FilterCheckboxGroup,

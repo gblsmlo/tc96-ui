@@ -1,0 +1,24 @@
+{
+  "package": "@tc96/ui",
+  "entry": "@tc96/ui/web",
+  "items": [
+    {
+      "name": "button",
+      "layer": "ui",
+      "subpath": "@tc96/ui/web/primitives/button",
+      "example": "Button"
+    },
+    {
+      "name": "checklist",
+      "layer": "patterns",
+      "subpath": "@tc96/ui/web/patterns/checklist",
+      "example": "Checklist"
+    },
+    {
+      "name": "view",
+      "layer": "patterns",
+      "subpath": "@tc96/ui/web/patterns/collection",
+      "example": "Collection"
+    }
+  ]
+}

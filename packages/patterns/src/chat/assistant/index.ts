@@ -10,6 +10,7 @@ export {
   assistantDefaultDisclaimer,
   assistantDefaultLabels,
   assistantDefaultPlaceholder,
+  mergeAssistantLabels,
 } from './core'
 export type {
   AssistantComposerProps,

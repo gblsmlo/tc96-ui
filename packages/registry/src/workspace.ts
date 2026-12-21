@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
 export interface WorkspacePackage {
@@ -80,69 +80,4 @@ export function exportedAliasPath(
   if (!prefix?.endsWith('/')) return undefined
   const path = relative(root, join(root, owner.directory, prefix))
   return path.replaceAll('\\', '/')
-}
-
-/**
- * Lists the folders under alias that sources import by folder
- * ("<alias>/view-settings/components"), which the "/*" entry of package
- * exports cannot reach because it maps to single files.
- */
-export function importedFolders(
-  root: string,
-  alias: string,
-  sources: readonly string[],
-): string[] {
-  const directory = exportedAliasPath(root, alias)
-  if (!directory) return []
-  const prefix = `${alias}/`
-  const folders = new Set<string>()
-  for (const source of sources)
-    for (const [, specifier] of source.matchAll(/from\s+['"]([^'"]+)['"]/g)) {
-      if (!specifier?.startsWith(prefix)) continue
-      const name = specifier.slice(prefix.length)
-      const base = join(root, directory, name)
-      if (
-        !existsSync(`${base}.tsx`) &&
-        !existsSync(`${base}.ts`) &&
-        existsSync(join(base, 'index.ts'))
-      )
-        folders.add(name)
-    }
-  return [...folders].sort()
-}
-
-/**
- * Adds "<alias subpath>/<name>" for each folder component (<name>/index.ts)
- * when the alias resolves through package exports, whose "/*" entry only
- * reaches single files. Returns the keys it added.
- */
-export function addFolderExports(
-  root: string,
-  alias: string,
-  names: string[],
-): string[] {
-  const directory = exportedAliasPath(root, alias)
-  const owner = workspacePackages(root)
-    .filter(({ name }) => alias === name || alias.startsWith(`${name}/`))
-    .sort((a, b) => b.name.length - a.name.length)[0]
-  if (!directory || !owner) return []
-  const manifestPath = join(root, owner.directory, 'package.json')
-  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
-  const exports = manifest.exports as Record<string, unknown>
-  const subpath = `.${alias.slice(owner.name.length)}`
-  const added: string[] = []
-  for (const name of names) {
-    const key = `${subpath}/${name}`
-    if (key in exports || !existsSync(join(root, directory, name, 'index.ts')))
-      continue
-    const target = relative(
-      join(root, owner.directory),
-      join(root, directory, name, 'index.ts'),
-    )
-    exports[key] = `./${target.replaceAll('\\', '/')}`
-    added.push(key)
-  }
-  if (added.length)
-    writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`)
-  return added
 }

@@ -1,30 +1,36 @@
 ---
 title: TC96
-description: Patterns React instalados como fontes sobre o COSS do seu projeto.
+description: Componentes e patterns React em um pacote npm, e blocks e temas instalados como fonte.
 ---
 
 # TC96
 
-TC96 reúne patterns de interface sem regra de negócio, como collection views,
-properties, detail sheet e edição inline. Eles não são uma dependência: o CLI
-copia os fontes para o seu projeto, e você passa a ser dono deles.
+TC96 reúne componentes e patterns de interface sem regra de negócio, como
+collection views, properties, detail sheet e edição inline. Eles são o pacote
+npm `@tc96/ui`. Os blocks de página e os temas são copiados para o seu projeto
+pelo CLI, e você passa a ser dono deles.
 
 ```sh
-npx @tc96/cli add collection properties
+bun add @tc96/ui
+npx @tc96/cli add login-1
+```
+
+```tsx
+import { Button, CollectionLayoutOutlet } from '@tc96/ui/web'
 ```
 
 ## Camadas do consumidor
 
-Os patterns se apoiam numa estrutura em camadas, configurada pelo
+Os blocks se apoiam numa estrutura em camadas, configurada pelo
 `components.json` na raiz do monorepo:
 
-- `ui`: os componentes COSS do seu projeto, mais os componentes do TC96 que o
-  COSS não tem, como `Text` e `IconFrame`, que o CLI instala junto com os
-  demais quando um pattern precisa deles. Consulte a
-  [documentação do COSS](https://coss.com/ui) para `Button`, `Input`, `Field` e
-  os demais.
-- `utils`: o `cn` que o COSS já instala.
-- `patterns`: os patterns do TC96.
+- `ui` e `patterns`: o pacote `@tc96/ui`, importado de `@tc96/ui/web`. Os
+  componentes vêm do COSS, mais os do TC96 que o COSS não tem, como `Text` e
+  `IconFrame`. Consulte a [documentação do COSS](https://coss.com/ui) para
+  `Button`, `Input`, `Field` e os demais.
+- `utils`: o `cn`, no pacote `@tc96/utils` do seu monorepo.
+- `helpers`: funções sem React que os blocks importam, em `@tc96/core`.
+- `blocks`: os blocks do TC96, instalados pelo CLI.
 
-Os patterns usam o tema e as personalizações dos seus componentes COSS. O TC96
-não publica CSS, tokens nem tema.
+O pacote traz tokens padrão em `@tc96/ui/tokens.css`, que você pode trocar por
+um tema. Os blocks não publicam CSS nem tokens.

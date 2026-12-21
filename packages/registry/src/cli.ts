@@ -3,22 +3,8 @@ import { readFile, realpath } from 'node:fs/promises'
 import { dirname, join, relative, resolve } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { fileURLToPath } from 'node:url'
-import { assemblyFiles } from './assembly'
-import { aggregateBarrel, writeBarrel } from './barrel'
-import { checkCompatibility, diagnoseDependents } from './check-compatibility'
-import {
-  findBlocksPath,
-  findProjectRoot,
-  readInstallConfig,
-  readStylesheet,
-} from './config'
-import {
-  componentFiles,
-  cossInstalledPaths,
-  loadUiItem,
-  missingTheme,
-  resolveItems,
-} from './coss'
+import { checkCompatibility } from './check-compatibility'
+import { findProjectRoot, readInstallConfig, readStylesheet } from './config'
 import {
   dependencyTarget,
   detectPackageManager,
@@ -26,24 +12,19 @@ import {
   installDependencies,
   missingDependencies,
 } from './dependencies'
-import {
-  diffLines,
-  planFiles,
-  sourceFiles,
-  targetPath,
-  writeFiles,
-} from './files'
+import { diffLines, planFiles, targetPath, writeFiles } from './files'
 import { init } from './init'
 import {
   blockNames,
   combineItems,
   isBlock,
-  omitInstalled,
-  type PatternName,
-  patternNames,
+  type PublishedItem,
   prepareItem,
+  publishedMessage,
   type RegistryItem,
   selectItems,
+  uiPackage,
+  webEntry,
 } from './manifest'
 import { promptConfig, renderPrompt } from './prompt'
 import {
@@ -53,7 +34,6 @@ import {
   themeNames,
   writeTheme,
 } from './theme'
-import { addFolderExports, importedFolders } from './workspace'
 
 const defaultRegistryDirectory = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -63,7 +43,7 @@ const themeList =
   themeNames(defaultRegistryDirectory).join(' ') || 'none in this build'
 const help = `Usage: tc96 init [options]
 
-writes components.json with the tc96-mono layout and adds the missing layer exports
+writes components.json with the tc96-mono layout and adds the missing exports of the core and blocks packages
 
 Options:
   --cwd <path>    the working directory. defaults to the current directory.
@@ -71,10 +51,11 @@ Options:
 
 Usage: tc96 add [options] [items...]
 
-installs patterns and blocks as source, with the ui components and npm dependencies they need
+installs blocks as source, with the helpers and npm dependencies they need.
+ui components and patterns come from the ${uiPackage} package: the blocks import them from ${webEntry}.
 
 Arguments:
-  items           the patterns and blocks to install
+  items           the blocks to install
 
 Options:
   --cwd <path>    the working directory. defaults to the current directory.
@@ -83,12 +64,11 @@ Options:
   --diff          print the changes to existing files without writing them.
   --yes           preserve existing files that differ without asking.
   --overwrite     replace existing files that differ without asking.
-  --force         install even when the patterns do not type-check against your components.
+  --force         install even when the blocks do not type-check against your project.
   --theme <name>  also install a theme. see add --theme.
   --prompt        print the assembly prompt of each block with your aliases, without writing files.
   -h, --help      display help for command
 
-Patterns: ${patternNames.join(' ')}
 Blocks: ${blockNames.join(' ')}
 
 Usage: tc96 add --theme <name> [options] [items...]
@@ -125,13 +105,16 @@ async function main() {
     for (const warning of result.warnings) console.warn(warning)
     console.log(
       result.components === 'created'
-        ? 'Wrote components.json with the tc96-mono layout; edit its aliases to install elsewhere.'
+        ? `Wrote components.json with the tc96-mono layout: ui and patterns come from ${webEntry}; edit its aliases to install blocks elsewhere.`
         : 'Kept the existing components.json.',
     )
     console.log(
       result.exportsAdded.length
         ? `Added exports: ${result.exportsAdded.join(', ')}.`
-        : 'The four packages already export every layer.',
+        : 'The core and blocks packages already export every layer.',
+    )
+    console.log(
+      `Add the package the blocks import: bun add ${uiPackage} (or your package manager's add).`,
     )
     return
   }
@@ -185,12 +168,13 @@ async function main() {
     await installTheme(cwd, registryDirectory, themeName, flags)
     if (!names.length) return
   }
+  const published = await readPublished(registryDirectory)
+  const refused = names.flatMap((name) => published.get(name) ?? [])
+  if (refused.length)
+    throw new Error(refused.map(publishedMessage).join('\n\n'))
   const selected = selectItems(names)
-  const configuration = await readInstallConfig(cwd, {
-    blocks: selected.some(isBlock),
-  })
+  const configuration = await readInstallConfig(cwd, { blocks: true })
   for (const warning of configuration.warnings) console.warn(warning)
-  const stylesheetPath = await readStylesheet(cwd)
   const items = await Promise.all(
     selected.map(
       async (name) =>
@@ -201,35 +185,7 @@ async function main() {
   )
   const workspace = await realpath(cwd)
   const show = (path: string) => relative(workspace, path)
-  // COSS utils is the consumer's cn, reached through aliases.utils.
-  const installed = (component: string) =>
-    component === 'utils' ||
-    cossInstalledPaths(component, configuration.paths).some((path) =>
-      existsSync(join(workspace, path)),
-    )
-  const patterns = omitInstalled(
-    prepareItem(combineItems(items), configuration),
-    installed,
-  )
-  const components = await resolveItems(
-    patterns.registryDependencies ?? [],
-    (name) => loadUiItem(registryDirectory, name),
-    installed,
-  )
-  const item: RegistryItem = {
-    ...patterns,
-    files: [
-      ...components.flatMap((component) =>
-        componentFiles(component, configuration.aliases, configuration.paths),
-      ),
-      ...patterns.files,
-      ...assemblyFiles(patterns.assemblies ?? [], configuration),
-    ],
-    dependencies: [
-      ...patterns.dependencies,
-      ...components.flatMap((component) => component.dependencies ?? []),
-    ],
-  }
+  const item = prepareItem(combineItems(items), configuration)
   for (const file of item.files) {
     let ancestor = targetPath(workspace, file.target)
     while (!existsSync(ancestor)) ancestor = dirname(ancestor)
@@ -240,47 +196,11 @@ async function main() {
     )
       throw new Error(`Target escapes the consumer workspace: ${file.target}`)
   }
-  // The barrel exports what is installed after this run: earlier patterns on
-  // disk plus the files about to be written.
-  const barrelPath = join(workspace, configuration.paths.patterns, 'index.ts')
-  // A block that uses no pattern leaves the patterns barrel alone.
-  const withPatterns = item.files.some(({ path }) =>
-    path.startsWith('patterns/'),
-  )
-  const targets = new Set(
-    item.files.map((file) => targetPath(workspace, file.target)),
-  )
-  const aggregate = JSON.parse(
-    await readFile(join(registryDirectory, 'aggregate.json'), 'utf8'),
-  ) as { content: string }
-  const barrel = aggregateBarrel(aggregate.content, (specifier) =>
-    ['.ts', '.tsx'].some((extension) => {
-      const file = resolve(dirname(barrelPath), specifier + extension)
-      return targets.has(file) || existsSync(file)
-    }),
-  )
   const preview = ['--dry-run', '--diff', '--view'].some((flag) =>
     flags.has(flag),
   )
-  // Installed blocks use the patterns, so an update is checked against them
-  // too; what they already report on their own is not the update's fault.
-  const blocksPath = withPatterns ? await findBlocksPath(workspace) : undefined
-  const dependents = blocksPath
-    ? (await sourceFiles(join(workspace, blocksPath))).filter(
-        (file) => !targets.has(file),
-      )
-    : []
-  const project = configuration.paths.patterns
-  const known = diagnoseDependents(workspace, dependents, project)
-  if (dependents.length)
-    console.log(
-      `Checking ${dependents.length} installed block files against the updated patterns.`,
-    )
-  const before = await checkCompatibility(workspace, item, false, {
-    dependents,
-    known,
-    project,
-  })
+  const project = configuration.paths.blocks
+  const before = await checkCompatibility(workspace, item, false, { project })
   console.log(
     `Compatibility: ${before.status}. ${before.existingFiles.length} existing files; no automatic overwrite.`,
   )
@@ -300,32 +220,12 @@ async function main() {
   if (before.status === 'incompatible') {
     if (!force)
       throw new Error(
-        'The patterns do not type-check against your components, so nothing was installed. Fix the diagnostics above or pass --force to install anyway.',
+        'The blocks do not type-check against your project, so nothing was installed. Fix the diagnostics above or pass --force to install anyway.',
       )
     console.warn('Incompatible, installing anyway because of --force.')
   }
-  console.log(
-    components.length
-      ? `Missing ui components, installed from this package: ${components.map((component) => component.name).join(', ')}.`
-      : 'Every ui component the patterns use is already installed; keeping yours.',
-  )
-  const stylesheet =
-    stylesheetPath && existsSync(join(workspace, stylesheetPath))
-      ? await readFile(join(workspace, stylesheetPath), 'utf8')
-      : undefined
-  const theme = missingTheme(components, stylesheet)
-  if (theme.length)
-    console.warn(
-      `${
-        stylesheet
-          ? `${stylesheetPath} does not define`
-          : 'components.json names no readable tailwind.css to check for'
-      } theme tokens these ui components use. tc96 does not edit your CSS; add the ones you need:\n${theme
-        .map(({ item, rules }) => `${item}:\n${rules.join('\n')}`)
-        .join('\n')}`,
-    )
   const planned = await planFiles(workspace, item.files)
-  const target = dependencyTarget(workspace, configuration.paths.patterns)
+  const target = dependencyTarget(workspace, project ?? '.')
   const dependencies = missingDependencies(workspace, item.dependencies, target)
   if (preview) {
     const labels = {
@@ -348,10 +248,6 @@ async function main() {
         ? `Dependencies to install: ${installCommand(workspace, detectPackageManager(workspace), dependencies, target).join(' ')}`
         : 'Every npm dependency is already installed.',
     )
-    if (withPatterns)
-      console.log(
-        `${show(barrelPath)}, written after installation unless the consumer wrote that file:\n${barrel}`,
-      )
     return
   }
   const overwrite = flags.has('--overwrite')
@@ -386,32 +282,8 @@ async function main() {
     console.log(
       `Preserved ${result.preserved.length} existing files that differ from the registry:\n${result.preserved.map((path) => `  ${show(path)}`).join('\n')}`,
     )
-  const exported = addFolderExports(
-    workspace,
-    configuration.aliases.ui,
-    components.map((component) => component.name),
-  )
-  if (exported.length)
-    console.log(`Added to the ui package exports: ${exported.join(', ')}.`)
-  const patternExports = addFolderExports(
-    workspace,
-    configuration.aliases.patterns,
-    importedFolders(
-      workspace,
-      configuration.aliases.patterns,
-      planned.map((file) => file.content),
-    ),
-  )
-  if (patternExports.length)
-    console.log(
-      `Added to the patterns package exports: ${patternExports.join(', ')}.`,
-    )
   if (dependencies.length) installDependencies(workspace, dependencies, target)
-  const after = await checkCompatibility(workspace, item, true, {
-    dependents,
-    known,
-    project,
-  })
+  const after = await checkCompatibility(workspace, item, true, { project })
   console.log(`Installed TypeScript compatibility: ${after.status}.`)
   if (after.status !== 'compatible') {
     for (const diagnostic of after.diagnostics.slice(0, 20))
@@ -420,15 +292,18 @@ async function main() {
       'Installation requires consumer fixes; see diagnostics above. Preserved files were not overwritten automatically.',
     )
   }
-  if (withPatterns)
-    console.log(
-      (await writeBarrel(barrelPath, barrel)) === 'preserved'
-        ? `${show(barrelPath)} was not generated by tc96 and was preserved; export the installed patterns from it yourself.`
-        : `${show(barrelPath)} exports the installed patterns.`,
-    )
   console.log(
-    `Installed: ${selected.join(', ')}. Visual and behavioral compatibility still require consumer validation.`,
+    `Installed: ${selected.join(', ')}. They import ui components and patterns from ${webEntry}. Visual and behavioral compatibility still require consumer validation.`,
   )
+}
+/** Items of the layers @tc96/ui publishes, by the name tc96 add refuses. */
+async function readPublished(registryDirectory: string) {
+  const path = join(registryDirectory, 'published.json')
+  if (!existsSync(path)) return new Map<string, PublishedItem>()
+  const { items } = JSON.parse(await readFile(path, 'utf8')) as {
+    items: PublishedItem[]
+  }
+  return new Map(items.map((item) => [item.name, item]))
 }
 async function blockPrompts(
   cwd: string,
@@ -436,12 +311,11 @@ async function blockPrompts(
   names: string[],
 ) {
   if (!names.length) throw new Error('Choose at least one block.')
+  const published = await readPublished(registryDirectory)
   for (const name of names) {
-    if (patternNames.includes(name as PatternName) || name === 'view')
-      throw new Error(
-        `${name} is a pattern: tc96 add ${name} writes its ASSEMBLY.md next to it. --prompt prints the prompt of a block.`,
-      )
-    if (!isBlock(name)) throw new Error(`Unknown pattern or block: ${name}`)
+    const item = published.get(name)
+    if (item) throw new Error(publishedMessage(item))
+    if (!isBlock(name)) throw new Error(`Unknown block: ${name}`)
   }
   const { config, source } = await promptConfig(cwd, true)
   const prompts = await Promise.all(

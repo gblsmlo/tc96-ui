@@ -1,27 +1,51 @@
 # Consumers
 
-A consumer is the monorepo that receives the tc96 ui source. This page covers what it must look like, where each file lands and everything you can install.
+A consumer is the repository that uses tc96 ui. The ui components and the patterns come from the npm package `@tc96/ui`; this page covers what the monorepo needs to receive blocks and themes as source, where each file lands and every block you can install.
 
 - [Requirements](#requirements)
+- [The package](#the-package)
 - [Layout](#layout)
 - [components.json](#componentsjson)
 - [Installing elsewhere](#installing-elsewhere)
 - [The contract of every piece](#the-contract-of-every-piece)
-- [Patterns](#patterns)
 - [Blocks](#blocks)
-- [ui components](#ui-components)
 
-For the commands and their options, see [CLI](./cli.md).
+For the commands and their options, see [CLI](./cli.md). If your repository has ui components or patterns copied by an older `tc96 add`, see [Migrate to the package](./migrate-to-package.md).
 
 ## Requirements
 
 - React 19, TypeScript and Tailwind CSS 4
-- A monorepo with a `components.json` at its root
+- `@tc96/ui` and its peers `react`, `react-dom` and `@base-ui/react`
+- To install blocks: a monorepo with a `components.json` at its root
 - Node 22 or newer to run the CLI
+
+## The package
+
+```bash
+bun add @tc96/ui
+```
+
+Import the ui components and the patterns from the aggregate entry, or from one subpath per item:
+
+```tsx
+import { Button, CollectionLayoutOutlet, TextProperty } from '@tc96/ui/web'
+import { Button } from '@tc96/ui/web/primitives/button'
+import { Collection } from '@tc96/ui/web/patterns/collection'
+```
+
+With Tailwind v4, add to the app stylesheet:
+
+```css
+@import "tailwindcss";
+@import "@tc96/ui/web/theme.css";
+@import "@tc96/ui/tokens.css";
+```
+
+Without Tailwind, use `import '@tc96/ui/web/styles.css'`. The [`@tc96/ui` README](../packages/ui/README.md) lists every entry. `tc96 add collection` or `tc96 add button` is refused: the CLI installs only blocks and themes.
 
 ## Layout
 
-The default is the tc96-mono layout: `@tc96/core`, `@tc96/primitives`, `@tc96/patterns` and `@tc96/blocks`, and `@tc96/utils` holds `cn`. Packages resolve through their `exports`, with no `tsconfig` `paths`. `tc96 init` creates the four packages when they are missing and prepares the aliases.
+The default is the tc96-mono layout: `@tc96/core` and `@tc96/blocks`, and `@tc96/utils` holds `cn`. Packages resolve through their `exports`, with no `tsconfig` `paths`. `tc96 init` creates `@tc96/core` and `@tc96/blocks` when they are missing and prepares the aliases; `packages/utils` must already exist.
 
 ```text
 components.json        written by tc96 init
@@ -30,94 +54,45 @@ packages/
     src/helpers/       React-free functions          @tc96/core/helpers/*
     src/property-tone.ts
     src/composer-query.ts
-  primitives/          @tc96/primitives
-    src/components/    ui components                 @tc96/primitives/<component>
-    src/hooks/         hooks of those components     @tc96/primitives/hooks/*
-    src/lib/           modules of those components   @tc96/primitives/lib/*
-  patterns/            @tc96/patterns
   blocks/              @tc96/blocks/<group>/<block>
   utils/               @tc96/utils, exports cn
 apps/
-  web/                 routes and pages
+  web/                 routes and pages, imports @tc96/ui
 ```
 
-Imports only go down: blocks → patterns → primitives → core → utils. `core` has no React.
+Blocks import the ui components and patterns from `@tc96/ui/web`, and the helpers and `cn` from the packages above. Imports only go down: blocks → `@tc96/ui` → core → utils.
 
 ## components.json
 
 ```json
 {
   "aliases": {
-    "components": "@tc96/primitives",
-    "ui": "@tc96/primitives",
+    "components": "@tc96/ui/web",
+    "ui": "@tc96/ui/web",
     "utils": "@tc96/utils",
-    "lib": "@tc96/primitives/lib",
-    "hooks": "@tc96/primitives/hooks",
     "helpers": "@tc96/core/helpers",
-    "patterns": "@tc96/patterns",
+    "patterns": "@tc96/ui/web",
     "blocks": "@tc96/blocks"
   }
 }
 ```
 
-`components.json` is the only configuration. Editing an alias changes where its layer is installed.
+`components.json` is the only configuration. `ui`, `components` and `patterns` name the package the blocks import from; `helpers` and `blocks` say where those files are installed. Editing an alias changes where its layer is installed.
 
 ## Installing elsewhere
 
-To install a layer in another package or folder, change its alias. The alias must resolve in one of two ways:
+To install helpers or blocks in another package or folder, change its alias. The alias must resolve in one of two ways:
 
-- through the `exports` of the workspace package that owns it: `"./patterns/*": "./src/patterns/*.tsx"`
-- through the root `tsconfig` `paths`: `"@acme/ui/patterns/*": ["./packages/patterns/src/*"]`
+- through the `exports` of the workspace package that owns it: `"./blocks/*": "./src/blocks/*.tsx"`
+- through the root `tsconfig` `paths`: `"@acme/ui/blocks/*": ["./packages/blocks/src/*"]`
 
-When an alias is missing:
-
-- without `hooks` and `lib`, those files go under the `ui` directory;
-- without `helpers`, `patterns` or `blocks`, the alias replaces the last segment of `ui`;
-- the `blocks` alias only needs to resolve when you install a block.
-
-`Text` and `IconFrame` are ui components kept in folders. When the CLI installs one, it also adds the folder's export to the ui package.
+The `blocks` alias only needs to resolve when you install a block. When `helpers` or `blocks` is missing, the alias replaces the last segment of `ui`.
 
 ## The contract of every piece
 
 - **Controlled.** Your app passes prepared data and handles the events. Nothing fetches, filters, sorts, persists or keeps a session.
-- **No CSS, tokens or theme.** Only layout classes on top of your ui components. A theme is a separate install (`tc96 add --theme`).
+- **No CSS, tokens or theme.** Only layout classes on top of the `@tc96/ui` components. A theme is a separate install (`tc96 add --theme`).
 - **Texts in `labels`.** Blocks take every text through `labels`, in Brazilian Portuguese by default, and links through `renderLink`.
-
-## Patterns
-
-25 patterns, all imported from the `patterns` alias:
-
-```tsx
-import { CollectionLayoutOutlet, TextProperty } from '@tc96/patterns'
-```
-
-| Pattern | What you get |
-| --- | --- |
-| `collection` | A set of records in six layouts (list, kanban, data grid, data table, gallery, calendar) with toolbar, view switcher, view settings, selection, action bar and pagination |
-| `properties` | Displays for the fields of a record (text, date, select, person and others) and property groups |
-| `editable` | Inline editing: a value that turns into its field in place |
-| `checklist` | Items the user creates, completes, renames, reorders and deletes, with progress |
-| `checkbox-card` | A bordered card that holds a checkbox, a title and a description; the whole card toggles it |
-| `command` | A command palette: a searchable list of actions, optionally in a dialog, with groups, shortcuts and a footer of keyboard hints |
-| `composer` | A message field with a send action, optional mentions and slash commands, and a suggestions popup |
-| `record-dialog` | The dialog that creates and edits a record. Your handler returns `boolean` or `Promise<boolean>` and the dialog closes or stays open accordingly |
-| `record-preview` | A sheet on the right that previews a record, with its header actions and an optional footer |
-| `record-group` | A collapsible group of label and value rows, with optional header actions and footer |
-| `record-status-list` | A list of background work on a record: the sources a dialog queries, the rows of an import |
-| `state-surface` | Empty, no result, error, permission and not found states, and a guard that mounts its children only when there is data |
-| `settings` | A divided card of settings rows, each with title, description and its control |
-| `page` | Two page shells: with a collapsible sidebar, and with the content centered |
-| `list` | A row with icon, title, description and actions, usable as a static row, a link, a button or the label of a radio or checkbox |
-| `wizard` | A multi-step flow with the steps in a side nav and previous and next actions you can cancel to validate |
-| `stats` | One number per card: label, value and trend, optionally with an area chart under it |
-| `charts` | A scatter plot over prepared rows |
-| `widgets` | Dashboard widgets in four groups: finance, productivity, CRM and gamification |
-| `rich-text-editor` | A block editor on [Plate](https://platejs.org): headings, quote, nested lists, marks, floating toolbar, `/` menu and a separate title |
-| `chats-panel` | A titled list of conversations for an inbox, with avatar, unread count, channel mark and preview |
-| `chat-assistant` | An AI assistant card for an editor: greeting with suggestions, conversation and composer |
-| `flow-canvas` | A graph editor on [React Flow](https://reactflow.dev), with controls, minimap and shortcuts |
-| `flow-step-library` | The panel of draggable step types beside a flow canvas |
-| `flow-inspector` | The side panel with the details, status and logs of a flow step |
 
 ## Blocks
 
@@ -173,7 +148,3 @@ import { Login1 } from '@tc96/blocks/auth/login-1'
 ```
 
 You pass `pending`, `error` and `fieldErrors` and receive `onSubmit(values)` after the native constraints pass. They never fetch, keep a session or import an auth provider; a link only appears when you pass its `href`.
-
-## ui components
-
-74 items, installed on demand when a pattern or block needs them. A component you already have is kept as it is.

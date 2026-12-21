@@ -1,25 +1,18 @@
 # Example consumer
 
-A COSS project as tc96 expects to find it, used by the consumer tests. It is
-never installed into in place: `test:consumer:registry` and `test:consumer:ssr`
-copy it to `.test-output/` and then:
+A project as tc96 expects to find it, used by the consumer tests. It depends on `@tc96/ui` (`workspace:*` in the repo, the packed tarball of `dist/ui` in the tests). It is never installed into in place: `test:consumer:registry` and `test:consumer:ssr` copy it to a temporary folder and then:
 
-1. install the COSS components from the locked snapshot in `packages/ui`,
-   rewriting their imports to the `@acme/*` aliases as the CLI does, and add a
-   marker class to the consumer's `button.tsx`;
+1. install the packed `@tc96/ui` in the copy;
 2. install the packed `@tc96/cli` CLI and run its `tc96 add`.
+
+The tests no longer copy COSS sources into the consumer.
 
 What it proves:
 
-- aliases come from `components.json`; `patterns` resolves to
-  `packages/organisms/src`, a path other than the default;
-- the patterns compile against the consumer's COSS (`tsc --noEmit`);
-- the CLI generates the `@acme/patterns` barrel, which keeps patterns from
-  earlier runs and, with every pattern installed, exports the workspace
-  aggregate's public API;
-- server rendering through the barrel uses the consumer's button, so the
-  marker shows up;
-- nothing is written to the consumer's `packages/ui`.
+- aliases come from `components.json`: `ui`, `components` and `patterns` point at `@tc96/ui/web`, `helpers` is `@acme/core/helpers` and `blocks` is `@acme/blocks`, resolved through the tsconfig `paths`;
+- the CLI refuses a pattern and a ui item (`tc96 add checklist`, `tc96 add button`) with exit code 1 and writes nothing;
+- a block installs with its ui and patterns imports rewritten to `@tc96/ui/web`, and compiles with `tsc --noEmit` against the packed `@tc96/ui`;
+- server rendering renders a pattern imported from `@tc96/ui/web`;
+- nothing is written to the consumer for the ui and patterns layers.
 
-`src/ssr.tsx` only compiles after the patterns are installed, so this
-directory is outside the workspace typecheck.
+`src/ssr.tsx` imports from `@tc96/ui/web`, which resolves in the workspace through `packages/ui/package.json` `exports`; the directory stays outside the root typecheck.

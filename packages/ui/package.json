@@ -4,6 +4,11 @@
   "description": "The tc96 design system: tokens, DOM-free core and the web primitives and patterns.",
   "type": "module",
   "license": "MIT",
+  "exports": {
+    "./web": "./src/web/index.ts",
+    "./core": "./src/core/index.ts",
+    "./tokens": "./src/tokens/index.ts"
+  },
   "scripts": {
     "prepublishOnly": "echo 'Publish dist/ui: bun run ui:build, then npm publish from dist/ui.' && exit 1"
   },

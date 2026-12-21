@@ -38,7 +38,7 @@ No layout imports this folder: the code the layouts share lives in `layout-share
 - `kanban/` draws the cards; `getRecordCanMove` on `KanbanView` is what keeps a record `moveWhen` refuses from dragging. Removing it makes every card draggable.
 
 - The stories of the frame, the outlet and the provider import them by file path (`@tc96/patterns/collection/composition/collection-frame`, `collection-layout-outlet`, `store/collection-provider`, `types/collection`), as do the `Patterns/CollectionToolbar` and chats panel stories for `Action` (`shared/components/collection-action`).
-- `collection-presets-menu.tsx` imports `collection-toolbar/components/collection-toolbar-menu-trigger`; `itemAreas` in `packages/registry/src/manifest.ts` makes the `collection` item ship the toolbar folder. The folder name `collection` is hardcoded in `packages/registry/src/manifest.ts` (which also maps the `view` alias to it), `packages/registry/src/cli.ts`, `scripts/test-patterns.ts`, `scripts/test-consumer-ssr.ts` and `scripts/test-consumer-registry.ts`. `scripts/bench/<layout>.bench.ts` import each `<layout>/index`.
+- `collection-presets-menu.tsx` imports `collection-toolbar/components/collection-toolbar-menu-trigger`. The folder name `collection` is hardcoded in `packages/registry/src/manifest.ts` (`patternSources`; `build-registry.ts` lists it and the `view` alias in `published.json`, which `tc96 add` refuses) and `scripts/test-patterns.ts`. `scripts/bench/<layout>.bench.ts` import each `<layout>/index`.
 
 ## Invariants
 

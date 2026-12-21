@@ -5,8 +5,8 @@
 | Section | Take from it |
 | --- | --- |
 | Goal | What the page renders; check it matches the flow in scope. |
-| Target | The aliases the imports use. If it says the ui package does not export every alias yet, Install step 1 fixes it. |
-| Install | The commands, where the files land, how to migrate an older copy, the ui components and npm packages it adds, and the family that shares `shared/`. |
+| Target | The aliases the imports use. If it says the blocks package does not export every alias yet, Install step 1 fixes it. |
+| Install | The commands, where the files land, how to migrate an older copy, the helpers and npm packages it adds (the ui and patterns imports already point at `@tc96/ui/web`), and the family that shares `shared/`. |
 | Mount | The one import a page uses and every prop with its role (handler, state, route, slot, labels, option) and whether it is required. |
 | Wiring | What the consumer supplies for each role. |
 | Inside the block | Parts the page never imports: `shared/` files and the consumer's own ui components. |
@@ -22,7 +22,7 @@ Each check is pass, fail or n/a, with evidence (`file:line` or command output). 
 1. Every file the CLI wrote lands under the consumer's blocks path from its components.json, in `<group>/<block>` (no category folder).
 2. No installed file imports `@tc96/` when the consumer's aliases are not `@tc96/`.
 3. The npm packages the installed files import are declared by the consumer package that owns them.
-4. The block import path (`<blocks alias>/<group>/<block>`) resolves through the consumer's ui package `exports` or tsconfig paths.
+4. The block import path (`<blocks alias>/<group>/<block>`) resolves through the `exports` of the consumer package that holds the blocks or tsconfig paths.
 5. Existing consumer files were handled on purpose: each CLI conflict was overwritten (registry file) or kept (consumer-owned), an older copy at another path was migrated, and the report says which.
 
 ### Wiring (per page in scope)
@@ -35,7 +35,7 @@ Each check is pass, fail or n/a, with evidence (`file:line` or command output). 
 12. Behavior the consumer had before and the block does not cover is still there.
 
 ### Quality gates
-13. The consumer's typecheck passes for the ui package and the app.
+13. The consumer's typecheck passes for the package that holds the blocks and the app.
 14. The consumer's tests of the pages in scope pass, and each change to a test is justified by a changed label or structure.
 15. The consumer's formatter or linter passes on the touched files.
 16. The consumer's boundary or architecture checks pass, when it has them.

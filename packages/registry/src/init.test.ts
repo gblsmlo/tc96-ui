@@ -4,7 +4,6 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { readInstallConfig } from './config'
 import { init, packageLayouts } from './init'
-import { addFolderExports, importedFolders } from './workspace'
 
 const roots: string[] = []
 afterEach(async () => {
@@ -31,7 +30,7 @@ async function monorepo() {
 const readJson = async (root: string, path: string) =>
   JSON.parse(await readFile(join(root, path), 'utf8'))
 
-test('writes components.json and the exports of the four packages', async () => {
+test('writes components.json with ui and patterns from @tc96/ui and the core and blocks exports', async () => {
   const root = await monorepo()
   const added = Object.values(packageLayouts).flatMap((layout) =>
     Object.keys(layout.exports),
@@ -45,27 +44,22 @@ test('writes components.json and the exports of the four packages', async () => 
   expect(components.tailwind.css).toBe(
     'packages/primitives/src/styles/globals.css',
   )
-  expect(components.aliases).toMatchObject({
-    ui: '@tc96/primitives',
+  expect(components.aliases).toEqual({
+    components: '@tc96/ui/web',
+    ui: '@tc96/ui/web',
     utils: '@tc96/utils',
-    hooks: '@tc96/primitives/hooks',
-    lib: '@tc96/primitives/lib',
     helpers: '@tc96/core/helpers',
-    patterns: '@tc96/patterns',
+    patterns: '@tc96/ui/web',
     blocks: '@tc96/blocks',
   })
+  expect(Object.keys(packageLayouts)).toEqual(['core', 'blocks'])
   expect(
-    (await readJson(root, 'packages/primitives/package.json')).exports['./*'],
-  ).toBe('./src/components/*.tsx')
-  expect(
-    (await readJson(root, 'packages/patterns/package.json')).exports['.'],
-  ).toBe('./src/index.ts')
+    await readJson(root, 'packages/patterns/package.json').catch(
+      () => undefined,
+    ),
+  ).toBeUndefined()
   expect((await readInstallConfig(root, { blocks: true })).paths).toEqual({
-    ui: 'packages/primitives/src/components',
-    hooks: 'packages/primitives/src/hooks',
-    lib: 'packages/primitives/src/lib',
     helpers: 'packages/core/src/helpers',
-    patterns: 'packages/patterns/src',
     blocks: 'packages/blocks/src',
   })
 })
@@ -75,9 +69,11 @@ test('keeps an edited components.json and runs again without changes', async () 
   await init(root)
   const custom = {
     aliases: {
-      ui: '@tc96/primitives',
+      ui: '@tc96/ui/web',
       utils: '@tc96/utils',
-      patterns: '@tc96/patterns',
+      helpers: '@tc96/core/helpers',
+      patterns: '@tc96/ui/web',
+      blocks: '@tc96/blocks',
     },
   }
   await writeFile(join(root, 'components.json'), JSON.stringify(custom))
@@ -89,37 +85,26 @@ test('keeps an edited components.json and runs again without changes', async () 
   expect(await readJson(root, 'components.json')).toEqual(custom)
 })
 
-test('moves a single-package consumer off @tc96/ui onto the four packages', async () => {
+test('points a consumer with copied ui and patterns at @tc96/ui and keeps its file', async () => {
   const root = await monorepo()
-  await writeFile(
-    join(root, 'components.json'),
-    JSON.stringify({
-      aliases: {
-        ui: '@tc96/ui',
-        utils: '@acme/utils',
-        patterns: '@tc96/ui/patterns',
-        blocks: '@tc96/ui/blocks',
-      },
-    }),
-  )
+  const copied = {
+    aliases: {
+      ui: '@tc96/primitives',
+      utils: '@tc96/utils',
+      helpers: '@tc96/core/helpers',
+      patterns: '@tc96/patterns',
+      blocks: '@tc96/blocks',
+    },
+  }
+  await writeFile(join(root, 'components.json'), JSON.stringify(copied))
   const result = await init(root)
   expect(result.components).toBe('kept')
-  expect(result.exportsAdded).toContain('./collection/types/*')
-  expect(result.exportsAdded).toContain('./*/parts')
-  expect(result.warnings[0]).toContain('pointed ui at @tc96/ui')
-  const components = await readJson(root, 'components.json')
-  expect(components.aliases).toMatchObject({
-    ui: '@tc96/primitives',
-    utils: '@acme/utils',
-    helpers: '@tc96/core/helpers',
-    patterns: '@tc96/patterns',
-    blocks: '@tc96/blocks',
-  })
-  const patterns = await readJson(root, 'packages/patterns/package.json')
-  expect(patterns.exports['./*/parts']).toBe('./src/*/parts.ts')
-  expect(patterns.exports['./collection/types/*']).toBe(
-    './src/collection/types/*.ts',
+  expect(result.exportsAdded).toContain('./helpers/*')
+  expect(result.warnings[0]).toContain(
+    'components.json points ui to @tc96/primitives and patterns to @tc96/patterns.',
   )
+  expect(result.warnings[0]).toContain('@tc96/ui/web')
+  expect(await readJson(root, 'components.json')).toEqual(copied)
 })
 
 test('leaves the packages alone when components.json points elsewhere', async () => {
@@ -130,7 +115,7 @@ test('leaves the packages alone when components.json points elsewhere', async ()
   )
   const result = await init(root)
   expect(result.exportsAdded).toEqual([])
-  expect(result.warnings[0]).toContain('points ui to @acme/ui')
+  expect(result.warnings[1]).toContain('points helpers to @acme/helpers')
   expect(
     await readJson(root, 'packages/core/package.json').catch(() => undefined),
   ).toBeUndefined()
@@ -142,45 +127,4 @@ test('requires the utils package of the tc96-mono layout', async () => {
   await expect(init(root)).rejects.toThrow(
     'cannot find packages/utils/package.json',
   )
-})
-
-test('exports the folder components the CLI installs into the primitives package', async () => {
-  const root = await monorepo()
-  await init(root)
-  await mkdir(join(root, 'packages/primitives/src/components/text'), {
-    recursive: true,
-  })
-  await writeFile(
-    join(root, 'packages/primitives/src/components/text/index.ts'),
-    '',
-  )
-  expect(
-    addFolderExports(root, '@tc96/primitives', ['text', 'button']),
-  ).toEqual(['./text'])
-  expect(
-    (await readJson(root, 'packages/primitives/package.json')).exports[
-      './text'
-    ],
-  ).toBe('./src/components/text/index.ts')
-  expect(addFolderExports(root, '@tc96/primitives', ['text'])).toEqual([])
-})
-
-test('lists the pattern folders installed files import by folder', async () => {
-  const root = await monorepo()
-  await init(root)
-  const patterns = join(root, 'packages/patterns/src')
-  await mkdir(join(patterns, 'view-settings/components'), { recursive: true })
-  await writeFile(join(patterns, 'view-settings/components/index.ts'), '')
-  await mkdir(join(patterns, 'toolbar'), { recursive: true })
-  await writeFile(join(patterns, 'toolbar/toolbar.tsx'), '')
-  expect(
-    importedFolders(root, '@tc96/patterns', [
-      "import { ViewSettings } from '@tc96/patterns/view-settings/components'",
-      "import { Toolbar } from '@tc96/patterns/toolbar/toolbar'",
-      "import { cn } from '@tc96/utils'",
-    ]),
-  ).toEqual(['view-settings/components'])
-  expect(
-    addFolderExports(root, '@tc96/patterns', ['view-settings/components']),
-  ).toEqual(['./view-settings/components'])
 })

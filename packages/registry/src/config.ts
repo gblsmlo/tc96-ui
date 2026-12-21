@@ -198,33 +198,23 @@ export async function readInstallConfig(
   const project = await readProject(root)
   const { aliases, options } = project
   const warnings = legacyWarnings(root, project)
-  const uiPath = resolveAliasPath(root, aliases.ui, options)
-  const uiSegments = uiPath.split('/')
-  const nested = aliases.ui.split('/').at(-1) === uiSegments.at(-1)
+  // ui and patterns come from @tc96/ui, so the ui alias needs no path; when
+  // it has one, the missing paths are suggested next to it.
+  const uiPath = findAliasPath(root, aliases.ui, options)
+  const uiSegments = uiPath?.split('/')
+  const nested = aliases.ui.split('/').at(-1) === uiSegments?.at(-1)
   const suggestPath = (name: string) =>
-    nested
-      ? [...uiSegments.slice(0, -1), name].join('/')
-      : uiSegments
-          .map((segment) => (segment === 'ui' ? name : segment))
-          .join('/')
-  const resolveSibling = (
-    name: Exclude<PathName, 'ui' | 'hooks' | 'lib'> | 'blocks',
-  ) => resolveAliasPath(root, aliases[name], options, `./${suggestPath(name)}`)
-  const resolveChild = (name: 'hooks' | 'lib') => {
-    const path = findAliasPath(root, aliases[name], options)
-    if (path !== undefined) return path
-    aliases[name] = `${aliases.ui}/${name}`
-    return `${uiPath}/${name}`
-  }
+    !uiSegments
+      ? `packages/${name}/src`
+      : nested
+        ? [...uiSegments.slice(0, -1), name].join('/')
+        : uiSegments
+            .map((segment) => (segment === 'ui' ? name : segment))
+            .join('/')
+  const resolveSibling = (name: PathName | 'blocks') =>
+    resolveAliasPath(root, aliases[name], options, `./${suggestPath(name)}`)
   const paths = Object.fromEntries(
-    pathNames.map((name) => [
-      name,
-      name === 'ui'
-        ? uiPath
-        : name === 'hooks' || name === 'lib'
-          ? resolveChild(name)
-          : resolveSibling(name),
-    ]),
+    pathNames.map((name) => [name, resolveSibling(name)]),
   ) as InstallConfig['paths']
   if (blocks) {
     const location = locateBlocks(project, root)

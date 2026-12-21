@@ -60,13 +60,7 @@ test('reads non-default aliases and resolves their paths from tsconfig', async (
       patterns: '@acme/organisms',
       blocks: '@acme/blocks',
     },
-    paths: {
-      ui: 'packages/ui/src',
-      hooks: 'packages/ui/src/hooks',
-      lib: 'packages/ui/src/lib',
-      helpers: 'libs/toolkit/src',
-      patterns: 'libs/organisms',
-    },
+    paths: { helpers: 'libs/toolkit/src' },
     warnings: [elementsWarning('@acme/ui', '@acme/atoms')],
   })
 })
@@ -259,11 +253,7 @@ test('resolves every layer inside one ui package', async () => {
     },
   )
   expect((await readInstallConfig(root)).paths).toEqual({
-    ui: 'packages/ui/src/components',
-    hooks: 'packages/ui/src/components/hooks',
-    lib: 'packages/ui/src/components/lib',
     helpers: 'packages/ui/src/helpers',
-    patterns: 'packages/ui/src/patterns',
   })
 })
 
@@ -275,33 +265,35 @@ test('requires components.json in the consumer', async () => {
   )
 })
 
-test('requires a tsconfig path for the ui alias and each written alias', async () => {
+test('requires a tsconfig path for each alias it writes to, not for ui or patterns', async () => {
   const root = await consumer(
     {
-      ui: '@acme/ui',
+      ui: '@tc96/ui/web',
       utils: '@acme/utils',
       helpers: '@acme/helpers',
-      patterns: '@acme/patterns',
+      patterns: '@tc96/ui/web',
+      blocks: '@acme/blocks',
     },
-    { '@acme/patterns/*': ['./packages/patterns/src/*'] },
+    {},
   )
   await expect(readInstallConfig(root)).rejects.toThrow(
-    'Cannot find where "@acme/ui" points',
+    '"@acme/helpers/*": ["./packages/helpers/src/*"]',
   )
   await writeFile(
     join(root, 'tsconfig.json'),
     JSON.stringify({
       compilerOptions: {
         paths: {
-          '@acme/ui/*': ['./packages/ui/src/*'],
-          '@acme/patterns/*': ['./packages/patterns/src/*'],
+          '@acme/helpers/*': ['./packages/helpers/src/*'],
+          '@acme/blocks/*': ['./packages/blocks/src/*'],
         },
       },
     }),
   )
-  await expect(readInstallConfig(root)).rejects.toThrow(
-    'Cannot find where "@acme/helpers" points',
-  )
+  expect((await readInstallConfig(root, { blocks: true })).paths).toEqual({
+    helpers: 'packages/helpers/src',
+    blocks: 'packages/blocks/src',
+  })
 })
 
 test('rejects an alias that resolves outside the workspace', async () => {
@@ -314,12 +306,11 @@ test('rejects an alias that resolves outside the workspace', async () => {
     },
     {
       '@acme/ui/*': ['./packages/ui/src/*'],
-      '@acme/helpers/*': ['./packages/helpers/src/*'],
-      '@acme/patterns/*': ['../shared/patterns/*'],
+      '@acme/helpers/*': ['../shared/helpers/*'],
     },
   )
   await expect(readInstallConfig(root)).rejects.toThrow(
-    '"@acme/patterns/*" must resolve inside the consumer workspace.',
+    '"@acme/helpers/*" must resolve inside the consumer workspace.',
   )
 })
 
@@ -374,11 +365,7 @@ test('resolves the tc96-mono layout from package exports, without tsconfig paths
   )
   const config = await readInstallConfig(root, { blocks: true })
   expect(config.paths).toEqual({
-    ui: 'packages/ui/src/components',
-    hooks: 'packages/ui/src/hooks',
-    lib: 'packages/ui/src/lib',
     helpers: 'packages/ui/src/helpers',
-    patterns: 'packages/ui/src/patterns',
     blocks: 'packages/ui/src/blocks',
   })
   expect(config.aliases.hooks).toBe('@tc96/ui/hooks')

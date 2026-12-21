@@ -52,7 +52,7 @@ The ids, sizes, filters, sorts, actions, labels and texts are data in `<domain>-
 import {
   collectionType,
   defineCollection,
-} from '@tc96/patterns/collection/core'
+} from '@tc96/ui/web'
 
 export const inventoryDefinition = defineCollection({
   key: 'inventory',
@@ -73,7 +73,7 @@ export const inventoryDefinition = defineCollection({
 The parts map holds what is React, keyed by the same ids and checked against the definition by type, so a missing or renamed cell does not compile:
 
 ```ts
-import { defineCollectionParts } from '@tc96/patterns/collection/parts'
+import { defineCollectionParts } from '@tc96/ui/web'
 
 export const inventoryParts = defineCollectionParts<typeof inventoryDefinition>(
   inventoryDefinition,

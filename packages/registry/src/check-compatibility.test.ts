@@ -251,3 +251,16 @@ test('with nothing pending, the check keeps the consumer noImplicitAny', async (
   expect(report.status).toBe('incompatible')
   expect(report.diagnostics.join('\n')).toContain('TS7006')
 })
+
+test('with a package pending, implicit any waits for the check after installation and inference keeps the consumer setting', async () => {
+  const root = await consumer({})
+  const report = await checkCompatibility(root, {
+    ...patternItem(
+      "import { load } from 'absent-package'\nexport const items = load().map((item) => item)\nexport const rank = new Map<string, number>(['a', 'b'].map((id, index) => [id, index]))\n",
+    ),
+    dependencies: ['absent-package@1.0.0'],
+  })
+  expect(report.status).toBe('inconclusive')
+  expect(report.deferred.join('\n')).toContain('TS7006')
+  expect(report.diagnostics.join('\n')).not.toContain('TS2769')
+})

@@ -1,6 +1,6 @@
 # CLI
 
-`@tc96/cli` installs the tc96 ui components, patterns, blocks and themes as source into your monorepo. The command is `tc96`.
+`@tc96/cli` installs the tc96 blocks and themes as source into your monorepo. The command is `tc96`. The ui components and the patterns are not installed by the CLI: they are the npm package `@tc96/ui` (`bun add @tc96/ui`). Coming from copies installed by an older version? See [Migrate to the package](./migrate-to-package.md).
 
 The examples use `npx`. If the repository blocks it, `bunx @tc96/cli ...` and `pnpm dlx @tc96/cli ...` work the same way. The CLI needs Node 22 or newer; Bun is not required.
 
@@ -20,7 +20,7 @@ tc96 add [options] [items...]
 tc96 add --theme <name> [options] [items...]
 ```
 
-`tc96 --help` lists every pattern, block and theme of the version you run.
+`tc96 --help` lists every block and theme of the version you run.
 
 ### init
 
@@ -30,22 +30,31 @@ Prepares a monorepo with the tc96-mono layout, once, at its root.
 npx @tc96/cli init
 ```
 
-It writes `components.json` for `@tc96/core`, `@tc96/primitives`, `@tc96/patterns` and `@tc96/blocks`, creates any of those packages that are missing, and adds the exports each `package.json` lacks. It keeps a `components.json` that already exists.
+It writes `components.json` with `ui`, `components` and `patterns` pointing at `@tc96/ui/web`, `utils` at `@tc96/utils`, `helpers` at `@tc96/core/helpers` and `blocks` at `@tc96/blocks`. It creates `packages/core` (`@tc96/core`) and `packages/blocks` (`@tc96/blocks`) when they are missing and adds the exports each `package.json` lacks. `packages/utils` (`@tc96/utils`, exporting `cn`) must already exist. It prints a hint to run `bun add @tc96/ui`. It keeps a `components.json` that already exists.
 
 ### add
 
-Installs one or more patterns and blocks, with the ui components and npm dependencies they need.
+Installs one or more blocks, with the helpers and npm dependencies they need.
 
 ```bash
-npx @tc96/cli add collection properties
 npx @tc96/cli add login-1 app-shell-collapsible-sidebar
 ```
 
 Preview before writing:
 
 ```bash
-npx @tc96/cli add record-dialog --dry-run
+npx @tc96/cli add login-1 --dry-run
 ```
+
+A pattern or a ui component is refused with exit code 1, and nothing is written:
+
+```text
+checklist is a pattern published in @tc96/ui; tc96 add installs only blocks and themes.
+Add the package: bun add @tc96/ui
+Then import it: import { Checklist } from '@tc96/ui/web' (or from '@tc96/ui/web/patterns/checklist').
+```
+
+For a ui item the message reads `button is a ui component published in @tc96/ui; ...` and suggests `import { Button } from '@tc96/ui/web' (or from '@tc96/ui/web/primitives/button')`.
 
 ### add --theme
 
@@ -65,19 +74,19 @@ npx @tc96/cli add --theme claude
 | `--diff` | `add` | Prints the changes to files you already have and writes nothing |
 | `--yes` | `add` | Keeps your files that differ, without asking. With `--theme`, changes your CSS without asking |
 | `--overwrite` | `add` | Replaces your files that differ, without asking. Cannot be combined with `--yes` |
-| `--force` | `add` | Installs even when the items do not type-check against your components |
+| `--force` | `add` | Installs even when the blocks do not type-check |
+| `--prompt` | `add` | Prints the assembly prompt of a block and writes nothing |
 | `--theme <name>` | `add` | Installs a theme |
-| `-h`, `--help` | all | Shows the usage and the lists of patterns, blocks and themes |
+| `-h`, `--help` | all | Shows the usage and the lists of blocks and themes |
 
 ## What the CLI does to your repository
 
 - **Files.** A file that does not exist is created and an identical one is left alone. For a file of yours that differs, an interactive terminal asks file by file; outside a terminal the CLI stops and asks for `--yes` (keep yours) or `--overwrite` (replace).
-- **Components.** Missing `ui` components are installed from the CLI's own package, which carries the whole registry. It makes no request to an external registry. A component you already have is reused, customizations included.
-- **Aliases.** Imports are rewritten to the aliases in your root `components.json`. Each alias resolves through the root `tsconfig` `paths` or through the `exports` of the workspace package that owns it. A destination outside the workspace is refused before anything is written.
-- **Dependencies.** The npm packages an item needs are added to the workspace package that holds the `patterns` path (`packages/patterns/package.json` in the default layout), with the package manager your repository already uses: bun, pnpm, yarn or npm.
-- **Type check.** Before copying, the CLI type-checks the items against your `ui` components. If they do not fit, it prints the diagnostics and exits with code 1, in a `--dry-run` too. Fix them, or pass `--force`.
-- **Assembly guide.** Every installed pattern receives an `ASSEMBLY.md` in its folder: which part goes inside which, and a working reference.
-- **Theme tokens.** Installing a pattern or a block never writes to your CSS. Only `add --theme` does, and it asks first.
+- **Imports.** In a block, every import of the ui and patterns layers is rewritten to named imports from `@tc96/ui/web`. The ui components and the patterns are not copied, and no patterns barrel (`patterns/index.ts`) or `ASSEMBLY.md` is written. Helpers (`@tc96/core/helpers/*`, `property-tone`, `vocabulary`, `composer-query`) and `cn` from `@tc96/utils` are still imported by blocks: the CLI copies the helper files a block imports into the `helpers` path.
+- **Aliases.** The block and helper imports use the aliases in your root `components.json`. Each alias resolves through the root `tsconfig` `paths` or through the `exports` of the workspace package that owns it. A destination outside the workspace is refused before anything is written. It makes no request to an external registry: the CLI's own package carries the registry.
+- **Dependencies.** `@tc96/ui` is added, bare and at the latest version, to the dependencies of the workspace package that holds the `blocks` path (`packages/blocks/package.json` in the default layout), unless that package already declares it, `workspace:` and `catalog:` included. The npm packages a block needs go to the same package, with the package manager your repository already uses: bun, pnpm, yarn or npm.
+- **Type check.** Before copying, the CLI type-checks the blocks. If they do not fit, it prints the diagnostics and exits with code 1, in a `--dry-run` too. Fix them, or pass `--force`.
+- **Theme tokens.** Installing a block never writes to your CSS. Only `add --theme` does, and it asks first.
 
 ## Themes
 
@@ -97,8 +106,11 @@ A project has one theme: installing another replaces it.
 
 ## Updating
 
-There is no package to update. Compare what you installed with the current version and apply what you want by hand:
+- ui components and patterns: bump the `@tc96/ui` version.
+- Blocks: there is no package to update. Compare what you installed with the current version and apply what you want by hand:
 
 ```bash
-npx @tc96/cli add collection --diff
+npx @tc96/cli add login-1 --diff
 ```
+
+The diff shows the block's imports already rewritten to `@tc96/ui/web`.
