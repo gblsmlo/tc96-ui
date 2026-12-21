@@ -15,6 +15,8 @@ ignorePatterns = [
   "apps/storybook/public/mockServiceWorker.js",
 ]
 
+[lint]
+
 [lint.rules]
 "react/exhaustive-deps" = "warn"
 "react/no-array-index-key" = "warn"
