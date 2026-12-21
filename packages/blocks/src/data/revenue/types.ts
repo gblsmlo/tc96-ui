@@ -6,10 +6,7 @@ import type {
 export type RevenueRenewalsSegment = 'enterprise' | 'mid-market' | 'scale'
 
 export type RevenueRenewalsStage =
-  | 'commercial-review'
-  | 'legal-review'
-  | 'preparing'
-  | 'signed'
+  'commercial-review' | 'legal-review' | 'preparing' | 'signed'
 
 export type RevenueRenewalsRisk = 'critical' | 'high' | 'low' | 'medium'
 

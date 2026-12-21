@@ -28,8 +28,9 @@ import type {
 } from 'react'
 import { createPortal } from 'react-dom'
 
-interface ComposerPopupProps
-  extends ComponentProps<typeof PopoverPrimitive.Popup> {
+interface ComposerPopupProps extends ComponentProps<
+  typeof PopoverPrimitive.Popup
+> {
   /** The element the popup is placed against. Defaults to the composer. */
   anchor?: ComponentProps<typeof PopoverPrimitive.Positioner>['anchor']
   /** The side of the anchor the popup opens on, `"top"` by default. */
@@ -105,7 +106,8 @@ function ComposerFrame({
 }
 
 export interface ComposerProps
-  extends Omit<ComposerFormProps, 'defaultValue' | 'onSubmit' | 'name'>,
+  extends
+    Omit<ComposerFormProps, 'defaultValue' | 'onSubmit' | 'name'>,
     ComposerEditorOptions {
   /** `"stacked"` puts the actions on a row under the input. `"adaptive"` keeps one line with the actions beside the input until the text wraps, then stacks them. */
   layout?: ComposerLayout
@@ -287,8 +289,10 @@ export function ComposerInput({
   )
 }
 
-export interface ComposerTokenProps
-  extends Omit<ComponentProps<'span'>, 'contentEditable'> {
+export interface ComposerTokenProps extends Omit<
+  ComponentProps<'span'>,
+  'contentEditable'
+> {
   /** `"default"` shows the trigger character before the label in the primary color. `"chip"` shows the label on a tinted chip, with the `icon`. */
   variant?: ComposerTokenVariant
   /** The part of the draft this token draws. */
@@ -374,8 +378,10 @@ export function ComposerPopup({
   )
 }
 
-export interface ComposerListProps
-  extends Omit<useRender.ComponentProps<'div'>, 'children'> {
+export interface ComposerListProps extends Omit<
+  useRender.ComponentProps<'div'>,
+  'children'
+> {
   /** The rows, or a function called for each filtered suggestion with the item and its index. */
   children?: ReactNode | ((item: ComposerItemValue, index: number) => ReactNode)
 }
@@ -423,14 +429,13 @@ export function ComposerList({
   )
 }
 
-export interface ComposerItemProps
-  extends Omit<
-    useRender.ComponentProps<
-      'button',
-      { highlighted: boolean; disabled: boolean }
-    >,
-    'value'
-  > {
+export interface ComposerItemProps extends Omit<
+  useRender.ComponentProps<
+    'button',
+    { highlighted: boolean; disabled: boolean }
+  >,
+  'value'
+> {
   /** The suggestion this row stands for. Choosing it inserts a token, or calls `onAction` for an action item. A `disabled` item cannot be chosen. */
   value?: ComposerItemValue
 }

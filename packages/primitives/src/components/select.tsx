@@ -1,41 +1,45 @@
-"use client";
+'use client'
 
-import { mergeProps } from "@base-ui/react/merge-props";
-import { Select as SelectPrimitive } from "@base-ui/react/select";
-import { useRender } from "@base-ui/react/use-render";
-import { cva, type VariantProps } from "class-variance-authority";
-import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon } from "@phosphor-icons/react";
-import type * as React from "react";
-import { cn } from "@tc96/utils";
+import { mergeProps } from '@base-ui/react/merge-props'
+import { Select as SelectPrimitive } from '@base-ui/react/select'
+import { useRender } from '@base-ui/react/use-render'
+import { cva, type VariantProps } from 'class-variance-authority'
+import {
+  CaretDownIcon,
+  CaretUpDownIcon,
+  CaretUpIcon,
+} from '@phosphor-icons/react'
+import type * as React from 'react'
+import { cn } from '@tc96/utils'
 
 /**
  * The root of a select: holds the value and the open state, and renders no element of its own.
  * Compose it with `SelectLabel`, `SelectTrigger` and `SelectPopup`; the `Field` parts name and describe the trigger.
  */
-export const Select: typeof SelectPrimitive.Root = SelectPrimitive.Root;
+export const Select: typeof SelectPrimitive.Root = SelectPrimitive.Root
 
 export const selectTriggerVariants = cva(
   "relative inline-flex min-h-9 w-full min-w-36 select-none items-center justify-between gap-2 rounded-lg border border-input bg-background not-dark:bg-clip-padding px-[calc(--spacing(3)-1px)] text-left text-base text-foreground shadow-(shadow:--input-shadow) outline-none ring-ring/24 transition-shadow before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)] not-data-disabled:not-focus-visible:not-aria-invalid:not-data-pressed:before:shadow-[0_1px_--theme(--color-black/4%)] pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 focus-visible:border-ring focus-visible:ring-[3px] aria-invalid:border-destructive/36 focus-visible:aria-invalid:border-destructive/64 focus-visible:aria-invalid:ring-destructive/16 data-disabled:pointer-events-none data-disabled:opacity-64 sm:min-h-8 sm:text-sm dark:bg-input/32 dark:aria-invalid:ring-destructive/24 dark:not-data-disabled:not-focus-visible:not-aria-invalid:not-data-pressed:before:shadow-[0_-1px_--theme(--color-white/6%)] [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0 [[data-disabled],:focus-visible,[aria-invalid],[data-pressed]]:shadow-none",
   {
     defaultVariants: {
-      size: "default",
+      size: 'default',
     },
     variants: {
       size: {
-        default: "",
-        lg: "min-h-10 sm:min-h-9",
-        sm: "min-h-8 gap-1.5 px-[calc(--spacing(2.5)-1px)] sm:min-h-7",
+        default: '',
+        lg: 'min-h-10 sm:min-h-9',
+        sm: 'min-h-8 gap-1.5 px-[calc(--spacing(2.5)-1px)] sm:min-h-7',
       },
     },
   },
-);
+)
 
 /** Classes of the trailing caret icon, for a custom trigger that must match `SelectTrigger`. */
-export const selectTriggerIconClassName = "-me-1 size-4.5 opacity-80 sm:size-4";
+export const selectTriggerIconClassName = '-me-1 size-4.5 opacity-80 sm:size-4'
 
-export interface SelectButtonProps extends useRender.ComponentProps<"button"> {
+export interface SelectButtonProps extends useRender.ComponentProps<'button'> {
   /** Height and horizontal padding, the same steps as `SelectTrigger`. */
-  size?: VariantProps<typeof selectTriggerVariants>["size"];
+  size?: VariantProps<typeof selectTriggerVariants>['size']
 }
 
 /**
@@ -49,8 +53,8 @@ export function SelectButton({
   children,
   ...props
 }: SelectButtonProps): React.ReactElement {
-  const typeValue: React.ButtonHTMLAttributes<HTMLButtonElement>["type"] =
-    render ? undefined : "button";
+  const typeValue: React.ButtonHTMLAttributes<HTMLButtonElement>['type'] =
+    render ? undefined : 'button'
 
   const defaultProps = {
     children: (
@@ -58,19 +62,22 @@ export function SelectButton({
         <span className="flex-1 truncate in-data-placeholder:text-muted-foreground/96">
           {children}
         </span>
-        <CaretUpDownIcon aria-hidden="true" className={selectTriggerIconClassName} />
+        <CaretUpDownIcon
+          aria-hidden="true"
+          className={selectTriggerIconClassName}
+        />
       </>
     ),
-    className: cn(selectTriggerVariants({ size }), "min-w-0", className),
-    "data-slot": "select-button",
+    className: cn(selectTriggerVariants({ size }), 'min-w-0', className),
+    'data-slot': 'select-button',
     type: typeValue,
-  };
+  }
 
   return useRender({
-    defaultTagName: "button",
-    props: mergeProps<"button">(defaultProps, props),
+    defaultTagName: 'button',
+    props: mergeProps<'button'>(defaultProps, props),
     render,
-  });
+  })
 }
 
 /**
@@ -80,12 +87,12 @@ export function SelectButton({
  */
 export function SelectTrigger({
   className,
-  size = "default",
+  size = 'default',
   children,
   ...props
 }: SelectPrimitive.Trigger.Props & {
   /** Height and horizontal padding: `sm`, `default` or `lg`. */
-  size?: VariantProps<typeof selectTriggerVariants>["size"];
+  size?: VariantProps<typeof selectTriggerVariants>['size']
 }): React.ReactElement {
   return (
     <SelectPrimitive.Trigger
@@ -95,10 +102,13 @@ export function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon aria-hidden="true" data-slot="select-icon">
-        <CaretUpDownIcon aria-hidden="true" className={selectTriggerIconClassName} />
+        <CaretUpDownIcon
+          aria-hidden="true"
+          className={selectTriggerIconClassName}
+        />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
-  );
+  )
 }
 
 /** The selected label inside the trigger, muted while it shows the `placeholder`. */
@@ -109,13 +119,13 @@ export function SelectValue({
   return (
     <SelectPrimitive.Value
       className={cn(
-        "flex-1 truncate data-placeholder:text-muted-foreground",
+        'flex-1 truncate data-placeholder:text-muted-foreground',
         className,
       )}
       data-slot="select-value"
       {...props}
     />
-  );
+  )
 }
 
 /**
@@ -125,9 +135,9 @@ export function SelectValue({
 export function SelectPopup({
   className,
   children,
-  side = "bottom",
+  side = 'bottom',
   sideOffset = 4,
-  align = "start",
+  align = 'start',
   alignOffset = 0,
   alignItemWithTrigger = false,
   anchor,
@@ -136,21 +146,21 @@ export function SelectPopup({
   ...props
 }: SelectPrimitive.Popup.Props & {
   /** Props of the inner list, except `children` and `className`. */
-  listProps?: Omit<SelectPrimitive.List.Props, "children" | "className">;
+  listProps?: Omit<SelectPrimitive.List.Props, 'children' | 'className'>
   /** Props of the portal the popup renders into. */
-  portalProps?: SelectPrimitive.Portal.Props;
+  portalProps?: SelectPrimitive.Portal.Props
   /** Side of the trigger the popup opens on. Defaults to `"bottom"`. */
-  side?: SelectPrimitive.Positioner.Props["side"];
+  side?: SelectPrimitive.Positioner.Props['side']
   /** Gap between trigger and popup, in pixels. Defaults to `4`. */
-  sideOffset?: SelectPrimitive.Positioner.Props["sideOffset"];
+  sideOffset?: SelectPrimitive.Positioner.Props['sideOffset']
   /** Alignment against the trigger. Defaults to `"start"`. */
-  align?: SelectPrimitive.Positioner.Props["align"];
+  align?: SelectPrimitive.Positioner.Props['align']
   /** Offset along the alignment axis, in pixels. */
-  alignOffset?: SelectPrimitive.Positioner.Props["alignOffset"];
+  alignOffset?: SelectPrimitive.Positioner.Props['alignOffset']
   /** Places the popup over the trigger with the selected item on it; `side` and `align` then stop acting. Defaults to `false`. */
-  alignItemWithTrigger?: SelectPrimitive.Positioner.Props["alignItemWithTrigger"];
+  alignItemWithTrigger?: SelectPrimitive.Positioner.Props['alignItemWithTrigger']
   /** Element the popup is positioned against, when it is not the trigger. */
-  anchor?: SelectPrimitive.Positioner.Props["anchor"];
+  anchor?: SelectPrimitive.Positioner.Props['anchor']
 }): React.ReactElement {
   return (
     <SelectPrimitive.Portal {...portalProps}>
@@ -173,12 +183,15 @@ export function SelectPopup({
             className="top-0 z-50 flex h-6 w-full cursor-default items-center justify-center before:pointer-events-none before:absolute before:inset-x-px before:top-px before:h-[200%] before:rounded-t-[calc(var(--radius-lg)-1px)] before:bg-linear-to-b before:from-50% before:from-popover"
             data-slot="select-scroll-up-arrow"
           >
-            <CaretUpIcon aria-hidden="true" className="relative size-4.5 sm:size-4" />
+            <CaretUpIcon
+              aria-hidden="true"
+              className="relative size-4.5 sm:size-4"
+            />
           </SelectPrimitive.ScrollUpArrow>
           <div className="relative h-full min-w-(--anchor-width) rounded-lg border bg-popover not-dark:bg-clip-padding shadow-(shadow:--popover-shadow) before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)] before:shadow-[0_1px_--theme(--color-black/4%)] dark:before:shadow-[0_-1px_--theme(--color-white/6%)]">
             <SelectPrimitive.List
               className={cn(
-                "max-h-(--available-height) overflow-y-auto p-1",
+                'max-h-(--available-height) overflow-y-auto p-1',
                 className,
               )}
               data-slot="select-list"
@@ -191,12 +204,15 @@ export function SelectPopup({
             className="bottom-0 z-50 flex h-6 w-full cursor-default items-center justify-center before:pointer-events-none before:absolute before:inset-x-px before:bottom-px before:h-[200%] before:rounded-b-[calc(var(--radius-lg)-1px)] before:bg-linear-to-t before:from-50% before:from-popover"
             data-slot="select-scroll-down-arrow"
           >
-            <CaretDownIcon aria-hidden="true" className="relative size-4.5 sm:size-4" />
+            <CaretDownIcon
+              aria-hidden="true"
+              className="relative size-4.5 sm:size-4"
+            />
           </SelectPrimitive.ScrollDownArrow>
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>
-  );
+  )
 }
 
 /** One option. A check mark shows at the end while it is selected; the text takes the first column. */
@@ -234,7 +250,7 @@ export function SelectItem({
         </svg>
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
-  );
+  )
 }
 
 /** A thin rule between options or groups. */
@@ -244,18 +260,18 @@ export function SelectSeparator({
 }: SelectPrimitive.Separator.Props): React.ReactElement {
   return (
     <SelectPrimitive.Separator
-      className={cn("mx-2 my-1 h-px bg-border", className)}
+      className={cn('mx-2 my-1 h-px bg-border', className)}
       data-slot="select-separator"
       {...props}
     />
-  );
+  )
 }
 
 /** Groups options under a `SelectGroupLabel`. */
 export function SelectGroup(
   props: SelectPrimitive.Group.Props,
 ): React.ReactElement {
-  return <SelectPrimitive.Group data-slot="select-group" {...props} />;
+  return <SelectPrimitive.Group data-slot="select-group" {...props} />
 }
 
 /** The visible label of the select. Clicking it focuses the trigger. */
@@ -266,13 +282,13 @@ export function SelectLabel({
   return (
     <SelectPrimitive.Label
       className={cn(
-        "not-in-data-[slot=field]:mb-2 inline-flex cursor-default items-center gap-2 font-medium text-base/4.5 text-foreground sm:text-sm/4",
+        'not-in-data-[slot=field]:mb-2 inline-flex cursor-default items-center gap-2 font-medium text-base/4.5 text-foreground sm:text-sm/4',
         className,
       )}
       data-slot="select-label"
       {...props}
     />
-  );
+  )
 }
 
 /** The heading of a `SelectGroup`, which names the group for assistive technology. */
@@ -285,7 +301,7 @@ export function SelectGroupLabel(
       data-slot="select-group-label"
       {...props}
     />
-  );
+  )
 }
 
-export { SelectPrimitive, SelectPopup as SelectContent };
+export { SelectPrimitive, SelectPopup as SelectContent }

@@ -11,27 +11,17 @@ export type LegalRecordDialogSource = 'origin' | 'manual' | 'oab' | 'number'
 export type LegalRecordDialogMode = 'create' | 'edit'
 
 export type LegalRecordDialogFormId =
-  | 'origin'
-  | 'lawsuit'
-  | 'number'
-  | 'oab'
-  | 'matter'
+  'origin' | 'lawsuit' | 'number' | 'oab' | 'matter'
 
 export type LegalRecordDialogDataFormId = 'lawsuit' | 'number' | 'matter'
 
 export type LegalRecordDialogInstance =
-  | 'first'
-  | 'second'
-  | 'superior'
-  | 'stf'
-  | 'other'
+  'first' | 'second' | 'superior' | 'stf' | 'other'
 
 export type LegalRecordDialogPole = 'plaintiff' | 'defendant'
 
 export type LegalRecordDialogPartyPole =
-  | 'plaintiff'
-  | 'defendant'
-  | 'third_party'
+  'plaintiff' | 'defendant' | 'third_party'
 
 export type LegalRecordDialogPartyRole = 'client' | 'opposing'
 
@@ -40,11 +30,7 @@ export type LegalRecordDialogLookupSourceId = 'djen' | 'datajud' | 'tribunal'
 export type LegalRecordDialogLookupState = 'searching' | 'done' | 'failed'
 
 export type LegalRecordDialogOabState =
-  | 'queued'
-  | 'imported'
-  | 'existing'
-  | 'workspace'
-  | 'failed'
+  'queued' | 'imported' | 'existing' | 'workspace' | 'failed'
 
 export type LegalRecordDialogFieldId =
   | 'number'
@@ -62,10 +48,7 @@ export type LegalRecordDialogFieldId =
   | 'monitor'
 
 export type LegalRecordDialogSectionId =
-  | 'lawsuit'
-  | 'matter'
-  | 'party'
-  | 'office'
+  'lawsuit' | 'matter' | 'party' | 'office'
 
 export interface LegalRecordDialogLawyer {
   name: string

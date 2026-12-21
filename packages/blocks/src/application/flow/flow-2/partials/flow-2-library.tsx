@@ -11,11 +11,10 @@ import { type ComponentProps, type ReactElement, useMemo } from 'react'
 import type { FlowPageLabels } from '../../shared/types'
 import { flow2Labels } from './flow-2-labels'
 
-export interface Flow2LibraryProps
-  extends Omit<
-    ComponentProps<typeof FlowStepLibrary>,
-    'children' | 'groups' | 'labels'
-  > {
+export interface Flow2LibraryProps extends Omit<
+  ComponentProps<typeof FlowStepLibrary>,
+  'children' | 'groups' | 'labels'
+> {
   /** Page labels; defaults to the agent labels. */
   labels?: FlowPageLabels
   /** Last run summary; when set the run card shows under the library. */

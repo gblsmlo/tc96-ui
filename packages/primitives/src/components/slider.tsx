@@ -1,15 +1,15 @@
-"use client";
+'use client'
 
-import { Slider as SliderPrimitive } from "@base-ui/react/slider";
-import * as React from "react";
-import { cn } from "@tc96/utils";
+import { Slider as SliderPrimitive } from '@base-ui/react/slider'
+import * as React from 'react'
+import { cn } from '@tc96/utils'
 
 export interface SliderProps extends SliderPrimitive.Root.Props {
   /**
    * Returns the accessible name of each thumb from its index.
    * Needed when no visible label names the slider.
    */
-  getAriaLabel?: SliderPrimitive.Thumb.Props["getAriaLabel"];
+  getAriaLabel?: SliderPrimitive.Thumb.Props['getAriaLabel']
 }
 
 /**
@@ -28,17 +28,17 @@ export function Slider({
 }: SliderProps): React.ReactElement {
   const _values = React.useMemo(() => {
     if (value !== undefined) {
-      return Array.isArray(value) ? value : [value];
+      return Array.isArray(value) ? value : [value]
     }
     if (defaultValue !== undefined) {
-      return Array.isArray(defaultValue) ? defaultValue : [defaultValue];
+      return Array.isArray(defaultValue) ? defaultValue : [defaultValue]
     }
-    return [min];
-  }, [value, defaultValue, min]);
+    return [min]
+  }, [value, defaultValue, min])
 
   return (
     <SliderPrimitive.Root
-      className={cn("data-[orientation=horizontal]:w-full", className)}
+      className={cn('data-[orientation=horizontal]:w-full', className)}
       defaultValue={defaultValue}
       max={max}
       min={min}
@@ -71,7 +71,7 @@ export function Slider({
         </SliderPrimitive.Track>
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>
-  );
+  )
 }
 
 /** The current value as text, aligned to the end of its row. Render it as a child of `Slider`. */
@@ -81,11 +81,11 @@ export function SliderValue({
 }: SliderPrimitive.Value.Props): React.ReactElement {
   return (
     <SliderPrimitive.Value
-      className={cn("flex justify-end text-sm", className)}
+      className={cn('flex justify-end text-sm', className)}
       data-slot="slider-value"
       {...props}
     />
-  );
+  )
 }
 
-export { SliderPrimitive };
+export { SliderPrimitive }

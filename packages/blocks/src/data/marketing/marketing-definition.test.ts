@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { enVocabularyLabels, propertyLabels } from '@tc96/primitives/lib/vocabulary'
+import {
+  enVocabularyLabels,
+  propertyLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { initialCollectionState } from '@tc96/patterns/collection/core'
 import { marketingDefinition } from './marketing-definition'
 

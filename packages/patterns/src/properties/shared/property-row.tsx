@@ -2,8 +2,10 @@ import { cn } from '@tc96/utils'
 import type { ComponentProps } from 'react'
 import type { PropertyVariant } from './property-surface'
 
-export interface PropertyRowProps
-  extends Omit<ComponentProps<'fieldset'>, 'aria-label'> {
+export interface PropertyRowProps extends Omit<
+  ComponentProps<'fieldset'>,
+  'aria-label'
+> {
   slot: string
   ariaLabel?: string
   variant?: PropertyVariant

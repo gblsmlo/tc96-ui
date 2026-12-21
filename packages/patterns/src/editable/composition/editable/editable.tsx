@@ -42,11 +42,10 @@ function useComposedRefs<T>(
   )
 }
 
-export interface EditableProps
-  extends Omit<
-    React.ComponentProps<'div'> & useRender.ComponentProps<'div'>,
-    'defaultValue' | 'onSubmit'
-  > {
+export interface EditableProps extends Omit<
+  React.ComponentProps<'div'> & useRender.ComponentProps<'div'>,
+  'defaultValue' | 'onSubmit'
+> {
   /** Initial value when the value is uncontrolled. */
   defaultValue?: string
   /** Controlled value. */
@@ -304,8 +303,7 @@ export function Editable(props: EditableProps) {
 }
 
 export interface EditableLabelProps
-  extends React.ComponentProps<'label'>,
-    useRender.ComponentProps<'label'> {}
+  extends React.ComponentProps<'label'>, useRender.ComponentProps<'label'> {}
 
 /** Label of the input; stays linked to it while editing. */
 export function EditableLabel(props: EditableLabelProps) {
@@ -343,8 +341,7 @@ export function EditableLabel(props: EditableLabelProps) {
 }
 
 export interface EditableAreaProps
-  extends React.ComponentProps<'div'>,
-    useRender.ComponentProps<'div'> {}
+  extends React.ComponentProps<'div'>, useRender.ComponentProps<'div'> {}
 
 /** Group that holds the preview and the input. */
 export function EditableArea(props: EditableAreaProps) {
@@ -380,8 +377,7 @@ export function EditableArea(props: EditableAreaProps) {
 }
 
 export interface EditablePreviewProps
-  extends React.ComponentProps<'div'>,
-    useRender.ComponentProps<'div'> {}
+  extends React.ComponentProps<'div'>, useRender.ComponentProps<'div'> {}
 
 /** Text shown while not editing; starts editing on the `triggerMode` event or Enter. */
 export function EditablePreview(props: EditablePreviewProps) {
@@ -466,8 +462,7 @@ export function EditablePreview(props: EditablePreviewProps) {
 }
 
 export interface EditableInputProps
-  extends React.ComponentProps<'input'>,
-    useRender.ComponentProps<'input'> {}
+  extends React.ComponentProps<'input'>, useRender.ComponentProps<'input'> {}
 
 /** Input shown while editing. Focuses and selects its content when editing starts. */
 export function EditableInput(props: EditableInputProps) {
@@ -590,17 +585,16 @@ export function EditableInput(props: EditableInputProps) {
 
 type EditableFieldElement = HTMLInputElement | HTMLTextAreaElement
 
-export interface EditableFieldProps
-  extends Omit<
-    React.ComponentProps<'input'>,
-    | 'defaultValue'
-    | 'onBlur'
-    | 'onChange'
-    | 'onFocus'
-    | 'onKeyDown'
-    | 'ref'
-    | 'value'
-  > {
+export interface EditableFieldProps extends Omit<
+  React.ComponentProps<'input'>,
+  | 'defaultValue'
+  | 'onBlur'
+  | 'onChange'
+  | 'onFocus'
+  | 'onKeyDown'
+  | 'ref'
+  | 'value'
+> {
   /** Value that stands for empty: when the field value equals it, an edit starts from an empty draft and a clean blur restores it. */
   emptyValue?: string
   /** Renders a `textarea` that grows with its text; Enter is left to the browser. */
@@ -744,8 +738,7 @@ export function EditableField(props: EditableFieldProps) {
 }
 
 export interface EditableTriggerProps
-  extends React.ComponentProps<'button'>,
-    useRender.ComponentProps<'button'> {
+  extends React.ComponentProps<'button'>, useRender.ComponentProps<'button'> {
   /** Keeps the trigger mounted while editing or read-only. */
   forceMount?: boolean
 }
@@ -797,8 +790,7 @@ export function EditableTrigger(props: EditableTriggerProps) {
 }
 
 export interface EditableToolbarProps
-  extends React.ComponentProps<'div'>,
-    useRender.ComponentProps<'div'> {
+  extends React.ComponentProps<'div'>, useRender.ComponentProps<'div'> {
   /** Orientation of the toolbar. */
   orientation?: 'horizontal' | 'vertical'
 }
@@ -848,8 +840,7 @@ export function EditableToolbar(props: EditableToolbarProps) {
 }
 
 export interface EditableCancelProps
-  extends React.ComponentProps<'button'>,
-    useRender.ComponentProps<'button'> {}
+  extends React.ComponentProps<'button'>, useRender.ComponentProps<'button'> {}
 
 /** Button that discards the edit and restores the value from before it; renders only while editing. */
 export function EditableCancel(props: EditableCancelProps) {
@@ -884,8 +875,7 @@ export function EditableCancel(props: EditableCancelProps) {
 }
 
 export interface EditableSubmitProps
-  extends React.ComponentProps<'button'>,
-    useRender.ComponentProps<'button'> {}
+  extends React.ComponentProps<'button'>, useRender.ComponentProps<'button'> {}
 
 /** Button that commits the edit; renders only while editing. */
 export function EditableSubmit(props: EditableSubmitProps) {

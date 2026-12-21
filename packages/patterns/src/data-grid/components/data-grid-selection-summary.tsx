@@ -6,8 +6,9 @@ import type React from 'react'
 import type { DataGridTable } from '../lib/data-grid-features'
 
 /** Props of `DataGridSelectionSummary`; other props go to the `span`. */
-export interface DataGridSelectionSummaryProps<TData extends RowData>
-  extends Omit<React.ComponentProps<'span'>, 'children'> {
+export interface DataGridSelectionSummaryProps<
+  TData extends RowData,
+> extends Omit<React.ComponentProps<'span'>, 'children'> {
   /** Table whose selected rows are counted. */
   table: DataGridTable<TData>
 }

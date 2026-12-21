@@ -37,8 +37,9 @@ import {
   serializeDatePropertyValue,
 } from './date-value'
 
-export interface DatePropertyActionContext
-  extends PropertyChangeContext<string | null> {
+export interface DatePropertyActionContext extends PropertyChangeContext<
+  string | null
+> {
   date: Date | null
 }
 

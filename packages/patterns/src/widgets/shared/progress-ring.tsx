@@ -3,8 +3,10 @@ import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 
 /** Props of `ProgressRing`. */
-export interface ProgressRingProps
-  extends Omit<ComponentProps<'div'>, 'children'> {
+export interface ProgressRingProps extends Omit<
+  ComponentProps<'div'>,
+  'children'
+> {
   /** Content centered inside the ring. */
   children?: ReactNode
   /** Draws the ring with no progress. Defaults to `false`. */

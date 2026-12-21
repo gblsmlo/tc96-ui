@@ -110,12 +110,10 @@ import type { ComponentType, SVGProps } from 'react'
 
 export interface VocabularyRegister extends CoreVocabularyRegister {}
 
-export type Registered<
-  TKey extends string,
-  TDefault extends string,
-> = VocabularyRegister extends Record<TKey, infer TValue extends string>
-  ? TValue
-  : TDefault
+export type Registered<TKey extends string, TDefault extends string> =
+  VocabularyRegister extends Record<TKey, infer TValue extends string>
+    ? TValue
+    : TDefault
 
 export type StatusCategory = Registered<'statusCategory', DefaultStatusCategory>
 export type DomainState = Registered<'domainState', DefaultDomainState>
@@ -513,8 +511,9 @@ export function definePriorityAppearance<const TValue extends string>(
   ) as Record<TValue, VocabularyAppearance>
 }
 
-export interface VocabularyOption<TValue extends string = string>
-  extends VocabularyAppearance {
+export interface VocabularyOption<
+  TValue extends string = string,
+> extends VocabularyAppearance {
   label: string
   value: TValue
 }

@@ -1,6 +1,9 @@
 import { CardPanel } from '@tc96/primitives/card'
 import { Gauge } from '@tc96/primitives/gauge'
-import { type AmountFormatOptions, formatAmount } from '@tc96/core/helpers/format'
+import {
+  type AmountFormatOptions,
+  formatAmount,
+} from '@tc96/core/helpers/format'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
@@ -32,8 +35,9 @@ export interface BudgetCategory {
 }
 
 /** Props of `BudgetWidget`. */
-export interface BudgetWidgetProps<TPeriod extends string = string>
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface BudgetWidgetProps<
+  TPeriod extends string = string,
+> extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
   /**
    * Control shown at the end of the header; replaced by the period toggle when
    * `periods` has items.

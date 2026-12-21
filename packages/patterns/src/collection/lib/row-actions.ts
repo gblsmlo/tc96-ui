@@ -22,8 +22,7 @@ export interface CollectionRowAction<D> {
   readonly disabled?: true
   readonly disabledReason?: string
   readonly choices:
-    | readonly { readonly id: string; readonly label: string }[]
-    | null
+    readonly { readonly id: string; readonly label: string }[] | null
 }
 
 type CatalogOptions =

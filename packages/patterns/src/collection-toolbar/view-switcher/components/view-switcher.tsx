@@ -171,8 +171,7 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
   const selected = selectedGroup?.views.find((view) => view.id === current)
   const search = schema.search
   const countOf = counts as
-    | Readonly<Record<string, number | string | undefined>>
-    | undefined
+    Readonly<Record<string, number | string | undefined>> | undefined
 
   const select = (view: ViewSwitcherSchemaView, group: string) => {
     const next = view.id as ViewIdOf<S>

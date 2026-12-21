@@ -1,4 +1,1 @@
-export {
-  FlagProperty,
-  type FlagPropertyProps,
-} from './flag-property'
+export { FlagProperty, type FlagPropertyProps } from './flag-property'

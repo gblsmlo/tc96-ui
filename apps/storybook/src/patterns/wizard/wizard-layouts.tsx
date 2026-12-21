@@ -14,8 +14,10 @@ import { dealSteps } from './fixtures/deal.tsx'
 import type { WizardControls } from './wizard-controls.ts'
 import { behaviorSteps } from './wizard-data.tsx'
 
-export interface StatefulWizardProps
-  extends Omit<WizardProps, 'onValueChange' | 'value'> {
+export interface StatefulWizardProps extends Omit<
+  WizardProps,
+  'onValueChange' | 'value'
+> {
   defaultValue: string
   onValueChange?: (value: string) => void
 }

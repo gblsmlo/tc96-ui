@@ -9,8 +9,10 @@ import { WidgetShell } from '../shared/widget-shell'
 import type { StreakDay } from './types'
 
 /** Props of `StreakWidget`. */
-export interface StreakWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface StreakWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
   /** Screen reader text of an active day. Defaults to `estudou`. */

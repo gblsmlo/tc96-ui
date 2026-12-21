@@ -12,9 +12,7 @@ export type RichTextEditor3Author = SuggestionAuthor
 export type RichTextEditor3Change = SuggestionChange
 
 export type RichTextEditor3ExportFormat =
-  | 'final-text'
-  | 'original-text'
-  | 'redline-html'
+  'final-text' | 'original-text' | 'redline-html'
 
 export type RichTextEditor3Decision =
   | { action: 'accept' | 'reject'; change: RichTextEditor3Change }

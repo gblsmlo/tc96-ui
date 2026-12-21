@@ -19,7 +19,9 @@ export type ViewSettings4Labels = ViewSettingsBlockLabels
 export interface ViewSettings4Props<
   TMode extends string = string,
   TSort extends string = string,
-> extends ViewSettingsBaseProps,
+>
+  extends
+    ViewSettingsBaseProps,
     ViewSettingsDisplayProps<TSort>,
     ViewSettingsFiltersProps,
     ViewSettingsFooterProps,

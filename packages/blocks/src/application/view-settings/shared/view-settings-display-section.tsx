@@ -12,8 +12,9 @@ import type {
   ViewSettingsDisplayProps,
 } from './types'
 
-export interface ViewSettingsDisplaySectionProps<TSort extends string>
-  extends ViewSettingsDisplayProps<TSort> {
+export interface ViewSettingsDisplaySectionProps<
+  TSort extends string,
+> extends ViewSettingsDisplayProps<TSort> {
   /** Icons shown beside the density options. */
   densityIcons?: Readonly<Record<ViewSettingsDensity, ReactNode>>
   /** Overrides for the block texts; keys left out keep the pt-BR defaults. */

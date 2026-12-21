@@ -1,4 +1,1 @@
-export {
-  EmailProperty,
-  type EmailPropertyProps,
-} from './email-property'
+export { EmailProperty, type EmailPropertyProps } from './email-property'

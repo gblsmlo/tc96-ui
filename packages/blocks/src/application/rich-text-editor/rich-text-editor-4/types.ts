@@ -4,12 +4,7 @@ import type { Awareness } from 'y-protocols/awareness'
 import type * as Y from 'yjs'
 
 export type RichTextEditor4Color =
-  | 'chart-1'
-  | 'chart-2'
-  | 'chart-3'
-  | 'chart-4'
-  | 'chart-5'
-  | 'primary'
+  'chart-1' | 'chart-2' | 'chart-3' | 'chart-4' | 'chart-5' | 'primary'
 
 export type RichTextEditor4Status = 'editing' | 'idle' | 'viewing'
 
@@ -102,7 +97,9 @@ export interface RichTextEditor4Labels {
 }
 
 export type RichTextEditor4LabelsInput = {
-  [Key in keyof RichTextEditor4Labels]?: RichTextEditor4Labels[Key] extends string
+  [
+    Key in keyof RichTextEditor4Labels
+  ]?: RichTextEditor4Labels[Key] extends string
     ? string
     : Partial<RichTextEditor4Labels[Key]>
 }

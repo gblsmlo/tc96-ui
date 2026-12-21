@@ -800,8 +800,7 @@ export function Collection<
         )
       }
     const calendarPart = recordParts?.calendar as
-      | CollectionRecordRenderer<D, TOptions>
-      | undefined
+      CollectionRecordRenderer<D, TOptions> | undefined
     return {
       calendar: calendarPart && renderWith(calendarPart),
       gallery: recordParts?.gallery && renderWith(recordParts.gallery),

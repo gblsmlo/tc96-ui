@@ -25,8 +25,10 @@ import { UserMenu } from '../shared/user-menu'
 import { WorkspaceSwitcher } from '../shared/workspace-switcher'
 import { SectionRail, type ShellSection } from './section-rail'
 
-export interface AppShellSectionRailProps
-  extends Omit<AppShellBaseProps, 'navigation'> {
+export interface AppShellSectionRailProps extends Omit<
+  AppShellBaseProps,
+  'navigation'
+> {
   /**
    * Notifications listed by the bell in the header; without them the bell is not rendered.
    */

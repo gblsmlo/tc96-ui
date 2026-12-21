@@ -3,11 +3,7 @@ import type { AccountType } from '@tc96/primitives/lib/vocabulary'
 import type { DataCollectionPerson } from '../shared/collection/types'
 
 export type FinanceContext =
-  | 'clientMoney'
-  | 'entries'
-  | 'payments'
-  | 'receivables'
-  | 'statement'
+  'clientMoney' | 'entries' | 'payments' | 'receivables' | 'statement'
 
 export type FinanceTone = 'danger' | 'neutral' | 'warning'
 
@@ -54,11 +50,7 @@ export type FinanceEntryType = 'expense' | 'income' | 'transfer'
 export type FinanceFeeType = 'contractual' | 'success' | 'sucumbencia'
 
 export type FinanceSituation =
-  | 'canceled'
-  | 'open'
-  | 'overdue'
-  | 'renegotiated'
-  | 'settled'
+  'canceled' | 'open' | 'overdue' | 'renegotiated' | 'settled'
 
 export interface FinanceEntry extends FinanceRecordBase {
   accountId: string | null
@@ -83,11 +75,7 @@ export interface FinanceEntry extends FinanceRecordBase {
 export type FinanceEntryView = 'all' | 'payable' | 'receivable'
 
 export type FinanceChargeStatus =
-  | 'active'
-  | 'amount_mismatch'
-  | 'canceled'
-  | 'paid'
-  | 'paid_after_cancel'
+  'active' | 'amount_mismatch' | 'canceled' | 'paid' | 'paid_after_cancel'
 
 export type FinanceChargeAction = 'issue' | 'reissue'
 
@@ -110,11 +98,7 @@ export interface FinanceReceivable extends FinanceRecordBase {
 }
 
 export type FinanceStatementLineKind =
-  | 'opening'
-  | 'reversal'
-  | 'settlement'
-  | 'transfer_in'
-  | 'transfer_out'
+  'opening' | 'reversal' | 'settlement' | 'transfer_in' | 'transfer_out'
 
 export interface FinanceStatementLine extends FinanceRecordBase {
   amountCents: number

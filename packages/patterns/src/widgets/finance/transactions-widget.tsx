@@ -2,7 +2,10 @@
 
 import { Button } from '@tc96/primitives/button'
 import { CardPanel } from '@tc96/primitives/card'
-import { type AmountFormatOptions, formatAmount } from '@tc96/core/helpers/format'
+import {
+  type AmountFormatOptions,
+  formatAmount,
+} from '@tc96/core/helpers/format'
 import { ScrollAreaPrimitive, ScrollBar } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
@@ -49,8 +52,10 @@ export function TransactionList({
 }
 
 /** Props of `TransactionListItem`. */
-export interface TransactionListItemProps
-  extends Omit<ComponentProps<'li'>, 'title'> {
+export interface TransactionListItemProps extends Omit<
+  ComponentProps<'li'>,
+  'title'
+> {
   /** Signed amount; credits are shown with a plus sign. */
   amount: number
   /** Intl formatting options for the amount. */
@@ -126,8 +131,10 @@ export function TransactionListItem({
 }
 
 /** Props of `TransactionsWidget`. */
-export interface TransactionsWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface TransactionsWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
   /**

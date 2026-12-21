@@ -1,4 +1,9 @@
-import { CardAction, CardHeader, CardPanel, CardTitle } from '@tc96/primitives/card'
+import {
+  CardAction,
+  CardHeader,
+  CardPanel,
+  CardTitle,
+} from '@tc96/primitives/card'
 import { WidgetShell } from '@tc96/patterns/widgets/shared/widget-shell'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'

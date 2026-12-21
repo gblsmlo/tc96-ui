@@ -1,8 +1,8 @@
-"use client";
+'use client'
 
-import { Form as FormPrimitive } from "@base-ui/react/form";
-import type React from "react";
-import { cn } from "@tc96/utils";
+import { Form as FormPrimitive } from '@base-ui/react/form'
+import type React from 'react'
+import { cn } from '@tc96/utils'
 
 /**
  * A native `form` that connects to the `Field` parts inside it.
@@ -14,11 +14,11 @@ export function Form({
 }: FormPrimitive.Props): React.ReactElement {
   return (
     <FormPrimitive
-      className={cn("flex flex-col gap-4", className)}
+      className={cn('flex flex-col gap-4', className)}
       data-slot="form"
       {...props}
     />
-  );
+  )
 }
 
-export { FormPrimitive };
+export { FormPrimitive }

@@ -1,7 +1,10 @@
 'use client'
 
 import { CardPanel } from '@tc96/primitives/card'
-import { type AmountFormatOptions, formatAmount } from '@tc96/core/helpers/format'
+import {
+  type AmountFormatOptions,
+  formatAmount,
+} from '@tc96/core/helpers/format'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
@@ -102,8 +105,9 @@ export function ShareBar({
 }
 
 /** Props of `MarketShareWidget`. */
-export interface MarketShareWidgetProps<TPeriod extends string = string>
-  extends Omit<ComponentProps<'div'>, 'title' | 'children'> {
+export interface MarketShareWidgetProps<
+  TPeriod extends string = string,
+> extends Omit<ComponentProps<'div'>, 'title' | 'children'> {
   /** Content below the bar, usually an `AssetList`. */
   children?: ReactNode
   /**

@@ -1,5 +1,5 @@
-import type * as React from "react";
-import { cn } from "@tc96/utils";
+import type * as React from 'react'
+import { cn } from '@tc96/utils'
 
 /**
  * One key, rendered as a `kbd`: a key name or an icon centered on a `muted` background. It is 20px high and at least 20px wide, ignores the pointer and is left out of a text selection.
@@ -9,7 +9,7 @@ import { cn } from "@tc96/utils";
 export function Kbd({
   className,
   ...props
-}: React.ComponentProps<"kbd">): React.ReactElement {
+}: React.ComponentProps<'kbd'>): React.ReactElement {
   return (
     <kbd
       className={cn(
@@ -19,7 +19,7 @@ export function Kbd({
       data-slot="kbd"
       {...props}
     />
-  );
+  )
 }
 
 /**
@@ -28,12 +28,12 @@ export function Kbd({
 export function KbdGroup({
   className,
   ...props
-}: React.ComponentProps<"kbd">): React.ReactElement {
+}: React.ComponentProps<'kbd'>): React.ReactElement {
   return (
     <kbd
-      className={cn("inline-flex items-center gap-1", className)}
+      className={cn('inline-flex items-center gap-1', className)}
       data-slot="kbd-group"
       {...props}
     />
-  );
+  )
 }

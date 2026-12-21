@@ -18,8 +18,7 @@ import {
   type CollectionSubRecordFieldRenderer,
 } from './collection-sub-record-create-dialog'
 
-export interface CollectionKanbanSubRecordsTexts
-  extends CollectionSubRecordCreateTexts {
+export interface CollectionKanbanSubRecordsTexts extends CollectionSubRecordCreateTexts {
   readonly addSubRecord: string
   readonly close: string
   readonly viewSubRecords: string

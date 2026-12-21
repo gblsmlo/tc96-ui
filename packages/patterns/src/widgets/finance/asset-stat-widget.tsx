@@ -7,8 +7,10 @@ import { TrendIndicator } from '../shared/trend-indicator'
 import { WidgetShell } from '../shared/widget-shell'
 
 /** Props of `AssetStatWidget`. */
-export interface AssetStatWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface AssetStatWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /**
    * Change of the value as a ratio (`0.0044`); the trend badge is hidden when
    * omitted.

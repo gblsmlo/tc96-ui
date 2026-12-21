@@ -36,10 +36,7 @@ export interface SettingsCatalog9Labels extends SettingsLoadLabels {
 
 /** Action ids that `onCategoryAction` reports. */
 export type SettingsCatalog9Action =
-  | 'edit'
-  | 'add-subcategory'
-  | 'archive'
-  | 'restore'
+  'edit' | 'add-subcategory' | 'archive' | 'restore'
 
 /** Props of SettingsCatalog9. */
 export interface SettingsCatalog9Props extends SettingsLoadProps {

@@ -4,7 +4,12 @@ import {
   DotsThreeIcon,
   FileTextIcon,
 } from '@phosphor-icons/react'
-import { Menu, MenuCheckboxItem, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuPopup,
+  MenuTrigger,
+} from '@tc96/primitives/menu'
 import { EmailProperty } from '@tc96/patterns/properties/display/email/email-property'
 import { PhoneProperty } from '@tc96/patterns/properties/display/phone/phone-property'
 import { SelectProperty } from '@tc96/patterns/properties/display/select/select-property'

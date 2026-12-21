@@ -2080,17 +2080,15 @@ export const GroupAndHeaderLineUpWithTheTitleColumn: Story = {
       '[data-slot="data-grid-column-type-icon"]',
     )
     const checkbox = row?.querySelector('[role="checkbox"]')
-    if (
-      !(
-        header &&
-        groupRow &&
-        titleCell &&
-        label &&
-        toggle &&
-        typeIcon &&
-        checkbox
-      )
-    )
+    if (!(
+      header &&
+      groupRow &&
+      titleCell &&
+      label &&
+      toggle &&
+      typeIcon &&
+      checkbox
+    ))
       throw new Error('The grouped grid did not render its parts.')
 
     await expect(heightOf(header)).toBe(40)

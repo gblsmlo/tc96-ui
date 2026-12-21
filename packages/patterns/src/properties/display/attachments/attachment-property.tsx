@@ -12,8 +12,10 @@ import { PropertySurface } from '../../shared/property-surface'
 import { IconLabelProperty } from '../icon-label/icon-label-property'
 import { type AttachmentType, AttachmentTypeIcon } from './attachment-type'
 
-export interface AttachmentPropertyProps
-  extends Omit<ComponentPropsWithoutRef<'a'>, 'children' | 'download'> {
+export interface AttachmentPropertyProps extends Omit<
+  ComponentPropsWithoutRef<'a'>,
+  'children' | 'download'
+> {
   action?: 'anchor' | 'download'
   label: ReactNode
   labels?: Partial<AttachmentPropertyLabels>

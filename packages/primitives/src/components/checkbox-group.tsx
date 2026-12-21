@@ -1,8 +1,8 @@
-"use client";
+'use client'
 
-import { CheckboxGroup as CheckboxGroupPrimitive } from "@base-ui/react/checkbox-group";
-import type React from "react";
-import { cn } from "@tc96/utils";
+import { CheckboxGroup as CheckboxGroupPrimitive } from '@base-ui/react/checkbox-group'
+import type React from 'react'
+import { cn } from '@tc96/utils'
 
 /**
  * A vertical stack of `Checkbox` items that share one array value, exposed as a `group`.
@@ -14,10 +14,10 @@ export function CheckboxGroup({
 }: CheckboxGroupPrimitive.Props): React.ReactElement {
   return (
     <CheckboxGroupPrimitive
-      className={cn("flex flex-col items-start gap-3", className)}
+      className={cn('flex flex-col items-start gap-3', className)}
       {...props}
     />
-  );
+  )
 }
 
-export { CheckboxGroupPrimitive };
+export { CheckboxGroupPrimitive }

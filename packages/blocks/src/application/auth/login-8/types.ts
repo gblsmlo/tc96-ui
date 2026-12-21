@@ -10,15 +10,14 @@ export interface Login8Values {
   email: string
 }
 
-export interface Login8Labels
-  extends Pick<
-    AuthCommonLabels,
-    | 'email'
-    | 'errorTitle'
-    | 'providerContinue'
-    | 'providersGroup'
-    | 'providersSeparator'
-  > {
+export interface Login8Labels extends Pick<
+  AuthCommonLabels,
+  | 'email'
+  | 'errorTitle'
+  | 'providerContinue'
+  | 'providersGroup'
+  | 'providersSeparator'
+> {
   description: string
   emailHint: string
   submit: string

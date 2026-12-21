@@ -47,8 +47,9 @@ import type {
 } from '../../types'
 
 /** Props of `CalendarView`. */
-export interface CalendarViewProps<TRecord = unknown>
-  extends CollectionViewLoadingProps {
+export interface CalendarViewProps<
+  TRecord = unknown,
+> extends CollectionViewLoadingProps {
   /** Instante de referência; a view projeta o período visível no `timeZone`. */
   anchor: Date
   /** Whether a record can be moved or resized. A record it rejects gets no drag handle and no resize edges. Defaults to every record while `onRecordReschedule` is set. */

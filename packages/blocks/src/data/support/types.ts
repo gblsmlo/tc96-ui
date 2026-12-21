@@ -5,10 +5,7 @@ import type {
 } from '../shared/properties/types'
 
 export type SupportQueue =
-  | 'authentication'
-  | 'billing'
-  | 'integrations'
-  | 'platform'
+  'authentication' | 'billing' | 'integrations' | 'platform'
 
 export type SupportPriority = DataPriority
 
@@ -17,12 +14,7 @@ export type SupportStatus = 'open' | 'pending' | 'resolved'
 export type SupportSlaTone = 'breached' | 'closed' | 'healthy' | 'warning'
 
 export type SupportTicketSort =
-  | 'priority'
-  | 'queue'
-  | 'requester'
-  | 'sla'
-  | 'status'
-  | 'ticket'
+  'priority' | 'queue' | 'requester' | 'sla' | 'status' | 'ticket'
 
 export type SupportPerson = DataPerson
 

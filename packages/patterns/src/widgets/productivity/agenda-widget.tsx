@@ -29,8 +29,10 @@ export interface AgendaEvent {
 }
 
 /** Props of `AgendaWidget`. */
-export interface AgendaWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'onSelect' | 'title'> {
+export interface AgendaWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'onSelect' | 'title'
+> {
   /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
   /**

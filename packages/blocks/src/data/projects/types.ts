@@ -17,18 +17,10 @@ export interface ProjectsOption {
 export type ProjectsQueueView = 'active' | 'all' | 'backlog'
 
 export type ProjectsQueueStatus =
-  | 'backlog'
-  | 'done'
-  | 'in-progress'
-  | 'in-review'
-  | 'todo'
+  'backlog' | 'done' | 'in-progress' | 'in-review' | 'todo'
 
 export type ProjectsQueueSort =
-  | 'assignee'
-  | 'priority'
-  | 'project'
-  | 'status'
-  | 'task'
+  'assignee' | 'priority' | 'project' | 'status' | 'task'
 
 /** A task of the queue, with its sub-tasks under `subtasks`. */
 export interface ProjectsQueueTask {

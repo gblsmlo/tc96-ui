@@ -14,8 +14,10 @@ const valueSizeClassName = {
   sm: 'text-2xl',
 } as const
 
-export interface MetricWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface MetricWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /** The trend as a ratio (`0.201` reads 20.10%); adds a `TrendIndicator`. */
   change?: number
   /** How the trend reads. Defaults to a percent. */

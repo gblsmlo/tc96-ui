@@ -1,8 +1,8 @@
-"use client";
+'use client'
 
-import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset";
-import type React from "react";
-import { cn } from "@tc96/utils";
+import { Fieldset as FieldsetPrimitive } from '@base-ui/react/fieldset'
+import type React from 'react'
+import { cn } from '@tc96/utils'
 
 /**
  * Groups related fields under one `FieldsetLegend`, stacked in a column with a `gap-6`.
@@ -14,11 +14,11 @@ export function Fieldset({
 }: FieldsetPrimitive.Root.Props): React.ReactElement {
   return (
     <FieldsetPrimitive.Root
-      className={cn("flex flex-col gap-6", className)}
+      className={cn('flex flex-col gap-6', className)}
       data-slot="fieldset"
       {...props}
     />
-  );
+  )
 }
 /**
  * The title of the group, in `font-semibold`. It names the `fieldset` (or a `RadioGroup` inside it) through `aria-labelledby`.
@@ -29,11 +29,11 @@ export function FieldsetLegend({
 }: FieldsetPrimitive.Legend.Props): React.ReactElement {
   return (
     <FieldsetPrimitive.Legend
-      className={cn("font-semibold text-foreground", className)}
+      className={cn('font-semibold text-foreground', className)}
       data-slot="fieldset-legend"
       {...props}
     />
-  );
+  )
 }
 
-export { FieldsetPrimitive };
+export { FieldsetPrimitive }

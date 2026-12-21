@@ -67,7 +67,8 @@ export interface ChecklistBaseProps {
 
 /** Props of `Checklist`. */
 export interface ChecklistProps
-  extends ChecklistBaseProps,
+  extends
+    ChecklistBaseProps,
     Omit<ComponentPropsWithoutRef<'section'>, 'title'> {
   /** `card` frames the list and `plain` leaves the frame to a parent. */
   variant?: ChecklistVariant
@@ -75,8 +76,7 @@ export interface ChecklistProps
 
 /** Props of `ChecklistGroup`. */
 export interface ChecklistGroupProps
-  extends ChecklistBaseProps,
-    Omit<ComponentPropsWithoutRef<'div'>, 'title'> {
+  extends ChecklistBaseProps, Omit<ComponentPropsWithoutRef<'div'>, 'title'> {
   /** Content placed in the group header, before the filter and the add button. */
   actions?: ReactNode
   /** Text of the add button of `emptyState="add-button"` and label of the `+` action. */

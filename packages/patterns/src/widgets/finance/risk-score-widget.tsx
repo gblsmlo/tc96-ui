@@ -12,8 +12,10 @@ import type { WidgetTone } from '../types'
 export type RiskScoreStat = WidgetStat
 
 /** Props of `RiskScoreWidget`. */
-export interface RiskScoreWidgetProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface RiskScoreWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
   /** Action in the header, such as a COSS `Button`. */
   action?: ReactNode
   /** Caption under the high end of the scale. Defaults to `Risco alto`. */

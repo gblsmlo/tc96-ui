@@ -11,17 +11,10 @@ export type RecordDialog4Stage = 'none' | 'qualified' | 'customer' | 'inactive'
 export type RecordDialog4DocumentType = 'cpf' | 'cnpj'
 
 export type RecordDialog4Tag =
-  | 'decision-maker'
-  | 'referral'
-  | 'event'
-  | 'newsletter'
-  | 'vip'
+  'decision-maker' | 'referral' | 'event' | 'newsletter' | 'vip'
 
 export type RecordDialog4OptionalProperty =
-  | 'stage'
-  | 'tags'
-  | 'company'
-  | 'role'
+  'stage' | 'tags' | 'company' | 'role'
 
 export interface RecordDialog4Values {
   company: string

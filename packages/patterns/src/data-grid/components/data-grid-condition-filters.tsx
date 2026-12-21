@@ -52,8 +52,7 @@ export interface DataGridConditionFilterField extends DataGridConditionField {
  * Every text `DataGridConditionFilters` renders; the consumer supplies all of
  * them.
  */
-export interface DataGridConditionFilterLabels
-  extends DataGridConditionValueLabels {
+export interface DataGridConditionFilterLabels extends DataGridConditionValueLabels {
   /** Label of the button that opens the fields menu. */
   addFilter: string
   /** Label of the button that removes every condition. */
@@ -71,8 +70,10 @@ export interface DataGridConditionFilterLabels
 }
 
 /** Props of `DataGridConditionFilters`; other props go to the root `div`. */
-export interface DataGridConditionFiltersProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'onChange'> {
+export interface DataGridConditionFiltersProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'onChange'
+> {
   /** Current conditions. The component keeps no copy. */
   conditions: readonly DataGridCondition[]
   /** Fields the user can filter by, with kind, label and options. */

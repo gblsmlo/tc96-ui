@@ -19,12 +19,7 @@ export const phases: SettingsCatalog4Phase[] = [
 ]
 
 type StageIconName =
-  | 'file-text'
-  | 'handshake'
-  | 'sparkle'
-  | 'trophy'
-  | 'user-check'
-  | 'x-circle'
+  'file-text' | 'handshake' | 'sparkle' | 'trophy' | 'user-check' | 'x-circle'
 
 const stageIcons: Record<StageIconName, Icon> = {
   'file-text': FileTextIcon,
@@ -35,8 +30,10 @@ const stageIcons: Record<StageIconName, Icon> = {
   'x-circle': XCircleIcon,
 }
 
-export interface SettingsCatalog4StageRecord
-  extends Omit<SettingsCatalog4Stage, 'icon'> {
+export interface SettingsCatalog4StageRecord extends Omit<
+  SettingsCatalog4Stage,
+  'icon'
+> {
   iconName: StageIconName
 }
 

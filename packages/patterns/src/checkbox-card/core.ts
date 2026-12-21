@@ -6,11 +6,10 @@ import type { ReactNode } from 'react'
  * `checked`, `defaultChecked`, `onCheckedChange`, `disabled`, `required`,
  * `name`, `value` and `aria-invalid`, goes to the checkbox.
  */
-export interface CheckboxCardProps
-  extends Omit<
-    CheckboxPrimitive.Root.Props,
-    'children' | 'className' | 'render' | 'title'
-  > {
+export interface CheckboxCardProps extends Omit<
+  CheckboxPrimitive.Root.Props,
+  'children' | 'className' | 'render' | 'title'
+> {
   /** Classes merged after the card classes. */
   className?: string
   /** Secondary text under the title; names the checkbox's description. */

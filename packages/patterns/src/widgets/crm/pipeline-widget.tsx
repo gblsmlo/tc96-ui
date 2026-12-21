@@ -1,7 +1,10 @@
 'use client'
 
 import { CardPanel } from '@tc96/primitives/card'
-import { type AmountFormatOptions, formatAmount } from '@tc96/core/helpers/format'
+import {
+  type AmountFormatOptions,
+  formatAmount,
+} from '@tc96/core/helpers/format'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
 import { Amount } from '../shared/amount'
@@ -29,8 +32,9 @@ export interface PipelineStage {
 }
 
 /** Props of `PipelineWidget`. */
-export interface PipelineWidgetProps<TPeriod extends string = string>
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface PipelineWidgetProps<
+  TPeriod extends string = string,
+> extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
   /**
    * Control shown at the end of the header; replaced by the period toggle when
    * `periods` has items.

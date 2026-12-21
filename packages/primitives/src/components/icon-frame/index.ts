@@ -1,1 +1,1 @@
-export * from "./icon-frame";
+export * from './icon-frame'

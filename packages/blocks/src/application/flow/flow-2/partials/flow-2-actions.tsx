@@ -11,8 +11,10 @@ import {
 import type { FlowBreadcrumbItem, FlowRenderLink } from '../../shared/types'
 import { flow2Labels } from './flow-2-labels'
 
-export interface Flow2ActionsProps
-  extends Omit<FlowPageActionsProps, 'labels'> {
+export interface Flow2ActionsProps extends Omit<
+  FlowPageActionsProps,
+  'labels'
+> {
   /** Element that receives the actions through a portal; `undefined` keeps the in-page header, `null` renders nothing. */
   actionsContainer?: Element | null
   /** Breadcrumb trail of the in-page header. */

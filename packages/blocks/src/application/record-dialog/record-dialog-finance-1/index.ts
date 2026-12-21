@@ -1,7 +1,4 @@
-export {
-  accountsForRole,
-  toPropertyOptions,
-} from '../shared/finance-accounts'
+export { accountsForRole, toPropertyOptions } from '../shared/finance-accounts'
 export {
   type FinanceEntryRecordDialogSchema,
   financeEntryRecordDialogSchemas,

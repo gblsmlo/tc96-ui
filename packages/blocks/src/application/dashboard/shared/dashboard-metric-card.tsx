@@ -6,10 +6,7 @@ import { cn } from '@tc96/utils'
 import { DashboardLink } from './dashboard-link'
 
 export type DashboardMetricTone =
-  | 'negative'
-  | 'neutral'
-  | 'positive'
-  | 'warning'
+  'negative' | 'neutral' | 'positive' | 'warning'
 
 const toneClassNames: Record<DashboardMetricTone, string> = {
   negative: 'text-destructive-foreground',

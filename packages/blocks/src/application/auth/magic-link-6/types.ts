@@ -10,15 +10,14 @@ export interface MagicLink6Values {
   email: string
 }
 
-export interface MagicLink6Labels
-  extends Pick<
-    AuthCommonLabels,
-    | 'email'
-    | 'errorTitle'
-    | 'providerContinue'
-    | 'providersGroup'
-    | 'providersSeparator'
-  > {
+export interface MagicLink6Labels extends Pick<
+  AuthCommonLabels,
+  | 'email'
+  | 'errorTitle'
+  | 'providerContinue'
+  | 'providersGroup'
+  | 'providersSeparator'
+> {
   description: string
   didNotReceive: string
   mediaLabel: string

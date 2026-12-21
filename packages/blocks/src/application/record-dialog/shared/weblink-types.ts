@@ -20,28 +20,27 @@ export interface RecordDialogWeblinkValues {
   url: string
 }
 
-export interface RecordDialogWeblinkProps
-  extends Omit<
-    RecordDialogFormProps<WeblinkRecordDialogSchema>,
-    | 'actions'
-    | 'bodyWidth'
-    | 'children'
-    | 'defaultValues'
-    | 'defaultVisible'
-    | 'displayLabels'
-    | 'icons'
-    | 'layout'
-    | 'locale'
-    | 'onCreate'
-    | 'onVisibleChange'
-    | 'options'
-    | 'schema'
-    | 'size'
-    | 'texts'
-    | 'timeZone'
-    | 'title'
-    | 'variant'
-  > {
+export interface RecordDialogWeblinkProps extends Omit<
+  RecordDialogFormProps<WeblinkRecordDialogSchema>,
+  | 'actions'
+  | 'bodyWidth'
+  | 'children'
+  | 'defaultValues'
+  | 'defaultVisible'
+  | 'displayLabels'
+  | 'icons'
+  | 'layout'
+  | 'locale'
+  | 'onCreate'
+  | 'onVisibleChange'
+  | 'options'
+  | 'schema'
+  | 'size'
+  | 'texts'
+  | 'timeZone'
+  | 'title'
+  | 'variant'
+> {
   /** The address the field starts with, such as a URL the user pasted on the page. */
   defaultUrl?: string
   /** Called with the normalized address each time the field holds a valid one, the starting address included, so the app loads its preview. */

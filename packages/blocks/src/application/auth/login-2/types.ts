@@ -5,11 +5,10 @@ export interface Login2Values {
   password: string
 }
 
-export interface Login2Labels
-  extends Pick<
-    AuthCommonLabels,
-    'email' | 'errorTitle' | 'hidePassword' | 'password' | 'showPassword'
-  > {
+export interface Login2Labels extends Pick<
+  AuthCommonLabels,
+  'email' | 'errorTitle' | 'hidePassword' | 'password' | 'showPassword'
+> {
   description: string
   submit: string
   title: string

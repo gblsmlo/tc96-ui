@@ -1,4 +1,1 @@
-export {
-  PeopleProperty,
-  type PeoplePropertyProps,
-} from './people-property'
+export { PeopleProperty, type PeoplePropertyProps } from './people-property'

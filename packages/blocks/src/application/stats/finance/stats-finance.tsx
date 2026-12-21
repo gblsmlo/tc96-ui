@@ -1,7 +1,10 @@
 import { Grid } from '@tc96/primitives/grid'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { propertyToneColor } from '@tc96/core/property-tone'
-import { directionAppearance, propertyIcons } from '@tc96/primitives/lib/vocabulary'
+import {
+  directionAppearance,
+  propertyIcons,
+} from '@tc96/primitives/lib/vocabulary'
 import { propertyToneClassName } from '@tc96/patterns/properties/core'
 import { MetricWidget } from '@tc96/patterns/stats/metric-widget'
 import { cn } from '@tc96/utils'

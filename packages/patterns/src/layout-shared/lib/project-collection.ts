@@ -7,8 +7,10 @@ import type {
 
 const DEFAULT_UNASSIGNED_LABEL = 'Sem valor'
 
-interface MutableCollectionGroup<TRecord>
-  extends Omit<CollectionGroup<TRecord>, 'records'> {
+interface MutableCollectionGroup<TRecord> extends Omit<
+  CollectionGroup<TRecord>,
+  'records'
+> {
   records: TRecord[]
 }
 

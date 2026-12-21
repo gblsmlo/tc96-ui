@@ -4,11 +4,7 @@ import type {
 } from './record-properties-schema'
 
 export type RecordPropertyIssue =
-  | 'future'
-  | 'invalid'
-  | 'pattern'
-  | 'range'
-  | 'required'
+  'future' | 'invalid' | 'pattern' | 'range' | 'required'
 
 export type RecordPropertyValues = Readonly<Record<string, unknown>>
 

@@ -1,9 +1,5 @@
 export type Flow3Status =
-  | 'failed'
-  | 'pending'
-  | 'running'
-  | 'succeeded'
-  | 'waiting-approval'
+  'failed' | 'pending' | 'running' | 'succeeded' | 'waiting-approval'
 
 export interface Flow3Step {
   description?: string

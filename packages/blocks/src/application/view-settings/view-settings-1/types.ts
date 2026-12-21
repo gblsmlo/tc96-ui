@@ -16,7 +16,8 @@ export type {
 export type ViewSettings1Labels = ViewSettingsBlockLabels
 
 export interface ViewSettings1Props<TSort extends string = string>
-  extends ViewSettingsBaseProps,
+  extends
+    ViewSettingsBaseProps,
     ViewSettingsDisplayProps<TSort>,
     ViewSettingsFiltersProps,
     ViewSettingsFooterProps {}

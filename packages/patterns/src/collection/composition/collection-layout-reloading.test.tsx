@@ -2,9 +2,8 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 await import('../test/dom')
 
-const { act, cleanup, render, renderHook, waitFor } = await import(
-  '@testing-library/react'
-)
+const { act, cleanup, render, renderHook, waitFor } =
+  await import('@testing-library/react')
 const { Screen, records } = await import('../test/outlet-screen')
 const { useDelayedBusy } = await import('../shared/hooks/use-delayed-busy')
 

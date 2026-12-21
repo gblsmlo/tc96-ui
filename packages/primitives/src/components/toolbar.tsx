@@ -1,8 +1,8 @@
-"use client";
+'use client'
 
-import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar";
-import type React from "react";
-import { cn } from "@tc96/utils";
+import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar'
+import type React from 'react'
+import { cn } from '@tc96/utils'
 
 /** A row of controls that share one tab stop: arrow keys move focus between them. Built on Base UI Toolbar. */
 export function Toolbar({
@@ -12,13 +12,13 @@ export function Toolbar({
   return (
     <ToolbarPrimitive.Root
       className={cn(
-        "relative flex gap-2 rounded-xl border bg-card not-dark:bg-clip-padding p-1 text-card-foreground",
+        'relative flex gap-2 rounded-xl border bg-card not-dark:bg-clip-padding p-1 text-card-foreground',
         className,
       )}
       data-slot="toolbar"
       {...props}
     />
-  );
+  )
 }
 
 /** A button inside the toolbar, part of its keyboard navigation. Pass `render` to use a COSS `Button`. */
@@ -32,7 +32,7 @@ export function ToolbarButton({
       data-slot="toolbar-button"
       {...props}
     />
-  );
+  )
 }
 
 /** A link inside the toolbar, part of its keyboard navigation. */
@@ -46,7 +46,7 @@ export function ToolbarLink({
       data-slot="toolbar-link"
       {...props}
     />
-  );
+  )
 }
 
 /** A text input inside the toolbar, part of its keyboard navigation. */
@@ -60,7 +60,7 @@ export function ToolbarInput({
       data-slot="toolbar-input"
       {...props}
     />
-  );
+  )
 }
 
 /** Groups related controls in a row; `disabled` applies to the whole group. */
@@ -70,11 +70,11 @@ export function ToolbarGroup({
 }: ToolbarPrimitive.Group.Props): React.ReactElement {
   return (
     <ToolbarPrimitive.Group
-      className={cn("flex items-center gap-1", className)}
+      className={cn('flex items-center gap-1', className)}
       data-slot="toolbar-group"
       {...props}
     />
-  );
+  )
 }
 
 /** A 1px divider between controls, vertical in a horizontal toolbar. */
@@ -91,7 +91,7 @@ export function ToolbarSeparator({
       data-slot="toolbar-separator"
       {...props}
     />
-  );
+  )
 }
 
-export { ToolbarPrimitive };
+export { ToolbarPrimitive }

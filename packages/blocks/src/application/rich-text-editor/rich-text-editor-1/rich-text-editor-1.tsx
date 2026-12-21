@@ -9,7 +9,10 @@ import {
 } from '@tc96/primitives/alert-dialog'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
-import { richTextToHtml, richTextToPlainText } from '@tc96/core/helpers/rich-text'
+import {
+  richTextToHtml,
+  richTextToPlainText,
+} from '@tc96/core/helpers/rich-text'
 import {
   EditorTitle,
   RichTextEditor,

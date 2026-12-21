@@ -18,7 +18,10 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from '@tc96/primitives/popover'
-import { RadioGroupPrimitive, RadioPrimitive } from '@tc96/primitives/radio-group'
+import {
+  RadioGroupPrimitive,
+  RadioPrimitive,
+} from '@tc96/primitives/radio-group'
 import { renderAnchor } from '@tc96/primitives/render-anchor'
 import {
   SegmentedControl,

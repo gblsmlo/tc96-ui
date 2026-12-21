@@ -44,8 +44,5 @@ export type {
   DataTableRowMove,
   DataTableTableMeta,
 } from './data-table-types'
-export type {
-  UseDataTableOptions,
-  UseDataTableReturn,
-} from './use-data-table'
+export type { UseDataTableOptions, UseDataTableReturn } from './use-data-table'
 export { useDataTable } from './use-data-table'

@@ -15,16 +15,15 @@ import { formatLegalRecordNumber } from './number'
 import type { LegalRecordDialogLabels, LegalRecordDialogProps } from './types'
 import { legalRecordDialogVariants } from './variants'
 
-interface LegalRecordOriginProps
-  extends Pick<
-    LegalRecordDialogProps,
-    | 'className'
-    | 'heldNumbers'
-    | 'onOpenChange'
-    | 'onOpenHeld'
-    | 'onSearch'
-    | 'open'
-  > {
+interface LegalRecordOriginProps extends Pick<
+  LegalRecordDialogProps,
+  | 'className'
+  | 'heldNumbers'
+  | 'onOpenChange'
+  | 'onOpenHeld'
+  | 'onSearch'
+  | 'open'
+> {
   labels: LegalRecordDialogLabels
   onChoose: (choice: 'oab' | 'matter' | 'manual') => void
   onContinue: (number: string) => void

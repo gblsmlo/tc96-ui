@@ -135,8 +135,9 @@ interface ActivityEntryBase {
   readonly id: string
 }
 
-export interface ActivityActionEntry<D = ActivityDefinition>
-  extends ActivityEntryBase {
+export interface ActivityActionEntry<
+  D = ActivityDefinition,
+> extends ActivityEntryBase {
   readonly actor: ActivityActor<D>
   readonly kind: 'action'
   readonly object?: string
@@ -155,8 +156,9 @@ export interface ActivityCommentEntry extends ActivityEntryBase {
   readonly verb?: string
 }
 
-export interface ActivityConnectorEntry<D = ActivityDefinition>
-  extends ActivityEntryBase {
+export interface ActivityConnectorEntry<
+  D = ActivityDefinition,
+> extends ActivityEntryBase {
   readonly connector: ConnectorIdOf<D>
   readonly detail?: string
   readonly kind: 'connector'
@@ -166,9 +168,7 @@ export interface ActivityConnectorEntry<D = ActivityDefinition>
 }
 
 export type ActivityEntry<D = ActivityDefinition> =
-  | ActivityActionEntry<D>
-  | ActivityCommentEntry
-  | ActivityConnectorEntry<D>
+  ActivityActionEntry<D> | ActivityCommentEntry | ActivityConnectorEntry<D>
 
 export interface ActivityFilterValues<D = ActivityDefinition> {
   readonly actor?: readonly string[]

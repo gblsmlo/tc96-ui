@@ -7,12 +7,7 @@ import {
 } from '@tc96/primitives/lib/vocabulary'
 
 export type DealStage =
-  | 'lead'
-  | 'qualified'
-  | 'proposal'
-  | 'negotiation'
-  | 'won'
-  | 'lost'
+  'lead' | 'qualified' | 'proposal' | 'negotiation' | 'won' | 'lost'
 
 export interface Deal {
   closeDate: string

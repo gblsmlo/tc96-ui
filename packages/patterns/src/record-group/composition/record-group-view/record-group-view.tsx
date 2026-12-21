@@ -226,8 +226,7 @@ function Fields({ icons, loading, props, schema, value }: FieldsProps) {
     ? schema.fields
     : schema.fields.filter((field) => value[field.id] !== undefined)
   const change = props.onValueChange as
-    | ((next: unknown, details: { id: string }) => void)
-    | undefined
+    ((next: unknown, details: { id: string }) => void) | undefined
 
   return fields.map((field) => (
     <RecordGroupRow

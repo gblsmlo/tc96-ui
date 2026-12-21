@@ -12,9 +12,8 @@ import {
 } from './bench-harness'
 
 const { createElement, useState } = await import('react')
-const { GalleryView } = await import(
-  '../../packages/patterns/src/gallery/index'
-)
+const { GalleryView } =
+  await import('../../packages/patterns/src/gallery/index')
 
 interface DocumentRecord {
   id: string

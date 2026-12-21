@@ -4,7 +4,12 @@ import { ArrowRightIcon } from '@phosphor-icons/react'
 import { useForm } from '@tanstack/react-form'
 import { Alert, AlertDescription, AlertTitle } from '@tc96/primitives/alert'
 import { Button } from '@tc96/primitives/button'
-import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/primitives/field'
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from '@tc96/primitives/field'
 import { Form } from '@tc96/primitives/form'
 import { Input } from '@tc96/primitives/input'
 import { type ReactElement, type ReactNode, useMemo, useRef } from 'react'

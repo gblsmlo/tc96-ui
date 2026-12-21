@@ -44,10 +44,7 @@ export type {
   ViewSettingsProps,
   ViewSettingsSectionProps,
 } from './view-settings'
-export {
-  ViewSettings,
-  ViewSettingsSection,
-} from './view-settings'
+export { ViewSettings, ViewSettingsSection } from './view-settings'
 export type {
   ViewSettingsField,
   ViewSettingsFieldSectionProps,

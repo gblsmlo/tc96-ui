@@ -36,10 +36,7 @@ export interface SettingsCatalog8Labels extends SettingsLoadLabels {
 
 /** Action ids that `onAccountAction` reports. */
 export type SettingsCatalog8Action =
-  | 'edit'
-  | 'make-default'
-  | 'archive'
-  | 'restore'
+  'edit' | 'make-default' | 'archive' | 'restore'
 
 /** Props of SettingsCatalog8. */
 export interface SettingsCatalog8Props extends SettingsLoadProps {

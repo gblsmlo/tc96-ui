@@ -64,8 +64,10 @@ export interface ActivityProps extends ComponentProps<'section'> {
   variant?: ActivityVariant
 }
 
-export interface ActivityHeaderProps
-  extends Omit<ComponentProps<'div'>, 'title'> {
+export interface ActivityHeaderProps extends Omit<
+  ComponentProps<'div'>,
+  'title'
+> {
   /** Actions at the end of the header, such as `ActivityFilter`. */
   children?: ReactNode
   /** Renders a muted count after the title. */
@@ -98,8 +100,10 @@ export interface ActivityGroupProps extends ComponentProps<'div'> {
   label?: string
 }
 
-export interface ActivityItemProps
-  extends Omit<ComponentProps<'li'>, 'content'> {
+export interface ActivityItemProps extends Omit<
+  ComponentProps<'li'>,
+  'content'
+> {
   /** Sets the entry type, as `data-kind`. */
   kind: ActivityKind
   /** Drops the leading 4px and starts the rail 4px later, to center it on the 40px header of a `card` comment; the content then spans the trailing column. */
@@ -112,8 +116,10 @@ export interface ActivityItemProps
   trailing?: ReactNode
 }
 
-export interface ActivitySentenceProps
-  extends Omit<ComponentProps<'div'>, 'title'> {
+export interface ActivitySentenceProps extends Omit<
+  ComponentProps<'div'>,
+  'title'
+> {
   /** Who did it, in the foreground color. */
   actor: ReactNode
   /** Names the thing the entry is about, in the foreground color. */
@@ -128,8 +134,10 @@ export interface ActivitySentenceProps
   verb?: ReactNode
 }
 
-export interface ActivityTimeProps
-  extends Omit<ComponentProps<'time'>, 'dateTime'> {
+export interface ActivityTimeProps extends Omit<
+  ComponentProps<'time'>,
+  'dateTime'
+> {
   /** The instant, in ISO 8601; it is the `dateTime` of the element. */
   at: string
   /** The language of the text; `pt-BR` by default. */
@@ -140,8 +148,10 @@ export interface ActivityTimeProps
   timeZone?: string
 }
 
-export interface ActivityCommentProps
-  extends Omit<ComponentProps<'article'>, 'title'> {
+export interface ActivityCommentProps extends Omit<
+  ComponentProps<'article'>,
+  'title'
+> {
   /** The buttons of the comment: in `card` they sit in the header, since the row keeps no trailing. Ignored in `plain`, where they belong to the row's `trailing`. */
   actions?: ReactNode
   /** Who wrote it. */
@@ -156,8 +166,9 @@ export interface ActivityCommentProps
   time?: ReactNode
 }
 
-export interface ActivityConnectorStatusProps<D extends ActivityDefinition>
-  extends Omit<ComponentProps<'div'>, 'children'> {
+export interface ActivityConnectorStatusProps<
+  D extends ActivityDefinition,
+> extends Omit<ComponentProps<'div'>, 'children'> {
   /** One line of text after the state, cut with an ellipsis and whole in `title`. */
   detail?: string
   /** The language of a state label that falls back to the vocabulary; `pt-BR` by default. */

@@ -1,11 +1,7 @@
 import type { CollectionRecords, EventChipTone } from '@tc96/patterns'
 
 export type EventKind =
-  | 'meeting'
-  | 'customer'
-  | 'focus'
-  | 'deadline'
-  | 'out-of-office'
+  'meeting' | 'customer' | 'focus' | 'deadline' | 'out-of-office'
 
 export interface CalendarEvent {
   end: string | null

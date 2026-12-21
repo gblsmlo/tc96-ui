@@ -9,15 +9,14 @@ export interface Login4Values {
   email: string
 }
 
-export interface Login4Labels
-  extends Pick<
-    AuthCommonLabels,
-    | 'email'
-    | 'errorTitle'
-    | 'providerContinue'
-    | 'providersGroup'
-    | 'providersSeparator'
-  > {
+export interface Login4Labels extends Pick<
+  AuthCommonLabels,
+  | 'email'
+  | 'errorTitle'
+  | 'providerContinue'
+  | 'providersGroup'
+  | 'providersSeparator'
+> {
   description: string
   didNotReceive: string
   passwordLogin: string

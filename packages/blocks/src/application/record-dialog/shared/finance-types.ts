@@ -20,8 +20,7 @@ export interface FinanceRecordDialogAccount extends FinanceRecordDialogOption {
   type?: AccountType
 }
 
-export interface FinanceRecordDialogCategoryOption
-  extends FinanceRecordDialogOption {
+export interface FinanceRecordDialogCategoryOption extends FinanceRecordDialogOption {
   direction?: 'expense' | 'income'
 }
 
@@ -39,9 +38,7 @@ export type FinanceRecordDialogEntryKind =
   | 'transfer'
 
 export type FinanceRecordDialogFeeType =
-  | 'contractual'
-  | 'success'
-  | 'sucumbencia'
+  'contractual' | 'success' | 'sucumbencia'
 
 export type FinanceRecordDialogClientMoneyKind = 'received' | 'transfer'
 
@@ -52,11 +49,7 @@ export type FinanceRecordDialogPaymentStatusChoice = 'pending' | 'settled'
 export type FinanceRecordDialogStatementDirection = 'in' | 'out'
 
 export type FinanceRecordDialogAdjustmentReason =
-  | 'bank_fee'
-  | 'correction'
-  | 'interest'
-  | 'other'
-  | 'reversal'
+  'bank_fee' | 'correction' | 'interest' | 'other' | 'reversal'
 
 export interface FinanceRecordDialogAlvaraPreviewInput {
   accountId: string | null

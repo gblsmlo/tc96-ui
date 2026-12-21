@@ -10,10 +10,7 @@ import type {
 } from './finance-types'
 
 export type FinanceRecordAccountRole =
-  | 'destination'
-  | 'expense'
-  | 'income'
-  | 'origin'
+  'destination' | 'expense' | 'income' | 'origin'
 
 const roleAcceptsCreditCard: Record<FinanceRecordAccountRole, boolean> = {
   destination: true,

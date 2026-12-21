@@ -1,8 +1,8 @@
-"use client";
+'use client'
 
-import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible";
-import type React from "react";
-import { cn } from "@tc96/utils";
+import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible'
+import type React from 'react'
+import { cn } from '@tc96/utils'
 
 /**
  * The root that holds the open state of one panel, with a `CollapsibleTrigger` and a `CollapsiblePanel` inside.
@@ -11,7 +11,7 @@ import { cn } from "@tc96/utils";
 export function Collapsible({
   ...props
 }: CollapsiblePrimitive.Root.Props): React.ReactElement {
-  return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />;
+  return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />
 }
 
 /**
@@ -29,7 +29,7 @@ export function CollapsibleTrigger({
       data-slot="collapsible-trigger"
       {...props}
     />
-  );
+  )
 }
 
 /**
@@ -43,13 +43,13 @@ export function CollapsiblePanel({
   return (
     <CollapsiblePrimitive.Panel
       className={cn(
-        "h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0",
+        'h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0',
         className,
       )}
       data-slot="collapsible-panel"
       {...props}
     />
-  );
+  )
 }
 
-export { CollapsiblePrimitive, CollapsiblePanel as CollapsibleContent };
+export { CollapsiblePrimitive, CollapsiblePanel as CollapsibleContent }

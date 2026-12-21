@@ -11,8 +11,10 @@ export type ListViewHeaderProps = ComponentPropsWithoutRef<'div'>
 export type ListViewSortDirection = 'asc' | 'desc'
 
 /** Props of `ListViewHeaderCell`. */
-export interface ListViewHeaderCellProps
-  extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
+export interface ListViewHeaderCellProps extends Omit<
+  ComponentPropsWithoutRef<'div'>,
+  'children'
+> {
   /** Shows the cell below `lg`, like `ListRowField always`. */
   always?: boolean
   children?: ReactNode
@@ -25,8 +27,10 @@ export interface ListViewHeaderCellProps
 }
 
 /** Props of `ListViewHeaderSelect`. */
-export interface ListViewHeaderSelectProps
-  extends Omit<CollectionHeaderSelectProps, 'className' | 'children'> {
+export interface ListViewHeaderSelectProps extends Omit<
+  CollectionHeaderSelectProps,
+  'className' | 'children'
+> {
   className?: string
   /** Pixels the checkbox moves in from the start of the row; rows give their start the same padding. Overlay mode derives its own from `mediaSize`. */
   inset?: number
@@ -156,8 +160,7 @@ export function listViewIconStart({
   mediaSize,
   overlay = false,
 }: Pick<ListViewHeaderSelectProps, 'inset' | 'mediaSize' | 'overlay'>):
-  | number
-  | undefined {
+  number | undefined {
   if (overlay || mediaSize === undefined) return undefined
   return (
     ROW_INSET +
@@ -170,8 +173,10 @@ export function listViewIconStart({
 }
 
 /** A header column: the cell props plus an `id` and a `label`. */
-export interface ListViewColumn
-  extends Omit<ListViewHeaderCellProps, 'children'> {
+export interface ListViewColumn extends Omit<
+  ListViewHeaderCellProps,
+  'children'
+> {
   id: string
   label: ReactNode
 }

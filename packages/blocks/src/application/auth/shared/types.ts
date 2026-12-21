@@ -12,10 +12,7 @@ export interface AuthProvider {
 export type AuthFieldErrors<TValues> = Partial<Record<keyof TValues, string>>
 
 export type AuthPasswordSuggestion =
-  | 'lowercase'
-  | 'uppercase'
-  | 'number'
-  | 'symbol'
+  'lowercase' | 'uppercase' | 'number' | 'symbol'
 
 export interface AuthCommonLabels {
   email: string
