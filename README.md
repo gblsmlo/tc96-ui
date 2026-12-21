@@ -198,7 +198,7 @@ These rules are enforced by scripts, all part of `bun run check`:
 
 | Command | Fails when |
 | --- | --- |
-| `bun run boundaries:check` | an import goes up a layer or crosses between blocks |
+| `bun run lint:ci` | an import goes up a layer or closes a cycle |
 | `bun run ui-registry:check` | a ui component file and `ui.manifest.json` disagree |
 | `bun run overrides:check` | a class overrides a ui component's style without a registered exception |
 | `bun run vocabulary:check` | a status, priority or property label, tone or icon is declared outside the vocabulary |
@@ -221,12 +221,12 @@ Further reading, mostly in Portuguese:
 ```bash
 bun run storybook             # Storybook dev server
 bun run typecheck             # tsc on the packages
-bun run lint:ci               # bun lint on scripts and registry
+bun run lint:ci               # bun lint on the packages and scripts, with the layer rules
 bun run storybook:typecheck   # tsc on the stories
 bun run storybook:lint        # bun lint on the stories
 bun run lint                  # lint:ci and storybook:lint
 bun run format:check          # bun fmt --check
-bun run test                  # bun tests: helpers, boundaries, patterns, blocks, themes, registry
+bun run test                  # bun tests: helpers, primitives, patterns, blocks, themes, registry
 bun run test:scope <pattern>  # one pattern: format, lint, bun tests, checks and its stories' plays
 bun run storybook:test        # every story's play in a browser, with axe
 bun run build                 # the registry and the CLI, into dist/

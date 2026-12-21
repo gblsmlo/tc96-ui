@@ -148,7 +148,7 @@ ARIA and layout:
 ```bash
 bun test --isolate packages/patterns/src/data-grid
 bun fmt --check packages/patterns/src/data-grid && bun lint --no-script packages/patterns/src/data-grid
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/data-grid/ src/patterns/collection/usages/tasks.stories.tsx src/patterns/collection/usages/contacts.stories.tsx
 bun scripts/bench/data-grid.bench.ts --compare scripts/bench/results/data-grid.base.json --gate
 ```

@@ -228,7 +228,6 @@ async function declared(
           parse: parseBunTest,
         })
       : skipped(id, 'bun test', 'no bun tests in scope'),
-    await step(id, 'boundaries', ['bun', 'scripts/check-boundaries.ts']),
     await step(id, 'overrides', ['bun', 'scripts/check-overrides.ts']),
     stories.length > 0
       ? await vitestRun(id, 'plays', stories)

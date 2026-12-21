@@ -36,7 +36,7 @@ No CSS and no override exception. The `data-slot` of each table part comes from 
 ```bash
 bun fmt --check packages/patterns/src/layout-shared && bun lint --no-script packages/patterns/src/layout-shared
 bun test ./packages/patterns/src/layout-shared/
-bun run typecheck && bun run boundaries:check
+bun run typecheck && bun run lint
 ```
 
 A change here also runs the bun tests and plays of each layout that imports the changed file; their commands are in each layout's `AGENTS.md`.

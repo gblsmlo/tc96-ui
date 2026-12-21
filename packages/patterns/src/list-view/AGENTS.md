@@ -57,7 +57,7 @@ Import direction: `components/` → `layout-shared/lib/project-collection.ts`, `
 
 ```bash
 bun fmt --check packages/patterns/src/list-view && bun lint --no-script packages/patterns/src/list-view
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/list-view
 bun scripts/bench/list.bench.ts --compare scripts/bench/results/list.base.json --gate
 ```

@@ -75,7 +75,7 @@ Import direction: the files import each other and `layout-shared/` (`use-scrollb
 
 ```bash
 bun fmt --check packages/patterns/src/data-table && bun lint --no-script packages/patterns/src/data-table
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/data-table
 bun scripts/bench/data-table.bench.ts --compare scripts/bench/results/data-table.base.json --gate
 ```
