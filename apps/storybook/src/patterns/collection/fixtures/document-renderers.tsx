@@ -5,6 +5,19 @@ import {
   PushPinIcon,
   PushPinSlashIcon,
 } from '@phosphor-icons/react'
+import {
+  DateProperty,
+  ListRow,
+  ListRowAction,
+  ListRowBody,
+  ListRowDescription,
+  ListRowField,
+  ListRowLeading,
+  ListRowTitle,
+  ListRowTrailing,
+  PersonProperty,
+  type PersonPropertyOption,
+} from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import {
   Card,
@@ -22,19 +35,6 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from '@tc96/primitives/menu'
-import {
-  DateProperty,
-  ListRow,
-  ListRowAction,
-  ListRowBody,
-  ListRowDescription,
-  ListRowField,
-  ListRowLeading,
-  ListRowTitle,
-  ListRowTrailing,
-  PersonProperty,
-  type PersonPropertyOption,
-} from '@tc96/patterns'
 import { Separator } from '@tc96/primitives/separator'
 import { Text } from '@tc96/primitives/text'
 import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'

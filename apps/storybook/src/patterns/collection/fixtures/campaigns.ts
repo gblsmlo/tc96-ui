@@ -6,13 +6,13 @@ import {
   ShoppingBagIcon,
   UserPlusIcon,
 } from '@phosphor-icons/react'
+import type { CollectionRecords, PropertyOption } from '@tc96/patterns'
 import {
   createVocabularyOptions,
   defineStatusAppearance,
   propertyLabels,
   statusLabels,
 } from '@tc96/primitives/lib/vocabulary'
-import type { CollectionRecords, PropertyOption } from '@tc96/patterns'
 
 export type CampaignObjective =
   | 'awareness'

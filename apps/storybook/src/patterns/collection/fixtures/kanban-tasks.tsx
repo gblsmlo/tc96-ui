@@ -1,6 +1,6 @@
 import { propertyToneColor } from '@tc96/core/property-tone'
-import { statusAppearance } from '@tc96/primitives/lib/vocabulary'
 import { type KanbanColumnData, projectCollection } from '@tc96/patterns'
+import { statusAppearance } from '@tc96/primitives/lib/vocabulary'
 import { createCollection, type Task, type TaskStatus } from './tasks'
 
 export const projectTaskColumns = (

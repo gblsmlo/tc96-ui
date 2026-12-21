@@ -3,17 +3,22 @@ import {
   ArrowRightIcon,
   CheckCircleIcon,
 } from '@phosphor-icons/react'
-import { Badge } from '@tc96/primitives/badge'
-import { Button } from '@tc96/primitives/button'
-import { Checkbox } from '@tc96/primitives/checkbox'
-import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/primitives/field'
-import { Input } from '@tc96/primitives/input'
 import {
   Wizard,
   WizardFooter,
   WizardNext,
   WizardPrevious,
 } from '@tc96/patterns'
+import { Badge } from '@tc96/primitives/badge'
+import { Button } from '@tc96/primitives/button'
+import { Checkbox } from '@tc96/primitives/checkbox'
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from '@tc96/primitives/field'
+import { Input } from '@tc96/primitives/input'
 import { Radio, RadioGroup } from '@tc96/primitives/radio-group'
 import { Switch } from '@tc96/primitives/switch'
 import { Textarea } from '@tc96/primitives/textarea'

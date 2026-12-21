@@ -1,3 +1,4 @@
+import type { PersonPropertyOption, PropertyOption } from '@tc96/patterns'
 import {
   enVocabularyLabels,
   type PriorityLevel,
@@ -5,7 +6,6 @@ import {
   type StatusCategory,
   statusAppearance,
 } from '@tc96/primitives/lib/vocabulary'
-import type { PersonPropertyOption, PropertyOption } from '@tc96/patterns'
 
 export const statusOptions: readonly PropertyOption<StatusCategory>[] = (
   [

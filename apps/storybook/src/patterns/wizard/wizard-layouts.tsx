@@ -1,5 +1,4 @@
 import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
 import {
   Wizard,
   WizardFooter,
@@ -9,6 +8,7 @@ import {
   type WizardProps,
   type WizardStep,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { type ReactNode, useState } from 'react'
 import { dealSteps } from './fixtures/deal.tsx'
 import type { WizardControls } from './wizard-controls.ts'

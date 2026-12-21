@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/primitives/button'
 import {
   RecordGroup,
   RecordGroupRow,
@@ -13,6 +12,7 @@ import {
   type RecordPreviewStatusLabels,
   RecordPreviewView,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { type ComponentProps, useState } from 'react'
 import {
   expect,

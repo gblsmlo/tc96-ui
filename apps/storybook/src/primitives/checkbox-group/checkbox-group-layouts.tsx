@@ -1,6 +1,11 @@
 import { Checkbox } from '@tc96/primitives/checkbox'
 import { CheckboxGroup } from '@tc96/primitives/checkbox-group'
-import { Field, FieldDescription, FieldItem, FieldLabel } from '@tc96/primitives/field'
+import {
+  Field,
+  FieldDescription,
+  FieldItem,
+  FieldLabel,
+} from '@tc96/primitives/field'
 import { Label } from '@tc96/primitives/label'
 import { useId, useState } from 'react'
 import {

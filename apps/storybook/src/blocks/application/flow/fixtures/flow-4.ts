@@ -1,7 +1,4 @@
-import type {
-  Flow4Link,
-  Flow4Node,
-} from '@tc96/blocks/application/flow/flow-4'
+import type { Flow4Link, Flow4Node } from '@tc96/blocks/application/flow/flow-4'
 
 export const nodes: Flow4Node[] = [
   {

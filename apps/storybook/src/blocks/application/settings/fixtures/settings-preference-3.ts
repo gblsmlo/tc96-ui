@@ -1,8 +1,8 @@
-import { type ThemeOption, themeOptions } from '@tc96/themes'
 import type {
   SettingsPreference3Option,
   SettingsPreference3ThemeGroup,
 } from '@tc96/blocks/application/settings/preference/settings-preference-3'
+import { type ThemeOption, themeOptions } from '@tc96/themes'
 
 export interface SettingsPreference3Data {
   colorTheme: string

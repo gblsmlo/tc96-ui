@@ -1,5 +1,4 @@
 import { UserIcon } from '@phosphor-icons/react'
-import { propertyLabels, viewSettingsLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   createDataGridConditionFilterFn,
   DataGrid,
@@ -14,6 +13,10 @@ import {
   DataGridPagination,
   useDataGrid,
 } from '@tc96/patterns'
+import {
+  propertyLabels,
+  viewSettingsLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { type ReactElement, useCallback, useMemo, useState } from 'react'
 import { gridItems } from './data-grid-data.ts'
 

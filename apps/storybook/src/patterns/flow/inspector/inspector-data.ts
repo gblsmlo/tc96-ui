@@ -1,9 +1,9 @@
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import type {
   FlowInspectorDetail,
   FlowLogEntry,
   FlowStepStats,
 } from '@tc96/patterns'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 
 export const stepDetails: FlowInspectorDetail[] = [
   { id: 'type', label: propertyLabels.type, value: 'Enviar e-mail' },

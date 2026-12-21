@@ -8,17 +8,6 @@ import {
 } from '@phosphor-icons/react'
 import { RecordDialog4 } from '@tc96/blocks/application/record-dialog/record-dialog-4'
 import {
-  MenuCheckboxItem,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuSeparator,
-  MenuSub,
-  MenuSubPopup,
-  MenuSubTrigger,
-} from '@tc96/primitives/menu'
-import {
   ActionBar,
   type ActionBarGroup,
   type CollectionLayout,
@@ -47,6 +36,17 @@ import {
   useCollectionPreferences,
 } from '@tc96/patterns/collection/store/collection-provider'
 import type { CollectionPreferences } from '@tc96/patterns/collection/types/collection'
+import {
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuSub,
+  MenuSubPopup,
+  MenuSubTrigger,
+} from '@tc96/primitives/menu'
 import { type ReactElement, useCallback, useMemo, useState } from 'react'
 import {
   createContactGridColumns,

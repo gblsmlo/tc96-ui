@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/primitives/button'
 import {
   AchievementsWidget,
   LevelWidget,
@@ -8,6 +7,7 @@ import {
   QuestsWidget,
   StreakWidget,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { expect, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component'
 import {

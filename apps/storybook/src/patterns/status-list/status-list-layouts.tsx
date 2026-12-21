@@ -1,5 +1,5 @@
-import { Button } from '@tc96/primitives/button'
 import { RecordStatusItem, RecordStatusList } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import type { RecordStatusListControls } from './status-list-controls.ts'
 
 interface ComposedRecordStatusListProps extends RecordStatusListControls {

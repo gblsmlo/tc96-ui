@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/primitives/button'
-import { RadioGroupPrimitive, RadioPrimitive } from '@tc96/primitives/radio-group'
+import {
+  RadioGroupPrimitive,
+  RadioPrimitive,
+} from '@tc96/primitives/radio-group'
 import {
   SegmentedControl,
   SegmentedControlItem,

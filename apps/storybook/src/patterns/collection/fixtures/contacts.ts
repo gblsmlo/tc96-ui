@@ -1,9 +1,9 @@
+import type { CollectionRecords, PropertyOption } from '@tc96/patterns'
 import {
   createVocabularyOptions,
   defineStatusAppearance,
   propertyLabels,
 } from '@tc96/primitives/lib/vocabulary'
-import type { CollectionRecords, PropertyOption } from '@tc96/patterns'
 
 export type ContactStage =
   | 'none'

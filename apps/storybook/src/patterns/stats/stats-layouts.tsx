@@ -9,12 +9,6 @@ import {
   WarningIcon,
   XCircleIcon,
 } from '@phosphor-icons/react'
-import { Badge } from '@tc96/primitives/badge'
-import { Button } from '@tc96/primitives/button'
-import { CardPanel } from '@tc96/primitives/card'
-import { Gauge } from '@tc96/primitives/gauge'
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
-import { MeterPrimitive } from '@tc96/primitives/meter'
 import {
   type AmountFormatOptions,
   clampRatio,
@@ -27,6 +21,12 @@ import {
   WidgetPeriodToggle,
   WidgetShell,
 } from '@tc96/patterns'
+import { Badge } from '@tc96/primitives/badge'
+import { Button } from '@tc96/primitives/button'
+import { CardPanel } from '@tc96/primitives/card'
+import { Gauge } from '@tc96/primitives/gauge'
+import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
+import { MeterPrimitive } from '@tc96/primitives/meter'
 import {
   Select,
   SelectItem,

@@ -6,7 +6,6 @@ import {
   HouseIcon,
   ShoppingCartIcon,
 } from '@phosphor-icons/react'
-import { Badge } from '@tc96/primitives/badge'
 import {
   type BalancePoint,
   type BudgetCategory,
@@ -16,6 +15,7 @@ import {
   type MarketShareSegment,
   type Transaction,
 } from '@tc96/patterns'
+import { Badge } from '@tc96/primitives/badge'
 
 export type MarketPeriod = 'month' | 'week'
 export type BalancePeriod = '1m' | '6m' | '1y'

@@ -5,6 +5,13 @@ import {
   ReceiptIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
+import {
+  type PropertyOption,
+  RecordGroup,
+  RecordGroupItem,
+  RecordStatusBadge,
+  SelectProperty,
+} from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import {
   Menu,
@@ -13,13 +20,6 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from '@tc96/primitives/menu'
-import {
-  type PropertyOption,
-  RecordGroup,
-  RecordGroupItem,
-  RecordStatusBadge,
-  SelectProperty,
-} from '@tc96/patterns'
 import { useState } from 'react'
 
 const ignore = (_id: string) => undefined

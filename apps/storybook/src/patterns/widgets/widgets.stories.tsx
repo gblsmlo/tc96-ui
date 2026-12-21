@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { CardPanel } from '@tc96/primitives/card'
 import {
   Amount,
   AvatarStack,
@@ -11,6 +10,7 @@ import {
   WidgetPeriodToggle,
   WidgetShell,
 } from '@tc96/patterns'
+import { CardPanel } from '@tc96/primitives/card'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { WidgetsCanvas } from './widgets-canvas.tsx'
 import {

@@ -471,10 +471,7 @@ function ownBlockImports(code: string, folder: string, exported: Set<string>) {
       .map((name) => name.replace(/\btype\b/, '').trim())
       .filter(Boolean)
     return imported.every((name) => exported.has(name))
-      ? whole.replace(
-          `'@tc96/blocks/${from}'`,
-          `'@tc96/blocks/${folder}'`,
-        )
+      ? whole.replace(`'@tc96/blocks/${from}'`, `'@tc96/blocks/${folder}'`)
       : whole
   })
 }

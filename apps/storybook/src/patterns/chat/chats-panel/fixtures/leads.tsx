@@ -1,6 +1,6 @@
+import type { PersonPropertyOption, PropertyOption } from '@tc96/patterns'
 import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
-import type { PersonPropertyOption, PropertyOption } from '@tc96/patterns'
 import type { IconModule } from '@thesvg/icons'
 import googleAds from '@thesvg/icons/google-ads'
 import meta from '@thesvg/icons/meta'

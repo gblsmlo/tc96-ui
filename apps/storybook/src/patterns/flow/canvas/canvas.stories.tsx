@@ -1,6 +1,5 @@
 import { LockIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/primitives/button'
 import {
   FLOW_STEP_TRANSFER_TYPE,
   FlowCanvas,
@@ -11,6 +10,7 @@ import {
   type FlowStepType,
   serializeStepTransfer,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { Toggle } from '@tc96/primitives/toggle'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'

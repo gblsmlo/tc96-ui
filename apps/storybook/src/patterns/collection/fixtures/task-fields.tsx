@@ -1,7 +1,5 @@
-import { Checkbox } from '@tc96/primitives/checkbox'
 import { calendarDateKey } from '@tc96/core/helpers/calendar-date'
 import { toZonedDateTime } from '@tc96/core/helpers/zoned-date-time'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   createSelectColumn,
   type DataGridColumnDef,
@@ -14,6 +12,8 @@ import {
   SelectProperty,
   TextProperty,
 } from '@tc96/patterns'
+import { Checkbox } from '@tc96/primitives/checkbox'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
 import {
   isPriority,

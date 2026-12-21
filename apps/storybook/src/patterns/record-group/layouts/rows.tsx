@@ -6,11 +6,6 @@ import {
   UserIcon,
 } from '@phosphor-icons/react'
 import {
-  createVocabularyOptions,
-  defineStatusAppearance,
-  enVocabularyLabels,
-} from '@tc96/primitives/lib/vocabulary'
-import {
   DateProperty,
   PersonProperty,
   type PersonPropertyOption,
@@ -21,6 +16,11 @@ import {
   TagsProperty,
   TextProperty,
 } from '@tc96/patterns'
+import {
+  createVocabularyOptions,
+  defineStatusAppearance,
+  enVocabularyLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { useState } from 'react'
 import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
 

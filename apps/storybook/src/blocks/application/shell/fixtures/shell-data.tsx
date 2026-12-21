@@ -39,8 +39,6 @@ import type {
   ShellUsage,
 } from '@tc96/blocks/application/shell/app-shell-inset-sidebar'
 import type { ShellSection } from '@tc96/blocks/application/shell/app-shell-section-rail'
-import { Button } from '@tc96/primitives/button'
-import { Input } from '@tc96/primitives/input'
 import {
   SettingsRow,
   SettingsSection,
@@ -48,6 +46,8 @@ import {
   SettingsSectionHeader,
   SettingsSectionTitle,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
+import { Input } from '@tc96/primitives/input'
 import { Switch } from '@tc96/primitives/switch'
 import type { ReactElement } from 'react'
 
