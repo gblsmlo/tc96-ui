@@ -2,18 +2,18 @@
 capability: multiplatform-package
 plan: 0001
 owner: dono
-status: Draft (2026-12-20); espera a aprovação do dono junto com o ADR 0016
+status: Accepted (dono, 2026-12-21); fases executadas em ordem, uma branch e um PR por fase
 date: 2026-12-20
 issue: none
 branch: docs/adr-0016-multiplatform-package (Fase 0); uma branch por fase depois (proposed)
-inputs: .specs/adr/0016-multiplatform-package.md (Proposed); docs/architecture/tc96-ui.md; README.md; docs/cli.md; docs/consumers.md
+inputs: .specs/adr/0016-multiplatform-package.md (Accepted); docs/architecture/tc96-ui.md; README.md; docs/cli.md; docs/consumers.md
 ---
 
 ### Inputs
 
 | Arquivo | Situação |
 | --- | --- |
-| `.specs/adr/0016-multiplatform-package.md` | Proposed; D1 a D10 e duas perguntas em aberto (nome e conteúdo de `core`, fase 2; npm público, fase 3) |
+| `.specs/adr/0016-multiplatform-package.md` | Accepted (2026-12-21); D1 a D10 e duas perguntas em aberto (nome e conteúdo de `core`, fase 2; npm público, fase 3) |
 | `docs/architecture/tc96-ui.md` | decisão "sem biblioteca npm" (`:275`) e a linha da tabela de decisões (`:446`) |
 | `README.md` | apresenta o tc96 como código copiado, não dependência (`:24`, `:36`) |
 | `packages/ui/package.json` | o nome `@tc96/ui` já é de um pacote privado: a casca de symlinks e o `ui.manifest.json` |
@@ -40,7 +40,7 @@ As Fases 1 e 2 podem correr em paralelo: uma mexe em `packages/themes`, a outra 
 2. Feito em 2026-12-20: o ADR 0016 responde ao motivo da decisão antiga (T0.2): `tc96-ui.md:275` diz que um pacote compilado não consegue importar o COSS do consumidor. No novo modelo o consumidor usa os primitivos do pacote, não os dele.
 3. Feito em 2026-12-20: destino do pacote privado `packages/ui` decidido (T0.3), registrado como D10 no ADR.
 4. Feito em 2026-12-20: documentos que já estão desatualizados hoje corrigidos (T0.4).
-5. Pendente: com o ADR aceito, marcar como substituídas as passagens de `tc96-ui.md` que ele troca (T0.5).
+5. Feito em 2026-12-21: com o ADR aceito, as passagens de `tc96-ui.md` que ele troca estão marcadas como substituídas (T0.5).
 
 ### Fase 0 — Decisões abertas e limpeza da documentação
 
@@ -52,7 +52,7 @@ Guard-rail: nenhum código de produto muda; só `.specs/`, `docs/` e `README.md`
 | T0.2 | Feito em 2026-12-20. ADR 0016 com uma linha em Context sobre `tc96-ui.md:275` e o que muda no novo modelo | DC2 |
 | T0.3 | Feito em 2026-12-20. Destino de `packages/ui` decidido pelo dono: remover a casca de symlinks e mover o `ui.manifest.json` para `packages/primitives` (D10); a remoção em si é da fase 3 | DC3 |
 | T0.4 | Feito em 2026-12-20. Documentos já desatualizados tratados (tabela "Documentação" abaixo, linhas da Fase 0): `installation-contract.md` e `public-api-baseline.md` | DC4 |
-| T0.5 | Pendente, espera o ADR Accepted. Com o ADR aceito: `tc96-ui.md:3`, `:275` e `:446` marcados como substituídos, com link para o ADR 0016 | DC5 |
+| T0.5 | Feito em 2026-12-21. Com o ADR aceito: `tc96-ui.md:3`, `:275` e `:446` marcados como substituídos, com link para o ADR 0016 | DC5 |
 
 Gate da Fase 0:
 
@@ -70,6 +70,8 @@ Gate da Fase 0:
 - Decidir se `tc96 add --theme` continua, ou se o tema passa a vir só do pacote (proposed: continua até a Fase 4).
 
 Gate: a web renderiza igual nas stories de `Foundations` antes e depois; `themes:check` verde.
+
+Feito em 2026-12-20 (#878): `presetTokens` em `packages/themes/src/registry/tokens.ts` devolve os tokens de cada preset como objeto, com testes de paridade com o CSS nos 47 presets; o `presets.css` não mudou. `tc96 add --theme` continua.
 
 ### Fase 2 — `core` sem DOM, com a regra de fronteira
 
@@ -125,7 +127,7 @@ O que fica desatualizado e o que fazer. "Fase 0" é o que já está desatualizad
 | --- | --- | --- | --- |
 | `docs/architecture/installation-contract.md` | descrevia todas as camadas num `@tc96/ui` só (`:5`), layout anterior ao ADR 0015 | feito em 2026-12-20: reescrito para os pacotes atuais; na Fase 4, tirar a instalação de ui e patterns pelo CLI | 0 e 4 |
 | `docs/architecture/public-api-baseline.md` | inventário da 0.1.0 com imports que já não existem (`:3`) | feito em 2026-12-20: mantido como registro histórico, com uma linha no topo dizendo isso; o ADR 0009 o cita como fonte (agora `:5`) | 0 |
-| `docs/architecture/tc96-ui.md` | "sem biblioteca npm" (`:3`, `:275`, `:446`); "o tc96 não distribui UI" (`:261`) | marcar como substituído, com link para o ADR 0016; não apagar o histórico | 0 (T0.5) |
+| `docs/architecture/tc96-ui.md` | "sem biblioteca npm" (`:3`, `:275`, `:446`); "o tc96 não distribui UI" (`:261`) | feito em 2026-12-21: `:3`, `:261`, `:275` e `:446` marcados como substituídos, com link para o ADR 0016; o histórico ficou | 0 (T0.5) |
 | `README.md` | "You do not add it as a dependency" (`:24`); "Source, not a dependency" (`:36`) | reescrever a apresentação e o "Why" para o pacote | 4 |
 | `docs/consumers.md` | consumidor é "o monorepo que recebe o fonte" (`:3`); seção `ui components` (`:177`) | reescrever para instalar o pacote; tirar `ui components`, porque os primitivos saem do CLI; manter blocks e temas | 4 |
 | `docs/cli.md` | o CLI instala componentes, patterns, blocks e temas como fonte (`:3`); "Updating" por `--diff` (`:98`) | manter as partes de blocks e temas; tirar as de ui e patterns, que passam a vir do pacote | 4 |

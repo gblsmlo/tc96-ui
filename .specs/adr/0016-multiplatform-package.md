@@ -1,9 +1,9 @@
 # 0016. O design system vira o pacote publicado `@tc96/ui`, com entradas `tokens`, `core`, `web` e `native`
 
-- **Status:** Proposed (pedido do dono na conversa de 2026-12-20; espera a revisão dele)
+- **Status:** Accepted (dono, na conversa de 2026-12-21: "continue até a conclusão do plano")
 - **Date:** 2026-12-20
 - **Origin:** conversa com o dono em 2026-12-20: o `tc96-ui` vai atender apps do monorepo, apps fora dele e, depois, apps React Native e desktop (Electron ou Tauri), todos com a mesma cara
-- **Supersedes:** se aceito, a decisão "não há biblioteca npm" de `docs/architecture/tc96-ui.md` (2026-10-01, reafirmada no ADR 0015), para os componentes que entram no pacote
+- **Supersedes:** a decisão "não há biblioteca npm" de `docs/architecture/tc96-ui.md` (2026-10-01, reafirmada no ADR 0015), para os componentes que entram no pacote
 - **Amends:** [ADR 0001](0001-instalador-proprio.md): o CLI deixa de ser o único caminho de entrega dos componentes; [ADR 0011](0011-themes-package.md): os presets de `packages/themes` passam a gerar também a entrada `tokens`
 
 ## Context
@@ -23,7 +23,7 @@
 
 Vamos publicar o design system como um pacote npm, `@tc96/ui`, com quatro entradas e nenhuma na raiz. A web e o React Native têm implementações separadas, que seguem o mesmo contrato de props e os mesmos tokens. As entradas separam por tecnologia de tela, não por aparelho: o desktop (Electron ou Tauri) usa `web`, e não há entradas `mobile` nem `desktop`.
 
-O motivo de `tc96-ui.md:275` deixa de bloquear: no novo modelo o consumidor usa os primitivos do próprio pacote no lugar das cópias de COSS dele, então o pacote não importa nada do consumidor. O consumidor sem COSS, que a decisão antiga previa como motivo de reabertura, passa a ser atendido. As decisões abaixo são do dono, 2026-12-20, e o ADR segue Proposed até ele aceitar.
+O motivo de `tc96-ui.md:275` deixa de bloquear: no novo modelo o consumidor usa os primitivos do próprio pacote no lugar das cópias de COSS dele, então o pacote não importa nada do consumidor. O consumidor sem COSS, que a decisão antiga previa como motivo de reabertura, passa a ser atendido. As decisões abaixo são do dono, 2026-12-20; em 2026-12-21 ele aceitou o ADR e delegou as perguntas em aberto às fases que as decidem.
 
 **Axis that decided it:** ownership. Uma correção tem um lugar só e chega a todos os apps com uma atualização de versão.
 

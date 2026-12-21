@@ -1,6 +1,6 @@
 # Arquitetura do tc96-parttens
 
-Status: as decisões de 2026-10-01 (UI base sem opinião, sem biblioteca npm) estão aplicadas no workspace. O CLI sai no npm como `@tc96/patterns`, na org `tc96`, a partir da 0.1.0.
+Status: as decisões de 2026-10-01 (UI base sem opinião, sem biblioteca npm) estão aplicadas no workspace; a parte "sem biblioteca npm" foi substituída em 2026-12-21 pelo [ADR 0016](../../.specs/adr/0016-multiplatform-package.md), que publica `primitives` e `patterns` em `@tc96/ui/web`. O CLI sai no npm como `@tc96/patterns`, na org `tc96`, a partir da 0.1.0.
 
 ## Objetivo e escopo
 
@@ -258,7 +258,7 @@ O nome npm só importa para o CLI. Decidido em 2026-10-01: `@tc96/patterns`, na 
 Decidido em 2026-10-01. O tc96 reutiliza patterns em projetos que já usam COSS, com a menor sobrescrita de estilo possível. A UI base não é opinativa e usa os componentes COSS sem alterações.
 
 - O COSS vence a API própria. Os patterns usam a API do COSS. Saem `size` `sm | md | lg`, `variant: 'primary'`, `buttonSizes`, `inputSizes` e o `control-radius`. O `Text`, que não existe no COSS, migra para `packages/elements`. O `tc96/ui` público é removido, sem re-export.
-- O consumidor é dono dos componentes COSS. Os patterns declaram `registryDependencies` do COSS como `@coss/<item>`; o CLI deixa de fora as que o projeto já tem e instala as que faltam, sem o shadcn desde 2026-10-11 ([ADR 0001](../../.specs/adr/0001-instalador-proprio.md)). O tc96 não distribui UI. Ver [Dependências do COSS](#dependências-do-coss).
+- O consumidor é dono dos componentes COSS. Os patterns declaram `registryDependencies` do COSS como `@coss/<item>`; o CLI deixa de fora as que o projeto já tem e instala as que faltam, sem o shadcn desde 2026-10-11 ([ADR 0001](../../.specs/adr/0001-instalador-proprio.md)). O tc96 não distribui UI (substituído em 2026-12-21 pelo [ADR 0016](../../.specs/adr/0016-multiplatform-package.md): a UI sai no pacote `@tc96/ui`). Ver [Dependências do COSS](#dependências-do-coss).
 - O `cn` também é do consumidor. Os imports de `@tc96/utils` são reescritos para o `aliases.utils` do `components.json` do consumidor, e o arquivo não é distribuído.
 - Os patterns não redefinem tema. Tokens, `:root`, `.dark` e utilitários próprios pertencem ao consumidor.
 
@@ -272,7 +272,7 @@ Decidido em 2026-11-02, a pedido do dono: as variantes `error`, `info`, `success
 
 Decidido em 2026-11-02: o `Toast` (`toast.tsx`, adicionado pelo `sync:coss`) dá ao viewport do `AnchoredToastProvider` o nome `Anchored notifications` (motivo em [Acessibilidade e usabilidade](../accessibility.md#toast)). A pedido do dono, o botão de ação do toast (`actionProps`) usa `buttonVariants({ size: "sm" })` no lugar do `xs` do COSS, igual ao `AlertAction`. O `Doc` de `UI/Toast` mostra cada story num iframe (`docs.story.inline: false`), porque o `toastManager` é um só por módulo: com as stories inline, cada provider da página renderizaria todos os toasts.
 
-Sem biblioteca npm, decidido em 2026-10-01. Um pacote compilado não consegue importar o COSS do consumidor sem embutir uma cópia própria ou depender de um caminho que não resolve. Por isso o tc96 é distribuído só como fontes. A atualização passa a ser `tc96 add --diff` com incorporação manual. Reabrir esta decisão só se surgir como requisito um consumidor sem COSS. O build da biblioteca foi removido; o `verify-public-api` confere os barrels dos patterns e o agregado `packages/patterns/src/index.ts` contra `public-api-exports.json`, e o `pack:check` confere só o CLI.
+Substituído em 2026-12-21 pelo [ADR 0016](../../.specs/adr/0016-multiplatform-package.md): o consumidor usa os primitivos do próprio pacote, então o motivo abaixo deixa de valer. Texto original: Sem biblioteca npm, decidido em 2026-10-01. Um pacote compilado não consegue importar o COSS do consumidor sem embutir uma cópia própria ou depender de um caminho que não resolve. Por isso o tc96 é distribuído só como fontes. A atualização passa a ser `tc96 add --diff` com incorporação manual. Reabrir esta decisão só se surgir como requisito um consumidor sem COSS. O build da biblioteca foi removido; o `verify-public-api` confere os barrels dos patterns e o agregado `packages/patterns/src/index.ts` contra `public-api-exports.json`, e o `pack:check` confere só o CLI.
 
 Locale do calendar, resolvido no planejamento: o calendar do COSS fala inglês por padrão, como o rótulo dos patterns (`en-US`). Outro idioma entra por `calendarProps.locale`.
 
@@ -443,7 +443,7 @@ Decidido em 2026-10-23 ([ADR 0006](../../.specs/adr/0006-flow-family-on-react-fl
 | Vocabulário de quatro termos: record, collection, view e layout (2026-10-31) | "View" para o layout e para a configuração salva, e "item" para o record | Cada termo com um só sentido; "record" já nomeia `records/*` e o mercado usa o mesmo par |
 | Monorepo com pacotes internos por responsabilidade | Uma pasta pública única ou releases independentes | Apps e fronteiras claras sem multiplicar versões da biblioteca |
 | API agregada como barrel gerado pelo CLI no alias do consumidor; antes `tc96/parttens`, substituída em 2026-10-01 | Imports públicos obrigatórios por padrão | Preferência do consumidor |
-| Só fontes, sem biblioteca npm; antes "Fontes locais e biblioteca versionada", substituída em 2026-10-01 | Biblioteca com cópia COSS embutida, ou alias/peer fixo | Pacote compilado não importa o COSS do consumidor sem cópia paralela ou caminho que não resolve |
+| Só fontes, sem biblioteca npm; antes "Fontes locais e biblioteca versionada", substituída em 2026-10-01; substituída em 2026-12-21 pelo [ADR 0016](../../.specs/adr/0016-multiplatform-package.md) (pacote `@tc96/ui`) | Biblioteca com cópia COSS embutida, ou alias/peer fixo | Pacote compilado não importa o COSS do consumidor sem cópia paralela ou caminho que não resolve |
 | Preservar API atual dos patterns; substituída para a UI em 2026-10-01; exceção datada em 2026-10-04: `detail-sheet` saiu com a chegada de `record-preview` | Redesenhar todos os contratos | Evitar quebra para consumidores existentes |
 | UI base é COSS sem alterações, com API COSS; `tc96/ui` removido | Manter a API própria de `tc96/ui` | Reutilizar patterns sobre o COSS do consumidor com a menor sobrescrita |
 | Componentes COSS de posse do consumidor via `registryDependencies` | tc96 mantém cópia vendorizada | O tema e as personalizações do consumidor valem sem cópia paralela |
