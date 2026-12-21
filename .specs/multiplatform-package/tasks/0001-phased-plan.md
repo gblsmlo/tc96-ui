@@ -13,7 +13,7 @@ inputs: .specs/adr/0016-multiplatform-package.md (Accepted); docs/architecture/t
 
 | Arquivo | Situação |
 | --- | --- |
-| `.specs/adr/0016-multiplatform-package.md` | Accepted (2026-12-21); D1 a D10 e duas perguntas em aberto (nome e conteúdo de `core`, fase 2; npm público, fase 3) |
+| `.specs/adr/0016-multiplatform-package.md` | Accepted (2026-12-21); D1 a D11 e uma pergunta em aberto (npm público, fase 3); nome e conteúdo de `core` decididos na fase 2 (D11) |
 | `docs/architecture/tc96-ui.md` | decisão "sem biblioteca npm" (`:275`) e a linha da tabela de decisões (`:446`) |
 | `README.md` | apresenta o tc96 como código copiado, não dependência (`:24`, `:36`) |
 | `packages/ui/package.json` | o nome `@tc96/ui` já é de um pacote privado: a casca de symlinks e o `ui.manifest.json` |
@@ -80,6 +80,8 @@ Feito em 2026-12-20 (#878): `presetTokens` em `packages/themes/src/registry/toke
 - `tsc` de `core` com `lib` sem `dom`.
 
 Gate: a regra de lint e o `tsc` sem `dom` rodam em `bun run check` e passam.
+
+Feito em 2026-12-21, por delegação do dono (D11 no ADR): a entrada continua `@tc96/ui/core`; contratos de props de Button, Text, Input, Checkbox e Card em `packages/core/src/contracts/` (`@tc96/core/contracts/*`), com `packages/primitives/src/contracts.test.ts` (`test:primitives`, no `test` e no CI de unidade) conferindo a web contra eles; `boundaries:check` recusa React, React DOM, React Native e `@tc96/primitives`, `patterns` e `blocks` em `packages/core/src` (INV-1); `core:check` roda `tsc -p packages/core/tsconfig.core.json` sem `dom` (INV-3), fora `helpers/clipboard.ts` e `property-tone.ts`, e entra em `check`, `ci:static` e no job `static` do CI.
 
 ### Fase 3 — Build e publicação de `tokens`, `core` e `web`
 

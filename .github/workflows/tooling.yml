@@ -38,6 +38,7 @@ jobs:
       - run: bun run boundaries:check
       - run: bun run overrides:check
       - run: bun run composition:check
+      - run: bun run core:check
       - run: bun run typecheck
       - run: bun run lint:ci
       - run: bun run storybook:typecheck

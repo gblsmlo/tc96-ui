@@ -29,7 +29,7 @@ O motivo de `tc96-ui.md:275` deixa de bloquear: no novo modelo o consumidor usa 
 
 | Aspecto | Desenho |
 | --- | --- |
-| D1. Entradas | `@tc96/ui/tokens`, `@tc96/ui/core`, `@tc96/ui/web` e `@tc96/ui/native`. Todo import nomeia a plataforma. O nome e o conteúdo de `core` são decididos na fase 2 (ver Open questions) |
+| D1. Entradas | `@tc96/ui/tokens`, `@tc96/ui/core`, `@tc96/ui/web` e `@tc96/ui/native`. Todo import nomeia a plataforma. O nome `core` fica (D11) |
 | D2. `tokens` | Cores, espaços, fontes e raios, gerados dos presets de `packages/themes` (ADR 0011) como variáveis CSS e como objeto JS. O formato de dados de `packages/themes` (presets em TypeScript) continua; não há migração para DTCG (dono, 2026-12-20). Não importa nada |
 | D3. `core` | Tipos das props e lógica em TypeScript puro; as variantes ficam no arquivo de cada componente por enquanto (dono, 2026-12-20). `@tc96/core` continua pacote próprio e não vira `@tc96/ui/core` (dono, 2026-12-20). Importa só `tokens`; sem DOM e sem React Native |
 | D4. `web` | Os `primitives` e os `patterns` de hoje, sobre Base UI e Tailwind, e um `styles.css` gerado para apps sem Tailwind. Os `blocks` e os temas continuam instalados pelo CLI, como fonte copiada (dono, 2026-12-20). Serve navegador, Electron e Tauri |
@@ -39,14 +39,14 @@ O motivo de `tc96-ui.md:275` deixa de bloquear: no novo modelo o consumidor usa 
 | D8. Publicação | changesets gera versão e changelog; um app de exemplo no CI instala o pacote empacotado (`bun pm pack`) antes de publicar |
 | D9. Testes | `web` continua no `bun test`; `native` usa Jest com `@react-native/jest-preset` e React Native Testing Library |
 | D10. Pacote privado `packages/ui` | A casca de symlinks e o `ui.manifest.json` ocupam o nome `@tc96/ui`. O pacote é removido e o `ui.manifest.json` passa para `packages/primitives` (dono, 2026-12-20). A remoção acontece na fase 3, não na fase 0 |
+| D11. Nome e conteúdo de `core` | A entrada continua `@tc96/ui/core`; `@tc96/core` segue pacote privado do workspace (D3). Na fase 3, `core` reexporta as partes de `@tc96/core` sem DOM e sem React (os helpers, `vocabulary`, `composer-query` e os contratos) e os contratos de props em `packages/core/src/contracts/` (`@tc96/core/contracts/*`): nomes de variantes e tamanhos e props comuns de Button, Text, Input, Checkbox e Card, os cinco do piloto `native`, em tipos e listas `as const`. Ficam fora da entrada `helpers/clipboard.ts` (usa `navigator`) e `property-tone.ts` (classes Tailwind e variáveis CSS); `vocabulary.ts` importa dele só o tipo `PropertyTone`. Um teste em `packages/primitives/src/contracts.test.ts` impede que a web e o contrato divirjam. Decidido em 2026-12-21, na fase 2, por delegação do dono |
 
 ## Open questions
 
-Respondidas pelo dono em 2026-12-20 e movidas para a tabela de decisões: camadas em `web` (D4), formato dos tokens (D2), destino de `packages/ui` (D10).
+Respondidas pelo dono em 2026-12-20 e movidas para a tabela de decisões: camadas em `web` (D4), formato dos tokens (D2), destino de `packages/ui` (D10). Nome e conteúdo de `core` decididos em 2026-12-21, na fase 2, por delegação do dono (D11).
 
 | Pergunta | Por que importa | Decide |
 | --- | --- | --- |
-| O que a entrada `core` de `@tc96/ui` guarda e qual o nome dela? `@tc96/core` continua um pacote próprio (D3), então o nome `@tc96/ui/core` pode confundir | Dois "core" com papéis diferentes confundem quem importa; o conteúdo depende do que o `native` precisa dividir com a web | fase 2 |
 | O pacote `@tc96/ui` é público no npm com o repositório privado, como o CLI hoje? | O tarball expõe o fonte das entradas publicadas | fase 3 |
 
 ## Alternatives
@@ -76,7 +76,7 @@ Respondidas pelo dono em 2026-12-20 e movidas para a tabela de decisões: camada
 
 | Invariante | Tipo | Como verificar |
 | --- | --- | --- |
-| INV-1. `core` não importa `web` nem `native` | static | regra de lint no CI (a partir da fase 2) |
+| INV-1. `core` não importa `web` nem `native` | static | `bun run boundaries:check` (`scripts/check-boundaries.ts`): `packages/core/src` não importa `react`, `react-dom`, `react-native`, `@react-native/*`, `@rn-primitives/*` nem `@tc96/primitives`, `patterns` ou `blocks`; roda em `check`, `ci:static` e no job `static` do CI (desde a fase 2) |
 | INV-2. `native` não importa `web` | static | regra de lint no CI (a partir da fase 4) |
-| INV-3. `core` compila sem tipos do DOM | static | `tsc` de `core` com `lib` sem `dom` (a partir da fase 2) |
+| INV-3. `core` compila sem tipos do DOM | static | `bun run core:check`: `tsc -p packages/core/tsconfig.core.json`, com `lib` `ES2023` e `types: []`; roda em `check`, `ci:static` e no job `static` do CI (desde a fase 2) |
 | INV-4. O pacote publicado instala e compila fora do monorepo | build | app de exemplo no CI com o tarball de `bun pm pack` (a partir da fase 3) |

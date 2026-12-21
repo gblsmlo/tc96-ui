@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./contracts/*": "./src/contracts/*.ts",
     "./helpers/*": "./src/helpers/*.ts",
     "./property-tone": "./src/property-tone.ts",
     "./composer-query": "./src/composer-query.ts",
