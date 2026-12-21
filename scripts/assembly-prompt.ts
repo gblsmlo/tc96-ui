@@ -541,7 +541,6 @@ function registryItem(item: string) {
   if (!existsSync(path)) return undefined
   return JSON.parse(readFileSync(path, 'utf8')) as {
     dependencies?: string[]
-    registryDependencies?: string[]
   }
 }
 
@@ -702,7 +701,6 @@ export async function collectPrompt(
       ? {
           installed: {
             dependencies: installed.dependencies ?? [],
-            registryDependencies: installed.registryDependencies ?? [],
           },
         }
       : {}),

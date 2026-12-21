@@ -445,10 +445,6 @@ export const blockSources: Record<BlockName, string> = {
   'single-shell-1': 'application/single-shell/single-shell-1',
 }
 export type ItemName = PatternName | BlockName
-/** Areas under packages/patterns/src that ship with an item no file of it imports. */
-export const itemAreas: Partial<Record<ItemName, string[]>> = {
-  collection: ['collection-toolbar', 'collection-pagination'],
-}
 /** Items installed together with an item, because a block may not import another block. */
 export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'calendar-1': ['record-dialog-calendar-1'],
@@ -487,10 +483,10 @@ export const aliasNames = [
   'blocks',
 ] as const
 /**
- * Directories the aliases resolve to. ui, hooks and lib receive the missing
- * ui components; helpers and patterns receive the patterns.
+ * Directories the CLI writes to besides blocks: helpers receives the helper
+ * and core modules a block imports. ui and patterns come from @tc96/ui.
  */
-export const pathNames = ['ui', 'hooks', 'lib', 'helpers', 'patterns'] as const
+export const pathNames = ['helpers'] as const
 export type PathName = (typeof pathNames)[number]
 export interface InstallConfig {
   aliases: Aliases
@@ -521,12 +517,6 @@ export interface CompositionGraph {
   edges: CompositionEdge[]
   reference: string
 }
-/** How to assemble one pattern item: its graphs and a reference story's code. */
-export interface Assembly {
-  item: string
-  graphs: CompositionGraph[]
-  reference: { story: string; code: string }
-}
 /** One prop of the component a block page mounts. */
 export interface PromptProp {
   name: string
@@ -555,7 +545,7 @@ export interface PromptSource {
   sharedParts: string[]
   uiParts: string[]
   hasShared: boolean
-  installed?: { dependencies: string[]; registryDependencies: string[] }
+  installed?: { dependencies: string[] }
   siblings: string[]
   frame?: string
   code: string
@@ -568,9 +558,6 @@ export interface RegistryItem {
   type: string
   files: RegistryFile[]
   dependencies: string[]
-  /** ui components, as @ui/<item>; the CLI installs the missing ones. */
-  registryDependencies?: string[]
-  assemblies?: Assembly[]
   /** A block's assembly prompt, still written with the tc96-ui aliases. */
   prompt?: PromptSource
   $schema?: string
@@ -587,21 +574,12 @@ export const defaultConfig: InstallConfig = {
     blocks: '@tc96/blocks',
   },
   paths: {
-    ui: 'packages/primitives/src/components',
-    hooks: 'packages/primitives/src/hooks',
-    lib: 'packages/primitives/src/lib',
     helpers: 'packages/core/src/helpers',
-    patterns: 'packages/patterns/src',
     blocks: 'packages/blocks/src',
   },
 }
 /** Registry file paths start with one of these folders. `core` is a module next to helpers. */
-export const distributedLayers = [
-  'patterns',
-  'helpers',
-  'blocks',
-  'core',
-] as const
+export const distributedLayers = ['helpers', 'blocks', 'core'] as const
 type DistributedLayer = (typeof distributedLayers)[number]
 const isDistributedLayer = (value: string): value is DistributedLayer =>
   distributedLayers.includes(value as DistributedLayer)
@@ -620,9 +598,20 @@ export function coreModuleSpecifier(name: string, helpersAlias: string) {
     : helpersAlias
   return `${pkg}/${name}`
 }
+/** The published package that delivers the ui and patterns layers. */
+export const uiPackage = '@tc96/ui'
+/** The entry every installed block imports ui components and patterns from. */
+export const webEntry = `${uiPackage}/web`
+const publishedEntry = /^@tc96\/ui\/(web|core|tokens)(\/|\.css$|$)/
+/** Layers @tc96/ui publishes: an import of them is rewritten to webEntry. */
+const packageLayers = new Set<keyof Aliases>(['ui', 'hooks', 'lib', 'patterns'])
+export function isPackageLayer(alias: keyof Aliases) {
+  return packageLayers.has(alias)
+}
 export function repoImportAlias(
   specifier: string,
 ): { alias: keyof Aliases; rest: string } | undefined {
+  if (publishedEntry.test(specifier)) return undefined
   if (specifier === '@tc96/utils' || specifier.startsWith('@tc96/utils/'))
     return { alias: 'utils', rest: specifier.slice('@tc96/utils'.length) }
   if (specifier === '@tc96/patterns' || specifier.startsWith('@tc96/patterns/'))
@@ -658,22 +647,34 @@ export function repoImportAlias(
     return { alias: layer, rest: tail }
   return { alias: 'ui', rest }
 }
-export function selectItems(names: string[]): ItemName[] {
-  if (!names.length) throw new Error('Choose at least one pattern or block.')
+export function selectItems(names: string[]): BlockName[] {
+  if (!names.length) throw new Error('Choose at least one block.')
   return [
     ...new Set(
       names.flatMap((name) => {
-        const resolved = name === 'view' ? 'collection' : name
-        if (
-          !patternNames.includes(resolved as PatternName) &&
-          !isBlock(resolved)
-        )
-          throw new Error(`Unknown pattern or block: ${name}`)
-        const item = resolved as ItemName
-        return [item, ...(itemCompanions[item] ?? [])]
+        if (!isBlock(name)) throw new Error(`Unknown block: ${name}`)
+        return [name, ...((itemCompanions[name] ?? []) as BlockName[])]
       }),
     ),
   ]
+}
+/** An item of a layer @tc96/ui publishes, which tc96 add refuses. */
+export interface PublishedItem {
+  name: string
+  layer: 'ui' | 'patterns'
+  /** The entry of @tc96/ui that holds only this item. */
+  subpath: string
+  /** A name the item exports, shown in the import the refusal suggests. */
+  example: string
+}
+/** The refusal tc96 add prints for an item of a published layer. */
+export function publishedMessage(item: PublishedItem) {
+  const kind = item.layer === 'ui' ? 'a ui component' : 'a pattern'
+  return [
+    `${item.name} is ${kind} published in ${uiPackage}; tc96 add installs only blocks and themes.`,
+    `Add the package: bun add ${uiPackage}`,
+    `Then import it: import { ${item.example} } from '${webEntry}' (or from '${item.subpath}').`,
+  ].join('\n')
 }
 export function validateConfig(value: InstallConfig): InstallConfig {
   for (const name of aliasNames) {
@@ -722,7 +723,6 @@ export function prepareItem(
   const config = validateConfig(configuration)
   assertDistributable(item)
   const destinations: Record<DistributedLayer, string | undefined> = {
-    patterns: config.paths.patterns,
     helpers: config.paths.helpers,
     blocks: config.paths.blocks,
     core: coreInstallPath(config.paths.helpers),
@@ -744,28 +744,6 @@ export function prepareItem(
         target: `~/${destination}/${(layer === 'blocks' ? suffix.slice(1) : suffix).join('/')}`,
       }
     }),
-    ...(item.assemblies
-      ? {
-          assemblies: item.assemblies.map((assembly) => ({
-            ...assembly,
-            graphs: assembly.graphs.map((graph) => ({
-              ...graph,
-              nodes: graph.nodes.map((node) => ({
-                ...node,
-                from: rewriteRepoSpecifier(node.from, config),
-              })),
-            })),
-            reference: {
-              ...assembly.reference,
-              code: rewriteRepoImports(
-                `${assembly.item}.tsx`,
-                assembly.reference.code,
-                config,
-              ),
-            },
-          })),
-        }
-      : {}),
   }
 }
 /** The consumer's specifier for an @tc96 import of the repo; others are kept. */
@@ -778,6 +756,7 @@ export function rewriteRepoSpecifier(
     return coreModuleSpecifier(coreModule, config.aliases.helpers)
   const match = repoImportAlias(specifier)
   if (!match) return specifier
+  if (isPackageLayer(match.alias)) return webEntry
   return (
     config.aliases[match.alias] +
     (match.alias === 'blocks' ? withoutBlockCategory(match.rest) : match.rest)
@@ -827,44 +806,11 @@ export function combineItems(items: RegistryItem[]): RegistryItem {
       files.set(file.path, file)
     }
   return {
-    name: 'tc96-selected-patterns',
+    name: 'tc96-selected-blocks',
     type: 'registry:block',
     files: [...files.values()].sort((a, b) => a.path.localeCompare(b.path)),
     dependencies: [
       ...new Set(items.flatMap((item) => item.dependencies)),
     ].sort(),
-    registryDependencies: [
-      ...new Set(items.flatMap((item) => item.registryDependencies ?? [])),
-    ].sort(),
-    ...(items.some((item) => item.assemblies?.length)
-      ? {
-          assemblies: [
-            ...new Map(
-              items
-                .flatMap((item) => item.assemblies ?? [])
-                .map((assembly) => [assembly.item, assembly]),
-            ).values(),
-          ].sort((a, b) => a.item.localeCompare(b.item)),
-        }
-      : {}),
-  }
-}
-export function uiDependency(item: string) {
-  return `@ui/${item}`
-}
-// The consumer owns its ui components, customized or not: the ones it
-// already has are left out, so only the missing ones are installed.
-export function omitInstalled(
-  item: RegistryItem,
-  installed: (component: string) => boolean,
-): RegistryItem {
-  return {
-    ...item,
-    registryDependencies: (item.registryDependencies ?? []).filter(
-      (dependency) => {
-        const [, component] = dependency.match(/^@ui\/(.+)$/) ?? []
-        return !component || !installed(component)
-      },
-    ),
   }
 }

@@ -11,12 +11,11 @@
   },
   "iconLibrary": "phosphor",
   "aliases": {
-    "components": "@acme/ui",
-    "ui": "@acme/ui",
+    "components": "@tc96/ui/web",
+    "ui": "@tc96/ui/web",
     "utils": "@acme/ui/lib/utils",
-    "lib": "@acme/ui/lib",
-    "hooks": "@acme/ui/hooks",
-    "helpers": "@acme/helpers",
-    "patterns": "@acme/patterns"
+    "helpers": "@acme/core/helpers",
+    "patterns": "@tc96/ui/web",
+    "blocks": "@acme/blocks"
   }
 }

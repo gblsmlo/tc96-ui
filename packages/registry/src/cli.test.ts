@@ -4,43 +4,66 @@ import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { blockNames, type PromptSource, patternNames } from './manifest'
+import { blockNames, type PromptSource } from './manifest'
 
-test('help lists every pattern and block', () => {
+const fixture = (name: string) => join(import.meta.dir, '..', 'fixtures', name)
+const installRegistryDirectory = fixture('cli-install')
+const block = 'app-shell-collapsible-sidebar'
+const blockFile = 'src/blocks/shell/app-shell-collapsible-sidebar/index.ts'
+
+test('help lists every block and says where ui and patterns come from', () => {
   const result = spawnSync(
     process.execPath,
     [join(import.meta.dir, 'cli.ts'), '--help'],
     { encoding: 'utf8' },
   )
   expect(result.status).toBe(0)
-  expect(result.stdout).toContain(`Patterns: ${patternNames.join(' ')}\n`)
   expect(result.stdout).toContain(`Blocks: ${blockNames.join(' ')}\n`)
+  expect(result.stdout).toContain('the blocks import them from @tc96/ui/web')
+  expect(result.stdout).not.toContain('Patterns:')
 })
 
-const pendingRegistryDirectory = join(
-  import.meta.dir,
-  '..',
-  'fixtures',
-  'cli-pending',
-)
-const registryDirectory = join(
-  import.meta.dir,
-  '..',
-  'fixtures',
-  'cli-incompatible',
-)
+const stylesheet = ':root {\n  --destructive-foreground: red;\n}\n'
 
-async function consumer() {
+// A consumer of the package model: ui and patterns come from a stub of
+// @tc96/ui in node_modules, helpers and blocks are local folders.
+async function consumer({ declareUi = true } = {}) {
   const root = await mkdtemp(join(tmpdir(), 'tc96-cli-'))
-  await mkdir(join(root, 'src/ui'), { recursive: true })
+  const ui = join(root, 'node_modules/@tc96/ui')
+  await mkdir(ui, { recursive: true })
   await writeFile(
-    join(root, 'src/ui/button.ts'),
-    'export function Button(props: { variant: "outline" }) { return props }',
+    join(ui, 'package.json'),
+    JSON.stringify({
+      name: '@tc96/ui',
+      version: '0.1.0',
+      exports: { './web': { types: './web.d.ts', default: './web.js' } },
+    }),
   )
+  await writeFile(
+    join(ui, 'web.d.ts'),
+    'export declare function Button(props: { variant: "outline" }): unknown\nexport declare function Checklist(): unknown\n',
+  )
+  await writeFile(join(ui, 'web.js'), '')
+  await writeFile(
+    join(root, 'package.json'),
+    JSON.stringify({
+      name: 'consumer',
+      dependencies: declareUi ? { '@tc96/ui': '0.1.0' } : {},
+    }),
+  )
+  await mkdir(join(root, 'src'), { recursive: true })
+  await writeFile(join(root, 'src/styles.css'), stylesheet)
   await writeFile(
     join(root, 'components.json'),
     JSON.stringify({
-      aliases: { ui: '@consumer/ui', utils: '@consumer/utils' },
+      tailwind: { css: 'src/styles.css' },
+      aliases: {
+        ui: '@tc96/ui/web',
+        patterns: '@tc96/ui/web',
+        utils: '@consumer/utils',
+        helpers: '@consumer/helpers',
+        blocks: '@consumer/blocks',
+      },
     }),
   )
   await writeFile(
@@ -51,10 +74,9 @@ async function consumer() {
         moduleResolution: 'Bundler',
         strict: true,
         paths: {
-          '@consumer/ui/*': ['./src/ui/*'],
           '@consumer/utils/*': ['./src/utils/*'],
           '@consumer/helpers/*': ['./src/helpers/*'],
-          '@consumer/patterns/*': ['./src/patterns/*'],
+          '@consumer/blocks/*': ['./src/blocks/*'],
         },
       },
     }),
@@ -62,352 +84,256 @@ async function consumer() {
   return root
 }
 
-function add(root: string, ...flags: string[]) {
+function add(root: string, registry: string, ...args: string[]) {
   return spawnSync(
     process.execPath,
     [
       join(import.meta.dir, 'cli.ts'),
       'add',
-      'checklist',
+      ...args,
       '--cwd',
       root,
       '--registry-dir',
-      registryDirectory,
-      ...flags,
+      registry,
     ],
     { encoding: 'utf8' },
   )
 }
 
-test.each([[[]], [['--dry-run']]])(
-  'stops before installing when the patterns are incompatible (%p)',
-  async (flags) => {
-    const root = await consumer()
-    try {
-      const result = add(root, ...flags)
+const install = (root: string, ...flags: string[]) =>
+  add(root, installRegistryDirectory, block, ...flags)
+
+async function withConsumer(
+  run: (root: string) => Promise<void>,
+  options?: { declareUi?: boolean },
+) {
+  const root = await consumer(options)
+  try {
+    await run(root)
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+}
+
+test.each([
+  ['checklist', 'pattern', 'Checklist', '@tc96/ui/web/patterns/checklist'],
+  ['button', 'ui component', 'Button', '@tc96/ui/web/primitives/button'],
+  ['view', 'pattern', 'Collection', '@tc96/ui/web/patterns/collection'],
+])(
+  'refuses %s, which @tc96/ui publishes, and names the import',
+  async (name, kind, example, subpath) =>
+    withConsumer(async (root) => {
+      const result = add(root, installRegistryDirectory, block, name)
       expect(result.status).toBe(1)
-      expect(result.stdout).toContain('Compatibility: incompatible')
-      expect(result.stderr).toContain('--force')
-      expect(existsSync(join(root, 'src/patterns'))).toBe(false)
-    } finally {
-      await rm(root, { recursive: true, force: true })
-    }
-  },
-)
-
-test('--force goes past an incompatible check', async () => {
-  const root = await consumer()
-  try {
-    const result = add(root, '--dry-run', '--force')
-    expect(result.stdout).toContain('Compatibility: incompatible')
-    expect(result.stderr).toContain('installing anyway')
-    expect(result.stderr).not.toContain('nothing was installed')
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
-
-test('a dry run lists pending dependencies once instead of one error per import', async () => {
-  const root = await consumer()
-  try {
-    await writeFile(
-      join(root, 'src/ui/button.ts'),
-      'export function Button(props: { variant: string }) { return props }',
-    )
-    const result = spawnSync(
-      process.execPath,
-      [
-        join(import.meta.dir, 'cli.ts'),
-        'add',
-        'checklist',
-        '--cwd',
-        root,
-        '--registry-dir',
-        pendingRegistryDirectory,
-        '--dry-run',
-      ],
-      { encoding: 'utf8' },
-    )
-    expect(result.stdout).toContain('Compatibility: inconclusive')
-    expect(result.stdout).toContain('1 dependencies are not installed yet')
-    expect(result.stdout).toContain('absent-package')
-    expect(result.stdout).not.toContain('TS2882')
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
-
-const installRegistryDirectory = join(
-  import.meta.dir,
-  '..',
-  'fixtures',
-  'cli-install',
-)
-const stylesheet = ':root {\n  --destructive-foreground: red;\n}\n'
-
-async function installConsumer() {
-  const root = await consumer()
-  const tsconfig = JSON.parse(
-    await readFile(join(root, 'tsconfig.json'), 'utf8'),
-  )
-  tsconfig.compilerOptions.jsx = 'react-jsx'
-  await writeFile(join(root, 'tsconfig.json'), JSON.stringify(tsconfig))
-  await rm(join(root, 'src/ui/button.ts'))
-  await writeFile(
-    join(root, 'src/ui/button.tsx'),
-    'export function Button(props: { variant: "outline" }) { return props }\n',
-  )
-  await writeFile(join(root, 'src/styles.css'), stylesheet)
-  await writeFile(
-    join(root, 'components.json'),
-    JSON.stringify({
-      tailwind: { css: 'src/styles.css' },
-      aliases: { ui: '@consumer/ui', utils: '@consumer/utils' },
+      expect(result.stderr).toContain(
+        `${name} is a ${kind} published in @tc96/ui; tc96 add installs only blocks and themes.\nAdd the package: bun add @tc96/ui\nThen import it: import { ${example} } from '@tc96/ui/web' (or from '${subpath}').`,
+      )
+      expect(existsSync(join(root, 'src/blocks'))).toBe(false)
     }),
-  )
-  return root
-}
+)
 
-function install(root: string, ...flags: string[]) {
-  return installItem(root, 'checklist', ...flags)
-}
+test('refuses an unknown item', async () =>
+  withConsumer(async (root) => {
+    const result = add(root, installRegistryDirectory, 'nothing')
+    expect(result.status).toBe(1)
+    expect(result.stderr).toContain('Unknown block: nothing')
+  }))
 
-function installItem(root: string, name: string, ...flags: string[]) {
-  return spawnSync(
-    process.execPath,
-    [
-      join(import.meta.dir, 'cli.ts'),
-      'add',
-      name,
-      '--cwd',
-      root,
-      '--registry-dir',
-      installRegistryDirectory,
-      ...flags,
-    ],
-    { encoding: 'utf8' },
-  )
-}
-
-test('installs the patterns and the missing ui components, leaving the CSS and components.json alone', async () => {
-  const root = await installConsumer()
-  try {
+test('installs a block with its imports of ui and patterns rewritten to @tc96/ui/web, leaving the CSS and components.json alone', async () =>
+  withConsumer(async (root) => {
     const components = await readFile(join(root, 'components.json'), 'utf8')
     const result = install(root)
     expect(result.stderr).not.toContain('Error')
     expect(result.status).toBe(0)
-    expect(await readFile(join(root, 'src/ui/badge.tsx'), 'utf8')).toBe(
-      'import { Button } from "@consumer/ui/button"\nexport const badge = Button({ variant: "outline" })\n',
+    expect(await readFile(join(root, blockFile), 'utf8')).toBe(
+      'import { Button } from "@tc96/ui/web"\nimport { Checklist } from "@tc96/ui/web"\nimport { initials } from "@consumer/helpers/initials"\nexport const AppShellCollapsibleSidebar = [Button({ variant: "outline" }), Checklist(), initials("Ana Lima")]\n',
     )
-    expect(
-      await readFile(join(root, 'src/patterns/checklist/proof.ts'), 'utf8'),
-    ).toBe(
-      'import { badge } from "@consumer/ui/badge"\nexport const proof = badge\n',
-    )
-    expect(
-      await readFile(join(root, 'src/patterns/index.ts'), 'utf8'),
-    ).toContain("export * from './checklist/proof'")
+    expect(existsSync(join(root, 'src/helpers/initials.ts'))).toBe(true)
+    expect(existsSync(join(root, 'src/patterns'))).toBe(false)
     expect(result.stdout).toContain('Compatibility: compatible')
     expect(result.stdout).toContain(
-      'Missing ui components, installed from this package: badge.',
+      'Installed TypeScript compatibility: compatible.',
     )
-    expect(result.stderr).toContain(':root {\n  --info: blue;\n}')
-    expect(result.stderr).toContain('.dark {\n  --info: navy;\n}')
-    expect(result.stderr).not.toContain('--destructive-foreground')
+    expect(result.stdout).toContain(
+      'They import ui components and patterns from @tc96/ui/web.',
+    )
     expect(await readFile(join(root, 'src/styles.css'), 'utf8')).toBe(
       stylesheet,
     )
     expect(await readFile(join(root, 'components.json'), 'utf8')).toBe(
       components,
     )
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
+  }))
 
-test('preserves an existing file that differs and keeps installed components', async () => {
-  const root = await installConsumer()
-  const proof = join(root, 'src/patterns/checklist/proof.ts')
-  try {
-    expect(install(root).status).toBe(0)
-    await writeFile(proof, 'export const proof = "mine"\n')
-    const result = install(root, '--yes')
+test('adds @tc96/ui to the dependencies when the consumer does not declare it', async () =>
+  withConsumer(
+    async (root) => {
+      const result = install(root, '--dry-run')
+      expect(result.status).toBe(0)
+      expect(result.stdout).toContain(`create: ${blockFile}`)
+      expect(result.stdout).toContain(
+        'Dependencies to install: npm install @tc96/ui',
+      )
+      expect(existsSync(join(root, 'src/blocks'))).toBe(false)
+    },
+    { declareUi: false },
+  ))
+
+test('leaves @tc96/ui alone when the workspace provides it', async () =>
+  withConsumer(async (root) => {
+    await writeFile(
+      join(root, 'package.json'),
+      JSON.stringify({
+        name: 'consumer',
+        dependencies: { '@tc96/ui': 'workspace:*' },
+      }),
+    )
+    const result = install(root, '--dry-run')
     expect(result.status).toBe(0)
-    expect(result.stdout).toContain(
-      'Preserved 1 existing files that differ from the registry:\n  src/patterns/checklist/proof.ts',
-    )
-    expect(result.stdout).toContain(
-      'Every ui component the patterns use is already installed',
-    )
-    expect(await readFile(proof, 'utf8')).toBe('export const proof = "mine"\n')
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
-
-test('stops without a terminal when an existing file differs', async () => {
-  const root = await installConsumer()
-  const proof = join(root, 'src/patterns/checklist/proof.ts')
-  try {
-    expect(install(root).status).toBe(0)
-    await writeFile(proof, 'export const proof = "mine"\n')
-    const result = install(root)
-    expect(result.status).not.toBe(0)
-    expect(result.stderr).toContain(
-      '1 existing files differ from the registry and there is no terminal to ask:\n  src/patterns/checklist/proof.ts',
-    )
-    expect(await readFile(proof, 'utf8')).toBe('export const proof = "mine"\n')
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
-
-test('--overwrite replaces an existing file that differs', async () => {
-  const root = await installConsumer()
-  const proof = join(root, 'src/patterns/checklist/proof.ts')
-  try {
-    expect(install(root).status).toBe(0)
-    const original = await readFile(proof, 'utf8')
-    await writeFile(proof, 'export const proof = "mine"\n')
-    const result = install(root, '--overwrite')
-    expect(result.status).toBe(0)
-    expect(await readFile(proof, 'utf8')).toBe(original)
-    expect(install(root, '--overwrite', '--yes').status).not.toBe(0)
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
-
-test('a dry run lists the plan and the diff without writing', async () => {
-  const root = await installConsumer()
-  const proof = join(root, 'src/patterns/checklist/proof.ts')
-  try {
-    await mkdir(join(root, 'src/patterns/checklist'), { recursive: true })
-    await writeFile(proof, 'export const proof = "mine"\n')
-    const result = install(root, '--dry-run', '--diff')
-    expect(result.status).toBe(0)
-    expect(result.stdout).toContain('create: src/ui/badge.tsx')
-    expect(result.stdout).toContain(
-      'exists and differs, preserved unless you approve: src/patterns/checklist/proof.ts',
-    )
-    expect(result.stdout).toContain('-export const proof = "mine"')
-    expect(result.stdout).toContain('+export const proof = badge')
     expect(result.stdout).toContain(
       'Every npm dependency is already installed.',
     )
-    expect(existsSync(join(root, 'src/ui/badge.tsx'))).toBe(false)
-    expect(await readFile(proof, 'utf8')).toBe('export const proof = "mine"\n')
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
+  }))
 
-test('a block needs the blocks path, which patterns alone do not', async () => {
-  const root = await installConsumer()
-  try {
-    const result = installItem(root, 'app-shell-collapsible-sidebar')
-    expect(result.status).not.toBe(0)
-    expect(result.stderr).toContain('"@consumer/blocks/*": ["./src/blocks/*"]')
+test.each([[[]], [['--dry-run']]])(
+  'stops before installing when the block does not type-check against @tc96/ui (%p)',
+  async (flags) =>
+    withConsumer(async (root) => {
+      const result = add(root, fixture('cli-incompatible'), block, ...flags)
+      expect(result.status).toBe(1)
+      expect(result.stdout).toContain('Compatibility: incompatible')
+      expect(result.stderr).toContain('--force')
+      expect(existsSync(join(root, 'src/blocks'))).toBe(false)
+    }),
+)
+
+test('--force goes past an incompatible check', async () =>
+  withConsumer(async (root) => {
+    const result = add(
+      root,
+      fixture('cli-incompatible'),
+      block,
+      '--dry-run',
+      '--force',
+    )
+    expect(result.stdout).toContain('Compatibility: incompatible')
+    expect(result.stderr).toContain('installing anyway')
+    expect(result.stderr).not.toContain('nothing was installed')
+  }))
+
+test('a dry run lists pending dependencies once instead of one error per import', async () =>
+  withConsumer(async (root) => {
+    const result = add(root, fixture('cli-pending'), block, '--dry-run')
+    expect(result.stdout).toContain('Compatibility: inconclusive')
+    expect(result.stdout).toContain('1 dependencies are not installed yet')
+    expect(result.stdout).toContain('absent-package')
+    expect(result.stdout).not.toContain('TS2882')
+  }))
+
+test('preserves an existing file that differs with --yes', async () =>
+  withConsumer(async (root) => {
+    const file = join(root, blockFile)
     expect(install(root).status).toBe(0)
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
-
-test('installs a block with the COSS hook its components need', async () => {
-  const root = await installConsumer()
-  try {
-    const tsconfig = JSON.parse(
-      await readFile(join(root, 'tsconfig.json'), 'utf8'),
-    )
-    tsconfig.compilerOptions.paths['@consumer/blocks/*'] = ['./src/blocks/*']
-    await writeFile(join(root, 'tsconfig.json'), JSON.stringify(tsconfig))
-    const result = installItem(root, 'app-shell-collapsible-sidebar')
-    expect(result.stderr).not.toContain('Error')
-    expect(result.status).toBe(0)
-    expect(
-      await readFile(join(root, 'src/ui/hooks/use-media-query.ts'), 'utf8'),
-    ).toBe('export function useMediaQuery() {\n  return true\n}\n')
-    expect(await readFile(join(root, 'src/ui/sidebar.tsx'), 'utf8')).toBe(
-      'import { useMediaQuery } from "@consumer/ui/hooks/use-media-query"\nexport const sidebar = useMediaQuery\n',
-    )
-    expect(
-      await readFile(
-        join(root, 'src/blocks/shell/app-shell-collapsible-sidebar/index.ts'),
-        'utf8',
-      ),
-    ).toBe(
-      'import { sidebar } from "@consumer/ui/sidebar"\nexport const AppShellCollapsibleSidebar = sidebar\n',
-    )
-    expect(existsSync(join(root, 'src/patterns/index.ts'))).toBe(false)
-    const again = installItem(root, 'app-shell-collapsible-sidebar')
-    expect(again.status).toBe(0)
-    expect(again.stdout).toContain(
-      'Every ui component the patterns use is already installed',
-    )
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
-
-test('installs a multi-file ui item under its folder with its npm dependency', async () => {
-  const root = await installConsumer()
-  try {
-    const result = installItem(root, 'chat-assistant', '--dry-run')
-    expect(result.stderr).not.toContain('Error')
-    expect(result.status).toBe(0)
-    for (const file of [
-      'chat/chat-bubble.tsx',
-      'chat/hooks/use-chat-scroll.ts',
-      'chat/lib/split-chat-message-preview.ts',
-    ])
-      expect(result.stdout).toContain(`create: src/ui/${file}`)
-    expect(result.stdout).toContain('Missing ui components')
-    expect(result.stdout).toContain('motion@14.0.0')
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
-
-test('a folder named after a multi-file ui item counts as installed', async () => {
-  const root = await installConsumer()
-  try {
-    await mkdir(join(root, 'src/ui/chat'), { recursive: true })
-    const result = installItem(root, 'chat-assistant', '--dry-run')
+    await writeFile(file, 'export const AppShellCollapsibleSidebar = 1\n')
+    const result = install(root, '--yes')
     expect(result.status).toBe(0)
     expect(result.stdout).toContain(
-      'Every ui component the patterns use is already installed',
+      `Preserved 1 existing files that differ from the registry:\n  ${blockFile}`,
     )
-    expect(result.stdout).not.toContain('create: src/ui/chat/')
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
+    expect(await readFile(file, 'utf8')).toBe(
+      'export const AppShellCollapsibleSidebar = 1\n',
+    )
+  }))
 
-async function addPath(root: string, alias: string, directory: string) {
+test('stops without a terminal when an existing file differs', async () =>
+  withConsumer(async (root) => {
+    const file = join(root, blockFile)
+    expect(install(root).status).toBe(0)
+    await writeFile(file, 'export const AppShellCollapsibleSidebar = 1\n')
+    const result = install(root)
+    expect(result.status).not.toBe(0)
+    expect(result.stderr).toContain(
+      `1 existing files differ from the registry and there is no terminal to ask:\n  ${blockFile}`,
+    )
+  }))
+
+test('--overwrite replaces an existing file that differs', async () =>
+  withConsumer(async (root) => {
+    const file = join(root, blockFile)
+    expect(install(root).status).toBe(0)
+    const original = await readFile(file, 'utf8')
+    await writeFile(file, 'export const AppShellCollapsibleSidebar = 1\n')
+    expect(install(root, '--overwrite').status).toBe(0)
+    expect(await readFile(file, 'utf8')).toBe(original)
+    expect(install(root, '--overwrite', '--yes').status).not.toBe(0)
+  }))
+
+test('a dry run with --diff and --view lists the plan and the changes without writing', async () =>
+  withConsumer(async (root) => {
+    const file = join(root, blockFile)
+    await mkdir(join(file, '..'), { recursive: true })
+    await writeFile(file, 'export const AppShellCollapsibleSidebar = 1\n')
+    const result = install(root, '--dry-run', '--diff', '--view')
+    expect(result.status).toBe(0)
+    expect(result.stdout).toContain('create: src/helpers/initials.ts')
+    expect(result.stdout).toContain(
+      `exists and differs, preserved unless you approve: ${blockFile}`,
+    )
+    expect(result.stdout).toContain(
+      '-export const AppShellCollapsibleSidebar = 1',
+    )
+    expect(result.stdout).toContain('+import { Button } from "@tc96/ui/web"')
+    expect(result.stdout).toContain('--- src/helpers/initials.ts')
+    expect(existsSync(join(root, 'src/helpers/initials.ts'))).toBe(false)
+  }))
+
+async function legacyBlocksConsumer(aliases: Record<string, string>) {
+  const root = await consumer()
+  await writeFile(
+    join(root, 'components.json'),
+    JSON.stringify({
+      tailwind: { css: 'src/styles.css' },
+      aliases: { ui: '@consumer/ui', utils: '@consumer/utils', ...aliases },
+    }),
+  )
+  return root
+}
+
+async function setPaths(root: string, paths: Record<string, string>) {
   const tsconfig = JSON.parse(
     await readFile(join(root, 'tsconfig.json'), 'utf8'),
   )
-  tsconfig.compilerOptions.paths[`${alias}/*`] = [`./${directory}/*`]
+  tsconfig.compilerOptions.paths = Object.fromEntries(
+    Object.entries(paths).map(([alias, directory]) => [
+      `${alias}/*`,
+      [`./${directory}/*`],
+    ]),
+  )
   await writeFile(join(root, 'tsconfig.json'), JSON.stringify(tsconfig))
 }
 
-test('installs a block under aliases.templates with a deprecation warning', async () => {
-  const root = await installConsumer()
+test('a block needs a blocks path and suggests one', async () => {
+  const root = await legacyBlocksConsumer({})
   try {
-    await writeFile(
-      join(root, 'components.json'),
-      JSON.stringify({
-        tailwind: { css: 'src/styles.css' },
-        aliases: {
-          ui: '@consumer/ui',
-          utils: '@consumer/utils',
-          templates: '@consumer/shells',
-        },
-      }),
+    await setPaths(root, { '@consumer/helpers': 'src/helpers' })
+    const result = install(root)
+    expect(result.status).not.toBe(0)
+    expect(result.stderr).toContain(
+      '"@consumer/blocks/*": ["./packages/blocks/src/*"]',
     )
-    await addPath(root, '@consumer/shells', 'src/shells')
-    const result = installItem(root, 'app-shell-collapsible-sidebar')
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+test('installs a block under aliases.templates with a deprecation warning', async () => {
+  const root = await legacyBlocksConsumer({ templates: '@consumer/shells' })
+  try {
+    await setPaths(root, {
+      '@consumer/helpers': 'src/helpers',
+      '@consumer/shells': 'src/shells',
+    })
+    const result = install(root)
     expect(result.status).toBe(0)
     expect(result.stderr).toContain(
       'components.json aliases.templates is deprecated; rename it to aliases.blocks.',
@@ -423,109 +349,25 @@ test('installs a block under aliases.templates with a deprecation warning', asyn
 })
 
 test('writes a block to the templates path of a tsconfig that was not renamed', async () => {
-  const root = await installConsumer()
+  const root = await legacyBlocksConsumer({})
   try {
-    await addPath(root, '@consumer/templates', 'src/templates')
-    const result = installItem(root, 'app-shell-collapsible-sidebar')
+    await setPaths(root, {
+      '@consumer/helpers': 'src/helpers',
+      '@consumer/templates': 'src/templates',
+    })
+    const result = install(root)
     expect(result.status).toBe(0)
     expect(result.stderr).toContain(
       'tsconfig.json paths has "@consumer/templates/*" but no "@consumer/blocks/*"',
     )
     expect(
-      await readFile(
+      existsSync(
         join(
           root,
           'src/templates/shell/app-shell-collapsible-sidebar/index.ts',
         ),
-        'utf8',
       ),
-    ).toBe(
-      'import { sidebar } from "@consumer/ui/sidebar"\nexport const AppShellCollapsibleSidebar = sidebar\n',
-    )
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
-
-const breakingRegistryDirectory = join(
-  import.meta.dir,
-  '..',
-  'fixtures',
-  'cli-breaking',
-)
-
-async function blocksConsumer() {
-  const root = await installConsumer()
-  await addPath(root, '@consumer/blocks', 'src/blocks')
-  await mkdir(join(root, 'src/patterns/checklist'), { recursive: true })
-  await writeFile(
-    join(root, 'src/patterns/checklist/proof.ts'),
-    'export const proof = 1\n',
-  )
-  await mkdir(join(root, 'src/blocks'), { recursive: true })
-  await writeFile(
-    join(root, 'src/blocks/uses-proof.ts'),
-    "import { proof } from '@consumer/patterns/checklist/proof'\nexport const value = proof\n",
-  )
-  return root
-}
-
-test('updating a pattern stops when an installed block uses what it removes', async () => {
-  const root = await blocksConsumer()
-  try {
-    const result = spawnSync(
-      process.execPath,
-      [
-        join(import.meta.dir, 'cli.ts'),
-        'add',
-        'checklist',
-        '--cwd',
-        root,
-        '--registry-dir',
-        breakingRegistryDirectory,
-        '--dry-run',
-      ],
-      { encoding: 'utf8' },
-    )
-    expect(result.status).toBe(1)
-    expect(result.stdout).toContain(
-      'Checking 1 installed block files against the updated patterns.',
-    )
-    expect(result.stdout).toContain('Compatibility: incompatible')
-    expect(result.stdout).toContain('uses-proof.ts')
-    expect(result.stderr).toContain('--force')
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
-
-test('a type error an installed block already had does not stop an update', async () => {
-  const root = await blocksConsumer()
-  try {
-    await writeFile(
-      join(root, 'src/blocks/broken.ts'),
-      'export const broken: string = 1\n',
-    )
-    const result = install(root, '--yes')
-    expect(result.status).toBe(0)
-    expect(result.stdout).toContain(
-      'Checking 2 installed block files against the updated patterns.',
-    )
-    expect(result.stdout).toContain('Compatibility: compatible')
-    expect(result.stdout).toContain(
-      'Installed TypeScript compatibility: compatible.',
-    )
-  } finally {
-    await rm(root, { recursive: true, force: true })
-  }
-})
-
-test('updating a pattern with no blocks directory checks only the pattern', async () => {
-  const root = await installConsumer()
-  try {
-    const result = install(root)
-    expect(result.status).toBe(0)
-    expect(result.stdout).not.toContain('installed block files')
+    ).toBe(true)
   } finally {
     await rm(root, { recursive: true, force: true })
   }
@@ -609,15 +451,17 @@ test('--prompt prints a block prompt with the consumer aliases and writes nothin
   }
 })
 
-test('--prompt refuses patterns, unknown items, items without a prompt and write options', async () => {
+test('--prompt refuses published items, unknown items, items without a prompt and write options', async () => {
   const root = await consumer()
   const directory = await promptRegistry()
   try {
-    expect(prompt(root, directory, 'checklist').stderr).toContain(
-      'checklist is a pattern: tc96 add checklist writes its ASSEMBLY.md next to it.',
+    expect(
+      prompt(root, installRegistryDirectory, 'checklist').stderr,
+    ).toContain(
+      'checklist is a pattern published in @tc96/ui; tc96 add installs only blocks and themes.',
     )
     expect(prompt(root, directory, 'nothing').stderr).toContain(
-      'Unknown pattern or block: nothing',
+      'Unknown block: nothing',
     )
     expect(prompt(root, directory, 'login-6').stderr).toContain(
       'login-6 has no assembly prompt in this registry.',

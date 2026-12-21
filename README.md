@@ -2,7 +2,7 @@
 
 # @tc96/ui
 
-UI components, React patterns and page blocks without business rules, installed as source into your monorepo by the `tc96` CLI
+UI components and React patterns as an npm package, page blocks and themes installed as source by the `tc96` CLI, all without business rules
 
 [![npm version](https://img.shields.io/npm/v/@tc96/cli?style=flat&colorA=18181B&colorB=0EA5E9)](https://www.npmjs.com/package/@tc96/cli)
 [![npm downloads](https://img.shields.io/npm/dm/@tc96/cli?style=flat&colorA=18181B&colorB=0EA5E9)](https://www.npmjs.com/package/@tc96/cli)
@@ -21,79 +21,95 @@ UI components, React patterns and page blocks without business rules, installed 
 
 ## What it is
 
-tc96 ui is a catalog of interface code for product applications: tables, kanban boards, record dialogs, settings screens, sign in pages, dashboards. You do not add it as a dependency. The `tc96` CLI copies the source of what you ask for into your own `@tc96/ui` package, and from then on the code is yours to read and change.
+tc96 ui is a catalog of interface code for product applications: tables, kanban boards, record dialogs, settings screens, sign in pages, dashboards. The ui components and the patterns are an npm package, `@tc96/ui`. The blocks and the themes are installed as source by the `tc96` CLI, and from then on that code is yours to read and change.
 
 The catalog has three layers, and each one only uses the ones below it:
 
 | Layer | What it is | How you use it |
 | --- | --- | --- |
-| **ui** | Single components built on [Base UI](https://base-ui.com), from [COSS](https://coss.com/ui): `Button`, `Menu`, `Dialog`, `Sidebar`, plus `Text` and `IconFrame` | Imported and configured by props |
-| **patterns** | Two or more components joined behind one API that serves more than one case: `collection`, `record-dialog`, `properties` | Imported and configured by props |
-| **blocks** | A part of a page, or a whole page, with realistic content: an application shell, a login page, a finance table | Installed, then edited |
+| **ui** | Single components built on [Base UI](https://base-ui.com), from [COSS](https://coss.com/ui): `Button`, `Menu`, `Dialog`, `Sidebar`, plus `Text` and `IconFrame` | `bun add @tc96/ui`, then import and configure by props |
+| **patterns** | Two or more components joined behind one API that serves more than one case: `collection`, `record-dialog`, `properties` | `bun add @tc96/ui`, then import and configure by props |
+| **blocks** | A part of a page, or a whole page, with realistic content: an application shell, a login page, a finance table | Installed with `tc96 add`, then edited |
 
 ## Why
 
-- **Source, not a dependency.** There is no runtime package to upgrade and no API you cannot change. The CLI writes files; you own them.
+- **A package for the base, source for the page.** ui components and patterns come from `@tc96/ui` and are updated with a version bump. Blocks and themes are copied into your repository, so you own and edit them.
 - **No business rules.** Every piece is controlled: your app passes prepared data and handles the events. Nothing fetches, filters, sorts, persists or keeps a session.
-- **No theme imposed.** Patterns and blocks ship no CSS and no tokens, only layout classes on top of your components. A theme is a separate, optional install.
-- **Your components are reused.** If you already have a `Button`, the CLI keeps yours, customizations included, and only installs the components you lack.
-- **Checked before it writes.** The CLI type-checks what it is about to install against your own components and stops when they do not fit.
-- **Ready for coding agents.** Every installed pattern comes with an `ASSEMBLY.md` that says which part goes inside which, with a working reference.
+- **No theme imposed.** `@tc96/ui` ships default tokens you can replace, and blocks ship no CSS, only layout classes. A theme is a separate, optional install.
+- **Checked before it writes.** The CLI type-checks a block against the package and your own helpers, and stops when they do not fit.
+- **Ready for coding agents.** `tc96 add <block> --prompt` prints an assembly prompt that says what the block mounts and which props carry your logic.
 
 ## Documentation
 
 | Guide | What it covers |
 | --- | --- |
 | [CLI](https://github.com/gblsmlo/tc96-ui/blob/main/docs/cli.md) | Every command and option, what the CLI changes in your repository, themes and updating |
-| [Consumers](https://github.com/gblsmlo/tc96-ui/blob/main/docs/consumers.md) | The layout your monorepo needs, `components.json`, installing elsewhere, and the full list of patterns and blocks |
-| [Install with an AI agent](https://github.com/gblsmlo/tc96-ui/blob/main/docs/install-with-ai-agent.md) | Prompts to paste into a coding agent, for patterns, blocks and themes |
+| [Consumers](https://github.com/gblsmlo/tc96-ui/blob/main/docs/consumers.md) | The layout your monorepo needs, `components.json`, installing elsewhere, and the full list of blocks |
+| [Migrate to the package](https://github.com/gblsmlo/tc96-ui/blob/main/docs/migrate-to-package.md) | For a repository with ui components or patterns copied by an older `tc96 add`: swap the imports and delete the copies |
+| [Install with an AI agent](https://github.com/gblsmlo/tc96-ui/blob/main/docs/install-with-ai-agent.md) | Prompts to paste into a coding agent, for the package, blocks and themes |
 
 ## Requirements
 
 - React 19, TypeScript and Tailwind CSS 4
-- A monorepo with a `components.json` at its root. The default is the tc96-mono layout: `packages/ui` as `@tc96/ui` and `packages/utils` as `@tc96/utils`
+- `@tc96/ui` and its peers `react`, `react-dom` and `@base-ui/react`
+- To install blocks: a monorepo with a `components.json` at its root. The default is the tc96-mono layout: `packages/core` as `@tc96/core`, `packages/blocks` as `@tc96/blocks` and `packages/utils` as `@tc96/utils`
 - Node 22 or newer to run the CLI. Bun is not required
 
 ## Quick start
 
-**1. Prepare the repository once, at its root.**
+**1. Add the package.**
+
+```bash
+bun add @tc96/ui
+```
+
+Bun and npm 7 or newer install the peer dependencies too. In the app stylesheet, with Tailwind v4:
+
+```css
+@import "tailwindcss";
+@import "@tc96/ui/web/theme.css";
+@import "@tc96/ui/tokens.css";
+```
+
+Without Tailwind, `import '@tc96/ui/web/styles.css'`.
+
+**2. Import what you need.**
+
+```tsx
+import { Button, CollectionLayoutOutlet, TextProperty } from '@tc96/ui/web'
+```
+
+Each item also has its own entry, such as `@tc96/ui/web/primitives/button` or `@tc96/ui/web/patterns/collection`.
+
+**3. To use blocks, prepare the repository once, at its root.**
 
 ```bash
 npx @tc96/cli init
 ```
 
-`init` writes `components.json` with every layer in `packages/ui/src` and adds the exports that `packages/ui/package.json` lacks. It keeps a `components.json` that already exists.
+`init` writes `components.json` with `ui`, `components` and `patterns` pointing at `@tc96/ui/web`, and creates `packages/core` and `packages/blocks`. It keeps a `components.json` that already exists.
 
-**2. Preview what an install would change.**
-
-```bash
-npx @tc96/cli add collection properties --dry-run
-```
-
-**3. Install.**
+**4. Preview, then install a block.**
 
 ```bash
-npx @tc96/cli add collection properties
+npx @tc96/cli add login-1 --dry-run
+npx @tc96/cli add login-1
 ```
 
-**4. Import from your own package.**
+The CLI rewrites the block's imports of the ui and patterns layers to `@tc96/ui/web` and adds `@tc96/ui` to the dependencies of the package that holds your blocks.
 
-```tsx
-import { CollectionLayoutOutlet, TextProperty } from '@tc96/patterns'
-```
-
-If the repository blocks `npx`, use `bunx @tc96/cli ...` or `pnpm dlx @tc96/cli ...`. The [CLI guide](https://github.com/gblsmlo/tc96-ui/blob/main/docs/cli.md) has every option.
+If the repository blocks `npx`, use `bunx @tc96/cli ...` or `pnpm dlx @tc96/cli ...`. The [CLI guide](https://github.com/gblsmlo/tc96-ui/blob/main/docs/cli.md) has every option. `tc96 add` refuses a pattern or a ui component and prints how to import it from the package.
 
 ## Catalog
 
-`npx @tc96/cli --help` lists every item of the version you run. The [Consumers guide](https://github.com/gblsmlo/tc96-ui/blob/main/docs/consumers.md) describes each one.
+`npx @tc96/cli --help` lists every block and theme of the version you run. The [Consumers guide](https://github.com/gblsmlo/tc96-ui/blob/main/docs/consumers.md) describes each block.
 
-| Layer | Count | Examples |
-| --- | --- | --- |
-| Patterns | 23 | `collection`, `properties`, `editable`, `record-dialog`, `record-preview`, `rich-text-editor`, `wizard`, `widgets` |
-| Blocks | 184 | Application shells, 21 auth pages, 30 settings screens, dashboards, navbars, record dialogs and previews, flow editors, and one data block per domain (`crm`, `finance`, `legal` and ten more) |
-| ui components | 74 | Installed on demand when a pattern or block needs them |
-| Themes | 47 | `twincan` (the tc96 theme), `claude`, `vercel`, `supabase`, `catppuccin` |
+| Layer | Count | Where it comes from | Examples |
+| --- | --- | --- | --- |
+| Patterns | 23 | `@tc96/ui` | `collection`, `properties`, `editable`, `record-dialog`, `record-preview`, `rich-text-editor`, `wizard`, `widgets` |
+| ui components | 74 | `@tc96/ui` | `Button`, `Dialog`, `Menu`, `Sidebar`, `Text`, `IconFrame` |
+| Blocks | 184 | `tc96 add` | Application shells, 21 auth pages, 30 settings screens, dashboards, navbars, record dialogs and previews, flow editors, and one data block per domain (`crm`, `finance`, `legal` and ten more) |
+| Themes | 47 | `tc96 add --theme` | `twincan` (the tc96 theme), `claude`, `vercel`, `supabase`, `catppuccin` |
 
 A block is imported from its own folder:
 
@@ -113,11 +129,14 @@ npx @tc96/cli add --theme claude
 
 ## Updating
 
-There is no package to update. Compare what you installed with the current version and apply what you want:
+- ui components and patterns: bump the `@tc96/ui` version.
+- Blocks: there is no package to update. Compare what you installed with the current version and apply what you want:
 
 ```bash
-npx @tc96/cli add collection --diff
+npx @tc96/cli add login-1 --diff
 ```
+
+Coming from copies installed by an older `tc96 add`? See [Migrate to the package](https://github.com/gblsmlo/tc96-ui/blob/main/docs/migrate-to-package.md).
 
 ## Development
 
@@ -157,7 +176,7 @@ scripts/       the checks, the scoped test runner and the consumer tests
 .specs/        specs and architecture decision records (ADRs)
 ```
 
-Two packages are published. `bun run build` writes `@tc96/cli` to `dist/cli` with the whole registry inside, so the CLI needs no hosting; `bun run ui:build` writes `@tc96/ui` to `dist/ui`.
+Two packages are published. `bun run build` writes `@tc96/cli` to `dist/cli` with the block and theme registry inside, so the CLI needs no hosting; `bun run ui:build` writes `@tc96/ui` to `dist/ui`.
 
 ### Architecture
 
@@ -221,7 +240,7 @@ bun run release:check         # the full gate plus consumer installs, SSR, bench
 
 - **Behavior a user sees** (clicks, menus, visibility, callbacks) is tested by a story `play`, in a real browser, and accessibility violations found by axe fail the run.
 - **Code that renders nothing** (pure functions, `core.ts`, `lib/`) is tested with `bun test`, next to the file it covers.
-- **The install itself** is tested end to end: `test:consumer:registry` and `test:consumer:ssr` pack the CLI and install into a copy of `apps/example`. Both need `bun run build` first.
+- **The install itself** is tested end to end: `test:consumer:registry` and `test:consumer:ssr` pack the CLI and `@tc96/ui` and install into a copy of `apps/example`. Both need `bun run build` first.
 
 While working on one pattern, run its scope instead of the whole suite:
 

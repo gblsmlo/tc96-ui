@@ -8,13 +8,15 @@ import {
   type PromptSource,
   rewriteRepoImports,
   rewriteRepoSpecifier,
+  uiPackage,
+  webEntry,
 } from './manifest'
 
 export const assemblyRules = [
   'Controlled: data comes through props; no fetch, filter, sort or persistence.',
   'No CSS, tokens or theme; layout classes only, merged with cn.',
-  'Status, priority and property icons, tones and labels from @tc96/ui/lib/vocabulary.',
-  'Dates through @tc96/ui/helpers/date; never Intl.DateTimeFormat.',
+  'Status, priority and property icons, tones and labels from the vocabulary of @tc96/ui/web.',
+  'Dates through the date helpers of the helpers alias; never Intl.DateTimeFormat.',
   'Imports go down: blocks -> patterns -> ui -> utils.',
 ]
 
@@ -146,19 +148,17 @@ export function renderPrompt(
         'Layout tc96-mono. Imports: @tc96/ui/<component>, @tc96/ui/patterns, @tc96/utils (cn).',
       ]
     : [
-        `Aliases from ${aliasSource}: ui \`${config.aliases.ui}\`, blocks \`${config.aliases.blocks}\`, patterns \`${config.aliases.patterns}\`, helpers \`${config.aliases.helpers}\`, utils \`${config.aliases.utils}\` (cn).`,
-        'Every import below is already written with these aliases, as `tc96 add` rewrites the installed files.',
+        `Aliases from ${aliasSource}: blocks \`${config.aliases.blocks}\`, helpers \`${config.aliases.helpers}\`, utils \`${config.aliases.utils}\` (cn). ui components and patterns come from \`${webEntry}\` of the \`${uiPackage}\` package.`,
+        'Every import below is already written as `tc96 add` rewrites the installed files.',
       ]
 
-  const landing = block
-    ? `\`${blocksPath}/${folder.split('/').slice(1).join('/')}/\`${source.hasShared ? ` and its group's \`shared/\` beside it` : ''}`
-    : `\`${config.paths.patterns}/${folder}/\``
+  const landing = `\`${blocksPath}/${folder.split('/').slice(1).join('/')}/\`${source.hasShared ? ` and its group's \`shared/\` beside it` : ''}`
   const { installed, siblings, frame } = source
-  const installLines = template
+  const installLines = !block
     ? []
     : [
         '## Install',
-        '1. Once per consumer, when `tc96 add --dry-run` stops with `Cannot find where ... points`: `tc96 init`. It keeps an existing components.json and adds to the ui package `exports` every tc96 entry that is missing (`helpers`, `patterns` and their subpaths), also those this item does not import. If the dry run already runs, skip init; if init refuses a layout it does not know, add the missing `exports` by hand.',
+        `1. Once per consumer, when \`tc96 add --dry-run\` stops with \`Cannot find where ... points\`: \`tc96 init\`. It keeps an existing components.json and adds to the core and blocks packages the \`exports\` that are missing. If the dry run already runs, skip init; if init refuses a layout it does not know, add the missing \`exports\` by hand. ${uiPackage} itself is added by \`tc96 add\` when missing.`,
         `2. \`tc96 add ${item} --dry-run\` lists every file it would write; \`--diff\` prints the ones that differ from yours.`,
         `3. \`tc96 add ${item}\`. On a file that differs, \`--overwrite\` takes the registry's and \`--yes\` keeps yours.`,
         `4. The files land in ${landing}.${block ? ` The category folder \`${category}/\` of the tc96-ui source is dropped.` : ''}`,
@@ -169,7 +169,7 @@ export function renderPrompt(
           : []),
         ...(installed
           ? [
-              `${block ? 6 : 5}. Also installed when missing: ui ${installed.registryDependencies.map((name) => `\`${name.replace(/^@ui\//, '')}\``).join(', ') || 'none'}; npm ${installed.dependencies.map((name) => `\`${name}\``).join(', ') || 'none'}. These are this item's own; a sibling may add others. A ui component or npm package you already have is kept, with your version, and a package your workspace takes from a catalog is written as \`catalog:\`.`,
+              `${block ? 6 : 5}. Also installed when missing: npm ${installed.dependencies.map((name) => `\`${name}\``).join(', ') || 'none'}. These are this item's own; a sibling may add others. An npm package you already have is kept, with your version, and a package your workspace takes from a catalog or the workspace is left as it is.`,
               ...(siblings.length > 1
                 ? [
                     `${block ? 7 : 6}. ${siblings.map((name) => `\`${name}\``).join(', ')} mount the same \`${frame}\` from the group's \`shared/\`: one family, installed in one \`tc96 add\` call or in any order.`,
@@ -203,7 +203,7 @@ export function renderPrompt(
           : []),
         ...(source.uiParts.length
           ? [
-              `Your own ui components it composes, installed only when missing: ${source.uiParts.join(', ')}.`,
+              `Parts it composes from \`${webEntry}\`: ${source.uiParts.join(', ')}.`,
             ]
           : []),
         ...edges,

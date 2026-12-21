@@ -11,10 +11,8 @@
     "paths": {
       "@acme/ui": ["./packages/ui/src"],
       "@acme/ui/*": ["./packages/ui/src/*"],
-      "@acme/helpers": ["./packages/helpers/src"],
-      "@acme/helpers/*": ["./packages/helpers/src/*"],
-      "@acme/patterns": ["./packages/organisms/src"],
-      "@acme/patterns/*": ["./packages/organisms/src/*"],
+      "@acme/core/helpers/*": ["./packages/core/src/helpers/*"],
+      "@acme/core/*": ["./packages/core/src/*"],
       "@acme/blocks/*": ["./packages/blocks/src/*"]
     }
   },

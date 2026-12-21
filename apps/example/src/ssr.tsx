@@ -1,4 +1,4 @@
-import { ActionBar, TextProperty } from '@acme/patterns'
+import { ActionBar, TextProperty } from '@tc96/ui/web'
 import { renderToString } from 'react-dom/server'
 
 export function Page() {

@@ -1,0 +1,143 @@
+# Migrate to the package
+
+The ui components and the patterns are no longer copied into your repository. They are published in the npm package `@tc96/ui`, and `tc96 add` installs only blocks and themes. This page is for a repository that already has copies installed by an older `tc96 add`.
+
+- [1. Install the package](#1-install-the-package)
+- [2. Change the imports](#2-change-the-imports)
+- [3. Add the CSS](#3-add-the-css)
+- [4. Delete the copies](#4-delete-the-copies)
+- [5. Customized files](#5-customized-files)
+- [6. Renames](#6-renames)
+- [7. Blocks already installed](#7-blocks-already-installed)
+- [8. components.json](#8-componentsjson)
+- [Checklist](#checklist)
+
+For the package entries and the styles, see the [`@tc96/ui` README](../packages/ui/README.md).
+
+## 1. Install the package
+
+In the app or workspace package that imports the components:
+
+```bash
+bun add @tc96/ui
+```
+
+`@tc96/ui` has `react`, `react-dom` and `@base-ui/react` as peer dependencies. Bun and npm 7 or newer install them for you; with another package manager, add them yourself. Once `@tc96/ui` is published, this is the only install step; until then the command fails.
+
+## 2. Change the imports
+
+Every import of a ui component or a pattern becomes an import from `@tc96/ui/web`. That covers `@tc96/primitives/<x>`, `@tc96/patterns` and the local aliases your `components.json` named (for example `@acme/ui/button` or `@acme/patterns`).
+
+```tsx
+// before
+import { Button } from '@acme/ui/button'
+import { Dialog, DialogPopup } from '@acme/ui/dialog'
+import { CollectionLayoutOutlet, TextProperty } from '@acme/patterns'
+
+// after
+import {
+  Button,
+  CollectionLayoutOutlet,
+  Dialog,
+  DialogPopup,
+  TextProperty,
+} from '@tc96/ui/web'
+```
+
+The aggregate keeps only what you import in a production bundle. If you prefer one import per module, use the subpaths:
+
+```tsx
+import { Button } from '@tc96/ui/web/primitives/button'
+import { Collection } from '@tc96/ui/web/patterns/collection'
+```
+
+`cn` stays in your `utils` package; it is not part of `@tc96/ui/web`.
+
+## 3. Add the CSS
+
+With Tailwind v4, in the app stylesheet:
+
+```css
+@import "tailwindcss";
+@import "@tc96/ui/web/theme.css";
+@import "@tc96/ui/tokens.css";
+```
+
+Remove the `@source` lines that pointed at the folders you copied: `theme.css` already covers the package sources.
+
+Without Tailwind, import the precompiled stylesheet once:
+
+```ts
+import '@tc96/ui/web/styles.css'
+```
+
+A theme installed with `tc96 add --theme` is your own CSS file and stays as it is.
+
+## 4. Delete the copies
+
+When nothing imports them any more, delete:
+
+- the folders of the copied ui components and patterns (by default `packages/primitives/src` and `packages/patterns/src`);
+- the generated `patterns/index.ts` barrel;
+- the `ASSEMBLY.md` files that came with each pattern.
+
+Search for what still imports them, replacing the aliases with yours:
+
+```bash
+rg "from '@acme/ui/|from '@acme/patterns'|from '@tc96/(primitives|patterns)"
+```
+
+Keep your `utils` package (`cn`), the helpers (`@tc96/core/helpers/*`) and the blocks: blocks still import them.
+
+## 5. Customized files
+
+There is no override of a package component. If you edited a copied file:
+
+- move the change to a wrapper component in your app that renders the package component and adds your classes or props; or
+- open an issue in the repository when the change belongs in the component for everyone.
+
+## 6. Renames
+
+| Before | Now |
+| --- | --- |
+| ui component `chat` | pattern `chat/conversation`: `@tc96/ui/web/patterns/chat/conversation` |
+| pattern `calendar` | pattern `calendar-view`, component `CalendarView` |
+
+The ui item `calendar` is the date picker primitive and has not changed.
+
+## 7. Blocks already installed
+
+Blocks still live in your repository. A block installed by an older version imports the copied layers through your aliases. Either:
+
+- reinstall it: `tc96 add <block> --diff` prints the changes, including the imports rewritten to `@tc96/ui/web`, and `tc96 add <block> --yes` keeps your files, `--overwrite` replaces them; or
+- rewrite its imports by hand, as in step 2.
+
+A fresh `tc96 add <block>` also adds `@tc96/ui` to the dependencies of the package that holds your blocks, unless it already declares it.
+
+## 8. components.json
+
+Point `ui`, `components` and `patterns` at the package. `tc96 init` writes this for a new repository; an existing file is kept, so edit it yourself:
+
+```json
+{
+  "aliases": {
+    "ui": "@tc96/ui/web",
+    "components": "@tc96/ui/web",
+    "patterns": "@tc96/ui/web",
+    "utils": "@tc96/utils",
+    "helpers": "@tc96/core/helpers",
+    "blocks": "@tc96/blocks"
+  }
+}
+```
+
+`tc96 add button` and `tc96 add collection` are now refused with exit code 1 and a message that names the package.
+
+## Checklist
+
+- [ ] `@tc96/ui` is a dependency of every package that imports it
+- [ ] `rg` finds no import of a copied ui component or pattern
+- [ ] the copied folders, `patterns/index.ts` and the `ASSEMBLY.md` files are deleted
+- [ ] the stylesheet imports `theme.css` and `tokens.css` (or `styles.css`), with no `@source` for the old folders
+- [ ] `components.json` points `ui`, `components` and `patterns` at `@tc96/ui/web`
+- [ ] the typecheck passes

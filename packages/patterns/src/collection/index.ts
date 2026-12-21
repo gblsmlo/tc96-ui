@@ -1,4 +1,5 @@
 export * from './composition/collection/index'
+export type { CollectionCalendarViewProps } from './composition/collection-layout-outlet'
 export * from './core-definition'
 export * from './parts'
 export * from './shared/index'

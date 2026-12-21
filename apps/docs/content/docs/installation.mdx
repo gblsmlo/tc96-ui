@@ -1,45 +1,68 @@
 ---
 title: Instalação
-description: Como instalar o CLI e estruturar o monorepo que recebe os componentes, patterns e blocks do tc96.
+description: Como usar o pacote @tc96/ui e como instalar blocks e temas do tc96 com o CLI.
 ---
 
 # Instalação
 
-Como instalar o CLI e estruturar o monorepo que recebe os componentes, patterns e blocks do tc96.
+Como usar o pacote `@tc96/ui` e como instalar blocks e temas com o CLI.
 
-O CLI é o pacote `@tc96/cli`, com o comando `tc96`. Ele copia o código-fonte para
-o seu monorepo: não há pacote de runtime para instalar nem atualizar.
-
-Escolha o caminho que corresponde ao seu ponto de partida:
-
-- [Monorepo no layout do tc96-mono](#monorepo-no-layout-do-tc96-mono): o
-  `init` grava a configuração e você instala em seguida.
-- [Projeto existente](#projeto-existente): você aponta cada camada para onde ela
-  já mora no seu projeto.
+Os componentes de `ui` e os patterns são o pacote npm `@tc96/ui`. O CLI, o
+pacote `@tc96/cli` com o comando `tc96`, copia só blocks e temas para o seu
+monorepo. Quem já tem cópias de componentes ou patterns instaladas por uma
+versão antiga do CLI encontra o caminho em `docs/migrate-to-package.md` no
+repositório.
 
 ## Requisitos
 
 - React 19, TypeScript e Tailwind CSS 4.
-- Um monorepo com workspaces (Bun, pnpm, Yarn ou npm).
+- Para instalar blocks: um monorepo com workspaces (Bun, pnpm, Yarn ou npm).
 - Node 22 ou superior para executar o CLI. Bun não é exigido.
 
-## Monorepo no layout do tc96-mono
+## Pacote
+
+Adicione o pacote ao app que usa os componentes. `react`, `react-dom` e
+`@base-ui/react` são peers; Bun e npm 7 ou superior os instalam junto.
+
+```sh
+bun add @tc96/ui
+```
+
+Depois da primeira publicação do `@tc96/ui`, esse comando funciona; antes, ele
+falha.
+
+No stylesheet do app, com Tailwind v4:
+
+```css
+@import "tailwindcss";
+@import "@tc96/ui/web/theme.css";
+@import "@tc96/ui/tokens.css";
+```
+
+Sem Tailwind, importe o CSS pré-compilado: `import '@tc96/ui/web/styles.css'`.
+
+Importe do agregado `@tc96/ui/web` ou de um subcaminho por item:
+
+```tsx
+import { Button, CalendarView } from '@tc96/ui/web'
+import { Button } from '@tc96/ui/web/primitives/button'
+import { Collection } from '@tc96/ui/web/patterns/collection'
+```
+
+O `tc96 add` recusa patterns e componentes de `ui`: eles vêm só do pacote.
+
+## Blocks e temas
 
 ### Estrutura
 
-O padrão é o layout do tc96-mono: `@tc96/core`, `@tc96/primitives`,
-`@tc96/patterns` e `@tc96/blocks`, e o `@tc96/utils` guarda o `cn`. Os pacotes
-resolvem pelos `exports`, sem `paths` no `tsconfig`.
+O padrão é o layout do tc96-mono: `@tc96/core` e `@tc96/blocks`, e o
+`@tc96/utils` guarda o `cn`. Os pacotes resolvem pelos `exports`, sem `paths` no
+`tsconfig`.
 
 ```text
 packages/
   core/                @tc96/core
     src/helpers/       funções sem React
-  primitives/          @tc96/primitives
-    src/components/    componentes COSS e os do tc96 que o COSS não tem (Text, IconFrame)
-    src/hooks/         hooks dos componentes
-    src/lib/           módulos dos componentes
-  patterns/            @tc96/patterns
   blocks/              @tc96/blocks
   utils/               @tc96/utils, exporta cn
 apps/
@@ -56,72 +79,54 @@ Rode uma vez na raiz do monorepo:
 npx @tc96/cli init
 ```
 
-O `init` grava o `components.json` com esse layout, cria o pacote que faltar
-entre core, primitives, patterns e blocks, e acrescenta os `exports` que cada
-`package.json` não tem. Um `components.json` que já existe é mantido.
+O `init` grava o `components.json` com esse layout, cria o `packages/core` e o
+`packages/blocks` que faltarem, acrescenta os `exports` que cada `package.json`
+não tem e sugere `bun add @tc96/ui`. O `packages/utils` precisa existir. Um
+`components.json` que já existe é mantido.
 
 ```json title="components.json"
 {
   "aliases": {
-    "components": "@tc96/primitives",
-    "ui": "@tc96/primitives",
+    "components": "@tc96/ui/web",
+    "ui": "@tc96/ui/web",
     "utils": "@tc96/utils",
-    "lib": "@tc96/primitives/lib",
-    "hooks": "@tc96/primitives/hooks",
     "helpers": "@tc96/core/helpers",
-    "patterns": "@tc96/patterns",
+    "patterns": "@tc96/ui/web",
     "blocks": "@tc96/blocks"
-  }
-}
-```
-
-Trecho do `packages/primitives/package.json` depois do `init`:
-
-```json title="packages/primitives/package.json"
-{
-  "name": "@tc96/primitives",
-  "exports": {
-    "./*": "./src/components/*.tsx",
-    "./hooks/*": "./src/hooks/*.ts",
-    "./lib/*": "./src/lib/*.ts"
   }
 }
 ```
 
 ### Adicionar
 
-Instale um ou vários patterns e blocks de uma vez:
-
-```sh
-npx @tc96/cli add collection properties
-```
+Instale um ou vários blocks de uma vez:
 
 ```sh
 npx @tc96/cli add login-1 app-shell-collapsible-sidebar
 ```
 
-Se o repositório bloqueia o `npx`, use `bunx @tc96/cli` ou `pnpm dlx @tc96/cli`.
-A lista de itens e todas as opções estão na [referência do CLI](./cli).
+O CLI reescreve os imports de `ui` e patterns do block para `@tc96/ui/web`,
+acrescenta `@tc96/ui` às dependências do pacote que contém os blocks e copia os
+helpers que o block importa. Se o repositório bloqueia o `npx`, use
+`bunx @tc96/cli` ou `pnpm dlx @tc96/cli`. A lista de itens e todas as opções
+estão na [referência do CLI](./cli).
 
 ### Importar
 
 ```tsx
-import { Button } from '@tc96/primitives/button'
-import { CollectionLayoutOutlet, TextProperty } from '@tc96/patterns'
+import { Button, CollectionLayoutOutlet } from '@tc96/ui/web'
 import { Login1 } from '@tc96/blocks/auth/login-1'
 import { cn } from '@tc96/utils'
 ```
 
-O `index.ts` em `src/patterns` é gerado pelo CLI e exporta todos os patterns
-instalados, inclusive os de execuções anteriores.
-
 ## Projeto existente
 
-Para instalar em outro lugar, escreva o `components.json` na raiz e aponte cada
-alias para onde a camada mora no seu projeto. Cada alias precisa resolver pelos
-`exports` do pacote do workspace que o contém
-(`"./patterns/*": "./src/patterns/*.tsx"`) ou por uma entrada em `paths` no
-`tsconfig` da raiz (`"@acme/web/patterns/*": ["./apps/web/src/patterns/*"]`).
+Para instalar blocks em outro lugar, escreva o `components.json` na raiz e
+aponte `helpers` e `blocks` para onde essas camadas moram no seu projeto. Cada
+alias precisa resolver pelos `exports` do pacote do workspace que o contém
+(`"./blocks/*": "./src/blocks/*.tsx"`) ou por uma entrada em `paths` no
+`tsconfig` da raiz (`"@acme/web/blocks/*": ["./apps/web/src/blocks/*"]`). Os
+aliases `ui`, `components` e `patterns` nomeiam o pacote.
 
 ```json title="components.json"
 {
@@ -129,45 +134,35 @@ alias para onde a camada mora no seu projeto. Cada alias precisa resolver pelos
     "css": "apps/web/src/styles.css"
   },
   "aliases": {
-    "ui": "@acme/web/ui",
+    "ui": "@tc96/ui/web",
+    "components": "@tc96/ui/web",
+    "patterns": "@tc96/ui/web",
     "utils": "@acme/web/lib/utils",
-    "hooks": "@acme/web/hooks",
-    "lib": "@acme/web/lib",
-    "patterns": "@acme/web/patterns",
+    "helpers": "@acme/web/helpers",
     "blocks": "@acme/web/blocks"
   }
 }
 ```
 
-- Sem `hooks` e `lib`, esses arquivos vão para o lado do diretório de `ui`.
-- Sem `helpers`, `patterns` ou `blocks`, o alias troca o último segmento do `ui`
-  (`@acme/web/ui` dá `@acme/web/patterns`).
+- Sem `helpers` ou `blocks`, o alias troca o último segmento do `ui`.
 - `blocks` só é exigido para instalar um block.
-- O CLI reescreve os imports para os seus aliases e instala as dependências npm
-  no pacote do workspace que contém o diretório de `patterns`.
+- O CLI reescreve os imports de helpers e `utils` para os seus aliases e instala
+  as dependências npm no pacote do workspace que contém o diretório de
+  `blocks`.
 
 Se você usa o shadcn, o `shadcn init --force` regrava o `components.json` sem as
-chaves do tc96 e troca o alias `ui`. Se rodar esse comando, acrescente as chaves
-de novo e revise o `ui`.
+chaves do tc96. Se rodar esse comando, acrescente as chaves de novo.
 
-## Componentes e tema
+## Tema
 
-Os componentes de `ui` que os patterns usam e que faltam no seu projeto vêm
-junto com o próprio CLI, sem acessar a rede. Os componentes que você já tem
-ficam como estão, inclusive os personalizados.
-
-Alguns componentes declaram tokens de tema, como o `--info` do `badge` e o
-`--animate-skeleton` do `skeleton`. O CLI não edita o seu CSS: procura cada
-token no arquivo de `tailwind.css` do `components.json` e lista os que não
-encontrar, prontos para copiar.
-
-Para instalar um tema completo, use `npx @tc96/cli add --theme <nome>`; ele é
-descrito na [referência do CLI](./cli#add---theme).
+Os tokens do pacote vêm de `@tc96/ui/tokens.css`. Para instalar um tema
+completo, use `npx @tc96/cli add --theme <nome>`; ele é descrito na
+[referência do CLI](./cli#add---theme).
 
 ### Regras de tema do menu
 
-O `menu` e o `context-menu` dependem de duas regras no CSS do seu tema, que o
-CLI não grava. Copie-as para o arquivo de `tailwind.css` do `components.json`:
+O `menu` e o `context-menu` do pacote dependem de duas regras no CSS do seu
+tema, que o pacote não grava. Copie-as para o stylesheet do app:
 
 ```css
 [role^="menuitem"][data-slot^="menu-"]:focus-visible,
@@ -193,11 +188,12 @@ As medidas são do tema de exemplo; com outro tema, meça de novo.
 
 ## Atualizar
 
-Não há pacote para atualizar. Compare os arquivos instalados com a versão atual
-e incorpore as correções manualmente:
+- Componentes de `ui` e patterns: suba a versão do `@tc96/ui`.
+- Blocks: não há pacote para atualizar. Compare os arquivos instalados com a
+  versão atual e incorpore as correções manualmente:
 
 ```sh
-npx @tc96/cli add collection --diff
+npx @tc96/cli add login-1 --diff
 ```
 
 Filter Builder não faz parte desta versão.

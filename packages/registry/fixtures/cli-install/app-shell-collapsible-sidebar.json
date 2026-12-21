@@ -1,13 +1,17 @@
 {
   "name": "app-shell-collapsible-sidebar",
   "type": "registry:block",
-  "dependencies": [],
-  "registryDependencies": ["@ui/sidebar"],
+  "dependencies": ["@tc96/ui"],
   "files": [
     {
       "path": "blocks/application/shell/app-shell-collapsible-sidebar/index.ts",
       "type": "registry:file",
-      "content": "import { sidebar } from \"@tc96/ui/sidebar\"\nexport const AppShellCollapsibleSidebar = sidebar\n"
+      "content": "import { Button } from \"@tc96/primitives/button\"\nimport { Checklist } from \"@tc96/patterns/checklist/composition/checklist/checklist\"\nimport { initials } from \"@tc96/core/helpers/initials\"\nexport const AppShellCollapsibleSidebar = [Button({ variant: \"outline\" }), Checklist(), initials(\"Ana Lima\")]\n"
+    },
+    {
+      "path": "helpers/initials.ts",
+      "type": "registry:file",
+      "content": "export function initials(name: string) {\n  return name.slice(0, 1)\n}\n"
     }
   ]
 }

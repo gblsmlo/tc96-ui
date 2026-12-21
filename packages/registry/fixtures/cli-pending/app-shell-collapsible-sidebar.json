@@ -1,0 +1,12 @@
+{
+  "name": "app-shell-collapsible-sidebar",
+  "type": "registry:block",
+  "dependencies": ["absent-package@1.0.0"],
+  "files": [
+    {
+      "path": "blocks/application/shell/app-shell-collapsible-sidebar/index.ts",
+      "type": "registry:file",
+      "content": "import \"absent-package\"\nexport const AppShellCollapsibleSidebar = 1\n"
+    }
+  ]
+}

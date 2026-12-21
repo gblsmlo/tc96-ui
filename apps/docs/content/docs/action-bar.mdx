@@ -12,11 +12,15 @@ A barra é controlada. Ela não guarda a seleção nem executa nada: você passa
 
 ## Instalação
 
-`ActionBar` não é um pattern com item próprio no CLI. Ela vai junto com o item
-`collection`, cujo Data Grid a importa.
+`ActionBar` vem no pacote `@tc96/ui`, junto com os outros patterns; o CLI não
+instala patterns.
 
 ```sh
-npx @tc96/cli add collection
+bun add @tc96/ui
+```
+
+```tsx
+import { ActionBar } from '@tc96/ui/web'
 ```
 
 ## Uso

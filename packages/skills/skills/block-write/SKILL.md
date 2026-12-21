@@ -1,6 +1,6 @@
 ---
 name: block-write
-description: Use when a tc96-ui block or pattern must be installed into a consumer monorepo and the consumer's code around it written — "install the auth media panel in lemind", "port login-6 to tc96-mono", "add the Tasks block to our tasks screen", "connect the CRM filters to the API", "keep the layout and sort in the URL", "update these blocks to the latest version", "migrate the old copy of the blocks". Prints the assembly prompt with the consumer's aliases (`tc96 add <item> --prompt`), runs `tc96 add` (and `tc96 init` when needed), migrates an older copy at another path, wires each page to the consumer's own actions, hooks, data, messages and routes instead of the reference fixtures, writes shared wiring once instead of per screen, keeps the behavior the block does not cover, updates the tests the block's structure breaks, then proves the result with the consumer's own gates and a browser check, scored by an 18-check list. Case references add the rules of a block family: auth forms, collection views. Not for building or changing a block inside tc96-ui, installing a theme, or publishing the CLI.
+description: Use when a tc96-ui block must be installed into a consumer monorepo and the consumer's code around it written — "install the auth media panel in lemind", "port login-6 to tc96-mono", "add the Tasks block to our tasks screen", "connect the CRM filters to the API", "keep the layout and sort in the URL", "update these blocks to the latest version", "migrate the old copy of the blocks". Prints the assembly prompt with the consumer's aliases (`tc96 add <item> --prompt`), runs `tc96 add` (and `tc96 init` when needed), migrates an older copy at another path, wires each page to the consumer's own actions, hooks, data, messages and routes instead of the reference fixtures, writes shared wiring once instead of per screen, keeps the behavior the block does not cover, updates the tests the block's structure breaks, then proves the result with the consumer's own gates and a browser check, scored by an 18-check list. Case references add the rules of a block family: auth forms, collection views. Not for building or changing a block inside tc96-ui, installing a theme, publishing the CLI, or using a ui component or pattern, which come from the `@tc96/ui` package (`bun add @tc96/ui`; `tc96 add` refuses them).
 tags:
   - skill
   - tc96-ui
@@ -48,7 +48,7 @@ A new case gets its own reference when a block family needs rules the steps do n
 
 Read before touching anything, and write the answers down; Step 4 needs them. The case reference adds its own items.
 
-1. Aliases: `components.json` `aliases` (`ui`, `blocks`, `utils`) and the ui package `exports`.
+1. Aliases: `components.json` `aliases` (`ui`, `blocks`, `helpers`, `utils`) and the `exports` of the package that holds the blocks. `ui` and `patterns` name `@tc96/ui/web`; confirm the consumer depends on `@tc96/ui`.
 2. Pages in scope: grep the app for the routes and page components the items replace or join, and for an earlier copy of the items (`grep -rn "blocks/.*<block-name>"`).
 3. The frame around each page: the layout or wrapper that mounts it. A block that draws the whole page (`main`, its own panes) must not sit inside another page frame.
 4. The consumer's logic for those pages: actions, hooks, data reads, validators, message helpers, route constants, assets, shared helpers that already do part of the wiring, and every view the page shows besides the block.
@@ -70,11 +70,11 @@ Read each prompt whole. Its sections and what to take from each are in [referenc
 
 Follow the prompt's Install section, once for the whole family:
 
-1. `tc96 add <every item> --dry-run`. Run `tc96 init` only when the dry run stops with `Cannot find where ... points`; review its diff of the ui package `exports` and report the entries it added. If init refuses a layout it does not know (for example `cn` outside `packages/utils`), add the missing `exports` by hand.
+1. `tc96 add <every item> --dry-run`. Run `tc96 init` only when the dry run stops with `Cannot find where ... points`; review its diff of the `exports` of the packages it touches and report the entries it added. If init refuses a layout it does not know (for example `cn` outside `packages/utils`), add the missing `exports` by hand.
 2. `tc96 add <every item>`. Use `--overwrite` only for files that are the registry's; keep a consumer-owned file with `--yes`. The CLI's own type check may end inconclusive (for example a missing `vite/client` type) and say the install requires fixes: the consumer's typecheck in item 5 decides.
 3. If Step 1 found an older copy at another path, migrate it as the prompt's Install step 5 says: diff the old and new `shared/`, re-point every importer, move local blocks that import the old `shared/` next to the new one, grep code and docs for the old path, delete the old folder.
 4. Run the consumer's formatter on the installed folder, unless its ignore list excludes the folder on purpose; then leave the files as the registry wrote them.
-5. Typecheck the ui package now. A failure here is an install problem, not a wiring problem: fix it before Step 4.
+5. Typecheck the package that holds the blocks now. A failure here is an install problem, not a wiring problem: fix it before Step 4.
 
 ## Step 4: Wire each page
 
@@ -102,7 +102,7 @@ For each page in scope, fill this table from the prompt's Mount table and the St
 
 Run the prompt's Acceptance list and the case reference's checks with the consumer's own commands, scoped to what changed, each with a timeout:
 
-1. Typecheck of the ui package, the shared layer you touched and the app.
+1. Typecheck of the package that holds the blocks, the shared layer you touched and the app.
 2. Formatter or linter on the installed folder and the touched files.
 3. The tests of the pages in scope, and unit tests of every shared helper you wrote. A test changes only when a label or structure it reads changed; say which and why. End-to-end specs that need services are not run here, so read each one against the new pages (every `fill`, `getByRole`, `getByLabel` and `locator`) and say in the report which you checked by reading.
 4. Boundary or architecture checks, when the consumer has them.

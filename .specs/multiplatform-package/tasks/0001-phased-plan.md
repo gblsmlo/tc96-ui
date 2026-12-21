@@ -13,7 +13,7 @@ inputs: .specs/adr/0016-multiplatform-package.md (Accepted); docs/architecture/t
 
 | Arquivo | Situação |
 | --- | --- |
-| `.specs/adr/0016-multiplatform-package.md` | Accepted (2026-12-21); D1 a D13, sem pergunta em aberto; nome e conteúdo de `core` decididos na fase 2 (D11), build (D12) e npm público (D13) na fase 3 |
+| `.specs/adr/0016-multiplatform-package.md` | Accepted (2026-12-21); D1 a D15, sem pergunta em aberto; nome e conteúdo de `core` decididos na fase 2 (D11), build (D12) e npm público (D13) na fase 3, entrada `web` agregada (D14), consumidores e CLI no modelo de pacote (D15) na fase 4 |
 | `docs/architecture/tc96-ui.md` | decisão "sem biblioteca npm" (`:275`) e a linha da tabela de decisões (`:446`) |
 | `README.md` | apresenta o tc96 como código copiado, não dependência (`:24`, `:36`) |
 | `packages/ui/package.json` | até 2026-12-21, a casca de symlinks e o `ui.manifest.json`; desde a fase 3, o pacote publicado `@tc96/ui` |
@@ -117,6 +117,14 @@ Feito em 2026-12-21, por delegação do dono (D10, D12 e D13 no ADR):
 
 Gate: nenhum documento da Fase 4 apresenta o código copiado como o único caminho para as camadas que estão no pacote; o CLI recusa instalar uma camada publicada.
 
+Feito em 2026-12-21, por delegação do dono (D15 no ADR):
+
+- Consumidores: `apps/example` depende de `@tc96/ui` (`workspace:*`), aponta `ui`, `components` e `patterns` para `@tc96/ui/web` e importa `ActionBar` e `TextProperty` de `@tc96/ui/web` no `src/ssr.tsx`; os testes de consumidor instalam o tarball de `dist/ui` e não copiam mais o COSS. `packages/ui/package.json` tem `exports` de fonte (`./web`, `./core`, `./tokens`) para o workspace. `apps/docs` não importa componentes. `apps/storybook` e `packages/blocks` ficam em `@tc96/primitives` e `@tc96/patterns`, de propósito (D15).
+- CLI: `tc96 add` recusa com código 1 os itens de ui, os patterns e `view`, com `bun add @tc96/ui` e o import; instala blocks com os imports de ui e patterns reescritos para `@tc96/ui/web` e `@tc96/ui` nas dependências do pacote dos blocks; não segue mais `registryDependencies` nem grava barrel e `ASSEMBLY.md`. `tc96 init` não cria mais `primitives` nem `patterns`. O registry emite só os blocks e `published.json`; o build confere cada nome que um block importa contra o agregado.
+- Guia de migração: `docs/migrate-to-package.md`. Documentos da tabela abaixo reescritos.
+- Evidência do gate (2026-12-21, worktree `feat/cli-package-model`): `bun run test:registry` 85 testes, 0 falhas, entre eles a recusa de `checklist`, `button` e `view` (`packages/registry/src/cli.test.ts`), a instalação de um block com os imports reescritos para `@tc96/ui/web` e a dependência `@tc96/ui` a instalar quando o consumidor não a declara; `bun run test:consumer:registry` recusa `checklist`, `button` e `chat-conversation` no CLI empacotado e instala os 175 blocks (1062 arquivos, 533 importando de `@tc96/ui/web`), que passam no `tsc` contra o `@tc96/ui` empacotado; `bun run test:consumer:ssr` renderiza no servidor patterns importados de `@tc96/ui/web`; `bun run test:consumer:package`, `ui:build`, `public-api:check`, `build`, `typecheck`, `lint:ci`, `pack:check`, `ui-registry:check`, `boundaries:check`, `skills:check`, `dates:check`, `vocabulary:check` e `docs:build` passam.
+- Pendente, passo manual do dono: a release do CLI. A versão continua `0.34.0` em `packages/registry/src/build-registry.ts`, porque mudar a versão publica no merge (`.github/workflows/publish.yml`). A release quebra quem instala ui e patterns pelo CLI e só deve sair depois da primeira publicação de `@tc96/ui` (`bun run ui:version` e o `publish-ui.yml`), senão `bun add @tc96/ui`, pedido pela recusa e pela instalação de blocks, falha.
+
 ### Fase 5 — Piloto `native`
 
 - Entrada `native` com Button, Text, Input, Checkbox e Card, sobre rn-primitives e Uniwind.
@@ -139,14 +147,14 @@ O que fica desatualizado e o que fazer. "Fase 0" é o que já está desatualizad
 
 | Documento | O que fica errado | Ação (proposed) | Fase |
 | --- | --- | --- | --- |
-| `docs/architecture/installation-contract.md` | descrevia todas as camadas num `@tc96/ui` só (`:5`), layout anterior ao ADR 0015 | feito em 2026-12-20: reescrito para os pacotes atuais; na Fase 4, tirar a instalação de ui e patterns pelo CLI | 0 e 4 |
+| `docs/architecture/installation-contract.md` | descrevia todas as camadas num `@tc96/ui` só (`:5`), layout anterior ao ADR 0015 | feito em 2026-12-20: reescrito para os pacotes atuais; feito em 2026-12-21: sem instalação de ui e patterns pelo CLI, com a recusa e a reescrita dos imports dos blocks | 0 e 4 |
 | `docs/architecture/public-api-baseline.md` | inventário da 0.1.0 com imports que já não existem (`:3`) | feito em 2026-12-20: mantido como registro histórico, com uma linha no topo dizendo isso; o ADR 0009 o cita como fonte (agora `:5`) | 0 |
 | `docs/architecture/tc96-ui.md` | "sem biblioteca npm" (`:3`, `:275`, `:446`); "o tc96 não distribui UI" (`:261`) | feito em 2026-12-21: `:3`, `:261`, `:275` e `:446` marcados como substituídos, com link para o ADR 0016; o histórico ficou | 0 (T0.5) |
-| `README.md` | "You do not add it as a dependency" (`:24`); "Source, not a dependency" (`:36`) | reescrever a apresentação e o "Why" para o pacote | 4 |
-| `docs/consumers.md` | consumidor é "o monorepo que recebe o fonte" (`:3`); seção `ui components` (`:177`) | reescrever para instalar o pacote; tirar `ui components`, porque os primitivos saem do CLI; manter blocks e temas | 4 |
-| `docs/cli.md` | o CLI instala componentes, patterns, blocks e temas como fonte (`:3`); "Updating" por `--diff` (`:98`) | manter as partes de blocks e temas; tirar as de ui e patterns, que passam a vir do pacote | 4 |
-| `docs/install-with-ai-agent.md` | prompts para instalar patterns e blocks pelo CLI | manter os prompts de blocks e temas; tirar os de ui e patterns | 4 |
-| `apps/docs/content/docs/installation.mdx`, `cli.mdx`, `index.mdx` | instalação só pelo CLI (`installation.mdx:103`, `:146`) | reescrever junto com `docs/consumers.md` e `docs/cli.md` | 4 |
-| `apps/storybook/src/introduction.mdx` | "copies React patterns as source" (`:7`) | reescrever a introdução | 4 |
-| `packages/skills/skills/block-write`, `template-assembly` | instalação por `tc96 add` | manter as partes de blocks e temas, que continuam no CLI; tirar as de ui e patterns, trocando-as por import do pacote | 4 |
-| `AGENTS.md` dos pacotes que entram em `web` | descrevem a distribuição pelo registry | atualizar a seção de distribuição de cada um (`primitives`, `patterns`) | 4 |
+| `README.md` | "You do not add it as a dependency" (`:24`); "Source, not a dependency" (`:36`) | feito em 2026-12-21: apresentação, "Why", início rápido e catálogo reescritos para o pacote | 4 |
+| `docs/consumers.md` | consumidor é "o monorepo que recebe o fonte" (`:3`); seção `ui components` (`:177`) | feito em 2026-12-21: seção do pacote no lugar de patterns e `ui components`; blocks, temas e `init` atualizados | 4 |
+| `docs/cli.md` | o CLI instala componentes, patterns, blocks e temas como fonte (`:3`); "Updating" por `--diff` (`:98`) | feito em 2026-12-21: só blocks e temas, com a recusa, a reescrita dos imports e o link para o guia de migração | 4 |
+| `docs/install-with-ai-agent.md` | prompts para instalar patterns e blocks pelo CLI | feito em 2026-12-21: o prompt de patterns virou instalar e importar o pacote; blocks e temas mantidos | 4 |
+| `apps/docs/content/docs/installation.mdx`, `cli.mdx`, `index.mdx` | instalação só pelo CLI (`installation.mdx:103`, `:146`) | feito em 2026-12-21, com `action-bar.mdx` e `collection.mdx`, que mandavam `tc96 add collection` | 4 |
+| `apps/storybook/src/introduction.mdx` | "copies React patterns as source" (`:7`) | feito em 2026-12-21: instalação pelo pacote e UI e Patterns importados de `@tc96/ui/web` | 4 |
+| `packages/skills/skills/block-write`, `template-assembly` | instalação por `tc96 add` | feito em 2026-12-21: `SKILL.md` e `references/` de ui e patterns trocados por import do pacote; `evals/` sem mudança | 4 |
+| `AGENTS.md` dos pacotes que entram em `web` | descrevem a distribuição pelo registry | não há `AGENTS.md` na raiz de `packages/primitives` nem de `packages/patterns`; os das pastas ainda citam "o item do registry leva esta pasta" e ficam para uma limpeza à parte; feito em 2026-12-21 só onde o código mudou (`collection/AGENTS.md`, `widgets/AGENTS.md`) | 4 |

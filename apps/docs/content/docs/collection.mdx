@@ -25,12 +25,13 @@ Calendar, Gallery, Spreadsheet ou Table.
 ## Instalação
 
 ```sh
-npx @tc96/cli add collection properties
+bun add @tc96/ui
 ```
 
-`collection` traz os layouts, o outlet, o provider, as peças da toolbar, o view
-switcher, a paginação e as ações em lote. `properties` traz os valores que os
-layouts renderizam nas células e nos cards.
+O pacote `@tc96/ui` traz o `collection` (os layouts, o outlet, o provider, as
+peças da toolbar, o view switcher, a paginação e as ações em lote) e o
+`properties` (os valores que os layouts renderizam nas células e nos cards).
+Importe de `@tc96/ui/web`; o CLI não instala patterns.
 
 Use `--dry-run` para conferir antes e `--diff` para comparar arquivos já
 instalados. Se o repositório bloqueia o `npx`, use `bunx` ou `pnpm dlx`.

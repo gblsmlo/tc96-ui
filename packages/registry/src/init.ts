@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { readAliases } from './config'
+import { webEntry } from './manifest'
 import { workspacePackages } from './workspace'
 
 const utilsPackage = 'packages/utils'
@@ -9,7 +11,10 @@ const stylesheetCandidates = [
   'packages/ui/src/styles/globals.css',
 ]
 
-/** Exports init writes on each package of the four-package layout. */
+/**
+ * Exports init writes on each package the CLI installs into. ui and patterns
+ * come from @tc96/ui, so init creates no primitives or patterns package.
+ */
 export const packageLayouts = {
   core: {
     directory: 'packages/core',
@@ -19,43 +24,6 @@ export const packageLayouts = {
       './property-tone': './src/property-tone.ts',
       './composer-query': './src/composer-query.ts',
       './vocabulary': './src/vocabulary.ts',
-    },
-  },
-  primitives: {
-    directory: 'packages/primitives',
-    name: '@tc96/primitives',
-    exports: {
-      './*': './src/components/*.tsx',
-      './hooks/*': './src/hooks/*.ts',
-      './lib/*': './src/lib/*.ts',
-    },
-  },
-  patterns: {
-    directory: 'packages/patterns',
-    name: '@tc96/patterns',
-    exports: {
-      '.': './src/index.ts',
-      './*/core': './src/*/core.ts',
-      './*/parts': './src/*/parts.ts',
-      './data-grid/hooks/*': './src/data-grid/hooks/*.ts',
-      './data-grid/lib/create-select-column':
-        './src/data-grid/lib/create-select-column.tsx',
-      './data-grid/lib/*': './src/data-grid/lib/*.ts',
-      './data-grid/types': './src/data-grid/types.ts',
-      './data-table/data-table-aggregation':
-        './src/data-table/data-table-aggregation.ts',
-      './data-table/data-table-features':
-        './src/data-table/data-table-features.ts',
-      './data-table/data-table-types': './src/data-table/data-table-types.ts',
-      './data-table/use-data-table': './src/data-table/use-data-table.ts',
-      './collection/types/*': './src/collection/types/*.ts',
-      './rich-text-editor': './src/rich-text-editor/index.ts',
-      './collection-toolbar/view-settings/components':
-        './src/collection-toolbar/view-settings/components/index.ts',
-      './collection-toolbar/view-switcher/components':
-        './src/collection-toolbar/view-switcher/components/index.ts',
-      './record-dialog/hooks/*': './src/record-dialog/hooks/*.ts',
-      './*': './src/*.tsx',
     },
   },
   blocks: {
@@ -111,13 +79,7 @@ async function ensurePackage(
 
 export function defaultComponents(
   root: string,
-  names: {
-    primitives: string
-    utils: string
-    core: string
-    patterns: string
-    blocks: string
-  },
+  names: { utils: string; core: string; blocks: string },
 ) {
   const stylesheet = stylesheetCandidates.find((path) =>
     existsSync(join(root, path)),
@@ -134,13 +96,11 @@ export function defaultComponents(
       cssVariables: true,
     },
     aliases: {
-      components: names.primitives,
-      ui: names.primitives,
+      components: webEntry,
+      ui: webEntry,
       utils: names.utils,
-      lib: `${names.primitives}/lib`,
-      hooks: `${names.primitives}/hooks`,
       helpers: `${names.core}/helpers`,
-      patterns: names.patterns,
+      patterns: webEntry,
       blocks: names.blocks,
     },
   }
@@ -153,9 +113,10 @@ export interface InitResult {
 }
 
 /**
- * Prepares a tc96 monorepo: writes components.json for the four packages
- * (core, primitives, patterns, blocks) and utils when it is missing, creating
- * any of the four that are absent, and adds the exports each package lacks.
+ * Prepares a tc96 monorepo: writes components.json when it is missing, with
+ * ui and patterns from @tc96/ui and helpers and blocks in the core and blocks
+ * packages, creating either package when absent, and adds the exports each
+ * lacks. utils must exist already.
  */
 export async function init(root: string): Promise<InitResult> {
   const utils = packageName(root, utilsPackage)
@@ -165,23 +126,33 @@ export async function init(root: string): Promise<InitResult> {
     )
   const componentsPath = join(root, 'components.json')
   const created = !existsSync(componentsPath)
-  const configuredUi = created
-    ? undefined
-    : JSON.parse(readFileSync(componentsPath, 'utf8'))?.aliases?.ui
   const warnings: string[] = []
-  const primitivesName = packageName(root, packageLayouts.primitives.directory)
-  const legacyUi =
-    configuredUi === '@tc96/ui' && configuredUi !== primitivesName
-  if (
-    !created &&
-    !legacyUi &&
-    configuredUi !== packageLayouts.primitives.name &&
-    configuredUi !== primitivesName
-  ) {
-    warnings.push(
-      `components.json points ui to ${configuredUi}, not to ${packageLayouts.primitives.directory} (${packageLayouts.primitives.name}); its exports were left alone. Make each alias resolve through tsconfig paths or package exports.`,
+  const names = {
+    utils,
+    core:
+      packageName(root, packageLayouts.core.directory) ??
+      packageLayouts.core.name,
+    blocks:
+      packageName(root, packageLayouts.blocks.directory) ??
+      packageLayouts.blocks.name,
+  }
+  if (!created) {
+    const aliases = readAliases(
+      JSON.parse(readFileSync(componentsPath, 'utf8')),
     )
-    return { components: 'kept', exportsAdded: [], warnings }
+    if (aliases.ui !== webEntry || aliases.patterns !== webEntry)
+      warnings.push(
+        `components.json points ui to ${aliases.ui} and patterns to ${aliases.patterns}. ui components and patterns now come from @tc96/ui: set aliases.ui, aliases.components and aliases.patterns to ${webEntry} once your code imports them from there.`,
+      )
+    if (
+      aliases.helpers !== `${names.core}/helpers` ||
+      aliases.blocks !== names.blocks
+    ) {
+      warnings.push(
+        `components.json points helpers to ${aliases.helpers} and blocks to ${aliases.blocks}, not to ${packageLayouts.core.directory} and ${packageLayouts.blocks.directory}; their exports were left alone. Make each alias resolve through tsconfig paths or package exports.`,
+      )
+      return { components: 'kept', exportsAdded: [], warnings }
+    }
   }
   const exportsAdded: string[] = []
   for (const layout of Object.values(packageLayouts))
@@ -193,53 +164,11 @@ export async function init(root: string): Promise<InitResult> {
         layout.exports,
       )),
     )
-  const names = {
-    primitives:
-      packageName(root, packageLayouts.primitives.directory) ??
-      packageLayouts.primitives.name,
-    utils,
-    core:
-      packageName(root, packageLayouts.core.directory) ??
-      packageLayouts.core.name,
-    patterns:
-      packageName(root, packageLayouts.patterns.directory) ??
-      packageLayouts.patterns.name,
-    blocks:
-      packageName(root, packageLayouts.blocks.directory) ??
-      packageLayouts.blocks.name,
-  }
-  if (created || legacyUi) {
-    const defaults = defaultComponents(root, names)
-    if (created)
-      await writeFile(componentsPath, `${JSON.stringify(defaults, null, 2)}\n`)
-    else {
-      const current = JSON.parse(readFileSync(componentsPath, 'utf8'))
-      await writeFile(
-        componentsPath,
-        `${JSON.stringify(
-          {
-            ...current,
-            aliases: {
-              ...defaults.aliases,
-              ...current.aliases,
-              ui: defaults.aliases.ui,
-              components: defaults.aliases.components,
-              lib: defaults.aliases.lib,
-              hooks: defaults.aliases.hooks,
-              helpers: defaults.aliases.helpers,
-              patterns: defaults.aliases.patterns,
-              blocks: defaults.aliases.blocks,
-            },
-          },
-          null,
-          2,
-        )}\n`,
-      )
-      warnings.push(
-        'components.json pointed ui at @tc96/ui; aliases now point at core, primitives, patterns and blocks.',
-      )
-    }
-  }
+  if (created)
+    await writeFile(
+      componentsPath,
+      `${JSON.stringify(defaultComponents(root, names), null, 2)}\n`,
+    )
   const listed = new Set(
     workspacePackages(root).map(({ directory }) => directory),
   )
