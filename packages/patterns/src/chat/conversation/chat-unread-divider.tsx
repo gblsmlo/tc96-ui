@@ -1,0 +1,26 @@
+'use client'
+
+import { cn } from '@tc96/utils'
+import type { ComponentProps, ReactElement } from 'react'
+
+/** A horizontal rule with a label in the middle, such as "New messages", to mark where unread messages begin. */
+export function ChatUnreadDivider({
+  children,
+  className,
+  ...props
+}: ComponentProps<'div'>): ReactElement {
+  return (
+    <div
+      data-slot="chat-unread-divider"
+      className={cn(
+        'my-4 flex items-center gap-3 font-medium text-foreground text-xs',
+        className,
+      )}
+      {...props}
+    >
+      <span aria-hidden="true" className="h-px flex-1 bg-input" />
+      {children}
+      <span aria-hidden="true" className="h-px flex-1 bg-input" />
+    </div>
+  )
+}

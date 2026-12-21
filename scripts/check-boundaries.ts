@@ -16,6 +16,7 @@ const allowed: Record<string, string[]> = {
   registry: ['themes'],
   'package-tokens': ['themes'],
   'package-core': ['core', 'helpers', 'themes'],
+  'package-web': ['ui', 'patterns'],
 }
 const layerRoots: Record<string, string[]> = {
   utils: ['packages/utils/src'],
@@ -32,6 +33,7 @@ const layerRoots: Record<string, string[]> = {
   registry: ['packages/registry/src'],
   'package-tokens': ['packages/ui/src/tokens'],
   'package-core': ['packages/ui/src/core'],
+  'package-web': ['packages/ui/src/web'],
 }
 const reactFree = new Set([
   'utils',

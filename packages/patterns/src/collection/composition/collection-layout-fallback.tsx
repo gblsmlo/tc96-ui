@@ -15,20 +15,20 @@ import {
   TableHeader,
   TableRow,
 } from '@tc96/primitives/table'
-import { CalendarItemSkeleton } from '../../calendar/components/calendar-item-skeleton'
+import { CalendarItemSkeleton } from '../../calendar-view/components/calendar-item-skeleton'
 import {
   CalendarMonthDayCellFrame,
   CalendarMonthGridFrame,
-} from '../../calendar/components/calendar-month-grid-frame'
+} from '../../calendar-view/components/calendar-month-grid-frame'
 import {
   CalendarAllDayCellFrame,
   CalendarDayColumnFrame,
   CalendarNowLine,
   CalendarSkeletonBlocks,
   CalendarTimeGridFrame,
-} from '../../calendar/components/calendar-time-grid-frame'
-import type { CalendarViewProps } from '../../calendar/composition/calendar-view/calendar-view'
-import { useNow } from '../../calendar/hooks/use-now'
+} from '../../calendar-view/components/calendar-time-grid-frame'
+import type { CalendarViewProps } from '../../calendar-view/composition/calendar-view/calendar-view'
+import { useNow } from '../../calendar-view/hooks/use-now'
 import {
   CALENDAR_HOUR_LABELS,
   CALENDAR_VIEW_CLASS,
@@ -36,12 +36,12 @@ import {
   createCalendarLabelFormatters,
   DEFAULT_CALENDAR_LOCALE,
   DEFAULT_CALENDAR_WEEK_STARTS_ON,
-} from '../../calendar/lib/calendar-frame'
+} from '../../calendar-view/lib/calendar-frame'
 import {
   calendarSkeletonBlocks,
   calendarSkeletonDays,
   DEFAULT_CALENDAR_LOADING_COUNT,
-} from '../../calendar/lib/calendar-skeleton'
+} from '../../calendar-view/lib/calendar-skeleton'
 import type { DataGridProps } from '../../data-grid/components/data-grid'
 import { DataGridColumnHeaderLabel } from '../../data-grid/components/data-grid-column-header-label'
 import {

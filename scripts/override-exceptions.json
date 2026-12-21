@@ -400,5 +400,77 @@
     "component": "SegmentedControlItem",
     "className": "text-foreground",
     "reason": "As abas do `RecordPreviewView` ficam no `SegmentedControl` dentro do sheet; o `text-muted-foreground/96` do COSS sobre `bg-muted` ficava em 4,31:1 no escuro (axe, texto de 14 px). `text-foreground` é o token do tema e passa nos dois modos; a aba ativa continua marcada pelo indicador (decisão do dono, 2026-12-06: texto `foreground` em vez de `muted` para contraste)."
+  },
+  {
+    "file": "packages/patterns/src/chat/conversation/chat-jump-to-latest-button.tsx",
+    "component": "Button",
+    "className": "rounded-full",
+    "reason": "COSS Chat sem alteração, movido de primitives para patterns em 2026-12-21 (ADR 0016): os controles redondos do chat (`rounded-full`) são o desenho do próprio item COSS."
+  },
+  {
+    "file": "packages/patterns/src/chat/conversation/chat-jump-to-latest-button.tsx",
+    "component": "Button",
+    "className": "before:rounded-full",
+    "reason": "COSS Chat sem alteração, movido de primitives para patterns em 2026-12-21 (ADR 0016): os controles redondos do chat (`rounded-full`) são o desenho do próprio item COSS."
+  },
+  {
+    "file": "packages/patterns/src/chat/conversation/chat-message-actions.tsx",
+    "component": "Toolbar",
+    "className": "rounded-full",
+    "reason": "COSS Chat sem alteração, movido de primitives para patterns em 2026-12-21 (ADR 0016): os controles redondos do chat (`rounded-full`) são o desenho do próprio item COSS."
+  },
+  {
+    "file": "packages/patterns/src/chat/conversation/chat-message-actions.tsx",
+    "component": "Button",
+    "className": "rounded-full",
+    "reason": "COSS Chat sem alteração, movido de primitives para patterns em 2026-12-21 (ADR 0016): os controles redondos do chat (`rounded-full`) são o desenho do próprio item COSS."
+  },
+  {
+    "file": "packages/patterns/src/chat/conversation/chat-message-actions.tsx",
+    "component": "Button",
+    "className": "before:rounded-full",
+    "reason": "COSS Chat sem alteração, movido de primitives para patterns em 2026-12-21 (ADR 0016): os controles redondos do chat (`rounded-full`) são o desenho do próprio item COSS."
+  },
+  {
+    "file": "packages/patterns/src/chat/conversation/chat-reaction-picker.tsx",
+    "component": "Button",
+    "className": "rounded-full",
+    "reason": "COSS Chat sem alteração, movido de primitives para patterns em 2026-12-21 (ADR 0016): os controles redondos do chat (`rounded-full`) são o desenho do próprio item COSS."
+  },
+  {
+    "file": "packages/patterns/src/chat/conversation/chat-reaction-picker.tsx",
+    "component": "Button",
+    "className": "before:rounded-full",
+    "reason": "COSS Chat sem alteração, movido de primitives para patterns em 2026-12-21 (ADR 0016): os controles redondos do chat (`rounded-full`) são o desenho do próprio item COSS."
+  },
+  {
+    "file": "packages/patterns/src/chat/conversation/chat-reaction-picker.tsx",
+    "component": "PopoverPopup",
+    "className": "rounded-full",
+    "reason": "COSS Chat sem alteração, movido de primitives para patterns em 2026-12-21 (ADR 0016): os controles redondos do chat (`rounded-full`) são o desenho do próprio item COSS."
+  },
+  {
+    "file": "packages/patterns/src/chat/conversation/chat-reaction-picker.tsx",
+    "component": "PopoverPopup",
+    "className": "before:rounded-full",
+    "reason": "COSS Chat sem alteração, movido de primitives para patterns em 2026-12-21 (ADR 0016): os controles redondos do chat (`rounded-full`) são o desenho do próprio item COSS."
+  },
+  {
+    "file": "packages/patterns/src/chat/conversation/chat-reply-preview.tsx",
+    "component": "Button",
+    "className": "rounded-full",
+    "reason": "COSS Chat sem alteração, movido de primitives para patterns em 2026-12-21 (ADR 0016): os controles redondos do chat (`rounded-full`) são o desenho do próprio item COSS."
+  },
+  {
+    "file": "packages/patterns/src/chat/conversation/chat-reply-preview.tsx",
+    "component": "Button",
+    "className": "before:rounded-full",
+    "reason": "COSS Chat sem alteração, movido de primitives para patterns em 2026-12-21 (ADR 0016): os controles redondos do chat (`rounded-full`) são o desenho do próprio item COSS."
+  },
+  {
+    "file": "packages/patterns/src/chat/conversation/chat-states.tsx",
+    "component": "EmptyMedia",
+    "className": "bg-popover",
+    "reason": "COSS Chat sem alteração, movido de primitives para patterns em 2026-12-21 (ADR 0016): o `EmptyMedia` do estado vazio do chat usa `bg-popover` do próprio item COSS, para o ícone ficar sobre o cartão do chat."
   }
 ]

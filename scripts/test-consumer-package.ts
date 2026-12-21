@@ -89,17 +89,31 @@ await writeFile(
   `import '@tc96/ui/web/styles.css'
 import { buttonVariantNames, formatAmount } from '@tc96/ui/core'
 import { defaultPresetName, tokens } from '@tc96/ui/tokens'
-import { Button } from '@tc96/ui/web/primitives/button'
+import { Button, CalendarView } from '@tc96/ui/web'
 import { CheckboxCard } from '@tc96/ui/web/patterns/checkbox-card'
 import { createRoot } from 'react-dom/client'
 
 const preset = tokens[defaultPresetName]
+const anchor = new Date(Date.UTC(2026, 0, 5))
 
 function App() {
   return (
     <main style={{ background: preset?.light.background }}>
       <Button variant={buttonVariantNames[0]}>{formatAmount(1234.5)}</Button>
       <CheckboxCard title="Receive updates" description="Once a week" />
+      <CalendarView
+        anchor={anchor}
+        collection={{
+          getKey: (record: { id: string }) => record.id,
+          getLabel: (record) => record.id,
+          groupings: [],
+          records: [{ id: 'Product launch' }],
+        }}
+        getRecordSchedule={() => ({ end: null, isAllDay: true, start: anchor })}
+        mode="month"
+        renderRecord={(record) => record.id}
+        timeZone="UTC"
+      />
     </main>
   )
 }
@@ -138,11 +152,48 @@ run(
   root,
 )
 const bundle = await readFile(join(root, 'dist/main.js'), 'utf8')
+
+// The web entry re-exports every primitive and pattern; with sideEffects
+// limited to CSS, a bundler keeps only what the app imports from it.
+const treeShaking = {
+  'button-from-web': "export { Button } from '@tc96/ui/web'",
+  'button-from-subpath':
+    "export { Button } from '@tc96/ui/web/primitives/button'",
+  'everything-from-web': "export * from '@tc96/ui/web'",
+}
+const sizes: Record<string, number> = {}
+for (const [name, source] of Object.entries(treeShaking)) {
+  await writeFile(join(root, `src/${name}.ts`), `${source}\n`)
+  run(
+    [
+      'bun',
+      'build',
+      `src/${name}.ts`,
+      '--outdir',
+      'dist/tree-shaking',
+      '--target',
+      'browser',
+      '--minify',
+    ],
+    root,
+  )
+  sizes[name] = (
+    await readFile(join(root, `dist/tree-shaking/${name}.js`), 'utf8')
+  ).length
+}
+const buttonFromWeb = sizes['button-from-web'] ?? 0
+const buttonFromSubpath = sizes['button-from-subpath'] ?? 0
+const everything = sizes['everything-from-web'] ?? 0
+if (buttonFromWeb > buttonFromSubpath * 1.1 || buttonFromWeb * 20 > everything)
+  throw new Error(
+    `Importing Button from @tc96/ui/web does not tree-shake: ${JSON.stringify(sizes)}`,
+  )
 const styles = existsSync(join(root, 'dist/main.css'))
   ? await readFile(join(root, 'dist/main.css'), 'utf8')
   : ''
 for (const [what, found] of [
   ['the checkbox card title', bundle.includes('Receive updates')],
+  ['the calendar view', bundle.includes('data-calendar-mode')],
   ['the button styles', styles.includes('bg-primary')],
   ['the default preset tokens', styles.includes('--primary:')],
 ] as const)
@@ -155,6 +206,7 @@ const report = {
   tarball,
   consumer: root,
   bundle: { js: bundle.length, css: styles.length },
+  treeShaking: sizes,
 }
 await saveReport('consumer-package', report)
 console.log(report)

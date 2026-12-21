@@ -30,17 +30,17 @@ import {
   ViewSettings,
   ViewSettingsSection,
 } from '@tc96/patterns'
-import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
-import { Button } from '@tc96/primitives/button'
-import { ChatConversation } from '@tc96/primitives/chat/chat-conversation'
-import { ChatDatePill } from '@tc96/primitives/chat/chat-date-pill'
-import { ChatDeliveryIndicator } from '@tc96/primitives/chat/chat-delivery-indicator'
-import { ChatMessage } from '@tc96/primitives/chat/chat-message'
+import { ChatConversation } from '@tc96/patterns/chat/conversation/chat-conversation'
+import { ChatDatePill } from '@tc96/patterns/chat/conversation/chat-date-pill'
+import { ChatDeliveryIndicator } from '@tc96/patterns/chat/conversation/chat-delivery-indicator'
+import { ChatMessage } from '@tc96/patterns/chat/conversation/chat-message'
 import {
   ChatEmptyState,
   ChatStatusBar,
-} from '@tc96/primitives/chat/chat-states'
-import { useChatScroll } from '@tc96/primitives/chat/hooks/use-chat-scroll'
+} from '@tc96/patterns/chat/conversation/chat-states'
+import { useChatScroll } from '@tc96/patterns/chat/conversation/hooks/use-chat-scroll'
+import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
+import { Button } from '@tc96/primitives/button'
 import { useMediaQuery } from '@tc96/primitives/hooks/use-media-query'
 import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { useId, useState } from 'react'

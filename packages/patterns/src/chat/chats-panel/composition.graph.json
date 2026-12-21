@@ -27,7 +27,7 @@
     },
     {
       "id": "ChatEmptyState",
-      "from": "@tc96/primitives/chat/chat-states"
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [

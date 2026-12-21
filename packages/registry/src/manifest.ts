@@ -26,6 +26,7 @@ export const patternNames = [
   'flow-step-library',
   'flow-inspector',
   'chat-assistant',
+  'chat-conversation',
   'list',
   'charts',
   'page',
@@ -58,6 +59,7 @@ export const patternSources: Record<PatternName, string> = {
   'flow-step-library': 'flow/step-library',
   'flow-inspector': 'flow/inspector',
   'chat-assistant': 'chat/assistant',
+  'chat-conversation': 'chat/conversation',
   list: 'list',
   page: 'page',
 }

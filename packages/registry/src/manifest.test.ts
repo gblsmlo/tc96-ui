@@ -457,7 +457,36 @@ test('builds the chats-panel item from the chat folder with COSS-only dependenci
   expect(paths.some((path) => /\.test\.(ts|tsx)$/.test(path))).toBe(false)
 })
 
-test('builds the chat-assistant item with the COSS chat and composer dependencies', () => {
+test('builds the chat-conversation item from its folder with motion and its ui dependencies', () => {
+  const root = resolve(import.meta.dir, '../../..')
+  expect(build.status).toBe(0)
+  const item: RegistryItem = JSON.parse(
+    readFileSync(join(root, 'dist/registry/chat-conversation.json'), 'utf8'),
+  )
+  const paths = item.files.map((file) => file.path)
+
+  expect(item.name).toBe('chat-conversation')
+  expect(item.registryDependencies).toEqual([
+    '@ui/button',
+    '@ui/collapsible',
+    '@ui/empty',
+    '@ui/menu',
+    '@ui/popover',
+    '@ui/scroll-area',
+    '@ui/skeleton',
+    '@ui/toggle',
+    '@ui/toolbar',
+    '@ui/tooltip',
+  ])
+  expect(item.dependencies).toContain('motion@14.0.0')
+  expect(paths).toContain('patterns/chat/conversation/index.ts')
+  expect(paths).toContain('patterns/chat/conversation/hooks/use-chat-scroll.ts')
+  expect(
+    paths.every((path) => path.startsWith('patterns/chat/conversation/')),
+  ).toBe(true)
+})
+
+test('builds the chat-assistant item with the chat conversation and composer patterns', () => {
   const root = resolve(import.meta.dir, '../../..')
   expect(build.status).toBe(0)
   const item: RegistryItem = JSON.parse(
@@ -470,12 +499,13 @@ test('builds the chat-assistant item with the COSS chat and composer dependencie
     '@ui/badge',
     '@ui/button',
     '@ui/card',
-    '@ui/chat',
     '@ui/composer-editor',
     '@ui/scroll-area',
     '@ui/tooltip',
   ])
+  expect(item.dependencies).toContain('motion@14.0.0')
   expect(paths).toContain('patterns/chat/assistant/index.ts')
+  expect(paths).toContain('patterns/chat/conversation/chat-message.tsx')
   expect(paths).toContain('patterns/composer/index.ts')
   expect(
     paths.every(
@@ -1013,6 +1043,7 @@ test('builds the flow blocks from application/flow, the flow patterns, the assis
           path.startsWith('blocks/application/flow/') ||
           path.startsWith('patterns/flow/') ||
           path.startsWith('patterns/chat/assistant/') ||
+          path.startsWith('patterns/chat/conversation/') ||
           path.startsWith('patterns/composer/') ||
           path.startsWith('helpers/') ||
           path.startsWith('core/'),
@@ -1060,7 +1091,7 @@ test('builds flow-3 with the flow canvas and flow-4 with the flow core only', ()
     expect(/\.test\.(ts|tsx)$/.test(path)).toBe(false)
 })
 
-test('builds ai-chat-1 on the COSS chat and composer with the state surface only', () => {
+test('builds ai-chat-1 on the chat conversation and composer with the state surface only', () => {
   const root = resolve(import.meta.dir, '../../..')
   expect(build.status).toBe(0)
   const item: RegistryItem = JSON.parse(
@@ -1073,13 +1104,14 @@ test('builds ai-chat-1 on the COSS chat and composer with the state surface only
     paths.every(
       (path) =>
         path.startsWith('blocks/ai-agents/ai-chat/ai-chat-1/') ||
+        path.startsWith('patterns/chat/conversation/') ||
         path.startsWith('patterns/composer/') ||
         path.startsWith('patterns/surfaces/state/'),
     ),
   ).toBe(true)
-  expect(item.registryDependencies).toEqual(
-    expect.arrayContaining(['@ui/chat', '@ui/composer-editor']),
-  )
+  expect(paths).toContain('patterns/chat/conversation/chat-conversation.tsx')
+  expect(item.registryDependencies).toContain('@ui/composer-editor')
+  expect(item.registryDependencies).not.toContain('@ui/chat')
 })
 
 const assemblyItem = (code: string): RegistryItem => ({

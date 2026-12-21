@@ -20,7 +20,7 @@ export type {
   CalendarRecordReschedule,
   CalendarRecordSchedule,
   CalendarViewMode,
-} from '../calendar/types'
+} from '../calendar-view/types'
 export type { DataGridColumnDef } from '../data-grid/lib/data-grid-features'
 export type {
   DataGridAlign,

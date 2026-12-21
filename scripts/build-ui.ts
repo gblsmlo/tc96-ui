@@ -11,12 +11,15 @@ import {
 import { build, type Rolldown } from 'tsdown'
 import ts from 'typescript'
 import { files } from './files'
+import { barrelCollisions, starExports } from './ui-barrel'
 import {
   bundledPackages,
   packageExports,
   uiDist,
   uiEntries,
   uiPackageRoot,
+  webBarrelModules,
+  webBarrelPath,
 } from './ui-package'
 
 const root = resolve('.')
@@ -47,6 +50,20 @@ const useClient: Rolldown.Plugin = {
     return `'use client';\n${code.replace(/^\s*(['"])use client\1;?\n/, '')}`
   },
 }
+
+const listed = new Set(starExports(webBarrelPath))
+const unlisted = webBarrelModules().filter((module) => !listed.has(module))
+if (unlisted.length || listed.size !== webBarrelModules().length)
+  throw new Error(
+    `${webBarrelPath} must re-export exactly ${webBarrelModules().join(', ')}; missing ${unlisted.join(', ') || 'none'}.`,
+  )
+const collisions = barrelCollisions(webBarrelPath)
+if (collisions.length)
+  throw new Error(
+    `${webBarrelPath} would drop names two modules export: ${collisions
+      .map(({ name, modules }) => `${name} (${modules.join(', ')})`)
+      .join('; ')}`,
+  )
 
 await rm(output, { recursive: true, force: true })
 await build({

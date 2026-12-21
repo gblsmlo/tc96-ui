@@ -7,7 +7,7 @@ import {
   PhoneIcon,
   VideoCameraIcon,
 } from '@phosphor-icons/react'
-import type { EventChipTone } from '@tc96/patterns/calendar/composition/event-chip/event-chip'
+import type { EventChipTone } from '@tc96/patterns/calendar-view/composition/event-chip/event-chip'
 import type { DataOptionAppearance } from '../../shared/properties/types'
 import type {
   CalendarEntry,

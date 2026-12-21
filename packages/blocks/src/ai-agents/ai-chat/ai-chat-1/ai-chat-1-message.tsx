@@ -9,10 +9,10 @@ import {
   ThumbsDownIcon,
   ThumbsUpIcon,
 } from '@phosphor-icons/react'
+import { ChatMessage } from '@tc96/patterns/chat/conversation/chat-message'
+import { ChatMessageText } from '@tc96/patterns/chat/conversation/chat-message-text'
 import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
 import { Button } from '@tc96/primitives/button'
-import { ChatMessage } from '@tc96/primitives/chat/chat-message'
-import { ChatMessageText } from '@tc96/primitives/chat/chat-message-text'
 import {
   Collapsible,
   CollapsiblePanel,

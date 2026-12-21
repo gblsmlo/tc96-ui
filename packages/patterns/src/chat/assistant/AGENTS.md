@@ -15,12 +15,12 @@ A controlled AI assistant card for an editor: `AssistantPanel` (a `section` name
 | `types/` | the three prop interfaces |
 | `core.ts` | React-free surface: message and suggestion types, `AssistantLabels`, the pt-BR defaults, `mergeAssistantLabels`, `assistantDraftText`, `assistantItemCount` |
 
-Import direction: `composition/` → `components/`, `lib/`, `store/`, `types/`, `core.ts`; `components/` → `composition/assistant-suggestions/`, `lib/`, `store/`, `core.ts`. COSS comes from `@tc96/primitives/<component>` and `@tc96/primitives/chat/<part>`, plus `@tc96/primitives/chat/hooks/use-chat-scroll`. No import into another pattern or into `packages/patterns/src/shared`.
+Import direction: `composition/` → `components/`, `lib/`, `store/`, `types/`, `core.ts`; `components/` → `composition/assistant-suggestions/`, `lib/`, `store/`, `core.ts`. COSS comes from `@tc96/primitives/<component>`; the COSS chat parts come from the `chat/conversation` pattern by file path (`@tc96/patterns/chat/conversation/<part>`, plus `@tc96/patterns/chat/conversation/hooks/use-chat-scroll`). No import into another pattern or into `packages/patterns/src/shared`.
 
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `chat/assistant/index`.
-- `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `chat/assistant` for the registry item `chat-assistant`, which depends on `@coss/chat` and `@coss/composer` besides `badge`, `button`, `card` and `tooltip`.
+- `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `chat/assistant` for the registry item `chat-assistant`, which ships the `chat/conversation` files it imports and depends on `@coss/composer-editor` besides `badge`, `button`, `card`, `scroll-area` and `tooltip`.
 - The workflow and flow-2 templates (T5) mount `AssistantPanel` by file path.
 
 ## Invariants

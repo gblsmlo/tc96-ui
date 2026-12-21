@@ -7,11 +7,11 @@ import {
   NotePencilIcon,
   XIcon,
 } from '@phosphor-icons/react'
+import { ChatConversation } from '@tc96/patterns/chat/conversation/chat-conversation'
+import { ChatTypingIndicator } from '@tc96/patterns/chat/conversation/chat-typing-indicator'
+import { useChatScroll } from '@tc96/patterns/chat/conversation/hooks/use-chat-scroll'
 import { Badge } from '@tc96/primitives/badge'
 import { Card } from '@tc96/primitives/card'
-import { ChatConversation } from '@tc96/primitives/chat/chat-conversation'
-import { ChatTypingIndicator } from '@tc96/primitives/chat/chat-typing-indicator'
-import { useChatScroll } from '@tc96/primitives/chat/hooks/use-chat-scroll'
 import { type ReactElement, useId, useMemo } from 'react'
 import { AssistantEmpty } from '../../components/assistant-empty'
 import { AssistantHeaderAction } from '../../components/assistant-header-action'

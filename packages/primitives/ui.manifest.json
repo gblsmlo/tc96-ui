@@ -92,34 +92,6 @@
     "card": {
       "origin": "coss"
     },
-    "chat": {
-      "origin": "coss",
-      "paths": [
-        "chat/chat-bubble.tsx",
-        "chat/chat-collapsible-message.tsx",
-        "chat/chat-conversation.tsx",
-        "chat/chat-date-pill.tsx",
-        "chat/chat-delivery-indicator.tsx",
-        "chat/chat-jump-to-latest-button.tsx",
-        "chat/chat-members.tsx",
-        "chat/chat-message-actions.tsx",
-        "chat/chat-message-bubble.tsx",
-        "chat/chat-message-info.tsx",
-        "chat/chat-message-layout.tsx",
-        "chat/chat-message-text.tsx",
-        "chat/chat-message.tsx",
-        "chat/chat-reaction-chip.tsx",
-        "chat/chat-reaction-picker.tsx",
-        "chat/chat-reply-preview.tsx",
-        "chat/chat-reply-reference.tsx",
-        "chat/chat-states.tsx",
-        "chat/chat-typing-indicator.tsx",
-        "chat/chat-unread-divider.tsx",
-        "chat/hooks/use-chat-popup-dismissal.ts",
-        "chat/hooks/use-chat-scroll.ts",
-        "chat/lib/split-chat-message-preview.ts"
-      ]
-    },
     "checkbox": {
       "origin": "coss"
     },

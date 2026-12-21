@@ -2,10 +2,11 @@
 
 export * from './action-bar/index'
 export * from './activity/index'
-export * from './calendar/index'
+export * from './calendar-view/index'
 export * from './charts/index'
 export * from './chat/assistant/index'
 export * from './chat/chats-panel/index'
+export * from './chat/conversation/index'
 export * from './checkbox-card/index'
 export * from './checklist/index'
 export * from './collection/index'
