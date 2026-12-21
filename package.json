@@ -42,7 +42,7 @@
     "assembly:prompt": "bun scripts/assembly-prompt.ts",
     "docs:build": "bun run --cwd apps/docs build",
     "docs:dev": "bun run --cwd apps/docs dev",
-    "lint": "bun run lint:ci && bun run storybook:lint",
+    "lint": "bun lint --no-script scripts packages/registry/src apps/storybook/.storybook apps/storybook/src apps/storybook/vite.config.ts apps/storybook/vitest.config.ts",
     "lint:ci": "bun lint --no-script scripts packages/registry/src",
     "format": "bun fmt",
     "format:check": "bun fmt --check",
