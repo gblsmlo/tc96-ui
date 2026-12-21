@@ -1,0 +1,85 @@
+# AGENTS.md
+
+UI library in a Bun monorepo: `@tc96/ui` (tokens, core and web entries) and the `@tc96/cli` that installs blocks and themes as source with `tc96 add`.
+
+## Commands
+- Install: `bun install`
+- Storybook: `bun run storybook` · Docs site: `bun run docs:dev`
+- Scoped tests: `bun run test:scope <pattern>`, or the script of the layer: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks`, `test:themes`, `test:registry`
+- Typecheck: `bun run typecheck` · Core without DOM: `bun run core:check`
+- Static checks: `bun run ci:static` · Full gate: `bun run check` (slow, CI runs it)
+- Consumer tests: `bun run test:consumer:registry`, `bun run test:consumer:ssr`
+- Never run plain `bun test` at the root. The scripts run unit tests with `bun test --isolate`, and patterns run folder by folder through `scripts/test-patterns.ts`.
+
+## Conventions
+- TypeScript monorepo; Bun is the package manager and runner: install,
+  scripts, tests. No npm, yarn or pnpm.
+- Use the scripts in `package.json`. If a script you need does not exist,
+  stop and say so.
+- `bun install` keeps its cache: never clear it, use `--force` or reinstall
+  from scratch without being asked.
+- Product decisions are ADRs in `.specs/adr/`. `docs/decisions/` holds only the harness adoption records the tc96 audit reads.
+
+## Gotchas
+- `apps/example` is never installed in place and stays outside the root typecheck. The consumer tests copy it to a temporary folder (`apps/example/README.md`).
+- `packages/ui` publishes from `dist/ui`: run `bun run ui:build`, then publish from there. Its `prepublishOnly` exits 1 on purpose, so publishing from `packages/ui` fails.
+- `docs/architecture/public-api-exports.json` and `docs/architecture/ui-package-exports.json` are baselines. Only `bun run public-api:check --record` writes them (`scripts/verify-public-api.ts`).
+
+## Testing
+- Before a task is done: the scoped test script of the layer you touched, and `bun run typecheck`.
+- Level and writing rules: `docs/TESTING.md`.
+
+## Boundaries
+- Always: the versions and compiler options of `docs/REQUIREMENTS.md`; changing one is a decision record.
+- Ask first: adding a production dependency; changing a public export of `@tc96/ui` (`docs/architecture/public-api-baseline.md`).
+- Never: commit secrets; edit generated files (`apps/example/packages/ui/src/themes/presets.css` comes from `bun run themes:build`; `dist/` comes from the build scripts); publish from a laptop.
+
+## Commits and PRs
+- Conventional Commits with a scope, `!` for a breaking change: `feat(registry)!: install only blocks and themes from the CLI (#884)`.
+- The PR title is a Conventional Commits header.
+
+## Not applicable here
+This repo is cut by UI layer (primitives → patterns → blocks, `docs/architecture/layer-decision-map.md`), not by business capability, and has no server. These installed docs stay unchanged but do not govern it ([decision 0001](docs/decisions/0001-harness-docs-scope-for-a-ui-library.md)):
+- `docs/DATA.md`: server-side stores; there is no database.
+- `docs/STORAGE.md`: client storage registry; the library keeps none.
+- `docs/OPERATIONS.md`: environments, deploy and rollback of a running app; this repo publishes npm packages.
+- `docs/foundations/data-flow-bff.md`: a client app as BFF; there is no server.
+- `docs/foundations/data-flow-monorepo.md`: contracts and use-cases in capability packages; `packages/core` holds shared contracts and helpers, not capabilities.
+- `docs/foundations/schema-first.md`: schemas of a capability (contract, table, request input); there are no capabilities or tables.
+- `docs/foundations/bdd.md`: feature files and acceptance examples; the project has no BDD.
+- `docs/stack/typescript/cucumber.md`: runs those feature files; not used.
+- `docs/stack/typescript/tanstack-router.md`: the library has no router.
+- `docs/capabilities/`: the capability catalog; there are no business capabilities.
+- `docs/foundations/feature-architecture.md`, `feature-architecture-example.md`, `feature-architecture-mental-model.md`: architecture cut by capability.
+
+## Which source wins
+When two sources disagree, the higher one wins:
+1. The person, in the chat.
+2. Hooks and permissions.
+3. This project's foundation (`docs/foundations/`), on what it defines, local changes included.
+4. This project's stack guides (`docs/stack/`), maps, capability docs and specs: the more specific wins (`docs/README.md` § 3).
+5. A skill or agent procedure, and the tc96 plugin's tool guides and skill rule catalogs.
+6. Reference material and the plugin's own copy of a foundation.
+
+A skill whose rules differ from this project's foundation (another major version, or a rule listed in `local-changes`) follows the project and reports the difference.
+
+## References
+- Start here, which doc governs which decision: `docs/index.md`
+- Product decisions (ADRs): `.specs/adr/`
+- Feature specs: `.specs/<feature>/`
+- Where new code goes (primitive, pattern or block): `docs/architecture/layer-decision-map.md`
+- Using the packages: `docs/consumers.md` · The CLI: `docs/cli.md`
+- Architecture (layers, direction, boundaries): `ARCHITECTURE.md`
+- Frontend map (layers, placement, state): `docs/FRONTEND.md`
+- Foundations, the rules every map cites by ID (architecture, data flow, schemas, testing, accessibility, performance, documentation; versions): `docs/foundations/README.md`
+- Words the docs use: `docs/foundations/glossary.md`
+- How each tool in use applies them: `docs/stack/README.md`
+- Versions of the runtime, tools and libraries, and the compiler options: `docs/REQUIREMENTS.md`
+- Harness adoption records, and how to record one: `docs/decisions/`
+- Testing (levels, where tests live and how they run; registries): `docs/TESTING.md`
+- Storybook (story groups; registries): `docs/STORYBOOK.md`
+- Quality (scale, dimensions; scoreboard, gaps, history): `docs/QUALITY_SCORE.md`
+- Security (topics; registries): `docs/SECURITY.md`
+- Reliability (practices; registries): `docs/RELIABILITY.md`
+- Apps, packages and folders: `docs/STRUCTURE.md`
+- Workspace rules: `AGENTS.md` in each workspace, for example `packages/blocks/src/AGENTS.md`
