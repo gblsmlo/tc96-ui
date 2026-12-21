@@ -92,7 +92,7 @@ Copy: default labels are pt-BR props; the date block writes the `date` format of
 
 ```bash
 bun test --isolate packages/patterns/src/rich-text-editor
-bunx biome check packages/patterns/src/rich-text-editor
+bun fmt --check packages/patterns/src/rich-text-editor && bun lint --no-script packages/patterns/src/rich-text-editor
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/rich-text-editor
 ```

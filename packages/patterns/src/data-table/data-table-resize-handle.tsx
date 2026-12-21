@@ -43,7 +43,7 @@ export function DataTableResizeHandle<TData extends RowData>({
   }
 
   return (
-    // biome-ignore lint/a11y/useSemanticElements: the grab area is an ::after box, which a void <hr> cannot render
+    // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- the grab area is an ::after box, which a void <hr> cannot render
     <div
       aria-label={`Redimensionar coluna ${label}`}
       aria-orientation="vertical"

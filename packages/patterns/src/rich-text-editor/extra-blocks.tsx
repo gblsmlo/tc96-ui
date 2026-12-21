@@ -217,7 +217,7 @@ function TableElement(props: PlateElementProps): ReactElement {
         {colSizes ? (
           <colgroup>
             {colSizes.map((size, index) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: columns have no identity beyond their position
+              // oxlint-disable-next-line react/no-array-index-key -- columns have no identity beyond their position
               <col key={index} style={{ width: size }} />
             ))}
           </colgroup>
@@ -243,7 +243,7 @@ function ColumnResizeHandle({
     setTableColumnWidth(editor, path, colIndex, width)
   const current = () => cell.current?.getBoundingClientRect().width ?? 0
   return (
-    // biome-ignore lint/a11y/useSemanticElements: a focusable separator is the WAI-ARIA window splitter, an hr cannot take focus or a value
+    // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a focusable separator is the WAI-ARIA window splitter, an hr cannot take focus or a value
     <div
       aria-label="Redimensionar coluna"
       aria-orientation="vertical"

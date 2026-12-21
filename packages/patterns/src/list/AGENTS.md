@@ -39,7 +39,7 @@ Import direction: `composition/` → `lib/`, `core.ts`. No import into another p
 ## Verify
 
 ```bash
-bunx biome check packages/patterns/src/list apps/storybook/src/patterns/list
+bun fmt --check packages/patterns/src/list apps/storybook/src/patterns/list && bun lint --no-script packages/patterns/src/list apps/storybook/src/patterns/list
 bun run typecheck && bun run storybook:typecheck
 bun run ui-registry:check && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run src/patterns/list

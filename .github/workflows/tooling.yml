@@ -40,6 +40,7 @@ jobs:
       - run: bun run composition:check
       - run: bun run core:check
       - run: bun run typecheck
+      - run: bun run format:check
       - run: bun run lint:ci
       - run: bun run storybook:typecheck
       - run: bun run storybook:lint

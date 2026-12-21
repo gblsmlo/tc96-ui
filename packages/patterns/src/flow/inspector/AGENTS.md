@@ -58,7 +58,7 @@ Renderers:
 
 ```bash
 bun test --isolate packages/patterns/src/flow/inspector/core.test.ts
-bunx biome check packages/patterns/src/flow/inspector
+bun fmt --check packages/patterns/src/flow/inspector && bun lint --no-script packages/patterns/src/flow/inspector
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/flow/inspector
 ```

@@ -18,7 +18,7 @@ describe('scopes.json', () => {
   for (const name of Object.keys(scopes)) {
     it(`${name} points at existing paths`, () => {
       const scope = resolveScope(scopes, name)
-      for (const dir of [...scope.bun, ...scope.biome])
+      for (const dir of [...scope.bun, ...scope.lint])
         expect(existsSync(path.join(root, dir))).toBe(true)
       for (const dir of scope.stories)
         expect(existsSync(path.join(root, 'apps/storybook', dir))).toBe(true)
@@ -57,7 +57,7 @@ describe('derived scopes', () => {
     expect(resolveScope(scopes, 'record-dialog')).toEqual({
       bun: ['packages/patterns/src/record-dialog'],
       stories: ['src/patterns/record-dialog/'],
-      biome: [
+      lint: [
         'packages/patterns/src/record-dialog',
         'apps/storybook/src/patterns/record-dialog',
       ],

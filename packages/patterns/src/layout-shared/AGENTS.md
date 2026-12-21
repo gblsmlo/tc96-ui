@@ -34,7 +34,7 @@ No CSS and no override exception. The `data-slot` of each table part comes from 
 ## Verify
 
 ```bash
-bunx biome check packages/patterns/src/layout-shared
+bun fmt --check packages/patterns/src/layout-shared && bun lint --no-script packages/patterns/src/layout-shared
 bun test ./packages/patterns/src/layout-shared/
 bun run typecheck && bun run boundaries:check
 ```

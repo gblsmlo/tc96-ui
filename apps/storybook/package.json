@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "storybook dev -p 6006",
     "build": "storybook build",
-    "lint:ci": "biome ci .storybook src vite.config.ts vitest.config.ts",
-    "pr-ops:format": "biome check --write .storybook src vite.config.ts vitest.config.ts",
+    "lint:ci": "bun lint --no-script .storybook src vite.config.ts vitest.config.ts",
+    "pr-ops:format": "bun fmt .storybook src vite.config.ts vitest.config.ts && bun lint --no-script --fix .storybook src vite.config.ts vitest.config.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -31,7 +31,6 @@
     "zod": "4.4.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.4",
     "@dicebear/collection": "9.4.2",
     "@dicebear/core": "9.4.2",
     "@joshwooding/vite-plugin-react-docgen-typescript": "^0.7.0",

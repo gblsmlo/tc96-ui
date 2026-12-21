@@ -1,14 +1,12 @@
 import type { PropertyTone } from './property-tone'
 
-// biome-ignore lint/suspicious/noEmptyInterface: consumers augment this interface to widen the keys
+// oxlint-disable-next-line typescript/no-empty-object-type -- consumers augment this interface to widen the keys
 export interface VocabularyRegister {}
 
-export type Registered<
-  TKey extends string,
-  TDefault extends string,
-> = VocabularyRegister extends Record<TKey, infer TValue extends string>
-  ? TValue
-  : TDefault
+export type Registered<TKey extends string, TDefault extends string> =
+  VocabularyRegister extends Record<TKey, infer TValue extends string>
+    ? TValue
+    : TDefault
 
 export const vocabularyIconNames = [
   'ArchiveIcon',
@@ -475,12 +473,7 @@ export type CollectionLabelKey =
 export type CollectionCountLabelKey = 'selectedCount' | 'viewCount'
 
 export type ViewLayoutLabelKey =
-  | 'calendar'
-  | 'datagrid'
-  | 'datatable'
-  | 'gallery'
-  | 'kanban'
-  | 'list'
+  'calendar' | 'datagrid' | 'datatable' | 'gallery' | 'kanban' | 'list'
 
 export type ViewDensityLabelKey = 'comfortable' | 'compact' | 'medium'
 

@@ -22,7 +22,7 @@ Import direction: `composition/state-guard/` â†’ `composition/state-surface/` â†
 - The role is fixed by kind and no `aria-live` is set: `error` and `permission` are `alert`, the others `status`. There is no override prop.
 - `icon` replaces the default icon inside the `IconFrame` (`shape="rounded"`, `variant="color"`, `size="xl"`); `null` removes the frame entirely. The frame is decorative and `aria-hidden`.
 - `actions` is a slot; the pattern forces no button variant.
-- Loading is not a kind: the `StateGuard` loading block is an `output` (implicit `status`) with `data-slot="state-guard-loading"` and no `data-kind`, and its `Spinner` is `aria-hidden`. The `output` is used because Biome's `useSemanticElements` rejects `role="status"` on a `div`.
+- Loading is not a kind: the `StateGuard` loading block is an `output` (implicit `status`) with `data-slot="state-guard-loading"` and no `data-kind`, and its `Spinner` is `aria-hidden`. The `output` is used because `jsx-a11y/prefer-tag-over-role` rejects `role="status"` on a `div`.
 - `surface` is required whenever `state` is not `data`; the loading `surface` accepts an optional description.
 
 ## Styling
@@ -39,7 +39,7 @@ Import direction: `composition/state-guard/` â†’ `composition/state-surface/` â†
 
 ```bash
 bun test --isolate packages/patterns/src/surfaces/state
-bunx biome check packages/patterns/src/surfaces/state
+bun fmt --check packages/patterns/src/surfaces/state && bun lint --no-script packages/patterns/src/surfaces/state
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/surfaces/state
 ```

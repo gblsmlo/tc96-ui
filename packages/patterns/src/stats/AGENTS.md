@@ -41,7 +41,7 @@ Import direction: both files import `Amount`, `WidgetShell` and (`MetricWidget` 
 ## Verify
 
 ```bash
-bunx biome check packages/patterns/src/stats apps/storybook/src/patterns/stats
+bun fmt --check packages/patterns/src/stats apps/storybook/src/patterns/stats && bun lint --no-script packages/patterns/src/stats apps/storybook/src/patterns/stats
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/stats
 ```

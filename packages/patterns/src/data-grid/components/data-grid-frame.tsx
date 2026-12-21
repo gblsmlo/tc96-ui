@@ -1,4 +1,4 @@
-// biome-ignore-all lint/a11y/useSemanticElements: the WAI-ARIA grid pattern is used instead of table layout elements so the body can be virtualized
+/* oxlint-disable jsx-a11y/prefer-tag-over-role -- the WAI-ARIA grid pattern is used instead of table layout elements so the body can be virtualized */
 
 'use client'
 
@@ -6,8 +6,10 @@ import { ScrollArea, type ScrollAreaProps } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactNode } from 'react'
 
-export interface DataGridFrameProps
-  extends Omit<ScrollAreaProps, 'className' | 'viewportProps'> {
+export interface DataGridFrameProps extends Omit<
+  ScrollAreaProps,
+  'className' | 'viewportProps'
+> {
   fill: boolean
   overlay?: ReactNode
   rootProps?: ComponentProps<'div'> &

@@ -66,9 +66,8 @@ export const UsesMeta: Story = {
 `
 
 test('turns args into props on the meta component', () => {
-  expect(
-    storyComponent(stories, 'Default'),
-  ).toBe(`import { Button } from '@tc96/primitives/button'
+  expect(storyComponent(stories, 'Default'))
+    .toBe(`import { Button } from '@tc96/primitives/button'
 
 export default function Default() {
 return <Button onClick={() => {}} size="sm" disabled variant="outline">Continue</Button>
@@ -110,7 +109,7 @@ test('falls back to the story module when the render needs meta', () => {
   expect(snippet).toContain('export default meta')
 })
 
-test('formats each snippet with Biome', () => {
+test('formats each snippet with bun fmt', () => {
   const [code] = formatTsx([storyComponent(stories, 'Default') as string])
   expect(code).toBe(`import { Button } from '@tc96/primitives/button'
 

@@ -131,7 +131,7 @@ bun run test:scope properties/display/<display> --scenario=watch # reruns on eac
 bun run test:scope properties                                    # every node, 38 story files
 bun run test:scope properties --deps                             # adds checklist, 44 story files
 bun test --isolate packages/patterns/src/properties
-bunx biome check packages/patterns/src/properties
+bun fmt --check packages/patterns/src/properties && bun lint --no-script packages/patterns/src/properties
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/properties
 ```

@@ -281,7 +281,7 @@ export const InCardFrame: Story = {
 export const ScrollRegion: Story = {
   args: {
     render: (
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: a container that scrolls must be reachable by keyboard (axe scrollable-region-focusable)
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a container that scrolls must be reachable by keyboard (axe scrollable-region-focusable)
       <section aria-label="Projects" tabIndex={0} />
     ),
   },

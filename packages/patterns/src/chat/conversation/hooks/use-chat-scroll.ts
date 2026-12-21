@@ -27,7 +27,6 @@ export function useChatScroll({
   const atBottomRef = useRef(true)
   const [showJump, setShowJump] = useState(false)
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Follow content changes before scroll events can misinterpret the new height.
   useLayoutEffect(() => {
     const viewport = viewportRef.current
     if (!active || paused || !viewport) return
@@ -65,7 +64,7 @@ export function useChatScroll({
     const viewport = viewportRef.current
     atBottomRef.current = Boolean(
       viewport &&
-        viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight < 64,
+      viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight < 64,
     )
   }
 

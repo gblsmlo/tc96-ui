@@ -45,7 +45,7 @@ export function RecordGroupAdd({
       <MenuPopup align="end" aria-label={label} data-slot="record-group-add">
         {items.map((item, index) =>
           'type' in item ? (
-            // biome-ignore lint/suspicious/noArrayIndexKey: a separator has no id
+            // oxlint-disable-next-line react/no-array-index-key -- a separator has no id
             <MenuSeparator key={`separator-${index}`} />
           ) : (
             <MenuItem key={item.id} onClick={() => onSelect?.(item.id)}>

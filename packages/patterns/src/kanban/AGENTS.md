@@ -53,7 +53,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`
 
 ```bash
 bun test --isolate packages/patterns/src/kanban
-bunx biome check packages/patterns/src/kanban
+bun fmt --check packages/patterns/src/kanban && bun lint --no-script packages/patterns/src/kanban
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/kanban
 bun scripts/bench/kanban.bench.ts --compare scripts/bench/results/kanban.base.json --gate

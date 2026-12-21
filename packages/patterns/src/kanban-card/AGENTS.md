@@ -38,7 +38,7 @@ Imported by path, not through `index.ts`, so moving `components/kanban-card.tsx`
 ## Verify
 
 ```bash
-bunx biome check packages/patterns/src/kanban-card
+bun fmt --check packages/patterns/src/kanban-card && bun lint --no-script packages/patterns/src/kanban-card
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/kanban-card src/patterns/kanban
 ```

@@ -51,7 +51,7 @@ Import direction: `composition/` → `components/`, `lib/`, `types/`, `core.ts`;
 
 ```bash
 bun test --isolate packages/patterns/src/flow/step-library/core.test.ts
-bunx biome check packages/patterns/src/flow/step-library apps/storybook/src/patterns/flow/step-library
+bun fmt --check packages/patterns/src/flow/step-library apps/storybook/src/patterns/flow/step-library && bun lint --no-script packages/patterns/src/flow/step-library apps/storybook/src/patterns/flow/step-library
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/flow/step-library
 bun run build:registry
 ```

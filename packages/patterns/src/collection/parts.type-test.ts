@@ -142,31 +142,31 @@ const scheduleProps: CollectionProps<Schedule> = {
   records: [],
 }
 
-// biome-ignore format: one line, so the directive covers the whole statement
+// prettier-ignore
 // @ts-expect-error a calendar needs the consumer's anchor, period and schedule
 const missingCalendar: CollectionProps<Schedule> = { definition: scheduleView, parts: scheduleParts, records: [] }
 
-// biome-ignore format: one line, so the directive covers the whole statement
+// prettier-ignore
 // @ts-expect-error a calendar needs its record renderer
 defineCollectionParts(scheduleView, { cells: requestParts.cells })
 
-// biome-ignore format: one line, so the directive covers the whole statement
+// prettier-ignore
 // @ts-expect-error the parts map takes cells for column ids only
 defineCollectionParts(requestView, { cells: { title: TextCell, status: TextCell, owner: TextCell, nope: TextCell } })
 
-// biome-ignore format: one line, so the directive covers the whole statement
+// prettier-ignore
 // @ts-expect-error the parts map needs a cell for every column
 defineCollectionParts(requestView, { cells: { title: TextCell, status: TextCell } })
 
-// biome-ignore format: one line, so the directive covers the whole statement
+// prettier-ignore
 // @ts-expect-error an added column needs its cell
 defineCollectionParts(extended, { cells: { title: TextCell, status: TextCell } })
 
-// biome-ignore format: one line, so the directive covers the whole statement
+// prettier-ignore
 // @ts-expect-error an added action needs its handler
 const missingHandler: CollectionProps<Extended> = { definition: extended, parts: extendedParts, records: [] }
 
-// biome-ignore format: one line, so the directive covers the whole statement
+// prettier-ignore
 // @ts-expect-error an icon key the definition does not name still has to hold an icon
 defineCollectionParts(requestView, { cells: { title: TextCell, status: TextCell, owner: TextCell }, icons: { all: icon, stale: 'nope' } })
 
@@ -175,11 +175,11 @@ defineCollectionParts(requestView, {
   icons: { all: icon, stale: icon },
 })
 
-// biome-ignore format: one line, so the directive covers the whole statement
+// prettier-ignore
 // @ts-expect-error the handlers are for the actions the extension added only
 const unknownHandler: CollectionProps<Extended> = { definition: extended, parts: extendedParts, records: [], actions: { archive: () => {}, nope: () => {} } }
 
-// biome-ignore format: one line, so the directive covers the whole statement
+// prettier-ignore
 // @ts-expect-error the kanban group slot needs a definition that declares the kanban
 defineCollectionParts(requestView, { cells: { title: TextCell, status: TextCell, owner: TextCell }, slots: { kanbanGroup: () => null } })
 
@@ -222,7 +222,7 @@ const ungroupedParts = defineCollectionParts(ungroupedView, {
   cells: { title: () => null },
 })
 
-// biome-ignore format: one line, so the directive covers the whole statement
+// prettier-ignore
 // @ts-expect-error the table group slot needs a grouping to draw a group row
 defineCollectionParts(ungroupedView, { cells: { title: () => null }, slots: { tableGroup: () => null } })
 
@@ -240,11 +240,11 @@ const kanbanOnlyParts = defineCollectionParts(kanbanOnlyView, {
   records: { kanban: () => null },
 })
 
-// biome-ignore format: one line, so the directive covers the whole statement
+// prettier-ignore
 // @ts-expect-error the table group slot needs the datatable or the datagrid
 defineCollectionParts(kanbanOnlyView, { cells: { title: () => null }, records: { kanban: () => null }, slots: { tableGroup: () => null } })
 
-// biome-ignore format: one line, so the directive covers the whole statement
+// prettier-ignore
 // @ts-expect-error a cell reads the labels of the definition's own columns only
 const unknownLabel: CollectionCell<View> = ({ labels }) => labels.columns.office
 

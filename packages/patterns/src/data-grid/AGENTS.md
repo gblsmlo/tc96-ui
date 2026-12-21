@@ -107,7 +107,7 @@ Condition filters:
 
 ARIA and layout:
 
-- `role="grid"` (`treegrid` with `enableExpanding`), `row`, `gridcell`, `columnheader`, `rowgroup` and `separator` on `div`s are intentional: a virtualizable spreadsheet uses the WAI-ARIA grid pattern, not table elements. Each file that sets one carries a `biome-ignore-all lint/a11y/useSemanticElements` line, the only comment allowed here; it ships with the copied source so the consumer's Biome stays quiet.
+- `role="grid"` (`treegrid` with `enableExpanding`), `row`, `gridcell`, `columnheader`, `rowgroup` and `separator` on `div`s are intentional: a virtualizable spreadsheet uses the WAI-ARIA grid pattern, not table elements. Each file that sets one carries an `oxlint-disable jsx-a11y/prefer-tag-over-role` line, the only comment allowed here; it ships with the copied source so the consumer's linter stays quiet.
 - `aria-rowcount` is header rows plus body rows plus the `loadingMore` rows, the add row and the footer: a grid contains only rows, so both are rows with a `gridcell`. Body rows are the loading count, 1 for the empty row, or collection rows plus group rows.
 - A row emits `aria-selected` only when row selection applies (`enableRowSelection` or `getRowSelected`); cells always do, because cell selection always exists. The grid is `aria-multiselectable` because Shift extends the cell selection.
 - The resize separator always carries `aria-valuemin` and `aria-valuemax`, and the keyboard resize is clamped to them. `useDataGrid`'s default column sets `minSize: 80`; another table falls back to TanStack's 20 and `Number.MAX_SAFE_INTEGER`.
@@ -147,7 +147,7 @@ ARIA and layout:
 
 ```bash
 bun test --isolate packages/patterns/src/data-grid
-bunx biome check packages/patterns/src/data-grid
+bun fmt --check packages/patterns/src/data-grid && bun lint --no-script packages/patterns/src/data-grid
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/data-grid/ src/patterns/collection/usages/tasks.stories.tsx src/patterns/collection/usages/contacts.stories.tsx
 bun scripts/bench/data-grid.bench.ts --compare scripts/bench/results/data-grid.base.json --gate

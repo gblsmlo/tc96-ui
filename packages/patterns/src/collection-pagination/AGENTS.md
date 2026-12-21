@@ -28,6 +28,6 @@ Slots: `collection-pagination`, `collection-pagination-page-size`, `collection-p
 ## Verify
 
 ```bash
-bunx biome check packages/patterns/src/collection-pagination
+bun fmt --check packages/patterns/src/collection-pagination && bun lint --no-script packages/patterns/src/collection-pagination
 bun run typecheck && bun run boundaries:check && bun run public-api:check
 ```

@@ -64,7 +64,7 @@ function ChatTypingIndicatorContent({
         if (!isPresent) safeToRemove?.()
       }}
     >
-      {/* biome-ignore lint/a11y/useSemanticElements: COSS Chat markup, kept as published; an <output> would change the element consumers style and query */}
+      {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- COSS Chat markup, kept as published; an <output> would change the element consumers style and query */}
       <div
         role="status"
         data-slot="chat-typing-indicator"

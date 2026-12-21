@@ -70,7 +70,7 @@ Schema:
 ## Verify
 
 ```bash
-bunx biome check packages/patterns/src/record-preview
+bun fmt --check packages/patterns/src/record-preview && bun lint --no-script packages/patterns/src/record-preview
 bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
 bun test packages/patterns/src/record-preview
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-preview
