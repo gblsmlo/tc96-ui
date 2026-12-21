@@ -1,5 +1,4 @@
 import { DotsThreeIcon, TargetIcon, UsersIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
 import {
   type ActivityEntry,
   ActivityFeedWidget,
@@ -11,6 +10,7 @@ import {
   PipelineWidget,
   type WidgetExpandProps,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { type ReactElement, useState } from 'react'
 import type { CrmControls } from './crm-controls.ts'
 import {

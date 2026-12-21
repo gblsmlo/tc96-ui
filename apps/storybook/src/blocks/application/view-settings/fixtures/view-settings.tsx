@@ -20,6 +20,7 @@ import type {
   ViewSettingsFilter,
   ViewSettingsFilterValues,
 } from '@tc96/blocks/application/view-settings/view-settings-1'
+import { CollectionToolbar } from '@tc96/patterns'
 import {
   priorityAppearance,
   priorityLabels,
@@ -28,8 +29,10 @@ import {
   statusAppearance,
   statusLabels,
 } from '@tc96/primitives/lib/vocabulary'
-import { CollectionToolbar } from '@tc96/patterns'
-import { type PropertyMeta, PropertyMetaIcon } from '@tc96/primitives/property-meta'
+import {
+  type PropertyMeta,
+  PropertyMetaIcon,
+} from '@tc96/primitives/property-meta'
 
 const options = (...labels: string[]) =>
   labels.map((label) => ({ label, value: label }))

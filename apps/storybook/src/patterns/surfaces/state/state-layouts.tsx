@@ -1,10 +1,10 @@
 import { BellSlashIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
 import {
   StateGuard,
   type StateGuardState,
   type StateSurfaceProps,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import type { ReactNode } from 'react'
 import type { StateControls } from './state-controls.ts'
 import type { StateIconMode } from './state-variants.ts'

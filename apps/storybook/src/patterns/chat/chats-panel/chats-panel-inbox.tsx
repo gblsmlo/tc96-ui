@@ -3,9 +3,6 @@ import {
   EnvelopeSimpleOpenIcon,
   MagnifyingGlassIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
-import { ChatEmptyState } from '@tc96/primitives/chat/chat-states'
-import { MenuRadioGroup, MenuRadioItem, MenuSeparator } from '@tc96/primitives/menu'
 import {
   ChatsPanel,
   ChatsPanelItem,
@@ -17,6 +14,13 @@ import {
   ViewSettings,
   ViewSettingsSection,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
+import { ChatEmptyState } from '@tc96/primitives/chat/chat-states'
+import {
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+} from '@tc96/primitives/menu'
 import { useState } from 'react'
 import { NoChatsState } from './chats-panel-layouts.tsx'
 import {

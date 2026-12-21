@@ -1,6 +1,4 @@
 import { PlantIcon, UsersIcon, WalletIcon } from '@phosphor-icons/react'
-import { CardPanel } from '@tc96/primitives/card'
-import { MeterPrimitive } from '@tc96/primitives/meter'
 import {
   Amount,
   type AmountFormatOptions,
@@ -10,6 +8,8 @@ import {
   ProgressRing,
   WidgetShell,
 } from '@tc96/patterns'
+import { CardPanel } from '@tc96/primitives/card'
+import { MeterPrimitive } from '@tc96/primitives/meter'
 import { type ReactElement, type ReactNode, useId } from 'react'
 import {
   type Campaign,

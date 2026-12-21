@@ -1,4 +1,3 @@
-import { Button } from '@tc96/primitives/button'
 import {
   EditorTitle,
   type EditorTitleHandle,
@@ -8,6 +7,7 @@ import {
   type RichTextMention,
   type RichTextValue,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { useCallback, useRef, useState } from 'react'
 
 export interface StoredDocument {

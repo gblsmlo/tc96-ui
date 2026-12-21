@@ -1,6 +1,6 @@
 import type { ArgTypes } from '@storybook/react-vite'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import type { PersonPropertyOption, PropertyVariant } from '@tc96/patterns'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 
 export type Assignee = 'ana' | 'gabriel' | 'marina'
 

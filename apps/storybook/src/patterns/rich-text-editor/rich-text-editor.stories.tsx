@@ -1,5 +1,4 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/primitives/button'
 import {
   richTextElementTypes,
   richTextHasNodeId,
@@ -23,6 +22,7 @@ import {
   toggleTableHeaderRow,
   useRichTextEditor,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { ToolbarGroup, ToolbarSeparator } from '@tc96/primitives/toolbar'
 import { RangeApi } from 'platejs'
 import { useEditorSelector } from 'platejs/react'

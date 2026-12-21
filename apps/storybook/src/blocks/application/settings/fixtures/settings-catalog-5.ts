@@ -3,7 +3,10 @@ import type {
   SettingsCatalog5Status,
 } from '@tc96/blocks/application/settings/catalog/settings-catalog-5'
 import { propertyToneClassName } from '@tc96/core/property-tone'
-import { type StatusCategory, statusAppearance } from '@tc96/primitives/lib/vocabulary'
+import {
+  type StatusCategory,
+  statusAppearance,
+} from '@tc96/primitives/lib/vocabulary'
 
 export interface SettingsCatalog5Wire {
   id: string

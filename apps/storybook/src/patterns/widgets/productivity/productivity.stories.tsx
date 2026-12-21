@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { enVocabularyLabels, statusLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   AgendaWidget,
   ProjectCardWidget,
@@ -7,6 +6,10 @@ import {
   UpcomingEventWidget,
   WorldClockWidget,
 } from '@tc96/patterns'
+import {
+  enVocabularyLabels,
+  statusLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component'
 import {

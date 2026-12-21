@@ -7,13 +7,13 @@ import {
   TagIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/primitives/button'
 import {
   Wizard,
   WizardFooter,
   WizardNext,
   WizardPrevious,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { useState } from 'react'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../test-utils/meta-component'

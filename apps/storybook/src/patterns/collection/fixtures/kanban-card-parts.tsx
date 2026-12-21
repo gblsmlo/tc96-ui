@@ -1,6 +1,4 @@
 import { DotsThreeIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
 import {
   KanbanCardAction,
   KanbanCardActionButton,
@@ -8,6 +6,8 @@ import {
   KanbanCardFieldLabel,
   KanbanCardFieldValue,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
+import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
 import type { ReactElement, ReactNode } from 'react'
 
 export interface CardMenuItem {

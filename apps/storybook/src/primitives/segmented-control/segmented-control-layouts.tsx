@@ -1,4 +1,7 @@
-import { RadioGroupPrimitive, RadioPrimitive } from '@tc96/primitives/radio-group'
+import {
+  RadioGroupPrimitive,
+  RadioPrimitive,
+} from '@tc96/primitives/radio-group'
 import {
   SegmentedControl,
   SegmentedControlItem,

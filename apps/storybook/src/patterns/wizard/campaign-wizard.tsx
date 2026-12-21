@@ -7,6 +7,15 @@ import {
   TrashIcon,
 } from '@phosphor-icons/react'
 import {
+  RecordGroup,
+  RecordGroupAction,
+  RecordGroupRow,
+  Wizard,
+  WizardFooter,
+  WizardNext,
+  WizardPrevious,
+} from '@tc96/patterns'
+import {
   AlertDialog,
   AlertDialogClose,
   AlertDialogDescription,
@@ -21,15 +30,6 @@ import { Checkbox } from '@tc96/primitives/checkbox'
 import { Field, FieldError, FieldLabel } from '@tc96/primitives/field'
 import { Input } from '@tc96/primitives/input'
 import { Kbd } from '@tc96/primitives/kbd'
-import {
-  RecordGroup,
-  RecordGroupAction,
-  RecordGroupRow,
-  Wizard,
-  WizardFooter,
-  WizardNext,
-  WizardPrevious,
-} from '@tc96/patterns'
 import {
   Select,
   SelectItem,

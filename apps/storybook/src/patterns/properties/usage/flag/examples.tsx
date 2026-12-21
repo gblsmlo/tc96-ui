@@ -4,8 +4,8 @@ import {
   ScanIcon,
   StarIcon,
 } from '@phosphor-icons/react'
-import { statusAppearance } from '@tc96/primitives/lib/vocabulary'
 import { FlagProperty } from '@tc96/patterns'
+import { statusAppearance } from '@tc96/primitives/lib/vocabulary'
 
 const accounts = [
   { isDefault: true, name: 'Conta corrente Itaú' },

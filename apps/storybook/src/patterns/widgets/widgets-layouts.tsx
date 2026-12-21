@@ -1,4 +1,3 @@
-import { CardAction, CardHeader, CardPanel, CardTitle } from '@tc96/primitives/card'
 import {
   Amount,
   ExpandableList,
@@ -6,6 +5,12 @@ import {
   WidgetPeriodToggle,
   WidgetShell,
 } from '@tc96/patterns'
+import {
+  CardAction,
+  CardHeader,
+  CardPanel,
+  CardTitle,
+} from '@tc96/primitives/card'
 import { useId, useState } from 'react'
 import type { WidgetsControls } from './widgets-controls.ts'
 import {

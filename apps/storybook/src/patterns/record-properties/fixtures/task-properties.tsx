@@ -1,13 +1,13 @@
 import {
-  priorityLabels,
-  propertyLabels,
-  statusLabels,
-} from '@tc96/primitives/lib/vocabulary'
-import {
   defineRecordProperties,
   type RecordPropertiesValue,
 } from '@tc96/patterns/properties/core'
 import type { PersonPropertyOption } from '@tc96/patterns/properties/display/person/person-property'
+import {
+  priorityLabels,
+  propertyLabels,
+  statusLabels,
+} from '@tc96/primitives/lib/vocabulary'
 import { useEffect, useState } from 'react'
 
 export const taskPropertiesSchema = defineRecordProperties({

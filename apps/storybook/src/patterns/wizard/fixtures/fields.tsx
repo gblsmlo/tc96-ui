@@ -1,8 +1,5 @@
 import { ptBR } from '@daypicker/react/locale'
 import { CalendarBlankIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
-import { Calendar } from '@tc96/primitives/calendar'
-import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/primitives/field'
 import {
   calendarDateFromDate,
   calendarDateKey,
@@ -10,6 +7,14 @@ import {
   parseCalendarDateKey,
 } from '@tc96/core/helpers/calendar-date'
 import { formatDate } from '@tc96/core/helpers/date'
+import { Button } from '@tc96/primitives/button'
+import { Calendar } from '@tc96/primitives/calendar'
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from '@tc96/primitives/field'
 import {
   InputGroup,
   InputGroupAddon,

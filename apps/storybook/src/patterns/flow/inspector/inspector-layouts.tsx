@@ -1,5 +1,4 @@
 import { EnvelopeSimpleIcon, TrashIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
 import {
   FlowInspector,
   FlowInspectorDetails,
@@ -10,6 +9,7 @@ import {
   type FlowLogEntry,
   type FlowLogFilter,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { useState } from 'react'
 import type { InspectorControls } from './inspector-controls.ts'
 import {
