@@ -1,68 +1,88 @@
 # Architecture
 
-Status: draft · Applies to: ...
+Status: draft · Applies to: monorepo cut by UI layer
 
-<!-- This project's map: where it applies the foundations listed under "Decisions in force". The foundations are defined in docs/foundations/, never here. Not a file listing. -->
+This repository is a UI library cut by layer, not by business capability. The capability rules (`ARCH-*` of `docs/foundations/feature-architecture.md`) do not govern it ([decision 0001](docs/decisions/0001-harness-docs-scope-for-a-ui-library.md), `AGENTS.md` § "Not applicable here"). The rules this repository has are the ones its scripts check, listed under "Enforcement".
 
-Which doc governs which decision: [docs/index.md](docs/index.md). Apps,
-packages and folders: [docs/STRUCTURE.md](docs/STRUCTURE.md); capabilities:
-[docs/capabilities/README.md](docs/capabilities/README.md).
+Which doc governs which decision: [docs/index.md](docs/index.md). Apps, packages and folders: [docs/STRUCTURE.md](docs/STRUCTURE.md). Where new code goes: [docs/architecture/layer-decision-map.md](docs/architecture/layer-decision-map.md).
 
 ## Layers
 
-<!-- Who may import whom in this project. Layers, direction and boundaries: Feature Architecture §§ 4–5; workspaces: § 7. The capability catalog replaces a list of domains. -->
+A layer may import only the layers on its right. The allowed imports are the `allowed` table of `scripts/check-boundaries.ts`; the same direction is declared in each `packages/*/package.json`.
 
-## Rule IDs
-
-<!-- Routes each ID to its definition; the rule text is in Feature Architecture § 11. Verification "lint" is the import check of § 13; its rows go to "Enforcement" below. -->
-
-Defined in [Feature Architecture](docs/foundations/feature-architecture.md) § 11.
-
-| ID | Subject | Verification |
+| Layer | Workspace | May import |
 |---|---|---|
-| `ARCH-01` | Organization by capability; the key of each vertical | review |
-| `ARCH-02` | Which capability a feature belongs to, and its place in the vertical | review |
-| `ARCH-03` | What counts as a capability, and who decides a new one | review |
-| `ARCH-04` | What `core/<c>` imports | lint |
-| `ARCH-05` | Where ports are declared, and who wires them | review |
-| `ARCH-06` | Writes to another capability's data | review |
-| `ARCH-07` | Reads from another capability | review |
-| `ARCH-08` | Doors of packages and folders; paths across workspaces | lint |
-| `ARCH-09` | What the generic layer imports | lint |
-| `ARCH-10` | Where the contract comes from; the drift test | review |
-| `ARCH-11` | Who reads the environment | review |
-| `ARCH-12` | What a client app imports from the server side | lint |
-| `ARCH-13` | What the shell holds | review |
-| `ARCH-APP-01` | What an app holds; where business rules live | review |
-| `ARCH-APP-02` | How code is grouped inside an app | review |
-| `ARCH-APP-03` | What a server feature folder holds and imports | lint |
-| `ARCH-APP-04` | The composition root of a server app | review |
-| `ARCH-APP-05` | Refusals and the refusal map | review |
-| `ARCH-APP-06` | The API client and payload types | typecheck |
-| `ARCH-APP-07` | Two client apps and what they share | review |
-| `ARCH-APP-08` | Client pages and screen states | review |
-| `ARCH-APP-09` | Layouts and their store | review |
-| `ARCH-APP-10` | What a client's `config/` holds | review |
+| `utils` | `packages/utils` | nothing |
+| `core` | `packages/core` | nothing |
+| `ui` (primitives) | `packages/primitives` | `utils`, `core` |
+| `patterns` | `packages/patterns` | primitives, `utils`, `core` |
+| `blocks` | `packages/blocks` | patterns, primitives, `utils`, `core` |
+| `themes` | `packages/themes` | nothing |
+| `registry` | `packages/registry` | `themes` |
+
+```text
+utils, core  →  primitives  →  patterns  →  blocks
+```
+
+Facts that complete the direction (`scripts/check-boundaries.ts`):
+
+- `@tc96/ui` is the published facade and sits outside this chain. Its three entries are layers of their own: `tokens` imports only `themes`; `core` imports only `core` and `themes`; `web` imports only primitives and patterns. No workspace imports `@tc96/ui`: the script has no `allowed` entry for it, so any such import fails.
+- `utils`, `core` and the `tokens` and `core` entries of `@tc96/ui` are React-free; React, Base UI and React Native imports fail there.
+- A block imports only its own folder and the `shared/` folder of its group or category. It never imports another block.
+- A file under `packages/patterns` may not live in a `components/ui/` folder; primitives live in `packages/primitives/src/components`.
+- An import of a primitive must name a module of `packages/primitives/ui.manifest.json`.
+- The import graph of the checked files has no cycle.
+
+Consumers sit above the layers and are never imported by them:
+
+- `apps/storybook` imports the layers from source to develop and test them.
+- `apps/example` imports `@tc96/ui`. The consumer tests copy it, install the packed `@tc96/ui` and the packed `@tc96/cli`, and run `tc96 add` in the copy (`apps/example/README.md`).
+- `apps/docs` is the docs site and imports no workspace package.
+
+`packages/registry` builds the CLI. It reads the sources of primitives, patterns and blocks by path and writes the registry and `cli.js` into `dist/cli` (`packages/registry/src/build-registry.ts`). The CLI installs blocks and themes; primitives and patterns reach a consumer only through `@tc96/ui` ([docs/architecture/installation-contract.md](docs/architecture/installation-contract.md)).
 
 ## Enforcement
 
-<!-- One row per rule a machine checks. The checks available: Feature Architecture § 13 and docs/stack/lint-enforcement.md. -->
-
 | Rule | Checked by | Command |
 |---|---|---|
-| ... | ... | ... |
+| Layer import direction, no block imports another block, React-free layers, no import of `@tc96/ui`, no cycle | `scripts/check-boundaries.ts` | `bun run boundaries:check` |
+| `core` compiles without DOM types | `packages/core/tsconfig.core.json` | `bun run core:check` |
+| Types of the packages and scripts | `tsc --noEmit` on `tsconfig.json` | `bun run typecheck` |
+| The primitives folder and `ui.manifest.json` list the same files | `scripts/check-coss.ts` | `bun run ui-registry:check` |
+| Patterns and blocks add no color, radius, border or shadow over a COSS component without an exception | `scripts/check-overrides.ts`, `scripts/override-exceptions.json` | `bun run overrides:check` |
+| Status, priority, property labels and icons come from the vocabulary | `scripts/check-vocabulary.ts`, `scripts/vocabulary-exceptions.json` | `bun run vocabulary:check` |
+| Dates are formatted only by `formatDate` of `@tc96/core/helpers/date` | `scripts/check-dates.ts`, `scripts/date-exceptions.json` | `bun run dates:check` |
+| A data domain block is a React-free definition, a parts map and a thin component that mounts `Collection` | `scripts/check-domains.ts`, `scripts/domain-exceptions.json` | `bun run domains:check` |
+| Agent skills name no Storybook, need no checkout, link to existing files and have valid frontmatter | `scripts/check-skills.ts` | `bun run skills:check` |
+| Each pattern and block has a `composition.graph.json` that matches its code and stories | `scripts/check-composition.ts`, `scripts/composition-exceptions.json` | `bun run composition:check` |
+| The generated theme CSS of `apps/example` matches the presets | `packages/themes/scripts/build-themes.ts --check` | `bun run themes:check` |
+| Public exports of the patterns and blocks, and the export keys of `@tc96/ui`, do not shrink against the recorded baselines | `scripts/verify-public-api.ts`, `docs/architecture/public-api-exports.json`, `docs/architecture/ui-package-exports.json` | `bun run public-api:check` |
+| The `dist/cli` tarball holds the expected files and depends on no private package | `scripts/pack-check.ts` | `bun run pack:check` |
+| The `dist/ui` tarball holds only built files, has no root entry, and its `core` entry imports no package | `scripts/pack-check.ts ui` | `bun run ui:pack:check` |
+| The packed `@tc96/ui` installs, typechecks and bundles in an app outside the repository | `scripts/test-consumer-package.ts` | `bun run test:consumer:package` |
+| The packed CLI installs every block in the example consumer and refuses primitives and patterns | `scripts/test-consumer-registry.ts` | `bun run test:consumer:registry` |
+| Unit tests of each layer | `bun test --isolate` | `bun run test` |
+| Formatting | `bun fmt`, `bunfig.toml` | `bun run format:check` |
+| Lint: `scripts`, `packages/registry/src` | `bun lint`, `bunfig.toml` | `bun run lint:ci` |
+
+Where each runs:
+
+- Pre-push hook: `bun run ci:static` (`lefthook.yml` extends `node_modules/@tc96/ci-kit/hooks/lefthook.yml`). It runs `ui-registry:check`, `boundaries:check`, `overrides:check`, `vocabulary:check`, `dates:check`, `domains:check`, `skills:check`, `composition:check`, `themes:check`, `core:check` and `typecheck`. The `ci:affected` step only echoes a skip message.
+- Pre-commit hook: `bun run ci:staged`, which formats and lints the staged files.
+- `.github/workflows/tooling.yml`, job `static`, on every pull request: `ui-registry:check`, `boundaries:check`, `overrides:check`, `composition:check`, `core:check`, `typecheck`, `format:check`, `lint:ci`, `storybook:typecheck`, `storybook:lint`, `build`, `ui:build` and `public-api:check`. Job `package`: `test:consumer:package` and `ui:pack:check`.
+- `.github/workflows/tooling.yml`, job `release`, on a `chore/release-*` branch or by hand: `build`, `test:consumer:registry`, `test:consumer:ssr`, `bench:views` and `pack:check`.
+- `.github/workflows/unit.yml`, every pull request: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks` and `test:registry`. `test:themes` is not in it.
+- `.github/workflows/storybook.yml`: the story tests and the Storybook and docs builds, only on a `chore/release-*` branch or by hand.
+- `.github/workflows/publish-ui.yml` and `publish.yml`: the publish gates (`test:consumer:package`, `ui:pack:check`, `public-api:check`; `typecheck`, `test`, `pack:check`).
+- `vocabulary:check`, `dates:check`, `domains:check`, `skills:check` and `themes:check` run in the pre-push hook and in `bun run check`, and in no workflow.
 
 ## Decisions in force
 
-<!-- Each foundation the project follows. Keep the rows that apply; versions and local changes: docs/foundations/README.md. -->
-
 | Decision | Doc |
 |---|---|
-| Capabilities, layers, boundaries, scales | [Feature Architecture](docs/foundations/feature-architecture.md) |
-| Data flow: layers, contract, reconcile | [Data Flow](docs/foundations/data-flow.md) |
-| Schemas: one source, everything derived | [Schema First](docs/foundations/schema-first.md) |
-| Monorepo: contract package, API route, refusal map | [Data Flow, monorepo](docs/foundations/data-flow-monorepo.md) |
-| BFF: server functions, queries, mutations | [Data Flow, BFF](docs/foundations/data-flow-bff.md) |
+| Layers and where a new piece goes | [Layer decision map](docs/architecture/layer-decision-map.md) |
+| Blocks above patterns, in categories | [ADR 0009](.specs/adr/0009-blocks-layer.md) |
+| `@tc96/ui` is the published package; the CLI installs blocks and themes | [ADR 0016](.specs/adr/0016-multiplatform-package.md), [Installation contract](docs/architecture/installation-contract.md) |
 | Test levels | [Testing](docs/foundations/testing.md); this project's: [docs/TESTING.md](docs/TESTING.md) |
 | Accessibility target | [Accessibility](docs/foundations/accessibility.md) |
 | Performance indicators | [Performance](docs/foundations/performance.md) |
