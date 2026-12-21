@@ -192,11 +192,11 @@ As fontes confirmam a direção, mas não confirmam tudo o que está implícito 
 
 ### Como o tc96 aplica
 
-O `boundaries:check` impede que `parttens` importe `blocks` e que um block importe outro: um block só importa a própria pasta e o `shared/` do seu grupo (`scripts/check-boundaries.ts`). Apontamentos para a regra valer na prática:
+O `bun run lint` (zonas de `bunfig.toml`) impede que `patterns` importe `blocks`. Que um block não importa outro é regra de arquitetura, conferida na revisão: um block só importa a própria pasta e o `shared/` do seu grupo. Apontamentos para a regra valer na prática:
 
 1. **"Pode consumir" não é "deve consumir".** Um block pode usar só `ui`; os blocks de auth vão usar `form`, `field`, `otp-field` e `card`, sem nenhum pattern.
 2. **Import por arquivo, não pelo barrel** (ADR 0005 D3). Pelo barrel, o item levaria todos os patterns.
-3. **Lacuna: os blocks entram no interior dos patterns.** Os editores de fluxo importam `flow/canvas/composition/flow-canvas/flow-canvas`, `flow/canvas/core` e outros caminhos internos (`packages/ui/src/blocks/AGENTS.md`, Dependents). Renomear um arquivo interno de um pattern quebra o block. Proposta: um block só importa o `index.ts` do pattern, o `core.ts` ou `composition/<nome>/index.ts`, e o `boundaries:check` passa a recusar os demais caminhos.
+3. **Lacuna: os blocks entram no interior dos patterns.** Os editores de fluxo importam `flow/canvas/composition/flow-canvas/flow-canvas`, `flow/canvas/core` e outros caminhos internos (`packages/ui/src/blocks/AGENTS.md`, Dependents). Renomear um arquivo interno de um pattern quebra o block. Proposta: um block só importa o `index.ts` do pattern, o `core.ts` ou `composition/<nome>/index.ts`, e a revisão passa a recusar os demais caminhos.
 4. **A atualização de um pattern checa os blocks instalados.** Ao instalar ou atualizar um pattern, a checagem de compatibilidade do CLI compila também os arquivos `.ts` e `.tsx` da pasta de blocks do consumidor (`packages/registry/src/check-compatibility.ts`, `dependents`) e relata só os erros que a atualização causa: o que o block já tinha de errado antes não aparece. Quando o consumidor atualiza `flow-canvas`, o `flow-2` que ele já tem é compilado junto.
 5. **Block não importa block,** nem dentro da mesma categoria. Peças do grupo ficam em `<grupo>/shared/`; peças entre grupos descem para pattern.
 6. **Um pattern não sabe que blocks existem:** nenhum slot, default ou label pensado para um block específico. Se um pattern precisa de algo que só um block tem, isso desce para o pattern ou para `ui`.
@@ -208,7 +208,7 @@ O `boundaries:check` impede que `parttens` importe `blocks` e que um block impor
 | --- | --- | --- | --- |
 | 1 | Raiz `Templates` do Storybook | manter, só com telas de demonstração, até elas virarem blocks de Solutions | renomear para `Screens` |
 | 2 | Página de Marketing feita de seções | a página copia as seções que usa (block não importa block) | permitir que um block de página importe blocks de seção da mesma categoria |
-| 3 | Lacuna 3: blocks importando o interior dos patterns | o `boundaries:check` aceita só `index.ts`, `core.ts` e `composition/<nome>/index.ts` | ficar como está |
+| 3 | Lacuna 3: blocks importando o interior dos patterns | a revisão aceita só `index.ts`, `core.ts` e `composition/<nome>/index.ts` | ficar como está |
 
 Já decidido no ADR 0009: os editores de fluxo são blocks; em 2026-11-24 o dono os moveu de `ai-agents/flow/` para `application/flow/` (`flow-1..4`), como no ReUI. Já feito na remoção de `elements`: os patterns dimensionam o Avatar do COSS por `--avatar-size`. Já feito no refactor do CLI: o alias é `blocks`, e quem ainda usa `aliases.templates`, o caminho `templates` do tsconfig ou `elements` recebe um aviso e continua funcionando.
 

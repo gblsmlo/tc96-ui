@@ -67,7 +67,7 @@ Loading:
 
 ```bash
 bun fmt --check packages/patterns/src/chat && bun lint --no-script packages/patterns/src/chat
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
 bun test packages/registry
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/chat/chats-panel
 ```

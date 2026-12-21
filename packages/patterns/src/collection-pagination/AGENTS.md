@@ -29,5 +29,5 @@ Slots: `collection-pagination`, `collection-pagination-page-size`, `collection-p
 
 ```bash
 bun fmt --check packages/patterns/src/collection-pagination && bun lint --no-script packages/patterns/src/collection-pagination
-bun run typecheck && bun run boundaries:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run public-api:check
 ```
