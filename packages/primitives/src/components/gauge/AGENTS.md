@@ -13,9 +13,9 @@ COSS has `Meter` and `Progress` but no segmented bar, stacked bar or ring; each 
 
 ## Architecture
 
-- Layer: `packages/ui`. `gauge.tsx` imports only Base UI `Meter`, `class-variance-authority` and `cn` from `@tc96/utils`.
-- Resolution: `packages/ui/package.json` exports `./gauge` as `./src/components/gauge/index.ts`, ahead of the `./*` pattern.
-- Manifest: the `gauge` item of `packages/ui/ui.manifest.json` lists the five files with `origin: "own"`; `sync:coss` never touches it.
+- Layer: `packages/primitives`. `gauge.tsx` imports only Base UI `Meter`, `class-variance-authority` and `cn` from `@tc96/utils`.
+- Resolution: `packages/primitives/package.json` exports `./gauge` as `./src/components/gauge/index.ts`, ahead of the `./*` pattern.
+- Manifest: the `gauge` item of `packages/primitives/ui.manifest.json` lists the five files with `origin: "own"`; `sync:coss` never touches it.
 
 ## Dependents
 

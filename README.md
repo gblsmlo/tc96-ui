@@ -140,12 +140,11 @@ Storybook opens on `http://localhost:6006`. It is the workbench and the document
 
 ```text
 packages/
-  ui/          @tc96/ui, the same package and layout a consumer receives
-    src/components/   ui components, listed in ui.manifest.json
-    src/hooks/ lib/   hooks and modules of the components
-    src/helpers/      React-free functions: amounts, dates, rich text
-    src/patterns/     patterns, one folder each, some grouped in families
-    src/blocks/       blocks, as <category>/<group>/<block>
+  core/        @tc96/core, React-free functions, vocabulary and prop contracts
+  primitives/  @tc96/primitives, the ui components (listed in ui.manifest.json), hooks and lib
+  patterns/    @tc96/patterns, one folder each, some grouped in families
+  blocks/      @tc96/blocks, as <category>/<group>/<block>
+  ui/          @tc96/ui, the published design system: tokens, core and web entries
   utils/       @tc96/utils, exports cn
   themes/      @tc96/themes, the theme presets as data and the CSS built from them
   registry/    the registry build and the CLI published as @tc96/cli
@@ -158,7 +157,7 @@ scripts/       the checks, the scoped test runner and the consumer tests
 .specs/        specs and architecture decision records (ADRs)
 ```
 
-Only `@tc96/cli` is published. `bun run build` writes it to `dist/cli` with the whole registry inside, so the CLI needs no hosting.
+Two packages are published. `bun run build` writes `@tc96/cli` to `dist/cli` with the whole registry inside, so the CLI needs no hosting; `bun run ui:build` writes `@tc96/ui` to `dist/ui`.
 
 ### Architecture
 
@@ -173,7 +172,7 @@ A pattern never imports a block, and a block never imports another block. Which 
 Three rules shape every piece:
 
 - **Controlled.** Data comes in through props and events go out through callbacks. No fetching, filtering, sorting or persistence inside a pattern or block.
-- **No CSS, tokens or theme.** Only layout classes on top of the ui components. A pattern never restates the radius, border or shadow of a component, and never wraps one to change how it looks; the component is changed in `packages/ui`.
+- **No CSS, tokens or theme.** Only layout classes on top of the ui components. A pattern never restates the radius, border or shadow of a component, and never wraps one to change how it looks; the component is changed in `packages/primitives`.
 - **One vocabulary.** Status and priority icons, tones and labels come from `@tc96/primitives/lib/vocabulary`, and every date a user sees is written by `@tc96/core/helpers/date`.
 
 These rules are enforced by scripts, all part of `bun run check`:
@@ -210,6 +209,9 @@ bun run test                  # bun tests: helpers, boundaries, patterns, blocks
 bun run test:scope <pattern>  # one pattern: Biome, bun tests, checks and its stories' plays
 bun run storybook:test        # every story's play in a browser, with axe
 bun run build                 # the registry and the CLI, into dist/
+bun run ui:build              # the @tc96/ui package, into dist/ui
+bun run test:consumer:package # pack @tc96/ui, install it in an app outside the repo, typecheck and bundle
+bun run ui:pack:check         # the @tc96/ui tarball holds only built files and every export
 bun run themes:build          # regenerate the example presets CSS
 bun run check                 # the full gate
 bun run release:check         # the full gate plus consumer installs, SSR, benchmarks and pack
@@ -240,6 +242,8 @@ bun run test:scope record-dialog
 ### Releases
 
 `@tc96/cli` is published by the `Publish` workflow, which runs on `main`, publishes to npm with provenance and creates the GitHub release. `feat` commits raise the minor version and `fix` commits the patch.
+
+`@tc96/ui` is versioned with changesets: a change to it adds a file in `.changeset/` (`bunx changeset`), `bun run ui:version` turns them into the version and `packages/ui/CHANGELOG.md`, and the `Publish @tc96/ui` workflow, started by hand, builds, tests the packed tarball and publishes `dist/ui`.
 
 ### Credits
 

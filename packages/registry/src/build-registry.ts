@@ -30,13 +30,12 @@ await mkdir(output, { recursive: true })
 const configuration = ts.readConfigFile('tsconfig.json', ts.sys.readFile)
 const parsed = ts.parseJsonConfigFileContent(configuration.config, ts.sys, root)
 const versions: Record<string, string> = {}
-{
+for (const layer of ['primitives', 'patterns', 'blocks']) {
   const manifest = JSON.parse(
-    await readFile('packages/ui/package.json', 'utf8'),
+    await readFile(`packages/${layer}/package.json`, 'utf8'),
   )
   Object.assign(versions, manifest.peerDependencies, manifest.dependencies)
 }
-const uiSource = resolve('packages/ui/src')
 // ui components, hooks, lib and utils are the consumer's: their imports are
 // rewritten to its aliases, never followed into the distributed files. Each
 // ui module a pattern imports becomes a ui registry dependency on the item
@@ -56,8 +55,8 @@ const uiModule = (specifier: string) => {
 }
 const uiSourcePath = (path: string) =>
   /^(hooks|lib)\//.test(path)
-    ? `packages/ui/src/${path}`
-    : `packages/ui/src/components/${path}`
+    ? `packages/primitives/src/${path}`
+    : `packages/primitives/src/components/${path}`
 const coreHelpers = resolve('packages/core/src/helpers')
 const patternsRoot = resolve('packages/patterns/src')
 const blocksRoot = resolve('packages/blocks/src')
@@ -75,8 +74,6 @@ function distributedPath(resolvedFile: string): string | undefined {
   if (patterns) return `patterns/${patterns}`
   const blocks = under(blocksRoot)
   if (blocks) return `blocks/${blocks}`
-  const viaUi = under(uiSource)
-  if (viaUi && /^(patterns|helpers|blocks)\//.test(viaUi)) return viaUi
   return undefined
 }
 function materialize(file: string): { file: string; content: string } {
@@ -95,7 +92,7 @@ interface UiManifestEntry {
   css?: unknown
 }
 const uiManifest = JSON.parse(
-  await readFile('packages/ui/ui.manifest.json', 'utf8'),
+  await readFile('packages/primitives/ui.manifest.json', 'utf8'),
 ) as { items: Record<string, UiManifestEntry> }
 const uiPaths = (name: string) =>
   uiManifest.items[name]?.paths ?? [`${name}.tsx`]
@@ -133,7 +130,7 @@ const entries: [ItemName, string][] = [
   ]),
   ...blockNames.map((name): [ItemName, string] => [
     name,
-    `packages/ui/src/blocks/${blockSources[name]}/index.ts`,
+    `packages/blocks/src/${blockSources[name]}/index.ts`,
   ]),
 ]
 for (const area of Object.values(itemAreas).flat())
@@ -305,13 +302,6 @@ for (const name of blockNames) {
     `${JSON.stringify({ ...item, prompt: await collectPrompt(name) }, null, 2)}\n`,
   )
 }
-const uiVersions: Record<string, string> = {}
-{
-  const manifest = JSON.parse(
-    await readFile('packages/ui/package.json', 'utf8'),
-  )
-  Object.assign(uiVersions, manifest.peerDependencies, manifest.dependencies)
-}
 await mkdir(join(output, 'ui'), { recursive: true })
 for (const [name, entry] of Object.entries(uiManifest.items)) {
   const external = new Set<string>()
@@ -352,7 +342,7 @@ for (const [name, entry] of Object.entries(uiManifest.items)) {
         type: 'registry:ui',
         files,
         dependencies: [...external].sort().map((pkg) => {
-          const version = uiVersions[pkg]
+          const version = versions[pkg]
           if (!version) throw new Error(`Missing ui dependency version: ${pkg}`)
           return `${pkg}@${version}`
         }),

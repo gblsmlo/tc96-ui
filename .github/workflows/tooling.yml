@@ -44,7 +44,33 @@ jobs:
       - run: bun run storybook:typecheck
       - run: bun run storybook:lint
       - run: bun run build
+      - run: bun run ui:build
       - run: bun run public-api:check
+
+  package:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-${{ runner.arch }}-
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run test:consumer:package
+      - run: bun run ui:pack:check
 
   release:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'chore/release-')

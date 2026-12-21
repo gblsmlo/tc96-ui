@@ -13,9 +13,9 @@ COSS has no text element. `Text` started in the removed `packages/elements` laye
 
 ## Architecture
 
-- Layer: `packages/ui`, the bottom of `templates` → `parttens` → `ui` → `utils`. `text.tsx` imports only Base UI (`useRender`, `mergeProps`), `class-variance-authority` and `cn` from `@tc96/utils`.
-- Resolution: `packages/ui/package.json` exports `./text` as `./src/components/text/index.ts`, ahead of the `./*` pattern; `tsconfig.base.json` maps `@tc96/primitives/*` to `packages/ui/src/components/*`, which reaches `text/index.ts` as a folder index.
-- Manifest: the `text` item of `packages/ui/ui.manifest.json` lists the five files of this folder with `origin: "own"`; `sync:coss` never touches it. `ui-registry:check` fails on a file here that the manifest does not list.
+- Layer: `packages/primitives`, the bottom of `templates` → `parttens` → `ui` → `utils`. `text.tsx` imports only Base UI (`useRender`, `mergeProps`), `class-variance-authority` and `cn` from `@tc96/utils`.
+- Resolution: `packages/primitives/package.json` exports `./text` as `./src/components/text/index.ts`, ahead of the `./*` pattern; `tsconfig.base.json` maps `@tc96/primitives/*` to `packages/primitives/src/components/*`, which reaches `text/index.ts` as a folder index.
+- Manifest: the `text` item of `packages/primitives/ui.manifest.json` lists the five files of this folder with `origin: "own"`; `sync:coss` never touches it. `ui-registry:check` fails on a file here that the manifest does not list.
 - Consumer: the registry item `ui/text.json` ships the five files to `<ui alias>/text/`, installed through the `@ui/text` registry dependency of every pattern that imports `@tc96/primitives/text`.
 
 ## Dependents

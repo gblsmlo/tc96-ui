@@ -14,7 +14,7 @@ import {
   ptBRVocabularyLabels,
   statusAppearance,
   statusCategories,
-} from '../packages/ui/src/lib/vocabulary'
+} from '../packages/primitives/src/lib/vocabulary'
 
 test('a domain state takes the appearance of its category', () => {
   expect(domainStateAppearance.paid).toBe(statusAppearance.done)

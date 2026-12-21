@@ -22,7 +22,9 @@ import {
 import { localImports, storyReference } from './story-reference'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const uiSource = join(root, 'packages/ui/src')
+const primitivesSource = join(root, 'packages/primitives/src')
+const patternsSource = join(root, 'packages/patterns/src')
+const blocksSource = join(root, 'packages/blocks/src')
 const storiesRoot = join(root, 'apps/storybook/src')
 
 const helpText = `usage: bun run assembly:prompt <item> [--cwd <consumer>]
@@ -38,7 +40,7 @@ Rules this script follows:
   Goal       the first sentence of the JSDoc of that first node (the root of
              the graph: the pattern's main component, or the block itself);
              its declaration is found in the item folder first, then in
-             packages/ui/src.
+             packages/primitives/src and packages/blocks/src.
   Parts      one row per node of composition.graph.json, with the import taken
              from the node's "from" and the required props of the component's
              first parameter type, with type and JSDoc.
@@ -362,8 +364,7 @@ function graphOf(path: string): Composition | undefined {
 const patternGraphs = () =>
   Object.values(patternSources).flatMap(
     (folder) =>
-      graphOf(join(uiSource, 'patterns', folder, 'composition.graph.json')) ??
-      [],
+      graphOf(join(patternsSource, folder, 'composition.graph.json')) ?? [],
   )
 
 function decomposition(composition: Composition) {
@@ -373,8 +374,7 @@ function decomposition(composition: Composition) {
     const graph = node.from.startsWith('@tc96/blocks/')
       ? graphOf(
           join(
-            uiSource,
-            'blocks',
+            blocksSource,
             node.from.slice('@tc96/blocks/'.length),
             'composition.graph.json',
           ),
@@ -429,7 +429,7 @@ function locate(item: PatternName | BlockName | string) {
     : blockSources[item as BlockName]
   return {
     folder,
-    source: join(uiSource, layer, folder),
+    source: join(layer === 'patterns' ? patternsSource : blocksSource, folder),
     stories: join(storiesRoot, layer, folder),
   }
 }
@@ -564,7 +564,12 @@ export async function collectPrompt(
   }
 
   const own = await indexDeclarations([patternDirectory])
-  uiIndex ??= indexDeclarations([uiSource])
+  uiIndex ??= indexDeclarations([
+    blocksSource,
+    ...['components', 'hooks', 'lib'].map((folder) =>
+      join(primitivesSource, folder),
+    ),
+  ])
   const wide = await uiIndex
   const index: Declarations = {
     components: new Map([...wide.components, ...own.components]),
@@ -614,7 +619,7 @@ export async function collectPrompt(
       `reference story ${composition.reference} not found under ${stories}`,
     )
   const sharedDirectory = block
-    ? join(uiSource, 'blocks', folder, '..', 'shared')
+    ? join(blocksSource, folder, '..', 'shared')
     : undefined
   const code =
     block && !template
@@ -630,12 +635,7 @@ export async function collectPrompt(
     block && frame
       ? blockNames.filter((name) => {
           const graph = graphOf(
-            join(
-              uiSource,
-              'blocks',
-              blockSources[name],
-              'composition.graph.json',
-            ),
+            join(blocksSource, blockSources[name], 'composition.graph.json'),
           )
           return (
             blockSources[name].split('/').slice(0, -1).join('/') === group &&

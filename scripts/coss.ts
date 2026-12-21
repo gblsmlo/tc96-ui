@@ -13,8 +13,8 @@ export async function fetchItem(url: string) {
 }
 
 export const registry = 'https://coss.com/ui/r'
-export const manifestPath = 'packages/ui/ui.manifest.json'
-export const sourceDirectory = 'packages/ui/src'
+export const manifestPath = 'packages/primitives/ui.manifest.json'
+export const sourceDirectory = 'packages/primitives/src'
 export const uiDirectories = ['components', 'hooks', 'lib'] as const
 
 /** Where a manifest path lives in the repo: hooks/ and lib/ sit beside components/. */

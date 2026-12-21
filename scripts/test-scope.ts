@@ -44,7 +44,9 @@ export function resolveScope(
 ): Scope {
   const declared = scopes[name]
   const folder = name.startsWith('blocks/') ? name : `patterns/${name}`
-  const source = `packages/ui/src/${folder}`
+  const source = name.startsWith('blocks/')
+    ? `packages/blocks/src/${name.slice('blocks/'.length)}`
+    : `packages/patterns/src/${name}`
   const stories = `apps/storybook/src/${folder}`
   if (!declared && !existsSync(path.join(root, source)))
     throw new Error(`Unknown scope: ${name} (no ${source})`)

@@ -131,7 +131,7 @@ Regras de desempate, na ordem:
 
 ## Categorias de block
 
-Caminho: `packages/ui/src/blocks/<categoria>/<grupo>/<block>/`. Story: `Blocks/<Categoria>/<Grupo>/<Nome>`. O nome no registry não leva a categoria e é único em todo o registry (`login-1`, não `application-login-1`).
+Caminho: `packages/blocks/src/<categoria>/<grupo>/<block>/`. Story: `Blocks/<Categoria>/<Grupo>/<Nome>`. O nome no registry não leva a categoria e é único em todo o registry (`login-1`, não `application-login-1`).
 
 | Categoria | Pasta | Escolha quando a tela serve para… | Grupos atuais e previstos | Patterns que costuma consumir |
 | --- | --- | --- | --- | --- |

@@ -1,12 +1,7 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.3.4/schema.json",
   "files": {
-    "includes": [
-      "**",
-      "!packages/ui/src/components",
-      "!packages/ui/src/hooks",
-      "!packages/ui/src/lib"
-    ]
+    "includes": ["**"]
   },
   "formatter": {
     "indentStyle": "space",

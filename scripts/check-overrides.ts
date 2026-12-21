@@ -25,7 +25,7 @@ export interface OverrideException {
 
 export const styledElements: Record<string, string[]> = {}
 
-const roots = ['packages/patterns/src', 'packages/ui/src/blocks']
+const roots = ['packages/patterns/src', 'packages/blocks/src']
 const exceptionsPath = 'scripts/override-exceptions.json'
 
 const neutral =
@@ -292,7 +292,7 @@ async function classStrings(
 
 export async function findOverrides(
   paths = roots,
-  uiRoot = 'packages/ui/src/components',
+  uiRoot = 'packages/primitives/src/components',
   styled = styledElements,
 ) {
   const found: (Omit<OverrideException, 'reason'> & { line: number })[] = []

@@ -7,7 +7,7 @@ Fonte única das regras, boas práticas e uso de acessibilidade e usabilidade do
 | Camada | Onde | Responsabilidade |
 | --- | --- | --- |
 | 1. Tema | `packages/themes/src/presets/` e `apps/example/packages/ui/src/styles.css` | Tokens do consumidor. Contraste nunca muda valor de token; a correção global é uma regra por `data-slot`. |
-| 2. UI e patterns | `packages/ui/src/components`, `packages/patterns/src`, `packages/ui/src/blocks` | Markup, ARIA, foco e o par cor/superfície certo. Uma violação real se corrige aqui, onde o elemento encontra a superfície. |
+| 2. UI e patterns | `packages/primitives/src/components`, `packages/patterns/src`, `packages/blocks/src` | Markup, ARIA, foco e o par cor/superfície certo. Uma violação real se corrige aqui, onde o elemento encontra a superfície. |
 | 3. Story | `apps/storybook/src/**/*.stories.tsx` | Renderiza cada estado e testa o comportamento no `play`. Não contorna o axe: uma exceção na story precisa de motivo em [Exceções](#exceções). |
 | 4. Config do Storybook | `apps/storybook/.storybook/preview.ts` | O `@storybook/addon-a11y` com `test: 'error'` roda o axe depois de cada story; as regras e exclusões que valem para todas as stories ficam aqui. |
 | 5. Runner | `@storybook/addon-vitest` em `apps/storybook/vitest.config.ts` | Executa render, `play` e axe no Chromium, nos projetos `storybook` (claro) e `storybook-dark` (escuro). |
@@ -280,15 +280,15 @@ O anel e o `Meter` usam `primary` (15:1 sobre o card); a trilha do anel e as bor
 
 ### `Alert`
 
-As decisões e as medidas do alert ficam em `packages/ui/src/components/alert/ACCESSIBILITY.md`.
+As decisões e as medidas do alert ficam em `packages/primitives/src/components/alert/ACCESSIBILITY.md`.
 
 ### `Badge`
 
-As decisões e as medidas do badge ficam em `packages/ui/src/components/badge/ACCESSIBILITY.md`.
+As decisões e as medidas do badge ficam em `packages/primitives/src/components/badge/ACCESSIBILITY.md`.
 
 ### `Menu`
 
-As decisões e as medidas do menu ficam em `packages/ui/src/components/menu/ACCESSIBILITY.md`.
+As decisões e as medidas do menu ficam em `packages/primitives/src/components/menu/ACCESSIBILITY.md`.
 
 ### `property-meta`
 
@@ -351,7 +351,7 @@ Contraste (medido em 2026-10-23, tema `Default`, cores do Tailwind 4.3.3 em sRGB
 
 O ícone do `Alert` `warning` do COSS usa `--warning`, que no claro não chega a 3:1; o inspector aplica `[&>svg]:text-warning-foreground` no `Alert`. `overrides:check` só acompanha borda, raio e sombra, e rejeitou uma exceção de cor como sem uso, então a classe não entra em `scripts/override-exceptions.json`. Nenhum valor de token mudou, e o axe das oito stories passa no claro e no escuro.
 
-As decisões e as medidas do `Alert` em `Primitives/Alert`, com a regra do `styles.css` do exemplo que redefine `--success` como `--success-foreground` e `--warning` como `--warning-foreground` em `[data-slot="alert"]`, ficam em `packages/ui/src/components/alert/ACCESSIBILITY.md`. Nota para o consumidor: sem essa regra no tema dele, os ícones de `success` e `warning` voltam a reprovar no claro, e por isso o inspector mantém a própria classe.
+As decisões e as medidas do `Alert` em `Primitives/Alert`, com a regra do `styles.css` do exemplo que redefine `--success` como `--success-foreground` e `--warning` como `--warning-foreground` em `[data-slot="alert"]`, ficam em `packages/primitives/src/components/alert/ACCESSIBILITY.md`. Nota para o consumidor: sem essa regra no tema dele, os ícones de `success` e `warning` voltam a reprovar no claro, e por isso o inspector mantém a própria classe.
 
 Contraste do `Toast` em `Primitives/Toast`, medido em 2026-11-02 nas cores computadas dos toasts abertos sobre `popover` (texto 4,5:1, ícone 3:1). O ícone de estado usa os mesmos `--success` e `--warning`, e falha no claro do mesmo jeito; a mesma regra do `styles.css` passou a valer também em `[data-slot="toast-icon"]`, o que cobre os toasts empilhados e os ancorados. O ícone de `loading` é o `popover-foreground` com 80% de opacidade, e o texto não muda. A mesma nota para o consumidor vale aqui.
 

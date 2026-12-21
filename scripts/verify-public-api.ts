@@ -1,4 +1,4 @@
-import { realpathSync } from 'node:fs'
+import { existsSync, realpathSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import ts from 'typescript'
@@ -8,6 +8,7 @@ import {
   patternNames,
   patternSources,
 } from '../packages/registry/src/manifest'
+import { exportsSnapshotPath, uiDist } from './ui-package'
 
 // The public API is what a consumer imports from the patterns alias: each
 // pattern barrel the registry installs, and the aggregate entry. Each block
@@ -23,7 +24,7 @@ const modules: Record<string, string> = {
   ...Object.fromEntries(
     blockNames.map((name) => [
       `block:${name}`,
-      `packages/ui/src/blocks/${blockSources[name]}/index.ts`,
+      `packages/blocks/src/${blockSources[name]}/index.ts`,
     ]),
   ),
 }
@@ -52,10 +53,33 @@ for (const [name, file] of Object.entries(modules)) {
     if (!exported.includes(key))
       throw new Error(`Unexpected runtime export ${name}/${key}`)
 }
+// The published @tc96/ui answers for its entries: removing one breaks every
+// app that imports it, so the built exports must match the recorded list.
+const uiManifestPath = `${uiDist}/package.json`
+if (!existsSync(uiManifestPath))
+  throw new Error(
+    `${uiDist} is not built. Run \`bun run ui:build\` and run the command again.`,
+  )
+const uiExports = Object.keys(
+  JSON.parse(await readFile(uiManifestPath, 'utf8')).exports,
+).sort()
 const baselinePath = 'docs/architecture/public-api-exports.json'
 if (process.argv.includes('--record')) {
   await writeFile(baselinePath, `${JSON.stringify(snapshot, null, 2)}\n`)
+  await writeFile(
+    exportsSnapshotPath,
+    `${JSON.stringify(uiExports, null, 2)}\n`,
+  )
 } else {
+  const recorded: string[] = JSON.parse(
+    await readFile(exportsSnapshotPath, 'utf8'),
+  )
+  const removed = recorded.filter((entry) => !uiExports.includes(entry))
+  const added = uiExports.filter((entry) => !recorded.includes(entry))
+  if (removed.length || added.length)
+    throw new Error(
+      `@tc96/ui exports differ from ${exportsSnapshotPath}: removed ${removed.join(', ') || 'none'}; added ${added.join(', ') || 'none'}. Record an intended change with \`bun run public-api:check --record\`.`,
+    )
   const baseline: Record<string, string[]> = JSON.parse(
     await readFile(baselinePath, 'utf8'),
   )
@@ -67,5 +91,5 @@ if (process.argv.includes('--record')) {
   }
 }
 console.log(
-  `Verified public exports and runtime imports across ${Object.keys(modules).length} entries.`,
+  `Verified public exports and runtime imports across ${Object.keys(modules).length} entries and ${uiExports.length} @tc96/ui exports.`,
 )

@@ -13,6 +13,7 @@
 ## Dependents
 
 - `packages/registry/src/build-registry.ts` writes `dist/cli/registry/themes/<name>.json`; `packages/registry/src/theme.ts` installs it.
+- `packages/ui/src/tokens` re-exports `presetTokens` and the tokens of every preset as `@tc96/ui/tokens`; `scripts/build-ui.ts` compiles `presetsCss` into `dist/ui/tokens.css` and the default preset into `dist/ui/web/styles.css`.
 - `apps/storybook/.storybook/preview.ts`, the `Theme picker` story and the `settings-preference-3` fixture read `themeOptions`.
 
 ## Invariants
@@ -21,7 +22,7 @@
 - `destructive-foreground` is the COSS destructive text on a surface, not text on the destructive fill.
 - `fonts` lists only families Google Fonts serves (`onGoogleFonts`) that a stack names first.
 - Values may use Tailwind functions (`--alpha()`, `var(--color-*)`), which only the consumer's Tailwind build resolves.
-- Shadows are surface tokens drawn in `--shadow-color` (base group, per mode) (`--card-shadow`, `--popover-shadow`, `--input-shadow`, `--sidebar-shadow`, `--chart-shadow`) read in `packages/ui` as `shadow-(shadow:--card-shadow)` and so on. The `shadow:` hint lets the consumer's `tailwind-merge` replace it with `shadow-none`; a named utility (`shadow-card`) is not recognized as a shadow and would survive the merge. Tailwind compiles its own shadow scale into the class, so redefining `--shadow-xs` per theme has no effect. `--spacing` and `--tracking-*` stay out.
+- Shadows are surface tokens drawn in `--shadow-color` (base group, per mode) (`--card-shadow`, `--popover-shadow`, `--input-shadow`, `--sidebar-shadow`, `--chart-shadow`) read in `packages/primitives` as `shadow-(shadow:--card-shadow)` and so on. The `shadow:` hint lets the consumer's `tailwind-merge` replace it with `shadow-none`; a named utility (`shadow-card`) is not recognized as a shadow and would survive the merge. Tailwind compiles its own shadow scale into the class, so redefining `--shadow-xs` per theme has no effect. `--spacing` and `--tracking-*` stay out.
 
 ## Verify
 

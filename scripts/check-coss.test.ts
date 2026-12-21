@@ -24,9 +24,9 @@ async function workspace(
   items: Record<string, unknown> = {},
 ) {
   root = await mkdtemp(join(tmpdir(), 'tc96-ui-'))
-  await mkdir(join(root, 'packages/ui/src'), { recursive: true })
+  await mkdir(join(root, 'packages/primitives/src'), { recursive: true })
   await writeFile(
-    join(root, 'packages/ui/ui.manifest.json'),
+    join(root, 'packages/primitives/ui.manifest.json'),
     JSON.stringify({ items: { button: { origin: 'coss' }, ...items } }),
   )
   for (const [name, content] of Object.entries(files)) {
