@@ -62,6 +62,53 @@ test('rejects helpers depending on React or on another layer', async () => {
   expect(result.stderr).toContain('helpers cannot depend on utils')
 })
 
+test('lets core contracts stand on their own', async () => {
+  const result = await workspace({
+    'packages/core/src/contracts/button.ts':
+      "export const buttonSizeNames = ['default'] as const\n",
+    'packages/core/src/vocabulary.ts':
+      "import { buttonSizeNames } from './contracts/button'\nexport const sizes = buttonSizeNames\n",
+  })
+  expect(result.status).toBe(0)
+})
+
+test('rejects core depending on React or React DOM', async () => {
+  const result = await workspace({
+    'packages/core/src/contracts/button.ts':
+      "import type { ReactNode } from 'react'\nimport { createPortal } from 'react-dom'\n",
+  })
+  expect(result.status).not.toBe(0)
+  expect(result.stderr).toContain(
+    'packages/core/src/contracts/button.ts: core cannot depend on React or UI',
+  )
+  expect(
+    result.stderr.match(/core cannot depend on React or UI/g),
+  ).toHaveLength(2)
+})
+
+test('rejects core depending on React Native', async () => {
+  const result = await workspace({
+    'packages/core/src/contracts/button.ts':
+      "import { View } from 'react-native'\nimport * as Slot from '@rn-primitives/slot'\n",
+  })
+  expect(result.status).not.toBe(0)
+  expect(
+    result.stderr.match(/core cannot depend on React Native/g),
+  ).toHaveLength(2)
+  expect(result.stderr).not.toContain('core cannot depend on React or UI')
+})
+
+test('rejects core depending on primitives, patterns or blocks', async () => {
+  const result = await workspace({
+    'packages/core/src/contracts/button.ts':
+      "import { Button } from '@tc96/primitives/button'\nimport { Kanban } from '@tc96/patterns'\nimport { page } from '@tc96/blocks/auth/login-1/login-1'\n",
+  })
+  expect(result.status).not.toBe(0)
+  expect(result.stderr).toContain('core cannot depend on ui')
+  expect(result.stderr).toContain('core cannot depend on patterns')
+  expect(result.stderr).toContain('core cannot depend on blocks')
+})
+
 test('rejects ui depending on patterns', async () => {
   const result = await workspace({
     'packages/primitives/src/components/button.tsx':

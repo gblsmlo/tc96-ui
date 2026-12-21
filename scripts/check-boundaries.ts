@@ -29,6 +29,7 @@ const layerRoots: Record<string, string[]> = {
   themes: ['packages/themes/src', 'packages/themes/scripts'],
   registry: ['packages/registry/src'],
 }
+const reactNative = /^(react-native|@react-native\/|@rn-primitives\/)/
 function layerOfFile(file: string) {
   return Object.entries(layerRoots).find(([, roots]) =>
     roots.some((root) => file.startsWith(`${root}/`)),
@@ -129,11 +130,11 @@ for (const [owner, roots] of Object.entries(layerRoots)) {
         if (!module || !cossModules.has(module))
           violations.push(`${file}: ${specifier} is not in the ui manifest`)
       }
-      if (
-        (owner === 'utils' || owner === 'helpers' || owner === 'core') &&
-        /^(react|@base-ui)/.test(specifier)
-      ) {
-        violations.push(`${file}: ${owner} cannot depend on React or UI`)
+      if (owner === 'utils' || owner === 'helpers' || owner === 'core') {
+        if (reactNative.test(specifier))
+          violations.push(`${file}: ${owner} cannot depend on React Native`)
+        else if (/^(react|@base-ui)/.test(specifier))
+          violations.push(`${file}: ${owner} cannot depend on React or UI`)
       }
       if (specifier.startsWith('@/'))
         violations.push(`${file}: unresolved legacy alias ${specifier}`)
