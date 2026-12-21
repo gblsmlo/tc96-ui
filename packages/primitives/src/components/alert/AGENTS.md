@@ -16,7 +16,7 @@ The parts come from COSS and are owned by this repo (ADR 0008): every change to 
 - Layer: `packages/primitives`, the bottom of `templates` → `parttens` → `ui` → `utils`. `alert.tsx` imports only `class-variance-authority` and `cn` from `@tc96/utils`.
 - Resolution: `packages/primitives/package.json` exports `./alert` as `./src/components/alert/index.ts`, ahead of the `./*` → `./src/components/*.tsx` pattern; `tsconfig.base.json` maps `@tc96/primitives/*` to `packages/primitives/src/components/*`, which reaches `alert/index.ts` as a folder index.
 - Manifest: the `alert` item of `packages/primitives/ui.manifest.json` lists the five files of this folder and the status color tokens (`cssVars`). `ui-registry:check` fails on a file here that the manifest does not list.
-- Scripts: `scripts/check-boundaries.ts` and `packages/registry/src/build-registry.ts` read a manifest path ending in `/index` as the folder module, so `@tc96/primitives/alert` resolves to the `alert` item.
+- Scripts: `packages/registry/src/build-registry.ts` reads a manifest path ending in `/index` as the folder module, so `@tc96/primitives/alert` resolves to the `alert` item.
 - Consumer: the registry item `ui/alert.json` ships the five files to `<ui alias>/alert/`. A consumer that already has a single `alert.tsx` keeps it, and that file wins over the folder in module resolution.
 - Theme: one rule of the consumer's stylesheet belongs to the alert, `[data-slot="alert"]` redefining `--success` and `--warning` as their `-foreground` (`apps/example/packages/ui/src/styles.css`), shared with `[data-slot="toast-icon"]`; see `ACCESSIBILITY.md`.
 
@@ -45,7 +45,7 @@ The parts come from COSS and are owned by this repo (ADR 0008): every change to 
 
 ```bash
 bun run typecheck && bun run storybook:typecheck
-bun run ui-registry:check && bun run boundaries:check && bun run overrides:check
+bun run ui-registry:check && bun run lint && bun run overrides:check
 bun test scripts/ui-tokens.test.ts   # TOKENS.md against the class strings
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/primitives/alert
 ```

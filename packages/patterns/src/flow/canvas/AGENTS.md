@@ -16,7 +16,7 @@ A controlled graph editor on `@xyflow/react`: `FlowCanvas` (its own `ReactFlowPr
 | `types/` | the props, labels and the React Flow node and edge types |
 | `core.ts` | the React-free vocabulary of the whole `flow` family (`FlowStep`, `FlowConnection`, `tidyTree`, `flowStepNodeSize`, `parseStepTransfer`, ...), with `core.test.ts`; owned by the plan, not edited by the canvas. `flowStepNodeSize` moved here from `lib/steps.ts` in T5 so a template reaches it through `@tc96/patterns/flow/canvas/core`, the only `.ts` entry of the `exports` map |
 
-Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `store/`, `types/`, `core.ts`; `components/` → `lib/`, `store/`, `types/`, `core.ts` and `@tc96/ui` (COSS, `IconFrame`); `lib/`, `hooks/` and `store/` → `core.ts` and `types/`. `@xyflow/react` is imported only inside this folder (`scripts/check-boundaries.test.ts`). No import into another pattern.
+Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `store/`, `types/`, `core.ts`; `components/` → `lib/`, `store/`, `types/`, `core.ts` and `@tc96/ui` (COSS, `IconFrame`); `lib/`, `hooks/` and `store/` → `core.ts` and `types/`. `@xyflow/react` is imported only inside this folder (`bun run lint`). No import into another pattern.
 
 ## Dependents
 
@@ -59,7 +59,7 @@ Drop:
 ```bash
 bun test --isolate packages/patterns/src/flow/canvas/core.test.ts packages/patterns/src/flow/canvas/lib
 bun run typecheck && bun run storybook:typecheck
-bun run ui-registry:check && bun run boundaries:check && bun run overrides:check
+bun run ui-registry:check && bun run lint && bun run overrides:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/flow/canvas
 bun run build:registry
 ```

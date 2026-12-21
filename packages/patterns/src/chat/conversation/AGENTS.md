@@ -12,7 +12,7 @@ The COSS Chat parts, unmodified in behavior: `ChatConversation` (the scrolling t
 | `index.ts` | the barrel the patterns aggregate re-exports |
 | `composition.graph.json` | the graph of the `chat-conversation` registry item |
 
-Import direction: the parts import each other by relative path and the COSS primitives through `@tc96/primitives/<component>`; nothing in `packages/primitives` imports this folder (`boundaries:check`). `motion` is a dependency of `packages/patterns/package.json`.
+Import direction: the parts import each other by relative path and the COSS primitives through `@tc96/primitives/<component>`; nothing in `packages/primitives` imports this folder (`bun run lint`). `motion` is a dependency of `packages/patterns/package.json`.
 
 ## Dependents
 
@@ -24,7 +24,7 @@ Import direction: the parts import each other by relative path and the COSS prim
 ## Verify
 
 ```bash
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run composition:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run overrides:check && bun run composition:check && bun run public-api:check
 bun test --isolate packages/registry/src
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/chat/conversation
 ```

@@ -41,7 +41,7 @@ COSS has no text element. `Text` started in the removed `packages/elements` laye
 
 ```bash
 bun run typecheck && bun run storybook:typecheck
-bun run ui-registry:check && bun run boundaries:check && bun run overrides:check
+bun run ui-registry:check && bun run lint && bun run overrides:check
 bun test scripts/ui-tokens.test.ts
 cd apps/storybook && bunx vitest run --project=storybook src/ui/text
 ```

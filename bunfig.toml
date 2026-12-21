@@ -25,3 +25,29 @@ ignorePatterns = [
 "jsx-a11y/label-has-associated-control" = "error"
 "jsx-a11y/no-noninteractive-tabindex" = "error"
 "jsx-a11y/no-static-element-interactions" = "warn"
+"import/no-cycle" = ["error", { allowUnsafeDynamicCyclicDependency = true }]
+"no-restricted-imports" = ["error", { patterns = [
+  { regex = "^@tc96/ui(/|$)", message = "No workspace package imports the @tc96/ui facade." },
+  { regex = "^@/", message = "The legacy @/ alias does not resolve here." },
+] }]
+# Layer direction: one zone per layer, listing what it may not import. The
+# react-free globs name Bun's store because imports resolve to real paths, and
+# "react" itself resolves to @types/react.
+"import/no-restricted-paths" = ["error", { zones = [
+  { target = "./packages/utils/src", from = ["./packages/core", "./packages/primitives", "./packages/patterns", "./packages/blocks", "./packages/themes", "./packages/registry"], message = "Layer direction: utils may import no other layer." },
+  { target = "./packages/core/src/helpers", from = ["./packages/utils", "./packages/primitives", "./packages/patterns", "./packages/blocks", "./packages/themes", "./packages/registry"], message = "Layer direction: helpers may import no other layer." },
+  { target = "./packages/core/src/helpers", from = "./packages/core/src", except = ["./helpers"], message = "Layer direction: helpers may import no other layer." },
+  { target = ["./packages/core/src/*.{ts,tsx}", "./packages/core/src/!(helpers)/**"], from = ["./packages/core/src/helpers", "./packages/utils", "./packages/primitives", "./packages/patterns", "./packages/blocks", "./packages/themes", "./packages/registry"], message = "Layer direction: core may import no other layer." },
+  { target = ["./packages/primitives/src/components", "./packages/primitives/src/hooks", "./packages/primitives/src/lib"], from = ["./packages/core/src/helpers", "./packages/patterns", "./packages/blocks", "./packages/themes", "./packages/registry"], message = "Layer direction: ui may import only utils and core." },
+  { target = "./packages/patterns/src", from = ["./packages/blocks", "./packages/themes", "./packages/registry"], message = "Layer direction: patterns may not import blocks, themes or registry." },
+  { target = "./packages/blocks/src", from = ["./packages/themes", "./packages/registry"], message = "Layer direction: blocks may not import themes or registry." },
+  { target = ["./packages/themes/src", "./packages/themes/scripts"], from = ["./packages/utils", "./packages/core", "./packages/primitives", "./packages/patterns", "./packages/blocks", "./packages/registry"], message = "Layer direction: themes may import no other layer." },
+  { target = "./packages/registry/src", from = ["./packages/utils", "./packages/core", "./packages/primitives", "./packages/patterns", "./packages/blocks"], message = "Layer direction: registry may import only themes." },
+  { target = "./packages/ui/src/tokens", from = ["./packages/utils", "./packages/core", "./packages/primitives", "./packages/patterns", "./packages/blocks", "./packages/registry", "./packages/ui/src/core", "./packages/ui/src/web"], message = "Layer direction: package-tokens may import only themes." },
+  { target = "./packages/ui/src/core", from = ["./packages/utils", "./packages/primitives", "./packages/patterns", "./packages/blocks", "./packages/registry", "./packages/ui/src/tokens", "./packages/ui/src/web"], message = "Layer direction: package-core may import only core, helpers and themes." },
+  { target = "./packages/ui/src/web", from = ["./packages/utils", "./packages/core", "./packages/blocks", "./packages/themes", "./packages/registry", "./packages/ui/src/tokens", "./packages/ui/src/core"], message = "Layer direction: package-web may import only primitives and patterns." },
+  { target = ["./packages/utils/src", "./packages/core/src", "./packages/primitives/src/components", "./packages/primitives/src/hooks", "./packages/primitives/src/lib", "./packages/patterns/src", "./packages/blocks/src", "./packages/themes/src", "./packages/themes/scripts", "./packages/registry/src"], from = "./packages/ui", message = "No workspace package imports the @tc96/ui facade." },
+  { target = ["./packages/utils/src", "./packages/core/src", "./packages/ui/src/tokens", "./packages/ui/src/core"], from = ["**/.bun/react*/**", "**/.bun/@types+react*/**", "**/.bun/@base-ui+*/**", "**/.bun/@react-native+*/**", "**/.bun/@rn-primitives+*/**"], message = "React-free layer: no React, React Native or Base UI." },
+  { target = "./packages/ui/src/core", from = ["./packages/core/src/helpers/clipboard.ts", "./packages/core/src/property-tone.ts"], message = "The core entry compiles without the DOM (INV-3)." },
+  { target = ["./packages/patterns/src/*.{ts,tsx}", "./packages/patterns/src/flow/*.{ts,tsx}", "./packages/patterns/src/!(flow)/**", "./packages/patterns/src/flow/!(canvas)/**", "./packages/blocks/src"], from = "**/.bun/@xyflow+react*/**", message = "@xyflow/react stays inside patterns/flow/canvas." },
+] }]

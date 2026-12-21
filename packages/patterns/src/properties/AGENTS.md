@@ -132,7 +132,7 @@ bun run test:scope properties                                    # every node, 3
 bun run test:scope properties --deps                             # adds checklist, 44 story files
 bun test --isolate packages/patterns/src/properties
 bun fmt --check packages/patterns/src/properties && bun lint --no-script packages/patterns/src/properties
-bun run typecheck && bun run boundaries:check && bun run overrides:check && bun run public-api:check
+bun run typecheck && bun run lint && bun run overrides:check && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/properties
 ```
 
