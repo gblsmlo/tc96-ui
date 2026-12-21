@@ -1,5 +1,4 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/primitives/button'
 import {
   type ActivityEntry,
   ActivityFeedWidget,
@@ -10,6 +9,7 @@ import {
   defineActivity,
   PipelineWidget,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component'
 import { CrmCanvas } from './crm-canvas.tsx'

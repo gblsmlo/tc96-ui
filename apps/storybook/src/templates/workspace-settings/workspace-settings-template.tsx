@@ -1,3 +1,10 @@
+import {
+  SettingsRow,
+  SettingsSection,
+  SettingsSectionDescription,
+  SettingsSectionHeader,
+  SettingsSectionTitle,
+} from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import { Input } from '@tc96/primitives/input'
 import {
@@ -6,13 +13,6 @@ import {
   InputGroupInput,
   InputGroupText,
 } from '@tc96/primitives/input-group'
-import {
-  SettingsRow,
-  SettingsSection,
-  SettingsSectionDescription,
-  SettingsSectionHeader,
-  SettingsSectionTitle,
-} from '@tc96/patterns'
 import {
   Select,
   SelectItem,

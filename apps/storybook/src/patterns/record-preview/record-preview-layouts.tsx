@@ -1,5 +1,5 @@
-import { Button } from '@tc96/primitives/button'
 import { RecordPreview, RecordPreviewBody } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { useState } from 'react'
 import type { RecordPreviewControls } from './record-preview-controls.ts'
 

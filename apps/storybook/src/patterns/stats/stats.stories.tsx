@@ -1,10 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { AreaMetricWidget, MetricWidget, TrendIndicator } from '@tc96/patterns'
 import { Badge } from '@tc96/primitives/badge'
-import {
-  AreaMetricWidget,
-  MetricWidget,
-  TrendIndicator,
-} from '@tc96/patterns'
 import { expect, within } from 'storybook/test'
 import { metaComponent } from '../../test-utils/meta-component'
 import { initialCampaigns } from '../collection/fixtures/campaigns'

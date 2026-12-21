@@ -1,6 +1,4 @@
 import { TrayIcon } from '@phosphor-icons/react'
-import { ChatEmptyState } from '@tc96/primitives/chat/chat-states'
-import { MenuRadioGroup, MenuRadioItem } from '@tc96/primitives/menu'
 import {
   ChatsPanel,
   ChatsPanelItem,
@@ -10,6 +8,8 @@ import {
   ViewSettings,
   ViewSettingsSection,
 } from '@tc96/patterns'
+import { ChatEmptyState } from '@tc96/primitives/chat/chat-states'
+import { MenuRadioGroup, MenuRadioItem } from '@tc96/primitives/menu'
 import type { ChatsPanelControls } from './chats-panel-controls.ts'
 import { ChatAvatar, channels, chats, unreadLabel } from './fixtures/chats'
 

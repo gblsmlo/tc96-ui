@@ -1,5 +1,10 @@
 import { Button } from '@tc96/primitives/button'
-import { Field, FieldDescription, FieldError, FieldLabel } from '@tc96/primitives/field'
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from '@tc96/primitives/field'
 import { Form } from '@tc96/primitives/form'
 import { Label } from '@tc96/primitives/label'
 import {

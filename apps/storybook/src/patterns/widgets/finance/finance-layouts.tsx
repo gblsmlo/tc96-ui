@@ -4,7 +4,6 @@ import {
   LightningIcon,
   SparkleIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
 import {
   AssetList,
   AssetListItem,
@@ -21,6 +20,7 @@ import {
   TrendIndicator,
   type WidgetTone,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { type ReactElement, useState } from 'react'
 import type { FinanceControls, FinanceTone } from './finance-controls.ts'
 import {

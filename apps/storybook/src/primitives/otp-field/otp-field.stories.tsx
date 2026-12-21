@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@tc96/primitives/otp-field'
+import {
+  OTPField,
+  OTPFieldInput,
+  OTPFieldSeparator,
+} from '@tc96/primitives/otp-field'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { OTPFieldCanvas } from './otp-field-frame.tsx'
 import {

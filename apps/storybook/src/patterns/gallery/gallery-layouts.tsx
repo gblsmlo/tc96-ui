@@ -1,4 +1,5 @@
 import { DotsThreeIcon } from '@phosphor-icons/react'
+import { GalleryView } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import {
   Card,
@@ -7,7 +8,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@tc96/primitives/card'
-import { GalleryView } from '@tc96/patterns'
 import { Separator } from '@tc96/primitives/separator'
 import { Text } from '@tc96/primitives/text'
 import { useEffect, useState } from 'react'

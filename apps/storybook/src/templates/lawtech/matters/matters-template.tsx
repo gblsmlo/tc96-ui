@@ -22,8 +22,8 @@ import {
   legalMatterTakesPhase,
   legalParts,
 } from '@tc96/blocks/data/legal'
-import { Button } from '@tc96/primitives/button'
 import { PageFrame, type RecordPreviewValue } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { Stack } from '@tc96/primitives/stack'
 import { Text } from '@tc96/primitives/text'
 import { useState } from 'react'

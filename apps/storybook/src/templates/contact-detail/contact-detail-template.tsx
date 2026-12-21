@@ -9,8 +9,6 @@ import {
   RadioButtonIcon,
   TagIcon,
 } from '@phosphor-icons/react'
-import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
-import { Button } from '@tc96/primitives/button'
 import { formatDate, parseDayOrInstant } from '@tc96/core/helpers/date'
 import { getInitials } from '@tc96/core/helpers/initials'
 import {
@@ -28,6 +26,8 @@ import {
   TextProperty,
   type WidgetTone,
 } from '@tc96/patterns'
+import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
+import { Button } from '@tc96/primitives/button'
 import { Text } from '@tc96/primitives/text'
 import {
   type Contact,

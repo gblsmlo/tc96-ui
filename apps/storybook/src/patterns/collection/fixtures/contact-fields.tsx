@@ -1,5 +1,3 @@
-import { Checkbox } from '@tc96/primitives/checkbox'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   createSelectColumn,
   type DataGridColumnDef,
@@ -16,6 +14,8 @@ import {
   SelectProperty,
   TagsProperty,
 } from '@tc96/patterns'
+import { Checkbox } from '@tc96/primitives/checkbox'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   ptBRPhoneCountries,
   ptBRPropertyLabels,

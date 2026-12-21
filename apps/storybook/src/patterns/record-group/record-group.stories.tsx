@@ -7,7 +7,6 @@ import {
   UserIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Input } from '@tc96/primitives/input'
 import {
   Checklist,
   DateProperty,
@@ -30,6 +29,7 @@ import {
   SelectProperty,
   TextProperty,
 } from '@tc96/patterns'
+import { Input } from '@tc96/primitives/input'
 import { type ComponentProps, useState } from 'react'
 import {
   expect,

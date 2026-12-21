@@ -1,8 +1,5 @@
 import { EnvelopeSimpleIcon, TrashIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@tc96/primitives/button'
-import { Field, FieldLabel } from '@tc96/primitives/field'
-import { Input } from '@tc96/primitives/input'
 import {
   FlowInspector,
   FlowInspectorDetails,
@@ -13,6 +10,9 @@ import {
   type FlowLogEntry,
   type FlowLogFilter,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
+import { Field, FieldLabel } from '@tc96/primitives/field'
+import { Input } from '@tc96/primitives/input'
 import {
   Select,
   SelectItem,

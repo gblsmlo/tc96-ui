@@ -1,8 +1,5 @@
 import { TagIcon, XIcon } from '@phosphor-icons/react'
-import {
-  IconLabelProperty,
-  type IconLabelPropertyProps,
-} from '@tc96/patterns'
+import { IconLabelProperty, type IconLabelPropertyProps } from '@tc96/patterns'
 import type {
   IconLabelControls,
   IconLabelElement,
