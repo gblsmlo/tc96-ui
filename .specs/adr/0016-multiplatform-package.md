@@ -28,7 +28,7 @@ Vamos publicar o design system como um pacote npm, `@tc96/ui`, com quatro entrad
 | --- | --- |
 | D1. Entradas | `@tc96/ui/tokens`, `@tc96/ui/core`, `@tc96/ui/web` e `@tc96/ui/native`. Todo import nomeia a plataforma |
 | D2. `tokens` | Cores, espaços, fontes e raios, gerados dos presets de `packages/themes` (ADR 0011) como variáveis CSS e como objeto JS. Não importa nada |
-| D3. `core` | Tipos das props, variantes e lógica em TypeScript puro. Importa só `tokens`; sem DOM e sem React Native |
+| D3. `core` | Tipos das props e lógica em TypeScript puro; as variantes ficam no arquivo de cada componente por enquanto (dono, 2026-12-20). Importa só `tokens`; sem DOM e sem React Native |
 | D4. `web` | Os componentes de hoje, sobre Base UI e Tailwind, e um `styles.css` gerado para apps sem Tailwind. Serve navegador, Electron e Tauri |
 | D5. `native` | Componentes React Native sobre [rn-primitives](https://github.com/founded-labs/react-native-reusables) e Uniwind; `StyleSheet` com os tokens se o piloto reprovar o Uniwind. React Native 0.81 ou mais (Expo SDK 54) |
 | D6. Fronteira | `core` não importa `web` nem `native`; `native` não importa `web`. Uma regra de lint garante, porque o pacote único não impede o import |
@@ -66,12 +66,7 @@ Vamos publicar o design system como um pacote npm, `@tc96/ui`, com quatro entrad
   - Uma quebra só da web obriga major também para quem usa `native`.
   - Dois executores de teste (Bun e Jest).
   - Uniwind e NativeWind v5 são recentes; o piloto pode levar a `StyleSheet`.
-- **Phases:**
-  1. Tokens gerados de `packages/themes`, com a web renderizando igual.
-  2. Contrato em `core`, sem tipos do DOM, com a regra de fronteira no CI.
-  3. Publicação de `tokens`, `core` e `web`, com o app de exemplo no CI.
-  4. Piloto `native` com Button, Text, Input, Checkbox e Card num app Expo SDK 54.
-  5. Expansão do `native`, pelos componentes que os apps mobile usam.
+- **Phases:** em [`.specs/multiplatform-package/tasks/0001-phased-plan.md`](../multiplatform-package/tasks/0001-phased-plan.md), com a documentação que sai ou muda em cada fase.
 - **Verifiable invariants:**
 
 | Invariante | Tipo | Como verificar |
