@@ -144,7 +144,7 @@ Everything from here on is about working in this repository. The copy of this fi
 
 ### Setup
 
-You need [Bun](https://bun.sh) 1.4.2 (the version in `packageManager`) and Node 22.12 or newer; `mise.toml` and `.node-version` pin the Node the maintainers use.
+You need [Bun](https://bun.sh) 1.5.0 (the version in `packageManager`) and Node 22.12 or newer; `mise.toml` and `.node-version` pin the Node the maintainers use.
 
 ```bash
 git clone https://github.com/gblsmlo/tc96-ui.git
