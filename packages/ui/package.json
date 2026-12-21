@@ -10,7 +10,8 @@
     "./tokens": "./src/tokens/index.ts"
   },
   "scripts": {
-    "prepublishOnly": "echo 'Publish dist/ui: bun run ui:build, then npm publish from dist/ui.' && exit 1"
+    "prepublishOnly": "echo 'Publish dist/ui: bun run ui:build, then npm publish from dist/ui.' && exit 1",
+    "typecheck": "tsc --noEmit -p ."
   },
   "devDependencies": {
     "@tc96/core": "workspace:*",

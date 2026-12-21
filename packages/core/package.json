@@ -8,5 +8,9 @@
     "./property-tone": "./src/property-tone.ts",
     "./composer-query": "./src/composer-query.ts",
     "./vocabulary": "./src/vocabulary.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.core.json",
+    "test": "bun run --cwd ../.. test:helpers"
   }
 }
