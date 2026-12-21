@@ -13,7 +13,7 @@ inputs: .specs/adr/0016-multiplatform-package.md (Proposed); docs/architecture/t
 
 | Arquivo | Situação |
 | --- | --- |
-| `.specs/adr/0016-multiplatform-package.md` | Proposed; D1 a D9 e quatro perguntas em aberto |
+| `.specs/adr/0016-multiplatform-package.md` | Proposed; D1 a D10 e duas perguntas em aberto (nome e conteúdo de `core`, fase 2; npm público, fase 3) |
 | `docs/architecture/tc96-ui.md` | decisão "sem biblioteca npm" (`:275`) e a linha da tabela de decisões (`:446`) |
 | `README.md` | apresenta o tc96 como código copiado, não dependência (`:24`, `:36`) |
 | `packages/ui/package.json` | o nome `@tc96/ui` já é de um pacote privado: a casca de symlinks e o `ui.manifest.json` |
@@ -36,11 +36,11 @@ As Fases 1 e 2 podem correr em paralelo: uma mexe em `packages/themes`, a outra 
 
 ### Por onde começar
 
-1. Dono responde as quatro perguntas em aberto do ADR 0016 (T0.1). Sem a resposta sobre quais camadas entram em `web`, não dá para saber quais documentos saem.
-2. ADR 0016 responde ao motivo da decisão antiga (T0.2): `tc96-ui.md:275` diz que um pacote compilado não consegue importar o COSS do consumidor. No novo modelo o consumidor usa os primitivos do pacote, não os dele.
-3. Decidir o destino do pacote privado `packages/ui`, que ocupa o nome `@tc96/ui` (T0.3).
-4. Retirar ou corrigir os documentos que já estão desatualizados hoje, antes de qualquer código (T0.4).
-5. Com o ADR aceito, marcar como substituídas as passagens de `tc96-ui.md` que ele troca (T0.5).
+1. Feito em 2026-12-20: o dono respondeu as perguntas do ADR 0016 (T0.1). `web` guarda `primitives` e `patterns`; `blocks` e temas ficam no CLI; `@tc96/core` continua pacote próprio; os tokens ficam no formato de `packages/themes`; `packages/ui` será removido (fase 3). Ficam para depois o conteúdo e o nome de `core` (fase 2) e o npm público (fase 3).
+2. Feito em 2026-12-20: o ADR 0016 responde ao motivo da decisão antiga (T0.2): `tc96-ui.md:275` diz que um pacote compilado não consegue importar o COSS do consumidor. No novo modelo o consumidor usa os primitivos do pacote, não os dele.
+3. Feito em 2026-12-20: destino do pacote privado `packages/ui` decidido (T0.3), registrado como D10 no ADR.
+4. Feito em 2026-12-20: documentos que já estão desatualizados hoje corrigidos (T0.4).
+5. Pendente: com o ADR aceito, marcar como substituídas as passagens de `tc96-ui.md` que ele troca (T0.5).
 
 ### Fase 0 — Decisões abertas e limpeza da documentação
 
@@ -48,22 +48,23 @@ Guard-rail: nenhum código de produto muda; só `.specs/`, `docs/` e `README.md`
 
 | Tarefa | Entrega | Pronto quando |
 | --- | --- | --- |
-| T0.1 | Respostas do dono às perguntas em aberto do ADR 0016: camadas em `web`, nome `core`, formato dos tokens, repositório privado | DC1 |
-| T0.2 | ADR 0016 com uma linha em Context sobre `tc96-ui.md:275` e o que muda no novo modelo | DC2 |
-| T0.3 | Destino de `packages/ui` decidido: remover a casca de symlinks e mover o `ui.manifest.json`, ou renomear o pacote (proposed: remover) | DC3 |
-| T0.4 | Documentos já desatualizados tratados (tabela "Documentação" abaixo, linhas da Fase 0) | DC4 |
-| T0.5 | Com o ADR aceito: `tc96-ui.md:3`, `:275` e `:446` marcados como substituídos, com link para o ADR 0016 | DC5 |
+| T0.1 | Feito em 2026-12-20. Respostas do dono às perguntas em aberto do ADR 0016: camadas em `web`, formato dos tokens e destino de `packages/ui` estão decididos; nome e conteúdo de `core` (fase 2) e repositório privado (fase 3) seguem como perguntas com fase marcada | DC1 |
+| T0.2 | Feito em 2026-12-20. ADR 0016 com uma linha em Context sobre `tc96-ui.md:275` e o que muda no novo modelo | DC2 |
+| T0.3 | Feito em 2026-12-20. Destino de `packages/ui` decidido pelo dono: remover a casca de symlinks e mover o `ui.manifest.json` para `packages/primitives` (D10); a remoção em si é da fase 3 | DC3 |
+| T0.4 | Feito em 2026-12-20. Documentos já desatualizados tratados (tabela "Documentação" abaixo, linhas da Fase 0): `installation-contract.md` e `public-api-baseline.md` | DC4 |
+| T0.5 | Pendente, espera o ADR Accepted. Com o ADR aceito: `tc96-ui.md:3`, `:275` e `:446` marcados como substituídos, com link para o ADR 0016 | DC5 |
 
 Gate da Fase 0:
 
-- DC1 — as quatro perguntas têm resposta registrada no ADR 0016.
+- DC1 — as perguntas têm resposta registrada no ADR 0016 ou uma fase marcada para decidir (dono, 2026-12-20).
 - DC2 — o ADR cita `tc96-ui.md:275` e diz por que o motivo não vale mais.
-- DC3 — a decisão sobre `packages/ui` está no ADR 0016 ou neste plano.
+- DC3 — a decisão sobre `packages/ui` está no ADR 0016 (D10).
 - DC4 — nenhum documento da Fase 0 na tabela "Documentação" descreve o layout de antes do ADR 0015 como atual.
 - DC5 — ADR 0016 com status Accepted; as três passagens de `tc96-ui.md` apontam para ele.
 
 ### Fase 1 — `tokens` gerados de `packages/themes`
 
+- Os tokens ficam no formato de dados de `packages/themes` (presets em TypeScript); não há migração para DTCG (dono, 2026-12-20).
 - Gerar de cada preset de `packages/themes` as variáveis CSS e um objeto JS com os mesmos valores.
 - O CSS do exemplo passa a vir do arquivo gerado; `themes:check` reprova quando ele está velho (já existe para os presets, ADR 0011).
 - Decidir se `tc96 add --theme` continua, ou se o tema passa a vir só do pacote (proposed: continua até a Fase 4).
@@ -72,7 +73,7 @@ Gate: a web renderiza igual nas stories de `Foundations` antes e depois; `themes
 
 ### Fase 2 — `core` sem DOM, com a regra de fronteira
 
-- Definir o conteúdo de `core` a partir de `@tc96/core`, que já é código sem React (resposta de T0.1 sobre o nome).
+- Decidir o conteúdo e o nome da entrada `core` de `@tc96/ui`. `@tc96/core` continua pacote próprio e não vira `@tc96/ui/core` (dono, 2026-12-20); o que `@tc96/core` já tem sem React é o ponto de partida.
 - Regra de lint: `core` não importa `primitives`, `patterns`, `blocks` nem `react-dom`.
 - `tsc` de `core` com `lib` sem `dom`.
 
@@ -80,6 +81,8 @@ Gate: a regra de lint e o `tsc` sem `dom` rodam em `bun run check` e passam.
 
 ### Fase 3 — Build e publicação de `tokens`, `core` e `web`
 
+- Remover o pacote privado `packages/ui` (só symlinks e `ui.manifest.json`) e mover o `ui.manifest.json` para `packages/primitives`, o que libera o nome `@tc96/ui` (D10); ajustar o que lê `packages/ui/ui.manifest.json` (por exemplo `packages/registry/src/build-registry.ts`, `ui-registry:check`, `sync:coss`).
+- Decidir se `@tc96/ui` é público no npm com o repositório privado, como o CLI hoje (pergunta em aberto do ADR).
 - Voltar a ter build do pacote: hoje "o build da biblioteca foi removido" e o `pack:check` confere só o CLI (`tc96-ui.md:275`).
 - `exports` das quatro entradas, sem nada na raiz; `sideEffects: ["*.css"]`; `react` como peer e `react-native` como peer opcional.
 - `styles.css` gerado para apps sem Tailwind.
@@ -91,8 +94,8 @@ Gate: a primeira versão publicada instala e compila num app fora do monorepo; I
 
 ### Fase 4 — Consumidores e CLI no modelo de pacote
 
-- `apps/example`, `apps/storybook` e `apps/docs` importam de `@tc96/ui/web` as camadas que entraram no pacote.
-- O CLI para de instalar o que o pacote entrega (hoje instala os componentes de `ui` de `registry/ui/<item>.json`); continua com o que T0.1 deixar no CLI.
+- `apps/example`, `apps/storybook` e `apps/docs` importam de `@tc96/ui/web` as camadas que entraram no pacote (`primitives` e `patterns`).
+- O CLI para de instalar o que o pacote entrega (hoje instala os componentes de `ui` de `registry/ui/<item>.json`); continua com `blocks` e temas, que ficam no CLI (dono, 2026-12-20).
 - Guia de migração para quem já tem as cópias: trocar os imports e apagar os arquivos copiados.
 - Reescrever ou retirar os documentos da tabela "Documentação", linhas da Fase 4.
 
@@ -120,14 +123,14 @@ O que fica desatualizado e o que fazer. "Fase 0" é o que já está desatualizad
 
 | Documento | O que fica errado | Ação (proposed) | Fase |
 | --- | --- | --- | --- |
-| `docs/architecture/installation-contract.md` | descreve todas as camadas num `@tc96/ui` só (`:5`), layout anterior ao ADR 0015 | reescrever para os pacotes atuais; na Fase 4, tirar a instalação de `ui` pelo CLI | 0 e 4 |
-| `docs/architecture/public-api-baseline.md` | inventário da 0.1.0 com imports que já não existem (`:3`) | manter como registro histórico, com uma linha no topo dizendo isso: o ADR 0009 o cita como fonte | 0 |
+| `docs/architecture/installation-contract.md` | descrevia todas as camadas num `@tc96/ui` só (`:5`), layout anterior ao ADR 0015 | feito em 2026-12-20: reescrito para os pacotes atuais; na Fase 4, tirar a instalação de ui e patterns pelo CLI | 0 e 4 |
+| `docs/architecture/public-api-baseline.md` | inventário da 0.1.0 com imports que já não existem (`:3`) | feito em 2026-12-20: mantido como registro histórico, com uma linha no topo dizendo isso; o ADR 0009 o cita como fonte (agora `:5`) | 0 |
 | `docs/architecture/tc96-ui.md` | "sem biblioteca npm" (`:3`, `:275`, `:446`); "o tc96 não distribui UI" (`:261`) | marcar como substituído, com link para o ADR 0016; não apagar o histórico | 0 (T0.5) |
 | `README.md` | "You do not add it as a dependency" (`:24`); "Source, not a dependency" (`:36`) | reescrever a apresentação e o "Why" para o pacote | 4 |
-| `docs/consumers.md` | consumidor é "o monorepo que recebe o fonte" (`:3`); seção `ui components` (`:177`) | reescrever para instalar o pacote; tirar `ui components` se os primitivos saírem do CLI | 4 |
-| `docs/cli.md` | o CLI instala componentes, patterns, blocks e temas como fonte (`:3`); "Updating" por `--diff` (`:98`) | reduzir ao que continua no CLI depois de T0.1; retirar se nada ficar | 4 |
-| `docs/install-with-ai-agent.md` | prompts para instalar patterns e blocks pelo CLI | manter só os prompts das camadas que continuam no CLI | 4 |
+| `docs/consumers.md` | consumidor é "o monorepo que recebe o fonte" (`:3`); seção `ui components` (`:177`) | reescrever para instalar o pacote; tirar `ui components`, porque os primitivos saem do CLI; manter blocks e temas | 4 |
+| `docs/cli.md` | o CLI instala componentes, patterns, blocks e temas como fonte (`:3`); "Updating" por `--diff` (`:98`) | manter as partes de blocks e temas; tirar as de ui e patterns, que passam a vir do pacote | 4 |
+| `docs/install-with-ai-agent.md` | prompts para instalar patterns e blocks pelo CLI | manter os prompts de blocks e temas; tirar os de ui e patterns | 4 |
 | `apps/docs/content/docs/installation.mdx`, `cli.mdx`, `index.mdx` | instalação só pelo CLI (`installation.mdx:103`, `:146`) | reescrever junto com `docs/consumers.md` e `docs/cli.md` | 4 |
 | `apps/storybook/src/introduction.mdx` | "copies React patterns as source" (`:7`) | reescrever a introdução | 4 |
-| `packages/skills/skills/block-write`, `template-assembly` | instalação por `tc96 add` | manter se os blocks continuarem no CLI (T0.1); senão, trocar para import do pacote | 4 |
-| `AGENTS.md` dos pacotes que entram em `web` | descrevem a distribuição pelo registry | atualizar a seção de distribuição de cada um | 4 |
+| `packages/skills/skills/block-write`, `template-assembly` | instalação por `tc96 add` | manter as partes de blocks e temas, que continuam no CLI; tirar as de ui e patterns, trocando-as por import do pacote | 4 |
+| `AGENTS.md` dos pacotes que entram em `web` | descrevem a distribuição pelo registry | atualizar a seção de distribuição de cada um (`primitives`, `patterns`) | 4 |

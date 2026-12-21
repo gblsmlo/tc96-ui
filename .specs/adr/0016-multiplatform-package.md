@@ -13,6 +13,7 @@
 | O produto publica só o CLI, que copia o fonte para o consumidor; os pacotes do workspace são privados | `docs/architecture/tc96-ui.md`, nomes internos (ADR 0015) |
 | O dono quer que vários apps tenham a mesma cara; com cópias, cada app edita a sua e as correções não chegam sozinhas | conversa com o dono, 2026-12-20 |
 | Os consumidores são de três tipos: apps do monorepo, apps fora dele e apps React Native; o desktop será Electron ou Tauri | conversa com o dono, 2026-12-20 |
+| "Sem biblioteca npm": um pacote compilado não consegue importar o COSS do consumidor sem embutir uma cópia própria ou depender de um caminho que não resolve; reabrir só se surgir um consumidor sem COSS | `docs/architecture/tc96-ui.md:275` |
 | Os componentes dependem de `@base-ui/react` e Tailwind, que só funcionam no navegador | `docs/architecture/tc96-ui.md`, stack do consumidor |
 | O Metro lê o campo `exports` por padrão desde o React Native 0.79 | [React Native 0.79](https://reactnative.dev/blog/2025/04/08/react-native-0.79) |
 | As ferramentas de código único para web e React Native exigem reescrever a web (Tamagui, React Native Web) ou ainda são experimentais (React Strict DOM 0.0.55) | [Tamagui](https://github.com/tamagui/tamagui), [React Strict DOM](https://github.com/facebook/react-strict-dom) |
@@ -22,28 +23,31 @@
 
 Vamos publicar o design system como um pacote npm, `@tc96/ui`, com quatro entradas e nenhuma na raiz. A web e o React Native têm implementações separadas, que seguem o mesmo contrato de props e os mesmos tokens. As entradas separam por tecnologia de tela, não por aparelho: o desktop (Electron ou Tauri) usa `web`, e não há entradas `mobile` nem `desktop`.
 
+O motivo de `tc96-ui.md:275` deixa de bloquear: no novo modelo o consumidor usa os primitivos do próprio pacote no lugar das cópias de COSS dele, então o pacote não importa nada do consumidor. O consumidor sem COSS, que a decisão antiga previa como motivo de reabertura, passa a ser atendido. As decisões abaixo são do dono, 2026-12-20, e o ADR segue Proposed até ele aceitar.
+
 **Axis that decided it:** ownership. Uma correção tem um lugar só e chega a todos os apps com uma atualização de versão.
 
 | Aspecto | Desenho |
 | --- | --- |
-| D1. Entradas | `@tc96/ui/tokens`, `@tc96/ui/core`, `@tc96/ui/web` e `@tc96/ui/native`. Todo import nomeia a plataforma |
-| D2. `tokens` | Cores, espaços, fontes e raios, gerados dos presets de `packages/themes` (ADR 0011) como variáveis CSS e como objeto JS. Não importa nada |
-| D3. `core` | Tipos das props e lógica em TypeScript puro; as variantes ficam no arquivo de cada componente por enquanto (dono, 2026-12-20). Importa só `tokens`; sem DOM e sem React Native |
-| D4. `web` | Os componentes de hoje, sobre Base UI e Tailwind, e um `styles.css` gerado para apps sem Tailwind. Serve navegador, Electron e Tauri |
+| D1. Entradas | `@tc96/ui/tokens`, `@tc96/ui/core`, `@tc96/ui/web` e `@tc96/ui/native`. Todo import nomeia a plataforma. O nome e o conteúdo de `core` são decididos na fase 2 (ver Open questions) |
+| D2. `tokens` | Cores, espaços, fontes e raios, gerados dos presets de `packages/themes` (ADR 0011) como variáveis CSS e como objeto JS. O formato de dados de `packages/themes` (presets em TypeScript) continua; não há migração para DTCG (dono, 2026-12-20). Não importa nada |
+| D3. `core` | Tipos das props e lógica em TypeScript puro; as variantes ficam no arquivo de cada componente por enquanto (dono, 2026-12-20). `@tc96/core` continua pacote próprio e não vira `@tc96/ui/core` (dono, 2026-12-20). Importa só `tokens`; sem DOM e sem React Native |
+| D4. `web` | Os `primitives` e os `patterns` de hoje, sobre Base UI e Tailwind, e um `styles.css` gerado para apps sem Tailwind. Os `blocks` e os temas continuam instalados pelo CLI, como fonte copiada (dono, 2026-12-20). Serve navegador, Electron e Tauri |
 | D5. `native` | Componentes React Native sobre [rn-primitives](https://github.com/founded-labs/react-native-reusables) e Uniwind; `StyleSheet` com os tokens se o piloto reprovar o Uniwind. React Native 0.81 ou mais (Expo SDK 54) |
 | D6. Fronteira | `core` não importa `web` nem `native`; `native` não importa `web`. Uma regra de lint garante, porque o pacote único não impede o import |
 | D7. Dependências | `react` é peer; `react-native` é peer opcional (`peerDependenciesMeta`), para não obrigar apps web a instalá-lo |
 | D8. Publicação | changesets gera versão e changelog; um app de exemplo no CI instala o pacote empacotado (`bun pm pack`) antes de publicar |
 | D9. Testes | `web` continua no `bun test`; `native` usa Jest com `@react-native/jest-preset` e React Native Testing Library |
+| D10. Pacote privado `packages/ui` | A casca de symlinks e o `ui.manifest.json` ocupam o nome `@tc96/ui`. O pacote é removido e o `ui.manifest.json` passa para `packages/primitives` (dono, 2026-12-20). A remoção acontece na fase 3, não na fase 0 |
 
 ## Open questions
 
-| Pergunta | Por que importa |
-| --- | --- |
-| Quais camadas entram em `web`: só `primitives`, ou `primitives` e `patterns`? Os `blocks` continuam pelo CLI? | Define o que deixa de ser copiado e o que o CLI ainda entrega |
-| `@tc96/ui/core` colide com o nome do pacote `@tc96/core` (funções sem React, ADR 0015). Renomear um dos dois? | Dois "core" com papéis diferentes confundem quem importa |
-| Os tokens seguem o formato de dados de `packages/themes` ou migram para o formato [DTCG](https://www.designtokens.org)? | O DTCG tem conversores prontos para outras plataformas; o formato atual já é revisado por preset |
-| O repositório continua privado com o pacote público, como o CLI hoje? | O tarball expõe o fonte das entradas publicadas |
+Respondidas pelo dono em 2026-12-20 e movidas para a tabela de decisões: camadas em `web` (D4), formato dos tokens (D2), destino de `packages/ui` (D10).
+
+| Pergunta | Por que importa | Decide |
+| --- | --- | --- |
+| O que a entrada `core` de `@tc96/ui` guarda e qual o nome dela? `@tc96/core` continua um pacote próprio (D3), então o nome `@tc96/ui/core` pode confundir | Dois "core" com papéis diferentes confundem quem importa; o conteúdo depende do que o `native` precisa dividir com a web | fase 2 |
+| O pacote `@tc96/ui` é público no npm com o repositório privado, como o CLI hoje? | O tarball expõe o fonte das entradas publicadas | fase 3 |
 
 ## Alternatives
 
@@ -53,6 +57,7 @@ Vamos publicar o design system como um pacote npm, `@tc96/ui`, com quatro entrad
 | Código único com React Native Web ou Tamagui | Obriga a reescrever a web atual, feita sobre Base UI e Tailwind, e prende o design system à ferramenta |
 | React Strict DOM | Ainda experimental (0.0.55); a documentação diz que nem tudo funciona no nativo |
 | Quatro pacotes separados (`@tc96/ui-tokens`, `-core`, `-web`, `-native`) | Mais publicação e versões a alinhar; a fronteira seria garantida pelas dependências, mas o dono preferiu um pacote com entradas |
+| Migrar os tokens para o formato [DTCG](https://www.designtokens.org) | O DTCG tem conversores prontos para outras plataformas, mas o formato atual de `packages/themes` já é revisado por preset; o dono manteve o formato (2026-12-20) |
 | Entradas `mobile` e `desktop` | Separam por aparelho: `web` já roda no celular e no Electron ou Tauri, e `desktop` duplicaria componentes |
 
 ## Consequences

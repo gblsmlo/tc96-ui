@@ -1,5 +1,7 @@
 # API de compatibilidade
 
+Inventário da 0.1.0, mantido como registro histórico: os imports listados aqui (`tc96/ui`, `tc96/utils`, `tc96/components`, `tc96/blocks`) já não existem.
+
 Base: TC96 0.1.0, inventário antes da migração. Imports preservados: `tc96/ui`, `tc96/utils`, `tc96/components`, `tc96/blocks`. Nova entrada: `tc96/parttens`. `Kanban` continua alias de `KanbanView`. `./registry/view`, `properties`, `detail-sheet`, `editable` permanecem. Filter Builder está excluído por decisão explícita.
 
 Snapshot dos entrypoints:
