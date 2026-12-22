@@ -24,28 +24,40 @@ new name of each item are in that plan.
 | Settings | `Settings` | `SettingsAccount1` |
 | Record Dialog | `RecordDialog` | `RecordDialogTasks1` |
 | Record Properties | `RecordProperties` | `RecordPropertiesLeads1` |
-| AI Chat, Card, Dashboard, Empty State, Flow, List, Navbar, Onboarding, Record Group, Record Preview, Rich Text Editor, Stats, Timeline, View Settings | none: the group is the entity | `Card1`, `AiChat1` |
+| Card, Chat (today AI Chat), Dashboard, Empty State, Flow, List, Navbar, Onboarding, Record Group, Record Preview, Rich Text Editor, Stats, Timeline, View Settings | none: the group is the entity | `Card1`, `Chat1` |
 
 ## Exceptions
 
-`BLOCK-22`. "Phase" is a phase of the
+`BLOCK-22`. A new block enters with none. "Phase" is a phase of the
 [migration plan](../.specs/blocks-foundation/plan.md).
+
+### Checked by a script
+
+`bun run blocks:check` reads the registry, the folders and the stories, and
+compares them with these rules. Each open exception, with its reason and what
+closes it, is in `scripts/block-exceptions.json`. An exception that is no longer
+needed fails the check until it leaves the list.
+
+| Rule | What the script compares |
+|---|---|
+| `BLOCK-03` | no import of another block |
+| `BLOCK-05`, `BLOCK-06` | the entity is the word of the sidebar, after the prefix of the group |
+| `BLOCK-07` | the name ends with a number |
+| `BLOCK-09` | component, props type, definition and parts, folder, main file and story |
+| `BLOCK-11` | no `context` in the props |
+| `BLOCK-19` | a `shared` folder serves one group |
+| `BLOCK-20` | no page for a single block |
+| `BLOCK-23` | no import of a navbar, app shell, sidebar or breadcrumb, and no `navbar` or `breadcrumbs` prop |
+| `BLOCK-21` | the composition graph names the block and a story that exists |
+
+### Checked in review
 
 | Blocks | Rule | Reason | Closed by |
 |---|---|---|---|
-| `app-shell-collapsible-sidebar`, `app-shell-floating-sidebar`, `app-shell-inset-sidebar`, `app-shell-section-rail`, `layout-1` to `layout-5`, `single-shell-1` | `BLOCK-02` | frames published before the rule | phase 3 |
-| `inventory`, `marketing`, `team`, `stats-finance`, `record-dialog-legal`, the six `record-properties-*` | `BLOCK-07`, `BLOCK-09` | one block per domain had no number | phase 4 |
-| `document-1`, `document-2`, `record-dialog-task-1`, `record-dialog-task-2`, `record-dialog-document-1` to `record-dialog-document-3` | `BLOCK-05` | named in the singular | phase 4 |
-| `record-dialog-3`, `record-dialog-4`, `record-dialog-7` | `BLOCK-05` | the name has no entity | phase 4 |
-| `tasks` | `BLOCK-07`, `BLOCK-10` | `Tasks2` exists only as a story | phase 4 |
-| `crm`, `legal`, `revenue`, `support` | `BLOCK-07`, `BLOCK-11` | `context` picks the use case | phase 4 |
-| `finance` | `BLOCK-07`, `BLOCK-17`, `BLOCK-18` | five blocks in one item, mounted by an internal component | phase 4 |
-| `login-1`, `otp-1`, `signup-1`, `reset-password-1`, `forgot-password-1` | `BLOCK-09` | the props type has no number (`LoginProps`) | phase 4 |
-| `inbox-1`, `calendar-1`, `document-1`, `document-2` | `BLOCK-09` | the definition has no number, and the folder of the entity is missing | phase 4 |
-| `record-group-1` to `record-group-3`, `record-preview-1` to `record-preview-3` | `BLOCK-19` | the two groups share the schemas of `application/shared/record-group/` | phase 4 |
-| Auth and Settings | `BLOCK-09`, `BLOCK-20` | stories named by the layout or the screen (`Card`, `General`) | phase 5 |
-| groups with one page per block, such as Card, Dashboard and List | `BLOCK-20` | pages written before the rule | phase 5 |
-| `projects` | `BLOCK-07`, `BLOCK-11` | its content is in `Tasks2`, and it leaves as a template | issue #845 |
+| the four `app-shell-*`, `layout-1` to `layout-5`, `single-shell-1` | `BLOCK-02` | frames published before the rule | phase 3 |
+| `ai-chat-1` | `BLOCK-23` | its page header is built by hand, so the script does not see it | phase 3 |
+| `tasks` | `BLOCK-10` | `Tasks2` exists only as a story | phase 4 |
+| `finance` | `BLOCK-17`, `BLOCK-18` | five blocks in one item, mounted by an internal component | phase 4 |
 | blocks with default texts in Brazilian Portuguese | `BLOCK-14` | written before the rule | issue #953 |
 
 `signup-6`, `reset-password-6`, `forgot-password-6` and `magic-link-6` are not

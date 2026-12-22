@@ -193,7 +193,7 @@ As fontes confirmam a direção, mas não confirmam tudo o que está implícito 
 
 ### Como o tc96 aplica
 
-O `bun run lint` (zonas de `bunfig.toml`) impede que `patterns` importe `blocks`. O que um block importa (`BLOCK-03`, `BLOCK-19`) é conferido na revisão. Apontamentos para a regra valer na prática:
+O `bun run lint` (zonas de `bunfig.toml`) impede que `patterns` importe `blocks`. O `bun run blocks:check` confere o que um block importa (`BLOCK-03`, `BLOCK-19`). Apontamentos para a regra valer na prática:
 
 1. **"Pode consumir" não é "deve consumir".** Um block pode usar só `ui`; os blocks de auth vão usar `form`, `field`, `otp-field` e `card`, sem nenhum pattern.
 2. **Import por arquivo, não pelo barrel** (ADR 0005 D3). Pelo barrel, o item levaria todos os patterns.

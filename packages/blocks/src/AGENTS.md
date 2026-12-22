@@ -3,7 +3,7 @@
 The source of `@tc96/blocks`, installed by `tc96 add <block>` and edited by the consumer.
 
 - **Rules:** [`docs/foundations/blocks.md`](../../../docs/foundations/blocks.md) (`BLOCK-*`): what a block is, its name and number, its contract, what the consumer changes, its files. This guide cites them and adds only what is particular to this package. Where the two disagree, the foundation wins.
-- **Prefixes and open exceptions:** [`docs/BLOCKS.md`](../../../docs/BLOCKS.md). The unnumbered blocks and the `context` props described below are exceptions listed there, never a model for a new block.
+- **Prefixes and open exceptions:** [`docs/BLOCKS.md`](../../../docs/BLOCKS.md). The unnumbered blocks, the `context` props, the page headers and the `navbar` slots described below are exceptions listed there, never a model for a new block.
 - **Block, pattern or primitive, and which category:** [`docs/architecture/layer-decision-map.md`](../../../docs/architecture/layer-decision-map.md).
 
 The screens that only live in Storybook stay in `apps/storybook/src/templates/` ([ADR 0004](../../../.specs/adr/0004-templates-only-in-storybook.md)) and are not blocks.
@@ -94,7 +94,7 @@ The screens that only live in Storybook stay in `apps/storybook/src/templates/` 
 | `application/flow/flow-4/` | `Flow4` only: a read-only vertical tree of cards (kind, title, owner initials, `Progress`) laid out by `tidyTree` from `flow/canvas/core`, with the connecting lines as an SVG; it does not mount `FlowCanvas`, because the canvas node has no progress bar; owns `labels.ts`, `types.ts` and `flow-4-skeleton.tsx`, imports nothing from `flow/shared/` |
 | `ai-agents/ai-chat/ai-chat-{n}/` | one AI chat page each, after the ReUI AI Chat blocks: 1 copilot shell (thread switcher with Fixadas and Recentes, context window `Meter`, transcript on `ChatConversation` with answers carrying reasoning, a code figure, sources and the answer actions, starter view on `Tabs`, composer on the COSS `Composer` with chips, attach menu, web search, extended thinking, model menu and voice); owns `labels.ts`, `types.ts` and `ai-chat-1-skeleton.tsx`; the group has no `shared/` yet |
 
-Import direction: a block folder → its group's `shared/`, its category's `shared/` (`data/shared/`) and its own files; inside `flow-2/`, `compositions/` → `partials/` → `shared/`, and a partial never imports another partial; `shared/` → `@tc96/ui`, `@tc96/core/helpers/*`, never a block folder (`BLOCK-03`, `BLOCK-19`). This is checked in review. Patterns come by file path (`@tc96/patterns/widgets/shared/progress-ring`), never through the `@tc96/patterns` barrel, so the item ships only that file.
+Import direction: a block folder → its group's `shared/`, its category's `shared/` (`data/shared/`) and its own files; inside `flow-2/`, `compositions/` → `partials/` → `shared/`, and a partial never imports another partial; `shared/` → `@tc96/ui`, `@tc96/core/helpers/*`, never a block folder (`BLOCK-03`, `BLOCK-19`). `bun run blocks:check` enforces it. Patterns come by file path (`@tc96/patterns/widgets/shared/progress-ring`), never through the `@tc96/patterns` barrel, so the item ships only that file.
 
 ## Dependents
 
@@ -224,7 +224,7 @@ Mistakes already made in this package; each line says what to do instead.
 ```bash
 bun fmt --check packages/blocks/src apps/storybook/src/blocks apps/storybook/src/templates && bun lint --no-script packages/blocks/src apps/storybook/src/blocks apps/storybook/src/templates
 bun run typecheck && bun run storybook:typecheck
-bun run lint && bun run public-api:check
+bun run lint && bun run blocks:check && bun run public-api:check
 bun test --isolate packages/registry/src
 cd apps/storybook && bunx vitest run --project=storybook --maxWorkers=2 src/blocks src/templates
 bun run test:consumer:registry
