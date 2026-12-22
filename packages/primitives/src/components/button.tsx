@@ -50,8 +50,13 @@ export interface ButtonProps extends useRender.ComponentProps<'button'> {
   variant?: VariantProps<typeof buttonVariants>['variant']
   /** Height and padding; the `icon*` sizes are square for a button that holds only an icon. */
   size?: VariantProps<typeof buttonVariants>['size']
-  /** Shows a spinner over the label, which turns transparent so the width does not change, and disables the button. */
+  /** Shows a spinner over the label, which turns transparent so the width does not change. The button keeps its focus and its place in the tab order, but ignores clicks and does not submit its form. */
   loading?: boolean
+}
+
+const ignoreClick = (event: React.MouseEvent) => {
+  event.preventDefault()
+  event.stopPropagation()
 }
 
 /**
@@ -64,10 +69,10 @@ export function Button({
   render,
   children,
   loading = false,
-  disabled: disabledProp,
+  disabled,
+  onKeyDown,
   ...props
 }: ButtonProps): React.ReactElement {
-  const isDisabled: boolean = Boolean(loading || disabledProp)
   const typeValue: React.ButtonHTMLAttributes<HTMLButtonElement>['type'] =
     render ? undefined : 'button'
 
@@ -85,9 +90,12 @@ export function Button({
     ),
     className: cn(buttonVariants({ className, size, variant })),
     'aria-disabled': loading || undefined,
+    'data-disabled': loading ? '' : undefined,
     'data-loading': loading ? '' : undefined,
     'data-slot': 'button',
-    disabled: isDisabled,
+    disabled,
+    onClickCapture: loading ? ignoreClick : undefined,
+    onKeyDown: loading ? undefined : onKeyDown,
     type: typeValue,
   }
 
