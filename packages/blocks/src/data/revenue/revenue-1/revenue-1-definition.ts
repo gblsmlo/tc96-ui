@@ -4,7 +4,7 @@ import {
 } from '@tc96/patterns/collection/core'
 import type { RevenueRenewalsCondition, RevenueRenewalsRow } from './types'
 
-export const revenueRenewalsDefinition = defineCollection({
+export const revenue1Definition = defineCollection({
   key: 'revenue-renewals',
   record: {
     type: collectionType<RevenueRenewalsRow>(),

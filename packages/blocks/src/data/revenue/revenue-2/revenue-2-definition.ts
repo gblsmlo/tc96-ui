@@ -2,10 +2,10 @@ import {
   collectionType,
   defineCollection,
 } from '@tc96/patterns/collection/core'
-import { revenueRegionsHealthOrder } from './revenue-regions-options'
+import { revenueRegionsHealthOrder } from './revenue-2-options'
 import type { RevenueRegionsAccount } from './types'
 
-export const revenueRegionsDefinition = defineCollection({
+export const revenue2Definition = defineCollection({
   key: 'revenue-regions',
   record: {
     type: collectionType<RevenueRegionsAccount>(),

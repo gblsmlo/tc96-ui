@@ -1,9 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  Revenue,
-  type RevenueProps,
-  revenueRegionsDefinition,
-} from '@tc96/blocks/data/revenue'
+  Revenue1 as Revenue1Block,
+  type Revenue1Props,
+} from '@tc96/blocks/data/revenue/revenue-1'
+import {
+  Revenue2 as Revenue2Block,
+  type Revenue2Props,
+  revenue2Definition,
+} from '@tc96/blocks/data/revenue/revenue-2'
 import { initialCollectionState } from '@tc96/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -13,7 +17,6 @@ const pageSize = 8
 
 const meta = {
   args: {
-    context: 'renewals',
     onAction: fn(),
     onStateChange: fn(),
     pageCount: Math.ceil(renewals.length / pageSize),
@@ -22,16 +25,15 @@ const meta = {
     savedViews,
     total: renewals.length,
   },
-  component: metaComponent<RevenueProps>(Revenue),
+  component: metaComponent<Revenue1Props>(Revenue1Block),
   parameters: {
     docs: {
       usage: `
-import { Revenue } from '@tc96/blocks/data/revenue'
+import { Revenue2 } from '@tc96/blocks/data/revenue/revenue-2'
 
 export function RegionsScreen({ accounts, regions, state, onStateChange, onAction }) {
   return (
-    <Revenue
-      context="regions"
+    <Revenue2
       onAction={onAction}
       onStateChange={onStateChange}
       records={accounts}
@@ -44,32 +46,32 @@ export function RegionsScreen({ accounts, regions, state, onStateChange, onActio
     },
     layout: 'padded',
   },
-  render: (args) => <Revenue<undefined> {...args} />,
+  subcomponents: { Revenue2: metaComponent<Revenue2Props>(Revenue2Block) },
   title: 'Blocks/Data/Revenue',
-} satisfies Meta<RevenueProps>
+} satisfies Meta<Revenue1Props>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  name: 'Revenue',
-}
+export const Revenue1: Story = { name: 'Revenue1' }
 
-const regionArgs = {
-  context: 'regions',
-  pageCount: undefined,
-  pageSize: undefined,
-  records: accounts,
-  regions,
-  savedViews: undefined,
-  search: '',
-  total: undefined,
-} as const
+type RegionsStory = StoryObj<Revenue2Props>
 
-export const Regions: Story = {
-  args: regionArgs,
-}
+const byRegion = {
+  args: {
+    pageCount: undefined,
+    pageSize: undefined,
+    records: accounts,
+    regions,
+    savedViews: undefined,
+    search: '',
+    total: undefined,
+  },
+  render: (args) => <Revenue2Block {...args} />,
+} satisfies RegionsStory
+
+export const Revenue2: RegionsStory = { ...byRegion, name: 'Revenue2' }
 
 const [atlas] = renewals
 
@@ -249,8 +251,8 @@ export const RenewalsPageReportsOnce: Story = {
 
 const northAmerica = accounts.filter((account) => account.regionId === 'na')
 
-export const RegionsGroupRowShowsSubtotals: Story = {
-  args: regionArgs,
+export const RegionsGroupRowShowsSubtotals: RegionsStory = {
+  ...byRegion,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const arr = canvasElement.querySelectorAll('[data-subtotal="arr"]')
@@ -277,8 +279,8 @@ export const RegionsGroupRowShowsSubtotals: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const RegionsCollapseReportsOnce: Story = {
-  args: regionArgs,
+export const RegionsCollapseReportsOnce: RegionsStory = {
+  ...byRegion,
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', {
@@ -295,10 +297,11 @@ export const RegionsCollapseReportsOnce: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const RegionsCollapseAllReportsTheEvent: Story = {
+export const RegionsCollapseAllReportsTheEvent: RegionsStory = {
+  ...byRegion,
   args: {
-    ...regionArgs,
-    state: initialCollectionState(revenueRegionsDefinition),
+    ...byRegion.args,
+    state: initialCollectionState(revenue2Definition),
   },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
@@ -315,8 +318,8 @@ export const RegionsCollapseAllReportsTheEvent: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const RegionsNoCollapseAllWithoutState: Story = {
-  args: regionArgs,
+export const RegionsNoCollapseAllWithoutState: RegionsStory = {
+  ...byRegion,
   play: async ({ canvasElement }) => {
     await expect(
       within(canvasElement).queryByRole('button', { name: 'Recolher tudo' }),
@@ -325,8 +328,8 @@ export const RegionsNoCollapseAllWithoutState: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const RegionsSearchAndExportReport: Story = {
-  args: regionArgs,
+export const RegionsSearchAndExportReport: RegionsStory = {
+  ...byRegion,
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.type(
@@ -348,8 +351,8 @@ export const RegionsSearchAndExportReport: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const RegionsHealthFilterReportsOnce: Story = {
-  args: regionArgs,
+export const RegionsHealthFilterReportsOnce: RegionsStory = {
+  ...byRegion,
   play: async ({ args }) => {
     await openMenuItem('Exibição', /^Saúde/)
     await userEvent.click(
@@ -365,8 +368,9 @@ export const RegionsHealthFilterReportsOnce: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const RegionsWithoutOnActionHaveNoButtons: Story = {
-  args: { ...regionArgs, onAction: undefined, search: undefined },
+export const RegionsWithoutOnActionHaveNoButtons: RegionsStory = {
+  ...byRegion,
+  args: { ...byRegion.args, onAction: undefined, search: undefined },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.queryByRole('button', { name: 'Exportar' })).toBeNull()

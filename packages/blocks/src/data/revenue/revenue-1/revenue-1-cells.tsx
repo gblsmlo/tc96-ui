@@ -20,14 +20,14 @@ import { cn } from '@tc96/utils'
 import {
   DataSelect,
   dataSelectOptions,
-} from '../shared/properties/data-properties'
-import { fillRevenueText } from './revenue-format'
-import type { revenueRenewalsDefinition } from './revenue-renewals-definition'
+} from '../../shared/properties/data-properties'
+import { fillRevenueText } from '../shared/revenue-format'
+import type { revenue1Definition } from './revenue-1-definition'
 import {
   revenueRenewalsRisks,
   revenueRenewalsSegments,
   revenueRenewalsStages,
-} from './revenue-renewals-options'
+} from './revenue-1-options'
 import type {
   RevenueRenewalsHealth,
   RevenueRenewalsPartsOptions,
@@ -36,7 +36,7 @@ import type {
   RevenueRenewalsUrgency,
 } from './types'
 
-type RenewalsView = typeof revenueRenewalsDefinition
+type RenewalsView = typeof revenue1Definition
 
 export type RevenueRenewalsCellProps = CollectionCellProps<
   RenewalsView,
