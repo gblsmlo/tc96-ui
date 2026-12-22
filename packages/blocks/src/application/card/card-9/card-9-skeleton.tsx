@@ -11,8 +11,8 @@ export function Card9Skeleton({
 }>) {
   return (
     <CardSkeleton label={label}>
-      <Card>
-        <CardPanel className="grid gap-4 p-5">
+      <Card density="medium">
+        <CardPanel className="grid gap-4">
           <Skeleton className="h-5 w-40" />
           {['a', 'b', 'c'].map((id) => (
             <Skeleton className="h-5 w-56" key={id} />

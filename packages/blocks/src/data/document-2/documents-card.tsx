@@ -39,6 +39,7 @@ export const DocumentsCard: CollectionRecordRenderer<
     <Card
       className="h-full min-h-52 overflow-hidden"
       data-slot="documents-card"
+      density="compact"
       render={<article aria-label={record.name} />}
     >
       <div
@@ -69,7 +70,7 @@ export const DocumentsCard: CollectionRecordRenderer<
           </span>
         ) : null}
       </div>
-      <CardHeader className="gap-1 p-4">
+      <CardHeader className="gap-1">
         <CardTitle
           className="flex min-w-0 items-center gap-1 text-sm leading-5"
           render={(heading) => <h3 {...heading} />}
@@ -102,7 +103,7 @@ export const DocumentsCard: CollectionRecordRenderer<
           <CardAction className="relative z-10">{rowMenu}</CardAction>
         )}
       </CardHeader>
-      <CardFooter className="mt-auto justify-between gap-3 px-4 pt-0 pb-4">
+      <CardFooter className="mt-auto justify-between gap-3 pt-0">
         {documentsUploadOf(record) === null ? (
           <DocumentsCreatedByCell {...props} />
         ) : (

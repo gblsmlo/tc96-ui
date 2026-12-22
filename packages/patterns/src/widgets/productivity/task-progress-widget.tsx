@@ -113,6 +113,7 @@ export function TaskProgressWidget<TPeriod extends string = string>({
   const titleId = useId()
   const card = (
     <WidgetShell
+      density="medium"
       aria-labelledby={titleId}
       className={className}
       data-tone={tone}
@@ -141,7 +142,7 @@ export function TaskProgressWidget<TPeriod extends string = string>({
         title={title}
         titleId={titleId}
       />
-      <CardPanel className="grid gap-5 px-5 pb-5">
+      <CardPanel className="grid gap-5">
         {periods?.length && change !== undefined ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm">
             <TrendIndicator

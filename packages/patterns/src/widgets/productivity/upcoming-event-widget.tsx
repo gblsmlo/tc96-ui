@@ -106,12 +106,13 @@ export function UpcomingEventWidget({
 
   return (
     <WidgetShell
+      density="medium"
       aria-labelledby={titleId}
       className={className}
       data-widget="upcoming-event"
       {...props}
     >
-      <CardPanel className="grid gap-5 p-5">
+      <CardPanel className="grid gap-5">
         <div className="grid gap-1">
           {eyebrow ? (
             <p className="flex items-center gap-2 text-muted-foreground text-sm">

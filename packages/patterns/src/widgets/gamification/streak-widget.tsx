@@ -63,13 +63,14 @@ export function StreakWidget({
 
   return (
     <WidgetShell
+      density="medium"
       aria-labelledby={titleId}
       className={className}
       data-widget="streak"
       {...props}
     >
       <WidgetHeader action={action} title={title} titleId={titleId} />
-      <CardPanel className="grid gap-5 px-5 pb-5">
+      <CardPanel className="grid gap-5">
         <div className="flex items-center gap-3">
           <IconFrame color={color} size="lg">
             <FireIcon aria-hidden="true" />

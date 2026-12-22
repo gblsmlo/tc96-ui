@@ -41,8 +41,8 @@ function StatCard({
         : { locale, style: 'decimal' as const }
 
   return (
-    <WidgetShell aria-labelledby={titleId} data-stat={stat.id}>
-      <CardPanel className="grid gap-3 p-5">
+    <WidgetShell density="medium" aria-labelledby={titleId} data-stat={stat.id}>
+      <CardPanel className="grid gap-3">
         <div className="flex items-center justify-between gap-3">
           <h3 className="truncate text-muted-foreground text-sm" id={titleId}>
             {stat.label}

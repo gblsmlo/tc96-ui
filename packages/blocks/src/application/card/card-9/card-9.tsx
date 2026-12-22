@@ -83,8 +83,8 @@ export function Card9({
           </CardFrameAction>
         ) : null}
       </CardFrameHeader>
-      <Card>
-        <CardPanel className="grid gap-5 p-5">
+      <Card density="medium">
+        <CardPanel className="grid gap-5">
           <dl className="grid gap-4">
             <DetailRow icon={<MapPinIcon />} label={labels.address}>
               <span>{delivery.address}</span>

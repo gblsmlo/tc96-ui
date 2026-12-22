@@ -43,12 +43,13 @@ export function AreaMetricWidget({
 
   return (
     <WidgetShell
+      density="medium"
       aria-labelledby={titleId}
       className={className}
       data-widget="area-metric"
       {...props}
     >
-      <CardPanel className="grid gap-4 p-5">
+      <CardPanel className="grid gap-4">
         <p className="truncate font-medium text-sm" id={titleId}>
           {label}
         </p>

@@ -11,8 +11,8 @@ export function Card7Skeleton({
 }>) {
   return (
     <CardSkeleton label={label}>
-      <Card>
-        <CardPanel className="grid gap-5 p-5">
+      <Card density="medium">
+        <CardPanel className="grid gap-5">
           <div className="flex items-start gap-4">
             <Skeleton className="size-12 rounded-full" />
             <div className="flex flex-1 flex-col gap-2">

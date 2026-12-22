@@ -23,8 +23,12 @@ function IntegrationCard({
   onConnect,
 }: Readonly<IntegrationCardProps>) {
   return (
-    <WidgetShell data-integration={integration.id} render={<li />}>
-      <CardPanel className="flex h-full flex-col gap-4 p-5">
+    <WidgetShell
+      density="medium"
+      data-integration={integration.id}
+      render={<li />}
+    >
+      <CardPanel className="flex h-full flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
           <IconFrame aria-hidden="true" shape="rounded" size="lg">
             {integration.icon ?? (

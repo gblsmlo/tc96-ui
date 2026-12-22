@@ -69,8 +69,12 @@ export function Stats6({
           <ul className="grid gap-4 md:grid-cols-3" data-slot="stats-6-list">
             {sleeves.map((sleeve) => (
               <li key={sleeve.id}>
-                <Card className="h-full" data-slot="stats-6-sleeve">
-                  <CardContent className="flex flex-col gap-4 p-5">
+                <Card
+                  className="h-full"
+                  data-slot="stats-6-sleeve"
+                  density="medium"
+                >
+                  <CardContent className="flex flex-col gap-4">
                     <span className="font-medium text-muted-foreground text-sm">
                       {sleeve.name}
                     </span>

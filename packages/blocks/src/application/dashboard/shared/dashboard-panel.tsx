@@ -5,7 +5,6 @@ import {
   CardTitle,
 } from '@tc96/primitives/card'
 import { WidgetShell } from '@tc96/patterns/widgets/shared/widget-shell'
-import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 import { useId } from 'react'
 
@@ -33,8 +32,12 @@ export function DashboardPanel({
   const titleId = useId()
 
   return (
-    <WidgetShell aria-labelledby={titleId} className={className}>
-      <CardHeader className="grid-rows-1 items-center p-5">
+    <WidgetShell
+      aria-labelledby={titleId}
+      className={className}
+      density="medium"
+    >
+      <CardHeader className="grid-rows-1 items-center">
         <CardTitle className="font-semibold text-base" id={titleId}>
           {title}
         </CardTitle>
@@ -42,7 +45,7 @@ export function DashboardPanel({
           <CardAction className="row-span-1 self-center">{action}</CardAction>
         ) : null}
       </CardHeader>
-      <CardPanel className={cn('grid gap-4 px-5 pb-5')}>{children}</CardPanel>
+      <CardPanel className="grid gap-4">{children}</CardPanel>
     </WidgetShell>
   )
 }

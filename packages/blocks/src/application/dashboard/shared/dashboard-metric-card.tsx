@@ -49,8 +49,8 @@ export function DashboardMetricCard({
   value,
 }: Readonly<DashboardMetricCardProps>) {
   return (
-    <WidgetShell className="h-full" data-metric={id}>
-      <CardPanel className="grid content-start gap-2 p-5">
+    <WidgetShell density="medium" className="h-full" data-metric={id}>
+      <CardPanel className="grid content-start gap-2">
         {href && renderLink ? (
           <DashboardLink
             className="flex items-center justify-between gap-2 text-muted-foreground text-sm hover:text-foreground"
