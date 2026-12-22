@@ -398,6 +398,28 @@ export const TogglesASwitchItemOff = meta.story({
   },
 })
 
+export const KeepsTheIconOfASwitchItemBesideItsLabel = meta.story({
+  render: (args) => (
+    <ComposedContextMenu
+      {...args}
+      checkboxIcons
+      checkboxItems
+      checkboxVariant="switch"
+    />
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const menu = await openContextMenu(canvas, userEvent)
+    const item = within(menu).getByRole('menuitemcheckbox', { name: 'Sidebar' })
+    const plain = within(menu).getByRole('menuitemcheckbox', {
+      name: 'Toolbar',
+    })
+    const icon = item.querySelector('svg')?.getBoundingClientRect() as DOMRect
+    await expect(textStart(item)).toBeGreaterThan(icon.right)
+    await expect(item.offsetHeight).toBe(plain.offsetHeight)
+    await closeMenus(userEvent)
+  },
+})
+
 export const ChecksOnlyTheRadioItemPicked = meta.story({
   render: (args) => <ComposedContextMenu {...args} radioGroup />,
   play: async ({ args, canvas, userEvent }) => {

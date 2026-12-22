@@ -117,3 +117,16 @@ export const InsetSubTrigger = meta.story({
     <ComposedContextMenu {...args} insetSubTrigger submenu openOnMount />
   ),
 })
+
+/** When an on or off setting is quicker to find by its icon. */
+export const IconOnSwitchItem = meta.story({
+  render: (args) => (
+    <ComposedContextMenu
+      {...args}
+      checkboxIcons
+      checkboxItems
+      checkboxVariant="switch"
+      openOnMount
+    />
+  ),
+})
