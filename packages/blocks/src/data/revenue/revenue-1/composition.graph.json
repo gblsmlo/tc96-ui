@@ -1,10 +1,10 @@
 {
-  "block": "data/revenue",
+  "block": "data/revenue/revenue-1",
   "domains": ["fintech"],
   "nodes": [
     {
-      "id": "Revenue",
-      "from": "@tc96/blocks/data/revenue"
+      "id": "Revenue1",
+      "from": "@tc96/blocks/data/revenue/revenue-1"
     },
     {
       "id": "Collection",
@@ -25,49 +25,39 @@
     {
       "id": "IconFrame",
       "from": "@tc96/primitives/icon-frame"
-    },
-    {
-      "id": "Input",
-      "from": "@tc96/primitives/input"
     }
   ],
   "edges": [
     {
-      "parent": "Revenue",
+      "parent": "Revenue1",
       "child": "Collection",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Revenue",
+      "parent": "Revenue1",
       "child": "DataGridConditionFilters",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Revenue",
+      "parent": "Revenue1",
       "child": "Avatar",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Revenue",
+      "parent": "Revenue1",
       "child": "Button",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Revenue",
+      "parent": "Revenue1",
       "child": "IconFrame",
       "slot": "children",
       "cardinality": "many"
-    },
-    {
-      "parent": "Revenue",
-      "child": "Input",
-      "slot": "children",
-      "cardinality": "one"
     }
   ],
-  "reference": "blocks-data-revenue--default"
+  "reference": "blocks-data-revenue--revenue-1"
 }

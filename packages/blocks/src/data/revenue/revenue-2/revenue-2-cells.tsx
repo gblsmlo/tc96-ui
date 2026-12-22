@@ -24,18 +24,15 @@ import {
   DataDate,
   DataSelect,
   dataSelectOptions,
-} from '../shared/properties/data-properties'
+} from '../../shared/properties/data-properties'
+import type { RevenueFormat } from '../shared/types'
 import { summarizeRegion } from './region-summary'
-import { fillRevenueText } from './revenue-format'
-import type { revenueRegionsDefinition } from './revenue-regions-definition'
-import { revenueRegionsHealthOrder } from './revenue-regions-options'
-import type {
-  RevenueFormat,
-  RevenueRegionsHealth,
-  RevenueRegionsPartsOptions,
-} from './types'
+import { fillRevenueText } from '../shared/revenue-format'
+import type { revenue2Definition } from './revenue-2-definition'
+import { revenueRegionsHealthOrder } from './revenue-2-options'
+import type { RevenueRegionsHealth, RevenueRegionsPartsOptions } from './types'
 
-type RegionsView = typeof revenueRegionsDefinition
+type RegionsView = typeof revenue2Definition
 
 export type RevenueRegionsCellProps = CollectionCellProps<
   RegionsView,

@@ -1,0 +1,63 @@
+{
+  "block": "data/revenue/revenue-2",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "Revenue2",
+      "from": "@tc96/blocks/data/revenue/revenue-2"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/primitives/input"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Revenue2",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Revenue2",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-revenue--revenue-2"
+}

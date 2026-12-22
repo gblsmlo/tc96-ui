@@ -120,14 +120,14 @@
     "reason": "projectsTasksDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Tipo, Prioridade, Status, Vencimento and Tags labels are repeated; projects-definition.test.ts fails when they differ from propertyLabels."
   },
   {
-    "file": "packages/blocks/src/data/revenue/revenue-regions-definition.ts",
+    "file": "packages/blocks/src/data/revenue/revenue-2/revenue-2-definition.ts",
     "match": "the property label",
-    "reason": "revenueRegionsDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Conta and Responsável labels are repeated; revenue-definition.test.ts fails when they differ from propertyLabels."
+    "reason": "revenue2Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Conta and Responsável labels are repeated; revenue-definitions.test.ts fails when they differ from propertyLabels."
   },
   {
-    "file": "packages/blocks/src/data/revenue/revenue-renewals-definition.ts",
+    "file": "packages/blocks/src/data/revenue/revenue-1/revenue-1-definition.ts",
     "match": "the property label",
-    "reason": "revenueRenewalsDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Conta, Etapa and Responsável labels are repeated; revenue-definition.test.ts fails when they differ from propertyLabels."
+    "reason": "revenue1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Conta, Etapa and Responsável labels are repeated; revenue-definitions.test.ts fails when they differ from propertyLabels."
   },
   {
     "file": "packages/blocks/src/data/support/support-1/support-1-definition.ts",
