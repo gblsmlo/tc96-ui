@@ -50,7 +50,7 @@ Each folder under `packages/` is one workspace. Only `@tc96/ui` and `@tc96/cli` 
 | `packages/core` | `@tc96/core` | contracts, helpers, vocabulary, property tone and composer query; no React. `core:check` compiles it without DOM types | no | none |
 | `packages/primitives` | `@tc96/primitives` | single components, built on Base UI and of COSS origin, listed in `ui.manifest.json` (`src/components`, `src/hooks`, `src/lib`) | no; shipped inside `@tc96/ui` | `@tc96/core`, `@tc96/utils` |
 | `packages/patterns` | `@tc96/patterns` | composed components with an API and props; one folder per pattern, with `index.ts` and `composition.graph.json` | no; shipped inside `@tc96/ui` | `@tc96/core`, `@tc96/primitives`, `@tc96/utils` |
-| `packages/blocks` | `@tc96/blocks` | page, frame and section blocks in categories (`<category>/<group>/<block>/`); the consumer edits them after install | no; installed as source by `tc96 add` | `@tc96/core`, `@tc96/patterns`, `@tc96/primitives`, `@tc96/utils` |
+| `packages/blocks` | `@tc96/blocks` | blocks in categories (`<category>/<group>/<block>/`), one use case each ([BLOCKS.md](BLOCKS.md)); the consumer edits them after install | no; installed as source by `tc96 add` | `@tc96/core`, `@tc96/patterns`, `@tc96/primitives`, `@tc96/utils` |
 | `packages/tokens` | `@tc96/tokens` | the token contract: names, groups and the `@theme inline` block that maps them to Tailwind; no values | no; shipped inside `@tc96/ui` | none |
 | `packages/themes` | `@tc96/themes` | every theme preset as data, and the CSS built from it | no; presets ship inside `@tc96/ui` (`tokens`, `web/styles.css`) and as source with `tc96 add --theme` | `@tc96/tokens` |
 | `packages/registry` | `@tc96/registry` | the source of the CLI: the item manifest, the registry build, the installer and `src/cli.ts` | no; `bun run build` bundles it into `dist/cli` | `@tc96/themes` |
@@ -81,5 +81,5 @@ The layers have no capability folders. Each layer's tree is described where it i
 | Decision this repository owns | Where it is recorded |
 |---|---|
 | The harness docs written for a business monorepo do not govern this library | [decisions/0001](decisions/0001-harness-docs-scope-for-a-ui-library.md) |
-| Which layer holds a new piece, and blocks consume patterns, never the reverse | [architecture/layer-decision-map.md](architecture/layer-decision-map.md), `.specs/adr/0009-blocks-layer.md` |
+| Which layer holds a new piece, and blocks consume patterns, never the reverse | [architecture/layer-decision-map.md](architecture/layer-decision-map.md), `.specs/adr/0019-blocks-foundation.md` |
 | `@tc96/ui` is the published package; the CLI installs blocks and themes only | `.specs/adr/0016-multiplatform-package.md`, [architecture/installation-contract.md](architecture/installation-contract.md) |
