@@ -293,35 +293,54 @@ export const SearchFieldBetweenBrandAndAccount = meta.story({
   ),
 })
 
-/** For an editor that opens over the app: a way out, the document and its actions. */
+/** For an editor that opens over the app: a way out, the document and its actions. On a phone the test and the history move to the menu. */
 export const TitleWithEditorActions = meta.story({
-  render: () => (
-    <Navbar>
-      <NavbarStart>
-        <Button aria-label="Fechar editor" size="icon-sm" variant="ghost">
-          <XIcon aria-hidden="true" />
-        </Button>
-        <NavbarTitle description="Salvo há 2 minutos">
-          Fluxo de boas-vindas
-        </NavbarTitle>
-      </NavbarStart>
-      <NavbarEnd>
-        <div className="flex items-center gap-2">
-          <span className="text-sm" id="navbar-flow-active">
-            Ativo
-          </span>
-          <Switch aria-labelledby="navbar-flow-active" defaultChecked />
-        </div>
-        <Button size="sm" variant="outline">
-          Testar
-        </Button>
-        <Button aria-label="Histórico" size="icon-sm" variant="ghost">
-          <ClockCounterClockwiseIcon aria-hidden="true" />
-        </Button>
-        <Button size="sm">Salvar</Button>
-      </NavbarEnd>
-    </Navbar>
-  ),
+  render: function EditorActions() {
+    const isMobile = useIsMobile()
+
+    return (
+      <Navbar>
+        <NavbarStart>
+          <Button aria-label="Fechar editor" size="icon-sm" variant="ghost">
+            <XIcon aria-hidden="true" />
+          </Button>
+          <NavbarTitle description="Salvo há 2 minutos">
+            Fluxo de boas-vindas
+          </NavbarTitle>
+        </NavbarStart>
+        <NavbarEnd>
+          <div className="flex items-center gap-2">
+            <span className="text-sm" id="navbar-flow-active">
+              Ativo
+            </span>
+            <Switch aria-labelledby="navbar-flow-active" defaultChecked />
+          </div>
+          {isMobile ? (
+            <NavbarMenu>
+              <MenuItem>
+                <PlayIcon aria-hidden="true" />
+                Testar
+              </MenuItem>
+              <MenuItem>
+                <ClockCounterClockwiseIcon aria-hidden="true" />
+                Histórico
+              </MenuItem>
+            </NavbarMenu>
+          ) : (
+            <>
+              <Button size="sm" variant="outline">
+                Testar
+              </Button>
+              <Button aria-label="Histórico" size="icon-sm" variant="ghost">
+                <ClockCounterClockwiseIcon aria-hidden="true" />
+              </Button>
+            </>
+          )}
+          <Button size="sm">Salvar</Button>
+        </NavbarEnd>
+      </Navbar>
+    )
+  },
 })
 
 /** For a page that goes live: its status beside the publish button, with the other ways to publish in the menu. */
