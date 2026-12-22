@@ -13,8 +13,8 @@ export function Card8Skeleton({
     <CardSkeleton label={label}>
       <div className="grid gap-4 md:grid-cols-2">
         {['a', 'b'].map((id) => (
-          <Card key={id}>
-            <CardPanel className="grid gap-3 p-5">
+          <Card density="medium" key={id}>
+            <CardPanel className="grid gap-3">
               <Skeleton className="h-5 w-48" />
               <Skeleton className="h-4 w-24" />
               <Skeleton className="h-10 w-full" />

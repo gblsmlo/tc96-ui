@@ -55,7 +55,7 @@ export interface PersonPropertyProps<TValue extends string = string> {
 export function PersonProperty<TValue extends string = string>({
   action,
   ariaLabel,
-  avatarSize = 'xs',
+  avatarSize = 'sm',
   className,
   disabled = false,
   display = 'full',
@@ -137,7 +137,7 @@ export function PersonPropertyBadge<TValue extends string = string>({
       variant={variant}
     >
       <PersonPropertyContent
-        avatarSize="xs"
+        avatarSize="sm"
         display={display}
         option={option}
         placeholder={placeholder}

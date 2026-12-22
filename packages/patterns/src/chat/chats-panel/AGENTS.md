@@ -21,7 +21,7 @@ Import direction: `composition/` → `lib/`, `store/`, `core.ts`; `ChatsPanelLis
 - `packages/patterns/src/index.ts` re-exports `chat/chats-panel/index`.
 - `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `chat/chats-panel` for the registry item `chats-panel`; `packages/registry/src/manifest.test.ts` asserts the built item ships only files under `parttens/src/chat/` and depends on `@coss/badge`, `@coss/card`, `@coss/scroll-area` and `@coss/skeleton`. Renaming the folder breaks the registry and the pattern test run.
 - `@thesvg/icons` is a `peerDependency` of `packages/patterns/package.json` (3.4.1, exact, like the other peers), a root `devDependency` for the workspace and a dependency of `apps/storybook`, which plays the consumer. The registry build reads the type import, so the `chats-panel` item lists `@thesvg/icons@3.4.1` in `dependencies` and the CLI installs it when the consumer lacks it; `manifest.test.ts` asserts it.
-- The `--avatar-size` the root sets is read by the COSS `Avatar` (`packages/primitives/src/components/avatar.tsx`, synced on 2026-10-19); an avatar that sets its own `--avatar-size` class ignores the root (issue #212). It is a string in a class, so renaming it breaks the avatar size without a type error.
+- The consumer passes `<Avatar size="lg">` (40px) in the `avatar` slot; the root sets no avatar size, and the skeleton placeholder is a fixed `size-10` that matches it.
 
 ## Invariants
 
@@ -43,7 +43,7 @@ Items:
 Loading:
 
 - `ChatsPanelSkeleton` is an `output` (implicit `status`) with `aria-busy` and the `label` as its name; the rows are `aria-hidden`. `count` defaults to 6 and a negative count renders no rows.
-- `ChatsPanelItemSkeleton` uses `chatsPanelRowClassName`, the same box as the item: the avatar placeholder is `size-(--avatar-size)` and the two text lines are `h-5`, as the `text-sm` lines of the item, so swapping the skeleton for the list does not move the rows. The rows cycle the four width pairs of `chatsPanelSkeletonRows`, so the bars differ from row to row.
+- `ChatsPanelItemSkeleton` uses `chatsPanelRowClassName`, the same box as the item: the avatar placeholder is `size-10` and the two text lines are `h-5`, as the `text-sm` lines of the item, so swapping the skeleton for the list does not move the rows. The rows cycle the four width pairs of `chatsPanelSkeletonRows`, so the bars differ from row to row.
 
 ## Styling
 
@@ -61,7 +61,7 @@ Loading:
 - The header is `ps-4 pe-2` in every variant, so the title lines up with the avatars (list gutter `px-2` plus row `px-2`). The body is `px-2 pb-2` in `plain` and `card` and `p-2` in `inset`, where the body starts at the top edge of the panel.
 - The selected and hovered row is `bg-accent`. On it, the time and the read preview switch from `muted-foreground` to `accent-foreground/72` (`chatsPanelMutedTextClassName`, through `group/chats-panel-item`), because `muted-foreground` on the accent over the muted panel measured 4.46:1 in dark. The ratios are in `docs/architecture/tc96-ui.md`.
 - The unread `Badge` (`-end-1 -top-1`) and the channel mark (`-end-1 -bottom-1`, a `size-4` round `img` with `object-contain` on `bg-background`) carry `outline-2 outline-background`, which reads as a cut-out on the page; on the muted panel the ring is about 3% lighter than the surface.
-- Width sizes are a `cva` axis (`chatsPanelSkeletonWidthVariants`): `xs` `w-8`, `sm` `w-16`, `md` `w-24`, `lg` `w-32`, `xl` `w-44`. The time bar is always `xs`.
+- Width sizes are a `cva` axis (`chatsPanelSkeletonWidthVariants`): `sm` `w-16`, `md` `w-24`, `lg` `w-32`, `xl` `w-44`. The time bar is always `sm`.
 
 ## Verify
 

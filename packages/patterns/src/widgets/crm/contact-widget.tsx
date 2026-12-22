@@ -139,15 +139,16 @@ export function ContactWidget({
 
   return (
     <WidgetShell
+      density="medium"
       aria-labelledby={titleId}
       className={className}
       data-widget="contact"
       {...props}
     >
-      <CardPanel className="grid gap-5 p-5">
+      <CardPanel className="grid gap-5">
         <div className="flex items-start gap-3">
           <span className="flex shrink-0 rounded-full border border-input bg-card">
-            <Avatar className="[--avatar-size:--spacing(12)]">
+            <Avatar size="xl">
               {person.imageUrl ? (
                 <AvatarImage alt="" src={person.imageUrl} />
               ) : null}

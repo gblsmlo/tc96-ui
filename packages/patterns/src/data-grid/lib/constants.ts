@@ -21,7 +21,7 @@ export const ROW_DENSITY: Record<CollectionDensity, string> = {
 
 export const CELL_DENSITY: Record<CollectionDensity, string> = {
   comfortable: 'py-3',
-  compact: 'py-1.5',
+  compact: 'py-1',
   medium: 'py-2',
 }
 

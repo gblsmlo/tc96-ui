@@ -42,7 +42,6 @@ const frameSizes = {
   lg: [44, 20],
   sm: [32, 16],
   xl: [56, 24],
-  xs: [24, 16],
 } as const
 
 export const Default: Story = {
@@ -156,7 +155,7 @@ export const AsDiv: Story = {
 export const ExplicitIconSize: Story = {
   args: {
     children: <DiamondIcon aria-hidden="true" className="size-5" />,
-    size: 'xs',
+    size: 'sm',
   },
   play: async ({ canvasElement }) => {
     const icon = frameIn(canvasElement).querySelector('svg')

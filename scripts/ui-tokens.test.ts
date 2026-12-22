@@ -3,7 +3,14 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { compareTokens, sourceClassStrings } from './ui-tokens'
 
-const ui = join(import.meta.dir, '..', 'packages', 'ui', 'src', 'components')
+const primitives = join(
+  import.meta.dir,
+  '..',
+  'packages',
+  'primitives',
+  'src',
+  'components',
+)
 
 const components = [
   { name: 'alert', source: 'alert/alert.tsx', tokens: 'alert/TOKENS.md' },
@@ -20,8 +27,8 @@ const components = [
 
 describe.each(components)('$name TOKENS.md', ({ source, tokens }) => {
   const load = async () => ({
-    markdown: await readFile(join(ui, tokens), 'utf8'),
-    tsx: await readFile(join(ui, source), 'utf8'),
+    markdown: await readFile(join(primitives, tokens), 'utf8'),
+    tsx: await readFile(join(primitives, source), 'utf8'),
   })
 
   test('holds exactly the classes of the component', async () => {
@@ -33,7 +40,7 @@ describe.each(components)('$name TOKENS.md', ({ source, tokens }) => {
     const { markdown, tsx } = await load()
     const [first] = sourceClassStrings(tsx)
     if (!first) throw new Error('no class string found')
-    const changed = tsx.replace(`"${first}"`, `"${first} tracking-tight"`)
+    const changed = tsx.replace(first, `${first} tracking-tight`)
     expect(compareTokens(markdown, changed)).not.toEqual([])
   })
 

@@ -290,7 +290,7 @@ export function Dashboard3({
                     <TableRow data-member={member.id} key={member.id}>
                       <TableCell>
                         <div className="flex items-center gap-2.5">
-                          <Avatar className="size-8">
+                          <Avatar>
                             {member.avatarSrc ? (
                               <AvatarImage alt="" src={member.avatarSrc} />
                             ) : null}

@@ -7,21 +7,39 @@ import { cn } from '@tc96/utils'
 const AVATAR_GROUP_CUT =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3C/svg%3E\")"
 
+export const avatarSizes = ['sm', 'default', 'lg', 'xl'] as const
+export type AvatarSize = (typeof avatarSizes)[number]
+
+const avatarSizeClassNames: Record<AvatarSize, string> = {
+  sm: '[--avatar-size:--spacing(6)]',
+  default: '[--avatar-size:--spacing(8)]',
+  lg: '[--avatar-size:--spacing(10)]',
+  xl: '[--avatar-size:--spacing(12)]',
+}
+
+export interface AvatarProps extends AvatarPrimitive.Root.Props {
+  /** 24, 32, 40 or 48px. Without it, the avatar takes the size of its group, or 32px. */
+  size?: AvatarSize
+}
+
 /**
  * The circle that holds the image and the fallback. Renders a `span`, or the element passed in `render`.
- * The size comes only from `--avatar-size` (32px by default), set on the avatar or on any ancestor; the text is 37.5% of it.
+ * Set its size with `size`; the initials are 37.5% of it, never under 10px.
  * Rendered as a `button`, it needs an `aria-label`: the image's `alt` is gone whenever the fallback shows.
  */
 export function Avatar({
   className,
+  size,
   ...props
-}: AvatarPrimitive.Root.Props): React.ReactElement {
+}: AvatarProps): React.ReactElement {
   return (
     <AvatarPrimitive.Root
       className={cn(
-        'relative isolate inline-flex size-(--avatar-size,--spacing(8)) shrink-0 select-none items-center justify-center overflow-hidden rounded-full align-middle font-medium text-[calc(var(--avatar-size,--spacing(8))*0.375)]/none',
+        'relative isolate inline-flex size-(--avatar-size,--spacing(8)) shrink-0 select-none items-center justify-center overflow-hidden rounded-full align-middle font-medium text-[max(0.625rem,calc(var(--avatar-size,--spacing(8))*0.375))]/none',
+        size && avatarSizeClassNames[size],
         className,
       )}
+      data-size={size}
       data-slot="avatar"
       {...props}
     />
@@ -68,17 +86,20 @@ export function AvatarFallback({
 export interface AvatarGroupProps extends React.ComponentProps<'div'> {
   /** Which end of the row stays a whole circle; every other avatar is cut where its neighbor covers it. */
   topmost?: 'first' | 'last'
+  /** The size of every avatar in the row that has no `size` of its own. */
+  size?: AvatarSize
 }
 
 /**
- * A row of overlapping avatars. Each avatar after the first moves 30% of `--avatar-size` into the previous one,
- * and the one underneath is cut by a mask with a transparent gap. Set `--avatar-size` on the group, not on each avatar.
+ * A row of overlapping avatars. Each avatar after the first moves 30% of the group's size into the previous one,
+ * and the one underneath is cut by a mask with a transparent gap. Set `size` on the group, not on each avatar.
  * Give it `role="group"` and an `aria-label` that names the people, and hide the avatars with `aria-hidden="true"`.
  */
 export function AvatarGroup({
   className,
   style,
   topmost = 'first',
+  size,
   ...props
 }: AvatarGroupProps): React.ReactElement {
   return (
@@ -100,8 +121,10 @@ export function AvatarGroup({
         topmost === 'first'
           ? '*:not-first:mask-(--avatar-group-mask) *:not-first:mask-subtract *:not-first:mask-position-(--avatar-group-mask-position) *:not-first:mask-no-repeat *:not-first:mask-size-(--avatar-group-mask-size) [--avatar-group-cut-x:var(--avatar-group-cut-start)] *:not-first:*:data-[slot=avatar-fallback]:ps-[calc(var(--avatar-group-nudge)*2)] supports-[mask-composite:subtract]:*:not-first:rounded-none rtl:[--avatar-group-cut-x:var(--avatar-group-cut-end)]'
           : '*:not-last:mask-(--avatar-group-mask) *:not-last:mask-subtract *:not-last:mask-position-(--avatar-group-mask-position) *:not-last:mask-no-repeat *:not-last:mask-size-(--avatar-group-mask-size) [--avatar-group-cut-x:var(--avatar-group-cut-end)] *:not-last:*:data-[slot=avatar-fallback]:pe-[calc(var(--avatar-group-nudge)*2)] supports-[mask-composite:subtract]:*:not-last:rounded-none rtl:[--avatar-group-cut-x:var(--avatar-group-cut-start)]',
+        size && avatarSizeClassNames[size],
         className,
       )}
+      data-size={size}
       data-slot="avatar-group"
       data-topmost={topmost}
       style={
@@ -120,7 +143,7 @@ export function AvatarGroupCount({
   children,
   className,
   ...props
-}: AvatarPrimitive.Root.Props): React.ReactElement {
+}: AvatarProps): React.ReactElement {
   return (
     <Avatar
       className={cn('text-muted-foreground', className)}

@@ -18,7 +18,7 @@ export function FlowEdgeControls({
         onClick={() =>
           onStepAction?.('add-after', connection.source, connection)
         }
-        size="icon-xs"
+        size="icon-sm"
         variant="outline"
       >
         <PlusIcon aria-hidden="true" />
@@ -31,7 +31,7 @@ export function FlowEdgeControls({
             connections.filter((item) => item.id !== connection.id),
           )
         }
-        size="icon-xs"
+        size="icon-sm"
         variant="outline"
       >
         <XIcon aria-hidden="true" />

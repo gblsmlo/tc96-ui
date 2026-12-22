@@ -107,13 +107,14 @@ export function PipelineWidget<TPeriod extends string = string>({
 
   return (
     <WidgetShell
+      density="medium"
       aria-labelledby={titleId}
       className={className}
       data-widget="pipeline"
       {...props}
     >
       <WidgetHeader action={headerAction} title={title} titleId={titleId} />
-      <CardPanel className="grid gap-5 px-5 pb-5">
+      <CardPanel className="grid gap-5">
         <div className="grid gap-1">
           <Amount
             className="font-medium text-4xl leading-tight tracking-tight"

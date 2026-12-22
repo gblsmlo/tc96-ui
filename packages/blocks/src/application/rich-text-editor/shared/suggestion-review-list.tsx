@@ -98,7 +98,7 @@ export function SuggestionReviewList({
               type="button"
             >
               <span className="flex items-center gap-2">
-                <Avatar className="size-6 text-xs">
+                <Avatar size="sm">
                   <AvatarFallback>
                     {getInitials(change.author.name)}
                   </AvatarFallback>

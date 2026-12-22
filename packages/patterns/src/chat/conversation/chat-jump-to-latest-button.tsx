@@ -13,7 +13,7 @@ export type ChatJumpToLatestButtonProps = Omit<
   children: ReactNode
 }
 
-/** A small outline pill button with a down arrow, for returning to the newest message. `size` and `variant` are fixed. */
+/** A small outline button with a down arrow, for returning to the newest message. `size` and `variant` are fixed. */
 export function ChatJumpToLatestButton({
   className,
   children,
@@ -22,15 +22,12 @@ export function ChatJumpToLatestButton({
   return (
     <div
       data-slot="chat-jump-to-latest"
-      className="rounded-full bg-popover/90 backdrop-blur-xs"
+      className="rounded-lg bg-popover/90 backdrop-blur-xs"
     >
       <Button
         variant="outline"
-        size="xs"
-        className={cn(
-          'pointer-events-auto gap-2 rounded-full before:rounded-full',
-          className,
-        )}
+        size="sm"
+        className={cn('pointer-events-auto', className)}
         {...props}
       >
         <ArrowDownIcon aria-hidden="true" />

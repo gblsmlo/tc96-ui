@@ -113,7 +113,7 @@ No rule in the consumer's stylesheet targets the gauge.
 | `layout` | `block` | |
 | `size` | `h-full` | |
 | `shape` | `rounded-full` | |
-| `motion` | `transition-[width] duration-500 motion-reduce:transition-none` | |
+| `motion` | `transition-[width] duration-slow motion-reduce:transition-none` | |
 
 ### Ring track
 
@@ -131,7 +131,7 @@ No rule in the consumer's stylesheet targets the gauge.
 
 | Name | Selectors | Description |
 | --- | --- | --- |
-| `motion` | `transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none` | |
+| `motion` | `transition-[stroke-dashoffset] duration-slow ease-out motion-reduce:transition-none` | |
 
 ### Ring svg
 

@@ -183,7 +183,7 @@ export function Login10({
           <footer className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 px-4 pb-4 text-muted-foreground text-xs sm:px-6">
             {footerLinks?.length ? (
               <nav aria-label={labels.footerLinks}>
-                <ul className="flex flex-wrap items-center gap-x-1">
+                <ul className="flex flex-wrap items-center gap-x-4">
                   {footerLinks.map((link) => (
                     <li key={link.href}>
                       <Button

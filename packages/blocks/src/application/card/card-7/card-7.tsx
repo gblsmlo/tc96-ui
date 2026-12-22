@@ -7,16 +7,12 @@ import { getInitials } from '@tc96/core/helpers/initials'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { WidgetShell } from '@tc96/patterns/widgets/shared/widget-shell'
 import { cn } from '@tc96/utils'
-import { type CSSProperties, useId } from 'react'
+import { useId } from 'react'
 import { CardBadge } from '../shared/card-badge'
 import { cardLoadState } from '../shared/card-load-state'
 import { Card7Skeleton } from './card-7-skeleton'
 import { defaultCard7Labels } from './labels'
 import type { Card7Props } from './types'
-
-const avatarSize = {
-  '--avatar-size': 'calc(var(--spacing) * 16)',
-} as CSSProperties
 
 /** Contact summary card with an avatar, name, email, status badge, a stats strip, a list of items with formatted amounts and an optional action button. Composes `WidgetShell`, `CardPanel`, `Avatar`, `IconFrame` and `Button`. It shows its skeleton while there is no contact and no error, so a missing contact reads as loading. It never fetches or persists; the app passes the data and handles `onAction`. */
 export function Card7({
@@ -46,10 +42,14 @@ export function Card7({
   if (loadState || !contact) return <div className={className}>{loadState}</div>
 
   return (
-    <WidgetShell aria-labelledby={nameId} className={cn('w-full', className)}>
-      <CardPanel className="grid gap-5 p-5">
+    <WidgetShell
+      density="medium"
+      aria-labelledby={nameId}
+      className={cn('w-full', className)}
+    >
+      <CardPanel className="grid gap-5">
         <div className="flex items-center gap-4">
-          <Avatar style={avatarSize}>
+          <Avatar size="xl">
             {contact.avatarUrl ? (
               <AvatarImage alt="" src={contact.avatarUrl} />
             ) : null}

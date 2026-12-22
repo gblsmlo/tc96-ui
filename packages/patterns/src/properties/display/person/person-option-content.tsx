@@ -2,19 +2,15 @@
 
 import { UserIcon } from '@phosphor-icons/react'
 import { resolveInitials } from '@tc96/core/helpers/initials'
-import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  type AvatarSize,
+} from '@tc96/primitives/avatar'
 import type { PropertyOption } from '../../shared/property-catalog'
 
-export type PersonAvatarSize = 'xs' | 'sm' | 'default' | 'lg' | 'xl'
-
-const personAvatarSizeClassNames: Record<PersonAvatarSize, string | undefined> =
-  {
-    xs: '[--avatar-size:--spacing(4)] text-[0.625rem]',
-    sm: '[--avatar-size:--spacing(6)] text-[0.625rem]',
-    default: undefined,
-    lg: '[--avatar-size:--spacing(10)]',
-    xl: '[--avatar-size:--spacing(12)]',
-  }
+export type PersonAvatarSize = AvatarSize
 
 export interface PersonPropertyOption<
   TValue extends string = string,
@@ -30,13 +26,9 @@ export function PersonAvatar({
   option: PersonPropertyOption | null
   size?: PersonAvatarSize
 }>) {
-  const resolved = option ? resolveInitials(option) : null
-  const fallback =
-    size === 'xs' && resolved !== null
-      ? (Array.from(resolved)[0] ?? '')
-      : resolved
+  const fallback = option ? resolveInitials(option) : null
   return (
-    <Avatar className={personAvatarSizeClassNames[size]} data-size={size}>
+    <Avatar size={size}>
       {option?.imageUrl ? <AvatarImage alt="" src={option.imageUrl} /> : null}
       <AvatarFallback className="border border-input">
         {fallback ?? <UserIcon aria-hidden className="size-4" />}

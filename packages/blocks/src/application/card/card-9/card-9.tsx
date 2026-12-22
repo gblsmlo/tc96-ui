@@ -68,7 +68,7 @@ export function Card9({
     >
       <CardFrameHeader>
         <CardFrameTitle className="flex items-center gap-2" id={titleId}>
-          <IconFrame shape="rounded" size="xs">
+          <IconFrame shape="rounded" size="sm">
             <PackageIcon />
           </IconFrame>
           {labels.title}
@@ -83,8 +83,8 @@ export function Card9({
           </CardFrameAction>
         ) : null}
       </CardFrameHeader>
-      <Card>
-        <CardPanel className="grid gap-5 p-5">
+      <Card density="medium">
+        <CardPanel className="grid gap-5">
           <dl className="grid gap-4">
             <DetailRow icon={<MapPinIcon />} label={labels.address}>
               <span>{delivery.address}</span>

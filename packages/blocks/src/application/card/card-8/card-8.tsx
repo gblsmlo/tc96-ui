@@ -56,8 +56,8 @@ function MeetingCard({
           </CardFrameAction>
         ) : null}
       </CardFrameHeader>
-      <Card>
-        <CardPanel className="grid gap-3 p-5">
+      <Card density="medium">
+        <CardPanel className="grid gap-3">
           <div className="flex items-start justify-between gap-3">
             <div className="grid min-w-0 gap-0.5">
               <h3 className="truncate font-medium" id={titleId}>

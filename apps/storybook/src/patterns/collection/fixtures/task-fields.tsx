@@ -66,7 +66,7 @@ export function AssigneeField({
   task,
   variant,
 }: Readonly<{
-  avatarSize?: 'xs' | 'sm'
+  avatarSize?: 'sm'
   display?: 'avatar' | 'full'
   onChange: UpdateTask
   task: Task

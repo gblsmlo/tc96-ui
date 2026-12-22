@@ -83,7 +83,7 @@ export const FallbackFillsTheAvatar: Story = {
   },
 }
 
-export const TakesTheSizeOfAvatarSize: Story = {
+export const EachSizeMeasuresItsPixels: Story = {
   render: () => <AvatarSizeRow />,
   play: async ({ canvasElement }) => {
     const avatars = [
@@ -96,6 +96,15 @@ export const TakesTheSizeOfAvatarSize: Story = {
       await expect(height).toBe(pixels)
       await expect(width).toBe(pixels)
     }
+  },
+}
+
+export const InitialsOfSmAreTenPixels: Story = {
+  args: { children: initialsOnly, size: 'sm' },
+  play: async ({ canvas }) => {
+    await expect(
+      getComputedStyle(canvas.getByText(ana.initials)).fontSize,
+    ).toBe('10px')
   },
 }
 

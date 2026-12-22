@@ -14,7 +14,6 @@ export const buttonVariantNames = [
 ] as const satisfies ReadonlyArray<NonNullable<ButtonProps['variant']>>
 
 export const buttonTextSizes = [
-  'xs',
   'sm',
   'default',
   'lg',
@@ -22,7 +21,6 @@ export const buttonTextSizes = [
 ] as const satisfies ReadonlyArray<NonNullable<ButtonProps['size']>>
 
 export const buttonIconSizes = [
-  'icon-xs',
   'icon-sm',
   'icon',
   'icon-lg',

@@ -90,6 +90,7 @@ export function MetricWidget({
     )
   const card = (
     <WidgetShell
+      density={compact ? 'compact' : 'medium'}
       aria-labelledby={titleId}
       className={className}
       data-compact={compact ? '' : undefined}
@@ -99,7 +100,7 @@ export function MetricWidget({
       {...props}
     >
       {compact ? (
-        <CardPanel className="grid content-start gap-3 p-4">
+        <CardPanel className="grid content-start gap-3">
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-baseline gap-2">
               {valueNode}
@@ -116,7 +117,7 @@ export function MetricWidget({
           {children}
         </CardPanel>
       ) : (
-        <CardPanel className="grid content-start gap-4 p-5">
+        <CardPanel className="grid content-start gap-4">
           <div className="flex items-center justify-between gap-3">
             <p className="truncate text-muted-foreground text-sm" id={titleId}>
               {label}

@@ -194,7 +194,7 @@ export function Navbar8({
                 />
               }
             >
-              <Avatar className="size-6">
+              <Avatar size="sm">
                 {user.image ? <AvatarImage alt="" src={user.image} /> : null}
                 <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
               </Avatar>

@@ -250,7 +250,7 @@ export function KanbanCardActionButton({
         data-kanban-card-action=""
         data-slot="kanban-card-action-button"
         render={render}
-        size={size === 'icon' ? 'icon-xs' : 'xs'}
+        size={size === 'icon' ? 'icon-sm' : 'sm'}
         variant="secondary"
         {...props}
       />

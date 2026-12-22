@@ -91,7 +91,7 @@ export function SegmentedControlItem({
       'data-checked:bg-background data-checked:text-foreground data-checked:shadow-(shadow:--input-shadow) dark:data-checked:bg-input',
       'aria-[current=page]:bg-background aria-[current=page]:text-foreground aria-[current=page]:shadow-(shadow:--input-shadow) dark:aria-[current=page]:bg-input',
       'data-pressed:bg-background data-pressed:text-foreground data-pressed:shadow-(shadow:--input-shadow) dark:data-pressed:bg-input',
-      '[:has(>[data-slot=segmented-control-indicator]:not([hidden]))>&]:bg-transparent! [:has(>[data-slot=segmented-control-indicator]:not([hidden]))>&]:shadow-none!',
+      '[:has(>[data-slot=segmented-control-indicator]:not([hidden]))>&&]:bg-transparent [:has(>[data-slot=segmented-control-indicator]:not([hidden]))>&&]:shadow-none',
       segmentedControlItemLayoutClassName,
       segmentedControlItemSizeClassNames[resolvedSize],
       className,

@@ -98,7 +98,7 @@ export function Signup1({
               <Fragment key={link.href}>
                 {index > 0 ? <span>{labels.termsAnd}</span> : null}
                 <Button
-                  className="px-0 underline"
+                  className="underline"
                   render={renderLink(link.href)}
                   size="sm"
                   variant="link"

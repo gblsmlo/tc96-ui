@@ -52,9 +52,8 @@ export function ChatReactionPicker({
       ref={triggerRef}
       render={
         <Button
-          size="icon-xs"
+          size="icon-sm"
           variant="ghost"
-          className="pointer-coarse:size-8 rounded-full before:rounded-full"
           aria-label={triggerLabel}
           onMouseDown={(event) => {
             if (event.button === 0) event.preventDefault()
@@ -81,7 +80,7 @@ export function ChatReactionPicker({
         aria-label={popupLabel}
         initialFocus={(interaction) => interaction === 'keyboard'}
         finalFocus={(interaction) => interaction === 'keyboard'}
-        className="transform-gpu rounded-full before:rounded-full **:data-[slot=popover-viewport]:p-1"
+        className="transform-gpu **:data-[slot=popover-viewport]:p-1"
       >
         <div className="flex">
           {options.map(({ emoji, label }) => (
@@ -91,7 +90,6 @@ export function ChatReactionPicker({
               aria-pressed={selectedEmojis.includes(emoji)}
               variant="ghost"
               size="icon-lg"
-              className="rounded-full before:rounded-full"
               onMouseDown={(event) => {
                 if (event.button === 0) event.preventDefault()
               }}

@@ -295,7 +295,7 @@ export const InputDatePicker = ({
         <InputGroupAddon>
           <PopoverTrigger
             aria-label="Open calendar"
-            render={<Button size="icon-xs" variant="ghost" />}
+            render={<Button size="icon-sm" variant="ghost" />}
           >
             <CalendarBlankIcon aria-hidden="true" />
           </PopoverTrigger>

@@ -65,7 +65,7 @@ export function MeterIndicator({
 }: MeterPrimitive.Indicator.Props): React.ReactElement {
   return (
     <MeterPrimitive.Indicator
-      className={cn('bg-primary transition-all duration-slow', className)}
+      className={cn('bg-primary transition-[width] duration-slow', className)}
       data-slot="meter-indicator"
       {...props}
     />

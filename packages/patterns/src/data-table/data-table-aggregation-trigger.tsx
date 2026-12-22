@@ -10,7 +10,7 @@ import type {
   DataTableAggregationLabels,
 } from './data-table-aggregation'
 
-const triggerVariants = cva('group/aggregation -mx-2 font-normal', {
+const triggerVariants = cva('group/aggregation -mx-2.5 font-normal', {
   variants: {
     empty: {
       false: '',
@@ -35,7 +35,7 @@ export function DataTableAggregationTrigger({
       render={
         <Button
           className={triggerVariants({ empty })}
-          size="xs"
+          size="sm"
           variant="ghost"
         />
       }
