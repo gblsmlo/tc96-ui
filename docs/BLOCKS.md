@@ -24,7 +24,7 @@ new name of each item are in that plan.
 | Settings | `Settings` | `SettingsAccount1` |
 | Record Dialog | `RecordDialog` | `RecordDialogTasks1` |
 | Record Properties | `RecordProperties` | `RecordPropertiesLeads1` |
-| Card, Chat (today AI Chat), Dashboard, Empty State, Flow, List, Navbar, Onboarding, Record Group, Record Preview, Rich Text Editor, Stats, Timeline, View Settings | none: the group is the entity | `Card1`, `Chat1` |
+| Card, Chat (today AI Chat), Dashboard, Empty State, Flow, List, Onboarding, Record Group, Record Preview, Rich Text Editor, Stats, Timeline, View Settings | none: the group is the entity | `Card1`, `Chat1` |
 
 ## Exceptions
 
@@ -54,7 +54,6 @@ needed fails the check until it leaves the list.
 
 | Blocks | Rule | Reason | Closed by |
 |---|---|---|---|
-| the four `app-shell-*`, `layout-1` to `layout-5`, `single-shell-1` | `BLOCK-02` | frames published before the rule | phase 3 |
 | `ai-chat-1` | `BLOCK-23` | its page header is built by hand, so the script does not see it | phase 3 |
 | `tasks` | `BLOCK-10` | `Tasks2` exists only as a story | phase 4 |
 | `finance` | `BLOCK-17`, `BLOCK-18` | five blocks in one item, mounted by an internal component | phase 4 |

@@ -1,9 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Navbar1 } from '@tc96/blocks/application/navbar/navbar-1'
 import {
   createLocalRoom,
   RichTextEditor4,
 } from '@tc96/blocks/application/rich-text-editor/rich-text-editor-4'
+import {
+  Navbar,
+  NavbarBreadcrumb,
+  NavbarEnd,
+  NavbarStart,
+} from '@tc96/patterns'
 import { ToastProvider } from '@tc96/primitives/toast'
 import { fn } from 'storybook/test'
 import {
@@ -18,7 +23,12 @@ const meta = {
   args: {
     defaultValue: specValue,
     navbar: ({ status }) => (
-      <Navbar1 breadcrumbs={specBreadcrumbs} status={status} />
+      <Navbar>
+        <NavbarStart>
+          <NavbarBreadcrumb items={specBreadcrumbs} />
+        </NavbarStart>
+        <NavbarEnd>{status}</NavbarEnd>
+      </Navbar>
     ),
     onCommentsChange: fn(),
     room: createLocalRoom({ script: specScript, teammates: teammateUsers }),

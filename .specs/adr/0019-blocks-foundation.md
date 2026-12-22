@@ -4,7 +4,7 @@
 - **Date:** 2026-12-22
 - **Origin:** pedido do dono em 2026-12-22: criar uma base sólida e documentada para blocks, seguida com rigidez, com o nome no modelo `Tasks1` e `Tasks2`, sem contar as decisões e skills anteriores
 - **Supersedes:** [ADR 0009](0009-blocks-layer.md)
-- **Amends:** [ADR 0013](0013-data-domain-as-collection-view-definition.md), em D1 (sem variações numeradas), D2 a D5 (nomes de pasta, de arquivo e de import) e D7 (não editar o arquivo copiado)
+- **Amends:** [ADR 0013](0013-data-domain-as-collection-view-definition.md), em D1 (sem variações numeradas), D2 a D5 (nomes de pasta, de arquivo e de import) e D7 (não editar o arquivo copiado); [ADR 0018](0018-navbar-pattern.md), no que mantém os 12 blocks `navbar-*`
 
 ## Context
 
@@ -25,7 +25,7 @@ As regras de blocks passam a morar em um lugar só, a foundation [`docs/foundati
 
 | Aspecto | Desenho |
 | --- | --- |
-| D1. O que é um block | Uma entidade para um uso, com conteúdo real (`BLOCK-01`). Moldura não é block (`BLOCK-02`): os quatro App Shells, `layout-1` a `layout-5` e `single-shell-1` saem do catálogo. O pattern `app-shell` continua em `@tc96/ui` |
+| D1. O que é um block | Uma entidade para um uso, com conteúdo real (`BLOCK-01`). Moldura não é block (`BLOCK-02`): os quatro App Shells, `layout-1` a `layout-5`, `single-shell-1` e `navbar-1` a `navbar-12` saem do catálogo. Os patterns `app-shell` e `navbar` continuam em `@tc96/ui`, e as doze composições de Navbar viram exemplos de construção em `Patterns/Navbar/Layouts` (dono, 2026-12-22) |
 | D2. Nome | Prefixo do grupo, quando ele repete entidades de outro grupo, mais entidade e número (`BLOCK-05` a `BLOCK-09`). Vale também para a categoria `data` |
 | D3. Número | Um caso de uso (`BLOCK-10`). A prop que troca o caso de uso acaba, e o block é separado (`BLOCK-11`) |
 | D4. O que o consumidor muda | As props do block, a definição ou o schema e, por último, o arquivo copiado (`BLOCK-16`). Patterns e primitives continuam como dependência (`BLOCK-04`) |
@@ -53,7 +53,7 @@ A migração está em [`.specs/blocks-foundation/plan.md`](../blocks-foundation/
   - uma pergunta sobre blocks tem uma resposta, com ID para citar na revisão;
   - o catálogo mostra cada caso de uso, e o consumidor instala só o que usa.
 - **Costs:**
-  - 27 itens mudam de nome ou são separados e 10 saem, então `tc96 add` com esses nomes passa a falhar, com a indicação do nome novo quando ele existe;
+  - 27 itens mudam de nome ou são separados e 22 saem, então `tc96 add` com esses nomes passa a falhar, com a indicação do nome novo quando ele existe;
   - uma cópia editada continua dando `conflict` no próximo `tc96 add`, até a issue #780;
   - até o fim da migração, código e foundation divergem nas exceções de `docs/BLOCKS.md`.
 - **Verifiable invariants:**

@@ -17,7 +17,7 @@ import {
   type AppShellInsetSidebarProps,
   type ShellBreadcrumbItem,
   type ShellNavGroup,
-} from '@tc96/blocks/application/shell/app-shell-inset-sidebar'
+} from '../../shell/app-shell-inset-sidebar'
 import type { StatsFinanceSummary } from '@tc96/blocks/application/stats/finance'
 import { StatsFinance } from '@tc96/blocks/application/stats/finance'
 import {

@@ -14,7 +14,7 @@ import {
   type AppShellInsetSidebarProps,
   type ShellBreadcrumbItem,
   type ShellNavGroup,
-} from '@tc96/blocks/application/shell/app-shell-inset-sidebar'
+} from '../../shell/app-shell-inset-sidebar'
 import {
   Crm,
   type CrmLeadsProps,

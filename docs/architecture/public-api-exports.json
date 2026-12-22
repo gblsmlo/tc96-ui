@@ -2515,74 +2515,6 @@
     "wizardStepStatus",
     "wizardStepStatuses"
   ],
-  "block:app-shell-collapsible-sidebar": [
-    "AppShellBaseProps",
-    "AppShellCollapsibleSidebar",
-    "AppShellCollapsibleSidebarProps",
-    "ShellAction",
-    "ShellBreadcrumbItem",
-    "ShellLabels",
-    "ShellNavGroup",
-    "ShellNavItem",
-    "ShellNavSubItem",
-    "ShellRenderLink",
-    "ShellSettings",
-    "ShellTheme",
-    "ShellUser",
-    "ShellWorkspace"
-  ],
-  "block:app-shell-floating-sidebar": [
-    "AppShellBaseProps",
-    "AppShellFloatingSidebar",
-    "AppShellFloatingSidebarProps",
-    "ShellAction",
-    "ShellBreadcrumbItem",
-    "ShellLabels",
-    "ShellNavGroup",
-    "ShellNavItem",
-    "ShellNavSubItem",
-    "ShellRenderLink",
-    "ShellSettings",
-    "ShellTheme",
-    "ShellUser",
-    "ShellWorkspace"
-  ],
-  "block:app-shell-inset-sidebar": [
-    "AppShellBaseProps",
-    "AppShellInsetSidebar",
-    "AppShellInsetSidebarProps",
-    "ShellAction",
-    "ShellBreadcrumbItem",
-    "ShellLabels",
-    "ShellNavGroup",
-    "ShellNavItem",
-    "ShellNavSubItem",
-    "ShellNotification",
-    "ShellProject",
-    "ShellRenderLink",
-    "ShellSettings",
-    "ShellTheme",
-    "ShellUsage",
-    "ShellUser",
-    "ShellWorkspace"
-  ],
-  "block:app-shell-section-rail": [
-    "AppShellSectionRail",
-    "AppShellSectionRailProps",
-    "ShellAction",
-    "ShellBreadcrumbItem",
-    "ShellLabels",
-    "ShellNavGroup",
-    "ShellNavItem",
-    "ShellNavSubItem",
-    "ShellNotification",
-    "ShellRenderLink",
-    "ShellSection",
-    "ShellSettings",
-    "ShellTheme",
-    "ShellUser",
-    "ShellWorkspace"
-  ],
   "block:login-1": [
     "AuthBaseProps",
     "AuthCommonLabels",
@@ -3127,96 +3059,6 @@
     "Timeline4Entry",
     "Timeline4Labels",
     "Timeline4Props"
-  ],
-  "block:navbar-1": ["Navbar1", "Navbar1Labels", "Navbar1Props"],
-  "block:navbar-2": [
-    "Navbar2",
-    "Navbar2Environment",
-    "Navbar2Labels",
-    "Navbar2Option",
-    "Navbar2Props"
-  ],
-  "block:navbar-3": [
-    "Navbar3",
-    "Navbar3Labels",
-    "Navbar3Notification",
-    "Navbar3Props",
-    "Navbar3Route",
-    "Navbar3RouteGroup",
-    "Navbar3User",
-    "Navbar3UserAction"
-  ],
-  "block:navbar-4": ["Navbar4", "Navbar4Labels", "Navbar4Props"],
-  "block:navbar-5": [
-    "Navbar5",
-    "Navbar5Action",
-    "Navbar5Crumb",
-    "Navbar5Labels",
-    "Navbar5Person",
-    "Navbar5Props",
-    "Navbar5Status"
-  ],
-  "block:navbar-6": [
-    "Navbar6",
-    "Navbar6Crumb",
-    "Navbar6FilterOption",
-    "Navbar6Labels",
-    "Navbar6Person",
-    "Navbar6Props",
-    "Navbar6SortOption"
-  ],
-  "block:navbar-7": [
-    "Navbar7",
-    "Navbar7Crumb",
-    "Navbar7Labels",
-    "Navbar7Props",
-    "Navbar7Range",
-    "Navbar7RefreshOption",
-    "Navbar7SearchItem"
-  ],
-  "block:navbar-8": [
-    "Navbar8",
-    "Navbar8Category",
-    "Navbar8Labels",
-    "Navbar8Notification",
-    "Navbar8Props",
-    "Navbar8User"
-  ],
-  "block:navbar-9": [
-    "Navbar9",
-    "Navbar9Branch",
-    "Navbar9BranchKind",
-    "Navbar9Labels",
-    "Navbar9PathItem",
-    "Navbar9Props"
-  ],
-  "block:navbar-10": [
-    "Navbar10",
-    "Navbar10Labels",
-    "Navbar10Method",
-    "Navbar10Props",
-    "Navbar10Request",
-    "Navbar10Service",
-    "Navbar10User"
-  ],
-  "block:navbar-11": [
-    "Navbar11",
-    "Navbar11Labels",
-    "Navbar11Props",
-    "Navbar11Section",
-    "Navbar11Source",
-    "Navbar11User"
-  ],
-  "block:navbar-12": [
-    "Navbar12",
-    "Navbar12Cta",
-    "Navbar12Item",
-    "Navbar12Labels",
-    "Navbar12LinkItem",
-    "Navbar12MenuGroup",
-    "Navbar12MenuItem",
-    "Navbar12MenuLink",
-    "Navbar12Props"
   ],
   "block:rich-text-editor-1": [
     "RichTextEditor1",
@@ -4428,11 +4270,5 @@
     "ViewSettings5FilterValues",
     "ViewSettings5Labels",
     "ViewSettings5Props"
-  ],
-  "block:layout-1": ["Layout1", "Layout1Props"],
-  "block:layout-2": ["Layout2", "Layout2Props"],
-  "block:layout-3": ["Layout3", "Layout3Props"],
-  "block:layout-4": ["Layout4", "Layout4Props"],
-  "block:layout-5": ["Layout5", "Layout5Props"],
-  "block:single-shell-1": ["SingleShell1", "SingleShell1Props"]
+  ]
 }

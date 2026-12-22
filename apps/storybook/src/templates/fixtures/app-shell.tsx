@@ -3,14 +3,14 @@ import {
   AppShellCollapsibleSidebar,
   type ShellBreadcrumbItem,
   type ShellNavGroup,
-} from '@tc96/blocks/application/shell/app-shell-collapsible-sidebar'
+} from '../shell/app-shell-collapsible-sidebar'
 import { type ReactNode, useState } from 'react'
 import {
   shellNavigation,
   shellUser,
   shellUserActions,
   shellWorkspaces,
-} from '../../blocks/application/shell/fixtures/shell-data'
+} from '../shell/fixtures/shell-data'
 
 const navigationFor = (href: string): ShellNavGroup[] =>
   shellNavigation.map((group) => ({

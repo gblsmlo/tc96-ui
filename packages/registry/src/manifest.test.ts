@@ -60,13 +60,10 @@ const built = (name: string): RegistryItem =>
   JSON.parse(readFileSync(join(root, `dist/registry/${name}.json`), 'utf8'))
 
 test('selects blocks once, each with its companions', () => {
-  expect(
-    selectItems([
-      'app-shell-collapsible-sidebar',
-      'login-1',
-      'app-shell-collapsible-sidebar',
-    ]),
-  ).toEqual(['app-shell-collapsible-sidebar', 'login-1'])
+  expect(selectItems(['card-1', 'login-1', 'card-1'])).toEqual([
+    'card-1',
+    'login-1',
+  ])
   expect(selectItems(['legal'])).toEqual(['legal', 'record-dialog-legal'])
   expect(selectItems(['tasks'])).toEqual(['tasks', 'record-dialog-task-1'])
   expect(selectItems(['record-dialog-legal', 'legal'])).toEqual([
@@ -119,25 +116,21 @@ test('rewrites ui, hooks, lib and patterns imports to @tc96/ui/web', () => {
 test('maps block files and imports to the blocks destination', () => {
   const result = prepareItem(
     item(
-      'blocks/application/shell/app-shell-collapsible-sidebar/app-shell-collapsible-sidebar.tsx',
-      'import { Sidebar } from "@tc96/primitives/sidebar"\nimport { ProgressRing } from "@tc96/patterns/widgets/shared/progress-ring"\nimport { NavMain } from "@tc96/blocks/application/shell/shared/nav-main"\nimport { initials } from "@tc96/core/helpers/initials"\nimport { cn } from "@tc96/utils"\nconst text = "@tc96/primitives/button"\n',
+      'blocks/application/card/card-1/card-1.tsx',
+      'import { Sidebar } from "@tc96/primitives/sidebar"\nimport { ProgressRing } from "@tc96/patterns/widgets/shared/progress-ring"\nimport { NavMain } from "@tc96/blocks/application/card/shared/nav-main"\nimport { initials } from "@tc96/core/helpers/initials"\nimport { cn } from "@tc96/utils"\nconst text = "@tc96/primitives/button"\n',
     ),
     config,
   )
   expect(result.files[0]).toMatchObject({
-    target:
-      '~/apps/web/src/blocks/shell/app-shell-collapsible-sidebar/app-shell-collapsible-sidebar.tsx',
+    target: '~/apps/web/src/blocks/card/card-1/card-1.tsx',
     content:
-      'import { Sidebar } from "@tc96/ui/web"\nimport { ProgressRing } from "@tc96/ui/web"\nimport { NavMain } from "@consumer/blocks/shell/shared/nav-main"\nimport { initials } from "@consumer/toolkit/initials"\nimport { cn } from "@consumer/helpers/cn"\nconst text = "@tc96/primitives/button"\n',
+      'import { Sidebar } from "@tc96/ui/web"\nimport { ProgressRing } from "@tc96/ui/web"\nimport { NavMain } from "@consumer/blocks/card/shared/nav-main"\nimport { initials } from "@consumer/toolkit/initials"\nimport { cn } from "@consumer/helpers/cn"\nconst text = "@tc96/primitives/button"\n',
   })
   expect(() =>
-    prepareItem(
-      item(
-        'blocks/application/shell/app-shell-collapsible-sidebar/index.ts',
-        '',
-      ),
-      { ...config, paths: { ...config.paths, blocks: undefined } },
-    ),
+    prepareItem(item('blocks/application/card/card-1/index.ts', ''), {
+      ...config,
+      paths: { ...config.paths, blocks: undefined },
+    }),
   ).toThrow('Invalid registry path')
 })
 test('maps helpers and core modules to the helpers destination', () => {

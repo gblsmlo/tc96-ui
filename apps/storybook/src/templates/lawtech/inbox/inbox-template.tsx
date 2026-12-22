@@ -15,7 +15,7 @@ import {
   type AppShellInsetSidebarProps,
   type ShellBreadcrumbItem,
   type ShellNavGroup,
-} from '@tc96/blocks/application/shell/app-shell-inset-sidebar'
+} from '../../shell/app-shell-inset-sidebar'
 import { Inbox1, type Inbox1Props } from '@tc96/blocks/data/inbox-1'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { MetricWidget, PageFrame } from '@tc96/patterns'

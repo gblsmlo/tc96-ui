@@ -1,6 +1,6 @@
 # Page pattern
 
-`PageFrame` is the main region of a page that sits inside an app shell: optional header and footer around the content, and an optional side panel beside it. It is not a shell: the shells are blocks, which own the sidebar, the header bar, the collapse and the `main` landmark. The consumer passes the regions as nodes; the pattern lays them out and never fetches, routes, holds product content or ships CSS, and keeps no state.
+`PageFrame` is the main region of a page that sits inside an app shell: optional header and footer around the content, and an optional side panel beside it. It is not a shell: the shells are templates, which own the sidebar, the header bar, the collapse and the `main` landmark. The consumer passes the regions as nodes; the pattern lays them out and never fetches, routes, holds product content or ships CSS, and keeps no state.
 
 ## Map
 
@@ -15,7 +15,7 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 - `packages/patterns/src/index.ts` re-exports `page/index`.
 - `patternSources` in `packages/registry/src/manifest.ts` maps the item `page` to this folder.
 - Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
-- Templates mount `PageFrame` as the child of the inset sidebar shell block with `scrollArea={false}` (`apps/storybook/src/templates/{lawtech/inbox,lawtech/matters,saas/deals,fintech/entries}`). `PageWithSidebar` and `PageWithoutSidebar` were removed on 2026-12-04 (owner): a page shell with its own sidebar overlapped what the app shell does.
+- Templates mount `PageFrame` as the child of the inset sidebar shell with `scrollArea={false}` (`apps/storybook/src/templates/{lawtech/inbox,lawtech/matters,saas/deals,fintech/entries}`). `PageWithSidebar` and `PageWithoutSidebar` were removed on 2026-12-04 (owner): a page shell with its own sidebar overlapped what the app shell does.
 
 ## Invariants
 

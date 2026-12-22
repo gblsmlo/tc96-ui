@@ -1,0 +1,12 @@
+{
+  "template": "layout/layout-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Layout1",
+      "from": "./layout-1"
+    }
+  ],
+  "edges": [],
+  "reference": "templates-layout-layout1--default"
+}

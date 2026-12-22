@@ -1,6 +1,6 @@
 # Foundation de blocks: plano
 
-- **Status:** aprovado pelo dono em 2026-12-22; fase 1 no PR #956, fase 2 em andamento
+- **Status:** aprovado pelo dono em 2026-12-22; fase 1 no PR #956, fase 2 no #957, fase 3 em andamento
 - **Date:** 2026-12-22
 - **Origin:** pedido do dono em 2026-12-22: criar uma base sólida e documentada para blocks, seguida com rigidez, com o nome no modelo `Tasks1` e `Tasks2`; as decisões e skills anteriores não contam
 - **Regras:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), decididas no [ADR 0019](../adr/0019-blocks-foundation.md)
@@ -12,7 +12,7 @@
 - **Palavra da entidade.** A mesma da barra lateral. Por isso `Document1` vira `Documents1` e `RecordDialogTask1` vira `RecordDialogTasks1`.
 - **Número.** Um caso de uso. Layout, estado e densidade não criam número.
 - **`Tasks2` passa a ser instalável.** Hoje ele é só uma story: o consumidor instala `tasks` e monta a extensão à mão (`apps/storybook/src/blocks/data/tasks/tasks.stories.tsx`).
-- **Moldura sai do catálogo.** Os quatro App Shells, `layout-1` a `layout-5` e `single-shell-1` deixam o registry (`BLOCK-02`). O código vai para `apps/storybook/src/templates/shell/`, só para os templates atuais continuarem funcionando; o destino final é da issue #955.
+- **Moldura sai do catálogo.** Os quatro App Shells, `layout-1` a `layout-5`, `single-shell-1` e `navbar-1` a `navbar-12` deixam o registry (`BLOCK-02`). O código dos dez primeiros vai para `apps/storybook/src/templates/`, só para os templates atuais continuarem funcionando; o destino final é da issue #955. As doze composições de Navbar viram exemplos de construção do pattern, em `Patterns/Navbar/Layouts`.
 - **Página de AI & Agents.** A página `AI Chat` passa a ser `Chat`, com `Chat1`. Um block para acompanhar agentes entra na página `AI Agents`, como `AiAgents1`. O nome da categoria não entra no nome do block.
 - **Block sem moldura.** Nenhum block tem NavBar nem outra parte do App Shell (`BLOCK-23`).
 - **Texto.** O idioma é do consumidor (`BLOCK-14`). Os textos em pt-BR dos blocks atuais mudam pela issue #953, não por este plano.
@@ -25,11 +25,11 @@
 | Data | nenhum | `Tasks1` |
 | Auth | nenhum: as entidades não se repetem em outro grupo | `Login1` |
 | Settings, Record Dialog, Record Properties | o nome do grupo | `SettingsAccount1`, `RecordDialogTasks1`, `RecordPropertiesLeads1` |
-| Card, Dashboard, Empty State, Flow, List, Navbar, Onboarding, Record Group, Record Preview, Rich Text Editor, Stats, Timeline, View Settings, Chat | nenhum: o grupo é a própria entidade | `Card1`, `Chat1` |
+| Card, Dashboard, Empty State, Flow, List, Onboarding, Record Group, Record Preview, Rich Text Editor, Stats, Timeline, View Settings, Chat | nenhum: o grupo é a própria entidade | `Card1`, `Chat1` |
 
 ## O que muda
 
-O registry tem 175 itens: 136 ficam com o nome que têm, 28 mudam, 10 saem e 1 (`projects`) fica como exceção. Ao fim, são 180.
+O registry tinha 175 itens: 124 ficam com o nome que têm, 28 mudam, 22 saem e 1 (`projects`) fica como exceção. Ao fim, são 168.
 
 ### Separar por caso de uso: 6 itens viram 21
 
@@ -67,9 +67,9 @@ O registry tem 175 itens: 136 ficam com o nome que têm, 28 mudam, 10 saem e 1 (
 | `inbox-1`, `calendar-1`, os 22 de Auth, `record-dialog-calendar-1` e `record-dialog-finance-1` a `-7` | o block entra na pasta da entidade: `auth/login-1` vira `auth/login/login-1`. O caminho instalado no consumidor muda junto |
 | `flow-2`, `calendar-1` | o arquivo principal passa a ficar na pasta do block, com o nome dele |
 
-### Sair do catálogo: 10 itens
+### Sair do catálogo: 22 itens
 
-`app-shell-collapsible-sidebar`, `app-shell-floating-sidebar`, `app-shell-inset-sidebar`, `app-shell-section-rail`, `layout-1` a `layout-5` e `single-shell-1`. O pattern `app-shell` continua em `@tc96/ui`.
+`app-shell-collapsible-sidebar`, `app-shell-floating-sidebar`, `app-shell-inset-sidebar`, `app-shell-section-rail`, `layout-1` a `layout-5`, `single-shell-1` e `navbar-1` a `navbar-12`. Os patterns `app-shell` e `navbar` continuam em `@tc96/ui`.
 
 ### Tirar a moldura de dentro do block: 15 blocks
 
@@ -100,7 +100,7 @@ Um pull request por fase; na fase 4, um por entidade.
 | --- | --- | --- | --- |
 | 1. Base | Foundation em vigor, com linha em `docs/foundations/README.md`, `docs/README.md` e `docs/index.md`; ADR novo que substitui o 0009 e o que o 0013 diz sobre nomes; `docs/BLOCKS.md` com o prefixo de cada grupo e as exceções; `packages/blocks/src/AGENTS.md` aponta para as regras em vez de repeti-las | aprovação | toda regra `BLOCK-*` tem um texto só no repositório |
 | 2. Checagem | `bun run blocks:check`, dentro de `ci:static`: componente, item, pasta, story e grafo com o mesmo nome; número presente; nenhum block importando outro; nenhuma prop `context`; `shared` de um grupo só. O que hoje reprova entra em `scripts/block-exceptions.json`, com a fase que o remove | 1 | um block novo fora da regra reprova; uma exceção que não é mais necessária também reprova |
-| 3. Molduras | Em dois pull requests. No segundo, os 15 blocks com partes da moldura ficam sem elas (`BLOCK-23`). No primeiro, os dez itens saem do registry, da API pública, dos guias e dos testes que os usam como exemplo; o código vai para os templates do Storybook | 2 | `test:registry` e `storybook:typecheck` passam; `tc96 add app-shell-inset-sidebar` é recusado |
+| 3. Molduras | Em dois pull requests. No segundo, os 15 blocks com partes da moldura ficam sem elas (`BLOCK-23`). No primeiro, os 22 itens saem do registry, da API pública, dos guias e dos testes que os usam como exemplo; o código vai para os templates do Storybook, e os Navbars viram stories de `Patterns/Navbar/Layouts` | 2 | `test:registry` e `storybook:typecheck` passam; `tc96 add app-shell-inset-sidebar` é recusado |
 | 4. Nomes | Primeiro as 22 trocas de nome, com a recusa que diz o nome novo, e os nomes internos; depois as separações, na ordem `tasks`, `finance`, `crm`, `revenue`, `support`, `legal` | 3 | `test:blocks`, `test:registry` e `test:consumer:registry` passam; a exceção de cada item some |
 | 5. Stories | Uma página por entidade, com uma story visível por block, como em `Blocks/Data/Tasks`; hoje Card, Dashboard, List e outros têm uma página por block | 4 | restam só as exceções com issue aberta |
 | 6. Guias | `docs/consumers.md`, `docs/cli.md`, `docs/install-with-ai-agent.md`, `docs/architecture/layer-decision-map.md` e `docs/migrate-to-package.md`, com a tabela de nomes antigos | 4 | os nomes e a contagem batem com o registry |
@@ -123,7 +123,7 @@ Um pull request por fase; na fase 4, um por entidade.
 | --- | --- | --- |
 | 1 | `Layout1` a `Layout5` e `SingleShell1` são só regiões vazias, como o App Shell. Saem do catálogo junto com ele? | sim, em 2026-12-22: saem na fase 3 (`BLOCK-02`) |
 | 2 | Alguns números já publicados diferem só no layout, contra `BLOCK-10`: `RecordDialogTask1` e `RecordDialogTask2`, `ViewSettings2` e `ViewSettings3`, e parte dos blocks de Auth (`Login1`, `Login3`, `Login6`, `Login7`). Ficam? | sim, em 2026-12-22: ficam, porque o número é permanente (`BLOCK-08`), e `BLOCK-10` vale para os novos |
-| 3 | `Navbar1` a `Navbar12` são só a NavBar, uma parte da moldura. Saem do catálogo junto com os App Shells? O pattern `navbar` continua em `@tc96/ui` | em aberto, até a fase 3; recomendado: saem (`BLOCK-02`, `BLOCK-23`), e o catálogo termina com 168 itens |
+| 3 | `Navbar1` a `Navbar12` são só a NavBar, uma parte da moldura. Saem do catálogo junto com os App Shells? O pattern `navbar` continua em `@tc96/ui` | sim, em 2026-12-22: saem na fase 3 e viram exemplos de construção em `Patterns/Navbar/Layouts` (`BLOCK-02`, `BLOCK-23`); o catálogo termina com 168 itens |
 
 ## Trabalho futuro
 

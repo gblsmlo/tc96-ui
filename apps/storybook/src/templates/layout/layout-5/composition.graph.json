@@ -1,0 +1,23 @@
+{
+  "template": "layout/layout-5",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Layout5",
+      "from": "./layout-5"
+    },
+    {
+      "id": "ScrollArea",
+      "from": "@tc96/primitives/scroll-area"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Layout5",
+      "child": "ScrollArea",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "templates-layout-layout5--default"
+}
