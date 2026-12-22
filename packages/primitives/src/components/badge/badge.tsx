@@ -53,7 +53,7 @@ export interface BadgeProps extends useRender.ComponentProps<'span'> {
  * A short label next to the thing it describes: a status, a stage, a count, a plan.
  * Renders a `span` with no role, or the element passed in `render`; as an `a` or a `button` it gets a pointer cursor,
  * a focus ring and a 44px hit area on coarse pointers. An icon before the text is decorative: pass `aria-hidden="true"`.
- * A count is round with `className="rounded-full"`.
+ * It has no shape prop: a count is round with `className="rounded-full"`.
  */
 
 export function Badge({

@@ -18,6 +18,7 @@ export interface TableProps extends React.ComponentProps<'table'> {
  * A native `table` inside a container that scrolls horizontally when the table is wider than its parent.
  * The container carries `data-slot="table-container"` and `data-variant`; the `table` carries `data-slot="table"`.
  * The caption sits below the rows. Compose it with `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell` and `TableCaption`; it never sorts or fetches.
+ * It has no loading or error state: the caller renders `Skeleton` cells while the rows load, or an `Empty` in place of the table.
  */
 export function Table({
   className,

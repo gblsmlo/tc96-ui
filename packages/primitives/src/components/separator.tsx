@@ -5,6 +5,7 @@ import { cn } from '@tc96/utils'
 /**
  * A 1px line that divides content, rendered with `role="separator"` and `aria-orientation`.
  * Horizontal fills the width of its parent; vertical stretches to the height of a flex row unless a `h-*` class sets its height.
+ * It has no size prop: a `w-*` or `h-*` class shortens it.
  * A `bg-*` class replaces the border color.
  */
 export function Separator({

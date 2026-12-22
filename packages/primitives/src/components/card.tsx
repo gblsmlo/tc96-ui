@@ -181,7 +181,7 @@ export function CardHeader({
   })
 }
 
-/** The title of a `Card`, in the heading font at `text-lg`. */
+/** The title of a `Card`, in the heading font at `text-lg`. A `div`, since the heading level depends on the page: pass `render={<h2 />}`, or the level that fits, to make it a heading. */
 export function CardTitle({
   className,
   render,
