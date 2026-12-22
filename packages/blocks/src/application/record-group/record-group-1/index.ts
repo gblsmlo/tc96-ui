@@ -1,29 +1,29 @@
 export {
-  type DetailsRecordGroupSchema,
-  detailsRecordGroupSchema,
-} from '../../shared/record-group/fields/details-schema-ui'
+  type RecordGroup1DetailsSchema,
+  recordGroup1DetailsSchema,
+} from './details-schema-ui'
 export {
-  type FinanceRecordGroupSchema,
-  financeRecordGroupSchema,
-} from '../../shared/record-group/fields/finance-schema-ui'
+  type RecordGroup1FinanceSchema,
+  recordGroup1FinanceSchema,
+} from './finance-schema-ui'
 export {
-  type IndicatorsRecordGroupSchema,
-  indicatorsRecordGroupSchema,
-} from '../../shared/record-group/fields/indicators-schema-ui'
+  type RecordGroup1IndicatorsSchema,
+  recordGroup1IndicatorsSchema,
+} from './indicators-schema-ui'
 export {
-  type InfoRecordGroupSchema,
-  infoRecordGroupSchema,
-} from '../../shared/record-group/fields/info-schema-ui'
+  type RecordGroup1InfoSchema,
+  recordGroup1InfoSchema,
+} from './info-schema-ui'
 export {
-  type LeadRecordGroupSchema,
-  leadRecordGroupSchema,
-} from '../../shared/record-group/fields/lead-schema-ui'
+  type RecordGroup1LeadSchema,
+  recordGroup1LeadSchema,
+} from './lead-schema-ui'
 export {
-  type PropertiesRecordGroupSchema,
-  propertiesRecordGroupSchema,
-} from '../../shared/record-group/fields/properties-schema-ui'
+  type RecordGroup1PropertiesSchema,
+  recordGroup1PropertiesSchema,
+} from './properties-schema-ui'
 export {
-  type ScheduleRecordGroupSchema,
-  scheduleRecordGroupSchema,
-} from '../../shared/record-group/fields/schedule-schema-ui'
+  type RecordGroup1ScheduleSchema,
+  recordGroup1ScheduleSchema,
+} from './schedule-schema-ui'
 export { RecordGroup1, type RecordGroup1Props } from './record-group-1'

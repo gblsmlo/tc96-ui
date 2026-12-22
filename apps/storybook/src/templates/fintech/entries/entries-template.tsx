@@ -7,8 +7,8 @@ import {
   type RecordDialogFinance1Values,
 } from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-1'
 import {
-  type FinanceRecordPreviewSchema,
-  financeRecordPreviewSchema,
+  type RecordPreview1FinanceSchema,
+  recordPreview1FinanceSchema,
   RecordPreview1,
   type RecordPreview1Props,
 } from '@tc96/blocks/application/record-preview/record-preview-1'
@@ -89,7 +89,7 @@ export interface EntriesPreviewRecord {
   /** Title of the preview. */
   title: string
   /** Values of the Honorários, Lançamentos and Registro groups. */
-  value: RecordPreviewValue<FinanceRecordPreviewSchema>
+  value: RecordPreviewValue<RecordPreview1FinanceSchema>
 }
 
 export interface EntriesTemplateProps {
@@ -130,7 +130,7 @@ export interface EntriesTemplateProps {
   owners: FinancePerson[]
   /** Props of the entry preview, without the open state, the record, the schema and the more menu, which the page owns. */
   preview?: Omit<
-    RecordPreview1Props<FinanceRecordPreviewSchema>,
+    RecordPreview1Props<RecordPreview1FinanceSchema>,
     | 'description'
     | 'moreActions'
     | 'onMoreAction'
@@ -239,7 +239,7 @@ export function EntriesTemplate({
           if (!open) setPreviewId(null)
         }}
         open={previewId !== null}
-        schema={financeRecordPreviewSchema}
+        schema={recordPreview1FinanceSchema}
         title={previewRecord?.title}
         value={previewRecord ? previewRecord.value : null}
       />

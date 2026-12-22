@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  activityRecordGroupSchema,
-  automationRecordGroupSchema,
-  documentsRecordGroupSchema,
-  financeRecordGroupSchema,
-  leadRecordGroupSchema,
+  recordGroup2ActivitySchema,
+  recordGroup2AutomationSchema,
+  recordGroup2DocumentsSchema,
+  recordGroup2FinanceSchema,
+  recordGroup2LeadSchema,
   RecordGroup2,
 } from '@tc96/blocks/application/record-group/record-group-2'
 import { fn } from 'storybook/test'
@@ -29,7 +29,7 @@ const meta = {
     onItemAction: fn(),
     onItemOpen: fn(),
     onViewAll: fn(),
-    schema: activityRecordGroupSchema,
+    schema: recordGroup2ActivitySchema,
     value: activityValue,
   },
   argTypes: recordGroupArgTypes,
@@ -50,19 +50,19 @@ export const Automation: Story = {
   args: {
     onAdd: undefined,
     onViewAll: undefined,
-    schema: automationRecordGroupSchema,
+    schema: recordGroup2AutomationSchema,
     value: automationValue,
   },
 }
 
 export const Documents: Story = {
-  args: { schema: documentsRecordGroupSchema, value: documentsValue },
+  args: { schema: recordGroup2DocumentsSchema, value: documentsValue },
 }
 
 export const Finance: Story = {
-  args: { schema: financeRecordGroupSchema, value: financeListValue },
+  args: { schema: recordGroup2FinanceSchema, value: financeListValue },
 }
 
 export const Lead: Story = {
-  args: { schema: leadRecordGroupSchema, value: leadListValue },
+  args: { schema: recordGroup2LeadSchema, value: leadListValue },
 }

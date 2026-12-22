@@ -9,7 +9,7 @@ const empty = emptyValueLabels.display
 export const scheduleRecordGroupSchema = defineRecordGroup({
   display: 'fields',
   fields: [
-    { id: 'start', kind: 'schedule', label: 'Início' },
+    { id: 'start', kind: 'schedule', label: propertyLabels.start },
     {
       id: 'due',
       kind: 'date',

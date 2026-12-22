@@ -11,8 +11,8 @@ import type {
 } from '@tc96/patterns/record-preview/core'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
-import { recordGroupActionIcons } from '../../shared/record-group/icons'
-import { recordGroupLabelsPtBr } from '../../shared/record-group/labels'
+import { recordGroupActionIcons } from '../shared/record-group/icons'
+import { recordGroupLabelsPtBr } from '../shared/record-group/labels'
 import { recordPreviewLabelsPtBr } from '../shared/labels'
 
 export type RecordPreview3Cover = Omit<RecordPreviewCoverProps, 'fallback'> & {
@@ -27,7 +27,7 @@ export type RecordPreview3Props<
   cover?: RecordPreview3Cover
 }
 
-/** The quick view of a document in a right-side sheet: a `display: 'groups'` schema made with `defineRecordPreview` whose first section is the `cover` slot, where `RecordPreviewCover` shows the file's thumbnail (or a document icon without `src`), followed by `card` `RecordGroupView`s with their slice of `value`. The schemas sit next to it (`<variation>-schema-ui.ts`, the files to edit) and assemble the group schemas of the category's `shared/record-group/`. Texts and calendars are pt-BR by default; `labels`, `groupLabels`, `locale` and `calendarLocale` override them. It holds no state and never fetches or saves: values arrive through `value` and leave through `onValueChange` and the handlers in `groups`. */
+/** The quick view of a document in a right-side sheet: a `display: 'groups'` schema made with `defineRecordPreview` whose first section is the `cover` slot, where `RecordPreviewCover` shows the file's thumbnail (or a document icon without `src`), followed by `card` `RecordGroupView`s with their slice of `value`. The schemas sit next to it (`<variation>-schema-ui.ts`, the files to edit) and assemble the group schemas of `shared/record-group/`. Texts and calendars are pt-BR by default; `labels`, `groupLabels`, `locale` and `calendarLocale` override them. It holds no state and never fetches or saves: values arrive through `value` and leave through `onValueChange` and the handlers in `groups`. */
 export function RecordPreview3<S extends RecordPreviewGroupsDefinition>({
   calendarLocale = ptBR,
   cover,

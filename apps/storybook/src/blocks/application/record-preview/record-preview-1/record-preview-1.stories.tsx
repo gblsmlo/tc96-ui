@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  detailsRecordPreviewSchema,
-  financeRecordPreviewSchema,
-  matterRecordPreviewSchema,
+  recordPreview1DetailsSchema,
+  recordPreview1FinanceSchema,
+  recordPreview1MatterSchema,
   RecordPreview1,
-  taskRecordPreviewSchema,
+  recordPreview1TaskSchema,
 } from '@tc96/blocks/application/record-preview/record-preview-1'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
@@ -24,7 +24,7 @@ const meta = {
     ...recordPreviewArgs,
     description: 'Recurso ordinário contra a sentença da 2ª Vara do Trabalho.',
     groups: ownerGroups,
-    schema: taskRecordPreviewSchema,
+    schema: recordPreview1TaskSchema,
     title: 'Protocolar recurso ordinário',
     value: taskValue,
   },
@@ -44,7 +44,7 @@ export const Task: Story = {}
 export const Details: Story = {
   args: {
     description: undefined,
-    schema: detailsRecordPreviewSchema,
+    schema: recordPreview1DetailsSchema,
     title: 'Mariana Costa',
     value: detailsPreviewValue,
   },
@@ -57,7 +57,7 @@ export const Finance: Story = {
       entries: { onAdd: () => {}, onItemAction: () => {} },
       info: ownerGroups.info,
     },
-    schema: financeRecordPreviewSchema,
+    schema: recordPreview1FinanceSchema,
     title: 'Contrato 2026/014',
     value: financeValue,
   },
@@ -67,7 +67,7 @@ export const Matter: Story = {
   args: {
     description: '0001234-56.2026.5.02.0002',
     groups: matterGroups,
-    schema: matterRecordPreviewSchema,
+    schema: recordPreview1MatterSchema,
     title: 'Reclamação trabalhista, Mariana Costa',
     value: matterValue,
   },

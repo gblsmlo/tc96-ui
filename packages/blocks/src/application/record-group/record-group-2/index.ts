@@ -1,21 +1,21 @@
 export {
-  type ActivityRecordGroupSchema,
-  activityRecordGroupSchema,
-} from '../../shared/record-group/list/activity-schema-ui'
+  type RecordGroup2ActivitySchema,
+  recordGroup2ActivitySchema,
+} from './activity-schema-ui'
 export {
-  type AutomationRecordGroupSchema,
-  automationRecordGroupSchema,
-} from '../../shared/record-group/list/automation-schema-ui'
+  type RecordGroup2AutomationSchema,
+  recordGroup2AutomationSchema,
+} from './automation-schema-ui'
 export {
-  type DocumentsRecordGroupSchema,
-  documentsRecordGroupSchema,
-} from '../../shared/record-group/list/documents-schema-ui'
+  type RecordGroup2DocumentsSchema,
+  recordGroup2DocumentsSchema,
+} from './documents-schema-ui'
 export {
-  type FinanceRecordGroupSchema,
-  financeRecordGroupSchema,
-} from '../../shared/record-group/list/finance-schema-ui'
+  type RecordGroup2FinanceSchema,
+  recordGroup2FinanceSchema,
+} from './finance-schema-ui'
 export {
-  type LeadRecordGroupSchema,
-  leadRecordGroupSchema,
-} from '../../shared/record-group/list/lead-schema-ui'
+  type RecordGroup2LeadSchema,
+  recordGroup2LeadSchema,
+} from './lead-schema-ui'
 export { RecordGroup2, type RecordGroup2Props } from './record-group-2'

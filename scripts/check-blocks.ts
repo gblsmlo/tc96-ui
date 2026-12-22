@@ -254,7 +254,10 @@ export function checkBlocks({
 
     const camel = component.charAt(0).toLowerCase() + component.slice(1)
     for (const name of names)
-      if (/^[a-z].*(?:Definition|Parts)$/.test(name) && !name.startsWith(camel))
+      if (
+        /^[a-z].*(?:Definition|Parts|Schemas?)$/.test(name) &&
+        !name.startsWith(camel)
+      )
         fail('definition', `${name} does not start with ${camel}`, index)
 
     const graphFile = join(folder, 'composition.graph.json')

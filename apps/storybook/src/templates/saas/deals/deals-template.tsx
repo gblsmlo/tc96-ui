@@ -6,8 +6,8 @@ import {
 import {
   RecordPreview1,
   type RecordPreview1Props,
-  type TaskRecordPreviewSchema,
-  taskRecordPreviewSchema,
+  type RecordPreview1TaskSchema,
+  recordPreview1TaskSchema,
 } from '@tc96/blocks/application/record-preview/record-preview-1'
 import {
   AppShellInsetSidebar,
@@ -58,7 +58,7 @@ export interface DealsPreviewRecord {
   /** Title of the quick view. */
   title: string
   /** Values of the Propriedades, Agenda and Registro groups. */
-  value: RecordPreviewValue<TaskRecordPreviewSchema>
+  value: RecordPreviewValue<RecordPreview1TaskSchema>
 }
 
 export interface DealsTemplateProps {
@@ -71,7 +71,7 @@ export interface DealsTemplateProps {
   crm: Omit<CrmLeadsProps<typeof dealsView>, 'context' | 'definition'>
   /** Props of the quick view, without the open state, the record and the expand action, which the page owns. */
   preview: Omit<
-    RecordPreview1Props<TaskRecordPreviewSchema>,
+    RecordPreview1Props<RecordPreview1TaskSchema>,
     | 'description'
     | 'onExpand'
     | 'onOpenChange'
@@ -149,7 +149,7 @@ export function DealsTemplate({
           if (!open) setPreviewedId(null)
         }}
         open={previewedId !== null}
-        schema={taskRecordPreviewSchema}
+        schema={recordPreview1TaskSchema}
         title={previewRecord?.title}
         value={previewRecord ? previewRecord.value : null}
       />

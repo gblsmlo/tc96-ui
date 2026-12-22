@@ -90,19 +90,6 @@
     "blocks": ["finance"]
   },
   {
-    "rule": "shared",
-    "closedBy": "phase 4",
-    "reason": "Record Group and Record Preview share their schemas",
-    "blocks": [
-      "record-group-1",
-      "record-group-2",
-      "record-group-3",
-      "record-preview-1",
-      "record-preview-2",
-      "record-preview-3"
-    ]
-  },
-  {
     "rule": "story",
     "closedBy": "phase 4",
     "reason": "the story is named by its layout, screen or context",

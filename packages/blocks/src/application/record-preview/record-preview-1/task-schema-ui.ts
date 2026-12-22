@@ -1,9 +1,9 @@
 import { defineRecordPreview } from '@tc96/patterns/record-preview/core'
-import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
-import { propertiesRecordGroupSchema } from '../../shared/record-group/fields/properties-schema-ui'
-import { scheduleRecordGroupSchema } from '../../shared/record-group/fields/schedule-schema-ui'
+import { infoRecordGroupSchema } from '../shared/record-group/fields/info-schema-ui'
+import { propertiesRecordGroupSchema } from '../shared/record-group/fields/properties-schema-ui'
+import { scheduleRecordGroupSchema } from '../shared/record-group/fields/schedule-schema-ui'
 
-export const taskRecordPreviewSchema = defineRecordPreview({
+export const recordPreview1TaskSchema = defineRecordPreview({
   display: 'groups',
   labels: { fallbackTitle: 'Tarefa', loading: 'Carregando tarefa' },
   sections: [
@@ -13,4 +13,4 @@ export const taskRecordPreviewSchema = defineRecordPreview({
   ],
 })
 
-export type TaskRecordPreviewSchema = typeof taskRecordPreviewSchema
+export type RecordPreview1TaskSchema = typeof recordPreview1TaskSchema

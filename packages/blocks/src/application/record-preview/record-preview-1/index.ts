@@ -1,17 +1,17 @@
 export {
-  type DetailsRecordPreviewSchema,
-  detailsRecordPreviewSchema,
+  type RecordPreview1DetailsSchema,
+  recordPreview1DetailsSchema,
 } from './details-schema-ui'
 export {
-  type FinanceRecordPreviewSchema,
-  financeRecordPreviewSchema,
+  type RecordPreview1FinanceSchema,
+  recordPreview1FinanceSchema,
 } from './finance-schema-ui'
 export {
-  type MatterRecordPreviewSchema,
-  matterRecordPreviewSchema,
+  type RecordPreview1MatterSchema,
+  recordPreview1MatterSchema,
 } from './matter-schema-ui'
 export { RecordPreview1, type RecordPreview1Props } from './record-preview-1'
 export {
-  type TaskRecordPreviewSchema,
-  taskRecordPreviewSchema,
+  type RecordPreview1TaskSchema,
+  recordPreview1TaskSchema,
 } from './task-schema-ui'

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  metricsRecordGroupSchema,
+  recordGroup3MetricsSchema,
   RecordGroup3,
 } from '@tc96/blocks/application/record-group/record-group-3'
 import {
@@ -14,7 +14,7 @@ import { metricsValue } from './record-group-values.ts'
 const meta = {
   args: {
     ...recordGroupArgs,
-    schema: metricsRecordGroupSchema,
+    schema: recordGroup3MetricsSchema,
     value: metricsValue,
   },
   argTypes: recordGroupArgTypes,
