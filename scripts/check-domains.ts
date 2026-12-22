@@ -873,7 +873,7 @@ class DomainScan {
         if (
           binding &&
           !binding.typeOnly &&
-          binding.specifier.startsWith('@tc96/primitives/') &&
+          /^@tc96\/(?:patterns|primitives)\//.test(binding.specifier) &&
           layoutComponents.has(binding.imported)
         )
           this.fail(
