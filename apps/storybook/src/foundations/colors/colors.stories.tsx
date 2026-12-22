@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { type ColorGroup, colorGroupNames, colorGroups } from '@tc96/themes'
+import { type ColorGroup, colorGroupNames, colorGroups } from '@tc96/tokens'
 import { expect } from 'storybook/test'
-import { resolvedStyle, Swatch } from './theme-shapes.tsx'
+import { resolvedStyle, Swatch } from '../shared/theme-shapes.tsx'
 
 const meta = {
   parameters: { layout: 'padded' },
@@ -26,6 +26,7 @@ const groupTitles: Record<ColorGroup, string> = {
   chart: 'Chart',
   sidebar: 'Sidebar',
   status: 'Status',
+  component: 'Component',
 }
 
 const colorOnly = (token: string) => token !== 'switch-track'

@@ -1,0 +1,57 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as SurfacesStories from './surfaces.stories.tsx'
+
+<Meta of={SurfacesStories} name="Doc" />
+
+# Surfaces
+
+A surface is an area that content sits on: the page, a muted area, a card, a menu, the sidebar. Each surface has a background, a foreground for the text and icons on it, and, when it floats, a shadow token. The theme sets all three, for light and for dark.
+
+## Example
+
+One shape per surface, painted with its background, its foreground and its shadow. Switch the preset or the mode in the toolbar and every surface follows. The test of this story checks that each shape reads its three tokens, and that Background and Muted carry no shadow.
+
+<Canvas of={SurfacesStories.Example} />
+
+## Tokens
+
+| Surface | Background | Foreground | Shadow | Used for |
+| --- | --- | --- | --- | --- |
+| Background | background | foreground | none | The page and its default text |
+| Muted | muted | muted-foreground | none | Subdued areas, placeholders, secondary text |
+| Card | card | card-foreground | card-shadow | Cards, frames, tables in a card, empty states |
+| Popover | popover | popover-foreground | popover-shadow | Menus, selects, tooltips, toasts, dialogs, sheets, drawers |
+| Sidebar | sidebar | sidebar-foreground | sidebar-shadow | The app sidebar, apart from the page |
+
+Two more shadow tokens follow the same rule: input-shadow for fields and controls, and chart-shadow for the value tooltip of a chart.
+
+A component reads the shadow of its surface with a typed value, so tailwind-merge knows the class is a shadow and replaces it when shadow-none is passed:
+
+```tsx
+<div className="rounded-lg border bg-card text-card-foreground shadow-(shadow:--card-shadow)" />
+```
+
+Every surface shadow is drawn in shadow-color, a token per mode, so a theme can tint all of them at once. A shadow that reads on a light page disappears on a dark one, so the dark values are several times stronger. Content takes the foreground of the surface it sits on; text in another color, such as destructive text on a card, reads its own token and must keep its contrast with that surface.
+
+## Rule
+
+Card, Popover and Sidebar read only the shadow token of their surface. They draw no shadow of their own, no arbitrary value and no extra highlight, so a theme controls their whole depth. A surface that needs to sit flat passes shadow-none; it never writes a new value.
+
+## Component override
+
+A component passes shadow-none to sit flat. Because the class is typed, it replaces the surface shadow instead of adding to it. The test checks that the themed card draws the card-shadow token and no highlight of its own, and that the flat card draws none.
+
+<Canvas of={SurfacesStories.ComponentOverride} />
+
+## Components with an override
+
+These components change the shadow they would otherwise get. Each one is a candidate to move to a surface token.
+
+| Override | Layer | Components |
+| --- | --- | --- |
+| Remove the shadow with shadow-none | Primitives | Button, Card, Checkbox, Combobox, Empty, Input, Input Group, Number Field, OTP Field, Radio Group, Segmented Control, Select, Sidebar, Slider, Textarea, Toggle |
+| Remove the shadow with shadow-none | Patterns | Chat Reaction Chip, Command, Composer, Kanban Card, Kanban Column Frame, Phone Input, Property Multi Select |
+| Remove the shadow with shadow-none | Blocks | Creatable Property, Legal Record Creatable |
+| A highlight line of their own, drawn with an arbitrary shadow | Primitives | Alert Dialog, Autocomplete, Button, Checkbox, Combobox, Context Menu, Dialog, Drawer, Empty, Frame, Group, Input, Input Group, Menu, Number Field, OTP Field, Preview Card, Radio Group, Select, Sheet, Slider, Table, Textarea, Toast, Toggle, Tooltip |
+| A highlight line of their own, drawn with an arbitrary shadow | Patterns | Command, Composer, Schedule Popup Frame |
+| A ring drawn with an arbitrary shadow | Patterns | Kanban Column Settings |

@@ -8,7 +8,15 @@ Using CSS variables and theme tokens.
 
 Your components and patterns never hard-code a color, a radius, a font or a shadow. They read tokens, and a theme sets those tokens under `:root` and `.dark`. Switch the preset with the paintbrush in the toolbar and the mode with the sun and moon; every page in this Storybook follows.
 
-The pages of `Theme`: [Colors](?path=/docs/foundations-colors--palette), [Shadows](?path=/story/foundations-shadows--surfaces), [Radius](?path=/story/foundations-radius--scale) and [Typography](?path=/story/foundations-typography--families). Each one renders the tokens as shapes, and its tests check that every shape reads its token.
+Each Foundations page renders its tokens and tests that every one resolves:
+
+- [Colors](?path=/docs/foundations-colors--palette): every color token, grouped by what it paints.
+- [Surfaces](?path=/docs/foundations-surfaces--doc): the areas content sits on, each with its background, foreground and shadow.
+- [Shadows](?path=/docs/foundations-shadows--doc): the scale of four levels of elevation.
+- [Radius](?path=/story/foundations-radius--scale): the corner scale, built from one radius token.
+- [Typography](?path=/story/foundations-typography--families): the font families of the preset.
+- [Motion](?path=/docs/foundations-motion--doc): durations and easings, the same in every theme.
+- [Layers](?path=/docs/foundations-layers--doc): how high overlays and toasts sit, the same in every theme.
 
 ## Install a theme
 
@@ -57,9 +65,10 @@ Tokens are grouped by what they paint. Each preset defines the color groups for 
 | Border & Input | `border`, `input`, `ring`, `input-shadow` | Borders, field outlines, focus rings and the shadow of fields and controls. |
 | Chart | `chart-1` to `chart-5`, `chart-shadow` | Chart series and the value tooltip of a chart. |
 | Sidebar | `sidebar` and its `-foreground`, `-primary`, `-accent`, `-border`, `-ring`, `sidebar-shadow` | The app sidebar, apart from the page. |
-| Status | `info`, `success`, `warning` and their `-foreground`, `code`, `switch-track` | Alerts, toasts, code blocks and the switch track. |
+| Status | `info`, `success`, `warning`, `purple`, `teal` and their `-foreground` | Alerts, toasts and status tones. |
+| Component | `code`, `switch-track` | The code block surface and the switch track: tokens a single component reads. |
 
-A preset that leaves out a status token, `destructive-foreground` or a shadow takes the Twincan value.
+A preset that leaves out a status or component token, `destructive-foreground` or a shadow takes the Twincan value.
 
 ## Shadows
 
@@ -144,4 +153,4 @@ Define the token under `:root` and `.dark`, then expose it to Tailwind with `@th
 }
 ```
 
-You can now use `bg-warning` and `text-warning-foreground` in your components. In this repository a token belongs to a group in `packages/themes/src/schema/tokens.ts`, and every preset is a data file in `packages/themes/src/presets/`.
+You can now use `bg-warning` and `text-warning-foreground` in your components. In this repository a token belongs to a group in `packages/tokens/src/tokens.ts`, and every preset is a data file in `packages/themes/src/presets/`.
