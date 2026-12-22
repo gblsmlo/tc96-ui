@@ -58,6 +58,7 @@ export interface EmptyMediaProps extends React.ComponentProps<'div'> {
 
 /** The picture above the title. The `icon` variant frames an icon in a card-like tile with two tilted tiles behind it. */
 export function EmptyMedia({
+  children,
   className,
   variant = 'default',
   ...props
@@ -87,10 +88,9 @@ export function EmptyMedia({
           />
         </>
       )}
-      <div
-        className={cn(emptyMediaVariants({ className, variant }))}
-        {...props}
-      />
+      <div className={cn(emptyMediaVariants({ className, variant }))}>
+        {children}
+      </div>
     </div>
   )
 }

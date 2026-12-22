@@ -5,6 +5,7 @@ import {
   EmptyCanvas,
   EmptyParts,
   emptyArgs,
+  NamedMedia,
   TileComparison,
 } from './empty-fixtures.tsx'
 
@@ -29,6 +30,15 @@ export const LeavesItsActionReachableByTab = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Add item' })).toHaveFocus()
+  },
+})
+
+export const AnnouncesNamedMediaOnce = meta.story({
+  render: () => <NamedMedia />,
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getAllByRole('img', { name: 'Empty tray' }),
+    ).toHaveLength(1)
   },
 })
 
