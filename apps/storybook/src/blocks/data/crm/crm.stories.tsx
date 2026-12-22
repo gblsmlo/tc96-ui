@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Crm, type CrmProps } from '@tc96/blocks/data/crm'
+import { Crm1 as Crm1Block, type Crm1Props } from '@tc96/blocks/data/crm/crm-1'
+import { Crm2 as Crm2Block, type Crm2Props } from '@tc96/blocks/data/crm/crm-2'
+import { Crm3 as Crm3Block, type Crm3Props } from '@tc96/blocks/data/crm/crm-3'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
@@ -27,7 +29,6 @@ import {
 const meta = {
   args: {
     catalogs: { tags },
-    context: 'people',
     counts,
     onAction: fn(),
     onStateChange: fn(),
@@ -38,16 +39,15 @@ const meta = {
     search: '',
     total: people.length,
   },
-  component: metaComponent<CrmProps>(Crm),
+  component: metaComponent<Crm1Props>(Crm1Block),
   parameters: {
     docs: {
       usage: `
-import { Crm } from '@tc96/blocks/data/crm'
+import { Crm3 } from '@tc96/blocks/data/crm/crm-3'
 
 export function LeadsScreen({ leads, stages, owners, tags, state, onStateChange, onAction }) {
   return (
-    <Crm
-      context="leads"
+    <Crm3
       onAction={onAction}
       onStateChange={onStateChange}
       owners={owners}
@@ -62,47 +62,53 @@ export function LeadsScreen({ leads, stages, owners, tags, state, onStateChange,
     },
     layout: 'padded',
   },
-  render: (args) => <Crm<undefined> {...args} />,
+  subcomponents: {
+    Crm2: metaComponent<Crm2Props>(Crm2Block),
+    Crm3: metaComponent<Crm3Props>(Crm3Block),
+  },
   title: 'Blocks/Data/CRM',
-} satisfies Meta<CrmProps>
+} satisfies Meta<Crm1Props>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  name: 'CRM',
-}
+export const Crm1: Story = { name: 'Crm1' }
 
-export const Companies: Story = {
+export const Crm2: StoryObj<Crm2Props> = {
   args: {
     catalogs: { sectors, tags },
-    context: 'companies',
     records: companies,
     total: companies.length,
   },
+  name: 'Crm2',
+  render: (args) => <Crm2Block {...args} />,
 }
 
-const leadsArgs = {
-  context: 'leads',
-  counts: leadCounts,
-  owners,
-  records: boardLeads,
-  savedViews: leadSavedViews,
-  stageValues,
-  stages,
-  tags: leadTags,
-} as const
+type LeadsStory = StoryObj<Crm3Props>
+
+const leads = {
+  args: {
+    counts: leadCounts,
+    owners,
+    records: boardLeads,
+    savedViews: leadSavedViews,
+    stageValues,
+    stages,
+    tags: leadTags,
+  },
+  render: (args) => <Crm3Block {...args} />,
+} satisfies LeadsStory
 
 // The board's stage grouping would carry into the table; the consumer orders a grouped table by the grouping.
 const leadsTable = { groupBy: null, layout: 'datatable' } as const
 
-export const Leads: Story = {
-  args: leadsArgs,
-}
+export const Crm3: LeadsStory = { ...leads, name: 'Crm3' }
 
-export const LeadsTable: Story = {
-  args: { ...leadsArgs, defaultState: leadsTable },
+export const LeadsTable: LeadsStory = {
+  ...leads,
+  args: { ...leads.args, defaultState: leadsTable },
+  tags: ['!dev', '!autodocs'],
 }
 
 const [firstContact] = people
@@ -124,8 +130,8 @@ export const SearchReportsTheEvent: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const LeadsColumnCreatesInStage: Story = {
-  args: leadsArgs,
+export const LeadsColumnCreatesInStage: LeadsStory = {
+  ...leads,
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(
@@ -165,10 +171,11 @@ export const ContactsReloading: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const LeadsReloading: Story = {
+export const LeadsReloading: LeadsStory = {
+  ...leads,
   parameters: { a11y: reloadingA11y },
   args: {
-    ...leadsArgs,
+    ...leads.args,
     defaultState: { ...leadsTable, selectedIds: [firstLead.id] },
     pending: true,
   },
@@ -206,18 +213,21 @@ export const ContactsMountOnceInTheList: Story = {
   }),
 }
 
-export const LeadsMountOnceInTheTable: Story = {
-  args: { ...leadsArgs, defaultState: leadsTable },
+export const LeadsMountOnceInTheTable: LeadsStory = {
+  ...leads,
+  args: { ...leads.args, defaultState: leadsTable },
   ...mountsOnce(pendingArgs, {
+    block: Crm3Block,
     footer: false,
     mode: 'table',
     recordText: firstLead.title,
   }),
 }
 
-export const LeadsMountOnceInTheKanban: Story = {
-  args: leadsArgs,
+export const LeadsMountOnceInTheKanban: LeadsStory = {
+  ...leads,
   ...mountsOnce(pendingArgs, {
+    block: Crm3Block,
     footer: false,
     mode: 'kanban',
     recordText: firstLead.title,

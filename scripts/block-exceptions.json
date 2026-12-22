@@ -21,25 +21,25 @@
     "rule": "folder",
     "closedBy": "phase 4",
     "reason": "the folder of the entity is missing",
-    "blocks": ["crm", "legal", "revenue", "support"]
+    "blocks": ["legal", "revenue", "support"]
   },
   {
     "rule": "number",
     "closedBy": "phase 4",
     "reason": "one block per domain had no number",
-    "blocks": ["crm", "legal", "revenue", "support"]
+    "blocks": ["legal", "revenue", "support"]
   },
   {
     "rule": "story",
     "closedBy": "phase 4",
     "reason": "the story is named by its layout, screen or context",
-    "blocks": ["crm", "stats-8"]
+    "blocks": ["stats-8"]
   },
   {
     "rule": "use-case-prop",
     "closedBy": "phase 4",
     "reason": "`context` picks the use case",
-    "blocks": ["crm", "legal", "revenue", "support"]
+    "blocks": ["legal", "revenue", "support"]
   },
   {
     "rule": "page",

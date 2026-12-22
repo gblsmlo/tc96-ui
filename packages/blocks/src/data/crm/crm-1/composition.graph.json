@@ -1,10 +1,10 @@
 {
-  "block": "data/crm",
+  "block": "data/crm/crm-1",
   "domains": ["saas"],
   "nodes": [
     {
-      "id": "Crm",
-      "from": "@tc96/blocks/data/crm"
+      "id": "Crm1",
+      "from": "@tc96/blocks/data/crm/crm-1"
     },
     {
       "id": "Collection",
@@ -19,75 +19,45 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "SelectProperty",
-      "from": "@tc96/patterns"
-    },
-    {
       "id": "TagsProperty",
       "from": "@tc96/patterns"
     },
     {
       "id": "IconFrame",
       "from": "@tc96/primitives/icon-frame"
-    },
-    {
-      "id": "Alert",
-      "from": "@tc96/primitives/alert"
-    },
-    {
-      "id": "Button",
-      "from": "@tc96/primitives/button"
     }
   ],
   "edges": [
     {
-      "parent": "Crm",
+      "parent": "Crm1",
       "child": "Collection",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Crm",
+      "parent": "Crm1",
       "child": "CollectionSearchField",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Crm",
+      "parent": "Crm1",
       "child": "TextProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Crm",
-      "child": "SelectProperty",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Crm",
+      "parent": "Crm1",
       "child": "TagsProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Crm",
+      "parent": "Crm1",
       "child": "IconFrame",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Crm",
-      "child": "Alert",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Crm",
-      "child": "Button",
       "slot": "children",
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-data-crm--default"
+  "reference": "blocks-data-crm--crm-1"
 }

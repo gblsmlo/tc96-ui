@@ -1,8 +1,4 @@
 import type {
-  CrmContactsArchived,
-  CrmContactsLeadStatus,
-  CrmContactsSort,
-  CrmContactsVariant,
   CrmLead,
   CrmLeadRow,
   CrmLeadsArchived,
@@ -12,27 +8,6 @@ import type {
   CrmLeadsSort,
   CrmLeadsStage,
 } from './types'
-
-export const crmContactsVariants = [
-  'people',
-  'companies',
-] as const satisfies readonly CrmContactsVariant[]
-
-export const crmContactsSorts = [
-  'name',
-  'created',
-] as const satisfies readonly CrmContactsSort[]
-
-export const crmContactsArchivedChoices = [
-  'include',
-  'only',
-] as const satisfies readonly CrmContactsArchived[]
-
-export const crmContactsLeadStatuses = [
-  'open',
-  'won',
-  'lost',
-] as const satisfies readonly CrmContactsLeadStatus[]
 
 export const crmLeadsSorts = [
   'created',
@@ -82,7 +57,7 @@ export interface CrmLeadsCatalogInput {
   readonly tags: readonly CrmLeadsOption[]
 }
 
-/** The catalogs `crmLeadsDefinition` names. The filters and the bulk actions offer the active stages and every owner; the board draws a column per active stage, per inactive stage that still holds a lead, and per owner or origin that holds one. */
+/** The catalogs `crm3Definition` names. The filters and the bulk actions offer the active stages and every owner; the board draws a column per active stage, per inactive stage that still holds a lead, and per owner or origin that holds one. */
 export function crmLeadsCatalogsOf({
   leads,
   origins,

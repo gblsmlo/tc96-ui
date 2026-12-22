@@ -16,22 +16,22 @@ import { TextProperty } from '@tc96/patterns/properties/display/text/text-proper
 import {
   DataCollectionKanbanCard,
   type DataCollectionKanbanField,
-} from '../shared/collection/data-collection-record-parts'
+} from '../../shared/collection/data-collection-record-parts'
 import {
   DataDate,
   DataOwner,
   DataSelect,
-} from '../shared/properties/data-properties'
-import type { crmLeadsDefinition } from './crm-leads-definition'
+} from '../../shared/properties/data-properties'
+import type { crm3Definition } from './crm-3-definition'
 import {
   activeCrmLeadsStageOf,
   canEditCrmLead,
   crmLeadsOrigins,
-} from './options'
+} from './crm-3-options'
 import type { CrmLeadsOrigin, CrmLeadsPartsOptions } from './types'
 
 type CrmLeadsCellProps = CollectionCellProps<
-  typeof crmLeadsDefinition,
+  typeof crm3Definition,
   CrmLeadsPartsOptions
 >
 
@@ -249,7 +249,7 @@ export function CrmLeadsTagsCell({
 
 /** Renders a lead as a kanban card: the contact as caption, the next action, its date, the value and the tags when set, and the owner's avatar. */
 export function CrmLeadsKanbanCard(
-  props: CollectionRecordProps<typeof crmLeadsDefinition, CrmLeadsPartsOptions>,
+  props: CollectionRecordProps<typeof crm3Definition, CrmLeadsPartsOptions>,
 ) {
   const { labels, record, report, texts } = props
   const fields: DataCollectionKanbanField[] = [
@@ -298,10 +298,7 @@ export function CrmLeadsColumnHeader({
   options,
   report,
   texts,
-}: CollectionKanbanGroupProps<
-  typeof crmLeadsDefinition,
-  CrmLeadsPartsOptions
->) {
+}: CollectionKanbanGroupProps<typeof crm3Definition, CrmLeadsPartsOptions>) {
   const byStage = group.groupBy === 'stage'
   const stage = byStage
     ? activeCrmLeadsStageOf(options.stages, group.value)
@@ -341,7 +338,7 @@ export function CrmLeadsBoardNotice({
   options,
   state,
   texts,
-}: CollectionSlotProps<typeof crmLeadsDefinition, CrmLeadsPartsOptions>) {
+}: CollectionSlotProps<typeof crm3Definition, CrmLeadsPartsOptions>) {
   if (state.layout !== 'kanban' || !options.boardHasMore) return null
   return (
     <Alert role="status" variant="info">

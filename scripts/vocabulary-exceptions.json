@@ -70,19 +70,19 @@
     "reason": "calendar1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Responsável and Vencimento labels are repeated; calendar-1-definition.test.ts fails when they differ from propertyLabels."
   },
   {
-    "file": "packages/blocks/src/data/crm/crm-contacts-definition.ts",
+    "file": "packages/blocks/src/data/crm/shared/crm-contacts-base.ts",
     "match": "the property label",
-    "reason": "crmPeopleDefinition and crmCompaniesDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Tags labels are repeated; crm-definition.test.ts fails when they differ from propertyLabels."
+    "reason": "crm-contacts-base.ts is the React-free base of crm1Definition and crm2Definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Tags labels are repeated; crm-definitions.test.ts fails when they differ from propertyLabels."
   },
   {
-    "file": "packages/blocks/src/data/crm/crm-contacts-definition.ts",
+    "file": "packages/blocks/src/data/crm/shared/crm-contacts-base.ts",
     "match": "the label of 'open'",
-    "reason": "crmPeopleDefinition and crmCompaniesDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Em aberto lead option is repeated; crm-definition.test.ts fails when they differ from stateLabels."
+    "reason": "crm-contacts-base.ts is the React-free base of crm1Definition and crm2Definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Em aberto lead option is repeated; crm-definitions.test.ts fails when they differ from stateLabels."
   },
   {
-    "file": "packages/blocks/src/data/crm/crm-leads-definition.ts",
+    "file": "packages/blocks/src/data/crm/crm-3/crm-3-definition.ts",
     "match": "the property label",
-    "reason": "crmLeadsDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Etapa, Responsável and Tags labels are repeated; crm-definition.test.ts fails when they differ from propertyLabels."
+    "reason": "crm3Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Etapa, Responsável and Tags labels are repeated; crm-definitions.test.ts fails when they differ from propertyLabels."
   },
   {
     "file": "packages/blocks/src/data/documents/shared/documents-definition.ts",

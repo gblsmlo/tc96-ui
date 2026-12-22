@@ -15,8 +15,8 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "Crm",
-      "from": "@tc96/blocks/data/crm"
+      "id": "Crm3",
+      "from": "@tc96/blocks/data/crm/crm-3"
     },
     {
       "id": "RecordPreview1",
@@ -42,7 +42,7 @@
     },
     {
       "parent": "PageFrame",
-      "child": "Crm",
+      "child": "Crm3",
       "slot": "children",
       "cardinality": "one"
     },
