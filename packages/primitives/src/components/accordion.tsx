@@ -10,7 +10,7 @@ import { cn } from '@tc96/utils'
  * One section on its own is a `Collapsible`; sections where exactly one is always shown are `Tabs`.
  */
 export function Accordion(
-  props: AccordionPrimitive.Root.Props,
+  props: Omit<AccordionPrimitive.Root.Props, 'orientation'>,
 ): React.ReactElement {
   return <AccordionPrimitive.Root data-slot="accordion" {...props} />
 }

@@ -164,17 +164,6 @@ export const ArrowKeysLeaveFocusOnTheTrigger = meta.story({
   },
 })
 
-export const ArrowKeysLeaveFocusOnTheTriggerWhenHorizontal = meta.story({
-  args: { orientation: 'horizontal' },
-  play: async ({ canvas, userEvent }) => {
-    const trigger = canvas.getByRole('button', { name: first.title })
-    await userEvent.tab()
-    await expect(trigger).toHaveFocus()
-    await userEvent.keyboard('{ArrowRight}')
-    await expect(trigger).toHaveFocus()
-  },
-})
-
 export const PutsEachTriggerInAHeading = meta.story({
   play: async ({ canvas }) => {
     const headings = canvas.getAllByRole('heading', { level: 3 })

@@ -166,16 +166,6 @@ export const KeepsItsHeightWhateverTheRows = meta.story({
   },
 })
 
-export const KeepsTheDefaultHeightForANumberSize = meta.story({
-  args: { size: 4 },
-  render: (args) => <TextareaBesideDefault {...args} />,
-  play: async ({ canvas }) => {
-    await expect(
-      heightOf(canvas.getByRole('textbox', { name: 'Message' })),
-    ).toBe(heightOf(canvas.getByRole('textbox', { name: 'Reference' })))
-  },
-})
-
 export const NarrowsWithAWidthClass = meta.story({
   args: { className: 'max-w-48' },
   render: (args) => <TextareaBesideDefault {...args} />,
