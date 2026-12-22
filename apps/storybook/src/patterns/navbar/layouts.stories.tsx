@@ -680,7 +680,11 @@ export const TabsAtCenter = meta.story({
           />
           <NavbarUserMenu user={user} />
         </NavbarEnd>
-        {isMobile ? <NavbarRow>{sections}</NavbarRow> : null}
+        {isMobile ? (
+          <NavbarRow>
+            <div className="mx-auto">{sections}</div>
+          </NavbarRow>
+        ) : null}
       </Navbar>
     )
   },
