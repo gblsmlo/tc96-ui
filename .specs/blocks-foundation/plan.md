@@ -1,6 +1,6 @@
 # Foundation de blocks: plano
 
-- **Status:** aprovado pelo dono em 2026-12-22; fase 1 no PR #956, fase 2 no #957, fase 3 em andamento
+- **Status:** aprovado pelo dono em 2026-12-22; fase 1 no PR #956, fase 2 no #957, primeira parte da fase 3 no #958, segunda parte em andamento
 - **Date:** 2026-12-22
 - **Origin:** pedido do dono em 2026-12-22: criar uma base sólida e documentada para blocks, seguida com rigidez, com o nome no modelo `Tasks1` e `Tasks2`; as decisões e skills anteriores não contam
 - **Regras:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), decididas no [ADR 0019](../adr/0019-blocks-foundation.md)
@@ -80,10 +80,10 @@ O registry tinha 175 itens: 124 ficam com o nome que têm, 28 mudam, 22 saem e 1
 | `ai-chat-1` | cabeçalho com a troca de conversa, o medidor de contexto, Exportar e Nova conversa | sai o cabeçalho, com as props que só ele usa. O app já é dono desses dados e os mostra na sua NavBar |
 | `dashboard-1` a `dashboard-3`, `dashboard-5` a `dashboard-7` | trilha de navegação no cabeçalho | sai a trilha; título, período e Exportar agem no conteúdo e ficam |
 | `dashboard-4` | barra fixa com trilha, equipe e Convidar | sai a barra |
-| `flow-1`, `flow-2` | trilha no cabeçalho; `flow-2` também leva as ações ao cabeçalho do app por `actionsContainer` | sai a trilha; as ações do fluxo ficam em uma barra do block |
-| `rich-text-editor-1` a `-5` | encaixe `navbar`, que recebe o estado e os itens de menu do block | sai o encaixe; o estado e as ações chegam ao app por props e callbacks, ou ficam em uma barra do block |
+| `flow-1`, `flow-2` | trilha no cabeçalho; `flow-2` também leva as ações ao cabeçalho do app por `actionsContainer` | sai a trilha; o nome e as ações do fluxo ficam em uma barra do block |
+| `rich-text-editor-1` a `-5` | encaixe `navbar`, que recebe o estado e os itens de menu do block | sai o encaixe; o estado e as ações ficam no block: menu do documento (1), faixa acima da página (2), painel de revisão (3), barra de presença (4) e assistente (5) |
 
-A fase 3 confere também a barra do topo de `signup-3`.
+`signup-3` fica como está: o topo tem só a marca e o link para entrar, conteúdo da própria página de cadastro, e nenhuma parte do App Shell.
 
 ### Ficam como estão, com motivo
 

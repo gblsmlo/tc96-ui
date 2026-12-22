@@ -1,6 +1,6 @@
 import { Skeleton } from '@tc96/primitives/skeleton'
 
-/** Loading placeholder of `AiChat1`, shown while `pending`; renders the shape of the header, the transcript and the composer with no data. */
+/** Loading placeholder of `AiChat1`, shown while `pending`; renders the shape of the transcript with no data. */
 export function AiChat1Skeleton({
   label,
 }: Readonly<{

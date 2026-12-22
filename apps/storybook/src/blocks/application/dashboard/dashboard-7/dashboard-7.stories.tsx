@@ -15,13 +15,11 @@ import {
   indicators,
   receivables,
 } from '../fixtures/dashboard-7.ts'
-import { breadcrumbsFor } from '../fixtures/shared.ts'
 
 const meta = {
   args: {
     accountBalances,
     balances,
-    breadcrumbs: breadcrumbsFor('Analítico financeiro'),
     cashFlow,
     cashFlowGrid,
     cashFlowTotals,

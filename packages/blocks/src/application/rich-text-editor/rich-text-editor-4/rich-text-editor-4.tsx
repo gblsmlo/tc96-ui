@@ -38,7 +38,6 @@ import { RemoteCarets, useRemotePeople } from './remote-carets'
 import { ROOM_PROVIDER_TYPE } from './room-provider'
 import type {
   RichTextEditor4Labels,
-  RichTextEditor4NavbarContext,
   RichTextEditor4Props,
   RichTextEditor4Status,
 } from './types'
@@ -94,7 +93,6 @@ function CollaborativeEditor({
   className,
   defaultValue = emptyValue,
   labels: labelsInput,
-  navbar,
   now = Date.now,
   onCommentsChange,
   room,
@@ -284,35 +282,6 @@ function CollaborativeEditor({
     room.replay?.()
   }, [editor, room])
 
-  const context: RichTextEditor4NavbarContext = {
-    online,
-    status: (
-      <>
-        <PresenceStack
-          followId={followId}
-          labels={labels.presence}
-          onFollow={setFollowId}
-          others={others}
-          self={self}
-        />
-        <Label>
-          <Switch
-            checked={online}
-            onCheckedChange={(next) => void changeOnline(next)}
-          />
-          {labels.online.label}
-        </Label>
-        {room.replay ? (
-          <Button onClick={() => void replay()} size="sm" variant="outline">
-            <ArrowCounterClockwiseIcon aria-hidden="true" />
-            {labels.replay}
-          </Button>
-        ) : null}
-      </>
-    ),
-  }
-  const navbarNode = typeof navbar === 'function' ? navbar(context) : navbar
-
   const composeRange =
     comments.context.popover?.kind === 'compose'
       ? comments.context.popover.ref.current
@@ -330,7 +299,31 @@ function CollaborativeEditor({
         data-slot="rich-text-editor-4"
         ref={rootRef}
       >
-        {navbarNode}
+        <div
+          className="flex flex-wrap items-center justify-end gap-3 border-b px-4 py-2"
+          data-slot="rich-text-editor-4-bar"
+        >
+          <PresenceStack
+            followId={followId}
+            labels={labels.presence}
+            onFollow={setFollowId}
+            others={others}
+            self={self}
+          />
+          <Label>
+            <Switch
+              checked={online}
+              onCheckedChange={(next) => void changeOnline(next)}
+            />
+            {labels.online.label}
+          </Label>
+          {room.replay ? (
+            <Button onClick={() => void replay()} size="sm" variant="outline">
+              <ArrowCounterClockwiseIcon aria-hidden="true" />
+              {labels.replay}
+            </Button>
+          ) : null}
+        </div>
         {online && note ? (
           <output
             className="block border-b bg-info/8 px-4 py-2 text-info-foreground text-sm"
@@ -400,7 +393,7 @@ function CollaborativeEditor({
 }
 
 /**
- * A collaborative page: a rich text editor bound to a Yjs room, with presence, remote carets and comment threads. Composes the `RichTextEditor` pattern with COSS `Popover` and `Avatar`. It never connects on its own: the room, the user and `onCommentsChange` belong to the consumer.
+ * A collaborative page: a rich text editor bound to a Yjs room, with a bar for presence and the connection, remote carets and comment threads. Composes the `RichTextEditor` pattern with COSS `Popover` and `Avatar`. It never connects on its own: the room, the user and `onCommentsChange` belong to the consumer.
  */
 export function RichTextEditor4(
   props: Readonly<RichTextEditor4Props>,

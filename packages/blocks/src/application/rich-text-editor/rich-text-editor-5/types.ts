@@ -1,5 +1,4 @@
 import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
-import type { ReactNode } from 'react'
 import type {
   SuggestionAuthor,
   SuggestionChange,
@@ -115,12 +114,6 @@ export interface RichTextEditor5Labels {
   document: string
 }
 
-export interface RichTextEditor5NavbarContext {
-  pending: number
-  running: boolean
-  status: ReactNode
-}
-
 export interface RichTextEditor5Props {
   /**
    * Who your own typing is stamped with; the assistant is always a separate author.
@@ -136,10 +129,6 @@ export interface RichTextEditor5Props {
   formatTime?: (date: Date) => string
   /** Overrides the texts of the block. */
   labels?: Partial<RichTextEditor5Labels>
-  /**
-   * A node, or a function receiving the context, rendered above the page; the block never renders its own navbar.
-   */
-  navbar?: ReactNode | ((context: RichTextEditor5NavbarContext) => ReactNode)
   /** Called with the document after every edit. */
   onChange?: (value: RichTextValue) => void
   /** Called with each accept or reject decision, one change or all of them. */

@@ -7,7 +7,6 @@ export const defaultFlowPageLabels: FlowPageLabels = {
   addStep: 'Adicionar passo',
   askAi: 'Pergunte à IA',
   assistantPlaceholder: 'Pergunte sobre este fluxo…',
-  breadcrumb: 'Trilha do fluxo',
   cancel: 'Cancelar',
   canvasGroup: 'Canvas',
   clearDialogDescription:

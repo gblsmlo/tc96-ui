@@ -5,7 +5,6 @@ const joinCounts = (items: { count: string; label: string }[]) =>
   items.map((item) => `${item.label}: ${item.count}`).join('; ')
 
 export const defaultDashboard6Labels: Dashboard6Labels = {
-  breadcrumb: 'Navegação estrutural',
   columnLeads: 'Leads',
   columnStage: propertyLabels.stage,
   columnValue: 'Valor',

@@ -6,16 +6,15 @@ import { useChatScroll } from '@tc96/patterns/chat/conversation/hooks/use-chat-s
 import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
 import { Button } from '@tc96/primitives/button'
 import { cn } from '@tc96/utils'
-import { type ReactElement, useId, useMemo } from 'react'
+import { type ReactElement, useId } from 'react'
 import { AiChat1Composer } from './ai-chat-1-composer'
-import { AiChat1Header } from './ai-chat-1-header'
 import { AiChat1Answer, AiChat1UserTurn } from './ai-chat-1-message'
 import { AiChat1Skeleton } from './ai-chat-1-skeleton'
 import { AiChat1StarterView } from './ai-chat-1-starter'
 import { defaultAiChat1Labels } from './labels'
 import type { AiChat1Props } from './types'
 
-/** Full-page copilot: a header with the thread switcher, context window meter, export and new thread, a transcript of questions and answers, and a docked composer with context chips, attach, web search, extended thinking, model and send. With no messages the transcript gives way to a starter view of prompt shortcuts. Composes the `chat` parts and `Composer`. Controlled: it never calls a model, streams, fetches or persists; the app passes the messages, grows the last answer while it streams and sets `responding`. */
+/** Copilot conversation: a transcript of questions and answers, and a docked composer with context chips, attach, web search, extended thinking, model and send. With no messages the transcript gives way to a starter view of prompt shortcuts. Composes the `chat` parts and `Composer`. Controlled: it never calls a model, streams, fetches or persists; the app passes the messages, grows the last answer while it streams and sets `responding`. */
 export function AiChat1({
   attachActions = [],
   chips = [],
@@ -24,39 +23,28 @@ export function AiChat1({
   extendedThinking,
   labels: labelsOverride,
   listening,
-  locale = 'pt-BR',
   messages,
   model,
   models = [],
   onAttach,
   onChipRemove,
   onCopy,
-  onExport,
   onExtendedThinkingChange,
   onFeedback,
   onListeningChange,
   onModelChange,
-  onNewThread,
   onRegenerate,
   onRetry,
   onSend,
   onStop,
-  onThreadChange,
   onWebSearchChange,
   pending = false,
   responding = false,
   starters = [],
-  threadId,
-  threads = [],
-  usage,
   webSearch,
 }: Readonly<AiChat1Props>): ReactElement {
   const labels = { ...defaultAiChat1Labels, ...labelsOverride }
   const titleId = `ai-chat-1-title-${useId()}`
-  const formatter = useMemo(
-    () => new Intl.NumberFormat(locale, { notation: 'compact' }),
-    [locale],
-  )
   const last = messages.at(-1)
   const streamingId =
     responding && last?.role === 'assistant' ? last.id : undefined
@@ -71,7 +59,6 @@ export function AiChat1({
     scroll.atBottomRef.current = true
     onSend(text)
   }
-  const ready = !pending && !error
 
   return (
     <section
@@ -79,17 +66,9 @@ export function AiChat1({
       className={cn('flex min-h-160 flex-1 flex-col bg-background', className)}
       data-slot="ai-chat-1"
     >
-      <AiChat1Header
-        formatCount={(value) => formatter.format(value)}
-        labels={labels}
-        onExport={ready && messages.length > 0 ? onExport : undefined}
-        onNewThread={onNewThread}
-        onThreadChange={onThreadChange}
-        threadId={threadId}
-        threads={threads}
-        titleId={titleId}
-        usage={ready ? usage : undefined}
-      />
+      <h2 className="sr-only" id={titleId}>
+        {labels.title}
+      </h2>
       {pending ? (
         <AiChat1Skeleton label={labels.loading} />
       ) : error ? (

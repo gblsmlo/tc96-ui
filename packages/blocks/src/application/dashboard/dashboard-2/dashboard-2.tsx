@@ -46,7 +46,6 @@ const planColor = 'var(--muted-foreground)'
  * state; it never fetches data.
  */
 export function Dashboard2({
-  breadcrumbs,
   channels,
   className,
   currency,
@@ -66,7 +65,6 @@ export function Dashboard2({
   pending = false,
   period,
   periodOptions,
-  renderLink,
   rowActions,
   sales,
   search = '',
@@ -136,13 +134,11 @@ export function Dashboard2({
       data-block="dashboard-2"
     >
       <DashboardHeader
-        breadcrumbs={breadcrumbs}
         labels={labels}
         onExport={onExport}
         onPeriodChange={onPeriodChange}
         period={period}
         periodOptions={periodOptions}
-        renderLink={renderLink}
         showExport={!error && !isEmpty}
       />
       {error ? (

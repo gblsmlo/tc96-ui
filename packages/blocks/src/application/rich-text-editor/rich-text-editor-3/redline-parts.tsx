@@ -1,4 +1,10 @@
-import { CaretDownIcon, CaretUpIcon } from '@phosphor-icons/react'
+import {
+  CaretDownIcon,
+  CaretUpIcon,
+  CodeIcon,
+  CopyIcon,
+} from '@phosphor-icons/react'
+import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import type { ReactElement } from 'react'
@@ -8,7 +14,10 @@ import {
   SuggestionReviewList,
   type SuggestionView,
 } from '../shared/suggestions'
-import type { RichTextEditor3Labels } from './types'
+import type {
+  RichTextEditor3ExportFormat,
+  RichTextEditor3Labels,
+} from './types'
 
 export interface RedlineReviewPanelProps {
   /** Id of the change that is highlighted, if any. */
@@ -23,6 +32,8 @@ export interface RedlineReviewPanelProps {
   onAccept: (id: string) => void
   /** Called when the accept-all action is confirmed. */
   onAcceptAll: () => void
+  /** Called with the format when an export action is chosen; without it the export actions are not rendered. */
+  onExport?: ((format: RichTextEditor3ExportFormat) => void) | undefined
   /** Called with the change id when its reject button is pressed. */
   onReject: (id: string) => void
   /** Called when the reject-all action is confirmed. */
@@ -35,7 +46,7 @@ export interface RedlineReviewPanelProps {
   onStep: (direction: 1 | -1) => void
   /** Called with the view the reader picked. */
   onViewChange: (view: SuggestionView) => void
-  /** Shows the panel title row. */
+  /** Shows the panel title and the change count. */
   showTitle: boolean
   /**
    * The suggestion view in effect: all changes, the final text or the original text.
@@ -46,7 +57,7 @@ export interface RedlineReviewPanelProps {
 const views: readonly SuggestionView[] = ['all', 'final', 'original']
 
 /**
- * The review panel of `RichTextEditor3`: the change list with a view switch, previous and next, and the accept-all and reject-all actions.
+ * The review panel of `RichTextEditor3`: the change list with a view switch, previous and next, the accept-all and reject-all actions and the exports.
  */
 export function RedlineReviewPanel({
   activeId,
@@ -55,6 +66,7 @@ export function RedlineReviewPanel({
   labels,
   onAccept,
   onAcceptAll,
+  onExport,
   onReject,
   onRejectAll,
   onSelect,
@@ -74,9 +86,12 @@ export function RedlineReviewPanel({
     <div className="flex flex-col gap-3 p-4" data-slot="redline-review-panel">
       <div className="flex items-center gap-1">
         {showTitle ? (
-          <h2 className="me-auto font-semibold text-base">
-            {labels.reviewTitle}
-          </h2>
+          <div className="me-auto flex items-center gap-2">
+            <h2 className="font-semibold text-base">{labels.reviewTitle}</h2>
+            <Badge data-slot="redline-count" variant="secondary">
+              {labels.count(changes.length)}
+            </Badge>
+          </div>
         ) : (
           <span className="me-auto" />
         )}
@@ -137,6 +152,37 @@ export function RedlineReviewPanel({
         onReject={onReject}
         onSelect={onSelect}
       />
+      {onExport ? (
+        <div
+          className="flex flex-col items-start gap-1 border-t pt-3"
+          data-slot="redline-exports"
+        >
+          <Button
+            onClick={() => onExport('redline-html')}
+            size="sm"
+            variant="ghost"
+          >
+            <CodeIcon aria-hidden="true" />
+            {labels.exportHtml}
+          </Button>
+          <Button
+            onClick={() => onExport('final-text')}
+            size="sm"
+            variant="ghost"
+          >
+            <CopyIcon aria-hidden="true" />
+            {labels.exportFinal}
+          </Button>
+          <Button
+            onClick={() => onExport('original-text')}
+            size="sm"
+            variant="ghost"
+          >
+            <CopyIcon aria-hidden="true" />
+            {labels.exportOriginal}
+          </Button>
+        </div>
+      ) : null}
     </div>
   )
 }

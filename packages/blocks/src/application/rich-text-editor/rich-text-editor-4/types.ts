@@ -1,5 +1,4 @@
 import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
-import type { ReactNode } from 'react'
 import type { Awareness } from 'y-protocols/awareness'
 import type * as Y from 'yjs'
 
@@ -104,11 +103,6 @@ export type RichTextEditor4LabelsInput = {
     : Partial<RichTextEditor4Labels[Key]>
 }
 
-export interface RichTextEditor4NavbarContext {
-  online: boolean
-  status: ReactNode
-}
-
 export interface RichTextEditor4Props {
   /** Merged into the root classes. */
   className?: string
@@ -118,10 +112,6 @@ export interface RichTextEditor4Props {
   defaultValue?: RichTextValue
   /** Overrides the texts of the block, merged group by group. */
   labels?: RichTextEditor4LabelsInput
-  /**
-   * A node, or a function receiving the context, rendered above the page; the block never renders its own navbar.
-   */
-  navbar?: ReactNode | ((context: RichTextEditor4NavbarContext) => ReactNode)
   /** Clock used to stamp comments; defaults to `Date.now`. */
   now?: () => number
   /** Called with every comment thread whenever they change. */

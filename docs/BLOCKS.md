@@ -54,7 +54,6 @@ needed fails the check until it leaves the list.
 
 | Blocks | Rule | Reason | Closed by |
 |---|---|---|---|
-| `ai-chat-1` | `BLOCK-23` | its page header is built by hand, so the script does not see it | phase 3 |
 | `tasks` | `BLOCK-10` | `Tasks2` exists only as a story | phase 4 |
 | `finance` | `BLOCK-17`, `BLOCK-18` | five blocks in one item, mounted by an internal component | phase 4 |
 | blocks with default texts in Brazilian Portuguese | `BLOCK-14` | written before the rule | issue #953 |

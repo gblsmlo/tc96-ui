@@ -61,20 +61,6 @@ const nina = person('nina', 'Nina Santos')
 const elijah = person('elijah', 'Elijah Morgan')
 const jonah = person('jonah', 'Jonah Lee')
 
-export const team: Dashboard4Person[] = [
-  nora,
-  lena,
-  sofia,
-  kenji,
-  nina,
-  elijah,
-  jonah,
-  person('ana', 'Ana Ribeiro'),
-  person('bruno', 'Bruno Lima'),
-  person('carla', 'Carla Mendes'),
-  person('davi', 'Davi Rocha'),
-]
-
 const statuses = {
   backlog: { label: 'Backlog', tone: 'secondary' },
   done: { label: 'Concluído', tone: 'success' },

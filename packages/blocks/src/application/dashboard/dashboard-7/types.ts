@@ -1,7 +1,6 @@
 import type { RenderLink } from '@tc96/primitives/render-anchor'
 import type {
   DashboardBadgeData,
-  DashboardBreadcrumbItem,
   DashboardFilterOption,
   DashboardFormatProps,
   DashboardOption,
@@ -137,7 +136,6 @@ export interface Dashboard7Labels {
   accountsEmpty: string
   accountsTitle: string
   balancesTitle: string
-  breadcrumb: string
   cashFlowEmpty: string
   cashFlowLabel: string
   cashFlowSummary: (items: Dashboard7FlowSummaryItem[]) => string
@@ -219,8 +217,6 @@ export interface Dashboard7Props extends DashboardFormatProps {
   accountOptions?: DashboardFilterOption[]
   /** Realized and projected balances. */
   balances?: Dashboard7Balances
-  /** Trail rendered above the title; the last item is the current page. */
-  breadcrumbs?: DashboardBreadcrumbItem[]
   /** Inflow and outflow per month. */
   cashFlow: Dashboard7CashFlowMonth[]
   /** Months and rows of the cash flow grid. */

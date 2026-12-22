@@ -13,17 +13,7 @@ import type {
   AiChat1Message,
   AiChat1Model,
   AiChat1Starter,
-  AiChat1Thread,
-  AiChat1Usage,
 } from '@tc96/blocks/ai-agents/ai-chat/ai-chat-1'
-
-export const copilotThreads: AiChat1Thread[] = [
-  { id: 'launch-plan', pinned: true, title: 'Plano de lançamento do Q1' },
-  { id: 'refund-policy', pinned: true, title: 'Política de reembolso' },
-  { id: 'churn-query', title: 'Consulta de churn por plano' },
-  { id: 'acme-meeting', title: 'Resumo da reunião com a Acme' },
-  { id: 'onboarding-ideas', title: 'Ideias para o onboarding' },
-]
 
 export const copilotModels: AiChat1Model[] = [
   {
@@ -106,8 +96,6 @@ export const copilotChips: AiChat1Chip[] = [
   { id: 'chip-clients', kind: 'file', label: 'clientes.csv' },
   { id: 'chip-dashboard', kind: 'page', label: 'Painel de receita' },
 ]
-
-export const copilotUsage: AiChat1Usage = { limit: 200000, used: 48200 }
 
 export const churnQuery = `select
   plano,

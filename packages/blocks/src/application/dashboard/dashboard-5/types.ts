@@ -1,8 +1,5 @@
 import type { RenderLink } from '@tc96/primitives/render-anchor'
-import type {
-  DashboardBreadcrumbItem,
-  DashboardFormatProps,
-} from '../shared/types'
+import type { DashboardFormatProps } from '../shared/types'
 
 export interface Dashboard5CountMetric {
   count: number
@@ -85,7 +82,6 @@ export interface Dashboard5Labels {
   appointmentWhen: (day: string, time: string) => string
   appointmentsEmpty: string
   appointmentsTitle: string
-  breadcrumb: string
   captureLabel: string
   captureStates: Record<Dashboard5CaptureState, string>
   decide: string
@@ -124,8 +120,6 @@ export interface Dashboard5Labels {
 export interface Dashboard5Props extends DashboardFormatProps {
   /** Upcoming appointments listed in their panel. */
   appointments: Dashboard5Appointment[]
-  /** Trail rendered above the title; the last item is the current page. */
-  breadcrumbs?: DashboardBreadcrumbItem[]
   /** Extra classes merged onto the root element. */
   className?: string
   /** Deadlines listed in their panel. */

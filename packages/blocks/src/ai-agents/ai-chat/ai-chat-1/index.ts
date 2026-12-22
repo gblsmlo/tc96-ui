@@ -13,7 +13,5 @@ export type {
   AiChat1Reasoning,
   AiChat1Source,
   AiChat1Starter,
-  AiChat1Thread,
-  AiChat1Usage,
   AiChat1UserMessage,
 } from './types'

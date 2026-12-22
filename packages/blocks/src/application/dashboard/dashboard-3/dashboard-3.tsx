@@ -45,7 +45,6 @@ const forecastColor = 'var(--chart-2)'
  * fetches data.
  */
 export function Dashboard3({
-  breadcrumbs,
   className,
   crew,
   currency,
@@ -65,7 +64,6 @@ export function Dashboard3({
   period,
   periodOptions,
   queue,
-  renderLink,
   search = '',
 }: Readonly<Dashboard3Props>) {
   const labels = { ...defaultDashboard3Labels, ...labelsProp }
@@ -94,13 +92,11 @@ export function Dashboard3({
       data-block="dashboard-3"
     >
       <DashboardHeader
-        breadcrumbs={breadcrumbs}
         labels={labels}
         onExport={onExport}
         onPeriodChange={onPeriodChange}
         period={period}
         periodOptions={periodOptions}
-        renderLink={renderLink}
         showExport={!error && !isEmpty}
       />
       {error ? (

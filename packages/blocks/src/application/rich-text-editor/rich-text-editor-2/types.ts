@@ -1,5 +1,4 @@
 import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
-import type { ReactNode } from 'react'
 
 export type RichTextEditor2BlockKind =
   'blockquote' | 'callout' | 'code' | 'h2' | 'h3' | 'ol' | 'p' | 'todo' | 'ul'
@@ -47,15 +46,6 @@ export interface RichTextEditor2Labels {
   tableRemoveTitle: string
 }
 
-export interface RichTextEditor2NavbarContext {
-  lockBadge: ReactNode
-  onSettingChange: (key: keyof RichTextEditor2Settings, value: boolean) => void
-  pageMenuItems: ReactNode
-  saveStatus: 'saved' | 'saving' | null
-  settings: RichTextEditor2Settings
-  status: ReactNode
-}
-
 export interface RichTextEditor2Props {
   /** Merged into the root classes. */
   className?: string
@@ -65,10 +55,6 @@ export interface RichTextEditor2Props {
    * The initial document; the editor owns it afterwards and reports changes through `onChange`.
    */
   defaultValue?: RichTextValue
-  /**
-   * A node, or a function receiving the context, rendered above the page; the block never renders its own navbar.
-   */
-  navbar?: ReactNode | ((context: RichTextEditor2NavbarContext) => ReactNode)
   /** Overrides the texts of the block; `blockKinds` merges key by key. */
   labels?: Partial<Omit<RichTextEditor2Labels, 'blockKinds'>> & {
     blockKinds?: Partial<RichTextEditor2Labels['blockKinds']>

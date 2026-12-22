@@ -1,5 +1,4 @@
 import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
-import type { ReactNode } from 'react'
 
 export type RichTextEditor1CopyFormat = 'html' | 'text'
 
@@ -82,12 +81,6 @@ export interface RichTextEditor1Labels {
   words: (count: number) => string
 }
 
-export interface RichTextEditor1NavbarContext {
-  menuItems: ReactNode
-  readOnly: boolean
-  status: ReactNode
-}
-
 export interface RichTextEditor1Props {
   /** Merged into the root classes. */
   className?: string
@@ -101,10 +94,6 @@ export interface RichTextEditor1Props {
   description?: string
   /** Overrides the texts of the block. */
   labels?: Partial<RichTextEditor1Labels>
-  /**
-   * A node, or a function receiving the context, rendered above the page; the block never renders its own navbar.
-   */
-  navbar?: ReactNode | ((context: RichTextEditor1NavbarContext) => ReactNode)
   /** Called with the document after every edit. */
   onChange?: (value: RichTextValue) => void
   /** Called after the document is cleared. */

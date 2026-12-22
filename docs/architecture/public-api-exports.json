@@ -2612,7 +2612,6 @@
     "Flow1",
     "Flow1Props",
     "FlowAssistantConfig",
-    "FlowBreadcrumbItem",
     "FlowConnectInput",
     "FlowConnection",
     "FlowEditorProps",
@@ -2620,7 +2619,6 @@
     "FlowOwner",
     "FlowPageLabels",
     "FlowPosition",
-    "FlowRenderLink",
     "FlowRunSummary",
     "FlowStep",
     "FlowStepAddOptions",
@@ -2634,7 +2632,6 @@
     "Flow2",
     "Flow2Props",
     "FlowAssistantConfig",
-    "FlowBreadcrumbItem",
     "FlowConnectInput",
     "FlowConnection",
     "FlowEditorProps",
@@ -2642,7 +2639,6 @@
     "FlowOwner",
     "FlowPageLabels",
     "FlowPosition",
-    "FlowRenderLink",
     "FlowRunSummary",
     "FlowStep",
     "FlowStepAddOptions",
@@ -3065,7 +3061,6 @@
     "RichTextEditor1CopyFormat",
     "RichTextEditor1Labels",
     "RichTextEditor1MarkdownRule",
-    "RichTextEditor1NavbarContext",
     "RichTextEditor1Props",
     "RichTextEditor1SaveState",
     "RichTextEditor1Shortcut"
@@ -3074,7 +3069,6 @@
     "RichTextEditor2",
     "RichTextEditor2BlockKind",
     "RichTextEditor2Labels",
-    "RichTextEditor2NavbarContext",
     "RichTextEditor2Person",
     "RichTextEditor2Props",
     "RichTextEditor2Settings"
@@ -3086,7 +3080,6 @@
     "RichTextEditor3Decision",
     "RichTextEditor3ExportFormat",
     "RichTextEditor3Labels",
-    "RichTextEditor3NavbarContext",
     "RichTextEditor3Props"
   ],
   "block:rich-text-editor-4": [
@@ -3100,7 +3093,6 @@
     "RichTextEditor4Labels",
     "RichTextEditor4LabelsInput",
     "RichTextEditor4Message",
-    "RichTextEditor4NavbarContext",
     "RichTextEditor4Props",
     "RichTextEditor4Room",
     "RichTextEditor4Status",
@@ -3118,7 +3110,6 @@
     "RichTextEditor5Finding",
     "RichTextEditor5FindingKind",
     "RichTextEditor5Labels",
-    "RichTextEditor5NavbarContext",
     "RichTextEditor5Plan",
     "RichTextEditor5PlanEvent",
     "RichTextEditor5Planner",
@@ -3385,8 +3376,6 @@
     "AiChat1Reasoning",
     "AiChat1Source",
     "AiChat1Starter",
-    "AiChat1Thread",
-    "AiChat1Usage",
     "AiChat1UserMessage"
   ],
   "block:support": [

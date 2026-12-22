@@ -8,12 +8,6 @@ export interface AiChat1Chip {
   label: string
 }
 
-export interface AiChat1Thread {
-  id: string
-  pinned?: boolean
-  title: string
-}
-
 export interface AiChat1Model {
   description?: string
   id: string
@@ -71,17 +65,11 @@ export interface AiChat1AssistantMessage {
 
 export type AiChat1Message = AiChat1UserMessage | AiChat1AssistantMessage
 
-export interface AiChat1Usage {
-  limit: number
-  used: number
-}
-
 export interface AiChat1Labels {
   assistant: string
   attach: string
   chips: string
   code: (language: string) => string
-  contextWindow: string
   conversation: string
   copy: string
   copyCode: string
@@ -97,12 +85,9 @@ export interface AiChat1Labels {
   messageActions: (author: string) => string
   microphone: string
   model: string
-  newThread: string
-  pinned: string
   prompt: string
   promptPlaceholder: string
   reasoning: (seconds: number) => string
-  recent: string
   regenerate: string
   removeChip: (label: string) => string
   retry: string
@@ -113,10 +98,7 @@ export interface AiChat1Labels {
   starterTitle: string
   stop: string
   thinking: string
-  threadSwitcher: string
   title: string
-  transcript: string
-  usage: (used: string, limit: string) => string
   webSearch: string
 }
 
@@ -135,8 +117,6 @@ export interface AiChat1Props {
   labels?: Partial<AiChat1Labels>
   /** Whether voice input is listening. */
   listening?: boolean
-  /** BCP 47 locale used to format dates and numbers. */
-  locale?: string
   /** The turns of the thread in order; the last answer may be growing while it streams. */
   messages: readonly AiChat1Message[]
   /** Id of the selected model. */
@@ -151,16 +131,12 @@ export interface AiChat1Props {
   onCopy?: (text: string, messageId: string) => void
   /** Called with the new extended thinking state when the user toggles it. */
   onExtendedThinkingChange?: (enabled: boolean) => void
-  /** Called when the user exports; the action shows only when set. */
-  onExport?: () => void
   /** Called with the id of the answer and the rating when the user rates it. */
   onFeedback?: (messageId: string, feedback: AiChat1Feedback | null) => void
   /** Called with the new listening state when the user toggles voice input. */
   onListeningChange?: (listening: boolean) => void
   /** Called with the id of the model the user picks. */
   onModelChange?: (modelId: string) => void
-  /** Called when the user starts a new thread. */
-  onNewThread?: () => void
   /** Called with the id of the answer the user regenerates. */
   onRegenerate?: (messageId: string) => void
   /** Called when the user retries after an error. */
@@ -169,8 +145,6 @@ export interface AiChat1Props {
   onSend: (text: string) => void
   /** Called when the user stops the answer. */
   onStop?: () => void
-  /** Called with the id of the thread the user switches to. */
-  onThreadChange?: (threadId: string) => void
   /** Called with the new web search state when the user toggles it. */
   onWebSearchChange?: (enabled: boolean) => void
   /** Shows the loading state in place of the data. */
@@ -179,12 +153,6 @@ export interface AiChat1Props {
   responding?: boolean
   /** Prompt shortcuts of the starter view, grouped by category. */
   starters?: readonly AiChat1Starter[]
-  /** Id of the open thread. */
-  threadId?: string
-  /** Threads the thread switcher lists. */
-  threads?: readonly AiChat1Thread[]
-  /** Tokens used of the context window. */
-  usage?: AiChat1Usage
   /** Whether web search is on. */
   webSearch?: boolean
 }

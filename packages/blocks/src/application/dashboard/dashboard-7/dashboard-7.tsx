@@ -51,7 +51,6 @@ export function Dashboard7({
   accountBalances,
   accountOptions,
   balances,
-  breadcrumbs,
   cashFlow,
   cashFlowGrid,
   cashFlowTotals,
@@ -194,12 +193,10 @@ export function Dashboard7({
       data-block="dashboard-7"
     >
       <DashboardHeader
-        breadcrumbs={breadcrumbs}
         labels={labels}
         onPeriodChange={onPeriodChange}
         period={period}
         periodOptions={periodOptions}
-        renderLink={renderLink}
       />
       {onAccountChange && account !== undefined && accountOptions?.length ? (
         <DashboardFilter

@@ -11,12 +11,10 @@ import {
   publications,
   queues,
 } from '../fixtures/dashboard-5.ts'
-import { breadcrumbsFor } from '../fixtures/shared.ts'
 
 const meta = {
   args: {
     appointments,
-    breadcrumbs: breadcrumbsFor('Pendências'),
     deadlines,
     dueDays,
     links,

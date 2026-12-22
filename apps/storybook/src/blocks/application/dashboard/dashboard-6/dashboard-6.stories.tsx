@@ -7,11 +7,9 @@ import {
   stages,
   summary,
 } from '../fixtures/dashboard-6.ts'
-import { breadcrumbsFor } from '../fixtures/shared.ts'
 
 const meta = {
   args: {
-    breadcrumbs: breadcrumbsFor('Analítico'),
     lossReasons,
     onPeriodChange: fn(),
     onRetry: fn(),

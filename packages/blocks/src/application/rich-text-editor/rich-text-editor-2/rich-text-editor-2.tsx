@@ -8,18 +8,9 @@ import {
 import { cn } from '@tc96/utils'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { defaultRichTextEditor2Labels } from './labels'
-import type {
-  RichTextEditor2NavbarContext,
-  RichTextEditor2Props,
-  RichTextEditor2Settings,
-} from './types'
-import { WikiOutlinePopover, WikiOutlineRail } from './wiki-outline'
-import {
-  WikiLockBadge,
-  WikiPageMenuItems,
-  WikiPageStatus,
-  WikiPageStrip,
-} from './wiki-page-menu'
+import type { RichTextEditor2Props, RichTextEditor2Settings } from './types'
+import { WikiOutlineRail } from './wiki-outline'
+import { WikiPageStrip } from './wiki-page-strip'
 import { WikiTableBar } from './wiki-table-bar'
 
 const defaultSettings: RichTextEditor2Settings = {
@@ -29,14 +20,13 @@ const defaultSettings: RichTextEditor2Settings = {
 }
 
 /**
- * A wiki page: a rich text editor with `@` mentions, a heading outline, table controls and page settings (full width, small text, lock). Composes the `RichTextEditor` pattern with a COSS `AlertDialog` to confirm table removal. It never persists: `onSave` and the navbar belong to the consumer.
+ * A wiki page: a rich text editor with `@` mentions, a heading outline, table controls and a strip with the save state and the page settings (full width, small text, lock). Composes the `RichTextEditor` pattern with a COSS `AlertDialog` to confirm table removal. It never persists: `onSave` belongs to the consumer.
  */
 export function RichTextEditor2({
   className,
   defaultSettings: settingsProp,
   defaultValue,
   labels: labelsProp,
-  navbar,
   onSave,
   onSettingsChange,
   people = [],
@@ -97,32 +87,6 @@ export function RichTextEditor2({
     onSettingsChange?.(next)
   }
 
-  const status = onSave ? saveStatus : null
-  const outline = <WikiOutlinePopover labels={labels} />
-  const lockBadge = settings.locked ? <WikiLockBadge labels={labels} /> : null
-  const context: RichTextEditor2NavbarContext = {
-    lockBadge,
-    onSettingChange: handleSettingChange,
-    pageMenuItems: (
-      <WikiPageMenuItems
-        labels={labels}
-        onSettingChange={handleSettingChange}
-        settings={settings}
-      />
-    ),
-    saveStatus: status,
-    settings,
-    status:
-      status || lockBadge ? (
-        <WikiPageStatus
-          labels={labels}
-          lockBadge={lockBadge}
-          saveStatus={status}
-        />
-      ) : null,
-  }
-  const navbarNode = typeof navbar === 'function' ? navbar(context) : navbar
-
   return (
     <div
       className={cn('w-full', className)}
@@ -160,8 +124,12 @@ export function RichTextEditor2({
           slashMenuLabel={labels.slashMenu}
           toolbar={
             <>
-              {navbarNode}
-              <WikiPageStrip outline={outline} />
+              <WikiPageStrip
+                labels={labels}
+                onSettingChange={handleSettingChange}
+                saveStatus={onSave ? saveStatus : null}
+                settings={settings}
+              />
               <WikiTableBar labels={labels} />
             </>
           }

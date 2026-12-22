@@ -3,7 +3,6 @@ import type { Dashboard4Labels } from './types'
 
 export const defaultDashboard4Labels: Dashboard4Labels = {
   addModule: 'Adicionar módulo',
-  breadcrumb: 'Navegação estrutural',
   columnActions: 'Ações',
   columnModule: 'Módulo',
   columnProgress: 'Progresso',
@@ -16,7 +15,6 @@ export const defaultDashboard4Labels: Dashboard4Labels = {
   favorite: (module) => `Favoritar ${module}`,
   filter: 'Filtrar por status',
   indicators: 'Indicadores',
-  invite: 'Convidar',
   loading: 'Carregando módulos',
   modulesTitle: 'Módulos',
   nextPage: 'Próxima página',
@@ -32,7 +30,6 @@ export const defaultDashboard4Labels: Dashboard4Labels = {
   search: 'Buscar módulo',
   sortBy: (column) => `Ordenar por ${column}`,
   tasks: (done, total) => `${done}/${total} tarefas`,
-  team: 'Equipe',
   title: 'Rastreador de módulos',
   windowDays: (days) => `Janela de ${days} dias`,
 }

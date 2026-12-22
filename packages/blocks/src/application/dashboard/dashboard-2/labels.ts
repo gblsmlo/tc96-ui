@@ -2,7 +2,6 @@ import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import type { Dashboard2Labels } from './types'
 
 export const defaultDashboard2Labels: Dashboard2Labels = {
-  breadcrumb: 'Navegação estrutural',
   columnActions: 'Ações',
   columnCustomer: 'Cliente',
   columnOrder: 'Pedido',
