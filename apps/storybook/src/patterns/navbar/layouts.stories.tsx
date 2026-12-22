@@ -47,6 +47,7 @@ import {
 import { Button } from '@tc96/primitives/button'
 import { Calendar } from '@tc96/primitives/calendar'
 import { Group } from '@tc96/primitives/group'
+import { useIsMobile } from '@tc96/primitives/hooks/use-media-query'
 import { Input } from '@tc96/primitives/input'
 import {
   Menu,
@@ -485,44 +486,56 @@ export const PeriodAndSearchInSecondRow = meta.story({
   },
 })
 
-/** For a catalog: the category is one choice among a few, always in view. */
+/** For a catalog: the category is one choice among a few, always in view. On a phone it moves to the second row. */
 export const CategoriesAtCenter = meta.story({
-  render: () => (
-    <Navbar>
-      <NavbarStart>
-        <NavbarBrand
-          href="#inicio"
-          logo={<HexagonIcon className="size-5" weight="fill" />}
-          name="Orbit"
-        />
-      </NavbarStart>
-      <NavbarCenter>
-        <SegmentedControl
-          aria-label="Categorias"
-          render={<RadioGroupPrimitive defaultValue="all" />}
-          size="sm"
-        >
-          <SegmentedControlItem render={<RadioPrimitive.Root value="all" />}>
-            Todos
-          </SegmentedControlItem>
-          <SegmentedControlItem render={<RadioPrimitive.Root value="code" />}>
-            Código
-          </SegmentedControlItem>
-          <SegmentedControlItem render={<RadioPrimitive.Root value="data" />}>
-            Dados
-          </SegmentedControlItem>
-        </SegmentedControl>
-      </NavbarCenter>
-      <NavbarEnd>
-        <Button size="sm">
-          <RocketLaunchIcon aria-hidden="true" />
-          Implantar
-        </Button>
-        <NavbarNotifications notifications={notifications} />
-        <NavbarUserMenu user={user} />
-      </NavbarEnd>
-    </Navbar>
-  ),
+  render: function Categories() {
+    const isMobile = useIsMobile()
+    const [category, setCategory] = useState('all')
+    const categories = (
+      <SegmentedControl
+        aria-label="Categorias"
+        render={
+          <RadioGroupPrimitive
+            onValueChange={(value) => setCategory(String(value))}
+            value={category}
+          />
+        }
+        size="sm"
+      >
+        <SegmentedControlItem render={<RadioPrimitive.Root value="all" />}>
+          Todos
+        </SegmentedControlItem>
+        <SegmentedControlItem render={<RadioPrimitive.Root value="code" />}>
+          Código
+        </SegmentedControlItem>
+        <SegmentedControlItem render={<RadioPrimitive.Root value="data" />}>
+          Dados
+        </SegmentedControlItem>
+      </SegmentedControl>
+    )
+
+    return (
+      <Navbar>
+        <NavbarStart>
+          <NavbarBrand
+            href="#inicio"
+            logo={<HexagonIcon className="size-5" weight="fill" />}
+            name="Orbit"
+          />
+        </NavbarStart>
+        {isMobile ? null : <NavbarCenter>{categories}</NavbarCenter>}
+        <NavbarEnd>
+          <Button size="sm">
+            <RocketLaunchIcon aria-hidden="true" />
+            Implantar
+          </Button>
+          <NavbarNotifications notifications={notifications} />
+          <NavbarUserMenu user={user} />
+        </NavbarEnd>
+        {isMobile ? <NavbarRow>{categories}</NavbarRow> : null}
+      </Navbar>
+    )
+  },
 })
 
 /** For a repository: the brand and the path on one side, the branch or tag in use on the other. */
@@ -554,100 +567,123 @@ export const BranchSwitcherAtEnd = meta.story({
   ),
 })
 
-/** For an API console: the request is the main action, so its form takes the center. */
+/** For an API console: the request is the main action, so its form takes the center. On a phone it moves to the second row. */
 export const RequestFormAtCenter = meta.story({
-  render: () => (
-    <Navbar>
-      <NavbarStart>
-        <NavbarBrand
-          logo={<HexagonIcon className="size-5" weight="fill" />}
-          name="Orbit"
-        />
-        <Separator className="h-6" orientation="vertical" />
-        <NavbarSwitcher
-          groups={serviceOptions}
-          icon={<CubeIcon aria-hidden="true" />}
-          label="Serviço: Modelos"
-          value="models"
-        />
-      </NavbarStart>
-      <NavbarCenter align="end">
-        <form
-          aria-label="Requisição"
-          className="flex min-w-0 max-w-xl flex-1"
-          onSubmit={(event) => event.preventDefault()}
-        >
-          <Group className="w-full min-w-0">
-            <Select defaultValue="GET" items={methodOptions}>
-              <SelectTrigger
-                aria-label="Método HTTP"
-                className="w-28 min-w-0 shrink-0 font-mono"
-                size="sm"
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectPopup>
-                {methodOptions.map(({ label, value }) => (
-                  <SelectItem className="font-mono" key={value} value={value}>
-                    {label}
-                  </SelectItem>
-                ))}
-              </SelectPopup>
-            </Select>
-            <Input
-              aria-label="Caminho da requisição"
-              className="min-w-0 flex-1 font-mono"
-              defaultValue="/modelos/{id}"
+  render: function RequestForm() {
+    const isMobile = useIsMobile()
+    const [method, setMethod] = useState('GET')
+    const [path, setPath] = useState('/modelos/{id}')
+    const request = (
+      <form
+        aria-label="Requisição"
+        className="flex min-w-0 max-w-xl flex-1"
+        onSubmit={(event) => event.preventDefault()}
+      >
+        <Group className="w-full min-w-0">
+          <Select
+            items={methodOptions}
+            onValueChange={(value) => setMethod(value ?? 'GET')}
+            value={method}
+          >
+            <SelectTrigger
+              aria-label="Método HTTP"
+              className="w-28 min-w-0 shrink-0 font-mono"
               size="sm"
-              spellCheck={false}
-            />
-            <Button size="sm" type="submit">
-              Enviar
-            </Button>
-          </Group>
-        </form>
-      </NavbarCenter>
-      <NavbarEnd>
-        <NavbarUserMenu user={user} />
-      </NavbarEnd>
-    </Navbar>
-  ),
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectPopup>
+              {methodOptions.map(({ label, value }) => (
+                <SelectItem className="font-mono" key={value} value={value}>
+                  {label}
+                </SelectItem>
+              ))}
+            </SelectPopup>
+          </Select>
+          <Input
+            aria-label="Caminho da requisição"
+            className="min-w-0 flex-1 font-mono"
+            onChange={(event) => setPath(event.target.value)}
+            size="sm"
+            spellCheck={false}
+            value={path}
+          />
+          <Button size="sm" type="submit">
+            Enviar
+          </Button>
+        </Group>
+      </form>
+    )
+
+    return (
+      <Navbar>
+        <NavbarStart>
+          <NavbarBrand
+            logo={<HexagonIcon className="size-5" weight="fill" />}
+            name="Orbit"
+          />
+          <Separator className="h-6" orientation="vertical" />
+          <NavbarSwitcher
+            groups={serviceOptions}
+            icon={<CubeIcon aria-hidden="true" />}
+            label="Serviço: Modelos"
+            value="models"
+          />
+        </NavbarStart>
+        {isMobile ? null : <NavbarCenter align="end">{request}</NavbarCenter>}
+        <NavbarEnd>
+          <NavbarUserMenu user={user} />
+        </NavbarEnd>
+        {isMobile ? <NavbarRow>{request}</NavbarRow> : null}
+      </Navbar>
+    )
+  },
 })
 
-/** For a product with a few sections: the tabs change the section without leaving the page. */
+/** For a product with a few sections: the tabs change the section without leaving the page. On a phone they move to the second row. */
 export const TabsAtCenter = meta.story({
-  render: () => (
-    <Navbar>
-      <NavbarStart>
-        <NavbarBrand
-          logo={<HexagonIcon className="size-5" weight="fill" />}
-          name="Orbit"
-        />
-        <Badge className="hidden sm:inline-flex" variant="outline">
-          v2.4.0
-        </Badge>
-      </NavbarStart>
-      <NavbarCenter>
-        <Tabs defaultValue="tokens">
-          <TabsList aria-label="Seções" size="sm">
-            <TabsTab value="patterns">Padrões</TabsTab>
-            <TabsTab value="tokens">Tokens</TabsTab>
-            <TabsTab value="icons">Ícones</TabsTab>
-          </TabsList>
-        </Tabs>
-      </NavbarCenter>
-      <NavbarEnd>
-        <NavbarSwitcher
-          groups={sourceOptions}
-          icon={<ArrowsClockwiseIcon aria-hidden="true" />}
-          label="Fonte de sincronização: Variáveis do Figma"
-          value="figma"
-          variant="outline"
-        />
-        <NavbarUserMenu user={user} />
-      </NavbarEnd>
-    </Navbar>
-  ),
+  render: function SectionTabs() {
+    const isMobile = useIsMobile()
+    const [section, setSection] = useState('tokens')
+    const sections = (
+      <Tabs
+        onValueChange={(value) => setSection(String(value))}
+        value={section}
+      >
+        <TabsList aria-label="Seções" size="sm">
+          <TabsTab value="patterns">Padrões</TabsTab>
+          <TabsTab value="tokens">Tokens</TabsTab>
+          <TabsTab value="icons">Ícones</TabsTab>
+        </TabsList>
+      </Tabs>
+    )
+
+    return (
+      <Navbar>
+        <NavbarStart>
+          <NavbarBrand
+            logo={<HexagonIcon className="size-5" weight="fill" />}
+            name="Orbit"
+          />
+          <Badge className="hidden sm:inline-flex" variant="outline">
+            v2.4.0
+          </Badge>
+        </NavbarStart>
+        {isMobile ? null : <NavbarCenter>{sections}</NavbarCenter>}
+        <NavbarEnd>
+          <NavbarSwitcher
+            groups={sourceOptions}
+            icon={<ArrowsClockwiseIcon aria-hidden="true" />}
+            label="Fonte de sincronização: Variáveis do Figma"
+            value="figma"
+            variant="outline"
+          />
+          <NavbarUserMenu user={user} />
+        </NavbarEnd>
+        {isMobile ? <NavbarRow>{sections}</NavbarRow> : null}
+      </Navbar>
+    )
+  },
 })
 
 /** For a public site: the menu of links beside the brand and one call to action. On a phone the links open from the button at the end. */
