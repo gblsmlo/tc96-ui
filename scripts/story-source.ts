@@ -137,6 +137,12 @@ export function indexStatements(source: ts.SourceFile) {
         for (const name of bindingNames(declaration.name)) {
           declarations.set(name, statement)
         }
+        if (
+          declaration.initializer &&
+          factoryCall(declaration.initializer, 'meta')
+        ) {
+          meta = statement
+        }
       }
     } else if (
       (ts.isFunctionDeclaration(statement) ||
@@ -311,11 +317,30 @@ export function unwrap(node: ts.Expression): ts.Expression {
   return node
 }
 
+function factoryCall(expression: ts.Expression, factory: 'meta' | 'story') {
+  const call = unwrap(expression)
+  return ts.isCallExpression(call) &&
+    ts.isPropertyAccessExpression(call.expression) &&
+    call.expression.name.text === factory
+    ? call
+    : undefined
+}
+
+/** The object of a meta or a story: the literal of CSF 3, or the argument of `preview.meta()` and `meta.story()` of CSF 4. */
+function csfObject(expression: ts.Expression) {
+  const call =
+    factoryCall(expression, 'meta') ?? factoryCall(expression, 'story')
+  if (call && call.arguments.length === 0) {
+    return ts.factory.createObjectLiteralExpression()
+  }
+  const value = unwrap(call?.arguments[0] ?? expression)
+  return ts.isObjectLiteralExpression(value) ? value : undefined
+}
+
 export function objectOf(statement: ts.Statement) {
   if (!ts.isVariableStatement(statement)) return undefined
   const initializer = statement.declarationList.declarations[0]?.initializer
-  const value = initializer && unwrap(initializer)
-  return value && ts.isObjectLiteralExpression(value) ? value : undefined
+  return initializer && csfObject(initializer)
 }
 
 function storyObjects(
@@ -333,7 +358,8 @@ function storyObjects(
   if (ts.isVariableStatement(statement)) {
     const initializer = statement.declarationList.declarations[0]?.initializer
     const value = initializer && unwrap(initializer)
-    if (value && ts.isObjectLiteralExpression(value)) objects.add(value)
+    const object = initializer && csfObject(initializer)
+    if (object) objects.add(object)
     if (
       value &&
       (ts.isArrowFunction(value) || ts.isFunctionExpression(value))
@@ -408,8 +434,18 @@ export function metaObjectOf(
   meta: ts.Statement,
   declarations: Map<string, ts.Statement>,
 ) {
-  if (!ts.isExportAssignment(meta)) return undefined
-  return resolveObject(meta.expression, declarations)
+  return ts.isExportAssignment(meta)
+    ? resolveObject(meta.expression, declarations)
+    : objectOf(meta)
+}
+
+export function metaNameOf(meta: ts.Statement) {
+  if (ts.isExportAssignment(meta)) {
+    return ts.isIdentifier(meta.expression) ? meta.expression.text : undefined
+  }
+  const name =
+    ts.isVariableStatement(meta) && meta.declarationList.declarations[0]?.name
+  return name && ts.isIdentifier(name) ? name.text : undefined
 }
 
 async function main(argv: string[]) {

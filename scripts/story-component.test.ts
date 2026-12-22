@@ -319,3 +319,26 @@ test('spreads the rest of destructured args as props', () => {
   expect(code).not.toContain('args')
   expect(code).not.toContain('storybook')
 })
+
+const factoryStories = `import { Button } from '@tc96/primitives/button'
+import { fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
+
+const meta = preview.type<{ args: { note?: string } }>().meta({
+  args: { children: 'Save', onClick: fn() },
+  component: Button,
+  title: 'UI/Button',
+})
+
+export const Default = meta.story()
+
+export const Outline = meta.story({ args: { variant: 'outline' } })
+`
+
+test('reads the stories of CSF 4 like those of CSF 3', () => {
+  const [base, outline] = storySnippets(factoryStories, ['Default', 'Outline'])
+
+  expect(base).toContain('<Button onClick={() => {}}>Save</Button>')
+  expect(outline).toContain('variant="outline"')
+  expect(`${base}${outline}`).not.toContain('preview')
+})

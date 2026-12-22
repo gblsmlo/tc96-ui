@@ -10,6 +10,8 @@ import {
   indexStatements,
   isMemberName,
   isStoryExport,
+  metaNameOf,
+  metaObjectOf,
   objectOf,
   parseTsx,
   printImports,
@@ -50,14 +52,8 @@ export function storyComponent(
   const story = declarations.get(exportName)
   if (!story) throw new Error(`export not found: ${exportName}`)
 
-  const metaObject =
-    meta && ts.isExportAssignment(meta)
-      ? resolveLocalObject(meta.expression)
-      : undefined
-  const metaName =
-    meta && ts.isExportAssignment(meta) && ts.isIdentifier(meta.expression)
-      ? meta.expression.text
-      : undefined
+  const metaObject = meta && metaObjectOf(meta, declarations)
+  const metaName = meta && metaNameOf(meta)
 
   function resolveLocalObject(expression: ts.Expression) {
     const value = unwrap(expression)

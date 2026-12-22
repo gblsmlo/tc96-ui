@@ -1,4 +1,6 @@
-import type { Preview } from '@storybook/react-vite'
+import addonA11y from '@storybook/addon-a11y'
+import addonDocs from '@storybook/addon-docs'
+import { definePreview } from '@storybook/react-vite'
 import { setupWorker } from 'msw/browser'
 import { mswLoader } from 'msw-storybook-addon/csf3'
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
@@ -67,11 +69,12 @@ for (const event of [SET_GLOBALS, GLOBALS_UPDATED])
 
 const mockedNetwork = mswLoader(async () => {
   const worker = setupWorker()
-  await worker.start({ onUnhandledRequest: 'bypass', quiet: true })
+  await worker.start({ onUnhandledFrame: 'bypass', quiet: true })
   return worker
 })
 
-const preview: Preview = {
+export default definePreview({
+  addons: [addonDocs(), addonA11y()],
   decorators: [
     (Story, context) => {
       applyGlobals(context.globals)
@@ -133,6 +136,4 @@ const preview: Preview = {
     layout: 'centered',
   },
   tags: ['autodocs', 'test'],
-}
-
-export default preview
+})

@@ -21,7 +21,7 @@ export function storySourcePlugin(): Plugin {
       const snippets = storySnippets(code, names as string[], file, read)
       const assignments = names.map(
         (name, index) =>
-          `${name}.parameters = { ...${name}.parameters, docs: { ...${name}.parameters?.docs, source: { ...${name}.parameters?.docs?.source, code: ${JSON.stringify(snippets[index])} } } }`,
+          `{ const story = ${name}.input ?? ${name}; story.parameters = { ...story.parameters, docs: { ...story.parameters?.docs, source: { ...story.parameters?.docs?.source, code: ${JSON.stringify(snippets[index])} } } } }`,
       )
       return { code: `${code}\n${assignments.join('\n')}\n`, map: null }
     },
