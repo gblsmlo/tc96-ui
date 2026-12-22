@@ -36,13 +36,13 @@ Install the tc96 block `login-1` in this project and mount it on the `/login` ro
 1. Find the root `components.json`. If it is missing and the repo has `packages/utils` (`@tc96/utils`), run `npx @tc96/cli init` and show me what it wrote. Check that the `blocks` alias resolves, through the exports of the workspace package that owns it or through the root `tsconfig.json` `paths`. If it does not, show me the change and wait for my approval.
 2. Preview first:
    npx @tc96/cli add login-1 --dry-run
-   If it lists files that already exist or a destination I did not expect, stop and ask me. If it stops with "do not type-check against your components", report the diagnostics and wait; do not add `--force`.
+   If it says the name was replaced, show me the new names and wait. If it lists files that already exist or a destination I did not expect, stop and ask me. If it stops with "do not type-check against your components", report the diagnostics and wait; do not add `--force`.
 3. Install:
    npx @tc96/cli add login-1 --yes
    Never pass `--overwrite`.
 4. Import the block from its own folder (`import { Login1 } from '@tc96/blocks/auth/login/login-1'`). The CLI rewrites the block's ui and patterns imports to `@tc96/ui/web` and adds `@tc96/ui` to the package that holds the blocks; run the package manager's install if it did not.
 5. The block is controlled. Pass the data and state through its props and handle its callbacks in my app; do not add fetching, persistence or a session inside the block. Read its props type before wiring it.
-6. A block is mine to edit: change its texts through `labels` first, and edit the file only when a prop does not cover the change.
+6. A block is mine to edit, in this order: its props (the texts are in `labels`), then its definition or schema file, and the component only when neither covers the change.
 7. If the block is a flow editor (`flow-1` to `flow-4`), add `@import '@xyflow/react/dist/base.css';` to my global CSS once.
 8. Run the typecheck and lint scripts of the workspace that received the files, and report what was installed, where, and any errors.
 ````

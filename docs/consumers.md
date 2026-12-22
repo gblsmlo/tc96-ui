@@ -128,7 +128,7 @@ import { Card1 } from '@tc96/blocks/card/card-1'
 | Chat | `chat-1` | 1 |
 | Data | One block per domain: `calendar-1`, `documents-1`, `documents-2`, `inbox-1`, `inventory-1`, `marketing-1`, `projects`, `team-1`. One block per kind of record: `crm-1` (people), `crm-2` (companies), `crm-3` (leads); `finance-1` (entries), `finance-2` (receivables), `finance-3` (statement), `finance-4` (payments), `finance-5` (client money); `legal-1` (matters), `legal-2` (deadlines), `legal-3` (publications), `legal-4` (court monitoring), `legal-5` (contracts), `legal-6` (fees), `legal-7` (clients); `revenue-1` (renewals), `revenue-2` (regions); `support-1` (tickets), `support-2` (routing rules); `tasks-1` (flat list), `tasks-2` (with sub-tasks) | 29 |
 
-The numbers are those of the current version; `tc96 --help` lists the items of the one you run.
+The numbers are those of the current version; `tc96 --help` lists the items of the one you run. Looking for an older name? See [Block names that changed](./migrate-to-package.md#10-block-names-that-changed).
 
 The frame of the app is not a block: build it with the `app-shell` and `navbar` patterns of `@tc96/ui`, as in the `Patterns/App Shell` and `Patterns/Navbar/Layouts` stories.
 
