@@ -8,8 +8,9 @@ The ui components and the patterns are no longer copied into your repository. Th
 - [4. Delete the copies](#4-delete-the-copies)
 - [5. Customized files](#5-customized-files)
 - [6. Renames](#6-renames)
-- [7. Blocks already installed](#7-blocks-already-installed)
-- [8. components.json](#8-componentsjson)
+- [7. Sizes and spacing](#7-sizes-and-spacing)
+- [8. Blocks already installed](#8-blocks-already-installed)
+- [9. components.json](#9-componentsjson)
 - [Checklist](#checklist)
 
 For the package entries and the styles, see the [`@tc96/ui` README](../packages/ui/README.md).
@@ -105,7 +106,30 @@ There is no override of a package component. If you edited a copied file:
 
 The ui item `calendar` is the date picker primitive and has not changed.
 
-## 7. Blocks already installed
+## 7. Sizes and spacing
+
+From `@tc96/ui` 0.4.0, size and inner space are props. The copies you had used classes or the `xs` size:
+
+| Before | Now |
+| --- | --- |
+| `<Button size="xs">` | `<Button size="sm">` |
+| `<Button size="icon-xs">` | `<Button size="icon-sm">` |
+| `<IconFrame size="xs">` | `<IconFrame size="sm">` |
+| `<PersonProperty avatarSize="xs">` | `<PersonProperty avatarSize="sm">` |
+| `<Avatar className="size-6">` | `<Avatar size="sm">` |
+| `<Avatar className="size-8">` | `<Avatar>` |
+| `<Avatar className="size-10">` | `<Avatar size="lg">` |
+| `<Avatar className="size-12">` | `<Avatar size="xl">` |
+| `<CardPanel className="p-4">` | `<Card density="compact">` |
+| `<CardPanel className="p-5">` | `<Card density="medium">` |
+| `<Button variant="link" className="px-0">` | `<Button variant="link">` |
+
+- `size` on `AvatarGroup` sets every avatar inside it that has no `size` of its own.
+- `density` goes on the `Card` and changes its header, panel and footer together.
+- Two `link` buttons side by side need a `gap`: the padding that kept them apart is gone.
+- `Text size="xs"` and the `text-xs` class have not changed.
+
+## 8. Blocks already installed
 
 Blocks still live in your repository. A block installed by an older version imports the copied layers through your aliases. Either:
 
@@ -114,7 +138,7 @@ Blocks still live in your repository. A block installed by an older version impo
 
 A fresh `tc96 add <block>` also adds `@tc96/ui` to the dependencies of the package that holds your blocks, unless it already declares it.
 
-## 8. components.json
+## 9. components.json
 
 Point `ui`, `components` and `patterns` at the package. `tc96 init` writes this for a new repository; an existing file is kept, so edit it yourself:
 
@@ -140,4 +164,5 @@ Point `ui`, `components` and `patterns` at the package. `tc96 init` writes this 
 - [ ] the copied folders, `patterns/index.ts` and the `ASSEMBLY.md` files are deleted
 - [ ] the stylesheet imports `theme.css` and `tokens.css` (or `styles.css`), with no `@source` for the old folders
 - [ ] `components.json` points `ui`, `components` and `patterns` at `@tc96/ui/web`
+- [ ] no `xs` size is left on `Button`, `IconFrame` or `PersonProperty`, and no `Avatar` is sized by class
 - [ ] the typecheck passes

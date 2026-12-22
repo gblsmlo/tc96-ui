@@ -1,6 +1,6 @@
 # Refatoração dos primitivos para a v0.4.0: plano
 
-- **Status:** em andamento, iniciado pelo dono em 2026-12-21. Fases 0 e 1 feitas; fase 2 fora do plano (#918); fase 3 em andamento.
+- **Status:** em andamento, iniciado pelo dono em 2026-12-21. Fases 0, 1, 3 e 4 na `main` (#915, #916, #917, #922 a #925); fase 2 fora do plano (#918); fase 5 em andamento.
 - **Date:** 2026-12-21
 - **Origin:** pedido do dono em 2026-12-21: auditar e refatorar os primitivos para fechar a v0.4.0, seguir as foundations, evitar sobrescrever CSS e tirar o tamanho `xs` do design system.
 - **Base:** `main` em `c5a34b20`.
@@ -58,7 +58,7 @@ Um PR por fase; a fase 1 tem dois (Avatar, depois `xs`) e a fase 4 tem um por pr
 | 1. Avatar com `size` e fim do `xs` | prop `size` no Avatar e no AvatarGroup, consumidores migrados; depois `xs` vira `sm` nos componentes | 0 |
 | 2. Tokens que faltam | fora do plano: análise futura na #918 | |
 | 3. Limpeza por família | A9 a A12 | 1 |
-| 4. Fim das sobrescritas | espaço no Card, forma redonda no Button; consumidores migrados | 3 |
+| 4. Fim das sobrescritas | `density` no Card, `link` sem espaço lateral, chat e inbox no formato do Button | 3 |
 | 5. Fechamento da v0.4.0 | changeset, guia de migração, API pública, gate completo no CI | 4 |
 
 ### Fase 1a: Avatar com `size`
@@ -141,10 +141,11 @@ O dono decidiu em 2026-12-21 não criar os tokens agora. A análise de A7 e A8 e
 
 | Tarefa | Primitivo ganha | Consumidores |
 |---|---|---|
-| 4.1 Card | uma opção de espaço que dá os 20px do `p-5` a todas as partes | os `CardPanel`, `CardHeader` e `CardFooter` com padding próprio |
-| 4.2 Button | forma redonda; `link` sem espaço lateral | 7 usos redondos e 3 `px-0` |
+| 4.1 Card | `density`: `compact` 16px, `medium` 20px, `comfortable` 24px (padrão), com os nomes da Collection | os `CardPanel`, `CardHeader` e `CardFooter` com padding próprio |
+| 4.2 Button | nenhuma prop nova; `link` sem espaço lateral | 3 `px-0`; os 7 botões redondos do chat e do inbox voltam ao formato do Button |
 
-- São props novas na API pública: o orquestrador traz a assinatura de cada uma para o dono antes de o executor começar.
+- Decisões do dono em 2026-12-22: o Button mantém a API do coss, sem `shape`; o IconFrame fica como está, com `shape` e as variantes `color` e `plain`.
+- Ficam com a classe, por não ter passo equivalente: sugestões do assistente (quebram linha), `flowRunCardBodyClassName` (`p-3`), as partes do Kanban card, o rodapé do card-8, dos cards de documentos e do esqueleto da Gallery, e o `py-5` do relógio mundial.
 - As demais sobrescritas são classificadas uma a uma na revisão: sai, vira prop ou fica com o motivo registrado aqui.
 - Não será criado um check de sobrescrita: ele foi removido em `5313740a`. A contagem é refeita pelo auditor.
 - Cada prop nova ganha story, pela skill de stories.
@@ -154,7 +155,7 @@ O dono decidiu em 2026-12-21 não criar os tokens agora. A análise de A7 e A8 e
 - Changeset com as quebras (`xs` e `icon-xs` do Button, `xs` do IconFrame e do PersonAvatar, tamanho do Avatar por classe) e uma tabela de troca em `docs/migrate-to-package.md`.
 - `public-api:check`; gravar a baseline só com o aprovo do dono.
 - `ui:build`, `ui:pack:check` e `test:consumer:package`; gate completo no CI.
-- Versão: `packages/ui` está em `0.0.0`, e o changeset atual levaria a `0.1.0`, não a `0.4.0`. A tag `v0.4.0` já existe. O plano assume `@tc96/ui` em `0.4.0`, fixada à mão nesta fase, com a tag `@tc96/ui@0.4.0`.
+- Versão: `@tc96/ui` sai em `0.4.0`, a primeira publicada. O changeset sozinho daria `0.1.0`, porque o pacote estava em `0.0.0`. A tag `v0.4.0` já existe e é do CLI; a do pacote é `@tc96/ui@0.4.0`.
 - Publicar é passo manual do dono.
 
 ## Critério de aprovação de cada tarefa
