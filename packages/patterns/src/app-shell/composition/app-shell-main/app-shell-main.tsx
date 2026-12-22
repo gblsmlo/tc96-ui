@@ -1,18 +1,11 @@
 'use client'
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@tc96/primitives/breadcrumb'
 import { Separator } from '@tc96/primitives/separator'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { SidebarInset, SidebarTrigger } from '@tc96/primitives/sidebar'
 import { cn } from '@tc96/utils'
-import { Fragment, type ReactElement, type ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
+import { HeaderBreadcrumb } from '../../../header-shared/components/header-breadcrumb'
 import type { ShellBreadcrumbItem } from '../../core'
 import { useAppShellContext } from '../../store/app-shell-context'
 
@@ -26,44 +19,6 @@ export function AppShellMain({
   children,
 }: Readonly<AppShellMainProps>): ReactElement {
   return <SidebarInset className="min-h-0 min-w-0">{children}</SidebarInset>
-}
-
-interface ShellBreadcrumbProps {
-  items: ShellBreadcrumbItem[]
-}
-
-function ShellBreadcrumb({
-  items,
-}: Readonly<ShellBreadcrumbProps>): ReactElement {
-  const { labels, renderLink } = useAppShellContext('AppShellMainHeader')
-
-  return (
-    <Breadcrumb aria-label={labels.breadcrumb}>
-      <BreadcrumbList>
-        {items.map((item, index) => {
-          const current = index === items.length - 1
-          return (
-            <Fragment key={`${index}-${item.label}`}>
-              <BreadcrumbItem
-                className={current ? undefined : 'hidden md:inline-flex'}
-              >
-                {current ? <BreadcrumbPage>{item.label}</BreadcrumbPage> : null}
-                {!current && item.href ? (
-                  <BreadcrumbLink render={renderLink(item.href)}>
-                    {item.label}
-                  </BreadcrumbLink>
-                ) : null}
-                {!current && !item.href ? item.label : null}
-              </BreadcrumbItem>
-              {current ? null : (
-                <BreadcrumbSeparator className="hidden md:inline-flex" />
-              )}
-            </Fragment>
-          )
-        })}
-      </BreadcrumbList>
-    </Breadcrumb>
-  )
 }
 
 export interface AppShellMainHeaderProps {
@@ -80,7 +35,7 @@ export function AppShellMainHeader({
   breadcrumbs,
   children,
 }: Readonly<AppShellMainHeaderProps>): ReactElement {
-  const { labels } = useAppShellContext('AppShellMainHeader')
+  const { labels, renderLink } = useAppShellContext('AppShellMainHeader')
 
   return (
     <header
@@ -91,7 +46,11 @@ export function AppShellMainHeader({
       {breadcrumbs?.length ? (
         <>
           <Separator className="me-2 h-4" orientation="vertical" />
-          <ShellBreadcrumb items={breadcrumbs} />
+          <HeaderBreadcrumb
+            items={breadcrumbs}
+            label={labels.breadcrumb}
+            renderLink={renderLink}
+          />
         </>
       ) : null}
       {children ? (
