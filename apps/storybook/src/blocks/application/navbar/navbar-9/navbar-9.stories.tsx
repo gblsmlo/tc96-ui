@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Navbar9 } from '@tc96/blocks/application/navbar/navbar-9'
 import { fn } from 'storybook/test'
+import preview from '../../../../../.storybook/preview'
 import { branches, path } from '../fixtures/navbar-9.ts'
 
-const meta = {
+const meta = preview.meta({
   args: {
     branch: 'main',
     branches,
@@ -15,13 +15,8 @@ const meta = {
   },
   component: Navbar9,
   parameters: { layout: 'fullscreen' },
+  tags: ['!autodocs'],
   title: 'Blocks/Application/Navbar/Navbar9',
-} satisfies Meta<typeof Navbar9>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
-  name: 'Navbar9',
-}
+export const Default = meta.story({ name: 'Navbar9' })

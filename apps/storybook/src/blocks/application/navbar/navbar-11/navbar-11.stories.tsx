@@ -1,9 +1,9 @@
 import { PaletteIcon } from '@phosphor-icons/react'
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Navbar11 } from '@tc96/blocks/application/navbar/navbar-11'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { MenuItem } from '@tc96/primitives/menu'
 import { fn } from 'storybook/test'
+import preview from '../../../../../.storybook/preview'
 import {
   brandName,
   sections,
@@ -13,7 +13,7 @@ import {
   version,
 } from '../fixtures/navbar-11.ts'
 
-const meta = {
+const meta = preview.meta({
   args: {
     logo: (
       <IconFrame shape="rounded" size="sm">
@@ -40,13 +40,8 @@ const meta = {
   },
   component: Navbar11,
   parameters: { layout: 'fullscreen' },
+  tags: ['!autodocs'],
   title: 'Blocks/Application/Navbar/Navbar11',
-} satisfies Meta<typeof Navbar11>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
-  name: 'Navbar11',
-}
+export const Default = meta.story({ name: 'Navbar11' })
