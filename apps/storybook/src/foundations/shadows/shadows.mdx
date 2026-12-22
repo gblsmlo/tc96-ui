@@ -1,0 +1,25 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as ShadowsStories from './shadows.stories.tsx'
+
+<Meta of={ShadowsStories} name="Doc" />
+
+# Shadows
+
+A shadow says how high an element floats above what is under it. tc96-ui uses a scale of four levels: the higher the level, the farther the element seems from the page. Which level each component uses is on [Surfaces](?path=/docs/foundations-surfaces--doc).
+
+## Example
+
+The same card shape once per level, so only the shadow changes between them. The test of this story checks that every level draws a shadow and that no two levels are the same.
+
+<Canvas of={ShadowsStories.Example} />
+
+## Scale
+
+| Class | Value | Used for |
+| --- | --- | --- |
+| shadow-xs | 0 1px 2px 0 rgb(0 0 0 / 0.05) | Fields and controls, barely lifted |
+| shadow-sm | 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1) | Cards resting on the page |
+| shadow-md | 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) | Raised elements: a dragged item, a sticky bar |
+| shadow-lg | 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1) | Overlays: menus, popovers, dialogs |
+
+The scale is Tailwind's. Tailwind writes these values into each class at build time, so they are the same black in every theme and mode, and redefining shadow-xs in a theme has no effect. A theme changes how a component floats through the shadow token of its surface, not through this scale.

@@ -1,0 +1,41 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as LayersStories from './layers.stories.tsx'
+
+<Meta of={LayersStories} name="Doc" />
+
+# Layers
+
+A layer is how high an element sits above the page, its z-index. tc96-ui has two layers above everything a component draws, each with one token. A theme never changes them.
+
+## Example
+
+Three cards stacked in the order the interface stacks them: the page content, an overlay above it, and a toast above both. The test of this story checks that each class resolves to its token value.
+
+<Canvas of={LayersStories.Example} />
+
+## Scale
+
+| Class | Value | Used for |
+| --- | --- | --- |
+| z-overlay | 50 | Everything that opens in a portal: dialog, alert dialog, sheet, drawer, popover, menu, select, combobox, tooltip, preview card, command |
+| z-toast | 60 | Toasts, which stay above an open dialog |
+
+```tsx
+<Dialog.Backdrop className="fixed inset-0 z-overlay" />
+```
+
+## One layer for every overlay
+
+Dialogs, menus and tooltips share one value. Base UI stacks portals in the order they open, so a popover opened inside a dialog lands above it. Giving each overlay its own value would hide that popover behind the dialog.
+
+## Inside a component
+
+Stacking inside one component, such as a sticky header above its rows or a resize handle above a cell, uses plain values from 0 to 40. Those values never leave the component, so they are not tokens. A value from 50 up, or an arbitrary one, fails the motion check.
+
+## Exceptions
+
+Recorded with their reason in scripts/motion-exceptions.json:
+
+- The toast orders its own items by position, inside a viewport that already sits on z-toast.
+- The data table body header sits at 9, below the table header and footer at 10.
+- The chat reply preview sits at 50 inside the conversation, above its own backdrop.

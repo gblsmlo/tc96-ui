@@ -1,0 +1,74 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as MotionStories from './motion.stories.tsx'
+
+<Meta of={MotionStories} name="Doc" />
+
+# Motion
+
+Motion is how an element changes over time: how long the change takes and how its speed varies on the way. tc96-ui has one scale of four durations and four easings. They are fixed tokens: every preset and both modes share them, so a theme never changes how the interface moves.
+
+## Principles
+
+Motion communicates; it does not decorate. Every animation serves one of four purposes, and an animation that serves none is removed.
+
+| Purpose | What it does | In tc96-ui |
+| --- | --- | --- |
+| Feedback | Confirms that an action happened | Hover, press, a chat reaction |
+| Orientation | Shows where an element comes from and where it goes | A sheet or drawer sliding in, a popover growing from its trigger |
+| Focus | Draws the eye to an important change | A toast, a field error |
+| Continuity | Keeps the context while something changes | An accordion opening, the sidebar resizing, a progress value |
+
+## Example
+
+Press Move: each bar travels the same distance. The first group shows how long each duration takes on the same easing; the second shows how each easing spreads its speed over the same duration. The test of this story checks that every class reads its token and that the reduced motion rule zeroes every duration.
+
+<Canvas of={MotionStories.Example} />
+
+## Durations
+
+A duration is how long a change takes. Pick the shortest one that still shows the change; a larger element or a longer path takes the next step, never a value between two steps.
+
+| Class | Value | Range | Used for |
+| --- | --- | --- | --- |
+| duration-fast | 150ms | 100–150ms, micro-feedback | Hover, press, focus, scroll area |
+| duration-normal | 250ms | 200–300ms, small transitions | Toggle, switch, tabs, menu, accordion, toast |
+| duration-medium | 400ms | 300–500ms, medium transitions | Dialog, alert dialog, sheet, drawer, sidebar |
+| duration-slow | 600ms | 500ms and up, choreographed | Progress, meter and gauge values |
+
+A transition with no duration class takes duration-fast.
+
+## Easings
+
+An easing is how the speed varies during the change. Something entering slows down as it arrives; something leaving speeds up as it goes.
+
+| Class | Value | Used for |
+| --- | --- | --- |
+| ease-out | cubic-bezier(0.16, 1, 0.3, 1) | Everything that enters |
+| ease-in | cubic-bezier(0.55, 0, 1, 0.45) | Everything that leaves |
+| ease-in-out | cubic-bezier(0.65, 0, 0.35, 1) | Moving between two states: accordion, tabs, sidebar |
+| ease-spring | cubic-bezier(0.34, 1.56, 0.64, 1) | Playful feedback only, never an overlay |
+
+A transition with no easing class takes ease-in-out. Linear stays only for continuous motion, such as a spinner.
+
+## Open and close
+
+Base UI marks an opening element with data-starting-style and a closing one with data-ending-style. An overlay opens with ease-out and closes with ease-in, on the duration of its row above:
+
+```tsx
+<Dialog.Popup
+  className="transition-[opacity,scale] duration-medium ease-out data-ending-style:ease-in
+    data-starting-style:scale-95 data-starting-style:opacity-0
+    data-ending-style:scale-95 data-ending-style:opacity-0"
+/>
+```
+
+## Reduced motion
+
+When the system asks for reduced motion, one global rule sets every duration to zero. Elements still appear, disappear and change color, at once and without travel. A component needs no motion-reduce class of its own.
+
+## Exceptions
+
+A value outside these tokens fails the motion check unless it is recorded with its reason in scripts/motion-exceptions.json.
+
+- The drawer derives its duration from the strength of the swipe.
+- The toast keeps its own success and error keyframes.

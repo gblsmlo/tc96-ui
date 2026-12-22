@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
-import { resolvedStyle } from './theme-shapes.tsx'
+import { resolvedStyle } from '../shared/theme-shapes.tsx'
 
 const meta = {
   parameters: { layout: 'padded' },
