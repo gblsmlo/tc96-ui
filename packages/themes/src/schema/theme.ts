@@ -3,7 +3,7 @@ import type {
   colorGroups,
   surfaceShadows,
   TypographyToken,
-} from './tokens'
+} from '@tc96/tokens'
 
 type Group<G extends ColorGroup> = Record<
   (typeof colorGroups)[G][number],
@@ -28,6 +28,7 @@ export type ThemeColors = {
   chart: Group<'chart'> & Shadow<'chart'>
   sidebar: Group<'sidebar'> & Shadow<'sidebar'>
   status?: Partial<Group<'status'>>
+  component?: Partial<Group<'component'>>
 }
 
 export type ThemeTypography = Partial<Record<TypographyToken, string>>

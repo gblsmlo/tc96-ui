@@ -21,6 +21,7 @@
     "@tc96/patterns": "workspace:*",
     "@tc96/primitives": "workspace:*",
     "@tc96/themes": "workspace:*",
+    "@tc96/tokens": "workspace:*",
     "@tc96/utils": "workspace:*",
     "@thesvg/icons": "3.4.1",
     "@phosphor-icons/react": "2.1.10",

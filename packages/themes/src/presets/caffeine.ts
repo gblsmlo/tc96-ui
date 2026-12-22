@@ -67,7 +67,7 @@ export const caffeine = {
       'sidebar-border': 'oklch(0.9401 0 0)',
       'sidebar-ring': 'oklch(0.7731 0 0)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -125,7 +125,7 @@ export const caffeine = {
       'sidebar-border': 'oklch(0.2739 0.0055 286.0326)',
       'sidebar-ring': 'oklch(0.8711 0.0055 286.286)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

@@ -65,7 +65,7 @@ export const boldTech = {
       'sidebar-border': 'oklch(0.9299 0.0334 272.7879)',
       'sidebar-ring': 'oklch(0.6056 0.2189 292.7172)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -123,7 +123,7 @@ export const boldTech = {
       'sidebar-border': 'oklch(0.2827 0.1351 291.0894)',
       'sidebar-ring': 'oklch(0.6056 0.2189 292.7172)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

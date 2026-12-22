@@ -66,7 +66,7 @@ export const notebook = {
       'sidebar-border': 'oklch(0.8078 0 0)',
       'sidebar-ring': 'oklch(0.7058 0 0)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -124,7 +124,7 @@ export const notebook = {
       'sidebar-border': 'oklch(0.4276 0 0)',
       'sidebar-ring': 'oklch(0.8078 0 0)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

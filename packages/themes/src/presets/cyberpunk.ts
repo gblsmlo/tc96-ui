@@ -68,7 +68,7 @@ export const cyberpunk = {
       'sidebar-border': 'oklch(0.9205 0.0086 225.0878)',
       'sidebar-ring': 'oklch(0.6726 0.2904 341.4084)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const cyberpunk = {
       'sidebar-border': 'oklch(0.3279 0.0832 280.789)',
       'sidebar-ring': 'oklch(0.6726 0.2904 341.4084)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

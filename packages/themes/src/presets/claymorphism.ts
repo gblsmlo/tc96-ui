@@ -68,7 +68,7 @@ export const claymorphism = {
       'sidebar-border': 'oklch(0.8687 0.0043 56.366)',
       'sidebar-ring': 'oklch(0.5854 0.2041 277.1173)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const claymorphism = {
       'sidebar-border': 'oklch(0.3359 0.0077 59.4197)',
       'sidebar-ring': 'oklch(0.6801 0.1583 276.9349)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

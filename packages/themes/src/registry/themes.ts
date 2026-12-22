@@ -1,7 +1,7 @@
 import type { ThemePreset, ThemeSource } from '../schema/theme'
 import { presetCss, presetFontsHref } from './css'
 import { resolvePreset } from './resolve'
-import { tailwindThemeCss } from './tailwind'
+import { tailwindThemeCss } from '@tc96/tokens'
 
 export type ThemeRegistryItem = {
   name: string

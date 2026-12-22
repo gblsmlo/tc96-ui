@@ -68,7 +68,7 @@ export const starryNight = {
       'sidebar-border': 'oklch(0.7791 0.0156 251.1926)',
       'sidebar-ring': 'oklch(0.8567 0.1164 81.0092)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const starryNight = {
       'sidebar-border': 'oklch(0.3072 0.0287 281.7681)',
       'sidebar-ring': 'oklch(0.9097 0.144 95.112)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

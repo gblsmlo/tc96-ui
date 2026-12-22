@@ -68,7 +68,7 @@ export const retroArcade = {
       'sidebar-border': 'oklch(0.6537 0.0197 205.2618)',
       'sidebar-ring': 'oklch(0.5924 0.2025 355.8943)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const retroArcade = {
       'sidebar-border': 'oklch(0.523 0.0283 219.1365)',
       'sidebar-ring': 'oklch(0.5924 0.2025 355.8943)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

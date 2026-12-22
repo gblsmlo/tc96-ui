@@ -13,6 +13,7 @@
       "@tc96/core/*": ["./packages/core/src/*"],
       "@tc96/utils": ["./packages/utils/src/index.ts"],
       "@tc96/themes": ["./packages/themes/src/index.ts"],
+      "@tc96/tokens": ["./packages/tokens/src/index.ts"],
       "@tc96/primitives/hooks/*": ["./packages/primitives/src/hooks/*"],
       "@tc96/primitives/lib/*": ["./packages/primitives/src/lib/*"],
       "@tc96/primitives/*": ["./packages/primitives/src/components/*"],

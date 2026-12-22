@@ -68,7 +68,7 @@ export const northernLights = {
       'sidebar-border': 'oklch(0.8699 0 0)',
       'sidebar-ring': 'oklch(0.6487 0.1538 150.3071)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const northernLights = {
       'sidebar-border': 'oklch(0.3867 0 0)',
       'sidebar-ring': 'oklch(0.6487 0.1538 150.3071)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

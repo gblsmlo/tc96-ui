@@ -68,7 +68,7 @@ export const cleanSlate = {
       'sidebar-border': 'oklch(0.8717 0.0093 258.3382)',
       'sidebar-ring': 'oklch(0.5854 0.2041 277.1173)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const cleanSlate = {
       'sidebar-border': 'oklch(0.4461 0.0263 256.8018)',
       'sidebar-ring': 'oklch(0.6801 0.1583 276.9349)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

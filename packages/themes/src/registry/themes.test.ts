@@ -21,7 +21,7 @@ test('scopes a preset to its data-theme-preset, twincan also to :root', () => {
 test('fills the tokens a preset leaves out from the base', () => {
   const resolved = resolvePreset(claude, twincan)
   expect(resolved.light.status.info).toBe(twincan.light.status?.info)
-  expect(resolved.light.status.code).toBe('var(--card)')
+  expect(resolved.light.component.code).toBe('var(--card)')
   expect(resolved.dark.destructive['destructive-foreground']).toBe(
     'var(--color-red-400)',
   )

@@ -5,6 +5,9 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "dependencies": {
+    "@tc96/tokens": "workspace:*"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit -p .",
     "test": "bun run --cwd ../.. test:themes"

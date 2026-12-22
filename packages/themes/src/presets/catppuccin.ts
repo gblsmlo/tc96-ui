@@ -68,7 +68,7 @@ export const catppuccin = {
       'sidebar-border': 'oklch(0.8083 0.0174 271.1982)',
       'sidebar-ring': 'oklch(0.5547 0.2503 297.0156)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const catppuccin = {
       'sidebar-border': 'oklch(0.4037 0.032 280.152)',
       'sidebar-ring': 'oklch(0.7871 0.1187 304.7693)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

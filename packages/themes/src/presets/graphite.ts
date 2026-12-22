@@ -68,7 +68,7 @@ export const graphite = {
       'sidebar-border': 'oklch(0.8576 0 0)',
       'sidebar-ring': 'oklch(0.4891 0 0)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const graphite = {
       'sidebar-border': 'oklch(0.329 0 0)',
       'sidebar-ring': 'oklch(0.7058 0 0)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

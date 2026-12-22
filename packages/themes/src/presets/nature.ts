@@ -68,7 +68,7 @@ export const nature = {
       'sidebar-border': 'oklch(0.8805 0.0208 74.6428)',
       'sidebar-ring': 'oklch(0.5234 0.1347 144.1672)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const nature = {
       'sidebar-border': 'oklch(0.3942 0.0265 142.9926)',
       'sidebar-ring': 'oklch(0.6731 0.1624 144.2083)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

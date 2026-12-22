@@ -69,7 +69,7 @@ export const violetBloom = {
       'sidebar-border': 'oklch(0.9401 0 0)',
       'sidebar-ring': 'oklch(0 0 0)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -127,7 +127,7 @@ export const violetBloom = {
       'sidebar-border': 'oklch(0.3289 0.0092 268.3843)',
       'sidebar-ring': 'oklch(0.6132 0.2294 291.7437)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

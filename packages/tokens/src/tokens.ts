@@ -30,9 +30,8 @@ export const colorGroups = {
     'purple-foreground',
     'teal',
     'teal-foreground',
-    'switch-track',
-    'code',
   ],
+  component: ['switch-track', 'code'],
 } as const
 
 export const surfaceShadows = {

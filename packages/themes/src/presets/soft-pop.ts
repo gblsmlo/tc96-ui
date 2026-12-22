@@ -68,7 +68,7 @@ export const softPop = {
       'sidebar-border': 'oklch(0 0 0)',
       'sidebar-ring': 'oklch(0.7853 0.1041 274.7134)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const softPop = {
       'sidebar-border': 'oklch(1 0 0)',
       'sidebar-ring': 'oklch(0.6801 0.1583 276.9349)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

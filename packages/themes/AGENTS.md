@@ -4,9 +4,9 @@
 
 ## Map
 
-- `src/schema/`: the token methodology. Colors per mode in groups (primary, secondary, accent, base, card, popover, muted, destructive, border-input, chart, sidebar, status), with one shadow token in card, popover, border-input, sidebar and chart; typography and other.
+- `src/schema/`: the shape of a preset (`ThemePreset`), built from the token names and groups of `@tc96/tokens`.
 - `src/presets/`: one file per preset; `index.ts` sets the order of the toolbar and of the generated CSS, with `twincan`, the tc96 theme, as the base.
-- `src/registry/`: preset to CSS (`css.ts`), the `@theme inline` block (`tailwind.ts`), the installable item (`themes.ts`), the same tokens as a plain object with the CSS values and fallbacks (`tokens.ts`, `presetTokens`).
+- `src/registry/`: preset to CSS (`css.ts`), the installable item (`themes.ts`, with the `@theme inline` block of `@tc96/tokens`), the same tokens as a plain object with the CSS values and fallbacks (`tokens.ts`, `presetTokens`).
 - `src/fonts/`: font stacks and Google Fonts links. `src/apply/`: DOM helpers for Storybook and theme pickers, exported from `@tc96/themes` like every other folder.
 - `scripts/build-themes.ts`: writes `apps/example/packages/ui/src/themes/presets.css`.
 
@@ -18,7 +18,7 @@
 
 ## Invariants
 
-- `twincan` defines every token. Another preset must define every color group but `status`; `status`, `destructive-foreground`, typography and other fall back to `twincan`, so the generated CSS always declares every token (a missing one would inherit the value resolved on `html`).
+- `twincan` defines every token. Another preset must define every color group but `status` and `component`; `status`, `component`, `destructive-foreground`, typography and other fall back to `twincan`, so the generated CSS always declares every token (a missing one would inherit the value resolved on `html`).
 - `destructive-foreground` is the COSS destructive text on a surface, not text on the destructive fill.
 - `fonts` lists only families Google Fonts serves (`onGoogleFonts`) that a stack names first.
 - Values may use Tailwind functions (`--alpha()`, `var(--color-*)`), which only the consumer's Tailwind build resolves.
@@ -34,5 +34,6 @@ bun test packages/registry/src/theme.test.ts
 
 ## Pointers
 
+- Single source on themes: `docs/THEMES.md`; on the token names they fill: `docs/TOKENS.md`. Update them in the same change.
 - Contrast of each preset: `docs/accessibility.md` (`Temas do exemplo`).
 - Structure reference: tweakcn (see Credits in the root `AGENTS.md`).

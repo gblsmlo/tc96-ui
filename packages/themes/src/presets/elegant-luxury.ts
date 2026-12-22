@@ -68,7 +68,7 @@ export const elegantLuxury = {
       'sidebar-border': 'oklch(0.9355 0.0324 80.9937)',
       'sidebar-ring': 'oklch(0.465 0.147 24.9381)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const elegantLuxury = {
       'sidebar-border': 'oklch(0.3741 0.0087 67.5582)',
       'sidebar-ring': 'oklch(0.5054 0.1905 27.5181)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

@@ -68,7 +68,7 @@ export const vintagePaper = {
       'sidebar-border': 'oklch(0.8606 0.0321 84.5881)',
       'sidebar-ring': 'oklch(0.618 0.0778 65.5444)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const vintagePaper = {
       'sidebar-border': 'oklch(0.3795 0.0181 57.128)',
       'sidebar-ring': 'oklch(0.7264 0.0581 66.6967)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

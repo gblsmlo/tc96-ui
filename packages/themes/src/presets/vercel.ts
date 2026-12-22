@@ -68,7 +68,7 @@ export const vercel = {
       'sidebar-border': 'oklch(0.94 0 0)',
       'sidebar-ring': 'oklch(0 0 0)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const vercel = {
       'sidebar-border': 'oklch(0.32 0 0)',
       'sidebar-ring': 'oklch(0.72 0 0)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
