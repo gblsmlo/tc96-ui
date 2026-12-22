@@ -104,7 +104,11 @@ function ShellNavBranch({
       <Collapsible onOpenChange={setOpen} open={open}>
         <CollapsibleTrigger
           render={
-            <SidebarMenuButton isActive={item.active} tooltip={item.title} />
+            <SidebarMenuButton
+              aria-current={undefined}
+              isActive={item.active}
+              tooltip={item.title}
+            />
           }
         >
           {item.icon}

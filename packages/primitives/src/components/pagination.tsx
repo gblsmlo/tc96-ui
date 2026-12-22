@@ -133,7 +133,6 @@ export function PaginationEllipsis({
       {...props}
     >
       <DotsThreeIcon aria-hidden="true" className="size-5 sm:size-4" />
-      <span className="sr-only">More pages</span>
     </span>
   )
 }

@@ -34,7 +34,7 @@ export function AppShellSidebar({
     <Sidebar
       className={
         layout === 'rail'
-          ? 'overflow-hidden *:data-[sidebar=sidebar]:flex-row'
+          ? 'overflow-hidden *:data-[slot=sidebar-inner]:flex-row'
           : undefined
       }
       collapsible="icon"

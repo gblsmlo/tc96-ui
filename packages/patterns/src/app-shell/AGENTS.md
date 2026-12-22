@@ -26,9 +26,9 @@ It imports `widgets/shared/progress-ring` (projects) by file path, and takes the
 - No part takes `className` or `style` (ADR 0017, D3). A new look is a named option.
 - `AppShellMain` renders the `main` landmark with `min-w-0`, so a wide page scrolls inside its own container instead of widening the main area.
 - `AppShellSidebarContent` places its direct children: `align="between"` needs two of them, such as two `AppShellNav`. Two navigations need different `label`s.
-- `layout="rail"` widens the sidebar to the icon width plus `16rem` and lays its two columns in a row; collapsing clips the panel, and picking a section opens the sidebar again.
+- `layout="rail"` widens the sidebar to the icon width plus `16rem` and lays its two columns in a row; collapsing clips the panel, and picking a section opens the sidebar again. On a phone the two columns stay side by side in the sheet, and each one scrolls on its own.
 - `AppShellSearch` owns its open state and the ⌘K / Ctrl+K listener on `document`, so a shell mounts one. Picking a page closes the dialog, then calls `onNavigate(href)`.
-- Active items set both `isActive` and `aria-current="page"`. A branch with sub items starts open when it or a child is active. An item with `actions` shows its menu and drops its `badge`.
+- Active items set both `isActive` and `aria-current="page"`. The section buttons and the trigger of a branch are not pages, so they turn off the `aria-current` that `isActive` sets. A branch with sub items starts open when it or a child is active. An item with `actions` shows its menu and drops its `badge`.
 - Sign out and the theme choice render only with their callback; the theme also needs `theme`.
 
 ## Verify

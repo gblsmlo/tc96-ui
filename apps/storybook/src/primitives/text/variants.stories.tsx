@@ -82,6 +82,16 @@ export const LeadingSnug = meta.story({
   args: { children: paragraph, leading: 'snug', render: <p /> },
 })
 
+/** For large text that runs over several lines. */
+export const LeadingNormal = meta.story({
+  args: {
+    children: paragraph,
+    leading: 'normal',
+    render: <p />,
+    size: '2xl',
+  },
+})
+
 /** For a long paragraph. */
 export const LeadingRelaxed = meta.story({
   args: { children: paragraph, leading: 'relaxed', render: <p /> },
