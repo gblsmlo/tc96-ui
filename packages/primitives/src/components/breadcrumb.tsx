@@ -110,7 +110,6 @@ export function BreadcrumbEllipsis({
       {...props}
     >
       <DotsThreeIcon aria-hidden="true" className="size-4" />
-      <span className="sr-only">More</span>
     </span>
   )
 }

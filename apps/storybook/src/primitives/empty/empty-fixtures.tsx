@@ -91,6 +91,17 @@ const TitledTile = ({
   </Empty>
 )
 
+export const NamedMedia = () => (
+  <Empty>
+    <EmptyHeader>
+      <EmptyMedia aria-label="Empty tray" role="img" variant="icon">
+        <TrayIcon aria-hidden="true" />
+      </EmptyMedia>
+      <EmptyTitle>No items yet</EmptyTitle>
+    </EmptyHeader>
+  </Empty>
+)
+
 export const TileComparison = () => (
   <div className="flex">
     <TitledTile title="Bare" />

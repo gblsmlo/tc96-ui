@@ -1,6 +1,6 @@
 import { Text } from '@tc96/primitives/text'
 import preview from '../../../.storybook/preview'
-import { TextCanvas, textArgs } from './text-fixtures.tsx'
+import { paragraph, TextCanvas, textArgs } from './text-fixtures.tsx'
 
 const meta = preview.meta({
   title: 'Primitives/Text/Variants',
@@ -66,3 +66,28 @@ export const TrackingWider = meta.story({ args: { tracking: 'wider' } })
 
 /** For short uppercase eyebrows. */
 export const TrackingWidest = meta.story({ args: { tracking: 'widest' } })
+
+/** For a single line of large display text. */
+export const LeadingNone = meta.story({
+  args: { children: paragraph, leading: 'none', render: <p /> },
+})
+
+/** For a heading that wraps. */
+export const LeadingTight = meta.story({
+  args: { children: paragraph, leading: 'tight', render: <p /> },
+})
+
+/** For a short text in a dense area. */
+export const LeadingSnug = meta.story({
+  args: { children: paragraph, leading: 'snug', render: <p /> },
+})
+
+/** For a long paragraph. */
+export const LeadingRelaxed = meta.story({
+  args: { children: paragraph, leading: 'relaxed', render: <p /> },
+})
+
+/** For text that needs the most air between its lines. */
+export const LeadingLoose = meta.story({
+  args: { children: paragraph, leading: 'loose', render: <p /> },
+})

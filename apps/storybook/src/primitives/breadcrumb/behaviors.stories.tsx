@@ -66,10 +66,10 @@ export const SeparatorsAreHiddenFromAssistiveTechnology = meta.story({
   },
 })
 
-export const EllipsisIsHiddenFromAssistiveTechnology = meta.story({
+export const EllipsisAddsNoTextToItsLevel = meta.story({
   render: (args) => <BreadcrumbTrail {...args} collapsed="ellipsis" />,
   play: async ({ canvas }) => {
-    await expect(isInaccessible(canvas.getByText('More'))).toBe(true)
+    await expect(canvas.getAllByRole('listitem')[1]).toHaveTextContent(/^$/)
   },
 })
 

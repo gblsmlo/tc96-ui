@@ -20,6 +20,31 @@ export const TextSizeColumn = (props: TextProps) => (
   </div>
 )
 
+export const leadingValues = [
+  'none',
+  'tight',
+  'snug',
+  'normal',
+  'relaxed',
+  'loose',
+] as const
+
+export const TextLeadingColumn = (props: TextProps) => (
+  <div className="flex w-64 flex-col gap-4">
+    {leadingValues.map((leading) => (
+      <Text
+        {...props}
+        data-testid={leading}
+        key={leading}
+        leading={leading}
+        render={<p />}
+      >
+        {paragraph}
+      </Text>
+    ))}
+  </div>
+)
+
 export const HeadingHierarchy = () => (
   <div className="flex flex-col gap-4">
     <Text
