@@ -1,6 +1,6 @@
 # Tooling, scripts e testes: plano
 
-- **Status:** aprovado pelo dono em 2026-12-22; nenhuma fase iniciada.
+- **Status:** aprovado pelo dono em 2026-12-22; fase 1 entregue no PR; fases 2 a 4 não iniciadas.
 - **Date:** 2026-12-22
 - **Origin:** pedido do dono em 2026-12-22: entender os scripts e tasks do projeto, cortar o que se repete ou não tem escopo e testar o que é valor para o produto.
 - **Issue:** [#961](https://github.com/gblsmlo/tc96-ui/issues/961)

@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [helpers, primitives, patterns, blocks, registry]
+        suite: [helpers, primitives, patterns, blocks, themes, registry, scripts]
     steps:
       - uses: actions/checkout@v4
 

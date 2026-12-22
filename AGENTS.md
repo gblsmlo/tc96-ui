@@ -5,7 +5,7 @@ UI library in a Bun monorepo: `@tc96/ui` (tokens, core and web entries) and the 
 ## Commands
 - Install: `bun install`
 - Storybook: `bun run storybook` · Docs site: `bun run docs:dev`
-- Scoped tests: `bun run test:scope <pattern>`, or the script of the layer: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks`, `test:themes`, `test:registry`
+- Scoped tests: `bun run test:scope <pattern>`, or the script of the layer: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks`, `test:themes`, `test:registry`, `test:scripts`
 - Typecheck: `bun run typecheck` · Core without DOM: `bun run core:check`
 - Static checks: `bun run ci:static` · Full gate: `bun run check` (slow; CI runs its parts across `.github/workflows/`)
 - Consumer tests: `bun run test:consumer:registry`, `bun run test:consumer:ssr`

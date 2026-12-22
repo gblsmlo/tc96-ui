@@ -77,12 +77,11 @@ Where each runs:
 
 - Pre-push hook: `bun run ci:static` (`lefthook.yml` extends `node_modules/@tc96/ci-kit/hooks/lefthook.yml`). It runs `ui-registry:check`, `vocabulary:check`, `dates:check`, `domains:check`, `blocks:check`, `skills:check`, `themes:check`, `core:check` and `typecheck`. The `ci:affected` step only echoes a skip message.
 - Pre-commit hook: `bun run ci:staged`, which formats and lints the staged files.
-- `.github/workflows/tooling.yml`, job `static`, on every pull request: `ui-registry:check`, `core:check`, `typecheck`, `format:check`, `lint:ci`, `storybook:typecheck`, `storybook:lint`, `build`, `ui:build` and `public-api:check`. Job `package`: `test:consumer:package` and `ui:pack:check`.
+- `.github/workflows/tooling.yml`, job `static`, on every pull request: `ui-registry:check`, `vocabulary:check`, `dates:check`, `motion:check`, `domains:check`, `blocks:check`, `skills:check`, `themes:check`, `core:check`, `typecheck`, `format:check`, `lint:ci`, `storybook:typecheck`, `storybook:lint`, `build`, `ui:build` and `public-api:check`. Job `package`: `test:consumer:package` and `ui:pack:check`.
 - `.github/workflows/tooling.yml`, job `release`, on a `chore/release-*` branch or by hand: `build`, `test:consumer:registry`, `test:consumer:ssr`, `bench:views` and `pack:check`.
-- `.github/workflows/unit.yml`, every pull request: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks` and `test:registry`. `test:themes` is not in it.
+- `.github/workflows/unit.yml`, every pull request: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks`, `test:themes`, `test:registry` and `test:scripts`.
 - `.github/workflows/storybook.yml`: the story tests and the Storybook and docs builds, only on a `chore/release-*` branch or by hand.
 - `.github/workflows/publish-ui.yml` and `publish.yml`: the publish gates (`test:consumer:package`, `ui:pack:check`, `public-api:check`; `typecheck`, `test`, `pack:check`).
-- `vocabulary:check`, `dates:check`, `domains:check`, `blocks:check`, `skills:check` and `themes:check` run in the pre-push hook and in `bun run check`, and in no workflow.
 
 ## Decisions in force
 
