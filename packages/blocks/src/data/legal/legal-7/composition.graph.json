@@ -1,0 +1,23 @@
+{
+  "block": "data/legal/legal-7",
+  "domains": ["lawtech"],
+  "nodes": [
+    {
+      "id": "Legal7",
+      "from": "@tc96/blocks/data/legal/legal-7"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Legal7",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-legal--legal-7"
+}

@@ -1,0 +1,5 @@
+export * from '../shared/legal-options'
+export type * from '../shared/types'
+export { Legal5, type Legal5Props } from './legal-5'
+export { legal5Definition } from './legal-5-definition'
+export { legal5Parts } from './legal-5-parts'

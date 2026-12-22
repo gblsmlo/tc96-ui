@@ -7,11 +7,14 @@ import {
   legalStatusLabels,
   legalTerms,
   legalTexts,
-} from '../labels'
-import { legalDeadlineStatuses, legalDeadlineViews } from '../legal-options'
-import type { LegalDeadline } from '../types'
+} from '../shared/legal-labels'
+import {
+  legalDeadlineStatuses,
+  legalDeadlineViews,
+} from '../shared/legal-options'
+import type { LegalDeadline } from '../shared/types'
 
-export const legalDeadlinesDefinition = defineCollection({
+export const legal2Definition = defineCollection({
   key: 'legal-deadlines',
   record: {
     type: collectionType<LegalDeadline>(),

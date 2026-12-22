@@ -1,0 +1,43 @@
+{
+  "block": "data/legal/legal-3",
+  "domains": ["lawtech"],
+  "nodes": [
+    {
+      "id": "Legal3",
+      "from": "@tc96/blocks/data/legal/legal-3"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "TextProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "PeopleProperty",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Legal3",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Legal3",
+      "child": "TextProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Legal3",
+      "child": "PeopleProperty",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-legal--legal-3"
+}

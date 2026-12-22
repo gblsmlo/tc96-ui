@@ -16,12 +16,12 @@ import {
   type ShellNavGroup,
 } from '../../shell/app-shell-inset-sidebar'
 import {
-  Legal,
-  type LegalPhase,
-  type LegalProps,
+  Legal1,
+  type Legal1Props,
+  legal1Parts,
   legalMatterTakesPhase,
-  legalParts,
-} from '@tc96/blocks/data/legal'
+  type LegalPhase,
+} from '@tc96/blocks/data/legal/legal-1'
 import { PageFrame, type RecordPreviewValue } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import { Stack } from '@tc96/primitives/stack'
@@ -41,13 +41,9 @@ const navigation: ShellNavGroup[] = [
   },
 ]
 
-type LegalMattersProps = Extract<LegalProps, { context: 'matters' }>
+type MattersAction = Parameters<NonNullable<Legal1Props['onAction']>>[0]
 
-type LegalMattersAction = Parameters<
-  NonNullable<LegalMattersProps['onAction']>
->[0]
-
-const { slots: _novo, ...mattersParts } = legalParts.matters
+const { slots: _novo, ...mattersParts } = legal1Parts
 
 const breadcrumbs: ShellBreadcrumbItem[] = [
   { href: '#office', label: 'Escritório' },
@@ -71,8 +67,8 @@ export interface MattersTemplateProps {
     AppShellInsetSidebarProps,
     'breadcrumbs' | 'children' | 'navigation'
   >
-  /** Props of the matters list, without `context` and `parts`, which the page owns. The page handles `open` itself and drops a Kanban move to an empty column or to a phase of the other kind; `onAction` gets every other action. */
-  legal: Omit<LegalMattersProps, 'context' | 'parts'>
+  /** Props of the matters list, without `definition` and `parts`, which the page owns. The page handles `open` itself and drops a Kanban move to an empty column or to a phase of the other kind; `onAction` gets every other action. */
+  legal: Omit<Legal1Props, 'definition' | 'parts'>
   /** Props of the quick view, without the open state, the record and the expand action, which the page owns. */
   preview: Omit<
     RecordPreview1Props<RecordPreview1MatterSchema>,
@@ -94,7 +90,7 @@ export interface MattersTemplateProps {
 
 /**
  * The matters page of a law office: `AppShellInsetSidebar` with the office navigation (Processos active) and a `PageFrame` whose header holds the page title and a
- * "Novo processo" action, and whose content is the `Legal` block in the `matters` context. Activating a row opens
+ * "Novo processo" action, and whose content is the `Legal1` block. Activating a row opens
  * `RecordPreview1` with its matter schema (Propriedades, Partes, Informações do processo, Honorários, Documentos, Registro) for that matter; the header action opens `RecordDialogLegal1`. The page keeps only UI state (the
  * previewed matter and the dialog); every list, option and handler comes through props.
  */
@@ -121,7 +117,7 @@ export function MattersTemplate({
     return Boolean(matter && phase && legalMatterTakesPhase(matter, phase))
   }
 
-  const handleAction = (action: LegalMattersAction) => {
+  const handleAction = (action: MattersAction) => {
     if (action.type === 'open') {
       setPreviewedId(action.id)
       return
@@ -156,12 +152,7 @@ export function MattersTemplate({
           </Stack>
         }
       >
-        <Legal
-          {...legal}
-          context="matters"
-          onAction={handleAction}
-          parts={mattersParts}
-        />
+        <Legal1 {...legal} onAction={handleAction} parts={mattersParts} />
       </PageFrame>
       <RecordPreview1
         {...preview}

@@ -1,4 +1,4 @@
-import type { LegalPerson } from '@tc96/blocks/data/legal'
+import type { LegalPerson } from '@tc96/blocks/data/legal/legal-1'
 
 export const legalOwners: LegalPerson[] = [
   { id: 'beatriz', label: 'Beatriz Nogueira' },

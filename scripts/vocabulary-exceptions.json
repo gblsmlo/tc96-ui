@@ -30,14 +30,14 @@
     "reason": "The column color is the user's pick from the swatch palette of the column settings (Cinza, Vermelho), which the swatch plays assert, not the status tone."
   },
   {
-    "file": "packages/blocks/src/data/legal/labels.ts",
+    "file": "packages/blocks/src/data/legal/shared/legal-labels.ts",
     "match": "'Situação' is not a vocabulary term",
     "reason": "Label of the Situação filter of Legal matters (active, archived), a filter of its own and not the lifecycle Status."
   },
   {
-    "file": "packages/blocks/src/data/legal/labels.ts",
+    "file": "packages/blocks/src/data/legal/shared/legal-labels.ts",
     "match": "from the vocabulary",
-    "reason": "labels.ts feeds the React-free Legal definitions and @tc96/ui/lib/vocabulary imports Phosphor, so the property and status labels are repeated; legal-definition.test.ts fails when they differ from the vocabulary."
+    "reason": "legal-labels.ts feeds the React-free legal definitions and @tc96/ui/lib/vocabulary imports Phosphor, so the property and status labels are repeated; legal-definitions.test.ts fails when they differ from the vocabulary."
   },
   {
     "file": "packages/blocks/src/data/finance/shared/finance-labels.ts",

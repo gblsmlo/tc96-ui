@@ -8,12 +8,12 @@ import { PeopleProperty } from '@tc96/patterns/properties/display/people/people-
 import { TagsProperty } from '@tc96/patterns/properties/display/tags/tags-property'
 import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
 import type { ComponentType } from 'react'
-import { DataCollectionKanbanCard } from '../shared/collection/data-collection-record-parts'
+import { DataCollectionKanbanCard } from '../../shared/collection/data-collection-record-parts'
 import {
   DataDate,
   DataOwner,
   DataSelect,
-} from '../shared/properties/data-properties'
+} from '../../shared/properties/data-properties'
 import type {
   LegalPartsOptions,
   LegalRecordBase,
@@ -46,7 +46,7 @@ export interface LegalStageOption<T extends string = string> {
   tone?: PropertyOption['tone']
 }
 
-/** Renders the stage of a `Legal` record as a select; a pick other than the current value calls `onChange`. Read-only without `onChange`. */
+/** Renders the stage of a legal record as a select; a pick other than the current value calls `onChange`. Read-only without `onChange`. */
 export function LegalStageField<T extends string>({
   label,
   onChange,
@@ -413,13 +413,13 @@ interface LegalCardProps {
   visibleColumns: readonly string[]
 }
 
-/** Renders a `Legal` record as a Kanban card: the title that opens it, the visible columns except the title and the one the board groups by, and the archived badge of an archived record. */
+/** Renders a legal record as a Kanban card: the title that opens it, the visible columns except the title and the one the board groups by, and the archived badge of an archived record. */
 export function LegalKanbanCard({
   cells,
   groupColumns,
   ...props
 }: LegalCardProps & {
-  /** The cells of the context, by column id; each gets the card's props. */
+  /** The cells of the block, by column id; each gets the card's props. */
   cells: { readonly [id: string]: ComponentType<never> | undefined }
   /** The column each grouping shows, left out of the card while the board groups by it. */
   groupColumns: Readonly<Record<string, string>>

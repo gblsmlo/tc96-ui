@@ -2,11 +2,11 @@ import {
   collectionType,
   defineCollection,
 } from '@tc96/patterns/collection/core'
-import { legalSortLabels, legalTerms, legalTexts } from '../labels'
-import { legalPublicationViews } from '../legal-options'
-import type { LegalPublication } from '../types'
+import { legalSortLabels, legalTerms, legalTexts } from '../shared/legal-labels'
+import { legalPublicationViews } from '../shared/legal-options'
+import type { LegalPublication } from '../shared/types'
 
-export const legalPublicationsDefinition = defineCollection({
+export const legal3Definition = defineCollection({
   key: 'legal-publications',
   record: {
     type: collectionType<LegalPublication>(),
