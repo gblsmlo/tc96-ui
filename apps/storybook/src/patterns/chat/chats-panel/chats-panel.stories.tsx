@@ -599,7 +599,7 @@ export const OneWidthClassPerSize: Story = {
         (row) =>
           row.querySelector('[data-width]')?.className.match(/\bw-\d+/)?.[0],
       ),
-    ).toEqual(['w-8', 'w-16', 'w-24', 'w-32', 'w-44'])
+    ).toEqual(['w-16', 'w-24', 'w-32', 'w-44'])
   },
 }
 

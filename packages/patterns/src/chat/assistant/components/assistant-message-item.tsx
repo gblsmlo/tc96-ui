@@ -43,7 +43,7 @@ export function AssistantMessageItem({
           {onRetry ? (
             <Button
               onClick={() => onRetry(message.id)}
-              size="xs"
+              size="sm"
               type="button"
               variant="outline"
             >

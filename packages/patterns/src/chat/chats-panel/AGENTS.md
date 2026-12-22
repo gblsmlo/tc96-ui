@@ -61,7 +61,7 @@ Loading:
 - The header is `ps-4 pe-2` in every variant, so the title lines up with the avatars (list gutter `px-2` plus row `px-2`). The body is `px-2 pb-2` in `plain` and `card` and `p-2` in `inset`, where the body starts at the top edge of the panel.
 - The selected and hovered row is `bg-accent`. On it, the time and the read preview switch from `muted-foreground` to `accent-foreground/72` (`chatsPanelMutedTextClassName`, through `group/chats-panel-item`), because `muted-foreground` on the accent over the muted panel measured 4.46:1 in dark. The ratios are in `docs/architecture/tc96-ui.md`.
 - The unread `Badge` (`-end-1 -top-1`) and the channel mark (`-end-1 -bottom-1`, a `size-4` round `img` with `object-contain` on `bg-background`) carry `outline-2 outline-background`, which reads as a cut-out on the page; on the muted panel the ring is about 3% lighter than the surface.
-- Width sizes are a `cva` axis (`chatsPanelSkeletonWidthVariants`): `xs` `w-8`, `sm` `w-16`, `md` `w-24`, `lg` `w-32`, `xl` `w-44`. The time bar is always `xs`.
+- Width sizes are a `cva` axis (`chatsPanelSkeletonWidthVariants`): `sm` `w-16`, `md` `w-24`, `lg` `w-32`, `xl` `w-44`. The time bar is always `sm`.
 
 ## Verify
 

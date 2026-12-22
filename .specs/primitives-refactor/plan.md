@@ -1,6 +1,6 @@
 # Refatoração dos primitivos para a v0.4.0: plano
 
-- **Status:** em andamento, iniciado pelo dono em 2026-12-21. Fases 0 e 1a feitas; fase 1b a seguir.
+- **Status:** em andamento, iniciado pelo dono em 2026-12-21. Fases 0 e 1 feitas; fase 2 a seguir.
 - **Date:** 2026-12-21
 - **Origin:** pedido do dono em 2026-12-21: auditar e refatorar os primitivos para fechar a v0.4.0, seguir as foundations, evitar sobrescrever CSS e tirar o tamanho `xs` do design system.
 - **Base:** `main` em `c5a34b20`.
@@ -115,6 +115,12 @@ Tarefas para os executores:
 - Revisão visual do orquestrador onde a altura é apertada: linhas de tabela e grid, rodapé do kanban, células de pessoa, nós do flow e ações do chat. Se a linha crescer, o ajuste é no layout, nunca um tamanho escondido por classe.
 - Fecha a issue #459.
 - Fora, por decisão do dono em 2026-12-21: texto. `text-xs` não vira `text-sm`, nem como classe (203 usos nas três camadas) nem como `size="xs"` do Text. O `shadow-xs` também fica. Os estilos de texto são a fase 4 do [plano de tokens](../tokens-foundations/plan.md).
+
+Na implementação (2026-12-21):
+
+- A linha compacta da lista e do DataGrid segue em 36px, medido no navegador: o padding da célula passou de 6 para 4px.
+- O recuo do cabeçalho com linhas que expandem acompanha o botão de 28px no DataGrid e no DataTable, agora com teste nos dois.
+- O cabeçalho do RecordGroup reserva 28px; o rodapé do card do kanban cresce 4px.
 
 ### Fase 2: tokens que faltam
 

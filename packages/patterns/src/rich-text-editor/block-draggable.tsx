@@ -76,7 +76,7 @@ function DraggableBlock({
           onKeyDown={moveByKeyboard}
           onMouseDown={(event) => event.stopPropagation()}
           ref={handleRef}
-          size="icon-xs"
+          size="icon-sm"
           type="button"
           variant="ghost"
         >

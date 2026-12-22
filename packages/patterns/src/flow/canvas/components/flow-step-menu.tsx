@@ -24,7 +24,7 @@ export function FlowStepMenu({
           <Button
             aria-label={labels.stepMenu(step.name)}
             className="nodrag nopan"
-            size="icon-xs"
+            size="icon-sm"
             variant="ghost"
           />
         }

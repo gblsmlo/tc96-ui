@@ -46,7 +46,7 @@ export const InboxReadCell: InboxCell = ({ record, report, texts }) => {
           value: !record.read,
         })
       }
-      size="icon-xs"
+      size="icon-sm"
       type="button"
       variant="ghost"
     >

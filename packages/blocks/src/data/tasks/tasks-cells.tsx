@@ -91,7 +91,7 @@ export function TasksCompleteToggle({
           value: done ? 'todo' : 'done',
         })
       }
-      size="icon-xs"
+      size="icon-sm"
       variant="ghost"
     >
       <Icon

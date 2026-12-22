@@ -72,7 +72,7 @@ export function ChatMessageActionToolbar({
               <ToolbarButton
                 render={
                   <Button
-                    size="icon-xs"
+                    size="icon-sm"
                     variant="ghost"
                     className="pointer-coarse:size-8 rounded-full before:rounded-full"
                     aria-label={replyLabel}
@@ -110,7 +110,7 @@ export function ChatMessageActionToolbar({
                       ref={menuTriggerRef}
                       render={
                         <Button
-                          size="icon-xs"
+                          size="icon-sm"
                           variant="ghost"
                           className="pointer-coarse:size-8 rounded-full before:rounded-full"
                           aria-label={moreLabel}

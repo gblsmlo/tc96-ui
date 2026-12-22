@@ -87,7 +87,7 @@ export const ComposedPopover = ({
         {closeButton ? (
           <PopoverClose
             aria-label="Close"
-            render={<Button size="icon-xs" variant="ghost" />}
+            render={<Button size="icon-sm" variant="ghost" />}
           >
             <XIcon aria-hidden="true" />
           </PopoverClose>

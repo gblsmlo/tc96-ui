@@ -43,7 +43,7 @@ export function DataTableExpandToggle<TData extends RowData>({
           aria-label={getLabel(row, expanded)}
           data-slot="data-table-expand-toggle"
           onClick={() => row.toggleExpanded()}
-          size="icon-xs"
+          size="icon-sm"
           type="button"
           variant="ghost"
         >
@@ -54,7 +54,7 @@ export function DataTableExpandToggle<TData extends RowData>({
           )}
         </Button>
       ) : (
-        <span aria-hidden="true" className="size-7 shrink-0 sm:size-6" />
+        <span aria-hidden="true" className="size-8 shrink-0 sm:size-7" />
       )}
       {children}
     </div>

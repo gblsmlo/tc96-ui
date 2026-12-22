@@ -167,7 +167,7 @@ export const WithoutComposer: Story = {}
 export const ActionsBeforeFilter: Story = {
   args: {
     actions: (
-      <Button size="xs" variant="ghost">
+      <Button size="sm" variant="ghost">
         Ver tudo
       </Button>
     ),

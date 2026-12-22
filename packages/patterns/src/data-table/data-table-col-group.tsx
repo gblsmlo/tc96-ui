@@ -28,9 +28,9 @@ export function groupLabelInsetColumnId(
   return columns[index]?.id
 }
 
-/** Start padding of the first data column header when rows expand: the cell padding plus the toggle slot of `DataTableExpandToggle`, which is `size-7` below `sm` and `size-6` from `sm`, and a `gap-1`. */
+/** Start padding of the first data column header when rows expand: the cell padding plus the toggle slot of `DataTableExpandToggle`, which is `size-8` below `sm` and `size-7` from `sm`, and a `gap-1`. */
 export const EXPAND_SLOT_INSET_CLASS =
-  'ps-[calc(--spacing(2.5)+--spacing(8))] sm:ps-[calc(--spacing(2.5)+--spacing(7))]'
+  'ps-[calc(--spacing(2.5)+--spacing(9))] sm:ps-[calc(--spacing(2.5)+--spacing(8))]'
 
 export const FIXED_TABLE_CLASS =
   'table-fixed [&_td]:overflow-hidden [&_td]:text-ellipsis [&_th]:overflow-hidden'

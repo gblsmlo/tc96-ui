@@ -26,7 +26,7 @@ export function ChatJumpToLatestButton({
     >
       <Button
         variant="outline"
-        size="xs"
+        size="sm"
         className={cn(
           'pointer-events-auto gap-2 rounded-full before:rounded-full',
           className,

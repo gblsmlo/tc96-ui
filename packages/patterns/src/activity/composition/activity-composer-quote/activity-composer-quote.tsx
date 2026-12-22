@@ -30,7 +30,7 @@ export function ActivityComposerQuote({
         <Button
           aria-label={removeLabel}
           onClick={onRemove}
-          size="icon-xs"
+          size="icon-sm"
           variant="ghost"
         >
           <XIcon aria-hidden="true" />

@@ -55,7 +55,7 @@ const CollapsedMenu = ({ onNavigate }: Readonly<{ onNavigate?: Navigate }>) => (
   <Menu>
     <MenuTrigger
       aria-label={`Show ${hiddenLevels.length} more levels`}
-      render={<Button size="icon-xs" variant="ghost" />}
+      render={<Button size="icon-sm" variant="ghost" />}
     >
       <BreadcrumbEllipsis />
     </MenuTrigger>

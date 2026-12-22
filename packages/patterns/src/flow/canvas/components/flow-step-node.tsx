@@ -154,7 +154,7 @@ function FlowStepNodeView({
             disabled={locked}
             label={labels.addAfterLeaf(step.name)}
             onClick={() => onStepAction?.('add-after', step.id)}
-            size="icon-xs"
+            size="icon-sm"
             tooltip={labels.menuActions['add-after']}
             variant="outline"
           >
