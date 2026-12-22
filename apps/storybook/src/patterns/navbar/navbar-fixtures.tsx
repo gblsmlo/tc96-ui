@@ -1,4 +1,13 @@
-import { GitBranchIcon, HexagonIcon, TagIcon } from '@phosphor-icons/react'
+import {
+  ChartLineUpIcon,
+  GitBranchIcon,
+  HexagonIcon,
+  PlugsConnectedIcon,
+  RocketLaunchIcon,
+  ShieldCheckIcon,
+  TagIcon,
+  UsersThreeIcon,
+} from '@phosphor-icons/react'
 import {
   Navbar,
   NavbarBrand,
@@ -17,6 +26,7 @@ import {
   type NavbarUser,
   NavbarUserMenu,
 } from '@tc96/patterns'
+import { Badge } from '@tc96/primitives/badge'
 import type { ReactNode } from 'react'
 
 export const user: NavbarUser = { email: 'ana@example.com', name: 'Ana Lima' }
@@ -56,6 +66,16 @@ export const notifications: NavbarNotification[] = [
   { id: 'invite', time: 'ontem', title: 'Convite aceito' },
 ]
 
+export const organizationOptions: NavbarOptionGroup[] = [
+  {
+    label: 'Organização',
+    options: [
+      { id: 'orbit', label: 'Orbit' },
+      { id: 'nuvem', label: 'Nuvem Digital' },
+    ],
+  },
+]
+
 export const projectOptions: NavbarOptionGroup[] = [
   {
     label: 'Projeto',
@@ -91,6 +111,73 @@ export const branchOptions: NavbarOptionGroup[] = [
   },
 ]
 
+export const repositoryOptions: NavbarOptionGroup[] = [
+  {
+    label: 'Branches',
+    options: [
+      {
+        badge: <Badge variant="secondary">Padrão</Badge>,
+        icon: <GitBranchIcon aria-hidden="true" />,
+        id: 'main',
+        label: 'main',
+      },
+      {
+        icon: <GitBranchIcon aria-hidden="true" />,
+        id: 'saved-filters',
+        label: 'feat/filtros-salvos',
+      },
+    ],
+  },
+  {
+    label: 'Tags',
+    options: [
+      { icon: <TagIcon aria-hidden="true" />, id: 'v1-4', label: 'v1.4.0' },
+    ],
+  },
+  {
+    label: 'Deploys',
+    options: [
+      {
+        icon: <RocketLaunchIcon aria-hidden="true" />,
+        id: 'production',
+        label: 'producao',
+      },
+    ],
+  },
+]
+
+export const serviceOptions: NavbarOptionGroup[] = [
+  {
+    label: 'Serviço',
+    options: [
+      { id: 'models', label: 'Modelos' },
+      { id: 'payments', label: 'Pagamentos' },
+    ],
+  },
+]
+
+export const sourceOptions: NavbarOptionGroup[] = [
+  {
+    label: 'Fonte de sincronização',
+    options: [
+      { id: 'figma', label: 'Variáveis do Figma' },
+      { id: 'repository', label: 'Repositório do tema' },
+    ],
+  },
+]
+
+export const refreshOptions = [
+  { label: 'Desligado', value: 'off' },
+  { label: '30 s', value: '30s' },
+  { label: '1 min', value: '1m' },
+]
+
+export const methodOptions = [
+  { label: 'GET', value: 'GET' },
+  { label: 'POST', value: 'POST' },
+  { label: 'DELETE', value: 'DELETE' },
+]
+
 export const siteLinks: NavbarLinksItem[] = [
   {
     groups: [
@@ -111,6 +198,59 @@ export const siteLinks: NavbarLinksItem[] = [
       },
     ],
     label: 'Produto',
+  },
+  { href: '#precos', label: 'Preços' },
+]
+
+export const siteMenu: NavbarLinksItem[] = [
+  {
+    groups: [
+      {
+        label: 'Plataforma',
+        links: [
+          {
+            description: 'Acompanhe resultados em tempo real.',
+            href: '#analises',
+            icon: <ChartLineUpIcon aria-hidden="true" />,
+            label: 'Análises',
+          },
+          {
+            description: 'Conecte as ferramentas que você já usa.',
+            href: '#integracoes',
+            icon: <PlugsConnectedIcon aria-hidden="true" />,
+            label: 'Integrações',
+          },
+        ],
+      },
+      {
+        label: 'Confiança',
+        links: [
+          {
+            description: 'Controle quem acessa cada informação.',
+            href: '#seguranca',
+            icon: <ShieldCheckIcon aria-hidden="true" />,
+            label: 'Segurança',
+          },
+        ],
+      },
+    ],
+    label: 'Produto',
+  },
+  {
+    groups: [
+      {
+        label: 'Sobre nós',
+        links: [
+          {
+            description: 'Veja as vagas abertas.',
+            href: '#carreiras',
+            icon: <UsersThreeIcon aria-hidden="true" />,
+            label: 'Carreiras',
+          },
+        ],
+      },
+    ],
+    label: 'Empresa',
   },
   { href: '#precos', label: 'Preços' },
 ]
