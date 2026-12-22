@@ -16,10 +16,10 @@ import {
   type ShellNavGroup,
 } from '../../shell/app-shell-inset-sidebar'
 import {
-  Crm,
-  type CrmLeadsProps,
-  crmLeadsDefinition,
-} from '@tc96/blocks/data/crm'
+  Crm3,
+  type Crm3Props,
+  crm3Definition,
+} from '@tc96/blocks/data/crm/crm-3'
 import { PageFrame, type RecordPreviewValue } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import { Stack } from '@tc96/primitives/stack'
@@ -39,11 +39,7 @@ const navigation: ShellNavGroup[] = [
 ]
 
 // extendCollection cannot remove `create` or `selection`: the page owns "Novo negócio" and selects nothing.
-const {
-  create: _create,
-  selection: _selection,
-  ...dealsView
-} = crmLeadsDefinition
+const { create: _create, selection: _selection, ...dealsView } = crm3Definition
 
 const breadcrumbs: ShellBreadcrumbItem[] = [
   { href: '#crm', label: 'CRM' },
@@ -68,7 +64,7 @@ export interface DealsTemplateProps {
     'breadcrumbs' | 'children' | 'navigation'
   >
   /** Props of the deals board and table, without the context and the definition, which the page owns; an `open` action opens the quick view and never reaches `onAction`. */
-  crm: Omit<CrmLeadsProps<typeof dealsView>, 'context' | 'definition'>
+  crm: Omit<Crm3Props<typeof dealsView>, 'definition'>
   /** Props of the quick view, without the open state, the record and the expand action, which the page owns. */
   preview: Omit<
     RecordPreview1Props<RecordPreview1TaskSchema>,
@@ -90,7 +86,7 @@ export interface DealsTemplateProps {
 
 /**
  * The deals page of a sales team: `AppShellInsetSidebar` with the CRM navigation (Negócios active) and a `PageFrame` whose header holds the page title and a
- * "Novo negócio" action, and whose content is the `Crm` block in its `leads` context (a board with one column per stage, or a table).
+ * "Novo negócio" action, and whose content is the `Crm3` block (a board with one column per stage, or a table).
  * Activating a deal opens `RecordPreview1` with its task schema (Propriedades, Agenda, Registro) for it; the header action opens `RecordDialogLeads1`. The page keeps only UI state
  * (the previewed deal and the dialog); every list, option and handler comes through props.
  */
@@ -129,8 +125,7 @@ export function DealsTemplate({
           </Stack>
         }
       >
-        <Crm
-          context="leads"
+        <Crm3
           {...crm}
           definition={dealsView}
           onAction={(action) => {

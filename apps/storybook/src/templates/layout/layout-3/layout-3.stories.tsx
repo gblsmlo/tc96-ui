@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Layout3 } from '.'
 import { Stats1 } from '@tc96/blocks/application/stats/stats-1'
-import { Crm } from '@tc96/blocks/data/crm'
+import { Crm1 } from '@tc96/blocks/data/crm/crm-1'
 import { Button } from '@tc96/primitives/button'
 import { Text } from '@tc96/primitives/text'
 import { fn } from 'storybook/test'
@@ -22,9 +22,8 @@ const meta = {
       </div>
     ),
     children: (
-      <Crm
+      <Crm1
         catalogs={{ tags }}
-        context="people"
         defaultState={{ layout: 'datatable' }}
         onAction={fn()}
         records={people}

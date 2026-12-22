@@ -3,11 +3,13 @@ import type {
   CrmContactsOption,
   CrmContactsPerson,
   CrmContactsVariant,
+} from '@tc96/blocks/data/crm/crm-1'
+import type {
   CrmLead,
   CrmLeadsOption,
   CrmLeadsPerson,
   CrmLeadsStage,
-} from '@tc96/blocks/data/crm'
+} from '@tc96/blocks/data/crm/crm-3'
 
 export const tags: CrmContactsOption[] = [
   { id: 'cliente', label: 'Cliente' },

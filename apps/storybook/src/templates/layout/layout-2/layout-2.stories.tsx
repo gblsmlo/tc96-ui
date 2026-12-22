@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Layout2 } from '.'
 import { Stats1 } from '@tc96/blocks/application/stats/stats-1'
-import { Crm } from '@tc96/blocks/data/crm'
+import { Crm1 } from '@tc96/blocks/data/crm/crm-1'
 import { fn } from 'storybook/test'
 import { withAppShell } from '../../fixtures/app-shell'
 import { people, tags } from '../../../blocks/data/crm/fixtures/crm.ts'
@@ -10,9 +10,8 @@ import { stats } from '../../../blocks/application/stats/fixtures/stats-1.ts'
 const meta = {
   args: {
     children: (
-      <Crm
+      <Crm1
         catalogs={{ tags }}
-        context="people"
         defaultState={{ layout: 'datatable' }}
         onAction={fn()}
         records={people}

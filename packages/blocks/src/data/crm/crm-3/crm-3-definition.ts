@@ -6,7 +6,7 @@ import {
   crmLeadsArchivedChoices,
   crmLeadsOrigins,
   crmLeadsSorts,
-} from './options'
+} from './crm-3-options'
 import type { CrmLeadRow } from './types'
 
 const fieldLabels = {
@@ -16,7 +16,7 @@ const fieldLabels = {
   tags: 'Tags',
 } as const
 
-export const crmLeadsDefinition = defineCollection({
+export const crm3Definition = defineCollection({
   key: 'crm-leads',
   record: {
     type: collectionType<CrmLeadRow>(),

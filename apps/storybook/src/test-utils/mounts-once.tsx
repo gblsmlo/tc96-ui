@@ -141,15 +141,20 @@ export async function expectMountsOnce(
     ).toBe(footerNode)
 }
 
+interface MountsOnceOptions extends ExpectMountsOnceOptions {
+  /** The block to mount when it is not the `component` of the meta. */
+  block?: unknown
+}
+
 /** A story that mounts the block with `loading` props laid over its args, then, when the play delivers the data, with the args alone. */
 export const mountsOnce = (
   loading: Readonly<Record<string, unknown>>,
-  options: ExpectMountsOnceOptions,
+  { block, ...options }: MountsOnceOptions,
 ) => ({
   play: ({ canvasElement }: { canvasElement: HTMLElement }) =>
     expectMountsOnce(canvasElement, options),
   render: (args: object, { component }: StoryContext) => {
-    const Block = component as ComponentType<Record<string, unknown>>
+    const Block = (block ?? component) as ComponentType<Record<string, unknown>>
     return (
       <ArrivalHost>
         {(arrived) => <Block {...args} {...(arrived ? {} : loading)} />}

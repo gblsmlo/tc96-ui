@@ -1,35 +1,5 @@
 import type { StatusCategory } from '@tc96/primitives/lib/vocabulary'
-import type { DataCollectionPerson } from '../shared/collection/types'
-
-export type CrmContactsVariant = 'companies' | 'people'
-
-export type CrmContactsSort = 'created' | 'name'
-
-export type CrmContactsArchived = 'include' | 'only'
-
-export type CrmContactsLeadStatus = 'lost' | 'open' | 'won'
-
-export interface CrmContactsOption {
-  id: string
-  label: string
-}
-
-export interface CrmContactsContact {
-  archived: boolean
-  document: string | null
-  id: string
-  name: string
-  phone: string | null
-  tagIds: string[]
-}
-
-export interface CrmContactsPerson extends CrmContactsContact {
-  email: string | null
-}
-
-export interface CrmContactsCompany extends CrmContactsContact {
-  sectorId: string | null
-}
+import type { DataCollectionPerson } from '../../shared/collection/types'
 
 export type CrmLeadsSort = 'created' | 'next-action' | 'updated' | 'value'
 
@@ -90,9 +60,4 @@ export interface CrmLeadsPartsOptions {
   readonly stageValues?: Readonly<Partial<Record<string, number>>>
   /** Shows the notice that some stages hold only their first leads, above the board. */
   readonly boardHasMore: boolean
-}
-
-export interface CrmContactsPartsOptions {
-  /** The confirmed search text the search field shows; without it the toolbar has no search field. */
-  readonly search?: string
 }

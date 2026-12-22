@@ -1,18 +1,7 @@
 'use client'
 
-import {
-  BuildingsIcon,
-  type Icon,
-  IdentificationCardIcon,
-  UserIcon,
-} from '@phosphor-icons/react'
-import type {
-  CollectionCellProps,
-  CollectionRecordProps,
-  CollectionSlotProps,
-} from '@tc96/patterns/collection/parts'
+import { type Icon, IdentificationCardIcon } from '@phosphor-icons/react'
 import { CollectionSearchField } from '@tc96/patterns/collection/shared/components/collection-search-field'
-import { SelectProperty } from '@tc96/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/patterns/properties/display/tags/tags-property'
 import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
 import { IconFrame } from '@tc96/primitives/icon-frame'
@@ -20,30 +9,32 @@ import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import {
   DataCollectionListField,
   DataCollectionListRow,
-} from '../shared/collection/data-collection-record-parts'
+} from '../../shared/collection/data-collection-record-parts'
 import type {
-  crmCompaniesDefinition,
-  crmPeopleDefinition,
-} from './crm-contacts-definition'
-import type { CrmContactsPartsOptions } from './types'
+  CrmContactsContact,
+  CrmContactsOption,
+  CrmContactsPartsOptions,
+} from './types'
 
-type PeopleCellProps = CollectionCellProps<
-  typeof crmPeopleDefinition,
-  CrmContactsPartsOptions
->
-type CompaniesCellProps = CollectionCellProps<
-  typeof crmCompaniesDefinition,
-  CrmContactsPartsOptions
->
-type ContactCellProps = CompaniesCellProps | PeopleCellProps
-type PeopleRecordProps = CollectionRecordProps<
-  typeof crmPeopleDefinition,
-  CrmContactsPartsOptions
->
-type CompaniesRecordProps = CollectionRecordProps<
-  typeof crmCompaniesDefinition,
-  CrmContactsPartsOptions
->
+/** What the cells of both contact blocks read, so a cell serves people and companies. */
+interface ContactCellProps {
+  readonly catalogs: { readonly tags?: readonly CrmContactsOption[] }
+  readonly labels: {
+    readonly columns: Readonly<Record<'document' | 'phone' | 'tags', string>>
+  }
+  readonly record: CrmContactsContact
+  readonly texts: Readonly<
+    Record<'archived' | 'noDocument' | 'noPhone', string>
+  >
+}
+
+interface ContactRecordProps extends ContactCellProps {
+  readonly onSelectedChange?: (selected: boolean) => void
+  readonly report: (action: { id: string; type: 'open' }) => void
+  readonly selected: boolean
+  readonly texts: ContactCellProps['texts'] &
+    Readonly<Record<'openRecord' | 'selectRecord', string>>
+}
 
 const presentParts = (parts: readonly (string | null | undefined)[]) =>
   parts.filter((part): part is string => Boolean(part))
@@ -62,24 +53,6 @@ export function CrmContactsNameCell(props: ContactCellProps) {
       <span className="min-w-0 truncate font-medium">{props.record.name}</span>
       <CrmContactsArchivedMark {...props} />
     </span>
-  )
-}
-
-/** Renders the e-mail of a person, copyable, or `texts.noEmail`. */
-export function CrmContactsEmailCell({
-  labels,
-  record,
-  texts,
-}: PeopleCellProps) {
-  return (
-    <TextProperty
-      ariaLabel={labels.columns.email}
-      copyable
-      icon={propertyIcons.email}
-      labels={{ copy: texts.copyEmail, fallback: texts.noEmail }}
-      value={record.email}
-      variant="plain"
-    />
   )
 }
 
@@ -117,28 +90,6 @@ export function CrmContactsDocumentCell({
   )
 }
 
-/** Renders the sector of a company from the `sectors` catalog, or `texts.noSector`. */
-export function CrmContactsSectorCell({
-  catalogs,
-  labels,
-  record,
-  texts,
-}: CompaniesCellProps) {
-  return (
-    <SelectProperty
-      ariaLabel={labels.columns.sector}
-      options={(catalogs.sectors ?? []).map((sector) => ({
-        label: sector.label,
-        value: sector.id,
-      }))}
-      placeholder={texts.noSector}
-      readOnly
-      value={record.sectorId}
-      variant="plain"
-    />
-  )
-}
-
 /** Renders the tags of a contact as a count badge; nothing without tags. */
 export function CrmContactsTagsCell({
   catalogs,
@@ -161,11 +112,12 @@ export function CrmContactsTagsCell({
   )
 }
 
-function CrmContactsListRow({
+/** Renders a contact as a list row: the icon, the name that opens it, the caption, the phone and the tags. */
+export function CrmContactsListRow({
   caption,
   icon: RowIcon,
   ...props
-}: (CompaniesRecordProps | PeopleRecordProps) & {
+}: ContactRecordProps & {
   caption: readonly (string | null | undefined)[]
   icon: Icon
 }) {
@@ -207,40 +159,16 @@ function CrmContactsListRow({
   )
 }
 
-/** Renders a person as a list row: the icon, the name that opens it, the e-mail and CPF as caption, the phone and the tags. */
-export function CrmPeopleListRow(props: PeopleRecordProps) {
-  return (
-    <CrmContactsListRow
-      {...props}
-      caption={[props.record.email, props.record.document]}
-      icon={UserIcon}
-    />
-  )
-}
-
-/** Renders a company as a list row: the icon, the name that opens it, the CNPJ and sector as caption, the phone and the tags. */
-export function CrmCompaniesListRow(props: CompaniesRecordProps) {
-  const { catalogs, record } = props
-  const sector = catalogs.sectors?.find(
-    (option) => option.id === record.sectorId,
-  )?.label
-  return (
-    <CrmContactsListRow
-      {...props}
-      caption={[record.document, sector]}
-      icon={BuildingsIcon}
-    />
-  )
-}
-
 /** The search field of the toolbar, drawn only when `options.search` is set: it shows that text and reports the `search` event on submit and when emptied. */
 export function CrmContactsSearch({
   options,
   report,
   texts,
-}:
-  | CollectionSlotProps<typeof crmCompaniesDefinition, CrmContactsPartsOptions>
-  | CollectionSlotProps<typeof crmPeopleDefinition, CrmContactsPartsOptions>) {
+}: {
+  options: CrmContactsPartsOptions
+  report: (action: { event: 'search'; payload: string; type: 'event' }) => void
+  texts: { readonly search: string }
+}) {
   if (options.search === undefined) return null
   return (
     <CollectionSearchField
