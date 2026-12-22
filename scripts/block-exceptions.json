@@ -18,57 +18,6 @@
     "blocks": ["projects"]
   },
   {
-    "rule": "entity",
-    "closedBy": "phase 3",
-    "reason": "a frame, which leaves the catalog (BLOCK-02)",
-    "blocks": [
-      "app-shell-collapsible-sidebar",
-      "app-shell-floating-sidebar",
-      "app-shell-inset-sidebar",
-      "app-shell-section-rail"
-    ]
-  },
-  {
-    "rule": "folder",
-    "closedBy": "phase 3",
-    "reason": "a frame, which leaves the catalog (BLOCK-02)",
-    "blocks": [
-      "app-shell-collapsible-sidebar",
-      "app-shell-floating-sidebar",
-      "app-shell-inset-sidebar",
-      "app-shell-section-rail"
-    ]
-  },
-  {
-    "rule": "number",
-    "closedBy": "phase 3",
-    "reason": "a frame, which leaves the catalog (BLOCK-02)",
-    "blocks": [
-      "app-shell-collapsible-sidebar",
-      "app-shell-floating-sidebar",
-      "app-shell-inset-sidebar",
-      "app-shell-section-rail"
-    ]
-  },
-  {
-    "rule": "page",
-    "closedBy": "phase 3",
-    "reason": "a frame, which leaves the catalog (BLOCK-02)",
-    "blocks": ["layout-1", "layout-2", "layout-3", "layout-4", "layout-5"]
-  },
-  {
-    "rule": "story",
-    "closedBy": "phase 3",
-    "reason": "a frame, which leaves the catalog (BLOCK-02)",
-    "blocks": [
-      "app-shell-collapsible-sidebar",
-      "app-shell-floating-sidebar",
-      "app-shell-inset-sidebar",
-      "app-shell-section-rail",
-      "single-shell-1"
-    ]
-  },
-  {
     "rule": "component",
     "closedBy": "phase 4",
     "reason": "the component was named before the rule",
@@ -330,18 +279,6 @@
       "list-4",
       "list-5",
       "list-6",
-      "navbar-1",
-      "navbar-10",
-      "navbar-11",
-      "navbar-12",
-      "navbar-2",
-      "navbar-3",
-      "navbar-4",
-      "navbar-5",
-      "navbar-6",
-      "navbar-7",
-      "navbar-8",
-      "navbar-9",
       "onboarding-1",
       "onboarding-2",
       "onboarding-3",
@@ -447,36 +384,6 @@
       "signup-2",
       "signup-3",
       "signup-6"
-    ]
-  },
-  {
-    "rule": "frame",
-    "closedBy": "phase 3",
-    "reason": "a frame, which leaves the catalog (BLOCK-02)",
-    "blocks": [
-      "app-shell-collapsible-sidebar",
-      "app-shell-floating-sidebar",
-      "app-shell-inset-sidebar",
-      "app-shell-section-rail"
-    ]
-  },
-  {
-    "rule": "frame",
-    "closedBy": "phase 3",
-    "reason": "a navbar on its own; question 3 of the plan decides if it leaves the catalog",
-    "blocks": [
-      "navbar-1",
-      "navbar-2",
-      "navbar-3",
-      "navbar-4",
-      "navbar-5",
-      "navbar-6",
-      "navbar-7",
-      "navbar-8",
-      "navbar-9",
-      "navbar-10",
-      "navbar-11",
-      "navbar-12"
     ]
   },
   {

@@ -621,6 +621,8 @@ Decisão de 2026-11-20, do dono, seguindo a estrutura do badge. O alert virou a 
 
 ## Templates: App Shells
 
+Os quatro shells saíram do catálogo de blocks em 2026-12-22 ([ADR 0019](../../.specs/adr/0019-blocks-foundation.md), D1) e moram em `apps/storybook/src/templates/shell/`; o texto abaixo é o registro das decisões anteriores.
+
 Decidido em 2026-10-21, a pedido do dono ([ADR 0005](../../.specs/adr/0005-installable-templates.md)). Os quatro primeiros templates instaláveis ficam em `packages/templates/src/application/shell/`: `app-shell-1` (sidebar que recolhe para ícones), `app-shell-2` (sidebar flutuante com busca ⌘K), `app-shell-3` (sidebar inset com projetos, painel de uso e notificações) e `app-shell-4` (trilho de seções e navegação da seção ativa). A anatomia de cada um segue os blocos App Shell do ReUI (1, 2, 3 e 9, 8 e 16) e o `app-shell` do mapeamento do Verve CRM; nenhum código, classe ou dado do ReUI entrou no repositório, porque os blocos são Pro. As stories ficam em `Application/Shell/AppShell{n}`, na raiz da sidebar do Storybook e fora de `Templates/` (decidido pelo dono em 2026-10-21, depois do primeiro commit), com os arquivos em `apps/storybook/src/application/shell/`; `Templates/Doc` documenta os comandos.
 
 - **Composição:** os quatro montam o `Sidebar` do COSS, sincronizado em 2026-10-21 com `breadcrumb`, `command` e `autocomplete` (`bun run sync:coss sidebar breadcrumb command`). As peças comuns (seletor de workspace, navegação em grupos, menu da conta, cabeçalho com breadcrumb, busca ⌘K, notificações, tipos e rótulos) ficam em `shell/shared/` e seguem com cada item que as importa; as próprias de um shell ficam na pasta dele (`app-shell-3/project-nav.tsx`, `usage-card.tsx`, `app-shell-4/section-rail.tsx`).

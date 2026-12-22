@@ -8,8 +8,8 @@ import { blockNames, type PromptSource } from './manifest'
 
 const fixture = (name: string) => join(import.meta.dir, '..', 'fixtures', name)
 const installRegistryDirectory = fixture('cli-install')
-const block = 'app-shell-collapsible-sidebar'
-const blockFile = 'src/blocks/shell/app-shell-collapsible-sidebar/index.ts'
+const block = 'card-1'
+const blockFile = 'src/blocks/card/card-1/index.ts'
 
 test('help lists every block and says where ui and patterns come from', () => {
   const result = spawnSync(
@@ -146,7 +146,7 @@ test('installs a block with its imports of ui and patterns rewritten to @tc96/ui
     expect(result.stderr).not.toContain('Error')
     expect(result.status).toBe(0)
     expect(await readFile(join(root, blockFile), 'utf8')).toBe(
-      'import { Button } from "@tc96/ui/web"\nimport { Checklist } from "@tc96/ui/web"\nimport { initials } from "@consumer/helpers/initials"\nexport const AppShellCollapsibleSidebar = [Button({ variant: "outline" }), Checklist(), initials("Ana Lima")]\n',
+      'import { Button } from "@tc96/ui/web"\nimport { Checklist } from "@tc96/ui/web"\nimport { initials } from "@consumer/helpers/initials"\nexport const Card1 = [Button({ variant: "outline" }), Checklist(), initials("Ana Lima")]\n',
     )
     expect(existsSync(join(root, 'src/helpers/initials.ts'))).toBe(true)
     expect(existsSync(join(root, 'src/patterns'))).toBe(false)
@@ -234,22 +234,20 @@ test('preserves an existing file that differs with --yes', async () =>
   withConsumer(async (root) => {
     const file = join(root, blockFile)
     expect(install(root).status).toBe(0)
-    await writeFile(file, 'export const AppShellCollapsibleSidebar = 1\n')
+    await writeFile(file, 'export const Card1 = 1\n')
     const result = install(root, '--yes')
     expect(result.status).toBe(0)
     expect(result.stdout).toContain(
       `Preserved 1 existing files that differ from the registry:\n  ${blockFile}`,
     )
-    expect(await readFile(file, 'utf8')).toBe(
-      'export const AppShellCollapsibleSidebar = 1\n',
-    )
+    expect(await readFile(file, 'utf8')).toBe('export const Card1 = 1\n')
   }))
 
 test('stops without a terminal when an existing file differs', async () =>
   withConsumer(async (root) => {
     const file = join(root, blockFile)
     expect(install(root).status).toBe(0)
-    await writeFile(file, 'export const AppShellCollapsibleSidebar = 1\n')
+    await writeFile(file, 'export const Card1 = 1\n')
     const result = install(root)
     expect(result.status).not.toBe(0)
     expect(result.stderr).toContain(
@@ -262,7 +260,7 @@ test('--overwrite replaces an existing file that differs', async () =>
     const file = join(root, blockFile)
     expect(install(root).status).toBe(0)
     const original = await readFile(file, 'utf8')
-    await writeFile(file, 'export const AppShellCollapsibleSidebar = 1\n')
+    await writeFile(file, 'export const Card1 = 1\n')
     expect(install(root, '--overwrite').status).toBe(0)
     expect(await readFile(file, 'utf8')).toBe(original)
     expect(install(root, '--overwrite', '--yes').status).not.toBe(0)
@@ -272,16 +270,14 @@ test('a dry run with --diff and --view lists the plan and the changes without wr
   withConsumer(async (root) => {
     const file = join(root, blockFile)
     await mkdir(join(file, '..'), { recursive: true })
-    await writeFile(file, 'export const AppShellCollapsibleSidebar = 1\n')
+    await writeFile(file, 'export const Card1 = 1\n')
     const result = install(root, '--dry-run', '--diff', '--view')
     expect(result.status).toBe(0)
     expect(result.stdout).toContain('create: src/helpers/initials.ts')
     expect(result.stdout).toContain(
       `exists and differs, preserved unless you approve: ${blockFile}`,
     )
-    expect(result.stdout).toContain(
-      '-export const AppShellCollapsibleSidebar = 1',
-    )
+    expect(result.stdout).toContain('-export const Card1 = 1')
     expect(result.stdout).toContain('+import { Button } from "@tc96/ui/web"')
     expect(result.stdout).toContain('--- src/helpers/initials.ts')
     expect(existsSync(join(root, 'src/helpers/initials.ts'))).toBe(false)
@@ -338,11 +334,7 @@ test('installs a block under aliases.templates with a deprecation warning', asyn
     expect(result.stderr).toContain(
       'components.json aliases.templates is deprecated; rename it to aliases.blocks.',
     )
-    expect(
-      existsSync(
-        join(root, 'src/shells/shell/app-shell-collapsible-sidebar/index.ts'),
-      ),
-    ).toBe(true)
+    expect(existsSync(join(root, 'src/shells/card/card-1/index.ts'))).toBe(true)
   } finally {
     await rm(root, { recursive: true, force: true })
   }
@@ -360,14 +352,9 @@ test('writes a block to the templates path of a tsconfig that was not renamed', 
     expect(result.stderr).toContain(
       'tsconfig.json paths has "@consumer/templates/*" but no "@consumer/blocks/*"',
     )
-    expect(
-      existsSync(
-        join(
-          root,
-          'src/templates/shell/app-shell-collapsible-sidebar/index.ts',
-        ),
-      ),
-    ).toBe(true)
+    expect(existsSync(join(root, 'src/templates/card/card-1/index.ts'))).toBe(
+      true,
+    )
   } finally {
     await rm(root, { recursive: true, force: true })
   }

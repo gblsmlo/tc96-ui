@@ -96,28 +96,25 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-177 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>` and is imported from its own folder:
+153 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>` and is imported from its own folder:
 
 ```bash
-npx @tc96/cli add login-1 app-shell-collapsible-sidebar
+npx @tc96/cli add login-1 card-1
 ```
 
 ```tsx
 import { Login1 } from '@tc96/blocks/auth/login-1'
-import { AppShellCollapsibleSidebar } from '@tc96/blocks/shell/app-shell-collapsible-sidebar'
+import { Card1 } from '@tc96/blocks/card/card-1'
 ```
 
 | Group | Items | Count |
 | --- | --- | --- |
-| Application shell | `app-shell-collapsible-sidebar`, `app-shell-floating-sidebar`, `app-shell-inset-sidebar`, `app-shell-section-rail` | 4 |
 | Auth | `login-1` to `login-10`, `signup-1`, `signup-2`, `signup-3`, `signup-6`, `otp-1`, `forgot-password-1`, `forgot-password-2`, `forgot-password-6`, `reset-password-1`, `reset-password-2`, `reset-password-6`, `magic-link-6` | 22 |
 | Settings | `settings-account-1` to `-4`, `settings-preference-1` to `-3`, `settings-workspace-1` and `-2`, `settings-catalog-1` to `-10`, `settings-security-1`, `settings-role-permission-1`, `settings-integration-1` to `-8`, `settings-notification-channel-1` | 30 |
 | Dashboard | `dashboard-1` to `dashboard-7` | 7 |
 | Stats | `stats-1` to `stats-7`, `stats-finance` | 8 |
 | Card | `card-1` to `card-9` | 9 |
 | List | `list-1` to `list-6` | 6 |
-| Navbar | `navbar-1` to `navbar-12` | 12 |
-| Layout | `layout-1` to `layout-5` | 5 |
 | Empty state | `empty-state-1` to `empty-state-6` | 6 |
 | Timeline | `timeline-1` to `timeline-4` | 4 |
 | Onboarding | `onboarding-1` to `onboarding-3` | 3 |
@@ -129,9 +126,11 @@ import { AppShellCollapsibleSidebar } from '@tc96/blocks/shell/app-shell-collaps
 | Record preview | `record-preview-1` (groups), `record-preview-2` (tabs), `record-preview-3` (documents, with a cover), each with one schema per variation | 3 |
 | Record properties | One block per domain: `record-properties-calendar`, `-contacts`, `-leads`, `-legal`, `-notes`, `-projects` | 6 |
 | AI chat | `ai-chat-1` | 1 |
-| Data | One block per domain: `calendar-1`, `crm`, `documents`, `finance`, `inbox-1`, `inventory`, `legal`, `marketing`, `projects`, `revenue`, `support`, `tasks`, `team` | 13 |
+| Data | One block per domain: `calendar-1`, `crm`, `document-1`, `document-2`, `finance`, `inbox-1`, `inventory`, `legal`, `marketing`, `projects`, `revenue`, `support`, `tasks`, `team` | 14 |
 
 The numbers are those of the current version; `tc96 --help` lists the items of the one you run.
+
+The frame of the app is not a block: build it with the `app-shell` and `navbar` patterns of `@tc96/ui`, as in the `Patterns/App Shell` and `Patterns/Navbar/Layouts` stories.
 
 ### Blocks that need one more step
 

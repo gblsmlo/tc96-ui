@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Navbar1 } from '@tc96/blocks/application/navbar/navbar-1'
 import { RichTextEditor5 } from '@tc96/blocks/application/rich-text-editor/rich-text-editor-5'
+import {
+  Navbar,
+  NavbarBreadcrumb,
+  NavbarEnd,
+  NavbarStart,
+} from '@tc96/patterns'
 import { fn } from 'storybook/test'
 import {
   rolloutAuthor,
@@ -15,7 +20,12 @@ const meta = {
     defaultValue: rolloutValue(),
     formatTime: rolloutTime,
     navbar: ({ status }) => (
-      <Navbar1 breadcrumbs={rolloutBreadcrumbs} status={status} />
+      <Navbar>
+        <NavbarStart>
+          <NavbarBreadcrumb items={rolloutBreadcrumbs} />
+        </NavbarStart>
+        <NavbarEnd>{status}</NavbarEnd>
+      </Navbar>
     ),
     onChange: fn(),
     onDecision: fn(),

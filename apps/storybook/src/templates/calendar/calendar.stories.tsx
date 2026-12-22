@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A calendar page: the `Calendar1` data block (`Blocks/Data/Calendar`), a definition on `Collection`, with its period, anchor and reschedule kept in the page. It renders inside `AppShellCollapsibleSidebar` (`Blocks/Application/App Shell`) with `scrollArea={false}`, so the shell adds no scroll area and the collection body is the only part that scrolls; the Code panel shows only the page, which goes in the `children` of the shell.',
+          'A calendar page: the `Calendar1` data block (`Blocks/Data/Calendar`), a definition on `Collection`, with its period, anchor and reschedule kept in the page. It renders inside `AppShellCollapsibleSidebar` (`Templates/App Shell`) with `scrollArea={false}`, so the shell adds no scroll area and the collection body is the only part that scrolls; the Code panel shows only the page, which goes in the `children` of the shell.',
       },
       story: appShellDocs,
     },

@@ -17,9 +17,9 @@ It imports `widgets/shared/progress-ring` (projects) by file path, and takes the
 
 ## Dependents
 
-- The four blocks in `packages/blocks/src/application/shell/` import the parts by file path and the types from `core`; renaming a file breaks them.
+- The four shells in `apps/storybook/src/templates/shell/` import the parts by file path and the types from `core`; renaming a file breaks them.
 - `patternNames` and `patternSources` in `packages/registry/src/manifest.ts`, and the folder list of `scripts/test-patterns.ts`.
-- The stories are in `apps/storybook/src/patterns/app-shell/`; the blocks have their own in `apps/storybook/src/blocks/application/shell/`.
+- The stories are in `apps/storybook/src/patterns/app-shell/`; the shells have their own in `apps/storybook/src/templates/shell/`.
 
 ## Invariants
 
@@ -35,5 +35,5 @@ It imports `widgets/shared/progress-ring` (projects) by file path, and takes the
 
 ```bash
 bun run test:scope app-shell
-cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/app-shell/ src/blocks/application/shell/shell.stories.tsx
+cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/app-shell/ src/templates/shell/shell.stories.tsx
 ```

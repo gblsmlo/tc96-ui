@@ -8,7 +8,7 @@
     },
     {
       "id": "AppShellInsetSidebar",
-      "from": "@tc96/blocks/application/shell/app-shell-inset-sidebar"
+      "from": "../../shell/app-shell-inset-sidebar"
     },
     {
       "id": "PageFrame",

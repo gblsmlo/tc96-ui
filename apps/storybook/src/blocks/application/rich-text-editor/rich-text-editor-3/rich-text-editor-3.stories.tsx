@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Navbar1 } from '@tc96/blocks/application/navbar/navbar-1'
 import { RichTextEditor3 } from '@tc96/blocks/application/rich-text-editor/rich-text-editor-3'
+import {
+  Navbar,
+  NavbarBreadcrumb,
+  NavbarEnd,
+  NavbarMenu,
+  NavbarPeople,
+  NavbarStart,
+} from '@tc96/patterns'
 import { fn } from 'storybook/test'
 import {
   contractBreadcrumbs,
@@ -17,12 +24,16 @@ const meta = {
     defaultValue: contractValue(),
     formatTime: redlineTime,
     navbar: ({ menuItems, status }) => (
-      <Navbar1
-        breadcrumbs={contractBreadcrumbs}
-        collaborators={redlineAuthors.map(({ id, name }) => ({ id, name }))}
-        menu={menuItems}
-        status={status}
-      />
+      <Navbar>
+        <NavbarStart>
+          <NavbarBreadcrumb items={contractBreadcrumbs} />
+        </NavbarStart>
+        <NavbarEnd>
+          {status}
+          <NavbarPeople max={4} people={redlineAuthors} />
+          <NavbarMenu>{menuItems}</NavbarMenu>
+        </NavbarEnd>
+      </Navbar>
     ),
     onChange: fn(),
     onDecision: fn(),
