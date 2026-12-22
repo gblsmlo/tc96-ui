@@ -107,7 +107,7 @@ export function RevenueRegionsAccountCell({ record }: RevenueRegionsCellProps) {
         className="font-semibold"
         color={tileColor(record.id)}
         shape="rounded"
-        size="xs"
+        size="sm"
       >
         {getInitials(record.name)}
       </IconFrame>

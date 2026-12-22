@@ -59,7 +59,7 @@ export function CardCountMenu({
   return (
     <Menu>
       <MenuTrigger
-        render={<Button aria-label={label} size="xs" variant="secondary" />}
+        render={<Button aria-label={label} size="sm" variant="secondary" />}
       >
         {icon}
         <span>{count}</span>

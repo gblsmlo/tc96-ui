@@ -40,7 +40,7 @@ function InertRowDragHandle({
       className="touch-none"
       data-slot={slot}
       disabled
-      size="icon-xs"
+      size="icon-sm"
       type="button"
       variant="ghost"
     >
@@ -82,7 +82,7 @@ function SortableRowDragHandle({
       data-dragging={isDragSource || undefined}
       data-slot={slot}
       ref={setHandle}
-      size="icon-xs"
+      size="icon-sm"
       type="button"
       variant="ghost"
     >

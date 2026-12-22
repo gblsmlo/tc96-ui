@@ -101,7 +101,7 @@ export function Signup6({
                 <Button
                   className="px-0 underline"
                   render={renderLink(link.href)}
-                  size="xs"
+                  size="sm"
                   variant="link"
                 >
                   {link.label}

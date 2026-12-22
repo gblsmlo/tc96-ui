@@ -739,6 +739,18 @@ export const ExpandingKeepsTheTableRole: Story = {
   },
 }
 
+export const HeaderLinesUpWithExpandableTitles: Story = {
+  render: () => <QueueTable />,
+  play: async ({ canvasElement }) => {
+    const table = expandingTableOf(canvasElement)
+    const header = within(table).getByRole('columnheader', { name: 'Tarefa' })
+    const title = within(table).getByText('Atualizar o painel de renovações')
+    await expect(
+      gapBetween(textStartOf(header), textStartOf(title)),
+    ).toBeLessThanOrEqual(1)
+  },
+}
+
 function SwappableSubRowsTable() {
   const [withSubTasks, setWithSubTasks] = useState(true)
   const getSubRows = useCallback(

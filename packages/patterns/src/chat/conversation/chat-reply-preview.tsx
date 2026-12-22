@@ -200,10 +200,10 @@ export function ChatReplyPreview({
                       render={
                         <Button
                           type="button"
-                          size="icon-xs"
+                          size="icon-sm"
                           variant="outline"
                           aria-label={cancelLabel}
-                          className="size-6 rounded-full before:rounded-full"
+                          className="rounded-full before:rounded-full"
                           onMouseDown={(event) => {
                             if (event.button === 0) event.preventDefault()
                           }}

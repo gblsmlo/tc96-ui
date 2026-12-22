@@ -63,7 +63,7 @@ export const DocumentsCard: CollectionRecordRenderer<
             data-slot="documents-pinned-badge"
             role="img"
           >
-            <IconFrame shape="circle" size="xs">
+            <IconFrame shape="circle" size="sm">
               <PushPinIcon aria-hidden="true" weight="fill" />
             </IconFrame>
           </span>

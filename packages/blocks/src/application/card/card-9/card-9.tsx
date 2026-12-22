@@ -68,7 +68,7 @@ export function Card9({
     >
       <CardFrameHeader>
         <CardFrameTitle className="flex items-center gap-2" id={titleId}>
-          <IconFrame shape="rounded" size="xs">
+          <IconFrame shape="rounded" size="sm">
             <PackageIcon />
           </IconFrame>
           {labels.title}

@@ -194,7 +194,7 @@ export function UpcomingEventWidget({
                       void copyToClipboard(joinHref)?.catch(() => undefined)
                       onCopy?.(joinHref)
                     }}
-                    size="icon-xs"
+                    size="icon-sm"
                     type="button"
                     variant="ghost"
                   >

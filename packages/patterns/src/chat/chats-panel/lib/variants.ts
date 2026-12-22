@@ -54,7 +54,6 @@ export const chatsPanelSkeletonWidthVariants = cva('', {
   defaultVariants: { width: 'md' },
   variants: {
     width: {
-      xs: 'w-8',
       sm: 'w-16',
       md: 'w-24',
       lg: 'w-32',

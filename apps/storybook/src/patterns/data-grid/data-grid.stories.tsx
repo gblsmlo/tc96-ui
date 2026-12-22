@@ -669,6 +669,20 @@ export const ExpandingTurnsTheGridIntoATreegrid: Story = {
   },
 }
 
+export const HeaderLinesUpWithExpandableTitles: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <QueueGrid />,
+  play: async ({ canvasElement }) => {
+    const grid = expandingGridOf(canvasElement)
+    const [header] = within(grid).getAllByRole('columnheader')
+    if (!header) throw new Error('The grid did not render its header.')
+    const title = within(grid).getByText('Atualizar o painel de renovações')
+    await expect(
+      gapBetween(textStartOf(header), textStartOf(title)),
+    ).toBeLessThanOrEqual(1)
+  },
+}
+
 export const WithoutExpandingTheGridKeepsTheGridRole: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => <QueueGrid enableExpanding={false} />,

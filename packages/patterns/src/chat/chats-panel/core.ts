@@ -6,7 +6,7 @@ import type { ComponentProps, ReactNode } from 'react'
 export type ChatsPanelVariant = 'card' | 'inset' | 'plain'
 
 /** The width sizes a skeleton text bar can take. */
-export const chatsPanelSkeletonWidths = ['xs', 'sm', 'md', 'lg', 'xl'] as const
+export const chatsPanelSkeletonWidths = ['sm', 'md', 'lg', 'xl'] as const
 
 export type ChatsPanelSkeletonWidth = (typeof chatsPanelSkeletonWidths)[number]
 

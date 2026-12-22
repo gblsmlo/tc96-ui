@@ -24,7 +24,7 @@ export function RecordGroupActions({
         <Button
           data-slot="record-group-view-all"
           onClick={viewAll.onClick}
-          size="xs"
+          size="sm"
           variant="ghost"
         >
           {viewAll.label}

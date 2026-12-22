@@ -52,7 +52,7 @@ export function ChatReactionPicker({
       ref={triggerRef}
       render={
         <Button
-          size="icon-xs"
+          size="icon-sm"
           variant="ghost"
           className="pointer-coarse:size-8 rounded-full before:rounded-full"
           aria-label={triggerLabel}

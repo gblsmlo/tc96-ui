@@ -34,13 +34,13 @@ export function CollectionSortHeader({
       aria-label={ariaLabel}
       className={
         align === 'end'
-          ? '-me-[calc(--spacing(2)-1px)]'
-          : '-ms-[calc(--spacing(2)-1px)]'
+          ? '-me-[calc(--spacing(2.5)-1px)]'
+          : '-ms-[calc(--spacing(2.5)-1px)]'
       }
       data-slot="collection-sort-header"
       data-sorted={direction || undefined}
       onClick={onSort}
-      size="xs"
+      size="sm"
       type="button"
       variant="ghost"
     >

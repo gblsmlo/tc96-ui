@@ -117,7 +117,7 @@ function PlainArea({
 
 const listRowDensity: Record<CollectionDensity, string> = {
   comfortable: 'min-h-14 py-3',
-  compact: 'py-1.5',
+  compact: 'py-1',
   medium: 'min-h-11 py-2',
 }
 
@@ -225,7 +225,7 @@ export function ListRowExpandToggle({
           className="pointer-events-auto"
           data-slot="list-row-expand-toggle"
           onClick={() => tree.onExpandedChange(!tree.expanded)}
-          size="icon-xs"
+          size="icon-sm"
           type="button"
           variant="ghost"
         >
@@ -236,7 +236,7 @@ export function ListRowExpandToggle({
           )}
         </Button>
       ) : (
-        <span aria-hidden="true" className="size-7 shrink-0 sm:size-6" />
+        <span aria-hidden="true" className="size-8 shrink-0 sm:size-7" />
       )}
     </span>
   )

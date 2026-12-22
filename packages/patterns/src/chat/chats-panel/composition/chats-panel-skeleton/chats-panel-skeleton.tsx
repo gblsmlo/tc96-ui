@@ -40,7 +40,7 @@ export function ChatsPanelItemSkeleton({
           <Skeleton
             className={cn(
               'ms-auto h-3',
-              chatsPanelSkeletonWidthVariants({ width: 'xs' }),
+              chatsPanelSkeletonWidthVariants({ width: 'sm' }),
             )}
           />
         </div>

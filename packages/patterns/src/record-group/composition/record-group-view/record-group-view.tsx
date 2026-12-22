@@ -311,7 +311,7 @@ function ListItem({
     <IconFrame
       color={recordGroupToneColor(item.tone)}
       shape="rounded"
-      size="xs"
+      size="sm"
     >
       <Icon aria-hidden="true" />
     </IconFrame>
