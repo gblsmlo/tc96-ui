@@ -347,7 +347,7 @@ export function Dashboard4({
                             <span className="flex items-center gap-1.5 text-muted-foreground text-xs">
                               {module.kind}
                               <span aria-hidden="true">·</span>
-                              <Avatar className="[--avatar-size:--spacing(4)] text-[0.625rem]">
+                              <Avatar size="sm">
                                 {module.owner.imageUrl ? (
                                   <AvatarImage
                                     alt=""

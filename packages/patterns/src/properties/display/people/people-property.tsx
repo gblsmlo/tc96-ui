@@ -78,7 +78,7 @@ export function PeopleProperty<TValue extends string = string>({
       <>
         <span className="flex shrink-0 -space-x-1.5" data-slot="people-stack">
           {selectedOptions.slice(0, 3).map((option) => (
-            <PersonAvatar key={option.value} option={option} size="xs" />
+            <PersonAvatar key={option.value} option={option} size="sm" />
           ))}
         </span>
         <span className="truncate tabular-nums">
@@ -86,7 +86,7 @@ export function PeopleProperty<TValue extends string = string>({
         </span>
       </>
     ) : display === 'stack' && selectedOptions[0] ? (
-      <PersonOptionContent option={selectedOptions[0]} size="xs" />
+      <PersonOptionContent option={selectedOptions[0]} size="sm" />
     ) : null
   const AddIcon = propertyIcons.personAdd
   const stackText =
@@ -122,7 +122,7 @@ export function PeopleProperty<TValue extends string = string>({
         {selectedOptions.length > 0 ? (
           selectedOptions.map((option) => (
             <PropertySurface key={option.value} variant={variant}>
-              <PersonOptionContent option={option} size="xs" />
+              <PersonOptionContent option={option} size="sm" />
             </PropertySurface>
           ))
         ) : (
@@ -161,7 +161,7 @@ export function PeopleProperty<TValue extends string = string>({
         placeholder={placeholder}
         removeLabel={(option) => `${labels.remove} ${option.label}`}
         renderChip={(option) => (
-          <PersonOptionContent option={option} size="xs" />
+          <PersonOptionContent option={option} size="sm" />
         )}
         renderOption={(option) => <PersonOptionContent option={option} />}
         renderTrigger={

@@ -94,13 +94,11 @@ export function SupportRequesterCell({ record }: SupportTicketCellProps) {
 
   return (
     <div className="flex min-w-0 items-center gap-2.5">
-      <Avatar className="size-7">
+      <Avatar>
         {requester.imageUrl ? (
           <AvatarImage alt="" src={requester.imageUrl} />
         ) : null}
-        <AvatarFallback className="text-xs">
-          {getInitials(requester.name)}
-        </AvatarFallback>
+        <AvatarFallback>{getInitials(requester.name)}</AvatarFallback>
       </Avatar>
       <span className="grid min-w-0 gap-0.5">
         <span className="truncate font-medium">{requester.name}</span>

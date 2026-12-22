@@ -88,7 +88,7 @@ export const unreadLabel = (count: number) =>
 
 export function ChatAvatar({ chat }: Readonly<{ chat: ChatSummary }>) {
   return (
-    <Avatar>
+    <Avatar size="lg">
       {chat.photo ? <AvatarImage alt="" src={chat.photo} /> : null}
       <AvatarFallback>{chat.initials}</AvatarFallback>
     </Avatar>

@@ -22,15 +22,11 @@ export const All: Story = {
   render: (args) => <ButtonSizeRow {...args} />,
 }
 
-export const Xs: Story = { args: { size: 'xs' } }
-
 export const Sm: Story = { args: { size: 'sm' } }
 
 export const Lg: Story = { args: { size: 'lg' } }
 
 export const Xl: Story = { args: { size: 'xl' } }
-
-export const IconXs: Story = { args: { ...iconOnly, size: 'icon-xs' } }
 
 export const IconSm: Story = { args: { ...iconOnly, size: 'icon-sm' } }
 

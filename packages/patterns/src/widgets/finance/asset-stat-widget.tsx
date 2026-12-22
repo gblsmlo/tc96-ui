@@ -54,13 +54,14 @@ export function AssetStatWidget({
   const titleId = useId()
   const card = (
     <WidgetShell
+      density="medium"
       aria-labelledby={titleId}
       className={className}
       data-widget="asset-stat"
       data-tone={tone}
       {...props}
     >
-      <CardPanel className="grid gap-5 p-5">
+      <CardPanel className="grid gap-5">
         <div className="flex items-center justify-between gap-3">
           {icon}
           {change === undefined ? null : (

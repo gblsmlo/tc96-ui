@@ -20,11 +20,6 @@ export interface AvatarStackPerson {
 /** Avatar size of an `AvatarStack`. */
 export type AvatarStackSize = 'default' | 'sm'
 
-const avatarClassNames: Record<AvatarStackSize, string | undefined> = {
-  default: undefined,
-  sm: '[--avatar-size:--spacing(6)] text-[0.625rem]',
-}
-
 const overflowClassNames: Record<AvatarStackSize, string> = {
   default: 'size-8 text-xs',
   sm: 'size-6 text-[0.625rem]',
@@ -69,7 +64,7 @@ export function AvatarStack({
           className="flex rounded-full border border-input bg-card"
           key={person.id}
         >
-          <Avatar className={avatarClassNames[size]} data-size={size}>
+          <Avatar size={size}>
             {person.imageUrl ? (
               <AvatarImage alt="" src={person.imageUrl} />
             ) : null}

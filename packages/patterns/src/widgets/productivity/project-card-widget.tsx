@@ -110,13 +110,14 @@ export function ProjectCardWidget({
 
   return (
     <WidgetShell
+      density="medium"
       aria-labelledby={titleId}
       className={className}
       data-widget="project-card"
       {...props}
     >
       <WidgetHeader action={action} title={title} titleId={titleId} />
-      <CardPanel className="grid gap-5 px-5 pb-5">
+      <CardPanel className="grid gap-5">
         {tags?.length || description ? (
           <div className="grid gap-3">
             {tags?.length ? (

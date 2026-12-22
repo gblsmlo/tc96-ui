@@ -26,7 +26,7 @@ export function ActivityItem({
     >
       <div
         className={cn(
-          'flex h-8 items-center justify-center [--avatar-size:--spacing(8)]',
+          'flex h-8 items-center justify-center',
           framed ? 'mt-1' : undefined,
         )}
         data-slot="activity-item-leading"

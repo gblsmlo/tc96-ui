@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
 import { MenuItem } from '@tc96/primitives/menu'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test'
+import { resolvedStyle } from '../../../foundations/shared/theme-shapes.tsx'
 
 const reactionOptions = [
   { emoji: '👍', label: 'Thumbs up' },
@@ -110,7 +111,7 @@ const meta = {
         }
         author="Casey"
         avatar={
-          <Avatar aria-hidden="true" className="size-7 text-xs">
+          <Avatar aria-hidden="true">
             <AvatarFallback>C</AvatarFallback>
           </Avatar>
         }
@@ -175,7 +176,18 @@ export const ToggleExistingReaction: Story = {
 }
 
 export const ReplyAndMenu: Story = {
-  play: async ({ args, canvas }) => {
+  play: async ({ args, canvas, canvasElement }) => {
+    const radius = resolvedStyle(
+      canvasElement,
+      'border-top-left-radius',
+      'var(--radius-lg)',
+    )
+    for (const name of ['Add reaction', 'Reply', 'More actions']) {
+      await expect(
+        getComputedStyle(canvas.getByRole('button', { name }))
+          .borderTopLeftRadius,
+      ).toBe(radius)
+    }
     await userEvent.click(canvas.getByRole('button', { name: 'Reply' }))
     await expect(args.onReply).toHaveBeenCalledTimes(1)
     await userEvent.click(canvas.getByRole('button', { name: 'More actions' }))

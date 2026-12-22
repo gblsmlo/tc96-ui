@@ -114,7 +114,7 @@ function FlowStepNodeView({
               ) : (
                 <>
                   {step.owner ? (
-                    <Avatar className="[--avatar-size:--spacing(4)] text-[0.625rem]">
+                    <Avatar size="sm">
                       {step.owner.avatarUrl ? (
                         <AvatarImage alt="" src={step.owner.avatarUrl} />
                       ) : null}
@@ -154,7 +154,7 @@ function FlowStepNodeView({
             disabled={locked}
             label={labels.addAfterLeaf(step.name)}
             onClick={() => onStepAction?.('add-after', step.id)}
-            size="icon-xs"
+            size="icon-sm"
             tooltip={labels.menuActions['add-after']}
             variant="outline"
           >

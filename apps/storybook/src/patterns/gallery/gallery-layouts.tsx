@@ -90,7 +90,7 @@ export function SampleCard({
             {action ? (
               <Button
                 aria-label={`Ações de ${record.title}`}
-                size="icon-xs"
+                size="icon-sm"
                 variant="ghost"
               >
                 <DotsThreeIcon aria-hidden="true" />

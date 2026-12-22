@@ -65,7 +65,7 @@ export function ProgressIndicator({
 }: ProgressPrimitive.Indicator.Props): React.ReactElement {
   return (
     <ProgressPrimitive.Indicator
-      className={cn('bg-primary transition-all duration-slow', className)}
+      className={cn('bg-primary transition-[width] duration-slow', className)}
       data-slot="progress-indicator"
       {...props}
     />

@@ -122,7 +122,7 @@ export function KanbanCardSkeleton({
           <KanbanCardFooter aria-hidden="true">
             <div className="flex min-w-0 flex-1 items-center gap-1">
               {skeletonKeys('count', counts).map((key) => (
-                <Skeleton className="h-7 w-10 rounded-md sm:h-6" key={key} />
+                <Skeleton className="h-8 w-10 rounded-md sm:h-7" key={key} />
               ))}
             </div>
             {assignee ? (

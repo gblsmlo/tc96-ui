@@ -6,7 +6,7 @@ import type { ComponentProps, ReactNode } from 'react'
 export type ChatsPanelVariant = 'card' | 'inset' | 'plain'
 
 /** The width sizes a skeleton text bar can take. */
-export const chatsPanelSkeletonWidths = ['xs', 'sm', 'md', 'lg', 'xl'] as const
+export const chatsPanelSkeletonWidths = ['sm', 'md', 'lg', 'xl'] as const
 
 export type ChatsPanelSkeletonWidth = (typeof chatsPanelSkeletonWidths)[number]
 
@@ -30,7 +30,7 @@ export interface ChatsPanelItemProps extends Omit<
   useRender.ComponentProps<'button'>,
   'children' | 'name'
 > {
-  /** The avatar; hidden from assistive technology. */
+  /** The avatar, an `<Avatar size="lg">` to match the skeleton; hidden from assistive technology. */
   avatar: ReactNode
   /** Brand mark of the channel, an `@thesvg/icons` module drawn as an image. */
   channel?: Pick<IconModule, 'svg' | 'title'>

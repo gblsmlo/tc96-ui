@@ -28,11 +28,7 @@ export function NavbarPeople({
   const hidden = people.length - shown.length
 
   return (
-    <AvatarGroup
-      aria-label={labels.people}
-      className="[--avatar-size:--spacing(7)]"
-      role="group"
-    >
+    <AvatarGroup aria-label={labels.people} role="group">
       {shown.map((person) => (
         <Avatar
           aria-label={person.name}

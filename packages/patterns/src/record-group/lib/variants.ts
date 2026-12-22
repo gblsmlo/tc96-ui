@@ -10,7 +10,7 @@ export const recordGroupClassName = (
 export const recordGroupShellClassName =
   'bg-muted/72 p-3 shadow-none before:hidden'
 
-const recordGroupHeaderVariants = cva('flex min-h-6 items-center gap-2', {
+const recordGroupHeaderVariants = cva('flex min-h-7 items-center gap-2', {
   defaultVariants: { actionsAlign: 'between' },
   variants: {
     actionsAlign: { between: 'justify-between', start: 'justify-start' },

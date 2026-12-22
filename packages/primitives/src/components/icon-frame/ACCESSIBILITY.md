@@ -15,8 +15,8 @@ Local accessibility and usability decisions for the icon frame. The repo-wide ru
 
 ## Pointer and touch
 
-- The frame is not interactive. Sizes run from 24px (`xs`) to 56px (`xl`); a frame inside a control does not change the control's 44px hit area.
+- The frame is not interactive. Sizes run from 32px (`sm`) to 56px (`xl`); a frame inside a control does not change the control's 44px hit area.
 
 ## Verified by
 
-The plays in `apps/storybook/src/primitives/icon-frame/` check the decorative `span`, `render`, the size and shape attributes, the 24px frame with a 16px icon at `xs`, and the tint of `variant="color"` against `plain`; axe runs on every story in the `storybook` and `storybook-dark` projects.
+The plays in `apps/storybook/src/primitives/icon-frame/` check the decorative `span`, `render`, the size and shape attributes, the 32px frame with a 16px icon at `sm`, and the tint of `variant="color"` against `plain`; axe runs on every story in the `storybook` and `storybook-dark` projects.

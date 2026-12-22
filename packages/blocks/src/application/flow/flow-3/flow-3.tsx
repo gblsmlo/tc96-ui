@@ -159,8 +159,8 @@ export function Flow3({
               <FlowCanvasControls />
             </FlowCanvas>
           </div>
-          <Card data-slot="flow-3-summary">
-            <CardPanel className="grid content-start gap-5 p-5">
+          <Card data-slot="flow-3-summary" density="medium">
+            <CardPanel className="grid content-start gap-5">
               <div className="flex items-center justify-between gap-2">
                 <h4 className="font-medium text-sm">{labels.summaryTitle}</h4>
                 <Badge variant={summaryBadges[summary.status]}>

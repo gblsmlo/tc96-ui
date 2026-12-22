@@ -396,7 +396,7 @@ export function DrawerPanel({
   if (scrollable) {
     return (
       <ScrollArea
-        className="touch-auto *:data-[slot=scroll-area-viewport]:pb-0!"
+        className="touch-auto"
         overscrollContain
         scrollFade={scrollFade}
       >

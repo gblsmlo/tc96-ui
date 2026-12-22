@@ -36,7 +36,6 @@ export const InboxReadCell: InboxCell = ({ record, report, texts }) => {
   return (
     <Button
       aria-label={label}
-      className="rounded-full"
       data-read={state}
       onClick={() =>
         report({
@@ -46,7 +45,7 @@ export const InboxReadCell: InboxCell = ({ record, report, texts }) => {
           value: !record.read,
         })
       }
-      size="icon-xs"
+      size="icon-sm"
       type="button"
       variant="ghost"
     >

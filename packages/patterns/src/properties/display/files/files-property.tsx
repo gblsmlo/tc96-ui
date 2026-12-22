@@ -50,7 +50,7 @@ export function FilesProperty({
                   onClick={() =>
                     onValueChange(value.filter((_, at) => at !== index))
                   }
-                  size="icon-xs"
+                  size="icon-sm"
                   type="button"
                   variant="ghost"
                 >

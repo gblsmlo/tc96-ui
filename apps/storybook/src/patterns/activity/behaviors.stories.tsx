@@ -171,7 +171,7 @@ export const CollapsibleDayHidesItsEntries: Story = {
 export const HeaderActionsSitBeforeTheFilter: Story = {
   args: {
     actions: (
-      <Button size="xs" variant="ghost">
+      <Button size="sm" variant="ghost">
         Ver tudo
       </Button>
     ),

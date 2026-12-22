@@ -15,7 +15,7 @@ import {
 import type { DataGridHeader, DataGridTable } from '../lib/data-grid-features'
 
 const EXPAND_SLOT_INSET_CLASS =
-  'ps-[calc(--spacing(1.5)+--spacing(8))] sm:ps-[calc(--spacing(1.5)+--spacing(7))]'
+  'ps-[calc(--spacing(1.5)+--spacing(9))] sm:ps-[calc(--spacing(1.5)+--spacing(8))]'
 
 export interface DataGridHeaderRowsProps<TData extends RowData> {
   columnLayouts: ColumnLayouts

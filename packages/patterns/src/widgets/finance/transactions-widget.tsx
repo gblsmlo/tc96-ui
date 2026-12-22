@@ -222,6 +222,7 @@ export function TransactionsWidget({
 
   return (
     <WidgetShell
+      density="medium"
       aria-labelledby={titleId}
       className={className}
       data-expanded={hidden > 0 ? String(expanded) : undefined}
@@ -229,7 +230,7 @@ export function TransactionsWidget({
       {...props}
     >
       <WidgetHeader action={action} title={title} titleId={titleId} />
-      <CardPanel className="px-5 pb-5">
+      <CardPanel>
         {transactions.length === 0 ? (
           <p
             className="py-6 text-center text-muted-foreground text-sm"

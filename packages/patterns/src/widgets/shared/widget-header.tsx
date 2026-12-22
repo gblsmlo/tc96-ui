@@ -15,7 +15,7 @@ export function WidgetHeader({
   titleId: string
 }>): ReactElement {
   return (
-    <CardHeader className="grid-rows-1 items-center p-5">
+    <CardHeader className="grid-rows-1 items-center">
       <CardTitle className="font-semibold text-base" id={titleId}>
         {title}
       </CardTitle>

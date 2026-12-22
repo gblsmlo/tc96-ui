@@ -31,7 +31,7 @@ The parts come from COSS and are owned by this repo (ADR 0008): every change to 
 - Every variant keeps the plain 1px `--border`, as the `Card` does; the status shows in the icon and the 4% tint, never in a tinted border (decision of 2026-11-02).
 - The root always renders `role="alert"`. A message that is on screen from the first render passes `role="status"` or no live role through props, which spread after the default.
 - The icon column opens only for an `svg` that is a direct child (`has-[>svg]`); an icon wrapped in another element lands in the text column.
-- The action buttons are the `Button` at `size="sm"`, not the `xs` of the COSS examples (decision of 2026-11-02).
+- The action buttons are the `Button` at `size="sm"` (decision of 2026-11-02).
 - From `sm` the action sits in the last column, centered across the title and description rows; below `sm` it drops under the text.
 
 ## Styling

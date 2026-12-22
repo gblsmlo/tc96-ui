@@ -127,7 +127,7 @@ export function AiChat1Answer({
     <ChatMessage
       author={author}
       avatar={
-        <Avatar className="size-7">
+        <Avatar>
           <AvatarFallback>
             <SparkleIcon aria-hidden="true" className="size-4" />
           </AvatarFallback>

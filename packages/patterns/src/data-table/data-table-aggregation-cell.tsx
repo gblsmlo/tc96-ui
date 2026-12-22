@@ -84,7 +84,7 @@ export function DataTableAggregationPlaceholder({
   empty,
 }: Readonly<{ align?: AggregationAlign; empty: boolean }>): ReactElement {
   return (
-    <div className={cn(alignClass(align), 'h-7 items-center sm:h-6')}>
+    <div className={cn(alignClass(align), 'h-8 items-center sm:h-7')}>
       {empty ? null : <Skeleton className="h-4 w-16" />}
     </div>
   )

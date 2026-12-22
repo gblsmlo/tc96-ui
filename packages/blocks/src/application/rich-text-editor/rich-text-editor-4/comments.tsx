@@ -331,7 +331,7 @@ function Message({
 }>): ReactElement {
   return (
     <li className="flex gap-2" data-slot="comment-message">
-      <Avatar className="[--avatar-size:--spacing(6)]">
+      <Avatar size="sm">
         <AvatarFallback>{initialsOf(author.name)}</AvatarFallback>
       </Avatar>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">

@@ -15,11 +15,9 @@ export const buttonSizeNames = [
   'icon-lg',
   'icon-sm',
   'icon-xl',
-  'icon-xs',
   'lg',
   'sm',
   'xl',
-  'xs',
 ] as const
 export type ButtonSize = (typeof buttonSizeNames)[number]
 

@@ -35,7 +35,7 @@ export function AlertDialogBackdrop({
   return (
     <AlertDialogPrimitive.Backdrop
       className={cn(
-        'fixed inset-0 z-overlay bg-black/32 backdrop-blur-sm transition-all duration-medium data-ending-style:opacity-0 data-starting-style:opacity-0 supports-[-webkit-touch-callout:none]:absolute',
+        'fixed inset-0 z-overlay bg-black/32 backdrop-blur-sm transition-opacity duration-medium data-ending-style:opacity-0 data-starting-style:opacity-0 supports-[-webkit-touch-callout:none]:absolute',
         className,
       )}
       data-slot="alert-dialog-backdrop"

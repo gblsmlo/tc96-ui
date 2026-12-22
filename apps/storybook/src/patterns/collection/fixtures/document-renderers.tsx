@@ -72,12 +72,10 @@ function DocumentMenu({
   actions,
   document,
   revealOnHover = false,
-  size = 'icon-sm',
 }: Readonly<{
   actions: DocumentActions
   document: DocumentRecord
   revealOnHover?: boolean
-  size?: 'icon-sm' | 'icon-xs'
 }>) {
   const PinToggleIcon = document.pinned ? PushPinSlashIcon : PushPinIcon
   return (
@@ -87,7 +85,7 @@ function DocumentMenu({
         render={
           <Button
             className={revealOnHover ? revealOnHoverClassName : undefined}
-            size={size}
+            size="icon-sm"
             variant="ghost"
           />
         }
@@ -161,12 +159,7 @@ export const renderPinnedDocumentCard =
           />
         </div>
         <CardAction className="relative z-10">
-          <DocumentMenu
-            actions={actions}
-            document={document}
-            revealOnHover
-            size="icon-xs"
-          />
+          <DocumentMenu actions={actions} document={document} revealOnHover />
         </CardAction>
       </CardHeader>
     </Card>
@@ -190,7 +183,7 @@ export const renderDocumentCard =
               {kindOptionOf(document.kind).label}
             </span>
           </Text>
-          <DocumentMenu actions={actions} document={document} size="icon-xs" />
+          <DocumentMenu actions={actions} document={document} />
         </div>
         <CardTitle className="truncate" render={<h2>{document.title}</h2>} />
         <CardDescription

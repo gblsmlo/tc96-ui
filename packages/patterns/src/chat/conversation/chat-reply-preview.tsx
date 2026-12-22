@@ -144,7 +144,7 @@ export function ChatReplyPreview({
             >
               {!own && (
                 <motion.div
-                  className="col-start-1 row-start-2 w-7"
+                  className="col-start-1 row-start-2 w-8"
                   initial={{ opacity: target.firstInGroup ? 1 : 0 }}
                   animate={{
                     opacity: isPresent || target.firstInGroup ? 1 : 0,
@@ -188,7 +188,7 @@ export function ChatReplyPreview({
                 </ChatMessageBubble>
                 <motion.div
                   className={cn(
-                    'absolute -top-2.5 z-10 flex rounded-full bg-popover',
+                    'absolute -top-2.5 z-10 flex rounded-lg bg-popover',
                     own ? '-start-2.5' : '-end-2.5',
                   )}
                   initial={{ opacity: 0 }}
@@ -200,10 +200,9 @@ export function ChatReplyPreview({
                       render={
                         <Button
                           type="button"
-                          size="icon-xs"
+                          size="icon-sm"
                           variant="outline"
                           aria-label={cancelLabel}
-                          className="size-6 rounded-full before:rounded-full"
                           onMouseDown={(event) => {
                             if (event.button === 0) event.preventDefault()
                           }}
