@@ -285,7 +285,7 @@ export const PickingANotificationReportsItsId = meta.story({
   args: { notifications },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Notificações, 1 não lidas' }),
+      canvas.getByRole('button', { name: 'Notificações, 1 não lida' }),
     )
     const popup = await screen.findByRole('dialog')
     await waitFor(() => expect(popup).toBeVisible())
@@ -302,7 +302,7 @@ export const MarkAllReadCallsItsHandler = meta.story({
   args: { notifications },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Notificações, 1 não lidas' }),
+      canvas.getByRole('button', { name: 'Notificações, 1 não lida' }),
     )
     const popup = await screen.findByRole('dialog')
     await waitFor(() => expect(popup).toBeVisible())

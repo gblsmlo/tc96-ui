@@ -31,6 +31,7 @@
   "./web/patterns/kanban-card",
   "./web/patterns/list",
   "./web/patterns/list-view",
+  "./web/patterns/navbar",
   "./web/patterns/page",
   "./web/patterns/properties",
   "./web/patterns/record-dialog",

@@ -107,7 +107,7 @@ Regras de desempate, na ordem:
 
 1. **Tamanho não decide.** `collection` e `wizard` são grandes e são patterns; um `login-1` é pequeno e é block.
 2. **Prop ou variação?** Se a mudança pede uma prop que troca a estrutura (duas colunas em vez de uma, imagem ao lado), é uma nova variação de block. Se troca conteúdo ou comportamento, é uma prop de pattern.
-3. **Dois blocks de grupos diferentes precisam da mesma peça:** ela desce para pattern (ou para `ui`, se não tiver domínio). Dentro do mesmo grupo, fica em `<grupo>/shared/`. Exceção: uma peça que o consumidor não deve editar é pattern mesmo com um só grupo, como as do `app-shell` ([ADR 0017](../../.specs/adr/0017-app-shell-pattern.md)).
+3. **Dois blocks de grupos diferentes precisam da mesma peça:** ela desce para pattern (ou para `ui`, se não tiver domínio). Dentro do mesmo grupo, fica em `<grupo>/shared/`. Exceção: uma peça que o consumidor não deve editar é pattern mesmo com um só grupo, como as do `app-shell` ([ADR 0017](../../.specs/adr/0017-app-shell-pattern.md)) e as do `navbar` ([ADR 0018](../../.specs/adr/0018-navbar-pattern.md)).
 4. **Uma peça sem domínio** (moldura de ícone, texto, avatar) é `ui`, não pattern.
 5. **Na dúvida entre pattern e block, comece como block.** Promover um block a pattern é extrair código; rebaixar um pattern a block quebra a API pública.
 

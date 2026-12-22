@@ -1,19 +1,9 @@
 'use client'
 
-import { CaretUpDownIcon, SignOutIcon } from '@phosphor-icons/react'
+import { CaretUpDownIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { getInitials } from '@tc96/core/helpers/initials'
-import {
-  Menu,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuItem,
-  MenuPopup,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuSeparator,
-  MenuTrigger,
-} from '@tc96/primitives/menu'
+import { Menu, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
 import {
   SidebarMenu,
   SidebarMenuButton,
@@ -21,6 +11,7 @@ import {
   useSidebar,
 } from '@tc96/primitives/sidebar'
 import type { ReactElement } from 'react'
+import { HeaderAccountItems } from '../../../header-shared/components/header-account-items'
 import type { ShellAction, ShellTheme, ShellUser } from '../../core'
 import { useAppShellContext } from '../../store/app-shell-context'
 
@@ -73,12 +64,6 @@ export function AppShellUserMenu({
 }: Readonly<AppShellUserMenuProps>): ReactElement {
   const { labels } = useAppShellContext('AppShellUserMenu')
   const { isMobile } = useSidebar()
-  const themes: { label: string; value: ShellTheme }[] = [
-    { label: labels.themeLight, value: 'light' },
-    { label: labels.themeDark, value: 'dark' },
-    { label: labels.themeSystem, value: 'system' },
-  ]
-
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -108,48 +93,14 @@ export function AppShellUserMenu({
             className="min-w-56"
             side={isMobile ? 'bottom' : 'right'}
           >
-            <MenuGroup>
-              <MenuGroupLabel>{labels.account}</MenuGroupLabel>
-              {userActions?.map((action) => (
-                <MenuItem
-                  key={action.label}
-                  onClick={action.onSelect}
-                  variant={action.variant}
-                >
-                  {action.icon}
-                  {action.label}
-                </MenuItem>
-              ))}
-            </MenuGroup>
-            {theme && onThemeChange ? (
-              <>
-                <MenuSeparator />
-                <MenuGroup>
-                  <MenuGroupLabel>{labels.theme}</MenuGroupLabel>
-                  <MenuRadioGroup
-                    onValueChange={(value) =>
-                      onThemeChange(value as ShellTheme)
-                    }
-                    value={theme}
-                  >
-                    {themes.map((option) => (
-                      <MenuRadioItem key={option.value} value={option.value}>
-                        {option.label}
-                      </MenuRadioItem>
-                    ))}
-                  </MenuRadioGroup>
-                </MenuGroup>
-              </>
-            ) : null}
-            {onSignOut ? (
-              <>
-                <MenuSeparator />
-                <MenuItem onClick={onSignOut}>
-                  <SignOutIcon aria-hidden="true" />
-                  {labels.signOut}
-                </MenuItem>
-              </>
-            ) : null}
+            <HeaderAccountItems
+              actions={userActions}
+              heading={labels.account}
+              labels={labels}
+              onSignOut={onSignOut}
+              onThemeChange={onThemeChange}
+              theme={theme}
+            />
           </MenuPopup>
         </Menu>
       </SidebarMenuItem>

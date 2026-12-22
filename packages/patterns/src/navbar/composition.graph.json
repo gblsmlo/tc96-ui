@@ -1,0 +1,72 @@
+{
+  "pattern": "navbar",
+  "nodes": [
+    {
+      "id": "Navbar",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarStart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarBrand",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarCenter",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarSearch",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarEnd",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarUserMenu",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Navbar",
+      "child": "NavbarStart",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarStart",
+      "child": "NavbarBrand",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar",
+      "child": "NavbarCenter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarCenter",
+      "child": "NavbarSearch",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar",
+      "child": "NavbarEnd",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarEnd",
+      "child": "NavbarUserMenu",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-navbar--default"
+}
