@@ -121,7 +121,7 @@ export const AnnouncesAndShowsTextOfItsOwn = meta.story({
   },
 })
 
-export const PassesTheUnclampedValueToItsTextFunctions = meta.story({
+export const PassesTheClampedValueToItsTextFunctions = meta.story({
   args: {
     getAriaValueText: (_formatted: string, value: number) =>
       `${value} of 10 GB used`,
@@ -138,8 +138,8 @@ export const PassesTheUnclampedValueToItsTextFunctions = meta.story({
     const meter = canvas.getByRole('meter', { name: 'Storage used' })
     await expect(meter).toHaveAttribute('aria-valuenow', '10')
     await expect(shareOfTrack(meter)).toBeCloseTo(1, 2)
-    await expect(meter).toHaveAttribute('aria-valuetext', '12 of 10 GB used')
-    await expect(canvas.getByText('12 / 10 GB')).toBeVisible()
+    await expect(meter).toHaveAttribute('aria-valuetext', '10 of 10 GB used')
+    await expect(canvas.getByText('10 / 10 GB')).toBeVisible()
   },
 })
 

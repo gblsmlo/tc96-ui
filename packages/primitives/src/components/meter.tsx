@@ -7,16 +7,23 @@ import { cn } from '@tc96/utils'
 /**
  * A graphical display of a value within a known range, as a `div` with `role="meter"`.
  * With no children it renders a `MeterTrack` holding a `MeterIndicator`; children replace that default, so compose `MeterLabel`, `MeterValue` and the track yourself.
+ * `value` is clamped to `[min, max]`, also for `getAriaValueText` and the children of `MeterValue`.
  * Name it with `MeterLabel` or `aria-label`; the value text is announced through `aria-valuetext`.
  */
 export function Meter({
   className,
   children,
+  max = 100,
+  min = 0,
+  value,
   ...props
 }: MeterPrimitive.Root.Props): React.ReactElement {
   return (
     <MeterPrimitive.Root
       className={cn('flex w-full flex-col gap-2', className)}
+      max={max}
+      min={min}
+      value={Math.min(Math.max(value, min), max)}
       {...props}
     >
       {children ? (
