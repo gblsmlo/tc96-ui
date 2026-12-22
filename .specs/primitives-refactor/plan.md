@@ -1,6 +1,6 @@
 # Refatoração dos primitivos para a v0.4.0: plano
 
-- **Status:** em andamento, iniciado pelo dono em 2026-12-21. Fases 0 e 1 feitas; fase 2 a seguir.
+- **Status:** em andamento, iniciado pelo dono em 2026-12-21. Fases 0 e 1 feitas; fase 2 fora do plano (#918); fase 3 em andamento.
 - **Date:** 2026-12-21
 - **Origin:** pedido do dono em 2026-12-21: auditar e refatorar os primitivos para fechar a v0.4.0, seguir as foundations, evitar sobrescrever CSS e tirar o tamanho `xs` do design system.
 - **Base:** `main` em `c5a34b20`.
@@ -28,8 +28,8 @@ Lido no código e medido por busca e por análise da árvore de sintaxe, sem con
 | A4 | `xs` em dois patterns: avatar de pessoa e largura do esqueleto do chat | `person-option-content.tsx:8`, `chats-panel/core.ts:9` | 1 |
 | A5 | `xs` disfarçado: avatar de 16px feito por classe | `flow-step-node.tsx:117`, `flow-inspector-details.tsx:69`, `rich-text-editor/plugins.tsx:132`, `dashboard-4.tsx:350`, `revenue-renewals-cells.tsx:110` | 1 |
 | A6 | O teste que compara `TOKENS.md` com o código falha 18 de 18: procura em `packages/ui`, e os arquivos estão em `packages/primitives`. Não roda no CI | `scripts/ui-tokens.test.ts:6` | 0 |
-| A7 | Cor fora dos tokens: `bg-black/32` em 4 fundos de overlay, `text-white` no Button e no Badge `destructive`, `bg-white` no Slider | `dialog.tsx:45`, `alert-dialog.tsx:38`, `sheet.tsx:40`, `drawer.tsx:116`, `button.tsx:36`, `badge.tsx:27`, `slider.tsx:64` | 2 |
-| A8 | Sombra de borda interna escrita à mão em 26 primitivos (`black/4%` no claro, `white/6%` no escuro), com variações de 2%, 6% e 8% | `input.tsx:48`, `select.tsx:22`, `menu.tsx:75` e outros | 2 |
+| A7 | Cor fora dos tokens: `bg-black/32` em 4 fundos de overlay, `text-white` no Button e no Badge `destructive`, `bg-white` no Slider | `dialog.tsx:45`, `alert-dialog.tsx:38`, `sheet.tsx:40`, `drawer.tsx:116`, `button.tsx:36`, `badge.tsx:27`, `slider.tsx:64` | #918 |
+| A8 | Sombra de borda interna escrita à mão em 26 primitivos (`black/4%` no claro, `white/6%` no escuro), com variações de 2%, 6% e 8% | `input.tsx:48`, `select.tsx:22`, `menu.tsx:75` e outros | #918 |
 | A9 | `!important` em 5 linhas | `otp-field.tsx:26`, `drawer.tsx:399`, `segmented-control.tsx:94`, `sidebar.tsx:32,41` | 3 |
 | A10 | `transition-all` em 7 primitivos | accordion, alert-dialog, dialog, sheet, meter, progress, sidebar | 3 |
 | A11 | Desabilitado com `opacity-50` só na Sidebar; os demais usam `opacity-64` | `sidebar.tsx` | 3 |
@@ -56,8 +56,8 @@ Um PR por fase; a fase 1 tem dois (Avatar, depois `xs`) e a fase 4 tem um por pr
 |---|---|---|
 | 0. Rede de proteção | corrigir o caminho em `ui-tokens.test.ts` e o que ele acusar | — |
 | 1. Avatar com `size` e fim do `xs` | prop `size` no Avatar e no AvatarGroup, consumidores migrados; depois `xs` vira `sm` nos componentes | 0 |
-| 2. Tokens que faltam | fundo de overlay, texto sobre `destructive`, sombra de borda interna; troca nos primitivos | 1 |
-| 3. Limpeza por família | A9 a A12 | 2 |
+| 2. Tokens que faltam | fora do plano: análise futura na #918 | |
+| 3. Limpeza por família | A9 a A12 | 1 |
 | 4. Fim das sobrescritas | espaço no Card, forma redonda no Button; consumidores migrados | 3 |
 | 5. Fechamento da v0.4.0 | changeset, guia de migração, API pública, gate completo no CI | 4 |
 
@@ -122,20 +122,9 @@ Na implementação (2026-12-21):
 - O recuo do cabeçalho com linhas que expandem acompanha o botão de 28px no DataGrid e no DataTable, agora com teste nos dois.
 - O cabeçalho do RecordGroup reserva 28px; o rodapé do card do kanban cresce 4px.
 
-### Fase 2: tokens que faltam
+### Fase 2: tokens que faltam (fora do plano)
 
-Antecipa parte da fase 3 do plano de tokens, só para os primitivos.
-
-| Token proposto | Substitui | Valor inicial |
-|---|---|---|
-| `backdrop` | `bg-black/32` | o atual |
-| `destructive-contrast` | `text-white` sobre `destructive` | branco |
-| `edge-shadow` | a sombra de borda interna | `black/4%` no claro, `white/6%` no escuro |
-
-- `destructive-foreground` não serve: em `docs/TOKENS.md` é o texto destrutivo sobre fundo comum.
-- O botão deslizante do Slider lê um token existente, escolhido na revisão pelo contraste nos dois modos.
-- Segue os passos de "Adding a token" e atualiza `docs/TOKENS.md` e `docs/THEMES.md` no mesmo PR.
-- Pronto quando: nenhum primitivo tem `black` ou `white` em cor ou sombra, fora o brilho do Skeleton e o relevo do Button, que ficam registrados; `test:themes`, `themes:check` e `test:primitives` passam.
+O dono decidiu em 2026-12-21 não criar os tokens agora. A análise de A7 e A8 está na [#918](https://github.com/gblsmlo/tc96-ui/issues/918); as cores e as sombras ficam como estão nas próximas fases.
 
 ### Fase 3: limpeza por família
 
