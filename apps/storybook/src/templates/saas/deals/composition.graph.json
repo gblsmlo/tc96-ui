@@ -23,8 +23,8 @@
       "from": "@tc96/blocks/application/record-preview/record-preview-1"
     },
     {
-      "id": "RecordDialog3",
-      "from": "@tc96/blocks/application/record-dialog/record-dialog-3"
+      "id": "RecordDialogLeads1",
+      "from": "@tc96/blocks/application/record-dialog/leads/record-dialog-leads-1"
     }
   ],
   "edges": [
@@ -54,7 +54,7 @@
     },
     {
       "parent": "AppShellInsetSidebar",
-      "child": "RecordDialog3",
+      "child": "RecordDialogLeads1",
       "slot": "children",
       "cardinality": "one"
     }

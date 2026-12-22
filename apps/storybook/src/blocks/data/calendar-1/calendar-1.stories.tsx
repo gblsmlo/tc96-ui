@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordDialogCalendar1 } from '@tc96/blocks/application/record-dialog/record-dialog-calendar-1'
+import { RecordDialogCalendar1 } from '@tc96/blocks/application/record-dialog/calendar/record-dialog-calendar-1'
 import {
   Calendar1,
   type Calendar1Props,

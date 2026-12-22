@@ -2,7 +2,7 @@ import type {
   FinanceRecordDialogAccount,
   FinanceRecordDialogCategoryOption,
   FinanceRecordDialogPerson,
-} from '@tc96/blocks/application/record-dialog/record-dialog-finance-1'
+} from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-1'
 import type { PropertyOption } from '@tc96/patterns'
 
 export const saasAccounts: readonly FinanceRecordDialogAccount[] = [

@@ -1,7 +1,7 @@
 import {
-  RecordDialogTask1,
-  type RecordDialogTask1Values,
-} from '@tc96/blocks/application/record-dialog/record-dialog-task-1'
+  RecordDialogTasks1,
+  type RecordDialogTasks1Values,
+} from '@tc96/blocks/application/record-dialog/tasks/record-dialog-tasks-1'
 import {
   Tasks1,
   type Tasks1Props,
@@ -146,7 +146,7 @@ const subtaskOf = (parent: TasksTask, action: Action): TasksTask => {
   }
 }
 
-const taskOf = (id: string, values: RecordDialogTask1Values): TasksTask => ({
+const taskOf = (id: string, values: RecordDialogTasks1Values): TasksTask => ({
   assigneeIds: [...values.assigneeIds],
   creatorId: null,
   dueAt: values.dueAt,
@@ -273,7 +273,7 @@ function TasksScreen({
         records={shown.page}
         total={shown.total}
       />
-      <RecordDialogTask1
+      <RecordDialogTasks1
         defaultValues={{ status: 'todo', visibility: 'workspace' }}
         onCreate={(values) => {
           const id = `nova-${nextId.current++}`

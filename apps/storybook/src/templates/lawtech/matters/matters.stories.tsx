@@ -2,18 +2,18 @@ import { ScalesIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import {
-  legalRecordDialogActions,
-  legalRecordDialogClients,
-  legalRecordDialogContracts,
-  legalRecordDialogDivisions,
-  legalRecordDialogHeldNumber,
-  legalRecordDialogLawyers,
-  legalRecordDialogMatterPhases,
-  legalRecordDialogOwners,
-  legalRecordDialogPhases,
-  legalRecordDialogSubjects,
-  legalRecordDialogVenues,
-} from '../../../blocks/application/record-dialog/fixtures/legal-record-dialog.ts'
+  recordDialogLegal1Actions,
+  recordDialogLegal1Clients,
+  recordDialogLegal1Contracts,
+  recordDialogLegal1Divisions,
+  recordDialogLegal1HeldNumber,
+  recordDialogLegal1Lawyers,
+  recordDialogLegal1MatterPhases,
+  recordDialogLegal1Owners,
+  recordDialogLegal1Phases,
+  recordDialogLegal1Subjects,
+  recordDialogLegal1Venues,
+} from '../../../blocks/application/record-dialog/fixtures/record-dialog-legal.ts'
 import {
   documentsValue,
   financeFieldsValue,
@@ -66,21 +66,21 @@ const previewRecords: MattersPreviewRecord[] = matters.map((matter) => ({
 const meta = {
   args: {
     dialog: {
-      actions: legalRecordDialogActions,
-      clients: legalRecordDialogClients,
-      contracts: legalRecordDialogContracts,
+      actions: recordDialogLegal1Actions,
+      clients: recordDialogLegal1Clients,
+      contracts: recordDialogLegal1Contracts,
       currentUserId: 'admin',
-      divisions: legalRecordDialogDivisions,
-      heldNumbers: [legalRecordDialogHeldNumber],
-      lawyers: legalRecordDialogLawyers,
-      matterPhases: legalRecordDialogMatterPhases,
+      divisions: recordDialogLegal1Divisions,
+      heldNumbers: [recordDialogLegal1HeldNumber],
+      lawyers: recordDialogLegal1Lawyers,
+      matterPhases: recordDialogLegal1MatterPhases,
       onOpenHeld: fn(),
       onSave: fn(),
       onSearch: fn(),
-      owners: legalRecordDialogOwners,
-      phases: legalRecordDialogPhases,
-      subjects: legalRecordDialogSubjects,
-      venues: legalRecordDialogVenues,
+      owners: recordDialogLegal1Owners,
+      phases: recordDialogLegal1Phases,
+      subjects: recordDialogLegal1Subjects,
+      venues: recordDialogLegal1Venues,
     },
     legal: {
       catalogs: { clients, people: owners, phases, tags },

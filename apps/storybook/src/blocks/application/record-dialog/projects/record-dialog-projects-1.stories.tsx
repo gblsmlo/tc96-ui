@@ -1,0 +1,29 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { RecordDialogProjects1 } from '@tc96/blocks/application/record-dialog/projects/record-dialog-projects-1'
+import { fn } from 'storybook/test'
+import {
+  recordDialogProjects1People,
+  recordDialogProjects1Repos,
+} from '../fixtures/record-dialog-projects-1.ts'
+
+const meta = {
+  args: {
+    labels: { titleAncestor: 'Lemind' },
+    onCreate: fn(),
+    onOpenChange: fn(),
+    open: true,
+    people: recordDialogProjects1People,
+    repos: recordDialogProjects1Repos,
+  },
+  component: RecordDialogProjects1,
+  parameters: { layout: 'padded' },
+  title: 'Blocks/Application/Record Dialog/Projects/RecordDialogProjects1',
+} satisfies Meta<typeof RecordDialogProjects1>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {
+  name: 'RecordDialogProjects1',
+}

@@ -189,12 +189,12 @@ export const blockNames = [
   'document-2',
   'calendar-1',
   'record-dialog-calendar-1',
-  'record-dialog-3',
-  'record-dialog-4',
-  'record-dialog-document-1',
-  'record-dialog-document-2',
-  'record-dialog-document-3',
-  'record-dialog-legal',
+  'record-dialog-leads-1',
+  'record-dialog-contacts-1',
+  'record-dialog-documents-1',
+  'record-dialog-documents-2',
+  'record-dialog-documents-3',
+  'record-dialog-legal-1',
   'record-dialog-finance-1',
   'record-dialog-finance-2',
   'record-dialog-finance-3',
@@ -202,21 +202,21 @@ export const blockNames = [
   'record-dialog-finance-5',
   'record-dialog-finance-6',
   'record-dialog-finance-7',
-  'record-dialog-7',
-  'record-dialog-task-1',
-  'record-dialog-task-2',
+  'record-dialog-projects-1',
+  'record-dialog-tasks-1',
+  'record-dialog-tasks-2',
   'record-group-1',
   'record-group-2',
   'record-group-3',
   'record-preview-1',
   'record-preview-2',
   'record-preview-3',
-  'record-properties-calendar',
-  'record-properties-contacts',
-  'record-properties-leads',
-  'record-properties-legal',
-  'record-properties-notes',
-  'record-properties-projects',
+  'record-properties-calendar-1',
+  'record-properties-contacts-1',
+  'record-properties-leads-1',
+  'record-properties-legal-1',
+  'record-properties-notes-1',
+  'record-properties-projects-1',
   'view-settings-1',
   'view-settings-2',
   'view-settings-3',
@@ -360,45 +360,57 @@ export const blockSources: Record<BlockName, string> = {
   'document-2': 'data/document-2',
   'calendar-1': 'data/calendar-1',
   'record-dialog-calendar-1':
-    'application/record-dialog/record-dialog-calendar-1',
-  'record-dialog-3': 'application/record-dialog/record-dialog-3',
-  'record-dialog-4': 'application/record-dialog/record-dialog-4',
-  'record-dialog-document-1':
-    'application/record-dialog/record-dialog-document-1',
-  'record-dialog-document-2':
-    'application/record-dialog/record-dialog-document-2',
-  'record-dialog-document-3':
-    'application/record-dialog/record-dialog-document-3',
-  'record-dialog-legal': 'application/record-dialog/legal',
+    'application/record-dialog/calendar/record-dialog-calendar-1',
+  'record-dialog-leads-1':
+    'application/record-dialog/leads/record-dialog-leads-1',
+  'record-dialog-contacts-1':
+    'application/record-dialog/contacts/record-dialog-contacts-1',
+  'record-dialog-documents-1':
+    'application/record-dialog/documents/record-dialog-documents-1',
+  'record-dialog-documents-2':
+    'application/record-dialog/documents/record-dialog-documents-2',
+  'record-dialog-documents-3':
+    'application/record-dialog/documents/record-dialog-documents-3',
+  'record-dialog-legal-1':
+    'application/record-dialog/legal/record-dialog-legal-1',
   'record-dialog-finance-1':
-    'application/record-dialog/record-dialog-finance-1',
+    'application/record-dialog/finance/record-dialog-finance-1',
   'record-dialog-finance-2':
-    'application/record-dialog/record-dialog-finance-2',
+    'application/record-dialog/finance/record-dialog-finance-2',
   'record-dialog-finance-3':
-    'application/record-dialog/record-dialog-finance-3',
+    'application/record-dialog/finance/record-dialog-finance-3',
   'record-dialog-finance-4':
-    'application/record-dialog/record-dialog-finance-4',
+    'application/record-dialog/finance/record-dialog-finance-4',
   'record-dialog-finance-5':
-    'application/record-dialog/record-dialog-finance-5',
+    'application/record-dialog/finance/record-dialog-finance-5',
   'record-dialog-finance-6':
-    'application/record-dialog/record-dialog-finance-6',
+    'application/record-dialog/finance/record-dialog-finance-6',
   'record-dialog-finance-7':
-    'application/record-dialog/record-dialog-finance-7',
-  'record-dialog-7': 'application/record-dialog/record-dialog-7',
-  'record-dialog-task-1': 'application/record-dialog/record-dialog-task-1',
-  'record-dialog-task-2': 'application/record-dialog/record-dialog-task-2',
+    'application/record-dialog/finance/record-dialog-finance-7',
+  'record-dialog-projects-1':
+    'application/record-dialog/projects/record-dialog-projects-1',
+  'record-dialog-tasks-1':
+    'application/record-dialog/tasks/record-dialog-tasks-1',
+  'record-dialog-tasks-2':
+    'application/record-dialog/tasks/record-dialog-tasks-2',
   'record-group-1': 'application/record-group/record-group-1',
   'record-group-2': 'application/record-group/record-group-2',
   'record-group-3': 'application/record-group/record-group-3',
   'record-preview-1': 'application/record-preview/record-preview-1',
   'record-preview-2': 'application/record-preview/record-preview-2',
   'record-preview-3': 'application/record-preview/record-preview-3',
-  'record-properties-calendar': 'application/record-properties/calendar',
-  'record-properties-contacts': 'application/record-properties/contacts',
-  'record-properties-leads': 'application/record-properties/leads',
-  'record-properties-legal': 'application/record-properties/legal',
-  'record-properties-notes': 'application/record-properties/notes',
-  'record-properties-projects': 'application/record-properties/projects',
+  'record-properties-calendar-1':
+    'application/record-properties/calendar/record-properties-calendar-1',
+  'record-properties-contacts-1':
+    'application/record-properties/contacts/record-properties-contacts-1',
+  'record-properties-leads-1':
+    'application/record-properties/leads/record-properties-leads-1',
+  'record-properties-legal-1':
+    'application/record-properties/legal/record-properties-legal-1',
+  'record-properties-notes-1':
+    'application/record-properties/notes/record-properties-notes-1',
+  'record-properties-projects-1':
+    'application/record-properties/projects/record-properties-projects-1',
   'view-settings-1': 'application/view-settings/view-settings-1',
   'view-settings-2': 'application/view-settings/view-settings-2',
   'view-settings-3': 'application/view-settings/view-settings-3',
@@ -418,13 +430,28 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
     'record-dialog-finance-6',
     'record-dialog-finance-7',
   ],
-  legal: ['record-dialog-legal'],
-  'tasks-1': ['record-dialog-task-1'],
-  'tasks-2': ['record-dialog-task-1'],
+  legal: ['record-dialog-legal-1'],
+  'tasks-1': ['record-dialog-tasks-1'],
+  'tasks-2': ['record-dialog-tasks-1'],
 }
 /** The blocks that answer for an item that left the catalog under its old name. */
 export const replacedItems: Record<string, BlockName[]> = {
   tasks: ['tasks-1', 'tasks-2'],
+  'record-dialog-3': ['record-dialog-leads-1'],
+  'record-dialog-4': ['record-dialog-contacts-1'],
+  'record-dialog-7': ['record-dialog-projects-1'],
+  'record-dialog-legal': ['record-dialog-legal-1'],
+  'record-dialog-document-1': ['record-dialog-documents-1'],
+  'record-dialog-document-2': ['record-dialog-documents-2'],
+  'record-dialog-document-3': ['record-dialog-documents-3'],
+  'record-dialog-task-1': ['record-dialog-tasks-1'],
+  'record-dialog-task-2': ['record-dialog-tasks-2'],
+  'record-properties-calendar': ['record-properties-calendar-1'],
+  'record-properties-contacts': ['record-properties-contacts-1'],
+  'record-properties-leads': ['record-properties-leads-1'],
+  'record-properties-legal': ['record-properties-legal-1'],
+  'record-properties-notes': ['record-properties-notes-1'],
+  'record-properties-projects': ['record-properties-projects-1'],
 }
 export function isBlock(name: string): name is BlockName {
   return blockNames.includes(name as BlockName)

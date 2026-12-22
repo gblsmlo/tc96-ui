@@ -5,7 +5,7 @@ import {
   type FinanceRecordDialogPerson,
   RecordDialogFinance1,
   type RecordDialogFinance1Values,
-} from '@tc96/blocks/application/record-dialog/record-dialog-finance-1'
+} from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-1'
 import {
   type FinanceRecordPreviewSchema,
   financeRecordPreviewSchema,

@@ -1,0 +1,116 @@
+'use client'
+
+import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
+import {
+  extendRecordDialog,
+  type RecordDialogDefinition,
+  type RecordDialogFormProps,
+  type RecordDialogValue,
+} from '@tc96/patterns/record-dialog/core'
+import { Text } from '@tc96/primitives/text'
+import { useMemo } from 'react'
+import {
+  accountOptions,
+  categoryOptions,
+  defaultAccountId,
+} from '../../shared/finance-accounts'
+import {
+  type FinanceCaseExpenseRecordDialogSchema,
+  financeCaseExpenseRecordDialogSchema,
+} from '../../shared/finance-case-expenses-schema-ui'
+import {
+  financeRecordDialogEditTexts,
+  financeRecordDialogMessages,
+  resolveFinanceRecordDialogDisplayLabels,
+} from '../../shared/finance-labels'
+import {
+  financeRecordDayOf,
+  financeRecordDialogSeed,
+  hasFinanceRecordProperty,
+} from '../../shared/finance-values'
+import type { RecordDialogFinance2Props } from './types'
+
+/** The create and edit dialog of an expense of one case with one labeled row per property: `RecordDialogForm` in its row layout, drawn from `financeCaseExpenseRecordDialogSchema` (`shared/finance-case-expenses-schema-ui.ts`, the file to edit) in two steps, Pagamento (Valor, Pago em, Conta) and Classificação (Categoria, Centro de custo, Reembolsável pelo cliente, Comprovantes). The Descrição, Valor above zero and Conta are required, and Pago em is no later than `today`. Without `canReimburse` the reimbursement stays off and locked, with its hint under the last step. Passing `values` edits that record. It never saves and never fetches: `onCreate` receives the values of the schema, the receipts as `File` objects. An app adds, changes or removes properties with `extendRecordDialog` on the schema and passes the result to `schema`. */
+export function RecordDialogFinance2<
+  S extends RecordDialogDefinition = FinanceCaseExpenseRecordDialogSchema,
+>({
+  accounts,
+  canReimburse = true,
+  categories,
+  children,
+  defaultValues,
+  displayLabels,
+  locale = 'pt-BR',
+  options,
+  schema,
+  target,
+  texts,
+  timeZone,
+  titleAncestor = target.label,
+  today,
+  values,
+  ...props
+}: Readonly<RecordDialogFinance2Props<S>>) {
+  const editing = values !== undefined
+  const base: RecordDialogDefinition =
+    schema ?? financeCaseExpenseRecordDialogSchema
+  const locked = !canReimburse && hasFinanceRecordProperty(base, 'reimbursable')
+  const shown = useMemo(
+    () =>
+      locked
+        ? extendRecordDialog(base, {
+            change: { properties: { reimbursable: { readOnly: true } } },
+          })
+        : base,
+    [base, locked],
+  )
+  const day = financeRecordDayOf(today, timeZone) ?? today
+  const seed = financeRecordDialogSeed(
+    shown,
+    {
+      accountId: defaultAccountId(accounts, 'expense'),
+      dueOn: day,
+      ...defaultValues,
+      ...values,
+      ...(locked ? { reimbursable: false } : {}),
+    },
+    timeZone,
+  )
+
+  return (
+    <RecordDialogForm
+      {...props}
+      defaultValues={seed as Partial<RecordDialogValue<S>>}
+      displayLabels={resolveFinanceRecordDialogDisplayLabels(displayLabels)}
+      key={`${shown.key}-${editing ? 'edit' : 'create'}`}
+      layout="row"
+      locale={locale}
+      options={
+        {
+          ...options,
+          accountId: accountOptions(accounts, 'expense'),
+          categoryId: categoryOptions(categories, 'expense'),
+        } as RecordDialogFormProps<S>['options']
+      }
+      schema={shown as unknown as S}
+      texts={{
+        ...(editing ? financeRecordDialogEditTexts.caseExpense : {}),
+        ...texts,
+      }}
+      timeZone={timeZone}
+      titleAncestor={titleAncestor}
+      today={day}
+    >
+      {(current) => (
+        <>
+          {typeof children === 'function' ? children(current) : children}
+          {locked ? (
+            <Text foreground="muted" render={<p />} size="sm">
+              {financeRecordDialogMessages.reimbursableLocked}
+            </Text>
+          ) : null}
+        </>
+      )}
+    </RecordDialogForm>
+  )
+}

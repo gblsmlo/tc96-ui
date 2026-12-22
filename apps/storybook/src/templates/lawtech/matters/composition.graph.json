@@ -23,8 +23,8 @@
       "from": "@tc96/blocks/application/record-preview/record-preview-1"
     },
     {
-      "id": "LegalRecordDialog",
-      "from": "@tc96/blocks/application/record-dialog/legal"
+      "id": "RecordDialogLegal1",
+      "from": "@tc96/blocks/application/record-dialog/legal/record-dialog-legal-1"
     }
   ],
   "edges": [
@@ -54,7 +54,7 @@
     },
     {
       "parent": "AppShellInsetSidebar",
-      "child": "LegalRecordDialog",
+      "child": "RecordDialogLegal1",
       "slot": "children",
       "cardinality": "one"
     }

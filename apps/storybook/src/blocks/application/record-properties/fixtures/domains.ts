@@ -1,9 +1,9 @@
-import type { CalendarRecordPropertiesProps } from '@tc96/blocks/application/record-properties/calendar'
-import type { ContactsRecordPropertiesProps } from '@tc96/blocks/application/record-properties/contacts'
-import type { LeadsRecordPropertiesProps } from '@tc96/blocks/application/record-properties/leads'
-import type { LegalRecordPropertiesProps } from '@tc96/blocks/application/record-properties/legal'
-import type { NotesRecordPropertiesProps } from '@tc96/blocks/application/record-properties/notes'
-import type { ProjectsRecordPropertiesProps } from '@tc96/blocks/application/record-properties/projects'
+import type { RecordPropertiesCalendar1Props } from '@tc96/blocks/application/record-properties/calendar/record-properties-calendar-1/record-properties-calendar-1'
+import type { RecordPropertiesContacts1Props } from '@tc96/blocks/application/record-properties/contacts/record-properties-contacts-1/record-properties-contacts-1'
+import type { RecordPropertiesLeads1Props } from '@tc96/blocks/application/record-properties/leads/record-properties-leads-1/record-properties-leads-1'
+import type { RecordPropertiesLegal1Props } from '@tc96/blocks/application/record-properties/legal/record-properties-legal-1/record-properties-legal-1'
+import type { RecordPropertiesNotes1Props } from '@tc96/blocks/application/record-properties/notes/record-properties-notes-1/record-properties-notes-1'
+import type { RecordPropertiesProjects1Props } from '@tc96/blocks/application/record-properties/projects/record-properties-projects-1/record-properties-projects-1'
 import type { PersonPropertyOption } from '@tc96/patterns/properties/display/person/person-property'
 
 const people: readonly PersonPropertyOption[] = [
@@ -18,7 +18,7 @@ const tags: readonly PersonPropertyOption[] = [
   { label: 'Urgente', value: 'urgent' },
 ]
 
-export const calendarRecordProperties = {
+export const recordPropertiesCalendar1 = {
   ariaLabel: 'Propriedades do compromisso',
   options: { attendees: people, owner: people },
   value: {
@@ -29,9 +29,9 @@ export const calendarRecordProperties = {
     modality: 'in-person',
     owner: 'ana',
   },
-} satisfies CalendarRecordPropertiesProps
+} satisfies RecordPropertiesCalendar1Props
 
-export const contactsRecordProperties = {
+export const recordPropertiesContacts1 = {
   ariaLabel: 'Propriedades do contato',
   options: { owner: people, tags },
   value: {
@@ -42,9 +42,9 @@ export const contactsRecordProperties = {
     phone: '+55 11 98765-4321',
     tags: ['client'],
   },
-} satisfies ContactsRecordPropertiesProps
+} satisfies RecordPropertiesContacts1Props
 
-export const leadsRecordProperties = {
+export const recordPropertiesLeads1 = {
   ariaLabel: 'Propriedades do lead',
   options: {
     owner: people,
@@ -64,9 +64,9 @@ export const leadsRecordProperties = {
     status: 'open',
     tags: ['urgent'],
   },
-} satisfies LeadsRecordPropertiesProps
+} satisfies RecordPropertiesLeads1Props
 
-export const legalRecordProperties = {
+export const recordPropertiesLegal1 = {
   ariaLabel: 'Propriedades do processo',
   options: {
     client: [{ fallback: 'JA', label: 'João Almeida', value: 'joao' }],
@@ -86,9 +86,9 @@ export const legalRecordProperties = {
     phase: 'knowledge',
     tags: ['client'],
   },
-} satisfies LegalRecordPropertiesProps
+} satisfies RecordPropertiesLegal1Props
 
-export const notesRecordProperties = {
+export const recordPropertiesNotes1 = {
   ariaLabel: 'Propriedades da nota',
   options: { owner: people, tags },
   value: {
@@ -97,9 +97,9 @@ export const notesRecordProperties = {
     tags: ['internal'],
     updatedAt: '2026-12-05',
   },
-} satisfies NotesRecordPropertiesProps
+} satisfies RecordPropertiesNotes1Props
 
-export const projectsRecordProperties = {
+export const recordPropertiesProjects1 = {
   ariaLabel: 'Propriedades do projeto',
   options: { members: people, owner: people, tags },
   value: {
@@ -110,4 +110,4 @@ export const projectsRecordProperties = {
     status: 'in-progress',
     tags: ['client', 'urgent'],
   },
-} satisfies ProjectsRecordPropertiesProps
+} satisfies RecordPropertiesProjects1Props

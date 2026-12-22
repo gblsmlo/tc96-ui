@@ -1,4 +1,4 @@
-import type { FinanceRecordDialogAccount } from '@tc96/blocks/application/record-dialog/record-dialog-finance-1'
+import type { FinanceRecordDialogAccount } from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-1'
 import type { PropertyOption } from '@tc96/patterns'
 
 export const fintechAccounts: readonly FinanceRecordDialogAccount[] = [

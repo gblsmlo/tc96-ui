@@ -121,10 +121,10 @@ import { Card1 } from '@tc96/blocks/card/card-1'
 | Flow editor | `flow-1` to `flow-4` | 4 |
 | Rich text editor | `rich-text-editor-1` to `rich-text-editor-5` | 5 |
 | View settings | `view-settings-1` to `view-settings-5` | 5 |
-| Record dialog | `record-dialog-task-1`, `record-dialog-task-2`, `record-dialog-calendar-1`, `record-dialog-document-1`, `record-dialog-document-2`, `record-dialog-document-3`, `record-dialog-3`, `record-dialog-4`, `record-dialog-7`, `record-dialog-legal`, `record-dialog-finance-1` to `record-dialog-finance-7` | 17 |
+| Record dialog | `record-dialog-tasks-1`, `record-dialog-tasks-2`, `record-dialog-calendar-1`, `record-dialog-documents-1`, `record-dialog-documents-2`, `record-dialog-documents-3`, `record-dialog-leads-1`, `record-dialog-contacts-1`, `record-dialog-projects-1`, `record-dialog-legal-1`, `record-dialog-finance-1` to `record-dialog-finance-7` | 17 |
 | Record group | `record-group-1` (fields), `record-group-2` (list), `record-group-3` (metrics), each with one schema per category | 3 |
 | Record preview | `record-preview-1` (groups), `record-preview-2` (tabs), `record-preview-3` (documents, with a cover), each with one schema per variation | 3 |
-| Record properties | One block per domain: `record-properties-calendar`, `-contacts`, `-leads`, `-legal`, `-notes`, `-projects` | 6 |
+| Record properties | One block per entity: `record-properties-calendar-1`, `record-properties-contacts-1`, `record-properties-leads-1`, `record-properties-legal-1`, `record-properties-notes-1`, `record-properties-projects-1` | 6 |
 | AI chat | `ai-chat-1` | 1 |
 | Data | One block per domain: `calendar-1`, `crm`, `document-1`, `document-2`, `finance`, `inbox-1`, `inventory`, `legal`, `marketing`, `projects`, `revenue`, `support`, `team`; and `tasks-1` (flat list), `tasks-2` (with sub-tasks) | 15 |
 

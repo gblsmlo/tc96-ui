@@ -1,0 +1,23 @@
+{
+  "block": "application/record-properties/legal/record-properties-legal-1",
+  "domains": ["lawtech"],
+  "nodes": [
+    {
+      "id": "RecordPropertiesLegal1",
+      "from": "@tc96/blocks/application/record-properties/legal/record-properties-legal-1"
+    },
+    {
+      "id": "RecordProperties",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordPropertiesLegal1",
+      "child": "RecordProperties",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-properties-legal--default"
+}

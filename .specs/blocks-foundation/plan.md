@@ -1,6 +1,6 @@
 # Foundation de blocks: plano
 
-- **Status:** aprovado pelo dono em 2026-12-22; fase 1 no PR #956, fase 2 no #957, fase 3 nos #958 e #959; fase 4 em andamento (`tasks` no #960)
+- **Status:** aprovado pelo dono em 2026-12-22; fase 1 no PR #956, fase 2 no #957, fase 3 nos #958 e #959; fase 4 em andamento (`tasks` no #960, Auth no #963)
 - **Date:** 2026-12-22
 - **Origin:** pedido do dono em 2026-12-22: criar uma base sólida e documentada para blocks, seguida com rigidez, com o nome no modelo `Tasks1` e `Tasks2`; as decisões e skills anteriores não contam
 - **Regras:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), decididas no [ADR 0019](../adr/0019-blocks-foundation.md)
@@ -112,7 +112,7 @@ Um pull request por fase; na fase 4, um por entidade.
 - **Quebra.** `tc96 add` com nome antigo passa a falhar. A recusa mostra o nome novo.
 - **API pública.** 28 itens mudam em `public-api-exports.json`; os exports de `@tc96/ui` não mudam.
 - **Skills atuais.** `block-write` cita `blocks/data/tasks` e diz que o block nunca é editado, contra `BLOCK-16`. Até as skills novas, `docs/BLOCKS.md` registra que a foundation vale sobre elas.
-- **Diálogo jurídico.** `LegalRecordDialog` tem uma prop `kind` (`lawsuit` ou `matter`). A checagem achou também uma prop `context`. A fase 4 confere se são dois casos de uso; se forem, viram `record-dialog-legal-1` e `-2` (`BLOCK-11`).
+- **Diálogo jurídico.** Resolvido: é um block só, `record-dialog-legal-1`. `kind` diz qual registro o diálogo cria ou edita, e a primeira etapa já oferece os dois no mesmo fluxo; separar deixaria um diálogo contido no outro. A prop `context` tinha um valor só, que nada lia, e saiu.
 - **Outras sessões.** Há três worktrees abertos neste repositório. A fase 4 move muitas pastas e precisa começar com eles integrados.
 
 - **Schemas de dois grupos.** Record Group e Record Preview usam os schemas de `application/shared/record-group/`, contra `BLOCK-19`. A fase 4 decide se cada grupo ganha a sua cópia ou se a regra muda.
