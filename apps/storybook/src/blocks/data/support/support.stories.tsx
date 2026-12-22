@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  Support,
-  type SupportProps,
+  Support1 as Support1Block,
+  type Support1Props,
+} from '@tc96/blocks/data/support/support-1'
+import {
+  Support2 as Support2Block,
+  type Support2Props,
   type SupportRule,
-  type SupportRulesProps,
-} from '@tc96/blocks/data/support'
+} from '@tc96/blocks/data/support/support-2'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -14,7 +17,6 @@ const pageSize = 10
 
 const meta = {
   args: {
-    context: 'tickets',
     onAction: fn(),
     onStateChange: fn(),
     owners,
@@ -23,16 +25,15 @@ const meta = {
     search: '',
     total: tickets.length,
   },
-  component: metaComponent<SupportProps>(Support),
+  component: metaComponent<Support1Props>(Support1Block),
   parameters: {
     docs: {
       usage: `
-import { Support } from '@tc96/blocks/data/support'
+import { Support1 } from '@tc96/blocks/data/support/support-1'
 
 export function SupportQueue({ page, state, onStateChange, onAction }) {
   return (
-    <Support
-      context="tickets"
+    <Support1
       onAction={onAction}
       onStateChange={onStateChange}
       pageCount={page.pageCount}
@@ -46,17 +47,15 @@ export function SupportQueue({ page, state, onStateChange, onAction }) {
     },
     layout: 'padded',
   },
-  render: (args) => <Support<undefined> {...args} />,
+  subcomponents: { Support2: metaComponent<Support2Props>(Support2Block) },
   title: 'Blocks/Data/Support',
-} satisfies Meta<SupportProps>
+} satisfies Meta<Support1Props>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  name: 'Support',
-}
+export const Support1: Story = { name: 'Support1' }
 
 function moved<T>(items: readonly T[], from: number, to: number): T[] {
   const next = [...items]
@@ -65,10 +64,10 @@ function moved<T>(items: readonly T[], from: number, to: number): T[] {
   return next
 }
 
-function RoutingRules({ onAction, ...props }: SupportRulesProps) {
+function RoutingRules({ onAction, ...props }: Support2Props) {
   const [order, setOrder] = useState<readonly SupportRule[]>(rules)
   return (
-    <Support
+    <Support2Block
       {...props}
       onAction={(action) => {
         onAction?.(action)
@@ -82,13 +81,17 @@ function RoutingRules({ onAction, ...props }: SupportRulesProps) {
   )
 }
 
-const rulesArgs = { context: 'rules', records: rules } as const
+type RulesStory = StoryObj<Support2Props>
 
-export const Rules: Story = {
-  args: rulesArgs,
-  render: (args) => (
-    <RoutingRules {...(args as unknown as SupportRulesProps)} />
-  ),
+const routingRules = {
+  args: { records: rules },
+  render: (args) => <Support2Block {...args} />,
+} satisfies RulesStory
+
+export const Support2: RulesStory = {
+  ...routingRules,
+  name: 'Support2',
+  render: (args) => <RoutingRules {...args} />,
 }
 
 const [firstRule, secondRule] = rules
@@ -98,8 +101,8 @@ const liveRegionText = () =>
   [...document.querySelectorAll('[id^="dnd-kit-announcement"]')].at(-1)
     ?.textContent ?? ''
 
-export const RuleSwitchReportsAnEdit: Story = {
-  args: rulesArgs,
+export const RuleSwitchReportsAnEdit: RulesStory = {
+  ...routingRules,
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('switch', {
@@ -118,9 +121,9 @@ export const RuleSwitchReportsAnEdit: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const RuleKeyboardMoveReportsOneReorder: Story = {
-  args: rulesArgs,
-  render: Rules.render,
+export const RuleKeyboardMoveReportsOneReorder: RulesStory = {
+  ...routingRules,
+  render: (args) => <RoutingRules {...args} />,
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const handle = await waitFor(() =>
@@ -159,9 +162,9 @@ export const RuleKeyboardMoveReportsOneReorder: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const RuleEscapeReportsNothing: Story = {
-  args: rulesArgs,
-  render: Rules.render,
+export const RuleEscapeReportsNothing: RulesStory = {
+  ...routingRules,
+  render: (args) => <RoutingRules {...args} />,
   play: async ({ args, canvasElement }) => {
     const handle = await waitFor(() =>
       within(canvasElement).getByRole('button', {
@@ -183,8 +186,9 @@ export const RuleEscapeReportsNothing: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const RulesResetOrderReportsTheEvent: Story = {
-  args: { ...rulesArgs, orderChanged: true },
+export const RulesResetOrderReportsTheEvent: RulesStory = {
+  ...routingRules,
+  args: { ...routingRules.args, orderChanged: true },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', { name: 'Restaurar ordem' }),

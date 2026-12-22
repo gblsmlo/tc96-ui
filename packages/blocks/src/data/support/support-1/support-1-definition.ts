@@ -6,7 +6,7 @@ import {
   supportTicketsQueues,
   supportTicketsSorts,
   supportTicketsStatuses,
-} from './options'
+} from './support-1-options'
 import type { SupportTicket } from './types'
 
 const columnLabels = {
@@ -20,7 +20,7 @@ const columnLabels = {
 
 const empty = 'Nenhum chamado para exibir.'
 
-export const supportTicketsDefinition = defineCollection({
+export const support1Definition = defineCollection({
   key: 'support-tickets',
   record: {
     type: collectionType<SupportTicket>(),

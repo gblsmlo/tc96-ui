@@ -20,14 +20,17 @@ import {
   dataPriorities,
   dataPriorityAppearance,
   defaultDataPriorityLabels,
-} from '../shared/properties/data-priority'
+} from '../../shared/properties/data-priority'
 import {
   DataSelect,
   dataSelectOptions,
-} from '../shared/properties/data-properties'
-import type { DataOptionAppearance } from '../shared/properties/types'
-import { supportTicketsQueues, supportTicketsStatuses } from './options'
-import type { supportTicketsDefinition } from './support-tickets-definition'
+} from '../../shared/properties/data-properties'
+import type { DataOptionAppearance } from '../../shared/properties/types'
+import {
+  supportTicketsQueues,
+  supportTicketsStatuses,
+} from './support-1-options'
+import type { support1Definition } from './support-1-definition'
 import type {
   SupportQueue,
   SupportSlaTone,
@@ -35,14 +38,14 @@ import type {
   SupportTicketsPartsOptions,
 } from './types'
 
-/** The props every cell of `supportTicketsParts` receives. */
+/** The props every cell of `support1Parts` receives. */
 export type SupportTicketCellProps = CollectionCellProps<
-  typeof supportTicketsDefinition,
+  typeof support1Definition,
   SupportTicketsPartsOptions
 >
 
 type SupportTicketsSlotProps = CollectionSlotProps<
-  typeof supportTicketsDefinition,
+  typeof support1Definition,
   SupportTicketsPartsOptions
 >
 

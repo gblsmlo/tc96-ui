@@ -1,9 +1,9 @@
 import type {
   SupportPerson,
-  SupportRule,
   SupportSla,
   SupportTicket,
-} from '@tc96/blocks/data/support'
+} from '@tc96/blocks/data/support/support-1'
+import type { SupportRule } from '@tc96/blocks/data/support/support-2'
 
 const sla = {
   breached: (minutes: number): SupportSla => ({
