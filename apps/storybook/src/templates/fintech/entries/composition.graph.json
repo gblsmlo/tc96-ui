@@ -20,7 +20,7 @@
     },
     {
       "id": "Finance1",
-      "from": "@tc96/blocks/data/finance"
+      "from": "@tc96/blocks/data/finance/finance-1"
     },
     {
       "id": "RecordPreview1",

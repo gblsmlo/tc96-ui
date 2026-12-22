@@ -11,25 +11,42 @@ import {
   stateLabels,
   statusLabels,
 } from '@tc96/primitives/lib/vocabulary'
+import { finance1Definition } from './finance-1/finance-1-definition'
+import { finance1Parts } from './finance-1/finance-1-parts'
+import { finance2Definition } from './finance-2/finance-2-definition'
+import { finance2Parts } from './finance-2/finance-2-parts'
+import { finance3Definition } from './finance-3/finance-3-definition'
+import { finance3Parts } from './finance-3/finance-3-parts'
+import { finance4Definition } from './finance-4/finance-4-definition'
+import { finance4Parts } from './finance-4/finance-4-parts'
+import { finance5Definition } from './finance-5/finance-5-definition'
+import { finance5Parts } from './finance-5/finance-5-parts'
 import {
   financeAccountTypeLabels,
   financePaymentMethodLabels,
   financeStateLabels,
   financeTerms,
-} from './finance-labels'
-import { financeParts } from './finance-parts'
-import { financeViews } from './finance-views'
-import type { FinanceContext } from './types'
+} from './shared/finance-labels'
 
-const definitionFiles: Record<FinanceContext, string> = {
-  clientMoney: './finance-client-money-definition.ts',
-  entries: './finance-entries-definition.ts',
-  payments: './finance-payments-definition.ts',
-  receivables: './finance-receivables-definition.ts',
-  statement: './finance-statement-definition.ts',
-}
+const definitions = {
+  'finance-1': finance1Definition,
+  'finance-2': finance2Definition,
+  'finance-3': finance3Definition,
+  'finance-4': finance4Definition,
+  'finance-5': finance5Definition,
+} as const
 
-const contexts = Object.keys(definitionFiles) as FinanceContext[]
+const partsOf = {
+  'finance-1': finance1Parts,
+  'finance-2': finance2Parts,
+  'finance-3': finance3Parts,
+  'finance-4': finance4Parts,
+  'finance-5': finance5Parts,
+} as const
+
+type FinanceBlock = keyof typeof definitions
+
+const blocks = Object.keys(definitions) as FinanceBlock[]
 
 const scanners = {
   ts: new Bun.Transpiler({ loader: 'ts' }),
@@ -104,31 +121,33 @@ function iconsNamedBy(definition: CollectionDefinition): string[] {
 }
 
 describe('finance definitions', () => {
-  for (const context of contexts) {
-    it(`loads the ${context} definition without React, components or icons`, () => {
-      expect(renderingCodeReachedFrom(definitionFiles[context])).toEqual([])
+  for (const block of blocks) {
+    it(`loads the ${block} definition without React, components or icons`, () => {
+      expect(
+        renderingCodeReachedFrom(`./${block}/${block}-definition.ts`),
+      ).toEqual([])
     })
   }
 
-  for (const context of contexts) {
-    it(`draws exactly the ids the ${context} definition declares`, () => {
-      const definition: CollectionDefinition = financeViews[context]
-      const parts = financeParts[context] as unknown as {
+  for (const block of blocks) {
+    it(`draws exactly the ids the ${block} definition declares`, () => {
+      const definition: CollectionDefinition = definitions[block]
+      const parts = partsOf[block] as unknown as {
         cells: Record<string, unknown>
         icons: Record<string, unknown>
       }
       const sorted = (ids: readonly string[]) => [...ids].sort()
       expect({
-        context,
+        block,
         cells: sorted(Object.keys(parts.cells)),
       }).toEqual({
-        context,
+        block,
         cells: sorted(definition.columns.map((column) => column.id)),
       })
       const missingIcons = iconsNamedBy(definition).filter(
         (icon) => !(icon in parts.icons),
       )
-      expect({ context, missingIcons }).toEqual({ context, missingIcons: [] })
+      expect({ block, missingIcons }).toEqual({ block, missingIcons: [] })
     })
   }
 
@@ -172,9 +191,9 @@ describe('finance definitions', () => {
   })
 
   it('shows the vocabulary property labels in every column that names a property', () => {
-    const columnsOf = (context: FinanceContext): unknown =>
-      financeViews[context].labels.columns
-    expect(columnsOf('entries')).toMatchObject({
+    const columnsOf = (block: FinanceBlock): unknown =>
+      definitions[block].labels.columns
+    expect(columnsOf('finance-1')).toMatchObject({
       account: propertyLabels.account,
       amount: propertyLabels.amount,
       case: propertyLabels.case,
@@ -186,26 +205,26 @@ describe('finance definitions', () => {
       owner: propertyLabels.owner,
       situation: propertyLabels.status,
     })
-    expect(columnsOf('receivables')).toMatchObject({
+    expect(columnsOf('finance-2')).toMatchObject({
       amount: propertyLabels.amount,
       charge: propertyLabels.charge,
       due: propertyLabels.due,
       title: propertyLabels.client,
     })
-    expect(columnsOf('statement')).toMatchObject({
+    expect(columnsOf('finance-3')).toMatchObject({
       amount: propertyLabels.amount,
       balance: propertyLabels.balance,
       category: propertyLabels.category,
       counterpartAccount: accountRoleLabels.counterpart(propertyLabels.account),
       kind: propertyLabels.type,
     })
-    expect(columnsOf('payments')).toMatchObject({
+    expect(columnsOf('finance-4')).toMatchObject({
       amount: propertyLabels.amount,
       client: propertyLabels.client,
       method: propertyLabels.method,
       status: propertyLabels.status,
     })
-    expect(columnsOf('clientMoney')).toMatchObject({
+    expect(columnsOf('finance-5')).toMatchObject({
       balance: propertyLabels.balance,
       title: propertyLabels.client,
     })

@@ -3,7 +3,6 @@ import { createAmountFormatter } from '@tc96/core/helpers/format'
 import type {
   FinanceAccountType,
   FinanceChargeStatus,
-  FinanceContext,
   FinanceDirection,
   FinanceEntryKind,
   FinanceEntryType,
@@ -12,14 +11,6 @@ import type {
   FinancePaymentStatus,
   FinanceSituation,
 } from './types'
-
-export const financeContexts: readonly FinanceContext[] = [
-  'entries',
-  'receivables',
-  'statement',
-  'clientMoney',
-  'payments',
-]
 
 export const financeSituations: readonly FinanceSituation[] = [
   'open',

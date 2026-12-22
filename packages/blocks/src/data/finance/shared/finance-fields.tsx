@@ -6,7 +6,7 @@ import {
   DataDate,
   DataOwner,
   DataSelect,
-} from '../shared/properties/data-properties'
+} from '../../shared/properties/data-properties'
 import type {
   FinanceAccountOption,
   FinanceAccountTexts,

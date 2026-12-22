@@ -13,7 +13,7 @@ import type {
   FinancePerson,
   FinanceReceivable,
   FinanceStatementLine,
-} from '@tc96/blocks/data/finance'
+} from '@tc96/blocks/data/finance/finance-1'
 import type { FinanceDataset } from './dataset.ts'
 import type { FinanceCreateDialog } from './finance-screen.tsx'
 

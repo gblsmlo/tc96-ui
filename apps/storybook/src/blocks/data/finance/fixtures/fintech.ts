@@ -5,7 +5,7 @@ import type {
   FinancePayment,
   FinancePerson,
   FinanceStatementLine,
-} from '@tc96/blocks/data/finance'
+} from '@tc96/blocks/data/finance/finance-1'
 import { type FinanceDataset, periods, statementOf } from './dataset.ts'
 
 const owners: FinancePerson[] = [

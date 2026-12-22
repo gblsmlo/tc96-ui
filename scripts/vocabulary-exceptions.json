@@ -40,9 +40,9 @@
     "reason": "labels.ts feeds the React-free Legal definitions and @tc96/ui/lib/vocabulary imports Phosphor, so the property and status labels are repeated; legal-definition.test.ts fails when they differ from the vocabulary."
   },
   {
-    "file": "packages/blocks/src/data/finance/finance-labels.ts",
+    "file": "packages/blocks/src/data/finance/shared/finance-labels.ts",
     "match": "from the vocabulary",
-    "reason": "finance-labels.ts feeds the React-free finance definitions and @tc96/ui/lib/vocabulary imports Phosphor, so the property, empty and state labels are repeated; finance-definition.test.ts fails when they differ from the vocabulary."
+    "reason": "finance-labels.ts feeds the React-free finance definitions and @tc96/ui/lib/vocabulary imports Phosphor, so the property, empty and state labels are repeated; finance-definitions.test.ts fails when they differ from the vocabulary."
   },
   {
     "file": "packages/blocks/src/data/tasks/shared/tasks-definition.ts",

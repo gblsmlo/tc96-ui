@@ -18,7 +18,7 @@ A block family has rules of its own on top of the steps below. Find the case of 
 | Case | Items | Reference |
 | --- | --- | --- |
 | Auth forms | `login-*`, `signup-*`, `reset-password-*`, `forgot-password-*`, `magic-link-*`, `otp-*` | [references/auth.md](references/auth.md) |
-| Collection views | the data blocks (`tasks-1`, `tasks-2`, `documents-1`, `projects`, `crm`, `legal`, `finance`, `inbox-1`, `support`, `team-1` and the rest under the data category) | [references/collection.md](references/collection.md) |
+| Collection views | the data blocks (`tasks-1`, `tasks-2`, `documents-1`, `projects`, `crm`, `legal`, `finance-1`, `inbox-1`, `support`, `team-1` and the rest under the data category) | [references/collection.md](references/collection.md) |
 
 A new case gets its own reference when a block family needs rules the steps do not hold; it is never added to this file.
 

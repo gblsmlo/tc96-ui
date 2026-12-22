@@ -14,7 +14,7 @@ import type {
   FinancePerson,
   FinanceReceivable,
   FinanceStatementLine,
-} from '@tc96/blocks/data/finance'
+} from '@tc96/blocks/data/finance/finance-1'
 import type { FinanceSavedViewRecord } from './saved-views.ts'
 
 export interface FinanceEntriesSavedViewConfig {

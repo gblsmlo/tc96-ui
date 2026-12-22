@@ -2,9 +2,13 @@ import {
   collectionType,
   defineCollection,
 } from '@tc96/patterns/collection/core'
-import { financeLabels, financeTerms, financeTexts } from './finance-labels'
-import { financeChargeStatuses } from './finance-options'
-import type { FinanceReceivable, FinanceReceivableRow } from './types'
+import {
+  financeLabels,
+  financeTerms,
+  financeTexts,
+} from '../shared/finance-labels'
+import { financeChargeStatuses } from '../shared/finance-options'
+import type { FinanceReceivable, FinanceReceivableRow } from '../shared/types'
 
 const { chargeStatuses } = financeLabels
 
@@ -16,7 +20,7 @@ export const financeReceivableRowOf = (
   canReissueCharge: record.chargeAction === 'reissue',
 })
 
-export const financeReceivablesDefinition = defineCollection({
+export const finance2Definition = defineCollection({
   key: 'finance-receivables',
   record: {
     type: collectionType<FinanceReceivableRow>(),

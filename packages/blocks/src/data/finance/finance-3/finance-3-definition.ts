@@ -2,14 +2,18 @@ import {
   collectionType,
   defineCollection,
 } from '@tc96/patterns/collection/core'
-import { financeLabels, financeTerms, financeTexts } from './finance-labels'
-import type { FinanceStatementLine, FinanceStatementRow } from './types'
+import {
+  financeLabels,
+  financeTerms,
+  financeTexts,
+} from '../shared/finance-labels'
+import type { FinanceStatementLine, FinanceStatementRow } from '../shared/types'
 
 export const financeStatementRowOf = (
   line: FinanceStatementLine,
 ): FinanceStatementRow => ({ ...line, canOpen: line.entryId !== null })
 
-export const financeStatementDefinition = defineCollection({
+export const finance3Definition = defineCollection({
   key: 'finance-statement',
   record: {
     type: collectionType<FinanceStatementRow>(),

@@ -1,10 +1,10 @@
 {
-  "block": "data/finance",
+  "block": "data/finance/finance-4",
   "domains": ["fintech"],
   "nodes": [
     {
-      "id": "Finance1",
-      "from": "@tc96/blocks/data/finance"
+      "id": "Finance4",
+      "from": "@tc96/blocks/data/finance/finance-4"
     },
     {
       "id": "Collection",
@@ -27,57 +27,47 @@
       "from": "@tc96/primitives/toolbar"
     },
     {
-      "id": "Alert",
-      "from": "@tc96/primitives/alert"
-    },
-    {
       "id": "Button",
       "from": "@tc96/primitives/button"
     }
   ],
   "edges": [
     {
-      "parent": "Finance1",
+      "parent": "Finance4",
       "child": "Collection",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Finance1",
+      "parent": "Finance4",
       "child": "TextProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Finance1",
+      "parent": "Finance4",
       "child": "DateProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Finance1",
+      "parent": "Finance4",
       "child": "SelectProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Finance1",
+      "parent": "Finance4",
       "child": "ToolbarButton",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Finance1",
-      "child": "Alert",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Finance1",
+      "parent": "Finance4",
       "child": "Button",
       "slot": "children",
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-data-finance--finance-1"
+  "reference": "blocks-data-finance--finance-4"
 }

@@ -2,18 +2,22 @@ import {
   collectionType,
   defineCollection,
 } from '@tc96/patterns/collection/core'
-import { financeLabels, financeTerms, financeTexts } from './finance-labels'
+import {
+  financeLabels,
+  financeTerms,
+  financeTexts,
+} from '../shared/finance-labels'
 import {
   financeEntryKinds,
   financeEntryTypes,
   financeFeeTypes,
   financeSituations,
-} from './finance-options'
-import type { FinanceEntry } from './types'
+} from '../shared/finance-options'
+import type { FinanceEntry } from '../shared/types'
 
 const { kinds, situations } = financeLabels
 
-export const financeEntriesDefinition = defineCollection({
+export const finance1Definition = defineCollection({
   key: 'finance-entries',
   record: {
     type: collectionType<FinanceEntry>(),

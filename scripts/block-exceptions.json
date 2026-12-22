@@ -18,46 +18,28 @@
     "blocks": ["projects"]
   },
   {
-    "rule": "component",
-    "closedBy": "phase 4",
-    "reason": "the component was named before the rule",
-    "blocks": ["finance"]
-  },
-  {
     "rule": "folder",
     "closedBy": "phase 4",
     "reason": "the folder of the entity is missing",
-    "blocks": ["crm", "finance", "legal", "revenue", "support"]
-  },
-  {
-    "rule": "graph",
-    "closedBy": "phase 4",
-    "reason": "the graph follows the old component name",
-    "blocks": ["finance"]
+    "blocks": ["crm", "legal", "revenue", "support"]
   },
   {
     "rule": "number",
     "closedBy": "phase 4",
     "reason": "one block per domain had no number",
-    "blocks": ["crm", "finance", "legal", "revenue", "support"]
-  },
-  {
-    "rule": "props",
-    "closedBy": "phase 4",
-    "reason": "the props type has no number",
-    "blocks": ["finance"]
+    "blocks": ["crm", "legal", "revenue", "support"]
   },
   {
     "rule": "story",
     "closedBy": "phase 4",
     "reason": "the story is named by its layout, screen or context",
-    "blocks": ["crm", "finance", "stats-8"]
+    "blocks": ["crm", "stats-8"]
   },
   {
     "rule": "use-case-prop",
     "closedBy": "phase 4",
     "reason": "`context` picks the use case",
-    "blocks": ["crm", "finance", "legal", "revenue", "support"]
+    "blocks": ["crm", "legal", "revenue", "support"]
   },
   {
     "rule": "page",

@@ -1,0 +1,53 @@
+{
+  "block": "data/finance/finance-5",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "Finance5",
+      "from": "@tc96/blocks/data/finance/finance-5"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "TextProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ToolbarButton",
+      "from": "@tc96/primitives/toolbar"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Finance5",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Finance5",
+      "child": "TextProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Finance5",
+      "child": "ToolbarButton",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Finance5",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-finance--finance-5"
+}
