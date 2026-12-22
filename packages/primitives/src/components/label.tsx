@@ -8,6 +8,7 @@ import { cn } from '@tc96/utils'
 /**
  * A standalone `label`, `inline-flex` with a `gap-2`, for a control that has no `Field` around it, such as a `Checkbox` or `Radio` row.
  * Use `FieldLabel` inside a `Field` instead. Pass `render` to change the element.
+ * It adds no mark for a required control: put `required` on the control, which announces it, and write the mark in the children when the form needs one.
  */
 export function Label({
   className,

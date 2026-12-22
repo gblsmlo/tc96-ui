@@ -8,6 +8,7 @@ import {
   SearchGroup,
   SearchGroupWithButton,
   StackedSearchGroups,
+  TextareaGroup,
   WebsiteField,
 } from './input-group-fixtures.tsx'
 
@@ -132,5 +133,31 @@ export const ShowsFocusRingFromKeyboard = meta.story({
       expect(getComputedStyle(group).boxShadow).toContain('0px 0px 0px 3px'),
     )
     await expect(getComputedStyle(group).boxShadow).not.toBe(restingShadow)
+  },
+})
+
+export const DisabledTurnsOffTheInputAndItsButton = meta.story({
+  args: { disabled: true },
+  render: (args) => <SearchGroupWithButton {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole('group')).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    )
+    await expect(canvas.getByRole('searchbox')).toBeDisabled()
+    await expect(canvas.getByRole('button', { name: 'Search' })).toBeDisabled()
+    await userEvent.tab()
+    await expect(document.body).toHaveFocus()
+  },
+})
+
+export const DisabledTurnsOffTheTextareaAndItsButton = meta.story({
+  args: { disabled: true },
+  render: (args) => <TextareaGroup {...args} />,
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('textbox', { name: 'Comment' }),
+    ).toBeDisabled()
+    await expect(canvas.getByRole('button', { name: 'Send' })).toBeDisabled()
   },
 })

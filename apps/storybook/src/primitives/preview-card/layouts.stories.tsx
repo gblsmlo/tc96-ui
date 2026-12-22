@@ -41,6 +41,11 @@ export const AlignedToEnd = meta.story({
   args: { defaultOpen: true, align: 'end' },
 })
 
+/** When the link has something under it that the card must not cover. */
+export const PopupOnTop = meta.story({
+  args: { defaultOpen: true, side: 'top' },
+})
+
 /** When the card should line up with something wider than its link. */
 export const AnchoredToAnotherElement = meta.story({
   args: { defaultOpen: true },

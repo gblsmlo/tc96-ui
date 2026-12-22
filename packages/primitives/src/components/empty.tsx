@@ -56,7 +56,7 @@ export interface EmptyMediaProps extends React.ComponentProps<'div'> {
   variant?: VariantProps<typeof emptyMediaVariants>['variant']
 }
 
-/** The picture above the title. The `icon` variant frames an icon in a card-like tile with two tilted tiles behind it. */
+/** The picture above the title. The `icon` variant frames an icon in a card-like tile with two tilted tiles behind it. The tile has one size, 36px; an icon or image of the `default` variant takes its own, such as `size-10`. */
 export function EmptyMedia({
   children,
   className,

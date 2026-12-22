@@ -188,12 +188,7 @@ export const ChipsCombobox = ({
         {(value: ComboboxOption[]) => (
           <>
             {value.map((item) => (
-              <ComboboxChip
-                key={item.value}
-                removeProps={{ 'aria-label': `Remove ${item.label}` }}
-              >
-                {item.label}
-              </ComboboxChip>
+              <ComboboxChip key={item.value}>{item.label}</ComboboxChip>
             ))}
             <ComboboxChipsInput
               aria-label={label}

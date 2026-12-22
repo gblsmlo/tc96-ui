@@ -4,6 +4,7 @@ import {
   InputGroupCanvas,
   InvalidSearchGroup,
   SearchGroup,
+  SearchGroupWithButton,
 } from './input-group-fixtures.tsx'
 
 const meta = preview.meta({
@@ -17,6 +18,12 @@ const meta = preview.meta({
 /** The search is not available yet; the user cannot focus or type in it. */
 export const Disabled = meta.story({
   render: (args) => <SearchGroup {...args} disabled />,
+})
+
+/** Nothing in the group is available; the user can neither type nor press the button. */
+export const DisabledWithButton = meta.story({
+  args: { disabled: true },
+  render: (args) => <SearchGroupWithButton {...args} />,
 })
 
 /** The text was refused; the user edits it. */

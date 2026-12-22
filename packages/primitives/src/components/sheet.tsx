@@ -9,6 +9,10 @@ import { cn } from '@tc96/utils'
 import { Button } from '@tc96/primitives/button'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 
+/** Creates a handle that links a `SheetTrigger` placed outside `Sheet` to its sheet. */
+export const SheetCreateHandle: typeof SheetPrimitive.createHandle =
+  SheetPrimitive.createHandle
+
 /** Root of a panel that slides in from an edge of the viewport. Holds the open state, controlled or not; renders no element. Opens as a modal dialog. */
 export const Sheet: typeof SheetPrimitive.Root = SheetPrimitive.Root
 

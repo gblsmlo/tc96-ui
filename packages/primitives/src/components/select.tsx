@@ -111,7 +111,7 @@ export function SelectTrigger({
   )
 }
 
-/** The selected label inside the trigger, muted while it shows the `placeholder`. */
+/** The selected label inside the trigger, muted while it shows the `placeholder`. With `multiple` it lists the labels, separated by commas. Pass `items` to `Select`: without it, the raw values show instead of the labels. A function as children writes its own text, such as a count. */
 export function SelectValue({
   className,
   ...props

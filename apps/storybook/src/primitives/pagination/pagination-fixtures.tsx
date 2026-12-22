@@ -12,11 +12,12 @@ import {
 import type { ComponentProps } from 'react'
 
 const pages = [1, 2, 3] as const
-const activePage = 2
 
 export type PagesProps = ComponentProps<typeof Pagination> & {
   asButtons?: boolean
+  asRenderedLinks?: boolean
   ellipsis?: boolean
+  firstPage?: boolean
   linkSize?: PaginationLinkProps['size']
   next?: boolean
   numbers?: boolean
@@ -26,7 +27,9 @@ export type PagesProps = ComponentProps<typeof Pagination> & {
 
 export const Pages = ({
   asButtons,
+  asRenderedLinks,
   ellipsis = true,
+  firstPage,
   linkSize,
   next = true,
   numbers = true,
@@ -34,6 +37,7 @@ export const Pages = ({
   previous = true,
   ...props
 }: PagesProps) => {
+  const activePage = firstPage ? 1 : 2
   const pageTarget = (page: number) =>
     asButtons
       ? {
@@ -45,7 +49,9 @@ export const Pages = ({
             />
           ),
         }
-      : { href: `#page-${page}`, size: linkSize }
+      : asRenderedLinks
+        ? { render: <a href={`#page-${page}`} />, size: linkSize }
+        : { href: `#page-${page}`, size: linkSize }
   const edgeTarget = (page: number) =>
     asButtons
       ? {
@@ -59,7 +65,7 @@ export const Pages = ({
       <PaginationContent>
         {previous ? (
           <PaginationItem>
-            <PaginationPrevious {...edgeTarget(1)} />
+            <PaginationPrevious disabled={firstPage} {...edgeTarget(1)} />
           </PaginationItem>
         ) : null}
         {(numbers ? pages : []).map((page) => (

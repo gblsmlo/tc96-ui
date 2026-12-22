@@ -86,6 +86,54 @@ export const MarksTheCurrentPageOnAButton = meta.story({
   },
 })
 
+export const KeepsItsLookOnARenderedElement = meta.story({
+  render: (args) => (
+    <>
+      <Pages {...args} aria-label="Links" />
+      <Pages {...args} aria-label="Rendered links" asRenderedLinks />
+    </>
+  ),
+  play: async ({ canvas }) => {
+    const [link, rendered] = ['Links', 'Rendered links'].map((name) =>
+      within(canvas.getByRole('navigation', { name }))
+        .getByRole('link', { name: '2' })
+        .getBoundingClientRect(),
+    )
+    await expect(rendered?.width).toBe(link?.width)
+    await expect(rendered?.height).toBe(link?.height)
+  },
+})
+
+export const ADisabledLinkGoesNowhere = meta.story({
+  render: (args) => <Pages {...args} firstPage />,
+  play: async ({ canvas, userEvent }) => {
+    const previous = canvas.getByRole('link', { name: 'Go to previous page' })
+    await expect(previous).toHaveAttribute('aria-disabled', 'true')
+    await expect(previous).not.toHaveAttribute('href')
+    await userEvent.tab()
+    await expect(previous).toHaveFocus()
+    await userEvent.tab()
+    await expect(canvas.getByRole('link', { name: '1' })).toHaveFocus()
+  },
+})
+
+export const ADisabledButtonReportsNoPage = meta
+  .type<{ args: PageArgs }>()
+  .story({
+    args: { onPageChange: fn() },
+    render: (args) => <Pages {...args} asButtons firstPage />,
+    play: async ({ args, canvas, userEvent }) => {
+      const previous = canvas.getByRole('button', {
+        name: 'Go to previous page',
+      })
+      await expect(previous).toHaveAttribute('aria-disabled', 'true')
+      await userEvent.tab()
+      await expect(previous).toHaveFocus()
+      await userEvent.keyboard('{Enter}')
+      await expect(args.onPageChange).not.toHaveBeenCalled()
+    },
+  })
+
 export const ReportsThePageFromItsButtons = meta
   .type<{ args: PageArgs }>()
   .story({

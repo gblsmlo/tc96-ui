@@ -22,6 +22,7 @@ export type PreviewCardStoryArgs = PreviewCardPrimitive.Root.Props &
     avatar?: boolean
     closeDelay?: number
     delay?: number
+    side?: PreviewCardPopupProps['side']
   }
 
 const linkClassName = 'font-medium underline underline-offset-4'
@@ -60,6 +61,7 @@ export const ComposedPreviewCard = ({
   closeDelay,
   delay,
   description,
+  side,
   title,
   trigger,
   ...rootProps
@@ -73,7 +75,7 @@ export const ComposedPreviewCard = ({
     >
       {trigger}
     </PreviewCardTrigger>
-    <PreviewCardPopup align={align}>
+    <PreviewCardPopup align={align} side={side}>
       <PreviewContent avatar={avatar} description={description} title={title} />
     </PreviewCardPopup>
   </PreviewCard>

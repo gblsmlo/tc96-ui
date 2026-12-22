@@ -236,7 +236,7 @@ export interface GaugeProps extends Omit<
   strokeWidth?: number
   /** Color token of the fill. */
   tone?: GaugeTone
-  /** Shape of the gauge: a continuous bar, a row of segments or a ring. */
+  /** Shape of the gauge: a continuous bar, a row of segments or a ring. With `ring`, `size` is the diameter and the children sit in the center. For a ring with no meter role, beside text that already says the value, use `GaugeRing`. */
   variant?: GaugeVariant
 }
 

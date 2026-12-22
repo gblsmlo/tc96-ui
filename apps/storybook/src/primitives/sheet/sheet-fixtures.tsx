@@ -2,6 +2,7 @@ import { Button } from '@tc96/primitives/button'
 import {
   Sheet,
   SheetClose,
+  SheetCreateHandle,
   SheetDescription,
   SheetFooter,
   type SheetFooterProps,
@@ -160,7 +161,7 @@ export const ScrollingPanelSheet = (props: Readonly<SheetStoryArgs>) => {
 }
 
 export const DetachedTriggerSheet = (props: Readonly<SheetStoryArgs>) => {
-  const [handle] = useState(() => SheetPrimitive.createHandle())
+  const [handle] = useState(() => SheetCreateHandle())
   const { content, rootProps, trigger } = splitArgs(props)
   return (
     <div className="flex flex-col items-center gap-3">

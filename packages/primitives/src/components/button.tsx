@@ -3,8 +3,10 @@
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
 import { cva, type VariantProps } from 'class-variance-authority'
-import type * as React from 'react'
+import * as React from 'react'
 import { cn } from '@tc96/utils'
+import { ignoreClick } from '../internal/ignore-click'
+import { InputGroupDisabledContext } from '../internal/input-group-context'
 import { Spinner } from '@tc96/primitives/spinner'
 
 export const buttonVariants = cva(
@@ -54,13 +56,9 @@ export interface ButtonProps extends useRender.ComponentProps<'button'> {
   loading?: boolean
 }
 
-const ignoreClick = (event: React.MouseEvent) => {
-  event.preventDefault()
-  event.stopPropagation()
-}
-
 /**
  * A button for an action. Renders a `button` with `type="button"` unless `render` swaps the element, such as a link, and then no `type` is set.
+ * Inside a disabled `InputGroup` it is disabled too.
  */
 export function Button({
   className,
@@ -73,6 +71,7 @@ export function Button({
   onKeyDown,
   ...props
 }: ButtonProps): React.ReactElement {
+  const groupDisabled = React.useContext(InputGroupDisabledContext)
   const typeValue: React.ButtonHTMLAttributes<HTMLButtonElement>['type'] =
     render ? undefined : 'button'
 
@@ -93,7 +92,7 @@ export function Button({
     'data-disabled': loading ? '' : undefined,
     'data-loading': loading ? '' : undefined,
     'data-slot': 'button',
-    disabled,
+    disabled: groupDisabled || disabled,
     onClickCapture: loading ? ignoreClick : undefined,
     onKeyDown: loading ? undefined : onKeyDown,
     type: typeValue,

@@ -455,17 +455,29 @@ export function ComboboxChip({
   removeProps,
   ...props
 }: ComboboxPrimitive.Chip.Props & {
-  /** Props of the remove button; set its `aria-label` to name the chip, since the default is `"Remove"`. */
+  /** Props of the remove button. It is named "Remove" and the text of the chip, such as "Remove Apple"; set `aria-label` to change it, for example in another language. */
   removeProps?: ComboboxPrimitive.ChipRemove.Props
 }): React.ReactElement {
+  const id = React.useId()
+  const labelId = `${id}-label`
+  const removeId = removeProps?.id ?? `${id}-remove`
+
   return (
     <ComboboxPrimitive.Chip
       className="flex items-center rounded-[calc(var(--radius-md)-1px)] bg-accent ps-2 font-medium text-accent-foreground text-sm outline-none sm:text-xs/(--text-xs--line-height) [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5"
       data-slot="combobox-chip"
       {...props}
     >
-      {children}
-      <ComboboxChipRemove {...removeProps} />
+      <span className="contents" id={labelId}>
+        {children}
+      </span>
+      <ComboboxChipRemove
+        aria-labelledby={
+          removeProps?.['aria-label'] ? undefined : `${removeId} ${labelId}`
+        }
+        {...removeProps}
+        id={removeId}
+      />
     </ComboboxPrimitive.Chip>
   )
 }
