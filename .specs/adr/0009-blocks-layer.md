@@ -4,7 +4,7 @@
 - **Date:** 2026-11-22
 - **Origin:** pedido do dono em 2026-11-22: montar variações de páginas de auth (login etc.) para um projeto novo, que ele vê como blocks e não como patterns; "precisamos decidir para que não existam mais essas dúvidas"
 - **Supersedes:** none
-- **Amended by:** [ADR 0017](0017-app-shell-pattern.md), em D1 e D2 para `application/shell`
+- **Amended by:** [ADR 0017](0017-app-shell-pattern.md), em D1 e D2 para `application/shell`, e [ADR 0018](0018-navbar-pattern.md), em D1 e D2 para `application/navbar`
 - **Amends:** [ADR 0004](0004-templates-only-in-storybook.md), no aspecto D3 (a palavra "bloco", usada ali para uma peça compartilhada, passa a ler-se "peça"; a raiz `Templates/` continua só com as telas do Storybook); [ADR 0005](0005-installable-templates.md), nos aspectos D1, D2, D4 e D8, que passam a valer para blocks (D5 e D6, nomes no registry e alias `templates`, mudaram no refactor do CLI, D9); [ADR 0006](0006-flow-family-on-react-flow.md), que leva as duas telas de fluxo para a categoria AI & Agents
 
 ## Context
