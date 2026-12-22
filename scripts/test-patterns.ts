@@ -3,6 +3,7 @@ import { files } from './files'
 
 for (const path of [
   'activity',
+  'app-shell',
   'calendar-view',
   'chat/assistant',
   'chat/chats-panel',

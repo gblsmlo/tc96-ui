@@ -2,6 +2,7 @@
 
 export * from './action-bar/index'
 export * from './activity/index'
+export * from './app-shell/index'
 export * from './calendar-view/index'
 export * from './charts/index'
 export * from './chat/assistant/index'

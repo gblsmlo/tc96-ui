@@ -1,0 +1,122 @@
+{
+  "pattern": "app-shell",
+  "nodes": [
+    {
+      "id": "AppShell",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellSidebar",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellSidebarHeader",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellSidebarContent",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellSidebarFooter",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellWorkspaceSwitcher",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellSearch",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellNav",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellUserMenu",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellMain",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellMainHeader",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellMainBody",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "AppShell",
+      "child": "AppShellSidebar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebar",
+      "child": "AppShellSidebarHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebar",
+      "child": "AppShellSidebarContent",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebar",
+      "child": "AppShellSidebarFooter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebarHeader",
+      "child": "AppShellWorkspaceSwitcher",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebarHeader",
+      "child": "AppShellSearch",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebarContent",
+      "child": "AppShellNav",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebarFooter",
+      "child": "AppShellUserMenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShell",
+      "child": "AppShellMain",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellMain",
+      "child": "AppShellMainHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellMain",
+      "child": "AppShellMainBody",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-appshell--default"
+}
