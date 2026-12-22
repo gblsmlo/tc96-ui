@@ -1,8 +1,8 @@
 import { PlusIcon } from '@phosphor-icons/react'
 import {
-  RecordDialog3,
-  type RecordDialog3Props,
-} from '@tc96/blocks/application/record-dialog/record-dialog-3'
+  RecordDialogLeads1,
+  type RecordDialogLeads1Props,
+} from '@tc96/blocks/application/record-dialog/leads/record-dialog-leads-1'
 import {
   RecordPreview1,
   type RecordPreview1Props,
@@ -83,7 +83,7 @@ export interface DealsTemplateProps {
   /** The quick-view records, matched to the deals by id; a deal with no entry opens the not-found state. */
   previewRecords: readonly DealsPreviewRecord[]
   /** Props of the "Novo negócio" dialog, without the open state, which the page owns. */
-  dialog: Omit<RecordDialog3Props, 'onOpenChange' | 'open'>
+  dialog: Omit<RecordDialogLeads1Props, 'onOpenChange' | 'open'>
   /** Called when the user chooses to expand the quick view into the full deal page. */
   onExpand?: (recordId: string) => void
 }
@@ -91,7 +91,7 @@ export interface DealsTemplateProps {
 /**
  * The deals page of a sales team: `AppShellInsetSidebar` with the CRM navigation (Negócios active) and a `PageFrame` whose header holds the page title and a
  * "Novo negócio" action, and whose content is the `Crm` block in its `leads` context (a board with one column per stage, or a table).
- * Activating a deal opens `RecordPreview1` with its task schema (Propriedades, Agenda, Registro) for it; the header action opens `RecordDialog3`. The page keeps only UI state
+ * Activating a deal opens `RecordPreview1` with its task schema (Propriedades, Agenda, Registro) for it; the header action opens `RecordDialogLeads1`. The page keeps only UI state
  * (the previewed deal and the dialog); every list, option and handler comes through props.
  */
 export function DealsTemplate({
@@ -153,7 +153,7 @@ export function DealsTemplate({
         title={previewRecord?.title}
         value={previewRecord ? previewRecord.value : null}
       />
-      <RecordDialog3
+      <RecordDialogLeads1
         {...dialog}
         onCreate={async (values) => {
           await dialog.onCreate(values)

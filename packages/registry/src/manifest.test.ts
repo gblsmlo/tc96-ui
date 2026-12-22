@@ -65,10 +65,10 @@ test('selects blocks once, each with its companions', () => {
     'card-1',
     'login-1',
   ])
-  expect(selectItems(['legal'])).toEqual(['legal', 'record-dialog-legal'])
-  expect(selectItems(['tasks-1'])).toEqual(['tasks-1', 'record-dialog-task-1'])
-  expect(selectItems(['record-dialog-legal', 'legal'])).toEqual([
-    'record-dialog-legal',
+  expect(selectItems(['legal'])).toEqual(['legal', 'record-dialog-legal-1'])
+  expect(selectItems(['tasks-1'])).toEqual(['tasks-1', 'record-dialog-tasks-1'])
+  expect(selectItems(['record-dialog-legal-1', 'legal'])).toEqual([
+    'record-dialog-legal-1',
     'legal',
   ])
 })
@@ -251,7 +251,7 @@ test('names the import that replaces a published item', () => {
 test('lists every block folder in blockSources', () => {
   const folders = [
     '*/*/*/index.ts',
-    'application/{auth,settings}/*/*/index.ts',
+    'application/{auth,record-dialog,record-properties,settings}/*/*/index.ts',
     '*/*/index.ts',
   ]
     .flatMap((pattern) => [

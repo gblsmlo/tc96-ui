@@ -61,7 +61,7 @@ needed fails the check until it leaves the list.
 exceptions: the gap before them stays, by `BLOCK-08`.
 
 Some numbers published before the foundation differ only in layout:
-`record-dialog-task-1` and `-2`, `view-settings-2` and `-3`, and part of Auth
+`record-dialog-tasks-1` and `-2`, `view-settings-2` and `-3`, and part of Auth
 (`login-1`, `login-3`, `login-6`, `login-7`). They stay as separate blocks, by
 `BLOCK-08` (owner, 2026-12-22), and are not a model for a new number, which
 follows `BLOCK-10`.

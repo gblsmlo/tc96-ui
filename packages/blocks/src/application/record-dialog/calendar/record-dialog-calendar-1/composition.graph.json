@@ -1,0 +1,23 @@
+{
+  "block": "application/record-dialog/calendar/record-dialog-calendar-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RecordDialogCalendar1",
+      "from": "@tc96/blocks/application/record-dialog/calendar/record-dialog-calendar-1"
+    },
+    {
+      "id": "RecordDialogForm",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialogCalendar1",
+      "child": "RecordDialogForm",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-record-dialog-calendar-recorddialogcalendar1--default"
+}

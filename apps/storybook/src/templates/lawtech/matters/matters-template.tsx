@@ -1,8 +1,8 @@
 import { PlusIcon } from '@phosphor-icons/react'
 import {
-  LegalRecordDialog,
-  type LegalRecordDialogProps,
-} from '@tc96/blocks/application/record-dialog/legal'
+  RecordDialogLegal1,
+  type RecordDialogLegal1Props,
+} from '@tc96/blocks/application/record-dialog/legal/record-dialog-legal-1'
 import {
   type MatterRecordPreviewSchema,
   matterRecordPreviewSchema,
@@ -86,11 +86,8 @@ export interface MattersTemplateProps {
   >
   /** The quick-view records, matched to the matters by id; a matter with no entry opens the not-found state. */
   previewRecords: readonly MattersPreviewRecord[]
-  /** Props of the "Novo processo" dialog, without `context`, `kind` and the open state, which the page owns. */
-  dialog: Omit<
-    LegalRecordDialogProps,
-    'context' | 'kind' | 'onOpenChange' | 'open'
-  >
+  /** Props of the "Novo processo" dialog, without `kind` and the open state, which the page owns. */
+  dialog: Omit<RecordDialogLegal1Props, 'kind' | 'onOpenChange' | 'open'>
   /** Called when the user chooses to expand the quick view into the full matter page. */
   onExpand?: (recordId: string) => void
 }
@@ -98,7 +95,7 @@ export interface MattersTemplateProps {
 /**
  * The matters page of a law office: `AppShellInsetSidebar` with the office navigation (Processos active) and a `PageFrame` whose header holds the page title and a
  * "Novo processo" action, and whose content is the `Legal` block in the `matters` context. Activating a row opens
- * `RecordPreview1` with its matter schema (Propriedades, Partes, Informações do processo, Honorários, Documentos, Registro) for that matter; the header action opens `LegalRecordDialog`. The page keeps only UI state (the
+ * `RecordPreview1` with its matter schema (Propriedades, Partes, Informações do processo, Honorários, Documentos, Registro) for that matter; the header action opens `RecordDialogLegal1`. The page keeps only UI state (the
  * previewed matter and the dialog); every list, option and handler comes through props.
  */
 export function MattersTemplate({
@@ -180,9 +177,8 @@ export function MattersTemplate({
         title={previewRecord?.title}
         value={previewRecord ? previewRecord.value : null}
       />
-      <LegalRecordDialog
+      <RecordDialogLegal1
         {...dialog}
-        context="matters"
         kind="lawsuit"
         onOpenChange={setDialogOpen}
         onSave={async (values, meta) => {

@@ -1,0 +1,101 @@
+'use client'
+
+import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
+import type {
+  RecordDialogDefinition,
+  RecordDialogFormProps,
+  RecordDialogValue,
+} from '@tc96/patterns/record-dialog/core'
+import {
+  accountMarkOptions,
+  categoryOptions,
+  defaultAccountId,
+} from '../../shared/finance-accounts'
+import {
+  financeRecordDialogEditTexts,
+  resolveFinanceRecordDialogDisplayLabels,
+} from '../../shared/finance-labels'
+import {
+  validateFinanceTransfer,
+  withFinanceRule,
+} from '../../shared/finance-rules'
+import {
+  type FinanceTransferRecordDialogSchema,
+  financeTransferRecordDialogSchema,
+} from '../../shared/finance-transfers-schema-ui'
+import {
+  financeRecordDayOf,
+  financeRecordDialogSeed,
+} from '../../shared/finance-values'
+import type { RecordDialogFinance7Props } from './types'
+
+/** The create and edit dialog of a transfer between two accounts: `RecordDialogForm` in its row layout, drawn from `financeTransferRecordDialogSchema` (`shared/finance-transfers-schema-ui.ts`, the file to edit). Valor is the title, typed as an amount, `R$ 0,00` while empty and shown in reais once it loses focus; under it, Data (no later than `today`), Conta de origem, Conta de destino (each account with its type icon or its logo, `imageUrl`) and an optional Categoria from `categories`. Valor is above zero and the two accounts differ. Passing `values` edits that record. It never saves and never fetches: `onCreate` receives `amountCents` in integer cents (there is no `title`), Data as `dueOn` (`YYYY-MM-DD`), `accountId`, `counterpartAccountId` and `categoryId`. An app adds, changes or removes properties and steps with `extendRecordDialog` on the schema and passes the result to `schema`; its own `validate` runs beside the two-accounts rule. */
+export function RecordDialogFinance7<
+  S extends RecordDialogDefinition = FinanceTransferRecordDialogSchema,
+>({
+  accounts,
+  categories,
+  defaultValues,
+  displayLabels,
+  locale = 'pt-BR',
+  options,
+  schema,
+  texts,
+  timeZone,
+  titleAncestor = 'Lançamentos',
+  today,
+  validate,
+  values,
+  ...props
+}: Readonly<RecordDialogFinance7Props<S>>) {
+  const editing = values !== undefined
+  const shown: RecordDialogDefinition =
+    schema ?? financeTransferRecordDialogSchema
+  const day = financeRecordDayOf(today, timeZone) ?? today
+  const categoryChoices = categoryOptions(categories ?? [], null)
+  const seed = financeRecordDialogSeed(
+    shown,
+    {
+      accountId: defaultAccountId(accounts, 'origin'),
+      categoryId:
+        categoryChoices.length === 1 ? categoryChoices[0]?.value : null,
+      dueOn: day,
+      ...defaultValues,
+      ...values,
+    },
+    timeZone,
+  )
+
+  return (
+    <RecordDialogForm
+      {...props}
+      defaultValues={seed as Partial<RecordDialogValue<S>>}
+      displayLabels={resolveFinanceRecordDialogDisplayLabels(displayLabels)}
+      key={`${shown.key}-${editing ? 'edit' : 'create'}`}
+      layout="row"
+      locale={locale}
+      options={
+        {
+          ...options,
+          accountId: accountMarkOptions(accounts, 'origin'),
+          categoryId: categoryChoices,
+          counterpartAccountId: accountMarkOptions(accounts, 'destination'),
+        } as RecordDialogFormProps<S>['options']
+      }
+      schema={shown as unknown as S}
+      texts={{
+        ...(editing ? financeRecordDialogEditTexts.transfer : {}),
+        ...texts,
+      }}
+      timeZone={timeZone}
+      titleAncestor={titleAncestor}
+      today={day}
+      validate={
+        withFinanceRule(
+          validateFinanceTransfer,
+          validate as Parameters<typeof withFinanceRule>[1],
+        ) as RecordDialogFormProps<S>['validate']
+      }
+    />
+  )
+}

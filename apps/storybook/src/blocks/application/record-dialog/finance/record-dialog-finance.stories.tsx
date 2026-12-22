@@ -2,31 +2,31 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   RecordDialogFinance1 as RecordDialogFinance1Block,
   type RecordDialogFinance1Props,
-} from '@tc96/blocks/application/record-dialog/record-dialog-finance-1'
+} from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-1'
 import {
   RecordDialogFinance2 as RecordDialogFinance2Block,
   type RecordDialogFinance2Props,
-} from '@tc96/blocks/application/record-dialog/record-dialog-finance-2'
+} from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-2'
 import {
   RecordDialogFinance3 as RecordDialogFinance3Block,
   type RecordDialogFinance3Props,
-} from '@tc96/blocks/application/record-dialog/record-dialog-finance-3'
+} from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-3'
 import {
   RecordDialogFinance4 as RecordDialogFinance4Block,
   type RecordDialogFinance4Props,
-} from '@tc96/blocks/application/record-dialog/record-dialog-finance-4'
+} from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-4'
 import {
   RecordDialogFinance5 as RecordDialogFinance5Block,
   type RecordDialogFinance5Props,
-} from '@tc96/blocks/application/record-dialog/record-dialog-finance-5'
+} from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-5'
 import {
   RecordDialogFinance6 as RecordDialogFinance6Block,
   type RecordDialogFinance6Props,
-} from '@tc96/blocks/application/record-dialog/record-dialog-finance-6'
+} from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-6'
 import {
   RecordDialogFinance7 as RecordDialogFinance7Block,
   type RecordDialogFinance7Props,
-} from '@tc96/blocks/application/record-dialog/record-dialog-finance-7'
+} from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-7'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../../test-utils/meta-component.ts'

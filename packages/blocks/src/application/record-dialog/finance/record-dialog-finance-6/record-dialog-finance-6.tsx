@@ -1,0 +1,82 @@
+'use client'
+
+import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
+import type {
+  RecordDialogDefinition,
+  RecordDialogFormProps,
+  RecordDialogValue,
+} from '@tc96/patterns/record-dialog/core'
+import { accountOptions, defaultAccountId } from '../../shared/finance-accounts'
+import {
+  financeRecordDialogEditTexts,
+  resolveFinanceRecordDialogDisplayLabels,
+} from '../../shared/finance-labels'
+import {
+  type FinanceStatementAdjustmentRecordDialogSchema,
+  financeStatementAdjustmentRecordDialogSchema,
+} from '../../shared/finance-statement-adjustments-schema-ui'
+import {
+  financeRecordDayOf,
+  financeRecordDialogSeed,
+} from '../../shared/finance-values'
+import type { RecordDialogFinance6Props } from './types'
+
+/** The create and edit dialog of a statement adjustment with one labeled row per property: `RecordDialogForm` in its row layout, drawn from `financeStatementAdjustmentRecordDialogSchema` (`shared/finance-statement-adjustments-schema-ui.ts`, the file to edit) in two steps, Ajuste (Valor, Conta, Data, Tipo, Motivo) and Vínculos (Lançamento, Categoria). Every Ajuste row is required, Data is no later than `today` and Valor is above zero; Tipo is Entrada or Saída and Motivo is picked from `financeRecordDialogAdjustmentReasonLabels` (Tarifa bancária, Juros e rendimentos, Estorno, Correção de lançamento, Outro), or from `options.reason` when the app passes its own; it starts as a Saída on `today`. Passing `values` edits that record. It never saves and never fetches: `onCreate` receives the values of the schema, Valor without a sign beside Tipo (`direction`) and Motivo as its value (`reason`); `signedStatementAmount` and `splitStatementAmount` convert to and from a signed statement line. An app adds, changes or removes properties with `extendRecordDialog` on the schema and passes the result to `schema`. */
+export function RecordDialogFinance6<
+  S extends RecordDialogDefinition =
+    FinanceStatementAdjustmentRecordDialogSchema,
+>({
+  accounts,
+  defaultValues,
+  displayLabels,
+  locale = 'pt-BR',
+  options,
+  schema,
+  texts,
+  timeZone,
+  titleAncestor = 'Extrato',
+  today,
+  values,
+  ...props
+}: Readonly<RecordDialogFinance6Props<S>>) {
+  const editing = values !== undefined
+  const shown: RecordDialogDefinition =
+    schema ?? financeStatementAdjustmentRecordDialogSchema
+  const day = financeRecordDayOf(today, timeZone) ?? today
+  const seed = financeRecordDialogSeed(
+    shown,
+    {
+      accountId: defaultAccountId(accounts, 'income'),
+      day,
+      direction: 'out',
+      ...defaultValues,
+      ...values,
+    },
+    timeZone,
+  )
+
+  return (
+    <RecordDialogForm
+      {...props}
+      defaultValues={seed as Partial<RecordDialogValue<S>>}
+      displayLabels={resolveFinanceRecordDialogDisplayLabels(displayLabels)}
+      key={`${shown.key}-${editing ? 'edit' : 'create'}`}
+      layout="row"
+      locale={locale}
+      options={
+        {
+          ...options,
+          accountId: accountOptions(accounts, 'income'),
+        } as RecordDialogFormProps<S>['options']
+      }
+      schema={shown as unknown as S}
+      texts={{
+        ...(editing ? financeRecordDialogEditTexts.adjustment : {}),
+        ...texts,
+      }}
+      timeZone={timeZone}
+      titleAncestor={titleAncestor}
+      today={day}
+    />
+  )
+}

@@ -3915,111 +3915,109 @@
     "calendarWindow"
   ],
   "block:record-dialog-calendar-1": [
-    "CalendarRecordDialogSchema",
     "RECORD_DIALOG_CALENDAR_TIME_ZONE",
     "RecordDialogCalendar1",
     "RecordDialogCalendar1Props",
+    "RecordDialogCalendar1Schema",
     "RecordDialogCalendar1Slot",
     "RecordDialogCalendar1Values",
     "RecordDialogCalendarPerson",
-    "calendarRecordDialogSchema",
     "defaultRecordDialogCalendarSlot",
+    "recordDialogCalendar1Schema",
     "recordDialogCalendarDisplayLabels",
     "recordDialogCalendarSlotFromCalendar",
     "resolveRecordDialogCalendarDisplayLabels"
   ],
-  "block:record-dialog-3": [
-    "RecordDialog3",
-    "RecordDialog3Labels",
-    "RecordDialog3NextAction",
-    "RecordDialog3Person",
-    "RecordDialog3Props",
-    "RecordDialog3Source",
-    "RecordDialog3Stage",
-    "RecordDialog3Values",
-    "createRecordDialog3NextActionOptions",
-    "createRecordDialog3SourceOptions",
-    "createRecordDialog3StageOptions"
+  "block:record-dialog-leads-1": [
+    "RecordDialogLeads1",
+    "RecordDialogLeads1Labels",
+    "RecordDialogLeads1NextAction",
+    "RecordDialogLeads1Person",
+    "RecordDialogLeads1Props",
+    "RecordDialogLeads1Source",
+    "RecordDialogLeads1Stage",
+    "RecordDialogLeads1Values",
+    "createRecordDialogLeads1NextActionOptions",
+    "createRecordDialogLeads1SourceOptions",
+    "createRecordDialogLeads1StageOptions"
   ],
-  "block:record-dialog-4": [
-    "RecordDialog4",
-    "RecordDialog4CreatableLabels",
-    "RecordDialog4DocumentType",
-    "RecordDialog4Labels",
-    "RecordDialog4Props",
-    "RecordDialog4Stage",
-    "RecordDialog4Tag",
-    "RecordDialog4Values",
-    "createRecordDialog4DocumentTypeOptions",
-    "createRecordDialog4StageOptions",
-    "defaultRecordDialog4TagOptions"
+  "block:record-dialog-contacts-1": [
+    "RecordDialogContacts1",
+    "RecordDialogContacts1CreatableLabels",
+    "RecordDialogContacts1DocumentType",
+    "RecordDialogContacts1Labels",
+    "RecordDialogContacts1Props",
+    "RecordDialogContacts1Stage",
+    "RecordDialogContacts1Tag",
+    "RecordDialogContacts1Values",
+    "createRecordDialogContacts1DocumentTypeOptions",
+    "createRecordDialogContacts1StageOptions",
+    "defaultRecordDialogContacts1TagOptions"
   ],
-  "block:record-dialog-document-1": [
-    "NoteRecordDialogSchema",
-    "RecordDialogDocument1",
-    "RecordDialogDocument1Props",
-    "RecordDialogDocument1Values",
-    "noteRecordDialogSchema",
+  "block:record-dialog-documents-1": [
+    "RecordDialogDocuments1",
+    "RecordDialogDocuments1Props",
+    "RecordDialogDocuments1Schema",
+    "RecordDialogDocuments1Values",
+    "recordDialogDocuments1Schema",
     "recordDialogNoteDisplayLabels",
     "recordDialogNoteEditTexts",
     "resolveRecordDialogNoteDisplayLabels"
   ],
-  "block:record-dialog-document-2": [
-    "DocumentRecordDialogSchema",
-    "RecordDialogDocument2",
-    "RecordDialogDocument2Document",
-    "RecordDialogDocument2Props",
-    "RecordDialogDocument2Values",
-    "documentRecordDialogSchema",
+  "block:record-dialog-documents-2": [
+    "RecordDialogDocuments2",
+    "RecordDialogDocuments2Document",
+    "RecordDialogDocuments2Props",
+    "RecordDialogDocuments2Schema",
+    "RecordDialogDocuments2Values",
     "recordDialogDocumentBody",
-    "recordDialogDocumentEditTexts"
+    "recordDialogDocumentEditTexts",
+    "recordDialogDocuments2Schema"
   ],
-  "block:record-dialog-document-3": [
-    "RecordDialogDocument3",
-    "RecordDialogDocument3Preview",
-    "RecordDialogDocument3PreviewState",
-    "RecordDialogDocument3Props",
-    "RecordDialogDocument3Values",
-    "WeblinkRecordDialogSchema",
+  "block:record-dialog-documents-3": [
+    "RecordDialogDocuments3",
+    "RecordDialogDocuments3Preview",
+    "RecordDialogDocuments3PreviewState",
+    "RecordDialogDocuments3Props",
+    "RecordDialogDocuments3Schema",
+    "RecordDialogDocuments3Values",
     "isWeblinkUrl",
     "normalizeWeblinkUrl",
+    "recordDialogDocuments3Schema",
     "recordDialogWeblinkFields",
-    "weblinkNameOf",
-    "weblinkRecordDialogSchema"
+    "weblinkNameOf"
   ],
-  "block:record-dialog-legal": [
-    "LegalRecordDialog",
-    "LegalRecordDialogContext",
-    "LegalRecordDialogFieldId",
-    "LegalRecordDialogFormId",
-    "LegalRecordDialogInstance",
-    "LegalRecordDialogKind",
-    "LegalRecordDialogLabels",
-    "LegalRecordDialogLawyer",
-    "LegalRecordDialogLookup",
-    "LegalRecordDialogLookupSource",
-    "LegalRecordDialogMode",
-    "LegalRecordDialogOabItem",
-    "LegalRecordDialogOabLawyer",
-    "LegalRecordDialogOabResult",
-    "LegalRecordDialogOabState",
-    "LegalRecordDialogOption",
-    "LegalRecordDialogParty",
-    "LegalRecordDialogPartyPole",
-    "LegalRecordDialogPartyRole",
-    "LegalRecordDialogPerson",
-    "LegalRecordDialogPole",
-    "LegalRecordDialogProps",
-    "LegalRecordDialogSearch",
-    "LegalRecordDialogSource",
-    "LegalRecordDialogValue",
-    "LegalRecordDialogValues",
-    "defaultLegalRecordDialogLabels",
+  "block:record-dialog-legal-1": [
+    "RecordDialogLegal1",
+    "RecordDialogLegal1FieldId",
+    "RecordDialogLegal1FormId",
+    "RecordDialogLegal1Instance",
+    "RecordDialogLegal1Kind",
+    "RecordDialogLegal1Labels",
+    "RecordDialogLegal1Lawyer",
+    "RecordDialogLegal1Lookup",
+    "RecordDialogLegal1LookupSource",
+    "RecordDialogLegal1Mode",
+    "RecordDialogLegal1OabItem",
+    "RecordDialogLegal1OabLawyer",
+    "RecordDialogLegal1OabResult",
+    "RecordDialogLegal1OabState",
+    "RecordDialogLegal1Option",
+    "RecordDialogLegal1Party",
+    "RecordDialogLegal1PartyPole",
+    "RecordDialogLegal1PartyRole",
+    "RecordDialogLegal1Person",
+    "RecordDialogLegal1Pole",
+    "RecordDialogLegal1Props",
+    "RecordDialogLegal1Search",
+    "RecordDialogLegal1Source",
+    "RecordDialogLegal1Value",
+    "RecordDialogLegal1Values",
+    "defaultRecordDialogLegal1Labels",
     "formatLegalRecordNumber",
     "isValidLegalRecordNumber"
   ],
   "block:record-dialog-finance-1": [
-    "FinanceEntryRecordDialogSchema",
     "FinanceRecordDialogAccount",
     "FinanceRecordDialogCategoryOption",
     "FinanceRecordDialogEntryCategory",
@@ -4030,112 +4028,113 @@
     "FinanceRecordDialogPerson",
     "RecordDialogFinance1",
     "RecordDialogFinance1Props",
+    "RecordDialogFinance1Schema",
     "RecordDialogFinance1Values",
     "accountsForRole",
     "entryKindOf",
-    "financeEntryRecordDialogSchemas",
-    "financeLawtechExpenseRecordDialogSchema",
-    "financeLawtechIncomeRecordDialogSchema",
-    "financeSaasExpenseRecordDialogSchema",
-    "financeSaasIncomeRecordDialogSchema",
     "maxFinanceRecordInstallments",
+    "recordDialogFinance1LawtechExpenseSchema",
+    "recordDialogFinance1LawtechIncomeSchema",
+    "recordDialogFinance1SaasExpenseSchema",
+    "recordDialogFinance1SaasIncomeSchema",
+    "recordDialogFinance1Schemas",
     "toPropertyOptions",
     "validateFinanceIncomeAnchor"
   ],
   "block:record-dialog-finance-2": [
-    "FinanceCaseExpenseRecordDialogSchema",
     "FinanceRecordDialogAccount",
     "FinanceRecordDialogCategoryOption",
     "FinanceRecordDialogOption",
     "RecordDialogFinance2",
     "RecordDialogFinance2Props",
+    "RecordDialogFinance2Schema",
     "RecordDialogFinance2Values",
-    "financeCaseExpenseRecordDialogSchema"
+    "recordDialogFinance2Schema"
   ],
   "block:record-dialog-finance-3": [
-    "FinanceAlvaraRecordDialogSchema",
     "FinanceRecordDialogAccount",
     "FinanceRecordDialogAlvaraDivision",
     "FinanceRecordDialogAlvaraPreviewInput",
     "RecordDialogFinance3",
     "RecordDialogFinance3Props",
+    "RecordDialogFinance3Schema",
     "RecordDialogFinance3Values",
     "alvaraPreviewInputOf",
-    "financeAlvaraRecordDialogSchema"
+    "recordDialogFinance3Schema"
   ],
   "block:record-dialog-finance-4": [
-    "FinanceClientMoneyRecordDialogSchema",
     "FinanceRecordDialogAccount",
     "FinanceRecordDialogClientMoneyKind",
     "RecordDialogFinance4",
     "RecordDialogFinance4Props",
+    "RecordDialogFinance4Schema",
     "RecordDialogFinance4Values",
     "clientMoneyKindOf",
-    "financeClientMoneyReceivedRecordDialogSchema",
-    "financeClientMoneyRecordDialogSchemas",
-    "financeClientMoneyTransferRecordDialogSchema"
+    "recordDialogFinance4ReceivedSchema",
+    "recordDialogFinance4Schemas",
+    "recordDialogFinance4TransferSchema"
   ],
   "block:record-dialog-finance-5": [
-    "FinancePaymentRecordDialogSchema",
     "FinanceRecordDialogPaymentCategory",
     "RecordDialogFinance5",
     "RecordDialogFinance5Props",
+    "RecordDialogFinance5Schema",
     "RecordDialogFinance5Values",
-    "financeFintechPaymentRecordDialogSchema",
-    "financePaymentRecordDialogSchemas",
-    "financeSaasPaymentRecordDialogSchema"
+    "recordDialogFinance5FintechSchema",
+    "recordDialogFinance5SaasSchema",
+    "recordDialogFinance5Schemas"
   ],
   "block:record-dialog-finance-6": [
     "FinanceRecordDialogAccount",
     "FinanceRecordDialogAdjustmentReason",
     "FinanceRecordDialogStatementDirection",
-    "FinanceStatementAdjustmentRecordDialogSchema",
     "RecordDialogFinance6",
     "RecordDialogFinance6Props",
+    "RecordDialogFinance6Schema",
     "RecordDialogFinance6Values",
     "financeRecordDialogAdjustmentReasonLabels",
-    "financeStatementAdjustmentRecordDialogSchema",
+    "recordDialogFinance6Schema",
     "signedStatementAmount",
     "splitStatementAmount"
   ],
   "block:record-dialog-finance-7": [
     "FinanceRecordDialogAccount",
-    "FinanceTransferRecordDialogSchema",
     "RecordDialogFinance7",
     "RecordDialogFinance7Props",
+    "RecordDialogFinance7Schema",
     "RecordDialogFinance7Values",
     "accountMarkOptions",
     "entryKindOf",
-    "financeTransferRecordDialogSchema",
+    "recordDialogFinance7Schema",
     "validateFinanceTransfer"
   ],
-  "block:record-dialog-7": [
-    "RecordDialog7",
-    "RecordDialog7DateField",
-    "RecordDialog7Labels",
-    "RecordDialog7Person",
-    "RecordDialog7Props",
-    "RecordDialog7Values",
-    "createRecordDialog7PriorityOptions",
-    "createRecordDialog7StatusOptions"
+  "block:record-dialog-projects-1": [
+    "RecordDialogProjects1",
+    "RecordDialogProjects1DateField",
+    "RecordDialogProjects1Labels",
+    "RecordDialogProjects1Person",
+    "RecordDialogProjects1Props",
+    "RecordDialogProjects1Values",
+    "createRecordDialogProjects1PriorityOptions",
+    "createRecordDialogProjects1StatusOptions"
   ],
-  "block:record-dialog-task-1": [
-    "RecordDialogTask1",
-    "RecordDialogTask1Props",
-    "RecordDialogTask1Values",
-    "TaskRecordDialogSchema",
+  "block:record-dialog-tasks-1": [
+    "RecordDialogTasks1",
+    "RecordDialogTasks1Props",
+    "RecordDialogTasks1Schema",
+    "RecordDialogTasks1Values",
     "recordDialogTaskDisplayLabels",
-    "resolveRecordDialogTaskDisplayLabels",
-    "taskRecordDialogSchema"
+    "recordDialogTasks1Schema",
+    "resolveRecordDialogTaskDisplayLabels"
   ],
-  "block:record-dialog-task-2": [
-    "RecordDialogTask2",
-    "RecordDialogTask2Props",
-    "RecordDialogTask2Values",
-    "TaskRecordDialogSchema",
+  "block:record-dialog-tasks-2": [
+    "RecordDialogTasks2",
+    "RecordDialogTasks2Props",
+    "RecordDialogTasks2Schema",
+    "RecordDialogTasks2Values",
     "recordDialogTaskDisplayLabels",
-    "resolveRecordDialogTaskDisplayLabels",
-    "taskRecordDialogSchema"
+    "recordDialogTasks2Schema",
+    "resolveRecordDialogTaskDisplayLabels"
   ],
   "block:record-group-1": [
     "DetailsRecordGroupSchema",
@@ -4204,41 +4203,41 @@
     "documentDetailsRecordPreviewSchema",
     "documentRecordPreviewSchema"
   ],
-  "block:record-properties-calendar": [
-    "CalendarRecordProperties",
-    "CalendarRecordPropertiesProps",
-    "CalendarRecordPropertiesSchema",
-    "calendarRecordPropertiesSchema"
+  "block:record-properties-calendar-1": [
+    "RecordPropertiesCalendar1",
+    "RecordPropertiesCalendar1Props",
+    "RecordPropertiesCalendar1Schema",
+    "recordPropertiesCalendar1Schema"
   ],
-  "block:record-properties-contacts": [
-    "ContactsRecordProperties",
-    "ContactsRecordPropertiesProps",
-    "ContactsRecordPropertiesSchema",
-    "contactsRecordPropertiesSchema"
+  "block:record-properties-contacts-1": [
+    "RecordPropertiesContacts1",
+    "RecordPropertiesContacts1Props",
+    "RecordPropertiesContacts1Schema",
+    "recordPropertiesContacts1Schema"
   ],
-  "block:record-properties-leads": [
-    "LeadsRecordProperties",
-    "LeadsRecordPropertiesProps",
-    "LeadsRecordPropertiesSchema",
-    "leadsRecordPropertiesSchema"
+  "block:record-properties-leads-1": [
+    "RecordPropertiesLeads1",
+    "RecordPropertiesLeads1Props",
+    "RecordPropertiesLeads1Schema",
+    "recordPropertiesLeads1Schema"
   ],
-  "block:record-properties-legal": [
-    "LegalRecordProperties",
-    "LegalRecordPropertiesProps",
-    "LegalRecordPropertiesSchema",
-    "legalRecordPropertiesSchema"
+  "block:record-properties-legal-1": [
+    "RecordPropertiesLegal1",
+    "RecordPropertiesLegal1Props",
+    "RecordPropertiesLegal1Schema",
+    "recordPropertiesLegal1Schema"
   ],
-  "block:record-properties-notes": [
-    "NotesRecordProperties",
-    "NotesRecordPropertiesProps",
-    "NotesRecordPropertiesSchema",
-    "notesRecordPropertiesSchema"
+  "block:record-properties-notes-1": [
+    "RecordPropertiesNotes1",
+    "RecordPropertiesNotes1Props",
+    "RecordPropertiesNotes1Schema",
+    "recordPropertiesNotes1Schema"
   ],
-  "block:record-properties-projects": [
-    "ProjectsRecordProperties",
-    "ProjectsRecordPropertiesProps",
-    "ProjectsRecordPropertiesSchema",
-    "projectsRecordPropertiesSchema"
+  "block:record-properties-projects-1": [
+    "RecordPropertiesProjects1",
+    "RecordPropertiesProjects1Props",
+    "RecordPropertiesProjects1Schema",
+    "recordPropertiesProjects1Schema"
   ],
   "block:view-settings-1": [
     "ViewSettings1",

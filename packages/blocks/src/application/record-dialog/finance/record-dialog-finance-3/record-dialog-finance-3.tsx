@@ -1,0 +1,168 @@
+'use client'
+
+import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
+import type {
+  RecordDialogDefinition,
+  RecordDialogFormProps,
+  RecordDialogValue,
+} from '@tc96/patterns/record-dialog/core'
+import { useState } from 'react'
+import { accountOptions, defaultAccountId } from '../../shared/finance-accounts'
+import {
+  type FinanceAlvaraRecordDialogSchema,
+  financeAlvaraRecordDialogSchema,
+} from '../../shared/finance-alvaras-schema-ui'
+import { resolveFinanceRecordDialogDisplayLabels } from '../../shared/finance-labels'
+import {
+  financeRecordDayOf,
+  financeRecordDialogSeed,
+} from '../../shared/finance-values'
+import { alvaraPreviewInputOf, alvaraPreviewKey } from './alvara-preview'
+import { FinanceAlvaraDivision } from './finance-alvara-division'
+import type { RecordDialogFinance3Props } from './types'
+
+const currencyOf = (schema: RecordDialogDefinition) => {
+  const amount = schema.properties.find(({ id }) => id === 'amountCents')
+  return (amount?.kind === 'money' ? amount.currency : undefined) ?? 'BRL'
+}
+
+/** The dialog that registers an alvará received on a lawsuit and confirms its division, with one labeled row per property: `RecordDialogForm` in its row layout, drawn from `financeAlvaraRecordDialogSchema` (`shared/finance-alvaras-schema-ui.ts`, the file to edit) in two steps, Alvará (Valor, Recebido em, Conta, Número do alvará) and Sucumbência (Sucumbência, Pagador da sucumbência). Under the last step it shows the division the app computes (Honorário de êxito, Reembolso de despesa as a choice among the reimbursements the app offers, Sem reembolso by default, which asks the app for a new division, Sucumbência, Repasse ao cliente and its due date), which the user may adjust: once Valor and Recebido em are filled it calls `onPreview` after `previewDelayMs`, and Confirmar divisão stays locked while the division is loading, failed, has no due date or belongs to other values. It never computes the division, saves or fetches: `onCreate` receives the values of the schema and the division. An app adds, changes or removes properties with `extendRecordDialog` on the schema and passes the result to `schema`. */
+export function RecordDialogFinance3<
+  S extends RecordDialogDefinition = FinanceAlvaraRecordDialogSchema,
+>({
+  accounts,
+  defaultValues,
+  displayLabels,
+  division,
+  divisionError,
+  divisionLoading = false,
+  lawsuit,
+  locale = 'pt-BR',
+  onCreate,
+  onOpenChange,
+  onPreview,
+  open,
+  options,
+  previewDelayMs = 250,
+  schema,
+  timeZone,
+  titleAncestor = lawsuit.title,
+  today,
+  ...props
+}: Readonly<RecordDialogFinance3Props<S>>) {
+  const shown: RecordDialogDefinition =
+    schema ?? financeAlvaraRecordDialogSchema
+  const [edited, setEdited] = useState(division)
+  const [reimbursementEntryId, setReimbursementEntryId] = useState<
+    string | null
+  >(null)
+  const [received, setReceived] = useState(division)
+  const [requestedKey, setRequestedKey] = useState<string | null>(null)
+  const answeredKey = division?.forInput
+    ? alvaraPreviewKey(division.forInput)
+    : null
+  const [divisionKey, setDivisionKey] = useState(answeredKey)
+  const [wasOpen, setWasOpen] = useState(open)
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    setRequestedKey(null)
+    setDivisionKey(answeredKey)
+    setReceived(division)
+    setEdited(division)
+    setReimbursementEntryId(null)
+  }
+  if (division !== received) {
+    setReceived(division)
+    setEdited(division)
+    setDivisionKey(answeredKey ?? requestedKey)
+  }
+  const day = financeRecordDayOf(today, timeZone) ?? today
+  const resolvedLabels = resolveFinanceRecordDialogDisplayLabels(displayLabels)
+  const currentOf = (values: RecordDialogValue<S>) =>
+    divisionKey !== null &&
+    divisionKey ===
+      alvaraPreviewKey(
+        alvaraPreviewInputOf(
+          values as Readonly<Record<string, unknown>>,
+          reimbursementEntryId,
+        ),
+      )
+  const seed = financeRecordDialogSeed(
+    shown,
+    {
+      accountId: defaultAccountId(accounts, 'income'),
+      receivedOn: day,
+      ...defaultValues,
+    },
+    timeZone,
+  )
+
+  return (
+    <RecordDialogForm
+      {...props}
+      defaultValues={seed as Partial<RecordDialogValue<S>>}
+      displayLabels={resolvedLabels}
+      key={shown.key}
+      layout="row"
+      locale={locale}
+      onCreate={async (values) => {
+        if (!edited || !currentOf(values))
+          throw new Error(props.texts?.saveFailed ?? shown.texts.saveFailed)
+        await onCreate(values, {
+          ...edited,
+          reimbursements: edited.reimbursements.filter(
+            ({ entryId }) => entryId === reimbursementEntryId,
+          ),
+        })
+      }}
+      onOpenChange={onOpenChange}
+      open={open}
+      options={
+        {
+          ...options,
+          accountId: accountOptions(accounts, 'income'),
+        } as RecordDialogFormProps<S>['options']
+      }
+      schema={shown as unknown as S}
+      submitDisabled={(values) =>
+        !edited ||
+        divisionLoading ||
+        Boolean(divisionError) ||
+        edited.remainder.dueOn.trim() === '' ||
+        !currentOf(values)
+      }
+      timeZone={timeZone}
+      titleAncestor={titleAncestor}
+      today={day}
+    >
+      {(values) => {
+        const input = alvaraPreviewInputOf(
+          values as Readonly<Record<string, unknown>>,
+          reimbursementEntryId,
+        )
+        return (
+          <FinanceAlvaraDivision
+            currency={currencyOf(shown)}
+            delayMs={previewDelayMs}
+            displayLabels={resolvedLabels}
+            division={currentOf(values) ? edited : undefined}
+            error={divisionError}
+            input={input}
+            loading={divisionLoading && input !== null}
+            locale={locale}
+            onChange={setEdited}
+            onReimbursementChange={setReimbursementEntryId}
+            reimbursementEntryId={reimbursementEntryId}
+            reimbursements={received?.reimbursements ?? []}
+            onPreview={(next) => {
+              setRequestedKey(alvaraPreviewKey(next))
+              onPreview(next)
+            }}
+            requestedKey={currentOf(values) ? divisionKey : requestedKey}
+            timeZone={timeZone}
+          />
+        )
+      }}
+    </RecordDialogForm>
+  )
+}

@@ -1,7 +1,7 @@
 import { HandshakeIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
-import { recordDialog3People } from '../../../blocks/application/record-dialog/fixtures/record-dialog-3.ts'
+import { recordDialogLeads1People } from '../../../blocks/application/record-dialog/fixtures/record-dialog-leads-1.ts'
 import {
   boardLeads,
   owners,
@@ -60,7 +60,7 @@ const meta = {
     dialog: {
       labels: { titleAncestor: 'Negócios' },
       onCreate: fn(),
-      people: recordDialog3People,
+      people: recordDialogLeads1People,
     },
     onExpand: fn(),
     preview: {

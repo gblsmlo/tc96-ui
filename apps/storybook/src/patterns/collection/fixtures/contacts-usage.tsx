@@ -6,7 +6,7 @@ import {
   TagIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
-import { RecordDialog4 } from '@tc96/blocks/application/record-dialog/record-dialog-4'
+import { RecordDialogContacts1 } from '@tc96/blocks/application/record-dialog/contacts/record-dialog-contacts-1'
 import {
   ActionBar,
   type ActionBarGroup,
@@ -528,7 +528,7 @@ function ContactsWorkspace({
           </CollectionFrameFooter>
         ) : null}
       </CollectionFrame>
-      <RecordDialog4
+      <RecordDialogContacts1
         companies={contacts.map((contact) => contact.company)}
         onCreate={(contact) =>
           onContactsChange((current) => [

@@ -1,10 +1,10 @@
-import { RecordDialogFinance1 } from '@tc96/blocks/application/record-dialog/record-dialog-finance-1'
-import { RecordDialogFinance4 } from '@tc96/blocks/application/record-dialog/record-dialog-finance-4'
-import { RecordDialogFinance5 } from '@tc96/blocks/application/record-dialog/record-dialog-finance-5'
+import { RecordDialogFinance1 } from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-1'
+import { RecordDialogFinance4 } from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-4'
+import { RecordDialogFinance5 } from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-5'
 import {
   financeRecordDialogAdjustmentReasonLabels,
   RecordDialogFinance6,
-} from '@tc96/blocks/application/record-dialog/record-dialog-finance-6'
+} from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-6'
 import type {
   FinanceClientBalance,
   FinanceEntry,
