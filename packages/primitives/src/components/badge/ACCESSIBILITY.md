@@ -35,4 +35,4 @@ Every pair passes 4.5:1 on the page `background`. `warning` in light is 0.03 abo
 
 ## Verified by
 
-The plays of `Primitives/Badge` check the element (`span`, link, button), the background, text and border colors of each variant against its tokens, the icon size and opacity at each size, the heights, the round count, the focus ring of a link badge and the disabled button badge; axe runs on every story in the `storybook` and `storybook-dark` projects.
+The plays of `Primitives/Badge/Behaviors` check the link and button elements, the height and the icon size at each size, the round count, the focus ring and the pointer cursor of a link badge and the disabled button badge. The colors of each variant are stories in `Primitives/Badge/Variants`, not assertions; axe runs on every story in the `storybook` and `storybook-dark` projects.

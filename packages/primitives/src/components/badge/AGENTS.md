@@ -57,5 +57,5 @@ An edit of a class a pattern or template relies on runs the whole Storybook suit
 
 - `ACCESSIBILITY.md` (this folder): the badge's accessibility decisions and measures.
 - `TOKENS.md` (this folder): the blueprint of the base, sizes and variants.
-- Stories: `apps/storybook/src/primitives/badge/badge.stories.tsx`, with the generated `Doc` page.
+- Stories: `apps/storybook/src/primitives/badge/`, one file per group, with the generated `Doc` page.
 - Decision and history: `docs/architecture/tc96-ui.md` (`Badge em pasta própria em packages/ui`), `.specs/adr/0008-ui-owned-source.md`.

@@ -60,5 +60,5 @@ An edit of a class a pattern or template relies on runs the whole Storybook suit
 
 - `ACCESSIBILITY.md` (this folder): the menu's accessibility decisions and measures.
 - `TOKENS.md` (this folder): the blueprint of every part.
-- Stories: `apps/storybook/src/primitives/menu/menu.stories.tsx`, with the generated `Doc` page; the compositions the stories share are in `menu-layouts.tsx`.
+- Stories: `apps/storybook/src/primitives/menu/`, one file per group, with the generated `Doc` page; the compositions the stories share are in `menu-fixtures.tsx`.
 - Decision and history: `docs/architecture/tc96-ui.md` (`Itens de menu do COSS ficam em packages/ui`), `.specs/adr/0008-ui-owned-source.md`.

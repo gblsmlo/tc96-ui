@@ -298,7 +298,7 @@ O tom `purple` (`--purple-foreground`) foi criado em 2026-11-25 (com o nome `com
 
 ### `ContextMenu`
 
-`packages/ui/src/components/context-menu.tsx` repete as decisões do `Menu` (check à direita, atalho `aria-hidden`, itens de 44px com ponteiro grosso, popup de 160px no mínimo com 8px de respiro), e as duas regras do tema (`apps/example/packages/ui/src/styles.css`) também alcançam os slots `context-menu-*`. Os pares são os mesmos do menu, sobre o mesmo `--popover`: contorno de foco 4,73:1 (claro) e 3,52:1 (escuro), atalho 5,73:1 e 5,10:1. Em `Primitives/ContextMenu`, `FocusOutlineOnKeyboard` confere o contorno no foco por teclado; o axe passa nos dois temas. A nota para o consumidor copiar as regras está em `apps/docs/content/docs/installation.mdx` (`Regras de tema do menu`).
+`packages/ui/src/components/context-menu.tsx` repete as decisões do `Menu` (check à direita, atalho `aria-hidden`, itens de 44px com ponteiro grosso, popup de 160px no mínimo com 8px de respiro), e as duas regras do tema (`apps/example/packages/ui/src/styles.css`) também alcançam os slots `context-menu-*`. Os pares são os mesmos do menu, sobre o mesmo `--popover`: contorno de foco 4,73:1 (claro) e 3,52:1 (escuro), atalho 5,73:1 e 5,10:1. Em `Primitives/ContextMenu/Behaviors`, `ShowsFocusOutlineFromKeyboard` confere o contorno no foco por teclado; o axe passa nos dois temas. A nota para o consumidor copiar as regras está em `apps/docs/content/docs/installation.mdx` (`Regras de tema do menu`).
 
 ### `Toast`
 
