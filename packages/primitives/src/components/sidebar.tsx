@@ -13,7 +13,6 @@ import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { Separator } from '@tc96/primitives/separator'
 import {
   Sheet,
-  SheetDescription,
   SheetHeader,
   SheetPopup,
   SheetTitle,
@@ -59,7 +58,16 @@ async function saveOpenState(open: boolean): Promise<void> {
   })
 }
 
+/** The texts the sidebar cannot take from its children, in the language of the app. */
+export type SidebarLabels = {
+  /** Accessible name of the sheet that holds the sidebar below the `md` breakpoint. */
+  sidebar: string
+  /** Name of `SidebarTrigger` and `SidebarRail`. */
+  toggle: string
+}
+
 export type SidebarContextProps = {
+  labels: SidebarLabels
   state: 'expanded' | 'collapsed'
   open: boolean
   setOpen: (open: boolean) => void
@@ -88,6 +96,7 @@ export function useSidebar(): SidebarContextProps {
  */
 export function SidebarProvider({
   defaultOpen = true,
+  labels,
   open: openProp,
   onOpenChange: setOpenProp,
   className,
@@ -97,6 +106,8 @@ export function SidebarProvider({
 }: React.ComponentProps<'div'> & {
   /** Initial open state when `open` is not passed. Defaults to `true`. */
   defaultOpen?: boolean
+  /** The sidebar has no text of its own, so both labels are required. */
+  labels: SidebarLabels
   /** Controlled open state of the desktop sidebar. The mobile sheet is not controlled by it. */
   open?: boolean
   /** Called with the new desktop open state, including changes from the shortcut and the trigger. */
@@ -150,9 +161,11 @@ export function SidebarProvider({
   // This makes it easier to style the sidebar with Tailwind classes.
   const state = open ? 'expanded' : 'collapsed'
 
+  const { sidebar: sidebarLabel, toggle: toggleLabel } = labels
   const contextValue = React.useMemo<SidebarContextProps>(
     () => ({
       isMobile,
+      labels: { sidebar: sidebarLabel, toggle: toggleLabel },
       open,
       openMobile,
       setOpen,
@@ -160,7 +173,16 @@ export function SidebarProvider({
       state,
       toggleSidebar,
     }),
-    [state, open, setOpen, isMobile, openMobile, toggleSidebar],
+    [
+      state,
+      open,
+      setOpen,
+      isMobile,
+      openMobile,
+      toggleSidebar,
+      sidebarLabel,
+      toggleLabel,
+    ],
   )
 
   return (
@@ -206,7 +228,7 @@ export function Sidebar({
   /** How it collapses: `offcanvas` slides out of view and out of the tab order, `icon` shrinks to an icon-only column, `none` never collapses. Defaults to `offcanvas`. */
   collapsible?: 'offcanvas' | 'icon' | 'none'
 }): React.ReactElement {
-  const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
+  const { isMobile, labels, state, openMobile, setOpenMobile } = useSidebar()
 
   if (collapsible === 'none') {
     return (
@@ -244,8 +266,7 @@ export function Sidebar({
           {...props}
         >
           <SheetHeader className="sr-only">
-            <SheetTitle>Sidebar</SheetTitle>
-            <SheetDescription>Displays the mobile sidebar.</SheetDescription>
+            <SheetTitle>{labels.sidebar}</SheetTitle>
           </SheetHeader>
           <div
             className="flex h-full w-full flex-col bg-sidebar text-sidebar-foreground"
@@ -307,13 +328,13 @@ export function Sidebar({
   )
 }
 
-/** An icon button that toggles the sidebar; it opens the sheet on mobile. Its accessible name is "Toggle Sidebar". */
+/** An icon button that toggles the sidebar; it opens the sheet on mobile. Its accessible name is `labels.toggle` of the `SidebarProvider`. */
 export function SidebarTrigger({
   className,
   onClick,
   ...props
 }: React.ComponentProps<typeof Button>): React.ReactElement {
-  const { toggleSidebar } = useSidebar()
+  const { labels, toggleSidebar } = useSidebar()
 
   return (
     <Button
@@ -329,21 +350,21 @@ export function SidebarTrigger({
       {...props}
     >
       <SidebarSimpleIcon aria-hidden="true" />
-      <span className="sr-only">Toggle Sidebar</span>
+      <span className="sr-only">{labels.toggle}</span>
     </Button>
   )
 }
 
-/** A thin strip on the sidebar's edge that toggles it on click. It is out of the tab order, so it is a pointer shortcut only. */
+/** A thin strip on the sidebar's edge that toggles it on click. It is out of the tab order, so it is a pointer shortcut only. Its name and `title` are `labels.toggle` of the `SidebarProvider`. */
 export function SidebarRail({
   className,
   ...props
 }: React.ComponentProps<'button'>): React.ReactElement {
-  const { toggleSidebar } = useSidebar()
+  const { labels, toggleSidebar } = useSidebar()
 
   return (
     <button
-      aria-label="Toggle Sidebar"
+      aria-label={labels.toggle}
       className={cn(
         'absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-[translate,left,right,background-color] ease-in-out after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] hover:after:bg-sidebar-border group-data-[side=left]:-right-4 group-data-[side=right]:left-0 sm:flex',
         'in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize',
@@ -357,7 +378,7 @@ export function SidebarRail({
       data-slot="sidebar-rail"
       onClick={toggleSidebar}
       tabIndex={-1}
-      title="Toggle Sidebar"
+      title={labels.toggle}
       type="button"
       {...props}
     />

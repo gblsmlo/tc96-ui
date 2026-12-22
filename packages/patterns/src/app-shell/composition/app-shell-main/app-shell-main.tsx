@@ -42,7 +42,7 @@ export function AppShellMainHeader({
       className="flex h-14 shrink-0 items-center gap-2 border-b px-4"
       data-slot="app-shell-main-header"
     >
-      <SidebarTrigger aria-label={labels.toggleSidebar} className="-ms-1" />
+      <SidebarTrigger className="-ms-1" />
       {breadcrumbs?.length ? (
         <>
           <Separator className="me-2 h-4" orientation="vertical" />

@@ -37,7 +37,7 @@ const railAndTrigger = (rail: HTMLElement, buttons: HTMLElement[]) => {
 export const TriggerCollapsesAndExpands = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const home = canvas.getByRole('button', { name: 'Home' })
-    const trigger = canvas.getByRole('button', { name: 'Toggle Sidebar' })
+    const trigger = canvas.getByRole('button', { name: 'Toggle navigation' })
     await userEvent.click(trigger)
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false)
     await waitFor(() => expect(rightEdge(home)).toBeLessThanOrEqual(0))
@@ -70,7 +70,7 @@ export const TogglesOnCommandB = meta.story({
 
 export const SavesOpenStateInCookie = meta.story({
   play: async ({ canvas, userEvent }) => {
-    const trigger = canvas.getByRole('button', { name: 'Toggle Sidebar' })
+    const trigger = canvas.getByRole('button', { name: 'Toggle navigation' })
     await userEvent.click(trigger)
     await waitFor(async () =>
       expect((await cookieStore.get(COOKIE))?.value).toBe('false'),
@@ -86,7 +86,7 @@ export const StaysOpenWhileControlled = meta.story({
   args: { open: true },
   play: async ({ args, canvas, userEvent }) => {
     const home = canvas.getByRole('button', { name: 'Home' })
-    const trigger = canvas.getByRole('button', { name: 'Toggle Sidebar' })
+    const trigger = canvas.getByRole('button', { name: 'Toggle navigation' })
     await userEvent.click(trigger)
     await userEvent.click(trigger)
     await expect(leftEdge(home)).toBeGreaterThanOrEqual(0)
@@ -99,7 +99,7 @@ export const KeepsTheCookieWhenAControlledSidebarStaysOpen = meta.story({
   args: { open: true },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Toggle Sidebar' }),
+      canvas.getByRole('button', { name: 'Toggle navigation' }),
     )
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false)
     await expect(await cookieStore.get(COOKIE)).toBeNull()
@@ -176,7 +176,7 @@ export const HidesExtrasWhenCollapsedToIcons = meta.story({
     ]
     for (const extra of extras) await expect(extra).toBeVisible()
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Toggle Sidebar' }),
+      canvas.getByRole('button', { name: 'Toggle navigation' }),
     )
     await waitFor(() => {
       for (const extra of extras) expect(extra).not.toBeVisible()
@@ -188,11 +188,11 @@ export const RailTogglesOnClick = meta.story({
   args: { rail: true },
   play: async ({ args, canvas, userEvent }) => {
     const home = canvas.getByRole('button', { name: 'Home' })
-    const rail = canvas.getByTitle('Toggle Sidebar')
+    const rail = canvas.getByTitle('Toggle navigation')
     await userEvent.click(rail)
     await waitFor(() => expect(home).not.toBeVisible())
     await expect(
-      canvas.getAllByRole('button', { name: 'Toggle Sidebar' }),
+      canvas.getAllByRole('button', { name: 'Toggle navigation' }),
     ).toContain(rail)
     await userEvent.click(rail)
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(true)
@@ -206,7 +206,7 @@ export const CollapsedItemsAreSkippedByTab = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab()
     await expect(
-      canvas.getByRole('button', { name: 'Toggle Sidebar' }),
+      canvas.getByRole('button', { name: 'Toggle navigation' }),
     ).toHaveFocus()
   },
 })
@@ -215,8 +215,8 @@ export const RailIsSkippedByTab = meta.story({
   args: { rail: true },
   play: async ({ canvas, userEvent }) => {
     const trigger = railAndTrigger(
-      canvas.getByTitle('Toggle Sidebar'),
-      canvas.getAllByRole('button', { name: 'Toggle Sidebar' }),
+      canvas.getByTitle('Toggle navigation'),
+      canvas.getAllByRole('button', { name: 'Toggle navigation' }),
     )
     const account = canvas.getByRole('button', { name: 'Account' })
     account.focus()
@@ -295,7 +295,7 @@ export const OpensSheetFromTriggerOnPhone = meta.story({
   play: async ({ canvas, userEvent }) => {
     await expect(screen.queryByRole('dialog')).toBeNull()
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Toggle Sidebar' }),
+      canvas.getByRole('button', { name: 'Toggle navigation' }),
     )
     const sheet = await screen.findByRole('dialog')
     const home = within(sheet).getByRole('button', { name: 'Home' })
@@ -305,12 +305,23 @@ export const OpensSheetFromTriggerOnPhone = meta.story({
   },
 })
 
+export const NamesTheSheetFromTheLabelsOnPhone = meta.story({
+  globals: phone,
+  play: async ({ userEvent }) => {
+    await userEvent.keyboard('{Control>}b{/Control}')
+    const sheet = await screen.findByRole('dialog')
+    await expect(sheet).toHaveAccessibleName('Main navigation')
+    await expect(sheet).not.toHaveAccessibleDescription()
+    await userEvent.keyboard('{Control>}b{/Control}')
+  },
+})
+
 export const TakesItsWidthFromAClassOnPhone = meta.story({
   globals: phone,
   render: (args) => <ComposedSidebar {...args} className="w-40" />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Toggle Sidebar' }),
+      canvas.getByRole('button', { name: 'Toggle navigation' }),
     )
     const sheet = await screen.findByRole('dialog')
     await expect(sheet.offsetWidth).toBe(160)
@@ -322,7 +333,7 @@ export const MovesFocusIntoSheetOnPhone = meta.story({
   globals: phone,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Toggle Sidebar' }),
+      canvas.getByRole('button', { name: 'Toggle navigation' }),
     )
     const sheet = await screen.findByRole('dialog')
     await waitFor(() =>
@@ -335,7 +346,7 @@ export const MovesFocusIntoSheetOnPhone = meta.story({
 export const ReturnsFocusToTriggerOnPhone = meta.story({
   globals: phone,
   play: async ({ canvas, userEvent }) => {
-    const trigger = canvas.getByRole('button', { name: 'Toggle Sidebar' })
+    const trigger = canvas.getByRole('button', { name: 'Toggle navigation' })
     await userEvent.click(trigger)
     const sheet = await screen.findByRole('dialog')
     await waitFor(() =>

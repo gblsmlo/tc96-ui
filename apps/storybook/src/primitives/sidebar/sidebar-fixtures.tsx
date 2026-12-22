@@ -197,6 +197,7 @@ export const ComposedSidebar = ({
   return (
     <SidebarProvider
       defaultOpen={defaultOpen}
+      labels={{ sidebar: 'Main navigation', toggle: 'Toggle navigation' }}
       onOpenChange={onOpenChange}
       open={open}
     >

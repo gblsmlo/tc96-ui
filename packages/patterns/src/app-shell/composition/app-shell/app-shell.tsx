@@ -68,6 +68,10 @@ export function AppShell({
       <SidebarProvider
         className="h-svh"
         defaultOpen={defaultOpen}
+        labels={{
+          sidebar: context.labels.navigation,
+          toggle: context.labels.toggleSidebar,
+        }}
         onOpenChange={onOpenChange}
         open={open}
         style={layout === 'rail' ? railSidebarWidth : undefined}
