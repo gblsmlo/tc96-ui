@@ -135,5 +135,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-settings-catalog--funnel-stages"
+  "reference": "blocks-application-settings-catalog--settings-catalog-4"
 }

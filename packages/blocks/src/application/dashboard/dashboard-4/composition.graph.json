@@ -183,5 +183,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-dashboard-dashboard4--default"
+  "reference": "blocks-application-dashboard--dashboard-4"
 }

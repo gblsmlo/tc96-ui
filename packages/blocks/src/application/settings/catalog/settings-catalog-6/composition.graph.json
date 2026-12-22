@@ -99,5 +99,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-application-settings-catalog--next-actions"
+  "reference": "blocks-application-settings-catalog--settings-catalog-6"
 }

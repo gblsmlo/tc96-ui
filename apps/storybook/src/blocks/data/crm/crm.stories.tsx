@@ -73,7 +73,10 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Crm1: Story = { name: 'Crm1' }
+export const Crm1: Story = {
+  name: 'Crm1',
+  render: (args) => <Crm1Block {...args} />,
+}
 
 export const Crm2: StoryObj<Crm2Props> = {
   args: {
@@ -203,6 +206,7 @@ export const ContactsMountOnceInTheTable: Story = {
     mode: 'table',
     recordText: firstContact.name,
   }),
+  tags: ['!dev', '!autodocs'],
 }
 
 export const ContactsMountOnceInTheList: Story = {
@@ -211,6 +215,7 @@ export const ContactsMountOnceInTheList: Story = {
     mode: 'list',
     recordText: firstContact.name,
   }),
+  tags: ['!dev', '!autodocs'],
 }
 
 export const LeadsMountOnceInTheTable: LeadsStory = {
@@ -222,6 +227,7 @@ export const LeadsMountOnceInTheTable: LeadsStory = {
     mode: 'table',
     recordText: firstLead.title,
   }),
+  tags: ['!dev', '!autodocs'],
 }
 
 export const LeadsMountOnceInTheKanban: LeadsStory = {
@@ -232,4 +238,5 @@ export const LeadsMountOnceInTheKanban: LeadsStory = {
     mode: 'kanban',
     recordText: firstLead.title,
   }),
+  tags: ['!dev', '!autodocs'],
 }

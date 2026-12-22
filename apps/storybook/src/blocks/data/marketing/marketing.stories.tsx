@@ -60,6 +60,7 @@ export const Default: Story = {
 
 export const Loading: Story = {
   args: { pending: true, records: [] },
+  tags: ['!dev'],
 }
 
 export const LoadError: Story = {

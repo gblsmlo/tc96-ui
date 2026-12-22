@@ -151,5 +151,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-application-dashboard-dashboard3--default"
+  "reference": "blocks-application-dashboard--dashboard-3"
 }

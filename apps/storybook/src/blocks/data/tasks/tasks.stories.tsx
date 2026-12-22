@@ -143,6 +143,7 @@ export const Tasks2: Story = {
     savedViews: [],
     tags: tasks2Tags,
   },
+  name: 'Tasks2',
   render: (args) => (
     <Tasks2Screen
       {...args}

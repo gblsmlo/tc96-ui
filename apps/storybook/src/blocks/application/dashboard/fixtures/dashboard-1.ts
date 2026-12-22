@@ -6,7 +6,7 @@ import type {
   Dashboard1ReasonSlice,
 } from '@tc96/blocks/application/dashboard/dashboard-1'
 
-export const kpis: Dashboard1Kpi[] = [
+export const dashboard1Kpis: Dashboard1Kpi[] = [
   {
     delta: -0.08,
     id: 'open',

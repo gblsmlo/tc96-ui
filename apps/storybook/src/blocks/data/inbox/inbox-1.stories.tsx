@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  Inbox1,
+  Inbox1 as Inbox1Block,
   type Inbox1Props,
   inbox1Definition,
 } from '@tc96/blocks/data/inbox/inbox-1'
@@ -24,7 +24,7 @@ const meta = {
     records: items,
     total,
   },
-  component: metaComponent<Inbox1Props>(Inbox1),
+  component: metaComponent<Inbox1Props>(Inbox1Block),
   parameters: {
     docs: {
       usage: `
@@ -52,7 +52,7 @@ export function InboxScreen({ records }) {
     },
     layout: 'padded',
   },
-  render: (args) => <Inbox1 {...args} />,
+  render: (args) => <Inbox1Block {...args} />,
   title: 'Blocks/Data/Inbox',
 } satisfies Meta<Inbox1Props>
 
@@ -60,8 +60,8 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  name: 'Inbox',
+export const Inbox1: Story = {
+  name: 'Inbox1',
 }
 
 const closeMenu = async () => {
@@ -298,7 +298,7 @@ const courtEntry = items.find(
 
 export const RenamedCategoryReachesTheRows: Story = {
   render: () => (
-    <Inbox1
+    <Inbox1Block
       definition={courtView}
       pageCount={meta.args.pageCount}
       records={items}

@@ -149,5 +149,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-stats-stats4--default"
+  "reference": "blocks-application-stats--stats-4"
 }

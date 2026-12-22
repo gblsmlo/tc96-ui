@@ -96,7 +96,10 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Legal1: Story = { name: 'Legal1' }
+export const Legal1: Story = {
+  name: 'Legal1',
+  render: (args) => <Legal1Block {...args} />,
+}
 
 export const Legal2: StoryObj<Legal2Props> = {
   args: {
@@ -206,6 +209,7 @@ export const MountsOnceInTheTable: Story = {
     mode: 'table',
     recordText: firstMatter.title,
   }),
+  tags: ['!dev', '!autodocs'],
 }
 
 export const MountsOnceInTheKanban: Story = {
@@ -215,6 +219,7 @@ export const MountsOnceInTheKanban: Story = {
     mode: 'kanban',
     recordText: firstMatter.title,
   }),
+  tags: ['!dev', '!autodocs'],
 }
 
 const extendedMatters = extendCollection(legal1Definition, {

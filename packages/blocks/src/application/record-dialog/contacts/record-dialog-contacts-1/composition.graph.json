@@ -79,5 +79,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-record-dialog-contacts-recorddialogcontacts1--default"
+  "reference": "blocks-application-record-dialog-contacts--record-dialog-contacts-1"
 }

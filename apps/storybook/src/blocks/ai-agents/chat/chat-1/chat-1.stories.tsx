@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Chat1 } from '@tc96/blocks/ai-agents/chat/chat-1'
+import { Chat1 as Chat1Block } from '@tc96/blocks/ai-agents/chat/chat-1'
 import { fn } from 'storybook/test'
 import {
   copilotAttachActions,
@@ -26,7 +26,7 @@ const meta = {
     onWebSearchChange: fn(),
     starters: copilotStarters,
   },
-  component: Chat1,
+  component: Chat1Block,
   decorators: [
     (Story) => (
       <div className="flex h-svh flex-col">
@@ -35,17 +35,18 @@ const meta = {
     ),
   ],
   parameters: { layout: 'fullscreen' },
-  title: 'Blocks/AI & Agents/Chat/Chat1',
-} satisfies Meta<typeof Chat1>
+  title: 'Blocks/AI & Agents/Chat',
+} satisfies Meta<typeof Chat1Block>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Chat1: Story = {
   name: 'Chat1',
 }
 
 export const Starter: Story = {
   args: { chips: [], messages: [] },
+  tags: ['!dev'],
 }

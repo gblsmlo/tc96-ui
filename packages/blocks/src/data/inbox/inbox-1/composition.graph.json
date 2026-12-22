@@ -39,5 +39,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-data-inbox--default"
+  "reference": "blocks-data-inbox--inbox-1"
 }

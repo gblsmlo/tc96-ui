@@ -49,5 +49,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-application-rich-text-editor-richtexteditor4--default"
+  "reference": "blocks-application-rich-text-editor--rich-text-editor-4"
 }

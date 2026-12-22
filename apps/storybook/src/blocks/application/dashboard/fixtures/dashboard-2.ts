@@ -7,7 +7,7 @@ import type {
   Dashboard2Sort,
 } from '@tc96/blocks/application/dashboard/dashboard-2'
 
-export const kpis: Dashboard2Kpi[] = [
+export const dashboard2Kpis: Dashboard2Kpi[] = [
   {
     delta: 0.084,
     format: 'currency',
@@ -134,7 +134,7 @@ export const orders: Dashboard2Order[] = [
 
 const rank: Record<string, number> = { o1: 5, o2: 4, o3: 3, o4: 2, o5: 1 }
 
-export const initialSort: Dashboard2Sort = {
+export const dashboard2InitialSort: Dashboard2Sort = {
   direction: 'desc',
   key: 'placedAt',
 }

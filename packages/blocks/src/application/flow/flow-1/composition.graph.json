@@ -89,5 +89,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-flow-flow1--default"
+  "reference": "blocks-application-flow--flow-1"
 }

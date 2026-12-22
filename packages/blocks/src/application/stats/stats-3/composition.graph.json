@@ -29,5 +29,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-application-stats-stats3--default"
+  "reference": "blocks-application-stats--stats-3"
 }

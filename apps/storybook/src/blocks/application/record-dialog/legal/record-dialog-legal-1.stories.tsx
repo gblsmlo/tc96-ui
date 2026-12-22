@@ -56,18 +56,22 @@ export const Default: Story = {
 export const ManualLawsuit: Story = {
   args: { source: 'manual' },
   name: 'Manual lawsuit',
+  tags: ['!dev'],
 }
 
 export const LawsuitByNumber: Story = {
   args: { lookup: recordDialogLegal1Lookup, source: 'number' },
   name: 'Lawsuit by number',
+  tags: ['!dev'],
 }
 
 export const LawsuitByOab: Story = {
   args: { oab: recordDialogLegal1OabReady, source: 'oab' },
   name: 'Lawsuit by OAB',
+  tags: ['!dev'],
 }
 
 export const Matter: Story = {
   args: { kind: 'matter' },
+  tags: ['!dev'],
 }

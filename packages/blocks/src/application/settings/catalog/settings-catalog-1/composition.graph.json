@@ -85,5 +85,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-settings-catalog--tags"
+  "reference": "blocks-application-settings-catalog--settings-catalog-1"
 }

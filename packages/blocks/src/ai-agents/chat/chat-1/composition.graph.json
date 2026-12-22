@@ -129,5 +129,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-ai-agents-chat-chat1--default"
+  "reference": "blocks-ai-agents-chat--chat-1"
 }

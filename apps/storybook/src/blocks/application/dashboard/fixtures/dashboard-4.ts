@@ -26,7 +26,7 @@ const licensePoints = Array.from(
 
 const sum = (points: number[]) => points.reduce((total, point) => total + point)
 
-export const metrics: Dashboard4Metric[] = [
+export const dashboard4Metrics: Dashboard4Metric[] = [
   {
     caption: 'loja.tc96.io, 28 dias',
     format: 'currency',
@@ -276,7 +276,10 @@ export const modules: ModuleRecord[] = [
   ),
 ]
 
-export const initialSort: Dashboard4Sort = { direction: 'asc', key: 'name' }
+export const dashboard4InitialSort: Dashboard4Sort = {
+  direction: 'asc',
+  key: 'name',
+}
 
 export const initialFilter = 'all'
 

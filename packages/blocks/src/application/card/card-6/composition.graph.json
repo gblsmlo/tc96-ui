@@ -69,5 +69,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-card-card6--default"
+  "reference": "blocks-application-card--card-6"
 }

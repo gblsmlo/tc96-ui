@@ -13,7 +13,7 @@ const people = [
   { id: 'fabio', imageUrl: avatarUrl('Fábio Nunes'), label: 'Fábio Nunes' },
 ]
 
-export const meetings: Card8Meeting[] = [
+export const card8Meetings: Card8Meeting[] = [
   {
     description:
       'Planejamento da sprint para destravar pendências, distribuir tarefas e refinar as entregas da próxima fase.',
