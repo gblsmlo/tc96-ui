@@ -237,6 +237,7 @@ export function Sidebar({
           style={
             {
               '--sidebar-width': SIDEBAR_WIDTH_MOBILE,
+              '--sidebar-width-icon': SIDEBAR_WIDTH_ICON,
               ...style,
             } as React.CSSProperties
           }
@@ -246,7 +247,10 @@ export function Sidebar({
             <SheetTitle>Sidebar</SheetTitle>
             <SheetDescription>Displays the mobile sidebar.</SheetDescription>
           </SheetHeader>
-          <div className="flex h-full w-full flex-col bg-sidebar text-sidebar-foreground">
+          <div
+            className="flex h-full w-full flex-col bg-sidebar text-sidebar-foreground"
+            data-slot="sidebar-inner"
+          >
             {children}
           </div>
         </SheetPopup>

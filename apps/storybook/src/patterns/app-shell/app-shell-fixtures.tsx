@@ -300,10 +300,13 @@ export type RailShellProps = Pick<
   AppShellProps,
   'defaultOpen' | 'onOpenChange'
 > &
-  Pick<AppShellSectionsProps, 'onSectionChange'>
+  Pick<AppShellSectionsProps, 'onSectionChange'> & {
+    groups?: ShellNavGroup[]
+  }
 
 /** The shell with an icon column of sections beside the navigation of the current one. */
 export function RailShell({
+  groups = navigation,
   onSectionChange,
   ...shell
 }: Readonly<RailShellProps>) {
@@ -334,7 +337,7 @@ export function RailShell({
             <AppShellSidebarTitle>Início</AppShellSidebarTitle>
           </AppShellSidebarHeader>
           <AppShellSidebarContent>
-            <AppShellNav groups={navigation} label="Início" />
+            <AppShellNav groups={groups} label="Início" />
           </AppShellSidebarContent>
         </AppShellSidebarPanel>
       </AppShellSidebar>

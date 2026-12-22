@@ -365,6 +365,37 @@ export const ActiveBranchIsNotAnnouncedAsThePage = meta.story({
   },
 })
 
+export const RailStaysBesideThePanelOnAPhone = meta.story({
+  globals: { viewport: { isRotated: false, value: 'mobile2' } },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Alternar barra lateral' }),
+    )
+    const sheet = await screen.findByRole('dialog')
+    const nav = within(sheet).getByRole('navigation', { name: 'Início' })
+    await waitFor(() => expect(nav).toBeVisible())
+    const section = within(sheet).getByRole('button', { name: 'Suporte' })
+    await expect(section.getBoundingClientRect().right).toBeLessThanOrEqual(
+      nav.getBoundingClientRect().left,
+    )
+    const account = within(sheet).getByRole('button', { name: /Ana Lima/ })
+    await expect(account.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      window.innerHeight,
+    )
+    const last = within(nav).getByRole('link', { name: 'Página 60' })
+    last.scrollIntoView()
+    await waitFor(() =>
+      expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+        window.innerHeight,
+      ),
+    )
+    await expect(account.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      window.innerHeight,
+    )
+  },
+  render: () => <RailShell groups={longNavigation} />,
+})
+
 export const BackButtonCallsItsHandler = meta.story({
   args: { onBack: fn() },
   play: async ({ args, canvas, userEvent }) => {
