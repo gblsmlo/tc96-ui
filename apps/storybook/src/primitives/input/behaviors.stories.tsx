@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Input } from '@tc96/primitives/input'
 import { expect, fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   InputBeforeNeighbour,
   InputColumn,
@@ -8,22 +8,18 @@ import {
   LabeledInput,
 } from './input-fixtures.tsx'
 
-const meta = {
+const meta = preview.meta({
   title: 'Primitives/Input/Behaviors',
   component: Input,
   tags: ['!autodocs'],
   decorators: [InputColumn],
   args: { onValueChange: fn() },
   render: (args) => <LabeledInput {...args} />,
-} satisfies Meta<typeof Input>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const TypingCallsOnValueChange: Story = {
+export const TypingCallsOnValueChange = meta.story({
   play: async ({ args, canvas, userEvent }) => {
-    const input = canvas.getByLabelText(inputLabel)
+    const input = canvas.getByRole('textbox', { name: inputLabel })
     await userEvent.type(input, 'ana@example.com')
     await expect(input).toHaveValue('ana@example.com')
     await expect(args.onValueChange).toHaveBeenLastCalledWith(
@@ -31,13 +27,13 @@ export const TypingCallsOnValueChange: Story = {
       expect.anything(),
     )
   },
-}
+})
 
-export const DisabledIsSkippedByTab: Story = {
+export const DisabledIsSkippedByTab = meta.story({
   args: { disabled: true },
   render: (args) => <InputBeforeNeighbour {...args} />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Next' })).toHaveFocus()
   },
-}
+})

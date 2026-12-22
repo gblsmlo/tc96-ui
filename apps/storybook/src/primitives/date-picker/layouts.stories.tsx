@@ -1,27 +1,59 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { datePickerControlArgs } from './date-picker-controls.ts'
-import { DatePickerCanvas } from './date-picker-frame.tsx'
-import { ComposedDatePicker, InputDatePicker } from './date-picker-layouts.tsx'
+import { Calendar } from '@tc96/primitives/calendar'
+import { fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
+import {
+  ComposedDatePicker,
+  datePickerArgs,
+  DatePickerCanvas,
+  type DatePickerStoryArgs,
+  FieldDatePicker,
+  InputDatePicker,
+} from './date-picker-fixtures.tsx'
 
-const meta = {
-  decorators: [DatePickerCanvas],
-  parameters: { layout: 'centered' },
-  tags: ['!autodocs'],
+const meta = preview.type<{ args: DatePickerStoryArgs }>().meta({
   title: 'Primitives/DatePicker/Layouts',
-} satisfies Meta
+  component: Calendar,
+  tags: ['!autodocs'],
+  decorators: [DatePickerCanvas],
+  args: { ...datePickerArgs, onOpenChange: fn(), onPick: fn() },
+  render: (args) => <ComposedDatePicker {...args} />,
+})
 
-export default meta
+/** When the text alone already says the button holds a date. */
+export const WithoutIcon = meta.story({ args: { icon: false } })
 
-type Story = StoryObj<typeof meta>
+/** When most picks are a common date the user should reach in one click. */
+export const PresetsBeforeMonth = meta.story({
+  args: { defaultOpen: true, presets: true },
+})
 
-export const WithoutIcon: Story = {
-  render: () => <ComposedDatePicker {...datePickerControlArgs} icon={false} />,
-}
+/** When the user may also type the date. */
+export const TriggerInsideInput = meta.story({
+  args: { defaultOpen: true },
+  render: (args) => <InputDatePicker {...args} />,
+})
 
-export const WithPresets: Story = {
-  render: () => <ComposedDatePicker {...datePickerControlArgs} presets />,
-}
+/** When the date is one field of a form, with its label and a hint. */
+export const InField = meta.story({
+  render: (args) => <FieldDatePicker {...args} />,
+})
 
-export const WithInput: Story = {
-  render: () => <InputDatePicker defaultOpen />,
-}
+/** When the user may jump far in time, by month and by year. */
+export const MonthAndYearDropdowns = meta.story({
+  args: { captionLayout: 'dropdown', defaultOpen: true },
+})
+
+/** When the user moves between months of the same year. */
+export const MonthDropdown = meta.story({
+  args: { captionLayout: 'dropdown-months', defaultOpen: true },
+})
+
+/** When the user jumps between years and keeps the month. */
+export const YearDropdown = meta.story({
+  args: { captionLayout: 'dropdown-years', defaultOpen: true },
+})
+
+/** When the user compares or picks days across two months. */
+export const TwoMonthsSideBySide = meta.story({
+  args: { defaultOpen: true, numberOfMonths: 2 },
+})

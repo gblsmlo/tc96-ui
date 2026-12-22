@@ -1,37 +1,35 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/primitives/button'
 import { fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import { AddIcon, ButtonSizeRow, buttonArgs } from './button-fixtures.tsx'
 
-const meta = {
+const meta = preview.meta({
   title: 'Primitives/Button/Sizes',
   component: Button,
   tags: ['!autodocs'],
   args: { ...buttonArgs, onClick: fn() },
   argTypes: { render: { control: false } },
-} satisfies Meta<typeof Button>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 const iconOnly = { 'aria-label': 'Add', children: <AddIcon /> }
 
-export const All: Story = {
+export const All = meta.story({
   tags: ['!test', '!manifest'],
   render: (args) => <ButtonSizeRow {...args} />,
-}
+})
 
-export const Sm: Story = { args: { size: 'sm' } }
+export const Small = meta.story({ args: { size: 'sm' } })
 
-export const Lg: Story = { args: { size: 'lg' } }
+export const Large = meta.story({ args: { size: 'lg' } })
 
-export const Xl: Story = { args: { size: 'xl' } }
+export const ExtraLarge = meta.story({ args: { size: 'xl' } })
 
-export const IconSm: Story = { args: { ...iconOnly, size: 'icon-sm' } }
+export const IconSmall = meta.story({ args: { ...iconOnly, size: 'icon-sm' } })
 
-export const Icon: Story = { args: { ...iconOnly, size: 'icon' } }
+export const Icon = meta.story({ args: { ...iconOnly, size: 'icon' } })
 
-export const IconLg: Story = { args: { ...iconOnly, size: 'icon-lg' } }
+export const IconLarge = meta.story({ args: { ...iconOnly, size: 'icon-lg' } })
 
-export const IconXl: Story = { args: { ...iconOnly, size: 'icon-xl' } }
+export const IconExtraLarge = meta.story({
+  args: { ...iconOnly, size: 'icon-xl' },
+})

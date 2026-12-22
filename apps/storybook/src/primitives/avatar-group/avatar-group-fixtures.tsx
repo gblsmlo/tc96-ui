@@ -9,12 +9,16 @@ import { ana, bruno, carla } from '../avatar/avatar-fixtures.tsx'
 export const GroupAvatars = ({ count = false }: { count?: boolean }) => (
   <>
     {[ana, bruno, carla].map((person) => (
-      <Avatar aria-hidden="true" key={person.name}>
+      <Avatar aria-hidden="true" data-testid="avatar" key={person.name}>
         <AvatarImage alt={person.name} src={person.photo} />
         <AvatarFallback>{person.initials}</AvatarFallback>
       </Avatar>
     ))}
-    {count ? <AvatarGroupCount aria-hidden="true">+3</AvatarGroupCount> : null}
+    {count ? (
+      <AvatarGroupCount aria-hidden="true" data-testid="avatar">
+        +3
+      </AvatarGroupCount>
+    ) : null}
   </>
 )
 

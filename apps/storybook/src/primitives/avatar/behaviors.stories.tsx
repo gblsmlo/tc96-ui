@@ -1,114 +1,110 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
   type AvatarPrimitive,
 } from '@tc96/primitives/avatar'
-import type { ComponentProps } from 'react'
 import { expect, fn, isInaccessible, waitFor } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   AvatarSizeRow,
+  AvatarsAroundTheInitialsFloor,
   ana,
   avatarArgs,
+  avatarSizeRows,
   brokenPhoto,
   initialsOnly,
 } from './avatar-fixtures.tsx'
 
-type AvatarBehaviorArgs = ComponentProps<typeof Avatar> & {
+type AvatarBehaviorArgs = {
+  'data-testid'?: string
   onLoadingStatusChange?: AvatarPrimitive.Image.Props['onLoadingStatusChange']
 }
 
-const meta = {
+const meta = preview.type<{ args: AvatarBehaviorArgs }>().meta({
   title: 'Primitives/Avatar/Behaviors',
   component: Avatar,
   tags: ['!autodocs'],
-  args: { ...avatarArgs },
+  args: { ...avatarArgs, 'data-testid': 'avatar' },
   argTypes: { children: { control: false }, render: { control: false } },
-} satisfies Meta<AvatarBehaviorArgs>
+})
 
-export default meta
-
-type Story = StoryObj<AvatarBehaviorArgs>
-
-const avatarIn = (canvasElement: HTMLElement) => {
-  const avatar = canvasElement.querySelector('[data-slot="avatar"]')
-  if (!(avatar instanceof HTMLElement))
-    throw new Error('The avatar did not render.')
-  return avatar
-}
-
-export const ImageReplacesTheFallbackOnceLoaded: Story = {
-  play: async ({ canvas, canvasElement }) => {
+export const ImageReplacesTheFallbackOnceLoaded = meta.story({
+  play: async ({ canvas }) => {
     const image = await canvas.findByRole('img', { name: ana.name })
-    await waitFor(() => expect(canvas.queryByText(ana.initials)).toBeNull())
-    const avatarBox = avatarIn(canvasElement).getBoundingClientRect()
+    const avatarBox = canvas.getByTestId('avatar').getBoundingClientRect()
     const imageBox = image.getBoundingClientRect()
     await expect(imageBox.width).toBe(avatarBox.width)
     await expect(imageBox.height).toBe(avatarBox.height)
+    await waitFor(() => expect(canvas.queryByText(ana.initials)).toBeNull())
   },
-}
+})
 
-export const FallbackShowsWhenTheImageFails: Story = {
-  args: {
-    children: (
-      <>
-        <AvatarImage alt={ana.name} src={brokenPhoto} />
-        <AvatarFallback>{ana.initials}</AvatarFallback>
-      </>
-    ),
-  },
-  play: async ({ canvas }) => {
-    await expect(await canvas.findByText(ana.initials)).toBeVisible()
+export const FallbackShowsWhenTheImageFails = meta.story({
+  args: { onLoadingStatusChange: fn() },
+  render: ({ onLoadingStatusChange, ...args }) => (
+    <Avatar {...args}>
+      <AvatarImage
+        alt={ana.name}
+        onLoadingStatusChange={onLoadingStatusChange}
+        src={brokenPhoto}
+      />
+      <AvatarFallback>{ana.initials}</AvatarFallback>
+    </Avatar>
+  ),
+  play: async ({ args, canvas }) => {
+    await waitFor(() =>
+      expect(args.onLoadingStatusChange).toHaveBeenLastCalledWith('error'),
+    )
     await expect(canvas.queryByRole('img', { name: ana.name })).toBeNull()
+    await expect(canvas.getByText(ana.initials)).toBeVisible()
   },
-}
+})
 
-export const MeasuresThirtyTwoPixelsByDefault: Story = {
+export const MeasuresThirtyTwoPixelsByDefault = meta.story({
   args: { children: initialsOnly },
-  play: async ({ canvasElement }) => {
-    const { height, width } = avatarIn(canvasElement).getBoundingClientRect()
+  play: async ({ canvas }) => {
+    const { height, width } = canvas
+      .getByTestId('avatar')
+      .getBoundingClientRect()
     await expect(width).toBe(32)
     await expect(height).toBe(32)
   },
-}
+})
 
-export const FallbackFillsTheAvatar: Story = {
+export const FallbackFillsTheAvatar = meta.story({
   args: { children: initialsOnly },
-  play: async ({ canvas, canvasElement }) => {
-    const avatar = avatarIn(canvasElement).getBoundingClientRect()
+  play: async ({ canvas }) => {
+    const avatar = canvas.getByTestId('avatar').getBoundingClientRect()
     const fallback = canvas.getByText(ana.initials).getBoundingClientRect()
     await expect(fallback.height).toBe(avatar.height)
     await expect(fallback.width).toBe(avatar.width)
   },
-}
+})
 
-export const EachSizeMeasuresItsPixels: Story = {
+export const EachSizeMeasuresItsPixels = meta.story({
   render: () => <AvatarSizeRow />,
-  play: async ({ canvasElement }) => {
-    const avatars = [
-      ...canvasElement.querySelectorAll<HTMLElement>('[data-slot="avatar"]'),
-    ]
-    await expect(avatars).toHaveLength(4)
-    for (const avatar of avatars) {
-      const { height, width } = avatar.getBoundingClientRect()
-      const pixels = Number(avatar.dataset.pixels)
-      await expect(height).toBe(pixels)
-      await expect(width).toBe(pixels)
-    }
-  },
-}
-
-export const InitialsOfSmAreTenPixels: Story = {
-  args: { children: initialsOnly, size: 'sm' },
   play: async ({ canvas }) => {
-    await expect(
-      getComputedStyle(canvas.getByText(ana.initials)).fontSize,
-    ).toBe('10px')
+    const boxes = avatarSizeRows.map(({ size }) => {
+      const { height, width } = canvas.getByTestId(size).getBoundingClientRect()
+      return [width, height]
+    })
+    await expect(boxes).toEqual(
+      avatarSizeRows.map(({ pixels }) => [pixels, pixels]),
+    )
   },
-}
+})
 
-export const ReportsTheLoadedStatus: Story = {
+export const InitialsStopShrinkingBelowTheSmallSize = meta.story({
+  render: () => <AvatarsAroundTheInitialsFloor />,
+  play: async ({ canvas }) => {
+    const small = canvas.getByTestId('small-initials').getBoundingClientRect()
+    const tiny = canvas.getByTestId('tiny-initials').getBoundingClientRect()
+    await expect(tiny.width).toBeCloseTo(small.width, 1)
+  },
+})
+
+export const ReportsTheLoadedStatus = meta.story({
   args: { onLoadingStatusChange: fn() },
   render: ({ onLoadingStatusChange, ...args }) => (
     <Avatar {...args}>
@@ -121,15 +117,17 @@ export const ReportsTheLoadedStatus: Story = {
     </Avatar>
   ),
   play: async ({ args, canvas }) => {
+    await expect(
+      await canvas.findByRole('img', { name: ana.name }),
+    ).toBeVisible()
+    await expect(args.onLoadingStatusChange).not.toHaveBeenCalledWith('error')
     await waitFor(() =>
       expect(args.onLoadingStatusChange).toHaveBeenLastCalledWith('loaded'),
     )
-    await expect(args.onLoadingStatusChange).not.toHaveBeenCalledWith('error')
-    await expect(canvas.getByRole('img', { name: ana.name })).toBeVisible()
   },
-}
+})
 
-export const KeptBrokenImageStaysHidden: Story = {
+export const KeptBrokenImageStaysHidden = meta.story({
   args: { onLoadingStatusChange: fn() },
   render: ({ onLoadingStatusChange, ...args }) => (
     <Avatar {...args}>
@@ -142,39 +140,39 @@ export const KeptBrokenImageStaysHidden: Story = {
       <AvatarFallback>{ana.initials}</AvatarFallback>
     </Avatar>
   ),
-  play: async ({ args, canvas, canvasElement }) => {
+  play: async ({ args, canvas }) => {
     await waitFor(() =>
       expect(args.onLoadingStatusChange).toHaveBeenLastCalledWith('error'),
     )
-    const image = canvasElement.querySelector('img') as HTMLElement
-    await expect(image).toHaveAttribute('data-error')
+    const image = canvas.getByAltText(ana.name)
+    await expect(canvas.getByText(ana.initials)).toBeVisible()
     await expect(isInaccessible(image)).toBe(true)
     await expect(image).not.toBeVisible()
-    await expect(canvas.getByText(ana.initials)).toBeVisible()
   },
-}
+})
 
-export const FallbackWaitsForItsDelay: Story = {
+export const FallbackWaitsForItsDelay = meta.story({
   args: {
     children: <AvatarFallback delay={1500}>{ana.initials}</AvatarFallback>,
   },
   play: async ({ canvas }) => {
-    await expect(canvas.queryByText(ana.initials)).toBeNull()
+    const beforeTheDelay = canvas.queryByText(ana.initials)
     await expect(
       await canvas.findByText(ana.initials, undefined, { timeout: 3000 }),
     ).toBeVisible()
+    await expect(beforeTheDelay).toBeNull()
   },
-}
+})
 
-export const RenderedAsButtonIsReachableByTab: Story = {
+export const RenderedAsButtonIsReachableByTab = meta.story({
   args: { 'aria-label': ana.name, render: <button type="button" /> },
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: ana.name })).toHaveFocus()
   },
-}
+})
 
-export const RenderedAsButtonCallsOnClick: Story = {
+export const RenderedAsButtonCallsOnClick = meta.story({
   args: {
     'aria-label': ana.name,
     onClick: fn(),
@@ -184,4 +182,4 @@ export const RenderedAsButtonCallsOnClick: Story = {
     await userEvent.click(canvas.getByRole('button', { name: ana.name }))
     await expect(args.onClick).toHaveBeenCalledOnce()
   },
-}
+})

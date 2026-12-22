@@ -1,60 +1,57 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/primitives/button'
 import { expect, fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   ButtonBeforeNeighbour,
   ButtonVariantRow,
   buttonArgs,
   buttonVariantNames,
+  LinkBesideDefaultButton,
 } from './button-fixtures.tsx'
 
-const meta = {
+const meta = preview.meta({
   title: 'Primitives/Button/Behaviors',
   component: Button,
   tags: ['!autodocs'],
   args: { ...buttonArgs, onClick: fn() },
   argTypes: { render: { control: false } },
-} satisfies Meta<typeof Button>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const CallsOnClickOnClick: Story = {
+export const CallsOnClickOnClick = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Save' }))
     await expect(args.onClick).toHaveBeenCalledOnce()
   },
-}
+})
 
-export const CallsOnClickOnEnter: Story = {
+export const CallsOnClickOnEnter = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Save' })).toHaveFocus()
     await userEvent.keyboard('{Enter}')
     await expect(args.onClick).toHaveBeenCalledOnce()
   },
-}
+})
 
-export const CallsOnClickOnSpace: Story = {
+export const CallsOnClickOnSpace = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Save' })).toHaveFocus()
     await userEvent.keyboard(' ')
     await expect(args.onClick).toHaveBeenCalledOnce()
   },
-}
+})
 
-export const DisabledIsSkippedByTab: Story = {
+export const DisabledIsSkippedByTab = meta.story({
   args: { disabled: true },
   render: (args) => <ButtonBeforeNeighbour {...args} />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Next' })).toHaveFocus()
   },
-}
+})
 
-export const LoadingIsSkippedByTab: Story = {
+export const LoadingIsSkippedByTab = meta.story({
   args: { loading: true },
   render: (args) => <ButtonBeforeNeighbour {...args} />,
   play: async ({ canvas, userEvent }) => {
@@ -65,23 +62,34 @@ export const LoadingIsSkippedByTab: Story = {
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Next' })).toHaveFocus()
   },
-}
+})
 
-export const RendersALinkWhenGivenOne: Story = {
+export const RendersALinkWhenGivenOne = meta.story({
   args: {
     children: 'Open docs',
     render: (props) => <a {...props} href="/docs" />,
   },
   play: async ({ canvas, userEvent }) => {
     const link = canvas.getByRole('link', { name: 'Open docs' })
-    await expect(canvas.queryByRole('button')).not.toBeInTheDocument()
     await userEvent.tab()
     await expect(link).toHaveFocus()
     link.blur()
+    await expect(canvas.queryByRole('button')).not.toBeInTheDocument()
   },
-}
+})
 
-export const KeepsFocusIndicatorInForcedColors: Story = {
+export const LinkVariantTakesNoSidePadding = meta.story({
+  render: (args) => <LinkBesideDefaultButton {...args} />,
+  play: async ({ canvas }) => {
+    const filled = canvas.getByRole('button', { name: 'Save' })
+    const link = canvas.getByRole('button', { name: 'Save as a link' })
+    await expect(link.getBoundingClientRect().width).toBeLessThan(
+      filled.getBoundingClientRect().width,
+    )
+  },
+})
+
+export const KeepsFocusIndicatorInForcedColors = meta.story({
   render: (args) => <ButtonVariantRow {...args} />,
   play: async ({ canvas, userEvent }) => {
     const forcedColorsOutlines = (element: Element): string[] =>
@@ -114,4 +122,4 @@ export const KeepsFocusIndicatorInForcedColors: Story = {
       )
     }
   },
-}
+})

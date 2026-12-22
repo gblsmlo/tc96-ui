@@ -40,11 +40,26 @@ export const avatarSizeRows = [
 
 export const AvatarSizeRow = () => (
   <div className="flex items-center gap-2">
-    {avatarSizeRows.map(({ size, pixels }) => (
-      <Avatar data-pixels={pixels} key={size} size={size}>
+    {avatarSizeRows.map(({ size }) => (
+      <Avatar data-testid={size} key={size} size={size}>
         <AvatarFallback>{ana.initials}</AvatarFallback>
       </Avatar>
     ))}
+  </div>
+)
+
+export const AvatarsAroundTheInitialsFloor = () => (
+  <div className="flex items-center gap-2">
+    <Avatar size="sm">
+      <AvatarFallback>
+        <span data-testid="small-initials">{ana.initials}</span>
+      </AvatarFallback>
+    </Avatar>
+    <Avatar className="[--avatar-size:--spacing(4)]">
+      <AvatarFallback>
+        <span data-testid="tiny-initials">{ana.initials}</span>
+      </AvatarFallback>
+    </Avatar>
   </div>
 )
 

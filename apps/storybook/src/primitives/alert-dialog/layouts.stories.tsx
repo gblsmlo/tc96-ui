@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { AlertDialog } from '@tc96/primitives/alert-dialog'
 import { fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   AlertDialogInsideDialog,
   type AlertDialogStoryArgs,
@@ -11,53 +11,49 @@ import {
   mobileViewport,
 } from './alert-dialog-fixtures.tsx'
 
-const meta = {
+const meta = preview.type<{ args: AlertDialogStoryArgs }>().meta({
   title: 'Primitives/AlertDialog/Layouts',
   component: AlertDialog,
   tags: ['!autodocs'],
   args: { ...alertDialogArgs, onConfirm: fn(), onOpenChange: fn() },
   render: (args) => <ComposedAlertDialog {...args} />,
-} satisfies Meta<AlertDialogStoryArgs>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 /** When the user needs to see what the action changes before answering. */
-export const BodyBetweenHeaderAndFooter: Story = {
+export const BodyBetweenHeaderAndFooter = meta.story({
   args: { defaultOpen: true },
   render: (args) => <AlertDialogWithBody {...args} />,
-}
+})
 
 /** When the button that opens the dialog sits outside the dialog's root. */
-export const DetachedTrigger: Story = {
+export const DetachedTrigger = meta.story({
   render: (args) => <DetachedTriggerAlertDialog {...args} />,
-}
+})
 
 /** When the question comes from a task already open in a dialog. */
-export const InsideDialog: Story = {
+export const InsideDialog = meta.story({
   args: { defaultOpen: true },
   render: (args) => <AlertDialogInsideDialog {...args} />,
-}
+})
 
 /** When the title alone says what happens. */
-export const WithoutDescription: Story = {
+export const WithoutDescription = meta.story({
   args: { defaultOpen: true, description: '' },
-}
+})
 
 /** When the only answer is to acknowledge, with no way back. */
-export const WithoutCancel: Story = {
+export const WithoutCancel = meta.story({
   args: { cancelLabel: '', defaultOpen: true },
-}
+})
 
 /** On a phone the dialog spans the width and sits on the bottom edge. */
-export const BottomEdgeOnMobile: Story = {
+export const BottomEdgeOnMobile = meta.story({
   args: { defaultOpen: true },
   globals: mobileViewport,
-}
+})
 
 /** On a phone, when the dialog should float like on a wider screen. */
-export const FloatingOnMobile: Story = {
+export const FloatingOnMobile = meta.story({
   args: { bottomStickOnMobile: false, defaultOpen: true },
   globals: mobileViewport,
-}
+})

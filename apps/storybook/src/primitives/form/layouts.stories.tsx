@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Form } from '@tc96/primitives/form'
 import { fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   ButtonBesideFieldForm,
   EmailForm,
@@ -9,30 +9,26 @@ import {
   StackedFieldsForm,
 } from './form-fixtures.tsx'
 
-const meta = {
+const meta = preview.meta({
   title: 'Primitives/Form/Layouts',
   component: Form,
   tags: ['!autodocs'],
-  args: { onFormSubmit: fn() },
   decorators: [FormColumn],
+  args: { onFormSubmit: fn() },
   render: (args) => <EmailForm {...args} />,
-} satisfies Meta<typeof Form>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 /** When the form asks for more than one value. */
-export const StackedFields: Story = {
+export const StackedFields = meta.story({
   render: (args) => <StackedFieldsForm {...args} />,
-}
+})
 
 /** When a single field and its action fit on one line, such as a newsletter sign-up. */
-export const ButtonBesideTheField: Story = {
+export const ButtonBesideTheField = meta.story({
   render: (args) => <ButtonBesideFieldForm {...args} />,
-}
+})
 
 /** When the form edits something without leaving the page. */
-export const InsideDialog: Story = {
+export const InsideDialog = meta.story({
   render: (args) => <FormInDialog {...args} />,
-}
+})

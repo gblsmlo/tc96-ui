@@ -1,24 +1,27 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Breadcrumb } from '@tc96/primitives/breadcrumb'
 import { expect, fn, isInaccessible, screen, waitFor } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   BreadcrumbTrail,
   type BreadcrumbTrailProps,
   NarrowBreadcrumbTrail,
 } from './breadcrumb-fixtures.tsx'
 
-const meta = {
+const meta = preview.type<{ args: BreadcrumbTrailProps }>().meta({
   title: 'Primitives/Breadcrumb/Behaviors',
   component: Breadcrumb,
   tags: ['!autodocs'],
   render: (args) => <BreadcrumbTrail {...args} />,
-} satisfies Meta<BreadcrumbTrailProps>
+})
 
-export default meta
+const closeMenu = async (user: {
+  keyboard: (text: string) => Promise<unknown>
+}) => {
+  await user.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+}
 
-type Story = StoryObj<typeof meta>
-
-export const ListsLevelsInABreadcrumbLandmark: Story = {
+export const ListsLevelsInABreadcrumbLandmark = meta.story({
   play: async ({ canvas }) => {
     const nav = canvas.getByRole('navigation', { name: 'breadcrumb' })
     const list = canvas.getByRole('list')
@@ -26,9 +29,9 @@ export const ListsLevelsInABreadcrumbLandmark: Story = {
     await expect(list.tagName).toBe('OL')
     await expect(canvas.getAllByRole('listitem')).toHaveLength(5)
   },
-}
+})
 
-export const UsesTheGivenLabelInsteadOfBreadcrumb: Story = {
+export const UsesTheGivenLabelInsteadOfBreadcrumb = meta.story({
   args: { 'aria-label': 'Folder path' },
   play: async ({ canvas }) => {
     await expect(
@@ -38,9 +41,9 @@ export const UsesTheGivenLabelInsteadOfBreadcrumb: Story = {
       canvas.queryByRole('navigation', { name: 'breadcrumb' }),
     ).toBeNull()
   },
-}
+})
 
-export const MarksOnlyTheCurrentPage: Story = {
+export const MarksOnlyTheCurrentPage = meta.story({
   play: async ({ canvas }) => {
     const page = canvas.getByText('Annual report')
     await expect(page).toHaveAttribute('aria-current', 'page')
@@ -53,28 +56,24 @@ export const MarksOnlyTheCurrentPage: Story = {
       await expect(link).not.toHaveAttribute('aria-current')
     }
   },
-}
+})
 
-export const SeparatorsAreHiddenFromAssistiveTechnology: Story = {
-  play: async ({ canvasElement }) => {
-    const separators = canvasElement.querySelectorAll(
-      '[data-slot="breadcrumb-separator"]',
-    )
-    await expect(separators).toHaveLength(4)
-    for (const separator of separators) {
-      await expect(isInaccessible(separator)).toBe(true)
-    }
+export const SeparatorsAreHiddenFromAssistiveTechnology = meta.story({
+  render: (args) => <BreadcrumbTrail {...args} separator="/" />,
+  play: async ({ canvas }) => {
+    const hidden = canvas.getAllByText('/').map(isInaccessible)
+    await expect(hidden).toEqual([true, true, true, true])
   },
-}
+})
 
-export const EllipsisIsHiddenFromAssistiveTechnology: Story = {
+export const EllipsisIsHiddenFromAssistiveTechnology = meta.story({
   render: (args) => <BreadcrumbTrail {...args} collapsed="ellipsis" />,
   play: async ({ canvas }) => {
     await expect(isInaccessible(canvas.getByText('More'))).toBe(true)
   },
-}
+})
 
-export const EllipsisMenuListsTheHiddenLevels: Story = {
+export const EllipsisMenuListsTheHiddenLevels = meta.story({
   render: (args) => <BreadcrumbTrail {...args} collapsed="menu" />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
@@ -88,12 +87,11 @@ export const EllipsisMenuListsTheHiddenLevels: Story = {
     await expect(
       screen.getByRole('menuitem', { name: 'Finance' }),
     ).toBeVisible()
-    await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+    await closeMenu(userEvent)
   },
-}
+})
 
-export const ButtonLevelsReportTheLevelClicked: Story = {
+export const ButtonLevelsReportTheLevelClicked = meta.story({
   args: { onNavigate: fn() },
   play: async ({ args, canvas, userEvent }) => {
     await expect(canvas.queryByRole('link')).toBeNull()
@@ -102,27 +100,30 @@ export const ButtonLevelsReportTheLevelClicked: Story = {
       '#/documents/finance/reports',
     )
     await userEvent.click(canvas.getByRole('button', { name: 'Home' }))
-    await expect(args.onNavigate).toHaveBeenLastCalledWith('#/')
     await expect(args.onNavigate).toHaveBeenCalledTimes(2)
+    await expect(args.onNavigate).toHaveBeenLastCalledWith('#/')
   },
-}
+})
 
-export const TabVisitsLevelsInOrder: Story = {
+export const TabVisitsLevelsInOrder = meta.story({
   play: async ({ canvas, userEvent }) => {
     const nav = canvas.getByRole('navigation', { name: 'breadcrumb' })
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur()
     }
-    for (const name of ['Home', 'Documents', 'Finance', 'Reports']) {
+    const levels = ['Home', 'Documents', 'Finance', 'Reports']
+    const visited: Array<string | null | undefined> = []
+    for (const _level of levels) {
       await userEvent.tab()
-      await expect(canvas.getByRole('link', { name })).toHaveFocus()
+      visited.push(document.activeElement?.textContent)
     }
     await userEvent.tab()
     await expect(nav.contains(document.activeElement)).toBe(false)
+    await expect(visited).toEqual(levels)
   },
-}
+})
 
-export const WrapsOntoSeveralLinesWhenNarrow: Story = {
+export const WrapsOntoSeveralLinesWhenNarrow = meta.story({
   render: (args) => <NarrowBreadcrumbTrail {...args} />,
   play: async ({ canvas }) => {
     const list = canvas.getByRole('list')
@@ -133,4 +134,4 @@ export const WrapsOntoSeveralLinesWhenNarrow: Story = {
       first.getBoundingClientRect().height * 2,
     )
   },
-}
+})

@@ -55,14 +55,17 @@ export const TermsField = (props: FieldProps) => (
   </Field>
 )
 
-export const SizeRadioField = (props: FieldProps) => (
+export const SizeRadioField = ({
+  disabledOption,
+  ...props
+}: FieldProps & { disabledOption?: string }) => (
   <Field name="size" {...props}>
     <span className="font-medium text-sm" id="field-radio-items-label">
       Size
     </span>
     <RadioGroup aria-labelledby="field-radio-items-label" defaultValue="small">
       {['Small', 'Medium', 'Large'].map((size) => (
-        <FieldItem key={size}>
+        <FieldItem disabled={size === disabledOption} key={size}>
           <FieldLabel>
             <Radio value={size.toLowerCase()} />
             {size}

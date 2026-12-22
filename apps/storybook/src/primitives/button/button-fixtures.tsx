@@ -68,6 +68,15 @@ export const ButtonSizeRow = (props: ButtonProps) => (
   </div>
 )
 
+export const LinkBesideDefaultButton = (props: ButtonProps) => (
+  <div className="flex items-center gap-3">
+    <Button {...props}>{buttonArgs.children}</Button>
+    <Button {...props} aria-label="Save as a link" variant="link">
+      {buttonArgs.children}
+    </Button>
+  </div>
+)
+
 export const ButtonBeforeNeighbour = (props: ButtonProps) => (
   <div className="flex items-center gap-3">
     <Button {...props} />

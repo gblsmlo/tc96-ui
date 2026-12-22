@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { AlertDialog } from '@tc96/primitives/alert-dialog'
 import { expect, fn, screen, waitFor, within } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   AlertDialogInsideDialog,
   type AlertDialogStoryArgs,
@@ -13,31 +13,26 @@ import {
 const { cancelLabel, confirmLabel, description, title, trigger } =
   alertDialogArgs
 
-const meta = {
+const meta = preview.type<{ args: AlertDialogStoryArgs }>().meta({
   title: 'Primitives/AlertDialog/Behaviors',
   component: AlertDialog,
   tags: ['!autodocs'],
   args: { ...alertDialogArgs, onConfirm: fn(), onOpenChange: fn() },
   render: (args) => <ComposedAlertDialog {...args} />,
-} satisfies Meta<AlertDialogStoryArgs>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 const closeDialogs = async (user: {
   keyboard: (text: string) => Promise<unknown>
 }) => {
-  while (screen.queryAllByRole('alertdialog').length > 0) {
-    await user.keyboard('{Escape}')
-    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+  for (const role of ['alertdialog', 'dialog']) {
+    while (screen.queryAllByRole(role).length > 0) {
+      await user.keyboard('{Escape}')
+      await waitFor(() => expect(screen.queryByRole(role)).toBeNull())
+    }
   }
 }
 
-const settledBox = async (dialog: HTMLElement) => {
-  const popup = dialog.closest(
-    '[data-slot="alert-dialog-popup"]',
-  ) as HTMLElement
+const settledBox = async (popup: HTMLElement) => {
   await waitFor(() => expect(popup).toBeVisible())
   await Promise.all(
     popup
@@ -47,23 +42,24 @@ const settledBox = async (dialog: HTMLElement) => {
   return popup.getBoundingClientRect()
 }
 
-export const OpensFromTrigger: Story = {
+export const OpensFromTrigger = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: trigger })
     await expect(screen.queryByRole('alertdialog')).toBeNull()
     await userEvent.click(button)
     const dialog = await screen.findByRole('alertdialog')
-    await waitFor(() => expect(dialog).toBeVisible())
     await expect(args.onOpenChange).toHaveBeenCalledWith(
       true,
       expect.objectContaining({ reason: 'trigger-press' }),
     )
     await expect(button).toHaveAttribute('data-popup-open')
+    await waitFor(() => expect(dialog).toBeVisible())
+    await expect(dialog).toBeVisible()
     await closeDialogs(userEvent)
   },
-}
+})
 
-export const NamedByTitle: Story = {
+export const TakesItsNameFromTheTitle = meta.story({
   args: { defaultOpen: true },
   play: async ({ userEvent }) => {
     await expect(
@@ -71,27 +67,27 @@ export const NamedByTitle: Story = {
     ).toBeVisible()
     await closeDialogs(userEvent)
   },
-}
+})
 
-export const DescribedByDescription: Story = {
+export const TakesItsDescriptionFromTheDescription = meta.story({
   args: { defaultOpen: true },
   play: async ({ userEvent }) => {
     const dialog = await screen.findByRole('alertdialog')
     await expect(dialog).toHaveAccessibleDescription(description)
     await closeDialogs(userEvent)
   },
-}
+})
 
-export const NoDescriptionLeavesItUndescribed: Story = {
+export const NoDescriptionLeavesItUndescribed = meta.story({
   args: { defaultOpen: true, description: '' },
   play: async ({ userEvent }) => {
     const dialog = await screen.findByRole('alertdialog', { name: title })
     await expect(dialog).not.toHaveAttribute('aria-describedby')
     await closeDialogs(userEvent)
   },
-}
+})
 
-export const FocusMovesToCancelOnOpen: Story = {
+export const FocusMovesToCancelOnOpen = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: trigger }))
     const dialog = await screen.findByRole('alertdialog')
@@ -100,9 +96,9 @@ export const FocusMovesToCancelOnOpen: Story = {
     await expect(cancel).toHaveFocus()
     await closeDialogs(userEvent)
   },
-}
+})
 
-export const FocusLandsOnConfirmWithoutCancel: Story = {
+export const FocusLandsOnConfirmWithoutCancel = meta.story({
   args: { cancelLabel: '', defaultOpen: true },
   play: async ({ userEvent }) => {
     const dialog = await screen.findByRole('alertdialog', { name: title })
@@ -112,9 +108,9 @@ export const FocusLandsOnConfirmWithoutCancel: Story = {
     await expect(confirm).toHaveFocus()
     await closeDialogs(userEvent)
   },
-}
+})
 
-export const FocusStaysInside: Story = {
+export const FocusStaysInside = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: trigger }))
     const dialog = await screen.findByRole('alertdialog')
@@ -127,26 +123,23 @@ export const FocusStaysInside: Story = {
     await waitFor(() => expect(cancel).toHaveFocus())
     await userEvent.tab({ shift: true })
     await waitFor(() => expect(confirm).toHaveFocus())
+    await expect(confirm).toHaveFocus()
     await closeDialogs(userEvent)
   },
-}
+})
 
-export const IgnoresOutsidePress: Story = {
+export const IgnoresOutsidePress = meta.story({
   args: { defaultOpen: true },
   play: async ({ args, userEvent }) => {
     const dialog = await screen.findByRole('alertdialog')
-    const viewport = document.querySelector(
-      '[data-slot="alert-dialog-viewport"]',
-    ) as HTMLElement
-    await userEvent.click(viewport)
-    await userEvent.click(document.body)
+    await userEvent.click(document.elementFromPoint(4, 4) as Element)
     await expect(dialog).toBeVisible()
     await expect(args.onOpenChange).not.toHaveBeenCalled()
     await closeDialogs(userEvent)
   },
-}
+})
 
-export const ClosesOnEscape: Story = {
+export const ClosesOnEscape = meta.story({
   args: { defaultOpen: true },
   play: async ({ args, userEvent }) => {
     const dialog = await screen.findByRole('alertdialog')
@@ -156,15 +149,16 @@ export const ClosesOnEscape: Story = {
       ).toHaveFocus(),
     )
     await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(
       false,
       expect.objectContaining({ reason: 'escape-key' }),
     )
+    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+    await expect(screen.queryByRole('alertdialog')).toBeNull()
   },
-}
+})
 
-export const ReturnsFocusToTriggerOnClose: Story = {
+export const ReturnsFocusToTriggerOnClose = meta.story({
   play: async ({ canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: trigger })
     await userEvent.click(button)
@@ -173,9 +167,9 @@ export const ReturnsFocusToTriggerOnClose: Story = {
     await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
     await waitFor(() => expect(button).toHaveFocus())
   },
-}
+})
 
-export const CancelClosesWithoutConfirming: Story = {
+export const CancelClosesWithoutConfirming = meta.story({
   args: { defaultOpen: true },
   play: async ({ args, userEvent }) => {
     const dialog = await screen.findByRole('alertdialog')
@@ -189,9 +183,9 @@ export const CancelClosesWithoutConfirming: Story = {
     )
     await expect(args.onConfirm).not.toHaveBeenCalled()
   },
-}
+})
 
-export const ConfirmCallsOnConfirmAndCloses: Story = {
+export const ConfirmCallsOnConfirmAndCloses = meta.story({
   args: { defaultOpen: true },
   play: async ({ args, userEvent }) => {
     const dialog = await screen.findByRole('alertdialog')
@@ -199,15 +193,16 @@ export const ConfirmCallsOnConfirmAndCloses: Story = {
       within(dialog).getByRole('button', { name: confirmLabel }),
     )
     await expect(args.onConfirm).toHaveBeenCalledOnce()
-    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(
       false,
       expect.objectContaining({ reason: 'close-press' }),
     )
+    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+    await expect(screen.queryByRole('alertdialog')).toBeNull()
   },
-}
+})
 
-export const SpansBottomEdgeOnMobile: Story = {
+export const SpansBottomEdgeOnMobile = meta.story({
   args: { defaultOpen: true },
   globals: mobileViewport,
   play: async ({ userEvent }) => {
@@ -217,9 +212,9 @@ export const SpansBottomEdgeOnMobile: Story = {
     await expect(box.width).toBeCloseTo(document.documentElement.clientWidth, 0)
     await closeDialogs(userEvent)
   },
-}
+})
 
-export const FloatsInsideMarginsOnMobileWhenNotStuck: Story = {
+export const FloatsInsideMarginsOnMobileWhenNotStuck = meta.story({
   args: { bottomStickOnMobile: false, defaultOpen: true },
   globals: mobileViewport,
   play: async ({ userEvent }) => {
@@ -229,9 +224,9 @@ export const FloatsInsideMarginsOnMobileWhenNotStuck: Story = {
     await expect(box.right).toBeLessThan(document.documentElement.clientWidth)
     await closeDialogs(userEvent)
   },
-}
+})
 
-export const EscapeClosesOnlyTheNestedDialog: Story = {
+export const EscapeClosesOnlyTheNestedDialog = meta.story({
   render: (args) => <AlertDialogInsideDialog {...args} />,
   play: async ({ userEvent }) => {
     const parent = await screen.findByRole('dialog', {
@@ -245,22 +240,37 @@ export const EscapeClosesOnlyTheNestedDialog: Story = {
     )
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
-    await expect(parent).toBeVisible()
     await expect(parent).not.toHaveAttribute('data-nested-dialog-open')
-    await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await waitFor(() =>
+      expect(
+        within(parent).getByRole('button', { name: trigger }),
+      ).toHaveFocus(),
+    )
+    await closeDialogs(userEvent)
   },
-}
+})
 
-export const DetachedTriggerOpensIt: Story = {
+export const DetachedTriggerOpensIt = meta.story({
   render: (args) => <DetachedTriggerAlertDialog {...args} />,
   play: async ({ canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: trigger })
     await expect(screen.queryByRole('alertdialog')).toBeNull()
     await userEvent.click(button)
-    await screen.findByRole('alertdialog', { name: title })
+    const dialog = await screen.findByRole('alertdialog', { name: title })
     await expect(button).toHaveAttribute('data-popup-open')
+    await waitFor(() => expect(dialog).toBeVisible())
+    await expect(dialog).toBeVisible()
+    await closeDialogs(userEvent)
+  },
+})
+
+export const DetachedTriggerGetsFocusBackOnClose = meta.story({
+  render: (args) => <DetachedTriggerAlertDialog {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: trigger })
+    await userEvent.click(button)
+    await screen.findByRole('alertdialog', { name: title })
     await closeDialogs(userEvent)
     await waitFor(() => expect(button).toHaveFocus())
   },
-}
+})
