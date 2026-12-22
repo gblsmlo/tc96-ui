@@ -2522,9 +2522,9 @@
     "AuthProvider",
     "AuthRenderLink",
     "Login1",
-    "LoginLabels",
-    "LoginProps",
-    "LoginValues"
+    "Login1Labels",
+    "Login1Props",
+    "Login1Values"
   ],
   "block:login-2": [
     "AuthFieldErrors",
@@ -2539,9 +2539,9 @@
     "AuthFieldErrors",
     "AuthRenderLink",
     "Otp1",
-    "OtpLabels",
-    "OtpProps",
-    "OtpValues"
+    "Otp1Labels",
+    "Otp1Props",
+    "Otp1Values"
   ],
   "block:signup-1": [
     "AuthBaseProps",
@@ -2552,9 +2552,9 @@
     "AuthProvider",
     "AuthRenderLink",
     "Signup1",
-    "SignupLabels",
-    "SignupProps",
-    "SignupValues"
+    "Signup1Labels",
+    "Signup1Props",
+    "Signup1Values"
   ],
   "block:signup-2": [
     "AuthFieldErrors",
@@ -2573,9 +2573,9 @@
     "AuthPasswordSuggestion",
     "AuthRenderLink",
     "ResetPassword1",
-    "ResetPasswordLabels",
-    "ResetPasswordProps",
-    "ResetPasswordValues"
+    "ResetPassword1Labels",
+    "ResetPassword1Props",
+    "ResetPassword1Values"
   ],
   "block:reset-password-2": [
     "AuthBaseProps",
@@ -2595,9 +2595,9 @@
     "AuthFieldErrors",
     "AuthRenderLink",
     "ForgotPassword1",
-    "ForgotPasswordLabels",
-    "ForgotPasswordProps",
-    "ForgotPasswordValues"
+    "ForgotPassword1Labels",
+    "ForgotPassword1Props",
+    "ForgotPassword1Values"
   ],
   "block:forgot-password-2": [
     "AuthFieldErrors",

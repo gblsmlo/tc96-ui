@@ -1,0 +1,103 @@
+{
+  "block": "application/auth/login/login-10",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Login10",
+      "from": "@tc96/blocks/application/auth/login/login-10"
+    },
+    {
+      "id": "Alert",
+      "from": "@tc96/primitives/alert"
+    },
+    {
+      "id": "AuthPasswordField",
+      "from": "@tc96/blocks/application/auth/shared/auth-password-field"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "Field",
+      "from": "@tc96/primitives/field"
+    },
+    {
+      "id": "Form",
+      "from": "@tc96/primitives/form"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/primitives/input"
+    },
+    {
+      "id": "Login10Providers",
+      "from": "@tc96/blocks/application/auth/login/login-10/login-10-providers"
+    },
+    {
+      "id": "Login10Testimonials",
+      "from": "@tc96/blocks/application/auth/login/login-10/login-10-testimonials"
+    },
+    {
+      "id": "Separator",
+      "from": "@tc96/primitives/separator"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Login10",
+      "child": "Alert",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Form",
+      "child": "AuthPasswordField",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Form",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Form",
+      "child": "Field",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Login10",
+      "child": "Form",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Field",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Login10",
+      "child": "Login10Providers",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Login10",
+      "child": "Login10Testimonials",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Login10",
+      "child": "Separator",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-auth-login--testimonial-carousel"
+}

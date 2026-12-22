@@ -376,15 +376,18 @@ const promptSource: PromptSource = {
   kind: 'block',
   name: 'Login6',
   goal: 'Sign-in page in two panes.',
-  folder: 'application/auth/login-6',
-  root: { id: 'Login6', from: '@tc96/ui/blocks/application/auth/login-6' },
+  folder: 'application/auth/login/login-6',
+  root: {
+    id: 'Login6',
+    from: '@tc96/ui/blocks/application/auth/login/login-6',
+  },
   parts: [],
   edges: [],
   decomposition: [],
   rows: [
     {
       name: 'onSubmit',
-      type: '(values: LoginValues) => void',
+      type: '(values: Login1Values) => void',
       description: 'Called with the form values.',
       required: true,
     },
@@ -394,7 +397,7 @@ const promptSource: PromptSource = {
   uiParts: [],
   hasShared: true,
   siblings: [],
-  code: "import { Login6 } from '@tc96/ui/blocks/application/auth/login-6'\n\nexport default function Page() {\n  return <Login6 onSubmit={() => undefined} />\n}\n",
+  code: "import { Login6 } from '@tc96/ui/blocks/application/auth/login/login-6'\n\nexport default function Page() {\n  return <Login6 onSubmit={() => undefined} />\n}\n",
   fixtures: [],
   fixturePackages: [],
 }

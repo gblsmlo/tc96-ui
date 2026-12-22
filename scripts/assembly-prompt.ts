@@ -617,36 +617,40 @@ export async function collectPrompt(
     throw new Error(
       `reference story ${composition.reference} not found under ${stories}`,
     )
-  const sharedDirectory = block
-    ? join(blocksSource, folder, '..', 'shared')
-    : undefined
+  const segments = folder.split('/')
+  const sharedDirectories = block
+    ? segments
+        .slice(1)
+        .map((_, index) =>
+          join(blocksSource, ...segments.slice(0, index + 1), 'shared'),
+        )
+        .filter((directory) => existsSync(directory))
+    : []
   const code =
     block && !template
       ? ownBlockImports(story, folder, barrelExports(patternDirectory))
       : story
 
   const installed = template ? undefined : registryItem(item)
-  const group = folder.split('/').slice(0, -1).join('/')
-  const frame = composition.edges.find(
-    (edge) => edge.parent === root.id && edge.child !== root.id,
-  )?.child
-  const siblings =
-    block && frame
-      ? blockNames.filter((name) => {
-          const graph = graphOf(
-            join(blocksSource, blockSources[name], 'composition.graph.json'),
-          )
-          return (
-            blockSources[name].split('/').slice(0, -1).join('/') === group &&
-            !!graph?.edges.some(
-              (edge) =>
-                edge.parent === graph.nodes[0]?.id && edge.child === frame,
-            )
-          )
-        })
-      : []
   const isSharedPart = (node: CompositionNode) =>
     node.from.startsWith('@tc96/blocks/')
+  const frameOf = (graph: Composition) => {
+    const [own] = graph.nodes
+    const child = graph.edges.find(
+      (edge) => edge.parent === own?.id && edge.child !== own.id,
+    )?.child
+    const node = graph.nodes.find(({ id }) => id === child)
+    return node && isSharedPart(node) ? node : undefined
+  }
+  const frame = block ? frameOf(composition) : undefined
+  const siblings = frame
+    ? blockNames.filter((name) => {
+        const graph = graphOf(
+          join(blocksSource, blockSources[name], 'composition.graph.json'),
+        )
+        return !!graph && frameOf(graph)?.from === frame.from
+      })
+    : []
   const sharedParts = composition.nodes
     .slice(1)
     .filter(isSharedPart)
@@ -658,9 +662,8 @@ export async function collectPrompt(
 
   const rendersPage =
     block &&
-    [patternDirectory, sharedDirectory].some(
+    [patternDirectory, ...sharedDirectories].some(
       (directory) =>
-        !!directory &&
         existsSync(directory) &&
         readdirSync(directory).some(
           (file) =>
@@ -696,7 +699,7 @@ export async function collectPrompt(
     rendersPage,
     sharedParts,
     uiParts,
-    hasShared: !!sharedDirectory && existsSync(sharedDirectory),
+    hasShared: sharedDirectories.length > 0,
     ...(installed
       ? {
           installed: {
@@ -705,17 +708,12 @@ export async function collectPrompt(
         }
       : {}),
     siblings,
-    ...(frame ? { frame } : {}),
+    ...(frame ? { frame: frame.id } : {}),
     code,
     fixtures: template ? [] : referenceFixtures(code),
     fixturePackages: template
       ? []
-      : fixtureOnlyPackages(
-          code,
-          [patternDirectory, sharedDirectory].filter(
-            (directory): directory is string => !!directory,
-          ),
-        ),
+      : fixtureOnlyPackages(code, [patternDirectory, ...sharedDirectories]),
   }
 }
 

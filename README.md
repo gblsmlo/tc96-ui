@@ -118,7 +118,7 @@ npx @tc96/cli add login-1
 ```
 
 ```tsx
-import { Login1 } from '@tc96/blocks/auth/login-1'
+import { Login1 } from '@tc96/blocks/auth/login/login-1'
 ```
 
 A theme is a separate install, and a project has one:
@@ -162,7 +162,7 @@ packages/
   core/        @tc96/core, React-free functions, vocabulary and prop contracts
   primitives/  @tc96/primitives, the ui components (listed in ui.manifest.json), hooks and lib
   patterns/    @tc96/patterns, one folder each, some grouped in families
-  blocks/      @tc96/blocks, as <category>/<group>/<block>
+  blocks/      @tc96/blocks, as <category>/<group>/[<entity>/]<block>
   ui/          @tc96/ui, the published design system: tokens, core and web entries
   utils/       @tc96/utils, exports cn
   tokens/      @tc96/tokens, the token names and their Tailwind mapping

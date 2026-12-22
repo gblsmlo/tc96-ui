@@ -64,7 +64,7 @@ One prompt per item, printed by the CLI with the consumer's aliases; it writes n
 tc96 add <item> --prompt --cwd <consumer> > <temp>/prompt-<item>.md
 ```
 
-Read each prompt whole. Its sections and what to take from each are in [references/checklist.md](references/checklist.md#reading-the-prompt). The imports it shows are already the ones the installed files use (the block category folder is dropped: `blocks/application/auth/login-6` in tc96-ui is `<blocks alias>/auth/login-6` in the consumer).
+Read each prompt whole. Its sections and what to take from each are in [references/checklist.md](references/checklist.md#reading-the-prompt). The imports it shows are already the ones the installed files use (the block category folder is dropped: `blocks/application/auth/login/login-6` in tc96-ui is `<blocks alias>/auth/login-6` in the consumer).
 
 ## Step 3: Install
 
