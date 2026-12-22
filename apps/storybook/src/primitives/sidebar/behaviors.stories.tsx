@@ -95,6 +95,17 @@ export const StaysOpenWhileControlled = meta.story({
   },
 })
 
+export const KeepsTheCookieWhenAControlledSidebarStaysOpen = meta.story({
+  args: { open: true },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Toggle Sidebar' }),
+    )
+    await expect(args.onOpenChange).toHaveBeenLastCalledWith(false)
+    await expect(await cookieStore.get(COOKIE)).toBeNull()
+  },
+})
+
 export const ShowsTooltipWhenCollapsedToIcons = meta.story({
   args: { collapsible: 'icon', defaultOpen: false },
   play: async ({ canvas, userEvent }) => {
@@ -147,11 +158,24 @@ export const RailTogglesOnClick = meta.story({
     const home = canvas.getByRole('button', { name: 'Home' })
     const rail = canvas.getByTitle('Toggle Sidebar')
     await userEvent.click(rail)
-    await waitFor(() => expect(rightEdge(home)).toBeLessThanOrEqual(0))
+    await waitFor(() => expect(home).not.toBeVisible())
+    await expect(
+      canvas.getAllByRole('button', { name: 'Toggle Sidebar' }),
+    ).toContain(rail)
     await userEvent.click(rail)
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(true)
     await waitFor(() => expect(leftEdge(home)).toBeGreaterThanOrEqual(0))
     await expect(leftEdge(home)).toBeGreaterThanOrEqual(0)
+  },
+})
+
+export const CollapsedItemsAreSkippedByTab = meta.story({
+  args: { defaultOpen: false },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab()
+    await expect(
+      canvas.getByRole('button', { name: 'Toggle Sidebar' }),
+    ).toHaveFocus()
   },
 })
 
@@ -245,6 +269,19 @@ export const OpensSheetFromTriggerOnPhone = meta.story({
     const home = within(sheet).getByRole('button', { name: 'Home' })
     await waitFor(() => expect(home).toBeVisible())
     await expect(home).toBeVisible()
+    await userEvent.keyboard('{Control>}b{/Control}')
+  },
+})
+
+export const TakesItsWidthFromAClassOnPhone = meta.story({
+  globals: phone,
+  render: (args) => <ComposedSidebar {...args} className="w-40" />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Toggle Sidebar' }),
+    )
+    const sheet = await screen.findByRole('dialog')
+    await expect(sheet.offsetWidth).toBe(160)
     await userEvent.keyboard('{Control>}b{/Control}')
   },
 })
