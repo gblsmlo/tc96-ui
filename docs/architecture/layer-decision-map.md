@@ -107,7 +107,7 @@ Regras de desempate, na ordem:
 
 1. **Tamanho não decide.** `collection` e `wizard` são grandes e são patterns; um `login-1` é pequeno e é block.
 2. **Prop ou variação?** Se a mudança pede uma prop que troca a estrutura (duas colunas em vez de uma, imagem ao lado), é uma nova variação de block. Se troca conteúdo ou comportamento, é uma prop de pattern.
-3. **Dois blocks de grupos diferentes precisam da mesma peça:** ela desce para pattern (ou para `ui`, se não tiver domínio). Dentro do mesmo grupo, fica em `<grupo>/shared/`.
+3. **Dois blocks de grupos diferentes precisam da mesma peça:** ela desce para pattern (ou para `ui`, se não tiver domínio). Dentro do mesmo grupo, fica em `<grupo>/shared/`. Exceção: uma peça que o consumidor não deve editar é pattern mesmo com um só grupo, como as do `app-shell` ([ADR 0017](../../.specs/adr/0017-app-shell-pattern.md)).
 4. **Uma peça sem domínio** (moldura de ícone, texto, avatar) é `ui`, não pattern.
 5. **Na dúvida entre pattern e block, comece como block.** Promover um block a pattern é extrair código; rebaixar um pattern a block quebra a API pública.
 
@@ -127,7 +127,7 @@ Regras de desempate, na ordem:
 | Textos | do consumidor | do consumidor ou `labels` | `labels` com padrão pt-BR | fixture |
 | Testes | `play` no Storybook | `play` mais `bun test` em `core.ts` e `lib/` | `play` (axe) e o teste do item no registry | `play` (axe) |
 | Nome no registry | nome do COSS | domínio (`record-dialog`) | grupo mais número (`login-1`) | — |
-| Exemplo | `Button`, `IconFrame` | `collection`, `wizard`, `settings` | `app-shell-1`, `login-1` | `Templates/Contacts` |
+| Exemplo | `Button`, `IconFrame` | `collection`, `wizard`, `settings`, `app-shell` | `app-shell-floating-sidebar`, `login-1` | `Templates/Contacts` |
 
 ## Categorias de block
 

@@ -11,11 +11,10 @@ import {
 } from '@tc96/primitives/popover'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
-import type { ShellLabels, ShellNotification } from './types'
+import type { ShellNotification } from '../../core'
+import { useAppShellContext } from '../../store/app-shell-context'
 
-export interface ShellNotificationsProps {
-  /** The texts of the shell. */
-  labels: ShellLabels
+export interface AppShellNotificationsProps {
   /** The notifications to list. */
   notifications: ShellNotification[]
   /**
@@ -29,12 +28,12 @@ export interface ShellNotificationsProps {
 /**
  * The notifications bell of the header: a popover with the list, an unread count and a mark-all-read action.
  */
-export function ShellNotifications({
-  labels,
+export function AppShellNotifications({
   notifications,
   onMarkAllRead,
   onNotificationSelect,
-}: Readonly<ShellNotificationsProps>): ReactElement {
+}: Readonly<AppShellNotificationsProps>): ReactElement {
+  const { labels } = useAppShellContext('AppShellNotifications')
   const unread = notifications.filter(
     (notification) => notification.unread,
   ).length

@@ -1,0 +1,92 @@
+import {
+  AppShell,
+  AppShellBackButton,
+  AppShellMain,
+  AppShellMainBody,
+  AppShellMainFooter,
+  AppShellMainHeader,
+  AppShellNav,
+  AppShellNotifications,
+  AppShellProjects,
+  AppShellSearch,
+  AppShellSections,
+  AppShellSidebar,
+  AppShellSidebarContent,
+  AppShellSidebarFooter,
+  AppShellSidebarHeader,
+  AppShellSidebarPanel,
+  AppShellSidebarRail,
+  AppShellSidebarTitle,
+  AppShellUsage,
+  AppShellUserMenu,
+  AppShellWorkspaceSwitcher,
+} from '@tc96/patterns'
+import { fn } from 'storybook/test'
+import { breadcrumbs, navigation, user, workspaces } from './app-shell-fixtures'
+import preview from '../../../.storybook/preview'
+
+const meta = preview.meta({
+  args: {
+    children: (
+      <>
+        <AppShellSidebar>
+          <AppShellSidebarHeader>
+            <AppShellWorkspaceSwitcher
+              workspaceId="north"
+              workspaces={workspaces}
+            />
+            <AppShellSearch groups={navigation} />
+          </AppShellSidebarHeader>
+          <AppShellSidebarContent>
+            <AppShellNav groups={navigation} />
+          </AppShellSidebarContent>
+          <AppShellSidebarFooter>
+            <AppShellUserMenu user={user} />
+          </AppShellSidebarFooter>
+        </AppShellSidebar>
+        <AppShellMain>
+          <AppShellMainHeader breadcrumbs={breadcrumbs} />
+          <AppShellMainBody>
+            <p>Conteúdo da página</p>
+          </AppShellMainBody>
+        </AppShellMain>
+      </>
+    ),
+    onOpenChange: fn(),
+  },
+  argTypes: {
+    children: { control: false },
+    renderLink: { control: false },
+  },
+  component: AppShell,
+  parameters: {
+    docs: { story: { height: '36rem', inline: false } },
+    layout: 'fullscreen',
+  },
+  subcomponents: {
+    AppShellBackButton,
+    AppShellMain,
+    AppShellMainBody,
+    AppShellMainFooter,
+    AppShellMainHeader,
+    AppShellNav,
+    AppShellNotifications,
+    AppShellProjects,
+    AppShellSearch,
+    AppShellSections,
+    AppShellSidebar,
+    AppShellSidebarContent,
+    AppShellSidebarFooter,
+    AppShellSidebarHeader,
+    AppShellSidebarPanel,
+    AppShellSidebarRail,
+    AppShellSidebarTitle,
+    AppShellUsage,
+    AppShellUserMenu,
+    AppShellWorkspaceSwitcher,
+  },
+  tags: ['autodocs'],
+  title: 'Patterns/AppShell',
+})
+
+export const Default = meta.story()

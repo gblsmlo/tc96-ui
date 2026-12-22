@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import ts from 'typescript'
 import { storySnippets } from './story-component'
+import { indexStatements, metaObjectOf, parseTsx } from './story-source'
 
 const startCase = (name: string) =>
   name
@@ -24,37 +25,12 @@ function storyId(title: string, exportName: string) {
 
 /** The id and export name of every story of a stories file, read statically. */
 function readStoryEntries(
-  file: string,
   source: string,
 ): { id: string; exportName: string }[] {
-  const sourceFile = ts.createSourceFile(
-    file,
-    source,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TSX,
-  )
-  const unwrap = (expression: ts.Expression): ts.Expression =>
-    ts.isSatisfiesExpression(expression) ||
-    ts.isAsExpression(expression) ||
-    ts.isParenthesizedExpression(expression)
-      ? unwrap(expression.expression)
-      : expression
-  const declarations = new Map<string, ts.Expression>()
-  for (const statement of sourceFile.statements)
-    if (ts.isVariableStatement(statement))
-      for (const declaration of statement.declarationList.declarations)
-        if (ts.isIdentifier(declaration.name) && declaration.initializer)
-          declarations.set(declaration.name.text, declaration.initializer)
-
-  let meta: ts.Expression | undefined
-  for (const statement of sourceFile.statements)
-    if (ts.isExportAssignment(statement) && !statement.isExportEquals)
-      meta = statement.expression
-  if (meta) meta = unwrap(meta)
-  if (meta && ts.isIdentifier(meta) && declarations.has(meta.text))
-    meta = unwrap(declarations.get(meta.text) as ts.Expression)
-  if (!meta || !ts.isObjectLiteralExpression(meta)) return []
+  const sourceFile = parseTsx(source)
+  const { declarations, meta: statement } = indexStatements(sourceFile)
+  const meta = statement && metaObjectOf(statement, declarations)
+  if (!meta) return []
   const titleProperty = meta.properties.find(
     (property): property is ts.PropertyAssignment =>
       ts.isPropertyAssignment(property) &&
@@ -123,7 +99,6 @@ function storyIndex(directory: string) {
   const index = new Map<string, { exportName: string; file: string }>()
   for (const file of storyFiles(directory))
     for (const { id, exportName } of readStoryEntries(
-      file,
       readFileSync(file, 'utf8'),
     ))
       index.set(id, { exportName, file })

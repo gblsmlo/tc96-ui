@@ -1,26 +1,20 @@
 'use client'
 
 import { Gauge } from '@tc96/primitives/gauge'
-import { type ReactElement, type ReactNode, useId } from 'react'
+import { type ReactElement, useId } from 'react'
+import type { ShellUsage } from '../../core'
 
-export interface ShellUsage {
-  action?: ReactNode
-  description?: string
-  label: string
-  max: number
-  value: number
-  valueLabel: string
-}
-
-export interface UsageCardProps {
+export interface AppShellUsageProps {
   /** The usage to show. */
   usage: ShellUsage
 }
 
 /**
- * The usage card of `AppShellInsetSidebar`: a label, a `Gauge` and an optional action.
+ * A usage card for the sidebar footer, hidden while the sidebar is collapsed: a label, a `Gauge` and an optional action.
  */
-export function UsageCard({ usage }: Readonly<UsageCardProps>): ReactElement {
+export function AppShellUsage({
+  usage,
+}: Readonly<AppShellUsageProps>): ReactElement {
   const labelId = useId()
   return (
     <div className="flex flex-col gap-2 rounded-lg bg-sidebar-accent p-3 text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden">

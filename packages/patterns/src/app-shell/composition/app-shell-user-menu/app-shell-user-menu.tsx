@@ -21,9 +21,10 @@ import {
   useSidebar,
 } from '@tc96/primitives/sidebar'
 import type { ReactElement } from 'react'
-import type { ShellAction, ShellLabels, ShellTheme, ShellUser } from './types'
+import type { ShellAction, ShellTheme, ShellUser } from '../../core'
+import { useAppShellContext } from '../../store/app-shell-context'
 
-export interface UserAvatarProps {
+interface UserAvatarProps {
   /**
    * The person whose avatar is shown; the initials fill it without a photo.
    */
@@ -31,7 +32,7 @@ export interface UserAvatarProps {
 }
 
 /** The avatar of the signed-in person, with initials as the fallback. */
-export function UserAvatar({ user }: Readonly<UserAvatarProps>): ReactElement {
+function UserAvatar({ user }: Readonly<UserAvatarProps>): ReactElement {
   return (
     <Avatar>
       {user.avatarUrl ? <AvatarImage alt="" src={user.avatarUrl} /> : null}
@@ -42,11 +43,9 @@ export function UserAvatar({ user }: Readonly<UserAvatarProps>): ReactElement {
   )
 }
 
-export interface UserMenuProps {
+export interface AppShellUserMenuProps {
   /** Renders the trigger as the avatar only. */
   compact?: boolean
-  /** The texts of the shell. */
-  labels: ShellLabels
   /** Called by the sign out action; without it the action is not rendered. */
   onSignOut?: () => void
   /**
@@ -64,15 +63,15 @@ export interface UserMenuProps {
 /**
  * The account menu of the sidebar footer: the person, extra actions, the theme choice and sign out.
  */
-export function UserMenu({
+export function AppShellUserMenu({
   compact = false,
-  labels,
   onSignOut,
   onThemeChange,
   theme,
   user,
   userActions,
-}: Readonly<UserMenuProps>): ReactElement {
+}: Readonly<AppShellUserMenuProps>): ReactElement {
+  const { labels } = useAppShellContext('AppShellUserMenu')
   const { isMobile } = useSidebar()
   const themes: { label: string; value: ShellTheme }[] = [
     { label: labels.themeLight, value: 'light' },

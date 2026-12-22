@@ -1,28 +1,24 @@
 'use client'
 
-import { MagnifyingGlassIcon } from '@phosphor-icons/react'
-import { renderAnchor } from '@tc96/primitives/render-anchor'
+import { AppShell } from '@tc96/patterns/app-shell/composition/app-shell/app-shell'
+import { AppShellBackButton } from '@tc96/patterns/app-shell/composition/app-shell-back-button/app-shell-back-button'
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-} from '@tc96/primitives/sidebar'
+  AppShellMain,
+  AppShellMainBody,
+  AppShellMainHeader,
+} from '@tc96/patterns/app-shell/composition/app-shell-main/app-shell-main'
+import { AppShellNav } from '@tc96/patterns/app-shell/composition/app-shell-nav/app-shell-nav'
+import { AppShellSearch } from '@tc96/patterns/app-shell/composition/app-shell-search/app-shell-search'
+import {
+  AppShellSidebar,
+  AppShellSidebarContent,
+  AppShellSidebarFooter,
+  AppShellSidebarHeader,
+} from '@tc96/patterns/app-shell/composition/app-shell-sidebar/app-shell-sidebar'
+import { AppShellUserMenu } from '@tc96/patterns/app-shell/composition/app-shell-user-menu/app-shell-user-menu'
+import { AppShellWorkspaceSwitcher } from '@tc96/patterns/app-shell/composition/app-shell-workspace-switcher/app-shell-workspace-switcher'
 import type { ReactElement } from 'react'
-import { resolveShellLabels } from '../shared/labels'
-import { ShellBackButton } from '../shared/shell-back-button'
-import { ShellContent } from '../shared/shell-content'
-import { ShellHeader } from '../shared/shell-header'
-import { ShellNav } from '../shared/shell-nav'
-import { ShellSearch, ShellSearchShortcut } from '../shared/shell-search'
 import type { AppShellBaseProps } from '../shared/types'
-import { UserMenu } from '../shared/user-menu'
-import { WorkspaceSwitcher } from '../shared/workspace-switcher'
 
 export interface AppShellFloatingSidebarProps extends AppShellBaseProps {
   /** Called with the href of the page picked in the search dialog. */
@@ -30,14 +26,14 @@ export interface AppShellFloatingSidebarProps extends AppShellBaseProps {
 }
 
 /**
- * An application shell with a floating sidebar and a search dialog: the sidebar header holds the workspace switcher and a search button that opens a `CommandDialog` over the navigation. Composes COSS sidebar and command parts with the shared shell pieces. It never routes, fetches or applies a theme.
+ * An application shell with a floating sidebar and a search dialog over the navigation, under the workspace switcher. It only assembles the `app-shell` pattern.
  */
 export function AppShellFloatingSidebar({
   actions,
   breadcrumbs,
   children,
   defaultOpen,
-  labels: labelsProp,
+  labels,
   navigation,
   onNavigate,
   onOpenChange,
@@ -45,9 +41,9 @@ export function AppShellFloatingSidebar({
   onThemeChange,
   onWorkspaceChange,
   open,
-  padded = true,
-  scrollArea = true,
-  renderLink = renderAnchor,
+  padded,
+  renderLink,
+  scrollArea,
   settings,
   theme,
   user,
@@ -55,87 +51,56 @@ export function AppShellFloatingSidebar({
   workspaceId,
   workspaces,
 }: Readonly<AppShellFloatingSidebarProps>): ReactElement {
-  const labels = resolveShellLabels(labelsProp)
-
   return (
-    <SidebarProvider
-      className="h-svh"
+    <AppShell
       defaultOpen={defaultOpen}
+      labels={labels}
       onOpenChange={onOpenChange}
       open={open}
+      renderLink={renderLink}
     >
-      <Sidebar collapsible="icon" variant="floating">
-        <SidebarHeader>
+      <AppShellSidebar variant="floating">
+        <AppShellSidebarHeader>
           {settings ? (
-            <ShellBackButton
-              labels={labels}
-              renderLink={renderLink}
-              settings={settings}
-            />
+            <AppShellBackButton settings={settings} />
           ) : (
             <>
-              <WorkspaceSwitcher
-                labels={labels}
+              <AppShellWorkspaceSwitcher
                 onWorkspaceChange={onWorkspaceChange}
                 workspaceId={workspaceId}
                 workspaces={workspaces}
               />
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <ShellSearch
-                    groups={navigation}
-                    labels={labels}
-                    onNavigate={onNavigate}
-                    trigger={
-                      <SidebarMenuButton
-                        tooltip={labels.search}
-                        variant="outline"
-                      />
-                    }
-                  >
-                    <MagnifyingGlassIcon aria-hidden="true" />
-                    <span>{labels.search}</span>
-                    <span className="ms-auto group-data-[collapsible=icon]:hidden">
-                      <ShellSearchShortcut />
-                    </span>
-                  </ShellSearch>
-                </SidebarMenuItem>
-              </SidebarMenu>
+              <AppShellSearch groups={navigation} onNavigate={onNavigate} />
             </>
           )}
-        </SidebarHeader>
-        <SidebarContent>
-          <ShellNav
-            groups={settings ? settings.navigation : navigation}
-            label={settings ? labels.settingsNavigation : labels.navigation}
-            labels={labels}
-            renderLink={renderLink}
-          />
-        </SidebarContent>
+        </AppShellSidebarHeader>
+        <AppShellSidebarContent>
+          {settings ? (
+            <AppShellNav groups={settings.navigation} level="settings" />
+          ) : (
+            <AppShellNav groups={navigation} />
+          )}
+        </AppShellSidebarContent>
         {settings ? null : (
-          <SidebarFooter>
-            <UserMenu
-              labels={labels}
+          <AppShellSidebarFooter>
+            <AppShellUserMenu
               onSignOut={onSignOut}
               onThemeChange={onThemeChange}
               theme={theme}
               user={user}
               userActions={userActions}
             />
-          </SidebarFooter>
+          </AppShellSidebarFooter>
         )}
-      </Sidebar>
-      <SidebarInset className="min-h-0 min-w-0">
-        <ShellHeader
-          actions={actions}
-          breadcrumbs={breadcrumbs}
-          labels={labels}
-          renderLink={renderLink}
-        />
-        <ShellContent padded={padded} scrollArea={scrollArea}>
+      </AppShellSidebar>
+      <AppShellMain>
+        <AppShellMainHeader breadcrumbs={breadcrumbs}>
+          {actions}
+        </AppShellMainHeader>
+        <AppShellMainBody padded={padded} scrollArea={scrollArea}>
           {children}
-        </ShellContent>
-      </SidebarInset>
-    </SidebarProvider>
+        </AppShellMainBody>
+      </AppShellMain>
+    </AppShell>
   )
 }

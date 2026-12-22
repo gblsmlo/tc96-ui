@@ -7,13 +7,10 @@ import {
   SidebarMenuItem,
 } from '@tc96/primitives/sidebar'
 import type { ReactElement } from 'react'
-import type { ShellLabels, ShellRenderLink, ShellSettings } from './types'
+import type { ShellSettings } from '../../core'
+import { useAppShellContext } from '../../store/app-shell-context'
 
-export interface ShellBackButtonProps {
-  /** The texts of the shell. */
-  labels: ShellLabels
-  /** Renders the back link when `settings.backHref` is set. */
-  renderLink: ShellRenderLink
+export interface AppShellBackButtonProps {
   /** The settings level, which carries either `backHref` or `onBack`. */
   settings: ShellSettings
 }
@@ -21,11 +18,11 @@ export interface ShellBackButtonProps {
 /**
  * The settings back action: a link through `renderLink` or a button, depending on the `settings` shape.
  */
-export function ShellBackButton({
-  labels,
-  renderLink,
+export function AppShellBackButton({
   settings,
-}: Readonly<ShellBackButtonProps>): ReactElement {
+}: Readonly<AppShellBackButtonProps>): ReactElement {
+  const { labels, renderLink } = useAppShellContext('AppShellBackButton')
+
   return (
     <SidebarMenu>
       <SidebarMenuItem>

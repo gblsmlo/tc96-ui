@@ -19,9 +19,10 @@ import {
   useSidebar,
 } from '@tc96/primitives/sidebar'
 import type { ReactElement } from 'react'
-import type { ShellLabels, ShellWorkspace } from './types'
+import type { ShellWorkspace } from '../../core'
+import { useAppShellContext } from '../../store/app-shell-context'
 
-export interface WorkspaceLogoProps {
+interface WorkspaceLogoProps {
   /**
    * The workspace whose logo is shown; without a `logo` the first letter of its name shows.
    */
@@ -29,7 +30,7 @@ export interface WorkspaceLogoProps {
 }
 
 /** The logo of a workspace, or the first letter of its name. */
-export function WorkspaceLogo({
+function WorkspaceLogo({
   workspace,
 }: Readonly<WorkspaceLogoProps>): ReactElement {
   return (
@@ -43,11 +44,9 @@ export function WorkspaceLogo({
   )
 }
 
-export interface WorkspaceSwitcherProps {
+export interface AppShellWorkspaceSwitcherProps {
   /** Renders the trigger as the logo only. */
   compact?: boolean
-  /** The texts of the shell. */
-  labels: ShellLabels
   /** Called with the workspace id picked. */
   onWorkspaceChange?: (workspaceId: string) => void
   /** Id of the current workspace. */
@@ -59,13 +58,13 @@ export interface WorkspaceSwitcherProps {
 /**
  * The workspace menu of the sidebar header, with one radio item per workspace.
  */
-export function WorkspaceSwitcher({
+export function AppShellWorkspaceSwitcher({
   compact = false,
-  labels,
   onWorkspaceChange,
   workspaceId,
   workspaces,
-}: Readonly<WorkspaceSwitcherProps>): ReactElement | null {
+}: Readonly<AppShellWorkspaceSwitcherProps>): ReactElement | null {
+  const { labels } = useAppShellContext('AppShellWorkspaceSwitcher')
   const { isMobile } = useSidebar()
   const active =
     workspaces.find((workspace) => workspace.id === workspaceId) ??

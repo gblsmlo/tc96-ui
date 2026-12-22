@@ -25,7 +25,8 @@ import type {
   ShellNavGroup,
   ShellNavItem,
   ShellRenderLink,
-} from './types'
+} from '../../core'
+import { useAppShellContext } from '../../store/app-shell-context'
 
 interface ShellNavItemProps {
   item: ShellNavItem
@@ -179,28 +180,29 @@ function ShellNavSection({
   )
 }
 
-export interface ShellNavProps {
+export interface AppShellNavProps {
   /** The navigation groups to render. */
   groups: ShellNavGroup[]
-  /** Accessible name of the `nav`. */
-  label: string
-  /** The texts of the shell. */
-  labels: ShellLabels
-  /** Renders every navigation link. */
-  renderLink: ShellRenderLink
+  /** Accessible name of the `nav`; defaults to the label of its `level`. */
+  label?: string
+  /** `settings` names the `nav` as the settings navigation. Defaults to `app`. */
+  level?: 'app' | 'settings'
 }
 
 /**
  * The navigation groups of the sidebar, with collapsible sub-lists, badges and per-item action menus.
  */
-export function ShellNav({
+export function AppShellNav({
   groups,
   label,
-  labels,
-  renderLink,
-}: Readonly<ShellNavProps>): ReactElement {
+  level = 'app',
+}: Readonly<AppShellNavProps>): ReactElement {
+  const { labels, renderLink } = useAppShellContext('AppShellNav')
+  const levelLabel =
+    level === 'settings' ? labels.settingsNavigation : labels.navigation
+
   return (
-    <nav aria-label={label}>
+    <nav aria-label={label ?? levelLabel}>
       {groups.map((group, index) => (
         <ShellNavSection
           group={group}

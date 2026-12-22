@@ -1,5 +1,4 @@
 export type {
-  AppShellBaseProps,
   ShellAction,
   ShellBreadcrumbItem,
   ShellLabels,
@@ -7,15 +6,16 @@ export type {
   ShellNavItem,
   ShellNavSubItem,
   ShellNotification,
+  ShellProject,
   ShellRenderLink,
   ShellSettings,
   ShellTheme,
+  ShellUsage,
   ShellUser,
   ShellWorkspace,
-} from '../shared/types'
+} from '@tc96/patterns/app-shell/core'
+export type { AppShellBaseProps } from '../shared/types'
 export {
   AppShellInsetSidebar,
   type AppShellInsetSidebarProps,
 } from './app-shell-inset-sidebar'
-export type { ShellProject } from './project-nav'
-export type { ShellUsage } from './usage-card'

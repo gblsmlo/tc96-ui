@@ -1,29 +1,33 @@
 'use client'
 
-import { MagnifyingGlassIcon } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
-import { renderAnchor } from '@tc96/primitives/render-anchor'
-import { Separator } from '@tc96/primitives/separator'
+import { AppShell } from '@tc96/patterns/app-shell/composition/app-shell/app-shell'
+import { AppShellBackButton } from '@tc96/patterns/app-shell/composition/app-shell-back-button/app-shell-back-button'
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarInset,
-  SidebarProvider,
-} from '@tc96/primitives/sidebar'
-import type { CSSProperties, ReactElement } from 'react'
-import { resolveShellLabels } from '../shared/labels'
-import { ShellBackButton } from '../shared/shell-back-button'
-import { ShellContent } from '../shared/shell-content'
-import { ShellHeader } from '../shared/shell-header'
-import { ShellNav } from '../shared/shell-nav'
-import { ShellNotifications } from '../shared/shell-notifications'
-import { ShellSearch, ShellSearchShortcut } from '../shared/shell-search'
-import type { AppShellBaseProps, ShellNotification } from '../shared/types'
-import { UserMenu } from '../shared/user-menu'
-import { WorkspaceSwitcher } from '../shared/workspace-switcher'
-import { SectionRail, type ShellSection } from './section-rail'
+  AppShellMain,
+  AppShellMainBody,
+  AppShellMainHeader,
+} from '@tc96/patterns/app-shell/composition/app-shell-main/app-shell-main'
+import { AppShellNav } from '@tc96/patterns/app-shell/composition/app-shell-nav/app-shell-nav'
+import { AppShellNotifications } from '@tc96/patterns/app-shell/composition/app-shell-notifications/app-shell-notifications'
+import { AppShellSearch } from '@tc96/patterns/app-shell/composition/app-shell-search/app-shell-search'
+import { AppShellSections } from '@tc96/patterns/app-shell/composition/app-shell-sections/app-shell-sections'
+import {
+  AppShellSidebar,
+  AppShellSidebarContent,
+  AppShellSidebarFooter,
+  AppShellSidebarHeader,
+  AppShellSidebarPanel,
+  AppShellSidebarRail,
+  AppShellSidebarTitle,
+} from '@tc96/patterns/app-shell/composition/app-shell-sidebar/app-shell-sidebar'
+import { AppShellUserMenu } from '@tc96/patterns/app-shell/composition/app-shell-user-menu/app-shell-user-menu'
+import { AppShellWorkspaceSwitcher } from '@tc96/patterns/app-shell/composition/app-shell-workspace-switcher/app-shell-workspace-switcher'
+import type {
+  ShellNotification,
+  ShellSection,
+} from '@tc96/patterns/app-shell/core'
+import type { ReactElement } from 'react'
+import type { AppShellBaseProps } from '../shared/types'
 
 export interface AppShellSectionRailProps extends Omit<
   AppShellBaseProps,
@@ -47,19 +51,15 @@ export interface AppShellSectionRailProps extends Omit<
   sections: ShellSection[]
 }
 
-const sidebarWidth = {
-  '--sidebar-width': 'calc(var(--sidebar-width-icon) + 16rem)',
-} as CSSProperties
-
 /**
- * An application shell with two sidebars: an icon rail of sections and a second sidebar with the navigation of the current section, plus search and notifications in the header. Composes COSS sidebar parts, `Separator` and the shared shell pieces. It never routes, fetches or applies a theme: the current section is controlled.
+ * An application shell with two sidebar columns: an icon rail of sections and a panel with the navigation of the current section, plus search and notifications in the header. It only assembles the `app-shell` pattern; the current section is controlled.
  */
 export function AppShellSectionRail({
   actions,
   breadcrumbs,
   children,
   defaultOpen,
-  labels: labelsProp,
+  labels,
   notifications,
   onMarkAllRead,
   onNavigate,
@@ -70,9 +70,9 @@ export function AppShellSectionRail({
   onThemeChange,
   onWorkspaceChange,
   open,
-  padded = true,
-  scrollArea = true,
-  renderLink = renderAnchor,
+  padded,
+  scrollArea,
+  renderLink,
   sectionId,
   sections,
   settings,
@@ -82,7 +82,6 @@ export function AppShellSectionRail({
   workspaceId,
   workspaces,
 }: Readonly<AppShellSectionRailProps>): ReactElement {
-  const labels = resolveShellLabels(labelsProp)
   const active =
     sections.find((section) => section.id === sectionId) ?? sections[0]
   const searchGroups = sections.map((section) => ({
@@ -91,122 +90,82 @@ export function AppShellSectionRail({
   }))
 
   return (
-    <SidebarProvider
-      className="h-svh"
+    <AppShell
       defaultOpen={defaultOpen}
+      labels={labels}
+      layout="rail"
       onOpenChange={onOpenChange}
       open={open}
-      style={sidebarWidth}
+      renderLink={renderLink}
     >
-      <Sidebar
-        className="overflow-hidden *:data-[sidebar=sidebar]:flex-row"
-        collapsible="icon"
-      >
-        <Sidebar className="w-(--sidebar-width-icon)" collapsible="none">
-          <SidebarHeader>
-            <WorkspaceSwitcher
+      <AppShellSidebar>
+        <AppShellSidebarRail>
+          <AppShellSidebarHeader>
+            <AppShellWorkspaceSwitcher
               compact
-              labels={labels}
               onWorkspaceChange={onWorkspaceChange}
               workspaceId={workspaceId}
               workspaces={workspaces}
             />
-          </SidebarHeader>
-          <SidebarContent className="px-2">
-            <SectionRail
-              label={labels.sections}
+          </AppShellSidebarHeader>
+          <AppShellSidebarContent>
+            <AppShellSections
               onSectionChange={onSectionChange}
-              sectionId={settings ? '' : (active?.id ?? sectionId)}
+              sectionId={settings ? undefined : active?.id}
               sections={sections}
             />
-          </SidebarContent>
-          <SidebarFooter>
-            <UserMenu
+          </AppShellSidebarContent>
+          <AppShellSidebarFooter>
+            <AppShellUserMenu
               compact
-              labels={labels}
               onSignOut={onSignOut}
               onThemeChange={onThemeChange}
               theme={theme}
               user={user}
               userActions={userActions}
             />
-          </SidebarFooter>
-        </Sidebar>
-        <Separator orientation="vertical" />
-        <Sidebar className="min-w-0 flex-1" collapsible="none">
-          {settings ? (
-            <>
-              <SidebarHeader className="h-14 justify-center">
-                <ShellBackButton
-                  labels={labels}
-                  renderLink={renderLink}
-                  settings={settings}
-                />
-              </SidebarHeader>
-              <SidebarContent>
-                <ShellNav
-                  groups={settings.navigation}
-                  label={labels.settingsNavigation}
-                  labels={labels}
-                  renderLink={renderLink}
-                />
-              </SidebarContent>
-            </>
+          </AppShellSidebarFooter>
+        </AppShellSidebarRail>
+        <AppShellSidebarPanel>
+          <AppShellSidebarHeader height="bar">
+            {settings ? (
+              <AppShellBackButton settings={settings} />
+            ) : (
+              <AppShellSidebarTitle>{active?.title}</AppShellSidebarTitle>
+            )}
+          </AppShellSidebarHeader>
+          <AppShellSidebarContent>
+            {settings ? (
+              <AppShellNav groups={settings.navigation} level="settings" />
+            ) : (
+              <AppShellNav
+                groups={active?.navigation ?? []}
+                label={active?.title}
+              />
+            )}
+          </AppShellSidebarContent>
+        </AppShellSidebarPanel>
+      </AppShellSidebar>
+      <AppShellMain>
+        <AppShellMainHeader breadcrumbs={breadcrumbs}>
+          <AppShellSearch
+            groups={searchGroups}
+            onNavigate={onNavigate}
+            placement="header"
+          />
+          {notifications ? (
+            <AppShellNotifications
+              notifications={notifications}
+              onMarkAllRead={onMarkAllRead}
+              onNotificationSelect={onNotificationSelect}
+            />
           ) : null}
-          {!settings && active ? (
-            <>
-              <SidebarHeader className="h-14 justify-center px-4">
-                <h2 className="truncate font-medium text-base">
-                  {active.title}
-                </h2>
-              </SidebarHeader>
-              <SidebarContent>
-                <ShellNav
-                  groups={active.navigation}
-                  label={active.title}
-                  labels={labels}
-                  renderLink={renderLink}
-                />
-              </SidebarContent>
-            </>
-          ) : null}
-        </Sidebar>
-      </Sidebar>
-      <SidebarInset className="min-h-0 min-w-0">
-        <ShellHeader
-          actions={
-            <>
-              <ShellSearch
-                groups={searchGroups}
-                labels={labels}
-                onNavigate={onNavigate}
-                trigger={<Button size="sm" variant="outline" />}
-              >
-                <MagnifyingGlassIcon aria-hidden="true" />
-                <span className="max-sm:sr-only">{labels.search}</span>
-                <span className="max-sm:hidden">
-                  <ShellSearchShortcut />
-                </span>
-              </ShellSearch>
-              {notifications ? (
-                <ShellNotifications
-                  labels={labels}
-                  notifications={notifications}
-                  onMarkAllRead={onMarkAllRead}
-                  onNotificationSelect={onNotificationSelect}
-                />
-              ) : null}
-              {actions}
-            </>
-          }
-          breadcrumbs={breadcrumbs}
-          labels={labels}
-          renderLink={renderLink}
-        />
-        <ShellContent padded={padded} scrollArea={scrollArea}>
+          {actions}
+        </AppShellMainHeader>
+        <AppShellMainBody padded={padded} scrollArea={scrollArea}>
           {children}
-        </ShellContent>
-      </SidebarInset>
-    </SidebarProvider>
+        </AppShellMainBody>
+      </AppShellMain>
+    </AppShell>
   )
 }

@@ -1,0 +1,39 @@
+# App shell pattern
+
+The frame of an application ([ADR 0017](../../../../.specs/adr/0017-app-shell-pattern.md)): a sidebar and a main area, each with a header, a middle and a footer, and the ready parts that fill them. The app passes data, texts, a link renderer and callbacks; the pattern never routes, fetches, reads cookies or applies a theme.
+
+## Map
+
+| Folder | Holds |
+| --- | --- |
+| `composition/app-shell/` | `AppShell`: the provider of the open state, the labels, the link renderer and the `layout` |
+| `composition/app-shell-sidebar/` | `AppShellSidebar`, its header, title, content and footer, and the `rail` and `panel` columns |
+| `composition/app-shell-main/` | `AppShellMain`, its header with the breadcrumb, body and footer |
+| `composition/app-shell-<part>/` | one ready part each: navigation, search, workspace switcher, user menu, back button, notifications, projects, usage, sections |
+| `store/` | the context the parts read; a part outside an `AppShell` throws |
+| `core.ts` | the `Shell*` types, the pt-BR labels and `toShellRoutes`, with `core.test.ts` |
+
+It imports `command` (search) and `widgets/shared/progress-ring` (projects) by file path.
+
+## Dependents
+
+- The four blocks in `packages/blocks/src/application/shell/` import the parts by file path and the types from `core`; renaming a file breaks them.
+- `patternNames` and `patternSources` in `packages/registry/src/manifest.ts`, and the folder list of `scripts/test-patterns.ts`.
+- The stories are in `apps/storybook/src/patterns/app-shell/`; the blocks have their own in `apps/storybook/src/blocks/application/shell/`.
+
+## Invariants
+
+- No part takes `className` or `style` (ADR 0017, D3). A new look is a named option.
+- `AppShellMain` renders the `main` landmark with `min-w-0`, so a wide page scrolls inside its own container instead of widening the main area.
+- `AppShellSidebarContent` places its direct children: `align="between"` needs two of them, such as two `AppShellNav`. Two navigations need different `label`s.
+- `layout="rail"` widens the sidebar to the icon width plus `16rem` and lays its two columns in a row; collapsing clips the panel, and picking a section opens the sidebar again.
+- `AppShellSearch` owns its open state and the ⌘K / Ctrl+K listener on `document`, so a shell mounts one. Picking a page closes the dialog, then calls `onNavigate(href)`.
+- Active items set both `isActive` and `aria-current="page"`. A branch with sub items starts open when it or a child is active. An item with `actions` shows its menu and drops its `badge`.
+- Sign out and the theme choice render only with their callback; the theme also needs `theme`.
+
+## Verify
+
+```bash
+bun run test:scope app-shell
+cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/app-shell/ src/blocks/application/shell/shell.stories.tsx
+```

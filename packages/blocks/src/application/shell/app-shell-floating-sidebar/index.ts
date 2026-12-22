@@ -1,5 +1,4 @@
 export type {
-  AppShellBaseProps,
   ShellAction,
   ShellBreadcrumbItem,
   ShellLabels,
@@ -11,7 +10,8 @@ export type {
   ShellTheme,
   ShellUser,
   ShellWorkspace,
-} from '../shared/types'
+} from '@tc96/patterns/app-shell/core'
+export type { AppShellBaseProps } from '../shared/types'
 export {
   AppShellFloatingSidebar,
   type AppShellFloatingSidebarProps,

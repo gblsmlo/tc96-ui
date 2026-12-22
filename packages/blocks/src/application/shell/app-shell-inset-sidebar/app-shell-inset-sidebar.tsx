@@ -1,26 +1,31 @@
 'use client'
 
-import { renderAnchor } from '@tc96/primitives/render-anchor'
+import { AppShell } from '@tc96/patterns/app-shell/composition/app-shell/app-shell'
+import { AppShellBackButton } from '@tc96/patterns/app-shell/composition/app-shell-back-button/app-shell-back-button'
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarInset,
-  SidebarProvider,
-} from '@tc96/primitives/sidebar'
+  AppShellMain,
+  AppShellMainBody,
+  AppShellMainHeader,
+} from '@tc96/patterns/app-shell/composition/app-shell-main/app-shell-main'
+import { AppShellNav } from '@tc96/patterns/app-shell/composition/app-shell-nav/app-shell-nav'
+import { AppShellNotifications } from '@tc96/patterns/app-shell/composition/app-shell-notifications/app-shell-notifications'
+import { AppShellProjects } from '@tc96/patterns/app-shell/composition/app-shell-projects/app-shell-projects'
+import {
+  AppShellSidebar,
+  AppShellSidebarContent,
+  AppShellSidebarFooter,
+  AppShellSidebarHeader,
+} from '@tc96/patterns/app-shell/composition/app-shell-sidebar/app-shell-sidebar'
+import { AppShellUsage } from '@tc96/patterns/app-shell/composition/app-shell-usage/app-shell-usage'
+import { AppShellUserMenu } from '@tc96/patterns/app-shell/composition/app-shell-user-menu/app-shell-user-menu'
+import { AppShellWorkspaceSwitcher } from '@tc96/patterns/app-shell/composition/app-shell-workspace-switcher/app-shell-workspace-switcher'
+import type {
+  ShellNotification,
+  ShellProject,
+  ShellUsage,
+} from '@tc96/patterns/app-shell/core'
 import type { ReactElement } from 'react'
-import { resolveShellLabels } from '../shared/labels'
-import { ShellBackButton } from '../shared/shell-back-button'
-import { ShellContent } from '../shared/shell-content'
-import { ShellHeader } from '../shared/shell-header'
-import { ShellNav } from '../shared/shell-nav'
-import { ShellNotifications } from '../shared/shell-notifications'
-import type { AppShellBaseProps, ShellNotification } from '../shared/types'
-import { UserMenu } from '../shared/user-menu'
-import { WorkspaceSwitcher } from '../shared/workspace-switcher'
-import { ProjectNav, type ShellProject } from './project-nav'
-import { type ShellUsage, UsageCard } from './usage-card'
+import type { AppShellBaseProps } from '../shared/types'
 
 export interface AppShellInsetSidebarProps extends AppShellBaseProps {
   /**
@@ -38,14 +43,14 @@ export interface AppShellInsetSidebarProps extends AppShellBaseProps {
 }
 
 /**
- * An application shell with an inset sidebar, a project list, a usage card above the account menu and a notifications bell in the header. Composes COSS sidebar parts, `Gauge` and the shared shell pieces. It never routes, fetches or applies a theme.
+ * An application shell with an inset sidebar, a project list, a usage card above the account menu and a notifications bell in the header. It only assembles the `app-shell` pattern.
  */
 export function AppShellInsetSidebar({
   actions,
   breadcrumbs,
   children,
   defaultOpen,
-  labels: labelsProp,
+  labels,
   navigation,
   notifications,
   onMarkAllRead,
@@ -55,10 +60,10 @@ export function AppShellInsetSidebar({
   onThemeChange,
   onWorkspaceChange,
   open,
-  padded = true,
-  scrollArea = true,
+  padded,
   projects,
-  renderLink = renderAnchor,
+  renderLink,
+  scrollArea,
   settings,
   theme,
   usage,
@@ -67,86 +72,70 @@ export function AppShellInsetSidebar({
   workspaceId,
   workspaces,
 }: Readonly<AppShellInsetSidebarProps>): ReactElement {
-  const labels = resolveShellLabels(labelsProp)
-
   return (
-    <SidebarProvider
-      className="h-svh"
+    <AppShell
       defaultOpen={defaultOpen}
+      labels={labels}
       onOpenChange={onOpenChange}
       open={open}
+      renderLink={renderLink}
     >
-      <Sidebar collapsible="icon" variant="inset">
-        <SidebarHeader>
+      <AppShellSidebar variant="inset">
+        <AppShellSidebarHeader>
           {settings ? (
-            <ShellBackButton
-              labels={labels}
-              renderLink={renderLink}
-              settings={settings}
-            />
+            <AppShellBackButton settings={settings} />
           ) : (
-            <WorkspaceSwitcher
-              labels={labels}
+            <AppShellWorkspaceSwitcher
               onWorkspaceChange={onWorkspaceChange}
               workspaceId={workspaceId}
               workspaces={workspaces}
             />
           )}
-        </SidebarHeader>
-        <SidebarContent>
-          <ShellNav
-            groups={settings ? settings.navigation : navigation}
-            label={settings ? labels.settingsNavigation : labels.navigation}
-            labels={labels}
-            renderLink={renderLink}
-          />
-          {!settings && projects?.length ? (
-            <ProjectNav
-              label={labels.projects}
-              projects={projects}
-              renderLink={renderLink}
-            />
-          ) : null}
-        </SidebarContent>
+        </AppShellSidebarHeader>
+        <AppShellSidebarContent>
+          {settings ? (
+            <AppShellNav groups={settings.navigation} level="settings" />
+          ) : (
+            <>
+              <AppShellNav groups={navigation} />
+              {projects?.length ? (
+                <AppShellProjects projects={projects} />
+              ) : null}
+            </>
+          )}
+        </AppShellSidebarContent>
         {settings ? null : (
-          <SidebarFooter>
-            {usage ? <UsageCard usage={usage} /> : null}
-            <UserMenu
-              labels={labels}
+          <AppShellSidebarFooter>
+            {usage ? <AppShellUsage usage={usage} /> : null}
+            <AppShellUserMenu
               onSignOut={onSignOut}
               onThemeChange={onThemeChange}
               theme={theme}
               user={user}
               userActions={userActions}
             />
-          </SidebarFooter>
+          </AppShellSidebarFooter>
         )}
-      </Sidebar>
-      <SidebarInset className="min-h-0 min-w-0">
-        <ShellHeader
-          actions={
-            notifications || actions ? (
-              <>
-                {notifications ? (
-                  <ShellNotifications
-                    labels={labels}
-                    notifications={notifications}
-                    onMarkAllRead={onMarkAllRead}
-                    onNotificationSelect={onNotificationSelect}
-                  />
-                ) : null}
-                {actions}
-              </>
-            ) : undefined
-          }
-          breadcrumbs={breadcrumbs}
-          labels={labels}
-          renderLink={renderLink}
-        />
-        <ShellContent padded={padded} scrollArea={scrollArea}>
+      </AppShellSidebar>
+      <AppShellMain>
+        <AppShellMainHeader breadcrumbs={breadcrumbs}>
+          {notifications || actions ? (
+            <>
+              {notifications ? (
+                <AppShellNotifications
+                  notifications={notifications}
+                  onMarkAllRead={onMarkAllRead}
+                  onNotificationSelect={onNotificationSelect}
+                />
+              ) : null}
+              {actions}
+            </>
+          ) : null}
+        </AppShellMainHeader>
+        <AppShellMainBody padded={padded} scrollArea={scrollArea}>
           {children}
-        </ShellContent>
-      </SidebarInset>
-    </SidebarProvider>
+        </AppShellMainBody>
+      </AppShellMain>
+    </AppShell>
   )
 }

@@ -1,45 +1,44 @@
 'use client'
 
-import { renderAnchor } from '@tc96/primitives/render-anchor'
+import { AppShell } from '@tc96/patterns/app-shell/composition/app-shell/app-shell'
+import { AppShellBackButton } from '@tc96/patterns/app-shell/composition/app-shell-back-button/app-shell-back-button'
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarInset,
-  SidebarProvider,
-  SidebarRail,
-} from '@tc96/primitives/sidebar'
+  AppShellMain,
+  AppShellMainBody,
+  AppShellMainHeader,
+} from '@tc96/patterns/app-shell/composition/app-shell-main/app-shell-main'
+import { AppShellNav } from '@tc96/patterns/app-shell/composition/app-shell-nav/app-shell-nav'
+import {
+  AppShellSidebar,
+  AppShellSidebarContent,
+  AppShellSidebarFooter,
+  AppShellSidebarHeader,
+} from '@tc96/patterns/app-shell/composition/app-shell-sidebar/app-shell-sidebar'
+import { AppShellUserMenu } from '@tc96/patterns/app-shell/composition/app-shell-user-menu/app-shell-user-menu'
+import { AppShellWorkspaceSwitcher } from '@tc96/patterns/app-shell/composition/app-shell-workspace-switcher/app-shell-workspace-switcher'
 import type { ReactElement } from 'react'
-import { resolveShellLabels } from '../shared/labels'
-import { ShellBackButton } from '../shared/shell-back-button'
-import { ShellContent } from '../shared/shell-content'
-import { ShellHeader } from '../shared/shell-header'
-import { ShellNav } from '../shared/shell-nav'
 import type { AppShellBaseProps } from '../shared/types'
-import { UserMenu } from '../shared/user-menu'
-import { WorkspaceSwitcher } from '../shared/workspace-switcher'
 
 export type AppShellCollapsibleSidebarProps = AppShellBaseProps
 
 /**
- * An application shell: a `SidebarProvider` with a `Sidebar` that collapses to an icon rail (workspace switcher, grouped navigation, account menu, `SidebarRail`) beside a `SidebarInset` with the header and the content. Composes COSS sidebar parts and the shared shell pieces. It never routes, fetches or applies a theme: navigation, workspace and theme changes are callbacks.
+ * An application shell whose sidebar collapses to an icon rail, with the workspace switcher, the navigation and the account menu. It only assembles the `app-shell` pattern: navigation, workspace and theme changes are callbacks.
  */
 export function AppShellCollapsibleSidebar({
   actions,
   breadcrumbs,
   children,
   defaultOpen,
-  labels: labelsProp,
+  labels,
   navigation,
   onOpenChange,
   onSignOut,
   onThemeChange,
   onWorkspaceChange,
   open,
-  padded = true,
-  scrollArea = true,
-  renderLink = renderAnchor,
+  padded,
+  renderLink,
+  scrollArea,
   settings,
   theme,
   user,
@@ -47,65 +46,53 @@ export function AppShellCollapsibleSidebar({
   workspaceId,
   workspaces,
 }: Readonly<AppShellCollapsibleSidebarProps>): ReactElement {
-  const labels = resolveShellLabels(labelsProp)
-
   return (
-    <SidebarProvider
-      className="h-svh"
+    <AppShell
       defaultOpen={defaultOpen}
+      labels={labels}
       onOpenChange={onOpenChange}
       open={open}
+      renderLink={renderLink}
     >
-      <Sidebar collapsible="icon">
-        <SidebarHeader>
+      <AppShellSidebar edgeToggle>
+        <AppShellSidebarHeader>
           {settings ? (
-            <ShellBackButton
-              labels={labels}
-              renderLink={renderLink}
-              settings={settings}
-            />
+            <AppShellBackButton settings={settings} />
           ) : (
-            <WorkspaceSwitcher
-              labels={labels}
+            <AppShellWorkspaceSwitcher
               onWorkspaceChange={onWorkspaceChange}
               workspaceId={workspaceId}
               workspaces={workspaces}
             />
           )}
-        </SidebarHeader>
-        <SidebarContent>
-          <ShellNav
-            groups={settings ? settings.navigation : navigation}
-            label={settings ? labels.settingsNavigation : labels.navigation}
-            labels={labels}
-            renderLink={renderLink}
-          />
-        </SidebarContent>
+        </AppShellSidebarHeader>
+        <AppShellSidebarContent>
+          {settings ? (
+            <AppShellNav groups={settings.navigation} level="settings" />
+          ) : (
+            <AppShellNav groups={navigation} />
+          )}
+        </AppShellSidebarContent>
         {settings ? null : (
-          <SidebarFooter>
-            <UserMenu
-              labels={labels}
+          <AppShellSidebarFooter>
+            <AppShellUserMenu
               onSignOut={onSignOut}
               onThemeChange={onThemeChange}
               theme={theme}
               user={user}
               userActions={userActions}
             />
-          </SidebarFooter>
+          </AppShellSidebarFooter>
         )}
-        <SidebarRail />
-      </Sidebar>
-      <SidebarInset className="min-h-0 min-w-0">
-        <ShellHeader
-          actions={actions}
-          breadcrumbs={breadcrumbs}
-          labels={labels}
-          renderLink={renderLink}
-        />
-        <ShellContent padded={padded} scrollArea={scrollArea}>
+      </AppShellSidebar>
+      <AppShellMain>
+        <AppShellMainHeader breadcrumbs={breadcrumbs}>
+          {actions}
+        </AppShellMainHeader>
+        <AppShellMainBody padded={padded} scrollArea={scrollArea}>
           {children}
-        </ShellContent>
-      </SidebarInset>
-    </SidebarProvider>
+        </AppShellMainBody>
+      </AppShellMain>
+    </AppShell>
   )
 }

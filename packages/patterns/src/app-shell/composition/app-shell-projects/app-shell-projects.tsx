@@ -1,6 +1,5 @@
 'use client'
 
-import { ProgressRing } from '@tc96/patterns/widgets/shared/progress-ring'
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -10,36 +9,27 @@ import {
   SidebarMenuItem,
 } from '@tc96/primitives/sidebar'
 import type { ReactElement } from 'react'
-import type { ShellRenderLink } from '../shared/types'
+import { ProgressRing } from '../../../widgets/shared/progress-ring'
+import type { ShellProject } from '../../core'
+import { useAppShellContext } from '../../store/app-shell-context'
 
-export interface ShellProject {
-  active?: boolean
-  href: string
-  progress: number
-  title: string
-}
-
-export interface ProjectNavProps {
-  /** Accessible name of the project list. */
-  label: string
+export interface AppShellProjectsProps {
   /** The projects to list. */
   projects: ShellProject[]
-  /** Renders each project link. */
-  renderLink: ShellRenderLink
 }
 
 /**
- * The list of projects of `AppShellInsetSidebar`, rendered as sidebar menu items through `renderLink`.
+ * A list of projects with their progress, as links of the sidebar.
  */
-export function ProjectNav({
-  label,
+export function AppShellProjects({
   projects,
-  renderLink,
-}: Readonly<ProjectNavProps>): ReactElement {
+}: Readonly<AppShellProjectsProps>): ReactElement {
+  const { labels, renderLink } = useAppShellContext('AppShellProjects')
+
   return (
-    <nav aria-label={label}>
+    <nav aria-label={labels.projects}>
       <SidebarGroup>
-        <SidebarGroupLabel>{label}</SidebarGroupLabel>
+        <SidebarGroupLabel>{labels.projects}</SidebarGroupLabel>
         <SidebarMenu>
           {projects.map((project) => (
             <SidebarMenuItem key={project.href}>

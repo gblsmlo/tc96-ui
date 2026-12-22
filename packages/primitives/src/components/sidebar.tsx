@@ -103,11 +103,8 @@ export function SidebarProvider({
   const setOpen = React.useCallback(
     async (value: boolean | ((value: boolean) => boolean)) => {
       const openState = typeof value === 'function' ? value(open) : value
-      if (setOpenProp) {
-        setOpenProp(openState)
-      } else {
-        _setOpen(openState)
-      }
+      _setOpen(openState)
+      setOpenProp?.(openState)
 
       // This sets the cookie to keep the sidebar state.
       await cookieStore.set({
@@ -425,18 +422,37 @@ export function SidebarSeparator({
   )
 }
 
+const sidebarContentVariants = cva(
+  'flex flex-col gap-2 group-data-[collapsible=icon]:overflow-hidden',
+  {
+    defaultVariants: {
+      align: 'top',
+    },
+    variants: {
+      // A fixed height would cut the start of a menu taller than the sidebar, so only `top` uses it.
+      align: {
+        between: 'min-h-full justify-between',
+        bottom: 'min-h-full justify-end',
+        center: 'min-h-full justify-center',
+        top: 'h-full',
+      },
+    },
+  },
+)
+
 /** The scrollable middle of the sidebar, between the header and the footer. Its groups stack in a column. */
 export function SidebarContent({
+  align,
   className,
   ...props
-}: React.ComponentProps<'div'>): React.ReactElement {
+}: React.ComponentProps<'div'> & {
+  /** Where the groups sit while they are shorter than the space: `top` (the default), `center`, `bottom`, or `between` to push the first to the top and the last to the bottom. */
+  align?: 'top' | 'center' | 'bottom' | 'between'
+}): React.ReactElement {
   return (
     <ScrollArea className="min-h-0 flex-1" fill overscrollContain scrollFade>
       <div
-        className={cn(
-          'flex h-full flex-col gap-2 group-data-[collapsible=icon]:overflow-hidden',
-          className,
-        )}
+        className={cn(sidebarContentVariants({ align }), className)}
         data-sidebar="content"
         data-slot="sidebar-content"
         {...props}

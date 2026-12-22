@@ -4,6 +4,7 @@ import {
   ArrowDownIcon,
   ArrowElbowDownLeftIcon,
   ArrowUpIcon,
+  MagnifyingGlassIcon,
 } from '@phosphor-icons/react'
 import {
   Command,
@@ -20,43 +21,23 @@ import {
   CommandList,
   CommandPanel,
 } from '@tc96/patterns/command/command'
+import { Button } from '@tc96/primitives/button'
 import { Kbd, KbdGroup } from '@tc96/primitives/kbd'
 import {
-  type ReactElement,
-  type ReactNode,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react'
-import type { ShellLabels, ShellNavGroup } from './types'
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from '@tc96/primitives/sidebar'
+import { type ReactElement, useEffect, useMemo, useState } from 'react'
+import {
+  type ShellNavGroup,
+  type ShellRoute,
+  type ShellRouteGroup,
+  toShellRoutes,
+} from '../../core'
+import { useAppShellContext } from '../../store/app-shell-context'
 
-interface ShellRoute {
-  label: string
-  value: string
-}
-
-interface ShellRouteGroup {
-  items: ShellRoute[]
-  value?: string
-}
-
-export function toShellRoutes(groups: ShellNavGroup[]): ShellRouteGroup[] {
-  return groups
-    .map((group) => ({
-      items: group.items.flatMap((item) => [
-        ...(item.href ? [{ label: item.title, value: item.href }] : []),
-        ...(item.items ?? []).map((sub) => ({
-          label: `${item.title} / ${sub.title}`,
-          value: sub.href,
-        })),
-      ]),
-      value: group.label,
-    }))
-    .filter((group) => group.items.length)
-}
-
-/** The keyboard shortcut hint shown on the search button. */
-export function ShellSearchShortcut(): ReactElement {
+function SearchShortcut(): ReactElement {
   return (
     <KbdGroup>
       <Kbd>⌘</Kbd>
@@ -65,29 +46,25 @@ export function ShellSearchShortcut(): ReactElement {
   )
 }
 
-export interface ShellSearchProps {
-  /** Content of the trigger button. */
-  children: ReactNode
+export interface AppShellSearchProps {
   /** The navigation groups whose items become the search results. */
   groups: ShellNavGroup[]
-  /** The texts of the shell. */
-  labels: ShellLabels
   /** Called with the href of the page picked. */
   onNavigate?: (href: string) => void
-  /** The element that opens the dialog, rendered as the dialog trigger. */
-  trigger: ReactElement
+  /** Where the button sits: a menu item of the sidebar, or a button of the main header. Defaults to `sidebar`. */
+  placement?: 'sidebar' | 'header'
 }
 
 /**
- * A command dialog that searches the navigation items and navigates to the picked one; it also opens on the keyboard shortcut.
+ * The search button and its command dialog over the navigation items; it also opens on the keyboard shortcut.
  */
-export function ShellSearch({
-  children,
+export function AppShellSearch({
   groups,
-  labels,
   onNavigate,
-  trigger,
-}: Readonly<ShellSearchProps>): ReactElement {
+  placement = 'sidebar',
+}: Readonly<AppShellSearchProps>): ReactElement {
+  const { labels } = useAppShellContext('AppShellSearch')
+  const inSidebar = placement === 'sidebar'
   const [open, setOpen] = useState(false)
   const routes = useMemo(() => toShellRoutes(groups), [groups])
 
@@ -102,9 +79,31 @@ export function ShellSearch({
     return () => document.removeEventListener('keydown', toggle)
   }, [])
 
-  return (
+  const dialog = (
     <CommandDialog onOpenChange={setOpen} open={open}>
-      <CommandDialogTrigger render={trigger}>{children}</CommandDialogTrigger>
+      <CommandDialogTrigger
+        render={
+          inSidebar ? (
+            <SidebarMenuButton tooltip={labels.search} variant="outline" />
+          ) : (
+            <Button size="sm" variant="outline" />
+          )
+        }
+      >
+        <MagnifyingGlassIcon aria-hidden="true" />
+        <span className={inSidebar ? undefined : 'max-sm:sr-only'}>
+          {labels.search}
+        </span>
+        <span
+          className={
+            inSidebar
+              ? 'ms-auto group-data-[collapsible=icon]:hidden'
+              : 'max-sm:hidden'
+          }
+        >
+          <SearchShortcut />
+        </span>
+      </CommandDialogTrigger>
       <CommandDialogPopup aria-label={labels.search}>
         <Command items={routes}>
           <CommandInput
@@ -166,5 +165,12 @@ export function ShellSearch({
         </Command>
       </CommandDialogPopup>
     </CommandDialog>
+  )
+  if (!inSidebar) return dialog
+
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>{dialog}</SidebarMenuItem>
+    </SidebarMenu>
   )
 }

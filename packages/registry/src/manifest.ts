@@ -30,6 +30,7 @@ export const patternNames = [
   'list',
   'charts',
   'page',
+  'app-shell',
 ] as const
 export type PatternName = (typeof patternNames)[number]
 /** Folder under packages/patterns/src, kept as the path in the consumer. */
@@ -62,6 +63,7 @@ export const patternSources: Record<PatternName, string> = {
   'chat-conversation': 'chat/conversation',
   list: 'list',
   page: 'page',
+  'app-shell': 'app-shell',
 }
 export const blockNames = [
   'app-shell-collapsible-sidebar',
