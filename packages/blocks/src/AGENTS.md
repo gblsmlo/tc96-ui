@@ -94,7 +94,7 @@ The screens that only live in Storybook stay in `apps/storybook/src/templates/` 
 | `application/flow/flow-4/` | `Flow4` only: a read-only vertical tree of cards (kind, title, owner initials, `Progress`) laid out by `tidyTree` from `flow/canvas/core`, with the connecting lines as an SVG; it does not mount `FlowCanvas`, because the canvas node has no progress bar; owns `labels.ts`, `types.ts` and `flow-4-skeleton.tsx`, imports nothing from `flow/shared/` |
 | `ai-agents/ai-chat/ai-chat-{n}/` | one AI chat page each, after the ReUI AI Chat blocks: 1 copilot shell (thread switcher with Fixadas and Recentes, context window `Meter`, transcript on `ChatConversation` with answers carrying reasoning, a code figure, sources and the answer actions, starter view on `Tabs`, composer on the COSS `Composer` with chips, attach menu, web search, extended thinking, model menu and voice); owns `labels.ts`, `types.ts` and `ai-chat-1-skeleton.tsx`; the group has no `shared/` yet |
 
-Import direction: a block folder → its group's `shared/`, its category's `shared/` (`data/shared/`) and its own files; inside `flow-2/`, `compositions/` → `partials/` → `shared/`, and a partial never imports another partial; `shared/` → `@tc96/ui`, `@tc96/core/helpers/*`, never a block folder (`BLOCK-03`, `BLOCK-19`). This is checked in review. Patterns come by file path (`@tc96/patterns/widgets/shared/progress-ring`), never through the `@tc96/patterns` barrel, so the item ships only that file.
+Import direction: a block folder → its group's `shared/`, its category's `shared/` (`data/shared/`) and its own files; inside `flow-2/`, `compositions/` → `partials/` → `shared/`, and a partial never imports another partial; `shared/` → `@tc96/ui`, `@tc96/core/helpers/*`, never a block folder (`BLOCK-03`, `BLOCK-19`). `bun run blocks:check` enforces it. Patterns come by file path (`@tc96/patterns/widgets/shared/progress-ring`), never through the `@tc96/patterns` barrel, so the item ships only that file.
 
 ## Dependents
 
@@ -224,7 +224,7 @@ Mistakes already made in this package; each line says what to do instead.
 ```bash
 bun fmt --check packages/blocks/src apps/storybook/src/blocks apps/storybook/src/templates && bun lint --no-script packages/blocks/src apps/storybook/src/blocks apps/storybook/src/templates
 bun run typecheck && bun run storybook:typecheck
-bun run lint && bun run public-api:check
+bun run lint && bun run blocks:check && bun run public-api:check
 bun test --isolate packages/registry/src
 cd apps/storybook && bunx vitest run --project=storybook --maxWorkers=2 src/blocks src/templates
 bun run test:consumer:registry

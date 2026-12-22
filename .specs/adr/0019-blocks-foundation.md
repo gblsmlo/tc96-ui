@@ -59,9 +59,9 @@ A migração está em [`.specs/blocks-foundation/plan.md`](../blocks-foundation/
 
 | Invariante | Tipo | Como verificar |
 | --- | --- | --- |
-| Componente, item, pasta e story de um block têm o mesmo nome, com número | static (proposed) | `bun run blocks:check`, criado na fase 2 do plano |
-| Nenhum block importa outro | static (proposed) | `bun run blocks:check` |
-| A lista de exceções só diminui | static (proposed) | `scripts/block-exceptions.json`, lido por `blocks:check` |
+| Componente, item, pasta e story de um block têm o mesmo nome, com número | static | `bun run blocks:check` |
+| Nenhum block importa outro | static | `bun run blocks:check` |
+| Uma exceção que deixou de ser necessária sai da lista | static | `bun run blocks:check`, com `scripts/block-exceptions.json` |
 | O CLI recusa um nome antigo e mostra o novo | unit (proposed) | `bun run test:registry`, na fase 4 |
 
 ## Open questions

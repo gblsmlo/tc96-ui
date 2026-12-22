@@ -36,7 +36,7 @@ Facts that complete the direction (`bunfig.toml`):
 
 Where a file lives is an architecture decision; no script checks these:
 
-- What a block may import: `BLOCK-03`, `BLOCK-04` and `BLOCK-19` ([docs/foundations/blocks.md](docs/foundations/blocks.md)).
+- A block holds no copy of a pattern or a primitive: `BLOCK-04` ([docs/foundations/blocks.md](docs/foundations/blocks.md)).
 - UI does not live under a `components/ui/` folder of `packages/patterns`; primitives live in `packages/primitives/src/components`.
 - An import of a primitive names a module of `packages/primitives/ui.manifest.json`.
 
@@ -61,6 +61,7 @@ Consumers sit above the layers and are never imported by them:
 | Status, priority, property labels and icons come from the vocabulary | `scripts/check-vocabulary.ts`, `scripts/vocabulary-exceptions.json` | `bun run vocabulary:check` |
 | Dates are formatted only by `formatDate` of `@tc96/core/helpers/date` | `scripts/check-dates.ts`, `scripts/date-exceptions.json` | `bun run dates:check` |
 | A data domain block is a React-free definition, a parts map and a thin component that mounts `Collection` | `scripts/check-domains.ts`, `scripts/domain-exceptions.json` | `bun run domains:check` |
+| The name, number, folder, story, graph and imports of a block follow `BLOCK-*` | `scripts/check-blocks.ts`, `scripts/block-exceptions.json` | `bun run blocks:check` |
 | Agent skills name no Storybook, need no checkout, link to existing files and have valid frontmatter | `scripts/check-skills.ts` | `bun run skills:check` |
 | The generated theme CSS of `apps/example` matches the presets | `packages/themes/scripts/build-themes.ts --check` | `bun run themes:check` |
 | Public exports of the patterns and blocks, and the export keys of `@tc96/ui`, do not shrink against the recorded baselines | `scripts/verify-public-api.ts`, `docs/architecture/public-api-exports.json`, `docs/architecture/ui-package-exports.json` | `bun run public-api:check` |
@@ -74,14 +75,14 @@ Consumers sit above the layers and are never imported by them:
 
 Where each runs:
 
-- Pre-push hook: `bun run ci:static` (`lefthook.yml` extends `node_modules/@tc96/ci-kit/hooks/lefthook.yml`). It runs `ui-registry:check`, `vocabulary:check`, `dates:check`, `domains:check`, `skills:check`, `themes:check`, `core:check` and `typecheck`. The `ci:affected` step only echoes a skip message.
+- Pre-push hook: `bun run ci:static` (`lefthook.yml` extends `node_modules/@tc96/ci-kit/hooks/lefthook.yml`). It runs `ui-registry:check`, `vocabulary:check`, `dates:check`, `domains:check`, `blocks:check`, `skills:check`, `themes:check`, `core:check` and `typecheck`. The `ci:affected` step only echoes a skip message.
 - Pre-commit hook: `bun run ci:staged`, which formats and lints the staged files.
 - `.github/workflows/tooling.yml`, job `static`, on every pull request: `ui-registry:check`, `core:check`, `typecheck`, `format:check`, `lint:ci`, `storybook:typecheck`, `storybook:lint`, `build`, `ui:build` and `public-api:check`. Job `package`: `test:consumer:package` and `ui:pack:check`.
 - `.github/workflows/tooling.yml`, job `release`, on a `chore/release-*` branch or by hand: `build`, `test:consumer:registry`, `test:consumer:ssr`, `bench:views` and `pack:check`.
 - `.github/workflows/unit.yml`, every pull request: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks` and `test:registry`. `test:themes` is not in it.
 - `.github/workflows/storybook.yml`: the story tests and the Storybook and docs builds, only on a `chore/release-*` branch or by hand.
 - `.github/workflows/publish-ui.yml` and `publish.yml`: the publish gates (`test:consumer:package`, `ui:pack:check`, `public-api:check`; `typecheck`, `test`, `pack:check`).
-- `vocabulary:check`, `dates:check`, `domains:check`, `skills:check` and `themes:check` run in the pre-push hook and in `bun run check`, and in no workflow.
+- `vocabulary:check`, `dates:check`, `domains:check`, `blocks:check`, `skills:check` and `themes:check` run in the pre-push hook and in `bun run check`, and in no workflow.
 
 ## Decisions in force
 

@@ -23,10 +23,32 @@ function storyId(title: string, exportName: string) {
   return `${kind}--${sanitize(startCase(exportName))}`
 }
 
-/** The id and export name of every story of a stories file, read statically. */
-function readStoryEntries(
-  source: string,
-): { id: string; exportName: string }[] {
+interface StoryEntry {
+  exportName: string
+  /** The `name` the sidebar shows, or the export name without one. */
+  name: string
+  title: string
+}
+
+function declaredName(initializer: ts.Expression | undefined) {
+  const value =
+    initializer && ts.isCallExpression(initializer)
+      ? initializer.arguments[0]
+      : initializer
+  if (!value || !ts.isObjectLiteralExpression(value)) return undefined
+  for (const property of value.properties)
+    if (
+      ts.isPropertyAssignment(property) &&
+      ts.isIdentifier(property.name) &&
+      property.name.text === 'name' &&
+      ts.isStringLiteralLike(property.initializer)
+    )
+      return property.initializer.text
+  return undefined
+}
+
+/** Every story of a stories file, read statically. */
+function readStoryEntries(source: string): (StoryEntry & { id: string })[] {
   const sourceFile = parseTsx(source)
   const { declarations, meta: statement } = indexStatements(sourceFile)
   const meta = statement && metaObjectOf(statement, declarations)
@@ -47,7 +69,7 @@ function readStoryEntries(
     return []
   const title = titleProperty.initializer.text
 
-  const ids: { id: string; exportName: string }[] = []
+  const ids: (StoryEntry & { id: string })[] = []
   for (const statement of sourceFile.statements) {
     if (
       ts.isVariableStatement(statement) &&
@@ -60,6 +82,9 @@ function readStoryEntries(
           ids.push({
             id: storyId(title, declaration.name.text),
             exportName: declaration.name.text,
+            name:
+              declaredName(declaration.initializer) ?? declaration.name.text,
+            title,
           })
     if (
       ts.isFunctionDeclaration(statement) &&
@@ -74,6 +99,8 @@ function readStoryEntries(
       ids.push({
         id: storyId(title, statement.name.text),
         exportName: statement.name.text,
+        name: statement.name.text,
+        title,
       })
   }
   return ids
@@ -88,20 +115,17 @@ const storyFiles = (directory: string): string[] =>
       })
     : []
 
-const indexes = new Map<
-  string,
-  Map<string, { exportName: string; file: string }>
->()
+export type IndexedStory = StoryEntry & { file: string }
 
-function storyIndex(directory: string) {
+const indexes = new Map<string, Map<string, IndexedStory>>()
+
+export function storyIndex(directory: string) {
   const cached = indexes.get(directory)
   if (cached) return cached
-  const index = new Map<string, { exportName: string; file: string }>()
+  const index = new Map<string, IndexedStory>()
   for (const file of storyFiles(directory))
-    for (const { id, exportName } of readStoryEntries(
-      readFileSync(file, 'utf8'),
-    ))
-      index.set(id, { exportName, file })
+    for (const { id, ...story } of readStoryEntries(readFileSync(file, 'utf8')))
+      index.set(id, { ...story, file })
   indexes.set(directory, index)
   return index
 }

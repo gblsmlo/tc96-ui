@@ -1,6 +1,6 @@
 # Foundation de blocks: plano
 
-- **Status:** aprovado pelo dono em 2026-12-22; fase 1 em andamento
+- **Status:** aprovado pelo dono em 2026-12-22; fase 1 no PR #956, fase 2 em andamento
 - **Date:** 2026-12-22
 - **Origin:** pedido do dono em 2026-12-22: criar uma base sólida e documentada para blocks, seguida com rigidez, com o nome no modelo `Tasks1` e `Tasks2`; as decisões e skills anteriores não contam
 - **Regras:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), decididas no [ADR 0019](../adr/0019-blocks-foundation.md)
@@ -60,7 +60,9 @@ O registry tem 175 itens: 137 ficam com o nome que têm, 27 mudam, 10 saem e 1 (
 | Block | Muda |
 | --- | --- |
 | `login-1`, `otp-1`, `signup-1`, `reset-password-1`, `forgot-password-1` | o tipo de props ganha o número: `LoginProps` vira `Login1Props` |
-| `inbox-1`, `calendar-1` | a definição ganha o número (`inboxDefinition` vira `inbox1Definition`) e o block entra na pasta da entidade |
+| `inbox-1`, `calendar-1` | a definição ganha o número: `inboxDefinition` vira `inbox1Definition` |
+| `inbox-1`, `calendar-1`, os 22 de Auth, `record-dialog-calendar-1` e `record-dialog-finance-1` a `-7` | o block entra na pasta da entidade: `auth/login-1` vira `auth/login/login-1`. O caminho instalado no consumidor muda junto |
+| `flow-2`, `calendar-1` | o arquivo principal passa a ficar na pasta do block, com o nome dele |
 
 ### Sair do catálogo: 10 itens
 
@@ -80,7 +82,7 @@ Um pull request por fase; na fase 4, um por entidade.
 | Fase | Entrega | Depende de | Passa quando |
 | --- | --- | --- | --- |
 | 1. Base | Foundation em vigor, com linha em `docs/foundations/README.md`, `docs/README.md` e `docs/index.md`; ADR novo que substitui o 0009 e o que o 0013 diz sobre nomes; `docs/BLOCKS.md` com o prefixo de cada grupo e as exceções; `packages/blocks/src/AGENTS.md` aponta para as regras em vez de repeti-las | aprovação | toda regra `BLOCK-*` tem um texto só no repositório |
-| 2. Checagem | `bun run blocks:check`, dentro de `ci:static`: componente, item, pasta, story e grafo com o mesmo nome; número presente; nenhum block importando outro; nenhuma prop `context`. O que hoje reprova entra em `scripts/block-exceptions.json`, com a fase que o remove | 1 | um block novo fora da regra reprova; a lista de exceções só diminui |
+| 2. Checagem | `bun run blocks:check`, dentro de `ci:static`: componente, item, pasta, story e grafo com o mesmo nome; número presente; nenhum block importando outro; nenhuma prop `context`; `shared` de um grupo só. O que hoje reprova entra em `scripts/block-exceptions.json`, com a fase que o remove | 1 | um block novo fora da regra reprova; uma exceção que não é mais necessária também reprova |
 | 3. Molduras | Os dez itens saem do registry, da API pública, dos guias e dos testes que os usam como exemplo; o código vai para os templates do Storybook | 2 | `test:registry` e `storybook:typecheck` passam; `tc96 add app-shell-inset-sidebar` é recusado |
 | 4. Nomes | Primeiro as 21 trocas de nome, com a recusa que diz o nome novo, e os nomes internos; depois as separações, na ordem `tasks`, `finance`, `crm`, `revenue`, `support`, `legal` | 3 | `test:blocks`, `test:registry` e `test:consumer:registry` passam; a exceção de cada item some |
 | 5. Stories | Uma página por entidade, com uma story visível por block, como em `Blocks/Data/Tasks`; hoje Card, Dashboard, List e outros têm uma página por block | 4 | restam só as exceções com issue aberta |
@@ -93,7 +95,7 @@ Um pull request por fase; na fase 4, um por entidade.
 - **Quebra.** `tc96 add` com nome antigo passa a falhar. A recusa mostra o nome novo.
 - **API pública.** 27 itens mudam em `public-api-exports.json`; os exports de `@tc96/ui` não mudam.
 - **Skills atuais.** `block-write` cita `blocks/data/tasks` e diz que o block nunca é editado, contra `BLOCK-16`. Até as skills novas, `docs/BLOCKS.md` registra que a foundation vale sobre elas.
-- **Diálogo jurídico.** `LegalRecordDialog` tem uma prop `kind` (`lawsuit` ou `matter`). A fase 4 confere se são dois casos de uso; se forem, viram `record-dialog-legal-1` e `-2` (`BLOCK-11`).
+- **Diálogo jurídico.** `LegalRecordDialog` tem uma prop `kind` (`lawsuit` ou `matter`). A checagem achou também uma prop `context`. A fase 4 confere se são dois casos de uso; se forem, viram `record-dialog-legal-1` e `-2` (`BLOCK-11`).
 - **Outras sessões.** Há três worktrees abertos neste repositório. A fase 4 move muitas pastas e precisa começar com eles integrados.
 
 - **Schemas de dois grupos.** Record Group e Record Preview usam os schemas de `application/shared/record-group/`, contra `BLOCK-19`. A fase 4 decide se cada grupo ganha a sua cópia ou se a regra muda.
