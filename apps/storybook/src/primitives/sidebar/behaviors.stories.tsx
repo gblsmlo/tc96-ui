@@ -150,13 +150,12 @@ export const ShowsTooltipWhenCollapsedToIcons = meta.story({
   },
 })
 
-export const KeepsTooltipHiddenWhileExpanded = meta.story({
+export const OpensNoTooltipWhileExpanded = meta.story({
   args: { collapsible: 'icon' },
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Home' })).toHaveFocus()
-    const tooltip = await screen.findByText('Open Home')
-    await expect(tooltip.closest('[hidden]')).not.toBeNull()
+    await expect(screen.queryByText('Open Home')).toBeNull()
   },
 })
 
@@ -357,5 +356,18 @@ export const ClosesSheetOnCtrlBOnPhone = meta.story({
     await userEvent.keyboard('{Control>}b{/Control}')
     await waitFor(() => expect(sheet).not.toBeInTheDocument())
     await expect(sheet).not.toBeInTheDocument()
+  },
+})
+
+export const ClosesSheetOnFirstEscapeOnPhone = meta.story({
+  globals: phone,
+  play: async ({ userEvent }) => {
+    await userEvent.keyboard('{Control>}b{/Control}')
+    const sheet = await screen.findByRole('dialog')
+    await waitFor(() =>
+      expect(within(sheet).getByRole('button', { name: 'Home' })).toHaveFocus(),
+    )
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(sheet).not.toBeInTheDocument())
   },
 })
