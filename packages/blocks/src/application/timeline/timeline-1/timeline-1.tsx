@@ -57,7 +57,7 @@ export function Timeline1({
               key={event.id}
               last={index === events.length - 1}
               marker={
-                <Avatar className="size-8">
+                <Avatar>
                   {event.avatarSrc ? (
                     <AvatarImage alt="" src={event.avatarSrc} />
                   ) : null}

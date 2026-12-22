@@ -130,7 +130,7 @@ export function ContactDetailTemplate({
 
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
-            <Avatar className="[--avatar-size:--spacing(10)]">
+            <Avatar size="lg">
               <AvatarFallback>{getInitials(contact.name)}</AvatarFallback>
             </Avatar>
             <div className="grid min-w-0 gap-0.5">

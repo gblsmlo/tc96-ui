@@ -121,7 +121,7 @@ export function RevenueRegionsOwnerCell({ record }: RevenueRegionsCellProps) {
   const { owner } = record
   return (
     <span className="flex min-w-0 items-center gap-2">
-      <Avatar className="[--avatar-size:--spacing(6)]">
+      <Avatar size="sm">
         {owner.imageUrl ? <AvatarImage alt="" src={owner.imageUrl} /> : null}
         <AvatarFallback>{getInitials(owner.label)}</AvatarFallback>
       </Avatar>

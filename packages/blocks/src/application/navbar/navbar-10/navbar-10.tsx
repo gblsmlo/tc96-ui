@@ -178,12 +178,12 @@ export function Navbar10({
               render={
                 <Button
                   aria-label={labels.account}
-                  size="icon-sm"
+                  size="icon"
                   variant="ghost"
                 />
               }
             >
-              <Avatar className="size-7">
+              <Avatar>
                 {user.image ? <AvatarImage alt="" src={user.image} /> : null}
                 <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
               </Avatar>

@@ -34,7 +34,7 @@ function Face({ entry }: Readonly<{ entry: PresenceEntry }>): ReactElement {
         palette.ring,
       )}
     >
-      <Avatar className="[--avatar-size:--spacing(7)]">
+      <Avatar>
         <AvatarFallback>{getInitials(entry.name)}</AvatarFallback>
       </Avatar>
       <span

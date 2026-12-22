@@ -15,7 +15,7 @@ export function AiChat1Skeleton({
     >
       <Skeleton className="ms-auto h-10 w-2/5 rounded-2xl" />
       <div className="flex gap-3">
-        <Skeleton className="size-7 shrink-0 rounded-full" />
+        <Skeleton className="size-8 shrink-0 rounded-full" />
         <div className="flex flex-1 flex-col gap-2">
           <Skeleton className="h-4 w-1/4" />
           <Skeleton className="h-4 w-full" />

@@ -179,8 +179,8 @@ export function Flow4({
                         {node.owner ? (
                           <Avatar
                             aria-label={labels.owner(node.owner)}
-                            className="[--avatar-size:--spacing(6)]"
                             role="img"
+                            size="sm"
                           >
                             <AvatarFallback>
                               {getInitials(node.owner)}

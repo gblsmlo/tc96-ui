@@ -89,11 +89,7 @@ export function Navbar5({
       </Breadcrumb>
       <div className="flex shrink-0 items-center gap-3">
         {people.length > 0 ? (
-          <AvatarGroup
-            aria-label={labels.people}
-            className="[--avatar-size:--spacing(7)]"
-            role="group"
-          >
+          <AvatarGroup aria-label={labels.people} role="group">
             {shown.map((person) => (
               <Avatar
                 aria-label={person.name}

@@ -14,7 +14,7 @@ export function Card7Skeleton({
       <Card>
         <CardPanel className="grid gap-5 p-5">
           <div className="flex items-start gap-4">
-            <Skeleton className="size-20 rounded-full" />
+            <Skeleton className="size-12 rounded-full" />
             <div className="flex flex-1 flex-col gap-2">
               <Skeleton className="h-5 w-32" />
               <Skeleton className="h-5 w-36" />
