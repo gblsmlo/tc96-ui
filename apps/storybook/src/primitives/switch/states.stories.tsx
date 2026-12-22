@@ -19,3 +19,6 @@ export const Disabled = meta.story({ args: { disabled: true } })
 
 /** The setting is fixed; the user can focus it but not change it. */
 export const ReadOnly = meta.story({ args: { readOnly: true } })
+
+/** The choice was rejected; the user changes it. */
+export const Invalid = meta.story({ args: { 'aria-invalid': true } })
