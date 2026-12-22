@@ -13,7 +13,7 @@ import {
   ListRowTrailing,
 } from '@tc96/patterns/list-view/components/list-row'
 import { IconLabelProperty } from '@tc96/patterns/properties/display/icon-label/icon-label-property'
-import { DataCollectionKanbanCard } from '../shared/collection/data-collection-record-parts'
+import { DataCollectionKanbanCard } from '../../shared/collection/data-collection-record-parts'
 import { type TasksCellProps, TasksCompleteToggle } from './tasks-cells'
 import type { tasksDefinition } from './tasks-definition'
 import type { TasksPartsOptions } from './types'

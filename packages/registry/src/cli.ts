@@ -24,6 +24,7 @@ import {
   type RegistryItem,
   selectItems,
   uiPackage,
+  unknownBlockMessage,
   webEntry,
 } from './manifest'
 import { promptConfig, renderPrompt } from './prompt'
@@ -315,7 +316,7 @@ async function blockPrompts(
   for (const name of names) {
     const item = published.get(name)
     if (item) throw new Error(publishedMessage(item))
-    if (!isBlock(name)) throw new Error(`Unknown block: ${name}`)
+    if (!isBlock(name)) throw new Error(unknownBlockMessage(name))
   }
   const { config, source } = await promptConfig(cwd, true)
   const prompts = await Promise.all(

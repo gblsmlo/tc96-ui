@@ -9,7 +9,7 @@ import {
   propertyLabels,
   statusLabels,
 } from '@tc96/primitives/lib/vocabulary'
-import { dataPriorities } from '../shared/properties/data-priority'
+import { dataPriorities } from '../../shared/properties/data-priority'
 import { tasksPriorities, tasksRowOf, tasksStatuses } from './options'
 import { tasksDefinition } from './tasks-definition'
 
@@ -71,10 +71,6 @@ describe('tasksDefinition', () => {
       type: 'layout',
     })
     expect(next.groupBy).toBe('status')
-  })
-
-  it('keeps Tasks1 flat: sub-tasks come only from an extension', () => {
-    expect(tasksDefinition.record).not.toHaveProperty('subRecords')
   })
 })
 

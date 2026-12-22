@@ -1,10 +1,10 @@
 {
-  "block": "data/tasks",
+  "block": "data/tasks/tasks-1",
   "domains": ["saas"],
   "nodes": [
     {
-      "id": "Tasks",
-      "from": "@tc96/blocks/data/tasks"
+      "id": "Tasks1",
+      "from": "@tc96/blocks/data/tasks/tasks-1"
     },
     {
       "id": "Collection",
@@ -33,37 +33,37 @@
   ],
   "edges": [
     {
-      "parent": "Tasks",
+      "parent": "Tasks1",
       "child": "Collection",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Tasks",
+      "parent": "Tasks1",
       "child": "ListRow",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Tasks",
+      "parent": "Tasks1",
       "child": "DateProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Tasks",
+      "parent": "Tasks1",
       "child": "PeopleProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Tasks",
+      "parent": "Tasks1",
       "child": "SelectProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Tasks",
+      "parent": "Tasks1",
       "child": "TagsProperty",
       "slot": "children",
       "cardinality": "many"

@@ -18,6 +18,7 @@ import {
   rewriteRepoSpecifier,
   selectItems,
   validateConfig,
+  replacedItems,
 } from './manifest'
 
 const config: InstallConfig = {
@@ -65,7 +66,7 @@ test('selects blocks once, each with its companions', () => {
     'login-1',
   ])
   expect(selectItems(['legal'])).toEqual(['legal', 'record-dialog-legal'])
-  expect(selectItems(['tasks'])).toEqual(['tasks', 'record-dialog-task-1'])
+  expect(selectItems(['tasks-1'])).toEqual(['tasks-1', 'record-dialog-task-1'])
   expect(selectItems(['record-dialog-legal', 'legal'])).toEqual([
     'record-dialog-legal',
     'legal',
@@ -88,6 +89,16 @@ test('names only blocks as companions', () => {
     expect(isBlock(item)).toBe(true)
     for (const companion of companions ?? [])
       expect(isBlock(companion)).toBe(true)
+  }
+})
+test('answers a replaced name with the blocks that took its place', () => {
+  expect(() => selectItems(['tasks'])).toThrow(
+    'tasks was replaced by tasks-1, tasks-2. Install with: tc96 add <name>',
+  )
+  for (const [name, blocks] of Object.entries(replacedItems)) {
+    expect(isBlock(name)).toBe(false)
+    expect(blocks.length).toBeGreaterThan(0)
+    for (const block of blocks) expect(isBlock(block)).toBe(true)
   }
 })
 test('selects no pattern and no unknown item', () => {
@@ -285,12 +296,22 @@ test('builds login-1 with its auth shared files and the form parts from @tc96/ui
   expect(block.prompt?.kind).toBe('block')
 })
 
-test('builds the tasks item with its contract at the group path and no pattern file', () => {
-  const paths = built('tasks').files.map((file) => file.path)
-  expect(paths).toContain('blocks/data/tasks/index.ts')
-  expect(paths).toContain('blocks/data/tasks/tasks-definition.ts')
-  expect(paths).toContain('blocks/data/tasks/types.ts')
-  expect(paths.some((path) => path.startsWith('patterns/'))).toBe(false)
+test('builds each tasks item with its own folder, the shared one and no pattern file', () => {
+  for (const [item, other] of [
+    ['tasks-1', 'tasks-2'],
+    ['tasks-2', 'tasks-1'],
+  ]) {
+    const paths = built(item).files.map((file) => file.path)
+    expect(paths).toContain(`blocks/data/tasks/${item}/index.ts`)
+    expect(paths).toContain(`blocks/data/tasks/${item}/${item}-definition.ts`)
+    expect(paths).toContain('blocks/data/tasks/shared/types.ts')
+    expect(
+      paths.some(
+        (path) =>
+          path.startsWith('patterns/') || path.includes(`/tasks/${other}/`),
+      ),
+    ).toBe(false)
+  }
 })
 
 test('lists every pattern and ui item as published, and emits no installable item for them', () => {

@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  Tasks,
-  type TasksProps,
+  Tasks1,
+  type Tasks1Props,
   type TasksTask,
-  tasksDefinition,
-  tasksParts,
+  tasks1Definition,
+  tasks1Parts,
   tasksPriorities,
-} from '@tc96/blocks/data/tasks'
+} from '@tc96/blocks/data/tasks/tasks-1'
+import { tasks2Definition } from '@tc96/blocks/data/tasks/tasks-2'
 import { extendCollection } from '@tc96/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -25,7 +26,7 @@ import {
   tags,
   tasksByDue,
 } from './fixtures/tasks.ts'
-import { TasksScreen } from './fixtures/tasks-screen.tsx'
+import { Tasks1Screen, Tasks2Screen } from './fixtures/tasks-screen.tsx'
 import {
   tasks2,
   tasks2Kinds,
@@ -46,7 +47,7 @@ const priorityRank = (task: TasksTask) =>
 const tableArgs = {
   defaultState: { groupBy: 'priority', layout: 'datatable' },
   records: [...firstPage].sort((a, b) => priorityRank(a) - priorityRank(b)),
-} satisfies Partial<TasksProps>
+} satisfies Partial<Tasks1Props>
 
 const openDisplayMenu = async (
   canvasElement: HTMLElement,
@@ -79,7 +80,7 @@ const meta = {
     tags,
     total: tasksByDue.length,
   },
-  component: metaComponent<TasksProps>(Tasks),
+  component: metaComponent<Tasks1Props>(Tasks1),
   decorators: [
     (Story) => (
       <div className="h-[calc(100dvh-2rem)]">
@@ -90,39 +91,19 @@ const meta = {
   parameters: {
     docs: {
       usage: `
-import { Tasks, tasksDefinition } from '@tc96/blocks/data/tasks'
+import { Tasks1, tasks1Definition } from '@tc96/blocks/data/tasks/tasks-1'
 import { extendCollection } from '@tc96/patterns/collection/index'
 
-const view = extendCollection(tasksDefinition, {
+const definition = extendCollection(tasks1Definition, {
   remove: { layouts: ['kanban'] },
-  change: {
-    create: { options: ['task'] },
-    texts: { title: 'Minhas tarefas' },
-  },
-})
-
-// Tasks2: the same block with sub-tasks. A task lists them in \`subtasks\`;
-// checking one in "Ver subtarefas" reaches onAction as an edit of \`status\`.
-// Its selection bar also offers "Criar subtarefa" for a single selected task.
-const withSubtasks = extendCollection(tasksDefinition, {
-  change: { create: { options: ['task'] } },
-  add: {
-    subRecords: {
-      field: 'subtasks',
-      hideable: true,
-      completed: 'completed',
-      create: {
-        fields: [{ id: 'status' }, { id: 'priority' }, { id: 'assignees' }],
-      },
-    },
-  },
+  change: { texts: { title: 'Minhas tarefas' } },
 })
 
 export function TasksScreen({ records, people, kinds, tags, state, onStateChange, onAction }) {
   return (
-    <Tasks
+    <Tasks1
       catalogs={{ kinds, people }}
-      definition={view}
+      definition={definition}
       onAction={onAction}
       onStateChange={onStateChange}
       records={records}
@@ -131,61 +112,44 @@ export function TasksScreen({ records, people, kinds, tags, state, onStateChange
     />
   )
 }
+
+// Tasks2 takes the same props. A task lists its sub-tasks in \`subtasks\`, and
+// checking a task or a sub-task reaches onAction as an edit of \`status\`.
 `,
     },
     layout: 'padded',
   },
-  render: (args) => <Tasks {...args} />,
+  render: (args) => <Tasks1 {...args} />,
   title: 'Blocks/Data/Tasks',
-} satisfies Meta<TasksProps>
+} satisfies Meta<Tasks1Props>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-const tasks1Definition = extendCollection(tasksDefinition, {
-  change: { create: { options: ['task'] } },
-})
-
 export const Default: Story = {
   args: { records: tasksByDue },
   name: 'Tasks1',
-  render: (args) => <TasksScreen {...args} definition={tasks1Definition} />,
+  render: (args) => <Tasks1Screen {...args} />,
 }
-
-const tasks2Definition = extendCollection(tasksDefinition, {
-  change: { create: { options: ['task'] } },
-  add: {
-    subRecords: {
-      field: 'subtasks',
-      hideable: true,
-      completed: 'completed',
-      create: {
-        fields: [{ id: 'status' }, { id: 'priority' }, { id: 'assignees' }],
-      },
-    },
-  },
-})
 
 const [firstTree] = tasks2.filter((task) => task.subtasks?.length)
 
 export const Tasks2: Story = {
   args: {
     catalogs: { kinds: tasks2Kinds, people: tasks2People },
-    completable: true,
     defaultState: { groupBy: null, layout: 'datatable' },
     records: tasks2,
     savedViews: [],
     tags: tasks2Tags,
   },
   render: (args) => (
-    <TasksScreen
+    <Tasks2Screen
       {...args}
       defaultState={{
         ...args.defaultState,
         expandedIds: firstTree ? [firstTree.id] : [],
       }}
-      definition={tasks2Definition}
     />
   ),
 }
@@ -193,7 +157,7 @@ export const Tasks2: Story = {
 const tasks2Args = Tasks2.args
 
 const renderTasks2 = (args: Parameters<NonNullable<Story['render']>>[0]) => (
-  <TasksScreen {...args} definition={tasks2Definition} />
+  <Tasks2Screen {...args} />
 )
 
 const treeTitle = firstTree?.title ?? ''
@@ -223,7 +187,7 @@ const rowOf = (canvasElement: HTMLElement, title: string) => {
 const tableArgs2 = {
   ...tasks2Args,
   defaultState: { groupBy: null, layout: 'datatable' },
-} satisfies Partial<TasksProps>
+} satisfies Partial<Tasks1Props>
 
 export const Tasks2TableExpandsSubtasks: Story = {
   args: tableArgs2,
@@ -565,7 +529,7 @@ export const Tasks1FilterChangesTheRows: Story = {
       ),
     )
   },
-  render: (args) => <TasksScreen {...args} records={tasksByDue} />,
+  render: (args) => <Tasks1Screen {...args} records={tasksByDue} />,
   tags: ['!dev', '!autodocs'],
 }
 
@@ -586,7 +550,7 @@ export const Tasks1EditChangesTheCell: Story = {
       ).toHaveLength(done.length - 1),
     )
   },
-  render: (args) => <TasksScreen {...args} records={tasksByDue} />,
+  render: (args) => <Tasks1Screen {...args} records={tasksByDue} />,
   tags: ['!dev', '!autodocs'],
 }
 
@@ -610,7 +574,7 @@ export const EmptyGroupsStartClosed: Story = {
 const kanbanArgs = {
   defaultState: { groupBy: 'priority', layout: 'kanban' },
   records: tasksByDue,
-} satisfies Partial<TasksProps>
+} satisfies Partial<Tasks1Props>
 
 export const Kanban: Story = {
   args: kanbanArgs,
@@ -716,7 +680,7 @@ export const Table: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const CreateFromMenu: Story = {
+export const CreateReportsTheTask: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
@@ -724,11 +688,9 @@ export const CreateFromMenu: Story = {
     ).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Nova tarefa' }))
-    await userEvent.click(
-      await screen.findByRole('menuitem', { name: 'Checklist' }),
-    )
+    await expect(screen.queryByRole('menu')).toBeNull()
     await expect(args.onAction).toHaveBeenLastCalledWith({
-      option: 'checklist',
+      option: 'task',
       type: 'create',
     })
   },
@@ -1060,7 +1022,7 @@ export const MountsOnceInTheKanban: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const withUnknownColumn = extendCollection(tasksDefinition, {
+const withUnknownColumn = extendCollection(tasks1Definition, {
   add: { columns: [{ id: 'extra' }], labels: { columns: { extra: 'Extra' } } },
 })
 
@@ -1107,7 +1069,7 @@ const appListFields = [
   { id: 'assignees', width: 'w-40' },
 ] as const
 
-const appListOrder = extendCollection(tasksDefinition, {
+const appListOrder = extendCollection(tasks1Definition, {
   change: {
     defaults: {
       visibleColumns: ['title', 'priority', 'due', 'kind', 'assignees'],
@@ -1218,7 +1180,7 @@ export const ListRowMenuKeepsTheFieldsAligned: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const withAddedColumn = extendCollection(tasksDefinition, {
+const withAddedColumn = extendCollection(tasks1Definition, {
   add: {
     columns: [{ after: 'title', hideable: true, id: 'situation', size: 120 }],
     labels: { columns: { situation: 'Situação' } },
@@ -1234,9 +1196,9 @@ const withAddedColumn = extendCollection(tasksDefinition, {
 })
 
 const partsWithStatus = {
-  ...tasksParts,
+  ...tasks1Parts,
   cells: {
-    ...tasksParts.cells,
+    ...tasks1Parts.cells,
     situation: ({ record }: { record: TasksTask }) => (
       <span data-testid="status-cell">{record.status}</span>
     ),
@@ -1290,7 +1252,7 @@ const cardsOf = async (canvasElement: HTMLElement) => {
   ]
 }
 
-const appCardOrder = extendCollection(tasksDefinition, {
+const appCardOrder = extendCollection(tasks1Definition, {
   change: {
     defaults: {
       visibleColumns: ['title', 'priority', 'due', 'kind', 'assignees'],
@@ -1337,7 +1299,7 @@ export const KanbanCardOmitsTheGroupedField: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const withAddedCardColumn = extendCollection(tasksDefinition, {
+const withAddedCardColumn = extendCollection(tasks1Definition, {
   add: {
     columns: [{ after: 'title', hideable: true, id: 'situation', size: 120 }],
     labels: { columns: { situation: 'Situação' } },

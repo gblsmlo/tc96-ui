@@ -26,8 +26,8 @@ import {
   statusAppearance,
   statusColor,
 } from '@tc96/primitives/lib/vocabulary'
-import { dataPriorityAppearance } from '../shared/properties/data-priority'
-import { dataSelectOptions } from '../shared/properties/data-properties'
+import { dataPriorityAppearance } from '../../shared/properties/data-priority'
+import { dataSelectOptions } from '../../shared/properties/data-properties'
 import { tasksPriorities, tasksStatuses } from './options'
 import type { tasksDefinition } from './tasks-definition'
 import type { TasksPartsOptions } from './types'

@@ -175,7 +175,8 @@ export const blockNames = [
   'revenue',
   'inventory',
   'projects',
-  'tasks',
+  'tasks-1',
+  'tasks-2',
   'marketing',
   'finance',
   'legal',
@@ -345,7 +346,8 @@ export const blockSources: Record<BlockName, string> = {
   revenue: 'data/revenue',
   inventory: 'data/inventory',
   projects: 'data/projects',
-  tasks: 'data/tasks',
+  'tasks-1': 'data/tasks/tasks-1',
+  'tasks-2': 'data/tasks/tasks-2',
   marketing: 'data/marketing',
   finance: 'data/finance',
   legal: 'data/legal',
@@ -417,7 +419,12 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
     'record-dialog-finance-7',
   ],
   legal: ['record-dialog-legal'],
-  tasks: ['record-dialog-task-1'],
+  'tasks-1': ['record-dialog-task-1'],
+  'tasks-2': ['record-dialog-task-1'],
+}
+/** The blocks that answer for an item that left the catalog under its old name. */
+export const replacedItems: Record<string, BlockName[]> = {
+  tasks: ['tasks-1', 'tasks-2'],
 }
 export function isBlock(name: string): name is BlockName {
   return blockNames.includes(name as BlockName)
@@ -606,12 +613,21 @@ export function repoImportAlias(
     return { alias: layer, rest: tail }
   return { alias: 'ui', rest }
 }
+/** The refusal tc96 add prints for a name that is not a block. */
+export function unknownBlockMessage(name: string) {
+  const blocks = Object.hasOwn(replacedItems, name)
+    ? replacedItems[name]
+    : undefined
+  return blocks
+    ? `${name} was replaced by ${blocks.join(', ')}. Install with: tc96 add ${blocks.length > 1 ? '<name>' : blocks[0]}`
+    : `Unknown block: ${name}`
+}
 export function selectItems(names: string[]): BlockName[] {
   if (!names.length) throw new Error('Choose at least one block.')
   return [
     ...new Set(
       names.flatMap((name) => {
-        if (!isBlock(name)) throw new Error(`Unknown block: ${name}`)
+        if (!isBlock(name)) throw new Error(unknownBlockMessage(name))
         return [name, ...((itemCompanions[name] ?? []) as BlockName[])]
       }),
     ),

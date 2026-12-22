@@ -18,7 +18,7 @@ A block family has rules of its own on top of the steps below. Find the case of 
 | Case | Items | Reference |
 | --- | --- | --- |
 | Auth forms | `login-*`, `signup-*`, `reset-password-*`, `forgot-password-*`, `magic-link-*`, `otp-*` | [references/auth.md](references/auth.md) |
-| Collection views | the data blocks (`tasks`, `documents`, `projects`, `crm`, `legal`, `finance`, `inbox`, `support`, `team` and the rest under the data category) | [references/collection.md](references/collection.md) |
+| Collection views | the data blocks (`tasks-1`, `tasks-2`, `documents`, `projects`, `crm`, `legal`, `finance`, `inbox`, `support`, `team` and the rest under the data category) | [references/collection.md](references/collection.md) |
 
 A new case gets its own reference when a block family needs rules the steps do not hold; it is never added to this file.
 
@@ -27,7 +27,7 @@ A new case gets its own reference when a block family needs rules the steps do n
 | Input | Example |
 | --- | --- |
 | Consumer repo | a worktree of the consumer, for example lemind or tc96-mono |
-| Items, one family at a time | `login-6 signup-6 reset-password-6 magic-link-6`, or `tasks crm` |
+| Items, one family at a time | `login-6 signup-6 reset-password-6 magic-link-6`, or `tasks-1 crm` |
 
 `tc96` below means the `@tc96/cli` CLI run with the consumer's package runner (`bunx @tc96/cli`, `npx @tc96/cli`), from the consumer's root or with `--cwd <consumer>`.
 

@@ -3,19 +3,20 @@ import {
   type RecordDialogTask1Values,
 } from '@tc96/blocks/application/record-dialog/record-dialog-task-1'
 import {
-  Tasks,
-  type TasksProps,
+  Tasks1,
+  type Tasks1Props,
   type TasksTask,
-  tasksDefinition,
+  tasks1Definition,
   tasksPriorities,
-} from '@tc96/blocks/data/tasks'
+} from '@tc96/blocks/data/tasks/tasks-1'
+import { Tasks2, tasks2Definition } from '@tc96/blocks/data/tasks/tasks-2'
 import {
   type CollectionDefinition,
   initialCollectionState,
 } from '@tc96/patterns/collection/core'
-import { useMemo, useRef, useState } from 'react'
+import { type ComponentType, useMemo, useRef, useState } from 'react'
 
-type State = ReturnType<typeof initialCollectionState<typeof tasksDefinition>>
+type State = ReturnType<typeof initialCollectionState<typeof tasks1Definition>>
 
 interface Action {
   readonly action?: string
@@ -32,12 +33,16 @@ interface Action {
   readonly values?: Partial<TasksTask> & { readonly completed?: boolean }
 }
 
-export type TasksScreenProps = Omit<
-  TasksProps,
+type TasksScreenProps = Omit<
+  Tasks1Props,
   'definition' | 'pageCount' | 'parts' | 'records' | 'state' | 'total'
 > & {
-  definition?: CollectionDefinition
   records: readonly TasksTask[]
+}
+
+interface TasksBlock {
+  block: ComponentType<Tasks1Props>
+  definition: CollectionDefinition
 }
 
 const rankOf = (priority: TasksTask['priority']) =>
@@ -213,21 +218,34 @@ function apply(records: readonly TasksTask[], action: Action): TasksTask[] {
   }
 }
 
-export function TasksScreen({
+export const Tasks1Screen = (props: TasksScreenProps) => (
+  <TasksScreen {...props} block={Tasks1} definition={tasks1Definition} />
+)
+
+export const Tasks2Screen = (props: TasksScreenProps) => (
+  <TasksScreen
+    {...props}
+    block={Tasks2 as unknown as TasksBlock['block']}
+    definition={tasks2Definition}
+  />
+)
+
+function TasksScreen({
+  block: Block,
   defaultState,
   definition,
   onAction,
   onStateChange,
   records: initialRecords,
   ...rest
-}: TasksScreenProps) {
+}: TasksScreenProps & TasksBlock) {
   const [records, setRecords] = useState(initialRecords)
   const [creating, setCreating] = useState(false)
   const nextId = useRef(1)
   const [state, setState] = useState<State>(
     () =>
       ({
-        ...initialCollectionState((definition ?? tasksDefinition) as never),
+        ...initialCollectionState(definition as never),
         ...defaultState,
       }) as State,
   )
@@ -237,10 +255,9 @@ export function TasksScreen({
   )
   return (
     <>
-      <Tasks
+      <Block
         {...rest}
         defaultState={defaultState}
-        definition={definition as typeof tasksDefinition | undefined}
         onAction={(action) => {
           const { option, type } = action as Action & { option?: string }
           if (type === 'create' && (option === undefined || option === 'task'))
