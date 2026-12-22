@@ -68,7 +68,7 @@ export const sageGarden = {
       'sidebar-border': 'oklch(0.9251 0.0071 88.645)',
       'sidebar-ring': 'oklch(0.6333 0.0309 154.9039)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const sageGarden = {
       'sidebar-border': 'oklch(0.285 0 0)',
       'sidebar-ring': 'oklch(0.6333 0.0309 154.9039)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

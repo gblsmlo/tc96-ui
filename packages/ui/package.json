@@ -18,6 +18,7 @@
     "@tc96/patterns": "workspace:*",
     "@tc96/primitives": "workspace:*",
     "@tc96/themes": "workspace:*",
+    "@tc96/tokens": "workspace:*",
     "@tc96/utils": "workspace:*"
   }
 }

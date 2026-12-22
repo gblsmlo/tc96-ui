@@ -13,6 +13,7 @@ export const bundledPackages = [
   'primitives',
   'patterns',
   'themes',
+  'tokens',
 ] as const
 
 export const cssEntries = {

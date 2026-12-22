@@ -67,7 +67,7 @@ export const t3Chat = {
       'sidebar-border': 'oklch(0.9383 0.0026 48.7178)',
       'sidebar-ring': 'oklch(0.5916 0.218 0.5844)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -125,7 +125,7 @@ export const t3Chat = {
       'sidebar-border': 'oklch(0 0 0)',
       'sidebar-ring': 'oklch(0.5916 0.218 0.5844)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

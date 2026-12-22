@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { webFonts } from '../fonts/stacks'
-import { colorGroups, surfaceShadows } from '../schema/tokens'
+import { colorGroups, surfaceShadows } from '@tc96/tokens'
 import { defaultPreset, presets } from '.'
 
 test('every preset has a unique kebab-case name', () => {
@@ -11,9 +11,10 @@ test('every preset has a unique kebab-case name', () => {
 
 test('the default preset defines every token the others may leave out', () => {
   for (const mode of ['light', 'dark'] as const)
-    expect(Object.keys(defaultPreset[mode].status ?? {}).sort()).toEqual(
-      [...colorGroups.status].sort(),
-    )
+    for (const group of ['status', 'component'] as const)
+      expect(Object.keys(defaultPreset[mode][group] ?? {}).sort()).toEqual(
+        [...colorGroups[group]].sort(),
+      )
   expect(
     defaultPreset.light.destructive['destructive-foreground'],
   ).toBeDefined()

@@ -68,7 +68,7 @@ export const mochaMousse = {
       'sidebar-border': 'oklch(0.644 0.0405 52.3917)',
       'sidebar-ring': 'oklch(0.6083 0.0623 44.3588)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const mochaMousse = {
       'sidebar-border': 'oklch(0.4063 0.0255 40.3627)',
       'sidebar-ring': 'oklch(0.7272 0.0539 52.332)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

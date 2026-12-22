@@ -68,7 +68,7 @@ export const neoBrutalism = {
       'sidebar-border': 'oklch(0 0 0)',
       'sidebar-ring': 'oklch(0.6489 0.237 26.9728)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const neoBrutalism = {
       'sidebar-border': 'oklch(1 0 0)',
       'sidebar-ring': 'oklch(0.7044 0.1872 23.1858)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

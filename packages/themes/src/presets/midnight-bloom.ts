@@ -68,7 +68,7 @@ export const midnightBloom = {
       'sidebar-border': 'oklch(0.8699 0 0)',
       'sidebar-ring': 'oklch(0.5676 0.2021 283.0838)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const midnightBloom = {
       'sidebar-border': 'oklch(0.3867 0 0)',
       'sidebar-ring': 'oklch(0.5676 0.2021 283.0838)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

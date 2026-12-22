@@ -93,6 +93,8 @@ export const twincan = {
       'purple-foreground': 'var(--color-violet-700)',
       teal: 'var(--color-teal-500)',
       'teal-foreground': 'var(--color-teal-600)',
+    },
+    component: {
       'switch-track': '--alpha(var(--color-black) / 45%)',
       code: 'var(--color-white)',
     },
@@ -175,6 +177,8 @@ export const twincan = {
       'purple-foreground': 'var(--color-violet-400)',
       teal: 'var(--color-teal-500)',
       'teal-foreground': 'var(--color-teal-500)',
+    },
+    component: {
       'switch-track': '--alpha(var(--color-white) / 38%)',
       code: 'color-mix(in srgb, var(--background) 98%, var(--color-white))',
     },

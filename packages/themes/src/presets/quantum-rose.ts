@@ -68,7 +68,7 @@ export const quantumRose = {
       'sidebar-border': 'oklch(0.9311 0.0448 343.3135)',
       'sidebar-ring': 'oklch(0.6002 0.2414 0.1348)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const quantumRose = {
       'sidebar-border': 'oklch(0.328 0.1202 313.5393)',
       'sidebar-ring': 'oklch(0.7543 0.2319 332.0212)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

@@ -68,7 +68,7 @@ export const bubblegum = {
       'sidebar-border': 'oklch(0.9464 0.0327 307.1745)',
       'sidebar-ring': 'oklch(0.6559 0.2118 354.3084)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const bubblegum = {
       'sidebar-border': 'oklch(0.3729 0.0306 259.7328)',
       'sidebar-ring': 'oklch(0.6559 0.2118 354.3084)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

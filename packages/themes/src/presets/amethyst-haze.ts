@@ -68,7 +68,7 @@ export const amethystHaze = {
       'sidebar-border': 'oklch(0.8719 0.0198 302.169)',
       'sidebar-ring': 'oklch(0.6104 0.0767 299.7335)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const amethystHaze = {
       'sidebar-border': 'oklch(0.2847 0.0346 291.2726)',
       'sidebar-ring': 'oklch(0.7058 0.0777 302.0489)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

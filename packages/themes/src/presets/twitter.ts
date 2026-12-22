@@ -68,7 +68,7 @@ export const twitter = {
       'sidebar-border': 'oklch(0.9271 0.0101 238.5177)',
       'sidebar-ring': 'oklch(0.6818 0.1584 243.354)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const twitter = {
       'sidebar-border': 'oklch(0.3795 0.022 240.5943)',
       'sidebar-ring': 'oklch(0.6818 0.1584 243.354)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

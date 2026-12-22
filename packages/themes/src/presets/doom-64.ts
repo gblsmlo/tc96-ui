@@ -68,7 +68,7 @@ export const doom64 = {
       'sidebar-border': 'oklch(0.4313 0 0)',
       'sidebar-ring': 'oklch(0.5016 0.1887 27.4816)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const doom64 = {
       'sidebar-border': 'oklch(0.4091 0 0)',
       'sidebar-ring': 'oklch(0.6083 0.209 27.0276)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

@@ -68,7 +68,7 @@ export const mono = {
       'sidebar-border': 'oklch(0.9219 0 0)',
       'sidebar-ring': 'oklch(0.709 0 0)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const mono = {
       'sidebar-border': 'oklch(1 0 0)',
       'sidebar-ring': 'oklch(0.4386 0 0)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

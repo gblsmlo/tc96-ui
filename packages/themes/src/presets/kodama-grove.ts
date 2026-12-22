@@ -68,7 +68,7 @@ export const kodamaGrove = {
       'sidebar-border': 'oklch(0.9073 0.017 88.0044)',
       'sidebar-ring': 'oklch(0.735 0.0564 130.8494)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const kodamaGrove = {
       'sidebar-border': 'oklch(0.4448 0.0239 84.5498)',
       'sidebar-ring': 'oklch(0.6762 0.0567 132.4479)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

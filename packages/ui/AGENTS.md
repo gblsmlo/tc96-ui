@@ -22,7 +22,7 @@
 ## Invariants
 
 - `src/core` imports only `@tc96/core` (and `@tc96/themes` data), never React, React Native, the DOM modules `@tc96/core/helpers/clipboard` and `@tc96/core/property-tone`, nor `primitives`, `patterns` or `blocks` (`bun run lint`, layer `package-core`); `core:check` compiles it without DOM types (INV-1, INV-3).
-- `src/tokens` imports only `@tc96/themes` (`bun run lint`, layer `package-tokens`).
+- `src/tokens` imports only `@tc96/themes` and `@tc96/tokens` (`bun run lint`, layer `package-tokens`).
 - `src/web` imports only `@tc96/primitives` and `@tc96/patterns` (`bun run lint`, layer `package-web`).
 - No workspace package imports `@tc96/ui`; `bun run lint` rejects it.
 - Removing or renaming an entry is a breaking change: `public-api:check` fails until `docs/architecture/ui-package-exports.json` is recorded again (`bun run public-api:check --record`), and the changeset is a major.

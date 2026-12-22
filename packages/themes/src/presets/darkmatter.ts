@@ -68,7 +68,7 @@ export const darkmatter = {
       'sidebar-border': 'oklch(0.9276 0.0058 264.5313)',
       'sidebar-ring': 'oklch(0.6716 0.1368 48.513)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const darkmatter = {
       'sidebar-border': 'oklch(0.252 0 0)',
       'sidebar-ring': 'oklch(0.7214 0.1337 49.9802)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

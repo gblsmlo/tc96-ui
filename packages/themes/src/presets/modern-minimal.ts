@@ -68,7 +68,7 @@ export const modernMinimal = {
       'sidebar-border': 'oklch(0.9276 0.0058 264.5313)',
       'sidebar-ring': 'oklch(0.6231 0.188 259.8145)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const modernMinimal = {
       'sidebar-border': 'oklch(0.3715 0 0)',
       'sidebar-ring': 'oklch(0.6231 0.188 259.8145)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

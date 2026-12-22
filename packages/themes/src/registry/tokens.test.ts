@@ -29,13 +29,13 @@ for (const preset of presets) {
   })
 }
 
-test('fills a preset without status from twincan', () => {
-  const { status: _light, ...light } = claude.light
-  const { status: _dark, ...dark } = claude.dark
+test('fills a preset without status or component tokens from twincan', () => {
+  const { component: _light, ...light } = claude.light
+  const { component: _dark, ...dark } = claude.dark
   const tokens = presetTokens({ ...claude, light, dark }, twincan)
   expect(tokens.light.info).toBe(twincan.light.status?.info)
-  expect(tokens.light.code).toBe(twincan.light.status?.code)
+  expect(tokens.light.code).toBe(twincan.light.component?.code)
   expect(tokens.dark['switch-track']).toBe(
-    twincan.dark.status?.['switch-track'],
+    twincan.dark.component?.['switch-track'],
   )
 })

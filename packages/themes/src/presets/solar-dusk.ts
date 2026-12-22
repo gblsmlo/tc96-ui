@@ -68,7 +68,7 @@ export const solarDusk = {
       'sidebar-border': 'oklch(0.8866 0.0404 89.6994)',
       'sidebar-ring': 'oklch(0.5553 0.1455 48.9975)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const solarDusk = {
       'sidebar-border': 'oklch(0.3741 0.0087 67.5582)',
       'sidebar-ring': 'oklch(0.7049 0.1867 47.6044)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

@@ -68,7 +68,7 @@ export const tangerine = {
       'sidebar-border': 'oklch(0.9276 0.0058 264.5313)',
       'sidebar-ring': 'oklch(0.6397 0.172 36.4421)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const tangerine = {
       'sidebar-border': 'oklch(0.3843 0.0301 269.7337)',
       'sidebar-ring': 'oklch(0.6397 0.172 36.4421)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

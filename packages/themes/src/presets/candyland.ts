@@ -68,7 +68,7 @@ export const candyland = {
       'sidebar-border': 'oklch(0.8699 0 0)',
       'sidebar-ring': 'oklch(0.8677 0.0735 7.0855)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const candyland = {
       'sidebar-border': 'oklch(0.3867 0 0)',
       'sidebar-ring': 'oklch(0.8027 0.1355 349.2347)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

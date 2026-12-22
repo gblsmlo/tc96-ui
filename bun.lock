@@ -101,6 +101,7 @@
         "@tc96/patterns": "workspace:*",
         "@tc96/primitives": "workspace:*",
         "@tc96/themes": "workspace:*",
+        "@tc96/tokens": "workspace:*",
         "@tc96/utils": "workspace:*",
         "@thesvg/icons": "3.4.1",
         "motion": "14.0.0",
@@ -247,6 +248,12 @@
     },
     "packages/themes": {
       "name": "@tc96/themes",
+      "dependencies": {
+        "@tc96/tokens": "workspace:*",
+      },
+    },
+    "packages/tokens": {
+      "name": "@tc96/tokens",
     },
     "packages/ui": {
       "name": "@tc96/ui",
@@ -256,6 +263,7 @@
         "@tc96/patterns": "workspace:*",
         "@tc96/primitives": "workspace:*",
         "@tc96/themes": "workspace:*",
+        "@tc96/tokens": "workspace:*",
         "@tc96/utils": "workspace:*",
       },
     },
@@ -849,6 +857,8 @@
     "@tc96/storybook": ["@tc96/storybook@workspace:apps/storybook"],
 
     "@tc96/themes": ["@tc96/themes@workspace:packages/themes"],
+
+    "@tc96/tokens": ["@tc96/tokens@workspace:packages/tokens"],
 
     "@tc96/ui": ["@tc96/ui@workspace:packages/ui"],
 

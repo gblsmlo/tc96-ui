@@ -7,7 +7,7 @@ import {
   type ColorToken,
   colorGroupNames,
   type ShadowToken,
-} from '../schema/tokens'
+} from '@tc96/tokens'
 
 const mergeColors = (base: ThemeColors, preset: ThemeColors) =>
   Object.fromEntries(

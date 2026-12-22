@@ -68,7 +68,7 @@ export const pastelDreams = {
       'sidebar-border': 'oklch(0.9073 0.053 306.0902)',
       'sidebar-ring': 'oklch(0.709 0.1592 293.5412)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const pastelDreams = {
       'sidebar-border': 'oklch(0.3416 0.0444 308.8496)',
       'sidebar-ring': 'oklch(0.7874 0.1179 295.7538)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

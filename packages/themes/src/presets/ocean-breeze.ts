@@ -68,7 +68,7 @@ export const oceanBreeze = {
       'sidebar-border': 'oklch(0.9276 0.0058 264.5313)',
       'sidebar-ring': 'oklch(0.7227 0.192 149.5793)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const oceanBreeze = {
       'sidebar-border': 'oklch(0.4461 0.0263 256.8018)',
       'sidebar-ring': 'oklch(0.7729 0.1535 163.2231)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

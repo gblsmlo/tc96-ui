@@ -68,7 +68,7 @@ export const cosmicNight = {
       'sidebar-border': 'oklch(0.9115 0.0216 285.9625)',
       'sidebar-ring': 'oklch(0.5417 0.179 288.0332)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const cosmicNight = {
       'sidebar-border': 'oklch(0.3261 0.0597 282.5832)',
       'sidebar-ring': 'oklch(0.7162 0.1597 290.3962)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

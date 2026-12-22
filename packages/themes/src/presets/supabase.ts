@@ -67,7 +67,7 @@ export const supabase = {
       'sidebar-border': 'oklch(0.9037 0 0)',
       'sidebar-ring': 'oklch(0.8348 0.1302 160.908)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -125,7 +125,7 @@ export const supabase = {
       'sidebar-border': 'oklch(0.2809 0 0)',
       'sidebar-ring': 'oklch(0.8003 0.1821 151.711)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

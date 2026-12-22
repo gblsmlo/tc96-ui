@@ -68,7 +68,7 @@ export const perpetuity = {
       'sidebar-border': 'oklch(0.8931 0.0205 204.4136)',
       'sidebar-ring': 'oklch(0.5624 0.0947 203.2755)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -126,7 +126,7 @@ export const perpetuity = {
       'sidebar-border': 'oklch(0.3775 0.0564 216.501)',
       'sidebar-ring': 'oklch(0.852 0.1269 195.0354)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },

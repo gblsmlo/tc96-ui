@@ -65,7 +65,7 @@ export const sunsetHorizon = {
       'sidebar-border': 'oklch(0.9296 0.037 38.6868)',
       'sidebar-ring': 'oklch(0.7357 0.1641 34.7091)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
@@ -123,7 +123,7 @@ export const sunsetHorizon = {
       'sidebar-border': 'oklch(0.3637 0.0203 342.2664)',
       'sidebar-ring': 'oklch(0.7357 0.1641 34.7091)',
     },
-    status: {
+    component: {
       code: 'var(--card)',
     },
   },
