@@ -1,0 +1,80 @@
+# Themes
+
+- Status: In progress
+- Plan: [Tokens and foundations](../.specs/tokens-foundations/plan.md)
+- Applies: Design system · Foundations · Themes
+
+A theme, or preset, gives every token of [TOKENS.md](TOKENS.md) a value for light and for dark. It adds no token and no rule of its own. tc96-ui ships 47 presets in three kinds:
+
+| Kind | Presets | Built from |
+|---|---|---|
+| Default | twincan | the tc96 design system; every other preset falls back to it |
+| Grays | neutral, slate, stone, zinc | the Tailwind gray of the same name, on the design system core |
+| References | 42 presets | tweakcn themes, kept as references |
+
+## Preset
+
+Each preset is a data file in packages/themes/src/presets, typed by ThemePreset in packages/themes/src/schema/theme.ts.
+
+| Field | Holds |
+|---|---|
+| name, title | the id used in CSS and the label shown in a picker |
+| source | tc96 or tweakcn |
+| fonts | the Google Fonts families to load |
+| typography | font-sans, font-mono, font-heading, letter-spacing |
+| other | radius |
+| light, dark | the color groups and shadows, per mode |
+
+The order in presets/index.ts is the order of the Storybook toolbar and of the generated CSS.
+
+## Base and fallback
+
+Twincan is the default theme and the base of every other one. It defines every token.
+
+- Its radius is 0.625rem. Every rounded corner is built from that token ([TOKENS.md](TOKENS.md), Tailwind).
+- Another preset must define every color group except status and component.
+- What a preset leaves out comes from twincan: status, component, destructive-foreground, the surface shadows, typography and other. Seven presets take the twincan radius this way: bold-tech, neutral, notebook, slate, stone, sunset-horizon and zinc.
+- resolvePreset, in packages/themes/src/registry/resolve.ts, fills the gaps, so the generated CSS always declares every token.
+- A value may use Tailwind's palette or functions, such as `var(--color-neutral-800)` or `--alpha()`. Only the consumer's Tailwind build resolves them; when a preset is applied at runtime, `--alpha()` becomes color-mix.
+
+## Outputs
+
+| Output | Contains | Made by |
+|---|---|---|
+| presets.css in apps/example, read by Storybook | every preset, scoped by data-theme-preset; twincan also on :root and .dark | `bun run themes:build`; generated, never edited |
+| themes/name.css in the consumer | one preset on :root and .dark, with the @theme inline block | `tc96 add --theme <name>` |
+| @tc96/ui/tokens.css | every preset, as in presets.css | `bun run ui:build` |
+| @tc96/ui/web/styles.css | the default preset, compiled with the components | `bun run ui:build` |
+| @tc96/ui/tokens | every preset as a plain object, with the values the CSS carries | `bun run ui:build` |
+
+Scoping by data-theme-preset lets several themes render on the same page. At runtime, applyThemePreset sets that attribute on the root and loads the preset's fonts; themeOptions lists the presets for a picker.
+
+## Contrast
+
+- axe checks every story with the default preset, in light and dark.
+- A contrast failure is fixed where the element meets its surface, never by changing a token value.
+- Some tweakcn presets fall below WCAG. docs/accessibility.md records each preset's contrast.
+
+The plan replaces this with one kit of components per preset, rendered once in light and dark, that fails any preset below WCAG 2.2 unless the pair is a recorded exception. A decision record will make that change.
+
+## Adding or changing a preset
+
+1. Write packages/themes/src/presets/name.ts with every required color group for both modes, and add it to presets/index.ts.
+2. In fonts, list only Google Fonts families that a font stack names first.
+3. Run `bun run themes:build`.
+4. Check it in Storybook with the theme picker, in light and dark, and record its contrast in docs/accessibility.md, under Temas do exemplo.
+5. Run the checks below.
+
+## Verify
+
+```bash
+bun run test:themes
+bun run themes:check
+bun test packages/registry/src/theme.test.ts
+bun run lint
+bun run typecheck
+```
+
+## Reference
+
+[shadcn theming](https://ui.shadcn.com/docs/theming) is the reference for how a theme is declared: CSS variables on :root and .dark, read by Tailwind through @theme inline. tweakcn is the source of the imported presets.

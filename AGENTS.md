@@ -78,6 +78,7 @@ A skill whose rules differ from this project's foundation (another major version
 - Harness adoption records, and how to record one: `docs/decisions/`
 - Testing (levels, where tests live and how they run; registries): `docs/TESTING.md`
 - Storybook (story groups; registries): `docs/STORYBOOK.md`
+- Design tokens and themes, the single source for agents: `docs/TOKENS.md`, `docs/THEMES.md`
 - Quality (scale, dimensions; scoreboard, gaps, history): `docs/QUALITY_SCORE.md`
 - Security (topics; registries): `docs/SECURITY.md`
 - Reliability (practices; registries): `docs/RELIABILITY.md`
