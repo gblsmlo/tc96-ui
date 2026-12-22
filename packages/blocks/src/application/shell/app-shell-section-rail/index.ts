@@ -7,13 +7,13 @@ export type {
   ShellNavSubItem,
   ShellNotification,
   ShellRenderLink,
+  ShellSection,
   ShellSettings,
   ShellTheme,
   ShellUser,
   ShellWorkspace,
-} from '../shared/types'
+} from '@tc96/patterns/app-shell/core'
 export {
   AppShellSectionRail,
   type AppShellSectionRailProps,
 } from './app-shell-section-rail'
-export type { ShellSection } from './section-rail'

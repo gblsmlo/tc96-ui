@@ -7,64 +7,186 @@
       "from": "@tc96/blocks/application/shell/app-shell-section-rail"
     },
     {
-      "id": "SidebarProvider",
-      "from": "@tc96/primitives/sidebar"
+      "id": "AppShell",
+      "from": "@tc96/patterns"
     },
     {
-      "id": "Sidebar",
-      "from": "@tc96/primitives/sidebar"
+      "id": "AppShellSidebar",
+      "from": "@tc96/patterns"
     },
     {
-      "id": "SidebarHeader",
-      "from": "@tc96/primitives/sidebar"
+      "id": "AppShellSidebarRail",
+      "from": "@tc96/patterns"
     },
     {
-      "id": "SidebarContent",
-      "from": "@tc96/primitives/sidebar"
+      "id": "AppShellSidebarPanel",
+      "from": "@tc96/patterns"
     },
     {
-      "id": "SidebarFooter",
-      "from": "@tc96/primitives/sidebar"
+      "id": "AppShellSidebarHeader",
+      "from": "@tc96/patterns"
     },
     {
-      "id": "SidebarInset",
-      "from": "@tc96/primitives/sidebar"
+      "id": "AppShellSidebarContent",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellSidebarFooter",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellWorkspaceSwitcher",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellSidebarTitle",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellSections",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellNav",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellUserMenu",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellMain",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellMainHeader",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellMainBody",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellSearch",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AppShellNotifications",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
     {
       "parent": "AppShellSectionRail",
-      "child": "SidebarProvider",
+      "child": "AppShell",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "SidebarProvider",
-      "child": "Sidebar",
+      "parent": "AppShell",
+      "child": "AppShellSidebar",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Sidebar",
-      "child": "SidebarHeader",
+      "parent": "AppShellSidebar",
+      "child": "AppShellSidebarRail",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Sidebar",
-      "child": "SidebarContent",
+      "parent": "AppShellSidebar",
+      "child": "AppShellSidebarPanel",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Sidebar",
-      "child": "SidebarFooter",
+      "parent": "AppShellSidebarRail",
+      "child": "AppShellSidebarHeader",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "SidebarProvider",
-      "child": "SidebarInset",
+      "parent": "AppShellSidebarRail",
+      "child": "AppShellSidebarContent",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebarRail",
+      "child": "AppShellSidebarFooter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebarPanel",
+      "child": "AppShellSidebarHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebarPanel",
+      "child": "AppShellSidebarContent",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebarHeader",
+      "child": "AppShellWorkspaceSwitcher",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebarHeader",
+      "child": "AppShellSidebarTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebarContent",
+      "child": "AppShellSections",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebarContent",
+      "child": "AppShellNav",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellSidebarFooter",
+      "child": "AppShellUserMenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShell",
+      "child": "AppShellMain",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellMain",
+      "child": "AppShellMainHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellMain",
+      "child": "AppShellMainBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellMainHeader",
+      "child": "AppShellSearch",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AppShellMainHeader",
+      "child": "AppShellNotifications",
       "slot": "children",
       "cardinality": "one"
     }
