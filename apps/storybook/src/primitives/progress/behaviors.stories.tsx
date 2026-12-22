@@ -84,11 +84,15 @@ export const ReportsNoValueWhenIndeterminate = meta.story({
   },
 })
 
-export const DrawsNoFillWhenIndeterminate = meta.story({
+export const MovesItsFillWhenIndeterminate = meta.story({
   args: { value: null },
   play: async ({ canvas }) => {
     const bar = canvas.getByRole('progressbar', { name: 'Upload progress' })
-    await expect(indicatorIn(bar)?.getBoundingClientRect().height).toBe(0)
+    const fill = indicatorIn(bar)
+    await expect(fill?.getBoundingClientRect().height).toBe(
+      fill?.parentElement?.getBoundingClientRect().height,
+    )
+    await expect(fill?.getAnimations()).toHaveLength(1)
   },
 })
 
