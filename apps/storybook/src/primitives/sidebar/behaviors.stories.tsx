@@ -106,6 +106,39 @@ export const KeepsTheCookieWhenAControlledSidebarStaysOpen = meta.story({
   },
 })
 
+export const AnnouncesTheActiveItemAsTheCurrentPage = meta.story({
+  render: (args) => (
+    <ComposedSidebar {...args} body={<ProjectGroup activeButton />} />
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('button', { name: 'Reports' }),
+    ).not.toHaveAttribute('aria-current')
+    await expect(canvas.getByRole('button', { name: 'Home' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+  },
+})
+
+export const AnnouncesTheActiveSubItemAsTheCurrentPage = meta.story({
+  render: (args) => (
+    <ComposedSidebar
+      {...args}
+      body={<ProjectGroup activeSubButton submenu />}
+    />
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('link', { name: 'Roles' }),
+    ).not.toHaveAttribute('aria-current')
+    await expect(canvas.getByRole('link', { name: 'Members' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+  },
+})
+
 export const ShowsTooltipWhenCollapsedToIcons = meta.story({
   args: { collapsible: 'icon', defaultOpen: false },
   play: async ({ canvas, userEvent }) => {

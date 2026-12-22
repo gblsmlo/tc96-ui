@@ -331,6 +331,40 @@ export const PickingASectionOpensTheSidebar = meta.story({
   ),
 })
 
+export const PickedSectionIsPressedAndNotThePage = meta.story({
+  play: async ({ canvas }) => {
+    const section = canvas.getByRole('button', { name: 'Início' })
+    await expect(section).toHaveAttribute('aria-pressed', 'true')
+    await expect(section).not.toHaveAttribute('aria-current')
+  },
+  render: () => <RailShell />,
+})
+
+export const ActiveBranchIsNotAnnouncedAsThePage = meta.story({
+  args: {
+    navigation: [
+      {
+        items: [
+          {
+            active: true,
+            items: [{ active: true, href: '#pessoas', title: 'Pessoas' }],
+            title: 'Contatos',
+          },
+        ],
+      },
+    ],
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'Pessoas' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+    await expect(
+      canvas.getByRole('button', { name: 'Contatos' }),
+    ).not.toHaveAttribute('aria-current')
+  },
+})
+
 export const BackButtonCallsItsHandler = meta.story({
   args: { onBack: fn() },
   play: async ({ args, canvas, userEvent }) => {

@@ -598,7 +598,7 @@ export function SidebarMenuButton({
   render,
   ...props
 }: useRender.ComponentProps<'button'> & {
-  /** Marks the current page: sets `data-active` and highlights the button. Pass `aria-current="page"` too: it is not set here, because the button may toggle a section instead. */
+  /** Marks the current page: sets `aria-current="page"` and `data-active`, and highlights the button. For a button that is not a page, such as a section toggle, pass `aria-current={undefined}`. */
   isActive?: boolean
   /** A label shown in a right-side tooltip, only while the sidebar is collapsed on desktop. A string is the tooltip content; an object is passed to `TooltipPopup`. */
   tooltip?: string | React.ComponentProps<typeof TooltipPopup>
@@ -606,6 +606,7 @@ export function SidebarMenuButton({
   const { isMobile, state } = useSidebar()
 
   const defaultProps = {
+    'aria-current': isActive ? ('page' as const) : undefined,
     className: cn(sidebarMenuButtonVariants({ size, variant }), className),
     'data-active': isActive,
     'data-sidebar': 'menu-button',
@@ -787,10 +788,11 @@ export function SidebarMenuSubButton({
 }: useRender.ComponentProps<'a'> & {
   /** Text size, `md` by default. */
   size?: 'sm' | 'md'
-  /** Marks the current page: sets `data-active` and highlights the link. Pass `aria-current="page"` too: it is not set here. */
+  /** Marks the current page: sets `aria-current="page"` and `data-active`, and highlights the link. */
   isActive?: boolean
 }): React.ReactElement {
   const defaultProps = {
+    'aria-current': isActive ? ('page' as const) : undefined,
     className: cn(
       "flex h-8 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-lg px-2 text-sidebar-foreground outline-hidden ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-64 aria-disabled:pointer-events-none aria-disabled:opacity-64 sm:h-7 [&>span:last-child]:truncate [&>svg:not([class*='size-'])]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
       'data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground',

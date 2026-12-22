@@ -36,6 +36,7 @@ export function AppShellSections({
         {sections.map((section) => (
           <SidebarMenuItem key={section.id}>
             <SidebarMenuButton
+              aria-current={undefined}
               aria-pressed={section.id === sectionId}
               className="px-2"
               isActive={section.id === sectionId}
