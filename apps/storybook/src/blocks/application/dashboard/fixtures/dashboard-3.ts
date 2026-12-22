@@ -5,7 +5,7 @@ import type {
   Dashboard3QueueItem,
 } from '@tc96/blocks/application/dashboard/dashboard-3'
 
-export const kpis: Dashboard3Kpi[] = [
+export const dashboard3Kpis: Dashboard3Kpi[] = [
   {
     delta: 0.04,
     format: 'percent',

@@ -55,7 +55,10 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Support1: Story = { name: 'Support1' }
+export const Support1: Story = {
+  name: 'Support1',
+  render: (args) => <Support1Block {...args} />,
+}
 
 function moved<T>(items: readonly T[], from: number, to: number): T[] {
   const next = [...items]

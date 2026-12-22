@@ -79,5 +79,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-settings-catalog--automation-rules"
+  "reference": "blocks-application-settings-catalog--settings-catalog-3"
 }

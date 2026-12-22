@@ -45,49 +45,54 @@ interface StatefulArgs {
   value?: unknown
 }
 
-export function statefulRender<P extends object>(
-  Component: ComponentType<P>,
-): (args: P) => ReactElement {
-  const Render = Component as unknown as ComponentType<StatefulArgs>
+interface StatefulRecordGroupProps<P extends object> {
+  args: P
+  block: ComponentType<P>
+}
 
-  function Stateful(args: StatefulArgs) {
-    const [value, setValue] = useState(args.value)
-    const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>(
-      {},
-    )
-    const [sortValue, setSortValue] = useState(
-      args.schema.sortOptions?.[0]?.value,
-    )
-    const props = {
-      ...args,
-      error: args.error || undefined,
-      filterValues,
-      onFilterValuesChange: (next: RecordGroupFilterValues) => {
-        setFilterValues(next)
-        args.onFilterValuesChange?.(next)
-      },
-      onSortChange: (next: string) => {
-        setSortValue(next)
-        args.onSortChange?.(next)
-      },
-      onValueChange: (next: unknown, details: unknown) => {
-        setValue(next)
-        args.onValueChange?.(next, details)
-      },
-      sortValue,
-      value,
-    }
+/** Mounts the block with its value, filters and sort kept in state. */
+export function StatefulRecordGroup<P extends object>({
+  args,
+  block,
+}: StatefulRecordGroupProps<P>): ReactElement {
+  const stateful = args as unknown as StatefulArgs
+  return (
+    <Stateful
+      args={stateful}
+      block={block as unknown as ComponentType<StatefulArgs>}
+      key={`${JSON.stringify(stateful.value)}-${stateful.defaultOpen}`}
+    />
+  )
+}
 
-    return <Render {...props} />
+function Stateful({
+  args,
+  block: Block,
+}: StatefulRecordGroupProps<StatefulArgs>) {
+  const [value, setValue] = useState(args.value)
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const [sortValue, setSortValue] = useState(
+    args.schema.sortOptions?.[0]?.value,
+  )
+  const props = {
+    ...args,
+    error: args.error || undefined,
+    filterValues,
+    onFilterValuesChange: (next: RecordGroupFilterValues) => {
+      setFilterValues(next)
+      args.onFilterValuesChange?.(next)
+    },
+    onSortChange: (next: string) => {
+      setSortValue(next)
+      args.onSortChange?.(next)
+    },
+    onValueChange: (next: unknown, details: unknown) => {
+      setValue(next)
+      args.onValueChange?.(next, details)
+    },
+    sortValue,
+    value,
   }
 
-  return (args) => {
-    const stateful = args as unknown as StatefulArgs
-    return (
-      <Stateful
-        {...stateful}
-        key={`${JSON.stringify(stateful.value)}-${stateful.defaultOpen}`}
-      />
-    )
-  }
+  return <Block {...props} />
 }

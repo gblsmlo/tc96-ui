@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SettingsAccount1 } from '@tc96/blocks/application/settings/account/settings-account-1'
-import { SettingsAccount2 } from '@tc96/blocks/application/settings/account/settings-account-2'
-import { SettingsAccount3 } from '@tc96/blocks/application/settings/account/settings-account-3'
-import { SettingsAccount4 } from '@tc96/blocks/application/settings/account/settings-account-4'
+import { SettingsAccount1 as SettingsAccount1Block } from '@tc96/blocks/application/settings/account/settings-account-1'
+import { SettingsAccount2 as SettingsAccount2Block } from '@tc96/blocks/application/settings/account/settings-account-2'
+import { SettingsAccount3 as SettingsAccount3Block } from '@tc96/blocks/application/settings/account/settings-account-3'
+import { SettingsAccount4 as SettingsAccount4Block } from '@tc96/blocks/application/settings/account/settings-account-4'
 import { fn } from 'storybook/test'
 import { settingsAccount1Profile } from '../fixtures/settings-account-1.ts'
 import {
@@ -19,22 +19,25 @@ const meta = {
     onEmailSubmit: fn(),
     onSignOutEverywhere: fn(),
   },
-  component: SettingsAccount4,
+  component: SettingsAccount4Block,
   parameters: { layout: 'padded' },
-  subcomponents: { SettingsAccount1, SettingsAccount2, SettingsAccount3 },
+  subcomponents: {
+    SettingsAccount1: SettingsAccount1Block,
+    SettingsAccount2: SettingsAccount2Block,
+    SettingsAccount3: SettingsAccount3Block,
+  },
   title: 'Blocks/Application/Settings/Account',
-} satisfies Meta<typeof SettingsAccount4>
+} satisfies Meta<typeof SettingsAccount4Block>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const General: Story = {}
-
-export const Profile: Story = {
+export const SettingsAccount1: Story = {
+  name: 'SettingsAccount1',
   parameters: { controls: { disable: true } },
   render: () => (
-    <SettingsAccount1
+    <SettingsAccount1Block
       {...settingsAccount1Profile}
       onFieldCommit={() => undefined}
       onUploadAvatar={() => undefined}
@@ -42,10 +45,11 @@ export const Profile: Story = {
   ),
 }
 
-export const Billing: Story = {
+export const SettingsAccount2: Story = {
+  name: 'SettingsAccount2',
   parameters: { controls: { disable: true } },
   render: () => (
-    <SettingsAccount2
+    <SettingsAccount2Block
       onChangePlan={() => undefined}
       plan={settingsAccount2Plan}
       usage={settingsAccount2Usage}
@@ -53,12 +57,15 @@ export const Billing: Story = {
   ),
 }
 
-export const Invoices: Story = {
+export const SettingsAccount3: Story = {
+  name: 'SettingsAccount3',
   parameters: { controls: { disable: true } },
   render: () => (
-    <SettingsAccount3
+    <SettingsAccount3Block
       invoices={settingsAccount3Invoices}
       onDownload={() => undefined}
     />
   ),
 }
+
+export const SettingsAccount4: Story = { name: 'SettingsAccount4' }

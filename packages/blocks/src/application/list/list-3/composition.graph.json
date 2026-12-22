@@ -69,5 +69,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-application-list-list3--default"
+  "reference": "blocks-application-list--list-3"
 }

@@ -54,7 +54,10 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Revenue1: Story = { name: 'Revenue1' }
+export const Revenue1: Story = {
+  name: 'Revenue1',
+  render: (args) => <Revenue1Block {...args} />,
+}
 
 type RegionsStory = StoryObj<Revenue2Props>
 

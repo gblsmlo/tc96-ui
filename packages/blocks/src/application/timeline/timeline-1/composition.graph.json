@@ -39,5 +39,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-application-timeline-timeline1--default"
+  "reference": "blocks-application-timeline--timeline-1"
 }

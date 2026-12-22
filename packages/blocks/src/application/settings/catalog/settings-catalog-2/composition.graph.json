@@ -39,5 +39,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-settings-catalog--slas"
+  "reference": "blocks-application-settings-catalog--settings-catalog-2"
 }

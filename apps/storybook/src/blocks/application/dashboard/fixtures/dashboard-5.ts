@@ -10,7 +10,7 @@ import type {
 
 export const dashboard5TimeZone = 'America/Sao_Paulo'
 
-export const metrics: Dashboard5Metrics = {
+export const dashboard5Metrics: Dashboard5Metrics = {
   capture: {
     detail: 'última varredura às 07:30',
     href: '/juridico/monitoramento',

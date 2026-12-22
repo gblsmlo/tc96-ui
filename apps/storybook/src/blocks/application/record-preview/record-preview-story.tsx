@@ -128,30 +128,42 @@ interface StatefulArgs {
   value?: unknown
 }
 
-export function statefulRender<P extends object>(
-  Component: ComponentType<P>,
-): (args: P) => ReactElement {
-  const Render = Component as unknown as ComponentType<StatefulArgs>
+interface StatefulRecordPreviewProps<P extends object> {
+  args: P
+  block: ComponentType<P>
+}
 
-  function Stateful(args: StatefulArgs) {
-    const [value, setValue] = useState(args.value)
+/** Mounts the block with its value kept in state. */
+export function StatefulRecordPreview<P extends object>({
+  args,
+  block,
+}: StatefulRecordPreviewProps<P>): ReactElement {
+  const stateful = args as unknown as StatefulArgs
+  return (
+    <Stateful
+      args={stateful}
+      block={block as unknown as ComponentType<StatefulArgs>}
+      key={JSON.stringify(stateful.value)}
+    />
+  )
+}
 
-    return (
-      <Render
-        {...args}
-        onValueChange={(next, details) => {
-          setValue(next)
-          args.onValueChange?.(next, details)
-        }}
-        value={value}
-      />
-    )
-  }
+function Stateful({
+  args,
+  block: Block,
+}: StatefulRecordPreviewProps<StatefulArgs>) {
+  const [value, setValue] = useState(args.value)
 
-  return (args) => {
-    const stateful = args as unknown as StatefulArgs
-    return <Stateful {...stateful} key={JSON.stringify(stateful.value)} />
-  }
+  return (
+    <Block
+      {...args}
+      onValueChange={(next, details) => {
+        setValue(next)
+        args.onValueChange?.(next, details)
+      }}
+      value={value}
+    />
+  )
 }
 
 export const documentValue = {

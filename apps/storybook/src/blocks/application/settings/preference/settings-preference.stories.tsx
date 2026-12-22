@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SettingsPreference1 } from '@tc96/blocks/application/settings/preference/settings-preference-1'
-import { SettingsPreference2 } from '@tc96/blocks/application/settings/preference/settings-preference-2'
-import { SettingsPreference3 } from '@tc96/blocks/application/settings/preference/settings-preference-3'
+import { SettingsPreference1 as SettingsPreference1Block } from '@tc96/blocks/application/settings/preference/settings-preference-1'
+import { SettingsPreference2 as SettingsPreference2Block } from '@tc96/blocks/application/settings/preference/settings-preference-2'
+import { SettingsPreference3 as SettingsPreference3Block } from '@tc96/blocks/application/settings/preference/settings-preference-3'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import {
   settingsPreference1Options,
@@ -16,32 +16,37 @@ const meta = {
     options: settingsPreference1Options,
     values: settingsPreference1Values,
   },
-  component: SettingsPreference1,
+  component: SettingsPreference1Block,
   parameters: { layout: 'padded' },
-  subcomponents: { SettingsPreference2, SettingsPreference3 },
+  subcomponents: {
+    SettingsPreference2: SettingsPreference2Block,
+    SettingsPreference3: SettingsPreference3Block,
+  },
   title: 'Blocks/Application/Settings/Preference',
-} satisfies Meta<typeof SettingsPreference1>
+} satisfies Meta<typeof SettingsPreference1Block>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Interface: Story = {}
+export const SettingsPreference1: Story = { name: 'SettingsPreference1' }
 
-export const LanguageAndInterface: Story = {
+export const SettingsPreference2: Story = {
+  name: 'SettingsPreference2',
   parameters: { controls: { disable: true } },
   render: () => (
-    <SettingsPreference2
+    <SettingsPreference2Block
       {...settingsPreference2Data}
       onValueChange={() => undefined}
     />
   ),
 }
 
-export const Appearance: Story = {
+export const SettingsPreference3: Story = {
+  name: 'SettingsPreference3',
   parameters: { controls: { disable: true } },
   render: () => (
-    <SettingsPreference3
+    <SettingsPreference3Block
       {...settingsPreference3Data}
       onColorThemeChange={() => undefined}
       onModeChange={() => undefined}
@@ -60,6 +65,6 @@ export const NamesOpenListbox: Story = {
     const listbox = await within(document.body).findByRole('listbox')
     await expect(listbox).toHaveAccessibleName(name ?? '')
   },
-  render: Appearance.render,
+  render: SettingsPreference3.render,
   tags: ['!dev', '!autodocs'],
 }

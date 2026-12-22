@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SettingsWorkspace1 } from '@tc96/blocks/application/settings/workspace/settings-workspace-1'
-import { SettingsWorkspace2 } from '@tc96/blocks/application/settings/workspace/settings-workspace-2'
+import { SettingsWorkspace1 as SettingsWorkspace1Block } from '@tc96/blocks/application/settings/workspace/settings-workspace-1'
+import { SettingsWorkspace2 as SettingsWorkspace2Block } from '@tc96/blocks/application/settings/workspace/settings-workspace-2'
 import { fn } from 'storybook/test'
 import { timeZones, workspace } from '../fixtures/settings-workspace-1.ts'
 import { roles, seats, team } from '../fixtures/settings-workspace-2.ts'
@@ -18,22 +18,23 @@ const meta = {
     timeZone: workspace.timeZone,
     timeZones,
   },
-  component: SettingsWorkspace1,
+  component: SettingsWorkspace1Block,
   parameters: { layout: 'padded' },
-  subcomponents: { SettingsWorkspace2 },
+  subcomponents: { SettingsWorkspace2: SettingsWorkspace2Block },
   title: 'Blocks/Application/Settings/Workspace',
-} satisfies Meta<typeof SettingsWorkspace1>
+} satisfies Meta<typeof SettingsWorkspace1Block>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const General: Story = {}
+export const SettingsWorkspace1: Story = { name: 'SettingsWorkspace1' }
 
-export const Members: Story = {
+export const SettingsWorkspace2: Story = {
+  name: 'SettingsWorkspace2',
   parameters: { controls: { disable: true } },
   render: () => (
-    <SettingsWorkspace2
+    <SettingsWorkspace2Block
       invitations={team.invitations}
       members={team.members}
       onInvitationAction={() => undefined}

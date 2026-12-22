@@ -29,5 +29,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-onboarding-onboarding1--default"
+  "reference": "blocks-application-onboarding--onboarding-1"
 }

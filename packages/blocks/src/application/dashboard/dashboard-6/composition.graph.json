@@ -85,5 +85,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-application-dashboard-dashboard6--default"
+  "reference": "blocks-application-dashboard--dashboard-6"
 }

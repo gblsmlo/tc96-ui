@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { MagicLink6 } from '@tc96/blocks/application/auth/magic-link/magic-link-6'
+import { MagicLink6 as MagicLink6Block } from '@tc96/blocks/application/auth/magic-link/magic-link-6'
 import { fn } from 'storybook/test'
 import { authLogo, authProviders, gradientMedia } from './fixtures/auth-data'
 
@@ -13,13 +13,13 @@ const meta = {
     showProviders: true,
     signupHref: '/signup',
   },
-  component: MagicLink6,
+  component: MagicLink6Block,
   parameters: { layout: 'fullscreen' },
   title: 'Blocks/Application/Auth/MagicLink',
-} satisfies Meta<typeof MagicLink6>
+} satisfies Meta<typeof MagicLink6Block>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const MediaPanel: Story = {}
+export const MagicLink6: Story = { name: 'MagicLink6' }

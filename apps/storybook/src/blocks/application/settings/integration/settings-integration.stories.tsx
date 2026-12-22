@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SettingsIntegration1 } from '@tc96/blocks/application/settings/integration/settings-integration-1'
-import { SettingsIntegration2 } from '@tc96/blocks/application/settings/integration/settings-integration-2'
-import { SettingsIntegration3 } from '@tc96/blocks/application/settings/integration/settings-integration-3'
-import { SettingsIntegration4 } from '@tc96/blocks/application/settings/integration/settings-integration-4'
-import { SettingsIntegration5 } from '@tc96/blocks/application/settings/integration/settings-integration-5'
-import { SettingsIntegration6 } from '@tc96/blocks/application/settings/integration/settings-integration-6'
-import { SettingsIntegration7 } from '@tc96/blocks/application/settings/integration/settings-integration-7'
-import { SettingsIntegration8 } from '@tc96/blocks/application/settings/integration/settings-integration-8'
+import { SettingsIntegration1 as SettingsIntegration1Block } from '@tc96/blocks/application/settings/integration/settings-integration-1'
+import { SettingsIntegration2 as SettingsIntegration2Block } from '@tc96/blocks/application/settings/integration/settings-integration-2'
+import { SettingsIntegration3 as SettingsIntegration3Block } from '@tc96/blocks/application/settings/integration/settings-integration-3'
+import { SettingsIntegration4 as SettingsIntegration4Block } from '@tc96/blocks/application/settings/integration/settings-integration-4'
+import { SettingsIntegration5 as SettingsIntegration5Block } from '@tc96/blocks/application/settings/integration/settings-integration-5'
+import { SettingsIntegration6 as SettingsIntegration6Block } from '@tc96/blocks/application/settings/integration/settings-integration-6'
+import { SettingsIntegration7 as SettingsIntegration7Block } from '@tc96/blocks/application/settings/integration/settings-integration-7'
+import { SettingsIntegration8 as SettingsIntegration8Block } from '@tc96/blocks/application/settings/integration/settings-integration-8'
 import { fn } from 'storybook/test'
 import { endpoints } from '../fixtures/settings-integration-1.ts'
 import { settingsIntegration2Apps } from '../fixtures/settings-integration-2.ts'
@@ -24,30 +24,31 @@ const meta = {
     onEnabledChange: fn(),
     onEndpointAction: fn(),
   },
-  component: SettingsIntegration1,
+  component: SettingsIntegration1Block,
   parameters: { layout: 'padded' },
   subcomponents: {
-    SettingsIntegration2,
-    SettingsIntegration3,
-    SettingsIntegration4,
-    SettingsIntegration5,
-    SettingsIntegration6,
-    SettingsIntegration7,
-    SettingsIntegration8,
+    SettingsIntegration2: SettingsIntegration2Block,
+    SettingsIntegration3: SettingsIntegration3Block,
+    SettingsIntegration4: SettingsIntegration4Block,
+    SettingsIntegration5: SettingsIntegration5Block,
+    SettingsIntegration6: SettingsIntegration6Block,
+    SettingsIntegration7: SettingsIntegration7Block,
+    SettingsIntegration8: SettingsIntegration8Block,
   },
   title: 'Blocks/Application/Settings/Integration',
-} satisfies Meta<typeof SettingsIntegration1>
+} satisfies Meta<typeof SettingsIntegration1Block>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const WebhookEndpoints: Story = {}
+export const SettingsIntegration1: Story = { name: 'SettingsIntegration1' }
 
-export const ConnectedApps: Story = {
+export const SettingsIntegration2: Story = {
+  name: 'SettingsIntegration2',
   parameters: { controls: { disable: true } },
   render: () => (
-    <SettingsIntegration2
+    <SettingsIntegration2Block
       apps={settingsIntegration2Apps}
       onConnect={() => undefined}
       onDisconnect={() => undefined}
@@ -55,10 +56,11 @@ export const ConnectedApps: Story = {
   ),
 }
 
-export const ApiKeys: Story = {
+export const SettingsIntegration3: Story = {
+  name: 'SettingsIntegration3',
   parameters: { controls: { disable: true } },
   render: () => (
-    <SettingsIntegration3
+    <SettingsIntegration3Block
       keys={settingsIntegration3Keys}
       onActiveChange={() => undefined}
       onCopy={() => undefined}
@@ -68,10 +70,11 @@ export const ApiKeys: Story = {
   ),
 }
 
-export const AppConnections: Story = {
+export const SettingsIntegration4: Story = {
+  name: 'SettingsIntegration4',
   parameters: { controls: { disable: true } },
   render: () => (
-    <SettingsIntegration4
+    <SettingsIntegration4Block
       onAction={() => undefined}
       onCreate={() => undefined}
       sections={settingsIntegration4Sections}
@@ -79,10 +82,11 @@ export const AppConnections: Story = {
   ),
 }
 
-export const IntegrationEvents: Story = {
+export const SettingsIntegration5: Story = {
+  name: 'SettingsIntegration5',
   parameters: { controls: { disable: true } },
   render: () => (
-    <SettingsIntegration5
+    <SettingsIntegration5Block
       apps={settingsIntegration5Apps}
       onChannelChange={() => undefined}
       onConnect={() => undefined}
@@ -91,10 +95,11 @@ export const IntegrationEvents: Story = {
   ),
 }
 
-export const IntegrationsGallery: Story = {
+export const SettingsIntegration6: Story = {
+  name: 'SettingsIntegration6',
   parameters: { controls: { disable: true } },
   render: () => (
-    <SettingsIntegration6
+    <SettingsIntegration6Block
       apps={settingsIntegration6Apps}
       onConnect={() => undefined}
       onDisconnect={() => undefined}
@@ -103,10 +108,11 @@ export const IntegrationsGallery: Story = {
   ),
 }
 
-export const ConnectorCatalog: Story = {
+export const SettingsIntegration7: Story = {
+  name: 'SettingsIntegration7',
   parameters: { controls: { disable: true } },
   render: () => (
-    <SettingsIntegration7
+    <SettingsIntegration7Block
       apps={settingsIntegration7Apps}
       onAction={() => undefined}
       onBuild={() => undefined}
@@ -114,10 +120,11 @@ export const ConnectorCatalog: Story = {
   ),
 }
 
-export const ApiIntegrations: Story = {
+export const SettingsIntegration8: Story = {
+  name: 'SettingsIntegration8',
   parameters: { controls: { disable: true } },
   render: () => (
-    <SettingsIntegration8
+    <SettingsIntegration8Block
       integrations={settingsIntegration8Items}
       onAllPausedChange={() => undefined}
       onCopyKey={() => undefined}

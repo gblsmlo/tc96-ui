@@ -28,4 +28,5 @@ export const Default: Story = {
 export const WithoutLabelIcons: Story = {
   args: { labelIcons: false },
   name: 'Without label icons',
+  tags: ['!dev'],
 }

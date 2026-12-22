@@ -1,6 +1,6 @@
 import type { Card4Meeting } from '@tc96/blocks/application/card/card-4'
 
-export const meetings: Card4Meeting[] = [
+export const card4Meetings: Card4Meeting[] = [
   {
     attendees: [
       { id: 'ana', label: 'Ana Souza' },

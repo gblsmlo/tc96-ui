@@ -89,5 +89,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-application-empty-state-emptystate4--default"
+  "reference": "blocks-application-empty-state--empty-state-4"
 }

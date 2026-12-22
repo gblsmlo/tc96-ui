@@ -430,6 +430,7 @@ export const TasksMountOnceInTheTable: Story = {
     mode: 'table',
     recordText: firstTask.title,
   }),
+  tags: ['!dev', '!autodocs'],
 }
 
 export const TasksMountOnceInTheKanban: Story = {
@@ -439,4 +440,5 @@ export const TasksMountOnceInTheKanban: Story = {
     mode: 'kanban',
     recordText: firstTask.title,
   }),
+  tags: ['!dev', '!autodocs'],
 }

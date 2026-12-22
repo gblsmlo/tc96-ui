@@ -19,5 +19,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-application-record-dialog-tasks-recorddialogtasks2--default"
+  "reference": "blocks-application-record-dialog-tasks--record-dialog-tasks-2"
 }

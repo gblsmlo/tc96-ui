@@ -37,5 +37,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-application-viewsettings-viewsettings5--default"
+  "reference": "blocks-application-view-settings--view-settings-5"
 }
