@@ -21,6 +21,8 @@ export interface PreviewCardPopupProps
   extends PreviewCardPrimitive.Popup.Props {
   /** Alignment of the card against the trigger along the side's edge. */
   align?: PreviewCardPrimitive.Positioner.Props['align']
+  /** Side of the trigger the card opens on. */
+  side?: PreviewCardPrimitive.Positioner.Props['side']
   /** Gap in pixels between the trigger and the card. */
   sideOffset?: PreviewCardPrimitive.Positioner.Props['sideOffset']
   /** Element or ref to position against instead of the trigger. */
@@ -34,6 +36,7 @@ export function PreviewCardPopup({
   className,
   children,
   align = 'center',
+  side = 'bottom',
   sideOffset = 4,
   anchor,
   portalProps,
@@ -46,6 +49,7 @@ export function PreviewCardPopup({
         anchor={anchor}
         className="z-overlay"
         data-slot="preview-card-positioner"
+        side={side}
         sideOffset={sideOffset}
       >
         <PreviewCardPrimitive.Popup

@@ -234,3 +234,23 @@ export const ShowsThePreviewOfTheHoveredLink = meta.story({
     await closePreview(userEvent, 'Second preview')
   },
 })
+
+export const OpensOnTheSideItIsGiven = meta.story({
+  args: { side: 'top' },
+  decorators: [
+    (Story) => (
+      <div className="pt-24">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas, userEvent }) => {
+    const link = canvas.getByRole('link', { name: trigger })
+    await userEvent.tab()
+    const popup = await findPopup()
+    await expect(popup.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      link.getBoundingClientRect().top,
+    )
+    await closePreview(userEvent)
+  },
+})
