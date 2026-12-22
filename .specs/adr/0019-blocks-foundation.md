@@ -33,6 +33,7 @@ As regras de blocks passam a morar em um lugar só, a foundation [`docs/foundati
 | D6. O que continua do ADR 0009 | A direção `blocks` → `patterns` → `primitives`; as categorias e a pasta `<categoria>/<grupo>/`; o item sem a categoria no nome; `block:<nome>` na linha de base da API pública; o alias `blocks` do consumidor |
 | D7. O que continua do ADR 0013 | Um domínio de dados é uma definição sem React, um mapa de partes e um componente fino que monta `Collection`, e `extendCollection` muda a definição |
 | D8. Skills atuais | Onde uma skill de blocks discorda da foundation, vale a foundation. As skills novas vêm depois da migração |
+| D9. Moldura dentro do block | Um block não tem NavBar, sidebar, trilha de navegação nem outra parte do App Shell, e não abre um encaixe para elas (`BLOCK-23`). Quem monta o block é dono da moldura (dono, 2026-12-22) |
 
 A migração está em [`.specs/blocks-foundation/plan.md`](../blocks-foundation/plan.md). O que é um template, como ele é instalado e onde a moldura vai morar são da issue #955, e este ADR não decide nada disso.
 

@@ -202,6 +202,22 @@ test('shared folders of the entity and of the group are allowed', async () => {
   expect(report.failures).toEqual([])
 })
 
+test.each([
+  ['a navbar', "import '@tc96/patterns/navbar/composition/navbar/navbar'"],
+  ['an app shell part', "import '@tc96/patterns/app-shell/core'"],
+  ['a breadcrumb', "import '@tc96/primitives/breadcrumb'"],
+  ['a navbar slot', 'export interface HeaderProps { navbar?: unknown }'],
+])(
+  'a block that reaches %s through its shared folder fails',
+  async (_, text) => {
+    const report = await check({
+      [`blocks/${notes}/notes-1.tsx`]: `import '../shared/header'\n${conforming[`blocks/${notes}/notes-1.tsx`]}`,
+      'blocks/data/notes/shared/header.ts': text,
+    })
+    expect(rulesOf(report)).toEqual(['frame'])
+  },
+)
+
 const entry = (values: object) =>
   JSON.stringify([
     {

@@ -3,7 +3,7 @@
 The source of `@tc96/blocks`, installed by `tc96 add <block>` and edited by the consumer.
 
 - **Rules:** [`docs/foundations/blocks.md`](../../../docs/foundations/blocks.md) (`BLOCK-*`): what a block is, its name and number, its contract, what the consumer changes, its files. This guide cites them and adds only what is particular to this package. Where the two disagree, the foundation wins.
-- **Prefixes and open exceptions:** [`docs/BLOCKS.md`](../../../docs/BLOCKS.md). The unnumbered blocks and the `context` props described below are exceptions listed there, never a model for a new block.
+- **Prefixes and open exceptions:** [`docs/BLOCKS.md`](../../../docs/BLOCKS.md). The unnumbered blocks, the `context` props, the page headers and the `navbar` slots described below are exceptions listed there, never a model for a new block.
 - **Block, pattern or primitive, and which category:** [`docs/architecture/layer-decision-map.md`](../../../docs/architecture/layer-decision-map.md).
 
 The screens that only live in Storybook stay in `apps/storybook/src/templates/` ([ADR 0004](../../../.specs/adr/0004-templates-only-in-storybook.md)) and are not blocks.

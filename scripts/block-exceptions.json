@@ -448,5 +448,56 @@
       "signup-3",
       "signup-6"
     ]
+  },
+  {
+    "rule": "frame",
+    "closedBy": "phase 3",
+    "reason": "a frame, which leaves the catalog (BLOCK-02)",
+    "blocks": [
+      "app-shell-collapsible-sidebar",
+      "app-shell-floating-sidebar",
+      "app-shell-inset-sidebar",
+      "app-shell-section-rail"
+    ]
+  },
+  {
+    "rule": "frame",
+    "closedBy": "phase 3",
+    "reason": "a navbar on its own; question 3 of the plan decides if it leaves the catalog",
+    "blocks": [
+      "navbar-1",
+      "navbar-2",
+      "navbar-3",
+      "navbar-4",
+      "navbar-5",
+      "navbar-6",
+      "navbar-7",
+      "navbar-8",
+      "navbar-9",
+      "navbar-10",
+      "navbar-11",
+      "navbar-12"
+    ]
+  },
+  {
+    "rule": "frame",
+    "closedBy": "phase 3",
+    "reason": "brings a breadcrumb, a page bar or a navbar slot",
+    "blocks": [
+      "dashboard-1",
+      "dashboard-2",
+      "dashboard-3",
+      "dashboard-4",
+      "dashboard-5",
+      "dashboard-6",
+      "dashboard-7",
+      "flow-1",
+      "flow-2",
+      "rich-text-editor-1",
+      "rich-text-editor-2",
+      "rich-text-editor-3",
+      "rich-text-editor-4",
+      "rich-text-editor-5"
+    ]
   }
 ]

@@ -24,7 +24,7 @@ new name of each item are in that plan.
 | Settings | `Settings` | `SettingsAccount1` |
 | Record Dialog | `RecordDialog` | `RecordDialogTasks1` |
 | Record Properties | `RecordProperties` | `RecordPropertiesLeads1` |
-| AI Chat, Card, Dashboard, Empty State, Flow, List, Navbar, Onboarding, Record Group, Record Preview, Rich Text Editor, Stats, Timeline, View Settings | none: the group is the entity | `Card1`, `AiChat1` |
+| Card, Chat (today AI Chat), Dashboard, Empty State, Flow, List, Navbar, Onboarding, Record Group, Record Preview, Rich Text Editor, Stats, Timeline, View Settings | none: the group is the entity | `Card1`, `Chat1` |
 
 ## Exceptions
 
@@ -47,6 +47,7 @@ needed fails the check until it leaves the list.
 | `BLOCK-11` | no `context` in the props |
 | `BLOCK-19` | a `shared` folder serves one group |
 | `BLOCK-20` | no page for a single block |
+| `BLOCK-23` | no import of a navbar, app shell, sidebar or breadcrumb, and no `navbar` or `breadcrumbs` prop |
 | `BLOCK-21` | the composition graph names the block and a story that exists |
 
 ### Checked in review
@@ -54,6 +55,7 @@ needed fails the check until it leaves the list.
 | Blocks | Rule | Reason | Closed by |
 |---|---|---|---|
 | the four `app-shell-*`, `layout-1` to `layout-5`, `single-shell-1` | `BLOCK-02` | frames published before the rule | phase 3 |
+| `ai-chat-1` | `BLOCK-23` | its page header is built by hand, so the script does not see it | phase 3 |
 | `tasks` | `BLOCK-10` | `Tasks2` exists only as a story | phase 4 |
 | `finance` | `BLOCK-17`, `BLOCK-18` | five blocks in one item, mounted by an internal component | phase 4 |
 | blocks with default texts in Brazilian Portuguese | `BLOCK-14` | written before the rule | issue #953 |

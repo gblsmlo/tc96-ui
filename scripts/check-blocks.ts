@@ -18,6 +18,7 @@ export const blockRules = {
   graph: 'BLOCK-21',
   page: 'BLOCK-20',
   'use-case-prop': 'BLOCK-11',
+  frame: 'BLOCK-23',
   'block-import': 'BLOCK-03',
   shared: 'BLOCK-19',
 } as const
@@ -164,7 +165,10 @@ function specifiersOf(file: string) {
   return specifiers
 }
 
-function declaresContext(file: string) {
+const frameModule =
+  /^@tc96\/(?:patterns\/(?:app-shell|navbar)|primitives\/(?:sidebar|breadcrumb))(?:\/|$)/
+
+function declaresProp(file: string, ...names: string[]) {
   let found = false
   const visit = (node: ts.Node, inProps: boolean) => {
     const props =
@@ -174,13 +178,31 @@ function declaresContext(file: string) {
     if (
       props &&
       ts.isPropertySignature(node) &&
-      node.name.getText() === 'context'
+      names.includes(node.name.getText())
     )
       found = true
     if (!found) ts.forEachChild(node, (child) => visit(child, props))
   }
   visit(parse(file), false)
   return found
+}
+
+/** The files of a block and the shared ones it reaches inside `blocksRoot`. */
+function reachable(entry: string, blocksRoot: string) {
+  const files = new Set([entry])
+  for (const file of files)
+    for (const specifier of specifiersOf(file)) {
+      const target = specifier.startsWith('@tc96/blocks/')
+        ? moduleFile(
+            join(blocksRoot, 'index.ts'),
+            `./${specifier.slice('@tc96/blocks/'.length)}`,
+          )
+        : specifier.startsWith('.')
+          ? moduleFile(file, specifier)
+          : undefined
+      if (target) files.add(target)
+    }
+  return files
 }
 
 interface Graph {
@@ -266,8 +288,15 @@ export function checkBlocks({
     }
 
     for (const file of existsSync(folder) ? sourceFiles(folder) : [])
-      if (declaresContext(file))
+      if (declaresProp(file, 'context'))
         fail('use-case-prop', 'the props take a `context`', file)
+
+    for (const file of existsSync(index) ? reachable(index, blocksRoot) : []) {
+      const part = specifiersOf(file).find((name) => frameModule.test(name))
+      if (part) fail('frame', `imports ${part}`, file)
+      if (declaresProp(file, 'navbar', 'breadcrumbs'))
+        fail('frame', 'the props take a part of the page frame', file)
+    }
   }
 
   for (const file of sourceFiles(blocksRoot)) {
