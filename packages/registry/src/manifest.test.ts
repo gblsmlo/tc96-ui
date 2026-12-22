@@ -99,6 +99,20 @@ test('answers a replaced name with the blocks that took its place', () => {
     for (const block of blocks) expect(isBlock(block)).toBe(true)
   }
 })
+test('lists every replaced name in the migration guide', () => {
+  const guide = readFileSync(
+    resolve(import.meta.dir, '../../../docs/migrate-to-package.md'),
+    'utf8',
+  )
+  const section = guide.split('## 10. Block names that changed')[1] ?? ''
+  const rows = [...section.matchAll(/^\| `([^`]+)` \| (.+) \|$/gm)].map(
+    ([, name = '', blocks = '']) => [
+      name,
+      [...blocks.matchAll(/`([^`]+)`/g)].map(([, block]) => block),
+    ],
+  )
+  expect(Object.fromEntries(rows)).toEqual(replacedItems)
+})
 test('selects no pattern and no unknown item', () => {
   expect(() => selectItems(['collection'])).toThrow('Unknown block: collection')
   expect(() => selectItems(['filter-builder'])).toThrow('Unknown block')

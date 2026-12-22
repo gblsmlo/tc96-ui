@@ -11,6 +11,7 @@ The ui components and the patterns are no longer copied into your repository. Th
 - [7. Sizes and spacing](#7-sizes-and-spacing)
 - [8. Blocks already installed](#8-blocks-already-installed)
 - [9. components.json](#9-componentsjson)
+- [10. Block names that changed](#10-block-names-that-changed)
 - [Checklist](#checklist)
 
 For the package entries and the styles, see the [`@tc96/ui` README](../packages/ui/README.md).
@@ -156,6 +157,48 @@ Point `ui`, `components` and `patterns` at the package. `tc96 init` writes this 
 ```
 
 `tc96 add button` and `tc96 add collection` are now refused with exit code 1 and a message that names the package.
+
+## 10. Block names that changed
+
+A block you already installed keeps working: nothing in your repository changes. `tc96 add` refuses the old name and answers with the new one.
+
+| Old name | New name |
+| --- | --- |
+| `ai-chat-1` | `chat-1` |
+| `crm` | `crm-1`, `crm-2`, `crm-3` |
+| `document-1` | `documents-1` |
+| `document-2` | `documents-2` |
+| `finance` | `finance-1`, `finance-2`, `finance-3`, `finance-4`, `finance-5` |
+| `inventory` | `inventory-1` |
+| `legal` | `legal-1`, `legal-2`, `legal-3`, `legal-4`, `legal-5`, `legal-6`, `legal-7` |
+| `marketing` | `marketing-1` |
+| `record-dialog-3` | `record-dialog-leads-1` |
+| `record-dialog-4` | `record-dialog-contacts-1` |
+| `record-dialog-7` | `record-dialog-projects-1` |
+| `record-dialog-document-1` | `record-dialog-documents-1` |
+| `record-dialog-document-2` | `record-dialog-documents-2` |
+| `record-dialog-document-3` | `record-dialog-documents-3` |
+| `record-dialog-legal` | `record-dialog-legal-1` |
+| `record-dialog-task-1` | `record-dialog-tasks-1` |
+| `record-dialog-task-2` | `record-dialog-tasks-2` |
+| `record-properties-calendar` | `record-properties-calendar-1` |
+| `record-properties-contacts` | `record-properties-contacts-1` |
+| `record-properties-leads` | `record-properties-leads-1` |
+| `record-properties-legal` | `record-properties-legal-1` |
+| `record-properties-notes` | `record-properties-notes-1` |
+| `record-properties-projects` | `record-properties-projects-1` |
+| `revenue` | `revenue-1`, `revenue-2` |
+| `stats-finance` | `stats-8` |
+| `support` | `support-1`, `support-2` |
+| `tasks` | `tasks-1`, `tasks-2` |
+| `team` | `team-1` |
+
+- An item with several new names was one block with several screens. Install the ones you use.
+- The component, its props type, the definition and the parts follow the new name: `Inventory`, `inventoryDefinition` and `inventoryParts` are `Inventory1`, `inventory1Definition` and `inventory1Parts` in `inventory-1`.
+- The Auth blocks keep their names and move into the folder of their entity: `auth/login-1` is `auth/login/login-1`.
+- `app-shell-*`, `navbar-*`, `layout-*` and `single-shell-1` left the catalog with no new name. Build the frame of the app with the `app-shell` and `navbar` patterns.
+
+To move to a new name, install it next to the old folder, carry your edits over and delete the old folder.
 
 ## Checklist
 

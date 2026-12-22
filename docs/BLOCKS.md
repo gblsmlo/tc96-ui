@@ -1,6 +1,6 @@
 # Blocks
 
-- Status: draft
+- Status: verified
 - Applies to: `packages/blocks`, its items in `packages/registry` and its stories in `apps/storybook/src/blocks`
 
 The rules are in [foundations/blocks.md](foundations/blocks.md) (`BLOCK-*`),
@@ -9,9 +9,8 @@ what belongs to this project: the prefix of each group and the open exceptions.
 Whether a new piece is a block at all:
 [architecture/layer-decision-map.md](architecture/layer-decision-map.md).
 
-The map stays in draft while an exception below has a phase of the
-[migration plan](../.specs/blocks-foundation/plan.md) to close it. The old and
-new name of each item are in that plan.
+The old and new name of each item:
+[migrate-to-package.md](migrate-to-package.md#10-block-names-that-changed).
 
 ## Prefix of each group
 
@@ -28,8 +27,7 @@ new name of each item are in that plan.
 
 ## Exceptions
 
-`BLOCK-22`. A new block enters with none. "Phase" is a phase of the
-[migration plan](../.specs/blocks-foundation/plan.md).
+`BLOCK-22`. A new block enters with none.
 
 ### Checked by a script
 

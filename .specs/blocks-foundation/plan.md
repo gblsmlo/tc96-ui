@@ -1,6 +1,6 @@
 # Foundation de blocks: plano
 
-- **Status:** aprovado pelo dono em 2026-12-22; fase 1 no PR #956, fase 2 no #957, fase 3 nos #958 e #959; fase 4 em andamento (`tasks` no #960, Auth no #963, Record Dialog e Record Properties no #964, Record Group e Record Preview no #965)
+- **Status:** aprovado pelo dono em 2026-12-22; fase 1 no PR #956, fase 2 no #957, fase 3 nos #958 e #959; fase 4 no #960 (`tasks`), #963 (Auth), #964 (Record Dialog e Record Properties), #965 (Record Group e Record Preview), #966 (entidades de um block só), #967 (`finance`), #969 (`crm`), #970 (`support`), #971 (`revenue`) e #972 (`legal`); fase 5 no #973; fase 6 no #974. Resta só a exceção de `projects`, da issue #845
 - **Date:** 2026-12-22
 - **Origin:** pedido do dono em 2026-12-22: criar uma base sólida e documentada para blocks, seguida com rigidez, com o nome no modelo `Tasks1` e `Tasks2`; as decisões e skills anteriores não contam
 - **Regras:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), decididas no [ADR 0019](../adr/0019-blocks-foundation.md)

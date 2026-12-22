@@ -62,6 +62,8 @@ A block that left the catalog under its old name is refused too, with the names 
 tasks was replaced by tasks-1, tasks-2. Install with: tc96 add <name>
 ```
 
+Every old name is in [Block names that changed](./migrate-to-package.md#10-block-names-that-changed).
+
 ### add --theme
 
 Installs one theme preset as the only theme of the project, alone or together with items. See [Themes](#themes).
