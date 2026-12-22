@@ -50,6 +50,15 @@ const sidebarMenuButtonVariants = cva(
   },
 )
 
+async function saveOpenState(open: boolean): Promise<void> {
+  await cookieStore.set({
+    expires: Date.now() + SIDEBAR_COOKIE_MAX_AGE * 1000,
+    name: SIDEBAR_COOKIE_NAME,
+    path: '/',
+    value: String(open),
+  })
+}
+
 export type SidebarContextProps = {
   state: 'expanded' | 'collapsed'
   open: boolean
@@ -74,7 +83,7 @@ export function useSidebar(): SidebarContextProps {
 
 /**
  * The wrapper that holds the sidebar state and lays the sidebar beside its `SidebarInset`. Every other `Sidebar*` part must render inside it.
- * Ctrl or Cmd plus `B` toggles the sidebar, and every change to the open state is saved in the `sidebar_state` cookie for 7 days.
+ * Ctrl or Cmd plus `B` toggles the sidebar, and every change of the open state on screen is saved in the `sidebar_state` cookie for 7 days.
  * Below the `md` breakpoint the sidebar is a separate, closed-by-default sheet that `useSidebar` exposes as `openMobile`.
  */
 export function SidebarProvider({
@@ -101,21 +110,20 @@ export function SidebarProvider({
   const [_open, _setOpen] = React.useState(defaultOpen)
   const open = openProp ?? _open
   const setOpen = React.useCallback(
-    async (value: boolean | ((value: boolean) => boolean)) => {
+    (value: boolean | ((value: boolean) => boolean)) => {
       const openState = typeof value === 'function' ? value(open) : value
       _setOpen(openState)
       setOpenProp?.(openState)
-
-      // This sets the cookie to keep the sidebar state.
-      await cookieStore.set({
-        expires: Date.now() + SIDEBAR_COOKIE_MAX_AGE * 1000,
-        name: SIDEBAR_COOKIE_NAME,
-        path: '/',
-        value: String(openState),
-      })
     },
     [setOpenProp, open],
   )
+
+  const savedOpen = React.useRef(open)
+  React.useEffect(() => {
+    if (savedOpen.current === open) return
+    savedOpen.current = open
+    void saveOpenState(open)
+  }, [open])
 
   // Helper to toggle the sidebar.
   const toggleSidebar = React.useCallback(() => {
@@ -187,6 +195,7 @@ export function Sidebar({
   variant = 'sidebar',
   collapsible = 'offcanvas',
   className,
+  style,
   children,
   ...props
 }: React.ComponentProps<'div'> & {
@@ -194,7 +203,7 @@ export function Sidebar({
   side?: 'left' | 'right'
   /** `sidebar` is flush with the edge and has a border; `floating` and `inset` leave a gap around it, and `inset` expects a `SidebarInset` beside it. */
   variant?: 'sidebar' | 'floating' | 'inset'
-  /** How it collapses: `offcanvas` slides out of view, `icon` shrinks to an icon-only column, `none` never collapses. Defaults to `offcanvas`. */
+  /** How it collapses: `offcanvas` slides out of view and out of the tab order, `icon` shrinks to an icon-only column, `none` never collapses. Defaults to `offcanvas`. */
   collapsible?: 'offcanvas' | 'icon' | 'none'
 }): React.ReactElement {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
@@ -207,6 +216,7 @@ export function Sidebar({
           className,
         )}
         data-slot="sidebar"
+        style={style}
         {...props}
       >
         {children}
@@ -216,9 +226,9 @@ export function Sidebar({
 
   if (isMobile) {
     return (
-      <Sheet onOpenChange={setOpenMobile} open={openMobile} {...props}>
+      <Sheet onOpenChange={setOpenMobile} open={openMobile}>
         <SheetPopup
-          className="w-(--sidebar-width)"
+          className={cn('w-(--sidebar-width)', className)}
           data-mobile="true"
           data-sidebar="sidebar"
           data-slot="sidebar"
@@ -227,8 +237,10 @@ export function Sidebar({
           style={
             {
               '--sidebar-width': SIDEBAR_WIDTH_MOBILE,
+              ...style,
             } as React.CSSProperties
           }
+          {...props}
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Sidebar</SheetTitle>
@@ -276,10 +288,11 @@ export function Sidebar({
           className,
         )}
         data-slot="sidebar-container"
+        style={style}
         {...props}
       >
         <div
-          className="flex h-full w-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border group-data-[variant=floating]:shadow-(shadow:--sidebar-shadow)"
+          className="flex h-full w-full flex-col bg-sidebar transition-[visibility] duration-medium group-data-[collapsible=offcanvas]:invisible group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border group-data-[variant=floating]:shadow-(shadow:--sidebar-shadow)"
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
         >
@@ -331,7 +344,7 @@ export function SidebarRail({
         'absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-[translate,left,right,background-color] ease-in-out after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] hover:after:bg-sidebar-border group-data-[side=left]:-right-4 group-data-[side=right]:left-0 sm:flex',
         'in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize',
         '[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize',
-        'group-data-[collapsible=offcanvas]:translate-x-0 hover:group-data-[collapsible=offcanvas]:bg-sidebar group-data-[collapsible=offcanvas]:after:left-full',
+        'group-data-[collapsible=offcanvas]:visible group-data-[collapsible=offcanvas]:translate-x-0 hover:group-data-[collapsible=offcanvas]:bg-sidebar group-data-[collapsible=offcanvas]:after:left-full',
         '[[data-side=left][data-collapsible=offcanvas]_&]:-right-2',
         '[[data-side=right][data-collapsible=offcanvas]_&]:-left-2',
         className,
@@ -585,7 +598,7 @@ export function SidebarMenuButton({
   render,
   ...props
 }: useRender.ComponentProps<'button'> & {
-  /** Marks the current page: sets `data-active` and highlights the button. */
+  /** Marks the current page: sets `data-active` and highlights the button. Pass `aria-current="page"` too: it is not set here, because the button may toggle a section instead. */
   isActive?: boolean
   /** A label shown in a right-side tooltip, only while the sidebar is collapsed on desktop. A string is the tooltip content; an object is passed to `TooltipPopup`. */
   tooltip?: string | React.ComponentProps<typeof TooltipPopup>
@@ -690,7 +703,7 @@ export function SidebarMenuBadge({
   )
 }
 
-/** A loading placeholder shaped like a menu item, with a text bar of random width between 50% and 90%. */
+/** A loading placeholder shaped like a menu item, with a text bar of random width between 50% and 90%. It announces nothing: mark the region that loads with `aria-busy`. */
 export function SidebarMenuSkeleton({
   className,
   showIcon = false,
@@ -774,7 +787,7 @@ export function SidebarMenuSubButton({
 }: useRender.ComponentProps<'a'> & {
   /** Text size, `md` by default. */
   size?: 'sm' | 'md'
-  /** Marks the current page: sets `data-active` and highlights the link. */
+  /** Marks the current page: sets `data-active` and highlights the link. Pass `aria-current="page"` too: it is not set here. */
   isActive?: boolean
 }): React.ReactElement {
   const defaultProps = {
