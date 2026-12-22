@@ -1,6 +1,6 @@
 # Foundation de blocks: plano
 
-- **Status:** aprovado pelo dono em 2026-12-22; fase 1 no PR #956, fase 2 no #957, fase 3 nos #958 e #959
+- **Status:** aprovado pelo dono em 2026-12-22; fase 1 no PR #956, fase 2 no #957, fase 3 nos #958 e #959; fase 4 em andamento, com `tasks` primeiro
 - **Date:** 2026-12-22
 - **Origin:** pedido do dono em 2026-12-22: criar uma base sólida e documentada para blocks, seguida com rigidez, com o nome no modelo `Tasks1` e `Tasks2`; as decisões e skills anteriores não contam
 - **Regras:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), decididas no [ADR 0019](../adr/0019-blocks-foundation.md)

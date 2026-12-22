@@ -3,7 +3,7 @@ import type {
   TasksPerson,
   TasksTag,
   TasksTask,
-} from '@tc96/blocks/data/tasks'
+} from '@tc96/blocks/data/tasks/tasks-2'
 
 export const tasks2People: TasksPerson[] = [
   { id: 'marina', label: 'Marina Peres' },

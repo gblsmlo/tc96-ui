@@ -89,6 +89,26 @@ test('a conforming domain passes and shared is not a domain', async () => {
   expect(report.failures).toEqual([])
 })
 
+test('numbered blocks of one entity are a domain each, with the shared folder of the entity', async () => {
+  const entity = join(root, 'sample')
+  const files: Record<string, string> = {
+    'shared/sample-definition.ts': definition,
+    'shared/sample-parts.tsx': parts,
+    'sample-1/sample-1.tsx': mount.replaceAll(
+      "'./sample-",
+      "'../shared/sample-",
+    ),
+    'sample-2/sample-2.tsx': 'export const Sample2 = () => null\n',
+  }
+  for (const [name, text] of Object.entries(files)) {
+    await mkdir(join(entity, name, '..'), { recursive: true })
+    await writeFile(join(entity, name), text)
+  }
+  const report = checkDomains({ dataRoot: root, uiRoot })
+  expect(report.domains).toEqual(['sample-1', 'sample-2'])
+  expect(rulesOf(report)).toEqual(['sample-2: mounts-collection'])
+})
+
 test('separate-definition: a collection declared in the mount fails', async () => {
   const report = await sample({
     'sample.tsx': `import { Collection } from '@tc96/patterns/collection/composition/collection/collection'

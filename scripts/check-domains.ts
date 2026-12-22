@@ -1019,24 +1019,38 @@ function isValueReference(node: ts.Identifier) {
   return true
 }
 
-export function findDomains(dataRoot: string): Domain[] {
-  return readdirSync(dataRoot, { withFileTypes: true })
-    .filter(
-      (item) =>
-        isDirectoryEntry(item, join(dataRoot, item.name)) &&
-        item.name !== 'shared',
-    )
+const foldersOf = (directory: string) =>
+  readdirSync(directory, { withFileTypes: true })
+    .filter((item) => isDirectoryEntry(item, join(directory, item.name)))
     .map((item) => item.name)
     .sort()
-    .map((name) => {
-      const directory = join(dataRoot, name)
-      return {
+
+/** Each folder of the data root, or each numbered block inside it together with the `shared` folder of the entity. */
+export function findDomains(dataRoot: string): Domain[] {
+  return foldersOf(dataRoot)
+    .filter((entity) => entity !== 'shared')
+    .flatMap((entity) => {
+      const folder = join(dataRoot, entity)
+      const blocks = foldersOf(folder).filter(
+        (name) =>
+          name.startsWith(`${entity}-`) &&
+          /^\d+$/.test(name.slice(entity.length + 1)),
+      )
+      const domain = (name: string, directory: string, roots: string[]) => ({
         name,
         directory,
-        files: walk(directory).filter(
-          (file) => /\.tsx?$/.test(file) && !isTestFile(file),
-        ),
-      }
+        files: roots
+          .flatMap((root) => walk(root))
+          .filter((file) => /\.tsx?$/.test(file) && !isTestFile(file)),
+      })
+      return blocks.length
+        ? blocks.map((name) =>
+            domain(name, join(folder, name), [
+              join(folder, name),
+              join(folder, 'shared'),
+            ]),
+          )
+        : [domain(entity, folder, [folder])]
     })
 }
 

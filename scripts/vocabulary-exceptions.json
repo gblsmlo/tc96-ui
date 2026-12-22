@@ -45,7 +45,7 @@
     "reason": "finance-labels.ts feeds the React-free finance definitions and @tc96/ui/lib/vocabulary imports Phosphor, so the property, empty and state labels are repeated; finance-definition.test.ts fails when they differ from the vocabulary."
   },
   {
-    "file": "packages/blocks/src/data/tasks/tasks-definition.ts",
+    "file": "packages/blocks/src/data/tasks/shared/tasks-definition.ts",
     "match": "status and priority labels come from the vocabulary",
     "reason": "tasksDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the status and priority labels are repeated; tasks-definition.test.ts fails when they differ from statusLabels and priorityLabels."
   },
@@ -145,7 +145,7 @@
     "reason": "supportTicketsDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Pendente status option is repeated; support-definition.test.ts fails when they differ from stateLabels."
   },
   {
-    "file": "packages/blocks/src/data/tasks/tasks-definition.ts",
+    "file": "packages/blocks/src/data/tasks/shared/tasks-definition.ts",
     "match": "the property label",
     "reason": "tasksDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Prioridade, Status and Tags labels are repeated; tasks-definition.test.ts fails when they differ from propertyLabels."
   },

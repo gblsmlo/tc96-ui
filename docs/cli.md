@@ -56,6 +56,12 @@ Then import it: import { Checklist } from '@tc96/ui/web' (or from '@tc96/ui/web/
 
 For a ui item the message reads `button is a ui component published in @tc96/ui; ...` and suggests `import { Button } from '@tc96/ui/web' (or from '@tc96/ui/web/primitives/button')`.
 
+A block that left the catalog under its old name is refused too, with the names that took its place:
+
+```text
+tasks was replaced by tasks-1, tasks-2. Install with: tc96 add <name>
+```
+
 ### add --theme
 
 Installs one theme preset as the only theme of the project, alone or together with items. See [Themes](#themes).

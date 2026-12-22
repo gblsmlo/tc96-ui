@@ -1,6 +1,6 @@
 import type { PropertyTone } from '@tc96/primitives/property-meta'
-import type { DataCollectionPerson } from '../shared/collection/types'
-import type { DataPriority } from '../shared/properties/data-priority'
+import type { DataCollectionPerson } from '../../shared/collection/types'
+import type { DataPriority } from '../../shared/properties/data-priority'
 
 export type TasksStatus = 'canceled' | 'done' | 'in-progress' | 'todo'
 
@@ -33,7 +33,7 @@ export interface TasksTask {
   priority: TasksPriority | null
   kindId: string | null
   status: TasksStatus
-  /** Drawn only by a definition that declares `record.subRecords` on `subtasks`, as Tasks2 does. */
+  /** Drawn only by a definition with `add.subRecords` on `subtasks`, as the one of Tasks2. */
   subtasks?: TasksTask[]
   tagIds: string[]
   title: string
