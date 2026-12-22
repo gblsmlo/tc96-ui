@@ -48,7 +48,7 @@ Why each rule exists, with its contrast: `ACCESSIBILITY.md`.
 
 | Name | Selectors | Description |
 | --- | --- | --- |
-| `layout` | `z-50` | stacking |
+| `layout` | `z-overlay` | stacking |
 
 #### Popup (`menu-popup`)
 
@@ -166,7 +166,7 @@ A `MenuPopup` with `side="inline-end"`, `align="start"`, `sideOffset={0}` and `a
 | `unchecked` | `data-unchecked:bg-input` | |
 | `disabled` | `data-disabled:opacity-64` | |
 | `focus` | `outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background` | |
-| `motion` | `transition-[background-color,box-shadow] duration-200` | |
+| `motion` | `transition-[background-color,box-shadow] duration-normal` | |
 
 #### Thumb, `switch`
 
