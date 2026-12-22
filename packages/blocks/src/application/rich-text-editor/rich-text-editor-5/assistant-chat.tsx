@@ -134,7 +134,7 @@ function statusText(run: RunState, labels: RichTextEditor5Labels): string {
 
 function AssistantAvatar(): ReactElement {
   return (
-    <Avatar className="[--avatar-size:--spacing(7)]">
+    <Avatar>
       <AvatarFallback>
         <SparkleIcon aria-hidden="true" />
       </AvatarFallback>

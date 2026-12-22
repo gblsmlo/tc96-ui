@@ -1,5 +1,9 @@
 import type { PersonPropertyOption, PropertyOption } from '@tc96/patterns'
-import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
+import {
+  Avatar,
+  AvatarFallback,
+  type AvatarSize,
+} from '@tc96/primitives/avatar'
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import type { IconModule } from '@thesvg/icons'
 import googleAds from '@thesvg/icons/google-ads'
@@ -337,11 +341,11 @@ export const unreadLabel = (count: number) =>
   count === 1 ? '1 não lida' : `${count} não lidas`
 
 export function LeadAvatar({
-  className,
   lead,
-}: Readonly<{ className?: string; lead: Lead }>) {
+  size,
+}: Readonly<{ lead: Lead; size?: AvatarSize }>) {
   return (
-    <Avatar aria-hidden="true" className={className}>
+    <Avatar aria-hidden="true" size={size}>
       <AvatarFallback>{lead.initials}</AvatarFallback>
     </Avatar>
   )

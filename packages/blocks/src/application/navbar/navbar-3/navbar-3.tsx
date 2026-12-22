@@ -255,7 +255,7 @@ export function Navbar3({
               <Button aria-label={texts.account} size="icon" variant="ghost" />
             }
           >
-            <Avatar className="size-7">
+            <Avatar>
               {user.avatarUrl ? (
                 <AvatarImage alt="" src={user.avatarUrl} />
               ) : null}

@@ -30,7 +30,7 @@ export interface ChatsPanelItemProps extends Omit<
   useRender.ComponentProps<'button'>,
   'children' | 'name'
 > {
-  /** The avatar; hidden from assistive technology. */
+  /** The avatar, an `<Avatar size="lg">` to match the skeleton; hidden from assistive technology. */
   avatar: ReactNode
   /** Brand mark of the channel, an `@thesvg/icons` module drawn as an image. */
   channel?: Pick<IconModule, 'svg' | 'title'>

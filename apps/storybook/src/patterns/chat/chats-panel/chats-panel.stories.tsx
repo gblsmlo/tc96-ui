@@ -10,6 +10,7 @@ import {
   ViewSettings,
   ViewSettingsSection,
 } from '@tc96/patterns'
+import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
 import { MenuRadioGroup, MenuRadioItem } from '@tc96/primitives/menu'
 import { expect, fn, isInaccessible, userEvent, within } from 'storybook/test'
 import { Slot } from '../../../test-utils/anatomy-slot'
@@ -20,11 +21,7 @@ import {
 } from './chats-panel-controls.ts'
 import { ItemCanvas, SkeletonCanvas } from './chats-panel-frame.tsx'
 import { ChatInbox } from './chats-panel-inbox.tsx'
-import {
-  ChatItems,
-  ComposedChatsPanel,
-  StandaloneList,
-} from './chats-panel-layouts.tsx'
+import { ComposedChatsPanel, StandaloneList } from './chats-panel-layouts.tsx'
 import { LeadQualificationScreen } from './chats-panel-lead-qualification.tsx'
 import { ChatAvatar, channels, chats, unreadLabel } from './fixtures/chats'
 
@@ -110,7 +107,7 @@ export const ListWithoutPanel: Story = {
 }
 
 const AvatarSlot = () => (
-  <span className="flex size-(--avatar-size) items-center justify-center rounded-full border border-dashed text-muted-foreground text-xs">
+  <span className="flex size-10 items-center justify-center rounded-full border border-dashed text-muted-foreground text-xs">
     avatar
   </span>
 )
@@ -285,7 +282,7 @@ export const ActionsOmittedWithoutProp: Story = {
   },
 }
 
-export const AvatarSizeFromPanel: Story = {
+export const LargeItemAvatar: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => <ComposedChatsPanel {...chatsPanelControlArgs} />,
   play: async ({ canvasElement }) => {
@@ -294,15 +291,19 @@ export const AvatarSizeFromPanel: Story = {
   },
 }
 
-export const ClassNameOverridesAvatarSize: Story = {
+export const PanelKeepsTheAvatarSize: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
-    <ChatsPanel
-      className="h-[32rem] w-96 [--avatar-size:--spacing(8)]"
-      title="Chat"
-    >
+    <ChatsPanel className="h-[32rem] w-96" title="Chat">
       <ChatsPanelList>
-        <ChatItems channel itemElement="button" preview selected={false} time />
+        <ChatsPanelItem
+          avatar={
+            <Avatar>
+              <AvatarFallback>MC</AvatarFallback>
+            </Avatar>
+          }
+          name="Marina Costa"
+        />
       </ChatsPanelList>
     </ChatsPanel>
   ),
@@ -576,9 +577,9 @@ export const SkeletonSharesItemRowBox: Story = {
       button.getBoundingClientRect().height,
     )
     const avatar = row?.querySelector('[data-slot="skeleton"]')
-    await expect(avatar?.className).toContain('size-(--avatar-size)')
     await expect(avatar?.className).toContain('rounded-full')
     await expect(avatar?.getBoundingClientRect().width).toBe(40)
+    await expect(avatar?.getBoundingClientRect().height).toBe(40)
   },
 }
 

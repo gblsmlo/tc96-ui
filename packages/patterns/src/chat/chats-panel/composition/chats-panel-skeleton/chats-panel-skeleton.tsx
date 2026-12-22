@@ -26,7 +26,7 @@ export function ChatsPanelItemSkeleton({
       data-slot="chats-panel-item-skeleton"
     >
       <div className={chatsPanelAvatarSlotClassName}>
-        <Skeleton className="size-(--avatar-size) rounded-full" />
+        <Skeleton className="size-10 rounded-full" />
       </div>
       <div className={chatsPanelTextClassName}>
         <div className={chatsPanelLineClassName}>

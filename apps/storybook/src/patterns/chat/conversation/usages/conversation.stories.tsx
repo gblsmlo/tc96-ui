@@ -101,7 +101,7 @@ const meta = {
                   animateEntrance={message.own}
                   author="Casey"
                   avatar={
-                    <Avatar aria-hidden="true" className="size-7 text-xs">
+                    <Avatar aria-hidden="true">
                       <AvatarFallback>C</AvatarFallback>
                     </Avatar>
                   }

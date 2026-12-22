@@ -23,7 +23,7 @@ function member(name: string, extra: Partial<ChatMemberEntry> = {}) {
       </Button>
     ),
     avatar: (
-      <Avatar aria-hidden="true" className="size-7 text-xs">
+      <Avatar aria-hidden="true">
         <AvatarFallback>{name.charAt(0)}</AvatarFallback>
       </Avatar>
     ),

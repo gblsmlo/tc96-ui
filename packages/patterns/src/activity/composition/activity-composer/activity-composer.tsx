@@ -16,7 +16,7 @@ export function ActivityComposer({
     children: (
       <>
         <div
-          className="flex h-8 items-center justify-center [--avatar-size:--spacing(8)]"
+          className="flex h-8 items-center justify-center"
           data-slot="activity-composer-leading"
         >
           {leading}

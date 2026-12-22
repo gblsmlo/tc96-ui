@@ -66,7 +66,7 @@ export function FlowInspectorDetails({
             <dd className="min-w-0 break-words">
               {item.owner ? (
                 <span className="flex items-center gap-2">
-                  <Avatar className="[--avatar-size:--spacing(4)] text-[0.625rem]">
+                  <Avatar size="sm">
                     {item.owner.avatarUrl ? (
                       <AvatarImage alt="" src={item.owner.avatarUrl} />
                     ) : null}

@@ -33,7 +33,7 @@ export function ChatMessageLayout({
   })
 }
 
-/** The avatar slot, 28px wide, aligned with the content row. */
+/** The avatar slot, 32px wide, aligned with the content row. */
 export function ChatMessageAvatar({
   className,
   ...props
@@ -41,7 +41,7 @@ export function ChatMessageAvatar({
   return (
     <div
       data-slot="chat-message-avatar"
-      className={cn('col-start-1 row-start-2 w-7', className)}
+      className={cn('col-start-1 row-start-2 w-8', className)}
       {...props}
     />
   )

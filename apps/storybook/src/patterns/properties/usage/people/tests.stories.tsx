@@ -94,9 +94,9 @@ export const AppliedPersonIsAvatarAndNameChip: Story = {
 
     await expect(chip.querySelector('[data-slot="avatar"]')).toHaveAttribute(
       'data-size',
-      'xs',
+      'sm',
     )
-    await esperarAvatarComAresta(chip, 16)
+    await esperarAvatarComAresta(chip, 24)
     await expect(
       within(chip).getByRole('button', { name: 'Remover Bruno Lima' }),
     ).toBeInTheDocument()
@@ -224,13 +224,13 @@ export const ReadOnlyHasNoEditingControls: Story = {
   },
 }
 
-export const ReadOnlyUsesXsAvatar: Story = {
+export const ReadOnlyUsesSmAvatar: Story = {
   args: { onValueChange: undefined, readOnly: true },
   play: async ({ canvasElement }) => {
     await expect(
       canvasElement.querySelector('[data-slot="avatar"]'),
-    ).toHaveAttribute('data-size', 'xs')
-    await esperarAvatarComAresta(canvasElement, 16)
+    ).toHaveAttribute('data-size', 'sm')
+    await esperarAvatarComAresta(canvasElement, 24)
   },
 }
 

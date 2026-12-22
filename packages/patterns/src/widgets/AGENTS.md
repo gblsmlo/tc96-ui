@@ -49,7 +49,7 @@ Charts, time and markup:
 - `WorldClockWidget` renders every clock from one instant; without `now` it ticks every second, with `now` it never ticks. `AgendaWidget` keys events by `calendarDateKey` and `calendarProps` cannot override `mode`, `modifiers`, `onSelect` or `selected`.
 - `UpcomingEventWidget` defaults the window to 30 minutes on each side and calls `copyToClipboard(joinHref)` before `onCopy(joinHref)`.
 - `ContactWidget` builds a channel link only for a value it receives and renders it as a COSS `Button` through `render={<a />}`; WhatsApp opens with `target="_blank" rel="noreferrer"`.
-- Every avatar of the widgets (`AvatarStack`, `ContactWidget`) is the `@tc96/primitives/avatar` `Avatar`, sized by its `--avatar-size` class (`[--avatar-size:--spacing(6)]`), never a `size-*` class, and sits in a `rounded-full border border-input bg-card` wrapper so the COSS fallback stays visible on the card. The avatars of the activity rows come from the `activity` pattern (`ActivityLeading`) and have no wrapper. The `AvatarStack` overflow chip is not an `Avatar`: its `size-*` classes in `overflowClassNames` (`avatar-stack.tsx`) must match the `--avatar-size` of `avatarClassNames` there, or the chip and the avatars drift apart.
+- Every avatar of the widgets (`AvatarStack`, `ContactWidget`) is the `@tc96/primitives/avatar` `Avatar`, sized by its `size` prop, never a class, and sits in a `rounded-full border border-input bg-card` wrapper so the COSS fallback stays visible on the card. The avatars of the activity rows come from the `activity` pattern (`ActivityLeading`) and have no wrapper. The `AvatarStack` overflow chip is not an `Avatar`: its `size-*` classes in `overflowClassNames` (`avatar-stack.tsx`) must match the pixels of each `Avatar` `size` (`default` 32px, `sm` 24px), or the chip and the avatars drift apart.
 - `ProgressFooter` renders the ring `empty` and omits `srLabel` when `score.value` is `null`.
 - Default labels are pt-BR strings exposed as props; the CRM, finance and productivity stories pass English labels, the gamification stories keep the defaults.
 
@@ -69,7 +69,6 @@ No class is keyed on a `data-*` attribute (no `data-*:` or `group-data-*:` varia
 
 - `Card` owns border and shadow, and the consumer theme owns the radius; `WidgetShell` adds only `min-w-0 border-transparent`. The border is transparent, not `border-0`, so the fill area keeps its 1px inset and the `before:` highlight corner stays aligned. `border-transparent` is a neutral override. Borderless widgets separate from the page at about 1.04:1 light and 1.05:1 dark; that is a consumer token note (`--card` or shadow), not a pattern fix.
 - Colors only from theme tokens and the `--chart-1` to `--chart-5` variables, never palette classes. An item without `color` gets `var(--chart-${(index % 5) + 1})`; gamification defaults to `var(--warning-foreground)` and `var(--success-foreground)`.
-- An `Avatar` at 16px or 24px adds `text-[0.625rem]` to its `--avatar-size` class (the COSS 37.5% would give 6px and 9px initials), the single spelling for ~10px text across the patterns until the consumer adds a `--text-2xs` token.
 
 ## Verify
 

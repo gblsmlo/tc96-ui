@@ -86,7 +86,7 @@ export function ChatLoadingState({
                 <Skeleton className="h-3 w-20 motion-reduce:animate-none" />
               </ChatMessageHeader>
               <ChatMessageAvatar>
-                <Skeleton className="size-7 rounded-full motion-reduce:animate-none" />
+                <Skeleton className="size-8 rounded-full motion-reduce:animate-none" />
               </ChatMessageAvatar>
             </>
           )}

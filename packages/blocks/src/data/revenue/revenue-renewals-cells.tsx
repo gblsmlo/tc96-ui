@@ -107,13 +107,11 @@ export function RevenueRenewalsAccountCell({
         <span className="truncate font-medium">{account.name}</span>
         <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
           <span aria-hidden="true" className="text-foreground">
-            <Avatar className="size-4">
+            <Avatar size="sm">
               {owner.imageUrl ? (
                 <AvatarImage alt="" src={owner.imageUrl} />
               ) : null}
-              <AvatarFallback className="text-[0.5rem]">
-                {getInitials(owner.label)}
-              </AvatarFallback>
+              <AvatarFallback>{getInitials(owner.label)}</AvatarFallback>
             </Avatar>
           </span>
           <span className="truncate">{owner.label}</span>

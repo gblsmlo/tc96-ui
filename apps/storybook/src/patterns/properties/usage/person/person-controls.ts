@@ -10,7 +10,7 @@ export const personDisplays = ['full', 'avatar'] as const
 
 export type PersonDisplay = (typeof personDisplays)[number]
 
-export const personAvatarSizes = ['xs', 'sm'] as const
+export const personAvatarSizes = ['sm'] as const
 
 export type PersonAvatarSize = (typeof personAvatarSizes)[number]
 
@@ -29,7 +29,7 @@ export interface PersonControls {
 
 export const personControlArgs: PersonControls = {
   ariaLabel: propertyLabels.owner,
-  avatarSize: 'xs',
+  avatarSize: 'sm',
   disabled: false,
   display: 'full',
   placeholder: 'Sem responsável',
@@ -47,7 +47,7 @@ export const personControlArgTypes: Partial<ArgTypes<PersonControls>> = {
   avatarSize: {
     control: 'inline-radio',
     description:
-      'The `avatarSize` of `PersonProperty`; the larger sizes it accepts do not fit the 24px surface.',
+      'The `avatarSize` of `PersonProperty`; the sizes above `sm` (24px) do not fit the 24px surface.',
     options: personAvatarSizes,
   },
   disabled: {
