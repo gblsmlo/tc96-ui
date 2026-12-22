@@ -46,10 +46,10 @@ export function NavbarUserMenu({
     <Menu>
       <MenuTrigger
         render={
-          <Button aria-label={labels.account} size="icon-sm" variant="ghost" />
+          <Button aria-label={labels.account} size="icon" variant="ghost" />
         }
       >
-        <Avatar className="[--avatar-size:--spacing(7)]">
+        <Avatar>
           {user.avatarUrl ? <AvatarImage alt="" src={user.avatarUrl} /> : null}
           <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
         </Avatar>
