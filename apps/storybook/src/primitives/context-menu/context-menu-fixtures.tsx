@@ -4,6 +4,7 @@ import {
   CopyIcon,
   PencilSimpleIcon,
   ShareNetworkIcon,
+  SidebarSimpleIcon,
   TrashSimpleIcon,
 } from '@phosphor-icons/react'
 import {
@@ -81,6 +82,7 @@ export type ComposedContextMenuProps = ContextMenuActionArgs &
   Pick<ComponentProps<typeof ContextMenu>, 'disabled' | 'onOpenChange'> & {
     align?: ComponentProps<typeof ContextMenuPopup>['align']
     checkboxItems?: boolean
+    checkboxIcons?: boolean
     checkboxVariant?: ComponentProps<typeof ContextMenuCheckboxItem>['variant']
     closeOnClick?: boolean
     destructiveItem?: boolean
@@ -105,6 +107,7 @@ export type ComposedContextMenuProps = ContextMenuActionArgs &
 
 export const ComposedContextMenu = ({
   align,
+  checkboxIcons,
   checkboxItems,
   checkboxVariant,
   closeOnClick,
@@ -225,6 +228,9 @@ export const ComposedContextMenu = ({
                 onCheckedChange={onCheckedChange}
                 variant={checkboxVariant}
               >
+                {checkboxIcons ? (
+                  <SidebarSimpleIcon aria-hidden="true" />
+                ) : null}
                 Sidebar
               </ContextMenuCheckboxItem>
             </ContextMenuGroup>

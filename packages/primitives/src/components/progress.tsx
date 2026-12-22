@@ -58,14 +58,17 @@ export function ProgressTrack({
   )
 }
 
-/** The filled part of the track; its width follows `value`. */
+/** The filled part of the track; its width follows `value`. Without a value, a highlight runs along the whole track, and stands still under `prefers-reduced-motion`. */
 export function ProgressIndicator({
   className,
   ...props
 }: ProgressPrimitive.Indicator.Props): React.ReactElement {
   return (
     <ProgressPrimitive.Indicator
-      className={cn('bg-primary transition-[width] duration-slow', className)}
+      className={cn(
+        'bg-primary transition-[width] duration-slow data-indeterminate:h-full data-indeterminate:animate-skeleton data-indeterminate:bg-transparent data-indeterminate:bg-linear-to-r data-indeterminate:from-transparent data-indeterminate:via-primary data-indeterminate:to-transparent data-indeterminate:bg-size-[200%_100%] motion-reduce:data-indeterminate:animate-none',
+        className,
+      )}
       data-slot="progress-indicator"
       {...props}
     />

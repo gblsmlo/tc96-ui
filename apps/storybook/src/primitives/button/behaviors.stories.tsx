@@ -1,11 +1,13 @@
 import { Button } from '@tc96/primitives/button'
-import { expect, fn } from 'storybook/test'
+import { expect, fireEvent, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import {
   ButtonBeforeNeighbour,
+  ButtonThatLoadsOnClick,
   ButtonVariantRow,
   buttonArgs,
   buttonVariantNames,
+  FormWithSubmitButton,
   LinkBesideDefaultButton,
 } from './button-fixtures.tsx'
 
@@ -51,16 +53,54 @@ export const DisabledIsSkippedByTab = meta.story({
   },
 })
 
-export const LoadingIsSkippedByTab = meta.story({
+export const KeepsFocusWhileLoading = meta.story({
+  render: (args) => <ButtonThatLoadsOnClick {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: /Save/ })
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    await expect(button).toHaveAttribute('aria-disabled', 'true')
+    await expect(button).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ')
+    await expect(args.onClick).toHaveBeenCalledOnce()
+    fireEvent.click(canvas.getByRole('button', { name: 'Finish' }))
+    await waitFor(() => expect(button).not.toHaveAttribute('aria-disabled'))
+    await expect(button).toHaveFocus()
+  },
+})
+
+export const LoadingIsReachedByTab = meta.story({
   args: { loading: true },
   render: (args) => <ButtonBeforeNeighbour {...args} />,
   play: async ({ canvas, userEvent }) => {
-    await expect(canvas.getByRole('button', { name: /Save/ })).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    )
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: /Save/ })).toHaveFocus()
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Next' })).toHaveFocus()
+  },
+})
+
+export const LoadingIgnoresKeysOfTheCaller = meta.story({
+  args: { loading: true, onKeyDown: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: /Save/ })).toHaveFocus()
+    await userEvent.keyboard('{ArrowDown}')
+    await expect(args.onKeyDown).not.toHaveBeenCalled()
+  },
+})
+
+export const LoadingDoesNotSubmitItsForm = meta.story({
+  args: { loading: true },
+  render: (args) => <FormWithSubmitButton {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByRole('textbox'), '{Enter}')
+    await expect(canvas.getByText('Sent 0 times')).toBeVisible()
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: /Save/ })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(canvas.getByText('Sent 0 times')).toBeVisible()
   },
 })
 
