@@ -188,7 +188,7 @@ export function ChatReplyPreview({
                 </ChatMessageBubble>
                 <motion.div
                   className={cn(
-                    'absolute -top-2.5 z-10 flex rounded-full bg-popover',
+                    'absolute -top-2.5 z-10 flex rounded-lg bg-popover',
                     own ? '-start-2.5' : '-end-2.5',
                   )}
                   initial={{ opacity: 0 }}
@@ -203,7 +203,6 @@ export function ChatReplyPreview({
                           size="icon-sm"
                           variant="outline"
                           aria-label={cancelLabel}
-                          className="rounded-full before:rounded-full"
                           onMouseDown={(event) => {
                             if (event.button === 0) event.preventDefault()
                           }}

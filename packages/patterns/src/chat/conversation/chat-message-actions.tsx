@@ -62,7 +62,7 @@ export function ChatMessageActionToolbar({
       ref={toolbarRef}
       aria-label={toolbarLabel}
       data-slot="chat-message-action-toolbar"
-      className="z-10 min-w-max flex-none items-center gap-0 self-center rounded-full bg-transparent p-0.5 opacity-0 pointer-coarse:opacity-100 transition-opacity group-hover/message:opacity-100 has-data-popup-open:opacity-100 has-focus-visible:opacity-100 motion-reduce:transition-none"
+      className="z-10 min-w-max flex-none items-center gap-0 self-center bg-transparent p-0.5 opacity-0 pointer-coarse:opacity-100 transition-opacity group-hover/message:opacity-100 has-data-popup-open:opacity-100 has-focus-visible:opacity-100 motion-reduce:transition-none"
     >
       {reactionPicker?.(toolbarRef)}
       {onReply && (
@@ -74,7 +74,6 @@ export function ChatMessageActionToolbar({
                   <Button
                     size="icon-sm"
                     variant="ghost"
-                    className="pointer-coarse:size-8 rounded-full before:rounded-full"
                     aria-label={replyLabel}
                     onMouseDown={(event) => {
                       if (event.button === 0) event.preventDefault()
@@ -112,7 +111,6 @@ export function ChatMessageActionToolbar({
                         <Button
                           size="icon-sm"
                           variant="ghost"
-                          className="pointer-coarse:size-8 rounded-full before:rounded-full"
                           aria-label={moreLabel}
                           data-message-actions=""
                         />
