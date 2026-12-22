@@ -20,17 +20,17 @@ import { Switch } from '@tc96/primitives/switch'
 import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { cn } from '@tc96/utils'
 import type { ComponentType } from 'react'
-import { DataSelect } from '../shared/properties/data-properties'
-import type { supportRulesDefinition } from './support-rules-definition'
+import { DataSelect } from '../../shared/properties/data-properties'
+import type { support2Definition } from './support-2-definition'
 import type {
   SupportRuleIcon,
   SupportRuleRow,
   SupportRulesPartsOptions,
 } from './types'
 
-/** The props every cell of `supportRulesParts` receives. */
+/** The props every cell of `support2Parts` receives. */
 export type SupportRuleCellProps = CollectionCellProps<
-  typeof supportRulesDefinition,
+  typeof support2Definition,
   SupportRulesPartsOptions
 >
 
@@ -185,10 +185,7 @@ export function SupportRulesResetOrder({
   options,
   report,
   texts,
-}: CollectionSlotProps<
-  typeof supportRulesDefinition,
-  SupportRulesPartsOptions
->) {
+}: CollectionSlotProps<typeof support2Definition, SupportRulesPartsOptions>) {
   if (options.orderChanged === undefined) return null
   return (
     <ToolbarButton

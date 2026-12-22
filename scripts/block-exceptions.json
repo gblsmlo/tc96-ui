@@ -21,13 +21,13 @@
     "rule": "folder",
     "closedBy": "phase 4",
     "reason": "the folder of the entity is missing",
-    "blocks": ["legal", "revenue", "support"]
+    "blocks": ["legal", "revenue"]
   },
   {
     "rule": "number",
     "closedBy": "phase 4",
     "reason": "one block per domain had no number",
-    "blocks": ["legal", "revenue", "support"]
+    "blocks": ["legal", "revenue"]
   },
   {
     "rule": "story",
@@ -39,7 +39,7 @@
     "rule": "use-case-prop",
     "closedBy": "phase 4",
     "reason": "`context` picks the use case",
-    "blocks": ["legal", "revenue", "support"]
+    "blocks": ["legal", "revenue"]
   },
   {
     "rule": "page",

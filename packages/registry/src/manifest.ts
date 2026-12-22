@@ -170,7 +170,8 @@ export const blockNames = [
   'flow-3',
   'flow-4',
   'chat-1',
-  'support',
+  'support-1',
+  'support-2',
   'team-1',
   'revenue',
   'inventory-1',
@@ -347,7 +348,8 @@ export const blockSources: Record<BlockName, string> = {
   'flow-3': 'application/flow/flow-3',
   'flow-4': 'application/flow/flow-4',
   'chat-1': 'ai-agents/chat/chat-1',
-  support: 'data/support',
+  'support-1': 'data/support/support-1',
+  'support-2': 'data/support/support-2',
   'team-1': 'data/team/team-1',
   revenue: 'data/revenue',
   'inventory-1': 'data/inventory/inventory-1',
@@ -450,6 +452,7 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
 /** The blocks that answer for an item that left the catalog under its old name. */
 export const replacedItems: Record<string, BlockName[]> = {
   tasks: ['tasks-1', 'tasks-2'],
+  support: ['support-1', 'support-2'],
   crm: ['crm-1', 'crm-2', 'crm-3'],
   finance: ['finance-1', 'finance-2', 'finance-3', 'finance-4', 'finance-5'],
   inventory: ['inventory-1'],

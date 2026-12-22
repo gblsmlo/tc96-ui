@@ -130,14 +130,14 @@
     "reason": "revenueRenewalsDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Conta, Etapa and Responsável labels are repeated; revenue-definition.test.ts fails when they differ from propertyLabels."
   },
   {
-    "file": "packages/blocks/src/data/support/support-tickets-definition.ts",
+    "file": "packages/blocks/src/data/support/support-1/support-1-definition.ts",
     "match": "the property label",
-    "reason": "supportTicketsDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Prioridade and Status labels are repeated; support-definition.test.ts fails when they differ from propertyLabels."
+    "reason": "support1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Prioridade and Status labels are repeated; support-definitions.test.ts fails when they differ from propertyLabels."
   },
   {
-    "file": "packages/blocks/src/data/support/support-tickets-definition.ts",
+    "file": "packages/blocks/src/data/support/support-1/support-1-definition.ts",
     "match": "the label of 'pending'",
-    "reason": "supportTicketsDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Pendente status option is repeated; support-definition.test.ts fails when they differ from stateLabels."
+    "reason": "support1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Pendente status option is repeated; support-definitions.test.ts fails when they differ from stateLabels."
   },
   {
     "file": "packages/blocks/src/data/tasks/shared/tasks-definition.ts",

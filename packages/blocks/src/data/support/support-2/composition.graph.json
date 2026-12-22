@@ -1,0 +1,53 @@
+{
+  "block": "data/support/support-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Support2",
+      "from": "@tc96/blocks/data/support/support-2"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/primitives/switch"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Support2",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Support2",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Support2",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Support2",
+      "child": "Switch",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-support--support-2"
+}

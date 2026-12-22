@@ -4,7 +4,7 @@ import {
 } from '@tc96/patterns/collection/core'
 import type { SupportRuleRow } from './types'
 
-export const supportRulesDefinition = defineCollection({
+export const support2Definition = defineCollection({
   key: 'support-rules',
   record: {
     type: collectionType<SupportRuleRow>(),
