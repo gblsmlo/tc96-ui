@@ -103,11 +103,8 @@ export function SidebarProvider({
   const setOpen = React.useCallback(
     async (value: boolean | ((value: boolean) => boolean)) => {
       const openState = typeof value === 'function' ? value(open) : value
-      if (setOpenProp) {
-        setOpenProp(openState)
-      } else {
-        _setOpen(openState)
-      }
+      _setOpen(openState)
+      setOpenProp?.(openState)
 
       // This sets the cookie to keep the sidebar state.
       await cookieStore.set({
