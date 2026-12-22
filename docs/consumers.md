@@ -54,7 +54,7 @@ packages/
     src/helpers/       React-free functions          @tc96/core/helpers/*
     src/property-tone.ts
     src/composer-query.ts
-  blocks/              @tc96/blocks/<group>/<block>
+  blocks/              @tc96/blocks/<group>/[<entity>/]<block>
   utils/               @tc96/utils, exports cn
 apps/
   web/                 routes and pages, imports @tc96/ui
@@ -96,14 +96,14 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-154 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>` and is imported from its own folder:
+154 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>`, or `blocks/<group>/<entity>/<block>` when the group holds several entities (Auth, Settings), and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 card-1
 ```
 
 ```tsx
-import { Login1 } from '@tc96/blocks/auth/login-1'
+import { Login1 } from '@tc96/blocks/auth/login/login-1'
 import { Card1 } from '@tc96/blocks/card/card-1'
 ```
 
@@ -143,7 +143,7 @@ The frame of the app is not a block: build it with the `app-shell` and `navbar` 
 **Auth pages** are whole pages: mount one on the route.
 
 ```tsx
-import { Login1 } from '@tc96/blocks/auth/login-1'
+import { Login1 } from '@tc96/blocks/auth/login/login-1'
 ```
 
 You pass `pending`, `error` and `fieldErrors` and receive `onSubmit(values)` after the native constraints pass. They never fetch, keep a session or import an auth provider; a link only appears when you pass its `href`.

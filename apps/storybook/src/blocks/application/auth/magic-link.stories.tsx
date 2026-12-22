@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { MagicLink6 } from '@tc96/blocks/application/auth/magic-link-6'
+import { MagicLink6 } from '@tc96/blocks/application/auth/magic-link/magic-link-6'
 import { fn } from 'storybook/test'
 import { authLogo, authProviders, gradientMedia } from './fixtures/auth-data'
 

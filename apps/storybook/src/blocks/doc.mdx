@@ -58,7 +58,7 @@ To keep blocks inside the app instead of a package, set the alias and point it t
 
 For `add login-1`, the CLI:
 
-- writes `auth/login-1/` and the group's `auth/shared/` under the alias path;
+- writes `auth/login/login-1/` and the group's `auth/shared/` under the alias path;
 - rewrites the imports of components and patterns to `@tc96/ui/web`, and adds `@tc96/ui` to the dependencies of the package that holds the blocks;
 - writes the `helpers` files the block uses;
 - type-checks the block against your `@tc96/ui` before writing, and preserves any file of yours that differs unless you approve.
@@ -70,7 +70,7 @@ It never edits your CSS.
 Import the block from its folder and mount it on a route of your app:
 
 ```tsx
-import { Login1 } from '@acme/blocks/auth/login-1'
+import { Login1 } from '@acme/blocks/auth/login/login-1'
 import { Link } from '@tanstack/react-router'
 
 export function LoginPage() {

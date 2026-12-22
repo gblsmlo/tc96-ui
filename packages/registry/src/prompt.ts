@@ -152,7 +152,7 @@ export function renderPrompt(
         'Every import below is already written as `tc96 add` rewrites the installed files.',
       ]
 
-  const landing = `\`${blocksPath}/${folder.split('/').slice(1).join('/')}/\`${source.hasShared ? ` and its group's \`shared/\` beside it` : ''}`
+  const landing = `\`${blocksPath}/${folder.split('/').slice(1).join('/')}/\`${source.hasShared ? ` and its group's \`shared/\`` : ''}`
   const { installed, siblings, frame } = source
   const installLines = !block
     ? []

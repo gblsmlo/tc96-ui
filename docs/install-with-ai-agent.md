@@ -40,7 +40,7 @@ Install the tc96 block `login-1` in this project and mount it on the `/login` ro
 3. Install:
    npx @tc96/cli add login-1 --yes
    Never pass `--overwrite`.
-4. Import the block from its own folder (`import { Login1 } from '@tc96/blocks/auth/login-1'`). The CLI rewrites the block's ui and patterns imports to `@tc96/ui/web` and adds `@tc96/ui` to the package that holds the blocks; run the package manager's install if it did not.
+4. Import the block from its own folder (`import { Login1 } from '@tc96/blocks/auth/login/login-1'`). The CLI rewrites the block's ui and patterns imports to `@tc96/ui/web` and adds `@tc96/ui` to the package that holds the blocks; run the package manager's install if it did not.
 5. The block is controlled. Pass the data and state through its props and handle its callbacks in my app; do not add fetching, persistence or a session inside the block. Read its props type before wiring it.
 6. A block is mine to edit: change its texts through `labels` first, and edit the file only when a prop does not cover the change.
 7. If the block is a flow editor (`flow-1` to `flow-4`), add `@import '@xyflow/react/dist/base.css';` to my global CSS once.

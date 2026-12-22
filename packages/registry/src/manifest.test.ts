@@ -251,7 +251,7 @@ test('names the import that replaces a published item', () => {
 test('lists every block folder in blockSources', () => {
   const folders = [
     '*/*/*/index.ts',
-    'application/settings/*/*/index.ts',
+    'application/{auth,settings}/*/*/index.ts',
     '*/*/index.ts',
   ]
     .flatMap((pattern) => [
@@ -286,7 +286,7 @@ test('builds every block importing ui and patterns from @tc96/ui/web, with the p
 test('builds login-1 with its auth shared files and the form parts from @tc96/ui/web', () => {
   const block = built('login-1')
   const paths = block.files.map((file) => file.path)
-  expect(paths).toContain('blocks/application/auth/login-1/index.ts')
+  expect(paths).toContain('blocks/application/auth/login/login-1/index.ts')
   expect(
     paths.some((path) => path.startsWith('blocks/application/auth/shared/')),
   ).toBe(true)
