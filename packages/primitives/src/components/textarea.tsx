@@ -7,8 +7,8 @@ import { cn } from '@tc96/utils'
 
 export type TextareaProps = React.ComponentPropsWithoutRef<'textarea'> &
   React.RefAttributes<HTMLTextAreaElement> & {
-    /** Height and padding of the control. A number is passed through to the wrapper as `data-size`. */
-    size?: 'sm' | 'default' | 'lg' | number
+    /** Height and padding of the control. */
+    size?: 'sm' | 'default' | 'lg'
     /** Drops the border, ring and background of the wrapper, for use inside an `InputGroup`. */
     unstyled?: boolean
   }
