@@ -103,7 +103,7 @@ Um pull request por fase; na fase 4, um por entidade.
 | # | Pergunta | Resposta do dono |
 | --- | --- | --- |
 | 1 | `Layout1` a `Layout5` e `SingleShell1` são só regiões vazias, como o App Shell. Saem do catálogo junto com ele? | sim, em 2026-12-22: saem na fase 3 (`BLOCK-02`) |
-| 2 | Alguns números já publicados diferem só no layout, contra `BLOCK-10`: `RecordDialogTask1` e `RecordDialogTask2`, `ViewSettings2` e `ViewSettings3`, e parte dos blocks de Auth (`Login1`, `Login3`, `Login6`, `Login7`). Ficam? | em aberto, até a fase 4; recomendado: ficam, porque o número é permanente (`BLOCK-08`), e a regra vale para os novos |
+| 2 | Alguns números já publicados diferem só no layout, contra `BLOCK-10`: `RecordDialogTask1` e `RecordDialogTask2`, `ViewSettings2` e `ViewSettings3`, e parte dos blocks de Auth (`Login1`, `Login3`, `Login6`, `Login7`). Ficam? | sim, em 2026-12-22: ficam, porque o número é permanente (`BLOCK-08`), e `BLOCK-10` vale para os novos |
 
 ## Trabalho futuro
 

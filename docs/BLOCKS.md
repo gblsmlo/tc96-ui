@@ -43,7 +43,6 @@ new name of each item are in that plan.
 | `login-1`, `otp-1`, `signup-1`, `reset-password-1`, `forgot-password-1` | `BLOCK-09` | the props type has no number (`LoginProps`) | phase 4 |
 | `inbox-1`, `calendar-1`, `document-1`, `document-2` | `BLOCK-09` | the definition has no number, and the folder of the entity is missing | phase 4 |
 | `record-group-1` to `record-group-3`, `record-preview-1` to `record-preview-3` | `BLOCK-19` | the two groups share the schemas of `application/shared/record-group/` | phase 4 |
-| `record-dialog-task-1` and `-2`, `view-settings-2` and `-3`, part of Auth (`login-1`, `login-3`, `login-6`, `login-7`) | `BLOCK-10` | numbers that differ only in layout | question 2 of the plan |
 | Auth and Settings | `BLOCK-09`, `BLOCK-20` | stories named by the layout or the screen (`Card`, `General`) | phase 5 |
 | groups with one page per block, such as Card, Dashboard and List | `BLOCK-20` | pages written before the rule | phase 5 |
 | `projects` | `BLOCK-07`, `BLOCK-11` | its content is in `Tasks2`, and it leaves as a template | issue #845 |
@@ -51,6 +50,12 @@ new name of each item are in that plan.
 
 `signup-6`, `reset-password-6`, `forgot-password-6` and `magic-link-6` are not
 exceptions: the gap before them stays, by `BLOCK-08`.
+
+Some numbers published before the foundation differ only in layout:
+`record-dialog-task-1` and `-2`, `view-settings-2` and `-3`, and part of Auth
+(`login-1`, `login-3`, `login-6`, `login-7`). They stay as separate blocks, by
+`BLOCK-08` (owner, 2026-12-22), and are not a model for a new number, which
+follows `BLOCK-10`.
 
 ## Skills
 
