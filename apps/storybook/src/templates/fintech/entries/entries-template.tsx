@@ -27,9 +27,9 @@ import {
   type FinanceEntryView,
   type FinancePartsOptions,
   type FinancePerson,
-  financeEntriesDefinition,
-  financeEntriesParts,
-} from '@tc96/blocks/data/finance'
+  finance1Definition,
+  finance1Parts,
+} from '@tc96/blocks/data/finance/finance-1'
 import {
   defineCollection,
   defineCollectionParts,
@@ -59,7 +59,7 @@ const breadcrumbs: ShellBreadcrumbItem[] = [
 
 // The page creates from its header and edits in the dialog: the list offers no create, export, selection, inline edit or saved preference.
 const entriesView = defineCollection({
-  ...financeEntriesDefinition,
+  ...finance1Definition,
   create: undefined,
   savePreference: false,
   selection: false,
@@ -68,7 +68,7 @@ const entriesView = defineCollection({
 const entriesParts = defineCollectionParts<
   typeof entriesView,
   FinancePartsOptions
->(entriesView, { ...financeEntriesParts, slots: undefined })
+>(entriesView, { ...finance1Parts, slots: undefined })
 
 const readOnly = (entry: FinanceEntry): FinanceEntry => ({
   ...entry,

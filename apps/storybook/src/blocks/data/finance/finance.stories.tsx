@@ -2,20 +2,28 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Finance1 as Finance1Block,
   type Finance1Props,
+  finance1Definition,
+} from '@tc96/blocks/data/finance/finance-1'
+import {
   Finance2 as Finance2Block,
   type Finance2Props,
+  finance2Definition,
+} from '@tc96/blocks/data/finance/finance-2'
+import {
   Finance3 as Finance3Block,
   type Finance3Props,
+  finance3Definition,
+} from '@tc96/blocks/data/finance/finance-3'
+import {
   Finance4 as Finance4Block,
   type Finance4Props,
+  finance4Definition,
+} from '@tc96/blocks/data/finance/finance-4'
+import {
   Finance5 as Finance5Block,
   type Finance5Props,
-  financeClientMoneyDefinition,
-  financeEntriesDefinition,
-  financePaymentsDefinition,
-  financeReceivablesDefinition,
-  financeStatementDefinition,
-} from '@tc96/blocks/data/finance'
+  finance5Definition,
+} from '@tc96/blocks/data/finance/finance-5'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { entryCountsOf } from './fixtures/dataset.ts'
@@ -49,7 +57,7 @@ const meta = {
       {...args}
       block={Finance1Block as never}
       create={createFinanceEntry(lawtechDataset)}
-      definition={financeEntriesDefinition}
+      definition={finance1Definition}
     />
   ),
   subcomponents: {
@@ -75,7 +83,7 @@ export const Finance2: Story = {
       {...args}
       block={Finance2Block as never}
       create={createFinanceReceivable(lawtechDataset)}
-      definition={financeReceivablesDefinition}
+      definition={finance2Definition}
     />
   ),
 }
@@ -94,7 +102,7 @@ export const Finance3: Story = {
       {...args}
       block={Finance3Block as never}
       create={createFinanceAdjustment(fintechDataset)}
-      definition={financeStatementDefinition}
+      definition={finance3Definition}
     />
   ),
 }
@@ -107,7 +115,7 @@ export const Finance4: Story = {
       {...args}
       block={Finance4Block as never}
       create={createFinancePayment()}
-      definition={financePaymentsDefinition}
+      definition={finance4Definition}
     />
   ),
 }
@@ -120,7 +128,7 @@ export const Finance5: Story = {
       {...args}
       block={Finance5Block as never}
       create={createFinanceClientMoney(lawtechDataset)}
-      definition={financeClientMoneyDefinition}
+      definition={finance5Definition}
     />
   ),
 }

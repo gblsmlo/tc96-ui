@@ -54,7 +54,6 @@ needed fails the check until it leaves the list.
 
 | Blocks | Rule | Reason | Closed by |
 |---|---|---|---|
-| `finance` | `BLOCK-17`, `BLOCK-18` | five blocks in one item, mounted by an internal component | phase 4 |
 | blocks with default texts in Brazilian Portuguese | `BLOCK-14` | written before the rule | issue #953 |
 
 `signup-6`, `reset-password-6`, `forgot-password-6` and `magic-link-6` are not

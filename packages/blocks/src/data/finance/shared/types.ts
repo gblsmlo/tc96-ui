@@ -1,9 +1,6 @@
 import type { PropertyOption } from '@tc96/patterns/properties/core'
 import type { AccountType } from '@tc96/primitives/lib/vocabulary'
-import type { DataCollectionPerson } from '../shared/collection/types'
-
-export type FinanceContext =
-  'clientMoney' | 'entries' | 'payments' | 'receivables' | 'statement'
+import type { DataCollectionPerson } from '../../shared/collection/types'
 
 export type FinanceTone = 'danger' | 'neutral' | 'warning'
 
@@ -131,13 +128,13 @@ export interface FinancePayment extends FinanceRecordBase {
   status: FinancePaymentStatus
 }
 
-/** A receivable as `financeReceivablesDefinition` lists it: the row actions read the two booleans `Finance` derives from `chargeAction`. */
+/** A receivable as `finance2Definition` lists it: the row actions read the two booleans `Finance2` derives from `chargeAction`. */
 export interface FinanceReceivableRow extends FinanceReceivable {
   canIssueCharge: boolean
   canReissueCharge: boolean
 }
 
-/** A statement line as `financeStatementDefinition` lists it: only a line with an `entryId` opens. */
+/** A statement line as `finance3Definition` lists it: only a line with an `entryId` opens. */
 export interface FinanceStatementRow extends FinanceStatementLine {
   canOpen: boolean
 }
@@ -150,9 +147,9 @@ export interface FinanceStageOption {
 }
 
 export interface FinancePartsOptions {
-  /** Accounts of the account cells; `Finance` passes its `accounts`. */
+  /** Accounts of the account cells; the block passes its `accounts`. */
   readonly accounts: readonly FinanceAccount[]
-  /** Categories the category cell offers; `Finance` passes its `categories`. */
+  /** Categories the category cell offers; the block passes its `categories`. */
   readonly categories: readonly FinanceCategory[]
   /** The last export failed: the statement shows the error notice. */
   readonly exportError: boolean

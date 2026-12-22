@@ -18,7 +18,7 @@ import {
   propertyIcons,
   type VocabularyAppearance,
 } from '@tc96/primitives/lib/vocabulary'
-import type { DataOptionAppearance } from '../shared/properties/types'
+import type { DataOptionAppearance } from '../../shared/properties/types'
 import {
   createFinanceAmountFormatter,
   financeKindDirection,

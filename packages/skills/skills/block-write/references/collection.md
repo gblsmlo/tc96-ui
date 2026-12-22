@@ -1,6 +1,6 @@
 # Case: collection views
 
-The data blocks (`tasks-1`, `tasks-2`, `documents-1`, `projects`, `crm`, `legal`, `finance`, `inbox-1`, `support`, `team-1`, `calendar-1`, `inventory-1`, `marketing-1`, `revenue`) draw a whole collection through the `Collection` pattern: the layouts, the toolbar, the Exibição menu, the saved views, the selection bar and the pagination. A data domain is not a block with its own callbacks. It is a React-free definition, a parts map and a thin component ([ADR 0013](https://github.com/gblsmlo/tc96-ui/blob/main/.specs/adr/0013-data-domain-as-collection-view-definition.md)).
+The data blocks (`tasks-1`, `tasks-2`, `documents-1`, `projects`, `crm`, `legal`, `finance-1`, `inbox-1`, `support`, `team-1`, `calendar-1`, `inventory-1`, `marketing-1`, `revenue`) draw a whole collection through the `Collection` pattern: the layouts, the toolbar, the Exibição menu, the saved views, the selection bar and the pagination. A data domain is not a block with its own callbacks. It is a React-free definition, a parts map and a thin component ([ADR 0013](https://github.com/gblsmlo/tc96-ui/blob/main/.specs/adr/0013-data-domain-as-collection-view-definition.md)).
 
 `Collection` never fetches, filters, sorts or pages. The consumer hands it one page of records and the whole screen `state`. Each gesture reports one `onStateChange(next, change)` and at most one `onAction(action)`.
 

@@ -2,10 +2,10 @@ import {
   collectionType,
   defineCollection,
 } from '@tc96/patterns/collection/core'
-import { financeTerms, financeTexts } from './finance-labels'
-import type { FinanceClientBalance } from './types'
+import { financeTerms, financeTexts } from '../shared/finance-labels'
+import type { FinanceClientBalance } from '../shared/types'
 
-export const financeClientMoneyDefinition = defineCollection({
+export const finance5Definition = defineCollection({
   key: 'finance-client-money',
   record: {
     type: collectionType<FinanceClientBalance>(),

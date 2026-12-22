@@ -7,16 +7,16 @@ import {
   financePaymentMethodLabels,
   financeTerms,
   financeTexts,
-} from './finance-labels'
+} from '../shared/finance-labels'
 import {
   financePaymentMethods,
   financePaymentStatuses,
-} from './finance-options'
-import type { FinancePayment } from './types'
+} from '../shared/finance-options'
+import type { FinancePayment } from '../shared/types'
 
 const { paymentStatuses } = financeLabels
 
-export const financePaymentsDefinition = defineCollection({
+export const finance4Definition = defineCollection({
   key: 'finance-payments',
   record: {
     type: collectionType<FinancePayment>(),
