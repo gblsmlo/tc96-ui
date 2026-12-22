@@ -1,85 +1,33 @@
 'use client'
 
-import { CaretUpDownIcon } from '@phosphor-icons/react'
-import { Badge } from '@tc96/primitives/badge'
+import {
+  Navbar,
+  NavbarStart,
+} from '@tc96/patterns/navbar/composition/navbar/navbar'
+import { NavbarSwitcher } from '@tc96/patterns/navbar/composition/navbar-switcher/navbar-switcher'
 import {
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbList,
   BreadcrumbSeparator,
 } from '@tc96/primitives/breadcrumb'
-import { Button } from '@tc96/primitives/button'
-import {
-  Menu,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuPopup,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuTrigger,
-} from '@tc96/primitives/menu'
-import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import { defaultNavbar2Labels } from './labels'
-import type { Navbar2Environment, Navbar2Option, Navbar2Props } from './types'
+import type { Navbar2Environment, Navbar2Props } from './types'
 
-interface SegmentSwitcherProps {
-  groupLabel: string
-  onChange: (id: string) => void
-  options: Navbar2Option[]
-  triggerLabel: string
-  value: string
-}
+const toOptions = (options: Navbar2Environment[]) =>
+  options.map(({ id, name, tone }) => ({ id, label: name, tone }))
 
-function SegmentSwitcher({
-  groupLabel,
-  onChange,
-  options,
-  triggerLabel,
-  value,
-}: Readonly<SegmentSwitcherProps>): ReactElement {
-  const current = options.find((option) => option.id === value)
-  const environment = current as Navbar2Environment | undefined
-
-  return (
-    <Menu>
-      <MenuTrigger
-        render={<Button aria-label={triggerLabel} size="sm" variant="ghost" />}
-      >
-        {environment?.tone ? (
-          <Badge variant={environment.tone}>{environment.name}</Badge>
-        ) : (
-          current?.name
-        )}
-        <CaretUpDownIcon aria-hidden="true" />
-      </MenuTrigger>
-      <MenuPopup align="start" className="min-w-48">
-        <MenuGroup>
-          <MenuGroupLabel>{groupLabel}</MenuGroupLabel>
-          <MenuRadioGroup
-            onValueChange={(next) => onChange(String(next))}
-            value={value}
-          >
-            {options.map((option) => (
-              <MenuRadioItem closeOnClick key={option.id} value={option.id}>
-                {option.name}
-              </MenuRadioItem>
-            ))}
-          </MenuRadioGroup>
-        </MenuGroup>
-      </MenuPopup>
-    </Menu>
-  )
-}
+const nameOf = (options: Navbar2Environment[], id: string) =>
+  options.find((option) => option.id === id)?.name ?? ''
 
 /**
  * Header bar whose breadcrumb segments are switchers for organization, project
- * and environment. Each segment is a Menu with a radio group; the environment
- * renders as a Badge when its option has a `tone`. Selection is controlled by
- * the consumer.
+ * and environment. The environment renders as a badge when its option has a
+ * `tone`. It assembles the `navbar` pattern; selection is controlled by the
+ * consumer.
  */
 export function Navbar2({
-  className,
   environmentId,
   environments,
   labels,
@@ -92,53 +40,57 @@ export function Navbar2({
   projects,
 }: Readonly<Navbar2Props>): ReactElement {
   const texts = { ...defaultNavbar2Labels, ...labels }
-  const name = (options: Navbar2Option[], id: string) =>
-    options.find((option) => option.id === id)?.name ?? ''
 
   return (
-    <header
-      className={cn(
-        'flex h-14 w-full items-center border-b bg-background px-4',
-        className,
-      )}
-    >
-      <Breadcrumb aria-label={texts.breadcrumb}>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <SegmentSwitcher
-              groupLabel={texts.organization}
-              onChange={onOrgChange}
-              options={organizations}
-              triggerLabel={texts.organizationTrigger(
-                name(organizations, organizationId),
-              )}
-              value={organizationId}
-            />
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <SegmentSwitcher
-              groupLabel={texts.project}
-              onChange={onProjectChange}
-              options={projects}
-              triggerLabel={texts.projectTrigger(name(projects, projectId))}
-              value={projectId}
-            />
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <SegmentSwitcher
-              groupLabel={texts.environment}
-              onChange={onEnvironmentChange}
-              options={environments}
-              triggerLabel={texts.environmentTrigger(
-                name(environments, environmentId),
-              )}
-              value={environmentId}
-            />
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-    </header>
+    <Navbar>
+      <NavbarStart>
+        <Breadcrumb aria-label={texts.breadcrumb}>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <NavbarSwitcher
+                groups={[
+                  {
+                    label: texts.organization,
+                    options: toOptions(organizations),
+                  },
+                ]}
+                label={texts.organizationTrigger(
+                  nameOf(organizations, organizationId),
+                )}
+                onValueChange={onOrgChange}
+                value={organizationId}
+              />
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <NavbarSwitcher
+                groups={[
+                  { label: texts.project, options: toOptions(projects) },
+                ]}
+                label={texts.projectTrigger(nameOf(projects, projectId))}
+                onValueChange={onProjectChange}
+                value={projectId}
+              />
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <NavbarSwitcher
+                groups={[
+                  {
+                    label: texts.environment,
+                    options: toOptions(environments),
+                  },
+                ]}
+                label={texts.environmentTrigger(
+                  nameOf(environments, environmentId),
+                )}
+                onValueChange={onEnvironmentChange}
+                value={environmentId}
+              />
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </NavbarStart>
+    </Navbar>
   )
 }

@@ -1,83 +1,59 @@
 'use client'
 
-import { DotsThreeIcon, ShareNetworkIcon } from '@phosphor-icons/react'
+import { ShareNetworkIcon } from '@phosphor-icons/react'
+import {
+  Navbar,
+  NavbarEnd,
+  NavbarStart,
+} from '@tc96/patterns/navbar/composition/navbar/navbar'
+import { NavbarBreadcrumb } from '@tc96/patterns/navbar/composition/navbar-breadcrumb/navbar-breadcrumb'
+import { NavbarMenu } from '@tc96/patterns/navbar/composition/navbar-menu/navbar-menu'
+import { NavbarPeople } from '@tc96/patterns/navbar/composition/navbar-people/navbar-people'
 import { Button } from '@tc96/primitives/button'
-import { Menu, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
-import { renderAnchor } from '@tc96/primitives/render-anchor'
-import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
-import { NavbarAvatarStack } from '../shared/navbar-avatar-stack'
-import { NavbarBreadcrumb } from '../shared/navbar-breadcrumb'
 import { defaultNavbar1Labels } from './labels'
 import type { Navbar1Props } from './types'
 
 /**
  * Page header bar with a breadcrumb trail on the start side and, on the end
  * side, an optional status slot, a collaborator avatar stack, an overflow menu
- * and a share button. Composes the shared breadcrumb and avatar stack with the
- * Menu and Button components; it never fetches or navigates by itself.
+ * and a share button. It assembles the `navbar` pattern; it never fetches or
+ * navigates by itself.
  */
 export function Navbar1({
   breadcrumbs,
-  className,
-  collaborators,
+  collaborators = [],
   labels,
   menu,
   onShare,
-  renderLink = renderAnchor,
+  renderLink,
   status,
 }: Readonly<Navbar1Props>): ReactElement {
   const texts = { ...defaultNavbar1Labels, ...labels }
 
   return (
-    <header className={cn('w-full border-b bg-background', className)}>
-      <div className="flex min-h-12 items-center gap-3 px-4 py-2">
-        <NavbarBreadcrumb
-          items={breadcrumbs}
-          label={texts.breadcrumb}
-          renderLink={renderLink}
-        />
-        <div className="ms-auto flex items-center gap-3">
-          {status ? (
-            <div
-              className="flex items-center gap-2"
-              data-slot="navbar-1-status"
-            >
-              {status}
-            </div>
-          ) : null}
-          {collaborators?.length ? (
-            <NavbarAvatarStack
-              label={texts.collaborators(collaborators.length)}
-              people={collaborators}
-            />
-          ) : null}
-          {menu ? (
-            <Menu>
-              <MenuTrigger
-                render={
-                  <Button
-                    aria-label={texts.menu}
-                    size="icon-sm"
-                    variant="ghost"
-                  />
-                }
-              >
-                <DotsThreeIcon aria-hidden="true" />
-              </MenuTrigger>
-              <MenuPopup align="end" className="min-w-48">
-                {menu}
-              </MenuPopup>
-            </Menu>
-          ) : null}
-          {onShare ? (
-            <Button onClick={onShare} size="sm">
-              <ShareNetworkIcon aria-hidden="true" />
-              {texts.share}
-            </Button>
-          ) : null}
-        </div>
-      </div>
-    </header>
+    <Navbar
+      labels={{
+        actions: texts.menu,
+        breadcrumb: texts.breadcrumb,
+        people: texts.collaborators(collaborators.length),
+      }}
+      renderLink={renderLink}
+    >
+      <NavbarStart>
+        <NavbarBreadcrumb items={breadcrumbs} />
+      </NavbarStart>
+      <NavbarEnd>
+        {status}
+        <NavbarPeople max={4} people={collaborators} />
+        {menu ? <NavbarMenu>{menu}</NavbarMenu> : null}
+        {onShare ? (
+          <Button onClick={onShare} size="sm">
+            <ShareNetworkIcon aria-hidden="true" />
+            <span className="max-sm:sr-only">{texts.share}</span>
+          </Button>
+        ) : null}
+      </NavbarEnd>
+    </Navbar>
   )
 }

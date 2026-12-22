@@ -1,13 +1,16 @@
 'use client'
 
+import { ArrowsClockwiseIcon, ShareNetworkIcon } from '@phosphor-icons/react'
 import {
-  ArrowsClockwiseIcon,
-  DotsThreeIcon,
-  ShareNetworkIcon,
-} from '@phosphor-icons/react'
+  Navbar,
+  NavbarEnd,
+  NavbarRow,
+  NavbarStart,
+} from '@tc96/patterns/navbar/composition/navbar/navbar'
+import { NavbarBreadcrumb } from '@tc96/patterns/navbar/composition/navbar-breadcrumb/navbar-breadcrumb'
+import { NavbarMenu } from '@tc96/patterns/navbar/composition/navbar-menu/navbar-menu'
+import { NavbarSearch } from '@tc96/patterns/navbar/composition/navbar-search/navbar-search'
 import { Button } from '@tc96/primitives/button'
-import { Menu, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
-import { renderAnchor } from '@tc96/primitives/render-anchor'
 import {
   Select,
   SelectItem,
@@ -16,24 +19,28 @@ import {
   SelectValue,
 } from '@tc96/primitives/select'
 import { Toggle } from '@tc96/primitives/toggle'
-import { cn } from '@tc96/utils'
-import type { ReactElement } from 'react'
-import { NavbarBreadcrumb } from '../shared/navbar-breadcrumb'
+import { type ReactElement, useMemo } from 'react'
 import { defaultNavbar7Labels } from './labels'
 import { Navbar7DateRange } from './navbar-7-date-range'
-import { Navbar7Search } from './navbar-7-search'
-import type { Navbar7Props } from './types'
+import type { Navbar7Props, Navbar7SearchItem } from './types'
+
+const toSearchGroups = (items: Navbar7SearchItem[]) =>
+  [...new Set(items.map((item) => item.group))].map((group) => ({
+    items: items
+      .filter((item) => item.group === group)
+      .map(({ id, label }) => ({ label, value: id })),
+    value: group,
+  }))
 
 /**
  * Analytics header with a breadcrumb trail, a command search, a date range
  * picker, a compare toggle, a refresh button with an interval select, a share
  * button and an overflow menu. Every control renders only when its props are
- * provided.
+ * provided. It assembles the `navbar` pattern.
  */
 export function Navbar7({
   breadcrumb,
   calendarLocale,
-  className,
   compare = false,
   labels,
   locale = 'pt-BR',
@@ -47,10 +54,14 @@ export function Navbar7({
   range = {},
   refreshInterval,
   refreshOptions = [],
-  renderLink = renderAnchor,
+  renderLink,
   searchItems,
 }: Readonly<Navbar7Props>): ReactElement {
   const texts = { ...defaultNavbar7Labels, ...labels }
+  const searchGroups = useMemo(
+    () => toSearchGroups(searchItems ?? []),
+    [searchItems],
+  )
   const showInterval = refreshOptions.length > 0 && onRefreshIntervalChange
   const showSearch = searchItems && onSearchSelect
   const showSecondRow = onRangeChange || onCompareChange || showSearch
@@ -60,79 +71,55 @@ export function Navbar7({
   }))
 
   return (
-    <header
-      className={cn('w-full border-b bg-background', className)}
-      data-slot="navbar-7"
-    >
-      <div className="flex min-h-12 items-center gap-3 px-4 py-2">
-        <NavbarBreadcrumb
-          items={breadcrumb}
-          label={texts.breadcrumb}
-          renderLink={renderLink}
-        />
-        <div className="ms-auto flex items-center gap-2">
-          {onRefresh ? (
-            <Button
-              aria-label={texts.refresh}
-              onClick={onRefresh}
-              size="icon-sm"
-              variant="ghost"
+    <Navbar labels={{ ...texts, actions: texts.menu }} renderLink={renderLink}>
+      <NavbarStart>
+        <NavbarBreadcrumb items={breadcrumb} />
+      </NavbarStart>
+      <NavbarEnd>
+        {onRefresh ? (
+          <Button
+            aria-label={texts.refresh}
+            onClick={onRefresh}
+            size="icon-sm"
+            variant="ghost"
+          >
+            <ArrowsClockwiseIcon aria-hidden="true" />
+          </Button>
+        ) : null}
+        {showInterval ? (
+          <Select
+            items={selectItems}
+            onValueChange={(next) => {
+              if (next) onRefreshIntervalChange(next)
+            }}
+            value={refreshInterval ?? refreshOptions[0]?.id}
+          >
+            <SelectTrigger
+              aria-label={texts.refreshInterval}
+              className="w-32"
+              size="sm"
             >
-              <ArrowsClockwiseIcon aria-hidden="true" />
-            </Button>
-          ) : null}
-          {showInterval ? (
-            <Select
-              items={selectItems}
-              onValueChange={(next) => {
-                if (next) onRefreshIntervalChange(next)
-              }}
-              value={refreshInterval ?? refreshOptions[0]?.id}
-            >
-              <SelectTrigger
-                aria-label={texts.refreshInterval}
-                className="w-32"
-                size="sm"
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectPopup>
-                {selectItems.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectPopup>
-            </Select>
-          ) : null}
-          {onShare ? (
-            <Button onClick={onShare} size="sm" variant="outline">
-              <ShareNetworkIcon aria-hidden="true" />
-              {texts.share}
-            </Button>
-          ) : null}
-          {menu ? (
-            <Menu>
-              <MenuTrigger
-                render={
-                  <Button
-                    aria-label={texts.menu}
-                    size="icon-sm"
-                    variant="ghost"
-                  />
-                }
-              >
-                <DotsThreeIcon aria-hidden="true" />
-              </MenuTrigger>
-              <MenuPopup align="end" className="min-w-48">
-                {menu}
-              </MenuPopup>
-            </Menu>
-          ) : null}
-        </div>
-      </div>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectPopup>
+              {selectItems.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectPopup>
+          </Select>
+        ) : null}
+        {onShare ? (
+          <Button onClick={onShare} size="sm" variant="outline">
+            <ShareNetworkIcon aria-hidden="true" />
+            <span className="max-sm:sr-only">{texts.share}</span>
+          </Button>
+        ) : null}
+        {menu ? <NavbarMenu>{menu}</NavbarMenu> : null}
+      </NavbarEnd>
       {showSecondRow ? (
-        <div className="flex min-h-12 flex-wrap items-center gap-2 border-t px-4 py-2">
+        <NavbarRow>
           {onRangeChange ? (
             <Navbar7DateRange
               calendarLocale={calendarLocale}
@@ -154,14 +141,12 @@ export function Navbar7({
             </Toggle>
           ) : null}
           {showSearch ? (
-            <Navbar7Search
-              items={searchItems}
-              labels={texts}
-              onSelect={onSearchSelect}
-            />
+            <div className="ms-auto">
+              <NavbarSearch groups={searchGroups} onSelect={onSearchSelect} />
+            </div>
           ) : null}
-        </div>
+        </NavbarRow>
       ) : null}
-    </header>
+    </Navbar>
   )
 }

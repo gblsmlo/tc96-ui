@@ -54,8 +54,6 @@ export interface Navbar7Props {
    * `react-day-picker` locale object used by the calendar of the date range.
    */
   calendarLocale?: Locale
-  /** Extra classes merged onto the root element. */
-  className?: string
   /** Checked state of the compare toggle. */
   compare?: boolean
   /**

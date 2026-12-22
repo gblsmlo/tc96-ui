@@ -1,27 +1,18 @@
 import {
-  DotsThreeIcon,
   FunnelSimpleIcon,
   HouseIcon,
   SortAscendingIcon,
   UserPlusIcon,
 } from '@phosphor-icons/react'
 import {
-  Avatar,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarGroupCount,
-  AvatarImage,
-} from '@tc96/primitives/avatar'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@tc96/primitives/breadcrumb'
+  Navbar,
+  NavbarEnd,
+  NavbarStart,
+} from '@tc96/patterns/navbar/composition/navbar/navbar'
+import { NavbarBreadcrumb } from '@tc96/patterns/navbar/composition/navbar-breadcrumb/navbar-breadcrumb'
+import { NavbarMenu } from '@tc96/patterns/navbar/composition/navbar-menu/navbar-menu'
+import { NavbarPeople } from '@tc96/patterns/navbar/composition/navbar-people/navbar-people'
 import { Button } from '@tc96/primitives/button'
-import { getInitials } from '@tc96/core/helpers/initials'
 import {
   Menu,
   MenuCheckboxItem,
@@ -32,21 +23,18 @@ import {
   MenuRadioItem,
   MenuTrigger,
 } from '@tc96/primitives/menu'
-import { renderAnchor } from '@tc96/primitives/render-anchor'
-import { cn } from '@tc96/utils'
-import { Fragment, type ReactElement } from 'react'
+import type { ReactElement } from 'react'
 import { defaultNavbar6Labels } from './labels'
 import type { Navbar6Props } from './types'
 
 /**
  * Board header with a breadcrumb trail, a collaborator avatar stack, sort and
  * filter menus, an invite button and an overflow menu. Every control renders
- * only when its props are provided; sorting and filtering are controlled by
- * the consumer.
+ * only when its props are provided. It assembles the `navbar` pattern; sorting
+ * and filtering are controlled by the consumer.
  */
 export function Navbar6({
   breadcrumb,
-  className,
   filterOptions = [],
   filters = [],
   labels: labelsProp,
@@ -56,13 +44,11 @@ export function Navbar6({
   onInvite,
   onSortChange,
   people = [],
-  renderLink = renderAnchor,
+  renderLink,
   sort,
   sortOptions = [],
 }: Readonly<Navbar6Props>): ReactElement {
   const labels = { ...defaultNavbar6Labels, ...labelsProp }
-  const shown = people.slice(0, Math.max(0, maxPeople))
-  const hidden = people.length - shown.length
   const filterActive = filters.length > 0
   const toggleFilter = (id: string, checked: boolean) =>
     onFiltersChange?.(
@@ -70,68 +56,37 @@ export function Navbar6({
     )
 
   return (
-    <header
-      className={cn(
-        'flex h-14 w-full items-center gap-4 border-b bg-background px-4 text-foreground',
-        className,
-      )}
-      data-slot="navbar-6"
+    <Navbar
+      labels={{
+        actions: labels.menu,
+        breadcrumb: labels.breadcrumb,
+        people: labels.people,
+        peopleOverflow: labels.overflow,
+      }}
+      renderLink={renderLink}
     >
-      <Breadcrumb aria-label={labels.breadcrumb} className="min-w-0 flex-1">
-        <BreadcrumbList className="flex-nowrap">
-          {breadcrumb.map((crumb, index) => {
-            const first = index === 0
-            const last = index === breadcrumb.length - 1
-            return (
-              <Fragment key={crumb.id}>
-                <BreadcrumbItem>
-                  {first ? <HouseIcon aria-hidden="true" /> : null}
-                  {last || !crumb.href ? (
-                    <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
-                  ) : (
-                    <BreadcrumbLink render={renderLink(crumb.href)}>
-                      {crumb.label}
-                    </BreadcrumbLink>
-                  )}
-                </BreadcrumbItem>
-                {last ? null : <BreadcrumbSeparator />}
-              </Fragment>
-            )
-          })}
-        </BreadcrumbList>
-      </Breadcrumb>
-      <div className="flex shrink-0 items-center gap-2">
-        {people.length > 0 ? (
-          <AvatarGroup aria-label={labels.people} className="mr-1" role="group">
-            {shown.map((person) => (
-              <Avatar
-                aria-label={person.name}
-                data-person={person.id}
-                key={person.id}
-                role="img"
-                title={person.name}
-              >
-                {person.image ? (
-                  <AvatarImage alt="" src={person.image} />
-                ) : null}
-                <AvatarFallback>{getInitials(person.name)}</AvatarFallback>
-              </Avatar>
-            ))}
-            {hidden > 0 ? (
-              <AvatarGroupCount
-                aria-label={labels.overflow(hidden)}
-                data-slot="navbar-overflow"
-                role="img"
-              >
-                +{hidden}
-              </AvatarGroupCount>
-            ) : null}
-          </AvatarGroup>
-        ) : null}
+      <NavbarStart>
+        <NavbarBreadcrumb
+          items={breadcrumb.map(({ href, label }, index) => ({
+            href,
+            icon: index === 0 ? <HouseIcon aria-hidden="true" /> : undefined,
+            label,
+          }))}
+        />
+      </NavbarStart>
+      <NavbarEnd>
+        <NavbarPeople
+          max={maxPeople}
+          people={people.map(({ id, image, name }) => ({
+            avatarUrl: image,
+            id,
+            name,
+          }))}
+        />
         {onInvite ? (
           <Button onClick={onInvite} size="sm" variant="outline">
             <UserPlusIcon aria-hidden="true" />
-            {labels.invite}
+            <span className="max-sm:sr-only">{labels.invite}</span>
           </Button>
         ) : null}
         {filterOptions.length > 0 && onFiltersChange ? (
@@ -200,25 +155,8 @@ export function Navbar6({
             </MenuPopup>
           </Menu>
         ) : null}
-        {menu ? (
-          <Menu>
-            <MenuTrigger
-              render={
-                <Button
-                  aria-label={labels.menu}
-                  size="icon-sm"
-                  variant="ghost"
-                />
-              }
-            >
-              <DotsThreeIcon aria-hidden="true" />
-            </MenuTrigger>
-            <MenuPopup align="end" className="min-w-48">
-              {menu}
-            </MenuPopup>
-          </Menu>
-        ) : null}
-      </div>
-    </header>
+        {menu ? <NavbarMenu>{menu}</NavbarMenu> : null}
+      </NavbarEnd>
+    </Navbar>
   )
 }

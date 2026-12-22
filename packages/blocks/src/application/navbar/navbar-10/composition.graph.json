@@ -7,40 +7,28 @@
       "from": "@tc96/blocks/application/navbar/navbar-10"
     },
     {
+      "id": "Navbar",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarStart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarBrand",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "Separator",
       "from": "@tc96/primitives/separator"
     },
     {
-      "id": "Menu",
-      "from": "@tc96/primitives/menu"
+      "id": "NavbarSwitcher",
+      "from": "@tc96/patterns"
     },
     {
-      "id": "MenuTrigger",
-      "from": "@tc96/primitives/menu"
-    },
-    {
-      "id": "Button",
-      "from": "@tc96/primitives/button"
-    },
-    {
-      "id": "MenuPopup",
-      "from": "@tc96/primitives/menu"
-    },
-    {
-      "id": "MenuGroup",
-      "from": "@tc96/primitives/menu"
-    },
-    {
-      "id": "MenuGroupLabel",
-      "from": "@tc96/primitives/menu"
-    },
-    {
-      "id": "MenuRadioGroup",
-      "from": "@tc96/primitives/menu"
-    },
-    {
-      "id": "MenuRadioItem",
-      "from": "@tc96/primitives/menu"
+      "id": "NavbarCenter",
+      "from": "@tc96/patterns"
     },
     {
       "id": "Group",
@@ -71,79 +59,57 @@
       "from": "@tc96/primitives/input"
     },
     {
-      "id": "Avatar",
-      "from": "@tc96/primitives/avatar"
+      "id": "Button",
+      "from": "@tc96/primitives/button"
     },
     {
-      "id": "AvatarImage",
-      "from": "@tc96/primitives/avatar"
+      "id": "NavbarEnd",
+      "from": "@tc96/patterns"
     },
     {
-      "id": "AvatarFallback",
-      "from": "@tc96/primitives/avatar"
-    },
-    {
-      "id": "MenuSeparator",
-      "from": "@tc96/primitives/menu"
+      "id": "NavbarUserMenu",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
     {
       "parent": "Navbar10",
+      "child": "Navbar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar",
+      "child": "NavbarStart",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarStart",
+      "child": "NavbarBrand",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarStart",
       "child": "Separator",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Navbar10",
-      "child": "Menu",
+      "parent": "NavbarStart",
+      "child": "NavbarSwitcher",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Menu",
-      "child": "MenuTrigger",
+      "parent": "Navbar",
+      "child": "NavbarCenter",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "MenuTrigger",
-      "child": "Button",
-      "slot": "render",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Menu",
-      "child": "MenuPopup",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "MenuPopup",
-      "child": "MenuGroup",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "MenuGroup",
-      "child": "MenuGroupLabel",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "MenuGroup",
-      "child": "MenuRadioGroup",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "MenuRadioGroup",
-      "child": "MenuRadioItem",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Navbar10",
+      "parent": "NavbarCenter",
       "child": "Group",
       "slot": "children",
       "cardinality": "one"
@@ -191,26 +157,14 @@
       "cardinality": "one"
     },
     {
-      "parent": "MenuTrigger",
-      "child": "Avatar",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Avatar",
-      "child": "AvatarImage",
+      "parent": "Navbar",
+      "child": "NavbarEnd",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Avatar",
-      "child": "AvatarFallback",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "MenuPopup",
-      "child": "MenuSeparator",
+      "parent": "NavbarEnd",
+      "child": "NavbarUserMenu",
       "slot": "children",
       "cardinality": "one"
     }

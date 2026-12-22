@@ -1,4 +1,4 @@
-import type { NavbarTone } from '../shared/types'
+import type { NavbarOption } from '@tc96/patterns/navbar/core'
 
 export interface Navbar2Option {
   id: string
@@ -6,7 +6,7 @@ export interface Navbar2Option {
 }
 
 export interface Navbar2Environment extends Navbar2Option {
-  tone?: NavbarTone
+  tone?: NavbarOption['tone']
 }
 
 /**
@@ -24,8 +24,6 @@ export interface Navbar2Labels {
 }
 
 export interface Navbar2Props {
-  /** Extra classes merged onto the root element. */
-  className?: string
   /** Id of the selected environment. */
   environmentId: string
   /**

@@ -4,14 +4,14 @@ import {
   SignOutIcon,
   UserIcon,
 } from '@phosphor-icons/react'
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Navbar8 } from '@tc96/blocks/application/navbar/navbar-8'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { MenuItem } from '@tc96/primitives/menu'
 import { fn } from 'storybook/test'
+import preview from '../../../../../.storybook/preview'
 import { categories, notifications, user } from '../fixtures/navbar-8.ts'
 
-const meta = {
+const meta = preview.meta({
   args: {
     categories,
     category: 'all',
@@ -48,13 +48,8 @@ const meta = {
   },
   component: Navbar8,
   parameters: { layout: 'fullscreen' },
+  tags: ['!autodocs'],
   title: 'Blocks/Application/Navbar/Navbar8',
-} satisfies Meta<typeof Navbar8>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
-  name: 'Navbar8',
-}
+export const Default = meta.story({ name: 'Navbar8' })

@@ -7,49 +7,73 @@
       "from": "@tc96/blocks/application/navbar/navbar-1"
     },
     {
-      "id": "Menu",
-      "from": "@tc96/primitives/menu"
+      "id": "Navbar",
+      "from": "@tc96/patterns"
     },
     {
-      "id": "MenuTrigger",
-      "from": "@tc96/primitives/menu"
+      "id": "NavbarStart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarBreadcrumb",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarEnd",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarPeople",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarMenu",
+      "from": "@tc96/patterns"
     },
     {
       "id": "Button",
       "from": "@tc96/primitives/button"
-    },
-    {
-      "id": "MenuPopup",
-      "from": "@tc96/primitives/menu"
     }
   ],
   "edges": [
     {
       "parent": "Navbar1",
-      "child": "Menu",
+      "child": "Navbar",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Menu",
-      "child": "MenuTrigger",
+      "parent": "Navbar",
+      "child": "NavbarStart",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "MenuTrigger",
-      "child": "Button",
-      "slot": "render",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Menu",
-      "child": "MenuPopup",
+      "parent": "NavbarStart",
+      "child": "NavbarBreadcrumb",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Navbar1",
+      "parent": "Navbar",
+      "child": "NavbarEnd",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarEnd",
+      "child": "NavbarPeople",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarEnd",
+      "child": "NavbarMenu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarEnd",
       "child": "Button",
       "slot": "children",
       "cardinality": "one"

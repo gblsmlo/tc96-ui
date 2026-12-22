@@ -22,17 +22,23 @@ export function HeaderBreadcrumb({
   renderLink,
 }: Readonly<HeaderBreadcrumbProps>): ReactElement {
   return (
-    <Breadcrumb aria-label={label}>
-      <BreadcrumbList>
+    <Breadcrumb aria-label={label} className="min-w-0">
+      <BreadcrumbList className="flex-nowrap">
         {items.map((item, index) => {
           const current = index === items.length - 1
           return (
             <Fragment key={`${index}-${item.label}`}>
               <BreadcrumbItem
-                className={current ? undefined : 'hidden md:inline-flex'}
+                className={
+                  current ? 'min-w-0' : 'hidden shrink-0 md:inline-flex'
+                }
               >
                 {item.icon}
-                {current ? <BreadcrumbPage>{item.label}</BreadcrumbPage> : null}
+                {current ? (
+                  <BreadcrumbPage className="truncate">
+                    {item.label}
+                  </BreadcrumbPage>
+                ) : null}
                 {!current && item.href ? (
                   <BreadcrumbLink render={renderLink(item.href)}>
                     {item.label}

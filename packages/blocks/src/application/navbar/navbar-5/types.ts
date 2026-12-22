@@ -40,8 +40,6 @@ export interface Navbar5Props {
    * Trail shown at the start of the bar; the last item is the current page.
    */
   breadcrumb: Navbar5Crumb[]
-  /** Extra classes merged onto the root element. */
-  className?: string
   /**
    * Partial override of the default user-visible and screen-reader strings;
    * omitted keys keep the defaults.

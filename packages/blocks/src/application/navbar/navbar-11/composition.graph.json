@@ -7,8 +7,24 @@
       "from": "@tc96/blocks/application/navbar/navbar-11"
     },
     {
+      "id": "Navbar",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarStart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarBrand",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "Badge",
       "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "NavbarCenter",
+      "from": "@tc96/patterns"
     },
     {
       "id": "Tabs",
@@ -23,59 +39,51 @@
       "from": "@tc96/primitives/tabs"
     },
     {
-      "id": "Menu",
-      "from": "@tc96/primitives/menu"
+      "id": "NavbarEnd",
+      "from": "@tc96/patterns"
     },
     {
-      "id": "MenuTrigger",
-      "from": "@tc96/primitives/menu"
+      "id": "NavbarSwitcher",
+      "from": "@tc96/patterns"
     },
     {
-      "id": "Button",
-      "from": "@tc96/primitives/button"
-    },
-    {
-      "id": "MenuPopup",
-      "from": "@tc96/primitives/menu"
-    },
-    {
-      "id": "MenuGroup",
-      "from": "@tc96/primitives/menu"
-    },
-    {
-      "id": "MenuGroupLabel",
-      "from": "@tc96/primitives/menu"
-    },
-    {
-      "id": "MenuRadioGroup",
-      "from": "@tc96/primitives/menu"
-    },
-    {
-      "id": "MenuRadioItem",
-      "from": "@tc96/primitives/menu"
-    },
-    {
-      "id": "Avatar",
-      "from": "@tc96/primitives/avatar"
-    },
-    {
-      "id": "AvatarImage",
-      "from": "@tc96/primitives/avatar"
-    },
-    {
-      "id": "AvatarFallback",
-      "from": "@tc96/primitives/avatar"
+      "id": "NavbarUserMenu",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
     {
       "parent": "Navbar11",
-      "child": "Badge",
+      "child": "Navbar",
       "slot": "children",
-      "cardinality": "many"
+      "cardinality": "one"
     },
     {
-      "parent": "Navbar11",
+      "parent": "Navbar",
+      "child": "NavbarStart",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarStart",
+      "child": "NavbarBrand",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarStart",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar",
+      "child": "NavbarCenter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarCenter",
       "child": "Tabs",
       "slot": "children",
       "cardinality": "one"
@@ -93,70 +101,22 @@
       "cardinality": "many"
     },
     {
-      "parent": "Navbar11",
-      "child": "Menu",
+      "parent": "Navbar",
+      "child": "NavbarEnd",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Menu",
-      "child": "MenuTrigger",
+      "parent": "NavbarEnd",
+      "child": "NavbarSwitcher",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "MenuTrigger",
-      "child": "Button",
-      "slot": "render",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Menu",
-      "child": "MenuPopup",
+      "parent": "NavbarEnd",
+      "child": "NavbarUserMenu",
       "slot": "children",
       "cardinality": "one"
-    },
-    {
-      "parent": "MenuPopup",
-      "child": "MenuGroup",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "MenuGroup",
-      "child": "MenuGroupLabel",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "MenuGroup",
-      "child": "MenuRadioGroup",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "MenuRadioGroup",
-      "child": "MenuRadioItem",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "MenuTrigger",
-      "child": "Avatar",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Avatar",
-      "child": "AvatarImage",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Avatar",
-      "child": "AvatarFallback",
-      "slot": "children",
-      "cardinality": "many"
     }
   ],
   "reference": "blocks-application-navbar-navbar11--default"

@@ -1,46 +1,36 @@
 'use client'
 
-import { BellIcon, RocketLaunchIcon } from '@phosphor-icons/react'
-import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
+import { RocketLaunchIcon } from '@phosphor-icons/react'
+import {
+  Navbar,
+  NavbarCenter,
+  NavbarEnd,
+  NavbarStart,
+} from '@tc96/patterns/navbar/composition/navbar/navbar'
+import { NavbarBrand } from '@tc96/patterns/navbar/composition/navbar-brand/navbar-brand'
+import { NavbarNotifications } from '@tc96/patterns/navbar/composition/navbar-notifications/navbar-notifications'
+import { NavbarUserMenu } from '@tc96/patterns/navbar/composition/navbar-user-menu/navbar-user-menu'
 import { Button } from '@tc96/primitives/button'
-import { getInitials } from '@tc96/core/helpers/initials'
-import {
-  Menu,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuPopup,
-  MenuSeparator,
-  MenuTrigger,
-} from '@tc96/primitives/menu'
-import {
-  Popover,
-  PopoverPopup,
-  PopoverTitle,
-  PopoverTrigger,
-} from '@tc96/primitives/popover'
 import {
   RadioGroupPrimitive,
   RadioPrimitive,
 } from '@tc96/primitives/radio-group'
-import { renderAnchor } from '@tc96/primitives/render-anchor'
 import {
   SegmentedControl,
   SegmentedControlItem,
 } from '@tc96/primitives/segmented-control'
-import { cn } from '@tc96/utils'
-import { cloneElement, type ReactElement, useState } from 'react'
+import type { ReactElement } from 'react'
 import { defaultNavbar8Labels } from './labels'
 import type { Navbar8Props } from './types'
 
 /**
  * Marketplace header with the brand (optionally a link), a category pill
- * group, a deploy button, a notifications popover and an avatar menu. Composes
- * SegmentedControl, Popover, Menu and Avatar.
+ * group, a deploy button, a notifications popover and an avatar menu. It
+ * assembles the `navbar` pattern.
  */
 export function Navbar8({
   categories = [],
   category,
-  className,
   homeHref,
   labels: labelsProp,
   logo,
@@ -51,39 +41,18 @@ export function Navbar8({
   onDeploy,
   onNotificationSelect,
   pending = false,
-  renderLink = renderAnchor,
+  renderLink,
   user,
-}: Readonly<Navbar8Props>) {
+}: Readonly<Navbar8Props>): ReactElement {
   const labels = { ...defaultNavbar8Labels, ...labelsProp }
-  const [feedOpen, setFeedOpen] = useState(false)
-  const unread = notifications?.filter((item) => !item.read).length ?? 0
-
-  const brand = (
-    <>
-      {logo}
-      <span className="truncate font-semibold text-sm">{name}</span>
-    </>
-  )
 
   return (
-    <header
-      className={cn(
-        'grid h-14 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-b bg-background px-4 text-foreground',
-        className,
-      )}
-      data-slot="navbar-8"
-    >
-      {homeHref ? (
-        cloneElement(
-          renderLink(homeHref) as ReactElement<{ className?: string }>,
-          { className: 'flex min-w-0 items-center gap-2' },
-          brand,
-        )
-      ) : (
-        <div className="flex min-w-0 items-center gap-2">{brand}</div>
-      )}
-      <div className="flex min-w-0 justify-center overflow-x-auto">
-        {categories.length > 0 ? (
+    <Navbar labels={labels} renderLink={renderLink}>
+      <NavbarStart>
+        <NavbarBrand href={homeHref} logo={logo} name={name} />
+      </NavbarStart>
+      {categories.length > 0 ? (
+        <NavbarCenter>
           <SegmentedControl
             aria-label={labels.categories}
             render={
@@ -103,9 +72,9 @@ export function Navbar8({
               </SegmentedControlItem>
             ))}
           </SegmentedControl>
-        ) : null}
-      </div>
-      <div className="flex shrink-0 items-center gap-2">
+        </NavbarCenter>
+      ) : null}
+      <NavbarEnd>
         {onDeploy ? (
           <Button disabled={pending} onClick={onDeploy} size="sm">
             <RocketLaunchIcon aria-hidden="true" />
@@ -113,113 +82,26 @@ export function Navbar8({
           </Button>
         ) : null}
         {notifications ? (
-          <Popover onOpenChange={setFeedOpen} open={feedOpen}>
-            <PopoverTrigger
-              render={
-                <Button
-                  aria-label={labels.notificationsTrigger(unread)}
-                  className="relative"
-                  size="icon-sm"
-                  variant="ghost"
-                />
-              }
-            >
-              <BellIcon aria-hidden="true" />
-              {unread > 0 ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute end-1 top-1 size-2 rounded-full bg-primary ring-2 ring-background"
-                  data-slot="navbar-unread-dot"
-                />
-              ) : null}
-            </PopoverTrigger>
-            <PopoverPopup align="end" className="w-80">
-              <PopoverTitle>{labels.notifications}</PopoverTitle>
-              {notifications.length > 0 ? (
-                <ul className="-mx-2 mt-2 flex flex-col">
-                  {notifications.map((notification) => (
-                    <li key={notification.id}>
-                      <button
-                        className="flex w-full gap-3 rounded-md px-2 py-2 text-start hover:bg-accent"
-                        data-read={notification.read ? '' : undefined}
-                        onClick={() => {
-                          onNotificationSelect?.(notification.id)
-                          setFeedOpen(false)
-                        }}
-                        type="button"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={cn(
-                            'mt-1.5 size-2 shrink-0 rounded-full',
-                            notification.read ? 'bg-transparent' : 'bg-primary',
-                          )}
-                        />
-                        <span className="flex min-w-0 flex-col gap-0.5">
-                          <span className="font-medium text-sm">
-                            {notification.title}
-                          </span>
-                          {notification.description ? (
-                            <span className="text-muted-foreground text-sm">
-                              {notification.description}
-                            </span>
-                          ) : null}
-                          <span className="text-muted-foreground text-xs">
-                            {notification.time}
-                            {notification.read ? null : (
-                              <span className="sr-only">, {labels.unread}</span>
-                            )}
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-2 text-muted-foreground text-sm">
-                  {labels.notificationsEmpty}
-                </p>
-              )}
-            </PopoverPopup>
-          </Popover>
+          <NavbarNotifications
+            notifications={notifications.map(({ read, ...notification }) => ({
+              ...notification,
+              unread: !read,
+            }))}
+            onNotificationSelect={onNotificationSelect}
+          />
         ) : null}
         {user ? (
-          <Menu>
-            <MenuTrigger
-              render={
-                <Button
-                  aria-label={labels.account}
-                  size="icon-sm"
-                  variant="ghost"
-                />
-              }
-            >
-              <Avatar size="sm">
-                {user.image ? <AvatarImage alt="" src={user.image} /> : null}
-                <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
-              </Avatar>
-            </MenuTrigger>
-            <MenuPopup align="end" className="min-w-56">
-              <MenuGroup>
-                <MenuGroupLabel>
-                  <span className="block font-medium text-foreground">
-                    {user.name}
-                  </span>
-                  {user.email ? (
-                    <span className="block font-normal">{user.email}</span>
-                  ) : null}
-                </MenuGroupLabel>
-              </MenuGroup>
-              {menu ? (
-                <>
-                  <MenuSeparator />
-                  {menu}
-                </>
-              ) : null}
-            </MenuPopup>
-          </Menu>
+          <NavbarUserMenu
+            user={{
+              avatarUrl: user.image,
+              email: user.email,
+              name: user.name,
+            }}
+          >
+            {menu}
+          </NavbarUserMenu>
         ) : null}
-      </div>
-    </header>
+      </NavbarEnd>
+    </Navbar>
   )
 }

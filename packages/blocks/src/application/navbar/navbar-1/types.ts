@@ -3,7 +3,7 @@ import type {
   NavbarBreadcrumbItem,
   NavbarPerson,
   NavbarRenderLink,
-} from '../shared/types'
+} from '@tc96/patterns/navbar/core'
 
 /**
  * User-visible and screen-reader strings of Navbar1; pass a partial object to
@@ -21,8 +21,6 @@ export interface Navbar1Props {
    * Trail shown at the start of the bar; the last item is the current page.
    */
   breadcrumbs: NavbarBreadcrumbItem[]
-  /** Extra classes merged onto the root element. */
-  className?: string
   /**
    * People shown as an avatar stack; the stack is hidden when empty or
    * omitted.

@@ -46,8 +46,6 @@ export interface Navbar12Labels {
 }
 
 export interface Navbar12Props {
-  /** Extra classes merged onto the root element. */
-  className?: string
   /** Call to action rendered as a button at the end of the bar. */
   cta?: Navbar12Cta
   /** Link target of the brand; defaults to the site root. */

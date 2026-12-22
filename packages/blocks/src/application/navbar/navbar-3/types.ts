@@ -50,8 +50,6 @@ export interface Navbar3Labels {
 }
 
 export interface Navbar3Props {
-  /** Extra classes merged onto the root element. */
-  className?: string
   /**
    * Partial override of the default user-visible and screen-reader strings;
    * omitted keys keep the defaults.

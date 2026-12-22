@@ -34,8 +34,6 @@ export interface Navbar10Labels {
 }
 
 export interface Navbar10Props {
-  /** Extra classes merged onto the root element. */
-  className?: string
   /**
    * Partial override of the default user-visible and screen-reader strings;
    * omitted keys keep the defaults.

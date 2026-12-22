@@ -1,21 +1,18 @@
 'use client'
 
-import { CaretUpDownIcon, CubeIcon } from '@phosphor-icons/react'
-import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
+import { CubeIcon } from '@phosphor-icons/react'
+import {
+  Navbar,
+  NavbarCenter,
+  NavbarEnd,
+  NavbarStart,
+} from '@tc96/patterns/navbar/composition/navbar/navbar'
+import { NavbarBrand } from '@tc96/patterns/navbar/composition/navbar-brand/navbar-brand'
+import { NavbarSwitcher } from '@tc96/patterns/navbar/composition/navbar-switcher/navbar-switcher'
+import { NavbarUserMenu } from '@tc96/patterns/navbar/composition/navbar-user-menu/navbar-user-menu'
 import { Button } from '@tc96/primitives/button'
 import { Group } from '@tc96/primitives/group'
-import { getInitials } from '@tc96/core/helpers/initials'
 import { Input } from '@tc96/primitives/input'
-import {
-  Menu,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuPopup,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuSeparator,
-  MenuTrigger,
-} from '@tc96/primitives/menu'
 import {
   Select,
   SelectItem,
@@ -24,7 +21,6 @@ import {
   SelectValue,
 } from '@tc96/primitives/select'
 import { Separator } from '@tc96/primitives/separator'
-import { cn } from '@tc96/utils'
 import type { FormEvent, ReactElement } from 'react'
 import { defaultNavbar10Labels } from './labels'
 import type { Navbar10Method, Navbar10Props } from './types'
@@ -35,11 +31,10 @@ const methodItems = methods.map((method) => ({ label: method, value: method }))
 
 /**
  * API console header with a logo, a service switcher, a request bar (method
- * select, path input and send button) and an account menu. Composes Select,
- * Input, Menu and Avatar; it never sends the request itself.
+ * select, path input and send button) and an account menu. It assembles the
+ * `navbar` pattern and never sends the request itself.
  */
 export function Navbar10({
-  className,
   labels: labelsProp,
   logo,
   menu,
@@ -57,7 +52,6 @@ export function Navbar10({
 }: Readonly<Navbar10Props>): ReactElement {
   const labels = { ...defaultNavbar10Labels, ...labelsProp }
   const activeService = services.find((item) => item.id === service)
-  const showServices = Boolean(activeService && onServiceChange)
   const showMethod = method !== undefined && onMethodChange !== undefined
   const showPath = path !== undefined && onPathChange !== undefined
 
@@ -68,56 +62,24 @@ export function Navbar10({
   }
 
   return (
-    <header
-      className={cn(
-        'flex h-14 w-full items-center gap-4 border-b bg-background px-4 text-foreground',
-        className,
-      )}
-      data-slot="navbar-10"
-    >
-      <div className="flex shrink-0 items-center gap-3">
-        <div className="flex items-center gap-2 font-semibold">
-          {logo}
-          <span>{name}</span>
-        </div>
-        {showServices && activeService ? (
+    <Navbar labels={{ account: labels.account }}>
+      <NavbarStart>
+        <NavbarBrand logo={logo} name={name} />
+        {activeService && onServiceChange ? (
           <>
             <Separator className="h-6" orientation="vertical" />
-            <Menu>
-              <MenuTrigger
-                render={
-                  <Button
-                    aria-label={labels.serviceTrigger(activeService.label)}
-                    size="sm"
-                    variant="ghost"
-                  />
-                }
-              >
-                <CubeIcon aria-hidden="true" />
-                {activeService.label}
-                <CaretUpDownIcon aria-hidden="true" />
-              </MenuTrigger>
-              <MenuPopup align="start" className="min-w-48">
-                <MenuGroup>
-                  <MenuGroupLabel>{labels.service}</MenuGroupLabel>
-                  <MenuRadioGroup
-                    onValueChange={(next) => onServiceChange?.(String(next))}
-                    value={activeService.id}
-                  >
-                    {services.map((item) => (
-                      <MenuRadioItem closeOnClick key={item.id} value={item.id}>
-                        {item.label}
-                      </MenuRadioItem>
-                    ))}
-                  </MenuRadioGroup>
-                </MenuGroup>
-              </MenuPopup>
-            </Menu>
+            <NavbarSwitcher
+              groups={[{ label: labels.service, options: services }]}
+              icon={<CubeIcon aria-hidden="true" />}
+              label={labels.serviceTrigger(activeService.label)}
+              onValueChange={onServiceChange}
+              value={activeService.id}
+            />
           </>
         ) : null}
-      </div>
-      <div className="flex min-w-0 flex-1 items-center justify-end gap-3">
-        {onSend ? (
+      </NavbarStart>
+      {onSend ? (
+        <NavbarCenter align="end">
           <form
             aria-label={labels.request}
             className="flex min-w-0 max-w-xl flex-1"
@@ -128,7 +90,7 @@ export function Navbar10({
                 <Select
                   items={methodItems}
                   onValueChange={(next) => {
-                    if (next) onMethodChange?.(next as Navbar10Method)
+                    if (next) onMethodChange(next as Navbar10Method)
                   }}
                   value={method}
                 >
@@ -158,7 +120,7 @@ export function Navbar10({
                   autoCapitalize="off"
                   autoComplete="off"
                   className="min-w-0 flex-1 font-mono"
-                  onChange={(event) => onPathChange?.(event.target.value)}
+                  onChange={(event) => onPathChange(event.target.value)}
                   placeholder={labels.pathPlaceholder}
                   size="sm"
                   spellCheck={false}
@@ -171,44 +133,21 @@ export function Navbar10({
               </Button>
             </Group>
           </form>
-        ) : null}
+        </NavbarCenter>
+      ) : null}
+      <NavbarEnd>
         {user ? (
-          <Menu>
-            <MenuTrigger
-              render={
-                <Button
-                  aria-label={labels.account}
-                  size="icon"
-                  variant="ghost"
-                />
-              }
-            >
-              <Avatar>
-                {user.image ? <AvatarImage alt="" src={user.image} /> : null}
-                <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
-              </Avatar>
-            </MenuTrigger>
-            <MenuPopup align="end" className="min-w-56">
-              <MenuGroup>
-                <MenuGroupLabel>
-                  <span className="block font-medium text-foreground">
-                    {user.name}
-                  </span>
-                  {user.email ? (
-                    <span className="block font-normal">{user.email}</span>
-                  ) : null}
-                </MenuGroupLabel>
-              </MenuGroup>
-              {menu ? (
-                <>
-                  <MenuSeparator />
-                  {menu}
-                </>
-              ) : null}
-            </MenuPopup>
-          </Menu>
+          <NavbarUserMenu
+            user={{
+              avatarUrl: user.image,
+              email: user.email,
+              name: user.name,
+            }}
+          >
+            {menu}
+          </NavbarUserMenu>
         ) : null}
-      </div>
-    </header>
+      </NavbarEnd>
+    </Navbar>
   )
 }

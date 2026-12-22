@@ -38,8 +38,6 @@ export interface Navbar9Props {
    * omitted.
    */
   branches?: Navbar9Branch[]
-  /** Extra classes merged onto the root element. */
-  className?: string
   /**
    * Partial override of the default user-visible and screen-reader strings;
    * omitted keys keep the defaults.
