@@ -1,7 +1,7 @@
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
 
-export const indicatorsRecordGroupSchema = defineRecordGroup({
+export const recordGroup1IndicatorsSchema = defineRecordGroup({
   display: 'fields',
   fields: [
     { icon: 'status', id: 'risk', kind: 'badge', label: 'Risco' },
@@ -18,4 +18,4 @@ export const indicatorsRecordGroupSchema = defineRecordGroup({
   title: 'Sinais',
 })
 
-export type IndicatorsRecordGroupSchema = typeof indicatorsRecordGroupSchema
+export type RecordGroup1IndicatorsSchema = typeof recordGroup1IndicatorsSchema

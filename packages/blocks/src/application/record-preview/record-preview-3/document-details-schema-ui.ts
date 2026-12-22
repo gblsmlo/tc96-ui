@@ -1,9 +1,9 @@
 import { defineRecordPreview } from '@tc96/patterns/record-preview/core'
-import { detailsRecordGroupSchema } from '../../shared/record-group/fields/details-schema-ui'
-import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
-import { scheduleRecordGroupSchema } from '../../shared/record-group/fields/schedule-schema-ui'
+import { detailsRecordGroupSchema } from '../shared/record-group/fields/details-schema-ui'
+import { infoRecordGroupSchema } from '../shared/record-group/fields/info-schema-ui'
+import { scheduleRecordGroupSchema } from '../shared/record-group/fields/schedule-schema-ui'
 
-export const documentDetailsRecordPreviewSchema = defineRecordPreview({
+export const recordPreview3DocumentDetailsSchema = defineRecordPreview({
   display: 'groups',
   labels: { fallbackTitle: 'Documento', loading: 'Carregando documento' },
   sections: [
@@ -14,5 +14,5 @@ export const documentDetailsRecordPreviewSchema = defineRecordPreview({
   ],
 })
 
-export type DocumentDetailsRecordPreviewSchema =
-  typeof documentDetailsRecordPreviewSchema
+export type RecordPreview3DocumentDetailsSchema =
+  typeof recordPreview3DocumentDetailsSchema

@@ -4,8 +4,8 @@ import {
   type RecordDialogLegal1Props,
 } from '@tc96/blocks/application/record-dialog/legal/record-dialog-legal-1'
 import {
-  type MatterRecordPreviewSchema,
-  matterRecordPreviewSchema,
+  type RecordPreview1MatterSchema,
+  recordPreview1MatterSchema,
   RecordPreview1,
   type RecordPreview1Props,
 } from '@tc96/blocks/application/record-preview/record-preview-1'
@@ -62,7 +62,7 @@ export interface MattersPreviewRecord {
   /** Title of the quick view. */
   title: string
   /** Values of the Propriedades, Partes, Informações do processo, Honorários, Documentos and Registro groups. */
-  value: RecordPreviewValue<MatterRecordPreviewSchema>
+  value: RecordPreviewValue<RecordPreview1MatterSchema>
 }
 
 export interface MattersTemplateProps {
@@ -75,7 +75,7 @@ export interface MattersTemplateProps {
   legal: Omit<LegalMattersProps, 'context' | 'parts'>
   /** Props of the quick view, without the open state, the record and the expand action, which the page owns. */
   preview: Omit<
-    RecordPreview1Props<MatterRecordPreviewSchema>,
+    RecordPreview1Props<RecordPreview1MatterSchema>,
     | 'description'
     | 'onExpand'
     | 'onOpenChange'
@@ -173,7 +173,7 @@ export function MattersTemplate({
           if (!open) setPreviewedId(null)
         }}
         open={previewedId !== null}
-        schema={matterRecordPreviewSchema}
+        schema={recordPreview1MatterSchema}
         title={previewRecord?.title}
         value={previewRecord ? previewRecord.value : null}
       />

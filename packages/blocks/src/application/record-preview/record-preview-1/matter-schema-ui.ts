@@ -1,12 +1,12 @@
 import { defineRecordPreview } from '@tc96/patterns/record-preview/core'
-import { financeRecordGroupSchema as feesRecordGroupSchema } from '../../shared/record-group/fields/finance-schema-ui'
-import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
-import { lawsuitRecordGroupSchema } from '../../shared/record-group/fields/lawsuit-schema-ui'
-import { matterRecordGroupSchema } from '../../shared/record-group/fields/matter-schema-ui'
-import { partiesRecordGroupSchema } from '../../shared/record-group/fields/parties-schema-ui'
-import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
+import { financeRecordGroupSchema as feesRecordGroupSchema } from '../shared/record-group/fields/finance-schema-ui'
+import { infoRecordGroupSchema } from '../shared/record-group/fields/info-schema-ui'
+import { lawsuitRecordGroupSchema } from '../shared/record-group/fields/lawsuit-schema-ui'
+import { matterRecordGroupSchema } from '../shared/record-group/fields/matter-schema-ui'
+import { partiesRecordGroupSchema } from '../shared/record-group/fields/parties-schema-ui'
+import { documentsRecordGroupSchema } from '../shared/record-group/list/documents-schema-ui'
 
-export const matterRecordPreviewSchema = defineRecordPreview({
+export const recordPreview1MatterSchema = defineRecordPreview({
   display: 'groups',
   labels: { fallbackTitle: 'Processo', loading: 'Carregando processo' },
   sections: [
@@ -25,4 +25,4 @@ export const matterRecordPreviewSchema = defineRecordPreview({
   ],
 })
 
-export type MatterRecordPreviewSchema = typeof matterRecordPreviewSchema
+export type RecordPreview1MatterSchema = typeof recordPreview1MatterSchema

@@ -117,6 +117,13 @@ const broken: [BlockRule, Record<string, string>][] = [
     },
   ],
   [
+    'definition',
+    {
+      [`blocks/${notes}/index.ts`]:
+        "export { Notes1, type Notes1Props, noteDialogSchema } from './x'",
+    },
+  ],
+  [
     'story',
     { 'stories/notes.stories.tsx': story('Blocks/Data/Notes', 'Table') },
   ],

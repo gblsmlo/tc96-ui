@@ -115,7 +115,7 @@ Um pull request por fase; na fase 4, um por entidade.
 - **Diálogo jurídico.** Resolvido: é um block só, `record-dialog-legal-1`. `kind` diz qual registro o diálogo cria ou edita, e a primeira etapa já oferece os dois no mesmo fluxo; separar deixaria um diálogo contido no outro. A prop `context` tinha um valor só, que nada lia, e saiu.
 - **Outras sessões.** Há três worktrees abertos neste repositório. A fase 4 move muitas pastas e precisa começar com eles integrados.
 
-- **Schemas de dois grupos.** Record Group e Record Preview usam os schemas de `application/shared/record-group/`, contra `BLOCK-19`. A fase 4 decide se cada grupo ganha a sua cópia ou se a regra muda.
+- **Schemas de dois grupos.** Record Group e Record Preview usam os schemas de `application/shared/record-group/`, contra `BLOCK-19`. Decidido em 2026-12-22: cada grupo tem a sua cópia e `BLOCK-19` fica como está. Os schemas de Record Group ficam ao lado de cada block, os que o Record Preview monta ficam em `record-preview/shared/record-group/`, e os exportados levam o nome do block (`recordGroup1DetailsSchema`).
 
 ## Perguntas
 

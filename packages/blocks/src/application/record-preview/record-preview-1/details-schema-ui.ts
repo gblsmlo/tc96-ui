@@ -1,9 +1,9 @@
 import { defineRecordPreview } from '@tc96/patterns/record-preview/core'
-import { detailsRecordGroupSchema } from '../../shared/record-group/fields/details-schema-ui'
-import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
-import { propertiesRecordGroupSchema } from '../../shared/record-group/fields/properties-schema-ui'
+import { detailsRecordGroupSchema } from '../shared/record-group/fields/details-schema-ui'
+import { infoRecordGroupSchema } from '../shared/record-group/fields/info-schema-ui'
+import { propertiesRecordGroupSchema } from '../shared/record-group/fields/properties-schema-ui'
 
-export const detailsRecordPreviewSchema = defineRecordPreview({
+export const recordPreview1DetailsSchema = defineRecordPreview({
   display: 'groups',
   sections: [
     { group: propertiesRecordGroupSchema, id: 'properties', kind: 'group' },
@@ -12,4 +12,4 @@ export const detailsRecordPreviewSchema = defineRecordPreview({
   ],
 })
 
-export type DetailsRecordPreviewSchema = typeof detailsRecordPreviewSchema
+export type RecordPreview1DetailsSchema = typeof recordPreview1DetailsSchema

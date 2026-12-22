@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  detailsRecordGroupSchema,
-  financeRecordGroupSchema,
-  indicatorsRecordGroupSchema,
-  infoRecordGroupSchema,
-  leadRecordGroupSchema,
-  propertiesRecordGroupSchema,
+  recordGroup1DetailsSchema,
+  recordGroup1FinanceSchema,
+  recordGroup1IndicatorsSchema,
+  recordGroup1InfoSchema,
+  recordGroup1LeadSchema,
+  recordGroup1PropertiesSchema,
   RecordGroup1,
-  scheduleRecordGroupSchema,
+  recordGroup1ScheduleSchema,
 } from '@tc96/blocks/application/record-group/record-group-1'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
@@ -30,7 +30,7 @@ import {
 const meta = {
   args: {
     ...recordGroupArgs,
-    schema: detailsRecordGroupSchema,
+    schema: recordGroup1DetailsSchema,
     value: detailsValue,
   },
   argTypes: recordGroupArgTypes,
@@ -50,28 +50,28 @@ export const Details: Story = {
 }
 
 export const Finance: Story = {
-  args: { schema: financeRecordGroupSchema, value: financeFieldsValue },
+  args: { schema: recordGroup1FinanceSchema, value: financeFieldsValue },
 }
 
 export const Indicators: Story = {
-  args: { schema: indicatorsRecordGroupSchema, value: indicatorsValue },
+  args: { schema: recordGroup1IndicatorsSchema, value: indicatorsValue },
 }
 
 export const Lead: Story = {
-  args: { schema: leadRecordGroupSchema, value: leadFieldsValue },
+  args: { schema: recordGroup1LeadSchema, value: leadFieldsValue },
 }
 
 export const Properties: Story = {
   args: {
     options: { owner: owners },
-    schema: propertiesRecordGroupSchema,
+    schema: recordGroup1PropertiesSchema,
     value: propertiesValue,
   },
 }
 
 export const Schedule: Story = {
   args: {
-    schema: scheduleRecordGroupSchema,
+    schema: recordGroup1ScheduleSchema,
     value: scheduleValue,
   },
 }
@@ -79,7 +79,7 @@ export const Schedule: Story = {
 export const Info: Story = {
   args: {
     options: { createdBy: owners },
-    schema: infoRecordGroupSchema,
+    schema: recordGroup1InfoSchema,
     timeZone: 'America/Sao_Paulo',
     value: infoValue,
   },

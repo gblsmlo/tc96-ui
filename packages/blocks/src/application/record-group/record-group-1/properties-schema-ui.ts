@@ -8,7 +8,7 @@ import { defineRecordGroup } from '@tc96/patterns/record-group/core'
 
 const empty = emptyValueLabels.display
 
-export const propertiesRecordGroupSchema = defineRecordGroup({
+export const recordGroup1PropertiesSchema = defineRecordGroup({
   display: 'fields',
   fields: [
     {
@@ -98,8 +98,8 @@ export const propertiesRecordGroupSchema = defineRecordGroup({
     {
       id: 'visibility',
       kind: 'select',
-      label: 'Visibilidade',
-      placeholder: empty('Visibilidade'),
+      label: propertyLabels.visibility,
+      placeholder: empty(propertyLabels.visibility),
       options: [
         { label: 'Criador e responsável', value: 'owners' },
         { label: 'Equipe', value: 'team' },
@@ -111,4 +111,4 @@ export const propertiesRecordGroupSchema = defineRecordGroup({
   title: 'Propriedades',
 })
 
-export type PropertiesRecordGroupSchema = typeof propertiesRecordGroupSchema
+export type RecordGroup1PropertiesSchema = typeof recordGroup1PropertiesSchema

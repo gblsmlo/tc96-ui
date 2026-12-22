@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  documentDetailsRecordPreviewSchema,
-  documentRecordPreviewSchema,
+  recordPreview3DocumentDetailsSchema,
+  recordPreview3DocumentSchema,
   RecordPreview3,
 } from '@tc96/blocks/application/record-preview/record-preview-3'
 import { expect, within } from 'storybook/test'
@@ -24,7 +24,7 @@ const meta = {
     },
     description: 'PDF, 12 páginas',
     groups: ownerGroups,
-    schema: documentRecordPreviewSchema,
+    schema: recordPreview3DocumentSchema,
     title: 'Contrato de honorários.pdf',
     value: documentValue,
   },
@@ -43,7 +43,7 @@ export const Document: Story = {}
 
 export const Details: Story = {
   args: {
-    schema: documentDetailsRecordPreviewSchema,
+    schema: recordPreview3DocumentDetailsSchema,
     value: documentDetailsValue,
   },
 }

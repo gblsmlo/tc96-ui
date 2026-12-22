@@ -1,7 +1,7 @@
 import { propertyLabels, stateLabels } from '@tc96/primitives/lib/vocabulary'
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
 
-export const leadRecordGroupSchema = defineRecordGroup({
+export const recordGroup2LeadSchema = defineRecordGroup({
   display: 'list',
   filters: [
     {
@@ -28,4 +28,4 @@ export const leadRecordGroupSchema = defineRecordGroup({
   title: 'Leads',
 })
 
-export type LeadRecordGroupSchema = typeof leadRecordGroupSchema
+export type RecordGroup2LeadSchema = typeof recordGroup2LeadSchema

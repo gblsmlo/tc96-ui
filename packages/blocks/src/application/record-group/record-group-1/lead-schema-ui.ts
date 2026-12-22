@@ -6,7 +6,7 @@ import { defineRecordGroup } from '@tc96/patterns/record-group/core'
 
 const empty = emptyValueLabels.display
 
-export const leadRecordGroupSchema = defineRecordGroup({
+export const recordGroup1LeadSchema = defineRecordGroup({
   display: 'fields',
   fields: [
     {
@@ -55,4 +55,4 @@ export const leadRecordGroupSchema = defineRecordGroup({
   title: 'Novo Lead',
 })
 
-export type LeadRecordGroupSchema = typeof leadRecordGroupSchema
+export type RecordGroup1LeadSchema = typeof recordGroup1LeadSchema

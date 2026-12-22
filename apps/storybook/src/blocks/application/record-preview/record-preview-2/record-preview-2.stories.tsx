@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  matterRecordPreviewSchema,
+  recordPreview2MatterSchema,
   RecordPreview2,
-  taskRecordPreviewSchema,
+  recordPreview2TaskSchema,
 } from '@tc96/blocks/application/record-preview/record-preview-2'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import {
@@ -21,7 +21,7 @@ const meta = {
     description: 'Recurso ordinário contra a sentença da 2ª Vara do Trabalho.',
     groups: ownerGroups,
     onTabChange: fn(),
-    schema: taskRecordPreviewSchema,
+    schema: recordPreview2TaskSchema,
     title: 'Protocolar recurso ordinário',
     value: taskValue,
   },
@@ -45,7 +45,7 @@ export const Matter: Story = {
       ...matterGroups,
       entries: { onAdd: () => {}, onItemAction: () => {} },
     },
-    schema: matterRecordPreviewSchema,
+    schema: recordPreview2MatterSchema,
     title: 'Reclamação trabalhista, Mariana Costa',
     value: matterValue,
   },

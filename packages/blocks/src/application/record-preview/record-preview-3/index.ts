@@ -1,10 +1,10 @@
 export {
-  type DocumentDetailsRecordPreviewSchema,
-  documentDetailsRecordPreviewSchema,
+  type RecordPreview3DocumentDetailsSchema,
+  recordPreview3DocumentDetailsSchema,
 } from './document-details-schema-ui'
 export {
-  type DocumentRecordPreviewSchema,
-  documentRecordPreviewSchema,
+  type RecordPreview3DocumentSchema,
+  recordPreview3DocumentSchema,
 } from './document-schema-ui'
 export {
   RecordPreview3,
