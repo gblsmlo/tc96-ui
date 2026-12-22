@@ -22,7 +22,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `store/`, 
 
 - `flow/step-library` and `flow/inspector` import types and `serializeStepTransfer` from `../canvas/core` only, never from this folder's React files.
 - Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
-- `packages/patterns/src/index.ts` re-exports `flow/canvas/index`; `packages/registry/src/manifest.ts` and `scripts/test-patterns.ts` list the folder `flow/canvas` for the item `flow-canvas`; `manifest.test.ts` asserts it declares `@xyflow/react@12.12.0` and `d3-hierarchy@3.1.2`.
+- `packages/patterns/src/index.ts` re-exports `flow/canvas/index`; `packages/registry/src/manifest.ts` lists the folder `flow/canvas` for the item `flow-canvas`; `manifest.test.ts` asserts it declares `@xyflow/react@12.12.0` and `d3-hierarchy@3.1.2`.
 
 ## Invariants
 

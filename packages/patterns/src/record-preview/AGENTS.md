@@ -23,7 +23,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/` and `core.t
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `record-preview/index`.
-- `packages/registry/src/manifest.ts` maps the registry item `record-preview` to the folder `record-preview` in `patternSources`, and `scripts/test-patterns.ts` lists that folder.
+- `packages/registry/src/manifest.ts` maps the registry item `record-preview` to the folder `record-preview` in `patternSources`.
 - Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
 - No block mounts `RecordPreviewFrame`, `RecordPreviewRegister` or `RecordPreviewDecisions` since the former blocks that did were removed (owner, 2026-12-06); they stay public for a consumer that composes a preview by hand. `hooks/use-record-preview-timestamp` stays internal to `RecordPreviewRegister`. The pattern replaced the former detail sheet pattern; see the break note in `docs/architecture/tc96-ui.md`.
 

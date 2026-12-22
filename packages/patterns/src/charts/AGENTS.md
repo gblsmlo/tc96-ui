@@ -15,7 +15,7 @@ Import direction: `scatter-chart.tsx` → `lib/`. Nothing outside this folder is
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `charts/index`; the stories import from `@tc96/patterns`.
-- `packages/registry/src/manifest.ts` (`patternNames`, `patternSources`) and `scripts/test-patterns.ts` list `charts`.
+- `packages/registry/src/manifest.ts` (`patternNames`, `patternSources`) lists `charts`.
 
 ## Invariants
 

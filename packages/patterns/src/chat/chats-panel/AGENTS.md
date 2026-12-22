@@ -19,7 +19,7 @@ Import direction: `composition/` → `lib/`, `store/`, `core.ts`; `ChatsPanelLis
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `chat/chats-panel/index`.
-- `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `chat/chats-panel` for the registry item `chats-panel`; `packages/registry/src/manifest.test.ts` asserts the built item ships only files under `parttens/src/chat/` and depends on `@coss/badge`, `@coss/card`, `@coss/scroll-area` and `@coss/skeleton`. Renaming the folder breaks the registry and the pattern test run.
+- `packages/registry/src/manifest.ts` (`patternSources`) lists the folder `chat/chats-panel` for the registry item `chats-panel`; `packages/registry/src/manifest.test.ts` asserts the built item ships only files under `parttens/src/chat/` and depends on `@coss/badge`, `@coss/card`, `@coss/scroll-area` and `@coss/skeleton`. Renaming the folder breaks the registry.
 - `@thesvg/icons` is a `peerDependency` of `packages/patterns/package.json` (3.4.1, exact, like the other peers), a root `devDependency` for the workspace and a dependency of `apps/storybook`, which plays the consumer. The registry build reads the type import, so the `chats-panel` item lists `@thesvg/icons@3.4.1` in `dependencies` and the CLI installs it when the consumer lacks it; `manifest.test.ts` asserts it.
 - The consumer passes `<Avatar size="lg">` (40px) in the `avatar` slot; the root sets no avatar size, and the skeleton placeholder is a fixed `size-10` that matches it.
 

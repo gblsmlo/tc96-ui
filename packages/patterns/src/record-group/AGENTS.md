@@ -28,7 +28,7 @@ Import direction: `composition/` → `components/`, `store/`, `lib/`, `core.ts`;
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `record-group/index`.
-- `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `record-group` for the registry item `record-group`. Renaming the folder breaks the registry and the pattern test run.
+- `packages/registry/src/manifest.ts` (`patternSources`) lists the folder `record-group` for the registry item `record-group`. Renaming the folder breaks the registry.
 - `packages/registry/src/manifest.test.ts` asserts the built item ships `parttens/src/properties/shared/property-catalog.ts`.
 - `checklist/components/checklist-record-group.tsx` imports `composition/record-group/record-group.tsx`, `composition/record-group-action/record-group-action.tsx` and `composition/record-group-filter/record-group-filter.tsx` by file path, and `checklist/types/index.ts` and `checklist/lib/filter.ts` import the `RecordGroupFilterProps` type from `core.ts`, (the `ChecklistGroup` component); moving or renaming either breaks the checklist.
 - Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.

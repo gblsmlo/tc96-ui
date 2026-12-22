@@ -16,7 +16,7 @@ The breadcrumb, the search, the notifications and the account items come from `h
 
 ## Dependents
 
-- `patternNames` and `patternSources` in `packages/registry/src/manifest.ts`, and the folder list of `scripts/test-patterns.ts`.
+- `patternNames` and `patternSources` in `packages/registry/src/manifest.ts`.
 - The stories are in `apps/storybook/src/patterns/navbar/`. `layouts.stories.tsx` holds the examples of construction: a story that shows a whole bar writes its parts inline, so its code is ready to copy.
 
 ## Invariants

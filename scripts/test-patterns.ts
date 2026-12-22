@@ -1,53 +1,22 @@
 import { spawnSync } from 'node:child_process'
+import { relative, sep } from 'node:path'
 import { files } from './files'
 
-for (const path of [
-  'activity',
-  'app-shell',
-  'calendar-view',
-  'chat/assistant',
-  'chat/chats-panel',
-  'chat/conversation',
-  'charts',
-  'checkbox-card',
-  'checklist',
-  'collection',
-  'collection-toolbar',
-  'data-grid',
-  'data-table',
-  'editable',
-  'flow/canvas',
-  'flow/inspector',
-  'flow/step-library',
-  'gallery',
-  'header-shared',
-  'kanban',
-  'list',
-  'navbar',
-  'list-view',
-  'properties',
-  'record-dialog',
-  'record-group',
-  'record-preview',
-  'record-properties',
-  'rich-text-editor',
-  'stats',
-  'status-list',
-  'surfaces/settings',
-  'surfaces/state',
-  'widgets',
-  'wizard',
-]) {
-  if (
-    !(await files(`packages/patterns/src/${path}`)).some((file) =>
-      /\.test\.(ts|tsx)$/.test(file),
-    )
-  )
-    continue
-  const result = spawnSync(
-    process.execPath,
-    ['test', '--isolate', `packages/patterns/src/${path}`],
-    { stdio: 'inherit' },
-  )
+const root = 'packages/patterns/src'
+const folders = new Map<string, string[]>()
+
+for (const file of await files(root)) {
+  if (!/\.test\.tsx?$/.test(file)) continue
+  const [folder] = relative(root, file).split(sep)
+  // Bun matches a bare path as a substring; the ./ prefix selects one file.
+  folders.set(folder, [...(folders.get(folder) ?? []), `./${file}`])
+}
+
+if (!folders.size) throw new Error(`no test files in ${root}`)
+
+for (const tests of folders.values()) {
+  const result = spawnSync(process.execPath, ['test', '--isolate', ...tests], {
+    stdio: 'inherit',
+  })
   if (result.status !== 0) process.exit(result.status ?? 1)
 }

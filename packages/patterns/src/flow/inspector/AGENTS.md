@@ -20,7 +20,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `store/`, 
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `flow/inspector/index`.
-- `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list `flow/inspector` for the item `flow-inspector`. The T5 templates (`flow-1`, `flow-2`) mount `FlowInspector` with their own `shared/step-form.tsx` as `build`.
+- `packages/registry/src/manifest.ts` (`patternSources`) lists `flow/inspector` for the item `flow-inspector`. The T5 templates (`flow-1`, `flow-2`) mount `FlowInspector` with their own `shared/step-form.tsx` as `build`.
 
 ## Invariants
 

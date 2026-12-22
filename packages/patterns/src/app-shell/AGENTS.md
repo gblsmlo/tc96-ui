@@ -18,7 +18,7 @@ It imports `widgets/shared/progress-ring` (projects) by file path, and takes the
 ## Dependents
 
 - The four shells in `apps/storybook/src/templates/shell/` import the parts by file path and the types from `core`; renaming a file breaks them.
-- `patternNames` and `patternSources` in `packages/registry/src/manifest.ts`, and the folder list of `scripts/test-patterns.ts`.
+- `patternNames` and `patternSources` in `packages/registry/src/manifest.ts`.
 - The stories are in `apps/storybook/src/patterns/app-shell/`; the shells have their own in `apps/storybook/src/templates/shell/`.
 
 ## Invariants

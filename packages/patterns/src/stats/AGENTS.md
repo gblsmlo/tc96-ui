@@ -15,7 +15,7 @@ Import direction: both files import `Amount`, `WidgetShell` and (`MetricWidget` 
 
 - `packages/patterns/src/index.ts` re-exports `stats/index`; the stories import from `@tc96/patterns`.
 - Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
-- `packages/registry/src/manifest.ts` (`patternNames`, `patternSources`) and `scripts/test-patterns.ts` list `stats`.
+- `packages/registry/src/manifest.ts` (`patternNames`, `patternSources`) lists `stats`.
 
 ## Invariants
 

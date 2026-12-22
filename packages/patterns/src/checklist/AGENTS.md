@@ -19,7 +19,7 @@ Import direction: `composition/` → `components/`, `lib/`, `types/`; `component
 
 - `packages/patterns/src/index.ts` re-exports `checklist/index`.
 - `collection/components/collection-kanban-sub-records.tsx` imports `composition/checklist/checklist.tsx` and `types/index.ts` by path for the sub-records dialog, so the `collection` registry item ships this folder.
-- `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `checklist`. Renaming the folder breaks the registry and the pattern test run.
+- `packages/registry/src/manifest.ts` (`patternSources`) lists the folder `checklist`. Renaming the folder breaks the registry.
 - The stories import through `@tc96/patterns`, not by file path.
 - `record-group/composition/record-group/record-group.tsx`, `record-group-action/record-group-action.tsx`, `record-group-filter/record-group-filter.tsx` and `record-group/core.ts` are imported by path; moving or renaming any of them breaks the checklist.
 - `record-group/lib/variants.ts` defines the CSS variables that `checklist/lib/variants.ts` reads in `plain` (also the frame of the `ChecklistGroup` rows): `--record-group-hover-offset` (`recordGroupHoverOffset`, read by `checklistItemVariants`) and `--record-group-row-height` (read by `checklistRowVariants`). Renaming either there breaks the checklist without a type error.

@@ -19,7 +19,7 @@ Import direction: `composition/` → `components/`, `lib/`, `store/`, `core.ts`;
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `wizard/index`.
-- `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `wizard` for the registry item `wizard`; `packages/registry/src/manifest.test.ts` asserts the built item ships the folder plus `elements/src/icon-frame.tsx` and depends on `@coss/button` and `@coss/card`. Renaming the folder breaks the registry and the pattern test run.
+- `packages/registry/src/manifest.ts` (`patternSources`) lists the folder `wizard` for the registry item `wizard`; `packages/registry/src/manifest.test.ts` asserts the built item ships the folder plus `elements/src/icon-frame.tsx` and depends on `@coss/button` and `@coss/card`. Renaming the folder breaks the registry.
 
 ## Invariants
 

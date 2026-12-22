@@ -15,7 +15,7 @@ Import direction: `composition/` → `lib/`, `core.ts`. No import into another p
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `list/index`.
-- `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `list` for the registry item `list`.
+- `packages/registry/src/manifest.ts` (`patternSources`) lists the folder `list` for the registry item `list`.
 
 ## Invariants
 

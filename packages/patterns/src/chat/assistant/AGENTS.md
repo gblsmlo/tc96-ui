@@ -20,7 +20,7 @@ Import direction: `composition/` → `components/`, `lib/`, `store/`, `types/`, 
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `chat/assistant/index`.
-- `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `chat/assistant` for the registry item `chat-assistant`, which ships the `chat/conversation` files it imports and depends on `@coss/composer-editor` besides `badge`, `button`, `card`, `scroll-area` and `tooltip`.
+- `packages/registry/src/manifest.ts` (`patternSources`) lists the folder `chat/assistant` for the registry item `chat-assistant`, which ships the `chat/conversation` files it imports and depends on `@coss/composer-editor` besides `badge`, `button`, `card`, `scroll-area` and `tooltip`.
 - The workflow and flow-2 templates (T5) mount `AssistantPanel` by file path.
 
 ## Invariants

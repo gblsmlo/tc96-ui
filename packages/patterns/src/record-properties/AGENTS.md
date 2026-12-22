@@ -15,7 +15,7 @@ Import direction: `composition/` → `hooks/`, `lib/` and `core.ts`. The pattern
 
 ## Dependents
 
-- `packages/patterns/src/index.ts` re-exports `record-properties/index`; `packages/registry/src/manifest.ts` maps the item `record-properties` to this folder and `scripts/test-patterns.ts` lists it.
+- `packages/patterns/src/index.ts` re-exports `record-properties/index`; `packages/registry/src/manifest.ts` maps the item `record-properties` to this folder.
 - Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
 - `apps/storybook/src/templates/layout/fixtures/single-page.tsx` mounts it for the layout and single shell stories.
 
