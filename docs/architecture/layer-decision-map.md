@@ -1,8 +1,9 @@
 # Mapa de decisão das camadas
 
-- **Status:** Draft; a decisão está no [ADR 0009](../../.specs/adr/0009-blocks-layer.md)
+- **Status:** Draft; a decisão está no [ADR 0019](../../.specs/adr/0019-blocks-foundation.md)
+- **Regras de block:** [`docs/foundations/blocks.md`](../foundations/blocks.md) (`BLOCK-*`), que vale sobre este mapa; prefixos e exceções em [`docs/BLOCKS.md`](../BLOCKS.md). Os nomes da tabela de categorias são os de hoje e mudam na fase 6 do [plano](../../.specs/blocks-foundation/plan.md)
 - **Date:** 2026-11-22
-- **Decidido pelo dono na conversa de 2026-11-22:** `elements` deixa de existir (Avatar, IconFrame e Text vão para `ui`); app-shell e as páginas de auth são blocks; blocks vivem em categorias (Application, Data, Charts, Solutions, AI & Agents, eCommerce, Marketing); blocks consomem patterns, nunca o inverso
+- **Decidido pelo dono na conversa de 2026-11-22:** `elements` deixa de existir (Avatar, IconFrame e Text vão para `ui`); as páginas de auth são blocks (o app-shell também era, até o ADR 0019); blocks vivem em categorias (Application, Data, Charts, Solutions, AI & Agents, eCommerce, Marketing); blocks consomem patterns, nunca o inverso
 - **Ainda em aberto:** ver [Decisões pendentes](#decisões-pendentes)
 
 Este arquivo responde a uma pergunta: **onde vive um pedaço de UI novo?** Primeiro escolha a camada; se for block, escolha depois a categoria.
@@ -68,8 +69,8 @@ mindmap
       Controlado, sem regra de negócio
       Importa ui e helpers
     blocks
-      Compõe uma página, uma moldura ou uma seção
-      Variações numeradas: login-1, login-2
+      Uma entidade para um uso, com conteúdo real
+      Um número por caso de uso: tasks-1, tasks-2
       O consumidor edita depois de instalar
       Importa patterns por arquivo, ui e helpers
       Nunca importa outro block
@@ -97,8 +98,8 @@ flowchart TD
   Q2 -->|sim| Q3{"Muda por props sem mudar a estrutura?"}
   Q3 -->|sim| PAT["pattern"]
   Q3 -->|não, cada forma é outra estrutura| BLK
-  Q2 -->|não, ele define a página, a moldura ou a seção| Q4{"É para o consumidor instalar e editar?"}
-  Q4 -->|sim| BLK["block"]
+  Q2 -->|não, ele define a página ou a seção| Q4{"É para o consumidor instalar e editar?"}
+  Q4 -->|sim, com conteúdo real| BLK["block"]
   Q4 -->|não, só demonstra uma tela com dados de exemplo| TPL["template do Storybook"]
   BLK --> CAT{"Categoria: ver a tabela de categorias"}
 ```
@@ -106,8 +107,8 @@ flowchart TD
 Regras de desempate, na ordem:
 
 1. **Tamanho não decide.** `collection` e `wizard` são grandes e são patterns; um `login-1` é pequeno e é block.
-2. **Prop ou variação?** Se a mudança pede uma prop que troca a estrutura (duas colunas em vez de uma, imagem ao lado), é uma nova variação de block. Se troca conteúdo ou comportamento, é uma prop de pattern.
-3. **Dois blocks de grupos diferentes precisam da mesma peça:** ela desce para pattern (ou para `ui`, se não tiver domínio). Dentro do mesmo grupo, fica em `<grupo>/shared/`. Exceção: uma peça que o consumidor não deve editar é pattern mesmo com um só grupo, como as do `app-shell` ([ADR 0017](../../.specs/adr/0017-app-shell-pattern.md)) e as do `navbar` ([ADR 0018](../../.specs/adr/0018-navbar-pattern.md)).
+2. **Prop ou variação?** Se a mudança pede uma prop que troca a estrutura (duas colunas em vez de uma, imagem ao lado), é um pattern novo ou uma opção do pattern. Um número novo de block segue `BLOCK-10`. Se troca conteúdo ou comportamento, é uma prop de pattern.
+3. **Dois blocks de grupos diferentes precisam da mesma peça:** `BLOCK-19`. Exceção: uma peça que o consumidor não deve editar é pattern mesmo com um só grupo, como as do `app-shell` ([ADR 0017](../../.specs/adr/0017-app-shell-pattern.md)) e as do `navbar` ([ADR 0018](../../.specs/adr/0018-navbar-pattern.md)).
 4. **Uma peça sem domínio** (moldura de ícone, texto, avatar) é `ui`, não pattern.
 5. **Na dúvida entre pattern e block, comece como block.** Promover um block a pattern é extrair código; rebaixar um pattern a block quebra a API pública.
 
@@ -115,19 +116,19 @@ Regras de desempate, na ordem:
 
 | Critério | `ui` | pattern | block | template (Storybook) |
 | --- | --- | --- | --- | --- |
-| Pergunta que responde | "como é esta peça?" | "como funciona este pedaço de produto?" | "como fica esta página, moldura ou seção?" | "como fica uma tela real com esses patterns?" |
+| Pergunta que responde | "como é esta peça?" | "como funciona este pedaço de produto?" | "como mostro esta entidade, para este uso?" | "como fica uma tela real com esses patterns?" |
 | Quem decide onde aparece | quem o usa | quem o usa | o próprio block | a story |
 | Instâncias | muitas por tela | uma ou mais, em várias telas | uma por rota ou por seção | uma |
-| Como varia | `variant`, `size` | props, slots, compound | variações numeradas (`app-shell-1..4`) | não varia |
-| Depois de instalar | o consumidor pode editar; o CLI reaproveita o arquivo dele | o consumidor usa pela API; atualiza com `--diff` | o consumidor edita livremente; é ponto de partida (em `data`, muda a definição com `extendCollection`, sem editar a cópia) | não se instala |
+| Como varia | `variant`, `size` | props, slots, compound | um número por caso de uso (`BLOCK-10`) | não varia |
+| Depois de instalar | o consumidor pode editar; o CLI reaproveita o arquivo dele | o consumidor usa pela API; atualiza com `--diff` | `BLOCK-16`: props, depois definição ou schema (em `data`, com `extendCollection`), depois a cópia | não se instala |
 | Contrato público | props do componente | `index.ts` no `public-api-exports.json` | `index.ts` no `public-api-exports.json` como `block:<nome>` | nenhum |
 | Pode importar | `utils` | `ui`, `helpers`, outro pattern por caminho | `ui`, `helpers`, patterns por arquivo | tudo |
 | Nunca importa | pattern, block | block | outro block | — |
 | Estado | só de interação | só de interação | só de interação (inspector aberto, aba) | fixture |
-| Textos | do consumidor | do consumidor ou `labels` | `labels` com padrão pt-BR | fixture |
+| Textos | do consumidor | do consumidor ou `labels` | `labels` (`BLOCK-14`) | fixture |
 | Testes | `play` no Storybook | `play` mais `bun test` em `core.ts` e `lib/` | `play` (axe) e o teste do item no registry | `play` (axe) |
-| Nome no registry | nome do COSS | domínio (`record-dialog`) | grupo mais número (`login-1`) | — |
-| Exemplo | `Button`, `IconFrame` | `collection`, `wizard`, `settings`, `app-shell` | `app-shell-floating-sidebar`, `login-1` | `Templates/Contacts` |
+| Nome no registry | nome do COSS | domínio (`record-dialog`) | `BLOCK-05` a `BLOCK-09` (`login-1`) | — |
+| Exemplo | `Button`, `IconFrame` | `collection`, `wizard`, `settings`, `app-shell` | `tasks-1`, `login-1` | `Templates/Contacts` |
 
 ## Categorias de block
 
@@ -157,7 +158,7 @@ Desempate de categoria, na ordem:
 1. **Domínio explícito vence o genérico.** Uma tabela de pedidos é eCommerce, não Data; um chat com agente é AI & Agents, não Application.
 2. **Solutions** só recebe o que pertence a uma vertical sem categoria própria. Se a tela usa o vocabulário de um domínio que já tem categoria, ela vai para essa categoria.
 3. **Entre Data e Charts**, decide o conteúdo dominante: registros para Data, métricas para Charts.
-4. **Application** é o que sobra para a moldura e o acesso: shell, auth, settings, erros.
+4. **Application** é o que sobra: auth, settings, erros.
 
 ## Blocks consomem patterns, nunca o inverso
 
@@ -192,15 +193,14 @@ As fontes confirmam a direção, mas não confirmam tudo o que está implícito 
 
 ### Como o tc96 aplica
 
-O `bun run lint` (zonas de `bunfig.toml`) impede que `patterns` importe `blocks`. Que um block não importa outro é regra de arquitetura, conferida na revisão: um block só importa a própria pasta e o `shared/` do seu grupo. Apontamentos para a regra valer na prática:
+O `bun run lint` (zonas de `bunfig.toml`) impede que `patterns` importe `blocks`. O que um block importa (`BLOCK-03`, `BLOCK-19`) é conferido na revisão. Apontamentos para a regra valer na prática:
 
 1. **"Pode consumir" não é "deve consumir".** Um block pode usar só `ui`; os blocks de auth vão usar `form`, `field`, `otp-field` e `card`, sem nenhum pattern.
 2. **Import por arquivo, não pelo barrel** (ADR 0005 D3). Pelo barrel, o item levaria todos os patterns.
 3. **Lacuna: os blocks entram no interior dos patterns.** Os editores de fluxo importam `flow/canvas/composition/flow-canvas/flow-canvas`, `flow/canvas/core` e outros caminhos internos (`packages/ui/src/blocks/AGENTS.md`, Dependents). Renomear um arquivo interno de um pattern quebra o block. Proposta: um block só importa o `index.ts` do pattern, o `core.ts` ou `composition/<nome>/index.ts`, e a revisão passa a recusar os demais caminhos.
 4. **A atualização de um pattern checa os blocks instalados.** Ao instalar ou atualizar um pattern, a checagem de compatibilidade do CLI compila também os arquivos `.ts` e `.tsx` da pasta de blocks do consumidor (`packages/registry/src/check-compatibility.ts`, `dependents`) e relata só os erros que a atualização causa: o que o block já tinha de errado antes não aparece. Quando o consumidor atualiza `flow-canvas`, o `flow-2` que ele já tem é compilado junto.
-5. **Block não importa block,** nem dentro da mesma categoria. Peças do grupo ficam em `<grupo>/shared/`; peças entre grupos descem para pattern.
-6. **Um pattern não sabe que blocks existem:** nenhum slot, default ou label pensado para um block específico. Se um pattern precisa de algo que só um block tem, isso desce para o pattern ou para `ui`.
-7. **O block segue o contrato dos patterns:** é controlado e não faz fetch, não guarda sessão, não lê cookie, não aplica tema. No auth, isso quer dizer `onSubmit(values)`, `pending`, `error` e `renderLink`, sem provider de autenticação dentro do block.
+5. **Um pattern não sabe que blocks existem:** nenhum slot, default ou label pensado para um block específico. Se um pattern precisa de algo que só um block tem, isso desce para o pattern ou para `ui`.
+6. **O block é controlado** (`BLOCK-12`). No auth, isso quer dizer `onSubmit(values)`, `pending`, `error` e `renderLink`, sem provider de autenticação dentro do block.
 
 ## Decisões pendentes
 
@@ -210,7 +210,7 @@ O `bun run lint` (zonas de `bunfig.toml`) impede que `patterns` importe `blocks`
 | 2 | Página de Marketing feita de seções | a página copia as seções que usa (block não importa block) | permitir que um block de página importe blocks de seção da mesma categoria |
 | 3 | Lacuna 3: blocks importando o interior dos patterns | a revisão aceita só `index.ts`, `core.ts` e `composition/<nome>/index.ts` | ficar como está |
 
-Já decidido no ADR 0009: os editores de fluxo são blocks; em 2026-11-24 o dono os moveu de `ai-agents/flow/` para `application/flow/` (`flow-1..4`), como no ReUI. Já feito na remoção de `elements`: os patterns dimensionam o Avatar do COSS por `--avatar-size`. Já feito no refactor do CLI: o alias é `blocks`, e quem ainda usa `aliases.templates`, o caminho `templates` do tsconfig ou `elements` recebe um aviso e continua funcionando.
+Já decidido: os editores de fluxo são blocks; em 2026-11-24 o dono os moveu de `ai-agents/flow/` para `application/flow/` (`flow-1..4`), como no ReUI. Já feito na remoção de `elements`: os patterns dimensionam o Avatar do COSS por `--avatar-size`. Já feito no refactor do CLI: o alias é `blocks`, e quem ainda usa `aliases.templates`, o caminho `templates` do tsconfig ou `elements` recebe um aviso e continua funcionando.
 
 ## Fontes
 

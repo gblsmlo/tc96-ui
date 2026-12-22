@@ -1,6 +1,6 @@
 # 0009. Camada `blocks` acima de `patterns`, em categorias; os templates instaláveis viram blocks
 
-- **Status:** Draft (decisão do dono na conversa de 2026-11-22; o texto espera a revisão dele)
+- **Status:** Superseded por [ADR 0019](0019-blocks-foundation.md) em 2026-12-22, que diz em D6 o que continua valendo. Era Draft (decisão do dono na conversa de 2026-11-22)
 - **Date:** 2026-11-22
 - **Origin:** pedido do dono em 2026-11-22: montar variações de páginas de auth (login etc.) para um projeto novo, que ele vê como blocks e não como patterns; "precisamos decidir para que não existam mais essas dúvidas"
 - **Supersedes:** none

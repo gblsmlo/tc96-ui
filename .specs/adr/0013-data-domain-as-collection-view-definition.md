@@ -1,6 +1,7 @@
 # 0013. Domínio de dados como definição sobre a collection view
 
 - **Status:** Accepted (2026-12-11, com a migração dos domínios e #779). D1 e D6 superseded por [ADR 0014](0014-collection-as-single-source.md) em 2026-12-11. D2 vale com outro nome de arquivo: a definição mora em `<domínio>-definition.ts` e exporta `<domínio>Definition` (com contextos, `<domínio>-<contexto>-definition.ts` reunidas em `<domínio>-views.ts`), renomeação decidida em [`.specs/collection/design.md`](../collection/design.md) junto com o ADR 0014. D7 vale com outro nome de função: `extendCollection`, renomeação decidida no mesmo design. D3, D4 e D5 valem como escritos.
+- **Amended by:** [ADR 0019](0019-blocks-foundation.md), em 2026-12-22: um domínio tem blocks numerados, um por caso de uso (D1); os nomes de pasta, de arquivo e de import seguem `BLOCK-09` (D2 a D5); e o consumidor pode editar o arquivo copiado, depois das props e da definição (D7)
 - **Date:** 2026-12-10
 - **Origin:** issues #745, #746, #748 (gblsmlo/tc96-ui)
 - **Supersedes:** none

@@ -36,7 +36,7 @@ Facts that complete the direction (`bunfig.toml`):
 
 Where a file lives is an architecture decision; no script checks these:
 
-- A block imports only its own folder and the `shared/` folder of its group or category. It never imports another block.
+- What a block may import: `BLOCK-03`, `BLOCK-04` and `BLOCK-19` ([docs/foundations/blocks.md](docs/foundations/blocks.md)).
 - UI does not live under a `components/ui/` folder of `packages/patterns`; primitives live in `packages/primitives/src/components`.
 - An import of a primitive names a module of `packages/primitives/ui.manifest.json`.
 
@@ -88,7 +88,7 @@ Where each runs:
 | Decision | Doc |
 |---|---|
 | Layers and where a new piece goes | [Layer decision map](docs/architecture/layer-decision-map.md) |
-| Blocks above patterns, in categories | [ADR 0009](.specs/adr/0009-blocks-layer.md) |
+| Blocks above patterns, one use case per number | [ADR 0019](.specs/adr/0019-blocks-foundation.md) |
 | `@tc96/ui` is the published package; the CLI installs blocks and themes | [ADR 0016](.specs/adr/0016-multiplatform-package.md), [Installation contract](docs/architecture/installation-contract.md) |
 | Test levels | [Testing](docs/foundations/testing.md); this project's: [docs/TESTING.md](docs/TESTING.md) |
 | Accessibility target | [Accessibility](docs/foundations/accessibility.md) |
