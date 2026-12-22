@@ -5,17 +5,34 @@ import { useRender } from '@base-ui/react/use-render'
 import type React from 'react'
 import { cn } from '@tc96/utils'
 
+export const cardDensities = ['compact', 'medium', 'comfortable'] as const
+export type CardDensity = (typeof cardDensities)[number]
+
+const cardDensityClassNames: Record<CardDensity, string> = {
+  compact: '[--card-space:--spacing(4)]',
+  medium: '[--card-space:--spacing(5)]',
+  comfortable: '[--card-space:--spacing(6)]',
+}
+
+export interface CardProps extends useRender.ComponentProps<'div'> {
+  /** 16, 20 or 24px of inner space in `CardHeader`, `CardPanel` and `CardFooter`. Defaults to `comfortable`. A nested `Card` keeps its own. */
+  density?: CardDensity
+}
+
 /** A bordered, rounded surface that stacks its parts in a column. Compose it with `CardHeader`, `CardPanel` and `CardFooter`; the paddings of each part adjust to the neighbours it has. Pass `render` to draw another element. */
 export function Card({
   className,
+  density = 'comfortable',
   render,
   ...props
-}: useRender.ComponentProps<'div'>): React.ReactElement {
+}: CardProps): React.ReactElement {
   const defaultProps = {
     className: cn(
       'relative flex flex-col rounded-2xl border bg-card not-dark:bg-clip-padding text-card-foreground shadow-(shadow:--card-shadow)',
+      cardDensityClassNames[density],
       className,
     ),
+    'data-density': density,
     'data-slot': 'card',
   }
 
@@ -151,7 +168,7 @@ export function CardHeader({
 }: useRender.ComponentProps<'div'>): React.ReactElement {
   const defaultProps = {
     className: cn(
-      'grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 p-6 in-[[data-slot=card]:has(>[data-slot=card-panel])]:pb-4 has-data-[slot=card-action]:grid-cols-[1fr_auto]',
+      'grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 p-(--card-space,--spacing(6)) in-[[data-slot=card]:has(>[data-slot=card-panel])]:pb-4 has-data-[slot=card-action]:grid-cols-[1fr_auto]',
       className,
     ),
     'data-slot': 'card-header',
@@ -229,7 +246,7 @@ export function CardPanel({
 }: useRender.ComponentProps<'div'>): React.ReactElement {
   const defaultProps = {
     className: cn(
-      'flex-1 p-6 in-[[data-slot=card]:has(>[data-slot=card-header]:not(.border-b))]:pt-0 in-[[data-slot=card]:has(>[data-slot=card-footer]:not(.border-t))]:pb-0',
+      'flex-1 p-(--card-space,--spacing(6)) in-[[data-slot=card]:has(>[data-slot=card-header]:not(.border-b))]:pt-0 in-[[data-slot=card]:has(>[data-slot=card-footer]:not(.border-t))]:pb-0',
       className,
     ),
     'data-slot': 'card-panel',
@@ -250,7 +267,7 @@ export function CardFooter({
 }: useRender.ComponentProps<'div'>): React.ReactElement {
   const defaultProps = {
     className: cn(
-      'flex items-center p-6 in-[[data-slot=card]:has(>[data-slot=card-panel])]:pt-4',
+      'flex items-center p-(--card-space,--spacing(6)) in-[[data-slot=card]:has(>[data-slot=card-panel])]:pt-4',
       className,
     ),
     'data-slot': 'card-footer',

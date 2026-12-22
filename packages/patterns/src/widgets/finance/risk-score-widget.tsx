@@ -72,13 +72,14 @@ export function RiskScoreWidget({
 
   return (
     <WidgetShell
+      density="medium"
       aria-labelledby={titleId}
       className={className}
       data-widget="risk-score"
       {...props}
     >
       <WidgetHeader action={action} title={title} titleId={titleId} />
-      <CardPanel className="grid gap-5 px-5 pb-5">
+      <CardPanel className="grid gap-5">
         {stats?.length ? <StatList stats={stats} /> : null}
         <MeterPrimitive.Root
           aria-label={accessibleMeterLabel}

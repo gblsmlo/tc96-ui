@@ -55,9 +55,10 @@ export function GalleryRowSkeleton({
       <Card
         aria-hidden="true"
         className="min-h-52 pointer-events-none select-none"
+        density={density === 'compact' ? 'compact' : 'comfortable'}
         render={<article />}
       >
-        <CardHeader className={density === 'compact' ? 'p-4' : undefined}>
+        <CardHeader>
           {eyebrow || action ? (
             <div className="flex items-center justify-between gap-2">
               <Skeleton

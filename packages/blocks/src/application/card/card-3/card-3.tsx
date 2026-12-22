@@ -47,7 +47,7 @@ export function Card3({
 
   return (
     <WidgetShell aria-labelledby={nameId} className={className}>
-      <CardPanel className="grid gap-5 p-6">
+      <CardPanel className="grid gap-5">
         <div className="grid justify-items-center gap-3 text-center">
           <Avatar size="xl">
             {profile.imageUrl ? (

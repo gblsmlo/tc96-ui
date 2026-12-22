@@ -67,8 +67,12 @@ export function Card1({
     )
 
   return (
-    <WidgetShell aria-label={labels.title} className={className}>
-      <CardPanel className="p-5">
+    <WidgetShell
+      aria-label={labels.title}
+      className={className}
+      density="medium"
+    >
+      <CardPanel>
         <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {facts.map((fact) => (
             <FactTile fact={fact} key={fact.id} />

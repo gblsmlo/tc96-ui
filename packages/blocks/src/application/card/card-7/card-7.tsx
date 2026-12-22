@@ -42,8 +42,12 @@ export function Card7({
   if (loadState || !contact) return <div className={className}>{loadState}</div>
 
   return (
-    <WidgetShell aria-labelledby={nameId} className={cn('w-full', className)}>
-      <CardPanel className="grid gap-5 p-5">
+    <WidgetShell
+      density="medium"
+      aria-labelledby={nameId}
+      className={cn('w-full', className)}
+    >
+      <CardPanel className="grid gap-5">
         <div className="flex items-center gap-4">
           <Avatar size="xl">
             {contact.avatarUrl ? (

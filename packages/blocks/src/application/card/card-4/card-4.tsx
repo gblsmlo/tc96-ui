@@ -26,8 +26,12 @@ function MeetingCard({
   const titleId = useId()
 
   return (
-    <WidgetShell aria-labelledby={titleId} data-meeting={meeting.id}>
-      <CardPanel className="grid gap-4 p-5">
+    <WidgetShell
+      density="medium"
+      aria-labelledby={titleId}
+      data-meeting={meeting.id}
+    >
+      <CardPanel className="grid gap-4">
         <div className="flex items-start justify-between gap-3">
           <div className="grid min-w-0 gap-1">
             <h3 className="truncate font-medium" id={titleId}>

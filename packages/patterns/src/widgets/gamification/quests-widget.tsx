@@ -70,13 +70,14 @@ export function QuestsWidget({
 
   return (
     <WidgetShell
+      density="medium"
       aria-labelledby={titleId}
       className={className}
       data-widget="quests"
       {...props}
     >
       <WidgetHeader action={headerAction} title={title} titleId={titleId} />
-      <CardPanel className="grid gap-5 px-5 pb-5">
+      <CardPanel className="grid gap-5">
         <ExpandableList items={ordered} {...expand}>
           {(shown) => (
             <ul className="grid gap-4" data-slot="quest-list">

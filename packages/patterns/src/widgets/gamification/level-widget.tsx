@@ -81,13 +81,14 @@ export function LevelWidget({
 
   return (
     <WidgetShell
+      density="medium"
       aria-labelledby={titleId}
       className={className}
       data-widget="level"
       {...props}
     >
       <WidgetHeader action={action} title={title} titleId={titleId} />
-      <CardPanel className="grid gap-5 px-5 pb-5">
+      <CardPanel className="grid gap-5">
         <div className="flex flex-col items-center gap-5 sm:flex-row sm:gap-6">
           <ProgressRing
             className="size-28"

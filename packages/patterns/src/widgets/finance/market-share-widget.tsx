@@ -154,6 +154,7 @@ export function MarketShareWidget<TPeriod extends string = string>({
 
   return (
     <WidgetShell
+      density="medium"
       aria-labelledby={titleId}
       className={className}
       data-widget="market-share"
@@ -173,7 +174,7 @@ export function MarketShareWidget<TPeriod extends string = string>({
         title={title}
         titleId={titleId}
       />
-      <CardPanel className="grid gap-5 px-5 pb-5">
+      <CardPanel className="grid gap-5">
         <div className="grid gap-2">
           <ShareBar
             segments={segments}

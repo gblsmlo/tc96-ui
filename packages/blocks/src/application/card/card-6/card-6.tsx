@@ -49,8 +49,8 @@ function JobCard({
     })
 
   return (
-    <WidgetShell aria-labelledby={titleId} data-job={job.id}>
-      <CardPanel className="grid gap-4 p-5">
+    <WidgetShell density="medium" aria-labelledby={titleId} data-job={job.id}>
+      <CardPanel className="grid gap-4">
         <div className="flex items-start gap-3">
           <IconFrame shape="rounded" size="lg">
             <span className="font-medium text-sm">

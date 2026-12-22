@@ -26,8 +26,8 @@ export function DashboardKpiCard({
   const points = kpi.sparkline?.map((value, index) => ({ index, value }))
 
   return (
-    <WidgetShell data-kpi={kpi.id}>
-      <CardPanel className="grid gap-2 p-5">
+    <WidgetShell density="medium" data-kpi={kpi.id}>
+      <CardPanel className="grid gap-2">
         <p className="text-muted-foreground text-sm">{kpi.label}</p>
         <div className="flex items-end justify-between gap-3">
           <div className="grid gap-1">
