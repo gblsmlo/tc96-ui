@@ -604,7 +604,7 @@ export function SidebarMenuButton({
 }: useRender.ComponentProps<'button'> & {
   /** Marks the current page: sets `aria-current="page"` and `data-active`, and highlights the button. For a button that is not a page, such as a section toggle, pass `aria-current={undefined}`. */
   isActive?: boolean
-  /** A label shown in a right-side tooltip, only while the sidebar is collapsed on desktop. A string is the tooltip content; an object is passed to `TooltipPopup`. */
+  /** A label shown in a right-side tooltip, only while the sidebar is collapsed on desktop. A string is the tooltip content; an object is passed to `TooltipPopup`, and its `hidden` replaces that condition: `false` keeps the tooltip on in every state. */
   tooltip?: string | React.ComponentProps<typeof TooltipPopup>
 } & VariantProps<typeof sidebarMenuButtonVariants>): React.ReactElement {
   const { isMobile, state } = useSidebar()
@@ -630,23 +630,15 @@ export function SidebarMenuButton({
     return buttonElement
   }
 
-  if (typeof tooltip === 'string') {
-    tooltip = {
-      children: tooltip,
-    }
-  }
+  const { hidden = state !== 'collapsed' || isMobile, ...popupProps } =
+    typeof tooltip === 'string' ? { children: tooltip } : tooltip
 
   return (
-    <Tooltip>
+    <Tooltip disabled={hidden}>
       <TooltipTrigger
         render={buttonElement as React.ReactElement<Record<string, unknown>>}
       />
-      <TooltipPopup
-        align="center"
-        hidden={state !== 'collapsed' || isMobile}
-        side="right"
-        {...tooltip}
-      />
+      <TooltipPopup align="center" side="right" {...popupProps} />
     </Tooltip>
   )
 }

@@ -171,10 +171,11 @@ export const TriggerOpensTheSidebarOnAPhone = meta.story({
       name: 'Navegação principal',
     })
     await waitFor(() => expect(nav).toBeVisible())
-    // Focus lands on the workspace switcher and opens its tooltip, which takes the first Escape.
-    const tooltip = await screen.findByText('Trocar workspace')
-    await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(tooltip).not.toBeInTheDocument())
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: /Equipe Norte/ }),
+      ).toHaveFocus(),
+    )
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(nav).not.toBeInTheDocument())
   },
