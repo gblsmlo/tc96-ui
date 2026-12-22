@@ -32,7 +32,7 @@ export const SeparatorsBetweenItems = meta.story({
 
 /** For a narrow column, such as a side tool rail. */
 export const StackedItems = meta.story({
-  args: { orientation: 'vertical', variant: 'outline' },
+  args: { orientation: 'vertical' },
 })
 
 /** When each icon needs a hint with its name and keyboard shortcut. */

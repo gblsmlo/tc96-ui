@@ -4,7 +4,7 @@ import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar'
 import type React from 'react'
 import { cn } from '@tc96/utils'
 
-/** A row of controls that share one tab stop: arrow keys move focus between them. Built on Base UI Toolbar. */
+/** Controls that share one tab stop, in a row or, when `orientation="vertical"`, in a column: arrow keys move focus between them. Built on Base UI Toolbar. */
 export function Toolbar({
   className,
   ...props
@@ -12,7 +12,7 @@ export function Toolbar({
   return (
     <ToolbarPrimitive.Root
       className={cn(
-        'relative flex gap-2 rounded-xl border bg-card not-dark:bg-clip-padding p-1 text-card-foreground',
+        'relative flex gap-2 rounded-xl border bg-card not-dark:bg-clip-padding p-1 text-card-foreground data-[orientation=vertical]:flex-col',
         className,
       )}
       data-slot="toolbar"
@@ -63,14 +63,17 @@ export function ToolbarInput({
   )
 }
 
-/** Groups related controls in a row; `disabled` applies to the whole group. */
+/** Groups related controls in the direction of the toolbar; `disabled` applies to the whole group. */
 export function ToolbarGroup({
   className,
   ...props
 }: ToolbarPrimitive.Group.Props): React.ReactElement {
   return (
     <ToolbarPrimitive.Group
-      className={cn('flex items-center gap-1', className)}
+      className={cn(
+        'flex items-center gap-1 data-[orientation=vertical]:flex-col',
+        className,
+      )}
       data-slot="toolbar-group"
       {...props}
     />

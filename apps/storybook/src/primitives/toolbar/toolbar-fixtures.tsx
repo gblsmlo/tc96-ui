@@ -54,22 +54,11 @@ interface ItemsProps {
   disabled?: boolean
   grouped: boolean
   label: string
-  vertical: boolean
 }
 
-const Items = ({
-  children,
-  disabled,
-  grouped,
-  label,
-  vertical,
-}: Readonly<ItemsProps>) =>
+const Items = ({ children, disabled, grouped, label }: Readonly<ItemsProps>) =>
   grouped ? (
-    <ToolbarGroup
-      aria-label={label}
-      className={vertical ? 'flex-col' : undefined}
-      disabled={disabled || undefined}
-    >
+    <ToolbarGroup aria-label={label} disabled={disabled || undefined}>
       {children}
     </ToolbarGroup>
   ) : (
@@ -85,63 +74,55 @@ export const ComposedToolbar = ({
   onAction,
   separators = true,
   ...props
-}: Readonly<ComposedToolbarProps>) => {
-  const vertical = props.orientation === 'vertical'
-  return (
-    <Toolbar {...props} className={vertical ? 'flex-col' : undefined}>
-      {link ? (
-        <>
-          <ToolbarLink
-            className={buttonVariants({ variant: 'ghost' })}
-            href="#documents"
-          >
-            All files
-          </ToolbarLink>
-          {separators ? <ToolbarSeparator /> : null}
-        </>
-      ) : null}
-      <Items grouped={groups} label="History" vertical={vertical}>
-        {historyItems.map(({ icon: Icon, label }) => (
-          <ToolbarButton
-            aria-label={label}
-            disabled={disabledItem && label === 'Redo'}
-            key={label}
-            render={<Button size="icon" variant="ghost" />}
-          >
-            <Icon aria-hidden="true" />
-          </ToolbarButton>
-        ))}
-      </Items>
-      {separators ? <ToolbarSeparator /> : null}
-      <Items
-        disabled={disabledGroup}
-        grouped={groups}
-        label="Formatting"
-        vertical={vertical}
-      >
-        {formattingItems.map(({ icon: Icon, label }) => (
-          <ToolbarButton aria-label={label} key={label} render={<Toggle />}>
-            <Icon aria-hidden="true" />
-          </ToolbarButton>
-        ))}
-      </Items>
-      {input ? (
-        <>
-          {separators ? <ToolbarSeparator /> : null}
-          <ToolbarInput
-            aria-label="Search"
-            placeholder="Search"
-            render={<Input className="w-40" />}
-          />
-        </>
-      ) : null}
-      {separators ? <ToolbarSeparator /> : null}
-      <ToolbarButton onClick={onAction} render={<Button />}>
-        Save
-      </ToolbarButton>
-    </Toolbar>
-  )
-}
+}: Readonly<ComposedToolbarProps>) => (
+  <Toolbar {...props}>
+    {link ? (
+      <>
+        <ToolbarLink
+          className={buttonVariants({ variant: 'ghost' })}
+          href="#documents"
+        >
+          All files
+        </ToolbarLink>
+        {separators ? <ToolbarSeparator /> : null}
+      </>
+    ) : null}
+    <Items grouped={groups} label="History">
+      {historyItems.map(({ icon: Icon, label }) => (
+        <ToolbarButton
+          aria-label={label}
+          disabled={disabledItem && label === 'Redo'}
+          key={label}
+          render={<Button size="icon" variant="ghost" />}
+        >
+          <Icon aria-hidden="true" />
+        </ToolbarButton>
+      ))}
+    </Items>
+    {separators ? <ToolbarSeparator /> : null}
+    <Items disabled={disabledGroup} grouped={groups} label="Formatting">
+      {formattingItems.map(({ icon: Icon, label }) => (
+        <ToolbarButton aria-label={label} key={label} render={<Toggle />}>
+          <Icon aria-hidden="true" />
+        </ToolbarButton>
+      ))}
+    </Items>
+    {input ? (
+      <>
+        {separators ? <ToolbarSeparator /> : null}
+        <ToolbarInput
+          aria-label="Search"
+          placeholder="Search"
+          render={<Input className="w-40" />}
+        />
+      </>
+    ) : null}
+    {separators ? <ToolbarSeparator /> : null}
+    <ToolbarButton onClick={onAction} render={<Button />}>
+      Save
+    </ToolbarButton>
+  </Toolbar>
+)
 
 export const ToolbarBeforeNeighbour = (props: ComposedToolbarProps) => (
   <div className="flex flex-col items-start gap-4">
