@@ -36,7 +36,7 @@ Each folder under `apps/` consumes the packages. None is published.
 
 | App | Package | Holds | Workspace dependencies |
 |---|---|---|---|
-| `apps/storybook` | `@tc96/storybook` | the Storybook catalog and its browser tests (`storybook:test`); it imports the packages from source to develop and test them | `@tc96/blocks`, `@tc96/core`, `@tc96/patterns`, `@tc96/primitives`, `@tc96/themes`, `@tc96/utils` |
+| `apps/storybook` | `@tc96/storybook` | the Storybook catalog and its browser tests (`storybook:test`); it imports the packages from source to develop and test them | `@tc96/blocks`, `@tc96/core`, `@tc96/patterns`, `@tc96/primitives`, `@tc96/themes`, `@tc96/tokens`, `@tc96/utils` |
 | `apps/docs` | `@tc96/docs` | the Fumadocs site (`docs:dev`, `docs:build`), content in `content/` | none |
 | `apps/example` | `@tc96/example` | a consumer fixture: a project as `tc96` expects to find it. It is never installed in place and stays outside the root typecheck; the consumer tests copy it to a temporary folder (`apps/example/README.md`) | `@tc96/ui` |
 
@@ -51,10 +51,11 @@ Each folder under `packages/` is one workspace. Only `@tc96/ui` and `@tc96/cli` 
 | `packages/primitives` | `@tc96/primitives` | single components, built on Base UI and of COSS origin, listed in `ui.manifest.json` (`src/components`, `src/hooks`, `src/lib`) | no; shipped inside `@tc96/ui` | `@tc96/core`, `@tc96/utils` |
 | `packages/patterns` | `@tc96/patterns` | composed components with an API and props; one folder per pattern, with `index.ts` and `composition.graph.json` | no; shipped inside `@tc96/ui` | `@tc96/core`, `@tc96/primitives`, `@tc96/utils` |
 | `packages/blocks` | `@tc96/blocks` | page, frame and section blocks in categories (`<category>/<group>/<block>/`); the consumer edits them after install | no; installed as source by `tc96 add` | `@tc96/core`, `@tc96/patterns`, `@tc96/primitives`, `@tc96/utils` |
-| `packages/themes` | `@tc96/themes` | every theme preset as data, and the CSS built from it | no; presets ship inside `@tc96/ui` (`tokens`, `web/styles.css`) and as source with `tc96 add --theme` | none |
+| `packages/tokens` | `@tc96/tokens` | the token contract: names, groups and the `@theme inline` block that maps them to Tailwind; no values | no; shipped inside `@tc96/ui` | none |
+| `packages/themes` | `@tc96/themes` | every theme preset as data, and the CSS built from it | no; presets ship inside `@tc96/ui` (`tokens`, `web/styles.css`) and as source with `tc96 add --theme` | `@tc96/tokens` |
 | `packages/registry` | `@tc96/registry` | the source of the CLI: the item manifest, the registry build, the installer and `src/cli.ts` | no; `bun run build` bundles it into `dist/cli` | `@tc96/themes` |
 | `packages/skills` | `@tc96/skills` | agent skills for a consumer's repository, a Claude Code plugin; no `exports` | no | none |
-| `packages/ui` | `@tc96/ui` | the published facade: `tokens`, `core` and `web` entries that re-export the other packages | yes, on npm, from `dist/ui` (`bun run ui:build`, then `publish-ui.yml`) | `@tc96/core`, `@tc96/patterns`, `@tc96/primitives`, `@tc96/themes`, `@tc96/utils`, all `devDependencies` |
+| `packages/ui` | `@tc96/ui` | the published facade: `tokens`, `core` and `web` entries that re-export the other packages | yes, on npm, from `dist/ui` (`bun run ui:build`, then `publish-ui.yml`) | `@tc96/core`, `@tc96/patterns`, `@tc96/primitives`, `@tc96/themes`, `@tc96/tokens`, `@tc96/utils`, all `devDependencies` |
 
 How each is published:
 
@@ -62,7 +63,7 @@ How each is published:
 - `@tc96/cli` is bundled by `packages/registry/src/build-registry.ts` into `dist/cli` and published from there (`.github/workflows/publish.yml`). It installs blocks and themes only; primitives and patterns come from `@tc96/ui` ([installation-contract.md](architecture/installation-contract.md)).
 - `packages/registry` reads the sources of `primitives`, `patterns` and `blocks` by path, without declaring them as dependencies (`packages/registry/package.json`, `build-registry.ts`).
 
-Workspace-level rules: the `AGENTS.md` of `packages/ui`, `packages/themes`, `packages/skills` and `packages/blocks/src`.
+Workspace-level rules: the `AGENTS.md` of `packages/ui`, `packages/themes`, `packages/tokens`, `packages/skills` and `packages/blocks/src`.
 
 ### Folders inside a package
 

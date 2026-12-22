@@ -38,6 +38,8 @@ their versions: `foundations/README.md`.
 | where a piece of client state is kept | `STORAGE.md` | `STORAGE.md` | `STORAGE.md` |
 | the level of a test and where it lives | `TESTING.md` | `TESTING.md` | `TESTING.md` |
 | which stories a component has | `STORYBOOK.md` | `STORYBOOK.md` | `STORYBOOK.md` |
+| a design token: name, layer, Tailwind mapping | `TOKENS.md` | `TOKENS.md` | `TOKENS.md` |
+| a theme preset: values, fallback, CSS outputs, contrast | `THEMES.md` | `THEMES.md` | `THEMES.md` |
 | a security control | `SECURITY.md` | `SECURITY.md` | `SECURITY.md` |
 | a reliability practice | `RELIABILITY.md` | `RELIABILITY.md` | `RELIABILITY.md` |
 | environments, config, deploy, rollback, flags | `OPERATIONS.md` | `OPERATIONS.md` | `OPERATIONS.md` |

@@ -165,6 +165,7 @@ packages/
   blocks/      @tc96/blocks, as <category>/<group>/<block>
   ui/          @tc96/ui, the published design system: tokens, core and web entries
   utils/       @tc96/utils, exports cn
+  tokens/      @tc96/tokens, the token names and their Tailwind mapping
   themes/      @tc96/themes, the theme presets as data and the CSS built from them
   registry/    the registry build and the CLI published as @tc96/cli
 apps/

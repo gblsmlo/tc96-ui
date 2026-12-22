@@ -17,7 +17,8 @@ A layer may import only the layers on its right. The allowed imports are the `im
 | `ui` (primitives) | `packages/primitives` | `utils`, `core` |
 | `patterns` | `packages/patterns` | primitives, `utils`, `core` |
 | `blocks` | `packages/blocks` | patterns, primitives, `utils`, `core` |
-| `themes` | `packages/themes` | nothing |
+| `tokens` | `packages/tokens` | nothing |
+| `themes` | `packages/themes` | `tokens` |
 | `registry` | `packages/registry` | `themes` |
 
 ```text
