@@ -1,6 +1,6 @@
 # Text tokens
 
-The blueprint of the text element and its single source of truth. `textVariants` (`text.tsx`) is a `cva` with an empty base and eight variants, `align`, `family`, `foreground`, `leading`, `size`, `tracking`, `truncate` and `weight`; every class it sets is here, once, one block per value. The rows of a block, joined, hold exactly the classes of that value's string. `cn()` joins the variants and the consumer's `className` in that order, so a class in `className` wins a conflict. A change to how the text looks starts here and is then copied into `text.tsx`.
+The blueprint of the text element and its single source of truth. `textVariants` (`text.tsx`) is a `cva` with an empty base and eight variants, `align`, `family`, `foreground`, `size`, `leading`, `tracking`, `truncate` and `weight`; every class it sets is here, once, one block per value. The rows of a block, joined, hold exactly the classes of that value's string. `cn()` joins the variants and the consumer's `className` in that order, so a class in `className` wins a conflict. A change to how the text looks starts here and is then copied into `text.tsx`.
 
 `Name` says what a row does:
 

@@ -2,8 +2,10 @@ import { Text, textSizes } from '@tc96/primitives/text'
 import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import {
+  leadingValues,
   paragraph,
   TextCanvas,
+  TextLeadingColumn,
   TextSizeColumn,
   textArgs,
 } from './text-fixtures.tsx'
@@ -34,6 +36,17 @@ export const GrowsWithEachSize = meta.story({
       (size) => canvas.getByTestId(size).getBoundingClientRect().width,
     )
     await expect(widths).toEqual([...new Set(widths)].sort((a, b) => a - b))
+  },
+})
+
+export const SpacesItsLinesByLeadingAtAnySize = meta.story({
+  args: { size: 'xl' },
+  render: (args) => <TextLeadingColumn {...args} />,
+  play: async ({ canvas }) => {
+    const heights = leadingValues.map(
+      (leading) => canvas.getByTestId(leading).getBoundingClientRect().height,
+    )
+    await expect(heights).toEqual([...new Set(heights)].sort((a, b) => a - b))
   },
 })
 

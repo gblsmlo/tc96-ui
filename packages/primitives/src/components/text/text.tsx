@@ -33,14 +33,6 @@ export const textVariants = cva('', {
       inherit: 'text-inherit',
       muted: 'text-muted-foreground',
     },
-    leading: {
-      loose: 'leading-loose',
-      none: 'leading-none',
-      normal: 'leading-normal',
-      relaxed: 'leading-relaxed',
-      snug: 'leading-snug',
-      tight: 'leading-tight',
-    },
     size: {
       '2xl': 'text-2xl',
       '3xl': 'text-3xl',
@@ -54,6 +46,15 @@ export const textVariants = cva('', {
       sm: 'text-sm',
       xl: 'text-xl',
       xs: 'text-xs',
+    },
+    // tailwind-merge drops a line height that comes before a font size, so this stays after `size`.
+    leading: {
+      loose: 'leading-loose',
+      none: 'leading-none',
+      normal: 'leading-normal',
+      relaxed: 'leading-relaxed',
+      snug: 'leading-snug',
+      tight: 'leading-tight',
     },
     tracking: {
       normal: 'tracking-normal',
