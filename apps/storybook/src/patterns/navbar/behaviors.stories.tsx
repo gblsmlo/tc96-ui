@@ -95,6 +95,26 @@ export const EndStaysInsideOnAPhone = meta.story({
   },
 })
 
+export const LongPageNameStaysOnOneLine = meta.story({
+  args: {
+    end: <NavbarPeople people={people} />,
+    start: <NavbarBreadcrumb items={[{ label: 'Um título '.repeat(20) }]} />,
+  },
+  globals: { viewport: { isRotated: false, value: 'mobile2' } },
+  play: async ({ canvas }) => {
+    const page = canvas.getByText(/^Um título/)
+    const lineHeight = Number.parseFloat(getComputedStyle(page).lineHeight)
+    await expect(page.getBoundingClientRect().height).toBeLessThanOrEqual(
+      lineHeight + 1,
+    )
+    await expect(page.getBoundingClientRect().right).toBeLessThanOrEqual(
+      canvas
+        .getByRole('group', { name: 'Pessoas nesta página' })
+        .getBoundingClientRect().left,
+    )
+  },
+})
+
 export const PickingAResultReportsItsValue = meta.story({
   args: { onSelect: fn() },
   play: async ({ args, canvas, userEvent }) => {
