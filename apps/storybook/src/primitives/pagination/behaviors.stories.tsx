@@ -64,7 +64,14 @@ export const MarksOnlyTheActivePageAsCurrent = meta.story({
 export const HidesTheEllipsisFromAssistiveTechnology = meta.story({
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('link')).toHaveLength(5)
-    await expect(isInaccessible(canvas.getByText('More pages'))).toBe(true)
+    const ellipsis = canvas.getAllByRole('listitem')[4]?.firstElementChild
+    await expect(isInaccessible(ellipsis as Element)).toBe(true)
+  },
+})
+
+export const EllipsisAddsNoTextToTheList = meta.story({
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole('listitem')[4]).toHaveTextContent(/^$/)
   },
 })
 
