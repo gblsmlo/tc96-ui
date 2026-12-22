@@ -112,7 +112,7 @@ import { Card1 } from '@tc96/blocks/card/card-1'
 | Auth | `login-1` to `login-10`, `signup-1`, `signup-2`, `signup-3`, `signup-6`, `otp-1`, `forgot-password-1`, `forgot-password-2`, `forgot-password-6`, `reset-password-1`, `reset-password-2`, `reset-password-6`, `magic-link-6` | 22 |
 | Settings | `settings-account-1` to `-4`, `settings-preference-1` to `-3`, `settings-workspace-1` and `-2`, `settings-catalog-1` to `-10`, `settings-security-1`, `settings-role-permission-1`, `settings-integration-1` to `-8`, `settings-notification-channel-1` | 30 |
 | Dashboard | `dashboard-1` to `dashboard-7` | 7 |
-| Stats | `stats-1` to `stats-7`, `stats-finance` | 8 |
+| Stats | `stats-1` to `stats-8` | 8 |
 | Card | `card-1` to `card-9` | 9 |
 | List | `list-1` to `list-6` | 6 |
 | Empty state | `empty-state-1` to `empty-state-6` | 6 |
@@ -125,8 +125,8 @@ import { Card1 } from '@tc96/blocks/card/card-1'
 | Record group | `record-group-1` (fields), `record-group-2` (list), `record-group-3` (metrics), each with one schema per category | 3 |
 | Record preview | `record-preview-1` (groups), `record-preview-2` (tabs), `record-preview-3` (documents, with a cover), each with one schema per variation | 3 |
 | Record properties | One block per entity: `record-properties-calendar-1`, `record-properties-contacts-1`, `record-properties-leads-1`, `record-properties-legal-1`, `record-properties-notes-1`, `record-properties-projects-1` | 6 |
-| AI chat | `ai-chat-1` | 1 |
-| Data | One block per domain: `calendar-1`, `crm`, `document-1`, `document-2`, `finance`, `inbox-1`, `inventory`, `legal`, `marketing`, `projects`, `revenue`, `support`, `team`; and `tasks-1` (flat list), `tasks-2` (with sub-tasks) | 15 |
+| Chat | `chat-1` | 1 |
+| Data | One block per domain: `calendar-1`, `crm`, `documents-1`, `documents-2`, `finance`, `inbox-1`, `inventory-1`, `legal`, `marketing-1`, `projects`, `revenue`, `support`, `team-1`; and `tasks-1` (flat list), `tasks-2` (with sub-tasks) | 15 |
 
 The numbers are those of the current version; `tc96 --help` lists the items of the one you run.
 

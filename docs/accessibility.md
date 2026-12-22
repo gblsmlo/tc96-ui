@@ -196,7 +196,7 @@ O gatilho da agregação no rodapé é um `Button` `ghost`, com `bg-accent` no h
 
 Vencimento em tom de atenção no bloco `Blocks/Data/Inbox`, medido em 2026-12-09 nas cores computadas da story `Inbox` (texto 4,5:1). Na linha selecionada, `--warning-foreground` puro fica em 4,41:1 sobre o fundo da seleção no claro e reprova no axe; ali o texto passa a ser `--warning-foreground` misturado a 90% com `--foreground`, como no `RecordStatusBadge`, sem mudar token. Claro: 4,82:1 em repouso e 4,97:1 na linha selecionada. Escuro: 10,15:1 e 9,54:1. O tom de erro (`--destructive-foreground`) não muda: 6,15:1 e 5,63:1 no claro, 6,05:1 e 5,47:1 no escuro.
 
-### `Document1`
+### `Documents1`
 
 O tipo em texto simples (coluna Tipo da tabela, `typeVariant` padrão) pinta só o ícone com o tom do tipo; o rótulo fica na cor do texto. Com o rótulo no tom, o `teal-foreground` do Weblink ficou em 3,51:1 sobre a linha com hover (`#009689` sobre `#fafaf9`, medido pelo axe em 2026-12-10), abaixo dos 4,5:1 de texto; o ícone precisa de 3:1 e o `teal-foreground` dá 3,66:1 sobre o fundo claro (calculado em `property-meta`), sem mudar o valor de nenhum token. A versão com badge não mudou. As 12 stories de `Blocks/Data/Documents` passam no axe no tema claro; o escuro não foi medido.
 

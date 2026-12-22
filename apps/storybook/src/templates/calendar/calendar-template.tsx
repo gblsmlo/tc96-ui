@@ -3,7 +3,7 @@ import {
   type CalendarEntry,
   type CalendarPeriod,
   calendarWindow,
-} from '@tc96/blocks/data/calendar-1'
+} from '@tc96/blocks/data/calendar/calendar-1'
 import { useState } from 'react'
 import {
   calendarAnchor,
@@ -12,7 +12,7 @@ import {
   entries,
   entriesBetween,
   owners,
-} from '../../blocks/data/calendar-1/fixtures/calendar-1'
+} from '../../blocks/data/calendar/fixtures/calendar-1'
 
 export interface CalendarTemplateProps {
   defaultPeriod?: CalendarPeriod

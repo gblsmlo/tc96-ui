@@ -16,7 +16,7 @@ import {
   type ShellBreadcrumbItem,
   type ShellNavGroup,
 } from '../../shell/app-shell-inset-sidebar'
-import { Inbox1, type Inbox1Props } from '@tc96/blocks/data/inbox-1'
+import { Inbox1, type Inbox1Props } from '@tc96/blocks/data/inbox/inbox-1'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { MetricWidget, PageFrame } from '@tc96/patterns'
 import { trendDirection } from '@tc96/patterns/widgets/shared/trend-indicator'

@@ -1,6 +1,6 @@
 # Case: collection views
 
-The data blocks (`tasks-1`, `tasks-2`, `documents`, `projects`, `crm`, `legal`, `finance`, `inbox`, `support`, `team`, `calendar-1`, `inventory`, `marketing`, `revenue`) draw a whole collection through the `Collection` pattern: the layouts, the toolbar, the Exibição menu, the saved views, the selection bar and the pagination. A data domain is not a block with its own callbacks. It is a React-free definition, a parts map and a thin component ([ADR 0013](https://github.com/gblsmlo/tc96-ui/blob/main/.specs/adr/0013-data-domain-as-collection-view-definition.md)).
+The data blocks (`tasks-1`, `tasks-2`, `documents-1`, `projects`, `crm`, `legal`, `finance`, `inbox-1`, `support`, `team-1`, `calendar-1`, `inventory-1`, `marketing-1`, `revenue`) draw a whole collection through the `Collection` pattern: the layouts, the toolbar, the Exibição menu, the saved views, the selection bar and the pagination. A data domain is not a block with its own callbacks. It is a React-free definition, a parts map and a thin component ([ADR 0013](https://github.com/gblsmlo/tc96-ui/blob/main/.specs/adr/0013-data-domain-as-collection-view-definition.md)).
 
 `Collection` never fetches, filters, sorts or pages. The consumer hands it one page of records and the whole screen `state`. Each gesture reports one `onStateChange(next, change)` and at most one `onAction(action)`.
 
@@ -55,7 +55,7 @@ import {
   defineCollection,
 } from '@tc96/ui/web'
 
-export const inventoryDefinition = defineCollection({
+export const inventory1Definition = defineCollection({
   key: 'inventory',
   record: { type: collectionType<InventoryRow>(), key: 'id', label: 'name' },
   layouts: { datatable: true },
@@ -76,13 +76,13 @@ The parts map holds what is React, keyed by the same ids and checked against the
 ```ts
 import { defineCollectionParts } from '@tc96/ui/web'
 
-export const inventoryParts = defineCollectionParts<typeof inventoryDefinition>(
-  inventoryDefinition,
+export const inventory1Parts = defineCollectionParts<typeof inventory1Definition>(
+  inventory1Definition,
   { cells: { product: InventoryProductCell, price: InventoryPriceCell } },
 )
 ```
 
-`<Inventory>` takes `Collection`'s props minus `definition` and `parts`, which default to `inventoryDefinition` and `inventoryParts`. A consumer passes its own `definition` (from `extendCollection`) or `parts` to change them.
+`<Inventory1>` takes `Collection`'s props minus `definition` and `parts`, which default to `inventory1Definition` and `inventory1Parts`. A consumer passes its own `definition` (from `extendCollection`) or `parts` to change them.
 
 ## What the state holds
 

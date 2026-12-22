@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  Document1 as Document1Block,
-  type Document1Props,
-} from '@tc96/blocks/data/document-1'
+  Documents1 as Documents1Block,
+  type Documents1Props,
+} from '@tc96/blocks/data/documents/documents-1'
 import {
-  Document2 as Document2Block,
-  type Document2Props,
-} from '@tc96/blocks/data/document-2'
+  Documents2 as Documents2Block,
+  type Documents2Props,
+} from '@tc96/blocks/data/documents/documents-2'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import {
@@ -30,7 +30,7 @@ const meta = {
     savedViews,
     total: records.length,
   },
-  component: metaComponent<Document1Props>(Document1Block),
+  component: metaComponent<Documents1Props>(Documents1Block),
   decorators: [
     (Story) => (
       <div className="h-[calc(100dvh-2rem)]">
@@ -39,18 +39,20 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  render: (args) => <Document1Block {...args} />,
-  subcomponents: { Document2: metaComponent<Document2Props>(Document2Block) },
+  render: (args) => <Documents1Block {...args} />,
+  subcomponents: {
+    Documents2: metaComponent<Documents2Props>(Documents2Block),
+  },
   title: 'Blocks/Data/Documents',
-} satisfies Meta<Document1Props>
+} satisfies Meta<Documents1Props>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Document1: Story = { name: 'Document1' }
+export const Documents1: Story = { name: 'Documents1' }
 
-export const Document2: Story = {
-  name: 'Document2',
-  render: (args) => <Document2Block {...(args as Document2Props)} />,
+export const Documents2: Story = {
+  name: 'Documents2',
+  render: (args) => <Documents2Block {...(args as Documents2Props)} />,
 }

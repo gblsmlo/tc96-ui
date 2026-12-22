@@ -1,0 +1,392 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import {
+  Inbox1,
+  type Inbox1Props,
+  inbox1Definition,
+} from '@tc96/blocks/data/inbox/inbox-1'
+import { defineCollection } from '@tc96/patterns/collection/core'
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
+import { metaComponent } from '../../../test-utils/meta-component.ts'
+import {
+  expectBulkActionsDisabled,
+  expectRecordsStayWhileReloading,
+  reloadingA11y,
+} from '../../../test-utils/reloading.ts'
+import { entries, pageSize, readInbox } from './fixtures/inbox.ts'
+
+const { items, total } = readInbox(entries)
+
+const meta = {
+  args: {
+    onAction: fn(),
+    onStateChange: fn(),
+    pageCount: Math.ceil(total / pageSize),
+    records: items,
+    total,
+  },
+  component: metaComponent<Inbox1Props>(Inbox1),
+  parameters: {
+    docs: {
+      usage: `
+import { ScalesIcon } from '@phosphor-icons/react'
+import { Inbox1, inbox1Parts, inbox1Definition } from '@tc96/blocks/data/inbox/inbox-1'
+import { extendCollection, defineCollectionParts } from '@tc96/patterns/collection/index'
+
+const view = extendCollection(inbox1Definition, {
+  change: {
+    columns: { entry: { size: 520 } },
+    labels: { views: { court: 'Tribunais' } },
+    texts: { title: 'Caixa de entrada' },
+  },
+})
+
+const parts = defineCollectionParts(view, {
+  ...inbox1Parts,
+  icons: { ...inbox1Parts.icons, court: ScalesIcon },
+})
+
+export function InboxScreen({ records }) {
+  return <Inbox1 definition={view} parts={parts} records={records} />
+}
+`,
+    },
+    layout: 'padded',
+  },
+  render: (args) => <Inbox1 {...args} />,
+  title: 'Blocks/Data/Inbox',
+} satisfies Meta<Inbox1Props>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {
+  name: 'Inbox',
+}
+
+const closeMenu = async () => {
+  while (screen.queryAllByRole('menu').length > 0) {
+    const open = screen.queryAllByRole('menu').length
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() =>
+      expect(screen.queryAllByRole('menu').length).toBeLessThan(open),
+    )
+  }
+}
+
+export const DisplayMenuFiltersByReadState: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Exibição' }))
+    const menu = within(await screen.findByRole('menu'))
+    await expect(menu.getByText('Organizado por')).toBeVisible()
+    await expect(menu.getByText('Filtrado por')).toBeVisible()
+    await userEvent.click(menu.getByRole('menuitem', { name: /^Leitura/ }))
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'Não lidas' }),
+    )
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ filters: { read: 'unread' }, page: 1 }),
+      { filter: 'read', type: 'filter', value: 'unread' },
+    )
+    await closeMenu()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Exibição (1)' }))
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Limpar filtros' }),
+    )
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ filters: {}, page: 1 }),
+      { type: 'clearFilters' },
+    )
+    await closeMenu()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const [firstEntry] = items
+
+export const Reloading: Story = {
+  parameters: { a11y: reloadingA11y },
+  args: { defaultState: { selectedIds: [firstEntry.id] }, pending: true },
+  play: async ({ canvasElement }) => {
+    await expectRecordsStayWhileReloading(
+      canvasElement,
+      firstEntry.title,
+      'Carregando entradas',
+    )
+    await expectBulkActionsDisabled(
+      canvasElement,
+      'Ações das entradas selecionadas',
+      'Limpar seleção',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const unreadEntry = items.find((entry) => !entry.read) ?? firstEntry
+const readEntry = items.find((entry) => entry.read) ?? firstEntry
+const secondUnreadEntry =
+  items.find((entry) => !entry.read && entry.id !== unreadEntry.id) ??
+  firstEntry
+
+const selectEntry = (canvas: ReturnType<typeof within>, title: string) =>
+  userEvent.click(canvas.getByRole('checkbox', { name: `Selecionar ${title}` }))
+
+const openDisplayItem = async (
+  canvasElement: HTMLElement,
+  triggerName: string,
+  itemName: RegExp,
+) => {
+  await userEvent.click(
+    within(canvasElement).getByRole('button', { name: triggerName }),
+  )
+  const menu = within(await screen.findByRole('menu'))
+  await userEvent.click(menu.getByRole('menuitem', { name: itemName }))
+}
+
+export const RowReadButtonTogglesReadState: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(
+      canvas.getByRole('button', {
+        name: `Marcar ${unreadEntry.title} como lida`,
+      }),
+    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      field: 'read',
+      id: unreadEntry.id,
+      type: 'edit',
+      value: true,
+    })
+    await userEvent.click(
+      canvas.getByRole('button', {
+        name: `Marcar ${readEntry.title} como não lida`,
+      }),
+    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      field: 'read',
+      id: readEntry.id,
+      type: 'edit',
+      value: false,
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const MarkReadActionSendsOnlyUnreadIds: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await selectEntry(canvas, readEntry.title)
+    const actions = within(
+      await canvas.findByRole('toolbar', {
+        name: 'Ações das entradas selecionadas',
+      }),
+    )
+    await expect(
+      actions.getByRole('button', { name: 'Marcar como lida' }),
+    ).toBeDisabled()
+    await selectEntry(canvas, unreadEntry.title)
+    await selectEntry(canvas, secondUnreadEntry.title)
+    await userEvent.click(
+      actions.getByRole('button', { name: 'Marcar como lida' }),
+    )
+    await expect(args.onAction).toHaveBeenCalledWith({
+      action: 'markRead',
+      ids: [unreadEntry.id, secondUnreadEntry.id],
+      type: 'run',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const OpenActionNeedsExactlyOneRow: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await selectEntry(canvas, unreadEntry.title)
+    const actions = within(
+      await canvas.findByRole('toolbar', {
+        name: 'Ações das entradas selecionadas',
+      }),
+    )
+    await expect(actions.getByRole('button', { name: 'Abrir' })).toBeEnabled()
+    await selectEntry(canvas, readEntry.title)
+    await expect(actions.getByRole('button', { name: 'Abrir' })).toBeDisabled()
+    await selectEntry(canvas, readEntry.title)
+    await userEvent.click(actions.getByRole('button', { name: 'Abrir' }))
+    await expect(args.onAction).toHaveBeenCalledWith({
+      action: 'open',
+      ids: [unreadEntry.id],
+      type: 'run',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const RowTriggerOpensEntry: Story = {
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', {
+        name: `Abrir ${firstEntry.title}`,
+      }),
+    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      id: firstEntry.id,
+      type: 'open',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const SelectingRowsReportsIds: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await selectEntry(canvas, firstEntry.title)
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ selectedIds: [firstEntry.id] }),
+      { selectedIds: [firstEntry.id], type: 'select' },
+    )
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: 'Selecionar todas as entradas' }),
+    )
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        selectedIds: items.map((entry) => entry.id),
+      }),
+      { selectedIds: items.map((entry) => entry.id), type: 'select' },
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const CategorySwitcherReportsCategory: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Todos' }))
+    const list = within(await screen.findByRole('dialog', { name: 'Todos' }))
+    await userEvent.click(list.getByRole('button', { name: 'Agenda' }))
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 1, view: 'deadlines' }),
+      { type: 'view', view: 'deadlines' },
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Agenda' }))
+    const reopened = within(
+      await screen.findByRole('dialog', { name: 'Agenda' }),
+    )
+    await userEvent.click(reopened.getByRole('button', { name: 'Todos' }))
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 1, view: null }),
+      { type: 'view', view: null },
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+const courtView = defineCollection({
+  ...inbox1Definition,
+  labels: {
+    ...inbox1Definition.labels,
+    views: { ...inbox1Definition.labels.views, court: 'Tribunais' },
+  },
+})
+const courtEntry = items.find(
+  (entry) => entry.kind === 'publication' || entry.kind === 'movement',
+)
+
+export const RenamedCategoryReachesTheRows: Story = {
+  render: () => (
+    <Inbox1
+      definition={courtView}
+      pageCount={meta.args.pageCount}
+      records={items}
+      total={total}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    if (!courtEntry) throw new Error('The story needs a court entry.')
+    const row = within(canvasElement).getByText(courtEntry.title).closest('tr')
+    if (!row) throw new Error('The court entry has no row.')
+    await expect(row).toHaveTextContent('Tribunais')
+    await expect(row).not.toHaveTextContent('Jurídico')
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const DisplayMenuFiltersByKind: Story = {
+  play: async ({ args, canvasElement }) => {
+    await openDisplayItem(canvasElement, 'Exibição', /^Motivo/)
+    await expect(
+      await screen.findByRole('menuitemradio', { name: 'Todos' }),
+    ).toBeVisible()
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'Nova publicação' }),
+    )
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ filters: { kind: 'publication' }, page: 1 }),
+      { filter: 'kind', type: 'filter', value: 'publication' },
+    )
+    await closeMenu()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const DisplayMenuFiltersByReceivedTime: Story = {
+  play: async ({ args, canvasElement }) => {
+    await openDisplayItem(canvasElement, 'Exibição', /^Recebida/)
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'Hoje' }),
+    )
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ filters: { received: 'today' }, page: 1 }),
+      { filter: 'received', type: 'filter', value: 'today' },
+    )
+    await closeMenu()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const DisplayMenuSortsEntries: Story = {
+  play: async ({ args, canvasElement }) => {
+    await openDisplayItem(canvasElement, 'Exibição', /^Ordenação/)
+    await userEvent.click(
+      await screen.findByRole('menuitemradio', { name: 'Mais antigas' }),
+    )
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        page: 1,
+        sort: { direction: 'asc', id: 'oldest' },
+      }),
+      { sort: { direction: 'asc', id: 'oldest' }, type: 'sort' },
+    )
+    await closeMenu()
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const PaginationGoesToNextPage: Story = {
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', { name: 'Próxima página' }),
+    )
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 2 }),
+      { page: 2, type: 'page' },
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const ReceivedTimeExposesHint: Story = {
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getAllByRole('button', {
+      name: firstEntry.received,
+    })[0]
+    await expect(trigger).toHaveAccessibleDescription(
+      firstEntry.receivedHint ?? '',
+    )
+  },
+  tags: ['!dev', '!autodocs'],
+}

@@ -16,4 +16,4 @@ export type {
   FlowStepType,
   FlowStepValues,
 } from '../shared/types'
-export { Flow2, type Flow2Props } from './compositions/flow-2'
+export { Flow2, type Flow2Props } from './flow-2'

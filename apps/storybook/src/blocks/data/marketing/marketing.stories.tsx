@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  Marketing,
-  type MarketingProps,
-  marketingDefinition,
-} from '@tc96/blocks/data/marketing'
+  Marketing1,
+  type Marketing1Props,
+  marketing1Definition,
+} from '@tc96/blocks/data/marketing/marketing-1'
 import { ptBRVocabularyLabels as labels } from '@tc96/primitives/lib/vocabulary'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -18,15 +18,15 @@ const meta = {
     search: '',
     total: campaigns.length,
   },
-  component: metaComponent<MarketingProps>(Marketing),
+  component: metaComponent<Marketing1Props>(Marketing1),
   parameters: {
     docs: {
       usage: `
-import { Marketing } from '@tc96/blocks/data/marketing'
+import { Marketing1 } from '@tc96/blocks/data/marketing/marketing-1'
 
 export function CampaignsScreen({ campaigns, search, page, state, onStateChange, onAction }) {
   return (
-    <Marketing
+    <Marketing1
       onAction={onAction}
       onStateChange={onStateChange}
       pageCount={page.count}
@@ -41,16 +41,16 @@ export function CampaignsScreen({ campaigns, search, page, state, onStateChange,
     },
     layout: 'padded',
   },
-  render: (args) => <Marketing {...args} />,
+  render: (args) => <Marketing1 {...args} />,
   title: 'Blocks/Data/Marketing',
-} satisfies Meta<MarketingProps>
+} satisfies Meta<Marketing1Props>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  name: 'Marketing',
+  name: 'Marketing1',
   play: async ({ canvasElement }) => {
     await within(canvasElement).findByRole('button', {
       name: `Ações de ${campaigns[0]?.name}`,
@@ -67,7 +67,7 @@ export const LoadError: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
-      canvas.getByText(marketingDefinition.texts.errorTitle),
+      canvas.getByText(marketing1Definition.texts.errorTitle),
     ).toBeInTheDocument()
     await userEvent.click(
       canvas.getByRole('button', { name: labels.viewStatus.retry }),
@@ -87,7 +87,7 @@ const startsWith = (text: string) =>
 
 const tableOf = (container: HTMLElement) =>
   within(container).getByRole('table', {
-    name: marketingDefinition.texts.title,
+    name: marketing1Definition.texts.title,
   })
 
 const rowOf = (name: string) => {
@@ -147,7 +147,9 @@ export const ToolbarReportsSearchExportAndCreate: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.type(
-      canvas.getByRole('searchbox', { name: marketingDefinition.texts.search }),
+      canvas.getByRole('searchbox', {
+        name: marketing1Definition.texts.search,
+      }),
       'v',
     )
     await expect(args.onAction).toHaveBeenLastCalledWith({
@@ -156,7 +158,7 @@ export const ToolbarReportsSearchExportAndCreate: Story = {
       type: 'event',
     })
     await userEvent.click(
-      canvas.getByRole('button', { name: marketingDefinition.texts.export }),
+      canvas.getByRole('button', { name: marketing1Definition.texts.export }),
     )
     await expect(args.onAction).toHaveBeenLastCalledWith({
       event: 'export',
@@ -164,7 +166,7 @@ export const ToolbarReportsSearchExportAndCreate: Story = {
       type: 'event',
     })
     await userEvent.click(
-      canvas.getByRole('button', { name: marketingDefinition.texts.create }),
+      canvas.getByRole('button', { name: marketing1Definition.texts.create }),
     )
     await expect(args.onAction).toHaveBeenLastCalledWith({ type: 'create' })
     await expect(args.onAction).toHaveBeenCalledTimes(3)
@@ -185,7 +187,7 @@ export const RowMenuRunsAnAction: Story = {
     )
     await userEvent.click(
       await screen.findByRole('menuitem', {
-        name: marketingDefinition.labels.actions.pause,
+        name: marketing1Definition.labels.actions.pause,
       }),
     )
     await expect(args.onAction).toHaveBeenCalledTimes(1)
@@ -204,7 +206,7 @@ export const SortReportsOnce: Story = {
     await chooseInDisplay(
       canvasElement,
       labels.viewSettings.sortBy,
-      marketingDefinition.labels.sorts.spend,
+      marketing1Definition.labels.sorts.spend,
     )
     await closeMenus()
     await expect(args.onStateChange).toHaveBeenCalledTimes(1)
@@ -226,8 +228,8 @@ export const StatusFilterReportsOnce: Story = {
   play: async ({ args, canvasElement }) => {
     await chooseInDisplay(
       canvasElement,
-      marketingDefinition.labels.filters.status,
-      marketingDefinition.labels.options.status.paused,
+      marketing1Definition.labels.filters.status,
+      marketing1Definition.labels.options.status.paused,
     )
     await closeMenus()
     await expect(args.onStateChange).toHaveBeenCalledTimes(1)
@@ -265,7 +267,7 @@ export const DensityReportsOnce: Story = {
 
 export const HiddenColumnReportsOnce: Story = {
   play: async ({ args, canvasElement }) => {
-    const trend = marketingDefinition.labels.columns.trend
+    const trend = marketing1Definition.labels.columns.trend
     const menu = await openDisplay(canvasElement)
     await userEvent.click(menu.getByRole('menuitemcheckbox', { name: trend }))
     await closeMenus()

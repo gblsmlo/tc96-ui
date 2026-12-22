@@ -1,0 +1,43 @@
+{
+  "block": "application/stats/stats-8",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "Stats8",
+      "from": "@tc96/blocks/application/stats/stats-8"
+    },
+    {
+      "id": "Grid",
+      "from": "@tc96/primitives/grid"
+    },
+    {
+      "id": "MetricWidget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Stats8",
+      "child": "Grid",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Grid",
+      "child": "MetricWidget",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Stats8",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-stats-stats8--default"
+}
