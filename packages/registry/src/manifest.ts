@@ -31,6 +31,7 @@ export const patternNames = [
   'charts',
   'page',
   'app-shell',
+  'navbar',
 ] as const
 export type PatternName = (typeof patternNames)[number]
 /** Folder under packages/patterns/src, kept as the path in the consumer. */
@@ -64,6 +65,7 @@ export const patternSources: Record<PatternName, string> = {
   list: 'list',
   page: 'page',
   'app-shell': 'app-shell',
+  navbar: 'navbar',
 }
 export const blockNames = [
   'app-shell-collapsible-sidebar',
