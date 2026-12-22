@@ -24,7 +24,7 @@ new name of each item are in that plan.
 | Settings | `Settings` | `SettingsAccount1` |
 | Record Dialog | `RecordDialog` | `RecordDialogTasks1` |
 | Record Properties | `RecordProperties` | `RecordPropertiesLeads1` |
-| Card, Chat (today AI Chat), Dashboard, Empty State, Flow, List, Onboarding, Record Group, Record Preview, Rich Text Editor, Stats, Timeline, View Settings | none: the group is the entity | `Card1`, `Chat1` |
+| Card, Chat, Dashboard, Empty State, Flow, List, Onboarding, Record Group, Record Preview, Rich Text Editor, Stats, Timeline, View Settings | none: the group is the entity | `Card1`, `Chat1` |
 
 ## Exceptions
 

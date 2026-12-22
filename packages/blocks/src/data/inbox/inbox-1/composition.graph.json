@@ -1,0 +1,43 @@
+{
+  "block": "data/inbox/inbox-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Inbox1",
+      "from": "@tc96/blocks/data/inbox/inbox-1"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Tooltip",
+      "from": "@tc96/primitives/tooltip"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Inbox1",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Inbox1",
+      "child": "Tooltip",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Inbox1",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-inbox--default"
+}

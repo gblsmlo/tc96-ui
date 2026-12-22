@@ -1,8 +1,8 @@
 import type {
-  StatsFinanceAccountStatus,
-  StatsFinanceAllAccountsSummary,
-  StatsFinanceOneAccountSummary,
-} from '@tc96/blocks/application/stats/finance'
+  Stats8AccountStatus,
+  Stats8AllAccountsSummary,
+  Stats8OneAccountSummary,
+} from '@tc96/blocks/application/stats/stats-8'
 import type {
   FinanceAccount,
   FinanceCategory,
@@ -37,8 +37,8 @@ export interface FinanceDataset {
   periods: FinanceOption[]
   receivables: FinanceReceivable[]
   statementLines: FinanceStatementLine[]
-  statementAggregate: StatsFinanceAllAccountsSummary
-  statementSummary: StatsFinanceOneAccountSummary
+  statementAggregate: Stats8AllAccountsSummary
+  statementSummary: Stats8OneAccountSummary
 }
 
 export const periods: FinanceOption[] = [
@@ -79,7 +79,7 @@ export interface StatementSource {
   movements: Omit<FinanceStatementLine, 'balanceCents'>[]
   otherBankAccounts: BankAccountTotals
   previous: { inflowCents: number; label: string; outflowCents: number }
-  status: StatsFinanceAccountStatus
+  status: Stats8AccountStatus
 }
 
 export function statementOf({
@@ -110,7 +110,7 @@ export function statementOf({
   )
   const openingBalanceCents = opening?.amountCents ?? 0
   const closingBalanceCents = lines.at(-1)?.balanceCents ?? 0
-  const summary: StatsFinanceOneAccountSummary = {
+  const summary: Stats8OneAccountSummary = {
     account,
     closingBalanceCents,
     from: opening?.day ?? lines[0]?.day ?? '',
@@ -124,7 +124,7 @@ export function statementOf({
     status,
     to: '2026-11-30',
   }
-  const aggregate: StatsFinanceAllAccountsSummary = {
+  const aggregate: Stats8AllAccountsSummary = {
     closingBalanceCents:
       closingBalanceCents + otherBankAccounts.closingBalanceCents,
     from: summary.from,

@@ -15,8 +15,8 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "StatsFinance",
-      "from": "@tc96/blocks/application/stats/finance"
+      "id": "Stats8",
+      "from": "@tc96/blocks/application/stats/stats-8"
     },
     {
       "id": "Finance1",
@@ -46,7 +46,7 @@
     },
     {
       "parent": "PageFrame",
-      "child": "StatsFinance",
+      "child": "Stats8",
       "slot": "children",
       "cardinality": "one"
     },

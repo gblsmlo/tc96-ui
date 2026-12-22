@@ -5,7 +5,7 @@ import {
   documentsTypeOf,
   documentsViews,
   documentsViewTypes,
-} from '@tc96/blocks/data/document-1'
+} from '@tc96/blocks/data/documents/documents-1'
 
 export const people = [
   { id: 'beatriz', label: 'Beatriz Nogueira' },

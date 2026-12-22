@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  Inventory,
+  Inventory1,
   type InventoryCellErrors,
   type InventoryDraft,
-  type InventoryProps,
+  type Inventory1Props,
   inventoryRowOf,
-} from '@tc96/blocks/data/inventory'
+} from '@tc96/blocks/data/inventory/inventory-1'
 import { useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -24,15 +24,15 @@ const meta = {
     total: rows.length,
     unsavedCount: 0,
   },
-  component: metaComponent<InventoryProps>(Inventory),
+  component: metaComponent<Inventory1Props>(Inventory1),
   parameters: {
     docs: {
       usage: `
-import { Inventory, inventoryRowOf } from '@tc96/blocks/data/inventory'
+import { Inventory1, inventoryRowOf } from '@tc96/blocks/data/inventory/inventory-1'
 
 export function InventoryScreen({ products, drafts, errors, state, onStateChange, onAction }) {
   return (
-    <Inventory
+    <Inventory1
       onAction={onAction}
       onStateChange={onStateChange}
       records={products.map((product) =>
@@ -47,16 +47,16 @@ export function InventoryScreen({ products, drafts, errors, state, onStateChange
     },
     layout: 'padded',
   },
-  render: (args) => <Inventory {...args} />,
+  render: (args) => <Inventory1 {...args} />,
   title: 'Blocks/Data/Inventory',
-} satisfies Meta<InventoryProps>
+} satisfies Meta<Inventory1Props>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  name: 'Inventory',
+  name: 'Inventory1',
 }
 
 const [shirt, boots] = products
@@ -260,7 +260,7 @@ export const NoSaveBarWithoutACount: Story = {
 
 type Drafts = Readonly<Record<string, InventoryDraft>>
 
-function InventoryWithDrafts(props: InventoryProps) {
+function InventoryWithDrafts(props: Inventory1Props) {
   const [drafts, setDrafts] = useState<Drafts>({})
   const [errors, setErrors] = useState<
     Readonly<Record<string, InventoryCellErrors>>
@@ -273,7 +273,7 @@ function InventoryWithDrafts(props: InventoryProps) {
     [drafts, errors],
   )
   return (
-    <Inventory
+    <Inventory1
       {...props}
       onAction={(action) => {
         props.onAction?.(action)

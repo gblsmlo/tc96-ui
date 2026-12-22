@@ -1,0 +1,73 @@
+{
+  "block": "data/documents/documents-2",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Documents2",
+      "from": "@tc96/blocks/data/documents/documents-2"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Progress",
+      "from": "@tc96/primitives/progress"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/primitives/menu"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Documents2",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents2",
+      "child": "Progress",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents2",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Documents2",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Documents2",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Documents2",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-documents--documents-2"
+}

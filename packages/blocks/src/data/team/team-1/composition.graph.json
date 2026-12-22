@@ -1,0 +1,63 @@
+{
+  "block": "data/team/team-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Team1",
+      "from": "@tc96/blocks/data/team/team-1"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AvatarStack",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ProgressRing",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Switch",
+      "from": "@tc96/primitives/switch"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Team1",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Team1",
+      "child": "AvatarStack",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Team1",
+      "child": "ProgressRing",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Team1",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Team1",
+      "child": "Switch",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-team--default"
+}

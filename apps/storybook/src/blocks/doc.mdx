@@ -148,12 +148,12 @@ React Flow ships its own stylesheet, which you import once in your global CSS ne
 
 Both blocks are controlled. You pass `steps`, `connections`, `stepTypes`, `icons`, `selectedStepId`, `run`, `logs` and `assistant`, and receive `onStepAdd`, `onStepChange`, `onStepDelete`, `onStepsChange`, `onConnect`, `onSelectedStepChange` and `onRun`. History, execution, persistence and every id are yours; the block keeps only the open inspector, its mode and tab, the assistant and the grid snapping.
 
-### AI & Agents / AI Chat
+### AI & Agents / Chat
 
-A copilot conversation on the COSS `chat` parts and `Composer`, in `Blocks/AI & Agents/AI Chat`, installed under `ai-agents/ai-chat/`.
+A copilot conversation on the COSS `chat` parts and `Composer`, in `Blocks/AI & Agents/Chat`, installed under `ai-agents/chat/`.
 
 | Block | Install | What it is |
 | --- | --- | --- |
-| **[AiChat1](?path=/docs/blocks-ai-agents-ai-chat-aichat1--doc)** | `npx @tc96/cli add ai-chat-1` | transcript with reasoning, code and sources, starter prompts, composer with chips, attach, web search, extended thinking, model and voice |
+| **[Chat1](?path=/docs/blocks-ai-agents-chat-chat1--doc)** | `npx @tc96/cli add chat-1` | transcript with reasoning, code and sources, starter prompts, composer with chips, attach, web search, extended thinking, model and voice |
 
 The block never calls a model: you pass `messages`, grow the last answer while it streams, set `responding` and receive `onSend`, `onStop` and the answer actions.

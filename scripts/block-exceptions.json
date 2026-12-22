@@ -24,36 +24,10 @@
     "blocks": ["finance"]
   },
   {
-    "rule": "definition",
-    "closedBy": "phase 4",
-    "reason": "the definition has no number",
-    "blocks": ["calendar-1", "document-1", "document-2", "inbox-1"]
-  },
-  {
-    "rule": "entity",
-    "closedBy": "phase 4",
-    "reason": "the name does not use the word of the sidebar",
-    "blocks": ["document-1", "document-2", "stats-finance"]
-  },
-  {
     "rule": "folder",
     "closedBy": "phase 4",
     "reason": "the folder of the entity is missing",
-    "blocks": [
-      "calendar-1",
-      "crm",
-      "document-1",
-      "document-2",
-      "finance",
-      "inbox-1",
-      "inventory",
-      "legal",
-      "marketing",
-      "revenue",
-      "stats-finance",
-      "support",
-      "team"
-    ]
+    "blocks": ["crm", "finance", "legal", "revenue", "support"]
   },
   {
     "rule": "graph",
@@ -62,26 +36,10 @@
     "blocks": ["finance"]
   },
   {
-    "rule": "main-file",
-    "closedBy": "phase 4",
-    "reason": "the main file has another name or sits in a subfolder",
-    "blocks": ["calendar-1", "flow-2"]
-  },
-  {
     "rule": "number",
     "closedBy": "phase 4",
     "reason": "one block per domain had no number",
-    "blocks": [
-      "crm",
-      "finance",
-      "inventory",
-      "legal",
-      "marketing",
-      "revenue",
-      "stats-finance",
-      "support",
-      "team"
-    ]
+    "blocks": ["crm", "finance", "legal", "revenue", "support"]
   },
   {
     "rule": "props",
@@ -93,7 +51,7 @@
     "rule": "story",
     "closedBy": "phase 4",
     "reason": "the story is named by its layout, screen or context",
-    "blocks": ["crm", "finance", "stats-finance"]
+    "blocks": ["crm", "finance", "stats-8"]
   },
   {
     "rule": "use-case-prop",
@@ -106,7 +64,7 @@
     "closedBy": "phase 5",
     "reason": "one page per block",
     "blocks": [
-      "ai-chat-1",
+      "chat-1",
       "card-1",
       "card-2",
       "card-3",
@@ -169,6 +127,7 @@
       "stats-5",
       "stats-6",
       "stats-7",
+      "stats-8",
       "timeline-1",
       "timeline-2",
       "timeline-3",

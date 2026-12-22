@@ -32,7 +32,7 @@
     },
     {
       "id": "Inbox1",
-      "from": "@tc96/blocks/data/inbox-1"
+      "from": "@tc96/blocks/data/inbox/inbox-1"
     }
   ],
   "edges": [
