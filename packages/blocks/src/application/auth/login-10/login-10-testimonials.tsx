@@ -29,7 +29,7 @@ export function Login10Testimonials({
     >
       <div className="overflow-hidden">
         <div
-          className="flex gap-4 motion-safe:transition-transform motion-safe:duration-500"
+          className="flex gap-4 motion-safe:transition-transform motion-safe:duration-slow"
           data-slot="login-10-track"
           style={{
             transform: `translateX(calc(12.5% - ${current} * (75% + 1rem)))`,
@@ -41,7 +41,7 @@ export function Login10Testimonials({
               <figure
                 aria-hidden={isActive ? undefined : true}
                 className={cn(
-                  'flex w-3/4 shrink-0 flex-col gap-4 rounded-xl bg-background p-6 shadow-(shadow:--card-shadow) motion-safe:transition-opacity motion-safe:duration-500',
+                  'flex w-3/4 shrink-0 flex-col gap-4 rounded-xl bg-background p-6 shadow-(shadow:--card-shadow) motion-safe:transition-opacity motion-safe:duration-slow',
                   !isActive && 'opacity-40',
                 )}
                 data-active={isActive ? '' : undefined}

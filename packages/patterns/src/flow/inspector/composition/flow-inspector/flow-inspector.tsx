@@ -182,7 +182,7 @@ export function FlowInspector({
       <aside
         aria-label={labels.title}
         className={cn(
-          'relative h-full shrink-0 overflow-hidden border-s bg-background transition-[width] duration-200 ease-in-out motion-reduce:transition-none',
+          'relative h-full shrink-0 overflow-hidden border-s bg-background transition-[width] duration-normal ease-in-out motion-reduce:transition-none',
           open ? 'w-(--flow-inspector-width)' : 'w-0 border-s-0',
           className,
         )}
