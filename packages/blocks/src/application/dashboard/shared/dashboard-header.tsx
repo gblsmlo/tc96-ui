@@ -1,12 +1,4 @@
 import { DownloadSimpleIcon } from '@phosphor-icons/react'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@tc96/primitives/breadcrumb'
 import { Button } from '@tc96/primitives/button'
 import {
   Select,
@@ -15,7 +7,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@tc96/primitives/select'
-import { Fragment } from 'react'
 import type { DashboardHeaderLabels, DashboardHeaderProps } from './types'
 
 export interface DashboardHeaderComponentProps extends DashboardHeaderProps {
@@ -28,18 +19,13 @@ export interface DashboardHeaderComponentProps extends DashboardHeaderProps {
   showExport?: boolean
 }
 
-/**
- * Page header with a breadcrumb trail, title, description, period select and
- * export button.
- */
+/** Header with title, description, period select and export button. */
 export function DashboardHeader({
-  breadcrumbs,
   labels,
   onExport,
   onPeriodChange,
   period,
   periodOptions,
-  renderLink,
   showExport = true,
 }: Readonly<DashboardHeaderComponentProps>) {
   const hasPeriod =
@@ -54,31 +40,6 @@ export function DashboardHeader({
       data-slot="dashboard-header"
     >
       <div className="grid min-w-0 gap-1.5">
-        {breadcrumbs?.length ? (
-          <Breadcrumb aria-label={labels.breadcrumb}>
-            <BreadcrumbList>
-              {breadcrumbs.map((item, index) => {
-                const current = index === breadcrumbs.length - 1
-                return (
-                  <Fragment key={`${index}-${item.label}`}>
-                    <BreadcrumbItem>
-                      {current ? (
-                        <BreadcrumbPage>{item.label}</BreadcrumbPage>
-                      ) : item.href && renderLink ? (
-                        <BreadcrumbLink render={renderLink(item.href)}>
-                          {item.label}
-                        </BreadcrumbLink>
-                      ) : (
-                        item.label
-                      )}
-                    </BreadcrumbItem>
-                    {current ? null : <BreadcrumbSeparator />}
-                  </Fragment>
-                )
-              })}
-            </BreadcrumbList>
-          </Breadcrumb>
-        ) : null}
         <h2 className="font-semibold text-lg">{labels.title}</h2>
         {labels.description ? (
           <p className="text-muted-foreground text-sm">{labels.description}</p>

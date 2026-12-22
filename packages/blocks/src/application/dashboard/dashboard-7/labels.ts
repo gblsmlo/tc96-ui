@@ -8,7 +8,6 @@ export const defaultDashboard7Labels: Dashboard7Labels = {
   accountsEmpty: 'Nenhuma conta ativa.',
   accountsTitle: 'Saldo realizado por conta',
   balancesTitle: 'Saldos',
-  breadcrumb: 'Navegação estrutural',
   cashFlowEmpty: 'Nenhuma entrada ou saída neste período.',
   cashFlowLabel: 'Entradas e saídas por mês, com os meses previstos tracejados',
   cashFlowSummary: (items) =>

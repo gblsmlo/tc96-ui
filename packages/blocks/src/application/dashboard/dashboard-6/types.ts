@@ -1,9 +1,5 @@
 import type { RenderLink } from '@tc96/primitives/render-anchor'
-import type {
-  DashboardBreadcrumbItem,
-  DashboardFormatProps,
-  DashboardOption,
-} from '../shared/types'
+import type { DashboardFormatProps, DashboardOption } from '../shared/types'
 
 export interface Dashboard6Total {
   count: number
@@ -41,7 +37,6 @@ export interface Dashboard6CountSummaryItem {
  * to override the pt-BR defaults.
  */
 export interface Dashboard6Labels {
-  breadcrumb: string
   columnLeads: string
   columnStage: string
   columnValue: string
@@ -75,8 +70,6 @@ export interface Dashboard6Labels {
 }
 
 export interface Dashboard6Props extends DashboardFormatProps {
-  /** Trail rendered above the title; the last item is the current page. */
-  breadcrumbs?: DashboardBreadcrumbItem[]
   /** Extra classes merged onto the root element. */
   className?: string
   /** Replaces the content with the error state and its retry action. */

@@ -46,7 +46,6 @@ const totalColor = 'var(--chart-2)'
  * never fetches data.
  */
 export function Dashboard1({
-  breadcrumbs,
   capacity,
   className,
   currency,
@@ -69,7 +68,6 @@ export function Dashboard1({
   period,
   periodOptions,
   reasons = [],
-  renderLink,
   rowActions,
   search = '',
 }: Readonly<Dashboard1Props>) {
@@ -101,13 +99,11 @@ export function Dashboard1({
       data-block="dashboard-1"
     >
       <DashboardHeader
-        breadcrumbs={breadcrumbs}
         labels={labels}
         onExport={onExport}
         onPeriodChange={onPeriodChange}
         period={period}
         periodOptions={periodOptions}
-        renderLink={renderLink}
         showExport={!error && !isEmpty}
       />
       {error ? (

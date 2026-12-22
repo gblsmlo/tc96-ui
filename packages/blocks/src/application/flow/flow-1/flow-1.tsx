@@ -21,7 +21,6 @@ import { flowRunSummary } from '@tc96/patterns/flow/canvas/core'
 import { FlowRunCard } from '@tc96/patterns/flow/step-library/composition/flow-run-card/flow-run-card'
 import { FlowStepLibrary } from '@tc96/patterns/flow/step-library/composition/step-library/step-library'
 import { groupStepTypes } from '@tc96/patterns/flow/step-library/core'
-import { renderAnchor } from '@tc96/primitives/render-anchor'
 import { type ReactElement, useMemo } from 'react'
 import { createFlowEditorHandlers } from '../shared/create-flow-editor-handlers'
 import { FlowAssistant } from '../shared/flow-assistant'
@@ -45,11 +44,10 @@ export interface Flow1Props extends FlowEditorProps {
   onUndo?: () => void
 }
 
-/** Editor for automation workflows: a page header (breadcrumb, shortcuts, assistant, add step, run, actions menu), the step library on the left, a horizontal `FlowCanvas` with controls and minimap, the step inspector on the right and the assistant card over the canvas. Composes `FlowCanvas`, `FlowCanvasControls`, `FlowCanvasMinimap`, `FlowStepLibrary`, `FlowRunCard`, `Group` and the menu parts. It keeps only ephemeral state (inspector open, mode, tab, log filter, assistant, grid snapping, lock); steps, connections, selection and every result are props. It never fetches, persists or runs anything: the app handles each callback. Import `@xyflow/react/dist/base.css` once in the global CSS. */
+/** Editor for automation workflows: a bar (name, shortcuts, assistant, add step, run, actions menu), the step library on the left, a horizontal `FlowCanvas` with controls and minimap, the step inspector on the right and the assistant card over the canvas. Composes `FlowCanvas`, `FlowCanvasControls`, `FlowCanvasMinimap`, `FlowStepLibrary`, `FlowRunCard`, `Group` and the menu parts. It keeps only ephemeral state (inspector open, mode, tab, log filter, assistant, grid snapping, lock); steps, connections, selection and every result are props. It never fetches, persists or runs anything: the app handles each callback. Import `@xyflow/react/dist/base.css` once in the global CSS. */
 export function Flow1(props: Readonly<Flow1Props>): ReactElement {
   const {
     assistant,
-    breadcrumbs,
     canRedo = false,
     canUndo = false,
     className,
@@ -69,7 +67,6 @@ export function Flow1(props: Readonly<Flow1Props>): ReactElement {
     onStepsChangeEnd,
     onUndo,
     owners,
-    renderLink = renderAnchor,
     run,
     running = false,
     selectedStepId,
@@ -144,14 +141,12 @@ export function Flow1(props: Readonly<Flow1Props>): ReactElement {
         className={className}
         header={
           <FlowPageHeader
-            breadcrumbs={breadcrumbs}
             labels={labels}
             name={name}
             addStepDisabled={state.locked}
             onAddStep={() => state.openInspector('create')}
             onAskAi={assistant ? () => state.setAssistantOpen(true) : undefined}
             onRun={onRun}
-            renderLink={renderLink}
             running={running}
           >
             <MenuGroup>

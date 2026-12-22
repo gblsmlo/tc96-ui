@@ -1,5 +1,3 @@
-import type { RenderLink } from '@tc96/primitives/render-anchor'
-
 export type DashboardTone =
   'error' | 'info' | 'outline' | 'secondary' | 'success' | 'warning'
 
@@ -29,11 +27,6 @@ export interface DashboardFormatProps {
   locale?: string
 }
 
-export interface DashboardBreadcrumbItem {
-  href?: string
-  label: string
-}
-
 export interface DashboardOption {
   label: string
   value: string
@@ -55,8 +48,6 @@ export interface DashboardPagination {
 }
 
 export interface DashboardHeaderProps {
-  /** Trail rendered above the title; the last item is the current page. */
-  breadcrumbs?: DashboardBreadcrumbItem[]
   /**
    * Called when the export button is pressed; the button renders only when
    * provided.
@@ -71,11 +62,6 @@ export interface DashboardHeaderProps {
   period?: string
   /** Options of the period select. */
   periodOptions?: DashboardOption[]
-  /**
-   * Builds the link element used for every `href`; defaults to a plain anchor,
-   * pass a router link to navigate without a reload.
-   */
-  renderLink?: RenderLink
 }
 
 /**
@@ -83,7 +69,6 @@ export interface DashboardHeaderProps {
  * object to override the pt-BR defaults.
  */
 export interface DashboardHeaderLabels {
-  breadcrumb: string
   description: string
   export: string
   period: string

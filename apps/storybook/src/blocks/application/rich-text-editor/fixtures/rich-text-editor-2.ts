@@ -129,9 +129,3 @@ export const tablePage: RichTextValue = [
 export const emptyPage: RichTextValue = [
   { children: [{ text: '' }], type: 'p' },
 ]
-
-export const breadcrumbs = [
-  { href: '/wiki', label: 'Wiki' },
-  { href: '/wiki/operacoes', label: 'Operações' },
-  { label: 'Playbook de escalonamento' },
-]

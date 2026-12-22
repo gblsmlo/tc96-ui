@@ -4,7 +4,6 @@ import type { Dashboard3Labels } from './types'
 export const defaultDashboard3Labels: Dashboard3Labels = {
   action: 'Resolver',
   actionFor: (action, title) => `${action}: ${title}`,
-  breadcrumb: 'Navegação estrutural',
   columnCoverage: 'Cobertura',
   columnMember: 'Equipe',
   columnRole: 'Função',

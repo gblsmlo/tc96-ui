@@ -4,7 +4,7 @@ import {
   type ShellBreadcrumbItem,
   type ShellNavGroup,
 } from '../shell/app-shell-collapsible-sidebar'
-import { type ReactNode, useState } from 'react'
+import type { ReactNode } from 'react'
 import {
   shellNavigation,
   shellUser,
@@ -23,17 +23,14 @@ const navigationFor = (href: string): ShellNavGroup[] =>
   }))
 
 export interface AppShellPage {
-  actionsArg?: string
   breadcrumbs: ShellBreadcrumbItem[]
   href: string
   padded?: boolean
-  root?: boolean
   scrollArea?: boolean
 }
 
-interface AppShellFrameProps extends Omit<AppShellPage, 'actionsArg'> {
-  children: (actionsContainer: HTMLDivElement | null) => ReactNode
-  slot: boolean
+interface AppShellFrameProps extends AppShellPage {
+  children: ReactNode
 }
 
 function AppShellFrame({
@@ -41,24 +38,11 @@ function AppShellFrame({
   children,
   href,
   padded,
-  root = true,
   scrollArea,
-  slot,
 }: Readonly<AppShellFrameProps>) {
-  const [actionsContainer, setActionsContainer] =
-    useState<HTMLDivElement | null>(null)
   return (
     <AppShellCollapsibleSidebar
-      actions={
-        slot ? (
-          <div className="flex items-center gap-2" ref={setActionsContainer} />
-        ) : undefined
-      }
-      breadcrumbs={
-        root
-          ? [{ href: '/', label: 'Risine CRM' }, ...breadcrumbs]
-          : breadcrumbs
-      }
+      breadcrumbs={[{ href: '/', label: 'Risine CRM' }, ...breadcrumbs]}
       navigation={navigationFor(href)}
       padded={padded}
       scrollArea={scrollArea}
@@ -67,22 +51,16 @@ function AppShellFrame({
       workspaceId="risine"
       workspaces={shellWorkspaces}
     >
-      {children(actionsContainer)}
+      {children}
     </AppShellCollapsibleSidebar>
   )
 }
 
 export const withAppShell =
-  ({ actionsArg, ...page }: AppShellPage): Decorator =>
-  (Story, context) => (
-    <AppShellFrame {...page} slot={actionsArg !== undefined}>
-      {(actionsContainer) =>
-        actionsArg ? (
-          <Story args={{ ...context.args, [actionsArg]: actionsContainer }} />
-        ) : (
-          <Story />
-        )
-      }
+  (page: AppShellPage): Decorator =>
+  (Story) => (
+    <AppShellFrame {...page}>
+      <Story />
     </AppShellFrame>
   )
 

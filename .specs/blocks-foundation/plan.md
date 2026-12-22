@@ -1,6 +1,6 @@
 # Foundation de blocks: plano
 
-- **Status:** aprovado pelo dono em 2026-12-22; fase 1 no PR #956, fase 2 no #957, fase 3 em andamento
+- **Status:** aprovado pelo dono em 2026-12-22; fase 1 no PR #956, fase 2 no #957, fase 3 nos #958 e #959
 - **Date:** 2026-12-22
 - **Origin:** pedido do dono em 2026-12-22: criar uma base sólida e documentada para blocks, seguida com rigidez, com o nome no modelo `Tasks1` e `Tasks2`; as decisões e skills anteriores não contam
 - **Regras:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), decididas no [ADR 0019](../adr/0019-blocks-foundation.md)
@@ -80,10 +80,10 @@ O registry tinha 175 itens: 124 ficam com o nome que têm, 28 mudam, 22 saem e 1
 | `ai-chat-1` | cabeçalho com a troca de conversa, o medidor de contexto, Exportar e Nova conversa | sai o cabeçalho, com as props que só ele usa. O app já é dono desses dados e os mostra na sua NavBar |
 | `dashboard-1` a `dashboard-3`, `dashboard-5` a `dashboard-7` | trilha de navegação no cabeçalho | sai a trilha; título, período e Exportar agem no conteúdo e ficam |
 | `dashboard-4` | barra fixa com trilha, equipe e Convidar | sai a barra |
-| `flow-1`, `flow-2` | trilha no cabeçalho; `flow-2` também leva as ações ao cabeçalho do app por `actionsContainer` | sai a trilha; as ações do fluxo ficam em uma barra do block |
-| `rich-text-editor-1` a `-5` | encaixe `navbar`, que recebe o estado e os itens de menu do block | sai o encaixe; o estado e as ações chegam ao app por props e callbacks, ou ficam em uma barra do block |
+| `flow-1`, `flow-2` | trilha no cabeçalho; `flow-2` também leva as ações ao cabeçalho do app por `actionsContainer` | sai a trilha; o nome e as ações do fluxo ficam em uma barra do block |
+| `rich-text-editor-1` a `-5` | encaixe `navbar`, que recebe o estado e os itens de menu do block | sai o encaixe; o estado e as ações ficam no block: menu do documento (1), faixa acima da página (2), painel de revisão (3), barra de presença (4) e assistente (5) |
 
-A fase 3 confere também a barra do topo de `signup-3`.
+`signup-3` fica como está: o topo tem só a marca e o link para entrar, conteúdo da própria página de cadastro, e nenhuma parte do App Shell.
 
 ### Ficam como estão, com motivo
 
@@ -124,6 +124,7 @@ Um pull request por fase; na fase 4, um por entidade.
 | 1 | `Layout1` a `Layout5` e `SingleShell1` são só regiões vazias, como o App Shell. Saem do catálogo junto com ele? | sim, em 2026-12-22: saem na fase 3 (`BLOCK-02`) |
 | 2 | Alguns números já publicados diferem só no layout, contra `BLOCK-10`: `RecordDialogTask1` e `RecordDialogTask2`, `ViewSettings2` e `ViewSettings3`, e parte dos blocks de Auth (`Login1`, `Login3`, `Login6`, `Login7`). Ficam? | sim, em 2026-12-22: ficam, porque o número é permanente (`BLOCK-08`), e `BLOCK-10` vale para os novos |
 | 3 | `Navbar1` a `Navbar12` são só a NavBar, uma parte da moldura. Saem do catálogo junto com os App Shells? O pattern `navbar` continua em `@tc96/ui` | sim, em 2026-12-22: saem na fase 3 e viram exemplos de construção em `Patterns/Navbar/Layouts` (`BLOCK-02`, `BLOCK-23`); o catálogo termina com 168 itens |
+| 4 | Os 22 blocks de Auth entram na pasta da entidade, como `auth/login/login-1`? O caminho instalado no consumidor muda junto | sim, em 2026-12-22: entram na fase 4 (`BLOCK-09`) |
 
 ## Trabalho futuro
 

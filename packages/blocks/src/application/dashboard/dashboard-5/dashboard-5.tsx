@@ -46,7 +46,6 @@ const dueDaySeries = [{ color: 'var(--chart-1)', id: 'due' }]
  */
 export function Dashboard5({
   appointments,
-  breadcrumbs,
   className,
   currency,
   deadlines,
@@ -138,11 +137,7 @@ export function Dashboard5({
       className={cn('grid gap-4', className)}
       data-block="dashboard-5"
     >
-      <DashboardHeader
-        breadcrumbs={breadcrumbs}
-        labels={labels}
-        renderLink={renderLink}
-      />
+      <DashboardHeader labels={labels} />
       {error ? (
         <DashboardError
           description={labels.errorDescription}

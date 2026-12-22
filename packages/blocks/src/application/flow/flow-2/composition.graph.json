@@ -7,10 +7,6 @@
       "from": "@tc96/blocks/application/flow/flow-2"
     },
     {
-      "id": "Flow2Actions",
-      "from": "@tc96/blocks/application/flow/flow-2/partials"
-    },
-    {
       "id": "Flow2Menu",
       "from": "@tc96/blocks/application/flow/flow-2/partials"
     },
@@ -54,12 +50,6 @@
   "edges": [
     {
       "parent": "Flow2",
-      "child": "Flow2Actions",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Flow2Actions",
       "child": "Flow2Menu",
       "slot": "children",
       "cardinality": "one"

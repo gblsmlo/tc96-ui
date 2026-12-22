@@ -8,7 +8,6 @@ export const defaultDashboard5Labels: Dashboard5Labels = {
   appointmentWhen: (day, time) => `${day} · ${time}`,
   appointmentsEmpty: 'Nenhum compromisso marcado nos seus processos.',
   appointmentsTitle: 'Compromissos dos meus processos',
-  breadcrumb: 'Navegação estrutural',
   captureLabel: 'Captura do DJEN',
   captureStates: {
     running: 'Em dia',

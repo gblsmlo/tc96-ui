@@ -2,7 +2,6 @@ import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import type { Dashboard1Labels } from './types'
 
 export const defaultDashboard1Labels: Dashboard1Labels = {
-  breadcrumb: 'Navegação estrutural',
   capacityLabel: 'Capacidade utilizada por centro de distribuição',
   capacitySummary: (items) =>
     items

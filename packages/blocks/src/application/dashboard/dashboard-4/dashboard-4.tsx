@@ -4,24 +4,14 @@ import {
   FileTextIcon,
   PlusIcon,
   StarIcon,
-  UserPlusIcon,
 } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Badge } from '@tc96/primitives/badge'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@tc96/primitives/breadcrumb'
 import { Button } from '@tc96/primitives/button'
 import type { AmountFormatOptions } from '@tc96/core/helpers/format'
 import { resolveInitials } from '@tc96/core/helpers/initials'
 import { AreaMetricWidget } from '@tc96/patterns/stats/area-metric-widget'
 import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
-import { AvatarStack } from '@tc96/patterns/widgets/shared/avatar-stack'
 import {
   clampRatio,
   ProgressRing,
@@ -36,7 +26,6 @@ import {
 } from '@tc96/primitives/table'
 import { Toggle } from '@tc96/primitives/toggle'
 import { cn } from '@tc96/utils'
-import { Fragment } from 'react'
 import { DashboardError } from '../shared/dashboard-error'
 import { DashboardFilter } from '../shared/dashboard-filter'
 import { DashboardPagination } from '../shared/dashboard-pagination'
@@ -71,13 +60,11 @@ const metricFormat = (
       : { locale, maximumFractionDigits: 0, style: 'decimal' }
 
 /**
- * Workspace dashboard: a breadcrumb header, area metric widgets, a searchable,
- * filterable, sortable modules table with progress rings and favorites, and a
- * team avatar stack. Composes AreaMetricWidget, AvatarStack, ProgressRing and
- * StateSurface; it never fetches data.
+ * Workspace dashboard: area metric widgets and a searchable, filterable,
+ * sortable modules table with progress rings and favorites. Composes
+ * AreaMetricWidget, ProgressRing and StateSurface; it never fetches data.
  */
 export function Dashboard4({
-  breadcrumbs,
   className,
   currency = defaultDashboardCurrency,
   error = false,
@@ -90,7 +77,6 @@ export function Dashboard4({
   onAddModule,
   onFavoriteChange,
   onFilterChange,
-  onInvite,
   onOpen,
   onPageChange,
   onRetry,
@@ -99,11 +85,9 @@ export function Dashboard4({
   onSortChange,
   pagination,
   pending = false,
-  renderLink,
   rowActions,
   search = '',
   sort,
-  team,
 }: Readonly<Dashboard4Props>) {
   const labels = { ...defaultDashboard4Labels, ...labelsProp }
 
@@ -158,52 +142,7 @@ export function Dashboard4({
       className={cn('grid gap-4', className)}
       data-block="dashboard-4"
     >
-      <header
-        className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b bg-background py-3"
-        data-slot="dashboard-navbar"
-      >
-        <h2 className="sr-only">{labels.title}</h2>
-        {breadcrumbs?.length ? (
-          <Breadcrumb aria-label={labels.breadcrumb}>
-            <BreadcrumbList>
-              {breadcrumbs.map((item, index) => {
-                const current = index === breadcrumbs.length - 1
-                return (
-                  <Fragment key={`${index}-${item.label}`}>
-                    <BreadcrumbItem>
-                      {current ? (
-                        <BreadcrumbPage>{item.label}</BreadcrumbPage>
-                      ) : item.href && renderLink ? (
-                        <BreadcrumbLink render={renderLink(item.href)}>
-                          {item.label}
-                        </BreadcrumbLink>
-                      ) : (
-                        item.label
-                      )}
-                    </BreadcrumbItem>
-                    {current ? null : <BreadcrumbSeparator />}
-                  </Fragment>
-                )
-              })}
-            </BreadcrumbList>
-          </Breadcrumb>
-        ) : (
-          <span />
-        )}
-        {team?.length || onInvite ? (
-          <div className="flex items-center gap-3">
-            {team?.length ? (
-              <AvatarStack aria-label={labels.team} people={team} size="sm" />
-            ) : null}
-            {onInvite ? (
-              <Button onClick={onInvite} size="sm" variant="outline">
-                <UserPlusIcon aria-hidden="true" />
-                {labels.invite}
-              </Button>
-            ) : null}
-          </div>
-        ) : null}
-      </header>
+      <h2 className="sr-only">{labels.title}</h2>
       {error ? (
         <DashboardError
           description={labels.errorDescription}

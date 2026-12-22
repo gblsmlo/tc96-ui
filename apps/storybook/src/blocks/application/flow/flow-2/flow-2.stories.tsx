@@ -22,6 +22,7 @@ const meta = {
       onSuggestion: fn(),
       suggestions: collectionsSuggestions,
     },
+    className: 'rounded-none border-0',
     connections: collectionsConnections,
     icons: collectionsIcons,
     logs: collectionsLogs,
@@ -43,14 +44,9 @@ const meta = {
   component: Flow2,
   decorators: [
     withAppShell({
-      actionsArg: 'actionsContainer',
-      breadcrumbs: [
-        { href: '/agents', label: 'Agentes' },
-        { label: 'Agente de cobrança' },
-      ],
+      breadcrumbs: [{ label: 'Agentes' }],
       href: '/agents',
       padded: false,
-      root: false,
     }),
   ],
   globals: { viewport: { isRotated: false, value: 'desktop' } },

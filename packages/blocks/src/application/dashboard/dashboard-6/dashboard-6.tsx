@@ -26,7 +26,6 @@ import type { Dashboard6Props } from './types'
  * table. Composes StateSurface for the empty state; it never fetches data.
  */
 export function Dashboard6({
-  breadcrumbs,
   className,
   currency,
   error = false,
@@ -66,12 +65,10 @@ export function Dashboard6({
       data-block="dashboard-6"
     >
       <DashboardHeader
-        breadcrumbs={breadcrumbs}
         labels={labels}
         onPeriodChange={onPeriodChange}
         period={period}
         periodOptions={periodOptions}
-        renderLink={renderLink}
       />
       {error ? (
         <DashboardError

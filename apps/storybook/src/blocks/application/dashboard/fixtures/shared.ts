@@ -11,12 +11,6 @@ export const periodOptions = [
 
 export const initialPeriod = '7d'
 
-export const breadcrumbsFor = (page: string) => [
-  { href: '/', label: 'Início' },
-  { href: '/painel', label: 'Painéis' },
-  { label: page },
-]
-
 export const rowActions: Dashboard1RowAction[] = [
   { id: 'view', label: 'Ver detalhes' },
   { id: 'notify', label: 'Notificar responsável' },

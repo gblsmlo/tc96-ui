@@ -23,7 +23,6 @@ const meta = {
       onSuggestion: fn(),
       suggestions: leadRoutingSuggestions,
     },
-    breadcrumbs: [{ href: '/workflows', label: 'Workflows' }],
     connections: leadRoutingConnections,
     icons: leadRoutingIcons,
     logs: leadRoutingLogs,

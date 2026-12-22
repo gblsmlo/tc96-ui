@@ -27,10 +27,6 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "Meter",
-      "from": "@tc96/primitives/meter"
-    },
-    {
       "id": "Tabs",
       "from": "@tc96/primitives/tabs"
     },
@@ -87,12 +83,6 @@
     {
       "parent": "AiChat1",
       "child": "StateSurface",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "AiChat1",
-      "child": "Meter",
       "slot": "children",
       "cardinality": "one"
     },

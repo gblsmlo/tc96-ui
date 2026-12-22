@@ -385,26 +385,5 @@
       "signup-3",
       "signup-6"
     ]
-  },
-  {
-    "rule": "frame",
-    "closedBy": "phase 3",
-    "reason": "brings a breadcrumb, a page bar or a navbar slot",
-    "blocks": [
-      "dashboard-1",
-      "dashboard-2",
-      "dashboard-3",
-      "dashboard-4",
-      "dashboard-5",
-      "dashboard-6",
-      "dashboard-7",
-      "flow-1",
-      "flow-2",
-      "rich-text-editor-1",
-      "rich-text-editor-2",
-      "rich-text-editor-3",
-      "rich-text-editor-4",
-      "rich-text-editor-5"
-    ]
   }
 ]

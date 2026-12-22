@@ -20,7 +20,6 @@ import type {
   FlowRunCardLabels,
   FlowStepLibraryLabels,
 } from '@tc96/patterns/flow/step-library/core'
-import type { RenderLink } from '@tc96/primitives/render-anchor'
 import type { ComponentProps, ReactNode } from 'react'
 
 export type {
@@ -33,8 +32,6 @@ export type {
   AssistantMessage,
   AssistantSuggestion,
 }
-
-export type FlowRenderLink = RenderLink
 
 export interface FlowPosition {
   /** Horizontal position in canvas pixels. */
@@ -50,13 +47,6 @@ export interface FlowConnectInput {
   sourceHandle?: string
   /** Id of the step the new connection enters. */
   target: string
-}
-
-export interface FlowBreadcrumbItem {
-  /** Link target; without it the item renders as plain text. */
-  href?: string
-  /** Visible text of the item. */
-  label: string
 }
 
 export interface FlowOwner {
@@ -119,7 +109,6 @@ export interface FlowPageLabels {
   addStep: string
   askAi: string
   assistantPlaceholder: string
-  breadcrumb: string
   cancel: string
   canvasGroup: string
   clearDialogDescription: string
@@ -180,8 +169,6 @@ export interface FlowPageLabels {
 export interface FlowEditorProps {
   /** Mounts the AI assistant card; without it the Pergunte à IA button is not drawn. */
   assistant?: FlowAssistantConfig
-  /** Breadcrumb trail of the page header. */
-  breadcrumbs?: FlowBreadcrumbItem[]
   /** Extra classes merged into the page root. */
   className?: string
   /** Edges of the graph. */
@@ -220,8 +207,6 @@ export interface FlowEditorProps {
   onStepsChangeEnd?: (steps: FlowStep[]) => void
   /** Options of the Responsável select of the step form. */
   owners?: readonly FlowOwner[]
-  /** Builds the element of each breadcrumb link, so the app router link replaces the anchor. */
-  renderLink?: FlowRenderLink
   /** Last run summary shown in the library card; computed from `steps` when omitted. */
   run?: FlowRunSummary
   /** Disables the run action and shows a spinner. */

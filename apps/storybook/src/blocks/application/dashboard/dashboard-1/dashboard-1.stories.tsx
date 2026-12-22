@@ -8,11 +8,10 @@ import {
   kpis,
   reasons,
 } from '../fixtures/dashboard-1.ts'
-import { breadcrumbsFor, periodOptions } from '../fixtures/shared.ts'
+import { periodOptions } from '../fixtures/shared.ts'
 
 const meta = {
   args: {
-    breadcrumbs: breadcrumbsFor('Exceções de expedição'),
     capacity,
     exceptions,
     filter: 'all',

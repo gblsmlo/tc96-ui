@@ -37,7 +37,6 @@ import { SelectionBubble } from './selection-bubble'
 import type {
   RichTextEditor5Finding,
   RichTextEditor5Labels,
-  RichTextEditor5NavbarContext,
   RichTextEditor5Props,
   RichTextEditor5Task,
 } from './types'
@@ -63,7 +62,6 @@ export function RichTextEditor5({
   defaultValue,
   formatTime,
   labels: labelsProp,
-  navbar,
   onChange,
   onDecision,
   planner = defaultPlanner,
@@ -282,20 +280,6 @@ export function RichTextEditor5({
     jumpToText(editor, finding.quote)
   }
 
-  const context: RichTextEditor5NavbarContext = {
-    pending: changes.length,
-    running,
-    status:
-      running || changes.length > 0 ? (
-        <Badge data-slot="assistant-navbar-status" variant="secondary">
-          {running && run
-            ? labels.running(labels.tasks[run.task])
-            : labels.pending(changes.length)}
-        </Badge>
-      ) : null,
-  }
-  const navbarNode = typeof navbar === 'function' ? navbar(context) : navbar
-
   return (
     <div
       className={cn(
@@ -304,7 +288,6 @@ export function RichTextEditor5({
       )}
       data-slot="rich-text-editor-5"
     >
-      {navbarNode}
       <div
         className="min-h-0 flex-1 overflow-y-auto px-6 pt-10 pb-24 sm:px-12"
         data-slot="rich-text-editor-5-scroll"
@@ -378,9 +361,11 @@ export function RichTextEditor5({
           variant="outline"
         >
           <SparkleIcon aria-hidden="true" />
-          {labels.assistant}
-          {changes.length > 0 ? (
-            <Badge variant="secondary">{changes.length}</Badge>
+          {running && run
+            ? labels.running(labels.tasks[run.task])
+            : labels.assistant}
+          {!running && changes.length > 0 ? (
+            <Badge variant="secondary">{labels.pending(changes.length)}</Badge>
           ) : null}
         </Button>
       )}

@@ -9,8 +9,6 @@ export interface FlowPageLayoutProps {
   canvas: ReactNode
   /** Extra classes merged into the root element. */
   className?: string
-  /** Draws the border and radius around the page; turn it off when the app shell frames it. */
-  framed?: boolean
   /** Content above the three columns. */
   header: ReactNode
   /** Docked panel on the right. */
@@ -25,7 +23,6 @@ export interface FlowPageLayoutProps {
 export function FlowPageLayout({
   canvas,
   className,
-  framed = true,
   header,
   inspector,
   overlay,
@@ -36,8 +33,7 @@ export function FlowPageLayout({
   return (
     <div
       className={cn(
-        'flex min-h-160 min-w-0 flex-1 flex-col overflow-hidden bg-background',
-        framed && 'rounded-xl border',
+        'flex min-h-160 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border bg-background',
         className,
       )}
       data-slot="flow-page"
@@ -45,10 +41,7 @@ export function FlowPageLayout({
       {header}
       <div className="flex min-h-0 min-w-0 flex-1">
         {renderLibrary(!wide)}
-        <div
-          className={cn('relative min-w-0 flex-1', !framed && 'p-4')}
-          data-slot="flow-page-canvas"
-        >
+        <div className="relative min-w-0 flex-1" data-slot="flow-page-canvas">
           {canvas}
           {overlay}
         </div>

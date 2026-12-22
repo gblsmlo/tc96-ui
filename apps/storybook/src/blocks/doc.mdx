@@ -150,10 +150,10 @@ Both blocks are controlled. You pass `steps`, `connections`, `stepTypes`, `icons
 
 ### AI & Agents / AI Chat
 
-A copilot page on the COSS `chat` parts and `Composer`, in `Blocks/AI & Agents/AI Chat`, installed under `ai-agents/ai-chat/`.
+A copilot conversation on the COSS `chat` parts and `Composer`, in `Blocks/AI & Agents/AI Chat`, installed under `ai-agents/ai-chat/`.
 
 | Block | Install | What it is |
 | --- | --- | --- |
-| **[AiChat1](?path=/docs/blocks-ai-agents-ai-chat-aichat1--doc)** | `npx @tc96/cli add ai-chat-1` | thread switcher, context window meter, transcript with reasoning, code and sources, starter prompts, composer with chips, attach, web search, extended thinking, model and voice |
+| **[AiChat1](?path=/docs/blocks-ai-agents-ai-chat-aichat1--doc)** | `npx @tc96/cli add ai-chat-1` | transcript with reasoning, code and sources, starter prompts, composer with chips, attach, web search, extended thinking, model and voice |
 
 The block never calls a model: you pass `messages`, grow the last answer while it streams, set `responding` and receive `onSend`, `onStop` and the answer actions.

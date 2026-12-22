@@ -1,7 +1,5 @@
-import type { RenderLink } from '@tc96/primitives/render-anchor'
 import type {
   DashboardBadgeData,
-  DashboardBreadcrumbItem,
   DashboardFilterOption,
   DashboardFormatProps,
   DashboardPagination,
@@ -64,7 +62,6 @@ export interface Dashboard4Sort {
  */
 export interface Dashboard4Labels extends DashboardTableLabels {
   addModule: string
-  breadcrumb: string
   columnActions: string
   columnModule: string
   columnProgress: string
@@ -77,7 +74,6 @@ export interface Dashboard4Labels extends DashboardTableLabels {
   favorite: (module: string) => string
   filter: string
   indicators: string
-  invite: string
   loading: string
   modulesTitle: string
   noModules: string
@@ -88,14 +84,11 @@ export interface Dashboard4Labels extends DashboardTableLabels {
   rowActionsFor: (module: string) => string
   sortBy: (column: string) => string
   tasks: (done: number, total: number) => string
-  team: string
   title: string
   windowDays: (days: number) => string
 }
 
 export interface Dashboard4Props extends DashboardFormatProps {
-  /** Trail rendered above the title; the last item is the current page. */
-  breadcrumbs?: DashboardBreadcrumbItem[]
   /** Extra classes merged onto the root element. */
   className?: string
   /** Replaces the content with the error state and its retry action. */
@@ -122,11 +115,6 @@ export interface Dashboard4Props extends DashboardFormatProps {
   onFavoriteChange?: (moduleId: string, favorite: boolean) => void
   /** Called with the value of the filter option the user picks. */
   onFilterChange?: (filter: string) => void
-  /**
-   * Called when the invite button is pressed; the button renders only when
-   * provided.
-   */
-  onInvite?: () => void
   /** Called with the id of the module the user opens. */
   onOpen?: (moduleId: string) => void
   /** Called with the page number the user navigates to. */
@@ -152,11 +140,6 @@ export interface Dashboard4Props extends DashboardFormatProps {
   /** Disables the primary actions while a request runs. */
   pending?: boolean
   /**
-   * Builds the link element used for every `href`; defaults to a plain anchor,
-   * pass a router link to navigate without a reload.
-   */
-  renderLink?: RenderLink
-  /**
    * Actions offered in each row menu; the menu renders only together with
    * `onRowAction`.
    */
@@ -165,6 +148,4 @@ export interface Dashboard4Props extends DashboardFormatProps {
   search?: string
   /** Current sort key and direction of the modules table. */
   sort: Dashboard4Sort
-  /** People listed as the workspace team. */
-  team?: Dashboard4Person[]
 }

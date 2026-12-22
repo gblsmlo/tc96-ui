@@ -18,7 +18,6 @@ import {
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import { useMediaQuery } from '@tc96/primitives/hooks/use-media-query'
-import { MenuItem } from '@tc96/primitives/menu'
 import {
   RichTextEditor,
   type RichTextValue,
@@ -55,14 +54,13 @@ import { RedlineReviewPanel } from './redline-parts'
 import type {
   RichTextEditor3ExportFormat,
   RichTextEditor3Labels,
-  RichTextEditor3NavbarContext,
   RichTextEditor3Props,
 } from './types'
 
 const floatingMarks = ['bold', 'italic', 'underline'] as const
 
 /**
- * A contract review page: a rich text editor that tracks changes as suggestions, with a review panel (a rail on wide screens, a `Sheet` on narrow ones), accept and reject decisions, and exports. Composes the `RichTextEditor` pattern, `Sheet` and `AlertDialog`. It never persists: `onChange`, `onDecision` and `onExport` belong to the consumer.
+ * A contract review page: a rich text editor that tracks changes as suggestions, with a review panel (a rail on wide screens, a `Sheet` on narrow ones) that holds the accept and reject decisions and the exports. Composes the `RichTextEditor` pattern, `Sheet` and `AlertDialog`. It never persists: `onChange`, `onDecision` and `onExport` belong to the consumer.
  */
 export function RichTextEditor3({
   author,
@@ -71,7 +69,6 @@ export function RichTextEditor3({
   defaultValue,
   formatTime,
   labels: labelsProp,
-  navbar,
   onChange,
   onDecision,
   onExport,
@@ -164,6 +161,7 @@ export function RichTextEditor3({
       labels={labels}
       onAccept={(id) => decide(id, 'accept')}
       onAcceptAll={() => setConfirm('accept')}
+      onExport={onExport ? exportAs : undefined}
       onReject={(id) => decide(id, 'reject')}
       onRejectAll={() => setConfirm('reject')}
       onSelect={select}
@@ -174,42 +172,6 @@ export function RichTextEditor3({
     />
   )
 
-  const context: RichTextEditor3NavbarContext = {
-    count: changes.length,
-    menuItems: (
-      <>
-        <MenuItem onClick={() => exportAs('redline-html')}>
-          {labels.exportHtml}
-        </MenuItem>
-        <MenuItem onClick={() => exportAs('final-text')}>
-          {labels.exportFinal}
-        </MenuItem>
-        <MenuItem onClick={() => exportAs('original-text')}>
-          {labels.exportOriginal}
-        </MenuItem>
-      </>
-    ),
-    status: (
-      <>
-        <Badge data-slot="redline-count" variant="secondary">
-          {labels.count(changes.length)}
-        </Badge>
-        {wide ? null : (
-          <Button
-            aria-label={labels.openReview}
-            onClick={() => setReviewOpen(true)}
-            size="icon-sm"
-            variant="ghost"
-          >
-            <ListMagnifyingGlassIcon aria-hidden="true" />
-          </Button>
-        )}
-      </>
-    ),
-    view,
-  }
-  const navbarNode = typeof navbar === 'function' ? navbar(context) : navbar
-
   return (
     <div
       className={cn(
@@ -219,7 +181,24 @@ export function RichTextEditor3({
       data-slot="rich-text-editor-3"
       data-view={view}
     >
-      {navbarNode}
+      {wide ? null : (
+        <div
+          className="sticky top-0 z-10 flex justify-end border-b bg-background px-4 py-2"
+          data-slot="redline-bar"
+        >
+          <Button
+            onClick={() => setReviewOpen(true)}
+            size="sm"
+            variant="outline"
+          >
+            <ListMagnifyingGlassIcon aria-hidden="true" />
+            {labels.openReview}
+            <Badge data-slot="redline-count" variant="secondary">
+              {changes.length}
+            </Badge>
+          </Button>
+        </div>
+      )}
       <div className="flex items-start">
         <div className="min-w-0 flex-1 px-6 pt-10 pb-6 sm:px-12">
           <div className="mx-auto max-w-3xl">

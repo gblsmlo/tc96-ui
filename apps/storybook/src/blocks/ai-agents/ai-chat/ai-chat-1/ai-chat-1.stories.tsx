@@ -7,8 +7,6 @@ import {
   copilotMessages,
   copilotModels,
   copilotStarters,
-  copilotThreads,
-  copilotUsage,
 } from '../fixtures/ai-chat-1.tsx'
 
 const meta = {
@@ -21,18 +19,12 @@ const meta = {
     onAttach: fn(),
     onChipRemove: fn(),
     onCopy: fn(),
-    onExport: fn(),
     onFeedback: fn(),
     onModelChange: fn(),
-    onNewThread: fn(),
     onRegenerate: fn(),
     onSend: fn(),
-    onThreadChange: fn(),
     onWebSearchChange: fn(),
     starters: copilotStarters,
-    threadId: 'churn-query',
-    threads: copilotThreads,
-    usage: copilotUsage,
   },
   component: AiChat1,
   decorators: [
@@ -55,5 +47,5 @@ export const Default: Story = {
 }
 
 export const Starter: Story = {
-  args: { chips: [], messages: [], threadId: undefined },
+  args: { chips: [], messages: [] },
 }

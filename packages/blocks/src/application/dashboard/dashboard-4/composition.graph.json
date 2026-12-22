@@ -11,34 +11,6 @@
       "from": "@tc96/primitives/table"
     },
     {
-      "id": "Breadcrumb",
-      "from": "@tc96/primitives/breadcrumb"
-    },
-    {
-      "id": "BreadcrumbList",
-      "from": "@tc96/primitives/breadcrumb"
-    },
-    {
-      "id": "BreadcrumbItem",
-      "from": "@tc96/primitives/breadcrumb"
-    },
-    {
-      "id": "BreadcrumbPage",
-      "from": "@tc96/primitives/breadcrumb"
-    },
-    {
-      "id": "BreadcrumbLink",
-      "from": "@tc96/primitives/breadcrumb"
-    },
-    {
-      "id": "BreadcrumbSeparator",
-      "from": "@tc96/primitives/breadcrumb"
-    },
-    {
-      "id": "AvatarStack",
-      "from": "@tc96/patterns"
-    },
-    {
       "id": "Button",
       "from": "@tc96/primitives/button"
     },
@@ -101,48 +73,6 @@
       "child": "TableHead",
       "slot": "children",
       "cardinality": "many"
-    },
-    {
-      "parent": "Dashboard4",
-      "child": "Breadcrumb",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Breadcrumb",
-      "child": "BreadcrumbList",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "BreadcrumbList",
-      "child": "BreadcrumbItem",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "BreadcrumbItem",
-      "child": "BreadcrumbPage",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "BreadcrumbItem",
-      "child": "BreadcrumbLink",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "BreadcrumbList",
-      "child": "BreadcrumbSeparator",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Dashboard4",
-      "child": "AvatarStack",
-      "slot": "children",
-      "cardinality": "one"
     },
     {
       "parent": "Dashboard4",
