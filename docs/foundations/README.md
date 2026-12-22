@@ -5,8 +5,9 @@ needs nothing outside it. A foundation says what a rule means and why; the
 maps in `docs/` say where this project applies it. A foundation names no tool:
 how a tool applies it is in [`../stack/`](../stack/README.md).
 
-Every file in this folder but this one was copied from tc96-claude when the
-project was created. From then on it is this project's own: change it as the
+Every file in this folder but this one and [blocks.md](blocks.md), written here,
+was copied from tc96-claude when the project was created. From then on it is this
+project's own: change it as the
 project learns, following [README.md](../README.md), "Changing a
 foundation".
 
@@ -30,13 +31,14 @@ foundation".
 | Performance | [performance.md](performance.md) | `PERF-*` | 1.0.0 | always | none |
 | Documentation | [../README.md](../README.md) | `DOC-*` | 1.1.0 | always | none |
 | Writing | [writing.md](writing.md) | `WRITE-*` | 1.0.0 | always | none |
+| Blocks | [blocks.md](blocks.md) | `BLOCK-*` | 1.0.0 | adding, renaming, splitting or reviewing a block | none |
 
 Words used across them: [glossary.md](glossary.md).
 
 ## Where each one came from
 
-Each file's frontmatter carries `version`, `origin` (`tc96-claude`) and
-`local-changes`. What changed in each version, and what a project must change
+Each file's frontmatter carries `version`, `origin` (`tc96-claude`, or
+`tc96-ui` for one written here) and `local-changes`. What changed in each version, and what a project must change
 to follow it, is in the file's own "History" or "Versions" section. To compare
 this project's copy with a newer tc96-claude, diff the file against
 `plugins/tc96/docs/foundations/` there and record what you take.
