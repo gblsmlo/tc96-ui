@@ -10,6 +10,7 @@ import {
 import type * as React from 'react'
 import { cn } from '@tc96/utils'
 import { type Button, buttonVariants } from '@tc96/primitives/button'
+import { ignoreClick } from '../internal/ignore-click'
 
 /** The `nav` landmark of a page selector, labelled "pagination" by default, centered in its container. */
 export function Pagination({
@@ -50,13 +51,16 @@ export function PaginationItem({
 export type PaginationLinkProps = {
   /** Marks the link as the current page: outline style, `aria-current="page"` and `data-active`. */
   isActive?: boolean
-  /** Button size of the link. Icon-sized by default, so a page number is a square. */
+  /** For a page that does not exist, such as the one before the first. The link loses its `href` and ignores clicks, but keeps its focus and its place in the tab order. */
+  disabled?: boolean
+  /** Button size of the link: `icon` by default, so a page number is a square, and `default` for the previous and next links. `icon-sm` with `sm`, or `icon-lg` with `lg`, change the whole row. */
   size?: React.ComponentProps<typeof Button>['size']
 } & useRender.ComponentProps<'a'>
 
-/** A page link styled as a button: `outline` when active, `ghost` otherwise. An `a` by default; use `render` to swap the element. Sets `aria-current="page"` and `data-active` when `isActive`. */
+/** A page link styled as a button: `outline` when active, `ghost` otherwise. An `a` by default; use `render` to swap the element, which keeps the look. Sets `aria-current="page"` and `data-active` when `isActive`. */
 export function PaginationLink({
   className,
+  disabled = false,
   isActive,
   size = 'icon',
   render,
@@ -64,22 +68,27 @@ export function PaginationLink({
 }: PaginationLinkProps): React.ReactElement {
   const defaultProps = {
     'aria-current': isActive ? ('page' as const) : undefined,
-    className: render
-      ? className
-      : cn(
-          buttonVariants({
-            size,
-            variant: isActive ? 'outline' : 'ghost',
-          }),
-          className,
-        ),
+    className: cn(
+      buttonVariants({ size, variant: isActive ? 'outline' : 'ghost' }),
+      className,
+    ),
     'data-active': isActive,
     'data-slot': 'pagination-link',
   }
+  const disabledProps = disabled
+    ? {
+        'aria-disabled': true,
+        'data-disabled': '',
+        href: undefined,
+        onClickCapture: ignoreClick,
+        role: render ? undefined : 'link',
+        tabIndex: 0,
+      }
+    : {}
 
   return useRender({
     defaultTagName: 'a',
-    props: mergeProps<'a'>(defaultProps, props),
+    props: mergeProps<'a'>(defaultProps, props, disabledProps),
     render,
   })
 }
