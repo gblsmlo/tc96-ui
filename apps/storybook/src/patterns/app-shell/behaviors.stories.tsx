@@ -151,9 +151,7 @@ export const TriggerCollapsesTheSidebar = meta.story({
 export const EdgeToggleCollapsesTheSidebar = meta.story({
   args: { edgeToggle: true },
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole('button', { name: 'Toggle Sidebar' }),
-    )
+    await userEvent.click(canvas.getByTitle('Alternar barra lateral'))
     await expect(args.onOpenChange).toHaveBeenCalledWith(false)
   },
 })
@@ -170,6 +168,9 @@ export const TriggerOpensTheSidebarOnAPhone = meta.story({
     const nav = await screen.findByRole('navigation', {
       name: 'Navegação principal',
     })
+    await expect(screen.getByRole('dialog')).toHaveAccessibleName(
+      'Navegação principal',
+    )
     await waitFor(() => expect(nav).toBeVisible())
     // Focus lands on the workspace switcher and opens its tooltip, which takes the first Escape.
     const tooltip = await screen.findByText('Trocar workspace')
