@@ -7,68 +7,24 @@
       "from": "@tc96/blocks/application/navbar/navbar-7"
     },
     {
-      "id": "CommandDialog",
+      "id": "Navbar",
       "from": "@tc96/patterns"
     },
     {
-      "id": "CommandDialogTrigger",
+      "id": "NavbarStart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarBreadcrumb",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarEnd",
       "from": "@tc96/patterns"
     },
     {
       "id": "Button",
       "from": "@tc96/primitives/button"
-    },
-    {
-      "id": "KbdGroup",
-      "from": "@tc96/primitives/kbd"
-    },
-    {
-      "id": "Kbd",
-      "from": "@tc96/primitives/kbd"
-    },
-    {
-      "id": "CommandDialogPopup",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "Command",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "CommandInput",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "CommandPanel",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "CommandEmpty",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "CommandList",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "CommandGroup",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "CommandGroupLabel",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "CommandCollection",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "CommandItem",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "CommandFooter",
-      "from": "@tc96/patterns"
     },
     {
       "id": "Select",
@@ -91,20 +47,12 @@
       "from": "@tc96/primitives/select"
     },
     {
-      "id": "Menu",
-      "from": "@tc96/primitives/menu"
+      "id": "NavbarMenu",
+      "from": "@tc96/patterns"
     },
     {
-      "id": "MenuTrigger",
-      "from": "@tc96/primitives/menu"
-    },
-    {
-      "id": "MenuPopup",
-      "from": "@tc96/primitives/menu"
-    },
-    {
-      "id": "Toggle",
-      "from": "@tc96/primitives/toggle"
+      "id": "NavbarRow",
+      "from": "@tc96/patterns"
     },
     {
       "id": "Popover",
@@ -121,125 +69,49 @@
     {
       "id": "Calendar",
       "from": "@tc96/primitives/calendar"
+    },
+    {
+      "id": "Toggle",
+      "from": "@tc96/primitives/toggle"
+    },
+    {
+      "id": "NavbarSearch",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
     {
       "parent": "Navbar7",
-      "child": "CommandDialog",
+      "child": "Navbar",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "CommandDialog",
-      "child": "CommandDialogTrigger",
+      "parent": "Navbar",
+      "child": "NavbarStart",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "CommandDialogTrigger",
-      "child": "Button",
-      "slot": "render",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CommandDialogTrigger",
-      "child": "KbdGroup",
+      "parent": "NavbarStart",
+      "child": "NavbarBreadcrumb",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "KbdGroup",
-      "child": "Kbd",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "CommandDialog",
-      "child": "CommandDialogPopup",
+      "parent": "Navbar",
+      "child": "NavbarEnd",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "CommandDialogPopup",
-      "child": "Command",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Command",
-      "child": "CommandInput",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Command",
-      "child": "CommandPanel",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CommandPanel",
-      "child": "CommandEmpty",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CommandPanel",
-      "child": "CommandList",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CommandList",
-      "child": "CommandGroup",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CommandGroup",
-      "child": "CommandGroupLabel",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CommandGroup",
-      "child": "CommandCollection",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CommandCollection",
-      "child": "CommandItem",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Command",
-      "child": "CommandFooter",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CommandFooter",
-      "child": "KbdGroup",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "CommandFooter",
-      "child": "Kbd",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Navbar7",
+      "parent": "NavbarEnd",
       "child": "Button",
       "slot": "children",
-      "cardinality": "one"
+      "cardinality": "many"
     },
     {
-      "parent": "Navbar7",
+      "parent": "NavbarEnd",
       "child": "Select",
       "slot": "children",
       "cardinality": "one"
@@ -269,37 +141,19 @@
       "cardinality": "many"
     },
     {
-      "parent": "Navbar7",
-      "child": "Menu",
+      "parent": "NavbarEnd",
+      "child": "NavbarMenu",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Menu",
-      "child": "MenuTrigger",
+      "parent": "Navbar",
+      "child": "NavbarRow",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "MenuTrigger",
-      "child": "Button",
-      "slot": "render",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Menu",
-      "child": "MenuPopup",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Navbar7",
-      "child": "Toggle",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Navbar7",
+      "parent": "NavbarRow",
       "child": "Popover",
       "slot": "children",
       "cardinality": "one"
@@ -325,6 +179,18 @@
     {
       "parent": "PopoverPopup",
       "child": "Calendar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarRow",
+      "child": "Toggle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarRow",
+      "child": "NavbarSearch",
       "slot": "children",
       "cardinality": "one"
     }

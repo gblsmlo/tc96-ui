@@ -7,8 +7,24 @@
       "from": "@tc96/blocks/application/navbar/navbar-4"
     },
     {
+      "id": "Navbar",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarStart",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "Button",
       "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "NavbarTitle",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NavbarEnd",
+      "from": "@tc96/patterns"
     },
     {
       "id": "Switch",
@@ -18,15 +34,45 @@
   "edges": [
     {
       "parent": "Navbar4",
+      "child": "Navbar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar",
+      "child": "NavbarStart",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarStart",
       "child": "Button",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Navbar4",
+      "parent": "NavbarStart",
+      "child": "NavbarTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Navbar",
+      "child": "NavbarEnd",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "NavbarEnd",
       "child": "Switch",
       "slot": "children",
       "cardinality": "one"
+    },
+    {
+      "parent": "NavbarEnd",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
     }
   ],
   "reference": "blocks-application-navbar-navbar4--default"

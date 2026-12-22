@@ -44,8 +44,6 @@ export interface Navbar6Props {
    * Trail shown at the start of the bar; the last item is the current page.
    */
   breadcrumb: Navbar6Crumb[]
-  /** Extra classes merged onto the root element. */
-  className?: string
   /** Options of the filter control, each with an optional count. */
   filterOptions?: Navbar6FilterOption[]
   /**

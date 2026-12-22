@@ -16,8 +16,9 @@ The breadcrumb, the search, the notifications and the account items come from `h
 
 ## Dependents
 
+- The twelve blocks in `packages/blocks/src/application/navbar/` import the parts by file path and types from `core`; renaming a file breaks them.
 - `patternNames` and `patternSources` in `packages/registry/src/manifest.ts`, and the folder list of `scripts/test-patterns.ts`.
-- The stories are in `apps/storybook/src/patterns/navbar/`.
+- The stories are in `apps/storybook/src/patterns/navbar/`; the blocks have their own in `apps/storybook/src/blocks/application/navbar/`, one per block and without a docs page.
 
 ## Invariants
 
@@ -32,4 +33,5 @@ The breadcrumb, the search, the notifications and the account items come from `h
 
 ```bash
 bun run test:scope navbar
+cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/navbar/ src/blocks/application/navbar/
 ```

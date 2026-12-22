@@ -39,8 +39,6 @@ export interface Navbar8Props {
   categories?: Navbar8Category[]
   /** Id of the checked category. */
   category?: string
-  /** Extra classes merged onto the root element. */
-  className?: string
   /** Link target of the brand; the brand is plain text when omitted. */
   homeHref?: string
   /**

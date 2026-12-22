@@ -1,19 +1,24 @@
 import { ClockCounterClockwiseIcon, XIcon } from '@phosphor-icons/react'
+import {
+  Navbar,
+  NavbarEnd,
+  NavbarStart,
+} from '@tc96/patterns/navbar/composition/navbar/navbar'
+import { NavbarTitle } from '@tc96/patterns/navbar/composition/navbar-title/navbar-title'
 import { Button } from '@tc96/primitives/button'
 import { Switch } from '@tc96/primitives/switch'
-import { cn } from '@tc96/utils'
-import { useId } from 'react'
+import { type ReactElement, useId } from 'react'
 import { defaultNavbar4Labels } from './labels'
 import type { Navbar4Props } from './types'
 
 /**
  * Editor header with the document title, a save status line, an activation
  * switch and history, test, submit and close actions. Each control renders
- * only when its handler is provided; it never saves by itself.
+ * only when its handler is provided. It assembles the `navbar` pattern and
+ * never saves by itself.
  */
 export function Navbar4({
   active,
-  className,
   labels: labelsProp,
   onActiveChange,
   onClose,
@@ -23,42 +28,26 @@ export function Navbar4({
   pending = false,
   savedText,
   title,
-}: Readonly<Navbar4Props>) {
+}: Readonly<Navbar4Props>): ReactElement {
   const labels = { ...defaultNavbar4Labels, ...labelsProp }
   const activeLabelId = useId()
 
   return (
-    <header
-      className={cn(
-        'flex h-14 w-full items-center gap-3 border-b bg-background px-4 text-foreground',
-        className,
-      )}
-      data-slot="navbar-4"
-    >
-      {onClose ? (
-        <Button
-          aria-label={labels.close}
-          onClick={onClose}
-          size="icon-sm"
-          variant="ghost"
-        >
-          <XIcon aria-hidden="true" />
-        </Button>
-      ) : null}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <h1 className="truncate font-medium text-sm" data-slot="navbar-title">
-          {title}
-        </h1>
-        {savedText ? (
-          <p
-            className="truncate text-muted-foreground text-xs"
-            data-slot="navbar-saved"
+    <Navbar>
+      <NavbarStart>
+        {onClose ? (
+          <Button
+            aria-label={labels.close}
+            onClick={onClose}
+            size="icon-sm"
+            variant="ghost"
           >
-            {savedText}
-          </p>
+            <XIcon aria-hidden="true" />
+          </Button>
         ) : null}
-      </div>
-      <div className="flex shrink-0 items-center gap-2">
+        <NavbarTitle description={savedText}>{title}</NavbarTitle>
+      </NavbarStart>
+      <NavbarEnd>
         {onActiveChange ? (
           <div className="flex items-center gap-2">
             <span className="text-sm" id={activeLabelId}>
@@ -101,7 +90,7 @@ export function Navbar4({
             {labels.submit}
           </Button>
         ) : null}
-      </div>
-    </header>
+      </NavbarEnd>
+    </Navbar>
   )
 }
